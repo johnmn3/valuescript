@@ -42,8 +42,8 @@
 (defn of-ints "the binary of a sequence of integers, each taken mod 256" [v]
   (apply binary (map (fn [n] (bit-and n 255)) v)))
 
-(defn ints "the bytes as a vector of 0..255" [b]
-  (let [n (count b)] (loop [i 0 acc (transient [])] (if (< i n) (recur (inc i) (conj! acc (binary-ubyte b i))) (persistent! acc)))))
+(defn ints "the bytes as a vector of 0..255 (a byte string is taken)" [b]
+  (let [b (bin b) n (count b)] (loop [i 0 acc (transient [])] (if (< i n) (recur (inc i) (conj! acc (binary-ubyte b i))) (persistent! acc)))))
 
 (defn u8 "one byte, as a binary" [n] (binary (bit-and n 255)))
 (defn u32le "the four little-endian bytes of n (mod 2^32), as a binary" [n]

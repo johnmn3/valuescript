@@ -1,6 +1,6 @@
 (ns eve-wire-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]
             [vs.base.wire :as w]))
 
 ;; vs.net.eve-wire held to eve's own bytes. Every expected vector below is eve.codec/value->eve-bytes of the same value

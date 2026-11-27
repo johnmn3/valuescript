@@ -20,7 +20,7 @@
    vs.core/rt-ssub (no per-byte copy), an encoded body one leaf its pieces are copied into once (`(apply bytes pieces)`). The kernel's string form reads a byte string
    whose first byte is ':' as a keyword and one whose first byte is 0x01 as a symbol (IMPL-PLAN.md §9 A8): such a
    string decodes typed that way, the kernel form's own ambiguity." {:vs/lang true}
-  (:require [vs.base.net.bytes :as bytes]))
+  (:require [vs.base.bin :as bytes]))
 
 (def ^:private I32-MIN -2147483648)
 (def ^:private I32-MAX 2147483647)
@@ -67,7 +67,7 @@
                        (if (nil? ns)
                          (sized-len z)
                          (let [a (bytes/len ns)] (if (and (<= a 255) (<= z 255)) (+ 5 a z) (+ 11 a z)))))
-        (string? v) (sized-len (bytes/len v))
+        (or (string? v) (binary? v)) (sized-len (bytes/len v))   ; a binary rides the string form (its bytes)
         (integer? v) (if (and (>= v I32-MIN) (<= v I32-MAX)) 7 11)
         (map? v) (reduce (fn [t [k x]] (+ t 8 (enc-len k) (enc-len x))) 7 v)
         (or (set? v) (vector? v) (seq? v) (list? v)) (reduce (fn [t x] (+ t 4 (enc-len x))) 7 v)
@@ -97,7 +97,7 @@
                              (-> acc (conj! (bytes/of-ints [238 219 9 a])) (conj! ns) (conj! (bytes/u8 z)) (conj! nm))
                              (-> acc (conj! (head 10)) (conj! (bytes/u32le a)) (conj! ns) (conj! (bytes/u32le z))
                                  (conj! nm))))))
-        (string? v) (sized! acc 5 v)
+        (or (string? v) (binary? v)) (sized! acc 5 v)
         (integer? v) (conj! acc (enc-int v))
         (map? v) (reduce (fn [acc [kb x]]
                            (emit! (-> acc (conj! (bytes/u32le (bytes/len kb))) (conj! kb) (conj! (bytes/u32le (enc-len x))))
@@ -116,12 +116,13 @@
   "the eve-wire bytes of v (a byte string): nil, booleans, integers, strings, keywords, maps, sets, vectors, lists —
    its pieces gathered, then copied once into one leaf"
   [v]
-  (if (nil? v) "" (apply bytes (persistent! (emit! (transient []) v)))))
+  ;; a binary (U1b: was a byte string): the pieces (binaries and the strings' own bytes) copied once into one
+  (if (nil? v) (binary) (apply binary (persistent! (emit! (transient []) v)))))
 
 ;; ── decoding ─────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- sub [s a z]
   (when (> z (bytes/len s)) (throw (ex-info "eve-wire: a length runs past the bytes" {:at a :to z})))
-  (vs.core/rt-ssub s a z))
+  (vs.core/rt-bin-str (bytes/slice s a z)))   ; a decoded text field is a string: the slice's bytes as one
 
 (declare decode-at)
 
@@ -171,4 +172,5 @@
 (defn decode
   "the value the eve-wire bytes s encode (one value filling them)"
   [s]
-  (decode-at s 0 (bytes/len s)))
+  (let [s (bytes/bin s)]   ; a binary; a byte string is taken
+    (decode-at s 0 (bytes/len s))))
