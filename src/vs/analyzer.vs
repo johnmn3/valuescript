@@ -8141,6 +8141,28 @@
                                                           (form-nth ch 2)
                                                           (form-nth ch 0)))))
       nil)))
+;; a chain every fold route refuses at its outermost stage: the chain reader read no stages (so
+;; the eduction re-spell above refuses too — its XF is nil) and the form it took as the base is a
+;; stage call no route's vocabulary holds — take / take-while / halt-when (the C-9 header's own
+;; no-stage trio: "a site holding one stays as written") and the other chain stages F1's step
+;; kinds and the classifier's stateless recipe both exclude. Such a site is DECLINED (below): it
+;; compiles as written — for a threaded site the expander's sequential auto>> shape — instead of
+;; taking the C-9 emission, whose checked step deopts when the accumulator leaves the
+;; immediate-number class and reruns the whole site as the plain lazy pipeline (museum c20
+;; iterate_chain: 146.82 allocations/unit claimed against 61.79 as written and 19.84 spelled as
+;; an eduction; PROGRESS step 5's named follow-up, step 6).
+(defn f6-c9-refused-stage? [ch cx]
+  (if (= (form-count (form-nth ch 1)) 0)
+    (let [b (form-nth ch 0)]
+      (if (if (form-list? b) (> (form-count b) 1) false)
+        (let [h (form-nth b 0)]
+          (or (f6-c9-core? h "take" cx) (f6-c9-core? h "take-while" cx) (f6-c9-core? h "take-nth" cx)
+              (f6-c9-core? h "drop" cx) (f6-c9-core? h "drop-while" cx) (f6-c9-core? h "halt-when" cx)
+              (f6-c9-core? h "mapcat" cx) (f6-c9-core? h "map-indexed" cx) (f6-c9-core? h "keep-indexed" cx)
+              (f6-c9-core? h "dedupe" cx) (f6-c9-core? h "distinct" cx)
+              (f6-c9-core? h "partition-by" cx) (f6-c9-core? h "partition-all" cx)))
+        false))
+    false))
 ;; the site's emission, or nil (the form stays as written and the walk goes on into it)
 (defn f6-c9-site [x cx]
   (if (if (form-list? x) (if (> (form-count x) 1) (not (f1-local? (form-nth cx 0) " c9-off")) false) false)
@@ -8156,7 +8178,9 @@
             (if (= n 3) (= code 5) false) nil
             :else (let [init (if (= n 4) (form-nth x 2) nil)
                         ed (f6-c9-eduction-form code x rf init ch)]
-                    (if (nil? ed) (f6-c9-emit code x rf init ch cx) ed))))
+                    (if (nil? ed)
+                      (if (f6-c9-refused-stage? ch cx) nil (f6-c9-emit code x rf init ch cx))
+                      ed))))
         (if (f6-c9-core? h "frequencies" cx) (= n 2) false)
         (let [ch (f6-c9-chain (form-nth x 1) cx)]
           (if (nil? ch) nil (f6-c9-emit 6 x nil nil ch cx)))
