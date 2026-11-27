@@ -1,14 +1,16 @@
 vs-record 1
 name vs.core/prog-h-c9-arith-c
 source src/vs/core.vs
-span sha256:7dc7dd2817e8e0443a1b0b662da1fd9326b76bb0a0e54d727a1e67d2410fe5a8 299
-module fn fn.wasm sha256:34bbda7a6d098038a36c00fd2cbe17d06cfcdbe1200e84fe816bc9b1c58ec263 2525 kind=1
+span sha256:58f221c7827e230b59c4207a9add72b7e8936d3f8a9c52dbe22ec642128f0d87 275
+module fn fn.wasm sha256:384bcb0ebbdbb87552376450874f680df97f7ec74770c2af94aed8d6a40261b4 6074 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/rt-nkind"
-leaf fn 3 "vs.core/rt-num"
-leaf fn 4 "less-than"
-leaf fn 5 "\x02:vs.fold/c9-deopt"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "\x02:vs.fold/c9-deopt"
 inline vs.core/prog-h-c9-small?
 layout value
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
