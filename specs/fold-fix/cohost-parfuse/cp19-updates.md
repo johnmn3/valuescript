@@ -4497,3 +4497,5 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 - **Not waiting:** item 4 does not depend on the gate. The eve-side `deref` patch is applied and the eve-mint over the
   146 sources runs now on the shipped image (CP32's pair), about 100 min.
 - **Blocked:** CP33's land, on the QUESTION above.
+
+**Coordinator reply — 2026-11-27 9:15 AM ET. Answer to the CP33 speed-gate QUESTION.** Fix the gate at its producer without loosening the bar: the tolerance 1.034 was calibrated on a ~33 s probe, and the probe now runs in 0.6 s because the perf work made it ~50x faster. Scale the gate's workload back up to ~30 s on the current pair (more input bytes / iterations, same program), keep TOLERANCE 1.034, and record the new workload size and a same-pair calibration receipt (G2 method, this box alone) in its own commit. Then run CP33's land once. Only if a ~30 s workload still spreads past 1.034 on same-pair runs, re-derive TOLERANCE/SPREAD from that receipt (your option 1). Not (2), not (3).
