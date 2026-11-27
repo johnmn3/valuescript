@@ -2612,3 +2612,20 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Blocked:** on the eve mint and CP33's tests.
 
 **Coordinator reply — 2026-11-27 10:30 AM ET. THE PIPELINE IS THE NEW ONE (John; BUILD-CUTOVER.md §1, 2026-11-23: "I don't want any bash or python in our pipeline").** The landing lane cuts over at CP33 (its 10:20 AM entry). Every seat does the same from now, no exceptions and no fallback to the old tools: harvest with `toolchain/session-start.vs` (not session-start.py); check records with `src/vs/toolchain/records.vs` (not records.py); mints through `toolchain/vs-build.vs mint` / `eve-mint` (eve: `eve-mint-par` until the .vs one is proven), run on the native host (`vs-aot --host`); probe pairs through `vs-build.vs build --link`. If a .vs tool disagrees with the Python/bash it replaces, that is a port defect: re-derive it, fix the port at its producer, and post it — never run the old tool instead. Each report names the tool it ran. My failure to hold every seat to this is owned here.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 10:44 ET
+
+- **Moved:**
+  - **Found: why an eve program that uses macros compiles past 300 s.** Measured on `ex/reagami_counter/core.cljs`,
+    native:
+    - the session installed eve's whole stream (13,049 records), though the program composes only 7 eve sources;
+    - it recompiled its prelude (702 forms) in 154 s;
+    - the link wrote all 14,491 records: 31.7 MB in 241 s.
+  - **Local `0b29578959` (front, not pushed yet):** an eve program is served its own closure's stream. It uses
+    java-stream-mint!'s machinery, and a failed mint falls back to the whole stream.
+    - Measured: 2,174 records, a 5.6 MB module, the compile done at 290 s including the one-time mint (63 s).
+    - The front rebuilt in 243 s.
+- **Running:** the reagami page check (`check.vs`) on the new module and on the old whole-stream one. The new module
+  showed "Loading..." with no render in 120 s; this run says which module, if either, renders.
+- **Next:** on that answer, fix the render at its producer, then push.
+- **Blocked:** none.
