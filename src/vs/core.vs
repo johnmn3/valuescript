@@ -1643,9 +1643,8 @@
 (defn lazy-bare? [s]
   (cond (nil? s) true
         (quote-not-object? s) true
+        (rt-lazy? s) true                                       ;; a CONS cell or an LZSQ carrier
         (= (vs.jit-wasm/ir-type-key s) 1414748748) false        ;; 'LZST': the protocol
-        (= (vs.jit-wasm/ir-type-key s) 1397641027) true         ;; 'CONS': the common realized value
-        (= (vs.jit-wasm/ir-type-key s) 1364417100) true         ;; 'LZSQ': a carrier
         :else (not (prog--vector?--1 s))))
 (defn lazy-force [a]
   (loop []
@@ -1653,11 +1652,13 @@
           s (rt-atom-peek a)]
       ;; one flat cond of raw type-key compares, as this body's own LZST test always was (MEASURED, al.vs over 3,000 primes:
       ;; a let-bound type key and nested boolean ifs compiled to box-bool + values-equal + box-i32 — class-3 allocations 2.63M
-      ;; → 5.21M): nil and a scalar are realized; an LZST runs the protocol; a CONS or an LZSQ is realized; a vector is a
-      ;; pre-Unit-1 state; anything else is realized
+      ;; → 5.21M; and each `(= (ir-type-key s) K)` here is a box-i32 + values-equal, so the realized arm asks rt-lazy?, a row
+      ;; answering a canonical boolean, first): nil, a scalar, a CONS cell or an LZSQ carrier is realized; an LZST runs the
+      ;; protocol (its one compare, as before); a vector is a pre-Unit-1 state; anything else is realized
       (cond
         (nil? s) (do (lazy-unpin e) s)
         (quote-not-object? s) (do (lazy-unpin e) s)
+        (rt-lazy? s) (do (lazy-unpin e) s)                       ;; a CONS cell or an LZSQ carrier: realized (a row, no box)
         (= (vs.jit-wasm/ir-type-key s) 1414748748)
         (let [t (frame-slot-int s 1)]
           (if (= t 2)
@@ -1674,8 +1675,6 @@
                     (throw (prog-h-throwable "java.lang.IllegalStateException"
                                              "lazy seq: its thunk forced its own seq while realizing it")))
                 (do (lazy-unpin e) (recur))))))
-        (= (vs.jit-wasm/ir-type-key s) 1397641027) (do (lazy-unpin e) s)
-        (= (vs.jit-wasm/ir-type-key s) 1364417100) (do (lazy-unpin e) s)
         (prog--vector?--1 s)
         (let [t (rt-seqat s 1 0)]
           (if (= t 2)
@@ -1737,9 +1736,8 @@
         s (rt-atom-peek (frame-slot-offset lz 2))
         r (cond (nil? s) true                                    ;; THE REALIZED VALUE IN THE ATOM: lazy-force's cond
                 (quote-not-object? s) true
+                (rt-lazy? s) true
                 (= (vs.jit-wasm/ir-type-key s) 1414748748) (= (frame-slot-int s 1) 2)
-                (= (vs.jit-wasm/ir-type-key s) 1397641027) true
-                (= (vs.jit-wasm/ir-type-key s) 1364417100) true
                 (prog--vector?--1 s) (= (rt-seqat s 1 0) 2)      ;; a pre-Unit-1 vector state
                 :else true)]
     (lazy-unpin e)
