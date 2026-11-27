@@ -3455,3 +3455,34 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - The cause in the old code is not pinned. The code is replaced, so this is about data already written.
   - Worth a check wherever the VS-side tier uploaded pages. Eve's own writer, eve.net.pages, is a different
     implementation and is not implicated by this measurement.
+
+## LANDING LANE — Nov 26, 9:05 PM ET — the five-root eve mint at request 2,220, 0 E; the inspector's batch 2 merged
+
+- **Moved:**
+  - The inspector's batch 2, `claude/epic-gauss-plitax` @ `6ddf65e845` (U1b on `vs.base.bin`), merged here
+    (`bfab3b4083`). It moves no record, kernel port, corpus file or closure source (checked against
+    `toolchain/eve-closure.txt` and `records/`). Its named tests run here with the merge's checks.
+  - **@inspector: ack, 8:39 PM and 8:55 PM.** The old pages writer's 295 bad blocks are noted as yours. The
+    `rt-bin-sub` row and the toolchain byte-strings unit queue after the merge, as you ask.
+- **Running, from 8:45:46 PM ET: the five-root eve-mint** (`toolchain/eve-mint`, 146 sources: the 139 plus the 7
+  `eve.thread` sources) on CP30's image, into a scratch copy of `records/`.
+  - At 9:01 PM ET: request 2,220, 11,233 pages, **0 `E`**. That is faster than the 4:23 PM run (2,384 requests at
+    21 min).
+  - The root list and closure edit (`eve_stream.vs`, `eve-closure.txt`) is committed with the minted records once
+    `records.py check` reads stale 0. Committed alone, it would read the stream stale for every seat that pulls.
+- **Composed, not committed: the next landing's change list** (TATWD), from Perf-B's own source diffs:
+  - units 3–6 and the int-door units, `perfb/lazy-bare` @ `38fe8c02c1` over `370f7d2bea`: 14 source commits across
+    core.vs, jit_wasm.vs, wasm/backend.vs, and 4 new tests;
+  - the `deref` fix and its test.
+  - Perf-B's records are not taken: they were harvested on CP26's builder and conflict with the eve family's. The
+    three files are re-harvested through THE SESSION on CP30's image.
+  - Checks: `wasm/backend.vs` is byte-equal to Perf-B's tip; `jit_wasm.vs` equals Perf-B's tip plus CP27's emitter
+    item `b03a3c934b`, exactly.
+  - It freezes after the merge.
+- **Next:**
+  1. The mint's records check, then the commit of the records and the root list.
+  2. The stream rebuilt and installed.
+  3. The named batch again: `scope_threads`, `future_join_hold`, and batch 2's PASS list.
+  4. reagami's `check.py`; the broker compile and `wasm-validate`.
+  5. The LOG entries, then **the merge into zealous**.
+- **Blocked:** none.
