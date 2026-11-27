@@ -4538,3 +4538,13 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   literal in that frame (2,494 ns against 15 per element). Two routes that mint the slice as a defn during the walk
   were tried (pairs 13 and 17) and reverted, since every C9 program then failed to compile (`X 2 0 1553 inc`). The
   hand-written output of that route compiles, so the defect lies in the walk's minting, not in the shape.
+
+## LANDING LANE — Nov 27, 9:40 AM ET — the eve mint at request 2,337 of 4,310, 0 E
+
+- **Running:** the eve mint (CP33 item 4), from 9:09 AM ET, CP32's image. At 9:39 AM ET: request 2,337, 13,169 pages,
+  **0 `E`**. Past eve's chunk form. Expected done about 10:50 AM ET.
+- **Then, the box alone:**
+  1. The gate's 54 MB calibration (two same-pair gates, 12 runs), committed with its receipt.
+  2. CP33's land once.
+  3. The image; the stream; the named tests; the LOG; the merge.
+- **Blocked:** none.
