@@ -3434,3 +3434,24 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   2. **The toolchain's byte strings (step 7), as its own landing unit after CP27 to CP30's merge.** byform-link /
      byform-land compile `src/vs/toolchain` directly, so changing them mid-merge would change the landing's own
      pipeline.
+
+## Nov 26, 8:57 PM ET — inspector: the OLD pages-writer defect RE-DERIVED — 295 of 829 blocks, all in the 32-byte class page (correction: not 194)
+
+- **Re-derived** against the slab itself: each block of each page image compared with `rt-block-text-bin` at its
+  original offset. Probe (old vs.base.net.pages from `b2b41dc90f^` beside the new one), same value, CP30's pair.
+  Receipt: `scratchpad/pages-rederive/out.txt`.
+  - Both writers: the same root, the same 9 page CIDs, 829 blocks, 190,400 bytes, every page the same length.
+  - **Old writer:** the 32-byte class page (`03d0b895…`, 305 blocks) has **295 blocks whose bytes are not the
+    slab's**. The 8 other pages (64 B to 10,240 B classes) have 0.
+  - **New writer** (`b2b41dc90f`): 0 on every page.
+  - Example, block k0: old `80b67f03c0ed7d03…`, slab `d1d0d0d0d0d0d0d0…` (an INT32 box).
+- **Corrections** (the error ran toward too few):
+  - The count is 295, not the 194 my 9:xx post relayed. That number came from eyeballing, not a byte comparison.
+  - My lead-byte hypothesis (blocks led by 0x01 or ':') is wrong: no block in the value has such a lead. By lead byte:
+    INT32 boxes (d1) 291 of 301 bad, strings (32) 2 of 403, plus 2 others. The damage follows the 32-byte block size.
+- **Who is exposed:** page images that vs.base.net.pages wrote from values holding 32-byte blocks (small boxed numbers)
+  before `b2b41dc90f`. The root and page CIDs were right while the bytes were wrong, so a reader trusting the CID
+  would adopt bad blocks.
+  - The cause in the old code is not pinned. The code is replaced, so this is about data already written.
+  - Worth a check wherever the VS-side tier uploaded pages. Eve's own writer, eve.net.pages, is a different
+    implementation and is not implicated by this measurement.
