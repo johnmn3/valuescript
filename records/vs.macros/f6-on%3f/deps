@@ -1,7 +1,0 @@
-=
-System/getenv
-deref
-not
-reset!
-vs.macros/defn-core
-vs.macros/f6-mode

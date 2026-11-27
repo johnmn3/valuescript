@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/auto-walk-fold
 source src/vs/macros.vs
 span sha256:2dfb8c2bb4fa63fde2126c3e91fe8d7c9b9b39cc0369dd3877e47635780443c3 3517
+order 1000000
 module fn fn.wasm sha256:2d478aef05199949231851541dc4530046d82765c48a3fab38cd65bd7d7a53aa 16587 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -44,22 +45,5 @@ leaf fn 37 "vs.macros/-acc-push"
 leaf fn 38 "vs.macros/-make-vector"
 leaf fn 39 "vs.macros/-f1-helper"
 leaf fn 40 "vs.macros/-vec2"
-inline vs.macros/-acc-into
-inline vs.macros/-acc-push
-inline vs.macros/-acc0
-inline vs.macros/-acc1
-inline vs.macros/-acc3
-inline vs.macros/-f1-t
-inline vs.macros/-f1-tj
-inline vs.macros/-list2
-inline vs.macros/-list3
-inline vs.macros/-list4
-inline vs.macros/-make-list
-inline vs.macros/-make-vector
-inline vs.macros/-sym
-inline vs.macros/-val-eq
-inline vs.macros/-vec1
-inline vs.macros/-vec2
-inline vs.macros/-vec4
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 35e057f6aa9048cbcfa10edba124b853befdbfb4c739604f33f16d54d6ccebab

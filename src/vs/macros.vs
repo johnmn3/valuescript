@@ -7146,9 +7146,7 @@
                          (if (< j m)
                            (let [y (-fnth x j)]
                              (recur (+ j 1)
-                                    (if (if (vs.form-runtime/isList y)
-                                          (> (vs.form-runtime/formCount y) 1)
-                                          false)
+                                    (if (if (-val-eq hn "letfn") (if (vs.form-runtime/isList y) (> (vs.form-runtime/formCount y) 1) false) false)
                                       (add-binding-locals (-fnth y 1)
                                                           (add-binding-locals (-fnth
                                                                                 y

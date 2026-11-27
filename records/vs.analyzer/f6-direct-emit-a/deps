@@ -30,5 +30,4 @@ vs.analyzer/make-vector
 vs.analyzer/rd-force-form
 vs.analyzer/rd-lines-var?
 vs.analyzer/rd-walk-held
-vs.core/rt-drop-own
 vs.macros/defn-core

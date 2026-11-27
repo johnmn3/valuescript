@@ -5231,7 +5231,7 @@
                            (loop [j 0 l2 (vs.macros/add-binding-locals x l)]
                              (if (< j m)
                                (let [y (form-nth x j)]
-                                 (recur (+ j 1) (if (if (form-list? y) (> (form-count y) 1) false)
+                                 (recur (+ j 1) (if (if (= hn "letfn") (if (form-list? y) (> (form-count y) 1) false) false)
                                                   (vs.macros/add-binding-locals (form-nth y 1) (vs.macros/add-binding-locals (form-nth y 0) l2))
                                                   l2)))
                                l2)))

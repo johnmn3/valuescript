@@ -2,6 +2,7 @@ vs-record 1
 name vs.macros/expand-extend-type-leg*
 source src/vs/macros.vs
 span sha256:ceab350cdabd84e65d7d77e0d06ca85156b61e5c5ca788c0eba2039f695900dc 2770
+order 1000000
 module fn fn.wasm sha256:7be14eb12e461e45a691bfc0d19d34667c4cf98b029c36e95d38947fecbb5d20 8145 kind=1
 leaf fn 0 "prog-h-type-key"
 leaf fn 1 "vs.core"
@@ -31,17 +32,5 @@ leaf fn 24 "clojure.core"
 leaf fn 25 "assoc"
 leaf fn 26 "get"
 leaf fn 27 "prog-h-ptab-put!"
-inline vs.macros/-acc-into
-inline vs.macros/-acc-push
-inline vs.macros/-acc1
-inline vs.macros/-core-sym
-inline vs.macros/-extend-inline?
-inline vs.macros/-list2
-inline vs.macros/-list3
-inline vs.macros/-list4
-inline vs.macros/-make-list
-inline vs.macros/-sym
-inline vs.macros/-vec1
-inline vs.macros/-vec4
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 35e057f6aa9048cbcfa10edba124b853befdbfb4c739604f33f16d54d6ccebab
