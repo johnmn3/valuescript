@@ -17,6 +17,12 @@
   (try (slurp (str "vs/toolchain/fixtures/linktools/" f))
        (catch Exception e (slurp (str "toolchain/fixtures/linktools/" f)))))
 
+(defn- fixture-bin
+  "the fixture's bytes as a binary (the core's value, slurp-bytes)"
+  [f]
+  (try (slurp-bytes (str "vs/toolchain/fixtures/linktools/" f))
+       (catch Exception e (slurp-bytes (str "toolchain/fixtures/linktools/" f)))))
+
 (defn- a-times [n] (apply str (repeat n "a")))
 
 (deftest sha256
@@ -25,7 +31,11 @@
   (testing "the padding's edges: one block (55), two blocks (56), a full block (64)"
     (is (= "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318" (sha256/hex (a-times 55))))
     (is (= "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a" (sha256/hex (a-times 56))))
-    (is (= "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb" (sha256/hex (a-times 64))))))
+    (is (= "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb" (sha256/hex (a-times 64)))))
+  (testing "a binary is hashed in place: the same digest as its byte string's"
+    (is (= "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" (sha256/hex (binary 97 98 99))))
+    (is (= "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" (sha256/hex (binary))))
+    (is (= (sha256/hex (fixture "modules/add.wasm")) (sha256/hex (fixture-bin "modules/add.wasm"))))))
 
 (deftest integer-literals
   (testing "(?<![\\w.\\-])-?\\d+(?![\\w.]) over UTF-8 bytes, the values in [0, 2^31)"
@@ -78,7 +88,13 @@
     (is (= "fx.core/adder" (stream/record-name st 3)))
     (is (= "clo-b851fb5db20cd247" (stream/record-name st 4)))
     (is (stream/same-name? st 3 st 3))
-    (is (not (stream/same-name? st 3 st 4)))))
+    (is (not (stream/same-name? st 3 st 4)))
+    (testing "the stream as a binary reads as its byte string does (one view)"
+      (let [sb (stream/read-stream (fixture-bin "oracle/merged/all.rec"))]
+        (is (= (:bytes st) (:bytes sb)))
+        (is (= [10 "fx.core/adder" (vec (:leaf-at st)) (vec (:module-len st))]
+               [(:records sb) (stream/record-name sb 3) (vec (:leaf-at sb)) (vec (:module-len sb))]))
+        (is (stream/same-name? st 3 sb 3))))))
 
 (deftest validator
   (testing "wasm-validate --enable-all's verdicts on the hand-built cases"
@@ -93,7 +109,12 @@
     (is (nil? (validate/check (fixture "modules/probes/rf-drop.wasm"))))
     (is (string? (validate/check (fixture "modules/probes/global-init-local.wasm"))) "an init reads imported globals only")
     (is (nil? (validate/check (fixture "modules/probes/meminit-nodc.wasm"))) "memory.init needs no data count")
-    (is (string? (validate/check (fixture "modules/names/func-order.wasm"))) "name section: function indices increase")))
+    (is (string? (validate/check (fixture "modules/names/func-order.wasm"))) "name section: function indices increase"))
+  (testing "a binary module gets its byte string's verdict"
+    (is (nil? (validate/check (fixture-bin "modules/add.wasm"))))
+    (doseq [f ["bad-magic" "type-mismatch" "unknown-opcode"]]
+      (is (= (validate/check (fixture (str "modules/" f ".wasm"))) (validate/check (fixture-bin (str "modules/" f ".wasm")))) f))
+    (is (string? (validate/check (binary))))))
 
 (defn- fixture-path [f]
   (if (try (slurp (str "vs/toolchain/fixtures/linktools/" f)) true (catch Exception e false))
