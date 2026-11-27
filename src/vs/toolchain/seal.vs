@@ -7,9 +7,16 @@
    the image. The image: a 192-byte header (magic `VSYM`, version, flags 1 gen-0 · 2 probe, image size, nrows, rows
    off, nalias, alias off, pool off, pool size, nfunc, nimp, ntype, own segment, digest lo/hi @56, …), then 24-byte rows
    (key off u32 · key len u16 · kind u8 · n u8 · funcidx i32 · typeidx u16 · params u8 · sig u8 · flags u32 · extra
-   u32) and the pool their keys point into." {:vs/lang true}
+   u32) and the pool their keys point into.
+
+   Every reader here takes its bytes as a binary (the core's value) or a byte string: a binary is read through ONE
+   string view (`view`; the core has no binary sub-range row yet), in place. `seal-bytes` and `module-digest` answer
+   byte strings: their callers write them through the file arms (wasi/path-write takes a string)." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
+
+(defn- view "a binary's one string view (rt-bin-str, one copy); a byte string as it is" [x]
+  (if (binary? x) (vs.core/rt-bin-str x) x))
 
 (defn flag-names
   "the table flags by name: `gen-0`, `probe`, joined by `+`; `none` when neither is set"
@@ -20,16 +27,18 @@
 ;; ── the image ────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn image-refusal
-  "nil when img is a table image (`VSYM`, version 1, its header's size its own); else the reason it is refused"
-  [img]
-  (cond
-    (or (< (count img) 192) (not= (subs img 0 4) "VSYM")) "not a vs-symtab image (no VSYM magic)"
-    (not= (b/u32-at img 4) 1) (str "vs-symtab version " (b/u32-at img 4) " is not 1")
-    (not= (b/u32-at img 12) (count img)) (str "the image is " (count img) " B, its header says " (b/u32-at img 12))
-    :else nil))
+  "nil when img (a binary or a byte string) is a table image (`VSYM`, version 1, its header's size its own); else the
+   reason it is refused"
+  [x]
+  (let [img (view x)]
+    (cond
+      (or (< (count img) 192) (not= (subs img 0 4) "VSYM")) "not a vs-symtab image (no VSYM magic)"
+      (not= (b/u32-at img 4) 1) (str "vs-symtab version " (b/u32-at img 4) " is not 1")
+      (not= (b/u32-at img 12) (count img)) (str "the image is " (count img) " B, its header says " (b/u32-at img 12))
+      :else nil)))
 
-(defn image-flags [img] (b/u32-at img 8))
-(defn image-rows [img] (b/u32-at img 16))
+(defn image-flags [img] (b/u32-at (view img) 8))
+(defn image-rows [img] (b/u32-at (view img) 16))
 
 ;; ── the sidecar ──────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -44,24 +53,26 @@
 (defn bytes-hex [s] (apply str (map (fn [i] (wasm/hex2 (.charCodeAt s i))) (range (count s)))))
 
 (defn seal-bytes
-  "the sealed sidecar of a module of msize bytes whose sha256 is sha (hex), holding the table image img"
-  [msize sha img]
+  "the sealed sidecar (a byte string) of a module of msize bytes whose sha256 is sha (hex), holding the table image img
+   (a binary or a byte string)"
+  [msize sha x]
   (b/init-bytes!)
-  (let [hdr (b/zeros 52)]
+  (let [img (view x) hdr (b/zeros 52)]
     (b/put-str hdr 0 "VSYMSEAL") (b/put-i32 hdr 8 1) (b/put-i32 hdr 12 msize) (b/put-str hdr 16 (hex-bytes sha))
     (b/put-i32 hdr 48 (count img))
     (b/join-bytes [hdr img])))
 
 (defn read-sidecar
-  "a sealed sidecar's bytes -> {:msize :sha256 (hex) :img}; throws the reason it is refused (no `VSYMSEAL`, another
-   version, a size its header does not say)"
-  [path s]
-  (when (or (< (count s) 52) (not= (subs s 0 8) "VSYMSEAL"))
-    (throw (ex-info (str path ": not a sealed sidecar (no VSYMSEAL magic)") {})))
-  (when (not= (b/u32-at s 8) 1) (throw (ex-info (str path ": sidecar version " (b/u32-at s 8) " is not 1") {})))
-  (let [n (b/u32-at s 48)]
-    (when (not= (count s) (+ 52 n)) (throw (ex-info (str path ": the sidecar is " (count s) " B, its header says 52 + " n) {})))
-    {:msize (b/u32-at s 12) :sha256 (bytes-hex (subs s 16 48)) :img (subs s 52)}))
+  "a sealed sidecar's bytes (a binary or a byte string) -> {:msize :sha256 (hex) :img (a byte string)}; throws the
+   reason it is refused (no `VSYMSEAL`, another version, a size its header does not say)"
+  [path x]
+  (let [s (view x)]
+    (when (or (< (count s) 52) (not= (subs s 0 8) "VSYMSEAL"))
+      (throw (ex-info (str path ": not a sealed sidecar (no VSYMSEAL magic)") {})))
+    (when (not= (b/u32-at s 8) 1) (throw (ex-info (str path ": sidecar version " (b/u32-at s 8) " is not 1") {})))
+    (let [n (b/u32-at s 48)]
+      (when (not= (count s) (+ 52 n)) (throw (ex-info (str path ": the sidecar is " (count s) " B, its header says 52 + " n) {})))
+      {:msize (b/u32-at s 12) :sha256 (bytes-hex (subs s 16 48)) :img (subs s 52)})))
 
 ;; ── the module digest (§4.5): FNV-1a-64 over the type, import, function and code sections' payloads ─────────────
 
@@ -76,13 +87,14 @@
           (if (= (.charCodeAt m p) sid) [q e] (recur e)))))))
 
 (defn module-digest
-  "§4.5's digest of the module bytes m as its 8 little-endian bytes (the order the image stores it at 56). The 64-bit
+  "§4.5's digest of the module bytes x (a binary or a byte string) as its 8 little-endian bytes, a byte string (the
+   order the image stores it at 56). The 64-bit
    state is eight byte limbs carried as loop locals (an array write costs slab, a local nothing); one step is h ^= x,
    h *= 2^40 + 0x1b3 (mod 2^64): limb i gains 0x1b3 × limb i and limb i-5, then the carries. The carries are shifts
    and masks, not `quot` / `mod` by 256 (the same values: every limb and partial product is non-negative): MEASURED (Act 4
    T-SHIP-P, the 8,557,974-byte builder) 188 s -> 38 s by the tool pair 3967, 210 s -> 35 s by 84f500c1, the same digest"
-  [m]
-  (let [rs (vec (mapcat (fn [sid] (section-range m sid)) [1 2 3 10]))]
+  [x]
+  (let [m (view x) rs (vec (mapcat (fn [sid] (section-range m sid)) [1 2 3 10]))]
     (loop [k 0 p (nth rs 0) e (nth rs 1)
            a0 0x25 a1 0x23 a2 0x22 a3 0x84 a4 0xe4 a5 0x9c a6 0xf2 a7 0xcb]
       (cond
