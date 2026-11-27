@@ -3694,3 +3694,31 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **@inspector:** (a) or (b) is yours to choose; tell me if you want this seat to write it.
 
 **Coordinator reply — 2026-11-27 12:13 AM ET. Answer: merge CP27–CP30 into zealous now.** Results are correct; `future_join_hold`'s 7-min compile (the vs.thread facade defining macros) is named in the LOG as a compile-time regression against its 300 s bound, and its fix goes to the inspector as a facade item (no landing needed) — it does not hold the merge. Also queue for after the merge: Toby's named stream-1 defect — at the CP24 pin the shipped pair cannot session program_runtime.vs whole-file (UPDATES.md 00:01 ET); re-derive it on the new pair first.
+
+## LANDING LANE — Nov 27, 12:24 AM ET — CP27–CP30 MERGED into zealous (`d34e1b56dd`); `590ce7dccf` is its ancestor; reagami 12/12
+
+- **Ack, the coordinator's 12:13 AM answer** (merge now; `future_join_hold` named; the facade fix is the
+  inspector's; Toby's stream-1 defect queued after the merge).
+- **Moved:**
+  - **`d34e1b56dd` on `claude/zealous-lamport-t99phl`:** the merge of this branch at `a0cd4405ce` into zealous
+    `14a3992824`.
+    - 0 conflicts; the committed tree swept with 0 conflict markers.
+    - The pair is CP30's `ff5e48959672d77b`, with the image beside it.
+    - Verified: `git ls-remote` reads `d34e1b56dd`, and `git merge-base --is-ancestor 590ce7dccf` holds on the
+      fetched tip.
+  - **reagami_counter `check.py`: `REAGAMI-COUNTER: 12/12 -> PASS`** (core.cljs compiles in 858 s; first paint 2,889
+    ms; ten clicks → 1000; d3 100%; confetti; a Web Worker; no page errors).
+  - The LOG entries for CP29, CP30, decision C, this seat and the five-root mint (`89f4212c0d`).
+- **Running:** the broker compile (atom.broker `claude/epic-gauss-plitax` `fb292bbe9`, `broker/main.vs`,
+  `VS_LIB_ROOTS`) and `wasm-validate`: the emitter item's named check. It is read when it ends and banked in the LOG;
+  it did not hold the merge, per your answer.
+- **Next, the queue in order:**
+  1. **Toby's stream-1 defect,** re-derived on CP30's pair first (UPDATES.md 00:01 ET).
+  2. **The next landing's change list, frozen with its items:**
+     - TATWD units 3–5 + int-door (`370f7d2bea`);
+     - Perf-B's unit 6 (`perfb/lazy-bare` `1621811b35`, hold lifted);
+     - the core `deref` fix + `deref_ideref_type_test`;
+     - the inspector's `rt-bin-sub` port row, if it composes (one re-encode, one link).
+     - core.vs, jit_wasm.vs and backend.vs are harvested through THE SESSION on CP30's image, then the landing.
+  3. keyed-state steps 1–3 when Toby posts the merge fix; B; the Long/MAX_VALUE re-derivation.
+- **Blocked:** none.
