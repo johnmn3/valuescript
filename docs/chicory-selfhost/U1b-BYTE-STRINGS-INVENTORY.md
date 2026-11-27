@@ -259,8 +259,22 @@ one string view (vs.base.wire, vs.base.net.snapshot). **Open: a kernel `rt-bin-s
 | vs.base.wire (eve-wire codec) | `cda259f4ba`, `c39f5cb98b`, `c3c0adf3f1`, `9746ee19a8`, `caf0093760` | eve_wire_test PASS (the 64 MB pages map included) |
 | vs.base.net.snapshot | `df8bc50f0a` | net_snapshot_test PASS |
 
-Group B (walk, blobs, wire, pages, crypto, merkle, s3_sign): an agent, in progress — s3_sign `efbc658db5`, merkle
-`ee02da929c` so far.
+| group B file (an agent) | commit | named test |
+|---|---|---|
+| vs.net.s3-sign | `efbc658db5` | s3_sign_test PASS |
+| vs.merkle | `ee02da929c` | probe-equal; merkle_diff after the mint |
+| vs.base.net.crypto | `f18ad3ecb5` | probe-equal; blob_enc after the mint |
+| vs.base.net.blobs | `b04b97b709` | probe-equal; net_run after the mint |
+| vs.base.net.walk | `99f3ed5545` | probe-equal; net_walk, merkle_sorted after the mint |
+| vs.base.net.pages | `b2b41dc90f` | probe: root, page CIDs and lengths equal; old writer DEFECT below |
+| vs.base.net.wire | `14b9c43a6a` | tl_02b, net_wire_dialect, tl_02c PASS |
+| vs.bin (facade) | `c4935a4412` | u1_facades after the mint |
+
+**Defect found, re-derived (the OLD vs.base.net.pages writer, before `b2b41dc90f`):** over an 829-block value, its
+32-byte class page held 295 of 305 blocks whose bytes are not the slab's (INT32 boxes); the root, page CIDs and lengths
+were right, the other pages exact; the new writer holds every block as the slab does (receipt:
+scratchpad/pages-rederive/out.txt). The cause in the old code is not pinned (the code is replaced); data it wrote is
+suspect.
 
 **Left on byte strings, with the reason:**
 - `inspect/cf_sim.vs`, `inspect/blob_broker.vs`: the host bridge's request and response bodies, which cross as text
