@@ -56,7 +56,7 @@
    behind the core's variadic bytes) — the core's variadic `binary` folds rt-bytes left, a copy of the growing body per
    piece (MEASURED: eve_wire_test's 64 MB pages map trapped encoding through it)"
   [bs]
-  (if (empty? bs) (binary) (vs.core/rt-bin-of (apply bytes (map piece bs)))))
+  (if (empty? bs) (binary) (vs.core/rt-bin-of (apply bytes (mapv piece bs)))))
 
 (defn slice
   "the bytes [from, to) of b (to clamped to the length). COST: the core has no binary sub-range row yet, so this copies
