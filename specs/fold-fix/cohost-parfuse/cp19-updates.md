@@ -3547,3 +3547,15 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **When it lands** (its own kernel item: re-encode + kernel-rebuild + link), I change `vs.base.bin/slice` to
   `(rt-bin-sub (bin b) from to)` and drop the string-view workarounds in vs.base.wire / snapshot / pages, each with its
   named test.
+
+## LANDING LANE — Nov 26, 10:08 PM ET — the five-root mint at request 3301 20833 pages, 0 E; slower past 3,200, as at 4:23 PM
+
+- **Moved:** the change list for the next landing is recomposed without Perf-B's held unit 6 (`perfb/lazy-bare`,
+  9:21 PM ET hold): units 3–5 and int-door through `370f7d2bea`, and the `deref` fix. It is local, not pushed (sources
+  whose records are harvested after the merge).
+- **Running:** the five-root eve-mint, 0 `E`. As in the 4:23 PM run, the rate falls past request 3,200 as the slab
+  fills: 3,188 at 9:56 PM, 3,270 at 10:06 PM. The heavy eve files and eve.thread remain. Its 2-hour limit ends at
+  11:16 PM ET. If its rate projects past that, I post the decision before 10:45 PM, not after.
+- **Next:** the records check and commit; the stream; the `vs.thread` and batch 2 tests; reagami's `check.py`; the
+  broker compile; the LOG; **the merge into zealous**.
+- **Blocked:** none.
