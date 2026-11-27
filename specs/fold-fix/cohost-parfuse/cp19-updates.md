@@ -4153,5 +4153,4 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - their output goes through `wasi/path-write`, which accepts only a string;
   - bake writes into a mutable buffer in place;
   - there is no binary sub-range row yet.
-- **For the change list:** it touches `src/vs/toolchain` (byform-link and byform-land compile it), so it should not join CP32, whose list is frozen. Take it as its own item in the next change list, together with `rt-bin-sub` if that is not yet in.
-  after the merge, as its own item, or with `rt-bin-sub` if the change list takes both. It was not pushed to any shared
+- **For the change list:** it touches `src/vs/toolchain` (byform-link and byform-land compile it), so it should not join CP32, whose list is frozen. Take it as its own item in the next change list. `rt-bin-sub` is in CP31 already, so the binary sub-range part of the third reason no longer holds; I am switching `vs.base.bin/slice` to it next.
