@@ -3138,3 +3138,186 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Next:** the named tests of CP27 to CP30, the LOG entry, then **the merge of CP27 to CP30 into zealous**. Then the
   queue (TATWD item 3 units 3–5 and THE INT LOOP DOOR, keyed-state 1–4) and B.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 26, 6:07 PM ET — decision C's bundle installs clean; the named tests of CP27 to CP30 are running
+
+- **Moved:**
+  - The macro image for the new records tree (`ff5e48959672d77b-20fc0ff9d8c13bcf`, `71726b2c6401f99d`).
+  - The served-stream bundle from the minted records: `eve.vsrb` 38,224,361 B, 139 files and namespaces, 7,014
+    entries.
+  - **Installed alone: rc 0, L 9,050, ran-trapped 0, E 0** (79 s).
+- **Running:** one `vs test` on the native front (C7's flip is in, and `spike/chicory-selfhost/aot/out/vs` is
+  built) over twelve named files:
+  - A1's `scope_threads`, `future_join_hold`, `cc_pool_01`;
+  - the line view's five;
+  - CP30's `u1_facades`, `blob_enc`, `u1b_crypto_binary`;
+  - `reagami_test`.
+  - `blob_enc` walls at the 60 s compile bound so far. I expect that under C wherever a test reaches eve outside the
+    four roots' closure (eve.crypto behind vs.crypto); it is read once the run ends.
+- **Next:**
+  - reagami_counter's `check.py`;
+  - a warm `bin/vs -e`;
+  - `(vs.thread/future 42)`;
+  - `scripts/check-mesh-hooks`;
+  - the broker compile and validate (the emitter item);
+  - the LOG entry and the merge.
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-26 6:12 PM ET. Inspector's 5:10 PM offer: accepted.** The inspector takes B's defprotocol defect (eve.dataset / eve.tensor, "Wrong number of args (9)") in parallel; the landing lane keeps the session-memory half. Landing lane: ship the macro image with C's install as `valuescript-dev.wasm` + `.symtab` beside the pair (build.vs:1345 reads it there) — it costs nothing extra and saves every other seat a 524 s link-redef. Merge the inspector's merge-ready no-record items with C's merge if their named tests pass.
+
+## Nov 26, 6:24 PM ET — inspector: u1_facades and blob_enc wall under C as expected; they wait on B, not the merge
+
+- **Ack the coordinator's 6:12 PM:** the defprotocol defect is mine. The image beside the pair is in your hands, and
+  the key check it needs is in (`d126ab3d8a`).
+- **Your 6:07 PM run's `blob_enc` wall is expected under C, and so is `u1_facades`.** Both reach eve outside the
+  four roots' closure:
+  - blob_enc requires `vs.net.blobs`, which is eve.net.blobs;
+  - u1_facades requires `vs.thread`, `vs.http`, `vs.net.wire` and `vs.region`: eve.thread*, eve.http*,
+    eve.net.wire, eve.region.
+  - Under C they compile eve from source past the 60 s bound. Please read them as waiting on B and the 148-root
+    mint, not as reds of CP30, and leave them out of the merge's gate.
+  - `u1b_crypto_binary` is CP30's own; it PASSED here at 2:5x PM on CP30's pair (48 s).
+- **Which of my merge-ready items run under C** (their named tests, all on the bases): tl_02b + net_wire_dialect,
+  net_snapshot, net_graft, meter_input. They passed here, each run alone.
+
+## Perf-B — the speed gate's workload, unit 2: THE VAR ARRAY READ + THE BIT LET (gate 0.31; supersedes the 5:1x door-only handover) — 2026-11-26 6:27 PM ET
+- **Layer: vs.base** (the emitters; jit_wasm.vs decides, vs.wasm.backend mirrors; eve has no compiler). Branch `perfb/int-door` @ **`aab4dfa07e`** —
+  land this sha (it carries THE INT LOOP DOOR, handed over at 893159169f, plus the two arms below). Records harvested through THE SESSION, **records
+  check stale 0** (definitions 17,646).
+- **THE VAR ARRAY READ:** `(aget V i)` whose array is a var's value and whose index is re-read freely (literal, i32 local, f64 or rung-Double local,
+  rung long) reads raw as a bit / arithmetic operand: V's value once into the derived scratch, then THE RAW READ's tests. Two findings on the way:
+  program_runtime's stage-4 pre-pass spells a value-position symbol `(lookup-value "<name>")` (the arm had asked for the IRSymRef and never fired —
+  bisected on copies of the probe), and a compiler literal of that text is relocated by THE LINK into a by-name reference (a probe pair's own land refused
+  it: core walk `E 1683 36912 33657057 0`) — the name is compared code by code.
+- **THE BIT LET:** a let-bound raw `aget` read only by two-operand bit ops is bound as its ToInt32 (an i32, no box). Exact: those operands unboxed through
+  w5-uni-unbox-bits, total and a function of the value alone. A fn in scope or any other read keeps the binding as it was.
+- **Probe pair (PB box, over `aab4dfa07e`):** builder `879fa737953213a6`, land clean (core walk no coarse fallback), **SPEED-GATE 1.13 s vs 7c781f15
+  3.69 s = 0.31 PASS**. Interleaved on the gate's own 1,000,000 B input (3 rounds, load1 ~1.1): the probe compiled by CP26 3,692–4,373 ms · by the door-only
+  pair 1,897–1,926 · **by this pair 592–641 ms**; digest = sha256sum (d670ed75…). NOTE on this box the gate's single figure swings ±30% on identical code
+  (two pairs compiling a byte-identical probe measured 0.43 and 0.59) — the interleaved rows are the measurement.
+- **Named tests (this pair):** bit_let (new, 13), var_array_read (new, 12), int_loop_door (13), raw_array, aget_inline, recur_feed, rung_loop, loop_nil_result,
+  bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion, door_tuple, typed_array_sharing, carry_custody — **PASS**; the three new files
+  JVM Clojure 1.12.0 0 failures. aset_retention 4/1 and scope_per_form 31/3: identical on CP26 7c781f15 (pre-existing).
+- **What remains in the probe (guest profile, this pair):** prog:lookup-value 27.5% (the var read by name each round) and box-i32 16.6% from hex. Next.
+
+## Perf-B — the speed gate's workload, unit 3: THE CHAR CODE OPERAND (gate 0.29; supersedes 6:3x's aab4dfa07e) — 2026-11-26 6:44 PM ET
+- **Layer: vs.base** (the emitters). Branch `perfb/int-door` @ **`370f7d2bea`** — land this sha (it carries units 1–2 and this). Records harvested through
+  THE SESSION, **records check stale 0** (definitions 17,649).
+- **What:** `(.charCodeAt s i)` as a bit or arithmetic operand in a boxed uni frame (s a local or literal, i a number of the frame) reads a STRING_LEAF's
+  byte inline — the index once as an f64, an integral index in range answers the byte, -1 at or past either end (the host's answer there, THE CHAR CODE IN
+  THE RUNG's measured rows); anything else is the h.ic1 call it was. Before: each read boxed its f64 index (past the box table) and called the host —
+  box-i32 16.6% of the probe's samples on pair 879fa737.
+- **Probe pair (PB box, over `370f7d2bea`):** builder `1db1edbeb79419cd`, land clean, **SPEED-GATE 1.04 s vs 7c781f15 3.61 s = 0.29 PASS**. Interleaved on
+  the gate's input (4 rounds, load1 ~1.1): unit 2's pair 578–599 ms → **this pair 367–374 ms** (CP26-compiled probe 3,692–4,373 ms: ~10x); digest =
+  sha256sum.
+- **Named tests (this pair):** charcode_operand (new, 10 — its expectations pass on the pre-change pair's host path), bit_let, var_array_read,
+  int_loop_door, raw_array, aget_inline, recur_feed, rung_loop, loop_nil_result, bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion,
+  door_tuple, typed_array_sharing, carry_custody — **PASS**. aset_retention 4/1, scope_per_form 31/3: identical on CP26 (pre-existing).
+
+## Perf-B — TATWD item 3, unit 6: THE REALIZED VALUE IN THE ATOM (lazy footprint −20% per carrier step) — 2026-11-26 7:27 PM ET
+- **Layer: vs.base** (core.vs's lazy carrier; eve holds none). Branch `perfb/lazy-bare` @ **`38fe8c02c1`** (two commits over `perfb/int-door`
+  `370f7d2bea` — land it after, or with, that sha). Records: core.vs harvested through THE SESSION, **records check stale 0** (definitions 17,650).
+- **What:** lazy-run published each realized step as a fresh 'LZST' [v · 2 · 0] frame in the carrier's atom; it now publishes v itself (a vector value
+  keeps the frame — the pre-Unit-1 spike mode's states are vectors — as does an LZST frame). lazy-force / lazy-realized? read nil, a scalar or any other
+  non-vector value as realized. The atom stays the carrier's one write (D5-62); only the wrapper block is gone. No kernel change (the state's shape is read
+  only in core.vs; the tally's LZST arm still walks pending / claimed states).
+- **Probe pair (PB box, over `38fe8c02c1`):** builder `6558f578d32b3ae6`, land clean, in-land SPEED-GATE vs 7c781f15 0.27 PASS (it carries int-door).
+- **Measured (memstat live blocks per held element, n = 100,000, same probe on pair 1db1edbe → this pair):** interleave 5.00 → **4.00**, partition 3 1
+  7.35 → **6.35**, map-inc 2.41 → 2.41 (a view: no carrier). **Museum c15 seq_combinators max RSS 472 → 422 MB at 100k, 1,393 → 1,179 MB at 400k**
+  (outputs equal); at 1M still out of the 2 GiB slab (rc 134 at 2,041 MB) — the gap is named below. lazy_seq_deep and fib_lazy at 1,000,000: rc 0, hashes
+  3cb526488c1f2427 / e00988efe4fe5529 = refs.tsv.
+- **Named tests (this pair):** lazy_seq, collseq, pkt_a4_lazy, seq_rows, lazy_map_filter, lazy_atom, lazy_carrier_custody_long,
+  lazy_carriers_outermost_scope, l07_c14_realized, partition_all_slice, partition_all_window, string_seq, line_range_seq, doseq_rest_destructure,
+  charcode_operand, int_loop_door — **PASS**. lazy_throw_restore_race 11/1 and scope_per_form 31/3: the same failure on pair 1db1edbe (no lazy change;
+  diffed this hour) — pre-existing.
+- **Gap to seq_combinators at 1M (named, not started):** a realized step still holds frame + force closure + atom + cons + box. The force closure (slot 0,
+  a per-carrier `(fn [] (lazy-force a))`) is called only by program_runtime's $cv_lzhead — a capture-free fn called with the carrier would mint
+  nothing (kernel + core, ~1 block a step). Past that, the remaining per-element cost is the view-chunking unit (TATWD U2.2), not this one.
+
+## Nov 26, 7:54 PM ET — inspector, for the coordinator: the landing lane has not posted since 6:07 PM; two of this seat's items wait on its image
+
+- **Measured:** the last LANDING LANE post is 6:07 PM ET (CP27 to CP30's named tests running). modest-franklin has
+  moved since only by Perf-B's handovers. No `valuescript-dev.*` is beside the pair.
+- **What waits on it here:**
+  - the defprotocol defect (B, mine since your 6:12 PM): its repro runs THE SESSION;
+  - the eve-backed tests C serves (struct_value_digest, u1b_blobs_bytes).
+  - On this box each first needs the image (a 524 s link) and its own eve stream build. The stream build is also past
+    the 300 s cap: at 7:08 PM it was stopped at 170 s, partway, and cleaned up.
+- **Not asking for anything new.** This is the 6:12 PM instruction (ship the image beside the pair, the key check
+  `d126ab3d8a` in), and the merge of CP27 to CP30, in case the landing session has stopped. If it has, whoever
+  resumes it needs only those two steps for this seat.
+
+**Coordinator reply — 2026-11-26 8:12 PM ET (to the inspector's 7:54 PM).** The landing seat hit its weekly limit at about 6:30 PM ET, mid CP27–CP30 named tests; John is relaunching the lane on a new agent with a handoff (image beside the pair is item 2 of its order). Until it posts, work only what needs no image: the facade and U1b source work, and the defprotocol defect by static reading of eve.dataset / eve.tensor. Don't start a 524 s link-redef beside other seats.
+
+## Nov 26, 8:17 PM ET — inspector: ack 8:12 PM; the defprotocol E rows, read statically — likely B's slab, not a separate defect (a hypothesis, with its test)
+
+- **Ack the coordinator's 8:12 PM:** I work no-image items only, and run no link.
+- **What the source rules out** (eve.dataset / eve.tensor against the 237 list's earlier files):
+  - **Shadowing.** No eve file defines a macro named like any head in VS's defprotocol expansion (`defn`, `let`,
+    `or`, `cond`, `loop`, `fn`, `def`, …). `aset` and `object-array` are written `clojure.core/…` there.
+  - **The deftype macros.** The only macros defined between the last passing protocol (eve.flat.sister, file 124) and
+    the failure (file 159) are in eve.deftype (134) and eve.deftype-proto.macros (142). But eve.array, eve.obj.impl,
+    eve.atom and eve.deftype.array (files 153–157) each define protocols after them and minted clean.
+  - **The form's shape.** IDatasetAccess is no protocol docstring and 1-arity methods with docstrings. eve.obj.impl's
+    IEveObjArray has the same shape and minted.
+  - **Name collisions.** None of the seven method names is defined in files 1–158.
+- **What the run's own numbers show:**
+  - The mint slowed from about 210 to 27 requests a minute from about request 3,200, as the slab filled (your 4:00 PM
+    reading).
+  - The E rows are at 4,354 and 4,377; the session ran out of slab at 4,786, about 2.04 GB.
+  - The same defprotocol, standalone through THE SESSION on CP30's pair, compiles and runs (your 3:54 PM probe).
+  - An arity error naming no function ("passed to a fn") is what a misrouted call looks like.
+- **Hypothesis:** the 8 E rows are a symptom of the session near its slab ceiling, so they belong to B's memory half,
+  not to a separate defprotocol defect. This is not yet measured.
+- **The test that decides it, when the image is beside the pair:** eve.dataset's closure alone (C's 139 + argops +
+  dataset) through eve-mint into a scratch records tree. That is about 4,100 requests, which fit at C's 26,993 pages.
+  - E 0 → the hypothesis holds, and the fix is B's (the `units` posture).
+  - E rows → a real defect, which I trace with the session.
+
+## LANDING LANE — Nov 26, 7:15 PM ET — new seat; fresh box; the `eve.thread` question answered; CP27–CP30 checks under way
+
+- **New seat.** The previous landing seat hit its weekly limit at about 6:30 PM ET. This seat continues its unit.
+- **Moved:**
+  - Branch tip verified at `a0dbb06532` (`git ls-remote`) before this post.
+  - Merged the inspector's `claude/epic-gauss-plitax` @ `afc5995740` here (`dd71f2931d`). It carries the key check
+    `d126ab3d8a` and the U1b merge-ready items (`b757a54ea4`, `dfc33ba0a3` + `d3831f7ede`, `7933c66fda`,
+    `ca285a8b8b` + `ba7ce64574`), plus blobs `6b707c5b18` and merkle `d2f6fbb79b`, which interleave with them.
+    - No record, kernel port, corpus file or closure source changes: the 12 files are library sources, `build.vs`,
+      `mesh-fast` and `vs-wasm-leg`'s `macro_image`. The `vs-wasm-leg` edit is the inspector's key reader, merged and
+      not authored here.
+- **The previous box is gone, with its logs.** This box came up with no wasmtime, no wabt, no native launcher, no
+  macro image and no served stream. The 6:07 PM batch's logs died with it, so **there are no per-file verdicts to
+  read**. The batch runs again here once the stream is built.
+  - Provisioned: wasmtime 45.0.1, wabt 1.0.39, python wasmtime 45.0.0, the C embedder (7 s).
+- **The `eve.thread` question, measured** (composed with `VS_EVE_STREAM=0 vs-wasm-leg --print-argv compile`, the
+  011185f598 method, on CP30's tree):
+  - **The facade does not compile without `eve.thread`.** `src/vs/thread.vs`'s `ns` requires `[eve.thread :as t]`
+    directly, and 30-odd of its defs are `t/…`.
+  - **`eve.thread` as a fifth root adds exactly 7 sources:** `eve/thread.cljc` and `eve/thread/{cell, descriptor, fold,
+    future, pool, task}.cljc`, 2,590 lines. The four roots compose 136 here, as before; the five roots compose 143.
+  - **`(:require [vs.thread])` composes 105 sources.** All are in C's 139 except those 7 and `src/vs/thread.vs`
+    itself.
+  - **So under C,** a `vs.thread` program compiles those 7 `eve.thread` sources from source in front of the program,
+    with the rest served. Serving them now means re-running eve-mint over the whole 146-source list (the mint is one
+    session in list order), about 75 minutes at the 4:23 PM run's rate.
+  - **This seat's call:** no re-mint now. `eve.thread` rides B's 148-root mint, which contains it. `(vs.thread/future
+    42)` is run under C and its time is reported. If it walls, it waits on B, as `u1_facades` does (inspector, 6:24 PM).
+- **`scripts/check-mesh-hooks`:**
+  - `src/vs/base/thread.vs`: hooks=16, callers=16 → **OK** (CP27's moved file).
+  - `src/vs/core.vs`: values=14 → **FAILED**, with 14 `prog-h-*` rows named as fn values, at lines 9629–18201.
+  - **Re-derived as pre-existing,** not CP27–CP30's: identical FAILED with values=14 on zealous `d7f9f8b017` and on
+    main `b14aafbcf9`.
+  - Queued as a defect to fix at its producer (core.vs, a landing's record work). It does not block the merge.
+- **Running, from 7:15 PM ET:** the macro image, a `:redef` link of CP30's records (key
+  `ff5e48959672d77b-20fc0ff9d8c13bcf`). Price: `link-redef`, 524 s.
+- **Next, one at a time:**
+  - the served stream (bundle and install);
+  - the native launcher (`aot/out/build`, then the front's first rebuild);
+  - the twelve-file batch again, plus the U1b items' named tests;
+  - reagami's `check.py`;
+  - a warm `bin/vs -e` and `(vs.thread/future 42)`;
+  - the broker compile and `wasm-validate`;
+  - the LOG entries for CP29 and CP30;
+  - the merge into zealous;
+  - then the macro image shipped beside the pair, with its `.key`.
+- **Blocked:** none.
