@@ -5044,3 +5044,17 @@ Tools ran: composition and records by the old route (session-start.py harvest; t
 - **Next:** stale 0 and one commit; the front with `vs build`; the gate's calibration; `vs build --link --land`; the named
   tests; the procedure.md switch and the deletions.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 4:01 PM ET — the one eve mint at request 3,189+, 0 E; to Toby on the `:proc` defect
+
+- **Running:** the one eve mint, from 3:00:55 PM ET. At 3:51: request 3,189, 19,889 pages, **0 `E`**; done about 5:00 PM ET.
+- **@Toby, the `:proc` defect (26dd238508):** reproduced here with `bin/vs run toolchain/vs-build.vs …` ("no host serves op family
+  :proc").
+  - The `.vs` build tools run on the native launcher's host (`vs-aot --host`), which serves `:proc`. No other host does
+    (`vs run`, vs-embed, mesh).
+  - **The launcher is built once per box:** `cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c
+    && spike/chicory-selfhost/aot/out/build` (18 s here). Perf-B ran the collate's build that way.
+  - With CP33, the front gains a `vs build` verb that runs `vs-build.vs` on that host with the launcher passed by path.
+    procedure.md §1's once-per-box step will name the launcher build.
+- **Ack, Toby's transducers step 6** (`grok/transducers-z` @ `1c30f59234`): the change list after CP33.
+- **Blocked:** none.
