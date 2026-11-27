@@ -1021,9 +1021,9 @@
                  (if (reader-symbol? b) o (reader-accum-push (reader-accum-push o b) g))
                  (reader-accum-push (reader-accum-push lb g) g)
                  (reader-accum-push (reader-accum-push inner b) g)))
-        (make-list (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector outer)
+        (make-list (accumulator-3 (reader-symbol "let") (make-vector outer)
           (make-list (accumulator-3 (vs.reader-host/sym "loop*" nil) (make-vector lb)
-            (make-list (mx-acc-onto (accumulator-2 (vs.reader-host/sym "let" nil) (make-vector inner)) form 2 (form-count form)))))))))))
+            (make-list (mx-acc-onto (accumulator-2 (reader-symbol "let") (make-vector inner)) form 2 (form-count form)))))))))))
 
 (defn vs-loop* [form scope nsc opts]
   (vs-loop form scope nsc opts))
@@ -1615,8 +1615,8 @@
         ;; stays pending (THE DEFERRED EMIT), and a macro's callers are the compiler, never such a site. MEASURED (dev image
         ;; 9b9a2273, U2.5): without the read every later (apply (deref (var m)) …) trapped `text=user/m`; with it, `(inc 1)`.
         ;; The var last, Clojure's defmacro value (`#'user/m4`, MEASURED: the read before it still reaches the def)
-        r (vs-analyze (make-list (accumulator-4 (vs.reader-host/sym "do" nil) (mx-defmacro! form ns) (form-nth form 1)
-                                                (make-list (accumulator-2 (vs.reader-host/sym "var" nil) (form-nth form 1)))))
+        r (vs-analyze (make-list (accumulator-4 (reader-symbol "do") (mx-defmacro! form ns) (form-nth form 1)
+                                                (make-list (accumulator-2 (reader-symbol "var") (form-nth form 1)))))
                       scope ns opts)]
     (reset! def-meta-kind pk)
     (reset! def-meta-form pf)
@@ -4208,7 +4208,7 @@
                  (not (iife-ret-hint? ps))
                  (iife-args-clear? form ps)
                  (iife-body-clear? fh))
-          (make-list (mx-acc-onto (reader-accum-push (reader-accum-push (reader-accum-new) (vs.reader-host/sym "let" nil))
+          (make-list (mx-acc-onto (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "let"))
                                                      (iife-bindings form ps n))
                                   fh 2 (form-count fh)))
           nil))
@@ -4268,7 +4268,7 @@
         (and (= uname "doseq") (>= n 3) (form-vector? (form-nth form 1)) (= (form-count (form-nth form 1)) 2)
              (ls-lines-arg? (form-nth (form-nth form 1) 1) scope ns) (ls-core-name? "doseq" scope ns))
         (make-list (accumulator-3 (vs.reader-host/sym "run!" "clojure.core")
-                                  (make-list (mx-acc-onto (accumulator-2 (vs.reader-host/sym "fn" nil)
+                                  (make-list (mx-acc-onto (accumulator-2 (reader-symbol "fn")
                                                                          (make-vector (accumulator-1 (form-nth (form-nth form 1) 0))))
                                                           form 2 n))
                                   (ls-source (form-nth (form-nth form 1) 1))))
@@ -4395,7 +4395,15 @@
       ;; auto-explain QUOTES its argument (vs.macros/expand-auto-explain prints the canonical form of the form AS WRITTEN):
       ;; no walk may rewrite it first. MEASURED (lane D3, CP17 and probe pair 3a8527fe alike): F6 C9 entered it and
       ;; (auto-explain (reduce + 0 (map inc [1 2 3]))) answered C9's (let [i--vs-c9 0 …] (vs.core/prog-h-c9-site …))
-      (= nm "auto-explain")))
+      (= nm "auto-explain")
+      ;; THE THREADING MACROS' STEPS ARE NO CALLS (perf-B 2026-11-26): an x>> / x> / =>> / => / -> / some-> / some->> / cond-> /
+      ;; cond->> / as-> / doto step is a form the macro threads a value INTO, so a hook walking it as written reads a
+      ;; (reduce + 0) step as a call: F6's C9 walk rewrote it as a reduce over the collection 0 — MEASURED, CP26 7c781f15 and
+      ;; b3445dd7 alike: (x>> (range 10) (map inc) (filter even?) (reduce + 0)) threw "Don't know how to create ISeq from:
+      ;; number" (30 under VS_F5=0 or VS_F6=0). `->>` is not here: F1, F5 and F6 read it as its thread-last expansion, and
+      ;; F1 reads an x>> chain so too (f1-xthread-form?) before this list is asked
+      (= nm "x>>") (= nm "x>") (= nm "=>>") (= nm "=>") (= nm "->") (= nm "some->") (= nm "some->>")
+      (= nm "cond->") (= nm "cond->>") (= nm "as->") (= nm "doto")))
 ;; does the form hold a `->>` or `->` call outside a quoted / no-fuse form
 (defn auto-walk-has? [form]
   (if (form-list? form)
@@ -4922,6 +4930,31 @@
   (if (if (form-list? f) (> (form-count f) 1) false)
     (f1-core-head? (form-nth f 0) "->>" locals ns)
     false))
+;; PROFILE B READ AS PROFILE A (perf-B 2026-11-26): an (x>> X step…) — injest's fused threading, which vs.macros expands to
+;; (sequence (comp …)) runs (Profile B, the rewrite of the source) — has the value of its thread-last expansion: x>>
+;; changes how a chain runs, never what it answers. So F1 reads it as it reads ->> (f1-thread-last-expand) and claims the
+;; expansion when its top is a site: the chain then runs as F1's fused loop, the canonical form both profiles reach. Only
+;; an x>> the builtin names (no local, def, user macro or refer of another x>>), and only when every step is a list, a
+;; symbol or a keyword — a bare int or string step is injest.path's path lookup, which the plain thread-last spelling
+;; does not mean. A chain whose expansion's top is no site stays as written: Profile B's own fused shape.
+(defn f1-xthread-form? [f locals ns]
+  (if (if (form-list? f) (> (form-count f) 1) false)
+    (let [h (form-nth f 0)]
+      (if (if (reader-symbol? h) (if (= (reader-symbol-name h) "x>>") (nil? (reader-symbol-ns h)) false) false)
+        (and (not (f1-local? locals "x>>"))
+             (not (vs.analyzer-scope/nsc-defs-has? ns "x>>"))
+             (let [r (vs.analyzer-scope/nsc-resolve-refer ns "x>>")]
+               (or (nil? r) (= r "injest.core/x>>") (= r "injest.path/x>>")))
+             (nil? (mx-macro-for-head h ns))
+             (let [n (form-count f)]
+               (loop [i 2]
+                 (if (< i n)
+                   (let [st (form-nth f i)]
+                     (if (or (form-list? st) (reader-symbol? st) (reader-keyword? st)) (recur (+ i 1)) false))
+                   true))))
+        false))
+    false))
+(defn f1-any-thread-form? [f locals ns] (or (f1-thread-form? f locals ns) (f1-xthread-form? f locals ns)))
 ;; does the form hold a (reduce …) / (transduce …) call outside a quoted / no-fuse form — the cheap test; the walk
 ;; decides. A ->>-headed form is tested as its thread-last expansion (the threaded shape, U2.2 HOOK): the
 ;; expansion holds every subform of the chain, so a site in a step or in the seed is found the same way.
@@ -4930,7 +4963,7 @@
     (let [n (form-count form)
           h (if (> n 0) (form-nth form 0) nil)
           hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) nil)]
-      (if (if (= hn "->>") (> n 1) false)
+      (if (if (or (= hn "->>") (= hn "x>>")) (> n 1) false)
         (f1-has? (f1-thread-last-expand form))
         (if (if (nil? hn) false (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false))
           true
@@ -5159,7 +5192,7 @@
                       ks (reader-accum-new)
                       gs (reader-accum-new)
                       m 0]
-                 (let [c (if (f1-thread-form? c locals ns)
+                 (let [c (if (f1-any-thread-form? c locals ns)
                            (f1-thread-last-expand c)
                            c)
                        kd (f1-step-kind c 3 locals ns)]
@@ -5452,7 +5485,7 @@
                                  (f1-acc-from seen 0 (form-count seen)) capname)))
           (let [cur (deref f1-helpers)
                 a (if (nil? cur)
-                    (reader-accum-push (reader-accum-new) (vs.reader-host/sym "do" nil))
+                    (reader-accum-push (reader-accum-new) (reader-symbol "do"))
                     (f1-acc-from cur 0 (form-count cur)))]
             (reset! f1-helpers (make-list (reader-accum-push a (vs.macros/f6-cap-defn rf)))))
           nil))))
@@ -5538,11 +5571,11 @@
           (let [xf (vs.macros/f6-xf-spell (form-nth spec 3) (form-nth spec 4))]
             (if (or (nil? xf) (= xf "refuse"))
               nil
-              (let [c (vs.reader-host/sym "c--vs-u" nil)
+              (let [c (reader-symbol "c--vs-u")
                     step (if (= xf "none")
                            c
                            (f6u-l3 (vs.reader-host/sym "sequence" "clojure.core") xf c))
-                    slice-fn (f6u-l3 (vs.reader-host/sym "fn" nil)
+                    slice-fn (f6u-l3 (reader-symbol "fn")
                                      (make-vector (accumulator-1 c))
                                      (f6u-l2 (vs.reader-host/sym "persistent!" "clojure.core")
                                              (f6u-l4 (vs.reader-host/sym "reduce" "clojure.core")
@@ -5555,7 +5588,7 @@
                                 hint slice-fn
                                 (f6u-l3 (vs.reader-host/sym "prog-h-fold-slices-of" "vs.core") nil x)
                                 (form-nth init 1)
-                                (f6u-l3 (vs.reader-host/sym "fn" nil)
+                                (f6u-l3 (reader-symbol "fn")
                                         (make-vector (reader-accum-new))
                                         (f6u-l2 (vs.reader-host/sym "persistent!" "clojure.core") orig))))))))))))
 
@@ -5613,7 +5646,7 @@
     (if (form-list? hdef)
       (let [cur (deref f1-helpers)
             a (if (nil? cur)
-                (reader-accum-push (reader-accum-new) (vs.reader-host/sym "do" nil))
+                (reader-accum-push (reader-accum-new) (reader-symbol "do"))
                 (f1-acc-from cur 0 (form-count cur)))]
         (reset! f1-helpers (make-list (reader-accum-push a hdef))))
       nil)
@@ -5621,6 +5654,43 @@
 ;; f walked: the rewritten form, nil when nothing in it changed. Not entered: a quoted / no-fuse / ns form
 ;; (auto-walk-skip-head?), a comment, a call of a user macro (it receives its arguments as data, so a rewritten site
 ;; would change what it reads) and is / are / assert (they print their form on failure).
+;; THE TWO-ARITY REDUCE (perf-B 2026-11-26): (reduce F CHAIN) — no init — over a chain F1 reads (map / filter / remove / keep
+;; steps, a ->> or an x>> of them) is Clojure's reduce of the chain's seq: F of nothing when it is empty, its first element
+;; when it holds one, else F folded from the first element. Read as the three-arity site over a fresh seed u:
+;;   (let [f F u (vs.core/rt-accnew)]
+;;     (let [r (reduce (fn [a x] (if (clojure.core/identical? a u) x (f a x))) u CHAIN)]
+;;       (if (clojure.core/identical? r u) (f) r)))
+;; u is a block no element can be, so the first element replaces it and every later one is folded by F, in order; F is
+;; evaluated once, before CHAIN (Clojure's argument order) — a symbol F is used as written, as the three-arity site uses
+;; it. Only when that inner reduce is a site F1 takes (else nil: the form as written). MEASURED before (pair b3445dd7, PB
+;; box, n = 100,000): (->> (range n) (map sq) (filter even?) (map m) (reduce +)) 13,546 ns and 12.23 allocations an element
+;; (no site: the lazy chain) against (reduce + 0) of the same 2,286 ns and 3.76 — museum c07 map_filter_sum is spelled so
+(defn f1-reduce2 [f locals ns]
+  (if (if (= (form-count f) 3) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
+    (let [c0 (form-nth f 2)
+          c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
+      (if (nil? (f1-step-kind c 3 locals ns))
+        nil
+        (let [F (form-nth f 1)
+              sym? (reader-symbol? F)
+              fb (if sym? F (vs.reader-host/sym "f__vs-f1r" nil))
+              u (vs.reader-host/sym "u__vs-f1r" nil)
+              a (vs.reader-host/sym "a__vs-f1r" nil)
+              x (vs.reader-host/sym "x__vs-f1r" nil)
+              r (vs.reader-host/sym "r__vs-f1r" nil)
+              idq (fn [p q] (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") p q)))
+              wrap (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
+                                             (make-list (accumulator-4 (reader-symbol "if") (idq a u) x
+                                                                       (make-list (accumulator-3 fb a x))))))
+              inner (make-list (accumulator-4 (form-nth f 0) wrap u c0))
+              body (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 r inner))
+                                             (make-list (accumulator-4 (reader-symbol "if") (idq r u)
+                                                                       (make-list (accumulator-1 fb)) r))))
+              seed (make-list (accumulator-1 (vs.reader-host/sym "rt-accnew" "vs.core")))
+              binds (if sym? (make-vector (accumulator-2 u seed)) (make-vector (accumulator-4 fb F u seed)))
+              g (make-list (accumulator-3 (reader-symbol "let") binds body))]
+          (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false) g nil))))
+    nil))
 (defn f1-walk [f locals ns top]
   (cond
     (form-list? f)
@@ -5632,13 +5702,16 @@
       (if (or (= n 0)
               (if (nil? hn)
                 false
-                (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is")
-                    (= hn "are") (= hn "assert")))
+                (or (if (auto-walk-skip-head? hn) (not (f1-xthread-form? f locals ns)) false)
+                    (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
               (if (reader-symbol? h)
                 (not (nil? (mx-macro-for-head h ns)))
                 false))
         nil
-        (let [fi (f1-into-form f locals ns)
+        (let [r2 (f1-reduce2 f locals ns)]
+         (if (not (nil? r2))
+          (f1-walk r2 locals ns top)
+          (let [fi (f1-into-form f locals ns)
               site0 (if (nil? fi) (f1-site f locals ns) nil)
               site (if (nil? site0)
                      nil
@@ -5660,9 +5733,13 @@
             (if (f1-thread-form? f locals ns)
               ;; the threaded shape: walk the expansion; nil (no site in it) leaves the form as written
               (f1-walk (f1-thread-last-expand f) locals ns top)
-              (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
-                (if (nil? acc) nil (make-list acc)))))
-            (f1-emit site locals ns top f)))))
+              (if (f1-xthread-form? f locals ns)
+                ;; x>> (PROFILE B READ AS PROFILE A): the expansion only when its top is a site — else x>> as written
+                (let [e (f1-thread-last-expand f)]
+                  (if (nil? (f1-site e locals ns)) nil (f1-walk e locals ns top)))
+                (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
+                  (if (nil? acc) nil (make-list acc))))))
+            (f1-emit site locals ns top f)))))))
     (form-vector? f)
     (let [acc (f1-walk-kids f locals ns top)]
       (if (nil? acc) nil (make-vector acc)))
@@ -6268,7 +6345,7 @@
                 (make-list (reader-accum-push
                              (reader-accum-push
                                (reader-accum-push (reader-accum-new)
-                                                  (vs.reader-host/sym "do" nil))
+                                                  (reader-symbol "do"))
                                (vs.macros/f6-cap-defn rf))
                              wrapped)))))))))
 
@@ -8117,8 +8194,8 @@
                           (accumulator-6 (vs.reader-host/sym "prog-h-c9-site" "vs.core") code
                                          (if (nil? rf) nil (f6-c9-walked rf cx)) (form-nth ch 2)
                                          (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
-                          (make-list (accumulator-3 (vs.reader-host/sym "fn" nil) (make-vector (reader-accum-new)) redo))))]
-    (make-list (accumulator-3 (vs.reader-host/sym "let" nil)
+                          (make-list (accumulator-3 (reader-symbol "fn") (make-vector (reader-accum-new)) redo))))]
+    (make-list (accumulator-3 (reader-symbol "let")
                               (make-vector (if (nil? init)
                                              (accumulator-2 b (f6-c9-walked (form-nth ch 0) cx))
                                              (accumulator-4 i (f6-c9-walked init cx) b (f6-c9-walked (form-nth ch 0) cx))))
@@ -8408,7 +8485,7 @@
                    w2
                    (make-list (reader-accum-push (loop [i 0
                                                         a (reader-accum-push (reader-accum-new)
-                                                                             (vs.reader-host/sym "do" nil))]
+                                                                             (reader-symbol "do"))]
                                                    (if (< i (form-count fresh))
                                                      (recur (+ i 1)
                                                             (reader-accum-push a
@@ -14655,8 +14732,8 @@
   (let [nm (form-nth form 1)
         arities (mx-defmacro-arities form ns)]
     (mx-register! (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nm)) arities)
-    (make-list (accumulator-3 (vs.reader-host/sym "def" nil) nm
-      (make-list (loop [i 0 a (accumulator-2 (vs.reader-host/sym "fn" nil) nm)]
+    (make-list (accumulator-3 (reader-symbol "def") nm
+      (make-list (loop [i 0 a (accumulator-2 (reader-symbol "fn") nm)]
                    (if (< i (form-count arities))
                      (let [ar (form-nth arities i) ps (form-nth ar 0)]
                        (recur (+ i 1)
@@ -14962,8 +15039,8 @@
                        (cond (>= i n) a
                              (form-map? (form-nth f i)) (reader-accum-push a (form-nth f i))
                              :else (recur (+ i 1) (reader-accum-push a (mx-defmacro-arity (form-nth f i)))))))
-        v (make-list (accumulator-2 (vs.reader-host/sym "var" nil) nm))]
-    (make-list (accumulator-4 (vs.reader-host/sym "do" nil)
+        v (make-list (accumulator-2 (reader-symbol "var") nm))]
+    (make-list (accumulator-4 (reader-symbol "do")
                               (make-list decl)
                               (make-list (accumulator-3 (vs.reader-host/sym "." nil) v
                                                         (make-list (accumulator-1 (vs.reader-host/sym "setMacro" nil)))))
@@ -14982,7 +15059,7 @@
         (if (nil? body)
           (vs-compile-error! (str "definline " (reader-symbol-name (form-nth form 1)) ": its template must be a syntax-quote"
                                   " over its params — the compiler evaluates no template (THE MACRO EVALUATOR is deleted, U2.5)"))
-          (make-list (reader-accum-push (reader-accum-push (mx-acc-onto (accumulator-1 (vs.reader-host/sym "defn" nil))
+          (make-list (reader-accum-push (reader-accum-push (mx-acc-onto (accumulator-1 (reader-symbol "defn"))
                                                                         form 1 i)
                                                            args)
                                         (form-nth body 0))))))))
@@ -15064,7 +15141,7 @@
             (if (and (not (nil? dk)) (form-list? r) (> (form-count r) 2) (mx-sym-named? (form-nth r 0) "def")
                      (reader-symbol? (form-nth r 1)))
               (mx-fold-defn-named x r (= dk "defn-"))
-              (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) r))))
+              (make-list (accumulator-2 (reader-symbol "quote") r))))
           nil))
       nil)))
 ;; a quoted (defn …) / (defn- …) folded: Clojure's defn expansion names its def with the defn's metadata — :arglists
@@ -15086,14 +15163,14 @@
   (let [mf (defn-meta-form x private?)   ;; (clojure.core/merge {:arglists (quote …)} …): each map quoted, as data
         qm (loop [i 1 a (accumulator-1 (vs.reader-host/sym "merge" "clojure.core"))]
              (if (< i (form-count mf))
-               (recur (+ i 1) (reader-accum-push a (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (form-nth mf i)))))
+               (recur (+ i 1) (reader-accum-push a (make-list (accumulator-2 (reader-symbol "quote") (form-nth mf i)))))
                a))]
     (make-list (accumulator-4 (vs.reader-host/sym "list*" "clojure.core")
-                              (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (form-nth r 0)))
+                              (make-list (accumulator-2 (reader-symbol "quote") (form-nth r 0)))
                               (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
-                                                        (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (form-nth r 1)))
+                                                        (make-list (accumulator-2 (reader-symbol "quote") (form-nth r 1)))
                                                         (make-list qm)))
-                              (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (mx-list-from r 2)))))))
+                              (make-list (accumulator-2 (reader-symbol "quote") (mx-list-from r 2)))))))
 
 ;; ══ SYNTAX-QUOTE, as Clojure's reader expands it (UP1 D3) ════════════════════════════════════════════════════════
 ;; `x expands to the form that builds x: a symbol to (quote <resolved>) — a special form or & bare, foo# a gensym shared
@@ -15200,7 +15277,7 @@
     (sq-unquote? form) (form-nth form 1)
     (sq-splice? form) (mx-err "splice not in list")
     (sq-nested? form) (sq-expand (sq-expand (form-nth form 1) scope ns (reader-accum-new)) scope ns gs)
-    (reader-symbol? form) (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (sq-symbol form scope ns gs)))
+    (reader-symbol? form) (make-list (accumulator-2 (reader-symbol "quote") (sq-symbol form scope ns gs)))
     ;; THE COLLECTIONS, AS CLOJURE'S READER WRITES THEM (LispReader.SyntaxQuoteReader.syntaxQuote, 1.12.0 :1089-1117; the
     ;; macro lane, 2026-11-17): a list is `(seq (concat part…))` — every element its own `(list x)` part, a splice its
     ;; form (sqExpandList) — and never a `(list …)` call, so its value is a seq as Clojure's is; a vector `(apply vector
@@ -15219,7 +15296,7 @@
     (form-map? form)
       (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-map" "clojure.core") (sq-concat form scope ns gs)))
     (or (string-form? form) (keyword-form? form) (__vs-isNumberForm form) (vs.core/rt-char? form)) form
-    :else (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) form)))))
+    :else (make-list (accumulator-2 (reader-symbol "quote") form)))))
 ;; does x hold a syntax-quote anywhere (so sq-normalize has something to expand)
 (defn sq-has? [x]
   (cond
