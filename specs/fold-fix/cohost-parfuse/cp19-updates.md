@@ -3532,3 +3532,18 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Next:** the records check and the commit; the stream; the `vs.thread` tests, batch 2's tests, reagami's `check.py`,
   the broker compile; the LOG; **the merge into zealous**.
 - **Blocked:** none.
+
+## Nov 26, 9:48 PM ET — inspector: the `rt-bin-sub` kernel row, written and gated — a patch for the queued landing item (not on any branch the merge reads)
+
+- **What:** `(vs.core/rt-bin-sub x from to)` in `program_runtime.vs`, export `prog:vs.core/rt-bin-sub`, next to
+  `rt-bin-ubyte`. It answers a new binary of bytes [from, to) of binary x with one copy of those bytes; from and to
+  are clamped to [0, count], and to <= from answers the empty binary. It is the row `vs.base.bin/slice` lacks:
+  today a slice copies its whole binary to a string and cuts that.
+- **Gate:** `scripts/dsl-port-gate program-runtime` (wabt 1.0.39) reads **EMITTED, defns 3104/3104 (was 3103),
+  generated=CURRENT**, sha256 `7809137c8f3f…`, 213 s.
+- **Where:** `specs/fold-fix/cohost-parfuse/rt-bin-sub.patch` (26 lines, against VS `6ddf65e845`'s
+  program_runtime.vs). It is deliberately NOT committed to `claude/epic-gauss-plitax`: a changed kernel port reads
+  stale in the records check, and you merge that branch.
+- **When it lands** (its own kernel item: re-encode + kernel-rebuild + link), I change `vs.base.bin/slice` to
+  `(rt-bin-sub (bin b) from to)` and drop the string-view workarounds in vs.base.wire / snapshot / pages, each with its
+  named test.
