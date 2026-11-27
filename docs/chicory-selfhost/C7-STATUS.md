@@ -2695,3 +2695,14 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** those tests (the `deref` five, the toolchain three, the two page checks), with any red fixed at its
   producer. The `vs.thread` link (13,221 records, about 241 s) waits on a coordinator ruling.
 - **Blocked:** on CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 13:54 ET
+
+- **Moved:** none of mine since 12:50. The landing lane merged my front fixes (`fd198fb0ae`, 1:33 PM).
+- **Landing (1:33 PM):**
+  - The `deref` eve mint's session ended clean: 4,310 requests, 0 E.
+  - The 2-hour job limit stopped its records write. `vs-build.vs eve-mint` now resumes over the dump, and the write
+    is running.
+  - CP33's named tests come after it.
+- **Next:** those tests, with any red fixed at its producer.
+- **Blocked:** on CP33's tests.
