@@ -2,19 +2,16 @@ vs-record 1
 name vs.analyzer/f1-xf-steps
 source src/vs/analyzer.vs
 span sha256:98c1e5973f3f518094df8d33c9e2ae6b711c8f08c53ad9fa77cfd3c5aac2ad15 788
-module fn fn.wasm sha256:896ab8668915e451b5b9eb860ffd32c2638a9f8d6c2cdd2f59004b91667cf90a 3638 kind=1
-leaf fn 0 "vs.analyzer/f1-step-kind"
+module fn fn.wasm sha256:bc917ce78f36bb7ca3e471429220a2a3244f8bb428e5ae03b714c5093852c74c 1896 kind=1
+leaf fn 0 "vs.analyzer/f1-step-kind-x"
 leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
-leaf fn 3 "js-nth"
-leaf fn 4 "take-while"
-leaf fn 5 "vs.analyzer/f1-core-head?"
-leaf fn 6 "comp"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/make-vector"
-leaf fn 10 "vs.analyzer/accumulator-2"
-leaf fn 11 "vs.analyzer/accumulator-1"
-inline vs.analyzer/f1-step-kind-x
+leaf fn 2 "js-nth"
+leaf fn 3 "comp"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "vs.analyzer/accumulator-1"
 layout value
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

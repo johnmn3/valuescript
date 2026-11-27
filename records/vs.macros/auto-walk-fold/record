@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/auto-walk-fold
 source src/vs/macros.vs
-span sha256:c7455c266ec3552eede6c6fd18927dd457219f0a15148d335a3c22eb62d6b5ff 4193
-module fn fn.wasm sha256:ff14177d4740cad46ec908204113bfb28d75caf536114dd13845276046b866e3 17269 kind=1
+span sha256:de9b3945d7e6e6b2ac01603328448e2e4fcce334fbbf367a5b6df92bcd1d03a2 4602
+module fn fn.wasm sha256:561da03bd93ac53fe4863c1360a0d39a81cd03e1fd54b36ccb8de6ea746dd819 17500 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -18,40 +18,51 @@ leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "s"
 leaf fn 13 "rp"
 leaf fn 14 "vs.macros/-strict-eq"
-leaf fn 15 "vs.macros/-f1-beta"
-leaf fn 16 "g"
-leaf fn 17 "_"
-leaf fn 18 "fp"
-leaf fn 19 "vs.macros/-vec6"
-leaf fn 20 "reduce2"
-leaf fn 21 "h"
-leaf fn 22 "if"
-leaf fn 23 "rt-indexed?"
-leaf fn 24 "vs.core"
-leaf fn 25 "vs.form-runtime/makeList"
-leaf fn 26 "vs.macros/-f1-arm2"
-leaf fn 27 "let"
-leaf fn 28 "rt-range-parts"
-leaf fn 29 "vs.macros/-f1-armc"
-leaf fn 30 "vs.macros/-f1-arm3"
-leaf fn 31 "lp"
-leaf fn 32 "prog-h-line-parts"
-leaf fn 33 "r"
-leaf fn 34 "transduce"
-leaf fn 35 "vs.macros/-f1-apply"
-leaf fn 36 "vs.macros/-f1-source"
-leaf fn 37 "vs.macros/-f1-bindings"
-leaf fn 38 "vs.macros/-f1-expansions"
-leaf fn 39 "vs.macros/-acc-push"
-leaf fn 40 "vs.macros/-acc0"
-leaf fn 41 "vs.macros/-make-vector"
-leaf fn 42 "vs.macros/-f1-helper"
+leaf fn 15 "map-indexed"
+leaf fn 16 "vs.macros/-f1-beta"
+leaf fn 17 "g"
+leaf fn 18 "_"
+leaf fn 19 "fp"
+leaf fn 20 "vs.macros/-vec6"
+leaf fn 21 "reduce2"
+leaf fn 22 "take"
+leaf fn 23 "take-nth"
+leaf fn 24 "st"
+leaf fn 25 "h"
+leaf fn 26 "if"
+leaf fn 27 "rt-indexed?"
+leaf fn 28 "vs.core"
+leaf fn 29 "vs.form-runtime/makeList"
+leaf fn 30 "vs.macros/-f1-arm2"
+leaf fn 31 "let"
+leaf fn 32 "rt-range-parts"
+leaf fn 33 "vs.macros/-f1-armc"
+leaf fn 34 "vs.macros/-f1-arm3"
+leaf fn 35 "greater-than"
+leaf fn 36 "lp"
+leaf fn 37 "prog-h-line-parts"
+leaf fn 38 "r"
+leaf fn 39 "vs.macros/-f1-t"
+leaf fn 40 "transduce"
+leaf fn 41 "vs.macros/-val-eq"
+leaf fn 42 "vs.macros/-sym"
 leaf fn 43 "vs.macros/-vec2"
+leaf fn 44 "vs.macros/-vec1"
+leaf fn 45 "vs.macros/-f1-apply"
+leaf fn 46 "vs.macros/-list3"
+leaf fn 47 "vs.macros/-f1-source"
+leaf fn 48 "vs.macros/-f1-bindings"
+leaf fn 49 "vs.macros/-f1-expansions"
+leaf fn 50 "vs.macros/-acc0"
+leaf fn 51 "vs.macros/-acc-push"
+leaf fn 52 "vs.macros/-make-vector"
+leaf fn 53 "vs.macros/-f1-helper"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc1
 inline vs.macros/-acc3
+inline vs.macros/-f1-counted?
 inline vs.macros/-f1-t
 inline vs.macros/-f1-tj
 inline vs.macros/-list2
@@ -61,8 +72,6 @@ inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-val-eq
-inline vs.macros/-vec1
 inline vs.macros/-vec2
-inline vs.macros/-vec4
 layout value
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

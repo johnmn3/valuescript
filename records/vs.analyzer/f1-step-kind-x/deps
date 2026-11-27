@@ -8,3 +8,4 @@ reader-symbol?
 vs.analyzer/f1-core-head?
 vs.analyzer/f1-step-kind
 vs.macros/defn-core
+vs.macros/or-core
