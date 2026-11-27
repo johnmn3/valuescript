@@ -51,9 +51,10 @@
 (deftest the-checked-step-reads-a-long-by-its-kind
   (testing "a Long past i32 (a FLOAT64 box, the tower's kind 0) is a Long; a Double, and a Long past the bound, are not"
     (is (vs.core/prog-h-c9-small? 9000000000 62))
-    ;; computed, not read: the product is a FLOAT64 box (rt-nkind 0); the literal above is read into another box
-    (is (vs.core/prog-h-c9-small? (* 3000000 3000) 62))
-    (is (vs.core/prog-h-c9-small? (- (* 3000000 3000)) 62))
+    ;; computed at run time, not read: the product is a FLOAT64 box (rt-nkind 0); the literal above, and a product of two
+    ;; literals the compiler folds, land in another box (pair d04ecdf4 passed both while MESH7's run-time product failed)
+    (is (vs.core/prog-h-c9-small? (* 3000000 (count (range 3000))) 62))
+    (is (vs.core/prog-h-c9-small? (- (* 3000000 (count (range 3000)))) 62))
     (is (not (vs.core/prog-h-c9-small? 9000000000000000000 62)))
     (is (not (vs.core/prog-h-c9-small? 3.0 62))))
   (testing "core's checked slice over a range slice and over Longs past i32: the partial, no deopt"
