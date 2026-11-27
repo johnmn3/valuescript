@@ -5011,3 +5011,19 @@ Tools ran: composition and records by the old route (session-start.py harvest; t
   4. **THE LINK,** read and measured for a split by its runs.
   - Written into BUILD-CUTOVER §5c with the baseline first.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 3:21 PM ET — the one eve mint at request 2,220 of 4,310, 0 E; the parallel-build unit written
+
+- **Moved:**
+  - The collated session image: VALID 19,483,370 B, sha `d8eccb8ef860d88c`, unresolved callees and arm check CLEAN (14 min).
+  - `7898926863`: BUILD-CUTOVER §5d, the build at full parallel speed. It covers what is serial today and why (read in
+    the tools: the records tools are one sequential pass on one thread; the eve order binds macro definitions only; THE
+    LINK is one kernel pass over one arena, to be profiled before any split), the parallel form per leg, and the order
+    with the baseline first.
+- **Running:** the one eve mint (`vs-build.vs eve-mint`, resumable), from 3:00:55 PM ET, in that image, the `deref` patch
+  staged (4,310 requests). At 3:21: request 2,220, 11,409 pages, **0 `E`**.
+  - No heavy job runs beside it: the last session took 6,801 s against the 7,200 s job limit, and the resume covers only
+    the write.
+- **Next:** stale 0 and one commit (the collates' merges, the records, the patch); the front with `vs build`; the gate's
+  calibration; `vs build --link --land`; the named tests; the procedure.md switch and the deletions.
+- **Blocked:** none.
