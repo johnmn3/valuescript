@@ -1,0 +1,42 @@
+(ns c9-fused-slice-test
+  "C9's split reduce with THE FUSED SLICE (analyzer.vs f6-c9-slice-form, core.vs prog-h-c9-site-s): a checked + / * site's
+   slices run F1's fused loop over each slice, the checked step spelled inline; and the emitter arms that keep that loop in
+   the rung (jit_wasm.vs THE RUNG-BOUND LET, THE ARM THAT NEVER RETURNS, THE LONG IS AN INT). Every site here has a source
+   of 234 elements or more (two slices at the 117-element floor) so a box with two cores or more splits it; every expected
+   value is JVM Clojure 1.12.0's for the same form — the split, a deopt and its rerun change how a site runs, never what it
+   answers."
+  (:require [clojure.test :refer [deftest is testing]]))
+
+(defn- sq-sum [n] (reduce + 0 (map #(mod % 1000003) (filter even? (map #(* % %) (range n))))))
+(defn- sq-sum-t [n] (->> (range n) (map #(* % %)) (filter even?) (map #(mod % 1000003)) (reduce + 0)))
+(defn- prod [n] (reduce * 1 (map #(if (zero? (mod % 50)) 2 1) (range n))))
+(defn- wide [n] (reduce + 0 (map #(if (even? %) 5000000000000000000 -5000000000000000000) (range n))))
+(defn- halves [n] (reduce + 0 (map #(/ % 2.0) (range n))))
+(defn- kept [n] (reduce + 0 (keep #(when (odd? %) (* 3 %)) (remove #(zero? (mod % 7)) (range n)))))
+(defn- two [n] (reduce + (map inc (range n))))
+(defn- bl [n] (loop [i 0 acc 0] (if (< i n) (let [y (let [p i] (* p p))] (recur (inc i) (+ acc (let [q y] (mod q 7))))) acc)))
+(defn- guarded-sum [n]
+  (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (< i 100000) (+ acc (* i i)) (throw (ex-info "too far" {})))) acc)))
+
+(deftest the-split-answers-the-serial-answer
+  (is (= 24935791307 (sq-sum 100000)))
+  (is (= 24935791307 (sq-sum-t 100000)))
+  (is (= 166167000 (sq-sum 1000)))
+  (is (= 644139 (kept 1000)))
+  (is (= 500500 (two 1000))))
+
+(deftest the-checked-product
+  (is (= 64 (prod 300))))
+
+(deftest a-deopt-reruns-the-written-form
+  (testing "an element outside (-2^62, 2^62): the serial sum, exact"
+    (is (= 0 (wide 300))))
+  (testing "a Double element: the written form's Double sum"
+    (is (= 22425.0 (halves 300)))))
+
+(deftest the-rung-arms
+  (testing "a let whose bindings are rung values, in a binding's init"
+    (is (= 2001 (bl 1000))))
+  (testing "an if arm that never returns"
+    (is (= 332833500 (guarded-sum 1000)))
+    (is (= "too far" (try (guarded-sum 100001) (catch Exception e (ex-message e)))))))

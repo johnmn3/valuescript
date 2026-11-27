@@ -18947,7 +18947,13 @@
     ;; the partial crosses to the combining thread boxed: [] for a slice that met no element (code 0's NONE, tested
     ;; here on the thread that made it), [r] otherwise
     (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
-(defn prog-h-c9-site [code rf xf init coll rerun]
+;; THE FUSED SLICE (perf-B 2026-11-27; Profile A and the C9 split married at the site): sl, when the analyzer wrote one
+;; (f6-c9-slice-form, codes 1 / 2 only), is the slice's reduction as SOURCE — (fn [s] (reduce STEP SEED <the stages over
+;; s>)), STEP the checked + / * spelled inline — so F1 fuses it into one loop over the slice (a range slice by
+;; arithmetic, in the rung) instead of the stage closures prog-h-c9-slice composes per element. Its deopt is the same
+;; prog-h-fold-deopt! throw, so the site's protocol (a deopt anywhere reruns the written form) is unchanged. A file slice
+;; keeps prog-h-c9-slice (its fold is the file reader's)
+(defn prog-h-c9-site-s [code rf xf init coll rerun sl]
   (let [slices (prog-h-fold-slices-of (rt-nil) coll)
         acc0 (if (< code 6) init (prog-h-c9-seed code))]
     (if (< (rt-vcount slices) 2)
@@ -18955,9 +18961,12 @@
       (if (if (< code 3) (if (= code 0) false (if (rt-ident? init :vs.fold/none) false (not (prog-h-c9-small? init (if (= code 2) 31 62))))) false)
         (rerun)
         (let [r (prog-h-fold-site (fn [a p] (prog-h-c9-comb code rf a p))
-                                  (fn [s] (prog-h-c9-slice code rf xf s))
+                                  (if (rt-nil? sl)
+                                    (fn [s] (prog-h-c9-slice code rf xf s))
+                                    (fn [s] (if (file-slice-desc? s) (prog-h-c9-slice code rf xf s) (prog--vector--1 (rt-call1 sl s)))))
                                   slices acc0 rerun)]
           (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r))))))
+(defn prog-h-c9-site [code rf xf init coll rerun] (prog-h-c9-site-s code rf xf init coll rerun (rt-nil)))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract
