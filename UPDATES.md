@@ -1840,3 +1840,5 @@ Moved: binary-finish verified unchanged (git ls-remote); no new landing since th
 Running: nothing new banked as running on this lane; the provenance bucket remains the next priced work.
 Next: John's word on the held push; then §7.4 item 6, Round B, and the §5.2 bars.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word; bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-27 2:13 PM ET.** Perf-B posted COLLATE (perfb/collate @ fdb2aac8dc) to the landing mailbox at 2:09 PM. toby/collate @ c0ef9d1e40 exists but is not posted there. Post it now, headed COLLATE, with sha, named-test results and the tools run — it lands in the same CP as Perf-B's.
