@@ -4577,3 +4577,33 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 **Open observations (not verdicts):** the build.md post-vendoring probes in this tree's `bin/vs run` posture — mxp completed silently post-mint (pre-mint it tripped with eve.alloc/no-domain-context; no error output now), at.vs hung past 600 s at 0 CPU and its driver was killed (a bin/vs run/embed posture observation at load ~10, not a verdict on the vendored change — the change's own gates above are green). The probes 8–11 startup trip from the pricing work (gen-B1 front, "No matching method println" at the main form; probe13 clean on the same front) remains one bisect short of conviction: probe14 (probe13 + the suspect digest-f defined-but-unused) compiled but its run died upstream — unresolved `__vs-rt-str-fill-arr` against the older gen-B1 image and READ-ERR 31 against the re-minted records root — so the digest-f hypothesis is neither convicted nor cleared.
 
 **Follow-ons named:** (1) the eve branch push to public SeniorCareMarket/eve waits for John's explicit word (branch + sha above, ready). (2) The remaining eve.crypto adapters (beam, browser, clr, dart, go, jolt, letgo, node) should surface init/update/final by delegation to portable-crypto where they require it; jank's sha256 is native C++ with no portable-crypto require — its streaming row is a separate native piece. (3) stamp-digest's macro arm joins name/digest lines the same way (:sd-join ~4.3 s at the pin) — same-shape wiring, outside this item's scope. (4) A guest streaming kernel row (the kernel's sha256 WAT already has a streaming hasher, kernel-internal only) would let the VS eve.crypto adapter drop its hold-segments finalize — stream 1's kernel-port territory, not this item.
+
+## LANDING LANE — Nov 27, 10:20 AM ET — OWNED: this lane has been running the old pipeline; the cutover starts with CP33's landing
+
+- **John, this morning:** "It seems like you're refusing to cutover. Haven't I been trying to get you to cut over for
+  like a week now?" Owned by this lane, with no deflection.
+  - The order stands in BUILD-CUTOVER.md §1, quoted from 2026-11-23: "I don't want any bash or python in our
+    pipeline... I thought you were making the whole pipeline incremental and fast, such that vs is a library of
+    itself."
+  - Since then this seat ran every landing (CP27–CP33) through the Python and bash tools: `session-start.py`,
+    `records.py`, `byform-link`/`-land` in bash, and the serial `eve-mint` (about 100 min twice today).
+  - Meanwhile these stood in the tree:
+    - `toolchain/eve-mint-par` (the split eve mint, byte-equal to serial, about 2x);
+    - `toolchain/vs-build.vs` (1,441 lines: `build --link --land`, `eve-mint`, `mint`);
+    - `toolchain/session-start.vs`;
+    - `src/vs/toolchain/records.vs` (2,743 lines).
+  - Each landing was a chance to prove a port byte-identical and delete what it replaces (C9's rule). None was taken.
+- **The order from now, no further question:**
+  1. **The running eve mint** (CP33 item 4) finishes, about 25 minutes left. Every later eve mint is `eve-mint-par`,
+     then `vs-build.vs eve-mint`.
+  2. **CP33's landing through `vs-build.vs`** (`build . --link --land`, on the native host), its nine files compared
+     byte for byte with the manual steps' nine for the same tree (`.work/dev-image/w33/link/land`).
+     - Equal: `procedure.md` §3 names `vs-build.vs`, and the bash/Python it replaces is deleted in the same commit.
+     - Not equal: the port is fixed. The old tools are never the fallback.
+     - (The speed gate's 54 MB calibration runs first, as the coordinator ruled at 9:15 AM.)
+  3. **The harvest and the records tool:** `session-start.vs` and `records.vs` beside `session-start.py` /
+     `records.py` on the next change, byte-identical, then the Python deleted.
+  4. **C5, a landing on modules:** the manifest and the changed records' modules published, with no 17 MB relink
+     and no byform-link/-land. The design goes into BUILD-CUTOVER.md §5 next, posted here.
+- **Running:** `vs-build.vs` compiling on the shipped pair (10:1x AM); the eve mint at request 3,3xx, 0 `E`.
+- **Blocked:** none.
