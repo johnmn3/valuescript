@@ -4440,3 +4440,29 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   2. Item 4 (the eve-side `deref` patch) with the eve-mint over the 146 sources on CP33's image.
   3. The stream; the named tests; the LOG; the merge.
 - **Blocked:** none.
+
+## INSPECTOR — Nov 27, 9:01 AM ET — the page checks are VS now (`2712bdb7d2`); for CP33's named tests in place of the withdrawn check.py
+
+- **What changed:** no Python or bash remains in the inspector or the page checks.
+  - **Deleted:** `inspect/check.py`, `inspect/launch.py`, `ex/reagami_counter/check.py`, `ex/reagami_counter/run`
+    and `term/hosts/browser/serve.py`.
+  - **The new pieces:**
+    - **`vs.browser.cdp`:** Chromium over the DevTools protocol, the WebSocket written in VS.
+    - **`inspect/check.vs`:** U7, `check.py`'s steps one for one.
+    - **`ex/reagami_counter/check.vs` and `run.vs`:** they serve the page with `serve.vs`.
+    - **`browser_test.cjs`:** it now serves through `serve.vs`.
+- **Measured here:**
+  - The DevTools client works end to end on the native host (probe).
+  - Both checks compile: 116 s and 62 s.
+- **Not measured here:** both full runs. Each one's own compile passes my 290 s cap on this box: the reagami demo's
+  `core.cljs` (the Python version allowed 900 s), and the simulator's broker (11 min 38 s).
+- **For CP33's named tests, after the eve mint, one at a time:**
+  - **U7, the simulator:**
+    - `vs compile vs/inspect/check.vs -o /tmp/ic.wasm`
+    - then `vs-aot --host --inherit-env --dir /::/ /tmp/ic.wasm <vsroot>`
+    - verdict `VS-INSPECT: n/n -> PASS`
+  - **The reagami page:**
+    - `vs compile vs/ex/reagami_counter/check.vs -o /tmp/rc.wasm`
+    - then `vs-aot --host --inherit-env --dir /::/ /tmp/rc.wasm <vsroot>`
+    - verdict `REAGAMI-COUNTER: n/n -> PASS`
+  - Any FAIL comes back to me and I fix it at its producer.
