@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-f1-arm3
 source src/vs/macros.vs
-span sha256:d91fda960053d33248a147d8601179c8f706530ad06a804c71f096d1db50702e 420
-module fn fn.wasm sha256:6aba2fd9ca8b2f8fe3bfee188e7878e85072a5476edf32857ae685755f0c2265 4168 kind=1
+span sha256:18eca8e912c3ea6c475746c8e50ee3386f237279236c7084a79f43fa08a4abe6 495
+module fn fn.wasm sha256:edff01213bc4648118525107c1cdbc490b3cbe0a6ee03773f5aa603ffbfa8625 4206 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "c"
 leaf fn 2 "__f"
@@ -27,6 +27,7 @@ leaf fn 20 "vs.form-runtime/makeVector"
 leaf fn 21 "next"
 leaf fn 22 "vs.macros/-f1-body"
 leaf fn 23 "vs.macros/-f1-exit"
+leaf fn 24 "vs.macros/-f1-head"
 inline vs.macros/-core-sym
 inline vs.macros/-f1-t
 inline vs.macros/-list2
@@ -35,4 +36,4 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec2
 layout value
-minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

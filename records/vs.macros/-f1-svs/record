@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/-f1-svs
+source src/vs/macros.vs
+span sha256:e1591098c57a941487fa04fcb4009619a78992d31c86a9bca2610636f11bb28c 88
+module fn fn.wasm sha256:a063339392568781b4678e034c93be9416a0c79755ac650c71a7396f4c85fe69 1081 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.kernel-collections/reader_accum_new"
+leaf fn 3 "vs.form-runtime/isVector"
+leaf fn 4 "vs.form-runtime/isList"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "vs.form-runtime/makeVector"
+inline vs.macros/-f1-sts
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
