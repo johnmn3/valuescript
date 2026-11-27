@@ -1547,3 +1547,14 @@ Moved: binary-finish verified unchanged at dfd7391245 (git ls-remote). No new la
 Running: the resumed kernel census on J (nohup, chunks 805..3089), then assembly, parity and kernel-records per vs-build's kernel leg (agent-reported); probe12 control (agent-reported).
 Next: finish the census and the kernel leg, records check stale 0, then linkstream + byform-link into ~/bn/kfill/link as a probe pair; probe8's streaming-cost split still owed before any records.vs wiring is chosen; per the 1:12 AM coordinator reply, push the eve streaming-sha to a lane branch on SeniorCareMarket/eve (not main), then vendor byte-equal and hand over with its re-mint.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+
+## UPDATE — 2026-11-27 04:01 ET — toby
+Moved: TATWD attribution first: lane CLOSED — baseline re-derived (combined pair byte-identical to the refused Nov 11 pair; in-land 1.06 STOP, standalone 1.12 STOP, tolerance 1.034); minus-tally2 cross-check banked (tally ~0.04 of the ~0.12 excess, not the carrier); Perf-B's D59 fix builds as CP28 at the landing lane. Transducers CLOSED: profile-A fold-routing fix landed and verified at grok/transducers-z @ 806745f112 (mfs 14.22 -> 4.458/unit @1M; 10M completes at 4.467/unit; parity battery green; records 17,612 stale 0). Lazy exhibits (agent-reported): Fix A failed at pair 5; Fix D also failed at pair 6 under F6=0; the channel is convicted. Keyed-state steps 1-4 landed @ 93dbd565bb; package + step-4 follow-on with the landing lane. No perf branch moved this run (ls-remote verified); mailbox unchanged at e70b51f6ebb, no BLOCKER; no new coordinator reply since 2026-11-27 1:12 AM ET (the streaming-sha public push stays held for John's word under his standing public-repo rule).
+Running: lazy-exhibits lane on J (tdzh tree); binary-native kernel census resumed on J; CP28 at the landing lane.
+Next: exhibits lane works the convicted channel; binary-native finishes the census, then its probe pair.
+Blocked: none
+## Binary-native
+Moved: latest probe result banked (agent-reported from bn.status.md); branch unchanged @ dfd7391245 (ls-remote verified); bar (ii) ~5.9x NOT MET; streaming sha proven in eve, its public push held for John's word.
+Running: kernel census on J, resumed by hand over chunks 805..3089.
+Next: finish census + kernel leg, records check, then linkstream + byform-link probe pair.
+Blocked: none
