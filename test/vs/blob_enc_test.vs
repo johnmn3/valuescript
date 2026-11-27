@@ -7,7 +7,7 @@
   (:require [clojure.test :refer [deftest is testing]]
             [vs.base.net.crypto :as bc]
             [vs.net.blobs :as b]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]   ; the binary (U1b: the blob functions answer binaries)
             [vs.net.blobs :as walk]
             [vs.net.s3-sign :as s3]))
 
@@ -37,7 +37,7 @@
 (def gak (vec (range 100 132)))
 (def nonce-a (vec (range 1 17)))
 (def nonce-b (vec (range 17 33)))
-(def plain (apply str (map vs.core/byte (map (fn [i] (mod (* i 7) 256)) (range 200)))))
+(def plain (bytes/of-ints (map (fn [i] (mod (* i 7) 256)) (range 200))))
 
 (deftest block-key-is-per-block
   (let [k1 (bc/derive-block-key gak nonce-a 5 9)
@@ -56,7 +56,7 @@
         ctx-b {:gak gak :nonce nonce-b :page-id 3 :slot-idx 2}
         ca (bc/encrypt-blob ctx-a plain)
         cb (bc/encrypt-blob ctx-b plain)]
-    (is (= (.-length plain) (.-length ca)))
+    (is (= (count plain) (count ca)))
     (is (not= ca plain) "the ciphertext is not the plaintext")
     (is (not= ca cb) "identical plaintext in two blocks encrypts to two ciphertexts")))
 
@@ -73,7 +73,7 @@
   (let [ctx {:gak gak :nonce nonce-a :page-id 3 :slot-idx 1}
         sha (b/sha256-hex plain)
         c (bc/encrypt-blob ctx plain)
-        flipped (str (.substring c 0 100) (vs.core/byte (bit-xor 1 (.charCodeAt c 100))) (.substring c 101 (.-length c)))]
+        flipped (bytes/join [(bytes/slice c 0 100) (bytes/u8 (bit-xor 1 (bytes/at c 100))) (bytes/slice c 101 (count c))])]
     (is (not= c flipped))
     (is (thrown? Exception (bc/decrypt-blob ctx flipped sha)) "one flipped byte fails authentication")
     (is (thrown? Exception (bc/decrypt-blob {:gak gak :nonce (vec (repeat 16 0)) :page-id 3 :slot-idx 1} c)) "a shredded block has no key")))
@@ -104,6 +104,6 @@
                             {:status 200 :headers {} :body ""})))}]
     (b/upload-blob :enc3 cfg sha plain ctx)
     (let [stored (get (deref objs) sha)]
-      (is (= (.-length plain) (.-length stored)))
+      (is (= (count plain) (count stored)))
       (is (not= plain stored) "the object store holds ciphertext, never the plaintext")
       (is (= plain (bc/decrypt-blob ctx stored sha)) "and the ciphertext decrypts to the blob"))))
