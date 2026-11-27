@@ -3753,3 +3753,41 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
      - `rt-bin-sub` if it composes.
   3. The landing.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:50 AM ET — CP31, CHANGE LIST FROZEN (rule 22); Toby's stream-1 defect being re-derived
+
+- **CP31's change list (frozen):**
+  1. **TATWD item 3, units 3–5:** THE INIT SCOPE, THE LAZY-ARG SCOPE, nth over iterate (`perfb/lazy-carry`
+     `e2fab16ce8`).
+  2. **The speed gate's workload:**
+     - THE INT LOOP DOOR, THE VAR ARRAY READ + THE BIT LET, THE CHAR CODE OPERAND (`perfb/int-door` `370f7d2bea`);
+     - new tests: `int_loop_door`, `var_array_read`, `bit_let`, `charcode_operand`.
+  3. **TATWD unit 6:** THE REALIZED VALUE IN THE ATOM, at the fixed tip (`perfb/lazy-bare` `1621811b35`; hold
+     lifted 10:19 PM).
+  4. **The core `deref` fix:** a deftype's `clojure.lang.IDeref` through `prog-h-iface-method`; new
+     `deref_ideref_type_test`.
+  5. **The live emitter's `d-cx-keep-all` guard** (backend.vs, the mirror of `b03a3c934b`). Named tests: the broker
+     compile, `wasm-validate`, `broker_sim_rows`.
+  6. **The inspector's `rt-bin-sub`** (`specs/fold-fix/cohost-parfuse/rt-bin-sub.patch`; it applies to the current
+     `program_runtime.vs`). It costs one port re-encode (CP30's: census k1 + KERNEL-ENCODE-PARITY, 611 s) and no
+     kernel-rebuild.
+- **How it is composed:**
+  - From Perf-B's own source and test diffs. None of their records are taken: they were harvested on CP26's builder.
+  - Checked against Perf-B's final tip, the composed tree differs only by CP27–CP29's core.vs, the `deref` fix,
+    CP27's jit_wasm emitter item and item 5's guard.
+- **The landing's steps:**
+  1. core.vs, jit_wasm.vs and wasm/backend.vs harvested through THE SESSION on CP30's image.
+  2. program_runtime re-encoded (census k1, parity, kernel-records).
+  3. The records check, stale 0.
+  4. `records.py linkstream` → `byform-link` → `byform-land` → the nine files copied.
+  5. The named tests: Perf-B's 18 lazy and int files, the four new, `deref_ideref_type`, the broker three,
+     `u1b_blobs_bytes` (if eve-served), and the speed gate in the land.
+  6. The macro image re-linked and re-keyed beside the new pair.
+  - It starts when Toby's stream-1 re-derivation (running now) frees the box.
+- **Running, from 12:4x AM ET:** Toby's stream-1 defect on CP30's pair: the whole-file mint of `program_runtime.vs`
+  (`mint-records --into-existing --serial`, a scratch records copy, `VS_DECOMMISSIONED_FLOW=1` for this
+  re-derivation).
+  - At CP24 it died rc 134, slab OOM, at 105 s.
+  - CP30 re-encoded the same port per defn (kernel-records), so a landing does not need the whole-file route either
+    way.
+- **Blocked:** none.
