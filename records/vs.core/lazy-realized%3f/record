@@ -1,15 +1,14 @@
 vs-record 1
 name vs.core/lazy-realized?
 source src/vs/core.vs
-span sha256:906b35407db0b340b7e291c523eeba9670bc0a3d3f94e5bbe0f6d822b40bf33f 367
-module fn fn.wasm sha256:781bd4064e4abedf5122bfd618f79ef15fa77e10440da2028df75c5f1e16de57 1712 kind=1
+span sha256:aa8df4d87965474499e26bc934261130d4b12911710897c251c0f01ab7839490 569
+module fn fn.wasm sha256:428cd4997c72e6a9a5a163d2c060d99193ac2467b9617147e401a3b62a833d85 1736 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.core/prog--vector?--1"
 leaf fn 4 "vs.core/rt-seqat"
 leaf fn 5 "vs.core/rt-epoch-unpin"
-inline vs.core/lazy-bare?
 inline vs.core/lazy-unpin
 layout value
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

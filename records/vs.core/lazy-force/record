@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/lazy-force
 source src/vs/core.vs
-span sha256:dc31bf452893f84ec10a94cc30158fd4923752de90ac14ad375b65dda9c5d80d 1751
-module fn fn.wasm sha256:0fc01378bfaf8419c2e1ad8451226446f4111afa5f9ba74262c58b2de7226d2a 3422 kind=1
+span sha256:825762d81d8e9d7174bf0cdef62f4d509a7000fcbfce0481a34d4e1af9645986 2399
+module fn fn.wasm sha256:acfee2bd7d3a762ee0d461e951c5c3456907db41a67810d77b03ee84a5849587 4089 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "values-equal"

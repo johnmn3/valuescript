@@ -1,5 +1,7 @@
 =
 js/kr.runtime_cas_BANG
+nil?
+quote-not-object?
 vs.core/frame-create
 vs.core/frame-set-slot-int
 vs.core/frame-set-slot-offset
