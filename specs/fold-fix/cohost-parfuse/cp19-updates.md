@@ -4986,3 +4986,28 @@ Tools ran: composition and records by the old route (session-start.py harvest; t
     harvest in any case.
   - The patch now stays applied until the eve records are committed.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:46 PM ET — the collated corpus harvested by `session-start.vs` on the native host; the eve family is all that is stale; the build's parallelism is the next unit
+
+- **Moved (local; pushed with the eve records):** `vs-build.vs build` over the merged tree, 2:27–2:46 PM ET.
+  - **`HARVEST: src/vs/macros.vs src/vs/analyzer.vs · minter 7f54f5677572151f`** by `toolchain/session-start.vs` on the
+    native host (18 min 55 s; its tool compile 7 min the run before).
+  - The check after: `definitions 18588 · stale 4906 · doubled 0`. Every stale record is the eve family's (62 files),
+    as the order (corpus first) predicts.
+  - Owned: the first run refused at the harvest's spawn, `proc: vs-aot: No such file or directory`. `vs-build.vs` starts
+    the launcher by its bare name, and this box's PATH lacked `spike/chicory-selfhost/aot/out`. The `vs build` verb
+    passes the launcher's path, so the procedure does not depend on PATH.
+- **Running, from 2:4x PM ET:** the session image linked from these records, then the one eve mint
+  (`vs-build.vs eve-mint`, resumable, the `deref` patch kept applied).
+- **John, this afternoon: the whole build at full parallel speed** (the 1BRC techniques applied to the build). Taken as
+  the unit after CP33, in this order:
+  1. **The baseline:** every leg's wall and CPU on CP33's landing, the first fully on the `.vs` tools, recorded as price
+     rows.
+  2. **The records tools** (check, stamps, write, linkstream) as chunked parallel folds with a combiner, the 1BRC shape,
+     plus threads on the native host. Today a `.vs` tool on `vs-aot` runs on one thread ("the thread transform … is not
+     run natively").
+  3. **The per-form scheduler across N sessions,** and the eve emit's split (build-as-library item 3; the emit is 56% of
+     the eve wall there).
+  4. **THE LINK,** read and measured for a split by its runs.
+  - Written into BUILD-CUTOVER §5c with the baseline first.
+- **Blocked:** none.
