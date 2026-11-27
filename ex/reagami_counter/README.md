@@ -35,5 +35,5 @@ python3 vs/ex/reagami_counter/check.py   # the same page in Chromium, end to end
 
 `spawn` and `future` run on the program's own Web Worker, one after another: the page host runs one program, and
 cljs-thread's threads need the browser mesh (the P2 work, not merged). On the mesh hosts
-the same API has real threads (`vs mesh --host node|wasmtime`), and three of its battery programs are red there on
+the same API has real threads (every `vs run`, a worker a core; the node and wasmtime mesh hosts too), and three of its battery programs are red there on
 today's main.

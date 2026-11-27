@@ -8,7 +8,7 @@
 ;; Two drivers: this file's own top-level defns (one analysis per form, on main), and two tasks that each eval their
 ;; own defns at once behind a gate — on two workers under the mesh, inline on main under `vs test`:
 ;;   vs test r19_anode_aux_table
-;;   vs mesh vs/test/vs/r19_anode_aux_table_test.vs --workers 2
+;;   vs run --workers 2 vs/test/vs/r19_anode_aux_table_test.vs
 ;; A lost file, a crossed entry or a freed table block breaks a def's compile or its answer.
 ;; LIMIT, stated: in the wasm pipeline the table's only reader is $hgstructp (program_runtime.vs, `structPath` on an
 ;; ANODE); no corpus form reads it back through the surface, so this pin sees a corrupted table only through a

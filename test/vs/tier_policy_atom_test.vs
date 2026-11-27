@@ -4,7 +4,7 @@
    is the atom's counted write: rt-tier-policy! answers the fn it replaced, nil removes, and
    two workers installing concurrently never answer a fn nobody installed. The tick path
    (pm_tick) reads the same atom through policy_now. Run on the mesh:
-   vs mesh vs/test/vs/tier_policy_atom_test.vs --workers 2"
+   vs run --workers 2 vs/test/vs/tier_policy_atom_test.vs"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 

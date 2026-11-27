@@ -120,4 +120,5 @@
   (is (= "main" (i/invoke (java.lang.Thread/currentThread) "getName")))
   (is (true? (contains? (java.lang.Thread/getAllStackTraces) (java.lang.Thread/currentThread))))
   (is (nil? (java.lang.Thread/sleep 1)))
-  (is (= 1 (i/invoke (java.lang.Runtime/getRuntime) "availableProcessors"))))
+  ;; the run's workers, as core answers them (1 under the test runner's one thread, a worker a core under `vs run`)
+  (is (= (available-processors) (i/invoke (java.lang.Runtime/getRuntime) "availableProcessors"))))

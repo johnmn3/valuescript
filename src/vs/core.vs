@@ -1170,6 +1170,7 @@
    (runtime_box_i32 over the runtime_deref result). Internal."
   [atm] (js/kr.runtime_box_i32 (js/kr.runtime_deref (-atom-check! atm "_atom-raw-deref"))))
 
+(declare prog-h-mesh-active? prog-h-promise-get prog-h-promise-ms)
 (defn deref
   "Read the current value of an atom or a volatile — both kernel ATOM
    blocks, read by `runtime_deref` (the seqlocked 64-B slot's
@@ -1197,7 +1198,9 @@
         (if (prog-h-reduced? atm)
           (frame-slot-offset atm 0)                   ;; @(reduced x) is x: the RDCD frame's slot 0 (U2.1 SP)
           (if (prog-h-promise? atm)
-            (prog-h-promise-val atm (rt-nil))         ;; a promise (UP1 C6)
+            ;; a promise (UP1 C6): on the workers @p waits until a thread delivers it, as Clojure's does; on one thread
+            ;; no other thread can, and an undelivered promise reads nil
+            (if (prog-h-mesh-active?) (prog-h-promise-get atm -1 (rt-nil)) (prog-h-promise-val atm (rt-nil)))
             (let [f (if (rt-map? atm) (-c2-get3 atm :vs-deref (rt-nil)) (rt-nil))]
               (if (rt-fn? f)
                 (rt-call0 f)
@@ -10967,7 +10970,7 @@
             (if (prog-h-slot-settled? (prog-h-vfuture-slot-await slot (prog-h-await-timeout-ms ms)))
               (prog-h-vfuture-deref-slot vf slot)
               tv)))))
-    (if (prog-h-promise? vf) (prog-h-promise-val vf tv) (prog-h-future-deref vf))))
+    (if (prog-h-promise? vf) (prog-h-promise-get vf (prog-h-promise-ms ms) tv) (prog-h-future-deref vf))))
 
 (defn prog-h-future-done? [vf]
   (if (prog-h-vfuture? vf)
@@ -12274,13 +12277,28 @@
 (defn prog-h-promise-val [p tv]
   (let [s (js/kr.runtime_deref (prog-h-promise-cell p))]
     (if (= (rt-seqat s 1 0) 0) tv (rt-seqat s 1 1))))
+;; THE PROMISE WAIT (perf-B 2026-11-27; every `vs` run is multi-threaded): (deref p ms tv) waits up to ms for a deliver
+;; from any thread, then tv — Clojure's; @p on the workers waits until one (ms < 0). The cell is in the shared memory
+;; every worker reads; a short spin, then 1 ms sleeps (Thread/sleep, WASI poll_oneoff). MEASURED before (2026-11-27):
+;; a timed deref of an undelivered promise answered tv at once, and @p nil, whatever another worker was about to deliver
+;; a timed deref's ms for a promise: a negative time is no wait (Clojure's), never the slot API's -1 (forever)
+(defn prog-h-promise-ms [ms] (let [t (prog-h-await-timeout-ms ms)] (if (< t 0) 0 t)))
+(defn prog-h-promise-ready? [p] (not (= (rt-seqat (js/kr.runtime_deref (prog-h-promise-cell p)) 1 0) 0)))
+(defn prog-h-promise-get [p ms tv]
+  (let [t0 (rt-num (rt-nano-time))]
+    (loop [i 0]
+      (if (prog-h-promise-ready? p)
+        (prog-h-promise-val p tv)
+        (if (if (< ms 0) false (> (- (rt-num (rt-nano-time)) t0) (* ms 1000000.0)))
+          tv
+          (do (if (< i 64) nil (Thread/sleep 1)) (recur (+ i 1))))))))
 (defn prog--deref--3 [x ms tv]
   ;; (deref x ms tv): the ms/tv arms are live — a future's timeout waits up to ms for the value, then tv
   ;; (UP1 D1; a timeout on a value just answers it)
   (if (prog-h-vfuture? x)
     (prog-h-vfuture-deref-timeout x ms tv)
     (if (prog-h-promise? x)
-      (prog-h-promise-val x tv)
+      (prog-h-promise-get x (prog-h-promise-ms ms) tv)
       (deref x))))
 
 ;; swap-vals! / reset-vals! (UP1 C6): [old new], the version swapped out handed out with the new one. swap-vals! is a swap: the

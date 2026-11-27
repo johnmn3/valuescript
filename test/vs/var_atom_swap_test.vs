@@ -4,7 +4,7 @@
    swap: f sees the root it replaces, and a lost swap re-runs f on the fresh root (no lost update). Binding frames stay
    thread-confined (item 6): set! inside binding writes this thread's frame, never the root.
    (a) races only on the mesh, whose worker init replays a program's top-level forms (l07_atom_contention.vs), so its
-   mesh leg is the replay-safe program vs/wasm-threads/tests/progs/g1_y1_var_contention.vs (`vs mesh <it> --workers 2`:
+   mesh leg is the replay-safe program vs/wasm-threads/tests/progs/g1_y1_var_contention.vs (`vs run --workers 2 <it>`:
    `var-final= 4000 atom-final= 4000 expected= 4000`); on `vs test` the futures share one thread and (a) cannot race.
    (b) and (c) race nothing. vs-test-timeout: 300"
   (:require [clojure.test :refer [deftest testing is]]

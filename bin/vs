@@ -8,14 +8,11 @@
 src="${BASH_SOURCE[0]}"
 while [ -L "$src" ]; do d="$(cd -P "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; case "$src" in /*) ;; *) src="$d/$src" ;; esac; done
 case "$src" in */*) d="${src%/*}" ;; *) d=. ;; esac
-# THE MESH RUN CACHE's fast path (scripts/mesh-fast, sourced here so a cached `vs mesh` starts no second bash and forks
-# no `stat`: the C embedder checks the entry; MEASURED race-nk LOG 2026-11-16 8:20 PM ET: bin/vs mesh hello 11.93-12.07 ms
-# against vs-embed direct 5.84). It returns when it cannot decide, and the leg runs as before.
-if [ "${1:-}" = mesh ]; then . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "$d/../scripts/vs-wasm-leg" "${@:2}"; fi
-# THE DEFAULT MESH (scripts/vs-wasm-leg run_default_mesh): `vs run <file> [args…]` and `vs <file.vs> [args…]` take the same
-# fast path — a standing entry for this tree and program runs on the embedder with no compile, transform or Python. Any
-# other spelling (flags before the file, `--workers 1`, VS_WORKERS=1) is the leg's to decide. VS_MESH_FALLBACK reaches the
-# leg on a miss, so a program the mesh cannot take still runs, on one thread.
+# THE RUN CACHE's fast path (scripts/mesh-fast, sourced here so a cached run starts no second bash and forks no `stat`):
+# `vs run <file> [args…]` and `vs <file.vs> [args…]` — every run multi-threaded, a worker a core — first look for a
+# standing entry for this tree and program, run on the embedder with no compile. On a miss, or any other spelling
+# (flags before the file, `--workers 1`), the run is the front's below (vs.main.run/mesh-run). There is no mesh verb
+# (operator, 2026-11-27: "There's just no such thing as a \"mesh\" verb in clojure world").
 if [ "${VS_WORKERS:-}" != 1 ] && [ "${VS_INLINING:-}" != 1 ] && [ -z "${WASMTIME_BIN:-}" ]; then
   case "${1:-}" in
     # `vs run --workers N <file>` (N > 1) is the same run with its count: MEASURED before (2026-11-23, the emitted cohost

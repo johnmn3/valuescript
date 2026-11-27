@@ -4,7 +4,7 @@
 ;;
 ;; Shape (the directive's): 4 workers x 1,000 reset! on one atom, each worker also swap!-conj'ing onto a
 ;; second atom; the second atom must end with exactly 4,000 entries — a dropped or duplicated write
-;; breaks the counts. Run: vs mesh vs/test/vs/kwrite_contention_test.vs --workers 4 (3 runs).
+;; breaks the counts. Run: vs run --workers 4 vs/test/vs/kwrite_contention_test.vs (3 runs).
 (ns vs.test.kwrite-contention-test
   (:require [clojure.test :refer [deftest is]]))
 

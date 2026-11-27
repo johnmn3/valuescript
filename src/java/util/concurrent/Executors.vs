@@ -1,8 +1,8 @@
 (ns java.util.concurrent.Executors
-  "java.util.concurrent.Executors — the factories (UP1 A6c; A6-CONTRACT.md §4; clinj's synchronous executor). Every
-   factory answers a java.util.concurrent.ThreadPoolExecutor that runs a task to completion when it is submitted
-   (see that file: no thread bindings inside a task, done futures, no real parallelism); a thread count or a
-   ThreadFactory argument is accepted and has nothing to size." {:vs/lang true}
+  "java.util.concurrent.Executors — the factories (UP1 A6c; A6-CONTRACT.md §4). Every factory answers a
+   java.util.concurrent.ThreadPoolExecutor whose tasks run on the run's workers (see that file: multi-threaded, no
+   thread bindings inside a task); a thread count or a ThreadFactory argument is accepted — the workers are the run's
+   (a worker a core), not the factory's count." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.concurrent.ThreadPoolExecutor :as tpe]
             [java.util.concurrent.FutureTask :as ft]))
