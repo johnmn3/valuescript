@@ -458,3 +458,13 @@ Blocked: none.
   (fold_fusion_test, lazy_atom_test) wall at the 60 s compile bound identically on the tip's own pair, re-derived with
   the same native `vs test --jobs 1`.
 - Next: 6ced27f816 (C9 codes 0 and 8, the count/max at 4 workers fix), rebuilt over perfb/collate with the new tools.
+
+## UPDATE — 2026-11-27 14:17 ET — perfb — next unit: perfb/c9-codes (C9 fused slice for count and associative rf), re-derived first
+- Branch `perfb/c9-codes` over perfb/collate: `b791f61798` (the earlier 6ced27f816 cherry-picked) + `12a02a280a`.
+- **Re-derived before building (vs.base):** the "4 workers 160x" I measured on pair 2482f2f4 does not reproduce on the
+  collate pair; the mesh at 4 workers runs count / max at 15 / 13 ns an element. The same per-element cost now shows on
+  the native front at one worker (which `vs test` uses): count 230, max 205-215 ns with F6 on, 20 / 12 with F6 off —
+  C9's slices run the stage closures per element in process. That is what the fused slice removes.
+- Added in `12a02a280a`: a local rf now reaches the slice (it was not in ENV, so it would have been unbound);
+  c9_slice_codes_test.vs (new, JVM values) in its own file, because added to c9_fused_slice_test.vs it walled at 60 s.
+- Running: `vs-build.vs build --jobs 1 --link --land --tests <10 names>` (harvest by session-start.vs, check by records.vs).
