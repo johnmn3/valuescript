@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+11 2 2 7 2 20
 b0+127 2 2 3 9 14
-b0+129 2 7 11 7 64 or
+b0+129 2 3 8 3 37
 b0+135 2 3 5 3 40
 b0+143 2 2 3 9 14
 b0+144 2 4 9 4 35
@@ -10,26 +10,12 @@ b0+230 2 4 5 9 13
 b0+232 2 5 14 5 43
 b0+238 2 5 11 5 46
 b0+326 2 5 7 8 15
-b0+328 2 -30 20 -25 24
-b0+414 2 6 18 6 31 vs.macros/-agg-head
-b0+682 2 -6 17 -6 63 vs.macros/-vec3
-b0+686 2 6 18 6 31 vs.macros/-agg-head
-b0+769 2 -9 19 -7 69 and
-b0+792 2 6 18 6 31 vs.macros/-agg-head
-b0+799 2 -16 14 -16 46
-b0+803 2 6 18 6 31 vs.macros/-agg-head
+b0+328 2 6 18 6 31 vs.macros/-agg-head
 b0+810 2 6 9 7 65
-b0+812 2 -29 22 -26 26 vs.macros/-val-eq
-b0+902 2 -34 11 -34 30 vs.macros/-val-eq
-b0+906 2 -29 22 -26 26 vs.macros/-val-eq
-b0+907 2 -34 31 -34 51 vs.macros/-val-eq
-b0+990 2 -10 41 -10 55
-b0+1002 2 -34 31 -34 51 vs.macros/-val-eq
-b0+1109 2 -29 22 -26 26 vs.macros/-val-eq
+b0+812 2 7 15 7 38 vs.macros/-val-eq
 b0+1110 2 7 11 7 64 or
-b0+1112 2 -53 32 -53 39 vs.macros/-acc0
 b0+1199 2 7 39 7 63 vs.macros/-val-eq
-b0+1497 2 -53 32 -53 39 vs.macros/-acc0
+b0+1497 2 7 11 7 64 or
 b0+1498 2 5 7 8 15
 b0+1504 2 4 5 9 13
 b0+1510 2 2 3 9 14

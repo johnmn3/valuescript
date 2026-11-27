@@ -28,6 +28,7 @@ vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-form-meta-form
+vs.analyzer/reader-symbol
 vs.macros/and-core
 vs.macros/auto-walk-fold
 vs.macros/defn-core

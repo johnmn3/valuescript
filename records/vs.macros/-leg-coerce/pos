@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+23 2 2 15 2 54
-b0+37 2 -90 49 -90 65 vs.macros/-leg-in?
-b0+42 2 2 15 2 54
 b0+53 2 2 20 2 53
 b0+59 2 2 15 2 54
 b0+90 2 2 11 2 74
@@ -10,23 +8,11 @@ b0+92 2 2 55 2 70
 b0+100 2 2 11 2 74
 b0+104 2 2 3 9 23
 b0+106 2 3 9 3 28 vs.macros/-val-eq
-b0+126 2 -92 59 -92 82
-b0+133 2 3 9 3 28 vs.macros/-val-eq
-b0+354 2 -83 63 -83 110
-b0+361 2 3 9 3 28 vs.macros/-val-eq
-b0+380 2 -216 42 -216 99 vs.macros/arr-push
-b0+392 2 3 9 3 28 vs.macros/-val-eq
 b0+484 2 3 5 9 22
 b0+486 2 4 15 4 42 vs.macros/-core-sym
 b0+494 2 4 7 4 52 vs.macros/-list2
 b0+496 2 4 43 4 51 vs.macros/-sym
 b0+506 2 4 7 4 52 vs.macros/-list2
-b0+546 2 -88 79 -88 92
-b0+556 2 4 7 4 52 vs.macros/-list2
-b0+638 2 -99 39 -99 88 and
-b0+648 2 4 7 4 52 vs.macros/-list2
-b0+666 2 -195 44 -195 56 vs.macros/-acc1
-b0+671 2 4 7 4 52 vs.macros/-list2
 b0+897 2 3 5 9 22
 b0+898 2 5 11 5 32 vs.macros/-val-eq
 b0+1276 2 5 7 9 21
@@ -34,31 +20,13 @@ b0+1278 2 6 17 6 33 vs.macros/-sym
 b0+1288 2 6 9 6 43 vs.macros/-list2
 b0+1290 2 6 34 6 42 vs.macros/-sym
 b0+1300 2 6 9 6 43 vs.macros/-list2
-b0+1302 2 -89 65 -88 104 vs.macros/-acc5
-b0+1510 2 -194 44 -194 101 vs.macros/-acc2
-b0+1518 2 -89 119 -89 132
-b0+1523 2 -194 44 -194 101 vs.macros/-acc2
-b0+1683 2 -89 65 -88 104 vs.macros/-acc5
 b0+1691 2 5 7 9 21
 b0+1692 2 7 13 7 32 vs.macros/-val-eq
-b0+1738 2 -88 96 -88 103 vs.macros/-kw
-b0+1750 2 7 13 7 32 vs.macros/-val-eq
-b0+1751 2 -194 33 -194 107 vs.macros/-acc-into
-b0+1756 2 7 13 7 32 vs.macros/-val-eq
 b0+2070 2 7 9 9 20
 b0+2072 2 8 19 8 60
 b0+2080 2 8 11 8 70 vs.macros/-list2
 b0+2082 2 8 61 8 69 vs.macros/-sym
 b0+2092 2 8 11 8 70 vs.macros/-list2
-b0+2130 2 -91 85 -91 104
-b0+2173 2 -220 31 -220 73 vs.macros/-kw
-b0+2178 2 -90 127 -90 134 vs.macros/-kw
-b0+2198 2 -91 85 -91 104
-b0+2201 2 8 11 8 70 vs.macros/-list2
-b0+2354 2 -91 58 -91 108 vs.macros/-sym
-b0+2359 2 8 11 8 70 vs.macros/-list2
-b0+2375 2 -91 68 -91 84 vs.macros/-leg-in?
-b0+2378 2 8 11 8 70 vs.macros/-list2
 b0+2483 2 7 9 9 20
 b0+2484 2 9 11 9 19 vs.macros/-sym
 b0+2494 2 7 9 9 20

@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+19 2 -1 11 -1 28
-b0+53 2 -16 7 -16 18
-b0+105 2 -1 11 -1 28
+b0+19 2 3 5 3 43
 b0+107 2 2 3 7 114 cond
 b0+109 2 3 44 3 98
 b0+111 2 3 66 3 97
@@ -14,28 +12,8 @@ b0+185 2 4 5 4 60
 b0+346 2 2 3 7 114 cond
 b0+348 2 4 81 4 123
 b0+356 2 4 61 4 124 vs.analyzer/sq-split-qualified
-b0+481 2 -9 88 -9 107
-b0+488 2 4 61 4 124 vs.analyzer/sq-split-qualified
 b0+759 2 2 3 7 114 cond
 b0+760 2 5 10 5 22 vs.analyzer/sq-core?
-b0+1089 2 -9 35 -9 45
-b0+1099 2 -38 52 -38 128
-b0+1112 2 -9 35 -9 45
-b0+1171 2 5 10 5 22 vs.analyzer/sq-core?
-b0+1202 2 -9 66 -9 87
-b0+1219 2 5 10 5 22 vs.analyzer/sq-core?
-b0+1324 2 -31 90 -31 108 vs.analyzer/mx-list-from
-b0+1348 2 5 10 5 22 vs.analyzer/sq-core?
-b0+1357 2 -9 21 -9 34
-b0+1367 2 5 10 5 22 vs.analyzer/sq-core?
-b0+1382 2 -8 7 -8 28
-b0+1397 2 5 10 5 22 vs.analyzer/sq-core?
-b0+1461 2 -9 7 -9 20
-b0+1474 2 5 10 5 22 vs.analyzer/sq-core?
-b0+1500 2 -17 7 -17 18
-b0+1513 2 5 10 5 22 vs.analyzer/sq-core?
-b0+1620 2 -101 5 -101 39 vs.analyzer/mx-dl-core?
-b0+1625 2 5 10 5 22 vs.analyzer/sq-core?
 b0+2372 2 5 5 5 67 and
 b0+2458 2 5 23 5 66
 b0+2466 2 5 5 5 67 and
@@ -51,8 +29,6 @@ b0+3068 2 7 50 7 81
 b0+3074 2 7 28 7 82
 b0+3078 2 7 13 7 112
 b0+3079 2 7 83 7 111
-b0+3081 2 0 33 0 79
-b0+3085 2 7 83 7 111
 b0+3089 2 7 13 7 112
 b0+3090 2 2 3 7 114 cond
 b0+3093 0 0 0 0 0

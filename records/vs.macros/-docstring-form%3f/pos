@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -43 24 -43 41 vs.macros/tmp-sym
-b0+44 2 -38 54 -38 89 vs.macros/-list2
+b0+11 2 1 34 1 54
+b0+44 2 1 29 1 80 and
 b0+130 2 1 60 1 78
 b0+181 2 1 55 1 79
-b0+262 2 -38 54 -38 89 vs.macros/-list2
+b0+262 2 1 29 1 80 and
 b0+266 0 0 0 0 0

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
-span sha256:4eb8f8e74a41dbec5a8a8f27d84d00083a94266f5a635bb86c1f12b7d3036902 1535
-module fn fn.wasm sha256:15046238a3fada11b438e0b6079bfe48ef15e7f21aa6bc151e61afe3bbf40c45 3282 kind=1
+span sha256:e00e5be0a0dd11ee253b2670f8bbdf04ca55a9d7ac6c6ee3e229095d3b63a519 1517
+module fn fn.wasm sha256:02c84df2cdc37116017ac0dfe3f42b23b5bef1da9d141f91318a1982e2792960 3305 kind=1
 leaf fn 0 "i--vs-c9"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "b--vs-c9"
@@ -21,11 +21,12 @@ leaf fn 14 "vs.fold"
 leaf fn 15 "vs.reader-host/keyword"
 leaf fn 16 "vs.analyzer/accumulator-6"
 leaf fn 17 "fn"
-leaf fn 18 "vs.analyzer/reader-accum-new"
-leaf fn 19 "vs.analyzer/make-vector"
-leaf fn 20 "vs.analyzer/reader-accum-push"
-leaf fn 21 "let"
+leaf fn 18 "vs.analyzer/reader-symbol"
+leaf fn 19 "vs.analyzer/reader-accum-new"
+leaf fn 20 "vs.analyzer/make-vector"
+leaf fn 21 "vs.analyzer/reader-accum-push"
+leaf fn 22 "let"
 inline vs.analyzer/f6-c9-rebuild
 inline vs.analyzer/f6-c9-walked
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185,d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d,57a116925c9a1b7100f278290e8f64e7af96bbf82354dd8f3c47f4da8255c87e,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

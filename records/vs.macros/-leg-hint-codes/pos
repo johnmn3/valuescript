@@ -10,8 +10,6 @@ b0+88 2 3 47 3 66 vs.macros/-leg-code
 b0+296 2 3 32 3 67 vs.macros/-acc-push
 b0+306 2 3 5 3 88
 b0+329 2 3 69 3 87 vs.macros/-make-vector
-b0+527 2 -31 11 -31 32 vs.macros/-val-eq
-b0+692 2 3 69 3 87 vs.macros/-make-vector
 b0+708 2 3 5 3 88
 b0+709 2 2 3 3 89
 b0+710 0 0 0 0 0
