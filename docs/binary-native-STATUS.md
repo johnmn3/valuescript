@@ -525,3 +525,48 @@ discriminator (pristine source through the gen-B1 route) reproduced the inflatio
 NEXT: cur's provenance-cut/join machinery (~30-60 small calls per record around native
 scans, census-named) is the largest remaining records.vs-side bucket; the walk's bulk-fill
 stays a kernel-port candidate for stream 1. Bar (ii) stands at ~5.9x on the census scale.
+
+## 2026-11-26 ~23:5x ET — cur bucket re-derived; both guest-side cuts die on the per-call tax; bucket verdict (this seat, J)
+
+Provenance: tree ~/bn/b2/vs @ binary-finish 9211db4d61c6a8 (records.vs sha 65c42677a837…),
+wasmtime 45.0.1. Phase census in the tree-front route (pristine vs marked module, same
+route, interleaved x3, outputs byte-identical every round; calm rounds at load1 9.7->1.9):
+rules ~45-49 s, **cur 25.1 / 23.2 s**, evidence+closures ~17.7-18.0 s, parse ~11.6-12.0 s
+(the offsets level holds), stamps ~9.4-10.1 s; walls 109-112 s. Cur is ~22% of the check.
+
+Sub-census (marks inside record-digest / stamp-digest, reverted after the runs):
+counts — stamp-digest calls 17,610 (one per def, all memo misses), macro-arm calls 612,
+closure visits 34,239, digest-of calls 51,237. Marks (2-round means): **:rd-cuts ~13.1 s**,
+:rd-join ~3.3 s, :rd-sha ~3.7 s, **:sd-walk ~4.5 s**, **:sd-join ~4.3 s**, :sd-sha ~0.25 s.
+Cur = record-digest ~20 s (the provenance-cut scan is its largest piece) + the macro
+closure machinery ~9 s. The sha itself is ~3.7 s of it. Log ~/bn/b2-front.log.
+
+CUT 1 — one-pass line-walk provenance cuts: DIES on price (probe6, gen-B1 route, log
+~/bn/b2-probe6.log). Identity gate passes — the walk's 64-hex digest equals
+record-digest's on all 17,610 records, 0 mismatches. Price: baseline median 18,983 ms
+vs one-pass 20,999 ms (load rose 3.5->11.5 across the run; the walk won 1 of 3 rounds).
+~15-20 guest calls per record (index-of + charCodeAt + subs per line) cost more than the
+~6 wide native find-bytes sweeps they replace. The scan count was never the price; the
+call count is — the same tax that killed the walk-bucket candidates.
+
+CORRECTION — the macro-deps re-parse premise dies at this pin: macro-deps is already
+memoized (cached st :md) and reads the member's deps file directly; it never re-parses
+records per closure visit. sd-walk's ~4.5 s is the traversal machinery itself (a
+[seen todo] pair allocated and destructured per edge, ~84k edges).
+
+CUT 2 — fused closure walk (filterv+into in place of the pair-per-edge reduce): DIES on
+price (front route, interleaved x3, outputs identical every round). :c-cur per round,
+base [29.5, 42.0, 24.7] vs fused [38.9, 44.9, 30.2] — higher in all 3 rounds under load
+(walls a wash: 133.6/181.7/148.6 vs 175.1/176.4/146.9). Reverted uncommitted.
+
+VERDICT: the cur bucket is exhausted at the guest-code layer. Its remaining ~24 s is
+per-call machinery around native scans, and every call-count reduction tried here lost
+to the calls it added. What closes it is structural, and already named: B6 byte-view
+retirement (the kernel rows' binary arms — stream 1's), and one eve-first candidate —
+a streaming/incremental sha, so record-digest can feed the digest its cut segments
+without materializing the joined record (today's sha is one-shot over a leaf).
+Arithmetic, for the record: zeroing cur entirely takes the check ~110 s -> ~86 s
+(~4.5x); bar (ii)'s 2x needs ~38 s total, so no single remaining bucket closes it —
+the per-op price work is the closer, per the doc's own B2/B6 verdict. Bar (ii) stands
+at ~5.9x, NOT MET. Layer: vs.base / records toolchain; the streaming-sha item is
+eve-first (a general eve.digest capability), the rest is stream 1's kernel work.
