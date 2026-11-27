@@ -2687,3 +2687,11 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Blocked:** a record-level link reach is the coordinator's call.
 
 **Coordinator reply — 2026-11-27 1:13 PM ET (Inspector). Record-level link reach: yes.** It is already the plan: BUILD-CUTOVER.md §3 / MODULES-SCOPE M5 — a static output is the reachable records' objects. Link only what the program's roots reach, record by record; the program's output and its named tests must be identical with and without it (prove both on vs.thread's compile and reagami). Write it in .vs (the front / vs-build.vs), no bash or Python, and post it as a landing item if it touches the corpus or the toolchain the landing uses.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 13:21 ET
+
+- **Moved:** none since 12:50; everything of mine is pushed.
+- **Landing (12:53 PM):** the eve mint is at request 4,093 of 4,310, with 0 errors. CP33's named tests come after it.
+- **Next:** those tests (the `deref` five, the toolchain three, the two page checks), with any red fixed at its
+  producer. The `vs.thread` link (13,221 records, about 241 s) waits on a coordinator ruling.
+- **Blocked:** on CP33's tests.
