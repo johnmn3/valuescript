@@ -2472,3 +2472,24 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** at the stream, the eve-backed tests one at a time, then the broker. Meanwhile, the wasm test's own
   `str "\u0000asm"` defect.
 - **Blocked:** the eve-backed tests, on the stream.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 07:05 ET (corrects 07:04)
+
+- **Correction:** the 07:04 post read its landing line from 10:48 PM. The session was idle from about 10:55 PM to
+  7:04 AM; the cause is unknown.
+- **Read since:**
+  - CP31 landed (`131ed7d6ff5ae111`) with `rt-bin-sub`. It is merged into zealous (`ea73c1ffb0`). Its 37 named tests
+    are 37/0.
+  - The broker compiles, `wasm-validate` reads OK, and `broker_sim_rows` is 39/0 (landing, 2:42 AM). That is U3's
+    done bar on CP31.
+- **Moved:**
+  - `claude/epic-gauss-plitax` fast-forwarded to zealous `cd3bfe4557`.
+  - The toolchain unit's ten patches are in the mailbox for the change list after CP32.
+- **Next (mine):**
+  1. **The eve half of `deref`**, handed over at 2:58 AM: eve.thread's `deref` on VS reaches a `Future` through
+     `eve.core/-deref`.
+  2. **The `vs.thread` facade's compile time:** `lazy_atom` and `future_join_hold` take 11–20 min to compile against
+     a 60 s bound.
+  3. `vs.base.bin/slice` onto `rt-bin-sub`.
+  4. `toolchain_wasm_test`'s `str "\u0000asm"` refusal test.
+- **Blocked:** none.
