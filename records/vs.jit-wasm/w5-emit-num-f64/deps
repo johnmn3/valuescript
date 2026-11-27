@@ -1,4 +1,9 @@
+vs.jit-wasm/w5-charcode-operand?
+vs.jit-wasm/w5-emit-charcode-operand
 vs.jit-wasm/w5-emit-num-f64-host
 vs.jit-wasm/w5-emit-raw-read
+vs.jit-wasm/w5-emit-raw-read-var
+vs.jit-wasm/w5-raw-read-var?
 vs.jit-wasm/w5-raw-read?
+vs.macros/cond-core
 vs.macros/defn-core

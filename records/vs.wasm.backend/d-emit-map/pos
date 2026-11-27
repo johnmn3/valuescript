@@ -1,26 +1,26 @@
 == fn
 vs-pos 1 relative
-b0+19 2 4 11 4 30
-b0+25 2 4 3 7 95
-b0+27 2 5 31 5 59
-b0+33 2 5 12 5 60 vs.wasm.backend/conj-all
-b0+266 2 4 3 7 95
-b0+268 2 6 33 6 61
-b0+274 2 6 14 6 62 vs.wasm.backend/conj-all
-b0+507 2 4 3 7 95
-b0+509 2 7 26 7 39
-b0+513 2 7 14 7 83 vs.wasm.backend/call-fi
-b0+515 2 7 40 7 82
-b0+519 2 7 62 7 81
-b0+523 2 7 40 7 82
-b0+527 2 7 14 7 83 vs.wasm.backend/call-fi
-b0+543 2 7 5 7 94
-b0+553 0 0 0 0 0
+b0+19 2 4 11 4 30 vs.jit-wasm/map-count
+b0+31 2 4 3 7 95
+b0+33 2 5 31 5 59
+b0+39 2 5 12 5 60 vs.wasm.backend/conj-all
+b0+272 2 4 3 7 95
+b0+274 2 6 33 6 61
+b0+280 2 6 14 6 62 vs.wasm.backend/conj-all
+b0+513 2 4 3 7 95
+b0+515 2 7 26 7 39
+b0+519 2 7 14 7 83 vs.wasm.backend/call-fi
+b0+521 2 7 40 7 82
+b0+525 2 7 62 7 81 vs.jit-wasm/uni-zipmap-off
+b0+531 2 7 40 7 82
+b0+535 2 7 14 7 83 vs.wasm.backend/call-fi
+b0+551 2 7 5 7 94
+b0+561 0 0 0 0 0
 == clo-7e834685c97de395
 vs-pos 1 relative
-b0+9 2 5 39 5 58
-b0+17 0 0 0 0 0
+b0+9 2 5 39 5 58 vs.jit-wasm/map-key
+b0+118 0 0 0 0 0
 == clo-d95ec7379023bc3b
 vs-pos 1 relative
-b0+9 2 6 41 6 60
-b0+17 0 0 0 0 0
+b0+9 2 6 41 6 60 vs.jit-wasm/map-val
+b0+118 0 0 0 0 0

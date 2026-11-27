@@ -1,0 +1,31 @@
+vs-record 1
+name vs.jit-wasm/w5-idoor-init?
+source src/vs/jit_wasm.vs
+span sha256:f807dff01ba5b6c333aef0786de46651296ccf550ba1270e29288c91ff6463ce 309
+module fn fn.wasm sha256:264ef86623fefc21900ab5518329f579cee7555df5a71692700ddc017fe5c633 2641 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "aget"
+leaf fn 6 "clojure.core/aget"
+leaf fn 7 "vs.core/aget"
+leaf fn 8 "vs.jit-wasm/-wcoff"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "vs.jit-wasm/local-fnidx"
+leaf fn 11 "slot"
+leaf fn 12 "vs.jit-wasm/w5-env-get"
+leaf fn 13 "vs.jit-wasm/w6-mt-host"
+leaf fn 14 "vs.jit-wasm/w5-ah-locals"
+leaf fn 15 "vs.jit-wasm/-ACCB-TK"
+leaf fn 16 "lookup-value"
+leaf fn 17 "count"
+leaf fn 18 "vs.jit-wasm/w5-raw-ix-kind"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-aget-name?
+inline vs.jit-wasm/w5-arr-local?
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

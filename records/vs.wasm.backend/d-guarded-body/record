@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-guarded-body
 source src/vs/wasm/backend.vs
 span sha256:ff798c53e199ef3bfc543c3313b8544bf4316e64584bf6d05747cb9b7295fb60 1158
-module fn fn.wasm sha256:c51b8f4b93a23759f16cb63adf8ad310d860c5098fd8cdf0bade30af34e69ef1 2949 kind=1
+module fn fn.wasm sha256:f5cebb713f35849ee5b10119721f5a263da6c66ca961a31c96158eb14623a04e 3150 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-guard-mask"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"
@@ -11,32 +11,39 @@ leaf fn 4 "vs.jit-wasm/w5-guard-has?"
 leaf fn 5 "vs.jit-wasm/w5-guard-rank"
 leaf fn 6 "vs.wasm.backend/d-guard-unbox-one"
 leaf fn 7 "vs.compiler-utils/acc+"
-leaf fn 8 "vs.jit-wasm/w5-guard-k"
-leaf fn 9 "vs.jit-wasm/w5-guard-remap-on"
-leaf fn 10 "vs.jit-wasm/w5-guard-on"
-leaf fn 11 "vs.wasm.backend/host-type"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.jit-wasm/w5-rung-type?"
-leaf fn 14 "vs.wasm.backend/d-emit-rung"
-leaf fn 15 "vs.compiler-utils/pair"
-leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 17 "vs.compiler-utils/pair-form"
-leaf fn 18 "vs.jit-wasm/w5-guard-remap-off"
-leaf fn 19 "\x01wasm\x00if"
-leaf fn 20 "\x02:-"
-leaf fn 21 "\x02:i32"
-leaf fn 22 "vs.jit-wasm/w5-guard-smask"
-leaf fn 23 "vs.wasm.backend/d-guard-test-one"
-leaf fn 24 "vs.wasm.backend/d-guard-test-str"
-leaf fn 25 "\x01wasm\x00bit-and"
-leaf fn 26 "vs.compiler-utils/dsl-list3"
-leaf fn 27 "\x01wasm\x00do"
-leaf fn 28 "vs.compiler-utils/acc-list"
-leaf fn 29 "vs.compiler-utils/form-conj"
-leaf fn 30 "vs.compiler-utils/dsl-list*"
-leaf fn 31 "vs.compiler-utils/dsl-list6"
+leaf fn 8 "params"
+leaf fn 9 "vs.jit-wasm/ir-get"
+leaf fn 10 "vs.jit-wasm/ir-count"
+leaf fn 11 "vs.jit-wasm/w5-guard-k"
+leaf fn 12 "vs.jit-wasm/w5-guard-remap-on"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "body"
+leaf fn 15 "vs.jit-wasm/w5-guard-on"
+leaf fn 16 "vs.wasm.backend/host-type"
+leaf fn 17 "lookup-value"
+leaf fn 18 "vs.jit-wasm/w5-rung-type?"
+leaf fn 19 "vs.wasm.backend/d-emit-rung"
+leaf fn 20 "vs.compiler-utils/pair"
+leaf fn 21 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 22 "vs.compiler-utils/pair-form"
+leaf fn 23 "vs.jit-wasm/w5-guard-remap-off"
+leaf fn 24 "\x01wasm\x00if"
+leaf fn 25 "\x02:-"
+leaf fn 26 "\x02:i32"
+leaf fn 27 "vs.jit-wasm/w5-guard-smask"
+leaf fn 28 "vs.wasm.backend/d-guard-test-one"
+leaf fn 29 "vs.wasm.backend/d-guard-test-str"
+leaf fn 30 "\x01wasm\x00bit-and"
+leaf fn 31 "vs.compiler-utils/dsl-list3"
+leaf fn 32 "\x01wasm\x00do"
+leaf fn 33 "vs.compiler-utils/acc-list"
+leaf fn 34 "vs.compiler-utils/form-conj"
+leaf fn 35 "vs.compiler-utils/dsl-list*"
+leaf fn 36 "vs.compiler-utils/dsl-list6"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/param-count
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-guard-test
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

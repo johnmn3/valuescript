@@ -1203,7 +1203,14 @@
                 (rt-call0 f)
                 (if (rt-nil? atm)
                   (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))   ;; Clojure's (deref nil) (UP1 D1)
-                  (throw (prog-h-throwable "java.lang.ClassCastException" "deref: not an atom or volatile"))))))))))))
+                  ;; a deftype implementing clojure.lang.IDeref answers through its own deref, as Clojure's deref calls
+                  ;; .deref() on an IDeref (get's ILookup valAt and count's Counted count, the same probe). MEASURED
+                  ;; before on 7c781f158d7e89af and ff5e48959672d77b: (deref (D. 42)) of such a type threw this
+                  ;; ClassCastException, and so did eve.thread's Future (vs.thread/deref of (vs.thread/future 42))
+                  (let [g (prog-h-iface-method atm "clojure.lang.IDeref" "deref")]
+                    (if (rt-nil? g)
+                      (throw (prog-h-throwable "java.lang.ClassCastException" "deref: not an atom or volatile"))
+                      (rt-call1 g atm)))))))))))))
 
 ;; `@@x` (reader.vs vs-read-deref): x dereferenced, then the answer dereferenced once more when it is itself a derefable
 ;; (L13 C18). `deref` of a number, a string or a collection is Clojure's ClassCastException, so a value that is not a
@@ -1431,7 +1438,7 @@
 ;; The type key read (`ir-type-key`, native in every frame) unboxes an INT32 box before it reads (a large
 ;; boxed int would read past the slab), so the scalar key set (`quote-not-object?`: INT32 · STRING · BOOL, a
 ;; native guarded @+0 test — no allocation on the per-step path) answers "no carrier" first.
-(declare lazy-force lazy-run lazy-cas! lazy-unpin lazy-realized?)
+(declare lazy-force lazy-run lazy-cas! lazy-unpin lazy-realized? lazy-bare?)
 (defn lazy-tag [x]
   (if (quote-not-object? x) 0 (vs.jit-wasm/ir-type-key x)))
 (defn lazy-seq? [x] (= (lazy-tag x) 1364417100))    ;; 'LZSQ'
@@ -1632,11 +1639,34 @@
 ;; vector's for a carrier born with VS_U1_OFF=lazy. The first arm is Unit 1's body as written; the second is the
 ;; pre-Unit-1 body (22f1b1c132^:vs/src/vs/core.vs lazy-force) verbatim, its claim the vector [1 tid f]. One type-key load
 ;; and one compare per loop turn is what the ON path pays for the switch; nothing reads cell 972 here.
+;; THE REALIZED VALUE IN THE ATOM (perf-B 2026-11-26): the realized state is the value itself, not a fresh 'LZST' [v · 2 · 0]
+;; frame — lazy-run publishes r bare unless r is a vector (the pre-Unit-1 carrier's states are vectors, so a vector value
+;; keeps its frame and is never read as one) or an 'LZST' frame. So a peeked state is: nil or a scalar — realized, that
+;; value; an 'LZST' frame — the protocol below (pending, claimed, or a wrapped [v 2 0]); a vector — the pre-Unit-1 body;
+;; any other value — realized, that value. The atom stays the carrier's one write (G1 Y5, D5-62): only the block its value
+;; was wrapped in is gone. MEASURED before (pair 1db1edbe, PB box, memstat live blocks per held element of a realized
+;; (doall …)): map-inc 2.4 · interleave 5.0 · partition 7.3; museum c15 seq_combinators 472 / 1,393 MB max RSS at 100k / 400k
+;; (~3 KB an element: out of the 2 GiB slab at 1M)
+(defn lazy-bare? [s]
+  (cond (nil? s) true
+        (quote-not-object? s) true
+        (rt-lazy? s) true                                       ;; a CONS cell or an LZSQ carrier
+        (= (vs.jit-wasm/ir-type-key s) 1414748748) false        ;; 'LZST': the protocol
+        :else (not (prog--vector?--1 s))))
 (defn lazy-force [a]
   (loop []
     (let [e (rt-epoch-pin)
           s (rt-atom-peek a)]
-      (if (= (vs.jit-wasm/ir-type-key s) 1414748748)
+      ;; one flat cond of raw type-key compares, as this body's own LZST test always was (MEASURED, al.vs over 3,000 primes:
+      ;; a let-bound type key and nested boolean ifs compiled to box-bool + values-equal + box-i32 — class-3 allocations 2.63M
+      ;; → 5.21M; and each `(= (ir-type-key s) K)` here is a box-i32 + values-equal, so the realized arm asks rt-lazy?, a row
+      ;; answering a canonical boolean, first): nil, a scalar, a CONS cell or an LZSQ carrier is realized; an LZST runs the
+      ;; protocol (its one compare, as before); a vector is a pre-Unit-1 state; anything else is realized
+      (cond
+        (nil? s) (do (lazy-unpin e) s)
+        (quote-not-object? s) (do (lazy-unpin e) s)
+        (rt-lazy? s) (do (lazy-unpin e) s)                       ;; a CONS cell or an LZSQ carrier: realized (a row, no box)
+        (= (vs.jit-wasm/ir-type-key s) 1414748748)
         (let [t (frame-slot-int s 1)]
           (if (= t 2)
             (let [v (frame-slot-offset s 0)] (lazy-unpin e) v)
@@ -1652,6 +1682,7 @@
                     (throw (prog-h-throwable "java.lang.IllegalStateException"
                                              "lazy seq: its thunk forced its own seq while realizing it")))
                 (do (lazy-unpin e) (recur))))))
+        (prog--vector?--1 s)
         (let [t (rt-seqat s 1 0)]
           (if (= t 2)
             (let [v (rt-seqat s 1 1)] (lazy-unpin e) v)
@@ -1665,7 +1696,8 @@
                 (do (lazy-unpin e)
                     (throw (prog-h-throwable "java.lang.IllegalStateException"
                                              "lazy seq: its thunk forced its own seq while realizing it")))
-                (do (lazy-unpin e) (recur))))))))))
+                (do (lazy-unpin e) (recur))))))
+        :else (do (lazy-unpin e) s)))))
 
 ;; the claimed carrier's thunk f, run outside any pin (it may run long, allocate, force other carriers): its value r
 ;; published [1 tid f] -> [2 0 r] and answered; a throw puts a fresh [0 0 f] back (Clojure's LazySeq keeps fn when
@@ -1684,8 +1716,10 @@
                            [0 f]))
           (rt-rethrow r))
       (if (lazy-cas! a c (if (= (vs.jit-wasm/ir-type-key c) 1414748748)
-                           (frame-set-slot-offset
-                             (frame-set-slot-int (frame-set-slot-int (frame-create 1414748748 3) 1 2) 2 0) 0 r)
+                           (if (lazy-bare? r)
+                             r                                   ;; THE REALIZED VALUE IN THE ATOM: published bare
+                             (frame-set-slot-offset
+                               (frame-set-slot-int (frame-set-slot-int (frame-create 1414748748 3) 1 2) 2 0) 0 r))
                            [2 r]))
         r
         (lazy-force a)))))
@@ -1707,7 +1741,12 @@
 (defn lazy-realized? [lz]
   (let [e (rt-epoch-pin)
         s (rt-atom-peek (frame-slot-offset lz 2))
-        r (if (= (vs.jit-wasm/ir-type-key s) 1414748748) (= (frame-slot-int s 1) 2) (= (rt-seqat s 1 0) 2))]
+        r (cond (nil? s) true                                    ;; THE REALIZED VALUE IN THE ATOM: lazy-force's cond
+                (quote-not-object? s) true
+                (rt-lazy? s) true
+                (= (vs.jit-wasm/ir-type-key s) 1414748748) (= (frame-slot-int s 1) 2)
+                (prog--vector?--1 s) (= (rt-seqat s 1 0) 2)      ;; a pre-Unit-1 vector state
+                :else true)]
     (lazy-unpin e)
     r))
 
@@ -5243,6 +5282,7 @@
 ;; through to the pair's vs-nth host member and TRIPped on its unserved cons-cell leaf — uncatchable,
 ;; where (get …) at a missing count answered nil by the same fall-through (D70).
 (defn prog--nth--1 [c] (throw (prog-h-throwable "clojure.lang.ArityException" "Wrong number of args (1) passed to: nth")))
+(declare prog-h-iterate-nth? prog-h-iterate-nth)
 (defn prog--nth--2 [c i]
   ;; a kernel VEC at an INT32 index first: vector-nth2 checks the bounds itself (perf-1brc 2026-10-25: the index and
   ;; string tests ahead of the vector arm, MEASURED ~4 % of the vanilla 1BRC fold)
@@ -5272,7 +5312,7 @@
             (if (if (lazy-seq? c) true (lazy-cell? c))
           (if (if (< i 0) true (if (< i 2147483648) false true))
             (coll-nth-oob i)
-            (lazy-nth c (rt-trunc i)))
+            (if (prog-h-iterate-nth? c) (prog-h-iterate-nth c (rt-trunc i)) (lazy-nth c (rt-trunc i))))
           (if (prog-h-tuple? c)
             ;; a tuple's field (TUP-9: nth armed with rt-indexed?), as prog--nth--3's kind arm reads it; past either end
             ;; throws as a vector does. MEASURED 2026-11-09: a promoted PSCR value (a uniform long tuple) answered
@@ -5300,7 +5340,7 @@
         (if (rt-lazy? c)
           (if (if (< i 0) true (if (< i 2147483648) false true))
             d
-            (prog-h-lznth c (rt-idx (rt-trunc i)) d))
+            (if (prog-h-iterate-nth? c) (prog-h-iterate-nth c (rt-idx (rt-trunc i))) (prog-h-lznth c (rt-idx (rt-trunc i)) d)))
           (if (line-view? c)
             (if (rt-nan? i) d (line-view-nth-d c (rt-trunc i) d))
             (let [k (rt-seqkind c)]
@@ -7148,6 +7188,17 @@
         (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ x 1) r))))))
 ;; kind 3, iterate [f x]: x, (f x), (f (f x)) …, Clojure's Iterate.reduce: f is called for the next element only after the
 ;; reducing fn has taken this one, so a reduced answer leaves no call of f past the element it ended on
+;; nth over an `iterate` not yet walked (kind 3, its seq face unrealized): the seed through h, i times — the generator's own
+;; step (prog-h-reduce-iterate's), no cell a step. Clojure's iterate requires f free of side effects, so stepping it here
+;; and again on a later seq walk is the same value; a carrier whose seq face is realized keeps its cells (lazy-nth).
+;; MEASURED before (CP26 pair 7c781f15 + THE LAZY-ARG SCOPE, PB box): (first (nth (iterate (fn [[a b]] [b (mod (+ a b) m)])
+;; [0 1]) 1000000)) held max RSS 1,778 MB — a realized cell and its pair a step, kept from the head nth's caller holds — the
+;; part of museum c15's fib_lazy that took it out of the slab at 1M.
+(defn prog-h-iterate-nth? [c] (if (= (prog-h-gen-kind c) 3) (not (lazy-realized? c)) false))
+(defn prog-h-iterate-nth [c i]
+  (let [h (frame-slot-offset c 5)]
+    (loop [v (frame-slot-offset c 6) k i]
+      (if (< k 1) v (recur (rt-call1 h v) (- k 1))))))
 (defn prog-h-reduce-iterate [f init c seeded]
   (let [h (frame-slot-offset c 5)
         x (frame-slot-offset c 6)]

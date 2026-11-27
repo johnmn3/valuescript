@@ -1,0 +1,8 @@
+=
+>=
+vs.jit-wasm/-vempty
+vs.jit-wasm/ir-body
+vs.jit-wasm/w5-idoor-env
+vs.jit-wasm/w5-rng-loop-env
+vs.jit-wasm/w5-tail-result-mt
+vs.macros/defn-core

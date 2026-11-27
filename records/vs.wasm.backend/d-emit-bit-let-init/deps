@@ -1,0 +1,5 @@
+vs.jit-wasm/w5-raw-read?
+vs.macros/defn-core
+vs.wasm.backend/cx-mb
+vs.wasm.backend/d-emit-raw-read
+vs.wasm.backend/d-emit-raw-read-var
