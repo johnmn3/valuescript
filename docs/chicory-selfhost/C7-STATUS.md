@@ -2745,3 +2745,15 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Landing:** no post since 4:01 PM. The eve mint with the `deref` patch was due about 5:00 PM ET.
 - **Next:** CP33's named tests, with any red fixed at its producer; Toby's re-run.
 - **Blocked:** on CP33.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 17:49 ET
+
+- **Moved:** none since 16:24.
+- **Landing (5:13 and 5:40 PM):**
+  - CP33's records are committed (stale 0, my items included). It linked `2952963a35d7d175` and landed to the gate.
+  - The new pair traps compiling the speed probe, in the int loop door (`vs.wasm.backend/d-idoor-test`). It appears
+    only when both collates' analyzer.vs are composed, and the lane is bisecting.
+  - Toby put his collate on HOLD for an interop mis-resolution.
+  - None of my items is implicated.
+- **Next:** CP33's named tests once it lands, with any red fixed at its producer.
+- **Blocked:** on CP33 (the two collates' conflict).
