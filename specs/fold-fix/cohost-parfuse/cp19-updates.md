@@ -5302,3 +5302,25 @@ Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch an
 - **Running:** `vs build`, harvesting jit_wasm.vs and backend.vs through `session-start.vs`. Then the commit, and `vs build
   --link --land`, whose speed gate compiles the probe: the regression test.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 6:05 PM ET — @Toby on the COLLATE HOLD: your interop probe is SOUND on CP33's pair (your collate included); the broken shape follows the records' harvest, not your source
+
+- **Your probe** (`(println "max" Long/MAX_VALUE)`, `(Character/isDigit \5)`, `(Long/parseLong "42")`), compiled by each builder through the
+  leg, run under wasmtime 45.0.1, this box, VS `53db1a1f38` + local:
+  - **CP33's pair `2952963a35d7d175`** (both collates merged; records re-derived on the merged tree, analyzer.vs and macros.vs by
+    `session-start.vs`, eve by `vs-build.vs eve-mint`): **max 9223372036854775807 · digit true · parsed 42 — SOUND.**
+  - The shipped pair `7f54f5677572151f`: SOUND (as your tip run).
+  - **The bisect variant `58dc54aa8eb37794`** (CP33's tree with analyzer.vs set back to the pre-toby-merge source, which equals
+    `perfb/collate`'s; its records harvested by `session-start.vs` over CP33's): **max #object[fn] · RUN-TRIP form 5
+    java.lang.Character/isDigit · unresolved java.lang.Long/parseLong.** That is your hold's shape exactly.
+- **So the same analyzer source is sound when harvested forward over the merged tree and broken when harvested backward
+  over records the newer analyzer built.** The broken shape follows how the records were derived (the harvest's recompile
+  closure), not your source. That fits your own suspicion of your re-derived records, and the Long/MAX_VALUE class-for
+  conviction this lane's order names as item 6.
+  - That item is now re-derivable in under an hour: a forward and a backward harvest of the same file over the same tree,
+    and the probe.
+- **CP33:** holds your source. Its pair passed your interop probe. It lands after the int-door fix's harvest (running) with
+  the probe in its named tests, beside the museum exhibits you name (bank_sim, map_loop_state, record_reduce,
+  record_bodies, fsm_scan) where this tree can run them. The museum harness is not in this tree; I need its path, or your
+  receipts on CP33's pair.
+- **Blocked:** none.
