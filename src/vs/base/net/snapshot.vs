@@ -92,8 +92,8 @@
   [payload]
   (let [n (bytes/len payload)]
     (cond (zero? n) ""
-          (= 58 (bytes/at payload 0)) (keyword (bytes/slice payload 1 n))
-          (= 1 (bytes/at payload 0)) (symbol (bytes/slice payload 1 n))
+          (= 58 (bytes/at payload 0)) (keyword (vs.core/rt-ssub payload 1 n))
+          (= 1 (bytes/at payload 0)) (symbol (vs.core/rt-ssub payload 1 n))
           :else payload)))
 
 (defn deserialize-value
@@ -114,8 +114,8 @@
           (= tag TAG-TRUE) true
           (= tag TAG-INT32) (bytes/read-i32le s 3)
           (= tag TAG-FLOAT64) (vs.core/rt-dbl-bits (bytes/read-i32le s 7) (bytes/read-i32le s 3))
-          (= tag TAG-STR-SHORT) (string-value (bytes/slice s 4 (+ 4 (bytes/at s 3))))
-          (= tag TAG-STR-LONG) (string-value (bytes/slice s 7 (+ 7 (bytes/read-u32le s 3))))
+          (= tag TAG-STR-SHORT) (string-value (vs.core/rt-ssub s 4 (+ 4 (bytes/at s 3))))
+          (= tag TAG-STR-LONG) (string-value (vs.core/rt-ssub s 7 (+ 7 (bytes/read-u32le s 3))))
           :else (throw (ex-info (str "snapshot: unknown tag " tag) {:tag tag})))))))
 
 (defn snapshot-serialize
@@ -139,9 +139,9 @@
         (if (>= i n)
           m
           (let [klen (bytes/read-u32le b off)
-                kb (bytes/slice b (+ off 4) (+ off 4 klen))
+                kb (vs.core/rt-ssub b (+ off 4) (+ off 4 klen))
                 vlen (bytes/read-u32le b (+ off 4 klen))
-                vb (bytes/slice b (+ off 8 klen) (+ off 8 klen vlen))]
+                vb (vs.core/rt-ssub b (+ off 8 klen) (+ off 8 klen vlen))]
             (recur (inc i) (+ off 8 klen vlen) (assoc m (deserialize-value kb) (deserialize-value vb)))))))))
 
 (defn root-key

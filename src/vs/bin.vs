@@ -52,7 +52,7 @@
 (defn ubyte "the byte at i of binary x, unsigned 0..255" [x i] (if (binary? x) (binary-ubyte x i) (b/ubyte x i)))
 (defn of-bytes "the binary of host bytes bs — on VS the host's bytes ARE binaries: itself" [bs] (if (binary? bs) bs (b/of-bytes bs)))
 (defn ->bytes "binary x as host bytes — on VS a binary: itself (eve's Bin: its bytes, one copy)" [x] (if (binary? x) x (b/->bytes x)))
-(defn slice "the binary of bytes [from, to) of x" ([x from] (slice x from (count x))) ([x from to] (ofstr (nb/slice (bstr x) from to))))
+(defn slice "the binary of bytes [from, to) of x" ([x from] (slice x from (count x))) ([x from to] (ofstr (vs.core/rt-ssub (bstr x) from (min to (count x))))))
 (defn compare "-1 / 0 / 1: binary a against binary b, unsigned lexicographic, a shorter run first on a common prefix" [a b]
   (let [na (count a) nb* (count b) m (min na nb*)]
     (loop [i 0]

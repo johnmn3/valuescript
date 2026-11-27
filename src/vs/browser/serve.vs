@@ -91,13 +91,17 @@
 (defn quote-path
   "urllib.parse.quote(s): every byte but A-Z a-z 0-9 _ . - ~ / as %XX"
   [s]
-  (apply str (map (fn [i]
-                    (let [c (.charCodeAt s i)]
-                      (if (or (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122)) (and (>= c 48) (<= c 57))
-                              (contains? #{95 46 45 126 47} c))
-                        (vs.core/rt-byte c)
-                        (str "%" (.charAt HEX (quot c 16)) (.charAt HEX (mod c 16))))))
-                  (range (.-length s)))))
+  (let [n (.-length s)
+        safe? (fn [c] (or (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122)) (and (>= c 48) (<= c 57))
+                          (contains? #{95 46 45 126 47} c)))]
+    ;; a path with nothing to escape is answered as itself (U1b: each byte was an rt-byte piece, the pieces a join);
+    ;; the escaped form is ASCII, so the one str join below is safe
+    (if (loop [i 0] (cond (>= i n) true (safe? (.charCodeAt s i)) (recur (inc i)) :else false))
+      s
+      (apply str (map (fn [i]
+                        (let [c (.charCodeAt s i)]
+                          (if (safe? c) (vs.core/rt-byte c) (str "%" (.charAt HEX (quot c 16)) (.charAt HEX (mod c 16))))))
+                      (range n))))))
 
 (defn- hexval [c] (cond (and (>= c 48) (<= c 57)) (- c 48) (and (>= c 65) (<= c 70)) (- c 55)
                         (and (>= c 97) (<= c 102)) (- c 87) :else -1))

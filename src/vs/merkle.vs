@@ -154,7 +154,7 @@
 ;; and plain-string? refuses its lead, so neither arm below reads it as the symbol of its bytes.
 (def ^:private UNDECODED :vs.merkle/undecoded)
 
-(defn- text [leaf from] (bytes/slice leaf from (bytes/len leaf)))
+(defn- text [leaf from] (vs.core/rt-ssub leaf from (bytes/len leaf)))
 
 (defn- decode-key
   "the key the leaf (a byte string) was minted from, or UNDECODED for a leaf not read here (the ns doc)"
