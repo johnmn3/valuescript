@@ -535,3 +535,14 @@ Blocked: none.
 - Records stale 0 on the merged tree; named tests 9/9; SPEED-GATE 0.98 PASS.
 - Next: the disk probes' `vs mesh` contract (the museum harness passes a relative input that `vs mesh`'s "/" preopen
   cannot resolve) — I will read whether the harness or the verb should change before touching either.
+
+## UPDATE — 2026-11-27 17:31 ET — perfb — operator order: no mesh verb; every `vs` run multi-threaded (on perfb/mesh-c9)
+- **Operator (verbatim):** "There's just no such thing as a \"mesh\" verb in clojure world. Nor a \"make it better than
+  single threaded\" verb." · "Unreregress that reregression of the original regression."
+- **History read:** `bcb7673fb4a` (11-22) made `vs run` / `vs <file>` multi-threaded by default. Undone by: `b66b0847395`
+  (11-24, `vs mesh` re-made as a front verb); C7's flip (11-26: the native mesh link always refused → "running on one
+  thread"); `218f9271588` "THE REFUSAL KEPT" (11-25: that refusal cached so warm runs went single-threaded faster).
+- **In progress (front sources, no records):** run-program — every program run (run, `<file>`, eval, -e, -M) — runs on the
+  workers; a refusal is an error, not a one-thread run; THE REFUSAL KEPT removed; the `mesh` verb removed from main.vs and
+  bin/vs; `--workers` on eval too; museum harness → `vs run --workers N`; test docstrings rewritten. vs-wasm-leg (frozen)
+  still has cli_mesh on the wasmtime leg — named, not edited.
