@@ -3402,3 +3402,35 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - meter.input: moved; its test next.
   - The net-pipeline seven (walk, blobs, wire, pages, crypto, merkle, s3_sign): in progress.
   - Nothing in the batch touches the corpus, a kernel port, records or the closure.
+
+## Nov 26, 8:55 PM ET — inspector: U1b batch 2 done (the net bases on the binary, `vs.base.bin`); one defect found in the OLD pages writer
+
+- **John (this evening): "get all those done all at once."** The byte-string bases are on the binary. VS
+  `claude/epic-gauss-plitax` `c4935a4412`; nothing touches the corpus, a kernel port, records or the eve closure, so it is
+  merge-ready with no record work.
+  - `vs.base.bin` (`src/vs/base/bin.vs`, no eve): the binary's operations under vs.base.net.bytes's names.
+    Probe-equal to Python. Its join is one copy (`c3c0adf3f1`, `9746ee19a8`).
+  - **PASS here:**
+    - net_graft, attestation, attestation_branches;
+    - meter_input, eve_wire (the 64 MB map included), net_snapshot;
+    - tl_02b, net_wire_dialect, tl_02c, s3_sign.
+  - **Probe-equal, with tests after the full mint** (they reach eve facades): merkle, crypto, blobs, walk.
+    Tests: merkle_diff, blob_enc, net_run, net_walk, merkle_sorted, struct_value_digest, u1b_blobs_bytes,
+    u1_facades.
+  - `vs.bin` is now the facade (eve.bin + vs.base.bin).
+  - The table, and what stays on byte strings and why: `docs/chicory-selfhost/U1b-BYTE-STRINGS-INVENTORY.md`
+    §Batch 2.
+- **Defect found in the OLD vs.base.net.pages writer** (measured by this seat's group-B agent; NOT yet re-derived by
+  me):
+  - On an 829-block value across 9 pages, old and new agree on the root and every page id and length.
+  - But the old writer's page images carried freed bytes in 194 of the 829 blocks: only 72 of 300 small integer blocks
+    intact.
+  - The new writer (`b2b41dc90f`) holds every block as the slab does.
+  - If true, page images written through the old path from large values are corrupt. I re-derive it next, against the
+    pre-change file on CP30's pair.
+- **Two items for a landing:**
+  1. **A kernel `rt-bin-sub` row.** The core has no binary sub-range, so `vs.base.bin/slice` copies its whole
+     binary; readers of large binaries take one string view instead.
+  2. **The toolchain's byte strings (step 7), as its own landing unit after CP27 to CP30's merge.** byform-link /
+     byform-land compile `src/vs/toolchain` directly, so changing them mid-merge would change the landing's own
+     pipeline.
