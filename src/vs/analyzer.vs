@@ -8313,7 +8313,11 @@
                (= code 7) (make-list (accumulator-3 head rf0 src))
                (= code 8) (make-list (accumulator-2 head src))
                (nil? init) (make-list (accumulator-3 head rf0 src))
-               :else (make-list (accumulator-4 head rf0 i src)))
+               ;; THE LITERAL SEED IN THE RERUN (perf-B 2026-11-27): a number INIT is written into REDO itself, so F1's site
+               ;; over the rerun seeds its accumulator in place (macros.vs THE LITERAL SEED IN PLACE) — through the let temp i
+               ;; it boxed. MEASURED before (pair aec70c6f, n = 100,000): (->> … (reduce + 0)) under C9 706 ns / 1.00
+               ;; allocations an element; the 2-arity twin, whose REDO has no INIT, 13.8 / 0
+               :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
         sl (f6-c9-slice-form code ch)
         call0 (reader-accum-push
                 (accumulator-6 (vs.reader-host/sym (if (nil? sl) "prog-h-c9-site" "prog-h-c9-site-s") "vs.core") code
