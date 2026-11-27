@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-bad
+source src/vs/analyzer.vs
+span sha256:ce76a269608075220214cf473737849db19731a7785287727f23b9ceabeb5cf9 33
+module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
+leaf value 0 "atom"
+layout none
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

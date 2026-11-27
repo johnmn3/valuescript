@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-walk
+source src/vs/analyzer.vs
+span sha256:d941fda769b64244d23472f0d45e53eb8c4ea165fbded0b5b7fb160a6885a136 1297
+module fn fn.wasm sha256:4dcaa7dc7946091678360c972c671627764023f456a791d5a73d8483d4a86ed2 5014 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/zh-sp-loop-bad"
+leaf fn 2 "lookup-value"
+leaf fn 3 "reset!"
+leaf fn 4 "form-count"
+leaf fn 5 "js-nth"
+leaf fn 6 ""
+leaf fn 7 "do"
+leaf fn 8 "vs.analyzer/zh-sp-loop-cand"
+leaf fn 9 "vs.analyzer/zh-sp-loop-walk-kids"
+leaf fn 10 "vs.analyzer/zh-sp-loop-rewrite-do"
+leaf fn 11 "if"
+leaf fn 12 "vs.analyzer/zh-mentions?"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "let"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "vs.macros/add-binding-locals"
+leaf fn 18 "when"
+leaf fn 19 "when-not"
+leaf fn 20 "vs.analyzer/form-set?"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/zh-binds?
+inline vs.analyzer/zh-is?
+inline vs.analyzer/zh-sp-loop-check
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

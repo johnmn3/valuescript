@@ -9434,6 +9434,18 @@
                                                             (zh-sp-l3 (zh-sp-u "recur") (zh-sp-l2 (zh-sym "dec") n) t)))
                                         nil))
                     s))))))
+(defn zh-sp-def-adv []
+  (let [s (zh-sp-u "s") n (zh-sp-u "n") c (zh-sp-u "c") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "adv") (make-vector (accumulator-2 s n))
+      (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 s s n n))
+        (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "pos?") n)
+          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+            (zh-sp-l4 (zh-sp-u "if") c
+              (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 t (zh-sp-rest c)))
+                (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                  (zh-sp-l3 (zh-sp-u "recur") t (zh-sp-l2 (zh-sym "dec") n))))
+              s))
+          s)))))
 (defn zh-sp-def-filter []
   (let [p (zh-sp-u "p") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
     (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "filter") (make-vector (accumulator-2 p s))
@@ -9599,7 +9611,7 @@
         (= kind "part") (zh-sp-def-part) (= kind "interleave") (zh-sp-def-interleave)
         (= kind "concat") (zh-sp-def-concat) (= kind "distinct") (zh-sp-def-distinct)
         (= kind "reduce") (zh-sp-def-reduce) (= kind "reduce1") (zh-sp-def-reduce1)
-        (= kind "count") (zh-sp-def-count) (= kind "last") (zh-sp-def-last)
+        (= kind "count") (zh-sp-def-count) (= kind "last") (zh-sp-def-last) (= kind "adv") (zh-sp-def-adv)
         :else nil))
 (defn zh-sp-emit! [kind ns]
   (let [nm (str (deref zh-top) "__zhsp-" kind)]
@@ -9717,6 +9729,157 @@
               (zh-sp-use! term ns)
               (reset! zh-site-vars prev-vars)
               (if (nil? svars) fast (zh-guard svars fast f ns)))))))))
+;; ── the chunked-loop site: release-under-linearity for a loop that consumes a proven chain in chunks ──
+;; A loop binding whose init is a proven pipeline/fresh source (zh-sp-pipe-or-src) is consumed exactly
+;; once per iteration when the body mentions the binding ONLY as the source of (doall (take K s)) in a
+;; do whose last form recurs with (nthrest s K) at the binding position: the forcing of the do and the
+;; advance of the recur are one fused releasing walk (TOP__zhsp-adv), bound in a let at the position of
+;; the doall so the release lands where the chunk was forced. Any other mention of the binding — a
+;; re-read, an escape, a capture, a shadow — refuses the site, and the loop is walked exactly as
+;; written. K is evaluated once, not twice, so K must be a literal or a plain symbol (a var K is
+;; guard-registered).
+(def zh-sp-loop-bad (atom false))
+(defn zh-sp-loop-check [x a]
+  (if (zh-mentions? x a) (reset! zh-sp-loop-bad true) nil)
+  nil)
+(defn zh-sp-loop-k? [x a]
+  (if (reader-symbol? x)
+    (if (nil? (reader-symbol-ns x)) (not (zh-is? x a)) false)
+    (not (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x)))))
+(defn zh-sp-loop-cand [d a pi nb locals ns]
+  (if (if (form-list? d) (> (form-count d) 2) false)
+    (let [n (form-count d)
+          f1 (form-nth d 1)
+          tk (if (if (form-list? f1) (= (form-count f1) 2) false) (form-nth f1 1) nil)
+          lst (form-nth d (dec n))
+          nt (if (if (form-list? lst) (= (form-count lst) (+ nb 1)) false) (form-nth lst (+ pi 1)) nil)]
+      (if (and (zh-core? f1 "doall" locals ns)
+               (not (nil? tk)) (zh-core? tk "take" locals ns) (= (form-count tk) 3)
+               (zh-is? (form-nth tk 2) a)
+               (zh-sp-loop-k? (form-nth tk 1) a)
+               (zh-core? lst "recur" locals ns)
+               (not (nil? nt)) (zh-core? nt "nthrest" locals ns) (= (form-count nt) 3)
+               (zh-is? (form-nth nt 1) a)
+               (= (form-nth nt 2) (form-nth tk 1))
+               (loop [i 2] (if (< i (dec n)) (if (zh-mentions? (form-nth d i) a) false (recur (+ i 1))) true))
+               (loop [i 1] (if (< i (+ nb 1)) (if (if (= i (+ pi 1)) false (zh-mentions? (form-nth lst i) a)) false (recur (+ i 1))) true)))
+        (accumulator-3 (form-nth tk 1)
+                       (loop [i 2 acc (reader-accum-new)] (if (< i (dec n)) (recur (+ i 1) (reader-accum-push acc (form-nth d i))) acc))
+                       lst)
+        nil))
+    nil))
+(declare zh-sp-loop-walk)
+(defn zh-sp-loop-walk-kids [x from a pi nb tname locals ns]
+  (let [n (form-count x)
+        acc0 (loop [i 0 acc (reader-accum-new)] (if (< i from) (recur (+ i 1) (reader-accum-push acc (form-nth x i))) acc))]
+    (loop [i from acc acc0 ch false]
+      (if (< i n)
+        (let [w (zh-sp-loop-walk (form-nth x i) a pi nb tname locals ns)]
+          (recur (+ i 1) (reader-accum-push acc (if (nil? w) (form-nth x i) w)) (or ch (not (nil? w)))))
+        (if ch (make-list acc) nil)))))
+(defn zh-sp-loop-rewrite-do [d cand a pi tname locals ns]
+  (let [k (form-nth cand 0)
+        middles (make-vector (form-nth cand 1))
+        lst (form-nth cand 2)
+        f1 (form-nth d 1)
+        tk (form-nth f1 1)
+        nt (form-nth lst (+ pi 1))
+        _ (zh-push-var! (form-nth f1 0))
+        _ (zh-push-var! (form-nth tk 0))
+        _ (zh-push-var! (form-nth nt 0))
+        _ (if (reader-symbol? k) (if (f1-local? locals (reader-symbol-name k)) nil (zh-push-var! k)) nil)
+        tsym (vs.reader-host/sym tname nil)
+        adv (zh-sp-l3 (zh-sp-h "adv") (form-nth tk 2) (zh-sp-walked k locals ns))
+        newrec (loop [i 0 acc (reader-accum-new)]
+                 (if (< i (form-count lst))
+                   (recur (+ i 1) (reader-accum-push acc (if (= i (+ pi 1)) tsym (zh-sp-walked (form-nth lst i) locals ns))))
+                   (make-list acc)))
+        dob (loop [i 0 acc (reader-accum-push (reader-accum-new) (zh-sp-u "do"))]
+              (if (< i (form-count middles))
+                (recur (+ i 1) (reader-accum-push acc (zh-sp-walked (form-nth middles i) locals ns)))
+                (make-list (reader-accum-push acc newrec))))]
+    (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 tsym adv)) dob)))
+(defn zh-sp-loop-walk [x a pi nb tname locals ns]
+  (cond
+    (reader-symbol? x) (do (if (zh-is? x a) (reset! zh-sp-loop-bad true) nil) nil)
+    (form-list? x)
+      (let [h (if (> (form-count x) 0) (form-nth x 0) nil)
+            hn (if (if (nil? h) false (reader-symbol? h)) (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) "") "")]
+        (cond
+          (= hn "do")
+            (let [cand (zh-sp-loop-cand x a pi nb locals ns)]
+              (if (nil? cand) (zh-sp-loop-walk-kids x 0 a pi nb tname locals ns) (zh-sp-loop-rewrite-do x cand a pi tname locals ns)))
+          (= hn "if")
+            (do (zh-sp-loop-check (form-nth x 1) a) (zh-sp-loop-walk-kids x 2 a pi nb tname locals ns))
+          (and (= hn "let") (not (f1-local? locals "let")))
+            (if (zh-binds? (form-nth x 1) a)
+              (zh-sp-loop-check x a)
+              (do (zh-sp-loop-check (form-nth x 1) a)
+                  (zh-sp-loop-walk-kids x 2 a pi nb tname (vs.macros/add-binding-locals (form-nth x 1) locals) ns)))
+          (or (= hn "when") (= hn "when-not"))
+            (do (zh-sp-loop-check (form-nth x 1) a) (zh-sp-loop-walk-kids x 2 a pi nb tname locals ns))
+          :else (zh-sp-loop-check x a)))
+    (or (form-vector? x) (form-map? x) (form-set? x)) (zh-sp-loop-check x a)
+    :else nil))
+(defn zh-sp-loop-reserved? [a]
+  (or (= a "loop") (= a "do") (= a "if") (= a "let") (= a "let*") (= a "fn") (= a "fn*") (= a "recur")
+      (= a "quote") (= a "when") (= a "when-not") (= a "case") (= a "try") (= a "catch") (= a "finally")
+      (= a "throw") (= a "new") (= a "set!") (= a "var") (= a "def") (= a "defn")))
+(defn zh-sp-loop-try-binding [f bv nv nb p a l2 locals ns]
+  (let [pi (zh-half p)
+        tname (str a "__zhsp-t")
+        uniq (loop [q 0] (if (< q nv) (if (if (= q p) false (zh-binds? (form-nth bv q) a)) false (recur (+ q 2))) true))
+        others-clean (loop [q 0] (if (< q nv) (if (if (= q (+ p 1)) false (zh-mentions? (form-nth bv (+ q 1)) a)) false (recur (+ q 2))) true))]
+    (if (and uniq others-clean (not (zh-sp-loop-reserved? a)) (not (zh-mentions? f tname)))
+      (let [src (zh-sp-pipe-or-src (form-nth bv (+ p 1)) l2 ns)]
+        (if (nil? src)
+          nil
+          (do (reset! zh-sp-loop-bad false)
+              (let [body (loop [i 2 acc (reader-accum-new) ch false]
+                           (if (< i (form-count f))
+                             (let [w (zh-sp-loop-walk (form-nth f i) a pi nb tname l2 ns)]
+                               (recur (+ i 1) (reader-accum-push acc (if (nil? w) (form-nth f i) w)) (or ch (not (nil? w)))))
+                             (if ch acc nil)))]
+                (if (if (nil? body) true (deref zh-sp-loop-bad))
+                  nil
+                  (do (zh-sp-use! "adv" ns)
+                      (let [nbv (loop [q 0 acc (reader-accum-new)]
+                                  (if (< q nv)
+                                    (recur (+ q 2) (reader-accum-push (reader-accum-push acc (form-nth bv q))
+                                                                      (if (= q (+ p 1)) src (zh-sp-walked (form-nth bv (+ q 1)) l2 ns))))
+                                    (make-vector acc)))
+                            bodyv (make-vector body)]
+                        (zh-l (loop [i 0 acc (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth f 0)) nbv)]
+                                (if (< i (form-count bodyv)) (recur (+ i 1) (reader-accum-push acc (form-nth bodyv i))) acc))))))))))
+      nil)))
+(defn zh-sp-loop-try [f bv nv nb locals ns]
+  (let [l2 (vs.macros/add-binding-locals bv locals)]
+    (loop [p 0]
+      (if (< p nv)
+        (let [b (form-nth bv p)
+              a (if (if (reader-symbol? b) (nil? (reader-symbol-ns b)) false) (reader-symbol-name b) nil)]
+          (if (nil? a)
+            (recur (+ p 2))
+            (let [r (zh-sp-loop-try-binding f bv nv nb p a l2 locals ns)]
+              (if (nil? r) (recur (+ p 2)) r))))
+        nil))))
+(defn zh-sp-loop-site [f locals ns]
+  (if (nil? (deref zh-top))
+    nil
+    (let [bv (if (> (form-count f) 1) (form-nth f 1) nil)]
+      (if (if (form-vector? bv) (and (> (form-count bv) 1) (= 0 (bit-and (form-count bv) 1))) false)
+        (let [nv (form-count bv)
+              nb (zh-half nv)
+              prev-vars (deref zh-site-vars)
+              _ (reset! zh-site-vars nil)
+              r (zh-sp-loop-try f bv nv nb locals ns)]
+          (if (nil? r)
+            (do (reset! zh-site-vars prev-vars) nil)
+            (let [svars (deref zh-site-vars)]
+              (reset! zh-site-vars prev-vars)
+              (if (nil? svars) r (zh-guard svars r f ns)))))
+        nil))))
+
 ;; zh-has?'s cheap shape test for a possible spine site (a false positive only costs the walk)
 (defn zh-sp-shape? [form hn n]
   (and (> n 1)
@@ -9768,7 +9931,7 @@
                 (if (nil? hn) false (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
                 (if (reader-symbol? h) (not (nil? (mx-macro-for-head h ns))) false))
           nil
-          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (zh-loop-site f locals ns) (zh-site-or-spine f locals ns hn))]
+          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [zs (zh-loop-site f locals ns)] (if (nil? zs) (zh-sp-loop-site f locals ns) zs)) (zh-site-or-spine f locals ns hn))]
             (if (nil? s)
               (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (make-list acc)))
               s))))

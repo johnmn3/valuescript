@@ -1,0 +1,4 @@
+reset!
+vs.analyzer/zh-mentions?
+vs.analyzer/zh-sp-loop-bad
+vs.macros/defn-core

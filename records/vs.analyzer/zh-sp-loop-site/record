@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-site
+source src/vs/analyzer.vs
+span sha256:8c5761bdf2f3c3c7b883e399062da537c57367fedc96f5293665e1ed0e1a04bd 681
+module fn fn.wasm sha256:3d9fb6a29fe776ff29b563acdd9e5981f00d5c4da6be9412f7f72c9fd84a2098 1926 kind=1
+leaf fn 0 "vs.analyzer/zh-top"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "greater-than"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/zh-site-vars"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/zh-sp-loop-try"
+leaf fn 10 "vs.analyzer/zh-guard"
+inline vs.analyzer/zh-half
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-k?
+source src/vs/analyzer.vs
+span sha256:4653b0a07d7ff6cf628f033ecc29418038a010ef294e7b1a6d30b057607cbcf0 189
+module fn fn.wasm sha256:5b35cd36909123223602ed46a935dd7667871466006207b98394be2016abf7f0 1626 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/form-set?"
+inline vs.analyzer/zh-is?
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

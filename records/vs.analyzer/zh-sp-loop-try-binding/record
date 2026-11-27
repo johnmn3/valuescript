@@ -1,0 +1,40 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-try-binding
+source src/vs/analyzer.vs
+span sha256:b5de36d538ecd1f524ce64ce6abd9b4494633eb1832a75f08aabc14556143dea 1878
+module fn fn.wasm sha256:1e4344b2ced09f1bb618aca0345a3ade82c60a5445fad092a165b52979f47e45 6289 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "__zhsp-t"
+leaf fn 2 "str"
+leaf fn 3 "values-equal"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.macros/add-binding-locals"
+leaf fn 8 "form-count"
+leaf fn 9 "vs.analyzer/zh-mentions?"
+leaf fn 10 "vs.analyzer/zh-sp-loop-reserved?"
+leaf fn 11 "vs.analyzer/zh-sp-pipe"
+leaf fn 12 "vs.analyzer/zh-sp-fresh?"
+leaf fn 13 "vs.analyzer/f1-core-head?"
+leaf fn 14 "vs.analyzer/zh-push-var!"
+leaf fn 15 "vs.analyzer/zh-sp-loop-bad"
+leaf fn 16 "lookup-value"
+leaf fn 17 "reset!"
+leaf fn 18 "vs.analyzer/zh-sp-loop-walk"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "deref"
+leaf fn 21 "rel"
+leaf fn 22 "vs.analyzer/zh-sp-emit!"
+leaf fn 23 "vs.core/rt-drop-own"
+leaf fn 24 "adv"
+leaf fn 25 "vs.analyzer/zh-walk"
+leaf fn 26 "vs.analyzer/make-list"
+inline vs.analyzer/zh-binds?
+inline vs.analyzer/zh-half
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sp-pipe-or-src
+inline vs.analyzer/zh-sp-use!
+inline vs.analyzer/zh-sp-walked
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

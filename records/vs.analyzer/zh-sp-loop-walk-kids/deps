@@ -1,0 +1,12 @@
++
+<
+form-count
+form-nth
+nil?
+not
+vs.analyzer/make-list
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/zh-sp-loop-walk
+vs.macros/defn-core
+vs.macros/or-core

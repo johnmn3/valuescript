@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-walk-kids
+source src/vs/analyzer.vs
+span sha256:0393cdc990c0bf27297c255e5264bfab001de7ff8eaf49064d7eee8378c85a1d 483
+module fn fn.wasm sha256:e53351c6d7e4ea8720abf665264569a61d778f89b8e44495258d19d2e2da59fb 1573 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/zh-sp-loop-walk"
+leaf fn 5 "vs.analyzer/make-list"
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-reserved?
+source src/vs/analyzer.vs
+span sha256:bb8c69373193a6f2bfd11dbbed149377e0c98a5039e4bb697d6996c18a9c3738 322
+module fn fn.wasm sha256:9358b77ff1b305f87eea4154a657e2af82987a0f2fb626498dd6a1d67415191e 2518 kind=1
+leaf fn 0 "loop"
+leaf fn 1 "values-equal"
+leaf fn 2 "do"
+leaf fn 3 "if"
+leaf fn 4 "let"
+leaf fn 5 "let*"
+leaf fn 6 "fn"
+leaf fn 7 "fn*"
+leaf fn 8 "recur"
+leaf fn 9 "quote"
+leaf fn 10 "when"
+leaf fn 11 "when-not"
+leaf fn 12 "case"
+leaf fn 13 "try"
+leaf fn 14 "catch"
+leaf fn 15 "finally"
+leaf fn 16 "throw"
+leaf fn 17 "new"
+leaf fn 18 "set!"
+leaf fn 19 "var"
+leaf fn 20 "def"
+leaf fn 21 "defn"
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

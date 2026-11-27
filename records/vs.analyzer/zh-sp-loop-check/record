@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-check
+source src/vs/analyzer.vs
+span sha256:6a4692a18f3ee6587e052295f29eb5817dd06dfd4f7bbbc77d954e9a54789673 94
+module fn fn.wasm sha256:be4f4b3ef925267f07ee264d0d8b0ab9d857455dbe415f4e7769975ee41808ea 536 kind=1
+leaf fn 0 "vs.analyzer/zh-mentions?"
+leaf fn 1 "vs.analyzer/zh-sp-loop-bad"
+leaf fn 2 "lookup-value"
+leaf fn 3 "reset!"
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

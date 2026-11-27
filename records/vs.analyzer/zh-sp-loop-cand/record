@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-cand
+source src/vs/analyzer.vs
+span sha256:92f0279ab92725b9d0dbe946010296f24c607e906107a5129e9f7bd455aa2500 1308
+module fn fn.wasm sha256:fb786eb67157919d329fcd8b5df6f2a478b5c3528fd52dd15dab5963ad925d70 7781 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "doall"
+leaf fn 5 "vs.analyzer/f1-core-head?"
+leaf fn 6 "take"
+leaf fn 7 "vs.analyzer/form-set?"
+leaf fn 8 "recur"
+leaf fn 9 "nthrest"
+leaf fn 10 "vs.analyzer/zh-mentions?"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/accumulator-3"
+inline vs.analyzer/zh-core?
+inline vs.analyzer/zh-is?
+inline vs.analyzer/zh-sp-loop-k?
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

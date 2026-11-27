@@ -20,5 +20,6 @@ vs.analyzer/f5-on?
 vs.analyzer/f6-c9-has?
 vs.analyzer/f6-fwd-note-form!
 vs.analyzer/opt-allow-unresolved
+vs.core/rt-drop-own
 vs.macros/defn-core
 vs.macros/or-core

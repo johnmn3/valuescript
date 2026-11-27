@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-try
+source src/vs/analyzer.vs
+span sha256:21fe78a90de452c0f3dff033863cc43522b7abb33f2cb845119d425d0d474576 460
+module fn fn.wasm sha256:6fb9ea3173d1e1341d36a21d996f5d0d7efc4380678aebd9e0224ad76ad9793b 1415 kind=1
+leaf fn 0 "vs.macros/add-binding-locals"
+leaf fn 1 "js-nth"
+leaf fn 2 "cons"
+leaf fn 3 "seq-rest"
+leaf fn 4 "vs.analyzer/zh-sp-loop-try-binding"
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

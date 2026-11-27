@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/zh-sp-loop-rewrite-do
+source src/vs/analyzer.vs
+span sha256:b9ee886321c6f25baaed1127a533aff5f47ae3f8f2c813eb7acb8f77607742f9 1230
+module fn fn.wasm sha256:f41a7c087fbc1e130120a45a2e6843001a99f686f6e0f96acbbbfc4a4727e2d1 3152 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/make-vector"
+leaf fn 2 "vs.analyzer/zh-push-var!"
+leaf fn 3 "form-count"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.analyzer/zh-top"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "__zhsp-"
+leaf fn 10 "adv"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/zh-walk"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/reader-accum-push"
+leaf fn 17 "do"
+leaf fn 18 "let"
+leaf fn 19 "vs.analyzer/accumulator-2"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/zh-sp-h
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-u
+inline vs.analyzer/zh-sp-walked
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

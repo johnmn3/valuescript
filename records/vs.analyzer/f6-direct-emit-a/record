@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-emit-a
 source src/vs/analyzer.vs
 span sha256:10353f853d0a9b3e483943808b3cd76e1270cb3d014afc0ec368b6980d55c265 4750
-module fn fn.wasm sha256:02e80b3af5bafbc5b3fd5906ca0400cc0a4e2aee4a16d2a3e4e5a914733ebf80 6264 kind=1
+module fn fn.wasm sha256:bd0d49f011c0af33a8fbda862242130dab4f41379cd1b86eaed1e8a8044cc1a0 6293 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "n__f6"
 leaf fn 2 "vs.reader-host/sym"
@@ -35,15 +35,16 @@ leaf fn 28 "vs.analyzer/rd-walk-held"
 leaf fn 29 "lookup-value"
 leaf fn 30 "reset!"
 leaf fn 31 "vs.analyzer/f6-direct-cap-raw!"
-leaf fn 32 "vs.analyzer/f6-direct-caps!"
-leaf fn 33 "identical?"
-leaf fn 34 "clojure.core"
-leaf fn 35 "rt-var-get"
-leaf fn 36 "var"
-leaf fn 37 "__f6cap"
-leaf fn 38 "str"
-leaf fn 39 "deref"
-leaf fn 40 "prog-h-fold-counted?"
+leaf fn 32 "vs.core/rt-drop-own"
+leaf fn 33 "vs.analyzer/f6-direct-caps!"
+leaf fn 34 "identical?"
+leaf fn 35 "clojure.core"
+leaf fn 36 "rt-var-get"
+leaf fn 37 "var"
+leaf fn 38 "__f6cap"
+leaf fn 39 "str"
+leaf fn 40 "deref"
+leaf fn 41 "prog-h-fold-counted?"
 inline vs.analyzer/f6-direct-aprime-t
 inline vs.analyzer/f6-direct-core
 inline vs.analyzer/f6-direct-engine
@@ -54,4 +55,4 @@ inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-direct-sym
 layout value
-minter 35e057f6aa9048cbcfa10edba124b853befdbfb4c739604f33f16d54d6ccebab
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

@@ -1,0 +1,16 @@
+=
+>
+bit-and
+deref
+form-count
+form-nth
+form-vector?
+nil?
+reset!
+vs.analyzer/zh-guard
+vs.analyzer/zh-half
+vs.analyzer/zh-site-vars
+vs.analyzer/zh-sp-loop-try
+vs.analyzer/zh-top
+vs.macros/and-core
+vs.macros/defn-core

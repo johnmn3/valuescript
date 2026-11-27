@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-sp-helper-def
 source src/vs/analyzer.vs
-span sha256:a8389fe7a78d456008568f2cf18277f5bff807e9fbc62703f82050ab950774f3 652
-module fn fn.wasm sha256:544478be4ea82b6d7d630adb40245daac7a62547ab02bf5a6953f0c26db7808e 2471 kind=1
+span sha256:0eec7f3fa3c09879ddbed4c58e6063e90ae70ab573be474668564bcbdbe27caa 683
+module fn fn.wasm sha256:feb9cfeee25049923706de6b2a7d5810012ef22e2801dec2a41e7ad9ba6fc5d5 2607 kind=1
 leaf fn 0 "rel"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/zh-sp-def-rel"
@@ -34,5 +34,7 @@ leaf fn 27 "count"
 leaf fn 28 "vs.analyzer/zh-sp-def-count"
 leaf fn 29 "last"
 leaf fn 30 "vs.analyzer/zh-sp-def-last"
+leaf fn 31 "adv"
+leaf fn 32 "vs.analyzer/zh-sp-def-adv"
 layout value
-minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

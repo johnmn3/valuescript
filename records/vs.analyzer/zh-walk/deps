@@ -18,6 +18,7 @@ vs.analyzer/mx-macro-for-head
 vs.analyzer/zh-body-lit-wrap
 vs.analyzer/zh-loop-site
 vs.analyzer/zh-site-or-spine
+vs.analyzer/zh-sp-loop-site
 vs.analyzer/zh-walk-kids
 vs.macros/cond-core
 vs.macros/defn-core
