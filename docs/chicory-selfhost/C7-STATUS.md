@@ -2717,3 +2717,11 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - The named tests come at step 10.
 - **Next:** CP33's named tests, with any red fixed at its producer.
 - **Blocked:** on CP33.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 14:58 ET
+
+- **Moved:** none of mine since 12:50.
+- **Landing (2:46 PM):** CP33's collated corpus is harvested; the eve family is all that is stale. The eve write with
+  the `deref` patch, then the link and land, then the named tests.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on CP33.
