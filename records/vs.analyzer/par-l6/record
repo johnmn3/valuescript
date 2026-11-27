@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/par-l6
+source src/vs/analyzer.vs
+span sha256:eb38dd6934c0a07d126a9df385ad04bfb8002e6deac0319e095ffe9e5a649fcb 67
+module fn fn.wasm sha256:f6a555449c1639ebb24a3751e8c02cc8004e90f8c42912d46f1c2d56c92fcbd4 397 kind=1
+leaf fn 0 "vs.analyzer/accumulator-6"
+leaf fn 1 "vs.analyzer/make-list"
+layout none
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

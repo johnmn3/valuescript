@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ksr-walk-top
+source src/vs/analyzer.vs
+span sha256:f985e3d431c4725595db2eac0748fc0dcfd57ae78a254c333418379ecb79a204 162
+module fn fn.wasm sha256:bc5061f7960e41d3d39da2a95eebfe53c8e052981293652d2faf58e85982d2ad 546 kind=1
+leaf fn 0 "vs.analyzer/ksr-sites"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+leaf fn 3 "vs.analyzer/ksr-temps"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 6 "vs.analyzer/ksr-walk"
+layout none
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

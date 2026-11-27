@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ksr-bound-syms
+source src/vs/analyzer.vs
+span sha256:85f1dbf566a43fd663f405c4afba5fde04600a4a164edc01fded1a5c203c974b 1082
+module fn fn.wasm sha256:c899697963afa50fad2d81b8a8757c4542d317dbfd701660e800e815dcb6a3fd 2961 kind=1
+leaf fn 0 "vs.analyzer/accumulator-1"
+leaf fn 1 "vs.analyzer/make-vector"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/ksr-bound-syms"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "name"
+leaf fn 8 "as"
+leaf fn 9 "values-equal"
+leaf fn 10 "keys"
+leaf fn 11 "strs"
+leaf fn 12 "syms"
+inline vs.analyzer/ksr-acc-cat
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

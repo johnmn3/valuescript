@@ -1,0 +1,7 @@
+reset!
+vs.analyzer/ksr-sites
+vs.analyzer/ksr-temps
+vs.analyzer/ksr-walk
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.macros/defn-core

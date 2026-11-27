@@ -1,0 +1,7 @@
+=
+System/getenv
+deref
+not
+reset!
+vs.analyzer/par-mode
+vs.macros/defn-core

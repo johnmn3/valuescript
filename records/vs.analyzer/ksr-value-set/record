@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/ksr-value-set
+source src/vs/analyzer.vs
+span sha256:0f71927ccfb83bd73847f98fea2d073c50ded5a24b47cecec3744edfe89a4fc0 1936
+module fn fn.wasm sha256:86f508aec8e89168a4719058bfbb3a57f2f99624768683606fdc64a73915d198 6369 kind=1
+leaf fn 0 "vs.analyzer/accumulator-1"
+leaf fn 1 "vs.analyzer/make-vector"
+leaf fn 2 "js-nth"
+leaf fn 3 "form-count"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/ksr-value-set"
+leaf fn 6 "if"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/mx="
+leaf fn 10 "cond"
+leaf fn 11 "name"
+leaf fn 12 "else"
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/ksr-acc-cat
+inline vs.analyzer/ksr-env-form
+inline vs.analyzer/ksr-sym-named?
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

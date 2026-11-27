@@ -1,0 +1,39 @@
+vs-record 1
+name vs.analyzer/par-seed
+source src/vs/analyzer.vs
+span sha256:986750fbf9250e275a8deb04f8aa3d03eedc4705d1e23f3ce6f1012afceeafb0 660
+module fn fn.wasm sha256:82d8fbfce4179fc067d438c91d4197936779db5a86f27a26a737b273b933ed4a 2018 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "partition-all"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "par__"
+leaf fn 6 "pn"
+leaf fn 7 "str"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "pv"
+leaf fn 10 "let"
+leaf fn 11 "vs.analyzer/f1-walk"
+leaf fn 12 "vs.analyzer/accumulator-4"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "if"
+leaf fn 15 "prog-h-fold-counted?"
+leaf fn 16 "vs.core"
+leaf fn 17 "vs.analyzer/accumulator-2"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "pos-int?"
+leaf fn 20 "clojure.core"
+leaf fn 21 "vec"
+leaf fn 22 "vs.analyzer/accumulator-3"
+inline vs.analyzer/f1-walk-or
+inline vs.analyzer/par-c
+inline vs.analyzer/par-l2
+inline vs.analyzer/par-l3
+inline vs.analyzer/par-l4
+inline vs.analyzer/par-partition?
+inline vs.analyzer/par-s
+inline vs.analyzer/par-t
+inline vs.analyzer/par-v
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

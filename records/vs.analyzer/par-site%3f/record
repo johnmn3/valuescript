@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/par-site?
+source src/vs/analyzer.vs
+span sha256:0a0bdff7d46ce4f20694a2d0b1ea010d5de92f981169b9e91d080f52526d1fa0 450
+module fn fn.wasm sha256:a89fcbd70f017543b2319652fc92a54d881e5281021f5617b69cfa4460865a04 2125 kind=1
+leaf fn 0 "vs.analyzer/par-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PAR"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/par-inner"
+leaf fn 9 "js-nth"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.analyzer/par-wide"
+leaf fn 12 "fn"
+leaf fn 13 "vs.analyzer/f1-core-head?"
+leaf fn 14 "fn*"
+leaf fn 15 "vs.analyzer/f1-purity"
+leaf fn 16 "pure"
+leaf fn 17 "vs.analyzer/f1-arg-purity"
+inline vs.analyzer/f1-step-pure?
+inline vs.analyzer/par-on?
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

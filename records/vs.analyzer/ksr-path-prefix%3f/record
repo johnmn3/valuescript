@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ksr-path-prefix?
+source src/vs/analyzer.vs
+span sha256:59834aa923421d50cf1bdf9b514675d17adef81d2e4e7bb1cc22565ad9b98599 440
+module fn fn.wasm sha256:f45bf0a44023badda6c058a208db38844160358d57a26bec6ae06f89f5f12ea8 1432 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/mx="
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

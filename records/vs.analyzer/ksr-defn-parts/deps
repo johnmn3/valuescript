@@ -1,0 +1,13 @@
++
+<
+form-count
+form-map?
+form-nth
+form-vector?
+js-string?
+vs.analyzer/accumulator-3
+vs.analyzer/f1-acc-from
+vs.analyzer/make-vector
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core
