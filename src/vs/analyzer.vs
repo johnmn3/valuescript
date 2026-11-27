@@ -8395,6 +8395,13 @@
           s (if (nil? v) s0 v)
           kd (f1-step-kind s 3 (form-nth cx 0) (form-nth cx 5))]
       (if (nil? kd)
+        ;; THE F1-ONLY STEP STOPS C9 (perf-B 2026-11-27): where the peel stops at a step only F1 fuses (mapcat, take-while,
+        ;; take, take-nth, map-indexed — f1-step-kind-x beyond the four), C9 leaves the site so F1 reads the whole chain:
+        ;; split, its base would be that step's lazy seq. MEASURED (pair db714a8b, pb/fuse/mc.vs, n = 100,000): (reduce + 0
+        ;; (map f (mapcat g (range n)))) under C9 36,215 ns / 34.5 allocations an input element (only the map fused, over the
+        ;; lazy mapcat), before THE INNER WALK 75,814 / 80.9
+        (if (not (nil? (f1-step-kind-x s 3 (form-nth cx 0) (form-nth cx 5))))
+          nil
         (let [stages (make-vector acc)
               n (form-count stages)
               xs (loop [i (- n 1) a (reader-accum-new)]
@@ -8407,7 +8414,7 @@
                                       (cond (= n 0) nil
                                             (= n 1) (form-nth xv 0)
                                             :else (make-list (loop [j 0 a (reader-accum-push (reader-accum-new) (vs.reader-host/sym "comp" "clojure.core"))]
-                                                               (if (< j n) (recur (+ j 1) (reader-accum-push a (form-nth xv j))) a)))))))
+                                                               (if (< j n) (recur (+ j 1) (reader-accum-push a (form-nth xv j))) a))))))))
         (if (if (f1-step-pure? (form-nth s 1) (form-nth cx 0) (form-nth cx 5))
               (not (vs.macros/f6-reduced-scan (form-nth s 1) 0))
               false)
