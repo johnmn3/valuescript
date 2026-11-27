@@ -4839,3 +4839,11 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   4. CP33 by `vs build --link --land`.
   5. The deletions and the procedure.md switch.
 - **Blocked:** none.
+
+---
+
+## BINARY-NATIVE — stamp-digest segment feed + bar (ii) census re-derived (2026-11-27, toby/binary-native seat)
+
+**Item 1 — stamp-digest wiring (LANDED, binary-finish @ 30d3dc7c8c).** stamp-digest's macro arm hashed one joined leaf over its closure's lines (:sd-join ~4.3 s of the cur sub-census); it now feeds the same parts as segments via vs.toolchain.sha256/hex-of-segments — the record-digest landing's pattern. One line in src/vs/toolchain/records.vs, sources only (no toolchain records exist). Named test: the full records check on the 17,624-def tree, tree-front route, interleaved x3 — output byte-identical to the pristine build in all 3 rounds (sha df0f9183dd123151cd55); every macro closure digest verified through the check's own stale computation. Price: measured null under the day's load (pairs disagree in direction) — the landing is the retired leaf materialization, not time. Layer: toolchain / vs.base (the segment-feed capability already stands in eve as the streaming sha; this is its second toolchain application, not a new eve item). Tool of record: records.vs via bin/vs compile + wasmtime, per the pipeline cutover — no records.py.
+
+**Item 2 — bar (ii) census re-derived at 4962c3e617 (banked, same commit's STATUS entry).** Phase shares: rules ~40% (largest) · cur ~19% · parse ~15% · evidence ~6% · stamps IO-inflated under load. Rules sub-census (marked build, marks captured the phase): mem-offsets walk 40% · span first-touch indexing 31% · rest 13% · module reads 12% · kernel arm 4% — stable against the Nov 26 split. Counts kill the two cache candidates (19,176 module reads, all paths unique; kernel-context re-reads = 6 defs). No records.vs edit convicted for rules; the remaining mass is the per-op floor (B2/B6, stream 1's). Bar (ii) stands ~5.9x, NOT MET.
