@@ -3,6 +3,7 @@
 =
 form-count
 form-nth
+reader-symbol?
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
@@ -14,6 +15,8 @@ vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol
+vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core
+vs.reader-host/keyword
 vs.reader-host/sym
