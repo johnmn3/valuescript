@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
-span sha256:2883aeeb7a589a01c6ce53d5cad2a24ea252bafaf05e19ba811e35cfc0605aef 5604
-module fn fn.wasm sha256:9c8989e9df098ba2e735d8c6ae1a94d431e5c77707207350a4e46a8b2a1540d3 5769 kind=1
+span sha256:35f41d976e00153eaf85f14a4af92551cfd354143be405532af6d75837af410a 4538
+module fn fn.wasm sha256:ba8d22d1f3af9ec6331a8827d65f294802486bf3a192349d12043adcfcb8fe55 4748 kind=1
 leaf fn 0 "i--vs-c9"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "b--vs-c9"
@@ -18,34 +18,24 @@ leaf fn 11 "vs.analyzer/reader-accum-new"
 leaf fn 12 "vs.analyzer/f6-c9-locals-of"
 leaf fn 13 "vs.analyzer/make-vector"
 leaf fn 14 "vs.analyzer/f6-c9-slice-form"
-leaf fn 15 "c9slice__vs"
-leaf fn 16 "vs.analyzer/f6-c9-slice-n"
-leaf fn 17 "lookup-value"
-leaf fn 18 "inc"
-leaf fn 19 "swap!"
-leaf fn 20 "str"
-leaf fn 21 "defn"
-leaf fn 22 "vs.analyzer/reader-symbol"
-leaf fn 23 "deref"
-leaf fn 24 "vs.analyzer/reader-accum-push"
-leaf fn 25 "reset!"
-leaf fn 26 "r--vs-c9"
-leaf fn 27 "rerun"
-leaf fn 28 "vs.fold"
-leaf fn 29 "vs.reader-host/keyword"
-leaf fn 30 "prog-h-c9-site"
-leaf fn 31 "vs.core"
-leaf fn 32 "vs.analyzer/f6-direct-walk"
-leaf fn 33 "none"
-leaf fn 34 "vs.analyzer/accumulator-6"
-leaf fn 35 "fn"
-leaf fn 36 "let"
-leaf fn 37 "prog-h-c9-site-e"
-leaf fn 38 "if"
-leaf fn 39 "identical?"
-leaf fn 40 "clojure.core"
+leaf fn 15 "r--vs-c9"
+leaf fn 16 "rerun"
+leaf fn 17 "vs.fold"
+leaf fn 18 "vs.reader-host/keyword"
+leaf fn 19 "prog-h-c9-site"
+leaf fn 20 "vs.core"
+leaf fn 21 "vs.analyzer/f6-direct-walk"
+leaf fn 22 "none"
+leaf fn 23 "vs.analyzer/accumulator-6"
+leaf fn 24 "fn"
+leaf fn 25 "vs.analyzer/reader-symbol"
+leaf fn 26 "vs.analyzer/reader-accum-push"
+leaf fn 27 "let"
+leaf fn 28 "prog-h-c9-site-e"
+leaf fn 29 "if"
+leaf fn 30 "identical?"
+leaf fn 31 "clojure.core"
 inline vs.analyzer/f6-c9-rebuild
 inline vs.analyzer/f6-c9-walked
-inline vs.analyzer/f6-direct-pushv
 layout value
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

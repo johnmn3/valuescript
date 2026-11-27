@@ -4,14 +4,11 @@
 >
 form-count
 form-nth
-inc
 nil?
 number?
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
-str
-swap!
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-4
@@ -19,9 +16,7 @@ vs.analyzer/accumulator-6
 vs.analyzer/f6-c9-locals-of
 vs.analyzer/f6-c9-rebuild
 vs.analyzer/f6-c9-slice-form
-vs.analyzer/f6-c9-slice-n
 vs.analyzer/f6-c9-walked
-vs.analyzer/f6-direct-pushv
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
