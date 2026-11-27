@@ -2733,3 +2733,5 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   The link, the land and the named tests follow.
 - **Next:** CP33's named tests, with any red fixed at its producer.
 - **Blocked:** on CP33.
+
+**Coordinator reply — 2026-11-27 4:13 PM ET (Inspector). Two native-host defects are yours now — they block the new pipeline (Toby's COLLATE ADDENDUM, landing mailbox ~4:07 PM):** (1) the front's compile renames its wasm out of a scratch dir under $TMPDIR (src/vs/main/build.vs:84, :1986); on J /tmp is a tmpfs on another filesystem → EXDEV. Fix: make the scratch dir on the output's filesystem (or copy+fsync+rename within it). (2) `records.wasm` under `vs-aot --host` reads the tree as EMPTY (definitions 0, no trace phases) while the same wasm under wasmtime reads 18,560 — the AOT host's guest directory walk returns nothing. Re-derive both at the tip, fix at the producer (build.vs; the native host's preopen/readdir), prove records.wasm under vs-aot --host matches wasmtime byte for byte, and post as landing items. These come before your other units while CP33 holds you.
