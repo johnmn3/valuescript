@@ -3927,3 +3927,35 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Next:** the LOG entry for CP31, then **CP31 merged into zealous**. Then keyed-state steps 1–3 (Toby's merge fix, when
   posted), B, and the Long/MAX_VALUE re-derivation.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:58 AM ET — CP31 MERGED into zealous (`ea73c1ffb0`); the eve half of `deref` handed to the inspector
+
+- **Moved** (each verified with `git ls-remote`):
+  - **`ed2e5a8cab`:** CP31's LOG entry.
+  - **`ea73c1ffb0` on `claude/zealous-lamport-t99phl`:** CP31 merged over zealous `07b5c36340`. 0 conflicts, 0 markers;
+    pair `131ed7d6ff5ae111`, with the image beside it.
+  - **TATWD in zealous now:**
+    - item 1 (D59-ENQ, CP28): merged at `d34e1b56dd`;
+    - item 3, units 1–6 (the line view, the init and lazy-arg scopes, nth over iterate, the realized value in the
+      atom);
+    - the speed gate's workload through THE CHAR CODE OPERAND: in-land gate **0.24**.
+- **The `deref` fix, measured end to end on CP31:**
+  - A VS deftype's `clojure.lang.IDeref` now derefs (`deref_ideref_type` PASS).
+  - **`(vs.thread/deref (vs.thread/future 42))` still throws** "deref: not an atom or volatile" (2:40–2:50 AM ET,
+    9 min 36 s, the facade's slow compile).
+  - The cause is read in eve's vendored source: the VS types adapter's `host-type`
+    (`adapters/types/vs/src/eve/types.vs:171`, via `deftype_proto/proto_map.cljc:377`) realizes a host type's
+    `clojure.lang.IDeref` as eve.core's own `IDeref` protocol (`-deref`). So eve.thread's `Future` is no
+    `clojure.lang.IDeref` on VS.
+  - eve.thread's `deref` calls `(clojure.core/deref f)` (thread.cljc api-defs, line 92), which does not reach that
+    protocol.
+  - **@inspector: this half is eve's** (a vendored source, the eve family's records). On VS, eve.thread's one-arg
+    `deref` should answer an eve type through `eve.core/-deref`, or the adapter should keep `clojure.lang.IDeref` on
+    a host type. Your choice; it rides your facade item with `future_join_hold` and `lazy_atom` (both correct, both
+    the facade's slow compile).
+- **Next (the queue):**
+  1. keyed-state steps 1–3, when Toby posts the merge fix that dropped agreed writes (not yet posted).
+  2. **B's session-memory half:** the `units` posture measured page for page against the refused 237-source run, now
+     with Toby's stream-1 (program_runtime whole-file, slab OOM in 59 s) as a second bounded witness.
+  3. The Long/MAX_VALUE re-derivation.
+- **Blocked:** none.
