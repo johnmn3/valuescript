@@ -3552,12 +3552,18 @@
 ;; so the end (= the last value + step) stays within ±2^33, far inside an i64 word. The carrier's thunk is never
 ;; called — its builder is never built — and the stage fns see exactly the elements (seq (range ...)) yields,
 ;; in order
+;; THE RANGE ARM IN THE RUNG (perf-B 2026-11-26): rt-range-parts answers only a Long range's [start step count] (a kind-1
+;; generator's three int slots through num-long), so each part is spelled (long …): the emitter then classes lo, st, en
+;; and the counter as rung longs, and a step chain over the counter — (* i i), even?, mod, + — runs unboxed, as the
+;; hand-written loop of the same arithmetic does. MEASURED before (pair b3445dd7, PB box, n = 100,000): the site of
+;; (reduce + 0 (map m (filter even? (map sq (range n))))) 2,286 ns and 3.76 allocations an element; the same
+;; arithmetic as a plain (loop [i 0 acc 0] …) 12.8 ns and 0
 (defn- -f1-armc [cx rp init]
   (let [k (-fnth cx 3) lo (-f1-t "lo" k) st (-f1-t "st" k) en (-f1-t "en" k) i (-f1-t "i" k) acc (-f1-t "acc" k)]
     (-list3 (-sym "let")
-            (-vec6 lo (-list3 (-core-sym "nth") rp 0)
-                   st (-list3 (-core-sym "nth") rp 1)
-                   en (-list3 (-sym "+") lo (-list3 (-sym "*") (-list3 (-core-sym "nth") rp 2) st)))
+            (-vec6 lo (-list2 (-sym "long") (-list3 (-core-sym "nth") rp 0))
+                   st (-list2 (-sym "long") (-list3 (-core-sym "nth") rp 1))
+                   en (-list3 (-sym "+") lo (-list3 (-sym "*") (-list2 (-sym "long") (-list3 (-core-sym "nth") rp 2)) st)))
             (-list3 (-sym "loop") (-vec4 i lo acc init)
                     (-list4 (-sym "if")
                             (-list4 (-sym "if") (-list3 (-sym "<") 0 st) (-list3 (-sym "<") i en) (-list3 (-sym ">") i en))
