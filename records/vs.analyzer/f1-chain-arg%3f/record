@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/f1-chain-arg?
+source src/vs/analyzer.vs
+span sha256:7aab6a7fd98463b3bc007185dad78919790b118764ba38ad795f11a0780a7633 165
+module fn fn.wasm sha256:536ef386a35d40cc18505d58fdb0c4a3d8e267ae9c111b150b6f3c8c800299a8 1223 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "->>"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "vs.analyzer/f1-xthread-form?"
+leaf fn 6 "vs.analyzer/f1-thread-last-expand"
+leaf fn 7 "vs.analyzer/f1-step-kind-x"
+inline vs.analyzer/f1-any-thread-form?
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

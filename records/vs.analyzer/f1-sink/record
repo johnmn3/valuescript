@@ -1,0 +1,45 @@
+vs-record 1
+name vs.analyzer/f1-sink
+source src/vs/analyzer.vs
+span sha256:9976cbc36adb81c1c1588eb8be22ea7a6019722903dad55c6514a439a8d80582 2995
+module fn fn.wasm sha256:e7a0635ac5c27f5e3826adbdb43d15cab7ba61d3d38f2c1296af4859dfdcfb04 6513 kind=1
+module clo-839cd1749c1f71dd clo-839cd1749c1f71dd.wasm sha256:7c228e1d7de1def1441ed9b5ce3d0e496d8021ea24f220eeecf59cb70a63ea75 696 kind=1 cid=clo-839cd1749c1f71dd capc=2 argc=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "reduce"
+leaf fn 3 "clojure.core"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "fn"
+leaf fn 6 "vs.analyzer/reader-symbol"
+leaf fn 7 "a__vs-f1s"
+leaf fn 8 "x__vs-f1s"
+leaf fn 9 "r__vs-f1s"
+leaf fn 10 "clo-839cd1749c1f71dd"
+leaf fn 11 "values-equal"
+leaf fn 12 "count"
+leaf fn 13 "vs.analyzer/f1-core-head?"
+leaf fn 14 "greater-than"
+leaf fn 15 "->>"
+leaf fn 16 "vs.analyzer/f1-xthread-form?"
+leaf fn 17 "vs.analyzer/f1-thread-last-expand"
+leaf fn 18 "vs.analyzer/f1-step-kind-x"
+leaf fn 19 "vs.analyzer/accumulator-2"
+leaf fn 20 "vs.analyzer/make-vector"
+leaf fn 21 "inc"
+leaf fn 22 "vs.analyzer/make-list"
+leaf fn 23 "vs.analyzer/accumulator-3"
+leaf fn 24 "vs.analyzer/accumulator-4"
+leaf fn 25 "first"
+leaf fn 26 "reduced"
+leaf fn 27 "some"
+leaf fn 28 "fn*"
+leaf fn 29 "p__vs-f1s"
+leaf fn 30 "let"
+leaf fn 31 "if"
+leaf clo-839cd1749c1f71dd 0 "vs.analyzer/f1-emit-names-culprit"
+leaf clo-839cd1749c1f71dd 1 "vs.analyzer/f1-site"
+inline vs.analyzer/f1-chain-arg?
+inline vs.analyzer/f1-emit-names-ok?
+inline vs.analyzer/f1-fn-lit-form?
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

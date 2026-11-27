@@ -14,7 +14,7 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-4
 vs.analyzer/f1-any-thread-form?
 vs.analyzer/f1-into-form
-vs.analyzer/f1-step-kind
+vs.analyzer/f1-step-kind-x
 vs.analyzer/f1-step-pure?
 vs.analyzer/f1-thread-last-expand
 vs.analyzer/make-list

@@ -1,0 +1,12 @@
++
+<
+=
+form-count
+form-nth
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/f1-first-mark?
+vs.macros/defn-core
+vs.macros/or-core

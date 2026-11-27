@@ -3498,7 +3498,14 @@
 
 ;; BODY for the element v at step j. cx = [kinds callees betas k (expansions)]: callees / betas per fn, F at 0, step j at j + 1;
 ;; acc the loop's accumulator, nxt the loop's next cursor (the recur's first argument)
-(declare -f1-nored? -f1-flag)
+(declare -f1-nored? -f1-flag -f1-exit -f1-recur -f1-st-pos -f1-sv-set)
+;; THE COUNTED STEPS (perf-B 2026-11-27): a take / take-nth / map-indexed step's counter, loop-carried — cx's seventh element
+;; is the vector of the site's state symbols (one per counted step, in the order an element meets them), its eighth the
+;; forms the recurs at this depth carry for them (a counted step above passes its counter on incremented). Every recur is
+;; (recur NXT ACC [flag] state…); the loop binds each state from 0; a take's bound is tested at the loop head, before the
+;; next element is pulled (-f1-head), so no element past the n-th is evaluated — Clojure's take
+(defn- -f1-sts [cx] (if (> (vs.form-runtime/formCount cx) 6) (-fnth cx 6) (-make-vector (-acc0))))
+(defn- -f1-svs [cx] (if (> (vs.form-runtime/formCount cx) 7) (-fnth cx 7) (-f1-sts cx)))
 (defn- -f1-body [cx j v acc nxt]
   (let [kinds (-fnth cx 0)
         callees (-fnth cx 1)
@@ -3512,8 +3519,11 @@
             call (if exp
                    (-f1-expand exp v)
                    (-f1-apply (-fnth callees (+ j 1)) (-fnth betas (+ j 1)) (-vec1 v)))
-            skip (if fl (-list4 (-sym "recur") nxt acc fl) (-list3 (-sym "recur") nxt acc))
-            y (-f1-tj "y" k j)]
+            skip (-f1-recur cx nxt acc fl)
+            y (-f1-tj "y" k j)
+            sp (-f1-st-pos kinds j)            ;; this step's index among the counted steps, -1 for none
+            cs (if (< sp 0) nil (-fnth (-f1-svs cx) sp))
+            cxn (if (< sp 0) cx (-f1-sv-set cx sp (-list2 (-sym "inc") cs)))]
         (cond
           (-val-eq kind "map")
             (-list3 (-sym "let") (-vec2 y call) (-f1-body cx (+ j 1) y acc nxt))
@@ -3521,12 +3531,37 @@
             (-list4 (-sym "if") call (-f1-body cx (+ j 1) v acc nxt) skip)
           (-val-eq kind "remove")
             (-list4 (-sym "if") call skip (-f1-body cx (+ j 1) v acc nxt))
+          ;; THE STOP STEP (analyzer.vs f1-step-kind-x): the element goes on, or the loop ends with the accumulator
+          (-val-eq kind "take-while")
+            (-list4 (-sym "if") call (-f1-body cx (+ j 1) v acc nxt) (-f1-exit cx acc))
+          ;; THE COUNTED STEPS: take passes the element on and counts it (the loop head stops at n); take-nth keeps the
+          ;; element whose count is a multiple of n and counts every element; map-indexed is (f count element)
+          (-val-eq kind "take")
+            (-f1-body cxn (+ j 1) v acc nxt)
+          (-val-eq kind "take-nth")
+            (-list4 (-sym "if") (-list3 (-sym "=") (-list3 (-core-sym "rem") cs (-fnth callees (+ j 1))) 0)
+                    (-f1-body cxn (+ j 1) v acc nxt)
+                    (-f1-recur cxn nxt acc fl))
+          ;; THE INNER WALK (analyzer.vs f1-mapcat-ok?: no flag, no state, a never-reduced F): an inner loop over (seq (f v)),
+          ;; each element through the rest of the steps; its exit is the accumulator the outer recur carries on
+          (-val-eq kind "mapcat")
+            (let [ys (-f1-tj "ys" k j) a2 (-f1-tj "ac" k j) yy (-f1-tj "y" k j)]
+              (-f1-recur cx nxt
+                         (-list3 (-sym "loop") (-vec4 ys (-list2 (-core-sym "seq") call) a2 acc)
+                                 (-list4 (-sym "if") ys
+                                         (-list3 (-sym "let") (-vec2 yy (-list2 (-core-sym "first") ys))
+                                                 (-f1-body cx (+ j 1) yy a2 (-list2 (-core-sym "next") ys)))
+                                         a2))
+                         fl))
+          (-val-eq kind "map-indexed")
+            (-list3 (-sym "let") (-vec2 y (-f1-apply (-fnth callees (+ j 1)) (-fnth betas (+ j 1)) (-vec2 cs v)))
+                    (-f1-body cxn (+ j 1) y acc nxt))
           :else   ;; keep
             (-list3 (-sym "let") (-vec2 y call)
                     (-list4 (-sym "if") (-list2 (-core-sym "nil?") y) skip (-f1-body cx (+ j 1) y acc nxt)))))
       (let [a (-f1-t "a" k) f0 (-fnth callees 0)
             ;; THE FIRST-ELEMENT FLAG: the recur carries the flag, set
-            rc (fn [x] (if fl (-list4 (-sym "recur") nxt x 1) (-list3 (-sym "recur") nxt x)))
+            rc (fn [x] (-f1-recur cx nxt x (if fl 1 nil)))
             step (if (-f1-nored? f0)
                    ;; THE REDUCING FN THAT NEVER ANSWERS REDUCED (analyzer.vs f1-nored-f qualified it): no reduced? test
                    (rc (-f1-apply f0 (-fnth betas 0) (-vec2 acc v)))
@@ -3535,7 +3570,38 @@
                                    (-list2 (-core-sym "unreduced") a)
                                    (rc a))))]
         ;; the first element is the accumulator, F not called (Clojure's two-arity reduce)
-        (if fl (-list4 (-sym "if") (-list3 (-sym "=") fl 0) (-list4 (-sym "recur") nxt v 1) step) step)))))
+        (if fl (-list4 (-sym "if") (-list3 (-sym "=") fl 0) (-f1-recur cx nxt v 1) step) step)))))
+;; (recur NXT ACC [FLAG] state…): FLAG the flag form (the flag symbol, 1, or nil for no flag)
+(defn- -f1-recur [cx nxt acc flag]
+  (let [svs (-f1-svs cx) n (vs.form-runtime/formCount svs)
+        a0 (-acc-push (-acc-push (-acc1 (-sym "recur")) nxt) acc)
+        a1 (if (nil? flag) a0 (-acc-push a0 flag))]
+    (-make-list (loop [i 0 a a1] (if (< i n) (recur (+ i 1) (-acc-push a (-fnth svs i))) a)))))
+;; the counted steps' kinds
+(defn- -f1-counted? [kind] (or (-val-eq kind "take") (-val-eq kind "take-nth") (-val-eq kind "map-indexed")))
+(defn- -f1-st-pos [kinds j]
+  (if (-f1-counted? (-fnth kinds j))
+    (loop [i 0 c 0] (if (< i j) (recur (+ i 1) (if (-f1-counted? (-fnth kinds i)) (+ c 1) c)) c))
+    -1))
+;; cx with the state form at position sp replaced (the eighth element made from the seventh when absent)
+(defn- -f1-sv-set [cx sp form]
+  (let [svs (-f1-svs cx) n (vs.form-runtime/formCount svs)
+        sv2 (-make-vector (loop [i 0 a (-acc0)] (if (< i n) (recur (+ i 1) (-acc-push a (if (= i sp) form (-fnth svs i)))) a)))
+        m (vs.form-runtime/formCount cx)]
+    (-make-vector (loop [i 0 a (-acc0)]
+                    (if (< i 8)
+                      (recur (+ i 1) (-acc-push a (cond (= i 7) sv2 (< i m) (-fnth cx i) (= i 6) (-f1-sts cx) :else nil)))
+                      a)))))
+;; the loop head's guard: each take step's (< count n) around the body, the exit otherwise
+(defn- -f1-head [cx body exit]
+  (let [kinds (-fnth cx 0) sts (-f1-sts cx) n (vs.form-runtime/formCount kinds)]
+    (loop [j 0 b body]
+      (if (< j n)
+        (recur (+ j 1)
+               (if (-val-eq (-fnth kinds j) "take")
+                 (-list4 (-sym "if") (-list3 (-sym "<") (-fnth sts (-f1-st-pos kinds j)) (-fnth (-fnth cx 1) (+ j 1))) b exit)
+                 b))
+        b))))
 ;; THE FIRST-ELEMENT FLAG (perf-B 2026-11-27): the two-arity reduce's site (mode "reduce2", analyzer.vs f1-reduce2) carries
 ;; a 0 / 1 flag beside the accumulator — 0 until the first element, which becomes the accumulator as it is; every later
 ;; element is folded by F — and the accumulator starts from the literal 0, so it joins the rung with F's answer (a fresh
@@ -3543,7 +3609,11 @@
 ;; 1.95 allocations an element against (reduce + 0) of the same chain 682 / 0.97). The loop's exit is F of nothing when the
 ;; flag is still 0 — (reduce F ()) calls (F) — else the accumulator. The flag symbol is cx's sixth element, nil for none
 (defn- -f1-flag [cx] (if (> (vs.form-runtime/formCount cx) 5) (-fnth cx 5) nil))
-(defn- -f1-lb [cx a b c d] (let [fl (-f1-flag cx)] (if fl (-vec6 a b c d fl 0) (-vec4 a b c d))))
+(defn- -f1-lb [cx a b c d]
+  (let [fl (-f1-flag cx) sts (-f1-sts cx) n (vs.form-runtime/formCount sts)
+        a0 (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) a) b) c) d)
+        a1 (if fl (-acc-push (-acc-push a0 fl) 0) a0)]
+    (-make-vector (loop [i 0 x a1] (if (< i n) (recur (+ i 1) (-acc-push (-acc-push x (-fnth sts i)) 0)) x)))))
 (defn- -f1-exit [cx acc]
   (let [fl (-f1-flag cx)]
     (if fl (-list4 (-sym "if") (-list3 (-sym "=") fl 0) (-make-list (-acc1 (-fnth (-fnth cx 1) 0))) acc) acc)))
@@ -3562,16 +3632,18 @@
     (-list3 (-sym "let") (-vec2 n (-list2 (-core-sym "count") s))
             (-list3 (-sym "loop") (-f1-lb cx i 0 acc init)
                     (-list4 (-sym "if") (-list3 (-sym "<") i n)
-                            (-list3 (-sym "let") (-vec2 x (-list3 (-core-sym "nth") s i))
-                                    (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
+                            (-f1-head cx (-list3 (-sym "let") (-vec2 x (-list3 (-core-sym "nth") s i))
+                                                 (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
+                                      (-f1-exit cx acc))
                             (-f1-exit cx acc))))))
 ;; ARM 3: the seq walk, Clojure's reduce over seq / first / next
 (defn- -f1-arm3 [cx s init]
   (let [k (-fnth cx 3) c (-f1-t "c" k) acc (-f1-t "acc" k) x (-f1-t "x" k)]
     (-list3 (-sym "loop") (-f1-lb cx c (-list2 (-core-sym "seq") s) acc init)
             (-list4 (-sym "if") c
-                    (-list3 (-sym "let") (-vec2 x (-list2 (-core-sym "first") c))
-                            (-f1-body cx 0 x acc (-list2 (-core-sym "next") c)))
+                    (-f1-head cx (-list3 (-sym "let") (-vec2 x (-list2 (-core-sym "first") c))
+                                         (-f1-body cx 0 x acc (-list2 (-core-sym "next") c)))
+                              (-f1-exit cx acc))
                     (-f1-exit cx acc)))))
 ;; ARM 4 (plan arm (c)): a range by arithmetic. rp is the door's answer (vs.core/rt-range-parts, called at the
 ;; site): a kind-1 generator carrier's [start step count] — the (range ...) whose elements are start + k·step.
@@ -3596,7 +3668,7 @@
             (-list3 (-sym "loop") (-f1-lb cx i lo acc init)
                     (-list4 (-sym "if")
                             (-list4 (-sym "if") (-list3 (-sym "<") 0 st) (-list3 (-sym "<") i en) (-list3 (-sym ">") i en))
-                            (-f1-body cx 0 i acc (-list3 (-sym "+") i st))
+                            (-f1-head cx (-f1-body cx 0 i acc (-list3 (-sym "+") i st)) (-f1-exit cx acc))
                             (-f1-exit cx acc))))))
 
 ;; (mmap/u8 (+ base off)) — the leaf's byte at off
@@ -3679,7 +3751,7 @@
                   (let [g (-fnth allf j)
                         d (if (-fnth direct j) true false)
                         sym? (reader-symbol? g)
-                        beta (if sym? false (not (nil? (-f1-beta g (if (-val-eq j 0) 2 1)))))
+                        beta (if sym? false (not (nil? (-f1-beta g (if (-val-eq j 0) 2 (if (-val-eq (-fnth kinds (- j 1)) "map-indexed") 2 1))))))
                         temp? (if sym? false (not beta))
                         tsym (-f1-tj "g" k j)
                         scal (if temp? tsym g)
@@ -3692,16 +3764,18 @@
                   (-vec6 (-make-vector sc) (-make-vector sb) (-make-vector tb)
                          (-make-vector hc) (-make-vector hp) (-make-vector ha))))
         two (-val-eq mode "reduce2")
-        site-cx (if two
-                  (-vec6 kinds (-fnth views 0) (-fnth views 1) k nil (-f1-t "h" k))
-                  (-vec4 kinds (-fnth views 0) (-fnth views 1) k))
+        nk (vs.form-runtime/formCount kinds)
+        sts (-make-vector (loop [j 0 a (-acc0)] (if (< j nk) (recur (+ j 1) (if (-f1-counted? (-fnth kinds j)) (-acc-push a (-f1-tj "st" k j)) a)) a)))
+        site-cx (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) kinds) (-fnth views 0)) (-fnth views 1)) k) nil)
+                                                    (if two (-f1-t "h" k) nil))
+                                         sts))
         arms (-list4 (-sym "if") (-list2 (vs.reader-host/sym "rt-indexed?" "vs.core") s-t)
                      (-f1-arm2 site-cx s-t init-t)
                      (-list3 (-sym "let") (-vec2 rp-t (-list2 (vs.reader-host/sym "rt-range-parts" "vs.core") s-t))
                              (-list4 (-sym "if") rp-t
                                      (-f1-armc site-cx rp-t init-t)
                                      (-f1-arm3 site-cx s-t init-t))))
-        has-helper (if two false (reader-symbol? helper))
+        has-helper (if (or two (> (vs.form-runtime/formCount sts) 0)) false (reader-symbol? helper))
         lp-t (-f1-t "lp" k)
         fold (if has-helper
                (-list3 (-sym "let") (-vec2 lp-t (-list2 (vs.reader-host/sym "prog-h-line-parts" "vs.core") s-t))

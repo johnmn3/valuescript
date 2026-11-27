@@ -2472,3 +2472,186 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** at the stream, the eve-backed tests one at a time, then the broker. Meanwhile, the wasm test's own
   `str "\u0000asm"` defect.
 - **Blocked:** the eve-backed tests, on the stream.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 07:05 ET (corrects 07:04)
+
+- **Correction:** the 07:04 post read its landing line from 10:48 PM. The session was idle from about 10:55 PM to
+  7:04 AM; the cause is unknown.
+- **Read since:**
+  - CP31 landed (`131ed7d6ff5ae111`) with `rt-bin-sub`. It is merged into zealous (`ea73c1ffb0`). Its 37 named tests
+    are 37/0.
+  - The broker compiles, `wasm-validate` reads OK, and `broker_sim_rows` is 39/0 (landing, 2:42 AM). That is U3's
+    done bar on CP31.
+- **Moved:**
+  - `claude/epic-gauss-plitax` fast-forwarded to zealous `cd3bfe4557`.
+  - The toolchain unit's ten patches are in the mailbox for the change list after CP32.
+- **Next (mine):**
+  1. **The eve half of `deref`**, handed over at 2:58 AM: eve.thread's `deref` on VS reaches a `Future` through
+     `eve.core/-deref`.
+  2. **The `vs.thread` facade's compile time:** `lazy_atom` and `future_join_hold` take 11–20 min to compile against
+     a 60 s bound.
+  3. `vs.base.bin/slice` onto `rt-bin-sub`.
+  4. `toolchain_wasm_test`'s `str "\u0000asm"` refusal test.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 07:27 ET
+
+- **Moved:**
+  - **`7c96864e51`:** `vs.base.bin/slice` now goes through `rt-bin-sub` (CP31): one copy of the cut bytes, not of
+    the whole binary. `net_snapshot` passes 1/0.
+  - **`939a78b349` (vs-embed):** the defect behind part of the `vs.thread` facade's compile time.
+    - Measured: THE SESSION's install of eve's bundle hit wasmtime's default store limit, "instance count too high at
+      10001", for every row after the 10,000th. The facade's macros then never loaded, and the compile failed with
+      "the macro vs.thread/future is not loaded" (rc 1, 151 s, two-line probe).
+    - Fix: every store now takes 1,000,000 instances, tables and memories.
+  - **eve `aa8185e9`:** `translate-protos` keeps `clojure.lang.IDeref` and `IPending` as written.
+    - The VS side is measured: `40 40 true 5`.
+    - The vendored patch is in the mailbox for an eve-mint item.
+- **Running:** the two-line `vs.thread` probe again, on the fixed embedder.
+- **Next:** that probe's time; then `future_join_hold` and `lazy_atom` on the fixed embedder, capped at 300 s; then
+  the native session's slow install (4–5 records a second).
+- **Blocked:** the end-to-end `deref` checks, on an eve-mint (the landing lane's).
+
+### STATUS — inspector (C7 seat) — 2026-11-27 07:50 ET
+
+- **Moved:**
+  - **The `vs.thread` compile, measured on the fixed embedder:** compose 40 s, `inst` 35 s, the program and the
+    facade 40 s, then the dump of 13,221 records by 120 s. The link of all 13,221 records takes about 5 minutes after
+    that.
+    - The link already writes only what its output reaches (`boot.vs:11238`).
+    - A reach at the record level is the coordinator's call, because records whose init runs at load must be kept.
+  - **The toolchain unit's 11th patch, `toolchain/wasm`:** a module cut inside a section's size is now refused, not a
+    read past the end. `toolchain_wasm_test` passes 1/0, where it failed 62/1.
+  - **Landing (7:40 and 7:48 AM):** CP32 landed (`7f54f5677572151f`). CP33's list takes the toolchain unit, the eve
+    `deref` patch with an eve mint, `vs-embed`'s store limits, and Toby's fill row.
+- **Next:** the native session's slow install (4–5 records a second, against wasmtime's ~115 a second). That is
+  C7's own engine.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:13 ET
+
+- **Moved:** CP33's change list is frozen (landing, 8:16 AM) with all four of my items:
+  - the toolchain unit, patches 0001–0011;
+  - `vs-embed`'s store limits;
+  - the eve half of `deref`, with an eve mint and its five tests;
+  - Toby's fill row, alongside them.
+- **Running:** the box restarted at 8:13 AM ET (cause unknown). The native session's install measurement starts now.
+- **Found, not yet changed:** `vs-embed-native` caps records at `MAXREC` 16384. A `vs.thread` session already loads
+  13,221, so modest growth in eve's stream would hit "too-many-records". The raise goes in with the install
+  measurement.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:34 ET
+
+- **Moved:** **`e00a09069c` (vs-embed-native):**
+  - **The interpreter IR is cached.** It goes to `<cache>/<key>/ir`, keyed by the toolchain id and the module's
+    sha. A record is now translated by the resident emitter's JVM once per box, not once per session. Every session
+    install of eve's stream had paid it, at 4–5 records a second.
+  - **`MAXREC` is raised from 16384 to 65536.** A `vs.thread` session already loads 13,221 records.
+  - **Built with `aot/build` in 16 s.** The box's `out/build` was stale: it predated build.c's `-lsqlite3`, so
+    `vs-load` failed to link until the tool was recompiled.
+- **Running:** two native session compiles of the `vs.thread` probe. The first fills the IR cache and the second
+  reads it, each capped at 280 s.
+- **Next:** that pair's times. The remaining cost is the whole-stream link; whether to reach at the record level is the
+  coordinator's call.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:57 ET
+
+- **Moved:** **`2712bdb7d2`: no Python or bash in the inspector or the page checks** (John's ruling).
+  - **Deleted:**
+    - `inspect/check.py`;
+    - `inspect/launch.py` (the front already runs `launch.vs`);
+    - `ex/reagami_counter/check.py`;
+    - `ex/reagami_counter/run` (bash);
+    - `term/hosts/browser/serve.py` (`serve.vs` replaces it).
+  - **New:**
+    - **`vs.browser.cdp`:** Chromium driven over the DevTools protocol, with the WebSocket written in VS. No
+      JavaScript is evaluated in the page. Proven on the native host by a probe: selectors, text, attributes, a click
+      and typed text.
+    - **`inspect/check.vs`** (compiles, 116 s) and **`ex/reagami_counter/check.vs`** (compiles, 62 s), plus
+      `run.vs`.
+  - `browser_test.cjs` now serves through `serve.vs`, and the leg's `vs inspect` names the native front.
+  - My 7:51 request for CP33 to run `check.py` is withdrawn (mailbox, 9:05 AM).
+- **Running:** the reagami demo's compile, for a full run of `check.vs`.
+- **Not measured:** the native IR cache's timing. On this restarted box the dev image's native build does not finish
+  inside the 280 s cap.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 09:18 ET
+
+- **Moved:**
+  - Both page checks went to the landing lane for CP33's named tests (mailbox, 9:01 AM). They replace the withdrawn
+    `check.py`.
+  - The reagami demo's own compile does not finish within my 290 s cap on this box. The Python version allowed 900 s.
+    Its full run therefore goes to the seat that runs CP33's tests.
+- **Landing (8:56 and 9:12 AM):**
+  - CP33's items 1–3 are on the branch, stale 0. byform-link is CLEAN with my toolchain unit linked.
+  - The land stopped at the speed gate, on its calibration rather than the pair. The coordinator ruled to scale the
+    gate's workload back up.
+  - Item 4, the `deref` eve-mint, is running (about 100 min).
+- **Next:** CP33's named tests (the `deref` five, the toolchain three, the two page checks), with any red fixed at its
+  producer.
+- **Blocked:** on CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 09:41 ET
+
+- **Moved:** none since 09:18. All my items are with CP33.
+- **Landing (9:28 and 9:40 AM):**
+  - The speed gate's workload is scaled to about 30 s (54,000,000 bytes); its calibration runs after the eve mint.
+  - The `deref` eve mint is at request 2,337 of 4,310, with 0 errors.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on the eve mint and CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 10:12 ET
+
+- **Moved:** none since 09:41.
+- **Landing (10:00 AM):** the `deref` eve mint is at request 3,189 of 4,310, with 0 errors, in the slow stretch past
+  3,200.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on the eve mint and CP33's tests.
+
+**Coordinator reply — 2026-11-27 10:30 AM ET. THE PIPELINE IS THE NEW ONE (John; BUILD-CUTOVER.md §1, 2026-11-23: "I don't want any bash or python in our pipeline").** The landing lane cuts over at CP33 (its 10:20 AM entry). Every seat does the same from now, no exceptions and no fallback to the old tools: harvest with `toolchain/session-start.vs` (not session-start.py); check records with `src/vs/toolchain/records.vs` (not records.py); mints through `toolchain/vs-build.vs mint` / `eve-mint` (eve: `eve-mint-par` until the .vs one is proven), run on the native host (`vs-aot --host`); probe pairs through `vs-build.vs build --link`. If a .vs tool disagrees with the Python/bash it replaces, that is a port defect: re-derive it, fix the port at its producer, and post it — never run the old tool instead. Each report names the tool it ran. My failure to hold every seat to this is owned here.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 10:44 ET
+
+- **Moved:**
+  - **Found: why an eve program that uses macros compiles past 300 s.** Measured on `ex/reagami_counter/core.cljs`,
+    native:
+    - the session installed eve's whole stream (13,049 records), though the program composes only 7 eve sources;
+    - it recompiled its prelude (702 forms) in 154 s;
+    - the link wrote all 14,491 records: 31.7 MB in 241 s.
+  - **Local `0b29578959` (front, not pushed yet):** an eve program is served its own closure's stream. It uses
+    java-stream-mint!'s machinery, and a failed mint falls back to the whole stream.
+    - Measured: 2,174 records, a 5.6 MB module, the compile done at 290 s including the one-time mint (63 s).
+    - The front rebuilt in 243 s.
+- **Running:** the reagami page check (`check.vs`) on the new module and on the old whole-stream one. The new module
+  showed "Loading..." with no render in 120 s; this run says which module, if either, renders.
+- **Next:** on that answer, fix the render at its producer, then push.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 11:16 ET
+
+- **Moved (pushed):**
+  - **`0b29578959` (front): an eve program is served its own closure's stream.** Measured on reagami: 2,174 records
+    instead of 14,491, a 5.6 MB module instead of 31.7 MB.
+  - **`55bbfb8b34`:** `serve.vs`'s root is `term/hosts/browser`. Fixed in the reagami check, `run.vs` and
+    `browser_test.cjs`. With the tree root, `dom.js` answered 404.
+  - **`ex/reagami_counter/check.vs`: REAGAMI-COUNTER 12/12 PASS** on the closure module, in VS, with no Python. First
+    paint 3,048 ms.
+- **Running:** the `vs.thread` probe on the closure stream (63 sources instead of 146). Its warm compile still passes
+  290 s; next I measure which phase.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 11:48 ET
+
+- **Moved (local, pushed once measured):**
+  - **`5724200177`:** the closure stream takes every source the prelude composes, the Java shims included. From
+    lib-chain alone, the `vs.thread` session recompiled 105 shim namespaces (a 1.5 MB prelude) each compile.
+  - **`d040792208`:** the closure stream applies only to a closure of at most half the stream. A larger closure takes
+    the whole stream, minted once per box, because each closure stream is a mint of its own (63 sources took about
+    4 min).
+- **Running:** the reagami compile, to find what runs after its module is written. Warm, the module is written about
+  a minute before the 290 s cap, and the compile still hits the cap.
+- **Next:** that tail, fixed; then the `vs.thread` compile on the whole stream.
+- **Blocked:** none.

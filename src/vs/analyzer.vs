@@ -4966,7 +4966,8 @@
       (if (if (or (= hn "->>") (= hn "x>>")) (> n 1) false)
         (f1-has? (f1-thread-last-expand form))
         (if (if (nil? hn) false (or (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false)
-                                    (if (= n 3) (or (= hn "reduce") (= hn "into")) false)   ;; f1-reduce2 · f1-into2
+                                    (if (= n 3) (or (= hn "reduce") (= hn "into") (= hn "some")) false)   ;; f1-reduce2 · f1-into2 · f1-sink
+                                    (if (= n 2) (or (= hn "count") (= hn "first")) false)       ;; f1-sink
                                     (if (= n 4) (= hn "transduce") false)))    ;; THE THREE-ARITY TRANSDUCE (f1-reduce2)
           true
           (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false))
@@ -5046,6 +5047,23 @@
         nm
         nil))
     nil))
+;; THE STOP STEP (perf-B 2026-11-27): F1's own reading of a step — f1-step-kind's four, and clojure.core's take-while, whose
+;; element either goes on or ends the loop with the accumulator (the predicate runs on the first failing element and no
+;; element after it, Clojure's order). F1 only: C9 / F5 / the apar stage keep f1-step-kind (an order-dependent stop is no
+;; stage of a split chain)
+(defn f1-step-kind-x [c len locals ns]
+  (let [k (f1-step-kind c len locals ns)]
+    (if (nil? k)
+      (if (if (form-list? c) (= (form-count c) len) false)
+        (let [h (form-nth c 0)
+              nm (if (reader-symbol? h) (reader-symbol-name h) "")]
+          ;; THE COUNTED STEPS: take / take-nth (the slot holds n, bound once like any fn form) and map-indexed (f of
+          ;; the index and the element) — each carries a counter through the loop (macros.vs -f1-st)
+          (if (or (= nm "take-while") (= nm "take") (= nm "take-nth") (= nm "map-indexed") (= nm "mapcat"))
+            (if (f1-core-head? h nm locals ns) nm nil)
+            nil))
+        nil)
+      k)))
 (defn f1-step-pure? [g locals ns]
   (if (f1-fn-literal? g locals ns)
     (= (f1-purity g locals ns) "pure")
@@ -5058,13 +5076,13 @@
 ;; map / filter / remove / keep, or (comp step…) of them, every head clojure.core's — else nil (the transduce arm's own
 ;; reading of its XF)
 (defn f1-xf-steps [xf locals ns]
-  (let [one (f1-step-kind xf 2 locals ns)]
+  (let [one (f1-step-kind-x xf 2 locals ns)]
     (if (nil? one)
       (if (if (form-list? xf) (if (> (form-count xf) 1) (f1-core-head? (form-nth xf 0) "comp" locals ns) false) false)
         (let [nx (form-count xf)]
           (loop [i 1 ks (reader-accum-new) gs (reader-accum-new)]
             (if (< i nx)
-              (let [kd (f1-step-kind (form-nth xf i) 2 locals ns)]
+              (let [kd (f1-step-kind-x (form-nth xf i) 2 locals ns)]
                 (if (nil? kd)
                   nil
                   (recur (+ i 1) (reader-accum-push ks kd) (reader-accum-push gs (form-nth (form-nth xf i) 1)))))
@@ -5182,7 +5200,7 @@
         (vs.reader-host/sym nm "clojure.core")
         F))
     F))
-(defn f1-site [f locals ns]
+(defn f1-site0 [f locals ns]
   (let [n (form-count f)
         h (form-nth f 0)
         hn (if (reader-symbol? h) (reader-symbol-name h) "")]
@@ -5212,7 +5230,7 @@
                  (let [c (if (f1-any-thread-form? c locals ns)
                            (f1-thread-last-expand c)
                            c)
-                       kd (f1-step-kind c 3 locals ns)]
+                       kd (f1-step-kind-x c 3 locals ns)]
                    (if (nil? kd)
                      (make-vector (accumulator-4 (make-vector ks)
                                                  (make-vector gs) c m))
@@ -5224,7 +5242,10 @@
           nil
           (let [bad (loop [i 0]
                       (if (< i m)
-                        (if (f1-step-pure? (form-nth gs i) locals ns)
+                        ;; take / take-nth's slot holds n, a value evaluated once in Clojure's order (the site binds it), not
+                        ;; a step fn: no purity test (MEASURED, pair 1f7d9f0c: every take / take-nth site refused, (take 50) too)
+                        (if (or (= (form-nth (form-nth ch 0) i) "take") (= (form-nth (form-nth ch 0) i) "take-nth")
+                                (f1-step-pure? (form-nth gs i) locals ns))
                           (recur (+ i 1))
                           i)
                         nil))]
@@ -5237,7 +5258,7 @@
                 nil)))))
       (if (= n 5) (f1-core-head? h "transduce" locals ns) false)
       (let [xf (form-nth f 1)
-            one (f1-step-kind xf 2 locals ns)
+            one (f1-step-kind-x xf 2 locals ns)
             xs (if (nil? one)
                  (if (if (form-list? xf)
                        (if (> (form-count xf) 1)
@@ -5249,7 +5270,7 @@
                             ks (reader-accum-new)
                             gs (reader-accum-new)]
                        (if (< i nx)
-                         (let [kd (f1-step-kind (form-nth xf i) 2 locals ns)]
+                         (let [kd (f1-step-kind-x (form-nth xf i) 2 locals ns)]
                            (if (nil? kd)
                              (do
                                (f1-why-step-off! (form-nth xf i) locals ns)
@@ -5271,6 +5292,53 @@
                                       (form-nth xs 0) (form-nth xs 1)
                                       (form-nth f 4)))))
       :else nil)))
+;; THE PLAIN SOURCE GATE (perf-B 2026-11-27): a site whose chain holds a stop or counted step (take-while, take, take-nth,
+;; map-indexed — the kinds F1 reads beyond f1-step-kind's four) is taken only over a plain source, written as a symbol, a
+;; vector literal, (range …) or (vec …): over a deep lazy chain the fused loop's seq walk (arm 3: first / next) priced above
+;; core's reduce of the same chain. MEASURED (pair 3d8fd691, museum c07 keep_mapcat_remove, (->> xs (keep …) (mapcat …)
+;; (remove …) (map …) dedupe (take-while …) (reduce + 0)), n = 100,000): 13,891,343 allocations F1 on, 5,194,234 F1 off
+;; (pair 12, without the stop step: 5,194,231); over (range n) the stop step took the same reduce 32,062 → 14.8 ns an element
+(declare f1-first-mark?)
+(defn f1-plain-source? [x locals ns]
+  (cond
+    (reader-symbol? x) true
+    (form-vector? x) true
+    (form-list? x) (if (> (form-count x) 0) (or (f1-core-head? (form-nth x 0) "range" locals ns) (f1-core-head? (form-nth x 0) "vec" locals ns)) false)
+    :else false))
+(defn f1-new-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed") (= k "mapcat")))
+;; THE INNER WALK (perf-B 2026-11-27): a mapcat step runs an inner loop over (seq (f x)) whose exit hands its accumulator back
+;; to the outer recur, so nothing inside it may end the reduction early: taken only with a never-reduced core F (+ * - max
+;; min bit-*), no stop or counted step, and not the two-arity reduce (its flag would cross the inner loop). MEASURED before
+;; (pair 80a80af6, pb/fuse/mc.vs, n = 100,000): (reduce + 0 (map f (mapcat (fn [x] [x (inc x)]) (range n)))) 75,814 ns and
+;; 80.9 allocations an input element; (->> (range n) (mapcat g) (filter even?) (reduce + 0)) 81,134 / 74.6
+(defn f1-mapcat-ok? [site]
+  (let [ks (form-nth site 3)
+        F (form-nth site 1)
+        nored (if (reader-symbol? F)
+                (if (= (reader-symbol-ns F) "clojure.core")
+                  (let [nm (reader-symbol-name F)]
+                    (or (= nm "+") (= nm "*") (= nm "-") (= nm "max") (= nm "min") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor")))
+                  false)
+                false)
+        stops (loop [i 0] (if (< i (form-count ks))
+                            (let [k (form-nth ks i)] (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")) true (recur (+ i 1))))
+                            false))]
+    (if nored (if stops false (not (f1-first-mark? (form-nth site 2)))) false)))
+(defn f1-site [f locals ns]
+  (let [site (f1-site0 f locals ns)]
+    (if (nil? site)
+      nil
+      (if (if (form-vector? site) (if (>= (form-count site) 6) (or (= (form-nth site 0) "reduce") (= (form-nth site 0) "transduce")) false) false)
+        (let [ks (form-nth site 3)
+              nk (loop [i 0] (if (< i (form-count ks)) (if (f1-new-kind? (form-nth ks i)) true (recur (+ i 1))) false))]
+          (if (if nk (not (f1-plain-source? (form-nth site 5) locals ns)) false)
+            nil
+            (if (if (loop [i 0] (if (< i (form-count ks)) (if (= (form-nth ks i) "mapcat") true (recur (+ i 1))) false))
+                  (not (f1-mapcat-ok? site))
+                  false)
+              nil
+              site)))
+        site))))
 (declare f1-walk)
 ;; the locals f's children see: every name a binding form of f binds (over-approximated — see THE SYMBOL CHECK)
 (defn f1-form-locals [f locals]
@@ -5658,7 +5726,11 @@
         _ (reset! f1-sites k)
         ;; arm 1 only where the seed can be a LineRange: a symbol or a call, not a literal (PLAN §2.C F1); and only in a
         ;; top-level def, whose name with k (numbered per top-level form) names the helper the same in every compile
-        helper (if (or two (nil? top) (f1-fns-capture? f fns locals))   ;; THE CAPTURE THAT BOXES: no arm 1
+        helper (if (or two (nil? top) (f1-fns-capture? f fns locals)   ;; THE CAPTURE THAT BOXES: no arm 1
+                       (let [ks (form-nth site 3)]
+                         (loop [i 0] (if (< i (form-count ks))
+                                       (let [k (form-nth ks i)] (if (or (= k "take") (= k "take-nth") (= k "map-indexed") (= k "take-while") (= k "mapcat")) true (recur (+ i 1))))
+                                       false))))
                  false
                  (if (or (reader-symbol? x) (form-list? x)) (vs.reader-host/sym (str top "__line-fold" k) nil) false))
         spec (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
@@ -5667,7 +5739,14 @@
         ;; in play (the helper's LineRange door is F1's own shape for that site). On
         ;; acceptance the capture defn is minted through the f1-helpers channel and the
         ;; fused form is identity-wrapped against the original site form, S1's discipline.
-        fused (if (and (vs.macros/f6-on?) (not two) (not (reader-symbol? helper)))
+        ;; a stop or counted step: no F6 offer, no arm 1 (the helper's walk carries no state)
+        tw (let [ks (form-nth site 3)]
+             (loop [i 0]
+               (if (< i (form-count ks))
+                 (let [k (form-nth ks i)]
+                   (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed") (= k "mapcat")) true (recur (+ i 1))))
+                 false)))
+        fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper)))
                 (let [u (f6-route-u spec locals ns orig)]
                   (if (nil? u)
                     (vs.macros/f6-produce spec
@@ -5738,7 +5817,7 @@
           c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
       (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false) false)
         (let [ch (loop [c c ks (reader-accum-new) gs (reader-accum-new) m 0]
-                   (let [kd (f1-step-kind c 3 locals ns)]
+                   (let [kd (f1-step-kind-x c 3 locals ns)]
                      (if (nil? kd)
                        (make-vector (accumulator-4 (make-vector ks) (make-vector gs) c m))
                        (recur (form-nth c 2) (reader-accum-push ks (form-nth c 0)) (reader-accum-push gs (form-nth c 1)) (+ m 1)))))
@@ -5755,11 +5834,70 @@
               nil)))
         nil))
     nil))
+;; THE SINKS (perf-B 2026-11-27): a chain F1 reads ending in count / vec / first / some, rewritten as the site it equals —
+;;   (count C)   → (reduce (fn [n _] (inc n)) 0 C)              the number of elements C yields
+
+;;   (first C)   → (reduce (fn [_ x] (reduced x)) nil C)        the first element, nil for none
+;;   (some P C)  → (reduce (fn [_ x] (let [r (P x)] (if r (reduced r) nil))) nil C)   P bound once first unless a symbol
+;;                 or a fn literal (Clojure evaluates it before C)
+;; each only when the rewritten form is a site F1 takes (else nil: the form as written). MEASURED before (pair b29ad2b2,
+;; pb/fuse/sk.vs, n = 100,000, ns / allocs an element): (count (filter even? (map f (range n)))) 12,355 / 10.0; ->> …
+;; count 11,492 / 9.4; (first (filter p …)) 9,230 / 8.8; (some p …) 8,994 / 8.3. Not vec: (vec C) as (into [] C) priced
+;; above core's vec of the lazy chain (pair 8851239b: (vec (map f (range n))) 3,243 → 3,514 ns, 3.5 → 4.2 allocations)
+(defn f1-chain-arg? [c0 locals ns]
+  (let [c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
+    (not (nil? (f1-step-kind-x c 3 locals ns)))))
+(defn f1-fn-lit-form? [g]
+  (if (form-list? g)
+    (if (> (form-count g) 0)
+      (let [h (form-nth g 0)] (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (or (= (reader-symbol-name h) "fn") (= (reader-symbol-name h) "fn*")) false) false))
+      false)
+    false))
+(defn f1-sink [f locals ns]
+  (if (if (form-list? f) (if (>= (form-count f) 2) (reader-symbol? (form-nth f 0)) false) false)
+    (let [h (form-nth f 0)
+          n (form-count f)
+          rsym (vs.reader-host/sym "reduce" "clojure.core")
+          fnsym (reader-symbol "fn")
+          a (vs.reader-host/sym "a__vs-f1s" nil)
+          x (vs.reader-host/sym "x__vs-f1s" nil)
+          r (vs.reader-host/sym "r__vs-f1s" nil)
+          site-ok? (fn [g] (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site g locals ns))) false))]
+      (cond
+        (if (= n 2) (if (f1-core-head? h "count" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
+        (let [g (make-list (accumulator-4 rsym
+                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
+                                                                    (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
+                                          0 (form-nth f 1)))]
+          (if (site-ok? g) g nil))
+        (if (= n 2) (if (f1-core-head? h "first" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
+        (let [g (make-list (accumulator-4 rsym
+                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
+                                                                    (make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") x))))
+                                          nil (form-nth f 1)))]
+          (if (site-ok? g) g nil))
+        (if (= n 3) (if (f1-core-head? h "some" locals ns) (f1-chain-arg? (form-nth f 2) locals ns) false) false)
+        (let [P (form-nth f 1)
+              bind? (not (or (reader-symbol? P) (f1-fn-lit-form? P)))
+              pv (if bind? (vs.reader-host/sym "p__vs-f1s" nil) P)
+              g (make-list (accumulator-4 rsym
+                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
+                                                                    (make-list (accumulator-3 (reader-symbol "let")
+                                                                                              (make-vector (accumulator-2 r (make-list (accumulator-2 pv x))))
+                                                                                              (make-list (accumulator-4 (reader-symbol "if") r
+                                                                                                                        (make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") r))
+                                                                                                                        nil))))))
+                                          nil (form-nth f 2)))]
+          (if (site-ok? g)
+            (if bind? (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 pv P)) g)) g)
+            nil))
+        :else nil))
+    nil))
 (defn f1-reduce2 [f locals ns]
   (if (if (= (form-count f) 3) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
     (let [c0 (form-nth f 2)
           c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
-      (if (nil? (f1-step-kind c 3 locals ns))
+      (if (nil? (f1-step-kind-x c 3 locals ns))
         nil
         (let [F (form-nth f 1)
               sym? (reader-symbol? F)
@@ -5813,7 +5951,7 @@
                 false))
         nil
         (let [r2 (let [q (f1-reduce2 f locals ns)]
-                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (f1-into2 f locals ns) q2)) q))]
+                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (f1-sink f locals ns) q3)) q2)) q))]
          (if (not (nil? r2))
           (f1-walk r2 locals ns top)
           (let [fi (f1-into-form f locals ns)
@@ -5843,7 +5981,7 @@
                 (let [e (f1-thread-last-expand f)]
                   (if (if (nil? (f1-site e locals ns))
                         (if (nil? (f1-reduce2 e locals ns))
-                          (if (nil? (f1-transduce3 e locals ns)) (nil? (f1-into2 e locals ns)) false)
+                          (if (nil? (f1-transduce3 e locals ns)) (if (nil? (f1-into2 e locals ns)) (nil? (f1-sink e locals ns)) false) false)
                           false)
                         false)
                     nil
@@ -8257,6 +8395,13 @@
           s (if (nil? v) s0 v)
           kd (f1-step-kind s 3 (form-nth cx 0) (form-nth cx 5))]
       (if (nil? kd)
+        ;; THE F1-ONLY STEP STOPS C9 (perf-B 2026-11-27): where the peel stops at a step only F1 fuses (mapcat, take-while,
+        ;; take, take-nth, map-indexed — f1-step-kind-x beyond the four), C9 leaves the site so F1 reads the whole chain:
+        ;; split, its base would be that step's lazy seq. MEASURED (pair db714a8b, pb/fuse/mc.vs, n = 100,000): (reduce + 0
+        ;; (map f (mapcat g (range n)))) under C9 36,215 ns / 34.5 allocations an input element (only the map fused, over the
+        ;; lazy mapcat), before THE INNER WALK 75,814 / 80.9
+        (if (not (nil? (f1-step-kind-x s 3 (form-nth cx 0) (form-nth cx 5))))
+          nil
         (let [stages (make-vector acc)
               n (form-count stages)
               xs (loop [i (- n 1) a (reader-accum-new)]
@@ -8269,7 +8414,7 @@
                                       (cond (= n 0) nil
                                             (= n 1) (form-nth xv 0)
                                             :else (make-list (loop [j 0 a (reader-accum-push (reader-accum-new) (vs.reader-host/sym "comp" "clojure.core"))]
-                                                               (if (< j n) (recur (+ j 1) (reader-accum-push a (form-nth xv j))) a)))))))
+                                                               (if (< j n) (recur (+ j 1) (reader-accum-push a (form-nth xv j))) a))))))))
         (if (if (f1-step-pure? (form-nth s 1) (form-nth cx 0) (form-nth cx 5))
               (not (vs.macros/f6-reduced-scan (form-nth s 1) 0))
               false)
