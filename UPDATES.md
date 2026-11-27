@@ -445,3 +445,10 @@ Blocked: none.
 - My error: I launched that run without a background time limit, and the harness stopped it at 30 min during the link.
   Records were already written. Restarted with a 2 h limit; with the records fresh it goes link → land → tests.
 - Next: the commit of the records, the named tests' lines, push perfb/collate, COLLATE post.
+
+## UPDATE — 2026-11-27 13:52 ET — perfb — perfb/collate pushed @ fdb2aac8dc; named tests running
+- Pushed `perfb/collate` @ `fdb2aac8dc` (merge baf1948d9a + records commit). Probe pair from its records, by
+  `vs-build.vs build --link --land`: builder 470f0d615a231089 · core 8be9e0cf032e5af7, SPEED-GATE 0.54 s vs 0.54 s,
+  ratio 1.00 PASS; UNRESOLVED-CALLEES CLEAN. The pair files are installed only in my worktree, not committed.
+- Running: the 46 named tests (fuse-ab, int-door, lazy-carry, lazy-bare), `vs test --jobs 4` spawned by vs-build.vs.
+  The COLLATE post follows their VS-TEST line.
