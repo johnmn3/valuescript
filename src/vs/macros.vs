@@ -3622,13 +3622,15 @@
 (defn- -f1-put [tb acc j]
   (let [p (-fnth tb j)] (if (vs.form-runtime/isVector p) (-acc-push (-acc-push acc (-fnth p 0)) (-fnth p 1)) acc)))
 (defn- -f1-bindings [mode tb init-t init s-t x]
-  (let [n (vs.form-runtime/formCount tb)]
+  (let [n (vs.form-runtime/formCount tb)
+        ;; a number literal INIT stands in place (THE LITERAL SEED IN PLACE): no binding
+        put-init (fn [acc] (if (number? init) acc (-acc-push (-acc-push acc init-t) init)))]
     (-make-vector
       (if (-val-eq mode "transduce")
         (let [a1 (loop [j 1 acc (-acc0)] (if (< j n) (recur (+ j 1) (-f1-put tb acc j)) acc))]
-          (-acc-push (-acc-push (-acc-push (-acc-push (-f1-put tb a1 0) init-t) init) s-t) x))
+          (-acc-push (-acc-push (put-init (-f1-put tb a1 0)) s-t) x))
         ;; reduce: F, INIT, the steps outermost first (the last an element meets first), X
-        (let [a1 (-acc-push (-acc-push (-f1-put tb (-acc0) 0) init-t) init)
+        (let [a1 (put-init (-f1-put tb (-acc0) 0))
               a2 (loop [j (- n 1) acc a1] (if (> j 0) (recur (- j 1) (-f1-put tb acc j)) acc))]
           (-acc-push (-acc-push a2 s-t) x))))))
 ;; B1 (W3 corpus half, Landing B): the source spellings arm (a) admits. A seed spelled (split-lines s) —
@@ -3648,7 +3650,11 @@
         bodies (if (> (vs.form-runtime/formCount spec) 9) (-fnth spec 9) false)
         n (+ (vs.form-runtime/formCount kinds) 1)
         allf (-make-vector (-acc-into (-acc1 f) fns))
-        init-t (-f1-t "init" k)
+        ;; THE LITERAL SEED IN PLACE (perf-B 2026-11-26): a number literal INIT is no evaluation, so each arm's loop starts
+        ;; its accumulator from the literal itself, not from the site's let temp — the emitter then joins the accumulator
+        ;; as a rung long with its feed (a let temp is no rung value: MEASURED, pair e4368c3e, VS_RUNG=why — the range
+        ;; arm's loop carried a boxed acc, num-add by name and a carry keep each element, 0.97 allocations an element)
+        init-t (if (number? init) init (-f1-t "init" k))
         s-t (-f1-t "s" k)
         rp-t (-f1-t "rp" k)
         ;; per fn j (F at 0): the site's callee and beta flag, its temp binding, the helper's callee, param and argument

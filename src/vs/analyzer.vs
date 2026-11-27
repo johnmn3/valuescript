@@ -5796,7 +5796,13 @@
               (if (f1-xthread-form? f locals ns)
                 ;; x>> (PROFILE B READ AS PROFILE A): the expansion only when its top is a site — else x>> as written
                 (let [e (f1-thread-last-expand f)]
-                  (if (nil? (f1-site e locals ns)) nil (f1-walk e locals ns top)))
+                  (if (if (nil? (f1-site e locals ns))
+                        (if (nil? (f1-reduce2 e locals ns))
+                          (if (nil? (f1-transduce3 e locals ns)) (nil? (f1-into2 e locals ns)) false)
+                          false)
+                        false)
+                    nil
+                    (f1-walk e locals ns top)))
                 (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
                   (if (nil? acc) nil (make-list acc))))))
             (f1-emit site locals ns top f)))))))
