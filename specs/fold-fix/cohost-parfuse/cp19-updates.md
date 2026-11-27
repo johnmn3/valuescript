@@ -4709,3 +4709,18 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   3. CP33 by `vs-build.vs build`, byte-compared.
   4. `procedure.md` switched, and the old tools deleted.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 11:55 AM ET — the `.vs` mint's fix holds (doubled 0); 13 eve records left; the image relinked from these records, then `vs-build.vs eve-mint`
+
+- **Moved:** `68c0fff1e8`, the `vs-build.vs` ship-per-def fix.
+  - Re-shipped from the banked reference (39.5 s), `records.py check` over the tree: **doubled 0** (was 1,978).
+  - With the `deref` patch applied: **stale 13**. Every one is an eve record built against an older
+    `prog-h-type-object` / `char-replace` / `char-index-of` (eve.atom 1, eve.encoding 3, eve.flat.chunk 6, eve.flat.sister
+    1, eve.guard 2), the ordering error owned at 11:40.
+- **Running, from 11:5x AM ET:** the `:redef` session image linked from this scratch tree's records. CP32's image carries
+  the three definitions' old outputs, and an eve mint in it would bake them back in. Then **`vs-build.vs eve-mint`** in that
+  image, about 2 hours, run as its own job against the harness's 2-hour limit.
+- **Noted for the cutover:** `vs-build.vs`'s kernel leg runs the census in chunks on N jobs (boot.vs 332 → 70 s,
+  build-as-library item 5). The two program_runtime re-encodes run by hand today used one defn a process (33 and 35 min).
+  Landing through `vs-build.vs` removes that cost too.
+- **Blocked:** none.
