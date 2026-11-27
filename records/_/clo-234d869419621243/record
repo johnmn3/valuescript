@@ -1,0 +1,11 @@
+vs-record 1
+name clo-234d869419621243
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-234d869419621243 clo-234d869419621243.wasm sha256:2c75fc82a34dd1eeee317e52e196155ff953166e6887ed8eeb7622f1f614dca5 710 kind=1 cid=clo-234d869419621243 capc=1 argc=1 arity=66
+leaf clo-234d869419621243 0 "clo-96a91d46477f207a"
+leaf clo-234d869419621243 1 "some"
+leaf clo-234d869419621243 2 "remove"
+leaf clo-234d869419621243 3 "vec"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.Reader/-fill-array!
+source src/java/io/Reader.vs
+span sha256:1a7582e5c0dba03544e4fda2c32dc7d20c4b52c68ec88b2fe277e996b457ce43 365
+order 1000000
+module fn fn.wasm sha256:c38c302f9b8877f56f6fc461536499f610bd9d2c0b53491c3f4a60146e173133 1081 kind=1 arity=67
+leaf fn 0 "vector?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "java.lang.UnsupportedOperationException"
+leaf fn 3 "\x02:message"
+leaf fn 4 "a vector is not a mutable char array"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "throw-error"
+leaf fn 8 "count"
+leaf fn 9 "nth"
+leaf fn 10 "char"
+leaf fn 11 "aset"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

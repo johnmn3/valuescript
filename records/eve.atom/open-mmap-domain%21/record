@@ -3,7 +3,7 @@ name eve.atom/open-mmap-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:7806fb61350fb7b3c223b48f46e47061fb44797f3631f1b0c0d049436530c053 3085
 module meta meta.wasm sha256:518f79a981ecd3d3c4aac1e0c322be053bb617dcd54f8cd5fe409384af5b4669 1546 kind=0
-module fn fn.wasm sha256:609168b8bbb87f17c8a7832b7e4407bbc04490885a748a96f2762887847910a8 17130 kind=1 arity=66
+module fn fn.wasm sha256:d9f8213678aba2203c988fae30f1eaeba1d41c2dfc95e6c12c150cffb79de792 17137 kind=1 arity=66
 leaf meta 0 "eve.atom/open-mmap-domain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,7 +50,7 @@ leaf fn 19 "eve.atom/ROOT_BYTES"
 leaf fn 20 "\x02:lockable?"
 leaf fn 21 "vs.core/rt-kvmap-own"
 leaf fn 22 "\x02:min"
-leaf fn 23 "vs.mmap/map-file!"
+leaf fn 23 "vs.base.region/map-file!"
 leaf fn 24 "\x02:addr"
 leaf fn 25 "vs.core/rt-win-open"
 leaf fn 26 "vs.core/rt-win-q1"
@@ -212,4 +212,4 @@ inline eve.process/on-process-exit!
 inline eve.process/start-timer!
 inline eve.region/open-mmap-region
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

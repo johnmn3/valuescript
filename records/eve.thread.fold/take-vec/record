@@ -1,0 +1,31 @@
+vs-record 1
+name eve.thread.fold/take-vec
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:adb73f63cf27856cdb0b1fac3671a7268e879834ac4da0dd65a6185abe403246 224
+module meta meta.wasm sha256:59e344017d3ee611fb2e169113bdf89300991b2357ca0bd4237b97e4fa779131 940 kind=0
+module fn fn.wasm sha256:f14c31a19a70724f77326b849174cd6c5bf842ab5aa03a0c9f9d891222135876 1210 kind=1 arity=66
+leaf meta 0 "eve.thread.fold/take-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01take-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[the first k items of s as a vector, the rest] \xe2\x80\x94 s a realized seq (or nil), each cell forced once."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/char-count"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "next"
+leaf fn 3 "first"
+leaf fn 4 "conj"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

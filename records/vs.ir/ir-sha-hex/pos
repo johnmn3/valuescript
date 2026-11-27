@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -4 18 -4 39 vs.ir/-ir-wrap32
-b0+13 2 -3 40 -3 61 vs.ir/-ir-wrap32
-b0+19 2 -4 18 -4 39 vs.ir/-ir-wrap32
+b0+11 2 4 3 4 38
+b0+13 2 4 23 4 37
+b0+19 2 4 3 4 38
 b0+23 0 0 0 0 0

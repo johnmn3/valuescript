@@ -1,0 +1,24 @@
+vs-record 1
+name vs.base.region/resident-bitmap
+source src/vs/base/region.vs
+span sha256:e6cf59041980464d3d681caa2e9a3823579815cfe4f96f1ff917a330a21c650b 750
+order 1000000
+module fn fn.wasm sha256:08f85b3cbf6fbcbccac2318d871e63ade75df984a12c48574413802c41ad9900 1255 kind=1 arity=65
+leaf fn 0 "vs.base.region/OP_RESIDENT"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-fdd287f6ed27f7ff"
+leaf fn 3 "vs.base.region/request!"
+leaf fn 4 "number?"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.mmap: "
+leaf fn 7 "cannot read residency"
+leaf fn 8 ""
+leaf fn 9 ": errno "
+leaf fn 10 "str"
+leaf fn 11 "\x02:errno"
+leaf fn 12 "\x02:path"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

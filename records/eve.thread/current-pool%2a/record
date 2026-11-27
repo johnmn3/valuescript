@@ -1,0 +1,10 @@
+vs-record 1
+name eve.thread/current-pool*
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+order 1000000
+module fn fn.wasm sha256:5c2816ee073e779be18b86e0275b11dd55f440b250478613743852af3bd87c22 444 kind=1 arity=64
+leaf fn 0 "eve.thread/*pool*"
+leaf fn 1 "lookup-value"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

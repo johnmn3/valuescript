@@ -1,0 +1,11 @@
+vs-record 1
+name clo-8034654147be28a7
+source src/vs/base/net/bytes.vs
+span sha256:53214e7d58d268f2f2ed4e7d164d5763668556fc9e10d9865d8393aa74d4399e 267
+module clo-8034654147be28a7 clo-8034654147be28a7.wasm sha256:ac5a4c8da83b6d3daa3c1bffbda17ca798a75082414c0f1e643608e9d44b45c7 690 kind=1 cid=clo-8034654147be28a7 capc=0 argc=1 arity=65
+leaf clo-8034654147be28a7 0 "vs.base.net.bytes/HEXV"
+leaf clo-8034654147be28a7 1 "lookup-value"
+leaf clo-8034654147be28a7 2 "get"
+leaf clo-8034654147be28a7 3 "vs.base.net.bytes/HEXV-UP"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

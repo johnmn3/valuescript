@@ -1,9 +1,0 @@
-vs-record 1
-name vs.mmap/REGION
-source src/vs/mmap.vs
-span sha256:4b40db4861596eba860984c9b31402db95b33e7ae07036424b580e346c494ade 30
-module value value.wasm sha256:38f434df17c2417f07013878acf74e677dbc887e26d7809929a7f5f7a0c10903 458 kind=2
-leaf value 0 "vs.mmap/REGION"
-leaf value 1 "vs.core/rt-def-set!"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

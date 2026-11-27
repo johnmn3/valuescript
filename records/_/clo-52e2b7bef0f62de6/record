@@ -1,0 +1,37 @@
+vs-record 1
+name clo-52e2b7bef0f62de6
+source vendor/eve/src/eve/map.cljc
+span sha256:f1d196470416543425bae40fe4223b0fa6e2cf5a1ae631eedf631efca016bdb2 897
+module clo-52e2b7bef0f62de6 clo-52e2b7bef0f62de6.wasm sha256:cb7a85dbcb1e98921bba60c628d7ca89ddd0df9e0e440b4095762769ac7007b8 11746 kind=1 cid=clo-52e2b7bef0f62de6 capc=2 argc=1 arity=67
+leaf clo-52e2b7bef0f62de6 0 "eve.map/NIL_OFFSET"
+leaf clo-52e2b7bef0f62de6 1 "lookup-value"
+leaf clo-52e2b7bef0f62de6 2 "vs.core/num-not-equals"
+leaf clo-52e2b7bef0f62de6 3 "number?"
+leaf clo-52e2b7bef0f62de6 4 "vs.core/rt-lng-bits"
+leaf clo-52e2b7bef0f62de6 5 "vs.core/num-mul"
+leaf clo-52e2b7bef0f62de6 6 "vs.core/num-add"
+leaf clo-52e2b7bef0f62de6 7 "mmap/u8"
+leaf clo-52e2b7bef0f62de6 8 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-52e2b7bef0f62de6 9 "eve.map/NODE_TYPE_BITMAP"
+leaf clo-52e2b7bef0f62de6 10 "=="
+leaf clo-52e2b7bef0f62de6 11 "eve.map/scan-node-value-sab-ptrs"
+leaf clo-52e2b7bef0f62de6 12 "seq"
+leaf clo-52e2b7bef0f62de6 13 "first"
+leaf clo-52e2b7bef0f62de6 14 "nth"
+leaf clo-52e2b7bef0f62de6 15 "deref"
+leaf clo-52e2b7bef0f62de6 16 "conj!"
+leaf clo-52e2b7bef0f62de6 17 "vreset!"
+leaf clo-52e2b7bef0f62de6 18 "next"
+leaf clo-52e2b7bef0f62de6 19 "vs.core/num-bnot"
+leaf clo-52e2b7bef0f62de6 20 "mmap/load-i32"
+leaf clo-52e2b7bef0f62de6 21 "mmap/i32"
+leaf clo-52e2b7bef0f62de6 22 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-52e2b7bef0f62de6 23 "vs.core/num-long"
+leaf clo-52e2b7bef0f62de6 24 "vs.core/num-sub"
+leaf clo-52e2b7bef0f62de6 25 "vs.core/num-ulong"
+leaf clo-52e2b7bef0f62de6 26 "vs.core/num-lt"
+leaf clo-52e2b7bef0f62de6 27 "eve.map/NODE_HEADER_SIZE"
+leaf clo-52e2b7bef0f62de6 28 "clo-52e2b7bef0f62de6"
+leaf clo-52e2b7bef0f62de6 29 "vs.core/num-inc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

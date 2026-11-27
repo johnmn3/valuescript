@@ -1,0 +1,8 @@
+vs-record 1
+name clo-3b67f6bedb0574d7
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:8b57cf0324164eabc78f670da76048353442a56bc7afbe6b11494cc64fed359e 726
+module clo-3b67f6bedb0574d7 clo-3b67f6bedb0574d7.wasm sha256:6bb26cc2c29aab0dec859d9117afddfcbb9061e818dfe47789cb3d13ed054254 500 kind=1 cid=clo-3b67f6bedb0574d7 capc=2 argc=0 arity=66
+leaf clo-3b67f6bedb0574d7 0 "into"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

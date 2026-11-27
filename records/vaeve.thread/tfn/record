@@ -1,0 +1,41 @@
+vs-record 1
+name vaeve.thread/tfn
+source vendor/eve/src/eve/thread.cljc
+span sha256:5f7807408b9ef410e43ee120ccd9c17bce03ab4b1930515a541dfc19c64816d8 371
+module meta meta.wasm sha256:cd971eeaa4e680e7b7b0c43eda829b44513778815915760488f84044dc3339fa 538 kind=0
+module meta.1 meta.1.wasm sha256:ef4d9d09e98c5d0c2cfb750a3e07d81b2531060faa9b675482e598d1a3a5f18a 945 kind=0
+module meta.2 meta.2.wasm sha256:cd971eeaa4e680e7b7b0c43eda829b44513778815915760488f84044dc3339fa 538 kind=0
+module meta.3 meta.3.wasm sha256:70aff5095c3fde28bea52d97573ce592a1678a3c8ea9a2f2973902f019dd33a8 449 kind=0
+leaf meta 0 "\x01vaeve.thread/tfn"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.thread/tfn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01tfn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01params"
+leaf meta.1 10 "\x01&"
+leaf meta.1 11 "\x01body"
+leaf meta.1 12 "list"
+leaf meta.1 13 "\x02:doc"
+leaf meta.1 14 "(tfn [x] body): a fn that runs here as a closure and travels to another heap as its form with the values of the\x0a   locals it closes over."
+leaf meta.1 15 "zipmap"
+leaf meta.1 16 "merge"
+leaf meta.1 17 "\x02:macro"
+leaf meta.1 18 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.thread/tfn"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.thread/tfn"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

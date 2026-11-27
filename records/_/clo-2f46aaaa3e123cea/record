@@ -6,4 +6,4 @@ module clo-2f46aaaa3e123cea clo-2f46aaaa3e123cea.wasm sha256:d0b7b6fe9fe8a186b1e
 leaf clo-2f46aaaa3e123cea 0 "\x02:mta"
 leaf clo-2f46aaaa3e123cea 1 "vs.core/prog-h-raw-get"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

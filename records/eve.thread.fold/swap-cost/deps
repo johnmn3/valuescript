@@ -1,0 +1,13 @@
+clojure.core/merge
+deref
+eve.thread.fold/round-trip-cost
+eve.thread.fold/swap-costs
+eve.thread.pool/pool-descriptor
+get
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/expand-by-name

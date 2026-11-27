@@ -1,0 +1,43 @@
+vs-record 1
+name clo-60c8cccb521c1580
+source src/java/io/BufferedReader.vs
+span sha256:b9eae7fd26edb4402e92d2b722816eeb4526a5c144672306b2b11ae63abeb73c 68
+module clo-60c8cccb521c1580 clo-60c8cccb521c1580.wasm sha256:27fdb849c2557951e4eec57c7f3a7cc86f805cd1060dfce37a0d97f1fa18f790 1559 kind=1 cid=clo-60c8cccb521c1580 capc=1 argc=2 arity=67
+leaf clo-60c8cccb521c1580 0 "\x02:st"
+leaf clo-60c8cccb521c1580 1 "get"
+leaf clo-60c8cccb521c1580 2 "deref"
+leaf clo-60c8cccb521c1580 3 "vs.core/rt-stream?"
+leaf clo-60c8cccb521c1580 4 "java.io.StringReader"
+leaf clo-60c8cccb521c1580 5 "vs.core/prog-h-rd-text"
+leaf clo-60c8cccb521c1580 6 "vs.interop/construct"
+leaf clo-60c8cccb521c1580 7 "vs.core/rt-stream-ref"
+leaf clo-60c8cccb521c1580 8 "vs.core/rt-win-open"
+leaf clo-60c8cccb521c1580 9 "vs.core/rt-win-q1"
+leaf clo-60c8cccb521c1580 10 "vs.core/rt-win-q2"
+leaf clo-60c8cccb521c1580 11 "assoc"
+leaf clo-60c8cccb521c1580 12 "lookup-value"
+leaf clo-60c8cccb521c1580 13 "\x02:pos"
+leaf clo-60c8cccb521c1580 14 "vs.core/prog-h-rd-pos"
+leaf clo-60c8cccb521c1580 15 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-60c8cccb521c1580 16 "vs.core/rt-stream-set!"
+leaf clo-60c8cccb521c1580 17 "\x02:vs-type"
+leaf clo-60c8cccb521c1580 18 "java.lang.IllegalArgumentException"
+leaf clo-60c8cccb521c1580 19 "\x02:message"
+leaf clo-60c8cccb521c1580 20 "Buffer size <= 0"
+leaf clo-60c8cccb521c1580 21 "\x02:cause"
+leaf clo-60c8cccb521c1580 22 "vs.core/rt-kvmap-own"
+leaf clo-60c8cccb521c1580 23 "throw-error"
+leaf clo-60c8cccb521c1580 24 "\x02:in"
+leaf clo-60c8cccb521c1580 25 "\x02:cb"
+leaf clo-60c8cccb521c1580 26 "\x02:nc"
+leaf clo-60c8cccb521c1580 27 "\x02:nx"
+leaf clo-60c8cccb521c1580 28 "\x02:mk"
+leaf clo-60c8cccb521c1580 29 "\x02:lim"
+leaf clo-60c8cccb521c1580 30 "\x02:slf"
+leaf clo-60c8cccb521c1580 31 "\x02:mslf"
+leaf clo-60c8cccb521c1580 32 "\x02:cap"
+leaf clo-60c8cccb521c1580 33 "\x02:closed"
+leaf clo-60c8cccb521c1580 34 "reset!"
+leaf clo-60c8cccb521c1580 35 "apply"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

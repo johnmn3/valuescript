@@ -7,6 +7,7 @@ eve.thread-host/register!
 eve.thread-host/selves
 get
 list
+vs.base.thread/worker-id
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt4
 vs.core/rt-kvmap-own
@@ -17,4 +18,3 @@ vs.core/rt-win-q1
 vs.core/rt-win-q2
 vs.macros/defn-core
 vs.macros/or-core
-vs.thread/worker-id

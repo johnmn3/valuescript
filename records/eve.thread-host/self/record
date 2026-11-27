@@ -3,7 +3,7 @@ name eve.thread-host/self
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:bf09f9b259d5da007c3f0887d907e5889a869f8111651b69b9ff7dc3b527dd92 230
 module meta meta.wasm sha256:4ad05d7f4192f7d2f3a83dc2f297bcc9fd0ad9cceefc3a896ffcb6e5a73a0ee9 698 kind=0
-module fn fn.wasm sha256:0741a08eec9d4847a8d0f555b576f1406b96de3af38da0d6e252e8f3f2ec4f1e 1588 kind=1 arity=64
+module fn fn.wasm sha256:7b1978714a4444d5a623cac739d8b1d4ff0eeac664ed1102ec7c67c800d49812 1593 kind=1 arity=64
 leaf meta 0 "eve.thread-host/self"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,7 +18,7 @@ leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread-host/*self*"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.thread/worker-id*"
+leaf fn 2 "vs.base.thread/worker-id*"
 leaf fn 3 "eve.thread-host/selves"
 leaf fn 4 "deref"
 leaf fn 5 "get"
@@ -38,6 +38,6 @@ leaf fn 18 "vs.core/rt-kvmap-own"
 leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
 inline eve.thread-host/alloc-addr!
 inline eve.thread-host/register!
-inline vs.thread/worker-id
+inline vs.base.thread/worker-id
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

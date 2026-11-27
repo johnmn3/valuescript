@@ -7,4 +7,4 @@ module fn fn.wasm sha256:c39e0a0ddd965256a84518a3676a1e697319f92778a72e6bf19ad14
 leaf fn 0 "clo-00850263c1c55517"
 leaf fn 1 "make-variadic-fn"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

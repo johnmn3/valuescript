@@ -1,0 +1,11 @@
+vs-record 1
+name java.io.BufferedReader/c-at
+source src/java/io/BufferedReader.vs
+span sha256:6d6700167a302a8a635f5cb91fbd04ce615db3b5a6167e592df66551f8d8b08a 38
+order 1000000
+module fn fn.wasm sha256:3f097c70abad638f443842af079b48549ee7a4ce77245c1bb2baada652f0dbfc 486 kind=1 arity=66
+leaf fn 0 "\x02:cb"
+leaf fn 1 "get"
+leaf fn 2 "nth"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

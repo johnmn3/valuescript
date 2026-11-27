@@ -1,8 +1,8 @@
 vs-record 1
 name eve.bin/of-bytes
 source vendor/eve/src/eve/bin.cljc
-span sha256:72636129af70267b408e9c8d32e68c684425ac803f132f467f206870dbe2db19 192
-module meta meta.wasm sha256:6a8b8dcf6178715d29fb4223ef6147b4a9e4741565e40cd664517ce1de4c9e75 862 kind=0
+span sha256:7ad60fe0069295b9b4dba36d1e8cff2d460391a4385100b3bfeb901b3495d23f 220
+module meta meta.wasm sha256:b55e068a2d040cf3495521ad4ca299f9dd486e11d389f75d098767a46f8e0567 941 kind=0
 module fn fn.wasm sha256:ca665cd9926a5fdfc9bbdba99f3ecdde806cc8986ca1f98b799e8efe41ade449 1836 kind=1 arity=65
 leaf meta 0 "eve.bin/of-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The binary of host byte array bs's bytes (the edge in: one copy, so a later write to bs is not seen)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "byte-array"
 leaf fn 2 "vs.core/rt-scope-open-mark"
@@ -41,4 +44,4 @@ leaf fn 17 "vs.core/rt-struct-set-mut"
 inline eve.bin/copy-run
 inline eve.bin/view-bytes
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

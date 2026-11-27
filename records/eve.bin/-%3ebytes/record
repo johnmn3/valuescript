@@ -1,8 +1,8 @@
 vs-record 1
 name eve.bin/->bytes
 source vendor/eve/src/eve/bin.cljc
-span sha256:893753c3baa967f9b91acbf52b44e152c96c2731a7b15ad1685f07475cc6e518 618
-module meta meta.wasm sha256:1a3383b48f73b38457f8e1377c22177d2f1a388c6b08793c3e069d04e2f4a3d1 957 kind=0
+span sha256:8d3cd5d04506367446da7e89bf9dd6a3f99d34ff99ca339b0d933b9978abc024 652
+module meta meta.wasm sha256:000849167da81a3b594cdbbdcc3bb64fb7b094b82f141ff2d9e4f7db7fe0b6fe 1034 kind=0
 module fn fn.wasm sha256:e9ba171e02ca2f30354236bad3bf3f61da1a5019c71ec3c961bc3fad51fc5db2 6590 kind=1 arity=65
 leaf meta 0 "eve.bin/->bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "A fresh host byte array of binary b's bytes (the edge out: one copy). A chunk whose bytes are not the host's byte\x0a   array (ValueScript's chunk is a B1 binary) is read through flat-io, byte by byte."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:n"
@@ -78,4 +81,4 @@ inline eve.encoding/make-bytes
 inline eve.flat-io/chunk-bytes
 inline eve.flat-io/u8
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

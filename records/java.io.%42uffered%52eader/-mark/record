@@ -1,0 +1,28 @@
+vs-record 1
+name java.io.BufferedReader/-mark
+source src/java/io/BufferedReader.vs
+span sha256:121d97876cd70c781fff0c6d584a084b7d08e26b16e829f442ddb8bfec032b47 245
+order 1000000
+module fn fn.wasm sha256:0f7a1cdfca1fbe7fb6327d049de737116b18bae247dbbff9b57f768f7ff3078a 1051 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Read-ahead limit < 0"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "\x02:st"
+leaf fn 8 "get"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:closed"
+leaf fn 11 "java.io.IOException"
+leaf fn 12 "Stream closed"
+leaf fn 13 "\x02:lim"
+leaf fn 14 "\x02:mk"
+leaf fn 15 "\x02:nx"
+leaf fn 16 "assoc"
+leaf fn 17 "\x02:mslf"
+leaf fn 18 "\x02:slf"
+leaf fn 19 "reset!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

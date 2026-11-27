@@ -1,0 +1,14 @@
+vs-record 1
+name clo-7eb9d1ac1d92758e
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:ebc26f4836aa47d46175528471fd3664591be62c5f89ab262fbf852f9a6791d6 302
+module clo-7eb9d1ac1d92758e clo-7eb9d1ac1d92758e.wasm sha256:ab75f5a5b0aa6f456f43ebec3f2a50b631ec17e7370a64db937b40f2f5c69564 697 kind=1 cid=clo-7eb9d1ac1d92758e capc=0 argc=3 arity=67
+leaf clo-7eb9d1ac1d92758e 0 "\x01eve.thread.future\x00Promise"
+leaf clo-7eb9d1ac1d92758e 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf clo-7eb9d1ac1d92758e 2 "lookup-value"
+leaf clo-7eb9d1ac1d92758e 3 "vs.core/rt-ptab-call1"
+leaf clo-7eb9d1ac1d92758e 4 "\x02:e"
+leaf clo-7eb9d1ac1d92758e 5 "\x02:token"
+leaf clo-7eb9d1ac1d92758e 6 "eve.type-readers/write-tagged!"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

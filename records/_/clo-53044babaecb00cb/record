@@ -6,4 +6,4 @@ module clo-53044babaecb00cb clo-53044babaecb00cb.wasm sha256:d2b9a1e68448865f511
 leaf clo-53044babaecb00cb 0 "eve.net.ed25519/fmul"
 leaf clo-53044babaecb00cb 1 "vs.core/num-equals"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

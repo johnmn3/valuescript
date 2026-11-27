@@ -1,0 +1,31 @@
+vs-record 1
+name eve.thread.cell/unregister-pool!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:9704228d2c838e6bf6250698b96cd3a70fbfb6d20ae8b7c7b3eafb077bd8403b 67
+module meta meta.wasm sha256:9c490f108f90e237b24a5c5a7be7880e11043a0c633b195235929329d64d6ed4 739 kind=0
+module fn fn.wasm sha256:886ce1ee2a69de08a324221547d056378c76dd1bede7ed88c735e6d1f66dff39 718 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/unregister-pool!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unregister-pool!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "eve.thread.cell/pools"
+leaf fn 4 "lookup-value"
+leaf fn 5 "dissoc"
+leaf fn 6 "eve.thread.cell/IPoolEngine--vs-t--pool-name"
+leaf fn 7 "vs.core/rt-ptab-call1"
+leaf fn 8 "vs.core/prog-h-state-swap-stmt3"
+inline eve.thread.cell/-pool-name
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

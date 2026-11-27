@@ -1,0 +1,35 @@
+vs-record 1
+name clo-858bd2c02e911f4c
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-858bd2c02e911f4c clo-858bd2c02e911f4c.wasm sha256:6ca18f54f82e50481556219e367a5fe333ef169ab3cccbecfcc475309c7e1dd1 1782 kind=1 cid=clo-858bd2c02e911f4c capc=0 argc=2 arity=66
+leaf clo-858bd2c02e911f4c 0 "vs.core/rt-win-open"
+leaf clo-858bd2c02e911f4c 1 "vs.core/rt-win-q1"
+leaf clo-858bd2c02e911f4c 2 "vs.core/rt-win-q2"
+leaf clo-858bd2c02e911f4c 3 "\x02:queue"
+leaf clo-858bd2c02e911f4c 4 "get"
+leaf clo-858bd2c02e911f4c 5 "eve.thread.cell/push-q"
+leaf clo-858bd2c02e911f4c 6 "make-fn-value"
+leaf clo-858bd2c02e911f4c 7 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-858bd2c02e911f4c 8 "\x02:idle"
+leaf clo-858bd2c02e911f4c 9 "clo-e11b4e37b36a270e"
+leaf clo-858bd2c02e911f4c 10 "deref"
+leaf clo-858bd2c02e911f4c 11 "compare-and-set!"
+leaf clo-858bd2c02e911f4c 12 "nth"
+leaf clo-858bd2c02e911f4c 13 "peek"
+leaf clo-858bd2c02e911f4c 14 "\x02:eve.thread/op"
+leaf clo-858bd2c02e911f4c 15 "\x02:work"
+leaf clo-858bd2c02e911f4c 16 "zipmap"
+leaf clo-858bd2c02e911f4c 17 "identity"
+leaf clo-858bd2c02e911f4c 18 "eve.thread-host/registry"
+leaf clo-858bd2c02e911f4c 19 "lookup-value"
+leaf clo-858bd2c02e911f4c 20 "conj"
+leaf clo-858bd2c02e911f4c 21 "eve.thread-host/window"
+leaf clo-858bd2c02e911f4c 22 "vs.core/num-mul"
+leaf clo-858bd2c02e911f4c 23 "vs.core/num-add"
+leaf clo-858bd2c02e911f4c 24 "mmap/add-i32!"
+leaf clo-858bd2c02e911f4c 25 "mmap/notify!"
+leaf clo-858bd2c02e911f4c 26 "vs.core/rt-drop-own"
+leaf clo-858bd2c02e911f4c 27 "some?"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

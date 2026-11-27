@@ -6,4 +6,4 @@ module clo-864b7e333b28ec51 clo-864b7e333b28ec51.wasm sha256:c11b6130d3e5226e18c
 leaf clo-864b7e333b28ec51 0 "\x02:slab-off"
 leaf clo-864b7e333b28ec51 1 "vs.core/prog-h-raw-get"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

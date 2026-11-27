@@ -3,8 +3,8 @@
    expected bytes are the kernel's (vs/src/vs/kernel/wasm/eve.vs serialize_value_write, string.vs's lead bytes) and
    0621c9989:src/vs/net/remote_atom.js:170-245's layout, written by hand here, never read back from the codec."
   (:require [clojure.test :refer [deftest testing is]]
-            [vs.net.bytes :as bytes]
-            [vs.net.snapshot :as snap]))
+            [vs.base.bin :as bytes]
+            [vs.base.net.snapshot :as snap]))
 
 (defn- ints [s] (bytes/ints s))
 

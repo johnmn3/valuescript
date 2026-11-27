@@ -2,12 +2,12 @@ vs-record 1
 name clo-5f941cebb33b0f8a
 source vendor/eve/src/eve/atom.cljc
 span sha256:aecbc5133e47b3761136d59475193758d5ba4b1d632372e1e2ca300da77ffe28 805
-module clo-5f941cebb33b0f8a clo-5f941cebb33b0f8a.wasm sha256:698da3c40a6ac768613f3e516ac757bd1ce0c0ca5452dc6c802d2e311bc4fdb0 798 kind=1 cid=clo-5f941cebb33b0f8a capc=4 argc=0 arity=68
-leaf clo-5f941cebb33b0f8a 0 "vs.thread/worker-id*"
+module clo-5f941cebb33b0f8a clo-5f941cebb33b0f8a.wasm sha256:6091717290240087c242112fd5692f5968c371370bbc9ccb26a0450df8fa9f2f 803 kind=1 cid=clo-5f941cebb33b0f8a capc=4 argc=0 arity=68
+leaf clo-5f941cebb33b0f8a 0 "vs.base.thread/worker-id*"
 leaf clo-5f941cebb33b0f8a 1 "vs.core/num-inc"
 leaf clo-5f941cebb33b0f8a 2 "identity"
 leaf clo-5f941cebb33b0f8a 3 "clo-ec5ffda2b77ada22"
 leaf clo-5f941cebb33b0f8a 4 "swap!"
 leaf clo-5f941cebb33b0f8a 5 "eve.atom/slot-pin!"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

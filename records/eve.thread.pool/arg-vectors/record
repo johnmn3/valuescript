@@ -1,0 +1,27 @@
+vs-record 1
+name eve.thread.pool/arg-vectors
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:a82261efc488844b70e76e6bacb9907538a0ebb36aeef594e3203519bad94a58 231
+module meta meta.wasm sha256:5b52b7186283a8552812fec33f7baa180a9f9af2f9058c9e92917ad613465e0f 898 kind=0
+module fn fn.wasm sha256:444dde07a230895cd70af81216f4a97637dee1eee9dce03c504db4a8ed5bbb21 541 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/arg-vectors"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01arg-vectors"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The argument vectors of a map over colls, one element at a time."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01colls"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-7434793c647fb772"
+leaf fn 1 "lazy-seq*"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

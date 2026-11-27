@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.pool/-pool-descriptor
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:681414cec3a05f3324e373c1b46ee6cbfe231d70f2d7aa05645e8581de1ace4a 73
+order 1000000
+module fn fn.wasm sha256:ff36e562add681728e6e649d692aa52296f117ff5f8280b474606c1b2ca02e7f 534 kind=1 arity=65
+leaf fn 0 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

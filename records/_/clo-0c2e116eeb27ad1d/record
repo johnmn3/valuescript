@@ -1,0 +1,16 @@
+vs-record 1
+name clo-0c2e116eeb27ad1d
+source src/java/io/BufferedReader.vs
+span sha256:5232a8212682f5e90ca2c938ff54ebaf15dc0f8171806ce3106134353afe610c 189
+module clo-0c2e116eeb27ad1d clo-0c2e116eeb27ad1d.wasm sha256:db5b9ab3d6d781ad7a6dcc435f6f47dde73bb652a805c8c5a96e882f286dcf91 897 kind=1 cid=clo-0c2e116eeb27ad1d capc=1 argc=0 arity=65
+leaf clo-0c2e116eeb27ad1d 0 "\x02:st"
+leaf clo-0c2e116eeb27ad1d 1 "get"
+leaf clo-0c2e116eeb27ad1d 2 "deref"
+leaf clo-0c2e116eeb27ad1d 3 "vs.core/rt-stream?"
+leaf clo-0c2e116eeb27ad1d 4 "vs.core/prog-h-read-line"
+leaf clo-0c2e116eeb27ad1d 5 "java.io.BufferedReader/-read-line"
+leaf clo-0c2e116eeb27ad1d 6 "first"
+leaf clo-0c2e116eeb27ad1d 7 "java.io.BufferedReader/-lines"
+leaf clo-0c2e116eeb27ad1d 8 "cons"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

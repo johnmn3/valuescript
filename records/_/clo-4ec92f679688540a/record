@@ -1,0 +1,11 @@
+vs-record 1
+name clo-4ec92f679688540a
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:f64dd32763c4b3ed81ab5d944fba859116a2e93facba81770247e64a64ac0e05 426
+module clo-4ec92f679688540a clo-4ec92f679688540a.wasm sha256:5b7bce7c9a6ded5984362ecc32f13ed46cc6c14c683f11e4e7d1f308dc85bb2a 649 kind=1 cid=clo-4ec92f679688540a capc=3 argc=0 arity=67
+leaf clo-4ec92f679688540a 0 "\x02:work"
+leaf clo-4ec92f679688540a 1 "get"
+leaf clo-4ec92f679688540a 2 "clo-6f673fc00c2f1fc3"
+leaf clo-4ec92f679688540a 3 "eve.thread.task/run-work"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

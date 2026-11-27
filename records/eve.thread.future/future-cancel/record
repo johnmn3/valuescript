@@ -1,0 +1,25 @@
+vs-record 1
+name eve.thread.future/future-cancel
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:234e968450d66a952144ae0a4a1d57f702deee88d70207030b0f1f5e50f149d7 37
+module meta meta.wasm sha256:4caf5e87532068d2f9fa551beee006200772bdc63c53ba639f97c01ee7c6923c 734 kind=0
+module fn fn.wasm sha256:0255063a1d3c8d8bc8d1846f1ae43bdff1e7a8c704341c73659024b342a0ae0c 520 kind=1 arity=65
+leaf meta 0 "eve.thread.future/future-cancel"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.future"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01future-cancel"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.future/IFuture--vs-t--cancel!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+inline eve.thread.future/-cancel!
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

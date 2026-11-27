@@ -1,0 +1,16 @@
+vs-record 1
+name vs.base.thread/pool-closed?
+source src/vs/base/thread.vs
+span sha256:9d41aae5c7c90c6848d2e5c5a137200d4caa20dba021e55e51f370752be0c862 148
+order 1000000
+module fn fn.wasm sha256:8ad5485341585eeafe7539adbe1b03ef34cea9462052afd85f930009b3758103 826 kind=1 arity=64
+leaf fn 0 "vs.base.thread/pool-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:closed"
+leaf fn 4 "get"
+leaf fn 5 " vs-pool-closed"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "boolean"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

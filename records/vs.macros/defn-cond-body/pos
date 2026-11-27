@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+27 2 2 20 2 52
-b0+33 2 -6 33 -6 41 vs.macros/-val-eq
+b0+33 2 2 11 2 55 vs.macros/-val-eq
 b0+337 2 2 7 2 89 or
 b0+426 2 2 72 2 86
 b0+436 2 2 61 2 87

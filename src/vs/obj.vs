@@ -1,0 +1,28 @@
+(ns vs.obj
+  "vs.obj — eve's eve.obj, the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1): eve's own implementation, every public name of eve.obj under a vs.* name (its macros expand into eve's own). A program names this namespace, never eve.obj."
+  (:refer-clojure :exclude [create-schema obj obj-from-offset obj-array get assoc! cas! add! sub! exchange! get-in assoc-in! cas-in! add-in! sub-in! exchange-in! column column-reduce column-map! get-schema get-offset retire!])
+  (:require [eve.obj :as e]))
+
+(def create-schema e/create-schema)
+(def obj e/obj)
+(def obj-from-offset e/obj-from-offset)
+(def obj-array e/obj-array)
+(def get e/get)
+(def assoc! e/assoc!)
+(def cas! e/cas!)
+(def add! e/add!)
+(def sub! e/sub!)
+(def exchange! e/exchange!)
+(def get-in e/get-in)
+(def assoc-in! e/assoc-in!)
+(def cas-in! e/cas-in!)
+(def add-in! e/add-in!)
+(def sub-in! e/sub-in!)
+(def exchange-in! e/exchange-in!)
+(def column e/column)
+(def column-reduce e/column-reduce)
+(def column-map! e/column-map!)
+(def get-schema e/get-schema)
+(def get-offset e/get-offset)
+(def retire! e/retire!)
+

@@ -1,0 +1,20 @@
+vs-record 1
+name clo-d6cf0a40fa068d4a
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:de5a8699c0084d40b5112bc308b8112769baffaf9f7ff7d8216766d0a4a19c08 447
+module clo-d6cf0a40fa068d4a clo-d6cf0a40fa068d4a.wasm sha256:728047ae07c464beb1bb0ff6bfb512adbd09c45c39c394d7b44e1e787bb7ca3d 1190 kind=1 cid=clo-d6cf0a40fa068d4a capc=1 argc=0 arity=65
+leaf clo-d6cf0a40fa068d4a 0 "\x02:state"
+leaf clo-d6cf0a40fa068d4a 1 "get"
+leaf clo-d6cf0a40fa068d4a 2 "deref"
+leaf clo-d6cf0a40fa068d4a 3 "\x02:running"
+leaf clo-d6cf0a40fa068d4a 4 "vs.core/num-equals"
+leaf clo-d6cf0a40fa068d4a 5 "\x02:shutdown"
+leaf clo-d6cf0a40fa068d4a 6 "\x02:cell"
+leaf clo-d6cf0a40fa068d4a 7 "eve.thread.cell/ICell--vs-t--claimable?"
+leaf clo-d6cf0a40fa068d4a 8 "lookup-value"
+leaf clo-d6cf0a40fa068d4a 9 "vs.core/rt-ptab-call1"
+leaf clo-d6cf0a40fa068d4a 10 "\x02:timer"
+leaf clo-d6cf0a40fa068d4a 11 "some?"
+leaf clo-d6cf0a40fa068d4a 12 "\x02:timer-done"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

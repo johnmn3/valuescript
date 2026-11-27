@@ -1,0 +1,25 @@
+vs-record 1
+name eve.thread.fold/a-fn
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:1b0d9b7142a205b2609e24902a2a1aba06e24a2154a09c86024a14a9fa7c2294 52
+module meta meta.wasm sha256:5e42b15259d994c75628e33432a27cf25e602f1bb5067a45696e33265d5aacff 774 kind=0
+module fn fn.wasm sha256:4f43fa427acad63cf7bfd4e1fd1ca7591e939ab6da060fa2501201906ea43d9c 558 kind=1 arity=65
+leaf meta 0 "eve.thread.fold/a-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01a-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "symbol?"
+leaf fn 1 "eve.thread.task/task-fn"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

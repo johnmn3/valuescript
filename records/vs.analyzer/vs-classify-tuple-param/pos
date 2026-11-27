@@ -62,3 +62,11 @@ b0+1817 2 3 5 20 37 cond
 b0+1818 2 20 13 20 36
 b0+1824 2 3 5 20 37 cond
 b0+1827 0 0 0 0 0
+== clo-4a590bd8c7fe2aa3
+vs-pos 1 relative
+b0+11 2 7 55 7 79 vs.analyzer/vs-is-wit-primitive
+b0+641 0 0 0 0 0
+== clo-19c9837b6a4cd4db
+vs-pos 1 relative
+b0+9 2 18 74 18 86
+b0+15 0 0 0 0 0

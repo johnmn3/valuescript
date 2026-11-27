@@ -1,0 +1,13 @@
+vs-record 1
+name eve.thread.future/__form0
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:d58bb2576c7fd441dca41f88c7dde49e8683b324c371a31d967dfc9b3f1dd7cb 1430
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:ee245a9da85f435d42318d8297c907913c0c55a602b77aa6ddd7cd095a70de22 629 kind=0
+leaf meta.1 0 "eve.thread.future"
+leaf meta.1 1 "eve eve.deftype-proto.macros c eve.thread.cell d eve.thread.descriptor"
+leaf meta.1 2 "future-cancel future-cancelled? promise deliver realized? future-done? future?"
+leaf meta.1 3 ""
+leaf meta.1 4 "vs.core/prog-h-ns-load!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

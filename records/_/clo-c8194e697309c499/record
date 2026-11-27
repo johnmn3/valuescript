@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c8194e697309c499
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
+module clo-c8194e697309c499 clo-c8194e697309c499.wasm sha256:f0162c4a0aae91ceda76bc3073212a740199fb5e25d005ee40479229ad4d7d78 536 kind=1 cid=clo-c8194e697309c499 capc=2 argc=1 arity=67
+leaf clo-c8194e697309c499 0 "-submit"
+leaf clo-c8194e697309c499 1 "get"
+leaf clo-c8194e697309c499 2 "assoc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

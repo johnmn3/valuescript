@@ -1,0 +1,21 @@
+vs-record 1
+name clo-0af01ba06d7be801
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:b9af0e319d6b2a26023ac6cf92455aa69dc64e9384a4fe19c980e39aabd722a0 624
+module clo-0af01ba06d7be801 clo-0af01ba06d7be801.wasm sha256:a344e958114ef1ef424b9389207cd3efff14581f40e0ecd6e30e5d590c04af27 1141 kind=1 cid=clo-0af01ba06d7be801 capc=2 argc=0 arity=66
+leaf clo-0af01ba06d7be801 0 "vs.base.region/OP_FUNLOCK"
+leaf clo-0af01ba06d7be801 1 "lookup-value"
+leaf clo-0af01ba06d7be801 2 "vs.base.region/request!"
+leaf clo-0af01ba06d7be801 3 "number?"
+leaf clo-0af01ba06d7be801 4 "less-than"
+leaf clo-0af01ba06d7be801 5 "vs.mmap: "
+leaf clo-0af01ba06d7be801 6 "cannot unlock "
+leaf clo-0af01ba06d7be801 7 ": errno "
+leaf clo-0af01ba06d7be801 8 "str"
+leaf clo-0af01ba06d7be801 9 "\x02:errno"
+leaf clo-0af01ba06d7be801 10 "\x02:path"
+leaf clo-0af01ba06d7be801 11 "vs.core/rt-kvmap-own"
+leaf clo-0af01ba06d7be801 12 "ex-info"
+leaf clo-0af01ba06d7be801 13 "throw-error"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

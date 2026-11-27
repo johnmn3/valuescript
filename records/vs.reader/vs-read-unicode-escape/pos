@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -5 15 -5 49
+b0+11 2 2 9 2 38 vs.reader/vs-read-unicode-code
 b0+413 2 2 3 2 39
 b0+417 0 0 0 0 0

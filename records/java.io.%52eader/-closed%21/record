@@ -1,0 +1,15 @@
+vs-record 1
+name java.io.Reader/-closed!
+source src/java/io/Reader.vs
+span sha256:822a356af4d4828e1ffe5d82415ba44a3afcb2446de1e91f99b605e0e09f3e37 67
+order 1000000
+module fn fn.wasm sha256:619c2ac01cbb6f475bd9a1020bd30d70069e4e5847c5137b4fa59a7f8db5413b 577 kind=1 arity=64
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.io.IOException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Stream closed"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

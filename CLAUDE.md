@@ -33,8 +33,10 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
   read it before touching anything that frees.
   `docs/contention-domains.md` holds the frame the model sits in — atoms as contention domains, deref and swap as the
   only crossings — read it before designing anything that holds a value across atoms.
-- **The CLI is the artifact.** Every `vs` verb runs `wasmtime … src/vs/kernel/wasm/valuescript.wasm <verb> …` through
-  `scripts/vs-wasm-leg`; `bin/vs` only spawns it. `scripts/vs-wasm-leg --help` is the full contract (compile, link,
+- **The CLI is the artifact.** Since C7's flip (2026-11-26) `bin/vs` runs every verb on the native front —
+  `spike/chicory-selfhost/aot/out/vs`, the native launcher over the front program `src/vs/main` — when it is built;
+  `VS_ENGINE=wasmtime` (or a tree whose native launcher is not built) runs it as before: `wasmtime …
+  src/vs/kernel/wasm/valuescript.wasm <verb> …` through `scripts/vs-wasm-leg`. `scripts/vs-wasm-leg --help` is the full contract (compile, link,
   windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is bash or Python; write no JavaScript.
 - **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added
   `compiler_utils.vs`, `wasm/backend.vs` and `wasm/encode.vs`) are what the committed builder was compiled from; its

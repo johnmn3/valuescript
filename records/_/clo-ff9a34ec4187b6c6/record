@@ -1,0 +1,13 @@
+vs-record 1
+name clo-ff9a34ec4187b6c6
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
+module clo-ff9a34ec4187b6c6 clo-ff9a34ec4187b6c6.wasm sha256:7aa74e7a1a00612434e0410c11e5d22638f250863f3a5a44f6fa16e3720ef439 644 kind=1 cid=clo-ff9a34ec4187b6c6 capc=1 argc=2 arity=67
+leaf clo-ff9a34ec4187b6c6 0 "vs.core/rt-win-open"
+leaf clo-ff9a34ec4187b6c6 1 "vs.core/rt-win-q1"
+leaf clo-ff9a34ec4187b6c6 2 "vs.core/rt-win-q2"
+leaf clo-ff9a34ec4187b6c6 3 "conj"
+leaf clo-ff9a34ec4187b6c6 4 "lookup-value"
+leaf clo-ff9a34ec4187b6c6 5 "vs.core/prog-h-state-swap-stmt3"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

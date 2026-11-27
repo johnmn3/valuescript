@@ -1,0 +1,10 @@
+clojure.core/merge
+eve.thread.cell/-cancel-remote!
+eve.thread.cell/cancel-local!
+eve.thread.cell/remote?
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

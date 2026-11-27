@@ -1,0 +1,17 @@
+vs-record 1
+name eve.thread.fold/__form36
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:ba51273ec7263f745a57eab793902cd414b88e235b26a89f0b306811b3ee9437 81
+module meta meta.wasm sha256:909daaad7d9fb992faf31029c080044287c8f8f4b51a05e0573ec7ccf364c164 639 kind=0
+leaf meta 0 "\x01eve.thread.fold\x00noop"
+leaf meta 1 "eve.thread.fold/noop"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "make-variadic-fn"
+leaf meta 4 "\x01noop"
+leaf meta 5 "\x01&"
+leaf meta 6 "\x01_"
+leaf meta 7 "list"
+leaf meta 8 "eve.thread.task/form-hash"
+leaf meta 9 "eve.thread.task/register-task!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

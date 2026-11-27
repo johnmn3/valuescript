@@ -1,0 +1,13 @@
+vs-record 1
+name clo-7af0b3c91c22dcef
+source vendor/eve/src/eve/bin.cljc
+span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
+module clo-7af0b3c91c22dcef clo-7af0b3c91c22dcef.wasm sha256:e9b8d86d2879ee3b143af27e8bfe372401a580e6029d7fa4316f62d1c951650b 668 kind=1 cid=clo-7af0b3c91c22dcef capc=0 argc=3 arity=67
+leaf clo-7af0b3c91c22dcef 0 "\x01eve.bin\x00Lines"
+leaf clo-7af0b3c91c22dcef 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf clo-7af0b3c91c22dcef 2 "lookup-value"
+leaf clo-7af0b3c91c22dcef 3 "vs.core/rt-ptab-call1"
+leaf clo-7af0b3c91c22dcef 4 "\x02:b"
+leaf clo-7af0b3c91c22dcef 5 "eve.type-readers/write-tagged!"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

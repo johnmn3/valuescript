@@ -6,4 +6,4 @@ module clo-699bcc86cd93302c clo-699bcc86cd93302c.wasm sha256:cf8c9e37e5c0e237140
 leaf clo-699bcc86cd93302c 0 "quot"
 leaf clo-699bcc86cd93302c 1 "rem"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

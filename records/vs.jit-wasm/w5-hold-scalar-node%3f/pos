@@ -1,17 +1,13 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -40 5 -38 108 or
+b0+11 2 2 12 2 30 vs.jit-wasm/ir-type-key
 b0+498 2 2 3 9 72
 b0+500 2 4 12 4 21 vs.jit-wasm/w5-f3b?
 b0+733 2 4 7 4 60 and
-b0+735 2 -47 5 -47 25
 b0+819 2 4 37 4 58
 b0+827 2 4 22 4 59 vs.jit-wasm/w5-rung-type?
-b0+941 2 -47 5 -47 25
-b0+945 2 4 7 4 60 and
+b0+941 2 4 7 4 60 and
 b0+1025 2 3 5 9 71 cond
-b0+1027 2 4 7 4 60 and
-b0+1031 2 3 5 9 71 cond
 b0+1032 2 5 7 5 24
 b0+1128 2 3 5 9 71 cond
 b0+1135 2 6 7 6 24
@@ -19,11 +15,9 @@ b0+1231 2 3 5 9 71 cond
 b0+1233 2 6 37 6 56 vs.jit-wasm/ir-call-argc
 b0+1394 2 6 34 6 59
 b0+1402 2 6 29 6 125 and
-b0+1488 2 -75 11 -75 26 vs.jit-wasm/call-core-name
+b0+1488 2 6 67 6 88 vs.jit-wasm/call-core-name
 b0+1494 2 6 64 6 93
 b0+1500 2 6 60 6 124 or
-b0+1502 2 -52 5 -52 25
-b0+1584 2 6 60 6 124 or
 b0+1589 2 6 97 6 118 vs.jit-wasm/call-core-name
 b0+1595 2 6 94 6 123
 b0+1601 2 6 60 6 124 or

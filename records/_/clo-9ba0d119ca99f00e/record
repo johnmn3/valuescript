@@ -1,0 +1,10 @@
+vs-record 1
+name clo-9ba0d119ca99f00e
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:d49070ebda1c286a2b3551e581e728559fe521051d317c729aa58209cb5e91c9 2642
+module clo-9ba0d119ca99f00e clo-9ba0d119ca99f00e.wasm sha256:1f305050baea02097fba20b92371bf2214c884fd110d9dddf72ced215b450585 950 kind=1 cid=clo-9ba0d119ca99f00e capc=2 argc=2 arity=68
+leaf clo-9ba0d119ca99f00e 0 "nth"
+leaf clo-9ba0d119ca99f00e 1 "vs.core/num-zero?"
+leaf clo-9ba0d119ca99f00e 2 "vs.core/num-inc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

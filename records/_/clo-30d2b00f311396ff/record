@@ -1,0 +1,11 @@
+vs-record 1
+name clo-30d2b00f311396ff
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c8e0da931c94140ed2ad106715a3a063e1f9308c28f6c739c32f768be9ca0e69 3148
+module clo-30d2b00f311396ff clo-30d2b00f311396ff.wasm sha256:d2d56057a711038548ff28548137c2b56941341d88809387835196bd245c75a7 506 kind=1 cid=clo-30d2b00f311396ff capc=0 argc=1 arity=65
+leaf clo-30d2b00f311396ff 0 "\x02:once"
+leaf clo-30d2b00f311396ff 1 "\x02:mode"
+leaf clo-30d2b00f311396ff 2 "get"
+leaf clo-30d2b00f311396ff 3 "vs.core/num-equals"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

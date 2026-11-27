@@ -5,7 +5,7 @@ span sha256:e41b7e5265418fd59645004116b42935deb2c98b0fce1970b21330e51e8dfb6d 345
 module meta meta.wasm sha256:fcedb728e1d4a1a029c84ec8e82e4b4a00b0f1375871155c42778b4550eff4c8 1856 kind=0
 module value value.wasm sha256:25cec4e53c8c1a02dc814075ac0632d553eeba73680223e88f3295d2ca3920dd 490 kind=2
 module meta.1 meta.1.wasm sha256:c1bd308b4b1f6356640433f606943516a8e9c32bc9dfe9a2e0c9241504812110 728 kind=0
-module fn fn.wasm sha256:6a8a31fab1a23293bdccc27548d94af43400c4c6643eae50f98389b0eeb32f5d 28228 kind=1 arity=67
+module fn fn.wasm sha256:406f97e89aecaefaef62c764ce76d1a061aae86e807a9906776ca736de8581d8 28233 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -77,7 +77,7 @@ leaf fn 32 "mmap/cas-i32!"
 leaf fn 33 "vs.core/num-inc"
 leaf fn 34 "vs.core/num-dec"
 leaf fn 35 "vs.core/num-bnot"
-leaf fn 36 "vs.thread/worker-id*"
+leaf fn 36 "vs.base.thread/worker-id*"
 leaf fn 37 "mmap/i32"
 leaf fn 38 "mmap/i32!"
 leaf fn 39 "vs.core/num-zero?"
@@ -111,4 +111,4 @@ inline eve.slab-io/region-load-i32
 inline eve.slab-io/region-store-i32!
 inline eve.slab-io/region-sub-i32!
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

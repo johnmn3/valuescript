@@ -14,4 +14,4 @@ leaf clo-d8e44aa6d81dc4df 7 "\x02:vs-lay--96311099"
 leaf clo-d8e44aa6d81dc4df 8 "vs.core/rt-struct-alloc-t"
 leaf clo-d8e44aa6d81dc4df 9 "vs.core/rt-struct-set-mut"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

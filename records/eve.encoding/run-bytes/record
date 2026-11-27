@@ -1,0 +1,25 @@
+vs-record 1
+name eve.encoding/run-bytes
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:b47a656d4f9f7deaa9c953d109d3e31e4eca1964561c573351bc8143ba9a05dd 53
+module meta meta.wasm sha256:ff44f14a4e33a01c125e474741ff5698f4d703ab28cc25626c405817a0891ad9 778 kind=0
+module fn fn.wasm sha256:0e4758ec2ef53466b2f8ed64101061a1604801cca2955022d7135533596ef58c 463 kind=1 arity=65
+leaf meta 0 "eve.encoding/run-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01run-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "binary"
+leaf fn 1 "vs.core/rt-bin-str"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

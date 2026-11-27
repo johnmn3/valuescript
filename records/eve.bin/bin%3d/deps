@@ -1,12 +1,13 @@
 ==
 boolean
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.bin/bin?
 eve.bin/run-u8
 eve.flat-io/bytes=
 eve.flat-io/chunk-bytes
 eve.host/field
-list
 some?
 vs.core/num-add
 vs.core/num-ge

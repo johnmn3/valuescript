@@ -3,7 +3,7 @@ name eve.thread-host/mesh?
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:e9f076aa7995d93e2b3f2a1b43caa5b51675d1b4abd3c3edfd1cff057cad1dbf 243
 module meta meta.wasm sha256:7f6cc1628caa10d7f7b9f4d6ec8dc77334e9415647a900c0e21fa946ed323329 987 kind=0
-module fn fn.wasm sha256:e524f7f0f9639b6ef0da706ec4d38488bfab29d586a165ab52d8325e43341686 537 kind=1 arity=64
+module fn fn.wasm sha256:4d5352f788331b75fb762bcdf91d4ed5cb2a264765b30923115638cd52efbc49 542 kind=1 arity=64
 leaf meta 0 "eve.thread-host/mesh?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,7 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.thread/mesh-active?*"
-inline vs.thread/mesh-active?
+leaf fn 0 "vs.base.thread/mesh-active?*"
+inline vs.base.thread/mesh-active?
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

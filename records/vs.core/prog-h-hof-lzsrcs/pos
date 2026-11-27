@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+13 2 2 3 6 11
 b0+18 2 2 17 2 26
 b0+22 2 2 3 6 11
-b0+43 2 -2 21 -2 41 vs.core/prog-h-hof-nth
+b0+43 2 3 9 3 16
 b0+76 2 3 5 6 10
 b0+78 2 4 15 4 35 vs.core/prog-h-hof-nth
 b0+105 2 4 7 5 108

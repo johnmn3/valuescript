@@ -1,0 +1,25 @@
+vs-record 1
+name java.io.BufferedReader/-state
+source src/java/io/BufferedReader.vs
+span sha256:bdaefda1b965bd3b486858ee4dd344b6af19f1375d764e681eac9e45dc2964d7 265
+order 1000000
+module fn fn.wasm sha256:e9dbbd673e2144712dda90d3d886a4a478f2223a5f41fdf501b09a4cc4a22812 892 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Buffer size <= 0"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "\x02:in"
+leaf fn 8 "\x02:cb"
+leaf fn 9 "\x02:nc"
+leaf fn 10 "\x02:nx"
+leaf fn 11 "\x02:mk"
+leaf fn 12 "\x02:lim"
+leaf fn 13 "\x02:slf"
+leaf fn 14 "\x02:mslf"
+leaf fn 15 "\x02:cap"
+leaf fn 16 "\x02:closed"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

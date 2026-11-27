@@ -14,7 +14,7 @@
    the coordinator wire) is L14 G6 and the mesh legs. VSv1 contract: test/vs/net/coordinator_test.vs @ 1b37d45e
    (cas-root-success-test, cas-root-conflict-test)."
   (:require [clojure.test :refer [deftest testing is]]
-            [vs.net.coordinator :as c]
+            [vs.base.net.wire :as c]
             [tl-fixtures :as fx]))
 
 (def ^:private base-config

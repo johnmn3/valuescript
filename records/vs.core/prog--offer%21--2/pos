@@ -21,7 +21,5 @@ b0+537 2 5 5 10 70
 b0+538 0 0 0 0 0
 == clo-375c09620f9a5429
 vs-pos 1 relative
-b0+25 2 10 41 10 58
-b0+37 0 0 0 0 0
-b0+263 2 4 44 4 66 vs.core/prog-h-stream-cell
-b0+267 0 0 0 0 0
+b0+11 2 4 75 4 102 vs.core/prog-h-stream-pop-taker
+b0+289 0 0 0 0 0

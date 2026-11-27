@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ae5128286c04859f
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:1fc06f2c2772c6d65a888136b7e38295284f2da9f565d1bdb9dffd26559f4e8b 294
+module clo-ae5128286c04859f clo-ae5128286c04859f.wasm sha256:fcebb10ff17a78743a9afd4a41274da5b16c7d8ba5a6c5c22c95bce8f65b502b 563 kind=1 cid=clo-ae5128286c04859f capc=0 argc=1 arity=65
+leaf clo-ae5128286c04859f 0 "namespace"
+leaf clo-ae5128286c04859f 1 "symbol"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

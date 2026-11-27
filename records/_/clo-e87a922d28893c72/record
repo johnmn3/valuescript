@@ -1,0 +1,8 @@
+vs-record 1
+name clo-e87a922d28893c72
+source src/vs/base/thread.vs
+span sha256:dc4e4b46314d21b42ce04916d3b7c8e83ba0a57f1114a936d5f917a3574109c2 135
+module clo-e87a922d28893c72 clo-e87a922d28893c72.wasm sha256:67ca2ac51dbeed1804c7f1827ee7a800d30192c3a6566be760337930cf395c5b 457 kind=1 cid=clo-e87a922d28893c72 capc=0 argc=1 arity=65
+leaf clo-e87a922d28893c72 0 "vs.base.thread/thread-future"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

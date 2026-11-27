@@ -6,4 +6,4 @@ module value value.wasm sha256:b4fe09550dfc0e909e77c99a9ddf91c474a1d2743bcf6b0e6
 leaf value 0 "java.lang.Math/E"
 leaf value 1 "vs.core/rt-def-set!"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

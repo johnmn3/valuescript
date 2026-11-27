@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ec332aebbcb81643
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:9616a4c24a8baf9d3feac587a234de8e86ae2bee6dff7f0b36d3671215b4fdfa 221
+module clo-ec332aebbcb81643 clo-ec332aebbcb81643.wasm sha256:2796daab192be282664b2cc7001215e504ea93c0c7f1bf060a43e49103758e4e 610 kind=1 cid=clo-ec332aebbcb81643 capc=0 argc=1 arity=65
+leaf clo-ec332aebbcb81643 0 "nth"
+leaf clo-ec332aebbcb81643 1 "eve.thread.fold/value?"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

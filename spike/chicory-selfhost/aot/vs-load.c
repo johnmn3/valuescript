@@ -1043,7 +1043,7 @@ int main(int argc, char **argv) {
       BRIDGE = 1;
       signal(SIGPIPE, SIG_IGN);   /* a write to a closed pipe or socket answers EPIPE, as under wasmtime */
       genv_set("VS_HOST=native");
-      genv_set("VS_HOST_OPS=proc,net,fetch,timer");
+      genv_set("VS_HOST_OPS=proc,net,fetch,timer,sql");
       a++;
       continue;
     }

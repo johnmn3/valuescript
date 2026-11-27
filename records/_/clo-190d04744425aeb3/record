@@ -1,0 +1,29 @@
+vs-record 1
+name clo-190d04744425aeb3
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c10f07543a5151b2ba4f95adf58651d11f4b7db6a5563bd6fa88da162d31d531 87
+module clo-190d04744425aeb3 clo-190d04744425aeb3.wasm sha256:b62c5a9ddd04e890f7dd2db41d7262d11540087109682b767f39724b8ee94c45 1117 kind=1 cid=clo-190d04744425aeb3 capc=0 argc=1 arity=65
+leaf clo-190d04744425aeb3 0 "\x02:state"
+leaf clo-190d04744425aeb3 1 "get"
+leaf clo-190d04744425aeb3 2 "deref"
+leaf clo-190d04744425aeb3 3 "\x02:name"
+leaf clo-190d04744425aeb3 4 "identity"
+leaf clo-190d04744425aeb3 5 "\x02:kind"
+leaf clo-190d04744425aeb3 6 "\x02:mode"
+leaf clo-190d04744425aeb3 7 "\x02:size"
+leaf clo-190d04744425aeb3 8 "\x02:threads"
+leaf clo-190d04744425aeb3 9 "vec"
+leaf clo-190d04744425aeb3 10 "\x02:members"
+leaf clo-190d04744425aeb3 11 "\x02:opts"
+leaf clo-190d04744425aeb3 12 "\x02:forms"
+leaf clo-190d04744425aeb3 13 "boolean"
+leaf clo-190d04744425aeb3 14 "\x02:retry"
+leaf clo-190d04744425aeb3 15 "\x02:never"
+leaf clo-190d04744425aeb3 16 "\x02:rung"
+leaf clo-190d04744425aeb3 17 "\x02:form"
+leaf clo-190d04744425aeb3 18 "\x02:core"
+leaf clo-190d04744425aeb3 19 "\x02:max"
+leaf clo-190d04744425aeb3 20 "\x02:keep-alive-ms"
+leaf clo-190d04744425aeb3 21 "vs.core/rt-kvmap-own"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

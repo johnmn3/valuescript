@@ -1,0 +1,14 @@
+apply
+clojure.core/merge
+eve.thread-host/call-with-frame
+eve.thread-host/eval-form
+eve.thread.task/call-with-conveyed
+eve.thread.task/task-fn
+get
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/expand-by-name

@@ -1,0 +1,40 @@
+vs-record 1
+name vaeve.thread/pvalues
+source vendor/eve/src/eve/thread.cljc
+span sha256:8d349ce27f67861b35d1f3a3fb9f984f9ebdd77d013f663fffd6721d38fedd61 200
+module meta meta.wasm sha256:30f53cce87ad36085c1a2d1af5c7c914dec5f0bc53d39f3523412a8d6ecdd114 542 kind=0
+module meta.1 meta.1.wasm sha256:8e3966e77bccc9e209ea85ff4422ec0e54c13dcb0adb9a6ed83110ea9b5316a8 894 kind=0
+module meta.2 meta.2.wasm sha256:30f53cce87ad36085c1a2d1af5c7c914dec5f0bc53d39f3523412a8d6ecdd114 542 kind=0
+module meta.3 meta.3.wasm sha256:86eebeaf835ebe9266c3c29872b699002fd2fd1bfd89c64e25d41b3eb07b4f6d 453 kind=0
+leaf meta 0 "\x01vaeve.thread/pvalues"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.thread/pvalues"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01pvalues"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01&"
+leaf meta.1 10 "\x01exprs"
+leaf meta.1 11 "list"
+leaf meta.1 12 "\x02:doc"
+leaf meta.1 13 "Each expression on *pool* (else the :compute pool), their values semi-lazily: pcalls of thunks."
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "\x02:macro"
+leaf meta.1 17 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.thread/pvalues"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.thread/pvalues"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

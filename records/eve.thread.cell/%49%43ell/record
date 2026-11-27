@@ -1,0 +1,45 @@
+vs-record 1
+name eve.thread.cell/ICell
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:524bbe7ed26041156976fbe270d0bd86ee6abb3589a22c9785c8dbbe24832c44 537
+module value value.wasm sha256:d0058aa6df825082581d270eecc0001eae3423775396d3f77c5bb9e10d698bd2 487 kind=2
+module meta meta.wasm sha256:fe117d47ec475c4b063e6d252b3dc92182d31be2719973863a5f212beac603c4 486 kind=0
+module meta.1 meta.1.wasm sha256:9275249656b9a07f5346edec8da9f36c1a4038a1da5eb6dfac5106f39cee0a75 752 kind=0
+module meta.2 meta.2.wasm sha256:930921f0b046a93fdd28b5360298ded97c0d5986328c0b889b91fbbcbd31f89d 738 kind=0
+leaf value 0 "eve.thread.cell/ICell"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.cell/ICell"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.thread.cell/ICell--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread.cell"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01ICell--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.thread.cell/ICell--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.thread.cell"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01ICell--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.thread.cell/ICell--vs-fn
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

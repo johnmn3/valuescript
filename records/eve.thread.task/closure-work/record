@@ -1,0 +1,42 @@
+vs-record 1
+name eve.thread.task/closure-work
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:13b7814f24ec28750ee5abac440a17f9d09c66924eb3f4bb9030b3d7a9d5eb46 247
+module meta meta.wasm sha256:cd06c2849da22f40131d84a225bb3f17be1c68cf927d1188d37f8e1486b2ae50 891 kind=0
+module fn fn.wasm sha256:25f04ca7654e8c89afa57c709084dfe15c94bf3423dc5e95bd9f1c4162c2fc3a 1069 kind=1 arity=66
+leaf meta 0 "eve.thread.task/closure-work"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01closure-work"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Work that stays in this heap: the call as a thunk, and the binding frame captured here."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01args"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.thread.task/Tfn"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:f"
+leaf fn 6 "get"
+leaf fn 7 "symbol?"
+leaf fn 8 "eve.thread.task/task-fn"
+leaf fn 9 "identity"
+leaf fn 10 "\x02:fn"
+leaf fn 11 "clo-bed5b33eee84f589"
+leaf fn 12 "\x02:frame"
+leaf fn 13 "get-thread-bindings"
+leaf fn 14 "vs.core/rt-kvmap-own"
+inline eve.thread-host/capture-frame
+inline eve.thread.task/tfn?
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

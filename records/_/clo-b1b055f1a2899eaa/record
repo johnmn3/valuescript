@@ -1,0 +1,12 @@
+vs-record 1
+name clo-b1b055f1a2899eaa
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
+module clo-b1b055f1a2899eaa clo-b1b055f1a2899eaa.wasm sha256:5a49fb5acb4201f783dfaf2c888dbcad17c68eb182092af8a50eb9deabbd49cb 534 kind=1 cid=clo-b1b055f1a2899eaa capc=0 argc=1 arity=65
+leaf clo-b1b055f1a2899eaa 0 "\x02:terminated"
+leaf clo-b1b055f1a2899eaa 1 "\x02:state"
+leaf clo-b1b055f1a2899eaa 2 "get"
+leaf clo-b1b055f1a2899eaa 3 "deref"
+leaf clo-b1b055f1a2899eaa 4 "vs.core/num-equals"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

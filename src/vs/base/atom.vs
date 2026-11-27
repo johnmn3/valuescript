@@ -1,0 +1,1634 @@
+(ns vs.base.atom
+  "vs.base.atom (was vs.eve-disk; the base: a program names vs.atom, the facade over eve.atom that keeps these names —
+   John's layering, INSPECT-SIMULATOR-PLAN U1 L2) — a ValueScript participant in eve's cross-process disk atoms (github.com/SeniorCareMarket/eve,
+   src/eve/atom.cljc): the files {base}.root .rmap .slab0-.slab5 (+ .slabN.bm, .slabN.desc-count/-flags/-pointer) .slab6 that eve's JVM, Babashka and
+   Node runtimes map and CAS. Everything here is the eve protocol written byte for byte against the mapped pages
+   (vs.mmap): the .root worker registry and epochs, the per-class bitmap allocator with lazy growth, the coalescing
+   class-6 allocator, the EVE scalar encoding, the HAMT map and set, the vector trie, the linked list, the atom slot
+   table and its registry, and swap!'s CAS loop with epoch-gated retirement. Every write to the domain is counted
+   into ROOT_INFLIGHT and yields to a lock-only host's ROOT_HOLD (eve doc/unification/FORMAT-DECISIONS.md §1), so bb
+   shares a domain with this participant. It runs under vs-eve-host only.
+
+     (join! base)              the domain at host path `base` (created when its .root does not exist) — a domain
+     (close! d)                the worker slot released, the zero queue flushed where no reader is pinned
+     (named-atom d name)       the atom named \"ns/name\" (the registry at slot 0), created holding nil when absent
+     (value a)                 the atom's value, read whole under a pinned epoch (a fresh VS value)
+     (get-in* a path)          the value at `path` of a map-rooted atom, reading only that path
+     (reset-value! a v)        the value replaced by v (a fresh tree; the old one let go)
+     (update! a f & args)      (apply f old args) written as a fresh tree — swap! for any f
+     (update-in! a path f & args)  swap! by path copy: only the nodes on the path are rewritten (eve's own assoc)
+     (assoc-in! a path v)      (dissoc-in! a path)
+     (edit! a f)               several path edits in one CAS: f takes and answers an editor
+                               ((e-update-in e path f & args) (e-assoc-in e path v) (e-dissoc-in e path)
+                               (e-get-in e path))
+
+   Values: nil, booleans, Longs (INT32 / INT64), Doubles (FLOAT64), strings, keywords, symbols, maps, vectors, sets
+   and lists, nested to any depth — what eve's JVM writer writes (mem.cljc value->eve-bytes / value+sio->eve-bytes).
+   A Double that is integral is written FLOAT64 (VS keeps the class); a Node writer writes it INT32 (JS cannot tell).
+   Instants, UUIDs and chars travel as themselves (0x0E, 0x0B, 0x14 [utf16:u16LE]); a collection that is a map key or
+   a set element travels flat (0xED/0xEE/0xEF), a flat set's elements and a flat map's entries in canonical byte
+   order — every eve host's format (FORMAT-DECISIONS.md §2-§4), pinned by eve's own fixtures
+   (test/vs/eve_disk_test.vs). The numbers past a fixed width travel as eve's §8 writes them (eve.codec
+   bigint->eve-bytes / ratio->eve-bytes / bigdec->eve-bytes): an integer by its magnitude — a BigInt in the long range
+   is INT32 / INT64, past it BIGINT 0x16 [len:u32][two's complement, big-endian, minimal] — a Ratio 0x17 [len][numerator]
+   [len][denominator], a BigDecimal 0x18 [scale:i32][len][unscaled], canonical (trailing zeros stripped down to scale
+   0). A binary (B1) travels as eve's one bytes scalar 0x28 [len varint][bytes] — a byte[] on eve's JVM, a Uint8Array
+   on its JS hosts — both ways. Typed arrays and objs (0x1C-0x1E) refuse loudly, and so does every value eve's format
+   has no tag for.
+
+   Reclamation is eve's own code, read as-is (eve's src/eve/tally.cljc, eve.deftype-proto.alloc — VS resolves eve's
+   roots, scripts/vs-wasm-leg eve_vs_roots): the count of how many use each block, on its descriptor row, the same
+   rows every eve process counts on. The domain's slabs are also an eve slab context over the same mapped files
+   (alloc/make-jvm-slab-ctx over their addresses), so eve.tally reads, counts and frees through eve's allocator. A
+   swap's slot holds the new root before its CAS (eve.tally/hold-root!); a won CAS lets the old root go, a lost one
+   its own new root, and frees at once what the attempt allocated that no holder took (free-unheld!); a block at 0
+   waits on this participant's zero queue until no ACTIVE, non-stale worker slot is pinned at or below its epoch
+   (eve.tally/flush!). A value an eve process shares between atoms is freed only when its last holder lets it go,
+   whichever participant drops it." {:vs/lang true}
+  (:require [vs.base.region :as vm]
+            [eve.tally :as tally]
+            [eve.deftype-proto.alloc :as alloc]
+            [eve.slab-io :as slab]))
+
+;; ── layout constants (eve deftype_proto/data.cljc, alloc.cljc, coalesc.cljc, atom.cljc) ──────────────────────
+
+(def ^:private SIZES [32 64 128 256 512 1024])
+(def ^:private INIT_CAPS [65536 65536 32768 32768 16384 16384])
+(def ^:private SLAB_MAGIC 1397506370)        ;; 0x534C4142 'SLAB'
+(def ^:private HDR_TOTAL 8)
+(def ^:private HDR_FREE 12)
+(def ^:private HDR_CURSOR 16)
+(def ^:private HDR_BITMAP_OFF 24)
+(def ^:private HDR_DATA_OFF 28)
+(def ^:private C6_DATA_SIZE 32)               ;; i64
+(def ^:private C6_MAX_DESC 16384)
+(def ^:private C6_INIT_DATA 65536)
+(def ^:private C6_MAX_DATA 4503599627370496)  ;; 4 PiB
+;; THE DESCRIPTOR COLUMNS (2026-10-25, coalesc.cljc's layout): the D_* are field ids, not byte offsets —
+;; a field's entry sits at dt + C6_MAX_DESC * (column prefix) + i * (column width) + sub-offset.
+;; Columns: STATUS(4) GEOM(8: OFF +0, CAP +4) LEN(4) LOCK(4) RES(4) RES2(4) = 28 B of columns per descriptor.
+(def ^:private DESC_COL_BYTES 28)
+(def ^:private D_STATUS 0)
+(def ^:private D_OFF 1)
+(def ^:private D_CAP 2)
+(def ^:private D_LEN 3)
+(def ^:private D_LOCK 4)
+(def ^:private D_RES 5)
+(def ^:private D_RES2 6)
+
+(def ^:private ROOT_MAGIC_V2 1380929365)      ;; 0x524F4F55
+(def ^:private ROOT_EPOCH 8)
+(def ^:private ROOT_BYTES 8320)
+(def ^:private RMAP_BYTES 262144)
+(def ^:private WORKERS_START 64)
+(def ^:private WORKER_SIZE 24)
+(def ^:private MAX_WORKERS 256)
+(def ^:private ATOM_TABLE_HDR 6208)
+(def ^:private ATOM_TABLE 6272)
+(def ^:private MAX_ATOMS 256)                  ;; the slots the .root header holds: the INITIAL capacity (FORMAT-DECISIONS §12)
+(def ^:private ROOT_SLOT_CAP 20)               ;; root word 20: the slot capacity, grown by CAS (256 in every domain written before)
+(def ^:private ROOT_SLOT_HINT 36)              ;; root word 36: the next-free slot hint (a claim starts there; 0 reads as 1)
+(def ^:private HEARTBEAT_MS 30000)
+(def ^:private ROOT_HOLD 24)                  ;; FORMAT-DECISIONS.md §1: the exclusive-hold words (zero before)
+(def ^:private ROOT_INFLIGHT 28)
+(def ^:private HOLD_JOINING 257)              ;; a lock-only joiner's hold before it has a slot (MAX_WORKERS + 1)
+
+(def ^:private NIL -1)
+(def ^:private CLAIMED -2)
+(def ^:private BLOCK_MASK 536870911)          ;; 2^29 - 1
+
+(def ^:private FLUSH_INTERVAL_MS 50)
+(def ^:private FLUSH_QUEUE_THRESHOLD 64)
+(def ^:private MAX_SWAP_RETRIES 1000)
+
+;; ── 32-bit arithmetic, as eve's portable helpers compute it (hamt_util.cljc) ─────────────────────────────────
+
+(defn imul
+  "Math.imul: the low 32 bits of a * b, signed."
+  [a b]
+  (let [ah (bit-and (unsigned-bit-shift-right a 16) 65535)
+        al (bit-and a 65535)
+        bh (bit-and (unsigned-bit-shift-right b 16) 65535)
+        bl (bit-and b 65535)]
+    (bit-or (+ (* al bl) (bit-shift-left (+ (* ah bl) (* al bh)) 16)) 0)))
+
+(defn- rotl [x r] (bit-or (bit-shift-left x r) (unsigned-bit-shift-right x (- 32 r))))
+
+(defn- mix-k [k] (imul (rotl (imul k -862048943) 15) 461845907))   ;; 0xcc9e2d51 0x1b873593
+
+(defn- mm3-blocks [a n]
+  (let [nb (unsigned-bit-shift-right n 2)]
+    (loop [i 0 h 0]
+      (if (< i nb)
+        (let [h1 (bit-xor h (mix-k (mmap/i32 (+ a (* i 4)))))]
+          (recur (inc i) (bit-or (+ (imul (rotl h1 13) 5) -430675100) 0)))   ;; 0xe6546b64
+        h))))
+
+(defn- mm3-tail [a n]
+  (let [t (+ a (* 4 (unsigned-bit-shift-right n 2)))
+        r (bit-and n 3)]
+    (cond (= r 3) (bit-or (mmap/u8 t) (bit-shift-left (mmap/u8 (+ t 1)) 8) (bit-shift-left (mmap/u8 (+ t 2)) 16))
+          (= r 2) (bit-or (mmap/u8 t) (bit-shift-left (mmap/u8 (+ t 1)) 8))
+          (= r 1) (mmap/u8 t)
+          :else 0)))
+
+(defn- mm3-fmix [h n]
+  (let [h1 (bit-xor h n)
+        h2 (bit-xor h1 (unsigned-bit-shift-right h1 16))
+        h3 (imul h2 -2048144789)                                          ;; 0x85ebca6b
+        h4 (bit-xor h3 (unsigned-bit-shift-right h3 13))
+        h5 (imul h4 -1028477387)]                                         ;; 0xc2b2ae35
+    (bit-or (bit-xor h5 (unsigned-bit-shift-right h5 16)) 0)))
+
+(defn murmur3
+  "Murmur3_x86_32, seed 0, of the n bytes at address a — eve's portable-hash-bytes, the HAMT's navigation hash."
+  [a n]
+  (let [h (mm3-blocks a n)
+        h1 (if (pos? (bit-and n 3)) (bit-xor h (mix-k (mm3-tail a n))) h)]
+    (mm3-fmix h1 n)))
+
+(defn- popcount [n]
+  (let [n1 (- n (bit-and (unsigned-bit-shift-right n 1) 1431655765))
+        n2 (+ (bit-and n1 858993459) (bit-and (unsigned-bit-shift-right n1 2) 858993459))
+        n3 (bit-and (+ n2 (unsigned-bit-shift-right n2 4)) 252645135)]
+    (unsigned-bit-shift-right (imul n3 16843009) 24)))
+
+(defn mask-hash
+  "The 5-bit trie index of hash kh at `shift`: bits [shift, shift+5) of its 32-bit pattern, so shift 30 reads two
+   bits (eve FORMAT-DECISIONS §6). The 32-bit bit rows this namespace compiles under give that pattern directly; under
+   64-bit longs a negative hash would read its sign extension at shift 30 (slot 30/31 for eve's 2/3) — the rows in
+   eve_disk_test.vs hold it to eve's."
+  [kh shift]
+  (bit-and (unsigned-bit-shift-right kh shift) 31))
+
+(defn- bitpos [kh shift] (bit-shift-left 1 (mask-hash kh shift)))
+(defn- has-bit? [bm bit] (not= 0 (bit-and bm bit)))
+
+(defn node-bit
+  "The bit hash kh occupies in an existing bitmap node at `shift` (data bitmap dbm, child bitmap nbm) — eve's
+   eve.hamt-util/node-bit: (bitpos kh shift), except in a shift-30 node a JVM or bb build wrote before eve's
+   FORMAT-DECISIONS §6. That build indexed a negative hash by bits 30-34 of its sign-extended long, 28 slots above
+   the 32-bit pattern's (30/31 for 2/3); when the pattern's slot is empty there and that one is set, the key is read,
+   replaced and removed where it was written. A new key takes (bitpos kh shift)."
+  [dbm nbm kh shift]
+  (let [bit (bitpos kh shift)]
+    (if (and (= shift 30) (neg? kh) (not (has-bit? dbm bit)) (not (has-bit? nbm bit)))
+      (let [old (bit-shift-left bit 28)] (if (or (has-bit? dbm old) (has-bit? nbm old)) old bit))
+      bit)))
+(defn- get-index [bm bit] (popcount (bit-and bm (- bit 1))))
+(defn- u32 [x] (unsigned-bit-shift-right x 0))
+
+;; ── slab-qualified offsets: [class:3 | block:29] ────────────────────────────────────────────────────────────────
+
+(defn- so-class [so] (unsigned-bit-shift-right so 29))
+(defn- so-block [so] (bit-and so BLOCK_MASK))
+(defn- encode-so [ci blk] (bit-or (bit-shift-left ci 29) (bit-and blk BLOCK_MASK)))
+
+(defn- blk
+  "The address of the block a slab-qualified offset names."
+  [d so]
+  (let [ci (so-class so)]
+    (cond (< ci 6) (+ (:addr (nth (:data d) ci)) 64 (* (so-block so) (nth SIZES ci)))
+          (= ci 6) (+ (:addr (:c6 d)) @(:c6-data-off d) (so-block so))
+          :else (throw (ex-info "eve-disk: a NIL or sentinel offset dereferenced" {:so so})))))
+
+;; ── the per-attempt context: what this attempt allocated; the scratch bump ────────────────────────────────────
+
+(defn- new-ctx [d]
+  (reset! (:scratch-top d) 0)
+  {:d d :allocs (atom [])})
+
+(defn- scratch-alloc!
+  "n bytes of the domain's scratch window (staging for encoded keys and values), reset per attempt."
+  [d n]
+  (let [s (:scratch d) top @(:scratch-top d)]
+    (when (> (+ top n) (:len s))
+      (throw (ex-info "eve-disk: a value larger than the scratch window" {:bytes n})))
+    (reset! (:scratch-top d) (+ top n))
+    (+ (:addr s) top)))
+
+;; ── domain files ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- root-window-bytes []
+  (let [s (System/getenv "VS_EVE_ROOT_MB")] (* 1048576 (if s (parse-long s) 1))))
+(defn- window-bytes []
+  (let [s (System/getenv "VS_EVE_WINDOW_MB")] (* 1048576 (if s (parse-long s) 64))))
+
+(defn- c6-window-bytes
+  "the .slab6 window: VS_EVE_C6_WINDOW_MB, else VS_EVE_WINDOW_MB's. Class 6 holds a domain's large values and grows by
+   doubling; classes 0-5 stay near their first size (run 7's aegis-chat after 32 rows: each .slab0-5 file its initial
+   65,600 B or less, .slab6 67,567,680 B — measured), so a host gives class 6 the window it needs and the rest a little"
+  []
+  (let [s (System/getenv "VS_EVE_C6_WINDOW_MB")] (if s (* 1048576 (parse-long s)) (window-bytes))))
+
+(defn- bitmap-bytes [total]
+  (* 16 (quot (+ (quot (+ total 7) 8) 15) 16)))
+
+(defn- desc-col-bytes
+  "one of a bitmap class's descriptor column files for `total` blocks (eve data.cljc desc-column-byte-size): a flat
+   i32 array, 4 bytes a block"
+  [total]
+  (* 4 total))
+
+(def ^:private DESC_COLS
+  "a bitmap class's descriptor column files, in eve's [count flags pointer] order (data.cljc slab-desc-*-path)"
+  [".desc-count" ".desc-flags" ".desc-pointer"])
+
+(defn- hdr-addr [d ci] (:addr (nth (:data d) ci)))
+(defn- bm-addr [d ci] (:addr (nth (:bm d) ci)))
+
+(defn- root-addr [d off] (+ (:addr (:root d)) off))
+
+(defn- ensure-class-capacity!
+  "The data and bitmap files of class ci are long enough for `total` blocks (another process may have grown the
+   header first: eve's remap at the header's size extends the files the same way)."
+  [d ci total]
+  (let [need (+ 64 (* total (nth SIZES ci)))]
+    (when (> need (:len (nth (:data d) ci)))
+      (throw (ex-info (str "eve-disk: .slab" ci " holds " total " blocks — past this process's window; raise "
+                           "VS_EVE_WINDOW_MB") {:class ci :total total})))
+    (vm/extend-file! (nth (:data d) ci) need)
+    (vm/extend-file! (nth (:bm d) ci) (bitmap-bytes total))
+    (doseq [w (nth (:desc d) ci)] (vm/extend-file! w (desc-col-bytes total)))
+    (swap! (:totals d) assoc ci total)
+    ;; eve's slab context over the same files reads the class's blocks up to its total (alloc ctx-allocated?)
+    (when-let [s (:sio d)] (aset (.-total-blocks (slab/domain-ctx s)) ci total))))
+
+(defn- c6-addr [d off] (+ (:addr (:c6 d)) off))
+
+(defn- ensure-c6-capacity! [d data-size]
+  (vm/extend-file! (:c6 d) (+ @(:c6-data-off d) data-size))
+  (reset! (:c6-size d) data-size))
+
+(defn- refresh!
+  "eve's refresh-*-slab-regions!: a class whose header counts more blocks than this process has extended to is
+   extended to them; the same for the coalescing data size."
+  [d]
+  (dotimes [ci 6]
+    (let [t (mmap/load-i32 (+ (hdr-addr d ci) HDR_TOTAL))]
+      (when (> t (nth @(:totals d) ci)) (ensure-class-capacity! d ci t))))
+  (let [s (mmap/load-i64 (c6-addr d C6_DATA_SIZE))]
+    (when (> s @(:c6-size d)) (ensure-c6-capacity! d s))))
+
+;; ── the bitmap allocator, classes 0-5 (mem.cljc imr-bitmap-*, alloc.cljc JvmSlabCtx -sio-alloc!) ─────────────────
+
+(defn- ctz [m] (loop [b 0] (if (or (>= b 32) (not= 0 (bit-and m (bit-shift-left 1 b)))) b (recur (inc b)))))
+
+(defn- bm-find-free [bm total start]
+  (let [words (unsigned-bit-shift-right (+ total 31) 5)]
+    (loop [w (unsigned-bit-shift-right start 5) bit (bit-and start 31)]
+      (if (>= w words)
+        -1
+        (let [inv (bit-not (mmap/load-i32 (+ bm (* w 4))))
+              masked (if (pos? bit) (bit-and inv (bit-shift-left -1 bit)) inv)]
+          (if (not= 0 masked)
+            (let [abs (+ (* w 32) (ctz masked))] (if (< abs total) abs -1))
+            (recur (inc w) 0)))))))
+
+(defn- bm-alloc-cas! [bm idx]
+  (let [a (+ bm (* 4 (unsigned-bit-shift-right idx 5)))
+        mask (bit-shift-left 1 (bit-and idx 31))]
+    (loop [spin 0]
+      (let [old (mmap/load-i32 a)]
+        (if (not= 0 (bit-and old mask))
+          false
+          (if (= old (mmap/cas-i32! a old (bit-or old mask))) true (recur (inc spin))))))))
+
+(defn- try-alloc [d ci]
+  (let [hdr (hdr-addr d ci) bm (bm-addr d ci) total (nth @(:totals d) ci)
+        cursor (mmap/load-i32 (+ hdr HDR_CURSOR))]
+    (loop [start (mod cursor total) wrapped? false]
+      (let [cand (bm-find-free bm total start)]
+        (cond (not= cand -1)
+              (if (bm-alloc-cas! bm cand)
+                (do (mmap/store-i32! (+ hdr HDR_CURSOR) (mod (inc cand) total))
+                    (mmap/add-i32! (+ hdr HDR_FREE) -1)
+                    (encode-so ci cand))
+                (recur (inc cand) wrapped?))
+              (and (not wrapped?) (pos? start)) (recur 0 true)
+              :else nil)))))
+
+(defn- grow!
+  "Double class ci by CAS on its header's total_blocks (the growth leader extends the files and credits the free
+   count); a lost CAS or a header already past this process's view extends to the winner's size."
+  [d ci]
+  (let [hdr (hdr-addr d ci)
+        cached (nth @(:totals d) ci)
+        ht (mmap/load-i32 (+ hdr HDR_TOTAL))]
+    (cond
+      (> ht cached) (do (ensure-class-capacity! d ci ht) true)
+      (> (+ 64 (* 2 ht (nth SIZES ci))) (:len (nth (:data d) ci))) false     ;; past the window: spill
+      :else
+      (let [nt (* 2 ht)
+            w (mmap/cas-i32! (+ hdr HDR_TOTAL) ht nt)]
+        (if (= w ht)
+          (do (ensure-class-capacity! d ci nt) (mmap/add-i32! (+ hdr HDR_FREE) (- nt ht)) true)
+          (do (ensure-class-capacity! d ci w) true))))))
+
+;; ── the coalescing allocator, class 6 (coalesc.cljc) ──────────────────────────────────────────────────────────────
+
+(defn- c6-dt [d] (mmap/load-i32 (c6-addr d HDR_BITMAP_OFF)))
+(defn- c6-max [d] (mmap/load-i32 (c6-addr d HDR_TOTAL)))
+(defn- desc-col-prefix [f]
+  (cond (= f D_STATUS) 0 (= f D_LEN) 12 (= f D_LOCK) 16 (= f D_RES) 20 (= f D_RES2) 24 :else 4))
+(defn- desc-col-width [f] (if (or (= f D_OFF) (= f D_CAP)) 8 4))
+(defn- desc-col-sub [f] (if (= f D_CAP) 4 0))
+(defn- desc-a [d dt i f] (c6-addr d (+ dt (* C6_MAX_DESC (desc-col-prefix f)) (* i (desc-col-width f)) (desc-col-sub f))))
+(defn- desc-ld [d dt i f] (mmap/load-i32 (desc-a d dt i f)))
+(defn- desc-st! [d dt i f v] (mmap/store-i32! (desc-a d dt i f) v))
+(defn- try-lock! [d dt i] (let [w (desc-ld d dt i D_LOCK)] (and (= 0 (bit-and w 1)) (= w (mmap/cas-i32! (desc-a d dt i D_LOCK) w (bit-or w 1))))))
+(defn- unlock! [d dt i] (loop [] (let [w (desc-ld d dt i D_LOCK)] (when-not (= w (mmap/cas-i32! (desc-a d dt i D_LOCK) w (bit-and w -2))) (recur)))))
+
+(defn- find-zeroed [d dt mx hint]
+  (loop [i hint wrapped? false]
+    (cond (and (>= i mx) (not wrapped?)) (recur 0 true)
+          (>= i mx) -1
+          (and wrapped? (>= i hint)) -1
+          (= -1 (desc-ld d dt i D_STATUS)) i
+          :else (recur (inc i) wrapped?))))
+
+(defn- c6-try-alloc
+  "coalesc-alloc!: a FREE descriptor with room, locked, split when 32+ bytes would remain — the data-relative
+   offset, or nil when no descriptor has room. Sizes round to 8 bytes, as eve's coalesc.cljc does, so every block
+   starts 8-aligned: a :float64 array's data (8 bytes into its block) is then viewable by a CLJS Float64Array."
+  [d size-bytes]
+  (let [size (* 8 (quot (+ size-bytes 7) 8))
+        dt (c6-dt d) mx (c6-max d)
+        cursor (mmap/load-i32 (c6-addr d HDR_CURSOR))]
+    (loop [i cursor wrapped? false]
+      (cond
+        (and wrapped? (>= i cursor)) nil
+        (>= i mx) (if wrapped? nil (recur 0 true))
+        :else
+        (let [st (desc-ld d dt i D_STATUS)]
+          (if (and (= st 0) (>= (desc-ld d dt i D_CAP) size) (try-lock! d dt i))
+            (let [cap2 (desc-ld d dt i D_CAP)]
+              (if (and (= 0 (desc-ld d dt i D_STATUS)) (>= cap2 size))
+                (let [off (desc-ld d dt i D_OFF) rem (- cap2 size)]
+                  (when (>= rem 32)
+                    (let [s (find-zeroed d dt mx (mod (inc i) mx))]
+                      (when (and (not= s -1) (try-lock! d dt s))
+                        (if (= -1 (desc-ld d dt s D_STATUS))
+                          (do (desc-st! d dt s D_OFF (+ off size))
+                              (desc-st! d dt s D_LEN 0)
+                              (desc-st! d dt s D_CAP rem)
+                              (desc-st! d dt s D_RES -1)
+                              (desc-st! d dt s D_RES2 0)
+                              (desc-st! d dt s D_LOCK 1)
+                              (desc-st! d dt s D_STATUS 0)
+                              (unlock! d dt s)
+                              (desc-st! d dt i D_CAP size))
+                          (unlock! d dt s)))))
+                  (desc-st! d dt i D_LEN 0)
+                  (desc-st! d dt i D_LOCK 1)
+                  (desc-st! d dt i D_RES -1)
+                  (desc-st! d dt i D_RES2 0)
+                  (desc-st! d dt i D_STATUS 1)
+                  (mmap/store-i32! (c6-addr d HDR_CURSOR) (mod (inc i) mx))
+                  (unlock! d dt i)
+                  off)
+                (do (unlock! d dt i) (recur (inc i) wrapped?))))
+            (recur (inc i) wrapped?)))))))
+
+(defn- c6-grow!
+  "grow-coalesc-region!: double the data size by CAS on the header's i64; the leader adds a FREE descriptor over
+   the new space. The file is extended to whatever size won."
+  [d]
+  (let [cur (mmap/load-i64 (c6-addr d C6_DATA_SIZE))]
+    (when (< cur C6_MAX_DATA)
+      (let [nw (min (* 2 cur) C6_MAX_DATA)]
+        (when (> (+ @(:c6-data-off d) nw) (:len (:c6 d)))
+          (throw (ex-info "eve-disk: .slab6 past this process's window; raise VS_EVE_C6_WINDOW_MB" {:size nw})))
+        (let [w (mmap/cas-i64! (c6-addr d C6_DATA_SIZE) cur nw)]
+          (if (= w cur)
+            (do (ensure-c6-capacity! d nw)
+                (let [dt (c6-dt d) s (find-zeroed d dt (c6-max d) 0)]
+                  (when (and (not= s -1) (try-lock! d dt s))
+                    (if (= -1 (desc-ld d dt s D_STATUS))
+                      (do (desc-st! d dt s D_OFF cur)
+                          (desc-st! d dt s D_LEN 0)
+                          (desc-st! d dt s D_CAP (- nw cur))
+                          (desc-st! d dt s D_RES -1)
+                          (desc-st! d dt s D_RES2 0)
+                          (desc-st! d dt s D_LOCK 1)
+                          (desc-st! d dt s D_STATUS 0)
+                          (unlock! d dt s))
+                      (unlock! d dt s))))
+                nw)
+            (do (ensure-c6-capacity! d (mmap/load-i64 (c6-addr d C6_DATA_SIZE))) w)))))))
+
+(defn- c6-alloc! [d n]
+  (loop [k 0]
+    (if-let [off (c6-try-alloc d n)]
+      (encode-so 6 off)
+      (if (and (< k 20) (c6-grow! d))
+        (recur (inc k))
+        (throw (ex-info "eve-disk: the coalescing allocator is out of memory" {:bytes n}))))))
+
+;; ── alloc over every class (a free is eve's: alloc/ctx-free!, through eve.tally) ─────────────────────────────────────
+
+(defn- size->class [n]
+  (cond (<= n 32) 0 (<= n 64) 1 (<= n 128) 2 (<= n 256) 3 (<= n 512) 4 (<= n 1024) 5 :else -1))
+
+(defn- alloc-in! [d n]
+  (let [c (size->class n)]
+    (if (= c -1)
+      (c6-alloc! d n)
+      (loop [ci c attempts 0]
+        (or (try-alloc d ci)
+            (cond (and (< attempts 20) (grow! d ci)) (recur ci (inc attempts))
+                  (< ci 5) (recur (inc ci) 0)
+                  :else (c6-alloc! d n)))))))
+
+(defn- alloc!
+  "A block of at least n bytes, logged on the attempt (freed if its CAS loses)."
+  [ctx n]
+  (let [so (alloc-in! (:d ctx) n)]
+    (swap! (:allocs ctx) conj so)
+    so))
+
+;; ── the EVE scalar encoding (mem.cljc value->eve-bytes), staged in scratch: an encoding is [addr len] ─────────
+
+(defn- put-hdr! [a tag] (mmap/u8! a 238) (mmap/u8! (+ a 1) 219) (mmap/u8! (+ a 2) tag))   ;; 0xEE 0xDB tag
+
+(defn- enc-text
+  "A tagged text: the short form [tag][len:u8][utf8] up to 255 bytes, else [tag+1][len:u32][utf8]."
+  [d short-tag s]
+  (let [n (.-length s)]
+    (if (<= n 255)
+      (let [a (scratch-alloc! d (+ 4 n))]
+        (put-hdr! a short-tag) (mmap/u8! (+ a 3) n) (mmap/bytes! (+ a 4) s) [a (+ 4 n)])
+      (let [a (scratch-alloc! d (+ 7 n))]
+        (put-hdr! a (inc short-tag)) (mmap/i32! (+ a 3) n) (mmap/bytes! (+ a 7) s) [a (+ 7 n)]))))
+
+(defn- long-symbol!
+  "FORMAT-DECISIONS.md §4 (seam map L-40): a symbol's name and namespace each carry a one-byte length, so a segment
+   past 255 UTF-8 bytes has no encoding; every host refuses it (before, each wrote the length mod 256)."
+  [v]
+  (throw (ex-info "eve: symbol segment longer than 255 bytes has no encoding" {:value v})))
+
+(defn- enc-qualified
+  "A namespaced keyword (0x09 short / 0x0A long) or symbol (0x0D, short only — as eve writes it; a segment past 255
+   bytes is refused)."
+  [d short-tag long-tag ns nm]
+  (let [a1 (.-length ns) a2 (.-length nm)]
+    (when (and (nil? long-tag) (or (> a1 255) (> a2 255)))
+      (long-symbol! (symbol ns nm)))
+    (if (or (and (<= a1 255) (<= a2 255)) (nil? long-tag))
+      (let [a (scratch-alloc! d (+ 5 a1 a2))]
+        (put-hdr! a short-tag) (mmap/u8! (+ a 3) a1) (mmap/bytes! (+ a 4) ns)
+        (mmap/u8! (+ a 4 a1) a2) (mmap/bytes! (+ a 5 a1) nm) [a (+ 5 a1 a2)])
+      (let [a (scratch-alloc! d (+ 11 a1 a2))]
+        (put-hdr! a long-tag) (mmap/i32! (+ a 3) a1) (mmap/bytes! (+ a 7) ns)
+        (mmap/i32! (+ a 7 a1) a2) (mmap/bytes! (+ a 11 a1) nm) [a (+ 11 a1 a2)]))))
+
+(declare write-coll!)
+
+(defn- enc-pointer [d tag so]
+  (let [a (scratch-alloc! d 7)] (put-hdr! a tag) (mmap/i32! (+ a 3) so) [a 7]))
+
+(defn- hex-val [c] (cond (<= c 57) (- c 48) (>= c 97) (- c 87) :else (- c 55)))
+
+(defn- enc-uuid
+  "A UUID (eve's 0x0B, mem.cljc value->eve-bytes): its 16 bytes most significant first — the hex digits of its
+   canonical text, in order."
+  [d v]
+  (let [s (str v) t (scratch-alloc! d (.-length s)) n (mmap/bytes! t s)
+        digits (filterv #(not= 45 %) (map #(mmap/u8 (+ t %)) (range n)))
+        a (scratch-alloc! d 19)]
+    (put-hdr! a 11)
+    (dotimes [i 16]
+      (mmap/u8! (+ a 3 i) (+ (* 16 (hex-val (nth digits (* 2 i)))) (hex-val (nth digits (inc (* 2 i)))))))
+    [a 19]))
+
+(declare enc-scalar)
+
+(defn- cmp-bytes
+  "eve.deftype-proto.data/compare-bytes over two encoded spans [addr len]: unsigned, lexicographic, a shorter prefix
+   first — the canonical order of a flat set's elements and of a flat map's entries by key (FORMAT-DECISIONS.md §2)."
+  [[a an] [b bn]]
+  (let [n (min an bn)]
+    (loop [i 0]
+      (if (< i n)
+        (let [x (mmap/u8 (+ a i)) y (mmap/u8 (+ b i))]
+          (if (= x y) (recur (inc i)) (- x y)))
+        (- an bn)))))
+
+(defn- enc-flat
+  "A collection as every eve host writes one where no slab pointer can go — a map key, a set element, or an element
+   of one (FORMAT-DECISIONS.md §2-§3: 0xED map, 0xEE set, 0xEF vector): [tag][count:i32], then each part's EVE bytes
+   led by their length — parts already encoded, in the order they are written (a map's as key then value)."
+  [d tag cnt parts]
+  (let [total (reduce + 7 (map #(+ 4 (second %)) parts))
+        a (scratch-alloc! d total)]
+    (put-hdr! a tag) (mmap/i32! (+ a 3) cnt)
+    (loop [p (+ a 7) ps parts]
+      (if-let [[ea en] (first ps)]
+        (do (mmap/i32! p en) (mmap/copy! (+ p 4) ea en) (recur (+ p 4 en) (rest ps)))
+        [a total]))))
+
+(defn- vs-uuid?
+  "uuid?, false for a sorted map. VS's UUID is a map ({:vs-type \"java.util.UUID\" …}) and core.vs's uuid?
+   (prog-h-uuid?) looks up :vs-type in any map — in a sorted map whose comparator cannot take a keyword that lookup
+   throws (MEASURED 2026-10-16: (uuid? (sorted-map-by > 1 :a)) throws ClassCastException; Clojure answers false).
+   inst? (prog-h-inst?) already answers false for a sorted map; uuid? wants the same guard in core.vs, a corpus
+   file (test/coop-atom/COOP-ATOM-REPORT-ROUND2.md §11)."
+  [v]
+  (and (not (sorted? v)) (uuid? v)))
+
+;; The numbers past a fixed width, over the language's number rows: this is a vs.* namespace, where `+ * quot mod <`
+;; are the language's own fixed-width rows, so every BigInt / Ratio / BigDecimal step names its vs.core/num-* row (the
+;; rows a user namespace's `+' *' quot mod numerator …` route to — analyzer.vs num-core-name). A number's kind is
+;; vs.core/rt-nkind: 0 Long · 1 Double · 2 BigInt · 3 Ratio · 4 BigDecimal.
+(defn- nkind [v] (if (number? v) (vs.core/rt-nkind v) -1))
+
+(defn- big-pow
+  "b^e as a BigInt, e a small non-negative integer"
+  [b e]
+  (loop [i 0 x (vs.core/num-bigint 1)] (if (= i e) x (recur (inc i) (vs.core/num-mulp x b)))))
+
+(defn- in-long? [n]
+  (and (vs.core/num-ge n (vs.core/num-subp (vs.core/num-subp 0 (big-pow 2 62)) (big-pow 2 62)))
+       (vs.core/num-lt n (vs.core/num-addp (big-pow 2 62) (big-pow 2 62)))))
+
+(defn- twos
+  "eve's integer->twos: the minimal big-endian two's complement bytes of the integer n (a vector of 0..255)"
+  [n]
+  (let [n (vs.core/num-bigint n)
+        k (loop [k 1] (let [half (big-pow 2 (dec (* 8 k)))]
+                        (if (and (vs.core/num-lt n half) (vs.core/num-ge n (vs.core/num-subp 0 half))) k (recur (inc k)))))
+        u (if (vs.core/num-neg? n) (vs.core/num-addp n (big-pow 256 k)) n)]
+    (loop [i 0 x u acc ()]
+      (if (= i k)
+        (vec acc)
+        (recur (inc i) (vs.core/num-quot x 256) (conj acc (vs.core/num-long (vs.core/num-mod x 256))))))))
+
+(defn- untwos
+  "the integer the n big-endian two's complement bytes at a name"
+  [a n]
+  (let [u (loop [i 0 x (vs.core/num-bigint 0)]
+            (if (= i n) x (recur (inc i) (vs.core/num-addp (vs.core/num-mulp x 256) (mmap/u8 (+ a i))))))]
+    (if (and (pos? n) (>= (mmap/u8 a) 128)) (vs.core/num-subp u (big-pow 256 n)) u)))
+
+(defn- put-twos!
+  "[len:u32][bs] at address p; the address after"
+  [p bs]
+  (mmap/i32! p (count bs))
+  (dotimes [i (count bs)] (mmap/u8! (+ p 4 i) (nth bs i)))
+  (+ p 4 (count bs)))
+
+(defn- bigdec-parts
+  "eve's bigdec-parts: [unscaled scale] of the BigDecimal x, canonical — trailing zeros stripped down to scale 0 —
+   read from its decimal text (VS's BigDecimal answers no .scale / .unscaledValue: MEASURED, work B2 2026-10-24)"
+  [x]
+  (let [t (str x)
+        neg (= 45 (.charCodeAt t 0))                    ;; '-'
+        t (if (or neg (= 43 (.charCodeAt t 0))) (subs t 1) t)
+        dot (.indexOf t ".")
+        ip (if (neg? dot) t (subs t 0 dot))
+        fp (if (neg? dot) "" (subs t (inc dot)))
+        fp (loop [f fp] (if (and (pos? (count f)) (= 48 (.charCodeAt f (dec (count f))))) (recur (subs f 0 (dec (count f)))) f))
+        ds (str ip fp)
+        u (loop [i 0 x (vs.core/num-bigint 0)]
+            (if (= i (count ds)) x (recur (inc i) (vs.core/num-addp (vs.core/num-mulp x 10) (- (.charCodeAt ds i) 48)))))]
+    [(if neg (vs.core/num-subp 0 u) u) (count fp)]))
+
+(defn- enc-big
+  "a §8 form: [0xEE 0xDB tag] then each part — an int (i32) or a byte vector (len:u32, bytes)"
+  [d tag parts]
+  (let [n (reduce + 3 (map (fn [x] (if (vector? x) (+ 4 (count x)) 4)) parts))
+        a (scratch-alloc! d n)]
+    (put-hdr! a tag)
+    (reduce (fn [p x] (if (vector? x) (put-twos! p x) (do (mmap/i32! p x) (+ p 4)))) (+ a 3) parts)
+    [a n]))
+
+(defn- varint-len [n] (loop [x n k 1] (if (< x 128) k (recur (unsigned-bit-shift-right x 7) (inc k)))))
+
+(defn- enc-bin
+  "A binary (B1, docs/binary-native.md §7.1.2): eve's one bytes scalar [0xEE 0xDB 0x28][len varint][bytes] — eve
+   serialize.cljc FAST_TAG_BYTES, FORMAT-V1 §3's bytes node with the magic in front, what eve's JVM codec writes for a
+   byte[] (eve af8fd4e) and the image the binary's own hash reads (program_runtime.vs $wide_bin). The run is copied,
+   never re-encoded."
+  [d v]
+  (let [n (vs.core/rt-bin-len v) k (varint-len n) a (scratch-alloc! d (+ 3 k n))]
+    (put-hdr! a 40)
+    (loop [x n p (+ a 3)]
+      (if (< x 128)
+        (mmap/u8! p x)
+        (do (mmap/u8! p (bit-or 128 (bit-and x 127))) (recur (unsigned-bit-shift-right x 7) (inc p)))))
+    (mmap/bytes! (+ a 3 k) (vs.core/rt-bin-str v))
+    [a (+ 3 k n)]))
+
+(defn- dec-bin
+  "The binary of the bytes scalar at a (enc-bin): its varint, then that many bytes, copied into a fresh binary."
+  [a]
+  (loop [p (+ a 3) n 0 sh 0]
+    (let [x (mmap/u8 p) n (bit-or n (bit-shift-left (bit-and x 127) sh))]
+      (if (< x 128)
+        (vs.core/rt-bin-of (mmap/bytes (inc p) n))
+        (recur (inc p) n (+ sh 7))))))
+
+(defn- enc-scalar
+  "The EVE bytes of a scalar (a map key, or a value that is no collection); a collection here is a key's (flat)."
+  [d v]
+  (cond
+    (nil? v) [(scratch-alloc! d 0) 0]
+    (true? v) (let [a (scratch-alloc! d 3)] (put-hdr! a 2) [a 3])
+    (false? v) (let [a (scratch-alloc! d 3)] (put-hdr! a 1) [a 3])
+    (vs.core/rt-bin? v) (enc-bin d v)
+    ;; an instant and a UUID before any map: VS's are maps ({:vs-type "java.util.Date" :millis …}, core.vs THE
+    ;; INSTANT; {:vs-type "java.util.UUID" :uuid …}), so map? holds for them. MEASURED before (round 2): the wasm
+    ;; participant wrote #inst as a HAMT map and eve's JVM read {:vs-type "java.util.Date", :millis 1792065600000}
+    (inst? v) (let [a (scratch-alloc! d 11)] (put-hdr! a 14) (mmap/f64! (+ a 3) (double (inst-ms v))) [a 11])
+    (vs-uuid? v) (enc-uuid d v)
+    ;; a char: its UTF-16 unit, little-endian (eve FORMAT-DECISIONS.md §4, 0x14 — eve's JVM and bb write one; a
+    ;; ClojureScript reader has no char and reads a one-character string)
+    (char? v) (let [a (scratch-alloc! d 5) c (int v)]
+                (put-hdr! a 20) (mmap/u8! (+ a 3) (bit-and c 255)) (mmap/u8! (+ a 4) (bit-shift-right c 8)) [a 5])
+    ;; a Double vs a Long by the number's kind (vs.core/num-float? / num-int?, what a user namespace's double? and
+    ;; int? compile to): in a vs.* namespace double? is "not an int32" (analyzer text-chars-ns?), true of 4294967296123
+    (vs.core/num-float? v) (let [a (scratch-alloc! d 11)] (put-hdr! a 4) (mmap/f64! (+ a 3) v) [a 11])
+    (= 3 (nkind v)) (enc-big d 23 [(twos (vs.core/num-numerator v)) (twos (vs.core/num-denominator v))])
+    (= 4 (nkind v)) (let [[u sc] (bigdec-parts v)] (enc-big d 24 [sc (twos u)]))
+    (= 2 (nkind v)) (if (in-long? v) (enc-scalar d (vs.core/num-long v)) (enc-big d 22 [(twos v)]))
+    (vs.core/num-int? v) (if (and (>= v -2147483648) (<= v 2147483647))
+                           (let [a (scratch-alloc! d 7)] (put-hdr! a 3) (mmap/i32! (+ a 3) v) [a 7])
+                           (let [a (scratch-alloc! d 11)] (put-hdr! a 15) (mmap/i64! (+ a 3) v) [a 11]))
+    (string? v) (enc-text d 5 v)
+    (keyword? v) (if (namespace v) (enc-qualified d 9 10 (namespace v) (name v)) (enc-text d 7 (name v)))
+    (symbol? v) (if (namespace v) (enc-qualified d 13 nil (namespace v) (name v))
+                    (let [s (name v) n (.-length s)]
+                      (when (> n 255) (long-symbol! v))
+                      (let [a (scratch-alloc! d (+ 4 n))]
+                        (put-hdr! a 12) (mmap/u8! (+ a 3) n) (mmap/bytes! (+ a 4) s) [a (+ 4 n)])))
+    ;; a collection key: every host writes the flat form, so its hash is over these bytes (round 2: {[1 2] :v} was
+    ;; refused here and a JVM-written one unreadable, W2). A set's elements and a map's entries go out in canonical
+    ;; order (FORMAT-DECISIONS.md §2; round 2 K3: eve's JVM wrote #{1 2 3} as 1 3 2, this writer as 2 3 1)
+    (map? v) (enc-flat d 237 (count v)
+                       (mapcat identity (sort (fn [x y] (cmp-bytes (first x) (first y)))
+                                              (mapv (fn [[k x]] [(enc-scalar d k) (enc-scalar d x)]) v))))
+    (set? v) (enc-flat d 238 (count v) (sort cmp-bytes (mapv #(enc-scalar d %) v)))
+    (or (sequential? v) (seq? v)) (enc-flat d 239 (count v) (mapv #(enc-scalar d %) v))
+    :else (throw (ex-info (str "eve-disk: no EVE encoding for " (pr-str v)) {:value v}))))
+
+(defn- eve-coll? [v]
+  (and (not (vs.core/rt-bin? v)) (not (inst? v)) (not (vs-uuid? v)) (or (map? v) (set? v) (vector? v) (list? v) (seq? v))))
+
+(defn- enc-value
+  "A value's EVE bytes, a collection written to the slab first and named by its 7-byte pointer (0x10 map, 0x11 set,
+   0x12 vector, 0x13 list — value+sio->eve-bytes)."
+  [ctx v]
+  (if (eve-coll? v)
+    (let [[tag so] (write-coll! ctx v)] (enc-pointer (:d ctx) tag so))
+    (enc-scalar (:d ctx) v)))
+
+(defn- bytes= [a an b bn]
+  (and (= an bn)
+       (loop [i 0]
+         (cond (>= i an) true
+               (<= (+ i 4) an) (if (= (mmap/i32 (+ a i)) (mmap/i32 (+ b i))) (recur (+ i 4)) false)
+               (= (mmap/u8 (+ a i)) (mmap/u8 (+ b i))) (recur (inc i))
+               :else false))))
+
+;; ── decoding (mem.cljc eve-bytes->value) ────────────────────────────────────────────────────────────────────────
+
+(declare read-coll)
+
+(defn- hex2 [b] (let [s "0123456789abcdef"] (str (subs s (quot b 16) (inc (quot b 16))) (subs s (mod b 16) (inc (mod b 16))))))
+
+(declare dec-value)
+
+(defn- dec-flat
+  "The elements of a flat collection at a (enc-flat): count, then each element led by its length — 2 × count of them
+   for a map."
+  [d a per]
+  (loop [p (+ a 7) i 0 acc []]
+    (if (>= i (* per (mmap/i32 (+ a 3))))
+      acc
+      (let [en (mmap/i32 p)] (recur (+ p 4 en) (inc i) (conj acc (dec-value d (+ p 4) en)))))))
+
+(defn- dec-value
+  "The value the n EVE bytes at address a encode."
+  [d a n]
+  (if (= n 0)
+    nil
+    (let [tag (mmap/u8 (+ a 2))]
+      (case tag
+        1 false
+        2 true
+        3 (mmap/i32 (+ a 3))
+        15 (mmap/i64 (+ a 3))
+        4 (mmap/f64 (+ a 3))
+        ;; an instant as VS makes one (core.vs THE INSTANT: the reader's, (java.util.Date. ms)'s — that constructor
+        ;; traps in a vs.* namespace, MEASURED round 2), and a UUID by its canonical text
+        14 {:vs-type "java.util.Date" :millis (long (mmap/f64 (+ a 3)))}
+        20 (char (bit-or (mmap/u8 (+ a 3)) (bit-shift-left (mmap/u8 (+ a 4)) 8)))
+        11 (let [h (apply str (map #(hex2 (mmap/u8 (+ a 3 %))) (range 16)))]
+             (uuid (str (subs h 0 8) "-" (subs h 8 12) "-" (subs h 12 16) "-" (subs h 16 20) "-" (subs h 20 32))))
+        237 (apply hash-map (dec-flat d a 2))
+        238 (set (dec-flat d a 1))
+        239 (dec-flat d a 1)
+        5 (mmap/bytes (+ a 4) (mmap/u8 (+ a 3)))
+        6 (mmap/bytes (+ a 7) (mmap/i32 (+ a 3)))
+        22 (untwos (+ a 7) (mmap/i32 (+ a 3)))
+        23 (let [nl (mmap/i32 (+ a 3)) dl (mmap/i32 (+ a 7 nl))]
+             (vs.core/num-div (untwos (+ a 7) nl) (untwos (+ a 11 nl) dl)))
+        24 (let [sc (mmap/i32 (+ a 3)) u (untwos (+ a 11) (mmap/i32 (+ a 7)))]
+             (vs.core/num-bigdec (if (neg? sc) (vs.core/num-mulp u (big-pow 10 (- sc))) (vs.core/num-div u (big-pow 10 sc)))))
+        7 (keyword (mmap/bytes (+ a 4) (mmap/u8 (+ a 3))))
+        8 (keyword (mmap/bytes (+ a 7) (mmap/i32 (+ a 3))))
+        9 (let [nl (mmap/u8 (+ a 3)) ml (mmap/u8 (+ a 4 nl))]
+            (keyword (mmap/bytes (+ a 4) nl) (mmap/bytes (+ a 5 nl) ml)))
+        10 (let [nl (mmap/i32 (+ a 3)) ml (mmap/i32 (+ a 7 nl))]
+             (keyword (mmap/bytes (+ a 7) nl) (mmap/bytes (+ a 11 nl) ml)))
+        12 (symbol (mmap/bytes (+ a 4) (mmap/u8 (+ a 3))))
+        13 (let [nl (mmap/u8 (+ a 3)) ml (mmap/u8 (+ a 4 nl))]
+             (symbol (mmap/bytes (+ a 4) nl) (mmap/bytes (+ a 5 nl) ml)))
+        16 (read-coll d (mmap/i32 (+ a 3)))
+        17 (read-coll d (mmap/i32 (+ a 3)))
+        18 (read-coll d (mmap/i32 (+ a 3)))
+        19 (read-coll d (mmap/i32 (+ a 3)))
+        40 (dec-bin a)
+        (throw (ex-info (str "eve-disk: EVE tag " tag " is not read here") {:tag tag}))))))
+
+;; ── the scalar codec by itself — no domain, no host: a private scratch window (vs.mmap scratch!) ─────────────────
+
+(def ^:private codec-scratch (atom nil))
+
+(defn- codec-d []
+  (or @codec-scratch (reset! codec-scratch {:scratch (vm/scratch! 65536) :scratch-top (atom 0)})))
+
+(defn eve-bytes
+  "The EVE bytes of scalar v (eve.mem value->eve-bytes: a map key, or a value that is no collection) — a vector of
+   unsigned bytes, what every runtime sharing the atom writes for it."
+  [v]
+  (let [d (codec-d)]
+    (reset! (:scratch-top d) 0)
+    (let [[a n] (enc-scalar d v)] (mapv #(mmap/u8 (+ a %)) (range n)))))
+
+(defn eve-value
+  "The scalar the EVE bytes bs (a vector of unsigned bytes) encode (eve.mem eve-bytes->value)."
+  [bs]
+  (let [d (codec-d) n (count bs)]
+    (reset! (:scratch-top d) 0)
+    (let [a (scratch-alloc! d n)]
+      (dotimes [i n] (mmap/u8! (+ a i) (nth bs i)))
+      (dec-value d a n))))
+
+(defn key-hash
+  "The HAMT hash of map key k: murmur3 over its EVE bytes (eve.hamt-util portable-hash-bytes)."
+  [k]
+  (let [d (codec-d)]
+    (reset! (:scratch-top d) 0)
+    (let [[a n] (enc-scalar d k)] (murmur3 a n))))
+
+;; ── the HAMT map (map.cljc): node [type 1][flags][kv_total:u16][data_bm][node_bm] children hashes KVs;
+;;    collision [type 3][cnt][pad:u16][hash] KVs; header [0xED][flags 1][pad:u16][count][root] ────────────────────
+
+(defn- kv-start [nbm dbm] (+ 12 (* 4 (popcount nbm)) (* 4 (popcount dbm))))
+(defn- hashes-start [nbm] (+ 12 (* 4 (popcount nbm))))
+(defn- skip-kv [p] (let [vo (+ p 4 (mmap/i32 p))] (+ vo 4 (mmap/i32 vo))))
+
+(defn- kv-at
+  "The idx-th KV of the bitmap node at address a: [kaddr klen vaddr vlen next]."
+  [a dbm nbm idx]
+  (loop [i 0 p (+ a (kv-start nbm dbm))]
+    (if (= i idx)
+      (let [kl (mmap/i32 p) vo (+ p 4 kl) vl (mmap/i32 vo)] [(+ p 4) kl (+ vo 4) vl (+ vo 4 vl)])
+      (recur (inc i) (skip-kv p)))))
+
+(defn- coll-kvs
+  "The KVs of the collision node at address a: a vector of [kaddr klen vaddr vlen]."
+  [a]
+  (let [cnt (mmap/u8 (+ a 1))]
+    (loop [i 0 p (+ a 8) acc []]
+      (if (>= i cnt)
+        acc
+        (let [kl (mmap/i32 p) vo (+ p 4 kl) vl (mmap/i32 vo)]
+          (recur (inc i) (+ vo 4 vl) (conj acc [(+ p 4) kl (+ vo 4) vl])))))))
+
+(defn- write-kv!
+  "[klen][k][vlen][v] at p from encodings (addr, len); the address past it."
+  [p ka kl va vl]
+  (mmap/i32! p kl)
+  (mmap/copy! (+ p 4) ka kl)
+  (mmap/i32! (+ p 4 kl) vl)
+  (mmap/copy! (+ p 8 kl) va vl)
+  (+ p 8 kl vl))
+
+(defn- kv-size [kl vl] (+ 8 kl vl))
+
+(defn- write-bitmap-node!
+  "A fresh bitmap node: children (slab offsets, in node_bm bit order), and entries [kh ka kl va vl] in data_bm bit
+   order — every field written (eve never zeroes a block)."
+  [ctx dbm nbm children entries]
+  (let [kvt (reduce (fn [s [_ _ kl _ vl]] (+ s (kv-size kl vl))) 0 entries)
+        cc (count children) dc (count entries)
+        so (alloc! ctx (+ 12 (* 4 cc) (* 4 dc) kvt))
+        a (blk (:d ctx) so)]
+    (mmap/u8! a 1) (mmap/u8! (+ a 1) 0) (mmap/u16! (+ a 2) (if (< kvt 65536) kvt 0))
+    (mmap/i32! (+ a 4) dbm) (mmap/i32! (+ a 8) nbm)
+    (dotimes [i cc] (mmap/i32! (+ a 12 (* 4 i)) (nth children i)))
+    (dotimes [i dc] (mmap/i32! (+ a 12 (* 4 cc) (* 4 i)) (first (nth entries i))))
+    (reduce (fn [p [_ ka kl va vl]] (write-kv! p ka kl va vl)) (+ a 12 (* 4 cc) (* 4 dc)) entries)
+    so))
+
+(defn- write-collision-node! [ctx kh entries]
+  (let [kvt (reduce (fn [s [_ _ kl _ vl]] (+ s (kv-size kl vl))) 0 entries)
+        so (alloc! ctx (+ 8 kvt))
+        a (blk (:d ctx) so)]
+    (mmap/u8! a 3) (mmap/u8! (+ a 1) (count entries)) (mmap/u16! (+ a 2) 0) (mmap/i32! (+ a 4) kh)
+    (reduce (fn [p [_ ka kl va vl]] (write-kv! p ka kl va vl)) (+ a 8) entries)
+    so))
+
+(defn- node-entries
+  "Every entry of the bitmap node at address a as [kh ka kl va vl] (addresses into the node), in data_bm order."
+  [a dbm nbm]
+  (let [dc (popcount dbm) hs (+ a (hashes-start nbm))]
+    (loop [i 0 p (+ a (kv-start nbm dbm)) acc []]
+      (if (>= i dc)
+        acc
+        (let [kl (mmap/i32 p) vo (+ p 4 kl) vl (mmap/i32 vo)]
+          (recur (inc i) (+ vo 4 vl) (conj acc [(mmap/i32 (+ hs (* 4 i))) (+ p 4) kl (+ vo 4) vl])))))))
+
+(defn- node-children [a nbm] (mapv #(mmap/i32 (+ a 12 (* 4 %))) (range (popcount nbm))))
+
+(defn- build-map-node
+  "The bulk build of map entries [kh ka kl va vl] at `shift` — the trie repeated hamt-assoc would make: a slot
+   with one entry keeps it inline, a slot whose entries share one hash (or past shift 30) is a collision node,
+   any other slot is a child node one level down."
+  [ctx entries shift]
+  (let [groups (group-by #(mask-hash (first %) shift) entries)
+        idxs (sort (keys groups))]
+    (loop [is idxs dbm 0 nbm 0 kids [] inl []]
+      (if (empty? is)
+        (write-bitmap-node! ctx dbm nbm kids inl)
+        (let [i (first is) g (get groups i) bit (bit-shift-left 1 i)]
+          (if (= 1 (count g))
+            (recur (rest is) (bit-or dbm bit) nbm kids (conj inl (first g)))
+            (let [h0 (first (first g))
+                  child (if (or (>= shift 30) (every? #(= h0 (first %)) g))
+                          (write-collision-node! ctx h0 g)
+                          (build-map-node ctx g (+ shift 5)))]
+              (recur (rest is) dbm (bit-or nbm bit) (conj kids child) inl))))))))
+
+(defn- write-map-header! [ctx cnt root]
+  (let [so (alloc! ctx 12) a (blk (:d ctx) so)]
+    (mmap/u8! a 237) (mmap/u8! (+ a 1) 1) (mmap/u16! (+ a 2) 0) (mmap/i32! (+ a 4) cnt) (mmap/i32! (+ a 8) root)
+    so))
+
+(defn- enc-key [ctx k]
+  (let [[ka kl] (enc-scalar (:d ctx) k)] [(murmur3 ka kl) ka kl]))
+
+(defn- write-map! [ctx m]
+  (if (empty? m)
+    (write-map-header! ctx 0 NIL)
+    (let [entries (mapv (fn [[k v]] (let [[kh ka kl] (enc-key ctx k) [va vl] (enc-value ctx v)] [kh ka kl va vl])) m)]
+      (write-map-header! ctx (count m) (build-map-node ctx entries 0)))))
+
+(defn- map-get-raw
+  "The value KV of key encoding (kh ka kl) in the HAMT at `root`: [vaddr vlen], or nil."
+  [d root kh ka kl]
+  (loop [off root shift 0]
+    (if (= off NIL)
+      nil
+      (let [a (blk d off) nt (mmap/u8 a)]
+        (cond
+          (= nt 1)
+          (let [dbm (mmap/i32 (+ a 4)) nbm (mmap/i32 (+ a 8)) bit (node-bit dbm nbm kh shift)]
+            (cond (has-bit? nbm bit) (recur (mmap/i32 (+ a 12 (* 4 (get-index nbm bit)))) (+ shift 5))
+                  (has-bit? dbm bit)
+                  (let [di (get-index dbm bit)]
+                    (when (= kh (mmap/i32 (+ a (hashes-start nbm) (* 4 di))))
+                      (let [[ka2 kl2 va vl] (kv-at a dbm nbm di)]
+                        (when (bytes= ka2 kl2 ka kl) [va vl]))))
+                  :else nil))
+          (= nt 3)
+          (when (= kh (mmap/i32 (+ a 4)))
+            (some (fn [[ka2 kl2 va vl]] (when (bytes= ka2 kl2 ka kl) [va vl])) (coll-kvs a)))
+          :else nil)))))
+
+;; path copy (map.cljc hamt-assoc / hamt-dissoc and their copy-node-* helpers): every node the walk rewrites is
+;; logged as replaced; the answer is [new-root changed? added?]
+
+(defn- with-entry
+  "The entries of a node with e inserted at data index di (or replacing it, when replace?)."
+  [es di e replace?]
+  (vec (concat (subvec es 0 di) [e] (subvec es (if replace? (inc di) di)))))
+
+(declare hamt-assoc)
+
+(defn- assoc-into-bitmap [ctx off a kh ka kl va vl shift]
+  (let [dbm (mmap/i32 (+ a 4)) nbm (mmap/i32 (+ a 8)) bit (node-bit dbm nbm kh shift)
+        kids (node-children a nbm) es (node-entries a dbm nbm)]
+    (cond
+      (has-bit? nbm bit)
+      (let [ci (get-index nbm bit)
+            [nc changed? added?] (hamt-assoc ctx (nth kids ci) kh ka kl va vl (+ shift 5))]
+        (if (not changed?)
+          [off false false]
+          [(write-bitmap-node! ctx dbm nbm (assoc kids ci nc) es) true added?]))
+
+      (has-bit? dbm bit)
+      (let [di (get-index dbm bit) [ekh eka ekl eva evl] (nth es di)]
+        (if (bytes= eka ekl ka kl)
+          (if (bytes= eva evl va vl)
+            [off false false]
+            [(write-bitmap-node! ctx dbm nbm kids (with-entry es di [kh ka kl va vl] true)) true false])
+          (let [sub (if (or (= ekh kh) (>= shift 30))
+                      (write-collision-node! ctx kh [[ekh eka ekl eva evl] [kh ka kl va vl]])
+                      (build-map-node ctx [[ekh eka ekl eva evl] [kh ka kl va vl]] (+ shift 5)))
+                ndbm (bit-xor dbm bit) nnbm (bit-or nbm bit) nci (get-index nnbm bit)]
+            [(write-bitmap-node! ctx ndbm nnbm (vec (concat (subvec kids 0 nci) [sub] (subvec kids nci)))
+                                 (vec (concat (subvec es 0 di) (subvec es (inc di)))))
+             true true])))
+
+      :else
+      (let [di (get-index dbm bit)]
+        [(write-bitmap-node! ctx (bit-or dbm bit) nbm kids (with-entry es di [kh ka kl va vl] false)) true true]))))
+
+(defn- assoc-into-collision [ctx off a kh ka kl va vl shift]
+  (let [ch (mmap/i32 (+ a 4)) es (mapv (fn [[x y z w]] [ch x y z w]) (coll-kvs a))]
+    (if (= kh ch)
+      (let [i (first (keep-indexed (fn [i [_ eka ekl]] (when (bytes= eka ekl ka kl) i)) es))]
+        (cond (nil? i) [(write-collision-node! ctx kh (conj es [kh ka kl va vl])) true true]
+              (let [[_ _ _ eva evl] (nth es i)] (bytes= eva evl va vl)) [off false false]
+              :else [(write-collision-node! ctx kh (assoc es i [kh ka kl va vl])) true false]))
+      (if (>= shift 30)
+        [(write-collision-node! ctx ch (conj es [kh ka kl va vl])) true true]
+        (let [b1 (bitpos ch shift) b2 (bitpos kh shift)]
+          (if (= b1 b2)
+            (let [[nc _ _] (hamt-assoc ctx off kh ka kl va vl (+ shift 5))]
+              [(write-bitmap-node! ctx 0 b1 [nc] []) true true])
+            [(write-bitmap-node! ctx b2 b1 [off] [[kh ka kl va vl]]) true true]))))))
+
+(defn- hamt-assoc [ctx off kh ka kl va vl shift]
+  (if (= off NIL)
+    [(write-bitmap-node! ctx (bitpos kh shift) 0 [] [[kh ka kl va vl]]) true true]
+    (let [a (blk (:d ctx) off) nt (mmap/u8 a)]
+      (cond (= nt 1) (assoc-into-bitmap ctx off a kh ka kl va vl shift)
+            (= nt 3) (assoc-into-collision ctx off a kh ka kl va vl shift)
+            :else [off false false]))))
+
+(defn- hamt-dissoc [ctx off kh ka kl shift]
+  (if (= off NIL)
+    [off false]
+    (let [a (blk (:d ctx) off) nt (mmap/u8 a)]
+      (cond
+        (= nt 1)
+        (let [dbm (mmap/i32 (+ a 4)) nbm (mmap/i32 (+ a 8)) bit (node-bit dbm nbm kh shift)
+              kids (node-children a nbm) es (node-entries a dbm nbm)]
+          (cond
+            (has-bit? nbm bit)
+            (let [ci (get-index nbm bit) [nc removed?] (hamt-dissoc ctx (nth kids ci) kh ka kl (+ shift 5))]
+              (if removed?
+                [(write-bitmap-node! ctx dbm nbm (assoc kids ci nc) es) true]
+                [off false]))
+            (has-bit? dbm bit)
+            (let [di (get-index dbm bit) [_ eka ekl] (nth es di)]
+              (if (bytes= eka ekl ka kl)
+                (let [ndbm (bit-xor dbm bit)]
+                  (if (and (= 0 ndbm) (= 0 nbm))
+                    [NIL true]
+                    [(write-bitmap-node! ctx ndbm nbm kids (vec (concat (subvec es 0 di) (subvec es (inc di))))) true]))
+                [off false]))
+            :else [off false]))
+        (= nt 3)
+        (let [ch (mmap/i32 (+ a 4)) es (coll-kvs a)
+              i (when (= kh ch) (first (keep-indexed (fn [i [eka ekl]] (when (bytes= eka ekl ka kl) i)) es)))]
+          (cond (nil? i) [off false]
+                (= 1 (count es)) [NIL true]
+                :else [(write-collision-node! ctx kh (mapv (fn [[x y z w]] [ch x y z w])
+                                                          (concat (subvec es 0 i) (subvec es (inc i)))))
+                       true]))
+        :else [off false]))))
+
+;; ── the HAMT set (set.cljc): node [1][0][0:u16][data_bm][node_bm] children values; collision [2][cnt][0][hash][0]
+;;    values; values are [len:u32][bytes]; header [0xEE][flags 1][pad][count][root] ──────────────────────────────
+
+(defn- write-set-bitmap-node! [ctx dbm nbm children vals]
+  (let [vt (reduce (fn [s [_ _ vl]] (+ s 4 vl)) 0 vals)
+        cc (count children)
+        so (alloc! ctx (+ 12 (* 4 cc) vt))
+        a (blk (:d ctx) so)]
+    (mmap/u8! a 1) (mmap/u8! (+ a 1) 0) (mmap/u16! (+ a 2) 0) (mmap/i32! (+ a 4) dbm) (mmap/i32! (+ a 8) nbm)
+    (dotimes [i cc] (mmap/i32! (+ a 12 (* 4 i)) (nth children i)))
+    (reduce (fn [p [_ va vl]] (mmap/i32! p vl) (mmap/copy! (+ p 4) va vl) (+ p 4 vl)) (+ a 12 (* 4 cc)) vals)
+    so))
+
+(defn- write-set-collision! [ctx vh vals]
+  (let [vt (reduce (fn [s [_ _ vl]] (+ s 4 vl)) 0 vals)
+        so (alloc! ctx (+ 12 vt))
+        a (blk (:d ctx) so)]
+    (mmap/u8! a 2) (mmap/u8! (+ a 1) (count vals)) (mmap/u16! (+ a 2) 0) (mmap/i32! (+ a 4) vh) (mmap/i32! (+ a 8) 0)
+    (reduce (fn [p [_ va vl]] (mmap/i32! p vl) (mmap/copy! (+ p 4) va vl) (+ p 4 vl)) (+ a 12) vals)
+    so))
+
+(defn- build-set-node
+  "hamt-conj's trie in bulk: one value inline, two or more pushed a level down — set.cljc compares no hashes, so
+   equal hashes ride down to shift 30, where a collision node takes them."
+  [ctx vals shift]
+  (let [groups (group-by #(mask-hash (first %) shift) vals)
+        idxs (sort (keys groups))]
+    (loop [is idxs dbm 0 nbm 0 kids [] inl []]
+      (if (empty? is)
+        (write-set-bitmap-node! ctx dbm nbm kids inl)
+        (let [i (first is) g (get groups i) bit (bit-shift-left 1 i)]
+          (if (= 1 (count g))
+            (recur (rest is) (bit-or dbm bit) nbm kids (conj inl (first g)))
+            (recur (rest is) dbm (bit-or nbm bit)
+                   (conj kids (if (>= shift 30) (write-set-collision! ctx (first (first g)) g)
+                                  (build-set-node ctx g (+ shift 5))))
+                   inl)))))))
+
+(defn- write-set! [ctx s]
+  ;; a set's elements are keys in the HAMT's sense — hashed and compared by their bytes — so a collection element is
+  ;; flat, not a pointer (FORMAT-DECISIONS.md §3: eve.set encodes elements with the key encoder on every host)
+  (let [vals (mapv (fn [v] (let [[va vl] (enc-scalar (:d ctx) v)] [(murmur3 va vl) va vl])) s)
+        root (if (empty? vals) NIL (build-set-node ctx vals 0))
+        so (alloc! ctx 12) a (blk (:d ctx) so)]
+    (mmap/u8! a 238) (mmap/u8! (+ a 1) 1) (mmap/u16! (+ a 2) 0) (mmap/i32! (+ a 4) (count vals)) (mmap/i32! (+ a 8) root)
+    so))
+
+;; ── the vector trie (vec.cljc): nodes of 32 i32 slots (NIL-filled); value blocks [len:u32][bytes];
+;;    header [0x12][..][cnt@4][shift@8][root@12][tail@16][tail-len@20] ────────────────────────────────────────────
+
+(defn- write-vnode! [ctx offs]
+  (let [so (alloc! ctx 128) a (blk (:d ctx) so)]
+    (dotimes [i 32] (mmap/i32! (+ a (* 4 i)) (if (< i (count offs)) (nth offs i) NIL)))
+    so))
+
+(defn- write-vblock! [ctx [va vl]]
+  (let [so (alloc! ctx (+ 4 vl)) a (blk (:d ctx) so)]
+    (mmap/i32! a vl) (mmap/copy! (+ a 4) va vl) so))
+
+(defn- write-vec! [ctx v]
+  (let [cnt (count v)
+        voffs (mapv #(write-vblock! ctx (enc-value ctx %)) v)
+        toff (if (< cnt 32) 0 (bit-shift-left (unsigned-bit-shift-right (dec cnt) 5) 5))
+        tail (write-vnode! ctx (subvec voffs toff cnt))
+        [root sft] (if (= 0 toff)
+                     [NIL 5]
+                     (loop [nodes (mapv #(write-vnode! ctx (vec %)) (partition-all 32 (subvec voffs 0 toff))) sh 5]
+                       (if (<= (count nodes) 32)
+                         [(write-vnode! ctx nodes) sh]
+                         (recur (mapv #(write-vnode! ctx (vec %)) (partition-all 32 nodes)) (+ sh 5)))))
+        so (alloc! ctx 24) a (blk (:d ctx) so)]
+    (mmap/u8! a 18) (mmap/u8! (+ a 1) 0) (mmap/u16! (+ a 2) 0)
+    (mmap/i32! (+ a 4) cnt) (mmap/i32! (+ a 8) sft) (mmap/i32! (+ a 12) root) (mmap/i32! (+ a 16) tail)
+    (mmap/i32! (+ a 20) (- cnt toff))
+    so))
+
+;; ── the linked list (list.cljc): node [next][vlen][bytes]; header [0x13][..][cnt@4][head@8] ──────────────────────
+
+(defn- write-list! [ctx l]
+  (let [items (vec l)
+        head (reduce (fn [nxt v]
+                       (let [[va vl] (enc-value ctx v) so (alloc! ctx (+ 8 vl)) a (blk (:d ctx) so)]
+                         (mmap/i32! a nxt) (mmap/i32! (+ a 4) vl) (mmap/copy! (+ a 8) va vl) so))
+                     NIL (rseq items))
+        so (alloc! ctx 12) a (blk (:d ctx) so)]
+    (mmap/u8! a 19) (mmap/u8! (+ a 1) 0) (mmap/u16! (+ a 2) 0) (mmap/i32! (+ a 4) (count items)) (mmap/i32! (+ a 8) head)
+    so))
+
+(defn- write-coll!
+  "A collection written to the slab: [pointer-tag header-offset]."
+  [ctx v]
+  (cond (map? v) [16 (write-map! ctx v)]
+        (set? v) [17 (write-set! ctx v)]
+        (list? v) [19 (write-list! ctx v)]
+        :else [18 (write-vec! ctx (vec v))]))
+
+;; ── reading a collection whole ───────────────────────────────────────────────────────────────────────────────────
+
+(defn- map-reduce-kv [d off f init]
+  (if (= off NIL)
+    init
+    (let [a (blk d off) nt (mmap/u8 a)]
+      (cond
+        (= nt 1) (let [dbm (mmap/i32 (+ a 4)) nbm (mmap/i32 (+ a 8))
+                       acc (reduce (fn [acc [_ ka kl va vl]] (f acc (dec-value d ka kl) (dec-value d va vl)))
+                                   init (node-entries a dbm nbm))]
+                   (reduce (fn [acc c] (map-reduce-kv d c f acc)) acc (node-children a nbm)))
+        (= nt 3) (reduce (fn [acc [ka kl va vl]] (f acc (dec-value d ka kl) (dec-value d va vl))) init (coll-kvs a))
+        :else init))))
+
+(defn- set-vals [a nbm dbm]
+  (let [dc (popcount dbm)]
+    (loop [i 0 p (+ a 12 (* 4 (popcount nbm))) acc []]
+      (if (>= i dc) acc (let [vl (mmap/i32 p)] (recur (inc i) (+ p 4 vl) (conj acc [(+ p 4) vl])))))))
+
+(defn- set-reduce [d off f init]
+  (if (= off NIL)
+    init
+    (let [a (blk d off) nt (mmap/u8 a)]
+      (cond
+        (= nt 1) (let [dbm (mmap/i32 (+ a 4)) nbm (mmap/i32 (+ a 8))
+                       acc (reduce (fn [acc [va vl]] (f acc (dec-value d va vl))) init (set-vals a nbm dbm))]
+                   (reduce (fn [acc c] (set-reduce d c f acc)) acc (node-children a nbm)))
+        (= nt 2) (let [cnt (mmap/u8 (+ a 1))]
+                   (loop [i 0 p (+ a 12) acc init]
+                     (if (>= i cnt) acc (let [vl (mmap/i32 p)] (recur (inc i) (+ p 4 vl) (f acc (dec-value d (+ p 4) vl)))))))
+        :else init))))
+
+(defn- vec-nth [d cnt shift root tail n]
+  (let [toff (if (< cnt 32) 0 (bit-shift-left (unsigned-bit-shift-right (dec cnt) 5) 5))
+        voff (if (>= n toff)
+               (mmap/i32 (+ (blk d tail) (* 4 (- n toff))))
+               (loop [node root sh shift]
+                 (let [idx (bit-and (unsigned-bit-shift-right n sh) 31)
+                       c (mmap/i32 (+ (blk d node) (* 4 idx)))]
+                   (if (= sh 0) c (recur c (- sh 5))))))]
+    (when (not= voff NIL)
+      (let [a (blk d voff)] (dec-value d (+ a 4) (mmap/i32 a))))))
+
+(defn read-coll
+  "The collection whose header block is at slab offset so, read whole."
+  [d so]
+  (let [a (blk d so) t (mmap/u8 a)]
+    (case t
+      237 (map-reduce-kv d (mmap/i32 (+ a 8)) assoc {})
+      238 (set-reduce d (mmap/i32 (+ a 8)) conj #{})
+      18 (let [cnt (mmap/i32 (+ a 4)) sh (mmap/i32 (+ a 8)) r (mmap/i32 (+ a 12)) tl (mmap/i32 (+ a 16))]
+           (mapv #(vec-nth d cnt sh r tl %) (range cnt)))
+      19 (let [cnt (mmap/i32 (+ a 4))]
+           (loop [p (mmap/i32 (+ a 8)) i 0 acc []]
+             (if (or (>= i cnt) (= p NIL))
+               (apply list acc)
+               (let [b (blk d p)] (recur (mmap/i32 b) (inc i) (conj acc (dec-value d (+ b 8) (mmap/i32 (+ b 4)))))))))
+      (throw (ex-info (str "eve-disk: collection header type " t " is not read here") {:type t :so so})))))
+
+(defn- c6-cap
+  "The capacity of the class-6 block at data-relative offset off: its live descriptor's D_CAP (the block's whole span,
+   8-rounded), 0 when no live descriptor names it."
+  [d off]
+  (let [dt (c6-dt d) mx (c6-max d)]
+    (loop [i 0]
+      (cond (>= i mx) 0
+            (and (= 1 (desc-ld d dt i D_STATUS)) (= off (desc-ld d dt i D_OFF))) (desc-ld d dt i D_CAP)
+            :else (recur (inc i))))))
+
+(defn- block-bytes
+  "The bytes the block at slab-qualified offset so spans: its class's size, or a class-6 block's capacity."
+  [d so]
+  (let [ci (so-class so)]
+    (if (< ci 6) (nth SIZES ci) (c6-cap d (so-block so)))))
+
+(defn- read-root
+  "The value an atom slot's pointer names (atom.cljc jvm-read-root-value): nil for NIL and the claimed sentinel. A
+   scalar root is the block [0x01][EVE bytes] write-root! allocated (inc el) bytes for; its EVE bytes are read over the
+   block's span past the lead byte — a class-6 block's capacity from its descriptor (before, the span was read as
+   (nth (conj SIZES 1) 6) = 1, so a scalar root over 1 KiB, a long string, read back nil: B0's K2)."
+  [d ptr]
+  (if (or (= ptr NIL) (= ptr CLAIMED))
+    nil
+    (let [a (blk d ptr) t (mmap/u8 a)]
+      (if (= t 1)
+        (dec-value d (+ a 1) (- (block-bytes d ptr) 1))
+        (read-coll d ptr)))))
+
+(defn- write-root!
+  "A value as an atom root (jvm-resolve-new-ptr): nil -> NIL, a collection -> its header, a scalar -> a block
+   [0x01][EVE bytes]."
+  [ctx v]
+  (cond (nil? v) NIL
+        (eve-coll? v) (second (write-coll! ctx v))
+        :else (let [[ea el] (enc-scalar (:d ctx) v) so (alloc! ctx (inc el)) a (blk (:d ctx) so)]
+                (mmap/u8! a 1) (mmap/copy! (+ a 1) ea el) so)))
+
+;; ── .root: worker slots, epochs, heartbeats (atom.cljc) ──────────────────────────────────────────────────────────
+
+(defn- ws-addr [d slot f] (root-addr d (+ WORKERS_START (* slot WORKER_SIZE) f)))
+
+(defn- write-heartbeat! [d slot]
+  (let [now (System/currentTimeMillis)]
+    (mmap/store-i32! (ws-addr d slot 8) (bit-or now 0))
+    (mmap/store-i32! (ws-addr d slot 12) (quot now 4294967296))))
+
+(defn- stale? [d slot]
+  (let [lo (u32 (mmap/load-i32 (ws-addr d slot 8))) hi (mmap/load-i32 (ws-addr d slot 12))]
+    (> (- (System/currentTimeMillis) (+ (* hi 4294967296) lo)) HEARTBEAT_MS)))
+
+(defn- claim-worker-slot! [d]
+  (or (loop [i 0]
+        (when (< i MAX_WORKERS)
+          (if (= 0 (mmap/cas-i32! (ws-addr d i 0) 0 1))
+            (do (mmap/store-i32! (ws-addr d i 4) 0) i)
+            (recur (inc i)))))
+      (loop [i 0]
+        (when (< i MAX_WORKERS)
+          (if (and (= 1 (mmap/load-i32 (ws-addr d i 0))) (stale? d i) (= 1 (mmap/cas-i32! (ws-addr d i 0) 1 1)))
+            (do (mmap/store-i32! (ws-addr d i 4) 0) i)
+            (recur (inc i)))))
+      (throw (ex-info "eve-disk: no free worker slot in .root" {}))))
+
+;; ── the exclusive hold (FORMAT-DECISIONS.md §1; eve atom.cljc enter-inflight! / leave-inflight!) ─────────────────
+;; This host is lock-free (wasm atomics, sequentially consistent): every write to the domain — a worker-slot claim,
+;; an atom-slot claim, a swap attempt, a flush of retired blocks — is counted into ROOT_INFLIGHT, and backs off while
+;; a lock-only host (bb) holds the domain in ROOT_HOLD. Each side writes its word before reading the other's, so of a
+;; held write and an in-flight one at least one sees the other and yields. MEASURED before (main 3cf77f1b, eve
+;; unified, 1:45 AM ET 2026-10-16): contention-all-runtimes (2 JVM + 2 Node + 2 bb + 2 wasm) errored, the JVM reading
+;; a corrupted value (NullPointerException), every scenario without both bb and wasm passing.
+
+(defn- inflight-corrupt! [d op old]
+  (throw (ex-info "eve-disk: exclusive-hold protocol: ROOT_INFLIGHT count is corrupt"
+                  {:op op :inflight-before old :hold (mmap/load-i32 (root-addr d ROOT_HOLD))})))
+
+(defn- hold-stale?
+  "A hold whose holder's heartbeat is HEARTBEAT_MS old, or a joining hold watched that long."
+  [d hold waited-ms]
+  (if (= hold HOLD_JOINING) (> waited-ms HEARTBEAT_MS) (stale? d (dec hold))))
+
+(defn- wait-hold-clear!
+  "Spin, then sleep, until ROOT_HOLD is 0; a dead holder's hold is cleared."
+  [d]
+  (let [t0 (System/currentTimeMillis)]
+    (loop [i 0]
+      (let [hold (mmap/load-i32 (root-addr d ROOT_HOLD))]
+        (when (not= 0 hold)
+          (if (and (> i 1000) (hold-stale? d hold (- (System/currentTimeMillis) t0)))
+            (mmap/cas-i32! (root-addr d ROOT_HOLD) hold 0)
+            (do (when (> i 100) (Thread/sleep 1))
+                (recur (inc i)))))))))
+
+(defn- enter-inflight! [d]
+  (loop []
+    (let [old (mmap/add-i32! (root-addr d ROOT_INFLIGHT) 1)]
+      (when (neg? old) (inflight-corrupt! d :enter old)))
+    (when (not= 0 (mmap/load-i32 (root-addr d ROOT_HOLD)))
+      (mmap/add-i32! (root-addr d ROOT_INFLIGHT) -1)
+      (wait-hold-clear! d)
+      (recur))))
+
+(defn- leave-inflight! [d]
+  (let [old (mmap/add-i32! (root-addr d ROOT_INFLIGHT) -1)]
+    (when (< old 1) (inflight-corrupt! d :leave old))))
+
+(defn- with-write
+  "(f) as a write to the domain: in flight, never under a hold."
+  [d f]
+  (enter-inflight! d)
+  (try (f) (finally (leave-inflight! d))))
+
+(defn- pin! [d]
+  (write-heartbeat! d (:slot d))
+  (mmap/store-i32! (ws-addr d (:slot d) 4) (mmap/load-i32 (root-addr d ROOT_EPOCH))))
+
+(defn- unpin! [d] (mmap/store-i32! (ws-addr d (:slot d) 4) 0))
+
+(defn- min-safe-epoch [d]
+  (loop [i 0 r nil]
+    (if (>= i MAX_WORKERS)
+      r
+      (let [st (mmap/load-i32 (ws-addr d i 0)) e (mmap/load-i32 (ws-addr d i 4))]
+        (if (and (= st 1) (not= e 0) (not (stale? d i)))
+          (recur (inc i) (if (nil? r) e (min r e)))
+          (recur (inc i) r))))))
+
+(defn- park-fn
+  "This participant's park!: a block whose count reached 0 queued on its zero queue at the epoch now."
+  [d]
+  (fn [off kind] (swap! (:retire d) conj {:off off :kind kind :epoch (mmap/load-i32 (root-addr d ROOT_EPOCH))})))
+
+(defn- flush-retires!
+  "jvm-try-flush-retires!, throttled: the zero queue's blocks still at 0 that every pinned reader has passed freed,
+   and what they referenced let go (eve.tally/flush!)."
+  ([d] (flush-retires! d false))
+  ([d force?]
+   (let [now (System/currentTimeMillis) q @(:retire d)]
+     (when (or force? (> (- now @(:flush-ts d)) FLUSH_INTERVAL_MS) (> (count q) FLUSH_QUEUE_THRESHOLD))
+       (reset! (:flush-ts d) now)
+       (tally/flush! (:sio d) (:retire d)
+                     (fn [] (mmap/load-i32 (root-addr d ROOT_EPOCH)))
+                     (fn [] (min-safe-epoch d)))))))
+
+;; ── the domain ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- open-files [base create?]
+  (let [wb (window-bytes)
+        opt (fn [min] {:min (if create? min 0) :create? create?})]
+    {:root (vm/map-file! (str base ".root") (root-window-bytes) (opt ROOT_BYTES))
+     :rmap (vm/map-file! (str base ".rmap") 1048576 {:min RMAP_BYTES :create? true})
+     :data (mapv (fn [i] (vm/map-file! (str base ".slab" i) wb (opt (+ 64 (nth INIT_CAPS i))))) (range 6))
+     :bm (mapv (fn [i] (vm/map-file! (str base ".slab" i ".bm") 1048576
+                                      (opt (bitmap-bytes (quot (nth INIT_CAPS i) (nth SIZES i)))))) (range 6))
+     ;; each class's descriptor columns (eve data.cljc: COUNT, FLAGS and POINTER, each its own file beside the .bm,
+     ;; {base}.slabN.desc-count / .desc-flags / .desc-pointer, entry i block i's), created when a domain has none
+     ;; (zero bytes: every entry virgin), extended with its class
+     :desc (mapv (fn [i] (mapv (fn [col] (vm/map-file! (str base ".slab" i col) (desc-col-bytes (quot wb (nth SIZES i)))
+                                                       {:min (desc-col-bytes (quot (nth INIT_CAPS i) (nth SIZES i)))
+                                                        :create? true}))
+                               DESC_COLS))
+                 (range 6))
+     :c6 (vm/map-file! (str base ".slab6") (c6-window-bytes) (opt 1)) }))
+
+(defn- init-files!
+  "jvm-open-mmap-domain!: every header written over freshly created files (the files' bytes are zero)."
+  [f]
+  (dotimes [i 6]
+    (let [a (:addr (nth (:data f) i)) blocks (quot (nth INIT_CAPS i) (nth SIZES i))]
+      (mmap/store-i32! a SLAB_MAGIC) (mmap/store-i32! (+ a 4) (nth SIZES i)) (mmap/store-i32! (+ a HDR_TOTAL) blocks)
+      (mmap/store-i32! (+ a HDR_FREE) blocks) (mmap/store-i32! (+ a HDR_CURSOR) 0) (mmap/store-i32! (+ a 20) i)
+      (mmap/store-i32! (+ a HDR_BITMAP_OFF) 0) (mmap/store-i32! (+ a HDR_DATA_OFF) 64)))
+  (let [w (:c6 f) a (:addr w)
+        dt 64 doff (* 16 (quot (+ dt (* C6_MAX_DESC DESC_COL_BYTES) 15) 16))]
+    (vm/extend-file! w (+ doff C6_INIT_DATA))
+    (mmap/store-i32! a SLAB_MAGIC) (mmap/store-i32! (+ a 4) 1) (mmap/store-i32! (+ a HDR_TOTAL) C6_MAX_DESC)
+    (mmap/store-i32! (+ a HDR_FREE) 1) (mmap/store-i32! (+ a HDR_CURSOR) 0) (mmap/store-i32! (+ a 20) 6)
+    (mmap/store-i32! (+ a HDR_BITMAP_OFF) dt) (mmap/store-i32! (+ a HDR_DATA_OFF) doff)
+    (mmap/store-i64! (+ a C6_DATA_SIZE) C6_INIT_DATA)
+    ;; descriptor 0 in column form: STATUS at the columns' base, each other field in its own column
+    (let [d0 (+ a dt) cn (* C6_MAX_DESC 4)]
+      (mmap/store-i32! d0 0) (mmap/store-i32! (+ d0 cn) 0) (mmap/store-i32! (+ d0 (* 3 cn)) 0)
+      (mmap/store-i32! (+ d0 cn 4) C6_INIT_DATA) (mmap/store-i32! (+ d0 (* 5 cn)) -1) (mmap/store-i32! (+ d0 (* 4 cn)) 0)
+      (mmap/store-i32! (+ d0 (* 6 cn)) 0))
+    (loop [i 1]
+      (when (< i C6_MAX_DESC)
+        (mmap/store-i32! (+ a dt (* i 4)) -1) (mmap/store-i32! (+ a dt (* C6_MAX_DESC 16) (* i 4)) 0)
+        (recur (inc i)))))
+  (let [r (:addr (:root f))]
+    (mmap/store-i32! (+ r 4) 0) (mmap/store-i32! (+ r ROOT_EPOCH) 1)
+    (mmap/store-i32! (+ r 16) ATOM_TABLE) (mmap/store-i32! (+ r ROOT_SLOT_CAP) MAX_ATOMS) (mmap/store-i32! (+ r ROOT_SLOT_HINT) 1)
+    (dotimes [s MAX_WORKERS] (mmap/store-i32! (+ r WORKERS_START (* s WORKER_SIZE)) 0))
+    (mmap/store-i32! (+ r ATOM_TABLE_HDR) 1096044365) (mmap/store-i32! (+ r ATOM_TABLE_HDR 4) 0)   ;; 'ATOM'
+    (dotimes [s MAX_ATOMS] (mmap/store-i32! (+ r ATOM_TABLE (* 8 s)) NIL) (mmap/store-i32! (+ r ATOM_TABLE (* 8 s) 4) 0))
+    (mmap/store-i32! r ROOT_MAGIC_V2)))
+
+(defn join!
+  "The eve domain at host path `base`: joined when its .root exists, else created (persistent-atom-domain)."
+  [base]
+  (let [root? (vm/try-map-file! (str base ".root") 1048576 {})
+        _ (when root? (vm/unmap! root?))
+        f (open-files base (nil? root?))]
+    (if (nil? root?)
+      (init-files! f)
+      (when (not= ROOT_MAGIC_V2 (mmap/load-i32 (:addr (:root f))))
+        (throw (ex-info "eve-disk: .root has the wrong magic (an old format?)" {:base base}))))
+    (let [d (merge f {:base base
+                      :scratch (vm/scratch! 4194304) :scratch-top (atom 0)
+                      :totals (atom [0 0 0 0 0 0])
+                      :c6-data-off (atom (mmap/load-i32 (+ (:addr (:c6 f)) HDR_DATA_OFF)))
+                      :c6-size (atom 0)
+                      :retire (atom []) :flush-ts (atom 0)})
+          _ (refresh! d)
+          ;; eve's slab context over the same mapped files (classes 0-5 with their .bm and .desc, class 6): eve.tally
+          ;; reads, counts and frees through it
+          d (assoc d :sio (alloc/make-jvm-slab-ctx (conj (mapv :addr (:data f)) (:addr (:c6 f)))
+                                                   (conj (mapv :addr (:bm f)) nil)
+                                                   nil nil nil
+                                                   ;; eve's [count flags pointer] triple a class (alloc.cljc
+                                                   ;; make-jvm-slab-ctx desc-regions-vec), none for class 6
+                                                   (conj (mapv (fn [t] (mapv :addr t)) (:desc f)) nil)))
+          slot (with-write d #(claim-worker-slot! d))]
+      (write-heartbeat! d slot)
+      (assoc d :slot slot))))
+
+(defn close!
+  "close-atom-domain!: the zero queue flushed where no reader is pinned (the rest stay — eve leaks them the same way
+   on close), then the worker slot released."
+  [d]
+  (with-write d #(flush-retires! d true))
+  (mmap/store-i32! (ws-addr d (:slot d) 4) 0)
+  (mmap/store-i32! (ws-addr d (:slot d) 0) 0)
+  nil)
+
+;; ── atoms: the slot table and swap!'s CAS loop (atom.cljc jvm-mmap-swap!) ──────────────────────────────────────────
+
+(defn- slot-ptr [d slot] (root-addr d (+ ATOM_TABLE (* 8 slot))))
+
+(defn- backoff! [attempt]
+  (when (> attempt 3)
+    (Thread/sleep (inc (rand-int (min (bit-shift-left 1 (min (- attempt 3) 3)) 8))))))
+
+(defn- root-ptr
+  "The atom's root pointer — loaded under the caller's pin — with the slab classes re-checked for growth behind the
+   load (eve patch 0004's order): the refresh before the pin can miss a class another process grew, allocated from
+   and published under this root in between, and a block past this process's window must be refused, not read."
+  [d slot]
+  (let [p (mmap/load-i32 (slot-ptr d slot))]
+    (refresh! d)
+    p))
+
+(defn- swap-attempt!
+  "One swap attempt, run in flight: [:ok new-ptr] when its CAS lands (or nothing changed), [:retry nil] when another
+   writer's did. The slot holds the new root before its CAS; a won CAS lets the old root go, a lost one its own new
+   root and every block the attempt allocated that no holder took (eve.atom swap-attempt!'s three moves)."
+  [d slot pa op]
+  (refresh! d)
+  (pin! d)
+  (let [sio (:sio d)
+        ctx (new-ctx d)
+        old (root-ptr d slot)
+        nw (try (op ctx old)
+                (catch Exception e
+                  (tally/free-unheld! sio @(:allocs ctx))
+                  (unpin! d)
+                  (throw e)))]
+    (if (= nw old)
+      (do (unpin! d) [:ok nw])
+      (let [_ (tally/hold-root! sio nw)
+            w (mmap/cas-i32! pa old nw)]
+        (if (= w old)
+          (do (mmap/add-i32! (root-addr d ROOT_EPOCH) 1)
+              (tally/drop-root! sio old (park-fn d))
+              (unpin! d)
+              (flush-retires! d)
+              [:ok nw])
+          (do (tally/drop-root! sio nw (park-fn d))
+              (tally/free-unheld! sio @(:allocs ctx))
+              (unpin! d)
+              [:retry nil]))))))
+
+(defn- swap-loop!
+  "Run (op ctx old-ptr) -> new-ptr until its CAS lands; the committed value's pointer. Each attempt is a write to the
+   domain (with-write); the back-off between attempts is not."
+  [d slot op]
+  (let [pa (slot-ptr d slot)]
+    (loop [attempt 0]
+      (when (>= attempt MAX_SWAP_RETRIES)
+        (throw (ex-info "eve-disk: swap! exceeded its retries" {:attempts attempt})))
+      (let [[tag nw] (with-write d #(swap-attempt! d slot pa op))]
+        (if (= tag :ok)
+          nw
+          (do (backoff! attempt)
+              (recur (inc attempt))))))))
+
+(defn- whole-op
+  "An op writing (f old-value) as a fresh tree (the old value's blocks are let go by the count)."
+  [f]
+  (fn [ctx old] (write-root! ctx (f (read-root (:d ctx) old)))))
+
+;; ── path edits over a map-rooted atom ──────────────────────────────────────────────────────────────────────────
+
+(defn- map-header [d so] (let [a (blk d so)] [(mmap/i32 (+ a 4)) (mmap/i32 (+ a 8))]))
+
+(defn- is-map? [d so] (and (not= so NIL) (not= so CLAIMED) (= 237 (mmap/u8 (blk d so)))))
+
+(defn- raw-get
+  "The raw value bytes [va vl] under key k in the map at header so, or nil."
+  [ctx so k]
+  (let [[kh ka kl] (enc-key ctx k) [_ root] (map-header (:d ctx) so)]
+    (map-get-raw (:d ctx) root kh ka kl)))
+
+(defn- nested-map-ptr
+  "The header offset of the map a value's bytes point at, or nil."
+  [d [va vl]]
+  (when (and (= vl 7) (= 16 (mmap/u8 (+ va 2)))) (let [p (mmap/i32 (+ va 3))] (when (is-map? d p) p))))
+
+(declare assoc-path)
+
+(defn- map-assoc-enc
+  "The map at header so with key k bound to the encoded value (va vl): the new header (so itself when nothing
+   changed). Path copy: what the new header shares with the old is counted by the commit's hold."
+  [ctx so k va vl]
+  (let [d (:d ctx) [cnt root] (map-header d so) [kh ka kl] (enc-key ctx k)
+        [nr changed? added?] (hamt-assoc ctx root kh ka kl va vl 0)]
+    (if changed?
+      (write-map-header! ctx (if added? (inc cnt) cnt) nr)
+      so)))
+
+(defn- assoc-path
+  "The map at header so (NIL: an empty map) with `path` bound to v: the new header."
+  [ctx so path v]
+  (let [d (:d ctx) so (if (is-map? d so) so (write-map-header! ctx 0 NIL)) [k & ks] path]
+    (if (empty? ks)
+      (let [[va vl] (enc-value ctx v)] (map-assoc-enc ctx so k va vl))
+      (let [raw (raw-get ctx so k) child (when raw (nested-map-ptr d raw))]
+        (if child
+          (let [nc (assoc-path ctx child ks v)]
+            (if (= nc child) so (let [[va vl] (enc-pointer d 16 nc)] (map-assoc-enc ctx so k va vl))))
+          (let [old (when raw (dec-value d (first raw) (second raw)))
+                [va vl] (enc-value ctx (assoc-in (if (nil? old) {} old) ks v))]
+            (map-assoc-enc ctx so k va vl)))))))
+
+(defn- get-path [ctx so path]
+  (let [d (:d ctx)]
+    (loop [so so path path]
+      (let [k (first path) ks (next path)]
+      (if (not (is-map? d so))
+        (when (and (not= so NIL) (not= so CLAIMED) (some? k)) (get-in (read-root d so) (cons k ks)))
+        (let [raw (raw-get ctx so k)]
+          (cond (nil? raw) nil
+                (empty? ks) (dec-value d (first raw) (second raw))
+                :else (if-let [c (nested-map-ptr d raw)]
+                        (recur c ks)
+                        (get-in (dec-value d (first raw) (second raw)) ks)))))))))
+
+(defn- dissoc-path [ctx so path]
+  (let [d (:d ctx) [k & ks] path]
+    (if (not (is-map? d so))
+      so
+      (if (empty? ks)
+        (let [[cnt root] (map-header d so) [kh ka kl] (enc-key ctx k) [nr removed?] (hamt-dissoc ctx root kh ka kl 0)]
+          (if removed? (write-map-header! ctx (dec cnt) nr) so))
+        (let [raw (raw-get ctx so k) child (when raw (nested-map-ptr d raw))]
+          (if (nil? child)
+            so
+            (let [nc (dissoc-path ctx child ks)]
+              (if (= nc child) so (let [[va vl] (enc-pointer d 16 nc)] (map-assoc-enc ctx so k va vl))))))))))
+
+;; the editor: {:ctx :ptr} threaded through e-* calls
+
+(defn e-get-in [e path] (get-path (:ctx e) (:ptr e) path))
+(defn e-assoc-in [e path v] (assoc e :ptr (assoc-path (:ctx e) (:ptr e) path v)))
+(defn e-update-in [e path f & args] (e-assoc-in e path (apply f (e-get-in e path) args)))
+(defn e-dissoc-in [e path] (assoc e :ptr (dissoc-path (:ctx e) (:ptr e) path)))
+
+;; ── the atom API ────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- fnv-1a [s]
+  (loop [i 0 h -2128831035]                                              ;; 0x811c9dc5
+    (if (>= i (.-length s)) h (recur (inc i) (imul (bit-xor h (bit-and (.charCodeAt s i) 255)) 16777619)))))
+
+(defn- edit-op [f]
+  (fn [ctx old] (:ptr (f {:ctx ctx :ptr old}))))
+
+(defn- registry-get [d kw]
+  (let [ctx (new-ctx d) p (mmap/load-i32 (slot-ptr d 0))]
+    (when (is-map? d p) (let [raw (raw-get ctx p kw)] (when raw (dec-value d (first raw) (second raw)))))))
+
+;; ── the slot table grows (FORMAT-DECISIONS §12, 2026-10-24) ──────────────────────────────────────────────────────────
+;; Slot i lives at ATOM_TABLE + 8 i for every i: the 256 of the header are followed, past ROOT_BYTES, by as many as the
+;; .root file holds. Root word 20 is the capacity; a claim past it doubles the capacity by CAS (the winner extends the
+;; file, as grow! extends a class; a loser extends to the winner's size — the bytes it gains are zero, and a zero ptr
+;; word is a slot never claimed: free). The per-process bound is the root window (VS_EVE_ROOT_MB, 1 by default:
+;; 130,000 slots); the format's is the file system's. The registry at slot 0 (a map, path-copied under CAS) is unbounded.
+(defn slot-capacity [d] (mmap/load-i32 (root-addr d ROOT_SLOT_CAP)))
+(defn- slot-bytes [cap] (+ ATOM_TABLE (* 8 cap)))
+(defn- ensure-root-capacity!
+  "The .root file holds the capacity its word names (another process may have grown it)."
+  [d]
+  (let [need (slot-bytes (slot-capacity d))]
+    (when (> need (:len (:root d)))
+      (throw (ex-info (str "eve-disk: .root holds " (slot-capacity d) " atom slots — past this process's window; raise VS_EVE_ROOT_MB")
+                      {:cap (slot-capacity d)})))
+    (when (> need (vm/file-size (:root d))) (vm/extend-file! (:root d) need))))
+(defn- grow-slots!
+  "Double the slot capacity by CAS on root word 20; the winner extends the file, a loser extends to the winner's size."
+  [d]
+  (let [cap (slot-capacity d) nc (* 2 cap)]
+    (when (> (slot-bytes nc) (:len (:root d)))
+      (throw (ex-info (str "eve-disk: " nc " atom slots would pass this process's root window; raise VS_EVE_ROOT_MB") {:cap cap})))
+    (mmap/cas-i32! (root-addr d ROOT_SLOT_CAP) cap nc)
+    (ensure-root-capacity! d)))
+(defn- claim-atom-slot! [d kw]
+  (ensure-root-capacity! d)
+  ;; i starts at the hint word (slot 0 is the registry): O(1) a claim. The hint is an mmap/load-i32 and the slot it
+  ;; becomes is encoded into the registry by the Long arm of enc-scalar (MEASURED 2026-10-25, .work/l24/enc e1/e2: two
+  ;; processes claiming from the stored hint, slots 1-10 claimed and found)
+  (let [hint (mmap/load-i32 (root-addr d ROOT_SLOT_HINT))]
+    (loop [i (if (< hint 1) 1 hint)]
+      (if (>= i (slot-capacity d))
+        (do (grow-slots! d) (recur i))
+        (let [p (slot-ptr d i) cur (mmap/load-i32 p)]
+          (if (and (or (= cur NIL) (= cur 0)) (= cur (mmap/cas-i32! p cur CLAIMED)))
+            (do (mmap/store-i32! (+ p 4) (fnv-1a kw))
+                (mmap/store-i32! (root-addr d ROOT_SLOT_HINT) (inc i))   ;; a hint: a stale one only costs a scan
+                i)
+            (recur (inc i))))))))
+
+(defn named-atom
+  "The atom named `kw` (\"ns/name\") in domain d — looked up in the registry (slot 0), else created (a free slot
+   claimed NIL -> CLAIMED, the registry updated): {:domain d :slot n}."
+  [d kw]
+  (ensure-root-capacity! d)
+  (pin! d)
+  (let [found (try (registry-get d kw) (finally (unpin! d)))]
+    (if found
+      {:domain d :slot found}
+      (let [slot (with-write d #(claim-atom-slot! d kw))]
+        (swap-loop! d 0 (edit-op #(e-assoc-in % [kw] slot)))
+        {:domain d :slot slot}))))
+
+(defn value
+  "The atom's value, read whole under a pinned epoch."
+  [a]
+  (let [d (:domain a)]
+    (refresh! d)
+    (pin! d)
+    (try (read-root d (root-ptr d (:slot a)))
+         (finally (unpin! d)))))
+
+(defn get-in*
+  "The value at `path` of a map-rooted atom, reading only that path."
+  [a path]
+  (let [d (:domain a)]
+    (refresh! d)
+    (pin! d)
+    (try (get-path (new-ctx d) (root-ptr d (:slot a)) path)
+         (finally (unpin! d)))))
+
+(defn update! [a f & args]
+  (let [d (:domain a)] (read-root d (swap-loop! d (:slot a) (whole-op #(apply f % args))))))
+
+(defn reset-value! [a v] (update! a (constantly v)) v)
+
+(defn edit!
+  "Several path edits in one CAS: (f editor) -> editor. Answers nil (read the atom for the value)."
+  [a f]
+  (swap-loop! (:domain a) (:slot a) (edit-op f))
+  nil)
+
+(defn update-in! [a path f & args] (edit! a #(apply e-update-in % path f args)))
+(defn assoc-in! [a path v] (edit! a #(e-assoc-in % path v)))
+(defn dissoc-in! [a path] (edit! a #(e-dissoc-in % path)))

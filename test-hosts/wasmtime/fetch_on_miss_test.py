@@ -3,12 +3,12 @@
 verifies each and reads the value back, on the wasmtime host: run 1 (test-hosts/progs/page_tier.vs, PT_MODE=write)
 encodes a 300-entry map into its blocks' wire images (eve.net.codec, WIRE.md §7) and PUTs each to an object-store
 stand-in (test-hosts/vs_blobstore.py: the VS store on workerd) by presigned URL, then prints the map's key; run 2 (PT_MODE=read) starts EMPTY with
-only that key and reads the map back equal — the tree fetched level by level (vs.net.blob-io/fetch-tree: a presign call a
+only that key and reads the map back equal — the tree fetched level by level (vs.base.net.blobs/fetch-tree: a presign call a
 level, every block fetched once and checked against its key) and decoded (eve.net.codec); a blob served with one flipped
 byte makes the read throw naming its key. Never a /blob/<sha> endpoint; no page-by-ID fetch
 (SCOPE §4.2: L14's whole-page fetch was the deviation P8 corrects).
 
-Lane EM6 made the reader eve's and deleted the block tier the reads used to fault through (vs.tier/block-tier, the
+Lane EM6 made the reader eve's and deleted the block tier the reads used to fault through (vs.base.net.pages/block-tier, the
 kernel's by-SHA fault); with it went Phase 3 unit 3.2's bound run (a working-set bound over the block pages that tier
 adopted): a value read is now decoded whole.
 

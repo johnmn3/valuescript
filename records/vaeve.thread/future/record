@@ -1,0 +1,40 @@
+vs-record 1
+name vaeve.thread/future
+source vendor/eve/src/eve/thread.cljc
+span sha256:83eb7dd69799078a24eeab42ffa2c72c341af976a11a664e9f90afed1ee76ff9 228
+module meta meta.wasm sha256:2b67ac30ec58d58dd08dd26bc5663aae6f1153b9a5384d6649770c542d8360f6 541 kind=0
+module meta.1 meta.1.wasm sha256:5d002b5af8931179aaec3dda295e69b6cf92c1d6d56551fbb230abeef55176f2 937 kind=0
+module meta.2 meta.2.wasm sha256:2b67ac30ec58d58dd08dd26bc5663aae6f1153b9a5384d6649770c542d8360f6 541 kind=0
+module meta.3 meta.3.wasm sha256:f29327c86716ce6532db6465d43e48a23e1e2e387866edc19f5331b87c37b779 452 kind=0
+leaf meta 0 "\x01vaeve.thread/future"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.thread/future"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01future"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01&"
+leaf meta.1 10 "\x01body"
+leaf meta.1 11 "list"
+leaf meta.1 12 "\x02:doc"
+leaf meta.1 13 "body on *pool* (else the :io pool): a closure where the pool's threads share this heap, a form with the locals it\x0a   uses where they do not."
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "\x02:macro"
+leaf meta.1 17 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.thread/future"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.thread/future"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

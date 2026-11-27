@@ -1,9 +1,0 @@
-vs-record 1
-name vs.net.bytes/read-u32le
-source src/vs/net/bytes.vs
-span sha256:4da5ffc81f7f590b0d6ed0fd159c50ed10b845ef3b78b8491974fad8b3c855f5 164
-order 1000000
-module fn fn.wasm sha256:3f482aa3391cc43049e88e8dfa87cfbfe62838e901487d95f6c74eb7a4956156 930 kind=1 arity=66
-leaf fn 0 "vs.net.bytes/at"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

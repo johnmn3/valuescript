@@ -1,0 +1,32 @@
+vs-record 1
+name eve.thread.cell/local-cell
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:0223a33108fe6d6613806efb71de1f93ad12401852ed7293e8716d071ba2f300 69
+module meta meta.wasm sha256:2f6476453a0183db0de723f097451702efd159e805e020257d0b40101335cea8 710 kind=0
+module fn fn.wasm sha256:9084ff376a7729b44204baec813dd3a9d78cf910196bd34897ede5f87d0df0ea 686 kind=1 arity=64
+leaf meta 0 "eve.thread.cell/local-cell"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01local-cell"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "list"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:h"
+leaf fn 1 "\x02:t"
+leaf fn 2 "\x02:q"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "zipmap"
+leaf fn 5 "atom"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "eve.thread.cell/LocalCell"
+leaf fn 8 "\x02:queue"
+leaf fn 9 "\x02:idle"
+leaf fn 10 "vs.core/rt-typed-t"
+inline eve.thread.cell/->LocalCell
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

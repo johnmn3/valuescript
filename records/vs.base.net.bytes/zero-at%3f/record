@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.net.bytes/zero-at?
+source src/vs/base/net/bytes.vs
+span sha256:5421062d1ded896bee77cfa36f95c19a1045a3fb19d72b054299f48b72e21bbc 155
+order 1000000
+module fn fn.wasm sha256:abd7380347377ffa7cc018b700e0db4c21abc97de89dc576d223c4cedb4f2401 843 kind=1 arity=67
+leaf fn 0 "vs.base.net.bytes/at"
+leaf fn 1 "number-zero?"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

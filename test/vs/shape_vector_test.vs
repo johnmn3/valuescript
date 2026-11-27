@@ -4,7 +4,7 @@
    the backend's broker simulator test, A4b, pins them against the real broker). One shape a file: a reader's
    fault ended its program.
    SHAPES is eve's write of it (eve.net.atom/snapshot on babashka),
-   VS-SHAPES VS's (vs.net.remote-atom/reset! through a stand-in: L22/vs_shapes.vs): the same root blob and blocks byte
+   VS-SHAPES VS's (vs.net.remote-atom/reset! through a stand-in — that namespace retired; the reader is now vs.atom/at, eve.net.atom: L22/vs_shapes.vs): the same root blob and blocks byte
    for byte (pinned below; VS's store also holds the root blob and the graft), so one read covers both writers. It is
    served to a FRESH reader through a broker and object-store stand-in, so every block is faulted in by key
    (by vs.net.remote-atom's fetch, decoded by eve.net.codec), never resident; the expected answer is {:v [[1]]}, as Clojure reads it back.
@@ -14,7 +14,7 @@
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.cljs.json :as json]
-            [vs.net.remote-atom :as ra]))
+            [vs.atom :as va]))
 
 ;; eve.net.atom/snapshot of the shape on babashka (L22/shapes.clj): base64 bytes — re-minted under ExtCID v3
 ;; (2026-10-25 ET, C5: the 2026-10-17 rows were v2 images, which the v3 reader keys as garbage — `0100…` → 404)
@@ -66,12 +66,25 @@
                 (= method "HEAD") {:status (if (contains? @objects k) 200 404) :headers {} :body ""}
                 :else (let [o (get @objects k)] (if (nil? o) {:status 404 :headers {} :body ""} {:status 200 :headers {} :body o})))))})
 
+(defn- request
+  "the stand-in broker and store as eve.net's platform request ({:method :url :headers :body …} → {:status :headers
+   :body}): the store's URLs to its fetch, the broker's /presign to the store's presigner, the rest to the broker"
+  [req]
+  (let [url (:url req) init {:method (:method req) :headers (:headers req) :body (:body req)}]
+    (cond
+      (str/starts-with? url "https://store.example/") ((:fetch store) url init)
+      (str/ends-with? url "/presign")
+      (let [b (let [x (:body req)] (if (and (string? x) (pos? (count x))) (json/read-str x) {}))]
+        (reply 200 {"urls" ((:presign store) (get b "mode") (get b "keys")) "ttl" 300}))
+      :else (broker url init))))
+
 (defn- handle [id]
-  (ra/remote-atom {:endpoint "https://broker.example" :domain-id "d1" :atom-id id :api-key "k" :fetch broker :store store}))
+  (va/at {:rung :net :endpoint "https://broker.example" :domain-id "d1" :name id :api-key "k"
+          :platform {:request request :sleep (fn [_] nil) :now-ms (fn [] 0) :seed 1}}))
 
 (defn- fresh-read [id]
   (let [a (handle id)]
-    (try (ra/deref a) (finally (ra/release! a)))))
+    (try (deref a) (finally (va/release! a)))))
 
 (deftest both-writers-write-the-same-bytes
   ;; why one fresh read covers both writers (a second read of the same blocks would find them resident)

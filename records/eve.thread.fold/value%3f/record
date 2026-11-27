@@ -1,0 +1,32 @@
+vs-record 1
+name eve.thread.fold/value?
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:9616a4c24a8baf9d3feac587a234de8e86ae2bee6dff7f0b36d3671215b4fdfa 221
+module meta meta.wasm sha256:a1faf37d721d85af4f0bc4bc9e62e96b140f04d6f08311b6900f9657a96ec9f4 869 kind=0
+module fn fn.wasm sha256:ab88b1f14e0a4bd4311139dfcc0569cee7cd0e28500ce66b05c8cee17e7df141 907 kind=1 arity=65
+leaf meta 0 "eve.thread.fold/value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "May x cross a heap as data: no fn anywhere in it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "fn?"
+leaf fn 1 "map?"
+leaf fn 2 "clo-ec332aebbcb81643"
+leaf fn 3 "every?"
+leaf fn 4 "coll?"
+leaf fn 5 "eve.thread.fold/value?"
+leaf fn 6 "make-fn-value"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

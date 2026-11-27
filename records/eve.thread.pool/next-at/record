@@ -1,0 +1,33 @@
+vs-record 1
+name eve.thread.pool/next-at
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:8c97531325622403ddf9878cb4c5042eee222cb5e19d52686f21ee88ac8a6130 108
+module meta meta.wasm sha256:9a057dcf6b6dda58fe33e0b51d77e913a8f21f13e9c614dcfadc3d7ecf5ecee8 780 kind=0
+module fn fn.wasm sha256:d666ca9b8d4eb32ba7da3c7b1fe12c11a9b90461b551c1f644243b3b91b92bb5 732 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/next-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01next-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01i"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:rate"
+leaf fn 1 "\x02:mode"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "System/currentTimeMillis"
+leaf fn 5 "\x02:at"
+leaf fn 6 "\x02:period"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-max"
+inline eve.thread.cell/now
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

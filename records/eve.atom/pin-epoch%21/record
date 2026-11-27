@@ -3,7 +3,7 @@ name eve.atom/pin-epoch!
 source vendor/eve/src/eve/atom.cljc
 span sha256:aecbc5133e47b3761136d59475193758d5ba4b1d632372e1e2ca300da77ffe28 805
 module meta meta.wasm sha256:d6e5f7f373c9ee5166ba19ed3ed015d3827a92ae8ec708a3fd1697cbd0248272 794 kind=0
-module fn fn.wasm sha256:8f184339227b556eed224969a0c3030528e00b7fd83f1871046757a32089dd71 3995 kind=1 arity=66
+module fn fn.wasm sha256:6aa328c3cf716a8dc217e780b71bc48f4ee1073925332188613bfeaf53a18cf2 4000 kind=1 arity=66
 leaf meta 0 "eve.atom/pin-epoch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,7 +46,7 @@ leaf fn 22 "mmap/cas-i32!"
 leaf fn 23 "vs.core/num-inc"
 leaf fn 24 "vs.core/num-dec"
 leaf fn 25 "vs.core/num-bnot"
-leaf fn 26 "vs.thread/worker-id*"
+leaf fn 26 "vs.base.thread/worker-id*"
 leaf fn 27 "vs.core/num-equals"
 leaf fn 28 "mmap/i32"
 leaf fn 29 "mmap/i32!"
@@ -57,4 +57,4 @@ leaf fn 33 "clo-7615c6d7b58ce65d"
 leaf fn 34 "try-runtime"
 inline eve.host/lock!
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

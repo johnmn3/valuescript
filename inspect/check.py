@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""vs/inspect/check.py — `vs inspect` end to end: the verb starts eve's local network (bb net:local) and serves the
-dashboard; the page (Chromium) maps every node green — browser, server, broker, store, three thread servers, two atoms —
+"""vs/inspect/check.py — `vs inspect` end to end (INSPECT-SIMULATOR-PLAN U7): the verb starts the simulator — the blob
+broker, the atom broker (atom.broker's program under inspect/cf_sim.vs), three thread runtimes — and serves the
+dashboard; the page (Chromium) maps every node green — browser, server, broker, blob broker, three thread runtimes, two atoms —
 a swap! from the page moves the counter's epoch and value and the store counts the PUTs, the broker answers /health, a
-pool job runs on a thread server and the map lights it, the console runs `vs -e` on the server, and Ctrl+C stops every
-node, the network's thread servers included. Python Playwright — no JavaScript test driver.
+pool job runs on a thread runtime and the map lights it, the console runs `vs -e` on the server, and Ctrl+C stops every
+node (each node's port closed). Python Playwright — no JavaScript test driver.
 
     python3 vs/inspect/check.py
 
@@ -64,10 +65,12 @@ def main():
         proc.kill()
         return finish()
     errors, console = [], []
-    pids = []
+    pids, ports = [], []
     try:
         req = urllib.request.Request(url + "api/topology")
-        pids = [n["pid"] for n in json.loads(urllib.request.urlopen(req, timeout=10).read())["nodes"] if n.get("pid")]
+        nodes = json.loads(urllib.request.urlopen(req, timeout=10).read())["nodes"]
+        pids = [n["pid"] for n in nodes if n.get("pid")]
+        ports = [int(m.group(1)) for m in (re.search(r":(\d+)", n.get("url") or "") for n in nodes) if m]
     except Exception as e:
         out.append("topology: %s" % e)
     try:
@@ -82,7 +85,7 @@ def main():
             page.wait_for_function("() => window.__INSPECT_READY__ === true", timeout=180000)
             check("the dashboard booted: its atoms made and read (%.1f s)" % (time.time() - t1), True)
             check("the page's placeholder is gone", "Starting the inspector" not in page.inner_text("body"))
-            check("the map holds nine nodes (browser, server, broker, store, three thread servers, two atoms)",
+            check("the map holds nine nodes (browser, server, broker, blob broker, three thread runtimes, two atoms)",
                   page.locator("#map g.node").count() == 9
                   and page.locator("#map g.node", has_text="Coordinator").count() == 0,
                   page.locator("#map g.node").count())
@@ -122,12 +125,12 @@ def main():
                     moved = True
                     break
             check("swap! from the page: the epoch moved and :n is one more", moved, text[:200])
-            node("blob store")
+            node("blob broker")
             page.wait_for_timeout(2500)
             text = aside.inner_text()
             m = re.search(r"PUTs\s+(\d+)", text)
             check("the store counts the presigned PUTs", m is not None and int(m.group(1)) > 0, text[:200])
-            node("thread 0")
+            node("thread runtime 0")
             page.locator("aside button", has_text="run who").first.click()
             ran = None
             for _ in range(240):
@@ -137,7 +140,7 @@ def main():
                     ran = m.group(1)
                     break
             lit = page.eval_on_selector_all("#map g.node rect[stroke='#d29922']", "rs => rs.length")
-            check("a pool job ran on a thread server (%s) and the map lights it" % ran, ran is not None and lit == 1,
+            check("a pool job ran on a thread runtime (%s) and the map lights it" % ran, ran is not None and lit == 1,
                   aside.inner_text()[-200:])
             page.locator("aside textarea").fill("(map inc [1 2 3])")
             page.get_by_role("button", name="run", exact=True).click()   # exactly "run": has_text also matches "run who on the pool"
@@ -156,8 +159,8 @@ def main():
             browser.close()
     finally:
         os.killpg(proc.pid, signal.SIGINT)
-        # every node stopped = the launcher's process group empty and every node's pid gone (the network runs in a
-        # process group of its own: bb net:local, its thread servers)
+        # every node stopped = the launcher's process group empty, every pid the topology named gone, and every node's
+        # port closed (the simulator's nodes run in process groups of their own, which the host's SIGINT reaches)
         def alive(pid):
             try:
                 with open("/proc/%d/stat" % pid) as f:
@@ -179,8 +182,10 @@ def main():
         if not stopped:
             os.killpg(proc.pid, signal.SIGKILL)
         port = int(re.search(r":(\d+)/", url).group(1))
-        with socket.socket() as s:
-            closed = s.connect_ex(("127.0.0.1", port)) != 0
+        def shut(q):
+            with socket.socket() as s:
+                return s.connect_ex(("127.0.0.1", q)) != 0
+        closed = all(shut(q) for q in [port] + ports)
         check("Ctrl+C stops every node (no process of the run left after %.1f s, the port closed)" % (time.time() - t2),
               stopped and closed, "closed=%s left=%s" % (closed, left.strip()[:200]))
     finish()

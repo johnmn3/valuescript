@@ -1,0 +1,39 @@
+vs-record 1
+name eve.thread/free-locals
+source vendor/eve/src/eve/thread.cljc
+span sha256:96698275b51175273cd364025247289a79ca1355e69a5ba0f97648f519fd08e7 712
+module meta meta.wasm sha256:02aec893f17c32952b7d7da827a9fd9f399ccaa944e7951623a08404a47c1695 1371 kind=0
+module fn fn.wasm sha256:97efd096a3c706709406f82408fc04463d1272f3562146bcd97b2bbf1b05e9b6 828 kind=1 arity=66
+leaf meta 0 "eve.thread/free-locals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01free-locals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The locals of a macro's env the body names (cljs-thread's leaf-symbol analysis): the values a travelling form must\x0a   carry. An env whose keys are not the locals (a ClojureScript compiler's) answers none \xe2\x80\x94 that runtime has no\x0a   evaluator, and its forms are refused before they travel. A host whose &env is not a map at all answers none the\x0a   same way: jank (0.1-alpha, measured 2026-11-12) binds &env to the macro's own name symbol, and (keys <symbol>)\x0a   throws there \xe2\x80\x94 the require-phase crash of the thread-family suites."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01body"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "symbol?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "coll?"
+leaf fn 3 "seq"
+leaf fn 4 "tree-seq"
+leaf fn 5 "filter"
+leaf fn 6 "set"
+leaf fn 7 "identity"
+leaf fn 8 "clo-1be4068c987cbb29"
+leaf fn 9 "map?"
+leaf fn 10 "keys"
+leaf fn 11 "vec"
+inline eve.thread/body-symbols
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -16,7 +16,7 @@
    (D-T7). Under vs-eve-host (the process binding) the pump is a sleep; an embedder that co-hosts the sister passes
    its turn. Runs under vs-eve-host only (vs.eve-disk's mapped files)."
   (:refer-clojure :exclude [await])
-  (:require [vs.eve-disk :as ed]))
+  (:require [vs.base.atom :as ed]))
 
 (defn- inbox-name [dir body] (str "cohost.bodies/inbox-" (name body) "@" dir "/bodies"))
 (defn- replies-name [dir] (str "cohost.bodies/replies@" dir "/bodies"))

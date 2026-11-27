@@ -1,0 +1,26 @@
+vs-record 1
+name eve.thread.pool/__form73
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:cf60de7043d9d836f3c2729ae09fb57277e067a4c09531f94a3dc5498288e8a1 107
+module meta meta.wasm sha256:9e88dfed92530766cd1036ef19169466588d2983e4d2aace910b36a5b859a3b8 572 kind=0
+module meta.1 meta.1.wasm sha256:0a61b65d821e6b0bda4350cc33486c981ea6f6e449e4ddc02be8001cbf0619a3 874 kind=0
+leaf meta 0 "eve.thread.pool/IScheduled"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.thread.pool/Pool"
+leaf meta 3 "vs.core/prog-h-type-key"
+leaf meta 4 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "eve.thread.pool/Pool"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "vs.core/prog-h-type-key"
+leaf meta.1 3 "identity"
+leaf meta.1 4 "clo-816382692ca8a404"
+leaf meta.1 5 "vs.core/rt-win-open"
+leaf meta.1 6 "vs.core/rt-win-q1"
+leaf meta.1 7 "vs.core/rt-win-q2"
+leaf meta.1 8 "eve.thread.pool/IScheduled"
+leaf meta.1 9 "clo-3dd9b41a5646576f"
+leaf meta.1 10 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 11 "-schedule"
+leaf meta.1 12 "vs.core/prog-h-ptab-put!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

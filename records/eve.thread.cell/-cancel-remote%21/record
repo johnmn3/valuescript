@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.cell/-cancel-remote!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:c292057856fa086fa87550cf6b1b023f9a88bfbd5bed5a4a705f8c45475f0ff4 409
+order 1000000
+module fn fn.wasm sha256:444ada0504d0a6f8065d8b2afedc856d73aaef8d5ca72165200d2b18834fe771 530 kind=1 arity=65
+leaf fn 0 "eve.thread.cell/IRemoteEntry--vs-t--cancel-remote!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

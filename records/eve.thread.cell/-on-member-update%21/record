@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.cell/-on-member-update!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:efd8419aa3d83b8a3ff9a70b2af5da3dc982415df5be94863fc5b50f9f997d43 482
+order 1000000
+module fn fn.wasm sha256:616666dbb435a6aee8948b013a6805def6dcd0c0b398e50d195c5a1910611fd4 561 kind=1 arity=66
+leaf fn 0 "eve.thread.cell/IPoolEngine--vs-t--on-member-update!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

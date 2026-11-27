@@ -1,10 +1,4 @@
 == fn
 vs-pos 1 relative
 b0+15 2 1 25 1 32 vs.macros/-vec0
-b0+21 2 -27 5 -27 23 vs.macros/-val-eq
-b0+203 2 1 25 1 32 vs.macros/-vec0
-b0+282 2 -38 5 -38 26 vs.macros/-val-eq
-b0+304 2 -206 5 -206 27 vs.macros/-val-eq
-b0+313 2 -38 5 -38 26 vs.macros/-val-eq
-b0+371 2 1 25 1 32 vs.macros/-vec0
 b0+392 0 0 0 0 0

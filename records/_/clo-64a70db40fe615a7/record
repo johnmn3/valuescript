@@ -1,0 +1,10 @@
+vs-record 1
+name clo-64a70db40fe615a7
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3cb7053a5cad1f0e8d7d542578a4734e3cf4f00d07828c00baf5d5c892665573 195
+module clo-64a70db40fe615a7 clo-64a70db40fe615a7.wasm sha256:db97b18fdfa5639252af5b078105b0952cf316ad000114cba80bdd3725018b01 542 kind=1 cid=clo-64a70db40fe615a7 capc=2 argc=1 arity=67
+leaf clo-64a70db40fe615a7 0 "-await-remote"
+leaf clo-64a70db40fe615a7 1 "get"
+leaf clo-64a70db40fe615a7 2 "assoc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

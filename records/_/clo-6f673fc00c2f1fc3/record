@@ -1,0 +1,14 @@
+vs-record 1
+name clo-6f673fc00c2f1fc3
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:f64dd32763c4b3ed81ab5d944fba859116a2e93facba81770247e64a64ac0e05 426
+module clo-6f673fc00c2f1fc3 clo-6f673fc00c2f1fc3.wasm sha256:7af1a6537dd150b05527fd7b3a88d53f65976c2badf09445644a28267fee9297 767 kind=1 cid=clo-6f673fc00c2f1fc3 capc=2 argc=1 arity=67
+leaf clo-6f673fc00c2f1fc3 0 "eve.thread.cell/*loop*"
+leaf clo-6f673fc00c2f1fc3 1 "vs.core/rt-var-of"
+leaf clo-6f673fc00c2f1fc3 2 "hash-map"
+leaf clo-6f673fc00c2f1fc3 3 "push-thread-bindings"
+leaf clo-6f673fc00c2f1fc3 4 "clo-f9e706b88bc2c118"
+leaf clo-6f673fc00c2f1fc3 5 "clo-162e40408396c845"
+leaf clo-6f673fc00c2f1fc3 6 "try-runtime"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

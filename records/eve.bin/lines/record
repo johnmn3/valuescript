@@ -1,0 +1,30 @@
+vs-record 1
+name eve.bin/lines
+source vendor/eve/src/eve/bin.cljc
+span sha256:42c211d023ad19e7d8c00a23e50f51df288d215959f47419133664d12e60b241 268
+module meta meta.wasm sha256:be253aefa69845ceefd37d1ed4bca081163ab913fb34f940f5c16664805d1bca 983 kind=0
+module fn fn.wasm sha256:b33c6420c2ea213103ddbe8b992b9faddab1e6de3c49d4d86739148fb734dce1 594 kind=1 arity=65
+leaf meta 0 "eve.bin/lines"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lines"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The lines of binary b, each a binary viewing b's own bytes (no copy). `reduce` / `transduce` walk b once, one view a\x0a   line; `seq` answers 32 lines a chunk. Terminators as java.io.BufferedReader's readLine: \\n, \\r\\n, a lone \\r."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.bin/Lines--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-1614440388"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+inline eve.bin/Lines--vs-new
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

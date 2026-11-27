@@ -1,8 +1,4 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -5 41 -5 77 vs.jit-wasm/-u37-form-block?
-b0+431 2 0 76 0 93
-b0+450 2 -5 41 -5 77 vs.jit-wasm/-u37-form-block?
-b0+539 2 0 7 0 15
-b0+558 2 -5 41 -5 77 vs.jit-wasm/-u37-form-block?
+b0+11 2 2 3 2 23 vs.jit-wasm/-u37-form-block?
 b0+671 0 0 0 0 0

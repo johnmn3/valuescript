@@ -1,0 +1,41 @@
+vs-record 1
+name eve.bin/line-end
+source vendor/eve/src/eve/bin.cljc
+span sha256:330fe1e7b2994919af1483be4e6bdd679beb02afb722b64e52287747523b445b 314
+module meta meta.wasm sha256:a54e79fcdac6a056b63b03e04f672abaed3c50cc0afcc978a1403a9b03726855 1150 kind=0
+module fn fn.wasm sha256:a2947b9b6e1d796a108b9739552335fc4f20a08405b6e8bf1625094c74e0ba2e 3122 kind=1 arity=67
+leaf meta 0 "eve.bin/line-end"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-end"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The run index of the first terminator byte (\\n or \\r) at or after k (k, lim: run indexes), or lim."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01hb"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01k"
+leaf meta 17 "\x01long"
+leaf meta 18 "\x01lim"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "=="
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-ulong"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "vs.core/num-double"
+inline eve.bin/u8-at
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-35ea546a6d2df4b1
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
+module clo-35ea546a6d2df4b1 clo-35ea546a6d2df4b1.wasm sha256:90edc5d10527c20d0429ecbbd4efc6c5d47c98085c64c5c0ccf57eaff2f47754 542 kind=1 cid=clo-35ea546a6d2df4b1 capc=2 argc=1 arity=67
+leaf clo-35ea546a6d2df4b1 0 "-deref-within"
+leaf clo-35ea546a6d2df4b1 1 "get"
+leaf clo-35ea546a6d2df4b1 2 "assoc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

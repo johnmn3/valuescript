@@ -1,0 +1,11 @@
+vs-record 1
+name vs.base.region/round-up
+source src/vs/base/region.vs
+span sha256:217412e2553d0548ba7c199486233b68e5b5666775a71f8b54270974470336c9 73
+order 1000000
+module fn fn.wasm sha256:ab80691280583e65b1b7f519b2a7c5f21b18c85bbf5c17769f63ed2694e6dfe9 725 kind=1 arity=65
+leaf fn 0 "vs.base.region/WASM_PAGE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "quot"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.base.net.bytes/slice
+source src/vs/base/net/bytes.vs
+span sha256:c6ad4266a36ef58b055e4fe176790c2088acbf7d57d948fa6de235c2c87e6bd7 153
+order 1000000
+module fn fn.wasm sha256:fc70004a5bf600f8561810ae8a5295ef5727c7c8a69f4f8a23bdcca79c5c2833 837 kind=1 arity=67
+leaf fn 0 "clo-d4e1bbdbc703504a"
+leaf fn 1 "vs.base.net.bytes/len"
+leaf fn 2 "min"
+leaf fn 3 "range"
+leaf fn 4 "mapv"
+leaf fn 5 "vector?"
+leaf fn 6 "vec"
+leaf fn 7 "count"
+leaf fn 8 "vs.base.net.bytes/join-range"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

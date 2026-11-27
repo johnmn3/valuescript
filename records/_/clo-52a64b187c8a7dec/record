@@ -1,0 +1,12 @@
+vs-record 1
+name clo-52a64b187c8a7dec
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:ebc26f4836aa47d46175528471fd3664591be62c5f89ab262fbf852f9a6791d6 302
+module clo-52a64b187c8a7dec clo-52a64b187c8a7dec.wasm sha256:51ae2d11001af4df52803d3220766ed981ddf009776f128189b468a4ec19c98c 589 kind=1 cid=clo-52a64b187c8a7dec capc=0 argc=2 arity=66
+leaf clo-52a64b187c8a7dec 0 "\x02:e"
+leaf clo-52a64b187c8a7dec 1 "vs.core/prog-h-raw-get"
+leaf clo-52a64b187c8a7dec 2 "\x02:token"
+leaf clo-52a64b187c8a7dec 3 "eve.thread.cell/settle!"
+leaf clo-52a64b187c8a7dec 4 "some?"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -6,4 +6,4 @@ module clo-8bd99649db5367e3 clo-8bd99649db5367e3.wasm sha256:a7dcaf27afc40f739d3
 leaf clo-8bd99649db5367e3 0 "eve.atom/view-pin!"
 leaf clo-8bd99649db5367e3 1 "clo-d0c801d3bfbc1599"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

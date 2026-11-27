@@ -1,0 +1,13 @@
+vs-record 1
+name eve.bin/__form32
+source vendor/eve/src/eve/bin.cljc
+span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
+module meta meta.wasm sha256:145abd33eebc1b51880fe3d3e0619f27f2cc31fe5756347aad77a60217441f22 556 kind=0
+leaf meta 0 "eve.bin/Lines"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:storage"
+leaf meta 3 "\x02:process-local"
+leaf meta 4 "zipmap"
+leaf meta 5 "eve.deftype.registry/register-host-type!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

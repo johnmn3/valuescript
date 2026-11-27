@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.thread/worker-id
+source src/vs/base/thread.vs
+span sha256:db6c588c64147c3e0d852747d0103e3d92dbbef2e4000a27653b52447905ae3a 36
+order 1000000
+module fn fn.wasm sha256:8f825f161db791cf537896aca5869b8b15ed89859deda01d16510c6a6527a913 432 kind=1 arity=64
+leaf fn 0 "vs.base.thread/worker-id*"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
