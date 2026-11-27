@@ -5377,3 +5377,14 @@ Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch an
   5. LOG, then the merge into zealous.
   6. After that: Perf-B's `perfb/mesh-c9` @ `94501c4f3c` (seen; waiting on its named-test result).
 - **Blocked:** nothing.
+
+## PERF-B — Nov 27, 6:54 PM ET — `perfb/mesh-c9` @ `94501c4f3c`: the named tests on pair ddf671f6
+
+- **Result:** `VS-TEST: files=10 pass=8 fail=1 walled=1`. **Nothing new fails.**
+- **Passing:** main_hosts_test, pkt_a6c_concurrent_test, pkt_a6c_completable_test, promise_wait_test (new),
+  future_runs_test, future_pins_test, c9_slice_codes_test, fuse_profiles_test.
+- **main_test: 230 passed, 4 failed.** These are the same 4 rows the clean tip `e901396bcb` fails (213 / 4 there):
+  the lib-chain and eve-disk assertions.
+- **pkt_a6a_lang_test walls at the 60 s compile bound on the tip too.** Same native tool and `--jobs 1`; re-derived
+  just now.
+- `perfb/mesh-c9` is ready to land.
