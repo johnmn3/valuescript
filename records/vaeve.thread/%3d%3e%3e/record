@@ -1,0 +1,41 @@
+vs-record 1
+name vaeve.thread/=>>
+source vendor/eve/src/eve/thread.cljc
+span sha256:4b34afd54d1d82791ca30f2f3088b7f6966b2f085fb0f9371cdd57361e97255f 832
+module meta meta.wasm sha256:51cfcdb4c9b0213f72fe8ba06e9a7a1a7cf3aead48f3ed6a9b149f1af42899f8 538 kind=0
+module meta.1 meta.1.wasm sha256:9aedf6bcc719f77f2af851717d2caa803fd3df8a8298ab7155a561d90ccb9f76 1494 kind=0
+module meta.2 meta.2.wasm sha256:51cfcdb4c9b0213f72fe8ba06e9a7a1a7cf3aead48f3ed6a9b149f1af42899f8 538 kind=0
+module meta.3 meta.3.wasm sha256:706072985768b8c101c26d8cc82c14ffd7e48c134758f0d42b8d09ebdce58ee7 449 kind=0
+leaf meta 0 "\x01vaeve.thread/=>>"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.thread/=>>"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01=>>"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01x"
+leaf meta.1 10 "\x01&"
+leaf meta.1 11 "\x01forms"
+leaf meta.1 12 "list"
+leaf meta.1 13 "\x02:doc"
+leaf meta.1 14 "->> whose runs of registered transducers are composed (injest's x>>): each run of chunk-separable ones (map filter\x0a   remove keep mapcat cat replace) folded over *pool* (else the :compute pool), read at the call, in chunks sized from\x0a   measurement, lazily; the others \xe2\x80\x94 dedupe, take-while, halt-when and random-sample (injest's parallel set had them:\x0a   they are not chunk-separable, P\xc2\xa71.5), drop-while, take, drop, take-nth, partition-all, partition-by, distinct,\x0a   interpose, map-indexed, keep-indexed \xe2\x80\x94 stepped here, in order; every other form a ->> step. Equal to ->> (as\x0a   eve.thread.fold/xf-seq where ->> has no meaning: cat, halt-when). The call's bindings reach every chunk."
+leaf meta.1 15 "zipmap"
+leaf meta.1 16 "merge"
+leaf meta.1 17 "\x02:macro"
+leaf meta.1 18 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.thread/=>>"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.thread/=>>"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

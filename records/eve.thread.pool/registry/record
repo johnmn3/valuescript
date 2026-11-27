@@ -1,0 +1,30 @@
+vs-record 1
+name eve.thread.pool/registry
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c563dd5ad5fca863b6193495d7bd0e25420ceb35d6ba6a266e51ca27ebef1bd7 359
+module meta meta.wasm sha256:b4b4891583ce791685fb106f02173b7ea0d923c0ddaa86f3162daf66b8e7dd4a 1031 kind=0
+module fn fn.wasm sha256:60a916467c94c55d7357510ae4290508848c404f7702b540194ff9db3cceeb55 627 kind=1 arity=64
+leaf meta 0 "eve.thread.pool/registry"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01registry"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The pool registry of this runtime (an isolate's own, where threads are isolates): pool name \xe2\x86\x92 its descriptor. For a\x0a   pool whose home is a meta-atom (eve.thread.domain) this is a cache of what this runtime claimed there \xe2\x80\x94 the\x0a   meta-atom's :pools is the authority."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "list"
+leaf meta 12 "zipmap"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "clo-ea76f2402f566bf9"
+leaf fn 2 "map"
+leaf fn 3 "eve.thread.cell/pools"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "into"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

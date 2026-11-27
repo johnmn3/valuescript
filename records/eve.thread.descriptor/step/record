@@ -1,0 +1,44 @@
+vs-record 1
+name eve.thread.descriptor/step
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:ef46785325ec938f18a02abb9b4fd00b113125d526ece4ba8861fdee4f6a2a3f 391
+module meta meta.wasm sha256:54bdef4cb6c16182ba0329b467cbbaf5b43850344cf2e1d1d6c14553db3e7b37 915 kind=0
+module fn fn.wasm sha256:18b6d390395e69c959b333b10b48a2b4b6a8af9b10ed058b020362ac6caf6dcc 1009 kind=1 arity=67
+leaf meta 0 "eve.thread.descriptor/step"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01step"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "d moved to state to, kvs merged in; an illegal move throws (ex-data :eve.thread/illegal [from to])."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01d"
+leaf meta 12 "\x01to"
+leaf meta 13 "\x01kvs"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "eve.thread.descriptor/transitions"
+leaf fn 3 "lookup-value"
+leaf fn 4 "contains?"
+leaf fn 5 "assoc"
+leaf fn 6 "merge"
+leaf fn 7 "eve.thread: illegal descriptor transition "
+leaf fn 8 " -> "
+leaf fn 9 " ("
+leaf fn 10 "\x02:id"
+leaf fn 11 ")"
+leaf fn 12 "str"
+leaf fn 13 "\x02:eve.thread/illegal"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+inline eve.thread.descriptor/legal?
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

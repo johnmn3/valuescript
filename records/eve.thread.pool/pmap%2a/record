@@ -1,0 +1,30 @@
+vs-record 1
+name eve.thread.pool/pmap*
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c49fe09e47ba0cb70b21dab3c261df8100d971ffdf041596d55c92baa4445c08 167
+module meta meta.wasm sha256:492c362969af189b88634fa44fcd1a938d545bbed49942f9bdb1e778943774b9 869 kind=0
+module fn fn.wasm sha256:6039e785ece8ddb3a1d36527341aa017cd06c3d6d8e535f6acec1946d7a9d3bb 686 kind=1 arity=67
+leaf meta 0 "eve.thread.pool/pmap*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pmap*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core/pmap on pool p (read by the caller, at the call)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01colls"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-2872f3e678d115d0"
+leaf fn 1 "eve.thread.pool/arg-vectors"
+leaf fn 2 "eve.thread.pool/unchunked-map"
+leaf fn 3 "eve.thread.pool/pmap-calls"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

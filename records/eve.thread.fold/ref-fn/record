@@ -1,0 +1,50 @@
+vs-record 1
+name eve.thread.fold/ref-fn
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:95748e2476bcc21c1138d805ebfd928995c4a23bb6e60dbcd7d8a992b6b29ba0 89
+module meta meta.wasm sha256:cdd8de2e5d05aefa774255e9662e8325cc1787fe23c0d72852705fb002ba2529 778 kind=0
+module fn fn.wasm sha256:fbae8e6410291833af0611e98c2ca1f7fb043f656e394906e2df5acec29d922a 1542 kind=1 arity=65
+leaf meta 0 "eve.thread.fold/ref-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ref-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:eve.thread.fold/task"
+leaf fn 1 "first"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nth"
+leaf fn 4 "eve.thread.task/tasks"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "get"
+leaf fn 8 "eve.thread: no task registered as "
+leaf fn 9 " in this runtime"
+leaf fn 10 "str"
+leaf fn 11 "\x02:eve.thread/refused"
+leaf fn 12 "\x02:unknown-task"
+leaf fn 13 "\x02:task"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "some?"
+leaf fn 18 "\x02:hash"
+leaf fn 19 "vs.core/num-not-equals"
+leaf fn 20 "eve.thread: task "
+leaf fn 21 " differs here (form hash "
+leaf fn 22 ", submitted "
+leaf fn 23 ")"
+leaf fn 24 "\x02:task-skew"
+leaf fn 25 "\x02:fn"
+inline eve.thread.task/task-fn
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

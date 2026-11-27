@@ -1,0 +1,15 @@
+vs-record 1
+name clo-daa8ddb757360952
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:9f00d92c4983980eab712030a88fb49b407f8c1acfdd08f139a9f3fa128e0ce8 348
+module clo-daa8ddb757360952 clo-daa8ddb757360952.wasm sha256:9c668f2e48519fcb35a2088be674729d4104f3d85eda5d9f1dbd8a9de2475f1a 729 kind=1 cid=clo-daa8ddb757360952 capc=2 argc=1 arity=67
+leaf clo-daa8ddb757360952 0 "\x02:threads"
+leaf clo-daa8ddb757360952 1 "disj"
+leaf clo-daa8ddb757360952 2 "lookup-value"
+leaf clo-daa8ddb757360952 3 "update"
+leaf clo-daa8ddb757360952 4 "\x02:loops"
+leaf clo-daa8ddb757360952 5 "dissoc"
+leaf clo-daa8ddb757360952 6 "\x02:live"
+leaf clo-daa8ddb757360952 7 "vs.core/num-dec"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

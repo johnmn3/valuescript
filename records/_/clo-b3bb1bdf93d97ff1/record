@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b3bb1bdf93d97ff1
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-b3bb1bdf93d97ff1 clo-b3bb1bdf93d97ff1.wasm sha256:59ee09aa7e39a53b948ccb340cc48a26f39c3dff75606692b38370ad9733b5eb 539 kind=1 cid=clo-b3bb1bdf93d97ff1 capc=2 argc=1 arity=67
+leaf clo-b3bb1bdf93d97ff1 0 "-wake-all!"
+leaf clo-b3bb1bdf93d97ff1 1 "get"
+leaf clo-b3bb1bdf93d97ff1 2 "assoc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

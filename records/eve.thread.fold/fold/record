@@ -1,0 +1,41 @@
+vs-record 1
+name eve.thread.fold/fold
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:b79a613862c3afc8f9b3c4e527eb4ce03b65435156fc2193a0137a18c2790536 499
+module meta meta.wasm sha256:48e758bb2d6cb5e848fc8ac7ea1db2f950afc5dcfb16036fdbc2a4cf7df08a4c 1156 kind=0
+module fn fn.wasm sha256:62574c1bcc6aed1a994c894f7208c58371a8cb47050f6c62c92c92986d4faff1 480 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:6967728cc646c40fac512aaf46568573ad762218e967d4481d6dbbd09bdfcc9f 533 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:538fb1b27169690d0bd2d2e14ea5ebcc0a15a60bdb4b5b71bb4bdd90025aee70 1105 kind=1 arity=68
+leaf meta 0 "eve.thread.fold/fold"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fold"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core.reducers/fold on *pool* (read here, at the call), else the :compute pool: (fold reducef coll),\x0a   (fold combinef reducef coll), (fold n combinef reducef coll) \xe2\x80\x94 n elements per descriptor, or *chunk*, or (nil, the\x0a   default) sized from measurement (fold-in)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01reducef"
+leaf meta 12 "\x01coll"
+leaf meta 13 "\x01combinef"
+leaf meta 14 "\x01n"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.fold/fold"
+leaf fn.1 0 "eve.thread.fold/fold"
+leaf fn.2 0 "eve.thread.cell/hooks"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "deref"
+leaf fn.2 3 "\x02:current"
+leaf fn.2 4 "get"
+leaf fn.2 5 "\x02:compute"
+leaf fn.2 6 "eve.thread.pool/default-pool"
+leaf fn.2 7 "eve.thread.fold/*chunk*"
+leaf fn.2 8 "eve.thread.fold/fold-in"
+inline eve.thread.pool/pool-for
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

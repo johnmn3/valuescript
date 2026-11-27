@@ -1,0 +1,22 @@
+vs-record 1
+name eve.thread/*pool*
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+module value value.wasm sha256:1e5bd43f35d59e85e171b62d2fc0669792cba99caf752a8200124069297dad84 469 kind=2
+module meta meta.wasm sha256:6c1316ea4142def9c7542a97fc070ce0adea4e43b835539a8c0a1a438461e4eb 682 kind=0
+leaf value 0 "eve.thread/*pool*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread/*pool*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*pool*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

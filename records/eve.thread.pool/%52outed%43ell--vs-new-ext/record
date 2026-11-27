@@ -1,0 +1,13 @@
+vs-record 1
+name eve.thread.pool/RoutedCell--vs-new-ext
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:542f919d4bb907e25f603c24d5ba5ae1100d552782463b1bad5965d2a8fba63a 25
+order 1000000
+module fn fn.wasm sha256:1ff6c802bd2c893a8d252692be9d7b4cafdb96d74c3677b35599164a742d043f 596 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "eve.thread.pool/RoutedCell"
+leaf fn 2 "zipmap"
+leaf fn 3 "vs.core/rt-typed-t"
+leaf fn 4 "vs.core/prog-h-rec-ext"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

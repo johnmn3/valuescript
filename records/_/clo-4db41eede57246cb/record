@@ -1,0 +1,9 @@
+vs-record 1
+name clo-4db41eede57246cb
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:742d061fbd640a52a848d2be7cd0c385959d5f5c5845af5f129e5b1011aaa58f 98
+module clo-4db41eede57246cb clo-4db41eede57246cb.wasm sha256:1bc7348c8d29248964d8fe57ab051a2a60f53c0d707c6e6cd1d436d341b7cb5e 534 kind=1 cid=clo-4db41eede57246cb capc=0 argc=1 arity=65
+leaf clo-4db41eede57246cb 0 "seq"
+leaf clo-4db41eede57246cb 1 "pop"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

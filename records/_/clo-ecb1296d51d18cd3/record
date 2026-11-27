@@ -1,0 +1,18 @@
+vs-record 1
+name clo-ecb1296d51d18cd3
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:ebc26f4836aa47d46175528471fd3664591be62c5f89ab262fbf852f9a6791d6 302
+module clo-ecb1296d51d18cd3 clo-ecb1296d51d18cd3.wasm sha256:fa9894eaad35de53d8fcc71d2d6faac31289df6d83e3c547d216cc60d38d68af 909 kind=1 cid=clo-ecb1296d51d18cd3 capc=1 argc=1 arity=66
+leaf clo-ecb1296d51d18cd3 0 "map?"
+leaf clo-ecb1296d51d18cd3 1 "Eve tagged type expects a field map"
+leaf clo-ecb1296d51d18cd3 2 "\x02:tag"
+leaf clo-ecb1296d51d18cd3 3 "\x01eve.thread.future\x00Promise"
+leaf clo-ecb1296d51d18cd3 4 "\x02:value"
+leaf clo-ecb1296d51d18cd3 5 "vs.core/rt-kvmap-own"
+leaf clo-ecb1296d51d18cd3 6 "ex-info"
+leaf clo-ecb1296d51d18cd3 7 "throw-error"
+leaf clo-ecb1296d51d18cd3 8 "\x02:e"
+leaf clo-ecb1296d51d18cd3 9 "get"
+leaf clo-ecb1296d51d18cd3 10 "\x02:token"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

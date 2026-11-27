@@ -1,0 +1,13 @@
+vs-record 1
+name clo-20dbb483af06e181
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-20dbb483af06e181 clo-20dbb483af06e181.wasm sha256:40ff9ed8643255e79ebb0f7a2267b8a8f70de40fba774b48b25bed32bd2cf425 951 kind=1 cid=clo-20dbb483af06e181 capc=0 argc=2 arity=66
+leaf clo-20dbb483af06e181 0 "\x02:idle"
+leaf clo-20dbb483af06e181 1 "get"
+leaf clo-20dbb483af06e181 2 "clo-234d869419621243"
+leaf clo-20dbb483af06e181 3 "deref"
+leaf clo-20dbb483af06e181 4 "compare-and-set!"
+leaf clo-20dbb483af06e181 5 "some?"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

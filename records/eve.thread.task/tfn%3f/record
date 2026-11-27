@@ -1,0 +1,26 @@
+vs-record 1
+name eve.thread.task/tfn?
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:44076f22e7a41017a0ae148f96f6d5ebd0e5de031e15858f29e413afc898e60a 33
+module meta meta.wasm sha256:136b30a63d54e3d6ebf1a797747fd6042a51c0d397977d3a274bab8cd19dd630 715 kind=0
+module fn fn.wasm sha256:f1ca2287cae9f31c0569b9ceb87a54669bf8d9d0a89c39c1ef53379f32c31faf 579 kind=1 arity=65
+leaf meta 0 "eve.thread.task/tfn?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tfn?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.thread.task/Tfn"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

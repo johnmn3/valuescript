@@ -1,0 +1,45 @@
+vs-record 1
+name eve.thread.pool/IScheduled--vs-t--schedule
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:6c3da6d957bce9a298acc7e735afbcbfdffb5629c9581f84d8830b8600e3ccf5 138
+order 1
+module value value.wasm sha256:4a66d4324ef8ee8433f0a0b2becc9a2701b3a2b53bc3218e34527277f57561f3 503 kind=2
+module meta meta.wasm sha256:8c7ad7aed2bff4ddc6b4daf27fedf29d2d0bbcfee4299fb04389a86811e3c33c 507 kind=0
+module meta.1 meta.1.wasm sha256:8d44c258401c61d9efc26ebddc607073beaddcbccdc98b66e079f989923bd98c 576 kind=0
+module meta.2 meta.2.wasm sha256:b6bb90f8395018401495d1b4d52a02178f905e6c7099e85dfd3e1bf50b479069 558 kind=0
+module meta.3 meta.3.wasm sha256:b196fc3947aee2e5d3172978946af7874f18041ea9aafc71eb90f0a07da5e099 824 kind=0
+leaf value 0 "eve.thread.pool/IScheduled--vs-t--schedule"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.pool/IScheduled--vs-t--schedule"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.thread.pool/IScheduled--vs-t--schedule"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-5b6e9c42c5a82d83"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.thread.pool/IScheduled"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-schedule"
+leaf meta.2 3 "eve.thread.pool/IScheduled--vs-t--schedule"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.thread.pool/-schedule"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.thread.pool"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-schedule"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "\x01a1__"
+leaf meta.3 11 "\x01a2__"
+leaf meta.3 12 "\x01a3__"
+leaf meta.3 13 "\x01a4__"
+leaf meta.3 14 "\x01a5__"
+leaf meta.3 15 "list"
+leaf meta.3 16 "merge"
+leaf meta.3 17 "vs.core/prog-h-def-meta!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

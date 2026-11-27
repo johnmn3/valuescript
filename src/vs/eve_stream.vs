@@ -10,5 +10,9 @@
 ;; eve.tensor's defprotocol forms answered "Wrong number of args (9) passed to a fn" (8 E rows). Coordinator decision
 ;; (cp19-updates, 4:14 PM ET): the four roots below now, so CP27-CP30 merge with a minted family; then the session's
 ;; memory and the defprotocol defect are fixed at their producers and the 148 roots return.
+;; eve.thread is the fifth root (landing lane, 2026-11-26 8:4x PM ET): vs.thread, the one public thread API (A1, CP27),
+;; requires it, and without it every vs.thread program compiled eve.thread's 7 sources in front of itself — MEASURED on
+;; CP30's pair: A1's future_join_hold_test WALLED at its 300 s compile bound, `(vs.thread/future 42)` 11-20 min. The
+;; fifth root adds exactly those 7 sources (eve/thread.cljc and eve/thread/*.cljc, 2,590 lines): 146 closure sources.
 (ns vs.eve-stream
-  (:require [eve.flat.chunk] [eve.map] [eve.vec] [eve.atom]))
+  (:require [eve.flat.chunk] [eve.map] [eve.vec] [eve.atom] [eve.thread]))

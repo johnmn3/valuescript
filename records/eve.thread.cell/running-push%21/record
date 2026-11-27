@@ -1,0 +1,33 @@
+vs-record 1
+name eve.thread.cell/running-push!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:a7af35875724b857b42a6a5e5200ce42c77cf60fe9bc64fbcd665382a2cf72ae 89
+module meta meta.wasm sha256:c0aa38a07f1853e9e4339186682ccda4b125227b715e53cde6ba7130beb2575f 813 kind=0
+module fn fn.wasm sha256:ace9950d9130b142b5fc16680d5b60420538f3411ca618fd6e7c08c436142021 707 kind=1 arity=66
+leaf meta 0 "eve.thread.cell/running-push!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01running-push!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "\x01token"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/*loop*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:st"
+leaf fn 3 "get"
+leaf fn 4 "update"
+leaf fn 5 "\x02:running"
+leaf fn 6 "conj"
+leaf fn 7 "swap!"
+inline eve.thread.cell/st
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

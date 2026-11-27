@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.cell/counter
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:5298ba74a462fa269a1675b3a7534080208115102c10e42f87dbfd13ba90a1a7 26
+module value value.wasm sha256:e0a1accf2f8ff4880ec9690e114d84226232c468ab3c4b7c4e8003d3cd700e6f 607 kind=2
+module meta meta.wasm sha256:5522fce9cea40ef2d882631476ea8428d0fee1ae79839dfb340e9f62db17cf65 488 kind=0
+leaf value 0 "eve.thread.cell/counter"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-f6f23472118fe008"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.cell/counter"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

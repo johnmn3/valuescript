@@ -1,0 +1,50 @@
+vs-record 1
+name eve.thread.descriptor/cancel
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:306bfa990df210d9a1c2b854dbfe7a44735ae7c749129a124ca6a03b7ba5f81e 343
+module meta meta.wasm sha256:4c4d58c153c494f8a7fccd87b9baec9af68836fedcaec5312cad79b37c61a532 992 kind=0
+module fn fn.wasm sha256:3dd57b6b5a0f4bbad210d1996b6f49f47bebade087ed4814b6608fba05b4d651 1436 kind=1 arity=66
+leaf meta 0 "eve.thread.descriptor/cancel"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cancel"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A cancel: a queued descriptor is :cancelled (it never runs); a running or blocked one is marked :cancel-requested\x0a   (its owner's stack is never taken from it); a settled one is unchanged."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01d"
+leaf meta 12 "\x01now"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "\x02:queued"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "\x02:done"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "eve.thread.descriptor/transitions"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:cancelled"
+leaf fn 9 "contains?"
+leaf fn 10 "assoc"
+leaf fn 11 "merge"
+leaf fn 12 "eve.thread: illegal descriptor transition "
+leaf fn 13 " -> "
+leaf fn 14 " ("
+leaf fn 15 "\x02:id"
+leaf fn 16 ")"
+leaf fn 17 "str"
+leaf fn 18 "\x02:eve.thread/illegal"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+leaf fn 21 "\x02:running"
+leaf fn 22 "\x02:blocked"
+leaf fn 23 "\x02:cancel-requested"
+inline eve.thread.descriptor/step
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

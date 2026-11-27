@@ -1,0 +1,14 @@
+vs-record 1
+name clo-025b5b77b74b750b
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:ebc26f4836aa47d46175528471fd3664591be62c5f89ab262fbf852f9a6791d6 302
+module clo-025b5b77b74b750b clo-025b5b77b74b750b.wasm sha256:e7997985d284149a8708b4c985266bdc4ec4a32dea04e72331dd575710b6b8ac 880 kind=1 cid=clo-025b5b77b74b750b capc=0 argc=2 arity=66
+leaf clo-025b5b77b74b750b 0 "\x02:vs-lay-1179550184"
+leaf clo-025b5b77b74b750b 1 "vs.core/rt-slot-ref"
+leaf clo-025b5b77b74b750b 2 "\x02:e"
+leaf clo-025b5b77b74b750b 3 "vs.core/rt-field"
+leaf clo-025b5b77b74b750b 4 "\x02:token"
+leaf clo-025b5b77b74b750b 5 "eve.thread.cell/settle!"
+leaf clo-025b5b77b74b750b 6 "some?"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

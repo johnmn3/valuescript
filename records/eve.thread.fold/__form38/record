@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.fold/__form38
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:b1d8eccf43a423d62ce833f5461ed1ca78928ea3e640262d5b9157bf4152b700 100
+module meta meta.wasm sha256:fa987ba3f9eb78d1d46b8ddd3e85db4e90615c29a6041a78d200250ee6ca3414 628 kind=0
+leaf meta 0 "\x01eve.thread.fold\x00xf-chunk"
+leaf meta 1 "eve.thread.fold/xf-chunk"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "\x01xf-chunk"
+leaf meta 4 "\x01spec"
+leaf meta 5 "\x01chunk"
+leaf meta 6 "list"
+leaf meta 7 "eve.thread.task/form-hash"
+leaf meta 8 "eve.thread.task/register-task!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

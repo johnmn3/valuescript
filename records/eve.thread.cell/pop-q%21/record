@@ -1,0 +1,37 @@
+vs-record 1
+name eve.thread.cell/pop-q!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:64b6c29e1d906e75249e7342120f16b2910654cae3907262efcbeca0abbdf72a 275
+module meta meta.wasm sha256:de082123e45eebbe696c1cca00b5a74703f15a98359d7442dad1ae4e87bec8a4 881 kind=0
+module fn fn.wasm sha256:7d682767bec42b2acc17ac5b958d3eabeb16e52c567ee81d29e1cd8b2c697f79 1002 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/pop-q!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pop-q!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The first entry of queue atom qa, taken out; nil when empty."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01qa"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "deref"
+leaf fn 1 "seq?"
+leaf fn 2 "seq-to-map-for-destructuring"
+leaf fn 3 "\x02:h"
+leaf fn 4 "get"
+leaf fn 5 "\x02:t"
+leaf fn 6 "\x02:q"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "dissoc"
+leaf fn 10 "assoc"
+leaf fn 11 "compare-and-set!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

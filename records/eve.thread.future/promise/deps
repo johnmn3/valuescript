@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.thread.cell/entry
+eve.thread.cell/next-id
+eve.thread.cell/now
+eve.thread.descriptor/claim
+eve.thread.descriptor/descriptor
+eve.thread.future/->Promise
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of
+vs.macros/defn-core
+vs.macros/expand-auto-thread-first

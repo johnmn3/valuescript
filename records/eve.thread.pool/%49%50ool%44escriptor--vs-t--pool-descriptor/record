@@ -1,0 +1,40 @@
+vs-record 1
+name eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:681414cec3a05f3324e373c1b46ee6cbfe231d70f2d7aa05645e8581de1ace4a 73
+order 1
+module value value.wasm sha256:8e9d316f8f0c55cc3f90306f3c8ec9def8f7f081f1a55acb71ddb9d967fd3228 515 kind=2
+module meta meta.wasm sha256:cac3e82e6d00f224f4b0aea2ef163426cdd0e536d33ad76302a1fff4c7cfeef2 519 kind=0
+module meta.1 meta.1.wasm sha256:0b23a0b450c16c9881438402fd72ad4429ac640ac6bfcaa3e0edb197da043691 616 kind=0
+module meta.2 meta.2.wasm sha256:05ba37dd7f99af52612e2cea41998a3193e966a306689fd118bf475067e0c048 582 kind=0
+module meta.3 meta.3.wasm sha256:4e0f8f2721d847ade40a258d2e2bd3b46897cff271537873f663823aeb3e684d 742 kind=0
+leaf value 0 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-b3f1968ef2f00e98"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.thread.pool/IPoolDescriptor"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-pool-descriptor"
+leaf meta.2 3 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.thread.pool/-pool-descriptor"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.thread.pool"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-pool-descriptor"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

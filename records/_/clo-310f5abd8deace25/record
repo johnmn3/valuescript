@@ -1,0 +1,10 @@
+vs-record 1
+name clo-310f5abd8deace25
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:a5a350ebd33d9e35f7054b7b1ba7d219680b6d34994b85fb1c56cb3a0ce36978 1501
+module clo-310f5abd8deace25 clo-310f5abd8deace25.wasm sha256:30c6d5404b11182367e760e318e2ad37e55830966a3fb08428268ea37eaa9709 580 kind=1 cid=clo-310f5abd8deace25 capc=1 argc=1 arity=66
+leaf clo-310f5abd8deace25 0 "clo-fa9a5e30d8c1566a"
+leaf clo-310f5abd8deace25 1 "remove"
+leaf clo-310f5abd8deace25 2 "vec"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

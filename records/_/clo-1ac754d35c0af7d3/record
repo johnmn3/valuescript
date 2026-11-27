@@ -1,0 +1,29 @@
+vs-record 1
+name clo-1ac754d35c0af7d3
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
+module clo-1ac754d35c0af7d3 clo-1ac754d35c0af7d3.wasm sha256:c78255930fa542f2b1cdd1ab37300d42ba71034bbf4a4fda2b32b136a8f38748 1557 kind=1 cid=clo-1ac754d35c0af7d3 capc=3 argc=1 arity=68
+leaf clo-1ac754d35c0af7d3 0 "deref"
+leaf clo-1ac754d35c0af7d3 1 "seq?"
+leaf clo-1ac754d35c0af7d3 2 "seq-to-map-for-destructuring"
+leaf clo-1ac754d35c0af7d3 3 "\x02:futs"
+leaf clo-1ac754d35c0af7d3 4 "get"
+leaf clo-1ac754d35c0af7d3 5 "\x02:more"
+leaf clo-1ac754d35c0af7d3 6 "vs.core/char-count"
+leaf clo-1ac754d35c0af7d3 7 "vs.core/num-le"
+leaf clo-1ac754d35c0af7d3 8 "some?"
+leaf clo-1ac754d35c0af7d3 9 "seq"
+leaf clo-1ac754d35c0af7d3 10 "first"
+leaf clo-1ac754d35c0af7d3 11 "nth"
+leaf clo-1ac754d35c0af7d3 12 "identity"
+leaf clo-1ac754d35c0af7d3 13 "clo-67b1995f3cd31bef"
+leaf clo-1ac754d35c0af7d3 14 "eve.thread.fold/with-call-bindings"
+leaf clo-1ac754d35c0af7d3 15 "conj"
+leaf clo-1ac754d35c0af7d3 16 "rest"
+leaf clo-1ac754d35c0af7d3 17 "vs.core/rt-kvmap-own"
+leaf clo-1ac754d35c0af7d3 18 "reset!"
+leaf clo-1ac754d35c0af7d3 19 "assoc"
+leaf clo-1ac754d35c0af7d3 20 "lookup-value"
+leaf clo-1ac754d35c0af7d3 21 "swap!"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

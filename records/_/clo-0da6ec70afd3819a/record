@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0da6ec70afd3819a
+source vendor/eve/src/eve/thread.cljc
+span sha256:43c101e44132e0b46d664a57808c750e4d674ac7fa093d353e004f28a87b01c5 711
+module clo-0da6ec70afd3819a clo-0da6ec70afd3819a.wasm sha256:9a8503c17246c05e8b05d63396fc28f0bddb3412459a32eda7b0fa86f8b64454 508 kind=1 cid=clo-0da6ec70afd3819a capc=0 argc=1 arity=65
+leaf clo-0da6ec70afd3819a 0 "nth"
+leaf clo-0da6ec70afd3819a 1 "\x01def"
+leaf clo-0da6ec70afd3819a 2 "list"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

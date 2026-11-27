@@ -1,0 +1,19 @@
+vs-record 1
+name eve.thread.pool/->Pool
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:4ad6b2c611cb25e399a41a96ed3618c436ef99ee86afb6b8f242a5cbd4778771 54
+order 1000000
+module fn fn.wasm sha256:1e62447206c4a34bb98b0c69aff46a19da5c47cff073bbbd2fade7e3f8bddadb 890 kind=1 arity=71
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "eve.thread.pool/Pool"
+leaf fn 2 "\x02:name"
+leaf fn 3 "\x02:kind"
+leaf fn 4 "\x02:mode"
+leaf fn 5 "\x02:size"
+leaf fn 6 "\x02:cell"
+leaf fn 7 "\x02:state"
+leaf fn 8 "\x02:opts"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "vs.core/rt-typed-t"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,43 @@
+vs-record 1
+name eve.thread.fold/probe!
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:dce6c55cf240cd66b2b8487bca2713a6ac3f5a60c06d4b0373320a1f6be546c5 712
+module meta meta.wasm sha256:15399be0e388b574ec52a922b3c286864ba824f17abcc0eabd90ab2f5788ee4e 1108 kind=0
+module fn fn.wasm sha256:492a9a5252a6c79769aa23ebda9b404322586fbc2606ac70f1a0d41cbbf2c563 2634 kind=1 arity=67
+leaf meta 0 "eve.thread.fold/probe!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01probe!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The caller's own share and the element cost: slices of 1, 2, 4, ... items taken from next-slice! and given to\x0a   (run! acc slice), which answers the new acc, until probe-ms have passed or the input ends. {:acc :elements :us\x0a   :exhausted}."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01next-slice!"
+leaf meta 12 "\x01run!"
+leaf meta 13 "\x01acc0"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "System/currentTimeMillis"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "seq"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "eve.thread.fold/probe-ms"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "\x02:acc"
+leaf fn 10 "\x02:elements"
+leaf fn 11 "\x02:us"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "\x02:exhausted"
+leaf fn 14 "vs.core/rt-kvmap-own"
+inline eve.thread.fold/now
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

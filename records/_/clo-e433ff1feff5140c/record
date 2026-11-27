@@ -1,0 +1,10 @@
+vs-record 1
+name clo-e433ff1feff5140c
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-e433ff1feff5140c clo-e433ff1feff5140c.wasm sha256:2429501521110fea8fc93e7225f3e08df1a193d3d37faccce1456079fe297767 671 kind=1 cid=clo-e433ff1feff5140c capc=1 argc=1 arity=66
+leaf clo-e433ff1feff5140c 0 "clo-96a91d46477f207a"
+leaf clo-e433ff1feff5140c 1 "some"
+leaf clo-e433ff1feff5140c 2 "conj"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,33 @@
+vs-record 1
+name eve.thread.pool/joined!
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:bc9d4ca4beea4e6e19e1c1f7ce35b72a8f0a05a8bdfe903ca1c87d5d7f150c90 231
+module meta meta.wasm sha256:8beb0819646457ad27e02c5c5542a8f754943c18071c7058685e2d575fd4cc70 914 kind=0
+module fn fn.wasm sha256:0ae0a3e427f1c5c3df041cae5b45b16e47555f44e401e306abaca8262912adde 745 kind=1 arity=67
+leaf meta 0 "eve.thread.pool/joined!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01joined!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A local pool's thread starts serving it (its loop state, so the pool can adopt what it holds if it dies)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01me"
+leaf meta 13 "\x01ls"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "\x02:state"
+leaf fn 4 "get"
+leaf fn 5 "clo-2855b0ad578ac5f3"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

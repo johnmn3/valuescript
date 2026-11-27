@@ -1,0 +1,15 @@
+vs-record 1
+name eve.thread/task-fn
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+module value value.wasm sha256:3034fb7da3a082eb2a9742aecc4c3ffd4252b06369ab1568d87e8ef338094b37 506 kind=2
+module meta meta.wasm sha256:041c53b87b4eb32955624341f365f67f4d0b44b738b619d3099bc34b29942ba0 483 kind=0
+leaf value 0 "eve.thread/task-fn"
+leaf value 1 "eve.thread.task/task-fn"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread/task-fn"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

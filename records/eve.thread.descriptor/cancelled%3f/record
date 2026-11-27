@@ -1,0 +1,30 @@
+vs-record 1
+name eve.thread.descriptor/cancelled?
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:89123645a8013628a63ba2fdd297dc5131e9ac1e97cc379bd36228a05e5aad52 191
+module meta meta.wasm sha256:25e1e0027127e974dffc786424ded312d6548c66caac6f98ae8390a8d7165090 892 kind=0
+module fn fn.wasm sha256:8660f96fc5a95acff9fe309999de27932ce8deb7b7064f7a89a5fd2d7272918d 653 kind=1 arity=65
+leaf meta 0 "eve.thread.descriptor/cancelled?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cancelled?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Does the future of d answer cancelled: d cancelled while queued, or a cancel requested while it ran."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01d"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cancelled"
+leaf fn 1 "\x02:state"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "\x02:cancel-requested"
+leaf fn 5 "true?"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
