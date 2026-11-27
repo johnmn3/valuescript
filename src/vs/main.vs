@@ -72,6 +72,8 @@
    ;; scratch kept or its dump moved
    "VS_CLI_SESSION_IMAGE" "VS_CLI_COMPILE" "VS_CLI_HOST" "VS_EVE_STREAM_SESSION" "VS_EMBED" "VS_SESSION_KEEP"
    "VS_SESSION_DUMP_TO" "VS_SESSION_DUMP_MAP"
+   ;; THE PROGRAM'S CLOSURE stream's opt-out (eve-stream-decide), and compose's stage times on stderr
+   "VS_EVE_CLOSURE_STREAM" "VS_COMPOSE_TRACE"
    ;; THE RUN ENGINE (vs.main.build/run-engine, program-argv, interp): the tier, the promotion threshold, the
    ;; interpreter. MEASURED absent before (2026-11-24 11:00 AM ET): `VS_RUN_ENGINE=native vs run` ran vs-interp
    ;; (strace: the run's execve), the switch read by build.vs never reaching the front

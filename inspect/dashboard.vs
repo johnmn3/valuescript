@@ -1,10 +1,9 @@
 (ns vs.inspect.dashboard
-  "`vs inspect`'s page: the local network (vs/inspect/launch.py) as a live map, on the browser page host (dom.js) in
+  "`vs inspect`'s page: the simulator (vs/inspect/launch.vs) as a live map, on the browser page host (dom.js) in
    its Web Worker, rendered with reagami (vs/src/reagami/core.vs).
 
-   The nodes: this browser (the page itself), the dashboard server (launch.py), eve's local network (bb net:local):
-   the atom broker and the blob store, three thread servers (thread server 0 also the app host), and the domain's
-   atoms under the broker. Every 2 s the page asks the server for the processes it started (/api/topology), the broker
+   The nodes: this browser (the page itself), the dashboard server (launch.vs), the simulator's atom broker and blob
+   broker, three thread runtimes, and the domain's atoms under the broker. Every 2 s the page asks the server for the processes it started (/api/topology), the broker
    for /health, and the broker for each atom's root and epoch (a deref, its lease released); each answer's time is the
    node's latency, each failure a red node. Selecting a node shows what it holds: the store's PUT count, a thread
    server's pool and jobs, the network's own output, an atom's value. The atoms are real: `swap!` runs the network atom
@@ -333,7 +332,8 @@
 (defn- app []
   (let [s (deref -st)
         t (:topology s)]
-    [:div {:style "display:contents"}
+    ;; data-ready: the dashboard booted (its atoms made and read) — what inspect/check.vs waits for in the DOM
+    [:div {:style "display:contents" :data-ready (if (:ready s) "1" "0")}
      [:header [:h1 "VS Inspector"]
       [:span {:class "sub"} (str "the local network · domain " (:domain (deref -cfg)))]
       [:span {:class "pill"} (if t (str "up " (long (/ (- (now) (* 1000 (get t "started" 0))) 1000)) " s") "connecting…")]]

@@ -504,28 +504,45 @@
    source the prelude composes, in order (`vs compile --print-sources`). `write?` false composes without writing."
   ([ctx file] (compose ctx file true))
   ([ctx file write?]
-   (let [ctx (table-ctx ctx)
+   (let [t0 ((or (:now ctx) (fn [] 0)))
+         tr (fn [what x] (when (env ctx "VS_COMPOSE_TRACE")
+                           (errln! ctx (str "COMPOSE-TRACE " what " " (- ((or (:now ctx) (fn [] 0))) t0) " ms")))
+              x)
+         ctx (tr "table" (table-ctx ctx))
          v (:vsroot ctx)
          art (artifact ctx)
          clj? (= "clj" (c/file-dialect ctx file))
-         libs0 (c/lib-chain ctx file)
+         libs0 (tr "lib-chain" (c/lib-chain ctx file))
+         ;; each file's Java libraries, its alias and default libraries, kept in the context's memo (keyed by the
+         ;; environment they read): a compile composes up to four times. MEASURED (2026-11-27, a vs.thread program on
+         ;; the native front, VS_COMPOSE_TRACE): four composes, three of ~50 s, each spending ~38 s in java-libs over
+         ;; the same files
+         ;; the key: the variables these answers read (the stream, the Java sources and quoting, the library roots), a
+         ;; nil and an absent one alike — not the whole environment (MEASURED: two composes of one compile differ in
+         ;; route variables these never read, and the whole-environment key missed)
+         ek (mapv (fn [k] (let [x (env ctx k)] (if (= x "") nil x)))
+                  ["VS_EVE_STREAM_USE" "VS_EVE_STREAM" "VS_EVE_ROOT" "VS_JAVA_SRC" "VS_JAVA_QUOTED" "VS_LIB_ROOTS"
+                   "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_HOST_ROOTS" "VS_GIT_ROOTS" "VS_SOURCE_DIR" "LIB_CHAIN_SKIP"])
+         jl (fn [f] (c/memo ctx [:java-libs f ek] (fn [] (j/java-libs ctx f))))
          ljlibs (reduce (fn [acc lf]
                           (if (or (not= "clj" (c/file-dialect ctx lf)) (str/starts-with? lf (str v "/src/")))
                             acc
-                            (dedupe-into acc (remove (fn [l] (= l "NS")) (j/java-libs ctx lf)))))
+                            (dedupe-into acc (remove (fn [l] (= l "NS")) (jl lf)))))
                         [] libs0)
+         _ (tr "java-libs of the libs" nil)
          libs (if (seq ljlibs) (into ljlibs (remove (fn [l] (some (fn [x] (= x l)) ljlibs)) libs0)) libs0)
-         libs (if clj? (dedupe-into libs (remove (fn [l] (= l "NS")) (j/java-libs ctx file))) libs)
-         libs (dedupe-into libs (c/alias-libs ctx file))
-         libs (dedupe-into libs (c/default-libs ctx file))
-         libs (if (env ctx "VS_EVE_STREAM_USE") (vec (remove (fn [l] (c/eve-stream-has-file? ctx l)) libs)) libs)
+         libs (if clj? (dedupe-into libs (remove (fn [l] (= l "NS")) (jl file))) libs)
+         libs (tr "java-libs of the file" (dedupe-into libs (c/memo ctx [:alias-libs file ek] (fn [] (c/alias-libs ctx file)))))
+         libs (tr "alias + default" (dedupe-into libs (c/memo ctx [:default-libs file ek] (fn [] (c/default-libs ctx file)))))
+         libs (tr "stream filter" (if (env ctx "VS_EVE_STREAM_USE") (vec (remove (fn [l] (c/eve-stream-has-file? ctx l)) libs)) libs))
          data (c/carried-data ctx file)
          carried (vec (keep (fn [ns] (let [p (str v "/src/" (c/ns-rel ns) ".vs")]
                                         (when (and (c/file? ctx p) (c/art-has-ns? ctx ns)) p)))
                             (c/requires-of ctx file)))
          host-dial (and (env ctx "VS_HOST_ROOTS") (cljs-supported? ctx)
                         (some (fn [l] (and (c/file? ctx l) (= "vs" (c/read-dialect ctx l)))) (conj libs file)))
-         clibs (j/cljs-libs ctx (into [file] libs))
+         _ (tr "carried" nil)
+         clibs (tr "cljs-libs" (j/cljs-libs ctx (into [file] libs)))
          _ (when (and (seq clibs) (not (cljs-supported? ctx)))
              (errln! ctx "vs-wasm-leg: this artifact reads no dialect (vs.analyzer/dialect-directive!): ClojureScript files compile as plain Clojure"))
          dial (or host-dial (and (seq clibs) (cljs-supported? ctx)))
@@ -552,7 +569,7 @@
                  (str u "/shapes.vs")))
          nsuser (and (c/file? ctx file) clj? (or (seq libs) (not= data "") shp) (not (rd/first-form-is-ns? (or (c/read-source ctx file) ""))))
          sources (vec (concat (when names-test [ctest]) libs carried [file]))
-         base {:libs libs :sources sources}]
+         base (tr "sources" {:libs libs :sources sources})]
      (cond
        (or (seq libs) (not= data "") shp)
        (let [lpieces (concat (when shp [(or (fs/read-text shp) "")])
@@ -1263,22 +1280,52 @@
    no stream (the program then composes eve's sources, as VS_EVE_STREAM=0)."
   [ctx file]
   (when (eve-stream-posture? ctx)
-    (let [d (eve-stream-dir ctx)]
-      (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
+    (let [full (eve-stream-dir ctx)
+          ;; THE PROGRAM'S CLOSURE: the stream sources the program composes with the stream off (its eve sources, by
+          ;; require), served as a stream of their own — java-stream-mint!'s, keyed by them — not eve's whole stream.
+          ;; MEASURED (2026-11-27, ex/reagami_counter/core.cljs on CP32's pair, native): it composes 31 sources, 7 of
+          ;; them eve's, yet its session installed the whole stream (13,049 records) and its link wrote all of it
+          ;; (31.7 MB, 241 s). A closure mint that fails falls back to the whole stream; VS_EVE_CLOSURE_STREAM=0 opts out.
+          v (:vsroot ctx)
+          listed (set (lines-of (or (fs/read-text (path ctx (eve-stream-list ctx))) "")))
+          rel (fn [l] (when (str/starts-with? l (str v "/")) (.slice l (inc (.-length v)) (.-length l))))
+          ;; every source the prelude composes (compose's :sources: the require chain AND the Java shims java-libs
+          ;; adds — vs.interop, java.*; MEASURED: from lib-chain alone the closure left them out, and THE SESSION
+          ;; recompiled their 105 namespaces from source on every compile)
+          libs (when-not (= "0" (env ctx "VS_EVE_CLOSURE_STREAM"))
+                 (vec (filter (fn [l] (contains? listed (rel l)))
+                              (:sources (compose (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil) file false)))))
+          ;; a closure of more than half the stream is served by the whole stream, minted once per box: each closure
+          ;; stream is a mint of its own (MEASURED: 31 sources ~1 min, 63 ~4 min, ~105 past 4 min), and one that large
+          ;; saves little at its link
+          cd (when (and (seq libs) (<= (* 2 (count libs)) (count listed))) (java-stream-dir ctx libs))
+          d (if (and cd (or (java-stream-ready? ctx cd) (java-stream-mint! ctx cd libs))) cd full)
+          trace (fn [x] (when (env ctx "VS_COMPOSE_TRACE")
+                          (errln! ctx (str "STREAM-TRACE libs " (count libs) "/" (count listed) " closure " (when cd (fs/basename cd))
+                                           " use " (fs/basename d) " ready " (java-stream-ready? ctx d) " -> " (pr-str x))))
+                  x)]
+      (trace
+       (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
         (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
               re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
               macro? (or (some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))
                          (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))]
           (cond (not macro?) {:use d}
                 (nonempty? (str d "/eve.vsrb")) {:use d :session true}
-                :else nil))))))
+                :else nil)))))))
 
 (defn served-ctx
   "eve_stream_decide's part the native front serves: `ctx` with VS_EVE_STREAM_USE the stream that serves `file`'s
    compile (THE JAVA PRELUDE SERVED) or unset, decided once per file (VS_EVE_STREAM_FOR's rule). A program that reaches
    the vendored eve is not decided here (compile-here names it)."
   [ctx file]
-  (if (= file (:served-for ctx))
+  ;; the compile's scratch copy (VS_PROGRAM_COPY) keeps the decision made for the file it copies (VS_PROGRAM_SOURCE).
+  ;; MEASURED before (2026-11-27, `vs compile` of a vs.thread program, VS_COMPOSE_TRACE): the decision for the program
+  ;; ({:use <eve's stream> :session true}) was made again for the copy under /tmp, which reaches no eve (an eve
+  ;; namespace resolves only for a requirer in the tree), so the copy compiled unserved: THE SESSION installed no
+  ;; bundle and compiled all 105 of the chain's namespaces from source (a 1.5 MB prelude)
+  (if (or (= file (:served-for ctx))
+          (and (:served-for ctx) (= file (env ctx "VS_PROGRAM_COPY")) (= (:served-for ctx) (env ctx "VS_PROGRAM_SOURCE"))))
     ctx
     (let [ctx (assoc ctx :served-for file)]
       (if (served-stream-reached? ctx file)

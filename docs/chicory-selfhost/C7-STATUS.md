@@ -1971,3 +1971,504 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Blocked:**
   - the broker under the simulator, on the emitter item;
   - U1's runtime checks, on CP27.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 12:00 ET
+
+- **John's layering ruling (~11:55 AM, widened ~12:10 PM):** every VS implementation becomes a base, `vs.base.*`; eve
+  sits on it through its adapters; every `vs.*` becomes the facade over eve, keeping the old names. Names mirror eve's
+  (`vs.<eve name>`), and the odd ones retire.
+  - The plan now carries it: INSPECT-SIMULATOR-PLAN U1, map L1–L11, measured over eve's 148 namespaces, `src/vs` and
+    the kernel's modules.
+  - One open question there, L4: do the core's literals stay the kernel's?
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` f2f8c71fd9; eve `claude/epic-gauss-plitax` c1bd2857):
+  - L1 `8cac599215`: `vs.base.thread`, and `vs.thread` as eve.thread plus the old names.
+    - Kernel `mesh.vs`, boot `lk_mesh_keep` and core changed in step.
+    - dsl-port-gate `mesh boot` 2/2 EMITTED; check-mesh-hooks OK for the base.
+    - Posted to the landing at 12:03 PM.
+  - L9 `f2f8c71fd9`: `vs.fetch` → `vs.base.http`, `vs.http.server` → `vs.base.http-server`; facades `vs.http` and
+    `vs.http-server`.
+    - The analyzer's js/fetch alias moved too, so this is a corpus item.
+    - Before the rename: counter_do served through the facade under cf_sim (1, 2, sql row).
+  - Earlier this hour:
+    - `vs.atom/at` (U2's program API); U2's and U4's designs in the plan;
+    - the `vs.net` faces: store, presign, wire, run, blobs. Measured: PUT 200, GET bytes, tampered 403, wrong mode 403.
+- **Running:** the renamed L9 set, compiling: an http probe and counter_do. The front is rebuilding first, since
+  `vs.main.build` changed.
+- **Next:**
+  - L9's run;
+  - the L9 landing item (analyzer_scope);
+  - L8 (the `vs.net` bases);
+  - then L2/L3 with U2.
+- **Blocked:**
+  - the broker under the simulator, on the emitter item (11:40);
+  - runtime checks of eve-backed facades past 300 s, on CP27 (U0).
+
+### STATUS — inspector (C7 seat) — 2026-11-26 12:17 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` a517822ed3; eve `claude/epic-gauss-plitax` af79fd93):
+  - L9 measured on the renamed set:
+    - `vs.http`'s `fetch`, `get` and eve.http's `request` each reached the blob broker (403 unsigned);
+    - with no host, `no host serves op family :fetch`;
+    - counter_do through `vs.http-server` under cf_sim answered 1, 2 and the sql row.
+  - L3a `14594b83a5`: `vs.mmap` → `vs.base.region`, with `vs.region` over eve.region keeping every `vs.mmap` name.
+    eve's region adapter moved too, which rides CP27's single mint (posted to the landing).
+  - **John on bytes (~12:05 / ~12:15 PM):** bytes are one value, the binary (the core's B1 `binary`, eve.bin over it).
+    `vs.net.bytes`'s byte strings are the old workaround, so the plan's bytes row is a migration, and my
+    strings-or-vectors question is withdrawn. New plan unit U1b covers finding and fixing every byte-string
+    workaround in the tree; a first grep measurement by area is in, and the classified inventory is in progress.
+  - `vs.bin` written (`a517822ed3`): eve.bin's API, plus `vs.net.bytes`'s operations over binaries.
+  - **Correction, times:** my landing-mailbox headers "12:22" and "12:32 PM ET" were written about 12:05 and 12:08 PM.
+    I labelled them without the clock. Corrected there.
+- **Running:** the U1b inventory, classifying every byte-string site by reading it.
+- **Next:**
+  - the inventory into the plan;
+  - the hazard sites first (byte reads through text operations, under B1's UTF-16 units);
+  - then `vs.net.bytes`'s callers onto `vs.bin`.
+- **Blocked:**
+  - runtime checks of eve-backed facades (`vs.bin`'s probe ran out its 290 s compiling eve.bin from source). Until
+    CP27's eve mint, this tree serves no eve stream: the renamed bases have no records yet.
+  - the broker under the simulator, on the emitter item.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 12:39 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` f399c23850):
+  - `dae6281d8b`: U1b's inventory, `docs/chicory-selfhost/U1b-BYTE-STRINGS-INVENTORY.md`.
+    - Every byte-string workaround in the tree, classified and line-cited, with a migration order: the B1-broken sites
+      → the kernel rows' binary arms → eve.bin/encoding and `vs.bin`/`vs.crypto` → the leaf codecs → the wire →
+      the tests and `vs.net.bytes` retired → the toolchain.
+    - Also `vs.bin` made correct. Its first cut called eve.encoding's codec slots, which are nil on VS, and handed B1
+      binaries to eve.bin, whose host byte type is not B1. Now it runs on the core's binary. Measured with bytes ≥ 0x80:
+      count, hex, base64, signed nth / unsigned ubyte, slice, join, u32, unsigned compare.
+  - `f399c23850`: the sites B1 broke, fixed at their producers (byte indexes and byte joins).
+    - The sites: `repl/host.vs`, `browser/serve.vs`, `http/router.vs`, `inspect/launch.vs`, `vs.session`'s
+      HMAC, and `blob_broker`'s `pct-decode`.
+    - Measured after: the HMAC with keys starting `7` / `]` and a non-ASCII message equals Python's; the paths cut
+      right. `session_test` and `hi_router_test` pass (VS-TEST pass=1 fail=0 each).
+- **Running:** none.
+- **Next:** U1b step 2, the kernel rows' binary arms (crypto, base64, block/slot rows). That is a kernel change, so it
+  goes as one landing item with a probe pair, its change list frozen first (rule 22).
+- **Blocked:**
+  - eve-backed runtime checks over 290 s until CP27's eve mint;
+  - the broker under the simulator, on the emitter item;
+  - CP27's pin versus the tip: my note to the coordinator is posted, no reply yet.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:01 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` eceed00367; eve c1bd2857 → 6ab5ee7d). John asked for the
+  plan's items in a row (~12:45 PM). Done since 12:39:
+  - 56 plain facades;
+  - L2 `vs.atom`, L7 `vs.crypto`, L8 the `vs.net` bases and facades;
+  - U2: `vs.net.remote-atom` deleted, its callers on `vs.atom/at`;
+  - two kernel items, the binary arms and twins (dsl-port-gate EMITTED);
+  - eve.encoding's codec slots filled;
+  - U4 thread runtime;
+  - U6: `vs inspect` is the simulator, with no bb;
+  - U5: the dashboard as the page host's worker thread and a peer on `vs.atom/at`.
+  - Each unit's state and its wait are in INSPECT-SIMULATOR-PLAN §1b.
+- **Measured:** net_graft_test, eve_wire_test and tl_02c_coordinator_cas_test pass on the renamed bases.
+- **Next:** U1b steps 4–7, the leaf codecs, the wire consumers and the tests onto the binary.
+- **Blocked:** the eve-backed checks, on CP27's mint; the broker and the binary arms, on the landing.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:07 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` 87dd526209):
+  - `4d1ab3a3ac` U7: `inspect/check.py` checks the simulator's nodes; the blob broker answers `/health` with its counts.
+  - `87dd526209` L10: `vs.dom.core` / `codec` / `headless`.
+- **The landing (1:02 PM):** CP27 landed at `8cac599215` (A1 and the emitter item); the eve mint is running. My later
+  rows (L9, L3a, the two kernel items, the eve adapter moves) are a later unit with a second mint, as posted.
+- **Running:** the blob broker's recompile with `/health`, behind a rebuild of the front its sources triggered.
+- **Next:** U1b steps 4–7 (onto the binary), once a pair carries the kernel's binary arms.
+- **Blocked:** the eve-backed checks, on CP27's eve mint; the binary-arm consumers, on the later landing.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:29 ET
+
+- **Moved:** none since 13:07; the tip is still `87dd526209`.
+  - The blob broker's `/health` is MEASURED: gets 0 → 1 and refused 0 → 1 after an unsigned GET.
+  - The coordinator broadcast John's layering brief (1:25 PM).
+- **Landing:** CP28 (Perf-B's D59-ENQ) is landing first, and CP27's eve mint waits for it. I recommended taking the tip
+  as one pair after CP28, then minting eve once.
+- **Running:** none.
+- **Next:** U1b steps 4–7 once a pair carries the binary arms.
+- **Blocked:** the eve-backed checks, on the eve mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:37 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` `1998f8eb7c`):
+  - `19127c4305`: CP27's landed pair merged.
+  - `a6e4914f0d`: blob crypto's AES runs on the kernel row; the facades' named test is added.
+  - `2944882c27`: 104 stale records of the renamed sources removed. The macro-image link had refused the tree on them.
+  - `1998f8eb7c`: analyzer_scope harvested; linkstream is clean.
+- **Landing:** CP28 landed at 1:30 PM. The order is CP29 (the line view), then CP30 (this tip, posted as
+  `1998f8eb7c`), then the one eve mint.
+- **Measured:** cf_sim compiles (245 s) and the broker_sim_rows driver compiles (39 s), both on CP27's pair.
+- **Running:** none.
+- **Next:** the broker compile and the broker_sim_rows run (U3's done bar), on the eve mint's image. Meanwhile, U1b's
+  remaining migrations from the inventory.
+- **Blocked:** the broker compile, on a macro image for the current builder: a 524 s link, past the 300 s cap, which
+  the eve mint produces. The eve-backed checks, on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:43 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` `47616d0509`; eve `claude/epic-gauss-plitax` `ce3a4b95`):
+  - `ae9d0837c4` (eve `747b22ec`): eve.crypto's AES-256-CTR and GCM run on the kernel's rows.
+    - It used to be portable code over vectors.
+    - MEASURED with the adapter's expressions on CP27's pair: NIST GCM test case 14 seal and open equal, a forged tag
+      answers nil, SP 800-38A F.5.5 CTR equal.
+    - It is an eve-family source, so it rides the one mint. Posted to cp19-updates.
+  - `47616d0509` (eve `ce3a4b95`): eve.http and eve.http-server use the kernel's base64.
+    - Every request's `:body-b64` used to be UTF-8 to a vector, then base64 a byte at a time.
+    - MEASURED: `rt-b64-encode` of "héllo ✓ 😀" equals Python's base64 of its UTF-8.
+- **Measured:** blob_enc_test walls at `vs test`'s 60 s compile bound until the mint, because vs.base.net.bytes
+  compiles from source.
+- **Running:** none.
+- **Next:** more of U1b's eve-side items before the mint, then the broker on the mint's image.
+- **Blocked:** the broker compile (a 524 s macro-image link, past the cap) and the eve-backed checks, both on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:50 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` `c45ee93e7a`; eve `a5de6e24`):
+  - `a98b28983b` (eve `a5de6e24`): eve.dom's VS bridge base64 runs on the kernel. MEASURED: the base64 of a binary
+    holding 00 FF 01 80 68 equals Python's.
+  - `0f7ede74a0`: `vs inspect`'s launcher reads JSON with vs.cljs.json; the hand reader that built strings through
+    rt-byte is deleted. MEASURED: order kept, the \u escape read, longs and doubles as json.loads leaves them, malformed
+    text answers ::bad.
+  - `49709b0b53`: vs.bin covers vs.base.net.bytes's operations (len, at, of-ints, ints, hex-at, zero-at?, read-i32le).
+    MEASURED over bytes ≥ 0x80 against Python.
+  - `c45ee93e7a`: the plan's layering map shows every row L1–L11 written, with its commits.
+- **Landing:** no news since 1:30 PM. The order is CP29 (the line view), then CP30 (this tip), then the one eve mint.
+- **Running:** none.
+- **Next:** after CP30, move vs.base.net.bytes's callers onto vs.bin (U1b steps 4–6). After the mint, the broker
+  compile, broker_sim_rows and the eve-backed checks.
+- **Blocked:** U1b steps 4–6 on CP30's binary arms. The broker compile and the eve-backed checks on the eve mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 14:13 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` `0e6a2351a6`; eve `37213957`):
+  - Perf-B's eve line view (`perfb/eve-line-view` @ `6edeea0a`) is merged into eve `claude/epic-gauss-plitax`
+    (`37213957`, clean) and vendored byte-equal (`0e6a2351a6`), as the landing lane asked, so it rides the one mint.
+  - PIN and deps.edn now name `37213957`.
+- **Landing (1:59 PM):** CP29 (the line view) landed, builder `1d19283100d96bcc`, gate 1.01. CP30 is merging my
+  `ae9d0837c4` and re-encoding program_runtime (`9516a1367b`). I asked them to take `0e6a2351a6` before the
+  mint; it adds nothing to the pair.
+- **Running:** none.
+- **Next:** after CP30, U1b steps 4–6. After the mint, the broker compile, broker_sim_rows and the eve-backed checks.
+- **Blocked:** on CP30 and the mint, as before.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 14:35 ET
+
+- **Moved:**
+  - CP30 landed at 2:28 PM: builder `ff5e48959672d77b`, gate 0.99. It carries my tip `ae9d0837c4` (L9, L3a, L8,
+    the facades, the binary kernel items), and the eve re-vendor `0e6a2351a6` was taken for the mint.
+  - My branch is fast-forwarded to the landing lane's `99e493bc69` (VS `claude/epic-gauss-plitax`, ls-remote).
+- **Landing:** the one eve mint is running now, on CP30's image (macro image, closure list, eve-mint).
+- **Running:** `u1b_crypto_binary_test` (the binary items' named test) on CP30's pair, compiled with its own
+  run-tests call. `vs test`'s 60 s compile bound walls it until the mint serves vs.base.net.bytes.
+- **Next:** U1b steps 4–6, moving vs.base.net.bytes's callers onto vs.bin. Then, after the mint, the broker compile,
+  broker_sim_rows and the eve-backed checks.
+- **Blocked:** the broker and the eve-backed checks, on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 14:53 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax`, ls-remote `6b707c5b18`):
+  - **MEASURED on CP30's pair:** `u1b_crypto_binary_test` PASS (1/1). CP30's crypto and base64 routines take the
+    binary.
+  - `b757a54ea4`: the coordinator's skeleton codec reads the blob in place. `tl_02b_coordinator_lifecycle_test` and
+    `net_wire_dialect_test` PASS (2/2).
+  - `ba7ce64574`: a set root's XOR-0xEE key is now a digit-for-digit hex map, in walk, blobs and meter.
+    `meter_input_test` PASS. The walk and blobs paths are tested through the eve facade, so they run after the mint.
+  - `6b707c5b18` (category 4, found here): vs.base.net.blobs joined byte vectors with `str`, a text join that drops
+    a leading 0x01. It now uses of-ints, and slots decode in place. Its named test `u1b_blobs_bytes_test` waits for
+    the mint, because vs.base.net.blobs requires eve.net.codec.
+  - None of these four files is in the landing lane's 237-source eve closure, so the mint is unaffected.
+- **Defect found (tooling):** `timeout N bin/vs test …` kills bin/vs but not the `vs-load` it started. Two killed
+  runs left `vs-load` + `vs-aot --build` (a dev-image link and its native build) running under init, at load 5. I
+  stopped them (pids 6652, 13313 and their compilers). Until the mint ships its macro image, an eve-touching test from
+  this seat starts that 524 s link, so I run none.
+- **Running:** none.
+- **Next:** after the mint, the broker compile, broker_sim_rows and the eve-backed tests (u1b_blobs_bytes,
+  u1_facades, blob_enc, merkle_sorted, tl_01b). Meanwhile, more U1b sites on the bases.
+- **Blocked:** on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 15:18 ET
+
+- **Moved:** none since 14:53 (VS `claude/epic-gauss-plitax` `6b707c5b18`).
+- **Landing (3:08 PM):** the eve mint on CP30's pair is at 3,218 of 6,705 requests, 0 E, projected to finish near
+  3:45 PM. Then come the records check, the served-stream install, and the named tests of CP27 to CP30.
+- **Running:** none. I run no eve-touching test until the mint's image and stream are installed; one now would start a
+  524 s dev-image link beside the mint.
+- **Next:** at the install, the broker compile, broker_sim_rows (U3's done bar), and u1b_blobs_bytes, u1_facades,
+  blob_enc, merkle_sorted and tl_01b.
+- **Blocked:** on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 15:40 ET
+
+- **Moved:** none (VS `claude/epic-gauss-plitax` `6b707c5b18`).
+- **Landing (3:32 PM):** the one eve mint for CP27 to CP30 is at 3,878 of 6,705 requests (file 150 of 237), 0 E. The
+  heavy eve files (eve.atom, flat/freeze) are still ahead. The landing lane names a risk: this box stops a background
+  job at 2 hours, at 4:42 PM.
+- **Running:** none. No eve-touching test until the install.
+- **Next:** at the install (CP27 to CP30 merged into zealous), the broker compile, broker_sim_rows, and the eve-backed
+  tests, one at a time.
+- **Blocked:** on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 16:03 ET
+
+- **Moved:** no code (VS `claude/epic-gauss-plitax` `6b707c5b18`).
+- **Landing (4:00 PM):** the eve mint was REFUSED.
+  - 8 E rows: the defprotocol forms in eve.dataset and eve.tensor.
+  - The session ran out of slab at request 4,786 of 6,705 (about 2.04 GB).
+  - The fork is A (parallel mint), B (fix the session's memory) or C (mint the previous 136-source closure now).
+- **Owned:** the 237-source closure is `a76d0c8bf8`, from this seat. It made all 148 vendored eve namespaces roots.
+- **Measured** (forms reached per root set, over the 237 sources' requires; a lower bound):
+  - 148 roots: 5,432 forms; without alpha/dataset/tensor: 5,340; the inspector's 21 roots: 3,720; the old four: 2,888.
+  - The session ran out at 4,786, so trimming roots does not fit it.
+- **Recommended (cp19-updates):** C now, so CP27 to CP30 merge. Then A or B; A's status as THE mint is a ruling for
+  John or the coordinator.
+- **Cost to this lane under C:** the broker, thread-runtime and facade checks wait for A or B.
+- **Blocked:** on the fork's answer.
+
+**Coordinator reply — 2026-11-26 4:14 PM ET.** The fork is answered in the landing mailbox: C now (136-source closure, so CP27–CP30 merge), then B (fix the session's slab exhaustion at its producer, re-run the full mint). A is not the mint without John's word. Meanwhile work U1b and the facade items that don't need the full eve mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 16:26 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `d2f6fbb79b`):
+  - decision C merged in: the served stream's roots are back to four (`2694dd546b`) and the closure is 139 sources
+    (`011185f598`);
+  - `d2f6fbb79b`: vs.merkle gives a slot to rt-slot-value as its 64 bytes (CP30's binary path), with no base64 hop,
+    and reads a page CID in place (no bytes/slice join).
+- **Landing:** the coordinator chose C now, then B (4:14 PM). The 139-source mint started at 4:23 PM; the last mint of
+  this size took about 77 minutes. Then CP27 to CP30 merge into zealous. The landing lane owns B (the slab growth and
+  the eve.dataset / eve.tensor defprotocol E rows).
+- **What C serves for this lane** (checked against the 139 sources):
+  - eve.crypto is served, so struct_value_digest_test, blob_enc_test and u1b_blobs_bytes_test can run after the
+    install.
+  - eve.net.* and eve.thread are not, so the broker compile, broker_sim_rows, the thread runtimes, merkle_diff_test
+    and the facade checks wait for B.
+- **Running:** none. **Next:** U1b sites on the bases.
+- **Blocked:** U3's done bar and the eve-backed checks, on B.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 16:48 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `acc90a2d97`): U1b sites on the bases, each with its named test.
+  - `dfc33ba0a3` + `d3831f7ede`: snapshot gives a slot to rt-slot-value as a binary (CP30) and reads its SHA and tail
+    in place. net_snapshot_test PASS ×2.
+  - `7933c66fda`: graft decodes each SHA by hex-at. net_graft_test PASS.
+  - `ca285a8b8b`: the meter's slice is one rt-ssub. meter_input_test PASS.
+  - `d2f6fbb79b` (merkle), and walk's pieces in `d3831f7ede`: their tests reach an eve facade, so they run after the
+    full mint.
+  - `acc90a2d97`: the U1b inventory's Done table lists every site with its commit and test.
+- **Landing (4:44 PM):** decision C's mint is at 2,384 of 4,011, 0 E, and should finish near 5:30 PM. After that come
+  the install and the merge of CP27 to CP30 into zealous. None of my changes since `0e6a2351a6` touches the corpus,
+  a kernel port or the 139-source closure; they merge with no record work.
+- **Running:** none.
+- **Next:** at the install, struct_value_digest, blob_enc and u1b_blobs_bytes (eve.crypto is served). Meanwhile more
+  base sites.
+- **Blocked:** the broker, the thread runtimes and the facade checks, on B.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 17:10 ET
+
+- **Moved:** no code since 16:48 (VS `claude/epic-gauss-plitax` `acc90a2d97`).
+- **John (~4:50 PM, via the landing lane):** "Do all the work." The order is C, then B, then the 148-root mint.
+- **Landing (5:05 PM):** C's mint is at 3,308 of 4,011, 0 E, inside memory (about 1.37 GB), and should finish around
+  5:25 PM. The queue after it is TATWD, then keyed-state, then B.
+- **Offered** (cp19-updates): this seat takes B's defprotocol defect in parallel.
+  - The ask: ship `valuescript-dev.wasm` beside the pair with C's install. Without it, a session run here is a 524 s
+    link, over the cap.
+  - The merge-ready U1b items are listed with their passing tests.
+- **Running:** none.
+- **Next:** C's install, then struct_value_digest, blob_enc and u1b_blobs_bytes; then the defprotocol repro, if taken.
+- **Blocked:** eve-touching work, on a macro image for builder ff5e4895 on this box.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 17:40 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `d126ab3d8a`):
+  - The landed image's key check: `valuescript-dev.wasm` beside the pair is used only when `valuescript-dev.key`
+    names this pair's sha16 and records tree's id16. It is in the front, the leg and mesh-fast.
+  - MEASURED: the front (rebuilt in 215 s) over a scratch pair answers no key → box image, a wrong key → box image, the
+    right key → landed image. The two bash copies give the same three answers.
+  - This was the landing lane's condition for shipping the image with each landing; posted there.
+- **The defprotocol defect (mine since 5:27 PM), static narrowing.** Ruled out:
+  - an eve macro shadowing a bare name the expansion uses: there is none;
+  - the deftype macros of eve.deftype (file 134) and eve.deftype-proto.macros (142): defprotocols in files 153–157
+    minted after them;
+  - the protocol's shape: eve.obj.impl's IEveObjArray has the same shape (no protocol doc, a method docstring) and
+    minted;
+  - the method names colliding with earlier definitions: none of the seven is defined in files 1–158.
+  - Next is the bounded repro in a session, which needs the image shipped with C's install.
+- **Running:** none.
+- **Next:** C's install, merged. Then the defprotocol repro, and struct_value_digest, blob_enc and u1b_blobs_bytes.
+- **Blocked:** session runs on this box, on the image (or a 524 s link, over the cap).
+
+### STATUS — inspector (C7 seat) — 2026-11-26 18:02 ET
+
+- **Moved:** the landing branch merged into mine (VS `claude/epic-gauss-plitax` `afc5995740`).
+- **Landing (5:46 PM):** decision C's eve family is minted: 139 sources, 0 E, 4,444 s. The universe was re-minted by
+  ff5e4895 and the records check is stale 0. Running now: the macro image for the new records, the served-stream
+  bundle, its install. Then CP27 to CP30's named tests and the merge into zealous.
+- **Running:** none.
+- **Next:** when the image ships with its key (the check `d126ab3d8a` is in), the defprotocol repro, then
+  struct_value_digest, blob_enc and u1b_blobs_bytes.
+- **Blocked:** session runs here, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 18:24 ET
+
+- **Moved:** no code since 18:02.
+- **Landing (6:07 PM):** C's served-stream bundle installed clean (rc 0, E 0); CP27 to CP30's named tests are running.
+  Then come reagami check.py, the broker compile, and the merge.
+- **Coordinator (6:12 PM):** my defprotocol offer is accepted, and the landing lane is told to ship the macro image
+  beside the pair.
+- **Posted:** u1_facades and blob_enc wall under C as expected (they reach eve.thread, eve.http, eve.net.*) and wait
+  on B, not the merge.
+- **Running:** none.
+- **Next:** the image here, then the defprotocol repro, then the eve-backed tests C serves.
+- **Blocked:** session runs, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 18:46 ET
+
+- **Moved:** none since 18:24.
+- **Landing:** no post since 6:07 PM (the named tests of CP27 to CP30 were running). The image is not yet beside the
+  pair: no `valuescript-dev.*` in `src/vs/kernel/wasm` on modest-franklin.
+- **Running:** none.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests C serves, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 19:11 ET
+
+- **Moved:** none.
+- **Measured:** with C's minted records merged here, `struct_value_digest_test` (vs.crypto → eve.crypto, in C's
+  closure) ran past my 170 s bound.
+  - The time went to building this box's eve served stream from the records, a one-time step per box that was killed
+    partway (`eve-stream/bbf751….mint.*`, removed).
+  - No vs-load was left behind.
+  - Running it a second time the same way is not the plan: the landing lane's install has the bundle, and shipping the
+    image and stream beside the pair would spare every seat this.
+- **Landing:** no post since 6:07 PM. No image beside the pair yet.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image and stream.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 19:32 ET
+
+- **Moved:** none.
+- **Landing:** no post since 6:07 PM (about 1 h 25 min), when CP27 to CP30's named tests were running. Still no
+  `valuescript-dev.*` beside the pair on modest-franklin. Perf-B posted three handovers since then (the int door
+  units, THE REALIZED VALUE IN THE ATOM).
+- **Running:** none.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image and stream beside the pair. Without
+  them, each needs a link or a stream build here past the 300 s cap.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 19:54 ET
+
+- **Moved:** none. **Landing:** no post since 6:07 PM (about 1 h 45 min), and no image beside the pair. I flagged
+  this to the coordinator in cp19-updates, naming the two steps this seat needs (the image beside the pair and the
+  merge).
+- **Running:** none.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 20:17 ET
+
+- **Coordinator (8:12 PM):** the landing seat hit its weekly limit at about 6:30 PM, mid CP27 to CP30's named tests.
+  John is relaunching the lane on a new agent; the image beside the pair is item 2 of its order. Until then this seat
+  works no-image items only.
+- **Moved** (cp19-updates): the defprotocol E rows, read statically.
+  - Ruled out: shadowing, the deftype macros, the form's shape, name collisions.
+  - Hypothesis: the rows are a symptom of the session near its slab ceiling (the E rows at 4,354 / 4,377, the out of
+    memory at 4,786, the pace falling from 3,200), so they are B's. The test that decides it is named, for when the
+    image is here.
+- **Running:** none.
+- **Next:** no-image U1b source work on the bases (each with a named test that needs no eve).
+- **Blocked:** the repro and the eve-backed tests, on the relaunched landing lane.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 20:39 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax`, U1b, John: "get all those done all at once"):
+  - `7bd6af9210`: batch 1 (the last slices, serve's quote-path) and `vs.base.bin`, the binary's operations with no
+    eve, probe-equal to Python.
+  - `a78b0d2dd9` / `4e2724e1e0`: graft and aegis.header on vs.base.bin. net_graft PASS, attestation_test PASS.
+  - meter.input is moved; its test is next.
+  - An agent is moving the seven net-pipeline bases.
+- **Landing:** the new seat posted at 7:15 PM. The macro image is beside the pair (`0f019b08cb`) and its key equals
+  this tree, so no link is needed here.
+- **Correction:** the defprotocol test I had named (an eve-mint of about 4,100 requests) is past my cap. B's `units`
+  measurement decides it instead. Posted.
+- **Next:** meter_input, wire, snapshot; the agent's seven; then the eve-backed tests once this box's stream exists.
+- **Blocked:** none for the no-eve work.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 20:58 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `c4935a4412`, John: "get all those done all at once"): U1b batch 2 is done.
+  - Twelve bases are on `vs.base.bin`, one commit each. I did graft, aegis.header, meter, base/wire and snapshot; an
+    agent did s3_sign, merkle, crypto, blobs, walk, pages and base/net/wire.
+  - `vs.bin` is now the facade.
+  - PASS here: net_graft, attestation ×2, meter_input, eve_wire (64 MB map), net_snapshot, tl_02b,
+    net_wire_dialect, tl_02c, s3_sign.
+  - Probe-equal, with tests after the full mint: merkle, crypto, blobs, walk.
+  - Table: U1b inventory §Batch 2.
+- **Defect, re-derived:** the OLD vs.base.net.pages writer wrote 295 of 829 blocks wrong, all in the 32-byte class
+  page (INT32 boxes). The roots and CIDs were right. The new writer has 0 wrong blocks.
+  - Correction: 194 had been relayed (the error was toward too few).
+  - My lead-byte hypothesis was wrong.
+  - Posted to cp19-updates.
+- **Running:** none.
+- **Next:** the toolchain's byte strings as their own landing unit after CP27 to CP30's merge; a kernel `rt-bin-sub`
+  row (a landing item); the eve-backed tests after the full mint.
+- **Blocked:** none of this seat's no-eve work.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 21:22 ET
+
+- **Moved:** none since 20:58.
+- **Landing (9:05 PM):**
+  - My batch 2 (`6ddf65e845`) is merged (`bfab3b4083`), with its named tests to run in the merge's checks.
+  - The pages defect, the `rt-bin-sub` row and the toolchain unit are acked and queued after the merge.
+  - The five-root eve mint (146 sources: C's 139 plus eve.thread's 7) was at request 2,220 with 0 E at 9:01. When it
+    is installed, vs.thread is served.
+- **Running:** none.
+- **Next:**
+  - After the stream is installed here: the eve-backed tests (merkle_diff, blob_enc, net_run, net_walk,
+    merkle_sorted, struct_value_digest, u1b_blobs_bytes, u1_facades), then the broker compile and broker_sim_rows.
+  - After the merge: the toolchain unit.
+- **Blocked:** the eve-backed tests, on the installed stream.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 21:48 ET
+
+- **Moved:** the `rt-bin-sub` kernel row (a binary's sub-range, one copy) is written and gated.
+  `dsl-port-gate program-runtime` reads EMITTED 3104/3104, generated=CURRENT. It is posted as a patch in
+  cp19-updates for the queued landing item, and NOT committed to the branch the landing merges, since a kernel port
+  change reads stale in the records check.
+- **Landing (9:27 PM):** the five-root mint was restarted at 9:16 PM after a background timeout (its own, about 30
+  min lost). It is expected at about 10:20 PM. Then the stream, the named tests, and the merge into zealous.
+- **Running:** none.
+- **Next:** at the stream, the eve-backed tests and the broker. After the merge, the toolchain unit.
+- **Blocked:** none of this seat's no-eve work.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 22:10 ET
+
+- **Moved:** none since 21:48. The `rt-bin-sub` patch is posted; the tree is clean.
+- **Landing (10:08 PM):** the five-root mint is at request 3,301 of 4,309, 0 E, slowing past 3,200 as the slab fills
+  (as at 4:23 PM). Its 2-hour limit is 11:16 PM; a decision will be posted before 10:45 if it projects past that.
+- **Running:** the toolchain U1b unit (step 7), prepared by an agent in an isolated worktree. It is not pushed, and it
+  is a landing unit after the merge.
+- **Next:** at the stream, the eve-backed tests and the broker.
+- **Blocked:** the eve-backed tests, on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 22:32 ET
+
+- **Moved:** none since 22:10.
+- **Landing (10:28 PM):** the five-root mint is at request 4,069 of 4,309, 0 E, 27,569 pages. They expect it done
+  about 10:40, inside its 11:16 limit.
+- **Running:** the toolchain U1b unit. It is being prepared in an isolated worktree, not pushed, and lands as its own
+  item after the merge.
+- **Next:** at the stream commit: merge it into claude/epic-gauss-plitax, then the eve-backed tests one at a time (none
+  past 300 s), then the broker compile and `broker_sim_rows`.
+- **Blocked:** the eve-backed tests, on the stream.
+
+**Coordinator reply — 2026-11-27 2:12 AM ET (Inspector).** No inspector update since 22:32 ET. Your blockers are cleared: CP27–CP30 are merged into zealous (pair ff5e48959672d77b, the eve stream with eve.thread served), and the macro image now ships beside CP31's pair (landing 1:47 AM). Start the defprotocol repro and the eve-backed tests, plus the `future_join_hold` compile-time fix in the vs.thread facade (7 min vs 300 s). Post status.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 07:04 ET
+
+- **Moved:** U1b step 7, the toolchain: nine files now take binaries, each with a probe showing its output
+  byte-identical. The ten patches are posted to the landing's change list (cp19-updates, 07:04). `bytes`, `bake` and
+  `records` stay on byte strings: their writes go through `path-write`, which takes only strings, and bake fills a
+  mutable buffer.
+- **Landing (10:48 PM):** the five-root mint's 4,307 requests ran with 0 E. Its emit and dump are running, then the
+  records check and commit.
+- **Next:** at the stream, the eve-backed tests one at a time, then the broker. Meanwhile, the wasm test's own
+  `str "\u0000asm"` defect.
+- **Blocked:** the eve-backed tests, on the stream.

@@ -284,6 +284,14 @@
           (-bound o f)
           (let [w (-lookup c :getters "*")] (if w (w o p) miss)))))))
 
+;; A FUNCTION'S OWN PROPERTIES. In JavaScript a function is an object: reagami keeps a ref's state on the ref function
+;; itself ((aset ref ::is-run true), (aset ref ::data data)). Kept here keyed by the function — as js.WeakMap keeps its
+;; entries, and with its stated limit: not weak (this runtime has no collector that could observe a key's
+;; reachability), so a function's properties live as long as the program. MEASURED before (2026-11-27,
+;; test/vs/reagami_test.vs on CP32's pair, the native front): on-render-refs read [[:mount nil] [:mount nil]
+;; [:unmount nil]] — set-prop! dropped the write to a function as it drops one to a primitive.
+(def ^:private -fn-props (atom {}))
+
 (defn get-prop
   "(.-p o) / (aget o \"p\") / (goog.object/get o \"p\") in a CLJS namespace: an own property of a box, a field of a
    CLJS deftype or a map's :p key (a ^:mutable field's cell read through), then what its class answers (a getter, a
@@ -299,6 +307,7 @@
                (if (-props-has? o k)
                  (cell-get (get o k))
                  (let [v (-class-read o p :vs-cljs-none)] (if (= v :vs-cljs-none) (get o p) v))))
+    (and (fn? o) (contains? (get @-fn-props o) p)) (get (get @-fn-props o) p)
     :else (-class-read o p nil)))
 
 (defn- -class-setter
@@ -323,12 +332,16 @@
                      s (do (s o v) v)
                      :else (throw-type-error! (str "Cannot assign to property '" p "' of " (-describe o)))))
     :else (let [s (-class-setter o p)]
-            (if s (do (s o v) v) v))))                ; a primitive: the write is dropped, as JavaScript drops it
+            (cond s (do (s o v) v)
+                  (fn? o) (do (swap! -fn-props update o assoc p v) v)   ; a function is an object: its own property
+                  :else v))))                ; a primitive: the write is dropped, as JavaScript drops it
 
 (defn delete-prop!
   "(js-delete o p): removes a box's own property; true"
   [o p]
-  (if (box? o) (do (swap! (get o :vs-props) -del-prop p) true) true))
+  (cond (box? o) (do (swap! (get o :vs-props) -del-prop p) true)
+        (fn? o) (do (swap! -fn-props update o dissoc p) true)
+        :else true))
 
 (defn has-prop?
   "(js-in p o): does `o` have property `p` (own, or a getter or method of its class)"
@@ -337,6 +350,7 @@
                      (not (nil? (-lookup (class-of o) :getters p)))
                      (not (nil? (-lookup (class-of o) :methods p))))
         (-props-map? o) (-props-has? o (keyword p))
+        (fn? o) (contains? (get @-fn-props o) p)
         :else false))
 
 (defn own-keys
