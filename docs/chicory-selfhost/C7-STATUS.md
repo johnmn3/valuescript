@@ -2577,3 +2577,19 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Not measured:** the native IR cache's timing. On this restarted box the dev image's native build does not finish
   inside the 280 s cap.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 09:18 ET
+
+- **Moved:**
+  - Both page checks went to the landing lane for CP33's named tests (mailbox, 9:01 AM). They replace the withdrawn
+    `check.py`.
+  - The reagami demo's own compile does not finish within my 290 s cap on this box. The Python version allowed 900 s.
+    Its full run therefore goes to the seat that runs CP33's tests.
+- **Landing (8:56 and 9:12 AM):**
+  - CP33's items 1–3 are on the branch, stale 0. byform-link is CLEAN with my toolchain unit linked.
+  - The land stopped at the speed gate, on its calibration rather than the pair. The coordinator ruled to scale the
+    gate's workload back up.
+  - Item 4, the `deref` eve-mint, is running (about 100 min).
+- **Next:** CP33's named tests (the `deref` five, the toolchain three, the two page checks), with any red fixed at its
+  producer.
+- **Blocked:** on CP33's tests.
