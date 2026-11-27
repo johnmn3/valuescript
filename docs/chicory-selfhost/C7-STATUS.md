@@ -2555,3 +2555,25 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** that pair's times. The remaining cost is the whole-stream link; whether to reach at the record level is the
   coordinator's call.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:57 ET
+
+- **Moved:** **`2712bdb7d2`: no Python or bash in the inspector or the page checks** (John's ruling).
+  - **Deleted:**
+    - `inspect/check.py`;
+    - `inspect/launch.py` (the front already runs `launch.vs`);
+    - `ex/reagami_counter/check.py`;
+    - `ex/reagami_counter/run` (bash);
+    - `term/hosts/browser/serve.py` (`serve.vs` replaces it).
+  - **New:**
+    - **`vs.browser.cdp`:** Chromium driven over the DevTools protocol, with the WebSocket written in VS. No
+      JavaScript is evaluated in the page. Proven on the native host by a probe: selectors, text, attributes, a click
+      and typed text.
+    - **`inspect/check.vs`** (compiles, 116 s) and **`ex/reagami_counter/check.vs`** (compiles, 62 s), plus
+      `run.vs`.
+  - `browser_test.cjs` now serves through `serve.vs`, and the leg's `vs inspect` names the native front.
+  - My 7:51 request for CP33 to run `check.py` is withdrawn (mailbox, 9:05 AM).
+- **Running:** the reagami demo's compile, for a full run of `check.vs`.
+- **Not measured:** the native IR cache's timing. On this restarted box the dev image's native build does not finish
+  inside the 280 s cap.
+- **Blocked:** none.
