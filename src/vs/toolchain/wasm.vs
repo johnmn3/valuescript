@@ -173,12 +173,19 @@
        (= (.charCodeAt s 0) 0) (= (.charCodeAt s 1) 0x61) (= (.charCodeAt s 2) 0x73) (= (.charCodeAt s 3) 0x6d)
        (= (.charCodeAt s 4) 1) (= (.charCodeAt s 5) 0) (= (.charCodeAt s 6) 0) (= (.charCodeAt s 7) 0)))
 
+(defn- leb-end-within
+  "the offset after the LEB128 at p, or nil when it does not end before n"
+  [s p n]
+  (loop [p p] (cond (>= p n) nil (< (.charCodeAt s p) 128) (+ p 1) :else (recur (+ p 1)))))
+
 (defn- read-sections [s]
+  ;; a section's size LEB must end inside the module: MEASURED before (2026-11-27), a module cut after a section's id
+  ;; byte read past its last byte and threw with no message instead of this refusal
   (let [n (count s)]
     (loop [p 8 out []]
       (if (< p n)
-        (let [q (leb-end s (+ p 1)) e (+ q (uleb s (+ p 1)))]
-          (if (> e n)
+        (let [q (leb-end-within s (+ p 1) n) e (when q (+ q (uleb s (+ p 1))))]
+          (if (or (nil? e) (> e n))
             (refuse "section sizes overrun the module" {:section (count out) :at p})
             (recur e (conj out [(.charCodeAt s p) q e p]))))
         out))))

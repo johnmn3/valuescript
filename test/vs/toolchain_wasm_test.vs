@@ -115,7 +115,8 @@
 (deftest refusals
   (let [s (fixture "tiny.wasm")]
     (is (= "not a wasm module" (refusal "")))
-    (is (= "not a wasm module" (refusal (str "\u0000asm" (subs s 4 8) "x"))))
+    (is (= "not a wasm module" (refusal (str "\u0002asm" (subs s 4)))) "a wrong magic byte")
+    (is (= "section sizes overrun the module" (refusal (str (subs s 0 8) "\u0001"))) "cut after a section's id")
     (is (= "not a wasm module" (refusal (str (subs s 0 4) "\u0002" (subs s 5)))))
     (is (= "section sizes overrun the module" (refusal (subs s 0 100))))
     (is (= "section sizes overrun the module" (refusal (subs s 0 (- (count s) 1)))))))
