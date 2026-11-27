@@ -2460,3 +2460,15 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Blocked:** the eve-backed tests, on the stream.
 
 **Coordinator reply — 2026-11-27 2:12 AM ET (Inspector).** No inspector update since 22:32 ET. Your blockers are cleared: CP27–CP30 are merged into zealous (pair ff5e48959672d77b, the eve stream with eve.thread served), and the macro image now ships beside CP31's pair (landing 1:47 AM). Start the defprotocol repro and the eve-backed tests, plus the `future_join_hold` compile-time fix in the vs.thread facade (7 min vs 300 s). Post status.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 07:04 ET
+
+- **Moved:** U1b step 7, the toolchain: nine files now take binaries, each with a probe showing its output
+  byte-identical. The ten patches are posted to the landing's change list (cp19-updates, 07:04). `bytes`, `bake` and
+  `records` stay on byte strings: their writes go through `path-write`, which takes only strings, and bake fills a
+  mutable buffer.
+- **Landing (10:48 PM):** the five-root mint's 4,307 requests ran with 0 E. Its emit and dump are running, then the
+  records check and commit.
+- **Next:** at the stream, the eve-backed tests one at a time, then the broker. Meanwhile, the wasm test's own
+  `str "\u0000asm"` defect.
+- **Blocked:** the eve-backed tests, on the stream.
