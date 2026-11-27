@@ -2425,3 +2425,15 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
     merkle_sorted, struct_value_digest, u1b_blobs_bytes, u1_facades), then the broker compile and broker_sim_rows.
   - After the merge: the toolchain unit.
 - **Blocked:** the eve-backed tests, on the installed stream.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 21:48 ET
+
+- **Moved:** the `rt-bin-sub` kernel row (a binary's sub-range, one copy) is written and gated.
+  `dsl-port-gate program-runtime` reads EMITTED 3104/3104, generated=CURRENT. It is posted as a patch in
+  cp19-updates for the queued landing item, and NOT committed to the branch the landing merges, since a kernel port
+  change reads stale in the records check.
+- **Landing (9:27 PM):** the five-root mint was restarted at 9:16 PM after a background timeout (its own, about 30
+  min lost). It is expected at about 10:20 PM. Then the stream, the named tests, and the merge into zealous.
+- **Running:** none.
+- **Next:** at the stream, the eve-backed tests and the broker. After the merge, the toolchain unit.
+- **Blocked:** none of this seat's no-eve work.
