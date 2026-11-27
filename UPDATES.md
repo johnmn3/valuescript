@@ -435,3 +435,13 @@ Blocked: none.
   spent (6.9 MB free), not a tool defect. Freed my old probe-pair work dirs; re-running.
 - Next: vs-build.wasm + session-start.wasm compiled → `vs-aot --host … vs-build.wasm build . --link … --land … --tests …`
   (harvest by session-start.vs, check by records.vs in process) → commit records → push perfb/collate → COLLATE post.
+
+## UPDATE — 2026-11-27 13:15 ET — perfb — COLLATE: harvest stale 0 by session-start.vs; link/land/tests running by vs-build.vs
+- Tools ran (new pipeline only): `bin/vs compile toolchain/vs-build.vs` and `toolchain/session-start.vs` (the front
+  rebuilt itself first: 4m11s), then `vs-aot --host --inherit-env --dir /::/ vs-build.wasm build <tree> --plan` →
+  "14 records in 2 files: corpus analyzer.vs 8, macros.vs 6" (exactly my changed forms), then `build … --link --land
+  <baf1948d9a> --tests <46 names>`: HARVEST (session-start.vs) "src/vs/macros.vs src/vs/analyzer.vs · minter
+  7f54f5677572151f · stale 0" in 16.6 min; RECORDS-CHECK (records.vs, in process) "definitions 18469 · stale 0 · doubled 0".
+- My error: I launched that run without a background time limit, and the harness stopped it at 30 min during the link.
+  Records were already written. Restarted with a 2 h limit; with the records fresh it goes link → land → tests.
+- Next: the commit of the records, the named tests' lines, push perfb/collate, COLLATE post.
