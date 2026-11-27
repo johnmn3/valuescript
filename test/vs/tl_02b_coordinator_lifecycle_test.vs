@@ -64,7 +64,7 @@
 
 ;; ── the codecs ──────────────────────────────────────────────────────
 
-(defn- ints [s] (mapv (fn [i] (.charCodeAt s i)) (range (count s))))
+(defn- ints [b] (mapv (fn [i] (binary-ubyte b i)) (range (count b))))   ; a binary's bytes (U1b: blobs are binaries)
 
 (deftest tl-02b-skeleton-parse
   ;; the counts little-endian, as production reads them (coordinator.cljs:242-268; eve's doc/network-atoms/WIRE.md §4)
@@ -93,7 +93,7 @@
     (doseq [[plain b64] [["" ""] ["f" "Zg=="] ["fo" "Zm8="] ["foo" "Zm9v"] ["foob" "Zm9vYg=="]
                          ["fooba" "Zm9vYmE="] ["foobar" "Zm9vYmFy"]]]
       (is (= b64 (c/base64-encode plain)) (str "encode " (pr-str plain)))
-      (is (= plain (c/base64-decode b64)) (str "decode " (pr-str b64)))))
+      (is (= (binary plain) (c/base64-decode b64)) (str "decode " (pr-str b64)))))
   (testing "binary bytes survive the round trip"
     (let [orig [1 2 3 255 0 128 64]
           b64 (c/blobToBase64 orig)]
