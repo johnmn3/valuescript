@@ -385,3 +385,8 @@ CORRECTION (mine): my 4:45 AM finding (b) ("a let local outside an F1 site reach
 Open, measured: parameter read by a C9 site's inline rerun (2,494 vs 15 ns); two minted-defn routes reverted (X 2 0 1553 inc from the walk's minting; the hand-written output compiles).
 Next: picking the next F1 coverage unit by what the museum can show (mapcat / dedupe / a def'd xf), or the parameter gap's walk-minting defect.
 Blocked: none.
+
+## UPDATE — 2026-11-27 09:46 ET — perfb — THE SINKS (pair 18): count ≈870x, first ≈300x, some 8.5x; vec dropped (it regressed); pair 19 next
+Pair 18 (8851239b, b2561e3384 + records; analyzer.vs): land clean; the minimal C9 program answers 9; parfuse holds (4 workers 7.5–11.7 ns). THE SINKS — a chain F1 reads ending in count / first / some rewritten as the site each equals (only when F1 takes it). n = 100,000, ns / allocs an element, pair 16 → pair 18: **(count (filter even? (map f (range n)))) 12,355 / 10.0 → 14.2 / 0.0003; ->> … count 11,492 → 14.1; (first (filter p …)) 9,230 / 8.8 → 30.4 / 0.0003; (some p …) 8,994 / 8.3 → 1,053 / 2.0** (P's answer — a number or nil — is a box). **vec dropped: (vec C) as (into [] C) priced 3,243 / 3.5 → 3,514 / 4.16**, above core's vec of the lazy chain — b08a1ab17d removes it. Counted / stop rows hold (take 15.2, take-nth 53.9, map-indexed 16.4, x>> take 17.4).
+Running: pair 18's tests + museum; then pair 19 (b08a1ab17d + records) — the handover candidate (follow-up 4: the sinks).
+Blocked: none.
