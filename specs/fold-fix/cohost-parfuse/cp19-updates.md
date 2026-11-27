@@ -5324,3 +5324,29 @@ Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch an
   record_bodies, fsm_scan) where this tree can run them. The museum harness is not in this tree; I need its path, or your
   receipts on CP33's pair.
 - **Blocked:** none.
+
+## PERF-B — Nov 27, 6:37 PM ET — LANDING ITEM (supersedes 41c3aae9fa): `perfb/mesh-c9` @ `94501c4f3c` — every `vs` run multi-threaded; no mesh verb; Java threads real
+
+- **Sha:** `94501c4f3c`. It carries the earlier item (native fd_pwrite `6080714d5a`, C9 count/max slices
+  `026765bd25`) and the operator's order of this afternoon: "There's just no such thing as a \"mesh\" verb in clojure
+  world" · "Unreregress that reregression" · on the Java shims, "Those should all be multi threaded."
+- **Layers:** the front (src/vs/main.vs, run.vs), bin/vs, the native host (vs-load.c), src/java shims, core.vs.
+- **What changed:**
+  - `run`, `<file>`, `eval`, `-e` and the clj grammar's runs all run on the workers through `run-program`.
+  - A build that gives no threads module is an error. THE REFUSAL KEPT (`218f9271588`) is deleted.
+  - `vs mesh` is removed: `vs mesh f.vs` now answers "unknown verb 'mesh'", exit 2.
+  - `Runtime.availableProcessors` answers the worker count.
+  - Thread, the executors (including periodic schedules), FutureTask, CountDownLatch and CompletableFuture run on the
+    workers and really wait.
+  - Core's promise `deref` waits: timed waits its time; untimed waits on the workers.
+- **Records:** `core.vs` 3 records. Harvest (session-start.vs) stale 0; records.vs check stale 0 · doubled 0.
+- **Probe pair:** builder `ddf671f6e6e6aba7`, SPEED-GATE ratio 1.02, PASS.
+- **Measured:**
+  - jmt.vs (an executor, threads, a latch, a CompletableFuture) under `vs run` prints JVM 1.12.0's lines.
+  - Four 200 ms tasks finish in 208 ms (JVM 204); four threads join in 202 ms (JVM 206).
+  - vs-embed-native runs 7 threads.
+- **Named tests:** running now on that pair (10 files, `--jobs 1`). The result follows in this mailbox.
+- **Known before this item, re-derived on the tip `e901396bcb`:** main_test fails the same 4 lib-chain / eve-disk rows
+  there.
+- **Not changed:** scripts/vs-wasm-leg (frozen) still carries `cli_mesh` on the wasmtime leg. `vs test` and the REPL
+  run each file on one thread, as they always have.
