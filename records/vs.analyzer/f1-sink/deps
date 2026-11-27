@@ -13,11 +13,9 @@ vs.analyzer/f1-chain-arg?
 vs.analyzer/f1-core-head?
 vs.analyzer/f1-emit-names-ok?
 vs.analyzer/f1-fn-lit-form?
-vs.analyzer/f1-into2
 vs.analyzer/f1-site
 vs.analyzer/make-list
 vs.analyzer/make-vector
-vs.analyzer/reader-accum-new
 vs.analyzer/reader-symbol
 vs.macros/cond-core
 vs.macros/defn-core

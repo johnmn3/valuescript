@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-sink
 source src/vs/analyzer.vs
-span sha256:13a07b3e6ce41653cc59915dbeb9ea83d6ac3ee87d955549cfb49721850454e5 3276
-module fn fn.wasm sha256:e52b3db1742fd4d6737c44e883f7b755456e23847e6f44b58bc25b5fcb7a6fb2 7809 kind=1
+span sha256:9976cbc36adb81c1c1588eb8be22ea7a6019722903dad55c6514a439a8d80582 2995
+module fn fn.wasm sha256:e7a0635ac5c27f5e3826adbdb43d15cab7ba61d3d38f2c1296af4859dfdcfb04 6513 kind=1
 module clo-839cd1749c1f71dd clo-839cd1749c1f71dd.wasm sha256:7c228e1d7de1def1441ed9b5ce3d0e496d8021ea24f220eeecf59cb70a63ea75 696 kind=1 cid=clo-839cd1749c1f71dd capc=2 argc=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -29,17 +29,13 @@ leaf fn 21 "inc"
 leaf fn 22 "vs.analyzer/make-list"
 leaf fn 23 "vs.analyzer/accumulator-3"
 leaf fn 24 "vs.analyzer/accumulator-4"
-leaf fn 25 "vec"
-leaf fn 26 "into"
-leaf fn 27 "vs.analyzer/reader-accum-new"
-leaf fn 28 "vs.analyzer/f1-into2"
-leaf fn 29 "first"
-leaf fn 30 "reduced"
-leaf fn 31 "some"
-leaf fn 32 "fn*"
-leaf fn 33 "p__vs-f1s"
-leaf fn 34 "let"
-leaf fn 35 "if"
+leaf fn 25 "first"
+leaf fn 26 "reduced"
+leaf fn 27 "some"
+leaf fn 28 "fn*"
+leaf fn 29 "p__vs-f1s"
+leaf fn 30 "let"
+leaf fn 31 "if"
 leaf clo-839cd1749c1f71dd 0 "vs.analyzer/f1-emit-names-culprit"
 leaf clo-839cd1749c1f71dd 1 "vs.analyzer/f1-site"
 inline vs.analyzer/f1-chain-arg?
