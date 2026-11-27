@@ -241,3 +241,30 @@ roots' closure, so those tests wait on B.
 - The callers' move from vs.base.net.bytes to vs.bin (steps 5–6).
 - tier.vs's base64 page contract (category 2: the kernel's page rows have no binary arm yet).
 - The toolchain (step 7, last).
+
+## Batch 2 — the bases onto the binary (`vs.base.bin`), 2026-11-26 evening (John: "get all those done all at once")
+
+`vs.base.bin` (`src/vs/base/bin.vs`, no eve) holds the binary's operations under vs.base.net.bytes's names; a library
+moves by its require and hands binaries where it handed byte strings. MEASURED (probe, bytes ≥ 0x80): equal to Python on
+every operation. Two costs learned and fixed: the core's variadic `binary` copies the growing body per piece (join now
+goes through the kernel's one-copy byte join: `c3c0adf3f1`, `9746ee19a8`), and there is no binary sub-range row, so a
+slice copies its whole binary (`slice`'s docstring) — a reader that cuts many fields from one large binary reads through
+one string view (vs.base.wire, vs.base.net.snapshot). **Open: a kernel `rt-bin-sub` row** (a landing item).
+
+| group A file | commit | named test |
+|---|---|---|
+| vs.base.net.graft | `4e2724e1e0`, `a78b0d2dd9` (tracking's Bloom a binary) | net_graft_test PASS |
+| vs.aegis.header | `4e2724e1e0` (rt-header-ext-bin; attest!/root-stamp! binary arms) | attestation_test, attestation_branches_test PASS |
+| vs.meter.input | `a78b0d2dd9` | meter_input_test PASS |
+| vs.base.wire (eve-wire codec) | `cda259f4ba`, `c39f5cb98b`, `c3c0adf3f1`, `9746ee19a8`, `caf0093760` | eve_wire_test PASS (the 64 MB pages map included) |
+| vs.base.net.snapshot | `df8bc50f0a` | net_snapshot_test PASS |
+
+Group B (walk, blobs, wire, pages, crypto, merkle, s3_sign): an agent, in progress — s3_sign `efbc658db5`, merkle
+`ee02da929c` so far.
+
+**Left on byte strings, with the reason:**
+- `inspect/cf_sim.vs`, `inspect/blob_broker.vs`: the host bridge's request and response bodies, which cross as text
+  and base64 by design (category 2, a real boundary).
+- The test-host programs (`test-hosts/progs/blob_io.vs`, `page_tier.vs`, `test-hosts/workerd/progs/blob_io_worker.vs`)
+  and `scripts/gen-net-fixtures.vs`: they call group B's blob API, so they follow it once it is in.
+- vs.base.net.bytes itself (an eve-closure source): it rides the next full eve mint.
