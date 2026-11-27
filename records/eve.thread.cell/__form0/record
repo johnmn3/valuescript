@@ -1,0 +1,12 @@
+vs-record 1
+name eve.thread.cell/__form0
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:215bdd170cce79072e7f4256213d4062c599279e713dfb1c0725abcec28d5ea1 2486
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:751097e226a1da9e98f406025bf7d3428e806a6cdb38608c72b55c9a17dd7816 581 kind=0
+leaf meta.1 0 "eve.thread.cell"
+leaf meta.1 1 "eve eve.deftype-proto.macros proc eve.process h eve.thread-host d eve.thread.descriptor task eve.thread.task"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.cell/-claimable?
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:524bbe7ed26041156976fbe270d0bd86ee6abb3589a22c9785c8dbbe24832c44 537
+order 1000000
+module fn fn.wasm sha256:4628e2fa785f8dab6b1a0273bbd62f729d2071619e8c002f8df3df7191dcb8a9 519 kind=1 arity=65
+leaf fn 0 "eve.thread.cell/ICell--vs-t--claimable?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,41 @@
+vs-record 1
+name eve.thread.cell/claim-and-run!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:828482349af4032129be0ffa2ca88f061d222cb80e16e93d097128d412f5e1f9 261
+module meta meta.wasm sha256:17d3373a6223e53965952e044eabc7eb6515b502b04b06377ce1eeb49f3aa12d 890 kind=0
+module fn fn.wasm sha256:a9d951f5e9247425be63bbd2e4269a947f8b653b48cae65d8ede7fc336e0da08 1148 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/claim-and-run!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-and-run!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Claim e and run it here; true when this thread ran it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01e"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/claim!"
+leaf fn 1 "identity"
+leaf fn 2 "eve.thread.cell/*loop*"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x02:st"
+leaf fn 5 "get"
+leaf fn 6 "update"
+leaf fn 7 "\x02:running"
+leaf fn 8 "conj"
+leaf fn 9 "swap!"
+leaf fn 10 "clo-afb22ce685dffc42"
+leaf fn 11 "eve.thread-host/attempt"
+leaf fn 12 "nth"
+leaf fn 13 "eve.thread.cell/running-pop!"
+leaf fn 14 "throw-error"
+inline eve.thread.cell/running-push!
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

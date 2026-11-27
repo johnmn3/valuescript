@@ -1,0 +1,13 @@
+vs-record 1
+name eve.thread.cell/__form36
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3cb7053a5cad1f0e8d7d542578a4734e3cf4f00d07828c00baf5d5c892665573 195
+module meta meta.wasm sha256:86320b7aebcac9488ecb88ce5bb4955d9b60282db0bfcc8a499e530e0251ef02 570 kind=0
+leaf meta 0 "eve.thread.cell/RemoteEntry"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:storage"
+leaf meta 3 "\x02:process-local"
+leaf meta 4 "zipmap"
+leaf meta 5 "eve.deftype.registry/register-host-type!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

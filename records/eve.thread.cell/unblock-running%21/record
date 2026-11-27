@@ -1,0 +1,34 @@
+vs-record 1
+name eve.thread.cell/unblock-running!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:a0e3c4ca1758e514af52a01f71c5d32afbc9e96d9e2cf8a2ccdc3fb6898d1a1a 128
+module meta meta.wasm sha256:939ffcd0f76c7cdf5cf4d2461e0dca51c06db4ecab6f78520e687fb8816ad9b7 782 kind=0
+module fn fn.wasm sha256:92989c878ee146a68bcf2f8f1d1dadffad13b471c40e13a2ea6d1a52b1e5863d 1203 kind=1 arity=64
+leaf meta 0 "eve.thread.cell/unblock-running!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unblock-running!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/*loop*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:st"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:running"
+leaf fn 6 "peek"
+leaf fn 7 "nth"
+leaf fn 8 "clo-f12d5710bbb83beb"
+leaf fn 9 "compare-and-set!"
+inline eve.thread.cell/cas!
+inline eve.thread.cell/running-top
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

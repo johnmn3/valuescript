@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-bit-let-init
+source src/vs/jit_wasm.vs
+span sha256:c73d2b8648af7edc7c5f6aa26e1180cf7bac5ba4d05e427dfeb19758a43a4c97 145
+module fn fn.wasm sha256:a51f698e8f468d24caa06d5d8eb3841a8a34d7a8e457a66b2456d860b36a65aa 545 kind=1
+leaf fn 0 "vs.jit-wasm/w5-raw-read?"
+leaf fn 1 "vs.jit-wasm/w5-emit-raw-read"
+leaf fn 2 "vs.jit-wasm/w5-emit-raw-read-var"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

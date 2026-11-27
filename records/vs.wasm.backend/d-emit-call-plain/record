@@ -2,9 +2,13 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-plain
 source src/vs/wasm/backend.vs
 span sha256:dc0199d2422c70bc9731f2dcb7bebb2563b4eed9ab9f74c3c0d1ef2b5cd0cfb5 211
-module fn fn.wasm sha256:ddd91e9b22ef744714159ddabffd066ba20c896a44267ccba62eeabc70f4cde1 500 kind=1
-leaf fn 0 "vs.jit-wasm/call-self-slot"
-leaf fn 1 "vs.wasm.backend/d-emit-self-call"
-leaf fn 2 "vs.wasm.backend/d-emit-call"
+module fn fn.wasm sha256:fab9afdf87481ffaa2e23a3b95edc0f6b9a8199b09a9503ef4383dba344c2af7 740 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "slot"
+leaf fn 4 "vs.wasm.backend/d-emit-self-call"
+leaf fn 5 "vs.wasm.backend/d-emit-call"
+inline vs.jit-wasm/call-self-slot
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

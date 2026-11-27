@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.pool/pool-counter
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:96dee93d8f709868f4b9e0c99baf28b258a7cf9cccc50c8509af7aa256a6b4c1 31
+module value value.wasm sha256:1beb13b2f978e3324ee8d8e85da353b006c68eba1931de41d18b9c92c7a5c6c0 612 kind=2
+module meta meta.wasm sha256:846a9e9f39c7584e3380461513b53c656643d730b1407abfeb1767db3ebedf09 493 kind=0
+leaf value 0 "eve.thread.pool/pool-counter"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-f6f23472118fe008"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.pool/pool-counter"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

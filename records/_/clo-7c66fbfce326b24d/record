@@ -1,0 +1,10 @@
+vs-record 1
+name clo-7c66fbfce326b24d
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-7c66fbfce326b24d clo-7c66fbfce326b24d.wasm sha256:3a25ff4cc69d50cf4a82740679deef753c3b149e82f28ad6791f8e25ecb9c3f3 537 kind=1 cid=clo-7c66fbfce326b24d capc=2 argc=1 arity=67
+leaf clo-7c66fbfce326b24d 0 "-submit!"
+leaf clo-7c66fbfce326b24d 1 "get"
+leaf clo-7c66fbfce326b24d 2 "assoc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

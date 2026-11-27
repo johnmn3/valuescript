@@ -1,0 +1,49 @@
+vs-record 1
+name eve.thread.cell/next-id
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:a62bb9bcd6e42519f4758fe8f5335fa864c491fda8420f002e54b862a515550c 183
+module meta meta.wasm sha256:b95122b6555a38e484bbc6c76d667f7a45ff8474d86aa091ac31a4a85e46acd9 887 kind=0
+module fn fn.wasm sha256:22565195a3673a0356aebd6cb273830e4b3784248ea465130570764ea8a0b4f9 1693 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/next-id"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01next-id"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A process-unique id: this thread's address and a counter (each isolate counts on its own; its address differs)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tag"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread-host/*self*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.base.thread/worker-id*"
+leaf fn 3 "eve.thread-host/selves"
+leaf fn 4 "deref"
+leaf fn 5 "get"
+leaf fn 6 "eve.thread-host/window"
+leaf fn 7 "mmap/add-i32!"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "eve.thread-host/registry"
+leaf fn 14 "assoc"
+leaf fn 15 "\x02:queue"
+leaf fn 16 "atom"
+leaf fn 17 "\x02:starter"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 20 "/"
+leaf fn 21 "eve.thread.cell/counter"
+leaf fn 22 "swap!"
+leaf fn 23 "str"
+inline eve.thread-host/self
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

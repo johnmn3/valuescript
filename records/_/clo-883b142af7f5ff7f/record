@@ -1,0 +1,9 @@
+vs-record 1
+name clo-883b142af7f5ff7f
+source vendor/eve/src/eve/thread.cljc
+span sha256:8dd738f648e441fa4703f931d02323a9c93c5a757ff4114a75f734e3a497a60f 1305
+module clo-883b142af7f5ff7f clo-883b142af7f5ff7f.wasm sha256:324866bdb442812eabbf8bab0fae507eac0627169637e6f8afd4ac2cd28109bb 442 kind=1 cid=clo-883b142af7f5ff7f capc=0 argc=1 arity=65
+leaf clo-883b142af7f5ff7f 0 "a"
+leaf clo-883b142af7f5ff7f 1 "gensym"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

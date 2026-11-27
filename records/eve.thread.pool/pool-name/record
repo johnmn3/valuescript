@@ -1,0 +1,35 @@
+vs-record 1
+name eve.thread.pool/pool-name
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:5d8a7eaac568f2214fb789157ab63fa0bf1268cde6b41fcfa0c4fa9cc8e6b5a4 119
+module meta meta.wasm sha256:d08453996315b761a23bb8023064d64eeff953b08a7d8cc86d6d4713472985c6 807 kind=0
+module fn fn.wasm sha256:0c7493641f067c7878e91d0febad6a7a53680d1d46cca9bb7871c4aa2ccb6480 740 kind=1 arity=66
+leaf meta 0 "eve.thread.pool/pool-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pool-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01opts"
+leaf meta 10 "\x01kind"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:name"
+leaf fn 1 "get"
+leaf fn 2 "eve.thread"
+leaf fn 3 "name"
+leaf fn 4 "-"
+leaf fn 5 "eve.thread.pool/pool-counter"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "swap!"
+leaf fn 9 "str"
+leaf fn 10 "keyword"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

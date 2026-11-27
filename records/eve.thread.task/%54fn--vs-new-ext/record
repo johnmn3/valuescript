@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.task/Tfn--vs-new-ext
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:6fb3a602103e8d9bb1522a21ea84753aebd8e1a4d6785b4f5456a1f687334794 29
+order 1000000
+module fn fn.wasm sha256:eae6c6d67e4e7eed4212974bdf563056a55c23b1dec73754b28ac4552f2e7822 791 kind=1 arity=69
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "eve.thread.task/Tfn"
+leaf fn 2 "\x02:f"
+leaf fn 3 "\x02:form"
+leaf fn 4 "\x02:args"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
+leaf fn 7 "vs.core/prog-h-rec-ext"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

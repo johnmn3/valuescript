@@ -1,0 +1,25 @@
+vs-record 1
+name eve.thread.cell/find-pool
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:e6640ec690bf7e0ebea7bade034e8ad79d39e178bd1ec27eb2f366949d15f986 37
+module meta meta.wasm sha256:907f82bb6632981f69781f414444c39ae98063d37ef01dd10ac468bdc543dd01 726 kind=0
+module fn fn.wasm sha256:a97c8d50c8692853851782dca01dde3b3c08e6af2a4bd5e488d719aff4effb0f 498 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/find-pool"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01find-pool"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/pools"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

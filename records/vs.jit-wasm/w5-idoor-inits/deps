@@ -1,0 +1,11 @@
+<
+=
+inc
+vs.jit-wasm/-vconj
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vempty
+vs.jit-wasm/-vnth
+vs.jit-wasm/bind-init
+vs.jit-wasm/ir-bind-slot
+vs.jit-wasm/nbinds
+vs.macros/defn-core

@@ -1,0 +1,15 @@
+vs-record 1
+name eve.thread/await-termination
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+module value value.wasm sha256:2cc0a1e0c88a2f42e511998cb6a80aca8ec77a45fc2cb35291ab4acb235bff9c 526 kind=2
+module meta meta.wasm sha256:09bbce3c2e90b207db5c8b7b358d6930411b787e8a81863fa88e7aa288898099 493 kind=0
+leaf value 0 "eve.thread/await-termination"
+leaf value 1 "eve.thread.pool/await-termination"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread/await-termination"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

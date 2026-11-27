@@ -1,0 +1,27 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 11 2 29
+b0+59 2 2 8 2 41
+b0+73 2 2 3 4 56 and
+b0+159 2 2 45 2 64 vs.jit-wasm/ir-call-argc
+b0+320 2 2 42 2 67
+b0+328 2 2 3 4 56 and
+b0+414 2 2 83 2 105
+b0+420 2 2 68 2 106 vs.jit-wasm/w5-aget-name?
+b0+626 2 2 3 4 56 and
+b0+712 2 2 111 2 124
+b0+718 2 2 107 2 127
+b0+726 2 2 3 4 56 and
+b0+812 2 3 26 3 43 vs.jit-wasm/call-arg
+b0+857 2 3 8 3 48 vs.jit-wasm/w5-arr-local?
+b0+1127 2 2 3 4 56 and
+b0+1213 2 3 61 3 87
+b0+1223 2 3 52 3 88 vs.jit-wasm/-vcount
+b0+1716 2 3 49 3 91
+b0+1724 2 2 3 4 56 and
+b0+1810 2 4 11 4 52
+b0+1812 2 4 30 4 47 vs.jit-wasm/call-arg
+b0+1857 2 4 11 4 52
+b0+1863 2 4 8 4 55
+b0+1871 2 2 3 4 56 and
+b0+1895 0 0 0 0 0

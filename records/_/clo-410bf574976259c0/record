@@ -1,0 +1,19 @@
+vs-record 1
+name clo-410bf574976259c0
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3cb7053a5cad1f0e8d7d542578a4734e3cf4f00d07828c00baf5d5c892665573 195
+module clo-410bf574976259c0 clo-410bf574976259c0.wasm sha256:4dbe88550559d9582e568aa678782849b245f2ef84534984150a076421255bd1 945 kind=1 cid=clo-410bf574976259c0 capc=1 argc=1 arity=66
+leaf clo-410bf574976259c0 0 "map?"
+leaf clo-410bf574976259c0 1 "Eve tagged type expects a field map"
+leaf clo-410bf574976259c0 2 "\x02:tag"
+leaf clo-410bf574976259c0 3 "\x01eve.thread.cell\x00RemoteEntry"
+leaf clo-410bf574976259c0 4 "\x02:value"
+leaf clo-410bf574976259c0 5 "vs.core/rt-kvmap-own"
+leaf clo-410bf574976259c0 6 "ex-info"
+leaf clo-410bf574976259c0 7 "throw-error"
+leaf clo-410bf574976259c0 8 "\x02:read-fn"
+leaf clo-410bf574976259c0 9 "get"
+leaf clo-410bf574976259c0 10 "\x02:await-fn"
+leaf clo-410bf574976259c0 11 "\x02:cancel-fn"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

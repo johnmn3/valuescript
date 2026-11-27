@@ -1,0 +1,11 @@
+vs-record 1
+name clo-5f1739acaed94f6b
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:9ab609cf091bbdddc5cbe184da0b1d0ee6473d071481dc8cfd7b1fca72525f49 542
+module clo-5f1739acaed94f6b clo-5f1739acaed94f6b.wasm sha256:91e2c99bd6c505a0aeb76610f794f53e814bf1838aa395686529a76e53315c4c 597 kind=1 cid=clo-5f1739acaed94f6b capc=1 argc=0 arity=65
+leaf clo-5f1739acaed94f6b 0 "\x02:work"
+leaf clo-5f1739acaed94f6b 1 "get"
+leaf clo-5f1739acaed94f6b 2 "clo-4c597b82cf1c6916"
+leaf clo-5f1739acaed94f6b 3 "eve.thread.task/run-work"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

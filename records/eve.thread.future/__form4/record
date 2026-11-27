@@ -1,0 +1,13 @@
+vs-record 1
+name eve.thread.future/__form4
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
+module meta meta.wasm sha256:a78c29b85c97e853c934915915171c1302f5ed762a076aad2d69dc726c7ca0a4 567 kind=0
+leaf meta 0 "eve.thread.future/Future"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:storage"
+leaf meta 3 "\x02:process-local"
+leaf meta 4 "zipmap"
+leaf meta 5 "eve.deftype.registry/register-host-type!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

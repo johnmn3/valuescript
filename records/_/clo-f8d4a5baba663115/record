@@ -1,0 +1,8 @@
+vs-record 1
+name clo-f8d4a5baba663115
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:765c5e20d986b5b230a313f831ce11ec86bdb78de9d4df1f5b1773079d2d6691 1211
+module clo-f8d4a5baba663115 clo-f8d4a5baba663115.wasm sha256:1aa3e69ec20ab7835523fefd968650c5849cd694fd12429baa217d42841c92cf 490 kind=1 cid=clo-f8d4a5baba663115 capc=1 argc=1 arity=66
+leaf clo-f8d4a5baba663115 0 "eve.thread.cell/register-waiter!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

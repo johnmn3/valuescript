@@ -1,0 +1,35 @@
+vs-record 1
+name eve.thread.task/run-work
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:e07106e52ca6c77802a75a465ec4be39e925a6da4869dce6455f22703d0cc788 490
+module meta meta.wasm sha256:2f58aba482b2f5ec4dac6afb6728710cdc5440077174cfc1ed544379a3c23b4c 898 kind=0
+module fn fn.wasm sha256:1d0a4835ce09a24ef0d8866d1f0515c6d2aa64f506dee04a7ad8b4f353ae6a7c 879 kind=1 arity=66
+leaf meta 0 "eve.thread.task/run-work"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01run-work"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Run work; inside wraps the call (eve.thread binds its own vars there, inside the conveyed frame)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01work"
+leaf meta 12 "\x01inside"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:fn"
+leaf fn 1 "get"
+leaf fn 2 "identity"
+leaf fn 3 "\x02:frame"
+leaf fn 4 "clo-5e07b17f413b3b30"
+leaf fn 5 "with-bindings*"
+leaf fn 6 "\x02:conveyed"
+leaf fn 7 "clo-ef8da4ccf6588e51"
+leaf fn 8 "eve.thread.task/call-with-conveyed"
+inline eve.thread-host/call-with-frame
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

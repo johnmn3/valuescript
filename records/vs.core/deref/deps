@@ -5,6 +5,7 @@ vs.core/frame-slot-offset
 vs.core/prog-h-delay-force
 vs.core/prog-h-delay?
 vs.core/prog-h-future-deref
+vs.core/prog-h-iface-method
 vs.core/prog-h-promise-val
 vs.core/prog-h-promise?
 vs.core/prog-h-reduced?
@@ -13,6 +14,7 @@ vs.core/prog-h-txn-deref
 vs.core/prog-h-var-get-forced
 vs.core/prog-h-vfuture?
 vs.core/rt-call0
+vs.core/rt-call1
 vs.core/rt-fn?
 vs.core/rt-map?
 vs.core/rt-nil

@@ -1,0 +1,31 @@
+vs-record 1
+name eve.thread.task/capture-conveyed
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:7992ff31b90521a45b76d3b200aeba05084fbc22ecfce24c182ab2410702a00a 301
+module meta meta.wasm sha256:5ad1718a3a7e516c7438ffdf301b01f9cbc318af8feecd4907103a1a2f941aa9 1000 kind=0
+module fn fn.wasm sha256:29ce82cbeaa2ca5106452c4366b6df4344cb72101e200a02baa3ea9b44b94b85 604 kind=1 arity=64
+leaf meta 0 "eve.thread.task/capture-conveyed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01capture-conveyed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "{sym value} of each declared conveyed var whose value here is not its declared initial one: what a binding changed\x0a   (Clojure conveys a thread's bindings, not roots; an unchanged var is its initial value wherever it runs)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "list"
+leaf meta 12 "zipmap"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "eve.thread.task/changed-binding"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "keep"
+leaf fn 4 "eve.thread.task/conveyed"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "into"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

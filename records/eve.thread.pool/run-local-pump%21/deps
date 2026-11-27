@@ -1,0 +1,16 @@
+clojure.core/merge
+eve.thread-host/self
+eve.thread.cell/pump-local!
+eve.thread.pool/joined!
+eve.thread.pool/left!
+eve.thread.pool/live?
+eve.thread.pool/retire!
+get
+list
+vs.core/num-not-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

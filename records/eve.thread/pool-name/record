@@ -1,0 +1,15 @@
+vs-record 1
+name eve.thread/pool-name
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+module value value.wasm sha256:ca36b83ca2a296eaa176ae5f60d88eafc2b5e0a6c4d5904d7ee2dc267a037e7b 513 kind=2
+module meta meta.wasm sha256:a7081e0e665eb0f088aadb377ed013358e3823435ca27a10878dea61411ce6e9 485 kind=0
+leaf value 0 "eve.thread/pool-name"
+leaf value 1 "eve.thread.pool/pool-name-of"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread/pool-name"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -36,8 +36,7 @@ b0+1135 2 7 5 13 26
 b0+1145 0 0 0 0 0
 == clo-b310a7b53ad9ff79
 vs-pos 1 relative
-b0+11 2 10 79 10 105
-b0+37 2 10 97 10 104
-b0+98 2 10 79 10 105
-b0+107 2 10 60 10 110 vs.wasm.backend/d-host-operand
-b0+123 0 0 0 0 0
+b0+15 2 10 97 10 104
+b0+76 2 10 79 10 105 vs.jit-wasm/call-arg
+b0+124 2 10 60 10 110 vs.wasm.backend/d-host-operand
+b0+140 0 0 0 0 0

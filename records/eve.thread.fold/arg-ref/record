@@ -1,0 +1,35 @@
+vs-record 1
+name eve.thread.fold/arg-ref
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:c32db21b5a086435f2d400c318d1d2545769cf53fd59a00c3625243dc2818b18 96
+module meta meta.wasm sha256:a45f95e09dda327bef5501a9d7fa2c81ee5d7622e673eb6b80b5f0528be88721 780 kind=0
+module fn fn.wasm sha256:73c24259fde14e832f849a7a3a19418281ad06c56caada2ddee5474d2afeb4cc 1181 kind=1 arity=65
+leaf meta 0 "eve.thread.fold/arg-ref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01arg-ref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "fn?"
+leaf fn 1 "symbol?"
+leaf fn 2 "eve.thread.task/task-names"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "get"
+leaf fn 6 "eve.thread.task/tasks"
+leaf fn 7 "\x02:eve.thread.fold/task"
+leaf fn 8 "\x02:hash"
+leaf fn 9 "eve.thread.fold/value?"
+leaf fn 10 "\x02:eve.thread.fold/value"
+inline eve.thread.fold/fn-ref
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

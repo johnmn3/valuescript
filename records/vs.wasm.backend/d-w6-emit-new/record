@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-new
 source src/vs/wasm/backend.vs
 span sha256:71a69fb8545188c164ec7ff52a194207770f5b3f27104890ffa2ca8cf3837f68 789
-module fn fn.wasm sha256:4d31a2955a35e8252ad061249f3f9f45540f597d97390bacbab06b64aa66090e 2690 kind=1
-module clo-f85ba899f9e87c1b clo-f85ba899f9e87c1b.wasm sha256:8a7ffc95097346ac3f6c23e3b57e9a5a2e70e391469a9b2f1a55a7f47edff49f 422 kind=1 cid=clo-f85ba899f9e87c1b capc=3 argc=1
+module fn fn.wasm sha256:3810d11a3aa8361f2eb97038c99ede210c4628a38d974d5ceff0a04715cec5cd 2879 kind=1
+module clo-f85ba899f9e87c1b clo-f85ba899f9e87c1b.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-f85ba899f9e87c1b capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/host-abi"
 leaf fn 2 "vs.wasm.backend/gap-mode"
@@ -23,25 +23,30 @@ leaf fn 15 "\x02:dsl-gap"
 leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 leaf fn 18 "vs.jit-wasm/-w6co"
-leaf fn 19 "vs.jit-wasm/new-argc"
-leaf fn 20 "\x01wasm\x00unreachable"
-leaf fn 21 "vs.compiler-utils/dsl-list1"
-leaf fn 22 "vs.wasm.backend/host-type"
-leaf fn 23 "vs.compiler-utils/pair"
-leaf fn 24 "w6-emit-new: past 2 ctor args (the current frame gaps)"
-leaf fn 25 "vs.jit-wasm/wh-fi-in0"
-leaf fn 26 "vs.jit-wasm/wh-fi-in1"
-leaf fn 27 "vs.jit-wasm/wh-fi-in2"
-leaf fn 28 "clo-f85ba899f9e87c1b"
-leaf fn 29 "vs.compiler-utils/form-range"
-leaf fn 30 "vs.compiler-utils/form-concat"
-leaf fn 31 "vs.wasm.backend/callee"
-leaf fn 32 "vs.compiler-utils/dsl-list*"
-leaf clo-f85ba899f9e87c1b 0 "vs.jit-wasm/new-arg"
-leaf clo-f85ba899f9e87c1b 1 "vs.wasm.backend/d-host-operand-c"
+leaf fn 19 "args"
+leaf fn 20 "vs.jit-wasm/ir-get"
+leaf fn 21 "vs.jit-wasm/ir-count"
+leaf fn 22 "\x01wasm\x00unreachable"
+leaf fn 23 "vs.compiler-utils/dsl-list1"
+leaf fn 24 "vs.wasm.backend/host-type"
+leaf fn 25 "vs.compiler-utils/pair"
+leaf fn 26 "w6-emit-new: past 2 ctor args (the current frame gaps)"
+leaf fn 27 "vs.jit-wasm/wh-fi-in0"
+leaf fn 28 "vs.jit-wasm/wh-fi-in1"
+leaf fn 29 "vs.jit-wasm/wh-fi-in2"
+leaf fn 30 "clo-f85ba899f9e87c1b"
+leaf fn 31 "vs.compiler-utils/form-range"
+leaf fn 32 "vs.compiler-utils/form-concat"
+leaf fn 33 "vs.wasm.backend/callee"
+leaf fn 34 "vs.compiler-utils/dsl-list*"
+leaf clo-f85ba899f9e87c1b 0 "args"
+leaf clo-f85ba899f9e87c1b 1 "vs.jit-wasm/ir-get"
+leaf clo-f85ba899f9e87c1b 2 "vs.wasm.backend/d-host-operand-c"
+inline vs.jit-wasm/new-arg
+inline vs.jit-wasm/new-argc
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

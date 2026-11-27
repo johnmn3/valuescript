@@ -1,0 +1,36 @@
+vs-record 1
+name eve.thread.pool/lookahead
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:43a28dcbc78d28ea38e01e3b4ecdc68d31314793224a37b6e41f6877527dfadd 291
+module meta meta.wasm sha256:0e0304fbe73447b2801e1b3b2483a996c95c46c945b22c006c5c04cbc8140ce6 961 kind=0
+module fn fn.wasm sha256:157babd67ac3b6ae3d2bfd5f72a0db69c5bfa8d62ce8f7b9b860636bfe98962a 954 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/lookahead"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lookahead"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "How many calls pmap keeps running ahead of its consumer: the pool's size, or the host's parallelism for a pool that\x0a   grows \xe2\x80\x94 plus 2 (clojure.core/pmap's availableProcessors + 2)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cached"
+leaf fn 1 "\x02:per-task"
+leaf fn 2 "set"
+leaf fn 3 "\x02:kind"
+leaf fn 4 "get"
+leaf fn 5 "contains?"
+leaf fn 6 "vs.base.thread/mesh-active?*"
+leaf fn 7 "vs.base.thread/mesh-pool-size*"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "\x02:size"
+leaf fn 10 "vs.core/num-add"
+inline eve.thread-host/parallelism
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

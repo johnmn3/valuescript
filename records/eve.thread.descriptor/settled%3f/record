@@ -1,0 +1,26 @@
+vs-record 1
+name eve.thread.descriptor/settled?
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:d1ff2a79772aca50bfb5daa0c4429a3629ca905581fee462a7c82758d16088aa 57
+module meta meta.wasm sha256:f21aa6d71e00ee2d2e156c8d269121e9f7260ebda3f90a22ac29bfc4c899bdac 735 kind=0
+module fn fn.wasm sha256:14d3f63910336108698b7c91d5fff1e2f906cc2f4f25f415c966efe3d13d2c73 532 kind=1 arity=65
+leaf meta 0 "eve.thread.descriptor/settled?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01settled?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.descriptor/settled-states"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:state"
+leaf fn 3 "get"
+leaf fn 4 "contains?"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

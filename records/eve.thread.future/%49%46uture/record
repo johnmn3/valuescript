@@ -1,0 +1,45 @@
+vs-record 1
+name eve.thread.future/IFuture
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:da8a392b48536d552cc2fc494c18eb4e8acca77d711270ba9f73b4a3df81d093 274
+module value value.wasm sha256:b24372ce4e8a5d9332f775568b0a660b0e50d880461c9d53229fa372e8be2727 491 kind=2
+module meta meta.wasm sha256:59e524758eef673780c1c8db40e99c94549cfa805809cb9d63019f618fb66d99 490 kind=0
+module meta.1 meta.1.wasm sha256:4e1d8d44214b937e23d17e2023fd1fff3bd0c2789cd5b44a7efbc07cff5d867f 760 kind=0
+module meta.2 meta.2.wasm sha256:714313cf57d72a485e1b39108cd8b987d99c0c9619d55fafa2738cce768626ef 746 kind=0
+leaf value 0 "eve.thread.future/IFuture"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.future/IFuture"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.thread.future/IFuture--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread.future"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IFuture--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.thread.future/IFuture--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.thread.future"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IFuture--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.thread.future/IFuture--vs-fn
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

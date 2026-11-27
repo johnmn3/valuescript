@@ -1,0 +1,35 @@
+vs-record 1
+name eve.thread.pool/retire!
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:ed1fd01cb4644f4741ce262dde188e3c936baa831fe49d47d48783c1ce66910d 241
+module meta meta.wasm sha256:070b2f2fdfdd7f1970a758603e11e17c440bff07d6021cfd20ab7ae3aba391a1 909 kind=0
+module fn fn.wasm sha256:c8e05cbdb26f4ffc371b1d4ab4dd51cc4263205f7de69621e91a9046d01f4310 1077 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/retire!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01retire!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A cached thread's keep-alive expired: it may end while the pool keeps its warm minimum."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:opts"
+leaf fn 1 "get"
+leaf fn 2 "\x02:core"
+leaf fn 3 "identity"
+leaf fn 4 "\x02:state"
+leaf fn 5 "clo-52d7c1fdb561be42"
+leaf fn 6 "deref"
+leaf fn 7 "compare-and-set!"
+leaf fn 8 "some?"
+inline eve.thread.cell/cas!
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

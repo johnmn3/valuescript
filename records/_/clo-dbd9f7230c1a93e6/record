@@ -1,0 +1,9 @@
+vs-record 1
+name clo-dbd9f7230c1a93e6
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
+module clo-dbd9f7230c1a93e6 clo-dbd9f7230c1a93e6.wasm sha256:b52ab9e3f084ed99c85be89f465ca85649b4f46fdcf63eb380144c8ab01b8d44 529 kind=1 cid=clo-dbd9f7230c1a93e6 capc=3 argc=0 arity=67
+leaf clo-dbd9f7230c1a93e6 0 "rest"
+leaf clo-dbd9f7230c1a93e6 1 "clo-295ce1af1e96a386"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

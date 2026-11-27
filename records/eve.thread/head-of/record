@@ -1,0 +1,45 @@
+vs-record 1
+name eve.thread/head-of
+source vendor/eve/src/eve/thread.cljc
+span sha256:246cef6cdb2f3c0e8efc1913a99d6940b7c03ba2968bc4868580362e8552bc08 727
+module meta meta.wasm sha256:e022f0348ed6ac7b6d1343144c4030a49be3c03dadc588084411496963d95020 1130 kind=0
+module fn fn.wasm sha256:65f2ad536550735d64e3d79ad104144a7d76b729c2a0f0e7171a7b40d12faf20 2164 kind=1 arity=66
+leaf meta 0 "eve.thread/head-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01head-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The qualified symbol a thread form's head names here, or nil (a local, a non-var, no head). Where the macro's own\x0a   namespace refers nothing (a ClojureScript compiler expands in a fresh one) an unqualified head that resolves to\x0a   nothing is read as core's: =>>'s registry is core's transducers."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01form"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "symbol?"
+leaf fn 1 "seq?"
+leaf fn 2 "first"
+leaf fn 3 "map?"
+leaf fn 4 "contains?"
+leaf fn 5 "\x02:locals"
+leaf fn 6 "get"
+leaf fn 7 "resolve"
+leaf fn 8 "var?"
+leaf fn 9 "meta"
+leaf fn 10 "\x02:ns"
+leaf fn 11 "ns-name"
+leaf fn 12 "str"
+leaf fn 13 "\x02:name"
+leaf fn 14 "symbol"
+leaf fn 15 "namespace"
+leaf fn 16 "clojure.core"
+leaf fn 17 "name"
+inline eve.thread-host/var-symbol
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

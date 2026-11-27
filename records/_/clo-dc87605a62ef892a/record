@@ -1,0 +1,10 @@
+vs-record 1
+name clo-dc87605a62ef892a
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c8e0da931c94140ed2ad106715a3a063e1f9308c28f6c739c32f768be9ca0e69 3148
+module clo-dc87605a62ef892a clo-dc87605a62ef892a.wasm sha256:402431a25106fc36af595821573e04073e9aeba4153b4a51c7d6dfd657f74d6b 724 kind=1 cid=clo-dc87605a62ef892a capc=1 argc=1 arity=66
+leaf clo-dc87605a62ef892a 0 "nth"
+leaf clo-dc87605a62ef892a 1 "\x02:id"
+leaf clo-dc87605a62ef892a 2 "get"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-6f1baea9c62d07b5
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:e7e94d2e6b2a4c4f3d961301b8defdd914f7f06265d72084081910ddf020c9ec 284
+module clo-6f1baea9c62d07b5 clo-6f1baea9c62d07b5.wasm sha256:5378a87427159aea1e003e518146bfcbb752cbae087be7ff33b4bdd4ba99cb34 534 kind=1 cid=clo-6f1baea9c62d07b5 capc=2 argc=1 arity=67
+leaf clo-6f1baea9c62d07b5 0 "-cell"
+leaf clo-6f1baea9c62d07b5 1 "get"
+leaf clo-6f1baea9c62d07b5 2 "assoc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

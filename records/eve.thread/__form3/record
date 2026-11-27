@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread/__form3
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+module meta meta.wasm sha256:62b58b5b04fbe9d1ea2c45a39cc7707e7c1d24cf15e155ba28272e0f10036b45 528 kind=0
+leaf meta 0 "eve.thread/current-pool*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "eve.thread/bind-pool*"
+leaf meta 3 "eve.thread.cell/install-pool-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

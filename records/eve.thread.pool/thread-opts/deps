@@ -1,0 +1,14 @@
+clojure.core/merge
+concat
+distinct
+eve.thread.pool/task-namespaces
+get
+list
+name
+str
+vec
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

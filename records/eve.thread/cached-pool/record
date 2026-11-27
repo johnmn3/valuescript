@@ -1,0 +1,15 @@
+vs-record 1
+name eve.thread/cached-pool
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+module value value.wasm sha256:df1badbff101c37a79012107725f53511b522ebdf28e841a2ad0b5d35147305c 514 kind=2
+module meta meta.wasm sha256:a8a94d8d1f98fd17dc6acb2b9317a5f4718d9ce3fd4c02255df725fe7d7b223f 487 kind=0
+leaf value 0 "eve.thread/cached-pool"
+leaf value 1 "eve.thread.pool/cached-pool"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread/cached-pool"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

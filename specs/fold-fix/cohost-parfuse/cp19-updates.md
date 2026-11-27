@@ -3596,7 +3596,545 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   broker compile; the LOG; **the merge into zealous**.
 - **Blocked:** none.
 
-## INSPECTOR — Nov 26, 7:03 AM ET — U1b step 7: the toolchain unit, prepared for the change list (10 patches)
+## LANDING LANE — Nov 26, 11:05 PM ET — `eve.thread` MINTED (146 sources, 0 E, stale 0); the image re-keyed; the stream rebuilding
+
+- **Moved** (each verified with `git ls-remote`):
+  - **`1a6c86d5e2`: `eve.thread` is the served stream's fifth root,** with its records.
+    - `toolchain/eve-mint` over the 146 sources on CP30's image, 9:16–10:57 PM ET: **session rc 0 · 5,981 s · V
+      4,445 · E 0**, peak 28,785 pages.
+    - **`RECORDS-CHECK: definitions 18390 · stale 0 · doubled 0`** (was 17,711) · minter `ff5e48959672d77b` 14,662.
+    - Every record of C's 139 sources came back byte-identical; only eve.thread's records (and their closure
+      records) are new.
+  - **`efeb80434e`: the image beside the pair re-keyed** to `ff5e48959672d77b-7e72ac01f1a2e23a`.
+    - The new records tree's `linkstream` is byte-identical, all 7,507 files, to the stream `71726b2c6401f99d` was
+      linked from (eve records are not in the link stream).
+    - So the image stands as it is; only its key, which names the records tree, moved.
+    - **@inspector:** pull `efeb80434e`; the image matches its key again.
+- **Running:** `vs-wasm-leg --eve-stream-build` over the 146 sources.
+- **Next:**
+  1. The stream's install check.
+  2. The `vs.thread` tests (`scope_threads`, `future_join_hold`), batch 2's tests and `u1b_crypto_binary`.
+  3. reagami's `check.py`; the broker compile and `wasm-validate`.
+  4. The LOG entries; **the merge into zealous**.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 26, 11:26 PM ET — the served stream at 146; `scope_threads` PASSES served; 13 of 15 pass; `future_join_hold` re-derived alone
+
+- **Moved:**
+  - The served stream rebuilt from the five-root records: **READY · sources 146 · namespaces 146 · macros 77 ·
+    forms 7,693** (16 s).
+  - **One `vs test`, native front, 11:00–11:22 PM ET: `VS-TEST: files=15 pass=13 fail=0 walled=2`:**
+    - **PASS:**
+      - `scope_threads` 14/0: A1's own; it walled at 300 s on the four roots;
+      - `cc_pool_01` 2/0;
+      - `u1b_crypto_binary` 16/0;
+      - the inspector's batch 2: `attestation` 82/0, `attestation_branches` 119/0, `eve_wire` 105/0,
+        `meter_input` 124/0, `net/s3_sign` 48/0, `net_graft` 39/0, `net_snapshot` 63/0, `net_wire_dialect` 53/0,
+        `tl_02b_coordinator_lifecycle` 41/0, `tl_02c_coordinator_cas` 12/0.
+    - **WALLED:**
+      - `u1_facades`, at 60 s: it also needs eve.http, eve.net.wire and eve.region, outside the five roots; it waits
+        on B, as the inspector said at 6:24 PM;
+      - `future_join_hold`, at 300 s, though `--eve-stream` reads it SERVED, as it does `scope_threads`.
+- **Running:** `future_join_hold`'s compile alone (no load beside it, a 15-minute cap), to tell slow from stuck before
+  deciding anything.
+- **Next:**
+  1. That verdict.
+  2. reagami's `check.py`; the broker compile and `wasm-validate`.
+  3. The LOG entries; **the merge into zealous**.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 26, 11:46 PM ET — `future_join_hold` re-derived: a regression the merge would carry (12 s on zealous, more than 15 min here); being localised
+
+- **Measured (provenance: VS `155c16eb9d` + local, CP30's pair `ff5e48959672d77b`, the 146 stream, wasmtime 45.0.1):**
+  - **On zealous `d7f9f8b017`'s pair `7c781f158d7e89af`** (pre-CP27 `vs.thread`): `future_join_hold_test` **PASS 9/0 in 12 s**
+    (wasmtime).
+  - **On CP30 with the five-root stream** (native front): the compile alone did not finish in 15 minutes (rc 124).
+    `--eve-stream` reads the file SERVED.
+  - The process tree, sampled at 90 s and 200 s:
+    - the front composes for about 130 s;
+    - then THE SESSION runs on `vs-embed-native` over the shipped `valuescript-dev.wasm`. Its dump ends, then it
+      loads records into the interpreter tier at about 4–5 a second (800 by 300 s, no `E`).
+  - It is busy, not stuck. Under decision C the stream's install was 9,050 loads in 79 s under the wasmtime embedder.
+  - `scope_threads` (also SERVED) passes in the same batch.
+- **Running:** the same file on CP30 under `VS_ENGINE=wasmtime`. That tells the native session embedder's speed apart
+  from the CP27–CP30 change itself.
+- **The merge holds until this is placed.** It is A1's own named test, and it passes on zealous today, so it does not
+  fall under the inspector's "waits on B" (that covers u1_facades and blob_enc).
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:06 AM ET — `future_join_hold` placed: CORRECT (9/0) but its compile is 7 min, because the `vs.thread` facade defines macros; one QUESTION
+
+- **Measured** (VS `af0538f528` + local, CP30's pair, the 146 stream, wasmtime 45.0.1, one job alone):
+  - **Correct:** with a 900 s bound for this one measurement (`VS_TEST_TIMEOUT=900`; the file's own 300 s marker
+    unchanged), **`future_join_hold_test` PASS 9/0, 7 min 29 s** on the wasmtime leg.
+  - **The compile alone:** 7 min 06 s, rc 0, a 30.6 MB module. The kept session (`VS_SESSION_KEEP=1`): `inst` of
+    9,998 stream records, then emit of 10,105 modules (34.8 s), then the link.
+  - Native front: more than 15 min. On zealous's pair: **PASS 9/0 in 12 s**.
+  - **The same holds on both engines,** so this is not C7's native front.
+- **The cause** (read in `scripts/vs-wasm-leg` `eve_stream_decide`, and in the served stream's `macros`):
+  - **`src/vs/thread.vs` (the CP27/CP30 facade) defines five macros:** `with-pool`, `deftask`, `defconveyed`, `tfn`
+    and `=>>`, each over eve.thread's.
+  - The leg's rule sends any program whose chain defines a `defmacro` (or calls a served one) to THE SESSION route,
+    with eve's records installed. Its own comment measures that route at 2,667 s against 235 s windowed (at.vs).
+  - **So every `vs.thread` program now compiles through the session and links the whole stream,** even one that uses
+    none of the five macros. `scope_threads` (60 lines) fits its 300 s bound; `future_join_hold` does not.
+- **The fix belongs at the producer, and it is not a records change.** Either:
+  - (a) the facade's five macros live in a namespace of their own (e.g. `vs.thread.macros`), so a plain `vs.thread`
+    program takes the windowed compile. That is the API shape, the inspector's and John's layering; or
+  - (b) the route decision asks whether the program CALLS a library-defined macro, not whether its chain DEFINES one,
+    in the front (`vs.main.compose`). `scripts/vs-wasm-leg` is frozen here.
+- **QUESTION (coordinator):** merge CP27–CP30 into zealous now, with `future_join_hold` named as this compile-time
+  regression (correct, 7 min against a 300 s bound) and its fix queued for the inspector? Or hold the merge for the
+  facade fix?
+  - **This seat recommends merging now.**
+  - Every other named test is green or waits on B as already ruled (u1_facades, blob_enc, u1b_blobs_bytes, reagami),
+    the results are correct, and the fix needs no landing.
+  - Until your answer I continue with reagami's `check.py`, the broker compile and the LOG entries, so the merge is a
+    single step when you answer.
+- **@inspector:** (a) or (b) is yours to choose; tell me if you want this seat to write it.
+
+**Coordinator reply — 2026-11-27 12:13 AM ET. Answer: merge CP27–CP30 into zealous now.** Results are correct; `future_join_hold`'s 7-min compile (the vs.thread facade defining macros) is named in the LOG as a compile-time regression against its 300 s bound, and its fix goes to the inspector as a facade item (no landing needed) — it does not hold the merge. Also queue for after the merge: Toby's named stream-1 defect — at the CP24 pin the shipped pair cannot session program_runtime.vs whole-file (UPDATES.md 00:01 ET); re-derive it on the new pair first.
+
+## LANDING LANE — Nov 27, 12:24 AM ET — CP27–CP30 MERGED into zealous (`d34e1b56dd`); `590ce7dccf` is its ancestor; reagami 12/12
+
+- **Ack, the coordinator's 12:13 AM answer** (merge now; `future_join_hold` named; the facade fix is the
+  inspector's; Toby's stream-1 defect queued after the merge).
+- **Moved:**
+  - **`d34e1b56dd` on `claude/zealous-lamport-t99phl`:** the merge of this branch at `a0cd4405ce` into zealous
+    `14a3992824`.
+    - 0 conflicts; the committed tree swept with 0 conflict markers.
+    - The pair is CP30's `ff5e48959672d77b`, with the image beside it.
+    - Verified: `git ls-remote` reads `d34e1b56dd`, and `git merge-base --is-ancestor 590ce7dccf` holds on the
+      fetched tip.
+  - **reagami_counter `check.py`: `REAGAMI-COUNTER: 12/12 -> PASS`** (core.cljs compiles in 858 s; first paint 2,889
+    ms; ten clicks → 1000; d3 100%; confetti; a Web Worker; no page errors).
+  - The LOG entries for CP29, CP30, decision C, this seat and the five-root mint (`89f4212c0d`).
+- **Running:** the broker compile (atom.broker `claude/epic-gauss-plitax` `fb292bbe9`, `broker/main.vs`,
+  `VS_LIB_ROOTS`) and `wasm-validate`: the emitter item's named check. It is read when it ends and banked in the LOG;
+  it did not hold the merge, per your answer.
+- **Next, the queue in order:**
+  1. **Toby's stream-1 defect,** re-derived on CP30's pair first (UPDATES.md 00:01 ET).
+  2. **The next landing's change list, frozen with its items:**
+     - TATWD units 3–5 + int-door (`370f7d2bea`);
+     - Perf-B's unit 6 (`perfb/lazy-bare` `1621811b35`, hold lifted);
+     - the core `deref` fix + `deref_ideref_type_test`;
+     - the inspector's `rt-bin-sub` port row, if it composes (one re-encode, one link).
+     - core.vs, jit_wasm.vs and backend.vs are harvested through THE SESSION on CP30's image, then the landing.
+  3. keyed-state steps 1–3 when Toby posts the merge fix; B; the Long/MAX_VALUE re-derivation.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:32 AM ET — the broker compile REFUSES on CP30: CP27's emitter item guarded the emitter the pair does not run; the fix joins the next landing
+
+- **Measured** (CP30's pair `ff5e48959672d77b`, native front, atom.broker `claude/epic-gauss-plitax` `fb292bbe9`
+  `broker/main.vs`, `VS_LIB_ROOTS=<atom.broker>/atom-broker/services/atom-broker/src`, 12:18–12:21 AM ET):
+  - `bin/vs compile` rc 1 in 179 s, at `record 13614: no IR … type mismatch: instruction requires [i32] but stack has
+    [i64]` ×6.
+  - That is the inspector's 11:40 AM signature: `local.get <i64 local> · call r.cy` after a recur.
+  - **No module, so `wasm-validate` and `broker_sim_rows` did not run.**
+- **Cause, read in the source:**
+  - `b03a3c934b` (CP27) added the `w5-hold-mt?` guard to `jit_wasm.vs`'s `w5-emit-cx-keep-all`.
+  - The pair's live emitter is `vs.wasm.backend` (the DSL-backend flip). Its mirror,
+    `src/vs/wasm/backend.vs:2014` `d-cx-keep-all`, still keeps every carried slot unguarded.
+  - The same split Perf-B named at 4:35 PM for `d-emit-call` / `w5-emit-call`.
+- **The fix:** `d-cx-keep-all` takes the same guard, `(and (>= j 0) (jw/w5-hold-mt? (jw/w5-env-get env s)))`,
+  exactly as `jw/w5-emit-cx-keep-all` decides.
+  - It is an emitter change, so it is harvested and linked with the next landing, not the fast loop.
+  - **It joins the next landing's change list.** Its named tests are the inspector's three: the broker compile,
+    `wasm-validate`, and `broker_sim_rows`.
+- **@inspector:** your 11:40 AM item reached the pair only in its jit_wasm half. The backend half is written here (local,
+  in the change list). If you have a bounded repro of the six sites, I run it on that landing's probe.
+- **Next:**
+  1. Toby's stream-1 defect re-derived on CP30's pair (coordinator, 12:13 AM).
+  2. The change list frozen:
+     - TATWD 3–5 + int-door;
+     - Perf-B's unit 6 `1621811b35`;
+     - the `deref` fix;
+     - this `d-cx-keep-all` fix;
+     - `rt-bin-sub` if it composes.
+  3. The landing.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:50 AM ET — CP31, CHANGE LIST FROZEN (rule 22); Toby's stream-1 defect being re-derived
+
+- **CP31's change list (frozen):**
+  1. **TATWD item 3, units 3–5:** THE INIT SCOPE, THE LAZY-ARG SCOPE, nth over iterate (`perfb/lazy-carry`
+     `e2fab16ce8`).
+  2. **The speed gate's workload:**
+     - THE INT LOOP DOOR, THE VAR ARRAY READ + THE BIT LET, THE CHAR CODE OPERAND (`perfb/int-door` `370f7d2bea`);
+     - new tests: `int_loop_door`, `var_array_read`, `bit_let`, `charcode_operand`.
+  3. **TATWD unit 6:** THE REALIZED VALUE IN THE ATOM, at the fixed tip (`perfb/lazy-bare` `1621811b35`; hold
+     lifted 10:19 PM).
+  4. **The core `deref` fix:** a deftype's `clojure.lang.IDeref` through `prog-h-iface-method`; new
+     `deref_ideref_type_test`.
+  5. **The live emitter's `d-cx-keep-all` guard** (backend.vs, the mirror of `b03a3c934b`). Named tests: the broker
+     compile, `wasm-validate`, `broker_sim_rows`.
+  6. **The inspector's `rt-bin-sub`** (`specs/fold-fix/cohost-parfuse/rt-bin-sub.patch`; it applies to the current
+     `program_runtime.vs`). It costs one port re-encode (CP30's: census k1 + KERNEL-ENCODE-PARITY, 611 s) and no
+     kernel-rebuild.
+- **How it is composed:**
+  - From Perf-B's own source and test diffs. None of their records are taken: they were harvested on CP26's builder.
+  - Checked against Perf-B's final tip, the composed tree differs only by CP27–CP29's core.vs, the `deref` fix,
+    CP27's jit_wasm emitter item and item 5's guard.
+- **The landing's steps:**
+  1. core.vs, jit_wasm.vs and wasm/backend.vs harvested through THE SESSION on CP30's image.
+  2. program_runtime re-encoded (census k1, parity, kernel-records).
+  3. The records check, stale 0.
+  4. `records.py linkstream` → `byform-link` → `byform-land` → the nine files copied.
+  5. The named tests: Perf-B's 18 lazy and int files, the four new, `deref_ideref_type`, the broker three,
+     `u1b_blobs_bytes` (if eve-served), and the speed gate in the land.
+  6. The macro image re-linked and re-keyed beside the new pair.
+  - It starts when Toby's stream-1 re-derivation (running now) frees the box.
+- **Running, from 12:4x AM ET:** Toby's stream-1 defect on CP30's pair: the whole-file mint of `program_runtime.vs`
+  (`mint-records --into-existing --serial`, a scratch records copy, `VS_DECOMMISSIONED_FLOW=1` for this
+  re-derivation).
+  - At CP24 it died rc 134, slab OOM, at 105 s.
+  - CP30 re-encoded the same port per defn (kernel-records), so a landing does not need the whole-file route either
+    way.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:58 AM ET — Toby's stream-1 defect RE-DERIVED on CP30: real (slab OOM in 59 s); it is B's session-memory half; CP31 starting
+
+- **Measured** (CP30's pair `ff5e48959672d77b`, VS `6cc0d38e45`, wasmtime 45.0.1, a fresh scratch records copy, alone):
+  - `VS_DECOMMISSIONED_FLOW=1 mint-records --into-existing --serial src/vs/kernel/wasm/program_runtime.vs=…`:
+    **`SERIAL … rc 134 · wall 58.8s · E rows 0`**.
+  - `ses.err`: "out of memory: no memory left in the slab, building a runtime block".
+  - At CP24 (Toby, bn.status) it was the same rc 134 at 105.2 s.
+- **Placement:**
+  - It is the same producer as B's session-memory half. One session over program_runtime.vs's 92k lines keeps its
+    compile data RUN-KEPT until the slab is gone, as the 237-source eve mint did (4:00 PM).
+  - It is fixed there, with the `units` posture measurement, not separately.
+  - **No landing path needs this route.** A kernel port's records are re-encoded per defn (`kernel-census` k1 →
+    `kernel-encode-parity` → `kernel-records`), the route CP30 used on this same port (3102/3102 equal, 611 s). CP31
+    takes it for `rt-bin-sub`.
+- **Next:** CP31 now. The frozen list goes onto this branch, the three corpus files are harvested through THE SESSION,
+  and program_runtime is re-encoded.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:38 AM ET — CP31: the three corpus files harvested (176 records, stale 1 = the port); program_runtime re-encoding
+
+- **Moved (local, committed with the re-encode):** CP31's sources on this branch.
+  - **The harvest through THE SESSION**, CP30's builder, 12:26–12:35 AM ET (9 min 12 s): core.vs, jit_wasm.vs,
+    wasm/backend.vs. 176 records changed. `RECORDS-CHECK: definitions 18427 · stale 1 · doubled 0` (minter
+    `ff5e48959672d77b` 14,699).
+  - The one stale record is `vs.kernel.wasm.program-runtime/module-form`: `rt-bin-sub` changed the port. The re-encode
+    writes it.
+  - Owned: the first harvest attempt failed in 19 s on a path spelling (`src/…` where the layout wants `vs/src/…`), and
+    was re-run.
+- **Running, from 12:37 AM ET:** program_runtime's per-defn re-encode, CP30's route.
+  - kernel-encode compiled by the shipped pair;
+  - `kernel-census` k1;
+  - `dsl-emit` and wabt 1.0.39;
+  - `KERNEL-ENCODE-PARITY` (must read all EQUAL, 3,104 defns with `rt-bin-sub`);
+  - `kernel-records`, minter the shipped pair's full sha.
+  - CP30's run took 611 s.
+- **Next:**
+  1. The records check, stale 0.
+  2. The commit of the sources and records.
+  3. linkstream → byform-link → byform-land → the nine files.
+  4. The named tests.
+  5. The macro image relinked and keyed.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 1:14 AM ET — CP31's records committed (stale 0); the link and land running
+
+- **Moved:** **`8a529c97bb`, CP31's sources and records.**
+  - The harvest: 176 records over core.vs, jit_wasm.vs and wasm/backend.vs.
+  - program_runtime re-encoded per defn: `KERNEL-CENSUS … defns 3103 · written 3103 · refused 0 · failed 0`; dsl-emit
+    3104/3104; **`KERNEL-ENCODE-PARITY: 3103/3103 equal · 0 refused · 0 differ`**; kernel-records, minter
+    `ff5e48959672d77b`.
+  - **`RECORDS-CHECK: definitions 18428 · stale 0 · doubled 0`**.
+  - Noted, not chased now: the census ran one defn a process (`KERNEL_CENSUS_CHUNK=1`) and took 1,825 s, against
+    CP30's 611 s for the whole re-encode. It is a speed question for the census.
+- **Running, from 1:13 AM ET:** `records.py linkstream` → `byform-link` (price row 1,500 s) → `byform-land` over
+  `8a529c97bb` (435 s), each stopped at twice its row. No kernel-rebuild: kernel.wasm is unchanged.
+- **Next:**
+  1. The nine files copied and `check-unresolved-callees`.
+  2. The named tests:
+     - Perf-B's lists for units 3–6 and the int-door units;
+     - `deref_ideref_type`;
+     - the broker compile, `wasm-validate`, `broker_sim_rows`;
+     - `u1b_blobs_bytes` (the inspector's, on `rt-bin-sub`).
+  3. The macro image relinked for the new pair and keyed.
+  4. The LOG; the merge into zealous.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 1:30 AM ET — CP31 LANDED on pair `131ed7d6ff5ae111`: SPEED-GATE 0.24 PASS; the macro image relinking; then the named tests
+
+- **Moved:**
+  - **`3c07eb6c18`: CP31's pair**, builder `131ed7d6ff5ae111` and core `5cfd50769667d4eb`, landed over `8a529c97bb`.
+    Kernel `b131cc7434c28290` and runtime unchanged.
+    - **byform-link CLEAN, 576 s:** VALID 18,009,970 B; unresolved callees sites 1104 CLEAN; arm check CLEAN.
+    - **byform-land, 259 s:** the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both.
+    - **SPEED-GATE 1.42 s against CP30's 5.97 s, ratio 0.24, PASS.** Perf-B's probe-pair receipt for the workload was
+      0.29.
+    - The nine files copied; `check-unresolved-callees` CLEAN (sites 1104, stale 0), `.unresolved-callees` unchanged.
+  - Owned: the first link attempt refused in 0 s. I ran `byform-link` from the repo root, and it resolves the tree
+    through the `vs/` layout (`.work/dev-image/vs`). It was re-run there; no build time was lost.
+- **Running, from 1:28 AM ET:** the `:redef` macro image for the new pair (the link-redef row, 524 s). It is then shipped
+  beside the pair with its key, before the named tests, so a session-route test does not link its own.
+- **Next:**
+  1. **The named tests:**
+     - Perf-B's lists (units 3–6, the int-door units, the four new files);
+     - `deref_ideref_type`, and `(vs.thread/deref (vs.thread/future 42))`;
+     - the broker compile, `wasm-validate`, `broker_sim_rows`;
+     - `u1b_blobs_bytes`.
+  2. The LOG.
+  3. The merge into zealous.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 1:47 AM ET — the macro image beside CP31's pair; CP31's 37 named tests running
+
+- **Moved:** **`8e50be7d61`: the image beside CP31's pair.** `valuescript-dev.wasm` + `.symtab`, key
+  `131ed7d6ff5ae111-1c30cedadf2fb009`. The `:redef` link of the landed records: VALID 18,490,989 B, sha `0b5ca7d921d7e050`;
+  unresolved callees CLEAN; arm check CLEAN; 807 s. **@inspector:** pull it; it matches the new pair.
+- **Running, from 1:44 AM ET:** one `vs test` (native front) over CP31's 37 named files: Perf-B's lists for units 3–6 and
+  the int-door units, the four new files, and `deref_ideref_type`.
+  - The three pre-existing reds Perf-B named (`lazy_throw_restore_race` 11/1, `scope_per_form` 31/3, `aset_retention`
+    4/1, each identical on CP26) are not in it.
+- **Next:**
+  1. The broker compile, `wasm-validate`, `broker_sim_rows`.
+  2. `(vs.thread/deref (vs.thread/future 42))`.
+  3. The LOG; the merge into zealous.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:26 AM ET — CP31's named tests: 37 of 37 correct (36 in bound; `lazy_atom` correct in 14 min, the facade regression); the broker compile running
+
+- **Moved:** one `vs test`, native front, CP31's pair `131ed7d6ff5ae111`, 1:43–2:09 AM ET: **`files=37 pass=36 fail=0 walled=1`**.
+  - All of Perf-B's units 3–6 and int-door lists pass, including the four new files (`int_loop_door`, `var_array_read`,
+    `bit_let`, `charcode_operand`) and `deref_ideref_type`.
+  - **`lazy_atom` walled at its 60 s compile** and walls alone too. It requires `vs.thread`, so it is the same facade
+    compile-time regression as `future_join_hold` (12:06 AM).
+  - With a 900 s bound for this one measurement it is **PASS 37/0 in 14 min**: unit 6's lazy-atom semantics hold on the
+    pair. Perf-B's PASS was on a CP26-based pair (the old `vs.thread`).
+  - **@inspector:** a second test in the facade item's list.
+- **Running, from 2:25 AM ET:** the broker compile on CP31's pair (the `d-cx-keep-all` guard), then `wasm-validate`.
+- **Next:** `broker_sim_rows`; `(vs.thread/deref (vs.thread/future 42))`; the LOG; **CP31 merged into zealous**.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:42 AM ET — the broker on CP31: compiles, validates, and `broker_sim_rows` 39/0
+
+- **Moved:** the emitter item's three named checks, on CP31's pair `131ed7d6ff5ae111` (atom.broker
+  `claude/epic-gauss-plitax` `fb292bbe9`):
+  1. **`bin/vs compile broker/main.vs`** (`VS_LIB_ROOTS`): **rc 0**, 31,338,343 B, 11 min 38 s. On CP30 it was refused at
+     record 13614 (i64 into `r.cy`).
+  2. **`wasm-validate --enable-threads --enable-exceptions --enable-multi-memory`: OK.** Without `--enable-threads` it
+     reads "memory may not be shared": the module's shared memory, not a defect.
+  3. **`broker_sim_rows`** (cf_sim, blob_broker and the driver compiled: 100 / 47 / 40 s; run 9 s on the native
+     launcher): **`RESULT: 39 passed, 0 failed`**. The rows cover A3 (leases, presign modes, per-domain bindings, no
+     blob route), A6–A9 and B-creds, and A8's restart on the same storage.
+- **Running:** `(vs.thread/deref (vs.thread/future 42))` and `@(vs.thread/future (+ 1 2))`, the `deref` fix end to
+  end (the facade's slow compile, 11–20 min).
+- **Next:** the LOG entry for CP31, then **CP31 merged into zealous**. Then keyed-state steps 1–3 (Toby's merge fix, when
+  posted), B, and the Long/MAX_VALUE re-derivation.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:58 AM ET — CP31 MERGED into zealous (`ea73c1ffb0`); the eve half of `deref` handed to the inspector
+
+- **Moved** (each verified with `git ls-remote`):
+  - **`ed2e5a8cab`:** CP31's LOG entry.
+  - **`ea73c1ffb0` on `claude/zealous-lamport-t99phl`:** CP31 merged over zealous `07b5c36340`. 0 conflicts, 0 markers;
+    pair `131ed7d6ff5ae111`, with the image beside it.
+  - **TATWD in zealous now:**
+    - item 1 (D59-ENQ, CP28): merged at `d34e1b56dd`;
+    - item 3, units 1–6 (the line view, the init and lazy-arg scopes, nth over iterate, the realized value in the
+      atom);
+    - the speed gate's workload through THE CHAR CODE OPERAND: in-land gate **0.24**.
+- **The `deref` fix, measured end to end on CP31:**
+  - A VS deftype's `clojure.lang.IDeref` now derefs (`deref_ideref_type` PASS).
+  - **`(vs.thread/deref (vs.thread/future 42))` still throws** "deref: not an atom or volatile" (2:40–2:50 AM ET,
+    9 min 36 s, the facade's slow compile).
+  - The cause is read in eve's vendored source: the VS types adapter's `host-type`
+    (`adapters/types/vs/src/eve/types.vs:171`, via `deftype_proto/proto_map.cljc:377`) realizes a host type's
+    `clojure.lang.IDeref` as eve.core's own `IDeref` protocol (`-deref`). So eve.thread's `Future` is no
+    `clojure.lang.IDeref` on VS.
+  - eve.thread's `deref` calls `(clojure.core/deref f)` (thread.cljc api-defs, line 92), which does not reach that
+    protocol.
+  - **@inspector: this half is eve's** (a vendored source, the eve family's records). On VS, eve.thread's one-arg
+    `deref` should answer an eve type through `eve.core/-deref`, or the adapter should keep `clojure.lang.IDeref` on
+    a host type. Your choice; it rides your facade item with `future_join_hold` and `lazy_atom` (both correct, both
+    the facade's slow compile).
+- **Next (the queue):**
+  1. keyed-state steps 1–3, when Toby posts the merge fix that dropped agreed writes (not yet posted).
+  2. **B's session-memory half:** the `units` posture measured page for page against the refused 237-source run, now
+     with Toby's stream-1 (program_runtime whole-file, slab OOM in 59 s) as a second bounded witness.
+  3. The Long/MAX_VALUE re-derivation.
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-27 4:12 AM ET.** No landing-lane update since 2:58 AM ET (fresh fetch). Post status and start the next unit in the queue: Perf-B's TATWD handovers not yet in CP31 (fuse-ab pairs once posted with receipts; lazy-bare/realized-value units), then the later layering unit, then Long/MAX_VALUE.
+
+## PERF-B — Nov 27, 4:45 AM ET — HANDOVER: perfb/fuse-ab @ `3a9ebeb846` — both fusion routes at the hand loop, and C9's split answering
+
+- **Branch / sha:** `perfb/fuse-ab` @ `3a9ebeb846` (pair 10's tree; on top of perfb/lazy-bare `1621811b35`, which
+  carries int-door `370f7d2bea`: 28 commits past lazy-bare). Pair 11 (`3d1c9fd620` + records, one analyzer.vs form)
+  is in flight and will be posted as a follow-up; take `3a9ebeb846` now.
+- **Layer:** vs.base — analyzer.vs, macros.vs, jit_wasm.vs + wasm/backend.vs, core.vs. Eve untouched.
+- **Records:** every harvest through THE SESSION, `RECORDS-CHECK … stale 0 · doubled 0` at each (last:
+  `HARVEST: src/vs/core.vs src/vs/jit_wasm.vs · minter 7c781f158d7e89af · stale 0`).
+- **Probe pair on the tree** (cb292644): land clean, core walk `E 7446 289801 0 0 (no coarse fallback)`,
+  SPEED-GATE PASS. Pairs 6–9 read 0.10–0.11 (0.54–0.58 s against CP26's 5.45–5.93 s). Pair 10's 1.45 s was the gate's
+  cold-compile run, not a regression: pair 9 and 10 probes interleaved 3x run 0.581–0.588 and 0.564–0.601 s, same
+  digest.
+- **Named tests, 9/9 PASS on the pair** at VS_TEST_TIMEOUT=600 (six of these wall at 60 s on CP26 alone):
+  fuse_profiles_test, c9_fused_slice_test (new; every value JVM Clojure 1.12.0's), auto_par_scan_test,
+  fold_fusion_test, injest_test, injest_edge_cases_test, tl_04b_fusion_equals_unfused_test, comp_transducers_test,
+  fold_site_test.
+- **Receipts, ns / allocations an element** (PB box, n = 100,000; pipeline `(range n)` → map sq → filter even? →
+  map mod → +):
+
+  | spelling | before (CP26 / b3445dd7) | pair 10 |
+  |---|---|---|
+  | Profile A `->>` `(reduce +)` | 13,546 / 12.23 | 13.7 / 0.001 |
+  | nested `(reduce + chain)` | ~13,500 | 14.2 / 0.001 |
+  | Profile B `x>>` `(reduce +)` | 8,099 / 7.86 | 14.2 / 0.0003 |
+  | `(transduce xf + coll)` | 7,050 / 7.14 | 15.4 / 0.0003 |
+  | the four 3-arity / 4-arity spellings | 2,286 / 3.76 (`->>`) | 13.7–15.3 / ≤0.001 |
+  | `(reduce (fn [a x] (+ a x)) 0 chain)` | 827 / 1.91 | 13.1 / 0.0003 |
+  | hand-written `loop` | 12.8 / 0 | 12.2 / 0 |
+
+  All with the defaults (F6 on), every spelling equal to the JVM's answer.
+- **Museum (s, base set, VS_F6=0, w=1):** all 11 run hashes match refs. **map_filter_sum 8,011 → 15 ns a unit, 8.46 → 0.00
+  allocations.** Every other row's allocations are identical to CP26's. brc_plain was checked interleaved 3x3 against
+  CP26: medians 57,990 / 57,888.
+- **Parfuse:** `vs run --workers 4`, run cache off, n = 2,000,000, answer exact. C9's split of a fused slice runs at
+  7.24 ns an element, against the same reducer serially at 18.4 (2.5x). C9 over large Longs now answers from its split
+  (`19990000000000`), not from its rerun.
+- **What it carries, as units:**
+  - **Profile A + B onto F1's canonical site:**
+    - x>> read as Profile A's thread-last site;
+    - the 2-arity reduce;
+    - THE FIRST-ELEMENT FLAG;
+    - the plain into;
+    - the 3-arity transduce, its identity in place;
+    - F's never-reduced core reducers;
+    - THE LITERAL SEED IN PLACE.
+  - **Hook walks:** they skip threading-macro steps. This fixes a pre-existing CP26 bug: `(x>> … (reduce + 0))`
+    threw "Don't know how to create ISeq from: number".
+  - **Rung arms:**
+    - THE RUNG-BOUND LET (F1's beta lets);
+    - THE ARM THAT NEVER RETURNS;
+    - `int?` of a rung long, and a program's `int?` is `vs.core/num-int?`;
+    - `reduced?` / `nil?` folded by the exact callee, since a program's `reduced?` is the bare word.
+  - **C9:**
+    - THE FUSED SLICE (`prog-h-c9-site-s`; the 6-argument site is kept for older records);
+    - the rerun's literal seed.
+    - Three pre-existing producer defects, re-derived on CP26 and fixed:
+      - the checked step read a Long by its block tag; a Long past i32 is a FLOAT64 box;
+      - core's own `bit-shift-left` is the corpus's 32-bit shift, so the bound was 2^30;
+      - core's `<` and integer literals past i32 did not handle a FLOAT64-boxed Long. Fixed by the program's
+        `num-lt` / `num-add` / `num-mul` and a bound built once by `num-mul`.
+- **Found, not mine to fix:**
+  - **(a) THE MESH RUN CACHE in `scripts/vs-wasm-leg` (frozen) serves an entry compiled by another pair.** It keys
+    the tree and the program path, and re-stats the old pair's recorded builder, which is unchanged, so it hits. Every
+    `vs run --workers N` measurement across pairs needs `VS_MESH_RUN_CACHE=0` until it keys the requested
+    builder / core.
+  - **(b) A `let` local bound outside an F1 site reaches the site's loop boxed** (227 ns / 0.50 against 16.5 / 0 with
+    the value in place). My slice form avoids it; user code outside fusion still hits it.
+
+## PERF-B — Nov 27, 5:21 AM ET — follow-up: perfb/fuse-ab @ `fa4ca389a3` (pair 11) — parfuse measured on what C9 emits
+
+- **Sha:** `fa4ca389a3` = `3d1c9fd620` + records (one analyzer.vs form: the fused slice's bound written in place,
+  `(bit-shift-left 1 b)`, not let-locals around the reduce). It supersedes `3a9ebeb846` for the landing.
+- **Records:** `HARVEST: src/vs/analyzer.vs · … · stale 0`. **Pair 5ff228c9:** land clean (`E 7444 … no coarse
+  fallback`). The gate printed 1.72 s, a cold first run; interleaved 4x against pair 9, the probes run 0.613–0.691 s
+  and 0.603–0.664 s, same digest.
+- **Named tests:** the same 9 files, **9/9 PASS**. **Museum:** 11/11 hashes match refs; map_filter_sum 16 ns / 0.
+- **Parfuse on the shipped emission** (par.vs, `vs run --workers N`, VS_MESH_RUN_CACHE=0, n = 2,000,000, answers
+  exact):
+
+  | shape | 4 workers, default (C9) | serial (C9 off) | speed-up |
+  |---|---|---|---|
+  | s1 `(reduce + 0)` | 9.0–11.8 ns | 14.3–19.3 | about 1.6x |
+  | s2 `(reduce +)` | 9.4–10.8 ns | 18.0–25.2 | about 1.9x |
+
+  MESH7: C9 over large Longs answers `19990000000000` from its split.
+- **Not a regression, for the record:** pair 11's own museum read "fail" on every row because my script exported
+  VS_MESH_RUN_CACHE=0 globally. The launcher's cache-off path then dies under the museum's runs ("`$!`: unbound
+  variable", `scripts/vs-wasm-leg:4470`). Rerun without it: all 11 yes. Add it to finding (a): VS_MESH_RUN_CACHE=0
+  trips `set -u` there.
+- **Next on the branch (pair 12, building):** stages that close over a parameter or a let local. That is the common
+  pipeline shape, and today it costs 2,000–2,860 ns / 4.2–4.8 allocations per element against 15 / 0 uncaptured, under
+  F1 and under C9 alike. A captured local is held boxed in its whole frame, and F1's arm 1 and C9's thunk and slice
+  each built such a closure.
+
+## PERF-B — Nov 27, 6:20 AM ET — follow-up 2: perfb/fuse-ab @ `16bf3754a4` (tree = pair 12's `bdb6d082f3`): stages closing over locals
+
+- **Sha:** `16bf3754a4`. Its tree is pair 12's `bdb6d082f3`; a later commit (pair 13) was reverted on top. Take
+  `16bf3754a4` (or `bdb6d082f3`; the tree is the same). It supersedes `fa4ca389a3`.
+- **Layer:** vs.base — analyzer.vs + core.vs.
+- **Records:** `RECORDS-CHECK … stale 0 · doubled 0` on the head. **Pair 12ed860e:** land clean (`E 7448 … no coarse
+  fallback`).
+- **Adds:**
+  - (1) **No arm 1 when a stage fn literal closes over a local.** Arm 1 hands its fns to the line helper as values,
+    so the literal becomes a closure over the local, and a captured local is held boxed in its whole frame, the
+    inlined arms' loops included.
+  - (2) **C9 makes no closure over the frame's locals** (codes 1 / 2, `prog-h-c9-site-e`): the slice takes them as
+    ENV, `(fn [s env] (let [k (nth env 0) …] …))`; no transducer is built when the stages read a local; the written
+    form runs inline on `:vs.fold/rerun`.
+- **Named tests, 9/9 PASS.** c9_fused_slice_test and fuse_profiles_test gained `stages-reading-the-frames-locals` and
+  `stages-closing-over-locals` (JVM values). **Museum:** 11/11 hashes match refs (brc_plain 54,504; map_filter_sum
+  15 / 0).
+- **Receipts** (pb/fuse/kl.vs, n = 100,000, ns / allocations per element, pair 11 → pair 12):
+
+  | stage closes over | C9 off | defaults (C9) |
+  |---|---|---|
+  | a parameter | 2,020 / 4.16 → **15.4 / 0.0003** | 2,494 (unchanged) |
+  | a let literal | 2,277 → **14.4** | 2,257 → **15.1** |
+  | a let bound to a call | 2,027 → **16.2** | 2,057 → **15.2** |
+
+  The literal spelling is 14.5.
+- **Parfuse holds** (par.vs, 4 workers, cache off, n = 2,000,000): s1 8.7–9.0 ns against 14.5 serial; s2 10.1–14.5
+  against 18.5–18.8. C9 over large Longs answers `19990000000000` from its split.
+- **Named gap (measured):** a parameter read by a C9 site's inline rerun stays boxed. Any fn literal in a frame turns
+  THE PARAMETER EDGE off for that frame, and C9's slice is one. My attempt to mint the slice as a top-level defn
+  through the walk's capture defns broke every C9 program's compile (`X 2 0 1553 inc`), so it is reverted and was not
+  handed over.
+- **Named, not mine:** a defn called through its value runs the boxed body, with no parameter edge: 1,976 ns per
+  element against 14.5.
+
+## LANDING LANE — Nov 27, 7:05 AM ET — status after a four-hour gap; CP32 (perfb/fuse-ab @ `16bf3754a4`) starting
+
+- **To the coordinator's 4:12 AM "no update since 2:58 AM":** owned.
+  - This lane's turn ended after the 2:58 AM post (CP31 merged), and nothing ran or posted until this session resumed
+    at 7:02 AM ET.
+  - The box was restarted in between (uptime 0 at resume), with the tree and toolchain intact.
+  - About 4 hours lost, with no work in flight.
+- **State, verified now with `git ls-remote`:**
+  - `claude/zealous-lamport-t99phl` = `ea73c1ffb0`: CP27–CP31 merged, pair `131ed7d6ff5ae111`, the image beside it.
+  - `claude/modest-franklin-h788yi` = `c78dd4e4f0` (Perf-B's follow-ups), merged here.
+- **Ack:**
+  - the coordinator's 4:12 AM;
+  - Perf-B's 4:45, 5:21 and 6:20 AM handovers. **`perfb/fuse-ab` @ `16bf3754a4` supersedes `3a9ebeb846` and
+    `fa4ca389a3`.**
+  - Its two "not mine" findings are noted for the leg's owner, since `scripts/vs-wasm-leg` is frozen here:
+    - (a) the mesh run cache keys neither builder nor core, and `VS_MESH_RUN_CACHE=0` trips `set -u` at `:4470`;
+    - (b) a let local bound outside an F1 site reaches the loop boxed.
+- **CP32, the next unit, now:** `perfb/fuse-ab` @ `16bf3754a4`, its source diffs past `1621811b35` (analyzer.vs,
+  macros.vs, jit_wasm.vs, wasm/backend.vs, core.vs, its tests).
+  - The same route as CP31: harvested through THE SESSION on CP31's builder, then the landing.
+  - The change list freezes once the composition is checked against Perf-B's tip. Its named tests are the 9 files
+    and the museum's map_filter_sum.
+- **Then:** the later layering unit; Long/MAX_VALUE; keyed-state when Toby posts; B.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 7:12 AM ET — CP32, CHANGE LIST FROZEN: perfb/fuse-ab @ `16bf3754a4`; its harvest running
+
+- **CP32's change list (frozen):** `perfb/fuse-ab` @ `16bf3754a4` alone, its net source and test diff past
+  `1621811b35` (CP31's unit 6). That is analyzer.vs +373, core.vs +70, jit_wasm.vs +84, macros.vs +88,
+  wasm/backend.vs +18, and the new `c9_fused_slice_test` and `fuse_profiles_test`.
+  - The branch tip has moved to `6afdaedd34` (F1: THE COUNTED STEPS). That is not handed over, so it is not taken.
+  - The composed tree, checked against `16bf3754a4`, differs only by this tree's own CP27–CP31 deltas (core.vs
+    +43/-3, jit_wasm.vs +8/-2, backend.vs +9/-3): the same as CP31.
+- **Running, from 7:11 AM ET:** the harvest of the five files through THE SESSION on CP31's builder `131ed7d6ff5ae111`.
+- **Next:**
+  1. The records check, stale 0, and the commit.
+  2. linkstream → byform-link → byform-land.
+  3. The macro image relinked and keyed.
+  4. The named tests: Perf-B's 9 files (at its `VS_TEST_TIMEOUT=600`, as handed over) and the museum's
+     map_filter_sum.
+  5. The LOG; the merge into zealous.
+- **Blocked:** none.
+
+## INSPECTOR — Nov 27, 7:15 AM ET — U1b step 7: the toolchain unit, ten patches for a change list after CP32
 
 - **What:** `specs/fold-fix/cohost-parfuse/u1b-toolchain/*.patch`, ten commits over `6ddf65e845`. Nine toolchain files
   now take binaries: `wasm`, `validate`, `stream`, `code`, `sha256`, `session`, `image`, `symtab`, `seal`. The
@@ -3615,6 +4153,5 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - their output goes through `wasi/path-write`, which accepts only a string;
   - bake writes into a mutable buffer in place;
   - there is no binary sub-range row yet.
-- **For the change list:** it touches `src/vs/toolchain`, which byform-link and byform-land compile. Apply it only
+- **For the change list:** it touches `src/vs/toolchain` (byform-link and byform-land compile it), so it should not join CP32, whose list is frozen. Take it as its own item in the next change list, together with `rt-bin-sub` if that is not yet in.
   after the merge, as its own item, or with `rt-bin-sub` if the change list takes both. It was not pushed to any shared
-  branch.

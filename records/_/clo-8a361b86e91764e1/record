@@ -1,0 +1,9 @@
+vs-record 1
+name clo-8a361b86e91764e1
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c8e0da931c94140ed2ad106715a3a063e1f9308c28f6c739c32f768be9ca0e69 3148
+module clo-8a361b86e91764e1 clo-8a361b86e91764e1.wasm sha256:1aa1d2165a281bc2b4f7028678ef39f35b7c1618e27f10d6c587c0ca4ad876ba 654 kind=1 cid=clo-8a361b86e91764e1 capc=2 argc=1 arity=67
+leaf clo-8a361b86e91764e1 0 "eve.thread.pool/fire-local!"
+leaf clo-8a361b86e91764e1 1 "eve.thread.pool/fire-routed!"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,32 @@
+vs-record 1
+name eve.thread.fold/slicer
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:5554733341c6de4083067f5f872191edc0fbca2682d8f68a0a80a7a9ce23a4e7 446
+module meta meta.wasm sha256:ccad438377fae25bf9d4b1ac6c0e578d96f16dd0ad77db95fabffd2630dc0723 1003 kind=0
+module fn fn.wasm sha256:0e59c06ba4fdf01d30a818c1ff698779264519593470dce99d2090eb5e7d8856 782 kind=1 arity=65
+leaf meta 0 "eve.thread.fold/slicer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slicer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A cursor over items: (next-slice! k) answers the next k items as a vector (fewer at the end, [] after), the input\x0a   walked once \xe2\x80\x94 a vector by subvec, anything else by its seq."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01items"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vector?"
+leaf fn 1 "atom"
+leaf fn 2 "identity"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "clo-34d0ab1b94240f49"
+leaf fn 5 "seq"
+leaf fn 6 "clo-ca594f123d5af557"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

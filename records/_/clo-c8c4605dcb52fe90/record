@@ -1,0 +1,12 @@
+vs-record 1
+name clo-c8c4605dcb52fe90
+source vendor/eve/src/eve/thread.cljc
+span sha256:116ea30f4c20f7d85ca59286a03a3cc0ac04ab847bc06cfc9aac0ec09f925c51 712
+module clo-c8c4605dcb52fe90 clo-c8c4605dcb52fe90.wasm sha256:68c0003cbf49038974063b6be357ef3b39329cb8207e7a433aeebf2be059d3f2 609 kind=1 cid=clo-c8c4605dcb52fe90 capc=0 argc=1 arity=65
+leaf clo-c8c4605dcb52fe90 0 "vector?"
+leaf clo-c8c4605dcb52fe90 1 "coll?"
+leaf clo-c8c4605dcb52fe90 2 "lookup-value"
+leaf clo-c8c4605dcb52fe90 3 "seq"
+leaf clo-c8c4605dcb52fe90 4 "tree-seq"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

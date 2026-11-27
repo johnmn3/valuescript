@@ -1,0 +1,13 @@
+vs-record 1
+name clo-51c11defa4c6d180
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:53307b4620fff15d9bfd19c1516444f644f6a0ce7411f634a0bec7545f683124 615
+module clo-51c11defa4c6d180 clo-51c11defa4c6d180.wasm sha256:503b2735c4e1743c12abc642477456f1ebb95eadfe5f43962a1fd6036ac9a50d 790 kind=1 cid=clo-51c11defa4c6d180 capc=1 argc=0 arity=65
+leaf clo-51c11defa4c6d180 0 "clo-8e306515cd1559ee"
+leaf clo-51c11defa4c6d180 1 "eve.thread.cell/hooks"
+leaf clo-51c11defa4c6d180 2 "lookup-value"
+leaf clo-51c11defa4c6d180 3 "deref"
+leaf clo-51c11defa4c6d180 4 "\x02:bind"
+leaf clo-51c11defa4c6d180 5 "get"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

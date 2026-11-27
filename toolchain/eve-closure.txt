@@ -135,5 +135,12 @@ vendor/eve/src/eve/array.cljc
 vendor/eve/src/eve/obj/impl.cljc
 vendor/eve/src/eve/obj.cljc
 vendor/eve/src/eve/atom.cljc
+vendor/eve/src/eve/thread/descriptor.cljc
+vendor/eve/src/eve/thread/task.cljc
+vendor/eve/src/eve/thread/cell.cljc
+vendor/eve/src/eve/thread/future.cljc
+vendor/eve/src/eve/thread/pool.cljc
+vendor/eve/src/eve/thread/fold.cljc
+vendor/eve/src/eve/thread.cljc
 src/java/lang/StrictMath.vs
 src/java/lang/Math.vs

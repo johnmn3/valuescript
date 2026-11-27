@@ -1,0 +1,31 @@
+vs-record 1
+name eve.thread.cell/claim!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:23ab8e02f071a722ecd8e0e2492ff7c3dbf49b06ba794424145a298f936110ca 209
+module meta meta.wasm sha256:ebe90a4deec052d7c50be87237fa4bdbc5755d04bef9009b7eb885a3f861cf83 872 kind=0
+module fn fn.wasm sha256:10662905ef8196e9c93b9cd7afa4e501e327afc1e554da72ee78118962ba0550 1043 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/claim!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "This thread claims the entry (queued \xe2\x86\x92 running); the claim's token, or nil when it was not queued."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01e"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-de0174bcf2b324ca"
+leaf fn 1 "deref"
+leaf fn 2 "compare-and-set!"
+leaf fn 3 "nth"
+leaf fn 4 "\x02:claim"
+leaf fn 5 "get"
+inline eve.thread.cell/cas!
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

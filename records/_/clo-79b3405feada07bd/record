@@ -1,0 +1,17 @@
+vs-record 1
+name clo-79b3405feada07bd
+source vendor/eve/src/eve/thread.cljc
+span sha256:116ea30f4c20f7d85ca59286a03a3cc0ac04ab847bc06cfc9aac0ec09f925c51 712
+module clo-79b3405feada07bd clo-79b3405feada07bd.wasm sha256:2b435649b40aea76aa6c8a78ebecc89def4e8944125006c0044d96e675566c57 1221 kind=1 cid=clo-79b3405feada07bd capc=2 argc=1 arity=67
+leaf clo-79b3405feada07bd 0 "symbol?"
+leaf clo-79b3405feada07bd 1 "resolve"
+leaf clo-79b3405feada07bd 2 "var?"
+leaf clo-79b3405feada07bd 3 "meta"
+leaf clo-79b3405feada07bd 4 "\x02:ns"
+leaf clo-79b3405feada07bd 5 "get"
+leaf clo-79b3405feada07bd 6 "ns-name"
+leaf clo-79b3405feada07bd 7 "str"
+leaf clo-79b3405feada07bd 8 "\x02:name"
+leaf clo-79b3405feada07bd 9 "symbol"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

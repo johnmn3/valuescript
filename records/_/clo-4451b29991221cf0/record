@@ -1,0 +1,10 @@
+vs-record 1
+name clo-4451b29991221cf0
+source vendor/eve/src/eve/thread.cljc
+span sha256:8dd738f648e441fa4703f931d02323a9c93c5a757ff4114a75f734e3a497a60f 1305
+module clo-4451b29991221cf0 clo-4451b29991221cf0.wasm sha256:9898432056f56f7f4aba9ea5fef6b08d5fd6ed5428f7c07dee97383d314ea4bc 588 kind=1 cid=clo-4451b29991221cf0 capc=0 argc=2 arity=66
+leaf clo-4451b29991221cf0 0 "symbol?"
+leaf clo-4451b29991221cf0 1 "rest"
+leaf clo-4451b29991221cf0 2 "interleave"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

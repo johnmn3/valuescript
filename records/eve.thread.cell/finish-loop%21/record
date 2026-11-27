@@ -1,0 +1,63 @@
+vs-record 1
+name eve.thread.cell/finish-loop!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:93f5d76782578d6a69c104d4293a870a65b0cae40e136e8b49b7766e48046740 712
+module meta meta.wasm sha256:5d75540f7d0a938a6514a3826b2ee5ccd17c84973888ae74dee861f4d2f71472 1246 kind=0
+module fn fn.wasm sha256:38d4bd1efc1462500abdbd3b50b27ce6c5af194983621f76bfa543395239b57c 2690 kind=1 arity=64
+leaf meta 0 "eve.thread.cell/finish-loop!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01finish-loop!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The outermost loop ends. If it kept messages that were not eve.thread's, what is still in the mailbox is handled\x0a   (eve.thread's own) or kept too, then every kept message is handed back to this thread's own queue in the order it\x0a   came. If it kept none there is nothing to reorder: the mailbox is left as it is (eve.thread's own messages in it are\x0a   handled by the thread's next eve.thread loop) \xe2\x80\x94 a receive! saved per wait."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/*loop*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:st"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:foreign"
+leaf fn 6 "seq"
+leaf fn 7 "eve.thread-host/receive!"
+leaf fn 8 "\x02:eve.thread/timeout"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "eve.thread.cell/handle!"
+leaf fn 11 "vs.core/rt-win-open"
+leaf fn 12 "vs.core/rt-win-q1"
+leaf fn 13 "vs.core/rt-win-q2"
+leaf fn 14 "assoc"
+leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 16 "first"
+leaf fn 17 "eve.thread-host/*self*"
+leaf fn 18 "vs.base.thread/worker-id*"
+leaf fn 19 "eve.thread-host/selves"
+leaf fn 20 "eve.thread-host/window"
+leaf fn 21 "mmap/add-i32!"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "eve.thread-host/registry"
+leaf fn 25 "\x02:queue"
+leaf fn 26 "atom"
+leaf fn 27 "\x02:starter"
+leaf fn 28 "vs.core/rt-kvmap-own"
+leaf fn 29 "conj"
+leaf fn 30 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 31 "vs.core/num-mul"
+leaf fn 32 "vs.core/num-add"
+leaf fn 33 "mmap/notify!"
+leaf fn 34 "vs.core/rt-drop-own"
+leaf fn 35 "next"
+inline eve.thread-host/self
+inline eve.thread-host/send!
+inline eve.thread.cell/st
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
