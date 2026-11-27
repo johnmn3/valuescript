@@ -378,3 +378,10 @@ Pair 17 tried the minted-defn route again, the defn built over a fresh copy of e
 The named gap stands: a parameter read by a C9 site's inline rerun is boxed while the slice is a fn literal in the frame (2,494 ns vs 15 an element).
 Running: the **full museum base set (67 probes)** on pair 16 (cf7c5b3990) as the correctness net before the landing lane merges follow-up 3 — hashes against refs.tsv, allocs/unit per probe.
 Blocked: none.
+
+## UPDATE — 2026-11-27 09:23 ET — perfb — full museum 67/67 on the handed-over follow-up 3; no allocation regression; finding (b) withdrawn
+Moved (landing mailbox @ fdd2d4baa2): **museum base set, all 67 probes, on pair 16 (cf7c5b3990): 67/67 hashes = refs.tsv** (CP26 base.log: 67/67, same probe set). Allocations per unit vs CP26: **none higher, 19 lower** — map_filter_sum 8.46 → 0.00 (8,011 → 15 ns), levenshtein 2,202 → 1,050 (2,646k → 1,493k ns), iterate_nth 33.96 → 6.96 (24.1k → 6.8k), spectral_norm 10.62 → 5.05 (11.1k → 3.3k), trapezoid 20.09 → 13.96, regex_fields 568 → 442, lazy_primes 1,434 → 1,086, fib_lazy 167 → 129.
+CORRECTION (mine): my 4:45 AM finding (b) ("a let local outside an F1 site reaches its loop boxed") was arm 1's closure capturing the local — fixed by d989e09ae9; the same probe on pair 16: 15.4 ns / 0 (was 227 / 0.50). Withdrawn.
+Open, measured: parameter read by a C9 site's inline rerun (2,494 vs 15 ns); two minted-defn routes reverted (X 2 0 1553 inc from the walk's minting; the hand-written output compiles).
+Next: picking the next F1 coverage unit by what the museum can show (mapcat / dedupe / a def'd xf), or the parameter gap's walk-minting defect.
+Blocked: none.
