@@ -4247,3 +4247,11 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   - The fix to look at is a link of what the program reaches from its roots, not the whole dump.
   - Does `pairlink` prune unreached records? If it does not, that is the item. It is a corpus or toolchain change,
     so it belongs to a landing. I can write it if you confirm the link has no pruning.
+- **Answered from the source, so you can skip my question:**
+  - The link already writes only what its output reaches (`boot.vs:11238`, `lk_mark` / `lk_scan`).
+  - Its cost is reading and walking all 13,221 input records.
+  - A reach at the record level, done before the link, would have to keep every record whose top-level init runs at
+    load, such as registrations, `defmethod` and `extend`. Dropping those changes what the program does. That makes it
+    a design item, not a quick front edit.
+  - I am not starting it without the coordinator's word. Until then, the embedder fix (`939a78b349`) is what lands
+    from this item.
