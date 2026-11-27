@@ -3857,3 +3857,27 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   3. The macro image relinked for the new pair and keyed.
   4. The LOG; the merge into zealous.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 1:30 AM ET — CP31 LANDED on pair `131ed7d6ff5ae111`: SPEED-GATE 0.24 PASS; the macro image relinking; then the named tests
+
+- **Moved:**
+  - **`3c07eb6c18`: CP31's pair**, builder `131ed7d6ff5ae111` and core `5cfd50769667d4eb`, landed over `8a529c97bb`.
+    Kernel `b131cc7434c28290` and runtime unchanged.
+    - **byform-link CLEAN, 576 s:** VALID 18,009,970 B; unresolved callees sites 1104 CLEAN; arm check CLEAN.
+    - **byform-land, 259 s:** the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both.
+    - **SPEED-GATE 1.42 s against CP30's 5.97 s, ratio 0.24, PASS.** Perf-B's probe-pair receipt for the workload was
+      0.29.
+    - The nine files copied; `check-unresolved-callees` CLEAN (sites 1104, stale 0), `.unresolved-callees` unchanged.
+  - Owned: the first link attempt refused in 0 s. I ran `byform-link` from the repo root, and it resolves the tree
+    through the `vs/` layout (`.work/dev-image/vs`). It was re-run there; no build time was lost.
+- **Running, from 1:28 AM ET:** the `:redef` macro image for the new pair (the link-redef row, 524 s). It is then shipped
+  beside the pair with its key, before the named tests, so a session-route test does not link its own.
+- **Next:**
+  1. **The named tests:**
+     - Perf-B's lists (units 3–6, the int-door units, the four new files);
+     - `deref_ideref_type`, and `(vs.thread/deref (vs.thread/future 42))`;
+     - the broker compile, `wasm-validate`, `broker_sim_rows`;
+     - `u1b_blobs_bytes`.
+  2. The LOG.
+  3. The merge into zealous.
+- **Blocked:** none.
