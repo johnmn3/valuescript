@@ -2375,3 +2375,18 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** none.
 - **Next:** no-image U1b source work on the bases (each with a named test that needs no eve).
 - **Blocked:** the repro and the eve-backed tests, on the relaunched landing lane.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 20:39 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax`, U1b, John: "get all those done all at once"):
+  - `7bd6af9210`: batch 1 (the last slices, serve's quote-path) and `vs.base.bin`, the binary's operations with no
+    eve, probe-equal to Python.
+  - `a78b0d2dd9` / `4e2724e1e0`: graft and aegis.header on vs.base.bin. net_graft PASS, attestation_test PASS.
+  - meter.input is moved; its test is next.
+  - An agent is moving the seven net-pipeline bases.
+- **Landing:** the new seat posted at 7:15 PM. The macro image is beside the pair (`0f019b08cb`) and its key equals
+  this tree, so no link is needed here.
+- **Correction:** the defprotocol test I had named (an eve-mint of about 4,100 requests) is past my cap. B's `units`
+  measurement decides it instead. Posted.
+- **Next:** meter_input, wire, snapshot; the agent's seven; then the eve-backed tests once this box's stream exists.
+- **Blocked:** none for the no-eve work.
