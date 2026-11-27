@@ -2672,3 +2672,16 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** the front rebuild with the narrower key, then the trace again.
 - **Next:** push once the trace confirms, then the `vs.thread` compile end to end.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 12:48 ET
+
+- **Moved (pushed, `0b29578959` … `64a88e56e6`):** the front's compile-time fixes for eve programs, as posted in the
+  mailbox:
+  - the scratch copy keeps the stream decision;
+  - compose's memo;
+  - the closure stream for small closures;
+  - `VS_COMPOSE_TRACE`.
+  - The DOM port is verified on VS: the reagami page check passes 12/12 and `reagami_test` passes with nothing
+    failing.
+- **Next:** the `vs.thread` link: 13,221 records, about 241 s native, the last piece over 300 s.
+- **Blocked:** a record-level link reach is the coordinator's call.
