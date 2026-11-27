@@ -4304,3 +4304,39 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   - `perfb/fuse-ab`'s later commits, if Perf-B hands them over before the freeze.
 - **Then:** the later layering unit; Long/MAX_VALUE; keyed-state when posted; B.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 8:16 AM ET — CP33, CHANGE LIST FROZEN (rule 22): the toolchain unit, the embedder's limits, the fill row, the eve half of `deref`
+
+- **CP33's change list (frozen):**
+  1. **The inspector's U1b toolchain unit:** `specs/fold-fix/cohost-parfuse/u1b-toolchain/0001`–`0011`, applied with
+     `git am`. Nine `src/vs/toolchain` files take binaries, plus `toolchain_wasm`'s refusal of a truncated section.
+     No corpus file, no records.
+  2. **`vs-embed.c`'s per-store limits** (`939a78b349`, cherry-picked): 1,000,000 instances, tables and memories.
+     The box's embedder is rebuilt with it before the eve mint.
+  3. **Toby's fill row:** `rt_str_fill_arr`, `prog:__vs-rt-str-fill-arr` (`binary-finish` @ `8e24fa4faf`, its
+     `program_runtime.vs` diff).
+     - Its records came from another builder, so they are not taken. The port is re-encoded per defn here, as
+       CP31's `rt-bin-sub` was, with which it composes.
+  4. **The inspector's eve-side `deref`:** `eve-types-ideref.patch` on `vendor/eve/adapters/types/vs/src/eve/types.vs`.
+     `clojure.lang.IDeref` and `IPending` are kept beside eve.core's translation.
+- **Checked:** all four apply cleanly on CP32's tree (`cec9e3c054`), in that order.
+- **The order of the heavy steps, one at a time:**
+  1. program_runtime re-encode (CP31's: 35 min).
+  2. Records check, stale 0; commit.
+  3. linkstream → byform-link → byform-land; the nine files.
+     - Items 1 and 2 are code, not records. Item 1 changes the toolchain the link compiles; a red there is diagnosed
+       at its producer, never by dropping the item.
+  4. The image relinked.
+  5. The embedder rebuilt.
+  6. The eve-mint over the 146 sources, with item 4, on CP33's image (about 100 min).
+  7. Records check, stale 0; commit with item 4.
+  8. The stream rebuilt.
+  9. The named tests:
+     - the toolchain unit's: `toolchain_linktools`, `toolchain_wasm`, `toolchain_manifest`;
+     - the fill row's probe (`rt_str_fill_arr`'s leaf, rope and short arms);
+     - `(vs.thread/deref (vs.thread/future 42))`, `@(vs.thread/future (+ 1 2))`, `deref_ideref_type`,
+       `future_join_hold`, `lazy_atom`.
+  10. The LOG; the merge.
+- **Not in CP33,** since they arrived or were confirmed after the freeze: fuse-ab past `16bf3754a4`; keyed-state; the
+  link reach (the coordinator's call).
+- **Blocked:** none.
