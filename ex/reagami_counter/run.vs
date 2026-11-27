@@ -27,7 +27,7 @@
         _ (f/-hmkdir out)
         prog (compile! root vs (str root "/ex/reagami_counter/core.cljs") (str out "/program.wasm"))
         serve (compile! root vs (str root "/term/hosts/browser/serve.vs") (str out "/serve.wasm"))
-        r (host/proc-run (into [aot "--host" "--inherit-env" "--dir" "/::/" serve root prog port
+        r (host/proc-run (into [aot "--host" "--inherit-env" "--dir" "/::/" serve (str root "/term/hosts/browser") prog port
                                 "--page" (str root "/ex/reagami_counter/index.html")] open)
                          {:in :inherit :out :inherit :err :inherit})]
     (System/exit (:exit r))))

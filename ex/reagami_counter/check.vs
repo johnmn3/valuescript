@@ -88,7 +88,8 @@
       (finish)
       (let [out (str tmp "/serve.out")
             aot (let [e (System/getenv "VS_AOT")] (if (and e (not= e "")) e (str root "/spike/chicory-selfhost/aot/out/vs-aot")))
-            id (host/proc-spawn [aot "--host" "--inherit-env" "--dir" "/::/" serve root wasm "0"
+            ;; serve.vs's root is the page host's directory (dom.js, worker.js), as `vs edit` passes it
+            id (host/proc-spawn [aot "--host" "--inherit-env" "--dir" "/::/" serve (str root "/term/hosts/browser") wasm "0"
                                  "--page" (str here "/index.html")]
                                 {:in :null :out :file :out-file out :err :file :err-file (str tmp "/serve.err") :session true})
             url (let [t0 (now-ms)]

@@ -28,7 +28,7 @@ const serveWasm = path.join(tmp, 'serve.wasm');
 }
 const port = 20000 + Math.floor(Math.random() * 20000);
 const aot = process.env.VS_AOT || path.join(VS, 'spike', 'chicory-selfhost', 'aot', 'out', 'vs-aot');
-const server = spawn(aot, ['--host', '--inherit-env', '--dir', '/::/', serveWasm, VS, prog, String(port)], { stdio: ['ignore', 'pipe', 'inherit'] });
+const server = spawn(aot, ['--host', '--inherit-env', '--dir', '/::/', serveWasm, path.join(VS, 'term', 'hosts', 'browser'), prog, String(port)], { stdio: ['ignore', 'pipe', 'inherit'] });
 const screen = (page) => page.evaluate(() => { const b = term.buffer.active, out = [];
   for (let i = 0; i < b.length; i++) out.push(b.getLine(i).translateToString(true)); return out.join('\n').replace(/\n+$/, ''); });
 async function waitFor(page, s, ms = 10000) { const end = Date.now() + ms;
