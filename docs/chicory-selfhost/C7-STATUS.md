@@ -2593,3 +2593,12 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** CP33's named tests (the `deref` five, the toolchain three, the two page checks), with any red fixed at its
   producer.
 - **Blocked:** on CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 09:41 ET
+
+- **Moved:** none since 09:18. All my items are with CP33.
+- **Landing (9:28 and 9:40 AM):**
+  - The speed gate's workload is scaled to about 30 s (54,000,000 bytes); its calibration runs after the eve mint.
+  - The `deref` eve mint is at request 2,337 of 4,310, with 0 errors.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on the eve mint and CP33's tests.
