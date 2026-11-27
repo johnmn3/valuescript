@@ -1066,3 +1066,90 @@ outside this lane: the LV read-path prices (c-speed lineage /
 stream 1), the VS_LINEVIEW boot-cell reader (stream 1), the
 eve-side line-view capability (layer ruling; C7/inspector seat
 for any facade name).
+
+## Step 5 — PROFILE A: THE FOLD ROUTE FOR CHAIN-READ REDUCE SITES — banked 2026-11-26
+
+Step 2b left the default route's price decomposed but unclaimed: a written
+chain's fold at 14.22 allocations/unit against a 4.458 floor, the claimant
+named as f6-direct-top's C-9 rewriting. This step re-derived the prices,
+bisected the mechanism to its producer, and routed the site. Pin
+acc4968589d0, builder c8bc69ea0e1ade17 throughout; hashes = refs.tsv in
+every arm; allocations/unit primary.
+
+**Re-derivation (all five step-2/2b arms reproduce):** mfs A1 (default)
+14,217,682 @1M = 14.22/unit; mfs A0 (VS_F6=0) 8,577,442 = 8.58; l3e
+(eduction) 4,458,237 = 4.458; itc A1 146.82/unit @200k; itc B (transduce)
+19.84/unit @200k.
+
+**The mechanism, bisected (probes in the lane's work7 staging):** the C-9
+site machinery's own overhead is ~470 allocations TOTAL (the site spelled
+by hand, p_c9, prices 14,218,151 @1M; its rerun body alone, p_redo, prices
+14,217,681 — the site's price IS the rerun's). The rerun is not an accident
+of size: prog-h-c9-step's checked arithmetic refuses any accumulator that
+leaves the immediate-number class — (prog-h-c9-small? 2000000000 62) is
+false at this pin, though (bit-shift-left 1 62) is exactly 2^62 — so a
+long + fold deopts inside its first slice (~2k elements in), prog-h-fold-site
+reruns the whole site, and the rerun body is never re-walked: it lands on
+the plain lazy pipeline. The route map, all measured: a ->> chain ending
+(reduce F INIT) is claimed by F1 and folds at 4.458 under both F6 postures;
+the same chain ending (reduce F) takes the auto>> fused shape at F6=0
+(8.58) and the C-9 claim at default (14.22); a nested spelling of the same
+chain prices 14.22 under every posture. The splice theory and the
+F1-as-switched theory both die digit-identical (VS_F6=0 with VS_F5_SPLICE=0
+or VS_F1=0 still prices 8,577,442). The entire +9.76 default-route excess
+over the floor is route loss: C-9 steals the site from every cheaper route
+and its failure mode lands on the dearest one.
+
+**Correction — the canonical classifier cannot take written chains.** The
+named fix's first form spelled the site as (rt-reduce :reduce SRC XF RF
+INIT) and offered it to vs.macros/f6-walk-top. Built, harvested, probe pair
+VALID — and the price did not move. The gates, read firsthand in macros.vs,
+refuse a written chain three independent ways: -f6-pure-fn? admits only a
+roster of bare SYMBOL stage fns (a #() stage refuses on purity);
+f6-src-inline? reaches (range n) only through -f6-range-lits?, which
+requires Long-LITERAL bounds; the f6-lattice range proof requires the same.
+The classifier's fold serves literal-bounded, symbol-staged sites (its
+hinted witnesses) — by design. The 4.458 floor was never the classifier's
+for these sources: it is F1's own SPEC lowering (f1-emit's auto-walk-fold
+fallback after f6-produce's offer refuses), reached through F1's eduction
+and threaded arms. Step 2b's correction is completed accordingly: the
+claimant is the C-9 claim + deopt + rerun, full stop.
+
+**The fix (src/vs/analyzer.vs, +32/−1, layer vs.base):** f6-c9-site's
+reduce arm no longer emits the C-9 site for an eligible chain-read site; a
+new defn, f6-c9-eduction-form, re-spells it (reduce RF INIT (eduction XF
+SRC)) — RF/INIT the site's own elements, SRC/XF the chain's, all raw as
+written — and F1's walk claims the eduction site and lowers it through its
+SPEC discipline. Eligible: a 4-form site (INIT as written), or a 3-form
+site whose code carries a literal identity (codes 1/2 → 0/1, the seeds
+prog-h-c9-seed encodes); a chain of no stages has no XF to spell and keeps
+the C-9 emission, as do the frequencies/group-by/count arms (untouched).
+The session refused the edited forms (E row: make-list / f1-local? do not
+resolve in the session's eval context), so the change took procedure
+§1.3's harvest + probe-pair route: records 17,612 definitions · stale 0 ·
+doubled 0; probe pair byform VALID 17,812,517 B sha b6e5255d0c1acd95,
+DROPDEL-VERIFY OK.
+
+**Prices under the probe pair (loads 15.8–20.3; allocations are the
+signal):** mfs @1M 14,217,682 → 4,458,412 = 4.458/unit, digit-equal to the
+eduction floor; the nested rerun spelling (p_redo) 14,217,681 → 4,458,412;
+the nested inline spelling (p_inline) 14,217,866 → 4,458,412. itc @200k
+29,363,289 = 146.82/unit, DIGIT-IDENTICAL to baseline: its (take n) stage
+is refused by every fold route (recipe "sequential"), the re-spelled site
+falls back through the same route it took before — no regression, no gain.
+The transduce control is digit-identical (19.84/unit). Parity battery on
+the pair: canonical_form, fold_fusion, agg_splice_barrier, pscr_agg PASS
+at VS_TEST_TIMEOUT=600; auto_par_fuse and fold_par walled at that timeout
+under load 17–32 (fail=0 — a harness wall, not a verdict) and PASS on
+re-run at VS_TEST_TIMEOUT=2400; agg_stage_splice reproduces its
+pre-existing 118 passed / 2 failed at this pin, digit-identical to the
+shipped-builder control.
+
+**Named follow-up (not this fix):** c20's class — a stateful stage makes
+every fold route refuse, and C-9's claim then costs 146.82 where declining
+the claim would leave the auto>> shape's 61.79. Recovering that is a
+claim-policy change (decline C-9 where the fold routes refuse, or a
+sequential-recipe fold route), to be priced on its own.
+At 10M the routed shape completes: mfs @10M under the probe pair rc=0,
+44,663,680 allocations = 4.467/unit — where step 2 measured the default
+route trapping (rc 134) at that size.
