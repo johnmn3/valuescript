@@ -3642,3 +3642,22 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   2. reagami's `check.py`; the broker compile and `wasm-validate`.
   3. The LOG entries; **the merge into zealous**.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 26, 11:46 PM ET — `future_join_hold` re-derived: a regression the merge would carry (12 s on zealous, more than 15 min here); being localised
+
+- **Measured (provenance: VS `155c16eb9d` + local, CP30's pair `ff5e48959672d77b`, the 146 stream, wasmtime 45.0.1):**
+  - **On zealous `d7f9f8b017`'s pair `7c781f158d7e89af`** (pre-CP27 `vs.thread`): `future_join_hold_test` **PASS 9/0 in 12 s**
+    (wasmtime).
+  - **On CP30 with the five-root stream** (native front): the compile alone did not finish in 15 minutes (rc 124).
+    `--eve-stream` reads the file SERVED.
+  - The process tree, sampled at 90 s and 200 s:
+    - the front composes for about 130 s;
+    - then THE SESSION runs on `vs-embed-native` over the shipped `valuescript-dev.wasm`. Its dump ends, then it
+      loads records into the interpreter tier at about 4–5 a second (800 by 300 s, no `E`).
+  - It is busy, not stuck. Under decision C the stream's install was 9,050 loads in 79 s under the wasmtime embedder.
+  - `scope_threads` (also SERVED) passes in the same batch.
+- **Running:** the same file on CP30 under `VS_ENGINE=wasmtime`. That tells the native session embedder's speed apart
+  from the CP27–CP30 change itself.
+- **The merge holds until this is placed.** It is A1's own named test, and it passes on zealous today, so it does not
+  fall under the inspector's "waits on B" (that covers u1_facades and blob_enc).
+- **Blocked:** none.
