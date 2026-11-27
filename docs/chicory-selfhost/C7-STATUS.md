@@ -2390,3 +2390,23 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   measurement decides it instead. Posted.
 - **Next:** meter_input, wire, snapshot; the agent's seven; then the eve-backed tests once this box's stream exists.
 - **Blocked:** none for the no-eve work.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 20:58 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `c4935a4412`, John: "get all those done all at once"): U1b batch 2 is done.
+  - Twelve bases are on `vs.base.bin`, one commit each. I did graft, aegis.header, meter, base/wire and snapshot; an
+    agent did s3_sign, merkle, crypto, blobs, walk, pages and base/net/wire.
+  - `vs.bin` is now the facade.
+  - PASS here: net_graft, attestation ×2, meter_input, eve_wire (64 MB map), net_snapshot, tl_02b,
+    net_wire_dialect, tl_02c, s3_sign.
+  - Probe-equal, with tests after the full mint: merkle, crypto, blobs, walk.
+  - Table: U1b inventory §Batch 2.
+- **Defect, re-derived:** the OLD vs.base.net.pages writer wrote 295 of 829 blocks wrong, all in the 32-byte class
+  page (INT32 boxes). The roots and CIDs were right. The new writer has 0 wrong blocks.
+  - Correction: 194 had been relayed (the error was toward too few).
+  - My lead-byte hypothesis was wrong.
+  - Posted to cp19-updates.
+- **Running:** none.
+- **Next:** the toolchain's byte strings as their own landing unit after CP27 to CP30's merge; a kernel `rt-bin-sub`
+  row (a landing item); the eve-backed tests after the full mint.
+- **Blocked:** none of this seat's no-eve work.
