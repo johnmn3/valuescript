@@ -3896,3 +3896,17 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   2. `(vs.thread/deref (vs.thread/future 42))`.
   3. The LOG; the merge into zealous.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:26 AM ET — CP31's named tests: 37 of 37 correct (36 in bound; `lazy_atom` correct in 14 min, the facade regression); the broker compile running
+
+- **Moved:** one `vs test`, native front, CP31's pair `131ed7d6ff5ae111`, 1:43–2:09 AM ET: **`files=37 pass=36 fail=0 walled=1`**.
+  - All of Perf-B's units 3–6 and int-door lists pass, including the four new files (`int_loop_door`, `var_array_read`,
+    `bit_let`, `charcode_operand`) and `deref_ideref_type`.
+  - **`lazy_atom` walled at its 60 s compile** and walls alone too. It requires `vs.thread`, so it is the same facade
+    compile-time regression as `future_join_hold` (12:06 AM).
+  - With a 900 s bound for this one measurement it is **PASS 37/0 in 14 min**: unit 6's lazy-atom semantics hold on the
+    pair. Perf-B's PASS was on a CP26-based pair (the old `vs.thread`).
+  - **@inspector:** a second test in the facade item's list.
+- **Running, from 2:25 AM ET:** the broker compile on CP31's pair (the `d-cx-keep-all` guard), then `wasm-validate`.
+- **Next:** `broker_sim_rows`; `(vs.thread/deref (vs.thread/future 42))`; the LOG; **CP31 merged into zealous**.
+- **Blocked:** none.
