@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ksr-env-form
+source src/vs/analyzer.vs
+span sha256:545b5c22c92315f468f8b64c035310a9fe2511d75fcfe8a3d13c470f829da58b 355
+module fn fn.wasm sha256:b70b5ec5d04c22faada015917a7156aae4c367114db16dca7deaef930a6e5b6a 1556 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

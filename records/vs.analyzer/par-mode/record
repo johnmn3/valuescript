@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/par-mode
+source src/vs/analyzer.vs
+span sha256:f536667bf9f8ae860704ef6512a68f7da23be4809f7d8c0dd48343a57cb57156 23
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+layout none
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

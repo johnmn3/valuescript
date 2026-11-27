@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ksr-list2
+source src/vs/analyzer.vs
+span sha256:f1c165fd7053ce35c713aafa1ddb248f504a675443fba4a493c74a24170cd318 54
+module fn fn.wasm sha256:ce1fe0e4f4440665c9fe50b254eb098b301310b2f2e42ee9f3b1314742fe4a09 389 kind=1
+leaf fn 0 "vs.analyzer/accumulator-2"
+leaf fn 1 "vs.analyzer/make-list"
+layout none
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ksr-entry-chain
+source src/vs/analyzer.vs
+span sha256:ad0202a009a11cb908838b1a6bdeaf3f288a49883fa5b6a6d3c6868c5d27c50e 259
+module fn fn.wasm sha256:fb3cbb916604e14201e044dc1aba837242e42fede2d99255b283fdf011c7958d 926 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

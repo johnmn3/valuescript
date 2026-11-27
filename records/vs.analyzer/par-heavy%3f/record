@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/par-heavy?
+source src/vs/analyzer.vs
+span sha256:dae89c8f9e2403762d88cd75a6b5fa9d2c3bec796ea6a65310ca6d74e52616f7 397
+module fn fn.wasm sha256:439ca7d6adef0c5278d14fe302ca66dfac8f41e9ffa17e841f2395d9e766d3a5 1872 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/f1-qname"
+leaf fn 4 "clojure."
+leaf fn 5 "vs.analyzer/starts-with"
+leaf fn 6 "vs.analyzer/par-heavy?"
+inline vs.analyzer/f1-local?
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

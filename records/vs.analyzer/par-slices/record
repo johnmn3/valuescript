@@ -1,0 +1,37 @@
+vs-record 1
+name vs.analyzer/par-slices
+source src/vs/analyzer.vs
+span sha256:60c5dceba240c23fc80d19a2ab1dd656ed8c481c14461adb7a660b13af37a9a3 564
+module fn fn.wasm sha256:e90f01f35ee949c65b7172076688e832d12b8d2de4bd703304dd417ecfd3e2c8 1045 kind=1
+leaf fn 0 "par__"
+leaf fn 1 "sn"
+leaf fn 2 "str"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "sw"
+leaf fn 5 "split"
+leaf fn 6 "vs.core"
+leaf fn 7 "let"
+leaf fn 8 "count"
+leaf fn 9 "clojure.core"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "*"
+leaf fn 13 "prog--available-processors--0"
+leaf fn 14 "vs.analyzer/accumulator-1"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "vs.analyzer/accumulator-4"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "if"
+leaf fn 19 "<"
+leaf fn 20 "quot"
+leaf fn 21 "+"
+leaf fn 22 "-"
+inline vs.analyzer/par-c
+inline vs.analyzer/par-l2
+inline vs.analyzer/par-l3
+inline vs.analyzer/par-l4
+inline vs.analyzer/par-s
+inline vs.analyzer/par-t
+inline vs.analyzer/par-v
+layout none
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

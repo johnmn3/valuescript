@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ksr-qname
+source src/vs/analyzer.vs
+span sha256:312be65f6f0623a6c1880774c5b0053baacfb4c83928c3a45264197ac7772b34 71
+module fn fn.wasm sha256:9ef5099a86e2aff418cbb5135810eba69f4d15c249d5f9e3ee7460b435f25ba9 381 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "/"
+leaf fn 2 "str"
+layout none
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

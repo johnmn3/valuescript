@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ksr-temp!
+source src/vs/analyzer.vs
+span sha256:08e4861976eaf0b69ec4da318618eed3bbef7156b7b1d8445ee630eb385edf11 116
+module fn fn.wasm sha256:93f0b56bddc47ad6bab7ae59b29a5c9c5568ad478f7d2db4860914e5add736ac 605 kind=1
+leaf fn 0 "vs.analyzer/ksr-temps"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "ksr$t"
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer/reader-symbol"
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

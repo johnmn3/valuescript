@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/ksr-defs
+source src/vs/analyzer.vs
+span sha256:414711eb22d4870076bd156dce185a7fd2ebe622ffee7025e6b530a40391b63e 25
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
