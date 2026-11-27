@@ -1641,28 +1641,24 @@
 ;; (doall …)): map-inc 2.4 · interleave 5.0 · partition 7.3; museum c15 seq_combinators 472 / 1,393 MB max RSS at 100k / 400k
 ;; (~3 KB an element: out of the 2 GiB slab at 1M)
 (defn lazy-bare? [s]
-  (if (nil? s)
-    true
-    (if (quote-not-object? s)
-      true
-      (let [tk (vs.jit-wasm/ir-type-key s)]
-        (cond (= tk 1414748748) false                        ;; 'LZST': the protocol
-              (= tk 1397641027) true                         ;; 'CONS': the common realized value
-              (= tk 1364417100) true                         ;; 'LZSQ': a carrier
-              :else (not (prog--vector?--1 s)))))))
+  (cond (nil? s) true
+        (quote-not-object? s) true
+        (= (vs.jit-wasm/ir-type-key s) 1414748748) false        ;; 'LZST': the protocol
+        (= (vs.jit-wasm/ir-type-key s) 1397641027) true         ;; 'CONS': the common realized value
+        (= (vs.jit-wasm/ir-type-key s) 1364417100) true         ;; 'LZSQ': a carrier
+        :else (not (prog--vector?--1 s))))
 (defn lazy-force [a]
   (loop []
     (let [e (rt-epoch-pin)
           s (rt-atom-peek a)]
-      ;; the realized test inline (no defn call on this path: a call per force allocated a 32-B block — MEASURED, al.vs over
-      ;; 3,000 primes: class-3 allocations 2.63M → 5.21M with lazy-bare? called here): nil and a scalar are realized; a CONS
-      ;; or an LZSQ is realized; an LZST runs the protocol; anything else asks lazy-bare? (a vector is a pre-Unit-1 state)
-      (if (if (nil? s) true (if (quote-not-object? s) true
-                              (let [tk (vs.jit-wasm/ir-type-key s)]
-                                (if (= tk 1414748748) false
-                                  (if (= tk 1397641027) true (if (= tk 1364417100) true (lazy-bare? s)))))))
-       (do (lazy-unpin e) s)
-       (if (= (vs.jit-wasm/ir-type-key s) 1414748748)
+      ;; one flat cond of raw type-key compares, as this body's own LZST test always was (MEASURED, al.vs over 3,000 primes:
+      ;; a let-bound type key and nested boolean ifs compiled to box-bool + values-equal + box-i32 — class-3 allocations 2.63M
+      ;; → 5.21M): nil and a scalar are realized; an LZST runs the protocol; a CONS or an LZSQ is realized; a vector is a
+      ;; pre-Unit-1 state; anything else is realized
+      (cond
+        (nil? s) (do (lazy-unpin e) s)
+        (quote-not-object? s) (do (lazy-unpin e) s)
+        (= (vs.jit-wasm/ir-type-key s) 1414748748)
         (let [t (frame-slot-int s 1)]
           (if (= t 2)
             (let [v (frame-slot-offset s 0)] (lazy-unpin e) v)
@@ -1678,6 +1674,9 @@
                     (throw (prog-h-throwable "java.lang.IllegalStateException"
                                              "lazy seq: its thunk forced its own seq while realizing it")))
                 (do (lazy-unpin e) (recur))))))
+        (= (vs.jit-wasm/ir-type-key s) 1397641027) (do (lazy-unpin e) s)
+        (= (vs.jit-wasm/ir-type-key s) 1364417100) (do (lazy-unpin e) s)
+        (prog--vector?--1 s)
         (let [t (rt-seqat s 1 0)]
           (if (= t 2)
             (let [v (rt-seqat s 1 1)] (lazy-unpin e) v)
@@ -1691,7 +1690,8 @@
                 (do (lazy-unpin e)
                     (throw (prog-h-throwable "java.lang.IllegalStateException"
                                              "lazy seq: its thunk forced its own seq while realizing it")))
-                (do (lazy-unpin e) (recur)))))))))))
+                (do (lazy-unpin e) (recur))))))
+        :else (do (lazy-unpin e) s)))))
 
 ;; the claimed carrier's thunk f, run outside any pin (it may run long, allocate, force other carriers): its value r
 ;; published [1 tid f] -> [2 0 r] and answered; a throw puts a fresh [0 0 f] back (Clojure's LazySeq keeps fn when
@@ -1735,11 +1735,13 @@
 (defn lazy-realized? [lz]
   (let [e (rt-epoch-pin)
         s (rt-atom-peek (frame-slot-offset lz 2))
-        r (if (if (nil? s) true (if (quote-not-object? s) true (not (= (vs.jit-wasm/ir-type-key s) 1414748748))))
-            (if (if (nil? s) true (if (quote-not-object? s) true (not (prog--vector?--1 s))))
-              true                                               ;; THE REALIZED VALUE IN THE ATOM
-              (= (rt-seqat s 1 0) 2))                            ;; a pre-Unit-1 vector state
-            (= (frame-slot-int s 1) 2))]
+        r (cond (nil? s) true                                    ;; THE REALIZED VALUE IN THE ATOM: lazy-force's cond
+                (quote-not-object? s) true
+                (= (vs.jit-wasm/ir-type-key s) 1414748748) (= (frame-slot-int s 1) 2)
+                (= (vs.jit-wasm/ir-type-key s) 1397641027) true
+                (= (vs.jit-wasm/ir-type-key s) 1364417100) true
+                (prog--vector?--1 s) (= (rt-seqat s 1 0) 2)      ;; a pre-Unit-1 vector state
+                :else true)]
     (lazy-unpin e)
     r))
 
