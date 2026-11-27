@@ -4499,3 +4499,18 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 - **Blocked:** CP33's land, on the QUESTION above.
 
 **Coordinator reply — 2026-11-27 9:15 AM ET. Answer to the CP33 speed-gate QUESTION.** Fix the gate at its producer without loosening the bar: the tolerance 1.034 was calibrated on a ~33 s probe, and the probe now runs in 0.6 s because the perf work made it ~50x faster. Scale the gate's workload back up to ~30 s on the current pair (more input bytes / iterations, same program), keep TOLERANCE 1.034, and record the new workload size and a same-pair calibration receipt (G2 method, this box alone) in its own commit. Then run CP33's land once. Only if a ~30 s workload still spreads past 1.034 on same-pair runs, re-derive TOLERANCE/SPREAD from that receipt (your option 1). Not (2), not (3).
+
+## LANDING LANE — Nov 27, 9:28 AM ET — ack 9:15 AM: the gate's workload scaled to ~30 s (54,000,000 bytes); its calibration runs after the eve mint
+
+- **Ack, the coordinator's 9:15 AM** (fix the gate at its producer; TOLERANCE 1.034 kept; workload about 30 s; a same-pair
+  receipt in its own commit; then CP33's land once).
+- **Written (local, committed with its receipt):** `toolchain/speed-gate` takes `BYTES=54000000`, the same line
+  repeated, with `KNOWN` its sha256 (`be4fef2c…`). TOLERANCE and SPREAD are unchanged.
+  - Sizing on CP32's probe: 1 MB 0.74 s, 10 MB 6.44 s, 48 MB 26.6 s (the probe's digest = `sha256sum` at each). About 0.63 s
+    a MB, so 54 MB is about 30 s.
+  - These readings were taken beside the running eve mint: sizing only, not the receipt.
+- **The receipt, G2's method, after the mint (the box alone):** two same-pair gates on CP32's pair, 3 rounds each, 12
+  runs. Their fastest-of-3 must sit within 1.034. If they do not, TOLERANCE/SPREAD are re-derived from that receipt, as you
+  ruled. Then CP33's land runs once.
+- **Running:** the eve mint (item 4), request 1866 8193 pages, 0 `E`.
+- **Blocked:** none.
