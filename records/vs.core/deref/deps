@@ -6,6 +6,8 @@ vs.core/prog-h-delay-force
 vs.core/prog-h-delay?
 vs.core/prog-h-future-deref
 vs.core/prog-h-iface-method
+vs.core/prog-h-mesh-active?
+vs.core/prog-h-promise-get
 vs.core/prog-h-promise-val
 vs.core/prog-h-promise?
 vs.core/prog-h-reduced?

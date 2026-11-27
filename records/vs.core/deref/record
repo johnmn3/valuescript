@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/deref
 source src/vs/core.vs
-span sha256:c62fa85eb8c830670c1170f6f3102a888302e1a53b058d9ba235179fdae66de2 2552
-module fn fn.wasm sha256:d8f637408994c4e6f562ac278a6c6030321f253268c9f02c0c924e03ec557212 2263 kind=1
+span sha256:783de36e631c6e3698d3b2c61c8597ce69b6bb26840f05a6a078d598f42d6417 2779
+module fn fn.wasm sha256:c058553738b5c2f8fdffc1baecbcac6d772179ecbc08d280d7c8fb07ec8bf9dc 2430 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture?"
 leaf fn 1 "vs.core/prog-h-future-deref"
 leaf fn 2 "vs.core/-atom-or-volatile?"
@@ -16,21 +16,23 @@ leaf fn 9 "vs.core/prog-h-delay?"
 leaf fn 10 "vs.core/prog-h-delay-force"
 leaf fn 11 "vs.core/prog-h-reduced?"
 leaf fn 12 "vs.core/prog-h-promise?"
-leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "vs.core/prog-h-promise-val"
-leaf fn 15 "vs.core/rt-map?"
-leaf fn 16 "\x02:vs-deref"
-leaf fn 17 "vs.core/-c2-get3"
-leaf fn 18 "vs.core/rt-fn?"
-leaf fn 19 "vs.core/rt-call0"
-leaf fn 20 "java.lang.NullPointerException"
-leaf fn 21 "vs.core/prog-h-throwable"
-leaf fn 22 "throw-error"
-leaf fn 23 "clojure.lang.IDeref"
-leaf fn 24 "deref"
-leaf fn 25 "vs.core/prog-h-iface-method"
-leaf fn 26 "java.lang.ClassCastException"
-leaf fn 27 "deref: not an atom or volatile"
-leaf fn 28 "vs.core/rt-call1"
+leaf fn 13 "vs.core/prog-h-mesh-active?"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/prog-h-promise-get"
+leaf fn 16 "vs.core/prog-h-promise-val"
+leaf fn 17 "vs.core/rt-map?"
+leaf fn 18 "\x02:vs-deref"
+leaf fn 19 "vs.core/-c2-get3"
+leaf fn 20 "vs.core/rt-fn?"
+leaf fn 21 "vs.core/rt-call0"
+leaf fn 22 "java.lang.NullPointerException"
+leaf fn 23 "vs.core/prog-h-throwable"
+leaf fn 24 "throw-error"
+leaf fn 25 "clojure.lang.IDeref"
+leaf fn 26 "deref"
+leaf fn 27 "vs.core/prog-h-iface-method"
+leaf fn 28 "java.lang.ClassCastException"
+leaf fn 29 "deref: not an atom or volatile"
+leaf fn 30 "vs.core/rt-call1"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

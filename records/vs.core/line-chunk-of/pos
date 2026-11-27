@@ -11,11 +11,11 @@ b0+157 2 4 11 4 46
 b0+243 2 4 7 6 47
 b0+245 2 5 9 5 53
 b0+251 2 5 32 5 52 vs.core/line-range-lim
-b0+716 2 5 9 5 53
-b0+720 2 4 7 6 47
-b0+721 2 6 9 6 46 vs.core/prog--clojure-string--split-lines
-b0+921 2 4 7 6 47
-b0+922 2 2 3 7 43
-b0+923 2 7 5 7 42 vs.core/prog--clojure-string--split-lines
-b0+1123 2 2 3 7 43
-b0+1124 0 0 0 0 0
+b0+740 2 5 9 5 53
+b0+744 2 4 7 6 47
+b0+745 2 6 9 6 46 vs.core/prog--clojure-string--split-lines
+b0+945 2 4 7 6 47
+b0+946 2 2 3 7 43
+b0+947 2 7 5 7 42 vs.core/prog--clojure-string--split-lines
+b0+1147 2 2 3 7 43
+b0+1148 0 0 0 0 0
