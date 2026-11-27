@@ -6,4 +6,4 @@ module kbody k1.body sha256:b6b8669543b257ac41cab27d03709acd9e0b55813082b4ddbadb
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-eek-key-hash"
 layout kernel
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
