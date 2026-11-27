@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/f6-c9-copy
+source src/vs/analyzer.vs
+span sha256:1a7161da1ead7795cf94673ecdb5f40e9de2ea913f4dbd859787301c7261b02e 476
+module fn fn.wasm sha256:8d79e38c695a54420f8bbc51b6c9b00d8e21d2121579633369e0633efa643fa6 1521 kind=1
+leaf fn 0 "vs.reader-host/sym"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/f6-c9-copy"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "vs.analyzer/make-vector"
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
