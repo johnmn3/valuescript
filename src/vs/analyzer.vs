@@ -5692,7 +5692,11 @@
     (let [F (form-nth f 2)
           sym? (reader-symbol? F)
           fb (if sym? F (reader-symbol "f__vs-f1t"))
-          inner (make-list (accumulator-5 (form-nth f 0) (form-nth f 1) fb (make-list (accumulator-1 fb)) (form-nth f 3)))
+          ;; THE IDENTITY IN PLACE (perf-B 2026-11-27): clojure.core's + / * of nothing is 0 / 1 — the literal, so the site
+          ;; seeds its accumulator in place (THE LITERAL SEED IN PLACE) instead of from a (F) call's box. MEASURED before
+          ;; (pair 19778dc7, n = 100,000): (transduce xf + coll) 670 ns / 0.97 allocations an element, (transduce xf + 0 coll) 14 / 0
+          ident (if sym? (cond (f1-core-head? F "+" locals ns) 0 (f1-core-head? F "*" locals ns) 1 :else nil) nil)
+          inner (make-list (accumulator-5 (form-nth f 0) (form-nth f 1) fb (if (nil? ident) (make-list (accumulator-1 fb)) ident) (form-nth f 3)))
           g (if sym? inner (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 fb F)) inner)))]
       (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false) g nil))
     nil))

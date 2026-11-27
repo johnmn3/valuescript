@@ -3722,7 +3722,9 @@
   (if (and (w5-f5?) (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 1))
     (let [nm (call-core-name test)
           a (call-arg test 0)]
-      (and (= nm "int?")
+      ;; a program's int? reaches here as vs.core/num-int? (analyzer.vs num-name) — MEASURED, pair 19778dc7: the fused C9
+      ;; slice's (int? x) kept the num-int? call (a box of x an element, 0.97 allocations) while "int?" alone was named
+      (and (or (= nm "int?") (= (uni-callee-name test) "vs.core/num-int?"))
            (or (and (= (ir-type-key a) 0x4e4c4f43) (w5-guard-param? env (ir-local-slot a)))
                ;; THE LONG IS AN INT (perf-B 2026-11-27): any operand the rung classes long (0xF2) — an unboxed i64 the
                ;; frame computed — is an integer of the tower too (C9's fused slice step tests (int? x) of a stage's answer)
