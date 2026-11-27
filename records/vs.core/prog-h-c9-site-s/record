@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-c9-site-s
 source src/vs/core.vs
 span sha256:2ec9c1892e3c99a94aff7244634c2082f0aff070f09433bf585e86153d135627 829
-module fn fn.wasm sha256:01751e858fd6934a7697ca5092582b82804c3e23faa3afdef351b7707054440f 2623 kind=1
+module fn fn.wasm sha256:84913d83b5ded91a05246415db0906031f83b32765afef0bd94c2523dfc73e21 2514 kind=1
 module clo-0bd2d94a901c0933 clo-0bd2d94a901c0933.wasm sha256:cbae225c3e977ef8142ff4d591c07f7859ceb82e9b8eb1b2f6be177a429a73ba 359 kind=1 cid=clo-0bd2d94a901c0933 capc=2 argc=2
 module clo-f40913a41dc06f81 clo-f40913a41dc06f81.wasm sha256:d09db368f1d84f054a895d58d5134e50724dee2a8d4b49d7f0073d4ebf64fddf 360 kind=1 cid=clo-f40913a41dc06f81 capc=3 argc=1
 module clo-3c4d6c69115d76f1 clo-3c4d6c69115d76f1.wasm sha256:51c0f6106797095837884c6fac0406812f8a3720a3ff5d3f24dbc0b2a608e721 1528 kind=1 cid=clo-3c4d6c69115d76f1 capc=4 argc=1
@@ -15,16 +15,15 @@ leaf fn 5 "vs.core/rt-vec0"
 leaf fn 6 "vs.core/rt-vcount"
 leaf fn 7 "vs.core/rt-ident?"
 leaf fn 8 "vs.core/rt-num?"
-leaf fn 9 "vs.core/rt-float?"
-leaf fn 10 "vs.core/rt-xnum?"
-leaf fn 11 "vs.core/rt-num"
-leaf fn 12 "less-than"
-leaf fn 13 "clo-0bd2d94a901c0933"
-leaf fn 14 "vs.core/rt-nil?"
-leaf fn 15 "clo-f40913a41dc06f81"
-leaf fn 16 "clo-3c4d6c69115d76f1"
-leaf fn 17 "vs.core/prog-h-fold-site"
-leaf fn 18 "\x02:vs.fold/c9-deopt"
+leaf fn 9 "vs.core/rt-nkind"
+leaf fn 10 "vs.core/rt-num"
+leaf fn 11 "less-than"
+leaf fn 12 "clo-0bd2d94a901c0933"
+leaf fn 13 "vs.core/rt-nil?"
+leaf fn 14 "clo-f40913a41dc06f81"
+leaf fn 15 "clo-3c4d6c69115d76f1"
+leaf fn 16 "vs.core/prog-h-fold-site"
+leaf fn 17 "\x02:vs.fold/c9-deopt"
 leaf clo-0bd2d94a901c0933 0 "vs.core/prog-h-c9-comb"
 leaf clo-f40913a41dc06f81 0 "vs.core/prog-h-c9-slice"
 leaf clo-3c4d6c69115d76f1 0 "vs.core/rt-vec?"

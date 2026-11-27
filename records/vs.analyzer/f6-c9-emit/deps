@@ -2,6 +2,7 @@
 form-count
 form-nth
 nil?
+number?
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
