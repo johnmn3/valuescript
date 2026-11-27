@@ -492,3 +492,14 @@ Blocked: none.
 - **Second gap, same branch:** the refusal cached before the fix kept being served (the run cache keys the program,
   builder and core, not the loader). src/vs/main/run.vs run-paths-stats now lists the native loader. Testing it now.
 - c9-codes (count/max fused slice) is on hold: its A/B needs the mesh, so it is re-measured after this lands.
+
+## UPDATE — 2026-11-27 15:35 ET — perfb — native-pwrite pushed; with the mesh back, the C9 slow sites are real — fixing max now
+- **perfb/native-pwrite @ `6080714d5a`** (from perfb/collate): fd_pwrite in vs-load.c; run-paths-stats lists the native
+  loader; aot/test pwrite case (interp + native PASS vs wasmtime; the pre-fix loader exits 104). The default
+  `vs run --workers 4` now splits: sum 3.8-7.3 ns an element against 11.7-18.6 at one worker.
+- **Consequence, measured:** with the mesh working, the collate pair's count / max C9 sites run 1,620-1,769 ns an element
+  at 4 workers (10-13 at one) — native-pwrite must not land without perfb/c9-codes. On c9-codes (1b3448d7): count
+  **5.0-6.1** (fixed, twice the serial speed); max still 326-364.
+- **Cause of max:** the slice's seed :vs.fold/none keeps the accumulator off the rung (828 ns serial; a literal seed 10-13).
+  Fix committed on perfb/c9-codes (`THE IDENTITY SEED`): with an INIT and core max/min/bit-*, each slice folds from the
+  rf's identity, every element checked a long, else deopt. Building now (vs-build.vs: harvest, check, link, land, 9 tests).
