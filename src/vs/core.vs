@@ -18845,16 +18845,20 @@
 ;;   5 conj / into: each slice's elements in order into [] (by RF), conj'd onto the accumulator in slice order;
 ;;   6 frequencies, 7 group-by (RF the key fn), 8 count — a slice's map (count) merged by key in slice order.
 ;; XF is nil or the site's stateless transducer (map / filter / remove / keep stages), applied inside each slice.
-;; a Long strictly inside (-2^b, 2^b)
+;; a Long strictly inside (-2^b, 2^b). A Long is the tower's kind 0 (rt-nkind, what int? reads), not a block tag: a Long
+;; past i32 lives in a FLOAT64 box (its payload integral), and so does every element the range walk hands a step
+;; (prog-h-fold-reduce's kind-1 arm) — the tag test (rt-float?) read them as Doubles and deopted. MEASURED (CP26 7c781f15
+;; and pair aec70c6f alike, `vs run --workers 4`): (* 3000000 3000) rt-nkind 0, rt-float? true, small? false; range
+;; elements 500… rt-float? true, float? false; so every C9 + / * site over a range, and over any source once an element
+;; or a partial passed 2^31, reran its written form after its slices ran (C9 over (vec (map #(* % 10000000) (range
+;; 2000))) answered its rerun)
 (defn prog-h-c9-small? [x b]
   (if (rt-num? x)
-    (if (rt-float? x)
-      false
-      (if (rt-xnum? x)
-        false
-        (let [lim (bit-shift-left 1 b)
-              y (rt-num x)]
-          (if (< y lim) (< (- 0 lim) y) false))))
+    (if (= (rt-nkind x) 0)
+      (let [lim (bit-shift-left 1 b)
+            y (rt-num x)]
+        (if (< y lim) (< (- 0 lim) y) false))
+      false)
     false))
 ;; checked + (b 62) and * (b 31): both operands and the answer inside the bound, else a deopt
 (defn prog-h-c9-arith [code a x]

@@ -40,3 +40,12 @@
   (testing "an if arm that never returns"
     (is (= 332833500 (guarded-sum 1000)))
     (is (= "too far" (try (guarded-sum 100001) (catch Exception e (ex-message e)))))))
+
+(deftest the-checked-step-reads-a-long-by-its-kind
+  (testing "a Long past i32 (a FLOAT64 box, the tower's kind 0) is a Long; a Double, and a Long past the bound, are not"
+    (is (vs.core/prog-h-c9-small? 9000000000 62))
+    (is (not (vs.core/prog-h-c9-small? 9000000000000000000 62)))
+    (is (not (vs.core/prog-h-c9-small? 3.0 62))))
+  (testing "core's checked slice over a range slice and over Longs past i32: the partial, no deopt"
+    (is (= [124750] (vs.core/prog-h-c9-slice 1 + nil (first (vs.core/split (range 2000) 500)))))
+    (is (= [4995000000000] (vs.core/prog-h-c9-slice 1 + nil (vec (map #(* % 10000000) (range 1000))))))))
