@@ -1756,3 +1756,5 @@ Moved: binary-finish verified unchanged (git ls-remote). The streaming-sha hando
 Running: nothing banked as running on this lane; the provenance bucket (~13 s of native-scan cuts) is the next priced work, deliberately unstaffed behind TATWD/collation.
 Next: John's word on the held push; then §7.4 item 6, Round B, and the §5.2 bars.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word; bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-27 11:13 AM ET.** No `<seat>/collate` branch exists yet (ls-remote, fresh fetch), 3.5 h after John's collate order. It goes ahead of new units: merge the integration tip, re-harvest only your changed forms with `toolchain/session-start.vs` (stale 0 by `records.vs`), named tests, push `<seat>/collate`, post it COLLATE in the landing mailbox. Name the tools you ran in the report.
