@@ -1272,9 +1272,12 @@
           v (:vsroot ctx)
           listed (set (lines-of (or (fs/read-text (path ctx (eve-stream-list ctx))) "")))
           rel (fn [l] (when (str/starts-with? l (str v "/")) (.slice l (inc (.-length v)) (.-length l))))
+          ;; every source the prelude composes (compose's :sources: the require chain AND the Java shims java-libs
+          ;; adds — vs.interop, java.*; MEASURED: from lib-chain alone the closure left them out, and THE SESSION
+          ;; recompiled their 105 namespaces from source on every compile)
           libs (when-not (= "0" (env ctx "VS_EVE_CLOSURE_STREAM"))
                  (vec (filter (fn [l] (contains? listed (rel l)))
-                              (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil) file))))
+                              (:sources (compose (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil) file false)))))
           cd (when (seq libs) (java-stream-dir ctx libs))
           d (if (and cd (or (java-stream-ready? ctx cd) (java-stream-mint! ctx cd libs))) cd full)]
       (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
