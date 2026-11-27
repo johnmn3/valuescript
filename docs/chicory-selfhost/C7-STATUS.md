@@ -2361,3 +2361,17 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   merge).
 - **Running:** none.
 - **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 20:17 ET
+
+- **Coordinator (8:12 PM):** the landing seat hit its weekly limit at about 6:30 PM, mid CP27 to CP30's named tests.
+  John is relaunching the lane on a new agent; the image beside the pair is item 2 of its order. Until then this seat
+  works no-image items only.
+- **Moved** (cp19-updates): the defprotocol E rows, read statically.
+  - Ruled out: shadowing, the deftype macros, the form's shape, name collisions.
+  - Hypothesis: the rows are a symptom of the session near its slab ceiling (the E rows at 4,354 / 4,377, the out of
+    memory at 4,786, the pace falling from 3,200), so they are B's. The test that decides it is named, for when the
+    image is here.
+- **Running:** none.
+- **Next:** no-image U1b source work on the bases (each with a named test that needs no eve).
+- **Blocked:** the repro and the eve-backed tests, on the relaunched landing lane.
