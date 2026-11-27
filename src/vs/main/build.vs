@@ -504,28 +504,34 @@
    source the prelude composes, in order (`vs compile --print-sources`). `write?` false composes without writing."
   ([ctx file] (compose ctx file true))
   ([ctx file write?]
-   (let [ctx (table-ctx ctx)
+   (let [t0 ((or (:now ctx) (fn [] 0)))
+         tr (fn [what x] (when (env ctx "VS_COMPOSE_TRACE")
+                           (errln! ctx (str "COMPOSE-TRACE " what " " (- ((or (:now ctx) (fn [] 0))) t0) " ms")))
+              x)
+         ctx (tr "table" (table-ctx ctx))
          v (:vsroot ctx)
          art (artifact ctx)
          clj? (= "clj" (c/file-dialect ctx file))
-         libs0 (c/lib-chain ctx file)
+         libs0 (tr "lib-chain" (c/lib-chain ctx file))
          ljlibs (reduce (fn [acc lf]
                           (if (or (not= "clj" (c/file-dialect ctx lf)) (str/starts-with? lf (str v "/src/")))
                             acc
                             (dedupe-into acc (remove (fn [l] (= l "NS")) (j/java-libs ctx lf)))))
                         [] libs0)
+         _ (tr "java-libs of the libs" nil)
          libs (if (seq ljlibs) (into ljlibs (remove (fn [l] (some (fn [x] (= x l)) ljlibs)) libs0)) libs0)
          libs (if clj? (dedupe-into libs (remove (fn [l] (= l "NS")) (j/java-libs ctx file))) libs)
-         libs (dedupe-into libs (c/alias-libs ctx file))
-         libs (dedupe-into libs (c/default-libs ctx file))
-         libs (if (env ctx "VS_EVE_STREAM_USE") (vec (remove (fn [l] (c/eve-stream-has-file? ctx l)) libs)) libs)
+         libs (tr "java-libs of the file" (dedupe-into libs (c/alias-libs ctx file)))
+         libs (tr "alias + default" (dedupe-into libs (c/default-libs ctx file)))
+         libs (tr "stream filter" (if (env ctx "VS_EVE_STREAM_USE") (vec (remove (fn [l] (c/eve-stream-has-file? ctx l)) libs)) libs))
          data (c/carried-data ctx file)
          carried (vec (keep (fn [ns] (let [p (str v "/src/" (c/ns-rel ns) ".vs")]
                                         (when (and (c/file? ctx p) (c/art-has-ns? ctx ns)) p)))
                             (c/requires-of ctx file)))
          host-dial (and (env ctx "VS_HOST_ROOTS") (cljs-supported? ctx)
                         (some (fn [l] (and (c/file? ctx l) (= "vs" (c/read-dialect ctx l)))) (conj libs file)))
-         clibs (j/cljs-libs ctx (into [file] libs))
+         _ (tr "carried" nil)
+         clibs (tr "cljs-libs" (j/cljs-libs ctx (into [file] libs)))
          _ (when (and (seq clibs) (not (cljs-supported? ctx)))
              (errln! ctx "vs-wasm-leg: this artifact reads no dialect (vs.analyzer/dialect-directive!): ClojureScript files compile as plain Clojure"))
          dial (or host-dial (and (seq clibs) (cljs-supported? ctx)))
@@ -552,7 +558,7 @@
                  (str u "/shapes.vs")))
          nsuser (and (c/file? ctx file) clj? (or (seq libs) (not= data "") shp) (not (rd/first-form-is-ns? (or (c/read-source ctx file) ""))))
          sources (vec (concat (when names-test [ctest]) libs carried [file]))
-         base {:libs libs :sources sources}]
+         base (tr "sources" {:libs libs :sources sources})]
      (cond
        (or (seq libs) (not= data "") shp)
        (let [lpieces (concat (when shp [(or (fs/read-text shp) "")])
