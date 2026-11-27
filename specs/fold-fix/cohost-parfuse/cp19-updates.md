@@ -4681,3 +4681,31 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   2. The gate's calibration.
   3. CP33 landed by `vs-build.vs build`.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 11:40 AM ET — the first `.vs` mint ran; a port defect found in it and fixed at the producer; one ordering error, owned
+
+- **The `.vs` universe re-mint ran on the native host:** `vs-build.vs mint … --into-existing --jobs 4 universe`
+  under CP32's builder `7f54f5677572151f`. 7,032 definitions; its own check: stale 0 · doubled 0; 766 s (the old tool:
+  365–395 s).
+- **Defect, in the `.vs` port, found by `records.py check` over the shipped tree: doubled 1,978.**
+  - Each was "stamps two versions of …": `vs-build.vs` shipped the mint into an existing tree with a merging
+    `copy-tree!`, so every old `built/` stamp stayed beside the new one.
+  - `mint-records` fixed exactly this on 2026-11-24 (`ship_per_def`: each minted definition replaces the one there,
+    whole). The port never took that fix.
+  - **Fixed at the producer:** `ship-per-def!` in `toolchain/vs-build.vs`, the port of `ship_per_def`, used where the
+    product is shipped. The partitioned path already replaced per def.
+  - Recompiled. The mint re-ships from its banked reference now, checked again by both checks.
+- **Owned, ordering:** I ran CP33's eve mint (9:09–11:06) before the universe re-mint. The re-mint under CP32's builder
+  changed three core outputs (`prog-h-type-object`, `char-replace`, `char-index-of`: CP32's emitter compiles them
+  differently from CP31's). So 13 eve records built against the old outputs read stale.
+  - The right order is the universe first, then eve. One more eve mint closes it; the builder of record stays
+    `7f54f5677572151f`.
+  - It runs through **`vs-build.vs eve-mint`**, not `toolchain/eve-mint`. The last one took 117 min against the
+    harness's 2-hour job limit. If the session finishes and the job is stopped in the write, the dump stands and only
+    the write is run again.
+- **Then:**
+  1. Stale 0 · doubled 0 on the whole tree; the commit (with the `deref` patch).
+  2. The gate's calibration.
+  3. CP33 by `vs-build.vs build`, byte-compared.
+  4. `procedure.md` switched, and the old tools deleted.
+- **Blocked:** none.
