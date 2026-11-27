@@ -3498,7 +3498,7 @@
 
 ;; BODY for the element v at step j. cx = [kinds callees betas k (expansions)]: callees / betas per fn, F at 0, step j at j + 1;
 ;; acc the loop's accumulator, nxt the loop's next cursor (the recur's first argument)
-(declare -f1-nored? -f1-flag)
+(declare -f1-nored? -f1-flag -f1-exit)
 (defn- -f1-body [cx j v acc nxt]
   (let [kinds (-fnth cx 0)
         callees (-fnth cx 1)
@@ -3521,6 +3521,9 @@
             (-list4 (-sym "if") call (-f1-body cx (+ j 1) v acc nxt) skip)
           (-val-eq kind "remove")
             (-list4 (-sym "if") call skip (-f1-body cx (+ j 1) v acc nxt))
+          ;; THE STOP STEP (analyzer.vs f1-step-kind-x): the element goes on, or the loop ends with the accumulator
+          (-val-eq kind "take-while")
+            (-list4 (-sym "if") call (-f1-body cx (+ j 1) v acc nxt) (-f1-exit cx acc))
           :else   ;; keep
             (-list3 (-sym "let") (-vec2 y call)
                     (-list4 (-sym "if") (-list2 (-core-sym "nil?") y) skip (-f1-body cx (+ j 1) y acc nxt)))))

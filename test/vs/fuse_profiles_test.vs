@@ -69,3 +69,13 @@
   (is (= 0 (kd 0 7)))
   (is (= 3496500 (kl 1000)))
   (is (= 124750 (kf 1000 500))))
+
+(deftest the-stop-step
+  (testing "take-while ends the fused loop with the accumulator (Profile A, Profile B, transduce, into)"
+    (is (= 1683 (reduce + 0 (take-while #(< % 100) (map #(* % 3) (range 1000))))))
+    (is (= 45 (->> (range) (map inc) (take-while #(< % 10)) (reduce +))))
+    (is (= 0 (transduce (comp (map inc) (take-while odd?)) + 0 [1 3 5 6 7])))
+    (is (= 5 (x>> [1 2 3 4 5] (map inc) (take-while #(< % 4)) (reduce +))))
+    (is (= 0 (reduce + (take-while neg? [1 2]))))
+    (is (= [2 4 6] (into [] (take-while even? (map #(* 2 %) [1 2 3])))))
+    (is (= 20825 (->> (range 1000) (filter odd?) (take-while #(< % 50)) (map #(* % %)) (reduce + 0))))))
