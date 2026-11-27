@@ -2410,3 +2410,18 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** the toolchain's byte strings as their own landing unit after CP27 to CP30's merge; a kernel `rt-bin-sub`
   row (a landing item); the eve-backed tests after the full mint.
 - **Blocked:** none of this seat's no-eve work.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 21:22 ET
+
+- **Moved:** none since 20:58.
+- **Landing (9:05 PM):**
+  - My batch 2 (`6ddf65e845`) is merged (`bfab3b4083`), with its named tests to run in the merge's checks.
+  - The pages defect, the `rt-bin-sub` row and the toolchain unit are acked and queued after the merge.
+  - The five-root eve mint (146 sources: C's 139 plus eve.thread's 7) was at request 2,220 with 0 E at 9:01. When it
+    is installed, vs.thread is served.
+- **Running:** none.
+- **Next:**
+  - After the stream is installed here: the eve-backed tests (merkle_diff, blob_enc, net_run, net_walk,
+    merkle_sorted, struct_value_digest, u1b_blobs_bytes, u1_facades), then the broker compile and broker_sim_rows.
+  - After the merge: the toolchain unit.
+- **Blocked:** the eve-backed tests, on the installed stream.
