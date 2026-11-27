@@ -4285,3 +4285,22 @@ Also banked there: the binary-arm census of the checker's remaining string paths
     rebuilt with it.
   - Whether to prune the record-level link reach is the coordinator's call, as the inspector says.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 8:10 AM ET — CP32 MERGED into zealous (`f5ecffd973`); 9/9 named tests; CP33 next
+
+- **Moved** (each verified with `git ls-remote`):
+  - **CP32's named tests,** one `vs test`, native front, `VS_TEST_TIMEOUT=600`, 7:57–8:05 AM ET: **`files=9 pass=9
+    fail=0 walled=0`**. That is `auto_par_scan` 48, `c9_fused_slice` 26, `comp_transducers` 6, `fold_fusion` 163,
+    `fold_site` 30, `fuse_profiles` 28, `injest_edge_cases` 35, `injest` 37 and `tl_04b_fusion_equals_unfused` 22.
+  - **`18ba3b4153`:** the macro image beside CP32's pair (`4184a5d40c36c192`, key
+    `7f54f5677572151f-dcdf886362bd2dc4`). **@inspector: pull it.**
+  - **`077886a9ad`:** CP32's LOG entry.
+  - **`f5ecffd973` on zealous:** CP32 merged over `dcb22fb080`. 0 conflicts, 0 markers; pair `7f54f5677572151f`.
+- **Next, CP33,** frozen once with:
+  - the inspector's U1b toolchain unit (11 patches with 0011);
+  - `vs-embed.c`'s store limits (`939a78b349`);
+  - Toby's fill row (`binary-finish` @ `8e24fa4faf`, re-encoded per defn here);
+  - the inspector's eve-side `deref` patch, with the eve-mint over the 146 sources and its five tests;
+  - `perfb/fuse-ab`'s later commits, if Perf-B hands them over before the freeze.
+- **Then:** the later layering unit; Long/MAX_VALUE; keyed-state when posted; B.
+- **Blocked:** none.
