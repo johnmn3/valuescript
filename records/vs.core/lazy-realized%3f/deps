@@ -7,6 +7,7 @@ vs.core/lazy-unpin
 vs.core/prog--vector?--1
 vs.core/rt-atom-peek
 vs.core/rt-epoch-pin
+vs.core/rt-lazy?
 vs.core/rt-seqat
 vs.jit-wasm/ir-type-key
 vs.macros/cond-core

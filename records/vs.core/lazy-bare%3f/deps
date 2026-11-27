@@ -3,6 +3,7 @@ nil?
 not
 quote-not-object?
 vs.core/prog--vector?--1
+vs.core/rt-lazy?
 vs.jit-wasm/ir-type-key
 vs.macros/cond-core
 vs.macros/defn-core

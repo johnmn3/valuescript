@@ -1,21 +1,22 @@
 vs-record 1
 name vs.core/lazy-force
 source src/vs/core.vs
-span sha256:5bf86482df932f308063e908ce2e3921dd9cd660632965382023549377907f5f 2438
-module fn fn.wasm sha256:919aa2837e54c9287ab0c88b8e5f81e3b7fdc91074a548c66df006b0283ed319 3315 kind=1
+span sha256:9d8858910cdc69bb0c0c74075cc0aefec5f933e24c89ea9417bad1a8243a8b95 2598
+module fn fn.wasm sha256:261d2c29c24a3ed52f7b6235d60af1d2c1600d538a5a859ebd6ae1f185d73d6d 3122 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "vs.core/lazy-unpin"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/frame-create"
-leaf fn 5 "vs.core/rt-thread-id"
-leaf fn 6 "js/kr.runtime_cas_BANG"
-leaf fn 7 "vs.core/lazy-run"
-leaf fn 8 "java.lang.IllegalStateException"
-leaf fn 9 "lazy seq: its thunk forced its own seq while realizing it"
-leaf fn 10 "vs.core/prog-h-throwable"
-leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/prog--vector?--1"
-leaf fn 13 "vs.core/rt-seqat"
+leaf fn 3 "vs.core/rt-lazy?"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/frame-create"
+leaf fn 6 "vs.core/rt-thread-id"
+leaf fn 7 "js/kr.runtime_cas_BANG"
+leaf fn 8 "vs.core/lazy-run"
+leaf fn 9 "java.lang.IllegalStateException"
+leaf fn 10 "lazy seq: its thunk forced its own seq while realizing it"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/prog--vector?--1"
+leaf fn 14 "vs.core/rt-seqat"
 layout value
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

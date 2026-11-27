@@ -13,6 +13,7 @@ vs.core/prog--vector?--1
 vs.core/prog-h-throwable
 vs.core/rt-atom-peek
 vs.core/rt-epoch-pin
+vs.core/rt-lazy?
 vs.core/rt-seqat
 vs.core/rt-thread-id
 vs.jit-wasm/ir-type-key
