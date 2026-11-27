@@ -1,13 +1,5 @@
-+
-<
-=
-form-count
 form-nth
 vs.analyzer/agg-emit-names-ok?
 vs.analyzer/f1-locals0
 vs.analyzer/f6-direct-top
-vs.analyzer/make-list
-vs.analyzer/reader-accum-new
-vs.analyzer/reader-accum-push
-vs.analyzer/reader-symbol
 vs.macros/defn-core
