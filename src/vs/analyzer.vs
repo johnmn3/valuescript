@@ -5199,7 +5199,7 @@
         (vs.reader-host/sym nm "clojure.core")
         F))
     F))
-(defn f1-site [f locals ns]
+(defn f1-site0 [f locals ns]
   (let [n (form-count f)
         h (form-nth f 0)
         hn (if (reader-symbol? h) (reader-symbol-name h) "")]
@@ -5288,6 +5288,28 @@
                                       (form-nth xs 0) (form-nth xs 1)
                                       (form-nth f 4)))))
       :else nil)))
+;; THE PLAIN SOURCE GATE (perf-B 2026-11-27): a site whose chain holds a stop or counted step (take-while, take, take-nth,
+;; map-indexed — the kinds F1 reads beyond f1-step-kind's four) is taken only over a plain source, written as a symbol, a
+;; vector literal, (range …) or (vec …): over a deep lazy chain the fused loop's seq walk (arm 3: first / next) priced above
+;; core's reduce of the same chain. MEASURED (pair 3d8fd691, museum c07 keep_mapcat_remove, (->> xs (keep …) (mapcat …)
+;; (remove …) (map …) dedupe (take-while …) (reduce + 0)), n = 100,000): 13,891,343 allocations F1 on, 5,194,234 F1 off
+;; (pair 12, without the stop step: 5,194,231); over (range n) the stop step took the same reduce 32,062 → 14.8 ns an element
+(defn f1-plain-source? [x locals ns]
+  (cond
+    (reader-symbol? x) true
+    (form-vector? x) true
+    (form-list? x) (if (> (form-count x) 0) (or (f1-core-head? (form-nth x 0) "range" locals ns) (f1-core-head? (form-nth x 0) "vec" locals ns)) false)
+    :else false))
+(defn f1-new-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")))
+(defn f1-site [f locals ns]
+  (let [site (f1-site0 f locals ns)]
+    (if (nil? site)
+      nil
+      (if (if (form-vector? site) (if (>= (form-count site) 6) (or (= (form-nth site 0) "reduce") (= (form-nth site 0) "transduce")) false) false)
+        (let [ks (form-nth site 3)
+              nk (loop [i 0] (if (< i (form-count ks)) (if (f1-new-kind? (form-nth ks i)) true (recur (+ i 1))) false))]
+          (if (if nk (not (f1-plain-source? (form-nth site 5) locals ns)) false) nil site))
+        site))))
 (declare f1-walk)
 ;; the locals f's children see: every name a binding form of f binds (over-approximated — see THE SYMBOL CHECK)
 (defn f1-form-locals [f locals]
