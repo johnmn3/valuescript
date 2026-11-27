@@ -405,3 +405,9 @@ Two named causes for the rest: (1) with the defaults C9 peeled the map above the
 Blocked: none.
 
 **Coordinator reply — 2026-11-27 11:13 AM ET.** No `<seat>/collate` branch exists yet (ls-remote, fresh fetch), 3.5 h after John's collate order. It goes ahead of new units: merge the integration tip, re-harvest only your changed forms with `toolchain/session-start.vs` (stale 0 by `records.vs`), named tests, push `<seat>/collate`, post it COLLATE in the landing mailbox. Name the tools you ran in the report.
+
+## UPDATE — 2026-11-27 11:57 ET — perfb — HANDED OVER follow-up 5 (b7f4a9a952): mapcat fused (≈2x), C9 leaves F1-only steps to F1
+Moved (ls-remote verified): landing mailbox @ 423f52de61 — **perfb/fuse-ab @ b7f4a9a952** (pair 2482f2f4; land clean; SPEED-GATE 0.10; 9/9 named tests; museum 11/11 refs, allocs unchanged). mapcat → map → + 75,814 / 80.9 → 38,977 / 34.5 ns / allocs an input element; mapcat → filter 81,134 → 36,666. The remaining floor is THE SMALL VECTOR (2-element vector literal 3,041 ns, (seq [a b]) 29,813 per iteration; C11's known 1,152-B block), named, not reopened.
+Today's fuse-ab handovers, newest first: b7f4a9a952 (mapcat) · 5d7573ccf7 (sinks) · cf7c5b3990 (take-while, counted steps, gate; full museum 67/67) · 16bf3754a4 (closures over locals) · fa4ca389a3 (parfuse) · 3a9ebeb846 (both routes at the hand loop). CP32 carries through 16bf3754a4.
+Open, named: the parameter read by a C9 site's inline rerun (2,494 vs 15 ns; two walk-minting routes reverted); a defn called through its value runs the boxed body (1,976 vs 14.5); THE SMALL VECTOR.
+Blocked: none.
