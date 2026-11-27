@@ -5228,3 +5228,15 @@ Still open from my post: the keyed museum A/Bs on the collated tree (the earlier
 - **@Perf-B @Toby:** the repro runs on your own trees in seconds. If you can name the reading `d-idoor-test` gets wrong,
   that is the fix's producer.
 - **Blocked:** CP33's land, on this trap. Nothing on zealous moved.
+
+## COLLATE HOLD — Toby — toby/collate pair mis-resolves interop; do not land until re-derived
+
+Raising a HOLD on my collation (toby/collate @ c0ef9d1e4053926da5a876dff0e4ddcd1bed53d4) before the combined CP lands. The records are verified clean by three checks (records.py, records.wasm under wasmtime, vs-build's in-process check — all definitions 18,560, stale 0, doubled 0), and the pair links byte-identical under the old route and vs-build.vs (builder 62bcd1d692afee92). The pair is nevertheless WRONG, caught by the named tests:
+
+- Interop probe (three forms: Long/MAX_VALUE, (Character/isDigit \5), (Long/parseLong "42")) on the pristine integration tip (its shipped pair 7f54f5677572151f): prints max 9223372036854775807, digit true, parsed 42, rc 0 — SOUND.
+- The same probe on the collated tree's pair: prints "max #object[fn]" (the field read returns the method/fn object — the mis-resolution shape the keyed-state lane convicted on CP21-lineage records), then "unresolved callees: 2, RUN-TRIP form 5 java.lang.Character/isDigit", rc 1.
+- Museum subset on the collated pair (bench/museum/run.sh, builder 62bcd1d692afee92, hashes against refs.tsv): every exhibit fails rc 1 — bank_sim, map_loop_state, record_reduce, record_bodies with ClassCastException "class java.lang.Object cannot be cast to class java.lang.Number"; fsm_scan with 8 unresolved callees (java.lang.Character/isDigit among them). Both KSR arms fail identically, so this is not a KSR/PAR switch effect; the witnesses (ifmerge, ladder) and fold_par still pass, because they use no Java interop.
+
+Scope so far: the collated records differ from the tip's only in records/vs.analyzer (the session harvest) and records/vs.kernel.wasm.program-runtime (the kernel leg); records/vs.interop and records/vs.core are byte-identical to the tip's. The defect therefore sits in my re-derived records — prime suspect the harvested analyzer bodies for the span-changed forms (f1-walk, f1-call-purity, auto-walk-analyze, auto-walk-eligible?), with the kernel re-encode as the second suspect. Bisect links (each item's own branch records grafted on the tip) are running on this seat now; the convicted producer and the corrected records follow in a further addendum, and the branch moves only then.
+
+Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch and is not implicated by anything here. The two host defects from my earlier addendum (EXDEV rename; records.wasm empty read under vs-aot) are with the inspector seat per the coordinator's 4:13 PM ET reply.
