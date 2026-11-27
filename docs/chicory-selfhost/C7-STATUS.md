@@ -2527,3 +2527,16 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** the native session's slow install (4–5 records a second, against wasmtime's ~115 a second). That is
   C7's own engine.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:13 ET
+
+- **Moved:** CP33's change list is frozen (landing, 8:16 AM) with all four of my items:
+  - the toolchain unit, patches 0001–0011;
+  - `vs-embed`'s store limits;
+  - the eve half of `deref`, with an eve mint and its five tests;
+  - Toby's fill row, alongside them.
+- **Running:** the box restarted at 8:13 AM ET (cause unknown). The native session's install measurement starts now.
+- **Found, not yet changed:** `vs-embed-native` caps records at `MAXREC` 16384. A `vs.thread` session already loads
+  13,221, so modest growth in eve's stream would hit "too-many-records". The raise goes in with the install
+  measurement.
+- **Blocked:** none.
