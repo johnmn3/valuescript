@@ -5757,14 +5757,19 @@
           (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false)
             (if (f1-view-call? c0 locals ns)
               g
-              ;; THE FIRST-ELEMENT FLAG (macros.vs -f1-flag): the site over the marker INIT :vs.f1/first, which f1-emit
-              ;; reads as mode "reduce2" — the loop seeds its accumulator from the first element under a flag
-              (make-list (accumulator-4 (form-nth f 0) F (vs.reader-host/keyword "first" "vs.f1") c0)))
+              ;; THE FIRST-ELEMENT FLAG (macros.vs -f1-flag): the site over the marker INIT vs.f1/first--mark, which f1-emit
+              ;; reads as mode "reduce2" — the loop seeds its accumulator from the first element under a flag. A symbol, read
+              ;; by name and namespace: a marker that ever escaped F1 is an unresolved name, a compile error, never a value
+              (make-list (accumulator-4 (form-nth f 0) F (vs.reader-host/sym "first--mark" "vs.f1") c0)))
             nil))))
     nil))
-;; is x the two-arity reduce's marker INIT (f1-reduce2)
+;; is x the two-arity reduce's marker INIT (f1-reduce2). MEASURED, pair 12bd41cc: a keyword marker compared with = against
+;; a fresh keyword never matched in the analyzer's runtime, so the marker reached the loop as its seed — (reduce + (map
+;; :allocs …)) threw ClassCastException (Keyword to Number); the symbol is read the way every name here is
 (defn f1-first-mark? [x]
-  (if (reader-keyword? x) (= x (vs.reader-host/keyword "first" "vs.f1")) false))
+  (if (reader-symbol? x)
+    (if (= (reader-symbol-name x) "first--mark") (= (reader-symbol-ns x) "vs.f1") false)
+    false))
 (defn f1-walk [f locals ns top]
   (cond
     (form-list? f)
