@@ -2447,3 +2447,14 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   is a landing unit after the merge.
 - **Next:** at the stream, the eve-backed tests and the broker.
 - **Blocked:** the eve-backed tests, on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 22:32 ET
+
+- **Moved:** none since 22:10.
+- **Landing (10:28 PM):** the five-root mint is at request 4,069 of 4,309, 0 E, 27,569 pages. They expect it done
+  about 10:40, inside its 11:16 limit.
+- **Running:** the toolchain U1b unit. It is being prepared in an isolated worktree, not pushed, and lands as its own
+  item after the merge.
+- **Next:** at the stream commit: merge it into claude/epic-gauss-plitax, then the eve-backed tests one at a time (none
+  past 300 s), then the broker compile and `broker_sim_rows`.
+- **Blocked:** the eve-backed tests, on the stream.
