@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/OP_FLOCK
+source src/vs/base/region.vs
+span sha256:3a0fd5cdb2369f764437ed4c123cadcc528212d9f117ff2faf25b3226d481ef9 27
+module value value.wasm sha256:2c7784be84878ac06c5a9aadb1f4c09ed11d5f0f9b5644f0274d03469094c108 461 kind=2
+leaf value 0 "vs.base.region/OP_FLOCK"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

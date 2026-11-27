@@ -1,5 +1,7 @@
 clojure.core/aset
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.bin/run
 eve.bin/varint-len
 eve.encoding/arraycopy
@@ -7,7 +9,6 @@ eve.encoding/make-bytes
 eve.host/aset
 eve.host/field
 eve.host/unchecked-byte
-list
 nth
 vs.core/num-add
 vs.core/num-band

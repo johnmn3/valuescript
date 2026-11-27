@@ -1,0 +1,13 @@
+vs-record 1
+name java.io.Reader/-transfer-to
+source src/java/io/Reader.vs
+span sha256:0bff655721c7f66453e3579a454341e44f5c13b2099bafa2e1f925cf281b355d 295
+order 1000000
+module fn fn.wasm sha256:25e0bf2c57948e0200b19e2e6aadbcc6e63aa959cbad9f17f42a14469278ce95 867 kind=1 arity=66
+leaf fn 0 "-readChars"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "write"
+leaf fn 3 "java.nio.charset.Charset/-from-code-points"
+leaf fn 4 "count"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,5 +1,4 @@
 +
--
 <
 >
 nil?
@@ -18,7 +17,6 @@ vs.macros/-f1-arm3
 vs.macros/-f1-armc
 vs.macros/-f1-beta
 vs.macros/-f1-bindings
-vs.macros/-f1-counted?
 vs.macros/-f1-expansions
 vs.macros/-f1-helper
 vs.macros/-f1-source
@@ -34,7 +32,7 @@ vs.macros/-sym
 vs.macros/-val-eq
 vs.macros/-vec1
 vs.macros/-vec2
+vs.macros/-vec4
 vs.macros/-vec6
 vs.macros/defn-core
-vs.macros/or-core
 vs.reader-host/sym

@@ -6,4 +6,4 @@ module clo-b17847aed9ba2319 clo-b17847aed9ba2319.wasm sha256:7e476454d814fa31161
 leaf clo-b17847aed9ba2319 0 "\x02:sym"
 leaf clo-b17847aed9ba2319 1 "get"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.cell/-cell
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:efd8419aa3d83b8a3ff9a70b2af5da3dc982415df5be94863fc5b50f9f997d43 482
+order 1000000
+module fn fn.wasm sha256:27d7b31f90cff3025ce59f2510030b582dd108c85a7957a154b8a4e2fa7b1bd0 519 kind=1 arity=65
+leaf fn 0 "eve.thread.cell/IPoolEngine--vs-t--cell"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

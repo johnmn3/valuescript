@@ -3,7 +3,7 @@ name eve.thread-host/start-threads!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:6b9291b1f9cedb814b2fbdbcf65728fcdf907be90178c965444b0b94be223d65 754
 module meta meta.wasm sha256:34f2a41283859c0575d7a242f72c37985b751d477a387b80fdbbd75c21a6fd4f 793 kind=0
-module fn fn.wasm sha256:ae3b6efc5691685cd74297e9d2980a935d8c6c994f62ec8df8ff3c7da8740980 2437 kind=1 arity=68
+module fn fn.wasm sha256:9259b885f076812391bc21a64ba24cacb15fd936a702078427cb659f8dbc1483 2447 kind=1 arity=68
 leaf meta 0 "eve.thread-host/start-threads!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,7 @@ leaf meta 12 "\x01opts"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.thread/mesh-active?*"
+leaf fn 0 "vs.base.thread/mesh-active?*"
 leaf fn 1 "eve.thread-host: this seat has no second thread (the program is not running on the mesh)"
 leaf fn 2 "\x02:eve.thread/refused"
 leaf fn 3 "\x02:no-threads"
@@ -29,7 +29,7 @@ leaf fn 5 "ex-info"
 leaf fn 6 "throw-error"
 leaf fn 7 "eve.thread-host/*self*"
 leaf fn 8 "lookup-value"
-leaf fn 9 "vs.thread/worker-id*"
+leaf fn 9 "vs.base.thread/worker-id*"
 leaf fn 10 "eve.thread-host/selves"
 leaf fn 11 "deref"
 leaf fn 12 "get"
@@ -49,10 +49,10 @@ leaf fn 25 "vs.core/rt-kvmap-own"
 leaf fn 26 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 27 "identity"
 leaf fn 28 "get-thread-bindings"
-leaf fn 29 "clo-7ead9374720ddbda"
+leaf fn 29 "clo-dce7f9a4a6a39b76"
 leaf fn 30 "range"
 leaf fn 31 "mapv"
 inline eve.thread-host/mesh?
 inline eve.thread-host/self
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -12,7 +12,7 @@
    returns (VSv1 test/vs/net/coordinator_test.vs @ 1b37d45e: deref-empty-atom-test, release-reader-test,
    fetch-credentials-test, credential-cache-test). Expiry of a lease is the broker's clock, so it is the broker's test."
   (:require [clojure.test :refer [deftest testing is]]
-            [vs.net.coordinator :as c]
+            [vs.base.net.wire :as c]
             [tl-fixtures :as fx]))
 
 (def ^:private base-config

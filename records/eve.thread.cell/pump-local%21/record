@@ -1,0 +1,41 @@
+vs-record 1
+name eve.thread.cell/pump-local!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:e348a26ec91b7205e80695ae0eff56e74aa4a69dfbc798ff4af90246394ae72a 1260
+module meta meta.wasm sha256:5d9243d06746457b0c0b3ed176cc388a1180b3adc472a4097a6266e6db9af429 1380 kind=0
+module fn fn.wasm sha256:eae7b2e4d0268a79ae09f1cef7ba55d8c6255ef647f22eb7915fecbd77f91682 967 kind=1 arity=67
+leaf meta 0 "eve.thread.cell/pump-local!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pump-local!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A local pool's thread: claim and run until the pool is done with it. live? answers whether to go on (false once the\x0a   pool is shut down and nothing is queued, or stopped); keep-alive-ms (nil: for ever) and retire? (called on its\x0a   expiry: may this thread end, true taking it off the pool's count) make a cached pool shrink. on-running answers\x0a   this thread's loop state to the pool (so the pool can adopt what it runs if it dies)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pool"
+leaf meta 12 "\x01me"
+leaf meta 13 "\x02:keys"
+leaf meta 14 "\x01live?"
+leaf meta 15 "\x01keep-alive-ms"
+leaf meta 16 "\x01retire?"
+leaf meta 17 "\x01on-running"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:live?"
+leaf fn 3 "get"
+leaf fn 4 "\x02:keep-alive-ms"
+leaf fn 5 "\x02:retire?"
+leaf fn 6 "\x02:on-running"
+leaf fn 7 "vector"
+leaf fn 8 "identity"
+leaf fn 9 "clo-449cd184e6efabd8"
+leaf fn 10 "eve.thread.cell/call-in-loop"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

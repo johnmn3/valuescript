@@ -1,0 +1,17 @@
+vs-record 1
+name java.io.BufferedReader/ensure-open
+source src/java/io/BufferedReader.vs
+span sha256:2ad489ac0c347289167bbb1d7a56e9ba756baaa7eb1a2fd2d526414ad3c99a1f 59
+order 1000000
+module fn fn.wasm sha256:95eca8a232ba7ea45970f1ba41b01bbe54effba4cf1f7ab28da3236edca8883a 716 kind=1 arity=65
+leaf fn 0 "\x02:closed"
+leaf fn 1 "get"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.io.IOException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "Stream closed"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

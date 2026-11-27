@@ -2,8 +2,17 @@
 ;; STREAM): the vendored eve namespaces compiled ONCE per builder — these and everything they require (eve's own
 ;; sources and adapters, vs.interop, the class files their Java spellings load) are compiled through THE SESSION into
 ;; one record stream, and a program of VS's own trees that requires any of them links that stream as run 0 instead of
-;; compiling eve in front of itself. The roots are eve's surfaces VS's own code and probes reach today (E0's measured
-;; closure: 128 source files). A root is added here when a consumer needs it and it is shown to compile; the stream is
-;; rebuilt when this file, vendor/eve/PIN, a source it was compiled from, or the builder changes.
+;; compiling eve in front of itself. The stream is rebuilt when this file, vendor/eve/PIN, a source it was compiled
+;; from, or the builder changes.
+;; THE GOAL, NOT MET: every vendored eve namespace a root (a76d0c8bf8, 148 roots, 237 closure sources). MEASURED
+;; (2026-11-26 2:42-3:59 PM ET, CP30's pair ff5e48959672d77b, toolchain/eve-mint over those 237 sources): REFUSED —
+;; the one session ran out of slab at request 4,786 of 6,705 (~2.04 GB, the 32,768-page ceiling), and eve.dataset's and
+;; eve.tensor's defprotocol forms answered "Wrong number of args (9) passed to a fn" (8 E rows). Coordinator decision
+;; (cp19-updates, 4:14 PM ET): the four roots below now, so CP27-CP30 merge with a minted family; then the session's
+;; memory and the defprotocol defect are fixed at their producers and the 148 roots return.
+;; eve.thread is the fifth root (landing lane, 2026-11-26 8:4x PM ET): vs.thread, the one public thread API (A1, CP27),
+;; requires it, and without it every vs.thread program compiled eve.thread's 7 sources in front of itself — MEASURED on
+;; CP30's pair: A1's future_join_hold_test WALLED at its 300 s compile bound, `(vs.thread/future 42)` 11-20 min. The
+;; fifth root adds exactly those 7 sources (eve/thread.cljc and eve/thread/*.cljc, 2,590 lines): 146 closure sources.
 (ns vs.eve-stream
-  (:require [eve.flat.chunk] [eve.map] [eve.vec] [eve.atom]))
+  (:require [eve.flat.chunk] [eve.map] [eve.vec] [eve.atom] [eve.thread]))

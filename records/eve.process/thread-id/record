@@ -3,7 +3,7 @@ name eve.process/thread-id
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:fca0bb0701f443a89dda229f7ed6472679ab95ccb99748816ec555e9937ac6b1 40
 module meta meta.wasm sha256:c86c2a62fc0051f1ed0540381035b2c11e61b462a840da2f33eaeb1abffd0c39 700 kind=0
-module fn fn.wasm sha256:1f77ba80199fec3578abcaf623652a0b8ea730a4c1ac88b6a55fd17d163a3dc7 456 kind=1 arity=64
+module fn fn.wasm sha256:913b162d0d9c9fd438f38dbfffc44463064a08d3592506c5b19857f7571363f2 461 kind=1 arity=64
 leaf meta 0 "eve.process/thread-id"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,8 +16,8 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "list"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.thread/worker-id*"
+leaf fn 0 "vs.base.thread/worker-id*"
 leaf fn 1 "vs.core/num-inc"
-inline vs.thread/worker-id
+inline vs.base.thread/worker-id
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

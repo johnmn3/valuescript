@@ -1,9 +1,0 @@
-vs-record 1
-name clo-630e00e99b191e13
-source src/vs/mmap.vs
-span sha256:d6e625847d4bf4d7836604737b656eeb199c191fd6b3f522241d0a8d2bcd2cfa 461
-module clo-630e00e99b191e13 clo-630e00e99b191e13.wasm sha256:727594fd008dc15a76ef35a3190ff284aad1e4c5d8d84205591fc15e6fbd908d 639 kind=1 cid=clo-630e00e99b191e13 capc=1 argc=1 arity=66
-leaf clo-630e00e99b191e13 0 "vs.mmap/REGION"
-leaf clo-630e00e99b191e13 1 "lookup-value"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

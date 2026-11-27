@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6416638743a44fe2
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3cb7053a5cad1f0e8d7d542578a4734e3cf4f00d07828c00baf5d5c892665573 195
+module clo-6416638743a44fe2 clo-6416638743a44fe2.wasm sha256:cd77b854b198773ba1b8f463555b95078474eba4d3f80e43e2fb5fd1a202950f 504 kind=1 cid=clo-6416638743a44fe2 capc=0 argc=1 arity=65
+leaf clo-6416638743a44fe2 0 "\x02:read-fn"
+leaf clo-6416638743a44fe2 1 "vs.core/prog-h-raw-get"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-134ace53a82800c9
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
+module clo-134ace53a82800c9 clo-134ace53a82800c9.wasm sha256:cb40e6174190ca371a80ba78b2a2e3d3f41e35ea9d3e3dae11216386b9eb5811 539 kind=1 cid=clo-134ace53a82800c9 capc=2 argc=1 arity=67
+leaf clo-134ace53a82800c9 0 "-shutdown?"
+leaf clo-134ace53a82800c9 1 "get"
+leaf clo-134ace53a82800c9 2 "assoc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

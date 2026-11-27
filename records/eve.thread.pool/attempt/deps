@@ -1,0 +1,10 @@
+clojure.core/merge
+clojure.core/nth
+eve.thread-host/attempt
+eve.thread-host/error-data
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

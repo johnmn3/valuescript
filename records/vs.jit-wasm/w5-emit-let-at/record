@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-let-at
 source src/vs/jit_wasm.vs
 span sha256:4f3e1c9e4fe7cf832ae7e1c0203a3fa1b964998db2f7d04125a9aed64f1932c0 3011
-module fn fn.wasm sha256:9a468bb7412ea62b8bd3e91dd87a78f504035144d2120baa46d1b26c87553760 8935 kind=1
+module fn fn.wasm sha256:8608ef279964b6c450c9244706e34bad3977931d8771077b93ab40d34042bd21 8972 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -78,4 +78,4 @@ inline vs.jit-wasm/w5-sc-depth
 inline vs.jit-wasm/w5-typekey-call?
 inline vs.jit-wasm/w5-typekey-marker
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

@@ -1,0 +1,26 @@
+vs-record 1
+name clo-3b0ea022b3f2bad3
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:b9af0e319d6b2a26023ac6cf92455aa69dc64e9384a4fe19c980e39aabd722a0 624
+module clo-3b0ea022b3f2bad3 clo-3b0ea022b3f2bad3.wasm sha256:5eeabbbb8d0671107a7b8672cb38100c6ab3611c9f63b841b2450973b3d850e1 1427 kind=1 cid=clo-3b0ea022b3f2bad3 capc=0 argc=3 arity=67
+leaf clo-3b0ea022b3f2bad3 0 "eve.region/file-backed"
+leaf clo-3b0ea022b3f2bad3 1 "lookup-value"
+leaf clo-3b0ea022b3f2bad3 2 "deref"
+leaf clo-3b0ea022b3f2bad3 3 "contains?"
+leaf clo-3b0ea022b3f2bad3 4 "vs.base.region/flock!"
+leaf clo-3b0ea022b3f2bad3 5 "eve.region: file lock timeout"
+leaf clo-3b0ea022b3f2bad3 6 "\x02:region"
+leaf clo-3b0ea022b3f2bad3 7 "\x02:byte-off"
+leaf clo-3b0ea022b3f2bad3 8 "vs.core/rt-kvmap-own"
+leaf clo-3b0ea022b3f2bad3 9 "ex-info"
+leaf clo-3b0ea022b3f2bad3 10 "throw-error"
+leaf clo-3b0ea022b3f2bad3 11 "eve.region/lock-wait-word"
+leaf clo-3b0ea022b3f2bad3 12 "vs.core/rt-dbl-bits"
+leaf clo-3b0ea022b3f2bad3 13 "mmap/wait-i32"
+leaf clo-3b0ea022b3f2bad3 14 "vs.core/rt-lng-bits"
+leaf clo-3b0ea022b3f2bad3 15 "vs.core/num-inc"
+leaf clo-3b0ea022b3f2bad3 16 "clo-e6b3e31c51ccbeae"
+leaf clo-3b0ea022b3f2bad3 17 "clo-0af01ba06d7be801"
+leaf clo-3b0ea022b3f2bad3 18 "try-runtime"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

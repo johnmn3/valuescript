@@ -5,10 +5,10 @@
    shapes of the coordinator against a stand-in broker passed as the config's :fetch (the host's `fetch` op is the
    production transport). VSv1 contract: test/vs/net/coordinator_test.vs, blob_io_test.vs @ 1b37d45e."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.net.coordinator :as c]
-            [vs.net.blob-io :as b]
-            [vs.net.bytes :as bytes]
-            [vs.net.walk :as walk]
+            [vs.base.net.wire :as c]
+            [vs.net.blobs :as b]
+            [vs.base.bin :as bytes]   ; the binary (U1b: blobs are binaries)
+            [vs.net.blobs :as walk]
             [vs.net.s3-sign :as s3]))
 
 (def abc-sha "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
@@ -22,16 +22,16 @@
   (is (= "Zm9vYg==" (c/base64-encode "foob")))
   (is (= "Zm9vYmE=" (c/base64-encode "fooba")))
   (is (= "Zm9vYmFy" (c/base64-encode "foobar")))
-  (is (= "foobar" (c/base64-decode "Zm9vYmFy")))
-  (is (= "fooba" (c/base64-decode "Zm9vYmE=")))
-  (is (= "" (c/base64-decode ""))))
+  (is (= (binary "foobar") (c/base64-decode "Zm9vYmFy")))
+  (is (= (binary "fooba") (c/base64-decode "Zm9vYmE=")))
+  (is (= (binary) (c/base64-decode ""))))
 
 (deftest base64-all-bytes-roundtrip
   (let [bs (vec (range 256))
         s (apply str (map vs.core/byte bs))
         back (c/base64-decode (c/base64-encode s))]
-    (is (= 256 (.-length back)))
-    (is (= bs (mapv (fn [i] (.charCodeAt back i)) (range 256))))
+    (is (= 256 (count back)))
+    (is (= bs (mapv (fn [i] (binary-ubyte back i)) (range 256))))
     (is (= (c/base64-encode s) (c/base64-encode bs)))))
 
 ;; ── blobs: sha linkage ──────────────────────────────────────────────
@@ -41,7 +41,7 @@
   (is (= (b/sha256-hex "abc") (s3/sha256Hex "abc")))
   (is (not= (b/sha256-hex "abc") (b/sha256-hex "abd"))))
 
-;; a VALUE blob (vs.net.walk/string-blob): the only bytes the kernel adopts are a block's wire form (WIRE.md §7)
+;; a VALUE blob (vs.base.net.walk/string-blob): the only bytes the kernel adopts are a block's wire form (WIRE.md §7)
 (def abc-blob (walk/string-blob "abc"))
 (def abc-key (b/sha256-hex abc-blob))
 
@@ -115,7 +115,7 @@
     (is (= {:status "ok" :epoch 0} (c/create-atom c')))
     (let [d (c/deref-atom c')]
       (is (= "rk" (:root-key d)))
-      (is (= "foo" (:root-blob d)) "blobs come back decoded")
+      (is (= (binary "foo") (:root-blob d)) "blobs come back decoded, binaries")
       (is (= 3 (:epoch d)))
       (is (= "L1" (:lease-id d)))
       (is (= 7 (:root-count d)))
@@ -143,7 +143,7 @@
     (let [r (c/cas-root (mk 409 {"current_key" "kc" "root_blob" "Zm9v" "current_epoch" 9}) req)]
       (is (= "conflict" (:status r)))
       (is (= "kc" (:current-key r)))
-      (is (= "foo" (:root-blob r)))
+      (is (= (binary "foo") (:root-blob r)))
       (is (= 9 (:current-epoch r))))
     (let [r (c/cas-root (mk 403 {"reason" "quota" "by" "meter"}) req)]
       (is (= {:status "denied" :reason "quota" :by "meter"} (select-keys r [:status :reason :by]))

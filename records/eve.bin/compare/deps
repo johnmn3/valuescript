@@ -1,9 +1,10 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.bin/run-u8
 eve.flat-io/bytes-cmp
 eve.flat-io/chunk-bytes
 eve.host/field
-list
 some?
 vs.core/num-add
 vs.core/num-gt

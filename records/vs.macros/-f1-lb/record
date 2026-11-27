@@ -1,19 +1,17 @@
 vs-record 1
 name vs.macros/-f1-lb
 source src/vs/macros.vs
-span sha256:90a9efa93e4a99a014fdfd5c879f0ac82396c6c5937268082e0dacfee49ab24b 344
-module fn fn.wasm sha256:66a9aa5ced16db922f88a8d6f0c21bb6567feab8be836063a46b58fe95abbf02 1791 kind=1
+span sha256:98e4556e7dc4fbe07033836a5818b8c689c898a6bddf79f693f40316f14bae7c 97
+module fn fn.wasm sha256:4d092f127dcbd2cd13efc2dac358c60bf19a1ac4ab34fc55af81e064001a74e0 1182 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.kernel-collections/reader_accum_new"
-leaf fn 3 "vs.form-runtime/isVector"
-leaf fn 4 "vs.form-runtime/isList"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-inline vs.macros/-acc-push
-inline vs.macros/-acc0
+leaf fn 2 "vs.macros/-vec6"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/makeVector"
 inline vs.macros/-f1-flag
-inline vs.macros/-f1-sts
-inline vs.macros/-make-vector
+inline vs.macros/-vec4
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

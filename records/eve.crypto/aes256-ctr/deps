@@ -1,7 +1,9 @@
 clojure.core/merge
-eve.net.portable-crypto/aes256-ctr
+eve.crypto/run
 list
+vs.base.net.bytes/ints
 vs.core/prog-h-def-meta!
+vs.core/rt-crypto-aes-ctr
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

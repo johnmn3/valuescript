@@ -1,0 +1,17 @@
+vs-record 1
+name eve.thread.cell/map->LocalCell
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:746bd9df3dda9639cfd5a3251d0bdb52a6c483e3ec3868c79a5b625a62176713 34
+order 1000000
+module fn fn.wasm sha256:fdf20746fa0adc34e5c7faeaef190d9be4cfb2b1750fcc50d8dc2c570d55730d 653 kind=1 arity=65
+leaf fn 0 "\x02:queue"
+leaf fn 1 "get"
+leaf fn 2 "\x02:idle"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "eve.thread.cell/LocalCell"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
+leaf fn 7 "dissoc"
+leaf fn 8 "merge"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

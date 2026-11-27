@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.cell/hooks
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:674f207901e9a1ebea44eb06bc20c8402eabffb00e52c70bb703ac8a46b65957 25
+module value value.wasm sha256:fc211472b3c8a4b054276e96fe716d6cb25baf1818c111dcd4072e36312d2580 619 kind=2
+module meta meta.wasm sha256:461d06db1d51d48c241799686a9dcef62aa99cf7bc3582cc36833eb52d1df581 486 kind=0
+leaf value 0 "eve.thread.cell/hooks"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.cell/hooks"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

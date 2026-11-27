@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-fold-defn-named
 source src/vs/analyzer.vs
 span sha256:f8499d3a94555474a37867f128f1af9a0578b7f5581d4252be1d10340dd5d2ee 999
-module fn fn.wasm sha256:9a6b88eaeb021e6c801edb9b0322e6f288630bd1769546cae15deb95992f4a3e 1431 kind=1
+module fn fn.wasm sha256:158802f17199cc4a700cc813cb5ec415a35d673fcb221d4dc8b77bfca6ee7458 1479 kind=1
 leaf fn 0 "vs.analyzer/defn-meta-form"
 leaf fn 1 "merge"
 leaf fn 2 "clojure.core"
@@ -22,4 +22,4 @@ inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/mx-list-from
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

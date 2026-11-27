@@ -1,0 +1,40 @@
+vs-record 1
+name eve.thread.cell/not-yet-due
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:d9a3837ebb3aa2f3326fbe604836956a7404be6a1967c0862f1526b3f5dbffbe 301
+module meta meta.wasm sha256:762aff07957dbcbde7974e5760634d75528c477eb811ced06b8d31f07b5fe1a6 938 kind=0
+module fn fn.wasm sha256:21a040e1580b0112291a8461904cbedacc9d6d576ced61e01e8c987d315a7d5c 1135 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/not-yet-due"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01not-yet-due"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "ms until a queued scheduled descriptor of a pool with no thread is due (its waiter runs it then), else nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01dd"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:not-before"
+leaf fn 1 "get"
+leaf fn 2 "\x02:pool"
+leaf fn 3 "eve.thread.cell/pools"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "System/currentTimeMillis"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-pos?"
+leaf fn 9 "some?"
+leaf fn 10 "eve.thread.cell/IPoolEngine--vs-t--threadless?"
+leaf fn 11 "vs.core/rt-ptab-call1"
+inline eve.thread.cell/-threadless?
+inline eve.thread.cell/find-pool
+inline eve.thread.cell/now
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

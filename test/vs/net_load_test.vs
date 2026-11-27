@@ -4,8 +4,8 @@
    (js/Map.) constructs). VSv1 contract: test/vs/net/coordinator_test.vs and blob_io_test.vs @ 1b37d45e — the skeleton
    codec round-trips and a blob header (the 64-byte ExtCID core, a slot) survives encode/decode."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.net.coordinator :as c]
-            [vs.net.blob-io :as b]))
+            [vs.base.net.wire :as c]
+            [vs.net.blobs :as b]))
 
 (deftest coordinator-loads
   (testing "the namespace loads and exports its entry points as functions"

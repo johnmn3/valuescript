@@ -1,0 +1,9 @@
+vs-record 1
+name clo-11135ff273290505
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:98d553fa27edaf5a943d90a650529b23f82bcfab2b50bd0f69ea3ce548a9b574 534
+module clo-11135ff273290505 clo-11135ff273290505.wasm sha256:e235306ce0bbc935ef68bb5a871f98c2849c5b5f9412da45a229eec880bd1ce8 509 kind=1 cid=clo-11135ff273290505 capc=1 argc=1 arity=66
+leaf clo-11135ff273290505 0 "\x01eve.thread.fold\x00noop"
+leaf clo-11135ff273290505 1 "eve.thread.pool/submit"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

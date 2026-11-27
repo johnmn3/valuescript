@@ -1,0 +1,38 @@
+vs-record 1
+name java.io.BufferedReader/-skip
+source src/java/io/BufferedReader.vs
+span sha256:8e77f6b55667635d2c71c4063760e29fa528d54cb524aa4cc7dda3de15df8221 790
+order 1000000
+module fn fn.wasm sha256:4f8f2cc7f87761bbb505f6733a9c6801fe89c41dafde85efe7f44822f8c6e607 3162 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "skip value is negative"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "\x02:st"
+leaf fn 8 "get"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:closed"
+leaf fn 11 "java.io.IOException"
+leaf fn 12 "Stream closed"
+leaf fn 13 "\x02:nx"
+leaf fn 14 "\x02:nc"
+leaf fn 15 "\x02:mk"
+leaf fn 16 "\x02:lim"
+leaf fn 17 "assoc"
+leaf fn 18 "\x02:cb"
+leaf fn 19 "subvec"
+leaf fn 20 "\x02:cap"
+leaf fn 21 "nth"
+leaf fn 22 "\x02:in"
+leaf fn 23 "-readChars"
+leaf fn 24 "vs.interop/invoke"
+leaf fn 25 "into"
+leaf fn 26 "count"
+leaf fn 27 "reset!"
+leaf fn 28 "\x02:slf"
+leaf fn 29 "values-equal"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

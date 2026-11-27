@@ -1,0 +1,11 @@
+vs-record 1
+name clo-0c4fe50045367574
+source src/vs/base/net/bytes.vs
+span sha256:fc95311884fcddd5b80a347870b6504518c804d622ff9a5890b40f28ac1c30c8 86
+module clo-0c4fe50045367574 clo-0c4fe50045367574.wasm sha256:746522aeb08b02a21d7d927d27f18b539bcde976a52c58eda11138b03b6ba421 490 kind=1 cid=clo-0c4fe50045367574 capc=0 argc=1 arity=65
+leaf clo-0c4fe50045367574 0 "vs.base.net.bytes/HEX"
+leaf clo-0c4fe50045367574 1 "lookup-value"
+leaf clo-0c4fe50045367574 2 "charCodeAt"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

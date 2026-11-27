@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-f1-bindings
 source src/vs/macros.vs
 span sha256:8f1cf6a1c09eadce61594bb186262b1837c74ca2e3c60025587060c6137971df 776
-module fn fn.wasm sha256:928bc18e770d00765329163f5b359d72018531637a2a38f42b7edbed4c35cffc 2429 kind=1
+module fn fn.wasm sha256:ea28ef7cab65e7c4817ee418fe7b80792d6d16b7023c91a29363703bdb2ee497 2501 kind=1
 module clo-109b347aa4477c33 clo-109b347aa4477c33.wasm sha256:6ebbc3e6959b753bbdb0391934749e409d2aab91808be2ef4e0dc0a753c1b0f2 490 kind=1 cid=clo-109b347aa4477c33 capc=2 argc=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "clo-109b347aa4477c33"
@@ -22,4 +22,4 @@ inline vs.macros/-f1-put
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

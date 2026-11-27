@@ -1,9 +1,0 @@
-vs-record 1
-name vs.mmap/OP_EVICT
-source src/vs/mmap.vs
-span sha256:5516f7a18d6ee22072bf1aec74770780e9660650ca9c1f061984c1e911b854f0 26
-module value value.wasm sha256:35748c604e0e07f1af316bb390a0b480b6e4d7775ef1fb859a3cc65dd8a75d5d 454 kind=2
-leaf value 0 "vs.mmap/OP_EVICT"
-leaf value 1 "vs.core/rt-def-set!"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

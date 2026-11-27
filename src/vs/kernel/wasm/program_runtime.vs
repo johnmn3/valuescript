@@ -30827,9 +30827,9 @@
      ;; refused), -5 when x is no block or ctx is not a 128-byte string
      (wasm/defn pm_attest {:export "prog:vs.core/rt-attest!"} [x ctx mask]
        (wasm/when (wasm/<u x 65536) (wasm/return (cbox_i32 -5)))
-       (wasm/when (wasm/zero? (kernel/string_is_string ctx)) (wasm/return (cbox_i32 -5)))
-       (wasm/when (wasm/not= (kernel/string_length ctx) 128) (wasm/return (cbox_i32 -5)))   ;; EXTCID_ATTEST_SIZE
-       (cbox_i32 (kernel/seal_block_attested x (str_flat ctx) (uzp mask))))
+       (wasm/when (wasm/zero? (bytesp ctx)) (wasm/return (cbox_i32 -5)))
+       (wasm/when (wasm/not= (bytes_len ctx) 128) (wasm/return (cbox_i32 -5)))   ;; EXTCID_ATTEST_SIZE
+       (cbox_i32 (kernel/seal_block_attested x (bytes_flat ctx) (uzp mask))))
      ;; (vs.core/rt-root-stamp! x prev epoch spec-id evaluator) — attest.vs root_stamp over the atom root x: prev nil (genesis)
      ;; or the 32-byte digest it replaced (EXTCID_PREV_ROOT_SIZE), epoch a number, spec-id 32 bytes (EXTCID_SPEC_ID_SIZE),
      ;; evaluator 16 bytes (EXTCID_EVALUATOR_SIZE); its code (0 stamped · -1 an attested record · -2 not a root), -5 when x
@@ -30837,14 +30837,14 @@
      (wasm/defn pm_root_stamp {:export "prog:vs.core/rt-root-stamp!"} [x prev epoch sid ev]
        (wasm/when (wasm/<u x 65536) (wasm/return (cbox_i32 -5)))
        (wasm/when (wasm/zero? (nilp prev))
-         (wasm/when (wasm/zero? (kernel/string_is_string prev)) (wasm/return (cbox_i32 -5)))
-         (wasm/when (wasm/not= (kernel/string_length prev) 32) (wasm/return (cbox_i32 -5))))   ;; EXTCID_PREV_ROOT_SIZE
-       (wasm/when (wasm/zero? (kernel/string_is_string sid)) (wasm/return (cbox_i32 -5)))
-       (wasm/when (wasm/not= (kernel/string_length sid) 32) (wasm/return (cbox_i32 -5)))   ;; EXTCID_SPEC_ID_SIZE
-       (wasm/when (wasm/zero? (kernel/string_is_string ev)) (wasm/return (cbox_i32 -5)))
-       (wasm/when (wasm/not= (kernel/string_length ev) 16) (wasm/return (cbox_i32 -5)))   ;; EXTCID_EVALUATOR_SIZE
-       (cbox_i32 (kernel/root_stamp x (wasm/if (nilp prev) 0 (str_flat prev)) (wasm/i64-extend-i32-u (uzp epoch))
-                                    (str_flat sid) (str_flat ev))))
+         (wasm/when (wasm/zero? (bytesp prev)) (wasm/return (cbox_i32 -5)))
+         (wasm/when (wasm/not= (bytes_len prev) 32) (wasm/return (cbox_i32 -5))))   ;; EXTCID_PREV_ROOT_SIZE
+       (wasm/when (wasm/zero? (bytesp sid)) (wasm/return (cbox_i32 -5)))
+       (wasm/when (wasm/not= (bytes_len sid) 32) (wasm/return (cbox_i32 -5)))   ;; EXTCID_SPEC_ID_SIZE
+       (wasm/when (wasm/zero? (bytesp ev)) (wasm/return (cbox_i32 -5)))
+       (wasm/when (wasm/not= (bytes_len ev) 16) (wasm/return (cbox_i32 -5)))   ;; EXTCID_EVALUATOR_SIZE
+       (cbox_i32 (kernel/root_stamp x (wasm/if (nilp prev) 0 (bytes_flat prev)) (wasm/i64-extend-i32-u (uzp epoch))
+                                    (bytes_flat sid) (bytes_flat ev))))
      ;; (vs.core/rt-header-ext x) — x's own header bytes 64..255, the extension (attest.vs eve_hdr_ext), as a byte string;
      ;; nil when x is no block
      (wasm/defn pm_header_ext {:export "prog:vs.core/rt-header-ext"} [x]
@@ -31007,10 +31007,10 @@
      ;; verifier's reason code, negated — rt-check-canonical's codes)
      (wasm/defn pm_block_adopt {:export "prog:vs.core/rt-block-adopt!"} [img sha]
        (wasm/let [c 0 r 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string img)) (wasm/return (cbox_i32 -5)))
+         (wasm/when (wasm/zero? (bytesp img)) (wasm/return (cbox_i32 -5)))
          (wasm/set! c (pm_sha_bytes sha))
          (wasm/when (wasm/zero? c) (wasm/return (cbox_i32 -5)))
-         (wasm/set! r (kernel/eve_block_adopt (str_flat img) (kernel/string_length img) c))
+         (wasm/set! r (kernel/eve_block_adopt (bytes_flat img) (bytes_len img) c))
          (wasm/drop (kernel/free_block_off c))
          (cbox_i32 r)))
      ;; (vs.core/rt-block-lookup sha-hex) — the offset of the block adopted under sha, or nil
@@ -31102,16 +31102,16 @@
          (wasm/set! r (leaf_of_buf d k))
          (free_sized d cap)
          r))
-     ;; (vs.core/rt-b64-encode bytes) — the standard base64 text ('=' padded) of a byte string's bytes (kernel
+     ;; (vs.core/rt-b64-encode bytes) — the standard base64 text ('=' padded) of a byte string's or a binary's bytes (kernel
      ;; eve_page_b64_chunk over the string's flat bytes); nil for a value that is not a string
      (wasm/defn pm_b64_encode {:export "prog:vs.core/rt-b64-encode"} [b]
        (wasm/let [n 0 cap 0 d 0 k 0 r 0]
          (wasm/when (wasm/<u b 65536) (wasm/return 0))
-         (wasm/when (wasm/zero? (kernel/string_is_string b)) (wasm/return 0))
-         (wasm/set! n (kernel/string_length b))
+         (wasm/when (wasm/zero? (bytesp b)) (wasm/return 0))
+         (wasm/set! n (bytes_len b))
          (wasm/set! cap (wasm/+ (wasm/shl (wasm/div-u (wasm/+ n 2) 3) 2) 4))
          (wasm/set! d (alloc_sized cap))
-         (wasm/set! k (kernel/eve_page_b64_chunk (str_flat b) 0 n d))
+         (wasm/set! k (kernel/eve_page_b64_chunk (wasm/if (binp b) (wasm/+ b 24) (str_flat b)) 0 n d))   ;; U1b: a binary's bytes @24
          (wasm/set! r (leaf_of_buf d k))
          (free_sized d cap)
          r))
@@ -31431,10 +31431,17 @@
      ;; text that is not one slot.
      (wasm/defn pm_slot_value {:export "prog:vs.core/rt-slot-value"} [t]
        (wasm/let [s 0 n 0 r 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string t)) (wasm/return 0))
+         (wasm/when (wasm/zero? (bytesp t)) (wasm/return 0))
          (wasm/set! s (kernel/alloc_block 4))   ;; class 4, 64 B: one slot
          (wasm/when (wasm/< s 0) (oom_blk))
-         (wasm/set! n (kernel/eve_b64_decode (str_flat t) (kernel/string_length t) s 64))   ;; EXTCID_CORE
+         ;; U1b: a binary is the slot's 64 bytes themselves (no base64 hop); text is its base64, as before
+         (wasm/if (binp t)
+           (wasm/do
+             (wasm/set! n -1)
+             (wasm/when (wasm/= (bytes_len t) 64)
+               (wasm/memory-copy s (wasm/+ t 24) 64)
+               (wasm/set! n 64)))
+           (wasm/set! n (kernel/eve_b64_decode (str_flat t) (kernel/string_length t) s 64)))   ;; EXTCID_CORE
          (wasm/when (wasm/not= n 64)   ;; EXTCID_CORE
            (wasm/drop (kernel/free_block_off s))
            (wasm/return 0))
@@ -31696,60 +31703,89 @@
      ;;   rt-crypto-aead-seal key iv aad s   -> ciphertext ‖ tag (16 B), AES-256-GCM SP 800-38D (key 32 B, iv 12 B)
      ;;   rt-crypto-aead-open key iv aad c   -> the plaintext, or the 0 sentinel (nil) when the tag does not verify (or c is
      ;;                                         shorter than a tag): the buffer is untouched on a failed tag, no plaintext out
+     ;; U1b (the binary): the crypto rows take a byte string OR a binary (B1: STRING_LEAF's layout under its own CID, the
+     ;; count @16, the bytes @24 — read in place, as a leaf's), and answer in kind: binary data in, binary out
+     ;; (docs/chicory-selfhost/U1b-BYTE-STRINGS-INVENTORY.md, kernel rows). MEASURED before (inventory, read in source):
+     ;; rt-crypto-sha256 trapped (unreachable) on a binary — string_is_string refuses the binary's CID.
+     (wasm/defn- bytesp [x] (wasm/bit-or (kernel/string_is_string x) (binp x)))
+     (wasm/defn- bytes_len [x] (wasm/if (binp x) (wasm/i32-load x :offset 16) (kernel/string_length x)))
+     (wasm/defn- put_bytes [dst w x len]
+       (wasm/when (binp x)
+         (wasm/memory-copy (wasm/+ dst w) (wasm/+ x 24) len)
+         (wasm/return (wasm/+ w len)))
+       (put_str dst w x len))
+     (wasm/defn- bin_of_buf [buf len]
+       (wasm/let [r 0]
+         (wasm/set! r (bin_new len))
+         (wasm/memory-copy (wasm/+ r 24) buf len)
+         r))
+     (wasm/defn- out_of [x buf len] (wasm/if (binp x) (bin_of_buf buf len) (leaf_of_buf buf len)))
+     (wasm/defn- bytes_flat [x] (wasm/if (binp x) (wasm/+ x 24) (str_flat x)))
+     ;; a row's byte-string answer as a binary (one copy); nil and any non-string answer as they are
+     (wasm/defn- leaf_bin [x]
+       (wasm/when (wasm/<u x 65536) (wasm/return x))
+       (wasm/if (kernel/string_is_string x) (bin_of_buf (str_flat x) (kernel/string_length x)) x))
+     ;; U1b: the BINARY TWINS — the rows that answered a byte string, answering the binary (B1) of the same bytes
+     (wasm/defn pm_block_image_bin {:export "prog:vs.core/rt-block-image-bin"} [off] (leaf_bin (pm_block_image off)))
+     (wasm/defn pm_child_image_bin {:export "prog:vs.core/rt-child-image-bin"} [c] (leaf_bin (pm_child_image c)))
+     (wasm/defn pm_header_ext_bin {:export "prog:vs.core/rt-header-ext-bin"} [x] (leaf_bin (pm_header_ext x)))
+     (wasm/defn pm_block_text_bin {:export "prog:vs.core/rt-block-text-bin"} [off n] (leaf_bin (pm_block_text off n)))
+     (wasm/defn pm_b64_decode_bin {:export "prog:vs.core/rt-b64-decode-bin"} [t] (leaf_bin (pm_b64_decode t)))
+     (wasm/defn pm_slot_bin {:export "prog:vs.core/rt-slot-bin"} [v] (leaf_bin (pm_b64_decode (pm_slot_text v))))
      (wasm/defn rt_crypto_sha256 {:export "prog:vs.core/rt-crypto-sha256"} [s]
        (wasm/let [n 0 blk 0 msg 0 r 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/unreachable))
-         (wasm/set! n (kernel/string_length s))
+         (wasm/when (wasm/zero? (bytesp s)) (wasm/unreachable))
+         (wasm/set! n (bytes_len s))
          ;; the digest's 32 bytes: always a small staging block. The message is hashed IN PLACE when it is a STRING_LEAF (its
          ;; payload is contiguous @+24 and sha256 only reads it) — no copy, so a message past the 960 KB staging cut (a raw
          ;; region $free_sized cannot give back) claims nothing; any other string (a rope) is staged first.
          (wasm/set! blk (alloc_sized 32))
-         (wasm/if (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))
+         (wasm/if (wasm/bit-or (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918")) (binp s))
            (wasm/do
              (kernel/sha256 (wasm/+ s 24) n blk))
            (wasm/do
              (wasm/set! msg (alloc_sized (wasm/+ n 1)))
-             (wasm/drop (put_str msg 0 s n))
+             (wasm/drop (put_bytes msg 0 s n))
              (kernel/sha256 msg n blk)
              (free_sized msg (wasm/+ n 1))))
-         (wasm/set! r (leaf_of_buf blk 32))
+         (wasm/set! r (out_of s blk 32))
          (free_sized blk 32)
          r))
      ;; block: key [0,32) · round keys [32,272) · iv [272,288) · scratch [288,336) · data [336, 336+n)
      (wasm/defn rt_crypto_aes_ctr {:export "prog:vs.core/rt-crypto-aes-ctr"} [k v s]
        (wasm/let [n 0 blk 0 r 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string k)) (wasm/unreachable))
-         (wasm/when (wasm/zero? (kernel/string_is_string v)) (wasm/unreachable))
-         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/unreachable))
-         (wasm/when (wasm/not= (kernel/string_length k) 32) (wasm/unreachable))
-         (wasm/when (wasm/not= (kernel/string_length v) 16) (wasm/unreachable))
-         (wasm/set! n (kernel/string_length s))
+         (wasm/when (wasm/zero? (bytesp k)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp v)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp s)) (wasm/unreachable))
+         (wasm/when (wasm/not= (bytes_len k) 32) (wasm/unreachable))
+         (wasm/when (wasm/not= (bytes_len v) 16) (wasm/unreachable))
+         (wasm/set! n (bytes_len s))
          ;; staging in a claimed raw region (kernel/crypto_stage),
          ;; not a page block: aes is raw-memory and its buffers
          ;; must be raw regions (see alloc.vs crypto_stage).
          (wasm/set! blk (kernel/crypto_stage (wasm/+ n 336)))
          (wasm/when (wasm/< blk 0) (oom_blk))
-         (wasm/drop (put_str blk 0 k 32))
-         (wasm/drop (put_str blk 272 v 16))
-         (wasm/drop (put_str blk 336 s n))
+         (wasm/drop (put_bytes blk 0 k 32))
+         (wasm/drop (put_bytes blk 272 v 16))
+         (wasm/drop (put_bytes blk 336 s n))
          (wasm/when (wasm/not= (kernel/aes_expand_key blk (wasm/+ blk 32)) 1) (wasm/unreachable))
          (wasm/when (wasm/not= (kernel/aes_ctr_xor_iv (wasm/+ blk 32) (wasm/+ blk 272) (wasm/+ blk 336) n (wasm/+ blk 288)) 1)
            (wasm/unreachable))
-         (wasm/set! r (leaf_of_buf (wasm/+ blk 336) n))
+         (wasm/set! r (out_of s (wasm/+ blk 336) n))
          (kernel/crypto_stage_release (wasm/+ n 336))
          r))
      ;; block: gcm ctx [0,400) · key [400,432) · iv [432,448) · tag [448,464) · aad [464, 464+ap) (ap = aad length to 16) ·
      ;; data [464+ap, +n) · (seal) the tag again right after the data, so ciphertext ‖ tag is ONE contiguous run
      (wasm/defn rt_crypto_aead_seal {:export "prog:vs.core/rt-crypto-aead-seal"} [k iv aad s]
        (wasm/let [n 0 al 0 ap 0 blk 0 buf 0 r 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string k)) (wasm/unreachable))
-         (wasm/when (wasm/zero? (kernel/string_is_string iv)) (wasm/unreachable))
-         (wasm/when (wasm/zero? (kernel/string_is_string aad)) (wasm/unreachable))
-         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/unreachable))
-         (wasm/when (wasm/not= (kernel/string_length k) 32) (wasm/unreachable))
-         (wasm/when (wasm/not= (kernel/string_length iv) 12) (wasm/unreachable))
-         (wasm/set! n (kernel/string_length s))
-         (wasm/set! al (kernel/string_length aad))
+         (wasm/when (wasm/zero? (bytesp k)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp iv)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp aad)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp s)) (wasm/unreachable))
+         (wasm/when (wasm/not= (bytes_len k) 32) (wasm/unreachable))
+         (wasm/when (wasm/not= (bytes_len iv) 12) (wasm/unreachable))
+         (wasm/set! n (bytes_len s))
+         (wasm/set! al (bytes_len aad))
          (wasm/set! ap (wasm/bit-and (wasm/+ al 15) -16))
          ;; staging in a claimed raw region (kernel/crypto_stage),
          ;; not a page block: aes/gcm are raw-memory and their
@@ -31757,28 +31793,28 @@
          (wasm/set! blk (kernel/crypto_stage (wasm/+ (wasm/+ 480 ap) n)))
          (wasm/when (wasm/< blk 0) (oom_blk))
          (wasm/set! buf (wasm/+ (wasm/+ blk 464) ap))
-         (wasm/drop (put_str blk 400 k 32))
-         (wasm/drop (put_str blk 432 iv 12))
-         (wasm/drop (put_str blk 464 aad al))
-         (wasm/drop (put_str buf 0 s n))
+         (wasm/drop (put_bytes blk 400 k 32))
+         (wasm/drop (put_bytes blk 432 iv 12))
+         (wasm/drop (put_bytes blk 464 aad al))
+         (wasm/drop (put_bytes buf 0 s n))
          (wasm/when (wasm/not= (kernel/aes_gcm_init (wasm/+ blk 400) blk) 1) (wasm/unreachable))
          (wasm/when (wasm/not= (kernel/aes_gcm_encrypt blk (wasm/+ blk 432) (wasm/+ blk 464) al buf n (wasm/+ buf n)) 1)
            (wasm/unreachable))
-         (wasm/set! r (leaf_of_buf buf (wasm/+ n 16)))
+         (wasm/set! r (out_of s buf (wasm/+ n 16)))
          (kernel/crypto_stage_release (wasm/+ (wasm/+ 480 ap) n))
          r))
      (wasm/defn rt_crypto_aead_open {:export "prog:vs.core/rt-crypto-aead-open"} [k iv aad c]
        (wasm/let [sl 0 n 0 al 0 ap 0 blk 0 buf 0 st 0 r 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string k)) (wasm/unreachable))
-         (wasm/when (wasm/zero? (kernel/string_is_string iv)) (wasm/unreachable))
-         (wasm/when (wasm/zero? (kernel/string_is_string aad)) (wasm/unreachable))
-         (wasm/when (wasm/zero? (kernel/string_is_string c)) (wasm/unreachable))
-         (wasm/when (wasm/not= (kernel/string_length k) 32) (wasm/unreachable))
-         (wasm/when (wasm/not= (kernel/string_length iv) 12) (wasm/unreachable))
-         (wasm/set! sl (kernel/string_length c))
+         (wasm/when (wasm/zero? (bytesp k)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp iv)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp aad)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp c)) (wasm/unreachable))
+         (wasm/when (wasm/not= (bytes_len k) 32) (wasm/unreachable))
+         (wasm/when (wasm/not= (bytes_len iv) 12) (wasm/unreachable))
+         (wasm/set! sl (bytes_len c))
          (wasm/when (wasm/< sl 16) (wasm/return 0))
          (wasm/set! n (wasm/- sl 16))
-         (wasm/set! al (kernel/string_length aad))
+         (wasm/set! al (bytes_len aad))
          (wasm/set! ap (wasm/bit-and (wasm/+ al 15) -16))
          ;; staging in a claimed raw region (kernel/crypto_stage),
          ;; not a page block: aes/gcm are raw-memory and their
@@ -31786,14 +31822,14 @@
          (wasm/set! blk (kernel/crypto_stage (wasm/+ (wasm/+ 480 ap) n)))
          (wasm/when (wasm/< blk 0) (oom_blk))
          (wasm/set! buf (wasm/+ (wasm/+ blk 464) ap))
-         (wasm/drop (put_str blk 400 k 32))
-         (wasm/drop (put_str blk 432 iv 12))
-         (wasm/drop (put_str blk 464 aad al))
-         (wasm/drop (put_str buf 0 c sl))
+         (wasm/drop (put_bytes blk 400 k 32))
+         (wasm/drop (put_bytes blk 432 iv 12))
+         (wasm/drop (put_bytes blk 464 aad al))
+         (wasm/drop (put_bytes buf 0 c sl))
          (wasm/when (wasm/not= (kernel/aes_gcm_init (wasm/+ blk 400) blk) 1) (wasm/unreachable))
          (wasm/set! st (kernel/aes_gcm_decrypt blk (wasm/+ blk 432) (wasm/+ blk 464) al buf n (wasm/+ buf n)))
          (wasm/when (wasm/< st 0) (wasm/unreachable))
-         (wasm/when (wasm/= st 1) (wasm/set! r (leaf_of_buf buf n)))
+         (wasm/when (wasm/= st 1) (wasm/set! r (out_of c buf n)))
          (kernel/crypto_stage_release (wasm/+ (wasm/+ 480 ap) n))
          r))
      ;; ── CRYPTO boundary rows ── end
@@ -92615,6 +92651,21 @@
          (wasm/set! k (uzp i))
          (wasm/when (wasm/bit-or (wasm/< k 0) (wasm/>= k (wasm/i32-load x :offset 16))) (wasm/unreachable))
          (cbox_i32 (wasm/i32-load8-u (wasm/+ x (wasm/+ 24 k))))))
+     ;; (vs.core/rt-bin-sub x from to) — a new binary of bytes [from, to) of binary x, ONE copy of those bytes (U1b:
+     ;; without it a cut copied the whole binary to a string and cut that — vs.base.bin/slice). from and to clamped to
+     ;; [0, count]; to <= from answers the empty binary
+     (wasm/defn f1401f {:export "prog:vs.core/rt-bin-sub"} [x from to]
+       (wasm/let [n 0 a 0 z 0 r 0]
+         (wasm/when (wasm/zero? (binp x)) (pthrow_cast x) (wasm/unreachable))
+         (wasm/set! n (wasm/i32-load x :offset 16))
+         (wasm/set! a (uzp from))
+         (wasm/set! z (uzp to))
+         (wasm/when (wasm/< a 0) (wasm/set! a 0))
+         (wasm/when (wasm/> z n) (wasm/set! z n))
+         (wasm/when (wasm/<= z a) (wasm/return (bin_new 0)))
+         (wasm/set! r (bin_new (wasm/- z a)))
+         (wasm/memory-copy (wasm/+ r 24) (wasm/+ x (wasm/+ 24 a)) (wasm/- z a))
+         r))
      ;; 1 when string s (l bytes) may begin with a lone low surrogate: at least 3 bytes, the first 0xED
      (wasm/defn- ed_lead [s l]
        (wasm/when (wasm/<u l 3) (wasm/return 0))

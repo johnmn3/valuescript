@@ -1,0 +1,8 @@
+vs-record 1
+name clo-816382692ca8a404
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:cf60de7043d9d836f3c2729ae09fb57277e067a4c09531f94a3dc5498288e8a1 107
+module clo-816382692ca8a404 clo-816382692ca8a404.wasm sha256:5833b0977eeaa657605fa4c78c7855d2831ffa48269634b0338f232e4f99bdd0 650 kind=1 cid=clo-816382692ca8a404 capc=0 argc=6 arity=70
+leaf clo-816382692ca8a404 0 "eve.thread.pool/schedule*"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

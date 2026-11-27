@@ -1,0 +1,19 @@
+vs-record 1
+name clo-b02a8065f5ed46b3
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:3fcdbe37bffa2b58c97f792ffaebef36b1368a712616b8045addd1b7199cbac3 300
+module clo-b02a8065f5ed46b3 clo-b02a8065f5ed46b3.wasm sha256:dfee02fb62e36ebadeed260bbd82e39ef757d5d55e99c5c0e2c6de6c3819eda0 1087 kind=1 cid=clo-b02a8065f5ed46b3 capc=0 argc=1 arity=65
+leaf clo-b02a8065f5ed46b3 0 "\x02:shutdown"
+leaf clo-b02a8065f5ed46b3 1 "\x02:stopped"
+leaf clo-b02a8065f5ed46b3 2 "set"
+leaf clo-b02a8065f5ed46b3 3 "\x02:state"
+leaf clo-b02a8065f5ed46b3 4 "get"
+leaf clo-b02a8065f5ed46b3 5 "contains?"
+leaf clo-b02a8065f5ed46b3 6 "\x02:live"
+leaf clo-b02a8065f5ed46b3 7 "vs.core/num-le"
+leaf clo-b02a8065f5ed46b3 8 "\x02:timer"
+leaf clo-b02a8065f5ed46b3 9 "\x02:timer-done"
+leaf clo-b02a8065f5ed46b3 10 "\x02:terminated"
+leaf clo-b02a8065f5ed46b3 11 "assoc"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

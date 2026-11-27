@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/doseq-core
 source src/vs/macros.vs
 span sha256:61009e057229433d6b1da035043a7fac9717c8e8554955eb05b7f116628ad67d 226
-module fn fn.wasm sha256:fcc9b45cd3105dc9ecefffe27a693a5e08658b805fb592503c638922be656b3b 1400 kind=1
+module fn fn.wasm sha256:45d427bc166b0a765d022d032916d72d2aa9419a51a72cdbfe959dca43a76381 1424 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "doseq requires a vector of bindings"
@@ -22,4 +22,4 @@ inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-throw-err
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

@@ -1,0 +1,40 @@
+vs-record 1
+name eve.thread/qualify
+source vendor/eve/src/eve/thread.cljc
+span sha256:116ea30f4c20f7d85ca59286a03a3cc0ac04ab847bc06cfc9aac0ec09f925c51 712
+module meta meta.wasm sha256:a0407730f5afab24ad46ec7630daaf36adca63d503ecf81e14579b304bade34f 1071 kind=0
+module fn fn.wasm sha256:8c57707450f5db2e00793584a763ef662d3f4449d87fa460b47202ed09190229 958 kind=1 arity=66
+leaf meta 0 "eve.thread/qualify"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01qualify"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "body with every symbol that names a var here written fully qualified (eve.thread-host/var-symbol), so the runtime that evaluates\x0a   it resolves it whatever its own aliases; a local, and a symbol a vector in the body binds, is left alone."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01body"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "symbol?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-c8c4605dcb52fe90"
+leaf fn 3 "coll?"
+leaf fn 4 "seq"
+leaf fn 5 "tree-seq"
+leaf fn 6 "mapcat"
+leaf fn 7 "filter"
+leaf fn 8 "set"
+leaf fn 9 "identity"
+leaf fn 10 "map?"
+leaf fn 11 "keys"
+leaf fn 12 "clo-79b3405feada07bd"
+leaf fn 13 "clojure.walk/postwalk"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

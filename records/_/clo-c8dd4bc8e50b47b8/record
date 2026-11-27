@@ -1,0 +1,8 @@
+vs-record 1
+name clo-c8dd4bc8e50b47b8
+source vendor/eve/src/eve/bin.cljc
+span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
+module clo-c8dd4bc8e50b47b8 clo-c8dd4bc8e50b47b8.wasm sha256:d00ad797356e7ddac7cb7f2080e27186f1c0a1ea2d12167714be5a0dc6787ae5 427 kind=1 cid=clo-c8dd4bc8e50b47b8 capc=0 argc=1 arity=65
+leaf clo-c8dd4bc8e50b47b8 0 "#eve/Lines"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,12 @@
+assoc-in
+clojure.core/merge
+get
+list
+update
+vs.core/num-inc
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/expand-auto-thread-first

@@ -5090,3 +5090,223 @@ C7-STATUS 09:18 ET):
    Web Worker, no page errors, no failed requests.
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`, then CP27 as one unit (the 12:08 PM ET mailbox entry).
+
+## Nov 26, 1:38 PM ET — CP27 + CP28 LANDED on the branch (not yet merged): A1 vs.base.thread + the emitter item; TATWD item 1 (D59-ENQ)
+
+**CP27's pair:** builder `104bf354b44e36ff`, core `ab57762b8706d416` (`076fe23163`), 12:45–1:00 PM ET, over
+`claude/epic-gauss-plitax` @ `8cac599215` merged (`6cf6fc25e1`; C7's close-out `55f9ba5f1c`, A1 `8cac599215`, the
+emitter item `b03a3c934b`).
+
+- Records:
+  - the mesh port re-encoded, 81/81 KERNEL-ENCODE-PARITY equal (736 s);
+  - boot re-encoded, 484/484 equal;
+  - `src/vs/thread.vs`'s 35 records and 8 `clo-*` removed (the namespace moved to `src/vs/base/thread.vs`, an eve
+    family source) (`7aa81072cc`);
+  - core.vs and jit_wasm.vs harvested on `7c781f158d7e89af`, 231 s (`c753af6986`).
+    - The harvest needs the `vs/` layout (session-start.py's REPO is the tree's parent), so it was run through
+      `.work/dev-image/vs`. Its first run, without that layout, read `FileNotFoundError /home/user/vs/…`.
+- Records check after: stale 11, every one an eve family source's (eve.host, eve.process, eve.thread-host,
+  `vs.mmap/-answer!`).
+- byform-link CLEAN (sites 1082); **SPEED-GATE 4.59 against 4.58 s, 1.00, PASS**; install CLEAN.
+
+**CP28's pair (TATWD item 1, D59-ENQ):** builder `714580cf40b6f852`, core `b5546a12a685a459`, kernel
+`b131cc7434c28290` (was `2832f96e4d543d8e`), runtime `cba89232d69736b6` unchanged.
+
+- Carries Perf-B's `perfb/d59-enqueue` @ `30a6d50350`, tally.vs: `tl_enqueue_d` / `tl_enqueue_u0` pend a refused put,
+  not a queued one.
+  - Merged as `2cf0016e8e`: tally.vs plus C7-STATUS.md, nothing else (a branch merge where a cherry-pick was meant).
+- **Kernel leg** (1:07–1:14 PM ET):
+  - `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild`, fresh rebuild dir, window 160: 1820 bodies, 12 windows, 243 s;
+  - wat2wasm; census `ks_lowered` present (K1); 404,545 B, byte-equal to Perf-B's probe-pair kernel;
+  - runtime leg K1, 98 s, byte-identical.
+  - `kernel-provenance.json` rewritten for this kernel; it named CP15's `ad3b0e7f`, two kernels back.
+- byform-link CLEAN; **SPEED-GATE 4.52 against 4.89 s, 0.92, PASS**; install CLEAN (1:14–1:29 PM ET).
+- **Named tests,** one `vs test` over the seven files on the landed pair (459 s):
+  - `reduced_tag_tally`, `pmap_release`, `retire_oracle_seeds`, `d2_stream_alloc`, `wbuf_record`: PASS.
+  - `kcas_displaced_old` 11 passed, 1 failed, and `retire_oracle_pins` 30/1. Both are the same counts Perf-B read on
+    CP25 and on the fix pair, so they are pre-existing, not this change.
+
+**Not merged yet:** CP27's eve family (vs.base.thread and the stale four) is minted on the pair that carries every
+eve-source change: CP29 (THE LINE VIEW, TATWD item 3), then CP30 (the inspector's tip). Merging before that mint would
+leave every `vs.thread` program on the integration branch compiling eve from source. CP27 and CP28 merge with that
+mint's named tests.
+
+## Nov 26, 1:59 PM ET — CP29 LANDED on the branch (not yet merged): THE LINE VIEW (TATWD item 3, unit 1)
+
+**CP29's pair:** builder `1d19283100d96bcc`, core `557adfdef76c463e` (`0884555430`, over `95e861fe6f`), 1:42–1:58 PM
+ET. Kernel `b131cc7434c28290` and runtime `cba89232d69736b6` unchanged.
+
+- Carries Perf-B's `perfb/line-view` change `5bd2c466a2`, sources only (`851920fb06`). It adds a line cursor (kind 2)
+  in the xv view, `prog-h-lines-view` in core.vs, and `vs.interop/line-seq` answering the view for a non-stdin stream
+  or a text-mode BufferedReader.
+- core.vs was re-harvested on CP28's `714580cf`, 147 s (`fb484c25ac`). Perf-B's records were made on CP25's tree,
+  and core.vs had moved since.
+- interop.vs's half is an eve-closure source, so it was minted with the family (decision C, below).
+- byform-link CLEAN; **SPEED-GATE 4.27 against 4.21 s, 1.01, PASS**; install CLEAN.
+- Records check after: stale 13, every one the eve family's.
+
+## Nov 26, 2:28 PM ET — CP30 LANDED on the branch (not yet merged): the inspector's tip `ae9d0837c4`
+
+**CP30's pair:** builder `ff5e48959672d77b`, core `ddba74256421bac8` (`d589ffa595`, over `9516a1367b`), 2:11–2:28 PM
+ET. Kernel and runtime unchanged.
+
+- Carries the inspector's tip merged as `9e4db47d6e`, plus eve's line view re-vendored (`0e6a2351a6`, eve `37213957`,
+  merged `99e493bc69`). The tip covers:
+  - L9 http (`src/vs/base/http_server.vs`);
+  - L3a region;
+  - L10 dom;
+  - the L8 net renames;
+  - the facades;
+  - the program_runtime binary items `9bf8fe3593` / `e79c734c7f`;
+  - the front;
+  - the eve adapter moves.
+- The program_runtime port was re-encoded: census 3102/3102 written, KERNEL-ENCODE-PARITY 3102/3102 equal, 611 s
+  (`9516a1367b`).
+- byform-link CLEAN; **SPEED-GATE 4.37 against 4.42 s, 0.99, PASS**; install CLEAN.
+
+## Nov 26, 3:54–6:07 PM ET — the eve family on CP30's pair: the 237-source mint REFUSED; decision C minted (139 sources)
+
+- **The 237-source mint** (148 roots, `a76d0c8bf8`) was REFUSED:
+  - the one session ran out of slab at request 4,786 of 6,705, about 2.04 GB;
+  - eve.dataset's and eve.tensor's defprotocol forms answered "Wrong number of args (9)" (8 E rows).
+- **Coordinator decision C (4:14 PM ET):** the four roots now (`2694dd546b`). Their closure is 139 sources
+  (`011185f598`). B, the session's memory and the defprotocol defect, follows at the producers, then the 148 roots.
+- **The mint:** `toolchain/eve-mint`, the 139 sources on CP30's image, 4:23–5:4x PM ET: **session rc 0 · 4,444 s · V
+  4,100 · E 0**, ending at 26,993 pages. 6,784 records of the list's sources were replaced.
+- **The universe re-mint:** the builder of record moved to the largest minter (ff5e4895, 7,014 eve records). Per
+  CP20's ruling the universe was re-minted by `ff5e48959672d77b` (13 files, jobs 4, 365.4 s). After it:
+  **`RECORDS-CHECK: definitions 17711 · stale 0 · doubled 0`** (`04d7cbf8ee`).
+- **The bundle:** `eve.vsrb` 38,224,361 B. Installed alone: rc 0, L 9,050, ran-trapped 0, E 0 (79 s).
+
+## Nov 26, 7:10–8:45 PM ET — the landing lane's new seat: a fresh box, the image beside the pair, the named batch
+
+- **The box was rebuilt from the tree:**
+  - the toolchain: wasmtime 45.0.1, wabt 1.0.39;
+  - the C embedder (7 s);
+  - the native launcher (`aot/out/build`, 18 s), and the front's rebuild from its seed (680 s);
+  - the served stream (`--eve-stream-build`, 15 s: READY, 139 sources, 7,014 forms).
+- **The macro image beside the pair** (`0f019b08cb`):
+  - the `:redef` link of records `20fc0ff9d8c13bcf`: VALID, 18,294,265 B, sha `71726b2c6401f99d`, byte-equal to the
+    previous seat's image; 784 s;
+  - `valuescript-dev.key` reads `ff5e48959672d77b-20fc0ff9d8c13bcf`, checked by `d126ab3d8a`'s three readers;
+  - the inspector's tip `afc5995740` was merged here (`dd71f2931d`): the key check and the U1b items, no records.
+- **The named batch,** one `vs test` on the native front, 18 files, 8:18–8:45 PM ET: **`VS-TEST: files=18 pass=12
+  fail=0 walled=6`**.
+  - **PASS:**
+    - `cc_pool_01`;
+    - the line view's five (`d2_line_source`, `d2_stream_alloc`, `pkt_a4_lazy`, `pkt_a6d_runtime`, `pkt_c6_state`);
+    - `u1b_crypto_binary` 16/0;
+    - the U1b items: `tl_02b_coordinator_lifecycle` 41/0, `net_wire_dialect` 53/0, `net_snapshot` 63/0,
+      `net_graft` 39/0, `meter_input` 124/0.
+  - **WALLED, under C:**
+    - `scope_threads` and `future_join_hold`, at 300 s: they require `vs.thread`, whose `eve.thread` the four roots do
+      not serve;
+    - `u1_facades`, `blob_enc`, `u1b_blobs_bytes` and `reagami`, at 60 s: they wait on B's full mint (inspector, 6:24
+      PM).
+- **`check-mesh-hooks`:** `base/thread.vs` OK. core.vs FAILED with values=14, identical on zealous `d7f9f8b017` and
+  main `b14aafbcf9`: pre-existing, a core.vs defect queued.
+- **Warm `bin/vs -e '(+ 1 2)'`:** 3, rc 0, 0.99 s.
+- **Defect re-derived: core `deref` ignores a deftype's `clojure.lang.IDeref`.**
+  - `@(D. 42)` throws ClassCastException on CP30's pair (both engines) and on CP26's `7c781f158d7e89af`.
+  - eve.thread's Future is such a type, so `(vs.thread/deref (vs.thread/future 42))` throws.
+  - The fix (probe `prog-h-iface-method … "clojure.lang.IDeref" "deref"` before the last throw, and a new test
+    `deref_ideref_type_test.vs`) is queued for the next landing's change list.
+- **Correction, `eve.thread` the fifth root:** the 7:15 PM call (eve.thread rides B) walled A1's own tests.
+- **Lost time, owned:** the first five-root mint (8:45 PM ET) was stopped at 9:15 PM by this session's 30-minute
+  default background limit, at request 2,952 of 4,309 with 0 E: about 30 minutes lost.
+
+## Nov 26, 9:16–11:22 PM ET — `eve.thread` the fifth root: 146 sources minted on CP30's pair; the image re-keyed
+
+- **The mint:** `toolchain/eve-mint` over the 146 sources, CP30's image `ff5e48959672d77b-20fc0ff9d8c13bcf`, 9:16–10:57
+  PM ET: **session rc 0 · 5,981 s · V 4,445 · E 0**, peak 28,785 pages.
+  - Every record of C's 139 sources came back byte-identical; eve.thread's records are new.
+  - **`RECORDS-CHECK: definitions 18390 · stale 0 · doubled 0`** (`1a6c86d5e2`).
+- **The image beside the pair, re-keyed** to `ff5e48959672d77b-7e72ac01f1a2e23a` (`efeb80434e`): the new tree's link
+  stream is byte-identical (7,507 files) to the one the image `71726b2c6401f99d` was linked from.
+- **The served stream:** READY · sources 146 · namespaces 146 · macros 77 · forms 7,693 (16 s).
+- **One `vs test`,** native front, 11:00–11:22 PM ET: **`files=15 pass=13 fail=0 walled=2`**.
+  - **PASS:**
+    - `scope_threads` 14/0 (walled on the four roots); `cc_pool_01`; `u1b_crypto_binary` 16/0;
+    - the inspector's batch 2 (`6ddf65e845`, merged `bfab3b4083`): `attestation`, `attestation_branches`,
+      `eve_wire`, `meter_input`, `net/s3_sign`, `net_graft`, `net_snapshot`, `net_wire_dialect`,
+      `tl_02b_coordinator_lifecycle`, `tl_02c_coordinator_cas`.
+  - **WALLED:** `u1_facades` (eve.http, eve.net.wire, eve.region: waits on B) and `future_join_hold` (below).
+- **`future_join_hold`: correct, but a compile-time regression.**
+  - PASS 9/0 in 7 min 29 s with a 900 s bound (wasmtime leg). Its marker is 300 s; zealous's pair gives 9/0 in 12 s.
+  - Cause: `src/vs/thread.vs` defines five macros (`with-pool`, `deftask`, `defconveyed`, `tfn`, `=>>`), so
+    `eve_stream_decide` sends every `vs.thread` program to THE SESSION route and links the whole served stream
+    (30.6 MB).
+  - The fix is at the facade, or in the front's route decision; no records. Posted to the coordinator and the
+    inspector, 12:06 AM ET.
+
+## Nov 27, 1:25 AM ET — CP31 LANDED on pair `131ed7d6ff5ae111`: TATWD units 3–6, the speed gate's workload, the core `deref` fix, the live emitter's `d-cx-keep-all` guard, `rt-bin-sub`
+
+**CP31's pair:** builder `131ed7d6ff5ae111`, core `5cfd50769667d4eb` (`3c07eb6c18`, over `8a529c97bb`), 1:11–1:25 AM
+ET. Kernel `b131cc7434c28290` and runtime `cba89232d69736b6` unchanged.
+
+- **The change list (frozen 12:50 AM ET),** composed from each item's own source and test diffs:
+  - Perf-B `perfb/lazy-carry` `e2fab16ce8`, `perfb/int-door` `370f7d2bea` and `perfb/lazy-bare` `1621811b35`;
+  - the core `deref` fix;
+  - `vs.wasm.backend/d-cx-keep-all` guarded by `w5-hold-mt?` (the pair's emitter's half of `b03a3c934b`);
+  - the inspector's `rt-bin-sub` row.
+- **Records:**
+  - core.vs, jit_wasm.vs and wasm/backend.vs harvested through THE SESSION on CP30's builder (9 min 12 s, 176
+    records).
+  - program_runtime re-encoded per defn: census k1 3103 written, 0 refused; dsl-emit 3104/3104;
+    **KERNEL-ENCODE-PARITY 3103/3103 equal**; kernel-records. The census took 1,825 s (one defn a process).
+  - **`RECORDS-CHECK: definitions 18428 · stale 0 · doubled 0`** (`8a529c97bb`).
+- **byform-link CLEAN, 576 s:** VALID 18,009,970 B; unresolved callees sites 1104 CLEAN; arm check CLEAN.
+- **byform-land, 259 s:** the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both; **SPEED-GATE 1.42 s
+  against CP30's 5.97 s, ratio 0.24, PASS**.
+- The nine files copied; `check-unresolved-callees` CLEAN.
+- **The macro image beside the pair:** `0b5ca7d921d7e050`, key `131ed7d6ff5ae111-1c30cedadf2fb009` (`8e50be7d61`), 807 s.
+- **Named tests,** one `vs test`, native front: **`files=37 pass=36 fail=0 walled=1`**.
+  - **PASS:**
+    - Perf-B's lists for units 3–6 and int-door;
+    - the four new files (`int_loop_door`, `var_array_read`, `bit_let`, `charcode_operand`);
+    - `deref_ideref_type`.
+  - **`lazy_atom`** walled at its 60 s compile (it requires `vs.thread`: the facade's compile-time regression). With a
+    900 s bound for that one measurement: PASS 37/0 in 14 min.
+- **The broker** (atom.broker `fb292bbe9`):
+  - compile rc 0, 31.3 MB; on CP30 it was refused at record 13614 (i64 into `r.cy`);
+  - `wasm-validate --enable-threads --enable-exceptions --enable-multi-memory` OK;
+  - **`broker_sim_rows`: `RESULT: 39 passed, 0 failed`**.
+- **Not closed by CP31: `(vs.thread/deref (vs.thread/future 42))` still throws.**
+  - The core fix answers a VS deftype's `clojure.lang.IDeref`.
+  - eve's VS types adapter (`adapters/types/vs/src/eve/types.vs` `host-type`, via `proto_map.cljc:377`) translates
+    eve.thread's `Future` onto eve.core's `IDeref` protocol (`-deref`). eve.thread's `deref` calls
+    `(clojure.core/deref f)`, which on VS does not reach that protocol.
+  - That half is eve's (a vendored source and the eve family's records), handed to the inspector.
+- **Toby's stream-1 defect re-derived on CP30:** the whole-file session of `program_runtime.vs` runs out of slab in
+  58.8 s (rc 134). It is B's session-memory half. No landing needs that route: kernel ports re-encode per defn, as CP31
+  just did.
+
+## Nov 27, 7:35 AM ET — CP32 LANDED on pair `7f54f5677572151f`: perfb/fuse-ab @ `16bf3754a4`
+
+**CP32's pair:** builder `7f54f5677572151f`, core `116586712d2187a8` (`4a6bd9dd9f`, over `8c33a32c7c`), 7:23–7:35 AM
+ET. Kernel `b131cc7434c28290` and runtime `cba89232d69736b6` unchanged.
+
+- **The change list (frozen 7:12 AM ET):** `perfb/fuse-ab` @ `16bf3754a4` alone, its net source and test diff past
+  `1621811b35`. It brings:
+  - Profiles A + B onto F1's canonical site;
+  - the hook walks;
+  - the rung arms;
+  - C9's fused slice and its frame-local env;
+  - two new tests.
+  - The branch's later tip `6afdaedd34` was not handed over, so it was not taken.
+- **Records:** the five files harvested through THE SESSION on CP31's builder (18 min 39 s, 800 records; 17,412
+  `built/` stamp renames from the changed core macros). **`RECORDS-CHECK: definitions 18454 · stale 0 · doubled 0`**
+  (`8c33a32c7c`).
+- **byform-link CLEAN, 426 s:** VALID 18,266,528 B; unresolved callees sites 1104 CLEAN; arm check CLEAN.
+- **byform-land, 283 s:** the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both; **SPEED-GATE 0.55 s
+  against CP31's 0.55 s, 1.00 PASS**.
+- `check-unresolved-callees` CLEAN (132 s).
+- **The macro image beside the pair:** `4184a5d40c36c192`, key `7f54f5677572151f-dcdf886362bd2dc4` (`18ba3b4153`), 849 s.
+- **Named tests,** one `vs test`, native front, `VS_TEST_TIMEOUT=600` as handed over: **`files=9 pass=9 fail=0
+  walled=0`**.
+  - `auto_par_scan` 48, `c9_fused_slice` 26, `comp_transducers` 6, `fold_fusion` 163, `fold_site` 30,
+    `fuse_profiles` 28, `injest_edge_cases` 35, `injest` 37, `tl_04b_fusion_equals_unfused` 22.
+  - The museum (`refs.tsv`) is Perf-B's harness, not in this tree. Its receipts stand as Perf-B's on pair 12ed860e,
+    the same source tree.
+- **Lost time, owned (the turn before CP32):** no work and no post from 2:58 to 7:02 AM ET. The lane's turn ended with
+  nothing in flight to wake it.

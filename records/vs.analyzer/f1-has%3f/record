@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-has?
 source src/vs/analyzer.vs
-span sha256:d5b9daf5b963769cc0cfcc242ef34f52798bd2ee0fa12ec31b205d4542c0f5f5 1221
-module fn fn.wasm sha256:5d1b6e53fabdce7cb2d5eea2f1a43b7ff2898e14e476c3fdc965b951a5905f7a 3992 kind=1
+span sha256:ccefec27ba673d3b5b31e479b419567470ba37ff5621729a88c11a8bb5e08f3d 1089
+module fn fn.wasm sha256:e7511a1b126d1bbc01ca44f8aa662cea296d8df42bf8ec46c83d0adb1af5c6e0 3566 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "->>"
@@ -14,10 +14,7 @@ leaf fn 7 "vs.analyzer/f1-has?"
 leaf fn 8 "reduce"
 leaf fn 9 "transduce"
 leaf fn 10 "into"
-leaf fn 11 "some"
-leaf fn 12 "count"
-leaf fn 13 "first"
-leaf fn 14 "vs.analyzer/auto-walk-skip-head?"
-leaf fn 15 "comment"
+leaf fn 11 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 12 "comment"
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

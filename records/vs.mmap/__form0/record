@@ -1,7 +1,0 @@
-vs-record 1
-name vs.mmap/__form0
-source src/vs/mmap.vs
-span sha256:ffa654d9e837d9c19b5783b79873385481cbff2073437f94ff4982d5509c742f 4269
-module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
-layout none
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

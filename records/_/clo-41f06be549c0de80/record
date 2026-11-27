@@ -1,0 +1,14 @@
+vs-record 1
+name clo-41f06be549c0de80
+source vendor/eve/src/eve/thread.cljc
+span sha256:8d349ce27f67861b35d1f3a3fb9f984f9ebdd77d013f663fffd6721d38fedd61 200
+module clo-41f06be549c0de80 clo-41f06be549c0de80.wasm sha256:06e8f84a4fed09ad7b4d77e932326c3137ed3b371fc392c3665c27c180dae0bb 552 kind=1 cid=clo-41f06be549c0de80 capc=0 argc=1 arity=65
+leaf clo-41f06be549c0de80 0 "\x01eve.thread\x00tfn"
+leaf clo-41f06be549c0de80 1 "list"
+leaf clo-41f06be549c0de80 2 "vector"
+leaf clo-41f06be549c0de80 3 "lookup-value"
+leaf clo-41f06be549c0de80 4 "concat"
+leaf clo-41f06be549c0de80 5 "seq"
+leaf clo-41f06be549c0de80 6 "apply"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

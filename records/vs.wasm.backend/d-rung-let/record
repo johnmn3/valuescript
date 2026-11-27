@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-let
 source src/vs/wasm/backend.vs
 span sha256:0ab0b3cf28eb0c6fc4a5b4e7ea89406ad77ff500e52fbb560a757aa4617d1448 712
-module fn fn.wasm sha256:a523361c41037417865a335f00ec9418268228191541d6f2a93da9efdda3f01d 1625 kind=1
+module fn fn.wasm sha256:fc917ff89eed9ba1ac2be23ed29bf2be6d808dc3f9a7505bf3d2558b73972be1 1662 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -35,4 +35,4 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/lsym
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

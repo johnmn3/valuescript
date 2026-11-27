@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.cell/thread-pools
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:850f133205affc37f21e073643244f805b084a82261a532148e8a0236100da9d 32
+module value value.wasm sha256:ea098ae7ffa9129474801326ad33059b486be4ca5e7c0ad618e2f50ec2c2446b 626 kind=2
+module meta meta.wasm sha256:ae33bc5717f5dda570f4a39a2e86c9c9e4b2d2c78a58a583e751029ae37494d4 493 kind=0
+leaf value 0 "eve.thread.cell/thread-pools"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.cell/thread-pools"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

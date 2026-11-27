@@ -1,0 +1,13 @@
+vs-record 1
+name java.io.IOException/__form1
+source src/java/io/IOException.vs
+span sha256:32b944d5a7207241e5ac1d6a74e427c32f68042d3ec3a627cecff4fa47bd64fe 87
+module meta meta.wasm sha256:54c17d4f85eca0b9626b1cb4344bb9164ee6e8c19988ec12f5695c71ec9d9e51 552 kind=0
+leaf meta 0 "java.io.IOException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Exception"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,29 @@
+vs-record 1
+name eve.thread.cell/deregister-waiter!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:d8be72e7294f01e6ec90c0f80bee538cc6ba40b1051e6d8afc249ea7fe11a574 133
+module meta meta.wasm sha256:31db0860c957495358305934237f6375b5789d70ffd96f86140f62e24bb24a13 822 kind=0
+module fn fn.wasm sha256:cd3a6a39c283daaddfe228ad5891304e263a3680e3955e19b8b9f8732e5661aa 920 kind=1 arity=66
+leaf meta 0 "eve.thread.cell/deregister-waiter!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deregister-waiter!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "\x01addr"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-5d82881608836dcc"
+leaf fn 1 "deref"
+leaf fn 2 "compare-and-set!"
+leaf fn 3 "some?"
+inline eve.thread.cell/cas!
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

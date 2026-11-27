@@ -30,7 +30,7 @@ b0+468 2 8 33 9 122
 b0+472 2 7 18 10 69 vs.analyzer/accumulator-3
 b0+474 2 10 55 10 67
 b0+506 2 10 33 10 68 vs.analyzer/cljs-for-coll
-b0+1113 2 7 18 10 69 vs.analyzer/accumulator-3
-b0+1137 2 7 7 10 70
-b0+1141 2 2 3 10 72
-b0+1142 0 0 0 0 0
+b0+1137 2 7 18 10 69 vs.analyzer/accumulator-3
+b0+1161 2 7 7 10 70
+b0+1165 2 2 3 10 72
+b0+1166 0 0 0 0 0

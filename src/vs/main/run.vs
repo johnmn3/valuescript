@@ -924,9 +924,6 @@
                    (edit-host-argv ctx {:edit wasm :file abs :options options})))]
       (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
 
-(defn- on-path? [ctx exe]
-  (some (fn [d] (fs/file? (str d "/" exe))) (remove (fn [d] (= d "")) (str/split (or (env ctx "PATH") "") #":"))))
-
 (defn inspect-program
   "inspect_program: the dashboard (inspect/dashboard.vs) linked, once per key, into the edit cache; its path."
   [ctx]
@@ -939,27 +936,55 @@
     (edit-compile ctx src "inspect" "vs inspect: compiling the dashboard"
                   (str "edit: the editor did not compile (" src ")"))))
 
+(defn- inspect-broker
+  "the atom broker program the simulator runs (atom.broker's broker/main.vs — the same program as on Cloudflare):
+   VS_INSPECT_BROKER, else the atom.broker checkout beside <vsroot>; [main.vs its-source-root] or nil"
+  [ctx]
+  (let [m (or (env ctx "VS_INSPECT_BROKER")
+              (str (fs/dirname (:vsroot ctx)) "/atom.broker/atom-broker/services/atom-broker/src/broker/main.vs"))]
+    (when (fs/file? m) [m (fs/dirname (fs/dirname m))])))
+
 (defn inspect-run
-  "cli_inspect: check env, bb on PATH, dashboard and host compiled (inspect-program / edit-compile), then the host —
-   inspect/launch.vs on the native launcher with the bridge on, `/` preopened: <vsroot> <dashboard.wasm> <port>
-   [--open] — with VS_BIN the native `vs` unless set; the host's exit code."
+  "cli_inspect: `vs inspect` — the SIMULATOR (INSPECT-SIMULATOR-PLAN U6, John 2026-11-26: \"vs inspect is a simulator
+   launcher … pure vs … an atom broker, a blob broker, and one or more runtimes hosting threads\"; no bb, no Python):
+   check env; compile the dashboard, its host (inspect/launch.vs) and the simulator's programs — inspect/cf_sim.vs (the
+   Cloudflare side: Worker and Durable Objects), inspect/blob_broker.vs (the object store), inspect/thread_runtime.vs
+   (a thread runtime), and atom.broker's broker program (inspect-broker) with its source root on the library roots —
+   each once per key (edit-compile); then the host on the native launcher with the bridge on, `/` preopened:
+   <vsroot> <dashboard.wasm> <port> [--open], the simulator's programs in its environment (VS_INSPECT_CF_SIM,
+   VS_INSPECT_BLOB, VS_INSPECT_THREAD, VS_INSPECT_BROKER_WASM, VS_AOT) and VS_BIN the native `vs` unless set; the host's
+   exit code."
   [ctx options]
   (let [root (:vsroot ctx)
         dash (str root "/inspect/dashboard.vs")
-        hsrc (str root "/inspect/launch.vs")]
+        hsrc (str root "/inspect/launch.vs")
+        sim (fn [n] (str root "/inspect/" n ".vs"))
+        brk (inspect-broker ctx)]
     (b/check-env* ctx)
     (cond
-      (not (on-path? ctx "bb")) (die "inspect: babashka (bb) absent — the local network runs on it (https://babashka.org)" 4)
       (not (fs/file? dash)) (die (str "inspect: the dashboard's program is absent: " dash) 3)
       (not (fs/file? hsrc)) (die (str "inspect: the dashboard's host is absent: " hsrc) 3)
+      (nil? brk) (die (str "inspect: the atom broker's program is absent — set VS_INSPECT_BROKER to atom.broker's "
+                           "atom-broker/services/atom-broker/src/broker/main.vs") 3)
       :else
       (let [wasm (inspect-program ctx)
             host (edit-compile ctx hsrc "inspect-host" "vs inspect: compiling the dashboard's host"
                                (str "inspect: the dashboard's host did not compile (" hsrc ")"))
+            prog (fn [n say] (edit-compile ctx (sim n) (str "inspect-" n) say
+                                           (str "inspect: the simulator's " n " did not compile (" (sim n) ")")))
+            cf (prog "cf_sim" "vs inspect: compiling the simulator's Cloudflare side")
+            blob (prog "blob_broker" "vs inspect: compiling the simulator's blob broker")
+            thr (prog "thread_runtime" "vs inspect: compiling the simulator's thread runtime")
+            bw (edit-compile (c/with-env ctx "VS_LIB_ROOTS" (second brk)) (first brk) "inspect-broker"
+                             "vs inspect: compiling the atom broker"
+                             (str "inspect: the atom broker did not compile (" (first brk) ")"))
             argv (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" host root wasm (or (:port options) "0")]
                        (if (:no-open options) [] ["--open"]))]
         (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit
-                                 :env {"VS_BIN" (or (env ctx "VS_BIN") (str (fs/dirname (b/aot ctx)) "/vs"))}}))))))
+                                 :env {"VS_BIN" (or (env ctx "VS_BIN") (str (fs/dirname (b/aot ctx)) "/vs"))
+                                       "VS_AOT" (b/aot ctx)
+                                       "VS_INSPECT_CF_SIM" cf "VS_INSPECT_BLOB" blob "VS_INSPECT_THREAD" thr
+                                       "VS_INSPECT_BROKER_WASM" bw}}))))))
 
 (defn repl-run
   "launch_repl: compile repl/host.vs and repl/repl.vs (or VS_REPL_ENGINE) into <cache>/vs-edit and exec the REPL host

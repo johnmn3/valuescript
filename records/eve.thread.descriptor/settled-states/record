@@ -1,0 +1,17 @@
+vs-record 1
+name eve.thread.descriptor/settled-states
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:6796c3720d655967c97e6ed37bfd2c686ada3b3d3c9527f5629bd50439700577 48
+module value value.wasm sha256:a35f72b95cbb7d4052d8fdfaa6676ae6f79f7bb32d8fb38bae4e122c4c6bce55 540 kind=2
+module meta meta.wasm sha256:fdf0c5c7cc2db4b8cda81dea8e84328bebae667e59715658ce96b3a8e840948b 501 kind=0
+leaf value 0 "eve.thread.descriptor/settled-states"
+leaf value 1 "\x02:done"
+leaf value 2 "\x02:failed"
+leaf value 3 "\x02:cancelled"
+leaf value 4 "set"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.descriptor/settled-states"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

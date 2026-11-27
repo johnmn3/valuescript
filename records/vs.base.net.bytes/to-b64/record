@@ -1,0 +1,22 @@
+vs-record 1
+name vs.base.net.bytes/to-b64
+source src/vs/base/net/bytes.vs
+span sha256:85144c7cfd8ebb230a607f5915e401616c36a52761d2dd300688ed32f9e7c855 562
+order 1000000
+module fn fn.wasm sha256:c66ea366f37495e2f8e70bd56aa1f0ea14872ef79936163f7a20db8db5f01b82 1084 kind=1 arity=65
+leaf fn 0 "vs.base.net.bytes/len"
+leaf fn 1 "identity"
+leaf fn 2 "number-zero?"
+leaf fn 3 ""
+leaf fn 4 "vs.base.net.bytes/ENC-SLICE"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.base.net.bytes/slice-b64"
+leaf fn 7 "clo-e1a9d8ac7a8ad609"
+leaf fn 8 "range"
+leaf fn 9 "mapv"
+leaf fn 10 "vector?"
+leaf fn 11 "vec"
+leaf fn 12 "count"
+leaf fn 13 "vs.base.net.bytes/join-range"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

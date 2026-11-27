@@ -1,0 +1,37 @@
+vs-record 1
+name eve.thread.pool/thread-opts
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:5493333591567d83a7974ad6300771f5ebd78236efd6e4119a8a730a9f91c79d 195
+module meta meta.wasm sha256:def4d188d349d6ae300efa8d49f645c1164c2852f4327f2a0eb9b597c832796b 788 kind=0
+module fn fn.wasm sha256:9cce84e6601c824eece5ec2cc1729c1d36aede03acfcaa22ba77b3cdd09165ed 720 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/thread-opts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thread-opts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:opts"
+leaf fn 1 "get"
+leaf fn 2 "\x02:name"
+leaf fn 3 "eve-"
+leaf fn 4 "name"
+leaf fn 5 "str"
+leaf fn 6 "\x02:kind"
+leaf fn 7 "\x02:requires"
+leaf fn 8 "\x01eve.thread.pool"
+leaf fn 9 "eve.thread.pool/task-namespaces"
+leaf fn 10 "concat"
+leaf fn 11 "distinct"
+leaf fn 12 "vec"
+leaf fn 13 "vs.core/rt-kvmap-own"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

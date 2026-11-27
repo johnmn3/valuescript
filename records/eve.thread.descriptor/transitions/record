@@ -1,0 +1,37 @@
+vs-record 1
+name eve.thread.descriptor/transitions
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:9cdf7037e57b3b9a6d5b756fadcb9d785e493e8036267bbadb7bb0716fcfb755 413
+module value value.wasm sha256:f3f6260dc7f008cdda9f41dd2a58ebce35429ed48aab33566cb3964980c7045e 866 kind=2
+module meta meta.wasm sha256:9b6395304d46ab53d9270eb9135bf0752bf186521f1a5d52abf0d230b9e71366 760 kind=0
+leaf value 0 "eve.thread.descriptor/transitions"
+leaf value 1 "\x02:queued"
+leaf value 2 "\x02:running"
+leaf value 3 "\x02:cancelled"
+leaf value 4 "\x02:blocked"
+leaf value 5 "\x02:done"
+leaf value 6 "\x02:failed"
+leaf value 7 "\x02:submit"
+leaf value 8 "\x02:claim"
+leaf value 9 "\x02:cancel"
+leaf value 10 "\x02:block"
+leaf value 11 "\x02:unblock"
+leaf value 12 "\x02:complete"
+leaf value 13 "\x02:adopt"
+leaf value 14 "zipmap"
+leaf value 15 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.descriptor/transitions"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transitions"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[from to] \xe2\x86\x92 the operation that may make the move (P\xc2\xa75.4)."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

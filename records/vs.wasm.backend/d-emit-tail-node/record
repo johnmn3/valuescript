@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-tail-node
 source src/vs/wasm/backend.vs
 span sha256:123cb4b469cc3c2f81e885801e4eb46b9e7426dd87d1c2bb43ac08e553a0e1d8 3547
-module fn fn.wasm sha256:9f8fc49b0fffb8b63fff877cb012f89c15a0acf59dd7fd8fa0fbaecaa8a087a0 7095 kind=1
+module fn fn.wasm sha256:1ef5f61524b7c661c8dcc53be6da947f61488cbd8ae637ef85af9997dc1b0e1f 7132 kind=1
 module clo-fab6dda282d9433d clo-fab6dda282d9433d.wasm sha256:6d5db87c1b27d8fbdd0660c72dbd73377e47bc6cb40054d2436ce677786c0c34 506 kind=1 cid=clo-fab6dda282d9433d capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
@@ -100,4 +100,4 @@ inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/d-tail-release
 inline vs.wasm.backend/lsym
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

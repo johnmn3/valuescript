@@ -1,0 +1,37 @@
+vs-record 1
+name eve.thread.fold/with-call-bindings
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:af8b42918e1ba25ddbe76fdcf3a06ab21d30753190770cbba722b78316fb0858 319
+module meta meta.wasm sha256:0a21019e41ff0796e5b20b0579618a3b04a0a61b029caa2504004c47b996492c 1120 kind=0
+module fn fn.wasm sha256:08cbd068503d8437c8951867677981ac6e8fd8a7f64f1a2bbc249b84e7f25dd4 795 kind=1 arity=66
+leaf meta 0 "eve.thread.fold/with-call-bindings"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-call-bindings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "f run with the bindings of the call: the host's frame (threads of one heap capture it at submission) and the\x0a   declared conveyed vars' values (data work captures those at submission)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x01frame"
+leaf meta 13 "\x01conveyed"
+leaf meta 14 "zipmap"
+leaf meta 15 "\x01f"
+leaf meta 16 "\x02:private"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:frame"
+leaf fn 3 "get"
+leaf fn 4 "\x02:conveyed"
+leaf fn 5 "identity"
+leaf fn 6 "clo-784beeee462d256a"
+leaf fn 7 "with-bindings*"
+inline eve.thread-host/call-with-frame
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

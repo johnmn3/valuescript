@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-walk-top
 source src/vs/analyzer.vs
 span sha256:67d680fc823b4923f46f7215e4c5a3ca999fc0496f87395081f036110f83983f 1836
-module fn fn.wasm sha256:b1f26af469d286b9ae8e5546515b653dc2972239f680dc7e281b00bdc6b2700c 5063 kind=1
+module fn fn.wasm sha256:6a447ad2665183862104be3532d80b6f527af552f4a49a4adce80f94be02597c 5231 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/make-vector"
 leaf fn 2 "vs.analyzer/agg-emit-names-ok?"
@@ -46,4 +46,4 @@ inline vs.analyzer/agg-macro-heads
 inline vs.analyzer/agg-trace!
 inline vs.analyzer/f1-locals0
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

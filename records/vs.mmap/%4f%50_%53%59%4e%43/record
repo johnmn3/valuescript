@@ -1,9 +1,0 @@
-vs-record 1
-name vs.mmap/OP_SYNC
-source src/vs/mmap.vs
-span sha256:fc63c43e885926de395a5617568273f4d33ef49bf1f6f2812e41f27230349e45 26
-module value value.wasm sha256:3c56f2bbfb1be244f6751b5113fd1414a781d4ada1179d0f32a77b851b8eb14f 453 kind=2
-leaf value 0 "vs.mmap/OP_SYNC"
-leaf value 1 "vs.core/rt-def-set!"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

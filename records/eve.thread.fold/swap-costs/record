@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.fold/swap-costs
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:7d35ea35257682a8c9f9e64f996b1ecf190c9890fdd23428dc84c1c034c33102 30
+module value value.wasm sha256:29e1f0f33a5b7946f84fdf477507177840f995d5449bc8970368c7c33930f5a2 624 kind=2
+module meta meta.wasm sha256:37748d12de96b806e70471b8d3eb262da79636e7d0ef1f07a1319e92814ea983 491 kind=0
+leaf value 0 "eve.thread.fold/swap-costs"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.fold/swap-costs"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -131,7 +131,7 @@
               (when (some? m) {:entry entry :params m})))
           compiled)))
 
-(defn- -byte [s i] (int (nth s i)))
+(defn- -byte [s i] (.charCodeAt s i))   ; a byte: nth reads a UTF-16 char under B1, the loop bounds count bytes
 
 (defn- -digit? [s n j] (and (< j n) (let [b (-byte s j)] (and (>= b 48) (<= b 57)))))
 

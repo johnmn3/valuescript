@@ -1,0 +1,28 @@
+vs-record 1
+name java.io.BufferedReader/read1-buffered
+source src/java/io/BufferedReader.vs
+span sha256:8988fc4660884f565f873b3fc956fef143bdf671ee951b4dbc0e6ea7a47fad87 626
+order 1000000
+module fn fn.wasm sha256:ab9bc79aa459a06f2d1b0daa5279f36b9ea344049de952f9df9e9b3beb5697b1 2703 kind=1 arity=66
+leaf fn 0 "deref"
+leaf fn 1 "\x02:nx"
+leaf fn 2 "get"
+leaf fn 3 "\x02:nc"
+leaf fn 4 "\x02:slf"
+leaf fn 5 "assoc"
+leaf fn 6 "\x02:cb"
+leaf fn 7 "nth"
+leaf fn 8 "values-equal"
+leaf fn 9 "\x02:mk"
+leaf fn 10 "\x02:lim"
+leaf fn 11 "subvec"
+leaf fn 12 "\x02:cap"
+leaf fn 13 "\x02:in"
+leaf fn 14 "-readChars"
+leaf fn 15 "vs.interop/invoke"
+leaf fn 16 "into"
+leaf fn 17 "count"
+leaf fn 18 "reset!"
+leaf fn 19 "min"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

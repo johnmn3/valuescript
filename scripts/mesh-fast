@@ -13,9 +13,12 @@ GUEST_SWITCHES=(VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_
 # image linked from the pre-CP13 records (same builder bytes) — fold 11.5 s where CP13's analyzer folds it in 25-43 ms.
 _session_image_id() {
   if [ -n "${VS_CLI_SESSION_IMAGE:-}" ]; then printf 'image:%s' "$VS_CLI_SESSION_IMAGE"; return 0; fi
-  local d; d="$(dirname "$2")/valuescript-dev.wasm"
-  if [ -f "$d" ]; then printf 'landed:%s' "$(sha256sum < "$d" | cut -c1-16)"; return 0; fi
-  printf 'dev:%s-%s' "$(sha256sum < "$2" | cut -c1-16)" "$(git -C "$1" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  local d k r; d="$(dirname "$2")/valuescript-dev.wasm"
+  k="$(sha256sum < "$2" | cut -c1-16)"; r="$(git -C "$1" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  # landed only when its valuescript-dev.key names this pair and records tree (macro_image's own test)
+  if [ -f "$d" ] && [ -f "${d%.wasm}.key" ] && [ "$(tr -d '[:space:]' < "${d%.wasm}.key")" = "$k-${r:-norev}" ]; then
+    printf 'landed:%s' "$(sha256sum < "$d" | cut -c1-16)"; return 0; fi
+  printf 'dev:%s-%s' "$k" "$r"
 }
 # _mesh_fast <vs root> <vs-wasm-leg> <the mesh verb's arguments…>: when an entry for this program stands under the same
 # switches, exec the C embedder on it (`vs-embed mesh --cache-entry`), which checks the entry's stat signature with

@@ -1,0 +1,32 @@
+vs-record 1
+name eve.thread.cell/foreign!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:1057a1420431fb09123d931c4690c957fde7a2fe34462622e8374be875a139e8 60
+module meta meta.wasm sha256:27f684d9b5d4f0f0a761d50f752c0f427f94f2fa0b307f4198c522219f627022 782 kind=0
+module fn fn.wasm sha256:8084958f4aba724d2906a09ba6cd6fadb14f06f9475e7ae668a41ef2d71173df 581 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/foreign!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01foreign!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/*loop*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:st"
+leaf fn 3 "get"
+leaf fn 4 "update"
+leaf fn 5 "\x02:foreign"
+leaf fn 6 "conj"
+leaf fn 7 "swap!"
+inline eve.thread.cell/st
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

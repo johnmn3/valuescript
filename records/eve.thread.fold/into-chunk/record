@@ -1,0 +1,26 @@
+vs-record 1
+name eve.thread.fold/into-chunk
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:d913a7aa12775c2b8ddc2aefec4043a8c97a10c57edc8477cb392ab40767cfae 116
+module meta meta.wasm sha256:c1d8a725fad8ff5f07413cb72e407be4f6d26d4ce4d22d2ad158d86d83e4c670 862 kind=0
+module fn fn.wasm sha256:efe2fc3de01b6ea5393fcba92eefd53eae242f22dd84fbc3eb5e58d3f554a717 464 kind=1 arity=66
+leaf meta 0 "eve.thread.fold/into-chunk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01into-chunk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "=>>'s chunk: what transducer xf makes of chunk, as a vector."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01xf"
+leaf meta 12 "\x01chunk"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "into"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

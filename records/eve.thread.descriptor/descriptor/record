@@ -1,0 +1,45 @@
+vs-record 1
+name eve.thread.descriptor/descriptor
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:08102c01f699779b84fa70ab89a8575e374ad57ca259e636596470929291298e 1034
+module meta meta.wasm sha256:44e90e488dcd584534afe32092e6987f8e69d1b5fb6a7d8ccff8bc2ed6f3a046 1375 kind=0
+module fn fn.wasm sha256:5f92b5b3f74d5480c66943192e3dc81c2eda78ef734796259fc1ffad7282c8d9 1686 kind=1 arity=67
+leaf meta 0 "eve.thread.descriptor/descriptor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01descriptor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A new descriptor in :queued (a field with no value is absent: :owner, :claim, :value, :error, :ran-on, :claimed,\x0a   :done, :blocked-on, :cancel-requested, :scope, :after, :needs, :priority read nil). work: what runs (a closure in a local cell whose threads share a heap; data \xe2\x80\x94 a task\x0a   name or a form, materialized arguments, conveyed values \xe2\x80\x94 wherever it may cross one). opts: :pool (the pool's\x0a   name), :origin (the submitting thread), :retry (:never, the default, or :restart), :scope, :after, :needs,\x0a   :priority, :submitted (ms)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01id"
+leaf meta 12 "\x01work"
+leaf meta 13 "\x01opts"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:retry"
+leaf fn 1 "get"
+leaf fn 2 "\x02:never"
+leaf fn 3 "identity"
+leaf fn 4 "\x02:id"
+leaf fn 5 "\x02:state"
+leaf fn 6 "\x02:queued"
+leaf fn 7 "\x02:work"
+leaf fn 8 "\x02:attempts"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "\x02:pool"
+leaf fn 11 "assoc"
+leaf fn 12 "\x02:origin"
+leaf fn 13 "\x02:scope"
+leaf fn 14 "\x02:after"
+leaf fn 15 "seq"
+leaf fn 16 "\x02:needs"
+leaf fn 17 "\x02:priority"
+leaf fn 18 "\x02:submitted"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,6 +1,6 @@
 vs-record 1
 name clo-9e4c0c0cbf5db391
-source src/vs/net/bytes.vs
+source src/vs/base/net/bytes.vs
 span sha256:15e2b0cac0bc558e89a7f39ede7d616731492b6a3b7aa2cf9c33ba74af39a507 358
 module clo-9e4c0c0cbf5db391 clo-9e4c0c0cbf5db391.wasm sha256:734912aacf00f5ce822cb6e0f7ca6eff39663c4e02a4740ed7ffe8d8b3cd3258 549 kind=1 cid=clo-9e4c0c0cbf5db391 capc=0 argc=1 arity=65
 leaf clo-9e4c0c0cbf5db391 0 "vs.core/rt-scope-open-mark"
@@ -11,4 +11,4 @@ leaf clo-9e4c0c0cbf5db391 4 "mod"
 leaf clo-9e4c0c0cbf5db391 5 "str"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

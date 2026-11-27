@@ -3,7 +3,7 @@
    text too: :body-b64); GET /sleep/<ms> waits that long through the host's timer; GET /trap overflows the stack past the
    handler's catch (a wasm trap, not an exception); every response carries x-count, the number of requests this ONE
    instance has answered (state that lives in the program's atom)."
-  (:require [vs.http.server :as server]
+  (:require [vs.http-server :as server]
             [vs.host :as host]))
 
 (def requests (atom 0))

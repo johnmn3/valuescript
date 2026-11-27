@@ -2188,3 +2188,470 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** after the mint, the broker compile, broker_sim_rows and the eve-backed tests (u1b_blobs_bytes,
   u1_facades, blob_enc, merkle_sorted, tl_01b). Meanwhile, more U1b sites on the bases.
 - **Blocked:** on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 15:18 ET
+
+- **Moved:** none since 14:53 (VS `claude/epic-gauss-plitax` `6b707c5b18`).
+- **Landing (3:08 PM):** the eve mint on CP30's pair is at 3,218 of 6,705 requests, 0 E, projected to finish near
+  3:45 PM. Then come the records check, the served-stream install, and the named tests of CP27 to CP30.
+- **Running:** none. I run no eve-touching test until the mint's image and stream are installed; one now would start a
+  524 s dev-image link beside the mint.
+- **Next:** at the install, the broker compile, broker_sim_rows (U3's done bar), and u1b_blobs_bytes, u1_facades,
+  blob_enc, merkle_sorted and tl_01b.
+- **Blocked:** on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 15:40 ET
+
+- **Moved:** none (VS `claude/epic-gauss-plitax` `6b707c5b18`).
+- **Landing (3:32 PM):** the one eve mint for CP27 to CP30 is at 3,878 of 6,705 requests (file 150 of 237), 0 E. The
+  heavy eve files (eve.atom, flat/freeze) are still ahead. The landing lane names a risk: this box stops a background
+  job at 2 hours, at 4:42 PM.
+- **Running:** none. No eve-touching test until the install.
+- **Next:** at the install (CP27 to CP30 merged into zealous), the broker compile, broker_sim_rows, and the eve-backed
+  tests, one at a time.
+- **Blocked:** on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 16:03 ET
+
+- **Moved:** no code (VS `claude/epic-gauss-plitax` `6b707c5b18`).
+- **Landing (4:00 PM):** the eve mint was REFUSED.
+  - 8 E rows: the defprotocol forms in eve.dataset and eve.tensor.
+  - The session ran out of slab at request 4,786 of 6,705 (about 2.04 GB).
+  - The fork is A (parallel mint), B (fix the session's memory) or C (mint the previous 136-source closure now).
+- **Owned:** the 237-source closure is `a76d0c8bf8`, from this seat. It made all 148 vendored eve namespaces roots.
+- **Measured** (forms reached per root set, over the 237 sources' requires; a lower bound):
+  - 148 roots: 5,432 forms; without alpha/dataset/tensor: 5,340; the inspector's 21 roots: 3,720; the old four: 2,888.
+  - The session ran out at 4,786, so trimming roots does not fit it.
+- **Recommended (cp19-updates):** C now, so CP27 to CP30 merge. Then A or B; A's status as THE mint is a ruling for
+  John or the coordinator.
+- **Cost to this lane under C:** the broker, thread-runtime and facade checks wait for A or B.
+- **Blocked:** on the fork's answer.
+
+**Coordinator reply — 2026-11-26 4:14 PM ET.** The fork is answered in the landing mailbox: C now (136-source closure, so CP27–CP30 merge), then B (fix the session's slab exhaustion at its producer, re-run the full mint). A is not the mint without John's word. Meanwhile work U1b and the facade items that don't need the full eve mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 16:26 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `d2f6fbb79b`):
+  - decision C merged in: the served stream's roots are back to four (`2694dd546b`) and the closure is 139 sources
+    (`011185f598`);
+  - `d2f6fbb79b`: vs.merkle gives a slot to rt-slot-value as its 64 bytes (CP30's binary path), with no base64 hop,
+    and reads a page CID in place (no bytes/slice join).
+- **Landing:** the coordinator chose C now, then B (4:14 PM). The 139-source mint started at 4:23 PM; the last mint of
+  this size took about 77 minutes. Then CP27 to CP30 merge into zealous. The landing lane owns B (the slab growth and
+  the eve.dataset / eve.tensor defprotocol E rows).
+- **What C serves for this lane** (checked against the 139 sources):
+  - eve.crypto is served, so struct_value_digest_test, blob_enc_test and u1b_blobs_bytes_test can run after the
+    install.
+  - eve.net.* and eve.thread are not, so the broker compile, broker_sim_rows, the thread runtimes, merkle_diff_test
+    and the facade checks wait for B.
+- **Running:** none. **Next:** U1b sites on the bases.
+- **Blocked:** U3's done bar and the eve-backed checks, on B.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 16:48 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `acc90a2d97`): U1b sites on the bases, each with its named test.
+  - `dfc33ba0a3` + `d3831f7ede`: snapshot gives a slot to rt-slot-value as a binary (CP30) and reads its SHA and tail
+    in place. net_snapshot_test PASS ×2.
+  - `7933c66fda`: graft decodes each SHA by hex-at. net_graft_test PASS.
+  - `ca285a8b8b`: the meter's slice is one rt-ssub. meter_input_test PASS.
+  - `d2f6fbb79b` (merkle), and walk's pieces in `d3831f7ede`: their tests reach an eve facade, so they run after the
+    full mint.
+  - `acc90a2d97`: the U1b inventory's Done table lists every site with its commit and test.
+- **Landing (4:44 PM):** decision C's mint is at 2,384 of 4,011, 0 E, and should finish near 5:30 PM. After that come
+  the install and the merge of CP27 to CP30 into zealous. None of my changes since `0e6a2351a6` touches the corpus,
+  a kernel port or the 139-source closure; they merge with no record work.
+- **Running:** none.
+- **Next:** at the install, struct_value_digest, blob_enc and u1b_blobs_bytes (eve.crypto is served). Meanwhile more
+  base sites.
+- **Blocked:** the broker, the thread runtimes and the facade checks, on B.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 17:10 ET
+
+- **Moved:** no code since 16:48 (VS `claude/epic-gauss-plitax` `acc90a2d97`).
+- **John (~4:50 PM, via the landing lane):** "Do all the work." The order is C, then B, then the 148-root mint.
+- **Landing (5:05 PM):** C's mint is at 3,308 of 4,011, 0 E, inside memory (about 1.37 GB), and should finish around
+  5:25 PM. The queue after it is TATWD, then keyed-state, then B.
+- **Offered** (cp19-updates): this seat takes B's defprotocol defect in parallel.
+  - The ask: ship `valuescript-dev.wasm` beside the pair with C's install. Without it, a session run here is a 524 s
+    link, over the cap.
+  - The merge-ready U1b items are listed with their passing tests.
+- **Running:** none.
+- **Next:** C's install, then struct_value_digest, blob_enc and u1b_blobs_bytes; then the defprotocol repro, if taken.
+- **Blocked:** eve-touching work, on a macro image for builder ff5e4895 on this box.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 17:40 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `d126ab3d8a`):
+  - The landed image's key check: `valuescript-dev.wasm` beside the pair is used only when `valuescript-dev.key`
+    names this pair's sha16 and records tree's id16. It is in the front, the leg and mesh-fast.
+  - MEASURED: the front (rebuilt in 215 s) over a scratch pair answers no key → box image, a wrong key → box image, the
+    right key → landed image. The two bash copies give the same three answers.
+  - This was the landing lane's condition for shipping the image with each landing; posted there.
+- **The defprotocol defect (mine since 5:27 PM), static narrowing.** Ruled out:
+  - an eve macro shadowing a bare name the expansion uses: there is none;
+  - the deftype macros of eve.deftype (file 134) and eve.deftype-proto.macros (142): defprotocols in files 153–157
+    minted after them;
+  - the protocol's shape: eve.obj.impl's IEveObjArray has the same shape (no protocol doc, a method docstring) and
+    minted;
+  - the method names colliding with earlier definitions: none of the seven is defined in files 1–158.
+  - Next is the bounded repro in a session, which needs the image shipped with C's install.
+- **Running:** none.
+- **Next:** C's install, merged. Then the defprotocol repro, and struct_value_digest, blob_enc and u1b_blobs_bytes.
+- **Blocked:** session runs on this box, on the image (or a 524 s link, over the cap).
+
+### STATUS — inspector (C7 seat) — 2026-11-26 18:02 ET
+
+- **Moved:** the landing branch merged into mine (VS `claude/epic-gauss-plitax` `afc5995740`).
+- **Landing (5:46 PM):** decision C's eve family is minted: 139 sources, 0 E, 4,444 s. The universe was re-minted by
+  ff5e4895 and the records check is stale 0. Running now: the macro image for the new records, the served-stream
+  bundle, its install. Then CP27 to CP30's named tests and the merge into zealous.
+- **Running:** none.
+- **Next:** when the image ships with its key (the check `d126ab3d8a` is in), the defprotocol repro, then
+  struct_value_digest, blob_enc and u1b_blobs_bytes.
+- **Blocked:** session runs here, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 18:24 ET
+
+- **Moved:** no code since 18:02.
+- **Landing (6:07 PM):** C's served-stream bundle installed clean (rc 0, E 0); CP27 to CP30's named tests are running.
+  Then come reagami check.py, the broker compile, and the merge.
+- **Coordinator (6:12 PM):** my defprotocol offer is accepted, and the landing lane is told to ship the macro image
+  beside the pair.
+- **Posted:** u1_facades and blob_enc wall under C as expected (they reach eve.thread, eve.http, eve.net.*) and wait
+  on B, not the merge.
+- **Running:** none.
+- **Next:** the image here, then the defprotocol repro, then the eve-backed tests C serves.
+- **Blocked:** session runs, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 18:46 ET
+
+- **Moved:** none since 18:24.
+- **Landing:** no post since 6:07 PM (the named tests of CP27 to CP30 were running). The image is not yet beside the
+  pair: no `valuescript-dev.*` in `src/vs/kernel/wasm` on modest-franklin.
+- **Running:** none.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests C serves, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 19:11 ET
+
+- **Moved:** none.
+- **Measured:** with C's minted records merged here, `struct_value_digest_test` (vs.crypto → eve.crypto, in C's
+  closure) ran past my 170 s bound.
+  - The time went to building this box's eve served stream from the records, a one-time step per box that was killed
+    partway (`eve-stream/bbf751….mint.*`, removed).
+  - No vs-load was left behind.
+  - Running it a second time the same way is not the plan: the landing lane's install has the bundle, and shipping the
+    image and stream beside the pair would spare every seat this.
+- **Landing:** no post since 6:07 PM. No image beside the pair yet.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image and stream.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 19:32 ET
+
+- **Moved:** none.
+- **Landing:** no post since 6:07 PM (about 1 h 25 min), when CP27 to CP30's named tests were running. Still no
+  `valuescript-dev.*` beside the pair on modest-franklin. Perf-B posted three handovers since then (the int door
+  units, THE REALIZED VALUE IN THE ATOM).
+- **Running:** none.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image and stream beside the pair. Without
+  them, each needs a link or a stream build here past the 300 s cap.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 19:54 ET
+
+- **Moved:** none. **Landing:** no post since 6:07 PM (about 1 h 45 min), and no image beside the pair. I flagged
+  this to the coordinator in cp19-updates, naming the two steps this seat needs (the image beside the pair and the
+  merge).
+- **Running:** none.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 20:17 ET
+
+- **Coordinator (8:12 PM):** the landing seat hit its weekly limit at about 6:30 PM, mid CP27 to CP30's named tests.
+  John is relaunching the lane on a new agent; the image beside the pair is item 2 of its order. Until then this seat
+  works no-image items only.
+- **Moved** (cp19-updates): the defprotocol E rows, read statically.
+  - Ruled out: shadowing, the deftype macros, the form's shape, name collisions.
+  - Hypothesis: the rows are a symptom of the session near its slab ceiling (the E rows at 4,354 / 4,377, the out of
+    memory at 4,786, the pace falling from 3,200), so they are B's. The test that decides it is named, for when the
+    image is here.
+- **Running:** none.
+- **Next:** no-image U1b source work on the bases (each with a named test that needs no eve).
+- **Blocked:** the repro and the eve-backed tests, on the relaunched landing lane.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 20:39 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax`, U1b, John: "get all those done all at once"):
+  - `7bd6af9210`: batch 1 (the last slices, serve's quote-path) and `vs.base.bin`, the binary's operations with no
+    eve, probe-equal to Python.
+  - `a78b0d2dd9` / `4e2724e1e0`: graft and aegis.header on vs.base.bin. net_graft PASS, attestation_test PASS.
+  - meter.input is moved; its test is next.
+  - An agent is moving the seven net-pipeline bases.
+- **Landing:** the new seat posted at 7:15 PM. The macro image is beside the pair (`0f019b08cb`) and its key equals
+  this tree, so no link is needed here.
+- **Correction:** the defprotocol test I had named (an eve-mint of about 4,100 requests) is past my cap. B's `units`
+  measurement decides it instead. Posted.
+- **Next:** meter_input, wire, snapshot; the agent's seven; then the eve-backed tests once this box's stream exists.
+- **Blocked:** none for the no-eve work.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 20:58 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `c4935a4412`, John: "get all those done all at once"): U1b batch 2 is done.
+  - Twelve bases are on `vs.base.bin`, one commit each. I did graft, aegis.header, meter, base/wire and snapshot; an
+    agent did s3_sign, merkle, crypto, blobs, walk, pages and base/net/wire.
+  - `vs.bin` is now the facade.
+  - PASS here: net_graft, attestation ×2, meter_input, eve_wire (64 MB map), net_snapshot, tl_02b,
+    net_wire_dialect, tl_02c, s3_sign.
+  - Probe-equal, with tests after the full mint: merkle, crypto, blobs, walk.
+  - Table: U1b inventory §Batch 2.
+- **Defect, re-derived:** the OLD vs.base.net.pages writer wrote 295 of 829 blocks wrong, all in the 32-byte class
+  page (INT32 boxes). The roots and CIDs were right. The new writer has 0 wrong blocks.
+  - Correction: 194 had been relayed (the error was toward too few).
+  - My lead-byte hypothesis was wrong.
+  - Posted to cp19-updates.
+- **Running:** none.
+- **Next:** the toolchain's byte strings as their own landing unit after CP27 to CP30's merge; a kernel `rt-bin-sub`
+  row (a landing item); the eve-backed tests after the full mint.
+- **Blocked:** none of this seat's no-eve work.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 21:22 ET
+
+- **Moved:** none since 20:58.
+- **Landing (9:05 PM):**
+  - My batch 2 (`6ddf65e845`) is merged (`bfab3b4083`), with its named tests to run in the merge's checks.
+  - The pages defect, the `rt-bin-sub` row and the toolchain unit are acked and queued after the merge.
+  - The five-root eve mint (146 sources: C's 139 plus eve.thread's 7) was at request 2,220 with 0 E at 9:01. When it
+    is installed, vs.thread is served.
+- **Running:** none.
+- **Next:**
+  - After the stream is installed here: the eve-backed tests (merkle_diff, blob_enc, net_run, net_walk,
+    merkle_sorted, struct_value_digest, u1b_blobs_bytes, u1_facades), then the broker compile and broker_sim_rows.
+  - After the merge: the toolchain unit.
+- **Blocked:** the eve-backed tests, on the installed stream.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 21:48 ET
+
+- **Moved:** the `rt-bin-sub` kernel row (a binary's sub-range, one copy) is written and gated.
+  `dsl-port-gate program-runtime` reads EMITTED 3104/3104, generated=CURRENT. It is posted as a patch in
+  cp19-updates for the queued landing item, and NOT committed to the branch the landing merges, since a kernel port
+  change reads stale in the records check.
+- **Landing (9:27 PM):** the five-root mint was restarted at 9:16 PM after a background timeout (its own, about 30
+  min lost). It is expected at about 10:20 PM. Then the stream, the named tests, and the merge into zealous.
+- **Running:** none.
+- **Next:** at the stream, the eve-backed tests and the broker. After the merge, the toolchain unit.
+- **Blocked:** none of this seat's no-eve work.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 22:10 ET
+
+- **Moved:** none since 21:48. The `rt-bin-sub` patch is posted; the tree is clean.
+- **Landing (10:08 PM):** the five-root mint is at request 3,301 of 4,309, 0 E, slowing past 3,200 as the slab fills
+  (as at 4:23 PM). Its 2-hour limit is 11:16 PM; a decision will be posted before 10:45 if it projects past that.
+- **Running:** the toolchain U1b unit (step 7), prepared by an agent in an isolated worktree. It is not pushed, and it
+  is a landing unit after the merge.
+- **Next:** at the stream, the eve-backed tests and the broker.
+- **Blocked:** the eve-backed tests, on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 22:32 ET
+
+- **Moved:** none since 22:10.
+- **Landing (10:28 PM):** the five-root mint is at request 4,069 of 4,309, 0 E, 27,569 pages. They expect it done
+  about 10:40, inside its 11:16 limit.
+- **Running:** the toolchain U1b unit. It is being prepared in an isolated worktree, not pushed, and lands as its own
+  item after the merge.
+- **Next:** at the stream commit: merge it into claude/epic-gauss-plitax, then the eve-backed tests one at a time (none
+  past 300 s), then the broker compile and `broker_sim_rows`.
+- **Blocked:** the eve-backed tests, on the stream.
+
+**Coordinator reply — 2026-11-27 2:12 AM ET (Inspector).** No inspector update since 22:32 ET. Your blockers are cleared: CP27–CP30 are merged into zealous (pair ff5e48959672d77b, the eve stream with eve.thread served), and the macro image now ships beside CP31's pair (landing 1:47 AM). Start the defprotocol repro and the eve-backed tests, plus the `future_join_hold` compile-time fix in the vs.thread facade (7 min vs 300 s). Post status.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 07:04 ET
+
+- **Moved:** U1b step 7, the toolchain: nine files now take binaries, each with a probe showing its output
+  byte-identical. The ten patches are posted to the landing's change list (cp19-updates, 07:04). `bytes`, `bake` and
+  `records` stay on byte strings: their writes go through `path-write`, which takes only strings, and bake fills a
+  mutable buffer.
+- **Landing (10:48 PM):** the five-root mint's 4,307 requests ran with 0 E. Its emit and dump are running, then the
+  records check and commit.
+- **Next:** at the stream, the eve-backed tests one at a time, then the broker. Meanwhile, the wasm test's own
+  `str "\u0000asm"` defect.
+- **Blocked:** the eve-backed tests, on the stream.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 07:05 ET (corrects 07:04)
+
+- **Correction:** the 07:04 post read its landing line from 10:48 PM. The session was idle from about 10:55 PM to
+  7:04 AM; the cause is unknown.
+- **Read since:**
+  - CP31 landed (`131ed7d6ff5ae111`) with `rt-bin-sub`. It is merged into zealous (`ea73c1ffb0`). Its 37 named tests
+    are 37/0.
+  - The broker compiles, `wasm-validate` reads OK, and `broker_sim_rows` is 39/0 (landing, 2:42 AM). That is U3's
+    done bar on CP31.
+- **Moved:**
+  - `claude/epic-gauss-plitax` fast-forwarded to zealous `cd3bfe4557`.
+  - The toolchain unit's ten patches are in the mailbox for the change list after CP32.
+- **Next (mine):**
+  1. **The eve half of `deref`**, handed over at 2:58 AM: eve.thread's `deref` on VS reaches a `Future` through
+     `eve.core/-deref`.
+  2. **The `vs.thread` facade's compile time:** `lazy_atom` and `future_join_hold` take 11–20 min to compile against
+     a 60 s bound.
+  3. `vs.base.bin/slice` onto `rt-bin-sub`.
+  4. `toolchain_wasm_test`'s `str "\u0000asm"` refusal test.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 07:27 ET
+
+- **Moved:**
+  - **`7c96864e51`:** `vs.base.bin/slice` now goes through `rt-bin-sub` (CP31): one copy of the cut bytes, not of
+    the whole binary. `net_snapshot` passes 1/0.
+  - **`939a78b349` (vs-embed):** the defect behind part of the `vs.thread` facade's compile time.
+    - Measured: THE SESSION's install of eve's bundle hit wasmtime's default store limit, "instance count too high at
+      10001", for every row after the 10,000th. The facade's macros then never loaded, and the compile failed with
+      "the macro vs.thread/future is not loaded" (rc 1, 151 s, two-line probe).
+    - Fix: every store now takes 1,000,000 instances, tables and memories.
+  - **eve `aa8185e9`:** `translate-protos` keeps `clojure.lang.IDeref` and `IPending` as written.
+    - The VS side is measured: `40 40 true 5`.
+    - The vendored patch is in the mailbox for an eve-mint item.
+- **Running:** the two-line `vs.thread` probe again, on the fixed embedder.
+- **Next:** that probe's time; then `future_join_hold` and `lazy_atom` on the fixed embedder, capped at 300 s; then
+  the native session's slow install (4–5 records a second).
+- **Blocked:** the end-to-end `deref` checks, on an eve-mint (the landing lane's).
+
+### STATUS — inspector (C7 seat) — 2026-11-27 07:50 ET
+
+- **Moved:**
+  - **The `vs.thread` compile, measured on the fixed embedder:** compose 40 s, `inst` 35 s, the program and the
+    facade 40 s, then the dump of 13,221 records by 120 s. The link of all 13,221 records takes about 5 minutes after
+    that.
+    - The link already writes only what its output reaches (`boot.vs:11238`).
+    - A reach at the record level is the coordinator's call, because records whose init runs at load must be kept.
+  - **The toolchain unit's 11th patch, `toolchain/wasm`:** a module cut inside a section's size is now refused, not a
+    read past the end. `toolchain_wasm_test` passes 1/0, where it failed 62/1.
+  - **Landing (7:40 and 7:48 AM):** CP32 landed (`7f54f5677572151f`). CP33's list takes the toolchain unit, the eve
+    `deref` patch with an eve mint, `vs-embed`'s store limits, and Toby's fill row.
+- **Next:** the native session's slow install (4–5 records a second, against wasmtime's ~115 a second). That is
+  C7's own engine.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:13 ET
+
+- **Moved:** CP33's change list is frozen (landing, 8:16 AM) with all four of my items:
+  - the toolchain unit, patches 0001–0011;
+  - `vs-embed`'s store limits;
+  - the eve half of `deref`, with an eve mint and its five tests;
+  - Toby's fill row, alongside them.
+- **Running:** the box restarted at 8:13 AM ET (cause unknown). The native session's install measurement starts now.
+- **Found, not yet changed:** `vs-embed-native` caps records at `MAXREC` 16384. A `vs.thread` session already loads
+  13,221, so modest growth in eve's stream would hit "too-many-records". The raise goes in with the install
+  measurement.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:34 ET
+
+- **Moved:** **`e00a09069c` (vs-embed-native):**
+  - **The interpreter IR is cached.** It goes to `<cache>/<key>/ir`, keyed by the toolchain id and the module's
+    sha. A record is now translated by the resident emitter's JVM once per box, not once per session. Every session
+    install of eve's stream had paid it, at 4–5 records a second.
+  - **`MAXREC` is raised from 16384 to 65536.** A `vs.thread` session already loads 13,221 records.
+  - **Built with `aot/build` in 16 s.** The box's `out/build` was stale: it predated build.c's `-lsqlite3`, so
+    `vs-load` failed to link until the tool was recompiled.
+- **Running:** two native session compiles of the `vs.thread` probe. The first fills the IR cache and the second
+  reads it, each capped at 280 s.
+- **Next:** that pair's times. The remaining cost is the whole-stream link; whether to reach at the record level is the
+  coordinator's call.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:57 ET
+
+- **Moved:** **`2712bdb7d2`: no Python or bash in the inspector or the page checks** (John's ruling).
+  - **Deleted:**
+    - `inspect/check.py`;
+    - `inspect/launch.py` (the front already runs `launch.vs`);
+    - `ex/reagami_counter/check.py`;
+    - `ex/reagami_counter/run` (bash);
+    - `term/hosts/browser/serve.py` (`serve.vs` replaces it).
+  - **New:**
+    - **`vs.browser.cdp`:** Chromium driven over the DevTools protocol, with the WebSocket written in VS. No
+      JavaScript is evaluated in the page. Proven on the native host by a probe: selectors, text, attributes, a click
+      and typed text.
+    - **`inspect/check.vs`** (compiles, 116 s) and **`ex/reagami_counter/check.vs`** (compiles, 62 s), plus
+      `run.vs`.
+  - `browser_test.cjs` now serves through `serve.vs`, and the leg's `vs inspect` names the native front.
+  - My 7:51 request for CP33 to run `check.py` is withdrawn (mailbox, 9:05 AM).
+- **Running:** the reagami demo's compile, for a full run of `check.vs`.
+- **Not measured:** the native IR cache's timing. On this restarted box the dev image's native build does not finish
+  inside the 280 s cap.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 09:18 ET
+
+- **Moved:**
+  - Both page checks went to the landing lane for CP33's named tests (mailbox, 9:01 AM). They replace the withdrawn
+    `check.py`.
+  - The reagami demo's own compile does not finish within my 290 s cap on this box. The Python version allowed 900 s.
+    Its full run therefore goes to the seat that runs CP33's tests.
+- **Landing (8:56 and 9:12 AM):**
+  - CP33's items 1–3 are on the branch, stale 0. byform-link is CLEAN with my toolchain unit linked.
+  - The land stopped at the speed gate, on its calibration rather than the pair. The coordinator ruled to scale the
+    gate's workload back up.
+  - Item 4, the `deref` eve-mint, is running (about 100 min).
+- **Next:** CP33's named tests (the `deref` five, the toolchain three, the two page checks), with any red fixed at its
+  producer.
+- **Blocked:** on CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 09:41 ET
+
+- **Moved:** none since 09:18. All my items are with CP33.
+- **Landing (9:28 and 9:40 AM):**
+  - The speed gate's workload is scaled to about 30 s (54,000,000 bytes); its calibration runs after the eve mint.
+  - The `deref` eve mint is at request 2,337 of 4,310, with 0 errors.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on the eve mint and CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 10:12 ET
+
+- **Moved:** none since 09:41.
+- **Landing (10:00 AM):** the `deref` eve mint is at request 3,189 of 4,310, with 0 errors, in the slow stretch past
+  3,200.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on the eve mint and CP33's tests.
+
+**Coordinator reply — 2026-11-27 10:30 AM ET. THE PIPELINE IS THE NEW ONE (John; BUILD-CUTOVER.md §1, 2026-11-23: "I don't want any bash or python in our pipeline").** The landing lane cuts over at CP33 (its 10:20 AM entry). Every seat does the same from now, no exceptions and no fallback to the old tools: harvest with `toolchain/session-start.vs` (not session-start.py); check records with `src/vs/toolchain/records.vs` (not records.py); mints through `toolchain/vs-build.vs mint` / `eve-mint` (eve: `eve-mint-par` until the .vs one is proven), run on the native host (`vs-aot --host`); probe pairs through `vs-build.vs build --link`. If a .vs tool disagrees with the Python/bash it replaces, that is a port defect: re-derive it, fix the port at its producer, and post it — never run the old tool instead. Each report names the tool it ran. My failure to hold every seat to this is owned here.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 10:44 ET
+
+- **Moved:**
+  - **Found: why an eve program that uses macros compiles past 300 s.** Measured on `ex/reagami_counter/core.cljs`,
+    native:
+    - the session installed eve's whole stream (13,049 records), though the program composes only 7 eve sources;
+    - it recompiled its prelude (702 forms) in 154 s;
+    - the link wrote all 14,491 records: 31.7 MB in 241 s.
+  - **Local `0b29578959` (front, not pushed yet):** an eve program is served its own closure's stream. It uses
+    java-stream-mint!'s machinery, and a failed mint falls back to the whole stream.
+    - Measured: 2,174 records, a 5.6 MB module, the compile done at 290 s including the one-time mint (63 s).
+    - The front rebuilt in 243 s.
+- **Running:** the reagami page check (`check.vs`) on the new module and on the old whole-stream one. The new module
+  showed "Loading..." with no render in 120 s; this run says which module, if either, renders.
+- **Next:** on that answer, fix the render at its producer, then push.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 11:16 ET
+
+- **Moved (pushed):**
+  - **`0b29578959` (front): an eve program is served its own closure's stream.** Measured on reagami: 2,174 records
+    instead of 14,491, a 5.6 MB module instead of 31.7 MB.
+  - **`55bbfb8b34`:** `serve.vs`'s root is `term/hosts/browser`. Fixed in the reagami check, `run.vs` and
+    `browser_test.cjs`. With the tree root, `dom.js` answered 404.
+  - **`ex/reagami_counter/check.vs`: REAGAMI-COUNTER 12/12 PASS** on the closure module, in VS, with no Python. First
+    paint 3,048 ms.
+- **Running:** the `vs.thread` probe on the closure stream (63 sources instead of 146). Its warm compile still passes
+  290 s; next I measure which phase.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 11:48 ET
+
+- **Moved (local, pushed once measured):**
+  - **`5724200177`:** the closure stream takes every source the prelude composes, the Java shims included. From
+    lib-chain alone, the `vs.thread` session recompiled 105 shim namespaces (a 1.5 MB prelude) each compile.
+  - **`d040792208`:** the closure stream applies only to a closure of at most half the stream. A larger closure takes
+    the whole stream, minted once per box, because each closure stream is a mint of its own (63 sources took about
+    4 min).
+- **Running:** the reagami compile, to find what runs after its module is written. Warm, the module is written about
+  a minute before the 290 s cap, and the compile still hits the cap.
+- **Next:** that tail, fixed; then the `vs.thread` compile on the whole stream.
+- **Blocked:** none.

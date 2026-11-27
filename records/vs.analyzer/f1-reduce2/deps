@@ -12,7 +12,7 @@ vs.analyzer/f1-any-thread-form?
 vs.analyzer/f1-core-head?
 vs.analyzer/f1-emit-names-ok?
 vs.analyzer/f1-site
-vs.analyzer/f1-step-kind-x
+vs.analyzer/f1-step-kind
 vs.analyzer/f1-thread-last-expand
 vs.analyzer/f1-view-call?
 vs.analyzer/make-list

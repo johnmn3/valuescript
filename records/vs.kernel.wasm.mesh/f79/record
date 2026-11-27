@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.mesh/f79
 source src/vs/kernel/wasm/mesh.vs
-span sha256:efab86207d125c17511a0f97c772505bc23ae965130c45dce02f5b65ab6364cb 117
+span sha256:2dee4b1989836390c6818ba646659b49111dad815191a3919943e4eaf245d922 122
 module kbody k1.body sha256:d0e3340c2fb4901993e4fd5c4fc94ceb0a3ddc32c7da7508b6fe2bcc38063042 4 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "mesh:vs.thread/thread-worker-loop"
+link export "mesh:vs.base.thread/thread-worker-loop"
 layout kernel
-minter 03c9f59e414cb1e0379468a9b83a7b9776b9998c849147c687bcf0659be3fd37
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

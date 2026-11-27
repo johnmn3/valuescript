@@ -1,8 +1,8 @@
 vs-record 1
 name eve.bin/bin=
 source vendor/eve/src/eve/bin.cljc
-span sha256:0af9ab83fe4e4d4c8c0437aa77ae319b8b90d8208d88f810d04cd483040c4257 451
-module meta meta.wasm sha256:80ce14d4629f05054a036519e24d262d0c86af3603cf43dd68f360252dee51ff 775 kind=0
+span sha256:007279409f61f31b33f45aee9e8628458244a840d1162c2bedf46e4e14745deb 476
+module meta meta.wasm sha256:68c2a939a802c9849ad454e6cac53afc753ab6b17e9cbecb65a11228c810255a 851 kind=0
 module value value.wasm sha256:d7c01134b594bd9d7c1fb2a507de9fec3d9e11438ce1441ccb38016b2bad2e6c 464 kind=2
 module meta.1 meta.1.wasm sha256:8ec82fd755597cc80608a60a30ceb75c154b206c7ae4558c9a037e4866c66e61 676 kind=0
 module fn fn.wasm sha256:c79b92d1d9e1772fd0a8a5e536f2f3c6c70f74498e40d56a8e90933fd2fb9047 5437 kind=1 arity=66
@@ -16,12 +16,15 @@ leaf meta 6 "\x01bin="
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01a"
-leaf meta 10 "\x01o"
-leaf meta 11 "\x02:private"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01Bin"
 leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x01o"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.bin/bin="
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.bin/bin="
@@ -71,4 +74,4 @@ inline eve.bin/run-u8
 inline eve.flat-io/bytes=
 inline eve.flat-io/chunk-bytes
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

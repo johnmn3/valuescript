@@ -1,0 +1,8 @@
+vs-record 1
+name clo-6c245b4565a73a73
+source vendor/eve/src/eve/thread.cljc
+span sha256:8dd738f648e441fa4703f931d02323a9c93c5a757ff4114a75f734e3a497a60f 1305
+module clo-6c245b4565a73a73 clo-6c245b4565a73a73.wasm sha256:5807557730732c6a23fb8c844c72015d9cbde1f607df64f51dec128d3e54fd54 466 kind=1 cid=clo-6c245b4565a73a73 capc=0 argc=2 arity=66
+leaf clo-6c245b4565a73a73 0 "into"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

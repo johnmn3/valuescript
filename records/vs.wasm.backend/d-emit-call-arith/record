@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-arith
 source src/vs/wasm/backend.vs
 span sha256:15ae48bfe6fdee558735f175d8c47f61f944636ecbea8c65b7a9a7fb407c80f7 4035
-module fn fn.wasm sha256:bd1bbdc7a903983619588c54a0d784b58b6cd66ab80909a07f76bf1c8f59db07 12721 kind=1
+module fn fn.wasm sha256:888a742a422649e6740df550cdad7d480bcdb0ed6cf8eccd1aaf9c7a6d2fecbe 12747 kind=1
 module clo-e603c859d1f70efd clo-e603c859d1f70efd.wasm sha256:8356e9045798a9ad09c6c0fcf481b6202f38b7e66dcd899d8b234f7b2d93b302 1641 kind=1 cid=clo-e603c859d1f70efd capc=4 argc=1
 module clo-982b4ce446ff3fd9 clo-982b4ce446ff3fd9.wasm sha256:a37e18737a38637be46bb044a25b7f9b2637a95390d9c3881c44b49a3200ada3 378 kind=1 cid=clo-982b4ce446ff3fd9 capc=0 argc=1
 module clo-925e0a4e5e727f06 clo-925e0a4e5e727f06.wasm sha256:444d5fbc91cc079360cc37f7c8339604728482a92644ad17a3154525ae249964 463 kind=1 cid=clo-925e0a4e5e727f06 capc=0 argc=1
@@ -125,4 +125,4 @@ inline vs.wasm.backend/d-emit-num-f64
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

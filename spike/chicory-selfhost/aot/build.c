@@ -107,6 +107,7 @@ static void cc_as(const char *name, const char *srcrel, char *const extra[], int
   argv[a++] = "-ldl";
   argv[a++] = "-lpthread";
   argv[a++] = "-lm";
+  argv[a++] = "-lsqlite3";   /* the bridge's sql family (vs-bridge-sql.h); a tool that does not call it does not keep it */
   argv[a] = 0;
   if (!run(argv, log, 0, 0)) fail(name, log);
 }

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-let-at
 source src/vs/wasm/backend.vs
 span sha256:90647e14d3e7463a73fc725c0b92ba0f547daba4ae0596b3c4d9f671fea45c1a 2430
-module fn fn.wasm sha256:6b210f116ba45a7fed38648aecf15d063681d8438d0afbca13c4d203cadf9d23 4841 kind=1
+module fn fn.wasm sha256:53e8567e5b10e7f28af9735fb6a60a6c0f05ec85619698d9d4b5da6a13a11cee 4915 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -70,4 +70,4 @@ inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/d-sc-close-neutral-all
 inline vs.wasm.backend/lsym
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

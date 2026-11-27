@@ -1,6 +1,6 @@
 vs-record 1
 name clo-db0105b4424f5c9f
-source src/vs/mmap.vs
+source src/vs/base/region.vs
 span sha256:b1c473bda163d76bbcad34efb0d64489ab13f2f64ba5d956dd24004688f67ef1 1702
 module clo-db0105b4424f5c9f clo-db0105b4424f5c9f.wasm sha256:854a8fac2cf0ec1bbd092083fefa5309697301f0d43f5e82ab61867f00d6fe91 799 kind=1 cid=clo-db0105b4424f5c9f capc=1 argc=1 arity=66
 leaf clo-db0105b4424f5c9f 0 "mmap/i64"
@@ -8,4 +8,4 @@ leaf clo-db0105b4424f5c9f 1 "clo-b29829d7c50f0acd"
 leaf clo-db0105b4424f5c9f 2 "clo-ab88605bd5040dd4"
 leaf clo-db0105b4424f5c9f 3 "apply"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

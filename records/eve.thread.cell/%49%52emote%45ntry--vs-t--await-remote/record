@@ -1,0 +1,74 @@
+vs-record 1
+name eve.thread.cell/IRemoteEntry--vs-t--await-remote
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:c292057856fa086fa87550cf6b1b023f9a88bfbd5bed5a4a705f8c45475f0ff4 409
+order 1
+module value value.wasm sha256:35a8ecb62ff1a619b7a9c8a90f78a117a60112ab871e4b0f9846d334f515aca2 509 kind=2
+module meta meta.wasm sha256:a7f1844c2d2e049381309fa960052401cb781740d88266a0c9f9685f77ea6a2b 513 kind=0
+module meta.1 meta.1.wasm sha256:5c12143bcdb452cbc867e0f56b4a110139ad8e858c2cd199ba88d95c78f0df6e 610 kind=0
+module meta.2 meta.2.wasm sha256:47c0d6e3206748d702ad7eb2bf5d150bbb3ff26210ce1ed79c93995e7b27d55d 570 kind=0
+module meta.3 meta.3.wasm sha256:9866f6e2b88494393551c44680d91d2a01e2f1791543e1508cc884695dee1226 755 kind=0
+module value.1 value.1.wasm sha256:69c86a4e994db78c4b810a1ac436d6e86e50ea297ad4d0e874ffe407c80cf1c9 511 kind=2 fname=eve.thread.cell%2f%49%52emote%45ntry--vs-t--cancel-remote%21
+module meta.4 meta.4.wasm sha256:86afe785d94b4882af57eb85a365c13fbf1f6b4fe63ea7948c261fb4483ebd23 515 kind=0
+module meta.5 meta.5.wasm sha256:24ffd316a94482e0ccb6ae2f9cb63a6cd266a9ac8c0b909b37f3276ab8922a0a 612 kind=0
+module meta.6 meta.6.wasm sha256:710114b53b982bf56fc9dd767b52a656ae9f108b5f5a4b0702d2643972d28fc3 574 kind=0
+module meta.7 meta.7.wasm sha256:840478c216f9676b9f32742115e0326df4be354de83e190c0438f946a125634a 740 kind=0
+leaf value 0 "eve.thread.cell/IRemoteEntry--vs-t--await-remote"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.cell/IRemoteEntry--vs-t--await-remote"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.thread.cell/IRemoteEntry--vs-t--await-remote"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-175f384292ab5b9a"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.thread.cell/IRemoteEntry"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-await-remote"
+leaf meta.2 3 "eve.thread.cell/IRemoteEntry--vs-t--await-remote"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.thread.cell/-await-remote"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.thread.cell"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-await-remote"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "\x01a1__"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.thread.cell/IRemoteEntry--vs-t--cancel-remote!"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.4 0 "eve.thread.cell/IRemoteEntry--vs-t--cancel-remote!"
+leaf meta.4 1 "vs.core/rt-var-of"
+leaf meta.4 2 "vs.core/prog-h-def-var!"
+leaf meta.5 0 "eve.thread.cell/IRemoteEntry--vs-t--cancel-remote!"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "clo-228d1685dab3e23d"
+leaf meta.5 3 "aset"
+leaf meta.6 0 "eve.thread.cell/IRemoteEntry"
+leaf meta.6 1 "lookup-value"
+leaf meta.6 2 "-cancel-remote!"
+leaf meta.6 3 "eve.thread.cell/IRemoteEntry--vs-t--cancel-remote!"
+leaf meta.6 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.7 0 "eve.thread.cell/-cancel-remote!"
+leaf meta.7 1 "vs.core/rt-var-of-fn"
+leaf meta.7 2 "\x02:ns"
+leaf meta.7 3 "eve.thread.cell"
+leaf meta.7 4 "vs.core/rt-ns-of"
+leaf meta.7 5 "\x02:name"
+leaf meta.7 6 "\x01-cancel-remote!"
+leaf meta.7 7 "vs.core/rt-kvmap-own"
+leaf meta.7 8 "\x02:arglists"
+leaf meta.7 9 "\x01this"
+leaf meta.7 10 "list"
+leaf meta.7 11 "merge"
+leaf meta.7 12 "vs.core/prog-h-def-meta!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

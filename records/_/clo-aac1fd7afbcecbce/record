@@ -2,7 +2,7 @@ vs-record 1
 name clo-aac1fd7afbcecbce
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:e47edaa6afb032a718ee6101bffe34c2e27bf165477e07bb20ec39df30f89ea3 5481
-module clo-aac1fd7afbcecbce clo-aac1fd7afbcecbce.wasm sha256:dbe10b63adb395051a2bca76c7ca2ffde40fc62df683be3438c9c3fc94851b31 7713 kind=1 cid=clo-aac1fd7afbcecbce capc=1 argc=1 arity=66
+module clo-aac1fd7afbcecbce clo-aac1fd7afbcecbce.wasm sha256:951a05ba0105efb67156f282e2947274ce7d6131554db271c0728c7bcfc353b4 7720 kind=1 cid=clo-aac1fd7afbcecbce capc=1 argc=1 arity=66
 leaf clo-aac1fd7afbcecbce 0 "nth"
 leaf clo-aac1fd7afbcecbce 1 "vs.core/num-int"
 leaf clo-aac1fd7afbcecbce 2 "vs.core/num-equals"
@@ -32,7 +32,7 @@ leaf clo-aac1fd7afbcecbce 25 "\x02:total-blocks"
 leaf clo-aac1fd7afbcecbce 26 "vs.core/rt-kvmap-own"
 leaf clo-aac1fd7afbcecbce 27 "\x02:min"
 leaf clo-aac1fd7afbcecbce 28 "\x02:create?"
-leaf clo-aac1fd7afbcecbce 29 "vs.mmap/map-file!"
+leaf clo-aac1fd7afbcecbce 29 "vs.base.region/map-file!"
 leaf clo-aac1fd7afbcecbce 30 "\x02:addr"
 leaf clo-aac1fd7afbcecbce 31 "vs.core/rt-win-open"
 leaf clo-aac1fd7afbcecbce 32 "vs.core/rt-win-q1"
@@ -71,4 +71,4 @@ leaf clo-aac1fd7afbcecbce 64 "\x02:desc-regions"
 leaf clo-aac1fd7afbcecbce 65 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf clo-aac1fd7afbcecbce 66 "vs.core/rt-ptab-call2"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

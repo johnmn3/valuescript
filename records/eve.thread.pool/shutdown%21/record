@@ -1,0 +1,28 @@
+vs-record 1
+name eve.thread.pool/shutdown!
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:cfab344b7c219c75a08b9da1ce6e0f6300b6cb346df387b95fa01bc4ba2d2c99 102
+module meta meta.wasm sha256:03b908057c29d2a44f9b299b34d7d69c4330d6759b30bb5e1881bdce02dfc8d5 842 kind=0
+module fn fn.wasm sha256:646d7b4bf7186e5b51b28841a71b3ddc1ee70bf11937e412d2e79baae62306ed 522 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/shutdown!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shutdown!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "no new submissions; queued work still runs, then the threads end"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.pool/IExecutor--vs-t--shutdown!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+inline eve.thread.pool/-shutdown!
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

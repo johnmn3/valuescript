@@ -1,0 +1,68 @@
+vs-record 1
+name eve.bin/reduce-lines
+source vendor/eve/src/eve/bin.cljc
+span sha256:dacf319327b45227372d3facb10da89ca49bc765f52ba70aed1566e08bf8701f 563
+module meta meta.wasm sha256:3454e66a8ce502e84e62203fdf5cbdc5ea92080823693ec2ae3430215dd5cf03 1001 kind=0
+module fn fn.wasm sha256:1606fa67f7acdf3c5f9aefbceee3ff99d785afb1abe5e7a2a1d3ca95f0e54a41 13644 kind=1 arity=67
+leaf meta 0 "eve.bin/reduce-lines"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reduce-lines"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "f over b's lines from init; a reduced answer ends the walk with its value."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01f"
+leaf meta 17 "\x01init"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay-1414753326"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:c"
+leaf fn 3 "vs.core/rt-field"
+leaf fn 4 "some?"
+leaf fn 5 "eve.bin/host-bytes-type"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.interop/type-of"
+leaf fn 8 "identical?"
+leaf fn 9 "\x02:off"
+leaf fn 10 "eve.bin/->bytes"
+leaf fn 11 "nth"
+leaf fn 12 "vs.core/num-long"
+leaf fn 13 "\x02:n"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/rt-scope-open-mark"
+leaf fn 19 "vs.core/num-double"
+leaf fn 20 "aget"
+leaf fn 21 "vs.core/num-bnot"
+leaf fn 22 "=="
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "vs.core/num-ulong"
+leaf fn 25 "\x02:sio"
+leaf fn 26 "\x02:blk"
+leaf fn 27 "\x02:pin"
+leaf fn 28 "eve.bin/Bin--vs-shape"
+leaf fn 29 "vs.core/rt-struct-alloc-t"
+leaf fn 30 "vs.core/rt-struct-set-mut"
+leaf fn 31 "reduced?"
+leaf fn 32 "deref"
+leaf fn 33 "vs.core/rt-drop-own"
+inline eve.bin/line-at
+inline eve.bin/line-end
+inline eve.bin/line-next
+inline eve.bin/run
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

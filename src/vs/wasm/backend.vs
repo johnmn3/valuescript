@@ -2071,13 +2071,19 @@
   (let [n (jw/-vcount ps)]
     (loop [j 0 acc acc] (if (< j n) (recur (inc j) (cu/form-conj acc (d-cx-keep cx env cl j (jw/-vnth slots (jw/-vnth ps j))))) acc))))
 (defn d-cx-keep-all
-  "jw/w5-emit-cx-keep-all: every slot of slots the env marks carried kept again, in slot order, appended to acc"
+  "jw/w5-emit-cx-keep-all: every slot of slots the env marks carried kept again, in slot order, appended to acc — only
+   while the env still types it a slab offset (jw/w5-hold-mt?), as jw/w5-emit-cx-keep-all decides since b03a3c934b: a
+   carried slot the body's env types otherwise (a rung long → an i64 local) holds no block, and r.cy takes an i32.
+   MEASURED before (2026-11-27 12:21 AM ET, CP30's pair ff5e48959672d77b, this mirror unguarded): atom.broker
+   broker/main.vs (fb292bbe9) refused at record 13614, `type mismatch: instruction requires [i32] but stack has [i64]`
+   ×6 — b03a3c934b had guarded jit_wasm's emitter, and this one is the pair's"
   [cx env cl slots acc]
   (let [n (jw/-vcount slots)]
     (loop [i 0 acc acc]
       (if (< i n)
-        (let [j (jw/w5-cx-index env (jw/-vnth slots i))]
-          (recur (inc i) (if (>= j 0) (cu/form-conj acc (d-cx-keep cx env cl j (jw/-vnth slots i))) acc)))
+        (let [s (jw/-vnth slots i)
+              j (jw/w5-cx-index env s)]
+          (recur (inc i) (if (and (>= j 0) (jw/w5-hold-mt? (jw/w5-env-get env s))) (cu/form-conj acc (d-cx-keep cx env cl j s)) acc)))
         acc))))
 
 (defn d-tail-release

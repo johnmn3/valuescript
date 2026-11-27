@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.thread-host/self
+eve.thread.cell/entry
+eve.thread.cell/next-id
+eve.thread.cell/now
+eve.thread.descriptor/descriptor
+get
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core

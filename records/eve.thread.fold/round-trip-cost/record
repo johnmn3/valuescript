@@ -1,0 +1,57 @@
+vs-record 1
+name eve.thread.fold/round-trip-cost
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:a1b1f2c8a44db9fe4a0099e2e07541303ec18db0c811c9f8c37dd78117d8944f 785
+module meta meta.wasm sha256:8cc13e780f18fff0d0b1a7d802fd5eac7c869c6c8bdd2ac8828ba10dcd29cce4 1155 kind=0
+module fn fn.wasm sha256:669f314cdc16019df0df5bf4c0f5804109e293a6efabf2a0d8a0c1e2a166fdc2 2261 kind=1 arity=65
+leaf meta 0 "eve.thread.fold/round-trip-cost"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01round-trip-cost"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A rung-0 pool's cost of moving one descriptor (its cell's host-atom swaps and messages together, counted as one\x0a   swap), \xc2\xb5s, and of each element it carries, ns: trivial descriptors round trip on p \xe2\x80\x94 warmed first \xe2\x80\x94 with no data\x0a   and with carry-probe elements. Kept in the pool's state: measured once per pool."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:eve.thread.fold/swap-cost"
+leaf fn 4 "eve.thread.fold/warm!"
+leaf fn 5 "System/currentTimeMillis"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "\x01eve.thread.fold\x00noop"
+leaf fn 10 "eve.thread.pool/submit"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "nth"
+leaf fn 13 "eve.thread.fold/carry-probe"
+leaf fn 14 "lookup-value"
+leaf fn 15 "range"
+leaf fn 16 "vec"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-quot"
+leaf fn 19 "\x02:swap-us"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.core/num-max"
+leaf fn 22 "\x02:swaps"
+leaf fn 23 "\x02:carry-ns"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "vs.core/rt-win-open"
+leaf fn 26 "vs.core/rt-win-q1"
+leaf fn 27 "vs.core/rt-win-q2"
+leaf fn 28 "assoc"
+leaf fn 29 "vs.core/prog-h-state-swap-stmt4"
+inline eve.thread.fold/ceil-quot
+inline eve.thread.fold/round-trips
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

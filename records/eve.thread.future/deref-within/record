@@ -1,0 +1,27 @@
+vs-record 1
+name eve.thread.future/deref-within
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:426a9d2173319a331989b2e97f6757ee557bcf4a149cfe9eccb1fa70c01b8e29 51
+module meta meta.wasm sha256:cf876a6ac2549c8476cf574e525ba2a372ee7df212d52a9586ca22bf18eb8697 768 kind=0
+module fn fn.wasm sha256:5ddd4156744973eb2bd74f0ee58677b60a54e8cd63d57b70304b05a318674d89 591 kind=1 arity=67
+leaf meta 0 "eve.thread.future/deref-within"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.future"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deref-within"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01ms"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.future/IFuture--vs-t--deref-within"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call3"
+inline eve.thread.future/-deref-within
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

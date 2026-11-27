@@ -1,0 +1,13 @@
+vs-record 1
+name clo-2855b0ad578ac5f3
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:bc9d4ca4beea4e6e19e1c1f7ce35b72a8f0a05a8bdfe903ca1c87d5d7f150c90 231
+module clo-2855b0ad578ac5f3 clo-2855b0ad578ac5f3.wasm sha256:6d4871be7e358a703854dcc0ae8712508176ebeaed17dbdb81ade2d5f75cbaa6 593 kind=1 cid=clo-2855b0ad578ac5f3 capc=2 argc=1 arity=67
+leaf clo-2855b0ad578ac5f3 0 "\x02:threads"
+leaf clo-2855b0ad578ac5f3 1 "conj"
+leaf clo-2855b0ad578ac5f3 2 "lookup-value"
+leaf clo-2855b0ad578ac5f3 3 "update"
+leaf clo-2855b0ad578ac5f3 4 "\x02:loops"
+leaf clo-2855b0ad578ac5f3 5 "assoc-in"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

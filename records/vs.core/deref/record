@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/deref
 source src/vs/core.vs
-span sha256:22d0033174396ecebd703cab7e3b897992209ffffce0c91e2900b6618b2efa65 1924
-module fn fn.wasm sha256:7d71f343dc32221c2270b94922ef485ace428b7f43628e6d98b96e14c90bad75 2062 kind=1
+span sha256:c62fa85eb8c830670c1170f6f3102a888302e1a53b058d9ba235179fdae66de2 2552
+module fn fn.wasm sha256:d8f637408994c4e6f562ac278a6c6030321f253268c9f02c0c924e03ec557212 2263 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture?"
 leaf fn 1 "vs.core/prog-h-future-deref"
 leaf fn 2 "vs.core/-atom-or-volatile?"
@@ -26,7 +26,11 @@ leaf fn 19 "vs.core/rt-call0"
 leaf fn 20 "java.lang.NullPointerException"
 leaf fn 21 "vs.core/prog-h-throwable"
 leaf fn 22 "throw-error"
-leaf fn 23 "java.lang.ClassCastException"
-leaf fn 24 "deref: not an atom or volatile"
+leaf fn 23 "clojure.lang.IDeref"
+leaf fn 24 "deref"
+leaf fn 25 "vs.core/prog-h-iface-method"
+leaf fn 26 "java.lang.ClassCastException"
+leaf fn 27 "deref: not an atom or volatile"
+leaf fn 28 "vs.core/rt-call1"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

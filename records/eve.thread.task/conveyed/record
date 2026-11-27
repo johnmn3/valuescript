@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.task/conveyed
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:ea4bcac30e5f5e05fbdc7d6c561852246fc539868e4fb68d414d1f0d328dcbac 28
+module value value.wasm sha256:fa793a3d1e6d3741e9975d76df5986d9091fbd3ae0b6d6c7c6f8527578c8fdf9 622 kind=2
+module meta meta.wasm sha256:f419279293593c65f542443bf736cb87ba0122db560d3324e529314358d70423 489 kind=0
+leaf value 0 "eve.thread.task/conveyed"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.task/conveyed"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

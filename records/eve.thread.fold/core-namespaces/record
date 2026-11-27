@@ -1,0 +1,29 @@
+vs-record 1
+name eve.thread.fold/core-namespaces
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:2269d837fcdd0226205434bd424a9d667516f68e69d98d7c39f10980721b0227 224
+module value value.wasm sha256:b253985b8ee02146dfba153fe4b69b8f224820c1df4e3ff0f50614d9cede7395 567 kind=2
+module meta meta.wasm sha256:5c47bfac99cfdae2deed458823047fa759052bc5ba0e6f102c9ca046159c76de 878 kind=0
+leaf value 0 "eve.thread.fold/core-namespaces"
+leaf value 1 "clojure.core"
+leaf value 2 "cljs.core"
+leaf value 3 "\x01clojure.core\x00map"
+leaf value 4 "namespace"
+leaf value 5 "set"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.fold/core-namespaces"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-namespaces"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "The namespaces a transducer's head resolves into: Clojure's, ClojureScript's, and the host's own core as its\x0a   syntax-quote names it."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

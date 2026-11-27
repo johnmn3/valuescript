@@ -1197,8 +1197,8 @@
          1))
      (wasm/defn- tl_enqueue_d [x dd dn]
        (wasm/if (wasm/= (tl_zq_put_d x dd dn (retire_epoch_current)) 0)
-         1
-         (tl_zp_pend_d x dd dn)))
+         (tl_zp_pend_d x dd dn)   ;; the queue refused: pend (D59-ENQ, perfb 2026-11-26 — the arms were swapped: a put that QUEUED was pended too, one that was refused answered 1 with no entry)
+         1))
      ;; THE SPIKE, U1_DERIVE OFF (T1 item 2 reverted): 22f1b1c132^ tally.vs:955-957 and 963-981 verbatim — the enqueue
      ;; re-derives x's descriptor for its park stamp (tl_park_d) and the stamp's page (tl_col). Called only by the OFF
      ;; bodies (tl_drop_y_u0, tl_drop_yd_u0, tally_retire's OFF tail) and the flush's OFF re-queues
@@ -1223,8 +1223,8 @@
          1))
      (wasm/defn- tl_enqueue_u0 [x]
        (wasm/if (wasm/= (tl_zq_put_u0 x (retire_epoch_current)) 0)
-         1
-         (tl_zp_pend_u0 x)))
+         (tl_zp_pend_u0 x)   ;; the queue refused: pend (D59-ENQ, perfb 2026-11-26 — the arms were swapped: a put that QUEUED was pended too, one that was refused answered 1 with no entry)
+         1))
 
      ;; ── D59: THE PENDING-ZERO STACK ──
      ;; A zero the queue refuses is pended, not leaked. The entry is ONE word (x, as a queue entry's first word)

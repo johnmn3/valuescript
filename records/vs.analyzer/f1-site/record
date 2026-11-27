@@ -1,24 +1,59 @@
 vs-record 1
 name vs.analyzer/f1-site
 source src/vs/analyzer.vs
-span sha256:f2316fd7e15be3702c4d3c3768d166aab2d095765076fa8d9ef54bc7bc59828d 742
-module fn fn.wasm sha256:ff8410c7e50c0d5e1c05058afd74cb3d5c8200789ee1ce02e94b33d869e75688 3475 kind=1
-leaf fn 0 "vs.analyzer/f1-site0"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "reduce"
-leaf fn 4 "values-equal"
-leaf fn 5 "transduce"
-leaf fn 6 "take-while"
-leaf fn 7 "take"
-leaf fn 8 "take-nth"
-leaf fn 9 "map-indexed"
-leaf fn 10 "mapcat"
-leaf fn 11 "range"
+span sha256:e45b480b18f3f9836d1ed438af31be2e0c57e0a13c6e48445838d44cfd5f8447 4113
+module fn fn.wasm sha256:235c85941f779e89c4854c4a7a292c251abb5c4d986e668fec76f02c1cd53414 9528 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 ""
+leaf fn 3 "vs.analyzer/f1-why-mode"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "values-equal"
+leaf fn 7 "VS_RUNG"
+leaf fn 8 "System/getenv"
+leaf fn 9 "why"
+leaf fn 10 "reset!"
+leaf fn 11 "reduce"
 leaf fn 12 "vs.analyzer/f1-core-head?"
-leaf fn 13 "vec"
-leaf fn 14 "vs.analyzer/f1-mapcat-ok?"
-inline vs.analyzer/f1-new-kind?
-inline vs.analyzer/f1-plain-source?
+leaf fn 13 "transduce"
+leaf fn 14 "vs.analyzer/f1-why?"
+leaf fn 15 "vs.analyzer/f1-walk-q"
+leaf fn 16 "F1-OFF"
+leaf fn 17 "?"
+leaf fn 18 "head"
+leaf fn 19 "println"
+leaf fn 20 "vs.analyzer/f1-view-call?"
+leaf fn 21 "vs.analyzer/f1-view-site"
+leaf fn 22 "vs.analyzer/reader-accum-new"
+leaf fn 23 "greater-than"
+leaf fn 24 "->>"
+leaf fn 25 "vs.analyzer/f1-xthread-form?"
+leaf fn 26 "vs.analyzer/f1-thread-last-expand"
+leaf fn 27 "vs.analyzer/f1-step-kind"
+leaf fn 28 "vs.analyzer/make-vector"
+leaf fn 29 "vs.analyzer/accumulator-4"
+leaf fn 30 "vs.analyzer/reader-accum-push"
+leaf fn 31 "fn"
+leaf fn 32 "fn*"
+leaf fn 33 "vs.analyzer/f1-purity"
+leaf fn 34 "pure"
+leaf fn 35 "vs.analyzer/f1-arg-purity"
+leaf fn 36 "vs.analyzer/f1-nored-f"
+leaf fn 37 "vs.analyzer/accumulator-6"
+leaf fn 38 "purity"
+leaf fn 39 "comp"
+leaf fn 40 "vs.analyzer/f1-why-step-off!"
+leaf fn 41 "vs.analyzer/accumulator-2"
+leaf fn 42 "identity"
+leaf fn 43 "vs.analyzer/accumulator-1"
+leaf fn 44 "vs.analyzer/f1-why-off!"
+inline vs.analyzer/f1-any-thread-form?
+inline vs.analyzer/f1-fn-name
+inline vs.analyzer/f1-rev
+inline vs.analyzer/f1-step-pure?
+inline vs.analyzer/f1-why-off!
+inline vs.analyzer/f1-why-xs-off!
+inline vs.analyzer/f1-why?
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

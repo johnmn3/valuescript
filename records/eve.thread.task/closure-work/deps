@@ -1,0 +1,14 @@
+apply
+clojure.core/merge
+eve.thread-host/capture-frame
+eve.thread.task/task-fn
+eve.thread.task/tfn?
+get
+list
+symbol?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-35852e93200ee6b9
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-35852e93200ee6b9 clo-35852e93200ee6b9.wasm sha256:003e0b44e6c21dd9439c6d6e28c4f179d6606e309709f69d954e0c4148b597dc 541 kind=1 cid=clo-35852e93200ee6b9 capc=2 argc=1 arity=67
+leaf clo-35852e93200ee6b9 0 "-claim-next!"
+leaf clo-35852e93200ee6b9 1 "get"
+leaf clo-35852e93200ee6b9 2 "assoc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

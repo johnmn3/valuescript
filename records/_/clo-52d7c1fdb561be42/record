@@ -1,0 +1,13 @@
+vs-record 1
+name clo-52d7c1fdb561be42
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:ed1fd01cb4644f4741ce262dde188e3c936baa831fe49d47d48783c1ce66910d 241
+module clo-52d7c1fdb561be42 clo-52d7c1fdb561be42.wasm sha256:bc1688397ad4fb43071bcda2d7fba0f3450c41f8abce1929be16b36083507af1 873 kind=1 cid=clo-52d7c1fdb561be42 capc=1 argc=1 arity=66
+leaf clo-52d7c1fdb561be42 0 "\x02:live"
+leaf clo-52d7c1fdb561be42 1 "get"
+leaf clo-52d7c1fdb561be42 2 "vs.core/num-gt"
+leaf clo-52d7c1fdb561be42 3 "vs.core/num-dec"
+leaf clo-52d7c1fdb561be42 4 "lookup-value"
+leaf clo-52d7c1fdb561be42 5 "update"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

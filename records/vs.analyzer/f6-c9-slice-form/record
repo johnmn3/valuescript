@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-slice-form
 source src/vs/analyzer.vs
 span sha256:e831e767e0580618f58f1657c88ca4e8635431bacf2627c39aa76cb23c6aa06c 2277
-module fn fn.wasm sha256:36b5bb00f5b90c6e411c2aeba38b52b8e833701a4a81373cfd4503a90feac9f2 2554 kind=1
+module fn fn.wasm sha256:0159f78365c6f6b8b9b63479f522aa7b3e39acbd7c99874ac2c6d1876f7a87df 2602 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "s--vs-c9s"
 leaf fn 2 "vs.reader-host/sym"
@@ -38,4 +38,4 @@ leaf fn 31 "reduce"
 inline vs.analyzer/f6-c9-inb
 inline vs.analyzer/f6-c9-rebuild
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

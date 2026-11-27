@@ -1,0 +1,14 @@
+clojure.core/merge
+deref
+eve.thread.cell/-cell
+eve.thread.cell/-submit!
+eve.thread.cell/find-pool
+get
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core
+vs.macros/when-let-core

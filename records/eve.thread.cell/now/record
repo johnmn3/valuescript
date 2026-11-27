@@ -1,0 +1,22 @@
+vs-record 1
+name eve.thread.cell/now
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:5cd160445fb635c67f63f58e5b6248dd466205e570b80d93c4aebb94d7aa8329 27
+module meta meta.wasm sha256:22e9590e4011527248dacad793ade7f6b20bb736d90560cc44cd36b7bbca0863 696 kind=0
+module fn fn.wasm sha256:ae326aa592a55fe929aa82b4474dcbaf7236e8180f5354da82e022c9fd1df2fc 431 kind=1 arity=64
+leaf meta 0 "eve.thread.cell/now"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01now"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "list"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "System/currentTimeMillis"
+inline eve.process/now-ms
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -8,7 +8,7 @@
  * fd_write to fd 1 is the host's own code, so a frame is served inside that call and its answer queued; the guest's
  * next fd_read of fd 0 takes queued answers before any byte of the real stdin.
  *
- * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc,net,fetch,timer (vs.host's `served`; with --term on a terminal,
+ * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc,net,fetch,timer,sql (vs.host's `served`; with --term on a terminal,
  * tty too: vs-term.h). net, fetch and timer are vs-bridge-net.h's: their answers come later, from the loop the guest's
  * next wait on fd 0 runs.
  *
@@ -204,6 +204,7 @@ static const char *jstrv(jv *o, const char *key) { jv *x = jget(o, key); return 
 
 /* ---- the answers queued for fd 0 ---- */
 static int BRIDGE;
+static int UPSTREAM = -1;   /* THE UPSTREAM (bridge_frame): VS_HOST_UPSTREAM=1, read once */
 static sbuf ANS;
 static size_t ANS_AT;
 static size_t ans_take(uint8_t *dst, size_t n) {
@@ -231,6 +232,7 @@ static void answer_error(jv *rid, const char *why) {
 }
 
 #include "vs-bridge-net.h"   /* net, fetch, timer — and the handle table proc's pipes join */
+#include "vs-bridge-sql.h"   /* sql: a SQLite database the program owns (VS_HOST_SQL) */
 
 /* ---- proc ---- */
 typedef struct { int id; pid_t pid; int pgrp; int out_fd, err_fd; long ph[3]; } kid;   /* pgrp: :session; ph: pipes, -1 none */
@@ -511,6 +513,7 @@ static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
 }
 
 static void bridge_frame(const char *s, size_t n) {
+  if (UPSTREAM < 0) { const char *u = getenv("VS_HOST_UPSTREAM"); UPSTREAM = u && !strcmp(u, "1"); }
   const char *p = s, *e = s + n;
   jv v;
   if (!jparse(&p, e, &v) || v.t != J_ARR || v.n < 3 || v.a[1].t != J_STR || v.a[2].t != J_STR) {
@@ -521,8 +524,23 @@ static void bridge_frame(const char *s, size_t n) {
   if (!strcmp(v.a[1].s, "proc")) serve_proc(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "net")) serve_net(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
-  else if (!strcmp(v.a[1].s, "timer")) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
-  else {
+  else if (!strcmp(v.a[1].s, "timer") && !(UPSTREAM && !strcmp(v.a[2].s, "alarm"))) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "sql")) serve_sql(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (UPSTREAM) {
+    /* THE UPSTREAM: a family this host does not serve goes up — the frame verbatim on this process's stdout, to the
+     * parent that started it (the simulator: inspect's workerd in VS, INSPECT-SIMULATOR-PLAN U3), whose answers and
+     * events come back on this process's stdin, where the guest's fd 0 reads them when no answer of ours is queued.
+     * VS_HOST_UPSTREAM=1 in this process's environment turns it on; the parent announces the families it serves
+     * (--env VS_HOST_OPS=… after --host). Off, the frame is refused, as before. `timer alarm` goes up too: a Durable
+     * Object's own alarm (vs.cf.worker/set-alarm!) is the object's host's, which delivers POST /__vs/alarm when due. */
+    static const char pre[] = "\x1b_vshost ", post[] = "\x1b\\";
+    sbuf f = {0};
+    sb_put(&f, pre, sizeof pre - 1);
+    sb_put(&f, s, n);
+    sb_put(&f, post, sizeof post - 1);
+    for (size_t at = 0; at < f.n;) { ssize_t w = write(1, f.p + at, f.n - at); if (w <= 0) break; at += (size_t) w; }
+    free(f.p);
+  } else {
     char why[300];
     snprintf(why, sizeof why, "no host serves op family :%s", v.a[1].s);
     answer_error(&v.a[0], why);

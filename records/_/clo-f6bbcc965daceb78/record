@@ -1,0 +1,8 @@
+vs-record 1
+name clo-f6bbcc965daceb78
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:5a63805be012c8e6aa7a094ee3aec8827345f60f522c28148c97367ed70c2832 293
+module clo-f6bbcc965daceb78 clo-f6bbcc965daceb78.wasm sha256:4bcddd6922dd8246ef26e114cfa5f787edb0602436b7bbabe71bf6ca137751ab 480 kind=1 cid=clo-f6bbcc965daceb78 capc=1 argc=1 arity=66
+leaf clo-f6bbcc965daceb78 0 "eve.thread.task/rename"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -6,8 +6,7 @@ b0+159 2 4 5 4 32
 b0+245 2 2 3 16 17 cond
 b0+247 2 5 13 5 25
 b0+257 2 5 5 15 22
-b0+259 2 7 9 7 35 vs.macros/f6-sym-named?
-b0+1201 2 6 7 15 21 cond
+b0+259 2 6 7 15 21 cond
 b0+1208 2 8 9 8 35 vs.macros/f6-sym-named?
 b0+2150 2 6 7 15 21 cond
 b0+2157 2 9 9 9 33 vs.macros/f6-sym-named?

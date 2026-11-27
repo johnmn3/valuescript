@@ -1,0 +1,17 @@
+vs-record 1
+name vs.base.net.bytes/-table
+source src/vs/base/net/bytes.vs
+span sha256:15e2b0cac0bc558e89a7f39ede7d616731492b6a3b7aa2cf9c33ba74af39a507 358
+order 1000000
+module fn fn.wasm sha256:7dd919af2a6acf55808108f43d0c0862936cbeb94b3751d401111be25049fc5e 808 kind=1 arity=65
+leaf fn 0 "vs.base.net.bytes/-tables"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "clo-4e10f132113cbb36"
+leaf fn 4 "range"
+leaf fn 5 "mapv"
+leaf fn 6 "clo-9e4c0c0cbf5db391"
+leaf fn 7 "reset!"
+leaf fn 8 "nth"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

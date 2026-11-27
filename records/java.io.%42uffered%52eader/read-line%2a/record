@@ -1,0 +1,15 @@
+vs-record 1
+name java.io.BufferedReader/read-line*
+source src/java/io/BufferedReader.vs
+span sha256:fa9d38b123c94adb3fef4b214ede7c69bc11c44d93af9b1cac8ca311a27509e7 147
+order 1000000
+module fn fn.wasm sha256:6644d903e4bad26d48ef9fb172296abbff2f4488e8f6e2f1e6415933feb4653f 693 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-stream?"
+leaf fn 4 "vs.core/prog-h-read-line"
+leaf fn 5 "java.io.BufferedReader/-read-line"
+leaf fn 6 "first"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -7,19 +7,19 @@
                  faulted in once: `read:equal adoptions:<n>` (or `read:differs` / `read:none`)
      GET /store-put, /store-get  the page store alone (no slab pages): one text under one key into the object's SQLite
                  through the sql store's :put, read back through its :get after a restart: `put` / `got:<text>`
-     GET /bound  the plan's 64-page working-set bound (vs.tier/working-set!, :memory mode — a Durable Object's wasm memory
+     GET /bound  the plan's 64-page working-set bound (vs.base.net.pages/working-set!, :memory mode — a Durable Object's wasm memory
                  never gives a page back, so the bound is LOGICAL: past it the oldest adopted pages are written back to the
                  object's SQLite and their regions reused by the next adoptions, L14 unit 7): the map read back under it,
                  `bounded resident:<r> claimed:+<c>` when the adopted pages resident stay <= 64 and the regions the read
                  claimed <= 64 + 4, else `unbounded …`; then two reads under a 4-page bound, ` evict:<n> reloads:<n>
                  reuses:<n> equal:<bool>` appended. The observable is claimed regions and the CID table's adopted pages
-                 (vs.tier/kstat-tier, the plan's rt-kstat-tier), not memory bytes.
+                 (vs.base.net.pages/kstat-tier, the plan's rt-kstat-tier), not memory bytes.
      (GET /net-bound — Phase 3 unit 3.2's network value read through the block tier under a working-set bound — went
      with the block tier: a network value is fetched and decoded whole, vs.net.remote-atom over eve.net.codec.)"
-  (:require [vs.http.server :as server]
+  (:require [vs.http-server :as server]
             [vs.host :as host]
-            [vs.mmap :as mmap]
-            [vs.tier :as tier]))
+            [vs.region :as mmap]
+            [vs.net.pages :as tier]))
 
 (defn- want [i] (* 3 i))
 
@@ -32,7 +32,7 @@
 
 (defn- read-across
   "M4 (the unit-7 audit): the map read a hundred keys at a time, each hundred re-reading the root from its text
-   (vs.tier/root-value), the policy run between hundreds — evicted regions reused DURING the read, no program pin:
+   (vs.base.net.pages/root-value), the policy run between hundreds — evicted regions reused DURING the read, no program pin:
    ` across:<equal> across-reuses:<n> across-evictions:<n> across-resident:<r>`"
   []
   (let [store (tier/sql-store)

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.base.net.bytes/unhex
+source src/vs/base/net/bytes.vs
+span sha256:53214e7d58d268f2f2ed4e7d164d5763668556fc9e10d9865d8393aa74d4399e 267
+order 1000000
+module fn fn.wasm sha256:63edbaa7d15ab1c6f456d757896b697ab746371644c3a644f81357cc780c16b9 893 kind=1 arity=65
+leaf fn 0 "clo-8034654147be28a7"
+leaf fn 1 "identity"
+leaf fn 2 "vs.base.net.bytes/len"
+leaf fn 3 "quot"
+leaf fn 4 "clo-b61cea639c121bad"
+leaf fn 5 "range"
+leaf fn 6 "mapv"
+leaf fn 7 "vector?"
+leaf fn 8 "vec"
+leaf fn 9 "count"
+leaf fn 10 "vs.base.net.bytes/join-range"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

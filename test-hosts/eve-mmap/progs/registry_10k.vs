@@ -3,7 +3,7 @@
    past the 256 the .root header holds (root word 20, by CAS), every value reads back, and the domain reopened finds them.
    Run under vs-eve-host (vs/test-hosts/eve-mmap/registry_test.py): EVE_BASE names the domain's files, under an
    --eve-root the host maps. One line a fact, for the driver."
-  (:require [vs.eve-disk :as ed]))
+  (:require [vs.atom :as ed]))
 
 (def base (System/getenv "EVE_BASE"))
 (def n 10000)

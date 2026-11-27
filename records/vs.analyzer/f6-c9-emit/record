@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
 span sha256:35f41d976e00153eaf85f14a4af92551cfd354143be405532af6d75837af410a 4538
-module fn fn.wasm sha256:ba8d22d1f3af9ec6331a8827d65f294802486bf3a192349d12043adcfcb8fe55 4748 kind=1
+module fn fn.wasm sha256:1f4c92ac4ee6d2e7697381f6572fe0afe39d84c79e8f47a6a7c66fab1251b974 4796 kind=1
 leaf fn 0 "i--vs-c9"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "b--vs-c9"
@@ -38,4 +38,4 @@ leaf fn 31 "clojure.core"
 inline vs.analyzer/f6-c9-rebuild
 inline vs.analyzer/f6-c9-walked
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

@@ -1,0 +1,36 @@
+vs-record 1
+name java.io.BufferedReader/-read1
+source src/java/io/BufferedReader.vs
+span sha256:ffa4d15e5ae6dcc5b46e37a17cfcb66e0ef3cc78af32f9cee5a006666c80b722 617
+order 1000000
+module fn fn.wasm sha256:cc56f024f8a9771f08274df6c8a58428b7bb9561e980978dfcdb7a64676f59ad 2645 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:closed"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.io.IOException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Stream closed"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:nx"
+leaf fn 12 "\x02:nc"
+leaf fn 13 "\x02:mk"
+leaf fn 14 "\x02:lim"
+leaf fn 15 "assoc"
+leaf fn 16 "\x02:cb"
+leaf fn 17 "subvec"
+leaf fn 18 "\x02:cap"
+leaf fn 19 "nth"
+leaf fn 20 "\x02:in"
+leaf fn 21 "-readChars"
+leaf fn 22 "vs.interop/invoke"
+leaf fn 23 "into"
+leaf fn 24 "count"
+leaf fn 25 "reset!"
+leaf fn 26 "\x02:slf"
+leaf fn 27 "values-equal"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

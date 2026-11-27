@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/iife-let-form
 source src/vs/analyzer.vs
 span sha256:50bfeefa4e3a3b080e0098b9d982b3b4dddd3da905866b1791e56069285333d0 999
-module fn fn.wasm sha256:e714734e33628af2716a0f6b389c5ba93ccabc9e65112a8c23cb47c1b8c4d16e 5322 kind=1
+module fn fn.wasm sha256:ecd290e86bbda116653030227795a9984a30dedb5bb81ac61b54c98bc91104db 5346 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "greater-or-equal"
@@ -26,4 +26,4 @@ inline vs.analyzer/iife-body-clear?
 inline vs.analyzer/iife-params-ok?
 inline vs.analyzer/local-head?
 layout value
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

@@ -18179,18 +18179,19 @@
          (wasm/set! mf (wasm/- (wasm/i32-load M :offset 16) nimp))
          (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) b)
          (wasm/i32-store (wasm/+ tb (wasm/shl mf 3)) (wasm/- q b) :offset 4)))
-     ;; a hook that keeps its body: `vs.thread/thread-join` unless its body (at the slot [$pp]: pointer, then length at +4)
+     ;; a hook that keeps its body: `vs.base.thread/thread-join` unless its body (at the slot [$pp]: pointer, then length at +4)
      ;; is the legacy identity stub `local.get 0` — transform.py's own condition ("not the identity stub; left to the
      ;; corpus"). MEASURED before (probe pair 4, 6a01c43b): forwarded unconditionally, the corpus's join of an unboxed
      ;; handle went to $vs_vf_join_b and scope_threads_test answered 6 of 14 tests nil / 0 at 1 and 4 workers; transform.py
      ;; rewired 32 hooks there, the link 33 — the 33rd this one
      (wasm/defn- lk_mesh_keep {:raw-memory true} [kp kl pp]
        (wasm/let [b 0]
-         (wasm/when (wasm/not= kl 26) (wasm/return 0))   ;; `mesh:` + 21
-         (wasm/when (wasm/bit-or (wasm/not= (wasm/i64-load kp :offset 5) (wasm/i64-const "0x61657268742e7376"))   ;; "vs.threa"
-                      (wasm/bit-or (wasm/not= (wasm/i64-load kp :offset 13) (wasm/i64-const "0x6461657268742f64"))   ;; "d/thread"
-                        (wasm/bit-or (wasm/not= (wasm/i32-load kp :offset 21) 0x696f6a2d)   ;; "-joi"
-                          (wasm/not= (wasm/i32-load8-u kp :offset 25) 0x6e))))   ;; "n"
+         (wasm/when (wasm/not= kl 31) (wasm/return 0))   ;; `mesh:` + 26 (vs.base.thread/thread-join: the mesh is vs.base.thread since 2026-11-26)
+         (wasm/when (wasm/bit-or (wasm/not= (wasm/i64-load kp :offset 5) (wasm/i64-const "0x2e657361622e7376"))   ;; "vs.base."
+                      (wasm/bit-or (wasm/not= (wasm/i64-load kp :offset 13) (wasm/i64-const "0x742f646165726874"))   ;; "thread/t"
+                        (wasm/bit-or (wasm/not= (wasm/i32-load kp :offset 21) 0x61657268)   ;; "hrea"
+                          (wasm/bit-or (wasm/not= (wasm/i32-load kp :offset 25) 0x6f6a2d64)   ;; "d-jo"
+                            (wasm/not= (wasm/i32-load16-u kp :offset 29) 0x6e69)))))   ;; "in"
            (wasm/return 0))
          (wasm/set! b (wasm/i32-load pp))
          ;; the identity stub: no locals · local.get 0 · end

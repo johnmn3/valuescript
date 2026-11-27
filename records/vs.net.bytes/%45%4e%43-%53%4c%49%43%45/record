@@ -1,9 +1,0 @@
-vs-record 1
-name vs.net.bytes/ENC-SLICE
-source src/vs/net/bytes.vs
-span sha256:8b2bf28023c966ae3732f7aa5d0509eb02f5882ee4713c780220ac3916997f2e 31
-module value value.wasm sha256:58c656071b9ee776633af3381e7af32f70447ff967263e3a5f618c34543ef50d 462 kind=2
-leaf value 0 "vs.net.bytes/ENC-SLICE"
-leaf value 1 "vs.core/rt-def-set!"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

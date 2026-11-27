@@ -22,7 +22,7 @@
    apart from the literal it equals (MD-3's F1)."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.meter.input :as in]
-            [vs.net.bytes :as bytes]))
+            [vs.base.bin :as bytes]))
 
 (def n 200)
 (defn K [i] (keyword (str "k" i)))
@@ -165,7 +165,7 @@
     (is (= 325 (bytes/len rb)))   ;; ExtCID v3: hamt.vs ROOT_BLOCK_SIZE, 261 + one 64-B slot
     (is (= 2 (count (:blocks o))))
     (testing "the checker's image of the root is the kernel's, and its SHA the root's seal"
-      (is (= (vs.core/rt-block-image (vs.core/rt-addr ref-map)) (in/block-image rb)))
+      (is (= (bytes/bin (vs.core/rt-block-image (vs.core/rt-addr ref-map))) (in/block-image rb)))
       (is (= (bytes/hex (bytes/slice rb 32 64)) (sha-hex (in/block-image rb)))))   ;; the own SHA @32 (FORMAT.md §2.1)
     (is (= n (in/checked-count c o)))
     (testing "a forged count fails the re-hash"

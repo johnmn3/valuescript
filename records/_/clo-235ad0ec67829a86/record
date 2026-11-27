@@ -1,0 +1,11 @@
+vs-record 1
+name clo-235ad0ec67829a86
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:abe0ac83605e84e6bc2bba5fe91732fccddb3466b3204f4d0d5794a66ab5d4a9 195
+module clo-235ad0ec67829a86 clo-235ad0ec67829a86.wasm sha256:5dc38502b1667b6d33151deac6490d7f2070a3996a777daf802e9731a6e24826 599 kind=1 cid=clo-235ad0ec67829a86 capc=1 argc=1 arity=66
+leaf clo-235ad0ec67829a86 0 "eve.thread.pool/IExecutor--vs-t--submit"
+leaf clo-235ad0ec67829a86 1 "lookup-value"
+leaf clo-235ad0ec67829a86 2 "vs.core/rt-ptab-fn"
+leaf clo-235ad0ec67829a86 3 "apply"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

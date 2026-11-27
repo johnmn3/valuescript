@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/OP_TIER
+source src/vs/base/region.vs
+span sha256:5157924080c10a057432a6425a17af7a9ce52a2ae46627bc9ec52a140904c073 25
+module value value.wasm sha256:fbd14be9c12f13c7a85ea23863a20533b90ff99f2499f60b6c46ff7e1a9d1afd 460 kind=2
+leaf value 0 "vs.base.region/OP_TIER"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

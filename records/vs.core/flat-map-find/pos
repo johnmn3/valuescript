@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+15 2 -10 3 -2 28
+b0+15 2 2 11 2 29
 b0+21 2 2 3 4 53
 b0+23 2 3 11 3 33
 b0+31 2 2 3 4 53
@@ -9,9 +9,5 @@ b0+67 2 4 5 4 52
 b0+69 2 4 17 4 25
 b0+73 2 4 5 4 52
 b0+74 2 4 26 4 51 vs.core/flat-map-entry-g
-b0+106 2 -4 19 -4 37 vs.core/flat-map-ord
-b0+120 2 4 26 4 51 vs.core/flat-map-entry-g
-b0+183 2 -2 11 -2 24
-b0+248 2 4 26 4 51 vs.core/flat-map-entry-g
 b0+775 2 4 5 4 52
 b0+776 0 0 0 0 0

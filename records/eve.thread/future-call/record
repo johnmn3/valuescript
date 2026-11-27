@@ -1,0 +1,15 @@
+vs-record 1
+name eve.thread/future-call
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+module value value.wasm sha256:4c61911a2f5d727cf2f09fba0c4b9cd9681716be8c4347eaff9ab8557e35fec3 515 kind=2
+module meta meta.wasm sha256:249e2c95afe584540c26b27d0ef67cd29c468d935503f8774963844927a1fe32 487 kind=0
+leaf value 0 "eve.thread/future-call"
+leaf value 1 "eve.thread.pool/future-call*"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread/future-call"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

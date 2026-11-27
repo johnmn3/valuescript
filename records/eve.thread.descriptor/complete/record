@@ -1,0 +1,40 @@
+vs-record 1
+name eve.thread.descriptor/complete
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:9af124c0b7cbb5e556ae439cb987e18faee039ffc85a39cfcd30763ec158b415 540
+module meta meta.wasm sha256:30ac37b40599eb6fecb8a201a341f8899776c79cb94789664986bbe6fa47d1af 1124 kind=0
+module fn fn.wasm sha256:95425d03c8bf3d7b3838b336a0bb6352dbbfa61b8e7ce6dd7b53b52aefb90098 1219 kind=1 arity=69
+leaf meta 0 "eve.thread.descriptor/complete"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01complete"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The owner's result: :done with value v (ok? true) or :failed with error data v. Accepted only while token is still\x0a   the descriptor's claim \xe2\x80\x94 a completion from an owner whose descriptor was adopted (restarted elsewhere) is ignored:\x0a   d is answered unchanged."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01d"
+leaf meta 12 "\x01token"
+leaf meta 13 "\x01ok?"
+leaf meta 14 "\x01v"
+leaf meta 15 "\x01now"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:claim"
+leaf fn 1 "get"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "\x02:running"
+leaf fn 4 "\x02:state"
+leaf fn 5 "\x02:blocked"
+leaf fn 6 "\x02:done"
+leaf fn 7 "\x02:value"
+leaf fn 8 "assoc"
+leaf fn 9 "\x02:blocked-on"
+leaf fn 10 "\x02:failed"
+leaf fn 11 "\x02:error"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-ca594f123d5af557
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:5554733341c6de4083067f5f872191edc0fbca2682d8f68a0a80a7a9ce23a4e7 446
+module clo-ca594f123d5af557 clo-ca594f123d5af557.wasm sha256:c9a8646fe8c9aeb71df0f087be302de905cb6bcd8e980b63727bc298b4c2c89b 918 kind=1 cid=clo-ca594f123d5af557 capc=1 argc=1 arity=66
+leaf clo-ca594f123d5af557 0 "deref"
+leaf clo-ca594f123d5af557 1 "vs.core/char-count"
+leaf clo-ca594f123d5af557 2 "vs.core/num-lt"
+leaf clo-ca594f123d5af557 3 "next"
+leaf clo-ca594f123d5af557 4 "first"
+leaf clo-ca594f123d5af557 5 "conj"
+leaf clo-ca594f123d5af557 6 "nth"
+leaf clo-ca594f123d5af557 7 "reset!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

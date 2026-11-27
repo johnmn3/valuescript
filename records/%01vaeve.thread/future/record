@@ -1,0 +1,16 @@
+vs-record 1
+name vaeve.thread/future
+source vendor/eve/src/eve/thread.cljc
+span sha256:83eb7dd69799078a24eeab42ffa2c72c341af976a11a664e9f90afed1ee76ff9 228
+order 1
+module fn fn.wasm sha256:8550e50b951ae14b4f3c9674a43288742e28832a81bdbfe5fa1f1b08e2e14379 657 kind=1 arity=67
+leaf fn 0 "\x01eve.thread\x00future-call"
+leaf fn 1 "list"
+leaf fn 2 "\x01eve.thread\x00tfn"
+leaf fn 3 "vector"
+leaf fn 4 "lookup-value"
+leaf fn 5 "concat"
+leaf fn 6 "seq"
+leaf fn 7 "apply"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

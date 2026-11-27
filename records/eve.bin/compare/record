@@ -1,8 +1,8 @@
 vs-record 1
 name eve.bin/compare
 source vendor/eve/src/eve/bin.cljc
-span sha256:09afc71e6d5ba84c4c5ec86ef78d1c42adf722812ad298bcae0c5c1c31e65c60 590
-module meta meta.wasm sha256:5258eab6ab03581accd1b30439ff3923255183164a0528c2cc942b6c6db0e24a 874 kind=0
+span sha256:5ca82941ed71b76277248e39750f2e35e11998b9119dce8c92b3b9e6aac74e01 600
+module meta meta.wasm sha256:06a2cf92727889df3f3340ee25d3c193f82ff53f77f47350f870b83e92ff2422 990 kind=0
 module fn fn.wasm sha256:7f2a74c3fdcda8404f13bab3a32e7eefba1f41a0b18f420ce81dec3baad01b8d 5521 kind=1 arity=66
 leaf meta 0 "eve.bin/compare"
 leaf meta 1 "vs.core/rt-var-of"
@@ -16,11 +16,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "-1 / 0 / 1: binary a against binary b, unsigned lexicographic, a shorter run first on a common prefix."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "list"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
 leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01b"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:n"
@@ -47,4 +50,4 @@ inline eve.bin/run-u8
 inline eve.flat-io/bytes-cmp
 inline eve.flat-io/chunk-bytes
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

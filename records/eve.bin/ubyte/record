@@ -1,8 +1,8 @@
 vs-record 1
 name eve.bin/ubyte
 source vendor/eve/src/eve/bin.cljc
-span sha256:26b5fda8224a5619510188cc2e53078c1c4298a492f852a7e315d93f2ca47e41 294
-module meta meta.wasm sha256:e6e64b1048b124b8583f787b0af10e9d7321cb377808744fbe7d8b20531bf138 844 kind=0
+span sha256:29ab047d5662a655a74038d96cd9866fd17c04f99856cc7eb9ae4b34a1a8eaa9 299
+module meta meta.wasm sha256:757953d860be77e096e37cb6d7c3ae4ba174c60d5a3a928607fb9e7f6d44563c 920 kind=0
 module value value.wasm sha256:f2e7f11d8908cfff6f6e24fd71dc88c78c173254ba4bcf4edcca54059ba123b9 465 kind=2
 module meta.1 meta.1.wasm sha256:4a5d37bb4a720b148e278bdf820b0b0772ecd6c4aeda83af246f0ebfe4b03f65 678 kind=0
 module fn fn.wasm sha256:7f4528c3af3ff4d893d49f095df3b5d75118c84ccc892719ddbdcd77b68326b9 3440 kind=1 arity=66
@@ -18,11 +18,14 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The byte at index i of binary b, unsigned 0..255 (`nth` reads it signed)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "\x01i"
-leaf meta 13 "list"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
 leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01i"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.bin/ubyte"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.bin/ubyte"
@@ -65,4 +68,4 @@ leaf fn 24 "vs.core/num-le"
 inline eve.bin/run-u8
 inline eve.encoding/throw-index-out-of-bounds
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

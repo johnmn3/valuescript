@@ -29,7 +29,7 @@
   "The `vs` front's compile, in ValueScript: compose_argv, the windowed compile, the link, the source map, the compile
    cache and validation, run on the native engine through the vs.host bridge (BUILD-CUTOVER §5a group 3)."
   (:require [clojure.string :as str]
-            [vs.crypto :as crypto]
+            [vs.base.crypto :as crypto]
             [vs.host :as h]
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
@@ -538,7 +538,7 @@
          [libs rstart] (if repl?
                          (let [udefs (program-defs ctx (vec (concat (when names-test [ctest]) libs [file])))
                                embed (str v "/src/vs/repl/embed.vs")
-                               ctx2 (if (link-core-first? ctx) ctx (assoc-in ctx [:env "LIB_CHAIN_SKIP"] "vs.fetch"))
+                               ctx2 (if (link-core-first? ctx) ctx (assoc-in ctx [:env "LIB_CHAIN_SKIP"] "vs.http"))
                                libs (dedupe-into libs (conj (c/lib-chain ctx2 embed) embed))
                                nsf (rd/ns-form-src (or (c/read-source ctx file) ""))]
                            [libs (if (seq nsf)
@@ -1341,14 +1341,28 @@
   [ctx]
   (str (cache-home ctx) "/vs-hosts/dev-image/" (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev")))
 
+(defn- landed-image
+  "the dev image landed beside the pair, <pair dir>/valuescript-dev.wasm with its .symtab — only when its sidecar
+   valuescript-dev.key names THIS pair and THIS records tree: `<the artifact's sha16>-<the records tree's id16>`, the key
+   session-image-box names a box's image by. nil otherwise: an image a later landing did not refresh (another builder or
+   records tree) would run every session in a stale analyzer (landing lane, 2026-11-26 5:27 PM ET, the condition for
+   shipping it with each landing)."
+  [ctx]
+  (let [d (str (fs/dirname (artifact ctx)) "/valuescript-dev.wasm")
+        k (str (.slice d 0 (- (.-length d) 5)) ".key")]
+    (when (and (fs/file? (path ctx d)) (fs/file? (path ctx (str (.slice d 0 (- (.-length d) 5)) ".symtab")))
+               (fs/file? (path ctx k))
+               (= (str/trim (or (fs/read-text (path ctx k)) ""))
+                  (str (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev"))))
+      d)))
+
 (defn session-image
   "macro_image: the image THE SESSION of a compile runs in — VS_CLI_SESSION_IMAGE when set; else the one landed beside
-   the pair, <pair dir>/valuescript-dev.wasm with its .symtab; else this box's (session-image-box)/byform.wasm with its
-   .symtab. nil when there is none. Not made here: an absent one is linked once by session-image-link!."
+   the pair (landed-image: its key names this pair and records tree); else this box's (session-image-box)/byform.wasm
+   with its .symtab. nil when there is none. Not made here: an absent one is linked once by session-image-link!."
   [ctx]
   (or (env ctx "VS_CLI_SESSION_IMAGE")
-      (let [d (str (fs/dirname (artifact ctx)) "/valuescript-dev.wasm")]
-        (when (and (fs/file? (path ctx d)) (fs/file? (path ctx (str (.slice d 0 (- (.-length d) 5)) ".symtab")))) d))
+      (landed-image ctx)
       (let [c (session-image-box ctx)]
         (when (and (fs/file? (str c "/byform.wasm")) (fs/file? (str c "/byform.symtab"))) (str c "/byform.wasm")))))
 
@@ -1371,8 +1385,8 @@
   [ctx]
   (if-let [v (env ctx "VS_CLI_SESSION_IMAGE")]
     (str "image:" v)
-    (let [d (str (fs/dirname (artifact ctx)) "/valuescript-dev.wasm")]
-      (if (fs/file? (path ctx d))
+    (let [d (landed-image ctx)]
+      (if d
         (str "landed:" (.slice (file-sha ctx d) 0 16))
         (str "dev:" (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) ""))))))
 
