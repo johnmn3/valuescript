@@ -187,9 +187,14 @@
 (defn- run-fast-key [ctx abs]
   (str (str/replace (:vsroot ctx) #"/" "%") "@@" (str/replace abs #"/" "%")))
 
+;; the native loader is in the stats beside the builder: it runs the builder's link, so what an entry holds — a threads
+;; module, or a refusal — is its answer too. MEASURED (2026-11-27): the loader without fd_pwrite refused every mesh link,
+;; and the refusal it cached stood after the loader was fixed (`vs run --workers 4` on one thread until the program
+;; changed), the stats of the program, builder and core unchanged
 (defn- run-paths-stats [ctx abs]
   (let [ps (vec (distinct (filter (fn [p] (and p (fs/file? p)))
-                                  (concat [abs (b/artifact ctx) (b/core ctx) (b/core-modules-file ctx)]
+                                  (concat [abs (b/artifact ctx) (b/core ctx) (b/core-modules-file ctx)
+                                           (str (fs/dirname (b/aot ctx)) "/vs-load")]
                                           (when-let [f (env ctx "VS_FRONT")] [f])
                                           (when (b/repl-mode? ctx abs)
                                             (let [e (str (:vsroot ctx) "/src/vs/repl/embed.vs")]

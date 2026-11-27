@@ -11,7 +11,7 @@
  * compiled, holds an import slot bound to the promoted function.
  *
  *   cc -o <aot>/out/test-run <aot>/test/run.c && <aot>/out/test-run [case...]
- *   cases: ops ctl exn atomics traps args-exit hot-loop tablecopy multi link (default: all)
+ *   cases: ops ctl exn atomics traps args-exit hot-loop tablecopy multi link pwrite (default: all)
  *   env: WASMTIME (default wasmtime), WASM_TOOLS (default wasm-tools), JAVA (default java), LIMIT (seconds per run,
  *        default 60; a run past it fails with 124, timeout's code), VS_AOT_CACHE (vs-aot's own), VS_TEST_NAMED (1: every
  *        module built named — a names file beside it: ModC --names and vs-aot's object cache)
@@ -273,7 +273,7 @@ int main(int argc, char **argv) {
   }
   mkdir(WORK, 0755);
   if (chdir(WORK) != 0) die("cannot enter ", WORK);
-  const char *all[] = {"ops", "ctl", "exn", "atomics", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link"};
+  const char *all[] = {"ops", "ctl", "exn", "atomics", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link", "pwrite"};
   int nc = argc > 1 ? argc - 1 : (int) (sizeof all / sizeof *all);
   for (int c = 0; c < nc; c++) {
     const char *cs = argc > 1 ? argv[c + 1] : all[c];
@@ -295,6 +295,15 @@ int main(int argc, char **argv) {
         char *x[] = {arg};
         tiers("tablecopy", l, x, 1);
       }
+    } else if (!strcmp(cs, "pwrite")) { /* fd_pwrite over a preopen: each tier its own fresh directory */
+      prep("pwrite");
+      const char *d[] = {"pw-wasmtime", "pw-interp", "pw-native"};
+      for (int i = 0; i < 3; i++) { char f[PATH_MAX]; snprintf(f, sizeof f, "%s/pw.bin", d[i]); remove(f); mkdir(d[i], 0755); }
+      { char *a[] = {(char *) WASMTIME, "run", WTF[0], WTF[1], WTF[2], WTF[3], WTF[4], WTF[5], WTF[6], WTF[7], "--dir",
+                     "pw-wasmtime::/", "pwrite.wasm", 0}; expect("pwrite", a); }
+      { char *a[] = {tool("vs-interp"), "--dir", "pw-interp::/", "pwrite.vsi", "pwrite.wasm", 0}; check("pwrite interp", "pwrite", a); }
+      if (REFUSED[0]) printf("  skip  %-28s no compiled tier: %s\n", "pwrite native", REFUSED);
+      else { char *a[] = {tool("vs-load"), "--dir", "pw-native::/", "./pwrite.so", "pwrite.wasm", 0}; check("pwrite native", "pwrite", a); }
     } else if (!strcmp(cs, "args-exit")) {
       prep("args-exit");
       char *x[] = {"a", "b"};
