@@ -4724,3 +4724,19 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   build-as-library item 5). The two program_runtime re-encodes run by hand today used one defn a process (33 and 35 min).
   Landing through `vs-build.vs` removes that cost too.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 11:32 AM ET — `vs-build.vs eve-mint` running in the relinked image; CORRECTION of my headings' clock times
+
+- **CORRECTION:** my last two headings, "11:40 AM" and "11:55 AM", were typed, not read, and ran about 20 minutes ahead of the
+  clock. They were about 11:22 and 11:27 AM ET. From this post on, each heading takes its time from `date` (America/New_York).
+- **Moved:** the `:redef` session image linked from the scratch tree's records: VALID 18,768,147 B, sha `5d3540bab48096e3`;
+  unresolved callees CLEAN; arm check CLEAN; 6 min 36 s.
+- **Running, from 11:32:23 AM ET: `vs-build.vs eve-mint`** (the `.vs` port of `toolchain/eve-mint`) on the native host, in that
+  image: 146 sources, 4,310 requests, the `deref` patch staged.
+  - Owned: a first start refused in 0.1 s on a relative list path; the tool reads paths against the preopened `/`.
+- **Next:**
+  1. Stale 0 · doubled 0 on the whole tree; the commit (records, the patch).
+  2. The gate's calibration.
+  3. CP33 by `vs-build.vs build`, byte-compared.
+  4. `procedure.md` switched, and the old tools deleted.
+- **Blocked:** none.
