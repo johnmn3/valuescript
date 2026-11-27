@@ -14,7 +14,8 @@
    row, and the forms are a dozen lines. A value the kernel refuses to serialize (a char, a long outside int32, a
    number outside the int32 / float64 kinds) throws here as there (its -2). The lead-byte rule means a string that
    starts with ':' or 0x01 reads back as a keyword or symbol — the kernel form's own ambiguity (A8)." {:vs/lang true}
-  (:require [vs.base.net.bytes :as bytes]
+  (:require [vs.base.bin :as bytes]   ; the binary (U1b): serial forms are binaries
+            [vs.base.net.bytes :as nb]   ; the readers' one string view (no binary sub-range row yet: vs.base.bin/slice)
             [vs.net.s3-sign :as s3]))
 
 (def MAGIC 0x56534E50)   ;; the bytes 50 4E 53 56, little-endian
@@ -48,9 +49,7 @@
   "v's 64-byte slot with its page CID and inner offset zeroed: the reference by content"
   [v]
   (let [b (bytes/from-b64 (vs.core/rt-slot-text v))]
-    ;; the tail cut by the kernel in one call (rt-ssub, bytes in this namespace), not bytes/slice's join of one-byte
-    ;; pieces (U1b)
-    (bytes/join [(bytes/of-ints (repeat masked 0)) (vs.core/rt-ssub b masked SLOT-SIZE)])))
+    (bytes/join [(bytes/of-ints (repeat masked 0)) (bytes/slice b masked SLOT-SIZE)])))
 
 (defn ref-slot
   "the 64-byte slot that names a block by its key alone — CID 0, inner offset 0, VERSION 3 @22, FLAGS ACTIVE @24, the
@@ -63,15 +62,15 @@
                (bytes/of-ints (repeat (- SLOT-SIZE -SHA-OFF -SHA-SIZE) 0))]))
 
 (defn slot-sha
-  "the SHA-256 hex a slot (a 64-byte string) carries at its SHA offset (32)"
+  "the SHA-256 hex a slot (64 bytes: a binary, or a byte string) carries at its SHA offset (32)"
   [slot]
-  (bytes/hex-at slot -SHA-OFF -SHA-SIZE))
+  (bytes/hex-at (bytes/bin slot) -SHA-OFF -SHA-SIZE))
 
 (defn serialize-value
-  "the kernel serial form of v, a byte string; throws for a kind the kernel does not serialize"
+  "the kernel serial form of v, a binary; throws for a kind the kernel does not serialize"
   [v]
   (cond
-    (nil? v) ""
+    (nil? v) (binary)
     (false? v) (tagged TAG-FALSE "")
     (true? v) (tagged TAG-TRUE "")
     (collection? v) (masked-slot v)
@@ -90,36 +89,37 @@
 (defn- string-value
   "the value of a string-shaped payload: a keyword for a ':' lead byte, a symbol for 0x01, else the string"
   [payload]
-  (let [n (bytes/len payload)]
+  (let [n (nb/len payload)]
     (cond (zero? n) ""
-          (= 58 (bytes/at payload 0)) (keyword (vs.core/rt-ssub payload 1 n))
-          (= 1 (bytes/at payload 0)) (symbol (vs.core/rt-ssub payload 1 n))
+          (= 58 (nb/at payload 0)) (keyword (vs.core/rt-ssub payload 1 n))
+          (= 1 (nb/at payload 0)) (symbol (vs.core/rt-ssub payload 1 n))
           :else payload)))
 
 (defn deserialize-value
-  "the value of a serial form (a byte string); a 64-byte slot resolves through vs.core/rt-slot-value — this slab's
-   page, an adopted one, or a fault served by the installed tier"
+  "the value of a serial form (a binary, or a byte string); a 64-byte slot resolves through vs.core/rt-slot-value — this
+   slab's page, an adopted one, or a fault served by the installed tier"
   [s]
-  (let [n (bytes/len s)]
+  (let [s (if (binary? s) (vs.core/rt-bin-str s) s)   ; one string view, read in place
+        n (nb/len s)]
     (cond
       (zero? n) nil
-      (and (= n SLOT-SIZE) (not (and (= 0xEE (bytes/at s 0)) (= 0xDB (bytes/at s 1)))))
+      (and (= n SLOT-SIZE) (not (and (= 0xEE (nb/at s 0)) (= 0xDB (nb/at s 1)))))
       (vs.core/rt-slot-value (binary s))   ; CP30: the slot's 64 bytes as a binary, no base64 hop (U1b)
-      (or (< n 3) (not= 0xEE (bytes/at s 0)) (not= 0xDB (bytes/at s 1)))
+      (or (< n 3) (not= 0xEE (nb/at s 0)) (not= 0xDB (nb/at s 1)))
       (throw (ex-info (str "snapshot: not a serial form (" n " bytes)") {:len n}))
       :else
-      (let [tag (bytes/at s 2)]
+      (let [tag (nb/at s 2)]
         (cond
           (= tag TAG-FALSE) false
           (= tag TAG-TRUE) true
-          (= tag TAG-INT32) (bytes/read-i32le s 3)
-          (= tag TAG-FLOAT64) (vs.core/rt-dbl-bits (bytes/read-i32le s 7) (bytes/read-i32le s 3))
-          (= tag TAG-STR-SHORT) (string-value (vs.core/rt-ssub s 4 (+ 4 (bytes/at s 3))))
-          (= tag TAG-STR-LONG) (string-value (vs.core/rt-ssub s 7 (+ 7 (bytes/read-u32le s 3))))
+          (= tag TAG-INT32) (nb/read-i32le s 3)
+          (= tag TAG-FLOAT64) (vs.core/rt-dbl-bits (nb/read-i32le s 7) (nb/read-i32le s 3))
+          (= tag TAG-STR-SHORT) (string-value (vs.core/rt-ssub s 4 (+ 4 (nb/at s 3))))
+          (= tag TAG-STR-LONG) (string-value (vs.core/rt-ssub s 7 (+ 7 (nb/read-u32le s 3))))
           :else (throw (ex-info (str "snapshot: unknown tag " tag) {:tag tag})))))))
 
 (defn snapshot-serialize
-  "the VSNP blob of a map m (the atom's value), a byte string"
+  "the VSNP blob of a map m (the atom's value), a binary"
   [m]
   (when (not (map? m))
     (throw (ex-info (str "snapshot: the atom's value must be a map, not " (pr-str (type m))) {:value m})))
@@ -132,17 +132,18 @@
 (defn snapshot-deserialize
   "the map a VSNP blob names; {} for an empty, short or foreign blob (VSv1's reading)"
   [b]
-  (if (or (nil? b) (< (bytes/len b) 8) (not= MAGIC (bytes/read-u32le b 0)))
+  (let [b (if (binary? b) (vs.core/rt-bin-str b) b)]   ; one string view of the blob, its entries cut in place
+  (if (or (nil? b) (< (nb/len b) 8) (not= MAGIC (nb/read-u32le b 0)))
     {}
-    (let [n (bytes/read-u32le b 4)]
+    (let [n (nb/read-u32le b 4)]
       (loop [i 0 off 8 m {}]
         (if (>= i n)
           m
-          (let [klen (bytes/read-u32le b off)
+          (let [klen (nb/read-u32le b off)
                 kb (vs.core/rt-ssub b (+ off 4) (+ off 4 klen))
-                vlen (bytes/read-u32le b (+ off 4 klen))
+                vlen (nb/read-u32le b (+ off 4 klen))
                 vb (vs.core/rt-ssub b (+ off 8 klen) (+ off 8 klen vlen))]
-            (recur (inc i) (+ off 8 klen vlen) (assoc m (deserialize-value kb) (deserialize-value vb)))))))))
+            (recur (inc i) (+ off 8 klen vlen) (assoc m (deserialize-value kb) (deserialize-value vb))))))))))
 
 (defn root-key
   "the atom's root key: the SHA-256 hex of its blob"
