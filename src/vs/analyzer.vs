@@ -8402,7 +8402,6 @@
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
 ;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
 ;; RF in REDO is a plain symbol again (no reader meta: a hint there would offer the rerun to S2)
-(def f6-c9-slice-n (atom 0))
 (defn f6-c9-emit [code site rf init ch cx]
   (let [i (vs.reader-host/sym "i--vs-c9" nil)
         b (vs.reader-host/sym "b--vs-c9" nil)
@@ -8421,19 +8420,7 @@
                ;; allocations an element; the 2-arity twin, whose REDO has no INIT, 13.8 / 0
                :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
         env (make-vector (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new)))
-        sl0 (f6-c9-slice-form code ch env)
-        ;; THE SLICE AS A TOP-LEVEL DEFN (perf-B 2026-11-27): the slice needs no closure (its locals arrive as ENV), so it is
-        ;; minted as (defn c9slice__vs<N> [s env] …) through the walk's capture defns and the site names it: a fn literal in
-        ;; the frame turns THE PARAMETER EDGE off for the whole frame, so a parameter the inline rerun reads boxed. MEASURED
-        ;; (pair 12ed860e, pb/fuse/ke.vs, n = 100,000): C9's shape over a parameter k 2,635 ns / 4.77 allocations an element,
-        ;; with the slice literal reading no local of the frame 1,979 / 4.16, with no literal in the frame 15.7 / 0
-        sl (if (nil? sl0)
-             nil
-             (let [nm (str "c9slice__vs" (swap! f6-c9-slice-n inc))]
-               (f6-direct-pushv (form-nth cx 3) (make-list (accumulator-4 (reader-symbol "defn") (vs.reader-host/sym nm nil)
-                                                                          (form-nth sl0 1) (form-nth sl0 2))))
-               (f6-direct-pushv (form-nth cx 4) nm)
-               (vs.reader-host/sym nm nil)))
+        sl (f6-c9-slice-form code ch env)
         rv (vs.reader-host/sym "r--vs-c9" nil)
         rk (vs.reader-host/keyword "rerun" "vs.fold")
         call (if (nil? sl)
@@ -9125,16 +9112,7 @@
 ;; under agg-walk-top's own guard (let / loop / if / fn … are core's here, the emission's spelling)
 (defn f6-c9-top [form ns]
   (if (agg-emit-names-ok? (f1-locals0) ns)
-    ;; the walk's capture defns go ahead of the form (C9's minted slices, f6-c9-emit), as agg-walk-top's fresh defs do
-    (let [r (f6-direct-top form form ns)
-          w (form-nth r 0)
-          caps (form-nth r 1)
-          n (form-count caps)]
-      (if (= n 0)
-        w
-        (make-list (reader-accum-push (loop [i 0 a (reader-accum-push (reader-accum-new) (reader-symbol "do"))]
-                                        (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth caps i))) a))
-                                      w))))
+    (form-nth (f6-direct-top form form ns) 0)
     form))
 (defn auto-walk-eligible? [form scope ns opts]
   (if (if (form-list? form) true (form-vector? form))
