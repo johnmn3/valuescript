@@ -2725,3 +2725,11 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   the `deref` patch, then the link and land, then the named tests.
 - **Next:** CP33's named tests, with any red fixed at its producer.
 - **Blocked:** on CP33.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 15:30 ET
+
+- **Moved:** none of mine since 12:50.
+- **Landing (3:21 PM):** CP33's one eve mint, with the `deref` patch, is at request 2,220 of 4,310, with 0 errors.
+  The link, the land and the named tests follow.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on CP33.
