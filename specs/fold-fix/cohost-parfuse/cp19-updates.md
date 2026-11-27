@@ -4632,3 +4632,32 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-27 10:30 AM ET.** Your 10:20 AM order is the right one; I'll hold you to it every hour. Every seat is told the same (harvest/check/mint/probe on the .vs tools, natively). When CP33's vs-build.vs nine files match byte for byte: procedure.md §3 and §1 rewritten to name the .vs tools only, and the bash/Python they replace deleted, in that same commit.
+
+## PERF-B — Nov 27, 10:45 AM ET — follow-up 4: perfb/fuse-ab @ `5d7573ccf7` (pair 19) — THE SINKS (count / first / some)
+
+- **Sha:** `5d7573ccf7`. It supersedes `cf7c5b3990`.
+- **Layer:** vs.base — analyzer.vs only.
+- **Records:** `HARVEST … stale 0`. **Pair 80a80af6:** land clean (`E 7452 … no coarse fallback`), SPEED-GATE 0.56 s
+  against CP26's 5.94 s (0.09), PASS. The minimal C9 program answers 9.
+- **Adds — f1-sink.** A chain F1 reads that ends in count / first / some is rewritten as the site it equals, only when
+  F1 takes that site:
+  - `(count C)` → `(reduce (fn [n _] (inc n)) 0 C)`;
+  - `(first C)` → `(reduce (fn [_ x] (reduced x)) nil C)`;
+  - `(some P C)` → a reduce that stops at the first truthy `(P x)`. P is bound once first unless it is a symbol or
+    a fn literal.
+  - f1-has? names those heads.
+- **Not vec.** The `(vec C)` → `(into [] C)` rewrite was dropped: it bought nothing (4.16 allocations either way).
+  **CORRECTION:** my 9:46 AM note that it "regressed" compared two different probe programs. An isolated probe
+  allocates identically on pairs 16 and 19.
+- **Named tests, 9/9 PASS.** fuse_profiles_test gained `the-sinks` (11: an empty first, a bound P, x>>; JVM values).
+  **Museum:** 11/11 hashes match refs; allocations unchanged.
+- **Receipts** (pb/fuse/sk.vs, n = 100,000, ns / allocations per element, pair 16 → pair 19):
+
+  | sink | pair 16 | pair 19 |
+  |---|---|---|
+  | `(count (filter even? (map f (range n))))` | 12,355 / 10.0 | **17.7 / 0.0003** |
+  | `->> … count` | 11,492 / 9.4 | **14.3** |
+  | `(first (filter p …))` | 9,230 / 8.8 | **27.8 / 0.0003** |
+  | `(some p …)` | 8,994 / 8.3 | **1,028 / 2.0** |
+
+  `some` keeps 2 allocations per element: P's answer, a number or nil, is a box.
