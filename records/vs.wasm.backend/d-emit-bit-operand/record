@@ -1,27 +1,31 @@
 vs-record 1
 name vs.wasm.backend/d-emit-bit-operand
 source src/vs/wasm/backend.vs
-span sha256:ba2aaf589e6970f1aeaa415385fae91dcfc10f7756069c934d86c69ce581603f 718
-module fn fn.wasm sha256:81bd79d82d18cd7942367bdbdc43fba7ced8754049500d3cd266f54608b065a3 1698 kind=1
+span sha256:d24621711734fd448f6472aa675c006315d7ff033d53c8c56136b20011ef5652 987
+module fn fn.wasm sha256:98601fd941d10b26bd58e19196c5669088f294ad32951b48066fb680f4c05be9 2272 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-value-mt"
 leaf fn 2 "vs.jit-wasm/w5-raw-read?"
-leaf fn 3 "vs.wasm.backend/d-emit-raw-read"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit-wasm/w5-rung-type?"
-leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.compiler-utils/pair"
-leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 9 "vs.compiler-utils/pair-form"
-leaf fn 10 "\x01wasm\x00i32-wrap-i64"
-leaf fn 11 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 12 "vs.compiler-utils/dsl-list2"
-leaf fn 13 "vs.jit-wasm/uni-flag"
-leaf fn 14 "vs.wasm.backend/host-type"
-leaf fn 15 "lookup-value"
-leaf fn 16 "vs.wasm.backend/unbox-int-form"
+leaf fn 3 "vs.jit-wasm/w5-raw-read-var?"
+leaf fn 4 "vs.jit-wasm/w5-charcode-operand?"
+leaf fn 5 "vs.wasm.backend/d-emit-raw-read"
+leaf fn 6 "vs.wasm.backend/d-emit-raw-read-var"
+leaf fn 7 "vs.wasm.backend/d-emit-charcode-operand"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.jit-wasm/w5-rung-type?"
+leaf fn 10 "vs.wasm.backend/d-emit-rung"
+leaf fn 11 "vs.compiler-utils/pair"
+leaf fn 12 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 13 "vs.compiler-utils/pair-form"
+leaf fn 14 "\x01wasm\x00i32-wrap-i64"
+leaf fn 15 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 16 "vs.compiler-utils/dsl-list2"
+leaf fn 17 "vs.jit-wasm/uni-flag"
+leaf fn 18 "vs.wasm.backend/host-type"
+leaf fn 19 "lookup-value"
+leaf fn 20 "vs.wasm.backend/unbox-int-form"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/f64-toint32-form
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -3170,6 +3170,11 @@
           (recur (inc i) e2))
         e))))
 
+;; THE INT LOOP DOOR's marks (the door itself is at w5-emit-loop-at): the env key whose value names the loop node the door
+;; has already split, and the per-slot mark (value 1) of a binding the typed copy takes as an i32
+(defn w5-idoor-node-key [] -9100)
+(defn w5-idoor-mark [slot] (- -50000000 slot))
+
 ;; a loop's per-binding types from the init types and the recur feeds: JOIN(init-type, feeds) per binding.
 (defn w5-loop-join [node env inits feeds]
   (let [nb (nbinds node)]
@@ -3197,7 +3202,9 @@
   (let [nb (nbinds node)
         p  (loop [i 0 e env inits (-vempty)]        ;; pass 1: init types + provisional env
              (if (< i nb)
-               (let [mt (w5-init-mt (bind-init node i) e)]
+               (let [mt (if (= (w5-env-get env (w5-idoor-mark (ir-bind-slot node i))) 1)
+                          0x7f                      ;; THE INT LOOP DOOR's typed copy: the guarded (aget L k) init, an i32
+                          (w5-init-mt (bind-init node i) e))]
                  (recur (inc i) (w5-env-put e (ir-bind-slot node i) mt) (-vconj inits mt)))
                (-v2 e inits)))
         prov  (-vnth p 0)
@@ -7559,10 +7566,151 @@
             (vs.jit.wasm-builder/f64-convert-i32-s mb)
             (vs.jit.wasm-builder/wasm-buffer-end mb))))
     (w5-emit-as mb a env 0x7c)))
+;; THE VAR ARRAY READ (perf-B 2026-11-26): THE RAW READ of `(aget V i)` whose array is no frame local but a symbol's value
+;; (a var: SHA-256's round-constant table `(aget k-table t)`) and whose index is re-read freely — a non-negative i32 literal,
+;; an i32 local that is no nil / bool, or an f64 local (w5-raw-ix-kind 1 / 2 / 3: a counter `(+ t 1)` widened is an f64, and
+;; THE RAW READ's own tests take it — integral and below the length). V's value is read once into the derived i32 scratch, which then
+;; stands where THE RAW READ's array local stands: a raw short / int / float / double array whose length bounds the index
+;; answers the element as the consumer's type; anything else calls the row by name over that value and the boxed index, then
+;; the consumer's unbox — what the call did before, the same operands in the same order. MEASURED before (probe pair
+;; c77af542, PB box, guest profile of the speed probe over 1,000,000 B): vs.core/prog--aget--2 23.8%, box-i32 18.1% and
+;; prog:lookup-value 9.0% of all samples, one aget call and one fresh box per compression round from this read.
+;; THE VAR ARRAY READ's index, read with no evaluation of its own (the derived scratch holds the array): w5-raw-ix-kind's 1
+;; (a non-negative i32 literal), 2 (an i32 local, no nil / bool), 3 (an f64 local) and 5 (a rung long) — and 3 for a rung
+;; Double local (its wasm local an f64, read and tested as THE RAW READ tests an f64 index), which w5-raw-ix-kind answers 0
+;; (MEASURED: SHA-256's compression counter, `(+ t 1)` from 0, is one; THE RAW READ, which classes by value type, read
+;; `(aget w t)` raw beside it while `(aget k-table t)` took the row). 0: not an index this arm reads.
+(defn w5-var-ix-kind [mb ix env]
+  (let [k (w5-raw-ix-kind mb ix env)]
+    (cond
+      (or (= k 1) (= k 3) (= k 5)) k
+      (= k 2) (if (= (w5-nilbool-kind ix env) 0) 2 0)
+      (and (= (ir-type-key ix) 0x4e4c4f43) (< (local-fnidx mb ix) 0) (>= (ir-local-slot ix) 0)
+           (let [et (w5-env-get env (ir-local-slot ix))] (or (= et 0xF3) (= et 0x7c))))   ;; a rung Double or an f64: an f64 wasm local
+      3
+      :else 0)))
+;; a var's value read: a symbol in value position — which program_runtime's stage-4 pre-pass rewrites as
+;; `(lookup-value "<name>")`, an IRCall of that name over one literal (MEASURED: SHA-256's k-table reached the emitter so,
+;; and the arm, asking for the IRSymRef alone, never fired) — or the IRSymRef itself where no pre-pass ran.
+;; The callee's name is compared code by code, never against a literal of its text: THE LINK relocates a leaf by its text,
+;; and a leaf spelling prog:lookup-value's name is a by-name reference the core walk follows into the closure chains
+;; (MEASURED, probe pair 9d04fce8: `FATAL the core verb's walk took a coarse fallback: E 1683 36912 33657057 0`, the
+;; mint rule off along lookup-value → var-or-fn-value → clo0 → clo-new)
+(defn w5-lookup-value-name? [nm]
+  (let [cs [108 111 111 107 117 112 45 118 97 108 117 101]]   ;; l o o k u p - v a l u e
+    (and (= (count nm) 12)
+         (loop [i 0] (if (< i 12) (if (= (.charCodeAt nm i) (nth cs i)) (recur (inc i)) false) true)))))
+(defn w5-var-read-node? [a]
+  (let [tk (ir-type-key a)]
+    (or (= tk 0x4e53594d)
+        (and (= tk 0x4e43414c) (= (ir-call-argc a) 1) (w5-lookup-value-name? (uni-callee-name a))
+             (= (ir-type-key (call-arg a 0)) 0x4e4c4954)))))
+(defn w5-raw-read-var? [mb node env]
+  (if (< (numbox-scratch mb) 0)
+    false
+    (if (= (ir-type-key node) 0x4e43414c)
+      (and (w5-f3j?) (uni-flag mb) (not (w5-rung-frame? env)) (= (ir-call-argc node) 2)
+           (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+           (w5-var-read-node? (call-arg node 0))
+           (> (w5-var-ix-kind mb (call-arg node 1) env) 0)
+           (= (-vcount (w5-ah-locals mb node env)) 0))
+      false)))
+;; want 0: the element as a bit operand (ToInt32) · 1: as an f64. Leaves that raw number on the stack
+(defn w5-emit-raw-read-var [mb node env want]
+  (let [ix (call-arg node 1) t (w5-mmap-scratch mb) nb (numbox-scratch mb)
+        ik (w5-var-ix-kind mb ix env) li (if (or (= ik 2) (= ik 3)) (local-windex mb ix) -1)]
+    (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
+    (vs.jit.wasm-builder/local-set mb t)
+    (w5-emit-raw-test mb t)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-ix-ok mb ix env ik li t)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-kind2 mb t 2) (w5-emit-raw-kind2 mb t 5) (vs.jit.wasm-builder/i32-or mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    (w5-emit-raw-kind2 mb t 2)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    (w5-emit-raw-addr mb ix env ik li t) (w5-raw-mem mb 0x29 24)
+    (if (= want 0) (w5-op mb 0xa7) (w5-op mb 0xb9))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-raw-addr mb ix env ik li t) (w5-raw-mem mb 0x2b 24)
+    (when (= want 0) (w5-emit-f64-toint32 mb))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb t)
+    (w5-emit-as-boxed mb ix env (w6-mt-host))
+    (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))
+    (if (= want 0) (w5-uni-unbox-bits mb) (w5-uni-unbox-f64 mb))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; THE CHAR CODE OPERAND (perf-B 2026-11-26): THE CHAR CODE IN THE RUNG's read for a boxed uni frame — `(.charCodeAt s i)`
+;; feeding a bit operand (ToInt32) or an arithmetic operand (f64), s a local or a literal (w5-char-code-at?) and i a number of
+;; the frame (an f64, or an i32 that is no nil / bool). The index is evaluated once, as an f64 into the numbox; s into the
+;; derived scratch. A STRING_LEAF inside the slab with an integral index answers its byte at that index, -1 at or past
+;; either end (what the host call answers there: THE CHAR CODE IN THE RUNG's MEASURED rows); anything else — a non-integral
+;; index, another receiver — is the host call h.ic1 it was (the target, the name, the index boxed as the frame boxes that
+;; number), and the consumer's unbox. MEASURED before (probe pair 879fa737, PB box, the speed probe): each message word's
+;; four reads boxed their f64 index (past the 4,095-entry box table) and called the host — box-i32 16.6% of samples.
+(defn w5-charcode-operand? [mb node env]
+  (and (>= (numbox-scratch mb) 0) (w5-f3j?) (uni-flag mb) (host-abi mb) (not (w5-rung-frame? env))
+       (w5-char-code-at? node) (>= (-w6noff node) 0)
+       (let [ix (interop-arg node 0) mt (w5-value-mt ix env)]
+         (or (= mt 0x7c) (and (= mt 0x7f) (= (w5-nilbool-kind ix env) 0))))))
+(declare w5-emit-num-f64)
+;; want 0: the byte as a bit operand (an i32) · 1: as an f64. Leaves that raw number on the stack
+(defn w5-emit-charcode-operand [mb node env want]
+  (let [ix (interop-arg node 0) t (w5-mmap-scratch mb) nb (numbox-scratch mb) noff (-w6noff node)]
+    (w5-emit-num-f64 mb ix env) (vs.jit.wasm-builder/local-set mb nb)
+    (w6-emit-host-operand mb (ir-interop-target node) env) (vs.jit.wasm-builder/local-set mb t)
+    ;; a STRING_LEAF inside the slab, the index integral
+    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb t)
+    (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+    (vs.jit.wasm-builder/i32-ge-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 0)
+    (vs.jit.wasm-builder/i32-const mb -1684234958) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/local-get mb nb) (w5-emit-trunc-sat mb) (vs.jit.wasm-builder/f64-convert-i32-s mb)
+    (vs.jit.wasm-builder/local-get mb nb) (vs.jit.wasm-builder/f64-eq mb)
+    (vs.jit.wasm-builder/i32-and mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    ;; the byte at the index, or -1 at or past either end
+    (vs.jit.wasm-builder/local-get mb nb) (vs.jit.wasm-builder/f64-const mb 0.0) (vs.jit.wasm-builder/f64-ge mb)
+    (vs.jit.wasm-builder/local-get mb nb)
+    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/f64-convert-i32-u mb)
+    (vs.jit.wasm-builder/f64-lt mb)
+    (vs.jit.wasm-builder/i32-and mb)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/local-get mb nb) (w5-emit-trunc-sat mb) (vs.jit.wasm-builder/i32-add mb)
+    (vs.jit.wasm-builder/i32-load8-u mb 0 24)
+    (when (= want 1) (vs.jit.wasm-builder/f64-convert-i32-u mb))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (if (= want 0) (vs.jit.wasm-builder/i32-const mb -1) (vs.jit.wasm-builder/f64-const mb -1.0))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; anything else: the host call it was, then the consumer's unbox
+    (vs.jit.wasm-builder/local-get mb t)
+    (vs.jit.wasm-builder/i32-const mb noff)
+    (vs.jit.wasm-builder/local-get mb nb) (w5-coerce mb 0x7c (w6-mt-host))
+    (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-ic1))
+    (if (= want 0) (w5-uni-unbox-bits mb) (w5-uni-unbox-f64 mb))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
 (defn w5-emit-num-f64 [mb a env]
-  (if (w5-raw-read? mb a env)
-    (w5-emit-raw-read mb a env 1)   ;; THE RAW READ: an array element as the f64 it is, no box
-    (w5-emit-num-f64-host mb a env)))
+  (cond (w5-raw-read? mb a env) (w5-emit-raw-read mb a env 1)   ;; THE RAW READ: an array element as the f64 it is, no box
+        (w5-raw-read-var? mb a env) (w5-emit-raw-read-var mb a env 1)   ;; THE VAR ARRAY READ
+        (w5-charcode-operand? mb a env) (w5-emit-charcode-operand mb a env 1)   ;; THE CHAR CODE OPERAND
+        :else (w5-emit-num-f64-host mb a env)))
 (defn w5-emit-bitwise [mb name]
   (cond (= name "bit-and") (vs.jit.wasm-builder/i32-and mb) (= name "bit-or") (vs.jit.wasm-builder/i32-or mb)
         (= name "bit-xor") (vs.jit.wasm-builder/i32-xor mb) (= name "bit-shift-left") (vs.jit.wasm-builder/i32-shl mb)
@@ -8717,9 +8865,67 @@
     :ok))
 
 (defn w5-emit-bit-operand [mb node env]
-  (if (w5-raw-read? mb node env)
-    (do (w5-emit-raw-read mb node env 0) :ok)   ;; THE RAW READ: an array element's ToInt32, no box
-    (w5-emit-bit-operand-at mb node env)))
+  (cond (w5-raw-read? mb node env) (do (w5-emit-raw-read mb node env 0) :ok)   ;; THE RAW READ: an array element's ToInt32, no box
+        (w5-raw-read-var? mb node env) (do (w5-emit-raw-read-var mb node env 0) :ok)   ;; THE VAR ARRAY READ
+        (w5-charcode-operand? mb node env) (do (w5-emit-charcode-operand mb node env 0) :ok)   ;; THE CHAR CODE OPERAND
+        :else (w5-emit-bit-operand-at mb node env)))
+
+;; THE BIT LET (perf-B 2026-11-26): a let binding whose init is THE RAW READ's or THE VAR ARRAY READ's aget and whose every
+;; read after it — in the later bindings' inits and in the body — is an operand of a two-operand bit op (w5-bitwise?, which
+;; types i32 and lowers inline through w5-emit-bit-operand) is bound as that read's ToInt32: an i32 local, no box. Each
+;; such operand read the box through w5-uni-unbox-bits, which is total (a number's ToInt32, any other value its offset) and
+;; a function of the value alone, so taking it once at the binding answers every operand what it answered before; the read
+;; itself happens where it did. A fn anywhere in the scope disqualifies (a capture is no bit operand); so does any other
+;; read (a recur's, a call's argument, a value position). Only the emitters ask (they hold mb): the type walk keeps the
+;; binding at the read's own type, which reaches nothing but bit ops, each typed i32 whatever its operands. MEASURED
+;; before (probe pair c77af542, PB box, the speed probe): SHA-256's schedule loop binds x and y so, each an aget row call
+;; and a fresh box a round.
+(declare w5-bit-uses-only?)
+(defn w5-bit-uses-kids? [node tk slot]
+  (let [nn (w7i-node-ref-count tk)
+        ok (loop [i 0]
+             (if (>= i nn)
+               true
+               (let [c (ir-get node (w7i-node-ref tk i))]
+                 (if (or (nil? c) (w5-bit-uses-only? c slot)) (recur (inc i)) false))))
+        sn (w7i-seq-ref-count tk)]
+    (and ok
+         (loop [i 0]
+           (if (>= i sn)
+             true
+             (let [c (ir-get node (w7i-seq-ref tk i))]
+               (if (nil? c)
+                 (recur (inc i))
+                 (let [k (ir-count c)]
+                   (if (loop [j 0] (if (>= j k) true (if (w5-bit-uses-only? (ir-nth c j) slot) (recur (inc j)) false)))
+                     (recur (inc i))
+                     false)))))))))
+(defn w5-bit-operand-use? [a slot]
+  (if (and (= (ir-type-key a) 0x4e4c4f43) (= (ir-local-slot a) slot)) true (w5-bit-uses-only? a slot)))
+;; does node read slot only as a two-operand bit op's operand
+(defn w5-bit-uses-only? [node slot]
+  (if (nil? node)
+    true
+    (let [tk (ir-type-key node)]
+      (cond
+        (= tk 0) true
+        (= tk 0x4e4c4f43) (not (= (ir-local-slot node) slot))
+        (or (= tk 0x4e464e20) (= tk 0x4e4c464e)) false
+        (or (= tk 0x4e4c4554) (= tk 0x4e4c5020))
+        (let [nb (nbinds node)]
+          (and (loop [i 0] (if (< i nb) (if (w5-bit-uses-only? (bind-init node i) slot) (recur (inc i)) false) true))
+               (w5-bit-uses-only? (ir-body node) slot)))
+        (and (= tk 0x4e43414c) (= (ir-call-argc node) 2) (w5-bitwise? (call-core-name node)))
+        (and (w5-bit-operand-use? (call-arg node 0) slot) (w5-bit-operand-use? (call-arg node 1) slot))
+        :else (w5-bit-uses-kids? node tk slot)))))
+;; is binding i of let node THE BIT LET's, in the env its init is emitted in
+(defn w5-bit-let? [mb node i env]
+  (let [init (bind-init node i) slot (ir-bind-slot node i) nb (nbinds node)]
+    (and (or (w5-raw-read? mb init env) (w5-raw-read-var? mb init env))
+         (loop [j (inc i)] (if (< j nb) (if (w5-bit-uses-only? (bind-init node j) slot) (recur (inc j)) false) true))
+         (w5-bit-uses-only? (ir-body node) slot))))
+(defn w5-emit-bit-let-init [mb init env]
+  (if (w5-raw-read? mb init env) (w5-emit-raw-read mb init env 0) (w5-emit-raw-read-var mb init env 0)))
 
 ;; ── nested string concat over the str block (string-concat-3) ──
 ;; A right fold calling runtime_str_flat (r.scf, str-fi+3), a RAW join that renders
@@ -11338,6 +11544,25 @@
                          mm
                          (let [q (w5-sc-need (ir-nth c j))] (recur (inc j) (if (> q mm) q mm)))))]
               (recur (inc i) m2))))))))
+;; THE LAZY-ARG SCOPE (perf-B 2026-11-26): a call of a core lazy constructor with a call among its arguments runs in a
+;; scope of its own, closed when the constructor returns with its answer passing through (kept into the parent). The lazy
+;; seq it answers holds what it needs (its thunk's captures are counted); what the argument calls minted and nothing holds
+;; is freed at that close, instead of staying logged in the enclosing fn body's or iteration's scope (L24 R6: lets open no
+;; scope) for that scope's whole life. MEASURED before (CP26 pair 7c781f15, PB box): (reduce + (map f (partition 3 1
+;; (take n (interleave (range) (cycle [7 11 13])))))) held max RSS 348 / 871 MB at 100k / 400k — every head of the chain
+;; logged in the enclosing scope, every realized cell behind it — and trapped out of the slab at 1M (museum c22's
+;; lazy_seq_deep). Only this shape opens: a constructor whose arguments are all locals or literals has nothing to free.
+(defn w5-lazy-ctor-name? [nm]
+  (or (= nm "take") (= nm "drop") (= nm "map") (= nm "filter") (= nm "remove") (= nm "keep") (= nm "partition")
+      (= nm "partition-all") (= nm "partition-by") (= nm "interleave") (= nm "concat") (= nm "take-while")
+      (= nm "drop-while") (= nm "mapcat") (= nm "take-nth") (= nm "map-indexed") (= nm "keep-indexed") (= nm "distinct")
+      (= nm "dedupe") (= nm "reductions") (= nm "interpose")))
+(defn w5-lazy-arg-call? [node]
+  (and (= (ir-type-key node) 0x4e43414c)
+       (w5-lazy-ctor-name? (call-core-name node))
+       (let [n (ir-call-argc node)]
+         (loop [i 0] (if (< i n) (if (= (ir-type-key (call-arg node i)) 0x4e43414c) true (recur (inc i))) false)))))
+(defn w5-lazy-arg-scope? [mb node env] (and (w5-lazy-arg-call? node) (w5-sc-room? mb env)))
 (defn w5-sc-need [node]
   (if (nil? node)
     0
@@ -11351,6 +11576,7 @@
         (+ (if (= tk 0x4e4c5020) 2 1) (let [nb (nbinds node)]   ;; L24 K7: a loop takes two levels (its carry scope, its iteration's)
                (loop [i 0 m (w5-sc-need (ir-body node))]
                  (if (< i nb) (recur (inc i) (let [q (w5-sc-need (bind-init node i))] (if (> q m) q m))) m))))
+        (w5-lazy-arg-call? node) (+ 1 (w5-sc-need-kids node tk))   ;; THE LAZY-ARG SCOPE: one level over its arguments
         :else (w5-sc-need-kids node tk)))))
 
 (defn w5-emit-let-value [mb node env] (w5-emit-let-at mb node env false))
@@ -11364,9 +11590,10 @@
     (loop [i 0 e env held (-vempty)]
       (if (< i nb)
         (let [slot (ir-bind-slot node i) init (bind-init node i)
-              mt   (w5-binding-mt init slot e)   ;; slot-reuse aware (see w5-binding-mt)
+              bl   (w5-bit-let? mb node i e)      ;; THE BIT LET: the read's ToInt32, an i32
+              mt   (if bl 0x7f (w5-binding-mt init slot e))   ;; slot-reuse aware (see w5-binding-mt)
               h    (and (w5-hold-slot? e mt) (not (w5-hold-scalar-node? init e)))]
-          (w5-emit-as mb init e mt)
+          (if bl (w5-emit-bit-let-init mb init e) (w5-emit-as mb init e mt))
           (when h (w5-emit-hold mb e))           ;; the binding-site hold (above)
           (vs.jit.wasm-builder/local-set mb (windex mb slot))   ;; remapped wasm index (= slot in production; slot+1 under wmulti)
           ;; Thread the type-key provenance marker (matches w5-let-env's
@@ -11401,9 +11628,135 @@
   (let [nb (nbinds node)]
     (loop [i 0 v (-vempty)] (if (< i nb) (recur (inc i) (-vconj v (ir-bind-slot node i))) v))))
 
+;; ══ THE INT LOOP DOOR (perf-B 2026-11-26) ══════════════════════════════════════════════════════════════════════════════
+;; A loop binding is typed JOIN(init, feeds) (w5-loop-mts): one boxed init makes it a slab offset for the loop's life, even
+;; when every recur feeds it an i32. `(loop [a (aget h 0) … hh (aget h 7)] … (recur … (bit-or (+ t1 t2) 0) a b c …))` —
+;; SHA-256's compression loop, the speed gate's own probe — then boxed two fresh words an iteration and carried all eight
+;; (each recur's keep into the carry scope, each replaced box freed at the iteration's close). The door: a binding whose
+;; init is `(aget L k)` — L an array local of the frame, k a non-negative i32 literal — and that would be an i32 at the
+;; loop's fixed point were that init an i32, is a CANDIDATE. When every candidate's L is, at run time, a raw short / int
+;; array (kinds 2 3: every element an i32 — the raw store refuses anything else into them) whose length bounds k, the
+;; typed copy runs: the same loop with the candidates i32 (their inits read as i32: the ordinary read and unbox, exact by
+;; the guard). Otherwise the loop as it was. The guard reads locals and array headers only and evaluates nothing, so each
+;; init runs once, in the copy that runs, in its place. Only a body of calls, locals, literals, lets, ifs, dos, recurs,
+;; symbol reads, interops and throws, of at most 600 nodes, is emitted twice (no fn, no nested loop, no try: nothing an
+;; emission registers once), and only in a boxed uni frame (THE RAW READ's frames). MEASURED before (CP26 pair 7c781f15,
+;; PB box, guest profile of the speed probe over 1,000,000 B): tally scope close 52.7% and the carry's keeps 26.0% of all
+;; samples, box-i32 13.8%.
+(declare w5-idoor-size w5-emit-loop-at1)
+(defn w5-idoor-size-kids [node tk]
+  (let [nn (w7i-node-ref-count tk)
+        s0 (loop [i 0 s 0]
+             (if (or (< s 0) (>= i nn))
+               s
+               (let [c (ir-get node (w7i-node-ref tk i))]
+                 (if (nil? c) (recur (inc i) s) (let [q (w5-idoor-size c)] (recur (inc i) (if (< q 0) -1 (+ s q))))))))
+        sn (w7i-seq-ref-count tk)]
+    (loop [i 0 s s0]
+      (if (or (< s 0) (>= i sn))
+        s
+        (let [c (ir-get node (w7i-seq-ref tk i))]
+          (if (nil? c)
+            (recur (inc i) s)
+            (let [k (ir-count c)
+                  s2 (loop [j 0 ss s]
+                       (if (or (< ss 0) (>= j k)) ss (let [q (w5-idoor-size (ir-nth c j))] (recur (inc j) (if (< q 0) -1 (+ ss q))))))]
+              (recur (inc i) s2))))))))
+;; the node count of a body the door may emit twice, else -1
+(defn w5-idoor-size [node]
+  (if (nil? node)
+    0
+    (let [tk (ir-type-key node)]
+      (cond
+        (= tk 0) 0
+        (= tk 0x4e4c4554)                                                ;; a let: its inits and its body
+        (let [nb (nbinds node)]
+          (loop [i 0 s (w5-idoor-size (ir-body node))]
+            (if (or (< s 0) (>= i nb)) (if (< s 0) -1 (+ s 1))
+                (let [q (w5-idoor-size (bind-init node i))] (recur (inc i) (if (< q 0) -1 (+ s q)))))))
+        (or (= tk 0x4e43414c) (= tk 0x4e4c4f43) (= tk 0x4e4c4954) (= tk 0x4e494620) (= tk 0x4e444f20) (= tk 0x4e524543)
+            (= tk 0x4e53594d) (= tk 0x4e494e54) (= tk 0x4e544852))
+        (let [s (w5-idoor-size-kids node tk)] (if (< s 0) -1 (+ s 1)))
+        :else -1))))
+;; a candidate's init: (aget L k), L an array local of the frame, k a non-negative i32 literal
+(defn w5-idoor-init? [mb node env]
+  (and (= (ir-type-key node) 0x4e43414c) (= (ir-call-argc node) 2) (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+       (w5-arr-local? mb (call-arg node 0) env) (= (-vcount (w5-ah-locals mb node env)) 0)
+       (= (w5-raw-ix-kind mb (call-arg node 1) env) 1)))
+(defn w5-idoor-env? [node env] (= (w5-env-get env (w5-idoor-node-key)) node))
+;; env marked as split (cs empty: the loop as it was) or as the typed copy (cs: the candidate slots)
+(defn w5-idoor-env [node env cs]
+  (loop [i 0 e (w5-env-put env (w5-idoor-node-key) node)]
+    (if (< i (-vcount cs)) (recur (inc i) (w5-env-put e (w5-idoor-mark (-vnth cs i)) 1)) e)))
+;; the candidate slots, in binding order — empty when the door does not open
+(defn w5-idoor-cands [mb node env]
+  (if (and (>= (numbox-scratch mb) 0) (w5-f3j?) (uni-flag mb) (not (w5-rung-frame? env)) (not (w5-idoor-env? node env)))
+    (let [nb (nbinds node)
+          cs (loop [i 0 v (-vempty)]
+               (if (< i nb)
+                 (recur (inc i) (let [init (bind-init node i)]
+                                  (if (and (= (w5-init-mt init env) (w6-mt-host)) (w5-idoor-init? mb init env))
+                                    (-vconj v (ir-bind-slot node i)) v)))
+                 v))]
+      (if (= (-vcount cs) 0)
+        cs
+        (let [sz (w5-idoor-size (ir-body node))]
+          (if (or (< sz 0) (> sz 600))
+            (-vempty)
+            (let [ea (w5-idoor-env node env cs)
+                  mts (w5-loop-mts node ea)
+                  ok (loop [i 0] (if (< i nb)
+                                   (if (or (not (= (w5-env-get ea (w5-idoor-mark (ir-bind-slot node i))) 1)) (= (-vnth mts i) 0x7f))
+                                     (recur (inc i)) false)
+                                   true))]
+              (if ok cs (-vempty)))))))
+    (-vempty)))
+;; one candidate's guard, an i32 0 / 1: L a raw array of kind 2 or 3 whose length bounds k
+(defn w5-emit-idoor-test [mb init env]
+  (let [lw (local-windex mb (call-arg init 0)) ix (call-arg init 1)]
+    (w5-emit-raw-test mb lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-ix-ok mb ix env 1 -1 lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-kind2 mb lw 2)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; the candidates' inits, in binding order
+(defn w5-idoor-inits [node cs]
+  (let [nb (nbinds node)]
+    (loop [i 0 v (-vempty)]
+      (if (< i nb)
+        (recur (inc i) (if (loop [j 0] (if (< j (-vcount cs)) (if (= (-vnth cs j) (ir-bind-slot node i)) true (recur (inc j))) false))
+                         (-vconj v (bind-init node i)) v))
+        v))))
+;; the door's result class: the loop as it was, at the value walk's type unless a consumer set rt
+(defn w5-idoor-rmt [node env rt]
+  (if (>= rt 0)
+    rt
+    (let [eb (w5-idoor-env node env (-vempty))
+          r (w5-tail-result-mt (ir-body node) (w5-rng-loop-env node eb))]
+      (if (= r -1) 0x7f r))))
+(defn w5-emit-idoor [mb node env rt cs]
+  (let [rmt (w5-idoor-rmt node env rt) inits (w5-idoor-inits node cs)]
+    (w5-emit-idoor-test mb (-vnth inits 0) env)
+    (loop [j 1] (when (< j (-vcount inits)) (w5-emit-idoor-test mb (-vnth inits j) env) (vs.jit.wasm-builder/i32-and mb) (recur (inc j))))
+    (if (= (w6-valtype rmt) 0x7c) (vs.jit.wasm-builder/if-result-f64 mb) (vs.jit.wasm-builder/if-result-i32 mb))
+    (w5-emit-loop-at1 mb node (w5-idoor-env node env cs) rmt)   ;; the typed copy (answers rmt: rt is set)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-loop-at1 mb node (w5-idoor-env node env (-vempty)) rmt)   ;; the loop as it was
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    rmt))
+
 ;; rt: the loop's result class when a rung consumer set it (w5-loop-rung-mt: 0xF2 / 0xF3), else -1 — the value walk's own type
 (defn w5-emit-loop-value [mb node env] (w5-emit-loop-at mb node env -1))
 (defn w5-emit-loop-at [mb node env rt]
+  (let [cs (w5-idoor-cands mb node env)]
+    (if (> (-vcount cs) 0) (w5-emit-idoor mb node env rt cs) (w5-emit-loop-at1 mb node env rt))))
+(defn w5-emit-loop-at1 [mb node env rt]
   (let [nb    (nbinds node)
         mts   (w5-loop-mts node env)
         e2    (w5-rng-loop-env node env)
@@ -11415,19 +11768,41 @@
         ps    (if (>= hf 0) (w5-cx-positions hf fl mts nb) (-vempty))
         cx    (and (w5-cx-carry? mb env (-vcount ps)) (not (w5-sc-elide? node env)))   ;; L24 K7: the loop carries
         d0    (w5-sc-depth env)]
+    ;; THE INIT SCOPE (perf-B 2026-11-26): when the loop carries, the carry scope opens at the loop's depth FIRST and the
+    ;; inits run in a scope of their own one above it (the depth the iteration's scope takes at the loop head), closed
+    ;; (r.sc with no value) once the carry has kept each carried local. A carried value is then counted by its carry slot
+    ;; alone — as a value made inside an iteration is — so the recur that replaces it frees it; an init's temporaries no
+    ;; holder took are freed at that close. A named local's value was minted outside the init scope, which never touches it.
+    ;; MEASURED before (CP25 c8bc69ea, PB box): (loop [s (counter 0) …] (recur (rest s) …)) over a lazy-seq chain kept the
+    ;; head in the enclosing scope for the loop's life and, through the head's realized state, every cell: max RSS 87 /
+    ;; 242 / 549 MB at 100k / 400k / 1M; the same walk with the head made inside the iteration stayed at 40 / 41 / 41 MB.
+    ;; The c15 / c22 museum lazy shapes ran out of the slab at 1M on this.
+    (when cx
+      (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d0) (ir-body node))
+      (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) (+ d0 1)) nil))
     ;; init each loop local: emit init coerced to its FINAL (joined) type, hold it when it is a slab offset (and the loop
     ;; does not carry), set.
-    (loop [i 0 e env]
+    (loop [i 0 e (if cx (w5-sc-open-env (w5-sc-open-env env)) env)]
       (if (< i nb)
         (do (w5-emit-as mb (bind-init node i) e (-vnth mts i))
             (when (and (not cx) (w5-hold-loop-slot? hf fl mts i)) (w5-emit-hold mb env))
             (vs.jit.wasm-builder/local-set mb (windex mb (-vnth slots i)))   ;; remapped (slot+1 under wmulti; = slot otherwise)
             (recur (inc i) (w5-env-put e (-vnth slots i) (-vnth mts i))))
         :ok))
-    ;; L24 K7: the carry scope opens at the loop's depth, each carried local kept at its slot
+    ;; L24 K7: each carried local held (r.hs), the init scope closed (the carry scope is then the innermost: its lazy frame
+    ;; materializes at its first keep, which traps under an open scope above it), each kept at its slot of the carry scope,
+    ;; and the hold given back (r.ls) — the carry slot's count is the one left
     (when cx
-      (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d0) (ir-body node))
-      (w5-emit-cx-keep-ps mb env (+ (w5-sc-base mb env) d0) slots ps))
+      (let [nps (-vcount ps)]
+        (loop [j 0]
+          (when (< j nps)
+            (vs.jit.wasm-builder/local-get mb (windex mb (-vnth slots (-vnth ps j))))
+            (w5-emit-hold mb env)
+            (vs.jit.wasm-builder/local-set mb (windex mb (-vnth slots (-vnth ps j))))
+            (recur (inc j))))
+        (w5-emit-sc-close-neutral mb env (+ (w5-sc-base mb env) (+ d0 1)))
+        (w5-emit-cx-keep-ps mb env (+ (w5-sc-base mb env) d0) slots ps)
+        (loop [j 0] (when (< j nps) (w5-emit-rel-neutral mb env (-vnth slots (-vnth ps j))) (recur (inc j))))))
     (w5-loop-open mb (w6-valtype rmt))             ;; loop (result rmt) — w6-valtype maps an offset/FLOAT-box rmt → i32; identity for scalars
     ;; L24: the ITERATION's scope opens at the loop head (re-entered by every recur's br), one above the carry scope when
     ;; the loop carries; a recur closes the iteration with no value, a leaf closes down to the loop's base with the value
@@ -11489,9 +11864,10 @@
             e2 (loop [i 0 e env]
                  (if (< i nb)
                    (let [slot (ir-bind-slot node i) init (bind-init node i)
-                         mt   (w5-binding-mt init slot e)   ;; slot-reuse aware (see w5-binding-mt)
+                         bl   (w5-bit-let? mb node i e)      ;; THE BIT LET: the read's ToInt32, an i32
+                         mt   (if bl 0x7f (w5-binding-mt init slot e))   ;; slot-reuse aware (see w5-binding-mt)
                          h    (and (w5-hold-slot? e mt) (not (w5-hold-scalar-node? init e)))]
-                     (w5-emit-as mb init e mt)
+                     (if bl (w5-emit-bit-let-init mb init e) (w5-emit-as mb init e mt))
                      (when h (w5-emit-hold mb e))           ;; the binding-site hold (see w5-emit-let-value)
                      (vs.jit.wasm-builder/local-set mb (windex mb slot))   ;; remapped wasm index (= slot in production; slot+1 under wmulti)
                      ;; Thread the type-key provenance marker (matches w5-let-env /

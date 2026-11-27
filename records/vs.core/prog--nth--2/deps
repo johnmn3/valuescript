@@ -13,6 +13,8 @@ vs.core/line-view?
 vs.core/prog-h-bin-nth
 vs.core/prog-h-ea-nth
 vs.core/prog-h-ea?
+vs.core/prog-h-iterate-nth
+vs.core/prog-h-iterate-nth?
 vs.core/prog-h-nth-method
 vs.core/prog-h-sioobe
 vs.core/prog-h-tuple?

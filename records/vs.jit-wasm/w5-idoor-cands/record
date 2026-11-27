@@ -1,0 +1,53 @@
+vs-record 1
+name vs.jit-wasm/w5-idoor-cands
+source src/vs/jit_wasm.vs
+span sha256:3ae36ebb48838ee2e71797fec97ce4442638fb2788afd88a812273a3886aaf2c 1098
+module fn fn.wasm sha256:d448a823227ba5379d556580d38c4158096022025e4680691d0e461ef4da0cad 7757 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 6 "reset!"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.jit-wasm/uni-flag"
+leaf fn 9 "vs.jit-wasm/w5-env-get"
+leaf fn 10 "bindings"
+leaf fn 11 "vs.jit-wasm/ir-get"
+leaf fn 12 "vs.jit-wasm/ir-count"
+leaf fn 13 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 14 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 15 "vs.jit-wasm/frame-create"
+leaf fn 16 "vs.jit-wasm/-ACCB-TK"
+leaf fn 17 "vs.jit-wasm/w5-rung-mt"
+leaf fn 18 "vs.jit-wasm/w5-value-mt"
+leaf fn 19 "vs.jit-wasm/w6-mt-host"
+leaf fn 20 "vs.jit-wasm/w5-idoor-init?"
+leaf fn 21 "slot"
+leaf fn 22 "vs.jit-wasm/-acc-append"
+leaf fn 23 "conj"
+leaf fn 24 "count"
+leaf fn 25 "body"
+leaf fn 26 "vs.jit-wasm/w5-idoor-size"
+leaf fn 27 "less-than"
+leaf fn 28 "greater-than"
+leaf fn 29 "vs.jit-wasm/w5-idoor-env"
+leaf fn 30 "vs.jit-wasm/w5-loop-mts"
+leaf fn 31 "vs.jit-wasm/emit-gap"
+leaf fn 32 "nth"
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/ir-bind-slot
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/w5-f3j?
+inline vs.jit-wasm/w5-idoor-env?
+inline vs.jit-wasm/w5-idoor-mark
+inline vs.jit-wasm/w5-init-mt
+inline vs.jit-wasm/w5-rung-frame?
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

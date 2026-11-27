@@ -1,0 +1,28 @@
+vs-record 1
+name vs.jit-wasm/w5-charcode-operand?
+source src/vs/jit_wasm.vs
+span sha256:9daef991d92cbb1478cd827eb9c59b25c0e7d19e8f6a156bbecef67c84824c12 332
+module fn fn.wasm sha256:df067ef70ec8b0858572fd2659dda484335d1ab7c21cdd7244a43161b8e1e369 2263 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 6 "reset!"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.jit-wasm/uni-flag"
+leaf fn 9 "vs.jit-wasm/host-abi"
+leaf fn 10 "vs.jit-wasm/w5-env-get"
+leaf fn 11 "vs.jit-wasm/w5-char-code-at?"
+leaf fn 12 "vs.jit-wasm/-w6noff"
+leaf fn 13 "vs.jit-wasm/-ir-node-block?"
+leaf fn 14 "args"
+leaf fn 15 "vs.jit-wasm/-ir-slab-get"
+leaf fn 16 "vs.jit-wasm/w5-value-mt"
+leaf fn 17 "vs.jit-wasm/w5-nilbool-kind"
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/w5-f3j?
+inline vs.jit-wasm/w5-rung-frame?
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

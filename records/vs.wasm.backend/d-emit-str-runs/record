@@ -3,7 +3,7 @@ name vs.wasm.backend/d-emit-str-runs
 source src/vs/wasm/backend.vs
 span sha256:c07d3bfabab62f161f1596fff251ace69c66eeb740bd811063c447714fc89b45 834
 module fn fn.wasm sha256:c31cc29a3b6c98957285457808b808ed8cbbd368cbfc7bfcda433fd3a96a1123 2205 kind=1
-module clo-b310a7b53ad9ff79 clo-b310a7b53ad9ff79.wasm sha256:96f81cd6f39aa590609c1ab6e212f10b23e7c2ce44aa7a2722c9942a1d92e706 487 kind=1 cid=clo-b310a7b53ad9ff79 capc=4 argc=1
+module clo-b310a7b53ad9ff79 clo-b310a7b53ad9ff79.wasm sha256:e1227de107de46519ec3d957a207a305805c9ca3a9213af2b91cfcb713d3b1eb 538 kind=1 cid=clo-b310a7b53ad9ff79 capc=4 argc=1
 leaf fn 0 "vs.core/rt-scat"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 leaf fn 2 "vs.wasm.backend/gap-mode"
@@ -32,9 +32,12 @@ leaf fn 24 "vs.compiler-utils/dsl-list*"
 leaf fn 25 "vs.compiler-utils/dsl-list2"
 leaf fn 26 "vs.wasm.backend/host-type"
 leaf fn 27 "vs.compiler-utils/pair"
-leaf clo-b310a7b53ad9ff79 0 "vs.wasm.backend/d-host-operand-c"
+leaf clo-b310a7b53ad9ff79 0 "args"
+leaf clo-b310a7b53ad9ff79 1 "vs.jit-wasm/ir-get"
+leaf clo-b310a7b53ad9ff79 2 "vs.wasm.backend/d-host-operand-c"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
