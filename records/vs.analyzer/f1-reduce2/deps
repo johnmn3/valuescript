@@ -14,8 +14,10 @@ vs.analyzer/f1-emit-names-ok?
 vs.analyzer/f1-site
 vs.analyzer/f1-step-kind
 vs.analyzer/f1-thread-last-expand
+vs.analyzer/f1-view-call?
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-symbol
 vs.macros/defn-core
+vs.reader-host/keyword
 vs.reader-host/sym

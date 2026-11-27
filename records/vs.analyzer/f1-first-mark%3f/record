@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/f1-first-mark?
+source src/vs/analyzer.vs
+span sha256:b542ccc2096db2ab8c050ff128949f81b14e8c0908435f63712990729dedc1a3 105
+module fn fn.wasm sha256:9b3af456aa1e3d30a80a1dba8d7bb0154867ea7744f5d8d5188f48dd29643c38 538 kind=1
+leaf fn 0 "first"
+leaf fn 1 "vs.f1"
+leaf fn 2 "vs.reader-host/keyword"
+leaf fn 3 "values-equal"
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

@@ -14,4 +14,5 @@ vs.analyzer/f1-site
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-symbol
+vs.macros/cond-core
 vs.macros/defn-core

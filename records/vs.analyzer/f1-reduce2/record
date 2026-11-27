@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-reduce2
 source src/vs/analyzer.vs
-span sha256:176459b35a69f511f8643512fb73179378d68dcfc73fd1510e23175b0c145594 1837
-module fn fn.wasm sha256:bb9328e6e7b9451e0fc0d76ab65f2ff4d3ea49068e074f67949b75457cbadc73 3077 kind=1
+span sha256:d8a2afa00e405c555410cb5b6fa57622c5ec06d371b3446e71c71ae26c97933a 2244
+module fn fn.wasm sha256:5c3ccecabf59a267885c435c19388bdbc20f029961400c41c2a7df14a3944ef9 3304 kind=1
 module clo-504779a08560ed64 clo-504779a08560ed64.wasm sha256:a0bca1916c601db841fc9bec71a5234295bb99b3693b1f3c3562fc9884ae3187 455 kind=1 cid=clo-504779a08560ed64 capc=0 argc=2
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -35,6 +35,10 @@ leaf fn 27 "rt-accnew"
 leaf fn 28 "vs.core"
 leaf fn 29 "vs.analyzer/f1-emit-names-culprit"
 leaf fn 30 "vs.analyzer/f1-site"
+leaf fn 31 "vs.analyzer/f1-view-call?"
+leaf fn 32 "first"
+leaf fn 33 "vs.f1"
+leaf fn 34 "vs.reader-host/keyword"
 leaf clo-504779a08560ed64 0 "identical?"
 leaf clo-504779a08560ed64 1 "clojure.core"
 leaf clo-504779a08560ed64 2 "vs.reader-host/sym"

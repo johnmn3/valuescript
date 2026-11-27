@@ -1,5 +1,7 @@
 vs.macros/-core-sym
 vs.macros/-f1-body
+vs.macros/-f1-exit
+vs.macros/-f1-lb
 vs.macros/-f1-t
 vs.macros/-fnth
 vs.macros/-list2
@@ -7,5 +9,4 @@ vs.macros/-list3
 vs.macros/-list4
 vs.macros/-sym
 vs.macros/-vec2
-vs.macros/-vec4
 vs.macros/defn-core

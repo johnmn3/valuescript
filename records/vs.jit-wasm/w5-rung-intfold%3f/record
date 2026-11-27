@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-intfold?
 source src/vs/jit_wasm.vs
-span sha256:2a2812075f40a3745e95bad92e50630b605d2bd14ef37b8a25cb593f7741ecd3 604
-module fn fn.wasm sha256:d205f4a4ec6f005e4133c0fbeb3f46c8126f735ac1604d1d520b449649ea790b 1582 kind=1
+span sha256:1b37ad9d3f28b77d65a7c4505e91466cbfa48c75e23ab4f099eecd5048334a46 899
+module fn fn.wasm sha256:a20bd9147bb783d71ad919383db3a4babf1b8352105188689bef92be08e9738f 1739 kind=1
 leaf fn 0 "VS_F5"
 leaf fn 1 "System/getenv"
 leaf fn 2 "0"
@@ -12,9 +12,11 @@ leaf fn 5 "vs.jit-wasm/ir-get"
 leaf fn 6 "vs.jit-wasm/ir-count"
 leaf fn 7 "vs.jit-wasm/-u5-core-name"
 leaf fn 8 "int?"
-leaf fn 9 "slot"
-leaf fn 10 "vs.jit-wasm/w5-guard-param?"
-leaf fn 11 "vs.jit-wasm/w5-rung-mt"
+leaf fn 9 "vs.jit-wasm/uni-callee-name"
+leaf fn 10 "vs.core/num-int?"
+leaf fn 11 "slot"
+leaf fn 12 "vs.jit-wasm/w5-guard-param?"
+leaf fn 13 "vs.jit-wasm/w5-rung-mt"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
