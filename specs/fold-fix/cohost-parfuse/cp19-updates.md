@@ -4661,3 +4661,23 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   | `(some p …)` | 8,994 / 8.3 | **1,028 / 2.0** |
 
   `some` keeps 2 allocations per element: P's answer, a number or nil, is a box.
+
+## LANDING LANE — Nov 27, 11:10 AM ET — the last serial eve mint done (0 E, 117 min); the universe re-mint now through `vs-build.vs mint`, the first `.vs` mint
+
+- **Moved:**
+  - CP33 item 4's eve mint (the last serial `eve-mint`), 9:09–11:06 AM ET: **0 `E`**, 7,785 records changed, 117 min. That is too
+    close to its 2-hour limit for any later mint; later ones are `vs-build.vs eve-mint`.
+  - Its check in the scratch tree: stale 7,044.
+    - 3 are the parked `deref` patch, now re-applied.
+    - 7,041 are corpus records "unverified". The eve family re-minted by CP32's builder makes `7f54f5677572151f` the
+      builder of record, so the universe is re-minted under it: CP20's ruling, the same as decision C at 5:46 PM yesterday.
+- **Running, from 11:07 AM ET: the universe re-mint through `vs-build.vs mint … --into-existing --jobs 4 universe` on
+  the native host,** not `mint-records`: `MINT-RECORDS: builder … 7f54f5677572… · 13 file(s) · jobs 4 · mode parallel`.
+  - Its records are compared with what `mint-records` would write, by the check (stale 0) and by a per-file diff against
+    the old tool's last universe mint. That is the proof `mint-records` and `pmint2.py` are deleted on.
+  - Owned: two refusals in 0 s first, from the tree argument (the tool takes the `vs/` entry of a layout as its tree).
+- **Next:**
+  1. Records check, stale 0; the commit with the `deref` patch.
+  2. The gate's calibration.
+  3. CP33 landed by `vs-build.vs build`.
+- **Blocked:** none.
