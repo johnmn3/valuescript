@@ -1299,15 +1299,20 @@
           ;; stream is a mint of its own (MEASURED: 31 sources ~1 min, 63 ~4 min, ~105 past 4 min), and one that large
           ;; saves little at its link
           cd (when (and (seq libs) (<= (* 2 (count libs)) (count listed))) (java-stream-dir ctx libs))
-          d (if (and cd (or (java-stream-ready? ctx cd) (java-stream-mint! ctx cd libs))) cd full)]
-      (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
+          d (if (and cd (or (java-stream-ready? ctx cd) (java-stream-mint! ctx cd libs))) cd full)
+          trace (fn [x] (when (env ctx "VS_COMPOSE_TRACE")
+                          (errln! ctx (str "STREAM-TRACE libs " (count libs) "/" (count listed) " closure " (when cd (fs/basename cd))
+                                           " use " (fs/basename d) " ready " (java-stream-ready? ctx d) " -> " (pr-str x))))
+                  x)]
+      (trace
+       (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
         (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
               re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
               macro? (or (some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))
                          (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))]
           (cond (not macro?) {:use d}
                 (nonempty? (str d "/eve.vsrb")) {:use d :session true}
-                :else nil))))))
+                :else nil)))))))
 
 (defn served-ctx
   "eve_stream_decide's part the native front serves: `ctx` with VS_EVE_STREAM_USE the stream that serves `file`'s
