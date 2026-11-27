@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/try-coalesc-alloc!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:4452d3342cd0002b653760bff533912e96d9f8740083871e43ce285c444541dc 5726
 module meta meta.wasm sha256:13d3d6798f55a496cfe1f52a640b0b7166ea84f392bb6918f6afc4cd62dda663 1584 kind=0
-module fn fn.wasm sha256:61ccccf0c29ba67233fa8a739f644aa6ba88eb98f44333bedf5ed6739e1c514b 116154 kind=1 arity=66
+module fn fn.wasm sha256:63e912bcf23c7d7622fb99ce123ae7298fd1a4db88704dfa0e45d2bc24a216c8 117434 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.coalesc/try-coalesc-alloc!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,4 +75,4 @@ inline eve.deftype-proto.coalesc/unlock!
 inline eve.slab-io/region-load-i32
 inline eve.slab-io/region-store-i32!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

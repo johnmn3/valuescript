@@ -3,7 +3,7 @@ name eve.net.bignum/mul
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:f33c4d331d0707f2a8b4c49d020134c94ee3b82427a7ef6a4d3eb5fcff7a2743 666
 module meta meta.wasm sha256:45aa6b0d2f9ebc3d8bd653963b18f187d56802024956642911994a9c1d2233f9 727 kind=0
-module fn fn.wasm sha256:ef9e303ea37bc5834b09e7021d3760fdbd71c1cc34f6186df35a191ec7d4b7e0 2750 kind=1 arity=66
+module fn fn.wasm sha256:db27b2a53dce1d40d0a35364e566b47b081b053edd814e75d9fb28e19557437d 2835 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/mul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 20 "vs.core/num-zero?"
 leaf fn 21 "pop"
 inline eve.net.bignum/norm
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.guard/unwrap
 source vendor/eve/src/eve/guard.clj
 span sha256:ce051b3a4b2695c6e5bf7a5bbd539387ce131f45a97023947db53e11f51f8bde 145
 module meta meta.wasm sha256:4db65fd4140ad6dcbf509ccdd616347a496df6cc05e6fd4b101573abf2660236 827 kind=0
-module fn fn.wasm sha256:db8f19506701abf3dc2edd998ffeddcbbeb7bcfb309f64b1efedaabc07b144c0 1573 kind=1 arity=65
+module fn fn.wasm sha256:9787a3ad28f117bfef6495463036ad44112b9b3510db16618edd827e027e0df8 1597 kind=1 arity=65
 leaf meta 0 "eve.guard/unwrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 15 "vs.core/rt-ptab-call1"
 inline eve.guard/-unwrap
 inline vs.interop/instance-of?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -2,7 +2,7 @@ vs-record 1
 name clo-fbf29f9b853c91a6
 source src/java/lang/Float.vs
 span sha256:7a5f543188c9ffb8454c1940dfeefc571cf06cf1de3e7b90d74efcc44e6ef515 187
-module clo-fbf29f9b853c91a6 clo-fbf29f9b853c91a6.wasm sha256:b3a18d16f13631c8ff1331fd1c985ee97500e6e9fc0da2a453db837719c07fae 3870 kind=1 cid=clo-fbf29f9b853c91a6 capc=0 argc=1 arity=65
+module clo-fbf29f9b853c91a6 clo-fbf29f9b853c91a6.wasm sha256:4550618c1724b0dfc955967b68fadf329b452b4e9b9c86ba766124bad25c9134 3902 kind=1 cid=clo-fbf29f9b853c91a6 capc=0 argc=1 arity=65
 leaf clo-fbf29f9b853c91a6 0 "string?"
 leaf clo-fbf29f9b853c91a6 1 "\x02:vs-type"
 leaf clo-fbf29f9b853c91a6 2 "java.lang.NullPointerException"
@@ -46,4 +46,4 @@ leaf clo-fbf29f9b853c91a6 39 "Value out of range for float: "
 leaf clo-fbf29f9b853c91a6 40 "java.lang.Double/toString"
 leaf clo-fbf29f9b853c91a6 41 "java.lang.IllegalArgumentException"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

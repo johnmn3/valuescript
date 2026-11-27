@@ -3,7 +3,7 @@ name eve.deftype.macros/extend-host-vectors*
 source vendor/eve/src/eve/deftype/macros.cljc
 span sha256:87a5f8796cca2b424da0dfdfbabf23f295428490e888bbd1920944493b9b57cb 270
 module meta meta.wasm sha256:c9c02ca6dfa68258e3c157a1fc447296b06dd78fa82b560ac9a449064661871f 984 kind=0
-module fn fn.wasm sha256:046e0836dcbf43a7f51ba47318d02aefadae72c31dc6ef2a1ec856340d2bc6c9 715 kind=1 arity=67
+module fn fn.wasm sha256:33a9c6223975f9e13bcfe390cab242574935ff970e3b15a24c8995cbe5b2a475 723 kind=1 arity=67
 leaf meta 0 "eve.deftype.macros/extend-host-vectors*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 5 "concat"
 leaf fn 6 "seq"
 inline eve.types/vector-types
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

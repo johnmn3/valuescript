@@ -3,7 +3,7 @@ name eve.flat.chunk/parse-column
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:cf2c6cd528d5c16bf6322b48e4af1bcf71e536109ee44c54a14a1d2533b27d20 1914
 module meta meta.wasm sha256:2a6712d2a7bc216ae7a451f16edde8a0dea79486e7eb73f2657434125633e63c 1165 kind=0
-module fn fn.wasm sha256:84879dd790931b1cc46478fc0a9957fe1553f15311cb56f64293323fc53c6498 37055 kind=1 arity=68
+module fn fn.wasm sha256:08708025b643c83776cd83eb803bcb6d4cc1911a1ee7a087385b9a85f2d12d37 35150 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/parse-column"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ inline eve.flat-io/u8
 inline eve.flat-io/varint
 inline eve.flat.chunk/off-at
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

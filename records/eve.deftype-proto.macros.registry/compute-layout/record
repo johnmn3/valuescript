@@ -3,7 +3,7 @@ name eve.deftype-proto.macros.registry/compute-layout
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:9e3c7692795b96ec80b84132524c00399381ab9efcea302512e29dff7817eaff 939
 module meta meta.wasm sha256:7dc4264fc7b61e942205c2160d78f4ebd6695b950542baaf1d3f18b6fb9a952d 783 kind=0
-module fn fn.wasm sha256:e25a8e8f4a30b15007d94990a65200b9aab18dcfba17e5e22478da62af72220b 6052 kind=1 arity=65
+module fn fn.wasm sha256:840f4fa67de085ae0bd30a5528fb6cb3fdb1af152c02dcb0b748e56dc08fd93f 6152 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ inline eve.deftype-proto.macros.registry/align-offset
 inline eve.deftype-proto.macros.registry/field-alignment
 inline eve.deftype-proto.macros.registry/field-size
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

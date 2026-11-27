@@ -3,7 +3,7 @@ name eve.flat.chunk/host-object-array?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eb3fec679f041955e8083ac8406e424e8459b35c9ba501f844fb36fe07324e0e 631
 module meta meta.wasm sha256:86099023d9f2068c8c441239c72cad46540ef5c1f07f0f3ed28f8c820bc574ed 1042 kind=0
-module fn fn.wasm sha256:8cafc66d7fd05134798111f36cdfc78c96b4686efe82a44e80d3f706bf6182c2 1393 kind=1 arity=65
+module fn fn.wasm sha256:e8bcdfd1c206ce35f74a49d0be011cc81fecc1dfc590fa4e7173b70dd008f54d 1417 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/host-object-array?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 11 "first"
 leaf fn 12 "rest"
 inline vs.interop/instance-of?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

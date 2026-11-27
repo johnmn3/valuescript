@@ -2,7 +2,7 @@ vs-record 1
 name clo-5b4c7d04d0c169d7
 source src/java/lang/Object.vs
 span sha256:8bc526abc56824aca9094c5b007d1d7628bb79fb01c99c46cfc8331b7c8b53a1 746
-module clo-5b4c7d04d0c169d7 clo-5b4c7d04d0c169d7.wasm sha256:e385eed6b0b6af6d39f66879162299307ecde679271d029a09230519a27a0a5a 1327 kind=1 cid=clo-5b4c7d04d0c169d7 capc=0 argc=1 arity=65
+module clo-5b4c7d04d0c169d7 clo-5b4c7d04d0c169d7.wasm sha256:777c4b5a6db89f39d1a3f599996fa9aba381e77c795b4b12684790ccc31ecb9b 1364 kind=1 cid=clo-5b4c7d04d0c169d7 capc=0 argc=1 arity=65
 leaf clo-5b4c7d04d0c169d7 0 "map?"
 leaf clo-5b4c7d04d0c169d7 1 "\x02:vs-type"
 leaf clo-5b4c7d04d0c169d7 2 "get"
@@ -21,4 +21,4 @@ leaf clo-5b4c7d04d0c169d7 14 "apply"
 leaf clo-5b4c7d04d0c169d7 15 "toString"
 leaf clo-5b4c7d04d0c169d7 16 "vs.interop/object-method"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

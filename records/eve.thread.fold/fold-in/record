@@ -3,7 +3,7 @@ name eve.thread.fold/fold-in
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:d49070ebda1c286a2b3551e581e728559fe521051d317c729aa58209cb5e91c9 2642
 module meta meta.wasm sha256:ecfab72eeead1de456af1bbdb294c9fef17393bbb071bd0192bd11613f2002e1 1450 kind=0
-module fn fn.wasm sha256:635732ebfda5b1a7700b1d537d01f8a82a475566906fb221b870b60fcc1f2a49 7067 kind=1 arity=69
+module fn fn.wasm sha256:a9ec409fe1c5bf7703cbfe2add9d31b59d2546cabf6f30856d78d6971d01b2a2 7099 kind=1 arity=69
 leaf meta 0 "eve.thread.fold/fold-in"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -116,4 +116,4 @@ inline eve.thread.fold/probe!
 inline eve.thread.fold/swap-cost
 inline eve.thread.pool/pool-name-of
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

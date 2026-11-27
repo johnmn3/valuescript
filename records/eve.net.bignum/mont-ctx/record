@@ -3,7 +3,7 @@ name eve.net.bignum/mont-ctx
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:276d9631413d590d9a9bb0a8856053b24378af1da0749c47bdaff5288463b48e 581
 module meta meta.wasm sha256:52a8e2a6142a62904ea0d2ab16c11ad8bf69f750c1060127800875973cca006d 842 kind=0
-module fn fn.wasm sha256:f65a5abfc8e5d2af2f0c392e93f32dbc525b4822d38182fac323b92eea467a74 5601 kind=1 arity=65
+module fn fn.wasm sha256:b273f788bd24cb2d2a04e017c554c5d261c2a7131427fbc0cb4093c861bb507f 5708 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/mont-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,22 +25,22 @@ leaf fn 1 "vs.core/char-count"
 leaf fn 2 "identity"
 leaf fn 3 "vs.core/num-max"
 leaf fn 4 "lookup-value"
-leaf fn 5 "clo-fdfacd3608604ebf"
-leaf fn 6 "vs.core/prog-h-c9-site"
-leaf fn 7 "vs.core/num-gt"
-leaf fn 8 "vec"
-leaf fn 9 "eve.net.bignum/from-bytes-be"
-leaf fn 10 "nth"
-leaf fn 11 "vs.core/num-odd?"
-leaf fn 12 "bignum/mont-ctx: the modulus must be odd"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "ex-info"
-leaf fn 15 "throw-error"
-leaf fn 16 "eve.net.bignum/BASE"
-leaf fn 17 "vs.core/num-mul"
-leaf fn 18 "vs.core/num-mod"
-leaf fn 19 "vs.core/num-sub"
-leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "clo-4adf5925bd3a28da"
+leaf fn 7 "vs.core/prog-h-c9-site"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vec"
+leaf fn 10 "eve.net.bignum/from-bytes-be"
+leaf fn 11 "nth"
+leaf fn 12 "vs.core/num-odd?"
+leaf fn 13 "bignum/mont-ctx: the modulus must be odd"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "eve.net.bignum/BASE"
+leaf fn 18 "vs.core/num-mul"
+leaf fn 19 "vs.core/num-mod"
+leaf fn 20 "vs.core/num-sub"
 leaf fn 21 "vs.core/num-inc"
 leaf fn 22 "transient"
 leaf fn 23 "vs.core/num-add"
@@ -67,4 +67,4 @@ inline eve.net.bignum/odd?*
 inline eve.net.bignum/shl1
 inline eve.net.bignum/sub
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

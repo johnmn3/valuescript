@@ -3,7 +3,7 @@ name eve.atom/mmap-min-safe-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:837a49ebd535f4b6943fb54ae15a08dcac19b65c2dc4c69518a11c2d22f93f5e 1059
 module meta meta.wasm sha256:76c27d7b41639b78349d917c374305ab28dad990ae6de6414a066eda5cdfdf34 953 kind=0
-module fn fn.wasm sha256:beaf768687f2a7754a0ee7e0ca3b26d56b0868afdd5a6dd66db202237d61240f 2657 kind=1 arity=65
+module fn fn.wasm sha256:0e9cff8b32f6e0c6e25bfba958dfad1d906e4af1eb09a232b7eb6f5cd8739dd7 2681 kind=1 arity=65
 leaf meta 0 "eve.atom/mmap-min-safe-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 22 "vs.core/num-inc"
 leaf fn 23 "vs.core/num-min"
 inline eve.atom/mmap-min-safe-epoch-loop
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

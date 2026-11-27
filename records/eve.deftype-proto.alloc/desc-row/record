@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/desc-row
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:93e31aee87d5f4468abd42f751622a010e3399a24b1d3ab62f92d2f43ad5a0ec 619
 module meta meta.wasm sha256:83d437ed34a92ddc88295d78205823801b36e26db0fb663a78d00c8ba9fb1fbb 1068 kind=0
-module fn fn.wasm sha256:4ec3270b8374c4a03a1fd4c36f0ea8a4a045e2e6327d2c7808eb24707c4802da 15897 kind=1 arity=66
+module fn fn.wasm sha256:8f0ff97b8479c7641c9d74023d5e2ca3517b94d284e706490c762e73e12956d8 16113 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/desc-row"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -97,4 +97,4 @@ inline eve.deftype-proto.alloc/ctx-desc-row
 inline eve.deftype-proto.alloc/domain-root
 inline eve.slab-io/domain-ctx
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

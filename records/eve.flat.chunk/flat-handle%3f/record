@@ -3,7 +3,7 @@ name eve.flat.chunk/flat-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4d5b4f159f0dd242dc97dc7e0dec18500070c0ef51303bb4f2222a4687082c75 529
 module meta meta.wasm sha256:80669561cb92bf9481f678003fbc4eb98d79749bb720d28071b45aa67eb91036 989 kind=0
-module fn fn.wasm sha256:6bb220e0461895ed45335d7b0ef64d943dfcf52977eeb1a67cbc564e13015b64 5310 kind=1 arity=65
+module fn fn.wasm sha256:f5df75bd2e934e45cdf42bd87fbbb143c38a9faa7304a24ca923e999a970fac6 5358 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/flat-handle?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -71,4 +71,4 @@ inline eve.flat.chunk/plain-non-handle?
 inline vs.interop/instance-of?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

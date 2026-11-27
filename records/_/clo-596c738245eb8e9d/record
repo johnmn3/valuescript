@@ -1,0 +1,9 @@
+vs-record 1
+name clo-596c738245eb8e9d
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
+module clo-596c738245eb8e9d clo-596c738245eb8e9d.wasm sha256:8bba3166d2e047116fadc372f50442c5ced5d85b87a77790346cf23497a7a244 569 kind=1 cid=clo-596c738245eb8e9d capc=0 argc=2 arity=66
+leaf clo-596c738245eb8e9d 0 "clo-ceff6b06bde7472f"
+leaf clo-596c738245eb8e9d 1 "reduce"
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

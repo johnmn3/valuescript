@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/view-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:ba32d733d5ab89e56d05a1e7fb38a49a58ecf507a56eeac5215bdbfde749991f 191
 module meta meta.wasm sha256:21c2f1852f4b025611e13011c8dd1a70efe008e5a653b6819811a8a9ce0c5cb7 1022 kind=0
-module fn fn.wasm sha256:348a475b70a470c7366786c6e9b7a0fe95dc715912469fa878c8d346f6ed378f 2140 kind=1 arity=67
+module fn fn.wasm sha256:0bdffe9c329f361d4f088324332e29af0af8702ccd56ac8777e8cb5e149cd361 2164 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/view-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "vs.core/rt-ptab-call3"
 inline eve.mem/-read-bytes
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

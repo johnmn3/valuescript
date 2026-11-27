@@ -1,0 +1,17 @@
+vs-record 1
+name clo-6c7714893273cd2d
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
+module clo-6c7714893273cd2d clo-6c7714893273cd2d.wasm sha256:eba5cb128aa28b1503f9ae3ea6cf0ad6c4a6eef961f740839d475abb9e587e10 2280 kind=1 cid=clo-6c7714893273cd2d capc=3 argc=0 arity=67
+leaf clo-6c7714893273cd2d 0 "\x02:eve.thread.fold/done"
+leaf clo-6c7714893273cd2d 1 "vs.core/num-equals"
+leaf clo-6c7714893273cd2d 2 "seq"
+leaf clo-6c7714893273cd2d 3 "identity"
+leaf clo-6c7714893273cd2d 4 "first"
+leaf clo-6c7714893273cd2d 5 "reduced?"
+leaf clo-6c7714893273cd2d 6 "clo-b754c49fa0ba2bec"
+leaf clo-6c7714893273cd2d 7 "eve.thread.fold/emit"
+leaf clo-6c7714893273cd2d 8 "clo-d6a2bfe25655c8c3"
+leaf clo-6c7714893273cd2d 9 "rest"
+layout value collection
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

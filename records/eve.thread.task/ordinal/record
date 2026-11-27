@@ -3,7 +3,7 @@ name eve.thread.task/ordinal
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:6aa4441dde294d607f556e4ffa863a3567188147a0981785975300cd6bd323b2 438
 module meta meta.wasm sha256:d8dd74b0bc99dbad572beda81a1a18dbc5af8cc477d444db560420f8f7860526 1008 kind=0
-module fn fn.wasm sha256:43aa9d83274532e73888091e57ceec0b1411717cab9efae7a8f6d4e38a3325bd 1382 kind=1 arity=66
+module fn fn.wasm sha256:7783dba283f87dc3c0a8e554fef58cf8ec1c8bdb791d596f75b458ae2529167c 1419 kind=1 arity=66
 leaf meta 0 "eve.thread.task/ordinal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 3 "compare"
 leaf fn 4 "vs.core/num-zero?"
 leaf fn 5 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

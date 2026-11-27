@@ -3,7 +3,7 @@ name eve.flat.chunk/full-decodes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0cba1038957d3d108e3e3c92e336ca980fc7952851ae0d09b6e87118868599ee 207
 module meta meta.wasm sha256:dd8bea219910d0e863c208d6dae368b11cc5e7e9420478d22074d8d53db4d459 997 kind=0
-module fn fn.wasm sha256:d75540312097e25ed797afdde4661e8b28794ea5d1849812c7bd16a8763563fc 812 kind=1 arity=65
+module fn fn.wasm sha256:5f7de565eda0acaad2fdcad717a92a0546e43f418ed35fdf8c39020bf42894da 836 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/full-decodes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 7 "deref"
 leaf fn 8 "vs.core/num-ulong"
 inline eve.flat.chunk/handle-ctx
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

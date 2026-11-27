@@ -2,7 +2,7 @@ vs-record 1
 name clo-c6235accce20cd8e
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-module clo-c6235accce20cd8e clo-c6235accce20cd8e.wasm sha256:70c3228d592c65b85c9bad6e900c8489f5c89c3175a79927e6bccd4782488c8f 3271 kind=1 cid=clo-c6235accce20cd8e capc=0 argc=3 arity=67
+module clo-c6235accce20cd8e clo-c6235accce20cd8e.wasm sha256:7b74d47a079e0e490abd7d61d7be546c00b018cc81d01e48e658c94350fba20e 3279 kind=1 cid=clo-c6235accce20cd8e capc=0 argc=3 arity=67
 leaf clo-c6235accce20cd8e 0 "\x02:state"
 leaf clo-c6235accce20cd8e 1 "get"
 leaf clo-c6235accce20cd8e 2 "deref"
@@ -44,4 +44,4 @@ leaf clo-c6235accce20cd8e 37 "reset!"
 leaf clo-c6235accce20cd8e 38 "vs.core/rt-drop-own"
 leaf clo-c6235accce20cd8e 39 "empty?"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

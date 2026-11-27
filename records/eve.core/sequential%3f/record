@@ -5,7 +5,7 @@ span sha256:c8af6bd06d749fbaeab55b274ff0d94f5878930c19554a07a04760c9622094ca 83
 module meta meta.wasm sha256:7bbc65a792da183b556bf3b18bd6c000aa166ad6ef3fafef3a0d67c416468f00 712 kind=0
 module value value.wasm sha256:f070df0540275bea95b2e3ee4e892e800619c3d5052b1f12c71629985d32094a 472 kind=2
 module meta.1 meta.1.wasm sha256:819eb823c935e5944f3a6969cabe64f395ca1b9bfc3556414383abb7832d9b6c 689 kind=0
-module fn fn.wasm sha256:452a94a07a231fe5330ff6d558d224540d3daa3d2d6d77a1bf67ce4d83587484 2962 kind=1 arity=65
+module fn fn.wasm sha256:326812cc271372ddc98462bd254c9a3999185c27b5dc1d72669e7a41d56352c9 2986 kind=1 arity=65
 leaf meta 0 "eve.core/sequential?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ leaf fn 36 "default"
 leaf fn 37 "rest"
 inline eve.core/ISequential--vs-sat?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

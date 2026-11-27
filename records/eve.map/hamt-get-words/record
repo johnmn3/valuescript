@@ -3,7 +3,7 @@ name eve.map/hamt-get-words
 source vendor/eve/src/eve/map.cljc
 span sha256:0d8adae4313a6ab429e410ff9b9de8cc39d19d76e1a2a2dad7ffdbe937cb614f 3209
 module meta meta.wasm sha256:234bad3fa550d3c2855a27a5ba1db5676de87f0cb42930142547459a6922c511 1495 kind=0
-module fn fn.wasm sha256:c821b898d5c0a2c65995ef33ff6b9f525dfcda82e7d678dab8a32cc93f09cccd 41876 kind=1 arity=68
+module fn fn.wasm sha256:9816bba3f0b6a3c55c6515ec2f88e391569cf4ea47b71ec164847d61892643cb 43044 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -88,4 +88,4 @@ inline eve.map/deserialize-value-bytes
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

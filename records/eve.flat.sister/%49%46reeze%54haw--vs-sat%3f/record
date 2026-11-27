@@ -3,7 +3,7 @@ name eve.flat.sister/IFreezeThaw--vs-sat?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
 order 1000000
-module fn fn.wasm sha256:9c4c1b36552cbc58dac4d3b1558e2a2b104c81756941a0d9acd726b32685fb00 2856 kind=1 arity=65
+module fn fn.wasm sha256:a3fb3672c3596339c77a2dd377ff51b29fa7017a387808ae590184b95e18f13d 2880 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

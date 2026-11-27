@@ -3,7 +3,7 @@ name eve.net.bignum/modinv-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a6547f01f2e140243a4837ddc388efa040ed4fd8b381c844ff678dbdb5d27542 471
 module meta meta.wasm sha256:758d3468b00b4682331a4775d50ac1ab876600b1911ebe6714b76feb9f3cb287 873 kind=0
-module fn fn.wasm sha256:871e1baba3e03c198c8dd064898251abdb7993ec1e2a915099cf8c7b2f8b331d 6628 kind=1 arity=66
+module fn fn.wasm sha256:f2a6a64a542709705e9fc2a64e655e03e0cffff799cdf0b3d779e31095529ac9 6731 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/modinv-limbs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,4 +63,4 @@ inline eve.net.bignum/mul
 inline eve.net.bignum/odd?*
 inline eve.net.bignum/sub
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

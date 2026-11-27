@@ -5,7 +5,7 @@ span sha256:a5a350ebd33d9e35f7054b7b1ba7d219680b6d34994b85fb1c56cb3a0ce36978 150
 module meta meta.wasm sha256:84a56c0f2d71e31820cff3f8deb70e98ba109f87e6673092ea86e043cf3a2441 1189 kind=0
 module value value.wasm sha256:69fdbe12e5ecaeca84649fc23477ef7247c6cadf3e647f533d7ec3cfff4072c2 476 kind=2
 module meta.1 meta.1.wasm sha256:c5c3f3dca8501ef3dcdf5f1a0f996e152634b56aa3160b6551f85aad00612c3e 700 kind=0
-module fn fn.wasm sha256:d3b450824a58ce6075bb8dafc5a288a0854ceeae036de54db6915d1017370a05 4360 kind=1 arity=66
+module fn fn.wasm sha256:74f5bbfe7371bda92f9620eb018567ea5792e0b3edc423867499af1071a4e0a8 4432 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/on-exit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -114,4 +114,4 @@ inline eve.thread.cell/running-entries
 inline eve.thread.cell/unregister-thread!
 inline eve.thread.pool/broadcast!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

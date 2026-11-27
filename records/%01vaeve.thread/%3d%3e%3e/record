@@ -3,7 +3,7 @@ name vaeve.thread/=>>
 source vendor/eve/src/eve/thread.cljc
 span sha256:4b34afd54d1d82791ca30f2f3088b7f6966b2f085fb0f9371cdd57361e97255f 832
 order 1
-module fn fn.wasm sha256:9d57de4ca7e4547876b231b45c1a7cc45bae846a765c998e48190b17db65dd58 827 kind=1 arity=68
+module fn fn.wasm sha256:693f9cae702306ed72918687a35a02e395494b36139d97573df8448abf05df10 843 kind=1 arity=68
 leaf fn 0 "clo-888bfaa98720a55d"
 leaf fn 1 "map"
 leaf fn 2 "eve.thread.fold/segments"
@@ -14,4 +14,4 @@ leaf fn 6 "make-fn-value"
 leaf fn 7 "concat"
 leaf fn 8 "seq"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

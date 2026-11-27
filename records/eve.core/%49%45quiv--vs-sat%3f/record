@@ -3,7 +3,7 @@ name eve.core/IEquiv--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d29d8d3f20d127dc53806348bb9ee5860bd7e05180109487f5a0cee19132046a 39
 order 1000000
-module fn fn.wasm sha256:b45ff1072cb05f6af6531a76a77427731b0e9e39c2e1826ddae450800a7573dd 2844 kind=1 arity=65
+module fn fn.wasm sha256:1171cf83c06b49171107b340d8ce554ed2a3dc14cf4bcee05f65ec73058745f0 2868 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.codec/bigint->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:488d1bfe5eaaceed0db500f656649da2870f4a7d7841a013dd202ab26507d4c0 224
 module meta meta.wasm sha256:4b473090de0f3f6320c555b993cf162952195421aa253406c9e2d7a3cd45c5b7 906 kind=0
-module fn fn.wasm sha256:6c083464cb27c16aeaf051664f76d85a119d332931a35deae0121ea92d3c4063 2396 kind=1 arity=65
+module fn fn.wasm sha256:f760327d83d4deea60580eede0ae385eac6b9518d9087d7611e0f1e155a1f3ee 2433 kind=1 arity=65
 leaf meta 0 "eve.codec/bigint->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 22 "eve.codec/put-twos!"
 inline eve.codec/tagged
 inline eve.encoding/integer->twos
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

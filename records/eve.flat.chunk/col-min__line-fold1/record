@@ -1,0 +1,17 @@
+vs-record 1
+name eve.flat.chunk/col-min__line-fold1
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
+order 1000000
+module fn fn.wasm sha256:7977fd496c5646b34db0bb55eb9ad0a27cd5bda3dbcc3db9425381916c006efa 4167 kind=1 arity=66
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-addr"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-dec"
+leaf fn 7 "vs.core/bw-view"
+leaf fn 8 "vs.core/num-min"
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

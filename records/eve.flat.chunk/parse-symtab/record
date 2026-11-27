@@ -3,7 +3,7 @@ name eve.flat.chunk/parse-symtab
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1fa8492f953c985fb2b825d10d38bf35e03bd3a10ff65f0c99cc57d966420e43 208
 module meta meta.wasm sha256:3d678226b925942b7fd75ed0de24bb39a86dd99b35ce68bed79afa2296fe3f0b 962 kind=0
-module fn fn.wasm sha256:82dd4604df8770adb112ab03d0d87d5cd64b0abfb75edd64023e224ecee39842 2856 kind=1 arity=68
+module fn fn.wasm sha256:94a70311e8c54aa26573ab2bc1f0c8050428d8d3504833ee00f5a5d78f5936b9 2893 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/parse-symtab"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 7 "range"
 leaf fn 8 "mapv"
 leaf fn 9 "vs.core/num-long"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

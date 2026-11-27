@@ -3,7 +3,7 @@ name eve.jlog/body-rid
 source vendor/eve/src/eve/jlog.cljc
 span sha256:dcfb7a807f60736c0b0626caf2ccdf88bf3be2d195ebee09e53389dfcc67e36e 480
 module meta meta.wasm sha256:5548ddc1c0917344970f06a4bdaef7d9609c8f801956b70da4f89b0863f90a4a 938 kind=0
-module fn fn.wasm sha256:4fc2bdb086f57b54106dbcc3d4bd1c0e68c0a0f5bead45da37ed2a13d1874010 13557 kind=1 arity=65
+module fn fn.wasm sha256:487cb098a92ffd590678417f6d7e330f1d2d18d3dee99de4982fbf64435f7fe5 13581 kind=1 arity=65
 leaf meta 0 "eve.jlog/body-rid"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn 18 "vs.core/num-mul"
 inline eve.jlog/get-i32
 inline eve.jlog/rid-at
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

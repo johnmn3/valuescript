@@ -3,7 +3,7 @@ name eve.tally/varray-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:981404c898bcf5d88ff8c58a5c4312e4b2905ce11a25565196d2c8e37e846fdc 763
 module meta meta.wasm sha256:63024d985c6c6527acf85fdb27ab2be046e94a53af13c6c616c96817377fdeed 1070 kind=0
-module fn fn.wasm sha256:bb2461f12659b43e790185ad41a5a4a449b2bb99feb6612412d507431be57b2b 16473 kind=1 arity=66
+module fn fn.wasm sha256:1ef9b38612a040cc39575df23521cdb67c30175758c28e1879ec89e539ce02d0 16275 kind=1 arity=66
 leaf meta 0 "eve.tally/varray-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,10 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "mmap/load-i32"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 4 "mmap/load-i32"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "vs.core/num-ge"
 leaf fn 9 "mmap/u8"
 leaf fn 10 "eve.deftype-proto.alloc/-sio-read-u8"
@@ -57,4 +57,4 @@ inline eve.slab-io/read-u8
 inline eve.tally/live?
 inline eve.tally/tag-kind
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.atom/refresh-slabs!
 source vendor/eve/src/eve/atom.cljc
 span sha256:23ff315c94ec953c5373e2ebef672866639b895554e24482f8d80c4217feabf2 119
 module meta meta.wasm sha256:bbc4f714bc2bf7193ded02261e65c93aa3182562af0576c141d09a509632cef9 781 kind=0
-module fn fn.wasm sha256:b9b79f7c63353c25521e3e396ef121b56456732751755d41b07864aeeb565fc5 3761 kind=1 arity=65
+module fn fn.wasm sha256:f0c38f116e3cbbfe551b47b06c0f39bc8a0c80034c38c8a543222ad02ada413d 3809 kind=1 arity=65
 leaf meta 0 "eve.atom/refresh-slabs!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ leaf fn 47 "vs.core/rt-ptab-call1"
 leaf fn 48 "eve.deftype-proto.alloc/refresh-jvm-slab-regions!"
 inline eve.deftype-proto.alloc/refresh!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

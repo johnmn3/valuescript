@@ -3,7 +3,7 @@ name vajava.util.List/of
 source src/java/util/List.vs
 span sha256:dd16ef1ae22b90b217e6770546fc1d5025e15e26e50c781a0ee91df47bc342e3 451
 order 1000000
-module fn fn.wasm sha256:151bcaf8d3641a4afec7e72b976bc16be0587a5a09489542d1f5d40ddb1dfc12 1034 kind=1 arity=67
+module fn fn.wasm sha256:64fd9184a1997a17ddb3cec66c24d8a1f90a4594105394cb1d6aa4907e54c10a 1058 kind=1 arity=67
 leaf fn 0 "concat"
 leaf fn 1 "seq"
 leaf fn 2 "first"
@@ -16,4 +16,4 @@ leaf fn 8 "throw-error"
 leaf fn 9 "next"
 leaf fn 10 "vec"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

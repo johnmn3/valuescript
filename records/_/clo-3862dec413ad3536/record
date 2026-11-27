@@ -1,9 +1,0 @@
-vs-record 1
-name clo-3862dec413ad3536
-source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
-span sha256:e76833f3561cf55fc8b586c1d976fde3b35d34e0270b55b61bb569536e81c659 496
-module clo-3862dec413ad3536 clo-3862dec413ad3536.wasm sha256:5f691bfef8fef7d517b51a76eb4b06de82d909b7987753faecb6082b81bd16bc 607 kind=1 cid=clo-3862dec413ad3536 capc=2 argc=1 arity=67
-leaf clo-3862dec413ad3536 0 "clo-9c63f77b2b5baa1c"
-leaf clo-3862dec413ad3536 1 "lazy-seq*"
-layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

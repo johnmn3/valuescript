@@ -3,7 +3,7 @@ name java.lang.Float/float-bits
 source src/java/lang/Float.vs
 span sha256:b4b72bb3e9a2f827d99ba5fb5b4523f5bea6f6376f471edd24c089bd54a49896 648
 order 1000000
-module fn fn.wasm sha256:62044e01208105858e4e851766bd578bb4f0a79b9c159eef74db1a7021c79c40 2859 kind=1 arity=65
+module fn fn.wasm sha256:7da59ff46c5134dd632374fce89fa2a676cebecad57030b5e237e4c86ab071c1 2931 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
@@ -12,4 +12,4 @@ leaf fn 4 "nth"
 leaf fn 5 "java.lang.Number/two31"
 leaf fn 6 "lookup-value"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

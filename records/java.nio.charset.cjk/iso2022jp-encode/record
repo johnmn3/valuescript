@@ -3,7 +3,7 @@ name java.nio.charset.cjk/iso2022jp-encode
 source src/java/nio/charset/cjk.vs
 span sha256:cefb2bb1b3452b4b1a715d8909b9311895a0c8dc47afdbfb4960ffc44783d385 704
 order 1000000
-module fn fn.wasm sha256:339a7f7456d1a847f038226cacd0868b3d28dcef52550bb6acb03ad5af3e8350 2459 kind=1 arity=65
+module fn fn.wasm sha256:10907b539273fa8e029f716e522112bc06bdebfecec6736db6c20a4a3a4a31ff 2509 kind=1 arity=65
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "seq"
@@ -21,4 +21,4 @@ leaf fn 13 "get"
 leaf fn 14 "rest"
 leaf fn 15 "second"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

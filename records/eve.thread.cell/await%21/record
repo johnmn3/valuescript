@@ -3,7 +3,7 @@ name eve.thread.cell/await!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:ef561ee68760e22a49c6afbad1837d16adc81cf0ea7a1f0379753efa206204cc 452
 module meta meta.wasm sha256:be31bf25f2557b7e344c5a5b2f5beb0f603c0510957b41190ec8765dc6c50ea9 1148 kind=0
-module fn fn.wasm sha256:05f4c791f8885c2fc6fea7a88267568dd7c06c518ae182974c589979cfe1ec1a 3105 kind=1 arity=66
+module fn fn.wasm sha256:0e9539a4d5bd78ba91fb82efcddbc3726d79de8367749cb5ad0741e2fc2a87f8 3129 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/await!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,4 +64,4 @@ leaf fn 39 "eve.thread.cell/await-local!"
 inline eve.thread.cell/-await-remote
 inline eve.thread.cell/remote?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

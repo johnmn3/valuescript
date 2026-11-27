@@ -3,7 +3,7 @@ name java.lang.Long/reverse
 source src/java/lang/Long.vs
 span sha256:6397e462d8817c8b7af7f84dd6ee40c693a8efe55300d0e74253f2072c51d4e0 430
 order 1000000
-module fn fn.wasm sha256:f05db6859f8ee4457e5c59e8ecb82ebb3aace30477e4050846721dcd4a8847ca 3415 kind=1 arity=65
+module fn fn.wasm sha256:af5809c705c2306df29ded1b3d4da3ab20d7cec87a3c911e30dea25cdf3371b2 3463 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -28,4 +28,4 @@ leaf fn 20 "values-not-equal"
 leaf fn 21 "nth"
 leaf fn 22 "vs.core/rt-lng-bits"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

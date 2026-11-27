@@ -2,7 +2,7 @@ vs-record 1
 name clo-58da21956e71d5c5
 source vendor/eve/src/eve/guard.clj
 span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
-module clo-58da21956e71d5c5 clo-58da21956e71d5c5.wasm sha256:49d49a5e0c3a8743fc0b1678f3de3067a5f1b905f4fc4c3f10cbad3d870850c6 1899 kind=1 cid=clo-58da21956e71d5c5 capc=0 argc=2 arity=66
+module clo-58da21956e71d5c5 clo-58da21956e71d5c5.wasm sha256:1cb3d9988fc37a0f439368dba1d1280dd825b4b4a3cdeff7fb4d56f5b076b3e9 1923 kind=1 cid=clo-58da21956e71d5c5 capc=0 argc=2 arity=66
 leaf clo-58da21956e71d5c5 0 "\x02:v"
 leaf clo-58da21956e71d5c5 1 "vs.core/prog-h-raw-get"
 leaf clo-58da21956e71d5c5 2 "\x02:cell"
@@ -25,4 +25,4 @@ leaf clo-58da21956e71d5c5 18 "val"
 leaf clo-58da21956e71d5c5 19 "eve.guard/wrap"
 leaf clo-58da21956e71d5c5 20 "vs.interop/construct"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name java.util.Random/-log
 source src/java/util/Random.vs
 span sha256:660ab1ecfde9cf39adca8f2c0922d42b99a9c6797131a13b760cb3261120c1e5 1261
 order 1000000
-module fn fn.wasm sha256:50fb85bf69cade60407f0c5c1052a7fb865a376a6706e82499b34ca286c0d448 3475 kind=1 arity=65
+module fn fn.wasm sha256:62a4887a9f1fca5387519ca623e0a96f6a8d61b5e87061e1acca630a3dfda997 3499 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "long"
 leaf fn 2 "greater-or-equal"
@@ -19,4 +19,4 @@ leaf fn 11 "java.util.Random/-lg5"
 leaf fn 12 "java.util.Random/-lg7"
 leaf fn 13 "less-or-equal"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -2,28 +2,26 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-ah
 source src/vs/wasm/backend.vs
 span sha256:888f338663e31f9ec08d5feca7272bc32393cf0128614cabca60b8021ea4704f 831
-module fn fn.wasm sha256:04a9d9c033947232be2bfa305c4c503da5ab5a76267a59e53ba8819847c033c7 1658 kind=1
+module fn fn.wasm sha256:6e82ef4832b4438cc8574061f1203f2662f5db5224226f1d5ac43fd0d9217e7d 1232 kind=1
 module clo-b609b10e5d9bc972 clo-b609b10e5d9bc972.wasm sha256:a30f172360f8e711d856a970a2ac72d01915653dc7c7ef0038a24c40a25de02e 483 kind=1 cid=clo-b609b10e5d9bc972 capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-ah-locals"
 leaf fn 2 "identity"
 leaf fn 3 "vs.jit-wasm/-vcount"
 leaf fn 4 "values-equal"
-leaf fn 5 "fn"
-leaf fn 6 "vs.jit-wasm/ir-get"
-leaf fn 7 "slot"
-leaf fn 8 "vs.wasm.backend/d-emit-self-call"
-leaf fn 9 "vs.wasm.backend/d-emit-call"
-leaf fn 10 "vs.jit-wasm/w5-ah-mark-env"
-leaf fn 11 "clo-b609b10e5d9bc972"
-leaf fn 12 "vs.compiler-utils/form-range"
-leaf fn 13 "vs.compiler-utils/pair-form"
-leaf fn 14 "vs.compiler-utils/pair-mt"
-leaf fn 15 "vs.wasm.backend/d-rel-all"
-leaf fn 16 "\x01wasm\x00do"
-leaf fn 17 "vs.compiler-utils/form-conj"
-leaf fn 18 "vs.compiler-utils/dsl-list*"
-leaf fn 19 "vs.compiler-utils/pair"
+leaf fn 5 "vs.jit-wasm/call-self-slot"
+leaf fn 6 "vs.wasm.backend/d-emit-self-call"
+leaf fn 7 "vs.wasm.backend/d-emit-call"
+leaf fn 8 "vs.jit-wasm/w5-ah-mark-env"
+leaf fn 9 "clo-b609b10e5d9bc972"
+leaf fn 10 "vs.compiler-utils/form-range"
+leaf fn 11 "vs.compiler-utils/pair-form"
+leaf fn 12 "vs.compiler-utils/pair-mt"
+leaf fn 13 "vs.wasm.backend/d-rel-all"
+leaf fn 14 "\x01wasm\x00do"
+leaf fn 15 "vs.compiler-utils/form-conj"
+leaf fn 16 "vs.compiler-utils/dsl-list*"
+leaf fn 17 "vs.compiler-utils/pair"
 leaf clo-b609b10e5d9bc972 0 "\x01wasm\x00set!"
 leaf clo-b609b10e5d9bc972 1 "vs.jit-wasm/-vnth"
 leaf clo-b609b10e5d9bc972 2 "l"
@@ -34,4 +32,4 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-call-plain
 inline vs.wasm.backend/lsym
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c cutoff=131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

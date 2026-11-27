@@ -4,4 +4,4 @@ source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:b9af0e319d6b2a26023ac6cf92455aa69dc64e9384a4fe19c980e39aabd722a0 624
 module clo-2569c00950de4b7b clo-2569c00950de4b7b.wasm sha256:e50eaa0e496e199ba502c944822ec6cd3f057b7109791e5a4af5bc30c3ee4ef8 510 kind=1 cid=clo-2569c00950de4b7b capc=0 argc=3 arity=67
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

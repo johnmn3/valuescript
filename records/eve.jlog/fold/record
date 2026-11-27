@@ -3,7 +3,7 @@ name eve.jlog/fold
 source vendor/eve/src/eve/jlog.cljc
 span sha256:af4ef2195485d82e9fc55450a222ef2594ccdaf530d5a4d03838dad5dd5fa3e4 972
 module meta meta.wasm sha256:ee391b4356eb78c1747afd93b03022fff9ba181d925aee5db2ee741a117bca49 1108 kind=0
-module fn fn.wasm sha256:2e224ced4c861d8a6b00d6a2964006432c5006f4f87482af65c5f9d7582cb76e 11258 kind=1 arity=66
+module fn fn.wasm sha256:714fa27861e3f3ed3463361ce44d656a798360d2eeb9fb105012e740f1e9e118 11295 kind=1 arity=66
 leaf meta 0 "eve.jlog/fold"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ inline eve.jlog/get-i32
 inline eve.jlog/put-u32!
 inline eve.jlog/serial-
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

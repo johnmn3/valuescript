@@ -3,7 +3,7 @@ name eve.net.bignum/mod-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:6e29aff6b5b9ca453993dfdcd5abc3fe405041e49762eac5ff1ce3cdb741bf5f 78
 module meta meta.wasm sha256:d5b72e7409d05fdc332be9e48e4581d467436b8dee26f0ebf2597fede67bf309 800 kind=0
-module fn fn.wasm sha256:93a146bdff8ffea102cd73968eabc4644bedcda1b3e1f747ef93d4743cb4103d 1438 kind=1 arity=66
+module fn fn.wasm sha256:75f7fa97ba1b87fcd48e8f070c9fb5da94cb4009e5311870ba5530e2ce5ea355 1338 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/mod-limbs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,9 +27,8 @@ leaf fn 2 "vs.core/num-dec"
 leaf fn 3 "nth"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/num-gt"
-leaf fn 6 "vs.core/num-neg?"
-leaf fn 7 "eve.net.bignum/divmod"
-leaf fn 8 "second"
+leaf fn 6 "eve.net.bignum/divmod"
+leaf fn 7 "second"
 inline eve.net.bignum/cmp
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name java.lang.Integer/bitCount
 source src/java/lang/Integer.vs
 span sha256:f6415e8a5ce0b505b5a88bbb71cf37dc7fa48246b10204131749095a2356375e 229
 order 1000000
-module fn fn.wasm sha256:592095bae885f5443e77d2b004e7ad4f18b6592da133d1a54007c4d8d7d164bb 3831 kind=1 arity=65
+module fn fn.wasm sha256:a0aaccbcd6ea239412e2834dabc8d7472e9fa1f5df286007447f5bcb2eacdcc5 3955 kind=1 arity=65
 leaf fn 0 "vs.core/rt-litkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-litbits-lo"
@@ -24,4 +24,4 @@ leaf fn 16 "identity"
 leaf fn 17 "count"
 leaf fn 18 "1"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

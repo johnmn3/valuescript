@@ -3,7 +3,7 @@ name eve.flat.chunk/kmap-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3569dbd3a4cad2ccac82af8f197ad786796bd04d4ba7e7b10a5d5cfe2c143798 236
 module meta meta.wasm sha256:5ba4e206cf082ecf5b505a93fdec5ed52363a5b94dc485632410cc1221fb2a98 1025 kind=0
-module fn fn.wasm sha256:6e3d617d71f27f5e0cef8c761ff40173d276172dda3407d51368c5de0367d9c9 15425 kind=1 arity=66
+module fn fn.wasm sha256:0ae2b1520e73e9fcb0a1e2cd1a6d16d1bb3c1486e8db9d2f767bb5ee9b641a07 14905 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/kmap-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ inline eve.flat-io/varint
 inline eve.flat.chunk/off-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

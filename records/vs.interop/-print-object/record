@@ -3,7 +3,7 @@ name vs.interop/-print-object
 source src/vs/interop.vs
 span sha256:ac2d4e256d96f05b87847c31973eb3a309ee1e18f98d8334e0a4ae26f534206f 1189
 order 1000000
-module fn fn.wasm sha256:40a3997ddd2996cf230fd19f828f91f73364aa8ee97b799bf5fd45f08ee43d71 3278 kind=1 arity=65
+module fn fn.wasm sha256:5958ab6392ca6705956c398fc0a15b19067cc54268cc0c1b53d550ab2ce6ec73 3363 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "get"
 leaf fn 2 "vs.interop/class-name-of"
@@ -39,4 +39,4 @@ leaf fn 31 " "
 leaf fn 32 "vs.interop/-java-to-string"
 leaf fn 33 "]"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

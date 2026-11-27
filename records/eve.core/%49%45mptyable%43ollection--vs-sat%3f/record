@@ -3,7 +3,7 @@ name eve.core/IEmptyableCollection--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d068a12d08e94b30b4644d3c20604bd5cfe0dc9a284ac6d811d490bf6ac1a783 50
 order 1000000
-module fn fn.wasm sha256:5d4bff46ae63d2d5eaaf75a251a4cd0321aaabf7d70414f4f1e305f153003b38 2858 kind=1 arity=65
+module fn fn.wasm sha256:ae820cd730add2634e35312bcba231043aa0e71af7c1040f02abe48677fa3b7b 2882 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

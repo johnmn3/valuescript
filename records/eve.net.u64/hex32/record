@@ -3,7 +3,7 @@ name eve.net.u64/hex32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:ebf5342f6010f7b47567af5aa7119cd6450289d9e794a4a85dd1cf47305199dd 158
 module meta meta.wasm sha256:523e10091bf1b22eb0cbc16d6348719535a2c540d6a6b2551ac0c11eb34f1170 794 kind=0
-module fn fn.wasm sha256:2b2d671a009dfe9c7e18270f55cec328f2034a2fa11c4dea215f9607d7f24bb0 588 kind=1 arity=65
+module fn fn.wasm sha256:291af73fc06778e7ad516643430546daab0cc75aa73bf8ec525b6c355e730467 596 kind=1 arity=65
 leaf meta 0 "eve.net.u64/hex32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 3 "range"
 leaf fn 4 "map"
 leaf fn 5 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

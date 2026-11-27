@@ -3,7 +3,7 @@ name eve.atom/get-min-active-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:8765b7bd37382c64b37657e2c58738b0c8a4ee857cf78be36720784492bf1f04 71
 module meta meta.wasm sha256:d8510dd27184d02e4165f6cd1d50678efc91d1be3850105e574a4fdc8a5b6cf2 735 kind=0
-module fn fn.wasm sha256:c825b4e46c15bd45f8ecbb36e0e3792d4be93518694367c074b3af77d1ca1a30 2690 kind=1 arity=65
+module fn fn.wasm sha256:f5a7da2d08c422d4827943ef43079f479fb89821a33010d58f2786cb4f63e781 2714 kind=1 arity=65
 leaf meta 0 "eve.atom/get-min-active-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn 24 "vs.core/num-inc"
 leaf fn 25 "vs.core/num-min"
 inline eve.atom/mmap-min-safe-epoch
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

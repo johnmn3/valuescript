@@ -3,7 +3,7 @@ name java.lang.Double/limbs-mul-small
 source src/java/lang/Double.vs
 span sha256:e848698421d1e252f495f4ad1fb02166e8c460168577e9f8af46f101e445b697 361
 order 1000000
-module fn fn.wasm sha256:d7d2bc7c5eb3f2aceedccbe7281934159fc771ab507016b98b6cc1ca88d6bf0c 1428 kind=1 arity=66
+module fn fn.wasm sha256:d9772f7ede46d2a573b19f539496acca8fb464a51662dc8e36922ffe592696ed 1465 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "quot"
@@ -11,4 +11,4 @@ leaf fn 3 "less-than"
 leaf fn 4 "values-not-equal"
 leaf fn 5 "conj"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

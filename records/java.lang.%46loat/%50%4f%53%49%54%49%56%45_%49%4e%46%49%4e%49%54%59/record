@@ -6,4 +6,4 @@ module value value.wasm sha256:6a198008c3394ceee91b9d8719bc0ede7be8b412078eeb1ce
 leaf value 0 "java.lang.Float/POSITIVE_INFINITY"
 leaf value 1 "vs.core/rt-def-set!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

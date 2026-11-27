@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/small-int-cache
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:b38abe9691bebf01629e1b041c4d224c6bddda100912908a9880daaff7cafda5 261
-module value value.wasm sha256:09a06c74d377ed4dc8057e7b0538ad991267348bfc8d117927421c417370c2ae 603 kind=2
+module value value.wasm sha256:3bcf73fd29f804b30e5dc309758abc00889eaf24f2bd1072ca7ebc01c05fe5eb 611 kind=2
 module meta meta.wasm sha256:751a0e04ea337bd387e20ebda61743c6618bbecd045a9f6ee34291802aacdbf3 698 kind=0
 leaf value 0 "eve.codec/small-int-cache"
 leaf value 1 "clo-341f1d095ebfe962"
@@ -24,4 +24,4 @@ leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 inline eve.codec/put-i32-le!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

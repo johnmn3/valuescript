@@ -3,7 +3,7 @@ name eve.atom/plain-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:01b508cbbcfaf933d7b83cf817a32b2cfa66b7f0fa3743487baa3dd4df942759 1518
 module meta meta.wasm sha256:337b12e9ac5265a9e59f1f6c1b1dd05e62328571d156b6824f02e80eee3a4740 1942 kind=0
-module fn fn.wasm sha256:093c0e982910472a56a6d2f47ae23a2b910ea36100729b47dc5c78e1553ea26b 4360 kind=1 arity=66
+module fn fn.wasm sha256:4bd7dea07cc7413894c3a3935c0f0a615aedbc66ae11c9f11764796d51442271 4408 kind=1 arity=66
 leaf meta 0 "eve.atom/plain-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -89,4 +89,4 @@ leaf fn 59 "try-runtime"
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

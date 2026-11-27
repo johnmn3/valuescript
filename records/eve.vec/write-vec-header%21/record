@@ -3,7 +3,7 @@ name eve.vec/write-vec-header!
 source vendor/eve/src/eve/vec.cljc
 span sha256:c44c5ecf4f04d7a00b25ba8a65852afbe64defb4f79d2fab699a123fd10ee4bc 503
 module meta meta.wasm sha256:dfb447cfe16240dbd8dbed22f6e132f2f1cc10661c4d88c70c194cbf5a08e32b 827 kind=0
-module fn fn.wasm sha256:d63c7118ae09e599e17b0bd283a054456901534f75629d0f830d4fb13afbdfd6 19182 kind=1 arity=70
+module fn fn.wasm sha256:d3d1f355ba7c7a599dc9b68a0b6af03f40f90604f4cfb77486f740b5ee74c54d 18846 kind=1 arity=70
 leaf meta 0 "eve.vec/write-vec-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,19 +36,19 @@ leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 11 "eve.vec/SabVecRoot-type-id"
 leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "mmap/u8!"
-leaf fn 15 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 16 "eve.vec/SABVECROOT_CNT_OFFSET"
-leaf fn 17 "mmap/store-i32!"
-leaf fn 18 "mmap/i32!"
-leaf fn 19 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 20 "eve.vec/SABVECROOT_SHIFT_OFFSET"
-leaf fn 21 "eve.vec/SABVECROOT_ROOT_OFFSET"
-leaf fn 22 "eve.vec/SABVECROOT_TAIL_OFFSET"
-leaf fn 23 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 15 "eve.vec/SABVECROOT_CNT_OFFSET"
+leaf fn 16 "mmap/store-i32!"
+leaf fn 17 "mmap/i32!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 19 "eve.vec/SABVECROOT_SHIFT_OFFSET"
+leaf fn 20 "eve.vec/SABVECROOT_ROOT_OFFSET"
+leaf fn 21 "eve.vec/SABVECROOT_TAIL_OFFSET"
+leaf fn 22 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
+leaf fn 23 "mmap/u8!"
 leaf fn 24 "vs.core/num-uint"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u8!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

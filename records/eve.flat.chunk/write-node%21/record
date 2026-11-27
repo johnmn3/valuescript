@@ -5,7 +5,7 @@ span sha256:6d041100829c3a3455f568658cece5bac7ada4c592eb441f4cd30ba2830295fe 352
 module meta meta.wasm sha256:a08d7bbd291a55d009654e64efeb854561fad15f07a9431929e7fa81432c8bc8 899 kind=0
 module value value.wasm sha256:f7585382ff87d09c9e5a06640c368e271a16eff818e5283f95968e0f2e74860e 478 kind=2
 module meta.1 meta.1.wasm sha256:d96000d716e2079f048992f0a38c185ba02b20475e8188092f43bba7a3f2a37f 704 kind=0
-module fn fn.wasm sha256:50b970e6ada910f488d7eb1a4fcbe658e93c400c7fe5ecfff393e4139ac7c600 45778 kind=1 arity=67
+module fn fn.wasm sha256:ea6d83b61b73e38ff31e202aa1b098adf08a300b8069ade1161ef3a1863bd7ea 45946 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,8 +40,8 @@ leaf meta.1 8 "\x02:declared"
 leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "identity"
-leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "identity"
 leaf fn 2 "\x02:p"
 leaf fn 3 "get"
 leaf fn 4 "deref"
@@ -136,4 +136,4 @@ inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/typed-index
 inline eve.flat.chunk/typed-shape
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

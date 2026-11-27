@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.u64/POW2
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:592467eed96e492f8a2411f9cbe3f98c5ae3af51593ebd198a806b2804e980b1 55
-module value value.wasm sha256:fecabceffa769912588503a7abd9700713a9fab9f7331738fbf96edc2797d288 591 kind=2
+module value value.wasm sha256:b7ed6d6bd8bbb2507356df786d65af439bff0c6ca64b9e40c757bb86c9e64305 599 kind=2
 module meta meta.wasm sha256:0faf09031d2c3e83dd12dff1f5cf5d820d71cec0852ad11bedfea0b4e35112c8 481 kind=0
 leaf value 0 "eve.net.u64/POW2"
 leaf value 1 "clo-9f713d9a74828a3e"
@@ -14,4 +14,4 @@ leaf meta 0 "eve.net.u64/POW2"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

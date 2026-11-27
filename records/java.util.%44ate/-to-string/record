@@ -3,7 +3,7 @@ name java.util.Date/-to-string
 source src/java/util/Date.vs
 span sha256:45a6958f6f13971d015c5fb6ec91793af71dfc5e1a548ec5db4e3f22389f7a4b 542
 order 1000000
-module fn fn.wasm sha256:26b5f51e3491c136d3059a9337117718aa6cfe376499c9dbd65ca79282979bc8 5681 kind=1 arity=65
+module fn fn.wasm sha256:30dd00f256b876d82c3b93decc08c4aaa0d8f829a8405b67a657dcbbcc61ff0a 5777 kind=1 arity=65
 leaf fn 0 "java.util.TimeZone/-default"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -52,4 +52,4 @@ leaf fn 44 "values-equal"
 leaf fn 45 "\x02:year"
 leaf fn 46 "vs.core/rt-drop-own"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

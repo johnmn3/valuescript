@@ -2,7 +2,7 @@ vs-record 1
 name clo-2325e4f70b7d8a5b
 source vendor/eve/src/eve/guard.clj
 span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
-module clo-2325e4f70b7d8a5b clo-2325e4f70b7d8a5b.wasm sha256:ca6cf7b0f45fcfb2c2f23bd23637252fc05118704913b69e89d2f7142a92f1c6 1601 kind=1 cid=clo-2325e4f70b7d8a5b capc=1 argc=1 arity=66
+module clo-2325e4f70b7d8a5b clo-2325e4f70b7d8a5b.wasm sha256:c3813f7c956e1566e160d927efb8454afb7925e9b4c95ebb4ff11c0283ac781a 1625 kind=1 cid=clo-2325e4f70b7d8a5b capc=1 argc=1 arity=66
 leaf clo-2325e4f70b7d8a5b 0 "\x02:vs-lay--536323654"
 leaf clo-2325e4f70b7d8a5b 1 "vs.core/rt-slot-ref"
 leaf clo-2325e4f70b7d8a5b 2 "\x02:open?"
@@ -16,4 +16,4 @@ leaf clo-2325e4f70b7d8a5b 9 "ex-info"
 leaf clo-2325e4f70b7d8a5b 10 "throw-error"
 leaf clo-2325e4f70b7d8a5b 11 "eve.guard/wrap"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

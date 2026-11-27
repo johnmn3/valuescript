@@ -3,7 +3,7 @@ name eve.tally/store!
 source vendor/eve/src/eve/tally.cljc
 span sha256:2c95bb1c9e9df713734691bb373f6e12f39ba3b17b62a34b063f8a7343f59bc2 638
 module meta meta.wasm sha256:2d66c261bbc6d5e18bf49a750bfb1432ff94a296d6f4f18fb238f7bf7a52a88f 1159 kind=0
-module fn fn.wasm sha256:e3207280c162566c2b384e262b7eecdd705f64e879d1907d47c64517868648a4 5600 kind=1 arity=69
+module fn fn.wasm sha256:a46b5f00a1b7c0021bddc69a06cf8ab51c219a0f6045e76362a1cd02b8ec64bc 5624 kind=1 arity=69
 leaf meta 0 "eve.tally/store!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ inline eve.tally/drop!
 inline eve.tally/flags
 inline eve.tally/note-touch!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

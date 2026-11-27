@@ -3,7 +3,7 @@ name eve.vec/write-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:a676756c619dc8fe932f23d1e22849ebd13a6f57d1edf25619d1d8acdf10c77e 628
 module meta meta.wasm sha256:7c7332b4e51327d5dfa54d1d2ba2173eaf15f6a5a42e24782dfd16e6ea1649b5 1151 kind=0
-module fn fn.wasm sha256:9ef47906ba514178c87e90f2f426aacedb167b3654710ce9e64c9482c5ff5f69 10202 kind=1 arity=66
+module fn fn.wasm sha256:34d848a2c4456dd30a0bba1fa8c8a44448b3a7ba878b807a55f282fc957f5c34 9646 kind=1 arity=66
 leaf meta 0 "eve.vec/write-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,10 +51,10 @@ leaf fn 25 "vs.core/num-bnot"
 leaf fn 26 "vs.core/num-ubyte"
 leaf fn 27 "aset"
 leaf fn 28 "vs.core/num-inc"
-leaf fn 29 "mmap/u8!"
-leaf fn 30 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 29 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 30 "mmap/u8!"
 inline eve.encoding/i32s->bytes-le
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

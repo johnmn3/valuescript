@@ -2,7 +2,7 @@ vs-record 1
 name clo-e06b6cb7eff526f9
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
-module clo-e06b6cb7eff526f9 clo-e06b6cb7eff526f9.wasm sha256:78707db918db9394010d6d657f54f72e1c71073b0fd68c4a31a687219b539cb5 600 kind=1 cid=clo-e06b6cb7eff526f9 capc=0 argc=2 arity=66
+module clo-e06b6cb7eff526f9 clo-e06b6cb7eff526f9.wasm sha256:8c292c567f1e12f363db1ad66ab8627dcab7ef18d242a614a279950bb35fb4fc 608 kind=1 cid=clo-e06b6cb7eff526f9 capc=0 argc=2 arity=66
 leaf clo-e06b6cb7eff526f9 0 "\x01eve.slab-io\x00write-u8!"
 leaf clo-e06b6cb7eff526f9 1 "list"
 leaf clo-e06b6cb7eff526f9 2 "\x01sio__"
@@ -11,4 +11,4 @@ leaf clo-e06b6cb7eff526f9 4 "vs.core/num-inc"
 leaf clo-e06b6cb7eff526f9 5 "concat"
 leaf clo-e06b6cb7eff526f9 6 "seq"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

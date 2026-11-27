@@ -3,7 +3,7 @@ name eve.codec/read-varint
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:afa3fed33fa175fc6895894c07ebfe8388ad1e42aed9ad27b63cd74ee1dcc757 273
 module meta meta.wasm sha256:4ba1a8dc4a467b8eb188b948c08c288830705a8ed2099a01ad7d86028aee986a 1018 kind=0
-module fn fn.wasm sha256:8eca1fe538cc0c07abc9fc01cf8f327d242fe12ae57244a6248ffd5869b81e62 2652 kind=1 arity=66
+module fn fn.wasm sha256:191ba9496a6b364d8ad96f11863fafe063a569510743e77ed3eefeb9d808a87f 2700 kind=1 arity=66
 leaf meta 0 "eve.codec/read-varint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 6 "vs.core/num-long"
 leaf fn 7 "vs.core/num-double"
 inline eve.codec/read-u8
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

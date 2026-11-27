@@ -3,7 +3,7 @@ name vs.interop/-iface-method
 source src/vs/interop.vs
 span sha256:f46c12adc3aac078dccea6167888de8dd31d4238d4a5c634cd06766cc0d18650 124
 order 1000000
-module fn fn.wasm sha256:ed611ef4f9f35daa1e7b924dc65ebdd57b69f4344915d2cfd3dec41a8ddb38e0 1095 kind=1 arity=67
+module fn fn.wasm sha256:28501d0e5e66731af78d1f49b7314d81b1380172fd64d04a00683cadcdb8fe35 1119 kind=1 arity=67
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.interop/linearize"
@@ -12,4 +12,4 @@ leaf fn 4 "first"
 leaf fn 5 "rest"
 leaf fn 6 "vs.interop/-own-method"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

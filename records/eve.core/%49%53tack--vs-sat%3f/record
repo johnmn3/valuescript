@@ -3,7 +3,7 @@ name eve.core/IStack--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
 order 1000000
-module fn fn.wasm sha256:c408ddba18b097b1f6a01733ecd00054449f569dbd8643cdcd9abc6c36b19edd 2844 kind=1 arity=65
+module fn fn.wasm sha256:b86dabb18c7be0eee40b4a9845cfcc4cde4e1aa398c6c12b7e41a6dc68a65b3b 2868 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

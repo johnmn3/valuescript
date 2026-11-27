@@ -3,7 +3,7 @@ name eve.map/free-hamt-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:0e43c67957d1b2c4872e19d350c3310a958fb87c5b86e84def437bb3ab5860d8 823
 module meta meta.wasm sha256:4b94076e38c42727d663a8285477794d3fdc37d73a7ecaeb1c91173aa68d7929 909 kind=0
-module fn fn.wasm sha256:c467a184ffc121813c8df088dcb71164d709ec2613724f718e07e5b8c2935387 10449 kind=1 arity=66
+module fn fn.wasm sha256:e8ff4e72436cc8eae8e64f7fb03e51280c0ab834c9f273cb7cd4b2e6fe0146b4 10400 kind=1 arity=66
 leaf meta 0 "eve.map/free-hamt-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,28 +33,28 @@ leaf fn 7 "mmap/u8"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 9 "vs.core/num-int"
 leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "mmap/i32"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 15 "vs.core/num-long"
-leaf fn 16 "vs.core/num-sub"
-leaf fn 17 "vs.core/num-ulong"
-leaf fn 18 "clo-3514eb2aaabfb175"
-leaf fn 19 "range"
-leaf fn 20 "mapv"
-leaf fn 21 "eve.slab-io/domains"
-leaf fn 22 "deref"
-leaf fn 23 "nth"
-leaf fn 24 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 25 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 26 "seq"
-leaf fn 27 "first"
-leaf fn 28 "eve.map/free-hamt-node!"
-leaf fn 29 "next"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-ulong"
+leaf fn 17 "clo-3514eb2aaabfb175"
+leaf fn 18 "range"
+leaf fn 19 "mapv"
+leaf fn 20 "eve.slab-io/domains"
+leaf fn 21 "deref"
+leaf fn 22 "nth"
+leaf fn 23 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 25 "seq"
+leaf fn 26 "first"
+leaf fn 27 "eve.map/free-hamt-node!"
+leaf fn 28 "next"
+leaf fn 29 "vs.core/num-bnot"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name java.lang.Double/exact-decimal
 source src/java/lang/Double.vs
 span sha256:4a4235ad9c4eca6db23b9ed2ecbc2e81b61b2c08bb3b8415baa0189993e4277f 681
 order 1000000
-module fn fn.wasm sha256:feab97128df2c014f6f0530a8b632b82b7db4c465d7e1c6c6141b36ed3bb1bc7 10116 kind=1 arity=65
+module fn fn.wasm sha256:aee316610232c18ef2d3068bc7fe803446ca117fa1dd5fb88a22b2cc232b9aba 10553 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "0"
 leaf fn 2 "empty?"
@@ -27,4 +27,4 @@ leaf fn 19 "apply"
 leaf fn 20 "assoc"
 leaf fn 21 "cons"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

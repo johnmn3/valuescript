@@ -3,7 +3,7 @@ name eve.thread.cell/remote?
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:26d7427310d4136447bb8004f79894d2a7b7fdaffb027fd49a18a3f18282d1ab 46
 module meta meta.wasm sha256:4c096193ca413982c830e367a05097991bc17b6d6a353e82f5198ab13309599c 721 kind=0
-module fn fn.wasm sha256:12c892da5906bc6ba8f4c87833c13d241d71db1a70dc510fffc516a79115d427 2857 kind=1 arity=65
+module fn fn.wasm sha256:103558dfff54b439e893cf30c4b62c957c834c432be140cde28b2ef76c22b747 2881 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/remote?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ leaf fn 35 "default"
 leaf fn 36 "rest"
 inline eve.thread.cell/IRemoteEntry--vs-sat?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

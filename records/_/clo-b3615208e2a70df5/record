@@ -2,7 +2,7 @@ vs-record 1
 name clo-b3615208e2a70df5
 source vendor/eve/src/eve/list.cljc
 span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
-module clo-b3615208e2a70df5 clo-b3615208e2a70df5.wasm sha256:b1ba03fcc31625ae79bca73df4af0fe36b45138690396998ea81c7330af8b2fc 5981 kind=1 cid=clo-b3615208e2a70df5 capc=0 argc=2 arity=66
+module clo-b3615208e2a70df5 clo-b3615208e2a70df5.wasm sha256:aae67062ccf78bfac56f89d0022ef645e0757808a6bc0beceeb24e5d339d739a 6005 kind=1 cid=clo-b3615208e2a70df5 capc=0 argc=2 arity=66
 leaf clo-b3615208e2a70df5 0 "\x02:sio__"
 leaf clo-b3615208e2a70df5 1 "vs.core/prog-h-raw-get"
 leaf clo-b3615208e2a70df5 2 "\x02:offset__"
@@ -33,4 +33,4 @@ leaf clo-b3615208e2a70df5 26 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf clo-b3615208e2a70df5 27 "eve.codec/eve-bytes->value"
 leaf clo-b3615208e2a70df5 28 "eve.list/NODE_NEXT_OFFSET"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

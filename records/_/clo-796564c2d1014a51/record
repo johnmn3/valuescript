@@ -6,4 +6,4 @@ module clo-796564c2d1014a51 clo-796564c2d1014a51.wasm sha256:16a00fe96eeb950030d
 leaf clo-796564c2d1014a51 0 "nth"
 leaf clo-796564c2d1014a51 1 "eve.deftype-proto.vocab/rename-syms"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

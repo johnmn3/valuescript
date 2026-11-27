@@ -5,4 +5,4 @@ span sha256:66ad83f5eda13c0dad3ffad85b0449790aedf6be5b070debb926e9872e856731 679
 module clo-87a662ebbf2db627 clo-87a662ebbf2db627.wasm sha256:e32aaf8fb00ba176a69c5d7d74892538bb04b8652e91d83a48ae988e92afc9c9 438 kind=1 cid=clo-87a662ebbf2db627 capc=0 argc=1 arity=65
 leaf clo-87a662ebbf2db627 0 "namespace"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

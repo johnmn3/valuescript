@@ -3,7 +3,7 @@ name eve.crypto/hmac-sha256
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:47cf7904bd46842b8b388b11f9e11e2a1481d600884e3be5c7e5b1ad9c0f78ae 551
 module meta meta.wasm sha256:b79a2982b6979aa12e25860a955e8e15282c8f89e09478e7aba7b1d2435b5a6c 1062 kind=0
-module fn fn.wasm sha256:8a9454e322e6b8f3fb9e19d8c27f513e553c2e33f4bb73f3fc74474de2f36fa3 3269 kind=1 arity=66
+module fn fn.wasm sha256:7b33ec79166f6e86956afe80763ce86587a7a232026a076a9d888cd443ee62d8 3341 kind=1 arity=66
 leaf meta 0 "eve.crypto/hmac-sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 23 "mapv"
 leaf fn 24 "clo-5ebd9c4f828f43f0"
 inline eve.crypto/sha256
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

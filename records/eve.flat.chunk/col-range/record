@@ -6,4 +6,4 @@ order 1000000
 module fn fn.wasm sha256:ecac34c4c1407b8a3f46df7eb20df66b04679b970dc614b73ca649ed0370484d 474 kind=1 arity=66
 leaf fn 0 "vs.core/num-subp"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

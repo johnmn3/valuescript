@@ -3,7 +3,7 @@ name eve.flat.chunk/finish-append
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1cb694efff6523cf643f719bad5627860071577b8969812ced38bc627d4fcb2d 994
 module meta meta.wasm sha256:c0cf14d1c219247aa93f205bf9abfbb5a61f51a35de518878ef7ba3ad998b127 1133 kind=0
-module fn fn.wasm sha256:b7f7e25877f22b04d04c772af012cd39eae4699185e9ea4e20591a278cd0dc74 14528 kind=1 arity=67
+module fn fn.wasm sha256:1bad31c65244e662dccf81cc38b74a959f221fac91fe15a056226b7a935c72ea 14619 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/finish-append"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -82,4 +82,4 @@ inline eve.flat-io/buf-u8
 inline eve.flat-io/chunk-bytes
 inline eve.flat-io/u8
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

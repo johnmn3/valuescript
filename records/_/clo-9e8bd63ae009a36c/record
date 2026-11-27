@@ -6,4 +6,4 @@ module clo-9e8bd63ae009a36c clo-9e8bd63ae009a36c.wasm sha256:ff8ad9d8edd74e3f2e6
 leaf clo-9e8bd63ae009a36c 0 "\x01eve.flat.chunk\x00pack"
 leaf clo-9e8bd63ae009a36c 1 "requiring-resolve"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.thread.pool/thread-opts
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:5493333591567d83a7974ad6300771f5ebd78236efd6e4119a8a730a9f91c79d 195
 module meta meta.wasm sha256:def4d188d349d6ae300efa8d49f645c1164c2852f4327f2a0eb9b597c832796b 788 kind=0
-module fn fn.wasm sha256:9cce84e6601c824eece5ec2cc1729c1d36aede03acfcaa22ba77b3cdd09165ed 720 kind=1 arity=65
+module fn fn.wasm sha256:24630d857ff2354e80a12d5d4340de18abd6dae61f5dcbfdfd5fd691c4f5a355 736 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/thread-opts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 11 "distinct"
 leaf fn 12 "vec"
 leaf fn 13 "vs.core/rt-kvmap-own"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

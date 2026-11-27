@@ -3,7 +3,7 @@ name eve.bin/->bytes
 source vendor/eve/src/eve/bin.cljc
 span sha256:8d3cd5d04506367446da7e89bf9dd6a3f99d34ff99ca339b0d933b9978abc024 652
 module meta meta.wasm sha256:000849167da81a3b594cdbbdcc3bb64fb7b094b82f141ff2d9e4f7db7fe0b6fe 1034 kind=0
-module fn fn.wasm sha256:e9ba171e02ca2f30354236bad3bf3f61da1a5019c71ec3c961bc3fad51fc5db2 6590 kind=1 arity=65
+module fn fn.wasm sha256:6073e03662dd508a516eb2fd3b55299e23bce67f3f572b6ddd30b5d1d770fd15 6686 kind=1 arity=65
 leaf meta 0 "eve.bin/->bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,4 +81,4 @@ inline eve.encoding/make-bytes
 inline eve.flat-io/chunk-bytes
 inline eve.flat-io/u8
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

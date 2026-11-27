@@ -3,7 +3,7 @@ name eve.hamt-util/s32
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:6ab86099fb7ef370d80d63e19c1de40c0c4b46572dbe44aed2606f6e962a0256 48
 module meta meta.wasm sha256:bac81c6cbc11ba1622e044001dfe70e7f5448e6e00a6b3492c943fac7e070e8c 770 kind=0
-module fn fn.wasm sha256:d5f283d3076378d3b6de393580d25a79440f62096d163a1d55446c9cdc80b920 6332 kind=1 arity=65
+module fn fn.wasm sha256:8682c8a024000429776a726ef674d3e026ce9c1207a370065cb1b52fc3330c15 7172 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/s32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-long"
 inline eve.hamt-util/read-u32le
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

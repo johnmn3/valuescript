@@ -3,7 +3,7 @@ name eve.flat.chunk/batch-seq-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:471fbc31afb72b73bc1212607adf8e8f24209a88ff6abf7bc7d4a9c06d256b44 99
 module meta meta.wasm sha256:e4832a2b3e61576d0f2f706ac31b3e3099ef2b7941602fc392b9184fb01b9282 809 kind=0
-module fn fn.wasm sha256:5b6dcbab5cb00ba52df888e8240ebffa393d6842b932e7a08bd5f5fd530c8c96 605 kind=1 arity=66
+module fn fn.wasm sha256:31d9a7f32928c3007e8a02761d5225f83e22cb1d86b68efc16009fa2c0e3ba4e 613 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/batch-seq-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 1 "eve.flat.chunk/elem-count"
 leaf fn 2 "range"
 leaf fn 3 "map"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

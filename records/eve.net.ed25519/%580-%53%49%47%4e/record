@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/X0-SIGN
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:77a10ccc659ce47f7ac719a3ab130a17b673e02b28294e72b0fbfe1d731c7822 290
-module value value.wasm sha256:e611559bdc3c02116dceba3d0614dd8ea550d96badefa75ce280385486a1075a 604 kind=2
+module value value.wasm sha256:2d4afe2b01b84107db6aab88a4d52fbc5206360685f98b9bbe96e4d7ec013336 620 kind=2
 module meta meta.wasm sha256:fc23ddc191360b0565adc4ceeb6486d0ce25a7b505aa29a62be4360c79011656 694 kind=0
 leaf value 0 "eve.net.ed25519/X0-SIGN"
 leaf value 1 "repeat"
@@ -23,4 +23,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

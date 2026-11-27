@@ -3,7 +3,7 @@ name eve.atom/jlog-drop-pending!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8150425ef4359c11443cfe65ef9458fc39aac7423f2a7ad6eb98752c31891d9e 317
 module meta meta.wasm sha256:7ce9283e8e308270d4a81fddf94127be0c847b9e8cbd6f8f8bdf115b439f0845 911 kind=0
-module fn fn.wasm sha256:221d760c62c5f67e8580ab142296562ba548da13acf241df6a534644cf677d57 6471 kind=1 arity=65
+module fn fn.wasm sha256:0bc4aa7d07cce8e687328c5f90b1e9d768947251ea6e165f2bc31966acbd9172 6543 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-drop-pending!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ leaf fn 37 "eve.tally/drop-one!"
 leaf fn 38 "next"
 inline eve.tally/drop-root!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/find-run
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:cd08209bce3a88f57ba6c820178878808586530d7ce15ec6171a74857530338e 2874
 module meta meta.wasm sha256:0ad83db5c73ae8fe53adc61d80b0aad137863f816abffb293fd834dbff03a525 1287 kind=0
-module fn fn.wasm sha256:365605b3aeeda1df10484f946c48f26005a6f3d6b0a9476c4e1fb7ab4b772f94 9636 kind=1 arity=69
+module fn fn.wasm sha256:85bac56c93e3c219371e97b1bc3aa745d5f72e19fad76333544e864239a6298e 9784 kind=1 arity=69
 leaf meta 0 "eve.deftype-proto.alloc/find-run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 14 "=="
 leaf fn 15 "nth"
 inline eve.mem/-load-i32
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

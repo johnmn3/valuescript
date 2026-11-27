@@ -3,7 +3,7 @@ name java.lang.Double/limbs->digits
 source src/java/lang/Double.vs
 span sha256:bc26fd270badf91ffc959ed7a2269c29efa9b4da8633b623b018ab0e2fc1dfd4 805
 order 1000000
-module fn fn.wasm sha256:d42dd2613836e3b770ec4498145189bbf02b4688fce69967690f213260824893 2693 kind=1 arity=65
+module fn fn.wasm sha256:965257e9f6c05dc32bb5d925bb34ad520c4ffb3606dfa4abdd8d602a7550a9f0 2767 kind=1 arity=65
 leaf fn 0 "java.lang.Double/limbs-trim"
 leaf fn 1 "count"
 leaf fn 2 "values-equal"
@@ -22,4 +22,4 @@ leaf fn 14 "assoc"
 leaf fn 15 "repeat"
 leaf fn 16 "cons"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -4,7 +4,7 @@ source src/java/lang/String.vs
 span sha256:bdf3ad24dd14a42541ba0f961e73692630613fa0e5a5b119cf985c8a59bbd91b 393
 order 1000000
 module fn fn.wasm sha256:a09604b60a897870d69e0896932ea17752428c55105842d7754ef60300bd3e8a 534 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:207665356e8b6369f118ea347ffa817d41e22ccd1c4d13c9fac8f6b83b68d383 2510 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:b3a48379753ac55a96ec7dcda5177c86b2541418999293c77cf81a17ca604d01 2542 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"
 leaf fn 2 "java.lang.String/substring*"
@@ -35,4 +35,4 @@ leaf fn.1 23 "vs.core/rt-supersede"
 leaf fn.1 24 "map"
 leaf fn.1 25 "apply"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

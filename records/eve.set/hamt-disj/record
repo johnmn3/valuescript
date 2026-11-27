@@ -3,7 +3,7 @@ name eve.set/hamt-disj
 source vendor/eve/src/eve/set.cljc
 span sha256:2b56e126afa8f4e60328650ad777d7073a5a56c58208f17d7e61b4c8081927a1 3947
 module meta meta.wasm sha256:59ebe7d958431ef58ee37e607053a09c83ed1c925335c50cb42b3b9bb1545ab0 848 kind=0
-module fn fn.wasm sha256:5856491cc6a3c81aa04b2a24efbac11d780e521f86673801edc2abfa272d88f8 107929 kind=1 arity=69
+module fn fn.wasm sha256:089a3b92882e06d6bf40e4516366047900cc8b2ef823a7a845c6a05859e361ea 106893 kind=1 arity=69
 leaf meta 0 "eve.set/hamt-disj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,12 +34,12 @@ leaf fn 7 "mmap/u8"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 9 "vs.core/num-int"
 leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "mmap/i32"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 15 "vs.core/num-long"
-leaf fn 16 "vs.core/num-ulong"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "vs.core/num-ulong"
+leaf fn 16 "vs.core/num-bnot"
 leaf fn 17 "vs.core/num-dec"
 leaf fn 18 "vs.core/num-sub"
 leaf fn 19 "eve.set/NODE_HEADER_SIZE"
@@ -77,22 +77,22 @@ leaf fn 50 "conj"
 leaf fn 51 "clo-629f622a4b49013e"
 leaf fn 52 "reduce"
 leaf fn 53 "eve.set/NODE_TYPE_BITMAP"
-leaf fn 54 "mmap/u8!"
-leaf fn 55 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 56 "mmap/u16!"
-leaf fn 57 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 58 "vs.core/num-pos?"
-leaf fn 59 "clo-77583aa775e11a70"
-leaf fn 60 "eve.set/COLLISION_HEADER_SIZE"
-leaf fn 61 "clo-2eb44882b530d7da"
-leaf fn 62 "range"
-leaf fn 63 "some"
-leaf fn 64 "subvec"
-leaf fn 65 "concat"
-leaf fn 66 "vec"
-leaf fn 67 "clo-1951c2bb1c8b5d35"
-leaf fn 68 "mapv"
-leaf fn 69 "eve.set/make-collision-node!"
+leaf fn 54 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 55 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 56 "vs.core/num-pos?"
+leaf fn 57 "clo-77583aa775e11a70"
+leaf fn 58 "eve.set/COLLISION_HEADER_SIZE"
+leaf fn 59 "clo-2eb44882b530d7da"
+leaf fn 60 "range"
+leaf fn 61 "some"
+leaf fn 62 "subvec"
+leaf fn 63 "concat"
+leaf fn 64 "vec"
+leaf fn 65 "clo-1951c2bb1c8b5d35"
+leaf fn 66 "mapv"
+leaf fn 67 "eve.set/make-collision-node!"
+leaf fn 68 "mmap/u8!"
+leaf fn 69 "mmap/u16!"
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
 inline eve.hamt-util/node-bit
@@ -110,4 +110,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

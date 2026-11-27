@@ -14,7 +14,7 @@ module meta.6 meta.6.wasm sha256:8e986ed0b3ca66fd841572cb82d0e7ff6f1e35859919615
 module meta.7 meta.7.wasm sha256:e8d74d78c6f37cedda8386e48816dfdab97b9df3647d0720dfc1dfce29d9caae 867 kind=0
 module meta.8 meta.8.wasm sha256:a93ca7234571aeb08a4291b85a8e9cdafcdcd00932b1b8ae60eab2a2f884e15f 568 kind=0
 module meta.9 meta.9.wasm sha256:1f6f5ffef2c923f7240c7278ab98ebfcebfa5b221254b14bcf7972ca25c84cb5 885 kind=0
-module meta.10 meta.10.wasm sha256:bc5feedc46ae616e8e1e0567eaad1c5bada0942d1c53cc9b2e9beb9f39dae973 1008 kind=0
+module meta.10 meta.10.wasm sha256:6802ee78d6561fc2610aa6823c92b2eadaf4f90fb3120b2f92b9882fe9e548e7 1076 kind=0
 leaf value 0 "eve.atom/MmapAtom--vs-shape"
 leaf value 1 "eve.atom/MmapAtom"
 leaf value 2 "domain-state"
@@ -124,18 +124,20 @@ leaf meta.10 1 "\x02:super"
 leaf meta.10 2 "\x02:interfaces"
 leaf meta.10 3 "\x02:methods"
 leaf meta.10 4 "java.lang.Object"
-leaf meta.10 5 "-deref"
-leaf meta.10 6 "clo-bf7f901388acf9b5"
-leaf meta.10 7 "-domain-state"
-leaf meta.10 8 "clo-adb6bbfb3d7e045d"
-leaf meta.10 9 "-atom-slot-idx"
-leaf meta.10 10 "clo-db3511646db994de"
-leaf meta.10 11 "-pr-writer"
-leaf meta.10 12 "clo-7fe463db5f1530dd"
-leaf meta.10 13 "toString"
-leaf meta.10 14 "clo-723e69ab45a3d680"
-leaf meta.10 15 "vs.core/rt-kvmap-own"
-leaf meta.10 16 "zipmap"
-leaf meta.10 17 "vs.interop/register-class!"
+leaf meta.10 5 "clojure.lang.IDeref"
+leaf meta.10 6 "-deref"
+leaf meta.10 7 "clo-bf7f901388acf9b5"
+leaf meta.10 8 "deref"
+leaf meta.10 9 "-domain-state"
+leaf meta.10 10 "clo-adb6bbfb3d7e045d"
+leaf meta.10 11 "-atom-slot-idx"
+leaf meta.10 12 "clo-db3511646db994de"
+leaf meta.10 13 "-pr-writer"
+leaf meta.10 14 "clo-7fe463db5f1530dd"
+leaf meta.10 15 "toString"
+leaf meta.10 16 "clo-723e69ab45a3d680"
+leaf meta.10 17 "vs.core/rt-kvmap-own"
+leaf meta.10 18 "zipmap"
+leaf meta.10 19 "vs.interop/register-class!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

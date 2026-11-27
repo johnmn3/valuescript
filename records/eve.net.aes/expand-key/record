@@ -3,7 +3,7 @@ name eve.net.aes/expand-key
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:7c89ccf8057fc372505d296c310e089b791fa8c880621ed38513951be1eec1e3 819
 module meta meta.wasm sha256:bc1d9a5c35c3f0119235851304d64c5aabcf2ee51ec4c9411a1c9c9392487e6b 872 kind=0
-module fn fn.wasm sha256:f96c816ce1c72d629c8c4c23c4858c09a58e410267d0810afb47af29ca25bbcd 2365 kind=1 arity=65
+module fn fn.wasm sha256:0fc069a4174bc0c2a56fc0c9edb57ae437974364692dfaf97cdadb79a148ca61 2389 kind=1 arity=65
 leaf meta 0 "eve.net.aes/expand-key"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "conj"
 leaf fn 19 "clo-c9df8c56fecc6992"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

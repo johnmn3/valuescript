@@ -5,4 +5,4 @@ span sha256:35ee03a8a3d396d4ab938ddfc7605f6bcc73b48166d057d1edeb57490aa8a4c3 830
 module clo-dfb49e48e35f8b0c clo-dfb49e48e35f8b0c.wasm sha256:6d9735795cbc453c00737adf65b586b205bdb375086c33bc94d9a8537fb98f7d 452 kind=1 cid=clo-dfb49e48e35f8b0c capc=0 argc=1 arity=65
 leaf clo-dfb49e48e35f8b0c 0 "vs.core/num-add"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

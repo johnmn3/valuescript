@@ -3,7 +3,7 @@ name vs.interop/-own-method
 source src/vs/interop.vs
 span sha256:537796f991d79be3968fd7a5493316b18c98c81c950e5c60be5c7a75340001a4 370
 order 1000000
-module fn fn.wasm sha256:0b0bd35934998578a91ec5e2110a7c63dce367316d928611e9498f2b14d66e1e 1631 kind=1 arity=66
+module fn fn.wasm sha256:ea9fd9120130885f241987de1b53cfbcb70c9dde780ea2918983c6df28b47a01 1655 kind=1 arity=66
 leaf fn 0 "vs.interop/linearize"
 leaf fn 1 "empty?"
 leaf fn 2 "first"
@@ -20,4 +20,4 @@ leaf fn 12 "merge"
 leaf fn 13 "\x02:methods"
 leaf fn 14 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

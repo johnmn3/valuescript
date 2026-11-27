@@ -3,7 +3,7 @@ name java.util.AbstractSet/-from
 source src/java/util/AbstractSet.vs
 span sha256:40bbbf4ca6612bcca02be35dd246e6dfe48a80252e65928088cd49ebf8a40559 281
 order 1000000
-module fn fn.wasm sha256:79a2ddb5b9716cbad643781ae4872e3b0944b2e1e505fb36b80f8431bc0e2d4c 3255 kind=1 arity=68
+module fn fn.wasm sha256:510742bf583036b3b29f32bf1671eccf61d4a8b24e5840dd396cb2a8aafc2b95 3279 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -45,4 +45,4 @@ leaf fn 37 "first"
 leaf fn 38 "java.util.AbstractSet/-add!"
 leaf fn 39 "next"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

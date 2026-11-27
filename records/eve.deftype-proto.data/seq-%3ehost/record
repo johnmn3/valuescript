@@ -3,7 +3,7 @@ name eve.deftype-proto.data/seq->host
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:513f1285d384854c5a1877bb0d8df874da41a529c0e6f54fa9bb2573dfefacfd 48
 module meta meta.wasm sha256:bddab743985ab7516d6630d03be3c61ea4da31c2f11e0a082a9d2bf51e08c326 798 kind=0
-module fn fn.wasm sha256:e2287e3404d6c7fa2c68e83a533994397891cc9a0c837d77f068519b3fd4c6ed 508 kind=1 arity=65
+module fn fn.wasm sha256:cb2d3998ed75cab3f932446a167757d8b3bf060607abe07d1f0aba1cd69ee696 516 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/seq->host"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "map"
 leaf fn 3 "doall"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.flat.chunk/root-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9122afc5050ef59f380747dec167ed3b3b352f49111d1883108286263e614bf7 620
 module meta meta.wasm sha256:a9c7ebbc4fb3eef95941776f1d27b5f15673f940b534b718d3743ab586c4bfec 895 kind=0
-module fn fn.wasm sha256:d440871c95b200d90c738914cbe15ec3ffcc46792df3bf8ec44836901c7f7b52 4040 kind=1 arity=65
+module fn fn.wasm sha256:7c1359ee7822cafa9fb87168efe87d2ef5389b6b22ecffc4f4326020ee81e375 4064 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/root-handle?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -82,4 +82,4 @@ inline eve.flat.chunk/-hoff
 inline eve.flat.chunk/IHandlePos--vs-sat?
 inline eve.flat.source/-sister-source
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

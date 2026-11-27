@@ -3,7 +3,7 @@ name eve.net.bytes/from-b64
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:35f8b51d569bd72877aa0dde4796b77f483354fc5d7f381f2b7b6b3547e6fb57 257
 module meta meta.wasm sha256:e5797b0473e68d3875520f7ac7483ec290a35660b5955bebf5da7b9315eabe2c 945 kind=0
-module fn fn.wasm sha256:261ca2e91afd6980b29f95c85eff69616cb0f991bff10f47689ac45f6a9932a1 3344 kind=1 arity=65
+module fn fn.wasm sha256:e0a5eacb725c365bd328ab88c260cdd296cbcd0490f77d664e871bc942beee24 3368 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/from-b64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ inline eve.encoding/b64->bytes
 inline eve.net.bytes/from-b64-portable
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

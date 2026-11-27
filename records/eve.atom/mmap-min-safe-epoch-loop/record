@@ -3,7 +3,7 @@ name eve.atom/mmap-min-safe-epoch-loop
 source vendor/eve/src/eve/atom.cljc
 span sha256:8381fb681bbcd6ddf9cff49987ec5a42330197bcb44dc2a76ed57734824cdc62 589
 module meta meta.wasm sha256:c1d9076784b236d7ab75ff08f8067d559961c3449f3d57589985e4552898f501 898 kind=0
-module fn fn.wasm sha256:8b7f35228aea256daec63c4274f732e7f985ed3833da478225c68a0562ddac52 2655 kind=1 arity=65
+module fn fn.wasm sha256:ccc74629d54a87c76dcf5e2e604a4b680963f6bbd1039481addc643c139bb7e4 2679 kind=1 arity=65
 leaf meta 0 "eve.atom/mmap-min-safe-epoch-loop"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ inline eve.atom/heartbeat-stale?
 inline eve.atom/worker-slot-offset
 inline eve.mem/-load-i32
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

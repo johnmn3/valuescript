@@ -3,11 +3,11 @@ name vaeve.host/extend-default
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:01328e57bd3c197fec2910f71844ff7da42d0591f633f1961dd90bc0c9ef8899 272
 order 1
-module fn fn.wasm sha256:c81fcf74fbf25ad123b6ad0cc136f04c09bbb92c7a1ad1ee01eab8adf0e625e2 661 kind=1 arity=68
+module fn fn.wasm sha256:4e52161f5e1ccaab276b58affec193e55f1a4d6c83a85b4aee81090f2e2fba2c 669 kind=1 arity=68
 leaf fn 0 "\x01extend-protocol"
 leaf fn 1 "\x01Object"
 leaf fn 2 "cons"
 leaf fn 3 "concat"
 leaf fn 4 "list*"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

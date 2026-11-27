@@ -3,7 +3,7 @@ name vs.interop/java-str
 source src/vs/interop.vs
 span sha256:c434ba568da73d1d88049bb830e0869b4f3ba1ee1a91f82962042a83737a4311 144
 order 1000000
-module fn fn.wasm sha256:b6cc28ed68ae0f462b5ecde6eaa22031b8526d101fb47ece38fae37adb42fd30 527 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:d039aecd001f3bdcd49528a331b16eaba2932832e3aa72ff8e89c0009b049651 535 kind=1 arity=65 rest=1
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.interop/-str1"
@@ -11,4 +11,4 @@ leaf fn 3 "make-fn-value"
 leaf fn 4 "map"
 leaf fn 5 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

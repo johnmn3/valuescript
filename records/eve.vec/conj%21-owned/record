@@ -3,7 +3,7 @@ name eve.vec/conj!-owned
 source vendor/eve/src/eve/vec.cljc
 span sha256:53f8af6600ba04509913b76768b4aa3c6196cf5973b07defb061b76b4a6db39e 924
 module meta meta.wasm sha256:a1dcc52760607d15400be06b79141a62e99b48831bb9ec1ed613c57e83cbf657 1223 kind=0
-module fn fn.wasm sha256:d1b9598208ed2c0874c052967e0c054f4d01ca88702c54e636187bf866fd5630 26324 kind=1 arity=67
+module fn fn.wasm sha256:f792a69693105f7396dcaadba4def499c8dfd4d755db8fa2c7798d4530ed32b2 25618 kind=1 arity=67
 leaf meta 0 "eve.vec/conj!-owned"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,21 +62,21 @@ leaf fn 35 "vs.core/num-pos?"
 leaf fn 36 "vs.core/rt-scope-open-mark"
 leaf fn 37 "vs.core/num-double"
 leaf fn 38 "aget"
-leaf fn 39 "mmap/u8!"
-leaf fn 40 "vs.core/num-inc"
-leaf fn 41 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 42 "eve.vec/SABVECROOT_CNT_OFFSET"
-leaf fn 43 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
-leaf fn 44 "eve.vec/vec-from-header"
-leaf fn 45 "clo-f797331fc0891d9c"
-leaf fn 46 "=="
-leaf fn 47 "eve.vec/collect-retire-diff-offsets"
-leaf fn 48 "\x02:keep"
-leaf fn 49 "seq"
-leaf fn 50 "first"
-leaf fn 51 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 52 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 53 "next"
+leaf fn 39 "vs.core/num-inc"
+leaf fn 40 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 41 "eve.vec/SABVECROOT_CNT_OFFSET"
+leaf fn 42 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
+leaf fn 43 "eve.vec/vec-from-header"
+leaf fn 44 "clo-f797331fc0891d9c"
+leaf fn 45 "=="
+leaf fn 46 "eve.vec/collect-retire-diff-offsets"
+leaf fn 47 "\x02:keep"
+leaf fn 48 "seq"
+leaf fn 49 "first"
+leaf fn 50 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 51 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 52 "next"
+leaf fn 53 "mmap/u8!"
 inline eve.deftype-proto.alloc/owns?
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/write-i32!
@@ -85,4 +85,4 @@ inline eve.vec/make-value-block!
 inline eve.vec/node-set!
 inline eve.vec/serialize-element-bytes
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

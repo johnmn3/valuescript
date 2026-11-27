@@ -3,7 +3,7 @@ name java.lang.Double/two-digit-subnormal
 source src/java/lang/Double.vs
 span sha256:c094dbbb9568c01385c4cfeaddf9d80b2b5ec24f75968c172199f43e4795c033 545
 order 1000000
-module fn fn.wasm sha256:3bcfee341e93607079984d9128123552025e242219d8188ab6812ad6d549793c 1428 kind=1 arity=65
+module fn fn.wasm sha256:4aa346c4eed489a208d3d4938fad99677f2e8d4c53b1d2bf23f170256c1114b6 1452 kind=1 arity=65
 leaf fn 0 "nth"
 leaf fn 1 "quot"
 leaf fn 2 "1"
@@ -13,4 +13,4 @@ leaf fn 5 "clojure.string/ends-with?"
 leaf fn 6 "subs"
 leaf fn 7 "identity"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

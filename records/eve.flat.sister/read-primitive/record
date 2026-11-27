@@ -3,7 +3,7 @@ name eve.flat.sister/read-primitive
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:be6181f6685d368176d43431f6187be74d467a41b9250fcd94b2b6e6e0e86480 854
 module meta meta.wasm sha256:9851a697cd750d5bb9e57d364bdcd461af4b49c7953d4de67c1e3696dc21d395 1015 kind=0
-module fn fn.wasm sha256:10c67ba577b1f9a0b7e2297f343baf7a26907929c5049f68767ef22a2551c19f 36671 kind=1 arity=67
+module fn fn.wasm sha256:3fe5d9cc06c4a22a2b4ec9d3ac8ec9f8657efff08357693d974281590031bc4d 35261 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-primitive"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -79,4 +79,4 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/read-u16
 inline eve.slab-io/read-u8
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

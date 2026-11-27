@@ -3,7 +3,7 @@ name java.io.BufferedReader/-read-chars
 source src/java/io/BufferedReader.vs
 span sha256:1dcf9e0c77c17626679000f5956c6ca6ec126c73aeb84406ad4a5c60ed562f8f 442
 order 1000000
-module fn fn.wasm sha256:99b8f25ff3d993ac04611b1d8076571a49fd28f737df8b7804f1a63646a20829 5031 kind=1 arity=66
+module fn fn.wasm sha256:d220d14fc6e6ffe7b818f72eb7d576b1c6b36b68a86aed8e85767a7e39ff607b 5055 kind=1 arity=66
 leaf fn 0 "\x02:st"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -36,4 +36,4 @@ leaf fn 28 "reset!"
 leaf fn 29 "java.io.BufferedReader/read1-buffered"
 leaf fn 30 "ready"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

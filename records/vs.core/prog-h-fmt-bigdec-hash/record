@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-bigdec-hash
 source src/vs/core.vs
 span sha256:9fd84f1d7042e721ca044b5e7658f22e8d5a3c316f581f6906387ed8e4e9cf28 489
-module fn fn.wasm sha256:5ec89bc6f69be8c150729c948801e2e3eb9f7410dcf5615af2a479ce4079e2af 1779 kind=1
+module fn fn.wasm sha256:3d9168e262ce65b412453e37871b0bc0d37ae4c992b4ab12bdcb4aca14438603 1827 kind=1
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "vs.core/prog-h-fmt-e-at"
 leaf fn 2 "vs.core/rt-nil?"
@@ -24,4 +24,4 @@ inline vs.core/prog-h-fmt-biginteger-hash
 inline vs.core/prog-h-fmt-i32
 inline vs.core/prog-h-fmt-pow10
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

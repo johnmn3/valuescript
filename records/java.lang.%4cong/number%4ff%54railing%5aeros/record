@@ -3,7 +3,7 @@ name java.lang.Long/numberOfTrailingZeros
 source src/java/lang/Long.vs
 span sha256:77474701c5ecb6fd6f2098412538cf9cacea100588f96da1031edf0661fd14fe 397
 order 1000000
-module fn fn.wasm sha256:60d19afbdc08e6874c3cc065ac5fd718eac9a791de01d3c43176004768738909 2769 kind=1 arity=65
+module fn fn.wasm sha256:f589acf7fb2c745be8f7d438050398954ec3987bc5e5ff12ffc0ede42497079b 2793 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -27,4 +27,4 @@ leaf fn 19 "less-than"
 leaf fn 20 "values-not-equal"
 leaf fn 21 "nth"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

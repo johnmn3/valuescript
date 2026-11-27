@@ -3,7 +3,7 @@ name java.io.BufferedReader/-skip
 source src/java/io/BufferedReader.vs
 span sha256:8e77f6b55667635d2c71c4063760e29fa528d54cb524aa4cc7dda3de15df8221 790
 order 1000000
-module fn fn.wasm sha256:4f8f2cc7f87761bbb505f6733a9c6801fe89c41dafde85efe7f44822f8c6e607 3162 kind=1 arity=66
+module fn fn.wasm sha256:f0ae5022c6764eafcd4df656fcb3e9b034259f324e8b0d1e51bbcaa03ec873ce 3186 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "\x02:message"
@@ -35,4 +35,4 @@ leaf fn 27 "reset!"
 leaf fn 28 "\x02:slf"
 leaf fn 29 "values-equal"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

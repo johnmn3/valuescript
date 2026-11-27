@@ -2,7 +2,7 @@ vs-record 1
 name clo-30e6da4395ae7bc7
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
-module clo-30e6da4395ae7bc7 clo-30e6da4395ae7bc7.wasm sha256:8a7c2252322f6079e806de6511cf58ab3af741c53203515b5b9776c68cd755e2 3240 kind=1 cid=clo-30e6da4395ae7bc7 capc=0 argc=3 arity=67
+module clo-30e6da4395ae7bc7 clo-30e6da4395ae7bc7.wasm sha256:5f788bc6d74198b59e976ac0f60ba1b1587cfb4b458d4a4ad422737c8f7066ee 3288 kind=1 cid=clo-30e6da4395ae7bc7 capc=0 argc=3 arity=67
 leaf clo-30e6da4395ae7bc7 0 "\x02:vs-lay--1267614709"
 leaf clo-30e6da4395ae7bc7 1 "vs.core/rt-slot-ref"
 leaf clo-30e6da4395ae7bc7 2 "\x02:regions"
@@ -20,4 +20,4 @@ leaf clo-30e6da4395ae7bc7 13 "vs.core/num-mul"
 leaf clo-30e6da4395ae7bc7 14 "vs.core/num-add"
 leaf clo-30e6da4395ae7bc7 15 "vs.core/num-long"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

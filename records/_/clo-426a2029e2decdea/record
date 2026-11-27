@@ -2,7 +2,7 @@ vs-record 1
 name clo-426a2029e2decdea
 source src/vs/interop.vs
 span sha256:b5c4861d5905f5a9e1ea1e7b99ad2a6c3ac58ff5bbb47bb2d78f2a80f709f6eb 242
-module clo-426a2029e2decdea clo-426a2029e2decdea.wasm sha256:f7bf4673c7a6a4525279f92684991b03792729705d76b14a42624e8eae5f19f7 1490 kind=1 cid=clo-426a2029e2decdea capc=0 argc=1 arity=65
+module clo-426a2029e2decdea clo-426a2029e2decdea.wasm sha256:f882689deff2b8b54320b141ea4b86ad5022b079d88f10c989236cd5597f0893 1514 kind=1 cid=clo-426a2029e2decdea capc=0 argc=1 arity=65
 leaf clo-426a2029e2decdea 0 "vs.core/rt-tuple?"
 leaf clo-426a2029e2decdea 1 "vs.interop/class-name-of"
 leaf clo-426a2029e2decdea 2 "clojure.lang.IHashEq"
@@ -15,4 +15,4 @@ leaf clo-426a2029e2decdea 8 "hasheq"
 leaf clo-426a2029e2decdea 9 "vs.interop/-own-method"
 leaf clo-426a2029e2decdea 10 "hashCode"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

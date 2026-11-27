@@ -3,7 +3,7 @@ name eve.flat.chunk/IFlatHandle--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d20ad0016ae35981840ab4f94c983d2cb2335c05d4a89b6a4435774bf36f89ae 152
 order 1000000
-module fn fn.wasm sha256:ac19734b07f2a3f0c159b4dcfe87635424361b33656c869c3f6999f9d95c7452 2855 kind=1 arity=65
+module fn fn.wasm sha256:3e5394d93dae19a24f47e7405c8d50c5716fa5c1e8377404ed579fdf1cc6bd09 2879 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

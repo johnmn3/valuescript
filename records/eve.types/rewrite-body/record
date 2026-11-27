@@ -3,7 +3,7 @@ name eve.types/rewrite-body
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:3c08513fcf0b45ac987ff42bdeb38da6c32ab1f1f866caf24a36a0e073bea800 1281
 module meta meta.wasm sha256:586de40237c2f6c7e0c064e520d1f66507f96d5966f7764e7729172c742bd36a 1049 kind=0
-module fn fn.wasm sha256:5e207147774626a21d326d2353e1bac5485337944b0fa03c477dd3bffd1c8b0b 3208 kind=1 arity=67
+module fn fn.wasm sha256:762d7e4106852ce99c1fd55541c9dc32abdc330faef5dc1b4fa8a252990db22a 3224 kind=1 arity=67
 leaf meta 0 "eve.types/rewrite-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ leaf fn 33 "vs.core/rt-kvmap-own"
 leaf fn 34 "clo-95d5a934b1f22012"
 leaf fn 35 "into"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

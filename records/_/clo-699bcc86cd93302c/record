@@ -1,9 +1,0 @@
-vs-record 1
-name clo-699bcc86cd93302c
-source src/java/lang/Object.vs
-span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
-module clo-699bcc86cd93302c clo-699bcc86cd93302c.wasm sha256:cf8c9e37e5c0e2371404fa44101ccf6c5206ef219608ea835e7249a64beb7ed6 884 kind=1 cid=clo-699bcc86cd93302c capc=0 argc=2 arity=66
-leaf clo-699bcc86cd93302c 0 "quot"
-leaf clo-699bcc86cd93302c 1 "rem"
-layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

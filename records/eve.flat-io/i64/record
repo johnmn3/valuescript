@@ -3,7 +3,7 @@ name eve.flat-io/i64
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:39f8b02280a91fc705d82d3a58e66904b4bc5bb7b20aaa89edebb84fee1eb4aa 71
 module meta meta.wasm sha256:7609c5f6cb29c058a990e0a56116d3e49da17e93becc047a5b140c6823469364 721 kind=0
-module fn fn.wasm sha256:239288db746922d4b185e5f3b65cc776af54936caf3a83b6129740d381c053bf 5939 kind=1 arity=66
+module fn fn.wasm sha256:7ae856dcbfc88e8fc17a1608a0cc612073869c36309574042dfe2975127dc575 5306 kind=1 arity=66
 leaf meta 0 "eve.flat-io/i64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 3 "vs.core/num-inc"
 leaf fn 4 "vs.core/num-add"
 inline eve.flat-io/u32
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.thread-host/stop-threads!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:1849b468822c68437018d3a869a5e07eddc71c5d71a3be733710d303367db000 81
 module meta meta.wasm sha256:13309900caa26f34eee601e2ac2f8168d15b5a84336fc29ce1cd6b99119b9b78 737 kind=0
-module fn fn.wasm sha256:e40ae6e49f5f0e0c8a94a199a67a2a24592266c81bf48562dc6ee56fb9172547 1186 kind=1 arity=65
+module fn fn.wasm sha256:6c0398de214d61f21d41fbfcd99e91a83baf6b81baa5d1edcaa77eb6e991ad20 1210 kind=1 arity=65
 leaf meta 0 "eve.thread-host/stop-threads!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 18 "vs.core/rt-drop-own"
 leaf fn 19 "next"
 inline eve.thread-host/send!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

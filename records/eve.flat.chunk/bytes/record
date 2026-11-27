@@ -3,7 +3,7 @@ name eve.flat.chunk/bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:cde2dacd2ccda36f5e64c1a626a9c0ff370bfde83576f5d09db7b0843f7d67b5 115
 module meta meta.wasm sha256:11eb96f1f3bd12195d2ab477880ec37e595fae883080af6d7e941bc549b34fb9 839 kind=0
-module fn fn.wasm sha256:61eed79067bcc1633877eb374e194c35828f23d548510475a8a042634a5f69df 1873 kind=1 arity=65
+module fn fn.wasm sha256:8822eb83d535b758b7c3713d08bccc7db9838d8fb75b5f6829079b7b74f66944 1897 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/bytes"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn 21 "ex-info"
 leaf fn 22 "throw-error"
 inline eve.flat.chunk/chunk-bytes
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -2,43 +2,36 @@ vs-record 1
 name vs.wasm.backend/d-emit-if-value
 source src/vs/wasm/backend.vs
 span sha256:56f5bdd6c917fa6448edeb422d4b7ed2fe9efaeeea3b931441289aad3682fe8f 521
-module fn fn.wasm sha256:7b0f09ccdbcd7d85b2fa0214457b9276c0d6441336b3f487e8ab32d8589c8ebf 2150 kind=1
+module fn fn.wasm sha256:9fce6ce0b06ec2b7a30755ce95862607b5d0afb6c8390ccd79c4ad56d0041490 2144 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
-leaf fn 1 "test"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-emit-test"
-leaf fn 4 "then"
-leaf fn 5 "vs.jit-wasm/w5-rung-type?"
-leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.compiler-utils/pair"
-leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 9 "vs.compiler-utils/pair-form"
-leaf fn 10 "else"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.wasm.backend/gap-mode"
-leaf fn 13 "lookup-value"
-leaf fn 14 "deref"
-leaf fn 15 "vs.wasm.backend/gap-why-mode"
-leaf fn 16 "VS_UNI_FRAME"
-leaf fn 17 "System/getenv"
-leaf fn 18 "why"
-leaf fn 19 "reset!"
-leaf fn 20 "UNI-GAP"
-leaf fn 21 "w5-emit-if-value: a missing f64 else (the current frame gaps)"
-leaf fn 22 "println"
-leaf fn 23 "vs.jit-wasm/emit-gap"
-leaf fn 24 "\x02:dsl-gap"
-leaf fn 25 "vs.core/rt-kvmap-own"
-leaf fn 26 "throw-error"
-leaf fn 27 "\x01wasm\x00if"
-leaf fn 28 "\x02:-"
-leaf fn 29 "\x02:f64"
-leaf fn 30 "\x02:i32"
-leaf fn 31 "vs.compiler-utils/dsl-list6"
-inline vs.jit-wasm/ir-if-else
-inline vs.jit-wasm/ir-if-test
-inline vs.jit-wasm/ir-if-then
+leaf fn 1 "vs.wasm.backend/d-emit-test"
+leaf fn 2 "vs.jit-wasm/w5-rung-type?"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "vs.compiler-utils/pair"
+leaf fn 5 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 6 "vs.compiler-utils/pair-form"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.wasm.backend/gap-why-mode"
+leaf fn 12 "VS_UNI_FRAME"
+leaf fn 13 "System/getenv"
+leaf fn 14 "why"
+leaf fn 15 "reset!"
+leaf fn 16 "UNI-GAP"
+leaf fn 17 "w5-emit-if-value: a missing f64 else (the current frame gaps)"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:dsl-gap"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "\x01wasm\x00if"
+leaf fn 24 "\x02:-"
+leaf fn 25 "\x02:f64"
+leaf fn 26 "\x02:i32"
+leaf fn 27 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
-layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c cutoff=131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+layout value collection
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

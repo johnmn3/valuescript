@@ -2,7 +2,7 @@ vs-record 1
 name clo-9f5fc85bb415af5d
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-module clo-9f5fc85bb415af5d clo-9f5fc85bb415af5d.wasm sha256:53446b25d35c4ecc13c1dbb82543798783666b7dc0edb8a77a4829ee9545c2f0 2562 kind=1 cid=clo-9f5fc85bb415af5d capc=0 argc=2 arity=66
+module clo-9f5fc85bb415af5d clo-9f5fc85bb415af5d.wasm sha256:eb26165f6107cf8ec361dad54b6f3a1f5cd04dc786569180f4cd7b066f334a87 2570 kind=1 cid=clo-9f5fc85bb415af5d capc=0 argc=2 arity=66
 leaf clo-9f5fc85bb415af5d 0 "map?"
 leaf clo-9f5fc85bb415af5d 1 "\x02:vs-type"
 leaf clo-9f5fc85bb415af5d 2 "get"
@@ -32,4 +32,4 @@ leaf clo-9f5fc85bb415af5d 25 "reset!"
 leaf clo-9f5fc85bb415af5d 26 "vs.core/rt-drop-own"
 leaf clo-9f5fc85bb415af5d 27 "empty?"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

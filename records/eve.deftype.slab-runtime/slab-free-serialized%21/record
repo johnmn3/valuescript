@@ -3,7 +3,7 @@ name eve.deftype.slab-runtime/slab-free-serialized!
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:a6c4a6b1688449dbb56c2792ac1c7b8dc4ac8f0de1ec39d7dbbac39d95492bfb 220
 module meta meta.wasm sha256:3e134ea6957422ce280add4853ad2ded72454cfd53239e1053750f2e3595845f 910 kind=0
-module fn fn.wasm sha256:5a4ef925575835fe3088ef648252580b4f88c001a3fc1eb21ebfabaa7d72f491 4339 kind=1 arity=67
+module fn fn.wasm sha256:aa2dfb78e9931504e4e4e2f850b8d4b1de23b404582600bc65426af794f0b93a 4194 kind=1 arity=67
 leaf meta 0 "eve.deftype.slab-runtime/slab-free-serialized!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,18 +26,18 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "mmap/load-i32"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 8 "vs.core/num-not-equals"
-leaf fn 9 "eve.slab-io/domains"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "nth"
-leaf fn 13 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 4 "mmap/load-i32"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 7 "vs.core/num-not-equals"
+leaf fn 8 "eve.slab-io/domains"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "nth"
+leaf fn 12 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 14 "vs.core/num-bnot"
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

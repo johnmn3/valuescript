@@ -3,7 +3,7 @@ name eve.net.ed25519/x25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:dccabfedad3e545601808c6972841ddffe9414aa2732581c5e3f022a06a6c780 973
 module meta meta.wasm sha256:18fc98da28f8ffa2147e39446a29c13f5cb112a81e647ec1ffe59e2045dc1ecf 1074 kind=0
-module fn fn.wasm sha256:8ae2e9fb6c088ef5b80878169483bbf0ae0fa1ae982ca78cf2501bd443c5074c 2080 kind=1 arity=66
+module fn fn.wasm sha256:7750794875fc499d5304cc9a2dde87e1d0890a2e0eb889f27e6a4045bcb686fd 2143 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/x25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ inline eve.net.ed25519/fadd
 inline eve.net.ed25519/fsq
 inline eve.net.ed25519/fsub
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

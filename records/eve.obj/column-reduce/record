@@ -3,7 +3,7 @@ name eve.obj/column-reduce
 source vendor/eve/src/eve/obj.cljc
 span sha256:832089e3059999222b1449982f875930b8b3640ca6dc679c032eb063db213773 74
 module meta meta.wasm sha256:f67d91f12fa73851bfeba0d04f31b3cc2206d060462a7e022036d46cce9c89e4 770 kind=0
-module fn fn.wasm sha256:5a8942563b6133254b8c0f6e7ee8c7da27e819446cc033dd0ec5e98a2e966dad 2952 kind=1 arity=68
+module fn fn.wasm sha256:6b77267285e3c4a49641be481eb11efe9c3d072e274999b89831f41103fd89a6 3000 kind=1 arity=68
 leaf meta 0 "eve.obj/column-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 24 "vs.core/num-inc"
 inline eve.array/areduce
 inline eve.obj/column!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

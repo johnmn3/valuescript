@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/desc-rung-field
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:0bac0adf2c47557e9dedb1b476cd6f63f4040aa269f7a71174217e630f787922 474
 module meta meta.wasm sha256:260ec846557363b382714dbaf8a0ba54501e9783aa1349b0c7b68a1229c287ff 1262 kind=0
-module fn fn.wasm sha256:023e4bf439181615e0f3498847c806847891446f0e792f2e388144ca073a4e2f 6098 kind=1 arity=68
+module fn fn.wasm sha256:dce03445176f56f3715f5fb6a54fe36c57ab9ddbf3a7870b5793391e2627cd56 6161 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/desc-rung-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ leaf fn 19 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
 leaf fn 20 "vs.core/num-ulong"
 inline eve.deftype-proto.coalesc/desc-load
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

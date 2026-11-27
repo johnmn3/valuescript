@@ -1,0 +1,26 @@
+vs-record 1
+name clo-16bb07435944a385
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-16bb07435944a385 clo-16bb07435944a385.wasm sha256:11edf9db01ec98d2460485a7583f9e8d9df56d9cf6dd9437a07b39c604eab952 3541 kind=1 cid=clo-16bb07435944a385 capc=3 argc=0 arity=67
+leaf clo-16bb07435944a385 0 "vs.core/prog-h-line-parts"
+leaf clo-16bb07435944a385 1 "nth"
+leaf clo-16bb07435944a385 2 "long"
+leaf clo-16bb07435944a385 3 "vs.core/rt-addr"
+leaf clo-16bb07435944a385 4 "vs.core/rt-scan16"
+leaf clo-16bb07435944a385 5 "mmap/u8"
+leaf clo-16bb07435944a385 6 "values-equal"
+leaf clo-16bb07435944a385 7 "vs.core/bw-view"
+leaf clo-16bb07435944a385 8 "int"
+leaf clo-16bb07435944a385 9 "reduced?"
+leaf clo-16bb07435944a385 10 "unreduced"
+leaf clo-16bb07435944a385 11 "vs.core/rt-indexed?"
+leaf clo-16bb07435944a385 12 "count"
+leaf clo-16bb07435944a385 13 "vs.core/rt-range-parts"
+leaf clo-16bb07435944a385 14 "less-than"
+leaf clo-16bb07435944a385 15 "greater-than"
+leaf clo-16bb07435944a385 16 "seq"
+leaf clo-16bb07435944a385 17 "first"
+leaf clo-16bb07435944a385 18 "next"
+layout value collection
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

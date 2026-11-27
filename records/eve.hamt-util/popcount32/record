@@ -3,7 +3,7 @@ name eve.hamt-util/popcount32
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f76735d665c9592045ab610ca16ba50f457cdf32d9985d076070f2abf6bcfbe3 117
 module meta meta.wasm sha256:e6071baca4099b44805681017efdd250c057242e322fdde8f0eb47c0f55d5c92 952 kind=0
-module fn fn.wasm sha256:1db4174e06c3f43619c15bd9e9128366e882d7836d1402fdd0754a9f9a551090 1865 kind=1 arity=65
+module fn fn.wasm sha256:8202ed3f9f09c20821bdd9bb37bf8259613249e14d4706867416a9f97172e0a2 1889 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/popcount32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 4 "vs.core/num-ulong"
 leaf fn 5 "vs.core/num-long"
 inline eve.int32/popcount
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

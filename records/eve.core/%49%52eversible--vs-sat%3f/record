@@ -3,7 +3,7 @@ name eve.core/IReversible--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28f375f11a750a15bdf27f8632b3198e354a7d390d35c0ccefa813fe766a5a53 40
 order 1000000
-module fn fn.wasm sha256:46990a2fc7ba016a9c8d8760bcf1ff04e246a2c82cc80ce4bb284331bb13e839 2849 kind=1 arity=65
+module fn fn.wasm sha256:870bf45496a4236f673ae99a0d52c2ce57ff721ac948ecef27aad5aecfe16f83 2873 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -5,7 +5,7 @@ span sha256:9889de0b865e99241926c895598462149effc2c2c68d3b1aa00da48e8c6d9e15 206
 module meta meta.wasm sha256:f9b7d0f8db4038d2cee24c83e0a7019923dc0f2a118db2ea05b33a2cdfbe4859 933 kind=0
 module value value.wasm sha256:f1f4fc202b2b35a0898b598782e3f4857dd87ec4de13389a10a3478b4efb6bc8 477 kind=2
 module meta.1 meta.1.wasm sha256:0eb5c4ac730d6f9b6cb8252e32eb7021c5b1570da765fe307acac26abf0866b2 702 kind=0
-module fn fn.wasm sha256:e098b60ace293de920354474514f2df5570d94bcf3a0c9a6ff67fa55c7204b67 8618 kind=1 arity=69
+module fn fn.wasm sha256:8f8e4a22b2ca182634781d657b1a23279f2c6b34ff0558b9d8bda7ad5d9a54d1 8716 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/row-lookup"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -87,4 +87,4 @@ leaf fn 41 "vs.core/num-long"
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/shape-index
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

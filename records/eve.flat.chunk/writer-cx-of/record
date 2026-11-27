@@ -3,7 +3,7 @@ name eve.flat.chunk/writer-cx-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b1bc184e8287e8dd605587cf9b2b91770d3c4507c9617ebacc25fb843b9e05e2 454
 module meta meta.wasm sha256:636a2f43a936490c3f4ef489180b0eff422d708581b9cc3e3afbc6738f923fc4 1059 kind=0
-module fn fn.wasm sha256:b4719c04e0a23231673bffa94e89fc7476fdeb21509e8606039fa216441965cb 1632 kind=1 arity=65
+module fn fn.wasm sha256:ef39651fb6c7bfa40af130b4a4d4cb6fba97361fc03e6b5b90efcbd40035bd10 1648 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/writer-cx-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 12 "clo-0f79ba4d9d8b689c"
 leaf fn 13 "\x02:type-list"
 leaf fn 14 "vs.core/rt-kvmap-own"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.jlog/sync-seqs!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:6ae5f6a57a41f3b0136b01f6132f0e1d2309d9e991d4e372c03c96f4ba338b2b 465
 module meta meta.wasm sha256:f7ae4a90b6f31918b2b3e7cea84286445717c54034b954c7ba4b09bf8c4e274c 945 kind=0
-module fn fn.wasm sha256:deb23a83e794ecb2bc7b3f856fdd71baa827d0b4e20c311dfde17ccbd9d0a512 2700 kind=1 arity=67
+module fn fn.wasm sha256:31eefe5a71704c29aa6beb78d59e9b01ff4a6993ffae90296413296df8ec3234 2748 kind=1 arity=67
 leaf meta 0 "eve.jlog/sync-seqs!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ inline eve.int32/i32
 inline eve.jlog/serial-
 inline eve.jlog/slot-off
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

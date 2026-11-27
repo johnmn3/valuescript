@@ -6,4 +6,4 @@ module clo-22097603bd45998f clo-22097603bd45998f.wasm sha256:d48cc185f1b729cc799
 leaf clo-22097603bd45998f 0 "\x02:registry-cache"
 leaf clo-22097603bd45998f 1 "vs.core/prog-h-raw-get"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

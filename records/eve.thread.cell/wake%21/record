@@ -3,7 +3,7 @@ name eve.thread.cell/wake!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:ee29cb51ed3450bca5f60e501ffdf857cd33f5aa105f34926c98d018036f1aa5 390
 module meta meta.wasm sha256:a0d636c0f1132ad1f0bda5f59badf0612e3945bc8f6a2ecc3eb90aa6229c9e02 963 kind=0
-module fn fn.wasm sha256:1c498a8142266fddb6446dc98596a63b45651cab0c38fdb3063105fa413397c6 2625 kind=1 arity=66
+module fn fn.wasm sha256:74d3cee2dbc966f8068c56787310da05f619bf8bfa9aeaa4beab9e7fd8bd679e 2649 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/wake!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ leaf fn 36 "next"
 inline eve.thread-host/self
 inline eve.thread-host/send!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

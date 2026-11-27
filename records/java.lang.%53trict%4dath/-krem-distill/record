@@ -3,9 +3,9 @@ name java.lang.StrictMath/-krem-distill
 source src/java/lang/StrictMath.vs
 span sha256:60a3cef108c66e24dc82e5ccc6f1f9f5f6a5222ecd2eface98848cf2f139fb44 348
 order 1000000
-module fn fn.wasm sha256:449e389d38b102e6f45903e9d713381cfde3eb52b9bd53621e2f18de66343098 1040 kind=1 arity=66
+module fn fn.wasm sha256:b5ef27c3308dc27e2dcd7d352d9b0aa21be28ed8384d77d571bb4c3aede906f9 1090 kind=1 arity=66
 leaf fn 0 "nth"
 leaf fn 1 "quot"
 leaf fn 2 "conj"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

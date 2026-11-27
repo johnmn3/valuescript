@@ -4,4 +4,4 @@ source src/vs/interop.vs
 span sha256:01cd69ee37fcf8761463920d0fb0af75f4c71b0214e1d7ec090026e60e94ccea 408
 module clo-fbc315dde97e9c86 clo-fbc315dde97e9c86.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 cid=clo-fbc315dde97e9c86 capc=0 argc=1 arity=65
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.tally/hold!
 source vendor/eve/src/eve/tally.cljc
 span sha256:700b6575076cbe15a74677c32441eacf69b776d0f7bf995c0c7fbd0ace957aff 1110
 module meta meta.wasm sha256:02f833db61caadec0de329d69a6f1b4d91f3098aa0f1076883135e872eff0579 985 kind=0
-module fn fn.wasm sha256:b38f41c471ec88f4906f8c848c71ee3e13ae5f36d7db9bb125c1b964e2f1ae22 15355 kind=1 arity=67
+module fn fn.wasm sha256:741a82b3abcf7a3541eaf3896ffad9b30f684a86fb546bbf9728f7d099c3707b 15427 kind=1 arity=67
 leaf meta 0 "eve.tally/hold!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ leaf fn 31 "mmap/i32"
 inline eve.tally/live?
 inline eve.tally/readable?
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

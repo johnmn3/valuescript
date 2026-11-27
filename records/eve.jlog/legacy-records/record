@@ -3,7 +3,7 @@ name eve.jlog/legacy-records
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d2135bdca7fffbe2b14f4c2b9adc0d2ec1b66784544613ff51a86e14ce417ed8 1208
 module meta meta.wasm sha256:fb00c1471b962e457ab4fee5856a07cd7b7d021b36195e4c8e619962b800a042 1282 kind=0
-module fn fn.wasm sha256:e303139cb1cd5c9f86d9a37f27ea3abd37066a256145663d39b00023acb54c06 17091 kind=1 arity=65
+module fn fn.wasm sha256:29d4a10a69a50db6068897c953bb996d21bca7b3e96e05408be580e52ea385de 17128 kind=1 arity=65
 leaf meta 0 "eve.jlog/legacy-records"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ inline eve.encoding/arraycopy
 inline eve.int32/i32
 inline eve.jlog/get-i32-be
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

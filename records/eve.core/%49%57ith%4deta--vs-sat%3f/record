@@ -3,7 +3,7 @@ name eve.core/IWithMeta--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:61678c47509d39d2c959378c8a2b2cfda7d1acb5bb8169a601bdd72b21cbb5d1 45
 order 1000000
-module fn fn.wasm sha256:b15512852abc0d81190ade15ce8cd8e2b726ed9de1d265bb9df86d4511b2b572 2847 kind=1 arity=65
+module fn fn.wasm sha256:cda90e33d66520521276c865c12a2db23192363c339fe98c2e32982604533ec7 2871 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

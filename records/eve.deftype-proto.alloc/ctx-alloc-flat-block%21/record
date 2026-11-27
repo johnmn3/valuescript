@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/ctx-alloc-flat-block!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:929e25485dbea256c9ec59523307f331fb69cfd705fa30541b226027f02b8a04 1150
 module meta meta.wasm sha256:e03cf6193ad95887f55bf551824239604d4eb463ca43ea942f1f63b62c497712 1378 kind=0
-module fn fn.wasm sha256:a960644ed108e2ca55ceb38c8132bc37a0664e0d6f58048e40691e81fa62c973 3496 kind=1 arity=66
+module fn fn.wasm sha256:b93a03cf0a446a57296d9cd39f90f228241391f72f98ba9ad5996911fab53705 3520 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc-flat-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 20 "vs.core/num-le"
 leaf fn 21 "vs.core/num-ge"
 inline eve.deftype-proto.coalesc/rung-idx-for-size
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

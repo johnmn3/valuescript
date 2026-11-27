@@ -2,7 +2,7 @@ vs-record 1
 name clo-3af60c102849a20d
 source vendor/eve/src/eve/list.cljc
 span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
-module clo-3af60c102849a20d clo-3af60c102849a20d.wasm sha256:f7bd19ba8c328d5dfaf85e6e4bb4b9158a5453762101104127b529d543ad64dd 10625 kind=1 cid=clo-3af60c102849a20d capc=0 argc=2 arity=66
+module clo-3af60c102849a20d clo-3af60c102849a20d.wasm sha256:2bfa65a190a45f3262b8046a1c1a0e3ea1b2bafde41afbfce57ef0bf4cf80ea2 10686 kind=1 cid=clo-3af60c102849a20d capc=0 argc=2 arity=66
 leaf clo-3af60c102849a20d 0 "\x02:sio__"
 leaf clo-3af60c102849a20d 1 "vs.core/prog-h-raw-get"
 leaf clo-3af60c102849a20d 2 "\x02:offset__"
@@ -81,4 +81,4 @@ leaf clo-3af60c102849a20d 74 "eve.codec/eve-bytes->value"
 leaf clo-3af60c102849a20d 75 "eve.list/NODE_NEXT_OFFSET"
 leaf clo-3af60c102849a20d 76 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

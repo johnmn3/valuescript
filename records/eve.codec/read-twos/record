@@ -3,7 +3,7 @@ name eve.codec/read-twos
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:5bdf79bce21484f89d4f6139807e0e5d8b6543a3f0be2b32f36936eebe3530ea 249
 module meta meta.wasm sha256:9443dbfbdfcc019f31490c206d0ccd128e39bba9b4065703565485f3d12a4b5f 1008 kind=0
-module fn fn.wasm sha256:0e53f341ac2d85f1e3a5dc7c34d50b97d0149647f8c3c578f181e370190f73ea 5094 kind=1 arity=66
+module fn fn.wasm sha256:442e224e61c8a3fd989d8fc9d6d493177972eab02627c7fba506e2559930cfc4 5118 kind=1 arity=66
 leaf meta 0 "eve.codec/read-twos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 9 "eve.encoding/twos->integer"
 leaf fn 10 "vs.core/num-double"
 inline eve.codec/read-u32-le
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

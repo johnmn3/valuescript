@@ -3,7 +3,7 @@ name eve.thread.fold/take-vec
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:adb73f63cf27856cdb0b1fac3671a7268e879834ac4da0dd65a6185abe403246 224
 module meta meta.wasm sha256:59e344017d3ee611fb2e169113bdf89300991b2357ca0bd4237b97e4fa779131 940 kind=0
-module fn fn.wasm sha256:f14c31a19a70724f77326b849174cd6c5bf842ab5aa03a0c9f9d891222135876 1210 kind=1 arity=66
+module fn fn.wasm sha256:2c0c1a94ef75a72be1ae9f92c39a94f0596320ed53e6073ad79bf1558fcff629 1284 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/take-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 2 "next"
 leaf fn 3 "first"
 leaf fn 4 "conj"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

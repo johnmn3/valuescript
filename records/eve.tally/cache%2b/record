@@ -3,7 +3,7 @@ name eve.tally/cache+
 source vendor/eve/src/eve/tally.cljc
 span sha256:b6c51fa26cf2567268ddfe8f1735b21a65328927be9f9e9d9b111038ba03bbfc 770
 module meta meta.wasm sha256:af121638b6dec65d9d2728ce68a6deff9c6beee67aacccf2bf556b7b6d01cf89 1332 kind=0
-module fn fn.wasm sha256:71e50786e7f629108a8ef1da7bd21e7377c3bde92c29f0f5b867a2caf4c54f45 2606 kind=1 arity=67
+module fn fn.wasm sha256:7cbfe3ffabe2abc7f801c3062ad66bbbb2c5b5cad0c092a4238796c0d85cf03d 2630 kind=1 arity=67
 leaf meta 0 "eve.tally/cache+"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 20 "conj"
 inline eve.slab-io/region-load-i32
 inline eve.tally/live?
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/parse-use
 source src/vs/analyzer_scope.vs
 span sha256:057c079fc3da08b78b766a5cd9a35e33dd1de382a08b01f69515b9815fd3c824 565
-module fn fn.wasm sha256:bf540ab4f8293e964127b5119e8de8d8a4d2571a38245b352109127b621f588c 3015 kind=1
+module fn fn.wasm sha256:dce11a06f3fb9ec83d582b6a4889326315c0fa6740993fc8673a92634a6116ad 3063 kind=1
 leaf fn 0 "scope-form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "."
@@ -17,4 +17,4 @@ leaf fn 10 "exclude"
 inline vs.analyzer-scope/name-list
 inline vs.analyzer-scope/ns-qual-name
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,104bf354b44e36ffd7d625993f5e4e94ab5ea3d25af9785535ed89c0504f4372,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -7,4 +7,4 @@ module fn fn.wasm sha256:8eb1bb8f67eb522620411d90df62dc9a4de1a7c4c160ca0aa8636a3
 leaf fn 0 "concat"
 leaf fn 1 "java.util.Set/-set-of"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

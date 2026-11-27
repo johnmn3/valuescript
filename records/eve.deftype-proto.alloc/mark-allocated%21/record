@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/mark-allocated!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:b3ce744302749b9c8dbbaefd67ce4d1ff81ab20b54e4e04fb1ad67d98fd1a99a 498
 module meta meta.wasm sha256:eef85b3bc854e8cfb42273ee1f205ac2b7c40d07aa3b01663339596d7016ee15 1085 kind=0
-module fn fn.wasm sha256:01c77523375cf76e0e763bea437159351f5e5e30498431910488af158807a818 13480 kind=1 arity=66
+module fn fn.wasm sha256:c2e1993bb064a7a5c5a80ca41b0627510582b96c38dab687d3e803bc06e61409 13624 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/mark-allocated!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -104,4 +104,4 @@ inline eve.deftype-proto.alloc/ctx-mark-allocated!
 inline eve.deftype-proto.alloc/domain-root
 inline eve.slab-io/domain-ctx
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

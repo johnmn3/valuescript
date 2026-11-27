@@ -3,7 +3,7 @@ name eve.tally/drop!
 source vendor/eve/src/eve/tally.cljc
 span sha256:b25d0bc73be61f46f5f0809881d98c39210f667505468535f901afda75a8442b 246
 module meta meta.wasm sha256:c1032132b625f1d8460a961d4d57cc287eb9df48b2554e76c2466d85a7c00c47 915 kind=0
-module fn fn.wasm sha256:3d11334144eb34c110224667f74317823cd36c55cf0156b44701be0e3d7a6df5 1818 kind=1 arity=68
+module fn fn.wasm sha256:941e461bccf0525d96ecc080032b782ed2fabd8b8e9c08a2f75a2eceb6391da2 1842 kind=1 arity=68
 leaf meta 0 "eve.tally/drop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 7 "eve.tally/drop-one!"
 leaf fn 8 "vs.core/num-long"
 inline eve.tally/live?
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

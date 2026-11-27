@@ -3,7 +3,7 @@ name java.util.AbstractList/-sequential-items
 source src/java/util/AbstractList.vs
 span sha256:c83d72cedf1d180ee3d918fe3f66564a6816c722e118080b655900b3d00a4023 319
 order 1000000
-module fn fn.wasm sha256:ac7b8ed0b312e9f26ac75b594d783403c82f1f9d88fa5e23e4323582f561befc 4090 kind=1 arity=65
+module fn fn.wasm sha256:52b950c29d58e143b80fe69bb0644f0906e060070b18da1e88727933907eda0f 4114 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -38,4 +38,4 @@ leaf fn 30 "seq"
 leaf fn 31 "seq?"
 leaf fn 32 "list?"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

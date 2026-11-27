@@ -3,7 +3,7 @@ name java.util.UUID/-of-longs
 source src/java/util/UUID.vs
 span sha256:420ec67fd414d99c4ee0d94b25ccb85b14208a8bd7667658e5b27f9aed1a6b29 184
 order 1000000
-module fn fn.wasm sha256:2b471b6685c8af9e25930f80f7909cbd18a8b01bf9e707dd2a4ed81bf06462c1 4608 kind=1 arity=66
+module fn fn.wasm sha256:f1b5808863d90e5c7fc6372c5ee63f6e896bb2917aa2b9fe2c2b7ed8b649f8f8 4852 kind=1 arity=66
 leaf fn 0 "quot"
 leaf fn 1 "number-negative?"
 leaf fn 2 "values-equal"
@@ -24,4 +24,4 @@ leaf fn 16 "\x02:vs-type"
 leaf fn 17 "java.util.UUID"
 leaf fn 18 "assoc"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

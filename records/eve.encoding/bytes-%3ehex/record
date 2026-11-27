@@ -3,7 +3,7 @@ name eve.encoding/bytes->hex
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:44df5ecd4431a668acb2f1e61a73dfd5b0170855f3aa984e1f75bbc2970a479d 195
 module meta meta.wasm sha256:3ab6e08009bd2649488e33f33a3269f5f530f43ecfcf49709e01899fc15c03e2 721 kind=0
-module fn fn.wasm sha256:e67d11f9f27a9f9ea540171aad7e444c518ef2dabab27f27426c3af673094908 1537 kind=1 arity=65
+module fn fn.wasm sha256:32c1cc3e2e2007576d808a3dc48f3822efc4c2961cd02e54b5d4b49e3ede1949 1561 kind=1 arity=65
 leaf meta 0 "eve.encoding/bytes->hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,8 +18,8 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
-leaf fn 1 "transient"
-leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "transient"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/num-inc"
@@ -34,4 +34,4 @@ leaf fn 13 "str"
 leaf fn 14 "persistent!"
 leaf fn 15 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

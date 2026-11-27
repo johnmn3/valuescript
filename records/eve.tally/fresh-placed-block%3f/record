@@ -3,7 +3,7 @@ name eve.tally/fresh-placed-block?
 source vendor/eve/src/eve/tally.cljc
 span sha256:12af7e93752c82b71680102cc767fcf2c80660ce35cf8e1f4f3582eb9927f923 548
 module meta meta.wasm sha256:99015f55afdb6f62786f03e625d5e996453bbec2d10fd70b3d5cc4cc8d98b30c 1153 kind=0
-module fn fn.wasm sha256:fb10ca6c1f7a4372e9c4d3841fb5cc972c109d607b3bfb2049c851ef1ec78aff 5065 kind=1 arity=66
+module fn fn.wasm sha256:68607a5037599c78babc238b8c9b746c530d63f817149173c1c68d71f5b906bb 5089 kind=1 arity=66
 leaf meta 0 "eve.tally/fresh-placed-block?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ inline eve.tally/cnt
 inline eve.tally/flags
 inline eve.tally/live?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

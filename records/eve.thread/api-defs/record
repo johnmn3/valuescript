@@ -6,7 +6,7 @@ module meta meta.wasm sha256:1cc8ef92c9b897c01bf22899a738aa85c4db58b0b5300c2d97b
 module meta.1 meta.1.wasm sha256:6415ab4f2cd12fe3765d28e9549a87607e0ffc4a8b72cbad3f80400f77c87e8e 918 kind=0
 module meta.2 meta.2.wasm sha256:1cc8ef92c9b897c01bf22899a738aa85c4db58b0b5300c2d97b07f48020bddb4 447 kind=0
 module meta.3 meta.3.wasm sha256:f4d9555fd8ad212079a91a09675b92c86631b3b8702d7f34f2174157f2a175ed 454 kind=0
-module fn fn.wasm sha256:edc2df1be2b88748ba52da8794104e42d30f53b142d93dbe04dac95e3be68584 1249 kind=1 arity=66
+module fn fn.wasm sha256:652f2ecc0aaa33e1dbbc051a8bc9e6efb31d4a2e4c43ebabafe92cc761ef1f3a 1265 kind=1 arity=66
 leaf meta 0 "eve.thread/api-defs"
 leaf meta 1 "make-fn-value"
 leaf meta.1 0 "eve.thread/api-defs"
@@ -55,4 +55,4 @@ leaf fn 22 "\x01current-pool*"
 leaf fn 23 "\x01eve.thread.cell\x00install-pool-var!"
 leaf fn 24 "concat"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

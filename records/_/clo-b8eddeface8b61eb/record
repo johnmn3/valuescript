@@ -2,7 +2,7 @@ vs-record 1
 name clo-b8eddeface8b61eb
 source src/java/lang/String.vs
 span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
-module clo-b8eddeface8b61eb clo-b8eddeface8b61eb.wasm sha256:75a4a04c4ddbc8440ec2a8a73eb8fee92cc87d7f357bed182c386563fde44dac 3175 kind=1 cid=clo-b8eddeface8b61eb capc=0 argc=1 arity=65
+module clo-b8eddeface8b61eb clo-b8eddeface8b61eb.wasm sha256:c2092151b34f8671ae0f6e2f7bac911d2a9a735df75c48e7e13207a5c09ff9a8 3231 kind=1 cid=clo-b8eddeface8b61eb capc=0 argc=1 arity=65
 leaf clo-b8eddeface8b61eb 0 "java.lang.Character/whitespace-cp?"
 leaf clo-b8eddeface8b61eb 1 "make-fn-value"
 leaf clo-b8eddeface8b61eb 2 "java.lang.String/units"
@@ -24,4 +24,4 @@ leaf clo-b8eddeface8b61eb 17 "vs.core/rt-supersede"
 leaf clo-b8eddeface8b61eb 18 "map"
 leaf clo-b8eddeface8b61eb 19 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

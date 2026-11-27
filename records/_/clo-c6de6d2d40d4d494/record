@@ -1,0 +1,17 @@
+vs-record 1
+name clo-c6de6d2d40d4d494
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
+module clo-c6de6d2d40d4d494 clo-c6de6d2d40d4d494.wasm sha256:2bce6b04c251baf9f2adbaabb727da9bb5f7913cf0698f76cf8ba663383e6a3e 739 kind=1 cid=clo-c6de6d2d40d4d494 capc=0 argc=1 arity=65
+leaf clo-c6de6d2d40d4d494 0 "\x02:e"
+leaf clo-c6de6d2d40d4d494 1 "vs.core/prog-h-raw-get"
+leaf clo-c6de6d2d40d4d494 2 "deref"
+leaf clo-c6de6d2d40d4d494 3 "eve.thread.descriptor/settled-states"
+leaf clo-c6de6d2d40d4d494 4 "lookup-value"
+leaf clo-c6de6d2d40d4d494 5 "\x02:state"
+leaf clo-c6de6d2d40d4d494 6 "get"
+leaf clo-c6de6d2d40d4d494 7 "contains?"
+leaf clo-c6de6d2d40d4d494 8 "\x02:cancel-requested"
+leaf clo-c6de6d2d40d4d494 9 "true?"
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

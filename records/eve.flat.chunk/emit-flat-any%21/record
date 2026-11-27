@@ -5,7 +5,7 @@ span sha256:a71720b994a9243c2a0c09eab3930e762ad2eac86134eba4ae68f160df4630cf 164
 module meta meta.wasm sha256:23637a5b4c8e1cf476aa75a38bb41dc5b3cb4642cc36e91aa6781f81033cce95 872 kind=0
 module value value.wasm sha256:b86d381ba8e2a1e12b687b119df93ce46fbaf0db23372d9453eefff1cd1959f1 481 kind=2
 module meta.1 meta.1.wasm sha256:622c62d2fe2d46687a21c850c33733987baa7c29bf015b8fdbbd360d49062aab 710 kind=0
-module fn fn.wasm sha256:af3aa37df922bd01aae84af7656fec9b3b90e17244e1670d5cee331139e3cbd4 9008 kind=1 arity=66
+module fn fn.wasm sha256:527c8fff368ec43996c10126395d2603912303761c9b94e659e33d45396602c5 9056 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-flat-any!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -91,4 +91,4 @@ inline eve.flat.chunk/flat-bytes-of-plain
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

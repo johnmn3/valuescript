@@ -3,7 +3,7 @@ name eve.flat.sister/read-f32
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:662f3c761686a4e54b8eb06077ef191cdf1633e4e1230252605231f831867463 226
 module meta meta.wasm sha256:ce9266c72d794e9bb759cc494557fafbef4f900dc10a29710a2e0bd6d9becb1c 819 kind=0
-module fn fn.wasm sha256:6b4f31a92a8296b9e2c2969e45ad5749fdb9bbfa1bde870c26691510f95df053 7466 kind=1 arity=67
+module fn fn.wasm sha256:df6bd5d0d0edbbb23fce55e95d487c660d0ded20ec766e959b79d6309f75c4d5 7538 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-f32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ inline eve.flat-io/chunk
 inline eve.flat-io/f32
 inline eve.slab-io/read-bytes
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

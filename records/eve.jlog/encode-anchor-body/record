@@ -4,7 +4,7 @@ source vendor/eve/src/eve/jlog.cljc
 span sha256:4500fdc2b49990c8c4ca131f20fe8b04ec1b22ad84cf406a23bb9493c051c1a6 566
 module meta meta.wasm sha256:33f61ee5f0683c25127229d8e0133b048c5814acb450e084f33ec416cf1a5d69 1055 kind=0
 module fn fn.wasm sha256:96418ab0df30dd5f23a13abfaa0cfef3bcd82b67e1e429d6854aba8b41e6b3e9 474 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:b4e014b23a430a16f9d8643fc89c7bb9f6f449d1dc4fb079501659ac5977ed56 1775 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:ec353cb4f1dc3345f8cc9e5594f0efccf72357d097d70a67937007edc85a2e9f 1807 kind=1 arity=66
 leaf meta 0 "eve.jlog/encode-anchor-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn.1 15 "eve.jlog/RID_TAG"
 leaf fn.1 16 "first"
 leaf fn.1 17 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

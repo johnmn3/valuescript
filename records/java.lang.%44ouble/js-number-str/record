@@ -3,7 +3,7 @@ name java.lang.Double/js-number-str
 source src/java/lang/Double.vs
 span sha256:52ca9046899a90c65f0f4a9e4b4ae421f002339bbaf1fc6bfdc0dad185b992b8 853
 order 1000000
-module fn fn.wasm sha256:571e525d5839ad2612c1f5116242ceb097e64d8b312f66dd81e760a288401550 4580 kind=1 arity=65
+module fn fn.wasm sha256:a84ab1a8ca21f4865b0be0495bf03aee8fc85f6914788890d496e0ae6672d685 4604 kind=1 arity=65
 leaf fn 0 "less-than"
 leaf fn 1 "str"
 leaf fn 2 "e"
@@ -28,4 +28,4 @@ leaf fn 20 "repeat"
 leaf fn 21 "apply"
 leaf fn 22 "0."
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

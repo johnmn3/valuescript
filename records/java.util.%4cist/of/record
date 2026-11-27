@@ -4,7 +4,7 @@ source src/java/util/List.vs
 span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
 order 1000000
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:f110bcd5b2dd27af5d7921e34c818d7f56fc53970ad7b9a475e48e0f8422276a 1838 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:012ffe9f449e0c0df6a2afc2dcbf9643a5d482394033c8c82499e410fe1e7de7 1886 kind=1 arity=65
 leaf fn.1 0 "map?"
 leaf fn.1 1 "vector?"
 leaf fn.1 2 "seq?"
@@ -21,4 +21,4 @@ leaf fn.1 12 "throw-error"
 leaf fn.1 13 "next"
 leaf fn.1 14 "vec"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

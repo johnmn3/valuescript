@@ -2,7 +2,7 @@ vs-record 1
 name clo-a040507e6fc94afe
 source src/java/util/concurrent/ConcurrentHashMap.vs
 span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
-module clo-a040507e6fc94afe clo-a040507e6fc94afe.wasm sha256:ba9ae3f27597578131ef4378cdcca9b5a42bb824eab4f31d98ebbefbbea0246c 3513 kind=1 cid=clo-a040507e6fc94afe capc=0 argc=1 arity=65
+module clo-a040507e6fc94afe clo-a040507e6fc94afe.wasm sha256:460b417602ecf702c896e617cafde6d8ef5101a3cf80d838237630af05fa3599 3537 kind=1 cid=clo-a040507e6fc94afe capc=0 argc=1 arity=65
 leaf clo-a040507e6fc94afe 0 "number?"
 leaf clo-a040507e6fc94afe 1 "\x02:vs-type"
 leaf clo-a040507e6fc94afe 2 "java.lang.IllegalArgumentException"
@@ -47,4 +47,4 @@ leaf clo-a040507e6fc94afe 40 "put"
 leaf clo-a040507e6fc94afe 41 "second"
 leaf clo-a040507e6fc94afe 42 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

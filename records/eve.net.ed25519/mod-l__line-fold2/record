@@ -1,0 +1,19 @@
+vs-record 1
+name eve.net.ed25519/mod-l__line-fold2
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
+order 1000000
+module fn fn.wasm sha256:f5bc2310d2f3e268391556e0361c31c65039a066bc88233e1d1c51fbde6747f6 4108 kind=1 arity=67
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-addr"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-dec"
+leaf fn 7 "vs.core/bw-view"
+leaf fn 8 "conj!"
+leaf fn 9 "reduced?"
+leaf fn 10 "unreduced"
+layout value collection
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -22,8 +22,6 @@ b0+1191 2 8 13 8 30
 b0+1287 2 3 11 30 30 cond
 b0+1289 2 8 31 8 59 vs.jit-wasm/emit-wat-local
 b0+1416 2 3 11 30 30 cond
-b0+1417 2 9 13 9 30
-b0+1513 2 3 11 30 30 cond
 b0+1515 2 9 31 9 61 vs.jit-wasm/emit-wat-var-ref
 b0+1519 2 3 11 30 30 cond
 b0+1520 2 10 13 10 30

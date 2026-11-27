@@ -3,7 +3,7 @@ name vs.interop/-java-hash
 source src/vs/interop.vs
 span sha256:9332f2288a8b10579d046e8ad93e33fa97527c2c9a671686a887f0fc2e247ec6 921
 order 1000000
-module fn fn.wasm sha256:fd26591c897d698ecdb54c89e2bdac4a89e3d48bdb282e3e14c00f28d53edf37 1758 kind=1 arity=65
+module fn fn.wasm sha256:6c7998b26791771fdf8047d638442b5307a5cd262d153b2e5c235f7b266474e7 1766 kind=1 arity=65
 leaf fn 0 "boolean?"
 leaf fn 1 "keyword?"
 leaf fn 2 "symbol?"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.core/num-integer?"
 leaf fn 11 "less-than"
 leaf fn 12 "number-negative?"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

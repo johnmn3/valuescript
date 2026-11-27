@@ -3,7 +3,7 @@ name java.util.AbstractMap/-del
 source src/java/util/AbstractMap.vs
 span sha256:4656dbc275d4f23ccbf95d3769729496ccadf37d6298f46c87d0e27c0bfd93ef 361
 order 1000000
-module fn fn.wasm sha256:5fb430591a49045c729708daae49ebf47effefd217f537049934a5f393a67c8e 2719 kind=1 arity=66
+module fn fn.wasm sha256:476b3465f6619db7c6c2828ce23d57d69d04c69c599d1edbd4cea7dd23aaab7c 2727 kind=1 arity=66
 leaf fn 0 "\x02:sorted"
 leaf fn 1 "get"
 leaf fn 2 "true?"
@@ -35,4 +35,4 @@ leaf fn 27 "\x02:ks"
 leaf fn 28 "clo-0e0b72a90fafc72b"
 leaf fn 29 "remove"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

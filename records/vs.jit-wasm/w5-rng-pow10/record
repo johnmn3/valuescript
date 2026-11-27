@@ -6,4 +6,4 @@ module fn fn.wasm sha256:1669985f60ab4c0e5f80c54b34ae38182ec78dacf078d0d96e96c24
 leaf fn 0 "less-than"
 leaf fn 1 "greater-than"
 layout value
-minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

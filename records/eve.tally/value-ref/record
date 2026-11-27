@@ -3,7 +3,7 @@ name eve.tally/value-ref
 source vendor/eve/src/eve/tally.cljc
 span sha256:6b6b59d170491fd4d3dc4e1354abaea9cc0ef7d87d4d0a62a5a472e508bcee4c 497
 module meta meta.wasm sha256:7d058612b079955c2207368c4e58f4855c6e046752ba3587cede38c77fbb3960 975 kind=0
-module fn fn.wasm sha256:103323b7a590c72486fe357fa2b740f8c285db0df7eefa9499555317a790b095 13197 kind=1 arity=68
+module fn fn.wasm sha256:05dfcbd35392f225495de7ae7d9f74dac87a0fc34751d0523e6043d0f5649f19 13048 kind=1 arity=68
 leaf meta 0 "eve.tally/value-ref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,13 +41,13 @@ leaf fn 13 "vs.core/num-le"
 leaf fn 14 "\x02:varray"
 leaf fn 15 "\x02:frozen"
 leaf fn 16 "\x02:deftype"
-leaf fn 17 "vs.core/num-bnot"
-leaf fn 18 "mmap/load-i32"
-leaf fn 19 "mmap/i32"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 21 "identity"
+leaf fn 17 "mmap/load-i32"
+leaf fn 18 "mmap/i32"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 20 "identity"
+leaf fn 21 "vs.core/num-bnot"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/tag-kind
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

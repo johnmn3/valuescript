@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-gensym-form!
 source src/vs/core.vs
 span sha256:23748493cf6e228123728d72fd1cf1eb2bfa669ef0a927139d968cb4197a52c3 110
-order 1000000
 module fn fn.wasm sha256:5ec3e1b5da1e657496af99bf763f278a903c38b7a4d8581fab3c41255866bfbf 758 kind=1
 leaf fn 0 " vs-gensym-k"
 leaf fn 1 "vs.core/rt-var-find"
@@ -12,5 +11,7 @@ leaf fn 4 "vs.core/rt-var-put-absent!"
 leaf fn 5 "vs.core/rt-atom-write!"
 leaf fn 6 " vs-gensym-tag"
 leaf fn 7 "vs.core/rt-nil"
+inline vs.core/prog-h-gsym-k
+inline vs.core/prog-h-gsym-tag
 layout value
-minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

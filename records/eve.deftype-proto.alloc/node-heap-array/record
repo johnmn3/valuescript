@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/node-heap-array
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:5bdb559f6564b36684d14b0d596ef4dc8d6c5428d887e9fd5baa8fc85aed11c8 258
 module meta meta.wasm sha256:24d7a8ececa62dae916da822d361a15e01edb1ed3e78470bd1e767a6ae0c0e1c 1005 kind=0
-module fn fn.wasm sha256:73d18c8d031a923f57e6589c423821edf35fe50b3de9ba2514216ae3402c2c44 3572 kind=1 arity=66
+module fn fn.wasm sha256:244d45e3b31fe46fae21d7a4b47e7e6c1eda20b873704892db1a2d74516c5166 3692 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/node-heap-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 20 "vs.core/num-long"
 inline eve.deftype-proto.alloc/node-ctx*
 inline eve.deftype-proto.alloc/node-heap-bytes
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

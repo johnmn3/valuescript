@@ -5,7 +5,7 @@ span sha256:c8104966244caf5c8bad618133f7a65f7686364087aed2b3918de314f73c7fac 369
 module meta meta.wasm sha256:408bd1467bf2f43f066992bf52f5e67958f7335cdb966a9436c36ef92c0c65db 889 kind=0
 module value value.wasm sha256:ee9776baf1c79ec3d6e602b5764d5e53dbd35ca4f87152a79c969d50f7cc11b9 466 kind=2
 module meta.1 meta.1.wasm sha256:ae5ebb3cad1a274dafc93376130467d91c09d51da64964a9bef7a4240ef3d24a 680 kind=0
-module fn fn.wasm sha256:30bda223e700af929d7c7e0dd5964732580e06d4d9b5c807036839715f240905 3252 kind=1 arity=66
+module fn fn.wasm sha256:00ef0acc7eba0e7b1a516da753d05a4ac855f45cdaed1fcd82dadf4fb1adeec0 3300 kind=1 arity=66
 leaf meta 0 "eve.guard/wrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ inline eve.guard/LazyColl--vs-new
 inline eve.guard/LazyMap--vs-new
 inline vs.interop/instance-of?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

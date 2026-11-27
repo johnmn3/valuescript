@@ -3,7 +3,7 @@ name eve.flat.chunk/write-keys-node!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9948cc33ea5c17c7c00d615fba67d28c05885c88a1ca74f87f87d0eaa8f1eb00 509
 module meta meta.wasm sha256:99904f4f99b7141d98be2f1ffead4a5683d98119acbfee860684ba96d994c177 1014 kind=0
-module fn fn.wasm sha256:bc1f8badce367a42d494db17e90101c91d112e548548b0c0726b81577c92a3c8 4796 kind=1 arity=67
+module fn fn.wasm sha256:ef98538633b04db8fbc6a57abe44bc5be81116b34e7114b68ff046fdb23f4b79 4846 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-keys-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

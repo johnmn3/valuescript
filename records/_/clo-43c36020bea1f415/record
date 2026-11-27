@@ -2,7 +2,7 @@ vs-record 1
 name clo-43c36020bea1f415
 source src/java/lang/Object.vs
 span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
-module clo-43c36020bea1f415 clo-43c36020bea1f415.wasm sha256:bf54832d96e6cfaafd273b9254624ed59e99646ac82b61754ee1f5fed6c7d0e2 1355 kind=1 cid=clo-43c36020bea1f415 capc=0 argc=2 arity=66
+module clo-43c36020bea1f415 clo-43c36020bea1f415.wasm sha256:f805887643724140e0fc2725c93d0fb8d30211de59fbb682fe1772a8440bfc51 1379 kind=1 cid=clo-43c36020bea1f415 capc=0 argc=2 arity=66
 leaf clo-43c36020bea1f415 0 "map?"
 leaf clo-43c36020bea1f415 1 "\x02:vs-type"
 leaf clo-43c36020bea1f415 2 "get"
@@ -15,4 +15,4 @@ leaf clo-43c36020bea1f415 8 "empty?"
 leaf clo-43c36020bea1f415 9 "first"
 leaf clo-43c36020bea1f415 10 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

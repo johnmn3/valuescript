@@ -2,7 +2,7 @@ vs-record 1
 name clo-bd7061a1ae7da6a9
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a691f5cab511af977e7afee811a3023b19d186ae21444bda770f85d962bb95b6 705
-module clo-bd7061a1ae7da6a9 clo-bd7061a1ae7da6a9.wasm sha256:438eedb37f73e1099476f4158b6f444510e272ad54a6902309d62fb7306f2272 7797 kind=1 cid=clo-bd7061a1ae7da6a9 capc=4 argc=3 arity=71
+module clo-bd7061a1ae7da6a9 clo-bd7061a1ae7da6a9.wasm sha256:06de7bceaf245dfe671afab5d57c755686bd759d17a1df93404f5fe846e94b34 7151 kind=1 cid=clo-bd7061a1ae7da6a9 capc=4 argc=3 arity=71
 leaf clo-bd7061a1ae7da6a9 0 "vec"
 leaf clo-bd7061a1ae7da6a9 1 "vs.core/num-equals"
 leaf clo-bd7061a1ae7da6a9 2 "eve.net.bignum/from-bytes-be"
@@ -12,13 +12,12 @@ leaf clo-bd7061a1ae7da6a9 5 "vs.core/num-dec"
 leaf clo-bd7061a1ae7da6a9 6 "nth"
 leaf clo-bd7061a1ae7da6a9 7 "vs.core/num-lt"
 leaf clo-bd7061a1ae7da6a9 8 "vs.core/num-gt"
-leaf clo-bd7061a1ae7da6a9 9 "vs.core/num-neg?"
-leaf clo-bd7061a1ae7da6a9 10 "eve.net.bignum/divmod"
-leaf clo-bd7061a1ae7da6a9 11 "second"
-leaf clo-bd7061a1ae7da6a9 12 "eve.net.bignum/modmul-limbs"
-leaf clo-bd7061a1ae7da6a9 13 "eve.net.bignum/to-bytes-be"
-leaf clo-bd7061a1ae7da6a9 14 "eve.net.bignum/mont-ctx"
-leaf clo-bd7061a1ae7da6a9 15 "\x02:n"
-leaf clo-bd7061a1ae7da6a9 16 "get"
+leaf clo-bd7061a1ae7da6a9 9 "eve.net.bignum/divmod"
+leaf clo-bd7061a1ae7da6a9 10 "second"
+leaf clo-bd7061a1ae7da6a9 11 "eve.net.bignum/modmul-limbs"
+leaf clo-bd7061a1ae7da6a9 12 "eve.net.bignum/to-bytes-be"
+leaf clo-bd7061a1ae7da6a9 13 "eve.net.bignum/mont-ctx"
+leaf clo-bd7061a1ae7da6a9 14 "\x02:n"
+leaf clo-bd7061a1ae7da6a9 15 "get"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

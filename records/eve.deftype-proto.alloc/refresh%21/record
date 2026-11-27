@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/refresh!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:834662091aec50eaf33de6bfd23c19904e7dd826d8b779b1e9316c6fdee996dc 261
 module meta meta.wasm sha256:dfaee4811382657c5458efa1bcff8e6c83147ae03002fbf0e357ede195177e48 865 kind=0
-module fn fn.wasm sha256:4a8113b81e3ac2a79fbfd87ddfc5ec83965db6a6d78163377e570eb3a5b7d5f1 3623 kind=1 arity=65
+module fn fn.wasm sha256:672cdae2d2b9a82dc891d14b7d36051495da8709c15009e8d3c21024990392c6 3671 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/refresh!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ leaf fn 46 "eve.deftype-proto.alloc/refresh-jvm-slab-regions!"
 inline eve.deftype-proto.alloc/domain-root
 inline eve.deftype-proto.alloc/host-op
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

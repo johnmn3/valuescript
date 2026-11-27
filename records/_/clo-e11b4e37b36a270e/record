@@ -6,4 +6,4 @@ module clo-e11b4e37b36a270e clo-e11b4e37b36a270e.wasm sha256:d253b6fc38c1f5dba94
 leaf clo-e11b4e37b36a270e 0 "seq"
 leaf clo-e11b4e37b36a270e 1 "pop"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.coll/pr-sequential-writer
 source vendor/eve/src/eve/coll.cljc
 span sha256:f5c2275e5968e242d1d8bb929235350b66b9440ea5117900e4da9133e772db2b 577
 module meta meta.wasm sha256:ef604ddbd67a919130c062a888fcef6aa61ef0a9042b84d216c797839bc07882 1044 kind=0
-module fn fn.wasm sha256:142389ff6fd88160b7723f140fb7183c03712e6d6a85469f99a71a8cccadd9ba 2636 kind=1 arity=71
+module fn fn.wasm sha256:00a4aaaf908018d3d48d7baf14441813d97a321e313b984d6005ba5abff10d15 2686 kind=1 arity=71
 leaf meta 0 "eve.coll/pr-sequential-writer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

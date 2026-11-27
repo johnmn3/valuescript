@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/allocated?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:76478587184d315f474fab067847c80fd11b7f34319bb8444e30750a5e13cc20 327
 module meta meta.wasm sha256:c5fc8fa3fb906e08baff8732d62e15303ca9d9006467b67717a3a9b5aa13292f 918 kind=0
-module fn fn.wasm sha256:b5f43e09a4e184e1f4b8d1720cc798316f7f7fc7e8b706cb4dbd8b000a4a186c 12438 kind=1 arity=66
+module fn fn.wasm sha256:29b41a7d09770ee88a906b60043a3f34e82cfc3016be86a4aa10d616625e5122 12582 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/allocated?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -94,4 +94,4 @@ inline eve.deftype-proto.alloc/ctx-allocated?
 inline eve.deftype-proto.alloc/domain-root
 inline eve.slab-io/domain-ctx
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

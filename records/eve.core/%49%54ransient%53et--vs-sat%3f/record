@@ -3,7 +3,7 @@ name eve.core/ITransientSet--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ca2695e72bcadf35e5b6045ad67ecc8bbd0a8b17a0f913bd0b0cb5c687de2019 49
 order 1000000
-module fn fn.wasm sha256:ed256ef60b4306c0cc5aef3ebd7f792795a169b9dd6d7dfd7d869b3f9805bc70 2851 kind=1 arity=65
+module fn fn.wasm sha256:e694e71c93b74887abe11cc6cc4d56e81134e452e0d29161123034162f26705d 2875 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

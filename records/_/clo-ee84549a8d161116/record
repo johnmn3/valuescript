@@ -2,7 +2,7 @@ vs-record 1
 name clo-ee84549a8d161116
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-module clo-ee84549a8d161116 clo-ee84549a8d161116.wasm sha256:dd47b2d72e2af1f71deb73c3741069583d523322d6ba42f624be293e20d9b129 2981 kind=1 cid=clo-ee84549a8d161116 capc=0 argc=2 arity=66
+module clo-ee84549a8d161116 clo-ee84549a8d161116.wasm sha256:0ac5769759cc0a35a4f2eb52e1430857f47f93caebdb31ea9254c2f1309c20bf 2997 kind=1 cid=clo-ee84549a8d161116 capc=0 argc=2 arity=66
 leaf clo-ee84549a8d161116 0 "vs.core/num-integer?"
 leaf clo-ee84549a8d161116 1 "\x02:state"
 leaf clo-ee84549a8d161116 2 "get"
@@ -40,4 +40,4 @@ leaf clo-ee84549a8d161116 33 "vs.core/prog-h-state-swap-stmt4"
 leaf clo-ee84549a8d161116 34 "values-equal"
 leaf clo-ee84549a8d161116 35 "true?"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name java.util.Random/-sqrt
 source src/java/util/Random.vs
 span sha256:8256e085b5ba59383650aa1bd64df4d74d8e51754c49768927d0fa28e08832ca 604
 order 1000000
-module fn fn.wasm sha256:3c57e005402562f7c01517d67a35f93d02170a98d2e7f95f6146428d91aef405 3504 kind=1 arity=65
+module fn fn.wasm sha256:68937c0560f42a036df385cb59ec4393398bdae4818f5504f9ccf754e5fe61fb 3576 kind=1 arity=65
 leaf fn 0 "mod"
 leaf fn 1 "values-equal"
 leaf fn 2 "quot"
@@ -12,4 +12,4 @@ leaf fn 4 "first"
 leaf fn 5 "second"
 leaf fn 6 "vs.core/rt-drop-own"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

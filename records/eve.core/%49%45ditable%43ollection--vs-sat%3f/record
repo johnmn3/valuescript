@@ -3,7 +3,7 @@ name eve.core/IEditableCollection--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:52e175adc626d680799d2854d8c0e5669e4519844f0465bee6fb8747f886de66 56
 order 1000000
-module fn fn.wasm sha256:131faa89149c051cfb1fe8ee0ae4094fd9b470359788c1a1a4ff846ea7ea315b 2857 kind=1 arity=65
+module fn fn.wasm sha256:b5b5e32e42df98d41fa6f7a00b53dcee298dc836c6e5020a6cf344f36ac701d8 2881 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

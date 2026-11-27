@@ -3,7 +3,7 @@ name eve.flat.chunk/write-symtab!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ce3234e9d12db84591c08ab67a3e24058c77a1609743b287819e4ed6ac6f4f8d 700
 module meta meta.wasm sha256:6f7abed1e2ed60e709da6cda6bb1f36c02566e9bf64a7c431c9b108d5b4f8d21 828 kind=0
-module fn fn.wasm sha256:2c4a4edb78b877355c217086f5c62f1cb6fbd6b15f7f74323b8178448fcef3c3 22927 kind=1 arity=67
+module fn fn.wasm sha256:a7298753fc7054db1f1e859b77c3308e7155e408591296ce3db564631e2d621e 22983 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-symtab!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-seek
 inline eve.flat.chunk/byte-len
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

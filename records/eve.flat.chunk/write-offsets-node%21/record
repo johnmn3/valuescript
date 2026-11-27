@@ -3,7 +3,7 @@ name eve.flat.chunk/write-offsets-node!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:84ee5e60adbc3e0e5ec5843ece30c47bc3f3b6c560094a2f0512c0f612fa36af 324
 module meta meta.wasm sha256:affec9a51d2ca7af4280949eba956c8dac39bfa4619d1113523afbdefafbbe0d 1120 kind=0
-module fn fn.wasm sha256:c5960060e2b936a9a7d03a029a58181c18c2271d6dfda18f53c0ba9b7c970ff8 9385 kind=1 arity=68
+module fn fn.wasm sha256:45238f7ee4e62b6ed6d9f31f90e27ce1117a59eb7f8fb0e4f6143fdee094fb7b 9502 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-offsets-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ inline eve.flat-io/buf-off
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

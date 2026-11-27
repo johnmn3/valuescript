@@ -3,11 +3,11 @@ name vs.interop/subclass?
 source src/vs/interop.vs
 span sha256:f84b5bf6e923f8b272308f49968733776d4b7dbdd103fc6cdab33a1435248347 296
 order 1000000
-module fn fn.wasm sha256:4eecf41af38968d43d7cad097fe61ebc9fdbca292f1d1e11e9b0ec7b37c3ccdb 899 kind=1 arity=66
+module fn fn.wasm sha256:255ac8d63298bb6d27171ed69dcd6cb1cd037d4cc0c2dcab5e16282d312963ec 923 kind=1 arity=66
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.interop/linearize"
 leaf fn 2 "empty?"
 leaf fn 3 "first"
 leaf fn 4 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.hamt-util/merge-accs
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:77bb713193528b514cf71a4a311e1c2fc9286f676ffed7198e660153c7dec6fc 717
 module meta meta.wasm sha256:01c62dd9ad02269383e4862d0a91e23f2f13e9919712ed863253bbd0faf3c05e 827 kind=0
-module fn fn.wasm sha256:2cecd9b443f8d5bfaabb2f8ae1ff62015c0dbb43a665fbc3113376bc2ee7bad0 34133 kind=1 arity=67
+module fn fn.wasm sha256:b16bbfdd960046edce0a3bdec320590a36e0d4f5080a244011016c58cef53921 38165 kind=1 arity=67
 leaf meta 0 "eve.hamt-util/merge-accs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ inline eve.hamt-util/mul128-fold64
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

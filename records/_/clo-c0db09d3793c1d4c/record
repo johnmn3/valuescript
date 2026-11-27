@@ -2,7 +2,7 @@ vs-record 1
 name clo-c0db09d3793c1d4c
 source vendor/eve/src/eve/mem.cljc
 span sha256:1bc9d17a54ecf1d565cd7a037085d33b11160efac65d130e7135fbb4ace6eb99 642
-module clo-c0db09d3793c1d4c clo-c0db09d3793c1d4c.wasm sha256:415968480ae85806967eef2b69cf6af0d49d6968f0f43a9a862f4c55f284d9e7 10781 kind=1 cid=clo-c0db09d3793c1d4c capc=0 argc=4 arity=68
+module clo-c0db09d3793c1d4c clo-c0db09d3793c1d4c.wasm sha256:2a52768ef49ca98c2d8a3928df0d64ee2dca2330e4cf11defb6d46082496f1bd 10829 kind=1 cid=clo-c0db09d3793c1d4c capc=0 argc=4 arity=68
 leaf clo-c0db09d3793c1d4c 0 "eve.mem/fill-chunk-slots"
 leaf clo-c0db09d3793c1d4c 1 "lookup-value"
 leaf clo-c0db09d3793c1d4c 2 "vs.core/num-min"
@@ -24,4 +24,4 @@ leaf clo-c0db09d3793c1d4c 17 "vs.core/rt-ptab-call3"
 leaf clo-c0db09d3793c1d4c 18 "vs.core/num-equals"
 leaf clo-c0db09d3793c1d4c 19 "vs.core/num-pos?"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

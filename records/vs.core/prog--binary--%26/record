@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--binary--&
 source src/vs/core.vs
 span sha256:6deeee7fff0e09ccf6feaa570d7dd3b2e37d4f2943c9e6b0bfc04a0a8d959a89 178
-module fn fn.wasm sha256:b5b6b638ea7d636f4455c12d0c964a62e2813ece744aae538e036cf3a4ad4e5d 1088 kind=1
+module fn fn.wasm sha256:665fcdeb2b5635442d23add36bbbd886078801e1bd9b3c7766f0a63125d79e95 1112 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-seqat"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.core/rt-bytes"
 leaf fn 11 "vs.core/rt-bin-of"
 inline vs.core/prog-h-bin-piece
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

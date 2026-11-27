@@ -2,7 +2,7 @@ vs-record 1
 name clo-b9cb576715a10a18
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:cff625412e803b356b5d12457eae3ba6c4513eaeb904202c187d6d70571395ef 303
-module clo-b9cb576715a10a18 clo-b9cb576715a10a18.wasm sha256:21e31203d87632c48f315484331a203edbafdd8f7e2b155eb680701fd7a89fd7 990 kind=1 cid=clo-b9cb576715a10a18 capc=1 argc=0 arity=65
+module clo-b9cb576715a10a18 clo-b9cb576715a10a18.wasm sha256:6085329839212495dd34f3aabfde211849ae24113ac6c9f4dff7fd246cbbc9e8 1014 kind=1 cid=clo-b9cb576715a10a18 capc=1 argc=0 arity=65
 leaf clo-b9cb576715a10a18 0 "seq"
 leaf clo-b9cb576715a10a18 1 "identity"
 leaf clo-b9cb576715a10a18 2 "first"
@@ -12,4 +12,4 @@ leaf clo-b9cb576715a10a18 5 "clo-3be1fb22ec405e36"
 leaf clo-b9cb576715a10a18 6 "eve.thread.fold/emit"
 leaf clo-b9cb576715a10a18 7 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -2,7 +2,7 @@ vs-record 1
 name vs.ir/vs-emit-children
 source src/vs/ir.vs
 span sha256:73f63e661e512e136ed7593f2cac8b7bd59899d401f42f71a748c8b43e1f69e5 90
-module fn fn.wasm sha256:e6a1262105532de8789a0c27002817a26cd4a6e66e0abe6629fc5e08dcfe800b 803 kind=1
+module fn fn.wasm sha256:cb950650ad2ae3de8c32b724c02cbceabf07a797bf8f8979094fe97e04bc1e23 827 kind=1
 module clo-77877814decb7f00 clo-77877814decb7f00.wasm sha256:53e2728acc8ea313a153815dfa9c6b46cc035305c0cfeffdab1f6798427564d2 353 kind=1 cid=clo-77877814decb7f00 capc=0 argc=1
 leaf fn 0 "clo-77877814decb7f00"
 leaf fn 1 "vs.ir/reader-accum-new"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.ir/ir-refs-vec"
 leaf clo-77877814decb7f00 0 "vs.ir/vs-emit-ir-inner"
 inline vs.ir/map-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

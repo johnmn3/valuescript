@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/rung-size
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:7afb42bf91bcb3d842fb0a39264f2c81636bf2b0bfaf7d137cfed92d9aa5acea 153
 module meta meta.wasm sha256:565dadbdfea5827aa3f1f0b24c439944dc345c3d07dab066ad86aa902c2ebb9d 950 kind=0
-module fn fn.wasm sha256:2505fde401e7e5880f1792b577c6201d72154c9d558f2460b8b86c55e4ff377e 1856 kind=1 arity=65
+module fn fn.wasm sha256:4831fb5558dcc3b9f46f092d11395ff255e5eba1bb23fb28be424e5efb13bf6c 1880 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.coalesc/rung-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-mul"
 leaf fn 6 "vs.core/num-ulong"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

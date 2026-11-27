@@ -7,4 +7,4 @@ module fn fn.wasm sha256:2242e4954fdc19e3ed0f9a743f5aae7bdf6b9908c7497a987a0de5f
 leaf fn 0 "\x01clojure.core\x00volatile!"
 leaf fn 1 "list"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

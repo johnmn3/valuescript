@@ -2,7 +2,7 @@ vs-record 1
 name clo-669bda1da7c4a4d7
 source src/java/lang/Object.vs
 span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
-module clo-669bda1da7c4a4d7 clo-669bda1da7c4a4d7.wasm sha256:cfd6b33471f14707bb70d788c7efab442112282987abbdaa2835926f341d7244 1790 kind=1 cid=clo-669bda1da7c4a4d7 capc=0 argc=2 arity=66
+module clo-669bda1da7c4a4d7 clo-669bda1da7c4a4d7.wasm sha256:30e557e92274b50b36b3eafa7d162e11e09162abe6725415c6a261ce10651773 1814 kind=1 cid=clo-669bda1da7c4a4d7 capc=0 argc=2 arity=66
 leaf clo-669bda1da7c4a4d7 0 "map?"
 leaf clo-669bda1da7c4a4d7 1 "\x02:vs-type"
 leaf clo-669bda1da7c4a4d7 2 "get"
@@ -23,4 +23,4 @@ leaf clo-669bda1da7c4a4d7 16 "\x02:cause"
 leaf clo-669bda1da7c4a4d7 17 "vs.core/rt-kvmap-own"
 leaf clo-669bda1da7c4a4d7 18 "throw-error"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

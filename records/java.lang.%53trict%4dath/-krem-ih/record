@@ -3,7 +3,7 @@ name java.lang.StrictMath/-krem-ih
 source src/java/lang/StrictMath.vs
 span sha256:36ead15463a2e2f813a41723023e7453cfad9c10d46fc270cbfadd98f7ac7044 1364
 order 1000000
-module fn fn.wasm sha256:73a2edeb32d17b7fe579cc5249cb4ddbac4679454f67aaa6c6d9f58d11f0be69 5448 kind=1 arity=69
+module fn fn.wasm sha256:401e1d1b1b5671915e56dd1e85c9cf90d3d7588c008283d30189cec429557210 5472 kind=1 arity=69
 leaf fn 0 "nth"
 leaf fn 1 "assoc"
 leaf fn 2 "values-equal"
@@ -15,4 +15,4 @@ leaf fn 7 "java.lang.StrictMath/-pow2"
 leaf fn 8 "java.lang.StrictMath/-nz"
 leaf fn 9 "lookup-value"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

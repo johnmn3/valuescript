@@ -3,7 +3,7 @@ name eve.flat.chunk/set-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a4476d4323a7d42c13c8dd48851aa9d5f9b0cc9f4ef94ba942c91b2cf58cdc53 169
 module meta meta.wasm sha256:090b0d61cd7f553e8e9549f9c366fb48fa447b6d57465c2f64b9796a7d5ce851 1007 kind=0
-module fn fn.wasm sha256:13485231cdc4c2b4e306164de675462e995414eafe0a38c1afc8378a0a379024 8429 kind=1 arity=66
+module fn fn.wasm sha256:7e0cfe272b651eb9e7ca7f53fe7278e524fa08ff7d5662e7c8e8df0b5101e193 8205 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/set-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 14 "identity"
 inline eve.flat-io/varint
 inline eve.flat.chunk/off-at
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

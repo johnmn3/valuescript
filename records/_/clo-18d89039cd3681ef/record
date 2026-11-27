@@ -2,7 +2,7 @@ vs-record 1
 name clo-18d89039cd3681ef
 source vendor/eve/src/eve/digest.cljc
 span sha256:5a5454ebd469c0859be4250146c2fe19e4c1ad92db4407f6a5b520b5afa8ec60 1172
-module clo-18d89039cd3681ef clo-18d89039cd3681ef.wasm sha256:ac13e4c3103fafe15648b1cd00cfb3f683714e739282fdf88c1b010cd03c342e 30072 kind=1 cid=clo-18d89039cd3681ef capc=2 argc=0 arity=66
+module clo-18d89039cd3681ef clo-18d89039cd3681ef.wasm sha256:9f4824829d58ebe110c3017c1a01a484321b4c6bc4150cbdf318a65b5d30c0fd 30176 kind=1 cid=clo-18d89039cd3681ef capc=2 argc=0 arity=66
 leaf clo-18d89039cd3681ef 0 "eve.deftype-proto.alloc/sio-root"
 leaf clo-18d89039cd3681ef 1 "vs.core/prog-h-vs-type"
 leaf clo-18d89039cd3681ef 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -84,4 +84,4 @@ leaf clo-18d89039cd3681ef 77 "vs.core/rt-drop-own"
 leaf clo-18d89039cd3681ef 78 "eve.deftype-proto.alloc/ctx-free!"
 leaf clo-18d89039cd3681ef 79 "eve.deftype-proto.alloc/-sio-free!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

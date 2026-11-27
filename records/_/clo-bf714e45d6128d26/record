@@ -6,4 +6,4 @@ module clo-bf714e45d6128d26 clo-bf714e45d6128d26.wasm sha256:4b947a7867e65337e86
 leaf clo-bf714e45d6128d26 0 "get"
 leaf clo-bf714e45d6128d26 1 "vs.core/rt-map-entry"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

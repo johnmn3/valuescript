@@ -3,7 +3,7 @@ name eve.flat.sister/plain-value?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:214d10a293f5c18986917f0f9532b66faccf5ac5d13c015ccd2b803058bc2201 370
 module meta meta.wasm sha256:bb516d030a4b99ac4ed69e89a339fb6a8deb92902e2e664ef4734fb1a33ac702 790 kind=0
-module fn fn.wasm sha256:327fe959e1df5fd5289c764dbd17ad39fac9a1cabfcbcecfe927bd2d5e7dc891 3359 kind=1 arity=65
+module fn fn.wasm sha256:284eb5b8d931188fdeeb882138224223fe15da27e5808e73a5c17c2719d1ea81 3383 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/plain-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ inline vs.interop/class-of
 inline vs.interop/instance-of?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

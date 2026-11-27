@@ -3,7 +3,7 @@ name eve.bin/varint-len
 source vendor/eve/src/eve/bin.cljc
 span sha256:f54224f0f14d19021f15b570ba5f2a715b21829c3dcef1ea48cef5fce27632cb 95
 module meta meta.wasm sha256:27d1c3457422c5196fbf32ac6efe685b618d650e0d61109e6fd9cae5817614c4 770 kind=0
-module fn fn.wasm sha256:422f895f0d9371628317dc5e5e6ec293b6df0ec9e361315bdb40b14caf7ee842 1234 kind=1 arity=65
+module fn fn.wasm sha256:1709cfdfaa6684a15244a3005b7ff25cb480f4659932407e632fdb11d2827955 1258 kind=1 arity=65
 leaf meta 0 "eve.bin/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 1 "vs.core/num-inc"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

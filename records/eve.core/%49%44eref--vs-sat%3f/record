@@ -3,7 +3,7 @@ name eve.core/IDeref--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:9485d26a53e3da4e4ca8d94212cd9b0b717d2f2dd3a47679c9aab5d6d7fde702 33
 order 1000000
-module fn fn.wasm sha256:54b2b24c1579cea2c1e12fb32762e32ac560add29532f56f4b8aa995283e4df2 2844 kind=1 arity=65
+module fn fn.wasm sha256:08d062f70a917fb756a26a429691a55431fc2cfd507bf27efb1532891ebce227 2868 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

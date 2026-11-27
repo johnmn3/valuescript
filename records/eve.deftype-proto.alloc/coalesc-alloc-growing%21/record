@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/coalesc-alloc-growing!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:bbf851a2e352ff16cc10f1e293d8747fde5782f26382f45a3a40b069d7bf39c6 2675
 module meta meta.wasm sha256:e8d7efa6b3f090989ae5c3f44caa7463e53f955b9e8faba74a54eda91ac783f2 1317 kind=0
-module fn fn.wasm sha256:fe2b0f323d550334d98b0a1b2a6e0d63e55f5cef30e9e0dcb42d6f04d821475a 10185 kind=1 arity=66
+module fn fn.wasm sha256:eb62adfb6a58bc2c29bd44dc5821730fff1db11d69d5eb56a307cec755f914d0 10209 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/coalesc-alloc-growing!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -79,4 +79,4 @@ inline eve.deftype-proto.alloc/budget-allows?
 inline eve.deftype-proto.alloc/encode-slab-offset
 inline eve.deftype-proto.coalesc/descriptors-exhausted?
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

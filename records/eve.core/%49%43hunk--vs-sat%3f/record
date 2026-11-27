@@ -3,7 +3,7 @@ name eve.core/IChunk--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:71d09f5a2d34abc14d6121e44846a0ea7893fec4b092c6c1e4564f671f69cf50 41
 order 1000000
-module fn fn.wasm sha256:449e0a5dddaf0529822675b2613a7d700685716f197239e4d3948ec73d6b7175 2844 kind=1 arity=65
+module fn fn.wasm sha256:86edfcd35e1eec7051a2b671bb972f70308caba7f9f8b4b65cfbfea1656ca7f1 2868 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

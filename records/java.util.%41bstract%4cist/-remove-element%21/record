@@ -3,7 +3,7 @@ name java.util.AbstractList/-remove-element!
 source src/java/util/AbstractList.vs
 span sha256:69725835b9fa5a65d3e87fd77cb4c4b12e52a54b1b773144b6682fa198e37658 138
 order 1000000
-module fn fn.wasm sha256:275c18b945d28e5a149b18195f78198b359ad7a8f2ed61e445dd5a38a8dbcde2 2066 kind=1 arity=66
+module fn fn.wasm sha256:c0e31f60ff8d36f2c95052a3d9f3dfdd54f231dbdaa588ce3c35bb69a95b70d0 2074 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -30,4 +30,4 @@ leaf fn 22 "vec"
 leaf fn 23 "reset!"
 leaf fn 24 "vs.core/rt-drop-own"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

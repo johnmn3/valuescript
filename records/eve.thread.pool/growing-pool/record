@@ -3,7 +3,7 @@ name eve.thread.pool/growing-pool
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:c4c6e376bd909128b9c3310647f4a38dfba3764c58891ea4a21d8266eb92a0fc 890
 module meta meta.wasm sha256:65439415ae0dcd87441a8d8783a1abe266968b26608ee46559846cf136bd8253 813 kind=0
-module fn fn.wasm sha256:55b3bbad72bfa2199da0a86e416c5d51d9aa8180bf582f889e3988abc9145b80 7127 kind=1 arity=66
+module fn fn.wasm sha256:55ca8b2f19922f7ffcc6a29b8199ffb0e9c32f81a13aacfc0f4ace62182c9661 7143 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/growing-pool"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -129,4 +129,4 @@ inline eve.thread.pool/new-pool
 inline eve.thread.pool/thread-opts
 inline eve.thread.pool/warm-minimum
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

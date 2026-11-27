@@ -3,7 +3,7 @@ name eve.vec/wrap-elem-block!
 source vendor/eve/src/eve/vec.cljc
 span sha256:9754f83104ea92517f1a363b525c5ffe67eaaeab624c947759711cb9c354b9f7 222
 module meta meta.wasm sha256:e379d8ca46a165f2e710c4be2f36cf653a62a4d7ff03922f8f85272435673cc4 927 kind=0
-module fn fn.wasm sha256:a1098a2d345d2d6c5332b0bca1b6fd41e174927b33d720e9245241ac24867e7f 9870 kind=1 arity=66
+module fn fn.wasm sha256:8ae3eff833da2a590c76db91e1b394e7976a309dd3d897508e361d51a4c4c5e0 9169 kind=1 arity=66
 leaf meta 0 "eve.vec/wrap-elem-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,10 +44,10 @@ leaf fn 19 "vs.core/rt-scope-open-mark"
 leaf fn 20 "vs.core/num-lt"
 leaf fn 21 "vs.core/num-double"
 leaf fn 22 "aget"
-leaf fn 23 "mmap/u8!"
-leaf fn 24 "vs.core/num-inc"
-leaf fn 25 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 25 "mmap/u8!"
 inline eve.codec/encode-value
 inline eve.vec/make-value-block!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

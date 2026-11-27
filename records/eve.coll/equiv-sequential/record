@@ -3,7 +3,7 @@ name eve.coll/equiv-sequential
 source vendor/eve/src/eve/coll.cljc
 span sha256:7a89442c16789127105c5018b7d2fe274307642130aaed1665e45f6cbb105e6a 444
 module meta meta.wasm sha256:675bf80371eea9cef3ffa3e65b71125fe3a81758623da5fc9342e2e8b1ac7ea2 864 kind=0
-module fn fn.wasm sha256:48d676bcdd7ee1d3eb392218ccd758e5f42eb463e77518a751bd63c1eefefa45 9806 kind=1 arity=66
+module fn fn.wasm sha256:3137685a578ff99b0c8add806062cbb4065453ce50b3041e3770da6d7e238122 9915 kind=1 arity=66
 leaf meta 0 "eve.coll/equiv-sequential"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,4 +76,4 @@ inline eve.core/next
 inline eve.core/seq
 inline eve.core/sequential?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

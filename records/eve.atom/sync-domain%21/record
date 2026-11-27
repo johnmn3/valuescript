@@ -3,7 +3,7 @@ name eve.atom/sync-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ae3b88df0667121e8c51efaefdf7e4df79b5f44ce7cca2c679e1fa7a2f920f8f 384
 module meta meta.wasm sha256:bf1f61cc3a9ef7482a6daa4ba865b5d4f16f6b1aa1d896cde801e383babee9ed 1164 kind=0
-module fn fn.wasm sha256:e91bcdd32211ebbbeacd39f6427b54be76f7dee616e558bfe7b3919d2fe46426 6147 kind=1 arity=65
+module fn fn.wasm sha256:b07fd6cdfc42a2062bcabd955256a6b4956213a155868431a2dbea7bc273f865 6195 kind=1 arity=65
 leaf meta 0 "eve.atom/sync-domain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,4 +81,4 @@ inline eve.atom/take-unforced!
 inline eve.deftype-proto.alloc/sync-sio!
 inline eve.mem/sync-region!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

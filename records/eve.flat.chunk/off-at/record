@@ -3,7 +3,7 @@ name eve.flat.chunk/off-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5007e88a0f32f4e3a52d961158e488ce251f5acbb250ab7e6cfbced21bcf2b65 79
 module meta meta.wasm sha256:bbf4203e7bb104d34745908de57b30d8599d008f348509e96a45c7a46ff3a297 930 kind=0
-module fn fn.wasm sha256:f07aca36abb47158deb01cc4bf846cbe4aa06df1e27eb7ba13dcf71881bf5311 5514 kind=1 arity=67
+module fn fn.wasm sha256:ae15cdfa8546ea9ab932e604869852a1ef517546cda98f8e6004c608fff6fe4c 5179 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/off-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 6 "vs.core/num-long"
 inline eve.flat-io/u16
 inline eve.flat-io/u32
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -8,4 +8,4 @@ module fn.1 fn.1.wasm sha256:947051bba372a5253e0cd4be691e2db4dcd2eeaf80d1966238a
 leaf fn 0 "vs.core/prog-h-var-intern2"
 leaf fn.1 0 "vs.core/prog-h-var-intern3"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

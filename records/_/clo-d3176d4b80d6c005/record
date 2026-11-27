@@ -2,7 +2,7 @@ vs-record 1
 name clo-d3176d4b80d6c005
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:daeb82f57bd8c0622f82652875d8e1c63b9fecd1cf38ab9ea3ae4b604f2c1255 213
-module clo-d3176d4b80d6c005 clo-d3176d4b80d6c005.wasm sha256:dfb5440d79859283637a114c85886a30e7b975c91ae47b517339db893ea1c3ed 18328 kind=1 cid=clo-d3176d4b80d6c005 capc=1 argc=1 arity=66
+module clo-d3176d4b80d6c005 clo-d3176d4b80d6c005.wasm sha256:4a7fd02a83e0ca4d5d9096ba562454ebde3616a6b9f157457d0dfe0bf8f79a88 20312 kind=1 cid=clo-d3176d4b80d6c005 capc=1 argc=1 arity=66
 leaf clo-d3176d4b80d6c005 0 "nth"
 leaf clo-d3176d4b80d6c005 1 "eve.hamt-util/pow2-table"
 leaf clo-d3176d4b80d6c005 2 "lookup-value"
@@ -22,4 +22,4 @@ leaf clo-d3176d4b80d6c005 15 "eve.hamt-util/mul128"
 leaf clo-d3176d4b80d6c005 16 "second"
 leaf clo-d3176d4b80d6c005 17 "vs.core/num-long"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

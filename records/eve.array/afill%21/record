@@ -5,7 +5,7 @@ span sha256:d69df5bc3f6a9b2e355a494647d5f7b243df4bd496b9dd98c6faeb6aaec078d2 423
 module meta meta.wasm sha256:f2a606aef1d3f8358fd39c80eca00d4513c2bc4a3432851b34e89f95d4b535e7 1110 kind=0
 module fn fn.wasm sha256:97c6c149bd74537df05944f4c9a51ac4e41caf24d1214afa7daf076fff5c75a2 571 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:95ea7ef352e3765f08e3d616eb1361eadc81d068eb23e6ee23d0ed33c94a9a0d 604 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:750eef2d4c950ba024c932c271f96f586ad6b1be56ff4ef7998b2ee2aff05e82 2155 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:300dc75eecff1a18e07614f7c46a9285dd200c152b026780f3b36cc754931e3d 2179 kind=1 arity=68
 leaf meta 0 "eve.array/afill!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ leaf fn.2 17 "vs.core/num-inc"
 inline eve.array/aset!
 inline eve.core/count
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

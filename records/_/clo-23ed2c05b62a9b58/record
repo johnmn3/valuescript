@@ -2,7 +2,7 @@ vs-record 1
 name clo-23ed2c05b62a9b58
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:18975a6b89015320d94022d67192a3defd2cd8298bcffa69b7ed08633f1307c8 138
-module clo-23ed2c05b62a9b58 clo-23ed2c05b62a9b58.wasm sha256:cf5bbca4d6f5a95ca272c290ceb4c709247fd89fc1a92756d25bd17e44d9304f 3496 kind=1 cid=clo-23ed2c05b62a9b58 capc=0 argc=2 arity=66
+module clo-23ed2c05b62a9b58 clo-23ed2c05b62a9b58.wasm sha256:3d4389bf8211ba0e1bb6db9235e32aa335208594878433291cd4518a1c8cd7fb 3520 kind=1 cid=clo-23ed2c05b62a9b58 capc=0 argc=2 arity=66
 leaf clo-23ed2c05b62a9b58 0 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf clo-23ed2c05b62a9b58 1 "eve.deftype-proto.coalesc/RUNG_CHUNK"
 leaf clo-23ed2c05b62a9b58 2 "lookup-value"
@@ -26,4 +26,4 @@ leaf clo-23ed2c05b62a9b58 19 "eve.deftype-proto.alloc/coalesc-rung-alloc-growing
 leaf clo-23ed2c05b62a9b58 20 "vs.core/num-le"
 leaf clo-23ed2c05b62a9b58 21 "vs.core/num-ge"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

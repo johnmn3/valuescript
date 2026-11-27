@@ -3,7 +3,7 @@ name clojure.lang.PersistentArrayMap/createWithCheck
 source src/clojure/lang/PersistentArrayMap.vs
 span sha256:14dd8e3bd05c45061f2e8c1b8c94edb8d7baad3ad7a58a04a1abcb90bc0a621d 427
 order 1000000
-module fn fn.wasm sha256:f2535ecf8c457ecdea8f552f348d80a287d2772f71903b02202e867b9f0c431f 1092 kind=1 arity=65
+module fn fn.wasm sha256:a628360d3f0e55239418dacd7ad20065a5807d3a6455a87f606aca9691e2ecee 1116 kind=1 arity=65
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "count"
@@ -20,4 +20,4 @@ leaf fn 12 "throw-error"
 leaf fn 13 "assoc"
 leaf fn 14 "vs.core/rt-supersede"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

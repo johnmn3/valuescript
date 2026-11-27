@@ -3,7 +3,7 @@ name eve.retire/val-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:ce707fb33aa85160c585dcc5dcb3c7a8228f2aa783e8dbe19de29ac5b81c93ad 543
 module meta meta.wasm sha256:a3a0993c127531f5e4a9ee7d751fd6fe6d564b727531ec057f8daf80eda4b30e 891 kind=0
-module fn fn.wasm sha256:7abdc86a6ffabc673b7b81b433c5c14bb890f32fcbf7078db457057fbb783cdb 13856 kind=1 arity=66
+module fn fn.wasm sha256:e8399b19aa462ee096df1efb36c860e8b482d2ee431a8e98eefccdd4b453237d 13421 kind=1 arity=66
 leaf meta 0 "eve.retire/val-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,20 +30,20 @@ leaf fn 4 "mmap/u8"
 leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 6 "vs.core/num-int"
 leaf fn 7 "vs.core/num-equals"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "mmap/load-i32"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 12 "eve.retire/NIL"
-leaf fn 13 "lookup-value"
-leaf fn 14 "=="
-leaf fn 15 "\x02:map-node"
-leaf fn 16 "\x02:set-node"
-leaf fn 17 "eve.retire/vec-header-children"
-leaf fn 18 "\x02:cell"
-leaf fn 19 "eve.retire/varr-children"
-leaf fn 20 "eve.retire/deftype-children"
+leaf fn 8 "mmap/load-i32"
+leaf fn 9 "mmap/i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "eve.retire/NIL"
+leaf fn 12 "lookup-value"
+leaf fn 13 "=="
+leaf fn 14 "\x02:map-node"
+leaf fn 15 "\x02:set-node"
+leaf fn 16 "eve.retire/vec-header-children"
+leaf fn 17 "\x02:cell"
+leaf fn 18 "eve.retire/varr-children"
+leaf fn 19 "eve.retire/deftype-children"
+leaf fn 20 "vs.core/num-bnot"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

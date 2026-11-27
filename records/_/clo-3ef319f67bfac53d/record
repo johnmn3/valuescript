@@ -4,4 +4,4 @@ source src/java/lang/Throwable.vs
 span sha256:85a9c64ca7a9cadd8a53ff5b5cfa80098a9097fd0d92ef3f3fdf5bd970415855 830
 module clo-3ef319f67bfac53d clo-3ef319f67bfac53d.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 cid=clo-3ef319f67bfac53d capc=0 argc=1 arity=65
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

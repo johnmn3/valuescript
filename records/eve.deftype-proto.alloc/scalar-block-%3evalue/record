@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/scalar-block->value
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:1091303e2f17304c4901a8dfd5574480af7532dfaf471d9fbba3c46496c1b436 266
 module meta meta.wasm sha256:3203b39d79e646ac0fd7384878eafe52c3ec8e9024daaf22546d19752fc895be 886 kind=0
-module fn fn.wasm sha256:fdb86c62f53a38a74d4117b57912db25459ce59d1b7ed6cd2edc46b5602e27c0 6537 kind=1 arity=66
+module fn fn.wasm sha256:7c6e0887c651947b1a5014304a4d5be3bfd3997a01d040875a204ee94e637b18 6633 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/scalar-block->value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ inline eve.deftype-proto.alloc/decode-class-idx
 inline eve.deftype-proto.data/slab-size
 inline eve.slab-io/read-bytes
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

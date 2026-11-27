@@ -2,7 +2,7 @@ vs-record 1
 name clo-c9990a7cfe81630a
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:65bb11dc8216961a13b2c481bf40bfaea16ab4d737618efe7cd47d51be1053c0 308
-module clo-c9990a7cfe81630a clo-c9990a7cfe81630a.wasm sha256:92edaf9d6a8b7c440117bd1e7e6636d2366770a67ac9eacfa66586d406b3fff7 4032 kind=1 cid=clo-c9990a7cfe81630a capc=0 argc=3 arity=67
+module clo-c9990a7cfe81630a clo-c9990a7cfe81630a.wasm sha256:04f0decd46428c2c5c4e4e82bf2b176e60d10b73940bd438ae6ac61f4c5968f3 4104 kind=1 cid=clo-c9990a7cfe81630a capc=0 argc=3 arity=67
 leaf clo-c9990a7cfe81630a 0 "number?"
 leaf clo-c9990a7cfe81630a 1 "vs.core/rt-lng-bits"
 leaf clo-c9990a7cfe81630a 2 "vs.core/num-mul"
@@ -19,4 +19,4 @@ leaf clo-c9990a7cfe81630a 12 "vs.core/num-bnot"
 leaf clo-c9990a7cfe81630a 13 "mmap/i32"
 leaf clo-c9990a7cfe81630a 14 "vs.core/num-lt"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

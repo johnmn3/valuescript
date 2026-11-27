@@ -3,7 +3,7 @@ name eve.obj.impl/read-obj-block
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:949b04b022c7d760b2814ab267c0b8c6630ab6b122a848c3d0a769a7163a3053 315
 module meta meta.wasm sha256:9b4ede6153deb93d61a07664897d707eff4ccba21a2994844bf40f606a8ed0fc 880 kind=0
-module fn fn.wasm sha256:f07ec9b6feab2425c1ae33742f445301b6ca62da7eb45b17bbe138a57d851404 7390 kind=1 arity=66
+module fn fn.wasm sha256:0b0305a5497af49978454141ca6b3e80ec376faa9287086562b21ee72a092d11 7462 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/read-obj-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ leaf fn 41 "mmap/i32"
 inline eve.obj.impl/-obj-parts
 inline eve.obj.impl/obj-from-offset
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -4,7 +4,7 @@ source vendor/eve/src/eve/type_readers.cljc
 span sha256:79656c36ae93da113dfe3efff27f7e240707d849d20d61b1ad68e350bbbcd8ce 499
 module meta meta.wasm sha256:db5e0fc9cd69ecb251e3e4b5105f56ca7b4a6873c719d7d7dc3d5d5ffc1a5135 1036 kind=0
 module fn fn.wasm sha256:d754f1f1c50b847620f09daf1022b11b539cc47fbadcc3517d5446015d9c2c6d 582 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:fef3f94e4ca42454f1e584dc356fdd69c653e2c915251b54b64e6cfb99a72343 822 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:ee38e8c6c60e3b1dbf1540615f016dd4305d33bd13794659151035f78ff7a5ce 830 kind=1 arity=68
 leaf meta 0 "eve.type-readers/write-tagged!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn.1 10 "write"
 leaf fn.1 11 "vs.interop/invoke"
 inline eve.encoding/write!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

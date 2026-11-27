@@ -3,8 +3,8 @@ name java.lang.String/lastIndexOf*
 source src/java/lang/String.vs
 span sha256:4cb5eeddc7c22317ba9838de728aff6f95d3b5dfaec004c73d5f036f4ad47aca 184
 order 1000000
-module fn fn.wasm sha256:560605845f35808206c522eae92febe597622e08ba2b53413ffeb41cd9177ace 3581 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:abf2660e1a8d0558d55bc969d36498d369eafc0f2406da515e2ee35a5490b2b1 3607 kind=1 arity=67
+module fn fn.wasm sha256:79df9d47e9537647ee14d9dd15c92b0652baef7f77d3081957e8ac0c1a54552e 3629 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:a0a43ac1c677d92fcd38f0f06aeae959133aa226d35197e55e2968b7270479bf 3655 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "number?"
 leaf fn 2 "char"
@@ -74,4 +74,4 @@ leaf fn.1 31 "count"
 leaf fn.1 32 "nth"
 leaf fn.1 33 "values-not-equal"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

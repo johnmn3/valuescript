@@ -2,7 +2,7 @@ vs-record 1
 name clo-635f133364649e57
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
-module clo-635f133364649e57 clo-635f133364649e57.wasm sha256:c8a437260725abfded28887ae307dffd5321ff58aff36fe7f8f0ae4d8c4604e4 1432 kind=1 cid=clo-635f133364649e57 capc=0 argc=1 arity=65
+module clo-635f133364649e57 clo-635f133364649e57.wasm sha256:1407ef7ef5732cd9fd282bba88f6cde0bf9febf2653968180a199355fb580c70 1456 kind=1 cid=clo-635f133364649e57 capc=0 argc=1 arity=65
 leaf clo-635f133364649e57 0 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
 leaf clo-635f133364649e57 1 "lookup-value"
 leaf clo-635f133364649e57 2 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
@@ -12,4 +12,4 @@ leaf clo-635f133364649e57 5 "vs.core/num-ulong"
 leaf clo-635f133364649e57 6 "=="
 leaf clo-635f133364649e57 7 "vs.core/num-long"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

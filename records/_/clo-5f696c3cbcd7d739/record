@@ -2,7 +2,7 @@ vs-record 1
 name clo-5f696c3cbcd7d739
 source vendor/eve/src/eve/atom.cljc
 span sha256:6232fd8c337062582df3a833b07f593266c5d28036d4a0d41ce39e3e967416d3 1568
-module clo-5f696c3cbcd7d739 clo-5f696c3cbcd7d739.wasm sha256:94b766947525d2d56501a58c65044b7dcce56e2fe4aba1740799214110ba4061 7959 kind=1 cid=clo-5f696c3cbcd7d739 capc=4 argc=0 arity=68
+module clo-5f696c3cbcd7d739 clo-5f696c3cbcd7d739.wasm sha256:d1b4bb68fc448ec68ae66a79ce0d15be328e326507c488d7e3f6dfcd97ae356e 8055 kind=1 cid=clo-5f696c3cbcd7d739 capc=4 argc=0 arity=68
 leaf clo-5f696c3cbcd7d739 0 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
 leaf clo-5f696c3cbcd7d739 1 "lookup-value"
 leaf clo-5f696c3cbcd7d739 2 "eve.deftype-proto.data/ATOM_TABLE_START"
@@ -76,4 +76,4 @@ leaf clo-5f696c3cbcd7d739 69 "vs.core/char-count"
 leaf clo-5f696c3cbcd7d739 70 "\x02:digest"
 leaf clo-5f696c3cbcd7d739 71 "vs.core/rt-kvmap-own"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

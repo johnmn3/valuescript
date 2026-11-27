@@ -3,7 +3,7 @@ name java.io.BufferedReader/-read-line
 source src/java/io/BufferedReader.vs
 span sha256:87a2a7499e417b37252ba7119db9a0a44be4c3ce68659426c48a18aa06cc6f1d 1112
 order 1000000
-module fn fn.wasm sha256:2507d520377fb30dc5589f78ecfb186ed2b6e8a5f84a6cdde5a149362a76892c 4079 kind=1 arity=66
+module fn fn.wasm sha256:c7d16d009a242eea8583453cb351151e61860b0e369401d73722aef97d0fa223 4140 kind=1 arity=66
 leaf fn 0 "\x02:st"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -37,4 +37,4 @@ leaf fn 29 "values-equal"
 leaf fn 30 "less-than"
 leaf fn 31 "values-not-equal"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

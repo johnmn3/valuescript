@@ -5,7 +5,7 @@ span sha256:7bdb23a5a7483c377515f72a943f03f9cd2567eedf77feea66bf3d8f42a378e5 62
 module meta meta.wasm sha256:f9a061103a6885ed9b07ee0f961fae4cf1c7fc02be637017d8847e51fefd2cbc 766 kind=0
 module value value.wasm sha256:ea5045d131ea15d2fab8ccfb8c4d227c0df2a6edca6a8c50d9f8682f91b14c36 468 kind=2
 module meta.1 meta.1.wasm sha256:6d5fdf987a11dd523fb2bae6c3189e74e6a57e193a5395be5cf5a0ee87ac8709 684 kind=0
-module fn fn.wasm sha256:6b1724b2aa59b15fc41fcd90a56cef2304f95731974e3f19b35edde067774aad 4727 kind=1 arity=65
+module fn fn.wasm sha256:7ff6427ed433d7b49097cfdfa5809c20478867dcfdd822814aa337a96ee44129 4775 kind=1 arity=65
 leaf meta 0 "eve.bin/bin-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ leaf fn 26 "vs.core/rt-drop-own"
 leaf fn 27 "eve.hamt-util/portable-hash-bytes"
 inline eve.bin/scalar-bytes
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

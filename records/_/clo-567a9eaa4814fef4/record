@@ -2,7 +2,7 @@ vs-record 1
 name clo-567a9eaa4814fef4
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
-module clo-567a9eaa4814fef4 clo-567a9eaa4814fef4.wasm sha256:7699fe2bc2dae37882b641a664ef19eca0d665fc8b9c6db3ec334d967c17f1e3 2863 kind=1 cid=clo-567a9eaa4814fef4 capc=0 argc=3 arity=67
+module clo-567a9eaa4814fef4 clo-567a9eaa4814fef4.wasm sha256:ff008b2668f490c37f84d4a0d2fb70a743c6f43ddb44abb3f6269e3d961ef35c 2887 kind=1 cid=clo-567a9eaa4814fef4 capc=0 argc=3 arity=67
 leaf clo-567a9eaa4814fef4 0 "\x02:v"
 leaf clo-567a9eaa4814fef4 1 "vs.core/prog-h-raw-get"
 leaf clo-567a9eaa4814fef4 2 "\x02:sio"
@@ -38,4 +38,4 @@ leaf clo-567a9eaa4814fef4 31 "eve.deftype-proto.alloc/-sio-free!"
 leaf clo-567a9eaa4814fef4 32 "next"
 leaf clo-567a9eaa4814fef4 33 "vs.core/prog-h-cell-put!"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

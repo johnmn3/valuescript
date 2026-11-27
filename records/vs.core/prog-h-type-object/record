@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-type-object
 source src/vs/core.vs
 span sha256:bc5706d358e1ffb865d266ef97673a722f75356b239a76a224d0ae63e848c5fd 504
-order 1000000
 module fn fn.wasm sha256:ee22c758128af0712a5ebc994d10091fdffa1deae2a250fc29aa512cf120aaa3 1524 kind=1
 module clo-923ab03c7d6f6bd6 clo-923ab03c7d6f6bd6.wasm sha256:7d542065114f5c0b57ab53afd3d13242ae747ff6c56bbbaf01cafcd57c67abb8 787 kind=1 cid=clo-923ab03c7d6f6bd6 capc=1 argc=1
 leaf fn 0 " vs-type-objects"
@@ -40,5 +39,7 @@ leaf clo-923ab03c7d6f6bd6 8 "vs.core/rt-ssub"
 leaf clo-923ab03c7d6f6bd6 9 "."
 leaf clo-923ab03c7d6f6bd6 10 "vs.core/rt-scat"
 leaf clo-923ab03c7d6f6bd6 11 "vs.core/rt-strlen"
+inline vs.core/prog--swap!--2
+inline vs.core/prog-h-make-type-object
 layout value
-minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

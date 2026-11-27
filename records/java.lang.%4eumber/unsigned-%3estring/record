@@ -3,7 +3,7 @@ name java.lang.Number/unsigned->string
 source src/java/lang/Number.vs
 span sha256:fda949dd5fe90f3c664f788dd40399dbc62a80876f7f46a232b69ea802358bf2 329
 order 1000000
-module fn fn.wasm sha256:0c03509627c1cbeaa384674e26e771a6ce95a7807af9dc6e51ec8fa1b3336056 3466 kind=1 arity=67
+module fn fn.wasm sha256:b06fb0ab48a6e09929d225fc3473f66fe64b764d621ba6985ffc9c725e808590 3566 kind=1 arity=67
 leaf fn 0 "vs.core/rt-litkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-litbits-lo"
@@ -21,4 +21,4 @@ leaf fn 13 "cons"
 leaf fn 14 "str"
 leaf fn 15 "apply"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

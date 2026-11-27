@@ -2,7 +2,7 @@ vs-record 1
 name clo-f63e101d5d12f520
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
-module clo-f63e101d5d12f520 clo-f63e101d5d12f520.wasm sha256:add0ccd702c5cd09d1ea4b3d8c0946b8ff782ce58c03d136c2e09d34a3420c70 3292 kind=1 cid=clo-f63e101d5d12f520 capc=0 argc=1 arity=65
+module clo-f63e101d5d12f520 clo-f63e101d5d12f520.wasm sha256:5b6656b1bc0ba063d8df7ca248625acd50acb1926edf12f7f30b2d3fd8246fce 3316 kind=1 cid=clo-f63e101d5d12f520 capc=0 argc=1 arity=65
 leaf clo-f63e101d5d12f520 0 "\x02:vs-lay--1479808203"
 leaf clo-f63e101d5d12f520 1 "vs.core/rt-slot-ref"
 leaf clo-f63e101d5d12f520 2 "\x02:e"
@@ -48,4 +48,4 @@ leaf clo-f63e101d5d12f520 41 "eve.thread.cell/IRemoteEntry--vs-t--cancel-remote!
 leaf clo-f63e101d5d12f520 42 "vs.core/rt-ptab-call1"
 leaf clo-f63e101d5d12f520 43 "eve.thread.cell/cancel-local!"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

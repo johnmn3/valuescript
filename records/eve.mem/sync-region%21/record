@@ -3,8 +3,8 @@ name eve.mem/sync-region!
 source vendor/eve/src/eve/mem.cljc
 span sha256:e8280373191b314f59fba0742e4b648044ea7e5ee8ccc457ec8f8209baeae97d 394
 module meta meta.wasm sha256:4bf4e14b8c9350b937b7335b8dcc50b3f5b3315e2b5dc4837bf1868c879e6147 1017 kind=0
-module fn fn.wasm sha256:c534ecd14c9427d5b3521758aecfd4a5568a6a251d5f427f025219fdc4229a93 3113 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:627477bb57030d50c68f63ee75f3e6772c9fdc8687a894899c239e61ea0f3527 3184 kind=1 arity=67
+module fn fn.wasm sha256:1be563800cba5a08e49cf7c7aca8c90c18fabb56eb7c328196a4ad379ba2f0c7 3137 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:4f11df324339cc3213596cf80a87c7543195a63b00f68bf429efc88d353202a2 3208 kind=1 arity=67
 leaf meta 0 "eve.mem/sync-region!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -105,4 +105,4 @@ inline eve.mem/-sync!
 inline eve.mem/-sync-range!
 inline eve.mem/ISyncableRegion--vs-sat?
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.deftype.registry/compute-layout
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:ca5606ffedc51c03bf4dcc6e17f7f7bcbbb4cfca1f3847f2ca5acc5ae408da84 1148
 module meta meta.wasm sha256:90252e88cb182fb00b752c76675691760f05a37e37313c54a0d24800cc666874 981 kind=0
-module fn fn.wasm sha256:26db60f8b66075098825c0616f2cda18590329cac522ab556fafa7acc1947eda 4215 kind=1 arity=65
+module fn fn.wasm sha256:395b129c80f1b082df7fa58204923d484408b2377395b57e872a50b31a46654a 4315 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ leaf fn 27 "\x02:size"
 leaf fn 28 "assoc"
 inline eve.deftype.registry/field-size
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

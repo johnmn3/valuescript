@@ -3,7 +3,7 @@ name eve.set/make-collision-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:93f7b31888efc91da8033970b8f775dbcc8cd3677c8174c540263a7411cd9971 576
 module meta meta.wasm sha256:6d0491d8559495a03302041925fdf3bf2821269d33cc97a2b47db567886b5f8e 832 kind=0
-module fn fn.wasm sha256:c40061a35b0ce4cd3298094ef7f001a4c97335e3ff90529acdb69a19600e302e 17395 kind=1 arity=67
+module fn fn.wasm sha256:e967c6d7680ed3d00e1af8f529322eb8815b209b5e315ba934646455a7b8accb 15843 kind=1 arity=67
 leaf meta 0 "eve.set/make-collision-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,18 +39,18 @@ leaf fn 14 "identity"
 leaf fn 15 "eve.set/NODE_TYPE_COLLISION"
 leaf fn 16 "vs.core/num-bnot"
 leaf fn 17 "vs.core/num-mul"
-leaf fn 18 "mmap/u8!"
-leaf fn 19 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 20 "mmap/u16!"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 22 "mmap/store-i32!"
-leaf fn 23 "mmap/i32!"
-leaf fn 24 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 25 "clo-6f67e109c27cd7f7"
-leaf fn 26 "vs.core/num-uint"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 21 "clo-6f67e109c27cd7f7"
+leaf fn 22 "mmap/u8!"
+leaf fn 23 "mmap/u16!"
+leaf fn 24 "vs.core/num-uint"
+leaf fn 25 "mmap/store-i32!"
+leaf fn 26 "mmap/i32!"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

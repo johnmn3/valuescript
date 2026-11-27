@@ -3,7 +3,7 @@ name eve.flat.chunk/write-column!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
 module meta meta.wasm sha256:28af108c717dc6bc62c8cc52d6fd5b305e8117f71e1fec65bc4abafcd16cfb3c 1050 kind=0
-module fn fn.wasm sha256:365cf5e8fa05186b79b01ec4fe7fadd5b11bd47bf71cd68fefac0eb151ef2406 38914 kind=1 arity=69
+module fn fn.wasm sha256:b2ade125969ef4b43174fb08b61be5d2abb4c2d320504d43886d61188df44ef5 39266 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/write-column!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -119,4 +119,4 @@ inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/host-num
 inline eve.flat.chunk/i64-delta
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

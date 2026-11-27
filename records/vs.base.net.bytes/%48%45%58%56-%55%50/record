@@ -2,7 +2,7 @@ vs-record 1
 name vs.base.net.bytes/HEXV-UP
 source src/vs/base/net/bytes.vs
 span sha256:4b9baee5dcdb933b5ea2034b534bd0fc7f374dae29022d95e15aefc01d5aa919 104
-module value value.wasm sha256:71da291ef969dcffc7a545397fbcd95f8b6481ef09c3595b8f5b66d909351a73 604 kind=2
+module value value.wasm sha256:9de9311d644a950b44d7b75153957237c4d3bdf83b34b06869b531e2ed242f8c 612 kind=2
 leaf value 0 "vs.base.net.bytes/HEXV-UP"
 leaf value 1 "clo-22e7428860bbd8bf"
 leaf value 2 "range"
@@ -10,4 +10,4 @@ leaf value 3 "map"
 leaf value 4 "zipmap"
 leaf value 5 "vs.core/rt-def-set!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

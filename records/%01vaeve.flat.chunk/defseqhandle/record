@@ -6,7 +6,7 @@ module meta meta.wasm sha256:d5c4d5a2549ef5014b1806c1d6705f3717d9a43d1b15bc6622b
 module meta.1 meta.1.wasm sha256:6655aa4d8a7550d4bf314b44bdf2e6b1b42c83bfb741b836299c74922bf1f26b 1114 kind=0
 module meta.2 meta.2.wasm sha256:d5c4d5a2549ef5014b1806c1d6705f3717d9a43d1b15bc6622b20243ce51068f 551 kind=0
 module meta.3 meta.3.wasm sha256:ec743f8746f478132cdc2f32cb1b13e913f652e97f8d2862cc2b8035dd1d22aa 462 kind=0
-module fn fn.wasm sha256:9ab4d564b150390123cf8448a7ab283a6c3d1eea9e788f80e1fb672a6cad97f7 10956 kind=1 arity=71
+module fn fn.wasm sha256:77c24a2d1f5c5cd25ad54320013924424f1ea16fdca2c6a4cdc86d5dc5eb6a0a 11876 kind=1 arity=71
 leaf meta 0 "\x01vaeve.flat.chunk/defseqhandle"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"
@@ -246,4 +246,4 @@ leaf fn 196 "\x01s"
 leaf fn 197 "\x01map"
 leaf fn 198 "\x01range"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.flat.sister/read-field
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:01f514697c58f8f8cd8714e2ac46caeff18ecf16e18468d5fd4faca7839a6964 218
 module meta meta.wasm sha256:0f4f6bf404f40e53802f6eff0e1c61871ca5b926a4b1c6e92bb96f2946a27c19 823 kind=0
-module fn fn.wasm sha256:7bb33626e33aa1ecd3a35bcecdff0ec1ae44c585fa072330584d30291a97fa81 11074 kind=1 arity=67
+module fn fn.wasm sha256:be13508ed811e57d64d30807ee8a056346dde82b66f0f9a6e4a50fbc342f134f 11001 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ leaf fn 26 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf fn 27 "eve.codec/eve-bytes->value"
 inline eve.deftype.slab-runtime/slab-read-serialized
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

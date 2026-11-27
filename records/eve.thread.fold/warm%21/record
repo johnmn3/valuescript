@@ -3,7 +3,7 @@ name eve.thread.fold/warm!
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:98d553fa27edaf5a943d90a650529b23f82bcfab2b50bd0f69ea3ce548a9b574 534
 module meta meta.wasm sha256:1d7c030059597f901e28d5be3f5e8d96dda932adde57f7549c665f2b009772b7 1211 kind=0
-module fn fn.wasm sha256:c0728d390be2ecfc2f9ba002207513973f20f63f7262a76e311403d336f00487 922 kind=1 arity=65
+module fn fn.wasm sha256:a80fa7f27ca0134d36b58a367f839653d6c83144f4d544ebcd92edca9793f8b2 946 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/warm!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 7 "first"
 leaf fn 8 "deref"
 leaf fn 9 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

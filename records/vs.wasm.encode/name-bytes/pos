@@ -7,4 +7,4 @@ b0+39 2 1 50 1 59 vs.wasm.encode/ascii
 b0+273 2 1 23 1 61 vs.wasm.encode/bcat
 b0+279 2 1 29 1 60
 b0+289 2 1 23 1 61 vs.wasm.encode/bcat
-b0+719 0 0 0 0 0
+b0+743 0 0 0 0 0

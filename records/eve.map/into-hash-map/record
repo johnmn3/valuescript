@@ -4,7 +4,7 @@ source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
 order 1000000
 module fn fn.wasm sha256:8eeabb7ce4a6d644140188d96cfaa4d00a3ba5153723732977558185d747d188 810 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:f3f46823a12947a1b7e3733654c14aa01d4afe70d5cc897d356ac379e4e1e28e 1679 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:cdd1f5563a06448bb46abf8e7f95a0534a04b803e3b3c4f0b2e8945abc44249f 1703 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -26,4 +26,4 @@ leaf fn.1 8 "vs.core/rt-struct-alloc-t"
 leaf fn.1 9 "vs.core/rt-struct-set-mut"
 leaf fn.1 10 "reduce"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

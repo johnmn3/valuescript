@@ -3,7 +3,7 @@ name eve.net.bytes/to-b64-portable
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:35ee03a8a3d396d4ab938ddfc7605f6bcc73b48166d057d1edeb57490aa8a4c3 830
 module meta meta.wasm sha256:2d92036743d342a448226c9021adc3597099223d3413f9f2b38b2bd72f3f5424 899 kind=0
-module fn fn.wasm sha256:b7a33d42f4ad03c9be9eab746295420425bd6880cb77b50bbe247b2c50786c77 802 kind=1 arity=65
+module fn fn.wasm sha256:77dc124f254e5a76e3e73ef67fd6a11a11c5d2084f6b7aa2e50dee9d63a4104f 818 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/to-b64-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 9 "take-while"
 leaf fn 10 "mapcat"
 leaf fn 11 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.map/copy-node-patch-child!
 source vendor/eve/src/eve/map.cljc
 span sha256:f95bc66d99774bc62c650306cb232f097ecf75cc5b44a16aad659f997857d6f3 414
 module meta meta.wasm sha256:f18e2d76f336aa1cd63d89acc4aa00245b381fabad75fbf26ed523e38424eea2 1028 kind=0
-module fn fn.wasm sha256:6309ab0edccce57e50a7f7f0a07686b57b3319eb20d495aeb452a1d9cb4e2a12 12340 kind=1 arity=70
+module fn fn.wasm sha256:d9220defd45e3e647f6bc2cc91c9e16032c78ed3f247a5172b07c19c5b7df7dd 12366 kind=1 arity=70
 leaf meta 0 "eve.map/copy-node-patch-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ inline eve.slab-io/alloc!
 inline eve.slab-io/copy-block!
 inline eve.slab-io/write-i32!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

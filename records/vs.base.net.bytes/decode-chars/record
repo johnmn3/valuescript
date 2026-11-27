@@ -3,7 +3,7 @@ name vs.base.net.bytes/decode-chars
 source src/vs/base/net/bytes.vs
 span sha256:220fd659fcb5a0d1cdddc5e5d5fd63d97a9eafdc12936e22d2b0e65d983bb434 805
 order 1000000
-module fn fn.wasm sha256:a9dacfad977e063cb2d1048578053e37a1990d38af3502b3bec8396e8ee19451 1392 kind=1 arity=65
+module fn fn.wasm sha256:929e477abffa3bcbbf4ca4a6c5fe3162277385c818717cb0f9ac4522d8dd9923 1416 kind=1 arity=65
 leaf fn 0 "vs.base.net.bytes/len"
 leaf fn 1 "transient"
 leaf fn 2 "persistent!"
@@ -18,4 +18,4 @@ leaf fn 10 "get"
 leaf fn 11 "vs.core/rt-byte"
 leaf fn 12 "conj!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

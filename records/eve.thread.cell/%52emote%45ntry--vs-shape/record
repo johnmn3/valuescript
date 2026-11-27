@@ -16,7 +16,7 @@ module meta.8 meta.8.wasm sha256:7d3f4138de705f7aae01b342be87077db300a2701eaac2e
 module meta.9 meta.9.wasm sha256:f8aad671272fe9f68878993246580a2b7e45b3af0d06f8f115284cffcec40b63 886 kind=0
 module meta.10 meta.10.wasm sha256:ddf7d98c9941a0cd3fd04d7b8a6fb77f4bcb9b8a6224883b4bf490f325372055 578 kind=0
 module meta.11 meta.11.wasm sha256:e20b4cc2fb19ce971125c220cb6b7dc29fa4c050778859c6b7e60e0ea649442a 909 kind=0
-module meta.12 meta.12.wasm sha256:a08946da663f21a89b1c66d1e2554dd45313c2e60e3277134ef7a773583cc3c5 1105 kind=0
+module meta.12 meta.12.wasm sha256:369d67f1c067a11f5f60dc5146cc61785329144982c4ec153c2f2fad6d4c85c7 1173 kind=0
 leaf value 0 "eve.thread.cell/RemoteEntry--vs-shape"
 leaf value 1 "eve.thread.cell/RemoteEntry"
 leaf value 2 "read-fn"
@@ -147,20 +147,22 @@ leaf meta.12 1 "\x02:super"
 leaf meta.12 2 "\x02:interfaces"
 leaf meta.12 3 "\x02:methods"
 leaf meta.12 4 "java.lang.Object"
-leaf meta.12 5 "-deref"
-leaf meta.12 6 "clo-6416638743a44fe2"
-leaf meta.12 7 "-await-remote"
-leaf meta.12 8 "clo-6eefd46e228b075d"
-leaf meta.12 9 "-cancel-remote!"
-leaf meta.12 10 "clo-1700db0c627dd7c6"
-leaf meta.12 11 "-type-fields"
-leaf meta.12 12 "clo-65c15e18b567e06a"
-leaf meta.12 13 "-pr-writer"
-leaf meta.12 14 "clo-13699f580830ebd9"
-leaf meta.12 15 "toString"
-leaf meta.12 16 "clo-26794bdd6bab7137"
-leaf meta.12 17 "vs.core/rt-kvmap-own"
-leaf meta.12 18 "zipmap"
-leaf meta.12 19 "vs.interop/register-class!"
+leaf meta.12 5 "clojure.lang.IDeref"
+leaf meta.12 6 "-deref"
+leaf meta.12 7 "clo-6416638743a44fe2"
+leaf meta.12 8 "deref"
+leaf meta.12 9 "-await-remote"
+leaf meta.12 10 "clo-6eefd46e228b075d"
+leaf meta.12 11 "-cancel-remote!"
+leaf meta.12 12 "clo-1700db0c627dd7c6"
+leaf meta.12 13 "-type-fields"
+leaf meta.12 14 "clo-65c15e18b567e06a"
+leaf meta.12 15 "-pr-writer"
+leaf meta.12 16 "clo-13699f580830ebd9"
+leaf meta.12 17 "toString"
+leaf meta.12 18 "clo-26794bdd6bab7137"
+leaf meta.12 19 "vs.core/rt-kvmap-own"
+leaf meta.12 20 "zipmap"
+leaf meta.12 21 "vs.interop/register-class!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

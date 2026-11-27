@@ -3,10 +3,10 @@ name java.lang.String/last-index-of-units
 source src/java/lang/String.vs
 span sha256:b8c76cd9d9e9644ff4e992b179925916a0df2cbf8426c9bac45a65ed9413215f 349
 order 1000000
-module fn fn.wasm sha256:f08aadb7067b2c383ae921e1afceb7523fec86903515ef9a73b959324e1394f3 1405 kind=1 arity=67
+module fn fn.wasm sha256:84a653cd5e75830c962bd3f52d4889be1b045362a2548730180abafa69bc9562 1429 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
 leaf fn 2 "nth"
 leaf fn 3 "values-not-equal"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

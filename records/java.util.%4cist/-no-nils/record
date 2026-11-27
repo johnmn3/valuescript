@@ -3,7 +3,7 @@ name java.util.List/-no-nils
 source src/java/util/List.vs
 span sha256:4322708583aab9d374851614bfbe7b5ad9807652467b1fc2d2454d61aee6218c 112
 order 1000000
-module fn fn.wasm sha256:6dec5323725cd73414852ce0c9a9ccd202fd5e3a88a61d2d87d5b4551f87f6dd 943 kind=1 arity=65
+module fn fn.wasm sha256:b37551b0593924909e473f89ae040f3841563a517852b4cff9fc453b4c29a492 967 kind=1 arity=65
 leaf fn 0 "seq"
 leaf fn 1 "first"
 leaf fn 2 "\x02:vs-type"
@@ -15,4 +15,4 @@ leaf fn 7 "throw-error"
 leaf fn 8 "next"
 leaf fn 9 "vec"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

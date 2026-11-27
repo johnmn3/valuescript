@@ -1,44 +1,52 @@
 vs-record 1
 name vs.analyzer/auto-walk-analyze
 source src/vs/analyzer.vs
-span sha256:7413e534e6472e55d7cb4f72db8116551733e329f8fbfd20869df0d0cc564d25 1215
-module fn fn.wasm sha256:0db35213472015197faf7be7fe2d78a6957b94746c45c86a26b863b650ae1402 3823 kind=1
+span sha256:b0eed4f1e187bae44349a4bd64c6452db114304ba6cd876968493671d08f7782 1286
+module fn fn.wasm sha256:58dedb735329cca33f804dbabbbd1c15a40a8d1aabdc70a14f933ed7a171b7df 4448 kind=1
 leaf fn 0 "vs.analyzer/auto-walk-busy"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.analyzer/rd-walk-held"
-leaf fn 4 "vs.analyzer/f5-mode"
+leaf fn 4 "vs.analyzer/ksr-mode"
 leaf fn 5 "deref"
 leaf fn 6 "values-equal"
-leaf fn 7 "VS_F5"
+leaf fn 7 "VS_KSR"
 leaf fn 8 "System/getenv"
 leaf fn 9 "0"
-leaf fn 10 "vs.analyzer/agg-has?"
-leaf fn 11 "vs.analyzer/f1-mode"
-leaf fn 12 "VS_F1"
-leaf fn 13 "vs.analyzer/f1-premark-redefs!"
-leaf fn 14 "vs.analyzer/f1-top-name"
-leaf fn 15 "vs.analyzer/f1-walk-q"
-leaf fn 16 "vs.analyzer-scope/nsc-name"
-leaf fn 17 "/"
-leaf fn 18 "str"
-leaf fn 19 "vs.analyzer/agg-walk-top"
-leaf fn 20 "vs.macros/f6-mode"
-leaf fn 21 "VS_F6"
-leaf fn 22 "vs.analyzer/f6-c9-has?"
-leaf fn 23 "vs.analyzer/reader-accum-new"
-leaf fn 24 "vs.analyzer/make-vector"
-leaf fn 25 "vs.analyzer/agg-emit-names-ok?"
-leaf fn 26 "vs.analyzer/f6-direct-top"
-leaf fn 27 "js-nth"
-leaf fn 28 "vs.analyzer/f1-has?"
-leaf fn 29 "vs.analyzer/f1-walk-top"
-leaf fn 30 "vs.analyzer/auto-walk-has?"
-leaf fn 31 "vs.macros/auto-walk-form"
-leaf fn 32 "vs.analyzer/vs-analyze"
+leaf fn 10 "vs.analyzer/ksr-has?"
+leaf fn 11 "vs.analyzer/ksr-sites"
+leaf fn 12 "vs.analyzer/ksr-temps"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/ksr-walk"
+leaf fn 16 "vs.analyzer/f5-mode"
+leaf fn 17 "VS_F5"
+leaf fn 18 "vs.analyzer/agg-has?"
+leaf fn 19 "vs.analyzer/f1-mode"
+leaf fn 20 "VS_F1"
+leaf fn 21 "vs.analyzer/f1-premark-redefs!"
+leaf fn 22 "vs.analyzer/f1-top-name"
+leaf fn 23 "vs.analyzer/f1-walk-q"
+leaf fn 24 "vs.analyzer-scope/nsc-name"
+leaf fn 25 "/"
+leaf fn 26 "str"
+leaf fn 27 "vs.analyzer/agg-walk-top"
+leaf fn 28 "vs.macros/f6-mode"
+leaf fn 29 "VS_F6"
+leaf fn 30 "vs.analyzer/f6-c9-has?"
+leaf fn 31 "vs.analyzer/agg-emit-names-ok?"
+leaf fn 32 "vs.analyzer/f6-direct-top"
+leaf fn 33 "js-nth"
+leaf fn 34 "vs.analyzer/f1-has?"
+leaf fn 35 "vs.analyzer/f1-walk-top"
+leaf fn 36 "vs.analyzer/auto-walk-has?"
+leaf fn 37 "vs.macros/auto-walk-form"
+leaf fn 38 "vs.analyzer/vs-analyze"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 inline vs.analyzer/f6-c9-top
+inline vs.analyzer/ksr-on?
+inline vs.analyzer/ksr-walk-top
 inline vs.macros/f6-on?
 layout value
 minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -5,7 +5,7 @@ span sha256:f79b165505f6ecc71b24b83044356264d0eab9ad05fe7d996150c8e4645e1cb4 127
 module meta meta.wasm sha256:96d437a9d44e9f7a2b2c5c3e33d0f33287efdf814e2c28de78341364e0a9ad3e 947 kind=0
 module value value.wasm sha256:c006f857fcb6d92eaaf82f2efad45906efa2fe4a4e509a88922fe03c033379c4 479 kind=2
 module meta.1 meta.1.wasm sha256:0c31eee406ec1aeaea62d1c4c29eaf853cc2a3b1053fbd52390f04d8c263dd02 706 kind=0
-module fn fn.wasm sha256:78b42144294c85c9f2bce9f41773f178083c578b543bf7e21dee99861485f01b 5009 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:673e0d7b42b740728be66babd92f483064acfb32d2640db46428702c798a19bf 5057 kind=1 arity=71 rest=1
 leaf meta 0 "eve.atom/swap-attempt-vals!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -116,4 +116,4 @@ inline eve.atom/jlog?
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

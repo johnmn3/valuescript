@@ -3,7 +3,7 @@ name eve.thread.pool/invoke-any
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:f08521a9a5f3be4b1d05cf1080b161e37ecd466f5405d156cfa31cb03d853f15 589
 module meta meta.wasm sha256:4d88c198c7b6add0e8ac10f973ba65432033be63fd5395ff0a89d3bae2a518fb 908 kind=0
-module fn fn.wasm sha256:124510739fcf82a15389c9e6daa44db97da4ba61a1ca3b380cae2eb920b0af97 2387 kind=1 arity=66
+module fn fn.wasm sha256:e65214ebe71cfc20147602c99e82dfd105a195c26593c65af8dc5294047bae1f 2435 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/invoke-any"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ inline eve.thread.cell/await-any!
 inline eve.thread.future/future-cancel
 inline eve.thread.future/outcome
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

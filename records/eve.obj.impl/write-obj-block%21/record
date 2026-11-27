@@ -3,7 +3,7 @@ name eve.obj.impl/write-obj-block!
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:e7a25ccbc16f9513134d1611222d8392337fde04ed8c0a63d48c1484bd235c5d 767
 module meta meta.wasm sha256:5f879c4fcc5d3ca8f9c07f8a153823e95bf3695f92f6b97912725b327b4385d2 975 kind=0
-module fn fn.wasm sha256:3f9d56bb4cd34edda14aa07990cc53e51ddf6b75aa07cf5a64a79a3ddd3822b0 17822 kind=1 arity=67
+module fn fn.wasm sha256:6371866c7818c07a8725da3f5b041fffd0d44af58036a6da3301713937af48f6 16478 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/write-obj-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,26 +48,26 @@ leaf fn 22 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 23 "eve.deftype-proto.serialize/EVE_OBJ_SLAB_TYPE_ID"
 leaf fn 24 "vs.core/num-bnot"
 leaf fn 25 "vs.core/num-mul"
-leaf fn 26 "mmap/u8!"
-leaf fn 27 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 28 "mmap/u16!"
-leaf fn 29 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 30 "vs.core/rt-scope-open-mark"
-leaf fn 31 "vs.core/num-lt"
-leaf fn 32 "vs.core/num-double"
-leaf fn 33 "aget"
-leaf fn 34 "vs.core/num-inc"
-leaf fn 35 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 36 "seq"
-leaf fn 37 "first"
-leaf fn 38 "\x02:offset"
-leaf fn 39 "\x02:type"
-leaf fn 40 "eve.obj.impl/write-field!"
-leaf fn 41 "next"
+leaf fn 26 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 28 "vs.core/rt-scope-open-mark"
+leaf fn 29 "vs.core/num-lt"
+leaf fn 30 "vs.core/num-double"
+leaf fn 31 "aget"
+leaf fn 32 "vs.core/num-inc"
+leaf fn 33 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 34 "seq"
+leaf fn 35 "first"
+leaf fn 36 "\x02:offset"
+leaf fn 37 "\x02:type"
+leaf fn 38 "eve.obj.impl/write-field!"
+leaf fn 39 "next"
+leaf fn 40 "mmap/u8!"
+leaf fn 41 "mmap/u16!"
 inline eve.obj.impl/->schema
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

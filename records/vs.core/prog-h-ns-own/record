@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-own
 source src/vs/core.vs
 span sha256:ff6c7dc5a7c14a908830a79507ad2604474ebebe2bd9addcc77e0f1bed31d6dc 353
-order 1000000
 module fn fn.wasm sha256:7926e7a58b1e279cbd061f453104accad027b37e9651057562cfca7f58e013b7 1303 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
@@ -20,5 +19,6 @@ leaf fn 12 "vs.core/rt-mksym2"
 leaf fn 13 "/"
 leaf fn 14 "vs.core/rt-scat"
 leaf fn 15 "vs.core/prog-h-doc-find"
+inline vs.core/prog-h-ns-get
 layout value
-minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

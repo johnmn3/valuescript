@@ -2,7 +2,7 @@ vs-record 1
 name clo-d07e5177ac75577b
 source src/java/lang/String.vs
 span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
-module clo-d07e5177ac75577b clo-d07e5177ac75577b.wasm sha256:fef9cebb421b603b05e49d3e97ba84e26aee9d6be82df61fb04b3fac4dca98ab 1749 kind=1 cid=clo-d07e5177ac75577b capc=0 argc=1 arity=65
+module clo-d07e5177ac75577b clo-d07e5177ac75577b.wasm sha256:6b882747d866a086750d8ed10b79c76353e4e7a42dff249ce6ead2c391be5145 1773 kind=1 cid=clo-d07e5177ac75577b capc=0 argc=1 arity=65
 leaf clo-d07e5177ac75577b 0 "java.lang.Character/whitespace-cp?"
 leaf clo-d07e5177ac75577b 1 "make-fn-value"
 leaf clo-d07e5177ac75577b 2 "java.lang.String/units"
@@ -15,4 +15,4 @@ leaf clo-d07e5177ac75577b 8 "conj"
 leaf clo-d07e5177ac75577b 9 "vs.core/rt-supersede"
 leaf clo-d07e5177ac75577b 10 "every?"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -4,4 +4,4 @@ source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:c648ba7ec4f2599e21ef3a3486a334c467c2c2d570a2617a70a9786796467897 8079
 module clo-64521c4e8d46c2f9 clo-64521c4e8d46c2f9.wasm sha256:0625e34ca2621da0bf9d606a1632d614110cd82c6ca64cbe2728d1b1603ba0d9 519 kind=1 cid=clo-64521c4e8d46c2f9 capc=2 argc=1 arity=67
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

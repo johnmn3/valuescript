@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vs-core--num-bxor--&
 source src/vs/core.vs
 span sha256:ec3955a830955153b3fd78a3c39d74587d3d09b4439fc4d29d028427323c41ab 53
-module fn fn.wasm sha256:320b875142ee0db0ea4d70f5b7b80c5e6b805aa8523254f895448a81266be58d 910 kind=1
+module fn fn.wasm sha256:519675de0c7757087d12a749c28d2b6e0235d04d76daece63e8e86d6aab2742c 934 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "values-equal"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.core/num-bxor"
 leaf fn 6 "vs.core/num-bandn"
 inline vs.core/num-bfold
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

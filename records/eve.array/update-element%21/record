@@ -3,7 +3,7 @@ name eve.array/update-element!
 source vendor/eve/src/eve/array.cljc
 span sha256:223bdd5b6d4084bc03cd5b43ba0b7de99b13ddbfc3f99bb1484325c73151a1d3 1103
 module meta meta.wasm sha256:598e70bc5998f00f8e05297adbb16362032ec666bef4fd3ca0ff91b5e038f4c2 1054 kind=0
-module fn fn.wasm sha256:aa6d9c0016807bf842afd2040175380de27e856ebee28bba06aeb29d5c00d9f8 19850 kind=1 arity=69
+module fn fn.wasm sha256:0b6589de3ed415c6d5842b4e55fb22275135e3c4c8c2a73526bcf7077241f09a 19705 kind=1 arity=69
 leaf meta 0 "eve.array/update-element!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ inline eve.array/subtype->elem-size
 inline eve.slab-io/cas-i32!
 inline eve.slab-io/read-i32
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.flat.chunk/sym-cmp
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0beeafe27a5b0cebe2fb7fd10b76ff653adc841c9d262b4a0ee30c60a968806f 420
 module meta meta.wasm sha256:6c783c36ac2edbaf29f5c794968cdf89199e6ac19f824e9e6a27a0f4907aaa4a 1099 kind=0
-module fn fn.wasm sha256:ead9dcce57f4d537de49ed9d0cc269565388649407dcf4337e7a3040a0498a47 18028 kind=1 arity=68
+module fn fn.wasm sha256:c36429f669d1660227242b3a887e0196c991af454f2d187d6d61b378f20b05f6 17078 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/sym-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ inline eve.flat-io/u16
 inline eve.flat-io/u32
 inline eve.flat.chunk/off-at
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

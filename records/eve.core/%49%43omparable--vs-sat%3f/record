@@ -3,7 +3,7 @@ name eve.core/IComparable--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c42c37c07c10fa2fa3b86da274ea0c5bfec44546300bbc2eb6c53fc527b64f9 42
 order 1000000
-module fn fn.wasm sha256:9b4c9984d3fb9e82c0b50d2a2d0ee76f902c97b98151a9a843c11fb390cb5e3e 2849 kind=1 arity=65
+module fn fn.wasm sha256:c0c03d46f8656e0c20fe3723b4125a9e2358c5d6b2a127ce623fd65734801339 2873 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -2,7 +2,7 @@ vs-record 1
 name clo-2f16fd95f262ea3a
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:9b68916b44129f672708c3997bc2e8ab5b83e8068487c69774d97ee4c28fc1e9 381
-module clo-2f16fd95f262ea3a clo-2f16fd95f262ea3a.wasm sha256:2da37080e2cd7d034c7b73417bb4db6b2afd4671f7e05f777e0d6c936480a4ca 2891 kind=1 cid=clo-2f16fd95f262ea3a capc=1 argc=0 arity=65
+module clo-2f16fd95f262ea3a clo-2f16fd95f262ea3a.wasm sha256:5bcc5d4032c7ac8e6eac15cea7408979d790082171fed9530736b18b351435f5 2915 kind=1 cid=clo-2f16fd95f262ea3a capc=1 argc=0 arity=65
 leaf clo-2f16fd95f262ea3a 0 "eve.thread-host/attempt"
 leaf clo-2f16fd95f262ea3a 1 "nth"
 leaf clo-2f16fd95f262ea3a 2 "eve.thread.cell/*loop*"
@@ -43,4 +43,4 @@ leaf clo-2f16fd95f262ea3a 36 "vs.core/rt-drop-own"
 leaf clo-2f16fd95f262ea3a 37 "next"
 leaf clo-2f16fd95f262ea3a 38 "throw-error"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

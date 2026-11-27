@@ -3,7 +3,7 @@ name eve.atom/persistent-atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:8283f683b48277c0553a418a3356bd1f9ffd61cc337fc7135cdea3421ef54599 3281
 module meta meta.wasm sha256:17b5ca56eb235a9839f4cf0bf88e1dc32154f64e3cd6b648e83e0f6e4514be8a 2937 kind=0
-module fn fn.wasm sha256:5423b0797e2f969bd0da4655de2e019fa25ae9c0145c95ce7eab63ee92b11659 3395 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:0c53d069e1ac28cf2e9ec8e4d9414727bd254f44a2e8e7c48c15c591a264bef9 3440 kind=1 arity=66 rest=1
 leaf meta 0 "eve.atom/persistent-atom-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -92,4 +92,4 @@ inline eve.atom/MmapAtomDomain--vs-new
 inline eve.process/create-exclusive!
 inline eve.process/ensure-parent-dir!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

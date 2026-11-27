@@ -3,7 +3,7 @@ name eve.atom/legacy-install!
 source vendor/eve/src/eve/atom.cljc
 span sha256:3efa563111a2f9311082e0eeb0f004bfa10c79b6e686560fe3e57864c18842b0 1427
 module meta meta.wasm sha256:e5c75392729876fb3b6364392b5c44df2bc3390170f856c97678324ecb730076 1399 kind=0
-module fn fn.wasm sha256:9853a7fb01ba5e90428047f2bfd7ea0c54b9487319befa67c8debde8d75e7f53 6255 kind=1 arity=66
+module fn fn.wasm sha256:0daeb1dd06acbf11a707362605978da50e83a7dc383d6a39fb3ed1edc563276b 6279 kind=1 arity=66
 leaf meta 0 "eve.atom/legacy-install!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -105,4 +105,4 @@ inline eve.mem/-write-bytes!
 inline eve.mem/sync-region!
 inline eve.process/file-size
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

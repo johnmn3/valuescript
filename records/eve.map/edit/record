@@ -4,7 +4,7 @@ source vendor/eve/src/eve/map.cljc
 span sha256:6b0b7ef47ad38dd12352e04ec20735f7e0d6eb37f1763ea00cdea3f02fa96f5c 725
 module meta meta.wasm sha256:c51ea768a63e95fe3af588539eeb03edeca68b1c5d6f5648f33f0a34576fbdfc 1302 kind=0
 module fn fn.wasm sha256:af65502f66b35c5cc8f07b0cedb881ae2417fe515de44cee15fe73cf13efe7d9 572 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:b9eab049a08f85ef717a30b7fe704f7a441929ae93332ae9b7eeaf40f8c7617b 4333 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:a4329ce9c181d2943f0bed21ad1c4d3d5d33b67c8a195075922475109c79dc84 4381 kind=1 arity=68
 leaf meta 0 "eve.map/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ leaf fn.1 26 "next"
 inline eve.deftype-proto.alloc/free-owned!
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

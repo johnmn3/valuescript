@@ -6,7 +6,7 @@ order 1000000
 module fn fn.wasm sha256:580b13f035939f72af489de83c821731884544071abd80fbe52be396f877f5e9 526 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:591466c64ffa9d9b9f663fb1b44f66e9cddcacada6178b71a6ac6716c020aafa 545 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:ed937b54389ecead87bfbd7cfcf5ed2c2f5676037a629d861ca7fb1f57b116fc 618 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:5234aaee05a280f002873c6a9aecc7e61e4f7f57aa32f5233e4c1a939bf57bb2 2340 kind=1 arity=69
+module fn.3 fn.3.wasm sha256:0d80faf5967d82fbb72dcc3f8a6234cd76dee0f7ab111aa442c9dc45e55ceb5d 2364 kind=1 arity=69
 leaf fn 0 "count"
 leaf fn 1 "java.util.Arrays/binarySearch"
 leaf fn.1 0 "count"
@@ -34,4 +34,4 @@ leaf fn.3 18 "true?"
 leaf fn.3 19 "false?"
 leaf fn.3 20 "vs.interop/invoke"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

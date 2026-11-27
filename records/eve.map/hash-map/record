@@ -3,7 +3,7 @@ name eve.map/hash-map
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
 order 1000000
-module fn fn.wasm sha256:41016ee557bd5880c55a41b12502b67afb1b3cec688d53b9d36954a6c2f02737 2000 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:3e635c550b9d48a2f4fb7d3f699c49a8740918e24d25835414c2b37ad9d9ff56 2024 kind=1 arity=65 rest=1
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"
 leaf fn 2 "lookup-value"
@@ -32,4 +32,4 @@ leaf fn 24 "\x02:vs-lay-184380227"
 leaf fn 25 "vs.core/rt-struct-alloc-t"
 leaf fn 26 "vs.core/rt-struct-set-mut"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

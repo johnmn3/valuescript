@@ -2,7 +2,7 @@ vs-record 1
 name clo-969e84b388240f4e
 source vendor/eve/src/eve/digest.cljc
 span sha256:0421275a6f1f3b72ef9beecf122c320abca4c2712ec188a01e3719f4d312753b 827
-module clo-969e84b388240f4e clo-969e84b388240f4e.wasm sha256:7110a066dc23a03c6837c89ebc0460f69423fce7c88114b1c6b02f9a5d79915f 1877 kind=1 cid=clo-969e84b388240f4e capc=1 argc=0 arity=65
+module clo-969e84b388240f4e clo-969e84b388240f4e.wasm sha256:d92250e35dfd9b47f7df8e4a489b2678642f44951f25ab3a47bf6a953553a1d9 1901 kind=1 cid=clo-969e84b388240f4e capc=1 argc=0 arity=65
 leaf clo-969e84b388240f4e 0 "eve.deftype-proto.serialize/*shared-write*"
 leaf clo-969e84b388240f4e 1 "vs.core/rt-var-of"
 leaf clo-969e84b388240f4e 2 "hash-map"
@@ -31,4 +31,4 @@ leaf clo-969e84b388240f4e 24 "persistent!"
 leaf clo-969e84b388240f4e 25 "clo-82ddb88c9a58be85"
 leaf clo-969e84b388240f4e 26 "eve.digest/pack-words"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

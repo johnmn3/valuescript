@@ -2,7 +2,7 @@ vs-record 1
 name clo-66e6d98857ab6b8b
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
-module clo-66e6d98857ab6b8b clo-66e6d98857ab6b8b.wasm sha256:ff29b8cfda00040368df42d104bc004151dd30f531a8a4108f0ab56d023951d5 792 kind=1 cid=clo-66e6d98857ab6b8b capc=0 argc=1 arity=65
+module clo-66e6d98857ab6b8b clo-66e6d98857ab6b8b.wasm sha256:e0566cbd2807b61c76e57f8325e8ca25b3691bbb9e4d42568cbfb294b0ebe3a6 800 kind=1 cid=clo-66e6d98857ab6b8b capc=0 argc=1 arity=65
 leaf clo-66e6d98857ab6b8b 0 "\x02:vs-lay--96311099"
 leaf clo-66e6d98857ab6b8b 1 "vs.core/rt-slot-ref"
 leaf clo-66e6d98857ab6b8b 2 "\x02:schema"
@@ -12,4 +12,4 @@ leaf clo-66e6d98857ab6b8b 5 "\x02:field-keys"
 leaf clo-66e6d98857ab6b8b 6 "get"
 leaf clo-66e6d98857ab6b8b 7 "map"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name java.lang.Double/toExponential
 source src/java/lang/Double.vs
 span sha256:1bc08a9b6e5c0d1d13658d2bff31a273224609c9d0cf6d9f88e8384b9c796d12 1395
 order 1000000
-module fn fn.wasm sha256:0f8c9d3b90e6d5be905edc7eb1f394d4a0c8cb99a912573127881a06a9148b8a 4223 kind=1 arity=65
+module fn fn.wasm sha256:1e7cdcc63563548c9b692f88d6c44d7a6dc1915a7e264b62ab403dbed9eb4212 4247 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:c7b2b54cc1cf8ef08c621741205dc91fcc77b7fd56cc165a149a13abf7a17d87 3215 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "class "
@@ -74,4 +74,4 @@ leaf fn.1 31 "."
 leaf fn.1 32 "e"
 leaf fn.1 33 "+"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

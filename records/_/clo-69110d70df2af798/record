@@ -2,7 +2,7 @@ vs-record 1
 name clo-69110d70df2af798
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-module clo-69110d70df2af798 clo-69110d70df2af798.wasm sha256:fc59aa7927db3604623b2b8667c34d0ab02c42bba1ae969dde3bb8cc76236bb9 2066 kind=1 cid=clo-69110d70df2af798 capc=1 argc=1 arity=66
+module clo-69110d70df2af798 clo-69110d70df2af798.wasm sha256:ad959c8651295309a21304663ad59038cfc945d1713c1f83daed34b80361096e 2074 kind=1 cid=clo-69110d70df2af798 capc=1 argc=1 arity=66
 leaf clo-69110d70df2af798 0 "\x02:state"
 leaf clo-69110d70df2af798 1 "get"
 leaf clo-69110d70df2af798 2 "deref"
@@ -29,4 +29,4 @@ leaf clo-69110d70df2af798 22 "vec"
 leaf clo-69110d70df2af798 23 "reset!"
 leaf clo-69110d70df2af798 24 "vs.core/rt-drop-own"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -3,7 +3,7 @@ name eve.codec/flat-set->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:0bef031cf64b8f9a3fc8be16f9f2bb74606a31f0be99b0511605fb895cd9cc92 664
 module meta meta.wasm sha256:404459442df604f015cfc6caee79b715b2dcd4eaa08f8422e3140b79b001b630 1081 kind=0
-module fn fn.wasm sha256:aebc234e34c89bdff2982eb588063a29a400b8a4718f571dbc7cadc2b309eea1 2369 kind=1 arity=65
+module fn fn.wasm sha256:1c80ba5bea0bbd738e0ac0acd6fca12615dfa062401390e28313e84fc0389e64 2393 kind=1 arity=65
 leaf meta 0 "eve.codec/flat-set->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn 20 "vs.core/num-ubyte"
 leaf fn 21 "eve.codec/put-flat-elements!"
 inline eve.codec/put-i32-le!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

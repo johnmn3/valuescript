@@ -3,7 +3,7 @@ name eve.set/values-start-off
 source vendor/eve/src/eve/set.cljc
 span sha256:02a32d8854f8b9cf55183327c43fc993569d9941f2f9c0aee5b8f8585d221023 129
 module meta meta.wasm sha256:7bc2960fc8bdc8809239700cc34d16847d2f0704c3b2dce8c88ec33281246f87 868 kind=0
-module fn fn.wasm sha256:07dd1cecd130bc2254c91acaedca1be11e5d1912abc904836ff6696cb8b98877 1953 kind=1 arity=65
+module fn fn.wasm sha256:4d3f89443574ef06f0a8e0930e586b53aac319392c913dc851087b7c2825f036 1977 kind=1 arity=65
 leaf meta 0 "eve.set/values-start-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 6 "vs.core/num-ulong"
 leaf fn 7 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

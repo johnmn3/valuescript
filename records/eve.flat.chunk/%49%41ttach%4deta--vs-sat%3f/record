@@ -3,7 +3,7 @@ name eve.flat.chunk/IAttachMeta--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
 order 1000000
-module fn fn.wasm sha256:3959c20ef819b869cbb3a5fb5c7ab7259139392c3b08fcfaf3eca746c532a60e 2855 kind=1 arity=65
+module fn fn.wasm sha256:c22392f6553f189e625a96618aa6cb9f38b4334ce4108fa38d7decf53c9e6efc 2879 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

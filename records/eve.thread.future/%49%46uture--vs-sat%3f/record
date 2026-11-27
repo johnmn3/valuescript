@@ -3,7 +3,7 @@ name eve.thread.future/IFuture--vs-sat?
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:da8a392b48536d552cc2fc494c18eb4e8acca77d711270ba9f73b4a3df81d093 274
 order 1000000
-module fn fn.wasm sha256:ef579bc594ece788072787e4c0afadcca91e2306f9ea8ed6434782c53a17f718 2854 kind=1 arity=65
+module fn fn.wasm sha256:e3c0003481e8b5c81f0acc55df3614998e41bde898f2792171d292b9d18040b4 2878 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -2,7 +2,7 @@ vs-record 1
 name clo-f3a83b97e4d1e5de
 source vendor/eve/src/eve/hamt_batch.cljc
 span sha256:64173f01a8c9b49a78600e5862d08caeddf3e8b09be4e4abfb82d2a2bac529c8 949
-module clo-f3a83b97e4d1e5de clo-f3a83b97e4d1e5de.wasm sha256:4f5c1b8d32cfa1f65655b2000ae9465c57b04b120217ddda6932b7ea52712b02 4426 kind=1 cid=clo-f3a83b97e4d1e5de capc=3 argc=2 arity=69
+module clo-f3a83b97e4d1e5de clo-f3a83b97e4d1e5de.wasm sha256:b57ce4e03b675213e7d7e5a17dbee6268035a395b80ddbc769029ac0516e4388 4487 kind=1 cid=clo-f3a83b97e4d1e5de capc=3 argc=2 arity=69
 leaf clo-f3a83b97e4d1e5de 0 "nth"
 leaf clo-f3a83b97e4d1e5de 1 "ffirst"
 leaf clo-f3a83b97e4d1e5de 2 "vs.core/num-long"
@@ -15,4 +15,4 @@ leaf clo-f3a83b97e4d1e5de 8 "conj"
 leaf clo-f3a83b97e4d1e5de 9 "vs.core/num-add"
 leaf clo-f3a83b97e4d1e5de 10 "eve.hamt-batch/build"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

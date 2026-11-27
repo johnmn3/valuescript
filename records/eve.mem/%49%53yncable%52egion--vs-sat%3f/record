@@ -3,7 +3,7 @@ name eve.mem/ISyncableRegion--vs-sat?
 source vendor/eve/src/eve/mem.cljc
 span sha256:aa5e64a0b0ed1c51a5014c06b9e875a19fa735e03d567dffdc2b61a766282dc3 465
 order 1000000
-module fn fn.wasm sha256:b5e1d467eaf8c28e412796133100e829e6b2cd5a5978daa293322f0366bd1e50 2852 kind=1 arity=65
+module fn fn.wasm sha256:1e543b8a7685917c7066ec74c4e55d371b4cf26df64d492c7612a3325de3c153 2876 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

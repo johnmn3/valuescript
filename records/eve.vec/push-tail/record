@@ -3,7 +3,7 @@ name eve.vec/push-tail
 source vendor/eve/src/eve/vec.cljc
 span sha256:9ed62d965b92e2515d5a00b446c6d1f951c1c9b70eba1cf102bdc92e638fcd61 744
 module meta meta.wasm sha256:e69b2ff1b7f6a301bf82243b9cd3bcc336255f04f307e95ccb175e8db9c04f8d 857 kind=0
-module fn fn.wasm sha256:5c059f64c72767d466d2a98a92ab53b0f9e692a91490c842c3896a053736510d 21414 kind=1 arity=69
+module fn fn.wasm sha256:5a03b93b8bbf8e51a96d1e827cd28d3772dc85bf098ee744147dcad90e24f5d4 20581 kind=1 arity=69
 leaf meta 0 "eve.vec/push-tail"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ inline eve.vec/clone-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

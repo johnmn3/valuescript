@@ -1,8 +1,8 @@
 vs-record 1
 name eve.obj.impl/IEveObj--vs-t--obj-parts
 source vendor/eve/src/eve/obj/impl.cljc
-span sha256:6bfbc41ff024e2af05645f22adf3272fd3695c5847fef0432eba8b1c335fec08 182
-order 1
+span sha256:b6443b49d5d2927ab5f37abcb9504c068650cbb1aac67c9729a47ed68b5edc27 752
+order 1000000
 module value value.wasm sha256:25388ea5dcf034f2f367f3b5a14ca95e5865afd2f1555ba19d0f78242d941837 498 kind=2
 module meta meta.wasm sha256:39214c113d6f6581c61ff737fcdf7f37e7d6ced1f8c464868a89e5d2485abea9 502 kind=0
 module meta.1 meta.1.wasm sha256:b91b7df7643b625bbabbd982ae3d053bae4633748eb3996d5afe5656ca4062ac 599 kind=0
@@ -37,4 +37,4 @@ leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
