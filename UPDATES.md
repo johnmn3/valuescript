@@ -525,3 +525,13 @@ Blocked: none.
   0 · doubled 0 (session-start.vs, records.vs); named tests 9/9 PASS.
 - Running: the museum at `--workers "1 4"` on the native front (hashes against refs.tsv), then the count / max A/B on
   51f1aff4. Then the landing item.
+
+## UPDATE — 2026-11-27 17:18 ET — perfb — LANDING ITEM posted: perfb/mesh-c9 @ 41c3aae9fa (native fd_pwrite + C9 count/max slices)
+- Posted in the landing mailbox (`97bb56dc06`). One branch, two units, land together: native-pwrite (`6080714d5a`) and
+  c9-codes (`026765bd25`), both over perfb/collate.
+- Proof for the 3:12 PM order: thread peaks native pre-fix 2 (refused) / fixed **vs-embed-native 7** at `--workers 4`;
+  sum 12.8-13.3 → **3.5-4.9 ns** an element; museum par lane **22/22 hashes = refs** at 1 and 4 workers.
+- C9 at 4 workers: count 1,737 → **6.2**, max 1,666 → **5.9-8.4** ns an element (10-15 at one worker).
+- Records stale 0 on the merged tree; named tests 9/9; SPEED-GATE 0.98 PASS.
+- Next: the disk probes' `vs mesh` contract (the museum harness passes a relative input that `vs mesh`'s "/" preopen
+  cannot resolve) — I will read whether the harness or the verb should change before touching either.
