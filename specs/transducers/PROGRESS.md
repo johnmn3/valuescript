@@ -1153,3 +1153,83 @@ sequential-recipe fold route), to be priced on its own.
 At 10M the routed shape completes: mfs @10M under the probe pair rc=0,
 44,663,680 allocations = 4.467/unit — where step 2 measured the default
 route trapping (rc 134) at that size.
+
+## Step 6 — PROFILE A: DECLINE C-9 WHERE EVERY FOLD ROUTE REFUSES — banked 2026-11-27
+
+Step 5's named follow-up, built and priced on its own. First re-derived
+at 806745f112 (the step-5 pin): itc as written 29,363,289 = 146.82/unit
+(hash = refs.tsv @m); with VS_F6=0, 12,358,697 = 61.79 (the auto>>
+shape); the transduce spelling 3,967,287 = 19.84. Two new arms: the
+eduction spelling of the same chain — (reduce + 0 (eduction (comp
+(map #(quot % 65536)) (filter even?) (take n)) (iterate lcg 1))) —
+prices 3,967,332 = 19.84/unit: a hand-spelled eduction holding the
+full comp folds at the definitional floor under the current compiler.
+The nested spelling prices 29,363,289, digit-identical to the threaded
+one: C-9 claims both spellings alike.
+
+The refusal chain, in order. (1) F1's step vocabulary (f1-step-kind)
+holds map/filter/remove/keep only — (take n) is not a step, so F1's
+threaded arm and its eduction view arm refuse the chain. (2) The
+canonical classifier's recipe for take is "sequential" (macros.vs
+f6-stage-recipe), which the fold refuses. (3) The C-9 chain reader
+(f6-c9-chain) peels only step kinds, so with take outermost it reads
+zero stages and takes the whole take-chain as the base. (4) Step 5's
+eduction re-spell gates on a non-nil XF and refuses. (5) C-9's emission
+does not refuse: it claims the site with an empty stage list; the
+runtime's checked step deopts when the accumulator leaves the
+immediate-number class, and the site reruns as the plain lazy pipeline
+— the 146.82. C-9's own header states the intent the zero-stage base
+case defeats: take / take-while / halt-when "are no stage of the
+chain, so a site holding one stays as written".
+
+**The fix (src/vs/analyzer.vs +25/−1, vs.base).** A predicate beside
+the re-spell, f6-c9-refused-stage?: the chain reader read zero stages
+and the form it took as the base is a stage call no route's vocabulary
+holds — take, take-while, take-nth, drop, drop-while, halt-when,
+mapcat, map-indexed, keep-indexed, dedupe, distinct, partition-by,
+partition-all, each core-resolved through f6-c9-core? (a shadowed or
+redefined head does not qualify). In f6-c9-site's reduce arm, when the
+eduction re-spell declines and the predicate holds, the site is
+DECLINED (nil — it compiles as written) instead of taking the C-9
+emission. Sites over plain bases ((range n), (iterate f s), a var)
+keep the emission — C-9's designed case, "any SRC is taken"; eligible
+eduction sites and the frequencies/group-by/count arms are untouched.
+
+**Records and pair.** The session's eval context refuses this file's
+forms (step 5's E row), so §1.3's route again — under the pipeline
+cutover's tools: the harvest composed from session-start.vs's own
+partition, bundle and request stream, with the session spawned on the
+tool's argv (the driver itself cannot start on J: no host serves the
+:proc family — defect posted with the handover), and records written,
+stamped and checked by toolchain/records.vs: 17,613 definitions ·
+stale 0 · doubled 0 (the changed records are exactly f6-c9-site and
+the new f6-c9-refused-stage?). Probe pair by the link's own steps
+(records.vs linkstream; the bake-cut template byte-identical to step
+5's link, sha 7aa8fae9dc64136b; dropdel dropped 0; pairlink
+L 17828845; DROPDEL-VERIFY OK; VALID; unresolved-callees CLEAN; arm
+check CLEAN): byform 17,828,845 B sha 23b745a87245ed8c.
+
+**Prices under the probe pair (allocations; hashes = refs.tsv):**
+itc @200k 29,363,289 → 12,358,694 = 61.79/unit — the auto>> shape's
+price (its VS_F6=0 arm read 12,358,697; delta 3, run wobble), hash
+0ab1a21c04e57547 = refs @m; @20k hash 0290a96263fea33b = refs @s.
+mfs @1M 4,458,412, digit-identical to step 5 (hash f7e2dfcc2156d8e1);
+@10M completes rc 0 at 44,663,680 = 4.467/unit, digit-identical to
+step 5's reading. The nested itc spelling is unchanged (29,363,280:
+declining it leaves the nested calls, which price where the C-9 rerun
+priced them); the transduce control is digit-identical (3,967,287).
+
+**Parity battery on the pair (VS_TEST_TIMEOUT=2400):** auto_par_fuse,
+canonical_form, fold_par, fold_fusion, agg_splice_barrier, pscr_agg
+PASS; agg_stage_splice reproduces its pre-existing 118 passed /
+2 failed, digit-identical to the shipped-builder control — unmoved by
+this change.
+
+**Named next step (priced, not built):** the sequential-recipe
+eduction re-spell — where the chain reader stops at a refused stage,
+read the remaining chain as transducer stages and re-spell the site
+over the full comp. The hand-spelled arm prices it at 19.84/unit for
+c20's chain, against this fix's 61.79. Its risk is semantic (a stage
+head whose transducer form differs from its lazy form wants a
+roster-wide parity pass), where the decline's is zero; a separate
+change, on its own evidence.
