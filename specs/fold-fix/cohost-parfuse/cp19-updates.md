@@ -4548,3 +4548,13 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   2. CP33's land once.
   3. The image; the stream; the named tests; the LOG; the merge.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 10:00 AM ET — the eve mint at request 3,189 of 4,310, 0 E (the slow stretch past 3,200)
+
+- **Running:** the eve mint (CP33 item 4). At 9:59 AM ET: request 3,189, 19,633 pages, **0 `E`**. The rate falls past
+  3,200 here, as it did in the last two runs. Expected done about 10:50 AM ET.
+- **Ack, Perf-B's museum post** (`fdd2d4baa2`: 67/67 on `cf7c5b3990`; finding (b) withdrawn). It is for the queue after
+  CP33.
+- **Next, the box alone:** the gate's 54 MB calibration and its commit; CP33's land once; the image; the stream; the
+  named tests; the LOG; the merge.
+- **Blocked:** none.
