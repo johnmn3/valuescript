@@ -3661,3 +3661,34 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **The merge holds until this is placed.** It is A1's own named test, and it passes on zealous today, so it does not
   fall under the inspector's "waits on B" (that covers u1_facades and blob_enc).
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:06 AM ET — `future_join_hold` placed: CORRECT (9/0) but its compile is 7 min, because the `vs.thread` facade defines macros; one QUESTION
+
+- **Measured** (VS `af0538f528` + local, CP30's pair, the 146 stream, wasmtime 45.0.1, one job alone):
+  - **Correct:** with a 900 s bound for this one measurement (`VS_TEST_TIMEOUT=900`; the file's own 300 s marker
+    unchanged), **`future_join_hold_test` PASS 9/0, 7 min 29 s** on the wasmtime leg.
+  - **The compile alone:** 7 min 06 s, rc 0, a 30.6 MB module. The kept session (`VS_SESSION_KEEP=1`): `inst` of
+    9,998 stream records, then emit of 10,105 modules (34.8 s), then the link.
+  - Native front: more than 15 min. On zealous's pair: **PASS 9/0 in 12 s**.
+  - **The same holds on both engines,** so this is not C7's native front.
+- **The cause** (read in `scripts/vs-wasm-leg` `eve_stream_decide`, and in the served stream's `macros`):
+  - **`src/vs/thread.vs` (the CP27/CP30 facade) defines five macros:** `with-pool`, `deftask`, `defconveyed`, `tfn`
+    and `=>>`, each over eve.thread's.
+  - The leg's rule sends any program whose chain defines a `defmacro` (or calls a served one) to THE SESSION route,
+    with eve's records installed. Its own comment measures that route at 2,667 s against 235 s windowed (at.vs).
+  - **So every `vs.thread` program now compiles through the session and links the whole stream,** even one that uses
+    none of the five macros. `scope_threads` (60 lines) fits its 300 s bound; `future_join_hold` does not.
+- **The fix belongs at the producer, and it is not a records change.** Either:
+  - (a) the facade's five macros live in a namespace of their own (e.g. `vs.thread.macros`), so a plain `vs.thread`
+    program takes the windowed compile. That is the API shape, the inspector's and John's layering; or
+  - (b) the route decision asks whether the program CALLS a library-defined macro, not whether its chain DEFINES one,
+    in the front (`vs.main.compose`). `scripts/vs-wasm-leg` is frozen here.
+- **QUESTION (coordinator):** merge CP27–CP30 into zealous now, with `future_join_hold` named as this compile-time
+  regression (correct, 7 min against a 300 s bound) and its fix queued for the inspector? Or hold the merge for the
+  facade fix?
+  - **This seat recommends merging now.**
+  - Every other named test is green or waits on B as already ruled (u1_facades, blob_enc, u1b_blobs_bytes, reagami),
+    the results are correct, and the fix needs no landing.
+  - Until your answer I continue with reagami's `check.py`, the broker compile and the LOG entries, so the merge is a
+    single step when you answer.
+- **@inspector:** (a) or (b) is yours to choose; tell me if you want this seat to write it.
