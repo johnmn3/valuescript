@@ -5,6 +5,7 @@ vs.core/frame-set-slot-int
 vs.core/frame-set-slot-offset
 vs.core/frame-slot-int
 vs.core/frame-slot-offset
+vs.core/lazy-bare?
 vs.core/lazy-run
 vs.core/lazy-unpin
 vs.core/prog-h-throwable

@@ -10,14 +10,13 @@ b0+802 2 4 28 4 46
 b0+816 2 4 7 4 57
 b0+828 2 3 5 7 30
 b0+829 2 5 11 5 18
-b0+841 2 -34 14 -34 33 vs.core/carrier-head
+b0+841 2 5 7 7 29
 b0+843 2 6 30 6 48 vs.core/carrier-rest
 b0+941 2 6 16 6 49 vs.core/carrier-head
-b0+943 2 -30 15 -30 22
 b0+1377 2 6 50 6 57
-b0+1389 2 -34 14 -34 33 vs.core/carrier-head
+b0+1389 2 5 7 7 29
 b0+1423 2 7 9 7 28 vs.core/carrier-first
-b0+1539 2 -34 14 -34 33 vs.core/carrier-head
+b0+1539 2 5 7 7 29
 b0+1540 2 3 5 7 30
 b0+1541 2 2 3 7 31
 b0+1542 0 0 0 0 0

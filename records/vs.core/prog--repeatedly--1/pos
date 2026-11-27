@@ -3,3 +3,10 @@ vs-pos 1 relative
 b0+9 2 1 42 1 98
 b0+15 2 1 31 1 99
 b0+19 0 0 0 0 0
+== clo-a95b44f5e11cf7d4
+vs-pos 1 relative
+b0+11 2 1 60 1 72
+b0+17 2 1 49 1 97 vs.core/lazy-cell
+b0+19 2 1 73 1 96
+b0+25 2 1 49 1 97 vs.core/lazy-cell
+b0+253 0 0 0 0 0

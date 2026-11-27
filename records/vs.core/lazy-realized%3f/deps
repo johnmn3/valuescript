@@ -1,6 +1,7 @@
 =
 vs.core/frame-slot-int
 vs.core/frame-slot-offset
+vs.core/lazy-bare?
 vs.core/lazy-unpin
 vs.core/rt-atom-peek
 vs.core/rt-epoch-pin
