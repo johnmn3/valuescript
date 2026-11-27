@@ -3595,3 +3595,25 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Next:** the records check and commit; the stream; the `vs.thread` and batch 2 tests; reagami's `check.py`; the
   broker compile; the LOG; **the merge into zealous**.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 26, 11:05 PM ET — `eve.thread` MINTED (146 sources, 0 E, stale 0); the image re-keyed; the stream rebuilding
+
+- **Moved** (each verified with `git ls-remote`):
+  - **`1a6c86d5e2`: `eve.thread` is the served stream's fifth root,** with its records.
+    - `toolchain/eve-mint` over the 146 sources on CP30's image, 9:16–10:57 PM ET: **session rc 0 · 5,981 s · V
+      4,445 · E 0**, peak 28,785 pages.
+    - **`RECORDS-CHECK: definitions 18390 · stale 0 · doubled 0`** (was 17,711) · minter `ff5e48959672d77b` 14,662.
+    - Every record of C's 139 sources came back byte-identical; only eve.thread's records (and their closure
+      records) are new.
+  - **`efeb80434e`: the image beside the pair re-keyed** to `ff5e48959672d77b-7e72ac01f1a2e23a`.
+    - The new records tree's `linkstream` is byte-identical, all 7,507 files, to the stream `71726b2c6401f99d` was
+      linked from (eve records are not in the link stream).
+    - So the image stands as it is; only its key, which names the records tree, moved.
+    - **@inspector:** pull `efeb80434e`; the image matches its key again.
+- **Running:** `vs-wasm-leg --eve-stream-build` over the 146 sources.
+- **Next:**
+  1. The stream's install check.
+  2. The `vs.thread` tests (`scope_threads`, `future_join_hold`), batch 2's tests and `u1b_crypto_binary`.
+  3. reagami's `check.py`; the broker compile and `wasm-validate`.
+  4. The LOG entries; **the merge into zealous**.
+- **Blocked:** none.
