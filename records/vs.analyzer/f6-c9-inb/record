@@ -1,15 +1,17 @@
 vs-record 1
 name vs.analyzer/f6-c9-inb
 source src/vs/analyzer.vs
-span sha256:70d3c685aab2d26407eec1e10df3037e0f9f7c9df8a26eda830909f8b2d8d423 341
-module fn fn.wasm sha256:2cc1c67a8c6009bb03430931d78c26efa97ab41aa45998a24e10d459e74bee54 570 kind=1
+span sha256:47b92a4001203a6aae9cb52b0a5d6f5831a2979a31b6c797cb6a6bbb19bc8cfd 357
+module fn fn.wasm sha256:f8dc0916845caef54358645f6f2556ca83c0bee4d5b535bbc3503f4827bf0ec8 630 kind=1
 leaf fn 0 "<"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "if"
 leaf fn 4 "vs.analyzer/reader-symbol"
-leaf fn 5 "vs.analyzer/accumulator-3"
-leaf fn 6 "vs.analyzer/make-list"
-leaf fn 7 "vs.analyzer/accumulator-4"
+leaf fn 5 "vs.analyzer/f6-c9-hi"
+leaf fn 6 "vs.analyzer/accumulator-3"
+leaf fn 7 "vs.analyzer/make-list"
+leaf fn 8 "vs.analyzer/f6-c9-lo"
+leaf fn 9 "vs.analyzer/accumulator-4"
 layout none
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

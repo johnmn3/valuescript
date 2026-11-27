@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/f6-c9-lo
+source src/vs/analyzer.vs
+span sha256:1369d7f09ad2ef65cf12338aa2921e4aac7c200a8ee545434a56f8bdab709451 102
+module fn fn.wasm sha256:e0f9d5d6faaeecd60199d2b7b4098f2db44df05177bff50ffc6c03f75f9adbf3 488 kind=1
+leaf fn 0 "-"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "bit-shift-left"
+leaf fn 4 "vs.analyzer/accumulator-3"
+leaf fn 5 "vs.analyzer/make-list"
+inline vs.analyzer/f6-c9-hi
+layout none
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
