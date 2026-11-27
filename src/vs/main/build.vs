@@ -513,16 +513,22 @@
          art (artifact ctx)
          clj? (= "clj" (c/file-dialect ctx file))
          libs0 (tr "lib-chain" (c/lib-chain ctx file))
+         ;; each file's Java libraries, its alias and default libraries, kept in the context's memo (keyed by the
+         ;; environment they read): a compile composes up to four times. MEASURED (2026-11-27, a vs.thread program on
+         ;; the native front, VS_COMPOSE_TRACE): four composes, three of ~50 s, each spending ~38 s in java-libs over
+         ;; the same files
+         ek (into {} (remove (fn [[_ x]] (or (nil? x) (= x ""))) (:env ctx)))   ; a nil and an absent variable read alike
+         jl (fn [f] (c/memo ctx [:java-libs f ek] (fn [] (j/java-libs ctx f))))
          ljlibs (reduce (fn [acc lf]
                           (if (or (not= "clj" (c/file-dialect ctx lf)) (str/starts-with? lf (str v "/src/")))
                             acc
-                            (dedupe-into acc (remove (fn [l] (= l "NS")) (j/java-libs ctx lf)))))
+                            (dedupe-into acc (remove (fn [l] (= l "NS")) (jl lf)))))
                         [] libs0)
          _ (tr "java-libs of the libs" nil)
          libs (if (seq ljlibs) (into ljlibs (remove (fn [l] (some (fn [x] (= x l)) ljlibs)) libs0)) libs0)
-         libs (if clj? (dedupe-into libs (remove (fn [l] (= l "NS")) (j/java-libs ctx file))) libs)
-         libs (tr "java-libs of the file" (dedupe-into libs (c/alias-libs ctx file)))
-         libs (tr "alias + default" (dedupe-into libs (c/default-libs ctx file)))
+         libs (if clj? (dedupe-into libs (remove (fn [l] (= l "NS")) (jl file))) libs)
+         libs (tr "java-libs of the file" (dedupe-into libs (c/memo ctx [:alias-libs file ek] (fn [] (c/alias-libs ctx file)))))
+         libs (tr "alias + default" (dedupe-into libs (c/memo ctx [:default-libs file ek] (fn [] (c/default-libs ctx file)))))
          libs (tr "stream filter" (if (env ctx "VS_EVE_STREAM_USE") (vec (remove (fn [l] (c/eve-stream-has-file? ctx l)) libs)) libs))
          data (c/carried-data ctx file)
          carried (vec (keep (fn [ns] (let [p (str v "/src/" (c/ns-rel ns) ".vs")]
