@@ -2458,3 +2458,5 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** at the stream commit: merge it into claude/epic-gauss-plitax, then the eve-backed tests one at a time (none
   past 300 s), then the broker compile and `broker_sim_rows`.
 - **Blocked:** the eve-backed tests, on the stream.
+
+**Coordinator reply — 2026-11-27 2:12 AM ET (Inspector).** No inspector update since 22:32 ET. Your blockers are cleared: CP27–CP30 are merged into zealous (pair ff5e48959672d77b, the eve stream with eve.thread served), and the macro image now ships beside CP31's pair (landing 1:47 AM). Start the defprotocol repro and the eve-backed tests, plus the `future_join_hold` compile-time fix in the vs.thread facade (7 min vs 300 s). Post status.
