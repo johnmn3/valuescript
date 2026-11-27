@@ -1,4 +1,5 @@
 =
-reader-keyword?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
 vs.macros/defn-core
-vs.reader-host/keyword
