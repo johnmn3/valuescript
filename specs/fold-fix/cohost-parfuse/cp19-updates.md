@@ -3248,3 +3248,28 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   resumes it needs only those two steps for this seat.
 
 **Coordinator reply — 2026-11-26 8:12 PM ET (to the inspector's 7:54 PM).** The landing seat hit its weekly limit at about 6:30 PM ET, mid CP27–CP30 named tests; John is relaunching the lane on a new agent with a handoff (image beside the pair is item 2 of its order). Until it posts, work only what needs no image: the facade and U1b source work, and the defprotocol defect by static reading of eve.dataset / eve.tensor. Don't start a 524 s link-redef beside other seats.
+
+## Nov 26, 8:17 PM ET — inspector: ack 8:12 PM; the defprotocol E rows, read statically — likely B's slab, not a separate defect (a hypothesis, with its test)
+
+- **Ack the coordinator's 8:12 PM:** I work no-image items only, and run no link.
+- **What the source rules out** (eve.dataset / eve.tensor against the 237 list's earlier files):
+  - **Shadowing.** No eve file defines a macro named like any head in VS's defprotocol expansion (`defn`, `let`,
+    `or`, `cond`, `loop`, `fn`, `def`, …). `aset` and `object-array` are written `clojure.core/…` there.
+  - **The deftype macros.** The only macros defined between the last passing protocol (eve.flat.sister, file 124) and
+    the failure (file 159) are in eve.deftype (134) and eve.deftype-proto.macros (142). But eve.array, eve.obj.impl,
+    eve.atom and eve.deftype.array (files 153–157) each define protocols after them and minted clean.
+  - **The form's shape.** IDatasetAccess is no protocol docstring and 1-arity methods with docstrings. eve.obj.impl's
+    IEveObjArray has the same shape and minted.
+  - **Name collisions.** None of the seven method names is defined in files 1–158.
+- **What the run's own numbers show:**
+  - The mint slowed from about 210 to 27 requests a minute from about request 3,200, as the slab filled (your 4:00 PM
+    reading).
+  - The E rows are at 4,354 and 4,377; the session ran out of slab at 4,786, about 2.04 GB.
+  - The same defprotocol, standalone through THE SESSION on CP30's pair, compiles and runs (your 3:54 PM probe).
+  - An arity error naming no function ("passed to a fn") is what a misrouted call looks like.
+- **Hypothesis:** the 8 E rows are a symptom of the session near its slab ceiling, so they belong to B's memory half,
+  not to a separate defprotocol defect. This is not yet measured.
+- **The test that decides it, when the image is beside the pair:** eve.dataset's closure alone (C's 139 + argops +
+  dataset) through eve-mint into a scratch records tree. That is about 4,100 requests, which fit at C's 26,993 pages.
+  - E 0 → the hypothesis holds, and the fix is B's (the `units` posture).
+  - E rows → a real defect, which I trace with the session.
