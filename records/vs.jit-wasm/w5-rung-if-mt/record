@@ -1,15 +1,18 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-if-mt
 source src/vs/jit_wasm.vs
-span sha256:476e430667232d2c6312b646964763e26bbf5ffa16103da89aeb1de68527ad2c 311
-module fn fn.wasm sha256:4851de6a8d00a0586b935dc6f97328e99b103050938ebdb58c372e3244a1c46d 875 kind=1
+span sha256:7917f2d5ff7b0efaad1b81c9223fc7d9a3a6ad0f7a80d08705bbf8c6a328572b 589
+module fn fn.wasm sha256:2314e348fa2018bbe947a0340886c6a9541d24fc59af5e6aaf6596c519bb0a2d 2508 kind=1
 leaf fn 0 "else"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "then"
-leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.jit-wasm/w5-served-long-if?"
-leaf fn 5 "values-equal"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/w5-ah-noreturn-callee?"
+leaf fn 5 "vs.jit-wasm/w5-rung-mt"
+leaf fn 6 "vs.jit-wasm/w5-served-long-if?"
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/w5-rung-noret?
+inline vs.jit-wasm/w5-rung-type?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

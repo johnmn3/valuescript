@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-intfold?
 source src/vs/jit_wasm.vs
-span sha256:91b536bf9fa50bfe2dd677816689dea58d5cb3044040e925b88e6fa69c010868 312
-module fn fn.wasm sha256:dd0fd406a57d2697c733da72c5e680834cff38cdfbb8637f955daa1d8855159d 1447 kind=1
+span sha256:2a2812075f40a3745e95bad92e50630b605d2bd14ef37b8a25cb593f7741ecd3 604
+module fn fn.wasm sha256:d205f4a4ec6f005e4133c0fbeb3f46c8126f735ac1604d1d520b449649ea790b 1582 kind=1
 leaf fn 0 "VS_F5"
 leaf fn 1 "System/getenv"
 leaf fn 2 "0"
@@ -14,10 +14,11 @@ leaf fn 7 "vs.jit-wasm/-u5-core-name"
 leaf fn 8 "int?"
 leaf fn 9 "slot"
 leaf fn 10 "vs.jit-wasm/w5-guard-param?"
+leaf fn 11 "vs.jit-wasm/w5-rung-mt"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-f5?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

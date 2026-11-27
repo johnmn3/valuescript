@@ -15,7 +15,8 @@ b0+748 2 2 3 16 15 cond
 b0+753 2 7 10 7 39 vs.analyzer/f1-bare-ok?
 b0+773 2 7 5 7 40
 b0+934 2 2 3 16 15 cond
-b0+939 2 8 5 8 38
+b0+939 2 8 10 8 37 vs.analyzer/f1-bare-ok?
+b0+959 2 8 5 8 38
 b0+1120 2 2 3 16 15 cond
 b0+1125 2 9 10 9 37 vs.analyzer/f1-bare-ok?
 b0+1145 2 9 5 9 38

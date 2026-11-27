@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-rung-noret?
+source src/vs/jit_wasm.vs
+span sha256:3e46dd0d7866068fd9f34477207a5bb1a647f59acf7340e3f2680e4c64799c43 121
+module fn fn.wasm sha256:1eaa37b6326e8c6373715fb12db72c7859397880a908929cce4c34fd0d4ef3ff 698 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w5-ah-noreturn-callee?"
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

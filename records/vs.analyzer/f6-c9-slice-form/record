@@ -1,0 +1,39 @@
+vs-record 1
+name vs.analyzer/f6-c9-slice-form
+source src/vs/analyzer.vs
+span sha256:201fb98bc1d063da0abd4fab57163113634ee54ad99693ed930d5fa0fbbaf17a 2258
+module fn fn.wasm sha256:953348c3ee1d5bb7f3978180fe7e450b9ac0c2e3afa3c8be175456019e337ab7 2167 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "s--vs-c9s"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "a--vs-c9s"
+leaf fn 4 "x--vs-c9s"
+leaf fn 5 "r--vs-c9s"
+leaf fn 6 "hi--vs-c9s"
+leaf fn 7 "lo--vs-c9s"
+leaf fn 8 "prog-h-fold-deopt!"
+leaf fn 9 "vs.core"
+leaf fn 10 "vs.analyzer/accumulator-1"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "fn"
+leaf fn 13 "vs.analyzer/reader-symbol"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "if"
+leaf fn 17 "int?"
+leaf fn 18 "clojure.core"
+leaf fn 19 "let"
+leaf fn 20 "*"
+leaf fn 21 "+"
+leaf fn 22 "vs.analyzer/accumulator-3"
+leaf fn 23 "<"
+leaf fn 24 "vs.analyzer/accumulator-4"
+leaf fn 25 "bit-shift-left"
+leaf fn 26 "-"
+leaf fn 27 "reduce"
+leaf fn 28 "js-nth"
+leaf fn 29 "form-count"
+inline vs.analyzer/f6-c9-inb
+inline vs.analyzer/f6-c9-rebuild
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

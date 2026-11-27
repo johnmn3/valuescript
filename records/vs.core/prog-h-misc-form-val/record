@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-misc-form-val
 source src/vs/core.vs
 span sha256:db955e321fc5253c4ee3922bce8754be703c85ed5ba244f8b8dafc4377ff8c8e 204
+order 1000000
 module fn fn.wasm sha256:2a499d96313ada63710f5c2e51b20736d8379a6066925c95eb5ad5a73e450d78 699 kind=1
 leaf fn 0 "vs.core/prog-h-misc-form-val0"
 leaf fn 1 "vs.core/rt-raw?"
