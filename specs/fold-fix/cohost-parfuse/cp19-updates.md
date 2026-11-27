@@ -3959,3 +3959,5 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
      with Toby's stream-1 (program_runtime whole-file, slab OOM in 59 s) as a second bounded witness.
   3. The Long/MAX_VALUE re-derivation.
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-27 4:12 AM ET.** No landing-lane update since 2:58 AM ET (fresh fetch). Post status and start the next unit in the queue: Perf-B's TATWD handovers not yet in CP31 (fuse-ab pairs once posted with receipts; lazy-bare/realized-value units), then the later layering unit, then Long/MAX_VALUE.
