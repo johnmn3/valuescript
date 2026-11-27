@@ -8402,6 +8402,16 @@
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
 ;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
 ;; RF in REDO is a plain symbol again (no reader meta: a hint there would offer the rerun to S2)
+;; a fresh copy of form g — every list, vector and symbol made anew (a symbol keeps its name and namespace, not its reader
+;; metadata): the minted slice defn must share no object with the site's own forms. MEASURED (pair 4d6853f4, 9fda6a897a):
+;; the defn built over the site's stage forms themselves failed every C9 program's compile — (defn f [xs] (reduce + (map
+;; inc xs))) answered X 2 0 1553 inc — while the same output written by hand compiles and answers 9 (pair 12ed860e)
+(defn f6-c9-copy [g]
+  (cond
+    (reader-symbol? g) (vs.reader-host/sym (reader-symbol-name g) (reader-symbol-ns g))
+    (form-list? g) (let [n (form-count g)] (make-list (loop [i 0 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (reader-accum-push a (f6-c9-copy (form-nth g i)))) a))))
+    (form-vector? g) (let [n (form-count g)] (make-vector (loop [i 0 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (reader-accum-push a (f6-c9-copy (form-nth g i)))) a))))
+    :else g))
 (def f6-c9-slice-n (atom 0))
 (defn f6-c9-emit [code site rf init ch cx]
   (let [i (vs.reader-host/sym "i--vs-c9" nil)
@@ -8431,7 +8441,7 @@
              nil
              (let [nm (str "c9slice__vs" (swap! f6-c9-slice-n inc))]
                (f6-direct-pushv (form-nth cx 3) (make-list (accumulator-4 (reader-symbol "defn") (vs.reader-host/sym nm nil)
-                                                                          (form-nth sl0 1) (form-nth sl0 2))))
+                                                                          (f6-c9-copy (form-nth sl0 1)) (f6-c9-copy (form-nth sl0 2)))))
                (f6-direct-pushv (form-nth cx 4) nm)
                (vs.reader-host/sym nm nil)))
         rv (vs.reader-host/sym "r--vs-c9" nil)
