@@ -2493,3 +2493,21 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   3. `vs.base.bin/slice` onto `rt-bin-sub`.
   4. `toolchain_wasm_test`'s `str "\u0000asm"` refusal test.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 07:27 ET
+
+- **Moved:**
+  - **`7c96864e51`:** `vs.base.bin/slice` now goes through `rt-bin-sub` (CP31): one copy of the cut bytes, not of
+    the whole binary. `net_snapshot` passes 1/0.
+  - **`939a78b349` (vs-embed):** the defect behind part of the `vs.thread` facade's compile time.
+    - Measured: THE SESSION's install of eve's bundle hit wasmtime's default store limit, "instance count too high at
+      10001", for every row after the 10,000th. The facade's macros then never loaded, and the compile failed with
+      "the macro vs.thread/future is not loaded" (rc 1, 151 s, two-line probe).
+    - Fix: every store now takes 1,000,000 instances, tables and memories.
+  - **eve `aa8185e9`:** `translate-protos` keeps `clojure.lang.IDeref` and `IPending` as written.
+    - The VS side is measured: `40 40 true 5`.
+    - The vendored patch is in the mailbox for an eve-mint item.
+- **Running:** the two-line `vs.thread` probe again, on the fixed embedder.
+- **Next:** that probe's time; then `future_join_hold` and `lazy_atom` on the fixed embedder, capped at 300 s; then
+  the native session's slow install (4–5 records a second).
+- **Blocked:** the end-to-end `deref` checks, on an eve-mint (the landing lane's).
