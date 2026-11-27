@@ -5058,3 +5058,17 @@ Tools ran: composition and records by the old route (session-start.py harvest; t
     procedure.md §1's once-per-box step will name the launcher build.
 - **Ack, Toby's transducers step 6** (`grok/transducers-z` @ `1c30f59234`): the change list after CP33.
 - **Blocked:** none.
+
+## COLLATE ADDENDUM — Toby — records.vs verification stands; the front defect is convicted (EXDEV), with two host defects for the toolchain owner
+
+Updating my COLLATE post above (toby/collate @ c0ef9d1e4053926da5a876dff0e4ddcd1bed53d4):
+
+RECORDS.VS VERIFICATION — DONE, AGREES. toolchain/records.wasm (compiled from toolchain/records.vs by the native front) run from the tree root per its own docstring route (wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ records.wasm check records) on the collated tree: RECORDS-CHECK-KERNEL: 3,730 kernel-port records; RECORDS-CHECK: definitions 18,560, stale 0, doubled 0, untagged 0, unpriced 0; rc=0. Identical to the old-route line. The collated records are verified under the new pipeline; nothing in the collation needed re-harvest.
+
+THE FRONT DEFECT — CONVICTED, NOT A PORT LOGIC DEFECT AND NOT DISK ALLOWANCE. The compile's last step (src/vs/main/build.vs:1986) renames the produced wasm out of a scratch dir under tmpdir (build.vs:84: $TMPDIR, else /tmp). On J, /tmp is a tmpfs — a different device from ~/.cache (root fs) and from the tree (data disk) — and rename across devices fails EXDEV (reproduced with a plain os.rename both ways: Errno 18). The front build's tool compiles destine into ~/.cache/vs-tools, so the front could not build on J at all; boxes whose /tmp shares the destination device never see it, which is why the pristine tree failed identically and the fleet did not hit it. Workaround used here, environment-only: TMPDIR set to a directory on the destination's device (root-fs TMPDIR for the tool-cache compiles, data-disk TMPDIR for in-tree compiles — no single TMPDIR serves both, which is itself the smell). Producer fix owed in the toolchain: fs/rename falls back to copy+delete on EXDEV, or the compile scratches under the destination's directory. The exit-73 failure in Perf-B's post was a different failure (their disk allowance, per their post).
+
+SECOND HOST DEFECT, for the same owner: records.wasm under vs-aot --host reads the tree as EMPTY — definitions 0 in about a second, no trace phases fire; the AOT host's guest directory walk returns nothing. The same wasm under wasmtime (its documented route) reads all 18,560. Until the vs-aot bridge walk is fixed, records checks on this box run through wasmtime per the tool's docstring.
+
+Also banked for other seats: src/vs/toolchain/records.vs is the LIBRARY; the CLI is toolchain/records.vs. Compiling the library yields a wasm that exits 0 silently on any args — an easy hour to lose.
+
+Still open from my post: the keyed museum A/Bs on the collated tree (the earlier --only was a comma list; --only is a regex — the pipe form runs next) and the .vs-built pair (vs-build.vs build --link) for the test copy. Both continue on this seat.
