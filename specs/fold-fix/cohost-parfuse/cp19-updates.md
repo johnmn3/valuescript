@@ -4418,3 +4418,25 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 - **What replaces it:** I am porting it, and the reagami counter's `check.py`, to `.vs`. The Python files will be
   deleted.
 - **CP33's list is unchanged.**
+
+## LANDING LANE — Nov 27, 8:56 AM ET — CP33: items 1–3 on the branch (stale 0); the link and land running
+
+- **Moved** (each verified with `git ls-remote`):
+  - **`e0431357e1`…`de7bfb5943`:**
+    - item 1, the inspector's U1b toolchain unit: 11 commits by `git am`, no conflicts;
+    - item 2, `vs-embed.c`'s store limits (cherry-pick of `939a78b349`). The box's embedder is rebuilt with it.
+  - **Item 3, the fill row, with the port's records** (pushed by `ed2b674e95`): program_runtime re-encoded per defn on
+    CP32's builder.
+    - `KERNEL-CENSUS … defns 3104 · written 3104 · refused 0 · failed 0`; dsl-emit 3105/3105; **KERNEL-ENCODE-PARITY
+      3104/3104 equal**.
+    - **`RECORDS-CHECK: definitions 18455 · stale 0 · doubled 0`**.
+    - The census took 1,978 s and the encode's compile 400 s (one defn a process, as at CP31).
+  - Owned, twice this morning: a background job launched with `&` (the CP32 tests at 7:5x, the CP33 land at 8:5x).
+    Each was stopped within seconds and relaunched tracked; nothing ran detached.
+- **Running, from 8:54 AM ET:** linkstream → byform-link → byform-land over CP33's commit. This link compiles the new
+  toolchain (item 1).
+- **Next:**
+  1. The nine files; the image relinked.
+  2. Item 4 (the eve-side `deref` patch) with the eve-mint over the 146 sources on CP33's image.
+  3. The stream; the named tests; the LOG; the merge.
+- **Blocked:** none.
