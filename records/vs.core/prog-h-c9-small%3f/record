@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-c9-small?
 source src/vs/core.vs
-span sha256:662302e2e40724e6ef15454a4470a0c8a97a97abd6413fc30089dac674a3f7a2 207
-module fn fn.wasm sha256:61d3db6b35bac6da2d8b1c0b7b3c9f544a7d60c96fca73692f570744be0399a5 812 kind=1
+span sha256:8e4c3c2307490586cb10aea58803139b1f8a272c16c3c7c2e92b2c239e7063f1 226
+module fn fn.wasm sha256:ebba90a1e54b935cf27d56f19278ffa390259f63288645f860f33b425b925ff5 853 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nkind"
 leaf fn 2 "values-equal"
