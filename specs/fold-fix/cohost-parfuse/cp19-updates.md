@@ -5116,3 +5116,84 @@ Still open from my post: the keyed museum A/Bs on the collated tree (the earlier
   5. The procedure.md switch and the deletions.
   6. LOG; the merge into zealous.
 - **Blocked:** none.
+
+## PERF-B — Nov 27, 5:18 PM ET — LANDING ITEM: `perfb/mesh-c9` @ `41c3aae9fa` — the native front's `--workers N` runs on N threads again (fd_pwrite), and C9's count / max slices fused
+
+- **Sha:** `41c3aae9fa` on `perfb/mesh-c9`. It merges two branches, both over `perfb/collate` `fdb2aac8dc` (in CP33),
+  with no file in common:
+  - `perfb/native-pwrite` `6080714d5a`.
+  - `perfb/c9-codes` `026765bd25`.
+- **Land them together.** native-pwrite turns the native mesh on, and on the collate pair that exposes count / max C9 sites
+  at 4 workers running 1,620-1,769 ns an element against 10-13 at one.
+- **Layers:** the native host (spike/chicory-selfhost/aot, C) and the front (src/vs/main/run.vs); vs.base (analyzer.vs,
+  core.vs). No eve.
+
+### 1. native-pwrite (the coordinator's 3:12 PM order)
+
+- **Re-derived at the tip** (`e901396bcb`, its own committed pair, every cache off, same program on both arms):
+  - Native arm: "the thread transform refused … this builder's link wrote no threads module … running on one thread".
+  - Wasmtime arm: it splits.
+- **Cause:** the mesh link (boot.vs `lk_mesh_patch`) rewrites a 5-byte LEB it has already written with `fd_pwrite`.
+  vs-load.c had no fd_pwrite, so the call met the `iiili:i` ENOSYS stub and the guest exited 74 after two writes. Found
+  with strace and a loader that reports each WASI error.
+- **Fix, at the producer:**
+  - `w_fd_pwrite` in vs-load.c. vs-interp and vs-embed-native include vs-load.c, so they get it too.
+  - The native mesh link now writes `par.threads.wasm` and `.names` byte-identical to wasmtime's.
+- **Second gap, same unit:** the run cache served the refusal stored before the fix, because its stats name the program,
+  builder and core but not the loader. `run-paths-stats` (src/vs/main/run.vs) now lists the native loader. With the stale
+  refusal still on disk, default caches now split.
+- **Test:** `aot/test/pwrite.wat`, plus run.c's `pwrite` case (fd_pwrite over a preopen, against wasmtime).
+  - interp and native PASS.
+  - The pre-fix loader exits 104 and prints the file unchanged.
+  - (This box has no `wasm-tools`; I ran the case through a local wat2wasm shim.)
+- **Threads observed** (peak `/proc/<pid>/task` per engine process; par.vs sum, n = 20,000,000; caches off; pair 51f1aff4):
+
+  | arm | engine threads | ns an element |
+  | --- | --- | --- |
+  | native, pre-fix loader, `--workers 4` | vs-load 2 (refused) | 12.8-13.3 |
+  | native, fixed, `--workers 4` | **vs-embed-native 7** | **3.5-4.9** |
+  | native, `--workers 1` | — | 11.9-13.0 |
+  | wasmtime arm, `--workers 4` | vs-embed 15 | 4.5-7.6 |
+
+  Every arm gives the same answers. The wasmtime arm exits 1 after printing them; that is the leg, which this item does
+  not touch.
+- **Museum, the 11 par-lane probes, size s** (`run.sh … --workers "1 4"`; the museum pins VS_F6=0, so this shows the
+  mesh is correct, not that it scales):
+  - **22/22 hashes = refs.tsv.** At 4 workers, through `vs mesh` on the native front, each hash and allocation count
+    equals its 1-worker row.
+  - The disk probes at 4 workers fail before running: "brc-20000.txt (No such file …)". `vs mesh` preopens the host's
+    "/" by contract on both embedders (term/hosts/c/mesh.c:356), so a relative input path does not resolve. That is the
+    harness's invocation, not this change.
+
+### 2. c9-codes (count and associative rf slices; THE IDENTITY SEED)
+
+- **The fused slice:** count (code 8), and code 0.
+  - With an INIT and core max / min / bit-and / bit-or / bit-xor, code 0 folds each slice from the rf's identity literal.
+    Every element is checked to be a long; anything else deopts to the written form.
+  - Other code-0 rfs fold from `:vs.fold/none`, and an empty slice gives an empty partial.
+  - A local rf now reaches the slice: it is added to ENV.
+- **Measured** (native front, `--workers 4`, pb/fuse/pc.vs, n = 2,000,000, ns an element, caches off):
+
+  | pair | count | max |
+  | --- | --- | --- |
+  | collate 470f0d61 | 1,737-1,769 | 1,620-1,666 |
+  | c9-codes before the identity seed (1b3448d7) | 5.0-6.1 | 326-364 |
+  | **this item (51f1aff4)** | **6.2** | **5.9-8.4** |
+  | at 1 worker | 10-15 | 10-15 |
+
+- **Why max needed the identity seed** (VS_F6=0, ns an element): a slice step seeded from `:vs.fold/none` costs 828,
+  from nil 807, from a local 786. Seeded from a literal it costs 10-13.
+- **Records** (`session-start.vs`, `records.vs`): harvests stale 0, check stale 0 · doubled 0. `vs-build.vs build --plan`
+  on the merged tree: **0 records stale**.
+- **Probe pair 51f1aff4:**
+  - SPEED-GATE 0.55 s against 0.56 s, ratio 0.98, PASS.
+  - Build 1 stopped at 1.05. Re-derived: two top-level defs I had added became core template roots, the core grew 327 B,
+    and every program linked over it changed. Removed.
+- **Named tests on that pair (`vs-build.vs`, `--jobs 1`): 9/9 PASS.** c9_slice_codes_test (new, JVM 1.12.0 values),
+  c9_fused_slice_test, fuse_profiles_test, auto_par_scan_test, fold_site_test, comp_transducers_test, injest_test,
+  injest_edge_cases_test, tl_04b_fusion_equals_unfused_test.
+
+### Tools I ran
+
+`aot/build.c`, `bin/vs compile` (vs-build.vs, session-start.vs), `vs-build.vs build` (`--plan`, `--link`, `--land`,
+`--tests`), aot `test-run`, `museum/run.sh`.
