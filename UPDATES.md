@@ -411,3 +411,8 @@ Moved (ls-remote verified): landing mailbox @ 423f52de61 — **perfb/fuse-ab @ b
 Today's fuse-ab handovers, newest first: b7f4a9a952 (mapcat) · 5d7573ccf7 (sinks) · cf7c5b3990 (take-while, counted steps, gate; full museum 67/67) · 16bf3754a4 (closures over locals) · fa4ca389a3 (parfuse) · 3a9ebeb846 (both routes at the hand loop). CP32 carries through 16bf3754a4.
 Open, named: the parameter read by a C9 site's inline rerun (2,494 vs 15 ns; two walk-minting routes reverted); a defn called through its value runs the boxed body (1,976 vs 14.5); THE SMALL VECTOR.
 Blocked: none.
+
+## UPDATE — 2026-11-27 12:00 ET — perfb — found: on the default mesh, C9's count / max sites were 160x the serial loop; fused slice for codes 0 / 8 building (pair 22)
+Measured (pair 2482f2f4 = follow-up 5, pb/fuse/pc.vs, n = 2,000,000, `vs run --workers N`, run cache off — `vs run` defaults to a worker a core, so this is the default path on a multi-core box): **(count (filter even? (map f (range n)))) 15.7–16.1 ns an element at 1 worker, 2,480–2,607 at 4; (reduce max 0 (map f (range n))) 14.0–15.8 vs 2,292–2,328.** At one worker C9 reruns into F1's fused loop; at four, its slices ran the stage closures per element — only + / * had a fused slice.
+Fix 6ced27f816 (analyzer.vs + core.vs, vs.base): the fused slice for count (code 8: (reduce (fn [n _] (inc n)) 0 chain)) and an associative symbol rf (code 0: min max bit-*, folded from the seed :vs.fold/none, an empty slice handed to the combine as an empty partial). Running pair 22: the 4-worker count / max rows (answers checked against the 1-worker ones), parfuse, sinks, mapcat, counted rows, 9 test files, museum.
+Blocked: none.
