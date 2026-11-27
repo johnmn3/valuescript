@@ -283,6 +283,25 @@
   (when (exists? p)
     (doseq [q (reverse (vec (file-seq p)))] (mp/delete! q))))
 
+(defn- ship-per-def!
+  "mint-records' ship_per_def: the reference tree rs shipped into out-root with PER-DEF REPLACEMENT (--into-existing's
+   contract): each definition directory the mint wrote replaces the one already there, whole; a top-level file is
+   copied. MEASURED before (landing lane, 2026-11-27 11:20 AM ET, CP32's builder 7f54f5677572151f, `vs-build mint …
+   --into-existing --jobs 4 universe` into a tree holding the eve family): copy-tree! merged, so every old built/ stamp
+   stayed beside the new one — the mint's own check said doubled 0, records.py check over the tree said doubled 1978
+   ('stamps two versions of vs.analyzer-scope/nsc-refers-text'), the defect mint-records fixed on 2026-11-24"
+  [rs out-root]
+  (mp/mkdir! out-root)
+  (doseq [ns (sort (mp/list-dir rs))]
+    (let [src-ns (str rs "/" ns) dst-ns (str out-root "/" ns)]
+      (if (not (dir? src-ns))
+        (file/write-file dst-ns (file/read-file src-ns))
+        (do (mp/mkdir! dst-ns)
+            (doseq [d (mp/list-dir src-ns)]
+              (let [a (str src-ns "/" d) b (str dst-ns "/" d)]
+                (delete-tree! b)
+                (if (dir? a) (copy-tree! a b) (file/write-file b (file/read-file a))))))))))
+
 (defn- spawn-gap
   "the step needs a process the launcher spawns (BUILD-CUTOVER.md C9): named, and the run stops, exit 3"
   [what]
@@ -548,7 +567,7 @@
         (when (and partition cur)
           (partition! {:vsdir vsdir :work work :out-root out-root :builder builder :jobs jobs :minter bsha :t-all t-all :serial-s serial-s})
           (System/exit 0))
-        (copy-tree! rs out-root)
+        (ship-per-def! rs out-root)
         (if (not cur)
           (do (println (str "MINT-RECORDS-COLD: no reusable reference — shipped the whole-file sessions' tree (file-parallel, the "
                             "serial reference's own unit) as the product and banked the reference dump at " rs "; the next mint in "
