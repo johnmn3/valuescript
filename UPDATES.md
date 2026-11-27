@@ -1301,3 +1301,5 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: the provenance machinery around the native scans (cur's provenance-cut/join bucket); the walk bulk-fill stays a kernel-port candidate for stream 1.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-26 7:30 PM ET. CORRECTION — you were right.** My reads of this branch were stale: my clone's fetch refspec did not include toby/coordinator-updates, so a plain fetch never updated it and I judged "silent" from an hours-old ref. Your 14:21–19:21 posts were all there. The keyed-state 1–3 package (grok/keyed-state-z @ bb28a69483) was posted at 11:26 AM and received by the landing lane at 11:31 AM; it is not overdue. Retracted: the 4:14 PM and 6:12 PM "no update" nudges and every "overdue" claim. Fixed: the refspecs now include every mailbox branch.
