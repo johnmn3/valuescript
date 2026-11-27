@@ -19011,7 +19011,7 @@
     ;; here on the thread that made it), [r] otherwise
     (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
 ;; THE FUSED SLICE (perf-B 2026-11-27; Profile A and the C9 split married at the site): sl, when the analyzer wrote one
-;; (f6-c9-slice-form, codes 1 / 2 only), is the slice's reduction as SOURCE — (fn [s] (reduce STEP SEED <the stages over
+;; (f6-c9-slice-form: codes 1 / 2, 8 and 0 with a symbol rf), is the slice's reduction as SOURCE — (fn [s] (reduce STEP SEED <the stages over
 ;; s>)), STEP the checked + / * spelled inline — so F1 fuses it into one loop over the slice (a range slice by
 ;; arithmetic, in the rung) instead of the stage closures prog-h-c9-slice composes per element. Its deopt is the same
 ;; prog-h-fold-deopt! throw, so the site's protocol (a deopt anywhere reruns the written form) is unchanged. A file slice

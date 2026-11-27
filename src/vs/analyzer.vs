@@ -8529,7 +8529,8 @@
                ;; it boxed. MEASURED before (pair aec70c6f, n = 100,000): (->> … (reduce + 0)) under C9 706 ns / 1.00
                ;; allocations an element; the 2-arity twin, whose REDO has no INIT, 13.8 / 0
                :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
-        env (make-vector (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new)))
+        ;; the chain's locals, then the rf's: code 0's slice calls a symbol rf, which may be a local of the frame
+        env (make-vector (f6-c9-locals-of rf0 (form-nth cx 0) (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new))))
         sl (f6-c9-slice-form code ch env rf0)
         rv (vs.reader-host/sym "r--vs-c9" nil)
         rk (vs.reader-host/keyword "rerun" "vs.fold")
