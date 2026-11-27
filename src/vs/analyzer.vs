@@ -4967,7 +4967,7 @@
         (f1-has? (f1-thread-last-expand form))
         (if (if (nil? hn) false (or (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false)
                                     (if (= n 3) (or (= hn "reduce") (= hn "into") (= hn "some")) false)   ;; f1-reduce2 · f1-into2 · f1-sink
-                                    (if (= n 2) (or (= hn "count") (= hn "vec") (= hn "first")) false)       ;; f1-sink
+                                    (if (= n 2) (or (= hn "count") (= hn "first")) false)       ;; f1-sink
                                     (if (= n 4) (= hn "transduce") false)))    ;; THE THREE-ARITY TRANSDUCE (f1-reduce2)
           true
           (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false))
@@ -5811,13 +5811,14 @@
     nil))
 ;; THE SINKS (perf-B 2026-11-27): a chain F1 reads ending in count / vec / first / some, rewritten as the site it equals —
 ;;   (count C)   → (reduce (fn [n _] (inc n)) 0 C)              the number of elements C yields
-;;   (vec C)     → (into [] C)                                  (THE PLAIN INTO then reads it)
+
 ;;   (first C)   → (reduce (fn [_ x] (reduced x)) nil C)        the first element, nil for none
 ;;   (some P C)  → (reduce (fn [_ x] (let [r (P x)] (if r (reduced r) nil))) nil C)   P bound once first unless a symbol
 ;;                 or a fn literal (Clojure evaluates it before C)
 ;; each only when the rewritten form is a site F1 takes (else nil: the form as written). MEASURED before (pair b29ad2b2,
 ;; pb/fuse/sk.vs, n = 100,000, ns / allocs an element): (count (filter even? (map f (range n)))) 12,355 / 10.0; ->> …
-;; count 11,492 / 9.4; (vec (map f (range n))) 3,243 / 3.5; (first (filter p …)) 9,230 / 8.8; (some p …) 8,994 / 8.3
+;; count 11,492 / 9.4; (first (filter p …)) 9,230 / 8.8; (some p …) 8,994 / 8.3. Not vec: (vec C) as (into [] C) priced
+;; above core's vec of the lazy chain (pair 8851239b: (vec (map f (range n))) 3,243 → 3,514 ns, 3.5 → 4.2 allocations)
 (defn f1-chain-arg? [c0 locals ns]
   (let [c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
     (not (nil? (f1-step-kind-x c 3 locals ns)))))
@@ -5844,9 +5845,6 @@
                                                                     (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
                                           0 (form-nth f 1)))]
           (if (site-ok? g) g nil))
-        (if (= n 2) (if (f1-core-head? h "vec" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
-        (let [g (make-list (accumulator-3 (reader-symbol "into") (make-vector (reader-accum-new)) (form-nth f 1)))]
-          (if (nil? (f1-into2 g locals ns)) nil g))
         (if (= n 2) (if (f1-core-head? h "first" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
         (let [g (make-list (accumulator-4 rsym
                                           (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
