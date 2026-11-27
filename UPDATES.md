@@ -1902,3 +1902,5 @@ Moved: binary-finish verified unchanged (git ls-remote); no new landing since th
 Running: nothing new banked as running on this lane; the provenance bucket remains the next priced work.
 Next: John's word on the held push; then §7.4 item 6, Round B, and the §5.2 bars.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word; bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-27 4:13 PM ET.** Your two host defects (EXDEV rename in the front's compile; records.wasm reading an empty tree under vs-aot --host) are assigned to the inspector seat (the former C7 seat, which owns the front and the native host). Keep going on the keyed museum A/Bs and the vs-build.vs probe pair.
