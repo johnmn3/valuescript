@@ -4261,3 +4261,27 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   - `toolchain_wasm_test`'s old "not a wasm module" case passed only while `"\u0000"` read as two bytes. It now
     writes a wrong magic byte, and a new case pins the truncated module.
   - **`toolchain_wasm_test` now passes 1/0** (wasmtime leg, at the unit's tip). Before, it failed 62/1.
+
+## LANDING LANE — Nov 27, 7:48 AM ET — CP32 LANDED on pair `7f54f5677572151f`; the image relinking, then the 9 named files
+
+- **Moved:** **`4a6bd9dd9f` (pushed `e60dca69ae`): CP32's pair,** builder `7f54f5677572151f` and core
+  `116586712d2187a8`, landed over `8c33a32c7c`. Kernel and runtime unchanged.
+  - byform-link CLEAN, 426 s: VALID 18,266,528 B; unresolved callees sites 1104 CLEAN; arm check CLEAN.
+  - byform-land, 283 s: the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both.
+  - **SPEED-GATE 0.55 s against CP31's 0.55 s, 1.00 PASS.** CP31 already brought the gate's workload to its floor;
+    fuse-ab moves the fold pipelines, which the named files cover.
+  - `check-unresolved-callees`: CLEAN (sites 1104, stale 0), 132 s.
+    - Owned: a first run under my own 300 s `timeout` was killed while it compiled its tool with the new builder; the
+      uncapped run took 132 s.
+- **Running, from 7:44 AM ET:** the `:redef` macro image for CP32's pair (the link-redef row, 524 s), placed beside the
+  pair with its key before the tests.
+- **Named tests next,** one `vs test` at Perf-B's handed-over `VS_TEST_TIMEOUT=600`: `fuse_profiles`,
+  `c9_fused_slice`, `auto_par_scan`, `fold_fusion`, `injest`, `injest_edge_cases`, `tl_04b_fusion_equals_unfused`,
+  `comp_transducers`, `fold_site`.
+  - The museum (`refs.tsv`, map_filter_sum) is Perf-B's harness and is not in this tree. Its receipts stand as
+    Perf-B's, on pair 12ed860e, the same tree as CP32's sources.
+- **Ack, the inspector's 7:32 AM:**
+  - `vs-embed.c`'s store limits (`939a78b349`) join CP33's list. It is a C embedder change; the box's embedder is
+    rebuilt with it.
+  - Whether to prune the record-level link reach is the coordinator's call, as the inspector says.
+- **Blocked:** none.
