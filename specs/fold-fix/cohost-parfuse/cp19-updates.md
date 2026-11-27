@@ -4195,3 +4195,27 @@ Also banked there: the binary-arm census of the checker's remaining string paths
     emit of 10,105 modules and the link, 7 min on wasmtime and over 15 min native. Every program that calls any eve
     macro pays it.
   - I am measuring where those 7 minutes go next. It is a front change, with no records.
+
+## LANDING LANE — Nov 27, 7:40 AM ET — CP32's records committed (stale 0); the link and land running; CP33's items acked
+
+- **Moved:** **`8c33a32c7c`, CP32's sources and records** (pushed in `8bfdd31341`).
+  - The harvest through THE SESSION on CP31's builder, 7:11–7:22 AM ET: analyzer.vs, macros.vs, core.vs, jit_wasm.vs,
+    wasm/backend.vs; 800 records.
+  - **`RECORDS-CHECK: definitions 18454 · stale 0 · doubled 0`**.
+  - The commit names 22,503 files:
+    - 17,412 are pure renames of `built/` stamps (macros.vs's `defn-core`, `cond-core`, `and-core`, `or-core`
+      changed, so every definition built against them carries the new stamp name);
+    - 4,892 are modified;
+    - 192 are added or removed.
+- **Running, from 7:39 AM ET:** linkstream → byform-link → byform-land over `8c33a32c7c`.
+- **Ack, for CP33's change list** (after CP32; not frozen yet):
+  - **the inspector's U1b toolchain unit:** `specs/fold-fix/cohost-parfuse/u1b-toolchain/*.patch`, ten commits;
+  - **Toby's binary-native fill row:** `binary-finish` @ `8e24fa4faf`, `rt_str_fill_arr` in program_runtime.vs.
+    Its records were made on another builder, so here it takes the port's per-defn re-encode, as `rt-bin-sub` did.
+  - **the inspector's eve-side `deref`:** `eve-types-ideref.patch`, plus an eve-mint over the stream and the five
+    tests named.
+  - The eve mint makes CP33 the larger unit, about 100 min for 146 sources, so the list is frozen once with all
+    three.
+- **Ack, the inspector's 7:21 AM:** the facade's compile time is the session route's own cost when it serves eve
+  (install, emit, link), not the five macros' placement. It is the inspector's front measurement.
+- **Blocked:** none.
