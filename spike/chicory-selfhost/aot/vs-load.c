@@ -385,6 +385,11 @@ static ssize_t io_prd(int fd, uint8_t *p, size_t n, int64_t *off) {
   if (r > 0) *off += r;
   return r;
 }
+static ssize_t io_pwr(int fd, uint8_t *p, size_t n, int64_t *off) {
+  ssize_t r = pwrite(fd, p, n, (off_t) *off);
+  if (r > 0) *off += r;
+  return r;
+}
 static int32_t iovs(vs_inst *I, int32_t fd, int32_t iov0, int32_t n, int32_t done_p, iofn op, int write_all, int64_t off) {
   wfd *f = fdget(fd);
   if (!f || f->is_dir) return f ? E_ISDIR : E_BADF;
@@ -448,6 +453,12 @@ static int32_t w_fd_read(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t
 }
 static int32_t w_fd_pread(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) {
   return iovs(I, fd, iov, n, p, io_prd, 1, off);
+}
+/* fd_pwrite: the mesh link (boot.vs lk_mesh_patch) rewrites a 5-byte LEB in bytes it has already written. Without it the
+ * call met the iiili:i ENOSYS stub and the link died 74: MEASURED (2026-11-27, pair e901396bcb's own and two probe pairs)
+ * every native-front compile under VS_LINK_MESH=1 wrote no threads module, so `vs run --workers N` ran on one thread */
+static int32_t w_fd_pwrite(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) {
+  return iovs(I, fd, iov, n, p, io_pwr, 1, off);
 }
 
 static int32_t w_fd_seek(vs_inst *I, int32_t fd, int64_t off, int32_t whence, int32_t out) {
@@ -742,6 +753,7 @@ static const binding WASI_FNS[] = {
   {"fd_prestat_dir_name", "iii:i", (void *) w_fd_prestat_dir_name},
   {"fd_filestat_get", "ii:i", (void *) w_fd_filestat_get},
   {"fd_pread", "iiili:i", (void *) w_fd_pread},
+  {"fd_pwrite", "iiili:i", (void *) w_fd_pwrite},
   {"fd_seek", "ilii:i", (void *) w_fd_seek},
   {"fd_readdir", "iiili:i", (void *) w_fd_readdir},
   {"path_open", "iiiiillii:i", (void *) w_path_open},
