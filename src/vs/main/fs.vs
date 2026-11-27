@@ -202,10 +202,26 @@
           (mkdir p)
           (directory? p))))
 
-(defn rename
-  "Moves `from` to `to` (one rename: same file system); true when it moved."
+(declare copy-file rm-rf)
+
+(defn- copy-into
+  "`cp -a from to` of a file, or of a directory and everything under it; true when all of it was copied."
   [from to]
-  (= 0 (wasi/path-rename from to)))
+  (if (directory? from)
+    (and (or (directory? to) (= 0 (wasi/path-create-directory to)))
+         (every? (fn [nm] (copy-into (str from "/" nm) (str to "/" nm))) (or (list-names from) [])))
+    (copy-file from to)))
+
+(defn rename
+  "Moves `from` to `to`; true when it moved. Across file systems (WASI's xdev, 75) the move is a copy, then the
+   source removed, as mv does it. REPORTED (Toby, 2026-11-27, box J): /tmp a tmpfs, ~/.cache and the tree on other
+   devices — the compile's last step renamed its module out of a scratch directory under /tmp and failed, so the
+   front could not build its tools there at all."
+  [from to]
+  (let [rc (wasi/path-rename from to)]
+    (cond (= 0 rc) true
+          (and (= 75 rc) (copy-into from to)) (do (rm-rf from) true)
+          :else false)))
 
 (defn unlink [p] (= 0 (wasi/path-unlink-file p)))
 
