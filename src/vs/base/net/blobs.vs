@@ -25,13 +25,16 @@
    index is that table (vs.core/rt-block-lookup). One form: there are no injected slab doors, no per-slab index here
    and no slot patcher (P8, IMPL-PLAN.md §4.4). A blob is the WIRE form of a block (WIRE.md §7, vs.net.walk).
 
+   BYTES. A blob is a binary (vs.base.bin, U1b): read in place, handed to the kernel's rows as it is (rt-block-adopt!,
+   rt-crypto-sha256, rt-block-text-bin). A byte string or a vector of 0..255 a caller hands in is taken at the edge.
+
    THE ExtCID SLOT. `encode-extcid` / `decode-extcid` are the pure forms of the kernel's 64-byte slot, the ExtCID core
    (PAGE_CID@0..15, INNER_OFFSET@16..21, VERSION@22, FLAGS@24, SHA-256@32..63; FORMAT.md §2.1)." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.net.s3-sign :as s3]
             [vs.base.net.crypto :as crypto]
             [vs.base.net.wire :as coord]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]   ; the binary (U1b: was vs.base.net.bytes, byte strings)
             [eve.net.codec :as codec]))
 
 ;; ── option reading ──────────────────────────────────────────────────
@@ -46,27 +49,23 @@
            v (if (nil? v) (get o (name k)) v)]
        (if (nil? v) dflt v)))))
 
-(defn- -bstr
-  "the bytes of x as a byte string, read in place below: a byte string as it is, a binary's bytes (one copy), a vector of
-   0..255 joined once by of-ints, nil as empty. (U1b: this was `(apply str (map byte v))`, a TEXT join — since B1 it
-   drops a leading 0x01 and rewrites a split surrogate pair, so a vector led by 0x01 hashed and adopted the wrong bytes)"
+(defn- -bin
+  "the bytes of x as a binary, read in place below: a binary as it is, a byte string's bytes (one copy), a vector of
+   0..255, nil as empty (vs.base.bin/bin)"
   [x]
-  (cond (nil? x) ""
-        (binary? x) (vs.core/rt-bin-str x)
-        (bytes/byte-string? x) x
-        :else (bytes/of-ints x)))
+  (bytes/bin x))
 
-(defn- -ints [x] (bytes/ints (-bstr x)))
+(defn- -ints [x] (bytes/ints (-bin x)))
 
 ;; ── SHA-256 ─────────────────────────────────────────────────────────
 
 (defn sha256-hex
-  "the 64-character hex SHA-256 of a byte string, a vector of 0..255 or a string's bytes — the kernel's digest
-   (vs.core/rt-crypto-sha256: exact over a byte string and no slab, IMPL-PLAN.md §9 A2). The pure-.vs SHA of
+  "the 64-character hex SHA-256 of a binary, a byte string, a vector of 0..255 or a string's bytes — the kernel's digest
+   (vs.core/rt-crypto-sha256: exact over a binary, read in place, and no slab, IMPL-PLAN.md §9 A2). The pure-.vs SHA of
    vs.net.s3-sign built a vector per byte that a compiled program never frees: a reader faulting a 300-entry map in ran
    the slab out checking 21 blobs (measured on the landing, fetch_on_miss_test.py run 2)"
   [data]
-  (bytes/hex (vs.core/rt-crypto-sha256 (-bstr data))))
+  (bytes/hex (vs.core/rt-crypto-sha256 (-bin data))))
 
 (defn sha256Hex [data] (sha256-hex data))
 
@@ -101,19 +100,19 @@
                     -17 "not canonical: an RRB relaxed vector node"})
 
 (defn load-blob-into-slab
-  "adopts `bytes` (a byte string, a block's wire form) under `sha`: the block's offset. The kernel verifies the bytes
-   against the key and rebuilds the block; throws naming the code when it cannot"
+  "adopts `bytes` (a binary, a block's wire form; a byte string or a vector is taken too) under `sha`: the block's
+   offset. The kernel verifies the bytes against the key and rebuilds the block; throws naming the code when it cannot"
   [slab sha bytes]
-  (let [off (vs.core/rt-block-adopt! (-bstr bytes) sha)]
+  (let [off (vs.core/rt-block-adopt! (-bin bytes) sha)]
     (when (< off 0)
       (throw (ex-info (str "block " (subs sha 0 (min 16 (count sha))) "… not adopted (" (get -adopt-errors off "?") ")")
                       {:sha sha :code off})))
     off))
 
 (defn read-block-bytes
-  "the `size` raw bytes at slab offset `offset` (a byte string): an adopted VALUE block's bytes are its canonical form"
+  "the `size` raw bytes at slab offset `offset` (a binary): an adopted VALUE block's bytes are its canonical form"
   [slab offset size]
-  (vs.core/rt-block-text offset size))
+  (vs.core/rt-block-text-bin offset size))
 
 (defn loadBlobIntoSlab [slab sha bytes] (load-blob-into-slab slab sha bytes))
 (defn readBlockBytes [slab offset size] (read-block-bytes slab offset size))
@@ -163,20 +162,20 @@
 ;; ── fetch a blob by SHA ─────────────────────────────────────────────
 
 ;; XOR 0xEE flips each nibble with 0xE, so a hex text's XOR-0xEE is a digit-for-digit map, one pass (U1b: this was hex →
-;; bytes → a vector of ints → bytes → hex); either case in, lower-case out
+;; bytes → a vector of ints → bytes → hex); either case in, lower-case out, the hex TEXT (the digits' binary as a string)
 (def ^:private -XE-DIGIT
   (let [h "0123456789abcdef" H "0123456789ABCDEF"]
     (into {} (mapcat (fn [i] [[(.charCodeAt h i) (.charCodeAt h (bit-xor i 14))] [(.charCodeAt H i) (.charCodeAt h (bit-xor i 14))]])
                      (range 16)))))
 (defn- -xor-ee-hex [hex-sha]
-  (bytes/of-ints (mapv (fn [i] (get -XE-DIGIT (.charCodeAt hex-sha i))) (range (.-length hex-sha)))))
+  (vs.core/rt-bin-str (bytes/of-ints (mapv (fn [i] (get -XE-DIGIT (.charCodeAt hex-sha i))) (range (.-length hex-sha))))))
 
 (defn address-ok?
   "THE ADDRESS IS THE CHECK (WIRE.md §7): a blob's bytes hash to its key — or, for a SET root (a map-root image, tag
    0xED), to its key XOR 0xEE…, the band its parent carries"
   [sha got plain]
   (or (= got sha)
-      (and (pos? (.-length plain)) (= 0xED (.charCodeAt plain 0)) (= sha (-xor-ee-hex got)))))
+      (let [p (-bin plain)] (and (pos? (bytes/len p)) (= 0xED (bytes/at p 0)) (= sha (-xor-ee-hex got))))))
 
 (defn- -plain-of
   "the plaintext bytes of `sha`'s blob from the store's response to its GET (:as :b64): decrypted under `ctx`, checked
@@ -186,7 +185,7 @@
     (if (not (and (>= status 200) (< status 300)))
       (throw (ex-info (str "Blob fetch failed: " (subs sha 0 (min 16 (count sha))) "... -> " status) {:status status :sha sha}))
       (let [wire (coord/base64-decode (:body resp))
-            plain (if (-has-gak? ctx) (crypto/crypt-blob ctx wire) wire)
+            plain (-bin (if (-has-gak? ctx) (crypto/crypt-blob ctx wire) wire))
             got (sha256-hex plain)]
         (if (address-ok? sha got plain)
           plain
@@ -214,14 +213,14 @@
        (-fetch-blob! slab sha s3-config ctx (-url s3-config "read" sha))))))
 
 (defn fetch-raw
-  "the bytes of the blob under `sha` (a byte string), fetched through a presigned GET and checked against their address —
+  "the bytes of the blob under `sha` (a binary), fetched through a presigned GET and checked against their address —
    NOT adopted: a blob that is no block (a graft, vs.net.graft) is read this way"
   [sha s3-config]
   (let [resp (-http s3-config (-url s3-config "read" sha) {:method "GET" :as :b64})
         status (:status resp)]
     (if (not (and (>= status 200) (< status 300)))
       (throw (ex-info (str "Blob fetch failed: " (subs sha 0 (min 16 (count sha))) "... -> " status) {:status status :sha sha}))
-      (let [plain (coord/base64-decode (:body resp))
+      (let [plain (-bin (coord/base64-decode (:body resp)))
             got (sha256-hex plain)]
         (if (= got sha)
           plain
@@ -273,7 +272,7 @@
    (let [head (-http s3-config (-url s3-config "head" sha) {:method "HEAD"})]
      (if (= 200 (:status head))
        nil
-       (let [base (-bstr data)
+       (let [base (-bin data)
              payload (if (-has-gak? ctx) (crypto/crypt-blob ctx base) base)
              url (-url s3-config "write" sha)
              resp (-http s3-config url {:method "PUT" :body (coord/base64-encode payload) :body-as :b64
@@ -288,7 +287,7 @@
   ([slab s3-config sha data ctx] (upload-blob slab s3-config sha data ctx)))
 
 (defn upload-all
-  "PUTs every [sha bytes] of `entries` (bytes a byte string or a vector of 0..255) the store does not already hold, as
+  "PUTs every [sha bytes] of `entries` (bytes a binary, a byte string or a vector of 0..255) the store does not already hold, as
    upload-blob does one — unencrypted — but a batch at a time: ONE presign call and a HEAD each, then ONE presign call
    and a PUT each for the ones the HEADs did not find (the dedup of P2), every HEAD and every PUT in flight together
    (-http-all; MEASURED 2026-10-26: the mirror's 160-message write, four round trips a block one after another, took
@@ -307,7 +306,7 @@
                                 (mapv (fn [[k d]]
                                         [(-url-in wu k "write")
                                          {:method "PUT" :body-as :b64 :headers {"Content-Type" "application/octet-stream"}
-                                          :body (coord/base64-encode (-bstr d))}])
+                                          :body (coord/base64-encode (-bin d))}])
                                       missing))]
             (doseq [[[k _] r] (map vector missing puts)]
               (when-not (and (>= (:status r) 200) (< (:status r) 300))
@@ -382,7 +381,7 @@
   "{:page-cid [16] :inner-offset n :version n :flags n :sha <64 hex>} of a 64-byte slot (a byte string, a binary or a
    vector), read in place"
   [slot]
-  (let [s (-bstr slot)]
+  (let [s (-bin slot)]
     {:page-cid (mapv (fn [i] (bytes/at s i)) (range -INNER-OFF))
      :inner-offset (bytes/read-u32le s -INNER-OFF)
      :version (bytes/at s -VERSION-OFF)
