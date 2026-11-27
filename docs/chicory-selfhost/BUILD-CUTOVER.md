@@ -194,6 +194,28 @@ When the change does touch eve, the eve leg's own unit is B (the session's memor
 checks, each held byte-identical on a landing before the bash goes; then `scripts/vs-wasm-leg` retires behind
 `vs.main` (§5a). After C9 no step of a landing is bash or Python.
 
+### 5d. The build at full parallel speed (operator, 2026-11-27; the unit after CP33)
+
+The operator, verbatim: "Now that we have auto-par-fusing, faster 1brc, etc, can we apply those 1brc techniques to the
+source loading and compilation process in parallel over the code base? With parallel linking and parallel landing and
+all the steps of the build process as fully parallelized as possible, let's make the build go at full speed."
+
+**What is serial today, and why** (read in the tools, 2026-11-27):
+
+| leg                          | today                                                       | why serial                                                                                     | the parallel form                                                                                         |
+| ---------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| records check / stamps / write | `records.vs` in one process: check 114 s (phases: rules 38, cur 19, evidence 18, parse 14, stamps 7 s) | written as one sequential pass; a `.vs` tool on `vs-aot` runs on one thread ("the thread transform … is not run natively") | 18k independent records: a chunked fold per worker with a combiner (the 1BRC shape), on a native host with threads |
+| corpus harvest               | one session over the stale files (9–19 min)                 | one image, one session                                                                         | the stale forms' DAG across N sessions (the unit is already one form; build-as-library §3)                  |
+| eve mint                     | one session in list order (100–117 min)                     | each file's macros load before later files expand them                                          | the order constrains macro definitions only; non-macro forms and the deferred emit (56% of the eve wall, build-as-library §4) split across sessions by name (item 3, open) |
+| kernel port re-encode        | chunked on N jobs in `vs-build.vs` (by hand today: 33–35 min one defn a process) | —                                                                                              | already parallel in the `.vs` build                                                                       |
+| THE LINK                     | one pass in the kernel (`boot.vs` `lk_*`, one arena): 426–666 s | one wasm instance mutating one arena                                                          | unknown until profiled: where the 426–666 s goes, and whether its 13 runs are separable                   |
+| land                         | checks side by side already (item 5): 219–283 s             | —                                                                                              | already parallel                                                                                          |
+
+**Order:** (1) the baseline: every leg's wall and CPU on CP33's landing, the first on the `.vs` tools, as price rows;
+(2) threads on the native host for `.vs` tools, then the records tools as parallel folds; (3) the per-form scheduler
+across sessions and the eve emit's split; (4) THE LINK profiled, then split where its structure allows. Each step's
+done bar is its leg's row moving on this box alone, with its receipt.
+
 ### 5a. `vs.main` — the port map of the bash front (MEASURED: `scripts/vs-wasm-leg`, 4,724 lines, 132 functions)
 
 `vs.main` is a VS program the launcher runs; `vs.cli` (merged, `40f3bb1fd6`) parses its argv. What the bash does,
