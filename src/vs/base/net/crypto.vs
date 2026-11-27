@@ -15,25 +15,27 @@
    its plaintext (vs.net.blob-io), so `decrypt-blob` takes that address and throws `blob authentication failed` when the
    plaintext it recovers does not hash to it — the check VSv1's fetch path made.
 
-   Bytes are vectors of 0..255 in and out of the primitives; the blob functions take a byte string (a string whose
-   characters are bytes) or a vector and answer a byte string. A ctx is {:gak :nonce :page-id :slot-idx} (also the
-   plain-object spelling {\"gak\" … \"pageId\" … \"slotIdx\" …}); gak and nonce are byte strings or vectors.
+   Bytes are vectors of 0..255 in and out of the primitives; the blob functions take a binary, a byte string or a
+   vector and answer a binary (vs.base.bin, U1b: the kernel's AES-256-CTR and SHA-256 rows read a binary in place). A
+   ctx is {:gak :nonce :page-id :slot-idx} (also the plain-object spelling {\"gak\" … \"pageId\" … \"slotIdx\" …});
+   gak and nonce are binaries, byte strings or vectors.
 
    Computation, not a host call (rule 16 arm a): AES, HKDF, HMAC and SHA-256 are written here and in vs.net.s3-sign.
    Speed: AES here runs on persistent vectors — the correctness path (its measured cost is in the L14 ledger); a hot
    path wants the kernel's aes.vs behind a program-level export." {:vs/lang true}
   (:require [vs.net.s3-sign :as s3]
-            [vs.base.net.bytes :as bytes]))
+            [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 ;; ── bytes ───────────────────────────────────────────────────────────
 
-(defn- -ints [x]
+(defn- -ints
+  "the bytes of x (a vector of 0..255 as it is; a binary, a byte string or a sequence by vs.base.bin) as a vector"
+  [x]
   (cond (nil? x) []
-        (bytes/byte-string? x) (mapv (fn [i] (.charCodeAt x i)) (range (.-length x)))   ; .-length: count is the character count
-        :else (vec x)))
+        (vector? x) x
+        :else (bytes/ints (bytes/bin x))))
 
-(defn- -bytes-str [v] (bytes/of-ints v))   ;; a byte join (U1b: `str` is a text join, which drops a leading 0x01 and rewrites a split surrogate pair)
-(defn- -bs [x] (if (bytes/byte-string? x) x (bytes/of-ints (-ints x))))
+(defn- -bs [x] (bytes/bin x))   ;; the binary the kernel's rows read in place
 
 ;; ── AES-256 (FIPS-197) ──────────────────────────────────────────────
 
@@ -187,12 +189,12 @@
 
 (defn crypt-blob
   "the AES-256-CTR transform of a blob under its ctx's block key: encrypts a plaintext, decrypts a ciphertext (the same
-   transform); a byte string. Throws when the ctx names a shredded block."
+   transform); a binary. Throws when the ctx names a shredded block."
   [ctx bytes]
   (let [k (ctx-block-key ctx)]
     (if (nil? k)
       (throw (ex-info "blob-crypto: the block's nonce is all zero (crypto-shredded): no key" {}))
-      (vs.core/rt-crypto-aes-ctr (-bs k) (-bs (blob-iv k)) (-bs bytes)))))   ;; the kernel's row, byte string out
+      (vs.core/rt-crypto-aes-ctr (-bs k) (-bs (blob-iv k)) (-bs bytes)))))   ;; the kernel's row, binary in and out
 
 (defn encrypt-blob [ctx plain] (crypt-blob ctx plain))
 
@@ -202,6 +204,6 @@
   ([ctx cipher] (crypt-blob ctx cipher))
   ([ctx cipher sha]
    (let [plain (crypt-blob ctx cipher)]
-     (if (= (bytes/hex (vs.core/rt-crypto-sha256 (if (bytes/byte-string? plain) plain (-bytes-str plain)))) sha)
+     (if (= (bytes/hex (vs.core/rt-crypto-sha256 plain)) sha)
        plain
        (throw (ex-info (str "blob authentication failed: the recovered bytes do not hash to " sha) {:sha sha}))))))

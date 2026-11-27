@@ -72,7 +72,7 @@
    slot is remapped only once no pinned reader can see the page it held (rt-region-evict!, then rt-region-reusable?)." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.base.region :as mmap]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]   ; the binary (U1b: was vs.base.net.bytes, byte strings)
             [vs.base.crypto :as crypto]))
 
 ;; ── the installed tier ──────────────────────────────────────────────────────────────────────────────────────────
@@ -181,7 +181,7 @@
 ;; share their pages with its heap (run 7: client.wasm posted ~10 MB a write, 9-10 pages near a whole region each, where
 ;; eve's writer posts 8-15 KB). write-pages walks the value from its root, through every slot, never entering a block
 ;; whose page the receiver holds (held?, a page CID's 32 hex digits — vs.merkle/block-pages' predicate), and places
-;; each block it enters, its bytes as this slab holds them (vs.core/rt-block-text), in a fresh page image of its own
+;; each block it enters, its bytes as this slab holds them (vs.core/rt-block-text-bin), in a fresh page image of its own
 ;; class: [64-byte header][bitmap][descriptor columns][blocks], the prefix a reader adopts (eve_page_adopt_b64), exactly
 ;; the layout eve.net.pages writes. Only addressing moves: a headed block's INNER_OFFSET becomes its place in its new
 ;; page, and a slot that names a block written here takes that block's new page CID and offset; a slot that names a held
@@ -219,12 +219,33 @@
 (defn- -u32 [s o] (bytes/read-u32le s o))
 (defn- -u48 [s o] (+ (-u32 s o) (* 4294967296 (+ (bytes/at s (+ o 4)) (* 256 (bytes/at s (+ o 5)))))))
 (defn- -le48 [n] (bytes/join [(bytes/u32le (mod n 4294967296)) (bytes/u8 (quot n 4294967296)) (bytes/u8 (quot n 1099511627776))]))
+;; U1b: the page writer's bytes are binaries (vs.base.bin): joined once (bytes/join), a run of one byte by doubling.
+;; A cut of a binary copies the whole of it (the core has no binary sub-range row), so a block's image and a page's
+;; base64 take ONE string view of their binary (rt-bin-str) and cut that in place (rt-ssub)
+(defn- -fill "n bytes of the value x" [n x]
+  (loop [n n piece (binary x) acc (binary)]
+    (if (<= n 0) acc (recur (quot n 2) (bytes/join [piece piece]) (if (odd? n) (bytes/join [acc piece]) acc)))))
+(def ^:private -B64-SLICE 61440)   ;; bytes: a multiple of 3, so the slices' texts concatenate to the whole's
+(defn- -b64 "the base64 text of the binary b, the kernel's encoder over 61,440-byte slices of one string view" [b]
+  (let [n (bytes/len b)]
+    (if (<= n -B64-SLICE)
+      (bytes/to-b64 b)
+      (let [view (vs.core/rt-bin-str b)]
+        (apply str (mapv (fn [a] (vs.core/rt-b64-encode (vs.core/rt-ssub view a (min n (+ a -B64-SLICE)))))
+                         (range 0 n -B64-SLICE)))))))
 (defn- -popcount [x] (loop [x x c 0] (if (zero? x) c (recur (bit-and x (dec x)) (inc c)))))
-(defn- -zeros "n zero bytes" [n]
-  (loop [n n piece (vs.core/rt-byte 0) acc ""]
-    (if (<= n 0) acc (recur (quot n 2) (vs.core/rt-bytes piece piece) (if (odd? n) (vs.core/rt-bytes acc piece) acc)))))
-(defn- -put "s with the bytes at off replaced by piece" [s off piece]
-  (bytes/join [(vs.core/rt-ssub s 0 off) piece (vs.core/rt-ssub s (+ off (bytes/len piece)) (bytes/len s))]))
+(defn- -zeros "n zero bytes" [n] (-fill n 0))
+(defn- -patch
+  "the first n bytes of the binary b with each [off piece] of patches (disjoint) written over them: one string view of b
+   cut between the patches (rt-ssub) and joined once"
+  [b n patches]
+  (let [view (vs.core/rt-bin-str b)]
+    (loop [ps (sort-by first patches) at 0 acc (transient [])]
+      (if (empty? ps)
+        (bytes/join (persistent! (if (< at n) (conj! acc (vs.core/rt-ssub view at n)) acc)))
+        (let [[o piece] (first ps)]
+          (recur (rest ps) (+ o (bytes/len piece))
+                 (conj! (if (< at o) (conj! acc (vs.core/rt-ssub view at o)) acc) piece)))))))
 
 (defn- -kv-walk
   "[the value slots, the end] of the n kv entries of a HAMT node's bytes b from p: [key length][value length][key][value]
@@ -240,11 +261,11 @@
   "{:kind :slots [offsets in the block] :extent bytes} of the block bytes b (bs its allocation): the slots and the payload
    by the kernel's layouts (hamt.vs, vec.vs: what eve.net.pages and vs.merkle read)"
   [b bs off]
-  (let [kind (get -kind-of-cid (bytes/hex (vs.core/rt-ssub b 0 16)))
+  (let [kind (get -kind-of-cid (bytes/hex-at b 0 16))
         o -own]
     (cond
       (nil? kind)
-      (let [h (bytes/hex (vs.core/rt-ssub b 0 16))]
+      (let [h (bytes/hex-at b 0 16)]
         ;; a fixed-layout deftype instance — a kernel struct block (sstruct.vs): CID word 0, its own offset @INNER_OFFSET
         ;; and the tag 0x1A where its body starts — is refused by name. Its shape word (@+260) and its layout word (@+8)
         ;; are this slab's addresses of the shape record and the layout keyword, which no page carries and no reader
@@ -290,21 +311,20 @@
 (defn- -page-cid
   "a written page's CID: SHA-256(salt ‖ seq u32 ‖ 0 u32 ‖ class)[0..16], byte 0 the class (alloc.vs next_page_cid; eve's)"
   [salt sq cls]
-  (let [d (crypto/sha256 (bytes/join [salt (bytes/u32le sq) (-zeros 4) (bytes/u8 cls)]))]
-    (bytes/join [(bytes/u8 cls) (vs.core/rt-ssub d 1 16)])))
+  (let [d (crypto/sha256 (bytes/join [(bytes/bin salt) (bytes/u32le sq) (-zeros 4) (bytes/u8 cls)]))]
+    (bytes/join [(bytes/u8 cls) (bytes/slice d 1 16)])))
 
 (defn- -bitmap [n]
-  (bytes/join [(-zeros 0)
-               (bytes/join (mapv (fn [_] (bytes/u8 255)) (range (quot n 8))))
-               (if (pos? (mod n 8)) (bytes/u8 (dec (bit-shift-left 1 (mod n 8)))) "")
+  (bytes/join [(-fill (quot n 8) 255)
+               (if (pos? (mod n 8)) (bytes/u8 (dec (bit-shift-left 1 (mod n 8)))) (binary))
                (-zeros (- (-bm-bytes n) (quot n 8) (if (pos? (mod n 8)) 1 0)))]))
 
 (defn- -local-of
   "the offset in this slab of the block the 64-B core at slab offset at names: its page CID's region here (this slab's
    own or an adopted one) plus the in-region offset — the page table's rebase; nil for a page this slab does not hold"
   [bases at]
-  (let [c (vs.core/rt-block-text at -core)
-        base (get bases (bytes/hex (vs.core/rt-ssub c 0 16)))]
+  (let [c (vs.core/rt-block-text-bin at -core)
+        base (get bases (bytes/hex-at c 0 16))]
     (when base (+ base (mod (- (-u48 c -inner) 65536) page-bytes)))))
 
 (defn write-pages
@@ -319,7 +339,7 @@
         bases (into {} (keep (fn [k] (let [c (vs.core/rt-page-cid-at k)] (when c [c (+ 65536 (* k page-bytes))])))
                              (range (:regions (stats)))))
         rcore (bytes/from-b64 (vs.core/rt-slot-text v))
-        rcid (bytes/hex (vs.core/rt-ssub rcore 0 16))]
+        rcid (bytes/hex-at rcore 0 16)]
     (if (or (bytes/zero-at? rcore 0 16) (held? rcid))
       {:root (root-text v) :pages {} :blocks 0 :bytes 0}
       ;; the walk: every block not in a held page, once — {off {:b bytes :bs :cls :kind :slots :extent :kids {slot child}}}
@@ -335,18 +355,18 @@
                           _ (when (> cls -bitmap-classes)
                               (-refuse "a block of the coalescing class (15) is past the page writer's classes" {:off off}))
                           bs (vs.core/rt-class-block-size cls)
-                          b (vs.core/rt-block-text off bs)
+                          b (vs.core/rt-block-text-bin off bs)
                           lay (-layout b bs off)
                           kids (reduce (fn [m p]
                                          (let [at (+ off p)]
                                            ;; a slot naming no page (an empty one, a scalar inline) or a held page
                                            ;; is kept; a deferred slot's zero image still names its child's page
-                                           (if (or (bytes/zero-at? b p 16) (held? (bytes/hex (vs.core/rt-ssub b p (+ p 16)))))
+                                           (if (or (bytes/zero-at? b p 16) (held? (bytes/hex-at b p 16)))
                                              m
                                              (let [c (-local-of bases at)]
                                                (when (nil? c)
                                                  (-refuse "a slot names a page this slab does not hold"
-                                                          {:off off :slot p :cid (bytes/hex (vs.core/rt-ssub b p (+ p 16)))}))
+                                                          {:off off :slot p :cid (bytes/hex-at b p 16)}))
                                                (assoc m p c)))))
                                        {} (:slots lay))]
                       (recur (into stack (vals kids)) (assoc out off (assoc lay :b b :bs bs :cls cls :kids kids))))))))
@@ -365,13 +385,13 @@
             image (fn [off]
                     (let [{:keys [b bs kind extent kids]} (get blocks off)
                           [_ at] (get place off)
-                          x (vs.core/rt-ssub b 0 (min bs extent))
-                          x (if (= kind :value) x (-put x -inner (-le48 at)))
-                          x (if (= kind :vec-root) (-put x -vec-owner (-zeros 4)) x)
-                          x (reduce (fn [x [p c]]
-                                      (let [[ccid cat] (get place c)] (-put (-put x p ccid) (+ p -inner) (-le48 cat))))
-                                    x kids)]
-                      (bytes/join [x (-zeros (- bs (bytes/len x)))])))
+                          n (min bs extent)
+                          ps (if (= kind :value) [] [[-inner (-le48 at)]])
+                          ps (if (= kind :vec-root) (conj ps [-vec-owner (-zeros 4)]) ps)
+                          ps (reduce (fn [ps [p c]]
+                                       (let [[ccid cat] (get place c)] (conj ps [p ccid] [(+ p -inner) (-le48 cat)])))
+                                     ps kids)]
+                      (bytes/join [(-patch b n ps) (-zeros (- bs n))])))
             texts (mapv (fn [p]
                           (let [n (count (:offs p))
                                 hdr (bytes/join [(bytes/u32le -page-magic) (:cid p) (bytes/u32le (:cls p)) (bytes/u32le (:bs p))
@@ -382,8 +402,8 @@
                             [(bytes/hex (:cid p)) img]))
                         pages)
             [ccid cat] (get place (vs.core/rt-addr v))]
-        {:root (bytes/to-b64 (-put (-put rcore 0 ccid) -inner (-le48 cat)))
-         :pages (into {} (map (fn [[c img]] [c (bytes/to-b64 img)]) texts))
+        {:root (-b64 (-patch rcore (bytes/len rcore) [[0 ccid] [-inner (-le48 cat)]]))
+         :pages (into {} (map (fn [[c img]] [c (-b64 img)]) texts))
          :blocks (count blocks)
          :bytes (reduce + 0 (map (fn [[_ img]] (bytes/len img)) texts))}))))
 

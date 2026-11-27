@@ -1,7 +1,7 @@
 (ns vs.base.net.walk
   "vs.base.net.walk (was vs.net.walk; the base — a program names vs.net.blobs, the facade over eve.net.blobs that keeps these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.net.walk — P4 (eve's doc/network-atoms/IMPL-PLAN.md §4.2, §9 A9): the blocks of a value as the wire carries them
    (WIRE.md §7). A collection block's blob is its WIRE IMAGE — the bytes its own SHA (@32, ExtCID v3)
-   is the SHA-256 of, cut by the kernel (vs.core/rt-block-image: its seal
+   is the SHA-256 of, cut by the kernel (vs.core/rt-block-image-bin: its seal
    image, [tag][payload] with every inner 64-byte slot imaged by the 32-byte image it carries @32 — and a deferred slot's
    content image filled, as seal_block folds it; eve.vs THE SEAL IMAGE) — stored under that SHA, a SET root's under the
    SHA XOR 0xEE… (the image its parent carries). The slot's width and offsets are the program runtime's
@@ -12,7 +12,7 @@
    eve_block_adopt).
 
    A walk from a collection value answers {:root key :blocks {key bytes} :kinds {key kind} :keys #{key …} :set-root?
-   bool}: :blocks the blobs to upload, :keys every block the tree reaches (the ones known to the store too). A block
+   bool}: :blocks the blobs to upload (each a binary, vs.base.bin — U1b; keys are hex text), :keys every block the tree reaches (the ones known to the store too). A block
    the store already holds — `known?` answers true for its key; by default the kernel's SHA table (a block this slab
    adopted came from the store) — is neither banked nor descended, and neither is a child still named BY CONTENT (a
    slot whose block was never faulted in: it is in the store by construction). So a swap! after a deref walks the
@@ -33,7 +33,7 @@
    slab holds, since a seal decides an answer only over a tree in canonical form. The adopt row already refused each
    block that breaks a rule alone; this is the whole tree's check (a count, where an entry lies, a node below another
    adopted after it). A fetched block is one the kernel's SHA table holds; each is checked once a walk." {:vs/lang true}
-  (:require [vs.base.net.bytes :as bytes]
+  (:require [vs.base.bin :as bytes]   ; the binary (U1b: was vs.base.net.bytes, byte strings)
             [vs.base.net.blobs :as blob-io]))
 
 (def base 65536)
@@ -54,7 +54,7 @@
 (def ^:private LNODE-VALUE (+ 261 CPS))                   ;; list.vs LNODE_HEADER_SIZE: a list node's value region
 
 (defn- read! [off n]
-  (let [s (vs.core/rt-block-text off n)]
+  (let [s (vs.core/rt-block-text-bin off n)]
     (when (nil? s) (throw (ex-info (str "walk: " n " bytes at " off " are outside the slab") {:off off :n n})))
     s))
 
@@ -63,13 +63,13 @@
 (defn popcount* "the set bits of a u32 (a hamt node's bitmaps)" [x] (popcount x))
 (defn- sha-hex [s] (bytes/hex (vs.core/rt-crypto-sha256 s)))
 ;; XOR 0xEE flips each nibble with 0xE, so a hex text's XOR-0xEE is a digit-for-digit map, one pass (U1b: this was hex →
-;; bytes → a vector of ints → bytes → hex); either case in, lower-case out
+;; bytes → a vector of ints → bytes → hex); either case in, lower-case out, the hex TEXT (the digits' binary as a string)
 (def ^:private -XE-DIGIT
   (let [h "0123456789abcdef" H "0123456789ABCDEF"]
     (into {} (mapcat (fn [i] [[(.charCodeAt h i) (.charCodeAt h (bit-xor i 14))] [(.charCodeAt H i) (.charCodeAt h (bit-xor i 14))]])
                      (range 16)))))
 (defn xor-ee "a set root's key: its SHA XOR 0xEE…" [hex-sha]
-  (bytes/of-ints (mapv (fn [i] (get -XE-DIGIT (.charCodeAt hex-sha i))) (range (.-length hex-sha)))))
+  (vs.core/rt-bin-str (bytes/of-ints (mapv (fn [i] (get -XE-DIGIT (.charCodeAt hex-sha i))) (range (.-length hex-sha))))))
 
 ;; the 16-byte CIDs (hex, as the bytes lie) of the scalars a slot images INLINE, with their payload spans (eve.vs
 ;; _tier2_span): nil, false, true 0 · an INT32 4 · a FLOAT64 and a LONG box 8 · a program DOUBLE (a FLOAT64 box marked
@@ -97,7 +97,8 @@
     (and (some? span) (bytes/zero-at? s (+ off 16 span) (- 16 span)))))
 
 (defn value-canon
-  "the canonical bytes of the value block at off ([CID or typekey 16][count][0, a char's code point][bytes]), or nil
+  "the canonical bytes of the value block at off ([CID or typekey 16][count][0, a char's code point][bytes]) as a
+   binary, or nil
    when it is no value kind (eve.vs _val_canon_sha): a string leaf, a kernel keyword leaf (':' name, as a string), a flat
    typekey value"
   [off]
@@ -106,21 +107,22 @@
         n (u32 h 16)]
     (cond
       (= STRING-LEAF (head-hex h))
-      (bytes/join [(vs.core/rt-ssub h 0 20) (bytes/of-ints [0 0 0 0]) (if (pos? n) (read! (+ off 24) n) "")])
+      (bytes/join [(bytes/slice h 0 20) (bytes/of-ints [0 0 0 0]) (if (pos? n) (read! (+ off 24) n) (binary))])
       (and (= KEYWORD-CID (head-hex h)) (>= n 2) (< n base) (= 58 (bytes/at (read! (+ off 24) 1) 0)))
-      (bytes/join [(vs.core/rt-ssub h 0 20) (bytes/of-ints [0 0 0 0]) (read! (+ off 24) n)])
+      (bytes/join [(bytes/slice h 0 20) (bytes/of-ints [0 0 0 0]) (read! (+ off 24) n)])
       (contains? FLAT-TK tk)
-      (bytes/join [(vs.core/rt-ssub h 0 4) (bytes/of-ints (repeat 12 0)) (vs.core/rt-ssub h 16 20)
-                   (if (= tk CHLF) (vs.core/rt-ssub h 20 24) (bytes/of-ints [0 0 0 0]))
-                   (if (pos? n) (read! (+ off 24) n) "")])
+      (bytes/join [(bytes/slice h 0 4) (bytes/of-ints (repeat 12 0)) (bytes/slice h 16 20)
+                   (if (= tk CHLF) (bytes/slice h 20 24) (bytes/of-ints [0 0 0 0]))
+                   (if (pos? n) (read! (+ off 24) n) (binary))])
       :else nil)))
 
 (defn string-blob
-  "the wire form of the string s as a VALUE blob (a byte string): its canonical bytes [the STRING_LEAF CID 16][byte
+  "the wire form of the string s as a VALUE blob (a binary): its canonical bytes [the STRING_LEAF CID 16][byte
    count u32 LE][0 u32][the bytes] — what the kernel adopts as that string (eve.vs eve_block_adopt) under the SHA-256
-   of these bytes, the band a parent's image carries for it"
+   of these bytes, the band a parent's image carries for it. s is text, a byte string or a binary (its bytes)"
   [s]
-  (bytes/join [(bytes/unhex STRING-LEAF) (bytes/u32le (bytes/len s)) (bytes/of-ints [0 0 0 0]) s]))
+  (let [b (bytes/bin s)]
+    (bytes/join [(bytes/unhex STRING-LEAF) (bytes/u32le (bytes/len b)) (bytes/of-ints [0 0 0 0]) b])))
 
 (defn- extcid-headed?
   "is the block at off ExtCID-headed (INNER_OFFSET its own offset, VERSION 3, ACTIVE: FORMAT.md §2.1)"
@@ -153,7 +155,7 @@
    its SHA, in both forms) · a vec root @273 and the trie's slot past it · a vec node's slots @265 · a bitmap node's
    children @269 and its 64-B kv values · a collision node's 64-B kv values"
   [image]
-  (let [tag (bytes/at image 0) n (bytes/len image)]
+  (let [image (bytes/bin image) tag (bytes/at image 0) n (bytes/len image)]
     (cond
       (= tag T-MAP) [[261 5]]
       (= tag T-LIST) (if (= n (+ 5 IMG)) [[261 5]] [[261 5] [LNODE-VALUE (+ 5 IMG)]])
@@ -180,12 +182,13 @@
   "the keys a block's wire image names for its children (every non-empty band that is no inline scalar): the blocks a
    reader faults in next — vs.tier's block tier fetches them as one batch"
   [image]
-  (if (contains? #{T-MAP T-HAMT T-COLL T-VEC T-LIST} (bytes/at image 0))
-    (vec (keep (fn [sp]
-                 (let [b (nth sp 1)]
-                   (when-not (or (bytes/zero-at? image b IMG) (tier2-at? image b)) (bytes/hex-at image b IMG))))
-               (slot-positions image)))
-    []))
+  (let [image (bytes/bin image)]
+    (if (contains? #{T-MAP T-HAMT T-COLL T-VEC T-LIST} (bytes/at image 0))
+      (vec (keep (fn [sp]
+                   (let [b (nth sp 1)]
+                     (when-not (or (bytes/zero-at? image b IMG) (tier2-at? image b)) (bytes/hex-at image b IMG))))
+                 (slot-positions image)))
+      [])))
 
 (defn- kind-of [image off]
   (let [tag (bytes/at image 0) n (bytes/len image)]
@@ -244,7 +247,7 @@
     (refuse-sorted! off)
     (when (and (not (zero? (bit-and (vs.core/rt-extcid-f-ident) (u32 (read! (+ off FLAGS-OFF) 4) 0))))
                (not= off (vs.core/rt-block-lookup key)))
-      (let [image (vs.core/rt-block-image off)]
+      (let [image (vs.core/rt-block-image-bin off)]
         (when (some? image)
           (doseq [sp (slot-positions image)]
             (let [b (nth sp 1)]
@@ -312,7 +315,7 @@
   [st known? off]
   (refuse-struct! off)
   (refuse-sorted! off)
-  (let [image (vs.core/rt-block-image off)]
+  (let [image (vs.core/rt-block-image-bin off)]
     (when (nil? image) (throw (ex-info (str "walk: not portable — the kernel cuts no image of block " off) {:off off})))
     (let [own (bytes/hex (read! (+ off SHA-OFF) IMG))
           got (sha-hex image)

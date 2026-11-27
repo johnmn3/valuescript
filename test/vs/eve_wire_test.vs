@@ -1,6 +1,7 @@
 (ns eve-wire-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]   ; the base64 section below tests vs.base.net.bytes itself
+            [vs.base.bin :as bin]
             [vs.base.wire :as w]))
 
 ;; vs.net.eve-wire held to eve's own bytes. Every expected vector below is eve.codec/value->eve-bytes of the same value
@@ -37,32 +38,32 @@
 (deftest encode-writes-eve-bytes
   (doseq [[v want] golden]
     (testing (pr-str v)
-      (is (= want (bytes/ints (w/encode v)))))))
+      (is (= want (bin/ints (w/encode v)))))))
 
 (deftest decode-reads-eve-bytes
   (doseq [[v want] golden]
     (testing (pr-str v)
-      (is (= v (w/decode (bytes/of-ints want)))))))
+      (is (= v (w/decode (bin/of-ints want)))))))
 
 (deftest a-long-string-takes-the-u32-form
   ;; eve.codec: (value->eve-bytes (apply str (repeat 300 "x"))) begins [238 219 6 44 1 0 0] and is 307 bytes long
   (let [s (apply str (repeat 300 "x")) e (w/encode s)]
-    (is (= [238 219 6 44 1 0 0] (subvec (bytes/ints e) 0 7)))
-    (is (= 307 (bytes/len e)))
+    (is (= [238 219 6 44 1 0 0] (subvec (bin/ints e) 0 7)))
+    (is (= 307 (bin/len e)))
     (is (= s (w/decode e)))))
 
 (deftest binary-strings-round-trip
   ;; a byte string carries any bytes (a page's base64, a digest's raw bytes): its length is its bytes
-  (let [raw (bytes/of-ints [0 1 2 254 255 238 219 7])
+  (let [raw (bin/of-ints [0 1 2 254 255 238 219 7])
         m {"raw" raw "page" (apply str (repeat 70000 "A"))}
         back (w/decode (w/encode m))]
-    (is (= [0 1 2 254 255 238 219 7] (bytes/ints (get back "raw"))))
-    (is (= 70000 (bytes/len (get back "page"))))))
+    (is (= [0 1 2 254 255 238 219 7] (bin/ints (get back "raw"))))
+    (is (= 70000 (bin/len (get back "page"))))))
 
 (deftest refusals
-  (is (thrown? Exception (w/decode (bytes/of-ints [1 2 3]))))
-  (is (thrown? Exception (w/decode (bytes/of-ints [238 219 5 9 104 105]))))
-  (is (thrown? Exception (w/decode (bytes/of-ints [238 219 3 5 0 0 0 9]))))
+  (is (thrown? Exception (w/decode (bin/of-ints [1 2 3]))))
+  (is (thrown? Exception (w/decode (bin/of-ints [238 219 5 9 104 105]))))
+  (is (thrown? Exception (w/decode (bin/of-ints [238 219 3 5 0 0 0 9]))))
   (is (thrown? Exception (w/encode 1.5))))
 
 ;; ── vs.net.bytes's base64 on the kernel rows (B0 2:10 PM ET): the text byte for byte the per-character codec's ───────
@@ -126,7 +127,7 @@
 (defn- ref-cmp [x y] (let [n (min (bytes/len x) (bytes/len y))]
                        (loop [i 0] (if (< i n) (let [p (bytes/at x i) q (bytes/at y i)] (if (= p q) (recur (inc i)) (- p q)))
                                        (- (bytes/len x) (bytes/len y))))))
-(defn- ref-framed [e] [(bytes/u32le (bytes/len e)) e])
+(defn- ref-framed [e] [(bytes/u32le (bin/len e)) e])
 (defn- ref-encode [v]
   (cond (nil? v) ""
         (true? v) (ref-head 2)
@@ -160,8 +161,8 @@
            "rosters" {:principals {"alice" "aa"} :groups {"chat/moderators" #{"11" "22" long-s}} :quarantine #{}}
            "n" [1 -7 2147483648 -4294967296123 nil true false :admin :eve/coop (keyword (apply str (repeat 300 "k")))]
            "l" (list "x" [] {} #{}) "u8" (bytes/of-ints [0 1 2 254 255 238 219 7])}]
-    (doseq [[x _] golden] (is (= (ref-encode x) (w/encode x)) (pr-str x)))
-    (is (= (ref-encode v) (w/encode v)) "a /deref-shaped value: every form, u8 and u32 lengths, nested")
+    (doseq [[x _] golden] (is (= (bin/bin (ref-encode x)) (w/encode x)) (pr-str x)))
+    (is (= (bin/bin (ref-encode v)) (w/encode v)) "a /deref-shaped value: every form, u8 and u32 lengths, nested")
     (let [d (w/decode (w/encode v))]
       (is (= v d))
       ;; a list travels as a vector (the wire's one sequence form): `=` holds across them, the digest is the vector's
@@ -175,9 +176,9 @@
         p0 (vs.core/rt-memory-pages)
         e (w/encode m)
         p1 (vs.core/rt-memory-pages)]
-    (println "EVE-WIRE-64MB body" (bytes/len e) "B; wasm pages" p0 "->" p1)
+    (println "EVE-WIRE-64MB body" (bin/len e) "B; wasm pages" p0 "->" p1)
     (is (= 1048576 (bytes/len base)))
-    (is (= (+ 7 (+ 8 (+ 4 6) (+ 4 2)) (+ 8 (+ 4 5) want)) (bytes/len e)) "the body is its pieces' total length")
+    (is (= (+ 7 (+ 8 (+ 4 6) (+ 4 2)) (+ 8 (+ 4 5) want)) (bin/len e)) "the body is its pieces' total length")
     (let [d (w/decode e)]
       (is (= m d) "decoded back equal")
       (is (= (root-sha m) (root-sha d)) "its root digest unchanged (M6)"))))

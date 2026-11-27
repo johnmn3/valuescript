@@ -13,8 +13,8 @@
    SHAPES. A config is a map {:endpoint :domain-id :atom-id :api-key}; a key is read as the keyword, else as the
    `\":k\"` string the earlier plain-object spelling used. A config may carry :fetch — a function [url init] answering
    {:status n :headers {…} :body text} — which stands in for the host's `fetch` (a test's stand-in broker, a caller with
-   its own transport). Bytes are byte strings (a string whose characters are bytes, vs/docs/abi.md §Bytes) or vectors of
-   0..255; a function that answers bytes answers a byte string. Results are keyword maps ({:status \"ok\" :epoch n}).
+   its own transport). Bytes are binaries (vs.base.bin, U1b); a byte string or a vector of 0..255 is taken where bytes
+   go in, and a function that answers bytes answers a binary. The JSON body's blobs are base64 text. Results are keyword maps ({:status \"ok\" :epoch n}).
 
    NAMES. kebab-case is the namespace's own spelling (build-skeleton, parse-skeleton, base64-encode, base64-decode,
    create-atom, deref-atom, cas-root, release-reader, renew-lease, presign); the camelCase names of the earlier facade
@@ -27,7 +27,7 @@
    atom: slab-resident, safe on any thread)." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.cljs.json :as json]
-            [vs.base.net.bytes :as bytes]))
+            [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 ;; ── option reading ──────────────────────────────────────────────────
 
@@ -53,24 +53,21 @@
 
 ;; ── bytes ───────────────────────────────────────────────────────────
 
-(defn- -bstr
-  "the bytes of x as a byte string, read in place by the codecs below: a byte string as it is, a binary's bytes (one
-   copy), a vector of 0..255 joined once, nil as empty (U1b: this was every blob turned into a vector of ints)"
+(defn- -bin
+  "the bytes of x as a binary, read in place by the codecs below: a binary as it is, a byte string's bytes (one copy), a
+   vector of 0..255, nil as empty (vs.base.bin/bin)"
   [x]
-  (cond (nil? x) ""
-        (binary? x) (vs.core/rt-bin-str x)
-        (bytes/byte-string? x) x
-        :else (bytes/of-ints x)))
+  (bytes/bin x))
 
-;; ── base64 (vs.net.bytes: a byte string in, text out, and back) ──────
+;; ── base64 (vs.base.bin: a binary in, text out, and back) ───────────
 
 (defn base64-encode
-  "the base64 text of bytes (a byte string or a vector of 0..255)"
+  "the base64 text of bytes (a binary, a byte string or a vector of 0..255)"
   [b]
-  (bytes/to-b64 (-bstr b)))
+  (bytes/to-b64 (-bin b)))
 
 (defn base64-decode
-  "the byte string base64 text names (characters outside the alphabet are skipped; nil is empty)"
+  "the binary base64 text names (the kernel's decoder; nil and \"\" are empty)"
   [b64]
   (bytes/from-b64 b64))
 
@@ -97,7 +94,7 @@
    header, does not open with the SKEL magic, or is shorter than the SHAs its counts promise. The blob (a byte string, a
    binary or a vector of 0..255) is read in place: its counts by read-u32le, each SHA's hex by hex-at"
   [bytes]
-  (let [s (-bstr bytes)
+  (let [s (-bin bytes)
         n (bytes/len s)]
     (if (or (< n 16)
             (not (and (= 0x53 (bytes/at s 0)) (= 0x4B (bytes/at s 1)) (= 0x45 (bytes/at s 2)) (= 0x4C (bytes/at s 3)))))
@@ -113,7 +110,7 @@
              :branch-shas (hexes (+ 16 (* 32 pc)) bc)}))))))
 
 (defn build-skeleton
-  "the skeleton blob (a byte string) of two vectors of 64-character hex SHAs: the header and each SHA's bytes, joined once"
+  "the skeleton blob (a binary) of two vectors of 64-character hex SHAs: the header and each SHA's bytes, joined once"
   [prior-shas branch-shas]
   (let [p (vec (or prior-shas []))
         b (vec (or branch-shas []))]
@@ -181,7 +178,7 @@
 (defn deref-atom
   "the atom's {:root-key :root-blob :atom-blob :epoch :lease-id :lease-ttl :root-count :skeleton-blob :skeleton-sha
    :freelist-sha :freelist-blob :graft-sha} (production's deref, coordinator.cljs:292-330; a field the broker omits
-   reads nil); blobs are byte strings"
+   reads nil); blobs are binaries"
   [config]
   (let [resp (-request-json config "POST" (-atom-url config "/deref") (-auth-headers config) (-atom-body config) true)
         body (:body resp)]

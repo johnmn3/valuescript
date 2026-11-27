@@ -233,9 +233,52 @@ roots' closure, so those tests wait on B.
 | vs.base.net.graft decode | each SHA by hex-at | `7933c66fda` | net_graft_test PASS |
 | vs.base.net.walk header pieces | rt-ssub | `d3831f7ede` | after the mint |
 | vs.meter.input slice | rt-ssub | `ca285a8b8b` | meter_input_test PASS |
+| vs.aegis.header extension fields | rt-ssub | `9952c9aebc` + fix `6d91ce2eec` (a trailing comment had swallowed the parens) | attestation_test, attestation_branches_test PASS |
+| vs.browser.serve unquote-path | a %-free path as itself; else ints joined once (of-ints) | `5d20f00be1` | probe: six paths equal to Python's unquote_to_bytes |
 
 **Still open:**
 - `vs.base.net.bytes/slice` itself (a one-byte join): it is an eve-closure source, so it waits for the full mint (B).
 - The callers' move from vs.base.net.bytes to vs.bin (steps 5–6).
 - tier.vs's base64 page contract (category 2: the kernel's page rows have no binary arm yet).
 - The toolchain (step 7, last).
+
+## Batch 2 — the bases onto the binary (`vs.base.bin`), 2026-11-26 evening (John: "get all those done all at once")
+
+`vs.base.bin` (`src/vs/base/bin.vs`, no eve) holds the binary's operations under vs.base.net.bytes's names; a library
+moves by its require and hands binaries where it handed byte strings. MEASURED (probe, bytes ≥ 0x80): equal to Python on
+every operation. Two costs learned and fixed: the core's variadic `binary` copies the growing body per piece (join now
+goes through the kernel's one-copy byte join: `c3c0adf3f1`, `9746ee19a8`), and there is no binary sub-range row, so a
+slice copies its whole binary (`slice`'s docstring) — a reader that cuts many fields from one large binary reads through
+one string view (vs.base.wire, vs.base.net.snapshot). **Open: a kernel `rt-bin-sub` row** (a landing item).
+
+| group A file | commit | named test |
+|---|---|---|
+| vs.base.net.graft | `4e2724e1e0`, `a78b0d2dd9` (tracking's Bloom a binary) | net_graft_test PASS |
+| vs.aegis.header | `4e2724e1e0` (rt-header-ext-bin; attest!/root-stamp! binary arms) | attestation_test, attestation_branches_test PASS |
+| vs.meter.input | `a78b0d2dd9` | meter_input_test PASS |
+| vs.base.wire (eve-wire codec) | `cda259f4ba`, `c39f5cb98b`, `c3c0adf3f1`, `9746ee19a8`, `caf0093760` | eve_wire_test PASS (the 64 MB pages map included) |
+| vs.base.net.snapshot | `df8bc50f0a` | net_snapshot_test PASS |
+
+| group B file (an agent) | commit | named test |
+|---|---|---|
+| vs.net.s3-sign | `efbc658db5` | s3_sign_test PASS |
+| vs.merkle | `ee02da929c` | probe-equal; merkle_diff after the mint |
+| vs.base.net.crypto | `f18ad3ecb5` | probe-equal; blob_enc after the mint |
+| vs.base.net.blobs | `b04b97b709` | probe-equal; net_run after the mint |
+| vs.base.net.walk | `99f3ed5545` | probe-equal; net_walk, merkle_sorted after the mint |
+| vs.base.net.pages | `b2b41dc90f` | probe: root, page CIDs and lengths equal; old writer DEFECT below |
+| vs.base.net.wire | `14b9c43a6a` | tl_02b, net_wire_dialect, tl_02c PASS |
+| vs.bin (facade) | `c4935a4412` | u1_facades after the mint |
+
+**Defect found, re-derived (the OLD vs.base.net.pages writer, before `b2b41dc90f`):** over an 829-block value, its
+32-byte class page held 295 of 305 blocks whose bytes are not the slab's (INT32 boxes); the root, page CIDs and lengths
+were right, the other pages exact; the new writer holds every block as the slab does (receipt:
+scratchpad/pages-rederive/out.txt). The cause in the old code is not pinned (the code is replaced); data it wrote is
+suspect.
+
+**Left on byte strings, with the reason:**
+- `inspect/cf_sim.vs`, `inspect/blob_broker.vs`: the host bridge's request and response bodies, which cross as text
+  and base64 by design (category 2, a real boundary).
+- The test-host programs (`test-hosts/progs/blob_io.vs`, `page_tier.vs`, `test-hosts/workerd/progs/blob_io_worker.vs`)
+  and `scripts/gen-net-fixtures.vs`: they call group B's blob API, so they follow it once it is in.
+- vs.base.net.bytes itself (an eve-closure source): it rides the next full eve mint.

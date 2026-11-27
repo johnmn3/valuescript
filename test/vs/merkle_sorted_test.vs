@@ -1,7 +1,7 @@
 ;; vs-test-timeout: 120
 (ns clojure.merkle-sorted-lang {:vs/lang true}
   ;; the launcher composes the libraries the FIRST ns form requires (vs-wasm-leg lib_chain), so they are named here
-  (:require [vs.base.net.bytes] [vs.base.net.graft] [vs.base.net.walk]))
+  (:require [vs.base.bin] [vs.base.net.graft] [vs.base.net.walk]))
 
 ;; MD-6 (docs/merkle/sorted-identity.md; D-MD-4: sorted `=` is never seal-decided). This first namespace is a LANGUAGE
 ;; namespace: its `=` is strict 0 (MD-1 C2), which takes the seal's positive path only — a row below calls it to show
@@ -11,7 +11,7 @@
 
 (ns merkle-sorted-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]   ; the binary (U1b: graft's Bloom is a binary)
             [vs.base.net.graft :as graft]
             [vs.net.blobs :as walk]))
 

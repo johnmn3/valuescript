@@ -28,7 +28,7 @@
 
    THE LAYOUT NAMES. The defs below carry extcid.vs's names and values (invariant A's per-module form):
    scripts/check-extcid-consts rule 1 fails the tree when any of them differs from extcid.vs."
-  (:require [vs.base.net.bytes :as bytes]))
+  (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 ;; ── extcid.vs's names, equal values (check-extcid-consts rule 1) ──────────────────────────────────────────────────
 (def EXTCID_OWN              256)
@@ -61,7 +61,7 @@
 
 (defn- zeros [n] (bytes/of-ints (repeat n 0)))
 
-(defn- width? [b n] (and (some? b) (bytes/byte-string? b) (= n (bytes/len b))))
+(defn- width? [b n] (and (some? b) (or (bytes/bytes? b) (string? b)) (= n (bytes/len (bytes/bin b)))))
 
 (defn- epoch-bytes
   "the EPOCH band: e little-endian in the low 8 bytes, the high 8 zero"
@@ -77,10 +77,10 @@
           (and (some? principal-commit) (not (width? principal-commit EXTCID_PRINCIPAL_SIZE))))
     -5
     (let [ctx (bytes/join [(epoch-bytes epoch)
-                           spec-id
-                           (or group-root (zeros EXTCID_GROUP_SIZE))
-                           (or principal-commit (zeros EXTCID_PRINCIPAL_SIZE))
-                           evaluator])
+                           (bytes/bin spec-id)
+                           (bytes/bin (or group-root (zeros EXTCID_GROUP_SIZE)))
+                           (bytes/bin (or principal-commit (zeros EXTCID_PRINCIPAL_SIZE)))
+                           (bytes/bin evaluator)])
           mask (bit-or (if (some? group-root) EXTCID_F_HAS_GROUP 0)
                        (if (some? principal-commit) EXTCID_F_HAS_PRINCIPAL 0))]
       (vs.core/rt-attest! rec ctx mask))))
@@ -92,7 +92,7 @@
           (not (width? evaluator EXTCID_EVALUATOR_SIZE))
           (and (some? prev-root) (not (width? prev-root EXTCID_PREV_ROOT_SIZE))))
     -5
-    (vs.core/rt-root-stamp! root prev-root epoch spec-id evaluator)))
+    (vs.core/rt-root-stamp! root (when prev-root (bytes/bin prev-root)) epoch (bytes/bin spec-id) (bytes/bin evaluator))))
 
 (defn header-flags [x] (vs.core/rt-header-flags x))
 
@@ -100,8 +100,9 @@
   [x]
   (let [f (vs.core/rt-header-flags x)]
     (when (and (some? f) (not (zero? (bit-and f EXTCID_F_EXT))))
-      (let [band (vs.core/rt-header-ext x)
+      (let [band (vs.core/rt-header-ext-bin x)   ; the band as a binary (CP30's twin)
             has? (fn [bit] (not (zero? (bit-and f bit))))
+            ;; each field a slice of the binary band (vs.base.bin/slice: one kernel cut)
             field (fn [bit off n] (when (has? bit)
                                     (let [o (- off EXTCID_EXT_OFF)] (bytes/slice band o (+ o n)))))
             e (- EXTCID_EPOCH_OFF EXTCID_EXT_OFF)]

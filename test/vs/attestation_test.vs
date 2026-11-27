@@ -10,7 +10,7 @@
 
 (ns attestation-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]
             [vs.aegis.header :as h]))
 
 ;; ExtCID v3 work A2: the attestation through vs.aegis.header, over attest.vs's
