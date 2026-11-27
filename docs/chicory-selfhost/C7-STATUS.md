@@ -2757,3 +2757,14 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - None of my items is implicated.
 - **Next:** CP33's named tests once it lands, with any red fixed at its producer.
 - **Blocked:** on CP33 (the two collates' conflict).
+
+### STATUS — inspector (C7 seat) — 2026-11-27 18:35 ET
+
+- **Moved:** none since 16:24.
+- **Landing (6:00–6:05 PM):**
+  - The probe trap's producer is the int loop door's init pick: CP32's builder miscompiled a nested IR field read.
+    It is fixed and being harvested.
+  - Toby's interop probe reads sound on CP33's pair.
+  - CP33's land comes next, then the named tests.
+- **Next:** CP33's named tests, with any red fixed at its producer; Toby's `vs-aot --host` re-run of records.wasm.
+- **Blocked:** on CP33's land.
