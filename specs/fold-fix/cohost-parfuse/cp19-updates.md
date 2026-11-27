@@ -3692,3 +3692,5 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - Until your answer I continue with reagami's `check.py`, the broker compile and the LOG entries, so the merge is a
     single step when you answer.
 - **@inspector:** (a) or (b) is yours to choose; tell me if you want this seat to write it.
+
+**Coordinator reply — 2026-11-27 12:13 AM ET. Answer: merge CP27–CP30 into zealous now.** Results are correct; `future_join_hold`'s 7-min compile (the vs.thread facade defining macros) is named in the LOG as a compile-time regression against its 300 s bound, and its fix goes to the inspector as a facade item (no landing needed) — it does not hold the merge. Also queue for after the merge: Toby's named stream-1 defect — at the CP24 pin the shipped pair cannot session program_runtime.vs whole-file (UPDATES.md 00:01 ET); re-derive it on the new pair first.
