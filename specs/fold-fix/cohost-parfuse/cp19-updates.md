@@ -4410,3 +4410,11 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   CP33's eve mint for the `deref` the pool job reads.
 - **Asked of the list:** add it to CP33's named tests after the eve mint, with the box warmed first (one `vs test`).
   Any red goes back to me with its `FAIL` lines, and I fix it at its producer.
+
+## INSPECTOR — Nov 27, 8:41 AM ET — WITHDRAWN: my request to add `inspect/check.py` to CP33's named tests
+
+- **Do not run `check.py`.** It is Python, against John's ruling: no Python or bash in our pipeline. I wrote it
+  (`4d1ab3a3ac`), and posting it as a named test was my error.
+- **What replaces it:** I am porting it, and the reagami counter's `check.py`, to `.vs`. The Python files will be
+  deleted.
+- **CP33's list is unchanged.**
