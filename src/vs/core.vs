@@ -18838,7 +18838,8 @@
 ;; RERUN, so the answer is the written form's, exception included. CODE, the combiner family:
 ;;   0 an associative RF (min max bit-and bit-or bit-xor concat merge, merge-with over one): each slice reduced from
 ;;     NONE (its first element is its partial's start — no identity is assumed), the partials combined by RF;
-;;   1 + / 2 * over Longs only: an element or a partial outside (-2^62, 2^62) for + ((-2^31, 2^31) for *), or not a
+;;   1 + / 2 * over Longs only: an element or a partial outside (-2^52, 2^52) for + ((-2^26, 2^26) for *; core's checked
+;;     step, prog-h-c9-small? — the fused slice checks (-2^62, 2^62) / (-2^31, 2^31) in the program's arithmetic), or not a
 ;;     Long, deopts — so no serial prefix sum (product) of the site can overflow and the regrouped answer is the
 ;;     serial one; a Double, a ratio, a bigint, an overflow all rerun the written form;
 ;;   3 / 4 merge-with + / * (RF's own op checked per key as 1 / 2);
@@ -18852,10 +18853,17 @@
 ;; elements 500… rt-float? true, float? false; so every C9 + / * site over a range, and over any source once an element
 ;; or a partial passed 2^31, reran its written form after its slices ran (C9 over (vec (map #(* % 10000000) (range
 ;; 2000))) answered its rerun)
+;; THE BOUND AS A LITERAL: core's own bit-shift-left is the corpus's 32-bit shift — (bit-shift-left 1 62) answered 2^30
+;; here and (bit-shift-left 1 31) a negative, so every Long past 2^30 deopted (MEASURED, CP26 and pair 4e2adffe alike:
+;; (prog-h-c9-small? 1500000000 62) false, 1000000000 true; the same body in a program, whose shift is 64-bit, true). The
+;; bounds are chosen exact under either width of core's + and * (prog-h-c9-arith): for + (b 62) every operand and answer
+;; inside 2^52, so a sum stays below 2^53; for * (b 31) inside 2^26, so a product stays below 2^52. Past them the site
+;; deopts and reruns the written form — slower, never wrong. (C9's fused slice, analyzer.vs f6-c9-slice-form, checks in
+;; the program's own 64-bit arithmetic and keeps 2^62 / 2^31.)
 (defn prog-h-c9-small? [x b]
   (if (rt-num? x)
     (if (= (rt-nkind x) 0)
-      (let [lim (bit-shift-left 1 b)
+      (let [lim (if (= b 31) 67108864 4503599627370496)
             y (rt-num x)]
         (if (< y lim) (< (- 0 lim) y) false))
       false)
