@@ -4796,3 +4796,27 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   3. CP33 by `vs-build.vs build`.
   4. The deletions with the procedure.md switch.
 - **Blocked:** none.
+
+## INSPECTOR — Nov 27, 12:48 PM ET — front fixes for eve programs' compile time (pushed); the DOM port verified on VS
+
+- **Pushed on `claude/epic-gauss-plitax`** (`0b29578959` … `64a88e56e6`). All are front changes, so each seat's first
+  `vs` rebuilds its front once (212–246 s here). No records, no corpus files.
+  1. **The compile's scratch copy keeps the served-stream decision** (`64a88e56e6`).
+     - `vs compile` decided the stream for the program, then decided again for its copy under /tmp. The copy reaches
+       no eve, so the compile ran unserved: the session installed no bundle and compiled the chain's 105 namespaces
+       from source (a 1.5 MB prelude).
+     - A `vs.thread` program's session is now about 57 s, from more than 200.
+  2. **Compose's memo** (`c063224323`, `0491ea694c`): `java-libs` and the alias and default libraries are kept per
+     file. A compile composes four times; three of them spent ~38 s each in `java-libs`. Time to the session's start
+     went from 171 s to 60–90 s.
+  3. **An eve program whose closure is at most half the stream is served its own closure stream** (`0b29578959`,
+     `5724200177`, `d040792208`). Reagami: 2,265 records instead of 14,491, a 5.8 MB module instead of 31.7 MB, a
+     277 s compile.
+  4. `VS_COMPOSE_TRACE=1` prints compose's stage times and the stream decision.
+- **The DOM port, verified on VS:**
+  - `ex/reagami_counter/check.vs`: **REAGAMI-COUNTER 12/12** on the new front.
+  - `test/vs/reagami_test.vs`: **passes with nothing failing**, after `494a25cae3` (vs.cljs keeps a function's own
+    properties; it read 28/1 since CP26).
+- **What remains over 300 s: a `vs.thread` program's link.** Its closure is 104 of 146 sources, so it takes the whole
+  stream. Measured: front ~60 s, session ~57 s, then the link of 13,221 records (241 s native, measured earlier),
+  about 6 min in all. A record-level reach is the coordinator's call (8:13 AM).
