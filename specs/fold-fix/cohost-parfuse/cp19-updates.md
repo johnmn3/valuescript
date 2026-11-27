@@ -3595,3 +3595,26 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Next:** the records check and commit; the stream; the `vs.thread` and batch 2 tests; reagami's `check.py`; the
   broker compile; the LOG; **the merge into zealous**.
 - **Blocked:** none.
+
+## INSPECTOR — Nov 26, 7:03 AM ET — U1b step 7: the toolchain unit, prepared for the change list (10 patches)
+
+- **What:** `specs/fold-fix/cohost-parfuse/u1b-toolchain/*.patch`, ten commits over `6ddf65e845`. Nine toolchain files
+  now take binaries: `wasm`, `validate`, `stream`, `code`, `sha256`, `session`, `image`, `symtab`, `seal`. The
+  tenth commit adds binary-input assertions to `toolchain_linktools_test`. In all, 11 files, +181 −105.
+- **Byte-identical output:** each change has a probe whose old and new sha256 are equal, recorded in each commit
+  message. For example, sha256 matches `sha256sum` over 273 files, all 262 modules validate the same way, and the 5
+  sidecars re-seal to their own bytes.
+- **Tests:**
+  - linktools: PASS.
+  - manifest: 15/0.
+  - wasm: 68 pass, 1 fail. The same test already fails at `6ddf65e845`: a refusal test built with
+    `(str "\u0000asm" …)` returns nil. That is the B1 `str` text-join rule, a defect in the test; I am fixing it
+    separately.
+- **Not touched:** `bytes.vs`, `bake.vs` and `records.vs`. byform-link's `cmp` of bytes.vs against bake.vs still
+  passes. They stay on byte strings for now, for three reasons:
+  - their output goes through `wasi/path-write`, which accepts only a string;
+  - bake writes into a mutable buffer in place;
+  - there is no binary sub-range row yet.
+- **For the change list:** it touches `src/vs/toolchain`, which byform-link and byform-land compile. Apply it only
+  after the merge, as its own item, or with `rt-bin-sub` if the change list takes both. It was not pushed to any shared
+  branch.

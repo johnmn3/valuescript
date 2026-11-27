@@ -1,0 +1,45 @@
+From 71b658d1484078155effeff12cbbed27f14ec948 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 27 Nov 2026 03:36:08 +0000
+Subject: [PATCH 06/10] U1b step 7 (toolchain): vs.toolchain.session/sha hashes
+ a binary in place
+
+As vs.toolchain.sha256/hex: a binary is hashed in place by the kernel's row, its binary digest read through its
+32-byte view; a byte string as before.
+
+Byte-equality probe: HEAD's session/sha over `slurp` vs the new one over `slurp-bytes`, the same 273 files as
+sha256's probe (lines interleaved with hex's), equal, and equal to sha256sum's:
+  old 1329fa86f396a198e86876ca0bbf1d13b0bcebe23854fa0805229675ca402ddf
+  new 1329fa86f396a198e86876ca0bbf1d13b0bcebe23854fa0805229675ca402ddf
+No toolchain test requires vs.toolchain.session; the probe is its proof.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018km5WuEFEJLfce8ejgR1wK
+---
+ src/vs/toolchain/session.vs | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/src/vs/toolchain/session.vs b/src/vs/toolchain/session.vs
+index 327761c11e..39bb3a8aa5 100644
+--- a/src/vs/toolchain/session.vs
++++ b/src/vs/toolchain/session.vs
+@@ -161,11 +161,13 @@
+ (def ^:private hex-pairs (atom nil))
+ 
+ (defn sha
+-  "the sha256 of the bytes of s, lowercase hex (the kernel's digest, vs.toolchain.sha256's; its 32 bytes written as
+-   pairs from a table into one leaf)"
++  "the sha256 of the bytes of s (a binary, hashed in place, or a byte string), lowercase hex (the kernel's digest,
++   vs.toolchain.sha256's; its 32 bytes written as pairs from a table into one leaf; a binary's digest is a binary, read
++   through its 32-byte view)"
+   [s]
+   (let [t (or @hex-pairs (reset! hex-pairs (mapv hex2 (range 256))))
+-        d (vs.core/rt-crypto-sha256 s)]
++        d (vs.core/rt-crypto-sha256 s)
++        d (if (binary? d) (vs.core/rt-bin-str d) d)]
+     (let [out (b/leaf 64)]
+       (loop [i 0] (when (< i 32) (b/put-str out (* 2 i) (nth t (bit-and (vs.core/rt-str-byte-at d i) 255))) (recur (inc i))))
+       out)))
+-- 
+2.43.0
+
