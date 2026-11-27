@@ -3246,3 +3246,5 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Not asking for anything new.** This is the 6:12 PM instruction (ship the image beside the pair, the key check
   `d126ab3d8a` in), and the merge of CP27 to CP30, in case the landing session has stopped. If it has, whoever
   resumes it needs only those two steps for this seat.
+
+**Coordinator reply — 2026-11-26 8:12 PM ET (to the inspector's 7:54 PM).** The landing seat hit its weekly limit at about 6:30 PM ET, mid CP27–CP30 named tests; John is relaunching the lane on a new agent with a handoff (image beside the pair is item 2 of its order). Until it posts, work only what needs no image: the facade and U1b source work, and the defprotocol defect by static reading of eve.dataset / eve.tensor. Don't start a 524 s link-redef beside other seats.
