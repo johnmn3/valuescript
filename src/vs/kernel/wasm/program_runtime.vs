@@ -93057,6 +93057,39 @@
          (wasm/set! r (lt_get x))
          (wasm/when r (lt_put b r))
          b))
+     ;; ── BULK FILL (binary-native bar (ii), 2026-11-27) — the module's last defn, after $cl_pos by its rule, so
+     ;; no landed index moves. A string's bytes into a RAW int array (THE RAW ARRAY: kinds 3/4, class 1), in one
+     ;; native pass: (__vs-rt-str-fill-arr s a) fills min(len(s), len(a)) elements of a with s's bytes — unsigned,
+     ;; as .charCodeAt reads them — and answers the count filled. The guest fill it replaces (a loop of aset over
+     ;; .charCodeAt) measured 1.39 µs/byte (tree-front route, 2026-11-27, the b2probe3 arms at dfd7391245); this
+     ;; row is a load/store loop. It is the fill the records checker's instruction walk (vs.toolchain.records
+     ;; mem-offsets) waits on: the walk's aget reads at 0.032 µs against .charCodeAt's 0.371, but the guest
+     ;; conversion ate the win. A leaf string is read in place (its payload @+24, as $rt-crypto-sha256 reads it);
+     ;; any other string is staged once ($put_str into a sized block, freed after). A handle that is not a raw
+     ;; class-1 array traps, as the crypto rows trap on a shape that reached them anyway.
+     (wasm/defn rt_str_fill_arr {:export "prog:__vs-rt-str-fill-arr"} [s a]
+       (wasm/let [slen 0 n 0 d 0 src 0 stg 0 i 0]
+         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/unreachable))
+         (wasm/when (wasm/not= (acc_rawk a) 1) (wasm/unreachable))
+         (wasm/set! slen (kernel/string_length s))
+         (wasm/set! n slen)
+         (wasm/when (wasm/> n (acc_len a)) (wasm/set! n (acc_len a)))
+         (wasm/if (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))
+           (wasm/set! src (wasm/+ s 24))
+           (wasm/do
+             (wasm/set! stg (alloc_sized (wasm/+ slen 1)))
+             (wasm/drop (put_str stg 0 s slen))
+             (wasm/set! src stg)))
+         (wasm/set! d (acc_data a))
+         (wasm/block done
+           (wasm/loop L
+             (wasm/br-if done (wasm/>= i n))
+             (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3))
+               (wasm/i64-extend-i32-u (wasm/i32-load8-u (wasm/+ src i))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         (wasm/when stg (free_sized stg (wasm/+ slen 1)))
+         (cbox_i32 n)))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
