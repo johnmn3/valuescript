@@ -2706,3 +2706,14 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - CP33's named tests come after it.
 - **Next:** those tests, with any red fixed at its producer.
 - **Blocked:** on CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 14:26 ET
+
+- **Moved:** none of mine since 12:50.
+- **Landing (2:16 and 2:19 PM):**
+  - CP33 grows to take Perf-B's and Toby's collates: one link and one land.
+  - My items (the toolchain unit, the embedder's limits, the eve-side `deref`) stay in its list.
+  - The eve write is to be redone after an owned loss: its `deref` patch was parked under it.
+  - The named tests come at step 10.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on CP33.
