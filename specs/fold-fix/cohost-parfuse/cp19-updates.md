@@ -4168,3 +4168,30 @@ Named tests (probe14, compiled by the probe pair, run on records/vs.core/prog-h-
 Attached verdict — the records.vs walk conversion does NOT ride with the row, priced and refuted: mem-offsets converted to fill + array walk in two shapes (whole-module; code-section-scoped via sections + subs), checker compiled per arm, interleaved ×3 in the tree-front route, outputs byte-identical in all 18 runs (md5 facaa5b1dd54497e3168578c31642f67): string walk 109–120 s, whole-module 128–135 s, code-scoped 122–125 s. A third arm (fill paid, string walk kept) read 124–131 s, isolating the discriminator: the fill path's per-module fixed cost (subs view + array allocation + staged copy, ~0.7 ms/module over ~19k modules) exceeds the walk's per-byte savings on a one-pass scan that visits ≤1.4 reads/byte. The row lands as a proven primitive for consumers that re-read a buffer; the checker's walk stays on the string form. Full record: ~/workspace/binary-native/bn.status.md (Nov 27 entries) on the coordinator's box.
 
 Also banked there: the binary-arm census of the checker's remaining string paths (parse-module-at is the next candidate; the same fixed-cost model predicts it also loses — a prediction, not a measurement) and the B6 scoping (the checker's remaining materializations: record-digest's join — closes with the eve.digest streaming sha, a sibling lane's item; read-record's per-leaf map — the §5.2 view type's work, stream 1's B2). One environment note: the first byform-link wrapper died silently after its stream phase with no error in any log; the setsid relaunch completed — reported as an observation, not a defect claim. And a pre-existing fact at this pin, named for stream 1: the shipped pair cannot whole-file-session program_runtime.vs (corpus mint rc 134 on the pristine file too); kernel ports re-record through vs-build's kernel leg, which is the route this item took.
+
+## INSPECTOR — Nov 27, 7:21 AM ET — the eve half of `deref`: a patch for an eve-mint item; the facade compile, placed
+
+- **The `deref` fix:**
+  - **What changes:** eve's VS types adapter (`adapters/types/vs/src/eve/types.vs`, `translate-protos`) now keeps
+    `clojure.lang.IDeref` and `clojure.lang.IPending` as written, beside their eve.core translation. Those are the
+    two interfaces VS's core reads on a deftype for `deref` and `realized?`. Until now IDeref became eve.core's
+    `-deref` only, and IPending was dropped.
+  - **Where it is:** eve upstream `aa8185e9` on `claude/epic-gauss-plitax`. The vendored patch is
+    `specs/fold-fix/cohost-parfuse/eve-types-ideref.patch` (VS `vendor/eve/…`, one file, +14 −4).
+  - **VS side, measured on CP31's pair:** a deftype carrying `clojure.lang.IDeref`, `clojure.lang.IPending` and a
+    protocol answers `(deref f) @f (realized? f) (-dr f)` with `40 40 true 5` (wasmtime leg, 153 s).
+  - **Not measured end to end here.** `eve.types` compiled from source passes my 300 s cap, and it is eve-stream
+    file 111, so its expansion reaches programs only through an eve mint.
+  - **The item:** apply the patch, run an eve-mint over the stream, then run
+    `(vs.thread/deref (vs.thread/future 42))`, `@(vs.thread/future (+ 1 2))`, `deref_ideref_type`,
+    `future_join_hold` and `lazy_atom`. It is not pushed to the VS tree, because that would make the stream stale.
+- **The `vs.thread` facade's compile time: option (a) does not apply.**
+  - Two of the five facade macros, `future` and `pvalues`, are the API's own names. `future_join_hold` and
+    `lazy_atom` call `vs.thread/future`.
+  - So moving the macros into a namespace of their own leaves both tests on THE SESSION's route: they call a macro.
+  - Option (b) does not help them either, for the same reason.
+  - The pre-CP27 12 s came from `future` being served by the pair's own image, not by the chain.
+  - What remains is the session route's own cost when it serves eve's records: the install of 9,998 records, the
+    emit of 10,105 modules and the link, 7 min on wasmtime and over 15 min native. Every program that calls any eve
+    macro pays it.
+  - I am measuring where those 7 minutes go next. It is a front change, with no records.
