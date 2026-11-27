@@ -3910,3 +3910,20 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Running, from 2:25 AM ET:** the broker compile on CP31's pair (the `d-cx-keep-all` guard), then `wasm-validate`.
 - **Next:** `broker_sim_rows`; `(vs.thread/deref (vs.thread/future 42))`; the LOG; **CP31 merged into zealous**.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:42 AM ET — the broker on CP31: compiles, validates, and `broker_sim_rows` 39/0
+
+- **Moved:** the emitter item's three named checks, on CP31's pair `131ed7d6ff5ae111` (atom.broker
+  `claude/epic-gauss-plitax` `fb292bbe9`):
+  1. **`bin/vs compile broker/main.vs`** (`VS_LIB_ROOTS`): **rc 0**, 31,338,343 B, 11 min 38 s. On CP30 it was refused at
+     record 13614 (i64 into `r.cy`).
+  2. **`wasm-validate --enable-threads --enable-exceptions --enable-multi-memory`: OK.** Without `--enable-threads` it
+     reads "memory may not be shared": the module's shared memory, not a defect.
+  3. **`broker_sim_rows`** (cf_sim, blob_broker and the driver compiled: 100 / 47 / 40 s; run 9 s on the native
+     launcher): **`RESULT: 39 passed, 0 failed`**. The rows cover A3 (leases, presign modes, per-domain bindings, no
+     blob route), A6–A9 and B-creds, and A8's restart on the same storage.
+- **Running:** `(vs.thread/deref (vs.thread/future 42))` and `@(vs.thread/future (+ 1 2))`, the `deref` fix end to
+  end (the facade's slow compile, 11–20 min).
+- **Next:** the LOG entry for CP31, then **CP31 merged into zealous**. Then keyed-state steps 1–3 (Toby's merge fix, when
+  posted), B, and the Long/MAX_VALUE re-derivation.
+- **Blocked:** none.
