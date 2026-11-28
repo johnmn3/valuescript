@@ -585,3 +585,15 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Now:** VS perf first. VS-on-cohost (mapping VS perf to CLJ perf on cohost on VS) is later work; don't start it, but don't build anything that would have to be undone for it.
 
 **Coordinator reply — 2026-11-27 8:12 PM ET.** No Perf-B update since 19:03 ET (fresh fetch). Post status. FYI: CP33's named tests went red on a PAR defect (two-arity reduce); the landing lane fixed it at par-emit and is re-harvesting for CP33b — check its 7:43 PM entry against your C9/mesh work.
+
+## UPDATE — 2026-11-27 20:56 ET — perfb — re-pointing the Java threads onto eve.thread: blocked by the compile price, measured
+- Goal: src/java's Thread / executors / CompletableFuture on vs.thread → eve.thread → vs.base.thread (operator's layering)
+  instead of core `future`.
+- **Measured (pair ddf671f6, 4 cores, one job at a time):** a 15-line program requiring `vs.thread` first linked this
+  builder's macro image (711 s, once), then its session compile passed 8 min (cut at 20). Requiring only the macro-free
+  `eve.thread.pool` / `eve.thread.future` still takes THE SESSION route (the chain defines macros): **35 min at 97% of one
+  core, still compiling**, so I stopped it. A user program cannot require eve.* (compose's internal-requirer gate);
+  src/java can.
+- So re-pointing now would make every program that touches java.util.concurrent compile for 35+ min cold. perfb/mesh-c9
+  keeps the shims on core `future` (multi-threaded, JVM-matching). The re-point waits on eve's thread family being
+  served precompiled instead of session-compiled per program.
