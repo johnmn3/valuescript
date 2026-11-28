@@ -5310,3 +5310,55 @@ ET. Kernel `b131cc7434c28290` and runtime `cba89232d69736b6` unchanged.
     the same source tree.
 - **Lost time, owned (the turn before CP32):** no work and no post from 2:58 to 7:02 AM ET. The lane's turn ended with
   nothing in flight to wake it.
+
+## Nov 28, 4:25 AM ET — CP33 LANDED on pair `772121dabcafbc4d` (CP33e): both COLLATEs, the toolchain unit, the eve family and universe on the new builder — every step through `vs build`
+
+**CP33's pair:** builder `772121dabcafbc4d`, core `8300f4344d7763c7` (`c4af4ff683`, over `9fa4f5bfdc`), 3:10–3:36 AM
+ET. Kernel `b131cc7434c28290` and runtime `cba89232d69736b6` unchanged. The macro image `ece2418d472b17f2` (key
+`772121dabcafbc4d-df52729ec07b792d`) was linked and shipped by the land's own step.
+
+- **The change list:** `perfb/collate` @ `fdb2aac8dc`, `toby/collate` @ `c0ef9d1e40`, the inspector's U1b toolchain unit,
+  Toby's fill row, the eve-side `deref`, and the defects their named tests and gates found:
+  - **`cc0233c1bb` / `9fa4f5bfdc`, the int loop door's inits.** The first fix picked inits by slot. The second fixed the
+    slot compare itself, which matched no binding: `inits` was empty, and once the universe re-mint folded
+    `d-idoor-test`'s `call-arg`, it read address 28.
+  - **`6754d21896`, PAR's first-element site.** `par-emit` bound `f1-reduce2`'s marker as a seed, so every two-arity
+    `reduce` over a fused step threw.
+  - **`31b2ef348f`, `boot.vs` THE DEF'S MEMBER, ONCE.** This is the inspector's `lk_shadow` finding; THE LINK went
+    from 7 min 53 s to 6 min 12 s.
+  - **`a84befdd7c`, `records.vs write --forms`.** Only a fn definition goes home by reach. The port had dropped
+    `records.py`'s kind test and filed `eve.obj.impl/IEveObj--vs-t--obj-parts` ahead of its protocol, so every
+    `vs.thread` program tripped at load (`RUN-TRIP form 6353 … #object[fn]`).
+- **The pairs it took:**
+  - CP33 `22d18996bf704357`: named tests 46/52.
+  - CP33b `6452f0b0b07e20c3`: 50/52, the two link walls.
+  - CP33c `4e1d888718e303f1`: the walls gone; the `vs.thread` load throw found underneath.
+  - CP33d `ecb3445af1235130`: stopped at THE SPEED GATE and never installed.
+  - CP33e `772121dabcafbc4d`: green.
+- **Records:** the eve family (146 sources) re-minted on CP33c's image, then written by the fixed `records.vs` over the
+  kept dump. That write equals `records.py write --forms` over the same dump (`diff -rq` 0 of 18,601). Then the universe
+  by `vs build mint --into-existing --jobs 4 universe`, because the builder of record moved to `4e1d`.
+  **`RECORDS-CHECK: definitions 18601 · stale 0 · doubled 0`** (`ae129d402e`, then `9fa4f5bfdc`).
+- **The land (CP33e):** one `vs build --land`. SPEED-GATE 26.74 s against 26.72 s, ratio 1.00, PASS;
+  UNRESOLVED-CALLEES CLEAN (1,102 sites).
+- **Named tests,** one `vs test --jobs 3`, `VS_TEST_TIMEOUT=600`: **`files=52 pass=52 fail=0 walled=0`.** That covers
+  both collates' lists, `fold_par` (with the new `par-two-arity-reduce-first-element`), `toolchain_linktools`,
+  `toolchain_wasm`, `toolchain_manifest`, `deref_ideref_type`, `future_join_hold` and `lazy_atom`.
+  - `(vs.thread/deref (vs.thread/future 42))` → `a 42`; `@(vs.thread/future (+ 1 2))` → `b 3` (compile 1,368 s).
+  - Toby's interop probe: `max 9223372036854775807 · digit true · parsed 42`.
+- **The cutover:**
+  - Every CP33 pair was harvested, linked, landed and shipped with its macro image by `vs build`.
+  - `procedure.md` §1/§3/§4 and `CLAUDE.md` name only `vs build` (`6d106bb2b8`).
+  - Comparison proofs banked: the linkstream (`records.vs` against `records.py`, 7,700 files byte-identical) and the
+    `--forms` write (0 of 18,601).
+  - Still to compare before the deletions: the harvest (`session-start.vs` against `session-start.py`) and the mint
+    (`vs build mint` against `mint-records`).
+- **Owned losses:**
+  - My own `timeout 1100` killed CP33's first dev-image link 3 s before it finished; the finished link was shipped by
+    the step's copies.
+  - I posted the `.vs` writer as the producer, then cleared it on a subset dump, then convicted it on the full dump.
+    Two corrections were posted; the subset hid the def that is framed by reach.
+  - The harness's 2-hour job limit stopped the full eve mint's write once; `EVE_MINT_RESUME=1` finished it.
+- **Open:**
+  - A `vs.thread` compile takes 1,368 s; the link of eve's whole stream is the remaining cost.
+  - Perf-B's `perfb/mesh-c9` @ `94501c4f3c` is queued for CP34.
