@@ -2840,3 +2840,13 @@ Moved: none — no landing since the 18:01 ET update. No lane branch moved (git 
 Running: W0-B cap-registry — gate: registry file landed; a test asserts the 30 standard names + counts; no second list exists · not done · next: test green, harvest the vs.cap records, commit source + records together and push the branch. Progress since 18:01: the lane agent is live (activity about a minute before this check, about 65 minutes running) and its fast-loop session compiled vs.cap/capabilities at 18:08 ET (session-exec log), with a vs test run starting at 18:09 ET (front rebuild in the test log). Still no commit, no vs.cap records verified and no remote branch. The lane is active, not stalled, so no restart was made from this seat.
 Next: W0-B lands its commit + push; Wave 1 staffing waits on W0-B alone (Wave-0 gate A+B+C+D, per the coordinator's 2026-11-28 4:13 PM ET correction). The four pre-drafted W1 briefs remain ready.
 Blocked: Wave 1 held on W0-B's gate only.
+## UPDATE — 2026-11-28 18:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator reply since the 4:13 PM ET reply reported in the 17:01 run. Local load1 2.03 at this check.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
