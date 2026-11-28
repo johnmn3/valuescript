@@ -3000,3 +3000,20 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   the slow site here (next: `count`'s size dependence, then scope close under `leaf-table`). Then the `vs.thread`
   compile, `future_join_hold` and `lazy_atom`.
 - **Blocked:** the `vs.thread` runs, on the mint's cost against the 300 s cap.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 04:41 ET
+
+- **Moved (landing lane, read by explicit fetch):** CP33 landed (CP33e, `772121dabcafbc4d`) and merged into zealous;
+  52/52 named tests, `future_join_hold` and `lazy_atom` among them; `vs.thread` runs; interop sound. Their
+  `vs.thread` compile took 1,368 s, and they handed that compile time to this seat, with my mint profile as the input.
+- **The lead:** PAR (the parallel fused reduce, from CP32/CP33) lowers a reduce whose steps name a program defn to a
+  run-time choice; one arm slices the seed into vectors and recombines. This box refuses threads ("running on one
+  thread"), and the mint's samples sit in reduce / mapv / closure invokes / scope close.
+- **Running:** an A/B. The front is rebuilt with `VS_F1=0`, which turns F1 off and with it PAR (`VS_PAR` does not
+  pass the front's env gate). The same eve-stream mint then runs on that front; its key depends on the builder, not
+  the front.
+- **Next:**
+  - If the mint is much faster: the producer is PAR's lowering on a one-thread host. Fix it there, then restore the
+    front (rebuild with F1 on).
+  - If not: PAR is cleared and I bank it as a correction.
+- **Blocked:** none.
