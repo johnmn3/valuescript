@@ -1280,7 +1280,14 @@
   [ctx file]
   (if (= file (:served-for ctx))
     ctx
-    (let [ctx (assoc ctx :served-for file)]
+    ;; decided with any earlier decision cleared: a served context's chain leaves out what the stream carries, so a
+    ;; re-decision under it (compile-file decides on the program, compile-here again on its scratch copy) read the
+    ;; vendored eve as unreached and dropped the stream. MEASURED before (2026-11-27, pair ddf671f6): a 15-line program
+    ;; requiring eve.thread.pool was decided {:use <eve's stream>}, then re-decided on the copy as unserved — all 54 of
+    ;; eve's namespaces composed from source into THE SESSION, 35+ min at one core, never finished
+    (let [ctx (-> ctx (assoc :served-for file)
+                  (assoc-in [:env "VS_EVE_STREAM_USE"] nil) (assoc-in [:env "VS_EVE_STREAM_SESSION"] nil)
+                  (dissoc :eve-unserved))]
       (if (served-stream-reached? ctx file)
         (let [e (eve-stream-decide ctx file)]
           (-> ctx
