@@ -2426,3 +2426,13 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 10:01 ET — toby
+Moved: the main merge (ordered in the 9:20 AM ET coordinator reply) is done locally and unpushed, and stopped at its records gate — the merged tree reads stale 12, doubled 0, all twelve from the rewritten Java io source file, which main rewrote without minting records; everything else on the merged tree is green (smoke and the workers run pass, content markers match the integration branch). No CP28 verdict this run; grok helper mailbox unchanged, no BLOCKER. Local load1 2.41 at check.
+Running: nothing — the main merge seat waits for a decision; nothing running on binary-native.
+Next: a decision on the proposed fix for the merge gate — re-harvest only the changed io forms on the merged tree, re-run the records check to stale 0, then push; CP28 verdict still owed.
+Blocked: main merge held at the records gate, stale 12 from the rewritten Java io source; the merge seat does not re-harvest or push without the word.
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
