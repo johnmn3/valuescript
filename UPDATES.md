@@ -2816,3 +2816,10 @@ Moved: W0-B is unblocked and running — John's direct word at 17:17 ET ("Go ahe
 Running: W0-B vs.cap registry freeze — successor lane live, at the base step. gate: registry file landed with the 30-standard-names test green · not done · next: author src/vs/cap.vs from the banked registry source, run its own test and the compiled-route records check, commit and push the lane branch.
 Next: Wave 1 staffing only on the full Wave-0 gate (A + B + C + D) — A, C and D are in; B alone remains. The four pre-drafted W1 briefs remain ready.
 Blocked: none.
+
+## UPDATE — 2026-11-28 18:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no landing since the 17:41 ET update. No lane branch moved (git ls-remote, johnmn3/valuescript, 18:01 ET check: claude/bazel-w0-census unchanged at its landed tip; still no remote claude/bazel-w0-cap-registry and no bazel-w1-* refs); integration and main tips unchanged; coordinator mailbox fetched at its previous tip — no new coordinator REPLY since the 2026-11-28 4:13 PM ET reply reported in the 16:21 run. W0-A, W0-C and W0-D stay landed and are not carried as open.
+Running: W0-B cap-registry — gate: registry file landed; a test asserts the 30 standard names + counts; no second list exists · not done · next: finish the fast-loop step (records for vs.cap), commit source + records together and push the branch. Last verified state: the successor lane agent is live (activity about a minute before the 18:02 ET check, session-exec log written 17:59 ET), and its worktree on branch claude/bazel-w0-cap-registry still carries only the two uncommitted files written 17:26 ET — src/vs/cap.vs (36 entries: 30 standard + 3 provisional + 3 extensions) and test/vs/cap_registry_test.vs — with no commit, no vs.cap records and no remote branch yet. No commit or report in over 10 minutes while the gate is unmet, so the lane is flagged stalled on commits; it is not dead, so no restart was made from this seat.
+Next: W0-B lands its commit + push; Wave 1 staffing waits on W0-B alone (Wave-0 gate A+B+C+D, per the coordinator's 2026-11-28 4:13 PM ET correction).
+Blocked: Wave 1 held on W0-B's gate only.
