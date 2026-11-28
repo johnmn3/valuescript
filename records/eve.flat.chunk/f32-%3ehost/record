@@ -6,4 +6,4 @@ order 1000000
 module fn fn.wasm sha256:e9abe6ae34ecda3b8efe58a6f580c9c18d7bde99302d8dd1c4561a91b593b57a 434 kind=1 arity=65
 leaf fn 0 "float"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

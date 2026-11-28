@@ -5,4 +5,4 @@ span sha256:1540076a24dcef1ce667133a9c6f3add01688ae6cd094cf8a58e3575734bb66f 170
 module fn fn.wasm sha256:309c7d24c9d54afaace3ba4e36b32ace1f4aed1ea32fc46911a8266ef0c81987 727 kind=1
 leaf fn 0 "vs.core/frame-create"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

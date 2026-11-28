@@ -1,0 +1,9 @@
+vs-record 1
+name clo-bcdde2b1c6ff9fdd
+source vendor/eve/src/eve/crc32.cljc
+span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
+module clo-bcdde2b1c6ff9fdd clo-bcdde2b1c6ff9fdd.wasm sha256:3d42b6a0e8354807a587a26dbad91d14c859eb7b12025bf964e09fca53853e5d 541 kind=1 cid=clo-bcdde2b1c6ff9fdd capc=0 argc=1 arity=65
+leaf clo-bcdde2b1c6ff9fdd 0 "clo-a821cb23773b428c"
+leaf clo-bcdde2b1c6ff9fdd 1 "lazy-seq*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

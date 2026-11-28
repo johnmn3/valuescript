@@ -6,4 +6,4 @@ module clo-a5d9eb2d4e20b5be clo-a5d9eb2d4e20b5be.wasm sha256:9ac5c5bd46fc872aa6b
 leaf clo-a5d9eb2d4e20b5be 0 "alength"
 leaf clo-a5d9eb2d4e20b5be 1 "vs.core/num-add"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

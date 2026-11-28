@@ -16,4 +16,4 @@ leaf clo-657ce9f8a08cd04e 9 "mmap/i32"
 leaf clo-657ce9f8a08cd04e 10 "mmap/load-i32"
 leaf clo-657ce9f8a08cd04e 11 "eve.deftype-proto.alloc/-sio-read-i32"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

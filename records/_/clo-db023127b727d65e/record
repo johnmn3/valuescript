@@ -1,0 +1,9 @@
+vs-record 1
+name clo-db023127b727d65e
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-db023127b727d65e clo-db023127b727d65e.wasm sha256:63bf019bce4c3c753bce7c8f4f6cf900b1198544e1a5ad19166947f9f83890c8 569 kind=1 cid=clo-db023127b727d65e capc=0 argc=1 arity=65
+leaf clo-db023127b727d65e 0 "clo-fbac80d3cba363b1"
+leaf clo-db023127b727d65e 1 "lazy-seq*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

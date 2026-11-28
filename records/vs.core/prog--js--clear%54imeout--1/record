@@ -5,4 +5,4 @@ span sha256:641fd19958b4a5add2b7d3e366d1bb8e43b9a5dde0e604dd9a9288c59e5fe899 54
 module fn fn.wasm sha256:a94280d99dea6d40dce5d0c99ffaef92920f98b7fcd839cc47e2c47e6375bbf9 350 kind=1
 leaf fn 0 "vs.core/task-clear!"
 layout none
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

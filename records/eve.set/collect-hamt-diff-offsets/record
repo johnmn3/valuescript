@@ -3,7 +3,7 @@ name eve.set/collect-hamt-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:c08d59c5fd935f05cf556a4e8c4c68ccbb7bcb3a401ad09fe3720e3c31f5fdac 1747
 module meta meta.wasm sha256:7caf7df2c6286b67da3c433c295129e16f8e36802c7a4b326977be8820411b4d 964 kind=0
-module fn fn.wasm sha256:2ba511c8a11e346a27e15964c549c522fd2c9b4b1a0e4e0c204770206eb8fe63 989 kind=1 arity=68
+module fn fn.wasm sha256:d2759dbbd16e755c760bf33e557543df36b491f1707bbc06457e4cbb00fb201c 989 kind=1 arity=68
 leaf meta 0 "eve.set/collect-hamt-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,6 +27,6 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "clo-63207af2cf6156b6"
+leaf fn 3 "clo-9c4b9af595034636"
 layout value collection
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

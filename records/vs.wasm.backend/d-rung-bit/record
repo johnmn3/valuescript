@@ -2,18 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-rung-bit
 source src/vs/wasm/backend.vs
 span sha256:1fb2a1109714b0497231bebc0c0c8200c474c3a9fe2c897d04726eb38216d111 790
-module fn fn.wasm sha256:d696b4249e9a7993def1d7d7b9088843dfa0c4ba65f98a9266e2f0844662ce57 1413 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-bit-operand"
-leaf fn 3 "values-equal"
-leaf fn 4 "\x01wasm\x00bit-xor"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
-leaf fn 6 "\x01wasm\x00bit-and"
-leaf fn 7 "\x01wasm\x00bit-or"
-leaf fn 8 "\x01wasm\x00shl"
-leaf fn 9 "\x01wasm\x00shr"
-leaf fn 10 "\x01wasm\x00shr-u"
-inline vs.jit-wasm/call-arg
+module fn fn.wasm sha256:67ea5e91fc97fac8b8661a419fb6ca36ac5044505195709e2aee0aa9e7252cab 1352 kind=1
+leaf fn 0 "vs.wasm.backend/d-bit-operand"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x01wasm\x00bit-xor"
+leaf fn 3 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "\x01wasm\x00bit-and"
+leaf fn 5 "\x01wasm\x00bit-or"
+leaf fn 6 "\x01wasm\x00shl"
+leaf fn 7 "\x01wasm\x00shr"
+leaf fn 8 "\x01wasm\x00shr-u"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

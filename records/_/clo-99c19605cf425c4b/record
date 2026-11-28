@@ -6,4 +6,4 @@ module clo-99c19605cf425c4b clo-99c19605cf425c4b.wasm sha256:112c671fb493c989ef6
 leaf clo-99c19605cf425c4b 0 "\x02:off"
 leaf clo-99c19605cf425c4b 1 "vs.core/prog-h-raw-get"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

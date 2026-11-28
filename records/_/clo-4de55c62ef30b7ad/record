@@ -5,4 +5,4 @@ span sha256:e41b7e5265418fd59645004116b42935deb2c98b0fce1970b21330e51e8dfb6d 345
 module clo-4de55c62ef30b7ad clo-4de55c62ef30b7ad.wasm sha256:e840eb403c0f77d3c8b8fba3a8f1d8396ffda62f6950406ddef18b0fdc18bb1e 498 kind=1 cid=clo-4de55c62ef30b7ad capc=2 argc=0 arity=66
 leaf clo-4de55c62ef30b7ad 0 "eve.deftype-proto.alloc/grow-heap-class!"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

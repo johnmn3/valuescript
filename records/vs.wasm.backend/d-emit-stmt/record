@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-stmt
 source src/vs/wasm/backend.vs
 span sha256:608380740de936d3b376a77b849827846cb44dfe222041e59583125eecde91b5 1236
-module fn fn.wasm sha256:25a3539bc63c52731f78775090f549d2ad921c644aacf514a66b368c76c0c362 2318 kind=1
-module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:6d5db87c1b27d8fbdd0660c72dbd73377e47bc6cb40054d2436ce677786c0c34 506 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
+module fn fn.wasm sha256:f589dd53af4dc0d88728872535d996a380e6b32c042d19829ea86308050c2080 2149 kind=1
+module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:31ef152cd6f47dd51ba763cd80ec42df65941e8d1c29edb773d991b731fbf56a 395 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01wasm\x00do"
 leaf fn 2 "vs.compiler-utils/dsl-list1"
@@ -11,35 +11,24 @@ leaf fn 3 "vs.wasm.backend/d-emit-let-at"
 leaf fn 4 "vs.compiler-utils/form-nth"
 leaf fn 5 "vs.jit-wasm/w5-aset-stmt?"
 leaf fn 6 "vs.wasm.backend/d-emit-aset-stmt"
-leaf fn 7 "test"
-leaf fn 8 "vs.jit-wasm/ir-get"
-leaf fn 9 "vs.wasm.backend/d-emit-test"
-leaf fn 10 "then"
-leaf fn 11 "vs.wasm.backend/d-emit-stmt"
-leaf fn 12 "else"
-leaf fn 13 "\x01wasm\x00when"
-leaf fn 14 "vs.compiler-utils/dsl-list3"
-leaf fn 15 "\x01wasm\x00if"
-leaf fn 16 "\x02:-"
-leaf fn 17 "\x02:none"
-leaf fn 18 "vs.compiler-utils/dsl-list6"
-leaf fn 19 "forms"
-leaf fn 20 "vs.jit-wasm/ir-count"
-leaf fn 21 "clo-ebfd656133fd7001"
-leaf fn 22 "vs.compiler-utils/form-range"
-leaf fn 23 "vs.compiler-utils/dsl-list*"
-leaf fn 24 "\x01wasm\x00drop"
-leaf fn 25 "vs.wasm.backend/d-emit-typed"
-leaf fn 26 "vs.compiler-utils/pair-form"
-leaf fn 27 "vs.compiler-utils/dsl-list2"
-leaf clo-ebfd656133fd7001 0 "forms"
-leaf clo-ebfd656133fd7001 1 "vs.jit-wasm/ir-get"
-leaf clo-ebfd656133fd7001 2 "vs.wasm.backend/d-emit-stmt"
-inline vs.jit-wasm/forms-count
-inline vs.jit-wasm/forms-nth
-inline vs.jit-wasm/ir-if-else
-inline vs.jit-wasm/ir-if-test
-inline vs.jit-wasm/ir-if-then
+leaf fn 7 "vs.wasm.backend/d-emit-test"
+leaf fn 8 "vs.wasm.backend/d-emit-stmt"
+leaf fn 9 "\x01wasm\x00when"
+leaf fn 10 "vs.compiler-utils/dsl-list3"
+leaf fn 11 "\x01wasm\x00if"
+leaf fn 12 "\x02:-"
+leaf fn 13 "\x02:none"
+leaf fn 14 "vs.compiler-utils/dsl-list6"
+leaf fn 15 "vs.jit-wasm/forms-count"
+leaf fn 16 "clo-ebfd656133fd7001"
+leaf fn 17 "vs.compiler-utils/form-range"
+leaf fn 18 "vs.compiler-utils/dsl-list*"
+leaf fn 19 "\x01wasm\x00drop"
+leaf fn 20 "vs.wasm.backend/d-emit-typed"
+leaf fn 21 "vs.compiler-utils/pair-form"
+leaf fn 22 "vs.compiler-utils/dsl-list2"
+leaf clo-ebfd656133fd7001 0 "vs.jit-wasm/forms-nth"
+leaf clo-ebfd656133fd7001 1 "vs.wasm.backend/d-emit-stmt"
 inline vs.wasm.backend/cx-mb
-layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

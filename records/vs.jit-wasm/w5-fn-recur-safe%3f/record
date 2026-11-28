@@ -5,4 +5,4 @@ span sha256:82557f081d5bfb9c05fa23fa38d665bee5d94df5feb4d96dbd61bd8d9a9c46ad 63
 module fn fn.wasm sha256:7daa7c156577ca8dc377aff28507f5661349211487f6f80dcfe5b630d5273c5b 458 kind=1
 leaf fn 0 "vs.jit-wasm/fn-recur-feed-unsafe"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

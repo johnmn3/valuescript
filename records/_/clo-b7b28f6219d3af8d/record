@@ -6,4 +6,4 @@ module clo-b7b28f6219d3af8d clo-b7b28f6219d3af8d.wasm sha256:fbef03e1c19e7b2ee88
 leaf clo-b7b28f6219d3af8d 0 "seq"
 leaf clo-b7b28f6219d3af8d 1 "reduce"
 layout value collection
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

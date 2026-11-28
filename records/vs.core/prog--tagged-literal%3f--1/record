@@ -6,4 +6,4 @@ module fn fn.wasm sha256:c84c8e9434598c7bedd3656f6852baf6758709e5bce1bc650751c6d
 leaf fn 0 "clojure.lang.TaggedLiteral"
 leaf fn 1 "vs.core/prog-h-type-is?"
 layout none
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

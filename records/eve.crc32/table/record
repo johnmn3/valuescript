@@ -2,10 +2,10 @@ vs-record 1
 name eve.crc32/table
 source vendor/eve/src/eve/crc32.cljc
 span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
-module value value.wasm sha256:d3e1c4a1feb8e777d931d15b4dad6b0016e2d5509e2619cf08e7949ff466bb93 615 kind=2
+module value value.wasm sha256:09c38f51ddc55c987d2444abf1ad439f305d123fa2e1cebd0f59b0faed363c00 615 kind=2
 module meta meta.wasm sha256:7cf6fa46683feb21e731ddbd5e5bc1e84ea7b28585e0a3d7fcd4ea572d9cae8f 784 kind=0
 leaf value 0 "eve.crc32/table"
-leaf value 1 "clo-757b05d5be6509bb"
+leaf value 1 "clo-bcdde2b1c6ff9fdd"
 leaf value 2 "range"
 leaf value 3 "vec"
 leaf value 4 "vs.core/rt-def-set!"
@@ -24,4 +24,4 @@ leaf meta 11 "The 256-entry table of the reflected polynomial, each entry in [0,
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

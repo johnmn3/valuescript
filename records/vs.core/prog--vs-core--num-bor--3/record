@@ -6,4 +6,4 @@ module fn fn.wasm sha256:6c99d8d23d6a3ad8fe53ffe1d03f632d41dc1d7c7a62e446dd558d7
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

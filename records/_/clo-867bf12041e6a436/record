@@ -6,4 +6,4 @@ module clo-867bf12041e6a436 clo-867bf12041e6a436.wasm sha256:98c0e544b221bc6a038
 leaf clo-867bf12041e6a436 0 "vs.core/num-bnot"
 leaf clo-867bf12041e6a436 1 "vs.core/rt-lng-bits"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -6,4 +6,4 @@ module clo-24e63142cdd896a8 clo-24e63142cdd896a8.wasm sha256:19e146e07b16503b41e
 leaf clo-24e63142cdd896a8 0 "\x02:protocol"
 leaf clo-24e63142cdd896a8 1 "group-by"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

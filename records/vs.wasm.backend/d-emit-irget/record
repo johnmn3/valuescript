@@ -2,14 +2,11 @@ vs-record 1
 name vs.wasm.backend/d-emit-irget
 source src/vs/wasm/backend.vs
 span sha256:e839731b2cc95fa5c18a0c335154160a926273fe1c941089f63944bd6a207912 363
-module fn fn.wasm sha256:2c287ba6a50635ba6e9d28a145b0f74f1de463458eeb8e35fce96ca388153080 728 kind=1
+module fn fn.wasm sha256:2ba86e654c4fdd59adae003dbc45a58086a167f244fe837f07601be74359d179 676 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
-leaf fn 4 "vs.compiler-utils/pair"
-leaf fn 5 "vs.wasm.backend/host-type"
-leaf fn 6 "lookup-value"
-inline vs.jit-wasm/call-arg
+leaf fn 1 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
+leaf fn 2 "vs.compiler-utils/pair"
+leaf fn 3 "vs.wasm.backend/host-type"
+leaf fn 4 "lookup-value"
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

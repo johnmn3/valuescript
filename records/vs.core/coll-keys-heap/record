@@ -6,4 +6,4 @@ module fn fn.wasm sha256:b28315947357f85a50b8cc90f5320abd048db951e2e146ee8df0d12
 leaf fn 0 "keys"
 leaf fn 1 "vs.core/coll-keys-vals-heap"
 layout none
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

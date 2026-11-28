@@ -5,4 +5,4 @@ span sha256:3c08513fcf0b45ac987ff42bdeb38da6c32ab1f1f866caf24a36a0e073bea800 128
 module clo-42ea88fb4efd7591 clo-42ea88fb4efd7591.wasm sha256:c17050240e57eae9b4c3b7354848397a1aebdb24abedb023837e09767d086707 523 kind=1 cid=clo-42ea88fb4efd7591 capc=2 argc=1 arity=67
 leaf clo-42ea88fb4efd7591 0 "eve.types/rewrite-body"
 layout value collection
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

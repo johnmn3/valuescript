@@ -5,4 +5,4 @@ span sha256:bbdfafe1235a603fad9df8da72aaedf92b3dd2968e54d354b881ec6fe63d9978 41
 module fn fn.wasm sha256:c75c73217868d378ef09aead71eba219ae9bd6a4ab742223588d86ff7ca34991 347 kind=1
 leaf fn 0 "vs.core/rt-setof"
 layout none
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
