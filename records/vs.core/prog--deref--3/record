@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--deref--3
 source src/vs/core.vs
 span sha256:4228fe7ba79ef4476bf6a30ceb44b3d429613d8acd717fcc29cd8841ace0ede3 603
-module fn fn.wasm sha256:727e50c75e258fefc7ba15191051d915835cc3962b0787dc2dd9c7d55ccf84a5 3205 kind=1
+module fn fn.wasm sha256:6bc19256fa70775e5c11a658a159d6628ed913085ffd2c98a065fcbe792d8afa 3285 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -27,14 +27,14 @@ leaf fn 20 "vs.core/prog-h-promise-ready?"
 leaf fn 21 "vs.core/prog-h-promise-val"
 leaf fn 22 "greater-than"
 leaf fn 23 "Thread/sleep"
-leaf fn 24 "eve.thread.future/IFuture"
-leaf fn 25 "vs.core/rt-var-find"
-leaf fn 26 "vs.core/-atom?"
-leaf fn 27 "vs.core/deref"
-leaf fn 28 "-deref-within"
-leaf fn 29 "vs.core/prog--get--2"
-leaf fn 30 "vs.core/prog-h-proto-key"
-leaf fn 31 "vs.core/prog-h-proto-find"
+leaf fn 24 "vs.core/prog-h-struct?"
+leaf fn 25 "vs.core/prog--get--2"
+leaf fn 26 "vs.core/rt-str?"
+leaf fn 27 "eve.thread.future/IFuture"
+leaf fn 28 "vs.core/rt-var-find"
+leaf fn 29 "vs.core/-atom?"
+leaf fn 30 "vs.core/deref"
+leaf fn 31 "-deref-within"
 leaf fn 32 "vs.core/rt-call3"
 inline vs.core/prog-h-eve-proto-impl
 inline vs.core/prog-h-promise-get

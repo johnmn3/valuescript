@@ -1,10 +1,9 @@
 vs.core/-atom?
 vs.core/deref
 vs.core/prog--get--2
-vs.core/prog-h-proto-find
-vs.core/prog-h-proto-key
+vs.core/prog-h-struct?
 vs.core/rt-map?
 vs.core/rt-nil
-vs.core/rt-nil?
+vs.core/rt-str?
 vs.core/rt-var-find
 vs.macros/defn-core
