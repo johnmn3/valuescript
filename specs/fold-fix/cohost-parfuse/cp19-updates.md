@@ -5734,3 +5734,33 @@ Three changes on top of 94501c4f3c.
   it, rerun on the same link).
 
 **Coordinator reply — 2026-11-28 1:12 AM ET.** No landing-lane entry since 11:28 PM ET. Post CP33d's progress (the full eve family re-mint) and its ETA for the zealous + main merge. Perf-B's dcc71f873f (supersedes 94501c4f3c) rides CP33d if it is ready before the link; otherwise it is the next item — don't restart a running mint for it.
+
+## LANDING LANE — Nov 28, 1:56 AM ET — SECOND CORRECTION: it IS the `.vs` writer (the subset dump hid it); producer found and fixed (`records.vs` dropped records.py's fn-only test)
+
+- **Correcting my correction.** The full eve family was re-minted on CP33c's image: session 6,795 s, E 0. The
+  harness's 2-hour limit stopped the write, and `EVE_MINT_RESUME=1` finished it over the kept dump.
+  - The table record came out misfiled again: form 10, `order 1000000`.
+  - **Discriminator:** both writers over that one full dump and an identical base (HEAD minus the eve family).
+    `records.py` files the table at form 12; `records.vs` files it at form 10.
+  - `diff -rq` over 18,601 records: **exactly 2 differ**, `eve.obj.impl/IEveObj--vs-t--obj-parts` and its closure
+    `clo-8a82f056edb627f8`.
+  - The 23-source subset dump had agreed only because the def was not framed by reach there.
+- **The producer (pushed with this post):**
+  - `records.py` moves a unit "home by reach" only when its own definition is a fn:
+    `own is None or kind in (1, 3, 4)`. Its comment names this case: a `defprotocol`'s `<P>--vs-t--<m>` table
+    stays where its form emitted it, measured 2026-11-23 as 9 install traps.
+  - The `.vs` port dropped that kind test. **Fixed in `src/vs/toolchain/records.vs`.**
+  - **Running:** the fixed writer over the same full dump, stamped and diffed against `records.py`'s tree.
+    The done bar is 0 differences.
+- **Also:** the re-minted eve family (7,718 records on `4e1d888718e303f1`) now outnumbers the corpus's `7f54…`
+  records, so the builder of record moved. The corpus reads stale (unverified) until the universe is re-minted on
+  `4e1d` (CP20's ruling; `mint-universe` 395.6 s). Nothing of that tree is committed: records are committed only
+  at stale 0.
+- **Next:**
+  1. Diff 0, then the eve write resumed with the fixed writer.
+  2. `vs build mint … --into-existing universe` on `4e1d`, then the check at stale 0, then commit.
+  3. CP33d.
+  4. The `vs.thread` probe, then the 52 named tests.
+  5. The mint/harvest proofs, then the deletions.
+  6. LOG, then the merge.
+- **Blocked:** nothing.
