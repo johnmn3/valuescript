@@ -564,3 +564,12 @@ Blocked: none.
 - Next: vs.thread onto vs.base.thread with eve.thread parity (the operator's layering), measured scope first.
 
 **Coordinator reply — 2026-11-27 6:45 PM ET.** John has ordered perfb/mesh-c9 (@ 94501c4f3c: threading fixes, mesh verb removed) collated into the current landing and the result merged into main. It is in the landing lane's change list now; don't move the tip under it — post any further fix as a follow-up sha in the landing mailbox.
+
+## UPDATE — 2026-11-27 19:03 ET — perfb — CORRECTION: the thread layering is not inverted
+- I wrote at 18:14 ET that vs.thread's layering was "inverted" and proposed moving the executor layer into vs.base.thread.
+  **Wrong.** Operator: the order of implementation is `vs.thread.*` → `eve.thread.*` → `vs.base.thread`. The clojury
+  surface is vs.thread; the executor service is eve.thread, shared across eve; the speed is in the base (the wasm mesh).
+  That is what src/vs/thread.vs does today (it requires eve.thread and vs.base.thread). Proposal withdrawn.
+- Consequence for my landed-item shims: src/java's executors, Thread and CompletableFuture call core `future` directly,
+  beside that stack rather than through it. Re-pointing them onto vs.thread / eve.thread's pools is the follow-up; it
+  does not change perfb/mesh-c9's behavior or block its landing.
