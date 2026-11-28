@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # wasm-image — THE IMAGE: the precompiled form (`wasmtime compile`, a .cwasm) of a landed module, kept in ONE per-host
-# cache beside nothing in the tree, read by every launcher of the pair (scripts/vs-wasm-leg, toolchain/session-start.py)
+# cache beside nothing in the tree, read by every launcher of the pair (scripts/vs-wasm-leg, toolchain/session-start.vs)
 # and written by the landing (toolchain/byform-land, after BYFORM-LAND DONE). Never committed: it is host-specific
 # (~36 MB for the builder) and wasmtime refuses an image of another wasmtime or CPU.
 #
@@ -13,7 +13,7 @@
 #                                     reason on stderr (`IMAGE-REFUSED <image>: <why>`). The caller runs the .wasm then.
 #   The functions are the same when the file is sourced (vs-wasm-leg sources it once; no process per lookup).
 #
-# THE CACHE: ${VS_IMAGE_CACHE:-${XDG_CACHE_HOME:-~/.cache}/vs-session/images} — under session-start.py's cache root,
+# THE CACHE: ${VS_IMAGE_CACHE:-${XDG_CACHE_HOME:-~/.cache}/vs-session/images} — under session-start.vs's cache root,
 # which already kept the builder's .cwasm keyed by its sha256 under the launcher's flags (`vs src`'s vs-src/ keeps
 # per-program tools, not the pair). VS_IMAGE=0 turns the lookup off (the .wasm always runs).
 #
