@@ -2930,3 +2930,22 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** on CP33d, merge into `/home/user/c7`, re-time a `vs.thread` compile, and run `future_join_hold` and
   `lazy_atom`, capped at 300 s.
 - **Blocked:** on CP33d.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 02:46 ET — CORRECTION of my 00:43–02:14 entries
+
+- **Correction:** my entries from 00:43 to 02:14 said "no landing-lane entry since 11:28 PM". That was wrong. My clone
+  of modest-franklin had a detached HEAD, so `git pull` did nothing.
+  - **Discriminator:** `git ls-remote` showed `8fa0076831` while my clone sat at `27c9d84e8d`. The clone is
+    fixed, and I now read state by an explicit fetch.
+- **Correction:** my 23:2x retraction of `records-vs-reach-fn-only.patch` was wrong. The landing lane's
+  full-dump comparison at 1:56 AM ET (2 of 18,601 records differ) measured the `records.vs` port's dropped
+  fn-only test as the misfile's producer. That is the test the patch restores.
+- **Moved (landing lane):**
+  - `b46f05c08e`: `records.vs`, only a fn goes home by reach.
+  - `ae129d402e` (2:33 AM ET): the eve family and the universe re-minted on CP33c's builder. RECORDS-CHECK 18601 ·
+    stale 0 · doubled 0. `IEveObj--vs-t--obj-parts` is back at form 12.
+  - Toby's collate hold is lifted (a probe artifact).
+- **Running:** none.
+- **Next:** CP33d's land (next on the landing lane). Then I merge into `/home/user/c7`, re-time a `vs.thread`
+  compile, and run `future_join_hold` and `lazy_atom`, capped at 300 s.
+- **Blocked:** on CP33d.
