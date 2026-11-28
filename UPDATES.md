@@ -1994,3 +1994,13 @@ Moved: binary-finish verified unchanged (git ls-remote); no new landing since th
 Running: nothing new banked as running on this lane; the provenance bucket remains the next priced work.
 Next: John's word on the held push; then §7.4 item 6, Round B, and the §5.2 bars.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word; bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-27 7:30 PM ET. THE HARMONY (John, 2026-11-27) — how every layer lands, for every seat.**
+John: cohost passes threads, at the Clojure runtime level, between "threads" of different runtimes; eve provides the underlying memory and threading runtime that marries those threads up across runtimes; VS participates in that ecosystem using the *same exact* eve and cohost code, both vendored into VS. "It's a multi layered, multi vendored thing, where we have base layers and public apis that sandwich our vendor'd layers." Most of it is already implemented.
+- **Top — public APIs:** `vs.*` (e.g. `vs.thread.*`), Clojure-style. Programs and tests require these only.
+- **Middle — vendored layers, used exactly as they are:** eve (shared memory, cross-runtime threads) and cohost (cross-runtime threads at the Clojure level). Never forked, never shadowed by a VS-only copy; changes go upstream and are vendored byte-equal.
+- **Bottom — `vs.base.*`:** VS's own implementations, plugged into eve's and cohost's low-level adapters.
+- **Beside the middle — VS's faster wasm implementations,** plugged into the vendored layers' higher-level adapters.
+- **Order of implementation, e.g. threads:** `vs.thread.*` → `eve.thread.*` → `vs.base.thread` (the clojury surface; the executor service shared across eve; the speed in the base).
+- **Rule:** VS joins by filling adapter slots. When something is slow or wrong in a vendored layer, fix it at the base or the adapter it plugs into — or upstream in eve/cohost — never with a VS-only copy above it.
+- **Now:** VS perf first. VS-on-cohost (mapping VS perf to CLJ perf on cohost on VS) is later work; don't start it, but don't build anything that would have to be undone for it.
