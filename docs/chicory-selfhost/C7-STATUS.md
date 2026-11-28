@@ -3070,3 +3070,16 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
     name the closure-stream route for programs whose eve closure is small.
   - Merge CP34 here when the landing lane posts its main merge.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 06:58 ET
+
+- **Moved:** a measurement for the whole-stream decision. A 2-line `vs.thread` program's eve closure is 104 of the
+  stream's 146 sources (71%; `STREAM-TRACE libs 104/146`, `VS_COMPOSE_TRACE=1`).
+  - So the closure-stream route (taken at or under half) would save under 30% of the 30.9 MB link: `vs.thread`
+    reaches `eve.thread` → `eve.atom` → most of eve.
+  - A real cut is link-time reachability (dropping the defs the program never calls), a design change for the
+    coordinator, not a switch.
+- **Running:** none.
+- **Next:** main is still unmerged (`b14aafbcf9`). When it moves, I merge it here, warm the seat on CP34 (it now
+  resumes across capped runs) and re-time the `vs.thread` compile.
+- **Blocked:** on the main merge (landing lane).
