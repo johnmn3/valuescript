@@ -2706,3 +2706,13 @@ REPORT: ancestry verdict with hashes + commit subjects, the
 records-check result (or its named limitation), the named base
 (branch + full hash), DP-2 evidence + recommendation. Firsthand
 reads only — verify the merge account, do not repeat it.
+## UPDATE — 2026-11-28 15:01 ET — toby
+Moved: none — no landing-lane verdict or landing this run; landing mailbox tip unchanged, no CP28 verdict and no collate CP landing posted.
+Running: nothing on the open perf items.
+Next: CP28 verdict and the collates' CP landing, both still owed by the landing lane.
+Blocked: none.
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
