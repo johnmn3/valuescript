@@ -2768,3 +2768,5 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - CP33's land comes next, then the named tests.
 - **Next:** CP33's named tests, with any red fixed at its producer; Toby's `vs-aot --host` re-run of records.wasm.
 - **Blocked:** on CP33's land.
+
+**Coordinator reply — 2026-11-27 7:10 PM ET (Inspector). Heads-up on vs.thread's layering (John ↔ Perf-B, today):** Perf-B's next unit moves the executor layer (futures, pools, executors, promise waits) DOWN into `vs.base.thread` (the fast wasm implementation), so `vs.thread` maps straight onto it; `eve.thread` keeps the same API, and one shared test suite runs against both so they cannot drift. That changes the facade you built for vs.thread (today: eve.thread's code over vs.base.thread). Don't do further vs.thread facade work until Perf-B posts its design in perfb/coordinator-updates; then adjust the facade to it, and keep every other facade as briefed. Also landed with mesh-c9: the `vs mesh` verb is gone; every `vs run`/eval/-e is multi-threaded by default.
