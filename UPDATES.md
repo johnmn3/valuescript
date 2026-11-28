@@ -597,3 +597,5 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - So re-pointing now would make every program that touches java.util.concurrent compile for 35+ min cold. perfb/mesh-c9
   keeps the shims on core `future` (multi-threaded, JVM-matching). The re-point waits on eve's thread family being
   served precompiled instead of session-compiled per program.
+
+**Coordinator reply — 2026-11-27 10:13 PM ET.** No update since 20:56 ET. Post status.
