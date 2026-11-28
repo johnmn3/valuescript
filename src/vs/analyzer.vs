@@ -8803,6 +8803,57 @@
                                              (accumulator-2 b (f6-c9-walked (form-nth ch 0) cx))
                                              (accumulator-4 i (f6-c9-walked init cx) b (f6-c9-walked (form-nth ch 0) cx))))
                               call))))
+;; THE FOLD ROUTE: a reduce site this arm would claim is re-spelled (reduce RF INIT (eduction XF SRC))
+;; instead of taking the C-9 emission — RF / INIT the site's own elements, SRC / XF the chain's, all
+;; raw as written. WHY: the C-9 runtime step refuses any accumulator that leaves the immediate-number
+;; class (prog-h-c9-small? / rt-xnum? — at pin acc4968589d0, (prog-h-c9-small? 2000000000 62) is
+;; false), so a long + / * fold deopts inside its first slice and the site reruns as the plain lazy
+;; pipeline, the dearest route measured (museum c07 chain: 14.22 allocations/unit rerun vs 4.458
+;; through the eduction route, 8.58 through the sequential auto>> shape; PROGRESS step 5). The
+;; canonical (rt-reduce …) classifier cannot take these sites — measured at the same pin, its gates
+;; refuse a chain three independent ways: -f6-pure-fn? admits only roster SYMBOL stage fns (a #()
+;; stage refuses), f6-src-inline? / -f6-range-lits? and the f6-lattice range proof both require
+;; Long-LITERAL source bounds (a (range n) source refuses) — so the classifier's fold serves
+;; literal-bounded, symbol-staged sites only. The eduction spelling is the route that reaches the
+;; fold for a written chain: F1 claims an eduction site wherever its walk looks and lowers it
+;; through its own SPEC discipline (the l3e shape prices at the fold floor on this pin); a root
+;; whose walks decline the spelling still compiles it as written — a plain transducer fold, never
+;; the C-9 rerun. Eligibility: a 4-form site (INIT as written), or a 3-form site whose code carries
+;; a literal identity (1 → 0, 2 → 1, the seeds prog-h-c9-seed itself encodes); any other 3-form code
+;; has no literal identity to spell. A chain of no stages has no XF to spell and is not re-spelled.
+(defn f6-c9-eduction-form [code site rf init ch]
+  (let [n (form-count site)]
+    (if (and (or (= n 4) (and (= n 3) (or (= code 1) (= code 2))))
+             (not (nil? (form-nth ch 2))))
+      (make-list (accumulator-4 (form-nth site 0)
+                                rf
+                                (if (= n 4) init (if (= code 1) 0 1))
+                                (make-list (accumulator-3 (vs.reader-host/sym "eduction" "clojure.core")
+                                                          (form-nth ch 2)
+                                                          (form-nth ch 0)))))
+      nil)))
+;; a chain every fold route refuses at its outermost stage: the chain reader read no stages (so
+;; the eduction re-spell above refuses too — its XF is nil) and the form it took as the base is a
+;; stage call no route's vocabulary holds — take / take-while / halt-when (the C-9 header's own
+;; no-stage trio: "a site holding one stays as written") and the other chain stages F1's step
+;; kinds and the classifier's stateless recipe both exclude. Such a site is DECLINED (below): it
+;; compiles as written — for a threaded site the expander's sequential auto>> shape — instead of
+;; taking the C-9 emission, whose checked step deopts when the accumulator leaves the
+;; immediate-number class and reruns the whole site as the plain lazy pipeline (museum c20
+;; iterate_chain: 146.82 allocations/unit claimed against 61.79 as written and 19.84 spelled as
+;; an eduction; PROGRESS step 5's named follow-up, step 6).
+(defn f6-c9-refused-stage? [ch cx]
+  (if (= (form-count (form-nth ch 1)) 0)
+    (let [b (form-nth ch 0)]
+      (if (if (form-list? b) (> (form-count b) 1) false)
+        (let [h (form-nth b 0)]
+          (or (f6-c9-core? h "take" cx) (f6-c9-core? h "take-while" cx) (f6-c9-core? h "take-nth" cx)
+              (f6-c9-core? h "drop" cx) (f6-c9-core? h "drop-while" cx) (f6-c9-core? h "halt-when" cx)
+              (f6-c9-core? h "mapcat" cx) (f6-c9-core? h "map-indexed" cx) (f6-c9-core? h "keep-indexed" cx)
+              (f6-c9-core? h "dedupe" cx) (f6-c9-core? h "distinct" cx)
+              (f6-c9-core? h "partition-by" cx) (f6-c9-core? h "partition-all" cx)))
+        false))
+    false))
 ;; the site's emission, or nil (the form stays as written and the walk goes on into it)
 (defn f6-c9-site [x cx]
   (if (if (form-list? x) (if (> (form-count x) 1) (not (f1-local? (form-nth cx 0) " c9-off")) false) false)
@@ -8816,7 +8867,11 @@
           (cond
             (nil? ch) nil
             (if (= n 3) (= code 5) false) nil
-            :else (f6-c9-emit code x rf (if (= n 4) (form-nth x 2) nil) ch cx)))
+            :else (let [init (if (= n 4) (form-nth x 2) nil)
+                        ed (f6-c9-eduction-form code x rf init ch)]
+                    (if (nil? ed)
+                      (if (f6-c9-refused-stage? ch cx) nil (f6-c9-emit code x rf init ch cx))
+                      ed))))
         (if (f6-c9-core? h "frequencies" cx) (= n 2) false)
         (let [ch (f6-c9-chain (form-nth x 1) cx)]
           (if (nil? ch) nil (f6-c9-emit 6 x nil nil ch cx)))

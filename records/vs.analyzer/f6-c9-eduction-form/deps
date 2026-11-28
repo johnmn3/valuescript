@@ -1,0 +1,12 @@
+=
+form-count
+form-nth
+nil?
+not
+vs.analyzer/accumulator-3
+vs.analyzer/accumulator-4
+vs.analyzer/make-list
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.reader-host/sym
