@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-b0+11 2 4 8 4 27
+b0+11 2 4 8 4 27 vs.compiler-utils/dsl-form?
 b0+17 2 4 3 4 98 and
-b0+103 2 4 31 4 51
+b0+103 2 4 31 4 51 vs.compiler-utils/form-count
 b0+109 2 4 28 4 54
 b0+117 2 4 3 4 98 and
-b0+203 2 4 58 4 78
+b0+203 2 4 58 4 78 vs.compiler-utils/form-nth
 b0+213 2 4 55 4 97
 b0+219 2 4 3 4 98 and
 b0+227 0 0 0 0 0

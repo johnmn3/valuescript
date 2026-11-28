@@ -2,10 +2,11 @@ vs-record 1
 name vs.wasm.encode/reach-of
 source src/vs/wasm/encode.vs
 span sha256:2e9f1f54d0143fc1ae2dbecb21bc99effb3edad034c2afb026826fc5d3de1919 217
-module fn fn.wasm sha256:bcf234be921b6da424e5079757820e1cf2128b52494a38306b330bceb5a05d52 653 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:d00ed615f7ccec12338db9914c2cbad09ef51fe48054a4c0000205ac15dc1b12 643 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.form-runtime/formNth"
 leaf fn 2 "vs.wasm.encode/walk"
+inline vs.compiler-utils/form-count
 inline vs.wasm.encode/fnth
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

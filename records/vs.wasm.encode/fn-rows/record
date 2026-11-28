@@ -2,17 +2,18 @@ vs-record 1
 name vs.wasm.encode/fn-rows
 source src/vs/wasm/encode.vs
 span sha256:f15468995d8aac948167a8383791bbae253501c45c5daab735d7c13b1dc58687 243
-module fn fn.wasm sha256:31d8566ee5349e2c28e9871a675be274dad9b27cd428a30cd09a4e551a6e6d5f 1303 kind=1
+module fn fn.wasm sha256:c9c5e9de562a3b05ca1f0681c9db08d4f2d1b88c5e7bf70bb62c43bb46c27b84 1342 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
-leaf fn 2 "vs.compiler-utils/acc"
-leaf fn 3 "vs.compiler-utils/acc+"
-leaf fn 4 "vs.compiler-utils/acc-vec"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
+leaf fn 2 "vs.kernel-collections/reader_accum_new"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "vs.form-runtime/makeVector"
+leaf fn 5 "vs.core/rt-flist3"
 leaf fn 6 "conj"
 leaf fn 7 "vs.core/rt-supersede"
-leaf fn 8 "vs.compiler-utils/acc-list"
+leaf fn 8 "vs.form-runtime/makeList"
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.encode/lst
 inline vs.wasm.encode/vform
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

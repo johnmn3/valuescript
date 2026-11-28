@@ -6,4 +6,4 @@ module fn fn.wasm sha256:5b2d55159b8599169d4ea519c2dfe353804ddbee114d5955aa130cb
 leaf fn 0 "vs.core/prog-h-sr-args"
 leaf fn 1 "vs.core/prog-h-hof-updn"
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

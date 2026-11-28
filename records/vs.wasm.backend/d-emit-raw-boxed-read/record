@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-raw-boxed-read
 source src/vs/wasm/backend.vs
 span sha256:06e43380082f8db93fa3427402a936f6bf864e88f9b3c5c1337e778b41820fca 1504
-module fn fn.wasm sha256:bc6c7731255d3c3cb4392f3bfe9b6f1e30751e4becd941f9658d26d6fe3b5494 1869 kind=1
+module fn fn.wasm sha256:eb70199c2e6805c18783204b4d8ad712b95bfee20a4651339d135c3eeac5ed16 2393 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,37 +10,46 @@ leaf fn 3 "vs.jit-wasm/numbox-scratch"
 leaf fn 4 "l"
 leaf fn 5 "str"
 leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "\x01wasm\x00if"
-leaf fn 8 "\x02:-"
-leaf fn 9 "\x02:i32"
-leaf fn 10 "vs.wasm.backend/d-acc-test"
-leaf fn 11 "\x01wasm\x00<u"
-leaf fn 12 "\x01wasm\x00-"
-leaf fn 13 "\x01wasm\x00i32-load"
-leaf fn 14 "\x02:offset"
-leaf fn 15 "vs.compiler-utils/dsl-list4"
-leaf fn 16 "vs.compiler-utils/dsl-list3"
-leaf fn 17 "vs.compiler-utils/dsl-list6"
+leaf fn 7 "vs.wasm.backend/d-acc-test"
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "\x02:offset"
+leaf fn 10 "vs.core/rt-flist4"
+leaf fn 11 "\x01wasm\x00-"
+leaf fn 12 "vs.core/rt-flist3"
+leaf fn 13 "\x01wasm\x00<u"
+leaf fn 14 "\x01wasm\x00if"
+leaf fn 15 "\x02:-"
+leaf fn 16 "\x02:i32"
+leaf fn 17 "vs.core/rt-flist6"
 leaf fn 18 "vs.wasm.backend/d-raw-ix-ok"
 leaf fn 19 "\x01wasm\x00bit-or"
 leaf fn 20 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 21 "\x01wasm\x00i32-wrap-i64"
-leaf fn 22 "\x01wasm\x00i64-load"
+leaf fn 21 "vs.wasm.backend/d-raw-idx"
+leaf fn 22 "\x01wasm\x00shl"
 leaf fn 23 "\x01wasm\x00+"
-leaf fn 24 "\x01wasm\x00shl"
-leaf fn 25 "vs.wasm.backend/d-raw-idx"
-leaf fn 26 "vs.compiler-utils/dsl-list2"
-leaf fn 27 "vs.compiler-utils/dsl-list1"
+leaf fn 24 "\x01wasm\x00i64-load"
+leaf fn 25 "\x01wasm\x00i32-wrap-i64"
+leaf fn 26 "vs.core/rt-flist2"
+leaf fn 27 "vs.core/rt-flist1"
 leaf fn 28 "vs.wasm.backend/callee"
 leaf fn 29 "vs.compiler-utils/dsl-list*"
-leaf fn 30 "\x01wasm\x00do"
+leaf fn 30 "\x01wasm\x00f64-load"
 leaf fn 31 "\x01wasm\x00set!"
-leaf fn 32 "\x01wasm\x00f64-load"
-leaf fn 33 "vs.wasm.backend/d-box-local"
+leaf fn 32 "vs.wasm.backend/d-box-local"
+leaf fn 33 "\x01wasm\x00do"
 leaf fn 34 "values-equal"
 leaf fn 35 "vs.jit-wasm/-wcoff"
 leaf fn 36 "vs.jit-wasm/wu-fi-d2"
-leaf fn 37 "vs.compiler-utils/form-conj"
+leaf fn 37 "vs.form-runtime/formCount"
+leaf fn 38 "vs.kernel-collections/reader_accum_new"
+leaf fn 39 "vs.form-runtime/formNth"
+leaf fn 40 "vs.kernel-collections/reader_accum_push"
+leaf fn 41 "vs.form-runtime/makeList"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
 inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
@@ -50,4 +59,4 @@ inline vs.wasm.backend/d-raw-test
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

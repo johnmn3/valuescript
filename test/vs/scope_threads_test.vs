@@ -3,7 +3,7 @@
    result intact, memory flat; (b) the hand-off: a value built in a nested scope on a worker and delivered to main is whole
    after the worker's toss; (c) the race: the worker tosses and REUSES its free list before main reads — the delivered value
    must not change; (d) N workers running nested allocating tasks while main swap!s a shared atom 10,000 times: no trap, the
-   atom's final state right. Run on the mesh: vs mesh vs/test/vs/scope_threads_test.vs --workers 4 (the kernel-direct
+   atom's final state right. Run on the mesh: vs run --workers 4 vs/test/vs/scope_threads_test.vs (the kernel-direct
    twins, with the free-bitmap audits: vs/wasm-threads/tests/kernel_scope_spike.py KS4). vs-test-timeout: 300"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))

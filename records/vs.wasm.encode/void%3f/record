@@ -2,35 +2,38 @@ vs-record 1
 name vs.wasm.encode/void?
 source src/vs/wasm/encode.vs
 span sha256:e6c85c161f4ac035925f4a2cad32271dff7ea9fc79ddd1ce66148d50c2d78a75 1139
-module fn fn.wasm sha256:af0cf5a6ba31dec2b5c5bf5e27d66e4d607af457241ae69901dff195b6f4d410 4386 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:08be64cfe2e6a07386a533ec1d4f4292f691fb5fed33a5cdab52c4dc380c1765 4603 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formNth"
+leaf fn 2 "vs.form-runtime/formCount"
 leaf fn 3 "vs.wasm.encode/no-fall-through?"
 leaf fn 4 "\x01wasm\x00block"
 leaf fn 5 "values-equal"
-leaf fn 6 "vs.compiler-utils/form-nth-or"
-leaf fn 7 "\x02:-"
-leaf fn 8 "\x01wasm\x00when"
-leaf fn 9 "\x01wasm\x00if"
-leaf fn 10 "\x02:none"
-leaf fn 11 "vs.wasm.encode/if-type"
-leaf fn 12 "\x01wasm\x00loop"
-leaf fn 13 "vs.wasm.encode/ftype"
-leaf fn 14 "\x01wasm\x00do"
-leaf fn 15 "vs.wasm.encode/void?"
-leaf fn 16 "\x01wasm\x00let"
-leaf fn 17 "\x01wasm\x00memory-fill"
-leaf fn 18 "\x01wasm\x00memory-copy"
-leaf fn 19 "\x01wasm\x00cond"
-leaf fn 20 "vs.wasm.encode/cond-if"
-leaf fn 21 "\x01wasm\x00try-table"
-leaf fn 22 "symbol?"
+leaf fn 6 "\x02:-"
+leaf fn 7 "\x01wasm\x00when"
+leaf fn 8 "\x01wasm\x00if"
+leaf fn 9 "\x02:none"
+leaf fn 10 "vs.wasm.encode/if-type"
+leaf fn 11 "\x01wasm\x00loop"
+leaf fn 12 "vs.wasm.encode/ftype"
+leaf fn 13 "\x01wasm\x00do"
+leaf fn 14 "vs.wasm.encode/void?"
+leaf fn 15 "\x01wasm\x00let"
+leaf fn 16 "\x01wasm\x00memory-fill"
+leaf fn 17 "\x01wasm\x00memory-copy"
+leaf fn 18 "\x01wasm\x00cond"
+leaf fn 19 "vs.wasm.encode/cond-if"
+leaf fn 20 "\x01wasm\x00try-table"
+leaf fn 21 "symbol?"
+leaf fn 22 "vs.compiler-utils/form-nth"
 leaf fn 23 "vs.compiler-utils/form-index-of"
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/fall-through-type
 inline vs.wasm.encode/fn-row
 inline vs.wasm.encode/tt-skip
 inline vs.wasm.encode/typed-type
 inline vs.wasm.encode/typed?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

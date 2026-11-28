@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/nsc-lang?
 source src/vs/analyzer_scope.vs
 span sha256:2b0ad9d7c945382cdfb7efde3e9534de0e194cacbccd37d8b7908db9427e5d7d 478
-module fn fn.wasm sha256:da2792071e9148653c6bc70ec416c805e95e2499a2277f7bf7e9f557231c2614 1824 kind=1
+module fn fn.wasm sha256:81f5f4cf9966c3dcd3557a52e2318d7cf20a5f5b080c02beb2beefa0f87e3c25 1979 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "nsc: not an NsContext (no NSCTX)"
 leaf fn 2 "ex-info"
@@ -13,8 +13,10 @@ leaf fn 6 "vs.core/rt-scope-open-mark"
 leaf fn 7 "js-nth"
 leaf fn 8 "name"
 leaf fn 9 "lang"
-leaf fn 10 "vs.reader/keyword-ns"
-leaf fn 11 "vs"
+leaf fn 10 "vs.core/rt-kw-text"
+leaf fn 11 "vs.core/prog--namespace--1"
+leaf fn 12 "vs"
 inline vs.analyzer-scope/nsc-meta
+inline vs.reader/keyword-ns
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

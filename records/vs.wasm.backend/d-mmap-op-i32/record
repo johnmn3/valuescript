@@ -2,14 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-mmap-op-i32
 source src/vs/wasm/backend.vs
 span sha256:a852540c742ce501b95a80481e0bbf91c2e38f7b51dcf3882a90e32e3e85c028 344
-module fn fn.wasm sha256:e4c1f45f26cdca6d5bfa196981d20fdbcd4d8fe7174dde63ae440c99472ed54b 822 kind=1
+module fn fn.wasm sha256:b435a5581764f2a207009b1be7ce07c6a2f785a36d7bf17826d80501321a86b5 802 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01wasm\x00atomic-load"
 leaf fn 2 "\x02:i32"
-leaf fn 3 "vs.compiler-utils/dsl-list3"
+leaf fn 3 "vs.core/rt-flist3"
 leaf fn 4 "\x01wasm\x00i32-load"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 5 "vs.core/rt-flist2"
 leaf fn 6 "\x01wasm\x00i32-load8-u"
 leaf fn 7 "\x01wasm\x00i32-load16-u"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

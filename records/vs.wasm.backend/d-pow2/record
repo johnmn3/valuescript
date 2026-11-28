@@ -2,9 +2,10 @@ vs-record 1
 name vs.wasm.backend/d-pow2
 source src/vs/wasm/backend.vs
 span sha256:6e7d0421a7ca923e30b2b2e0e9abef66e9aaac32e59bfbf87e37d4f884354d68 168
-module fn fn.wasm sha256:c5fe91de18bcc16bdb9f3330569ae273cbb5c31236418163f627e691c5c074fd 467 kind=1
+module fn fn.wasm sha256:5168579710521089f90489f8b75a8e5596a64272a4281e892edc99256b0651cd 457 kind=1
 leaf fn 0 "vs.jit-wasm/w5-guard-bit"
 leaf fn 1 "\x01wasm\x00shl"
-leaf fn 2 "vs.compiler-utils/dsl-list3"
+leaf fn 2 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

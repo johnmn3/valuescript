@@ -2,10 +2,11 @@ vs-record 1
 name vs.wasm.backend/d-emit-typed
 source src/vs/wasm/backend.vs
 span sha256:e931ea189c853488b96ba93aff39a48495f1b1ff6fc0acd330d00c6b7000f059 334
-module fn fn.wasm sha256:3f38b70132f96927d8ee0b267b224c2997627f6dfa71b5edb01d2bfa207136c1 494 kind=1
+module fn fn.wasm sha256:864c02e521923a9404fe14bfa1aca3883bbc94b4df27c876a16af86563872438 494 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-typed-node"
 leaf fn 1 "vs.wasm.backend/d-ah-hook"
-leaf fn 2 "vs.compiler-utils/pair-form"
+leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "vs.wasm.backend/rt-pos-link"
+inline vs.compiler-utils/pair-form
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

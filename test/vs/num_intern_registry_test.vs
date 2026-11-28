@@ -4,7 +4,7 @@
    value and every insert is a swap: two workers building maps keyed by collections holding
    numbers concurrently must lose no key and split no number — an equal key built apart finds
    its entry, the read-back keys share the one interned number blocks, and 0.0 / -0.0 are one
-   key, as `=` reads them. Run on the mesh: vs mesh vs/test/vs/num_intern_registry_test.vs --workers 2"
+   key, as `=` reads them. Run on the mesh: vs run --workers 2 vs/test/vs/num_intern_registry_test.vs"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 

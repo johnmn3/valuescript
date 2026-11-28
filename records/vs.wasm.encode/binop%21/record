@@ -2,34 +2,37 @@ vs-record 1
 name vs.wasm.encode/binop!
 source src/vs/wasm/encode.vs
 span sha256:e1efe48beebe721ed2db8d88130e5bc450411eb1cca08110c52293e060bc1dda 587
-module fn fn.wasm sha256:c4a5b512016d31f2165fad27ad3b9e2f222c381200f04e6d6772f2629fef0b05 4089 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:b7a1887b058785a1248648f7246335a31943684e7516b4fa7d41cbd51bf7863e 4499 kind=1
+leaf fn 0 "vs.form-runtime/formNth"
 leaf fn 1 "symbol?"
-leaf fn 2 "vs.compiler-utils/dsl-form?"
-leaf fn 3 "vs.compiler-utils/vec-form?"
-leaf fn 4 "map?"
-leaf fn 5 "vs.wasm.encode/ftype"
-leaf fn 6 "vs.wasm.encode/enc!"
-leaf fn 7 "values-equal"
-leaf fn 8 ": operand types disagree"
-leaf fn 9 "str"
-leaf fn 10 "vs.wasm.backend/gap-mode"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.wasm.backend/gap-why?"
-leaf fn 14 "UNI-GAP vs.wasm.encode:"
-leaf fn 15 "println"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "\x02:encode"
-leaf fn 18 "vs.wasm.encode: "
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.wasm.encode/binop-opcode"
-leaf fn 22 "no instruction for this op at type "
-leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 2 "vs.form-runtime/isList"
+leaf fn 3 "vector?"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "map?"
+leaf fn 6 "vs.wasm.encode/ftype"
+leaf fn 7 "vs.wasm.encode/enc!"
+leaf fn 8 "values-equal"
+leaf fn 9 ": operand types disagree"
+leaf fn 10 "str"
+leaf fn 11 "vs.wasm.backend/gap-mode"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "vs.wasm.backend/gap-why?"
+leaf fn 15 "UNI-GAP vs.wasm.encode:"
+leaf fn 16 "println"
+leaf fn 17 "vs.jit-wasm/emit-gap"
+leaf fn 18 "\x02:encode"
+leaf fn 19 "vs.wasm.encode: "
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "throw-error"
+leaf fn 22 "vs.wasm.encode/binop-opcode"
+leaf fn 23 "no instruction for this op at type "
+leaf fn 24 "vs.compiler-utils/form-nth"
+leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-byte"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/op!
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

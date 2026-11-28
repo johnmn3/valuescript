@@ -2,20 +2,22 @@ vs-record 1
 name vs.wasm.backend/d-emit-stringlit-pred
 source src/vs/wasm/backend.vs
 span sha256:abe003f1b0e7fb7827fac2dbea8789fd6660ec8dcc421b14be7f48f1ef54c752 394
-module fn fn.wasm sha256:9400e6eb2bbae54b63bdf3e99429b9a0576ac578d1cbbe35bf2cbf2d0032c0e3 739 kind=1
+module fn fn.wasm sha256:fcd8e5c5d7c75f1aa3cad445a97f2b4010dde2b8f659fa41051487d5ae45de6d 741 kind=1
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "\x01wasm\x00bit-and"
-leaf fn 2 "\x01wasm\x00="
-leaf fn 3 "\x01wasm\x00i32-load"
-leaf fn 4 "vs.compiler-utils/dsl-list2"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
-leaf fn 6 "\x01wasm\x00zero?"
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "vs.core/rt-flist2"
+leaf fn 3 "\x01wasm\x00="
+leaf fn 4 "vs.core/rt-flist3"
+leaf fn 5 "\x02:offset"
+leaf fn 6 "vs.core/rt-flist4"
 leaf fn 7 "\x01wasm\x00>"
-leaf fn 8 "\x02:offset"
-leaf fn 9 "vs.compiler-utils/dsl-list4"
-leaf fn 10 "\x01wasm\x00i32-load8-u"
+leaf fn 8 "\x01wasm\x00i32-load8-u"
+leaf fn 9 "\x01wasm\x00bit-and"
+leaf fn 10 "\x01wasm\x00zero?"
 leaf fn 11 "vs.wasm.backend/guarded-pred"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/sym-bytes
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

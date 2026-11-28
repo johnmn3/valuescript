@@ -11,10 +11,12 @@ b0+203 2 7 17 7 43
 b0+291 2 7 13 7 50
 b0+299 2 4 3 8 135
 b0+301 2 8 28 8 58
-b0+391 2 8 73 8 99 vs.wasm.backend/d-emit-as
-b0+523 2 8 59 8 100
-b0+527 2 8 111 8 126
-b0+533 2 8 101 8 127 vs.wasm.backend/int-form
-b0+1042 2 8 14 8 128
-b0+1046 2 8 5 8 134
-b0+1055 0 0 0 0 0
+b0+391 2 8 14 8 128 vs.compiler-utils/dsl-list3
+b0+393 2 8 73 8 99 vs.wasm.backend/d-emit-as
+b0+529 2 8 59 8 100 vs.compiler-utils/pair-form
+b0+541 2 8 14 8 128 vs.compiler-utils/dsl-list3
+b0+543 2 8 111 8 126
+b0+549 2 8 101 8 127 vs.wasm.backend/int-form
+b0+1062 2 8 14 8 128 vs.compiler-utils/dsl-list3
+b0+1074 2 8 5 8 134 vs.compiler-utils/pair
+b0+1087 0 0 0 0 0

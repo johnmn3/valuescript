@@ -8,7 +8,7 @@
    result was freed under its joiner (bad= 3000 in g1_y2a_result_xfer.vs). Mesh programs: vs/wasm-threads/tests/progs/
    g1_y2a_cce_min.vs, g1_y2a_result_xfer.vs (rows g1-y2b-* in vs/wasm-threads/tests/run.py). On one thread a
    thread-future runs at creation, so these pass trivially there; the pin is the mesh run:
-   vs mesh vs/test/vs/future_join_hold_test.vs --workers 2 (wasmtime, and --host node). vs-test-timeout: 300"
+   vs run --workers 2 vs/test/vs/future_join_hold_test.vs (measured on the wasmtime and node hosts). vs-test-timeout: 300"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 

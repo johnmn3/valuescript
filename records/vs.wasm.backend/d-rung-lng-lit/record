@@ -2,21 +2,23 @@ vs-record 1
 name vs.wasm.backend/d-rung-lng-lit
 source src/vs/wasm/backend.vs
 span sha256:3623623e7320a96abf933c7ec5987ee747b18d3672422253e94ef1c92dcad12a 377
-module fn fn.wasm sha256:53a6efacfb884aec73268e12c88ca060ee72e3fa02628c86223ddd3ef7a6ce3f 1725 kind=1
-leaf fn 0 "\x01wasm\x00bit-or"
-leaf fn 1 "\x01wasm\x00shl"
-leaf fn 2 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "value"
-leaf fn 6 "greater-or-equal"
-leaf fn 7 "less-than"
-leaf fn 8 "values-equal"
-leaf fn 9 "\x01wasm\x00bit-xor"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "vs.compiler-utils/dsl-list2"
+module fn fn.wasm sha256:5f8ccedecb5a66f3ff9d1b53320693d7de79319223f96be028ab90ec7ce2e626 1733 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "value"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x01wasm\x00bit-xor"
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 9 "vs.core/rt-flist2"
+leaf fn 10 "\x01wasm\x00shl"
+leaf fn 11 "\x01wasm\x00bit-or"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/int-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

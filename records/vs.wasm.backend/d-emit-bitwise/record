@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-bitwise
 source src/vs/wasm/backend.vs
 span sha256:d8bdd3417799fad2fe3dbec35e0309863ddd781ae5e9d79f08e65e895a28e06a 392
-module fn fn.wasm sha256:8347c69906f2a7e65ab331c3d76b269fe1042f97a604c6744fc95c6734b71f02 1148 kind=1
+module fn fn.wasm sha256:d3e446536e6378f50f5e0b4fecff87f00748bb16ac79db91696e8a1b5fd55e37 1144 kind=1
 leaf fn 0 "bit-and"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00bit-and"
@@ -16,6 +16,7 @@ leaf fn 9 "bit-shift-right"
 leaf fn 10 "\x01wasm\x00shr"
 leaf fn 11 "shift-left-i32"
 leaf fn 12 "\x01wasm\x00shr-u"
-leaf fn 13 "vs.compiler-utils/dsl-list3"
+leaf fn 13 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

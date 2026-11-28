@@ -2,16 +2,20 @@ vs-record 1
 name vs.wasm.encode/klet-collect
 source src/vs/wasm/encode.vs
 span sha256:3c96d118cbf8c517b0f94f983c4b2dc7b19750f112fd839592ec522f2baa2a3c 736
-module fn fn.wasm sha256:f6379221397ff200aa057159723585940a80df240e0fa6633dc57fc78eb97ff3 1685 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:0d036d2f135f95d3633f18b63a5e3ca3b76317e85acfc8dfdfd85a5fa1268f35 1688 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "greater-than"
-leaf fn 3 "vs.compiler-utils/form-nth"
+leaf fn 3 "vs.form-runtime/formNth"
 leaf fn 4 "\x01wasm\x00let"
 leaf fn 5 "values-equal"
 leaf fn 6 "vs.wasm.encode/klet-rows"
-leaf fn 7 "vs.compiler-utils/acc+"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
 leaf fn 8 "vs.wasm.encode/klet-collect"
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/head?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

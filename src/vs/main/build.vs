@@ -417,7 +417,7 @@
   "Does the file's chain compose a source of the vendored eve tree (eve_stream_decide's test before a mint)."
   [ctx file]
   (let [eve (str (:vsroot ctx) "/vendor/eve/")]
-    (boolean (and (not= "0" (env ctx "VS_EVE_STREAM")) (not (env ctx "VS_EVE_ROOT"))
+    (boolean (and (not (env ctx "VS_EVE_ROOT"))
                   (some (fn [p] (str/starts-with? p eve)) (c/lib-chain ctx file))))))
 
 (defn macro-live?
@@ -1147,7 +1147,7 @@
    tree, eve's pin and the artifact present."
   [ctx]
   (let [v (:vsroot ctx)]
-    (boolean (and (not= "0" (env ctx "VS_EVE_STREAM")) (not (env ctx "VS_EVE_ROOT"))
+    (boolean (and (not (env ctx "VS_EVE_ROOT"))
                   (fs/file? (path ctx (eve-stream-list ctx))) (fs/directory? (path ctx (str v "/records")))
                   (fs/file? (path ctx (str v "/vendor/eve/PIN"))) (fs/file? (path ctx (artifact ctx)))))))
 
@@ -1277,7 +1277,7 @@
   "eve_stream_decide: for a program whose chain composes the vendored eve, {:use <eve's stream directory>} (minted here
    when absent), with :session true when the program or a source left in front of it defines a macro or calls a served
    one (THE SESSION compiles it with eve's records INSTALLED, eve.vsrb; never eve's sources); nil when eve's records make
-   no stream (the program then composes eve's sources, as VS_EVE_STREAM=0)."
+   no stream (served-ctx then refuses the compile, naming why: eve is never composed from its sources)."
   [ctx file]
   (when (eve-stream-posture? ctx)
     (let [full (eve-stream-dir ctx)
@@ -1317,7 +1317,7 @@
 (defn served-ctx
   "eve_stream_decide's part the native front serves: `ctx` with VS_EVE_STREAM_USE the stream that serves `file`'s
    compile (THE JAVA PRELUDE SERVED) or unset, decided once per file (VS_EVE_STREAM_FOR's rule). A program that reaches
-   the vendored eve is not decided here (compile-here names it)."
+   the vendored eve gets eve's stream (eve-stream-decide), or the compile is refused naming why."
   [ctx file]
   ;; the compile's scratch copy (VS_PROGRAM_COPY) keeps the decision made for the file it copies (VS_PROGRAM_SOURCE).
   ;; MEASURED before (2026-11-27, `vs compile` of a vs.thread program, VS_COMPOSE_TRACE): the decision for the program
@@ -1327,13 +1327,24 @@
   (if (or (= file (:served-for ctx))
           (and (:served-for ctx) (= file (env ctx "VS_PROGRAM_COPY")) (= (:served-for ctx) (env ctx "VS_PROGRAM_SOURCE"))))
     ctx
-    (let [ctx (assoc ctx :served-for file)]
+    ;; decided with any earlier decision cleared: a served context's chain leaves out what the stream carries, so a
+    ;; re-decision under it (compile-file decides on the program, compile-here again on its scratch copy) read the
+    ;; vendored eve as unreached and dropped the stream. MEASURED before (2026-11-27, pair ddf671f6): a 15-line program
+    ;; requiring eve.thread.pool was decided {:use <eve's stream>}, then re-decided on the copy as unserved — all 54 of
+    ;; eve's namespaces composed from source into THE SESSION, 35+ min at one core, never finished
+    (let [ctx (-> ctx (assoc :served-for file)
+                  (assoc-in [:env "VS_EVE_STREAM_USE"] nil) (assoc-in [:env "VS_EVE_STREAM_SESSION"] nil))]
       (if (served-stream-reached? ctx file)
-        (let [e (eve-stream-decide ctx file)]
+        ;; EVE IS PART OF VS (operator, 2026-11-27: "Eve _is_ a part of VS and should not be some switch that is turned on
+        ;; or off"): a program that reaches eve links eve compiled from its records, always — no off switch, and no
+        ;; fallback to eve's sources (MEASURED, that fallback: 54 eve namespaces through THE SESSION, 35+ min a program)
+        (let [e (or (eve-stream-decide ctx file)
+                    (die (str "compile: " file " reaches eve, and eve's records make no stream here"
+                              (if (eve-stream-posture? ctx) "" " (the tree lacks toolchain/eve-closure.txt, records/, vendor/eve/PIN or the artifact)")
+                              " — eve links from its records (" (eve-stream-dir ctx) ".log names a failed mint)") 70))]
           (-> ctx
               (assoc-in [:env "VS_EVE_STREAM_USE"] (:use e))
-              (assoc-in [:env "VS_EVE_STREAM_SESSION"] (when (:session e) "1"))
-              (assoc :eve-unserved (nil? e))))
+              (assoc-in [:env "VS_EVE_STREAM_SESSION"] (when (:session e) "1"))))
         (assoc-in ctx [:env "VS_EVE_STREAM_USE"] (java-stream-decide ctx file))))))
 
 (defn eve-stream-stage!
@@ -1840,12 +1851,11 @@
     (cond
       :else
       ;; THE SERVED STREAM: is this compile served? (before the chain is walked) — eve's stream for a program that
-      ;; composes the vendored eve (eve-stream-decide), the Java prelude's for a Clojure one; an eve program whose
-      ;; records make no stream composes eve's sources, as under VS_EVE_STREAM=0. MEASURED before: the native front
-      ;; refused every eve program (rc 69, "waits on the stream's port"), and `vs inspect` compiled its dashboard with
-      ;; the stream off — all of eve's sources in THE SESSION, past a 300 s bound on this box (2026-11-26 8:15 AM ET)
-      (let [ctx (served-ctx ctx src)
-            ctx (if (:eve-unserved ctx) (assoc-in ctx [:env "VS_EVE_STREAM"] "0") ctx)]
+      ;; composes the vendored eve (eve-stream-decide; eve always links from its records), the Java prelude's for a
+      ;; Clojure one. MEASURED before: the native front refused every eve program (rc 69, "waits on the stream's
+      ;; port"), and `vs inspect` compiled its dashboard with the stream off — all of eve's sources in THE SESSION,
+      ;; past a 300 s bound on this box (2026-11-26 8:15 AM ET)
+      (let [ctx (served-ctx ctx src)]
        (or (missing-ns-row ctx src)
           (let [comp (compose ctx src)
                 bytes (+ (or (fs/size src) 0) (if (:pre comp) (inc (or (fs/size (:pre comp)) 0)) 0))

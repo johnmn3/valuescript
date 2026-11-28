@@ -2,29 +2,25 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-coll-abs-scratch
 source src/vs/wasm/backend.vs
 span sha256:e166851d74c75f2702c45f09899a8212d11050a4039621406e7f2ff788fed973 412
-module fn fn.wasm sha256:bb6207b90d5ce6029c2f4c4602d1e6f29352c851c84fbb894d79ce23e04652c4 1345 kind=1
+module fn fn.wasm sha256:13827657ec60a8412223f6cbd103570d495f2581ea98b3c33ccf8c91efea2d00 868 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "\x01wasm\x00if"
-leaf fn 6 "\x02:-"
-leaf fn 7 "\x02:i32"
-leaf fn 8 "\x01wasm\x00zero?"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf fn 10 "\x01wasm\x00>=u"
-leaf fn 11 "\x01wasm\x00*"
-leaf fn 12 "\x01wasm\x00memory-size"
-leaf fn 13 "vs.compiler-utils/dsl-list1"
-leaf fn 14 "greater-or-equal"
-leaf fn 15 "less-than"
-leaf fn 16 "values-equal"
-leaf fn 17 "\x01wasm\x00bit-xor"
-leaf fn 18 "vs.compiler-utils/dsl-list3"
-leaf fn 19 "vs.wasm.backend/d-w6k-emit-coll-root-p"
-leaf fn 20 "vs.compiler-utils/dsl-list6"
-inline vs.wasm.backend/d-w6k-emit-handle-p
+leaf fn 5 "\x01wasm\x00zero?"
+leaf fn 6 "vs.core/rt-flist2"
+leaf fn 7 "vs.wasm.backend/d-w6k-emit-handle-p"
+leaf fn 8 "vs.wasm.backend/d-w6k-emit-lo-eq"
+leaf fn 9 "\x01wasm\x00bit-or"
+leaf fn 10 "vs.core/rt-flist3"
+leaf fn 11 "\x01wasm\x00if"
+leaf fn 12 "\x02:-"
+leaf fn 13 "\x02:i32"
+leaf fn 14 "vs.core/rt-flist6"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list6
+inline vs.wasm.backend/d-w6k-emit-coll-root-p
 inline vs.wasm.backend/w6k-s
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+layout none
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

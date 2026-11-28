@@ -2,12 +2,12 @@ vs-record 1
 name vs.wasm.backend/base-imports
 source src/vs/wasm/backend.vs
 span sha256:88a5eda7b83c361bc1a3fe0c3c17af2aaf1a9dc534470b4a9f1433b944385a65 507
-module fn fn.wasm sha256:b32667138e8bd1da6c1c86f482f68aab588abdf5811e016f7f3a8cdeae4d8521 1030 kind=1
-leaf fn 0 "vs.compiler-utils/acc"
+module fn fn.wasm sha256:71f300de76ad6d3d5134fe30abf5e2565046250cd1a190f2419e179911afb5f6 1167 kind=1
+leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "r"
 leaf fn 2 "bi"
-leaf fn 3 "vs.compiler-utils/dsl-list3"
-leaf fn 4 "vs.compiler-utils/acc+"
+leaf fn 3 "vs.core/rt-flist3"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
 leaf fn 5 "bf"
 leaf fn 6 "h"
 leaf fn 7 "c0"
@@ -31,6 +31,7 @@ leaf fn 24 "vc"
 leaf fn 25 "vj"
 leaf fn 26 "m1"
 leaf fn 27 "mp"
+inline vs.compiler-utils/acc
 inline vs.wasm.backend/imp+
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

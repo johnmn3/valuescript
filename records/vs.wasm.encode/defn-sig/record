@@ -2,21 +2,20 @@ vs-record 1
 name vs.wasm.encode/defn-sig
 source src/vs/wasm/encode.vs
 span sha256:030460915200393be9793c58fc91956d3beb61795fee4af727516185f4b5af74 70
-module fn fn.wasm sha256:6b8aaebc2004e3a74b635cde2f8bd392cc0fa62748032c057ccde0e544cc4e62 1207 kind=1
+module fn fn.wasm sha256:78b66b601f72cc00f09fefa7c34a8574163f4544b0715731d358a27158ae834e 1206 kind=1
 leaf fn 0 "vs.wasm.encode/kernel-fn-params"
-leaf fn 1 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "conj"
 leaf fn 4 "vs.core/rt-supersede"
 leaf fn 5 "identity"
-leaf fn 6 "vs.compiler-utils/form-nth-or"
-leaf fn 7 "map?"
-leaf fn 8 "\x02:return"
-leaf fn 9 "get"
-leaf fn 10 "\x02:i32"
-leaf fn 11 "\x02:none"
-leaf fn 12 "values-equal"
+leaf fn 6 "map?"
+leaf fn 7 "\x02:return"
+leaf fn 8 "get"
+leaf fn 9 "\x02:i32"
+leaf fn 10 "\x02:none"
+leaf fn 11 "values-equal"
 inline vs.wasm.encode/kernel-fn-ret
 inline vs.wasm.encode/vec-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

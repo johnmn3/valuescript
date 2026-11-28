@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-compare
 source src/vs/wasm/backend.vs
 span sha256:d7b22ac1a1ab13bed69c281c5819ef96735e6ae1572d009f628f36acc9982b87 379
-module fn fn.wasm sha256:8c84c3e277220955bf1d0e9738ad626b5514239d0babb6fff8784d1bc2208482 740 kind=1
+module fn fn.wasm sha256:09dd159a2a12002d74e02b7ffce66d2c5353d134c953a619d0af49ba0870e15a 736 kind=1
 leaf fn 0 "<"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00<"
@@ -11,6 +11,7 @@ leaf fn 4 "\x01wasm\x00>"
 leaf fn 5 "<="
 leaf fn 6 "\x01wasm\x00<="
 leaf fn 7 "\x01wasm\x00>="
-leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

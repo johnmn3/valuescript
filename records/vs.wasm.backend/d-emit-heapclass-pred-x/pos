@@ -1,34 +1,35 @@
 == fn
 vs-pos 1 relative
-b0+11 2 5 12 5 22 vs.wasm.backend/cx-mb
-b0+21 2 5 3 10 100
-b0+23 2 6 11 6 31 vs.jit-wasm/call-arg
-b0+68 2 5 3 10 100
-b0+70 2 7 40 7 65 vs.wasm.backend/d-host-operand
-b0+84 2 7 26 7 66
-b0+88 2 7 11 7 98 vs.wasm.backend/dcall-form
-b0+90 2 7 67 7 83
+b0+15 2 5 12 5 22 vs.wasm.backend/cx-mb
+b0+25 2 5 3 10 100
+b0+27 2 6 11 6 31 vs.jit-wasm/call-arg
+b0+72 2 5 3 10 100
+b0+74 2 7 40 7 65 vs.wasm.backend/d-host-operand
+b0+88 2 7 26 7 66 vs.compiler-utils/dsl-list1
 b0+96 2 7 11 7 98 vs.wasm.backend/dcall-form
-b0+98 2 7 84 7 97
-b0+102 2 7 11 7 98 vs.wasm.backend/dcall-form
-b0+128 2 5 3 10 100
-b0+130 2 8 14 10 73
-b0+136 2 8 45 8 106
-b0+138 2 8 69 8 94 vs.wasm.backend/d-host-operand
-b0+152 2 8 95 8 105 vs.wasm.backend/slab-end
-b0+570 2 8 45 8 106
-b0+574 2 9 12 9 93
-b0+658 2 9 21 9 90
-b0+660 2 9 46 9 77
-b0+668 2 9 21 9 90
-b0+680 2 9 12 9 93
-b0+684 2 10 12 10 72
-b0+773 2 10 35 10 53
-b0+779 2 10 23 10 71 vs.wasm.backend/call-fi
-b0+781 2 10 54 10 70
-b0+789 2 10 23 10 71 vs.wasm.backend/call-fi
-b0+805 2 10 12 10 72
-b0+806 2 8 14 10 73
-b0+810 2 10 74 10 98
-b0+907 2 8 5 10 99
-b0+911 0 0 0 0 0
+b0+98 2 7 67 7 83
+b0+104 2 7 11 7 98 vs.wasm.backend/dcall-form
+b0+106 2 7 84 7 97
+b0+110 2 7 11 7 98 vs.wasm.backend/dcall-form
+b0+351 2 5 3 10 100
+b0+353 2 8 69 8 94 vs.wasm.backend/d-host-operand
+b0+367 2 8 45 8 106 vs.compiler-utils/dsl-list3
+b0+369 2 8 95 8 105 vs.wasm.backend/slab-end
+b0+799 2 8 45 8 106 vs.compiler-utils/dsl-list3
+b0+811 2 8 14 10 73 vs.compiler-utils/dsl-list6
+b0+813 2 9 12 9 93
+b0+897 2 9 46 9 77 vs.compiler-utils/dsl-list2
+b0+905 2 9 21 9 90 vs.compiler-utils/dsl-list3
+b0+923 2 9 12 9 93
+b0+927 2 8 14 10 73 vs.compiler-utils/dsl-list6
+b0+929 2 10 12 10 72
+b0+1018 2 10 35 10 53
+b0+1024 2 10 23 10 71 vs.wasm.backend/call-fi
+b0+1026 2 10 54 10 70 vs.compiler-utils/dsl-list1
+b0+1034 2 10 23 10 71 vs.wasm.backend/call-fi
+b0+1050 2 10 12 10 72
+b0+1051 2 8 14 10 73 vs.compiler-utils/dsl-list6
+b0+1069 2 8 5 10 99 vs.compiler-utils/pair
+b0+1071 2 10 74 10 98
+b0+1168 2 8 5 10 99 vs.compiler-utils/pair
+b0+1178 0 0 0 0 0

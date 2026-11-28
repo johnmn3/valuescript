@@ -1170,6 +1170,7 @@
    (runtime_box_i32 over the runtime_deref result). Internal."
   [atm] (js/kr.runtime_box_i32 (js/kr.runtime_deref (-atom-check! atm "_atom-raw-deref"))))
 
+(declare prog-h-mesh-active? prog-h-promise-get prog-h-promise-ms prog-h-eve-deref-impl prog-h-eve-proto-impl prog-h-struct?)
 (defn deref
   "Read the current value of an atom or a volatile — both kernel ATOM
    blocks, read by `runtime_deref` (the seqlocked 64-B slot's
@@ -1197,7 +1198,9 @@
         (if (prog-h-reduced? atm)
           (frame-slot-offset atm 0)                   ;; @(reduced x) is x: the RDCD frame's slot 0 (U2.1 SP)
           (if (prog-h-promise? atm)
-            (prog-h-promise-val atm (rt-nil))         ;; a promise (UP1 C6)
+            ;; a promise (UP1 C6): on the workers @p waits until a thread delivers it, as Clojure's does; on one thread
+            ;; no other thread can, and an undelivered promise reads nil
+            (if (prog-h-mesh-active?) (prog-h-promise-get atm -1 (rt-nil)) (prog-h-promise-val atm (rt-nil)))
             (let [f (if (rt-map? atm) (-c2-get3 atm :vs-deref (rt-nil)) (rt-nil))]
               (if (rt-fn? f)
                 (rt-call0 f)
@@ -1207,10 +1210,28 @@
                   ;; .deref() on an IDeref (get's ILookup valAt and count's Counted count, the same probe). MEASURED
                   ;; before on 7c781f158d7e89af and ff5e48959672d77b: (deref (D. 42)) of such a type threw this
                   ;; ClassCastException, and so did eve.thread's Future (vs.thread/deref of (vs.thread/future 42))
-                  (let [g (prog-h-iface-method atm "clojure.lang.IDeref" "deref")]
+                  (let [g (prog-h-iface-method atm "clojure.lang.IDeref" "deref")
+                        g (if (rt-nil? g) (prog-h-eve-deref-impl atm) g)]
                     (if (rt-nil? g)
                       (throw (prog-h-throwable "java.lang.ClassCastException" "deref: not an atom or volatile"))
                       (rt-call1 g atm)))))))))))))
+;; an eve type's deref: eve's host-deftype writes clojure.lang.IDeref, which eve's VS types adapter realizes as eve.core's
+;; IDeref protocol (-deref) — eve is part of VS, so core's deref answers it as Clojure's deref answers an IDeref. The
+;; protocol is read by its var (defprotocol's atom of {method {type-key impl}}), so core names no eve namespace and a
+;; program without eve finds no var. MEASURED before (2026-11-27, pair 7f54f567): @(eve.thread.pool/submit p f) of
+;; eve.thread's Future threw "deref: not an atom or volatile"
+;; the impl is the one registered under x's own type (its :vs-type, the key a deftype's inline impl registers — core's
+;; prog-h-proto-key answers "object" for such a typed value; MEASURED: eve.core/IDeref's "-deref" table keys "default",
+;; eve.thread.future/Future, …/Promise, eve.atom/MmapAtom …, and the key computed for a Promise was "object"), never a
+;; supertype's: eve.core extends IDeref to Object as (deref o), which would call this deref again
+(defn prog-h-eve-proto-impl [pvar m x]
+  (let [k (if (if (rt-map? x) true (prog-h-struct? x)) (prog--get--2 x :vs-type) (rt-nil))]
+    (if (rt-str? k)
+      (let [p (rt-var-find pvar)
+            t (if (-atom? p) (prog--get--2 (deref p) m) (rt-nil))]
+        (if (rt-map? t) (prog--get--2 t k) (rt-nil)))
+      (rt-nil))))
+(defn prog-h-eve-deref-impl [x] (prog-h-eve-proto-impl "eve.core/IDeref" "-deref" x))
 
 ;; `@@x` (reader.vs vs-read-deref): x dereferenced, then the answer dereferenced once more when it is itself a derefable
 ;; (L13 C18). `deref` of a number, a string or a collection is Clojure's ClassCastException, so a value that is not a
@@ -10967,7 +10988,7 @@
             (if (prog-h-slot-settled? (prog-h-vfuture-slot-await slot (prog-h-await-timeout-ms ms)))
               (prog-h-vfuture-deref-slot vf slot)
               tv)))))
-    (if (prog-h-promise? vf) (prog-h-promise-val vf tv) (prog-h-future-deref vf))))
+    (if (prog-h-promise? vf) (prog-h-promise-get vf (prog-h-promise-ms ms) tv) (prog-h-future-deref vf))))
 
 (defn prog-h-future-done? [vf]
   (if (prog-h-vfuture? vf)
@@ -12274,14 +12295,31 @@
 (defn prog-h-promise-val [p tv]
   (let [s (js/kr.runtime_deref (prog-h-promise-cell p))]
     (if (= (rt-seqat s 1 0) 0) tv (rt-seqat s 1 1))))
+;; THE PROMISE WAIT (perf-B 2026-11-27; every `vs` run is multi-threaded): (deref p ms tv) waits up to ms for a deliver
+;; from any thread, then tv — Clojure's; @p on the workers waits until one (ms < 0). The cell is in the shared memory
+;; every worker reads; a short spin, then 1 ms sleeps (Thread/sleep, WASI poll_oneoff). MEASURED before (2026-11-27):
+;; a timed deref of an undelivered promise answered tv at once, and @p nil, whatever another worker was about to deliver
+;; a timed deref's ms for a promise: a negative time is no wait (Clojure's), never the slot API's -1 (forever)
+(defn prog-h-promise-ms [ms] (let [t (prog-h-await-timeout-ms ms)] (if (< t 0) 0 t)))
+(defn prog-h-promise-ready? [p] (not (= (rt-seqat (js/kr.runtime_deref (prog-h-promise-cell p)) 1 0) 0)))
+(defn prog-h-promise-get [p ms tv]
+  (let [t0 (rt-num (rt-nano-time))]
+    (loop [i 0]
+      (if (prog-h-promise-ready? p)
+        (prog-h-promise-val p tv)
+        (if (if (< ms 0) false (> (- (rt-num (rt-nano-time)) t0) (* ms 1000000.0)))
+          tv
+          (do (if (< i 64) nil (Thread/sleep 1)) (recur (+ i 1))))))))
 (defn prog--deref--3 [x ms tv]
   ;; (deref x ms tv): the ms/tv arms are live — a future's timeout waits up to ms for the value, then tv
   ;; (UP1 D1; a timeout on a value just answers it)
   (if (prog-h-vfuture? x)
     (prog-h-vfuture-deref-timeout x ms tv)
     (if (prog-h-promise? x)
-      (prog-h-promise-val x tv)
-      (deref x))))
+      (prog-h-promise-get x (prog-h-promise-ms ms) tv)
+      ;; an eve future or promise: its own timed deref (eve.thread.future IFuture -deref-within), not a wait past ms
+      (let [w (prog-h-eve-proto-impl "eve.thread.future/IFuture" "-deref-within" x)]
+        (if (rt-nil? w) (deref x) (rt-call3 w x ms tv))))))
 
 ;; swap-vals! / reset-vals! (UP1 C6): [old new], the version swapped out handed out with the new one. swap-vals! is a swap: the
 ;; CAS-retry loop of the unknown-fn protocol (old marked before f sees it; at the win the winner is marked and the
@@ -19011,7 +19049,7 @@
     ;; here on the thread that made it), [r] otherwise
     (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
 ;; THE FUSED SLICE (perf-B 2026-11-27; Profile A and the C9 split married at the site): sl, when the analyzer wrote one
-;; (f6-c9-slice-form, codes 1 / 2 only), is the slice's reduction as SOURCE — (fn [s] (reduce STEP SEED <the stages over
+;; (f6-c9-slice-form: codes 1 / 2, 8 and 0 with a symbol rf), is the slice's reduction as SOURCE — (fn [s] (reduce STEP SEED <the stages over
 ;; s>)), STEP the checked + / * spelled inline — so F1 fuses it into one loop over the slice (a range slice by
 ;; arithmetic, in the rung) instead of the stage closures prog-h-c9-slice composes per element. Its deopt is the same
 ;; prog-h-fold-deopt! throw, so the site's protocol (a deopt anywhere reruns the written form) is unchanged. A file slice
@@ -19026,7 +19064,9 @@
         (let [r (prog-h-fold-site (fn [a p] (prog-h-c9-comb code rf a p))
                                   (if (rt-nil? sl)
                                     (fn [s] (prog-h-c9-slice code rf xf s))
-                                    (fn [s] (if (file-slice-desc? s) (prog-h-c9-slice code rf xf s) (prog--vector--1 (rt-call1 sl s)))))
+                                    (fn [s] (if (file-slice-desc? s)
+                                              (prog-h-c9-slice code rf xf s)
+                                              (let [r (rt-call1 sl s)] (if (rt-ident? r :vs.fold/none--empty) (rt-vec0) (prog--vector--1 r))))))
                                   slices acc0 rerun)]
           (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r))))))
 (defn prog-h-c9-site [code rf xf init coll rerun] (prog-h-c9-site-s code rf xf init coll rerun (rt-nil)))
@@ -19041,7 +19081,9 @@
   ;; slices core folds through xf, runs the written form
   (if (if (rt-nil? xf) (file-range? coll) false)
     :vs.fold/rerun
-    (prog-h-c9-site-s code rf xf init coll (fn [] :vs.fold/rerun) (fn [s] (rt-call2 sl s env)))))
+    ;; a fused slice that met no element answers :vs.fold/none (code 0's seed): an empty partial, as prog-h-c9-slice's
+    (prog-h-c9-site-s code rf xf init coll (fn [] :vs.fold/rerun)
+                      (fn [s] (let [r (rt-call2 sl s env)] (if (rt-ident? r :vs.fold/none) :vs.fold/none--empty r))))))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract

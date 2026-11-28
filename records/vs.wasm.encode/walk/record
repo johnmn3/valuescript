@@ -2,9 +2,9 @@ vs-record 1
 name vs.wasm.encode/walk
 source src/vs/wasm/encode.vs
 span sha256:5673ac2cf2e11b972f04bf93478540abccd2b9baf41a8283b1815c41e01ecb85 1484
-module fn fn.wasm sha256:a6aeb7d9c1eb3aaa69eb5082153f9959d64c7abc94d7d2df609776a999fe55c3 3316 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:5dbcd4c1e5c834905666f661b170d2eeed376e2aef8739d095e39b35d42100dd 3499 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "symbol?"
 leaf fn 4 "\x01wasm\x00global-get"
@@ -16,14 +16,18 @@ leaf fn 9 "\x01wasm\x00throw"
 leaf fn 10 "\x01wasm\x00call-indirect"
 leaf fn 11 "count"
 leaf fn 12 "vs.wasm.encode/walk"
-leaf fn 13 "vs.compiler-utils/vec-form?"
-leaf fn 14 "greater-than"
-leaf fn 15 "vs.core/rt-kwblk?"
-leaf fn 16 "vs.core/rt-kw-text"
-leaf fn 17 "\x02:catch"
+leaf fn 13 "vector?"
+leaf fn 14 "vs.form-runtime/isVector"
+leaf fn 15 "greater-than"
+leaf fn 16 "vs.core/rt-kwblk?"
+leaf fn 17 "vs.core/rt-kw-text"
+leaf fn 18 "\x02:catch"
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/vec-form?
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/fnth-or
 inline vs.wasm.encode/has?
 inline vs.wasm.encode/kwv
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

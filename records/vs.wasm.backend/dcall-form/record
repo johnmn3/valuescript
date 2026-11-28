@@ -2,10 +2,15 @@ vs-record 1
 name vs.wasm.backend/dcall-form
 source src/vs/wasm/backend.vs
 span sha256:d186a16f4be2dfcbe194ca577ad78db8644c2e0bce8a2116fa3f093582baa048 198
-module fn fn.wasm sha256:d0a48fb81bf61f380507ace0150868d573d52c46888540c1e4468e49a446c491 439 kind=1
-leaf fn 0 "vs.compiler-utils/form-conj"
-leaf fn 1 "vs.wasm.backend/callee"
-leaf fn 2 "vs.compiler-utils/dsl-list*"
+module fn fn.wasm sha256:8080ff12a2638d580e8af08466bf97e839f568e8ce8f3e9c465e6f907630eaff 820 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.kernel-collections/reader_accum_new"
+leaf fn 2 "vs.form-runtime/formNth"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "vs.form-runtime/makeList"
+leaf fn 5 "vs.wasm.backend/callee"
+leaf fn 6 "vs.compiler-utils/dsl-list*"
+inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/call-fi
-layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+layout value
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

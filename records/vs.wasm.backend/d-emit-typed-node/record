@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-typed-node
 source src/vs/wasm/backend.vs
 span sha256:71bdb69171fb0f5c59b2f0b4787c66dcdd1b604a85eb5d2d070e381e63851ab5 3103
-module fn fn.wasm sha256:a7bb926cb3b09dc15d97351f0870f699527a2a605fdd5b8d650c55a6b662af53 10295 kind=1
+module fn fn.wasm sha256:67045c67b4ae25eec86da24340bcf7bc5847826d3e85e2955ac024064d9fa681 10320 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/host-abi"
@@ -10,17 +10,17 @@ leaf fn 3 "vs.jit-wasm/w6-string-literal?"
 leaf fn 4 "vs.wasm.backend/d-interned"
 leaf fn 5 "vs.wasm.backend/host-type"
 leaf fn 6 "lookup-value"
-leaf fn 7 "vs.compiler-utils/pair"
+leaf fn 7 "vs.core/rt-flist2"
 leaf fn 8 "vs.jit-wasm/w5-host-frame?"
 leaf fn 9 "vs.jit-wasm/uni-flag"
 leaf fn 10 "vs.jit-wasm/boolbox-abi"
 leaf fn 11 "vs.jit-wasm/w5-nilbool-node?"
 leaf fn 12 "vs.wasm.backend/d-emit-literal"
-leaf fn 13 "vs.compiler-utils/pair-form"
+leaf fn 13 "vs.form-runtime/formNth"
 leaf fn 14 "vs.jit-wasm/w5-nil-literal?"
 leaf fn 15 "vs.jit-wasm/boxnil-fi"
 leaf fn 16 "vs.jit-wasm/boxbool-fi"
-leaf fn 17 "vs.compiler-utils/dsl-list1"
+leaf fn 17 "vs.core/rt-flist1"
 leaf fn 18 "vs.wasm.backend/callee"
 leaf fn 19 "vs.compiler-utils/dsl-list*"
 leaf fn 20 "vs.jit-wasm/local-fnidx"
@@ -85,6 +85,9 @@ leaf fn 78 "vs.wasm.backend/d-w6-emit-new"
 leaf fn 79 "\x01wasm\x00unreachable"
 leaf fn 80 "w5-emit-typed: type "
 leaf fn 81 " (the current frame gaps)"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
 inline vs.jit-wasm/ir-local-slot
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
@@ -94,4 +97,4 @@ inline vs.wasm.backend/d-rung-boxed
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -5,7 +5,7 @@
    f, so no update is lost), `vreset!` is the atom's reset. Its aux words are written once, at mint (a deftype field
    cell's mark with it), never after: a volatile is no IRef, so add-watch / remove-watch / set-validator! refuse it as
    Clojure does (Volatile cannot be cast to IRef). The race needs real threads: on `vs test` futures share one thread, so
-   the mesh leg is vs/wasm-threads/tests/progs/g1_y4_vswap_contention_direct.vs (`vs mesh <it> --workers 2`: each
+   the mesh leg is vs/wasm-threads/tests/progs/g1_y4_vswap_contention_direct.vs (`vs run --workers 2 <it>`: each
    volatile at W x 2,000, as the atom control is)."
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))

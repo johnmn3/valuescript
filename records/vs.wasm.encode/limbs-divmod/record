@@ -2,12 +2,18 @@ vs-record 1
 name vs.wasm.encode/limbs-divmod
 source src/vs/wasm/encode.vs
 span sha256:553317fc4c1fa379cb8795aeb17f79abe0b25de5172d32ac1cb5ccdd9b733e65 360
-module fn fn.wasm sha256:3969bf3796c050e9202c435318de8def0e2c67e253500de6bb01e5f6a5b71495 878 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.compiler-utils/acc"
-leaf fn 2 "vs.compiler-utils/acc-list"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
-leaf fn 4 "vs.compiler-utils/form-nth"
-leaf fn 5 "vs.compiler-utils/acc+"
+module fn fn.wasm sha256:c6797c9d7722e9975cf98786a4cc3b58dfa9a74ee0a141cb292a4ebb7d6d679d 891 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.kernel-collections/reader_accum_new"
+leaf fn 2 "vs.form-runtime/makeList"
+leaf fn 3 "vs.core/rt-flist2"
+leaf fn 4 "vs.form-runtime/formNth"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

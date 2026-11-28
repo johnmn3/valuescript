@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w3-emit-pred
 source src/vs/wasm/backend.vs
 span sha256:bf754845d92029f36160fcea58b778d4f70e641617f67b22d3ea9d1e6828be94 871
-module fn fn.wasm sha256:cc2e667f6db730363f3a7f38082fea5de680fb1a188a9bb48598bdb3dc2fe93d 2334 kind=1
+module fn fn.wasm sha256:16786030d93f6c60b8d4a443ca408ed95d68e4368122f60016371a791cdcdf36 2310 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w13-expr-mt"
@@ -24,20 +24,23 @@ leaf fn 17 "vs.core/rt-kvmap-own"
 leaf fn 18 "throw-error"
 leaf fn 19 "vs.jit-wasm/w5-rung-type?"
 leaf fn 20 "vs.wasm.backend/d-emit-rung"
-leaf fn 21 "vs.compiler-utils/pair"
+leaf fn 21 "vs.core/rt-flist2"
 leaf fn 22 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 23 "vs.compiler-utils/pair-form"
-leaf fn 24 "\x01wasm\x00="
-leaf fn 25 "\x01wasm\x00f64-const"
-leaf fn 26 "0"
-leaf fn 27 "vs.compiler-utils/dsl-list2"
-leaf fn 28 "vs.compiler-utils/dsl-list3"
-leaf fn 29 "\x01wasm\x00zero?"
-leaf fn 30 "\x01wasm\x00>"
-leaf fn 31 "\x01wasm\x00<"
+leaf fn 23 "vs.form-runtime/formNth"
+leaf fn 24 "\x01wasm\x00f64-const"
+leaf fn 25 "0"
+leaf fn 26 "\x01wasm\x00="
+leaf fn 27 "vs.core/rt-flist3"
+leaf fn 28 "\x01wasm\x00zero?"
+leaf fn 29 "\x01wasm\x00>"
+leaf fn 30 "\x01wasm\x00<"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/expr-machine-type
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

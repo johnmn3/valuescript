@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/num-parse-double
 source src/vs/core.vs
 span sha256:c9d675e01d9a167f5e05da0d613cdfca914850bd144fdee720d34adcd421a11d 44
+order 1000000
 module fn fn.wasm sha256:3e243e4ccfd5151b2a054c8f343f8ba6ae9b9748ee2566641b0d54451c4110e7 351 kind=1
 leaf fn 0 "vs.core/rt-parse-dbl"
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

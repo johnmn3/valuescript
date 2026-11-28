@@ -2,9 +2,11 @@ vs-record 1
 name vs.wasm.encode/typed?
 source src/vs/wasm/encode.vs
 span sha256:9be99ef712bb35d6dd7213e918e72ed13a5e6afd847ecde0c3f7762071f7fd8c 141
-module fn fn.wasm sha256:955742cc4748d038cb5c7da7ab415288c2e945b695b2c5b6ecb388289483b74e 492 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth-or"
-leaf fn 1 "\x02:-"
-leaf fn 2 "values-equal"
+module fn fn.wasm sha256:29249acbcc7e4167bf706f8914573c7996fdf9c5096e4484a0d5c8ae523ba066 568 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.form-runtime/formNth"
+leaf fn 2 "\x02:-"
+leaf fn 3 "values-equal"
+inline vs.compiler-utils/form-nth-or
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

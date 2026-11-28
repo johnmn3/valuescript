@@ -2,34 +2,38 @@ vs-record 1
 name vs.wasm.backend/boxed-float-pred-form
 source src/vs/wasm/backend.vs
 span sha256:b5c24f71382d5a54d0dc5ed5a5b513935d320e7bf4f07f9483a635f5510db1a5 732
-module fn fn.wasm sha256:457505e5e00cf81490f6b6d4792b573a5611b9998699a0a2a93fa1fc3c07deb5 1526 kind=1
+module fn fn.wasm sha256:21e2c35f546acc9b6a7c9654b10e5e1e59182892c876e4c89c8223d1aa1b9983 1530 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "vs.jit-wasm/boxbool-fi"
 leaf fn 3 "vs.jit-wasm/wext-fi-box-bool"
-leaf fn 4 "\x01wasm\x00if"
-leaf fn 5 "\x02:-"
-leaf fn 6 "\x02:i32"
-leaf fn 7 "\x01wasm\x00>=u"
-leaf fn 8 "\x01wasm\x00*"
-leaf fn 9 "\x01wasm\x00memory-size"
-leaf fn 10 "vs.compiler-utils/dsl-list1"
-leaf fn 11 "greater-or-equal"
-leaf fn 12 "less-than"
-leaf fn 13 "values-equal"
-leaf fn 14 "\x01wasm\x00bit-xor"
-leaf fn 15 "vs.compiler-utils/dsl-list3"
-leaf fn 16 "\x01wasm\x00="
-leaf fn 17 "\x01wasm\x00i32-load"
-leaf fn 18 "vs.compiler-utils/dsl-list2"
-leaf fn 19 "\x01wasm\x00f64-load"
-leaf fn 20 "\x01wasm\x00+"
-leaf fn 21 "vs.compiler-utils/dsl-list6"
+leaf fn 4 "\x01wasm\x00memory-size"
+leaf fn 5 "vs.core/rt-flist1"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "less-than"
+leaf fn 8 "values-equal"
+leaf fn 9 "\x01wasm\x00bit-xor"
+leaf fn 10 "vs.core/rt-flist3"
+leaf fn 11 "\x01wasm\x00*"
+leaf fn 12 "\x01wasm\x00>=u"
+leaf fn 13 "\x01wasm\x00i32-load"
+leaf fn 14 "vs.core/rt-flist2"
+leaf fn 15 "\x01wasm\x00="
+leaf fn 16 "\x01wasm\x00+"
+leaf fn 17 "\x01wasm\x00f64-load"
+leaf fn 18 "\x01wasm\x00if"
+leaf fn 19 "\x02:-"
+leaf fn 20 "\x02:i32"
+leaf fn 21 "vs.core/rt-flist6"
 leaf fn 22 "vs.wasm.backend/callee"
 leaf fn 23 "vs.compiler-utils/dsl-list*"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/slab-end
 inline vs.wasm.backend/unbox-f64-inline-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

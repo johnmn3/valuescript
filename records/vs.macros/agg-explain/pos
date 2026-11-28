@@ -9,8 +9,7 @@ b0+922 2 3 36 3 43 vs.macros/-acc0
 b0+926 2 3 22 3 44 vs.macros/-make-vector
 b0+1351 2 3 59 3 66 vs.macros/-acc0
 b0+1355 2 3 45 3 67 vs.macros/-make-vector
-b0+1780 2 4 36 4 43 vs.macros/-acc0
-b0+1784 2 4 22 4 44 vs.macros/-make-vector
+b0+1780 2 4 22 4 44 vs.macros/-make-vector
 b0+2209 2 2 12 4 51
 b0+2217 2 2 3 9 27
 b0+2219 2 5 11 8 33

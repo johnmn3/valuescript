@@ -2,15 +2,17 @@ vs-record 1
 name vs.wasm.backend/slab-end
 source src/vs/wasm/backend.vs
 span sha256:b10679252b403c0f728b5b777956049966452ebcc57cf45fbe30630a9bfba429 262
-module fn fn.wasm sha256:6325e226aad3a5bc34b065b81985b56e1f0c886d2152f069c1a7819179564696 917 kind=1
-leaf fn 0 "\x01wasm\x00*"
-leaf fn 1 "\x01wasm\x00memory-size"
-leaf fn 2 "vs.compiler-utils/dsl-list1"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-than"
-leaf fn 5 "values-equal"
-leaf fn 6 "\x01wasm\x00bit-xor"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:ecf01fa26142176dc38adce23bbf767581c7f5e979fd281870eb45a13231c066 909 kind=1
+leaf fn 0 "\x01wasm\x00memory-size"
+leaf fn 1 "vs.core/rt-flist1"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-than"
+leaf fn 4 "values-equal"
+leaf fn 5 "\x01wasm\x00bit-xor"
+leaf fn 6 "vs.core/rt-flist3"
+leaf fn 7 "\x01wasm\x00*"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/int-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,11 +2,14 @@ vs-record 1
 name vs.wasm.backend/unreachable-form?
 source src/vs/wasm/backend.vs
 span sha256:01f7eb4bb3516a5528e95e72076969acba2a8f423e5210b19512bc612d6cec1f 227
-module fn fn.wasm sha256:076d8fee00f026c50abfa573de18630959ac31b9ee15d44f263f5e7d55849adc 686 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:84b7a86b37beab0deff159f9f93599458b91f9f8435c2c1deb5872f396a94885 668 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.compiler-utils/form-nth"
+leaf fn 3 "vs.form-runtime/formNth"
 leaf fn 4 "\x01wasm\x00unreachable"
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

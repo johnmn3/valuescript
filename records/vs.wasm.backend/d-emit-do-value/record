@@ -2,25 +2,31 @@ vs-record 1
 name vs.wasm.backend/d-emit-do-value
 source src/vs/wasm/backend.vs
 span sha256:16fdde144c37960728d51ac969ed4df3677dbd89011371a4377ecec6a2253ec2 415
-module fn fn.wasm sha256:da7c29cf954dd9a3616a09ebfd154a9ee055631da11b809f67fac908aafb5fcf 1300 kind=1
+module fn fn.wasm sha256:611f7694bb91c534257e75bfb277e341a6a75ed3b9c2211d998542daaf5fd7fd 1940 kind=1
 module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:6d5db87c1b27d8fbdd0660c72dbd73377e47bc6cb40054d2436ce677786c0c34 506 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
 leaf fn 0 "forms"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "values-equal"
-leaf fn 4 "vs.compiler-utils/pair"
+leaf fn 4 "vs.core/rt-flist2"
 leaf fn 5 "clo-ebfd656133fd7001"
-leaf fn 6 "vs.compiler-utils/form-range"
-leaf fn 7 "vs.wasm.backend/d-emit-typed"
-leaf fn 8 "\x01wasm\x00do"
-leaf fn 9 "vs.compiler-utils/pair-form"
-leaf fn 10 "vs.compiler-utils/form-conj"
-leaf fn 11 "vs.compiler-utils/dsl-list*"
-leaf fn 12 "vs.compiler-utils/pair-mt"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/makeList"
+leaf fn 9 "vs.wasm.backend/d-emit-typed"
+leaf fn 10 "vs.form-runtime/formNth"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "\x01wasm\x00do"
 leaf clo-ebfd656133fd7001 0 "forms"
 leaf clo-ebfd656133fd7001 1 "vs.jit-wasm/ir-get"
 leaf clo-ebfd656133fd7001 2 "vs.wasm.backend/d-emit-stmt"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/form-conj
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
+inline vs.compiler-utils/pair-mt
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

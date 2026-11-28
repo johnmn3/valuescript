@@ -2,26 +2,30 @@ vs-record 1
 name vs.wasm.encode/import-row
 source src/vs/wasm/encode.vs
 span sha256:9d83e54c85de67d0bcdc427bc54326ca442fb4df5019034336497ef014ec4be9 278
-module fn fn.wasm sha256:5e7eefc0e89d5560eaec0221c1383ace10f77979e7c0ca42f54729942dd96b5c 1301 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.compiler-utils/vec-form?"
-leaf fn 2 "\x02:-"
-leaf fn 3 "values-equal"
-leaf fn 4 "import "
-leaf fn 5 "pr-str"
-leaf fn 6 "str"
-leaf fn 7 "vs.wasm.backend/gap-mode"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "vs.wasm.backend/gap-why?"
-leaf fn 11 "UNI-GAP vs.wasm.encode:"
-leaf fn 12 "println"
-leaf fn 13 "vs.jit-wasm/emit-gap"
-leaf fn 14 "\x02:encode"
-leaf fn 15 "vs.wasm.encode: "
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:d2d5519cfcbf793d8300c62803ea54992b9c9868c5bdac9b619c0551af32f440 1483 kind=1
+leaf fn 0 "vs.form-runtime/formNth"
+leaf fn 1 "vector?"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "\x02:-"
+leaf fn 4 "values-equal"
+leaf fn 5 "import "
+leaf fn 6 "pr-str"
+leaf fn 7 "str"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.wasm.backend/gap-why?"
+leaf fn 12 "UNI-GAP vs.wasm.encode:"
+leaf fn 13 "println"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "\x02:encode"
+leaf fn 16 "vs.wasm.encode: "
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
+leaf fn 19 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/vec-form?
 inline vs.wasm.encode/refuse!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-box-rung
 source src/vs/wasm/backend.vs
 span sha256:6a8e8b25a9eb98f2ae3b93bdc0ac8197a16e16e495e31561a97b9a1629b8b22c 612
-module fn fn.wasm sha256:9e6bc8bc60bf36803bab9566ed84dedbd84c0288d30c3fba0f1df745df4ae72c 1916 kind=1
+module fn fn.wasm sha256:9d84020754d9158eb8ef8e3ae10424e70ac039337b70081db3e934104fd73075 2273 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-double"
 leaf fn 2 "vs.jit-wasm/wasm-intern-str"
@@ -22,23 +22,29 @@ leaf fn 15 "\x02:dsl-gap"
 leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 leaf fn 18 "vs.jit-wasm/wh-fi-box-f64"
-leaf fn 19 "vs.compiler-utils/dsl-list1"
+leaf fn 19 "vs.core/rt-flist1"
 leaf fn 20 "vs.wasm.backend/callee"
 leaf fn 21 "vs.compiler-utils/dsl-list*"
 leaf fn 22 "vs.jit-wasm/wu-fi-d1"
-leaf fn 23 "vs.compiler-utils/form-conj"
-leaf fn 24 "vs.compiler-utils/form-nth"
-leaf fn 25 "vs.jit-wasm/numbox-scratch"
-leaf fn 26 "l"
-leaf fn 27 "str"
-leaf fn 28 "vs.reader-host/sym"
-leaf fn 29 "\x01wasm\x00do"
-leaf fn 30 "\x01wasm\x00set!"
-leaf fn 31 "vs.compiler-utils/dsl-list3"
-leaf fn 32 "vs.wasm.backend/d-box-local"
+leaf fn 23 "vs.form-runtime/formCount"
+leaf fn 24 "vs.kernel-collections/reader_accum_new"
+leaf fn 25 "vs.form-runtime/formNth"
+leaf fn 26 "vs.kernel-collections/reader_accum_push"
+leaf fn 27 "vs.form-runtime/makeList"
+leaf fn 28 "vs.compiler-utils/form-nth"
+leaf fn 29 "vs.jit-wasm/numbox-scratch"
+leaf fn 30 "l"
+leaf fn 31 "str"
+leaf fn 32 "vs.reader-host/sym"
+leaf fn 33 "\x01wasm\x00set!"
+leaf fn 34 "vs.core/rt-flist3"
+leaf fn 35 "vs.wasm.backend/d-box-local"
+leaf fn 36 "\x01wasm\x00do"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/rung-s
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,14 +2,19 @@ vs-record 1
 name vs.wasm.encode/kernel-fn-params
 source src/vs/wasm/encode.vs
 span sha256:34025c4bd4d191086387cfe21855dcc4bc1003970e3a17313aadf961de684838 255
-module fn fn.wasm sha256:f781b1a38f9c93e3c49806fe14c04659507000b0d0dfc0908163f9e725854b43 680 kind=1
-module clo-7363c1e19560bae2 clo-7363c1e19560bae2.wasm sha256:12a5d1b3892214247b4ee24bdfcb01631ece25a093e3969df82cac9e8b7e28f7 368 kind=1 cid=clo-7363c1e19560bae2 capc=0 argc=1
-leaf fn 0 "vs.compiler-utils/form-nth-or"
-leaf fn 1 "map?"
-leaf fn 2 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:b17921fbdd2a392cee322338f8cf61f93186337becbc3bce93d2c1687193b9c9 1057 kind=1
+module clo-7363c1e19560bae2 clo-7363c1e19560bae2.wasm sha256:c3a48ff40d4500ac024ba4ce9c7cefc05639fbfab819d03c768010eaf61ac0f7 358 kind=1 cid=clo-7363c1e19560bae2 capc=0 argc=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.form-runtime/formNth"
+leaf fn 2 "map?"
 leaf fn 3 "clo-7363c1e19560bae2"
 leaf fn 4 "vs.wasm.encode/kparam-rows"
-leaf fn 5 "vs.compiler-utils/form-map"
-leaf clo-7363c1e19560bae2 0 "vs.compiler-utils/form-nth"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/makeList"
+leaf clo-7363c1e19560bae2 0 "vs.form-runtime/formNth"
+inline vs.compiler-utils/form-map
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/form-nth-or
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,22 +2,24 @@ vs-record 1
 name vs.wasm.backend/d-rung-pred
 source src/vs/wasm/backend.vs
 span sha256:5286e1ab6035a68aae11aca4ab0223fcae18c8d5d8323dbbf2eee95c21175694 701
-module fn fn.wasm sha256:77eaf44a7ec6a86dec95100a8050ea664201f522dd7a290512a922e74e7e097c 1447 kind=1
+module fn fn.wasm sha256:12791f47e2de6eff6c14ac21e22cef43cca40690673333637dedc87eda598428 1443 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
 leaf fn 3 "vs.wasm.backend/d-emit-rung"
 leaf fn 4 "values-equal"
 leaf fn 5 "\x01wasm\x00zero?"
-leaf fn 6 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "vs.core/rt-flist2"
 leaf fn 7 "\x01wasm\x00>"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "vs.core/rt-flist3"
 leaf fn 9 "\x01wasm\x00<"
 leaf fn 10 "\x01wasm\x00bit-and"
 leaf fn 11 "\x01wasm\x00i32-wrap-i64"
 leaf fn 12 "\x01wasm\x00="
 leaf fn 13 "\x01wasm\x00f64-const"
 leaf fn 14 "0"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
 inline vs.jit-wasm/call-arg
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-set-bang
 source src/vs/wasm/backend.vs
 span sha256:b5f85d66f300e4cfa76d0ebea144027e57c7e1d173501b752d4173ff32f3fb07 1334
-module fn fn.wasm sha256:9a02ec278a1f09ba966b0ada25cf4bbe639f26f995cbe94a1e423a136dbda398 3924 kind=1
+module fn fn.wasm sha256:5257b6729e3823b570e0fea4191e7118cdd0c8807616aa285a44187ced9ef8cf 4281 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "target"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -25,16 +25,16 @@ leaf fn 18 "\x02:dsl-gap"
 leaf fn 19 "vs.core/rt-kvmap-own"
 leaf fn 20 "throw-error"
 leaf fn 21 "vs.jit-wasm/w5-env-get"
-leaf fn 22 "\x01wasm\x00local-tee"
-leaf fn 23 "l"
-leaf fn 24 "str"
-leaf fn 25 "vs.reader-host/sym"
-leaf fn 26 "vs.jit-wasm/w5-rung-type?"
-leaf fn 27 "vs.wasm.backend/d-emit-rung"
-leaf fn 28 "vs.compiler-utils/pair"
-leaf fn 29 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 30 "vs.compiler-utils/pair-form"
-leaf fn 31 "vs.compiler-utils/dsl-list3"
+leaf fn 22 "l"
+leaf fn 23 "str"
+leaf fn 24 "vs.reader-host/sym"
+leaf fn 25 "vs.jit-wasm/w5-rung-type?"
+leaf fn 26 "vs.wasm.backend/d-emit-rung"
+leaf fn 27 "vs.core/rt-flist2"
+leaf fn 28 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 29 "vs.form-runtime/formNth"
+leaf fn 30 "\x01wasm\x00local-tee"
+leaf fn 31 "vs.core/rt-flist3"
 leaf fn 32 "vs.jit-wasm/host-call-abi"
 leaf fn 33 "kind"
 leaf fn 34 "vs.jit-wasm/-w6noff"
@@ -44,11 +44,17 @@ leaf fn 37 "less-than"
 leaf fn 38 "w5-emit-set-bang: an un-internable property name (the current frame gaps)"
 leaf fn 39 "vs.wasm.backend/d-host-operand-c"
 leaf fn 40 "vs.jit-wasm/wext-fi-d3"
-leaf fn 41 "vs.compiler-utils/form-conj"
-leaf fn 42 "vs.wasm.backend/callee"
-leaf fn 43 "vs.compiler-utils/dsl-list*"
-leaf fn 44 "vs.wasm.backend/host-type"
-leaf fn 45 "w5-emit-set-bang: a var or property target (the current frame gaps)"
+leaf fn 41 "vs.form-runtime/formCount"
+leaf fn 42 "vs.kernel-collections/reader_accum_new"
+leaf fn 43 "vs.kernel-collections/reader_accum_push"
+leaf fn 44 "vs.form-runtime/makeList"
+leaf fn 45 "vs.wasm.backend/callee"
+leaf fn 46 "vs.compiler-utils/dsl-list*"
+leaf fn 47 "vs.wasm.backend/host-type"
+leaf fn 48 "w5-emit-set-bang: a var or property target (the current frame gaps)"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
 inline vs.jit-wasm/ir-interop-kind
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/ir-local-slot
@@ -61,4 +67,4 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

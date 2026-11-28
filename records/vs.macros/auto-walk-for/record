@@ -5,4 +5,4 @@ span sha256:498355d4b9d682d4ac4ebf47cf45cb5e2a19cf7ed2d9b05ee8b68fe8176b1706 736
 module fn fn.wasm sha256:aef4cd2ec93b8b2d1cc1ea8279e70ebca8fc0ab58a609736a8cae61bb82d4118 356 kind=1
 leaf fn 0 "vs.macros/auto-walk-let"
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

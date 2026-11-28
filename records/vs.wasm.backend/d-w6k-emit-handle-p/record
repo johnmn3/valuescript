@@ -2,22 +2,23 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-handle-p
 source src/vs/wasm/backend.vs
 span sha256:89f1260c721ffeb7318f45220d2632880dcefc4f1b47d17dc5d3c2d7c17e8d45 153
-module fn fn.wasm sha256:1f94ef6704f13a7d84857d1ef39e218b6a1a1f1c5dee9b70a0aa38bbcd7ba26f 1092 kind=1
-leaf fn 0 "\x01wasm\x00>=u"
-leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.jit-wasm/w6k-scratch"
-leaf fn 3 "l"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "\x01wasm\x00*"
-leaf fn 7 "\x01wasm\x00memory-size"
-leaf fn 8 "vs.compiler-utils/dsl-list1"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "less-than"
-leaf fn 11 "values-equal"
-leaf fn 12 "\x01wasm\x00bit-xor"
-leaf fn 13 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:71f5f2ddd97635b5c1dbaa2cfa8402419ba7eae930b3a76eb6e3a2e79deff2af 1092 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w6k-scratch"
+leaf fn 2 "l"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "\x01wasm\x00memory-size"
+leaf fn 6 "vs.core/rt-flist1"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "less-than"
+leaf fn 9 "values-equal"
+leaf fn 10 "\x01wasm\x00bit-xor"
+leaf fn 11 "vs.core/rt-flist3"
+leaf fn 12 "\x01wasm\x00*"
+leaf fn 13 "\x01wasm\x00>=u"
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/slab-end
 inline vs.wasm.backend/w6k-s
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

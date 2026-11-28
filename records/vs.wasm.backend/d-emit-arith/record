@@ -2,13 +2,14 @@ vs-record 1
 name vs.wasm.backend/d-emit-arith
 source src/vs/wasm/backend.vs
 span sha256:fe1b3529947a9ee764e4276aefb00e4bae55424a017d5a641ef63ba00a5b51d5 288
-module fn fn.wasm sha256:4daec147f961c71108d331479591e91f529f1c5930cf9e699f16cdd5ce99d600 623 kind=1
+module fn fn.wasm sha256:dd4d9e6ce2b487443c7220e43c04241c3f4ac815106486ddc3e7b26636c56cb2 619 kind=1
 leaf fn 0 "+"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00+"
 leaf fn 3 "-"
 leaf fn 4 "\x01wasm\x00-"
 leaf fn 5 "\x01wasm\x00*"
-leaf fn 6 "vs.compiler-utils/dsl-list3"
+leaf fn 6 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

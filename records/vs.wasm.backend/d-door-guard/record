@@ -2,27 +2,28 @@ vs-record 1
 name vs.wasm.backend/d-door-guard
 source src/vs/wasm/backend.vs
 span sha256:ab7cbfb74015b1a07f9e1e1eb66a71df3ad45ede296fad33c787992fb812fd25 538
-module fn fn.wasm sha256:2016f6c4de46ea725fb5d259351a70c0553d1c70f5ca31d917182be6587545d9 1458 kind=1
+module fn fn.wasm sha256:ad0fd6fd2e2f3849135c77b78a39058bf2e9b4ea3e85f7f1e6706540453ddacb 1456 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-door-leaf"
 leaf fn 2 "values-equal"
-leaf fn 3 "\x01wasm\x00if"
-leaf fn 4 "\x02:-"
-leaf fn 5 "\x02:i32"
-leaf fn 6 "vs.jit-wasm/local-windex"
-leaf fn 7 "l"
-leaf fn 8 "str"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.wasm.backend/d-door-dbl?"
-leaf fn 11 "vs.compiler-utils/dsl-list6"
+leaf fn 3 "vs.jit-wasm/local-windex"
+leaf fn 4 "l"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.wasm.backend/d-door-dbl?"
+leaf fn 8 "\x01wasm\x00if"
+leaf fn 9 "\x02:-"
+leaf fn 10 "\x02:i32"
+leaf fn 11 "vs.core/rt-flist6"
 leaf fn 12 "vs.wasm.backend/d-door-arr?"
 leaf fn 13 "args"
 leaf fn 14 "vs.jit-wasm/ir-get"
 leaf fn 15 "vs.jit-wasm/ir-count"
 leaf fn 16 "vs.wasm.backend/d-door-guard"
+inline vs.compiler-utils/dsl-list6
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

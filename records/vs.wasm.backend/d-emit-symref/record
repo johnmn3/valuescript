@@ -2,12 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-emit-symref
 source src/vs/wasm/backend.vs
 span sha256:cf6f3fe300170abf9fab8f535a14091522a29a4c7be23f8ad08696a0c1ee9b11 961
-module fn fn.wasm sha256:306d7e4357209c710a51d847ec27dfc9818a11d6ea4a756e7284ef0ee03ac9da 3162 kind=1
+module fn fn.wasm sha256:ce25cea85c2c255711234251166486295442332e65ba59bdc1e440c37198d785 3159 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/symref-const-machine-type"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.jit-wasm/symref-const-i32"
-leaf fn 4 "vs.compiler-utils/pair"
+leaf fn 4 "vs.core/rt-flist2"
 leaf fn 5 "vs.jit-wasm/symref-fnidx"
 leaf fn 6 "vs.jit-wasm/w5-getvar-fi"
 leaf fn 7 "vs.jit-wasm/uni-flag"
@@ -28,15 +28,17 @@ leaf fn 21 "vs.jit-wasm/emit-gap"
 leaf fn 22 "\x02:dsl-gap"
 leaf fn 23 "vs.core/rt-kvmap-own"
 leaf fn 24 "throw-error"
-leaf fn 25 "vs.compiler-utils/dsl-list1"
+leaf fn 25 "vs.core/rt-flist1"
 leaf fn 26 "vs.wasm.backend/callee"
 leaf fn 27 "vs.compiler-utils/dsl-list*"
 leaf fn 28 "vs.wasm.backend/host-type"
 leaf fn 29 "vs.jit-wasm/host-call-abi"
 leaf fn 30 "w5-emit-typed: symref in a host-call frame"
 leaf fn 31 "w5-emit-typed: symref without h.V (the current frame gaps)"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

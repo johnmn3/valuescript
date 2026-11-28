@@ -1,5 +1,6 @@
 vs.core/file-range?
 vs.core/prog-h-c9-site-s
 vs.core/rt-call2
+vs.core/rt-ident?
 vs.core/rt-nil?
 vs.macros/defn-core

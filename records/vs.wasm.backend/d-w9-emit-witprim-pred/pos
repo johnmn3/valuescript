@@ -1,64 +1,58 @@
 == fn
 vs-pos 1 relative
-b0+15 2 5 12 5 22 vs.wasm.backend/cx-mb
-b0+25 2 5 3 19 149
-b0+27 2 6 16 6 34
-b0+31 2 5 3 19 149
-b0+33 2 7 11 7 33
+b0+23 2 5 12 5 22 vs.wasm.backend/cx-mb
+b0+33 2 5 3 19 149
+b0+35 2 6 16 6 34
 b0+39 2 5 3 19 149
-b0+41 2 8 14 17 23
-b0+95 2 9 20 9 27
-b0+128 2 9 16 17 22
-b0+130 2 10 28 10 50
-b0+185 2 10 18 16 85
-b0+187 2 10 55 10 83
-b0+189 2 10 75 10 82
-b0+195 2 10 55 10 83
-b0+246 2 10 18 16 85
-b0+248 2 10 89 10 117
-b0+250 2 10 109 10 116
-b0+256 2 10 89 10 117
-b0+307 2 10 18 16 85
-b0+309 2 11 26 15 54
-b0+311 2 12 32 12 131
-b0+313 2 12 54 12 126
-b0+315 2 12 83 12 114 vs.wasm.backend/d-host-operand
-b0+329 2 12 54 12 126
-b0+339 2 12 32 12 131
-b0+345 2 13 32 15 53
-b0+347 2 13 54 14 68
-b0+349 2 13 82 13 154
-b0+351 2 13 111 13 142 vs.wasm.backend/d-host-operand
-b0+365 2 13 82 13 154
-b0+375 2 14 52 14 67 vs.wasm.backend/int-form
-b0+882 2 13 54 14 68
-b0+886 2 15 38 15 52 vs.wasm.backend/int-form
-b0+1393 2 13 32 15 53
-b0+1397 2 11 26 15 54
-b0+1401 2 10 18 16 85
-b0+1403 2 16 27 16 34
-b0+1409 2 16 39 16 46
-b0+1415 2 16 35 16 83
-b0+1417 2 16 47 16 80
-b0+1427 2 16 35 16 83
-b0+1431 2 10 18 16 85
-b0+1453 2 9 16 17 22
-b0+1465 2 8 14 17 23
-b0+1466 2 5 3 19 149
-b0+1468 2 18 30 18 46
-b0+1554 2 18 26 18 88
-b0+1556 2 18 47 18 65
-b0+1562 2 18 26 18 88
-b0+1563 2 18 66 18 87
-b0+1567 2 18 26 18 88
-b0+1568 2 18 14 19 137 vs.wasm.backend/call-fi
-b0+1570 2 19 29 19 135
-b0+1576 2 19 60 19 127
-b0+1578 2 19 84 19 115 vs.wasm.backend/d-host-operand
-b0+1592 2 19 116 19 126 vs.wasm.backend/slab-end
-b0+2010 2 19 60 19 127
-b0+2014 2 19 29 19 135
-b0+2024 2 19 15 19 136
-b0+2028 2 18 14 19 137 vs.wasm.backend/call-fi
-b0+2044 2 18 5 19 148
-b0+2054 0 0 0 0 0
+b0+41 2 7 11 7 33 vs.compiler-utils/form-count
+b0+47 2 5 3 19 149
+b0+49 2 8 14 17 23
+b0+103 2 9 20 9 27
+b0+136 2 9 16 17 22
+b0+138 2 10 28 10 50 vs.compiler-utils/form-nth
+b0+193 2 10 18 16 85
+b0+195 2 10 75 10 82
+b0+201 2 10 55 10 83 vs.compiler-utils/form-nth
+b0+258 2 10 18 16 85
+b0+260 2 10 109 10 116
+b0+266 2 10 89 10 117 vs.compiler-utils/form-nth
+b0+323 2 10 18 16 85
+b0+325 2 12 83 12 114 vs.wasm.backend/d-host-operand
+b0+339 2 12 54 12 126 vs.compiler-utils/dsl-list4
+b0+355 2 12 32 12 131 vs.compiler-utils/dsl-list3
+b0+367 2 11 26 15 54 vs.compiler-utils/dsl-list3
+b0+369 2 13 111 13 142 vs.wasm.backend/d-host-operand
+b0+383 2 13 82 13 154 vs.compiler-utils/dsl-list4
+b0+399 2 13 54 14 68 vs.compiler-utils/dsl-list3
+b0+401 2 14 52 14 67 vs.wasm.backend/int-form
+b0+912 2 13 54 14 68 vs.compiler-utils/dsl-list3
+b0+924 2 13 32 15 53 vs.compiler-utils/dsl-list3
+b0+926 2 15 38 15 52 vs.wasm.backend/int-form
+b0+1437 2 13 32 15 53 vs.compiler-utils/dsl-list3
+b0+1449 2 11 26 15 54 vs.compiler-utils/dsl-list3
+b0+1461 2 10 18 16 85
+b0+1463 2 16 27 16 34
+b0+1469 2 16 39 16 46
+b0+1475 2 16 35 16 83
+b0+1477 2 16 47 16 80 vs.compiler-utils/dsl-list3
+b0+1487 2 16 35 16 83
+b0+1491 2 10 18 16 85
+b0+1513 2 9 16 17 22
+b0+1525 2 8 14 17 23
+b0+1526 2 5 3 19 149
+b0+1528 2 18 30 18 46
+b0+1614 2 18 26 18 88
+b0+1616 2 18 47 18 65
+b0+1622 2 18 26 18 88
+b0+1623 2 18 66 18 87
+b0+1627 2 18 26 18 88
+b0+1628 2 18 14 19 137 vs.wasm.backend/call-fi
+b0+1630 2 19 84 19 115 vs.wasm.backend/d-host-operand
+b0+1644 2 19 60 19 127 vs.compiler-utils/dsl-list3
+b0+1646 2 19 116 19 126 vs.wasm.backend/slab-end
+b0+2076 2 19 60 19 127 vs.compiler-utils/dsl-list3
+b0+2088 2 19 29 19 135 vs.compiler-utils/dsl-list6
+b0+2108 2 19 15 19 136 vs.compiler-utils/dsl-list1
+b0+2116 2 18 14 19 137 vs.wasm.backend/call-fi
+b0+2132 2 18 5 19 148 vs.compiler-utils/pair
+b0+2150 0 0 0 0 0

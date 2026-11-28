@@ -2,10 +2,13 @@ vs-record 1
 name vs.wasm.encode/number-form?
 source src/vs/wasm/encode.vs
 span sha256:a59d28ed88616e0938847f359f63d3dbf91b1ac5c945cfcbff78bc89fc23942c 360
-module fn fn.wasm sha256:8a968a6480ed895a50b206ce290f1ca4d2494507d45689299981173ad117e53f 1071 kind=1
+module fn fn.wasm sha256:69f45fb53ac28c3ff5acdbdebd4fbd853c1aca2219b989c0cbbd1753a8c940f0 1264 kind=1
 leaf fn 0 "symbol?"
-leaf fn 1 "vs.compiler-utils/dsl-form?"
-leaf fn 2 "vs.compiler-utils/vec-form?"
-leaf fn 3 "map?"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vector?"
+leaf fn 3 "vs.form-runtime/isVector"
+leaf fn 4 "map?"
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/vec-form?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

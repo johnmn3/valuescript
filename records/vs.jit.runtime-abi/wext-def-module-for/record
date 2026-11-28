@@ -2,22 +2,26 @@ vs-record 1
 name vs.jit.runtime-abi/wext-def-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:e37be21dddb6b483f237c3f2e8e97818971afff05660517e3dc9b73b08968fa0 809
-module fn fn.wasm sha256:d6f8a2fa9e7c6dcfc6fde809a4350f43404c1cbcbcf30a9620c760c0f1e3af69 1139 kind=1
-leaf fn 0 "vs.jit-wasm/def-init"
-leaf fn 1 "vs.jit.runtime-abi/wext-frame-open-x"
-leaf fn 2 "vs.jit-wasm/set-def-store-funcidx"
-leaf fn 3 "vs.jit-wasm/wext-root-local-bytes"
-leaf fn 4 "vs.jit-wasm/w5-code-begin-wide"
-leaf fn 5 "vs.jit-wasm/def-name-id"
-leaf fn 6 "vs.jit.wasm-builder/i32-const"
-leaf fn 7 "vs.jit-wasm/wext-root-env"
-leaf fn 8 "vs.jit-wasm/w5-hold-env"
-leaf fn 9 "vs.jit-wasm/w6-mt-host"
-leaf fn 10 "vs.jit-wasm/w5-emit-as"
-leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 12 "vs.jit-wasm/code-end-wide"
-leaf fn 13 "\x02:emitted"
+module fn fn.wasm sha256:51c8b8be3c4ae78903caf7260df00ece9e28d441141d90f4d031128fe7e3d35f 1163 kind=1
+leaf fn 0 "init"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit.runtime-abi/wext-frame-open-x"
+leaf fn 3 "vs.jit-wasm/set-def-store-funcidx"
+leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 5 "vs.jit-wasm/wext-root-local-bytes"
+leaf fn 6 "vs.jit-wasm/w5-code-begin-wide"
+leaf fn 7 "nameId"
+leaf fn 8 "vs.jit.wasm-builder/i32-const"
+leaf fn 9 "vs.jit-wasm/wext-root-env"
+leaf fn 10 "vs.jit-wasm/w5-hold-env"
+leaf fn 11 "vs.jit-wasm/w6-mt-host"
+leaf fn 12 "vs.jit-wasm/w5-emit-as"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 14 "vs.jit-wasm/code-end-wide"
+leaf fn 15 "\x02:emitted"
+inline vs.jit-wasm/def-init
+inline vs.jit-wasm/def-name-id
 inline vs.jit.runtime-abi/wext-frame-open-ex
 inline vs.jit.runtime-abi/wext-hold-fi
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

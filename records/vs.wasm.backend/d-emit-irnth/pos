@@ -3,10 +3,12 @@ vs-pos 1 relative
 b0+11 2 5 32 5 52 vs.jit-wasm/call-arg
 b0+56 2 5 13 5 57 vs.wasm.backend/d-host-operand
 b0+72 2 5 3 6 125
-b0+74 2 6 81 6 101 vs.jit-wasm/call-arg
-b0+119 2 6 66 6 106 vs.wasm.backend/d-emit-idx
-b0+500 2 6 43 6 109 vs.wasm.backend/elem-addr-form
-b0+532 2 6 37 6 112 vs.wasm.backend/ld32
-b0+652 2 6 14 6 113 vs.wasm.backend/slab-guard-form
-b0+1096 2 6 5 6 124
-b0+1106 0 0 0 0 0
+b0+74 2 6 14 6 113
+b0+80 2 6 66 6 106
+b0+82 2 6 81 6 101 vs.jit-wasm/call-arg
+b0+127 2 6 66 6 106
+b0+133 2 6 43 6 109 vs.wasm.backend/elem-addr-form
+b0+173 2 6 37 6 112 vs.wasm.backend/ld32
+b0+293 2 6 14 6 113
+b0+297 2 6 5 6 124 vs.compiler-utils/pair
+b0+315 0 0 0 0 0

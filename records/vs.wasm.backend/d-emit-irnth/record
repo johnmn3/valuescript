@@ -2,42 +2,26 @@ vs-record 1
 name vs.wasm.backend/d-emit-irnth
 source src/vs/wasm/backend.vs
 span sha256:627f249221d2779deb6649da8708648ec48701f1312da8ab23047e3b7cd16ef4 348
-module fn fn.wasm sha256:27d0fa1e27d0816e09e50f48987f4399f8bc7dabcb352e8c6c779c28c678332b 2142 kind=1
+module fn fn.wasm sha256:81137c5b52bdb4959d20dd8feceff7471ac652ba3c23d56e758bd5c6791f9f59 978 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.jit-wasm/w5-value-mt"
-leaf fn 4 "values-equal"
-leaf fn 5 "\x01wasm\x00i32-trunc-f64-s"
-leaf fn 6 "vs.jit-wasm/w5-rung-type?"
-leaf fn 7 "vs.wasm.backend/d-emit-rung"
-leaf fn 8 "vs.compiler-utils/pair"
-leaf fn 9 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 10 "vs.compiler-utils/pair-form"
-leaf fn 11 "vs.compiler-utils/dsl-list2"
-leaf fn 12 "\x01wasm\x00+"
-leaf fn 13 "vs.compiler-utils/dsl-list3"
-leaf fn 14 "\x01wasm\x00*"
-leaf fn 15 "\x01wasm\x00i32-load"
-leaf fn 16 "\x02:offset"
-leaf fn 17 "vs.compiler-utils/dsl-list4"
-leaf fn 18 "\x01wasm\x00if"
-leaf fn 19 "\x02:-"
-leaf fn 20 "\x02:i32"
-leaf fn 21 "\x01wasm\x00>=u"
-leaf fn 22 "\x01wasm\x00memory-size"
-leaf fn 23 "vs.compiler-utils/dsl-list1"
-leaf fn 24 "greater-or-equal"
-leaf fn 25 "less-than"
-leaf fn 26 "\x01wasm\x00bit-xor"
-leaf fn 27 "vs.compiler-utils/dsl-list6"
-leaf fn 28 "vs.wasm.backend/host-type"
-leaf fn 29 "lookup-value"
+leaf fn 3 "vs.wasm.backend/d-emit-idx"
+leaf fn 4 "\x01wasm\x00+"
+leaf fn 5 "vs.core/rt-flist3"
+leaf fn 6 "\x01wasm\x00*"
+leaf fn 7 "values-equal"
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "vs.core/rt-flist2"
+leaf fn 10 "\x02:offset"
+leaf fn 11 "vs.core/rt-flist4"
+leaf fn 12 "vs.wasm.backend/slab-guard-form"
+leaf fn 13 "vs.wasm.backend/host-type"
+leaf fn 14 "lookup-value"
+inline vs.compiler-utils/pair
 inline vs.jit-wasm/call-arg
-inline vs.wasm.backend/d-emit-idx
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/elem-addr-form
 inline vs.wasm.backend/ld32
-inline vs.wasm.backend/slab-guard-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

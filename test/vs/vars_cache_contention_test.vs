@@ -4,7 +4,7 @@
 ;; must answer the Var's live root. 4 workers x 500 iterations: each reads two shared vars
 ;; literally (the compiled reads that fill and hit the cache) and re-roots its own var each
 ;; iteration (a root write the cache must never stale: it names Vars, not values).
-;; Run: vs mesh vs/test/vs/vars_cache_contention_test.vs --workers 4
+;; Run: vs run --workers 4 vs/test/vs/vars_cache_contention_test.vs
 (ns vs.test.vars-cache-contention-test
   (:require [clojure.test :refer [deftest is]]))
 

@@ -2,14 +2,17 @@ vs-record 1
 name vs.wasm.backend/uni-type
 source src/vs/wasm/backend.vs
 span sha256:c39e6f5fea12c52401b26c19080a28e612f2d61a0a2766c353f19204f7c09161 513
-module fn fn.wasm sha256:f2a386ce36859ddfd628a5bc12b1f46175277bd4c524328d58d777270e19f2e8 922 kind=1
+module fn fn.wasm sha256:5a44f874f5a65047af69f2fae9219ccd7668f08869fd5ec9e609b0543d040fea 898 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.compiler-utils/dsl-list0"
+leaf fn 1 "vs.core/rt-flist0"
 leaf fn 2 "\x02:i32"
-leaf fn 3 "vs.compiler-utils/dsl-list1"
+leaf fn 3 "vs.core/rt-flist1"
 leaf fn 4 "\x02:f64"
 leaf fn 5 "vs.compiler-utils/form-repeat"
 leaf fn 6 "vs.compiler-utils/vec-form"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

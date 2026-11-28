@@ -1,17 +1,13 @@
 == fn
 vs-pos 1 relative
-b0+11 2 4 3 7 34
-b0+17 2 4 34 4 77
-b0+21 2 4 60 4 76 vs.wasm.backend/int-form
-b0+427 2 4 34 4 77
-b0+431 2 4 3 7 34
-b0+435 2 5 17 7 33
-b0+441 2 5 48 5 85
-b0+445 2 5 74 5 84 vs.wasm.backend/slab-end
-b0+863 2 5 48 5 85
-b0+867 2 6 31 6 97
-b0+869 2 6 53 6 85
-b0+877 2 6 31 6 97
-b0+889 2 5 17 7 33
-b0+897 2 4 3 7 34
-b0+901 0 0 0 0 0
+b0+11 2 4 60 4 76 vs.wasm.backend/int-form
+b0+421 2 4 34 4 77 vs.compiler-utils/dsl-list3
+b0+433 2 4 3 7 34 vs.compiler-utils/dsl-list6
+b0+435 2 5 74 5 84 vs.wasm.backend/slab-end
+b0+865 2 5 48 5 85 vs.compiler-utils/dsl-list3
+b0+877 2 5 17 7 33 vs.compiler-utils/dsl-list6
+b0+879 2 6 53 6 85 vs.compiler-utils/dsl-list2
+b0+887 2 6 31 6 97 vs.compiler-utils/dsl-list3
+b0+905 2 5 17 7 33 vs.compiler-utils/dsl-list6
+b0+925 2 4 3 7 34 vs.compiler-utils/dsl-list6
+b0+945 0 0 0 0 0

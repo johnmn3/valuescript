@@ -2,9 +2,13 @@ vs-record 1
 name vs.wasm.encode/st-mx
 source src/vs/wasm/encode.vs
 span sha256:fc92f024e33f2d45db28d83d6fd62f1b14b443c28fb22beceabd7abfe36e3235 313
-module fn fn.wasm sha256:67d4e002a90cc5d12f7499d88c97657c0344500d8bfd28d977a890fcd403a625 446 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-list0"
-leaf fn 1 "vs.compiler-utils/dsl-list3"
-leaf fn 2 "vs.compiler-utils/form-nth-or"
-layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+module fn fn.wasm sha256:183ad47a651729f122691845c065a571612390d4ef607a39e44bdb258ae66096 527 kind=1
+leaf fn 0 "vs.core/rt-flist0"
+leaf fn 1 "vs.core/rt-flist3"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "vs.form-runtime/formNth"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-nth-or
+layout value
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

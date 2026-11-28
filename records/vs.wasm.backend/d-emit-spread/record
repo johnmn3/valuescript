@@ -2,16 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-emit-spread
 source src/vs/wasm/backend.vs
 span sha256:c11442219c23a3aff97069e0daf9da29d21306118bb6129edaca0f580cb88c9e 2867
-module fn fn.wasm sha256:0ecc23e57bf3ef249b8da9aa641a5f835c8be8d579bd1e73e0eff8e1e75ca2c5 3414 kind=1
+module fn fn.wasm sha256:052a7eb9a351696d62588e21979e64e3ec6c607de2a5298eabd5b55461959e2e 4187 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "vs.jit-wasm/w5-spread-off"
-leaf fn 4 "vs.compiler-utils/dsl-list0"
+leaf fn 4 "vs.core/rt-flist0"
 leaf fn 5 "vs.wasm.backend/callee"
 leaf fn 6 "vs.compiler-utils/dsl-list*"
 leaf fn 7 "vs.wasm.backend/d-host-operand-c"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 8 "vs.core/rt-flist2"
 leaf fn 9 "vs.wasm.backend/gap-mode"
 leaf fn 10 "lookup-value"
 leaf fn 11 "deref"
@@ -39,10 +39,17 @@ leaf fn 32 "vs.jit-wasm/wu-fi-d2"
 leaf fn 33 "less-than"
 leaf fn 34 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
 leaf fn 35 "vs.wasm.backend/__vs-lit-intern"
-leaf fn 36 "vs.compiler-utils/dsl-list1"
-leaf fn 37 "vs.compiler-utils/form-conj"
-leaf fn 38 "vs.wasm.backend/host-type"
-leaf fn 39 "vs.compiler-utils/pair"
+leaf fn 36 "vs.core/rt-flist1"
+leaf fn 37 "vs.form-runtime/formCount"
+leaf fn 38 "vs.kernel-collections/reader_accum_new"
+leaf fn 39 "vs.form-runtime/formNth"
+leaf fn 40 "vs.kernel-collections/reader_accum_push"
+leaf fn 41 "vs.form-runtime/makeList"
+leaf fn 42 "vs.wasm.backend/host-type"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/pair
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/call-fi
@@ -50,4 +57,4 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

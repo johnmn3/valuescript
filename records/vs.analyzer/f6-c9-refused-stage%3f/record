@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/f6-c9-refused-stage?
+source src/vs/analyzer.vs
+span sha256:514c39a2b7d247df8f4af52a232df820e6bae8f380242116f7e419acd812b1ed 692
+module fn fn.wasm sha256:3489d877e2d11d9991e353fe28738697042b85865d649667d661c5200d48bf30 7926 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "greater-than"
+leaf fn 4 "take"
+leaf fn 5 "vs.analyzer/f1-core-head?"
+leaf fn 6 "--vs-redef/"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 9 "take-while"
+leaf fn 10 "take-nth"
+leaf fn 11 "drop"
+leaf fn 12 "drop-while"
+leaf fn 13 "halt-when"
+leaf fn 14 "mapcat"
+leaf fn 15 "map-indexed"
+leaf fn 16 "keep-indexed"
+leaf fn 17 "dedupe"
+leaf fn 18 "distinct"
+leaf fn 19 "partition-by"
+leaf fn 20 "partition-all"
+inline vs.analyzer/f6-c9-core?
+layout value
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

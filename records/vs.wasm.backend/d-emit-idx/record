@@ -2,16 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-emit-idx
 source src/vs/wasm/backend.vs
 span sha256:ab56cbcbcdb6e38b840709a2c27114d96ded55a36d6b4df20f709841c2416dd7 277
-module fn fn.wasm sha256:d9f7d9d4db411dabd5f7e61457aea69993d2786632d396ed2550b431f1a85992 969 kind=1
+module fn fn.wasm sha256:6fa5188c64f6445899ea1b4e300fe4b613389b8d3987f96f19292d1dbb96b79a 957 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "values-equal"
-leaf fn 2 "\x01wasm\x00i32-trunc-f64-s"
-leaf fn 3 "vs.jit-wasm/w5-rung-type?"
-leaf fn 4 "vs.wasm.backend/d-emit-rung"
-leaf fn 5 "vs.compiler-utils/pair"
-leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 7 "vs.compiler-utils/pair-form"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 2 "vs.jit-wasm/w5-rung-type?"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "vs.core/rt-flist2"
+leaf fn 5 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 6 "vs.form-runtime/formNth"
+leaf fn 7 "\x01wasm\x00i32-trunc-f64-s"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/pair-form
 inline vs.wasm.backend/d-emit-as
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

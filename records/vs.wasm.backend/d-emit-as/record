@@ -2,10 +2,11 @@ vs-record 1
 name vs.wasm.backend/d-emit-as
 source src/vs/wasm/backend.vs
 span sha256:534f74e788ca77d7aab519d28d314122c9f9cbd684835b658618fe8228ba1b39 331
-module fn fn.wasm sha256:e3445b008bf792348600616c1412713717e7b82a60fdbff86a79009c5f9d4859 570 kind=1
+module fn fn.wasm sha256:d85fd5d31c2851a1e06d0c25fa83066ea005f719d68b74ca85a1a0e2c6fb3e31 571 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-type?"
 leaf fn 1 "vs.wasm.backend/d-emit-rung"
-leaf fn 2 "vs.compiler-utils/pair"
+leaf fn 2 "vs.core/rt-flist2"
 leaf fn 3 "vs.wasm.backend/d-emit-as-boxed"
+inline vs.compiler-utils/pair
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

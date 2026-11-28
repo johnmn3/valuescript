@@ -2,11 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-guard-test
 source src/vs/wasm/backend.vs
 span sha256:255ed1ce1cc0396552f31d74a52f7c261bb1388bc762933f301cc12bd1d2c1a9 500
-module fn fn.wasm sha256:41876d7bbf56f034521d71ce3b0cacba0346379e7756890eaf203a755dd534e4 1293 kind=1
+module fn fn.wasm sha256:d87792726428162d91c883808078883175577cbe634089db2b7202d0b9662c97 1283 kind=1
 leaf fn 0 "vs.jit-wasm/w5-guard-has?"
 leaf fn 1 "vs.wasm.backend/d-guard-test-one"
 leaf fn 2 "vs.wasm.backend/d-guard-test-str"
 leaf fn 3 "\x01wasm\x00bit-and"
-leaf fn 4 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

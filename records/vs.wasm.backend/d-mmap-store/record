@@ -2,34 +2,34 @@ vs-record 1
 name vs.wasm.backend/d-mmap-store
 source src/vs/wasm/backend.vs
 span sha256:7ffd497ed9c5663d4c3e3285b4a34614423852385d8b014c710cdfdb326d4d87 2417
-module fn fn.wasm sha256:d993237b0c168cb2e2057943f51b318f81c1e333993258528c2afafcc3420436 6055 kind=1
+module fn fn.wasm sha256:7483f0fae658c2b4050fe585b1a2d17aacb94ca02d8fc63019c2c0e2302ea744 6994 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-op"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.jit-wasm/w5-rung-mt"
 leaf fn 5 "values-equal"
-leaf fn 6 "\x01wasm\x00do"
+leaf fn 6 "vs.wasm.backend/d-emit-rung"
 leaf fn 7 "\x01wasm\x00i32-wrap-i64"
-leaf fn 8 "vs.wasm.backend/d-emit-rung"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf fn 10 "vs.jit-wasm/ir-count"
-leaf fn 11 "vs.compiler-utils/acc"
-leaf fn 12 "vs.compiler-utils/acc+"
-leaf fn 13 "vs.compiler-utils/acc-list"
-leaf fn 14 "vs.compiler-utils/form-nth"
-leaf fn 15 "\x01wasm\x00i32-store"
-leaf fn 16 "vs.compiler-utils/dsl-list3"
-leaf fn 17 "\x01wasm\x00atomic-store"
-leaf fn 18 "\x02:i32"
-leaf fn 19 "vs.compiler-utils/dsl-list4"
-leaf fn 20 "\x01wasm\x00i32-store8"
-leaf fn 21 "\x01wasm\x00i32-store16"
-leaf fn 22 "\x01wasm\x00i64-store"
-leaf fn 23 "\x02:i64"
+leaf fn 8 "vs.core/rt-flist2"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "vs.form-runtime/formNth"
+leaf fn 14 "\x01wasm\x00i32-store"
+leaf fn 15 "vs.core/rt-flist3"
+leaf fn 16 "\x01wasm\x00atomic-store"
+leaf fn 17 "\x02:i32"
+leaf fn 18 "vs.core/rt-flist4"
+leaf fn 19 "\x01wasm\x00i32-store8"
+leaf fn 20 "\x01wasm\x00i32-store16"
+leaf fn 21 "\x01wasm\x00i64-store"
+leaf fn 22 "\x02:i64"
+leaf fn 23 "\x01wasm\x00do"
 leaf fn 24 "vs.wasm.backend/host-type"
 leaf fn 25 "lookup-value"
-leaf fn 26 "vs.compiler-utils/pair"
+leaf fn 26 "vs.compiler-utils/form-nth"
 leaf fn 27 "vs.jit-wasm/w5-mmap-scratch"
 leaf fn 28 "l"
 leaf fn 29 "str"
@@ -53,27 +53,35 @@ leaf fn 46 "vs.core/rt-kvmap-own"
 leaf fn 47 "throw-error"
 leaf fn 48 "\x01wasm\x00set!"
 leaf fn 49 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 50 "vs.compiler-utils/pair-form"
-leaf fn 51 "\x01wasm\x00if"
-leaf fn 52 "\x02:-"
-leaf fn 53 "\x02:none"
-leaf fn 54 "vs.wasm.backend/d-mmap-addr-test"
-leaf fn 55 "\x01wasm\x00<u"
-leaf fn 56 "less-than"
-leaf fn 57 "\x01wasm\x00bit-xor"
-leaf fn 58 "\x01wasm\x00i32-load"
-leaf fn 59 "\x02:offset"
-leaf fn 60 "vs.compiler-utils/dsl-list6"
-leaf fn 61 "\x01wasm\x00drop"
-leaf fn 62 "vs.compiler-utils/dsl-list1"
-leaf fn 63 "vs.wasm.backend/d-box-local"
-leaf fn 64 "vs.wasm.backend/d-mmap-vals-boxed"
-leaf fn 65 "vs.compiler-utils/form-concat"
-leaf fn 66 "vs.jit-wasm/wu-fi-d2"
-leaf fn 67 "vs.compiler-utils/form-conj"
-leaf fn 68 "vs.wasm.backend/callee"
-leaf fn 69 "vs.compiler-utils/dsl-list*"
-leaf fn 70 "vs.compiler-utils/dsl-list5"
+leaf fn 50 "vs.wasm.backend/d-mmap-addr-test"
+leaf fn 51 "less-than"
+leaf fn 52 "\x01wasm\x00bit-xor"
+leaf fn 53 "\x01wasm\x00<u"
+leaf fn 54 "\x01wasm\x00i32-load"
+leaf fn 55 "\x02:offset"
+leaf fn 56 "\x01wasm\x00if"
+leaf fn 57 "\x02:-"
+leaf fn 58 "vs.core/rt-flist6"
+leaf fn 59 "vs.core/rt-flist1"
+leaf fn 60 "vs.wasm.backend/d-box-local"
+leaf fn 61 "vs.wasm.backend/d-mmap-vals-boxed"
+leaf fn 62 "vs.form-runtime/formCount"
+leaf fn 63 "vs.jit-wasm/wu-fi-d2"
+leaf fn 64 "vs.wasm.backend/callee"
+leaf fn 65 "vs.compiler-utils/dsl-list*"
+leaf fn 66 "\x01wasm\x00drop"
+leaf fn 67 "\x02:none"
+leaf fn 68 "vs.core/rt-flist5"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list5
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/form-concat
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
 inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-mmap-addr
@@ -84,4 +92,4 @@ inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

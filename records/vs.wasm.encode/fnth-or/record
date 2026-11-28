@@ -2,9 +2,10 @@ vs-record 1
 name vs.wasm.encode/fnth-or
 source src/vs/wasm/encode.vs
 span sha256:697c51f87744d73f876b2d310769d71099dded3b3da818b3fb0d03779880c206 71
-module fn fn.wasm sha256:9af13c5997d99e1856a38593a589266c5488f46b2c3a746aa4bfd0d495d8588c 484 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:7beea09e530ce687829f34d2b56c33b78b65b60b62a8c1af154784f833941887 474 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.form-runtime/formNth"
+inline vs.compiler-utils/form-count
 inline vs.wasm.encode/fnth
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

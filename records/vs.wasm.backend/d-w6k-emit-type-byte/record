@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-type-byte
 source src/vs/wasm/backend.vs
 span sha256:4380ac214a8649edfa783b68dfcf8f08405642f239a1ce1d8f7314657e028c1d 1883
-module fn fn.wasm sha256:209f7136fa094a4100fd9e87d3891f7e2a2888308a4873f4fb6fff29434d414a 3641 kind=1
+module fn fn.wasm sha256:c41f128f55d5433bb5ef661292be7d440830759a3b0695aaaa71fc2fd03aa32f 1483 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
@@ -10,36 +10,34 @@ leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
 leaf fn 5 "\x01wasm\x00i32-load8-u"
 leaf fn 6 "\x02:offset"
-leaf fn 7 "vs.compiler-utils/dsl-list4"
-leaf fn 8 "\x01wasm\x00do"
+leaf fn 7 "vs.core/rt-flist4"
+leaf fn 8 "vs.wasm.backend/d-host-operand-c"
 leaf fn 9 "\x01wasm\x00set!"
-leaf fn 10 "vs.wasm.backend/d-host-operand-c"
-leaf fn 11 "vs.compiler-utils/dsl-list3"
-leaf fn 12 "\x01wasm\x00if"
-leaf fn 13 "\x02:-"
-leaf fn 14 "\x02:i32"
-leaf fn 15 "\x01wasm\x00zero?"
-leaf fn 16 "vs.compiler-utils/dsl-list2"
-leaf fn 17 "\x01wasm\x00>=u"
-leaf fn 18 "\x01wasm\x00*"
-leaf fn 19 "\x01wasm\x00memory-size"
-leaf fn 20 "vs.compiler-utils/dsl-list1"
-leaf fn 21 "greater-or-equal"
-leaf fn 22 "less-than"
-leaf fn 23 "values-equal"
-leaf fn 24 "\x01wasm\x00bit-xor"
-leaf fn 25 "\x01wasm\x00="
-leaf fn 26 "\x01wasm\x00i32-load"
-leaf fn 27 "\x01wasm\x00bit-and"
-leaf fn 28 "vs.compiler-utils/dsl-list6"
-leaf fn 29 "\x01wasm\x00bit-or"
-leaf fn 30 "\x01wasm\x00unreachable"
-leaf fn 31 "vs.compiler-utils/pair"
-inline vs.wasm.backend/d-w6k-emit-handle-p
+leaf fn 10 "vs.core/rt-flist3"
+leaf fn 11 "\x01wasm\x00zero?"
+leaf fn 12 "vs.core/rt-flist2"
+leaf fn 13 "vs.wasm.backend/d-w6k-emit-handle-p"
+leaf fn 14 "vs.wasm.backend/d-w6k-emit-lo-eq"
+leaf fn 15 "\x01wasm\x00bit-and"
+leaf fn 16 "\x01wasm\x00if"
+leaf fn 17 "\x02:-"
+leaf fn 18 "\x02:i32"
+leaf fn 19 "vs.core/rt-flist6"
+leaf fn 20 "\x01wasm\x00="
+leaf fn 21 "\x01wasm\x00bit-or"
+leaf fn 22 "\x01wasm\x00unreachable"
+leaf fn 23 "vs.core/rt-flist1"
+leaf fn 24 "\x01wasm\x00i32-load"
+leaf fn 25 "\x01wasm\x00do"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/pair
 inline vs.wasm.backend/d-w6k-emit-lo
-inline vs.wasm.backend/d-w6k-emit-lo-eq
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/d-w6k-emit-tag
 inline vs.wasm.backend/w6k-s
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+layout none
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
