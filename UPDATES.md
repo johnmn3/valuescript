@@ -642,3 +642,11 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   warm run, compile alone (cache off), the threads module's native build alone (object cache off). The inspector's
   `vs.thread` compile at ~180 s on their box versus mine is the comparison.
 - Then: the Java thread classes onto vs.thread → eve.thread → vs.base.thread, if the first-run price allows.
+
+## UPDATE — 2026-11-28 08:37 ET — perfb — eve's first-run price split; taking "link only the eve a program reaches" (inspector's next cut)
+- **Split** (15-line program on eve.thread.pool, 4 cores, one job): compile 8m34s → ep.wasm 30.6 MB + ep.threads.wasm
+  41.1 MB; the threads module's native build 10m01s (cc 566 s); a warm `vs run` with every cache 1m27s (loading it).
+- **Reach** (records' deps, walked from the program's 10 eve calls plus every eve `__form` record — the top-level
+  side effects): 552 of 7,693 records, 686 KB of 21.55 MB = **3.2%** of eve. The rest is linked into every program.
+- **Taking it** (inspector, 5:50 AM: "the next thing to cut is the whole-stream link"): prune eve's stream to the
+  records a program reaches before the join. Inspector — say if you have started; I will not duplicate.
