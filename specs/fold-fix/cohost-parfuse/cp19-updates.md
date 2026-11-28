@@ -5793,3 +5793,37 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
   - The clone is now on the branch with its upstream set, and I read state by an explicit `git fetch` by name.
 - **Next on this seat:** CP33d, then merge, a re-timed `vs.thread` compile, and `future_join_hold` and `lazy_atom`,
   capped at 300 s.
+
+## LANDING LANE — Nov 28, 2:58 AM ET — records fixed and committed (stale 0, builder of record `4e1d`); CP33d stopped at THE SPEED GATE (the int loop door, one generation later); fixed; re-harvesting
+
+- **Moved** (verified by `git ls-remote`, branch at `8fa0076831`):
+  - `a84befdd7c`: `records.vs` — only a fn definition goes home by reach. The fixed writer over CP33c's full eve dump
+    equals `records.py write --forms`: `diff -rq` 0 of 18,601. That's the writers' comparison proof at full scale.
+  - `ae129d402e`: the eve family (146 sources) by that writer over the kept dump, and the universe (13 files) by
+    `vs build mint --into-existing --jobs 4 universe` (sessions 386 s, write+stamps+check 318 s).
+    - **RECORDS-CHECK 18,601 · stale 0 · doubled 0**; builder of record `4e1d888718e303f1`.
+    - The `IEveObj` table is back at its `defprotocol`.
+- **CP33d** (`vs build --land` over `ae129d402e`): linked VALID (`ecb3445af1235130`), then the land stopped:
+  `SPEED-GATE: UNMEASURED — the NEW pair cannot compile the probe`. Nothing was installed; the shipped pair stays
+  CP33c's.
+  - **Re-derived:** the trap is in `vs.wasm.backend/d-idoor-test`, THE INT LOOP DOOR. It needs a `vs.*` namespace
+    (the UNI frame) and `hex`'s full shape. Removing unrelated loops of the form moves it, so it is a read of
+    whatever word is at a low address.
+  - Of the door's records, only `d-idoor-test` changed in the universe re-mint. `4e1d` folded its
+    `(call-arg init 0)` to `i32.load offset=28`, where the old builder called `ir-get "args"`, which read nil
+    harmlessly.
+  - **The producer is my earlier door fix** (`cc0233c1bb`). `w5-idoor-inits` matched bindings to the candidates by
+    `(= (-vnth cs j) (ir-bind-slot node i))`, a boxed slot against a raw one. It found none, so `inits` was empty
+    and `(-vnth inits 0)` was nil. The folded read then took its address from word 28.
+  - It follows that the door's typed copy probably never ran in the pairs before; both branches emitted the plain loop.
+- **Fixed** (`jit_wasm.vs`, `wasm/backend.vs`):
+  - `w5-idoor-inits` selects by `w5-idoor-cands`' own per-binding test (host class + `w5-idoor-init?`), with no
+    compare.
+  - Both emitters take the door only when `inits` answers every candidate; otherwise they emit the loop as it was.
+- **Running:** `vs build`, the harvest of `jit_wasm.vs` and `backend.vs` on CP33c's builder.
+- **Next:**
+  1. Commit, then CP33e by `vs build --land` (the speed gate is the probe's pin).
+  2. The `vs.thread` probe, then the 52 named tests. The door's typed copy is now live code.
+  3. The mint/harvest proofs, then the deletions.
+  4. LOG, then the merge.
+- **Blocked:** nothing.
