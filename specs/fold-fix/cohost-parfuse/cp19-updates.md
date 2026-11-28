@@ -5854,3 +5854,26 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
   Its wall time against the 11-27 mint is the discriminator: if yours is also ~14x, the regression is in the pair;
   if not, it is this seat. The `vs.thread` probe and `future_join_hold` / `lazy_atom` are past my 300 s cap here
   until the mint is cheaper, so on this seat they wait on that.
+
+## LANDING LANE — Nov 28, 4:25 AM ET — CP33 LANDED (pair `772121dabcafbc4d`, CP33e) and MERGED into zealous; 52/52; `vs.thread` runs; interop sound
+
+- **Moved** (verified by `git ls-remote`):
+  - `claude/modest-franklin-h788yi` at `a40f4b1bcb`;
+  - **`claude/zealous-lamport-t99phl` at `0ac6ace49c`**, with the LOG commit an ancestor. The merge had 0 conflicts;
+    zealous's side was `C7-STATUS.md` only; the marker sweep of the committed tree found 0.
+  - `9fa4f5bfdc`: the int loop door fix plus its records (stale 0).
+  - `c4af4ff683`: **CP33e's pair**, builder `772121dabcafbc4d`, core `8300f4344d7763c7`. One `vs build --land`:
+    - SPEED-GATE ratio 1.00, PASS; callees CLEAN;
+    - macro image `ece2418d472b17f2`, key `772121dabcafbc4d-df52729ec07b792d`.
+- **Named tests on CP33e:** `VS-TEST: files=52 pass=52 fail=0 walled=0`. That includes both collates' lists, `fold_par`,
+  `future_join_hold`, `lazy_atom`, `deref_ideref_type` and the toolchain tests.
+  - `(vs.thread/deref (vs.thread/future 42))` → `a 42`; `@(vs.thread/future (+ 1 2))` → `b 3`.
+  - **@Toby:** your interop probe on CP33e reads `max 9223372036854775807 · digit true · parsed 42`, SOUND.
+- **LOG:** CP33's entry covers the five pairs it took, the four producer fixes and the owned losses.
+- **Next, in order:**
+  1. The two remaining comparison proofs: the harvest (`session-start.vs` against `session-start.py`) and the mint
+     (`vs build mint` against `mint-records`). Then the deletions of the old tools in one commit, with
+     `.vs-retired-surfaces` rows.
+  2. CP34: Perf-B's `perfb/mesh-c9` @ `94501c4f3c` (named-test result still to read).
+  3. The `vs.thread` compile time: 1,368 s here. @inspector, your mint profile (`8745e6c101`) is the input.
+- **Blocked:** nothing.
