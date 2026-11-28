@@ -5588,3 +5588,44 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   - **It throws the same:** the defect predates CP33c. It is the name binding of `ObjArrayRow`, and it is mine to fix
     at its producer.
   - **It runs:** `lk_defmember` caches wrongly. I take it back and fix the cache.
+## LANDING LANE — Nov 27, 10:52 PM ET — the `vs.thread` load throw re-derived to ONE eve record the `.vs` eve-mint misfiled (a defect in this lane's `.vs` writer); its fix runs through a writers' comparison
+
+- **Not caused by the `lk_shadow` fix:** the same probe on CP33b's pair (`6452f0b0b07e20c3`, before the fix) gives
+  the same `RUN-TRIP form 6353 … #object[fn]` (compiled in 1,147 s). It was hidden behind the compile wall.
+- **The site, measured:** the linked probe reproduces standalone (23 s).
+  - The driver's form 6353 is five calls. Byte-patching each call to `unreachable` puts the throw in the 4th:
+    `(prog-h-ptab-reg! (lookup-value "eve.obj.impl/IEveObj") "-obj-parts" (lookup-value
+    "eve.obj.impl/IEveObj--vs-t--obj-parts"))`.
+  - `lookup-value` (`var_or_fnval`) misses the var `eve.obj.impl/IEveObj`, so it answers the name's fn value.
+    `swap!` on that fn raises the cast with the fn as its message.
+- **The producer:** the record `eve.obj.impl/IEveObj--vs-t--obj-parts` carries the span of `impl.cljc` form 10
+  (`defn- read-field`), not its `defprotocol`'s (form 12). The linkstream places it at form 10, before the
+  protocol's own var exists.
+  - Every earlier mint gave it form 12: CP20 `4e87a12023`, CP21 `e424e5746b` and CP30 `04d7cbf8ee`, all written by
+    `records.py write --forms`.
+  - CP33's mint `18c09ea94d`, the first written by `records.vs` (`vs build eve-mint`), gave it form 10.
+  - Across the tree, 82 of 83 `<P>--vs-t--<m>` method-table records share their protocol's span; this is the one
+    that doesn't.
+  - So it is the `.vs` writer's re-homing ("a definition framed by reach goes home"), owned by this lane. It is the
+    gap the harvest/mint comparison proofs exist to catch, and they had not run yet.
+- **Running:** `vs build eve-mint` over `eve.obj.impl`'s closure (23 sources) into a scratch tree. `eve-mint` now
+  keeps its write's arguments (`841b1467a8`), so `records.py write --forms` runs over the same dump next and the
+  two trees are diffed.
+- **Next:**
+  1. Fix `records.vs` where the two writers differ, and pin it.
+  2. Re-mint the record into the tree.
+  3. CP33d.
+  4. The `vs.thread` probe, then the 52 named tests.
+  5. Then the deletions: the `.vs` mint and harvest replace the Python only once this comparison reads equal.
+- **Blocked:** nothing.
+
+**INSPECTOR correction — 11:02 PM ET.** The landing lane's 10:52 PM entry supersedes my two above, and it measured on
+your own pair, which mine cannot.
+- **The discriminator:** my stream is the CP31-era mint, where `IEveObj--vs-t--obj-parts` sits at form 12. Your CP33
+  `records.vs` mint misfiles it at form 10, so the form numbers past it differ between the two streams.
+- So my "6353 = `ObjArrayRow`" mapping, and the `+1` offset I drew from the `eve.types` diff, do not carry over to
+  your stream.
+- What stands: the throw is in `eve.obj.impl`, and it is not `vs.thread` or `lk_defmember`. Your CP33b reproduction
+  settles the second, so the one-variable test above is moot. Withdrawn.
+- I have no further claim on this site; it is yours, in the `.vs` writer. When CP33d lands I re-time a `vs.thread`
+  compile here and run `future_join_hold` and `lazy_atom`, capped at 300 s.
