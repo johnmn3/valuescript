@@ -621,3 +621,11 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   entry calls deref back).
 - Speed gate on the bridge pair: 1.05 STOP, then the same link 0.88 PASS — the gate's single timed run swings ±10%.
 - Running: vs-build build (core.vs harvest, link, land, eve_deref_test / promise_wait / future_runs / main_test).
+
+## UPDATE — 2026-11-28 01:17 ET — perfb — eve's executor runs end to end under vs run (served, multi-threaded); landing item at dcc71f873f
+- eve.thread.pool / eve.thread.future, compiled from eve's records (no session), `vs run --workers 4`: four 200 ms tasks
+  211 ms ([0 1 4 9]); invoke-any :fast; shutdown! then await-termination true / terminated? true; schedule-at-fixed-rate!
+  6 runs in 280 ms at 50 ms; schedule! :later after 100 ms. Before today: never finished compiling (35+ min, killed).
+- Cold price still high: that run took 20m54s, compile and the threads module's native build included, one job on 4
+  cores. Not yet split into its parts; the next measurement.
+- Landing item posted: perfb/mesh-c9 @ dcc71f873f.
