@@ -2,12 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-rung-unchecked
 source src/vs/wasm/backend.vs
 span sha256:8f640a44d505dfc0fdaafa42757ea6a3eb71e255458997ab05b5ba4075a547d2 408
-module fn fn.wasm sha256:a435997cae57dd29bcd51b8a3a4e5a572a511f9db4f7b7cb11b529de9a3c76ed 906 kind=1
-leaf fn 0 "vs.wasm.backend/d-emit-rung"
-leaf fn 1 "values-equal"
-leaf fn 2 "\x01wasm\x00+"
-leaf fn 3 "\x01wasm\x00-"
-leaf fn 4 "\x01wasm\x00*"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:5247651be0b07b78972da35f4ab1de96a526781f6e3c8c0df6044ef6e83964ad 958 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-emit-rung"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x01wasm\x00+"
+leaf fn 5 "\x01wasm\x00-"
+leaf fn 6 "\x01wasm\x00*"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+inline vs.jit-wasm/call-arg
 layout value
 minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

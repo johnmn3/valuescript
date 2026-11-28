@@ -2,10 +2,13 @@ vs-record 1
 name vs.wasm.backend/d-rung-int
 source src/vs/wasm/backend.vs
 span sha256:91eb75854570942b7f225f57e5db6e89cb40357d3091ff6ae32341aaf952a35a 335
-module fn fn.wasm sha256:8815ef4035f7f34b1022c7ecaff0ea13d48e6203f87598f771c3cb54916e91ef 796 kind=1
+module fn fn.wasm sha256:d6ace06a2ea390c0214ea226311187004f73170c992a97c513846169cb833a5c 839 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/w5-rung-mt"
-leaf fn 2 "vs.wasm.backend/d-rung-long-door"
-leaf fn 3 "vs.wasm.backend/d-rung-int-long"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-rung-mt"
+leaf fn 4 "vs.wasm.backend/d-rung-long-door"
+leaf fn 5 "vs.wasm.backend/d-rung-int-long"
+inline vs.jit-wasm/call-arg
 layout value
 minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

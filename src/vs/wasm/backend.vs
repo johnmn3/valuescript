@@ -2280,7 +2280,10 @@
   "w5-emit-loop-at: THE INT LOOP DOOR when jw/w5-idoor-cands names candidates, else d-emit-loop-at1"
   [cx node env rt]
   (let [cs (jw/w5-idoor-cands (cx-mb cx) node env)]
-    (if (> (jw/-vcount cs) 0) (d-emit-idoor cx node env rt cs) (d-emit-loop-at1 cx node env rt))))
+    ;; the door only when its inits answer every candidate (jw/w5-emit-loop-at's rule): else the loop as it was
+    (if (and (> (jw/-vcount cs) 0) (= (jw/-vcount (jw/w5-idoor-inits (cx-mb cx) node env cs)) (jw/-vcount cs)))
+      (d-emit-idoor cx node env rt cs)
+      (d-emit-loop-at1 cx node env rt))))
 (defn d-emit-loop-at1
   "w5-emit-loop-at1: each binding's init at its joined type (held when it is a slab offset), set; then `loop (result rmt)`
    over the tail walk, whose env carries the loop's depth and a mark on each held loop local; rmt is rt when a rung consumer

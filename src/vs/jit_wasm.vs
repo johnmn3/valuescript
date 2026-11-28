@@ -11780,13 +11780,19 @@
 ;; (i32.load offset=28, w5-emit-call-node-idx: the corpus applies call-arg to IRCall only) — read a word that is no list,
 ;; and the builder trapped `out of bounds memory access` compiling toolchain/speed-probe.vs's fifth form. The builder of
 ;; the generation before folded nothing there, and the node's own fields answered nil.
+;; SELECTED BY THE CANDIDATES' OWN TEST, NOT BY SLOT (the landing lane, 2026-11-28): w5-idoor-cands keeps a binding's slot
+;; when its init is at the host class and w5-idoor-init? admits it; the same test here picks that binding's init, so the two
+;; vectors hold the same bindings in the same order with no compare between them. MEASURED before (CP33d's builder
+;; ecb3445af1235130, the compiler re-minted by 4e1d888718e303f1): the slot match `(= (-vnth cs j) (ir-bind-slot node i))`
+;; found no binding, inits was empty, d-emit-idoor's `(-vnth inits 0)` answered nil, and d-idoor-test's caller-trust
+;; folded `(call-arg init 0)` read address 28 — `out of bounds memory access` compiling toolchain/speed-probe.vs (`hex`),
+;; at a word that moved with unrelated loops of the form. cs stays a parameter: the emitters compare the two counts.
 (defn w5-idoor-inits [mb node env cs]
   (let [nb (nbinds node)]
     (loop [i 0 v (-vempty)]
       (if (< i nb)
         (recur (inc i) (let [init (bind-init node i)]
-                         (if (and (loop [j 0] (if (< j (-vcount cs)) (if (= (-vnth cs j) (ir-bind-slot node i)) true (recur (inc j))) false))
-                                  (w5-idoor-init? mb init env))
+                         (if (and (= (w5-init-mt init env) (w6-mt-host)) (w5-idoor-init? mb init env))
                            (-vconj v init) v)))
         v))))
 ;; the door's result class: the loop as it was, at the value walk's type unless a consumer set rt
@@ -11809,9 +11815,13 @@
 
 ;; rt: the loop's result class when a rung consumer set it (w5-loop-rung-mt: 0xF2 / 0xF3), else -1 — the value walk's own type
 (defn w5-emit-loop-value [mb node env] (w5-emit-loop-at mb node env -1))
+;; the door only when its inits answer every candidate (w5-idoor-inits): a count apart, the loop as it was — never a guard
+;; read from a candidate that has no init
 (defn w5-emit-loop-at [mb node env rt]
   (let [cs (w5-idoor-cands mb node env)]
-    (if (> (-vcount cs) 0) (w5-emit-idoor mb node env rt cs) (w5-emit-loop-at1 mb node env rt))))
+    (if (and (> (-vcount cs) 0) (= (-vcount (w5-idoor-inits mb node env cs)) (-vcount cs)))
+      (w5-emit-idoor mb node env rt cs)
+      (w5-emit-loop-at1 mb node env rt))))
 (defn w5-emit-loop-at1 [mb node env rt]
   (let [nb    (nbinds node)
         mts   (w5-loop-mts node env)

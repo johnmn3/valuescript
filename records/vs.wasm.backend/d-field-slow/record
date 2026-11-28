@@ -2,23 +2,30 @@ vs-record 1
 name vs.wasm.backend/d-field-slow
 source src/vs/wasm/backend.vs
 span sha256:d6f99104d110ae1649c977c77a1d68b8252362dac51a2e327f954b5d8b777355 490
-module fn fn.wasm sha256:29666ad38861727874213bf9637bc915f62bd091739a05740b258b3febcefeba 942 kind=1
-module clo-128391f284288fe4 clo-128391f284288fe4.wasm sha256:27e8f971e4aa177b089bd2cb1b747b93015c2e77cbc82ea1f131561a0c65f11c 525 kind=1 cid=clo-128391f284288fe4 capc=3 argc=1
+module fn fn.wasm sha256:02e314ef036bf57b6a083f7378e3f572f776b4ad4eed22a65752bd3e291f0e90 1311 kind=1
+module clo-128391f284288fe4 clo-128391f284288fe4.wasm sha256:15c00cc93d2b3fe5be92a7a3934fe0f8fba854e2c2de2d7e5b69ce41b766b520 574 kind=1 cid=clo-128391f284288fe4 capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/dsl-list1"
-leaf fn 1 "clo-128391f284288fe4"
-leaf fn 2 "vs.compiler-utils/form-range"
-leaf fn 3 "vs.compiler-utils/form-concat"
-leaf fn 4 "vs.jit-wasm/-wcoff"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit-wasm/wu-fi-d4"
-leaf fn 7 "vs.jit-wasm/wu-fi-d6"
-leaf fn 8 "vs.compiler-utils/form-conj"
-leaf fn 9 "vs.wasm.backend/callee"
-leaf fn 10 "vs.compiler-utils/dsl-list*"
-leaf clo-128391f284288fe4 0 "vs.wasm.backend/host-type"
-leaf clo-128391f284288fe4 1 "lookup-value"
-leaf clo-128391f284288fe4 2 "vs.wasm.backend/d-emit-as-boxed"
-leaf clo-128391f284288fe4 3 "vs.compiler-utils/pair-form"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "clo-128391f284288fe4"
+leaf fn 5 "vs.compiler-utils/form-range"
+leaf fn 6 "vs.compiler-utils/form-concat"
+leaf fn 7 "vs.jit-wasm/-wcoff"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.jit-wasm/wu-fi-d4"
+leaf fn 10 "vs.jit-wasm/wu-fi-d6"
+leaf fn 11 "vs.compiler-utils/form-conj"
+leaf fn 12 "vs.wasm.backend/callee"
+leaf fn 13 "vs.compiler-utils/dsl-list*"
+leaf clo-128391f284288fe4 0 "args"
+leaf clo-128391f284288fe4 1 "vs.jit-wasm/ir-get"
+leaf clo-128391f284288fe4 2 "vs.wasm.backend/host-type"
+leaf clo-128391f284288fe4 3 "lookup-value"
+leaf clo-128391f284288fe4 4 "vs.wasm.backend/d-emit-as-boxed"
+leaf clo-128391f284288fe4 5 "vs.compiler-utils/pair-form"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/dcall-form
 layout value
 minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

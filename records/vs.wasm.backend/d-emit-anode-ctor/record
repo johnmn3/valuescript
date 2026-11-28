@@ -3,7 +3,7 @@ name vs.wasm.backend/d-emit-anode-ctor
 source src/vs/wasm/backend.vs
 span sha256:e4ddf51928c1efc608dad3068c605d29db28c91fb81aad6f667439a63e8a2dd6 4465
 module fn fn.wasm sha256:ad3f47d0dd9a912bf44898f3d28d30d8cb65e7f14117f123143653f78fe6b8f9 9977 kind=1
-module clo-0fe0c13659810c1f clo-0fe0c13659810c1f.wasm sha256:a61c71560fda7de353a9ea07895965ec3ec71eeb43a54ec144f9fecbd3d34af3 419 kind=1 cid=clo-0fe0c13659810c1f capc=1 argc=1
+module clo-0fe0c13659810c1f clo-0fe0c13659810c1f.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-0fe0c13659810c1f capc=1 argc=1
 module clo-9a55c0f70c1d1628 clo-9a55c0f70c1d1628.wasm sha256:b6a8d8ca4fafb43d10a49229faba79adcb3369dbd6c6638ca0253bb19fd35bfc 423 kind=1 cid=clo-9a55c0f70c1d1628 capc=3 argc=1
 module clo-996ee3bf95fcc009 clo-996ee3bf95fcc009.wasm sha256:421e916a3fb754ffcafbf24bba9bf58a01a9bb0156ca0cfbf6bb66cce1d9aad8 398 kind=1 cid=clo-996ee3bf95fcc009 capc=3 argc=1
 module clo-cafd2caeceeffffc clo-cafd2caeceeffffc.wasm sha256:3d994a4216166421c4166129e0773e093827a0ca3cbe52560870ca8ebe0477c1 469 kind=1 cid=clo-cafd2caeceeffffc capc=3 argc=1
@@ -114,6 +114,8 @@ leaf fn 102 "vs.jit-wasm/emit-gap"
 leaf fn 103 "\x02:dsl-gap"
 leaf fn 104 "vs.core/rt-kvmap-own"
 leaf fn 105 "throw-error"
+leaf clo-0fe0c13659810c1f 0 "args"
+leaf clo-0fe0c13659810c1f 1 "vs.jit-wasm/ir-get"
 leaf clo-9a55c0f70c1d1628 0 "vs.wasm.backend/d-host-operand-c"
 leaf clo-996ee3bf95fcc009 0 "vs.wasm.backend/d-anode-push-fv"
 leaf clo-cafd2caeceeffffc 0 "vs.wasm.backend/d-host-operand-c"
@@ -130,6 +132,7 @@ leaf clo-3d4492793b8c000b 8 "vs.compiler-utils/dsl-list*"
 leaf clo-3d4492793b8c000b 9 "vs.wasm.backend/host-type"
 leaf clo-3d4492793b8c000b 10 "lookup-value"
 leaf clo-3d4492793b8c000b 11 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-anode-push-bool
