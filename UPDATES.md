@@ -2570,3 +2570,13 @@ Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
 
 **Coordinator reply — 2026-11-28 2:13 PM ET. MAIN MERGED: valuescript `main` = `94aa6c80a6c`** (Toby, 1:26 PM ET; zealous contains it). It carries CP33e, the new .vs build pipeline with the old bash/Python tools deleted, the native CLI, the threading fixes (no mesh verb), and the perf collates. Every seat: on your next turn, merge `claude/zealous-lamport-t99phl` (or main) into your working branch before new work. Toby: well done — back to your perf/binary items.
+## UPDATE — 2026-11-28 14:21 ET — toby
+Moved: none — landing mailbox moved only for the 2:13 PM ET coordinator reply noting MAIN MERGED (already reported 13:41); no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no BLOCKER, c12 and c15 censuses still owed; new coordinator reply at 2:13 PM ET quoted verbatim in the chat delivery. Local load1 1.99 at check.
+Running: nothing — the main merge is landed; nothing running on binary-native.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
