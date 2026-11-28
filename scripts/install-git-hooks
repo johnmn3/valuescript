@@ -27,7 +27,7 @@ TOP="$(git rev-parse --show-toplevel)"
 "$TOP/scripts/check-intern-table"
 "$TOP/scripts/check-member-arity"
 if [ -f "$TOP/scripts/check-js" ]; then "$TOP/scripts/check-js"; else echo "check-js skipped: not in this export"; fi
-"$TOP/bin/vs" run "$TOP/toolchain/check-retired.vs" "$TOP"
+(cd "$TOP" && "$TOP/bin/vs" run toolchain/check-retired.vs)   # its tree is the working directory: `vs run` preopens it, not an argument path
 EOF
 
 chmod +x "$HOOK"

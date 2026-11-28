@@ -54,3 +54,15 @@ src/vs/kernel/wasm/prelude-str.vs   model-migration P0: a kernel-dialect prelude
 ../docs/port-gap-closure/coordination/reports/vs2wat-cljc-spike-data/probes/kstratum.py  model-migration P0: the spike's probe of the kernel reader + compile_form exports
 src/vs/net/remote_atom.vs           U2 (John, 2026-11-26: "remote-atom is not how eve works"; the browser is a peer): deleted — a program opens a broker-rooted atom with vs.atom/at (eve.net.atom NetAtom) and uses the core's @ / swap! / reset!
 test/vs/net_remote_atom_test.vs     U2: retired with vs.net.remote-atom (its rows are broker_sim_rows.vs A3-A5 through vs.atom/at, U2)
+
+# The build tools' cutover (the landing lane, 2026-11-28; operator: "once you get all VS build flows working through the new
+# tools … you'll delete the old tools"). Each was compared with its .vs replacement over the same input before deletion
+# (specs/fold-fix/cohost-parfuse/LOG.md, CP33): linkstream 7,700 files byte-identical; write --forms 0 of 18,601; the
+# harvest 0 differences; the mint 0 differences. Every build step is a `vs build` verb (docs/procedure.md).
+toolchain/session-start.py           the cutover: THE SESSION's partition, caches, harvest and serve are toolchain/session-start.vs (vs.toolchain.session), run by `vs build`
+toolchain/mint-records               the cutover: the records mint is `vs build mint` (toolchain/vs-build.vs mint, vs.toolchain.mintplan)
+toolchain/pmint.py                   the cutover: the partitioned mint's planner and sessions are vs.toolchain.mintplan, run by `vs build mint --partition`
+toolchain/pmint2.py                  the cutover: plan2 / run2 / merge2 are `vs build plan2|tasks|mint --partition` and toolchain/merge2.vs
+toolchain/vs-build                   the cutover: `vs build` (toolchain/vs-build.vs build: the stale set's harvest, the kernel legs, the check, THE LINK, the land, the dev image)
+toolchain/eve-mint                   the cutover: `vs build eve-mint` (toolchain/vs-build.vs eve-mint, with EVE_MINT_RESUME)
+toolchain/eve-mint-par               the cutover: `vs build eve-mint-par` (toolchain/vs-build.vs eve-mint-par)
