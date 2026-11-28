@@ -48,3 +48,13 @@ java-static-load-lib/nan
 java-static-load-lib/fnan
 java-static-load-lib/width
 register-class-load-lib/registered
+;; 6. The vanilla shape museum's JVM shim (bench/museum/shim): stand-ins
+;;    for vs.core's alloc tracking and vs.net that the museum's .vs
+;;    probes call when ref.sh runs them on JVM Clojure for the reference
+;;    hash; their callers are .vs files, outside the gate paths.
+vs.core/start-alloc-tracking
+vs.core/stop-alloc-tracking
+vs.net/connect
+vs.net/read
+vs.net/write
+vs.net/close
