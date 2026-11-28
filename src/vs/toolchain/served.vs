@@ -121,6 +121,8 @@
   "served-stream records <records root> <stream dir> <tree root> [<srcs>]: the stream from eve's vendored records
    (records evestream), then files.sha256, namespaces, THE SHAPES and eve.vsrb -> 0"
   [vsdir rroot sdir sdir-label root srcs]
+  ;; evestream and bundle share each module's session form (records.vs sform-memo): set here, cleared at the end
+  (reset! r/sform-memo {})
   (r/evestream vsdir rroot sdir sdir-label srcs)
   (let [srcs (if (seq srcs) srcs (r/eve-order))
         [shas nss] (reduce (fn [[shas nss] src]
@@ -159,6 +161,7 @@
     (write-lines! (r/join-path sdir "shapes.vs") shape-lines)
     (r/write-bytes! (r/join-path sdir "shapes.forms") (cat* (str (count shape-lines)) "\n"))
     (r/bundle vsdir rroot (r/join-path sdir "eve.vsrb") (r/join-path sdir-label "eve.vsrb") names {:keep-order true :keep-drophc true})
+    (reset! r/sform-memo nil)
     (println (cat* "SERVED-STREAM: " sdir-label " · from records · files " (str (count srcs)) " · namespaces " (str (count nss))))
     0))
 
