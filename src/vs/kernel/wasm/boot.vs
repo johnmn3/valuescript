@@ -1542,6 +1542,26 @@
        (wasm/= (wasm/i32-load a :offset 4)
                (wasm/+ (wasm/+ (wasm/i32-load L :offset 36) (wasm/i32-load L :offset 40))
                        (wasm/- (wasm/i32-load L :offset 956) 1))))
+     ;; THE DEF'S MEMBER, ONCE (the inspector's profile, 2026-11-27 8:12 PM ET: a vs.thread program's pairlink spent 10 of
+     ;; 12 stack samples in $lk_shadow -> $st_member, ~200 s over 13,221 records — $lk_shadow ran $lk_nsname and
+     ;; $st_member for every arity-matching program def at EVERY call site, ~10^9 resolutions, while both depend on the
+     ;; def alone). Def i's answer — its name's member when the name is namespaced ($lk_nsname), else 0 — is kept in the
+     ;; side array at L+1000, 8,192 x 4 parallel to L+348's entries: 0 not yet resolved · 1 resolved to none · else the
+     ;; member. RULE 12: slot i is written (0) when def i is added ($lk_defadd) and read only for i < L+352's count, as
+     ;; $lk_defbit's map is; never zeroed whole. A link whose L made no array (a dedupe scratch, L+1000 = 0: its header is
+     ;; the cleared one) resolves as before, every call.
+     (wasm/defn- lk_defmember {:raw-memory true} [L i d]
+       (wasm/let [m 0 s 0 r 0]
+         (wasm/set! m (wasm/i32-load L :offset 1000))
+         (wasm/when (wasm/zero? m)
+           (wasm/return (wasm/if (lk_nsname d) (st_member L (wasm/+ d 24) (wasm/i32-load d :offset 16)) 0)))
+         (wasm/set! s (wasm/+ m (wasm/shl i 2)))
+         (wasm/set! r (wasm/i32-load s))
+         (wasm/when (wasm/= r 1) (wasm/return 0))
+         (wasm/when r (wasm/return r))
+         (wasm/set! r (wasm/if (lk_nsname d) (st_member L (wasm/+ d 24) (wasm/i32-load d :offset 16)) 0))
+         (wasm/i32-store s (wasm/if r r 1))
+         r))
      (wasm/defn- lk_shadow {:raw-memory true} [L e n dadp]
        (wasm/let [i 0 a 0 d 0 r 0 t 0 c 0 f 0 p 0 q 0 w 0]
          (wasm/set! p (wasm/i32-load L :offset 376))
@@ -1552,9 +1572,8 @@
              (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
              (wasm/set! d (wasm/i32-load a))
              (wasm/set! w (wasm/i32-load a :offset 8))
-             (wasm/when (wasm/bit-and (wasm/bit-and (wasm/bit-or (wasm/= w p) (wasm/= w q)) (lk_nsname d))
-                          (wasm/zero? (lk_self_def L a)))   ;; THE SELF TEST, above
-               (wasm/set! r (st_member L (wasm/+ d 24) (wasm/i32-load d :offset 16)))
+             (wasm/set! r (wasm/if (wasm/bit-or (wasm/= w p) (wasm/= w q)) (lk_defmember L i d) 0))
+             (wasm/when (wasm/bit-and (wasm/not= r 0) (wasm/zero? (lk_self_def L a)))   ;; THE SELF TEST, above
                (wasm/when r
                  (wasm/when (wasm/= (wasm/i32-load r :offset 8) e)
                    (wasm/when (wasm/not= w p)
@@ -3163,13 +3182,16 @@
          (put_s (wasm/+ d 1) (wasm/if (wasm/i32-load L :offset 624) (lk_orig L k) k))))
      ;; a program fn def: [name leaf, funcidx, arity] — and its per-var opt-out bit $r (D9-16, $lk_defbit)
      (wasm/defn- lk_defadd {:return :none :raw-memory true} [L name fi n r]
-       (wasm/let [a 0]
+       (wasm/let [a 0 m 0]
          (wasm/when (wasm/>=u (wasm/i32-load L :offset 352) 8192) (die 115))
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* (wasm/i32-load L :offset 352) 12)))
          (wasm/i32-store a name)
          (wasm/i32-store a fi :offset 4)
          (wasm/i32-store a n :offset 8)
          (lk_defbit L (wasm/i32-load L :offset 352) r)
+         ;; THE DEF'S MEMBER, ONCE ($lk_defmember): def i's slot written unresolved as the def is added (rule 12)
+         (wasm/set! m (wasm/i32-load L :offset 1000))
+         (wasm/when m (wasm/i32-store (wasm/+ m (wasm/shl (wasm/i32-load L :offset 352) 2)) 0))
          (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 352) 1) :offset 352)
          ;; the test prelude's summary — a 0-arity def whose name ends `-vs-test-summary` — the driver's last call
          (wasm/when (wasm/bit-and (wasm/zero? n) (wasm/>=u (wasm/i32-load name :offset 16) 16))
@@ -12946,6 +12968,7 @@
          (wasm/i32-store L (lk_alloc L 98304) :offset 348)   ;; fn defs: 8192 x 12 (the corpus links ~4,100 since the compiler + WAT collation; past 4,096 since the A5+A2 collation + the UP1 bodies lane, and with UP1 C6 + D1)
          (wasm/i32-store L (lk_alloc L 8192) :offset 1016)   ;; D9-16 / D10-59: their per-var opt-out BYTES, 8192 x 1 B (each written as its def is added, $lk_defbit)
          (wasm/i32-store L 0 :offset 1020)   ;; D9-16: opted sites left `:direct` ($lk_optdirect's count)
+         (wasm/i32-store L (lk_alloc L 32768) :offset 1000)   ;; their members, resolved once: 8192 x 4 ($lk_defmember; each slot written as its def is added)
          (wasm/i32-store L (lk_alloc L 32768) :offset 356)   ;; canonical leaves: 8192 x 4
          (wasm/i32-store L (lk_alloc L 512) :offset 600)   ;; measurement: 64 x (typeid, count) of the non-leaf heap constants
          (wasm/i32-store L (lk_alloc L 1024) :offset 104)   ;; §5.9 the walk's block X

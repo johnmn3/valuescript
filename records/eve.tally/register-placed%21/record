@@ -3,7 +3,7 @@ name eve.tally/register-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:7862d9109b10ec0d722a91a75b891dff908bd0056a9dc341f43df645a23a6166 1183
 module meta meta.wasm sha256:47fefe00fd4fa3a33f46a2f7406cdcfbef960d44bc2660e7092994cb656a7d93 1664 kind=0
-module fn fn.wasm sha256:96bac91f159f09279f0b774cbe4febcecbb90f4282231969fb52eff281902076 3907 kind=1 arity=68
+module fn fn.wasm sha256:3e8b5b339e856774b3554e1411caeb186be5ead0195f1f9bab530ca0cf3c3402 3955 kind=1 arity=68
 leaf meta 0 "eve.tally/register-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,4 +76,4 @@ leaf fn 49 "clo-f71affa6c6a6e7c2"
 leaf fn 50 "vs.core/prog-h-state-swap-stmt2"
 inline eve.deftype-proto.alloc/domain-root
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

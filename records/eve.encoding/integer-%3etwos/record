@@ -3,7 +3,7 @@ name eve.encoding/integer->twos
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:420181ae105387179bcfb9c06e580fb441c4cbcd4765a9dce1ec435d8813d480 330
 module meta meta.wasm sha256:8c9517aeec7d326ecc9366fc663e5ef9ae85de0b175727581a7d7e1fc17e6f18 858 kind=0
-module fn fn.wasm sha256:6342b7be05332caba61ec625dd063af1c80bfbc7f84026b8f062ca2a27ffeeac 1444 kind=1 arity=65
+module fn fn.wasm sha256:eab0331a2b5d11ece8b7acc07fd3981ed62077af2c6e701fcb0617714686437b 1481 kind=1 arity=65
 leaf meta 0 "eve.encoding/integer->twos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "cons"
 leaf fn 10 "vec"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

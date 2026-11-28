@@ -3,7 +3,7 @@ name eve.set/collect-hamt-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:6b176fcc5da4520b1b5e863a35b41221217d0c30492ec5301f22c4d38f54c0b4 565
 module meta meta.wasm sha256:58f6970d5ac35269701ec7e50b46e3ba837b92d3189d4ba5b463ee7441bf9df3 888 kind=0
-module fn fn.wasm sha256:45299e146fd4594e2e6ba01d5a28aa0511ee5cfd0d272189a10dcf6c766acb53 11305 kind=1 arity=67
+module fn fn.wasm sha256:f21a49f3e867f853dcb6ba5a19dc1a756197823aee9ae872e7989c29183d5227 11208 kind=1 arity=67
 leaf meta 0 "eve.set/collect-hamt-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,19 +36,19 @@ leaf fn 10 "mmap/u8"
 leaf fn 11 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 12 "eve.set/NODE_TYPE_BITMAP"
 leaf fn 13 "=="
-leaf fn 14 "vs.core/num-bnot"
-leaf fn 15 "mmap/load-i32"
-leaf fn 16 "mmap/i32"
-leaf fn 17 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 18 "vs.core/num-long"
-leaf fn 19 "vs.core/num-sub"
-leaf fn 20 "vs.core/num-ulong"
-leaf fn 21 "vs.core/num-lt"
-leaf fn 22 "eve.set/NODE_HEADER_SIZE"
+leaf fn 14 "mmap/load-i32"
+leaf fn 15 "mmap/i32"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 17 "vs.core/num-long"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.core/num-ulong"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "eve.set/NODE_HEADER_SIZE"
+leaf fn 22 "vs.core/num-bnot"
 leaf fn 23 "eve.set/collect-hamt-offsets"
 leaf fn 24 "vs.core/num-inc"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

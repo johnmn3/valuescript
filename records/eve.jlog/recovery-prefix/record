@@ -3,7 +3,7 @@ name eve.jlog/recovery-prefix
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d7fbad44d594678893d230c42b879e0d4e25a64f714386d4bf6100d421884e3c 842
 module meta meta.wasm sha256:11a17024d3a3d0336b93d4297fde9257e84b499fd65c6d0041705a03dec58b13 962 kind=0
-module fn fn.wasm sha256:4566151ea7d5590d56f00beebb4c8e66d7f33e873ab609757eebcb9767aae8f0 1644 kind=1 arity=65
+module fn fn.wasm sha256:5fff3b0bf109d1596a603d5a8f7dc19a07bd8e1ee40029f146c64ef288c809fb 1681 kind=1 arity=65
 leaf meta 0 "eve.jlog/recovery-prefix"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 20 "cons"
 inline eve.int32/i32
 inline eve.jlog/read-record
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

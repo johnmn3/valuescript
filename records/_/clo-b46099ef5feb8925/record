@@ -2,7 +2,7 @@ vs-record 1
 name clo-b46099ef5feb8925
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
-module clo-b46099ef5feb8925 clo-b46099ef5feb8925.wasm sha256:647cb96bdc7783de774327d495f97d91d179788f3015b1205672a72bb0cb60f7 995 kind=1 cid=clo-b46099ef5feb8925 capc=0 argc=2 arity=66
+module clo-b46099ef5feb8925 clo-b46099ef5feb8925.wasm sha256:3e97b37b0e9a7b5ea37051ac7661ce77ddeed20c84baa77d26377887ae9a293f 1019 kind=1 cid=clo-b46099ef5feb8925 capc=0 argc=2 arity=66
 leaf clo-b46099ef5feb8925 0 "\x02:state"
 leaf clo-b46099ef5feb8925 1 "get"
 leaf clo-b46099ef5feb8925 2 "deref"
@@ -16,4 +16,4 @@ leaf clo-b46099ef5feb8925 9 "vs.interop/invoke"
 leaf clo-b46099ef5feb8925 10 "java.util.AbstractMap/-put!"
 leaf clo-b46099ef5feb8925 11 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

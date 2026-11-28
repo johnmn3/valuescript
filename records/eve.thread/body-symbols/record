@@ -3,7 +3,7 @@ name eve.thread/body-symbols
 source vendor/eve/src/eve/thread.cljc
 span sha256:8670a110fcff85f316dad80db5db9b0b6a3e9f51c79478b2a7ff81a39a6edd27 76
 module meta meta.wasm sha256:661cfbd65921557a31ed7ee17c07cbd48bf78055a8fa7dd3ef14aee5127ece76 783 kind=0
-module fn fn.wasm sha256:d2d5320b0232d3058d057fc9f4de6f5ef50069e350bff5e96c700323fc1ca3c3 535 kind=1 arity=65
+module fn fn.wasm sha256:e12f1373e9fb014cb3c29dd1e054ccc50eb96d7710c7b07aa61c2a1fc5acc5de 543 kind=1 arity=65
 leaf meta 0 "eve.thread/body-symbols"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 4 "tree-seq"
 leaf fn 5 "filter"
 leaf fn 6 "set"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

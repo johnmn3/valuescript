@@ -3,7 +3,7 @@ name java.util.Collections/-write-all!
 source src/java/util/Collections.vs
 span sha256:60bb49b55b92883da0f5c58f372a12e645dc092196ba3b56d065df7959bf06c5 206
 order 1000000
-module fn fn.wasm sha256:bfdb8a72618f700b5c805576901221c6e164f7fe72b2481fe37d5a45a7020335 2157 kind=1 arity=66
+module fn fn.wasm sha256:82b8b0a1bd33bfdd438c17b87743cd7045661e0753299cc633b59e504e06986d 2181 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -36,4 +36,4 @@ leaf fn 28 "second"
 leaf fn 29 "vs.interop/invoke"
 leaf fn 30 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -6,4 +6,4 @@ module fn fn.wasm sha256:5bc9fc7f8fc366f41b8ad9a178410ebbea253264a2a0cf112736f56
 leaf fn 0 "vs.analyzer-scope/sc-fn?"
 leaf fn 1 "vs.analyzer-scope/sc-parent"
 layout value
-minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

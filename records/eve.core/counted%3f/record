@@ -5,7 +5,7 @@ span sha256:3714f194efed0fddf8295cd046556b5c5de5d70ab5b057e26edada2bc12ec0b7 74
 module meta meta.wasm sha256:0421576f2ae8b843b98c162f3eab259c3205e3babbf714f0ccefc81a95950d73 706 kind=0
 module value value.wasm sha256:c2ad2fbf2aa26626972892911a5b35403005eeb85e61253a2a8c12b39dcdbd36 469 kind=2
 module meta.1 meta.1.wasm sha256:cc76ae9b7d75a2a5328c5eed5015e992902401e27d723d6dd6ac5c8aa0ce8464 683 kind=0
-module fn fn.wasm sha256:899e0c2e6936d989166c3942cd4a90651f9bc7a514b0789ce0f2409a698cf51f 2956 kind=1 arity=65
+module fn fn.wasm sha256:e875297d4db4b1be1d7d3560d7d408914111c1f31c79f560d80997b0ec3a9507 2980 kind=1 arity=65
 leaf meta 0 "eve.core/counted?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ leaf fn 36 "default"
 leaf fn 37 "rest"
 inline eve.core/ICounted--vs-sat?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

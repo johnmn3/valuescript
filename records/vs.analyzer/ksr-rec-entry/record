@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ksr-rec-entry
+source src/vs/analyzer.vs
+span sha256:7b92f0c0cc48c6b47d7efe2023f86b90fb04cbf08c564253718e835229cf9a54 262
+module fn fn.wasm sha256:1f9b6586b46a7c11eabff208cbe66a22f0242fd4bf20a44f3e8092fc93c7f9f7 1162 kind=1
+leaf fn 0 "vs.analyzer/ksr-recs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

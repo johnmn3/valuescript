@@ -3,7 +3,7 @@ name eve.types/plain-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:2cc2578c428983ed9c9a727113a0e92b1f98ee7e953b245eb490444c5a4bbabd 415
 module meta meta.wasm sha256:38f632661debab681539cb8751367d67d13ff721f3820c1cb240c832846ddd83 897 kind=0
-module fn fn.wasm sha256:9622ad9e2ff5728397a70ecad234e3afdcad05ba96597579cc6d149ea70a0fce 1557 kind=1 arity=68
+module fn fn.wasm sha256:e3fcf0c288f97f14798fde4b58da5a24d9eaed8e17624f411671f294c868b2fe 1605 kind=1 arity=68
 leaf meta 0 "eve.types/plain-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 20 "resolve"
 leaf fn 21 "\x01defmethod"
 inline eve.deftype-proto.sio/print-method-form
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

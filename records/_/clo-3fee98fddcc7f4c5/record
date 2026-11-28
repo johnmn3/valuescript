@@ -2,7 +2,7 @@ vs-record 1
 name clo-3fee98fddcc7f4c5
 source src/java/lang/Object.vs
 span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
-module clo-3fee98fddcc7f4c5 clo-3fee98fddcc7f4c5.wasm sha256:d2c5ed2cffc1c5fe430818cfee9711cc08c86b4ea6ebe3e843211268bd2aa394 940 kind=1 cid=clo-3fee98fddcc7f4c5 capc=0 argc=2 arity=66
+module clo-3fee98fddcc7f4c5 clo-3fee98fddcc7f4c5.wasm sha256:bf6b5a1807cfcdaa43e569ceddcaf0fed07b67fbba4fdc89833fe0d5adb663e5 964 kind=1 cid=clo-3fee98fddcc7f4c5 capc=0 argc=2 arity=66
 leaf clo-3fee98fddcc7f4c5 0 "\x02:name"
 leaf clo-3fee98fddcc7f4c5 1 "get"
 leaf clo-3fee98fddcc7f4c5 2 "values-equal"
@@ -11,4 +11,4 @@ leaf clo-3fee98fddcc7f4c5 4 "empty?"
 leaf clo-3fee98fddcc7f4c5 5 "first"
 leaf clo-3fee98fddcc7f4c5 6 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

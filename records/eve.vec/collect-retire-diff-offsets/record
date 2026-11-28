@@ -5,7 +5,7 @@ span sha256:d6b358bd485ef29657d82c5afde4988328a4296a0ee932e5efddccae39d840a0 226
 module meta meta.wasm sha256:f0760309defbcf9c9623633ad495bf7c38311d57a70da6d6cf79d23e4904188f 1294 kind=0
 module value value.wasm sha256:12a645d22f3afe08464edcfd0ca0e833c6d3a3de7c3eb31f4f100804edd5a9f3 487 kind=2
 module meta.1 meta.1.wasm sha256:4f5b895b88c8c9aa22218147ca4ef10ec748d1c3b94a997e6ce6d07d3f434a44 722 kind=0
-module fn fn.wasm sha256:c8d2d751745e13f844d8be92b4359a2a48ad6b72d61786e0ed48355c20c70700 7057 kind=1 arity=66
+module fn fn.wasm sha256:3597bc7e230aec705e36d928a7f47109771e3804d80ba2afde1f6a78648ec84e 7142 kind=1 arity=66
 leaf meta 0 "eve.vec/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,4 +83,4 @@ inline eve.vec/last-leaf
 inline eve.vec/live-offsets
 inline eve.vec/node-get
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

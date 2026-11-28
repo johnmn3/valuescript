@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ksr-slot-idx
+source src/vs/analyzer.vs
+span sha256:b4ef0657e049d396420693e9e3bdb414545a47f60ca92053cebb4a0bc94709ac 178
+module fn fn.wasm sha256:86f76c177d515189dae0cc7a30cb735f7b8e695654db0d30bdcda69331870f15 935 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/mx="
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,26 @@
+start 5:16:28 PM
+ 22:16:28 up 10:14,  0 user,  load average: 0.85, 0.98, 0.99
+=== same-pair gate 1
+compile by new (7f54f5677572151f): 5.27 s (speed-probe-419230d988c03f5c.wasm)
+compile by previous: the new pair's bytes (the same pair)
+run 1 new: 27.30 s
+run 1 previous: 27.00 s
+run 2 new: 27.10 s
+run 2 previous: 26.61 s
+run 3 new: 28.08 s
+run 3 previous: 26.63 s
+SPEED-GATE: new 7f54f5677572151f 27.10 s · previous 7f54f5677572151f 26.61 s · ratio 1.02 (tolerance 1.034) -> PASS
+gate 1 rc=0
+=== same-pair gate 2
+compile by new (7f54f5677572151f): 0.09 s (speed-probe-419230d988c03f5c.wasm)
+compile by previous: the new pair's bytes (the same pair)
+run 1 new: 26.41 s
+run 1 previous: 27.50 s
+run 2 new: 27.48 s
+run 2 previous: 26.15 s
+run 3 new: 27.07 s
+run 3 previous: 27.09 s
+SPEED-GATE: new 7f54f5677572151f 26.41 s · previous 7f54f5677572151f 26.15 s · ratio 1.01 (tolerance 1.034) -> PASS
+gate 2 rc=0
+ 22:21:58 up 10:19,  0 user,  load average: 1.00, 1.00, 1.00
+end 5:21:58 PM

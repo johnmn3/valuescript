@@ -1,0 +1,12 @@
+vs-record 1
+name clo-6916237a541ace02
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
+module clo-6916237a541ace02 clo-6916237a541ace02.wasm sha256:47d26400cc0b6345d9d57c338f2e1b144a6c711cb62af27c5305f56b331ea8fc 1528 kind=1 cid=clo-6916237a541ace02 capc=1 argc=2 arity=67
+leaf clo-6916237a541ace02 0 "vs.core/char-count"
+leaf clo-6916237a541ace02 1 "vs.core/rt-lng-bits"
+leaf clo-6916237a541ace02 2 "nth"
+leaf clo-6916237a541ace02 3 "reduced?"
+leaf clo-6916237a541ace02 4 "vs.core/num-inc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

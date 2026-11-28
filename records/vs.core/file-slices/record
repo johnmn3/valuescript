@@ -3,7 +3,7 @@ name vs.core/file-slices
 source src/vs/core.vs
 span sha256:025914d2937e3360de9c75012fabbb067e9683eba2dcfaf6004df129c1fe0109 1762
 module fn fn.wasm sha256:7af97fced3e0e608bb24609222cba7c743656b32aa5d6d058de511d75b66d44f 796 kind=1
-module clo-74d37bc1af1e08ee clo-74d37bc1af1e08ee.wasm sha256:2f78dab28b195769512060d8b6f6712d615a1a9f04238386b80f839f237b4362 3439 kind=1 cid=clo-74d37bc1af1e08ee capc=4 argc=0
+module clo-74d37bc1af1e08ee clo-74d37bc1af1e08ee.wasm sha256:eca90b107c98a69812b720180701d6bf8a75a17df9b7ad0650d625512353b06e 3513 kind=1 cid=clo-74d37bc1af1e08ee capc=4 argc=0
 module clo-aa10acbb30ad6691 clo-aa10acbb30ad6691.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-aa10acbb30ad6691 capc=1 argc=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/prog--nth--2"
@@ -46,4 +46,4 @@ inline vs.core/prog--quot--2
 inline vs.core/prog--vector--1
 inline vs.core/prog--vector--3
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,714580cf40b6f852897019686602fb4a07018e42f17b52897a389b304b027250,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

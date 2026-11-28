@@ -3,7 +3,7 @@ name eve.hamt-util/mask-hash
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:ac211a5573b21302d5a4638bbf74b986e1caf0c28bcd39574a2d91ac01a717b9 294
 module meta meta.wasm sha256:5decdddac250e60961628416cc10f0902e4db6695adce69d9e81fbe976b280de 1159 kind=0
-module fn fn.wasm sha256:61d2da034cb1b0ba923821cd06288db7100e0a23755f3e8954bd9fe78bfb406a 1257 kind=1 arity=66
+module fn fn.wasm sha256:95aeb5f6251ef164acfc4a01fce584b8ee1ed0e5412f6e93ddab51cc5b18f1fa 1294 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/mask-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 1 "vs.core/num-ulong"
 leaf fn 2 "vs.core/num-long"
 inline eve.int32/ushr
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

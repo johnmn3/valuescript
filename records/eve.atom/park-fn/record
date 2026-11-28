@@ -43,4 +43,4 @@ leaf fn 2 "identity"
 leaf fn 3 "\x02:retire-q"
 leaf fn 4 "clo-61b21bdda7b8cc83"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

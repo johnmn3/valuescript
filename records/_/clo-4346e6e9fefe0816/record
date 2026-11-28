@@ -6,4 +6,4 @@ module clo-4346e6e9fefe0816 clo-4346e6e9fefe0816.wasm sha256:837a4938f429752bca8
 leaf clo-4346e6e9fefe0816 0 "count"
 leaf clo-4346e6e9fefe0816 1 "nth"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

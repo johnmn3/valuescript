@@ -3,7 +3,7 @@ name eve.atom/jlog-commit!
 source vendor/eve/src/eve/atom.cljc
 span sha256:affb6fff911bb45295c9cb5e4109792af4bff74dc1f27918a8aca4ea5c4aba1a 2119
 module meta meta.wasm sha256:11e8e668d64afe7b750856de04f2ac6660828dba294b42d5f1d90fd445fa9574 1395 kind=0
-module fn fn.wasm sha256:c215ddf936ba08a101cc10fd07fee73d95018adec693fdd46c1e5e512de7bb8e 33519 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:257aeb21dd294130e697b8ad8fd414e2ee789bcc0c6b11ba37218f067bf57b9d 33867 kind=1 arity=71 rest=1
 leaf meta 0 "eve.atom/jlog-commit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -131,4 +131,4 @@ inline eve.jlog/encode-commit-body
 inline eve.mem/-load-i32
 inline eve.tally/drop-root!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

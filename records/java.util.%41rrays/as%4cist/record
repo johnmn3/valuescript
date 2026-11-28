@@ -3,7 +3,7 @@ name java.util.Arrays/asList
 source src/java/util/Arrays.vs
 span sha256:b15bb0f957ab602fcdf0441feb8c775f72d8ad384f5e33ddb815bc815244863e 348
 order 1000000
-module fn fn.wasm sha256:435b3e8bd8be77e6104dc9bc84ebd85b07922c2f77c2f0bd1e66710093e59e43 1388 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:84c4679689361e1ec879adf2ec6a524a1112011d8e5faa8448c723accf31d32a 1412 kind=1 arity=65 rest=1
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
 leaf fn 2 "first"
@@ -25,4 +25,4 @@ leaf fn 17 "\x02:vs-type"
 leaf fn 18 "java.util.Arrays$ArrayList"
 leaf fn 19 "assoc"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

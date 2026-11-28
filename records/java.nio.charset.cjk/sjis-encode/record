@@ -3,7 +3,7 @@ name java.nio.charset.cjk/sjis-encode
 source src/java/nio/charset/cjk.vs
 span sha256:0109d88c1cf4ae4667ae0a3a9a84f1abe62e29d520b4023f8d8f15a656ecd099 620
 order 1000000
-module fn fn.wasm sha256:d27df9832023f739aa8017d540b3532582993dee11a2ec67418cec6d70bdf23d 627 kind=1 arity=65
+module fn fn.wasm sha256:cd0121c2109e4051a2aa1a02f7b14a004a06d216797cb77f119e196d97f4b718 635 kind=1 arity=65
 leaf fn 0 "bytes"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-0f173119e764ad14"
@@ -13,4 +13,4 @@ leaf fn 5 "mapv"
 leaf fn 6 "map"
 leaf fn 7 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

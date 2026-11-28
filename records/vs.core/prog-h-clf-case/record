@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-case
 source src/vs/core.vs
 span sha256:860d8afc1e78ff85e14c86e22dbcd41d544b1fe1116c9c97730c9664fe65d48b 874
-module fn fn.wasm sha256:1b91206aba76eb24e091ff52f0628d43302abc727f66eca52f655a5d4a446822 2257 kind=1
+module fn fn.wasm sha256:a41646bf126685e6763525f5a560980848142600c247a23777c21a777835b448 2294 kind=1
 leaf fn 0 "vs.core/prog-h-cs-case"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-strlen"
@@ -11,4 +11,4 @@ leaf fn 4 "vs.core/rt-char-code"
 leaf fn 5 "less-or-equal"
 leaf fn 6 "vs.core/rt-scat"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

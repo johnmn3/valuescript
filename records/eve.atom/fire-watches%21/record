@@ -3,7 +3,7 @@ name eve.atom/fire-watches!
 source vendor/eve/src/eve/atom.cljc
 span sha256:6c436810e5600daff263dcc2d79ad1dd26b81521eebfed8b711640ad1ddb8854 241
 module meta meta.wasm sha256:2106cc638b685494c3e68f73b3f03aa80d9cbb758fb37f608a24f2069281f458 973 kind=0
-module fn fn.wasm sha256:205791f939acc6039b6daa7ff20223ebe4ff9317d04be54b43e8fd736e59b6c0 842 kind=1 arity=68
+module fn fn.wasm sha256:b81af613dda6222257f0a84662a4f3a481991fcbab4ccef2812b6a3c19945303 866 kind=1 arity=68
 leaf meta 0 "eve.atom/fire-watches!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 2 "nth"
 leaf fn 3 "apply"
 leaf fn 4 "next"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

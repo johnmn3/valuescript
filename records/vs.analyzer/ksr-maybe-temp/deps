@@ -1,0 +1,10 @@
+form-list?
+form-map?
+form-vector?
+vs.analyzer/accumulator-2
+vs.analyzer/form-set?
+vs.analyzer/ksr-temp!
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-push
+vs.macros/defn-core
+vs.macros/or-core

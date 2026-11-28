@@ -3,7 +3,7 @@ name vs.interop/-nth-method
 source src/vs/interop.vs
 span sha256:1a7468d354c1cc1a8498a220b55f88ccb70daae952f53b426124288798eee184 127
 order 1000000
-module fn fn.wasm sha256:c60abb7057e3d36ecb462765f68f1646be3d447b851a57fac8724b6a99947073 1069 kind=1 arity=65
+module fn fn.wasm sha256:32944e2a3d79c22da7a7dcf804e560c1a84a15cffb8ad042cd054840742eba7e 1093 kind=1 arity=65
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.Indexed"
 leaf fn 2 "values-equal"
@@ -14,4 +14,4 @@ leaf fn 6 "rest"
 leaf fn 7 "nth"
 leaf fn 8 "vs.interop/-own-method"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-len-0
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:48f1b091dcd5482250c17044e613bfdd6a2ed0d0fc031c38836a7a33e32418a1 116
 module meta meta.wasm sha256:6af08a5f0eac6f5c9acd559b75043f40a11a8cc9470ee46d48785265487b9aaa 766 kind=0
-module fn fn.wasm sha256:4fda2f91b132b7704b4ba88eee138c93640511ac75bf0bdeb43d89b94a6ef71c 24290 kind=1 arity=64
+module fn fn.wasm sha256:2f9a58de3f076b0d91d478d52bf7b99d64e775183287ace312ecd527dc123117 31318 kind=1 arity=64
 leaf meta 0 "eve.hamt-util/xxh3-len-0"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 11 "eve.hamt-util/xxh64-avalanche"
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

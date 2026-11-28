@@ -3,7 +3,7 @@ name eve.core/IPrintWithWriter--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:53416717313ef7a3da7a0e1c9243fa7655e0a62183b8d60aa5756c17f4cc06fe 59
 order 1000000
-module fn fn.wasm sha256:b93c51905537a7801d47647ba9eca96fecbe364ac475cac94bf0a1586f7819f0 2854 kind=1 arity=65
+module fn fn.wasm sha256:a0254a01cb5b25de1a391ce277dae174562a3df506dbb1b48ce2c08d7e18f5df 2878 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

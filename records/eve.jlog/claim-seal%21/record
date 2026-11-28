@@ -3,7 +3,7 @@ name eve.jlog/claim-seal!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:14f2c852d2f75ef7cec1a26595463351872a77bca96f90ae51799ef0dd23b41d 346
 module meta meta.wasm sha256:bf85696e9f87ded3c1b395a20c73f30ed9b097ff389cf0c77a7c7be95215d78d 953 kind=0
-module fn fn.wasm sha256:7488da6c8e5929766c23c2afc3714bfc7944eaaec6061e512492fca5491cd071 3304 kind=1 arity=67
+module fn fn.wasm sha256:bdfdf2f1d8f7c6c5beda0014f202df85e318aaa687b717b2e89eb86cd4047924 3157 kind=1 arity=67
 leaf meta 0 "eve.jlog/claim-seal!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ inline eve.jlog/owner-word
 inline eve.jlog/sowner-off
 inline eve.mem/-cas-i32!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

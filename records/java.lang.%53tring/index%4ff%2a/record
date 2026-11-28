@@ -3,8 +3,8 @@ name java.lang.String/indexOf*
 source src/java/lang/String.vs
 span sha256:592951024c2ea4dc710c7972843fe8f15a61aca704b1031033cc1fb6bdcbac06 147
 order 1000000
-module fn fn.wasm sha256:2b9efa39cf00256ef7c29cbfb535bc0ee05d4cfc7a0d8987adb27dc1533af290 3545 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:cde0e1b8a5c89bbcedb9639da851d0d0c71f1598e1706a6b0b2adfe7a3f24f38 3713 kind=1 arity=67
+module fn fn.wasm sha256:9330adace1219b97081f2a55ce051e3c26ac0734b8d037a3f3dddad1650793b2 3569 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:140174c4c13a06c117295e19ed6094fc8f2fa1576b44115ef765bd0279a4a95b 3761 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "number?"
 leaf fn 2 "char"
@@ -74,4 +74,4 @@ leaf fn.1 31 "count"
 leaf fn.1 32 "nth"
 leaf fn.1 33 "values-not-equal"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

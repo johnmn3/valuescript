@@ -3,7 +3,7 @@ name eve.deftype-proto.data/eve-slab-value?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:e4e2d9e140412644a71a823dd29ac63852a5480931f86fb3f404001efc8e5264 182
 module meta meta.wasm sha256:cf6173cbaf5dc0348e8b45772a9412403c3affb6383e24ec7d8a5e77528daf6e 910 kind=0
-module fn fn.wasm sha256:58e65355e33fb1da0b37d45adc65d500af978f3bd8b0e30df23f309d4a1f3272 5089 kind=1 arity=65
+module fn fn.wasm sha256:ce6881e2601b1e0c567201c1290a94aad8f9a79647b72e88d77a1d7204c3fc6d 5137 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/eve-slab-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/IEveRoot--vs-sat?
 inline eve.deftype-proto.data/IEveSio--vs-sat?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

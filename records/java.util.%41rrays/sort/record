@@ -3,8 +3,8 @@ name java.util.Arrays/sort
 source src/java/util/Arrays.vs
 span sha256:68b4d8360e010719fbe1106451b4c5849eb01c18e762b1651fdcdf364871f366 268
 order 1000000
-module fn fn.wasm sha256:543bc960e08ccf01cd88d6c6e19d198c655a6cf7bb15f630a70ddff9546f5ef0 1580 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:5e2638df86687eee391f3e42b4beb9e10bbe8032ceb070abb6f3baec7bb09275 1605 kind=1 arity=66
+module fn fn.wasm sha256:452593a664707a7da6587cd7be71614fb61b2f1b1ef7adaa0f99de2a511fe28a 1604 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:3574625cb44df7b350b20dc2220a07c6fcb4f275e5966bf2a7345597d09c097b 1629 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:494b1b02bd9561e1efeb172fa1f9650ffa12edb4a20464e22a794b74a85541f4 541 kind=1 arity=67
 module fn.3 fn.3.wasm sha256:a31b2e521699d3100942058d89946e8bb01803552ac93d6578858ef6c85dbbc8 599 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
@@ -52,4 +52,4 @@ leaf fn.1 20 "next"
 leaf fn.2 0 "java.util.Arrays/-sort-array"
 leaf fn.3 0 "java.util.Arrays/-sort-array"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

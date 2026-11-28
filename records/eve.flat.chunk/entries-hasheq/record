@@ -3,7 +3,7 @@ name eve.flat.chunk/entries-hasheq
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4f3a44b6bbdf7aa2d63588ecbb40794b6fcb4830138eec3f190ab9cdffaa874b 67
 module meta meta.wasm sha256:955a56725c28dab1583e0cb3509da8095228cb8ae468d63d73dc14fadb18ffbd 870 kind=0
-module fn fn.wasm sha256:ccdb6099964d4d6b246e1480d23bf44f74f911d1c6c98b21a32acccfd1edf1a3 555 kind=1 arity=65
+module fn fn.wasm sha256:7bb33d37d3a8143b3a533d7e69519cbd4324309ff97ce2965763a65d7e840398 580 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/entries-hasheq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 0 "eve.flat.chunk/-entries"
 leaf fn 1 "eve.flat.chunk/entries-hasheq-of"
 leaf fn 2 "vs.core/num-ulong"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

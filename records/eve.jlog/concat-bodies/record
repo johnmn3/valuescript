@@ -3,7 +3,7 @@ name eve.jlog/concat-bodies
 source vendor/eve/src/eve/jlog.cljc
 span sha256:0f7c23310f20423c4f8e6dafd49b18db4ec31fccd51e2adef7d6248f6ebaffbc 328
 module meta meta.wasm sha256:5f038fa2158ee30e49c468b180076cb3bf222a18f0dd082b717f207918d17ae6 783 kind=0
-module fn fn.wasm sha256:54561c89ecb84ae3da7ba46084562bf4db022d16e29a9b971af0eb5e10a2afd4 1735 kind=1 arity=65
+module fn fn.wasm sha256:cce01399e8b6a05e1385edb4aae0250242b4174c0c379a32bd24924c98ef9cd3 1772 kind=1 arity=65
 leaf meta 0 "eve.jlog/concat-bodies"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 16 "vs.core/rt-drop-own"
 leaf fn 17 "next"
 inline eve.encoding/arraycopy
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

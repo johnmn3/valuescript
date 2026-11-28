@@ -3,7 +3,7 @@ name vaeve.thread/deftask
 source vendor/eve/src/eve/thread.cljc
 span sha256:dad31130368d4a5dedc41b5d4800956f8c00506fdb9d612df1c0d9165061d64b 292
 order 1
-module fn fn.wasm sha256:3fde14e25795dbc825f602d6f810c64f4605aaaad2ffd8daca1d65b226829271 845 kind=1 arity=68
+module fn fn.wasm sha256:802d43661a074ae39b433027e483004aa72ce79ba404aede89eaf824b1b81443 885 kind=1 arity=68
 leaf fn 0 "\x01do"
 leaf fn 1 "list"
 leaf fn 2 "\x01clojure.core\x00defn"
@@ -14,4 +14,4 @@ leaf fn 6 "\x01eve.thread-host\x00var-symbol"
 leaf fn 7 "\x01var"
 leaf fn 8 "eve.thread.task/form-hash"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

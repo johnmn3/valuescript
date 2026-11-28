@@ -15,8 +15,7 @@ b0+507 2 6 51 6 94 or
 b0+508 2 6 9 6 95 and
 b0+602 2 5 7 40 49 cond
 b0+604 2 7 40 7 60 vs.jit-wasm/call-arg
-b0+649 2 7 21 7 65 vs.wasm.backend/d-host-operand
-b0+665 2 7 11 8 66
+b0+649 2 7 11 8 66
 b0+668 2 8 45 8 58 vs.wasm.backend/ld32
 b0+794 2 8 22 8 59 vs.wasm.backend/slab-guard-form
 b0+1264 2 8 13 8 65

@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/sync-jvm-slab-regions!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:8534d9694da09ec2397a3e4448f41410b02a1e57978486abe14a0aefcb42c835 1365
 module meta meta.wasm sha256:33f188e8d30c7899fc32776e9075a52d96edc9150e445435c94cd02a14b7a307 1504 kind=0
-module fn fn.wasm sha256:e3bb554073c591b0ef908355c1c1ce6245d40dac21c1eba973591fe0470047d0 9413 kind=1 arity=65
+module fn fn.wasm sha256:f18055b95f8338f131eabcb869e916d2cc3aa0ee223792f8696b0b91223d55ff 9557 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -80,4 +80,4 @@ leaf fn 56 "next"
 inline eve.mem/sync-region!
 inline eve.slab-io/domain-ctx
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

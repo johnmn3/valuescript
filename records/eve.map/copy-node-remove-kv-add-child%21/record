@@ -3,7 +3,7 @@ name eve.map/copy-node-remove-kv-add-child!
 source vendor/eve/src/eve/map.cljc
 span sha256:36cf530203d642368c73e87dcce0b5f88ce49ad83597fdd25c218ce0bf615413 2502
 module meta meta.wasm sha256:cfbc6af18642146b9bb32cd84278bc746a9a52c0ee44d7c629c50f762f30dba5 1131 kind=0
-module fn fn.wasm sha256:06bb627fb1bc6bcea47bdb147badff26a4f84fc5e2e6e28a794cc32f28ad8380 66823 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:8108bd37f956453a2540be406db64d71572595df600a957160689357f217985f 65437 kind=1 arity=71 rest=1
 leaf meta 0 "eve.map/copy-node-remove-kv-add-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,19 +50,19 @@ leaf fn 17 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 18 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 19 "eve.map/NODE_TYPE_BITMAP"
 leaf fn 20 "vs.core/num-bnot"
-leaf fn 21 "mmap/u8!"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 23 "vs.core/num-lt"
-leaf fn 24 "mmap/u16!"
-leaf fn 25 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 25 "vs.core/num-uint"
 leaf fn 26 "mmap/store-i32!"
 leaf fn 27 "mmap/i32!"
-leaf fn 28 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 29 "vs.core/num-uint"
-leaf fn 30 "mmap/load-i32"
-leaf fn 31 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 32 "mmap/copy!"
-leaf fn 33 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 28 "mmap/load-i32"
+leaf fn 29 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 30 "mmap/copy!"
+leaf fn 31 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 32 "mmap/u8!"
+leaf fn 33 "mmap/u16!"
 inline eve.hamt-util/popcount32
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
@@ -76,4 +76,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

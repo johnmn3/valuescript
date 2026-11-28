@@ -3,7 +3,7 @@ name eve.thread.future/future?
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:22c84e252d9c5f4507cf3daa82dccbe8b953c9301c967da53c5518cada74eab6 41
 module meta meta.wasm sha256:3f170f3a07e46ef1a81892c1f406c0891fcd5ff5077b881a70439a0d10ac6fa4 722 kind=0
-module fn fn.wasm sha256:e9adb366e0764196f6a3d378dbec38ca6b0ecede11e06ef1a9e4b1e9e6a73a54 2854 kind=1 arity=65
+module fn fn.wasm sha256:11885a5a47880fe2ce164f5792fd077ad71c5bcc9d0031cb5c362bcd7d649ef6 2878 kind=1 arity=65
 leaf meta 0 "eve.thread.future/future?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ leaf fn 35 "default"
 leaf fn 36 "rest"
 inline eve.thread.future/IFuture--vs-sat?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

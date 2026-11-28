@@ -3,7 +3,7 @@ name vs.interop/-jinvoke
 source src/vs/interop.vs
 span sha256:39eb4dba4db8aa3ee1be136b3a831be93e0fb8fb2192c7759ad09392dc25cd93 246
 order 1000000
-module fn fn.wasm sha256:9154ab423bc177ef0b94d45319e6d961c3a1dd036e7f5bffb997feee41064225 1499 kind=1 arity=66
+module fn fn.wasm sha256:b86252d6f2eceeea693672816280419d70b38d82e579d17babf469ff05a238db 1523 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.IFn"
 leaf fn 2 "values-equal"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 leaf fn 18 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

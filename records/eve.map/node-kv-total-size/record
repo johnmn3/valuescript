@@ -3,7 +3,7 @@ name eve.map/node-kv-total-size
 source vendor/eve/src/eve/map.cljc
 span sha256:057838dbe2408ff7d6fe85f9932a4c57000e9b8722c4d96786a685e27a8bb63e 471
 module meta meta.wasm sha256:6ed5352c0efab6172c947935ea05da3862c0afce8e968c9a0d55dbebf67436a3 1123 kind=0
-module fn fn.wasm sha256:9fc5ee0342db4d7b0c7a9b2fdb90f0fe814f379dc3b60109fd90ccdde8cc715c 8723 kind=1 arity=68
+module fn fn.wasm sha256:b9a444b3867db8c19ee4898f8b4089ee8929d5d3f7e4f79cba8e22d2561219e1 8827 kind=1 arity=68
 leaf meta 0 "eve.map/node-kv-total-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ inline eve.map/kv-data-start-off
 inline eve.map/skip-kv-at
 inline eve.slab-io/read-u16
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.core/ILookup--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:2da0ea00b4596aa44a8028a38682cf4c7f466b44f1a28833cae86e21b6c769cf 53
 order 1000000
-module fn fn.wasm sha256:372886be8dd2d9028bc4d712cb46d5799e8a6d208237e3638940e82fbed34c45 2845 kind=1 arity=65
+module fn fn.wasm sha256:fe042d8748ea89ac7e4d22ffa783cc393b8117d50b60ccb06a9d43ab285ed170 2869 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

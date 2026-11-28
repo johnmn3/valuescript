@@ -60,7 +60,7 @@ There are two waits, both now in the landing lane's order of 1:30 PM: CP29 (the 
 | U4 | `inspect/thread_runtime.vs` under cf_sim | — | CP27 |
 | U5 | the dashboard is the page host's worker thread and a peer on `vs.atom/at` | reagami_counter (earlier) | CP27; its metadata reads still on `vs.base.net.wire` |
 | U6 | `vs inspect` starts the simulator (no bb): blob broker, broker under cf_sim, thread runtimes; job as a peer | — | the two above |
-| U7 | `inspect/check.py` checks the simulator's nodes (blob broker, broker, thread runtimes) | blob broker `/health` | U6 |
+| U7 | `inspect/check.vs` (was check.py; no Python, John) checks the simulator's nodes (blob broker, broker, thread runtimes) | blob broker `/health` | U6 |
 
 ## 2. Where it stands (measured or read, with sources)
 
@@ -369,7 +369,9 @@ runtimes, the app as a peer, U5's page. `bb` and the `net:local` ready-line pars
 reads the simulator's nodes (its existing view, re-pointed). `inspect/dashboard.vs`'s `ra/` calls become `@` /
 `swap!` on broker-rooted atoms.
 
-**U7 — the check.** `inspect/check.py` (runs the native `vs`, `24083cb96a`) against the simulator: start, the nine
+**U7 — the check.** `inspect/check.vs` (a VS program on the native host, Chromium over the DevTools protocol by
+`vs.browser.cdp`; it replaced check.py, Python Playwright, 2026-11-27: no Python or bash in the pipeline) against the
+simulator: start, the nine
 nodes (browser, server, broker, blob broker, three thread runtimes, the app, two atoms — re-count from U6), health,
 the counter's `swap!` moving its epoch, the blob broker's PUT count, a pool job lit, the console, Ctrl+C stopping every
 node. Every step under 300 s on a warm box; the box warmed first (`vs test` of one file runs THE NATIVE WARM-UP:

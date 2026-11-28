@@ -1,0 +1,5 @@
+deref
+reset!
+vs.analyzer/f1-emit
+vs.analyzer/par-inner
+vs.macros/defn-core

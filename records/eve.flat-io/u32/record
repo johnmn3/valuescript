@@ -3,7 +3,7 @@ name eve.flat-io/u32
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:d7ae474b6b6d041402ef00bed231fa76f63696de2296047bc6bf6313debb2a7f 71
 module meta meta.wasm sha256:d49e40613a8550af7797678487978bfc3425b785d629ac6c02b6687e105bdca2 721 kind=0
-module fn fn.wasm sha256:991e99d3b373acfcf893ec030054bca10147f443e176f86d186e9a3a663f2c88 3031 kind=1 arity=66
+module fn fn.wasm sha256:714af62ea61d0acac169b35d0144ea574cfd76a30d3fe29ff549132f26ebc2ac 2820 kind=1 arity=66
 leaf meta 0 "eve.flat-io/u32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 3 "vs.core/num-inc"
 leaf fn 4 "vs.core/num-add"
 inline eve.flat-io/u16
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

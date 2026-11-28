@@ -3,7 +3,7 @@ name eve.flat.chunk/key-elem-cmp
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:60dd723328fc6ea1353fbb6b5fee5978ee1b1ab53f6f5cf58123507bb29fbda6 1334
 module meta meta.wasm sha256:37cc2212e02f40b9bf34d36dc8c267da46a5e59c69f861d752ea96a98cbe66db 1049 kind=0
-module fn fn.wasm sha256:84996286bdb74f08356ff5c6f7e62505fd478fa752683570fc3ffe8e7c912d3f 43870 kind=1 arity=69
+module fn fn.wasm sha256:d0636ef5538936386ace2532186fd50daa32f34e1c7012a51d56cfc4bd7f39f6 43000 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/key-elem-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -96,4 +96,4 @@ inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

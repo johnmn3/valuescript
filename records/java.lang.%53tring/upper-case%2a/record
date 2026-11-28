@@ -3,7 +3,7 @@ name java.lang.String/upper-case*
 source src/java/lang/String.vs
 span sha256:27d5d66440b2ef687b01a4031b3ef15f7b0c24182c21090eb7e2b2c0e8ed7432 278
 order 1000000
-module fn fn.wasm sha256:22be2a692d7a6a8366bd0ff2e5729110a8c3faa225ec5d8fc6e137815ff67ff4 1973 kind=1 arity=65
+module fn fn.wasm sha256:fb4ec454a6cf98de533e958ac6b8eec474e7b277d902b181466a93c338c1a1a5 1997 kind=1 arity=65
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"
 leaf fn 2 "values-equal"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.core/rt-supersede"
 leaf fn 13 "map"
 leaf fn 14 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

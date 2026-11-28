@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/pow2-table
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:2f02b9a8c54bf5f66c038be016c8189525e9de556f31d4634221000579e3c936 129
-module value value.wasm sha256:24b6fb47ff27c9f34f89870f50e57b7180806ef9d3c69134f0f3b3ecad826d3c 930 kind=2
+module value value.wasm sha256:f03d1c4db57ff5e73c26cdea5ab105470629efa757ca56941cd55c62ac6477e8 954 kind=2
 module meta meta.wasm sha256:bac9b8b9d12deb33ad401766b6ae9c6320cc0a58f3fdc13d8bc32dd69af6d779 696 kind=0
 leaf value 0 "eve.hamt-util/pow2-table"
 leaf value 1 "vs.core/rt-lng-bits"
@@ -24,4 +24,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

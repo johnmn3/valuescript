@@ -3,7 +3,7 @@ name eve.flat.chunk/scan
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 order 1000000
-module fn fn.wasm sha256:712e8a46426a7d6fa81de3b7ae734e64901ebb1fea6c579791ae11f1f94868e9 1522 kind=1 arity=65
+module fn fn.wasm sha256:5d251cac271d06162691ca4c5738efcb0d1ad92bff87293ddde1465419d89ef5 1522 kind=1 arity=65
 leaf fn 0 "java.util.HashMap"
 leaf fn 1 "vs.interop/construct"
 leaf fn 2 "identity"
@@ -21,7 +21,7 @@ leaf fn 13 "clo-4bf0cb209d3f1cb1"
 leaf fn 14 "map"
 leaf fn 15 "clo-b82c5d7291d7e272"
 leaf fn 16 "clo-86adaa70eab78ece"
-leaf fn 17 "clo-90a5163469d3f5f9"
+leaf fn 17 "clo-96f96dda3c10c5c5"
 leaf fn 18 "\x02:sym"
 leaf fn 19 "range"
 leaf fn 20 "zipmap"
@@ -35,4 +35,4 @@ leaf fn 27 "\x02:type-list"
 leaf fn 28 "clo-9e462607bab152ba"
 leaf fn 29 "vs.core/rt-kvmap-own"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

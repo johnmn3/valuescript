@@ -2,7 +2,7 @@ vs-record 1
 name clo-4c4ad29d29b50551
 source vendor/eve/src/eve/vec.cljc
 span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
-module clo-4c4ad29d29b50551 clo-4c4ad29d29b50551.wasm sha256:dfd10bae39b89d2bb40e973c64340b07671b3b4b3e3ba7f85d3b4b6a920dca75 2672 kind=1 cid=clo-4c4ad29d29b50551 capc=1 argc=2 arity=67
+module clo-4c4ad29d29b50551 clo-4c4ad29d29b50551.wasm sha256:63eba1603286dc4a7e0c49ab274fb6e696a46f76e3af15b208ae13113ce31f22 2746 kind=1 cid=clo-4c4ad29d29b50551 capc=1 argc=2 arity=67
 leaf clo-4c4ad29d29b50551 0 "nth"
 leaf clo-4c4ad29d29b50551 1 "vs.core/num-zero?"
 leaf clo-4c4ad29d29b50551 2 "vs.core/num-bnot"
@@ -16,4 +16,4 @@ leaf clo-4c4ad29d29b50551 9 "vs.core/num-sub"
 leaf clo-4c4ad29d29b50551 10 "eve.vec/NODE_SIZE"
 leaf clo-4c4ad29d29b50551 11 "vs.core/num-min"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

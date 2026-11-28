@@ -3,7 +3,7 @@ name eve.map/make-child-and-entry-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:555f091c0c4f17ee80a101db4f51fbf2acf1b558aaa1ef37e2ccb61eaf36c84a 675
 module meta meta.wasm sha256:83b685d617d0773ffbe9bbca0afb0943194d5869e3cb8e8c8bcb227efa94dd13 1014 kind=0
-module fn fn.wasm sha256:2022b15f895eb0e7125d46890a03e2e1735ae7408335166f586cdbf6b613dc95 26064 kind=1 arity=71
+module fn fn.wasm sha256:b33245dda1182cef5c928b2a9b27bb2acb7dbde3627ca1cd62f5a715906bf637 24125 kind=1 arity=71
 leaf meta 0 "eve.map/make-child-and-entry-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,15 +42,15 @@ leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 12 "eve.map/NODE_TYPE_BITMAP"
 leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "vs.core/num-mul"
-leaf fn 15 "mmap/u8!"
-leaf fn 16 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 17 "vs.core/num-lt"
-leaf fn 18 "mmap/u16!"
-leaf fn 19 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 20 "mmap/store-i32!"
-leaf fn 21 "mmap/i32!"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 23 "eve.map/write-kv!"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 19 "mmap/store-i32!"
+leaf fn 20 "mmap/i32!"
+leaf fn 21 "eve.map/write-kv!"
+leaf fn 22 "mmap/u8!"
+leaf fn 23 "mmap/u16!"
 leaf fn 24 "vs.core/num-uint"
 inline eve.map/calc-kv-size
 inline eve.map/kv-total-cache
@@ -59,4 +59,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

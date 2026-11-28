@@ -2,7 +2,7 @@ vs-record 1
 name clo-dbe610d497640c50
 source vendor/eve/src/eve/guard.clj
 span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
-module clo-dbe610d497640c50 clo-dbe610d497640c50.wasm sha256:3a7ee28b2a1f21a7d5080ef1bc53bec521ec1cb92b28e6c6803f388545ddc384 1967 kind=1 cid=clo-dbe610d497640c50 capc=0 argc=1 arity=65
+module clo-dbe610d497640c50 clo-dbe610d497640c50.wasm sha256:a4988d3fcf879cf415dac00bc4128381a9ac69c640ebc913ab70b8835c69af6d 1991 kind=1 cid=clo-dbe610d497640c50 capc=0 argc=1 arity=65
 leaf clo-dbe610d497640c50 0 "\x02:vs-lay--1183633495"
 leaf clo-dbe610d497640c50 1 "vs.core/rt-slot-ref"
 leaf clo-dbe610d497640c50 2 "\x02:v"
@@ -21,4 +21,4 @@ leaf clo-dbe610d497640c50 14 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf clo-dbe610d497640c50 15 "lookup-value"
 leaf clo-dbe610d497640c50 16 "vs.core/rt-ptab-call1"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

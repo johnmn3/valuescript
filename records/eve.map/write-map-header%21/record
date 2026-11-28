@@ -3,7 +3,7 @@ name eve.map/write-map-header!
 source vendor/eve/src/eve/map.cljc
 span sha256:b4c8cdae625eb0b8e3a626b895253ecc6618d1eb87da9672ed3a438e1f154e20 422
 module meta meta.wasm sha256:e3710d12a2029e2ea0e5e655b182732300d00b6d4eee09e2e5cc6299406fa522 1007 kind=0
-module fn fn.wasm sha256:acfcd2d296f1296f456d95e83bc7855c2426e7fab4b8d5ae08062d5c21ffe469 17386 kind=1 arity=67
+module fn fn.wasm sha256:05753bf7034c1402baea1bdc11d7cb8857468b6ec870dbcb4203eee1c75b1d76 16750 kind=1 arity=67
 leaf meta 0 "eve.map/write-map-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,19 +38,19 @@ leaf fn 9 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 10 "eve.map/EveHashMap-type-id"
 leaf fn 11 "vs.core/num-bnot"
 leaf fn 12 "vs.core/num-mul"
-leaf fn 13 "mmap/u8!"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 15 "mmap/u16!"
-leaf fn 16 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 17 "eve.map/SABMAPROOT_CNT_OFFSET"
-leaf fn 18 "mmap/store-i32!"
-leaf fn 19 "mmap/i32!"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 21 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
-leaf fn 22 "vs.core/num-long"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 15 "eve.map/SABMAPROOT_CNT_OFFSET"
+leaf fn 16 "mmap/store-i32!"
+leaf fn 17 "mmap/i32!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 19 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf fn 20 "vs.core/num-long"
+leaf fn 21 "mmap/u8!"
+leaf fn 22 "mmap/u16!"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

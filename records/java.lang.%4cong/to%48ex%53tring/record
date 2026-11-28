@@ -3,7 +3,7 @@ name java.lang.Long/toHexString
 source src/java/lang/Long.vs
 span sha256:f85088c433a18734b500b7feedb4d0c8a59e4b64b59254978287c8924d88677c 67
 order 1000000
-module fn fn.wasm sha256:63f7e89cfaf3b7a4d1706084cad209979bf518ca580334f171aca29fc61c6b21 3684 kind=1 arity=65
+module fn fn.wasm sha256:ac56cfe7b4881d476f9621364892af35375ee5f8420944fc821fc18807e92417 3784 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -32,4 +32,4 @@ leaf fn 24 "subs"
 leaf fn 25 "cons"
 leaf fn 26 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

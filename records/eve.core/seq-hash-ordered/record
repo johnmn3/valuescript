@@ -5,7 +5,7 @@ span sha256:5e52f91a5fb7c9fa1b1f51b5372d6a5a04f919cd3635daa55ecf03d20c4b9557 505
 module meta meta.wasm sha256:2ec32708ce729288b5da187fa23f061e72edcc8b4084dd1b363f0c1276cff0e5 989 kind=0
 module value value.wasm sha256:9716cd2636bbaea056dfbba5681f0baaae83e977f4018e1f202d32257d148d34 477 kind=2
 module meta.1 meta.1.wasm sha256:a51db94efed4cce32b97900e8afb36baff401322a7785f31e0cafaeb03166344 702 kind=0
-module fn fn.wasm sha256:a7c8e44e214d03826eced9dbcaebec09fc90cd2047caa2ca23781c071ce40fc4 1889 kind=1 arity=65
+module fn fn.wasm sha256:21d647c2b7a5f182f0f641861cb665f03a2473aaa0110fd939378c820854000b 1926 kind=1 arity=65
 leaf meta 0 "eve.core/seq-hash-ordered"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

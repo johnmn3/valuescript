@@ -3,7 +3,7 @@ name java.lang.Double/parse-hex
 source src/java/lang/Double.vs
 span sha256:dc835fe2885673304f9a4b610c32de41b4c74bba65d226ea8025aa45e5366dd4 1848
 order 1000000
-module fn fn.wasm sha256:2bff7593a0a4a8804f23d1547e6ee14077c2b4d2073f4539240811acd3f1be3d 10636 kind=1 arity=65
+module fn fn.wasm sha256:8e096bffb340bcb36b2a909a300b9a28f976808a2f1e291534120eec73be0977 10684 kind=1 arity=65
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
@@ -20,4 +20,4 @@ leaf fn 12 "values-not-equal"
 leaf fn 13 "vs.core/rt-dbl"
 leaf fn 14 "vs--neg-zero"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

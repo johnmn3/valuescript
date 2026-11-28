@@ -3,7 +3,7 @@ name java.io.Reader/-read-all
 source src/java/io/Reader.vs
 span sha256:65977bcfb149c51e3e6027fe505774aaad5f2bfa8549e445f282648e695761a6 206
 order 1000000
-module fn fn.wasm sha256:ea773e4a909e3fe5f907b4cfd88350cd58b86b82997451464efdcc812f8f71c2 803 kind=1 arity=65
+module fn fn.wasm sha256:b93ec07f0eb3d4404d7013ebd95e434826916edcfd93be00e3324b8b9e156957 827 kind=1 arity=65
 leaf fn 0 "-readChars"
 leaf fn 1 "vs.interop/invoke"
 leaf fn 2 "str"
@@ -12,4 +12,4 @@ leaf fn 4 "apply"
 leaf fn 5 "java.nio.charset.Charset/-from-code-points"
 leaf fn 6 "conj"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

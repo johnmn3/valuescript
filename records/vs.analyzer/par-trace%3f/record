@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/par-trace?
+source src/vs/analyzer.vs
+span sha256:ce9ee358a90b1d1a38e8e265a10ceede482f00dafde71de2a0d10528a4267d18 194
+module fn fn.wasm sha256:660d9b19970b629b467f220842fc1012ad2e0657baa1aa156d4e1f891ec048c7 693 kind=1
+leaf fn 0 "vs.analyzer/par-trace-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PAR_TRACE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

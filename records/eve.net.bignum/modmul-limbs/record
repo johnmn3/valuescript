@@ -3,7 +3,7 @@ name eve.net.bignum/modmul-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:e9ad2aead669673a5140f0ab91ce83d5b9e250ebdaa36e97f8671e6bd9acd563 120
 module meta meta.wasm sha256:29a16f22f5452fb1e73dae5ba600a96cbaa25690e29b796edfba7283fe5ffea3 859 kind=0
-module fn fn.wasm sha256:5b96bd855f9c984c0398685eccda959b4228edfb491ec7044cf62d49c2703ca6 4778 kind=1 arity=67
+module fn fn.wasm sha256:9c18cd2a8c4a05e431a9c86a041188cafc72e603fad354f0c604e29d86d1c213 4948 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/modmul-limbs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ leaf fn 23 "\x02:r2"
 leaf fn 24 "get"
 inline eve.net.bignum/mont-mul
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

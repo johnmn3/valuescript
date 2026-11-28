@@ -3,7 +3,7 @@ name java.util.Collections/lastIndexOfSubList
 source src/java/util/Collections.vs
 span sha256:3083822ba5dcae0ba23983fdf3eb3a1cf7f2cb5a9937849722e4b6effb2d7d3f 227
 order 1000000
-module fn fn.wasm sha256:e1872c44b4a1455b1184a25e744dc50b39327dc755a54cd36ab0c7fc7add1ff1 4229 kind=1 arity=66
+module fn fn.wasm sha256:22858d682678ef35ebdee494ceaf3a9c43f856fb80d3f0fca5cc817b3fb73234 4237 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -35,4 +35,4 @@ leaf fn 27 "reverse"
 leaf fn 28 "filter"
 leaf fn 29 "first"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

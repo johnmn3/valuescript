@@ -3,7 +3,7 @@ name eve.flat.chunk/shape-index
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2502a35850953fbd2d625c0131d8004689e5e05dd76ae0722fbe06dfbf9b372c 685
 module meta meta.wasm sha256:7ef3cd0bbbcb528d55ee112f89110f13112adce00097f9fa0bffa65be99ae058 1028 kind=0
-module fn fn.wasm sha256:8b7c3960154e7fbb1b75ce6a8deaf418a85f818534e4a2ded10fe344094cd87b 6317 kind=1 arity=67
+module fn fn.wasm sha256:77f73619e607bf87e922fa7d5034690a429b62c0dbd099a2cf0012279859847b 6367 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/shape-index"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ inline eve.flat.chunk/in-place-key?
 inline eve.flat.chunk/key-bytes
 inline eve.flat.chunk/key-equiv
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

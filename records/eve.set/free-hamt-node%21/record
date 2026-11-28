@@ -5,7 +5,7 @@ span sha256:50b928b9ea67fa4fb1b6479ab0d3c7251cf54e629bf27f5a66daa18239fdbb74 722
 module meta meta.wasm sha256:4a5a73050f115f9654d959dbf99657160a25e44350490feb895bc49db58ace01 909 kind=0
 module value value.wasm sha256:383708e58ba88e5bbb955268ee9da8825c2489e68ef32a0486a39c8107d50242 475 kind=2
 module meta.1 meta.1.wasm sha256:5b9dc218f609beaba8c76ae75e6fccb4c931b1d6b3749db6a2c9094df8dbbe4c 698 kind=0
-module fn fn.wasm sha256:45fdd00344ca207e6d0f75c5cb1bee221288df3da19c2318826892fcd930bd46 13247 kind=1 arity=66
+module fn fn.wasm sha256:ffe1c0dcf457788440405442a54c5bbdd31a7c7256f04158030fb40bcb63fc63 13150 kind=1 arity=66
 leaf meta 0 "eve.set/free-hamt-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,15 +49,15 @@ leaf fn 7 "mmap/u8"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 9 "vs.core/num-int"
 leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "mmap/i32"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 15 "vs.core/num-long"
-leaf fn 16 "vs.core/num-sub"
-leaf fn 17 "vs.core/num-ulong"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "eve.set/NODE_HEADER_SIZE"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-ulong"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "eve.set/NODE_HEADER_SIZE"
+leaf fn 19 "vs.core/num-bnot"
 leaf fn 20 "eve.set/free-hamt-node!"
 leaf fn 21 "vs.core/num-inc"
 leaf fn 22 "eve.slab-io/domains"
@@ -70,4 +70,4 @@ inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

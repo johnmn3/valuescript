@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/fill-zero!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:714f6e1c027551da86e893a6171ec60d0b9a7c33fa08037153a93d7556c034d0 488
 module meta meta.wasm sha256:055d2922c31cde8f5b1dcb4532bd6582e9313a42ca0c314f63782b19883cbdd1 1167 kind=0
-module fn fn.wasm sha256:4b8b354052916456540d381194a147ec3b135a7360c3aba4454bf0397fdb9551 1339 kind=1 arity=66
+module fn fn.wasm sha256:135d54264658a26d4d8c519e0dba1875245273e33527225ec2d694ffc8f5a58f 1363 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/fill-zero!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-min"
 inline eve.mem/-write-bytes!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

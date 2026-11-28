@@ -3,7 +3,7 @@ name java.util.Random/-next-int-bounded!
 source src/java/util/Random.vs
 span sha256:28a44c99eb3e4f3ba08e3ffb86926a1aef1a3b1bf4d2157b0731263de8c1c9b8 406
 order 1000000
-module fn fn.wasm sha256:a6585b65395e6670971252db25b7f14706423fb12fa4821ff16cea45698dcf4e 1197 kind=1 arity=66
+module fn fn.wasm sha256:77574e7a52f79f700966ad5e61fb3171719b7210172d7d150b89dc0250351da8 1221 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "\x02:message"
@@ -16,4 +16,4 @@ leaf fn 8 "values-equal"
 leaf fn 9 "quot"
 leaf fn 10 "mod"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

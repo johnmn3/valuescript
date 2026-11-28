@@ -3,7 +3,7 @@ name vs.interop/cast
 source src/vs/interop.vs
 span sha256:e8e00e892e2ff9f81423522f27b8cd00ffe84795f0eeef8e7416cb1509ae5296 290
 order 1000000
-module fn fn.wasm sha256:fe76a6130724eb58fba09ec5a344cdaf063fc788728efafc622b29a0b0d4bdac 1906 kind=1 arity=66
+module fn fn.wasm sha256:ca3b971d3cc87f5483d9da5aa3820d311ec8740d99bc3ab97193f5d44cdc7d97 1930 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -21,4 +21,4 @@ leaf fn 13 " to "
 leaf fn 14 "str"
 leaf fn 15 "vs.interop/throw!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

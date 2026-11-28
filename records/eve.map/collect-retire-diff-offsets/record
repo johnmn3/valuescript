@@ -5,7 +5,7 @@ span sha256:35d09f1ca8509b1da0ea2f4aebdbd781d2c7b498216794915e8a87940ee2a2b5 181
 module meta meta.wasm sha256:b77b1d70244cc2cc6fd29daf3ec92387b6ea84d996def0b420c5684c457fd805 1014 kind=0
 module value value.wasm sha256:5e9fb5a0c1647d50d27af32b81c171a48645cf01ff71e5883c4f337c90feeee9 487 kind=2
 module meta.1 meta.1.wasm sha256:41b9e003982c3f8e284c36fa09b6b73920eb492e8a5b3021fd57fad713e569b8 722 kind=0
-module fn fn.wasm sha256:90f80fd637e9e321b8f693938c0cd4cbbdc6773809b3800dc721f80068f7370c 4629 kind=1 arity=66
+module fn fn.wasm sha256:b57de03e8e1c262c794a3dc209b797574d50cbcf1f76a946db3499c985869bdb 4629 kind=1 arity=66
 leaf meta 0 "eve.map/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,7 +62,7 @@ leaf fn 21 "vs.core/num-not-equals"
 leaf fn 22 "conj"
 leaf fn 23 "transient"
 leaf fn 24 "volatile!"
-leaf fn 25 "clo-73172f98632eb595"
+leaf fn 25 "clo-a1da3e7cdedeedc5"
 leaf fn 26 "deref"
 leaf fn 27 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
@@ -70,4 +70,4 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.map/eve-hash-map?
 inline eve.slab-io/read-i32
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

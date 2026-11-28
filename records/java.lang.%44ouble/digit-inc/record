@@ -3,11 +3,11 @@ name java.lang.Double/digit-inc
 source src/java/lang/Double.vs
 span sha256:49fddb98f040c99f5099b43ae17dee3b4f9a39187bcf836afb1b1d013025f38c 294
 order 1000000
-module fn fn.wasm sha256:8b62981e0eaa0db0b1ca4b2ce642a761d8f2350d733fe3ddbf50400e64f82939 984 kind=1 arity=65
+module fn fn.wasm sha256:a85abd1ffa44e2eba70b95aa890b4a47c08ec4246fc01a225e30ccfd4d2c9f6b 1008 kind=1 arity=65
 leaf fn 0 "count"
 leaf fn 1 "cons"
 leaf fn 2 "vec"
 leaf fn 3 "nth"
 leaf fn 4 "assoc"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

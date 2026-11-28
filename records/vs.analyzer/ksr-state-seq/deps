@@ -1,0 +1,12 @@
++
+-
+<
+=
+form-count
+form-nth
+nil?
+vs.analyzer/ksr-state
+vs.analyzer/ksr-temp!
+vs.analyzer/ksr-val
+vs.analyzer/reader-accum-push
+vs.macros/defn-core

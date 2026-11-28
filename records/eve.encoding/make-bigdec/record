@@ -3,7 +3,7 @@ name eve.encoding/make-bigdec
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:ee57723d0ccfae682b7c8e183e721cf3c4f7a4181254f6c7c71fe3d70519006c 122
 module meta meta.wasm sha256:a01e0c24e11b0f580292887826ec9146145956b304b2a1c8baf61c97932af03b 837 kind=0
-module fn fn.wasm sha256:f4b11f575c16bf2d45eac75fc1d5d83ead95ef6af4989f52f9d6a894873d7167 1178 kind=1 arity=66
+module fn fn.wasm sha256:31f0d9d4d8a50ebf94454e1d41abd154934efa0a6351effec875d64100500b55 1226 kind=1 arity=66
 leaf meta 0 "eve.encoding/make-bigdec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 5 "vs.core/num-div"
 leaf fn 6 "vs.core/num-lt"
 inline eve.encoding/pow10
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

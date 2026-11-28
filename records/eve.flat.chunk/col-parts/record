@@ -3,7 +3,7 @@ name eve.flat.chunk/col-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:14def652460674a0151332b38d2bbfc748d87e1328befab329472c5a9e10c61b 187
 module meta meta.wasm sha256:29832c1239dc9a2c9b7be44f7b9fec4ed2c479746e1d42c7e12538978fbd1775 1021 kind=0
-module fn fn.wasm sha256:cfda10bc50c80dded8da4584efee7d3dd35b480806d7e3e5d0aa9b49b685dfe8 3755 kind=1 arity=66
+module fn fn.wasm sha256:0d01767f183ba490b4194d3725e79a47dfba60cf96b8963701f63f91136e9dd4 3779 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/col-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 12 "eve.flat.chunk/parse-column"
 leaf fn 13 "vs.core/num-long"
 inline eve.flat-io/varint
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.net.bignum/modinv
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:1593aeaf2fb35062e942787495d2a084ddd9895ce337f556700bea938285791d 230
 module meta meta.wasm sha256:e3bfed46e01645b394939c832caef25640273a2a1dca7322f19f7ee067092d9b 872 kind=0
-module fn fn.wasm sha256:a7b4d3ff008728ada7c4298c966c674eabe3ac0d08ab3f8efa3bab0bc8466c5f 1718 kind=1 arity=66
+module fn fn.wasm sha256:ddbf83a13c0a6abdacf24ba57957bdffa13ea08196ff40606614f4028a67cb82 1618 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/modinv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,12 +28,11 @@ leaf fn 3 "vs.core/num-dec"
 leaf fn 4 "nth"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-gt"
-leaf fn 7 "vs.core/num-neg?"
-leaf fn 8 "eve.net.bignum/divmod"
-leaf fn 9 "second"
-leaf fn 10 "eve.net.bignum/modinv-limbs"
-leaf fn 11 "eve.net.bignum/to-bytes-be"
+leaf fn 7 "eve.net.bignum/divmod"
+leaf fn 8 "second"
+leaf fn 9 "eve.net.bignum/modinv-limbs"
+leaf fn 10 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/bytes-len
 inline eve.net.bignum/mod-limbs
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

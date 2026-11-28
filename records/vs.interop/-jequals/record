@@ -3,7 +3,7 @@ name vs.interop/-jequals
 source src/vs/interop.vs
 span sha256:77d7a3810a300fda1c65d3c3327363718c3519faa0ee9684d4548c8b6117ba97 197
 order 1000000
-module fn fn.wasm sha256:d5e6866700fd6dc0d477dd857803a47ee8055b865e6be8efecc4e4febce92011 1430 kind=1 arity=66
+module fn fn.wasm sha256:7083e8c7721168b2282516e04126b33c8aa46b345b4480ddc378af737633bfc7 1454 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.IPersistentCollection"
 leaf fn 2 "values-equal"
@@ -16,4 +16,4 @@ leaf fn 8 "vs.interop/-own-method"
 leaf fn 9 "equals"
 leaf fn 10 "boolean"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

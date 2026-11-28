@@ -3,7 +3,7 @@ name eve.digest/cache-block
 source vendor/eve/src/eve/digest.cljc
 span sha256:7f4d17636cb0b9b40e55290ade62c976686bd4f79823cb542f07029ab2deb649 214
 module meta meta.wasm sha256:9ea68d47ab54383447e5809414636250401e8cdf89e127c2d36694134f2ebbe8 860 kind=0
-module fn fn.wasm sha256:6f1d26be512abd6691106679dd3f74a2866122bb5f75280e1aa9805df10a170b 15275 kind=1 arity=66
+module fn fn.wasm sha256:91ffaf759853743911fa83e7798efd738852f8835e28b349b7690c15bd45a3f2 15371 kind=1 arity=66
 leaf meta 0 "eve.digest/cache-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -88,4 +88,4 @@ inline eve.deftype-proto.alloc/desc-of
 inline eve.digest/ptr-word
 inline eve.digest/valid-block?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

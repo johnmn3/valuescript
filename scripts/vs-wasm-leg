@@ -299,19 +299,10 @@
 #   built · 1 the editor did not compile (its compile output on stderr), or --debug's names did not attach.
 #
 # INSPECT CONTRACT
-#   `vs inspect` starts the local network and opens its dashboard: vs/inspect/launch.py (vs/inspect/README.md) runs
-#   eve's local network as one child process — `bb net:local` from eve's tree (VS_INSPECT_EVE, default the eve/ beside
-#   vs/): an atom broker (eve.net.broker) and a blob store (eve.net.store) in that process, three thread servers
-#   (eve.thread.server; thread server 0 also the app host) — and serves the dashboard, the program
-#   vs/inspect/dashboard.vs on the browser page host (dom.js), compiled once by `vs compile` into
-#   ${XDG_CACHE_HOME:-~/.cache}/vs-edit as inspect-<key>.wasm (the key as THE EDIT CONTRACT's). The page maps the nodes
-#   — this browser, the dashboard server, the broker, the store, the three thread servers, the domain's atoms — live
-#   (each node's latency, a red node when it stops answering), shows what each holds (the store's PUT count, a thread
-#   server's pool and jobs, the network's output, an atom's value), runs `swap!` on an atom from the page by the network
-#   atom, submits a pool job (eve.thread.probe/who) and lights the thread server that ran it, and has a console that
-#   runs `vs -e` on the server. `--port <n>` serves on <n> (default: a free port); `--no-open` does not open the
-#   browser. Ctrl+C stops every node, the thread servers included. Usage errors exit 2; python3 or babashka (bb)
-#   absent 4; no eve tree, the launcher exits 1, named.
+#   `vs inspect` is the simulator (vs/inspect/launch.vs: the blob broker, atom.broker's broker program under
+#   inspect/cf_sim.vs, three thread runtimes, and the dashboard page). It runs on the native launcher's host and is
+#   started by the native front (src/vs/main/run.vs inspect-run); this leg has no such host and exits 4, naming the
+#   native front. Usage errors exit 2.
 
 # SRC CONTRACT
 #   `vs src …` / `vs src! …` are the structural source tool (docs/structural-editing/src-phases-1-4.md; the sixteen
@@ -403,7 +394,7 @@
 #                             forwarded to the artifact with wasmtime's --env (an artifact before the flip ignores it);
 #                             `why`: the backend frames as by default and prints `UNI-GAP <why>` at each of its gaps
 #   VS_F1, VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_F3j, VS_RUNG,
-#   VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES VS_ROW VS_BYTEROW
+#   VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES VS_ROW VS_BYTEROW VS_PAR VS_PAR_TRACE
 #                             THE COMPILER'S SWITCHES (VS_F5_SPLICE=0 turns OFF O6.2's F5-site splice, macros.vs
 #                             f5-splice-on?, on by default since the Landing B flip) (c-speed Unit 1; the second line is U2.2 §1e): `0` turns off F1's fused loop (analyzer.vs f1-on?)
 #                             or that F3 rung rule (jit_wasm.vs w5-f3-read-mask); VS_RUNG=why prints RUNG-OFF / SCOPE-OPEN
@@ -4255,14 +4246,6 @@ cli_edit() {   # [--debug] [--browser | --dom] [--port <n>] [--no-open] [--] <fi
 }
 
 # ── vs inspect (INSPECT CONTRACT) ────────────────────────────────────────────────────────────────────────────────────
-# inspect_program — the dashboard (vs/inspect/dashboard.vs) linked, once per key, into the edit cache; its path on stdout
-inspect_program() {
-  local src="$VSROOT/inspect/dashboard.vs" libs=() l
-  [ -f "$src" ] || die "inspect: the dashboard's program is absent: $src" 3
-  while IFS= read -r l; do [ -n "$l" ] && libs+=("$l"); done < <(lib_chain "$src")
-  EDIT_COMPILE_SAY="vs inspect: compiling the dashboard" edit_compile "$src" inspect "${libs[@]}"
-}
-
 cli_inspect() {   # [--port <n>] [--no-open]
   local port=0 open=1 a wasm opt=()
   while [ $# -gt 0 ]; do
@@ -4276,12 +4259,10 @@ cli_inspect() {   # [--port <n>] [--no-open]
     esac
   done
   case "$port" in ''|*[!0-9]*) die "inspect: --port takes a number, not '$port'" 2 ;; esac
-  check_env
-  command -v python3 >/dev/null 2>&1 || die "inspect: python3 absent (the hosts are Python: vs/term/hosts)" 4
-  command -v bb >/dev/null 2>&1 || die "inspect: babashka (bb) absent — the local network runs on it (https://babashka.org)" 4
-  [ "$open" = 1 ] && opt+=(--open)
-  wasm="$(inspect_program)" || exit $?
-  VS_BIN="$VSROOT/bin/vs" exec python3 "$VSROOT/inspect/launch.py" "$wasm" "$port" "${opt[@]}"
+  # The simulator (inspect/launch.vs and the nodes it starts) runs on the native launcher's host (`vs-aot --host`: proc,
+  # net, sql, timer); the native front's `vs inspect` compiles and starts it (src/vs/main/run.vs inspect-run). This leg
+  # has no such host, and the Python launcher it ran (inspect/launch.py) is deleted (John: no Python in the pipeline).
+  die "inspect: \`vs inspect\` runs on the native front (spike/chicory-selfhost/aot/out/vs); this tree's is not built" 4
 }
 
 # ── vs src / vs src! (SRC CONTRACT) ──────────────────────────────────────────────────────────────────────────────────

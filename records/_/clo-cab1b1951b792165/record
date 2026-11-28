@@ -2,7 +2,7 @@ vs-record 1
 name clo-cab1b1951b792165
 source vendor/eve/src/eve/guard.clj
 span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
-module clo-cab1b1951b792165 clo-cab1b1951b792165.wasm sha256:b14e29a4236777985e0df133bb6d05ee8e1afacf426f5c4e915764641cbafc4f 1723 kind=1 cid=clo-cab1b1951b792165 capc=0 argc=1 arity=65
+module clo-cab1b1951b792165 clo-cab1b1951b792165.wasm sha256:7b4ca95c2e50ed306559e670ae2080533cb41fb31a87cf566f81f9ced4c129ca 1747 kind=1 cid=clo-cab1b1951b792165 capc=0 argc=1 arity=65
 leaf clo-cab1b1951b792165 0 "\x02:v"
 leaf clo-cab1b1951b792165 1 "vs.core/prog-h-raw-get"
 leaf clo-cab1b1951b792165 2 "\x02:cell"
@@ -21,4 +21,4 @@ leaf clo-cab1b1951b792165 14 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf clo-cab1b1951b792165 15 "lookup-value"
 leaf clo-cab1b1951b792165 16 "vs.core/rt-ptab-call1"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

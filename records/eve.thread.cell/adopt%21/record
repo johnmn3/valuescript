@@ -3,7 +3,7 @@ name eve.thread.cell/adopt!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:2b9467e8d12f8853bd4d9b672189a46ea2c67f34a4f6f4782cfb7085e2d8e5da 671
 module meta meta.wasm sha256:8ebb26ab6e63454492f0ec6fa0bfdcd1a2403463763918b6645c92237a99eab6 1062 kind=0
-module fn fn.wasm sha256:a3dc94899de939dadbe7bfe2fd1e1518d2974369a8c32eaa0cd372bb0bab70d7 3814 kind=1 arity=67
+module fn fn.wasm sha256:cf2eea9c46f48f52e56f02b85d89f2e667c47bfcd672faa6b1e8f1c79402bd99 3838 kind=1 arity=67
 leaf meta 0 "eve.thread.cell/adopt!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,4 +75,4 @@ inline eve.thread.cell/cas!
 inline eve.thread.cell/enqueue!
 inline eve.thread.cell/wake!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.flat.chunk/plain-non-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f3ce97456aad8579bb8f18aa3ed4d31c0cdc4c6d378102fd79182f99ed840411 373
 order 1000000
-module fn fn.wasm sha256:ada5a969d74cc8c7091f59f19e64ecc4a832b573905760964cf4a7c700a1abfe 3212 kind=1 arity=65
+module fn fn.wasm sha256:820e7c6fbef09e4d12d7c1e095cd58c0b843b94a62450f6ef9010458f3aebf52 3236 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "number?"
 leaf fn 2 "keyword?"
@@ -38,4 +38,4 @@ leaf fn 30 "startsWith"
 leaf fn 31 "clojure.lang."
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

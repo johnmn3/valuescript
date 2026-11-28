@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/decode-class-idx
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:71414d46c4bb7afd9b4ac32bc131bfcc071b92c32a09f2733a3129ad2bbe998d 382
 module meta meta.wasm sha256:46a567db4ff22169b776c1df972b0b96b25a569a4a31aabcda9b3c005a283bf6 1145 kind=0
-module fn fn.wasm sha256:8ba13abe1722102563b93966e7406cedf1dac93afd5a07e6e48251be0a06df93 1356 kind=1 arity=65
+module fn fn.wasm sha256:c16d332c4cf4c7c16995051e9aeb4524542d6704b7ffc30e0214f702bab288fa 1380 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/decode-class-idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-ulong"
 leaf fn 5 "vs.core/num-long"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

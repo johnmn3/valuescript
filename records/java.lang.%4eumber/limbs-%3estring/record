@@ -3,7 +3,7 @@ name java.lang.Number/limbs->string
 source src/java/lang/Number.vs
 span sha256:7bb82b2d0c71e708819b770d56ea6ec84efd72ebfcee2ebce98925a0ffcf2f31 549
 order 1000000
-module fn fn.wasm sha256:d60eca21c3718c8ec9e6f8cf0d0a588bf6a13a1e28bd8ae9e7747020cd27a0f9 1377 kind=1 arity=67
+module fn fn.wasm sha256:99097a5143a743e78d90a3e378e9dd2d545eaef23fc54f865fa7051ba41cfa58 1427 kind=1 arity=67
 leaf fn 0 "list"
 leaf fn 1 "quot"
 leaf fn 2 "java.lang.Number/two32"
@@ -15,4 +15,4 @@ leaf fn 7 "values-equal"
 leaf fn 8 "str"
 leaf fn 9 "apply"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

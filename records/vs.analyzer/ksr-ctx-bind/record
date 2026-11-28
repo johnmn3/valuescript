@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ksr-ctx-bind
+source src/vs/analyzer.vs
+span sha256:0da78c47b1c00850a44018ebabaa4af1b5ddd84c5af91fcfae5c7c2d09aea6b6 587
+module fn fn.wasm sha256:ad11d54758565a1e92fd353fa28c62846fcebba55a161ab4fdfa1bceb83d69fe 1354 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/accumulator-2"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "form-count"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/ksr-vec-push
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

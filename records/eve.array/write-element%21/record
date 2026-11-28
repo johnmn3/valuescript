@@ -3,7 +3,7 @@ name eve.array/write-element!
 source vendor/eve/src/eve/array.cljc
 span sha256:52ead743d4758870df8f06196865b15d7d07bc17a964ccb5a2b1fafa8cdcd6fe 775
 module meta meta.wasm sha256:45af7a48ac67a4bfe82bccfaa4d61bce51cd1cfe6eef4750711f20ae1d107069 956 kind=0
-module fn fn.wasm sha256:13a153aa69027359c4e8425497533580361e9279c79ef380dcfe38ca4e07cff4 27075 kind=1 arity=69
+module fn fn.wasm sha256:5533bac65da64f227c0b086e1a9cae6cc80d99b91e594b09ea4012228a64132d 27525 kind=1 arity=69
 leaf meta 0 "eve.array/write-element!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,31 +45,30 @@ leaf fn 16 "eve.deftype-proto.alloc/-sio-write-u8!"
 leaf fn 17 "mmap/u16!"
 leaf fn 18 "eve.deftype-proto.alloc/-sio-write-u16!"
 leaf fn 19 "vs.core/num-sub"
-leaf fn 20 "vs.core/num-uint"
-leaf fn 21 "mmap/store-i32!"
-leaf fn 22 "mmap/i32!"
-leaf fn 23 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 24 "eve.encoding/-cell"
-leaf fn 25 "deref"
-leaf fn 26 "eve.encoding/CELL_BYTES"
-leaf fn 27 "mmap/reserve!"
-leaf fn 28 "reset!"
-leaf fn 29 "mmap/f32!"
-leaf fn 30 "byte-array"
-leaf fn 31 "mmap/u8"
-leaf fn 32 "vs.core/num-ubyte"
-leaf fn 33 "vs.core/rt-store!"
-leaf fn 34 "vs.core/rt-acc-set"
-leaf fn 35 "aset"
-leaf fn 36 "alength"
-leaf fn 37 "vs.core/rt-scope-open-mark"
-leaf fn 38 "vs.core/num-lt"
-leaf fn 39 "vs.core/num-double"
-leaf fn 40 "aget"
-leaf fn 41 "vs.core/num-inc"
-leaf fn 42 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 43 "mmap/f64!"
-leaf fn 44 "vs.core/num-long"
+leaf fn 20 "mmap/store-i32!"
+leaf fn 21 "mmap/i32!"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 23 "eve.encoding/-cell"
+leaf fn 24 "deref"
+leaf fn 25 "eve.encoding/CELL_BYTES"
+leaf fn 26 "mmap/reserve!"
+leaf fn 27 "reset!"
+leaf fn 28 "mmap/f32!"
+leaf fn 29 "byte-array"
+leaf fn 30 "mmap/u8"
+leaf fn 31 "vs.core/num-ubyte"
+leaf fn 32 "vs.core/rt-store!"
+leaf fn 33 "vs.core/rt-acc-set"
+leaf fn 34 "aset"
+leaf fn 35 "alength"
+leaf fn 36 "vs.core/rt-scope-open-mark"
+leaf fn 37 "vs.core/num-lt"
+leaf fn 38 "vs.core/num-double"
+leaf fn 39 "aget"
+leaf fn 40 "vs.core/num-inc"
+leaf fn 41 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 42 "mmap/f64!"
+leaf fn 43 "vs.core/num-long"
 inline eve.array/subtype->elem-shift
 inline eve.encoding/f32-le-bytes
 inline eve.encoding/f64-le-bytes
@@ -78,4 +77,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

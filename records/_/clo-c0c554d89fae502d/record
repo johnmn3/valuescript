@@ -2,7 +2,7 @@ vs-record 1
 name clo-c0c554d89fae502d
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
-module clo-c0c554d89fae502d clo-c0c554d89fae502d.wasm sha256:0e281dc4e4997caf638708a99b4219aca5b08be961acc1c4e490256e6fdd7351 4428 kind=1 cid=clo-c0c554d89fae502d capc=0 argc=4 arity=68
+module clo-c0c554d89fae502d clo-c0c554d89fae502d.wasm sha256:16c87235bb9c62c14ef8a2b0243db53b8cd81fff8a14670080982f63d5db1e28 4476 kind=1 cid=clo-c0c554d89fae502d capc=0 argc=4 arity=68
 leaf clo-c0c554d89fae502d 0 "\x02:vs-lay--1267614709"
 leaf clo-c0c554d89fae502d 1 "vs.core/rt-slot-ref"
 leaf clo-c0c554d89fae502d 2 "\x02:regions"
@@ -23,4 +23,4 @@ leaf clo-c0c554d89fae502d 16 "eve.mem/IMemRegion--vs-t--write-bytes!"
 leaf clo-c0c554d89fae502d 17 "vs.core/rt-ptab-call3"
 leaf clo-c0c554d89fae502d 18 "vs.core/num-long"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

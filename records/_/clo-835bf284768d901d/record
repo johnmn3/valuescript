@@ -2,7 +2,7 @@ vs-record 1
 name clo-835bf284768d901d
 source src/java/util/Arrays.vs
 span sha256:fde10d188873670efbb9bb284b2d917c0f8d8192ce41b0474d0e51c553921e3f 1570
-module clo-835bf284768d901d clo-835bf284768d901d.wasm sha256:6b87d793cc636e862c5469b5d2c3b93b33c244213caecb34f1e4abd4b4dfdecc 878 kind=1 cid=clo-835bf284768d901d capc=0 argc=2 arity=66
+module clo-835bf284768d901d clo-835bf284768d901d.wasm sha256:093a5cae511a4f82db5b2932975747df62f6b65a67560a59acbf27ea50661b94 902 kind=1 cid=clo-835bf284768d901d capc=0 argc=2 arity=66
 leaf clo-835bf284768d901d 0 "\x02:array"
 leaf clo-835bf284768d901d 1 "get"
 leaf clo-835bf284768d901d 2 "vec"
@@ -13,4 +13,4 @@ leaf clo-835bf284768d901d 6 "accept"
 leaf clo-835bf284768d901d 7 "vs.interop/invoke"
 leaf clo-835bf284768d901d 8 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

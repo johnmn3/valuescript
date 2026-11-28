@@ -3,7 +3,7 @@ name eve.flat.chunk/field-class
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 order 1000000
-module fn fn.wasm sha256:83f5108bd4a13a070dbd7cb4939fc0f175a840feb581f219581f1dd6ae0924f3 6993 kind=1 arity=66
+module fn fn.wasm sha256:1d8a45074f26cdbb2a2526385494c0ec96b6138988657506dceb2bb59bd9a1f2 7113 kind=1 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.flat.chunk/TypedVal"
 leaf fn 2 "lookup-value"
@@ -44,4 +44,4 @@ leaf fn 36 "java.lang/Long"
 leaf fn 37 "java.lang/Integer"
 leaf fn 38 "java.lang/Boolean"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

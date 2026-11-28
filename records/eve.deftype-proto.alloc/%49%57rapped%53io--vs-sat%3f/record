@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/IWrappedSio--vs-sat?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:87458ef030d4572d09704b813646bee9aa834d3b9ab73ac919ed672ebb9a22d5 171
 order 1000000
-module fn fn.wasm sha256:aaee3dbf56752183681cfcbf3a779ef1b9b4319027f0de778af5d01427a0204f 2864 kind=1 arity=65
+module fn fn.wasm sha256:a34d7cc95d4c582ff755556b4eeb65278d4bd81bf79bf4276e643222bdb7dafc 2888 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

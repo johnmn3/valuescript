@@ -3,7 +3,7 @@ name vs.base.net.bytes/from-b64
 source src/vs/base/net/bytes.vs
 span sha256:9ee45e946725cc1eadd22497211cdfff89565b8637f4b4e9a6c1be894a8c6c84 1233
 order 1000000
-module fn fn.wasm sha256:4884452e6d49cd7593cf03816f1f1dbc21489e595c265270630b99069b682413 2239 kind=1 arity=65
+module fn fn.wasm sha256:43785cc2aafbe96151765aebcc0d8b4000a58c1cecbf5908274a78498fff9090 2276 kind=1 arity=65
 leaf fn 0 ""
 leaf fn 1 "vs.base.net.bytes/len"
 leaf fn 2 "number-zero?"
@@ -24,4 +24,4 @@ leaf fn 16 "count"
 leaf fn 17 "vs.base.net.bytes/join-range"
 leaf fn 18 "vs.base.net.bytes/decode-chars"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

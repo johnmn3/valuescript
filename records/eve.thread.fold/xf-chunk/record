@@ -3,7 +3,7 @@ name eve.thread.fold/xf-chunk
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:3a36ada5fa49ec0668e646c39199a5a861aafe73218245237acdf637bf026d0f 258
 module meta meta.wasm sha256:0dea77306dd1d6cef3cc5ad1bd68399160f77dfd01386eaa98e6f974ab0da037 970 kind=0
-module fn fn.wasm sha256:b04818fb387b42bab93de6a90c1a2b4783fdf49a6efd6d5f386618cf521dcf79 587 kind=1 arity=66
+module fn fn.wasm sha256:cdc42ff5637623095193436f609b8e2cf6a3e34c8a059d665f9ebdeaffe66f0e 596 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/xf-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 5 "apply"
 leaf fn 6 "into"
 inline eve.thread.fold/into-chunk
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

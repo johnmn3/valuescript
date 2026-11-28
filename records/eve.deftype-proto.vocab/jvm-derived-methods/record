@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/jvm-derived-methods
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
 module meta meta.wasm sha256:5453448fbffdaffeb2492e9f77f4bf84952d3375c1e8004590b8b45fd766157c 987 kind=0
-module fn fn.wasm sha256:ad598cc759e24d39740730bcc275d1508cff4e71b4b3d0cae996f6b8ce79cc78 4821 kind=1 arity=66
+module fn fn.wasm sha256:afc66b91373bb286b2ea2f473b7a5092606d1f0dfb4bb889c7e5fabdb9652e7b 4901 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.vocab/jvm-derived-methods"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -91,4 +91,4 @@ leaf fn 66 "clo-48b01d7723a25c95"
 leaf fn 67 "\x01setValue"
 leaf fn 68 "clo-e167658a2331167b"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

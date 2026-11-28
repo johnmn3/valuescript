@@ -2,7 +2,7 @@ vs-record 1
 name clo-c098bebe2960820b
 source vendor/eve/src/eve/vec.cljc
 span sha256:a54d4273d7f43e3596d23c1303fc2866c03fa138cf8971557141452850c5fef6 683
-module clo-c098bebe2960820b clo-c098bebe2960820b.wasm sha256:91ba1afd6aeef5427a8ba4357d71a4811024407a3316b746a8923873f9c01448 9870 kind=1 cid=clo-c098bebe2960820b capc=1 argc=1 arity=66
+module clo-c098bebe2960820b clo-c098bebe2960820b.wasm sha256:6f0b6a267735a6a05b56e06eb9ee47ffcc95c4009bda3167349de05f088b07bd 9169 kind=1 cid=clo-c098bebe2960820b capc=1 argc=1 arity=66
 leaf clo-c098bebe2960820b 0 "eve.codec/value+sio->eve-bytes"
 leaf clo-c098bebe2960820b 1 "alength"
 leaf clo-c098bebe2960820b 2 "vs.core/num-add"
@@ -26,8 +26,8 @@ leaf clo-c098bebe2960820b 19 "vs.core/rt-scope-open-mark"
 leaf clo-c098bebe2960820b 20 "vs.core/num-lt"
 leaf clo-c098bebe2960820b 21 "vs.core/num-double"
 leaf clo-c098bebe2960820b 22 "aget"
-leaf clo-c098bebe2960820b 23 "mmap/u8!"
-leaf clo-c098bebe2960820b 24 "vs.core/num-inc"
-leaf clo-c098bebe2960820b 25 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-c098bebe2960820b 23 "vs.core/num-inc"
+leaf clo-c098bebe2960820b 24 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-c098bebe2960820b 25 "mmap/u8!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name java.lang.Float/parseFloat
 source src/java/lang/Float.vs
 span sha256:2bede3d2cd60cf08059d88c00935d49c8daa9f27463966425e74922be7a1b152 141
 order 1000000
-module fn fn.wasm sha256:7b5a9186bffd5bfcf9d084d873ffb11a5ae23381e1452ba436e80b20d1e0e01c 3124 kind=1 arity=65
+module fn fn.wasm sha256:4260bc7af0daa4c9413b556b2942e7615b9cf65a39b50af6dd4f8eaee1c6c34b 3156 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -41,4 +41,4 @@ leaf fn 33 "\""
 leaf fn 34 "vs.core/rt-dbl"
 leaf fn 35 "java.lang.Float/round-float"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

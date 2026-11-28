@@ -3,7 +3,7 @@ name eve.flat.sister/own-type-instance?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:3de258549b9af27bc3182d03c5c526c8e7505d5a3e0d795ed8f92908be90ac46 719
 module meta meta.wasm sha256:3a887ce98a0daff6e3629ea52312ca28c68f8226b9e7f8a8e63e17fd055ad361 1000 kind=0
-module fn fn.wasm sha256:9304496c0b5153a646049b2e41c6e3c2c45595bc8d32e26feb0a7c1387eb0d36 5367 kind=1 arity=65
+module fn fn.wasm sha256:8559a4bbc269a6f56296e6e80564113e3cf665d856a677f62a7be5cb1541cccd 5391 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/own-type-instance?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -85,4 +85,4 @@ inline eve.flat.sister/plain-value?
 inline eve.flat.sister/record-descriptor?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

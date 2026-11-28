@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/f1-mapcat-ok?
+source src/vs/analyzer.vs
+span sha256:810a91e2b5bed9522b94982da839f0f3f8510aca510ba2b8ca1e1ff159c5e1e0 738
+module fn fn.wasm sha256:08d3a45b12b94d52d9e0b0c5d98060366641acf21e69017bd0044165b7b957f9 2552 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "clojure.core"
+leaf fn 2 "values-equal"
+leaf fn 3 "+"
+leaf fn 4 "*"
+leaf fn 5 "-"
+leaf fn 6 "max"
+leaf fn 7 "min"
+leaf fn 8 "bit-and"
+leaf fn 9 "bit-or"
+leaf fn 10 "bit-xor"
+leaf fn 11 "form-count"
+leaf fn 12 "take-while"
+leaf fn 13 "take"
+leaf fn 14 "take-nth"
+leaf fn 15 "map-indexed"
+leaf fn 16 "vs.analyzer/f1-first-mark?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

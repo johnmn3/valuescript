@@ -1,0 +1,17 @@
+vs-record 1
+name clo-fbac80d3cba363b1
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-fbac80d3cba363b1 clo-fbac80d3cba363b1.wasm sha256:c603d0b0cd1a14d98b21b4f4b400d8d37a18ada530c14d6e03a9e2b505e003b7 1114 kind=1 cid=clo-fbac80d3cba363b1 capc=1 argc=0 arity=65
+leaf clo-fbac80d3cba363b1 0 "seq"
+leaf clo-fbac80d3cba363b1 1 "first"
+leaf clo-fbac80d3cba363b1 2 "seq?"
+leaf clo-fbac80d3cba363b1 3 "seq-to-map-for-destructuring"
+leaf clo-fbac80d3cba363b1 4 "\x02:methods"
+leaf clo-fbac80d3cba363b1 5 "get"
+leaf clo-fbac80d3cba363b1 6 "clo-2553cbccdb4be6c0"
+leaf clo-fbac80d3cba363b1 7 "rest"
+leaf clo-fbac80d3cba363b1 8 "clo-db023127b727d65e"
+leaf clo-fbac80d3cba363b1 9 "concat"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.tally/hold-root!
 source vendor/eve/src/eve/tally.cljc
 span sha256:f7076d5873106f22c5a73b4491d70324df9e09345251b7c0ab27788c8ad8f6c7 859
 module meta meta.wasm sha256:6183f3211446e3394048e87e51cfda94a128f0171e634c2126a7adc00d55f9c5 1425 kind=0
-module fn fn.wasm sha256:bb429fdcee07ed7e075f904ff104d1d525f8dd7c7a15e7c49e95ca24d9824c32 9481 kind=1 arity=66
+module fn fn.wasm sha256:8e4673545ee9b120baf332412af9cffed69029d9488dc1e6867ce5df530392dd 9505 kind=1 arity=66
 leaf meta 0 "eve.tally/hold-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ leaf fn 30 "mmap/i32"
 inline eve.tally/live?
 inline eve.tally/root-kind
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

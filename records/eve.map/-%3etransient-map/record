@@ -5,7 +5,7 @@ span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 200
 order 1000000
 module value value.wasm sha256:a5e024aa473097f922f2c13d0f882a97499875b47c2624904646c9a683305129 475 kind=2
 module meta meta.wasm sha256:a6b1e363e5747e6788da08c9fe71916314fd33b125d5cca76c59b2921ff65c3a 698 kind=0
-module fn fn.wasm sha256:611b4d428e8d2f1577e2937984023b20bce8c6cbf09b25152b9acba27727e75a 2218 kind=1 arity=65
+module fn fn.wasm sha256:0139d8a1c2d9d8e2a5e3e72cf342b32c2a8cbc2fdb33c48c0556ea408c1bc99a 2242 kind=1 arity=65
 leaf value 0 "eve.map/->transient-map"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/->transient-map"
@@ -53,4 +53,4 @@ leaf fn 29 "\x02:pending"
 leaf fn 30 "vs.core/rt-kvmap-own"
 leaf fn 31 "vs.core/rt-typed-t"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

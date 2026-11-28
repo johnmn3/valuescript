@@ -3,7 +3,7 @@ name eve.flat.chunk/sister-value?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5543f6d8efb3df2c3bad12bee815b21d86f2f4c3c5d3a79f3b7ffb7c339a5a4f 228
 module meta meta.wasm sha256:6eb0e3e97c6e62a59aba86a2805f76b45bdc6c6289a8cefd51225225e0517991 790 kind=0
-module fn fn.wasm sha256:2d881888b37f40d5390e3d05eb5568c242eda3a422b9d8699cdf3220c34eaef8 1397 kind=1 arity=65
+module fn fn.wasm sha256:45428ab31b079d5fc82c0fc6b76e784d4b1997ab282ce3362c309a62ffd5abc7 1421 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/sister-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 11 "first"
 leaf fn 12 "rest"
 inline vs.interop/instance-of?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

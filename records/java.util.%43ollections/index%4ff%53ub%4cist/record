@@ -3,7 +3,7 @@ name java.util.Collections/indexOfSubList
 source src/java/util/Collections.vs
 span sha256:981a819f2eae999c92bba01d838b771c30612c495f0dfc70a4844a14602a8573 200
 order 1000000
-module fn fn.wasm sha256:f1b9fe2c9c07520e42be3e0b845bec45c50ecd315e4e360a19541757e53ccc66 4212 kind=1 arity=66
+module fn fn.wasm sha256:ef486afd159d72f04b1752c48e28a676f3287ee538520e0cd4829f58cf658cbe 4220 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -34,4 +34,4 @@ leaf fn 26 "range"
 leaf fn 27 "filter"
 leaf fn 28 "first"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

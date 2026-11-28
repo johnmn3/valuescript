@@ -3,7 +3,7 @@ name eve.vec/vec-conj-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
 order 1000000
-module fn fn.wasm sha256:9c497e1d7436e667a0b27ddee98445ed6e0c5dc235ccc36977dea6b32fc7bc8c 50426 kind=1 arity=71
+module fn fn.wasm sha256:794736e018dac88c862f49a2b5e78a811d7a9ff8138b423c241cc4d749d5b66c 47684 kind=1 arity=71
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/num-add"
@@ -27,17 +27,17 @@ leaf fn 19 "vs.core/rt-scope-open-mark"
 leaf fn 20 "vs.core/num-lt"
 leaf fn 21 "vs.core/num-double"
 leaf fn 22 "aget"
-leaf fn 23 "mmap/u8!"
-leaf fn 24 "vs.core/num-inc"
-leaf fn 25 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 26 "eve.vec/NODE_SIZE"
-leaf fn 27 "mmap/copy!"
-leaf fn 28 "eve.deftype-proto.alloc/-sio-copy-block!"
-leaf fn 29 "eve.vec/make-vec-impl"
-leaf fn 30 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 31 "eve.vec/SHIFT_STEP"
-leaf fn 32 "eve.vec/new-path"
-leaf fn 33 "=="
-leaf fn 34 "eve.vec/push-tail"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 25 "eve.vec/NODE_SIZE"
+leaf fn 26 "mmap/copy!"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 28 "eve.vec/make-vec-impl"
+leaf fn 29 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 30 "eve.vec/SHIFT_STEP"
+leaf fn 31 "eve.vec/new-path"
+leaf fn 32 "=="
+leaf fn 33 "eve.vec/push-tail"
+leaf fn 34 "mmap/u8!"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.net.bigops/modpow-by
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:6036fe81c067e60bf7c76590e4cf0b9abbe980428a35a6654ddee011e0cfc242 366
 module meta meta.wasm sha256:73df5ca7a317579ecb320281efb27fa7be7c460da739a2dc016c4fa6a41a1f3a 877 kind=0
-module fn fn.wasm sha256:99b441dfb31d3dd65dd2c19fc17a35e9bf7d61e4ae448d56fcaf104b2d4642e6 1218 kind=1 arity=68
+module fn fn.wasm sha256:cb6fe6bdf1b92db00e2d183f4116c31cbd00a2f6477c99f970c474c91a26024b 1268 kind=1 arity=68
 leaf meta 0 "eve.net.bigops/modpow-by"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 6 "\x02:quot"
 leaf fn 7 "\x02:even?"
 leaf fn 8 "\x02:zero?"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

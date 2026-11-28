@@ -1,24 +1,26 @@
 vs-record 1
 name vs.wasm.backend/d-emit-idoor
 source src/vs/wasm/backend.vs
-span sha256:303e1bee172338434c266509be66a6911821a01c0aa5d490047a675052cbc99a 814
-module fn fn.wasm sha256:b40c7cfd59f4d8abadad97edacf7426252e9612956c316e12661db787e80aea0 1128 kind=1
+span sha256:9e83fe3df8d568fb5c107e76485550712cdf15558222901a2fcfbe2e0743c6b9 829
+module fn fn.wasm sha256:882592ef0a50af232d62acd631fb9899ea72112976cdb71607a518dbbad3f367 1179 kind=1
 leaf fn 0 "vs.jit-wasm/w5-idoor-rmt"
-leaf fn 1 "vs.jit-wasm/w5-idoor-inits"
-leaf fn 2 "vs.jit-wasm/-vnth"
-leaf fn 3 "vs.wasm.backend/d-idoor-test"
-leaf fn 4 "vs.jit-wasm/-vcount"
-leaf fn 5 "\x01wasm\x00bit-and"
-leaf fn 6 "vs.compiler-utils/dsl-list3"
-leaf fn 7 "\x01wasm\x00if"
-leaf fn 8 "\x02:-"
-leaf fn 9 "vs.jit-wasm/w6-valtype"
-leaf fn 10 "vs.wasm.backend/vt-kw"
-leaf fn 11 "vs.jit-wasm/w5-idoor-env"
-leaf fn 12 "vs.wasm.backend/d-emit-loop-at1"
-leaf fn 13 "vs.compiler-utils/pair-form"
-leaf fn 14 "vs.jit-wasm/-vempty"
-leaf fn 15 "vs.compiler-utils/dsl-list6"
-leaf fn 16 "vs.compiler-utils/pair"
+leaf fn 1 "vs.compiler-utils/form-nth"
+leaf fn 2 "vs.jit-wasm/w5-idoor-inits"
+leaf fn 3 "vs.jit-wasm/-vnth"
+leaf fn 4 "vs.wasm.backend/d-idoor-test"
+leaf fn 5 "vs.jit-wasm/-vcount"
+leaf fn 6 "\x01wasm\x00bit-and"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "\x01wasm\x00if"
+leaf fn 9 "\x02:-"
+leaf fn 10 "vs.jit-wasm/w6-valtype"
+leaf fn 11 "vs.wasm.backend/vt-kw"
+leaf fn 12 "vs.jit-wasm/w5-idoor-env"
+leaf fn 13 "vs.wasm.backend/d-emit-loop-at1"
+leaf fn 14 "vs.compiler-utils/pair-form"
+leaf fn 15 "vs.jit-wasm/-vempty"
+leaf fn 16 "vs.compiler-utils/dsl-list6"
+leaf fn 17 "vs.compiler-utils/pair"
+inline vs.wasm.backend/cx-mb
 layout value
-minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

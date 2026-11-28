@@ -5,4 +5,4 @@ span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 124
 module clo-d3ea1438c0ddbdc3 clo-d3ea1438c0ddbdc3.wasm sha256:258423b585bf01fe3e1e93c7d2d5edd1d09048f9637885374bff72a27b137c19 455 kind=1 cid=clo-d3ea1438c0ddbdc3 capc=0 argc=1 arity=65
 leaf clo-d3ea1438c0ddbdc3 0 "vs.interop/-java-to-string"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-reduce2
 source src/vs/analyzer.vs
-span sha256:0b7a115c0da009f46b2d145f76270bf2a747d54b27a72ea7944f4cc2ce1a8548 2391
-module fn fn.wasm sha256:a71056fa93392b32639f7764a2e67c1ca95dea230a899aad32c6b9f3817016b6 3282 kind=1
+span sha256:518fd832f059edbd90b407428d10dfad50b712778ffd066d8bc5884193c9fa9b 2393
+module fn fn.wasm sha256:ae49e556c385dc13eaee394bd3b0311d5aecb7836b36b0f65f3f8f43f14e7c0a 3284 kind=1
 module clo-504779a08560ed64 clo-504779a08560ed64.wasm sha256:a0bca1916c601db841fc9bec71a5234295bb99b3693b1f3c3562fc9884ae3187 455 kind=1 cid=clo-504779a08560ed64 capc=0 argc=2
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -13,7 +13,7 @@ leaf fn 5 "greater-than"
 leaf fn 6 "->>"
 leaf fn 7 "vs.analyzer/f1-xthread-form?"
 leaf fn 8 "vs.analyzer/f1-thread-last-expand"
-leaf fn 9 "vs.analyzer/f1-step-kind"
+leaf fn 9 "vs.analyzer/f1-step-kind-x"
 leaf fn 10 "f__vs-f1r"
 leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "u__vs-f1r"
@@ -46,4 +46,4 @@ leaf clo-504779a08560ed64 4 "vs.analyzer/make-list"
 inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/f1-emit-names-ok?
 layout value
-minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

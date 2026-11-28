@@ -3,7 +3,7 @@ name java.util.AbstractMap/-put
 source src/java/util/AbstractMap.vs
 span sha256:aba664dc53a101ca8b62aa597004472cb9bbda36c180b88b07989cb75240649d 432
 order 1000000
-module fn fn.wasm sha256:49ccaac0aa6dfaae7d87ccac46cf41ea868f6804677f55caa00759c4f97342fe 2633 kind=1 arity=67
+module fn fn.wasm sha256:c906973364a71689107ffa7940035da8db80e4092f75897e94c7696fe39036b6 2641 kind=1 arity=67
 leaf fn 0 "\x02:sorted"
 leaf fn 1 "get"
 leaf fn 2 "true?"
@@ -33,4 +33,4 @@ leaf fn 25 "contains?"
 leaf fn 26 "\x02:ks"
 leaf fn 27 "conj"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

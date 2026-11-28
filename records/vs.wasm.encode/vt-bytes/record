@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/vt-bytes
 source src/vs/wasm/encode.vs
 span sha256:3e8d13be24a78033ef5beb49f19c6a0e26399046a711b072919ff61ae8a05d51 118
-module fn fn.wasm sha256:2ef9f797321c5f333b2e6007cc2863de7960ba3dd63a5a14570d15210cc6dad4 1500 kind=1
+module fn fn.wasm sha256:862f3305a4597a856ccd8f2b233cb7efc4a3e1033d5786c3a5938ce99171180b 1524 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "count"
 leaf fn 2 "nth"
@@ -27,4 +27,4 @@ leaf fn 20 "vs.core/rt-supersede"
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vt
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

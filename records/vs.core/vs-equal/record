@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-equal
 source src/vs/core.vs
 span sha256:d17fb064468c7a7003bc16b992f2b5eb6acd14c2428e56196c4415c92635efeb 1734
-module fn fn.wasm sha256:23db1460705f5217e8b1169709edd12ae038ffab880247ab898eb9f9191d9231 4993 kind=1
+module fn fn.wasm sha256:dd88006336a72fd69fa772010cae8fbd7f5c4c9dfad3f80c7a222de09a6494ea 5030 kind=1
 leaf fn 0 "vs.core/strict-equal?"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/equal-maps"
@@ -23,4 +23,4 @@ inline vs.core/known-collection-type?
 inline vs.core/map-type?
 inline vs.core/sequential-type?
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.net.bytes/hex
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:5149a3227c9ac956c80018afb7eac03e37aa30411a80aad95455e4dad9e2cac0 173
 module meta meta.wasm sha256:e99c1163342040f0697c18d977c945ee9055b04d089cccc314db5ff284eb7706 862 kind=0
-module fn fn.wasm sha256:8db023e2b5d4c19ceb7cd53ddf9b0cbdf8e473412d5656b3eeb45a36a2ecb587 1713 kind=1 arity=65
+module fn fn.wasm sha256:f3d969ca11fc62940195ee0e85beaf7b7981dcb094849540edbd9e93c5403b99 1737 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +23,8 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/bytes->hex"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "alength"
-leaf fn 3 "transient"
-leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.core/rt-scope-open-mark"
+leaf fn 4 "transient"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.core/num-inc"
@@ -41,4 +41,4 @@ leaf fn 17 "apply"
 leaf fn 18 "eve.net.bytes/hex-portable"
 inline eve.encoding/bytes->hex
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

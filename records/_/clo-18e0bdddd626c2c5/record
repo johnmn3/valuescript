@@ -1,0 +1,8 @@
+vs-record 1
+name clo-18e0bdddd626c2c5
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-18e0bdddd626c2c5 clo-18e0bdddd626c2c5.wasm sha256:e97819c9c3119b5001f3529d00643b6eb21a1fa7dac42750353989585d7844a7 436 kind=1 cid=clo-18e0bdddd626c2c5 capc=0 argc=1 arity=65
+leaf clo-18e0bdddd626c2c5 0 "nth"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

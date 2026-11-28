@@ -3,7 +3,7 @@ name clojure.lang.Murmur3/hasheq*
 source src/clojure/lang/Murmur3.vs
 span sha256:597ce12abfc4b5c0e05ac2d8320ab53d8b4abc06d31145238e8c2817eed3cf84 805
 order 1000000
-module fn fn.wasm sha256:70bf428b768069fbdf395a92dd1112d8d97117ca0ddb600ce2e37d19caf1dcd7 4122 kind=1 arity=65
+module fn fn.wasm sha256:117830fb19efd7d34c3596d93dcd9d229c08f97c1c628e759878d08706a386ee 4130 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "java.lang.Object/string-hash"
 leaf fn 2 "clojure.lang.Murmur3/hashInt"
@@ -45,4 +45,4 @@ leaf fn 37 "seq?"
 leaf fn 38 "list?"
 leaf fn 39 "clojure.lang.Murmur3/hashOrdered"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

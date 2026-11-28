@@ -3,7 +3,7 @@ name eve.flat.chunk/write-map-node!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:094e708e9fdd5fa1a404751582a6594b99ef11d35f380c8a627206a7b868e105 241
 module meta meta.wasm sha256:b8f8b0e82a40eca9c6c7c46a91bb7a79fa29b10998c2cd3671a050cdf6415bc8 934 kind=0
-module fn fn.wasm sha256:1e811e70043fcd77fa0de458bddf2d95d5d0b34cb06c35f0f7d320e3567ff65f 969 kind=1 arity=68
+module fn fn.wasm sha256:6caa4eb4a47556bd6f3500d55ac7063cf5143fa940ac48fa643556dfe742598a 1032 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-map-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 7 "clo-b76c2dfce9e44d66"
 leaf fn 8 "eve.flat.chunk/write-offsets-node!"
 leaf fn 9 "vs.core/num-ulong"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

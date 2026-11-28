@@ -3,7 +3,7 @@ name eve.net.bignum/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:1a5b7331ce8c69fdefc21de8d0750f574c49cf9b0c9d5d56a7e13d6ef57d8a4f 345
 module meta meta.wasm sha256:52b3325b2cfbc09a05ccbcc016e4c6a3b427631aa74c2fc238dadbee0e87bcfa 727 kind=0
-module fn fn.wasm sha256:930931556f3052c014e5f3c3ce1707e845c2f447ea5310d28571515b8abd768b 1938 kind=1 arity=66
+module fn fn.wasm sha256:8c6b5e8754be74e34b1297474c093cb5ed4543383f4dc966fe69e576cb9f6ec9 1999 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 18 "vs.core/num-zero?"
 leaf fn 19 "pop"
 inline eve.net.bignum/norm
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

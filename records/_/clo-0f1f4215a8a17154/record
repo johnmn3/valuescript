@@ -1,0 +1,29 @@
+vs-record 1
+name clo-0f1f4215a8a17154
+source src/clojure/lang/Murmur3.vs
+span sha256:bb159660ce761f538cb7b8e6e6dcf0bd604c929901dfb0f879704ba9253af3ab 502
+module clo-0f1f4215a8a17154 clo-0f1f4215a8a17154.wasm sha256:bd9cd31698ddcbe7e1cc9f6253776200e8e2281d9fc7f69c6f9c52abc979b99c 3503 kind=1 cid=clo-0f1f4215a8a17154 capc=0 argc=1 arity=65
+leaf clo-0f1f4215a8a17154 0 "transient"
+leaf clo-0f1f4215a8a17154 1 "vs.core/prog-h-line-parts"
+leaf clo-0f1f4215a8a17154 2 "nth"
+leaf clo-0f1f4215a8a17154 3 "long"
+leaf clo-0f1f4215a8a17154 4 "vs.core/rt-addr"
+leaf clo-0f1f4215a8a17154 5 "vs.core/rt-scan16"
+leaf clo-0f1f4215a8a17154 6 "mmap/u8"
+leaf clo-0f1f4215a8a17154 7 "values-equal"
+leaf clo-0f1f4215a8a17154 8 "vs.core/bw-view"
+leaf clo-0f1f4215a8a17154 9 "int"
+leaf clo-0f1f4215a8a17154 10 "conj!"
+leaf clo-0f1f4215a8a17154 11 "reduced?"
+leaf clo-0f1f4215a8a17154 12 "unreduced"
+leaf clo-0f1f4215a8a17154 13 "vs.core/rt-indexed?"
+leaf clo-0f1f4215a8a17154 14 "count"
+leaf clo-0f1f4215a8a17154 15 "vs.core/rt-range-parts"
+leaf clo-0f1f4215a8a17154 16 "less-than"
+leaf clo-0f1f4215a8a17154 17 "greater-than"
+leaf clo-0f1f4215a8a17154 18 "seq"
+leaf clo-0f1f4215a8a17154 19 "first"
+leaf clo-0f1f4215a8a17154 20 "next"
+leaf clo-0f1f4215a8a17154 21 "persistent!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

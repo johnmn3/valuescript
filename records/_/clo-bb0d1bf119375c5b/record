@@ -2,7 +2,7 @@ vs-record 1
 name clo-bb0d1bf119375c5b
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:6aad54fdb0cfc7ff678ad5ec1f8f1b82c646776cc7f161e5a1cca7a0c8beb9b3 892
-module clo-bb0d1bf119375c5b clo-bb0d1bf119375c5b.wasm sha256:49492c4e0ae1f724df9e886c836729fb89b31de5beebd9aed8ef5776e6620966 1457 kind=1 cid=clo-bb0d1bf119375c5b capc=0 argc=5 arity=69
+module clo-bb0d1bf119375c5b clo-bb0d1bf119375c5b.wasm sha256:4e0945f8ebddacd5396bf8e9b44d6ef1547b811efffe1f395aca2aef3a0a3574 1497 kind=1 cid=clo-bb0d1bf119375c5b capc=0 argc=5 arity=69
 leaf clo-bb0d1bf119375c5b 0 "eve.types/translate-protos"
 leaf clo-bb0d1bf119375c5b 1 "\x01deftype"
 leaf clo-bb0d1bf119375c5b 2 "list"
@@ -24,4 +24,4 @@ leaf clo-bb0d1bf119375c5b 17 "\x01print-dup"
 leaf clo-bb0d1bf119375c5b 18 "resolve"
 leaf clo-bb0d1bf119375c5b 19 "\x01defmethod"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

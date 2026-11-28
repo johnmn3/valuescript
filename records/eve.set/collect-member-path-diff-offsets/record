@@ -3,7 +3,7 @@ name eve.set/collect-member-path-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:0be367365d735298b83790b3660f1fd3530fe388a7abf6e6af68360d25066ec5 1487
 module meta meta.wasm sha256:340225fb603e03986cd5f55ee9b44c08ffb5fa153c8ac49983600b85c89d2ee3 1304 kind=0
-module fn fn.wasm sha256:13a1b17592103b83c26fd142c949782a46b6e352f16eff50c929e8871d86fa56 1465 kind=1 arity=67
+module fn fn.wasm sha256:4dc5a52a3dfc378d4f795678cbbf4f49f964e6dd8706346105c8138c522765f9 1528 kind=1 arity=67
 leaf meta 0 "eve.set/collect-member-path-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.set/serialize-val-bytes
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

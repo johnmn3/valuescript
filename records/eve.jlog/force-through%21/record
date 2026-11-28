@@ -3,7 +3,7 @@ name eve.jlog/force-through!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:eb89536bd2c75b22343ab9ae0a1f27e97a96780acdf88ca46d96ab94b4f86183 686
 module meta meta.wasm sha256:2c5d64687aaff3ac4b20e757fdd72d9a4e5065ecb4cd6e9372fbdc27303156f0 1060 kind=0
-module fn fn.wasm sha256:84b1e3544beb724a0aa6a39156dbb9772a9638eec0f3684ace899d8a4d90900b 2832 kind=1 arity=65
+module fn fn.wasm sha256:55186278320e265127cc06fdee2d7326fe13644299b0844fb4eeca7d8ba940c4 2880 kind=1 arity=65
 leaf meta 0 "eve.jlog/force-through!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-notify-i32!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

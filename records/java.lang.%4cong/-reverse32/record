@@ -3,8 +3,8 @@ name java.lang.Long/-reverse32
 source src/java/lang/Long.vs
 span sha256:ca0b70e970393f3b6a48cff18cc4fed0bb0b91bccb98db4e5afe3aa18974bffc 191
 order 1000000
-module fn fn.wasm sha256:97ea9e0971ce109a50c73898202eb13740c06996c8c9a838024dc932556b1510 815 kind=1 arity=65
+module fn fn.wasm sha256:1adc318b37f8cbde53b943998acb754073e3650e3866c222b783734de839f159 839 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "quot"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

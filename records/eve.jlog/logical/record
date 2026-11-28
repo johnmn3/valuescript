@@ -3,7 +3,7 @@ name eve.jlog/logical
 source vendor/eve/src/eve/jlog.cljc
 span sha256:0bb753dfb94079379c9e347dfeca1e42fdf58c219d9fc9aa76cfc799c7465e5e 1350
 module meta meta.wasm sha256:33e1b5c4fb436a851ea1f14a9c4ad361fbbed654c51149dc5a1d1d2c7712ec41 1091 kind=0
-module fn fn.wasm sha256:c1347bd45def60d677da5c59fd6d519c962553954240499a6c4937100ad27794 1795 kind=1 arity=65
+module fn fn.wasm sha256:8dc63340d313a2af96c9c777f4d9880a862d6bd8503f8dc8ef7ce7d6ea2d0c99 1832 kind=1 arity=65
 leaf meta 0 "eve.jlog/logical"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 20 "map"
 leaf fn 21 "eve.jlog/concat-bodies"
 leaf fn 22 "assoc"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

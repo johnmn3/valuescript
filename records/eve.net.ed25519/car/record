@@ -3,7 +3,7 @@ name eve.net.ed25519/car
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:c3c0030281e5584ed4a7d93e6bcfb44266d4c3c1094b7c6728ed45c98bc260f9 342
 module meta meta.wasm sha256:d18c8adfd68123e58f160d1bdd265659ad38fbdadb4241faebf4f8b0daac1334 890 kind=0
-module fn fn.wasm sha256:ebf973447086923475d42045569345109754bc0aeb6700e7e6c30b76391c34ac 942 kind=1 arity=65
+module fn fn.wasm sha256:6ef2762446423a0e6467bd2a3d514a533ec0d4695d4b23a13c2320c3c6980a9c 979 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/car"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "assoc"
 inline eve.net.ed25519/fdiv
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

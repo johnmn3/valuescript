@@ -3,7 +3,7 @@ name vaeve.deftype-proto.macros/host-deftype
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:2274459287e68d5d6204d50073110af5542bc20d25f98bebe41aa006156854fb 1485
 order 1
-module fn fn.wasm sha256:559cc866196d0685a63144d88618ee6afb08e1784a9f73df70f3650ea6061eec 2549 kind=1 arity=69
+module fn fn.wasm sha256:0a624728d871ab52c7e4cb0143f37d6f6cd003c1923bdcb1051801a2e1fb12c2 2607 kind=1 arity=69
 leaf fn 0 "eve.deftype-proto.type-io/type-io-spec"
 leaf fn 1 "\x01do"
 leaf fn 2 "\x02:body"
@@ -45,4 +45,4 @@ leaf fn 37 "name"
 leaf fn 38 "str"
 leaf fn 39 "\x01quote"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -4,7 +4,7 @@ source vendor/eve/src/eve/coll.cljc
 span sha256:211e0da1c52f6e94a34e45efc4eaca32a78bdd2851b692e689cca0d4e8ed10e8 408
 module meta meta.wasm sha256:23e9aea8b60448dff8f506d9326001dc0e80eb202f3b54957a2422f4a67ac3d5 920 kind=0
 module fn fn.wasm sha256:bc6aa5a13cde78f370645d761edd83c1387947c56b0c3278a14e5217512feb67 1535 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:a66323346cc80032de7be8d5d1bafb83f9137370966468b227371c23eae59509 1743 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:908c6f8c6055b54b0e82d567a8d7b34f5a2ce0e8b06fab372a8aa1682ddb2922 1780 kind=1 arity=67
 leaf meta 0 "eve.coll/seq-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

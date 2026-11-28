@@ -3,7 +3,7 @@ name java.lang.Long/numberOfLeadingZeros
 source src/java/lang/Long.vs
 span sha256:e550d987c39ef1843fa8ee322bd75f74a19f0c6adc28d3370343d244e1ae8ab4 394
 order 1000000
-module fn fn.wasm sha256:7fb439de19728c8aa830d117c01724087e5e5fa580824e25f10de468087b304e 2759 kind=1 arity=65
+module fn fn.wasm sha256:75a7b567cc1db6be2bb1ed90cb3eefb2c3363f10d21d7d884c4abc8b18943419 2783 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -28,4 +28,4 @@ leaf fn 20 "values-not-equal"
 leaf fn 21 "nth"
 leaf fn 22 "greater-or-equal"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

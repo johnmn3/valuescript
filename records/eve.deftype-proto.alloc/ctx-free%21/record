@@ -5,7 +5,7 @@ span sha256:5b768d6d85c5e9c08e9adbd86d9fbb4679738f500f681dd743bf7a23875c64e8 159
 module meta meta.wasm sha256:5c0e9fec761e02ad4b25ff20a6faa930f10f2dcc4ba3696ef35e4f2d2150df6e 1017 kind=0
 module value value.wasm sha256:d3693f12829f2ff55eda80bdd01a9cee48f746062618fedd11f3f262cb780eb5 485 kind=2
 module meta.1 meta.1.wasm sha256:bbef6f64eadb81476329ebcaf9f04f3e45837f456015ce0f44fa82f8321dd4b4 718 kind=0
-module fn fn.wasm sha256:e2adf16dfbfcdef8662acc621dcc4acf0b11b2398c186f628620978c948ee2df 16195 kind=1 arity=66
+module fn fn.wasm sha256:243b16212d76262aae541d5e4394cd566e2fbb736d0c6869e52b4b04c78ed16e 16299 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/ctx-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -84,4 +84,4 @@ inline eve.slab-io/bitmap-free!
 inline eve.slab-io/region-add-i32!
 inline eve.slab-io/region-store-i32!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

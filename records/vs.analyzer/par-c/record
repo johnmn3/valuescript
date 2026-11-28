@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/par-c
+source src/vs/analyzer.vs
+span sha256:16eae5a65684f700d2049855f9ee018023ba97efe5a3c788ca92025bd3a7e5d8 56
+module fn fn.wasm sha256:61afa1c7fdede4ecbdf3baee583ed50f7b15b17e97477d7a236e3df8c64d17f6 369 kind=1
+leaf fn 0 "clojure.core"
+leaf fn 1 "vs.reader-host/sym"
+layout none
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

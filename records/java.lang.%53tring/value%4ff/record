@@ -3,8 +3,8 @@ name java.lang.String/valueOf
 source src/java/lang/String.vs
 span sha256:929f1c0935a60d42b8dcc0dd1cc71be5665344fceb23d346fac4f0b5d4e9ec83 291
 order 1000000
-module fn fn.wasm sha256:176fa6021ed3b461460ea6aed77f4321c791619940f7a8d76a3ee4b17860dd1e 2776 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:a6ede3e7eb4ae16f95844b818436511f1fcfa615b3268ff08119e143c4d4aedd 1942 kind=1 arity=67
+module fn fn.wasm sha256:2dc3d628d37697c465450a8b4eb096baacc30fc16bda184148fb6c38b575e59d 2808 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:d5aa13ae0b235c96821bdf5dd9b9023bd18d64d312d568fff7369804cd7148f3 1974 kind=1 arity=67
 leaf fn 0 "vector?"
 leaf fn 1 "char?"
 leaf fn 2 "lookup-value"
@@ -50,4 +50,4 @@ leaf fn.1 13 "vs.core/rt-supersede"
 leaf fn.1 14 "map"
 leaf fn.1 15 "apply"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

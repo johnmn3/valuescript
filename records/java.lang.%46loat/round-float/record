@@ -3,7 +3,7 @@ name java.lang.Float/round-float
 source src/java/lang/Float.vs
 span sha256:9c5ccbedb9dc0cc7e61dbdc441f0d01bbebdce6da43d0f19395973eaf736f252 608
 order 1000000
-module fn fn.wasm sha256:85cdc237164b5a8bbe18800af1ff0a40b6254d1571e1c73f6b95846e6d6506f2 3516 kind=1 arity=65
+module fn fn.wasm sha256:9ba7daf4d9bb8cb746067aab82361db7b6fed81196857bc3bb9042182cf48f98 3588 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -26,4 +26,4 @@ leaf fn 18 "java.lang.Float/two128"
 leaf fn 19 "lookup-value"
 leaf fn 20 "vs.core/rt-dbl"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

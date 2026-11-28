@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-f1-armc
 source src/vs/macros.vs
-span sha256:f803f166013b8177b59fb03266fe8d5382fadcd1ea5529ad66d2951204b16f6d 795
-module fn fn.wasm sha256:a4dd5eddcf0a31eedf788baf9fce880828f6b07859d69b08a7d21e2b6703e356 8799 kind=1
+span sha256:a607560137529538b20d5fbf4b64a9bc5d5626f401de5a0ba9f3f1e2ebb24721 827
+module fn fn.wasm sha256:c1b5b38c3c64e0b80aa2ea5f02f2104feb37107e8ec356cb65cc02dc6e1461d9 8837 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "lo"
 leaf fn 2 "__f"
@@ -32,6 +32,7 @@ leaf fn 25 "<"
 leaf fn 26 ">"
 leaf fn 27 "vs.macros/-f1-body"
 leaf fn 28 "vs.macros/-f1-exit"
+leaf fn 29 "vs.macros/-f1-head"
 inline vs.macros/-core-sym
 inline vs.macros/-f1-t
 inline vs.macros/-list2
@@ -39,4 +40,4 @@ inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 layout value
-minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

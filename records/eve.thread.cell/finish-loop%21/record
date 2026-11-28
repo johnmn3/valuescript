@@ -3,7 +3,7 @@ name eve.thread.cell/finish-loop!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:93f5d76782578d6a69c104d4293a870a65b0cae40e136e8b49b7766e48046740 712
 module meta meta.wasm sha256:5d75540f7d0a938a6514a3826b2ee5ccd17c84973888ae74dee861f4d2f71472 1246 kind=0
-module fn fn.wasm sha256:38d4bd1efc1462500abdbd3b50b27ce6c5af194983621f76bfa543395239b57c 2690 kind=1 arity=64
+module fn fn.wasm sha256:16a17b2493916fae92595a8d3a5247a894468fea2ce894fa759a4ef2b4809c6e 2714 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/finish-loop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ inline eve.thread-host/self
 inline eve.thread-host/send!
 inline eve.thread.cell/st
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

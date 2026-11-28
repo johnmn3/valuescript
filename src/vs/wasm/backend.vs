@@ -2269,7 +2269,7 @@
   "w5-emit-idoor: THE INT LOOP DOOR (jw/w5-idoor-cands decides) — the candidates' guards ANDed, then `if (result rmt)` over
    the typed copy and the loop as it was, each at rmt -> [form rmt]"
   [cx node env rt cs]
-  (let [rmt (jw/w5-idoor-rmt node env rt) inits (jw/w5-idoor-inits node cs)
+  (let [rmt (jw/w5-idoor-rmt node env rt) inits (jw/w5-idoor-inits (cx-mb cx) node env cs)
         g (loop [j 1 g (d-idoor-test cx (jw/-vnth inits 0) env)]
             (if (< j (jw/-vcount inits)) (recur (inc j) (cu/dsl-list3 'wasm/bit-and g (d-idoor-test cx (jw/-vnth inits j) env))) g))]
     (cu/pair (cu/dsl-list6 'wasm/if :- (vt-kw (jw/w6-valtype rmt)) g
@@ -2280,7 +2280,10 @@
   "w5-emit-loop-at: THE INT LOOP DOOR when jw/w5-idoor-cands names candidates, else d-emit-loop-at1"
   [cx node env rt]
   (let [cs (jw/w5-idoor-cands (cx-mb cx) node env)]
-    (if (> (jw/-vcount cs) 0) (d-emit-idoor cx node env rt cs) (d-emit-loop-at1 cx node env rt))))
+    ;; the door only when its inits answer every candidate (jw/w5-emit-loop-at's rule): else the loop as it was
+    (if (and (> (jw/-vcount cs) 0) (= (jw/-vcount (jw/w5-idoor-inits (cx-mb cx) node env cs)) (jw/-vcount cs)))
+      (d-emit-idoor cx node env rt cs)
+      (d-emit-loop-at1 cx node env rt))))
 (defn d-emit-loop-at1
   "w5-emit-loop-at1: each binding's init at its joined type (held when it is a slab offset), set; then `loop (result rmt)`
    over the tail walk, whose env carries the loop's depth and a mark on each held loop local; rmt is rt when a rung consumer

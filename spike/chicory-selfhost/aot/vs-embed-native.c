@@ -56,7 +56,9 @@
 #ifndef VSEN_AOT_DIR
 #define VSEN_AOT_DIR "."
 #endif
-#define MAXREC 16384
+/* the records a session may load: a `vs.thread` program's session over the 146-source eve stream loads 13,221 (MEASURED
+ * 2026-11-27, CP31's pair), so 16,384 left a quarter of headroom; the per-thread arrays are calloc'd or static (bss) */
+#define MAXREC 65536
 #define MAXTHR 16
 #define MAXARG 16
 extern char **environ;
@@ -934,12 +936,51 @@ static imod *rec_imod(int ri, char **why) {
   return M;
 }
 /* -> the record's slot, -1 refused (why), -2 not interpretable: the caller builds it natively */
+/* THE IR CACHE: a record's IR beside its native object's place, <cache>/<key>/ir (the key is the toolchain's id and
+ * the module's sha, rb_key's), so a record is translated by the resident emitter once per box, not once per session.
+ * MEASURED before (CP30/CP31): a session installing eve's stream on this tier loaded 4-5 records a second, each one
+ * an `ir` request to the emitter's JVM; the stream's records are the same every compile. Written whole and renamed in. */
+static uint8_t *ir_cache_read(const char *key, size_t *n) {
+  char p[4500];
+  snprintf(p, sizeof p, "%s/%s/ir", cache_dir, key);
+  FILE *f = fopen(p, "rb");
+  if (!f) return NULL;
+  uint8_t *b = NULL;
+  if (!fseek(f, 0, SEEK_END)) {
+    long len = ftell(f);
+    if (len > 0 && !fseek(f, 0, SEEK_SET) && (b = malloc((size_t) len)) && fread(b, 1, (size_t) len, f) != (size_t) len) {
+      free(b);
+      b = NULL;
+    }
+    if (b) *n = (size_t) len;
+  }
+  fclose(f);
+  return b;
+}
+static void ir_cache_write(const char *key, const uint8_t *b, size_t n) {
+  char d[4500], t[4600], p[4600];
+  snprintf(d, sizeof d, "%s/%s", cache_dir, key);
+  mkdir(cache_dir, 0777);
+  mkdir(d, 0777);
+  pthread_mutex_lock(&emit_mu);
+  snprintf(t, sizeof t, "%s/ir.tmp.%d.%ld", d, (int) getpid(), ++build_seq);
+  pthread_mutex_unlock(&emit_mu);
+  snprintf(p, sizeof p, "%s/ir", d);
+  FILE *f = fopen(t, "wb");
+  if (!f) return;
+  int ok = fwrite(b, 1, n, f) == n;
+  if (fclose(f) || !ok || rename(t, p)) unlink(t);
+}
 static int rec_add_interp(int k, const char *path, const uint8_t *b, size_t n, int kernel, const build_t *key,
-                          long long t0, char **why) {
+                          long long t0, char **why, const char *ckey) {
   size_t irn = 0;
   long long ens = 0;
   char *w = NULL;
-  uint8_t *ir = ir_emit(path, &irn, &ens, &w);
+  uint8_t *ir = ir_cache_read(ckey, &irn);
+  if (!ir) {
+    ir = ir_emit(path, &irn, &ens, &w);
+    if (ir) ir_cache_write(ckey, ir, irn);
+  }
   if (!ir) {
     fprintf(stderr, "vs-embed-native: record %d: no IR (%s); built natively\n", k, w);
     free(w);
@@ -987,7 +1028,7 @@ static int rec_add(int k, const char *path, const uint8_t *b, size_t n, int kern
     char key[65];
     rb_key(b, n, &j, key);
     if (!j.bt.hit) {
-      int i = rec_add_interp(k, path, b, n, kernel, &j.bt, t0, why);
+      int i = rec_add_interp(k, path, b, n, kernel, &j.bt, t0, why, key);
       if (i != -2) return i;
     }
   }

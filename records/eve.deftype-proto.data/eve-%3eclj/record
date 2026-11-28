@@ -5,7 +5,7 @@ span sha256:3c6ededb0a1f7b78708b0d2a14616a543e3b242d698e360ea8dd0c53ecbca6dd 215
 module meta meta.wasm sha256:6c37b1b5517e16752e4ebd4eebcaafc656adcecd1fb0b4d2a8c3fb260849aeaa 1636 kind=0
 module value value.wasm sha256:775fa9ca32922250ec8026ce4068b451927a56f1966cf63b4d1db854bb5c7d47 483 kind=2
 module meta.1 meta.1.wasm sha256:c6e45409d01e7ab5013d0a27cda4e9d80764f42a5889844b5d0a463e2df786b9 714 kind=0
-module fn fn.wasm sha256:077a7eb7d5475578f31115ef75f98bea8727159230dd84e1391eef2f3c7bd762 3581 kind=1 arity=65
+module fn fn.wasm sha256:8bee0698f31d6082de3c6657ff5f08638dec36b3049e06ddd263bcfc4ca144ed 3613 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/eve->clj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,4 +81,4 @@ leaf fn 41 "ex-info"
 leaf fn 42 "throw-error"
 inline eve.deftype-proto.data/seq->host
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.net.bytes/units->str
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:903ebe330df2f0c3b02c107e7e9a4ce0d5e64e4acd2810c92a66a95b616e3864 436
 module meta meta.wasm sha256:8ff37b945e2209b9974f0c385b61083b006b5ce8de27cb46e7d4c36d6848dd86 875 kind=0
-module fn fn.wasm sha256:93f1905e29fc67042fd491aafe263f59f008bc60c1e9fde2b5e8b1d260bc9bd3 2087 kind=1 arity=65
+module fn fn.wasm sha256:bdd1dd478ca1bfcd3840b87e6600c74a06b809db15fbe21442550b2d02163c46 2111 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/units->str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 14 "conj!"
 leaf fn 15 "eve.encoding/code-points->string"
 inline eve.net.bytes/code-points
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

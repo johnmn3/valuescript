@@ -3,7 +3,7 @@ name vs.interop/linearize*
 source src/vs/interop.vs
 span sha256:86052a6647fd8f5f04fe7a252188bc3f65a8deb59d4062d5feaabf0d03219027 457
 order 1000000
-module fn fn.wasm sha256:e5b1d93cfb0989dce3658c7bc91738c0f34691964994661db3aa79489e899e2e 1002 kind=1 arity=65
+module fn fn.wasm sha256:f2f0f5ae884fe5a76d7c856128538bb65be1c72e64eaddec29d49c8ef6ad0840 1060 kind=1 arity=65
 leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "empty?"
 leaf fn 2 "first"
@@ -15,4 +15,4 @@ leaf fn 7 "concat"
 leaf fn 8 "conj"
 leaf fn 9 "vs.core/rt-supersede"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

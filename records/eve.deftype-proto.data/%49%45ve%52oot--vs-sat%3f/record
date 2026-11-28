@@ -3,7 +3,7 @@ name eve.deftype-proto.data/IEveRoot--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:a9ba1a7f73a00935a4f842388e4d8f894ba198000a01606b77a6169e158b4313 262
 order 1000000
-module fn fn.wasm sha256:87ff0ebdb96b903eb68484693efddde824363af3b4768ec36aaee3224e772109 2860 kind=1 arity=65
+module fn fn.wasm sha256:93e32e39bc86627516759ceb91974c8c7d2e035c91340fee54da63f3cd7e5213 2884 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

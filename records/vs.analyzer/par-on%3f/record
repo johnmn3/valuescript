@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/par-on?
+source src/vs/analyzer.vs
+span sha256:f45980b8b68b5488088a938c33dda4e7d64a2fd40b757ed9023fdc1e404d1108 179
+module fn fn.wasm sha256:644f875c5ee080d831daa4ec076f6bac3e44309dc5d4617878d8d4ee776e50a5 776 kind=1
+leaf fn 0 "vs.analyzer/par-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_PAR"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

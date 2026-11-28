@@ -6,7 +6,7 @@ module meta meta.wasm sha256:2b9a2e41009e7a50de7d0bc78b044b7eda2410b78ca9a7276dd
 module meta.1 meta.1.wasm sha256:b85e92001bc08fc5cb29fc6990507d49975b58d276661bfce92fce390ef2d22c 2646 kind=0
 module meta.2 meta.2.wasm sha256:2b9a2e41009e7a50de7d0bc78b044b7eda2410b78ca9a7276dd9d2023e6481a6 471 kind=0
 module meta.3 meta.3.wasm sha256:ccf6844e1ffd7718ca4013e506afc31d1588cace2244a3e416d2f11cf197ad2e 478 kind=0
-module fn fn.wasm sha256:93a8a7edb536987d599f5623238dd00f0630a5e1fc1c293c4abbe55ca449e7b7 3013 kind=1 arity=67
+module fn fn.wasm sha256:71f9c7f72dbace894cbf8320551598192b2544f9bea1f2f5db22453a0f08ac7e 3149 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.macros/register-eve-type!"
 leaf meta 1 "make-fn-value"
 leaf meta.1 0 "eve.deftype-proto.macros/register-eve-type!"
@@ -74,4 +74,4 @@ leaf fn 40 "\x02:fn"
 inline eve.types/print-form
 inline eve.types/reader-of
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

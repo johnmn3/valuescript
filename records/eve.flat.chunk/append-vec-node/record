@@ -3,7 +3,7 @@ name eve.flat.chunk/append-vec-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6e709cfc2ce512188f798bd1cc15ffebbf78aec2f012f58e14d6cb1e73b82465 202
 module meta meta.wasm sha256:96efd23b5f347cdf0669767a18981acf5ff45626d545b9c0e6518e89b6c0e6e5 1002 kind=0
-module fn fn.wasm sha256:ef486c97960f7d088e8a016602f59d75f3f8103499df29222bc1f43fc1d67175 686 kind=1 arity=66
+module fn fn.wasm sha256:31ce3058f83e38973a35e36f5209e36a07a2f375dd81848aa520000562f5db2b 724 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/append-vec-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 1 "clo-ada048989e207584"
 leaf fn 2 "eve.flat.chunk/write-offsets-node!"
 leaf fn 3 "vs.core/num-ulong"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

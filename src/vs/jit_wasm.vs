@@ -11773,13 +11773,27 @@
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (vs.jit.wasm-builder/i32-const mb 0)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
-;; the candidates' inits, in binding order
-(defn w5-idoor-inits [node cs]
+;; the candidates' inits, in binding order — only an init w5-idoor-init? admits: a binding whose slot a candidate names
+;; but whose init is not that (aget L k) IRCall is not the candidate's. MEASURED before (the landing lane, 2026-11-27, CP33's
+;; tree: the compiler re-minted by CP32's builder 7f54f5677572151f): picked by slot alone, a binding sharing a candidate's
+;; slot handed d-idoor-test a node that is no IRCall; its `(call-arg init 0)` — folded by caller-trust to IRCall's args slot
+;; (i32.load offset=28, w5-emit-call-node-idx: the corpus applies call-arg to IRCall only) — read a word that is no list,
+;; and the builder trapped `out of bounds memory access` compiling toolchain/speed-probe.vs's fifth form. The builder of
+;; the generation before folded nothing there, and the node's own fields answered nil.
+;; SELECTED BY THE CANDIDATES' OWN TEST, NOT BY SLOT (the landing lane, 2026-11-28): w5-idoor-cands keeps a binding's slot
+;; when its init is at the host class and w5-idoor-init? admits it; the same test here picks that binding's init, so the two
+;; vectors hold the same bindings in the same order with no compare between them. MEASURED before (CP33d's builder
+;; ecb3445af1235130, the compiler re-minted by 4e1d888718e303f1): the slot match `(= (-vnth cs j) (ir-bind-slot node i))`
+;; found no binding, inits was empty, d-emit-idoor's `(-vnth inits 0)` answered nil, and d-idoor-test's caller-trust
+;; folded `(call-arg init 0)` read address 28 — `out of bounds memory access` compiling toolchain/speed-probe.vs (`hex`),
+;; at a word that moved with unrelated loops of the form. cs stays a parameter: the emitters compare the two counts.
+(defn w5-idoor-inits [mb node env cs]
   (let [nb (nbinds node)]
     (loop [i 0 v (-vempty)]
       (if (< i nb)
-        (recur (inc i) (if (loop [j 0] (if (< j (-vcount cs)) (if (= (-vnth cs j) (ir-bind-slot node i)) true (recur (inc j))) false))
-                         (-vconj v (bind-init node i)) v))
+        (recur (inc i) (let [init (bind-init node i)]
+                         (if (and (= (w5-init-mt init env) (w6-mt-host)) (w5-idoor-init? mb init env))
+                           (-vconj v init) v)))
         v))))
 ;; the door's result class: the loop as it was, at the value walk's type unless a consumer set rt
 (defn w5-idoor-rmt [node env rt]
@@ -11789,7 +11803,7 @@
           r (w5-tail-result-mt (ir-body node) (w5-rng-loop-env node eb))]
       (if (= r -1) 0x7f r))))
 (defn w5-emit-idoor [mb node env rt cs]
-  (let [rmt (w5-idoor-rmt node env rt) inits (w5-idoor-inits node cs)]
+  (let [rmt (w5-idoor-rmt node env rt) inits (w5-idoor-inits mb node env cs)]
     (w5-emit-idoor-test mb (-vnth inits 0) env)
     (loop [j 1] (when (< j (-vcount inits)) (w5-emit-idoor-test mb (-vnth inits j) env) (vs.jit.wasm-builder/i32-and mb) (recur (inc j))))
     (if (= (w6-valtype rmt) 0x7c) (vs.jit.wasm-builder/if-result-f64 mb) (vs.jit.wasm-builder/if-result-i32 mb))
@@ -11801,9 +11815,13 @@
 
 ;; rt: the loop's result class when a rung consumer set it (w5-loop-rung-mt: 0xF2 / 0xF3), else -1 — the value walk's own type
 (defn w5-emit-loop-value [mb node env] (w5-emit-loop-at mb node env -1))
+;; the door only when its inits answer every candidate (w5-idoor-inits): a count apart, the loop as it was — never a guard
+;; read from a candidate that has no init
 (defn w5-emit-loop-at [mb node env rt]
   (let [cs (w5-idoor-cands mb node env)]
-    (if (> (-vcount cs) 0) (w5-emit-idoor mb node env rt cs) (w5-emit-loop-at1 mb node env rt))))
+    (if (and (> (-vcount cs) 0) (= (-vcount (w5-idoor-inits mb node env cs)) (-vcount cs)))
+      (w5-emit-idoor mb node env rt cs)
+      (w5-emit-loop-at1 mb node env rt))))
 (defn w5-emit-loop-at1 [mb node env rt]
   (let [nb    (nbinds node)
         mts   (w5-loop-mts node env)

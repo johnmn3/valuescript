@@ -4,7 +4,7 @@ source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:c648ba7ec4f2599e21ef3a3486a334c467c2c2d570a2617a70a9786796467897 8079
 module meta meta.wasm sha256:1cfeedfaf98d90b479406dfec729caf2f9f4e6b99b30f967d34bf012f878a861 1610 kind=0
 module fn fn.wasm sha256:651ca8d6652036526a1855c5c0c4ba221e29c12bc3da86e4f5957796f61d03eb 477 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:a381f39d6caf6c4cbf754c7b4f13cd9327805082b8ca45113dcefdcf701b3713 175488 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:379fef3f064b1cd08413205b288a4985aa4e0ac1e9e9614942e563bc0af6c1f5 177438 kind=1 arity=67
 leaf meta 0 "eve.codec/eve-bytes->value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -134,4 +134,4 @@ inline eve.encoding/make-ratio
 inline eve.encoding/ms->date
 inline eve.encoding/unsupported
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

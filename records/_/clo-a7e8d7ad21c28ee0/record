@@ -5,4 +5,4 @@ span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 179
 module clo-a7e8d7ad21c28ee0 clo-a7e8d7ad21c28ee0.wasm sha256:53fec68c0b5ed5117b0d9190aabe90ceb7718daa00e0067acb918617f9f3cf2a 525 kind=1 cid=clo-a7e8d7ad21c28ee0 capc=0 argc=3 arity=67
 leaf clo-a7e8d7ad21c28ee0 0 "vs.core/prog-h-var-alter-root!"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/par-s
+source src/vs/analyzer.vs
+span sha256:adf4f8db0ff5e306d980e9864e7f2edd80a715539c5a1b835e08b31faf3eea71 45
+module fn fn.wasm sha256:ed2280f2a2c4d2d049491de81962ca4a49c1ef2a7840ab145c48936cea68160d 367 kind=1
+leaf fn 0 "vs.reader-host/sym"
+layout none
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

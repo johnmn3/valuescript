@@ -3,7 +3,7 @@ name eve.flat.chunk/write-batch!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
 module meta meta.wasm sha256:dc81bf80451a7155093270bd82d704c3219cab72a5ab71a63c446dc49f4d686c 926 kind=0
-module fn fn.wasm sha256:e2e6c23440a02f4d295a8035e8a402bff6fa2ec699d75f59643566e32486cdf9 19798 kind=1 arity=68
+module fn fn.wasm sha256:193fe0cb94f27c1e4d32ce0da8375b4fd19440e73dc24bd6060fad498863f238 20001 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-batch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

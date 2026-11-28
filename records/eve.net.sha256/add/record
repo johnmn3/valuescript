@@ -3,7 +3,7 @@ name eve.net.sha256/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
 module meta meta.wasm sha256:12a41d4e0dd9614d58c3b59a7c2ec7c393e9e1ed27347c1e5a0e8a7c4e0a91ad 788 kind=0
-module fn fn.wasm sha256:e5f2362f3110b3e244b07dbb05707decddf5b8dcee2ff0fcd880fe4635d1b4b6 706 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:f3d204e271aceeeb3539922004bb3d9311f74e377fd351b1e176db3abebcc801 885 kind=1 arity=65 rest=1
 leaf meta 0 "eve.net.sha256/add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,13 +20,15 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "identity"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "lookup-value"
-leaf fn 3 "clo-3166961a73deaad2"
-leaf fn 4 "vs.core/prog-h-c9-site"
-leaf fn 5 "eve.net.u64/TWO32"
-leaf fn 6 "vs.core/num-mod"
+leaf fn 0 "vs.core/num-add"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-596c738245eb8e9d"
+leaf fn 3 "vs.core/prog-h-c9-site-e"
+leaf fn 4 "\x02:vs.fold/rerun"
+leaf fn 5 "identical?"
+leaf fn 6 "reduce"
+leaf fn 7 "eve.net.u64/TWO32"
+leaf fn 8 "vs.core/num-mod"
 inline eve.net.u64/u32
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

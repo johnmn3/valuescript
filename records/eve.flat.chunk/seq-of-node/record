@@ -3,7 +3,7 @@ name eve.flat.chunk/seq-of-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6d8c1db9b293823590d772d44172200607b55ef7218e1780aaa661dca630bae5 488
 module meta meta.wasm sha256:3486b644265066d3d323bc83a0ba27ae9b0f93383df7f133e354373428cc4b4b 1329 kind=0
-module fn fn.wasm sha256:6f5636c5739b02d8b4d6f7580889732601d92a6f5acb471a4dd60875c3b9a882 721 kind=1 arity=66
+module fn fn.wasm sha256:4c2ab3a260bff83015004a4390bb8d1d40c3eff50fe878a6a65090476a1bd17b 767 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/seq-of-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 4 "range"
 leaf fn 5 "map"
 leaf fn 6 "seq"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

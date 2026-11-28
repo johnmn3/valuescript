@@ -5,7 +5,7 @@
 # A pair dir holds valuescript.wasm and valuescript-core.wasm with their sidecars (byform-land's land/; the tree's
 # src/vs/kernel/wasm/). The fixed probe (toolchain/speed-probe.vs: the per-byte sha256 loop as it was before Act 4 U4.1)
 # is compiled by each pair (VALUESCRIPT_PATH / VALUESCRIPT_CORE_PATH, into the launcher's tool cache, whose key carries
-# the builder and the core by content: one pair's module is never served for the other's), and each module runs over the same 1,000,000 bytes RUNS times, the two alternating;
+# the builder and the core by content: one pair's module is never served for the other's), and each module runs over the same BYTES bytes (THE WORKLOAD, below) RUNS times, the two alternating;
 # both digests must equal the input's known one (a round whose ratio decides the pass ends the runs: SPREAD below). The
 # gate compares the FASTEST run of each:
 #   SPEED-GATE: new <sha16> <s> s · previous <sha16> <s> s · ratio <r> (tolerance <t>) -> PASS | STOP
@@ -32,20 +32,34 @@ RUNS=3
 # of 3 is slower than the previous one's by more than a same pair's fastest-of-3 can differ from itself stops the landing.
 # It stops the bootstrap comparison (84f500c1 33.67 s against 3967497266143636 21.03 s: 1.60) and U4.1's 7.6× (35.23 s
 # against 4.63 s). (Was 1.25 until D4-31.)
-TOLERANCE=1.034
-# SPREAD: the single runs' max/min of the same measurement (1.085, the 12 runs above) — how much faster than a run the
-# fastest of RUNS can be
+# RE-MEASURED at THE WORKLOAD below (2026-11-27, the landing lane, one 4-core box alone, load 0.85-1.00; the coordinator's
+# 9:15 AM ET ruling: keep 1.034, and "only if a ~30 s workload still spreads past 1.034 on same-pair runs, re-derive
+# TOLERANCE/SPREAD from that receipt"): CP32's pair 7f54f5677572151f, 12 runs over two same-pair gates: 26.15-28.08 s
+# (single runs: max/min 1.074); the four fastest-of-3 27.10, 26.61, 26.41, 26.15 s (max/min 1.036); both same-pair
+# gates PASS at ratios 1.02 and 1.01. The fastest-of-3 spread is past 1.034 by 0.002, so TOLERANCE is that receipt's
+# 1.036. SPREAD stays 1.085, the larger of the two measured single-run spreads: the receipt's 1.074 would make the early
+# pass easier, which is not the receipt's to give. Receipt: specs/fold-fix/cohost-parfuse/receipts/
+# speed-gate-54mb-calibration-2026-11-27.txt.
+TOLERANCE=1.036
+# SPREAD: the single runs' max/min of the same measurement (1.085, the 12 runs of 2026-10-30; 1.074 the 12 of 2026-11-27)
+# — how much faster than a run the fastest of RUNS can be
 SPREAD=1.085
-KNOWN=d670ed75aa9637632df532c875d033d50bbeac21a1d2cd676d1fde1cde674b11
+# THE WORKLOAD (coordinator, 2026-11-27 9:15 AM ET: "Scale the gate's workload back up to ~30 s on the current pair …
+# keep TOLERANCE 1.034"): the tolerance above was measured on a ~33 s run, and by CP31 (131ed7d6ff5ae111) the probe ran its
+# 1,000,000 bytes in 0.6 s, where one pair's own runs spread 1.17 and CP33's land stopped on noise (1.05; interleaved 5x
+# the two pairs read medians 0.600 / 0.605 s). The same line, repeated to BYTES: on CP32's pair 7f54f5677572151f
+# 0.63 s a MB (1 MB 0.74 s, 10 MB 6.44 s, 48 MB 26.6 s). The calibration receipt at this size is in the commit that set it.
+BYTES=54000000
+KNOWN=be4fef2c1f9ed26c2ae0386e3ec0f778e9c9e383fc483ec038866606ddd32f67
 BOOT_COMMIT=3319e0a86; BOOT_SHA=3967497266143636
 say() { echo "$*"; }
 unmeasured() { say "SPEED-GATE: UNMEASURED — $*"; exit 3; }
 sha16() { sha256sum < "$1" | cut -c1-16; }
 secs() { awk -v a="$1" -v b="$2" 'BEGIN{printf "%.2f", b-a}'; }
 
-# the input: the same 1,000,000 bytes on every landing (sha256sum is its checker, never the probe's stand-in)
-yes 'vs speed probe: the same 1,000,000 bytes on every landing' | head -c 1000000 > $W/input
-[ "$(sha256sum < $W/input | cut -d' ' -f1)" = $KNOWN ] || unmeasured "the input is not the known 1,000,000 bytes"
+# the input: the same BYTES bytes on every landing (sha256sum is its checker, never the probe's stand-in)
+yes 'vs speed probe: the same 1,000,000 bytes on every landing' | head -c $BYTES > $W/input
+[ "$(sha256sum < $W/input | cut -d' ' -f1)" = $KNOWN ] || unmeasured "the input is not the known $BYTES bytes"
 
 compile() {   # compile <pair-dir> <name> — the probe through the launcher's content-keyed tool cache (vs-wasm-leg --tool:
   # keyed by the probe's source, the builder, the core and the launcher, each by sha256; D4-6 / D4-13(2)), so the previous

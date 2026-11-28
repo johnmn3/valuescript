@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/desc-handle
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:a340e4b0d8bbd59462086a1211e5066cd66c65a2fbfebb4b7ac9654681f3d71d 1668
 module meta meta.wasm sha256:c42aa48f9c50a72593b819fe63f7d2af361abe96562bb04143720b45041db72d 1539 kind=0
-module fn fn.wasm sha256:59409a1f75848bc316dc09bd1fe2d599f2cab2069ae172e48bd17f8e64315538 5486 kind=1 arity=67
+module fn fn.wasm sha256:d694c623ad58ba500041d99b63b4647268255e2bfe57d490d28505442fd469b3 5510 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/desc-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "vs.core/num-long"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

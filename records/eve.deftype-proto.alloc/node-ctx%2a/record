@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/node-ctx*
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:2f629d7bcd1f0f6bd448ec384b9c9f9ce06540a9f2a6c96dc4c0f7062421c9eb 303
 module meta meta.wasm sha256:223ebd033f3a7048270aa28e8397fce4c798116f9d99c4fcb18decc402162fa9 896 kind=0
-module fn fn.wasm sha256:b397b94460badb7cb293c347be8cd5107aceb75067b656ff58fc0da39fdc518c 1602 kind=1 arity=65
+module fn fn.wasm sha256:a9bd20046a821460dc5e0203fb72191f64c1df0f5cc78000cd0f5668613d8aaa 1650 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/node-ctx*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 7 "vs.core/rt-slot-ref"
 leaf fn 8 "\x02:inner"
 leaf fn 9 "vs.core/rt-field"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.tally/register-parker!
 source vendor/eve/src/eve/tally.cljc
 span sha256:fded9e8b7fcd12cd326bd8c58ded49aff91174a52f93831cf903e8db037a330c 324
 module meta meta.wasm sha256:ed17af84f163ebe422a0b1f8b857c91cfeedd484f18d2fb94fadaa60b028aefa 939 kind=0
-module fn fn.wasm sha256:8579c311d518846de2f48ddb798933214f3a598a241616e7d628d2ce54056403 3656 kind=1 arity=66
+module fn fn.wasm sha256:eb6d4b7cf1a3e5028a2af67ce816f4f1538ae6bd565d65d3877dfbaadb1a8439 3704 kind=1 arity=66
 leaf meta 0 "eve.tally/register-parker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ leaf fn 48 "clo-093fe35bf623563c"
 leaf fn 49 "vs.core/prog-h-state-swap-stmt2"
 inline eve.deftype-proto.alloc/domain-root
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

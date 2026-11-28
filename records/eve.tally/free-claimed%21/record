@@ -3,7 +3,7 @@ name eve.tally/free-claimed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:bb07bda4c1fb835d470a28efb26e3316c859fbe7accd980824191ea784219b0f 889
 module meta meta.wasm sha256:7f18a8f59fc68838830f7931a581bd06d7b4fd77b3f62bcdd66dde893c9e1ba1 1319 kind=0
-module fn fn.wasm sha256:6a64acea63863abff80945f84240ee4cd87a09241de940c910ab023de3c54e3f 15970 kind=1 arity=70
+module fn fn.wasm sha256:0b2f0a99f3025612ef93959790396d8cae3cc1436ea1bd1e1c92ac6beebb8742 16022 kind=1 arity=70
 leaf meta 0 "eve.tally/free-claimed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ inline eve.slab-io/free!
 inline eve.slab-io/region-store-i32!
 inline eve.tally/readable?
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

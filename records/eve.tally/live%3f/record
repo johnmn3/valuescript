@@ -3,7 +3,7 @@ name eve.tally/live?
 source vendor/eve/src/eve/tally.cljc
 span sha256:93e478914099806a7214fec141059f0fedec0de8c34c2b56b72fe7cf4a0d5d1b 77
 module meta meta.wasm sha256:3fb628796f228fe3c76774629d6b1706e665ae4a4fb421ec8c05d34fc2755556 766 kind=0
-module fn fn.wasm sha256:5e0bd0b9007315290d47ad52d4dac178bdef7ab09428fe7be058cdcc5f8a4f88 1458 kind=1 arity=65
+module fn fn.wasm sha256:9ae53a1b7677dd64f52c5cc34a008c14b9d5c51e6147b53f8b3f0581423900fa 1482 kind=1 arity=65
 leaf meta 0 "eve.tally/live?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.core/num-long"
 inline eve.deftype-proto.alloc/decode-class-idx
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

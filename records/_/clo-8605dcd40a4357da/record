@@ -2,7 +2,7 @@ vs-record 1
 name clo-8605dcd40a4357da
 source vendor/eve/src/eve/vec.cljc
 span sha256:3e2c5d98dcb1277db92b37ccefe19fdf671a3f58254bf85416b8f0d50873657e 1198
-module clo-8605dcd40a4357da clo-8605dcd40a4357da.wasm sha256:721327129e09676073a8ca184abd6c6399528d83a98f02eed81c244a70beea11 10202 kind=1 cid=clo-8605dcd40a4357da capc=1 argc=1 arity=66
+module clo-8605dcd40a4357da clo-8605dcd40a4357da.wasm sha256:68a99de12ee491636982a4a34d2216c3297bbff696129afb5e9875d403b76651 9646 kind=1 cid=clo-8605dcd40a4357da capc=1 argc=1 arity=66
 leaf clo-8605dcd40a4357da 0 "eve.vec/NODE_SIZE"
 leaf clo-8605dcd40a4357da 1 "lookup-value"
 leaf clo-8605dcd40a4357da 2 "vs.core/num-mul"
@@ -32,7 +32,7 @@ leaf clo-8605dcd40a4357da 25 "vs.core/num-bnot"
 leaf clo-8605dcd40a4357da 26 "vs.core/num-ubyte"
 leaf clo-8605dcd40a4357da 27 "aset"
 leaf clo-8605dcd40a4357da 28 "vs.core/num-inc"
-leaf clo-8605dcd40a4357da 29 "mmap/u8!"
-leaf clo-8605dcd40a4357da 30 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-8605dcd40a4357da 29 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-8605dcd40a4357da 30 "mmap/u8!"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

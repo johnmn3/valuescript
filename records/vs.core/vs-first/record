@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-first
 source src/vs/core.vs
 span sha256:47aec954fef20ed502306985ff065a39c75de9c9873197fb3d6bdb46f0a679f1 2156
-module fn fn.wasm sha256:aeb519938788da83bd5b4beb37d873f908d1bc534359e0a9bbbdb5a0ae874453 6893 kind=1
+module fn fn.wasm sha256:c6b7304b4ed71a904d13ec8b1a441c2b77161cd7b7a9062d15c0118639fa2da9 6917 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/coll-node?"
 leaf fn 2 "vs.core/coll-node-first"
@@ -38,4 +38,4 @@ leaf fn 31 "vs.core/flat-map-first"
 leaf fn 32 "vs.core/coll-first-rest"
 inline vs.core/carrier-head
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

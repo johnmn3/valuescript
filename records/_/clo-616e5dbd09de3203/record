@@ -2,7 +2,7 @@ vs-record 1
 name clo-616e5dbd09de3203
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
-module clo-616e5dbd09de3203 clo-616e5dbd09de3203.wasm sha256:c92cd80a2ca3641d64b0c381d4671ed1581747d1920be5445f6164542c9ab2dd 3014 kind=1 cid=clo-616e5dbd09de3203 capc=0 argc=1 arity=65
+module clo-616e5dbd09de3203 clo-616e5dbd09de3203.wasm sha256:9d6c2ad4b380a9686170f693b0c98ce71ec36c35b68a1ab2727f298b10c5328c 3038 kind=1 cid=clo-616e5dbd09de3203 capc=0 argc=1 arity=65
 leaf clo-616e5dbd09de3203 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf clo-616e5dbd09de3203 1 "lookup-value"
 leaf clo-616e5dbd09de3203 2 "vs.core/num-bnot"
@@ -18,4 +18,4 @@ leaf clo-616e5dbd09de3203 11 "throw-error"
 leaf clo-616e5dbd09de3203 12 "vs.core/num-add"
 leaf clo-616e5dbd09de3203 13 "vs.core/num-long"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

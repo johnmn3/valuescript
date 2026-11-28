@@ -2,7 +2,7 @@ vs-record 1
 name clo-2fef2851d6c4af15
 source vendor/eve/src/eve/guard.clj
 span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
-module clo-2fef2851d6c4af15 clo-2fef2851d6c4af15.wasm sha256:cd9acc06bf0d60420219285b8b82b01c201edaa003cbcc56a8f57ca6bf64e5a8 1748 kind=1 cid=clo-2fef2851d6c4af15 capc=0 argc=3 arity=67
+module clo-2fef2851d6c4af15 clo-2fef2851d6c4af15.wasm sha256:2c8c487b3b0a1d6e9dbfb6138a8293ca256e3038938e8821214c4eee13a868b2 1772 kind=1 cid=clo-2fef2851d6c4af15 capc=0 argc=3 arity=67
 leaf clo-2fef2851d6c4af15 0 "\x02:v"
 leaf clo-2fef2851d6c4af15 1 "vs.core/prog-h-raw-get"
 leaf clo-2fef2851d6c4af15 2 "\x02:cell"
@@ -21,4 +21,4 @@ leaf clo-2fef2851d6c4af15 14 "valAt"
 leaf clo-2fef2851d6c4af15 15 "vs.interop/invoke"
 leaf clo-2fef2851d6c4af15 16 "eve.guard/wrap"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

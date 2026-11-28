@@ -3,7 +3,7 @@ name java.util.Arrays/-write!
 source src/java/util/Arrays.vs
 span sha256:69d390b53ff611113c8d48f3efc4e3fc8746bbcd7bda4956ace3cb8449a85e55 112
 order 1000000
-module fn fn.wasm sha256:e19f13d398c3bcc05498cc55c06611fd8eba9c0c4bb04657f45b1b54f1c03836 897 kind=1 arity=67
+module fn fn.wasm sha256:4566cdc7e13d5918fec2ebb10cce919ff9aa8c35860e3edeb56080e1572c5d13 921 kind=1 arity=67
 leaf fn 0 "vector"
 leaf fn 1 "lookup-value"
 leaf fn 2 "map-indexed"
@@ -13,4 +13,4 @@ leaf fn 5 "second"
 leaf fn 6 "aset"
 leaf fn 7 "next"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.flat.chunk/record-tag
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7cca55e5cd66bc306576a6952b34efb46cfec19ffe3a695ffaead043d9ec9732 124
 module meta meta.wasm sha256:ded907514e437fedc64287eba8a67350adc253be46ebaa0a55363b2725e43033 828 kind=0
-module fn fn.wasm sha256:6c6bc4df5520fbbcd51a71d02b6fef1d068748d56e11893d2cf05c70c0b34e82 3026 kind=1 arity=65
+module fn fn.wasm sha256:6676b25512fbcec5e7552c593fb5665de0a5304633afe76a3dc60aea0808364a 3050 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/record-tag"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ leaf fn 38 "vs.core/rt-ptab-call1"
 inline eve.flat.chunk/-tkey
 inline eve.flat.chunk/IRecordInfo--vs-sat?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
