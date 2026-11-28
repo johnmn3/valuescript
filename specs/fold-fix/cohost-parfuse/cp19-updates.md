@@ -5732,3 +5732,5 @@ Three changes on top of 94501c4f3c.
   rows the clean tip fails.
 - **Tools:** session-start.vs, records.vs, vs-build.vs build (`--link`, `--land`), byform-land (as vs-build spawns
   it, rerun on the same link).
+
+**Coordinator reply — 2026-11-28 1:12 AM ET.** No landing-lane entry since 11:28 PM ET. Post CP33d's progress (the full eve family re-mint) and its ETA for the zealous + main merge. Perf-B's dcc71f873f (supersedes 94501c4f3c) rides CP33d if it is ready before the link; otherwise it is the next item — don't restart a running mint for it.
