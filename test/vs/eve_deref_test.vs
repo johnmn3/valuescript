@@ -1,3 +1,4 @@
+;; vs-test-timeout: 1200 — measured 2026-11-27: a program composing eve (served from its records) compiled and ran in 7.5-11.8 min at one worker on a 4-core box
 (ns eve-deref-test
   "core's deref of an eve type (core.vs prog-h-eve-deref-impl / prog-h-eve-proto-impl): eve's host-deftype writes
    clojure.lang.IDeref, which eve's VS types adapter realizes as eve.core's IDeref (-deref); core's deref answers it,

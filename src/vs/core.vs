@@ -1170,7 +1170,7 @@
    (runtime_box_i32 over the runtime_deref result). Internal."
   [atm] (js/kr.runtime_box_i32 (js/kr.runtime_deref (-atom-check! atm "_atom-raw-deref"))))
 
-(declare prog-h-mesh-active? prog-h-promise-get prog-h-promise-ms prog-h-eve-deref-impl prog-h-eve-proto-impl prog-h-proto-key)
+(declare prog-h-mesh-active? prog-h-promise-get prog-h-promise-ms prog-h-eve-deref-impl prog-h-eve-proto-impl prog-h-struct?)
 (defn deref
   "Read the current value of an atom or a volatile — both kernel ATOM
    blocks, read by `runtime_deref` (the seqlocked 64-B slot's
@@ -1220,15 +1220,17 @@
 ;; protocol is read by its var (defprotocol's atom of {method {type-key impl}}), so core names no eve namespace and a
 ;; program without eve finds no var. MEASURED before (2026-11-27, pair 7f54f567): @(eve.thread.pool/submit p f) of
 ;; eve.thread's Future threw "deref: not an atom or volatile"
+;; the impl is the one registered under x's own type (its :vs-type, the key a deftype's inline impl registers — core's
+;; prog-h-proto-key answers "object" for such a typed value; MEASURED: eve.core/IDeref's "-deref" table keys "default",
+;; eve.thread.future/Future, …/Promise, eve.atom/MmapAtom …, and the key computed for a Promise was "object"), never a
+;; supertype's: eve.core extends IDeref to Object as (deref o), which would call this deref again
 (defn prog-h-eve-proto-impl [pvar m x]
-  (if (rt-map? x)
-    (let [p (rt-var-find pvar)
-          t (if (-atom? p) (prog--get--2 (deref p) m) (rt-nil))]
-      (if (rt-map? t)
-        (let [own (prog--get--2 t (prog-h-proto-key x))]
-          (if (rt-nil? own) (prog-h-proto-find t x) own))
-        (rt-nil)))
-    (rt-nil)))
+  (let [k (if (if (rt-map? x) true (prog-h-struct? x)) (prog--get--2 x :vs-type) (rt-nil))]
+    (if (rt-str? k)
+      (let [p (rt-var-find pvar)
+            t (if (-atom? p) (prog--get--2 (deref p) m) (rt-nil))]
+        (if (rt-map? t) (prog--get--2 t k) (rt-nil)))
+      (rt-nil))))
 (defn prog-h-eve-deref-impl [x] (prog-h-eve-proto-impl "eve.core/IDeref" "-deref" x))
 
 ;; `@@x` (reader.vs vs-read-deref): x dereferenced, then the answer dereferenced once more when it is itself a derefable
