@@ -11,7 +11,8 @@ b0+353 2 5 45 5 84 vs.analyzer/f1-core-verdict
 b0+567 2 2 3 7 29 cond
 b0+568 2 6 5 6 46
 b0+654 2 2 3 7 29 cond
-b0+656 2 6 51 6 90
+b0+656 2 6 68 6 89
+b0+671 2 6 51 6 90
 b0+755 2 6 47 6 108
 b0+763 2 2 3 7 29 cond
 b0+764 2 7 11 7 28 vs.analyzer/f1-verdict-of

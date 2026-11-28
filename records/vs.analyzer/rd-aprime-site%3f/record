@@ -2,35 +2,31 @@ vs-record 1
 name vs.analyzer/rd-aprime-site?
 source src/vs/analyzer.vs
 span sha256:60df839c557194a13cc869e9192acdcf519fb0f51af740e177ebfc6f943acdbe 655
-module fn fn.wasm sha256:29a6a3679b851bcceecf473f24d31739a4f1b899155edf2d41647aad6223c8a9 4242 kind=1
-leaf fn 0 "vs.macros/f6-mode"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_F6"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "form-count"
-leaf fn 9 "js-nth"
-leaf fn 10 "def"
-leaf fn 11 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 12 "vs.analyzer/f1-meta-rebind?"
-leaf fn 13 "vs.analyzer/reader-accum-new"
-leaf fn 14 "vs.analyzer/make-vector"
-leaf fn 15 "vs.analyzer/agg-emit-names-ok?"
-leaf fn 16 "vs.analyzer/agg-defs"
-leaf fn 17 "vs.analyzer-scope/nsc-name"
-leaf fn 18 "/"
-leaf fn 19 "str"
-leaf fn 20 "vs.analyzer/accumulator-6"
-leaf fn 21 "vs.analyzer/f6-walk-ns"
-leaf fn 22 "vs.analyzer/f6-direct-a-site"
-leaf fn 23 "vs.analyzer/f6-direct-aprime-t"
+module fn fn.wasm sha256:d83198546ce49b8fc1bed07e2f6a2048a8c733adbabe754e37bc269f8fed0b29 3892 kind=1
+leaf fn 0 "vs.macros/f6-on?"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "js-nth"
+leaf fn 4 "def"
+leaf fn 5 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 6 "vs.analyzer/f1-meta-rebind?"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/agg-emit-names-ok?"
+leaf fn 10 "vs.analyzer/agg-defs"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.analyzer-scope/nsc-name"
+leaf fn 14 "/"
+leaf fn 15 "str"
+leaf fn 16 "vs.analyzer/accumulator-6"
+leaf fn 17 "vs.analyzer/f6-walk-ns"
+leaf fn 18 "reset!"
+leaf fn 19 "vs.analyzer/f6-direct-a-site"
+leaf fn 20 "vs.analyzer/f6-direct-aprime-t"
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/rd-cx
 inline vs.analyzer/rd-def-head?
-inline vs.macros/f6-on?
 layout value
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter 22d18996bf70435708ef7be1019d1249897a5204e7192a43f40287f0768c5219

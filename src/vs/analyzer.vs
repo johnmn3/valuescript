@@ -6097,24 +6097,45 @@
         l3 (par-locals l2 (reader-symbol-name pc) "par__unused" "par__unused" "par__unused")
         heavy (par-heavy? fns locals ns)
         seed (par-seed (form-nth site 5) k locals ns top)
-        seq-orig (par-l4 (par-c "reduce") fx pi (par-chain kinds fns ps))
-        seq-site (make-vector (accumulator-6 "reduce" fx pi kinds fns ps))
+        ;; THE FIRST-ELEMENT SITE (f1-reduce2's marker INIT vs.f1/first--mark: the two-arity reduce). The marker is a
+        ;; flag f1-emit reads from the site's INIT slot, never a value: the sequential loop keeps it there (F1's
+        ;; first-element loop), and the engine seeds from a fresh sentinel pi (rt-accnew) and combines through pw, which
+        ;; answers the first output while the accumulator is still pi and F after it; an answer still pi (no element) is
+        ;; (F), Clojure's empty two-arity reduce. MEASURED before (CP33's pair 22d18996bf704357): par-emit bound the
+        ;; marker as pi and the inner site read pi as an ordinary seed, so every two-arity reduce over a fused step
+        ;; threw ClassCastException (Object to Number) — (reduce + (map inc [1 2 3])), c9_fused_slice's two / cv
+        two (f1-first-mark? (form-nth site 2))
+        pw (par-t "w" k) pz (par-t "z" k) pwa (par-t "wa" k) pwx (par-t "wx" k)
+        seq-init (if two (form-nth site 2) pi)
+        seq-orig (par-l4 (par-c "reduce") fx seq-init (par-chain kinds fns ps))
+        seq-site (make-vector (accumulator-6 "reduce" fx seq-init kinds fns ps))
         seq-form (par-inner-emit seq-site l2 ns top seq-orig)
         tv (par-l2 (par-c "transient") (make-vector (reader-accum-new)))
         sl-orig (par-l4 (par-c "reduce") (par-c "conj!") tv (par-chain kinds fns pc))
         sl-site (make-vector (accumulator-6 "reduce" (par-c "conj!") tv kinds fns pc))
         sl-form (par-inner-emit sl-site l3 ns top sl-orig)
-        binds (let [a (if fsym? (reader-accum-new) (accumulator-2 pf (f1-walk-or f0 locals ns top)))]
-                (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
-                  (reader-accum-push (reader-accum-push a pi) (f1-walk-or (form-nth site 2) locals ns top))
-                  ps) seed)
-                  pq) (par-l3 (par-s "fn") (make-vector (reader-accum-new)) seq-form))))
-        engine (par-l6 (par-v "prog-h-fold-site")
-                       (par-rf fx k)
-                       (par-l3 (par-s "fn") (make-vector (accumulator-1 pc)) (par-l2 (par-c "persistent!") sl-form))
-                       (par-slices ps k)
-                       pi
-                       pq)
+        init-x (if two (make-list (accumulator-1 (par-v "rt-accnew"))) (f1-walk-or (form-nth site 2) locals ns top))
+        binds (let [a (if fsym? (reader-accum-new) (accumulator-2 pf (f1-walk-or f0 locals ns top)))
+                    b (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+                        (reader-accum-push (reader-accum-push a pi) init-x)
+                        ps) seed)
+                        pq) (par-l3 (par-s "fn") (make-vector (reader-accum-new)) seq-form))]
+                (make-vector
+                  (if two
+                    (reader-accum-push (reader-accum-push b pw)
+                      (par-l3 (par-s "fn") (make-vector (accumulator-2 pwa pwx))
+                              (par-l4 (par-s "if") (par-l3 (par-c "identical?") pwa pi) pwx (par-l3 fx pwa pwx))))
+                    b)))
+        engine0 (par-l6 (par-v "prog-h-fold-site")
+                        (par-rf (if two pw fx) k)
+                        (par-l3 (par-s "fn") (make-vector (accumulator-1 pc)) (par-l2 (par-c "persistent!") sl-form))
+                        (par-slices ps k)
+                        pi
+                        pq)
+        engine (if two
+                 (par-l3 (par-s "let") (make-vector (accumulator-2 pz engine0))
+                         (par-l4 (par-s "if") (par-l3 (par-c "identical?") pz pi) (make-list (accumulator-1 fx)) pz))
+                 engine0)
         body (par-l4 (par-s "if") (par-go ps (if heavy 1 4095)) engine (make-list (accumulator-1 pq)))
         out (par-l3 (par-s "let") binds (if (= mode "transduce") (par-l2 fx body) body))]
     (par-trace! (str "site " k " in " top ": " mode " over " (form-count kinds) " fused step(s), "
