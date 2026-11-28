@@ -1170,7 +1170,7 @@
    (runtime_box_i32 over the runtime_deref result). Internal."
   [atm] (js/kr.runtime_box_i32 (js/kr.runtime_deref (-atom-check! atm "_atom-raw-deref"))))
 
-(declare prog-h-mesh-active? prog-h-promise-get prog-h-promise-ms)
+(declare prog-h-mesh-active? prog-h-promise-get prog-h-promise-ms prog-h-eve-deref-impl prog-h-eve-proto-impl prog-h-proto-key)
 (defn deref
   "Read the current value of an atom or a volatile — both kernel ATOM
    blocks, read by `runtime_deref` (the seqlocked 64-B slot's
@@ -1210,10 +1210,26 @@
                   ;; .deref() on an IDeref (get's ILookup valAt and count's Counted count, the same probe). MEASURED
                   ;; before on 7c781f158d7e89af and ff5e48959672d77b: (deref (D. 42)) of such a type threw this
                   ;; ClassCastException, and so did eve.thread's Future (vs.thread/deref of (vs.thread/future 42))
-                  (let [g (prog-h-iface-method atm "clojure.lang.IDeref" "deref")]
+                  (let [g (prog-h-iface-method atm "clojure.lang.IDeref" "deref")
+                        g (if (rt-nil? g) (prog-h-eve-deref-impl atm) g)]
                     (if (rt-nil? g)
                       (throw (prog-h-throwable "java.lang.ClassCastException" "deref: not an atom or volatile"))
                       (rt-call1 g atm)))))))))))))
+;; an eve type's deref: eve's host-deftype writes clojure.lang.IDeref, which eve's VS types adapter realizes as eve.core's
+;; IDeref protocol (-deref) — eve is part of VS, so core's deref answers it as Clojure's deref answers an IDeref. The
+;; protocol is read by its var (defprotocol's atom of {method {type-key impl}}), so core names no eve namespace and a
+;; program without eve finds no var. MEASURED before (2026-11-27, pair 7f54f567): @(eve.thread.pool/submit p f) of
+;; eve.thread's Future threw "deref: not an atom or volatile"
+(defn prog-h-eve-proto-impl [pvar m x]
+  (if (rt-map? x)
+    (let [p (rt-var-find pvar)
+          t (if (-atom? p) (prog--get--2 (deref p) m) (rt-nil))]
+      (if (rt-map? t)
+        (let [own (prog--get--2 t (prog-h-proto-key x))]
+          (if (rt-nil? own) (prog-h-proto-find t x) own))
+        (rt-nil)))
+    (rt-nil)))
+(defn prog-h-eve-deref-impl [x] (prog-h-eve-proto-impl "eve.core/IDeref" "-deref" x))
 
 ;; `@@x` (reader.vs vs-read-deref): x dereferenced, then the answer dereferenced once more when it is itself a derefable
 ;; (L13 C18). `deref` of a number, a string or a collection is Clojure's ClassCastException, so a value that is not a
@@ -12299,7 +12315,9 @@
     (prog-h-vfuture-deref-timeout x ms tv)
     (if (prog-h-promise? x)
       (prog-h-promise-get x (prog-h-promise-ms ms) tv)
-      (deref x))))
+      ;; an eve future or promise: its own timed deref (eve.thread.future IFuture -deref-within), not a wait past ms
+      (let [w (prog-h-eve-proto-impl "eve.thread.future/IFuture" "-deref-within" x)]
+        (if (rt-nil? w) (deref x) (rt-call3 w x ms tv))))))
 
 ;; swap-vals! / reset-vals! (UP1 C6): [old new], the version swapped out handed out with the new one. swap-vals! is a swap: the
 ;; CAS-retry loop of the unknown-fn protocol (old marked before f sees it; at the win the winner is marked and the
