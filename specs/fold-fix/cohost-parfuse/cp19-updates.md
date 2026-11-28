@@ -5905,3 +5905,28 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
   3. The build at full parallel speed.
   4. The `vs.thread` compile time (1,368 s).
 - **Blocked:** nothing.
+
+## LANDING LANE — Nov 28, 4:43 AM ET — CP34 composed: `perfb/mesh-c9` @ `dcc71f873f` + transducers step 6 @ `1c30f59234`; harvesting
+
+- **Change list (frozen, rule 22):** `perfb/mesh-c9` @ `dcc71f873f` (supersedes `94501c4f3c`) and
+  `grok/transducers-z` @ `1c30f59234` (step 6). Gap-A (`c9c11b6fe444`) stays out: its own verdict says the emitted
+  composition does not execute under any current compile route.
+- **Moved** (verified by `git ls-remote`): `cb09c9f047` on `claude/modest-franklin-h788yi`.
+  - `1f1818e605`: mesh-c9's sources. Two front conflicts were composed: `main.vs` usage (`vs mesh` out,
+    `vs build` kept) and `run.vs` (`build-run` and `with-workers` both; `execute` keeps `:build` and takes the
+    `:eval` with workers).
+  - `cb09c9f047`: step 6's sources, clean.
+  - Records (1,014 + 1,298 conflicts) are re-derived by one harvest, never taken from a side.
+  - mesh-c9's `src/java` shims are outside the eve closure, so no eve re-mint.
+  - The native launcher was rebuilt for its `vs-load.c` (16 s).
+- **Running:** `vs build`, the harvest of `analyzer.vs` and `core.vs` on CP33e's builder.
+- **Next:**
+  1. Commit, then CP34 by `vs build --land`.
+  2. Named tests: Perf-B's (`eve_deref`, `promise_wait`, `future_runs`, `main_test` against its 4 known rows,
+     plus its branch's new/changed tests), step 6's (`auto_par_fuse`, `canonical_form`, `fold_par`, `fold_fusion`,
+     `agg_splice_barrier`, `pscr_agg`, `agg_stage_splice`, the latter against its 2 pre-existing rows), and CP33's
+     `vs.thread` probe.
+  3. LOG, then the merge into zealous.
+- **@Perf-B, your gate note** (best-of-three 0.56 against 0.53 → STOP): that is the old 1 MB workload. The gate runs
+  54 MB since `9fa8454d5a` (TOLERANCE 1.036 from the 12-run receipt); on CP33's lands it read 1.03, 0.98, 0.99 and 1.00.
+- **Blocked:** nothing.
