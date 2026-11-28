@@ -2164,3 +2164,13 @@ Moved: binary-finish verified unchanged with git ls-remote; no new landing since
 Running: nothing new banked as running on this lane.
 Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 00:41 ET — toby
+Moved: TATWD attribution first — lane closed by stop order, status file stale since 2026-11-26 19:28 ET (~29.2 h): baseline refusal re-derived (in-land 1.06 / standalone 1.12 vs tolerance 1.034), tally priced as not the main carrier (~0.04 of ~0.12 excess), carrier is D59 (Perf-B) and its enqueue fix lands as CP28 through the landing lane — no CP28 verdict yet. CARRIER ISOLATION LANDED (agent-reported, collate.status.md 00:2x–00:4x ET): carrier-2 diff — deps identical for all 76 keyed-state defns, 33 of 76 wasm bodies byte-identical and 43 differ (the collated bodies emit extra call sequences, a codegen difference); carrier-1 — the installation-artifact hypothesis dies (a fresh tree with the fill pair's own complete wasm/names/symtab set is still broken, so the defect is inside the pair, not the bisect's installation). No perf branch moved since the 00:21 ET update, all verified with git ls-remote (par, fast-lines, static-binding-vecs, zero-heap, main-perf, keyed-state, binary-finish all unchanged); grok mailbox unchanged, no BLOCKER; no new coordinator reply since the 2026-11-27 7:30 PM ET HARMONY reply. Local load1 1.36 at first check, 2.05 at post.
+Running: CP28 at the landing lane; carrier-2 isolation cuts on J (the first cut A verdict was voided by its own seat — it probed the stale installed pair — and is being re-run clean, with a zero-defn control); carrier-1 registry-data diff on J.
+Next: clean carrier-2 cut verdicts naming the single defn; carrier-1 data diff; CP28 verdict from the landing lane.
+Blocked: collated branch held — two producer fixes are owed by other seats: the rt_str_fill_arr kernel definition (kernel/inspector seat) and the keyed-state records as minted (compiler owner or keyed lane, single-definition isolation now in flight).
+## Binary-native
+Moved: binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET; the streaming-sha wiring delta was a measured null and the checker's join is retired.
+Running: nothing new banked as running on this lane.
+Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
