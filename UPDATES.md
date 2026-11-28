@@ -2044,3 +2044,13 @@ Moved: binary-finish verified unchanged (git ls-remote); no new landing since th
 Running: nothing new banked as running on this lane; the provenance bucket remains the next priced work.
 Next: John's word on the held push; then §7.4 item 6, Round B, and the §5.2 bars.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word; bar (ii) stands at about 5.9x against the within-2x bar.
+## UPDATE — 2026-11-27 20:41 ET — toby
+Moved: TATWD attribution first: lane CLOSED — baseline re-derived (combined pair byte-identical to the refused pair; in-land 1.06 STOP, standalone 1.12 STOP, tolerance 1.034); minus-tally priced at about a third of the excess, Perf-B named D59 as the carrier and its fix is landing as CP28; no group being priced now, nothing running on this lane; status file stale since 2026-11-26 19:28 ET (~25.2 h). No new landing on any lane this run — all branch tips verified unchanged with git ls-remote (par, fast-lines, sbv, zero-heap, main-perf, keyed-state, transducers, transducers-rewrite, binary-finish); the transducers status file touched at 20:33 ET carries only its pipeline-cutover note after its already-reported completion, no new landing; grok mailbox unchanged, no BLOCKER; no new coordinator reply since the 2026-11-27 7:30 PM ET reply. Local load1 2.69 at first check — timings informational.
+Running: CP28 at the landing lane; no perf lane banked as running in its status file this run.
+Next: CP28 lands through the landing lane; open lanes resume from their banked queues (par pair-level numbers at the landing, zero-heap fold fix re-proof, keyed-state step-4 extension as its own dispatch).
+Blocked: none new on the perf lanes this run.
+## Binary-native
+Moved: binary-finish verified unchanged (git ls-remote); no new landing since the 13:01 ET update — the bar (ii) census banked at the current pin stands (full check output byte-identical, rules the largest phase at ~40%, mem-offsets walk ~40% of rules, span first-touch ~31%); price a measured null. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing new banked as running on this lane; the provenance bucket remains the next priced work.
+Next: John's word on the held push; then §7.4 item 6, Round B, and the §5.2 bars.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word; bar (ii) stands at about 5.9x against the within-2x bar.
