@@ -6,4 +6,4 @@ module clo-7f6d754bcf305f7e clo-7f6d754bcf305f7e.wasm sha256:b355861515a2a46cd52
 leaf clo-7f6d754bcf305f7e 0 "eve.codec/value->eve-bytes"
 leaf clo-7f6d754bcf305f7e 1 "eve.flat.chunk/sha-vec"
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
