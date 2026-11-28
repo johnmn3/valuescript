@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/prog-h-promise-get
+source src/vs/core.vs
+span sha256:77db7e25fc855d784637c14510daf2332fada69186d15893a11d0219ca19cdf9 324
+module fn fn.wasm sha256:a82b2a9aa000ab3d9e4f4331e403815bdb1eedeebf58dff099e59e942c25809a 986 kind=1
+leaf fn 0 "vs.core/rt-nano-time"
+leaf fn 1 "vs.core/rt-num"
+leaf fn 2 "vs.core/prog-h-promise-ready?"
+leaf fn 3 "vs.core/prog-h-promise-val"
+leaf fn 4 "greater-than"
+leaf fn 5 "Thread/sleep"
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

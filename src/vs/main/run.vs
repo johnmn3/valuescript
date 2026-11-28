@@ -165,7 +165,7 @@
 
 (def ^:private run-cache-env-keys
   ["VS_SOURCE_DIR" "VS_LIB_ROOTS" "VS_REPL" "VS_LINK_CORE" "VS_SOURCEMAP" "VS_UNI_FRAME"
-   "VS_UNRESOLVED" "VS_COMPILE_WINDOW_BYTES" "VS_COMPILE_WINDOW_SLICE" "VS_EVE_STREAM"
+   "VS_UNRESOLVED" "VS_COMPILE_WINDOW_BYTES" "VS_COMPILE_WINDOW_SLICE"
    "VS_EVE_STREAM_USE" "VS_LIB_STREAM" "VS_CLI_SESSION_IMAGE" "VS_FRONT" "VALUESCRIPT_PATH"
    "VS_CORE_WASM" "VS_RUN_ENGINE"])
 
@@ -187,9 +187,14 @@
 (defn- run-fast-key [ctx abs]
   (str (str/replace (:vsroot ctx) #"/" "%") "@@" (str/replace abs #"/" "%")))
 
+;; the native loader is in the stats beside the builder: it runs the builder's link, so what an entry holds — a threads
+;; module, or a refusal — is its answer too. MEASURED (2026-11-27): the loader without fd_pwrite refused every mesh link,
+;; and the refusal it cached stood after the loader was fixed (`vs run --workers 4` on one thread until the program
+;; changed), the stats of the program, builder and core unchanged
 (defn- run-paths-stats [ctx abs]
   (let [ps (vec (distinct (filter (fn [p] (and p (fs/file? p)))
-                                  (concat [abs (b/artifact ctx) (b/core ctx) (b/core-modules-file ctx)]
+                                  (concat [abs (b/artifact ctx) (b/core ctx) (b/core-modules-file ctx)
+                                           (str (fs/dirname (b/aot ctx)) "/vs-load")]
                                           (when-let [f (env ctx "VS_FRONT")] [f])
                                           (when (b/repl-mode? ctx abs)
                                             (let [e (str (:vsroot ctx) "/src/vs/repl/embed.vs")]
@@ -280,16 +285,37 @@
         (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
         (trim-cache-dir! root)))))
 
+(declare mesh-run run-workers with-scratch)
+
+(defn- eval-text
+  "`eval`'s program: the file's text with eval-render.vs's print of the last value"
+  [ctx text]
+  (eval-source text (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")))
+
 (defn run-program
-  "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`): uses the native run cache when warm
-   (vs/run-fast by stat signature for :run, vs/run by compile-cache-key SHA-256 otherwise); on a miss, compiles a
-   scratch copy (compile_here) and caches the module, then runs it on the native engine with `/` preopened."
+  "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`, and the clj grammar's runs) — every program
+   run of `vs`. On more than one worker (run-workers: the default, a worker a core) the program runs multi-threaded
+   (mesh-run); on one (`--workers 1`, a one-CPU machine) it uses the native run cache when warm (vs/run-fast by stat
+   signature for :run, vs/run by compile-cache-key SHA-256 otherwise), on a miss compiles a scratch copy (compile_here)
+   and caches the module, then runs it on the native engine with the working directory preopened at /."
   [ctx file mode args capture]
   (let [ctx (b/table-ctx ctx)
         _ (b/check-env* ctx)
         abs (fs/abs-file (:pwd ctx) file)
         sdir (or (env ctx "VS_SOURCE_DIR") (fs/cd-pwd (:pwd ctx) (fs/dirname file)))
-        cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)]
+        cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)
+        workers (run-workers ctx)]
+    (cond
+      (and (> workers 1) (= mode :eval))
+      (with-scratch ctx "vs-eval"
+        (fn [t]
+          (let [bn (fs/basename file)
+                src (str t "/" (if (or (str/ends-with? bn ".vs") (str/ends-with? bn ".cljs")) bn (str bn ".vs")))]
+            (when-not (fs/write-file src (eval-text ctx (or (fs/read-text (b/path ctx file)) "")))
+              (die (str "eval: cannot write the program into " t) 1))
+            (mesh-run cctx src workers args capture))))
+      (> workers 1) (mesh-run cctx file workers args capture)
+      :else
     (if-let [hit (when (= mode :run) (run-fast-hit cctx abs))]
       (do (run-cache-emit-unres! ctx (:unres hit))
           (run-module-exec ctx file (:module hit) args capture))
@@ -302,7 +328,7 @@
             src (str tmp "/" base)
             text (or (fs/read-text (b/path ctx file)) "")]
         (try
-          (when-not (fs/write-file src (if (= mode :eval) (eval-source text (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")) text))
+          (when-not (fs/write-file src (if (= mode :eval) (eval-text ctx text) text))
             (die (if (= mode :eval) (str "eval: cannot write the program into " tmp) (str "run: cannot copy " file " into " tmp)) 1))
           (let [skey (when (run-cache-on? cctx)
                        (b/compile-cache-key cctx src {:run true :smap (not= "0" (env cctx "VS_SOURCEMAP"))} base))]
@@ -331,7 +357,7 @@
                     (when (= mode :run) (run-fast-put! cctx abs module names n))
                     (run-cache-emit-unres! ctx n)
                     (run-module-exec ctx file module args capture))))))
-          (finally (fs/rm-rf tmp)))))))
+          (finally (fs/rm-rf tmp))))))))
 (defn run-eval-file-bb
   "run_eval_file_bb: `-e`'s run of an already-written file — run_program's eval with its output read as the bash's
    $(…) reads it (trailing newlines dropped) and a final `nil` line dropped (bb-style); the run's exit code."
@@ -554,17 +580,12 @@
 
 ;; ── execute ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-;; ── THE MESH (cli_mesh, run_default_mesh) ────────────────────────────────────────────────────────────────────────────
-;; `vs mesh <file.vs>` and THE DEFAULT MESH of `vs run`: the program compiled with THE MESH LINK's threads module beside
-;; it (VS_LINK_MESH=1, the default: the link writes <stem>.threads.wasm and its .tcb.json) and run by the mesh host on
-;; one shared memory, a worker a core. The host is the bash's: term/hosts/c/vs-embed mesh (the C embedder over
-;; wasmtime's prebuilt C library; vs.main's mesh-host-argv), built when absent or older than its sources as the bash's
-;; `term/hosts/c/build --if-stale` builds it (one `cc`, the same flags). Differences from the bash, each named:
-;; wasm-threads/transform.py (Python: VS_MESH_LINK=0, VS_MESH_TRANSFORM=1, or a builder whose link writes no threads
-;; module) is not run — refused, named, or under THE DEFAULT MESH the run takes one thread; `--host wasmtime` is the C
-;; embedder (vs-mesh, Python, retired; mesh-host-argv); THE MESH RUN CACHE (the bash's fast path, scripts/mesh-fast, and
-;; its entry) is neither read nor written — vs-embed's `--cache-entry` execs the bash leg on a miss; an absent wasmtime C
-;; API is named, not fetched (term/hosts/c/build fetches its release once).
+;; ── THE RUN'S WORKERS (the multi-threaded run every program run of `vs` is; see mesh-run) ─────────────────────────
+;; The program compiled with THE MESH LINK's threads module beside it (VS_LINK_MESH=1: the link writes
+;; <stem>.threads.wasm and its .tcb.json) and run by the native embedder, vs-embed-native (aot/build.c builds it beside
+;; the launcher), on one shared memory, a worker a core. wasm-threads/transform.py (Python) is not run: a build whose link
+;; writes no threads module is an error. mesh-host-argv's other hosts (the C embedder over wasmtime, node) are the
+;; embedders' interfaces for the wasmtime leg and the tests, not a choice the CLI offers.
 
 (defn- embed-dir [ctx] (str (:vsroot ctx) "/term/hosts/c"))
 
@@ -673,115 +694,69 @@
         (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
         (trim-cache-dir! root)))))
 
-;; THE REFUSAL KEPT: a mesh the build refused (no threads module from this builder's link) is refused again for the same
-;; program, switches and file stats, so THE DEFAULT MESH's fallback reads the refusal instead of compiling the program
-;; once more to learn it. MEASURED before (2026-11-25, 4-core box, CP20 tip, a warm `vs run` of a 2-form program): 1.0 s
-;; native against `bin/vs`'s 0.03 s — 0.73 s of it this compile, each run, before the run cache's hit (strace: the front
-;; busy with no exec from the mesh's getconf to `vs-aot --built`). An entry is the run-mesh key's directory holding
-;; `refused` (the reason) instead of a threads module; any changed input misses it, as a module's entry does.
-(defn- run-mesh-refused [ctx abs mlink host]
-  (when (run-mesh-cache-on? ctx)
-    (let [d (str (b/cache-home ctx) "/vs/run-mesh/" (run-fast-key ctx abs))]
-      (when (and (fs/file? (str d "/refused"))
-                 (when-let [sw (fs/read-text (str d "/switches"))]
-                   (run-switches-match? ctx sw (str " mesh-link=" mlink " host=" host)))
-                 (run-stats-hit? d))
-        (fs/read-text (str d "/refused"))))))
-
-(defn- run-mesh-refuse-put! [ctx abs mlink host why]
-  (when (run-mesh-cache-on? ctx)
-    (let [root (str (b/cache-home ctx) "/vs/run-mesh")
-          k (run-fast-key ctx abs)
-          tmp (str root "/.tmp." k "." (fs/unique))
-          dst (str root "/" k)
-          [ps ss] (run-paths-stats ctx abs)
-          sw (run-switches-current ctx abs (str " mesh-link=" mlink " host=" host))]
-      (fs/rm-rf tmp)
-      (when (and (fs/mkdirs tmp)
-                 (fs/write-file (str tmp "/refused") why)
-                 (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
-                 (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n"))
-                 (fs/write-file (str tmp "/switches") sw))
-        (fs/rm-rf dst)
-        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
-        (trim-cache-dir! root)))))
-
-(defn- mesh-exec [ctx host tw tn workers args fallback]
-  (let [argv (mesh-host-argv ctx host tw workers args)]
-    (if (and fallback (= host "embed"))
-      (let [ef (str (b/tmpdir ctx) "/vs-mesh-err." (fs/unique))]
+(defn- mesh-exec
+  "The threads module `tw` run by the native embedder on `workers` workers over one shared memory, the working directory
+   preopened at / (the run contract every `vs` run keeps). With `capture` its stdout is read ({:exit :out}, `-e`'s
+   reading); else stdout is the front's and stderr is streamed and kept, so a trap's frames are read through the threads
+   module's map. {:exit :out}."
+  [ctx tw tn workers args capture]
+  (let [argv (mesh-host-argv ctx "embed" tw workers args)
+        envo {"VS_MESH_PREOPEN" (:pwd ctx)}]
+    (if capture
+      (let [r (h/proc-run argv {:in :inherit :out :capture :err :inherit :env envo})]
+        {:exit (:exit r) :out (or (:out r) "")})
+      (let [ef (str (b/tmpdir ctx) "/vs-run-err." (fs/unique))]
         (try
-          (let [rc (run-teeing ctx argv {"VS_MESH_PREOPEN" (:pwd ctx) "VS_MESH_FALLBACK" "1"} ef)]
+          (let [rc (run-teeing ctx argv envo ef)]
             (when (not= rc 0) (trap-frames ctx tw ef tn))
-            rc)
-          (finally (fs/unlink ef))))
-      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
+            {:exit rc :out ""})
+          (finally (fs/unlink ef)))))))
 
-(defn mesh-run
-  "cli_mesh: the program `file` compiled (vs compile, its output kept and shown only on a failure) with THE MESH LINK's
-   threads module, then run by the mesh host on `workers` workers with `args` after `--`. Under `fallback` (THE DEFAULT
-   MESH: VS_MESH_FALLBACK=1 VS_MESH_PREOPEN=<pwd>) a mesh that cannot be had answers :fallback, said on stderr, and the
-   run's stderr is kept so a trap's frames are read through the threads module's map. The exit code, or :fallback."
-  [ctx file options args fallback]
-  (let [host (or (:host options) "embed")
-        one (fn [why] (b/errln! ctx (str "vs: " why ": running on one thread")) :fallback)]
-    (cond
-      (and (= host "embed") (not (fs/file? (native-embedder ctx))))
-      (if fallback
-        (one (str "no mesh host here (" (native-embedder ctx) " is absent: spike/chicory-selfhost/aot/out/build)"))
-        (die (str "mesh: the native embedder is absent (" (native-embedder ctx) "): spike/chicory-selfhost/aot/out/build") 4))
-      (and (= host "wasmtime") (not (embed-build! ctx)))
-      (die "mesh: vs-embed did not build (term/hosts/c/build)" 4)
-      :else
-      (do
-        (when (and (= host "wasmtime") (let [v (env ctx "VS_INLINING")] (and v (not= v "0"))))
-          (b/errln! ctx "vs mesh: VS_INLINING=1, but the wasmtime mesh host (vs-mesh: wasmtime-py 45, no inlining setter in its Config or its C library) cannot take -C inlining=y; this run is not inlined (THE INLINER)"))
-        (let [workers (or (:workers options)
-                          (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})]
-                            (or (when (= 0 (:exit r)) (str/trim (or (:out r) ""))) "2")))
-              _ (when-not (and (re-matches #"[0-9]+" workers) (pos? (parse-long workers)))
-                  (die (str "mesh: --workers is a count >= 1, not '" workers "'") 2))
-              abs (fs/abs-file (:pwd ctx) file)
-              base (fs/basename file)
-              stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)
-              mlink (if (or (= "0" (env ctx "VS_MESH_LINK")) (= "1" (env ctx "VS_MESH_TRANSFORM"))) "0" "1")]
-          (if-let [hit (run-mesh-hit ctx abs mlink host)]
-            (mesh-exec ctx host (:tw hit) (:tn hit) workers args fallback)
-            (if-let [why (when fallback (run-mesh-refused ctx abs mlink host))]
-              (one (str "the thread transform refused " file " (" why ")"))
-            (with-scratch ctx "vs-mesh"
-              (fn [t]
-                (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] mlink) (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base))
-                      c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
-                      tw (str t "/" stem ".threads.wasm")
-                      tn (str t "/" stem ".threads.names")
-                      linked (and (= mlink "1") (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0)))]
-                  (cond
-                    (not= 0 (:exit c)) (do (b/err! ctx (:log c)) (:exit c))
-                    (not linked)
-                    (let [why (if (= mlink "0")
-                                "VS_MESH_LINK=0 asks for the thread transform, wasm-threads/transform.py (Python), which the native front does not run"
-                                "this builder's link wrote no threads module, and the thread transform (wasm-threads/transform.py, Python) is not run natively")]
-                      (if fallback
-                        (do (run-mesh-refuse-put! ctx abs mlink host why)
-                            (one (str "the thread transform refused " file " (" why ")")))
-                        (die (str "mesh: " why) 1)))
-                    :else
-                    (do (run-mesh-put! ctx abs mlink host tw tn)
-                        (mesh-exec ctx host tw tn workers args fallback)))))))))))))
-(defn default-mesh
-  "run_default_mesh: the run's workers (--workers, else VS_WORKERS, else the online CPUs, `getconf _NPROCESSORS_ONLN`)
-   — more than one, no THE INLINER's run row (VS_INLINING, any word but 0) and no named wasmtime (WASMTIME_BIN) — run
-   the program on THE DEFAULT MESH (mesh-run under its fallback); its exit code, or nil when the run takes one thread."
-  [ctx file workers args]
-  (let [w (or workers (env ctx "VS_WORKERS")
+(defn run-workers
+  "The run's worker count: VS_WORKERS (`--workers N` sets it), else the online CPUs (`getconf _NPROCESSORS_ONLN`), else 1.
+   A count of 1 is a one-core run (`--workers 1`, or a one-CPU machine) — never a fallback."
+  [ctx]
+  (let [w (or (env ctx "VS_WORKERS")
               (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})]
-                (or (when (= 0 (:exit r)) (str/trim (or (:out r) ""))) "1")))
-        _ (when-not (and (re-matches #"[0-9]+" w) (pos? (parse-long w))) (die (str "run: --workers is a count >= 1, not '" w "'") 2))
-        inl (env ctx "VS_INLINING")]
-    (when (and (> (parse-long w) 1) (or (nil? inl) (= inl "0")) (nil? (env ctx "WASMTIME_BIN")))
-      (let [rc (mesh-run ctx file {:workers w} args true)]
-        (when-not (= rc :fallback) rc)))))
+                (when (= 0 (:exit r)) (str/trim (or (:out r) ""))))
+              "1")]
+    (when-not (and (re-matches #"[0-9]+" w) (pos? (parse-long w))) (die (str "run: --workers is a count >= 1, not '" w "'") 2))
+    (parse-long w)))
+
+;; EVERY RUN IS MULTI-THREADED (operator, 2026-11-22: "Nobody wants a single threaded thing that for multi threaded
+;; requires `clj mesh`"; 2026-11-27: "There's just no such thing as a \"mesh\" verb in clojure world. Nor a \"make it
+;; better than single threaded\" verb."). `vs run`, `vs <file>`, `vs eval`, `-e` and the clj grammar's runs all come
+;; here (run-program): the program compiled with THE MESH LINK's threads module and run on the workers over one shared
+;; memory. There is no mesh verb and no one-thread fallback: a program the build cannot give a threads module is an
+;; error naming why. MEASURED before (2026-11-27): the fallback ("… running on one thread", one stderr line) hid the
+;; native loader's missing fd_pwrite from C7's flip on — every native `vs run` ran on one thread for days, and THE
+;; REFUSAL KEPT cached that answer so a warm run reached it faster.
+(defn mesh-run
+  "The program `file` compiled with THE MESH LINK's threads module (the run cache's entry reused when it stands), then
+   run on `workers` workers with `args`; {:exit :out}. Dies when the program cannot be given its threads module."
+  [ctx file workers args capture]
+  (let [no-mt (fn [why] (die (str "vs: cannot run " file " multi-threaded: " why) 70))]
+    (when-not (fs/file? (native-embedder ctx))
+      (no-mt (str "the native embedder is absent (" (native-embedder ctx) "): spike/chicory-selfhost/aot/out/build")))
+    (let [abs (fs/abs-file (:pwd ctx) file)
+          base (fs/basename file)
+          stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
+      (if-let [hit (run-mesh-hit ctx abs "1" "embed")]
+        (mesh-exec ctx (:tw hit) (:tn hit) workers args capture)
+        (with-scratch ctx "vs-run"
+          (fn [t]
+            (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base))
+                  c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
+                  tw (str t "/" stem ".threads.wasm")
+                  tn (str t "/" stem ".threads.names")]
+              (cond
+                (not= 0 (:exit c)) (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
+                (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
+                (do (b/err! ctx (:log c))
+                    (no-mt "the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode"))
+                :else
+                (do (run-mesh-put! ctx abs "1" "embed" tw tn)
+                    (mesh-exec ctx tw tn workers args capture))))))))))
 
 ;; ── vs edit / vs inspect / hosts (cli_edit, edit_program, edit_page, serve_program, inspect_program, cli_inspect) ────
 ;; edit_compile caches each compiled UI/host program once per key in <cache>/vs-edit. For `inspect`, inspect-program
@@ -1033,6 +1008,11 @@
                            {:in :inherit :out :inherit :err :inherit
                             :env {"VS_HOST_CMD" (str (b/aot ctx) " --host --inherit-env --dir /::/")}}))))))
 
+(defn- with-workers
+  "ctx with VS_WORKERS the parsed `--workers N` when one was given"
+  [ctx w]
+  (if w (assoc-in ctx [:env "VS_WORKERS"] w) ctx))
+
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
    detranspile, dwarf, src; the exit code. A die anywhere below ends it with its message on stderr."
@@ -1041,14 +1021,12 @@
     (case (:do p)
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
       :compile (:exit (b/compile-file ctx (:file p) (assoc (:options p) :out (:out (:options p)))))
-      :run (or (default-mesh ctx (:file p) (:workers p) (:args p))   ; THE DEFAULT MESH, else one thread
-               (:exit (run-program ctx (:file p) :run (:args p) false)))
-      :mesh (mesh-run ctx (:file p) (:options p) (:args p) false)
+      :run (:exit (run-program (with-workers ctx (:workers p)) (:file p) :run (:args p) false))
       :repl (repl-run ctx)
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
       :build (build-run ctx (:args p))
-      :eval (:exit (run-program ctx (:file p) :eval (:args p) false))
+      :eval (:exit (run-program (with-workers ctx (:workers p)) (:file p) :eval (:args p) false))
       :eval-form (with-scratch ctx "vs-e"
                    (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
                      (run-eval-file-bb ctx (str t "/e.vs") (:args p))))

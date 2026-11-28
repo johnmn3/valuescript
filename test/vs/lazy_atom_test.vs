@@ -7,7 +7,7 @@
    force runs it again; realized? is false until the first force. A thunk that forces its own seq while it is being
    realized is an IllegalStateException here (Clojure's monitor would re-run the thunk without end). The race needs real
    threads: on `vs test` futures share one thread, so the mesh leg is
-   vs/wasm-threads/tests/progs/g1_y5_lazy_contention_direct.vs (`vs mesh <it> --workers 2`: `runs= K agree= K`)."
+   vs/wasm-threads/tests/progs/g1_y5_lazy_contention_direct.vs (`vs run --workers 2 <it>`: `runs= K agree= K`)."
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 

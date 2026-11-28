@@ -62,11 +62,11 @@
    ;; groups 3 and 4: the compile and the run
    "TMPDIR" "VS_AOT" "VS_HOME" "VS_COMPILE_CACHE" "VS_COMPILE_VALIDATE" "VS_COMPILE_WINDOW_BYTES"
    "VS_COMPILE_WINDOW_SLICE" "VS_COMPILE_JOBS" "VS_LINK_CORE" "VS_SOURCEMAP" "VS_SOURCEMAP_FILE" "VS_SOURCEMAP_SOURCE"
-   "VS_UNRESOLVED" "VS_REPL" "VS_EVE_STREAM" "VS_CORE_MODULES_CACHE" "VS_JAVA_SRC" "VS_JAVA_QUOTED" "VS_SRC_CACHE"
+   "VS_UNRESOLVED" "VS_REPL" "VS_CORE_MODULES_CACHE" "VS_JAVA_SRC" "VS_JAVA_QUOTED" "VS_SRC_CACHE"
    "VS_SRC_INDEX_BUDGET" "VS_SRC_INDEX_JOBS" "VS_UNI_FRAME" "VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d"
    "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE"
    "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"
-   ;; THE DEFAULT MESH's count and its one-thread conditions (run_default_mesh); THE MESH LINK's switch (the cache key)
+   ;; the run's worker count (vs.main.run/run-workers); THE MESH LINK's switch (the cache key)
    "VS_WORKERS" "VS_INLINING" "VS_LINK_MESH" "VS_LIB_STREAM" "VS_LIB_STREAM_MIN"
    ;; THE MACRO ROUTE (compile-session, BUILD-CUTOVER §5 C4): the session's image, its route switches, its embedder, its
    ;; scratch kept or its dump moved
@@ -98,17 +98,17 @@
 ;; ── the texts ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (def usage-text
-  "`vs --help`: vs-wasm-leg usage, byte for byte."
+  "`vs --help`: vs-wasm-leg's usage, but for the run's text (every run multi-threaded) and no mesh verb (2026-11-27)."
   "usage:
   vs run [--workers N] <file.vs> [args…]
-                                        compile and link the program through valuescript.wasm, then run it on
-                                        N workers (default: one a core; --workers 1 or VS_WORKERS=1 runs it on one
-                                        thread; a program the mesh cannot take runs on one thread, said on stderr);
-                                        the working directory preopened at /; the args are the program's own,
-                                        bound to *command-line-args*
+                                        compile and link the program through valuescript.wasm, then run it
+                                        multi-threaded: N workers over one shared memory (default: one a core;
+                                        --workers N or VS_WORKERS sets the count); the working directory
+                                        preopened at /; the args are the program's own, bound to
+                                        *command-line-args*
   vs <file.vs>                          the same
-  vs eval <file.vs>                     run the program (as vs run), then print its last value
-  vs -e | --eval '<form>' [-q]          eval an inline form
+  vs eval [--workers N] <file.vs>       run the program (as vs run), then print its last value
+  vs -e | --eval '<form>' [-q]          eval an inline form (as vs run: multi-threaded)
   vs count <file.vs>                    print the number of top-level forms
   vs compile <file.vs> [-o | --out <out.wasm>] [--sourcemap] [--debug] [--validate] [--repl | --no-repl]
                                         the artifact's compile verb (contract: scripts/vs-wasm-leg --help);
@@ -131,16 +131,6 @@
                                         the .vs suite under test/, one artifact run per file; --jobs N files at
                                         a time; no pattern = the suite plus two legs (up1-smoke, eval-parity);
                                         --rebank rewrites the receipt from a full green run (vs test --help)
-  vs mesh <file.vs> [--host embed | wasmtime | node] [--workers N] [-- args…]
-                                        run the program on the worker mesh: compiled (as vs compile), rewired
-                                        for threads by wasm-threads/transform.py, run on N worker threads over one
-                                        shared memory by a mesh host -- embed (default): the C embedder,
-                                        term/hosts/c/vs-embed mesh (built on first use); wasmtime: term/hosts/
-                                        wasmtime/vs-mesh (python3 + the published `wasmtime` package); node:
-                                        wasm-threads/mesh.mjs. A repeat run of an unchanged program on embed is
-                                        served from THE MESH RUN CACHE (no compile, no transform; VS_MESH_RUN_CACHE=0
-                                        off). N defaults to the online CPU count. Exits with the program's code
-                                        (134 a trap, 1 a host failure)
   vs build [--plan] [--jobs N] [--link <work>] [--land <work> <commit>] [--kernel] [--tests <names>]
                                         THE BUILD (toolchain/vs-build.vs, on the native launcher): the records'
                                         stale set re-minted (kernel ports, the corpus harvest), the check, the
@@ -312,16 +302,16 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
           dd (recur r (set a) pargs dd false workers)
           (= a "--") (recur r file pargs true false workers)
           (contains? #{"-q" "--quiet"} a) (recur r file pargs dd false workers)
-          (= a "--workers") (if (= mode "run") (recur r file pargs dd true workers) [(unknown-option a) nil])
+          (= a "--workers") (if (contains? #{"run" "eval"} mode) (recur r file pargs dd true workers) [(unknown-option a) nil])
           (str/starts-with? a "-") [(unknown-option a) nil]
           :else (recur r (set a) pargs dd false workers))))))
 
 (defn- file-verb
-  "cli_file_verb: `vs run|eval|count <file.vs> [args…]` (and `vs <file.vs> …`); for `run`, run_default_mesh's count
+  "cli_file_verb: `vs run|eval|count <file.vs> [args…]` (and `vs <file.vs> …`); for `run` and `eval`, the worker count
    checked (--workers, else VS_WORKERS: digits, at least 1) — the count itself is the run's (vs.main.run)."
   [ctx mode args]
   (let [[a r] (split-file-args mode args)
-        w (when (= mode "run") (or (when-not (= "" (:workers r)) (:workers r)) (env ctx "VS_WORKERS")))]
+        w (when (contains? #{"run" "eval"} mode) (or (when-not (= "" (:workers r)) (:workers r)) (env ctx "VS_WORKERS")))]
     (cond
       a a
       (nil? (:file r)) (die (str mode ": no program file (`vs " mode " <file.vs>`)"))
@@ -330,7 +320,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
              (str "no such program file: " (:file r))
              (str "no such program file: " (:file r) " — `vs " mode "` takes a .vs file")))
       (and w (or (not (digits? w)) (= w "0"))) (die (str "run: --workers is a count >= 1, not '" w "'"))
-      :else (merge {:do (keyword mode) :verb mode} (dissoc r :workers) (when (= mode "run") {:workers w})))))
+      :else (merge {:do (keyword mode) :verb mode} (dissoc r :workers) (when (contains? #{"run" "eval"} mode) {:workers w})))))
 
 ;; ── -e (cli_eval_form) ───────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -446,31 +436,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (die "test: --rebank with VS_TEST_DIR set needs VS_TEST_RECEIPT (a receipt of another tree is never banked as this one's)")
       :else {:do :test :verb "test" :options o :patterns (vec pats) :dir dir :jobs jobs})))
 
-;; ── mesh, edit, inspect ──────────────────────────────────────────────────────────────────────────────────────────────
-
-(def mesh-specs
-  "`vs mesh <file.vs> [--host embed | wasmtime | node] [--workers N] [-- args…]`"
-  [[nil "--host HOST" "embed (default), wasmtime or node"]
-   [nil "--workers N" "worker threads (default: the online CPUs)"]
-   quiet-spec])
-
-(defn- mesh-verb
-  "cli_mesh's argv: the options and one program file, then `--` and the program's arguments."
-  [ctx args]
-  (let [[opts tail] (split-with (fn [x] (not= x "--")) args)
-        [a r] (parse (vec opts) mesh-specs {:host "mesh: --host needs embed, wasmtime or node"
-                                            :workers "mesh: --workers needs a count"})
-        o (:options r)]
-    (cond
-      a a
-      (next (:arguments r)) (die "mesh: one program file (`vs mesh <file.vs> [-- args…]`)")
-      (empty? (:arguments r)) (die "mesh: no program file (`vs mesh <file.vs> [--host embed|wasmtime|node] [--workers N]`)")
-      (not (fs/file? (path ctx (first (:arguments r))))) (die (str "no such program file: " (first (:arguments r))))
-      (not (contains? #{"embed" "wasmtime" "node"} (or (:host o) "embed")))
-      (die (str "mesh: --host is embed, wasmtime or node, not '" (:host o) "'"))
-      (and (:workers o) (or (not (digits? (:workers o))) (= 0 (parse-long (:workers o)))))
-      (die (str "mesh: --workers is a count >= 1, not '" (:workers o) "'"))
-      :else {:do :mesh :verb "mesh" :file (first (:arguments r)) :options o :args (vec (rest tail))})))
+;; ── edit, inspect ──────────────────────────────────────────────────────────────────────────────────────────────
 
 (def edit-specs
   "`vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>`"
@@ -513,12 +479,12 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (not (digits? port)) (die (str "inspect: --port takes a number, not '" port "'"))
       :else {:do :inspect :verb "inspect" :options (assoc (:options r) :port port)})))
 
-;; ── THE UI HOSTS (BUILD-CUTOVER §5a group 6): what edit, the REPL and mesh launch, natively ──────────────────────────
+;; ── THE UI HOSTS (BUILD-CUTOVER §5a group 6): what edit, the REPL and a run's workers launch, natively ──────────────────────────
 ;; Each function answers the argv of the host process a verb execs once its programs are compiled (§5a group 3) — the
 ;; native hosts, no python3: the terminal host spike/chicory-selfhost/aot/out/vs-term (vs-load --term), the browser
 ;; host's server term/hosts/browser/serve.vs and the REPL's host repl/host.vs, each run by the native launcher vs-aot
 ;; with the vs.host bridge on, and the mesh's C embedder. Edit and the REPL still answer THE WAIT; their run (group 4)
-;; calls these; mesh runs (vs.main.run/mesh-run). Measured against the Python hosts they replace: the commits of wip/ui-hosts, e543c274c3 on.
+;; calls these; every program run's workers are vs.main.run/mesh-run's. Measured against the Python hosts they replace: the commits of wip/ui-hosts, e543c274c3 on.
 
 (defn native-tool
   "<vsroot>/spike/chicory-selfhost/aot/out/<name>: the native tools aot/build.c builds (vs-aot, vs-load, vs-term)."
@@ -537,7 +503,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
 
 (defn mesh-host-argv
   "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
-   `--` — vs.main.run/mesh-host-argv, the mesh run's own (§5a group 6: `vs mesh` and THE DEFAULT MESH run it)."
+   `--` — vs.main.run/mesh-host-argv, every multi-threaded run's (§5a group 6)."
   [ctx host threads workers args]
   (run/mesh-host-argv ctx host threads workers args))
 
@@ -699,7 +665,6 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
                                                              :comp-dir "dwarf: --comp-dir needs a directory"}
                                      "vs dwarf <module.wasm> [-o <out.wasm>] [--comp-dir <dir>]") args)
       (= verb "test") (test-verb ctx args)
-      (= verb "mesh") (mesh-verb ctx args)
       (= verb "edit") (edit-verb ctx args)
       (= verb "inspect") (inspect-verb ctx args)
       (= verb "build") {:do :build :verb "build" :args args}

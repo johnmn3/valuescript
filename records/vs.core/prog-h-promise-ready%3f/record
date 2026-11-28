@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/prog-h-promise-ready?
+source src/vs/core.vs
+span sha256:e4643fd09d4f021ac75055f195c90985797344bded286668c8e048c1892f3116 105
+module fn fn.wasm sha256:de93f7df4372c002e8a7bcb0c03abe55a3de4ffcb53c6b4bf25f05f5b4afcbc5 944 kind=1
+leaf fn 0 "vs.core/rt-vfn?"
+leaf fn 1 "vs.core/rt-clo?"
+leaf fn 2 "vs.core/prog-h-promise-cap"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "js/kr.runtime_deref"
+leaf fn 5 "vs.core/rt-seqat"
+leaf fn 6 "values-equal"
+inline vs.core/prog-h-promise-cell
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

@@ -20,8 +20,8 @@ wastime, we don't want to pay the rust build/confusion cost."):
   (`pip install wasmtime==45.0.0`, `vs/scripts/ensure-wasm-toolchain`), no Rust;
 - `--host node`: `node vs/wasm-threads/mesh.mjs`.
 
-A test passes only when it passes on both: run the suite once per host. `vs mesh <file.vs> [--host …] [--workers N]`
-is the same pipeline as a CLI verb.
+A test passes only when it passes on both: run the suite once per host. `vs run [--workers N] <file.vs>` runs the same
+pipeline from the CLI on the native embedder: every `vs` run is multi-threaded, and there is no mesh verb.
 
 ## Running
 

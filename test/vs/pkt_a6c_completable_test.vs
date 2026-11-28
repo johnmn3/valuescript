@@ -3,7 +3,7 @@
             [vs.interop :as i]
             [java.util.concurrent.CompletableFuture :as CF]))
 
-;; UP1 A6c — java.util.concurrent.CompletableFuture on one thread. The expected values are the corpus's
+;; UP1 A6c — java.util.concurrent.CompletableFuture (multi-threaded: its async work runs on the workers). The expected values are the corpus's
 ;; `interop / completable future` rows (JVM-only today), spelled through vs.interop; (.getCause e) is read as
 ;; (:cause e) until A6a's Throwable methods load.
 
@@ -79,8 +79,10 @@
                    (inv (CF/anyOf (new-cf) (CF/completedFuture :b)) "join")
                    (inv (inv (CF/failedFuture (i/construct "java.lang.RuntimeException" "x")) "handle"
                              (fn [v e] [v (i/class-name-of e)])) "join")))))
-  (testing "timeouts take effect at join; an incomplete future cannot be waited on"
+  (testing "a timeout's timer completes the future (a worker waits it out); get waits at most its time — the JDK's
+            TimeoutException when no thread completed it (every `vs` run is multi-threaded: join / get wait)"
     (is (= ["java.util.concurrent.CompletionException" "java.util.concurrent.TimeoutException"]
            (try (inv (inv (new-cf) "orTimeout" 1 nil) "join") (catch :default e [(i/class-name-of e) (i/class-name-of (cause e))]))))
     (is (= 9 (inv (inv (new-cf) "completeOnTimeout" 9 1 nil) "join")))
-    (is (= "java.lang.IllegalStateException" (try (inv (new-cf) "join") (catch :default e (i/class-name-of e)))))))
+    (is (= "java.util.concurrent.TimeoutException"
+           (try (inv (new-cf) "get" 20 java.util.concurrent.TimeUnit/MILLISECONDS) (catch :default e (i/class-name-of e)))))))
