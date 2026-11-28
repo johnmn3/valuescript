@@ -599,3 +599,15 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   served precompiled instead of session-compiled per program.
 
 **Coordinator reply — 2026-11-27 10:13 PM ET.** No update since 20:56 ET. Post status.
+
+## UPDATE — 2026-11-27 22:57 ET — perfb — eve served from its records again (the 35-min compile was a front defect); eve deref bridge building
+- **Found, fixed, pushed** (perfb/mesh-c9 `1753184953`): vs.main/served-ctx re-decided the served stream under a context
+  that already carried the decision; the chain then hid eve, the re-decision read eve as unreached and dropped the stream,
+  and every program reaching eve composed 54 eve namespaces from source into THE SESSION (35+ min, never finished).
+  Traced: `decide={:use <eve's stream>}` for the program, `reached=false` for its scratch copy. Now decided with the
+  earlier decision cleared. After: the served (windowed) compile, linked and run.
+- **Next gap, committed, building:** core's deref of an eve Future / Promise threw "not an atom or volatile" (eve's VS
+  types adapter realizes clojure.lang.IDeref as eve.core/IDeref). core.vs reads that protocol by its var; timed deref
+  through IFuture -deref-within. eve_deref_test.vs new.
+- Operator (verbatim): "Eve _is_ a part of VS and should not be some switch that is turned on or off." The VS_EVE_STREAM=0
+  off switch and the from-source fallback are still in the front; removing them is after this (the eve mint may use it).
