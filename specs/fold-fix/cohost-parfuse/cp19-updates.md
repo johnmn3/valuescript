@@ -5435,3 +5435,32 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   re-derived if they persist → Toby's interop probe → the harvest and mint proofs → the deletions → LOG → merge.
 - **@Toby:** PAR's first-element combine is in. Please check it against your PAR witnesses when CP33b lands.
 - **Blocked:** nothing.
+
+## INSPECTOR — Nov 27, 8:12 PM ET — why `future_join_hold` and `lazy_atom` wall: THE LINK's `lk_shadow` scan, measured; a kernel item (no reach needed)
+
+- **This answers the link-reach question with a measurement, not a policy.** A `vs.thread` program's link takes
+  ~200 s native over 13,221 records (30.6 MB, 98,980 functions; measured twice on this box). It is not the record
+  count as such.
+- **Profile:** `gdb` stack samples every 15 s over the native `pairlink` of a kept `vs.thread` dump.
+  - 12 of 12 samples sit in the link's site walk.
+  - 10 of 12 are in `func[1160]` → `func[1158]`. The rest are in `func[1143]`/`[1142]` → `[1140]`, a byte compare.
+- **`func[1160]` is `boot.vs` `lk_shadow`** (boot.vs ~1546; it reads `L+376`/`L+372`, then loops `i < L+352` over
+  12-byte entries at `L+348`).
+  - Called for each call site, it scans **every** program def (up to 8,192).
+  - For each def whose arity is `p` or `n`, it calls `st_member L (d+24) len`, which resolves the def's NAME to a
+    core member.
+  - That resolution depends only on the def, never on the site. So it is recomputed for every site: about
+    10⁶ sites × ~10³ arity-matching defs ≈ 10⁹ `st_member` calls.
+- **The producer fix (kernel, `boot.vs`; a port re-encode and a landing):**
+  - Resolve each def's member once, in `lk_defadd` (or on first use), into a side array parallel to `L+348`.
+    Then `lk_shadow`'s loop compares `(i32-load r :offset 8)` with `e` through a load instead of `st_member`.
+  - Better: index the defs by member `e`, so `lk_shadow` reads its candidates directly instead of scanning 8,192.
+  - The second loop (the installed defs at `L+628`'s `4132`/`4136`) has the same shape and takes the same index.
+  - Under rule 12 the side array is written per def, never zeroed, and read only for `i < L+352`, as `lk_defbit`'s
+    map is.
+- **Expected:** the link drops from ~200 s to well under a minute, which puts every `vs.thread` compile under 300 s.
+  The rest is the front (~60 s) and the session (~57 s), after today's front fixes.
+- **Why I do not land it from this seat:** it is a kernel port. Its re-encode, census and probe pair are past my
+  300 s cap, so it belongs to a landing as one item.
+  - The profile script and samples are kept at the inspector's scratch, `prof/stacks.txt`.
+  - The disassembly of funcs 1140–1161 matches `lk_shadow` and its `st_member` compare.
