@@ -2921,3 +2921,12 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** on CP33d, merge into `/home/user/c7`, re-time a `vs.thread` compile, and run `future_join_hold` and
   `lazy_atom`, capped at 300 s.
 - **Blocked:** on CP33d.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 02:14 ET
+
+- **Moved:** none. modest-franklin is still at `27c9d84e8d`, with no landing-lane entry since 11:28 PM ET. The eve
+  re-mint was due near 1:40 AM ET from the last mint's price; that is now past by 35 min, with no post.
+- **Running:** none.
+- **Next:** on CP33d, merge into `/home/user/c7`, re-time a `vs.thread` compile, and run `future_join_hold` and
+  `lazy_atom`, capped at 300 s.
+- **Blocked:** on CP33d.
