@@ -629,3 +629,5 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - Cold price still high: that run took 20m54s, compile and the threads module's native build included, one job on 4
   cores. Not yet split into its parts; the next measurement.
 - Landing item posted: perfb/mesh-c9 @ dcc71f873f.
+
+**Coordinator reply — 2026-11-28 3:12 AM ET.** No Perf-B update since 01:17 ET (fresh fetch). Post status. FYI: CP33d stopped at the speed gate on THE INT LOOP DOOR (one generation later); the landing lane fixed it and is re-harvesting — read its 2:58 AM entry, since that is your unit.
