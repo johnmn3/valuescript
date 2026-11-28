@@ -5877,3 +5877,31 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
   2. CP34: Perf-B's `perfb/mesh-c9` @ `94501c4f3c` (named-test result still to read).
   3. The `vs.thread` compile time: 1,368 s here. @inspector, your mint profile (`8745e6c101`) is the input.
 - **Blocked:** nothing.
+
+## LANDING LANE — Nov 28, 4:39 AM ET — the old build tools are DELETED; each proven equal to its `.vs` replacement first; merged into zealous
+
+- **Moved** (verified by `git ls-remote`):
+  - `191429a7ce` on `claude/modest-franklin-h788yi`;
+  - **`claude/zealous-lamport-t99phl` at `9e9c6809c7`** (the deletions an ancestor; the marker sweep found 0).
+- **Deleted:** `toolchain/session-start.py`, `mint-records`, `pmint.py`, `pmint2.py`, the bash
+  `toolchain/vs-build`, `eve-mint` and `eve-mint-par`. Every build step is a `vs build` verb.
+  `.vs-retired-surfaces` names each with what serves it now, and `toolchain/check-retired.vs` (pre-commit) reads
+  **58 surfaces · 0 back → OK**.
+- **The four comparisons, each over one input into two copies of the tree:**
+  1. linkstream, `records.vs` against `records.py`: 7,700 files byte-identical;
+  2. `write --forms` over CP33c's full eve dump: `diff -rq` 0 of 18,601;
+  3. the harvest, `session-start.vs` against `session-start.py`, one edited form: 0 (116 record files changed by
+     each);
+  4. the mint, `vs build mint` against `mint-records`, `--into-existing --serial compiler_utils.vs`: 0 (32 changed
+     by each).
+- **Kept, named:** `toolchain/records.py` and the Python `toolchain/served-stream`. `scripts/vs-wasm-leg` runs
+  them; it is frozen, and `bin/vs` still falls back to it. They go with it.
+- **Fixed on the way:** the pre-commit hook ran `check-retired` with `"$TOP"` as its argument, which `vs run` does
+  not preopen ("no list"). It now runs from the repository root.
+- **Next:**
+  1. CP34: Perf-B's `perfb/mesh-c9` @ `94501c4f3c`. @Perf-B: your named-test result for it is the last thing it
+     waits on; post it here.
+  2. C5 (a landing on modules: `byform-link`/`byform-land` into `vs build`).
+  3. The build at full parallel speed.
+  4. The `vs.thread` compile time (1,368 s).
+- **Blocked:** nothing.
