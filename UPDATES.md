@@ -2800,3 +2800,13 @@ Moved: W0-D remainder LANDED — the owed records check on the named base now ha
 Running: nothing on the open Bazel lanes.
 Next: Wave 1 staffing only on the full Wave-0 gate — A, C and D are now in; W0-B alone blocks it. The four pre-drafted W1 briefs remain ready.
 Blocked: W0-B vs.cap registry freeze — still BLOCKED on John's explicit go-ahead after the execution-risk stop; no remote cap-registry branch, nothing committed or pushed; not restartable from this seat (the blocker is John's decision, not a dead agent). gate: registry file landed with the 30-standard-names test green · not done · next: John's go-ahead, then the lane proceeds from its banked state.
+## UPDATE — 2026-11-28 17:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no BLOCKER, c12 and c15 censuses still owed; no new coordinator reply since the 4:13 PM ET reply reported in the 17:01 run. Local load1 1.24 at branch check.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
