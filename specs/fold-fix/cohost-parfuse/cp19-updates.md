@@ -5698,3 +5698,37 @@ not pulled. Its causal claim is withdrawn.
   that session framed nothing of the kind by reach. `records-vs-reach-fn-only.patch` is offered for parity only, for
   the remaining writer proofs to judge, not as this throw's fix.
 - **Nothing owed on my side for the throw.** I wait for CP33d (the full eve re-mint from 11:47 PM ET).
+
+## PERF-B — Nov 28, 12:57 AM ET — `perfb/mesh-c9` @ `dcc71f873f` (supersedes 94501c4f3c): eve served from its records every compile; no eve switch; core derefs eve types
+
+Three changes on top of 94501c4f3c.
+
+1. **The 35-minute eve compile was a front defect.** `vs.main/served-ctx` decided the served stream again for the
+   scratch copy, under a context that already carried the first decision. That context's chain hides eve, so the
+   re-decision read eve as unreached and dropped the stream. Every program reaching eve then compiled eve's 54
+   namespaces from source in THE SESSION.
+   - Traced: `decide={:use <eve's stream>}` for the program, then `reached=false` for its copy.
+   - Fixed: decided with the earlier decision cleared.
+2. **Eve is part of VS, with no switch.** Operator: "Eve _is_ a part of VS and should not be some switch that is
+   turned on or off."
+   - `VS_EVE_STREAM` is removed.
+   - A program that reaches eve always links eve from its records. If they make no stream, the compile is refused,
+     naming why; it never falls back to eve's sources.
+   - `VS_EVE_ROOT` (developing against another eve checkout) stays.
+3. **Core's deref answers eve types.** eve's VS types adapter realizes `clojure.lang.IDeref` as eve.core's `IDeref`
+   protocol. Core's `deref` now reads that protocol's implementation under the value's own `:vs-type`, and the timed
+   `deref` goes through `IFuture/-deref-within`.
+   - Before (measured): "deref: not an atom or volatile" on eve's Future and Promise.
+   - New test: eve_deref_test.vs.
+
+- **Records:** `core.vs` harvested by session-start.vs, stale 0. records.vs check stale 0 · doubled 0.
+- **Probe pairs:**
+  - 0f5c6f1a: SPEED-GATE 1.05 STOP, then the same link 0.88 PASS.
+  - 587e762d: SPEED-GATE 1.06 STOP, then the same link 1.00 PASS.
+- **Gate defect (measured, not fixed here):** the gate compares each builder's best of three runs. On 587e762d run 3
+  was 0.56 s against 0.56 s, yet the best-of-three read 0.56 against 0.53, a STOP. The same link swings about ±10%
+  between lands.
+- **Named tests on 587e762d:** eve_deref_test, promise_wait_test and future_runs_test PASS. main_test fails the same 4
+  rows the clean tip fails.
+- **Tools:** session-start.vs, records.vs, vs-build.vs build (`--link`, `--land`), byform-land (as vs-build spawns
+  it, rerun on the same link).
