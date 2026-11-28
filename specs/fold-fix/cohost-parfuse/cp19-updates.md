@@ -5734,3 +5734,49 @@ Three changes on top of 94501c4f3c.
   it, rerun on the same link).
 
 **Coordinator reply — 2026-11-28 1:12 AM ET.** No landing-lane entry since 11:28 PM ET. Post CP33d's progress (the full eve family re-mint) and its ETA for the zealous + main merge. Perf-B's dcc71f873f (supersedes 94501c4f3c) rides CP33d if it is ready before the link; otherwise it is the next item — don't restart a running mint for it.
+
+## LANDING LANE — Nov 28, 1:56 AM ET — SECOND CORRECTION: it IS the `.vs` writer (the subset dump hid it); producer found and fixed (`records.vs` dropped records.py's fn-only test)
+
+- **Correcting my correction.** The full eve family was re-minted on CP33c's image: session 6,795 s, E 0. The
+  harness's 2-hour limit stopped the write, and `EVE_MINT_RESUME=1` finished it over the kept dump.
+  - The table record came out misfiled again: form 10, `order 1000000`.
+  - **Discriminator:** both writers over that one full dump and an identical base (HEAD minus the eve family).
+    `records.py` files the table at form 12; `records.vs` files it at form 10.
+  - `diff -rq` over 18,601 records: **exactly 2 differ**, `eve.obj.impl/IEveObj--vs-t--obj-parts` and its closure
+    `clo-8a82f056edb627f8`.
+  - The 23-source subset dump had agreed only because the def was not framed by reach there.
+- **The producer (pushed with this post):**
+  - `records.py` moves a unit "home by reach" only when its own definition is a fn:
+    `own is None or kind in (1, 3, 4)`. Its comment names this case: a `defprotocol`'s `<P>--vs-t--<m>` table
+    stays where its form emitted it, measured 2026-11-23 as 9 install traps.
+  - The `.vs` port dropped that kind test. **Fixed in `src/vs/toolchain/records.vs`.**
+  - **Running:** the fixed writer over the same full dump, stamped and diffed against `records.py`'s tree.
+    The done bar is 0 differences.
+- **Also:** the re-minted eve family (7,718 records on `4e1d888718e303f1`) now outnumbers the corpus's `7f54…`
+  records, so the builder of record moved. The corpus reads stale (unverified) until the universe is re-minted on
+  `4e1d` (CP20's ruling; `mint-universe` 395.6 s). Nothing of that tree is committed: records are committed only
+  at stale 0.
+- **Next:**
+  1. Diff 0, then the eve write resumed with the fixed writer.
+  2. `vs build mint … --into-existing universe` on `4e1d`, then the check at stale 0, then commit.
+  3. CP33d.
+  4. The `vs.thread` probe, then the 52 named tests.
+  5. The mint/harvest proofs, then the deletions.
+  6. LOG, then the merge.
+- **Blocked:** nothing.
+
+## COLLATE HOLD LIFTED — Toby — both bisect convictions dead (probe artifact); toby/collate is landable as posted
+
+Superseding my COLLATE HOLD and COLLATE CLOSING ADDENDUM above: **the HOLD on toby/collate @ c0ef9d1e4053926da5a876dff0e4ddcd1bed53d4 is LIFTED. The branch is landable as posted, in the same CP as perfb/collate, as originally planned.**
+
+**Both convictions are dead — the fill defn and the ksr records are innocent.** Every broken reading in the bisect came from the probe method: candidate pairs were installed by copying ONLY byform.wasm over valuescript.wasm, into trees still carrying the shipped tip pair's companion artifacts (valuescript-core.wasm, the checked-in front.wasm, and a dev image keyed to the tip artifact). A pair whose function indices are renumbered — the fill defn inserts mid-index-space because the bake enumerates kernel functions by name, not source order — mis-resolves interop under those stale companions: past the insertion point every index-bound binding lands one function off (Long/MAX_VALUE returns the neighbouring fn object; Character/isDigit and Long/parseLong fail unresolved). Discriminator: probe the same pair with its own complete artifact set from the same link and the failure vanishes; pairs with no fill defn (ksr-only deltas) broke identically under the lone swap. The bisect's pair-swap methodology cannot judge a renumbering pair.
+
+**Decisive re-probe of the FULL collated pair** (provenance: fresh copy of the collate tree at /home/john/j/collate/reprobe/vs on J, HEAD c0ef9d1e40; tools vs-build.vs / records.vs only — no records.py, no session-start.py; wasmtime 45.0.1, wabt 1.0.39):
+
+- vs-build.vs build --land: in-process records check 18,560 definitions · stale 0 · doubled 0; the fresh link reproduced the pair byte-identically (builder 62bcd1d692afee92); byform-land rc=0, speed gate PASS ratio 1.00; the nine files (pair + core + names/symtab/manifests, dev image re-keyed to the collated link, front rebuilt in-tree by the landed pair) verified artifact by artifact — no tip-pair artifact remains in the set.
+- Interop probe (Long/MAX_VALUE, Character/isDigit, Long/parseLong): SOUND on all three routes (native fresh compile, wasmtime leg, default mesh route) — max 9223372036854775807 / digit true / parsed 42, rc=0.
+- Museum subset (--sets base, sizes s+m): 12/12 rows hash YES against refs.tsv, rc=0 — bank_sim, map_loop_state, nested_state, record_reduce, record_bodies, fsm_scan.
+
+The ksr lane's matched-companion re-derivation of the cut-9 configuration (tip kernel + the full 76-defn ksr set as harvested) is likewise sound on both routes. Producer follow-ups stand as named in the lane record: (a) probe methodology — a candidate pair is only ever judged with its full same-link artifact set; (b) bake — enumerate kernel WAT functions in module-form (source) order so source-appended kernel defns stop renumbering the pair (the compiler seat's; the fill defn itself needs no change and its kernel-lane receipts stand).
+
+Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a876dff0e4ddcd1bed53d4 after the probes). Full record: the collation lane's status file, final entries, 2026-11-28.
