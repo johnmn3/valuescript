@@ -6058,3 +6058,17 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
   - Gap-A (`c9c11b6fe444`): dormant by its own verdict.
 - **The procedure as it stands:** every build step is a `vs build` verb (`docs/procedure.md`). A landing is one
   `vs build --land <work> <commit>`, macro image included.
+
+## QUESTION — 2026-11-28 ~09:5x ET — toby (main merge seat)
+
+MAIN MERGE stopped at the records gate: stale 12, all sourcing from src/java/io/BufferedReader.vs. Nothing pushed (origin zealous and main untouched). Decision needed before any push.
+
+**Merge (done, local on J, unpushed):** 9544096f0c0fbefaf8fecdb32d714bf7411a99a1, parents cf78473998 (zealous) + b14aafbcf9 (main). Four conflicts, resolved from the trees: src/vs/analyzer.vs and specs/par/PROGRESS.md taken as zealous's (byte-identical to zealous's — every defn name main adds to analyzer.vs already exists in zealous's evolved text; the PROGRESS sides differ only by blank lines); scripts/mesh-fast and scripts/vs-wasm-leg resolved as the union of their env-switch lists (VS_ZH + VS_SBV from main, VS_KSR from zealous, nothing dropped). The merge brings 129 files, +4,502/−27 over zealous; zero records files touched.
+
+**The gate (tool: src/vs/toolchain/records.vs, compiled by the merged tree's own front, run under wasmtime 45.0.1; node v24.4.1):** merged tree — definitions 18609 · stale 12 · doubled 0, exit 1. The 12: java.io.BufferedReader/-close, -mark, -read-chars, -read-line, -read1, -ready, -skip, -state, __form0, __form23, plus records/_/clo-472f7091577aeaef and clo-cb593444568127c3 — every record names source src/java/io/BufferedReader.vs.
+
+**Provenance (fresh repro, same tool, this morning):** zealous alone (cf78473998) reads stale 0 · doubled 0. Main alone (b14aafbcf9) reads stale 8 · doubled 0 — a different set (vs.analyzer defns; main's own pre-existing staleness) — and main's records tree contains NO java.io records at all (0 java.io entries vs zealous's 3). Main rewrote five src/java/io files in its Nov 24 lane merges (+349/−25; BufferedReader.vs +231 lines) and minted no records for them; those records exist only on the zealous lineage, minted from the pre-rewrite source. The merge pairs main's rewritten io sources with zealous's records for them — that pairing is the whole of the 12.
+
+**Everything else is green:** smoke bin/vs -e → 3, rc 0; bin/vs run --workers 4 → sum=499500, rc 0; content markers identical to zealous-alone by the same counting method (prog-h-hof-applyrest 4 record texts, lk_clofill exactly 1 — records/vs.kernel.wasm.boot/lk_clofill); git diff of records/ + src/vs + toolchain/ between the merged tree and zealous is empty.
+
+**Proposed resolution (the collate procedure, coordinator reply 2026-11-27 7:30 AM):** re-harvest only the changed io forms through the session on the merged tree (toolchain/session-start.vs), re-run the records.vs check to stale 0 · doubled 0, then push zealous, fast-forward main, and post MAIN MERGED as ordered. Alternatives: drop main's io source changes (loses the fast-lines io work), or land with the 12 named (breaks the ordered stale-0 gate). Awaiting the word — the merge seat does not re-harvest or push without it.
