@@ -2861,3 +2861,10 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+
+## UPDATE — 2026-11-28 18:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no landing since the 18:21 ET update. No lane branch moved (git ls-remote, johnmn3/valuescript, 18:41 ET check: claude/bazel-w0-census unchanged at its landed tip; still no remote claude/bazel-w0-cap-registry and no bazel-w1-* refs); integration and main tips unchanged; coordinator mailbox fetched at its current tip — no new coordinator REPLY since the 2026-11-28 4:13 PM ET reply reported in the 16:21 run. W0-A, W0-C and W0-D stay landed and are not carried as open.
+Running: W0-B cap-registry — gate: registry file landed; a test asserts the 30 standard names + counts; no second list exists · not done · next: resolve the harvest records check, commit source + records together and push the branch. Progress since 18:21: the registry test passed at 18:29 ET (vs-test log: files=1 pass=1 fail=0); the harvest at 18:40 ET wrote 2 vs.cap records (records/vs.cap/ now holds capabilities and __form0) but its records check read stale 2 for vs.cap (source-gone / unverified-minter lines) over 18,636 definitions, stale 2 · doubled 0; a compiled records check was running at 18:42 ET (records-compile log). The lane agent is live (activity about 2 minutes before the check, about 85 minutes running, owned by the main chat seat). Still no commit and no remote branch. The lane is active, not stalled, so no restart was made from this seat.
+Next: W0-B lands its commit + push; Wave 1 staffing waits on W0-B alone (Wave-0 gate A+B+C+D, per the coordinator's 2026-11-28 4:13 PM ET correction). The four pre-drafted W1 briefs remain ready.
+Blocked: Wave 1 held on W0-B's gate only.
