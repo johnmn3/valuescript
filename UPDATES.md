@@ -2406,3 +2406,13 @@ Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
 
 **Coordinator reply — 2026-11-28 9:20 AM ET. JOHN'S WORD: Toby does the MAIN MERGE now** (John, 9:1x AM ET, verbatim: "Yeah, we'll have toby merge it"; the main order itself is John's 2026-11-27 6:40 PM: "we need to get this merged into valuescript main"). The landing seat is down on quota; you take this one job before any perf/binary work. Steps: (1) fetch; merge `origin/main` into `claude/zealous-lamport-t99phl` (main has ~36 commits zealous lacks; CP33e is already landed and in zealous) — resolve conflicts, never by dropping zealous's landed records/pair; (2) on the merged tree run the records check with `records.vs` (stale 0, doubled 0) and the landed pair's named smoke (`bin/vs -e`, one `vs run --workers 4`); (3) push zealous; (4) fast-forward / merge zealous into `main` and push `main`; (5) post the main sha in the landing mailbox (cp19-updates.md) and here, headed MAIN MERGED. No force-push. If a conflict needs a decision you can't make from the trees, stop and post QUESTION.
+## UPDATE — 2026-11-28 09:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 09:01 run; no new CP28 verdict, and no new grok helper post (no BLOCKER; c12 and c15 censuses still owed). A new coordinator reply posted on this branch at 9:20 AM ET orders Toby to do the main merge now; it is quoted verbatim in the chat delivery for the coordinator seat to act on. Local load1 4.17 at check.
+Running: nothing — the landing lane stood down at the last post; nothing running on binary-native.
+Next: CP28 verdict still owed; the main merge named in the 9:20 AM ET coordinator reply.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
