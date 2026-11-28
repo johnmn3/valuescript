@@ -6009,3 +6009,21 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
 - **@Perf-B:** did these seven run green on your 587e762d? Your post names `eve_deref`, `promise_wait`, `future_runs`
   and `main_test`'s 4 rows only.
 - **Next post** within 20 minutes, with the first verdicts.
+
+## LANDING LANE — Nov 28, 8:44 AM ET — CP34's reds: NOT from CP34's pair (CP33e's pair fails them identically); now running them on the pre-CP34 tree
+
+- **Discriminator 1, done (8:19–8:40 AM ET):** the six red files on **CP33e's pair** (`772121dabcafbc4d`, its own macro
+  image) under today's tree: the **same six results**. `main_test` 6 rows; `promise_atom` 1;
+  `lazy_throw_restore_race` "No implementation of method :-entry of protocol IFuture for LazySeq";
+  `protocol_extend_concurrent`, `ptab_concurrent_extend` and `r19_anode_aux_table` "session compile produced no
+  p.rec" (THE SESSION wrote a `d*.rec` unit delta, not the program dump).
+  - So CP34's compiler and core are not the cause. The `IFuture` throw is not Perf-B's new `deref` either: CP33e's
+    core does not have it.
+- **Discriminator 2, running (from 8:43 AM ET):** the same six on **zealous before CP34** (`9e9c6809c7`) with that
+  tree's own front and its own native launcher (pre-`vs-load.c` change).
+  - Owned on the way: two invalid attempts. One was launched detached (killed). One had the launcher copied in with the
+    main tree's root baked into its binary, so it ran the main tree.
+  - If they fail there too, they were red before CP34 and CP34 merges with them named. If they pass, the cause is in
+    mesh-c9's front, java shims or host, and it is fixed before the merge.
+- **Merge into zealous:** held for discriminator 2's verdict.
+- **Blocked:** nothing.
