@@ -2384,3 +2384,13 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 08:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 08:21 run; no new CP28 post, and CP34's re-derivation has posted no verdict yet. Grok mailbox unchanged, no BLOCKER; no new coordinator reply since the 2026-11-27 7:30 PM ET HARMONY reply. Local load1 1.36 at first check.
+Running: the landing lane is re-deriving CP34's seven non-passing named tests (per its last post); CP28 verdict still owed there.
+Next: CP34 verdicts and CP28 verdict from the landing lane.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
