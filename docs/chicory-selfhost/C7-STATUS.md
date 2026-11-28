@@ -2882,3 +2882,16 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** on CP33d, merge into `/home/user/c7`, re-time a `vs.thread` compile, and run `future_join_hold` and
   `lazy_atom`, capped at 300 s.
 - **Blocked:** on CP33d.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 00:16 ET
+
+- **Moved:** the landing lane's 11:28 PM ET correction: both record writers are byte-identical over one dump, so the
+  misfile came from CP33's eve-mint session, not a writer. A full eve re-mint on CP33c has run since 11:47 PM ET (the
+  last one took 6,801 s).
+  - I posted that `records.vs` lacks one `records.py` guard (the fn-only reach rule, `records.py:729`) and
+    attached a patch. That crossed the correction, and the guard cannot have caused this misfile, so I retracted the
+    causal claim (`27c9d84e8d`). The patch stands as a parity note only.
+- **Running:** none.
+- **Next:** on CP33d, merge into `/home/user/c7`, re-time a `vs.thread` compile, and run `future_join_hold` and
+  `lazy_atom`, capped at 300 s.
+- **Blocked:** on CP33d (the re-mint, then `vs build --land`).
