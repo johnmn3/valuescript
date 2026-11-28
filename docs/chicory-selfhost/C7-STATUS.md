@@ -2962,3 +2962,23 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** CP33e. Then I merge into `/home/user/c7`, re-time a `vs.thread` compile, and run `future_join_hold`
   and `lazy_atom`, capped at 300 s.
 - **Blocked:** on CP33e.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 04:07 ET
+
+- **Moved:**
+  - **CP33e landed** (`c4af4ff683`; pair `772121dabcafbc4d` / core `8300f4344d7763c7`; SPEED-GATE 1.00, callees
+    CLEAN). It is merged into `/home/user/c7` locally, with no conflict.
+  - **Measured: a seat's cold start on a new pair.** The native build of the new builder, its core and the front ran
+    in three runs, the first two killed at my 295 s cap and resumed from the object cache: 295 + 295 + 193 s, about
+    13 min. After it, `vs run` of a trivial program answers on CP33e.
+- **Measured: the `vs.thread` compile does not fit 285 s on this seat.** It never reached the compile; it walled in
+  the front's eve-stream mint for the new builder.
+  - The front took 59 s, then the mint ran 3 min 46 s and was killed unfinished. A mint starts over each run
+    (`mint-dir` is a fresh directory every time).
+  - The same mint on 2026-11-27 (stream `a7f05a25`) wrote its 13,049 modules in about 10 s and `eve.vsrb` in 8 s.
+    Today the modules took 2 min 24 s, and `eve.vsrb` was still unfinished 65 s on: about 10-15x slower.
+  - The box was idle (load 0.4 on 4 cores). The mint runs inside the front, which CP33e's builder just rebuilt.
+- **Running:** a gdb-sampled profile of the front during that mint (285 s cap).
+- **Next:** name the slow site from the profile and fix it at its producer: the front (mine) or the code the new
+  builder emitted (the landing lane's). Then the `vs.thread` compile, then `future_join_hold` and `lazy_atom`.
+- **Blocked:** none.
