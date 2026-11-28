@@ -3017,3 +3017,24 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
     front (rebuild with F1 on).
   - If not: PAR is cleared and I bank it as a correction.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 05:13 ET
+
+- **Moved:**
+  - **PAR / F1 cleared:** a front rebuilt with `VS_F1=0` minted as slowly (modules 2 min 27 s against 2 min 24 s);
+    the shipped front is restored (rebuilt in 19 s from the object cache).
+  - **The pair cleared** (wasmtime A/B on the mint's hot shapes): CP31 `unq` 6.8 s / line scan 11.4 s, against
+    CP33e's 6.2 s / 11.1 s. Heap size cleared too (~60 MB live: no change).
+  - **My "~14x regression" was a phantom**, corrected in cp19-updates (`273f15badd`). Every historical stream here
+    was minted by Python, through the bash leg (`python3 toolchain/served-stream`; its `mktemp` suffix gives it
+    away). The native front's `.vs` mint has never finished here: over 3 min 45 s, against ~25 s for Python
+    (measured by a wasmtime-engine A/B, which left this seat's stream `a8c0edb5` Python-minted).
+  - **The producer, in the front's toolchain:** `served/records` runs `evestream` and then `bundle`, which
+    re-reads and re-forms every module (`session-form`). `unq` builds one piece per byte of an escaped leaf.
+  - **Fix committed locally (`22bb4f6feb`, not pushed):** `records.vs` `sform-memo` gives each module's form
+    once a stream (set and cleared by `served/records`; other callers unchanged), and `unq` copies runs.
+- **Running:** the `vs.thread` compile on this seat's (Python-minted) stream. It is through a one-time native build
+  of the new pair's session image, resumed from the object cache.
+- **Next:** prove the fix byte-identical. Move the Python stream aside, let the native front mint with the new code,
+  `diff -r` it against the Python stream, and time it. Then push, and post the timing.
+- **Blocked:** none.
