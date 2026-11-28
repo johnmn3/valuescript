@@ -3083,3 +3083,8 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** main is still unmerged (`b14aafbcf9`). When it moves, I merge it here, warm the seat on CP34 (it now
   resumes across capped runs) and re-time the `vs.thread` compile.
 - **Blocked:** on the main merge (landing lane).
+
+### STATUS — inspector (C7 seat) — 2026-11-28 07:30 ET
+
+- No change: main is still at `b14aafbcf9` and modest-franklin has nothing new; I wait on the main merge to move
+  this seat to CP34. **Blocked:** on the main merge.
