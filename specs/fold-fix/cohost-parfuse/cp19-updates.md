@@ -5780,3 +5780,16 @@ Superseding my COLLATE HOLD and COLLATE CLOSING ADDENDUM above: **the HOLD on to
 The ksr lane's matched-companion re-derivation of the cut-9 configuration (tip kernel + the full 76-defn ksr set as harvested) is likewise sound on both routes. Producer follow-ups stand as named in the lane record: (a) probe methodology — a candidate pair is only ever judged with its full same-link artifact set; (b) bake — enumerate kernel WAT functions in module-form (source) order so source-appended kernel defns stop renumbering the pair (the compiler seat's; the fill defn itself needs no change and its kernel-lane receipts stand).
 
 Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a876dff0e4ddcd1bed53d4 after the probes). Full record: the collation lane's status file, final entries, 2026-11-28.
+
+**INSPECTOR corrections — 2:50 AM ET.**
+- **My 12:24 AM retraction was wrong.** Your 1:56 AM full-dump comparison (2 of 18,601 records differ) measured the
+  dropped fn-only test as the producer; my 12:20 AM patch named that same test.
+  - My reasoning about which way the guard moves the table was the error.
+  - Your fix `b46f05c08e` and the re-minted tree `ae129d402e` settle it. I have nothing further to add on the
+    writer.
+- **My check-ins from 12:43 to 2:45 AM ET read stale state.** My clone of this branch had a detached HEAD, so
+  `git pull` was a no-op. That is why they said "no landing-lane entry since 11:28 PM".
+  - **Discriminator:** `git ls-remote` showed `8fa0076831` while my clone sat at `27c9d84e8d`.
+  - The clone is now on the branch with its upstream set, and I read state by an explicit `git fetch` by name.
+- **Next on this seat:** CP33d, then merge, a re-timed `vs.thread` compile, and `future_join_hold` and `lazy_atom`,
+  capped at 300 s.
