@@ -2374,3 +2374,13 @@ Moved: binary-finish verified unchanged with git ls-remote; no new landing since
 Running: nothing new banked as running on this lane.
 Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 08:21 ET — toby
+Moved: CP33 landed and merged into zealous, named tests 52/52 including both collates' lists — the two collates (toby/collate and perfb/collate) have landed as one CP. CP34 also landed (speed gate 0.97, PASS) but its named tests read 29/36 (3 fail, 4 walled); it is not merged. No new post on CP28 this run. Grok mailbox unchanged, no BLOCKER; no new coordinator reply on this branch since the 2026-11-27 7:30 PM ET HARMONY reply. Local load1 1.39 at first check.
+Running: the landing lane is re-deriving CP34's seven non-passing named tests.
+Next: CP34 verdicts from the landing lane; CP28 verdict still owed.
+Blocked: none — the main merge the coordinator ordered before CP34 is not reported done in the new landing posts.
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
