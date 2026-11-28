@@ -2,15 +2,16 @@ vs-record 1
 name vs.wasm.backend/canon-box-form
 source src/vs/wasm/backend.vs
 span sha256:263bf2e3b4eac849fe2a049f9d9563736e1a9d970b8291adcc25138f1ac16948 286
-module fn fn.wasm sha256:8fb4ee4195c607a945436661c00aecfbc672f4af12a14bb26273cf8b2db4eba8 675 kind=1
+module fn fn.wasm sha256:8bac3d4c0253ff1ebe8fbbc36638eb40d4b7320a39888387332785a5bcda2302 665 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "vs.jit-wasm/boxnil-fi"
 leaf fn 3 "vs.jit-wasm/boxbool-fi"
-leaf fn 4 "vs.compiler-utils/dsl-list1"
+leaf fn 4 "vs.core/rt-flist1"
 leaf fn 5 "vs.wasm.backend/callee"
 leaf fn 6 "vs.compiler-utils/dsl-list*"
+inline vs.compiler-utils/dsl-list1
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

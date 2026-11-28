@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-box-local
 source src/vs/wasm/backend.vs
 span sha256:d4c97f412b0391fec84ce8d0e2cd7d826f840dedc25103a5d26765d9edb2465b 1118
-module fn fn.wasm sha256:d0afd65a07ac3f32df7579c9d616f523bdcb5f25d521573c7f355315aa9c4269 2572 kind=1
+module fn fn.wasm sha256:d20351edb9d5f7ec56f71bf1118822150cbaa477f942f87fedf8d5742ca0a838 3148 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-double"
 leaf fn 2 "vs.jit-wasm/wasm-intern-str"
@@ -22,28 +22,36 @@ leaf fn 15 "\x02:dsl-gap"
 leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 leaf fn 18 "vs.jit-wasm/wh-fi-box-f64"
-leaf fn 19 "vs.compiler-utils/dsl-list1"
+leaf fn 19 "vs.core/rt-flist1"
 leaf fn 20 "vs.wasm.backend/callee"
 leaf fn 21 "vs.compiler-utils/dsl-list*"
 leaf fn 22 "vs.jit-wasm/wu-fi-d1"
-leaf fn 23 "vs.compiler-utils/form-conj"
-leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "\x01wasm\x00i32-wrap-i64"
-leaf fn 26 "vs.compiler-utils/dsl-list2"
-leaf fn 27 "w5-emit-box-local: the rt-lng-bits leaf"
-leaf fn 28 "\x01wasm\x00if"
-leaf fn 29 "\x02:-"
-leaf fn 30 "\x02:i32"
-leaf fn 31 "\x01wasm\x00="
+leaf fn 23 "vs.form-runtime/formCount"
+leaf fn 24 "vs.kernel-collections/reader_accum_new"
+leaf fn 25 "vs.form-runtime/formNth"
+leaf fn 26 "vs.kernel-collections/reader_accum_push"
+leaf fn 27 "vs.form-runtime/makeList"
+leaf fn 28 "vs.core/rt-lng-bits"
+leaf fn 29 "\x01wasm\x00i32-wrap-i64"
+leaf fn 30 "vs.core/rt-flist2"
+leaf fn 31 "w5-emit-box-local: the rt-lng-bits leaf"
 leaf fn 32 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 33 "vs.compiler-utils/dsl-list3"
-leaf fn 34 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 35 "\x01wasm\x00shr"
-leaf fn 36 "vs.jit-wasm/wu-fi-d2"
-leaf fn 37 "vs.compiler-utils/dsl-list6"
+leaf fn 33 "\x01wasm\x00="
+leaf fn 34 "vs.core/rt-flist3"
+leaf fn 35 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 36 "\x01wasm\x00shr"
+leaf fn 37 "vs.jit-wasm/wu-fi-d2"
+leaf fn 38 "\x01wasm\x00if"
+leaf fn 39 "\x02:-"
+leaf fn 40 "\x02:i32"
+leaf fn 41 "vs.core/rt-flist6"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-bi
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

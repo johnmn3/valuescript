@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-if-value
 source src/vs/wasm/backend.vs
 span sha256:56f5bdd6c917fa6448edeb422d4b7ed2fe9efaeeea3b931441289aad3682fe8f 521
-module fn fn.wasm sha256:7b0f09ccdbcd7d85b2fa0214457b9276c0d6441336b3f487e8ab32d8589c8ebf 2150 kind=1
+module fn fn.wasm sha256:4df6b5f133cb8e9066f9eebfebc87f2d013eb6e3b44a9e727a827328afa7ca01 2163 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,9 +10,9 @@ leaf fn 3 "vs.wasm.backend/d-emit-test"
 leaf fn 4 "then"
 leaf fn 5 "vs.jit-wasm/w5-rung-type?"
 leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.compiler-utils/pair"
+leaf fn 7 "vs.core/rt-flist2"
 leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 9 "vs.compiler-utils/pair-form"
+leaf fn 9 "vs.form-runtime/formNth"
 leaf fn 10 "else"
 leaf fn 11 "values-equal"
 leaf fn 12 "vs.wasm.backend/gap-mode"
@@ -30,15 +30,18 @@ leaf fn 23 "vs.jit-wasm/emit-gap"
 leaf fn 24 "\x02:dsl-gap"
 leaf fn 25 "vs.core/rt-kvmap-own"
 leaf fn 26 "throw-error"
-leaf fn 27 "\x01wasm\x00if"
-leaf fn 28 "\x02:-"
-leaf fn 29 "\x02:f64"
-leaf fn 30 "\x02:i32"
-leaf fn 31 "vs.compiler-utils/dsl-list6"
+leaf fn 27 "\x02:f64"
+leaf fn 28 "\x02:i32"
+leaf fn 29 "\x01wasm\x00if"
+leaf fn 30 "\x02:-"
+leaf fn 31 "vs.core/rt-flist6"
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

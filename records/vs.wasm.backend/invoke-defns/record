@@ -2,13 +2,13 @@ vs-record 1
 name vs.wasm.backend/invoke-defns
 source src/vs/wasm/backend.vs
 span sha256:e62434becd46d51a277981e7d26fcf9735f37d7d964a3226a9db3f350be9558a 4105
-module fn fn.wasm sha256:9a81af49a14566d309aea7298cf60105315a3d7003e63673523ebd9f31fd4a6c 4020 kind=1
+module fn fn.wasm sha256:6c3d383315eed44b3af6f3cf287ad803e5bfb1679af913e746fc23b2e2fe51c9 4385 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 2 "true?"
-leaf fn 3 "vs.compiler-utils/acc"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
 leaf fn 4 "\x01c"
-leaf fn 5 "vs.compiler-utils/acc+"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
 leaf fn 6 "\x02:-"
 leaf fn 7 "\x02:i32"
 leaf fn 8 "\x01b"
@@ -17,35 +17,44 @@ leaf fn 10 "str"
 leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "\x01wasm\x00i32-load"
 leaf fn 13 "\x02:offset"
-leaf fn 14 "vs.compiler-utils/dsl-list4"
+leaf fn 14 "vs.core/rt-flist4"
 leaf fn 15 "values-equal"
 leaf fn 16 "greater-than"
-leaf fn 17 "\x01wasm\x00do"
-leaf fn 18 "\x01wasm\x00when"
-leaf fn 19 "\x01wasm\x00not="
-leaf fn 20 "vs.compiler-utils/dsl-list3"
-leaf fn 21 "\x01wasm\x00unreachable"
-leaf fn 22 "vs.compiler-utils/dsl-list1"
-leaf fn 23 "\x01entry"
-leaf fn 24 "vs.compiler-utils/acc-list"
-leaf fn 25 "vs.compiler-utils/dsl-list*"
-leaf fn 26 "vs.wasm.backend/packed-body"
-leaf fn 27 "\x01wasm\x00defn"
-leaf fn 28 "\x01invoke-d0"
-leaf fn 29 "\x01invoke-d1"
-leaf fn 30 "\x01invoke-d2"
-leaf fn 31 "\x01invoke-d3"
-leaf fn 32 "\x02:export"
-leaf fn 33 "\x02:return"
-leaf fn 34 "invoke.d0"
-leaf fn 35 "zipmap"
-leaf fn 36 "identity"
-leaf fn 37 "invoke.d1"
-leaf fn 38 "invoke.d2"
-leaf fn 39 "invoke.d3"
-leaf fn 40 "vs.compiler-utils/acc-vec"
+leaf fn 17 "\x01wasm\x00not="
+leaf fn 18 "vs.core/rt-flist3"
+leaf fn 19 "\x01wasm\x00unreachable"
+leaf fn 20 "vs.core/rt-flist1"
+leaf fn 21 "\x01wasm\x00when"
+leaf fn 22 "vs.form-runtime/makeList"
+leaf fn 23 "vs.form-runtime/formCount"
+leaf fn 24 "\x01entry"
+leaf fn 25 "vs.form-runtime/formNth"
+leaf fn 26 "\x01wasm\x00do"
+leaf fn 27 "vs.wasm.backend/packed-body"
+leaf fn 28 "\x01wasm\x00defn"
+leaf fn 29 "\x01invoke-d0"
+leaf fn 30 "\x01invoke-d1"
+leaf fn 31 "\x01invoke-d2"
+leaf fn 32 "\x01invoke-d3"
+leaf fn 33 "\x02:export"
+leaf fn 34 "\x02:return"
+leaf fn 35 "invoke.d0"
+leaf fn 36 "zipmap"
+leaf fn 37 "identity"
+leaf fn 38 "invoke.d1"
+leaf fn 39 "invoke.d2"
+leaf fn 40 "invoke.d3"
+leaf fn 41 "vs.form-runtime/makeVector"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+inline vs.compiler-utils/acc-vec
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
 inline vs.wasm.backend/invoke-export
 inline vs.wasm.backend/invoke-sym
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

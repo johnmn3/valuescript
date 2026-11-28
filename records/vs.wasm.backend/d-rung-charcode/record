@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-charcode
 source src/vs/wasm/backend.vs
 span sha256:eb8f89b63080f7af2adbb937d00a269b4ab49ab4f78cb5e212418c776766b31f 2821
-module fn fn.wasm sha256:2e3b91383895eba83d8fda1c47e56c07a3d3cebd7233bf9fb43f8b7826fefda7 5625 kind=1
+module fn fn.wasm sha256:68eacd0ddc175a59e8a4f69b3642e98c2bb220843c0f734f7ee5697b26a7606a 5058 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "l"
@@ -33,50 +33,53 @@ leaf fn 26 "\x02:dsl-gap"
 leaf fn 27 "vs.core/rt-kvmap-own"
 leaf fn 28 "throw-error"
 leaf fn 29 "\x01wasm\x00i32-wrap-i64"
-leaf fn 30 "vs.compiler-utils/dsl-list2"
-leaf fn 31 "\x01wasm\x00do"
+leaf fn 30 "vs.core/rt-flist2"
+leaf fn 31 "vs.wasm.backend/d-emit-rung"
 leaf fn 32 "\x01wasm\x00set!"
-leaf fn 33 "vs.wasm.backend/d-emit-rung"
-leaf fn 34 "vs.compiler-utils/dsl-list3"
+leaf fn 33 "vs.core/rt-flist3"
+leaf fn 34 "\x01wasm\x00do"
 leaf fn 35 "vs.wasm.backend/d-host-operand-c"
-leaf fn 36 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 37 "vs.wasm.backend/d-guard-test-one"
-leaf fn 38 "\x01wasm\x00if"
-leaf fn 39 "\x02:-"
-leaf fn 40 "\x02:i64"
-leaf fn 41 "\x01wasm\x00zero?"
-leaf fn 42 "\x01wasm\x00<u"
-leaf fn 43 "greater-or-equal"
-leaf fn 44 "\x01wasm\x00bit-xor"
-leaf fn 45 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 46 "\x01wasm\x00i32-load"
-leaf fn 47 "\x02:offset"
-leaf fn 48 "vs.compiler-utils/dsl-list4"
-leaf fn 49 "vs.compiler-utils/dsl-list6"
-leaf fn 50 "\x02:i32"
+leaf fn 36 "vs.wasm.backend/d-guard-test-one"
+leaf fn 37 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 38 "\x01wasm\x00zero?"
+leaf fn 39 "vs.wasm.backend/d-unbox-q"
+leaf fn 40 "\x01wasm\x00if"
+leaf fn 41 "\x02:-"
+leaf fn 42 "\x02:i64"
+leaf fn 43 "vs.core/rt-flist6"
+leaf fn 44 "vs.core/rt-flist4"
+leaf fn 45 "greater-or-equal"
+leaf fn 46 "\x01wasm\x00bit-xor"
+leaf fn 47 "\x01wasm\x00<u"
+leaf fn 48 "\x01wasm\x00memory-size"
+leaf fn 49 "vs.core/rt-flist1"
+leaf fn 50 "\x01wasm\x00*"
 leaf fn 51 "\x01wasm\x00>=u"
-leaf fn 52 "\x01wasm\x00*"
-leaf fn 53 "\x01wasm\x00memory-size"
-leaf fn 54 "vs.compiler-utils/dsl-list1"
-leaf fn 55 "\x01wasm\x00="
-leaf fn 56 "\x01wasm\x00i32-load8-u"
-leaf fn 57 "\x01wasm\x00+"
+leaf fn 52 "\x01wasm\x00i32-load"
+leaf fn 53 "\x01wasm\x00="
+leaf fn 54 "\x02:i32"
+leaf fn 55 "\x02:offset"
+leaf fn 56 "\x01wasm\x00+"
+leaf fn 57 "\x01wasm\x00i32-load8-u"
 leaf fn 58 "vs.jit-wasm/wh-fi-ic1"
 leaf fn 59 "vs.wasm.backend/d-box-local"
 leaf fn 60 "vs.wasm.backend/callee"
 leaf fn 61 "vs.compiler-utils/dsl-list*"
 leaf fn 62 "target"
 leaf fn 63 "vs.jit-wasm/ir-get"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
 inline vs.jit-wasm/interop-arg
 inline vs.jit-wasm/ir-interop-target
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
-inline vs.wasm.backend/d-unbox-q
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
 inline vs.wasm.backend/slab-end
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

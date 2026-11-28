@@ -2,17 +2,18 @@ vs-record 1
 name vs.wasm.backend/d-eq-emit-safe?
 source src/vs/wasm/backend.vs
 span sha256:88ff7b25bf808f094d0a25f0a66256f214ba26178e2efad869c6c8788856b0bc 294
-module fn fn.wasm sha256:37e7043bbd48fb31744f60dd4ca891eb991279dee8d6c6f61fe1074f2f5b0a44 1859 kind=1
-leaf fn 0 "\x01wasm\x00bit-or"
-leaf fn 1 "\x01wasm\x00="
-leaf fn 2 "\x01wasm\x00i32-load"
-leaf fn 3 "vs.wasm.backend/d-host-operand-c"
-leaf fn 4 "vs.compiler-utils/dsl-list2"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "less-than"
-leaf fn 7 "values-equal"
-leaf fn 8 "\x01wasm\x00bit-xor"
-leaf fn 9 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:8504be36e6f707461946a31a4fd9204ce4ba2054bc0ae79ef0829b4a09889cdb 1903 kind=1
+leaf fn 0 "vs.wasm.backend/d-host-operand-c"
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "vs.core/rt-flist2"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x01wasm\x00bit-xor"
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "\x01wasm\x00="
+leaf fn 9 "\x01wasm\x00bit-or"
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/d-eq-emit-word-eq
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

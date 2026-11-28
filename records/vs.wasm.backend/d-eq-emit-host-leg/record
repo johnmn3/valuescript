@@ -2,20 +2,26 @@ vs-record 1
 name vs.wasm.backend/d-eq-emit-host-leg
 source src/vs/wasm/backend.vs
 span sha256:abe238d5b075bb420b3d7af186111bb41a380801c299e034e3dccec2b411d998 428
-module fn fn.wasm sha256:4e820550587bf280bf01902d2fc70815616740f74a8314e3d81c528daba084fe 901 kind=1
+module fn fn.wasm sha256:7dcc7189bfa3e331e5033c8ef4c2dafca05ee52c961b55c104e6a110bbb1a2fe 1258 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
+leaf fn 3 "vs.core/rt-flist2"
 leaf fn 4 "vs.jit-wasm/wu-fi-d2"
-leaf fn 5 "vs.compiler-utils/form-conj"
-leaf fn 6 "vs.wasm.backend/callee"
-leaf fn 7 "vs.compiler-utils/dsl-list*"
-leaf fn 8 "\x01wasm\x00not="
-leaf fn 9 "\x01wasm\x00i32-load"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
+leaf fn 5 "vs.form-runtime/formCount"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.form-runtime/formNth"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 10 "vs.wasm.backend/callee"
+leaf fn 11 "vs.compiler-utils/dsl-list*"
+leaf fn 12 "\x01wasm\x00i32-load"
+leaf fn 13 "\x01wasm\x00not="
+leaf fn 14 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
 inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

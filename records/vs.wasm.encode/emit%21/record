@@ -2,19 +2,22 @@ vs-record 1
 name vs.wasm.encode/emit!
 source src/vs/wasm/encode.vs
 span sha256:160423f6f9c7b1b2a58551a215c1c1485b463f4e3a48eab21d167474f0908059 1179
-module fn fn.wasm sha256:ffde7150279caad8b7f80dfdd39103b3f080af3b9e880e8ff5dc4b412a218b07 959 kind=1
+module fn fn.wasm sha256:c402ef6b1371907b5683e5c4aaf06fef232eda159b2b7ab1a4f0db54da1de072 1033 kind=1
 leaf fn 0 "nth"
-leaf fn 1 "vs.reader/read-string"
-leaf fn 2 "slurp"
-leaf fn 3 "vs.wasm.encode/onedefn"
-leaf fn 4 "spit"
-leaf fn 5 "vs.form-runtime/formNth"
-leaf fn 6 "/"
-leaf fn 7 "name"
-leaf fn 8 "str"
-leaf fn 9 "vs.wasm.encode/__vs-kernel-rowname"
-leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 1 "vs.reader/make-reader"
+leaf fn 2 "vs.reader/vs-read-form"
+leaf fn 3 "identity"
+leaf fn 4 "slurp"
+leaf fn 5 "vs.wasm.encode/onedefn"
+leaf fn 6 "spit"
+leaf fn 7 "vs.form-runtime/formNth"
+leaf fn 8 "/"
+leaf fn 9 "name"
+leaf fn 10 "str"
+leaf fn 11 "vs.wasm.encode/__vs-kernel-rowname"
+leaf fn 12 "vs.core/rt-drop-own"
+inline vs.reader/read-string
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/qual
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

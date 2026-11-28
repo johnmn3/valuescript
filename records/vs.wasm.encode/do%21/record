@@ -2,17 +2,20 @@ vs-record 1
 name vs.wasm.encode/do!
 source src/vs/wasm/encode.vs
 span sha256:f12da813107db7054aaebdde5ab2a84749a1691fa568d19b2d180968903b1a7f 469
-module fn fn.wasm sha256:39817edab65b82de0e5d6a764c5ee07dc9676d295d270cbe88ebf5a3ecd63d9c 1583 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:5b309aa6a297ddd11347715cd40a3278d677be78ab45f426a3c0864a3567c308 1609 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.form-runtime/formNth"
 leaf fn 2 "vs.wasm.encode/enc!"
 leaf fn 3 "less-than"
 leaf fn 4 "vs.wasm.encode/void?"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 6 "\x02:i32"
-leaf fn 7 "vs.wasm.encode/no-fall-through?"
-leaf fn 8 "vs.wasm.encode/ftype"
+leaf fn 5 "vs.compiler-utils/form-nth"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 7 "\x02:i32"
+leaf fn 8 "vs.wasm.encode/no-fall-through?"
+leaf fn 9 "vs.wasm.encode/ftype"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/fall-through-type
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-field-miss!
 source src/vs/core.vs
 span sha256:86539d5b02052b489558e47cc40eeefc608b64a9ce74e52a2e6426c7dc22b236 200
+order 1000000
 module fn fn.wasm sha256:92efa6a3c171e8927ca268551ea02c520fde0e1829ce949c045241fdfbfced35 515 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "No matching field found: "
@@ -10,4 +11,4 @@ leaf fn 3 " for class clojure.lang.Var"
 leaf fn 4 "vs.core/prog-h-throwable"
 leaf fn 5 "throw-error"
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

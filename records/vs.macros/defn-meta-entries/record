@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/defn-meta-entries
 source src/vs/macros.vs
 span sha256:45ed4162d28582b6806b348bd1d5212349d1e2f433f2f04293b878033015ac0b 1186
-module fn fn.wasm sha256:2dfc08d8e4052d243bc3168b2a43b9f0fccc8e224cc5d39ffeb12023e1af5f71 3588 kind=1
+module fn fn.wasm sha256:293bf3145f9601f0ba76edbeb6896b3c8dd4ac6fbf313d90a4aada952c21f63e 3872 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
@@ -13,9 +13,11 @@ leaf fn 6 "vs.form-runtime/makeVector"
 leaf fn 7 "vs.core/rt-scope-open-mark"
 leaf fn 8 "name"
 leaf fn 9 "values-equal"
-leaf fn 10 "vs.reader/keyword-ns"
-leaf fn 11 "vs.macros/-form-into"
+leaf fn 10 "vs.core/rt-kw-text"
+leaf fn 11 "vs.core/prog--namespace--1"
+leaf fn 12 "vs.macros/-form-into"
 inline vs.macros/-vec0
 inline vs.macros/-vec2
+inline vs.reader/keyword-ns
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

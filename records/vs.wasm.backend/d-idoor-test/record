@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-idoor-test
 source src/vs/wasm/backend.vs
 span sha256:841ebb605dd0898854172ede3c99a5c4667a7845963f1583484a5ff325ee1d5a 417
-module fn fn.wasm sha256:c99cdfb46fc9c05b6c81f3defe17314483508e40742403046739712634f5994e 1001 kind=1
+module fn fn.wasm sha256:416cff7aa52a4fc2ff7913adb499ca3cd51024a2346b990debd030ae8659949b 1011 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,22 +10,23 @@ leaf fn 3 "vs.jit-wasm/local-windex"
 leaf fn 4 "l"
 leaf fn 5 "str"
 leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "\x01wasm\x00if"
-leaf fn 8 "\x02:-"
-leaf fn 9 "\x02:i32"
-leaf fn 10 "vs.wasm.backend/d-acc-test"
-leaf fn 11 "\x01wasm\x00<u"
-leaf fn 12 "\x01wasm\x00-"
-leaf fn 13 "\x01wasm\x00i32-load"
-leaf fn 14 "\x02:offset"
-leaf fn 15 "vs.compiler-utils/dsl-list4"
-leaf fn 16 "vs.compiler-utils/dsl-list3"
-leaf fn 17 "vs.compiler-utils/dsl-list6"
+leaf fn 7 "vs.wasm.backend/d-acc-test"
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "\x02:offset"
+leaf fn 10 "vs.core/rt-flist4"
+leaf fn 11 "\x01wasm\x00-"
+leaf fn 12 "vs.core/rt-flist3"
+leaf fn 13 "\x01wasm\x00<u"
+leaf fn 14 "\x01wasm\x00if"
+leaf fn 15 "\x02:-"
+leaf fn 16 "\x02:i32"
+leaf fn 17 "vs.core/rt-flist6"
 leaf fn 18 "vs.wasm.backend/d-raw-ix-ok"
+inline vs.compiler-utils/dsl-list6
 inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-raw-kind2
 inline vs.wasm.backend/d-raw-test
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -7,32 +7,34 @@ b0+192 2 4 3 9 82
 b0+194 2 7 7 7 32
 b0+282 2 6 5 9 81 cond
 b0+284 2 7 76 7 81
-b0+292 2 7 86 7 96
-b0+382 2 7 82 7 105
-b0+384 2 7 97 7 102
-b0+392 2 7 82 7 105
-b0+398 2 7 62 7 106
-b0+402 2 7 42 7 107 vs.wasm.backend/call-fi
-b0+418 2 7 33 7 118
-b0+428 2 6 5 9 81 cond
-b0+429 2 8 7 8 36
-b0+517 2 6 5 9 81 cond
-b0+519 2 8 58 8 71
-b0+553 2 8 46 8 99 vs.wasm.backend/call-fi
-b0+555 2 8 86 8 91
-b0+563 2 8 92 8 97
-b0+571 2 8 72 8 98
-b0+575 2 8 46 8 99 vs.wasm.backend/call-fi
-b0+638 2 8 37 8 110
-b0+648 2 6 5 9 81 cond
-b0+649 2 9 34 9 47
-b0+683 2 9 22 9 69 vs.wasm.backend/call-fi
-b0+685 2 9 62 9 67
-b0+693 2 9 48 9 68
-b0+697 2 9 22 9 69 vs.wasm.backend/call-fi
-b0+760 2 9 13 9 80
-b0+770 2 6 5 9 81 cond
-b0+772 0 0 0 0 0
+b0+292 2 7 62 7 106 vs.compiler-utils/dsl-list2
+b0+294 2 7 86 7 96
+b0+384 2 7 82 7 105
+b0+386 2 7 97 7 102
+b0+394 2 7 82 7 105
+b0+400 2 7 62 7 106 vs.compiler-utils/dsl-list2
+b0+410 2 7 42 7 107 vs.wasm.backend/call-fi
+b0+426 2 7 33 7 118 vs.compiler-utils/pair
+b0+444 2 6 5 9 81 cond
+b0+445 2 8 7 8 36
+b0+533 2 6 5 9 81 cond
+b0+535 2 8 58 8 71
+b0+569 2 8 46 8 99 vs.wasm.backend/call-fi
+b0+571 2 8 86 8 91
+b0+579 2 8 72 8 98 vs.compiler-utils/dsl-list2
+b0+581 2 8 92 8 97
+b0+589 2 8 72 8 98 vs.compiler-utils/dsl-list2
+b0+599 2 8 46 8 99 vs.wasm.backend/call-fi
+b0+662 2 8 37 8 110 vs.compiler-utils/pair
+b0+680 2 6 5 9 81 cond
+b0+681 2 9 34 9 47
+b0+715 2 9 22 9 69 vs.wasm.backend/call-fi
+b0+717 2 9 62 9 67
+b0+725 2 9 48 9 68 vs.compiler-utils/dsl-list1
+b0+733 2 9 22 9 69 vs.wasm.backend/call-fi
+b0+796 2 9 13 9 80 vs.compiler-utils/pair
+b0+814 2 6 5 9 81 cond
+b0+816 0 0 0 0 0
 == clo-63691313c5342ca6
 vs-pos 1 relative
 b0+11 2 5 38 5 58 vs.jit-wasm/call-arg

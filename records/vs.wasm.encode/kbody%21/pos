@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-b0+11 2 6 11 6 31
+b0+11 2 6 11 6 31 vs.compiler-utils/form-count
 b0+17 2 6 3 12 30
 b0+19 2 7 5 12 29
 b0+111 2 8 13 8 20
 b0+150 2 8 7 12 28 when
-b0+152 2 9 17 9 37
+b0+152 2 9 17 9 37 vs.compiler-utils/form-nth
 b0+160 2 8 7 12 28 when
 b0+162 2 9 44 9 57
 b0+164 2 9 49 9 56

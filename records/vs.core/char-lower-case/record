@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/char-lower-case
 source src/vs/core.vs
 span sha256:249847bcf5b5c4021e7a67676b900fc3ad55ad9f4cb9cf23e23c05b799c008ae 70
+order 1000000
 module fn fn.wasm sha256:2c5bdcd9ac2f5a4f05e7ec1fd4e673ae1c97d0adcd108082d0917b35889fb526 407 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/prog-h-cs-case"
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

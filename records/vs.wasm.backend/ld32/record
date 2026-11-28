@@ -2,11 +2,13 @@ vs-record 1
 name vs.wasm.backend/ld32
 source src/vs/wasm/backend.vs
 span sha256:0d25018f9ab1c7cd5a55b97296e14568375929b88734a747d30ef4da718b2683 203
-module fn fn.wasm sha256:2e0ca38cfdb75524bc50079e1ba2fb740779e9ed2a51e33edd26e719446b7869 553 kind=1
+module fn fn.wasm sha256:2400b45cb1c557f0995153b2e02ed65e679ffefaa2ad8468d41571584aa70003 533 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01wasm\x00i32-load"
-leaf fn 2 "vs.compiler-utils/dsl-list2"
+leaf fn 2 "vs.core/rt-flist2"
 leaf fn 3 "\x02:offset"
-leaf fn 4 "vs.compiler-utils/dsl-list4"
+leaf fn 4 "vs.core/rt-flist4"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list4
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

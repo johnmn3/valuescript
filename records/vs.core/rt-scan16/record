@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/rt-scan16
 source src/vs/core.vs
 span sha256:f1a5dc05f4427a382a1c505b5f9558ce4a805f903bb38fa946f314345316147f 131
+order 1000000
 module fn fn.wasm sha256:698bf73956a64a1ab157f0c946a58a51858cef7832d4cded0ffaa8efa76d177f 873 kind=1
 leaf fn 0 "mmap/u8"
 leaf fn 1 "values-equal"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

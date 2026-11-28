@@ -2,17 +2,19 @@ vs-record 1
 name vs.wasm.backend/d-eq-emit-word-eq
 source src/vs/wasm/backend.vs
 span sha256:d5f3b4ffcd9d1569276356f4d7cd240e84752571d714846d9428442e3a8a83ba 175
-module fn fn.wasm sha256:cbf5a5ea0f9760cfe35a89c4fab5124e3eba3cc3401949097ae6a2d4f83874fe 1081 kind=1
-leaf fn 0 "\x01wasm\x00="
+module fn fn.wasm sha256:6eaf10e59153862951aaaa8183d239280ab32340c8b1df982504fde083faf153 1077 kind=1
+leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "\x01wasm\x00i32-load"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-than"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x01wasm\x00bit-xor"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 2 "vs.core/rt-flist2"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x01wasm\x00bit-xor"
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "\x01wasm\x00="
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/int-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

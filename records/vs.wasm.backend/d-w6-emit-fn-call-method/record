@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-fn-call-method
 source src/vs/wasm/backend.vs
 span sha256:76c438fab8e355623a6996678950f95458aeb42d0c641d4c1897016546be2ebd 809
-module fn fn.wasm sha256:c23af170bc7c7058ac867be13afde06587a67cae8a1412bd9a6f1d0f87eac183 2109 kind=1
+module fn fn.wasm sha256:c93faa55402aeadaac8f1dd4a1342df458b16c04dd0db3a974a2036735449030 2759 kind=1
 module clo-6308c691209d60c7 clo-6308c691209d60c7.wasm sha256:5a04d3cf0d9f059d8642e3db045d762a92b559fc27c15134d54775f7425399ce 738 kind=1 cid=clo-6308c691209d60c7 capc=3 argc=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
@@ -12,25 +12,33 @@ leaf fn 4 "target"
 leaf fn 5 "vs.jit-wasm/ir-get"
 leaf fn 6 "vs.wasm.backend/d-host-operand-c"
 leaf fn 7 "vs.jit-wasm/w6-call-pure?"
-leaf fn 8 "\x01wasm\x00do"
-leaf fn 9 "\x01wasm\x00drop"
-leaf fn 10 "vs.compiler-utils/dsl-list2"
-leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "\x01wasm\x00drop"
+leaf fn 9 "vs.core/rt-flist2"
+leaf fn 10 "\x01wasm\x00do"
+leaf fn 11 "vs.core/rt-flist3"
 leaf fn 12 "vs.compiler-utils/form-nth"
 leaf fn 13 "vs.jit-wasm/wcall-fi"
-leaf fn 14 "vs.compiler-utils/dsl-list1"
+leaf fn 14 "vs.core/rt-flist1"
 leaf fn 15 "clo-6308c691209d60c7"
-leaf fn 16 "vs.compiler-utils/form-range"
-leaf fn 17 "vs.compiler-utils/form-concat"
-leaf fn 18 "vs.wasm.backend/callee"
-leaf fn 19 "vs.compiler-utils/dsl-list*"
-leaf fn 20 "vs.wasm.backend/host-type"
-leaf fn 21 "lookup-value"
-leaf fn 22 "vs.compiler-utils/pair"
+leaf fn 16 "vs.kernel-collections/reader_accum_new"
+leaf fn 17 "vs.kernel-collections/reader_accum_push"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf fn 19 "vs.form-runtime/formCount"
+leaf fn 20 "vs.form-runtime/formNth"
+leaf fn 21 "vs.wasm.backend/callee"
+leaf fn 22 "vs.compiler-utils/dsl-list*"
+leaf fn 23 "vs.wasm.backend/host-type"
+leaf fn 24 "lookup-value"
 leaf clo-6308c691209d60c7 0 "vs.jit-wasm/-ir-node-block?"
 leaf clo-6308c691209d60c7 1 "args"
 leaf clo-6308c691209d60c7 2 "vs.jit-wasm/-ir-slab-get"
 leaf clo-6308c691209d60c7 3 "vs.wasm.backend/d-host-operand-c"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-concat
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair
 inline vs.jit-wasm/interop-arg
 inline vs.jit-wasm/interop-argc
 inline vs.jit-wasm/ir-interop-target
@@ -38,4 +46,4 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

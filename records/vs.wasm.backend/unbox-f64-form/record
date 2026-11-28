@@ -2,38 +2,42 @@ vs-record 1
 name vs.wasm.backend/unbox-f64-form
 source src/vs/wasm/backend.vs
 span sha256:46765b09ac062db2bb8ff92db9f671194767a707fddad6725941ff8d96f90f18 855
-module fn fn.wasm sha256:c7a2b28ed1ea8bc57a284c73fbb38c4f77597b82255186f0864f83e4a8bfcb5c 1649 kind=1
+module fn fn.wasm sha256:617ff308b9e73d014dff33d486d0bfda761500c2b46d7e517f5a934a7e284465 1675 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "\x01wasm\x00f64-convert-i32"
-leaf fn 3 "vs.wasm.backend/unbox-int-form"
-leaf fn 4 "vs.compiler-utils/dsl-list2"
+leaf fn 2 "vs.wasm.backend/unbox-int-form"
+leaf fn 3 "\x01wasm\x00f64-convert-i32"
+leaf fn 4 "vs.core/rt-flist2"
 leaf fn 5 "l"
 leaf fn 6 "str"
 leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "\x01wasm\x00if"
-leaf fn 9 "\x02:-"
-leaf fn 10 "\x02:f64"
-leaf fn 11 "\x01wasm\x00>=u"
-leaf fn 12 "\x01wasm\x00local-tee"
-leaf fn 13 "vs.compiler-utils/dsl-list3"
-leaf fn 14 "\x01wasm\x00*"
-leaf fn 15 "\x01wasm\x00memory-size"
-leaf fn 16 "vs.compiler-utils/dsl-list1"
-leaf fn 17 "greater-or-equal"
-leaf fn 18 "less-than"
-leaf fn 19 "values-equal"
-leaf fn 20 "\x01wasm\x00bit-xor"
-leaf fn 21 "\x01wasm\x00="
-leaf fn 22 "\x01wasm\x00i32-load"
-leaf fn 23 "\x02:offset"
-leaf fn 24 "vs.compiler-utils/dsl-list4"
-leaf fn 25 "\x01wasm\x00f64-load"
-leaf fn 26 "\x01wasm\x00+"
-leaf fn 27 "vs.compiler-utils/dsl-list6"
+leaf fn 8 "\x01wasm\x00local-tee"
+leaf fn 9 "vs.core/rt-flist3"
+leaf fn 10 "\x01wasm\x00memory-size"
+leaf fn 11 "vs.core/rt-flist1"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "less-than"
+leaf fn 14 "values-equal"
+leaf fn 15 "\x01wasm\x00bit-xor"
+leaf fn 16 "\x01wasm\x00*"
+leaf fn 17 "\x01wasm\x00>=u"
+leaf fn 18 "\x01wasm\x00i32-load"
+leaf fn 19 "\x01wasm\x00="
+leaf fn 20 "\x02:offset"
+leaf fn 21 "vs.core/rt-flist4"
+leaf fn 22 "\x01wasm\x00+"
+leaf fn 23 "\x01wasm\x00f64-load"
+leaf fn 24 "\x01wasm\x00if"
+leaf fn 25 "\x02:-"
+leaf fn 26 "\x02:f64"
+leaf fn 27 "vs.core/rt-flist6"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 inline vs.wasm.backend/unbox-f64-inline-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,33 +2,37 @@ vs-record 1
 name vs.wasm.backend/d-emit-strset-pred
 source src/vs/wasm/backend.vs
 span sha256:e3d6f3ed59d5e2b74174622401428ee3b515e77bbbd6cfa74be523ed7ee5fe70 1302
-module fn fn.wasm sha256:1f2dfa53425d2cf4b346902bc165ea8c9285a7532e3df8f0c470a770c002297d 1793 kind=1
-module clo-316b02bc1f05aa9d clo-316b02bc1f05aa9d.wasm sha256:f166a28892195b74c975d5bf6aad76397e3a7888ab1664928e81a40f045cbef8 1567 kind=1 cid=clo-316b02bc1f05aa9d capc=1 argc=3
+module fn fn.wasm sha256:62dbc99207a4bdaedaaed3d01902f260591fee2a2031cdd1f435d508b981ee5d 1828 kind=1
+module clo-316b02bc1f05aa9d clo-316b02bc1f05aa9d.wasm sha256:43a85aa298a26228f47a0e8c1ce1b6db62a0792672c04704c26c4c554504a6f8 1571 kind=1 cid=clo-316b02bc1f05aa9d capc=1 argc=3
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "identity"
-leaf fn 2 "vs.compiler-utils/form-count"
+leaf fn 2 "vs.form-runtime/formCount"
 leaf fn 3 "clo-316b02bc1f05aa9d"
-leaf fn 4 "vs.compiler-utils/form-nth"
-leaf fn 5 "\x01wasm\x00bit-and"
-leaf fn 6 "\x01wasm\x00="
-leaf fn 7 "\x01wasm\x00i32-load"
-leaf fn 8 "\x02:offset"
-leaf fn 9 "vs.compiler-utils/dsl-list4"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "vs.form-runtime/formNth"
+leaf fn 5 "\x01wasm\x00i32-load"
+leaf fn 6 "\x02:offset"
+leaf fn 7 "vs.core/rt-flist4"
+leaf fn 8 "\x01wasm\x00="
+leaf fn 9 "vs.core/rt-flist3"
+leaf fn 10 "\x01wasm\x00bit-and"
 leaf fn 11 "values-not-equal"
 leaf fn 12 "\x01wasm\x00bit-or"
 leaf fn 13 "vs.wasm.backend/guarded-pred"
-leaf clo-316b02bc1f05aa9d 0 "\x01wasm\x00="
-leaf clo-316b02bc1f05aa9d 1 "\x01wasm\x00bit-and"
-leaf clo-316b02bc1f05aa9d 2 "\x01wasm\x00i32-load"
-leaf clo-316b02bc1f05aa9d 3 "\x02:offset"
-leaf clo-316b02bc1f05aa9d 4 "vs.compiler-utils/dsl-list4"
-leaf clo-316b02bc1f05aa9d 5 "greater-or-equal"
-leaf clo-316b02bc1f05aa9d 6 "less-than"
-leaf clo-316b02bc1f05aa9d 7 "values-equal"
-leaf clo-316b02bc1f05aa9d 8 "\x01wasm\x00bit-xor"
-leaf clo-316b02bc1f05aa9d 9 "vs.compiler-utils/dsl-list3"
+leaf clo-316b02bc1f05aa9d 0 "\x01wasm\x00i32-load"
+leaf clo-316b02bc1f05aa9d 1 "\x02:offset"
+leaf clo-316b02bc1f05aa9d 2 "vs.core/rt-flist4"
+leaf clo-316b02bc1f05aa9d 3 "greater-or-equal"
+leaf clo-316b02bc1f05aa9d 4 "less-than"
+leaf clo-316b02bc1f05aa9d 5 "values-equal"
+leaf clo-316b02bc1f05aa9d 6 "\x01wasm\x00bit-xor"
+leaf clo-316b02bc1f05aa9d 7 "vs.core/rt-flist3"
+leaf clo-316b02bc1f05aa9d 8 "\x01wasm\x00bit-and"
+leaf clo-316b02bc1f05aa9d 9 "\x01wasm\x00="
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/int-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

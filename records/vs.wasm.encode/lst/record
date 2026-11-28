@@ -2,11 +2,14 @@ vs-record 1
 name vs.wasm.encode/lst
 source src/vs/wasm/encode.vs
 span sha256:0183d7ebd553e7fc556cdd3fe853c81e71516db9c4feac2ef16bd5db7054b37b 147
-module fn fn.wasm sha256:14d80ffea92379f3db48dfaa30123d4694f889518cd74814ca62f3ffd7419b2f 653 kind=1
-leaf fn 0 "vs.compiler-utils/acc"
+module fn fn.wasm sha256:eafd7ce1772017879309cef314a0217473b8cec1d0be71f2414a1d27fba83ec0 689 kind=1
+leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "count"
 leaf fn 2 "nth"
-leaf fn 3 "vs.compiler-utils/acc+"
-leaf fn 4 "vs.compiler-utils/acc-list"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "vs.form-runtime/makeList"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

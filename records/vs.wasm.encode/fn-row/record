@@ -2,10 +2,12 @@ vs-record 1
 name vs.wasm.encode/fn-row
 source src/vs/wasm/encode.vs
 span sha256:bd04e43ce6f59ef14657d79bacbe620ce5a0243e4191a236a5f3ebfc9911df6b 193
-module fn fn.wasm sha256:2e1480b9236e18a82490b824bad9a907098e77a9b5a8dde7bd456fa7aafc3a21 487 kind=1
+module fn fn.wasm sha256:0e1fe0914face55265b42de56569a6f84c8c0638cadf463344113e17c2d8c593 520 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/form-index-of"
+leaf fn 2 "vs.form-runtime/formNth"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/st-fr
 inline vs.wasm.encode/st-fs
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -6,4 +6,4 @@ module fn fn.wasm sha256:7b56244070dee3c715a2caf7d88b0a1519b1b4b0bf4f4ca9585dc3c
 leaf fn 0 "vs.analyzer-scope/nsc-wit-modules"
 leaf fn 1 "vs.analyzer-scope/nsmod-count"
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

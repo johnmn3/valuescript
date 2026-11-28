@@ -2,10 +2,11 @@ vs-record 1
 name vs.core/num-nat-int?
 source src/vs/core.vs
 span sha256:d5682cd4e69b7e690ef7a9af5a30599fc0ddf832b417d110d3b55c929875ca90 71
+order 1000000
 module fn fn.wasm sha256:0b86fef77f62daa1c0e50fc98032344d99f3931b9bbed7b1e9c809cdc2ca1edf 533 kind=1
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-num"
 leaf fn 3 "greater-or-equal"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

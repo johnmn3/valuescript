@@ -2,26 +2,29 @@ vs-record 1
 name vs.wasm.backend/d-ah-hook
 source src/vs/wasm/backend.vs
 span sha256:a9e9f9fa8b206bf3de9b589b8145441632bd4d9041fd0a3974622f2d4813b248 646
-module fn fn.wasm sha256:276f4c715323898fc5f8f1a99c46459202dbc4b8589aabc936172eee031a56df 1316 kind=1
-leaf fn 0 "vs.compiler-utils/pair-mt"
+module fn fn.wasm sha256:416a42700fd1ffc61c58c3716fb783276cd0899293df99cba5deb2db9c4229ab 1276 kind=1
+leaf fn 0 "vs.form-runtime/formNth"
 leaf fn 1 "vs.jit-wasm/w5-hold-mt?"
 leaf fn 2 "vs.jit-wasm/w5-ah-cand-kind?"
 leaf fn 3 "vs.jit-wasm/w5-env-get"
-leaf fn 4 "\x01wasm\x00local-tee"
-leaf fn 5 "vs.compiler-utils/form-nth"
-leaf fn 6 "vs.jit-wasm/w5-ah-base"
-leaf fn 7 "l"
-leaf fn 8 "str"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.compiler-utils/pair-form"
-leaf fn 11 "vs.jit-wasm/w5-hold-fi"
-leaf fn 12 "vs.compiler-utils/dsl-list1"
-leaf fn 13 "vs.wasm.backend/callee"
-leaf fn 14 "vs.compiler-utils/dsl-list*"
-leaf fn 15 "vs.compiler-utils/dsl-list3"
-leaf fn 16 "vs.compiler-utils/pair"
+leaf fn 4 "vs.compiler-utils/form-nth"
+leaf fn 5 "vs.jit-wasm/w5-ah-base"
+leaf fn 6 "l"
+leaf fn 7 "str"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.jit-wasm/w5-hold-fi"
+leaf fn 10 "vs.core/rt-flist1"
+leaf fn 11 "vs.wasm.backend/callee"
+leaf fn 12 "vs.compiler-utils/dsl-list*"
+leaf fn 13 "\x01wasm\x00local-tee"
+leaf fn 14 "vs.core/rt-flist3"
+leaf fn 15 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
+inline vs.compiler-utils/pair-mt
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

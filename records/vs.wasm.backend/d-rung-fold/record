@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-fold
 source src/vs/wasm/backend.vs
 span sha256:2976517ab19ca54f3a1f62b207683c0a1c1e6d0f15b7863e1a309b1b3b2e2285 1503
-module fn fn.wasm sha256:726f613b3dde5428f677fb840d8fc2135eea61fa6e6e14ba0febac5b0dbdfdb1 2909 kind=1
+module fn fn.wasm sha256:268c0749b86c3151d3fc89c161386f1feda8e6545822348af101444d8d9880c4 2913 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -14,13 +14,15 @@ leaf fn 7 "vs.jit-wasm/w5-range-safe-env?"
 leaf fn 8 "\x01wasm\x00+"
 leaf fn 9 "\x01wasm\x00-"
 leaf fn 10 "\x01wasm\x00*"
-leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 11 "vs.core/rt-flist3"
 leaf fn 12 "vs.jit-wasm/w5-mul-k"
 leaf fn 13 "vs.wasm.backend/d-long-checked"
 leaf fn 14 "\x01wasm\x00f64-convert-i64"
-leaf fn 15 "vs.compiler-utils/dsl-list2"
+leaf fn 15 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/d-dbl-op
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

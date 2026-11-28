@@ -2,22 +2,24 @@ vs-record 1
 name vs.wasm.encode/sleb-dec!
 source src/vs/wasm/encode.vs
 span sha256:9c65ba0a9784ca5c6086d3923f9b58671a288fe7071f6dc52a1c430eee1df440 833
-module fn fn.wasm sha256:3797ea82564fe136a138b9a2d4a84bd86dff07902b98a8c69dbf5b9e0c376c05 2636 kind=1
+module fn fn.wasm sha256:bddf4b2d282e4747f28a14b84ea72116080a3f1b03286d5c746a04aa0149411d 2688 kind=1
 leaf fn 0 "vs.core/rt-str-byte-at"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.wasm.encode/dec-limbs"
-leaf fn 3 "vs.compiler-utils/form-count"
-leaf fn 4 "vs.compiler-utils/acc"
-leaf fn 5 "vs.compiler-utils/acc-list"
-leaf fn 6 "vs.compiler-utils/dsl-list2"
-leaf fn 7 "vs.compiler-utils/form-nth"
-leaf fn 8 "vs.compiler-utils/acc+"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.form-runtime/makeList"
+leaf fn 6 "vs.core/rt-flist2"
+leaf fn 7 "vs.form-runtime/formNth"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
 leaf fn 9 "greater-than"
 leaf fn 10 "vs.wasm.encode/limbs-inc"
 leaf fn 11 "vs.wasm.encode/limbs-zero?"
 leaf fn 12 "vs.wasm.encode/limbs-one?"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 13 "vs.compiler-utils/form-nth"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-byte"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/limbs-divmod
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

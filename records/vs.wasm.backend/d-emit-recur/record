@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-recur
 source src/vs/wasm/backend.vs
 span sha256:d6fd669cc49e24462e3f0c6b12c02dede09a8bf7ba5c5e7e80e2787262cead55 3038
-module fn fn.wasm sha256:11281dde8e3b61c4f1666380f042e08d31ea6095595795670da4c993a5741f16 4161 kind=1
+module fn fn.wasm sha256:2d9b2bb60ecf6fafc7110f5349006e0ea25c41370ffd5d5fb5f36d14e8739066 5853 kind=1
 module clo-c09980b82735b5fe clo-c09980b82735b5fe.wasm sha256:06a6dc5e43b385384873ebd0bd8064595a0a2d8bc1f6c4212f6b40c8ed6413e5 454 kind=1 cid=clo-c09980b82735b5fe capc=2 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "identity"
@@ -13,57 +13,66 @@ leaf fn 5 "vs.jit-wasm/ir-count"
 leaf fn 6 "vs.jit-wasm/w5-hold-fi"
 leaf fn 7 "vs.jit-wasm/w5-hold-loop-id"
 leaf fn 8 "vs.jit-wasm/w5-recur-held-slots"
-leaf fn 9 "vs.compiler-utils/dsl-list0"
+leaf fn 9 "vs.core/rt-flist0"
 leaf fn 10 "vs.jit-wasm/w5-recur-arg"
 leaf fn 11 "vs.jit-wasm/-vnth"
 leaf fn 12 "vs.jit-wasm/w5-env-get"
 leaf fn 13 "vs.jit-wasm/w5-rung-type?"
 leaf fn 14 "vs.wasm.backend/d-emit-rung"
-leaf fn 15 "vs.compiler-utils/pair"
+leaf fn 15 "vs.core/rt-flist2"
 leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 17 "vs.compiler-utils/pair-form"
+leaf fn 17 "vs.form-runtime/formNth"
 leaf fn 18 "vs.jit-wasm/w5-holdmark"
 leaf fn 19 "values-equal"
-leaf fn 20 "vs.compiler-utils/dsl-list1"
+leaf fn 20 "vs.core/rt-flist1"
 leaf fn 21 "vs.wasm.backend/callee"
 leaf fn 22 "vs.compiler-utils/dsl-list*"
 leaf fn 23 "vs.wasm.backend/d-rel-all"
-leaf fn 24 "vs.compiler-utils/form-conj"
-leaf fn 25 "\x01wasm\x00set!"
-leaf fn 26 "vs.jit-wasm/windex"
-leaf fn 27 "l"
-leaf fn 28 "str"
-leaf fn 29 "vs.reader-host/sym"
-leaf fn 30 "vs.compiler-utils/dsl-list3"
-leaf fn 31 "\x01wasm\x00set-all!"
-leaf fn 32 "clo-c09980b82735b5fe"
-leaf fn 33 "vs.compiler-utils/form-range"
-leaf fn 34 "vs.compiler-utils/vec-form"
-leaf fn 35 "vs.compiler-utils/form-concat"
-leaf fn 36 "vs.jit-wasm/w5-cx-depth"
-leaf fn 37 "vs.jit-wasm/w5-sc-base"
-leaf fn 38 "vs.wasm.backend/d-cx-keep-all"
-leaf fn 39 "vs.jit-wasm/w5-hold-marks"
-leaf fn 40 "vs.wasm.backend/d-rel-neutral"
-leaf fn 41 "vs.jit-wasm/w5-sc-on?"
-leaf fn 42 "vs.jit-wasm/w5-sc-depth"
-leaf fn 43 "vs.jit-wasm/w5-sc-recur-base"
-leaf fn 44 "\x01wasm\x00drop"
-leaf fn 45 "vs.jit-wasm/w5-sc-fi-close"
-leaf fn 46 "vs.compiler-utils/dsl-list2"
-leaf fn 47 "vs.compiler-utils/form-count"
-leaf fn 48 "\x01wasm\x00br"
-leaf fn 49 "\x01wasm\x00do"
+leaf fn 24 "vs.form-runtime/formCount"
+leaf fn 25 "vs.kernel-collections/reader_accum_new"
+leaf fn 26 "vs.kernel-collections/reader_accum_push"
+leaf fn 27 "vs.form-runtime/makeList"
+leaf fn 28 "vs.jit-wasm/windex"
+leaf fn 29 "l"
+leaf fn 30 "str"
+leaf fn 31 "vs.reader-host/sym"
+leaf fn 32 "\x01wasm\x00set!"
+leaf fn 33 "vs.core/rt-flist3"
+leaf fn 34 "clo-c09980b82735b5fe"
+leaf fn 35 "vs.form-runtime/makeVector"
+leaf fn 36 "\x01wasm\x00set-all!"
+leaf fn 37 "vs.jit-wasm/w5-cx-depth"
+leaf fn 38 "vs.jit-wasm/w5-sc-base"
+leaf fn 39 "vs.wasm.backend/d-cx-keep-all"
+leaf fn 40 "vs.jit-wasm/w5-hold-marks"
+leaf fn 41 "vs.wasm.backend/d-rel-neutral"
+leaf fn 42 "vs.jit-wasm/w5-sc-on?"
+leaf fn 43 "vs.jit-wasm/w5-sc-depth"
+leaf fn 44 "vs.jit-wasm/w5-sc-recur-base"
+leaf fn 45 "vs.wasm.backend/d-sc-close-neutral-all"
+leaf fn 46 "\x01wasm\x00br"
+leaf fn 47 "\x01wasm\x00do"
 leaf clo-c09980b82735b5fe 0 "vs.jit-wasm/-vnth"
 leaf clo-c09980b82735b5fe 1 "vs.jit-wasm/windex"
 leaf clo-c09980b82735b5fe 2 "l"
 leaf clo-c09980b82735b5fe 3 "str"
 leaf clo-c09980b82735b5fe 4 "vs.reader-host/sym"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-concat
+inline vs.compiler-utils/form-conj
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair-form
+inline vs.compiler-utils/vec-form
 inline vs.jit-wasm/recur-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-hold-form
-inline vs.wasm.backend/d-sc-close-neutral-all
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

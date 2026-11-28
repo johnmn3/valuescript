@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
-span sha256:35f41d976e00153eaf85f14a4af92551cfd354143be405532af6d75837af410a 4538
-module fn fn.wasm sha256:1f4c92ac4ee6d2e7697381f6572fe0afe39d84c79e8f47a6a7c66fab1251b974 4796 kind=1
+span sha256:6a50bf0c66e1bb454b5050abcce5a0a8b042b5e919446148bba3dce822992505 4724
+module fn fn.wasm sha256:9e3567d3d55ebda9b10b5bb56dcd00309d22c3e37abf7171f62a2e71d375193b 4877 kind=1
 leaf fn 0 "i--vs-c9"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "b--vs-c9"
@@ -17,25 +17,26 @@ leaf fn 10 "vs.analyzer/accumulator-4"
 leaf fn 11 "vs.analyzer/reader-accum-new"
 leaf fn 12 "vs.analyzer/f6-c9-locals-of"
 leaf fn 13 "vs.analyzer/make-vector"
-leaf fn 14 "vs.analyzer/f6-c9-slice-form"
-leaf fn 15 "r--vs-c9"
-leaf fn 16 "rerun"
-leaf fn 17 "vs.fold"
-leaf fn 18 "vs.reader-host/keyword"
-leaf fn 19 "prog-h-c9-site"
-leaf fn 20 "vs.core"
-leaf fn 21 "vs.analyzer/f6-direct-walk"
-leaf fn 22 "none"
-leaf fn 23 "vs.analyzer/accumulator-6"
-leaf fn 24 "fn"
-leaf fn 25 "vs.analyzer/reader-symbol"
-leaf fn 26 "vs.analyzer/reader-accum-push"
-leaf fn 27 "let"
-leaf fn 28 "prog-h-c9-site-e"
-leaf fn 29 "if"
-leaf fn 30 "identical?"
-leaf fn 31 "clojure.core"
+leaf fn 14 "vs.analyzer/f6-c9-ident"
+leaf fn 15 "vs.analyzer/f6-c9-slice-form"
+leaf fn 16 "r--vs-c9"
+leaf fn 17 "rerun"
+leaf fn 18 "vs.fold"
+leaf fn 19 "vs.reader-host/keyword"
+leaf fn 20 "prog-h-c9-site"
+leaf fn 21 "vs.core"
+leaf fn 22 "vs.analyzer/f6-direct-walk"
+leaf fn 23 "none"
+leaf fn 24 "vs.analyzer/accumulator-6"
+leaf fn 25 "fn"
+leaf fn 26 "vs.analyzer/reader-symbol"
+leaf fn 27 "vs.analyzer/reader-accum-push"
+leaf fn 28 "let"
+leaf fn 29 "prog-h-c9-site-e"
+leaf fn 30 "if"
+leaf fn 31 "identical?"
+leaf fn 32 "clojure.core"
 inline vs.analyzer/f6-c9-rebuild
 inline vs.analyzer/f6-c9-walked
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

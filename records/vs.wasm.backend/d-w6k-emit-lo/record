@@ -2,14 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-lo
 source src/vs/wasm/backend.vs
 span sha256:9e8f91df8864f450e4ad039a99d4d0f510c46e520e5c8665e93fb3f7b25e06c3 123
-module fn fn.wasm sha256:82f72ec5a91eee3b564559bf1deea3883fe05c8867b7bc1bb8186c670ad11cce 534 kind=1
-leaf fn 0 "\x01wasm\x00i32-load"
-leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.jit-wasm/w6k-scratch"
-leaf fn 3 "l"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "vs.compiler-utils/dsl-list2"
+module fn fn.wasm sha256:f0e21bfbe82d8ab7b677b5bbe7570bc40b90d1798c50cd72f768342d8f457e08 528 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w6k-scratch"
+leaf fn 2 "l"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "\x01wasm\x00i32-load"
+leaf fn 6 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list2
 inline vs.wasm.backend/w6k-s
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

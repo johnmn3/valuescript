@@ -2,11 +2,11 @@ vs-record 1
 name vs.wasm.backend/d-emit-stmt
 source src/vs/wasm/backend.vs
 span sha256:608380740de936d3b376a77b849827846cb44dfe222041e59583125eecde91b5 1236
-module fn fn.wasm sha256:25a3539bc63c52731f78775090f549d2ad921c644aacf514a66b368c76c0c362 2318 kind=1
+module fn fn.wasm sha256:7e1b38cad5c0b3745a28eb715c81b5b4f4f968fc6015e11adeb3c82642ecb859 2831 kind=1
 module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:6d5db87c1b27d8fbdd0660c72dbd73377e47bc6cb40054d2436ce677786c0c34 506 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01wasm\x00do"
-leaf fn 2 "vs.compiler-utils/dsl-list1"
+leaf fn 2 "vs.core/rt-flist1"
 leaf fn 3 "vs.wasm.backend/d-emit-let-at"
 leaf fn 4 "vs.compiler-utils/form-nth"
 leaf fn 5 "vs.jit-wasm/w5-aset-stmt?"
@@ -18,23 +18,32 @@ leaf fn 10 "then"
 leaf fn 11 "vs.wasm.backend/d-emit-stmt"
 leaf fn 12 "else"
 leaf fn 13 "\x01wasm\x00when"
-leaf fn 14 "vs.compiler-utils/dsl-list3"
+leaf fn 14 "vs.core/rt-flist3"
 leaf fn 15 "\x01wasm\x00if"
 leaf fn 16 "\x02:-"
 leaf fn 17 "\x02:none"
-leaf fn 18 "vs.compiler-utils/dsl-list6"
+leaf fn 18 "vs.core/rt-flist6"
 leaf fn 19 "forms"
 leaf fn 20 "vs.jit-wasm/ir-count"
 leaf fn 21 "clo-ebfd656133fd7001"
-leaf fn 22 "vs.compiler-utils/form-range"
-leaf fn 23 "vs.compiler-utils/dsl-list*"
-leaf fn 24 "\x01wasm\x00drop"
-leaf fn 25 "vs.wasm.backend/d-emit-typed"
-leaf fn 26 "vs.compiler-utils/pair-form"
-leaf fn 27 "vs.compiler-utils/dsl-list2"
+leaf fn 22 "vs.kernel-collections/reader_accum_new"
+leaf fn 23 "vs.kernel-collections/reader_accum_push"
+leaf fn 24 "vs.form-runtime/makeList"
+leaf fn 25 "vs.form-runtime/formCount"
+leaf fn 26 "vs.form-runtime/formNth"
+leaf fn 27 "vs.wasm.backend/d-emit-typed"
+leaf fn 28 "\x01wasm\x00drop"
+leaf fn 29 "vs.core/rt-flist2"
 leaf clo-ebfd656133fd7001 0 "forms"
 leaf clo-ebfd656133fd7001 1 "vs.jit-wasm/ir-get"
 leaf clo-ebfd656133fd7001 2 "vs.wasm.backend/d-emit-stmt"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair-form
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 inline vs.jit-wasm/ir-if-else
@@ -42,4 +51,4 @@ inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 inline vs.wasm.backend/cx-mb
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

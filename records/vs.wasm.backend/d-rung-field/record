@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-rung-field
 source src/vs/wasm/backend.vs
 span sha256:837d97ffeb5961f32e25c69c8bb2f6b208df73f1ad0189e301e50bb2b4eab810 1879
-module fn fn.wasm sha256:f43d9fbb33823396e7ddf82280f838f65a12ea98028d000d005ae53ad7cb19b4 2974 kind=1
-module clo-88366b2e1c4e465e clo-88366b2e1c4e465e.wasm sha256:9a1a5ffd9edc09c8324a288556a490c96676f12feabf22243107a46d0b8b2139 536 kind=1 cid=clo-88366b2e1c4e465e capc=1 argc=1
+module fn fn.wasm sha256:8b7fad5da16689cc10da4ed15126cd0ee2896517ceab863f79efa1398594353d 3064 kind=1
+module clo-88366b2e1c4e465e clo-88366b2e1c4e465e.wasm sha256:d6aa8d5d46a900f2a936f81d4445d6967eeeded61469a3cb4695bd7499b751e6 526 kind=1 cid=clo-88366b2e1c4e465e capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "l"
@@ -15,38 +15,43 @@ leaf fn 7 "vs.jit-wasm/ir-get"
 leaf fn 8 "vs.jit-wasm/ir-count"
 leaf fn 9 "values-equal"
 leaf fn 10 "clo-88366b2e1c4e465e"
-leaf fn 11 "\x01wasm\x00if"
-leaf fn 12 "\x02:-"
-leaf fn 13 "\x02:i64"
-leaf fn 14 "\x01wasm\x00="
-leaf fn 15 "\x01wasm\x00i32-load"
-leaf fn 16 "\x02:offset"
-leaf fn 17 "vs.compiler-utils/dsl-list4"
-leaf fn 18 "vs.wasm.backend/host-type"
-leaf fn 19 "lookup-value"
-leaf fn 20 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 21 "vs.compiler-utils/pair-form"
-leaf fn 22 "vs.compiler-utils/dsl-list3"
-leaf fn 23 "value"
-leaf fn 24 "vs.wasm.backend/d-rung-field-slow"
-leaf fn 25 "vs.compiler-utils/dsl-list6"
-leaf fn 26 "\x01wasm\x00do"
-leaf fn 27 "\x01wasm\x00set!"
-leaf fn 28 "\x02:i32"
-leaf fn 29 "\x01wasm\x00<u"
-leaf fn 30 "greater-or-equal"
-leaf fn 31 "less-than"
-leaf fn 32 "\x01wasm\x00bit-xor"
+leaf fn 11 "\x01wasm\x00i32-load"
+leaf fn 12 "\x02:offset"
+leaf fn 13 "vs.core/rt-flist4"
+leaf fn 14 "vs.wasm.backend/host-type"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 17 "vs.form-runtime/formNth"
+leaf fn 18 "\x01wasm\x00="
+leaf fn 19 "vs.core/rt-flist3"
+leaf fn 20 "value"
+leaf fn 21 "vs.wasm.backend/d-rung-field-slow"
+leaf fn 22 "\x01wasm\x00if"
+leaf fn 23 "\x02:-"
+leaf fn 24 "\x02:i64"
+leaf fn 25 "vs.core/rt-flist6"
+leaf fn 26 "\x01wasm\x00set!"
+leaf fn 27 "greater-or-equal"
+leaf fn 28 "less-than"
+leaf fn 29 "\x01wasm\x00bit-xor"
+leaf fn 30 "\x01wasm\x00<u"
+leaf fn 31 "\x01wasm\x00memory-size"
+leaf fn 32 "vs.core/rt-flist1"
 leaf fn 33 "\x01wasm\x00*"
-leaf fn 34 "\x01wasm\x00memory-size"
-leaf fn 35 "vs.compiler-utils/dsl-list1"
-leaf fn 36 "vs.compiler-utils/dsl-list2"
-leaf fn 37 "\x01wasm\x00i32-load8-u"
-leaf clo-88366b2e1c4e465e 0 "\x01wasm\x00i64-extend-i32-s"
-leaf clo-88366b2e1c4e465e 1 "\x01wasm\x00i32-load"
-leaf clo-88366b2e1c4e465e 2 "\x02:offset"
-leaf clo-88366b2e1c4e465e 3 "vs.compiler-utils/dsl-list4"
-leaf clo-88366b2e1c4e465e 4 "vs.compiler-utils/dsl-list2"
+leaf fn 34 "vs.core/rt-flist2"
+leaf fn 35 "\x02:i32"
+leaf fn 36 "\x01wasm\x00i32-load8-u"
+leaf fn 37 "\x01wasm\x00do"
+leaf clo-88366b2e1c4e465e 0 "\x01wasm\x00i32-load"
+leaf clo-88366b2e1c4e465e 1 "\x02:offset"
+leaf clo-88366b2e1c4e465e 2 "vs.core/rt-flist4"
+leaf clo-88366b2e1c4e465e 3 "\x01wasm\x00i64-extend-i32-s"
+leaf clo-88366b2e1c4e465e 4 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/pair-form
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-lit-int
@@ -56,4 +61,4 @@ inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

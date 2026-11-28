@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.encode/label-depth
 source src/vs/wasm/encode.vs
 span sha256:6060649af2e34bf0d6f759f7df78b361af16ee1365776a2a8a4e7fd8d5035b26 342
-module fn fn.wasm sha256:39ee2efb9cea7b35869ce49df96fea019323f89ef71baa4efcb2dd159c4bc2d9 1288 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:198d788e037aaed493f49690002a55f5644e0e1b2a3c369008cf863252844bd0 1275 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "label "
 leaf fn 2 " is not in scope"
 leaf fn 3 "str"
@@ -19,7 +19,9 @@ leaf fn 12 "\x02:encode"
 leaf fn 13 "vs.wasm.encode: "
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "throw-error"
-leaf fn 16 "vs.compiler-utils/form-nth"
+leaf fn 16 "vs.form-runtime/formNth"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/refuse!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

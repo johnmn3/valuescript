@@ -2,15 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-tag
 source src/vs/wasm/backend.vs
 span sha256:cf61adeceacaab614759cb9082690c75cdd47907e98b77dcfcc05f90914436ef 147
-module fn fn.wasm sha256:2c22d93288af50dbcc0e66b05a849b4cd513a09880152a06bbbc830a9139f944 558 kind=1
-leaf fn 0 "\x01wasm\x00i32-load8-u"
-leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.jit-wasm/w6k-scratch"
-leaf fn 3 "l"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader-host/sym"
+module fn fn.wasm sha256:0ec6375533a574b356f15275a7d9f56bdc3439ba141c3f9a4ee2caa2c8f7da49 552 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w6k-scratch"
+leaf fn 2 "l"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "\x01wasm\x00i32-load8-u"
 leaf fn 6 "\x02:offset"
-leaf fn 7 "vs.compiler-utils/dsl-list4"
+leaf fn 7 "vs.core/rt-flist4"
+inline vs.compiler-utils/dsl-list4
 inline vs.wasm.backend/w6k-s
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

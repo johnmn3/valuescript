@@ -2,11 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-dbl-op
 source src/vs/wasm/backend.vs
 span sha256:70a0e6fe209e3e042178af7f25cbc87b814b2c928ca617f9ea12a7d9c105f751 157
-module fn fn.wasm sha256:a181726563c3294f0ce0a79bc7dec0cf8532eb6fe1b15e36a1c75910b8cb888d 613 kind=1
+module fn fn.wasm sha256:d17b66f15da1bfdaf3c1207f3ddc9ae0848895a4cf113aaf49c6ad18a31772ae 609 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01wasm\x00+"
 leaf fn 2 "\x01wasm\x00-"
 leaf fn 3 "\x01wasm\x00*"
-leaf fn 4 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

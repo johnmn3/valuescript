@@ -2,8 +2,10 @@ vs-record 1
 name vs.wasm.backend/imp+
 source src/vs/wasm/backend.vs
 span sha256:6cd2dc32b397070b3e5da6a4010877835df362aa43c2ae03bda380b23d3ef7ec 126
-module fn fn.wasm sha256:de9692d7d22f58e1bb473f316f92cd3ba60ef744f8bb80c457300ee520e4bb38 396 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-list3"
-leaf fn 1 "vs.compiler-utils/acc+"
+module fn fn.wasm sha256:31856329d4ff92f91339742642087a227a21d6d06dc8ef78bf59c4f72a3f22f7 409 kind=1
+leaf fn 0 "vs.core/rt-flist3"
+leaf fn 1 "vs.kernel-collections/reader_accum_push"
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/dsl-list3
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

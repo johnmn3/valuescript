@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-typename-eq
 source src/vs/wasm/backend.vs
 span sha256:16088f634acfe26f93ae049c3a1f3e9d2accf009a14f4f5936d7052e5c4a13f5 464
-module fn fn.wasm sha256:d9f32fcb5e6275aff9c4d46c55eef238450dd430c3933c4c0c0a892fc527c985 1755 kind=1
+module fn fn.wasm sha256:4bc3237d919a89f080a2a15863a316a38257971a11959aeb6b40e99f6eddf9c1 1768 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-tk-operand?"
@@ -10,17 +10,20 @@ leaf fn 3 "\x01wasm\x00not="
 leaf fn 4 "\x01wasm\x00="
 leaf fn 5 "vs.jit-wasm/w5-rung-type?"
 leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.compiler-utils/pair"
+leaf fn 7 "vs.core/rt-flist2"
 leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 9 "vs.compiler-utils/pair-form"
+leaf fn 9 "vs.form-runtime/formNth"
 leaf fn 10 "vs.jit-wasm/-wnkfl"
 leaf fn 11 "greater-or-equal"
 leaf fn 12 "less-than"
 leaf fn 13 "values-equal"
 leaf fn 14 "\x01wasm\x00bit-xor"
-leaf fn 15 "vs.compiler-utils/dsl-list3"
+leaf fn 15 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
 inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/int-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

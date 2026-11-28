@@ -2,20 +2,21 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-node-p
 source src/vs/wasm/backend.vs
 span sha256:28cf92df9b109c7911303d7450b17d59aeb99a48a0b189e4f0001386bf0c465d 342
-module fn fn.wasm sha256:54a7a7cf4229f5195171e7e337f12cf5a4785d750b9d63f594060eaac2534f3f 720 kind=1
+module fn fn.wasm sha256:3a35474870bb7352300500978cf876e0daec1ab250f87a434cbe5e803f93337e 724 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "\x01wasm\x00bit-or"
-leaf fn 6 "\x01wasm\x00="
-leaf fn 7 "\x01wasm\x00local-tee"
-leaf fn 8 "\x01wasm\x00shr-u"
-leaf fn 9 "\x01wasm\x00i32-load"
-leaf fn 10 "vs.compiler-utils/dsl-list2"
-leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 5 "\x01wasm\x00i32-load"
+leaf fn 6 "vs.core/rt-flist2"
+leaf fn 7 "\x01wasm\x00shr-u"
+leaf fn 8 "vs.core/rt-flist3"
+leaf fn 9 "\x01wasm\x00local-tee"
+leaf fn 10 "\x01wasm\x00="
+leaf fn 11 "\x01wasm\x00bit-or"
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/d-w6k-emit-lo
 inline vs.wasm.backend/w6k-s
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

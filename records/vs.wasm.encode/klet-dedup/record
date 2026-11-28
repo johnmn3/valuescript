@@ -2,14 +2,21 @@ vs-record 1
 name vs.wasm.encode/klet-dedup
 source src/vs/wasm/encode.vs
 span sha256:8a08b50a420ec8d941b28ff309df886e7ad940903f32d5c52a6484a21c00540b 451
-module fn fn.wasm sha256:b398d71cf5c873b6d51bcea41ece86ae1fac984a7bb15b343c32707b8e2e7b51 971 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.compiler-utils/dsl-list0"
-leaf fn 2 "vs.compiler-utils/acc"
-leaf fn 3 "vs.compiler-utils/acc-list"
-leaf fn 4 "vs.compiler-utils/form-nth"
-leaf fn 5 "vs.compiler-utils/form-index-of"
-leaf fn 6 "vs.compiler-utils/form-conj"
-leaf fn 7 "vs.compiler-utils/acc+"
+module fn fn.wasm sha256:3ee121ec8b1a0e950c263ae209ee305ebf124cecf329cc3d659383b92c4b3f73 1365 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.core/rt-flist0"
+leaf fn 2 "vs.kernel-collections/reader_accum_new"
+leaf fn 3 "vs.form-runtime/makeList"
+leaf fn 4 "vs.form-runtime/formNth"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/form-conj
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-index-of
+inline vs.compiler-utils/form-nth
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

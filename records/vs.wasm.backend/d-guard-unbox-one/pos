@@ -2,16 +2,15 @@
 vs-pos 1 relative
 b0+11 2 4 12 4 20 vs.wasm.backend/lsym
 b0+27 2 4 3 8 117
-b0+29 2 5 5 8 116
-b0+31 2 5 30 5 38 vs.wasm.backend/lsym
-b0+47 2 6 19 8 115
-b0+53 2 6 50 6 93
-b0+57 2 6 76 6 92 vs.wasm.backend/int-form
-b0+463 2 6 50 6 93
-b0+467 2 7 33 7 73
-b0+475 2 8 33 8 114
-b0+477 2 8 70 8 113
-b0+491 2 8 33 8 114
-b0+495 2 6 19 8 115
-b0+499 2 5 5 8 116
-b0+503 0 0 0 0 0
+b0+29 2 5 30 5 38 vs.wasm.backend/lsym
+b0+45 2 5 5 8 116 vs.compiler-utils/dsl-list3
+b0+47 2 6 76 6 92 vs.wasm.backend/int-form
+b0+457 2 6 50 6 93 vs.compiler-utils/dsl-list3
+b0+469 2 6 19 8 115 vs.compiler-utils/dsl-list6
+b0+471 2 7 33 7 73 vs.compiler-utils/dsl-list2
+b0+479 2 6 19 8 115 vs.compiler-utils/dsl-list6
+b0+481 2 8 70 8 113 vs.compiler-utils/dsl-list4
+b0+495 2 8 33 8 114 vs.compiler-utils/dsl-list2
+b0+505 2 6 19 8 115 vs.compiler-utils/dsl-list6
+b0+523 2 5 5 8 116 vs.compiler-utils/dsl-list3
+b0+535 0 0 0 0 0

@@ -2,21 +2,23 @@ vs-record 1
 name vs.wasm.backend/d-emit-corename-arm
 source src/vs/wasm/backend.vs
 span sha256:f33d80ddd989b753f486a4e52011f8d6706e466dd76ac5c9937267916106bf6b 351
-module fn fn.wasm sha256:92500b3cde628c7a0c94c56963235662b8361b71e67767d85736d3614d05802b 996 kind=1
+module fn fn.wasm sha256:1329eb10256475c4050886a2eb489f813a6055989240045efd05cb9804fe6793 993 kind=1
 leaf fn 0 "core-id?"
 leaf fn 1 "values-equal"
 leaf fn 2 "jit-core-id?"
 leaf fn 3 "args"
 leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.wasm.backend/d-host-operand-c"
-leaf fn 6 "vs.compiler-utils/dsl-list1"
+leaf fn 6 "vs.core/rt-flist1"
 leaf fn 7 "vs.wasm.backend/callee"
 leaf fn 8 "vs.compiler-utils/dsl-list*"
 leaf fn 9 "vs.wasm.backend/host-type"
 leaf fn 10 "lookup-value"
-leaf fn 11 "vs.compiler-utils/pair"
+leaf fn 11 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/pair
 inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

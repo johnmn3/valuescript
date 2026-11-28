@@ -2,4 +2,4 @@
 vs-pos 1 relative
 b0+11 2 2 27 2 47 vs.jit-wasm/call-arg
 b0+56 2 2 3 2 52 vs.wasm.backend/d-w6k-emit-coll-abs
-b0+122 0 0 0 0 0
+b0+138 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-cmp
 source src/vs/wasm/backend.vs
 span sha256:a14b0899aad4943a3c80251f8879d87ef46eadbbe72943dff78ca5d404eb53f7 4553
-module fn fn.wasm sha256:2770e8058bb0f7ac4509940b813069cee8a5c26adf723bb1b713b8756a24fea4 8824 kind=1
+module fn fn.wasm sha256:cf72fb7cab2478435a1e2d4d8c8dc4c7ca0d0cc4c05eb8b12684b90da5332965 9308 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -29,12 +29,12 @@ leaf fn 22 "\x01wasm\x00>"
 leaf fn 23 "<="
 leaf fn 24 "\x01wasm\x00<="
 leaf fn 25 "\x01wasm\x00>="
-leaf fn 26 "vs.compiler-utils/dsl-list3"
-leaf fn 27 "vs.compiler-utils/pair"
+leaf fn 26 "vs.core/rt-flist3"
+leaf fn 27 "vs.core/rt-flist2"
 leaf fn 28 "vs.jit-wasm/w5-rung-type?"
 leaf fn 29 "vs.wasm.backend/d-emit-rung"
 leaf fn 30 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 31 "vs.compiler-utils/pair-form"
+leaf fn 31 "vs.form-runtime/formNth"
 leaf fn 32 "vs.jit-wasm/w5-rung-test?"
 leaf fn 33 "vs.jit-wasm/w5-rung-nilfold?"
 leaf fn 34 "vs.jit-wasm/w5-rung-intfold?"
@@ -48,21 +48,25 @@ leaf fn 41 "\x01wasm\x00="
 leaf fn 42 "\x01wasm\x00not="
 leaf fn 43 "not"
 leaf fn 44 "vs.jit-wasm/w5-num-node?"
-leaf fn 45 "\x01wasm\x00do"
-leaf fn 46 "\x01wasm\x00drop"
-leaf fn 47 "vs.compiler-utils/dsl-list2"
-leaf fn 48 "\x01wasm\x00zero?"
-leaf fn 49 "vs.jit-wasm/boolbox-abi"
-leaf fn 50 "vs.jit-wasm/numbox-scratch"
-leaf fn 51 "greater-or-equal"
-leaf fn 52 "vs.wasm.backend/d-emit-nilnot-pred"
-leaf fn 53 "vs.jit-wasm/boxbool-fi"
-leaf fn 54 "vs.jit-wasm/wext-fi-truthy"
-leaf fn 55 "vs.wasm.backend/d-host-operand-c"
-leaf fn 56 "vs.compiler-utils/dsl-list1"
-leaf fn 57 "vs.wasm.backend/callee"
-leaf fn 58 "vs.compiler-utils/dsl-list*"
-leaf fn 59 "vs.wasm.backend/d-emit-call-pred"
+leaf fn 45 "\x01wasm\x00drop"
+leaf fn 46 "\x01wasm\x00do"
+leaf fn 47 "\x01wasm\x00zero?"
+leaf fn 48 "vs.jit-wasm/boolbox-abi"
+leaf fn 49 "vs.jit-wasm/numbox-scratch"
+leaf fn 50 "greater-or-equal"
+leaf fn 51 "vs.wasm.backend/d-emit-nilnot-pred"
+leaf fn 52 "vs.jit-wasm/boxbool-fi"
+leaf fn 53 "vs.jit-wasm/wext-fi-truthy"
+leaf fn 54 "vs.wasm.backend/d-host-operand-c"
+leaf fn 55 "vs.core/rt-flist1"
+leaf fn 56 "vs.wasm.backend/callee"
+leaf fn 57 "vs.compiler-utils/dsl-list*"
+leaf fn 58 "vs.wasm.backend/d-emit-call-pred"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/call-fi
@@ -72,4 +76,4 @@ inline vs.wasm.backend/d-emit-compare
 inline vs.wasm.backend/d-emit-num-f64
 inline vs.wasm.backend/d-host-operand
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,11 +1,11 @@
 vs-record 1
 name vs.core/prog-h-c9-site-s
 source src/vs/core.vs
-span sha256:2ec9c1892e3c99a94aff7244634c2082f0aff070f09433bf585e86153d135627 829
-module fn fn.wasm sha256:dc9e5f9c672102906812c11f7fc7c14e12626e4ec92f6242ab5cd551451750ba 2780 kind=1
+span sha256:f7c0ed1ab12c6b03e57f85f343266662613ccf52438e8a3c74bc528d70845401 983
+module fn fn.wasm sha256:e9b50f129539352e6a0f614390531c7bd6784589dabcc8b589842fd14bfa767d 2780 kind=1
 module clo-0bd2d94a901c0933 clo-0bd2d94a901c0933.wasm sha256:cbae225c3e977ef8142ff4d591c07f7859ceb82e9b8eb1b2f6be177a429a73ba 359 kind=1 cid=clo-0bd2d94a901c0933 capc=2 argc=2
 module clo-f40913a41dc06f81 clo-f40913a41dc06f81.wasm sha256:d09db368f1d84f054a895d58d5134e50724dee2a8d4b49d7f0073d4ebf64fddf 360 kind=1 cid=clo-f40913a41dc06f81 capc=3 argc=1
-module clo-3c4d6c69115d76f1 clo-3c4d6c69115d76f1.wasm sha256:51c0f6106797095837884c6fac0406812f8a3720a3ff5d3f24dbc0b2a608e721 1528 kind=1 cid=clo-3c4d6c69115d76f1 capc=4 argc=1
+module clo-b2567b734658c0d3 clo-b2567b734658c0d3.wasm sha256:3fad4ae5f70073eae9185ea60dc1c9903ce6b5a4f3f732721cbe0982b7ac4111 1674 kind=1 cid=clo-b2567b734658c0d3 capc=4 argc=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-fold-slices-of"
 leaf fn 2 "values-equal"
@@ -23,27 +23,29 @@ leaf fn 13 "vs.core/prog-h-c9-nlim52"
 leaf fn 14 "clo-0bd2d94a901c0933"
 leaf fn 15 "vs.core/rt-nil?"
 leaf fn 16 "clo-f40913a41dc06f81"
-leaf fn 17 "clo-3c4d6c69115d76f1"
+leaf fn 17 "clo-b2567b734658c0d3"
 leaf fn 18 "vs.core/prog-h-fold-site"
 leaf fn 19 "\x02:vs.fold/c9-deopt"
 leaf clo-0bd2d94a901c0933 0 "vs.core/prog-h-c9-comb"
 leaf clo-f40913a41dc06f81 0 "vs.core/prog-h-c9-slice"
-leaf clo-3c4d6c69115d76f1 0 "vs.core/rt-vec?"
-leaf clo-3c4d6c69115d76f1 1 "vs.core/rt-vcount"
-leaf clo-3c4d6c69115d76f1 2 "values-equal"
-leaf clo-3c4d6c69115d76f1 3 "vs.core/prog--nth--2"
-leaf clo-3c4d6c69115d76f1 4 "vs.core/prog-h-tuple?"
-leaf clo-3c4d6c69115d76f1 5 " vs-file-range?"
-leaf clo-3c4d6c69115d76f1 6 "vs.core/rt-var-find"
-leaf clo-3c4d6c69115d76f1 7 "vs.core/rt-nil?"
-leaf clo-3c4d6c69115d76f1 8 "vs.core/rt-call1"
-leaf clo-3c4d6c69115d76f1 9 "vs.core/rt-truthy?"
-leaf clo-3c4d6c69115d76f1 10 "vs.core/prog-h-c9-slice"
-leaf clo-3c4d6c69115d76f1 11 "vs.core/rt-vec0"
-leaf clo-3c4d6c69115d76f1 12 "vs.core/rt-vconj-lin"
+leaf clo-b2567b734658c0d3 0 "vs.core/rt-vec?"
+leaf clo-b2567b734658c0d3 1 "vs.core/rt-vcount"
+leaf clo-b2567b734658c0d3 2 "values-equal"
+leaf clo-b2567b734658c0d3 3 "vs.core/prog--nth--2"
+leaf clo-b2567b734658c0d3 4 "vs.core/prog-h-tuple?"
+leaf clo-b2567b734658c0d3 5 " vs-file-range?"
+leaf clo-b2567b734658c0d3 6 "vs.core/rt-var-find"
+leaf clo-b2567b734658c0d3 7 "vs.core/rt-nil?"
+leaf clo-b2567b734658c0d3 8 "vs.core/rt-call1"
+leaf clo-b2567b734658c0d3 9 "vs.core/rt-truthy?"
+leaf clo-b2567b734658c0d3 10 "vs.core/prog-h-c9-slice"
+leaf clo-b2567b734658c0d3 11 "\x02:vs.fold/none--empty"
+leaf clo-b2567b734658c0d3 12 "vs.core/rt-ident?"
+leaf clo-b2567b734658c0d3 13 "vs.core/rt-vec0"
+leaf clo-b2567b734658c0d3 14 "vs.core/rt-vconj-lin"
 inline vs.core/file-slice-desc?
 inline vs.core/prog--vector--1
 inline vs.core/prog-h-c9-seed
 inline vs.core/prog-h-c9-small?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

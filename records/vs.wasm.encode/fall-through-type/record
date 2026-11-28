@@ -2,10 +2,12 @@ vs-record 1
 name vs.wasm.encode/fall-through-type
 source src/vs/wasm/encode.vs
 span sha256:6e5813a1f7350331f972a8bf091459bf33dd2a29d32059c3a68e58c8a8dac63b 446
-module fn fn.wasm sha256:9d1c1ca98930c07477e4e4bc05d5f1382e86f71df87dee18c6ba86ed434176f8 871 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:6534c75c10c26627baa475cbd80db20051413bd1d015f5e154f32a64ab97b653 858 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.form-runtime/formNth"
 leaf fn 2 "vs.wasm.encode/no-fall-through?"
 leaf fn 3 "vs.wasm.encode/ftype"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,66 +1,62 @@
 == fn
 vs-pos 1 relative
-b0+15 2 4 39 4 49 vs.wasm.backend/cx-mb
-b0+25 2 4 20 4 50
-b0+29 2 4 17 4 53
-b0+63 2 4 11 4 54 vs.wasm.backend/lsym
-b0+128 2 4 3 24 25
-b0+130 2 4 62 4 84 vs.jit-wasm/ir-call-argc
-b0+291 2 4 59 4 87
-b0+299 2 4 3 24 25
-b0+301 2 5 15 11 61
-b0+307 2 5 73 5 93 vs.jit-wasm/call-arg
-b0+352 2 5 46 5 94 vs.wasm.backend/d-field-lay-test
-b0+394 2 6 29 6 85
-b0+398 2 6 63 6 83 vs.jit-wasm/call-arg
-b0+443 2 6 48 6 84 vs.jit-wasm/ir-lit-int
-b0+453 2 6 29 6 85
-b0+457 2 7 29 11 60
-b0+541 2 8 31 10 74
-b0+547 2 8 89 8 109 vs.jit-wasm/call-arg
-b0+592 2 8 62 8 110 vs.wasm.backend/d-field-lay-test
-b0+634 2 9 45 9 101
-b0+638 2 9 79 9 99 vs.jit-wasm/call-arg
-b0+683 2 9 64 9 100 vs.jit-wasm/ir-lit-int
-b0+693 2 9 45 9 101
-b0+697 2 10 45 10 73
-b0+709 2 8 31 10 74
-b0+713 2 7 29 11 60
-b0+714 2 11 31 11 59
-b0+726 2 7 29 11 60
-b0+727 2 5 15 11 61
-b0+731 2 4 3 24 25
-b0+733 2 12 14 23 72
-b0+735 2 13 28 13 126
-b0+739 2 13 69 13 124
-b0+741 2 13 89 13 109 vs.jit-wasm/call-arg
-b0+786 2 13 69 13 124
-b0+798 2 13 55 13 125
-b0+802 2 13 28 13 126
-b0+806 2 14 28 23 71
-b0+812 2 15 42 18 73
-b0+818 2 15 73 15 115
-b0+822 2 15 98 15 114 vs.wasm.backend/int-form
-b0+1228 2 15 73 15 115
-b0+1232 2 15 42 18 73
-b0+1236 2 16 56 18 72
-b0+1242 2 16 87 16 123
-b0+1246 2 16 112 16 122 vs.wasm.backend/slab-end
-b0+1664 2 16 87 16 123
-b0+1668 2 17 70 17 126
-b0+1670 2 17 92 17 123
-b0+1678 2 17 70 17 126
-b0+1686 2 16 56 18 72
-b0+1694 2 15 42 18 73
-b0+1698 2 19 42 22 85
-b0+1704 2 20 56 20 128
-b0+1706 2 20 78 20 124
-b0+1721 2 20 56 20 128
-b0+1729 2 19 42 22 85
-b0+1731 2 22 56 22 84
-b0+1743 2 19 42 22 85
-b0+1747 2 23 42 23 70
-b0+1759 2 14 28 23 71
-b0+1763 2 12 14 23 72
-b0+1767 2 12 5 24 24
-b0+1777 0 0 0 0 0
+b0+16 2 4 39 4 49 vs.wasm.backend/cx-mb
+b0+26 2 4 20 4 50
+b0+30 2 4 17 4 53
+b0+64 2 4 11 4 54 vs.wasm.backend/lsym
+b0+129 2 4 3 24 25
+b0+131 2 4 62 4 84 vs.jit-wasm/ir-call-argc
+b0+292 2 4 59 4 87
+b0+300 2 4 3 24 25
+b0+302 2 5 73 5 93 vs.jit-wasm/call-arg
+b0+347 2 5 46 5 94 vs.wasm.backend/d-field-lay-test
+b0+405 2 5 15 11 61 vs.compiler-utils/dsl-list6
+b0+407 2 6 29 6 85
+b0+411 2 6 63 6 83 vs.jit-wasm/call-arg
+b0+456 2 6 48 6 84 vs.jit-wasm/ir-lit-int
+b0+466 2 6 29 6 85
+b0+470 2 5 15 11 61 vs.compiler-utils/dsl-list6
+b0+472 2 7 29 11 60
+b0+556 2 8 89 8 109 vs.jit-wasm/call-arg
+b0+601 2 8 62 8 110 vs.wasm.backend/d-field-lay-test
+b0+659 2 8 31 10 74 vs.compiler-utils/dsl-list6
+b0+661 2 9 45 9 101
+b0+665 2 9 79 9 99 vs.jit-wasm/call-arg
+b0+710 2 9 64 9 100 vs.jit-wasm/ir-lit-int
+b0+720 2 9 45 9 101
+b0+724 2 8 31 10 74 vs.compiler-utils/dsl-list6
+b0+726 2 10 45 10 73
+b0+738 2 8 31 10 74 vs.compiler-utils/dsl-list6
+b0+756 2 7 29 11 60
+b0+757 2 11 31 11 59
+b0+769 2 7 29 11 60
+b0+770 2 5 15 11 61 vs.compiler-utils/dsl-list6
+b0+788 2 4 3 24 25
+b0+790 2 13 69 13 124
+b0+792 2 13 89 13 109 vs.jit-wasm/call-arg
+b0+837 2 13 69 13 124
+b0+849 2 13 55 13 125 vs.compiler-utils/pair-form
+b0+861 2 13 28 13 126 vs.compiler-utils/dsl-list3
+b0+873 2 12 14 23 72 vs.compiler-utils/dsl-list3
+b0+875 2 15 98 15 114 vs.wasm.backend/int-form
+b0+1285 2 15 73 15 115 vs.compiler-utils/dsl-list3
+b0+1297 2 15 42 18 73 vs.compiler-utils/dsl-list6
+b0+1299 2 16 112 16 122 vs.wasm.backend/slab-end
+b0+1729 2 16 87 16 123 vs.compiler-utils/dsl-list3
+b0+1741 2 16 56 18 72 vs.compiler-utils/dsl-list6
+b0+1743 2 17 92 17 123 vs.compiler-utils/dsl-list2
+b0+1751 2 17 70 17 126 vs.compiler-utils/dsl-list3
+b0+1765 2 16 56 18 72 vs.compiler-utils/dsl-list6
+b0+1785 2 15 42 18 73 vs.compiler-utils/dsl-list6
+b0+1805 2 14 28 23 71 vs.compiler-utils/dsl-list6
+b0+1807 2 20 78 20 124 vs.compiler-utils/dsl-list4
+b0+1822 2 20 56 20 128 vs.compiler-utils/dsl-list3
+b0+1836 2 19 42 22 85 vs.compiler-utils/dsl-list6
+b0+1838 2 22 56 22 84
+b0+1850 2 19 42 22 85 vs.compiler-utils/dsl-list6
+b0+1868 2 14 28 23 71 vs.compiler-utils/dsl-list6
+b0+1870 2 23 42 23 70
+b0+1882 2 14 28 23 71 vs.compiler-utils/dsl-list6
+b0+1900 2 12 14 23 72 vs.compiler-utils/dsl-list3
+b0+1912 2 12 5 24 24 vs.compiler-utils/pair
+b0+1930 0 0 0 0 0

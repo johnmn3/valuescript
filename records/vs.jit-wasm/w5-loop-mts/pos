@@ -8,8 +8,7 @@ b0+729 2 3 12 9 31
 b0+788 2 4 18 4 26
 b0+794 2 4 14 9 30
 b0+796 2 5 32 5 86
-b0+798 2 5 63 5 84 vs.jit-wasm/ir-bind-slot
-b0+854 2 5 48 5 85 vs.jit-wasm/w5-idoor-mark
+b0+798 2 5 48 5 85 vs.jit-wasm/w5-idoor-mark
 b0+893 2 5 32 5 86
 b0+944 2 5 29 5 89
 b0+1032 2 5 25 7 61

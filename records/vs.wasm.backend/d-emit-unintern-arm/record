@@ -2,33 +2,42 @@ vs-record 1
 name vs.wasm.backend/d-emit-unintern-arm
 source src/vs/wasm/backend.vs
 span sha256:376c8a1492f92c4f065011a2f855c34890c7f8b8df20358cb45b0909c9471c22 778
-module fn fn.wasm sha256:6371844c379d39639924aae0358d050aa7e78967de3dcebea63cad542d4b8db9 1302 kind=1
+module fn fn.wasm sha256:801008a6f81a9e4a6855ddf97a2da6a82f39598b32a29a6f8d26cb7a45250975 1877 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "args"
 leaf fn 3 "vs.jit-wasm/ir-get"
 leaf fn 4 "vs.wasm.backend/d-host-operand-c"
-leaf fn 5 "vs.compiler-utils/dsl-list1"
+leaf fn 5 "vs.core/rt-flist1"
 leaf fn 6 "vs.jit-wasm/wu-fi-d1"
-leaf fn 7 "vs.compiler-utils/form-conj"
-leaf fn 8 "vs.wasm.backend/callee"
-leaf fn 9 "vs.compiler-utils/dsl-list*"
-leaf fn 10 "vs.wasm.backend/host-type"
-leaf fn 11 "lookup-value"
-leaf fn 12 "vs.compiler-utils/pair"
-leaf fn 13 "l"
-leaf fn 14 "str"
-leaf fn 15 "vs.reader-host/sym"
-leaf fn 16 "\x01wasm\x00if"
-leaf fn 17 "\x02:-"
-leaf fn 18 "\x02:i32"
-leaf fn 19 "\x01wasm\x00<"
-leaf fn 20 "\x01wasm\x00i32-load"
-leaf fn 21 "\x01wasm\x00local-tee"
-leaf fn 22 "vs.compiler-utils/dsl-list3"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.form-runtime/formNth"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "vs.wasm.backend/callee"
+leaf fn 13 "vs.compiler-utils/dsl-list*"
+leaf fn 14 "vs.wasm.backend/host-type"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/rt-flist2"
+leaf fn 17 "l"
+leaf fn 18 "str"
+leaf fn 19 "vs.reader-host/sym"
+leaf fn 20 "\x01wasm\x00local-tee"
+leaf fn 21 "vs.core/rt-flist3"
+leaf fn 22 "\x01wasm\x00i32-load"
 leaf fn 23 "\x02:offset"
-leaf fn 24 "vs.compiler-utils/dsl-list4"
-leaf fn 25 "vs.compiler-utils/dsl-list6"
+leaf fn 24 "vs.core/rt-flist4"
+leaf fn 25 "\x01wasm\x00<"
+leaf fn 26 "\x01wasm\x00if"
+leaf fn 27 "\x02:-"
+leaf fn 28 "\x02:i32"
+leaf fn 29 "vs.core/rt-flist6"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/pair
 inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
@@ -36,4 +45,4 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

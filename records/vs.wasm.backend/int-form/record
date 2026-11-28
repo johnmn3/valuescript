@@ -2,11 +2,12 @@ vs-record 1
 name vs.wasm.backend/int-form
 source src/vs/wasm/backend.vs
 span sha256:5a635396b85b286b3315f39ec919533a1202277797d819bc72fef4510cb174cc 351
-module fn fn.wasm sha256:baef50c613c863f8d6ba2a36b0aa7532799da788ef55422a2e9779ae67121a03 937 kind=1
+module fn fn.wasm sha256:e063d86a90c2f1a32a9e16cd3ad160679682029d97b565949461ccabf8d16e78 931 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
 leaf fn 3 "\x01wasm\x00bit-xor"
-leaf fn 4 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

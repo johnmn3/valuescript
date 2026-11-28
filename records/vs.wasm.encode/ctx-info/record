@@ -2,14 +2,14 @@ vs-record 1
 name vs.wasm.encode/ctx-info
 source src/vs/wasm/encode.vs
 span sha256:f7e3bac15adfa23153ccbbe218c0903912bbc2a97951d92e2dc051420c286e9a 525
-module fn fn.wasm sha256:31015a115b237f2c47d87b0dad39b33c3543b1080f824e87dbc43fc490930869 1843 kind=1
+module fn fn.wasm sha256:3aa35940c35ce38e7e9cd90a97f6390d9b2566e60caa4d40b8798d587f82d3f6 1833 kind=1
 leaf fn 0 "\x02:fimp"
 leaf fn 1 "vs.wasm.encode/items-of"
 leaf fn 2 "\x02:mimp"
 leaf fn 3 "\x02:defn"
 leaf fn 4 "count"
 leaf fn 5 "nth"
-leaf fn 6 "vs.compiler-utils/form-count"
+leaf fn 6 "vs.form-runtime/formCount"
 leaf fn 7 "vs.form-runtime/formNth"
 leaf fn 8 "vs.core/rt-kwblk?"
 leaf fn 9 "vs.core/rt-kw-text"
@@ -22,4 +22,4 @@ inline vs.wasm.encode/conj-all
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/import-sym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

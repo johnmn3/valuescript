@@ -2,11 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-hold-form
 source src/vs/wasm/backend.vs
 span sha256:c6ae03dfba49cdfa2d72780941b4cb9771e029f47a591a96a7e106def11cbaa5 156
-module fn fn.wasm sha256:0b28a888cd16673026cd10b1831f1d53d56099672d8612ffb02759342a6035ed 473 kind=1
+module fn fn.wasm sha256:19ac592a1e5498e771977aecd8b8526c3db4f401416a7cafdf087041e6845709 463 kind=1
 leaf fn 0 "vs.jit-wasm/w5-hold-fi"
-leaf fn 1 "vs.compiler-utils/dsl-list1"
+leaf fn 1 "vs.core/rt-flist1"
 leaf fn 2 "vs.wasm.backend/callee"
 leaf fn 3 "vs.compiler-utils/dsl-list*"
+inline vs.compiler-utils/dsl-list1
 inline vs.wasm.backend/call-fi
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

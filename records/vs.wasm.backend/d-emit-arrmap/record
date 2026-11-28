@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-arrmap
 source src/vs/wasm/backend.vs
 span sha256:6aaf0c09e4da0e15d14d2fff35d560d5b536b1a1a1981fe2f9057a93002ad09e 861
-module fn fn.wasm sha256:6f7f60bb47df4c89cd73310a3759ccd0c24ca88f94325bb79cef49313cb3ff07 2767 kind=1
+module fn fn.wasm sha256:8e32e7e0825468f3246b3d73aeca381151fa77a0d2c0b8d92e93ef58dd9fffb0 2729 kind=1
 module clo-40553d4ac9093471 clo-40553d4ac9093471.wasm sha256:4a5cebd7e8d72f61ca8ae8605c0fa9e03ce22b93e81aad6884f0345e582a71f2 364 kind=1 cid=clo-40553d4ac9093471 capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "args"
@@ -35,15 +35,16 @@ leaf fn 27 "vs.jit-wasm/uni-arrmap-elempos"
 leaf fn 28 "vs.jit-wasm/uni-arrmap-ncaps"
 leaf fn 29 "clo-40553d4ac9093471"
 leaf fn 30 "vs.jit-wasm/wu-fi-vc"
-leaf fn 31 "vs.compiler-utils/dsl-list0"
+leaf fn 31 "vs.core/rt-flist0"
 leaf fn 32 "vs.wasm.backend/callee"
 leaf fn 33 "vs.compiler-utils/dsl-list*"
 leaf fn 34 "vs.jit-wasm/wu-fi-vj"
-leaf fn 35 "vs.compiler-utils/dsl-list2"
-leaf fn 36 "vs.compiler-utils/dsl-list4"
+leaf fn 35 "vs.core/rt-flist2"
+leaf fn 36 "vs.core/rt-flist4"
 leaf fn 37 "vs.wasm.backend/host-type"
-leaf fn 38 "vs.compiler-utils/pair"
 leaf clo-40553d4ac9093471 0 "vs.jit-wasm/uni-arrmap-cap-node"
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/pair
 inline vs.jit-wasm/uni-arrmap-arr
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
@@ -51,4 +52,4 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

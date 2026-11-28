@@ -1,11 +1,12 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 32 2 44 vs.wasm.backend/lsym
-b0+27 2 2 45 2 57 vs.wasm.backend/lsym
-b0+43 2 2 18 2 58
-b0+47 2 2 3 2 90 vs.wasm.backend/dcall-form
-b0+49 2 2 59 2 75
-b0+55 2 2 3 2 90 vs.wasm.backend/dcall-form
-b0+57 2 2 76 2 89
-b0+61 2 2 3 2 90 vs.wasm.backend/dcall-form
-b0+87 0 0 0 0 0
+b0+15 2 2 32 2 44 vs.wasm.backend/lsym
+b0+31 2 2 18 2 58 vs.compiler-utils/dsl-list2
+b0+33 2 2 45 2 57 vs.wasm.backend/lsym
+b0+49 2 2 18 2 58 vs.compiler-utils/dsl-list2
+b0+59 2 2 3 2 90 vs.wasm.backend/dcall-form
+b0+61 2 2 59 2 75
+b0+67 2 2 3 2 90 vs.wasm.backend/dcall-form
+b0+69 2 2 76 2 89
+b0+73 2 2 3 2 90 vs.wasm.backend/dcall-form
+b0+314 0 0 0 0 0

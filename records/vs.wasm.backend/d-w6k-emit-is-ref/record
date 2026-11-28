@@ -2,17 +2,19 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-is-ref
 source src/vs/wasm/backend.vs
 span sha256:738f5ede4a120ba88ddd5908b84cfdf929162dace0643dd1c6c154713f03a19b 226
-module fn fn.wasm sha256:51d20499fdf759000644e7b2ded5d2bbc0bde4ccb316f50bed5ae8261f33a08a 658 kind=1
+module fn fn.wasm sha256:f578e744af6df189480e6e1c4ebb5953749baebf8606d2273bbd9882aecdaa23 655 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/boxbool-fi"
 leaf fn 2 "vs.wasm.backend/d-w6k-emit-is-ref-raw"
-leaf fn 3 "vs.compiler-utils/dsl-list1"
+leaf fn 3 "vs.core/rt-flist1"
 leaf fn 4 "vs.wasm.backend/callee"
 leaf fn 5 "vs.compiler-utils/dsl-list*"
 leaf fn 6 "vs.wasm.backend/host-type"
 leaf fn 7 "lookup-value"
-leaf fn 8 "vs.compiler-utils/pair"
+leaf fn 8 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

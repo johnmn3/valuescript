@@ -2,20 +2,26 @@ vs-record 1
 name vs.wasm.backend/d-sc-close-neutral-all
 source src/vs/wasm/backend.vs
 span sha256:7f34887ff57ddc60f67f972f9384b1dc4af4bf3b025c5bae9bc620e5a2a4d005 434
-module fn fn.wasm sha256:3de229492dae403d4567d2dad0176462f598a27f5e245dc695d66cd99a0cb22f 946 kind=1
+module fn fn.wasm sha256:837f774d6732b51309f1286786130f942a7dcdb5fb572847420d5c4e57bd9b2b 1313 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-sc-base"
-leaf fn 2 "\x01wasm\x00drop"
-leaf fn 3 "vs.jit-wasm/w5-sc-fi-close"
-leaf fn 4 "l"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
-leaf fn 8 "vs.wasm.backend/callee"
-leaf fn 9 "vs.compiler-utils/dsl-list*"
-leaf fn 10 "vs.compiler-utils/form-conj"
+leaf fn 2 "vs.jit-wasm/w5-sc-fi-close"
+leaf fn 3 "l"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.core/rt-flist2"
+leaf fn 7 "vs.wasm.backend/callee"
+leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 9 "\x01wasm\x00drop"
+leaf fn 10 "vs.form-runtime/formCount"
+leaf fn 11 "vs.kernel-collections/reader_accum_new"
+leaf fn 12 "vs.form-runtime/formNth"
+leaf fn 13 "vs.kernel-collections/reader_accum_push"
+leaf fn 14 "vs.form-runtime/makeList"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
