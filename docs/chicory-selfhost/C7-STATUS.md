@@ -2949,3 +2949,16 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** CP33d's land (next on the landing lane). Then I merge into `/home/user/c7`, re-time a `vs.thread`
   compile, and run `future_join_hold` and `lazy_atom`, capped at 300 s.
 - **Blocked:** on CP33d.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 03:13 ET
+
+- **Moved (landing lane, read by explicit fetch: modest-franklin at `8ead46fd4d`):**
+  - CP33d linked VALID (`ecb3445af1235130`), but the land stopped at the speed gate: the new pair could not compile
+    the probe. Nothing was installed.
+  - The cause is a trap in the backend's int loop door (`d-idoor-test`). Its earlier fix matched bindings by a
+    boxed-vs-raw compare, so `inits` came out empty; the old builder's nil read had hidden it.
+  - Fixed in `9fa4f5bfdc` (`jit_wasm.vs` and `backend.vs`). It is being re-harvested, and lands as CP33e.
+- **Running:** none.
+- **Next:** CP33e. Then I merge into `/home/user/c7`, re-time a `vs.thread` compile, and run `future_join_hold`
+  and `lazy_atom`, capped at 300 s.
+- **Blocked:** on CP33e.
