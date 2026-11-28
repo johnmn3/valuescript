@@ -2124,3 +2124,13 @@ Moved: binary-finish verified unchanged with git ls-remote; no new landing since
 Running: nothing new banked as running on this lane.
 Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-27 23:21 ET — toby
+Moved: TATWD attribution first — lane closed by stop order, status file stale since 2026-11-26 19:28 ET (~27.9 h): baseline refusal re-derived (in-land 1.06 / standalone 1.12 vs tolerance 1.034), tally priced as not the main carrier (~0.04 of ~0.12 excess), carrier is D59 (Perf-B) and its enqueue fix lands as CP28 through the landing lane — no CP28 verdict yet. COLLATION BISECT CUT 9 LANDED (agent-reported, collate.status.md 22:5x ET, file touched 23:08 ET): cut 9 BROKEN with the keyed-state set alone present — the analyzer carrier is that set's records as derived by the session harvest; convictions are now final for both carriers. No perf branch moved since the 23:01 ET update, all verified with git ls-remote (par, fast-lines, static-binding-vecs, zero-heap, main-perf, keyed-state, binary-finish all unchanged); grok mailbox unchanged, no BLOCKER; no new coordinator reply since the 2026-11-27 7:30 PM ET HARMONY reply. Local load1 2.62 at first check, 1.67 at post.
+Running: collation fix path — the fill definition removed from the collate tree (source and kernel records back to the tip's), a full vs-build.vs build on the collate tree, then re-probe; CP28 at the landing lane.
+Next: collation re-probe verdict after the full build; CP28 verdict from the landing lane.
+Blocked: collated pair held on the Java interop mis-resolution — two carriers convicted final: (1) the rt_str_fill_arr definition in the kernel, (2) the keyed-state records as harvested (content-vs-format ambiguity to be resolved by re-derivation through the full vs-build.vs build).
+## Binary-native
+Moved: binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET; the streaming-sha wiring delta was a measured null and the checker's join is retired.
+Running: nothing new banked as running on this lane.
+Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
