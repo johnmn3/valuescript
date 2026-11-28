@@ -2538,3 +2538,13 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+
+## MAIN MERGED — 2026-11-28 (route a: full eve-mint, copy-first)
+
+- **main: 94aa6c80a6cd586e4fd53da510d8ae5354e3b115** (was b14aafbcf9733ab282d5633688f24280b53b0ad8); claude/zealous-lamport-t99phl at the same sha. Both read back with git ls-remote after push; no force-push.
+- merge commit: 9544096f0c0fbefaf8fecdb32d714bf7411a99a1 — origin/main merged into zealous (4 conflicts resolved from the trees; the merge itself touched zero records files).
+- mint commit: 3df02c6487f76bd381a4035345280e720bd51006 — records: the eve closure re-minted on the merged tree.
+- records commit: 94aa6c80a6cd586e4fd53da510d8ae5354e3b115 — records: provenance carried across the copy-back (records/carry-provenance!, the merge2 discipline); this is the main tip above.
+- records check (tool: src/vs/toolchain/records.vs, compiled by the merged tree's front, run under wasmtime 45.0.1): **definitions 18,634 · stale 0 · doubled 0**, rc 0. Check summary: minter 4e1d888718e303f1 14903 (shown equivalent per file: 772121dabcafbc4d f7a16406d0478f27).
+- smoke: bin/vs -e '(println (+ 1 2))' → 3 (rc 0); bin/vs run --workers 4 → sum=499500 (rc 0). Markers (record texts): prog-h-hof-applyrest 4; lk_clofill exactly 1 — identical to the pre-merge readings.
+- the cure: main's Nov 24 rewrite of src/java/io/BufferedReader.vs — an eve-closure source (toolchain/eve-closure.txt) — carried no records, and the session harvest refuses closure sources by design, so the whole 146-source closure was re-minted via eve-mint on the merged tree's dev image (key f7a16406d0478f27-b5ccd216bf310933; session 6,313 s, E rows 0, J load ~1–7 during), copy-first into a scratch records root; the diff was confined to the closure family's records (the family is replaced whole, by the tool's design), copied back, and provenance carried so digest-equal records keep minter 4e1d888718e303f1 with the pair builder as cutoff and the builder of record does not flip. Tools run: records.vs (linkstream, write, stamps, check, carry-provenance!), toolchain/byform-link (dev image), and a vs-embed session on eve-mint's exact argv — the vs-build.vs driver cannot cross the :proc host wall on this box, so its steps were composed, the fleet's proven route (fold-routing / gap-A / collation).
