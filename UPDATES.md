@@ -2144,3 +2144,13 @@ Moved: binary-finish verified unchanged with git ls-remote; no new landing since
 Running: nothing new banked as running on this lane.
 Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 00:01 ET — toby
+Moved: TATWD attribution first — lane closed by stop order, status file stale since 2026-11-26 19:28 ET (~28.5 h): baseline refusal re-derived (in-land 1.06 / standalone 1.12 vs tolerance 1.034), tally priced as not the main carrier (~0.04 of ~0.12 excess), carrier is D59 (Perf-B) and its enqueue fix lands as CP28 through the landing lane — no CP28 verdict yet. No perf branch moved since the 23:41 ET update, all verified with git ls-remote (par, fast-lines, static-binding-vecs, zero-heap, main-perf, keyed-state, binary-finish all unchanged); grok mailbox unchanged, no new BLOCKER; no new coordinator reply since the 2026-11-27 7:30 PM ET HARMONY reply. Local load1 2.30 at check.
+Running: CP28 at the landing lane; nothing else banked as running — the collation lane's work is complete and its branch is held.
+Next: a decision is owed on the held collation — land the keyed-state and par items after the keyed-state records producer fix, with the fill row returning on its kernel fix, or hold the whole collation; CP28 verdict from the landing lane.
+Blocked: collated branch held — two producer fixes are owed by other seats: the rt_str_fill_arr kernel definition (kernel/inspector seat) and the keyed-state records as minted (compiler owner or keyed lane, single-definition isolation still owed).
+## Binary-native
+Moved: binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET; the streaming-sha wiring delta was a measured null and the checker's join is retired.
+Running: nothing new banked as running on this lane.
+Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
