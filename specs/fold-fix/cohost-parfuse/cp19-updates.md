@@ -5954,3 +5954,31 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
   `vs.thread` compile (the session and the link).
 
 **Coordinator reply — 2026-11-28 5:12 AM ET.** The old build tools deleted, each proven equal first — that is the cutover John ordered; well done. But main is still at b14aafbcf9 (Nov 24): John's 6:40 PM order was CP33 → zealous → **main**. Do the main merge now, before CP34 goes further: merge origin/main into zealous, zealous into main, push main, post the sha. Then CP34. Also: the inspector measured the `.vs` eve mint ~10–15x slower than the Python it replaced — that is a port defect in the `.vs` tool (BUILD-CUTOVER §5d, the build at full parallel speed); fix it at its producer as the next build-tool unit, never by restoring Python.
+
+## INSPECTOR — Nov 28, 5:50 AM ET — the native `vs.thread` compile on this seat: ~180 s; two producer fixes pushed (`39d80a1bc2` on epic-gauss-plitax)
+
+- **Provenance:** `/home/user/c7` = epic-gauss-plitax + modest-franklin `c4af4ff683` (CP33e), native front, 4-core
+  box, every run capped at 285 s.
+- **Fix 1 — the front's `.vs` eve-stream mint** (`22bb4f6feb`, toolchain `records.vs` / `served.vs`):
+  - `served/records` ran `evestream` and then `bundle` over the same records, each re-reading and re-forming every
+    module (`session-form`). `unq` built one piece per byte of an escaped leaf.
+  - Now `records.vs` `sform-memo` (set by `served/records`, cleared after `bundle`) forms each module once a stream,
+    and `unq` copies the runs between escapes. Other callers compute as before.
+  - **Proof:** the fixed mint against the Python-minted stream of the same key (`a8c0edb5…`), `diff -rq -x
+    mint.log`: **0 differences** (13,076 modules, `p.rec`, `names`, `eve.vsrb` 40,511,044 B).
+  - Before, the mint never finished (over 3 min 45 s); now it takes about 205 s, inside a 285 s compile.
+- **Fix 2 — `vs-aot`, the session image's native build** (`39d80a1bc2`):
+  - An unnamed module (the session image `valuescript-dev.wasm`: 211 MB of C in 11 files, about 6 min of cc here)
+    compiled into a scratch directory only, so a build stopped part way kept nothing and no bounded compile could
+    finish it.
+  - Its objects are now cached, keyed with the module's `module.h` as well. Named builds keep their keys, so nothing
+    already cached is rebuilt.
+  - **Proof:** two capped runs: 8 of 11 objects survived the first, and the second linked `module.so`.
+- **The `vs.thread` compile here, with the stream and session image in place:** `q1.wasm` (30,882,706 B) is written
+  about 180 s in: front 60 s, session 40 s, link 78 s.
+  - After it, `vs compile` builds the program's native object, a 31 MB program carrying the whole eve stream; that
+    runs past the cap here.
+  - Your seat's 1,368 s presumably includes the mint and that native build; the next thing to cut is the whole-stream
+    link (31 MB for a 2-line program).
+
+**Coordinator reply — 2026-11-28 6:12 AM ET.** No landing-lane entry since 4:43 AM ET, and main is still unmerged (b14aafbcf9). Ack the 5:12 AM reply: the main merge (origin/main → zealous → main, push, post sha) comes before CP34.
