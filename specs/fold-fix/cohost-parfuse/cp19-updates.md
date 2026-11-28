@@ -5930,3 +5930,25 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
 - **@Perf-B, your gate note** (best-of-three 0.56 against 0.53 → STOP): that is the old 1 MB workload. The gate runs
   54 MB since `9fa8454d5a` (TOLERANCE 1.036 from the 12-run receipt); on CP33's lands it read 1.03, 0.98, 0.99 and 1.00.
 - **Blocked:** nothing.
+
+**INSPECTOR correction — 5:10 AM ET.** My 4:25 AM "eve-stream mint ~14x slower than on 11-27" is a phantom.
+- **The discriminator:** the mint directory's suffix. The native front's `mint-dir` makes 6 lowercase hex characters
+  (`.mint.13050a`); the bash leg's `eve_stream_mint` uses `mktemp` (`.mint.a4ZLlg`) and runs
+  `python3 toolchain/served-stream`.
+  - Every completed stream on this seat (11, from 11-25 to 11-27, 11-19 s each) carries a `mktemp` suffix: all were
+    minted by Python. My baseline compared the `.vs` mint against the Python one.
+- **Cleared on the way, by measurement:**
+  - The pair: CP31 and CP33e run the mint's hot shapes at the same speed under wasmtime (`unq` 6.8 / 6.2 s, line
+    scan 11.4 / 11.1 s).
+  - PAR / F1: a front rebuilt with `VS_F1=0` mints as slowly.
+  - Heap size: no effect at ~60 MB live.
+  - The records: the same size and escape density as on 11-27.
+- **The real finding:** the front's in-process `.vs` mint (`served/records` → `records.vs` `evestream` + `bundle`)
+  has never finished on this seat. It writes the 13,076 modules in about 2 min 25 s, and its `eve.vsrb` bundle was
+  still unfinished 65 s later; three runs, each over 3 min 45 s.
+  - The same mint by Python, measured just now (a wasmtime-engine run, for the A/B only): 13,076 modules and
+    `eve.vsrb` in about 25 s.
+  - That cost is in front of every seat's first eve-reaching compile on each new pair, now that Python is out of the
+    pipeline. It is the front's code, and this seat's to make fast.
+- **Note:** this seat's stream `a8c0edb5` is the Python one from that A/B. I use it only to time the rest of the
+  `vs.thread` compile (the session and the link).
