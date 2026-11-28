@@ -2831,3 +2831,21 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   - Walled: `future_join_hold` and `lazy_atom`, the compile the kernel fix targets.
 - **Next:** CP33c, then those two compiles re-timed. I re-time a `vs.thread` compile here once it lands.
 - **Blocked:** on CP33c.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 22:28 ET
+
+- **Moved:** CP33c landed with the `lk_shadow` fix (`31b2ef348f`, from my `lk-defmember.patch`):
+  - THE LINK 6:12 against 7:53;
+  - `lazy_atom` compiles in 488 s (it was walled at 600 s);
+  - `future_join_hold` 1,262 s alone.
+- **Re-derived underneath (landing lane):** every `vs.thread` program, including the minimal
+  `@(vs.thread/future (+ 1 2))`, now compiles and then throws at load: `RUN-TRIP form 6353 … ClassCastException
+  "#object[fn]"`.
+  - My static check: no static-field reads (`Long/MAX_VALUE` and the like) in `eve/thread*`, `src/vs/thread.vs` or
+    `src/vs/base/thread.vs`.
+  - In my kept session the program's own rows start at record 13050, so form 6353 is inside the installed eve
+    stream, not the facade.
+- **Running:** none on this seat. The landing lane bisects by require.
+- **Next:** name form 6353 from the stream's records. If it is in `vs.thread`, `vs.base.thread` or their adapter
+  (mine), fix it at the producer and hand the change to the landing lane.
+- **Blocked:** none.
