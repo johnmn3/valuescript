@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ksr-vec-push
+source src/vs/analyzer.vs
+span sha256:d184eed3b88ad6e29deb23570e5f78f6f9ec3c24d7f0682c1d16fc236fc34f96 96
+module fn fn.wasm sha256:4cd80ea03db7c6d5ac8e6902fb7729d8eb83c8e3c51a4bb28519df5840ceb332 756 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-acc-from
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

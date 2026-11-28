@@ -3,7 +3,7 @@ name java.lang.String/replace*
 source src/java/lang/String.vs
 span sha256:506053f20551aecd0946f702330b0873d64acb55eaed13bc665cbfac895bc567 544
 order 1000000
-module fn fn.wasm sha256:3def9f2f41f3d0c0daa66bace81c8bb1134c3bba7e7c84af1a17f1ce3a63fa66 5727 kind=1 arity=67
+module fn fn.wasm sha256:d15015d79dc4dc6cb61839faae61c0faec24484ce9a8b984511a25759022568a 5799 kind=1 arity=67
 leaf fn 0 "number?"
 leaf fn 1 "char"
 leaf fn 2 "str"
@@ -52,4 +52,4 @@ leaf fn 44 "map"
 leaf fn 45 "apply"
 leaf fn 46 "clojure.string/replace"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

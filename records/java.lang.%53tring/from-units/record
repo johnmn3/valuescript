@@ -3,7 +3,7 @@ name java.lang.String/from-units
 source src/java/lang/String.vs
 span sha256:1f123bf5eac0e5335be33e3152b79c3c15bf18a791be8933615461230b03a56d 109
 order 1000000
-module fn fn.wasm sha256:498955371ba2d93878955886714bed2ae0857475b5ec382a19f3efa3310ccf1e 1709 kind=1 arity=65
+module fn fn.wasm sha256:638a47cf4c9bccfb0afdfe437cca827e308726ededd9dddc538e2ee1761ccf88 1741 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "char"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.core/rt-supersede"
 leaf fn 10 "map"
 leaf fn 11 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

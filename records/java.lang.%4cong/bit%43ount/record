@@ -3,7 +3,7 @@ name java.lang.Long/bitCount
 source src/java/lang/Long.vs
 span sha256:750a630236a6529aac63de4540b1ed5507398348d29c93bef53a2dd9e494d892 366
 order 1000000
-module fn fn.wasm sha256:3189c2a7c2ab9e8c8a91400599d01a7ed0c31d3aeede8c907ffd06b2b1b3b958 2816 kind=1 arity=65
+module fn fn.wasm sha256:c52a305ee38fd4e2b732ab6c54027734a1efd9376a4991773fe2e7becb024064 2853 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -27,4 +27,4 @@ leaf fn 19 "less-than"
 leaf fn 20 "values-not-equal"
 leaf fn 21 "nth"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

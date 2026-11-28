@@ -1439,7 +1439,16 @@
                             (if (and (seq (:k go)) (not (some (fn [i] (not (clo? (:name (rec i))))) stay)))
                               (do (mo-add! (first (:k go)) stay) keep-units)
                               (do (when (seq (:k go)) (swap! u assoc :idxs stay :r0 (first stay) :nr (count stay)))
-                                  (if (and (number? ureq) (not (contains? (get vreqs nm #{}) ureq)))
+                                  ;; ONLY A FN DEFINITION IS FRAMED BY REACH (records.py: `own is None or recs[own]['kind'] in (1, 3,
+                                  ;; 4)`): a value def no V row names — a defprotocol's `<P>--vs-t--<m>` table, a deftype's
+                                  ;; `--vs-shape` — was analyzed where its form's request emitted it and stays there. MEASURED
+                                  ;; before (the landing lane, 2026-11-28, CP33c's eve-mint dump): the port moved
+                                  ;; eve.obj.impl/IEveObj--vs-t--obj-parts (kind 2) to impl.cljc form 10, ahead of its
+                                  ;; protocol's atom def, and every vs.thread program tripped at load (`RUN-TRIP form 6353 …
+                                  ;; #object[fn]`); records.py over the same dump kept it at its defprotocol
+                                  (if (and (number? ureq) (not (contains? (get vreqs nm #{}) ureq))
+                                           (let [own (some (fn [i] (when (= (:name (rec i)) nm) i)) (idxs-of u))]
+                                             (or (nil? own) (contains? #{1 3 4} (:kind (rec own))))))
                                     (let [tgt (home-req nm (idxs-of u))]
                                       (if (and (some? tgt) (in-req? tgt) (not= tgt ureq))
                                         (do (mo-add! nm (idxs-of u)) keep-units)

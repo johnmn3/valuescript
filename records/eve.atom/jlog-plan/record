@@ -3,7 +3,7 @@ name eve.atom/jlog-plan
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
 module meta meta.wasm sha256:66ab1c48afe2d77b0c679e9b7fb2bc06c801eb42f1b7cdf04e006fdd1155c8ed 1407 kind=0
-module fn fn.wasm sha256:caf91d09bf7cdeb7e85d63283c1eb7d12a86f37aa6472a178d4796f41eaf6d6e 2218 kind=1 arity=69
+module fn fn.wasm sha256:61eab40160028ed69cdbd40e73e94d460f7b5c020d896c17714252f8c65e186d 2242 kind=1 arity=69
 leaf meta 0 "eve.atom/jlog-plan"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ leaf fn 31 "\x02:kept"
 leaf fn 32 "\x02:pins"
 leaf fn 33 "vs.core/rt-kvmap-own"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

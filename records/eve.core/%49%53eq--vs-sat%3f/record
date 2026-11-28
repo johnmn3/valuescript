@@ -3,7 +3,7 @@ name eve.core/ISeq--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:878f979c5ec3dd0d083a0d7763ae38e16f0bb417f37f21359035a277b1203376 49
 order 1000000
-module fn fn.wasm sha256:e13f7e19715b6168bf5a1330d944d50a6fbae28c52455b563140265453352d4e 2842 kind=1 arity=65
+module fn fn.wasm sha256:de596be50dc1a653083a2d0cd7765c07f6865e580dce5d91116727e14031af02 2866 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -5,4 +5,4 @@ span sha256:a2da2b9aa3852c9541b1200a61bf9e02bff562be372e9956c3bf74b99db15f6a 129
 module clo-4f5a81b6962772eb clo-4f5a81b6962772eb.wasm sha256:0da23e695de51a8b6ba8110b9c7b1d2bf9aa7d4ae283cec771a056fcbeb51973 547 kind=1 cid=clo-4f5a81b6962772eb capc=0 argc=3 arity=67
 leaf clo-4f5a81b6962772eb 0 "vs.core/print-method-mfn"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

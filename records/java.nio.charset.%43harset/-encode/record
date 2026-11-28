@@ -3,7 +3,7 @@ name java.nio.charset.Charset/-encode
 source src/java/nio/charset/Charset.vs
 span sha256:a3ad2dd21e6b5aa244ea8326570fcdf2706d881a5bf121ec8a6eeb39b123a202 908
 order 1000000
-module fn fn.wasm sha256:c685bd57e16b55407d9b0a24f5a7b60d05854398cb29da7e41582540a0aeb7af 4562 kind=1 arity=66
+module fn fn.wasm sha256:845dfc96a1d54a1b27a6fabea3bed7f07c18cf4e8607b51144738368cfb4e834 4612 kind=1 arity=66
 leaf fn 0 "UTF-8"
 leaf fn 1 "values-equal"
 leaf fn 2 "US-ASCII"
@@ -50,4 +50,4 @@ leaf fn 42 "\x02:cause"
 leaf fn 43 "vs.core/rt-kvmap-own"
 leaf fn 44 "throw-error"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.bin/scalar-bytes
 source vendor/eve/src/eve/bin.cljc
 span sha256:64ccec9c298574f12b0b8b5e8a6ec830b7673134a8cb8547da8a6bae62f4316e 632
 module meta meta.wasm sha256:7564cff783995c69009809ca02e0f28f0985bfa17d60c95b3364833c2fbc88e1 957 kind=0
-module fn fn.wasm sha256:76415cdebe7e3615ca88b452749b6907f5a19a3946fd2df95f4cc6d5f0deaf41 4684 kind=1 arity=65
+module fn fn.wasm sha256:b602b8e992f45c61d2adfd15978fbb827984f27ee8a9940c5639715dd2a3a393 4732 kind=1 arity=65
 leaf meta 0 "eve.bin/scalar-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ inline eve.bin/varint-len
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/translate-protos
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:90b8423165206547f87d3e6e1c76034f832ed9f7a0c7e3e9b84b1fa9d80a793d 922
 module meta meta.wasm sha256:7d7c4a178256c24296d11f0ff31335013940c0b88aa1fe87e825289da7fd41e2 1343 kind=0
-module fn fn.wasm sha256:d30c2404bbdfce02adb9eb2a3f77b80fe83ae72d22f05857e15cd0be218e79f3 1291 kind=1 arity=66
+module fn fn.wasm sha256:8c3b5bc65afd9dbb4e5c6dcf8654e5d6ada2e646d71c1f8f7d16a796bc06181e 1323 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.vocab/translate-protos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 11 "clo-24e63142cdd896a8"
 leaf fn 12 "vs.core/prog-h-c9-site"
 leaf fn 13 "mapv"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

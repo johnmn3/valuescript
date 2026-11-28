@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-f1-armc
 source src/vs/macros.vs
-span sha256:e76729450127ee131354cf29653e4b74a588adea6e122661c646db7987e1cac7 708
-module fn fn.wasm sha256:64020a7289feea8825117cf165103d2d94130d38cfeeefa16a0d2c70095667e5 7372 kind=1
+span sha256:a607560137529538b20d5fbf4b64a9bc5d5626f401de5a0ba9f3f1e2ebb24721 827
+module fn fn.wasm sha256:c1b5b38c3c64e0b80aa2ea5f02f2104feb37107e8ec356cb65cc02dc6e1461d9 8837 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "lo"
 leaf fn 2 "__f"
@@ -13,28 +13,31 @@ leaf fn 6 "en"
 leaf fn 7 "i"
 leaf fn 8 "acc"
 leaf fn 9 "let"
-leaf fn 10 "nth"
-leaf fn 11 "clojure.core"
-leaf fn 12 "vs.kernel-collections/reader_accum_new"
-leaf fn 13 "vs.kernel-collections/reader_accum_push"
-leaf fn 14 "vs.form-runtime/isVector"
-leaf fn 15 "vs.form-runtime/isList"
-leaf fn 16 "vs.form-runtime/formCount"
-leaf fn 17 "vs.form-runtime/makeList"
-leaf fn 18 "+"
-leaf fn 19 "*"
-leaf fn 20 "vs.macros/-vec6"
-leaf fn 21 "loop"
-leaf fn 22 "vs.form-runtime/makeVector"
-leaf fn 23 "if"
-leaf fn 24 "<"
-leaf fn 25 ">"
-leaf fn 26 "vs.macros/-f1-body"
+leaf fn 10 "long"
+leaf fn 11 "nth"
+leaf fn 12 "clojure.core"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "vs.form-runtime/isVector"
+leaf fn 16 "vs.form-runtime/isList"
+leaf fn 17 "vs.form-runtime/formCount"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf fn 19 "+"
+leaf fn 20 "*"
+leaf fn 21 "vs.macros/-vec6"
+leaf fn 22 "loop"
+leaf fn 23 "vs.macros/-f1-lb"
+leaf fn 24 "if"
+leaf fn 25 "<"
+leaf fn 26 ">"
+leaf fn 27 "vs.macros/-f1-body"
+leaf fn 28 "vs.macros/-f1-exit"
+leaf fn 29 "vs.macros/-f1-head"
 inline vs.macros/-core-sym
 inline vs.macros/-f1-t
+inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
-inline vs.macros/-vec4
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

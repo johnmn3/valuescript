@@ -1,7 +1,11 @@
++
+<
 =
+>
 form-count
 form-nth
 nil?
+number?
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
@@ -9,12 +13,15 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-4
 vs.analyzer/accumulator-6
+vs.analyzer/f6-c9-locals-of
 vs.analyzer/f6-c9-rebuild
+vs.analyzer/f6-c9-slice-form
 vs.analyzer/f6-c9-walked
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
 vs.macros/cond-core
 vs.macros/defn-core
 vs.reader-host/keyword

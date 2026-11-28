@@ -3,7 +3,7 @@ name eve.deftype-proto.data/IBulkAccess--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:27cb080b7682cfea79b31260a7d61d14e968e136a6b0abd8e0a9ad5fc54ddf8e 435
 order 1000000
-module fn fn.wasm sha256:81020f50f783dc7286324c8d3c2adcf75f74bee65e4452bd30396ad7b6650ae0 2863 kind=1 arity=65
+module fn fn.wasm sha256:bb3e53d337410a301cfb7838cbd888ee579d6b0478b529839a1f9e36cbe3c455 2887 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

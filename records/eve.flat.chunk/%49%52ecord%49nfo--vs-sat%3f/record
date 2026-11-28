@@ -3,7 +3,7 @@ name eve.flat.chunk/IRecordInfo--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69af2f7e18db7227da69ffbc3442c6555e6c8a2d3c38ea425889480848b0f8cc 47
 order 1000000
-module fn fn.wasm sha256:49ffca9ab9c2797baea9b24401bf6c0f9399f1e57b1d388045445d5040c8f441 2855 kind=1 arity=65
+module fn fn.wasm sha256:30dc711d8083cf6d3f6340995c387b136a562ed75c365f20a9f45379b51e5153 2879 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

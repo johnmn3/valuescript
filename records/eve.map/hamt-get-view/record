@@ -3,7 +3,7 @@ name eve.map/hamt-get-view
 source vendor/eve/src/eve/map.cljc
 span sha256:e00dae16219d8fa6784fc2e7ae166c1fe49c83b03ce4a7a488ce08eb9047db17 3604
 module meta meta.wasm sha256:aca106c16c0774a21686adf93efbead99bddaa6472cd2eba52a64dbf44e692cf 1229 kind=0
-module fn fn.wasm sha256:96ffe5dcd4aefee79f7af1c472969bab60d2ed37010d03b86d9447df4f36db2c 160812 kind=1 arity=68
+module fn fn.wasm sha256:ded959c8f7a7dae97bb8a1baf48ed5b0f6f8757ce9638e82bed72bb0824853a1 166652 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-view"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -98,4 +98,4 @@ inline eve.map/deserialize-value-bytes
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

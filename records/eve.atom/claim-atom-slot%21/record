@@ -3,7 +3,7 @@ name eve.atom/claim-atom-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:1b5e13480d29ee2c9e0cdb980986111ca122793d3465fd77108bfb53ec8d57dd 1757
 module meta meta.wasm sha256:73d082b7dc78263550214169abc7d20f07dd5810afeb6d990fa3844a63b807f3 987 kind=0
-module fn fn.wasm sha256:3424fd31b2dc039d9394db986500439769aad9d558c8adac105bd13087bd2331 2449 kind=1 arity=66
+module fn fn.wasm sha256:13a0fea94b6f1538921bedb864697673e2a87840e7442459342b010dad03118d 2473 kind=1 arity=66
 leaf meta 0 "eve.atom/claim-atom-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-store-i32!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

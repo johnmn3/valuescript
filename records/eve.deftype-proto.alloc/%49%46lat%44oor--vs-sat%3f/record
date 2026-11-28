@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/IFlatDoor--vs-sat?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:567d1006c3ea49f69c8595a936e3eaaa5787e6589d1f874d554ede25176ea749 645
 order 1000000
-module fn fn.wasm sha256:c3ed8ea71955a4e1b1e8acd2ed796635b892784956aa6176f928b26d77f0f15a 2862 kind=1 arity=65
+module fn fn.wasm sha256:7255d432dd78bdfb693320ea5b518fe29c043d6eebb6a1f2b41abf062feddfe5 2886 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

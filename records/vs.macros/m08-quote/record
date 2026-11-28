@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/m08-quote
 source src/vs/macros.vs
 span sha256:496644c253240555deb350b8e17b9edf235214dc2153b452ad950ee99428c761 48
-module fn fn.wasm sha256:a925fbd4b2c836a160d9de0bc1a4de8f0519786588dc097ccc729fb49543e631 1006 kind=1
+module fn fn.wasm sha256:a86934849bd47328aee8b9cb4d7bcda4bb16c2c1e7690072ec18a6415a7adf44 1030 kind=1
 leaf fn 0 "quote"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -15,4 +15,4 @@ leaf fn 8 "vs.form-runtime/makeList"
 inline vs.macros/-list2
 inline vs.macros/-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

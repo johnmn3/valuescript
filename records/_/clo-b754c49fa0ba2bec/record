@@ -4,4 +4,4 @@ source vendor/eve/src/eve/thread/fold.cljc
 span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
 module clo-b754c49fa0ba2bec clo-b754c49fa0ba2bec.wasm sha256:719928242f6fa25c3ecfec4369274158be5e41bdd5846bca42a20b234b979308 407 kind=1 cid=clo-b754c49fa0ba2bec capc=0 argc=0 arity=64
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

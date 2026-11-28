@@ -3,7 +3,7 @@ name vaeve.deftype-proto.macros/deftype
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
 order 1
-module fn fn.wasm sha256:922b5762a837da4e63e9e0783a4dbe14f42bb74ba8fe9a51c3af0b01e1e7b7c5 14485 kind=1 arity=69
+module fn fn.wasm sha256:2f097f31fdca62158eca56e9e0bae15cd686eb7b3c90a78d53b47214794a57da 14629 kind=1 arity=69
 leaf fn 0 "eve.deftype-proto.macros.registry/parse-field"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "mapv"
@@ -162,4 +162,4 @@ leaf fn 154 "\x01-thaw"
 leaf fn 155 "\x01eve.flat.sister\x00thaw-instance"
 leaf fn 156 "vs.core/rt-drop-own"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

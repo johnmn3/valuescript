@@ -2,7 +2,7 @@ vs-record 1
 name clo-2038f3ac7f43acb6
 source src/vs/interop.vs
 span sha256:38892d7847f82eb0d6f7c305a4ffd27a88383c2dcf5adca69dcdf047f3869e00 332
-module clo-2038f3ac7f43acb6 clo-2038f3ac7f43acb6.wasm sha256:0d5b133ab72fb879eb7fe3ca9f5763605bcc04f66fa83ae1b73df1ca15c2413e 1664 kind=1 cid=clo-2038f3ac7f43acb6 capc=0 argc=1 arity=65
+module clo-2038f3ac7f43acb6 clo-2038f3ac7f43acb6.wasm sha256:c6048909a591b9d6b3a51ce93b220756847bd04c285a1699246860f3ed2fc910 1725 kind=1 cid=clo-2038f3ac7f43acb6 capc=0 argc=1 arity=65
 leaf clo-2038f3ac7f43acb6 0 "vs.interop/class-name-of"
 leaf clo-2038f3ac7f43acb6 1 "clojure.lang.Seqable"
 leaf clo-2038f3ac7f43acb6 2 "values-equal"
@@ -18,4 +18,4 @@ leaf clo-2038f3ac7f43acb6 11 "conj"
 leaf clo-2038f3ac7f43acb6 12 "vs.core/rt-supersede"
 leaf clo-2038f3ac7f43acb6 13 "vec"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

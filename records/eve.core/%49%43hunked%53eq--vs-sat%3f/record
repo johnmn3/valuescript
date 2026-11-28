@@ -3,7 +3,7 @@ name eve.core/IChunkedSeq--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:943d31e525b42509b305b880b1ccc71e0a93dc2acbc4512ca4fcc75994eae59b 72
 order 1000000
-module fn fn.wasm sha256:7cc68c9876bb55a7200a87a1ecff78def3fb7ed205e1c1eca04026bc790711d3 2849 kind=1 arity=65
+module fn fn.wasm sha256:b8afa261354e88389edf3a4a476f0db9be9c35b0df926eca0bb29379f730a6f4 2873 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

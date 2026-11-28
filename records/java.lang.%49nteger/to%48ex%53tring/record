@@ -3,7 +3,7 @@ name java.lang.Integer/toHexString
 source src/java/lang/Integer.vs
 span sha256:6627d5f434bdc9205fe29330783ea5cae3f4a3770f7b81dfe964121b63455c63 67
 order 1000000
-module fn fn.wasm sha256:49958dfa5cfa97e0102f69836d9457f421000d66dc6a5369158073a76502d82f 3683 kind=1 arity=65
+module fn fn.wasm sha256:d68cf503bae1cc4488e276b97d36a056188f2069e119a746df7964e6ee78dadf 3783 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -32,4 +32,4 @@ leaf fn 24 "subs"
 leaf fn 25 "cons"
 leaf fn 26 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

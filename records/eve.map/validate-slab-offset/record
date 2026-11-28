@@ -3,7 +3,7 @@ name eve.map/validate-slab-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:83b0c7b1fa3315e7c82712ee2c69a14ed633d8d03f4a97fdfbd4ba65de0a41eb 555
 module meta meta.wasm sha256:a1e9143d8b23e6dbf84a1b2bb9f7df15867d628b66011449fd7d76edcaaee638 906 kind=0
-module fn fn.wasm sha256:35cdcb8610fd402a945948f683a264f31003f2dc8a4a3ad17b566828b51da6bd 3502 kind=1 arity=65
+module fn fn.wasm sha256:2858df98586105e50f8b4905b6f0d3c8b033796480cd7217b7bccba8c0d1a88a 3550 kind=1 arity=65
 leaf meta 0 "eve.map/validate-slab-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 17 "vs.core/num-long"
 inline eve.deftype-proto.alloc/decode-block-idx
 inline eve.deftype-proto.alloc/decode-class-idx
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

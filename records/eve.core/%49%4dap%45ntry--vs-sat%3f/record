@@ -3,7 +3,7 @@ name eve.core/IMapEntry--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:70b7cfdd201d23b95f2fec9c9d1c9b2eb0acf65b162b8904f55a0ce6b7c073e9 51
 order 1000000
-module fn fn.wasm sha256:8f5a3c27b023e1418853d2fc392578d6463060f85c322acd6d37870ea521a1c0 2847 kind=1 arity=65
+module fn fn.wasm sha256:be4618aaec547651b403500057b4460003318753c7584efe889e3938b8939f9f 2871 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

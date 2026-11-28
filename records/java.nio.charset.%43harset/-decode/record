@@ -3,7 +3,7 @@ name java.nio.charset.Charset/-decode
 source src/java/nio/charset/Charset.vs
 span sha256:c94c1b08acbb86d00c42580692b66e859fb26ca915f8acf0162cbb27cb6b4d98 177
 order 1000000
-module fn fn.wasm sha256:5aecd0e0ee344b2436797aa0cacf8326cb18c259d784712bd9c88141783888f6 1037 kind=1 arity=66
+module fn fn.wasm sha256:7383ed62991c61abf86c48cde1987cda37b7bde61d774a4b568bd7d62b13f652 1045 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -20,4 +20,4 @@ leaf fn 12 "apply"
 leaf fn 13 "java.nio.charset.Charset/-decode-part"
 leaf fn 14 "first"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

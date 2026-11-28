@@ -3,7 +3,7 @@ name eve.net.ed25519/fmul
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:fe64ce742826a98d84397f9d616497ad70a51124863b4526fcb54e914aaa5dba 421
 module meta meta.wasm sha256:fb1a10128f36ba441075f0d7971311ca5e27003cf771204dbe34d8232ea16674 886 kind=0
-module fn fn.wasm sha256:5f59244460b3ba930beddefface8c9f694b649b986d2188581bad502388b9130 1424 kind=1 arity=66
+module fn fn.wasm sha256:c2f116b5575be443d8167f8573a2353ca4dabdbc07f8585f9b7c9c67edc6a96c 1498 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/fmul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "assoc"
 inline eve.net.ed25519/car
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

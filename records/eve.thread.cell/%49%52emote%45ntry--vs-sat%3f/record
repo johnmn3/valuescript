@@ -3,7 +3,7 @@ name eve.thread.cell/IRemoteEntry--vs-sat?
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:c292057856fa086fa87550cf6b1b023f9a88bfbd5bed5a4a705f8c45475f0ff4 409
 order 1000000
-module fn fn.wasm sha256:cb0606a6d707cce418ae6b3a4f31f8349d8e214aaf4ab4e77730ef18b461faab 2857 kind=1 arity=65
+module fn fn.wasm sha256:5dfe777d4e2546dfba2c7a557f5a336c693433ea72497d33fdea8016b90a1aed 2881 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

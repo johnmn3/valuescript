@@ -3,7 +3,7 @@ name eve.flat.chunk/batch-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:66004701e6c0fa82e3c8ffedf5624e8a842933e7cd7a3c28f98b001ca8547213 376
 module meta meta.wasm sha256:2f14ade7a22c83fc39dd15148351c41edceb80d48b2f80a69f85eb14e5a0fcf8 1182 kind=0
-module fn fn.wasm sha256:707660f49b24b16762f8ee7bdabbc051d35fe57571e8cb8409a58f81f6cd3b10 2310 kind=1 arity=66
+module fn fn.wasm sha256:67b229005e08c46a86f62015da5779219def34acb0e1e6a7f302311e2e978f6b 2334 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/batch-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 12 "lookup-value"
 leaf fn 13 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 14 "vs.core/num-long"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

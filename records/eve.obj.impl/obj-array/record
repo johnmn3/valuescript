@@ -4,7 +4,7 @@ source vendor/eve/src/eve/obj/impl.cljc
 span sha256:9ef01ae109f872f472a6a2b3be227f80051719442a947f45e28c4b15d1a14b86 418
 module meta meta.wasm sha256:670ff16314abb21c466a0ea0d81197c48361071aa99cb425bd469499fc4d86b5 799 kind=0
 module fn fn.wasm sha256:140bf0a346e5beec2381445331e0cec6815c164cdc2a5ac119a3ffb68a5b00ae 498 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:b5de09cdbd77d7aed3f6bcfa451b8ddca6c254d61396c89483a6d633d1f55c69 1380 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:5093836e72c168231916517b5dd8583e56da7446d0c945a20b94d9d141d9f6ab 1388 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/obj-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn.1 18 "vs.core/rt-struct-set-mut"
 inline eve.obj.impl/->ObjArray
 inline eve.obj.impl/->schema
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

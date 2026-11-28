@@ -1,0 +1,8 @@
++
+<
+form-count
+form-nth
+form-vector?
+vs.analyzer/ksr-bound-syms
+vs.analyzer/ksr-vec-has-sym?
+vs.macros/defn-core

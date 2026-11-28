@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ksr-walk-generic
+source src/vs/analyzer.vs
+span sha256:aa9b704ad776d867856eef7059a93144d5a601839d35cc27339eb24c87378320 279
+module fn fn.wasm sha256:58f9a7a4f9a3df5a9c75464304758ffe75d0337f0fda75b8fdece90cc2d19a82 778 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/ksr-walk"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/make-list"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -2,7 +2,7 @@ vs-record 1
 name clo-529b80187153c04b
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6d041100829c3a3455f568658cece5bac7ada4c592eb441f4cd30ba2830295fe 3523
-module clo-529b80187153c04b clo-529b80187153c04b.wasm sha256:0faa108e91858fa4b144d0f2ceeca32d8edddaca7df9a41fb5ef85e3db953060 5661 kind=1 cid=clo-529b80187153c04b capc=2 argc=0 arity=66
+module clo-529b80187153c04b clo-529b80187153c04b.wasm sha256:223cd4d6a7fff40d5745b2565e2c22d28f7ffe1f0340561435f5174c511e1b7d 5685 kind=1 cid=clo-529b80187153c04b capc=2 argc=0 arity=66
 leaf clo-529b80187153c04b 0 "\x02:p"
 leaf clo-529b80187153c04b 1 "get"
 leaf clo-529b80187153c04b 2 "deref"
@@ -25,4 +25,4 @@ leaf clo-529b80187153c04b 18 "reset!"
 leaf clo-529b80187153c04b 19 "vs.core/num-ubyte"
 leaf clo-529b80187153c04b 20 "vs.core/num-bnot"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

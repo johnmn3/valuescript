@@ -3,7 +3,7 @@ name eve.thread.cell/settle!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:4ba0790341046921d3d7023386b553a23d7a8f8dad9089fa8343ec51fafbc692 500
 module meta meta.wasm sha256:6257c145fee79c70ed038d0ed468fb77cafe48cc5913effea57bf42b822ad3bd 1045 kind=0
-module fn fn.wasm sha256:70308b8e3e0b66cdddfeca6a5907d24802f5476b4c963975a72498751fe2eb0a 3341 kind=1 arity=68
+module fn fn.wasm sha256:784e29d33b11441f932ea4d2bc605e0257c140c1ec40c3df4059e821399af076 3365 kind=1 arity=68
 leaf meta 0 "eve.thread.cell/settle!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ leaf fn 40 "next"
 inline eve.thread.cell/cas!
 inline eve.thread.cell/wake!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

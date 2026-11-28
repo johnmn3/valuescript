@@ -3,7 +3,7 @@ name eve.thread/free-locals
 source vendor/eve/src/eve/thread.cljc
 span sha256:96698275b51175273cd364025247289a79ca1355e69a5ba0f97648f519fd08e7 712
 module meta meta.wasm sha256:02aec893f17c32952b7d7da827a9fd9f399ccaa944e7951623a08404a47c1695 1371 kind=0
-module fn fn.wasm sha256:97efd096a3c706709406f82408fc04463d1272f3562146bcd97b2bbf1b05e9b6 828 kind=1 arity=66
+module fn fn.wasm sha256:1cf46819d6eb8fd29218a6417da262cb3a4a5012b690b116adca01a01987b754 836 kind=1 arity=66
 leaf meta 0 "eve.thread/free-locals"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 10 "keys"
 leaf fn 11 "vec"
 inline eve.thread/body-symbols
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

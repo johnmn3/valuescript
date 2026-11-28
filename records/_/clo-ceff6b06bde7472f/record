@@ -1,0 +1,13 @@
+vs-record 1
+name clo-ceff6b06bde7472f
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
+module clo-ceff6b06bde7472f clo-ceff6b06bde7472f.wasm sha256:9022a2491c99920bdd04de7c36dfa931a000f34446c72ac818d1cbe399e0f447 2077 kind=1 cid=clo-ceff6b06bde7472f capc=0 argc=2 arity=66
+leaf clo-ceff6b06bde7472f 0 "vs.core/rt-lng-bits"
+leaf clo-ceff6b06bde7472f 1 "vs.core/num-sub"
+leaf clo-ceff6b06bde7472f 2 "vs.core/num-add"
+leaf clo-ceff6b06bde7472f 3 "vs.core/prog-h-fold-deopt!"
+leaf clo-ceff6b06bde7472f 4 "vs.core/num-int?"
+leaf clo-ceff6b06bde7472f 5 "vs.core/num-lt"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

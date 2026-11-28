@@ -3,7 +3,7 @@ name java.util.Collections/copy
 source src/java/util/Collections.vs
 span sha256:337425e6330bca860f3fdb410475e489f246a1384a3e846a4df29e35fd4a5057 303
 order 1000000
-module fn fn.wasm sha256:6ca7c80f7ac7c1db0872a7642d79ae74cfbc7d05173d5ed6c5bef9c8d613771e 5323 kind=1 arity=66
+module fn fn.wasm sha256:d4a420fbc2067fb8b3ec9008632b008450c9248e49217460bad784164ee24998 5347 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -43,4 +43,4 @@ leaf fn 35 "first"
 leaf fn 36 "second"
 leaf fn 37 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

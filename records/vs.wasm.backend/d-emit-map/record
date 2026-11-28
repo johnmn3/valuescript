@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-map
 source src/vs/wasm/backend.vs
 span sha256:5ad90cbd7c219dd3c2f3fbc13ac64b04b47ef83d4958a9d6c3affba4052f6370 392
-module fn fn.wasm sha256:1606888a640a0662f3b6ab2a6998ac1c997791b37b99bd5f2554b6ea7c796f11 1460 kind=1
+module fn fn.wasm sha256:eea2b485580eb005ffbfb13978477b912e494920078a696ad2b2d72599527148 1508 kind=1
 module clo-7e834685c97de395 clo-7e834685c97de395.wasm sha256:70c67250aba0680491e1964a819c01e5b6b381abe2f527414a06d664e3431cb9 462 kind=1 cid=clo-7e834685c97de395 capc=1 argc=1
 module clo-d95ec7379023bc3b clo-d95ec7379023bc3b.wasm sha256:9f286105a183b6d8b37b0747ec007b66bb3ff90840ad6214c49bedc345b1b005 462 kind=1 cid=clo-d95ec7379023bc3b capc=1 argc=1
 leaf fn 0 "keys"
@@ -35,4 +35,4 @@ inline vs.jit-wasm/uni-zipmap-off
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

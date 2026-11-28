@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/free-owned!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:0175f15d4511fe94267d213940b38dd31f5cb91e0185809b1e2519322f9b32f4 600
 module meta meta.wasm sha256:bcefe52b3e10224ca11718b4b950fc30bbf4111720615bef7978e72ac0c2d548 1134 kind=0
-module fn fn.wasm sha256:624abc800bbd9138d221b4b9723444efb625a95ff0ab25c655d68101ff499afd 3692 kind=1 arity=66
+module fn fn.wasm sha256:293f3bd13943d1f37e860776bf3cbb0da5238093fd57218338fd45c7977e097c 3740 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/free-owned!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 22 "eve.deftype-proto.alloc/-sio-free!"
 leaf fn 23 "next"
 inline eve.slab-io/free!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

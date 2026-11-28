@@ -3,7 +3,7 @@ name eve.deftype-proto.data/IRetireDiff--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:d8cbb014155aaa45b05be2c2ce3a8d9507f18e75f9613595a10d6be2d1167ca2 642
 order 1000000
-module fn fn.wasm sha256:391e097ef24e71c06659a1d24081fd7ffd7cddc7abc28415cdabcec2392233ae 2863 kind=1 arity=65
+module fn fn.wasm sha256:61a4a23897488651a9792345de50ae66e2ab6b0d601a4f2104cfbac0ce63639d 2887 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

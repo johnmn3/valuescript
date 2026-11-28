@@ -3,29 +3,19 @@ name clojure.lang.Murmur3/char-units
 source src/clojure/lang/Murmur3.vs
 span sha256:bb159660ce761f538cb7b8e6e6dcf0bd604c929901dfb0f879704ba9253af3ab 502
 order 1000000
-module fn fn.wasm sha256:67466b8feea75caa3deca7b7bab0d85fe994fb48c20300dcbc99301be31d64b1 4608 kind=1 arity=65
-leaf fn 0 "vs.core/prog-h-line-parts"
-leaf fn 1 "clo-3e04c6ec70224e79"
-leaf fn 2 "nth"
-leaf fn 3 "long"
-leaf fn 4 "vs.core/rt-addr"
-leaf fn 5 "vs.core/rt-scan16"
-leaf fn 6 "mmap/u8"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/bw-view"
-leaf fn 9 "int"
-leaf fn 10 "reduced?"
-leaf fn 11 "unreduced"
-leaf fn 12 "vs.core/rt-indexed?"
-leaf fn 13 "count"
-leaf fn 14 "quot"
-leaf fn 15 "conj"
-leaf fn 16 "rem"
-leaf fn 17 "vs.core/rt-range-parts"
-leaf fn 18 "less-than"
-leaf fn 19 "greater-than"
-leaf fn 20 "seq"
-leaf fn 21 "first"
-leaf fn 22 "next"
+module fn fn.wasm sha256:20bfd40fd33e7a3e6225da6b8661293aa7a0b4414c4cc770398abd3c3ee9d66e 1509 kind=1 arity=65
+leaf fn 0 "clo-2e924252fefc42c5"
+leaf fn 1 "identity"
+leaf fn 2 "clo-d2e881efa430d0fb"
+leaf fn 3 "vs.core/prog-h-worker?"
+leaf fn 4 "vs.core/prog--available-processors--0"
+leaf fn 5 "vs.core/prog-h-fold-counted?"
+leaf fn 6 "count"
+leaf fn 7 "less-than"
+leaf fn 8 "clo-a153cdabb8dc40e6"
+leaf fn 9 "clo-0f1f4215a8a17154"
+leaf fn 10 "quot"
+leaf fn 11 "vs.core/split"
+leaf fn 12 "vs.core/prog-h-fold-site"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

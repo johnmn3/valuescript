@@ -12,5 +12,6 @@ vs.analyzer/mx-acc-onto
 vs.analyzer/mx-next-n
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
 vs.macros/defn-core
 vs.reader-host/sym

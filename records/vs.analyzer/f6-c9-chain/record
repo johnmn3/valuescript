@@ -1,29 +1,30 @@
 vs-record 1
 name vs.analyzer/f6-c9-chain
 source src/vs/analyzer.vs
-span sha256:f7657f75a561d5e99a7d39a1a38b829f4c783b2b5f9ab21405088979a3914ea3 1533
-module fn fn.wasm sha256:fba82ee7e9ea5f848e281ce0ba01fc8735ffbc5af156b10af3e31a58496b20f3 3737 kind=1
+span sha256:4dcf9733c8bdff93895d2858f0e4a125ac0aba8f10faf026740ebe78e7a36ce1 2185
+module fn fn.wasm sha256:859dffa7c9ff3209ea6fe9439921506c1e5525e4e70de957e8b512d4f5aae53f 4160 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/f1-view-chain"
 leaf fn 3 "vs.analyzer/f1-step-kind"
-leaf fn 4 "vs.analyzer/make-vector"
-leaf fn 5 "form-count"
-leaf fn 6 "clojure.core"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.analyzer/accumulator-2"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "values-equal"
-leaf fn 12 "comp"
-leaf fn 13 "vs.analyzer/accumulator-3"
-leaf fn 14 "fn"
-leaf fn 15 "vs.analyzer/f1-core-head?"
-leaf fn 16 "fn*"
-leaf fn 17 "vs.analyzer/f1-purity"
-leaf fn 18 "pure"
-leaf fn 19 "vs.analyzer/f1-arg-purity"
-leaf fn 20 "vs.macros/f6-reduced-scan"
+leaf fn 4 "vs.analyzer/f1-step-kind-x"
+leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 6 "form-count"
+leaf fn 7 "clojure.core"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "values-equal"
+leaf fn 13 "comp"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "fn"
+leaf fn 16 "vs.analyzer/f1-core-head?"
+leaf fn 17 "fn*"
+leaf fn 18 "vs.analyzer/f1-purity"
+leaf fn 19 "pure"
+leaf fn 20 "vs.analyzer/f1-arg-purity"
+leaf fn 21 "vs.macros/f6-reduced-scan"
 inline vs.analyzer/f1-step-pure?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185,d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d,57a116925c9a1b7100f278290e8f64e7af96bbf82354dd8f3c47f4da8255c87e,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

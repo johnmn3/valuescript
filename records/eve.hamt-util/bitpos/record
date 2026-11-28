@@ -3,7 +3,7 @@ name eve.hamt-util/bitpos
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:e1f91ed961125927b596f74da08a3105c301b5d07281ad42ae30a8f71eb83068 153
 module meta meta.wasm sha256:07e132d1c977050feef9a07fec086e3f851a8707802b957e22db40d5a73a8b3f 1009 kind=0
-module fn fn.wasm sha256:b7ac58182aa2e6aa55a17ecca825c0863ee17e7dcd276d866f0566e756741834 1801 kind=1 arity=66
+module fn fn.wasm sha256:e7d9d6a30d4655dea4f4eb9668839999b6857af92dd9c7474c9417d9f7b88c37 1838 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/bitpos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/num-long"
 inline eve.hamt-util/mask-hash
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

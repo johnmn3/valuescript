@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/ksr-val-thread
+source src/vs/analyzer.vs
+span sha256:da415dc7272cd369e1bdbf86cb8ca54732a5c813f2a3872f71e6c952267cad17 1111
+module fn fn.wasm sha256:049004c2b503c752d6b112a5f385092274ce9b0756bdf50a5199ee3aa8a150a2 3192 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/ksr-val"
+leaf fn 3 "vs.analyzer/accumulator-2"
+leaf fn 4 "vs.analyzer/make-list"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/ksr-val-seq"
+leaf fn 8 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/ksr-acc-cat
+inline vs.analyzer/ksr-vec-push
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

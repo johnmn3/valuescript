@@ -3,7 +3,7 @@ name eve.map/scan-node-value-sab-ptrs
 source vendor/eve/src/eve/map.cljc
 span sha256:f4cc4ae0d09b1db9908a6746eb8b1d339b06503eb453c58a38ebb98b1af30928 2131
 module meta meta.wasm sha256:e27894367130083f49c683de5e9656baa8425e730833e5ce4ddcf1f4ab0521d7 1101 kind=0
-module fn fn.wasm sha256:29a016e8d2af18f4886392a9f55c1a26c6b253a93f5acd203a6e5a143b0bc587 32786 kind=1 arity=66
+module fn fn.wasm sha256:5b44ea85ec37902d0e95fdaf84f4382244f60431841d55f14be8c77ff180e3bb 32718 kind=1 arity=66
 leaf meta 0 "eve.map/scan-node-value-sab-ptrs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,17 +33,17 @@ leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 6 "eve.map/NODE_TYPE_BITMAP"
 leaf fn 7 "lookup-value"
 leaf fn 8 "=="
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "mmap/load-i32"
-leaf fn 11 "mmap/i32"
-leaf fn 12 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 13 "vs.core/num-long"
-leaf fn 14 "vs.core/num-sub"
-leaf fn 15 "vs.core/num-ulong"
-leaf fn 16 "eve.map/NODE_HEADER_SIZE"
-leaf fn 17 "transient"
-leaf fn 18 "vs.core/num-ge"
-leaf fn 19 "persistent!"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 12 "vs.core/num-long"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-ulong"
+leaf fn 15 "eve.map/NODE_HEADER_SIZE"
+leaf fn 16 "transient"
+leaf fn 17 "vs.core/num-ge"
+leaf fn 18 "persistent!"
+leaf fn 19 "vs.core/num-bnot"
 leaf fn 20 "vs.core/num-le"
 leaf fn 21 "byte-array"
 leaf fn 22 "vs.core/num-lt"
@@ -61,4 +61,4 @@ inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

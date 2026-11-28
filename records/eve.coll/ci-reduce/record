@@ -3,8 +3,8 @@ name eve.coll/ci-reduce
 source vendor/eve/src/eve/coll.cljc
 span sha256:821a165df97e205ae0e4ff190e35acce1b6386c660f6252ac44e68a174a7c23c 612
 module meta meta.wasm sha256:557f6c30306db464aca4779b9d6087e7da5782937c9afbbb931baa93efea0667 881 kind=0
-module fn fn.wasm sha256:6e195e4d7229b400bfb6617e824201335d47887a789b54e515cae70a5b1b7182 1298 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:afa7ca7ea7ad6576ac0071f87cf3e2bbfd4dff86191f179c6fed925b6132f394 1721 kind=1 arity=67
+module fn fn.wasm sha256:6cb676af0ec90efb5fd0318bc73ee9fc661228d5bd7c4b84da2b942b5fa3c78f 1322 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:04cab1526fd34112ba3981a764265e18b2ae67625356c53092582106ea160cf0 1769 kind=1 arity=67
 leaf meta 0 "eve.coll/ci-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn.1 9 "vs.core/num-inc"
 inline eve.core/count
 inline eve.core/nth
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

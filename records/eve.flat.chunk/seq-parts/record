@@ -3,7 +3,7 @@ name eve.flat.chunk/seq-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c26a613831766313d25629eaadbb729f56293878de3bbf369b1cf5ee60f4b196 162
 module meta meta.wasm sha256:36c19c60fc2271b168abaea22a69d9c68b4df5bc00309c5dd4ac4f49e1363000 1033 kind=0
-module fn fn.wasm sha256:29658aad6fbefce0df53c0c4d0811fcb9f8549ca5e45e8f2fd1737286bf968f2 3416 kind=1 arity=66
+module fn fn.wasm sha256:80dc52df50b1a3927ef7f438f9a34853814159e112852e59cf32b9ce1ab3b9b6 3440 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/seq-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 10 "nth"
 leaf fn 11 "vs.core/num-long"
 inline eve.flat-io/varint
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

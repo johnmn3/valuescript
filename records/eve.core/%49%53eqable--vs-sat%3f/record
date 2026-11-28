@@ -3,7 +3,7 @@ name eve.core/ISeqable--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:7f8b1db98bedba9a4bafaa5137bab1597920dd54ca97d0be05123d6888a59788 33
 order 1000000
-module fn fn.wasm sha256:0aabdae5db0d8851649102a33ce0b140e7dafaa7caec66486b36a3e5cd93e23d 2846 kind=1 arity=65
+module fn fn.wasm sha256:8e6ffb05c0305dfcc067fe74e9aa01ff39d92c0422d90d843c1578fb722c5611 2870 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

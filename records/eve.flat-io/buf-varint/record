@@ -3,7 +3,7 @@ name eve.flat-io/buf-varint
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:efb79fa8a1406ce0a4b7b30359ae6b7d95a221b894b2591759a4cd3dbd6b1029 166
 module meta meta.wasm sha256:d854f246c5df2770fe519f5e3cbdb3d6c9fcbb47774cebeabf622887ab1e76af 735 kind=0
-module fn fn.wasm sha256:78cbe3616d3a50c670d649450ba11c25f5d23eaafd672b03cd57b4d2c3d20755 5657 kind=1 arity=66
+module fn fn.wasm sha256:0dc9cf6540cd9c8a54f760b3b6e5cd4f61cc69a6661b61b8f9805134ad77cd5f 5681 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-varint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 19 "vs.core/num-ubyte"
 leaf fn 20 "vs.core/num-bnot"
 inline eve.flat-io/buf-u8
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

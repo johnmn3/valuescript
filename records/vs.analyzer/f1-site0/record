@@ -1,0 +1,61 @@
+vs-record 1
+name vs.analyzer/f1-site0
+source src/vs/analyzer.vs
+span sha256:16d6cb0aa1644fa303ea0e79b9d25491c932f360a326418dc182fae8dbd8b1e8 4497
+module fn fn.wasm sha256:50626f8002bbeb4e356f177959537bbe01e2c48d6d314de3170a65949555ef51 10082 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 ""
+leaf fn 3 "vs.analyzer/f1-why-mode"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "values-equal"
+leaf fn 7 "VS_RUNG"
+leaf fn 8 "System/getenv"
+leaf fn 9 "why"
+leaf fn 10 "reset!"
+leaf fn 11 "reduce"
+leaf fn 12 "vs.analyzer/f1-core-head?"
+leaf fn 13 "transduce"
+leaf fn 14 "vs.analyzer/f1-why?"
+leaf fn 15 "vs.analyzer/f1-walk-q"
+leaf fn 16 "F1-OFF"
+leaf fn 17 "?"
+leaf fn 18 "head"
+leaf fn 19 "println"
+leaf fn 20 "vs.analyzer/f1-view-call?"
+leaf fn 21 "vs.analyzer/f1-view-site"
+leaf fn 22 "vs.analyzer/reader-accum-new"
+leaf fn 23 "greater-than"
+leaf fn 24 "->>"
+leaf fn 25 "vs.analyzer/f1-xthread-form?"
+leaf fn 26 "vs.analyzer/f1-thread-last-expand"
+leaf fn 27 "vs.analyzer/f1-step-kind-x"
+leaf fn 28 "vs.analyzer/make-vector"
+leaf fn 29 "vs.analyzer/accumulator-4"
+leaf fn 30 "vs.analyzer/reader-accum-push"
+leaf fn 31 "take"
+leaf fn 32 "take-nth"
+leaf fn 33 "fn"
+leaf fn 34 "fn*"
+leaf fn 35 "vs.analyzer/f1-purity"
+leaf fn 36 "pure"
+leaf fn 37 "vs.analyzer/f1-arg-purity"
+leaf fn 38 "vs.analyzer/f1-nored-f"
+leaf fn 39 "vs.analyzer/accumulator-6"
+leaf fn 40 "purity"
+leaf fn 41 "comp"
+leaf fn 42 "vs.analyzer/f1-why-step-off!"
+leaf fn 43 "vs.analyzer/accumulator-2"
+leaf fn 44 "identity"
+leaf fn 45 "vs.analyzer/accumulator-1"
+leaf fn 46 "vs.analyzer/f1-why-off!"
+inline vs.analyzer/f1-any-thread-form?
+inline vs.analyzer/f1-fn-name
+inline vs.analyzer/f1-rev
+inline vs.analyzer/f1-step-pure?
+inline vs.analyzer/f1-why-off!
+inline vs.analyzer/f1-why-xs-off!
+inline vs.analyzer/f1-why?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

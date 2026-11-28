@@ -2,7 +2,7 @@ vs-record 1
 name clo-131f18eb6638b7c6
 source src/java/lang/Double.vs
 span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
-module clo-131f18eb6638b7c6 clo-131f18eb6638b7c6.wasm sha256:b4539834739a4d9b4952e04ab9c08ad3d90944c12d9a344823e708b4d2652c62 3366 kind=1 cid=clo-131f18eb6638b7c6 capc=0 argc=1 arity=65
+module clo-131f18eb6638b7c6 clo-131f18eb6638b7c6.wasm sha256:6b2c277278e30a5a3d3e569405b8b33af89753ba50aa27483bc1a22e9f5526d9 3398 kind=1 cid=clo-131f18eb6638b7c6 capc=0 argc=1 arity=65
 leaf clo-131f18eb6638b7c6 0 "string?"
 leaf clo-131f18eb6638b7c6 1 "\x02:vs-type"
 leaf clo-131f18eb6638b7c6 2 "java.lang.NullPointerException"
@@ -41,4 +41,4 @@ leaf clo-131f18eb6638b7c6 34 "vs.core/rt-dbl"
 leaf clo-131f18eb6638b7c6 35 "number?"
 leaf clo-131f18eb6638b7c6 36 "java.lang.Number"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

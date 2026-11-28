@@ -3,7 +3,7 @@ name eve.net.bignum/divmod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:47a3f4f7d567d4c82b9d08feeb0d6c7f8ee85d8f6b9a0ce7e124ded924969dc1 777
 module meta meta.wasm sha256:99227fa47b00701cbe7bea38f3d3abf9c25230abaef89ccb309a20ef2c35ee8b 818 kind=0
-module fn fn.wasm sha256:8f323dd9d9ab1e3be11a7b48f95b963d8efdc5427f9c62bd19dfe30b2a66e228 8333 kind=1 arity=66
+module fn fn.wasm sha256:c88ce0e4ff6fbc91d6b1c3fcb7373667eaee367c115d11265dc4a25e384aeda9 8285 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/divmod"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,13 +32,13 @@ leaf fn 7 "vs.core/num-dec"
 leaf fn 8 "nth"
 leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/num-gt"
-leaf fn 11 "vs.core/num-neg?"
-leaf fn 12 "peek"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "vs.core/num-zero?"
-leaf fn 15 "vs.core/num-quot"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "vs.core/num-add"
+leaf fn 11 "peek"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-zero?"
+leaf fn 14 "vs.core/num-quot"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "vs.core/num-neg?"
 leaf fn 18 "vector?"
 leaf fn 19 "into"
 leaf fn 20 "vec"
@@ -65,4 +65,4 @@ inline eve.net.bignum/norm
 inline eve.net.bignum/shl1
 inline eve.net.bignum/sub
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

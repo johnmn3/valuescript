@@ -3,7 +3,7 @@ name java.util.Arrays/copyOf
 source src/java/util/Arrays.vs
 span sha256:9a97bb76c79078132da4ac444a178cba088fe0461df870e8d29d3319b3a285ce 399
 order 1000000
-module fn fn.wasm sha256:d226cbfbb1f37181d2b104271362d8d88fa90ddba413414b4dd67080aa3253b9 1534 kind=1 arity=66
+module fn fn.wasm sha256:60104a73e224b2e6d87c5e738781e700d627f531c994936c64160c259f740408 1566 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -29,4 +29,4 @@ leaf fn 21 "aset"
 leaf fn 22 "next"
 leaf fn 23 "vs.core/rt-drop-own"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

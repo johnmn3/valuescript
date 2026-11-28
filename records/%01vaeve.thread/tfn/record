@@ -3,7 +3,7 @@ name vaeve.thread/tfn
 source vendor/eve/src/eve/thread.cljc
 span sha256:5f7807408b9ef410e43ee120ccd9c17bce03ab4b1930515a541dfc19c64816d8 371
 order 1
-module fn fn.wasm sha256:2ff8e418f7f086eb20a677ebeb60ef21d2b112d8307357523fb6e05b86b73c3f 908 kind=1 arity=68
+module fn fn.wasm sha256:764768d549d216e39e3d058b76d0cc2d6bc66f4fd4ff69f3a06b0e0d819d1f0c 948 kind=1 arity=68
 leaf fn 0 "eve.thread/free-locals"
 leaf fn 1 "\x01eve.thread.task\x00->Tfn"
 leaf fn 2 "list"
@@ -16,4 +16,4 @@ leaf fn 8 "lookup-value"
 leaf fn 9 "apply"
 leaf fn 10 "eve.thread/qualify"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

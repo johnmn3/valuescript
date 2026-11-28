@@ -3,7 +3,7 @@ name eve.retire/hamt-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:6fcac58a9eebb8bbc6302b347dec906d291d0d021d7356c0f32e0d5648cdb5d1 1996
 module meta meta.wasm sha256:5dca8528c1de61af06b65613f77798edd904d8d544ef67a8a5c050c77ba3d29a 1083 kind=0
-module fn fn.wasm sha256:8b9f9beca4a5e7415c8cc2f789863f63926341c8647ec1bcb72bf4cb18abe4bf 55346 kind=1 arity=67
+module fn fn.wasm sha256:f3b750a05ce95ec2c44200b79c1b9f2feacba5e82f93cf50d53b63f8664b3cfe 55279 kind=1 arity=67
 leaf meta 0 "eve.retire/hamt-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,10 +30,10 @@ leaf fn 3 "vs.core/num-add"
 leaf fn 4 "mmap/u8"
 leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 6 "=="
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "mmap/i32"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "vs.core/num-long"
 leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/num-ulong"
@@ -54,4 +54,4 @@ inline eve.retire/u32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

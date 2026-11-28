@@ -3,7 +3,7 @@ name eve.atom/scalar-leaf?
 source vendor/eve/src/eve/atom.cljc
 span sha256:a2089838c43c6a645a8630796cdacfde935fb4fafbb803149981acdfcb3d9f76 1777
 module meta meta.wasm sha256:85445246105261c9c8bc437254cb548cdc2eb688760bca2ee006639fb39559db 2126 kind=0
-module fn fn.wasm sha256:ba97cfa16b6d0d4dfa2186ed9547db8e98eed21dca1019eb01f542f1f2e7e025 7329 kind=1 arity=65
+module fn fn.wasm sha256:38c908ea1f696f135d4082e63e3dca1f71752c7bab428c3ebd8dfa3eab1d339a 7521 kind=1 arity=65
 leaf meta 0 "eve.atom/scalar-leaf?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn 20 "java.util/UUID"
 leaf fn 21 "boolean"
 inline vs.interop/instance-of?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

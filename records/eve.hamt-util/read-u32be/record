@@ -3,7 +3,7 @@ name eve.hamt-util/read-u32be
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:935a390b4c31c4deb2d743362e6e19ee441c0d8fe2e199a8c619877d2cdd423e 152
 module meta meta.wasm sha256:f89654be7516ae89ffbdab5c7feef82a6cc0d073bf76e59f4959b5f6428c527f 803 kind=0
-module fn fn.wasm sha256:ae2aa4f0fc28c39efb23807144711b9b368b8a2103be9d75bcf26be8decade17 5681 kind=1 arity=66
+module fn fn.wasm sha256:4b71a2df9970d5607d7ab97c3657588b9cf65ca6e16f4d2694eef7f5da40d7ee 6270 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/read-u32be"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 6 "vs.core/num-long"
 leaf fn 7 "vs.core/num-double"
 inline eve.hamt-util/ubyte
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-5ab23b0c4397efe1
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
+module clo-5ab23b0c4397efe1 clo-5ab23b0c4397efe1.wasm sha256:67b17e60f7670ed10f120f18253ba28383bc90471b0ea693239ae1b3a7183a2b 1528 kind=1 cid=clo-5ab23b0c4397efe1 capc=1 argc=2 arity=67
+leaf clo-5ab23b0c4397efe1 0 "vs.core/char-count"
+leaf clo-5ab23b0c4397efe1 1 "vs.core/rt-lng-bits"
+leaf clo-5ab23b0c4397efe1 2 "nth"
+leaf clo-5ab23b0c4397efe1 3 "reduced?"
+leaf clo-5ab23b0c4397efe1 4 "vs.core/num-inc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

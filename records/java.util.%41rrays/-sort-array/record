@@ -3,8 +3,8 @@ name java.util.Arrays/-sort-array
 source src/java/util/Arrays.vs
 span sha256:2a2ef8a1ef64cd2964a3678f9ea3d4b716511f535e4a8a050067e68a9558efac 363
 order 1000000
-module fn fn.wasm sha256:8624cbcbdf24b992782a5a32710f2c14eba58c4d5db828d434368bb0cc2ec96b 1605 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:296aa7535c4c5e83c7496a7663254d97a1200434eb211a49d6b16aa4ed96f183 2262 kind=1 arity=68
+module fn fn.wasm sha256:8bec357980af335d88e8899e7e846c83d05c63acb7f6d8d9370ce5421913a785 1629 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:ab507b88441bae83d51f1c09f5da9037f13834163b0c9294433e7d9b0162c3d1 2286 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -57,4 +57,4 @@ leaf fn.1 27 "second"
 leaf fn.1 28 "aset"
 leaf fn.1 29 "next"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.thread/=>>-step
 source vendor/eve/src/eve/thread.cljc
 span sha256:8dd738f648e441fa4703f931d02323a9c93c5a757ff4114a75f734e3a497a60f 1305
 module meta meta.wasm sha256:0e757f8083faaff01bdd3a5c399859522b5b4dab375d043eb7c693faa31e0ec9 971 kind=0
-module fn fn.wasm sha256:d8e7e10bbf64e2b78b6ae813b5ddef9c527606fa3e6145aa00fca3ccba960348 2163 kind=1 arity=65
+module fn fn.wasm sha256:f639f1235bd218ace932058c0d293abde17639fee5b49f2eeecad7b2092c9476 2283 kind=1 arity=65
 leaf meta 0 "eve.thread/=>>-step"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,4 +68,4 @@ leaf fn 40 "str"
 leaf fn 41 "vs.core/prog-h-throwable"
 leaf fn 42 "throw-error"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

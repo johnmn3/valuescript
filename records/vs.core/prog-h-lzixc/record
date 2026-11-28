@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzixc
 source src/vs/core.vs
 span sha256:109c625bc2624824473ff90ecb9ee5078c5c98f76d02f7cef7e227a40c100ba8 556
-module fn fn.wasm sha256:11a80966f93884e7d6f88170856917fe0234cb33d752f01bfd227468a9e210dc 2590 kind=1
+module fn fn.wasm sha256:711c5dd3ee1b311dbac60d57ecf2ca5e8bfb58fe404db040d1b98ec3329c876b 2614 kind=1
 module clo-a8b29497217ec599 clo-a8b29497217ec599.wasm sha256:1a5ad5cc8876eaac1a3487c5ccdd9f3148319b4f7b9e05f2d8a95083018e647a 357 kind=1 cid=clo-a8b29497217ec599 capc=4 argc=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "identity"
@@ -16,4 +16,4 @@ leaf clo-a8b29497217ec599 0 "vs.core/prog-h-lzixc"
 inline vs.core/prog-h-lzcc
 inline vs.core/prog-h-lzccs
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

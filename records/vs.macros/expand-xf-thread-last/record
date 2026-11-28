@@ -2,11 +2,11 @@ vs-record 1
 name vs.macros/expand-xf-thread-last
 source src/vs/macros.vs
 span sha256:cc2768dd5119bf66ef5b2c256ad999400248d627ba375653f1155d63fdbee5e0 96
-module fn fn.wasm sha256:2224839f43588bcda2d69edca8526f05ab68f9a9a300675a8a41785a6e5ff02d 641 kind=1
+module fn fn.wasm sha256:51436d413d2a52d4de5856a68393627ec9de771bddece4b3679c499446c6deeb 665 kind=1
 leaf fn 0 "vs.macros/transducify-thread"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-fnth"
 leaf fn 3 "vs.macros/path-step"
 inline vs.macros/path-thread
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

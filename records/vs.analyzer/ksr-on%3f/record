@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ksr-on?
+source src/vs/analyzer.vs
+span sha256:9c056961095ba858501fce777962debf64b5823dd26a667477c8c3aca9e374a7 183
+module fn fn.wasm sha256:d2aa518389f2b95063f483c27fbecde8616dee467053be1da97379108545a245 691 kind=1
+leaf fn 0 "vs.analyzer/ksr-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_KSR"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

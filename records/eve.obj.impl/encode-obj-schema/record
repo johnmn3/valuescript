@@ -3,7 +3,7 @@ name eve.obj.impl/encode-obj-schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:69a43e6c06276280bded5dd019bdab16fabdf5802faacff9291adb7639c49317 757
 module meta meta.wasm sha256:a1d5ea6cc492691b417fbdaa967878b270158473d964416c221686022b82c008 921 kind=0
-module fn fn.wasm sha256:54c30a6c4c521edb97113a3d6699990b26944d971fc20e49cb1cc37a55f38a29 2526 kind=1 arity=65
+module fn fn.wasm sha256:c5c7aaa009de51e833049c615bbb6e2b0064c6793b2258dfe3694894eefdb313 2563 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/encode-obj-schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 inline eve.obj.impl/align-offset
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

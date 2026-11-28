@@ -2,7 +2,7 @@ vs-record 1
 name clo-d05fc61497d75ea8
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
-module clo-d05fc61497d75ea8 clo-d05fc61497d75ea8.wasm sha256:a44fbcb137b6fa6687fd97bfc1289d14e27c334bdd56f9ed6927e99a33ac7b11 4229 kind=1 cid=clo-d05fc61497d75ea8 capc=0 argc=3 arity=67
+module clo-d05fc61497d75ea8 clo-d05fc61497d75ea8.wasm sha256:079f6541301e0463cae118b0046e5be199107f4b118ff677da58163bc9c43162 4253 kind=1 cid=clo-d05fc61497d75ea8 capc=0 argc=3 arity=67
 leaf clo-d05fc61497d75ea8 0 "\x02:vs-lay--1479808203"
 leaf clo-d05fc61497d75ea8 1 "vs.core/rt-slot-ref"
 leaf clo-d05fc61497d75ea8 2 "\x02:e"
@@ -69,4 +69,4 @@ leaf clo-d05fc61497d75ea8 62 "\x02:message"
 leaf clo-d05fc61497d75ea8 63 "\x02:eve.thread/failed"
 leaf clo-d05fc61497d75ea8 64 "assoc"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,36 +1,64 @@
 vs-record 1
 name vs.macros/-f1-body
 source src/vs/macros.vs
-span sha256:e2508496f63dc6672524fadb255e0c0fa3876fdfd8cf15ee3b6a30025dc25c41 1423
-module fn fn.wasm sha256:3ed2b59f37d72c78a5e743d7fbdfda5fa73f48131d4da51d9bff299b29f3ee5a 10961 kind=1
+span sha256:bca4eead8aa231c58140caceda8dcfc712ba4f579021b7b1afb03121ab823e67 4083
+module fn fn.wasm sha256:d1ade4cb5d1f1b6c0e4839e810e070cf16363299411c41ffaf36cbd551b6baae 21268 kind=1
+module clo-41bc68605228fc2b clo-41bc68605228fc2b.wasm sha256:06ead97899f5a41008d537787275b5097eced0801f147818593af7d7293652d7 462 kind=1 cid=clo-41bc68605228fc2b capc=3 argc=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-f1-expand"
-leaf fn 3 "vs.kernel-collections/reader_accum_new"
-leaf fn 4 "vs.kernel-collections/reader_accum_push"
-leaf fn 5 "vs.form-runtime/isVector"
-leaf fn 6 "vs.form-runtime/isList"
-leaf fn 7 "vs.form-runtime/makeVector"
-leaf fn 8 "vs.macros/-f1-apply"
-leaf fn 9 "recur"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 2 "vs.macros/-f1-flag"
+leaf fn 3 "identity"
+leaf fn 4 "vs.macros/-f1-expand"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.macros/-f1-apply"
+leaf fn 11 "vs.macros/-f1-recur"
 leaf fn 12 "y"
 leaf fn 13 "__f"
 leaf fn 14 "_"
 leaf fn 15 "str"
-leaf fn 16 "map"
-leaf fn 17 "vs.macros/-strict-eq"
-leaf fn 18 "let"
-leaf fn 19 "vs.macros/-f1-body"
-leaf fn 20 "filter"
-leaf fn 21 "if"
-leaf fn 22 "remove"
-leaf fn 23 "nil?"
-leaf fn 24 "clojure.core"
-leaf fn 25 "a"
-leaf fn 26 "reduced?"
-leaf fn 27 "unreduced"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "vs.macros/-f1-st-pos"
+leaf fn 18 "vs.macros/-f1-svs"
+leaf fn 19 "inc"
+leaf fn 20 "vs.form-runtime/makeList"
+leaf fn 21 "vs.macros/-f1-sv-set"
+leaf fn 22 "map"
+leaf fn 23 "vs.macros/-strict-eq"
+leaf fn 24 "let"
+leaf fn 25 "vs.macros/-f1-body"
+leaf fn 26 "filter"
+leaf fn 27 "if"
+leaf fn 28 "remove"
+leaf fn 29 "take-while"
+leaf fn 30 "vs.macros/-f1-exit"
+leaf fn 31 "take"
+leaf fn 32 "take-nth"
+leaf fn 33 "="
+leaf fn 34 "rem"
+leaf fn 35 "clojure.core"
+leaf fn 36 "mapcat"
+leaf fn 37 "ys"
+leaf fn 38 "ac"
+leaf fn 39 "loop"
+leaf fn 40 "seq"
+leaf fn 41 "first"
+leaf fn 42 "next"
+leaf fn 43 "map-indexed"
+leaf fn 44 "nil?"
+leaf fn 45 "a"
+leaf fn 46 "clo-41bc68605228fc2b"
+leaf fn 47 "vs.macros/-f1-nored?"
+leaf fn 48 "reduced?"
+leaf fn 49 "unreduced"
+leaf fn 50 "vs.macros/-list2"
+leaf fn 51 "vs.macros/-list4"
+leaf fn 52 "vs.macros/-list3"
+leaf fn 53 "vs.macros/-sym"
+leaf clo-41bc68605228fc2b 0 "vs.macros/-f1-recur"
 inline vs.macros/-core-sym
 inline vs.macros/-f1-t
 inline vs.macros/-f1-tj
@@ -41,5 +69,6 @@ inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec1
 inline vs.macros/-vec2
+inline vs.macros/-vec4
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

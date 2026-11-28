@@ -3,7 +3,7 @@ name eve.map/kv-pos-and-size
 source vendor/eve/src/eve/map.cljc
 span sha256:02ef8f04a9aab2a18d438c9b51e5f0e25c920b03d54de47ca01fa048d36d1cc3 362
 module meta meta.wasm sha256:055d0b3d50a75df98dcf4833dd9f08f99f2a14ec1d538393208ae052e98995f5 964 kind=0
-module fn fn.wasm sha256:8f76bf969414bf6ee4f3e4a5c9c1d1c0d465d90dbf55a03b7c94bc32aa77019c 6316 kind=1 arity=69
+module fn fn.wasm sha256:fcdcbd2dc016cbdb36892b7b5bc4ce2020d04b1459bc2d18cd0f4d424138b985 6449 kind=1 arity=69
 leaf meta 0 "eve.map/kv-pos-and-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 10 "vs.core/num-inc"
 inline eve.map/kv-data-start-off
 inline eve.map/skip-kv-at
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,56 @@
+From 0cd202359a1c14d5968a659fe087f14723e5aef7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 27 Nov 2026 03:35:52 +0000
+Subject: [PATCH 02/11] U1b step 7 (toolchain): vs.toolchain.validate's check
+ takes a binary
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+check (and valid?) take a module as a binary or a byte string; a binary is read through ONE string view
+(rt-bin-str, one copy: no binary sub-range row yet), then every byte as before. Inlined, not wasm/view, so the
+validator keeps no dependency on the reader.
+
+Byte-equality probe (old check over `slurp`, HEAD's file under another ns; new check over `slurp-bytes`): the
+verdict of all 262 modules — every toolchain/fixtures *.wasm (the linktools hand-built refusals, probes, names
+cases, oracle streams' modules, templates) and the kernel's core, runtime, kernel, kernel-k1, vs_kernel,
+field_bn254 — 169 valid, 93 refused, each reason and offset equal:
+  old bd7d2a79facf674e6dd9f88e6d4a858387fed10dffbf2208a9ea0e18c04bf474
+  new bd7d2a79facf674e6dd9f88e6d4a858387fed10dffbf2208a9ea0e18c04bf474
+toolchain_linktools_test: PASS (VS-TEST: files=1 pass=1 fail=0 walled=0), its binary assertions included (the
+test commit that follows).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018km5WuEFEJLfce8ejgR1wK
+---
+ src/vs/toolchain/validate.vs | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/src/vs/toolchain/validate.vs b/src/vs/toolchain/validate.vs
+index 4919971cde..25d7d1d81d 100644
+--- a/src/vs/toolchain/validate.vs
++++ b/src/vs/toolchain/validate.vs
+@@ -978,10 +978,11 @@
+               (recur end t))))))
+ 
+ (defn check
+-  "nil when the bytes s are a valid module, else the reason (a string naming the defect and its offset)"
+-  [s]
++  "nil when the bytes b are a valid module, else the reason (a string naming the defect and its offset). b is a binary
++   or a byte string: a binary is read through ONE string view (rt-bin-str, one copy: no binary sub-range row yet)"
++  [b]
+   (try
+-    (let [n (count s)]
++    (let [s (if (binary? b) (vs.core/rt-bin-str b) b) n (count s)]
+       (when (< n 4) (bad "unable to read the magic" 0))
+       (when-not (and (= (.charCodeAt s 0) 0) (= (.charCodeAt s 1) 0x61) (= (.charCodeAt s 2) 0x73) (= (.charCodeAt s 3) 0x6d))
+         (bad "bad magic value" 4))
+@@ -1009,4 +1010,4 @@
+         nil))
+     (catch Exception e (str (ex-message e) " at " (:at (ex-data e))))))
+ 
+-(defn valid? "whether the bytes s are a valid module" [s] (nil? (check s)))
++(defn valid? "whether the bytes b (a binary or a byte string) are a valid module" [b] (nil? (check b)))
+-- 
+2.43.0
+

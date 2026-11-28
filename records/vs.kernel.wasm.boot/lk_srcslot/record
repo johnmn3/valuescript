@@ -5,4 +5,4 @@ span sha256:1c097c08628f47522944c62f6c0c6325eb687c3667240b96d3b120b70f666107 612
 module kbody k1.body sha256:54a66249f1d5905f8358991b2331c9ebbba7ec57ebc53b64a3e0dc313cafd8f7 92 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 6452f0b0b07e20c3c308471ec59718da7ccbde10ead7392d56b084e43da18e2f

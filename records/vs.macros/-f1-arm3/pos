@@ -1,32 +1,38 @@
 == fn
 vs-pos 1 relative
-b0+44 2 2 11 2 23
-b0+54 2 2 3 7 27
-b0+56 2 2 26 2 39 vs.macros/-f1-t
-b0+78 2 2 3 7 27
-b0+80 2 2 44 2 59 vs.macros/-f1-t
-b0+102 2 2 3 7 27
-b0+104 2 2 62 2 75 vs.macros/-f1-t
-b0+126 2 2 3 7 27
-b0+128 2 3 13 3 26 vs.macros/-sym
-b0+138 2 3 5 7 26 vs.macros/-list3
-b0+141 2 3 44 3 61 vs.macros/-core-sym
-b0+149 2 3 36 3 64 vs.macros/-list2
-b0+566 2 3 27 3 74 vs.macros/-vec4
-b0+995 2 3 5 7 26 vs.macros/-list3
-b0+998 2 4 21 4 32 vs.macros/-sym
-b0+1008 2 4 13 7 25 vs.macros/-list4
-b0+1010 2 5 29 5 41 vs.macros/-sym
-b0+1020 2 5 21 6 81 vs.macros/-list3
-b0+1022 2 5 59 5 78 vs.macros/-core-sym
-b0+1030 2 5 51 5 81 vs.macros/-list2
-b0+1447 2 5 42 5 82 vs.macros/-vec2
-b0+1864 2 5 21 6 81 vs.macros/-list3
-b0+1866 2 6 29 6 80
-b0+1876 2 6 58 6 76 vs.macros/-core-sym
-b0+1884 2 6 50 6 79 vs.macros/-list2
-b0+2301 2 6 29 6 80
-b0+2305 2 5 21 6 81 vs.macros/-list3
-b0+2728 2 4 13 7 25 vs.macros/-list4
-b0+3177 2 3 5 7 26 vs.macros/-list3
-b0+3630 0 0 0 0 0
+b0+40 2 2 11 2 23
+b0+50 2 2 3 8 41
+b0+52 2 2 26 2 39 vs.macros/-f1-t
+b0+74 2 2 3 8 41
+b0+76 2 2 44 2 59 vs.macros/-f1-t
+b0+98 2 2 3 8 41
+b0+100 2 2 62 2 75 vs.macros/-f1-t
+b0+122 2 2 3 8 41
+b0+124 2 3 13 3 26 vs.macros/-sym
+b0+134 2 3 5 8 40 vs.macros/-list3
+b0+136 2 3 27 3 78
+b0+140 2 3 48 3 65 vs.macros/-core-sym
+b0+148 2 3 40 3 68 vs.macros/-list2
+b0+591 2 3 27 3 78
+b0+599 2 3 5 8 40 vs.macros/-list3
+b0+601 2 4 21 4 32 vs.macros/-sym
+b0+611 2 4 13 8 39 vs.macros/-list4
+b0+613 2 5 21 7 49
+b0+615 2 5 42 5 54 vs.macros/-sym
+b0+625 2 5 34 6 94 vs.macros/-list3
+b0+627 2 5 72 5 91 vs.macros/-core-sym
+b0+635 2 5 64 5 94 vs.macros/-list2
+b0+1078 2 5 55 5 95 vs.macros/-vec2
+b0+1521 2 5 34 6 94 vs.macros/-list3
+b0+1523 2 6 42 6 93
+b0+1533 2 6 71 6 89 vs.macros/-core-sym
+b0+1541 2 6 63 6 92 vs.macros/-list2
+b0+1984 2 6 42 6 93
+b0+1988 2 5 34 6 94 vs.macros/-list3
+b0+2437 2 7 31 7 48
+b0+2445 2 5 21 7 49
+b0+2449 2 4 13 8 39 vs.macros/-list4
+b0+2451 2 8 21 8 38
+b0+2459 2 4 13 8 39 vs.macros/-list4
+b0+2914 2 3 5 8 40 vs.macros/-list3
+b0+3384 0 0 0 0 0

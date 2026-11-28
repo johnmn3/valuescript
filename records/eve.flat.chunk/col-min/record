@@ -3,14 +3,14 @@ name eve.flat.chunk/col-min
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
 order 1000000
-module fn fn.wasm sha256:699e98e834829701128dc77bcab94d548a95253fafe8992ff3a1f8447f75cb16 678 kind=1 arity=65
+module fn fn.wasm sha256:6549b515124720f19c70e2e8bfd03710f64b84e6a4254a058633cab5eb35761d 729 kind=1 arity=65
 leaf fn 0 "identity"
 leaf fn 1 "vs.core/num-min"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-long"
 leaf fn 4 "map"
 leaf fn 5 "\x02:vs.fold/none"
-leaf fn 6 "clo-7f2a5b063aa3192c"
+leaf fn 6 "clo-39331bea16a44427"
 leaf fn 7 "vs.core/prog-h-c9-site"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

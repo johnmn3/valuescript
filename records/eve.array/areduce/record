@@ -3,7 +3,7 @@ name eve.array/areduce
 source vendor/eve/src/eve/array.cljc
 span sha256:812f440d5637ddaf243d03bac192747840e3d27dffcf8f7e27bece2d72d7383b 386
 module meta meta.wasm sha256:1ce242e1971af34ae1b96062901f0fdbda6ab5fe3d7602998206469ae7b9c2ff 991 kind=0
-module fn fn.wasm sha256:902f542b78cc1e96f728b7309c038a410a951b4c2061ccee2c7d8a8b078de95c 2436 kind=1 arity=67
+module fn fn.wasm sha256:9e663e4024f810056c8cf1078325429685e2ba505a877b9c5a22af658ff604f0 2484 kind=1 arity=67
 leaf meta 0 "eve.array/areduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 18 "vs.core/num-inc"
 inline eve.array/aget
 inline eve.core/count
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name java.util.Collections/reverse
 source src/java/util/Collections.vs
 span sha256:8a7e763141483310206acb236365ebc10a3c2b05952a18cab4da548a1d98a412 71
 order 1000000
-module fn fn.wasm sha256:d3bf31036625dcb78220e0cb2b43065bb830084ab54deba18ff8d08dfa3b7c80 3657 kind=1 arity=65
+module fn fn.wasm sha256:9f697a416a06ca5eb638294dba3d7b6543589500fd6ac6230be693f023acf917 3681 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -41,4 +41,4 @@ leaf fn 33 "first"
 leaf fn 34 "second"
 leaf fn 35 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

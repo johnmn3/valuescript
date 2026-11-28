@@ -3,7 +3,7 @@ name eve.tally/forget-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
 module meta meta.wasm sha256:8d899b7476d136f0cbe973b4b62db390598a98e7c68120fa0ce457ea4f452e32 946 kind=0
-module fn fn.wasm sha256:b80a6e702e1784eb87f1dbdeee50ba1c80883b63e1c950c6f9d431aae1a85ce3 6483 kind=1 arity=66
+module fn fn.wasm sha256:f37383bdb4c2b1613be144ae24c012b0533dfc62ddddccdb9e5d89185407f445 6531 kind=1 arity=66
 leaf meta 0 "eve.tally/forget-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -94,4 +94,4 @@ leaf fn 69 "try-runtime"
 inline eve.deftype-proto.alloc/domain-root
 inline eve.host/lock!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

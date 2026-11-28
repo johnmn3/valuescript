@@ -3,7 +3,7 @@ name java.lang.Object/hex
 source src/java/lang/Object.vs
 span sha256:1796493ec34efe6b124dda42dd5b716c00d512015fabcfca3191fb02f55235a7 228
 order 1000000
-module fn fn.wasm sha256:af23c141ef44596c1fc43522faca6eadbf8b934c9ee27b89f02a7332b53104d7 926 kind=1 arity=65
+module fn fn.wasm sha256:eaf9a67616e29ddcfb66e18f34a5d42550b098b0ba438cd4164a57af698f2cb5 963 kind=1 arity=65
 leaf fn 0 "list"
 leaf fn 1 "quot"
 leaf fn 2 "0123456789abcdef"
@@ -14,4 +14,4 @@ leaf fn 6 "str"
 leaf fn 7 "lookup-value"
 leaf fn 8 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

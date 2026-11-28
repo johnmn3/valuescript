@@ -5,7 +5,7 @@ span sha256:0c7e7ba89f8e72703d349f30a663fa0a78913a188d73cb4aa719a1d705cbf23c 231
 module meta meta.wasm sha256:daf10a7ff986d3dc6f9d49dd3e887e1cbaa666b527d1fe89507317ec8fc3dc0e 1293 kind=0
 module value value.wasm sha256:425ef4397f51b2f46b79b6ce7b5dd3232b51855953e7532795e7609b40cedba0 473 kind=2
 module meta.1 meta.1.wasm sha256:f89194418aff7b690002d7892505a0acf31096d084eaca44dd792387677c918f 694 kind=0
-module fn fn.wasm sha256:1da945f70a205386aac7ef944060880df411a13b9f2f52f0db31aa206257e67a 71925 kind=1 arity=67
+module fn fn.wasm sha256:2ba211ff5c88276fa382dc542668de77e5de9efe58ff3861654673fd95f8429d 66481 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/col-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -85,32 +85,30 @@ leaf fn 38 "mmap/i64!"
 leaf fn 39 "mmap/f64"
 leaf fn 40 "\x02:syms"
 leaf fn 41 "nth"
-leaf fn 42 "vs.core/num-lt"
-leaf fn 43 "mmap/bytes"
-leaf fn 44 "\x02:wide?"
-leaf fn 45 "vs.core/num-ulong"
-leaf fn 46 "eve.flat.chunk/read-value"
-leaf fn 47 "\x02:batch-off"
-leaf fn 48 "eve.flat.chunk/row-handle"
-leaf fn 49 "\x02:width"
-leaf fn 50 "\x02:base"
-leaf fn 51 "java.lang.IllegalArgumentException"
-leaf fn 52 "No matching clause: "
-leaf fn 53 "cons"
-leaf fn 54 "seq-rest"
-leaf fn 55 "vs.interop/java-str"
-leaf fn 56 "vs.core/prog-h-throwable"
-leaf fn 57 "throw-error"
-leaf fn 58 "\x02:ends"
-leaf fn 59 "\x02:runs"
-leaf fn 60 "vs.core/num-dec"
-leaf fn 61 "=="
-leaf fn 62 "vs.core/num-gt"
-leaf fn 63 "\x02:values-col"
-leaf fn 64 "eve.flat.chunk/col-at"
-leaf fn 65 "flat chunk: unknown column kind"
-leaf fn 66 "vs.core/rt-kvmap-own"
-leaf fn 67 "ex-info"
+leaf fn 42 "mmap/bytes"
+leaf fn 43 "\x02:wide?"
+leaf fn 44 "vs.core/num-ulong"
+leaf fn 45 "eve.flat.chunk/read-value"
+leaf fn 46 "\x02:batch-off"
+leaf fn 47 "eve.flat.chunk/row-handle"
+leaf fn 48 "\x02:width"
+leaf fn 49 "\x02:base"
+leaf fn 50 "java.lang.IllegalArgumentException"
+leaf fn 51 "No matching clause: "
+leaf fn 52 "cons"
+leaf fn 53 "seq-rest"
+leaf fn 54 "vs.interop/java-str"
+leaf fn 55 "vs.core/prog-h-throwable"
+leaf fn 56 "throw-error"
+leaf fn 57 "\x02:ends"
+leaf fn 58 "\x02:runs"
+leaf fn 59 "vs.core/num-dec"
+leaf fn 60 "=="
+leaf fn 61 "\x02:values-col"
+leaf fn 62 "eve.flat.chunk/col-at"
+leaf fn 63 "flat chunk: unknown column kind"
+leaf fn 64 "vs.core/rt-kvmap-own"
+leaf fn 65 "ex-info"
 inline eve.flat-io/f32
 inline eve.flat-io/f64
 inline eve.flat-io/i32
@@ -125,4 +123,4 @@ inline eve.flat.chunk/i64->host
 inline eve.flat.chunk/i64-add
 inline eve.flat.chunk/off-at
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

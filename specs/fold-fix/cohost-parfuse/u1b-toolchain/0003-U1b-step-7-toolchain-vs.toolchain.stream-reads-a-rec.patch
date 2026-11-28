@@ -1,0 +1,61 @@
+From be9207c07c2e7cf2204fde97ddf875b55a5fa828 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 27 Nov 2026 03:35:53 +0000
+Subject: [PATCH 03/11] U1b step 7 (toolchain): vs.toolchain.stream reads a
+ record stream given as a binary; file-size by slurp-bytes
+
+read-stream takes a binary or a byte string; a binary is read through ONE string view (no binary sub-range row
+yet) and :bytes is that view, so record-name, leaf-text and the comparisons are unchanged. file-size counts the
+file's bytes as a binary (count of a binary is its byte count).
+
+Byte-equality probe (old read-stream over `slurp` vs new over `slurp-bytes`; every table field, the view's sha256,
+file-size) over the nine all.rec of toolchain/fixtures/linktools/oracle; file-size of a missing file -1 both:
+  old 9a74a7283ec7b08c53b0820f445989eb011093191c8c884d01d0c867c7ec1a8c
+  new 9a74a7283ec7b08c53b0820f445989eb011093191c8c884d01d0c867c7ec1a8c
+toolchain_linktools_test: PASS (files=1 pass=1 fail=0 walled=0).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018km5WuEFEJLfce8ejgR1wK
+---
+ src/vs/toolchain/stream.vs | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/src/vs/toolchain/stream.vs b/src/vs/toolchain/stream.vs
+index a10c80c1d0..b78a38ad29 100644
+--- a/src/vs/toolchain/stream.vs
++++ b/src/vs/toolchain/stream.vs
+@@ -7,7 +7,8 @@
+      2  a closure table: count; each a cid (length, bytes) and two LEB128s.
+    Records are numbered in stream order (k), and record k's module is `m<k>.wasm` beside the stream. Every per-record
+    and per-leaf field is an int array: a generation's stream holds thousands of records (vs/toolchain/README.md,
+-   \"Memory\")." {:vs/lang true}
++   \"Memory\"). A stream is taken as a binary (the core's value) or a byte string; a binary is read through ONE string
++   view (rt-bin-str, one copy: the core has no binary sub-range row yet), and :bytes is that view." {:vs/lang true}
+   (:require [vs.toolchain.wasm :as wasm]))
+ 
+ (defn- skip-leaves [b p n]
+@@ -30,11 +31,12 @@
+           :else -1)))
+ 
+ (defn read-stream
+-  "the bytes of a record stream -> {:bytes :records n :leaves n :form :kind :name-at :name-end :module-len (per record)
++  "the bytes of a record stream (a binary or a byte string) -> {:bytes (the view) :records n :leaves n :form :kind :name-at :name-end :module-len (per record)
+    :leaf-from (record k's leaves are [(aget leaf-from k), (aget leaf-from (+ k 1))) :leaf-addr :leaf-at :leaf-end (per
+    leaf)}, or {:bad-tag t :at p} at the first entry whose tag is none of 0, 1, 2"
+-  [b]
+-  (let [n (count b)
++  [x]
++  (let [b (if (binary? x) (vs.core/rt-bin-str x) x)
++        n (count b)
+         counts (loop [p 0 nr 0 nl 0]
+                  (if (>= p n)
+                    [nr nl]
+@@ -124,4 +126,4 @@
+ (defn file-size
+   "the byte count of the file at path, -1 when it cannot be read"
+   [path]
+-  (try (count (slurp path)) (catch Exception e -1)))
++  (try (count (slurp-bytes path)) (catch Exception e -1)))
+-- 
+2.43.0
+

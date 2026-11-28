@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/sync-jvm-touched-classes!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:329d89bb2d61052b9b759517d303bc1c7012cba63ebf20eb902b8bf66bc344b7 1037
 module meta meta.wasm sha256:9d5cf766cbe42b8e696297cefaff629fc30f19f50e706e46686166a80b4f33de 1273 kind=0
-module fn fn.wasm sha256:772d210a4e6921fd3304fd68d8f6307018addf17d87cee46323aefb1b81a9b33 10419 kind=1 arity=66
+module fn fn.wasm sha256:d73a1bdc7581cfa3b8d9841d71c2a4bcf23c143b21f8c9ca5a4a13a843de74c4 10563 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/sync-jvm-touched-classes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,15 +33,15 @@ leaf fn 8 "eve.deftype-proto.alloc/ctx-file-paths"
 leaf fn 9 "seq"
 leaf fn 10 "eve.fsync/sync-files!"
 leaf fn 11 "first"
-leaf fn 12 "\x02:vs-lay--1267614709"
-leaf fn 13 "vs.core/rt-slot-ref"
-leaf fn 14 "\x02:regions"
-leaf fn 15 "vs.core/rt-field"
-leaf fn 16 "\x02:bitmap-regions"
-leaf fn 17 "\x02:desc-regions"
-leaf fn 18 "\x02:desc-flags-regions"
-leaf fn 19 "\x02:desc-pointer-regions"
-leaf fn 20 "vs.core/rt-scope-open-mark"
+leaf fn 12 "vs.core/rt-scope-open-mark"
+leaf fn 13 "\x02:vs-lay--1267614709"
+leaf fn 14 "vs.core/rt-slot-ref"
+leaf fn 15 "\x02:regions"
+leaf fn 16 "vs.core/rt-field"
+leaf fn 17 "\x02:bitmap-regions"
+leaf fn 18 "\x02:desc-regions"
+leaf fn 19 "\x02:desc-flags-regions"
+leaf fn 20 "\x02:desc-pointer-regions"
 leaf fn 21 "alength"
 leaf fn 22 "vs.core/num-lt"
 leaf fn 23 "vs.core/num-double"
@@ -84,4 +84,4 @@ leaf fn 59 "next"
 inline eve.mem/sync-region!
 inline eve.slab-io/domain-ctx
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

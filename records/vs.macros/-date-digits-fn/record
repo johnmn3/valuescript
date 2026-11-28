@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-date-digits-fn
 source src/vs/macros.vs
 span sha256:42fe2e5f914e0cfccf2db75a7f6bb97d84038b82ea35f9d188223bf02f79deac 498
-module fn fn.wasm sha256:0399b17b7e0c4781d9f052944f38a04f30b46473c1fe14d93fa6743ff81b43f7 6696 kind=1
+module fn fn.wasm sha256:f4aec8c68cafa8870ce8bcab1bc749a49fc167d35398f7617bb91c02f763a9f1 7062 kind=1
 leaf fn 0 "i__"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "k__"
@@ -33,4 +33,4 @@ inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/-vec4
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

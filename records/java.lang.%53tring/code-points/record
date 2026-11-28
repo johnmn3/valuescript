@@ -3,7 +3,7 @@ name java.lang.String/code-points
 source src/java/lang/String.vs
 span sha256:6f1b58a0ce679c4eddc51e60fab004b5bd7e68078515289722ba36852ed81f52 509
 order 1000000
-module fn fn.wasm sha256:ca83237bd4bfb4252a11c6180900fbe22683e20bc341e8f1c2a92231fe8db19d 1632 kind=1 arity=65
+module fn fn.wasm sha256:6b0c6753db7d677f710fcaa400503115f83b3b0384f5d1a0cefe2c48753ef7cd 1656 kind=1 arity=65
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "greater-or-equal"
@@ -12,4 +12,4 @@ leaf fn 4 "less-than"
 leaf fn 5 "conj"
 leaf fn 6 "vs.core/rt-supersede"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

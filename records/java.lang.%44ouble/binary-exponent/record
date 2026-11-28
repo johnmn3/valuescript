@@ -3,6 +3,6 @@ name java.lang.Double/binary-exponent
 source src/java/lang/Double.vs
 span sha256:1bcb06357d4bc7777a0bdd7dc3747f120d3de4b4d70d9f78ff5d77dcb3b2f46b 354
 order 1000000
-module fn fn.wasm sha256:838025e3b608ccf1ef8cca88c5c4d315d2ae36f7db84c8cb97ee96bbdd062e1e 856 kind=1 arity=65
+module fn fn.wasm sha256:958acf80dc8cf76d9b32801c15c299b45adac61204268b6435168accf9ca7aa9 880 kind=1 arity=65
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

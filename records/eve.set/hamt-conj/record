@@ -3,7 +3,7 @@ name eve.set/hamt-conj
 source vendor/eve/src/eve/set.cljc
 span sha256:8a774ce8e09a6d19b2308becdb3806ba85d32ef7d310b0e1e28b75768bcd6ea9 9830
 module meta meta.wasm sha256:1c2d037a3a19342fae6d97367746f879fd7c74f6e04fb1ed2d6309c5d7f6d2c3 789 kind=0
-module fn fn.wasm sha256:c85f11401b98bc006623602742017f929b4a1e8b92b94707851f2b5bd9d636f3 193113 kind=1 arity=69
+module fn fn.wasm sha256:d0ecea55a4fa01036f0f2075174eaae88c990defbbf987e6486a443ef00698f4 189746 kind=1 arity=69
 leaf meta 0 "eve.set/hamt-conj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -77,34 +77,34 @@ leaf fn 52 "conj"
 leaf fn 53 "clo-e421387baf07159e"
 leaf fn 54 "reduce"
 leaf fn 55 "eve.set/NODE_TYPE_BITMAP"
-leaf fn 56 "mmap/u8!"
-leaf fn 57 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 58 "mmap/u16!"
-leaf fn 59 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 60 "clo-2fda33f5c8b570cb"
-leaf fn 61 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 62 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 63 "clo-a5d9eb2d4e20b5be"
-leaf fn 64 "clo-180d05cc2cc45b1c"
-leaf fn 65 "subvec"
-leaf fn 66 "concat"
-leaf fn 67 "vec"
-leaf fn 68 "clo-71cfffed419026ca"
-leaf fn 69 "vs.core/num-pos?"
-leaf fn 70 "eve.slab-io/copy-block!"
-leaf fn 71 "clo-33583f38598ee70c"
-leaf fn 72 "eve.set/values-start-off"
-leaf fn 73 "eve.slab-io/read-i32"
-leaf fn 74 "eve.slab-io/read-u8"
-leaf fn 75 "eve.set/COLLISION_HEADER_SIZE"
-leaf fn 76 "eve.set/read-value-at"
-leaf fn 77 "clo-ebf320e0d3874d4e"
-leaf fn 78 "some"
-leaf fn 79 "clo-bfb93e4af089e139"
-leaf fn 80 "mapv"
-leaf fn 81 "eve.hamt-util/bitpos"
-leaf fn 82 "eve.set/make-single-child-node!"
-leaf fn 83 "eve.set/make-child-and-value-node!"
+leaf fn 56 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 57 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 58 "clo-2fda33f5c8b570cb"
+leaf fn 59 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 60 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 61 "clo-a5d9eb2d4e20b5be"
+leaf fn 62 "clo-180d05cc2cc45b1c"
+leaf fn 63 "subvec"
+leaf fn 64 "concat"
+leaf fn 65 "vec"
+leaf fn 66 "clo-71cfffed419026ca"
+leaf fn 67 "vs.core/num-pos?"
+leaf fn 68 "eve.slab-io/copy-block!"
+leaf fn 69 "clo-33583f38598ee70c"
+leaf fn 70 "eve.set/values-start-off"
+leaf fn 71 "eve.slab-io/read-i32"
+leaf fn 72 "eve.slab-io/read-u8"
+leaf fn 73 "eve.set/COLLISION_HEADER_SIZE"
+leaf fn 74 "eve.set/read-value-at"
+leaf fn 75 "clo-ebf320e0d3874d4e"
+leaf fn 76 "some"
+leaf fn 77 "clo-bfb93e4af089e139"
+leaf fn 78 "mapv"
+leaf fn 79 "eve.hamt-util/bitpos"
+leaf fn 80 "eve.set/make-single-child-node!"
+leaf fn 81 "eve.set/make-child-and-value-node!"
+leaf fn 82 "mmap/u8!"
+leaf fn 83 "mmap/u16!"
 inline eve.hamt-util/bitpos
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
@@ -123,4 +123,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

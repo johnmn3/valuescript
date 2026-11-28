@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/__form5
 source src/java/util/Collections.vs
 span sha256:98f66942c07fcc593092862f2a1b778c55bdbe49b782f330f41e7924717821df 627
-module meta meta.wasm sha256:f0ba3ca03ee9b40c786b51f9bae5b542cc3dfb43f01c2c663db6e91fb836c417 1383 kind=0
+module meta meta.wasm sha256:551d0d8fad9b8344c18a1a09e317bcfd5a1056d1fd60dd7e6c7f04cc6a880d46 1391 kind=0
 leaf meta 0 "java.util.Collections$UnmodifiableSet"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -46,4 +46,4 @@ leaf meta 39 "vs.interop/register-class!"
 inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

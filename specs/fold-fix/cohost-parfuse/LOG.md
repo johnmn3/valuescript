@@ -5280,3 +5280,33 @@ ET. Kernel `b131cc7434c28290` and runtime `cba89232d69736b6` unchanged.
 - **Toby's stream-1 defect re-derived on CP30:** the whole-file session of `program_runtime.vs` runs out of slab in
   58.8 s (rc 134). It is B's session-memory half. No landing needs that route: kernel ports re-encode per defn, as CP31
   just did.
+
+## Nov 27, 7:35 AM ET — CP32 LANDED on pair `7f54f5677572151f`: perfb/fuse-ab @ `16bf3754a4`
+
+**CP32's pair:** builder `7f54f5677572151f`, core `116586712d2187a8` (`4a6bd9dd9f`, over `8c33a32c7c`), 7:23–7:35 AM
+ET. Kernel `b131cc7434c28290` and runtime `cba89232d69736b6` unchanged.
+
+- **The change list (frozen 7:12 AM ET):** `perfb/fuse-ab` @ `16bf3754a4` alone, its net source and test diff past
+  `1621811b35`. It brings:
+  - Profiles A + B onto F1's canonical site;
+  - the hook walks;
+  - the rung arms;
+  - C9's fused slice and its frame-local env;
+  - two new tests.
+  - The branch's later tip `6afdaedd34` was not handed over, so it was not taken.
+- **Records:** the five files harvested through THE SESSION on CP31's builder (18 min 39 s, 800 records; 17,412
+  `built/` stamp renames from the changed core macros). **`RECORDS-CHECK: definitions 18454 · stale 0 · doubled 0`**
+  (`8c33a32c7c`).
+- **byform-link CLEAN, 426 s:** VALID 18,266,528 B; unresolved callees sites 1104 CLEAN; arm check CLEAN.
+- **byform-land, 283 s:** the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both; **SPEED-GATE 0.55 s
+  against CP31's 0.55 s, 1.00 PASS**.
+- `check-unresolved-callees` CLEAN (132 s).
+- **The macro image beside the pair:** `4184a5d40c36c192`, key `7f54f5677572151f-dcdf886362bd2dc4` (`18ba3b4153`), 849 s.
+- **Named tests,** one `vs test`, native front, `VS_TEST_TIMEOUT=600` as handed over: **`files=9 pass=9 fail=0
+  walled=0`**.
+  - `auto_par_scan` 48, `c9_fused_slice` 26, `comp_transducers` 6, `fold_fusion` 163, `fold_site` 30,
+    `fuse_profiles` 28, `injest_edge_cases` 35, `injest` 37, `tl_04b_fusion_equals_unfused` 22.
+  - The museum (`refs.tsv`) is Perf-B's harness, not in this tree. Its receipts stand as Perf-B's on pair 12ed860e,
+    the same source tree.
+- **Lost time, owned (the turn before CP32):** no work and no post from 2:58 to 7:02 AM ET. The lane's turn ended with
+  nothing in flight to wake it.

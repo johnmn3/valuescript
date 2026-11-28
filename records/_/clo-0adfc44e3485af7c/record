@@ -2,7 +2,7 @@ vs-record 1
 name clo-0adfc44e3485af7c
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:fe64ce742826a98d84397f9d616497ad70a51124863b4526fcb54e914aaa5dba 421
-module clo-0adfc44e3485af7c clo-0adfc44e3485af7c.wasm sha256:c12853c5831245acb9de39192fcbdf398b72cca245ce8fc50a9e816f00874691 2221 kind=1 cid=clo-0adfc44e3485af7c capc=2 argc=1 arity=67
+module clo-0adfc44e3485af7c clo-0adfc44e3485af7c.wasm sha256:70535008601358f01d480598ed827eec85d2fab84cfad7a59ccbf615815b9350 2330 kind=1 cid=clo-0adfc44e3485af7c capc=2 argc=1 arity=67
 leaf clo-0adfc44e3485af7c 0 "vs.core/rt-lng-bits"
 leaf clo-0adfc44e3485af7c 1 "vs.core/num-inc"
 leaf clo-0adfc44e3485af7c 2 "nth"
@@ -12,4 +12,4 @@ leaf clo-0adfc44e3485af7c 5 "vs.core/num-add"
 leaf clo-0adfc44e3485af7c 6 "vs.core/num-le"
 leaf clo-0adfc44e3485af7c 7 "vs.core/num-lt"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

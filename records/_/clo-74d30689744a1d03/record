@@ -2,7 +2,7 @@ vs-record 1
 name clo-74d30689744a1d03
 source vendor/eve/src/eve/set.cljc
 span sha256:269389eebcd28651ee59eb2190ca6e064c346d4451db684ba7cc87d38d31b885 1297
-module clo-74d30689744a1d03 clo-74d30689744a1d03.wasm sha256:3e9f9d45799614d0c78cc4ba57724c16a7c0907e6d3f4dbba683db953ec80eb6 24338 kind=1 cid=clo-74d30689744a1d03 capc=1 argc=4 arity=69
+module clo-74d30689744a1d03 clo-74d30689744a1d03.wasm sha256:a717de5090d2cf4b07ccdc2dd895ff30daaf28fdbc2a67b9d36145f86a5149d7 22670 kind=1 cid=clo-74d30689744a1d03 capc=1 argc=4 arity=69
 leaf clo-74d30689744a1d03 0 "eve.set/NODE_HEADER_SIZE"
 leaf clo-74d30689744a1d03 1 "lookup-value"
 leaf clo-74d30689744a1d03 2 "vs.core/char-count"
@@ -21,22 +21,22 @@ leaf clo-74d30689744a1d03 14 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf clo-74d30689744a1d03 15 "identity"
 leaf clo-74d30689744a1d03 16 "eve.set/NODE_TYPE_BITMAP"
 leaf clo-74d30689744a1d03 17 "vs.core/num-bnot"
-leaf clo-74d30689744a1d03 18 "mmap/u8!"
-leaf clo-74d30689744a1d03 19 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf clo-74d30689744a1d03 20 "mmap/u16!"
-leaf clo-74d30689744a1d03 21 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf clo-74d30689744a1d03 22 "mmap/store-i32!"
-leaf clo-74d30689744a1d03 23 "mmap/i32!"
-leaf clo-74d30689744a1d03 24 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf clo-74d30689744a1d03 25 "vector"
-leaf clo-74d30689744a1d03 26 "map-indexed"
-leaf clo-74d30689744a1d03 27 "seq"
-leaf clo-74d30689744a1d03 28 "first"
-leaf clo-74d30689744a1d03 29 "vs.core/num-uint"
-leaf clo-74d30689744a1d03 30 "next"
-leaf clo-74d30689744a1d03 31 "clo-db031915f9cd5a0b"
-leaf clo-74d30689744a1d03 32 "vs.core/num-sub"
-leaf clo-74d30689744a1d03 33 "vs.core/num-ulong"
+leaf clo-74d30689744a1d03 18 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf clo-74d30689744a1d03 19 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf clo-74d30689744a1d03 20 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-74d30689744a1d03 21 "vector"
+leaf clo-74d30689744a1d03 22 "map-indexed"
+leaf clo-74d30689744a1d03 23 "seq"
+leaf clo-74d30689744a1d03 24 "first"
+leaf clo-74d30689744a1d03 25 "vs.core/num-uint"
+leaf clo-74d30689744a1d03 26 "mmap/store-i32!"
+leaf clo-74d30689744a1d03 27 "mmap/i32!"
+leaf clo-74d30689744a1d03 28 "next"
+leaf clo-74d30689744a1d03 29 "clo-db031915f9cd5a0b"
+leaf clo-74d30689744a1d03 30 "vs.core/num-sub"
+leaf clo-74d30689744a1d03 31 "vs.core/num-ulong"
+leaf clo-74d30689744a1d03 32 "mmap/u8!"
+leaf clo-74d30689744a1d03 33 "mmap/u16!"
 leaf clo-74d30689744a1d03 34 "vs.core/num-long"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

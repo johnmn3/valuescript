@@ -2,7 +2,7 @@ vs-record 1
 name clo-cd5e4289c1a3f6f8
 source src/vs/interop.vs
 span sha256:6a1f3735978ebd8f98d3d37e85044e89c131830549d29c1b21cc1d49bdff8fca 128
-module clo-cd5e4289c1a3f6f8 clo-cd5e4289c1a3f6f8.wasm sha256:fdc12a139834258ea070b8dcf96fa90c0a9bfa5fd6636f78f62c0aa6523bbd9f 1252 kind=1 cid=clo-cd5e4289c1a3f6f8 capc=0 argc=1 arity=65
+module clo-cd5e4289c1a3f6f8 clo-cd5e4289c1a3f6f8.wasm sha256:5c4bdea71befbfe236eda60a7e447ab39613029bc265b01c9f7c3db6b8a1d09d 1276 kind=1 cid=clo-cd5e4289c1a3f6f8 capc=0 argc=1 arity=65
 leaf clo-cd5e4289c1a3f6f8 0 "vs.interop/class-name-of"
 leaf clo-cd5e4289c1a3f6f8 1 "clojure.lang.Counted"
 leaf clo-cd5e4289c1a3f6f8 2 "values-equal"
@@ -13,4 +13,4 @@ leaf clo-cd5e4289c1a3f6f8 6 "rest"
 leaf clo-cd5e4289c1a3f6f8 7 "count"
 leaf clo-cd5e4289c1a3f6f8 8 "vs.interop/-own-method"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

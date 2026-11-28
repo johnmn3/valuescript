@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/f1-transduce3
+source src/vs/analyzer.vs
+span sha256:04f381b43f340ab60c924b055eed30e0eaf237e90e2435843473404aba9dcd72 1110
+module fn fn.wasm sha256:9dfe58663c8e8cca87fb9c7543627cfb3acf5112252d019658a633d37c6befab 2305 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "transduce"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "f__vs-f1t"
+leaf fn 6 "vs.analyzer/reader-symbol"
+leaf fn 7 "+"
+leaf fn 8 "*"
+leaf fn 9 "vs.analyzer/accumulator-1"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/accumulator-5"
+leaf fn 12 "let"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "vs.analyzer/f1-emit-names-culprit"
+leaf fn 17 "vs.analyzer/f1-site"
+inline vs.analyzer/f1-emit-names-ok?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

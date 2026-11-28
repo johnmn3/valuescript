@@ -3,7 +3,7 @@ name eve.vec/edit
 source vendor/eve/src/eve/vec.cljc
 span sha256:bee35ae859f6769d22405ab460b753cf72a3ec4b4ba7be6bfc65cca80924740e 503
 module meta meta.wasm sha256:99d111a3b974bf8e6ff274636128019a4121bdc1815d6d6cd038d5d6759436db 1074 kind=0
-module fn fn.wasm sha256:e9393f5e1a9588aff2d22336164fc74de6c7b15d87972785b5ab40aecd99da07 4300 kind=1 arity=67
+module fn fn.wasm sha256:a3ad67620c88212c18a051143800c4d3c3b19c2669caa9ca708fc02940e37776 4348 kind=1 arity=67
 leaf meta 0 "eve.vec/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ leaf fn 27 "next"
 inline eve.deftype-proto.alloc/free-owned!
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

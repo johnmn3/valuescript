@@ -3,7 +3,7 @@ name java.lang.Double/shortest-digits
 source src/java/lang/Double.vs
 span sha256:9320d8425a4ab703b3ca6aff60c90e2f097995b382a191bab924d98601ffa3d6 1100
 order 1000000
-module fn fn.wasm sha256:6812340b345cc64c74aa92adc305621c9d0c3fe8c746fc04735d193c8adab24a 2731 kind=1 arity=65
+module fn fn.wasm sha256:3a9756e1c12d8edce8163be2124e7fa97fdf03c3d9508ecd0ed9703a66034130 2755 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "e"
 leaf fn 2 "clojure.string/index-of"
@@ -20,4 +20,4 @@ leaf fn 12 "values-equal"
 leaf fn 13 "greater-than"
 leaf fn 14 "clojure.string/ends-with?"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

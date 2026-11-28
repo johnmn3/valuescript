@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-fold
 source src/vs/wasm/backend.vs
 span sha256:2976517ab19ca54f3a1f62b207683c0a1c1e6d0f15b7863e1a309b1b3b2e2285 1503
-module fn fn.wasm sha256:c0c54a61288d847487c40a46e5ec71a601fa0e18e13c793b6095d9d123a1bc4f 2872 kind=1
+module fn fn.wasm sha256:726f613b3dde5428f677fb840d8fc2135eea61fa6e6e14ba0febac5b0dbdfdb1 2909 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -23,4 +23,4 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/d-dbl-op
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

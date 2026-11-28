@@ -3,7 +3,7 @@ name eve.thread.fold/build-xf
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:4bf6241b42064d9e957bf3bc088d6b3b97b94d2148f9f88a3dd24afb22ec30f4 286
 module meta meta.wasm sha256:7c84dc986f71de74eb2362e2ef97829793daf8fca94fd151a9d8aa466ceb6c4d 826 kind=0
-module fn fn.wasm sha256:c2ccff84791e926c8553f9c1d0e29d5af250db94647ad819221d0ea7be4c6312 1653 kind=1 arity=65
+module fn fn.wasm sha256:19460a276d5f513b6146e775d7f98530be51b092868487440f8882bdc04d55be 1661 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/build-xf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ leaf fn 24 "str"
 leaf fn 25 "vs.core/prog-h-throwable"
 leaf fn 26 "throw-error"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name java.lang.Double/parseDouble
 source src/java/lang/Double.vs
 span sha256:d40727f40c65c070aa98b7989fca8fa3a9892274249773adac8ca60c81c8a8cd 729
 order 1000000
-module fn fn.wasm sha256:77c5a6b88cc9feff44d546a9b7ae4455737f410a8ab858cc354f789a97b70987 3087 kind=1 arity=65
+module fn fn.wasm sha256:2936564434b55d4310b962e8b57509c138cd6a15d9e5658077cccf2760c72ade 3119 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -40,4 +40,4 @@ leaf fn 32 "For input string: \""
 leaf fn 33 "\""
 leaf fn 34 "vs.core/rt-dbl"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -531,7 +531,7 @@
       (call-fi cx (jw/wh-fi-box-f64) (cu/dsl-list1 (cu/dsl-list2 'wasm/f64-convert-i32 (unbox-int-form cx form false))))
       :else (gap! (str "w5-coerce " produced " -> " target " (the current frame gaps)")))))
 
-(declare d-emit-typed d-emit-rung d-rung-test d-box-local d-rung-let d-rung-charcode d-emit-loop-at)
+(declare d-emit-typed d-emit-rung d-rung-noret d-rung-test d-box-local d-rung-let d-rung-charcode d-emit-loop-at)
 
 (defn d-emit-as
   "w5-emit-as: node's value as machine type target -> [form target]; a rung target (the unboxed long / Double, jit_wasm.vs
@@ -1619,15 +1619,23 @@
         (= tn 0x4e43414c) (d-rung-call cx node env)
         (and (= tn 0x4e494620) (jw/w5-charcode-dispatch-str? node env)) (d-rung-charcode cx (jw/ir-if-else node) env)   ;; THE STRING EDGE
         (= tn 0x4e494620) (cu/dsl-list6 'wasm/if :- (vt-kw (jw/w6-valtype target)) (d-emit-test cx (jw/ir-if-test node) env)
-                                        (if (= (jw/w5-rung-mt (jw/ir-if-then node) env) target)
-                                          (d-emit-rung cx (jw/ir-if-then node) env target)
-                                          (d-rung-boxed-long cx (jw/ir-if-then node) env))   ;; THE SERVED SHAPE IN THE RUNG (F3h)
-                                        (d-emit-rung cx (jw/ir-if-else node) env target))
+                                        (cond
+                                          (jw/w5-rung-noret? (jw/ir-if-then node)) (d-rung-noret cx (jw/ir-if-then node) env)   ;; THE ARM THAT NEVER RETURNS
+                                          (= (jw/w5-rung-mt (jw/ir-if-then node) env) target) (d-emit-rung cx (jw/ir-if-then node) env target)
+                                          :else (d-rung-boxed-long cx (jw/ir-if-then node) env))   ;; THE SERVED SHAPE IN THE RUNG (F3h)
+                                        (if (jw/w5-rung-noret? (jw/ir-if-else node))
+                                          (d-rung-noret cx (jw/ir-if-else node) env)
+                                          (d-emit-rung cx (jw/ir-if-else node) env target)))
         (= tn 0x4e4c4554) (d-rung-let cx node env target)   ;; jw/w5-emit-rung-let: an elided let
         (= tn 0x4e494e54) (d-rung-charcode cx node env)     ;; jw/w5-emit-rung-charcode: (.charCodeAt s i)
         (= tn 0x4e4c5020) (cu/pair-form (d-emit-loop-at cx node env target))   ;; jw/w5-loop-rung-mt: a loop of rung exits
         :else (gap! "w5-emit-rung: a node the rung does not carry")))
     (gap! "w5-emit-rung: the operand's class is not the target's")))
+
+(defn d-rung-noret
+  "jw/w5-emit-rung-noret: an `if` arm that never returns (jw/w5-rung-if-mt) — the call, its value dropped, then `unreachable`"
+  [cx node env]
+  (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop (cu/pair-form (d-emit-typed cx node env))) (cu/dsl-list1 'wasm/unreachable)))
 
 (defn d-box-rung
   "jw/w5-emit-box-rung: the rung value form v of class et as a slab offset — a Double by r.bf then vs.core/num-double (v read once);
@@ -2261,7 +2269,7 @@
   "w5-emit-idoor: THE INT LOOP DOOR (jw/w5-idoor-cands decides) — the candidates' guards ANDed, then `if (result rmt)` over
    the typed copy and the loop as it was, each at rmt -> [form rmt]"
   [cx node env rt cs]
-  (let [rmt (jw/w5-idoor-rmt node env rt) inits (jw/w5-idoor-inits node cs)
+  (let [rmt (jw/w5-idoor-rmt node env rt) inits (jw/w5-idoor-inits (cx-mb cx) node env cs)
         g (loop [j 1 g (d-idoor-test cx (jw/-vnth inits 0) env)]
             (if (< j (jw/-vcount inits)) (recur (inc j) (cu/dsl-list3 'wasm/bit-and g (d-idoor-test cx (jw/-vnth inits j) env))) g))]
     (cu/pair (cu/dsl-list6 'wasm/if :- (vt-kw (jw/w6-valtype rmt)) g
@@ -2272,7 +2280,10 @@
   "w5-emit-loop-at: THE INT LOOP DOOR when jw/w5-idoor-cands names candidates, else d-emit-loop-at1"
   [cx node env rt]
   (let [cs (jw/w5-idoor-cands (cx-mb cx) node env)]
-    (if (> (jw/-vcount cs) 0) (d-emit-idoor cx node env rt cs) (d-emit-loop-at1 cx node env rt))))
+    ;; the door only when its inits answer every candidate (jw/w5-emit-loop-at's rule): else the loop as it was
+    (if (and (> (jw/-vcount cs) 0) (= (jw/-vcount (jw/w5-idoor-inits (cx-mb cx) node env cs)) (jw/-vcount cs)))
+      (d-emit-idoor cx node env rt cs)
+      (d-emit-loop-at1 cx node env rt))))
 (defn d-emit-loop-at1
   "w5-emit-loop-at1: each binding's init at its joined type (held when it is a slab offset), set; then `loop (result rmt)`
    over the tail walk, whose env carries the loop's depth and a mark on each held loop local; rmt is rt when a rung consumer

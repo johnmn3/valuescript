@@ -3,7 +3,7 @@ name eve.flat.sister/freeze
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:e8390672bb2c3c25d1ba4e10927b90009c11db2a61426e4469de451123da2a03 264
 module meta meta.wasm sha256:62a4b650add51323a5f85d88c85df1dc1907df8b2b541f7346841928a99205f1 946 kind=0
-module fn fn.wasm sha256:c37c19d363a636989187d097627f3c8e713d6a772a32fbd00f5937323fa0d16f 3362 kind=1 arity=66
+module fn fn.wasm sha256:f506c1d545860f8027a2bc010de955f9177866c07e768bddce89019b1cd8ddf4 3386 kind=1 arity=66
 leaf meta 0 "eve.flat.sister/freeze"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ inline eve.flat.sister/-freeze
 inline eve.flat.sister/IFreezeThaw--vs-sat?
 inline eve.flat.sister/freeze-instance
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

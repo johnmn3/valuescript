@@ -3,7 +3,7 @@ name java.util.UUID/-long->hex16
 source src/java/util/UUID.vs
 span sha256:81f8f7ec8d6316f415ed1a3ef1d462a487ffdc14d7b5b313dfd89b0076355266 314
 order 1000000
-module fn fn.wasm sha256:bf04e868b0a4da22873f312b7476b047bb98a3db04182900e9308100faf42040 2474 kind=1 arity=65
+module fn fn.wasm sha256:ff5eaff4b2518734ced434c3e14a9aca369b7694fc3aa55bdf03a0dd2c831495 2596 kind=1 arity=65
 leaf fn 0 "quot"
 leaf fn 1 "number-negative?"
 leaf fn 2 "values-equal"
@@ -17,4 +17,4 @@ leaf fn 9 "str"
 leaf fn 10 "identity"
 leaf fn 11 "count"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

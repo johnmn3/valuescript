@@ -1,0 +1,14 @@
+vs-record 1
+name clo-a63549128f74ae59
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
+module clo-a63549128f74ae59 clo-a63549128f74ae59.wasm sha256:26dfc4014cdef6b91be69be11223237b3ce4f1be76635056e41004191141b28c 865 kind=1 cid=clo-a63549128f74ae59 capc=4 argc=0 arity=68
+leaf clo-a63549128f74ae59 0 "vs.core/num-add"
+leaf clo-a63549128f74ae59 1 "deref"
+leaf clo-a63549128f74ae59 2 "\x02:futs"
+leaf clo-a63549128f74ae59 3 "get"
+leaf clo-a63549128f74ae59 4 "vs.core/num-inc"
+leaf clo-a63549128f74ae59 5 "clo-49a2308769a19b30"
+leaf clo-a63549128f74ae59 6 "cons"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

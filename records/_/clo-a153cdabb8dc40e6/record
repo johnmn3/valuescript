@@ -1,0 +1,10 @@
+vs-record 1
+name clo-a153cdabb8dc40e6
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-a153cdabb8dc40e6 clo-a153cdabb8dc40e6.wasm sha256:71bca8302a3408ff475fb4624a77800b078c9da9f08af994aa0e36a4175b767e 869 kind=1 cid=clo-a153cdabb8dc40e6 capc=1 argc=2 arity=67
+leaf clo-a153cdabb8dc40e6 0 "count"
+leaf clo-a153cdabb8dc40e6 1 "nth"
+leaf clo-a153cdabb8dc40e6 2 "reduced?"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

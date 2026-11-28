@@ -146,6 +146,76 @@ Each step changes no lane's command until its done bar holds. "Lanes" = every la
 
 C1 and C3 are independent and run side by side; C2 needs only C1; C4–C6 need C3; C7 needs C3–C5 and the speed bar. C10 comes after C7 (operator, 2026-11-24: "let's get that in a packaging step after C7").
 
+### 5c. C1 → C5 → C9: the landing on the `.vs` build (design, landing lane, 2026-11-27)
+
+The operator's order, restated 2026-11-27 (the landing lane was still landing through the Python and bash tools):
+every VS build flow through the new tools, and the old tools deleted once they are. Under C2's ruling ("Keep THE LINK;
+make the native compile incremental"), the landing keeps one link of the records. What goes is everything the change
+did not make stale, and every tool that is not VS.
+
+**The legs, as the landing lane paid them on 2026-11-27** (this box, 4 cores; each a log line of that day's landings,
+LOG.md CP31–CP33):
+
+| leg                                  | old tool (paid)                                    | `.vs` / native (the target)                                                  |
+| ------------------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------- |
+| corpus harvest                       | `session-start.py harvest`: 9 min 12 s, 18 min 39 s | `session-start.vs` on the native host (`vs-build.vs build`)                  |
+| kernel port re-encode                | `kernel-census` one defn a process: 33 and 35 min   | `vs-build.vs`'s kernel leg, census chunks on N jobs (boot 332 → 70 s, item 5) |
+| records check                        | `records.py check`: 13 s                            | `records.vs` in process: 112 s, to be made at least as fast                  |
+| universe re-mint                     | `mint-records`: 365–395 s                           | `vs-build.vs mint`: 766 s (ran; its ship defect fixed, `68c0fff1e8`)         |
+| eve mint (146 sources)               | `toolchain/eve-mint`: 100 and 117 min               | `vs-build.vs eve-mint` (running); B's `units` posture and the emit split     |
+| link (THE LINK, kept)                | `byform-link` (bash): 426–666 s                     | its `.vs` driver (C9); the link itself is the kernel's                        |
+| land                                 | `byform-land` (bash): 219–283 s                     | its `.vs` driver (C9)                                                        |
+| session image (`:redef` link)        | `byform-link` redef: 395–849 s, every landing       | only when a record it serves changed (build-as-library §3)                   |
+| the builder's native build           | the first `vs` after a landing: up to 680 s (front) | primed by the landing, incremental (C2: 81.3 s records-only, 25.1 s kernel)  |
+
+**C1 — met by using it.** `vs-build.vs build <tree> --link <w> --land <w> <commit>` lands a change whose nine files are
+byte-equal to the manual steps' over the same tree. CP33 is the first. On that landing `procedure.md` §1 and §3 name the
+`.vs` tools only, and the same commit deletes `toolchain/vs-build` (bash), `session-start.py`, `records.py`,
+`mint-records`, `pmint2.py`, `pmint.py`, `toolchain/eve-mint` and `eve-mint-par` once each one's `.vs` twin has run on
+that landing. A check refuses a deleted tool's return (the coordinator, 2026-11-27 10:30 AM ET).
+
+**C5 — a landing on modules, under C2.** A one-form change:
+
+1. `vs-build.vs build` reads the stale set (`records.vs`); the edited form's records are harvested in the native session
+   (`session-start.vs`), and only the files the stale set names. A kernel port re-encodes on N jobs.
+2. The eve family re-mints only when the stale set names an eve record. The session image (`:redef`) is relinked only
+   when a record it serves changed: a landing whose stale set is corpus-only and touches no macro reuses it.
+3. THE LINK (kept, C2) and the land's checks run as today, through their `.vs` driver.
+4. The landed builder's native build runs inside the landing, incremental by content (`vs-aot`'s named bundles, C2's
+   object cache), so the first `vs` after a landing pays nothing for it.
+5. The image beside the pair is published with its key only when it was relinked.
+
+**Done bar** (MODULES-SCOPE M4, unchanged): a one-form change landed by recompiling its stale records only, its wall
+against `landing-records` 972 s, measured on this box alone. The eve mint is outside a one-form corpus change's path.
+When the change does touch eve, the eve leg's own unit is B (the session's memory posture) and the emit split
+(build-as-library item 3).
+
+**C9 — the build is VS.** `byform-link` and `byform-land` become `.vs` drivers over the same kernel link and the same
+checks, each held byte-identical on a landing before the bash goes; then `scripts/vs-wasm-leg` retires behind
+`vs.main` (§5a). After C9 no step of a landing is bash or Python.
+
+### 5d. The build at full parallel speed (operator, 2026-11-27; the unit after CP33)
+
+The operator, verbatim: "Now that we have auto-par-fusing, faster 1brc, etc, can we apply those 1brc techniques to the
+source loading and compilation process in parallel over the code base? With parallel linking and parallel landing and
+all the steps of the build process as fully parallelized as possible, let's make the build go at full speed."
+
+**What is serial today, and why** (read in the tools, 2026-11-27):
+
+| leg                          | today                                                       | why serial                                                                                     | the parallel form                                                                                         |
+| ---------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| records check / stamps / write | `records.vs` in one process: check 114 s (phases: rules 38, cur 19, evidence 18, parse 14, stamps 7 s) | written as one sequential pass; a `.vs` tool on `vs-aot` runs on one thread ("the thread transform … is not run natively") | 18k independent records: a chunked fold per worker with a combiner (the 1BRC shape), on a native host with threads |
+| corpus harvest               | one session over the stale files (9–19 min)                 | one image, one session                                                                         | the stale forms' DAG across N sessions (the unit is already one form; build-as-library §3)                  |
+| eve mint                     | one session in list order (100–117 min)                     | each file's macros load before later files expand them                                          | the order constrains macro definitions only; non-macro forms and the deferred emit (56% of the eve wall, build-as-library §4) split across sessions by name (item 3, open) |
+| kernel port re-encode        | chunked on N jobs in `vs-build.vs` (by hand today: 33–35 min one defn a process) | —                                                                                              | already parallel in the `.vs` build                                                                       |
+| THE LINK                     | one pass in the kernel (`boot.vs` `lk_*`, one arena): 426–666 s | one wasm instance mutating one arena                                                          | unknown until profiled: where the 426–666 s goes, and whether its 13 runs are separable                   |
+| land                         | checks side by side already (item 5): 219–283 s             | —                                                                                              | already parallel                                                                                          |
+
+**Order:** (1) the baseline: every leg's wall and CPU on CP33's landing, the first on the `.vs` tools, as price rows;
+(2) threads on the native host for `.vs` tools, then the records tools as parallel folds; (3) the per-form scheduler
+across sessions and the eve emit's split; (4) THE LINK profiled, then split where its structure allows. Each step's
+done bar is its leg's row moving on this box alone, with its receipt.
+
 ### 5a. `vs.main` — the port map of the bash front (MEASURED: `scripts/vs-wasm-leg`, 4,724 lines, 132 functions)
 
 `vs.main` is a VS program the launcher runs; `vs.cli` (merged, `40f3bb1fd6`) parses its argv. What the bash does,

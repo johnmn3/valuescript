@@ -3,7 +3,7 @@ name eve.tally/children
 source vendor/eve/src/eve/tally.cljc
 span sha256:8ab99c821c8f6e83876e2eee9aaadcf507f8c16687f62b3cb1c94600ce77bfeb 525
 module meta meta.wasm sha256:422a7210025c0aadfb8e07207fb67fe98d1277c50f564e943738098560f2a307 1201 kind=0
-module fn fn.wasm sha256:91544753940c7e424ad0dfc7172571faa5d776813e1627a6f13fd9252415b44c 6174 kind=1 arity=69
+module fn fn.wasm sha256:023fb840d8a927f93246971514c5c94e38c80841ef7b9fa6b23edb668e0cb6ac 6121 kind=1 arity=69
 leaf meta 0 "eve.tally/children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,14 +29,14 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "number?"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "mmap/load-i32"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "vs.core/num-long"
-leaf fn 10 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 11 "lookup-value"
+leaf fn 4 "mmap/load-i32"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-bnot"
 leaf fn 12 "vs.core/num-ulong"
 leaf fn 13 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
 leaf fn 14 "vs.core/num-lt"
@@ -45,4 +45,4 @@ leaf fn 16 "vs.core/num-ge"
 inline eve.slab-io/read-i32
 inline eve.tally/live?
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

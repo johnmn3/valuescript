@@ -1,0 +1,9 @@
+vs-record 1
+name clo-8a0cbafa41f4f1cf
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
+module clo-8a0cbafa41f4f1cf clo-8a0cbafa41f4f1cf.wasm sha256:fc196e3d00e94ed01c3a87a43001ffb1e27ec0375591725fb41bc9e49100f246 565 kind=1 cid=clo-8a0cbafa41f4f1cf capc=1 argc=1 arity=66
+leaf clo-8a0cbafa41f4f1cf 0 "clo-efb111fe82618072"
+leaf clo-8a0cbafa41f4f1cf 1 "some"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.flat.sister/instance->typed-rep
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:30429fdcb54bcb26f6ac51e77c1b5e9559ed64097d023eed48eaf2dca337c44b 1291
 module meta meta.wasm sha256:bfc0fa58633ee679c08b54f31a3b6f563d755adccee26d59dc902c8f7c3c30f4 1070 kind=0
-module fn fn.wasm sha256:302dd9b093d858a4d8c3aec2b344aae5e57418d7e30acf1b8f970801502e975c 5515 kind=1 arity=65
+module fn fn.wasm sha256:9888d036de818286dd611b03756fbb141bf1ae575e761a07604b7002ec1f9295 5539 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/instance->typed-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -84,4 +84,4 @@ inline eve.flat.source/-sister-source
 inline eve.flat.source/-sister-type-key
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

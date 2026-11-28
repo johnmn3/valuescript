@@ -2,7 +2,7 @@ vs-record 1
 name clo-3722e117ffe7be52
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:0350def25137fc82b61180bfca2f5f863468de017b517720341e3462c3c0d5b7 3000
-module clo-3722e117ffe7be52 clo-3722e117ffe7be52.wasm sha256:f1838f13b6f831114ebfd997904d705b0dcab9d4d6e485b0c10d9cc7bacf2707 7065 kind=1 cid=clo-3722e117ffe7be52 capc=1 argc=0 arity=65
+module clo-3722e117ffe7be52 clo-3722e117ffe7be52.wasm sha256:a405e84a6c815757f5ab736a442b21bf703d82bd78b532643d2d4be77b8b320a 7089 kind=1 cid=clo-3722e117ffe7be52 capc=1 argc=0 arity=65
 leaf clo-3722e117ffe7be52 0 "\x02:vs-lay--1267614709"
 leaf clo-3722e117ffe7be52 1 "vs.core/rt-slot-ref"
 leaf clo-3722e117ffe7be52 2 "\x02:regions"
@@ -75,4 +75,4 @@ leaf clo-3722e117ffe7be52 68 "vs.core/num-inc"
 leaf clo-3722e117ffe7be52 69 "next"
 leaf clo-3722e117ffe7be52 70 "vs.core/rt-drop-own"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

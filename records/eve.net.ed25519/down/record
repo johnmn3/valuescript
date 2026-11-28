@@ -3,7 +3,7 @@ name eve.net.ed25519/down
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:5cbd8e8b76583af73cc1f5455f260d1d05ea73d298a39f6d2b521519c86ed8d1 127
 module meta meta.wasm sha256:441256621c3c763345e54e123898bbeada1f27affe65910480bac33d1392c5b0 889 kind=0
-module fn fn.wasm sha256:a7b4c46f2b1055151d2dbdfe36b4045093f72ea750dff0774a246cdd53cd530d 538 kind=1 arity=65
+module fn fn.wasm sha256:952fa323f950b8c6e7492cc4cf64dfe6481edb419afafbea0ad7d89f89ffaf18 546 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/down"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 0 "clo-3e83c6f480c23801"
 leaf fn 1 "range"
 leaf fn 2 "map"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

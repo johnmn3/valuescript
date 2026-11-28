@@ -3,7 +3,7 @@ name java.lang.String/needle-units
 source src/java/lang/String.vs
 span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
 order 1000000
-module fn fn.wasm sha256:414ed8931c490db6b7d144efde493261a7043bb1b9cacb94318b29f4d17a9290 2672 kind=1 arity=66
+module fn fn.wasm sha256:02a47df418265644790cc43eca4e9226a956877eaa9316ff4ad1c2b9ef950b18 2696 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "char"
 leaf fn 2 "str"
@@ -36,4 +36,4 @@ leaf fn 28 "class "
 leaf fn 29 " cannot be cast to class java.lang.String"
 leaf fn 30 "java.lang.ClassCastException"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

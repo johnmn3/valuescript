@@ -3,7 +3,7 @@ name java.lang.Double/valueOf
 source src/java/lang/Double.vs
 span sha256:6befc56e66709454331eec0bb91de6588659003d417d7a6afdd934de914c853f 108
 order 1000000
-module fn fn.wasm sha256:a265d452c05fc2c22c99cf6b672fe5c5f594a4ac7968e1b9a6dc4d8df5779641 3196 kind=1 arity=65
+module fn fn.wasm sha256:933a472311f9b058ad3877a146f18ae0cd5a0473b70b92254db4f9f74209b042 3228 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-dbl"
 leaf fn 2 "\x02:vs-type"
@@ -41,4 +41,4 @@ leaf fn 33 "java.lang.Double/parse-hex"
 leaf fn 34 "For input string: \""
 leaf fn 35 "\""
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

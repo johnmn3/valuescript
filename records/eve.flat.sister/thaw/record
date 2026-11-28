@@ -3,7 +3,7 @@ name eve.flat.sister/thaw
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:3bfb46ab97bd31dbda27b4b7ae5f590c48fa1fd6e6fe831dca3e4ccfea93110e 242
 module meta meta.wasm sha256:202cb9ffb39ea248b5bb65b2ebf3c50ce23e7dc73dd25edfe5d240cf5b63297c 919 kind=0
-module fn fn.wasm sha256:1e3af8fd5d18d92a787d835de29c4c0fd5215c0c2d9a03dcc4bbb8cb733f32d7 3325 kind=1 arity=65
+module fn fn.wasm sha256:db057486a8844b6055932b042f82b97ef7dfb1f3cd609f46135d841bdbe9a50f 3349 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/thaw"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,4 +69,4 @@ inline eve.flat.sister/-thaw
 inline eve.flat.sister/IFreezeThaw--vs-sat?
 inline eve.flat.sister/thaw-instance
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

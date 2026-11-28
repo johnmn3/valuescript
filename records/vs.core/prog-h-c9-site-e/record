@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/prog-h-c9-site-e
+source src/vs/core.vs
+span sha256:6f122c5fafef3aae56d47ed7e7e50fd897b3a7da45c009b549149efe0a90b33b 392
+module fn fn.wasm sha256:b7cccfb099d94241a0b608d1d81191b22e4bd72158134d1fedbcaefe14d01b3e 1441 kind=1
+module clo-c48f74a222a0a6a9 clo-c48f74a222a0a6a9.wasm sha256:58a3959cf956c3a9524af400925416072733c4bd4e1dc7136b6da895a67f7710 334 kind=1 cid=clo-c48f74a222a0a6a9 capc=0 argc=0
+module clo-67fc8d6e31847338 clo-67fc8d6e31847338.wasm sha256:9a6faef608268e5581f47d9134004ed532b2b7217bea9ec0f24a262cd2abeebb 351 kind=1 cid=clo-67fc8d6e31847338 capc=2 argc=1
+leaf fn 0 "vs.core/rt-nil?"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 " vs-file-range?"
+leaf fn 4 "vs.core/rt-var-find"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-truthy?"
+leaf fn 7 "\x02:vs.fold/rerun"
+leaf fn 8 "clo-c48f74a222a0a6a9"
+leaf fn 9 "clo-67fc8d6e31847338"
+leaf fn 10 "vs.core/prog-h-c9-site-s"
+leaf clo-c48f74a222a0a6a9 0 "\x02:vs.fold/rerun"
+leaf clo-67fc8d6e31847338 0 "vs.core/rt-call2"
+inline vs.core/file-range?
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

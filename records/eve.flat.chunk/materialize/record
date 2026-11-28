@@ -5,7 +5,7 @@ span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 180
 module meta meta.wasm sha256:6bec689ffd7e72454600c4784ff6f980c7849d53532a32e3999f6b7e9fe9a24f 1156 kind=0
 module value value.wasm sha256:5a6f8812462c9528aa53ed84baef4093fd03ef1c5d79f2b492c2be95ea0e93f4 478 kind=2
 module meta.1 meta.1.wasm sha256:48c3a19d9ba0980a3a5fd31b87a37d17061910e5815cab5e9e52ed7a90840811 704 kind=0
-module fn fn.wasm sha256:dc6c3e1030601b7955a395ec845db737c15136c8492e45f525472980d474be6c 21644 kind=1 arity=66
+module fn fn.wasm sha256:0d2fb2a065cd7307b592b517839de83b6042548cffa3bbf183eacdf16af3ec0b 21356 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/materialize"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -111,4 +111,4 @@ inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 inline vs.interop/instance-of?
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

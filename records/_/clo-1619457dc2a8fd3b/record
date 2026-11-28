@@ -2,7 +2,7 @@ vs-record 1
 name clo-1619457dc2a8fd3b
 source src/java/lang/String.vs
 span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
-module clo-1619457dc2a8fd3b clo-1619457dc2a8fd3b.wasm sha256:c0db9ab9a687ddb25ed36f5639f5988926c49fbd0935467785feea7f1f49bee2 3175 kind=1 cid=clo-1619457dc2a8fd3b capc=0 argc=1 arity=65
+module clo-1619457dc2a8fd3b clo-1619457dc2a8fd3b.wasm sha256:8b44239f416f14169ceb1494216883d60a8be51e756bdc83876e636849b6ae12 3231 kind=1 cid=clo-1619457dc2a8fd3b capc=0 argc=1 arity=65
 leaf clo-1619457dc2a8fd3b 0 "java.lang.Character/whitespace-cp?"
 leaf clo-1619457dc2a8fd3b 1 "make-fn-value"
 leaf clo-1619457dc2a8fd3b 2 "java.lang.String/units"
@@ -24,4 +24,4 @@ leaf clo-1619457dc2a8fd3b 17 "vs.core/rt-supersede"
 leaf clo-1619457dc2a8fd3b 18 "map"
 leaf clo-1619457dc2a8fd3b 19 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

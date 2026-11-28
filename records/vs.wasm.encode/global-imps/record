@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/global-imps
 source src/vs/wasm/encode.vs
 span sha256:bcfd28799dcf06976cc66458e57f102114600753f2e54c0331d9e887156a561c 496
-module fn fn.wasm sha256:9ed2a2f07a1c33eb8f90b1d4666e98923dbe4f558735686cf5a601b6eb1f8f52 3764 kind=1
+module fn fn.wasm sha256:0b5712834ca71bdac736613ee2e11c0785ab5ed2990cf4cd97ab310f6be9b6df 3812 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "count"
@@ -49,4 +49,4 @@ inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/qual
 inline vs.wasm.encode/vt
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

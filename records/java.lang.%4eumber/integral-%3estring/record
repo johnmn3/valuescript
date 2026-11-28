@@ -3,7 +3,7 @@ name java.lang.Number/integral->string
 source src/java/lang/Number.vs
 span sha256:c7a8ff789d0a3896e40c4ffadd0f5c7d3705c87f69c21520162c956b4c82f3dd 383
 order 1000000
-module fn fn.wasm sha256:3af450daf97de35cfd6a12c6105dd3ffd9b229524c1cc631a431b2d369c66d44 3875 kind=1 arity=66
+module fn fn.wasm sha256:1ff956a8953756d53a8e573e9bd7e8a8c43f3eed14cb10bff56f6063d32b3d89 3975 kind=1 arity=66
 leaf fn 0 "less-than"
 leaf fn 1 "greater-than"
 leaf fn 2 "vs.core/rt-litkind"
@@ -23,4 +23,4 @@ leaf fn 15 "cons"
 leaf fn 16 "str"
 leaf fn 17 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

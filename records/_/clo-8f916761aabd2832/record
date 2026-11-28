@@ -1,0 +1,12 @@
+vs-record 1
+name clo-8f916761aabd2832
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:664fed13c2099422030bd3c25739841efb2a2da6543177fb0f1b428fca63cd9d 95
+module clo-8f916761aabd2832 clo-8f916761aabd2832.wasm sha256:89076d28c49d79bb2ad9a58f5a17389feaeb3dfe8236761940382f4a5551944d 1695 kind=1 cid=clo-8f916761aabd2832 capc=0 argc=2 arity=66
+leaf clo-8f916761aabd2832 0 "vs.core/rt-lng-bits"
+leaf clo-8f916761aabd2832 1 "vs.core/num-mul"
+leaf clo-8f916761aabd2832 2 "vs.core/prog-h-fold-deopt!"
+leaf clo-8f916761aabd2832 3 "vs.core/num-int?"
+leaf clo-8f916761aabd2832 4 "vs.core/num-lt"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

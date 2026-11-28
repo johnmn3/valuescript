@@ -3,7 +3,7 @@ name eve.flat-io/varint-len
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:55931037195dd705859ec018c8292222b27ebe508a9e85c0ec70b86646e801ca 102
 module meta meta.wasm sha256:eab6c4b67128f86c92db9db23567003d1786099485fa5e77e9380af279274f0b 719 kind=0
-module fn fn.wasm sha256:4f9ab06eae5146cefe2435b6fc7f356adfbf3a9297124b3d787b1c954070f5d0 1234 kind=1 arity=65
+module fn fn.wasm sha256:02d664b836b377930694a601d068266e9dabafff155f47e8a957c93c4576ae87 1258 kind=1 arity=65
 leaf meta 0 "eve.flat-io/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,4 +22,4 @@ leaf fn 1 "vs.core/num-inc"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

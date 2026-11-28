@@ -3,7 +3,7 @@ name eve.jlog/decode-commit-body
 source vendor/eve/src/eve/jlog.cljc
 span sha256:52ee74b9a8979d22d6ac3249d412dfb1247f068f8cbf30f962b6f1e41442bed9 1084
 module meta meta.wasm sha256:48ee6cd3e4a3ffb694828025ff3571d10ff2cb1ca933abd98a8a3db22b47aa9b 938 kind=0
-module fn fn.wasm sha256:589955d40364b71c583c5d05ce4483af0416cbeb42c7e949eedc4dfe71bcc3c8 24377 kind=1 arity=65
+module fn fn.wasm sha256:0aa1d3b7cddf6de7ff43cc2cf52d5d1d61a58f75c4f7540fdb22b8a9f263a7da 24414 kind=1 arity=65
 leaf meta 0 "eve.jlog/decode-commit-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ inline eve.encoding/arraycopy
 inline eve.jlog/get-i32
 inline eve.jlog/rid-at
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

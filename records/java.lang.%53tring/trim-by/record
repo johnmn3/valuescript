@@ -3,7 +3,7 @@ name java.lang.String/trim-by
 source src/java/lang/String.vs
 span sha256:62562f3552774d8ad04384ea81d48b1378f7c802b170f735f0105030d541f904 482
 order 1000000
-module fn fn.wasm sha256:d276cbaaf22f8380381fabaef699eb32af856b7be79a358c8a5174f8067a652b 3239 kind=1 arity=68
+module fn fn.wasm sha256:ff16b37311487d751ef91454ce5611304fe9c1fabc25ff33dbbab18f8c788e3f 3295 kind=1 arity=68
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"
 leaf fn 2 "less-than"
@@ -23,4 +23,4 @@ leaf fn 15 "vs.core/rt-supersede"
 leaf fn 16 "map"
 leaf fn 17 "apply"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

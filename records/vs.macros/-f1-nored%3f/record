@@ -1,0 +1,18 @@
+vs-record 1
+name vs.macros/-f1-nored?
+source src/vs/macros.vs
+span sha256:d1ac2f33003f59433fcfae533b14b5a99c21d69d88f6a1d758e0ed3ca882bc08 347
+module fn fn.wasm sha256:f0becfdb6cac52ca9bdad80f20734aa61a5391a8b3e133da1fb74e80d4095ad4 4075 kind=1
+leaf fn 0 "clojure.core"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "+"
+leaf fn 3 "*"
+leaf fn 4 "-"
+leaf fn 5 "max"
+leaf fn 6 "min"
+leaf fn 7 "bit-and"
+leaf fn 8 "bit-or"
+leaf fn 9 "bit-xor"
+inline vs.macros/-val-eq
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

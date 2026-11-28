@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzdrop
 source src/vs/core.vs
 span sha256:d06a0795dc5d561d4698d87ed41fc93d4bf8761ffca398e5c521774161c86023 265
-module fn fn.wasm sha256:d0b7d7e421585b2fcfb48cd135730e8fc9d9a73a16d06fe4cabaf73bc76d2a52 887 kind=1
+module fn fn.wasm sha256:efde21888736a2fb62099b4737dc6d09f12a5fb37f4fd143d3da5fa7b0a6d223 911 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -10,4 +10,4 @@ leaf fn 3 "vs.core/rt-cell?"
 leaf fn 4 "vs.core/rt-cell-rest"
 leaf fn 5 "vs.core/prog-h-takedrop"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,714580cf40b6f852897019686602fb4a07018e42f17b52897a389b304b027250,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name java.util.Collections/fill
 source src/java/util/Collections.vs
 span sha256:2774743f3d7e820956488f41a9c2b1f81402f215bc9e199e9eb07a20c95dd61a 66
 order 1000000
-module fn fn.wasm sha256:5d1ccf62bc19dc8e54f7d0caf5f6915404d8b7ed81fd29aa1bcb8837e88a648a 3700 kind=1 arity=66
+module fn fn.wasm sha256:02e20ce6085f1e07f9b39e0df11c836bedc20c826eb3daa5aad6d4af00c2295b 3724 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -42,4 +42,4 @@ leaf fn 34 "first"
 leaf fn 35 "second"
 leaf fn 36 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

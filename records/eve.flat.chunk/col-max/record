@@ -3,14 +3,14 @@ name eve.flat.chunk/col-max
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
 order 1000000
-module fn fn.wasm sha256:4b17a111b7a95e5f8f506fcfa192690a02980d9e26f943057b7cd207aa8a37bc 678 kind=1 arity=65
+module fn fn.wasm sha256:48c9728fe82c759f25d4cc001b03e3625c8c82233462832638f2d10e82174647 729 kind=1 arity=65
 leaf fn 0 "identity"
 leaf fn 1 "vs.core/num-max"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-long"
 leaf fn 4 "map"
 leaf fn 5 "\x02:vs.fold/none"
-leaf fn 6 "clo-a5ddb50329310ea2"
+leaf fn 6 "clo-432f5cbe45bb075d"
 leaf fn 7 "vs.core/prog-h-c9-site"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.macros/-f1-counted?
+source src/vs/macros.vs
+span sha256:6b0a9aefb8b3a8b1157bd81394f0673c48244f9a8d0612489c910ceb384abea7 109
+module fn fn.wasm sha256:b713a7621592f4d79d82c2b956cd1ecd1885386ae329dcec8721f154cdb0e994 1478 kind=1
+leaf fn 0 "take"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "take-nth"
+leaf fn 3 "map-indexed"
+inline vs.macros/-val-eq
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

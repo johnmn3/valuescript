@@ -3,7 +3,7 @@ name java.lang.Double/toString
 source src/java/lang/Double.vs
 span sha256:70951a795efffdc814c21b47fbd46e599290f955323883ef4394e48f557f77fa 510
 order 1000000
-module fn fn.wasm sha256:ff775f1a335817bd4e3e88a38f5fc493f74d180670aa07ecd08aa03238cd2dd6 6586 kind=1 arity=65
+module fn fn.wasm sha256:6a960325033f96f80a858c09916f87b59137a5f468e97481ef5943e5e591ce61 6634 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -48,4 +48,4 @@ leaf fn 40 ".0"
 leaf fn 41 "0."
 leaf fn 42 "-"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

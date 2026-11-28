@@ -3,7 +3,7 @@ name java.util.Arrays/-array-of
 source src/java/util/Arrays.vs
 span sha256:2646c4dad9075b0679211fbc2067c6a418a9fc76769cda45f6b10b01305380e0 168
 order 1000000
-module fn fn.wasm sha256:66a69124754558fae6597007744c9dd4149174ff0c60b6e17414bf6703ef26b9 880 kind=1 arity=65
+module fn fn.wasm sha256:19d7b1d66573d00c6119bdd8af2d2cff999b62bd54005d826ba8205711652b8d 904 kind=1 arity=65
 leaf fn 0 "count"
 leaf fn 1 "make-array"
 leaf fn 2 "vector"
@@ -16,4 +16,4 @@ leaf fn 8 "aset"
 leaf fn 9 "next"
 leaf fn 10 "vs.core/rt-drop-own"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

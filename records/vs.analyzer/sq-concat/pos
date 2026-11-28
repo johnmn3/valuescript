@@ -10,7 +10,7 @@ b0+59 2 3 90 3 126
 b0+63 2 3 16 3 144 vs.analyzer/mx-acc-onto
 b0+65 2 3 129 3 143
 b0+148 2 3 16 3 144 vs.analyzer/mx-acc-onto
-b0+311 2 3 5 3 145
-b0+315 2 2 14 3 146 vs.analyzer/accumulator-2
-b0+333 2 2 3 3 147
-b0+337 0 0 0 0 0
+b0+335 2 3 5 3 145
+b0+339 2 2 14 3 146 vs.analyzer/accumulator-2
+b0+357 2 2 3 3 147
+b0+361 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name clo-9ee2f4c3d6decf12
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:a11483e2ea97b4bdfdfe93701eee85406efbd12a45f048861556c38a25d512ff 1699
-module clo-9ee2f4c3d6decf12 clo-9ee2f4c3d6decf12.wasm sha256:3faabe2480eacb662091d3b6ccc20768426ec135e6c152253cce157935b0fb0d 6242 kind=1 cid=clo-9ee2f4c3d6decf12 capc=1 argc=0 arity=65
+module clo-9ee2f4c3d6decf12 clo-9ee2f4c3d6decf12.wasm sha256:b0332470b6943e9621f80262f6c8dfff6f4d6ddb51f04407e29922c68d930c31 6298 kind=1 cid=clo-9ee2f4c3d6decf12 capc=1 argc=0 arity=65
 leaf clo-9ee2f4c3d6decf12 0 "nth"
 leaf clo-9ee2f4c3d6decf12 1 "vector?"
 leaf clo-9ee2f4c3d6decf12 2 "seq"
@@ -70,4 +70,4 @@ leaf clo-9ee2f4c3d6decf12 63 "concat"
 leaf clo-9ee2f4c3d6decf12 64 "eve.thread.fold/par-call"
 leaf clo-9ee2f4c3d6decf12 65 "eve.thread.fold/results"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

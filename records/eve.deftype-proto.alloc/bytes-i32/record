@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/bytes-i32
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:c8f5785d6b53099f9b229a894dab34bdf70af9237b6de5029811d4d3e259bf79 531
 module meta meta.wasm sha256:e6e3165c50e8c58acc948455dae2c16b5814d0f1daa2c8b088744fb2b71a21f2 1042 kind=0
-module fn fn.wasm sha256:ddf78adc0318f65a6353e4bbdba9490d5fc8a05a021b8520b21158d8e9d65df5 5071 kind=1 arity=66
+module fn fn.wasm sha256:45dff5321f5f84564f8f58bad64654fc42bfc8ae46006bd0dd3a5411650b27a2 5132 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/bytes-i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 6 "vs.core/num-uint"
 leaf fn 7 "vs.core/num-ulong"
 leaf fn 8 "vs.core/num-double"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

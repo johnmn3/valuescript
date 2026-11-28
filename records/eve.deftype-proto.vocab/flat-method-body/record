@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/flat-method-body
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:5d8d607b79b559bfb490c6b5bae978e6780ddc56b605f99b07f147f3d29df35d 1394
 module meta meta.wasm sha256:27ca83419210b678a91044e9d82cfa1f7a75a30fff4e88a3c919bc9596fb100c 1633 kind=0
-module fn fn.wasm sha256:9a6a41a48a13b8d2b5c695a8890e276383ab86d01d43cd85f159422a7fb882cb 1053 kind=1 arity=67
+module fn fn.wasm sha256:6b7ebdf466e624f4128aa4244556d4411a9173f7ea1f728e05e2793154f08a73 1069 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.vocab/flat-method-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 17 "list"
 leaf fn 18 "\x01let"
 leaf fn 19 "apply"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

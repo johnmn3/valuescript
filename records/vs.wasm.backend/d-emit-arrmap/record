@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-arrmap
 source src/vs/wasm/backend.vs
 span sha256:6aaf0c09e4da0e15d14d2fff35d560d5b536b1a1a1981fe2f9057a93002ad09e 861
-module fn fn.wasm sha256:74a222cf919238f6f4e96686cf8998aa2425f5c7a09e9bb4d4b39d4acc78bb2c 2743 kind=1
+module fn fn.wasm sha256:6f7f60bb47df4c89cd73310a3759ccd0c24ca88f94325bb79cef49313cb3ff07 2767 kind=1
 module clo-40553d4ac9093471 clo-40553d4ac9093471.wasm sha256:4a5cebd7e8d72f61ca8ae8605c0fa9e03ce22b93e81aad6884f0345e582a71f2 364 kind=1 cid=clo-40553d4ac9093471 capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "args"
@@ -51,4 +51,4 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

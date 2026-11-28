@@ -3,7 +3,7 @@ name eve.deftype-proto.data/ISabpType--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1270a9ccb144d4abac65eedd8737d0ef7eb8a77ad19a605dbdfc8e884662cd5c 49
 order 1000000
-module fn fn.wasm sha256:c9292be1ea5a6e5f21a6b707d28f24047c71f53cfc3501e661b1ba13ae19de22 2861 kind=1 arity=65
+module fn fn.wasm sha256:971cffeaf1429274803247e70c96451a13e88a2992a40f6413129de36aea45e4 2885 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -2,7 +2,7 @@ vs-record 1
 name clo-f19c6b319e476e33
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:411dc360aeb3236799b1622e423acef2ce478bf7da6e9ca73b51367df31824a8 2483
-module clo-f19c6b319e476e33 clo-f19c6b319e476e33.wasm sha256:e35e0080bf444d299951abfcb55c824f529c2aa4959f1160bc180f9609358749 12730 kind=1 cid=clo-f19c6b319e476e33 capc=0 argc=3 arity=67
+module clo-f19c6b319e476e33 clo-f19c6b319e476e33.wasm sha256:e4b7de3977d38257f070b2be6ce23452e89c5a3552f368628bc76daff1bd687c 12922 kind=1 cid=clo-f19c6b319e476e33 capc=0 argc=3 arity=67
 leaf clo-f19c6b319e476e33 0 "\x02:vs-lay--1679067756"
 leaf clo-f19c6b319e476e33 1 "vs.core/rt-slot-ref"
 leaf clo-f19c6b319e476e33 2 "\x02:inner"
@@ -74,4 +74,4 @@ leaf clo-f19c6b319e476e33 67 "eve.deftype-proto.alloc/ctx-free!"
 leaf clo-f19c6b319e476e33 68 "eve.deftype-proto.alloc/-sio-free!"
 leaf clo-f19c6b319e476e33 69 "next"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

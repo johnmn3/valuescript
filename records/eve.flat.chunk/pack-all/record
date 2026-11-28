@@ -3,7 +3,7 @@ name eve.flat.chunk/pack-all
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3d8457c4c3358005e5c0d95dd28759f5a778db00538c579120ce2dbef249dba6 2067
 module meta meta.wasm sha256:9da8e62b2c537860ee29026b6ef15584fe2ef0b9a4bdad72841ad391d51c0d96 1663 kind=0
-module fn fn.wasm sha256:c3996e7e9d14b70f39da8bacadccf7cee95b0bc07ed8f5a52180f54244dcdc39 2574 kind=1 arity=65
+module fn fn.wasm sha256:ebdeadbfa7d84b424f6fcb4b33c2b28935e9b691ddc3a47052261916138cb5bc 2598 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pack-all"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 17 "conj"
 leaf fn 18 "vs.core/rt-supersede"
 inline eve.flat.chunk/pack-rep
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

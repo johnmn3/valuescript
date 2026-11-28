@@ -3,7 +3,7 @@ name eve.vec/do-assoc
 source vendor/eve/src/eve/vec.cljc
 span sha256:1a431452e0e486c9d749dce27818c230a56a5800fab1816b806d71fe391d50b0 467
 module meta meta.wasm sha256:837204617b4c805ddbe4c28d4a3ec57603a92385cc61cbf178b31e251f2d4a2c 850 kind=0
-module fn fn.wasm sha256:5df42688281ac6ef97bdc8d99dc34bd6336e2843047154c27fce305e1f1ef150 14289 kind=1 arity=69
+module fn fn.wasm sha256:dc49b4788dfdc902f70f7aa1844b902a38fcea8060d9148d06e0bf17879ea738 13697 kind=1 arity=69
 leaf meta 0 "eve.vec/do-assoc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,17 +39,17 @@ leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "mmap/copy!"
 leaf fn 14 "eve.deftype-proto.alloc/-sio-copy-block!"
 leaf fn 15 "eve.vec/MASK"
-leaf fn 16 "mmap/store-i32!"
-leaf fn 17 "mmap/i32!"
-leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 19 "eve.deftype-proto.alloc/node-i32"
-leaf fn 20 "eve.vec/SHIFT_STEP"
-leaf fn 21 "vs.core/num-sub"
-leaf fn 22 "eve.vec/do-assoc"
-leaf fn 23 "vs.core/num-uint"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 17 "eve.deftype-proto.alloc/node-i32"
+leaf fn 18 "eve.vec/SHIFT_STEP"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "eve.vec/do-assoc"
+leaf fn 21 "vs.core/num-uint"
+leaf fn 22 "mmap/store-i32!"
+leaf fn 23 "mmap/i32!"
 leaf fn 24 "vs.core/num-zero?"
 inline eve.vec/clone-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

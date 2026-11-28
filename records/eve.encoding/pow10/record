@@ -3,7 +3,7 @@ name eve.encoding/pow10
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:dcc3b604bf35a119900a867ca95f6528e12f7dba5ac3ec0fe0fe2add227d339c 84
 module meta meta.wasm sha256:45e503ff7e00cca1c0d86004f7aecbf48bf8e39d7b6786851200ec94e33f9152 770 kind=0
-module fn fn.wasm sha256:096255417a081e9d19c7f402599c1195e30aee8c91b6b9d434f5750c936e1fac 1076 kind=1 arity=65
+module fn fn.wasm sha256:e7fd77d5c8e1d5b8cdf2ef5d958190cb0ecd32473ecc3f2fc69f69348b461dbd 1124 kind=1 arity=65
 leaf meta 0 "eve.encoding/pow10"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 2 "vs.core/num-inc"
 leaf fn 3 "vs.core/num-mulp"
 leaf fn 4 "vs.core/num-lt"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

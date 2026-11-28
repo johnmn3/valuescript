@@ -5,7 +5,7 @@ span sha256:69798664dc5fe6928dae3d85e1d6fb894c8dc8de260329c040baa73c6ea73ae9 115
 module meta meta.wasm sha256:ade8f60983e03f28942a8f9d497d975840e11d0e30d64153b4b6e19780a607cc 1189 kind=0
 module value value.wasm sha256:93fdb607112021df1e80711ff3ea65bc522039e213c6ba5bc7893380e2f80f87 477 kind=2
 module meta.1 meta.1.wasm sha256:c34dabd1107b30768fa6fdbc781438bea3cde3c6ed81935f48e959eb838aa128 702 kind=0
-module fn fn.wasm sha256:b8fa2d149208ec0a4f2b946c97d08bf163dc015956f3c71e312eb04c9616bb96 5421 kind=1 arity=65
+module fn fn.wasm sha256:a0634bf8f27b3b315b64a6930ca296e483dc2c332335670700c8a273049be118 5490 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-checkpoint!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -109,4 +109,4 @@ inline eve.jlog/anchor-seq
 inline eve.jlog/encode-anchor-body
 inline eve.jlog/read-record
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

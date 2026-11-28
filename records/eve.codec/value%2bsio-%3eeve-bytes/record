@@ -5,7 +5,7 @@ span sha256:2bb69986670411e69c51b6c03832ae052e77ba378e2b2e488f091b991ab98de0 492
 module meta meta.wasm sha256:0a36fb4ebc631d7db04b1d2ef901b030492ba4e992b8effe779e93cc7c69b42d 1228 kind=0
 module value value.wasm sha256:3feb715cac3c9c1c0262ee447ded9ae4f1a2489b4be2118e5772f3a60f7d87db 482 kind=2
 module meta.1 meta.1.wasm sha256:87dd86510581a9402e8afb527674fbd7936eaa4994e45d771548ae55dd2959d1 712 kind=0
-module fn fn.wasm sha256:9ba231110fdc7390c61a70d4dcec045219cb090d03c4f1c6d54c960ba3af032b 23941 kind=1 arity=66
+module fn fn.wasm sha256:70c2437f563aa2981baf1ec66c2f83e8b7ae3705fe84540ab9670696a25acbf2 23993 kind=1 arity=66
 leaf meta 0 "eve.codec/value+sio->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -170,4 +170,4 @@ inline eve.encoding/host-char?
 inline eve.encoding/ratio?
 inline eve.fast-proto/fast-satisfies?-impl
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.map/read-kv-bytes-at
 source vendor/eve/src/eve/map.cljc
 span sha256:9ea60a4c0e31071cceaad727a3cd7229c49d6279236f4762c059e99898f4e521 394
 module meta meta.wasm sha256:10b6d864289a6c5b7394e9626311cdca80db69c41a4e3de1db923620b709c2b8 1048 kind=0
-module fn fn.wasm sha256:bb556df1ec4db2e074433f8e562ec1cbfb6bdb8b1244cbfb09ab819d1f91abe8 7606 kind=1 arity=67
+module fn fn.wasm sha256:4de6ccd4632069463a7a1c06d023fce2db6835a97ec4ad2f43dd75544c9441e8 7702 kind=1 arity=67
 leaf meta 0 "eve.map/read-kv-bytes-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 14 "mmap/i32"
 leaf fn 15 "vs.core/num-long"
 inline eve.slab-io/read-bytes
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

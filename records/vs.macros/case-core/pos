@@ -24,7 +24,7 @@ b0+500 2 2 3 10 43
 b0+501 2 8 13 8 25 vs.macros/-sym
 b0+511 2 8 5 10 42 vs.macros/-list3
 b0+513 2 9 7 9 20 vs.macros/-vec2
-b0+902 2 8 5 10 42 vs.macros/-list3
-b0+904 2 10 7 10 41
-b0+920 2 8 5 10 42 vs.macros/-list3
-b0+1317 0 0 0 0 0
+b0+926 2 8 5 10 42 vs.macros/-list3
+b0+928 2 10 7 10 41
+b0+944 2 8 5 10 42 vs.macros/-list3
+b0+1365 0 0 0 0 0

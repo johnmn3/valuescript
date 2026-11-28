@@ -6,7 +6,7 @@ module meta meta.wasm sha256:c4656888e153654832108afccad26dd9191a906071b931197d9
 module meta.1 meta.1.wasm sha256:c01f6c8cd8f56b07f897e8283f1cd2d26eeb81ff3c8f470ff347d5c2bda7f89e 767 kind=0
 module meta.2 meta.2.wasm sha256:c4656888e153654832108afccad26dd9191a906071b931197d948d629ece36c1 444 kind=0
 module meta.3 meta.3.wasm sha256:da28d4be33ab7acce8683930a82ac47cfc3c5ae596db540a251f78217c26f70a 451 kind=0
-module fn fn.wasm sha256:63aee2d8fde0bac52d4e42e2c9ae0d5b9108100a5ebec53dc34e8870b2277b88 2298 kind=1 arity=66
+module fn fn.wasm sha256:57d8f8836f643832c09dde1910e7f97105243a5ff0f76a8942676789075228c7 2306 kind=1 arity=66
 leaf meta 0 "eve.host/defcore"
 leaf meta 1 "make-fn-value"
 leaf meta.1 0 "eve.host/defcore"
@@ -109,4 +109,4 @@ leaf fn 77 "\x01vreset!"
 leaf fn 78 "\x01deref"
 leaf fn 79 "concat"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

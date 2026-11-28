@@ -3,7 +3,7 @@ name eve.deftype-proto.sio/slab-type
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
 module meta meta.wasm sha256:2a7ee4b6b822e2c30c35f17dc764982ff13382767ecc661b8e98810350e84292 1273 kind=0
-module fn fn.wasm sha256:6e27f07253dcf18192562174d02a35ac2c72dbf6a65b097bda34b9f83ff2a42a 4316 kind=1 arity=66
+module fn fn.wasm sha256:4382d755360bbc9e8c567fc2e01d42f37d7cc217f76fcc137cb5a4019981f35a 4380 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.sio/slab-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -114,4 +114,4 @@ leaf fn 81 "-type-key"
 inline eve.deftype-proto.sio/clj-boilerplate
 inline eve.deftype-proto.sio/print-method-form
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

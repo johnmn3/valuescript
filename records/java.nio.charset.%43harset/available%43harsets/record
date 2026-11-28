@@ -3,7 +3,7 @@ name java.nio.charset.Charset/availableCharsets
 source src/java/nio/charset/Charset.vs
 span sha256:18467b6ce0830c0098fa32c44845a2bb00a110b149d6a3e5086d33f78891a6d5 87
 order 1000000
-module fn fn.wasm sha256:34b3c70dadcbe4b5a71fbe5d8b267acfc4032dda0bed3af7afb8ddf0d1fb80de 636 kind=1 arity=64
+module fn fn.wasm sha256:88843f0527a66cfd3d87b7e0ee0f01cfd541a9655ccd95e59627e3b8e41dcf4e 644 kind=1 arity=64
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "clo-f15bbc2d03ff90fa"
 leaf fn 2 "java.nio.charset.Charset/-names"
@@ -12,4 +12,4 @@ leaf fn 4 "keys"
 leaf fn 5 "map"
 leaf fn 6 "into"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

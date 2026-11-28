@@ -2,7 +2,7 @@ vs-record 1
 name clo-61aec7f606641f5a
 source vendor/eve/src/eve/atom.cljc
 span sha256:e41354b252d020a4aa0ceec5c71ad642b434bbe59f319c76b352f43cf613a75b 1766
-module clo-61aec7f606641f5a clo-61aec7f606641f5a.wasm sha256:2aae66e95690f155087a6812ad43e0b20d9e289ef3a7e52e42f9b43f10fd97bf 6840 kind=1 cid=clo-61aec7f606641f5a capc=4 argc=0 arity=68
+module clo-61aec7f606641f5a clo-61aec7f606641f5a.wasm sha256:b606af6405f2a7ad528a5e52bab988c44114474e63e73fea0eb37ea0afd50c88 6864 kind=1 cid=clo-61aec7f606641f5a capc=4 argc=0 arity=68
 leaf clo-61aec7f606641f5a 0 "vs.core/prog-h-vs-type"
 leaf clo-61aec7f606641f5a 1 "map?"
 leaf clo-61aec7f606641f5a 2 "map"
@@ -95,4 +95,4 @@ leaf clo-61aec7f606641f5a 88 "\x02:log"
 leaf clo-61aec7f606641f5a 89 "\x02:slot-idx"
 leaf clo-61aec7f606641f5a 90 "eve.atom/claim-live-slot!"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

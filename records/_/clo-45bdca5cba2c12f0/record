@@ -1,0 +1,25 @@
+vs-record 1
+name clo-45bdca5cba2c12f0
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-45bdca5cba2c12f0 clo-45bdca5cba2c12f0.wasm sha256:c64687b8b47f0c036661413ee0eca46dadfdbee8e5e0c368c09b5456876f5d0c 3012 kind=1 cid=clo-45bdca5cba2c12f0 capc=0 argc=1 arity=65
+leaf clo-45bdca5cba2c12f0 0 "transient"
+leaf clo-45bdca5cba2c12f0 1 "clo-66a4794000a59e6b"
+leaf clo-45bdca5cba2c12f0 2 "vs.core/rt-indexed?"
+leaf clo-45bdca5cba2c12f0 3 "vs.core/char-count"
+leaf clo-45bdca5cba2c12f0 4 "vs.core/rt-lng-bits"
+leaf clo-45bdca5cba2c12f0 5 "nth"
+leaf clo-45bdca5cba2c12f0 6 "conj!"
+leaf clo-45bdca5cba2c12f0 7 "reduced?"
+leaf clo-45bdca5cba2c12f0 8 "unreduced"
+leaf clo-45bdca5cba2c12f0 9 "vs.core/num-inc"
+leaf clo-45bdca5cba2c12f0 10 "vs.core/rt-range-parts"
+leaf clo-45bdca5cba2c12f0 11 "vs.core/num-long"
+leaf clo-45bdca5cba2c12f0 12 "vs.core/num-mul"
+leaf clo-45bdca5cba2c12f0 13 "vs.core/num-add"
+leaf clo-45bdca5cba2c12f0 14 "seq"
+leaf clo-45bdca5cba2c12f0 15 "first"
+leaf clo-45bdca5cba2c12f0 16 "next"
+leaf clo-45bdca5cba2c12f0 17 "persistent!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

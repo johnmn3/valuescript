@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-loop-at1
 source src/vs/wasm/backend.vs
 span sha256:8153850298c46eb734d06bfd3f3cf03b1a9d4299b97d9beb68a94167196e3117 5244
-module fn fn.wasm sha256:8cbac381e62eec176e6751709514b69b1e00cc822a3b34cca6fe4cc5a22e6f9a 6791 kind=1
+module fn fn.wasm sha256:e5568bedc5fda06e444b89742a25467d33e8b886020e99df6d85303ab83a7cf2 6900 kind=1
 module clo-ff86d4d6205e6a7e clo-ff86d4d6205e6a7e.wasm sha256:43d29106116456f793779e4ea403949d147093a96886d5ca8c9bc8be3c31d999 460 kind=1 cid=clo-ff86d4d6205e6a7e capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "identity"
@@ -82,4 +82,4 @@ inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/loop-form
 inline vs.wasm.backend/lsym
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

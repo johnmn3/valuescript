@@ -18878,30 +18878,53 @@
 ;; RERUN, so the answer is the written form's, exception included. CODE, the combiner family:
 ;;   0 an associative RF (min max bit-and bit-or bit-xor concat merge, merge-with over one): each slice reduced from
 ;;     NONE (its first element is its partial's start — no identity is assumed), the partials combined by RF;
-;;   1 + / 2 * over Longs only: an element or a partial outside (-2^62, 2^62) for + ((-2^31, 2^31) for *), or not a
+;;   1 + / 2 * over Longs only: an element or a partial outside (-2^52, 2^52) for + ((-2^26, 2^26) for *; core's checked
+;;     step, prog-h-c9-small? — the fused slice checks (-2^62, 2^62) / (-2^31, 2^31) in the program's arithmetic), or not a
 ;;     Long, deopts — so no serial prefix sum (product) of the site can overflow and the regrouped answer is the
 ;;     serial one; a Double, a ratio, a bigint, an overflow all rerun the written form;
 ;;   3 / 4 merge-with + / * (RF's own op checked per key as 1 / 2);
 ;;   5 conj / into: each slice's elements in order into [] (by RF), conj'd onto the accumulator in slice order;
 ;;   6 frequencies, 7 group-by (RF the key fn), 8 count — a slice's map (count) merged by key in slice order.
 ;; XF is nil or the site's stateless transducer (map / filter / remove / keep stages), applied inside each slice.
-;; a Long strictly inside (-2^b, 2^b)
+;; a Long strictly inside (-2^b, 2^b). A Long is the tower's kind 0 (rt-nkind, what int? reads), not a block tag: a Long
+;; past i32 lives in a FLOAT64 box (its payload integral), and so does every element the range walk hands a step
+;; (prog-h-fold-reduce's kind-1 arm) — the tag test (rt-float?) read them as Doubles and deopted. MEASURED (CP26 7c781f15
+;; and pair aec70c6f alike, `vs run --workers 4`): (* 3000000 3000) rt-nkind 0, rt-float? true, small? false; range
+;; elements 500… rt-float? true, float? false; so every C9 + / * site over a range, and over any source once an element
+;; or a partial passed 2^31, reran its written form after its slices ran (C9 over (vec (map #(* % 10000000) (range
+;; 2000))) answered its rerun)
+;; THE BOUND AS A LITERAL: core's own bit-shift-left is the corpus's 32-bit shift — (bit-shift-left 1 62) answered 2^30
+;; here and (bit-shift-left 1 31) a negative, so every Long past 2^30 deopted (MEASURED, CP26 and pair 4e2adffe alike:
+;; (prog-h-c9-small? 1500000000 62) false, 1000000000 true; the same body in a program, whose shift is 64-bit, true). The
+;; bounds are chosen exact under either width of core's + and * (prog-h-c9-arith): for + (b 62) every operand and answer
+;; inside 2^52, so a sum stays below 2^53; for * (b 31) inside 2^26, so a product stays below 2^52. Past them the site
+;; deopts and reruns the written form — slower, never wrong. (C9's fused slice, analyzer.vs f6-c9-slice-form, checks in
+;; the program's own 64-bit arithmetic and keeps 2^62 / 2^31.)
+;; THE PROGRAM'S ROWS (perf-B 2026-11-27): the bound is compared, and the checked + / * computed, by the program's own
+;; num-lt / num-add / num-mul — called by name, as core's arity rows do — never by core's own < + *: a Long past i32 is a
+;; FLOAT64 box, and core's < did not order it against the bound (MEASURED, pair 62489c16: the body above answered
+;; (prog-h-c9-small? 1500000000 62) true — an INT32 box — and (prog-h-c9-small? 9000000000 62) false; the same comparison
+;; through num-lt from a program true). The rows are what (< y lim) and (+ a x) mean in a program: exact over Longs
+;; THE BOUND BUILT, NOT WRITTEN: an integer literal past i32 in core does not read as the number written (a program's is an
+;; rt-lng-bits call; core's is not — MEASURED, pair 62489c16 / d04ecdf4: with (num-lt x 4503599627370496), 1500000000 (an INT32
+;; box) passed and the computed 9000000000 (a FLOAT64 box, rt-nkind 0) failed). 2^52 is made once, by the program's own
+;; num-mul over two i32 literals, so it is the exact Long; 2^26 is an i32 literal
+(def prog-h-c9-lim52 (num-mul 67108864 67108864))
+(def prog-h-c9-nlim52 (num-sub 0 prog-h-c9-lim52))
 (defn prog-h-c9-small? [x b]
   (if (rt-num? x)
-    (if (rt-float? x)
-      false
-      (if (rt-xnum? x)
-        false
-        (let [lim (bit-shift-left 1 b)
-              y (rt-num x)]
-          (if (< y lim) (< (- 0 lim) y) false))))
+    (if (= (rt-nkind x) 0)
+      (if (num-lt x (if (= b 31) 67108864 prog-h-c9-lim52))
+        (num-lt (if (= b 31) -67108864 prog-h-c9-nlim52) x)
+        false)
+      false)
     false))
 ;; checked + (b 62) and * (b 31): both operands and the answer inside the bound, else a deopt
 (defn prog-h-c9-arith [code a x]
   (let [b (if (= code 2) 31 62)]
     (if (prog-h-c9-small? x b)
       (if (prog-h-c9-small? a b)
-        (let [r (if (= code 2) (* (rt-num a) (rt-num x)) (+ (rt-num a) (rt-num x)))]
+        (let [r (if (= code 2) (num-mul a x) (num-add a x))]
           (if (prog-h-c9-small? r b) r (prog-h-fold-deopt!)))
         (prog-h-fold-deopt!))
       (prog-h-fold-deopt!))))
@@ -18913,7 +18936,7 @@
 (defn prog-h-c9-arith-c [code a x]
   (let [b (if (= code 2) 31 62)]
     (if (if (prog-h-c9-small? x b) (prog-h-c9-small? a b) false)
-      (let [r (if (= code 2) (* (rt-num a) (rt-num x)) (+ (rt-num a) (rt-num x)))]
+      (let [r (if (= code 2) (num-mul a x) (num-add a x))]
         (if (prog-h-c9-small? r b) r :vs.fold/c9-deopt))
       :vs.fold/c9-deopt)))
 (defn prog-h-c9-merge-c [code a p]
@@ -18987,7 +19010,13 @@
     ;; the partial crosses to the combining thread boxed: [] for a slice that met no element (code 0's NONE, tested
     ;; here on the thread that made it), [r] otherwise
     (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
-(defn prog-h-c9-site [code rf xf init coll rerun]
+;; THE FUSED SLICE (perf-B 2026-11-27; Profile A and the C9 split married at the site): sl, when the analyzer wrote one
+;; (f6-c9-slice-form, codes 1 / 2 only), is the slice's reduction as SOURCE — (fn [s] (reduce STEP SEED <the stages over
+;; s>)), STEP the checked + / * spelled inline — so F1 fuses it into one loop over the slice (a range slice by
+;; arithmetic, in the rung) instead of the stage closures prog-h-c9-slice composes per element. Its deopt is the same
+;; prog-h-fold-deopt! throw, so the site's protocol (a deopt anywhere reruns the written form) is unchanged. A file slice
+;; keeps prog-h-c9-slice (its fold is the file reader's)
+(defn prog-h-c9-site-s [code rf xf init coll rerun sl]
   (let [slices (prog-h-fold-slices-of (rt-nil) coll)
         acc0 (if (< code 6) init (prog-h-c9-seed code))]
     (if (< (rt-vcount slices) 2)
@@ -18995,9 +19024,24 @@
       (if (if (< code 3) (if (= code 0) false (if (rt-ident? init :vs.fold/none) false (not (prog-h-c9-small? init (if (= code 2) 31 62))))) false)
         (rerun)
         (let [r (prog-h-fold-site (fn [a p] (prog-h-c9-comb code rf a p))
-                                  (fn [s] (prog-h-c9-slice code rf xf s))
+                                  (if (rt-nil? sl)
+                                    (fn [s] (prog-h-c9-slice code rf xf s))
+                                    (fn [s] (if (file-slice-desc? s) (prog-h-c9-slice code rf xf s) (prog--vector--1 (rt-call1 sl s)))))
                                   slices acc0 rerun)]
           (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r))))))
+(defn prog-h-c9-site [code rf xf init coll rerun] (prog-h-c9-site-s code rf xf init coll rerun (rt-nil)))
+;; THE SITE WITH NO CLOSURE OVER THE PROGRAM'S LOCALS (perf-B 2026-11-27; analyzer.vs f6-c9-emit): sl is the fused slice
+;; taking the locals its stages read as a vector, (fn [s env] (let [k (nth env 0) …] …)), so nothing the site builds closes
+;; over them; the answer is :vs.fold/rerun when the written form must run, which the caller runs in its own frame. A local
+;; any closure captures is held boxed in its whole frame — MEASURED (pair 5ff228c9, pb/fuse/kl.vs): (->> (range n) (map
+;; #(mod (* % k) 1000003)) (reduce + 0)) with k captured 2,000–2,860 ns and 4.16–4.77 allocations an element, uncaptured
+;; 15.3 / 0 — and the rerun thunk and the slice were such closures
+(defn prog-h-c9-site-e [code rf xf init coll sl env]
+  ;; xf nil (the stages read the program's locals, so the site did not build their transducer): a file source, whose
+  ;; slices core folds through xf, runs the written form
+  (if (if (rt-nil? xf) (file-range? coll) false)
+    :vs.fold/rerun
+    (prog-h-c9-site-s code rf xf init coll (fn [] :vs.fold/rerun) (fn [s] (rt-call2 sl s env)))))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract

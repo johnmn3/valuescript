@@ -978,10 +978,11 @@
               (recur end t))))))
 
 (defn check
-  "nil when the bytes s are a valid module, else the reason (a string naming the defect and its offset)"
-  [s]
+  "nil when the bytes b are a valid module, else the reason (a string naming the defect and its offset). b is a binary
+   or a byte string: a binary is read through ONE string view (rt-bin-str, one copy: no binary sub-range row yet)"
+  [b]
   (try
-    (let [n (count s)]
+    (let [s (if (binary? b) (vs.core/rt-bin-str b) b) n (count s)]
       (when (< n 4) (bad "unable to read the magic" 0))
       (when-not (and (= (.charCodeAt s 0) 0) (= (.charCodeAt s 1) 0x61) (= (.charCodeAt s 2) 0x73) (= (.charCodeAt s 3) 0x6d))
         (bad "bad magic value" 4))
@@ -1009,4 +1010,4 @@
         nil))
     (catch Exception e (str (ex-message e) " at " (:at (ex-data e))))))
 
-(defn valid? "whether the bytes s are a valid module" [s] (nil? (check s)))
+(defn valid? "whether the bytes b (a binary or a byte string) are a valid module" [b] (nil? (check b)))

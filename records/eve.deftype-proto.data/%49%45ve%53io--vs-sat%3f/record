@@ -3,7 +3,7 @@ name eve.deftype-proto.data/IEveSio--vs-sat?
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1fef8481871623f941a73134e2e4542e19a173a347cf2f1c1b4cd7c5ecf6cab1 223
 order 1000000
-module fn fn.wasm sha256:b966fdd433117b1ee092eb6b27444b15a35e43ae21d5aac6cdae1676e78e9d24 2859 kind=1 arity=65
+module fn fn.wasm sha256:1a19b07d2c7a5d9bb415c5b4380dae1d75c154440601921f873a71b9e857c884 2883 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

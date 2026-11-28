@@ -3,7 +3,7 @@ name java.util.Collections/-sub-at?
 source src/java/util/Collections.vs
 span sha256:1c31cc7e960a8567604cb09469622fab7351f0d12b1a2c70ce6f0203fe7a2165 122
 order 1000000
-module fn fn.wasm sha256:dfe8797b0c11989b4a965feb4daa42d9925facc3183ad2a3a52e214b16b514ed 670 kind=1 arity=67
+module fn fn.wasm sha256:3b7499592fed5172e3ae056c0378db7868741884fb7cbeec610d423038c431fd 678 kind=1 arity=67
 leaf fn 0 "true?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-825ae72df15ab6ae"
@@ -12,4 +12,4 @@ leaf fn 4 "range"
 leaf fn 5 "map"
 leaf fn 6 "every?"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

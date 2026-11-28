@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/find-zeroed-slot
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:c30209f5f4c3b63674705c507c272e0d3be096ce54b75499ad2e752ab8c1e9af 538
 module meta meta.wasm sha256:8323c2972fbbb1e0df9c71a7f3ce9a5dfe38201619ce600aab0f469b11ed6ac1 1031 kind=0
-module fn fn.wasm sha256:ac9915db2bb5837c9c8828e306951ea10ed6e1472c5bb1c96336beddf3655805 6415 kind=1 arity=68
+module fn fn.wasm sha256:2ec9bcbf6c0a4c76de1ed2fff7727e70b60027ce357c95b9571a4078bddf5a8c 6476 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/find-zeroed-slot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 18 "vs.core/num-ge"
 leaf fn 19 "vs.core/num-bnot"
 inline eve.deftype-proto.coalesc/desc-load
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

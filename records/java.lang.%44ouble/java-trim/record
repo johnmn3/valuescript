@@ -3,7 +3,7 @@ name java.lang.Double/java-trim
 source src/java/lang/Double.vs
 span sha256:a10cdcb40a73685fa16123c6ad41dbaff99cf7cb5e98d3ae6e2bc4b9abf6a22f 369
 order 1000000
-module fn fn.wasm sha256:e7a1b8f2fa4c90c93da4f45257185603caf4873b684e1c0585dc6d63a04dc334 1700 kind=1 arity=65
+module fn fn.wasm sha256:5afc493213228358991e76afc7757a46f72f66889572f131d0adb2d6ce9ef6e9 1732 kind=1 arity=65
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
@@ -19,4 +19,4 @@ leaf fn 11 "subvec"
 leaf fn 12 "map"
 leaf fn 13 "apply"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

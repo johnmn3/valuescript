@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/node-i32
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:ea0be217e965ef718a97c6ef021809f7d7ebe40ecb8d778dcae38144f2fec7a9 1045
 module meta meta.wasm sha256:1877f80a84698eb3a42944c374bc50803aba4d9cbbab413876ddf381233e900b 1081 kind=0
-module fn fn.wasm sha256:5028cc1d9c504d6fd35267fd3c666c817b146bf3cc7ce3fe68944e8dbfa58007 15735 kind=1 arity=67
+module fn fn.wasm sha256:77eeaff816cba8a9cf025cf9319abf864c2cb47848f5275715d7c119ff288309 16307 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/node-i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,4 +68,4 @@ inline eve.deftype-proto.alloc/node-heap-bytes
 inline eve.deftype-proto.alloc/node-region
 inline eve.mem/-plain-load-i32
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

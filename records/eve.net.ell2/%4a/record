@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/J
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:8564e569069028485d87b398421b5c9c70babfd8b2e8fff7bae604acf37d79a9 26
-module value value.wasm sha256:3699f016ecb0440d949c50f766d86e90c626283506a660e410ed17be094635ff 1568 kind=2
+module value value.wasm sha256:9475001a061a440e99f6fea6e892d6de32675ce33b63af5c17bb626302dc240c 1629 kind=2
 module meta meta.wasm sha256:b1e20bec6943e3eda2d7d9e725e8c4450ba52604dfbf5554a4c9cb5906e93e98 479 kind=0
 leaf value 0 "eve.net.ell2/J"
 leaf value 1 "vs.core/num-zero?"
@@ -28,4 +28,4 @@ leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline eve.net.ell2/fe-of-int
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

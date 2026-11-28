@@ -2,7 +2,7 @@ vs-record 1
 name clo-24125b9b4bc21f13
 source src/java/util/AbstractCollection.vs
 span sha256:99e4a4e7787e56ec92fecd9abe4d7b183df90c92af2bdba9e60dfd2dca94ed0a 638
-module clo-24125b9b4bc21f13 clo-24125b9b4bc21f13.wasm sha256:84e5b8303b2380b4acd4d2ee0f0f354137075da28f874e6f8b71c7f0a950f1e4 2692 kind=1 cid=clo-24125b9b4bc21f13 capc=0 argc=2 arity=66
+module clo-24125b9b4bc21f13 clo-24125b9b4bc21f13.wasm sha256:afda06f306c4a9da36a34af6163c20de897c7dbca895517aeb9c6225b852d446 2716 kind=1 cid=clo-24125b9b4bc21f13 capc=0 argc=2 arity=66
 leaf clo-24125b9b4bc21f13 0 "map?"
 leaf clo-24125b9b4bc21f13 1 "\x02:vs-type"
 leaf clo-24125b9b4bc21f13 2 "get"
@@ -31,4 +31,4 @@ leaf clo-24125b9b4bc21f13 24 "fn?"
 leaf clo-24125b9b4bc21f13 25 "accept"
 leaf clo-24125b9b4bc21f13 26 "next"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

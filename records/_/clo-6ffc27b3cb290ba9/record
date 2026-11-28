@@ -2,7 +2,7 @@ vs-record 1
 name clo-6ffc27b3cb290ba9
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
-module clo-6ffc27b3cb290ba9 clo-6ffc27b3cb290ba9.wasm sha256:d3c6d9da6fd8f7e0b2b054f5e016139a8ee06791462b823ee8987d44da87384b 6530 kind=1 cid=clo-6ffc27b3cb290ba9 capc=0 argc=6 arity=70
+module clo-6ffc27b3cb290ba9 clo-6ffc27b3cb290ba9.wasm sha256:1d15f6c8ad69cc0afa2fff653074c2c277b6ba312ecd4ad56bb5869ba2649338 6626 kind=1 cid=clo-6ffc27b3cb290ba9 capc=0 argc=6 arity=70
 leaf clo-6ffc27b3cb290ba9 0 "\x02:vs-lay--1267614709"
 leaf clo-6ffc27b3cb290ba9 1 "vs.core/rt-slot-ref"
 leaf clo-6ffc27b3cb290ba9 2 "\x02:regions"
@@ -23,4 +23,4 @@ leaf clo-6ffc27b3cb290ba9 16 "eve.mem/IMemRegion--vs-t--read-bytes"
 leaf clo-6ffc27b3cb290ba9 17 "vs.core/rt-ptab-call3"
 leaf clo-6ffc27b3cb290ba9 18 "eve.mem/IMemRegion--vs-t--write-bytes!"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -2,7 +2,7 @@ vs-record 1
 name clo-d1cb612c64f70156
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9b22ef342446d5bf30012fc75e89f09f45ed31f0a45447b686d79b0a862a737d 858
-module clo-d1cb612c64f70156 clo-d1cb612c64f70156.wasm sha256:f873a7e5f826fcf041b52c5c80fddc06265191f1b63cd24e459466d75a189aa7 4001 kind=1 cid=clo-d1cb612c64f70156 capc=4 argc=0 arity=68
+module clo-d1cb612c64f70156 clo-d1cb612c64f70156.wasm sha256:4f5aba58dfcbfca48d77be8ccf48c0d26b85a196e45cc5f9aaaa0fa1ed645598 4025 kind=1 cid=clo-d1cb612c64f70156 capc=4 argc=0 arity=68
 leaf clo-d1cb612c64f70156 0 "\x02:vs-lay--1363630886"
 leaf clo-d1cb612c64f70156 1 "vs.core/rt-slot-ref"
 leaf clo-d1cb612c64f70156 2 "\x02:vs-lay-910311519"
@@ -44,4 +44,4 @@ leaf clo-d1cb612c64f70156 37 "assoc"
 leaf clo-d1cb612c64f70156 38 "eve.flat.chunk/append-vec-node"
 leaf clo-d1cb612c64f70156 39 "eve.flat.chunk/finish-append"
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

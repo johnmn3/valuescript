@@ -6,4 +6,4 @@ module clo-62365c347a8afbbb clo-62365c347a8afbbb.wasm sha256:c6fec27c9390130022c
 leaf clo-62365c347a8afbbb 0 "-ready"
 leaf clo-62365c347a8afbbb 1 "vs.interop/invoke"
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

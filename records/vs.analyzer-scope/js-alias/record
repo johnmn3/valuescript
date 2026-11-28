@@ -7,4 +7,4 @@ leaf fn 0 "fetch"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.http/fetch"
 layout value
-minter 104bf354b44e36ffd7d625993f5e4e94ab5ea3d25af9785535ed89c0504f4372 cutoff=ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.map/hamt-get-bytes
 source vendor/eve/src/eve/map.cljc
 span sha256:218bd911b0a844667c9ecf1360ac1e137dbf52da691320f75dd96346b34f5b69 2247
 module meta meta.wasm sha256:82e9cf04e959ca0fbfa7ca54ca7de4837fa30eb18652d0917a10be04b220d05a 1164 kind=0
-module fn fn.wasm sha256:4866c2eb868f06af5e111fed9bf903f521f7497f53f69dbaafc14a2dc13d1a91 34891 kind=1 arity=68
+module fn fn.wasm sha256:f796a5dfe31d7bf1b64f8f10041932f3f29904063b253de8819719ea3b84b27e 35952 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -78,4 +78,4 @@ inline eve.map/bytes-length
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
 layout value collection
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
