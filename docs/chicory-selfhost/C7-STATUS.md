@@ -2807,3 +2807,14 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   every 15 s. The link is the remaining ~240 s, after my front fixes cut the session to ~57 s and the front to ~60 s.
 - **Next:** fix the link at whatever the profile names; post it for CP33b or the next landing.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 20:12 ET
+
+- **Moved:** the `vs.thread` link's cost, measured to its producer.
+  - gdb samples of the native `pairlink` put 10 of 12 in `boot.vs` `lk_shadow`.
+  - For every call site it scans all program defs and re-resolves each arity-matching def's name with `st_member`.
+    That resolution is site-independent, about 10⁹ calls over a `vs.thread` program's ~10⁶ sites, ~200 s.
+  - Posted to the landing (cp19, 9:0x PM) as a kernel item: resolve once per def into a side array, or index by
+    member. No record-level reach is needed.
+- **Next:** CP33b's named tests; the `lk_shadow` item in a landing, whose result I re-time.
+- **Blocked:** `future_join_hold` and `lazy_atom`, on that kernel item.
