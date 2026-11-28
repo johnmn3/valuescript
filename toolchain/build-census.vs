@@ -74,19 +74,20 @@
         (when k (string-literal text k))))))
 
 (defn- comment-does
-  "A script's one-line description: its first comment line with at least three letters (the shebang and
-   bare rule lines skipped), or a .py file's module docstring first line."
+  "A script's one-line description: a .py file's module docstring first line (line 1, or line 2 behind the
+   shebang), else its first comment line — #-style or ;-style — with at least three letters (the shebang
+   and bare rule lines skipped)."
   [text]
-  (let [ls (lines-of text)]
-    (or (when (str/starts-with? (or (first ls) "") "\"\"\"")
-          (first-line (subs (first ls) 3)))
+  (let [ls (lines-of text)
+        doc (first (filter (fn [l] (str/starts-with? (str/trim l) "\"\"\"")) (take 3 ls)))]
+    (or (when doc (first-line (subs (str/trim doc) 3)))
         (loop [ls ls]
           (when (seq ls)
             (let [l (str/trim (first ls))]
               (cond
                 (str/starts-with? l "#!") (recur (rest ls))
-                (str/starts-with? l "#")
-                (let [t (first-line (str/replace l #"^#+ *" ""))]
+                (or (str/starts-with? l "#") (str/starts-with? l ";"))
+                (let [t (first-line (str/replace l #"^[#;]+ *" ""))]
                   (if (>= (count (re-seq #"[A-Za-z]" t)) 3) t (recur (rest ls))))
                 (str/blank? l) (recur (rest ls))
                 :else nil)))))))
@@ -315,18 +316,34 @@
 
 ;; ── the run ────────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn- disambiguate
+  "Step keywords are unique in the census (Wave 1 turns rows into targets): where two files share a base
+   name (records.py beside records.vs, kernel-records beside kernel-records.vs), each colliding row whose
+   file carries an extension gains it as a suffix; a file with no extension keeps the plain name."
+  [rows]
+  (let [counts (frequencies (map :step rows))]
+    (mapv (fn [r]
+            (if (> (get counts (:step r)) 1)
+              (let [f (:file r)
+                    i (str/last-index-of f ".")
+                    ext (when (and i (not (str/includes? (subs f (inc i)) "/"))) (subs f (inc i)))]
+                (if ext (assoc r :step (keyword (str (name (:step r)) "-" ext))) r))
+              r))
+          rows)))
+
 (defn run
   "build-census <root> <out-file>: enumerate the build steps of the tree at <root> and write the EDN
    fragment to <out-file>; print the row count."
   [[root out-file]]
   (let [rows (vec (sort-by (fn [r] [(:file r) (name (:step r))])
-                           (concat (mapcat (fn [{:keys [dir prefix depth]}]
-                                             (keep (fn [path] (row-for-file root path prefix))
-                                                   (files-under root dir depth)))
-                                           areas)
-                                   (package-rows root)
-                                   (bb-rows root)
-                                   (land-rows root))))]
+                           (disambiguate
+                            (concat (mapcat (fn [{:keys [dir prefix depth]}]
+                                              (keep (fn [path] (row-for-file root path prefix))
+                                                    (files-under root dir depth)))
+                                            areas)
+                                    (package-rows root)
+                                    (bb-rows root)
+                                    (land-rows root)))))]
     (spit out-file
           (str "{:repo :valuescript\n :steps\n ["
                (str/join "\n  " (map pr-str rows))
