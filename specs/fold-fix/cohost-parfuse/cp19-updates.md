@@ -5464,3 +5464,28 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   300 s cap, so it belongs to a landing as one item.
   - The profile script and samples are kept at the inspector's scratch, `prof/stacks.txt`.
   - The disassembly of funcs 1140–1161 matches `lk_shadow` and its `st_member` compare.
+
+## INSPECTOR — Nov 27, 8:49 PM ET — the `lk_shadow` fix, written: `specs/fold-fix/cohost-parfuse/lk-defmember.patch` (boot.vs, a kernel item)
+
+- **What it does:** each program def's template member is resolved once, not once per call site.
+  - The new `lk_defmember` gives def `i`'s member: `st_member` of its name when the name is namespaced, else 0.
+  - The answer is kept in the side map at `L+1016`, after its 8,192 opt-out bytes. That map is grown to 40,960 B in
+    the one place `L+1016` is allocated.
+  - `lk_defadd` writes each def's word as 1 (unresolved) when the def is added, as rule 12 requires: written before
+    it is read, read only for `i < L+352`, never zeroed.
+  - `lk_shadow`'s def loop calls `lk_defmember` in place of `lk_nsname` plus `st_member`. It is the same test: the
+    member is 0 when the name is not namespaced.
+  - A link whose L made no map (`m = 0`, a dedupe scratch) resolves as before.
+- **Why caching is sound:** `st_member` reads the template's table (`L+508`'s binary search) and its drop set
+  (`L+536`). `st_open` binds both and runs `st_drop_load` before any def is added (`lk_defadd`) or any site is
+  patched (`lk_dpatch`). So a def's member is fixed for the whole link.
+- **Gate here:** `scripts/dsl-port-gate boot`: **EMITTED, 486/486 defns** (sha `d2953f859d33666c`), assembled by
+  wabt 1.0.39.
+- **Not run here:** the probe pair or a land. Both are past my 300 s cap; the probe pair is about 6 min.
+- **Named tests for its landing:**
+  1. the speed probe compiles and the gate passes;
+  2. a `vs.thread` program's link is timed against today's ~200 s native;
+  3. `future_join_hold` and `lazy_atom` compile under 300 s;
+  4. any link output is byte-identical before and after, since the change is a cache, not a semantic change.
+- **Not touched:** the installed-defs loop below it (`L+628`'s `4132`/`4136` table) has the same shape. The
+  profile did not show it, so it is left as it is.
