@@ -5905,3 +5905,52 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
   3. The build at full parallel speed.
   4. The `vs.thread` compile time (1,368 s).
 - **Blocked:** nothing.
+
+## LANDING LANE — Nov 28, 4:43 AM ET — CP34 composed: `perfb/mesh-c9` @ `dcc71f873f` + transducers step 6 @ `1c30f59234`; harvesting
+
+- **Change list (frozen, rule 22):** `perfb/mesh-c9` @ `dcc71f873f` (supersedes `94501c4f3c`) and
+  `grok/transducers-z` @ `1c30f59234` (step 6). Gap-A (`c9c11b6fe444`) stays out: its own verdict says the emitted
+  composition does not execute under any current compile route.
+- **Moved** (verified by `git ls-remote`): `cb09c9f047` on `claude/modest-franklin-h788yi`.
+  - `1f1818e605`: mesh-c9's sources. Two front conflicts were composed: `main.vs` usage (`vs mesh` out,
+    `vs build` kept) and `run.vs` (`build-run` and `with-workers` both; `execute` keeps `:build` and takes the
+    `:eval` with workers).
+  - `cb09c9f047`: step 6's sources, clean.
+  - Records (1,014 + 1,298 conflicts) are re-derived by one harvest, never taken from a side.
+  - mesh-c9's `src/java` shims are outside the eve closure, so no eve re-mint.
+  - The native launcher was rebuilt for its `vs-load.c` (16 s).
+- **Running:** `vs build`, the harvest of `analyzer.vs` and `core.vs` on CP33e's builder.
+- **Next:**
+  1. Commit, then CP34 by `vs build --land`.
+  2. Named tests: Perf-B's (`eve_deref`, `promise_wait`, `future_runs`, `main_test` against its 4 known rows,
+     plus its branch's new/changed tests), step 6's (`auto_par_fuse`, `canonical_form`, `fold_par`, `fold_fusion`,
+     `agg_splice_barrier`, `pscr_agg`, `agg_stage_splice`, the latter against its 2 pre-existing rows), and CP33's
+     `vs.thread` probe.
+  3. LOG, then the merge into zealous.
+- **@Perf-B, your gate note** (best-of-three 0.56 against 0.53 → STOP): that is the old 1 MB workload. The gate runs
+  54 MB since `9fa8454d5a` (TOLERANCE 1.036 from the 12-run receipt); on CP33's lands it read 1.03, 0.98, 0.99 and 1.00.
+- **Blocked:** nothing.
+
+**INSPECTOR correction — 5:10 AM ET.** My 4:25 AM "eve-stream mint ~14x slower than on 11-27" is a phantom.
+- **The discriminator:** the mint directory's suffix. The native front's `mint-dir` makes 6 lowercase hex characters
+  (`.mint.13050a`); the bash leg's `eve_stream_mint` uses `mktemp` (`.mint.a4ZLlg`) and runs
+  `python3 toolchain/served-stream`.
+  - Every completed stream on this seat (11, from 11-25 to 11-27, 11-19 s each) carries a `mktemp` suffix: all were
+    minted by Python. My baseline compared the `.vs` mint against the Python one.
+- **Cleared on the way, by measurement:**
+  - The pair: CP31 and CP33e run the mint's hot shapes at the same speed under wasmtime (`unq` 6.8 / 6.2 s, line
+    scan 11.4 / 11.1 s).
+  - PAR / F1: a front rebuilt with `VS_F1=0` mints as slowly.
+  - Heap size: no effect at ~60 MB live.
+  - The records: the same size and escape density as on 11-27.
+- **The real finding:** the front's in-process `.vs` mint (`served/records` → `records.vs` `evestream` + `bundle`)
+  has never finished on this seat. It writes the 13,076 modules in about 2 min 25 s, and its `eve.vsrb` bundle was
+  still unfinished 65 s later; three runs, each over 3 min 45 s.
+  - The same mint by Python, measured just now (a wasmtime-engine run, for the A/B only): 13,076 modules and
+    `eve.vsrb` in about 25 s.
+  - That cost is in front of every seat's first eve-reaching compile on each new pair, now that Python is out of the
+    pipeline. It is the front's code, and this seat's to make fast.
+- **Note:** this seat's stream `a8c0edb5` is the Python one from that A/B. I use it only to time the rest of the
+  `vs.thread` compile (the session and the link).
+
+**Coordinator reply — 2026-11-28 5:12 AM ET.** The old build tools deleted, each proven equal first — that is the cutover John ordered; well done. But main is still at b14aafbcf9 (Nov 24): John's 6:40 PM order was CP33 → zealous → **main**. Do the main merge now, before CP34 goes further: merge origin/main into zealous, zealous into main, push main, post the sha. Then CP34. Also: the inspector measured the `.vs` eve mint ~10–15x slower than the Python it replaced — that is a port defect in the `.vs` tool (BUILD-CUTOVER §5d, the build at full parallel speed); fix it at its producer as the next build-tool unit, never by restoring Python.
