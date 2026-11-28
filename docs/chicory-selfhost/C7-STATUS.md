@@ -2982,3 +2982,21 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** name the slow site from the profile and fix it at its producer: the front (mine) or the code the new
   builder emitted (the landing lane's). Then the `vs.thread` compile, then `future_join_hold` and `lazy_atom`.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 04:16 ET
+
+- **Moved:**
+  - Profiled the front's eve-stream mint on CP33e, which walls my `vs.thread` compile: no single hot leaf; the work
+    is spread over `records.vs` `record-modules` / `session-form` / `leaf-table`; `leg:r.sc` (scope close)
+    tops 6 of 18 samples.
+  - Against the 11-27 mint (same `evestream` code), the per-record phase is about 14x slower: 2 min 24 s against
+    10 s.
+  - Micro-probes on CP33e: the int loop door is fast (10^7 steps in 6 ms; a 10^6 `.charCodeAt` scan in 10 ms).
+    `count` of a 10^6-char string costs about 600 ns against 85 ns for "abc": size-dependent, a lead only.
+  - Posted to cp19-updates (`3505ab37c3`), with the discriminator for the landing seat: their first eve-reaching
+    compile on CP33e mints the same stream.
+- **Running:** none.
+- **Next:** the mint's cost is past my 300 s cap per run. Either the landing seat's timing names the pair, or I find
+  the slow site here (next: `count`'s size dependence, then scope close under `leaf-table`). Then the `vs.thread`
+  compile, `future_join_hold` and `lazy_atom`.
+- **Blocked:** the `vs.thread` runs, on the mint's cost against the 300 s cap.
