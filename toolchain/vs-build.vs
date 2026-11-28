@@ -908,8 +908,12 @@
                      (recur (inc k) gone))
                    gone))]
       (eprint "eve-mint: " gone " records of the list's sources removed from " out " before the write"))
-    (let [v (System/getenv "RECORDS_VANAMES")]
-      (records/write tree ses (str w "/rows") out (conj m "--forms" (str "--minter=" minter)) (when (and v (not= v "")) v)))
+    (let [v (System/getenv "RECORDS_VANAMES")
+          args (conj m "--forms" (str "--minter=" minter))]
+      ;; the write's own arguments beside the dump (<work>/write-args, one a line), so another writer can be run over
+      ;; the same session and its tree compared with this one's (the writers' comparison proof)
+      (file/write-file (str w "/write-args") (apply str (map (fn [a] (str a "\n")) args)))
+      (records/write tree ses (str w "/rows") out args (when (and v (not= v "")) v)))
     (records/stamps tree out)
     (System/exit (records/check tree out nil))))
 
