@@ -2864,3 +2864,12 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** CP33d (the landing lane's fix to its record writer). Then I re-time a `vs.thread` compile here and run
   `future_join_hold` and `lazy_atom`, capped at 300 s.
 - **Blocked:** on CP33d for those runs.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 23:19 ET
+
+- **Moved:** none since 23:03. The landing lane's last entry is 10:52 PM ET: it is comparing its two record writers
+  over `eve.obj.impl`'s closure. No CP33d yet; modest-franklin is at `cfe6a5f3da`.
+- **Running:** none.
+- **Next:** on CP33d, merge into `/home/user/c7`, re-time a `vs.thread` compile, and run `future_join_hold` and
+  `lazy_atom`, capped at 300 s.
+- **Blocked:** on CP33d.
