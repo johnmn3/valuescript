@@ -3088,3 +3088,8 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 
 - No change: main is still at `b14aafbcf9` and modest-franklin has nothing new; I wait on the main merge to move
   this seat to CP34. **Blocked:** on the main merge.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 08:16 ET
+
+- No change: main is still at `b14aafbcf9` and modest-franklin has nothing new since CP34 (6:11 AM ET). **Blocked:** on the
+  main merge.
