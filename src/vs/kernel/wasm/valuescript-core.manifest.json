@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript-core.wasm",
   "artifactKind": "core",
-  "bytes": 3414664,
-  "sha256": "1a790cd62bd9591a1735d0e2cb7401153dd59b06c0911e0bf999fc7d5c754cff",
+  "bytes": 3414839,
+  "sha256": "8300f4344d7763c7f357107db611ca786e2b65aea3554e9221ab42c2d1ff727c",
   "memory": {
     "defined": true,
     "min": 263,
@@ -20,30 +20,30 @@
   "sections": {
     "type": 1104,
     "import": 841,
-    "function": 8396,
+    "function": 8397,
     "global": 10805,
     "elem": 3819,
-    "code": 2918981,
+    "code": 2919155,
     "data": 470637
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript-core.symtab",
-    "sha256": "d51b730525893dc67399ffaab397e1deda0fc5381b09ba8be3df0ba174664753",
+    "sha256": "36c4e8c901a1004494978e8c49bf4bcb35c6a845a861f9035b0435bfad8b5577",
     "rows": 4205,
     "bytes": 197504
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript-core.names",
-    "sha256": "aaa95731f801499ae0ed426af685a61f7b0b773af7f52e4e65191f1feb6cf01f"
+    "sha256": "03ad61ea6354540726c6ffff564ae202632a80c033faecfa6b1a68d28f60195e"
   },
-  "builderSha256": "6452f0b0b07e20c3c308471ec59718da7ccbde10ead7392d56b084e43da18e2f",
+  "builderSha256": "4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b",
   "builder": {
     "file": "src/vs/kernel/wasm/valuescript.wasm",
-    "bytes": 19031422,
-    "sourceCommit": "6754d21896"
+    "bytes": 19031609,
+    "sourceCommit": "31b2ef348f"
   },
   "maker": "THE LINK: `valuescript.wasm core drop <the modules' drop rows> valuescript.wasm` (boot.wat $corelink) \u2014 the builder's runtime less its modules, re-derived byte for byte by check-artifact-freshness",
-  "functions": 7578,
+  "functions": 7579,
   "namedFunctions": {
     "vs.core": 2538,
     "program": 1119,
@@ -684,7 +684,7 @@
   },
   "modules": {
     "file": "src/vs/kernel/wasm/valuescript-core.modules",
-    "sha256": "ca715ebf00ebb786ac9535e308cbf0f5e647061e32619c8980e9f88b429fbc67",
+    "sha256": "48a5fdbe1cdc997108f544a5c5e89a369aa29085cc550c30087841177f214860",
     "maker": "vs/toolchain/core-modules.vs over the builder and vs/toolchain/core-set.tsv (the core enactment)"
   }
 }
