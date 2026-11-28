@@ -2518,3 +2518,13 @@ Moved: none — binary-finish verified unchanged via GitHub API; no new landing 
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 13:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 12:41 run; no new CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no BLOCKER, c12 and c15 censuses still owed; no new coordinator reply since the 10:13 AM ET reply reported in the 10:21 update. Local load1 2.15 at first check, 2.78 at a later check.
+Running: route (a) on J — the full eve-mint for the main merge, per the landing mailbox's last post (10:11 AM ET addendum); nothing running on binary-native.
+Next: mint diff confined to BufferedReader's records; re-check stale 0 · doubled 0; push zealous; fast-forward main; post MAIN MERGED; CP28 verdict still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
