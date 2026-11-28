@@ -2194,3 +2194,13 @@ Moved: binary-finish verified unchanged with git ls-remote; no new landing since
 Running: nothing new banked as running on this lane.
 Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 01:41 ET — toby
+Moved: TATWD attribution first: lane CLOSED, status file stale since 2026-11-26 19:28 ET (~30.2 h) — baseline re-derived (combined pair byte-identical to the refused pair; in-land 1.06 STOP, standalone 1.12 STOP, tolerance 1.034); tally priced at about 0.04 of the ~0.12 excess; carrier is D59 (Perf-B), its enqueue fix landing as CP28, no verdict yet; no group being priced now. New landing since the 01:21 ET update, agent-reported in the collation lane's status file (~01:34 ET): carrier-2 (the keyed-state records) EXONERATED — matched-companion re-derivation of the cut-9 configuration read linkstream 0 stale with the keyed set in the pair, byform-land rc=0 (nine files), speed gate PASS 1.02 vs 1.034, interop probe sound on both routes (max 9223372036854775807, isDigit true, parseLong 42); both collation carriers are now dead as stale-companion measurement artifacts and the collation HOLD's premise is gone. No perf or binary-native branch moved — all tips verified unchanged with git ls-remote this run; grok mailbox unchanged, no BLOCKER; no new coordinator reply since the 2026-11-27 7:30 PM ET HARMONY reply. Local load1 1.80 at first check, 1.82 at post — timings informational.
+Running: CP28 at the landing lane; the full collated pair (fill + par + keyed-state) re-probe under the matched-companion method plus the six-exhibit museum subset on J.
+Next: full collated pair re-probe verdict (interop probe + keyed museum subset against the reference hashes); CP28 verdict from the landing lane.
+Blocked: none new — the collation branch was held on the two carrier convictions, both now dead; the remaining step before landing is the full-pair matched-companion probe named above.
+## Binary-native
+Moved: binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET; the stamp-digest segment feed was a measured null and the checker's join is retired.
+Running: nothing new banked as running on this lane.
+Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
