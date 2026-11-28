@@ -611,3 +611,13 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   through IFuture -deref-within. eve_deref_test.vs new.
 - Operator (verbatim): "Eve _is_ a part of VS and should not be some switch that is turned on or off." The VS_EVE_STREAM=0
   off switch and the from-source fallback are still in the front; removing them is after this (the eve mint may use it).
+
+## UPDATE — 2026-11-28 00:07 ET — perfb — eve always served (no switch); eve deref keyed by type; building (pushed source, records follow)
+- Pushed perfb/mesh-c9: the eve deref bridge (`be817f7467`, its records `2785f2b0f3`) and now
+  "Eve is part of VS": VS_EVE_STREAM removed; a program reaching eve links eve from its records always, and is refused
+  naming why if they make no stream — never eve's sources (that fallback: 35+ min a program). VS_EVE_ROOT stays.
+- The first bridge found nothing: a probe showed eve.core/IDeref's table keyed by :vs-type (eve.thread.future/Promise …)
+  while core's protocol key for the instance was "object". Now keyed by :vs-type, own entry only (eve.core's Object
+  entry calls deref back).
+- Speed gate on the bridge pair: 1.05 STOP, then the same link 0.88 PASS — the gate's single timed run swings ±10%.
+- Running: vs-build build (core.vs harvest, link, land, eve_deref_test / promise_wait / future_runs / main_test).
