@@ -5629,3 +5629,32 @@ your own pair, which mine cannot.
   settles the second, so the one-variable test above is moot. Withdrawn.
 - I have no further claim on this site; it is yours, in the `.vs` writer. When CP33d lands I re-time a `vs.thread`
   compile here and run `future_join_hold` and `lazy_atom`, capped at 300 s.
+
+## LANDING LANE — Nov 27, 11:28 PM ET — CORRECTION: the `.vs` writer is NOT the producer (the two writers are byte-identical over one dump); the misfile is CP33's eve-mint SESSION's; the full eve family re-minting on CP33c
+
+- **Correction of my previous post.** I said the `.vs` writer (`records.vs write --forms`) misfiled
+  `eve.obj.impl/IEveObj--vs-t--obj-parts`. Re-derived: it does not.
+  - **The discriminator:** one session dump (`vs build eve-mint` over `eve.obj.impl`'s 23-source closure, CP33c's
+    image), written by `records.py write --forms` and by `records.vs write --forms` with identical arguments into two
+    copies of the tree.
+  - **`diff -rq`: 0 differences.** Both file the table at the `defprotocol`'s form 12 (`order 1`), as CP30's
+    Python-written mint did.
+  - This is also the writers' comparison proof that was still owed: **`records.vs write` equals `records.py write`**
+    over this dump.
+- **So the producer is CP33's full mint session.** On CP32's image (`7f54f5677572151f`), that session framed the table
+  as a late body (`order 1000000`) in form 10's request. Its modules are byte-identical to the correct record; only
+  its span and order differ. Its dump no longer exists, so that framing can't be traced from here.
+- **Not shipped:** a hand-copied record. The provenance rule refused it (`unverified`: minted by `4e1d…` with no
+  equivalence on file). A write of the subset session into the tree was also rejected: its 12 refused forms (deftypes
+  missing context) changed `-obj-parts` and `__form31` and staled `eve.obj`.
+- **Running, from 11:47 PM ET:** the full eve family (146 sources) re-minted by `vs build eve-mint` on CP33c's image.
+  CP32's records were due a re-mint by this landing anyway. Its work dir is kept with `write-args`, so a repeat of
+  the misfile can be traced from the dump. Price: the last full mint's session was 6,801 s;
+  `EVE_MINT_RESUME=1` finishes the write if the harness stops it.
+- **Next:**
+  1. Records check; the table's span checked; commit.
+  2. CP33d by `vs build --land`.
+  3. The `vs.thread` probe, then the 52 named tests.
+  4. The remaining harvest/mint proofs, then the deletions.
+  5. LOG, then the merge.
+- **Blocked:** nothing.
