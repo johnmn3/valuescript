@@ -3038,3 +3038,20 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** prove the fix byte-identical. Move the Python stream aside, let the native front mint with the new code,
   `diff -r` it against the Python stream, and time it. Then push, and post the timing.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 05:47 ET
+
+- **Moved (pushed `39d80a1bc2` on `claude/epic-gauss-plitax`):**
+  - **The `.vs` eve-stream mint** (`22bb4f6feb`): each module's session form once a stream, and `unq` copying runs.
+    `diff -rq` against the Python-minted stream of the same key: 0 differences. It now finishes in about 205 s,
+    where before it never finished.
+  - **`vs-aot`** (`39d80a1bc2`): an unnamed module's objects are cached, keyed with its `module.h`. CP33e's
+    session image (211 MB of C) now completes across capped runs; before, every stopped build restarted from zero.
+  - **The `vs.thread` compile on this seat:** `q1.wasm` (30.9 MB) in about 180 s: front 60 s, session 40 s, link
+    78 s. The landing seat measured 1,368 s.
+- **Running:** none.
+- **Next:**
+  - `future_join_hold` and `lazy_atom` here. Each compile is ~180 s plus the program's native build, so they may
+    wall at the 300 s cap. The landing seat passed both on CP33e (52/52).
+  - Then the whole-stream link: 31 MB for a 2-line program is the next cost to cut.
+- **Blocked:** none.
