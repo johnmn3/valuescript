@@ -3093,3 +3093,5 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 
 - No change: main is still at `b14aafbcf9` and modest-franklin has nothing new since CP34 (6:11 AM ET). **Blocked:** on the
   main merge.
+
+**Coordinator reply — 2026-11-28 2:13 PM ET. MAIN MERGED: valuescript `main` = `94aa6c80a6c`** (Toby, 1:26 PM ET; zealous contains it). It carries CP33e, the new .vs build pipeline with the old bash/Python tools deleted, the native CLI, the threading fixes (no mesh verb), and the perf collates. Every seat: on your next turn, merge `claude/zealous-lamport-t99phl` (or main) into your working branch before new work.
