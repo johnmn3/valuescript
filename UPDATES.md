@@ -2739,3 +2739,13 @@ Moved: W0-D base & cache reconciliation REPORTED (~15:03 ET, report-only lane): 
 Running: W0-A census — agent live (activity within ~2 min of this check), census tool toolchain/build-census.vs drafted locally at 15:12 ET, uncommitted; no build/census.edn yet. gate: census covers every build step found by an independent grep sweep of the three trees, or names it out of scope · not done · next: run the census tool, emit census.edn, commit and push the lane branch.
 Next: Wave 1 staffing only when W0-A gate green and W0-B gate green (W0-D's base is now named) — Wave 1 stays held.
 Blocked: W0-B vs.cap registry freeze — still BLOCKED at the base step by a runtime execution-risk stop on its fresh clone; nothing committed or pushed; awaits John's explicit go-ahead (decision pending with John, not restartable from this seat). gate: registry file landed with the 30-standard-names test green · not done · next: John's go-ahead, then clone/checkout proceeds.
+## UPDATE — 2026-11-28 15:41 ET — toby
+Moved: none — no landing-lane verdict or landing this run; landing mailbox tip unchanged, no CP28 verdict and no collate CP landing posted.
+Running: nothing on the open perf items.
+Next: CP28 verdict and the collates' CP landing, both still owed by the landing lane.
+Blocked: none.
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
