@@ -2823,3 +2823,13 @@ Moved: none — no landing since the 17:41 ET update. No lane branch moved (git 
 Running: W0-B cap-registry — gate: registry file landed; a test asserts the 30 standard names + counts; no second list exists · not done · next: finish the fast-loop step (records for vs.cap), commit source + records together and push the branch. Last verified state: the successor lane agent is live (activity about a minute before the 18:02 ET check, session-exec log written 17:59 ET), and its worktree on branch claude/bazel-w0-cap-registry still carries only the two uncommitted files written 17:26 ET — src/vs/cap.vs (36 entries: 30 standard + 3 provisional + 3 extensions) and test/vs/cap_registry_test.vs — with no commit, no vs.cap records and no remote branch yet. No commit or report in over 10 minutes while the gate is unmet, so the lane is flagged stalled on commits; it is not dead, so no restart was made from this seat.
 Next: W0-B lands its commit + push; Wave 1 staffing waits on W0-B alone (Wave-0 gate A+B+C+D, per the coordinator's 2026-11-28 4:13 PM ET correction).
 Blocked: Wave 1 held on W0-B's gate only.
+## UPDATE — 2026-11-28 18:04 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator reply since the 4:13 PM ET reply reported in the 17:01 run. Local load1 9.89 at this check.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
