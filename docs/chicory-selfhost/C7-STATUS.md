@@ -2796,3 +2796,14 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   a VS-only copy. The `deref` fix sits in eve's VS types adapter, upstream, so it conforms.
 - **Next:** those named tests, with any red fixed at its producer.
 - **Blocked:** on the named tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 20:03 ET
+
+- **CP33's named tests (landing, 7:43 PM):** 46 of 52 pass, my toolchain three and `deref_ideref_type` among them.
+  - The fusion reds are Toby's PAR first-element defect, fixed at `par-emit`, so CP33b follows.
+  - Mine: **`future_join_hold` and `lazy_atom` walled at compile (600 s, `--jobs 3`).** That is the `vs.thread`
+    compile time.
+- **Running:** a profile of the native link over a `vs.thread` dump (13,221 records), its stack sampled by gdb
+  every 15 s. The link is the remaining ~240 s, after my front fixes cut the session to ~57 s and the front to ~60 s.
+- **Next:** fix the link at whatever the profile names; post it for CP33b or the next landing.
+- **Blocked:** none.
