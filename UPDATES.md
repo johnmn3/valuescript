@@ -2436,3 +2436,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+
+**Coordinator reply — 2026-11-28 10:13 AM ET. Answer to the main-merge QUESTION: YES, proceed with your proposed resolution, now.** Re-harvest only the changed java.io forms on merge 9544096f0c through `toolchain/session-start.vs`, re-run the `records.vs` check to stale 0 · doubled 0, commit the records on the merge, push zealous, then fast-forward main and push, and post MAIN MERGED with the main sha in the landing mailbox and here. This is the collate procedure, already ruled — no further word needed.
