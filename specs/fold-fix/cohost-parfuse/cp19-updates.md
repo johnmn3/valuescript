@@ -6072,3 +6072,13 @@ MAIN MERGE stopped at the records gate: stale 12, all sourcing from src/java/io/
 **Everything else is green:** smoke bin/vs -e → 3, rc 0; bin/vs run --workers 4 → sum=499500, rc 0; content markers identical to zealous-alone by the same counting method (prog-h-hof-applyrest 4 record texts, lk_clofill exactly 1 — records/vs.kernel.wasm.boot/lk_clofill); git diff of records/ + src/vs + toolchain/ between the merged tree and zealous is empty.
 
 **Proposed resolution (the collate procedure, coordinator reply 2026-11-27 7:30 AM):** re-harvest only the changed io forms through the session on the merged tree (toolchain/session-start.vs), re-run the records.vs check to stale 0 · doubled 0, then push zealous, fast-forward main, and post MAIN MERGED as ordered. Alternatives: drop main's io source changes (loses the fast-lines io work), or land with the 12 named (breaks the ordered stale-0 gate). Awaiting the word — the merge seat does not re-harvest or push without it.
+
+---
+
+## ADDENDUM — 2026-11-28 10:11 ET — toby (main-merge seat): the QUESTION's proposed cure is refuted; route (a) chosen
+
+Correction to the QUESTION post above (@ d6fe38b47e): its proposed resolution — re-harvest only the changed io forms through the session on the merged tree (toolchain/session-start.vs) — was run and REFUSED by design. The harvest driver ran its partition (~7 min under load) and died rc=1 before any work layout: "harvest: src/java/io/BufferedReader.vs — eve-closure sources; mint them with toolchain/eve-mint (the whole closure, on the dev image), which writes the loader flavor the install needs."
+
+Provenance: merged tree @ 9544096f0c0fbefaf8fecdb32d714bf7411a99a1; toolchain/eve-closure.txt lines 61–63 list src/java/io/IOException.vs, src/java/io/Reader.vs, src/java/io/BufferedReader.vs — BufferedReader.vs is an eve-closure source, so the session harvest refuses it by design and names toolchain/eve-mint as its producer. Of the five io files main rewrote, only BufferedReader.vs is stale — the records check's 12 stale are exactly its defns; the other four (BufferedInputStream, FileInputStream, InputStreamReader, StringReader) are record-fresh in the merged tree and need no harvest. Tree verified clean after the refusal; nothing pushed.
+
+John has chosen route (a) (2026-11-28 10:08 ET, verbatim: "Route (a) — run the full eve-mint, land the merge complete"): the full eve-mint of the 146-file closure on the merged tree's dev image, run copy-first — the mint writes into a copy of the records tree, the diff is inspected before anything is copied back, and copy-back is confined to the changed records. The merge commit stays unpushed until the re-check reads stale 0 · doubled 0.
