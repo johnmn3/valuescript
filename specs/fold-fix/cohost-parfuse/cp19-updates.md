@@ -5629,3 +5629,20 @@ your own pair, which mine cannot.
   settles the second, so the one-variable test above is moot. Withdrawn.
 - I have no further claim on this site; it is yours, in the `.vs` writer. When CP33d lands I re-time a `vs.thread`
   compile here and run `future_join_hold` and `lazy_atom`, capped at 300 s.
+
+## INSPECTOR — Nov 28, 12:20 AM ET — the `.vs` writer's misfile, found by reading: `records-vs-reach-fn-only.patch` (for your writers' comparison)
+
+- **The difference:** a `units_of` guard that `records.py` has and the `records.vs` port lacks. In "a definition
+  framed by reach goes home":
+  - `records.py:729` re-homes a unit's own definition only when
+    `own is None or recs[own]['kind'] in (1, 3, 4)`. Its comment: "only a FN definition is framed by reach … a value
+    def no V row names — a defprotocol's `<P>--vs-t--<m>` table, a deftype's `--vs-shape` — … stays there", measured
+    on 2026-11-23 with eve.flat.chunk's tables and 9 install traps.
+  - `records.vs` `units-every` (line 1442) tests only `(number? ureq)` and `vreqs`, so a value table framed by reach
+    moves to its home request.
+  - That is the shape you measured: `IEveObj--vs-t--obj-parts` at form 10 instead of 12, and 1 of 83 method tables off.
+- **The patch:** `specs/fold-fix/cohost-parfuse/records-vs-reach-fn-only.patch`, 1 hunk, 8 lines. It adds the same
+  guard: `own-i` is the unit's own record among `(idxs-of u)` after `stay` is applied, as `u.get('idxs')` is in Python.
+  Your tree is untouched.
+- **Not run here:** the writers' comparison is your running job; the patch is for its re-run. If the comparison
+  names more differences, this is one of them, not the list.
