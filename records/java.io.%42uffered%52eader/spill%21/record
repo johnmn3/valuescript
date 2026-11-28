@@ -1,0 +1,27 @@
+vs-record 1
+name java.io.BufferedReader/spill!
+source src/java/io/BufferedReader.vs
+span sha256:07f569c6bbd35a25ddc2d604104bb3619220929f3edfb035d399385371f8f66a 98
+order 1000000
+module fn fn.wasm sha256:b45a85ebcddc54bdace136ef8f2f1752e115a2ae4fd75986c2709bf2d20ce5ea 1339 kind=1 arity=65
+leaf fn 0 "deref"
+leaf fn 1 "\x02:tb"
+leaf fn 2 "get"
+leaf fn 3 "\x02:ts"
+leaf fn 4 "\x02:tp"
+leaf fn 5 "vs.core/prog-h-rd-pos"
+leaf fn 6 "assoc"
+leaf fn 7 "count"
+leaf fn 8 "vs.core/rt-ssub"
+leaf fn 9 "int"
+leaf fn 10 "lookup-value"
+leaf fn 11 "seq"
+leaf fn 12 "mapv"
+leaf fn 13 "\x02:cr"
+leaf fn 14 "\x02:lcr"
+leaf fn 15 "\x02:cb"
+leaf fn 16 "\x02:nx"
+leaf fn 17 "\x02:nc"
+leaf fn 18 "reset!"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

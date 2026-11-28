@@ -1,8 +1,8 @@
 vs-record 1
 name clo-cb593444568127c3
 source src/java/io/BufferedReader.vs
-span sha256:84639fc0c07814d9287766a29089b00d64ed9d9ca7d61abef27cfaf664976b5e 722
-module clo-cb593444568127c3 clo-cb593444568127c3.wasm sha256:ee1a5af204d801f0884bae9cb3e6d018e29a946b963cf8e2adca5a1639ef5591 981 kind=1 cid=clo-cb593444568127c3 capc=0 argc=2 arity=66
+span sha256:c63c1b55f2994eec64dcd9d41c4496699953420cd7967815c172ab7839d78fea 768
+module clo-cb593444568127c3 clo-cb593444568127c3.wasm sha256:d27920eb9ab4f34550d1c95337029114d42a50ca0d3024e6c8ceac96492cfd75 1661 kind=1 cid=clo-cb593444568127c3 capc=0 argc=2 arity=66
 leaf clo-cb593444568127c3 0 "\x02:st"
 leaf clo-cb593444568127c3 1 "\x02:vs-type"
 leaf clo-cb593444568127c3 2 "java.lang.IllegalArgumentException"
@@ -21,8 +21,22 @@ leaf clo-cb593444568127c3 14 "\x02:slf"
 leaf clo-cb593444568127c3 15 "\x02:mslf"
 leaf clo-cb593444568127c3 16 "\x02:cap"
 leaf clo-cb593444568127c3 17 "\x02:closed"
-leaf clo-cb593444568127c3 18 "atom"
-leaf clo-cb593444568127c3 19 "java.io.BufferedReader"
-leaf clo-cb593444568127c3 20 "assoc"
+leaf clo-cb593444568127c3 18 "\x02:rt"
+leaf clo-cb593444568127c3 19 "vs.core/rt-typed-kind"
+leaf clo-cb593444568127c3 20 "less-than"
+leaf clo-cb593444568127c3 21 "map?"
+leaf clo-cb593444568127c3 22 "get"
+leaf clo-cb593444568127c3 23 "string?"
+leaf clo-cb593444568127c3 24 "vs.core/prog-h-struct?"
+leaf clo-cb593444568127c3 25 "vs.interop/class-name-of"
+leaf clo-cb593444568127c3 26 "-readText"
+leaf clo-cb593444568127c3 27 "vs.interop/-own-method"
+leaf clo-cb593444568127c3 28 "\x02:tb"
+leaf clo-cb593444568127c3 29 "\x02:tp"
+leaf clo-cb593444568127c3 30 "\x02:cr"
+leaf clo-cb593444568127c3 31 "\x02:lcr"
+leaf clo-cb593444568127c3 32 "atom"
+leaf clo-cb593444568127c3 33 "java.io.BufferedReader"
+leaf clo-cb593444568127c3 34 "assoc"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,25 @@
+vs-record 1
+name clo-772bbb15cf97eb48
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
+module clo-772bbb15cf97eb48 clo-772bbb15cf97eb48.wasm sha256:887d85e1ab09dae6f822569c1a3abdd23a950dc95abf031d62cc8839f47af8ff 5377 kind=1 cid=clo-772bbb15cf97eb48 capc=3 argc=0 arity=67
+leaf clo-772bbb15cf97eb48 0 "vs.core/prog-h-line-parts"
+leaf clo-772bbb15cf97eb48 1 "nth"
+leaf clo-772bbb15cf97eb48 2 "vs.core/num-long"
+leaf clo-772bbb15cf97eb48 3 "vs.core/rt-addr"
+leaf clo-772bbb15cf97eb48 4 "vs.core/rt-lng-bits"
+leaf clo-772bbb15cf97eb48 5 "vs.core/num-add"
+leaf clo-772bbb15cf97eb48 6 "vs.core/num-inc"
+leaf clo-772bbb15cf97eb48 7 "vs.core/num-dec"
+leaf clo-772bbb15cf97eb48 8 "vs.core/bw-view"
+leaf clo-772bbb15cf97eb48 9 "reduced?"
+leaf clo-772bbb15cf97eb48 10 "unreduced"
+leaf clo-772bbb15cf97eb48 11 "vs.core/rt-indexed?"
+leaf clo-772bbb15cf97eb48 12 "vs.core/char-count"
+leaf clo-772bbb15cf97eb48 13 "vs.core/rt-range-parts"
+leaf clo-772bbb15cf97eb48 14 "vs.core/num-mul"
+leaf clo-772bbb15cf97eb48 15 "seq"
+leaf clo-772bbb15cf97eb48 16 "first"
+leaf clo-772bbb15cf97eb48 17 "next"
+layout value collection
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

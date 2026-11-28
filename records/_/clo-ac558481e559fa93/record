@@ -6,4 +6,4 @@ module clo-ac558481e559fa93 clo-ac558481e559fa93.wasm sha256:335c68114aee4ada813
 leaf clo-ac558481e559fa93 0 "vs.core/num-mulp"
 leaf clo-ac558481e559fa93 1 "vs.core/num-addp"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

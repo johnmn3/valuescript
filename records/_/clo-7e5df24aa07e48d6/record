@@ -1,9 +1,0 @@
-vs-record 1
-name clo-7e5df24aa07e48d6
-source vendor/eve/src/eve/thread/fold.cljc
-span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
-module clo-7e5df24aa07e48d6 clo-7e5df24aa07e48d6.wasm sha256:ecda5ec05723f736b187cf7554e7da57728441855ecc0935083aaada4cafffc0 635 kind=1 cid=clo-7e5df24aa07e48d6 capc=2 argc=1 arity=67
-leaf clo-7e5df24aa07e48d6 0 "clo-0a8c227b9fb3762a"
-leaf clo-7e5df24aa07e48d6 1 "lazy-seq*"
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

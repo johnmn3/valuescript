@@ -8,4 +8,4 @@ module fn.1 fn.1.wasm sha256:a1e357dcce37abb0a385d61b0202bf35ed6b4ead6b2102e4941
 module fn.2 fn.2.wasm sha256:134c197a8a093b71a6f1bab68a8b939194a719e0a01ff99a8761250abded3dfd 493 kind=1 arity=67
 leaf fn 0 "vec"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

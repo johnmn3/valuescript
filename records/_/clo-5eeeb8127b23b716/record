@@ -1,9 +1,0 @@
-vs-record 1
-name clo-5eeeb8127b23b716
-source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
-module clo-5eeeb8127b23b716 clo-5eeeb8127b23b716.wasm sha256:2fe38cdf9b02fdb8351dc427796dde35bcdd2ada84aac756c55ed64ff18b75cc 554 kind=1 cid=clo-5eeeb8127b23b716 capc=1 argc=1 arity=66
-leaf clo-5eeeb8127b23b716 0 "nth"
-leaf clo-5eeeb8127b23b716 1 "clo-9e088450f72b53fd"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

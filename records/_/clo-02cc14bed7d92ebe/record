@@ -6,4 +6,4 @@ module clo-02cc14bed7d92ebe clo-02cc14bed7d92ebe.wasm sha256:6d7716e6e358651e2c7
 leaf clo-02cc14bed7d92ebe 0 "keys"
 leaf clo-02cc14bed7d92ebe 1 "set"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

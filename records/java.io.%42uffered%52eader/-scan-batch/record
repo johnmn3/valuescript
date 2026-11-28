@@ -1,0 +1,18 @@
+vs-record 1
+name java.io.BufferedReader/-scan-batch
+source src/java/io/BufferedReader.vs
+span sha256:c1dd880190661ec9218615663415fed9bf3e9c8afff474384e757349834518f0 1347
+order 1000000
+module fn fn.wasm sha256:a48b589c31fa3c7b02ed80515289743a427c821b8126862fb46bda7262675336 2093 kind=1 arity=66
+leaf fn 0 "count"
+leaf fn 1 "\x0a"
+leaf fn 2 "vs.core/rt-str-find"
+leaf fn 3 "\x0d"
+leaf fn 4 "min"
+leaf fn 5 "empty?"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/rt-str-byte-at"
+leaf fn 8 "vs.core/rt-ssub"
+leaf fn 9 "conj"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

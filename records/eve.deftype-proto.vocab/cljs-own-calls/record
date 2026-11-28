@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/cljs-own-calls
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
 module meta meta.wasm sha256:9e112004295eb4b4daeae8f97692df5b34ff9cddc7d19509d0f6ce0e4ff16662 1191 kind=0
-module fn fn.wasm sha256:71e41ed5f93aa7883e360aad3d41ee074950259e51f6f16673e63c7954b142be 890 kind=1 arity=65
+module fn fn.wasm sha256:254f9243abdfdbe68dd638d8b1d6adfdbaf351b474c9a35b4ef33d0554b36464 890 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/cljs-own-calls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,8 +28,8 @@ leaf fn 4 "keep"
 leaf fn 5 "into"
 leaf fn 6 "identity"
 leaf fn 7 "clo-3cc97d10fc0cedb3"
-leaf fn 8 "clo-9e088450f72b53fd"
+leaf fn 8 "clo-6fc45197400e1b5d"
 leaf fn 9 "clo-4f9443ff88b91ddd"
 leaf fn 10 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

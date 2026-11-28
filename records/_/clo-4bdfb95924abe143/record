@@ -1,0 +1,41 @@
+vs-record 1
+name clo-4bdfb95924abe143
+source vendor/eve/src/eve/map.cljc
+span sha256:e392a4396295f13a9f91fb80cbe027640e46c1f6bbcda6605499db5ac55d2cec 2271
+module clo-4bdfb95924abe143 clo-4bdfb95924abe143.wasm sha256:b4e730d6b39275577262e02c5b03a782554201a93d24ee867e14637756f32e8d 24600 kind=1 cid=clo-4bdfb95924abe143 capc=1 argc=2 arity=67
+leaf clo-4bdfb95924abe143 0 "eve.map/NIL_OFFSET"
+leaf clo-4bdfb95924abe143 1 "lookup-value"
+leaf clo-4bdfb95924abe143 2 "vs.core/num-not-equals"
+leaf clo-4bdfb95924abe143 3 "number?"
+leaf clo-4bdfb95924abe143 4 "vs.core/rt-lng-bits"
+leaf clo-4bdfb95924abe143 5 "vs.core/num-mul"
+leaf clo-4bdfb95924abe143 6 "vs.core/num-add"
+leaf clo-4bdfb95924abe143 7 "mmap/u8"
+leaf clo-4bdfb95924abe143 8 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-4bdfb95924abe143 9 "eve.map/NODE_TYPE_BITMAP"
+leaf clo-4bdfb95924abe143 10 "=="
+leaf clo-4bdfb95924abe143 11 "mmap/load-i32"
+leaf clo-4bdfb95924abe143 12 "mmap/i32"
+leaf clo-4bdfb95924abe143 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-4bdfb95924abe143 14 "vs.core/num-bnot"
+leaf clo-4bdfb95924abe143 15 "transient"
+leaf clo-4bdfb95924abe143 16 "persistent!"
+leaf clo-4bdfb95924abe143 17 "vs.core/num-sub"
+leaf clo-4bdfb95924abe143 18 "eve.map/NODE_HEADER_SIZE"
+leaf clo-4bdfb95924abe143 19 "vs.core/num-long"
+leaf clo-4bdfb95924abe143 20 "vs.core/num-dec"
+leaf clo-4bdfb95924abe143 21 "vs.core/num-ulong"
+leaf clo-4bdfb95924abe143 22 "vs.core/num-inc"
+leaf clo-4bdfb95924abe143 23 "conj!"
+leaf clo-4bdfb95924abe143 24 "identity"
+leaf clo-4bdfb95924abe143 25 "eve.slab-io/domains"
+leaf clo-4bdfb95924abe143 26 "deref"
+leaf clo-4bdfb95924abe143 27 "nth"
+leaf clo-4bdfb95924abe143 28 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-4bdfb95924abe143 29 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-4bdfb95924abe143 30 "seq"
+leaf clo-4bdfb95924abe143 31 "first"
+leaf clo-4bdfb95924abe143 32 "clo-4bdfb95924abe143"
+leaf clo-4bdfb95924abe143 33 "next"
+layout value collection
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

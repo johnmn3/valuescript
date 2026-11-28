@@ -3,7 +3,7 @@ name eve.thread.fold/xf-seq
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
 module meta meta.wasm sha256:ff0fd4ddc268c889c8b143238deb444e36ce825ad63b7a58bc70ec79f6f946ae 1131 kind=0
-module fn fn.wasm sha256:87d93affcfb6a8345cf271016e5d74e4f5f1ea9c823979169a8ddbaaee3c5feb 852 kind=1 arity=66
+module fn fn.wasm sha256:2fa16da5a1fd37dae25b02b58184b759f672acb975c7fa764b95e3e80a550d18 852 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/xf-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,6 +28,6 @@ leaf fn 3 "clo-ff9a34ec4187b6c6"
 leaf fn 4 "cons"
 leaf fn 5 "make-arity-fn"
 leaf fn 6 "clo-1c3dc7d75e8f57f3"
-leaf fn 7 "clo-7e5df24aa07e48d6"
+leaf fn 7 "clo-4b5025137ac8dcf6"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

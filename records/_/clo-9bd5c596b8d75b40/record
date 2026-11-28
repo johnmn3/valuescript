@@ -1,9 +1,0 @@
-vs-record 1
-name clo-9bd5c596b8d75b40
-source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
-module clo-9bd5c596b8d75b40 clo-9bd5c596b8d75b40.wasm sha256:acd1b8c0ac4c92ecc924a7eea5bd229dae37e4fb8abdafcc24db4d211f32f018 609 kind=1 cid=clo-9bd5c596b8d75b40 capc=1 argc=1 arity=66
-leaf clo-9bd5c596b8d75b40 0 "clo-89eb15fb852bd956"
-leaf clo-9bd5c596b8d75b40 1 "lazy-seq*"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

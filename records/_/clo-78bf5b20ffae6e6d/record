@@ -7,4 +7,4 @@ leaf clo-78bf5b20ffae6e6d 0 "eve.net.sha256/block-words"
 leaf clo-78bf5b20ffae6e6d 1 "eve.net.sha256/schedule"
 leaf clo-78bf5b20ffae6e6d 2 "eve.net.sha256/compress"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

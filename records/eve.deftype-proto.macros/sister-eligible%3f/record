@@ -3,7 +3,7 @@ name eve.deftype-proto.macros/sister-eligible?
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:2237efabfa882e2c4bcad95f8eda3f999c32b6541748d3769525b12403f31d2e 1319
 module meta meta.wasm sha256:8550f7527ec465812fefdb0069472b0c25614dce9a195f28daa42973ab2507ae 1547 kind=0
-module fn fn.wasm sha256:ddd5aaab074ad8ba03bf84a11133e84e6d2ec49d40a0d68645bcb79a2ebf14f8 870 kind=1 arity=66
+module fn fn.wasm sha256:b2d3ccb60cb67d7fa4932072b1fa2339074ee28d0e3c3d6afe2b5f3fd009c3ef 870 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.macros/sister-eligible?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,10 +32,10 @@ leaf fn 6 "vs.core/rt-setof-own"
 leaf fn 7 "clo-4669d33c2ee162b2"
 leaf fn 8 "map"
 leaf fn 9 "into"
-leaf fn 10 "clo-1e267ad9b39f2314"
+leaf fn 10 "clo-80fcd738cbf10917"
 leaf fn 11 "identity"
 leaf fn 12 "clo-b717b17a4e215aa5"
 leaf fn 13 "mapcat"
 leaf fn 14 "not-any?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

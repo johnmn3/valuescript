@@ -6,4 +6,4 @@ module clo-8a0cbafa41f4f1cf clo-8a0cbafa41f4f1cf.wasm sha256:fc196e3d00e94ed01c3
 leaf clo-8a0cbafa41f4f1cf 0 "clo-efb111fe82618072"
 leaf clo-8a0cbafa41f4f1cf 1 "some"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

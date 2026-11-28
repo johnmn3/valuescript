@@ -3,7 +3,7 @@ name java.io.BufferedReader/demote!
 source src/java/io/BufferedReader.vs
 span sha256:efa3e9f8891aca325059f567e30fd82e97a75cef4a9eeb507259fdee1cbab98d 457
 order 1000000
-module fn fn.wasm sha256:f98d4f9e3d16737e3cf89f8784904df12f9f3c95316b146207231e956d9e6804 1485 kind=1 arity=65
+module fn fn.wasm sha256:9246c7c1e2e38a2113c013a12cdfe2318bcc7cb7f9813cab819f266718d6165c 2156 kind=1 arity=65
 leaf fn 0 "\x02:st"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -38,6 +38,19 @@ leaf fn 30 "\x02:slf"
 leaf fn 31 "\x02:mslf"
 leaf fn 32 "\x02:cap"
 leaf fn 33 "\x02:closed"
-leaf fn 34 "reset!"
+leaf fn 34 "\x02:rt"
+leaf fn 35 "vs.core/rt-typed-kind"
+leaf fn 36 "less-than"
+leaf fn 37 "map?"
+leaf fn 38 "string?"
+leaf fn 39 "vs.core/prog-h-struct?"
+leaf fn 40 "vs.interop/class-name-of"
+leaf fn 41 "-readText"
+leaf fn 42 "vs.interop/-own-method"
+leaf fn 43 "\x02:tb"
+leaf fn 44 "\x02:tp"
+leaf fn 45 "\x02:cr"
+leaf fn 46 "\x02:lcr"
+leaf fn 47 "reset!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

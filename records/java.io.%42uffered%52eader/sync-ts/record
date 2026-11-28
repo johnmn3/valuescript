@@ -1,0 +1,13 @@
+vs-record 1
+name java.io.BufferedReader/sync-ts
+source src/java/io/BufferedReader.vs
+span sha256:d4ad3af5acd909c3c0e548ba2a297bf496f04f5351e8095dbefb3ebc218255c3 224
+order 1000000
+module fn fn.wasm sha256:d6254778b4086538041030c5e020f7ff2236e2ca1ee218c3b0fe4377c1741263 675 kind=1 arity=65
+leaf fn 0 "\x02:ts"
+leaf fn 1 "get"
+leaf fn 2 "\x02:tp"
+leaf fn 3 "vs.core/prog-h-rd-pos"
+leaf fn 4 "assoc"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

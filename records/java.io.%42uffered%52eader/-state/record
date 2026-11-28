@@ -1,9 +1,9 @@
 vs-record 1
 name java.io.BufferedReader/-state
 source src/java/io/BufferedReader.vs
-span sha256:bdaefda1b965bd3b486858ee4dd344b6af19f1375d764e681eac9e45dc2964d7 265
+span sha256:5fe547103bc9c3c9c09ddaae43a3d6f5ddd02f3101e15fc60c19eff7c30c15db 376
 order 1000000
-module fn fn.wasm sha256:e9dbbd673e2144712dda90d3d886a4a478f2223a5f41fdf501b09a4cc4a22812 892 kind=1 arity=66
+module fn fn.wasm sha256:c896ccd8f631d53b6e598b03feab6242490a26a3a8996ae0e8f793f1da043d20 1574 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "\x02:message"
@@ -21,5 +21,19 @@ leaf fn 13 "\x02:slf"
 leaf fn 14 "\x02:mslf"
 leaf fn 15 "\x02:cap"
 leaf fn 16 "\x02:closed"
+leaf fn 17 "\x02:rt"
+leaf fn 18 "vs.core/rt-typed-kind"
+leaf fn 19 "less-than"
+leaf fn 20 "map?"
+leaf fn 21 "get"
+leaf fn 22 "string?"
+leaf fn 23 "vs.core/prog-h-struct?"
+leaf fn 24 "vs.interop/class-name-of"
+leaf fn 25 "-readText"
+leaf fn 26 "vs.interop/-own-method"
+leaf fn 27 "\x02:tb"
+leaf fn 28 "\x02:tp"
+leaf fn 29 "\x02:cr"
+leaf fn 30 "\x02:lcr"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,26 @@
+vs-record 1
+name clo-04efbbaf313f9f8b
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
+module clo-04efbbaf313f9f8b clo-04efbbaf313f9f8b.wasm sha256:abbe2e2b296bb1be96ead69e0e7279330785364c35a37a59d147c07187d85f69 1793 kind=1 cid=clo-04efbbaf313f9f8b capc=0 argc=2 arity=66
+leaf clo-04efbbaf313f9f8b 0 "nth"
+leaf clo-04efbbaf313f9f8b 1 "clo-aca6facb9aa1c286"
+leaf clo-04efbbaf313f9f8b 2 "identity"
+leaf clo-04efbbaf313f9f8b 3 "\x02:vs.fold/none"
+leaf clo-04efbbaf313f9f8b 4 "clo-0d45cdb5c2ef6d7e"
+leaf clo-04efbbaf313f9f8b 5 "vs.core/prog-h-worker?"
+leaf clo-04efbbaf313f9f8b 6 "vs.core/prog--available-processors--0"
+leaf clo-04efbbaf313f9f8b 7 "vs.core/num-lt"
+leaf clo-04efbbaf313f9f8b 8 "vs.core/prog-h-fold-counted?"
+leaf clo-04efbbaf313f9f8b 9 "vs.core/char-count"
+leaf clo-04efbbaf313f9f8b 10 "clo-9e46364bef392188"
+leaf clo-04efbbaf313f9f8b 11 "clo-25edba3f6605bacf"
+leaf clo-04efbbaf313f9f8b 12 "vs.core/num-mul"
+leaf clo-04efbbaf313f9f8b 13 "vs.core/rt-lng-bits"
+leaf clo-04efbbaf313f9f8b 14 "vs.core/num-sub"
+leaf clo-04efbbaf313f9f8b 15 "vs.core/num-add"
+leaf clo-04efbbaf313f9f8b 16 "vs.core/num-quot"
+leaf clo-04efbbaf313f9f8b 17 "vs.core/split"
+leaf clo-04efbbaf313f9f8b 18 "vs.core/prog-h-fold-site"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

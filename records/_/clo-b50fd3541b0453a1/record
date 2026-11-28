@@ -6,4 +6,4 @@ module clo-b50fd3541b0453a1 clo-b50fd3541b0453a1.wasm sha256:2405e4f907c43f86a61
 leaf clo-b50fd3541b0453a1 0 "vs.core/num-mod"
 leaf clo-b50fd3541b0453a1 1 "vs.core/num-sub"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

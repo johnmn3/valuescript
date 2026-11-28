@@ -5,4 +5,4 @@ span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
 module clo-b5aba4a579fe235b clo-b5aba4a579fe235b.wasm sha256:c5eed1067c36f3ed6f23eb8a60ad944b1d12b93bb24794fe9db8f6e09255402d 604 kind=1 cid=clo-b5aba4a579fe235b capc=0 argc=3 arity=67
 leaf clo-b5aba4a579fe235b 0 "clo-77e6ae5984c7d7e3"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

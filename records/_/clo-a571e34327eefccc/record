@@ -1,9 +1,0 @@
-vs-record 1
-name clo-a571e34327eefccc
-source vendor/eve/src/eve/thread/fold.cljc
-span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
-module clo-a571e34327eefccc clo-a571e34327eefccc.wasm sha256:04ede0416e3543b820b1b7374c0d9337e779fd074366d3a030e7c6f6e88b65fd 529 kind=1 cid=clo-a571e34327eefccc capc=3 argc=0 arity=67
-leaf clo-a571e34327eefccc 0 "rest"
-leaf clo-a571e34327eefccc 1 "clo-7e5df24aa07e48d6"
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

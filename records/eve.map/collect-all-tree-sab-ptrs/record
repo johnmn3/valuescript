@@ -3,7 +3,7 @@ name eve.map/collect-all-tree-sab-ptrs
 source vendor/eve/src/eve/map.cljc
 span sha256:f1d196470416543425bae40fe4223b0fa6e2cf5a1ae631eedf631efca016bdb2 897
 module meta meta.wasm sha256:a878b3356bd846e25dbee1d2894c5c7b6325a8051ffc226627038e14b9b86139 1016 kind=0
-module fn fn.wasm sha256:db3455a82f527e398bc97c109b689b6161212acc9d3881a24e64aef102829663 1632 kind=1 arity=66
+module fn fn.wasm sha256:3f47d5e7fded79cf97e5987ed5e62c0498f9781b82fedd51baefdc9feaa7543b 1632 kind=1 arity=66
 leaf meta 0 "eve.map/collect-all-tree-sab-ptrs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,9 +32,9 @@ leaf fn 4 "=="
 leaf fn 5 "vs.core/rt-setof-own"
 leaf fn 6 "transient"
 leaf fn 7 "volatile!"
-leaf fn 8 "clo-48eba5ed7aab6cfe"
+leaf fn 8 "clo-609259f42a427d1e"
 leaf fn 9 "deref"
 leaf fn 10 "persistent!"
 leaf fn 11 "vs.core/num-long"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -6,4 +6,4 @@ module clo-a4e1e8ad440a5e8c clo-a4e1e8ad440a5e8c.wasm sha256:02308cc34dcebe158d2
 leaf clo-a4e1e8ad440a5e8c 0 "vs.core/num-add"
 leaf clo-a4e1e8ad440a5e8c 1 "mmap/cas-i64!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

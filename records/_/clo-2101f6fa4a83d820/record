@@ -6,4 +6,4 @@ module clo-2101f6fa4a83d820 clo-2101f6fa4a83d820.wasm sha256:2ad0b312c52da117f26
 leaf clo-2101f6fa4a83d820 0 "\x01eve.view\x00wrap"
 leaf clo-2101f6fa4a83d820 1 "requiring-resolve"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

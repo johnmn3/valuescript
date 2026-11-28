@@ -3,7 +3,7 @@ name eve.map/retire-tree-diff!
 source vendor/eve/src/eve/map.cljc
 span sha256:e392a4396295f13a9f91fb80cbe027640e46c1f6bbcda6605499db5ac55d2cec 2271
 module meta meta.wasm sha256:9b907605f8b428841fc7b016747270b9bf6ce876a4cff11384dcb1432cbe8236 944 kind=0
-module fn fn.wasm sha256:9483b110e1a7f4d93d794488f7ff17324b558414c2e7b57facce9769e074fb1d 897 kind=1 arity=67
+module fn fn.wasm sha256:ca8e0c42d5feda031f5aaf25880837adec30aa71e0ee7db98cf8c7cc746d9863 897 kind=1 arity=67
 leaf meta 0 "eve.map/retire-tree-diff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,6 +25,6 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "clo-4696f76ada5fb9a3"
+leaf fn 3 "clo-4bdfb95924abe143"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

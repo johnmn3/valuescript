@@ -1,9 +1,9 @@
 vs-record 1
 name java.io.BufferedReader/-close
 source src/java/io/BufferedReader.vs
-span sha256:3dfa4d1c611a21c0c6300022a877ec7912f11f35ecbadfb20759449422b32b2b 199
+span sha256:94557e01262f09881787f45d17d416eb14d8b78b3dfb29a4d0a98154611ca3de 215
 order 1000000
-module fn fn.wasm sha256:dc36883a9b1ad9fb5e1e9b7aac6e8f8c0eb987ac7eb16d2ac7a2e20f8cbc1655 714 kind=1 arity=65
+module fn fn.wasm sha256:47ef720f0f5e95caa2131eadb48f39e714150fdb5cf3408bcc55a4d9d84c5d82 750 kind=1 arity=65
 leaf fn 0 "\x02:st"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -13,6 +13,8 @@ leaf fn 5 "close"
 leaf fn 6 "vs.interop/invoke"
 leaf fn 7 "\x02:cb"
 leaf fn 8 "assoc"
-leaf fn 9 "reset!"
+leaf fn 9 "\x02:tb"
+leaf fn 10 "\x02:ts"
+leaf fn 11 "reset!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

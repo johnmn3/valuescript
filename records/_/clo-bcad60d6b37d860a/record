@@ -6,4 +6,4 @@ module clo-bcad60d6b37d860a clo-bcad60d6b37d860a.wasm sha256:703a7cb4e97d461fed3
 leaf clo-bcad60d6b37d860a 0 "nth"
 leaf clo-bcad60d6b37d860a 1 "identical?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
