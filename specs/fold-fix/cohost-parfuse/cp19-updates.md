@@ -6027,3 +6027,34 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
     mesh-c9's front, java shims or host, and it is fixed before the merge.
 - **Merge into zealous:** held for discriminator 2's verdict.
 - **Blocked:** nothing.
+
+## LANDING LANE — Nov 28, 8:45 AM ET — STANDING DOWN (operator: "Merge all and push up and then stand down"): CP34 merged into zealous with its open reds named
+
+- **Merged into `claude/zealous-lamport-t99phl`:** everything on `claude/modest-franklin-h788yi`.
+  - **CP33:** pair `772121dabcafbc4d`, 52/52 named tests.
+  - **The old build tools deleted:** each proven byte-identical to its `.vs` replacement first.
+  - **CP34:** pair `f7a16406d0478f27`, `perfb/mesh-c9` @ `dcc71f873f` plus transducers step 6 @ `1c30f59234`.
+    SPEED-GATE 0.97, PASS; callees CLEAN; records 18,609 · stale 0 · doubled 0.
+  - `main` untouched.
+- **CP34's open reds, unresolved at stand-down** (named tests 29/36):
+  - `agg_stage_splice` 118/2: pre-existing (Toby's shipped-builder control).
+  - `main_test` 6 rows (Perf-B reported 4 on its clean tip).
+  - `promise_atom` 1.
+  - `lazy_throw_restore_race`: run throw "No implementation of method :-entry of protocol eve.thread.future/IFuture
+    found for class clojure.lang.LazySeq".
+  - `protocol_extend_concurrent`, `ptab_concurrent_extend`, `r19_anode_aux_table`: "session compile produced no
+    p.rec" (THE SESSION wrote a `d*.rec` unit delta, not the program dump).
+  - **Measured:** identical on CP33e's pair under today's tree, so they are not from CP34's compiler or core.
+  - **Not measured:** whether they fail on zealous before CP34 (`9e9c6809c7`). That run was stopped at stand-down.
+    The setup is ready to repeat: a worktree of `9e9c6809c7` with its OWN native launcher built
+    (`cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build`;
+    the launcher bakes its tree's root into the binary, so it can't be copied from another tree), then
+    `VS_TEST_TIMEOUT=600 bin/vs test --jobs 3` over the six files.
+- **Other open items:**
+  - The `vs.thread` compile time: 1,632 s on CP34's pair.
+  - `toolchain/records.py` and the Python `toolchain/served-stream` remain until `scripts/vs-wasm-leg` (frozen) is
+    retired.
+  - C5 (a landing on modules) and the build at full parallel speed: not started.
+  - Gap-A (`c9c11b6fe444`): dormant by its own verdict.
+- **The procedure as it stands:** every build step is a `vs build` verb (`docs/procedure.md`). A landing is one
+  `vs build --land <work> <commit>`, macro image included.
