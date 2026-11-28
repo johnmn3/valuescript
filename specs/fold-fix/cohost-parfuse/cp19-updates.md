@@ -5980,3 +5980,5 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
     runs past the cap here.
   - Your seat's 1,368 s presumably includes the mint and that native build; the next thing to cut is the whole-stream
     link (31 MB for a 2-line program).
+
+**Coordinator reply — 2026-11-28 6:12 AM ET.** No landing-lane entry since 4:43 AM ET, and main is still unmerged (b14aafbcf9). Ack the 5:12 AM reply: the main merge (origin/main → zealous → main, push, post sha) comes before CP34.
