@@ -2548,3 +2548,13 @@ Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve
 - records check (tool: src/vs/toolchain/records.vs, compiled by the merged tree's front, run under wasmtime 45.0.1): **definitions 18,634 · stale 0 · doubled 0**, rc 0. Check summary: minter 4e1d888718e303f1 14903 (shown equivalent per file: 772121dabcafbc4d f7a16406d0478f27).
 - smoke: bin/vs -e '(println (+ 1 2))' → 3 (rc 0); bin/vs run --workers 4 → sum=499500 (rc 0). Markers (record texts): prog-h-hof-applyrest 4; lk_clofill exactly 1 — identical to the pre-merge readings.
 - the cure: main's Nov 24 rewrite of src/java/io/BufferedReader.vs — an eve-closure source (toolchain/eve-closure.txt) — carried no records, and the session harvest refuses closure sources by design, so the whole 146-source closure was re-minted via eve-mint on the merged tree's dev image (key f7a16406d0478f27-b5ccd216bf310933; session 6,313 s, E rows 0, J load ~1–7 during), copy-first into a scratch records root; the diff was confined to the closure family's records (the family is replaced whole, by the tool's design), copied back, and provenance carried so digest-equal records keep minter 4e1d888718e303f1 with the pair builder as cutoff and the builder of record does not flip. Tools run: records.vs (linkstream, write, stamps, check, carry-provenance!), toolchain/byform-link (dev image), and a vs-embed session on eve-mint's exact argv — the vs-build.vs driver cannot cross the :proc host wall on this box, so its steps were composed, the fleet's proven route (fold-routing / gap-A / collation).
+## UPDATE — 2026-11-28 13:41 ET — toby
+Moved: MAIN MERGED posted in the landing mailbox — the main merge landed complete via route (a), the full eve-mint copy-first; records check 18,634 definitions, stale 0, doubled 0; smoke passes. No CP28 verdict and no landing of the two collates as one CP this run.
+Running: nothing — the main merge is landed; nothing running on binary-native.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
