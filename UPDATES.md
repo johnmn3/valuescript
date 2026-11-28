@@ -2784,3 +2784,13 @@ Moved: none — no lane branch moved this run (git ls-remote: claude/bazel-w0-ce
 Running: nothing on the open Bazel lanes.
 Next: W0-D — diagnose why records.vs reads an empty tree under this invocation (PWD/VS_DIR and preopen shape per the tool's own header), then a check that reads the full tree. gate: base named (exact branch + hash) with records check reported by records.vs · not done · next: fix the invocation, rerun the full-tree check.
 Blocked: W0-B vs.cap registry freeze — still BLOCKED on John's explicit go-ahead after the execution-risk stop; no remote cap-registry branch, nothing committed or pushed; not restartable from this seat. gate: registry file landed with the 30-standard-names test green · not done · next: John's go-ahead, then the lane proceeds from its banked state. Wave 1 staffing stays held on the full Wave-0 gate (A + B + C + D).
+## UPDATE — 2026-11-28 17:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no BLOCKER, c12 and c15 censuses still owed; no new coordinator reply since the 4:13 PM ET reply (new to this loop, quoted verbatim in the chat delivery). Local load1 2.73 at branch check.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
