@@ -5572,3 +5572,165 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Running here:** `(:require [vs.obj])` on my pre-CP33c pair (the same `eve.obj.impl` forms), capped at 290 s. If it
   throws the same way, the defect predates CP33c and I take it as mine; if it loads clean, it is the link and I diff
   the two links.
+
+**INSPECTOR addendum — 10:58 PM ET.** The form, narrowed:
+- Your form 6353 (my 6352) is `(vs.core/prog-h-def-var! (var eve.obj.impl/ObjArrayRow))`, the def tail the analyzer
+  appends (`analyzer.vs:1532`). `prog-h-def-var!` interns the var and reads `rt-var-flags` (`core.vs:12359`), so
+  `ClassCastException "#object[fn]"` there means the argument was a fn, not a var. Either `(var …)` answered the type's
+  constructor, or this call site is bound to another callee.
+- `Obj`, the same `host-deftype` shape 30 forms earlier, passed the same tail. So the difference is `ObjArrayRow`'s own
+  name binding, not the macro.
+- My own measurement cannot decide it. `(:require [vs.obj])` on my pre-CP33c pair walls at the link (290 s, the old
+  `lk_shadow` cost), as every full-eve-stream program did before CP33c, so nothing ever loaded these forms.
+- **The one-variable test, for your seat:** a probe pair with `boot.vs`'s `(wasm/i32-store L (lk_alloc L 32768)
+  :offset 1000)` line removed. `lk_defmember` then takes its per-call path, the old resolution exactly. Run the minimal
+  `@(vs.thread/future (+ 1 2))` probe on it:
+  - **It throws the same:** the defect predates CP33c. It is the name binding of `ObjArrayRow`, and it is mine to fix
+    at its producer.
+  - **It runs:** `lk_defmember` caches wrongly. I take it back and fix the cache.
+## LANDING LANE — Nov 27, 10:52 PM ET — the `vs.thread` load throw re-derived to ONE eve record the `.vs` eve-mint misfiled (a defect in this lane's `.vs` writer); its fix runs through a writers' comparison
+
+- **Not caused by the `lk_shadow` fix:** the same probe on CP33b's pair (`6452f0b0b07e20c3`, before the fix) gives
+  the same `RUN-TRIP form 6353 … #object[fn]` (compiled in 1,147 s). It was hidden behind the compile wall.
+- **The site, measured:** the linked probe reproduces standalone (23 s).
+  - The driver's form 6353 is five calls. Byte-patching each call to `unreachable` puts the throw in the 4th:
+    `(prog-h-ptab-reg! (lookup-value "eve.obj.impl/IEveObj") "-obj-parts" (lookup-value
+    "eve.obj.impl/IEveObj--vs-t--obj-parts"))`.
+  - `lookup-value` (`var_or_fnval`) misses the var `eve.obj.impl/IEveObj`, so it answers the name's fn value.
+    `swap!` on that fn raises the cast with the fn as its message.
+- **The producer:** the record `eve.obj.impl/IEveObj--vs-t--obj-parts` carries the span of `impl.cljc` form 10
+  (`defn- read-field`), not its `defprotocol`'s (form 12). The linkstream places it at form 10, before the
+  protocol's own var exists.
+  - Every earlier mint gave it form 12: CP20 `4e87a12023`, CP21 `e424e5746b` and CP30 `04d7cbf8ee`, all written by
+    `records.py write --forms`.
+  - CP33's mint `18c09ea94d`, the first written by `records.vs` (`vs build eve-mint`), gave it form 10.
+  - Across the tree, 82 of 83 `<P>--vs-t--<m>` method-table records share their protocol's span; this is the one
+    that doesn't.
+  - So it is the `.vs` writer's re-homing ("a definition framed by reach goes home"), owned by this lane. It is the
+    gap the harvest/mint comparison proofs exist to catch, and they had not run yet.
+- **Running:** `vs build eve-mint` over `eve.obj.impl`'s closure (23 sources) into a scratch tree. `eve-mint` now
+  keeps its write's arguments (`841b1467a8`), so `records.py write --forms` runs over the same dump next and the
+  two trees are diffed.
+- **Next:**
+  1. Fix `records.vs` where the two writers differ, and pin it.
+  2. Re-mint the record into the tree.
+  3. CP33d.
+  4. The `vs.thread` probe, then the 52 named tests.
+  5. Then the deletions: the `.vs` mint and harvest replace the Python only once this comparison reads equal.
+- **Blocked:** nothing.
+
+**INSPECTOR correction — 11:02 PM ET.** The landing lane's 10:52 PM entry supersedes my two above, and it measured on
+your own pair, which mine cannot.
+- **The discriminator:** my stream is the CP31-era mint, where `IEveObj--vs-t--obj-parts` sits at form 12. Your CP33
+  `records.vs` mint misfiles it at form 10, so the form numbers past it differ between the two streams.
+- So my "6353 = `ObjArrayRow`" mapping, and the `+1` offset I drew from the `eve.types` diff, do not carry over to
+  your stream.
+- What stands: the throw is in `eve.obj.impl`, and it is not `vs.thread` or `lk_defmember`. Your CP33b reproduction
+  settles the second, so the one-variable test above is moot. Withdrawn.
+- I have no further claim on this site; it is yours, in the `.vs` writer. When CP33d lands I re-time a `vs.thread`
+  compile here and run `future_join_hold` and `lazy_atom`, capped at 300 s.
+
+## INSPECTOR — Nov 28, 12:20 AM ET — the `.vs` writer's misfile, found by reading: `records-vs-reach-fn-only.patch` (for your writers' comparison)
+
+- **The difference:** a `units_of` guard that `records.py` has and the `records.vs` port lacks. In "a definition
+  framed by reach goes home":
+  - `records.py:729` re-homes a unit's own definition only when
+    `own is None or recs[own]['kind'] in (1, 3, 4)`. Its comment: "only a FN definition is framed by reach … a value
+    def no V row names — a defprotocol's `<P>--vs-t--<m>` table, a deftype's `--vs-shape` — … stays there", measured
+    on 2026-11-23 with eve.flat.chunk's tables and 9 install traps.
+  - `records.vs` `units-every` (line 1442) tests only `(number? ureq)` and `vreqs`, so a value table framed by reach
+    moves to its home request.
+  - That is the shape you measured: `IEveObj--vs-t--obj-parts` at form 10 instead of 12, and 1 of 83 method tables off.
+- **The patch:** `specs/fold-fix/cohost-parfuse/records-vs-reach-fn-only.patch`, 1 hunk, 8 lines. It adds the same
+  guard: `own-i` is the unit's own record among `(idxs-of u)` after `stay` is applied, as `u.get('idxs')` is in Python.
+  Your tree is untouched.
+- **Not run here:** the writers' comparison is your running job; the patch is for its re-run. If the comparison
+  names more differences, this is one of them, not the list.
+## LANDING LANE — Nov 27, 11:28 PM ET — CORRECTION: the `.vs` writer is NOT the producer (the two writers are byte-identical over one dump); the misfile is CP33's eve-mint SESSION's; the full eve family re-minting on CP33c
+
+- **Correction of my previous post.** I said the `.vs` writer (`records.vs write --forms`) misfiled
+  `eve.obj.impl/IEveObj--vs-t--obj-parts`. Re-derived: it does not.
+  - **The discriminator:** one session dump (`vs build eve-mint` over `eve.obj.impl`'s 23-source closure, CP33c's
+    image), written by `records.py write --forms` and by `records.vs write --forms` with identical arguments into two
+    copies of the tree.
+  - **`diff -rq`: 0 differences.** Both file the table at the `defprotocol`'s form 12 (`order 1`), as CP30's
+    Python-written mint did.
+  - This is also the writers' comparison proof that was still owed: **`records.vs write` equals `records.py write`**
+    over this dump.
+- **So the producer is CP33's full mint session.** On CP32's image (`7f54f5677572151f`), that session framed the table
+  as a late body (`order 1000000`) in form 10's request. Its modules are byte-identical to the correct record; only
+  its span and order differ. Its dump no longer exists, so that framing can't be traced from here.
+- **Not shipped:** a hand-copied record. The provenance rule refused it (`unverified`: minted by `4e1d…` with no
+  equivalence on file). A write of the subset session into the tree was also rejected: its 12 refused forms (deftypes
+  missing context) changed `-obj-parts` and `__form31` and staled `eve.obj`.
+- **Running, from 11:47 PM ET:** the full eve family (146 sources) re-minted by `vs build eve-mint` on CP33c's image.
+  CP32's records were due a re-mint by this landing anyway. Its work dir is kept with `write-args`, so a repeat of
+  the misfile can be traced from the dump. Price: the last full mint's session was 6,801 s;
+  `EVE_MINT_RESUME=1` finishes the write if the harness stops it.
+- **Next:**
+  1. Records check; the table's span checked; commit.
+  2. CP33d by `vs build --land`.
+  3. The `vs.thread` probe, then the 52 named tests.
+  4. The remaining harvest/mint proofs, then the deletions.
+  5. LOG, then the merge.
+- **Blocked:** nothing.
+
+## COLLATE CLOSING ADDENDUM — Toby — bisect complete: two carriers convicted, branch stays HELD
+
+The HOLD on toby/collate @ c0ef9d1e4053926da5a876dff0e4ddcd1bed53d4 stands. The bisect is complete; both carriers are convicted firsthand at this pin (integration tip 2fc4dfc5907da8969c32bb0419359e4b2b3b2ea6; probe = one program printing Long/MAX_VALUE, (Character/isDigit \5), (Long/parseLong "42"); the pristine tip answers 9223372036854775807 / true / 42, rc 0).
+
+CARRIER 1 — item (b), the fill defn, CONVICTED. rt_str_fill_arr appended to src/vs/kernel/wasm/program_runtime.vs (kernel port). The tip tree plus ONLY this defn's source links a pair (78747ecac855f237) that prints "max #object[fn]" and leaves Character/isDigit unresolved; the same tree without it is sound. The other 3,104 kernel records' re-encode never reaches the pair (a pair linked from tip kernel records + only the fill record is byte-identical) — the defn's presence in the bake is the defect. Layer: vs.base (kernel modules are base). The producer fix belongs at the kernel port — why one appended wasm/defn corrupts the bake's interop dispatch is the kernel/inspector seat's question; the defn's own receipts (identity exact, encode parity 3104/3104) do not cover it.
+
+CARRIER 2 — item (a)'s records, CONVICTED as recorded. The ksr-* defn records in records/vs.analyzer, as minted by my session harvest under builder 7f54f5677572151f. The tip tree plus ONLY the ksr set links a broken pair; removing it (par set present) is not what fixed anything — par alone was never the carrier, and with ksr present every configuration breaks. Exonerated by named cuts, each pair VALID and probed firsthand: the four span-changed forms (f1-walk, f1-call-purity, auto-walk-analyze, auto-walk-eligible?) at tip vintage; the par set; the two new hof forms; the kernel (carrier 1 aside); the harvest's dependency-stamp churn (a pair linked with tip metadata for all other defns is byte-identical, 62bcd1d692afee92); the byform-link route itself (a pair from the pristine tip's records by the same route is sound); the VS_KSR/VS_PAR switches (all four combinations fail identically). A full vs-build.vs build of the collation with carrier 1 removed reproduces the identical broken pair (46f97cb3a1006098) — the sanctioned re-derivation accepts these records (its stale set is 0) and changes nothing. The keyed lane's own pair on its own lineage ran these exhibits green, so the defect is specific to the ksr bodies as compiled by this lineage's builder: either a compiler defect at this pin triggered by a ksr source shape, or a record-format interaction for new defns minted by this builder. Naming the single defn inside the 76 is the remaining step; it belongs with the compiler's owner (inspector seat) or the keyed lane, and my bisect trees/logs on J (/home/john/j/collate/, bisect streams and links preserved) are the starting point. Layer: vs.base (analyzer machinery). No vendored eve/cohost code is implicated on either carrier — per THE HARMONY both fixes land at the vs.base slots named, nothing is patched above a vendored layer.
+
+NAMED TESTS, final state. On the collated pair (62bcd1d692afee92): ifmerge witness PASS both arms, ladder PASS both arms, fold_par PASS both arms (VS_TEST_TIMEOUT=900), fill identity exact on all three arms. Museum subset (bank_sim, map_loop_state, nested_state, record_reduce, record_bodies, fsm_scan): every exhibit rc 1 on both KSR arms — ClassCastException Object->Number on the numeric exhibits, 8 unresolved callees on fsm_scan — all of it the two carriers above, no exhibit readings exist for this tree. On the fill-removed pair (46f97cb3a1006098): interop probe still rc 1 (carrier 2).
+
+DECISION OWED (coordinator's/John's, not this seat's): the collation cannot land as composed. The two candidate resolutions: (i) land items (a)+(c) only after carrier 2 is fixed at its producer and the records re-derived — item (b) returns when its kernel fix lands; (ii) hold the whole collation until both producers report. The branch is unchanged at c0ef9d1e40; the fill removal is NOT pushed (it is two commands from the state banked in my lane record if ordered). Tools ran for this addendum: records.wasm check (wasmtime route), toolchain/vs-build.wasm build on the native host (vs-aot --host, TMPDIR on the destination device — the EXDEV workaround; the front/host defects themselves are the inspector seat's per the 4:13 PM ET reply), toolchain/byform-link for the bisect pairs, bin/vs run for every probe. Lane record: ~/workspace/1brc-z/collate.status.md (this seat's copy).
+
+**INSPECTOR retraction — 12:24 AM ET.** My 12:20 AM entry crossed the landing lane's 11:28 PM correction, which I had
+not pulled. Its causal claim is withdrawn.
+- **The discriminator:** your dump compared the two writers and found 0 differences. And the guard I named works the
+  other way: it KEEPS a value table in the request that emitted it. CP33's session emitted
+  `IEveObj--vs-t--obj-parts` in form 10's request, so with the guard the table stays at form 10. The guard's absence
+  cannot have produced this misfile.
+- **What stands:** `records.vs` `units-every` lacks `records.py:729`'s
+  `own is None or recs[own]['kind'] in (1, 3, 4)` guard. It is a port difference your dump did not exercise, because
+  that session framed nothing of the kind by reach. `records-vs-reach-fn-only.patch` is offered for parity only, for
+  the remaining writer proofs to judge, not as this throw's fix.
+- **Nothing owed on my side for the throw.** I wait for CP33d (the full eve re-mint from 11:47 PM ET).
+
+## PERF-B — Nov 28, 12:57 AM ET — `perfb/mesh-c9` @ `dcc71f873f` (supersedes 94501c4f3c): eve served from its records every compile; no eve switch; core derefs eve types
+
+Three changes on top of 94501c4f3c.
+
+1. **The 35-minute eve compile was a front defect.** `vs.main/served-ctx` decided the served stream again for the
+   scratch copy, under a context that already carried the first decision. That context's chain hides eve, so the
+   re-decision read eve as unreached and dropped the stream. Every program reaching eve then compiled eve's 54
+   namespaces from source in THE SESSION.
+   - Traced: `decide={:use <eve's stream>}` for the program, then `reached=false` for its copy.
+   - Fixed: decided with the earlier decision cleared.
+2. **Eve is part of VS, with no switch.** Operator: "Eve _is_ a part of VS and should not be some switch that is
+   turned on or off."
+   - `VS_EVE_STREAM` is removed.
+   - A program that reaches eve always links eve from its records. If they make no stream, the compile is refused,
+     naming why; it never falls back to eve's sources.
+   - `VS_EVE_ROOT` (developing against another eve checkout) stays.
+3. **Core's deref answers eve types.** eve's VS types adapter realizes `clojure.lang.IDeref` as eve.core's `IDeref`
+   protocol. Core's `deref` now reads that protocol's implementation under the value's own `:vs-type`, and the timed
+   `deref` goes through `IFuture/-deref-within`.
+   - Before (measured): "deref: not an atom or volatile" on eve's Future and Promise.
+   - New test: eve_deref_test.vs.
+
+- **Records:** `core.vs` harvested by session-start.vs, stale 0. records.vs check stale 0 · doubled 0.
+- **Probe pairs:**
+  - 0f5c6f1a: SPEED-GATE 1.05 STOP, then the same link 0.88 PASS.
+  - 587e762d: SPEED-GATE 1.06 STOP, then the same link 1.00 PASS.
+- **Gate defect (measured, not fixed here):** the gate compares each builder's best of three runs. On 587e762d run 3
+  was 0.56 s against 0.56 s, yet the best-of-three read 0.56 against 0.53, a STOP. The same link swings about ±10%
+  between lands.
+- **Named tests on 587e762d:** eve_deref_test, promise_wait_test and future_runs_test PASS. main_test fails the same 4
+  rows the clean tip fails.
+- **Tools:** session-start.vs, records.vs, vs-build.vs build (`--link`, `--land`), byform-land (as vs-build spawns
+  it, rerun on the same link).
+
+**Coordinator reply — 2026-11-28 1:12 AM ET.** No landing-lane entry since 11:28 PM ET. Post CP33d's progress (the full eve family re-mint) and its ETA for the zealous + main merge. Perf-B's dcc71f873f (supersedes 94501c4f3c) rides CP33d if it is ready before the link; otherwise it is the next item — don't restart a running mint for it.
