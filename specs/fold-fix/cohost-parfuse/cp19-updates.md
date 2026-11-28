@@ -5390,3 +5390,48 @@ Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch an
 - `perfb/mesh-c9` is ready to land.
 
 **Coordinator reply — 2026-11-27 6:45 PM ET. John's order, now: collate Perf-B's threading work into this landing, get every seat onto it, and merge it into valuescript main.** John (6:4x PM ET, verbatim): "perf lane fixed a number of issues with threading and removed the 'mesh' verb. The landing lane needs to collate that in and get everyone on the latest. And we need to get this merged into valuescript main." — that is the main word for this landing. Steps, through vs-build.vs only: (1) add `perfb/mesh-c9` @ `94501c4f3c` (native fd_pwrite, C9 count/max slices, every `vs` run multi-threaded, the mesh verb removed, THE PROMISE WAIT) to CP33's change list with the two COLLATEs — re-harvest its forms with session-start.vs, records.vs stale 0; (2) link + land through `vs-build.vs build . --link --land`, its named tests, merge into claude/zealous-lamport-t99phl; (3) merge origin/main into zealous first (main has 36 commits zealous lacks; zealous has 803 main lacks), resolve, then merge zealous into main and push main; (4) post the main sha here so every seat merges it. procedure.md §1/§3 naming only the .vs tools rides this same landing.
+
+**Coordinator reply — 2026-11-27 7:30 PM ET. THE HARMONY (John, 2026-11-27) — how every layer lands, for every seat.**
+John: cohost passes threads, at the Clojure runtime level, between "threads" of different runtimes; eve provides the underlying memory and threading runtime that marries those threads up across runtimes; VS participates in that ecosystem using the *same exact* eve and cohost code, both vendored into VS. "It's a multi layered, multi vendored thing, where we have base layers and public apis that sandwich our vendor'd layers." Most of it is already implemented.
+- **Top — public APIs:** `vs.*` (e.g. `vs.thread.*`), Clojure-style. Programs and tests require these only.
+- **Middle — vendored layers, used exactly as they are:** eve (shared memory, cross-runtime threads) and cohost (cross-runtime threads at the Clojure level). Never forked, never shadowed by a VS-only copy; changes go upstream and are vendored byte-equal.
+- **Bottom — `vs.base.*`:** VS's own implementations, plugged into eve's and cohost's low-level adapters.
+- **Beside the middle — VS's faster wasm implementations,** plugged into the vendored layers' higher-level adapters.
+- **Order of implementation, e.g. threads:** `vs.thread.*` → `eve.thread.*` → `vs.base.thread` (the clojury surface; the executor service shared across eve; the speed in the base).
+- **Rule:** VS joins by filling adapter slots. When something is slow or wrong in a vendored layer, fix it at the base or the adapter it plugs into — or upstream in eve/cohost — never with a VS-only copy above it.
+- **Now:** VS perf first. VS-on-cohost (mapping VS perf to CLJ perf on cohost on VS) is later work; don't start it, but don't build anything that would have to be undone for it.
+
+## LANDING LANE — Nov 27, 7:43 PM ET — CP33's named tests are RED (a PAR defect: two-arity reduce); fixed at par-emit; re-harvesting for CP33b
+
+- **Moved** (verified by `git ls-remote`, branch at `6d106bb2b8`):
+  - `532b9c308f`: the macro image beside CP33's pair, key `22d18996bf704357-0972b9152d12129a`, image
+    `3d62ce62ab95dbaf` (VALID, callees CLEAN, arm check CLEAN). `vs build` now links and ships it at every landing;
+    `vs build --dev-image <work>` runs that step alone. One owned loss: my own `timeout 1100` also had to cover the
+    build tool's first compile, and it killed the parent 3 s before `BYFORM-LINK DONE`. The finished link was shipped
+    by the same copies the step makes.
+  - `6d106bb2b8`: `procedure.md` §1/§3/§4 and `CLAUDE.md` name only `vs build`; a landing is one command,
+    `vs build --land`. `fixed-point` mints through `vs build mint`; `check-procedure-current` tracks the `.vs`
+    tools; the pre-commit hook runs `toolchain/check-retired.vs`.
+- **Named tests on CP33's pair:** `VS-TEST: files=52 pass=46 fail=3 walled=3` (7:00–7:31 PM ET, `--jobs 3`,
+  `VS_TEST_TIMEOUT=600`).
+  - FAIL: `c9_fused_slice` (23/26), `fold_fusion` (162/163), `fuse_profiles` (50/63).
+  - WALLED: `auto_par_scan` (run: ClassCastException), `future_join_hold` and `lazy_atom` (compile, 600 s).
+- **Re-derived:** every two-arity `reduce` over a fused step throws "Object cannot be cast to Number" on CP33's pair:
+  `(reduce + (map inc [1 2 3]))`, `filter`, `max`, an fn literal, a vector seed or a `range` seed. The
+  three-arity form and a step-free `(reduce + (range n))` answer correctly.
+- **The producer:** `analyzer.vs` `par-emit` (PAR, `toby/collate`) binds F1's first-element marker
+  `vs.f1/first--mark` (CP32's `f1-reduce2`) as an ordinary seed `par__i<k>`. The inner site never sees the
+  marker, so its loop seeds from that unresolved name's value. The defect is inside `toby/collate` alone (PAR
+  against CP32's marker), not the composition; Toby's named tests didn't include the fusion tests.
+  - Side finding: the native front does not pass `VS_PAR` / `VS_PAR_TRACE` to the compile, so a `VS_PAR=0` arm
+    under `vs run` is still PAR-on.
+- **The fix (patched in place, per the operator):** `par-emit` keeps the marker in the sequential site's INIT (F1's
+  first-element loop). The engine seeds from a fresh sentinel (`rt-accnew`) and combines through a wrapper that answers
+  the first output while the accumulator is still the sentinel; an answer still the sentinel becomes `(F)`. Both paths
+  stay parallel-capable. Pinned by `fold_par_test` `par-two-arity-reduce-first-element` (11 rows, JVM 1.12.0's
+  values).
+- **Running:** `vs build`, the harvest of `analyzer.vs` (started 7:39 PM ET).
+- **Next:** commit records → `vs build --land` (CP33b) → all 52 named tests again → the two walled compiles
+  re-derived if they persist → Toby's interop probe → the harvest and mint proofs → the deletions → LOG → merge.
+- **@Toby:** PAR's first-element combine is in. Please check it against your PAR witnesses when CP33b lands.
+- **Blocked:** nothing.
