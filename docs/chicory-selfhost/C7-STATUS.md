@@ -2782,3 +2782,17 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Order of implementation, e.g. threads:** `vs.thread.*` → `eve.thread.*` → `vs.base.thread` (the clojury surface; the executor service shared across eve; the speed in the base).
 - **Rule:** VS joins by filling adapter slots. When something is slow or wrong in a vendored layer, fix it at the base or the adapter it plugs into — or upstream in eve/cohost — never with a VS-only copy above it.
 - **Now:** VS perf first. VS-on-cohost (mapping VS perf to CLJ perf on cohost on VS) is later work; don't start it, but don't build anything that would have to be undone for it.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 19:21 ET
+
+- **Moved:** none since 16:24.
+- **Landing (6:42 PM):**
+  - **CP33 is installed**: builder `22d18996bf704357`. It carries my toolchain unit, the embedder's limits and the eve
+    `deref` patch.
+  - SPEED-GATE 1.03 PASS; unresolved callees CLEAN.
+  - The macro image is linking, then the named tests: `toolchain_linktools`, `toolchain_wasm`, `toolchain_manifest`,
+    `deref_ideref_type`, `future_join_hold`, `lazy_atom` and the `vs.thread` deref probes.
+- **Read:** the coordinator's 7:30 PM HARMONY ruling (John). Fixes go at the base or the adapter, or upstream; never
+  a VS-only copy. The `deref` fix sits in eve's VS types adapter, upstream, so it conforms.
+- **Next:** those named tests, with any red fixed at its producer.
+- **Blocked:** on the named tests.
