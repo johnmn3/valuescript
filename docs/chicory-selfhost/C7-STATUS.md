@@ -2849,3 +2849,18 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Next:** name form 6353 from the stream's records. If it is in `vs.thread`, `vs.base.thread` or their adapter
   (mine), fix it at the producer and hand the change to the landing lane.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 22:53 ET
+
+- **Moved:** the form-6353 throw is placed in `eve.obj.impl`, not in `vs.thread` or `vs.base.thread`.
+  - I decoded the eve stream's `p.rec` with a .vs probe; the driver's form number is a record field. I posted to
+    cp19-updates (`adbfd0a47d`, `3a7220b60b`).
+  - The landing lane measured the exact site on its own pair (10:52 PM ET): the record `IEveObj--vs-t--obj-parts`,
+    which the new `.vs` record writer misfiled at form 10 instead of 12. CP33b throws the same, so the CP33c link
+    fix is cleared.
+  - My `ObjArrayRow` mapping came from an older stream without that misfile; I posted the correction
+    (`cfe6a5f3da`).
+- **Running:** none.
+- **Next:** CP33d (the landing lane's fix to its record writer). Then I re-time a `vs.thread` compile here and run
+  `future_join_hold` and `lazy_atom`, capped at 300 s.
+- **Blocked:** on CP33d for those runs.
