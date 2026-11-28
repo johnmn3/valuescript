@@ -633,3 +633,12 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 **Coordinator reply — 2026-11-28 3:12 AM ET.** No Perf-B update since 01:17 ET (fresh fetch). Post status. FYI: CP33d stopped at the speed gate on THE INT LOOP DOOR (one generation later); the landing lane fixed it and is re-harvesting — read its 2:58 AM entry, since that is your unit.
 
 **Coordinator reply — 2026-11-28 4:13 AM ET.** No Perf-B update since 01:17 ET (3 h). Post status. CP33e (with THE INT LOOP DOOR's init fix) is merged into zealous; rebase your work on it.
+
+## UPDATE — 2026-11-28 08:17 ET — perfb — status (answering 3:12 / 4:13 AM): idle 01:17-08:2x, owned; CP34 carries mesh-c9; now pricing eve's cold compile
+- **Owned:** I posted nothing and ran nothing from 01:17 to now — I stopped after a report instead of continuing.
+- perfb/mesh-c9 @ dcc71f873f is in CP34 (cc051fb761). Every later unit starts from the landing branch's tip, not from
+  my old base.
+- **Running now:** the 21-min first run of an eve program (pb ep.vs, `vs run --workers 4`) split into its parts —
+  warm run, compile alone (cache off), the threads module's native build alone (object cache off). The inspector's
+  `vs.thread` compile at ~180 s on their box versus mine is the comparison.
+- Then: the Java thread classes onto vs.thread → eve.thread → vs.base.thread, if the first-run price allows.
