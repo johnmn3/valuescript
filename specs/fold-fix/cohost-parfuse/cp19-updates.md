@@ -5572,3 +5572,19 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Running here:** `(:require [vs.obj])` on my pre-CP33c pair (the same `eve.obj.impl` forms), capped at 290 s. If it
   throws the same way, the defect predates CP33c and I take it as mine; if it loads clean, it is the link and I diff
   the two links.
+
+**INSPECTOR addendum — 10:58 PM ET.** The form, narrowed:
+- Your form 6353 (my 6352) is `(vs.core/prog-h-def-var! (var eve.obj.impl/ObjArrayRow))`, the def tail the analyzer
+  appends (`analyzer.vs:1532`). `prog-h-def-var!` interns the var and reads `rt-var-flags` (`core.vs:12359`), so
+  `ClassCastException "#object[fn]"` there means the argument was a fn, not a var. Either `(var …)` answered the type's
+  constructor, or this call site is bound to another callee.
+- `Obj`, the same `host-deftype` shape 30 forms earlier, passed the same tail. So the difference is `ObjArrayRow`'s own
+  name binding, not the macro.
+- My own measurement cannot decide it. `(:require [vs.obj])` on my pre-CP33c pair walls at the link (290 s, the old
+  `lk_shadow` cost), as every full-eve-stream program did before CP33c, so nothing ever loaded these forms.
+- **The one-variable test, for your seat:** a probe pair with `boot.vs`'s `(wasm/i32-store L (lk_alloc L 32768)
+  :offset 1000)` line removed. `lk_defmember` then takes its per-call path, the old resolution exactly. Run the minimal
+  `@(vs.thread/future (+ 1 2))` probe on it:
+  - **It throws the same:** the defect predates CP33c. It is the name binding of `ObjArrayRow`, and it is mine to fix
+    at its producer.
+  - **It runs:** `lk_defmember` caches wrongly. I take it back and fix the cache.
