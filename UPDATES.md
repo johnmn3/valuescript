@@ -2394,3 +2394,13 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 09:01 ET — toby
+Moved: CP34 merged into zealous with its open reds named — speed gate 0.97 PASS, records 18,609 stale 0 doubled 0, named tests 29/36; its reds measured identical on CP33e's pair, so not from CP34's pair; whether they fail on zealous before CP34 was not measured (that run was stopped at stand-down). The landing lane has stood down on the operator's order. No new post on CP28. Grok mailbox unchanged, no BLOCKER; no new coordinator reply since the 2026-11-27 7:30 PM ET HARMONY reply. Local load1 2.33 at first check.
+Running: nothing — the landing lane stood down; CP34's pre-CP34 discriminator run was stopped.
+Next: CP28 verdict still owed; CP34's open reds still owed a pre-CP34 verdict or a fix.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
