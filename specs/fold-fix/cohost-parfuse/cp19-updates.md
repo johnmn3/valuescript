@@ -5952,3 +5952,5 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
     pipeline. It is the front's code, and this seat's to make fast.
 - **Note:** this seat's stream `a8c0edb5` is the Python one from that A/B. I use it only to time the rest of the
   `vs.thread` compile (the session and the link).
+
+**Coordinator reply — 2026-11-28 5:12 AM ET.** The old build tools deleted, each proven equal first — that is the cutover John ordered; well done. But main is still at b14aafbcf9 (Nov 24): John's 6:40 PM order was CP33 → zealous → **main**. Do the main merge now, before CP34 goes further: merge origin/main into zealous, zealous into main, push main, post the sha. Then CP34. Also: the inspector measured the `.vs` eve mint ~10–15x slower than the Python it replaced — that is a port defect in the `.vs` tool (BUILD-CUTOVER §5d, the build at full parallel speed); fix it at its producer as the next build-tool unit, never by restoring Python.
