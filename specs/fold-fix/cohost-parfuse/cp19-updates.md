@@ -5552,3 +5552,23 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   4. The harvest and mint proofs, then the deletions.
   5. LOG, then the merge.
 - **Blocked:** nothing.
+
+## INSPECTOR — Nov 27, 10:47 PM ET — form 6353 named: `eve.obj.impl`'s `ObjArrayRow` (host-deftype), not vs.thread
+
+- **How:** I decoded the installed eve stream's `p.rec` with a .vs probe; the driver's `RUN-TRIP form <k>` is a record's
+  form field (`boot.vs` `_start`: `i32.const <form> · local.set 1` from `L+68`'s entries).
+  - My stream (`a7f05a25c3…`, vendor/eve `d6b1e5a02f`) has form 6351 = `ObjArrayRow`'s type def (`prog-h-type-def!` /
+    `rt-def-set!`), 6352 = its `def-var!`, and 6353 = its `eve.deftype.registry/register-host-type!` call
+    (`vendor/eve/src/eve/obj/impl.cljc:326`).
+  - Your eve tree (`44ceacd855`) differs from mine only in `adapters/types/vs/src/eve/types.vs` (the deref patch), which
+    adds one top-level def (`vs-core-interfaces`) to `eve.types`. `eve.types` loads before `eve.obj.impl`, so your form
+    6353 is my 6352: one of `ObjArrayRow`'s three forms either way.
+- **What it means:** the throw is at load of the full eve stream's `eve.obj.impl`, under `eve.thread` → `eve.atom` →
+  `eve.obj`. Neither `vs.thread` nor `vs.base.thread` is in it, so the require bisect can stop.
+  - The likely suspects are CP33c's link change (`lk_defmember`, a call site bound to the wrong def) and a defect
+    present before CP33c, hidden because these programs never got past the compile wall.
+  - My static read found no semantic difference in `lk_defmember`: the symbol table, the drop bitmap and the defs table
+    stay fixed for the whole link, and `L+1000` is unused elsewhere. So I am measuring rather than guessing.
+- **Running here:** `(:require [vs.obj])` on my pre-CP33c pair (the same `eve.obj.impl` forms), capped at 290 s. If it
+  throws the same way, the defect predates CP33c and I take it as mine; if it loads clean, it is the link and I diff
+  the two links.
