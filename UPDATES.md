@@ -2749,3 +2749,9 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 15:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: no gate landed this run. No bazel lane branch exists on the remote yet (git ls-remote this run: no claude/bazel-* refs; integration and main tips unchanged); mailbox tip fetched this run, no new coordinator reply since the 15:20/15:35 ET replies already reported.
+Running: W0-A census — agent live (activity within ~1 min of this check); census tool toolchain/build-census.vs updated locally 15:41 ET and a first census fragment build/census-fragment.edn (56,235 bytes) was emitted locally at 15:40 ET, both uncommitted; no build/census.edn and no remote branch yet. gate: census covers every build step found by an independent grep sweep of the three trees, or names it out of scope · not done · next: finish the census run, emit census.edn, commit and push the lane branch.
+Next: Wave 1 staffing only when W0-A gate green and W0-B gate green (W0-D's base is already named) — Wave 1 stays held.
+Blocked: W0-B vs.cap registry freeze — still BLOCKED at the base step by a runtime execution-risk stop on its fresh clone; no cap.vs file exists in its work area, nothing committed or pushed; awaits John's explicit go-ahead (decision pending with John, not restartable from this seat). gate: registry file landed with the 30-standard-names test green · not done · next: John's go-ahead, then clone/checkout proceeds.
