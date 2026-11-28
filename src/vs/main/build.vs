@@ -1300,15 +1300,43 @@
               (assoc-in [:env "VS_EVE_STREAM_SESSION"] (when (:session e) "1"))))
         (assoc-in ctx [:env "VS_EVE_STREAM_USE"] (java-stream-decide ctx file))))))
 
+(defn- eve-keep-ns
+  "the stream namespaces whose top-level effects a program's link keeps (vs.toolchain.served/prune!): the require
+   closure of the program and its unserved libraries over the stream's sources, and every namespace of the stream that
+   is not eve's or vs.base's (the Java classes and vs.interop register themselves; a program reaches them by class name,
+   which no ns form names)"
+  [ctx file d]
+  (let [v (:vsroot ctx)
+        srcs (vec (keep (fn [l] (let [i (.indexOf l "  ")] (when (pos? i) (.slice l (+ i 2) (.-length l)))))
+                        (lines-of (or (fs/read-text (str d "/files.sha256")) ""))))
+        nss (vec (remove (fn [l] (= l "")) (lines-of (or (fs/read-text (str d "/namespaces")) ""))))
+        src-of (zipmap nss srcs)
+        always (set (remove (fn [n] (or (str/starts-with? n "eve.") (str/starts-with? n "vs.base."))) nss))
+        start (distinct (mapcat (fn [f] (c/requires-of ctx f)) (cons file (c/lib-chain ctx file))))]
+    (loop [st (vec start) seen always]
+      (if (empty? st)
+        seen
+        (let [n (peek st) st (pop st)]
+          (if (or (contains? seen n) (not (contains? src-of n)))
+            (recur st seen)
+            (recur (into st (c/requires-of ctx (str v "/" (get src-of n)))) (conj seen n))))))))
+
 (defn eve-stream-stage!
-  "THE SERVED STREAM as run 0 of the link: its directory copied to <lk>/r0, the program's windows renamed r1 … and
-   joined after it (vs.toolchain.served/join, the shapes' forms dropped from the first program run, the program's forms
-   numbered after the stream's) into <lk>/<stem>.rec."
-  [lk stem d wins]
+  "THE SERVED STREAM as run 0 of the link: its directory copied to <lk>/r0 — eve's stream cut to the forms the program
+   reaches (vs.toolchain.served/prune!; the Java prelude's stream, jp-*, linked whole) — the program's windows renamed
+   r1 … and joined after it (vs.toolchain.served/join, the shapes' forms dropped from the first program run, the
+   program's forms numbered after the stream's) into <lk>/<stem>.rec."
+  [ctx file lk stem d wins]
   (when-not (copy-tree d (str lk "/r0")) (die (str "compile: cannot stage the served stream " d) 1))
   (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" (inc i))))
-  (let [n (if (nonempty? (str d "/shapes.forms")) (or (parse-long (read-trim (str d "/shapes.forms"))) 0) 0)]
-    (when-not (try (served/join (str lk "/" stem ".rec") d (mapv (fn [i] (str lk "/r" (inc i) "/p.rec")) (range (count wins))) n)
+  (let [precs (mapv (fn [i] (str lk "/r" (inc i) "/p.rec")) (range (count wins)))
+        eve? (not (str/starts-with? (fs/basename d) "jp-"))
+        _ (when eve?
+            (let [[k t] (served/prune! (str lk "/r0") precs (eve-keep-ns ctx file d))]
+              (errln! ctx (str "EVE-REACHED " k " of " t " forms"))))
+        sd (if eve? (str lk "/r0") d)
+        n (if (nonempty? (str d "/shapes.forms")) (or (parse-long (read-trim (str d "/shapes.forms"))) 0) 0)]
+    (when-not (try (served/join (str lk "/" stem ".rec") sd precs n)
                    true
                    (catch :default _ false))
       (die "compile: cannot join the served stream with the program's runs" 1))))
@@ -1709,7 +1737,7 @@
                 (errln! ctx (str "WINDOWED " (count wins) " forms=" (first (numeric-lines (first outs))) " bytes=" total
                              " peak=" (long (reduce max 0 (map (fn [l] (parse-double* (field l 3))) vrows))))))
               (cond
-                use (eve-stream-stage! lk stem use wins)
+                use (eve-stream-stage! ctx file lk stem use wins)
                 serve (lib-stream-stage! lk stem serve wins)
                 :else
                 (do (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" i)))

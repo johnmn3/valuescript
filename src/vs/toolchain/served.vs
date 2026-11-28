@@ -185,6 +185,62 @@
       (doseq [j (range (count keep))] (wasi/path-rename (cat* d "/m" (str j) ".wasm.k") (cat* d "/m" (str j) ".wasm")))
       (r/write-bytes! prec (prec-entries (mapv (fn [i] (nth recs i)) keep) clos 0)))))
 
+;; ── prune: link only the eve a program reaches ───────────────────────────────────────────────────────────────────
+;; THE REACHED STREAM (perf-B 2026-11-28): the served stream staged for one program's link (a copy: p.rec, m<i>.wasm,
+;; forms) cut to the forms that program reaches. Roots: the forms defining a name any program run references (its
+;; records' leaves), and every form holding no named entry — a top-level effect (extend-protocol, a registration) —
+;; whose namespace the program loads (keep-ns: its require closure); then each kept form's leaves, transitively. A form
+;; is kept or dropped whole; the kept ones renumbered dense in order, their modules renamed, the closures of dropped
+;; forms left out, `forms` rewritten. MEASURED before (2026-11-28, a 15-line program on eve.thread.pool, 4 cores): every
+;; eve program linked all 7,693 forms (19.7 MB of modules) — compile 8m34s, a 41 MB threads module, its native build
+;; 10m01s, a warm run 1m27s; the walk keeps 1,506 forms (4.0 MB, 20.3%).
+(defn- name-ns [nm]
+  (let [i (loop [i (dec (count nm))] (cond (< i 1) -1 (= (c-at nm i) 47) i :else (recur (dec i))))]
+    (when (and (> i 0) (not (r/starts? nm "clo-"))) (subs nm 0 i))))
+
+(defn prune!
+  "the staged stream at dir cut to what the program runs prog-precs reach, its effect forms those of keep-ns (a set of
+   namespace names) -> [kept-forms all-forms]"
+  [dir prog-precs keep-ns]
+  (let [prec (r/join-path dir "p.rec")
+        [recs clos] (r/parse-prec (r/read-bytes prec))
+        n (count recs)
+        ;; per form: its entry indexes, names, leaves; the namespace of each form (an unnamed form's: the last named
+        ;; form's before it — a source's forms are consecutive)
+        forms (reduce (fn [m [i x]]
+                        (let [f (:form x) e (get m f {:idx [] :names [] :refs []})]
+                          (assoc m f {:idx (conj (:idx e) i)
+                                      :names (if (= "" (:name x)) (:names e) (conj (:names e) (:name x)))
+                                      :refs (into (:refs e) (map second (:leaves x)))})))
+                      {} (map-indexed vector recs))
+        order (vec (sort (keys forms)))
+        definer (reduce (fn [m f] (reduce (fn [m nm] (if (contains? m nm) m (assoc m nm f))) m (:names (get forms f)))) {} order)
+        fns (loop [fs order last nil m {}]
+              (if (empty? fs) m
+                  (let [f (first fs) ns (some name-ns (:names (get forms f))) ns (or ns last)]
+                    (recur (rest fs) ns (assoc m f ns)))))
+        prog-refs (reduce (fn [acc p] (let [[rs _] (r/parse-prec (r/read-bytes p))] (reduce (fn [a x] (into a (map second (:leaves x)))) acc rs))) [] prog-precs)
+        roots (concat (keep (fn [nm] (get definer nm)) prog-refs)
+                      (filter (fn [f] (and (empty? (:names (get forms f))) (contains? keep-ns (get fns f)))) order))
+        kept (loop [st (vec roots) seen #{}]
+               (if (empty? st) seen
+                   (let [f (peek st) st (pop st)]
+                     (if (contains? seen f) (recur st seen)
+                         (recur (into st (keep (fn [nm] (let [g (get definer nm)] (when (and g (not (contains? seen g))) g))) (:refs (get forms f))))
+                                (conj seen f))))))
+        kforms (vec (filter (fn [f] (contains? kept f)) order))
+        renum (into {} (map-indexed (fn [j f] [f j]) kforms))
+        keep-idx (vec (filter (fn [i] (contains? kept (:form (nth recs i)))) (range n)))
+        knames (set (keep (fn [i] (let [nm (:name (nth recs i))] (when (not= nm "") nm))) keep-idx))]
+    (when (< (count keep-idx) n)
+      (doseq [[j i] (map-indexed vector keep-idx)] (wasi/path-rename (cat* dir "/m" (str i) ".wasm") (cat* dir "/m" (str j) ".wasm.k")))
+      (doseq [f (or (r/list-dir dir) [])] (when (and (r/starts? f "m") (r/ends? f ".wasm")) (wasi/path-unlink-file (r/join-path dir f))))
+      (doseq [j (range (count keep-idx))] (wasi/path-rename (cat* dir "/m" (str j) ".wasm.k") (cat* dir "/m" (str j) ".wasm")))
+      (r/write-bytes! prec (prec-entries (mapv (fn [i] (let [x (nth recs i)] (assoc x :form (get renum (:form x))))) keep-idx)
+                                         (vec (filter (fn [c] (contains? knames (first c))) clos)) 0))
+      (r/write-bytes! (r/join-path dir "forms") (cat* (str (count kforms)) "\n")))
+    [(count kforms) (count order)]))
+
 (defn join
   "served-stream join <out.rec> <stream dir> [--drop-forms=<n>] <p.rec>…: the link's stream — the served stream's
    p.rec, then each program run's, its forms numbered after the stream's -> 0"
