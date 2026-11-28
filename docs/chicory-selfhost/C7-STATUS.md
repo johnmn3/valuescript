@@ -3055,3 +3055,18 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
     wall at the 300 s cap. The landing seat passed both on CP33e (52/52).
   - Then the whole-stream link: 31 MB for a 2-line program is the next cost to cut.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-28 06:24 ET
+
+- **Moved:**
+  - `future_join_hold` on this seat (CP33e, `VS_TEST_TIMEOUT=280`, 295 s cap) walled at the cap. That is the
+    compile (~180 s) plus the native build of the test's own 31 MB program (over 100 s here); it is not a red. The
+    landing seat passed it and `lazy_atom` on CP33e (52/52). `lazy_atom` has the same shape; not re-run.
+  - CP34 landed (`cc051fb761`: pair `f7a16406d0478f27`, SPEED-GATE 0.97).
+- **Running:** none.
+- **Next:**
+  - The remaining compile cost on every seat is the whole-stream link: a 2-line `vs.thread` program links 30.9 MB
+    (the whole eve stream) and then builds it natively. That is the coordinator's call (my earlier hand-off); I can
+    name the closure-stream route for programs whose eve closure is small.
+  - Merge CP34 here when the landing lane posts its main merge.
+- **Blocked:** none.
