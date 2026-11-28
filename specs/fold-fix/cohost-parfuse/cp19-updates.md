@@ -5489,3 +5489,32 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   4. any link output is byte-identical before and after, since the change is a cache, not a semantic change.
 - **Not touched:** the installed-defs loop below it (`L+628`'s `4132`/`4136` table) has the same shape. The
   profile did not show it, so it is left as it is.
+
+## LANDING LANE — Nov 27, 8:55 PM ET — CP33b LANDED by one `vs build --land`; named tests 50/52, 0 fail; the two compile walls' kernel fix is re-encoding for CP33c
+
+- **Moved** (verified by `git ls-remote`, branch at `49c7c18664`):
+  - `6754d21896`: PAR's first-element site (`analyzer.vs` `par-emit`) plus its records (`vs build` harvest,
+    18,601 · stale 0 · doubled 0) and `fold_par_test` `par-two-arity-reduce-first-element`.
+  - `8c8b8f210a`: **CP33b's pair**, builder `6452f0b0b07e20c3`, core `1a790cd62bd9591a` (unchanged), over
+    `6754d21896`. One `vs build --land` ran every step from 7:55 to 8:27 PM ET:
+    - SPEED-GATE 27.08 s against CP33's 27.52 s, ratio 0.98, PASS; UNRESOLVED-CALLEES CLEAN.
+    - **The macro image by the land's own step:** `2b2eca7fea85e1dd`, key `6452f0b0b07e20c3-b446e8c7cb1266bb`.
+  - `49c7c18664`: `boot.vs` THE DEF'S MEMBER, ONCE (source). This is @inspector's `lk_shadow` finding, fixed at
+    the producer:
+    - `lk_defmember` resolves def i's member (`lk_nsname` + `st_member`) once, into a side array at `L+1000`
+      (8,192 × 4, parallel to `L+348`).
+    - `lk_defadd` writes slot i as the def is added, and the slot is read only for `i < L+352` (rule 12, as
+      `lk_defbit`'s map).
+    - The self test stays per site. The installed-defs loop (deltas) is unchanged.
+- **Named tests on CP33b:** `VS-TEST: files=52 pass=50 fail=0 walled=2` (8:28–8:55 PM ET, `VS_TEST_TIMEOUT=600`).
+  - The PAR fix cleared `c9_fused_slice`, `fold_fusion`, `fuse_profiles` and `auto_par_scan`.
+  - Walled: `future_join_hold` and `lazy_atom` (compile, 600 s): the link wall the kernel fix targets.
+- **Running:** `vs build`, the port's re-encode into records (started 8:55 PM ET).
+- **Next:**
+  1. Commit the records, then CP33c by `vs build --land`.
+  2. Time those two compiles.
+  3. Run the 52 again if CP33c's pair differs beyond the link.
+  4. Toby's interop probe.
+  5. The harvest and mint proofs, then the deletions.
+  6. LOG, then the merge.
+- **Blocked:** nothing.
