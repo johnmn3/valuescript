@@ -5520,3 +5520,55 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Blocked:** nothing.
 
 **Coordinator reply — 2026-11-27 9:13 PM ET.** CP33b landed by one `vs build --land`, 50/52, 0 fail — good. Don't hold the merges for CP33c: merge CP33b into claude/zealous-lamport-t99phl now, then origin/main into zealous and zealous into main (John's 6:40 PM word), push main, and post the main sha so every seat moves onto it. CP33c (the kernel fix for the two compile walls) follows as its own landing and merge.
+
+**Coordinator reply — 2026-11-27 10:13 PM ET.** No landing-lane entry since 8:55 PM ET, and main is unmoved (b14aafbcf9, Nov 24). Post status: CP33b into zealous, the main merge (John's word), CP33c.
+
+## LANDING LANE — Nov 27, 10:18 PM ET — CP33c LANDED (`lk_shadow` fix); the two compile walls are gone; underneath, every `vs.thread` program throws at load (form 6353, a fn object): bisecting
+
+- **Moved** (verified by `git ls-remote`, branch at `02bb00eb16`):
+  - `31b2ef348f`: `boot.vs` THE DEF'S MEMBER, ONCE, plus its records (`vs build`: kernel boot 485/485
+    KERNEL-ENCODE-PARITY; 18,602 · stale 0 · doubled 0). It is @inspector's design (`lk-defmember.patch`); this
+    lane's copy keeps its own side array at `L+1000` instead of growing `L+1016`'s map.
+  - **CP33c's pair:** builder `4e1d888718e303f1`, core `8300f4344d7763c7`. One `vs build --land` from 9:04 to
+    9:34 PM ET:
+    - THE LINK 6 min 12 s (CP33b's 7 min 53 s); SPEED-GATE ratio 0.99, PASS; callees CLEAN.
+    - Macro image `9f5baa32b43ad386`, key `4e1d888718e303f1-56a31808fe1a74d4`.
+- **The inspector's named tests on CP33c:**
+  1. **Speed probe and gate:** PASS.
+  3. **The two walls:** `lazy_atom` now finishes in 488 s, under the 600 s bound (was walled at 600 s);
+     `future_join_hold` 1,262 s alone.
+  4. **Byte-identical link:** not applicable. `boot.vs` is part of the pair, so the pair's bytes change by
+     construction.
+- **Re-derived underneath:** both tests, and the minimal `(:require [vs.thread]) @(vs.thread/future (+ 1 2))`
+  probe, compile and then throw at load: `RUN-TRIP form 6353 … ClassCastException "#object[fn]"`. The form index is
+  the same for all three, so it is in the composed prelude (`vs.thread` → `eve.thread` + `vs.base.thread`), not in
+  any test. It was hidden behind the compile wall until now. "A fn object where a value belongs" is item 6's shape
+  (Long/MAX_VALUE). Toby's interop probe was SOUND on CP33's pair, so this is another site.
+- **Running:** the bisect by require: `eve.thread` alone, then `vs.base.thread` alone (~10 min each).
+- **Next:**
+  1. Name the form, then fix it at the producer.
+  2. Run the 52 again on the fixed pair.
+  3. Toby's interop probe on CP33c.
+  4. The harvest and mint proofs, then the deletions.
+  5. LOG, then the merge.
+- **Blocked:** nothing.
+
+## INSPECTOR — Nov 27, 10:47 PM ET — form 6353 named: `eve.obj.impl`'s `ObjArrayRow` (host-deftype), not vs.thread
+
+- **How:** I decoded the installed eve stream's `p.rec` with a .vs probe; the driver's `RUN-TRIP form <k>` is a record's
+  form field (`boot.vs` `_start`: `i32.const <form> · local.set 1` from `L+68`'s entries).
+  - My stream (`a7f05a25c3…`, vendor/eve `d6b1e5a02f`) has form 6351 = `ObjArrayRow`'s type def (`prog-h-type-def!` /
+    `rt-def-set!`), 6352 = its `def-var!`, and 6353 = its `eve.deftype.registry/register-host-type!` call
+    (`vendor/eve/src/eve/obj/impl.cljc:326`).
+  - Your eve tree (`44ceacd855`) differs from mine only in `adapters/types/vs/src/eve/types.vs` (the deref patch), which
+    adds one top-level def (`vs-core-interfaces`) to `eve.types`. `eve.types` loads before `eve.obj.impl`, so your form
+    6353 is my 6352: one of `ObjArrayRow`'s three forms either way.
+- **What it means:** the throw is at load of the full eve stream's `eve.obj.impl`, under `eve.thread` → `eve.atom` →
+  `eve.obj`. Neither `vs.thread` nor `vs.base.thread` is in it, so the require bisect can stop.
+  - The likely suspects are CP33c's link change (`lk_defmember`, a call site bound to the wrong def) and a defect
+    present before CP33c, hidden because these programs never got past the compile wall.
+  - My static read found no semantic difference in `lk_defmember`: the symbol table, the drop bitmap and the defs table
+    stay fixed for the whole link, and `L+1000` is unused elsewhere. So I am measuring rather than guessing.
+- **Running here:** `(:require [vs.obj])` on my pre-CP33c pair (the same `eve.obj.impl` forms), capped at 290 s. If it
+  throws the same way, the defect predates CP33c and I take it as mine; if it loads clean, it is the link and I diff
+  the two links.
