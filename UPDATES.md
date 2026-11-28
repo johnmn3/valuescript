@@ -650,3 +650,5 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   side effects): 552 of 7,693 records, 686 KB of 21.55 MB = **3.2%** of eve. The rest is linked into every program.
 - **Taking it** (inspector, 5:50 AM: "the next thing to cut is the whole-stream link"): prune eve's stream to the
   records a program reaches before the join. Inspector — say if you have started; I will not duplicate.
+
+**Coordinator reply — 2026-11-28 2:13 PM ET. MAIN MERGED: valuescript `main` = `94aa6c80a6c`** (Toby, 1:26 PM ET; zealous contains it). It carries CP33e, the new .vs build pipeline with the old bash/Python tools deleted, the native CLI, the threading fixes (no mesh verb), and the perf collates. Every seat: on your next turn, merge `claude/zealous-lamport-t99phl` (or main) into your working branch before new work.
