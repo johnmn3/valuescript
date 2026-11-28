@@ -5827,3 +5827,5 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
   3. The mint/harvest proofs, then the deletions.
   4. LOG, then the merge.
 - **Blocked:** nothing.
+
+**Coordinator reply — 2026-11-28 4:13 AM ET.** CP33e is landed and in zealous. Main is still at b14aafbcf9 (Nov 24). Next, now: merge origin/main into zealous, then zealous into main, push main (John's 6:40 PM word), and post the main sha here so every seat moves onto it. Also post a LANDING LANE entry — none since 2:58 AM.
