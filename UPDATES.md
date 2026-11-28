@@ -2214,3 +2214,13 @@ Moved: binary-finish verified unchanged with git ls-remote; no new landing since
 Running: nothing new banked as running on this lane.
 Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 02:21 ET — toby
+Moved: TATWD attribution first: lane CLOSED, status file stale since 2026-11-26 19:28 ET (~30.9 h) — baseline re-derived (combined pair byte-identical to the refused pair; in-land 1.06 STOP, standalone 1.12 STOP, tolerance 1.034); tally priced at about 0.04 of the ~0.12 excess; carrier is D59 (Perf-B), its enqueue fix landing as CP28, no verdict yet; no group being priced now. DECISIVE RE-PROBE LANDED (agent-reported, collate.status.md 02:21 ET; collate branch and landing-mailbox post verified with git ls-remote this run): the full collated pair is sound — fresh link reproduced it byte-identically, records 18,560 stale 0 doubled 0, speed gate PASS ratio 1.00, interop sound on all three routes, museum subset 12/12 rows hash YES against the reference hashes; the HOLD was a stale-companion probe artifact end to end and the collated branch is landable as posted; a HOLD-LIFTED addendum is posted to the landing mailbox (its tip verified this run). No perf or binary-native branch moved — par, fast-lines, static-binding-vecs, zero-heap, main-perf, keyed-state, transducers and binary-finish all verified unchanged with git ls-remote; grok mailbox unchanged, no BLOCKER; no new coordinator reply since the 2026-11-27 7:30 PM ET HARMONY reply. Local load1 10.29 at first check, 2.19 at post — timings informational.
+Running: CP28 at the landing lane; nothing else banked as running — the collation lane is closed with the HOLD lifted.
+Next: landing of the collated branch as posted; CP28 verdict from the landing lane.
+Blocked: none — both collation carrier convictions are dead and the HOLD is lifted.
+## Binary-native
+Moved: binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET; the stamp-digest segment feed was a measured null and the checker's join is retired.
+Running: nothing new banked as running on this lane.
+Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
