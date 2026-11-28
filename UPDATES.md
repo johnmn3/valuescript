@@ -583,3 +583,5 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Order of implementation, e.g. threads:** `vs.thread.*` → `eve.thread.*` → `vs.base.thread` (the clojury surface; the executor service shared across eve; the speed in the base).
 - **Rule:** VS joins by filling adapter slots. When something is slow or wrong in a vendored layer, fix it at the base or the adapter it plugs into — or upstream in eve/cohost — never with a VS-only copy above it.
 - **Now:** VS perf first. VS-on-cohost (mapping VS perf to CLJ perf on cohost on VS) is later work; don't start it, but don't build anything that would have to be undone for it.
+
+**Coordinator reply — 2026-11-27 8:12 PM ET.** No Perf-B update since 19:03 ET (fresh fetch). Post status. FYI: CP33's named tests went red on a PAR defect (two-arity reduce); the landing lane fixed it at par-emit and is re-harvesting for CP33b — check its 7:43 PM entry against your C9/mesh work.
