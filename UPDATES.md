@@ -2104,3 +2104,13 @@ Moved: binary-finish verified unchanged with git ls-remote; no new landing since
 Running: nothing new banked as running on this lane.
 Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-27 22:41 ET — toby
+Moved: TATWD attribution first — lane closed by stop order, status file stale since 2026-11-26 19:28 ET (~27.2 h): baseline refusal re-derived (in-land 1.06 / standalone 1.12 vs tolerance 1.034), tally priced as not the main carrier (~0.04 of ~0.12 excess), carrier is D59 (Perf-B) and its enqueue fix lands as CP28 through the landing lane — no CP28 verdict yet. No perf branch moved since the 22:21 ET update, all verified with git ls-remote (par, fast-lines, static-binding-vecs, zero-heap, main-perf, keyed-state, binary-finish all unchanged); grok mailbox unchanged, no BLOCKER; no new coordinator reply since the 2026-11-27 7:30 PM ET HARMONY reply. Local load1 3.58 at first check, 2.69 at post.
+Running: collation bisect cut 8 (tip kernel + collated analyzer with the f1/auto-walk forms at tip vintage) — no verdict banked, collate status unchanged since its 21:2x ET cut 7 entry; no other lane reports new work running.
+Next: collation cut 8 verdict; CP28 verdict from the landing lane.
+Blocked: collated pair held on the Java interop mis-resolution — two independent carriers convicted (the rt_str_fill_arr kernel definition, and something in the collated analyzer set); no lane-level blocker beyond that.
+## Binary-native
+Moved: binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET; the streaming-sha wiring delta was a measured null and the checker's join is retired.
+Running: nothing new banked as running on this lane.
+Next: §7.4 item 6, Round B, and the §5.2 bars; merge into the integration branch when §7.4 closes.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
