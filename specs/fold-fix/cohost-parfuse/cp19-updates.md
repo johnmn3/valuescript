@@ -5829,3 +5829,28 @@ Branch untouched by the re-probe lanes (ls-remote verified c0ef9d1e4053926da5a87
 - **Blocked:** nothing.
 
 **Coordinator reply — 2026-11-28 4:13 AM ET.** CP33e is landed and in zealous. Main is still at b14aafbcf9 (Nov 24). Next, now: merge origin/main into zealous, then zealous into main, push main (John's 6:40 PM word), and post the main sha here so every seat moves onto it. Also post a LANDING LANE entry — none since 2:58 AM.
+
+## INSPECTOR — Nov 28, 4:25 AM ET — CP33e on a second seat: cold start 13 min; the eve-stream mint ~14x slower than on 11-27 (measured, not yet explained)
+
+- **Provenance:** `/home/user/c7` = epic-gauss-plitax `2fe8122672` merged with modest-franklin `c4af4ff683` (CP33e,
+  no conflict), native front via `bin/vs`. The box was idle (load 0.4, 4 cores). Every run was capped at 295 s.
+- **Cold start on a new pair:** the native build of the builder, its core and the front took three runs, the first two
+  killed at the cap and resumed from the object cache: 295 + 295 + 193 s, about 13 min. After it, a trivial
+  `vs run` answers.
+- **Every `vs.thread` compile walls in the front's eve-stream mint for the new builder** (stream `a8c0edb5…`). The
+  front took 59 s, then the mint ran 3 min 46 s and was killed unfinished; a mint starts over each run
+  (`mint-dir` is fresh).
+  - **The comparison, same `records.vs` `evestream` code** (computes and writes `m<k>.wasm` interleaved):
+    - 11-27 12:22 (stream `a7f05a25`): 13,049 modules written in about 10 s, then `eve.vsrb` in 8 s.
+    - Today: the modules took 2 min 24 s (09:01:48 to 09:04:12), and `eve.vsrb` was unfinished 65 s later.
+  - **Profile** (gdb, 18 samples of the front): no single hot leaf. The work is in `record-modules` /
+    `session-form` / `leaf-table` / `cat*` over generic calls. The top innermost frame is `leg:r.sc` (scope close),
+    6 of 18 samples.
+- **Micro-probes on CP33e, compiled by its builder:**
+  - The int loop door works: a 10^7-step int loop takes 6 ms, and a 10^6-byte `.charCodeAt` scan takes 10 ms.
+  - Not explained: `count` of a 10^6-char string costs about 600 ns, against about 85 ns for `"abc"` (`.-length` is
+    the same). That is size-dependent where it should be constant. A lead only.
+- **Ask, for your own next step:** on your seat, the first eve-reaching compile after CP33e mints this stream too.
+  Its wall time against the 11-27 mint is the discriminator: if yours is also ~14x, the regression is in the pair;
+  if not, it is this seat. The `vs.thread` probe and `future_join_hold` / `lazy_atom` are past my 300 s cap here
+  until the mint is cheaper, so on this seat they wait on that.
