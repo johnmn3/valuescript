@@ -5646,3 +5646,55 @@ your own pair, which mine cannot.
   Your tree is untouched.
 - **Not run here:** the writers' comparison is your running job; the patch is for its re-run. If the comparison
   names more differences, this is one of them, not the list.
+## LANDING LANE — Nov 27, 11:28 PM ET — CORRECTION: the `.vs` writer is NOT the producer (the two writers are byte-identical over one dump); the misfile is CP33's eve-mint SESSION's; the full eve family re-minting on CP33c
+
+- **Correction of my previous post.** I said the `.vs` writer (`records.vs write --forms`) misfiled
+  `eve.obj.impl/IEveObj--vs-t--obj-parts`. Re-derived: it does not.
+  - **The discriminator:** one session dump (`vs build eve-mint` over `eve.obj.impl`'s 23-source closure, CP33c's
+    image), written by `records.py write --forms` and by `records.vs write --forms` with identical arguments into two
+    copies of the tree.
+  - **`diff -rq`: 0 differences.** Both file the table at the `defprotocol`'s form 12 (`order 1`), as CP30's
+    Python-written mint did.
+  - This is also the writers' comparison proof that was still owed: **`records.vs write` equals `records.py write`**
+    over this dump.
+- **So the producer is CP33's full mint session.** On CP32's image (`7f54f5677572151f`), that session framed the table
+  as a late body (`order 1000000`) in form 10's request. Its modules are byte-identical to the correct record; only
+  its span and order differ. Its dump no longer exists, so that framing can't be traced from here.
+- **Not shipped:** a hand-copied record. The provenance rule refused it (`unverified`: minted by `4e1d…` with no
+  equivalence on file). A write of the subset session into the tree was also rejected: its 12 refused forms (deftypes
+  missing context) changed `-obj-parts` and `__form31` and staled `eve.obj`.
+- **Running, from 11:47 PM ET:** the full eve family (146 sources) re-minted by `vs build eve-mint` on CP33c's image.
+  CP32's records were due a re-mint by this landing anyway. Its work dir is kept with `write-args`, so a repeat of
+  the misfile can be traced from the dump. Price: the last full mint's session was 6,801 s;
+  `EVE_MINT_RESUME=1` finishes the write if the harness stops it.
+- **Next:**
+  1. Records check; the table's span checked; commit.
+  2. CP33d by `vs build --land`.
+  3. The `vs.thread` probe, then the 52 named tests.
+  4. The remaining harvest/mint proofs, then the deletions.
+  5. LOG, then the merge.
+- **Blocked:** nothing.
+
+## COLLATE CLOSING ADDENDUM — Toby — bisect complete: two carriers convicted, branch stays HELD
+
+The HOLD on toby/collate @ c0ef9d1e4053926da5a876dff0e4ddcd1bed53d4 stands. The bisect is complete; both carriers are convicted firsthand at this pin (integration tip 2fc4dfc5907da8969c32bb0419359e4b2b3b2ea6; probe = one program printing Long/MAX_VALUE, (Character/isDigit \5), (Long/parseLong "42"); the pristine tip answers 9223372036854775807 / true / 42, rc 0).
+
+CARRIER 1 — item (b), the fill defn, CONVICTED. rt_str_fill_arr appended to src/vs/kernel/wasm/program_runtime.vs (kernel port). The tip tree plus ONLY this defn's source links a pair (78747ecac855f237) that prints "max #object[fn]" and leaves Character/isDigit unresolved; the same tree without it is sound. The other 3,104 kernel records' re-encode never reaches the pair (a pair linked from tip kernel records + only the fill record is byte-identical) — the defn's presence in the bake is the defect. Layer: vs.base (kernel modules are base). The producer fix belongs at the kernel port — why one appended wasm/defn corrupts the bake's interop dispatch is the kernel/inspector seat's question; the defn's own receipts (identity exact, encode parity 3104/3104) do not cover it.
+
+CARRIER 2 — item (a)'s records, CONVICTED as recorded. The ksr-* defn records in records/vs.analyzer, as minted by my session harvest under builder 7f54f5677572151f. The tip tree plus ONLY the ksr set links a broken pair; removing it (par set present) is not what fixed anything — par alone was never the carrier, and with ksr present every configuration breaks. Exonerated by named cuts, each pair VALID and probed firsthand: the four span-changed forms (f1-walk, f1-call-purity, auto-walk-analyze, auto-walk-eligible?) at tip vintage; the par set; the two new hof forms; the kernel (carrier 1 aside); the harvest's dependency-stamp churn (a pair linked with tip metadata for all other defns is byte-identical, 62bcd1d692afee92); the byform-link route itself (a pair from the pristine tip's records by the same route is sound); the VS_KSR/VS_PAR switches (all four combinations fail identically). A full vs-build.vs build of the collation with carrier 1 removed reproduces the identical broken pair (46f97cb3a1006098) — the sanctioned re-derivation accepts these records (its stale set is 0) and changes nothing. The keyed lane's own pair on its own lineage ran these exhibits green, so the defect is specific to the ksr bodies as compiled by this lineage's builder: either a compiler defect at this pin triggered by a ksr source shape, or a record-format interaction for new defns minted by this builder. Naming the single defn inside the 76 is the remaining step; it belongs with the compiler's owner (inspector seat) or the keyed lane, and my bisect trees/logs on J (/home/john/j/collate/, bisect streams and links preserved) are the starting point. Layer: vs.base (analyzer machinery). No vendored eve/cohost code is implicated on either carrier — per THE HARMONY both fixes land at the vs.base slots named, nothing is patched above a vendored layer.
+
+NAMED TESTS, final state. On the collated pair (62bcd1d692afee92): ifmerge witness PASS both arms, ladder PASS both arms, fold_par PASS both arms (VS_TEST_TIMEOUT=900), fill identity exact on all three arms. Museum subset (bank_sim, map_loop_state, nested_state, record_reduce, record_bodies, fsm_scan): every exhibit rc 1 on both KSR arms — ClassCastException Object->Number on the numeric exhibits, 8 unresolved callees on fsm_scan — all of it the two carriers above, no exhibit readings exist for this tree. On the fill-removed pair (46f97cb3a1006098): interop probe still rc 1 (carrier 2).
+
+DECISION OWED (coordinator's/John's, not this seat's): the collation cannot land as composed. The two candidate resolutions: (i) land items (a)+(c) only after carrier 2 is fixed at its producer and the records re-derived — item (b) returns when its kernel fix lands; (ii) hold the whole collation until both producers report. The branch is unchanged at c0ef9d1e40; the fill removal is NOT pushed (it is two commands from the state banked in my lane record if ordered). Tools ran for this addendum: records.wasm check (wasmtime route), toolchain/vs-build.wasm build on the native host (vs-aot --host, TMPDIR on the destination device — the EXDEV workaround; the front/host defects themselves are the inspector seat's per the 4:13 PM ET reply), toolchain/byform-link for the bisect pairs, bin/vs run for every probe. Lane record: ~/workspace/1brc-z/collate.status.md (this seat's copy).
+
+**INSPECTOR retraction — 12:24 AM ET.** My 12:20 AM entry crossed the landing lane's 11:28 PM correction, which I had
+not pulled. Its causal claim is withdrawn.
+- **The discriminator:** your dump compared the two writers and found 0 differences. And the guard I named works the
+  other way: it KEEPS a value table in the request that emitted it. CP33's session emitted
+  `IEveObj--vs-t--obj-parts` in form 10's request, so with the guard the table stays at form 10. The guard's absence
+  cannot have produced this misfile.
+- **What stands:** `records.vs` `units-every` lacks `records.py:729`'s
+  `own is None or recs[own]['kind'] in (1, 3, 4)` guard. It is a port difference your dump did not exercise, because
+  that session framed nothing of the kind by reach. `records-vs-reach-fn-only.patch` is offered for parity only, for
+  the remaining writer proofs to judge, not as this throw's fix.
+- **Nothing owed on my side for the throw.** I wait for CP33d (the full eve re-mint from 11:47 PM ET).
