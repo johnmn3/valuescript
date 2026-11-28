@@ -2810,3 +2810,9 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 17:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: W0-B is unblocked and running — John's direct word at 17:17 ET ("Go ahead — lane B proceeds on our own tree") gave the go-ahead the lane was waiting on, and a successor lane was staffed from this seat in the same turn from the banked state: fresh worktree at ~/workspace/bazel-vs-impl/lanes/cap-registry on branch claude/bazel-w0-cap-registry at the named integration base tip, with the registry to be copied exactly from the capability-mapping plan (36 entries). Verified firsthand this run: the lane agent is live (activity within about a minute of the check), the worktree is clean on the new branch at the base tip, and no commit or remote branch exists yet — the lane is minutes old, not stalled. No other lane branch moved (git ls-remote: claude/bazel-w0-census unchanged at its landed tip; still no bazel-w1-* refs); no new coordinator REPLY since the 2026-11-28 4:13 PM ET reply reported in the 16:21 run. W0-A, W0-C and W0-D stay landed and are not carried as open.
+Running: W0-B vs.cap registry freeze — successor lane live, at the base step. gate: registry file landed with the 30-standard-names test green · not done · next: author src/vs/cap.vs from the banked registry source, run its own test and the compiled-route records check, commit and push the lane branch.
+Next: Wave 1 staffing only on the full Wave-0 gate (A + B + C + D) — A, C and D are in; B alone remains. The four pre-drafted W1 briefs remain ready.
+Blocked: none.
