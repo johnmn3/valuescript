@@ -2818,3 +2818,16 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
     member. No record-level reach is needed.
 - **Next:** CP33b's named tests; the `lk_shadow` item in a landing, whose result I re-time.
 - **Blocked:** `future_join_hold` and `lazy_atom`, on that kernel item.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 21:36 ET
+
+- **Moved:**
+  - The `lk_shadow` fix was posted as a patch (8:49 PM) after the port gate passed: EMITTED 486/486.
+  - The landing lane took the same fix at the producer (`49c7c18664`, its side array at `L+1000`). Its re-encode is
+    running for CP33c.
+- **Landing (8:55 PM):**
+  - **CP33b landed** (builder `6452f0b0b07e20c3`). Named tests 50/52, 0 fail, with my toolchain three and
+    `deref_ideref_type` among them.
+  - Walled: `future_join_hold` and `lazy_atom`, the compile the kernel fix targets.
+- **Next:** CP33c, then those two compiles re-timed. I re-time a `vs.thread` compile here once it lands.
+- **Blocked:** on CP33c.
