@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-eve-proto-impl
+source src/vs/core.vs
+span sha256:ef5deec2341a7e958a1a5812628ab634252eac39ee6f5bc45a999161ac6ee609 323
+module fn fn.wasm sha256:3c823358d22eef0559087d863085b83059a6e7f615f5c3f04a9ecdb7c862fe1c 954 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/-atom?"
+leaf fn 3 "vs.core/deref"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/prog-h-proto-key"
+leaf fn 7 "vs.core/rt-nil?"
+leaf fn 8 "vs.core/prog-h-proto-find"
+layout value
+minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

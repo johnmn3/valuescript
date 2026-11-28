@@ -4,6 +4,7 @@ vs.core/-c2-get3
 vs.core/frame-slot-offset
 vs.core/prog-h-delay-force
 vs.core/prog-h-delay?
+vs.core/prog-h-eve-deref-impl
 vs.core/prog-h-future-deref
 vs.core/prog-h-iface-method
 vs.core/prog-h-mesh-active?

@@ -1,15 +1,22 @@
 == fn
 vs-pos 1 relative
-b0+11 2 4 7 4 26 vs.core/prog-h-vfuture?
-b0+297 2 4 3 8 18
-b0+299 2 5 5 5 43
-b0+309 2 4 3 8 18
-b0+310 2 6 9 6 28 vs.core/prog-h-promise?
-b0+818 2 6 5 8 17
-b0+820 2 7 29 7 51 vs.core/prog-h-promise-ms
-b0+1020 2 7 7 7 55 vs.core/prog-h-promise-get
-b0+1522 2 6 5 8 17
-b0+1523 2 8 7 8 16
-b0+1529 2 6 5 8 17
-b0+1530 2 4 3 8 18
-b0+1531 0 0 0 0 0
+b0+15 2 4 7 4 26 vs.core/prog-h-vfuture?
+b0+301 2 4 3 10 59
+b0+303 2 5 5 5 43
+b0+313 2 4 3 10 59
+b0+314 2 6 9 6 28 vs.core/prog-h-promise?
+b0+822 2 6 5 10 58
+b0+824 2 7 29 7 51 vs.core/prog-h-promise-ms
+b0+1024 2 7 7 7 55 vs.core/prog-h-promise-get
+b0+1526 2 6 5 10 58
+b0+1527 2 9 15 9 84 vs.core/prog-h-eve-proto-impl
+b0+1945 2 9 7 10 57
+b0+1947 2 10 13 10 24
+b0+2033 2 10 9 10 56
+b0+2035 2 10 25 10 34
+b0+2041 2 10 9 10 56
+b0+2042 2 10 35 10 55
+b0+2054 2 10 9 10 56
+b0+2055 2 6 5 10 58
+b0+2056 2 4 3 10 59
+b0+2057 0 0 0 0 0
