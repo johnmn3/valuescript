@@ -36,9 +36,9 @@
   [path]
   (try (slurp path) (catch Exception _ nil)))
 
-(defn- string-literal
-  "The content of the string literal whose opening quote is at index i of s (a backslash escape reads as
-   the escaped char), or nil when there is none."
+(defn- string-literal-at
+  "[content next-index] for the string literal whose opening quote is at index i of s (a backslash escape
+   reads as the escaped char; next-index is just past the closing quote), or nil when there is none."
   [s i]
   (when (and s (< i (count s)) (= (.charCodeAt s i) 34))
     (loop [j (inc i) acc ""]
@@ -47,8 +47,13 @@
         (let [c (.charCodeAt s j)]
           (cond
             (= c 92) (recur (+ j 2) (str acc (subs s (inc j) (min (count s) (+ j 2)))))
-            (= c 34) acc
+            (= c 34) [acc (inc j)]
             :else (recur (inc j) (str acc (subs s j (inc j))))))))))
+
+(defn- string-literal
+  "The content of the string literal whose opening quote is at index i of s, or nil."
+  [s i]
+  (first (string-literal-at s i)))
 
 (defn- ws? [c] (or (= c 32) (= c 9) (= c 10) (= c 13)))
 
@@ -254,12 +259,12 @@
             (let [q (str/index-of text "\"" j)]
               (if (or (nil? q) (>= q close))
                 acc
-                (let [name (string-literal text q)
-                      colon (str/index-of text ":" (+ q (count name) 1))
+                (let [[name nend] (string-literal-at text q)
+                      colon (when nend (str/index-of text ":" nend))
                       q2 (when colon (str/index-of text "\"" colon))
-                      cmd (when q2 (string-literal text q2))]
+                      [cmd cend] (when q2 (string-literal-at text q2))]
                   (if (and name cmd)
-                    (recur (+ q2 (count cmd) 1) (conj acc [name cmd]))
+                    (recur cend (conj acc [name cmd]))
                     acc))))))))))
 
 (defn- package-rows [root]
