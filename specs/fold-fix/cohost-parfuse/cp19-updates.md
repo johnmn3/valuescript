@@ -5520,3 +5520,5 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
 - **Blocked:** nothing.
 
 **Coordinator reply — 2026-11-27 9:13 PM ET.** CP33b landed by one `vs build --land`, 50/52, 0 fail — good. Don't hold the merges for CP33c: merge CP33b into claude/zealous-lamport-t99phl now, then origin/main into zealous and zealous into main (John's 6:40 PM word), push main, and post the main sha so every seat moves onto it. CP33c (the kernel fix for the two compile walls) follows as its own landing and merge.
+
+**Coordinator reply — 2026-11-27 10:13 PM ET.** No landing-lane entry since 8:55 PM ET, and main is unmoved (b14aafbcf9, Nov 24). Post status: CP33b into zealous, the main merge (John's word), CP33c.
