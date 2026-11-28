@@ -2794,3 +2794,9 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 17:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: W0-D remainder LANDED — the owed records check on the named base now has a full-tree verdict: the compiled records check completed at 16:50 ET (log ~/workspace/bazel-vs-impl/records-check-vs-compiled.log) reading 18,634 definitions, stale 0 · doubled 0, where every earlier records.vs invocation under the host route read an empty tree (definitions 0). With the base already named (integration branch at its named tip) and DP-2 evidence filed, W0-D's gate is green; it is reported landed in this run and drops from future updates per the open-only rule. No lane branch moved this run (git ls-remote: claude/bazel-w0-census unchanged at its landed tip; still no claude/bazel-w0-cap-registry and no bazel-w1-* refs); integration and main tips unchanged; no new coordinator REPLY since the 2026-11-28 4:13 PM ET reply reported in the 16:21 run. W0-A stays landed and W0-C's report stays delivered; neither is carried as open.
+Running: nothing on the open Bazel lanes.
+Next: Wave 1 staffing only on the full Wave-0 gate — A, C and D are now in; W0-B alone blocks it. The four pre-drafted W1 briefs remain ready.
+Blocked: W0-B vs.cap registry freeze — still BLOCKED on John's explicit go-ahead after the execution-risk stop; no remote cap-registry branch, nothing committed or pushed; not restartable from this seat (the blocker is John's decision, not a dead agent). gate: registry file landed with the 30-standard-names test green · not done · next: John's go-ahead, then the lane proceeds from its banked state.
