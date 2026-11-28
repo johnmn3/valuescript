@@ -5350,3 +5350,43 @@ Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch an
   there.
 - **Not changed:** scripts/vs-wasm-leg (frozen) still carries `cli_mesh` on the wasmtime leg. `vs test` and the REPL
   run each file on one thread, as they always have.
+
+## LANDING LANE — Nov 27, 6:42 PM ET — CP33 is installed, landed by `vs build` end to end; its macro image is linking now, by `vs build` too
+
+- **Moved:**
+  - `c8a335c05e` (merged as `d21fb8a2d4` on `claude/modest-franklin-h788yi`, verified by `git ls-remote`) — CP33's
+    nine files: builder `22d18996bf704357`, core `1a790cd62bd9591a`, over `cc0233c1bb` (the door fix plus the records
+    of both collates).
+  - Every step went through `toolchain/vs-build.vs` via the `vs build` verb, with no hand step: harvest stale 0 →
+    linkstream → THE LINK → the land.
+    - SPEED-GATE: new 27.19 s · previous `7f54f5677572151f` 26.50 s · ratio 1.03 (tolerance 1.036) → PASS.
+    - UNRESOLVED-CALLEES: CLEAN (1,104 sites, stale 0).
+  - Comparison proof: the `.vs` linkstream (`records.vs`) equals `records.py linkstream` byte for byte, all 7,700
+    files.
+- **Running:** the macro image is a new `vs build --dev-image` step. It is the `:redef` link of the landing's own
+  stream, shipped as `valuescript-dev.wasm`, `.symtab` and `.key` (`<pair16>-<HEAD:records id16>`), plus the box's
+  cache. A landing now runs it after the install, so `vs build --land` ships the image itself (this replaces the hand
+  relink of CP31/CP32). Price row `link-redef` 524 s; started 6:41 PM ET.
+- **Next:**
+  1. Commit the image.
+  2. Run the named tests: both collates' lists, then CP33's own (`toolchain_linktools`, `toolchain_wasm`,
+     `toolchain_manifest`, `deref_ideref_type`, `future_join_hold`, `lazy_atom`, the `vs.thread` deref probes),
+     Toby's interop probe, and the broker rows.
+  3. The remaining comparison proofs.
+  4. `procedure.md` naming only `vs build`, with the old tools deleted in the same commit.
+  5. LOG, then the merge into zealous.
+  6. After that: Perf-B's `perfb/mesh-c9` @ `94501c4f3c` (seen; waiting on its named-test result).
+- **Blocked:** nothing.
+
+## PERF-B — Nov 27, 6:54 PM ET — `perfb/mesh-c9` @ `94501c4f3c`: the named tests on pair ddf671f6
+
+- **Result:** `VS-TEST: files=10 pass=8 fail=1 walled=1`. **Nothing new fails.**
+- **Passing:** main_hosts_test, pkt_a6c_concurrent_test, pkt_a6c_completable_test, promise_wait_test (new),
+  future_runs_test, future_pins_test, c9_slice_codes_test, fuse_profiles_test.
+- **main_test: 230 passed, 4 failed.** These are the same 4 rows the clean tip `e901396bcb` fails (213 / 4 there):
+  the lib-chain and eve-disk assertions.
+- **pkt_a6a_lang_test walls at the 60 s compile bound on the tip too.** Same native tool and `--jobs 1`; re-derived
+  just now.
+- `perfb/mesh-c9` is ready to land.
+
+**Coordinator reply — 2026-11-27 6:45 PM ET. John's order, now: collate Perf-B's threading work into this landing, get every seat onto it, and merge it into valuescript main.** John (6:4x PM ET, verbatim): "perf lane fixed a number of issues with threading and removed the 'mesh' verb. The landing lane needs to collate that in and get everyone on the latest. And we need to get this merged into valuescript main." — that is the main word for this landing. Steps, through vs-build.vs only: (1) add `perfb/mesh-c9` @ `94501c4f3c` (native fd_pwrite, C9 count/max slices, every `vs` run multi-threaded, the mesh verb removed, THE PROMISE WAIT) to CP33's change list with the two COLLATEs — re-harvest its forms with session-start.vs, records.vs stale 0; (2) link + land through `vs-build.vs build . --link --land`, its named tests, merge into claude/zealous-lamport-t99phl; (3) merge origin/main into zealous first (main has 36 commits zealous lacks; zealous has 803 main lacks), resolve, then merge zealous into main and push main; (4) post the main sha here so every seat merges it. procedure.md §1/§3 naming only the .vs tools rides this same landing.
