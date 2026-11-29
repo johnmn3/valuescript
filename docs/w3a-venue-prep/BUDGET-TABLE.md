@@ -1,4 +1,4 @@
-# W3-A close-out item 6 — output-base budget table (pending John's OK)
+# W3-A close-out item 6 — output-base budget table (approved by John 2026-11-29 14:00 ET)
 
 Measured only (no new builds) on 2026-11-29 13:50–13:55 ET with `du -sh` and
 `du -sb`, on the grok-box rehearsal trees under
@@ -18,7 +18,7 @@ Earlier hello/mini proof/repro output bases (`ob-fixture`, `ob-repro1`,
 `ob-proof1`, `ob-proof2`) also measured 107M–108M and are omitted from the
 table to keep it small.
 
-| item | measured size (`du -sh`; `du -sb` in parens) | proposed budget (pending John's OK) | where measured | commit |
+| item | measured size (`du -sh`; `du -sb` in parens) | proposed budget (approved by John 2026-11-29 14:00 ET) | where measured | commit |
 | --- | --- | --- | --- | --- |
 | output base `ob-hello` (hello build) | 108M (95,618,877 B) | 2 GB | box `/var/tmp/w3a-venue-bazel/bazel-out/ob-hello` | `9c727392989bfa5cbf7c7aa38925fbf81dbdf7fe` |
 | output base `ob-vs-mini` (`//mini/...` build 1 + no-op) | 108M (95,754,587 B) | 2 GB | box `.../ob-vs-mini` | `9c727392989bfa5cbf7c7aa38925fbf81dbdf7fe` |
@@ -43,7 +43,7 @@ fixture disk cache is 228K with 3 AC entries for 3 namespace targets
 196M install base; VS-leg action outputs are KB-scale stubs.
 
 Proposed caps are tripwires with headroom for additional sister toolchains,
-pending John's OK: output base 2 GB (≈18× measured), disk cache 2 GB / 14d,
+approved by John 2026-11-29 14:00 ET: output base 2 GB (≈18× measured), disk cache 2 GB / 14d,
 repo cache 1 GB / 60d, install 0.5 GB, whole `/home/john/j/bazel-out/`
 ceiling 10 GB. A miniature build that fills a 2 GB output base or a 2 GB
 disk cache is a granularity defect to report, not a reason to raise the
