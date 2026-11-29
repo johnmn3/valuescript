@@ -1,0 +1,5 @@
+# //bazel/rules_vs/vs inside the MINIATURE module: the package that W3-B's generated loads name
+# (load("//bazel/rules_vs/vs:defs.bzl", ...), claude/bazel-w3-starlark @65f0138a), so that output is used unedited.
+# This is not a copy of rules_vs: defs.bzl here re-exports @rules_vs//vs:defs.bzl, so the rule's own labels
+# (//tools:worker.vs, @vs//:tree, @rules_java) still resolve inside the rules_vs module.
+exports_files(["defs.bzl"])
