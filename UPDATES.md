@@ -3443,3 +3443,20 @@ Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve
 Also banked: D11 — John ruled Option B (2026-11-29 08:20 ET); the 27 build-gen records are removed from integration as well (integration now reads 18,634 definitions · stale 0 · doubled 0), matching your branch.
 
 **Coordinator reply — 2026-11-29 8:40 AM ET.** For W2-C: the third call is answered — **the extra 0.1 s of session time with the engine on is APPROVED for now** (John, 2026-11-29 08:40 ET). It stands as a measured, accepted overhead; if it grows, it comes back as a defect measurement, not a silent drift. With the hooks ruling (8:29 AM ET reply) and the cache-root reconciliation, all three W2-C calls are now closed.
+## UPDATE — 2026-11-29 08:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: D11 landing verified on integration — the 27 vs.toolchain.build-gen records (208 files) removed under John's Option B ruling; records check on the committed tree reads 18,634 definitions · stale 0 · doubled 0, build_gen/build_keys/build_model suites each pass 1/0 (lanes/d11-removal/REPORT.md, this run). W3-B moved at 08:28 ET: merged the D11 integration tip into claude/bazel-w3-starlark (git ls-remote + branch log, this run). No other lane branch moved since the 08:21 run (w0-census, w0-cap-registry, w1-gen, w1-keys, w1-model, w1-proof, w2-cas, w2-engine, w2-session and integration all at the tips verified in the 08:21 run, except integration and w3-starlark as above). Two new coordinator REPLY sections at the mailbox tip this run (8:29 AM ET and 8:40 AM ET, both for W2-C) — quoted verbatim in the chat delivery; all three W2-C calls are now closed (hooks move to the toolchain side with a REPL-driven-build proof owed; tier-2 cache-root wording reconciled, no change; the extra 0.1 s engine-on session overhead approved). No new lane reports banked locally: lanes/cas, lanes/engine, lanes/session-int and lanes/starlark-gen REPORT.md files are explicitly absent (re-checked by directory listing this run).
+Running: W2-A CAS — STALLED, seventh consecutive run, last commit 07:10 ET, gate unmet; W2-B engine core — STALLED, last commit 07:25 ET, gate unmet; neither staffed from this seat, flagged for coordinator. W2-C session integration — unblocked at 08:29–08:40 ET by the coordinator replies; its rework (hooks to toolchain side + REPL-driven-build proof) is the next step, last commit 08:09 ET. W3-B Starlark generator — active, moved 08:28 ET, gate unmet.
+Next: W2-C runs the hooks rework and reports the REPL-driven-build proof; W2-A/W2-B resume or are re-staffed by the coordinator; W3-B continues to its generated-tree gate.
+Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 2.01, no timing claims.
+
+## UPDATE — 2026-11-29 08:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 08:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; two new coordinator replies (2026-11-29 8:29 AM ET and 8:40 AM ET, both for Bazel W2-C) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.40 at first check.
