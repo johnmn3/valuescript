@@ -72,3 +72,28 @@ After `bazel clean` (disk_cache directory kept), a rebuild again reported `6 pro
 ## Gate
 
 Prep gate and Wave-3 gate remain **not done** until J's receipt for W3-A-VENUE-INSTALL-2026-11-29. This rehearsal does not replace that job. The J job is still pending with Toby.
+
+## Disk-cache miss — root cause and fix (11:36 ET, still a rehearsal)
+
+John 11:32 AM ET asked for the root cause of the misses above. Full write-up:
+`DISK-CACHE-MISS.md`, logs under `rehearsal-logs/cache-miss/`.
+
+Root cause: `--incompatible_strict_action_env` was off, so client `PATH`
+leaked into every genrule action key. PATH changed between runs (repeated
+`export PATH=.../bin:$PATH` plus Bazelisk's download-dir prepend). Execution
+logs: commands, inputs, and output bytes were equal; only PATH and therefore
+the action digest differed. `bazel clean` did not wipe the disk cache (sibling
+of the output base, 20 files unchanged); GC did not evict (old AC keys stayed,
+new keys were added). Genrules had no `no-cache`/`no-remote` tags; no stamp;
+no timestamps in outputs.
+
+Fix: `common --incompatible_strict_action_env` in the skeleton `.bazelrc` and
+in `bazelrc.venue.fragment`. Action PATH pins to `/bin:/usr/bin:/usr/local/bin`.
+
+Proof (fresh `disk-cache-proof`, client PATH deliberately dirtied between runs):
+
+- first build: `INFO: 6 processes: 1 internal, 5 linux-sandbox.`
+- after `bazel clean`: `INFO: 6 processes: 5 disk cache hit, 1 internal.`
+- fresh output base, same cache: `INFO: 6 processes: 5 disk cache hit, 1 internal.`
+
+Still not venue proof. Job W3-A-VENUE-INSTALL-2026-11-29 remains queued with Toby.

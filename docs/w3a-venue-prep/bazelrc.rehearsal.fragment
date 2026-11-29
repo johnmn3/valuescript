@@ -20,3 +20,9 @@ build --experimental_disk_cache_gc_idle_delay=5m
 build --jobs=2
 build --local_resources=cpu=2
 build --local_resources=memory=4096
+
+# Pin action env so PATH does not leak into action keys. Required for the
+# Wave 3 "second build is all hits" check after bazel clean or a fresh
+# output base (client PATH otherwise changes the action digest). Evidence:
+# docs/w3a-venue-prep/DISK-CACHE-MISS.md (2026-11-29 box rehearsal).
+common --incompatible_strict_action_env

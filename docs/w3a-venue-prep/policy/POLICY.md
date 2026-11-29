@@ -48,6 +48,8 @@ Warm-server settings (PROPOSED, pending ratification, implementing "warm server 
 
 ## GC cron shape (§3.5: "bazel gc cron + max-age")
 
+The venue fragment also sets `--incompatible_strict_action_env` so client PATH cannot leak into action keys. Without it, a disk-cache miss is guaranteed whenever PATH changes between invocations (bazelisk prepends its download dir). Box rehearsal, 2026-11-29: docs/w3a-venue-prep/DISK-CACHE-MISS.md.
+
 Disk-cache GC is continuous inside a warm Bazel server (flags above). The lines below cover output-base size and repo-cache age, which those flags do not. Install by hand with `crontab -e` as user john on the venue after the first successful hello build; the box that drafts this has no venue cron. These are prose operator commands, not pipeline tooling, and stay out of the valuescript tree.
 
 ```

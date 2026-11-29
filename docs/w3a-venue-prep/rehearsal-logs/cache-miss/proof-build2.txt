@@ -1,0 +1,12 @@
+INFO: Invocation ID: 9585e5e1-94e1-454f-acf6-c28a31ad2095
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 5 targets (6 packages loaded, 0 targets configured)
+Analyzing: 5 targets (6 packages loaded, 0 targets configured)
+
+INFO: Analyzed 5 targets (11 packages loaded, 18 targets configured).
+INFO: Found 5 targets...
+INFO: Elapsed time: 0.276s, Critical Path: 0.01s
+INFO: 6 processes: 5 disk cache hit, 1 internal.
+INFO: Build completed successfully, 6 total actions

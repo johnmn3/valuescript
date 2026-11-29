@@ -1,5 +1,7 @@
 # W3-A-VENUE-INSTALL-2026-11-29 — what the venue runs
 
+Note (2026-11-29 rehearsal, not a new job): the staged skeleton `.bazelrc` and `policy/bazelrc.venue.fragment` now include `--incompatible_strict_action_env`. Without it, a second `bazel build //mini/...` after clean misses the disk cache when client PATH changes. See DISK-CACHE-MISS.md. If this job has not started, stage from the commit that added that flag.
+
 Job id: **W3-A-VENUE-INSTALL-2026-11-29**
 Lane: W3-A PREP (venue Bazel). Addressed to Toby, filed per `docs/bazel-plan/JOB-QUEUE.md`.
 Operator commands, not pipeline tooling. Do not run this on hatch or on the grok box.

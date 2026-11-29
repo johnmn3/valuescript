@@ -3,3 +3,10 @@
 common --enable_bzlmod
 common --noenable_workspace
 try-import %workspace%/.bazelrc.venue
+
+# Pin the action environment so client PATH cannot leak into action keys.
+# Without this, disk-cache lookups miss whenever PATH changes between
+# invocations (bazelisk prepends its download dir; shells that export
+# PATH=.../bin:$PATH accumulate duplicates). Rehearsal evidence:
+# docs/w3a-venue-prep/DISK-CACHE-MISS.md (2026-11-29, grok box).
+common --incompatible_strict_action_env

@@ -9,7 +9,7 @@ until a Wave 3 landing puts a copy on the venue (and, later, beside the fixture)
 
 ```
 .bazelversion        8.9.0 (Bazel 8.x per §3.5; pin verified as a stable release)
-.bazelrc             bzlmod on, WORKSPACE off (§3.5), try-import .bazelrc.venue
+.bazelrc             bzlmod on, WORKSPACE off (§3.5), try-import .bazelrc.venue, --incompatible_strict_action_env (PATH must not leak into action keys; see DISK-CACHE-MISS.md)
 MODULE.bazel         module vs_mini 0.0.0 (local name, not in the plan); bazel_dep bazel_skylib 1.9.2
 BUILD.bazel          root package stub, no targets
 bazel/gen/           W3-B's generated Starlark tree (§3.5: BUILD.bazel fragments + MODULE.bazel extension calls)

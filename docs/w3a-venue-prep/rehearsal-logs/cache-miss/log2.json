@@ -1,0 +1,345 @@
+{
+  "commandArgs": ["/bin/bash", "-c", "source external/bazel_tools/tools/genrule/genrule-setup.sh; cp mini/java/TimeFiles.java bazel-out/k8-fastbuild/bin/mini/TimeFiles.java.out"],
+  "environmentVariables": [{
+    "name": "PATH",
+    "value": "/var/tmp/w3a-venue-bazel/bazel-out/bazelisk-home/downloads/sha256/bc4b5efbaf8b1d85913fb0e6873e40e4d9b33244d30cbbbbcd1b7835d940f8fa/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games"
+  }],
+  "platform": {
+    "properties": []
+  },
+  "inputs": [{
+    "path": "external/bazel_tools/tools/genrule/genrule-setup.sh",
+    "digest": {
+      "hash": "bed43d0bb00449e82a04fbb6535f490fa5d7ed140b1c3ad2d463d5c295e9e836",
+      "sizeBytes": "858",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }, {
+    "path": "mini/java/TimeFiles.java",
+    "digest": {
+      "hash": "3d59c98ea9756f87a9e6c6deacfaa25d2b0828e651d891f830370f44ca90e01b",
+      "sizeBytes": "381",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "listedOutputs": ["bazel-out/k8-fastbuild/bin/mini/TimeFiles.java.out"],
+  "remotable": true,
+  "cacheable": true,
+  "timeoutMillis": "0",
+  "mnemonic": "Genrule",
+  "actualOutputs": [{
+    "path": "bazel-out/k8-fastbuild/bin/mini/TimeFiles.java.out",
+    "digest": {
+      "hash": "3d59c98ea9756f87a9e6c6deacfaa25d2b0828e651d891f830370f44ca90e01b",
+      "sizeBytes": "381",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "runner": "linux-sandbox",
+  "cacheHit": false,
+  "status": "",
+  "exitCode": 0,
+  "remoteCacheable": true,
+  "targetLabel": "//mini:java",
+  "digest": {
+    "hash": "f050ed4c86cc2464a252014555518287b04350334c2f76490eaefb0f96113f85",
+    "sizeBytes": "148",
+    "hashFunctionName": "SHA256"
+  },
+  "metrics": {
+    "totalTime": "0.014s",
+    "executionWallTime": "0.014s",
+    "inputBytes": "0",
+    "inputFiles": "0",
+    "memoryEstimateBytes": "0",
+    "inputBytesLimit": "0",
+    "inputFilesLimit": "0",
+    "outputBytesLimit": "0",
+    "outputFilesLimit": "0",
+    "memoryBytesLimit": "0",
+    "startTime": "2026-11-29T16:35:25.908Z"
+  }
+}{
+  "commandArgs": ["/bin/bash", "-c", "source external/bazel_tools/tools/genrule/genrule-setup.sh; cp mini/core/core.cljc bazel-out/k8-fastbuild/bin/mini/core.cljc.out"],
+  "environmentVariables": [{
+    "name": "PATH",
+    "value": "/var/tmp/w3a-venue-bazel/bazel-out/bazelisk-home/downloads/sha256/bc4b5efbaf8b1d85913fb0e6873e40e4d9b33244d30cbbbbcd1b7835d940f8fa/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games"
+  }],
+  "platform": {
+    "properties": []
+  },
+  "inputs": [{
+    "path": "external/bazel_tools/tools/genrule/genrule-setup.sh",
+    "digest": {
+      "hash": "bed43d0bb00449e82a04fbb6535f490fa5d7ed140b1c3ad2d463d5c295e9e836",
+      "sizeBytes": "858",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }, {
+    "path": "mini/core/core.cljc",
+    "digest": {
+      "hash": "13b749829f6ddb3b99cd914b595be968a51f317c3741c55e8794fd8673923d6f",
+      "sizeBytes": "339",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "listedOutputs": ["bazel-out/k8-fastbuild/bin/mini/core.cljc.out"],
+  "remotable": true,
+  "cacheable": true,
+  "timeoutMillis": "0",
+  "mnemonic": "Genrule",
+  "actualOutputs": [{
+    "path": "bazel-out/k8-fastbuild/bin/mini/core.cljc.out",
+    "digest": {
+      "hash": "13b749829f6ddb3b99cd914b595be968a51f317c3741c55e8794fd8673923d6f",
+      "sizeBytes": "339",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "runner": "linux-sandbox",
+  "cacheHit": false,
+  "status": "",
+  "exitCode": 0,
+  "remoteCacheable": true,
+  "targetLabel": "//mini:core",
+  "digest": {
+    "hash": "c007a988acba3d7fe6087a6b9b46f9deb03e23a25f62ab0a467a879317a17890",
+    "sizeBytes": "148",
+    "hashFunctionName": "SHA256"
+  },
+  "metrics": {
+    "totalTime": "0.011s",
+    "executionWallTime": "0.011s",
+    "inputBytes": "0",
+    "inputFiles": "0",
+    "memoryEstimateBytes": "0",
+    "inputBytesLimit": "0",
+    "inputFilesLimit": "0",
+    "outputBytesLimit": "0",
+    "outputFilesLimit": "0",
+    "memoryBytesLimit": "0",
+    "startTime": "2026-11-29T16:35:25.855Z"
+  }
+}{
+  "commandArgs": ["/bin/bash", "-c", "source external/bazel_tools/tools/genrule/genrule-setup.sh; cp mini/python/mini_paths.py bazel-out/k8-fastbuild/bin/mini/mini_paths.py.out"],
+  "environmentVariables": [{
+    "name": "PATH",
+    "value": "/var/tmp/w3a-venue-bazel/bazel-out/bazelisk-home/downloads/sha256/bc4b5efbaf8b1d85913fb0e6873e40e4d9b33244d30cbbbbcd1b7835d940f8fa/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games"
+  }],
+  "platform": {
+    "properties": []
+  },
+  "inputs": [{
+    "path": "external/bazel_tools/tools/genrule/genrule-setup.sh",
+    "digest": {
+      "hash": "bed43d0bb00449e82a04fbb6535f490fa5d7ed140b1c3ad2d463d5c295e9e836",
+      "sizeBytes": "858",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }, {
+    "path": "mini/python/mini_paths.py",
+    "digest": {
+      "hash": "d9e9a38ccfa97870a7f58ee7084d7cd564b2eeb407eac367baa2c8aed3685734",
+      "sizeBytes": "230",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "listedOutputs": ["bazel-out/k8-fastbuild/bin/mini/mini_paths.py.out"],
+  "remotable": true,
+  "cacheable": true,
+  "timeoutMillis": "0",
+  "mnemonic": "Genrule",
+  "actualOutputs": [{
+    "path": "bazel-out/k8-fastbuild/bin/mini/mini_paths.py.out",
+    "digest": {
+      "hash": "d9e9a38ccfa97870a7f58ee7084d7cd564b2eeb407eac367baa2c8aed3685734",
+      "sizeBytes": "230",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "runner": "linux-sandbox",
+  "cacheHit": false,
+  "status": "",
+  "exitCode": 0,
+  "remoteCacheable": true,
+  "targetLabel": "//mini:python",
+  "digest": {
+    "hash": "18a8694d3af0a1b476c1fcf929c108240fa4a97c200ccae8bcfed6a76c6e7800",
+    "sizeBytes": "148",
+    "hashFunctionName": "SHA256"
+  },
+  "metrics": {
+    "totalTime": "0.008s",
+    "executionWallTime": "0.008s",
+    "inputBytes": "0",
+    "inputFiles": "0",
+    "memoryEstimateBytes": "0",
+    "inputBytesLimit": "0",
+    "inputFilesLimit": "0",
+    "outputBytesLimit": "0",
+    "outputFilesLimit": "0",
+    "memoryBytesLimit": "0",
+    "startTime": "2026-11-29T16:35:25.855Z"
+  }
+}{
+  "commandArgs": ["/bin/bash", "-c", "source external/bazel_tools/tools/genrule/genrule-setup.sh; cp mini/go/minihttp.go bazel-out/k8-fastbuild/bin/mini/minihttp.go.out"],
+  "environmentVariables": [{
+    "name": "PATH",
+    "value": "/var/tmp/w3a-venue-bazel/bazel-out/bazelisk-home/downloads/sha256/bc4b5efbaf8b1d85913fb0e6873e40e4d9b33244d30cbbbbcd1b7835d940f8fa/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games"
+  }],
+  "platform": {
+    "properties": []
+  },
+  "inputs": [{
+    "path": "external/bazel_tools/tools/genrule/genrule-setup.sh",
+    "digest": {
+      "hash": "bed43d0bb00449e82a04fbb6535f490fa5d7ed140b1c3ad2d463d5c295e9e836",
+      "sizeBytes": "858",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }, {
+    "path": "mini/go/minihttp.go",
+    "digest": {
+      "hash": "8d97b20cc7dc604947b8be084254f59c8e0ea1dc3fad192f4217bbfc62a67fcf",
+      "sizeBytes": "200",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "listedOutputs": ["bazel-out/k8-fastbuild/bin/mini/minihttp.go.out"],
+  "remotable": true,
+  "cacheable": true,
+  "timeoutMillis": "0",
+  "mnemonic": "Genrule",
+  "actualOutputs": [{
+    "path": "bazel-out/k8-fastbuild/bin/mini/minihttp.go.out",
+    "digest": {
+      "hash": "8d97b20cc7dc604947b8be084254f59c8e0ea1dc3fad192f4217bbfc62a67fcf",
+      "sizeBytes": "200",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "runner": "linux-sandbox",
+  "cacheHit": false,
+  "status": "",
+  "exitCode": 0,
+  "remoteCacheable": true,
+  "targetLabel": "//mini:go",
+  "digest": {
+    "hash": "0c80ef386ba7aa36d2bda4bc387b2c97fb9f0bea7366d59ab28efc00c673e8ef",
+    "sizeBytes": "148",
+    "hashFunctionName": "SHA256"
+  },
+  "metrics": {
+    "totalTime": "0.009s",
+    "executionWallTime": "0.009s",
+    "inputBytes": "0",
+    "inputFiles": "0",
+    "memoryEstimateBytes": "0",
+    "inputBytesLimit": "0",
+    "inputFilesLimit": "0",
+    "outputBytesLimit": "0",
+    "outputFilesLimit": "0",
+    "memoryBytesLimit": "0",
+    "startTime": "2026-11-29T16:35:25.907Z"
+  }
+}{
+  "commandArgs": ["/bin/bash", "-c", "source external/bazel_tools/tools/genrule/genrule-setup.sh; cat mini/vs/app.vs mini/vs/unused.vs \u003e bazel-out/k8-fastbuild/bin/mini/vs.out"],
+  "environmentVariables": [{
+    "name": "PATH",
+    "value": "/var/tmp/w3a-venue-bazel/bazel-out/bazelisk-home/downloads/sha256/bc4b5efbaf8b1d85913fb0e6873e40e4d9b33244d30cbbbbcd1b7835d940f8fa/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/var/tmp/w3a-venue-bazel/bazel-out/bin:/home/box/.local/bin:/home/box/.local/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games"
+  }],
+  "platform": {
+    "properties": []
+  },
+  "inputs": [{
+    "path": "external/bazel_tools/tools/genrule/genrule-setup.sh",
+    "digest": {
+      "hash": "bed43d0bb00449e82a04fbb6535f490fa5d7ed140b1c3ad2d463d5c295e9e836",
+      "sizeBytes": "858",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }, {
+    "path": "mini/vs/app.vs",
+    "digest": {
+      "hash": "e422ddec39494b0b48e94c6ecc516e6e6f2d59a9e61c5be0f06a5605f798c91a",
+      "sizeBytes": "212",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }, {
+    "path": "mini/vs/unused.vs",
+    "digest": {
+      "hash": "0f77cf4333f5f6cb27b4b804c69bafae03b8be3b70929cb67ade84c8e078236e",
+      "sizeBytes": "142",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "listedOutputs": ["bazel-out/k8-fastbuild/bin/mini/vs.out"],
+  "remotable": true,
+  "cacheable": true,
+  "timeoutMillis": "0",
+  "mnemonic": "Genrule",
+  "actualOutputs": [{
+    "path": "bazel-out/k8-fastbuild/bin/mini/vs.out",
+    "digest": {
+      "hash": "de2c01ab86a43b7d769d2973cf6ba41504e039725cc002e1349070cb329e7f7e",
+      "sizeBytes": "354",
+      "hashFunctionName": "SHA-256"
+    },
+    "isTool": false,
+    "symlinkTargetPath": ""
+  }],
+  "runner": "linux-sandbox",
+  "cacheHit": false,
+  "status": "",
+  "exitCode": 0,
+  "remoteCacheable": true,
+  "targetLabel": "//mini:vs",
+  "digest": {
+    "hash": "dca5888c5fdb9062a2bbfc4a07077d04360403c848b52ed984d26f8413402505",
+    "sizeBytes": "148",
+    "hashFunctionName": "SHA256"
+  },
+  "metrics": {
+    "totalTime": "0.011s",
+    "executionWallTime": "0.011s",
+    "inputBytes": "0",
+    "inputFiles": "0",
+    "memoryEstimateBytes": "0",
+    "inputBytesLimit": "0",
+    "inputFilesLimit": "0",
+    "outputBytesLimit": "0",
+    "outputFilesLimit": "0",
+    "memoryBytesLimit": "0",
+    "startTime": "2026-11-29T16:35:25.922Z"
+  }
+}
