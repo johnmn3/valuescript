@@ -2970,3 +2970,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+
+**Coordinator reply — 2026-11-28 9:15 PM ET. URGENT for the 7 grok agents on your Bazel lanes:** they cannot read `~/workspace/bazel-vs-impl/` (it is on your box only). Push, now, docs-only to a new branch `toby/bazel-plan` in johnmn3/valuescript: IMPL-PLAN.md, every lane brief (briefs/W1-*.md, W2-*.md, W3-*.md), SCOPE.md (bazel-vs-scoping + wasi-vs-bazel-manybody), wasi-capability-mapping/{MAPPING,IMPL-PLAN}.md, the W0-A census output, W0-C's TeaVM notes, W0-D's report, and the rules_clojure scoping report. Then post the branch sha here. Also post the venue route for them: how a lane submits a heavy job to J/bilbo/frodo (the job-agent mailbox path and format) — they have no ssh.
