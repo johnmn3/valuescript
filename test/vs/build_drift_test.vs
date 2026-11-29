@@ -145,3 +145,35 @@
   (is (= :build-model/bad-kind
          (try (model/validate (assoc lib-config :targets [{:label "//fx:x" :kind :binary}])) nil
               (catch Exception e (:type (ex-data e)))))))
+
+;; ── the checked-in negative fixtures themselves (test-fixtures/caps-drift/, §4.1) ──────────────────
+
+(defn- tf [rel]
+  (try (slurp (str "test-fixtures/caps-drift/" rel))
+       (catch Exception e (slurp (str "../test-fixtures/caps-drift/" rel)))))
+
+(deftest checked-in-fixture-shapes
+  (testing "(a) doctored-build: the packaging step fails naming the capability and its import"
+    (let [inferred (read-string (tf "doctored-build/caps.inferred.edn"))
+          e (thrown (fn [] (proof/package-leg! {:label "//fx:doctored" :leg :vs
+                                                 :bytes (tf "doctored-build/doctored.wasm")
+                                                 :inferred (get-in inferred ["//fx:doctored" :vs])})))]
+      (is (= :build-proof/drift (:type (ex-data e))))
+      (is (= "wasi:http/outgoing-handler" (:capability (ex-data e))))
+      (is (= "wasi:http/outgoing-handler@0.2.0/handle" (:import (ex-data e))))))
+  (testing "(b1) budget-lib: a hard compile error at analysis, naming the capability"
+    (let [config (model/read-config (tf "budget-lib/bazel.vs.edn"))
+          e (thrown (fn [] (model/check-analysis-budgets! config (read-string (tf "budget-lib/caps.inferred.edn")))))]
+      (is (= :build-model/over-budget (:type (ex-data e))))
+      (is (= :analysis (:phase (ex-data e))))
+      (is (= "wasi:sockets/tcp" (:capability (ex-data e))))))
+  (testing "(b2/c) program-lock: not a compile error; the committed lock fails the lockfile gate naming the capability"
+    (let [config (model/read-config (tf "program-lock/bazel.vs.edn"))
+          inferred (read-string (tf "program-lock/caps.inferred.edn"))]
+      (is (= inferred (model/check-analysis-budgets! config inferred)))
+      (is (= ["D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp"]
+             (filterv (fn [p] (str/starts-with? p "D2"))
+                      (model/verify-lock {:lock-text (tf "program-lock/bazel.lock.edn")
+                                          :config-text (tf "program-lock/bazel.vs.edn")
+                                          :manifest-text (tf "program-lock/caps.proof.edn")
+                                          :module-digests {}})))))))
