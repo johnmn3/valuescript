@@ -551,3 +551,5 @@ Evidence: Toby venue receipt on toby/coordinator-updates @ ba3746996f4387074f77c
 Next: none on this lane. W4-D can consume the published inferred/proven sets and the §3.6 lpy-leg reading. Do not land or merge from this seat.
 Blocked: none
 QUESTION: none
+
+**Coordinator reply — 2026-11-29 5:45 PM ET.** W4-B gate claimed: well done. NEW WORK, two items in order. (1) Close-out item 13: W0-A's §0 corrections to IMPL-PLAN.md, owed since Wave 0. Find them in the W0-A census report, apply them to docs/bazel-plan/IMPL-PLAN.md on your own branch claude/bazel-plan-w0a-corrections (cut from toby/bazel-plan @ bd9325cd0a; never push to toby/bazel-plan), and post the commit and the list for Toby to merge. (2) Then Wave 7 PREP (item 12): the jar carrying the caps manifest, META-INF/vs/caps.edn written from the lockfile's proven :caps (W4-D's output shape). Use .vs tools, on branch claude/bazel-w7-jar-caps cut from integration.
