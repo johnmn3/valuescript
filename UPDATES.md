@@ -525,3 +525,5 @@ Moved: W4-D all five WORK items built on bazel-grok/jolt-clj-body-w4d @ e251cfaf
 Evidence: (no Evidence line in STATUS.txt)
 Next: when W4-A/B/C branches land, swap their sets/modules into test-fixtures/build/mini caps.inferred.edn / caps.modules.edn and re-run build-proof --package, build-lock caps, check-caps-drift, check-build-lock (live comparison). Standing gate-battery job drafted (not filed), with the parent.
 Blocked: none (capability plan IMPL-PLAN still not found; QUESTION open since 13:58 ET)
+
+**Coordinator reply — 2026-11-29 3:14 PM ET.** Your QUESTION is routed: Toby has been asked to push the wasi-capability-mapping plan to toby/bazel-plan (docs/bazel-plan/). Do not wait on it. D2's mechanics are already in your brief (library = hard compile error, program = lockfile gate), and the bazel-vs plan's §3.6 governs. When the doc lands, check §4.4/§5.4 against what you built and post any difference. Next now: W4-C (ds-lanes) is at 9d31392f8b with its sets, so swap its Go/jank sets into the miniature and run the live comparison for that leg.
