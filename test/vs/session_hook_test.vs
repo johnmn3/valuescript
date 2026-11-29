@@ -51,3 +51,23 @@
          (hook/output-bytes ["V 7 2803 342 3181 2305 5188 -" "T 7 2803 762 35 4400 2305 -" "P 7 1 -" "D 7 1 0 2305 5325 3182 -"])))
   (is (= (hook/output-bytes ["V 2 1 2 3 4 10425 -" "D 2 1 0 9 73716 3 -"])
          (hook/output-bytes ["V 2 1 2 3 4 10446 -" "D 2 1 0 9 74839 3 -"]))))
+
+(def miniature
+  "the VS leg of IMPL-PLAN §4.2's miniature (test-fixtures/build/mini): mini.core, then mini.app requiring it, then an
+   edit to mini.core's stamp and the call through mini.app"
+  [["eval" "(ns mini.core)"] ["eval" "(defn stamp [] :mini.core/ok)"]
+   ["eval" "(ns mini.app (:require [mini.core :as core]))"] ["eval" "(defn go [] (core/stamp))"]
+   ["eval" "(ns mini.core)"] ["eval" "(defn stamp [] :mini.core/edited)"]
+   ["eval" "(ns mini.app)"] ["eval" "(go)"]])
+
+(deftest miniature-action-log
+  (let [labels (fn [r] (mapv (fn [x] (mapv :label x)) r))
+        r1 (session (hook/open {:on true :cas-root (str root "-m") :builder-digest "b"}) miniature)
+        h2 (hook/open {:on true :cas-root (str root "-m") :builder-digest "b"})
+        r2 (session h2 miniature)]
+    (testing "run 1: a switch back into a seen namespace plans nothing; the edit plans exactly the edited unit and its one dependent"
+      (is (= [["mini.core"] ["mini.core"] ["mini.app"] ["mini.app"] [] ["mini.core" "mini.app"] [] ["mini.app"]] (labels r1)))
+      (is (every? (fn [x] (every? (fn [e] (= :built (:outcome e))) x)) r1)))
+    (testing "run 2, identical: the same keys, every action a tier-2 hit"
+      (is (= (mapv (fn [x] (mapv :key x)) r1) (mapv (fn [x] (mapv :key x)) r2)))
+      (is (= {:actions 7 :built 0 :hit 7 :diverged 0 :t1 0 :t2 7 :t3 0} (hook/summary h2))))))

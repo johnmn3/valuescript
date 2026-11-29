@@ -20,8 +20,9 @@
 
    KEYS. vs.toolchain.build-keys/action-key over {:rule :vs.session/eval-1 :tool {:id \"valuescript-builder\" :digest
    <builder image digest>} :cmd [\"session\" <op>] :env {} :inputs <dependency unit digests + the unit's own digest>
-   :sister :vs :unit :ns :grant nil}. (The engine's key-inputs carries the unit's own digest as :digest beside :inputs;
-   action-key does not hash :digest — so the hook folds it into :inputs. Drift D3 in the lane REPORT.)
+   :sister :vs :unit :ns :grant nil}. (The engine's key-inputs leaves the unit's own digest on the unit in the graph and its :rule :tool :cmd nil,
+   so its own key would not move on an edit to a unit with no deps — the hook folds the own digest into :inputs and
+   fills the rest. Drift D2/D3 in the lane REPORT.)
 
    OUTPUT. The action's output is the session's rows for the request less the clock's fields (measured: T rows whole,
    V field 7, D field 6 vary between identical sessions); the raw rows are the action's log blob.
@@ -87,27 +88,32 @@
 
 (defn plan!
   "one eval batch handed to the engine (§3.4 steps 1–3): the request's namespace and its new source digest -> the
-   planned actions, each with its key, or [] for a request that changes no form (stat, dump, quit)"
+   planned actions, each with its key, or [] for a request that changes no form (stat, dump, quit, and a bare
+   `(ns x)` that only switches back into a namespace this session has already evaluated — it defines nothing)"
   [h op payload]
   (if-not (contains? #{"eval" "load"} op)
     []
     (let [parsed (when (= op "eval") (ns-form payload))
+          switch? (and parsed (contains? @(:forms h) (str (:name parsed)))
+                       (= (str/trim payload) (str "(ns " (:name parsed) ")")))
           _ (when parsed (reset! (:cur-ns h) (str (:name parsed))))
-          ns @(:cur-ns h)
-          src-d (cas/digest payload)
-          _ (swap! (:forms h) update ns (fn [v] (conj (or v []) src-d)))
-          seen (set (keys @(:forms h)))]
-      (swap! (:engine h)
-             (fn [g]
-               (let [g (eng/add-unit g ns :ns)
-                     g (assoc-in g [:units ns :label] ns)]
-                 (reduce (fn [g r] (let [r (str r)] (if (contains? seen r) (eng/add-dep g ns r) g)))
-                         g (when parsed (:requires parsed))))))
-      (let [r (eng/edit @(:engine h) [ns] {(str "session:" ns) (ordered-digest h ns)} {ns (ordered-digest h ns)})
-            g (:graph r)]
-        (reset! (:engine h) g)
-        ;; the edited unit executes on this request; its dependents in the session are re-keyed (their inputs moved)
-        (mapv (fn [a] (let [am (action-map h g a)] (assoc a :action am :key (bk/action-key am) :self? (= (:unit a) ns)))) (:actions (:plan r)))))))
+          ns @(:cur-ns h)]
+      (if switch?
+        []
+        (let [_ (swap! (:forms h) update ns (fn [v] (conj (or v []) (cas/digest payload))))
+              seen (set (keys @(:forms h)))]
+          (swap! (:engine h)
+                 (fn [g]
+                   (let [g (eng/add-unit g ns :ns)
+                         g (assoc-in g [:units ns :label] ns)]
+                     (reduce (fn [g r] (let [r (str r)] (if (contains? seen r) (eng/add-dep g ns r) g)))
+                             g (when parsed (:requires parsed))))))
+          (let [r (eng/edit @(:engine h) [ns] {(str "session:" ns) (ordered-digest h ns)} {ns (ordered-digest h ns)})
+                g (:graph r)]
+            (reset! (:engine h) g)
+            ;; the edited unit executes on this request; its dependents in the session are re-keyed (their inputs moved)
+            (mapv (fn [a] (let [am (action-map h g a)] (assoc a :action am :key (bk/action-key am) :self? (= (:unit a) ns))))
+                  (:actions (:plan r)))))))))
 
 (defn- lookup
   "[tier manifest] from the first tier whose action cache holds key k, promoted into the writable tiers before it
