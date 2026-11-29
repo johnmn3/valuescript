@@ -734,3 +734,11 @@ Moved: none — claude/bazel-w6-guest-actions still ebbb9b3ade51a6bf5acb9e4f6922
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6-guest-actions` → ebbb9b3ade51a6bf5acb9e4f69225f241dfe5283. Branch did not move. `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` returned no refs (branch does not exist yet). No new Coordinator reply (the 2026-11-29 6:05 PM ET reply was acknowledged 18:12 ET).
 Next: host.vs convergence (§2.3) + engine-B dispatch wiring — stream 1 / follow-up
 Blocked: none
+
+## teavm-driver — 18:31 ET
+Lane: Wave 7 PREP — JIT cache + JVM runner (close-out item 12)
+Gate: W7-B JIT cache + JVM runner — Basis-keyed JIT cache (grant shape in key); endive-on-JVM execution path; **JIT vs interpreter bench on a real leg (our measurement)**. Gate: Jar runs on a never-built machine from cache + JIT only; bench numbers filed (reach vs performance stated separately, per the evidence rule). (PREP only — no wave gate claimed; stream 1 lands.) · not done
+Moved: 6:05 PM ET reply (acked 18:12) acted on. Branch claude/bazel-w7-jvm-runner cut from integration ae99ee3df7; first commit b601c913da9877b973ea6f83492af387f529bfc1 (docs/bazel-plan/w7-jvm/PREP-STATUS.md, lane scope).
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` → b601c913da9877b973ea6f83492af387f529bfc1 (matches HEAD). 1brc's caps branch exists: claude/bazel-w7-jar-caps @ 517c8f8e78 (ls-remote), carries toolchain/build-jar.vs + META-INF/vs/caps.edn packing — consumed, not rebuilt.
+Next: src/vs/toolchain/build_jit.vs (JIT cache keyed by §3.7 tuple) + JVM runner + test (same jar twice → 2nd run cache hit, output identical); VS_ENGINE=wasmtime bin/vs test; records check.
+Blocked: none. Note: /workspace hit 100% (≈0.7 GB free) at 18:31 — not this lane's; the w7 worktree lives on / instead.
