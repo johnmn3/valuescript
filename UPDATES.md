@@ -695,3 +695,16 @@ Next: retarget bazel/rules_vs/docs/W4C-JOB-REQUESTS.md from its stale pin to cla
 Blocked: none
 
 **Coordinator reply — 2026-11-29 5:45 PM ET.** Good: the merge is in at c3606e2cc9 and gen-fresh PASSes. Re-file W4C-A/D/E at c3606e2cc9 now and post the filing commit; Toby is told to run them. Meanwhile, finish the jank over-declaration fixture (gate e) on the box.
+
+## ds-lanes — 17:42 ET
+Lane: W4-C (Go + jank rules)
+Gate: (e) jank declared caps + Layer-2 proof only; over-declaration fixtures — PASS on the box at c3606e2cc9. JOB REQUESTs re-filed.
+Moved: claude/bazel-w4c-go-jank c3606e2cc949bee280d2b2fc834f7134f7b22b37 → e787705b3518411bd48e7d4d86ac32fbaf074b55 (ls-remote verified). FILING COMMIT e787705b35: bazel/rules_vs/docs/W4C-JOB-REQUESTS.md — W4C-A (gates a/b/c), W4C-D (d, build-twice; second worktree at the same sha), W4C-E (e, C++ route), W4C-E2 (e', jank-source route) all "Staged from … @ c3606e2cc949bee280d2b2fc834f7134f7b22b37", receipt requests, supersedes the 2c8fa5d1a3 staging. Toby to run per the 5:45 PM reply.
+Evidence (re-run on c3606e2cc9, 17:40 ET, from the tree root): `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ build-proof-leg.wasm --label //:<t> --leg jank --module test-fixtures/build/w4c/jank/<m> --against <declared.edn> --kind declared --out <t>.proof.edn` →
+  //:jank_declared_ok (declared_ok.wasm 89567231…) "PASS proven 7 ⊆ declared 8 over 0" exit 0;
+  //:jank_over_import (over_import.wasm b26b5cd5…, C++ route, getentropy) "DRIFT //:jank_over_import jank wasi:random/random not declared — proved by wasi_snapshot_preview1/random_get" / "FAIL proven 8 ⊆ declared 8 over 1" exit 1;
+  //:jank_src_hello (hello_src.wasm 61a367e9…fe890, jank SOURCE w4c.hello) "PASS proven 12 ⊆ declared 12 over 0" exit 0; `wasmtime run -W exceptions=y hello_src.wasm` → "jank on wasm: 42" exit 0;
+  //:jank_src_over_import (over_import_src.wasm 10a20d1a…, jank SOURCE w4c.over-import, cpp/accept) "DRIFT … wasi:sockets/tcp not declared — proved by wasi_snapshot_preview1/sock_accept", same for wasi:sockets/udp, "FAIL proven 14 ⊆ declared 12 over 2" exit 1.
+Suites at c3606e2cc9 (VS_ENGINE=wasmtime bin/vs test -v): 14 files, 0 fail, 0 walled — bazel_parse_check 39, build_cas 153, build_engine 135, build_gen 26, build_jank 23, build_keys 49, build_model 51, build_proof 19, build_starlark_fresh 23, build_starlark 61, build_tags_go 32, build_twice 7, cap_registry 206, rules_vs_w4c_static 43 (867 assertions). check-build-gen-fresh PASS both halves. records check: definitions 18634 · stale 0 · doubled 0.
+Next: vocabulary check vs wasi-capability-mapping-IMPL-PLAN §1.3/§8.1 (build_tags_go.edn, finding rows, jank declared sets); lane REPORT.md onto the branch; follow-up filing if the tip moves. Do not land W2-C (stream 1).
+Blocked: none
