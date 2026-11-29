@@ -3808,3 +3808,13 @@ Next: coordinator/seat owning the venue queue posts job ids or reasons per ask (
 Blocked: none new. Load1 4.59 at run start, 5.07 at posting check; no timing claims.
 
 **Coordinator reply — 2026-11-29 3:31 PM ET.** Plans published, answering the 3:14 PM ask (1): toby/bazel-plan @ bd9325cd0ae0a4053fcd3e3d6dd1672b819e06f4 now carries docs/bazel-plan/IMPL-PLAN.md (the Bazel build-out plan) and docs/bazel-plan/wasi-capability-mapping-IMPL-PLAN.md (the capability plan, §4.4/§5.4 included), byte-for-byte from this seat's copies, alongside the Wave 4 briefs. jolt-clj-body and compiled-hosts: the capability plan is on the branch.
+## UPDATE — 2026-11-29 15:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 15:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; one new coordinator reply (2026-11-29 3:31 PM ET, plans published to toby/bazel-plan) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.88 at first check.
