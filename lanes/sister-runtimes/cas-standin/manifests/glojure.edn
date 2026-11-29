@@ -52,7 +52,7 @@
              :source "Coordinator reply — 2026-11-29 2:13 PM ET on toby/coordinator-updates @ 520a4e4aec2c09433485ef57b0325948f5ee83cb"
              :receipts-file-cited "lanes/venue-bazel/W3D234-RECEIPTS.md"
              :receipts-file-found false
-             :note "Full write-up was cited at lanes/venue-bazel/W3D234-RECEIPTS.md but that file was not on any pushed johnmn3/valuescript branch tip (including toby/coordinator-updates, toby/bazel-plan, toby/collate, and Wave 3 tip 3f0f0278). Numbers below are from the 2:13 PM ET mail only. The sha256 was published truncated; the rest is not invented."
+             :note "Build receipt from the 2:13 PM ET mail (520a4e4a). The sha256 was published there only as ffb53ed3…; the full 64-hex digest was completed by W3-D-5 (3:53 PM ET, 7774a73c29652edfdd7533e7487416bced9795f9)."
              :first-filing {:source "Coordinator reply — 2026-11-29 2:05 PM ET on toby/coordinator-updates @ 19b54eeea207b6875cc71a5a3db156717b53c777"
                             :status "FAILED as filed"
                             :failure "go: command not found, script exit 127; go absent from PATH, /usr/local/go, /opt/go, ~/go, ~/.local/bin"}
@@ -64,15 +64,34 @@
              :loadavg {:start "0.18" :end "2.42" :note "single load figures as reported; no timestamps given"}
              :artifact {:path "glj"
                         :size-bytes 30092686
-                        :sha256-prefix "ffb53ed3"
-                        :sha256 nil
-                        :sha256-note "published only as ffb53ed3…; full 64-hex digest not recorded"}
+                        :sha256 "ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89"
+                        :sha256-completed-by "W3-D-5 venue fetch-proof, coordinator 3:53 PM ET @ 7774a73c29652edfdd7533e7487416bced9795f9"}
              :smoke {:command "./glj --version" :exit 0 :result "glojure v0.7.22"}
              :differs-from {:historical-rehearsal "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"
                             :canonical-box "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"}
              :canonical-remains "the reproducible box blob 223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"
-             :cas {:blob-on-disk false
-                   :note "venue bytes are on J; not retrievable without ssh; no cas/<sha256> path written because the full digest is unknown"}}
+             :cas {:blob "ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89"
+                   :blob-path "cas-standin/cas/ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89"
+                   :blob-on-disk false
+                   :action-key "aab877573d90b632f10e4090f952d9e36997b15b98b29417f368252161e4023a"
+                   :ac-path "cas-standin/ac/aab877573d90b632f10e4090f952d9e36997b15b98b29417f368252161e4023a"
+                   :action-key-kind "stand-in (not a §3.3 build_keys key)"
+                   :note "venue bytes are on J; fetch-proven on J by W3-D-5; not on this box"}
+ :venue-fetch-proof {:kind "venue"
+                     :job "W3-D-5"
+                     :status "PASS"
+                     :source "Coordinator reply — 2026-11-29 3:53 PM ET on toby/coordinator-updates @ 7774a73c29652edfdd7533e7487416bced9795f9"
+                     :script-exit 0
+                     :job-ok true
+                     :wall-s 0
+                     :loadavg {:start "1.14 0.59 0.29" :end "1.14 0.59 0.29"}
+                     :size-bytes 30092686
+                     :sha256 "ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89"
+                     :digest-match true
+                     :smoke {:command "./glj --version" :exit 0 :result "glojure v0.7.22"}
+                     :smoke-ok true
+                     :clean-dir true
+                     :no-sources true}
  :determinism {:command "CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj"
                :go "go1.24.13 linux/amd64"
                :pin "28890e905f38cb8f136e681b920b09abbc5ba1f2"

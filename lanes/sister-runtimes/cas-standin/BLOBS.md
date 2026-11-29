@@ -16,8 +16,8 @@ Written 2026-11-29 on the box. No numbers invented.
 |  |  |  |  |  |  |  | note: Venue binary is on J; not retrievable without ssh. Manifest only. Matches neither SOURCES d87211f0… nor rehearsal 739110bc…. |
 | endive-venue-vs-interp | endive | venue | 194576 | `1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943` | `cas-standin/cas/1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943` | NO | no |
 |  |  |  |  |  |  |  | note: Venue binary is on J (/home/john/j/w3d1-endive-job/); not retrievable without ssh. Manifest only. |
-| glojure-venue-glj | glojure | venue (J receipt; original filed script, Go 1.27.4) | 30092686 | starts `ffb53ed3` (full 64-hex digest not published in the 2:13 PM ET mail; `lanes/venue-bazel/W3D234-RECEIPTS.md` was not on a pushed branch, so the rest is not recorded) | — | NO | no |
-|  |  |  |  |  |  |  | note: Distinct from historical rehearsal 12bf3f5c… and canonical 223b3805…. Canonical remains the box blob. Venue bytes are on J; no cas path written without the full digest. |
+| glojure-venue-glj | glojure | venue (J receipt; original filed script, Go 1.27.4) | 30092686 | `ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89` | `cas-standin/cas/ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89` | NO | no |
+|  |  |  |  |  |  |  | note: Full digest completed by W3-D-5 (3:53 PM ET, 7774a73c). Distinct from historical rehearsal 12bf3f5c… and canonical 223b3805…. Canonical remains the box blob. Venue bytes are on J; fetch-proven on J by W3-D-5; not on this box. |
 | teavm-venue-core-0.14.1-c1.jar | teavm | venue (byte-identical to rehearsal) | 3006675 | `1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63` | `cas-standin/cas/1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63` | yes (same blob as rehearsal) | no |
 | teavm-venue-classlib-0.14.1-c1.jar | teavm | venue (byte-identical to rehearsal) | 17731323 | `b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62` | `cas-standin/cas/b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62` | yes (same blob as rehearsal) | no |
 | teavm-venue-tools-core-0.14.1-c1.jar | teavm | venue (byte-identical to rehearsal) | 68350 | `b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e` | `cas-standin/cas/b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e` | yes (same blob as rehearsal) | no |
@@ -36,3 +36,8 @@ These are local stand-in ids (`sha256` of a `standin-v1` body). They are not W1-
 | endive | venue | `6934717898891baa287f6d9a615155b1b3bb8b7788548ab96c30ba77b9bf14cd` | `cas-standin/ac/6934717898891baa287f6d9a615155b1b3bb8b7788548ab96c30ba77b9bf14cd` |
 | wasm-cpython | venue | `d8f582af6223fd94c8799237b9541a8383104f026aeec35e01acc841d012713a` | `cas-standin/ac/d8f582af6223fd94c8799237b9541a8383104f026aeec35e01acc841d012713a` |
 | teavm | venue (same output digest as rehearsal) | `000a160d7fb476733702dd2b4f8c3d6b4ad73cac39f12509dbda75009f1f8968` | `cas-standin/ac/000a160d7fb476733702dd2b4f8c3d6b4ad73cac39f12509dbda75009f1f8968` |
+| glojure | venue | `aab877573d90b632f10e4090f952d9e36997b15b98b29417f368252161e4023a` | `cas-standin/ac/aab877573d90b632f10e4090f952d9e36997b15b98b29417f368252161e4023a` |
+
+## Venue fetch-proof (W3-D-5)
+
+JOB W3-D-5 PASS on J (coordinator 3:53 PM ET, `toby/coordinator-updates` @ `7774a73c29652edfdd7533e7487416bced9795f9`). WALL-SEC 0; LOAD-START `1.14 0.59 0.29` → LOAD-END `1.14 0.59 0.29`. All three distinct venue digests above (endive, glojure, wasm CPython) were copied into `cas/<sha256>` on J, fetched by digest into a clean dir, DIGEST-MATCH, and smoked. TeaVM jars were already byte-identical to the rehearsal blobs and fetch-proven earlier. Venue bytes were not copied onto this box and are not in git.

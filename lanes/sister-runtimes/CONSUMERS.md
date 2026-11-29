@@ -6,9 +6,11 @@ CAS stand-in blobs unless a venue column is filled. They are not in
 git; fetch them from `lanes/sister-runtimes/cas-standin/cas/<sha256>`
 on a machine that has the stand-in disk, or rebuild at the pin. Do
 not treat a rehearsal digest as a venue receipt. Venue receipts D-1
-through D-4 are recorded (2:13 PM ET coordinator reply). Wave 3
-landed on integration at `3f0f0278fd795bf42e36dac485a262efdaeae013`;
-this file is not that merge.
+through D-4 are recorded, the full glojure venue sha256 is complete,
+and W3-D-5 (3:53 PM ET) fetch-proved the three distinct venue byte
+sets on J. The W3-D prep lane gate is claimed. Wave 3 landed on
+integration at `3f0f0278fd795bf42e36dac485a262efdaeae013`; this file
+is not that merge.
 
 The stand-in is a local directory, not a bazel-remote. No Bazel is
 required to fetch a blob (copy by digest and sha256sum).
@@ -41,7 +43,7 @@ required to fetch a blob (copy by digest and sha256sum).
 - Smoke: wasmtime  (flags in `job-requests/W3-D-2-wasm-cpython.md`)
   `wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 --argv0 cross-build/wasm32-wasip1/python.wasm --dir <Python-3.13.18 prefix>::/ --env PYTHONDONTWRITEBYTECODE=1 python.wasm -c 'import sys; print(sys.version)'`
   The wasm blob alone is not enough; mount the WASI prefix/stdlib from the same `rebuild.sh` output. Expected: a `3.13.18 …` line, exit 0.
-- Venue digest (J, 2:05 PM ET): sha256 `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7` (29338256 bytes). Matches neither SOURCES nor the rehearsal digest. Bytes are on J, not in this stand-in yet. Prefer the venue digest for W4-B once the bytes are reachable; until then the rehearsal blob on disk is the one you can fetch here.
+- Venue digest (J, 2:05 PM ET): sha256 `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7` (29338256 bytes). Matches neither SOURCES nor the rehearsal digest. W3-D-5 fetch-proof on J (3:53 PM ET): DIGEST-MATCH, SMOKE-EXIT 0, printed 3.13.18 under wasmtime. Bytes remain on J, not in this stand-in (no ssh). The rehearsal blob on disk is still the one you can fetch here; prefer the venue digest when those bytes are reachable.
 
 ## W4-C — ds-lanes (glojure)
 
@@ -54,10 +56,10 @@ required to fetch a blob (copy by digest and sha256sum).
 - Fetch: `cp cas-standin/cas/223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067 glj && chmod +x glj && test "$(sha256sum glj | awk '{print $1}')" = "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"`
 - Rebuild: do not rely on a system Go. Use official go1.24.13 (linux-amd64 sha256 `1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730`; linux-arm64 sha256 `74d97be1cc3a474129590c67ebf748a96e72d9f3a2b6fef3ed3275de591d49b3`) in a job-local dir, then `CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj`. That flag set was byte-identical on this box. A plain `go build -o glj ./cmd/glj` is not.
 - Smoke: `./glj --version` — expect `glojure v0.7.22`, exit 0. This smoke works from the blob alone in a clean directory.
-- Venue receipt (J, 2:13 PM ET, DONE): the ORIGINAL filed script ran as written at pin `28890e90…` under system-wide Go 1.27.4 at `/home/john/.local/go` — not the later self-contained go1.24.13 trimpath job. WALL-SEC 27, LOAD 0.18 → 2.42, glj 30092686 bytes, sha256 starts `ffb53ed3` (the published mail truncated the digest; `lanes/venue-bazel/W3D234-RECEIPTS.md` was not on a pushed branch, so the remaining hex is not recorded). Smoke `glojure v0.7.22`, exit 0. This digest is distinct from both the historical rehearsal `12bf3f5c…` and the canonical box blob `223b3805…`. Keep the canonical box blob as the reproducible artifact you fetch from this stand-in; treat the J result as the venue receipt row. Venue bytes are on J, not in this stand-in.
+- Venue receipt (J, 2:13 PM ET, DONE; full sha completed by W3-D-5): the ORIGINAL filed script ran as written at pin `28890e90…` under system-wide Go 1.27.4 at `/home/john/.local/go` — not the later self-contained go1.24.13 trimpath job. WALL-SEC 27, LOAD 0.18 → 2.42, glj 30092686 bytes, sha256 `ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89`. Smoke `glojure v0.7.22`, exit 0. W3-D-5 fetch-proof on J (3:53 PM ET): DIGEST-MATCH, SMOKE-OK. This digest is distinct from both the historical rehearsal `12bf3f5c…` and the canonical box blob `223b3805…`. Keep the canonical box blob as the reproducible artifact you fetch from this stand-in; treat the J result as the venue receipt row. Venue bytes remain on J, not in this stand-in.
 
 ## Endive (not a Wave 4 consumer above, but the other built sister)
 
 - Rehearsal digest `fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56` (178720 bytes) is on disk in the stand-in.
-- Venue digest `1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943` (194576 bytes) is recorded from the 12:42 PM ET J result; the bytes are on J, not on this box.
+- Venue digest `1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943` (194576 bytes) is recorded from the 12:42 PM ET J result. W3-D-5 fetch-proof on J (3:53 PM ET): DIGEST-MATCH, SMOKE-EXIT 64, `usage: vs-interp` — SMOKE-OK. The bytes remain on J, not on this box.
 - Smoke: `vs-interp` (no module) — exit 64, stderr starts `usage: vs-interp`.

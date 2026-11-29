@@ -1,0 +1,17 @@
+;; Stand-in action-cache entry. NOT a §3.3 build_keys action key.
+{:standin-action-key "aab877573d90b632f10e4090f952d9e36997b15b98b29417f368252161e4023a"
+ :sister    :glojure
+ :kind      :venue
+ :pin       "28890e905f38cb8f136e681b920b09abbc5ba1f2"
+ :command   "go build -o glj ./cmd/glj"
+ :go        "go1.27.4 at /home/john/.local/go"
+ :output    {:sha256 "ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89"
+              :cas-path "cas-standin/cas/ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89"
+              :blob-on-disk false
+              :size-bytes 30092686}
+ :wall-s    27
+ :smoke-exit 0
+ :trust-tier :team/local
+ :source "W3-D-3 venue build (2:13 PM ET, 520a4e4a); full sha256 completed by W3-D-5 (3:53 PM ET, 7774a73c29652edfdd7533e7487416bced9795f9)"
+ :key-material "standin-v1\ncommand=go build -o glj ./cmd/glj\nkind=venue\noutput=ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89\npin=28890e905f38cb8f136e681b920b09abbc5ba1f2\nsister=glojure\nsmoke_exit=0\nwall=27\n"
+}

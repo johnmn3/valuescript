@@ -59,6 +59,21 @@
                    :action-key-kind "stand-in (not a §3.3 build_keys key)"}
              :note "third distinct digest for the same pin; blob is on J, not on this box"}
  :mismatch-note "python.wasm contains build timestamps (Nov 29 2026, 12:31:25 from Py_GetBuildInfo / __DATE__ / __TIME__) and absolute paths (/tmp/w3d2-lpy-rehearsal/...). wasi.py can set SOURCE_DATE_EPOCH from git log, but this rebuild was from the official tarball (no git), and rebuild.sh does not pin SOURCE_DATE_EPOCH. SDK in the binary is wasi-sdk 24 / Clang 18.1.2-wasi-sdk — same series SOURCES names. The 2026-11-23 SOURCES digest is therefore not expected to match a later build in a different directory without a pinned epoch and path."
+ :venue-fetch-proof {:kind "venue"
+                     :job "W3-D-5"
+                     :status "PASS"
+                     :source "Coordinator reply — 2026-11-29 3:53 PM ET on toby/coordinator-updates @ 7774a73c29652edfdd7533e7487416bced9795f9"
+                     :script-exit 0
+                     :job-ok true
+                     :wall-s 0
+                     :loadavg {:start "1.14 0.59 0.29" :end "1.14 0.59 0.29"}
+                     :size-bytes 29338256
+                     :sha256 "9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7"
+                     :digest-match true
+                     :smoke {:exit 0 :result "printed 3.13.18 under wasmtime"}
+                     :smoke-ok true
+                     :clean-dir true
+                     :no-sources true}
  :fetch-proof {:kind "rehearsal"
                :when-et "2026-11-29 2:04:54 PM ET"
                :wall-s 0

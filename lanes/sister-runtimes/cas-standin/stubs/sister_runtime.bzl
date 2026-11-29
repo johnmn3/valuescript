@@ -65,10 +65,10 @@ SISTER_RUNTIMES = {
         "artifact_size": 28580370,
         "reproducible": True,
         "historical_rehearsal_digest": "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06",
-        # venue J, original filed script, Go 1.27.4; full digest not in the published mail
-        "venue_digest_prefix": "ffb53ed3",
+        # venue J, original filed script, Go 1.27.4; full digest from W3-D-5
+        "venue_digest": "ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89",
         "venue_size": 30092686,
-        "venue_digest_complete": False,
+        "venue_digest_complete": True,
         "smoke_command": "./glj --version",
         "smoke_expect": "glojure v0.7.22",
         "smoke_exit": 0,
