@@ -1,0 +1,391 @@
+# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+load("@rules_vs//vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "clojure.lang.AFn",
+    ns = "clojure.lang.AFn",
+    srcs = ["src/clojure/lang/AFn.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.PersistentVector",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.APersistentMap",
+    ns = "clojure.lang.APersistentMap",
+    srcs = ["src/clojure/lang/APersistentMap.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.AFn",
+        ":clojure.lang.PersistentArrayMap",
+        ":clojure.lang.PersistentHashMap",
+        ":clojure.lang.SeqIterator",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.APersistentSet",
+    ns = "clojure.lang.APersistentSet",
+    srcs = ["src/clojure/lang/APersistentSet.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.AFn",
+        ":clojure.lang.PersistentHashSet",
+        ":clojure.lang.SeqIterator",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.APersistentVector",
+    ns = "clojure.lang.APersistentVector",
+    srcs = ["src/clojure/lang/APersistentVector.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.AFn",
+        ":clojure.lang.PersistentVector",
+        ":clojure.lang.SeqIterator",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.ASeq",
+    ns = "clojure.lang.ASeq",
+    srcs = ["src/clojure/lang/ASeq.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.LazySeq",
+        ":clojure.lang.PersistentList",
+        ":clojure.lang.SeqIterator",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.ExceptionInfo",
+    ns = "clojure.lang.ExceptionInfo",
+    srcs = ["src/clojure/lang/ExceptionInfo.vs"],
+    deps = [
+        "//bazel/gen/src/java/lang:java.lang.Throwable",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.Keyword",
+    ns = "clojure.lang.Keyword",
+    srcs = ["src/clojure/lang/Keyword.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.Symbol",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.LazySeq",
+    ns = "clojure.lang.LazySeq",
+    srcs = ["src/clojure/lang/LazySeq.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.PersistentList",
+        ":clojure.lang.PersistentVector",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.LineNumberingPushbackReader",
+    ns = "clojure.lang.LineNumberingPushbackReader",
+    srcs = ["src/clojure/lang/LineNumberingPushbackReader.vs"],
+    deps = [
+        "//bazel/gen/src/java/io:java.io.LineNumberReader",
+        "//bazel/gen/src/java/io:java.io.PushbackReader",
+        "//bazel/gen/src/java/io:java.io.Reader",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.MapEntry",
+    ns = "clojure.lang.MapEntry",
+    srcs = ["src/clojure/lang/MapEntry.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.APersistentVector",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.Murmur3",
+    ns = "clojure.lang.Murmur3",
+    srcs = ["src/clojure/lang/Murmur3.vs"],
+    deps = [
+        "//bazel/gen/src/java/lang:java.lang.Double",
+        "//bazel/gen/src/java/lang:java.lang.Number",
+        "//bazel/gen/src/java/lang:java.lang.Object",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.PersistentArrayMap",
+    ns = "clojure.lang.PersistentArrayMap",
+    srcs = ["src/clojure/lang/PersistentArrayMap.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.PersistentVector",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.PersistentHashMap",
+    ns = "clojure.lang.PersistentHashMap",
+    srcs = ["src/clojure/lang/PersistentHashMap.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.PersistentArrayMap",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.PersistentHashSet",
+    ns = "clojure.lang.PersistentHashSet",
+    srcs = ["src/clojure/lang/PersistentHashSet.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.PersistentVector",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.PersistentList",
+    ns = "clojure.lang.PersistentList",
+    srcs = ["src/clojure/lang/PersistentList.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.PersistentVector",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.PersistentVector",
+    ns = "clojure.lang.PersistentVector",
+    srcs = ["src/clojure/lang/PersistentVector.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.RT",
+    ns = "clojure.lang.RT",
+    srcs = ["src/clojure/lang/RT.vs"],
+    deps = [
+        "//bazel/gen/src/java/lang:java.lang.Class",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.SeqIterator",
+    ns = "clojure.lang.SeqIterator",
+    srcs = ["src/clojure/lang/SeqIterator.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.Symbol",
+    ns = "clojure.lang.Symbol",
+    srcs = ["src/clojure/lang/Symbol.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.Util",
+    ns = "clojure.lang.Util",
+    srcs = ["src/clojure/lang/Util.vs"],
+    deps = [
+        "//bazel/gen/src/java/lang:java.lang.Double",
+        "//bazel/gen/src/java/lang:java.lang.Number",
+        "//bazel/gen/src/java/lang:java.lang.Object",
+        "//bazel/gen/src/vs:vs.interop",
+        ":clojure.lang.LazySeq",
+        ":clojure.lang.Murmur3",
+        ":clojure.lang.PersistentArrayMap",
+        ":clojure.lang.PersistentHashMap",
+        ":clojure.lang.PersistentHashSet",
+        ":clojure.lang.PersistentList",
+        ":clojure.lang.PersistentVector",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "clojure.lang.Var",
+    ns = "clojure.lang.Var",
+    srcs = ["src/clojure/lang/Var.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)

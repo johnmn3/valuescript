@@ -1,0 +1,416 @@
+# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+load("@rules_vs//vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "vs.toolchain.bake",
+    ns = "vs.toolchain.bake",
+    srcs = ["src/vs/toolchain/bake.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.file",
+        ":vs.toolchain.wasm",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.build-gen",
+    ns = "vs.toolchain.build-gen",
+    srcs = ["src/vs/toolchain/build_gen.vs"],
+    deps = [
+        ":vs.toolchain.session",
+        ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.build-model",
+    ns = "vs.toolchain.build-model",
+    srcs = ["src/vs/toolchain/build_model.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.cap",
+        ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.build-starlark",
+    ns = "vs.toolchain.build-starlark",
+    srcs = ["src/vs/toolchain/build_starlark.vs"],
+    deps = [
+        ":vs.toolchain.build-gen",
+        ":vs.toolchain.build-model",
+        ":vs.toolchain.session",
+        ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.bytes",
+    ns = "vs.toolchain.bytes",
+    srcs = ["src/vs/toolchain/bytes.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.callgraph",
+    ns = "vs.toolchain.callgraph",
+    srcs = ["src/vs/toolchain/callgraph.vs"],
+    deps = [":vs.toolchain.wasm"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.code",
+    ns = "vs.toolchain.code",
+    srcs = ["src/vs/toolchain/code.vs"],
+    deps = [
+        ":vs.toolchain.stream",
+        ":vs.toolchain.wasm",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.corpus",
+    ns = "vs.toolchain.corpus",
+    srcs = ["src/vs/toolchain/corpus.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.facts",
+    ns = "vs.toolchain.facts",
+    srcs = ["src/vs/toolchain/facts.vs"],
+    deps = [
+        ":vs.toolchain.callgraph",
+        ":vs.toolchain.wasm",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.image",
+    ns = "vs.toolchain.image",
+    srcs = ["src/vs/toolchain/image.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.toolchain.session",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.manifest",
+    ns = "vs.toolchain.manifest",
+    srcs = ["src/vs/toolchain/manifest.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.file",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.seal",
+        ":vs.toolchain.sha256",
+        ":vs.toolchain.stream",
+        ":vs.toolchain.symtab",
+        ":vs.toolchain.wasm",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.mintplan",
+    ns = "vs.toolchain.mintplan",
+    srcs = ["src/vs/toolchain/mintplan.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.file",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.text",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.records",
+    ns = "vs.toolchain.records",
+    srcs = ["src/vs/toolchain/records.vs"],
+    deps = [
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.sha256",
+        ":vs.toolchain.wasm",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.seal",
+    ns = "vs.toolchain.seal",
+    srcs = ["src/vs/toolchain/seal.vs"],
+    deps = [
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.wasm",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.served",
+    ns = "vs.toolchain.served",
+    srcs = ["src/vs/toolchain/served.vs"],
+    deps = [
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.records",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.serving",
+    ns = "vs.toolchain.serving",
+    srcs = ["src/vs/toolchain/serving.vs"],
+    deps = [
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.records",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.session",
+    ns = "vs.toolchain.session",
+    srcs = ["src/vs/toolchain/session.vs"],
+    deps = [
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.sha256",
+    ns = "vs.toolchain.sha256",
+    srcs = ["src/vs/toolchain/sha256.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.sourcemap",
+    ns = "vs.toolchain.sourcemap",
+    srcs = ["src/vs/toolchain/sourcemap.vs"],
+    deps = [
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.wasm",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.stream",
+    ns = "vs.toolchain.stream",
+    srcs = ["src/vs/toolchain/stream.vs"],
+    deps = [":vs.toolchain.wasm"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.symtab",
+    ns = "vs.toolchain.symtab",
+    srcs = ["src/vs/toolchain/symtab.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.text",
+    ns = "vs.toolchain.text",
+    srcs = ["src/vs/toolchain/text.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.validate",
+    ns = "vs.toolchain.validate",
+    srcs = ["src/vs/toolchain/validate.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.wasm",
+    ns = "vs.toolchain.wasm",
+    srcs = ["src/vs/toolchain/wasm.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)

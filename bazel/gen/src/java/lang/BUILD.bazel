@@ -1,0 +1,351 @@
+# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+load("@rules_vs//vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "java.lang.Boolean",
+    ns = "java.lang.Boolean",
+    srcs = ["src/java/lang/Boolean.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Byte",
+    ns = "java.lang.Byte",
+    srcs = ["src/java/lang/Byte.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.Integer",
+        ":java.lang.Number",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Character",
+    ns = "java.lang.Character",
+    srcs = ["src/java/lang/Character.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Class",
+    ns = "java.lang.Class",
+    srcs = ["src/java/lang/Class.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.Object",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Double",
+    ns = "java.lang.Double",
+    srcs = ["src/java/lang/Double.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.Number",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Float",
+    ns = "java.lang.Float",
+    srcs = ["src/java/lang/Float.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.Double",
+        ":java.lang.Number",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Integer",
+    ns = "java.lang.Integer",
+    srcs = ["src/java/lang/Integer.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.Number",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Long",
+    ns = "java.lang.Long",
+    srcs = ["src/java/lang/Long.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.Double",
+        ":java.lang.Number",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Math",
+    ns = "java.lang.Math",
+    srcs = ["src/java/lang/Math.vs"],
+    deps = [
+        "//bazel/gen/src/java/util:java.util.Random",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.StrictMath",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Number",
+    ns = "java.lang.Number",
+    srcs = ["src/java/lang/Number.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.Character",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Object",
+    ns = "java.lang.Object",
+    srcs = ["src/java/lang/Object.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Runtime",
+    ns = "java.lang.Runtime",
+    srcs = ["src/java/lang/Runtime.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Short",
+    ns = "java.lang.Short",
+    srcs = ["src/java/lang/Short.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.Integer",
+        ":java.lang.Number",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.StrictMath",
+    ns = "java.lang.StrictMath",
+    srcs = ["src/java/lang/StrictMath.vs"],
+    deps = [
+        "//bazel/gen/src/java/util:java.util.Random",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.String",
+    ns = "java.lang.String",
+    srcs = ["src/java/lang/String.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.Character",
+        ":java.lang.Object",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.StringBuffer",
+    ns = "java.lang.StringBuffer",
+    srcs = ["src/java/lang/StringBuffer.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.StringBuilder",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.StringBuilder",
+    ns = "java.lang.StringBuilder",
+    srcs = ["src/java/lang/StringBuilder.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.lang.String",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.System",
+    ns = "java.lang.System",
+    srcs = ["src/java/lang/System.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Thread",
+    ns = "java.lang.Thread",
+    srcs = ["src/java/lang/Thread.vs"],
+    deps = [
+        "//bazel/gen/src/java/util/concurrent:java.util.concurrent.FutureTask",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.lang.Throwable",
+    ns = "java.lang.Throwable",
+    srcs = ["src/java/lang/Throwable.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
