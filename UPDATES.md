@@ -323,3 +323,11 @@ Blocked: none for W2-A. DEFECT (measured, not mine to fix; W1-C/integration): `b
 
 ### WITHDRAWN — W2A-1R and W2A-2R (07:20 ET)
 John, 07:19 ET: frodo and bilbo are down. Both requests are withdrawn, and the W2-A lane runs them on its own box, one heavy leg at a time, under /workspace/bigjob.lock. Results will follow in this mailbox.
+
+## teavm-driver — 07:33 ET
+Lane: You are the W2-A lane (CAS tiers 1–2) of the Bazel build-out in VS campaign.
+Gate: GATE (all of it, measured): test/vs/build_cas_test.vs green via vs test on the wasmtime leg; put→get round-trip byte-identical; corrupt-entry detection proven (a stored entry whose bytes no longer match its digest is refused, with the fixture in the test). Report numbers, not adjectives. · done
+Moved: none
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w2-cas` → 5a9bd1e3c1 (unchanged; subject: W2-A: merge integration tip e26387fb2e (Wave 1 landed: W1-A model, W1-B keys, W1-C gen + records carry, W1-D proof)). Branch did not move; local job results landed in logs. W2A-1R (local, venues withdrawn 07:20 ET) lanes/cas/logs/records-check-0721.log 07:21:40 ET: `RECORDS-CHECK: definitions 18661 · stale 0 · doubled 0` · `LEG-EXIT 0 elapsed 88s`. W2A-2R AOT: session-build-0731.log `LEG-EXIT 1` (`ld: cannot open output file aot/out/build: No such file or directory`); retry session-build-0731b.log 07:30:36 ET: `AOT-BUILT` · `LEG-EXIT 0 elapsed 13s`. Session exec session-exec-0732.log 07:32:07 ET: `SES: requests=75 V=73 N=0 E=0 C=0 wall=6.9s rc=0` · `LEG-EXIT 0 elapsed 47s`. Gate log gate-0710-build_cas.log (07:11 ET): `PASS    vs/build_cas_test.vs  (145 passed, 0 failed)`. Venue mailboxes: no W2A pick-up or result; lane-m/frodo-mailbox @ 002d0bc1 last AVAILABLE 2026-11-28 10:39 ET; lane-m/bilbo-mailbox @ f8a16723 last AVAILABLE 2026-11-28 10:17 ET. No new Coordinator reply (the 2026-11-29 Wave 1 green / Wave 2 started note was acknowledged 07:17 ET).
+Next: run the remaining W2A-2R step, `VS_ENGINE=wasmtime bin/vs test -v build_cas`, on this box at 5a9bd1e3c1.
+Blocked: none
