@@ -1,0 +1,12 @@
+;; caps.modules.edn — the miniature's built leg modules, {label {sister "path relative to this dir"}}.
+;; :vs   — REAL: `VS_LIB_ROOTS=src bin/vs compile src/mini/<ns> -o out/vs/<ns>.wasm` (build outputs, not
+;;         committed; ~1.8 MB each; their sha256 is recorded in caps.proof.edn).
+;; other — FIXTURE-STATED stand-ins written by test-fixtures/caps-drift/make-fixtures.vs (legs/*.wasm):
+;;         minimal valid modules whose imports are each leg's stated crossing surface.
+{"//src/mini:mini.core" {:vs "out/vs/mini.core.wasm"
+                         :clj "legs/mini.core.clj.wasm"
+                         :lpy "legs/mini.core.lpy.wasm"
+                         :glj "legs/mini.core.glj.wasm"
+                         :jank "legs/mini.core.jank.wasm"}
+ "//src/mini:mini.app" {:vs "out/vs/mini.app.wasm"}
+ "//src/mini:mini.unused" {:vs "out/vs/mini.unused.wasm"}}

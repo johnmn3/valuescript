@@ -1,0 +1,147 @@
+(ns build-drift-test
+  "W4-D (drift + budgets; Bazel build-out IMPL-PLAN §3.6, §4.1 negative gates): the drift rule
+   (vs.toolchain.build-proof/check-drift!, package-leg!) and the two D2 budget shapes
+   (vs.toolchain.build-model/check-analysis-budgets! for libraries, lock-caps-problems for programs),
+   each asserted as its expected ex-info / failure shape.
+   The module is the tree's own WASI program fixture hello.wasm; the DOCTORED module is hello.wasm with
+   one extra import spliced into its import section (wasi:http/outgoing-handler@0.2.0 · handle), so its
+   proven set exceeds the inferred set by exactly one capability. Inferred / budget / lock sets are
+   hand-stated in the §3.6 shape {label {sister #{…}}} — no Layer-1 tagger output is in the base."
+  (:require [clojure.string :as str]
+            [clojure.test :refer [deftest is testing]]
+            [vs.toolchain.bytes :as b]
+            [vs.toolchain.wasm :as wasm]
+            [vs.toolchain.build-model :as model]
+            [vs.toolchain.build-proof :as proof]))
+
+(b/init-bytes!)
+
+(defn- fixture [f]
+  (try (slurp (str "vs/toolchain/fixtures/" f))
+       (catch Exception e (slurp (str "toolchain/fixtures/" f)))))
+
+(defn- u-str [v] (b/bytes-of-ints v))
+
+(defn- splice-import
+  "the module s with one more func import appended to its import section (the build_proof suite's splice)"
+  [s module name]
+  (let [m (wasm/parse s)
+        sec (first (filter (fn [x] (= 2 (first x))) (:sections m)))
+        cstart (nth sec 1) cend (nth sec 2) hdr (nth sec 3)
+        cnt (wasm/uleb s cstart)
+        entry (b/join-bytes [(b/byte-str (count module)) module (b/byte-str (count name)) name
+                             (b/byte-str 0) (b/byte-str 0)])
+        content (b/join-bytes [(u-str (wasm/enc-u (+ cnt 1))) (subs s (wasm/leb-end s cstart) cend) entry])]
+    (b/join-bytes [(subs s 0 hdr) (b/byte-str 2) (u-str (wasm/enc-u (count content))) content
+                   (subs s cend)])))
+
+(def hello-proven
+  #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stdin" "wasi:cli/stdout"
+    "wasi:cli/stderr" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+    "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"})
+
+(defn- thrown [f] (try (f) nil (catch Exception e e)))
+
+(deftest drift-holds-and-reports-headroom
+  (let [p (proof/prove-module (fixture "hello.wasm"))]
+    (testing "proven ⊆ inferred: no violation; the inferred names nothing proved are headroom"
+      (let [d (proof/check-drift! "//fx:hello" :vs p (conj hello-proven "wasi:random/random"))]
+        (is (= [] (:violations d)))
+        (is (= ["wasi:random/random"] (:headroom d)))))
+    (testing "inferred = proven exactly: no headroom"
+      (is (= [] (:headroom (proof/drift p hello-proven)))))))
+
+(deftest doctored-module-fails-the-build
+  (let [doctored (splice-import (fixture "hello.wasm") "wasi:http/outgoing-handler@0.2.0" "handle")
+        p (proof/prove-module doctored)]
+    (testing "the doctored module proves exactly one capability beyond hello's"
+      (is (= (conj hello-proven "wasi:http/outgoing-handler") (:proven p))))
+    (testing "check-drift! fails naming the capability and the import that proved it"
+      (let [e (thrown (fn [] (proof/check-drift! "//fx:hello" :vs p hello-proven)))
+            d (ex-data e)]
+        (is (some? e))
+        (is (= :build-proof/drift (:type d)))
+        (is (= "wasi:http/outgoing-handler" (:capability d)))
+        (is (= "wasi:http/outgoing-handler@0.2.0/handle" (:import d)))
+        (is (str/includes? (ex-message e) "wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle)"))))
+    (testing "the packaging step refuses the doctored module the same way"
+      (let [e (thrown (fn [] (proof/package-leg! {:label "//fx:hello" :leg :vs :bytes doctored
+                                                   :inferred hello-proven})))]
+        (is (= :build-proof/drift (:type (ex-data e))))
+        (is (= "wasi:http/outgoing-handler" (:capability (ex-data e))))))
+    (testing "the un-doctored module packages: the proven set is what ships"
+      (let [r (proof/package-leg! {:label "//fx:hello" :leg :vs :bytes (fixture "hello.wasm")
+                                   :inferred hello-proven})]
+        (is (= hello-proven (:proven r)))
+        (is (= [] (:headroom r)))))))
+
+(def lib-config
+  {:bazel/version 1 :module {:name "fx" :version "0.0.1"}
+   :sisters {:vs {:runtime :wasmtime}}
+   :targets [{:label "//fx:lib" :caps {:vs #{"wasi:cli/stdout" "wasi:cli/stderr"}}}
+             {:label "//fx:prog" :kind :program :caps {:vs #{"wasi:cli/stdout"}}}]})
+
+(deftest library-over-budget-is-a-compile-error
+  (testing "the config validates (:kind is a known shape)"
+    (is (= lib-config (model/validate lib-config))))
+  (testing "D2 library shape: inferred past budget hard-errors at ANALYSIS, naming the capability"
+    (let [e (thrown (fn [] (model/check-analysis-budgets!
+                            lib-config {"//fx:lib" {:vs #{"wasi:cli/stdout" "wasi:sockets/tcp"}}})))
+          d (ex-data e)]
+      (is (= :build-model/over-budget (:type d)))
+      (is (= :analysis (:phase d)))
+      (is (= "wasi:sockets/tcp" (:capability d)))
+      (is (str/includes? (ex-message e) "compile error: library //fx:lib leg :vs infers wasi:sockets/tcp"))))
+  (testing "within budget: passes"
+    (is (some? (model/check-analysis-budgets! lib-config {"//fx:lib" {:vs #{"wasi:cli/stdout"}}}))))
+  (testing "Layer-2 re-check at packaging: a proven set past a library budget fails there too"
+    (let [e (thrown (fn [] (proof/package-leg! {:label "//fx:lib" :leg :vs :bytes (fixture "hello.wasm")
+                                                 :inferred hello-proven
+                                                 :budget #{"wasi:cli/stdout" "wasi:cli/stderr"}})))
+          d (ex-data e)]
+      (is (= :build-proof/over-budget (:type d)))
+      (is (= :proof (:phase d)))
+      (is (= "wasi:cli/environment" (:capability d)))
+      (is (= "wasi_snapshot_preview1/args_sizes_get" (:import d))))))
+
+(deftest program-over-budget-is-a-lockfile-gate
+  (let [widened {"//fx:prog" {:vs #{"wasi:cli/stdout" "wasi:sockets/tcp"}}}]
+    (testing "D2 program shape: NOT a compile error at analysis"
+      (is (= widened (model/check-analysis-budgets! lib-config widened))))
+    (testing "not a packaging error either: the program packages and its proven set ships"
+      (is (= hello-proven
+             (:proven (proof/package-leg! {:label "//fx:prog" :leg :vs :bytes (fixture "hello.wasm")
+                                           :inferred hello-proven :budget #{"wasi:cli/stdout"}
+                                           :kind :program})))))
+    (testing "the lockfile gate fails, naming the capability past the program's budget"
+      (is (= [{:label "//fx:prog" :leg :vs :capability "wasi:sockets/tcp" :problem :program-over-budget}]
+             (model/lock-caps-problems lib-config widened))))
+    (testing "a program within budget passes the gate; a library's lock set is not this gate's"
+      (is (= [] (model/lock-caps-problems lib-config {"//fx:prog" {:vs #{"wasi:cli/stdout"}}
+                                                      "//fx:lib" {:vs #{"wasi:cli/stdout"}}}))))
+    (testing "an unknown name in a lock :caps is a problem whatever the kind"
+      (is (= :unknown-capability
+             (:problem (first (model/lock-caps-problems lib-config {"//fx:lib" {:vs #{"acme:track"}}}))))))
+    (testing "caps-diff names the widening"
+      (is (= {:added [{:label "//fx:prog" :leg :vs :capability "wasi:sockets/tcp"}] :removed []}
+             (model/caps-diff {"//fx:prog" {:vs #{"wasi:cli/stdout"}}} widened))))))
+
+(deftest lock-caps-round-trip
+  (let [manifest {"//fx:lib" {:vs {:proven #{"wasi:cli/stdout"} :headroom #{"wasi:cli/stderr"}}}}
+        lock (model/lock-with-caps {:caps {} :generated-digest "00" :resolved {} :targets {}} manifest)
+        text (model/lock->text lock)]
+    (testing "the proven set enters :caps; headroom enters the lock census"
+      (is (= {"//fx:lib" {:vs #{"wasi:cli/stdout"}}} (:caps lock)))
+      (is (= {:vs #{"wasi:cli/stderr"}} (get-in lock [:targets "//fx:lib" :headroom]))))
+    (testing "write -> read -> write is byte-identical, and the lock agrees with its manifest"
+      (is (= text (model/lock->text (model/read-lock text))))
+      (is (= [] (model/lock-manifest-problems (model/read-lock text) manifest))))
+    (testing "a lock whose :caps disagrees with the manifest is named"
+      (is (= :caps-mismatch
+             (:problem (first (model/lock-manifest-problems
+                               (assoc lock :caps {"//fx:lib" {:vs #{"wasi:cli/stderr"}}}) manifest))))))))
+
+(deftest bad-kind-is-a-schema-error
+  (is (= :build-model/bad-kind
+         (try (model/validate (assoc lib-config :targets [{:label "//fx:x" :kind :binary}])) nil
+              (catch Exception e (:type (ex-data e)))))))

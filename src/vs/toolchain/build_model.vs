@@ -21,6 +21,7 @@
                                       :deps not a sequence
      :build-model/bad-label           a label string that does not parse (parse-label)
      :build-model/bad-unit            :unit outside #{:ns :record :lib}
+     :build-model/bad-kind            :kind outside #{:library :program} (W4-D, D2)
      :build-model/bad-caps            :caps neither a set of strings nor a per-sister map
                                       of sets of strings
      :build-model/unknown-capability  a :caps name absent from vs.cap/capabilities — the
@@ -109,6 +110,12 @@
 
 (def ecosystems "The :deps ecosystems (§3.1)." #{:maven :pip :go :npm})
 
+(def target-kinds
+  "A target override's :kind (W4-D, D2): a :library (the default) hard-errors over budget at analysis and
+   again at packaging; a :program takes the lockfile gate instead (its :caps in bazel.lock.edn may not widen
+   past its declared budget)."
+  #{:library :program})
+
 (defn- check-cap-names
   [names where]
   (doseq [n names]
@@ -156,6 +163,10 @@
     (fail :build-model/bad-unit (str ":unit of " (:label t) " is " (pr-str (:unit t))
                                      " — expected one of :ns :record :lib")
           {:target t :unit (:unit t)}))
+  (when (and (contains? t :kind) (not (contains? target-kinds (:kind t))))
+    (fail :build-model/bad-kind (str ":kind of " (:label t) " is " (pr-str (:kind t))
+                                     " — expected :library or :program (D2: the two budget shapes)")
+          {:target t :kind (:kind t)}))
   (when (contains? t :caps)
     (check-caps (:caps t) (str "target " (:label t))))
   (when (contains? t :deps)
@@ -315,3 +326,126 @@
    :targets {}
    :caps {}
    :generated-digest (sha/hex census-text)})
+
+;; ── D2 budgets and the lockfile :caps (W4-D; IMPL-PLAN §3.1, §3.2, §3.6) ────────────────────
+;;
+;; A target's budget is its override's :caps: a flat set (every leg) or a per-sister map
+;; {sister #{…}} (a sister absent from the map declares no budget for that leg). Its kind is
+;; the override's :kind, :library by default. D2, kept as two distinct shapes:
+;;   · a LIBRARY whose Layer-1 inferred set exceeds its budget is a HARD COMPILE ERROR at
+;;     analysis (check-analysis-budgets!, :build-model/over-budget :phase :analysis), and is
+;;     re-checked at Layer 2 by build-proof/check-budget! at packaging;
+;;   · a PROGRAM is never a compile error: its gate is the lockfile — the proven :caps written
+;;     to bazel.lock.edn may not widen past its budget (lock-caps-problems, which
+;;     build-lock verify / caps-diff and check-build-lock run).
+;; Inferred and proven sets share the lockfile's own shape: {label {sister #{name …}}}.
+
+(defn- sorted-strs [xs] (vec (sort (map str xs))))
+
+(defn- by-str [xs] (sort-by str xs))
+
+(defn target-override
+  "the :targets override map for label in config, or nil"
+  [config label]
+  (first (filter (fn [t] (= label (:label t))) (:targets config))))
+
+(defn target-kind
+  "label's D2 kind in config: the override's :kind, else :library"
+  [config label]
+  (or (:kind (target-override config label)) :library))
+
+(defn leg-budget
+  "label's declared budget for leg (a sister keyword) in config, or nil when none is declared"
+  [config label leg]
+  (let [c (:caps (target-override config label))]
+    (cond (set? c) c
+          (map? c) (get c leg)
+          :else nil)))
+
+(defn check-analysis-budgets!
+  "Layer 1 (analysis) budget enforcement over inferred {label {sister #{…}}}: for every LIBRARY leg with a
+   declared budget, inferred ⊆ budget, else the HARD COMPILE ERROR — ex-info :build-model/over-budget with
+   {:phase :analysis :label :leg :capability (first name past the budget) :extra […] :budget […]}.
+   Programs are skipped here (their gate is the lockfile). Answers inferred."
+  [config inferred]
+  (doseq [label (by-str (keys inferred))
+          leg (by-str (keys (get inferred label)))]
+    (let [inf (get-in inferred [label leg])
+          b (leg-budget config label leg)]
+      (when (and (some? b) (not= :program (target-kind config label)))
+        (let [extra (sorted-strs (filter (fn [c] (not (contains? b c))) inf))]
+          (when (seq extra)
+            (fail :build-model/over-budget
+                  (str "compile error: library " label " leg " leg " infers " (str/join ", " extra)
+                       " outside its declared :caps budget " (pr-str (sorted-strs b))
+                       " — D2: a library over budget is a hard compile error")
+                  {:phase :analysis :label label :leg leg :capability (first extra)
+                   :extra extra :budget (sorted-strs b)}))))))
+  inferred)
+
+(defn lock-caps-problems
+  "the lockfile gate over lock-caps {label {sister #{…}}} (bazel.lock.edn's :caps): one problem row per
+   capability that (1) is not a vs.cap registry name — {:problem :unknown-capability}, or (2) sits in a
+   PROGRAM leg past its declared budget — {:problem :program-over-budget} (D2 program shape). Rows are
+   {:label :leg :capability :problem}, sorted. An empty vector is a pass."
+  [config lock-caps]
+  (vec
+   (for [label (by-str (keys lock-caps))
+         leg (by-str (keys (get lock-caps label)))
+         c (sorted-strs (get-in lock-caps [label leg]))
+         :let [b (leg-budget config label leg)
+               problem (cond (not (contains? cap/capabilities c)) :unknown-capability
+                             (and (= :program (target-kind config label)) (some? b)
+                                  (not (contains? b c))) :program-over-budget
+                             :else nil)]
+         :when problem]
+     {:label label :leg leg :capability c :problem problem})))
+
+(defn caps-diff
+  "old vs new lockfile :caps -> {:added [{:label :leg :capability}] :removed […]} (sorted): what a lock
+   change widens and narrows, the census CI reads for the D2 program gate"
+  [old-caps new-caps]
+  (let [rows (fn [a b]
+               (vec (for [label (by-str (keys b))
+                          leg (by-str (keys (get b label)))
+                          c (sorted-strs (get-in b [label leg]))
+                          :when (not (contains? (set (get-in a [label leg])) c))]
+                      {:label label :leg leg :capability c})))]
+    {:added (rows old-caps new-caps) :removed (rows new-caps old-caps)}))
+
+(defn manifest-caps
+  "a packaging proof manifest {label {sister {:proven #{…} :headroom #{…} …}}} -> its lockfile :caps
+   {label {sister #{proven …}}}: the proven set is what ships"
+  [manifest]
+  (into {} (map (fn [[label legs]]
+                  [label (into {} (map (fn [[leg row]] [leg (set (:proven row))]) legs))])
+                manifest)))
+
+(defn lock-with-caps
+  "lock with :caps replaced by the manifest's proven sets and each target's headroom recorded in the lock
+   census, :targets {label {:headroom {sister #{…}}}} (inferred ⊋ proven is headroom, not an error)"
+  [lock manifest]
+  (let [targets (reduce (fn [ts [label legs]]
+                          (assoc-in ts [label :headroom]
+                                    (into {} (map (fn [[leg row]] [leg (set (:headroom row))]) legs))))
+                        (or (:targets lock) {}) manifest)]
+    (assoc lock :caps (manifest-caps manifest) :targets targets)))
+
+(defn lock-manifest-problems
+  "bazel.lock.edn's :caps against the packaging manifest it was written from: one row per label/leg whose
+   lock set differs from the manifest's proven set, or that one side lacks. Rows {:label :leg :problem
+   :caps-mismatch|:missing-in-lock|:missing-in-manifest :lock […] :proven […]}; empty is a pass."
+  [lock manifest]
+  (let [lc (or (:caps lock) {})
+        mc (manifest-caps manifest)
+        labels (by-str (distinct (concat (keys lc) (keys mc))))]
+    (vec (for [label labels
+               leg (by-str (distinct (concat (keys (get lc label)) (keys (get mc label)))))
+               :let [l (get-in lc [label leg]) m (get-in mc [label leg])
+                     problem (cond (nil? l) :missing-in-lock
+                                   (nil? m) :missing-in-manifest
+                                   (not= (set l) (set m)) :caps-mismatch
+                                   :else nil)]
+               :when problem]
+           {:label label :leg leg :problem problem
+            :lock (sorted-strs (or l #{})) :proven (sorted-strs (or m #{}))}))))

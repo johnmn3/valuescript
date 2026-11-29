@@ -1,0 +1,41 @@
+;; bazel.vs.edn for the plan §4.2 miniature (test-fixtures/build/mini).
+;; Base: the W3 fixture's file (claude/bazel-w3-fixture @ 737114bf78, not yet on
+;; integration at this lane's base 9f2bdd2a26) plus W4-D's additions:
+;;   · per-sister :caps budgets (§3.1) on every target — D2 is enforced on them;
+;;   · :kind :program on mini.app (the app; D2's lockfile shape), libraries by default;
+;;   · the :glj (Glojure/Go) and :jank sisters on mini.core. Their keywords and every
+;;     non-:vs leg set are FIXTURE-STATED until W4-A/B/C land their taggers/rules.
+;; The jank leg has no tagger by design: its :caps entry IS its declared set (§3.6).
+;; :paths is the VS/Clojure-like source tree (mini.core, mini.app, mini.unused).
+;; The Java / Python / Go legs (java/mini/TimeFiles.java, py/mini_paths.py,
+;; go/minihttp/minihttp.go) sit beside src/.
+{:bazel/version 1
+ :module {:name "mini" :version "0.0.1"}
+ :paths ["src"]
+ :sisters {:vs {:runtime :wasmtime :version "45.0.1"}
+           :clj {:runtime :teavm :version "fixture"}
+           :lpy {:runtime :wasm-cpython :version "fixture"}
+           :glj {:runtime :glojure :version "fixture"}
+           :jank {:runtime :jank :version "fixture"}}
+ :targets [{:label "//src/mini:mini.core"
+            :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                         "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                         "wasi:io/streams" "wasi:random/random"}
+                   :clj #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock" "wasi:filesystem/preopens"
+                          "wasi:filesystem/types" "wasi:io/streams"}
+                   :lpy #{"wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"
+                          "wasi:io/streams"}
+                   :glj #{"wasi:http/incoming-handler" "wasi:http/types" "wasi:io/streams"}
+                   :jank #{"wasi:cli/stdout" "wasi:io/streams"}}}
+           {:label "//src/mini:mini.app" :sisters [:vs] :kind :program
+            :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                         "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                         "wasi:io/streams" "wasi:random/random"}}}
+           {:label "//src/mini:mini.unused" :sisters [:vs]
+            :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                         "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                         "wasi:io/streams" "wasi:random/random"}}}]
+ :cache {:instance "team/local"}}
