@@ -93,3 +93,11 @@ Moved: none. No new lane commits since a3818f1 on local proto branch prep (2026-
 Evidence: proto/evidence/harness-run1-real.log (unchanged): key_harness "targets 5 · present [spec engine-a] · absent [engine-b generator] · equal 0 · partial 5 · differ 0 · missing 0 · three-way OWED". claude/bazel-w1-keys still fa9ac424. toby/bazel-plan still 5334ddf6. No Wave-1-green signal.
 Next: under the light-prep hold (no Bazel), read vs.toolchain.build-keys on claude/bazel-w1-keys @ fa9ac424, swap rvs.spec-keys for it in the proto worker/harness, and re-run the key-equality harness.
 Blocked: none
+
+## compiled-hosts — 2026-11-29 00:02 ET
+Lane: W3-C PREP lane (rules_vs core) of the Bazel build-out in VS campaign
+Gate: worker prototype serves two WorkRequests from one process (pid evidence filed); rule prototype emits artifact + manifest stub on a fixture namespace; @deps bridge renders the fixture's deps; key-equality harness runs against §3.3-spec keys and reports the comparison shape (even if one side is still spec-derived, the harness output is real). · not done (worker, @deps render and harness are proven locally; the rule's Starlark has not run because Bazel is held)
+Moved: none. No new lane commits since a3818f1 on local proto branch prep (2026-11-28 21:52 ET; not pushed, no home until the §6 repo call).
+Evidence: proto/evidence/harness-run1-real.log (unchanged): key_harness "targets 5 · present [spec engine-a] · absent [engine-b generator] · equal 0 · partial 5 · differ 0 · missing 0 · three-way OWED". claude/bazel-w1-keys still fa9ac424. toby/bazel-plan still 5334ddf6. No Wave-1-green signal.
+Next: under the light-prep hold (no Bazel), read vs.toolchain.build-keys on claude/bazel-w1-keys @ fa9ac424, swap rvs.spec-keys for it in the proto worker/harness, and re-run the key-equality harness.
+Blocked: none
