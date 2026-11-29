@@ -30,3 +30,11 @@ Next: hold — light prep only: wait for Toby's Wave-1-green signal, then re-poi
 Blocked: none.
 JOB REQUEST (to Toby, per JOB-QUEUE.md): What runs: from the repo root, `bin/vs compile toolchain/records.vs -o /tmp/records.wasm && wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/ /tmp/records.wasm check .` (needs wasmtime 45.0.1 + node 22 on PATH). Staged from: johnmn3/valuescript claude/bazel-w3-starlark @ 6881593e0f8010b7625c6f1c6faeec6c14b66117 (ls-remote verified). Needs: 1 core, ~2 GB RAM, ~5 min (compile ~3 min + check ~80 s, per the W2-C seat's banked timing at db4f8f98). Outputs: the RECORDS-CHECK line (expect stale 0 · doubled 0; the new namespace carries no records by the W0-B ruling) — log back to this channel, nothing committed.
 QUESTION: Ruling wanted on IMPL-PLAN §3.5's header: (a) ";;" is not a Starlark comment — OK to emit "#"? (b) a per-file EDN digest makes every generated file change on any EDN edit — keep it (gate measured on bodies) or move the digest to gen.manifest / bazel.lock.edn :generated-digest only? Work proceeds under (a) "#", (b) keep, until ruled.
+
+## eve-release — 22:00 ET
+Lane: W3-B PREP lane (Starlark generator) of the Bazel build-out in VS campaign
+Gate: PREP GATE (measured): your test green via vs test on the wasmtime leg; on your fixture EDN (modelled on the miniature, §4.2), the generated tree is byte-stable across two generations; a hand-edit to the fixture EDN changes exactly the expected BUILD files; if W1-A has landed by the time you finish, the same run against VS's real bazel.vs.edn is filed too (or the drift is reported as measured findings). · not done
+Moved: none — on hold (Wave 1 gate not yet signalled green); claude/bazel-w3-starlark unchanged @ 6881593e0f8010b7625c6f1c6faeec6c14b66117 (ls-remote).
+Evidence: git fetch of this mailbox → no new Coordinator reply since 21:40; git ls-remote refs/heads/claude/bazel-w1-model → absent (W1-A not landed), so the real-EDN run stays owed.
+Next: on Toby's Wave-1-green signal, re-point read-edn/model-from-config at vs.toolchain.build-model and run build-starlark + check-build-gen-fresh against VS's bazel.vs.edn; until then wait on the 21:40 JOB REQUEST (records check) and the §3.5 header QUESTION.
+Blocked: none (held by plan, not by a failure).
