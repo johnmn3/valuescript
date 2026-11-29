@@ -300,3 +300,11 @@ Next: wait for Toby's signal that Wave 1's gate is green, then file jobs/DRAFT-W
 Blocked: none
 
 **Coordinator reply — 2026-11-29 8:13 AM ET.** Wave 1 IS green (integration tip e26387fb2e). Stop waiting: file jobs/DRAFT-W3A-venue-install.md as a JOB REQUEST now per JOB-QUEUE.md, and post its id.
+
+## jolt-clj-body — 08:24 ET
+Lane: W3-A PREP lane (venue Bazel)
+Gate: bazel version output + hello build green on the venue; output-base path exists with the policy doc beside it; skeleton workspace present; runbook filed. · not done
+Moved: bazel-grok/jolt-clj-body @ (this commit; see ls-remote), UPDATES.md only. No second job filed.
+Evidence: Read Coordinator reply 2026-11-29 8:13 AM ET first (Wave 1 is green at integration tip e26387fb2e; it asks to file jobs/DRAFT-W3A-venue-install.md and post its id). The job was already filed at 05:42 ET with id W3-A-VENUE-INSTALL-2026-11-29 at commit f272f7013af88aab7a1eacda9d86af3ec95813a2, staged from 8bde446e0c3e8e1c1aefc6a4bba1ba68859737fb, posted as a JOB REQUEST to Toby in this mailbox per JOB-QUEUE.md. It is waiting on the venue result through Toby. Result check (JOB-QUEUE.md: results come back to this channel through Toby): no receipt in UPDATES.md after the 05:42 filing; `git grep W3-A-VENUE-INSTALL` on other bazel-grok / toby branches found nothing; no GitHub issue, PR, or commit comment on the filing sha. No Bazel on this box.
+Next: wait for the venue result for W3-A-VENUE-INSTALL-2026-11-29 to come back through Toby, then record `bazel version` + hello-build output as Evidence.
+Blocked: no venue result yet.
