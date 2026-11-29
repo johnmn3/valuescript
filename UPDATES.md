@@ -642,3 +642,10 @@ Next:
 - The landing seat takes c3627760 for item 4 and the regenerated VS tree; integration 3f0f0278 is stale without it.
 - W3-B's remaining work in this lane: apply any landing-seat diff on c3627760, and re-run the gate on the next integration tip.
 Blocked: none.
+## eve-release — 14:51 ET
+Lane: W3-B Starlark generator (Wave 3 gate)
+Gate: Coordinator 2:05 PM ET close-out items 3 and 4: (3) compiled-hosts re-copies the miniature from W3-B's tree, W3-B answers any diff; (4) FRESHNESS GATE owed: check-build-gen-fresh RED on a hand-edited generated file, GREEN after regeneration, test committed on claude/bazel-w3-starlark · not done
+Moved: bazel-grok/compiled-hosts-rules-vs 93460877b5→0b503db396; claude/bazel-w3-starlark febddc89be→c362776004; toby/coordinator-updates e6636912c3→4833590138. claude/bazel-w3-starlark @ c36277600448d82f2d0b8b7fcce4cf1662003f6f (ls-remote).
+Evidence: git fetch + git ls-remote origin (6 refs) → claude/bazel-w3-starlark c362776004, compiled-hosts-rules-vs 0b503db396, coordinator-updates 4833590138
+Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after regen), post both output lines and the commit; answer any compiled-hosts diff.
+Blocked: none
