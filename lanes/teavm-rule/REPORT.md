@@ -93,9 +93,10 @@ Each of these would have made the venue job fail. Each is fixed in W4A-1 or on t
 Other notes:
 - The atom.broker clone must be sparse non-cone. Cone mode always writes root files, including CLAUDE.md. My first
   box clone was cone and was switched to non-cone before any build; the file was never opened. W4A-1 uses non-cone.
-- providers.bzl's TeavmRuntimeInfo `pin` doc example still says 8023e82a. The real pin attribute
-  (teavm/runtime/BUILD.bazel) is `johnmn3/atom.broker@0068983caef63043ecf2267944e05a2c00773754`. Only the doc text is
-  stale; behaviour is unaffected.
+- FIXED (doc text only): the `pin` doc example in providers.bzl's TeavmRuntimeInfo said `lane-m/teavm-c1-j6 @ 8023e82a…`.
+  It now says `lane-m/teavm-c1-j6-transferto @ 0068983c…`, matching the real pin attribute (teavm/runtime/BUILD.bazel:
+  `johnmn3/atom.broker@0068983caef63043ecf2267944e05a2c00773754`). Behaviour is unchanged. After the edit, buildifier
+  --mode=check --lint=warn was clean and check-build-gen-fresh.vs / gave PASS on both halves. No Bazel ran.
 - teavm-driver's commit 2b84b302b5 message says "50 JDK API rows". The table has 42 :api rows, 2 :findings and 14
   import attributions (teavm-driver's own correction, carried).
 

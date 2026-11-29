@@ -7,7 +7,7 @@ TeavmRuntimeInfo = provider(
     fields = {
         "classpath": "depset of File: the fork's module jars + the CLI classes + commons-cli",
         "version": "string: the fork version, e.g. 0.14.1-c1",
-        "pin": "string: repo@sha the runtime was built from (atom.broker lane-m/teavm-c1-j6 @ 8023e82a…)",
+        "pin": "string: repo@sha the runtime was built from (atom.broker lane-m/teavm-c1-j6-transferto @ 0068983c…)",
     },
 )
 
