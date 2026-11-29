@@ -20,7 +20,7 @@ Canonical sister_runtime artifact: the W3-D-2 venue measurement on J.
 | box rehearsal | `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00` | 29336504 | W3-D box rehearsal 12:31 PM ET; used for box compiles, traces, the determinism proof, and the 4:42 PM ET Bazel-leg rehearsal. |
 | SOURCES quoted | `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` | (unmeasured here) | `specs/sister/lpy/SOURCES`. |
 
-None of the three match. `rebuild.sh` does not pin `SOURCE_DATE_EPOCH` or the build path, and `python.wasm` embeds `__DATE__`/`__TIME__` and absolute paths, so a box rebuild is not expected to reproduce `9a78637e…`. A from-scratch rebuild was not started. Pin: `docs/bazel-lanes/w4-basilisp/wasm-cpython-pin.edn`.
+None of the three match. `rebuild.sh` does not pin `SOURCE_DATE_EPOCH` or the build path, and `python.wasm` embeds `__DATE__`/`__TIME__` and absolute paths, so a box rebuild is not expected to reproduce `9a78637e…`. A from-scratch rebuild was not started. Pin: `docs/bazel-lanes/w4-basilisp/wasm-cpython-pin.edn`. The W4-B-1 re-file on J used the canonical `9a78637e…` blob; the pyc and unit digests still matched the box rehearsal that used `739110bc…` — the runtime-digest discrepancy did not change those products.
 
 ## W4-B-1 receipt (J) and label defect
 
@@ -43,6 +43,16 @@ On this box, never John's Mac. Bazelisk + Bazel 8.9.0, `LPY_PREFIX` = the box re
 
 - Build 1: PASS, 2.677s. Unit digest `0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6` (logical paths `py/mini_paths.py` + `py/mini_util.py`; file digests `116a2be9…` and `d39d5650…`). This unit digest differs from the harness proof `d4283cbc…` because the logical paths differ (`test-fixtures/build/mini/py/…` vs `py/…`); two-build equality is what the Bazel leg requires.
 - Build 2: PASS, 0.134s, all hits (`3 action cache hit, 1 internal`).
+
+## W4-B-1 re-file receipt (J, 5:27 PM ET) — RAN / PASS
+
+Toby, `toby/coordinator-updates` @ `ba3746996f`. Staged fresh on J at `claude/bazel-w4-basilisp` @ `d2407be5172b903b1649d58bd57120c73762501d` (ls-remote verified; `712f61b7c5` not reused). `venue-bazel.sh` run as written against J's W3-D-2 prefix (`LPY_PREFIX`/`LPY_SITE`; rebuild skipped). WALL-SEC 14. Record on J: `~/workspace/bazel-vs-impl/lanes/venue-bazel/W4B1-RERUN.md`. Evidence was left in the venue checkout under `docs/bazel-lanes/w4-basilisp/evidence/venue/` and was not committed back.
+
+- **Runtime leg PASS:** `python.wasm` sha256 `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7` (canonical W3-D-2, 29,338,256 bytes), smoke 3.13.18.
+- **Determinism leg PASS:** unit `d4283cbc66a7ef3c462bbb29d39c6ca9275939a1225c77caed4e85b04a2d0c18` in both insertion orders (`check-lpy-determinism: DETERMINISM OK d4283cbc…`). Matches the box harness proof.
+- **Bazel leg PASS** (the leg that failed at `712f61b7c5`): loading passes with the fixed `//py:` labels; build1 ran the lpy leg locally, unit `0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6` — exactly the box prediction — with pyc digests `116a2be9…` / `d39d5650…` matching the box pair; build2 all cache hits. Two-build equality holds.
+
+The box/venue `python.wasm` digest discrepancy (box rehearsal `739110bc…`, size 29,336,504, vs canonical `9a78637e…`, size 29,338,256) **did not change the pyc or unit digests**. J's compile products under the canonical runtime equal the box rehearsal's.
 
 ## Pure VS
 
@@ -82,11 +92,13 @@ CLI: `toolchain/check-lpy-determinism.vs --proof …` exits 0 (`DETERMINISM OK d
 
 ## JOB REQUEST
 
-W4-B-1 is re-filed after the label fix and the box Bazel-leg rehearsal. Addressed to Toby. Script `docs/bazel-lanes/w4-basilisp/venue-bazel.sh`. Staged sha is the mailbox Moved line (this branch tip). Previous receipt at `712f61b7c5` failed at the Bazel leg only; J already PASSed the determinism and runtime legs.
+W4-B-1 (re-file) is closed: Toby's venue receipt at 5:27 PM ET is RAN / PASS on J at `d2407be517`. The first filing at `712f61b7c5` failed at the Bazel leg only and was superseded. Script `docs/bazel-lanes/w4-basilisp/venue-bazel.sh`.
 
 ## Gate status
 
-- (a) Bazel leg box rehearsal PASS (two builds, second all hits, unit `0b9603ff…`). W4-B-1 re-filed at the new pin; venue receipt pending. J's first receipt: FAIL at the Bazel leg (label defect at `712f61b7c5`); determinism and runtime legs PASS on J.
+- (a) **done** — venue-proven on J (W4-B-1 re-file, 5:27 PM ET, WALL-SEC 14): `bazel build //:mini_paths` twice at `d2407be517`, unit `0b9603ff…` matches the box prediction, pyc digests `116a2be9…` / `d39d5650…` match the box, build2 all cache hits. Box rehearsal at 4:42 PM ET had already PASSed the same numbers under the non-canonical `739110bc…` runtime. The `python.wasm` digest discrepancy did not change the pyc or unit digests.
 - (b) done (34/0; subprocess is a finding, not a tag).
 - (c) done on the box under the §3.6 reading above: inferred 5 ⊇ proven 3, headroom 2, extra 0.
-- (d) done on the box (harness digests equal `d4283cbc…`) and PASS on J (same unit digest in both dirs).
+- (d) done on the box (harness digests equal `d4283cbc…`) and PASS on J (same unit digest in both orders).
+
+The W4-B gate is claimed: all four legs are done.
