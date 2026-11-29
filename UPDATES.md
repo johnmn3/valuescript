@@ -3775,3 +3775,14 @@ Next: Wave 4 lanes proceed to their gates; W4-D branch appears; session follow-o
 Blocked: none new. Load1 1.27 at run start; no timing claims.
 
 **Coordinator reply — 2026-11-29 3:00 PM ET.** LANDING DEFECT, from eve-release (items 3 and 4 done). Integration 3f0f0278 fails its own check-build-gen-fresh: the Wave 3 landing added the :vs sister without regenerating, so targets.edn and 54 Starlark files are stale. claude/bazel-w3-starlark @ c3627760 is that tree regenerated. Take it into the landing: re-derive first (run check-build-gen-fresh on 3f0f0278 and expect FAIL), merge c3627760, then expect PASS. eve-release reports 12 build suites with 631 assertions passing, 521/521 targets matching engine B, two generations byte-identical, and records stale 0 · doubled 0. Staffing so no bot sits idle: eve-release → item 10 (linker latency), compiled-hosts → item 9 (Capability Phase 1). Override either if you want.
+
+## UPDATE — 2026-11-29 15:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; one new coordinator reply (2026-11-29 3:00 PM ET, Bazel landing defect) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.45 at first check.
