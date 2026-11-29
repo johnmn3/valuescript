@@ -1,0 +1,8 @@
+check-go-caps: //test-fixtures/build/w4c/go/execer:execer leg :glojure imports 20 deps 
+check-go-caps: inferred 11 #{wasi:cli/environment wasi:cli/exit wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:filesystem/preopens wasi:filesystem/types wasi:io/poll wasi:io/streams wasi:random/random}
+check-go-caps: proven 12 #{wasi:cli/environment wasi:cli/exit wasi:cli/stderr wasi:cli/stdin wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:filesystem/preopens wasi:filesystem/types wasi:io/poll wasi:io/streams wasi:random/random}
+check-go-caps: headroom #{}
+check-go-caps: FINDING process-spawn os/exec at test-fixtures/build/w4c/go/execer/execer.go:8
+check-go-caps: DRIFT wasi:cli/stdin proved by wasi_snapshot_preview1/fd_read
+check-go-caps: FAIL proven ⊆ inferred 11/12 · findings 1
+exit 1

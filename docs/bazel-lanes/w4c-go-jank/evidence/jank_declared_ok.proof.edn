@@ -1,0 +1,2 @@
+;; build-proof-leg — Layer-2 proven set + drift (IMPL-PLAN §3.6), generated; do not edit
+{:against #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"} :headroom #{"wasi:cli/environment"} :kind :declared :label "//:jank_declared_ok" :leg :jank :over [] :proven #{"wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"} :tagger :none}
