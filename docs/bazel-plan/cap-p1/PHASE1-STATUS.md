@@ -67,7 +67,7 @@ follow-up commits land on this branch.
 | # | Item | Plan | at 21d4afd3 | now |
 |---|---|---|---|---|
 | M1 | Carrier constructors are not public vars; instances enter only via Roots, a protocol method, or an attenuation wrapper | §2 | **partial.** `mint-*` fns are private. VS `deftype` still emits public `->Type` / `Type--vs-new` factories (programs must not call them). | |
-| M2 | Census greps for carrier constructor references outside `vs.host.*` as a gate | §2 (points at the §10 census) | **not done.** No grep tool or test existed at 21d4afd3. The full Phase 0 census is out of scope; this constructor grep is in the Phase 1 minting gate. | |
+| M2 | Census greps for carrier constructor references outside `vs.host.*` as a gate | §2 (points at the §10 census) | **not done.** No grep tool or test existed at 21d4afd3. The full Phase 0 census is out of scope; this constructor grep is in the Phase 1 minting gate. | **done.** `src/vs/toolchain/caps_ctor_check.vs` + CLI `tools/caps-ctor-check.vs` + path list `tools/caps-ctor-src-files.txt` + `test/vs/caps_ctor_gate_test.vs`. Grep is over `src/**/*.vs` only, outside `vs.host.*`. Patterns: arrow factory, positional ctor form, and vs-new factory; CDP `Network.enable` is not a hit. `VS_ENGINE=wasmtime bin/vs test -v 'caps_ctor_gate_test\.vs$'` → files=1 pass=1 fail=0, 103 assertions. CLI: `VS_ENGINE=wasmtime bin/vs tools/caps-ctor-check.vs` → `caps-ctor-check: clean files=526`. |
 
 ### §1.4 / §8.2 wiring beyond the three files
 
@@ -136,10 +136,18 @@ Walls:
 
 Carriers remain additive; nothing was re-routed. The §11 unchanged-green criterion is **not fully met** on this box. These failures look like the integration baseline on this machine, not a cap-p1 regression, but this seat did not re-run the same 119 files on a clean `ae99ee3df7` tree to prove that.
 
+## M2 run (2026-11-29 18:15 ET, America/New_York)
+
+The first census test attempts walled on `Unmatched delimiter: )` at col 84 because the last assertion had one extra close paren after `(pr-str (:hits r))`. The library and a tiny test compiled; the extra `)` was the unbalanced form. Fixed, then:
+
+- `VS_ENGINE=wasmtime bin/vs test -v 'caps_ctor_gate_test\.vs$'` → `VS-TEST: files=1 pass=1 fail=0 walled=0` (103 assertions)
+- `VS_ENGINE=wasmtime bin/vs tools/caps-ctor-check.vs` → `caps-ctor-check: clean files=526` (exit 0)
+
 ## Remaining work (from this checklist)
 
+
 1. Name the Phase 1 GATE (this document) — done at `0efe6d33131`.
-2. Constructor-grep gate over `src/` outside `vs.host.*` (M2, and M1 as far as the grep can enforce).
+2. Constructor-grep gate over `src/` outside `vs.host.*` (M2) — done; see M2 row.
 3. Implement the §1.4 shape once on the `vs.host` answer path; one error-shape conformance test per carrier (E1, T2).
 4. Wire `vs.host/check-world!` to `vs.host/served` (W1).
 5. Per-protocol conformance tests, both families, `vs.cap-test` pattern (T1).
