@@ -4,8 +4,8 @@ The lane was taken over from teavm-driver on the coordinator's 5:14 PM ET reply 
 W4A-1 filing was never pushed. This is the lane's one REPORT on the branch. Box detail is in BOX-GATES.md and
 box-logs/, the venue job is in job-requests/W4A-1.md, and the W4-D hand-off is in HANDOFF-W4-D.md.
 
-**Gate status: not done.** Legs (b) and (c) are green on the box, and the box re-runs them over the venue module.
-Legs (a) and (d) need host Bazel on the venue. They are pending venue receipt W4A-1 (section 6).
+**Gate status: DONE (venue-green).** All four legs are green on J in JOB W4A-1, receipt toby/coordinator-updates @
+fc007cc9a7e61a3b69a2cea2986931fb1247fa66 (5:45 PM ET; §6). The box evidence (§4) is kept as the reference.
 
 Gate (verbatim, brief of 2026-11-29 2:12 PM ET): GATE (measured, all four legs): (a) the miniature's Java dep
 (`test-fixtures/build/` — the tiny Java class using `java.time` + `java.nio.file`) builds to wasm under host Bazel
@@ -100,31 +100,44 @@ Other notes:
 - teavm-driver's commit 2b84b302b5 message says "50 JDK API rows". The table has 42 :api rows, 2 :findings and 14
   import attributions (teavm-driver's own correction, carried).
 
-## 6. PENDING VENUE RECEIPT — JOB W4A-1
-Filed 2026-11-29 5:30 PM ET: `lanes/teavm-rule/job-requests/W4A-1.md` @ eb5f50b0c2, staged at valuescript
-9f4429d023dc6287c8f9de42f0e06be0bca6b82a and atom.broker 0068983caef63043ecf2267944e05a2c00773754. Toby runs it on J. The
-lane does not wait on it. The last check found no receipt, on either toby/coordinator-updates (tip
-ba3746996f, 5:29 PM ET) or bazel-grok/cohost.
+## 6. VENUE RECEIPT — JOB W4A-1: RAN / PASS on J (folded 2026-11-29)
+Filed 2026-11-29 5:30 PM ET: `lanes/teavm-rule/job-requests/W4A-1.md` @ eb5f50b0c2183fef98641eb78420cc6c1f6565ce, staged
+at valuescript 9f4429d023dc6287c8f9de42f0e06be0bca6b82a and atom.broker 0068983caef63043ecf2267944e05a2c00773754.
+**Receipt:** toby/coordinator-updates @ fc007cc9a7e61a3b69a2cea2986931fb1247fa66. Committed 2026-11-29 5:47 PM ET; the
+receipt itself is dated 5:45 PM ET. Toby ran it on J exactly as filed. The full record is
+~/workspace/bazel-vs-impl/lanes/venue-bazel/W4A1-REPORT.md on Toby's seat (not on this box). The evidence is on J under
+the venue area at valuescript/bazel/rules_vs/docs/evidence/venue-w4a/. The numbers below are copied from the receipt
+text at fc007cc9a7.
 
-| receipt field (J fills it) | box reference | J |
+| receipt field | box reference (kept, §4) | J (W4A-1) |
 |---|---|---|
-| LOAD-START / LOAD-END | — | _pending_ |
-| FORK-WALL-SEC | 23 s (warm); W3-D-4 148 s on J | _pending_ |
-| runtime core / classlib / tools-core sha256 | 1a7dff0d… / 93024ff1… / b3453446… | _pending_ |
-| BUILD1-WALL-SEC / BUILD2-WALL-SEC | — | _pending_ |
-| (a) mini classes.wasm sha256, size (build1) | da4e62f8… 122,848 B | _pending_ |
-| (d) build1 vs build2: TWICE-EQUAL ×6 (mini + probe wasm/shim/caps) | equal ×3 runs | _pending_ |
-| BOX-EQUAL ×6 (wasm vs fixtures, .edn vs expected/) | — | _pending_ |
-| build1-again actions executed (expect 0) | — | _pending_ |
-| (b)+(c) teavm_gate.vs on the venue module | GATE PASS (b) (c) | _pending_ |
+| LOAD-START / LOAD-END | 3.52 → 6.67 (fork leg) | **0.64 → 2.11** |
+| total wall | — | **~367 s** |
+| FORK-WALL-SEC | 23 s (warm); W3-D-4 was 148 s on J | **43 s** |
+| runtime jars | 20 staged; core 1a7dff0d… / classlib 93024ff1… / tools-core b3453446… | **20 jars; the three pinned jars match exactly**: core 1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63, classlib 93024ff1b39d474efaddaab127ed49a83fbd0d9d3daab28aafa6c443ffa1b0cc, tools-core b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e |
+| BUILD1-WALL-SEC / BUILD2-WALL-SEC | — | **195 s / 24 s** (two fresh output bases) |
+| (a) under host Bazel | box harness only | **//:mini_java_teavm + @rules_vs//teavm/testdata/probe:probe built; both builds completed successfully, 18 total actions each** |
+| mini classes.wasm sha256, size | da4e62f8de42aca49fd49aec2aa7e484f3e1e979ba196dbbac082f9a9270f822, 122,848 B | **79a355237819057b697415def6f9a613a610f0a961d8227b73dde327d111d953, 122,857 B** |
+| probe classes.wasm sha256, size | 7e4901403cb0794fad81dcc6996868a377d8a6629c073dd67be473aa641a0f73, 124,454 B | **a675e0ba80f9969cce9a4f13488d0693ab9d17a962555786b354ced24f68c40f, 124,463 B** |
+| (d) build1 vs build2 | equal ×3 box runs | **TWICE-EQUAL ×6** (mini + probe: wasm, shim, caps) |
+| BOX-EQUAL / BOX-DIFF | — | **BOX-EQUAL ×4**: the shim and caps for mini and probe equal the checked-in expected/ exactly (mini shim 46f3087f5c8c130ea255b23eb66cbf00be25bb645ea1d6ef073306453e6efb99, caps 7ea8a0ac1d4feace99ac106e30000947f649f5ce82e26f03df406735729465cd; probe shim d984f1e369ad53e75db34dcaf4511a6468aa73579d83193a870092469a31ac0a, caps 9cb750a898f2f519301d59220b943825502a83e6772df5dbfdeabec3693ce936). **BOX-DIFF ×2**, classes.wasm only (+9 B each, compared with toolchain/fixtures/teavm-{timefiles,probe}.wasm) |
+| build1-again | — | **0 actions executed** (all cached, 0.371 s) |
+| (b)+(c) teavm_gate.vs on the venue-built module | GATE PASS (b) (c) | **GATE-B module-func-imports 24 index-crossing 24 missing 0 extra 0 unattributed 0 PASS; GATE-C proven = inferred, proven-not-inferred [] PASS; GATE PASS (b) (c)** |
 
-**Gate claim rule:** I claim the gate only when (a) and (d) are green on J and the J run of teavm_gate.vs is PASS.
-Bazel's javac (rules_java, remotejdk_21) is not the box's javac. A BOX-DIFF on the wasm combined with TWICE-EQUAL still
-counts as a valid (d). If that happens, expected/ and the fixtures get refreshed from J's bytes, and _TIER3_ADMITTED
-stays True. A TWICE-DIFF flips _TIER3_ADMITTED to False (tier-2-only, §7).
+**About the BOX-DIFF.** Bazel's javac (rules_java, remotejdk_21) is not the box's javac 21.0.13.1. The module grows by
+9 B, but the crossing surface is unchanged: the venue module has the same 24 function imports, the index is
+byte-equal, the caps are byte-equal, and proven = inferred. The filing's §5 names this case in advance: BOX-DIFF with
+TWICE-EQUAL is a valid (d). Determinism under Bazel is what (d) measures, and it holds across two fresh output bases.
+`_TIER3_ADMITTED` stays True. expected/ needs no refresh because the .edn files are BOX-EQUAL.
+toolchain/fixtures/*.wasm are box-javac bytes used as inputs by the box tests. They stay as they are and stay valid
+for those tests. J's bytes are on J (evidence/venue-w4a/), not on this box.
+
+**Claim rule outcome:** the rule was to claim only if (a) and (d) are green on J and J's teavm_gate.vs is PASS. On J:
+(a) built under host Bazel; (b) GATE-B PASS; (c) GATE-C PASS; (d) TWICE-EQUAL ×6. **All four legs are green on the
+venue, so the W4-A gate is claimed (mailbox bazel-grok/cohost).**
 
 ## 7. Waits on / consumed by
 - **W4-D** consumes `TeavmInfo.caps` and `TeavmInfo.shim_index` (HANDOFF-W4-D.md).
-- **W4A-1** (venue receipt): filed, not waited on.
+- **W4A-1** (venue receipt): RAN / PASS on J, folded in §6 (fc007cc9a7).
 - Wave 4 exit: the TeaVM leg sits in the same graph as the VS leg (examples/miniature has both vs_library targets
   under bazel/gen and //:mini_java_teavm).

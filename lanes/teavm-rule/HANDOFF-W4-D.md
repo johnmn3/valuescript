@@ -1,8 +1,8 @@
 # W4-A → W4-D hand-off: the TeaVM leg's inferred caps and shim index (seat cohost, 2026-11-29)
 
 Branch: `claude/bazel-w4-teavm-b` (johnmn3/valuescript). Everything named below is at 9f4429d023dc6287c8f9de42f0e06be0bca6b82a
-or later on that branch. Status: the box legs are green and the venue receipt is W4A-1 (pending; REPORT.md §6). The
-shapes below are stable. The digests are box digests, and J's will be appended when W4A-1 lands.
+or later on that branch. Status: the W4-A gate is venue-green (W4A-1 RAN / PASS on J; REPORT.md §6). The shapes below are stable. The digests are box
+digests; J’s are appended under §3.
 
 ## 1. What a teavm_library target exposes
 `load("@rules_vs//teavm:defs.bzl", "teavm_library")`. The providers are in `bazel/rules_vs/teavm/providers.bzl`.
@@ -48,6 +48,11 @@ Caps (`infer` + `{:label :leg :teavm}`). The real fixture's file, verbatim:
 |---|---|---|---|---|
 | examples/miniature `//:mini_java_teavm` (fixture TimeFiles) | da4e62f8de42aca49fd49aec2aa7e484f3e1e979ba196dbbac082f9a9270f822 (122,848 B) | 46f3087f5c8c130ea255b23eb66cbf00be25bb645ea1d6ef073306453e6efb99 | 7ea8a0ac1d4feace99ac106e30000947f649f5ce82e26f03df406735729465cd | {vsx:host, wasi:cli/stdout, wasi:clocks/wall-clock} |
 | `@rules_vs//teavm/testdata/probe:probe` | 7e4901403cb0794fad81dcc6996868a377d8a6629c073dd67be473aa641a0f73 (124,454 B) | d984f1e369ad53e75db34dcaf4511a6468aa73579d83193a870092469a31ac0a | 9cb750a898f2f519301d59220b943825502a83e6772df5dbfdeabec3693ce936 | same 3 |
+
+Venue (J, W4A-1, receipt toby/coordinator-updates @ fc007cc9a7e61a3b69a2cea2986931fb1247fa66): the shim and caps for both targets are
+**byte-equal** to the table above (BOX-EQUAL ×4). classes.wasm under Bazel is mini 79a355237819057b697415def6f9a613a610f0a961d8227b73dde327d111d953
+(122,857 B) and probe a675e0ba80f9969cce9a4f13488d0693ab9d17a962555786b354ced24f68c40f (124,463 B), TWICE-EQUAL across two output bases
+(Bazel’s javac; +9 B vs the box). GATE-B and GATE-C PASS on the venue module. `tier3` stays True.
 
 Checked-in references:
 - `bazel/rules_vs/examples/miniature/expected/mini_java_teavm.teavm.{shim,caps}.edn`
