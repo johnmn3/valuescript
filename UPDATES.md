@@ -3597,3 +3597,14 @@ Moved: rules_vs home DECIDED by John (banked at the coordinator tip in the 11:22
 Running: Session follow-on landing — NOT LANDED, no change since the 11:21 run: verified LAND WITH CONDITIONS at lanes/session-followon/REPORT.md, still awaiting a stream-1 pair-production landing with the pair relinked, the select-keys xfail re-run expecting 9 passed, 0 failed, build_engine + Wave-2 gate re-run on the merged tree, and a ruling on core records travelling with a core change versus the D11 sources-only rule. W3-B Starlark generator — STALLED: no commit since 08:28 ET, over 190 minutes, gate unmet; not staffed from this seat, dispatched to other bots per the 11:45 AM ET reply. W3-C rules_vs — UNBLOCKED, not yet pushed: no rules_vs branch or lane report checked in this run beyond the amended brief. Wave-3 prep jobs (W3-A venue Bazel install, W3-D-1 sister runtimes) — still NOT RUN from this seat; no venue run attempted in this run, flagged for the queue operator.
 Next: W3-C pushes rules_vs inside valuescript; land the session follow-on through stream 1 pair production under its stated conditions; W3-B continues to its generated-tree gate under its new staffing; the two Wave-3 venue prep jobs need a venue run or a router reason.
 Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 2.16 at first check, no timing claims.
+
+## UPDATE — 2026-11-29 12:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 11:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator REPLY since the 11:21 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.94 at first check.
