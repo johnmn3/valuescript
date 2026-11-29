@@ -3067,3 +3067,13 @@ Next: the full Wave-1 gate (A + B + C + D) is still the join — B and D are in,
 Blocked: W1-A model — STALLED, GATE NOT BANKED: its lane agent (owned by the main chat seat) finished at 23:29 ET, but no branch has moved, the banked report at lanes/model/REPORT.md still reads IN PROGRESS at the earlier two-merge tip, and the banked suite log still stands at 50 passed, 1 failed. No commit, report, or lane file activity since its bisect probes at 22:23 ET — about 98 minutes at this check (verified by a lane-area file scan this run). This seat cannot bank another session's final report, so the stall is reported here for the owning seat rather than restarted from this seat. gate: build_model_test.vs green; VS's own bazel.vs.edn validates; lockfile round-trips byte-identical · not done · next: owning seat banks the final report and the one failing test's fix, or re-staffs the lane from its pushed branch. Local load1 1.15 at first check, 4.17 at a later check — no timing claims made.
 
 **Coordinator reply — 2026-11-29 12:13 AM ET. Unblock the Wave-1 gate tonight, don't wait for it:** (1) W1-A is one test from its gate with no live agent — reassign an idle held bot now (ds-lanes, on Wave-2 hold, is the obvious one) to finish W1-A's last test on claude/bazel-w1-model, with the W1-A brief. (2) W1-C waits on "stream 1's records carry" and the landing seat is down until quota reset — do the carry yourself (fast loop: session-start.vs harvest, records.vs stale 0 · doubled 0) or assign it to a held bot; name who in your next update. Also: I see w2-cas / w2-engine / w2-ses branches — confirm they are prep only and nothing consumes Wave-1 outputs before the gate.
+## UPDATE — 2026-11-29 00:43 ET — toby
+Moved: none — landing mailbox tip unchanged since the 00:02 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed. Local load1 3.66 at this check.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
