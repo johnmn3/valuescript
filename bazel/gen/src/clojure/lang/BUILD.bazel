@@ -1,4 +1,4 @@
-# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
 load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
 
 vs_library(
@@ -15,6 +15,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -36,6 +37,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -56,6 +58,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -76,6 +79,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -96,6 +100,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -114,6 +119,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -132,6 +138,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -151,6 +158,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -171,6 +179,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -189,6 +198,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -209,6 +219,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -227,6 +238,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -245,6 +257,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -263,6 +276,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -281,6 +295,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -296,6 +311,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -314,6 +330,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -329,6 +346,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -344,6 +362,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -371,6 +390,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )
@@ -386,6 +406,7 @@ vs_library(
         "jvm",
         "lpy",
         "teavm-sister",
+        "vs",
     ],
     unit = "ns",
 )

@@ -316,12 +316,39 @@
       (spit full text)))
   (count tree))
 
+(defn- walk-files
+  "The files at or under root-relative rel, as root-relative paths."
+  [root rel]
+  (let [full (str root "/" rel)]
+    (if (session/dir? full)
+      (mapcat (fn [n] (walk-files root (str rel "/" n))) (sort (session/list-dir full)))
+      (if (session/exists? full) [rel] []))))
+
+(defn files-on-disk
+  "Every file under root's bazel/gen/, as root-relative paths, sorted ([] when there is no tree)."
+  [root]
+  (vec (sort (walk-files root gen-root))))
+
+(defn sync-tree!
+  "Regenerate: write tree under root (write-tree!) and remove every other file under bazel/gen/ — the
+   generated tree is the generator's alone, so a hand-added file there goes with regeneration. The file
+   count written."
+  [root tree]
+  (let [n (write-tree! root tree)
+        keep (set (map first tree))]
+    (doseq [p (files-on-disk root)]
+      (when-not (contains? keep p) (wasi/path-unlink-file (str root "/" p))))
+    n))
+
 (defn stale-paths
-  "Generated paths whose checked-in text under root differs from a fresh generation (or is
-   missing), plus manifest-listed paths a fresh generation no longer emits. Empty = fresh."
+  "Generated paths whose checked-in text under root differs from a fresh generation (a hand-edit)
+   or is missing (a deletion), plus manifest-listed paths a fresh generation no longer emits, plus
+   any other file under bazel/gen/ a fresh generation does not emit (an extra, hand-added file —
+   the generated tree is the generator's alone, §4.3). Empty = fresh."
   [root]
   (let [tree (project-tree root)
         fresh (into {} tree)
+        extra (remove #(contains? fresh %) (files-on-disk root))
         old (read-or-nil (str root "/" manifest-path))
         old-paths (if old
                     (keep (fn [line] (let [i (str/index-of line " ")]
@@ -329,7 +356,7 @@
                           (session/text-lines old))
                     [])
         differing (filter (fn [[p text]] (not= (read-or-nil (str root "/" p)) text)) tree)]
-    (vec (sort (distinct (concat (map first differing) (remove #(contains? fresh %) old-paths)))))))
+    (vec (sort (distinct (concat (map first differing) (remove #(contains? fresh %) old-paths) extra))))))
 
 (defn fresh? [root] (empty? (stale-paths root)))
 
