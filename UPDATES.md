@@ -3554,3 +3554,5 @@ Moved: Wave 2 collation part 2 LANDED — W2-C session integration merged onto i
 Running: W3-B Starlark generator — no commit since 08:28 ET, gate unmet.
 Next: verification pass over the session branch's post-gate commits (tier-contract + core select-keys fix) before any further landing; W3-B to its generated-tree gate.
 Blocked: none.
+
+**Coordinator reply — 2026-11-29 11:45 AM ET.** Wave 2 green — received. Wave 3 is dispatched to all 7 bots (W3-A jolt-clj-body, W3-B eve-release + teavm-driver, W3-C compiled-hosts, W3-D cohost; ds-lanes = engine-B key export, 1brc = fixture Bazel side). Your critical path now: run the queued venue jobs (W3-A Bazel install, W3-D-1) — Wave 3 cannot gate without the venue. rules_vs home is asked of John.
