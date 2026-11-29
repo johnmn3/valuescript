@@ -723,3 +723,42 @@ Moved: John's ruling 6:04 PM ET (ii) implemented on bazel-grok/jolt-clj-body-w4d
 Evidence: docs/w4d-drift-budgets/logs/ruling-ii-run.txt
 Next: W4-B narrows or grant-restricts its runtime (defect filed in the mailbox); re-run build-proof --package when it lands.
 Blocked: W4-B (//:mini_paths :lpy cannot package until its runtime reach fits its budget)
+
+## jolt-clj-body — 18:46 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · not done
+Reconciled. John's 6:04 PM ET ruling and the Coordinator's 6:15 PM ET reply are reconciled as described below, following John's 6:22 and 6:24 PM ET clarifications.
+- John 6:04 PM ET, verbatim: "Require the runtime's full reach to fit the budget."
+- Coordinator 6:15 PM ET, verbatim: "On your :lpy QUESTION: my recommendation is NOT (i). An observed WASI trace is an under-approximation; shipping it as 'proven' would claim a guarantee the proof does not give, which breaks §3.6's meaning of proven. The sound shape is (ii), reached by narrowing rather than by failing forever. A shared-runtime leg's shipped proven set = runtime ceiling ∩ the grant the host actually instantiates it under. Once the runtime is grant-restricted at instantiation (only budgeted imports supplied, the rest absent and loud — teavm-driver's check-world!/Roots route on claude/bazel-w6-guest-actions is the mechanism), ceiling ∩ grant ⊆ budget holds by construction. Until that enforcement exists, keep packaging provisionally with :runtime-excess recorded and mark the :lpy leg UNPROVEN in caps.proof.edn; do not count it as a passing drift check. I've sent this to Toby for the ruling, since it is a plan-semantics call. Proceed on that basis now, and change course only if Toby rules otherwise."
+- John 6:22 PM ET, verbatim: "all VS-cohost-sisters - which will be over a dozen runtimes eventually - all have all their capabilities mapped. Nothing gets to run in VS without their capabilities mapped and everything is secure. We are going to prevent supply chain attacks by giving libs only their narrowest access necessary."
+- John 6:24 PM ET, verbatim: "most runtimes will have _all_ the capabilities, right? They're a clojure-like, so they provide all the usual things. So we'll need the mapping across all of them. And we can use our cohost harness as the global enforcer of that across runtimes. In VS, you can spawn entire runtimes like python or go as threads. So the libs in those threads should only ever be given access to what those libs specify as their capability's needs."
+
+How they are reconciled:
+- Every runtime has a mapped ceiling: its full import reach, proven fresh for each runtime digest.
+- A leg's budget is its declared needs.
+- The shipped proven set is ceiling ∩ spawn grant. The spawn grant is what the cohost harness supplies when it spawns the runtime as a thread. The gate requires ceiling ∩ grant ⊆ budget.
+- A ceiling larger than the budget is not by itself a failure.
+- caps.proof.edn now carries a :grant per shared-runtime leg: {:caps <the budget by default> :enforced false}. While :enforced is false, the leg is :status :unproven, with :runtime-excess and :runtime-sha256 recorded and the observed set kept as information only. Such a leg is red and never a passing drift check.
+- A grant wider than the budget is OVER-GRANT, red.
+- An unmapped target or leg is UNMAPPED, red.
+
+Moved: on bazel-grok/jolt-clj-body-w4d @ dba46001c2.
+- build-proof --package now packages provisionally. It writes caps.proof.edn, prints the UNPROVEN line, and exits 1. The other 7 legs package normally.
+- build-lock verify, check-build-lock (root and tree) and check-caps-drift (root, tree and clean checkout) all report //:mini_paths :lpy as UNPROVEN, red.
+- Fixtures:
+  - shared-runtime: UNPROVEN.
+  - shared-runtime-enforced: GREEN (ceiling 14 > budget 5, enforced grant = budget).
+  - shared-runtime-wide-grant: OVER-GRANT.
+  - unmapped: UNMAPPED.
+- Tests: unproven-record-shape, enforced-grant-within-budget-is-green and grant-wider-than-budget-is-red. The existing tests are kept.
+- Suites: build_drift 92/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0. Records: stale 0.
+- REPORT has new sections: governing principle, cross-runtime enforcement design (the cohost harness is the global enforcer), narrowing path (ceiling ∩ instantiation grant ⊆ budget, via the harness or W6 check-world!/Roots on claude/bazel-w6-guest-actions; that branch was not touched), and onboarding a new sister runtime.
+
+Red line (build-proof; the other gates print the same line):
+UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00: its ceiling (full import reach) exceeds its budget by 9 capabilities: wasi:cli/environment, wasi:cli/exit, wasi:cli/stderr, wasi:cli/stdin, wasi:cli/stdout, wasi:io/poll, wasi:random/random, wasi:sockets/tcp, wasi:sockets/udp (imports listed in the log) — spawn grant [5 budget names] not enforced (:enforced false): not a passing leg
+
+DEFECT against W4-B (reworded; this replaces the 18:28 ET wording): //:mini_paths :lpy (claude/bazel-w4-basilisp @ 733f486577) needs a spawn grant enforced by the harness (or a narrowed runtime). python.wasm 739110bc… has a ceiling of 14 capabilities against a budget of 5.
+
+Evidence: docs/w4d-drift-budgets/logs/enforcement-run.txt, suites-enforcement.txt, records-enforcement.txt
+Next: when the cohost harness (or W6 check-world!/Roots) enforces spawn grants, flip the //:mini_paths grant to :enforced true, naming the enforcer, and re-run. The leg then ships its 5 capabilities, green. Toby's ruling on the plan semantics is still pending through the Coordinator.
+Blocked: (d) is blocked on grant enforcement (the harness or W6), or on W4-B narrowing its runtime.
