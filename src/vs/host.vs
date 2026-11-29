@@ -62,6 +62,85 @@
     (throw (ex-info (str "no host serves op family " (pr-str family)) {:family family :host (host-name)})))
   nil)
 
+;; Host-op families that satisfy a required vs.host family (VS_HOST_OPS).
+;; :fs is served as :opfs on some frame hosts.
+(def -served-aliases
+  {:fs #{:fs :opfs}
+   :opfs #{:fs :opfs}
+   :net #{:net}
+   :fetch #{:fetch}
+   :http #{:http}
+   :timer #{:timer}
+   :random #{:random}
+   :kv #{:kv}
+   :idb #{:idb}
+   :sql #{:sql}
+   :worker #{:worker}
+   :prove #{:prove}})
+
+(defn- cap->host-family
+  "Map a required name (keyword family or registry string) to a VS_HOST_OPS family, or nil."
+  [x]
+  (cond (contains? -served-aliases x) x
+        (= x "wasi:filesystem/types") :fs
+        (= x "wasi:filesystem/preopens") :fs
+        (= x "wasi:sockets/network") :net
+        (= x "wasi:http/outgoing-handler") :fetch
+        (= x "wasi:http/incoming-handler") :http
+        (= x "wasi:clocks/wall-clock") :timer
+        (= x "wasi:clocks/monotonic-clock") :timer
+        (= x "wasi:random/random") :random
+        (= x "wasi:keyvalue/store") :kv
+        :else nil))
+
+(defn- served-ok?
+  [family served-ops]
+  (let [alts (or (get -served-aliases family) #{family})]
+    (boolean (some served-ops alts))))
+
+(defn- check-served!
+  "When the host has announced VS_HOST_OPS (served-ops non-empty), every
+   required family that maps to a host op must be in that set."
+  [required served-ops]
+  (when (seq served-ops)
+    (doseq [x required]
+      (let [fam (cap->host-family x)]
+        (when (and fam (not (served-ok? fam served-ops)))
+          (throw (ex-info
+                  (str "program requires " fam " — host serves " (pr-str served-ops))
+                  {:capability (or (and (string? x) x) (str fam))
+                   :interface (or (and (string? x) x) (str fam))
+                   :code "not-served"
+                   :required required
+                   :served-ops served-ops}))))))
+  nil)
+
+(defn check-world!
+  "Grant-restricted instantiation check (IMPL-PLAN section 8.2).
+   Compares the program's required families to the instantiation grant
+   (Roots, a grant map, or nil) and the host's announced VS_HOST_OPS.
+   The grant is an explicit argument so W4-D (jolt-clj-body) can call
+   this without first binding vs.cap/*roots*.
+
+   Arities:
+     (check-world! required grant) — served-ops defaults to (served)
+     (check-world! required grant served-ops) — all explicit
+     (check-world! required) — grant is the bound vs.cap/*roots*;
+       served-ops is (served). Convenience only; W4-D should pass grant."
+  ([required]
+   (require 'vs.cap)
+   (check-world! required (deref (ns-resolve 'vs.cap '*roots*)) (served)))
+  ([required grant]
+   (check-world! required grant (served)))
+  ([required grant served-ops]
+   (require 'vs.host.roots)
+   (let [as-roots (deref (ns-resolve 'vs.host.roots 'as-roots))
+         check (deref (ns-resolve 'vs.host.roots 'check-world!))
+         roots (as-roots grant)
+         have (check required roots served-ops)]
+     (check-served! required served-ops)
+     have)))
+
 ;; ── the frames ───────────────────────────────────────────────────────────────────────────────────────────────────
 (def -needs-escape #"[\x00-\x1f\"\\]")
 

@@ -74,7 +74,7 @@ follow-up commits land on this branch.
 | # | Item | Plan | at 21d4afd3 | now |
 |---|---|---|---|---|
 | E1 | Error shape implemented once in the host-bridge layer (`vs.host` answer path and the WASI arm path) | §1.4 | **not done** for the `vs.host` answer path (`value-of` still throws `ex-info` with only `{:answer m}`). The WASI *kernel* arm path is not touched (standing rule: do not change the kernel). WASI *carriers* already throw the §1.4 shape via a local `fail`. | |
-| W1 | `vs.host/check-world!` at instance start, comparing required families to `VS_HOST_OPS` + preopens / Roots | §8.2 | **not done.** The check lives at `vs.host.roots/check-world!` and must be passed a served-ops set by the caller. | |
+| W1 | `vs.host/check-world!` at instance start, comparing required families to `VS_HOST_OPS` + preopens / Roots | §8.2 | **not done.** The check lives at `vs.host.roots/check-world!` and must be passed a served-ops set by the caller. | **done.** `vs.host/check-world!` takes the instantiation grant as an explicit argument (Roots, a grant map, or nil) so W4-D can call it without binding `vs.cap/*roots*`. Served-ops defaults to `(served)` (`VS_HOST_OPS`). Non-empty served-ops is a runtime ceiling (`:opfs` satisfies `:fs`). `vs.host.roots/check-world!` gained a 3-arity `[required roots served-ops]`; 1- and 2-arity still use bound `*roots*`. `VS_ENGINE=wasmtime VS_TEST_TIMEOUT=180 bin/vs test -v 'host_check_world_test\.vs$\|host_roots_test\.vs$'` → files=2 pass=2 fail=0, 22+48 assertions. |
 | W2 | Required-families manifest baked into the program as a data literal at build time | §8.2 | **not done.** Tags/budgets are Phase 3. `check-world!` already accepts a set (keywords or registry names) so a later bake can pass it. | |
 | W3 | `vs.core/eval` containment (eval takes an env whose capability content is the roots the caller passes) | §8.2 | **not in Phase 1, and blocked from this seat.** It would change the core, which this lane must not touch. It is recorded here so it is not silently dropped; it is not a Phase 1 file (§11). | |
 
@@ -149,7 +149,7 @@ The first census test attempts walled on `Unmatched delimiter: )` at col 84 beca
 1. Name the Phase 1 GATE (this document) — done at `0efe6d33131`.
 2. Constructor-grep gate over `src/` outside `vs.host.*` (M2) — done; see M2 row.
 3. Implement the §1.4 shape once on the `vs.host` answer path; one error-shape conformance test per carrier (E1, T2).
-4. Wire `vs.host/check-world!` to `vs.host/served` (W1).
+4. Wire `vs.host/check-world!` to `vs.host/served` (W1) — done; grant is an explicit argument for W4-D.
 5. Per-protocol conformance tests, both families, `vs.cap-test` pattern (T1).
 6. Lower Family B (and A, where a handle names an arm/fd) to existing frames/arms, keeping the in-memory path for `vs test` (no host) (F3, F4).
 7. G1 was run and recorded; the unchanged-green criterion is not fully met on this box (109/5/5). W3 remains out of scope (core).
