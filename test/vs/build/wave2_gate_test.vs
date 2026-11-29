@@ -5,7 +5,7 @@
    parsing the log, not by inspecting engine or CAS state.
 
    Files:
-     test/vs/build/miniature-session.edn     — the scripted session (units, edit steps, :repl payloads)
+     test/vs/build/miniature-session.edn     — the scripted session (units, build steps, :repl payloads)
      test/vs/build/EXPECTED-action-log.txt   — exact run-1 log lines (the contract)
      test/vs/build/wave2_gate_test.vs        — this test
 
@@ -22,22 +22,30 @@
    vs.build-engine + a W2-A disk-tier, so a fresh session 2 is served from
    the CAS when :actions is empty. W2-C plugs in by rebinding `driver` to a
    map whose :run feeds the same script (or its :repl payloads) through
-   vs.session-hook (open, plan!, lookups, done!) and whose :log returns the
-   hook engine's full log rows (not the abbreviated ACT report lines). This
-   branch does not merge or edit W2-C sources; the hook is not required here.
+   vs.toolchain.repl-build / vs.session-hook (open!, plan, lookups, done!)
+   and whose :log returns the full log rows (not abbreviated ACT lines).
+   This branch does not merge or edit W2-C sources; the hook is not required here.
 
-   The EXPECTED keys are the published W2-B engine keys for this graph
-   (mini.core 54dd4395…, mini.app 82f95ed6…, after key-inputs included the unit's own digest).
+   The EXPECTED keys are the published engine B keys over the REAL fixture
+   files (Coordinator 12:20 ET): mini.core 685f3ee9…, mini.app 4df24fa7….
+   They require the real file unit-digests plus the VS-leg set-action fields
+   (see miniature-session.edn). The Wave-2 synthetic placeholders
+   \"core-1\"/\"app-1\" with nil :rule/:tool/:cmd (keys 54dd4395… / 82f95ed6…,
+   and the still-older 04ffeab2… / 54dd4395…) are not the fixture's keys.
    New namespace: no records."
   {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
             [vs.toolchain.build-cas :as cas]
+            [vs.toolchain.build-keys :as bk]
             [vs.toolchain.repl-build :as rb]))
 
 (def session-path "test/vs/build/miniature-session.edn")
 (def expected-path "test/vs/build/EXPECTED-action-log.txt")
 (def cas-root "/.vs-src-test/build-wave2-gate")
+
+(def want-core "685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379")
+(def want-app  "4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970")
 
 (defn- read-text
   "the file at p as a string, or nil if it is missing"
@@ -70,14 +78,47 @@
   []
   (read-string (read-text session-path)))
 
+(defn- file-unit-digest
+  "W1-B unit-digest of one source file's bytes"
+  [path]
+  (bk/unit-digest {:unit :ns :sister :vs :records [] :srcs [(bk/bytes-digest (read-text path))]}))
+
+(defn- file-src-digest
+  "bytes-digest of one source file"
+  [path]
+  (bk/bytes-digest (read-text path)))
+
+(defn- units-named
+  "the script units whose :id is in ids"
+  [script ids]
+  (let [want (set ids)]
+    (filterv (fn [u] (contains? want (:id u))) (:units script))))
+
+(defn- resolve-digests
+  "the :digests map for a step: either told, or unit-digest of each dirty unit's :source file"
+  [script step]
+  (if (= :from-file (:digests step))
+    (into {} (map (fn [u] [(:id u) (file-unit-digest (:source u))]) (units-named script (:dirty step))))
+    (or (:digests step) {})))
+
+(defn- resolve-src
+  "the :src map for a step: either told, or bytes-digest of each dirty unit's :source file"
+  [script step]
+  (if (= :from-file (:src step))
+    (into {} (map (fn [u] [(:source u) (file-src-digest (:source u))]) (units-named script (:dirty step))))
+    (or (:src step) {})))
+
 (defn- graph-from-script
-  "the W2-B unit graph for the script's :units (ids, kinds, starting digests, deps).
-   :source is recorded on the unit when present but is not part of the action key."
+  "the W2-B unit graph for the script's :units (ids, kinds, optional starting digests, deps, :action).
+   :source is recorded on the unit when present; the action key uses :action and the unit digest, not the path string
+   except as :cmd in :action."
   [script]
   (let [g (reduce (fn [g u]
                     (let [g (eng/add-unit g (:id u) (or (:kind u) :ns))
-                          g (if (:digest u) (eng/set-digest g (:id u) (:digest u)) g)]
-                      (if (:source u) (eng/set-source g (:id u) (:source u)) g)))
+                          g (if (:digest u) (eng/set-digest g (:id u) (:digest u)) g)
+                          g (if (:source u) (eng/set-source g (:id u) (:source u)) g)
+                          g (if (:action u) (eng/set-action g (:id u) (:action u)) g)]
+                      g))
                   (eng/empty-graph)
                   (:units script))]
     (reduce (fn [g u]
@@ -86,9 +127,9 @@
             (:units script))))
 
 (defn- apply-step
-  "graph after one :edit step (dirty set, told sources, told digests), then settle-plan at ms 0"
-  [g step]
-  (let [r (eng/edit g (set (:dirty step)) (or (:src step) {}) (or (:digests step) {}))]
+  "graph after one :edit/:build step (dirty set, sources, digests), then settle-plan at ms 0"
+  [g script step]
+  (let [r (eng/edit g (set (:dirty step)) (resolve-src script step) (resolve-digests script step))]
     (eng/settle-plan (:graph r) (:plan r) 0)))
 
 (def engine-driver
@@ -101,7 +142,7 @@
    :run (fn [session]
           (let [script (load-script)
                 g0 (assoc (graph-from-script script) :cas (:cas session))
-                g (reduce apply-step g0 (:steps script))]
+                g (reduce (fn [g step] (apply-step g script step)) g0 (:steps script))]
             (assoc session :log (:log g))))
    :log (fn [session] (:log session))})
 
@@ -147,8 +188,8 @@
       (is (= 2 (count parsed-exp)))
       (is (= 'mini.core (:label (nth parsed1 0))))
       (is (= 'mini.app (:label (nth parsed1 1))))
-      (is (= "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb" (:key (nth parsed1 0))))
-      (is (= "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0" (:key (nth parsed1 1))))
+      (is (= want-core (:key (nth parsed1 0))))
+      (is (= want-app (:key (nth parsed1 1))))
       (is (not (some (fn [e] (= 'mini.unused (:label e))) parsed1)))
       (is (not (clojure.string/includes? expected "mini.unused"))))
     (testing "run 2 is all cache hits, asserted by parsing the log, not internal state"
@@ -159,11 +200,14 @@
       (is (every? (fn [e] (or (= 1 (:tier e)) (= 2 (:tier e)))) parsed2))
       (is (not (some (fn [e] (= 'mini.unused (:label e))) parsed2)))
       (is (not (some (fn [e] (= :built (:outcome e))) parsed2))))
-    (testing "the leaf's own digest reaches its key (D2): the same edit told core-2 keys mini.core and mini.app anew"
+    (testing "a different told leaf digest re-keys mini.core and mini.app (own digest is in :inputs)"
       (let [s (load-script)
-            s2 (assoc s :steps [(assoc-in (first (:steps s)) [:digests (quote mini.core)] "core-2")])
+            step (assoc (first (:steps s)) :digests {'mini.core "core-2-synthetic" 'mini.app "app-1-synthetic"})
+            s2 (assoc s :steps [step])
+            g0 (assoc (graph-from-script s2) :cas (cas/disk-tier (str cas-root "-d2")))
+            g2 (reduce (fn [g st] (apply-step g s2 st)) g0 (:steps s2))
             k1 (mapv :key (:log1 r))
-            k2 (mapv :key (:log (rb/script-run! s2 {:cas (str cas-root "-d2")})))]
+            k2 (mapv :key (:log g2))]
         (rm-rf! (str cas-root "-d2"))
         (is (= 2 (count k2)))
         (is (not= (nth k1 0) (nth k2 0)))
