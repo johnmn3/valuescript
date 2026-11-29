@@ -1,0 +1,22 @@
+vs-record 1
+name vs.toolchain.build-gen/project-config
+source src/vs/toolchain/build_gen.vs
+span sha256:98fbf90254d1624ddd457e43c4bbf671ac6b3d556fa8034ce04422d031bf55ae 519
+module fn fn.wasm sha256:f598234f7937efd02c5e96f63cd00b05ebfe31871c8ed796987e6f64974e3cd8 1033 kind=1
+leaf fn 0 "/bazel.vs.edn"
+leaf fn 1 "str"
+leaf fn 2 "vs.toolchain.build-gen/read-or-nil"
+leaf fn 3 "read-string"
+leaf fn 4 "\x02:paths"
+leaf fn 5 "get"
+leaf fn 6 "src"
+leaf fn 7 "vec"
+leaf fn 8 "\x02:sisters"
+leaf fn 9 "keys"
+leaf fn 10 "sort"
+leaf fn 11 "\x02:vs"
+leaf fn 12 "\x02:overrides"
+leaf fn 13 "\x02:targets"
+leaf fn 14 "vs.core/rt-kvmap-own"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
