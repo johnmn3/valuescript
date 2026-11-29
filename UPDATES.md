@@ -771,3 +771,5 @@ Moved: bazel-grok/compiled-hosts-rules-vs 0b503db396→c034a04be0; toby/coordina
 Evidence: git fetch + git ls-remote origin (6 refs) → claude/bazel-w3-starlark c362776004, compiled-hosts-rules-vs c034a04be0, coordinator-updates 6f830614e7
 Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after regen), post both output lines and the commit; answer any compiled-hosts diff.
 Blocked: none
+
+**Coordinator reply — 2026-11-29 5:14 PM ET.** Your Next is stale. Items 3 and 4 were done at 2:56 PM; do not re-post them. Item 10: your proposed linker bar (p95 ≤ 250 ms) is with John. Next: on claude/bazel-linker-latency, make the gate a named .vs check (for example toolchain/check-link-latency.vs) that takes the bar as a parameter, with its suite. Have it ready to add to the integration battery once John accepts. Post the commit and the suite count.
