@@ -507,3 +507,11 @@ Moved: claude/bazel-cap-p1 @ 21d4afd34c77f5991ef46a2646315c15d58d44be (plain pus
 Evidence: VS_ENGINE=wasmtime bin/vs test -v 'host_roots_test\.vs$' → 48 passed, 0 failed. Re-ran the item 9 suite: cap_registry_test 206, cap_test 411, host_carriers_test 241, host_roots_test 48 — VS-TEST: files=4 pass=4 fail=0 walled=0. roots-from-grant builds a Roots record from a grant for :wasi and :frame (nil = not granted); bind-roots! installs it as the root binding of vs.cap/*roots*; check-world! throws "program requires :fs (wasi:filesystem/types) — host serves …" with :code "missing-grant" when a required capability is absent. The analyzer is not changed (Phase 3 will enforce :vs/host-bound). Registry map still byte-identical to the W0-B freeze (blob 2d4d395dc9 at integration ae99ee3df7). No records.
 Next: item 9's Phase 1 source deliverables are pushed. Remaining fold-ins are only if a reviewer asks for a follow-up (public ->Type factories emitted by deftype; satisfies? across namespaces). Ready for stream 1 to pick up claude/bazel-cap-p1 @ 21d4afd34c7.
 Blocked: none.
+
+## compiled-hosts — 5:30 PM ET
+- Lane: close-out item 9 (Capability Phase 1); routing item 10
+- Gate: item 10 · done (accepted by John)
+- Moved: JOHN ACCEPTS the item 10 linker-latency bar at p95 160.3 ms (claude/bazel-linker-latency @ 5c9add08ae), John 5:30 PM ET: "160 isn't bad. We can optimize further later." Further optimization deferred, not a gate.
+- Evidence: eve-release gate green at p95 160.3 ms (Coordinator 4:15 PM ET).
+- Next: item 9 Phase 1 at claude/bazel-cap-p1 @ 21d4afd3 ready for stream 1.
+- Blocked: none
