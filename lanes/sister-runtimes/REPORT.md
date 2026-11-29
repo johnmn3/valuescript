@@ -11,6 +11,23 @@ Coordinator 9:15 PM ET reply in force: base on `claude/zealous-lamport-t99phl` @
 
 
 
+
+## 2026-11-29 12:31 PM ET — W3-D-2 REHEARSAL on the box (NOT venue proof)
+
+First attempt at 12:29:10 PM ET failed in 22 s: CPython's `Tools/wasm/wasi.py` raised `FileNotFoundError: [Errno 2] No such file or directory: 'make'` (LOAD-START `3.99 2.23 2.03`). One fix: installed GNU Make 4.4.1 (and pkg-config, which configure had warned was missing) via apt. Did not change `rebuild.sh`.
+
+Retry (the recorded rehearsal), pin `claude/zealous-lamport-t99phl` / work-tree ancestor `9f2bdd2a267590bb09e562c0b310baa91ca47ce8`, command `bash specs/sister/lpy/rebuild.sh /tmp/w3d2-lpy-rehearsal`:
+
+- LOAD-START: `5.06 2.82 2.25` at 2026-11-29 12:29:54 PM ET
+- LOAD-END: `6.34 3.90 2.69` at 2026-11-29 12:31:28 PM ET
+- WALL-SEC: 94 (retry only; BUILD-EXIT 0)
+- Tools: Python 3.13.5; GNU Make 4.4.1; wasmtime 45.0.1
+- Artifact: `cross-build/wasm32-wasip1/python.wasm` — size 29336504 bytes; sha256 `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00`
+- SOURCES quoted digest `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` — **MISMATCH** (this box's wasi.py build is not byte-identical to the 2026-11-23 SOURCES row)
+- Smoke (wasmtime 45.0.1, exit 0): `3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk (https://github.com/llvm/llvm-project 26a1d6601d727a96f43`
+
+The `python.wasm` binary was not committed. This is a box rehearsal, not a venue receipt.
+
 ## 2026-11-29 12:25 PM ET — W3-D-1 REHEARSAL on the box (NOT venue proof)
 
 Work branch `claude/bazel-w3-sisters` cut from integration `9f2bdd2a267590bb09e562c0b310baa91ca47ce8` (ls-remote verified before the cut). Lane files moved here from the mailbox. `bazel-grok/cohost` stays mailbox-only; integration was not merged into it.
