@@ -20,8 +20,8 @@
     (if (= e :no-throw) :no-throw (str e))))
 
 (defn- load-fixture []
-  (let [paths ["test-fixtures/build/host-dispatch/unknown-op.edn"
-               "vs/test-fixtures/build/host-dispatch/unknown-op.edn"]
+  (let [paths ["test/vs/fixtures/host-dispatch/unknown-op.edn"
+               "vs/fixtures/host-dispatch/unknown-op.edn"]
         s (loop [ps paths]
             (if (empty? ps)
               nil
