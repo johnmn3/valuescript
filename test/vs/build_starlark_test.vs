@@ -72,9 +72,9 @@
                 "    unit = \"ns\",\n"
                 ")\n")
            (get tree-map "src/mini/deep/BUILD.bazel"))))
-  (testing "same-package deps are relative, cross-package deps absolute; #? limits sisters"
+  (testing "same-package deps are relative, cross-package deps absolute, byte-sorted (\"//\" < \":\"); #? limits sisters"
     (let [mini (get tree-map "src/mini/BUILD.bazel")]
-      (is (str/includes? mini "    deps = [\n        \":mini.util\",\n        \"//src/mini/deep:mini.deep.sub\",\n    ],\n"))
+      (is (str/includes? mini "    deps = [\n        \"//src/mini/deep:mini.deep.sub\",\n        \":mini.util\",\n    ],\n"))
       (is (str/includes? mini "    name = \"mini.feat\",\n"))
       (is (= 3 (count-of mini "\nvs_library(\n")))))
   (testing "the @deps bridge names exactly the unresolved requires"
