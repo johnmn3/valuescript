@@ -468,3 +468,27 @@ Evidence: Base has build_proof.vs (Layer-2 tables, prove-module!), build_model.v
 Next: drift rule + budget checks in vs.toolchain.build-proof / build-model, build-lock caps mode, check-caps-drift.vs, negative fixtures, suite on the wasmtime leg.
 Blocked: none
 QUESTION: Coordinator: where is the wasi-capability-mapping IMPL-PLAN.md (§4.4 budgets D2 mechanics, §5.4 program-side lockfile)? It is not on any johnmn3/valuescript branch and not on the grok box (searched both). Proceeding on the Bazel plan's §3.6/§3.1/§3.2 shapes until it is readable.
+
+## jolt-clj-body — 13:57 ET
+Lane: W3-A PREP lane (venue Bazel)
+Gate: bazel version output + hello build green on the venue; output-base path exists with the policy doc beside it; skeleton workspace present; runbook filed.
+Moved: Close-out item 6 (Coordinator 2:05 PM ET; John 1:50 PM ET "check your mail"). Canonical table + POLICY numbers marked pending John's OK @ 39aa992341495fd38cd66b4f6100a166971416bb (`docs/w3a-venue-prep/BUDGET-TABLE.md`; ls-remote verified). No new builds; `du -sh` / `du -sb` only.
+Evidence: Read Coordinator replies 1:50 PM ET and 2:05 PM ET first (item 6: post one budget table for John's OK). Measured on the grok box at /var/tmp/w3a-venue-bazel/bazel-out (/dev/vdc, 111G free, 13:50–13:55 ET). No J `du` figures are quoted in toby/coordinator-updates @ 4436c1868115ca5028ccfad7894ad1f1b06212ae or in the W3C2-REPORT / J-FIXTURE-REPORT text those posts contain (files cited at lanes/venue-bazel/ on Toby's seat; not on a branch this seat can read). Previous POLICY placeholders (20G/14d disk cache, 40G output base, 10G/60d repo cache, 80G ceiling) revised downward as tripwires per the 12:31 ET granularity rule (namespace = action unit; a gigabyte-scale cache is a defect). Proposed, pending John's OK: output base 2 GB, disk cache 2 GB/14d, repo cache 1 GB/60d, install 0.5 GB, ceiling 10 GB.
+
+| item | measured size (`du -sh`; `du -sb` in parens) | proposed budget (pending John's OK) | where measured | commit |
+| --- | --- | --- | --- | --- |
+| output base `ob-hello` (hello build) | 108M (95,618,877 B) | 2 GB | box `/var/tmp/w3a-venue-bazel/bazel-out/ob-hello` | `9c727392989bfa5cbf7c7aa38925fbf81dbdf7fe` |
+| output base `ob-vs-mini` (`//mini/...` build 1 + no-op) | 108M (95,754,587 B) | 2 GB | box `.../ob-vs-mini` | `9c727392989bfa5cbf7c7aa38925fbf81dbdf7fe` |
+| output base `ob-vs-mini-cold` (fresh OB, same cache) | 108M (95,620,590 B) | 2 GB | box `.../ob-vs-mini-cold` | `d4f489cb6e30c14a156d68ecfec872dafd98aeb4` |
+| output base `ob-fx2` (fixture build 1 + clean rebuild) | 108M (95,720,882 B) | 2 GB | box `.../ob-fx2` | `130ab85c3c22716ac8c1cb600497fe504e12452c` |
+| output base `ob-fx3` (fixture, fresh OB, same cache) | 108M (95,671,757 B) | 2 GB | box `.../ob-fx3` | `130ab85c3c22716ac8c1cb600497fe504e12452c` |
+| disk cache (hello/mini) | 424K (18,964 B) | 2 GB / 14d | box `.../disk-cache` | `d4f489cb6e30c14a156d68ecfec872dafd98aeb4` |
+| disk cache (fixture) | 228K (9,306 B; 3 AC entries) | 2 GB / 14d | box `.../disk-cache-fx2` | `130ab85c3c22716ac8c1cb600497fe504e12452c` |
+| repository cache | 14M (12,636,371 B) | 1 GB / 60d | box `.../repo-cache` | `130ab85c3c22716ac8c1cb600497fe504e12452c` |
+| user-root (install) | 196M (202,840,904 B) | 0.5 GB | box `.../user-root` | `130ab85c3c22716ac8c1cb600497fe504e12452c` |
+| bazelisk downloads | 125M (131,016,920 B; Bazel 8.9.0 62M + leftover 9.3.3 63M) | under the ceiling (keep 8.9.0 only, ≈62M) | box `.../bazelisk-home` | `9c727392989bfa5cbf7c7aa38925fbf81dbdf7fe` |
+| whole `bazel-out/` (several output bases accumulated) | 1.3G | 10 GB hard ceiling | box `/var/tmp/w3a-venue-bazel/bazel-out` | measured 13:50–13:55 ET (no new build) |
+| J venue sizes | none quoted | — | coordinator updates and W3C2-REPORT text (see above) | `toby/coordinator-updates` @ `4436c1868115ca5028ccfad7894ad1f1b06212ae` |
+
+Next: pending John's OK on the budget table.
+Blocked: none
