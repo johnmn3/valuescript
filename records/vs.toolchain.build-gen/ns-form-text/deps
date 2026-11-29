@@ -1,6 +1,0 @@
-clojure.core/nth
-clojure.string/index-of
-subs
-vs.macros/defn-core
-vs.macros/when-core
-vs.toolchain.build-gen/read-form
