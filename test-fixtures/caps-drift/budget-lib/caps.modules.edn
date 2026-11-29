@@ -1,0 +1,2 @@
+;; W4-D negative fixture (b1): never read — analysis refuses first.
+{"//fx:lib" {:vs "lib.wasm"}}

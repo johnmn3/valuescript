@@ -1,0 +1,2 @@
+;; W4-D negative fixture (b1): the Layer-1 set (hand-stated) widens past the budget.
+{"//fx:lib" {:vs #{"wasi:cli/stdout" "wasi:sockets/tcp"}}}

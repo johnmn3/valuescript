@@ -168,3 +168,76 @@
                            (str/join ", " (map (fn [r] (str (:module r) "/" (:name r))) (:unknown p))))
                       {:unknown (mapv (fn [r] (str (:module r) "/" (:name r))) (:unknown p))})))
     p))
+
+;; ── the drift rule and the Layer-2 budget re-check (W4-D; IMPL-PLAN §3.6) ───────────────────────────
+;;
+;; Per target per leg: proven ⊆ inferred is required. `proven` is the set prove-module answers over the
+;; built module; `inferred` is the Layer-1 tagger's set for that leg (for the jank leg, the target's
+;; DECLARED set from bazel.vs.edn — the caller passes it in the inferred slot). proven ⊄ inferred is a
+;; build failure naming the capability and the import that proved it; inferred ⊋ proven is headroom,
+;; reported, never an error. The proven set is what ships (lockfile :caps, jar manifest).
+
+(defn- import-name [r] (str (:module r) "/" (:name r)))
+
+(defn drift
+  "a proof p (prove-module's answer) against the inferred set -> {:violations [{:capability c :imports
+   [\"module/name\" …]} …] sorted by capability, one row per proven capability outside inferred, each naming
+   every import that proved it (section order) · :headroom (sorted vector) the inferred names nothing proved}"
+  [p inferred]
+  (let [inf (set inferred)
+        extra (sort (filter (fn [c] (not (contains? inf c))) (:proven p)))]
+    {:violations (mapv (fn [c]
+                         {:capability c
+                          :imports (mapv import-name
+                                         (filter (fn [r] (contains? (:caps r) c)) (:imports p)))})
+                       extra)
+     :headroom (vec (sort (filter (fn [c] (not (contains? (:proven p) c))) inf)))}))
+
+(defn check-drift!
+  "the drift rule for one leg of one target: answers (drift p inferred) when proven ⊆ inferred, else throws
+   ex-info — the build-failure shape — {:type :build-proof/drift :label :leg :capability (the first
+   violation) :import (the first import proving it) :violations […]}; the message names the label, the leg,
+   every capability outside inferred and the import(s) that proved it."
+  [label leg p inferred]
+  (let [d (drift p inferred)
+        v (:violations d)]
+    (when (seq v)
+      (throw (ex-info (str "drift: " label " leg " leg " proves "
+                           (str/join "; " (map (fn [x] (str (:capability x) " (import "
+                                                            (str/join ", " (:imports x)) ")"))
+                                               v))
+                           " outside its inferred set — proven ⊄ inferred")
+                      {:type :build-proof/drift :label label :leg leg
+                       :capability (:capability (first v)) :import (first (:imports (first v)))
+                       :violations v})))
+    d))
+
+(defn check-budget!
+  "the Layer-2 re-check of a library's D2 budget: a nil budget declares none (nothing to check); otherwise
+   proven ⊄ budget throws ex-info {:type :build-proof/over-budget :phase :proof :label :leg :capability
+   :import :extra […]} naming the first capability past the budget and the import that proved it.
+   Programs never reach this check — their gate is the lockfile (build-model/lock-caps-problems)."
+  [label leg p budget]
+  (when (some? budget)
+    (let [b (set budget)
+          extra (vec (sort (filter (fn [c] (not (contains? b c))) (:proven p))))]
+      (when (seq extra)
+        (let [c (first extra)
+              imp (first (filter (fn [r] (contains? (:caps r) c)) (:imports p)))]
+          (throw (ex-info (str "budget: " label " leg " leg " proves " (str/join ", " extra)
+                               " past its declared :caps budget (first proved by import "
+                               (import-name imp) ") — D2: a library over budget fails at packaging")
+                          {:type :build-proof/over-budget :phase :proof :label label :leg leg
+                           :capability c :import (import-name imp) :extra extra}))))))
+  true)
+
+(defn package-leg!
+  "THE PACKAGING STEP for one leg of one target (where build_proof runs in the packaging path):
+   prove the built module's bytes (refusing an unknown import), apply the drift rule against inferred,
+   and — for a library (kind :library, the default) — re-check its declared budget at Layer 2.
+   Answers {:proven #{…} :headroom […] :imports n}: the proven set is what ships."
+  [{:keys [label leg bytes inferred budget kind]}]
+  (let [p (prove-module! bytes)
+        d (check-drift! label leg p inferred)]
+    (when-not (= kind :program) (check-budget! label leg p budget))
+    {:proven (:proven p) :headroom (:headroom d) :imports (count (:imports p))}))
