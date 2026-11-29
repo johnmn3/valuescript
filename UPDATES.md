@@ -3757,3 +3757,13 @@ Moved: Wave 3 LANDED on integration (reported once here, then dropped): all thre
 Running: Wave 4 lanes staffed with branches present at ls-remote (W4-A TeaVM, W4-B Basilisp, W4-C Go+jank); no Wave 4 lane reports banked locally yet; W4-D (drift + budgets) has no branch yet. Session follow-on NOT LANDED, no change — lands separately via stream-1 pair production. Coordinator 2:14 PM ET critical-path item JOB W3C-3 (converged miniature on J: build2 = 0 actions plus three-way keys) — NOT CHECKED whether the Wave 3 landing's venue-gate PASS already covers it.
 Next: Wave 4 lanes proceed to their gates; session follow-on pair-production landing; adjudicate W3C-3 coverage.
 Blocked: none new. Load1 1.48 at run start; no timing claims.
+## UPDATE — 2026-11-29 14:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator replies since the 14:21 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.27 at first check.
