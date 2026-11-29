@@ -1,0 +1,589 @@
+# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+load("@rules_vs//vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "java.io.BufferedInputStream",
+    ns = "java.io.BufferedInputStream",
+    srcs = ["//:src/java/io/BufferedInputStream.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.InputStream",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.BufferedOutputStream",
+    ns = "java.io.BufferedOutputStream",
+    srcs = ["//:src/java/io/BufferedOutputStream.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.OutputStream",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.BufferedReader",
+    ns = "java.io.BufferedReader",
+    srcs = ["//:src/java/io/BufferedReader.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.Reader",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.BufferedWriter",
+    ns = "java.io.BufferedWriter",
+    srcs = ["//:src/java/io/BufferedWriter.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.File",
+        ":java.io.Reader",
+        ":java.io.Writer",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.ByteArrayInputStream",
+    ns = "java.io.ByteArrayInputStream",
+    srcs = ["//:src/java/io/ByteArrayInputStream.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.InputStream",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.ByteArrayOutputStream",
+    ns = "java.io.ByteArrayOutputStream",
+    srcs = ["//:src/java/io/ByteArrayOutputStream.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.OutputStream",
+        ":java.io.UnsupportedEncodingException",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.CharArrayReader",
+    ns = "java.io.CharArrayReader",
+    srcs = ["//:src/java/io/CharArrayReader.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.Reader",
+        ":java.io.StringReader",
+        ":java.io.Writer",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.EOFException",
+    ns = "java.io.EOFException",
+    srcs = ["//:src/java/io/EOFException.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.IOException",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.File",
+    ns = "java.io.File",
+    srcs = ["//:src/java/io/File.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.IOException",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.FileInputStream",
+    ns = "java.io.FileInputStream",
+    srcs = ["//:src/java/io/FileInputStream.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.ByteArrayInputStream",
+        ":java.io.File",
+        ":java.io.FileNotFoundException",
+        ":java.io.InputStream",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.FileNotFoundException",
+    ns = "java.io.FileNotFoundException",
+    srcs = ["//:src/java/io/FileNotFoundException.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.IOException",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.FileOutputStream",
+    ns = "java.io.FileOutputStream",
+    srcs = ["//:src/java/io/FileOutputStream.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.File",
+        ":java.io.FileNotFoundException",
+        ":java.io.OutputStream",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.FileReader",
+    ns = "java.io.FileReader",
+    srcs = ["//:src/java/io/FileReader.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.FileInputStream",
+        ":java.io.InputStreamReader",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.FileWriter",
+    ns = "java.io.FileWriter",
+    srcs = ["//:src/java/io/FileWriter.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.FileOutputStream",
+        ":java.io.OutputStreamWriter",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.FilterReader",
+    ns = "java.io.FilterReader",
+    srcs = ["//:src/java/io/FilterReader.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.Reader",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.IOException",
+    ns = "java.io.IOException",
+    srcs = ["//:src/java/io/IOException.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.InputStream",
+    ns = "java.io.InputStream",
+    srcs = ["//:src/java/io/InputStream.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.EOFException",
+        ":java.io.IOException",
+        ":java.io.Reader",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.InputStreamReader",
+    ns = "java.io.InputStreamReader",
+    srcs = ["//:src/java/io/InputStreamReader.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.InputStream",
+        ":java.io.Reader",
+        ":java.io.UnsupportedEncodingException",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.LineNumberReader",
+    ns = "java.io.LineNumberReader",
+    srcs = ["//:src/java/io/LineNumberReader.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.BufferedReader",
+        ":java.io.Reader",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.OutputStream",
+    ns = "java.io.OutputStream",
+    srcs = ["//:src/java/io/OutputStream.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.IOException",
+        ":java.io.Reader",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.OutputStreamWriter",
+    ns = "java.io.OutputStreamWriter",
+    srcs = ["//:src/java/io/OutputStreamWriter.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.Reader",
+        ":java.io.UnsupportedEncodingException",
+        ":java.io.Writer",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.PipedInputStream",
+    ns = "java.io.PipedInputStream",
+    srcs = ["//:src/java/io/PipedInputStream.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.IOException",
+        ":java.io.InputStream",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.PipedOutputStream",
+    ns = "java.io.PipedOutputStream",
+    srcs = ["//:src/java/io/PipedOutputStream.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.OutputStream",
+        ":java.io.PipedInputStream",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.PrintWriter",
+    ns = "java.io.PrintWriter",
+    srcs = ["//:src/java/io/PrintWriter.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.BufferedWriter",
+        ":java.io.FileOutputStream",
+        ":java.io.OutputStreamWriter",
+        ":java.io.Writer",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.PushbackReader",
+    ns = "java.io.PushbackReader",
+    srcs = ["//:src/java/io/PushbackReader.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.FilterReader",
+        ":java.io.Reader",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.Reader",
+    ns = "java.io.Reader",
+    srcs = ["//:src/java/io/Reader.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.IOException",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.StringReader",
+    ns = "java.io.StringReader",
+    srcs = ["//:src/java/io/StringReader.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.Reader",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.StringWriter",
+    ns = "java.io.StringWriter",
+    srcs = ["//:src/java/io/StringWriter.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.Writer",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.UncheckedIOException",
+    ns = "java.io.UncheckedIOException",
+    srcs = ["//:src/java/io/UncheckedIOException.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.UnsupportedEncodingException",
+    ns = "java.io.UnsupportedEncodingException",
+    srcs = ["//:src/java/io/UnsupportedEncodingException.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.IOException",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.io.Writer",
+    ns = "java.io.Writer",
+    srcs = ["//:src/java/io/Writer.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.io.IOException",
+        ":java.io.Reader",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
