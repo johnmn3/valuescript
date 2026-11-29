@@ -10,7 +10,7 @@
   - `toolchain/build-engine-dp1.vs` — DP-1 harness (records var graph, read-only).
   - `docs/bazel-lanes/w2-engine/REPORT.md` — this report.
 - Path: plan §2.1 `src/vs/build_engine.vs` / `vs.build-engine`.
-- Key seams: `plan-entry` calls `vs.toolchain.build-keys/action-key`; `unit-kinds` is `vs.toolchain.build-model/units`. `:key-seam` is `:build-keys`. `key-inputs` `:inputs` is the dependency units' digest strings in unit-id sort order, then the unit's own digest. A dep-free leaf edit must re-key (D2): without the own digest, `mini.core` at any digest hashed to `04ffeab2…` (a stale hit). After the fix, the miniature core-1/app-1 keys are `54dd4395…` / `82f95ed6…`. W1-B `action-key` was not at fault — it hashes the `:inputs` it is given.
+- Key seams: `plan-entry` calls `vs.toolchain.build-keys/action-key`; `unit-kinds` is `vs.toolchain.build-model/units`. `:key-seam` is `:build-keys`. `key-inputs` `:inputs` is the dependency units' digest strings in unit-id sort order, then the unit's own digest. A dep-free leaf edit must re-key (D2): without the own digest, a dep-free unit hashed to `04ffeab2…` at any digest (a stale hit). After the fix, the SYNTHETIC placeholder digests `"core-1"` / `"app-1"` with nil `:rule`/`:tool`/`:cmd` hash to `54dd4395…` / `82f95ed6…`. Those are not the real-fixture keys. Over the REAL `test-fixtures/build/mini` file bytes (unit-digest of bytes-digest, plus the VS-leg `set-action` fields `:rule :vs.build/vs-leg-1`, `:tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"}`, `:cmd ["vs-leg" "src/mini/…"]`, `:env {}`, `:grant nil`), engine B's keys are mini.core `685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379`, mini.app `4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970`, mini.unused `afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b`. W1-B `action-key` was not at fault — it hashes the `:inputs` (and the other action fields) it is given.
 - CAS seam: optional `(:cas g)` is a W2-A `disk-tier`. `settle-action` looks up `:actions` first (tier 1), then `cas/get-manifest` (tier 2), else records `:built` and `cas/put-manifest!` of `cas/manifest` on the entry's `:key-inputs` (re-keys to the same action key). W2-A sources were not edited.
 
 ## Merges (Wave 1 green, hold lifted; W2-A consumed)
@@ -73,33 +73,33 @@ Two tests cover the log, both under `vs test` on wasmtime, on the miniature VS l
 
 `settle-plan` records each planned action into the graph atom's `:actions` and appends the log. Session 2 starts from the same initial graph plus session 1's `:actions`, applies the identical edit, and settles again.
 
-Exact logs (same keys in both sessions; printed from the same edit the test runs):
+Exact logs (SYNTHETIC: placeholder digests `"core-1"` / `"app-1"`, nil `:rule`/`:tool`/`:cmd`; not the real-fixture keys 685f3ee9… / 4df24fa7…. Same keys in both sessions; printed from the same edit the test runs):
 
 Session 1 — expected `:built` log (tier 2):
 
     plan=[mini.core mini.app]
-    {:label mini.core, :key "04ffeab2833e91404dcccc337a5d8accbdda554e353adbe921e63b35c0c55fd7", :tier 2, :outcome :built, :ms 0}
-    {:label mini.app,  :key "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb", :tier 2, :outcome :built, :ms 0}
+    {:label mini.core, :key "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb", :tier 2, :outcome :built, :ms 0}
+    {:label mini.app,  :key "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0", :tier 2, :outcome :built, :ms 0}
 
 Session 2 — identical keys, every entry a hit (tier 1), proven from the log:
 
-    {:label mini.core, :key "04ffeab2833e91404dcccc337a5d8accbdda554e353adbe921e63b35c0c55fd7", :tier 1, :outcome :hit, :ms 0}
-    {:label mini.app,  :key "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb", :tier 1, :outcome :hit, :ms 0}
+    {:label mini.core, :key "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb", :tier 1, :outcome :hit, :ms 0}
+    {:label mini.app,  :key "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0", :tier 1, :outcome :hit, :ms 0}
 
 ### CAS (tier 2) — `deftest scripted-session-cas-hits`
 
-Session 1 is the same edit on a graph with `(:cas g)` bound to a fresh W2-A `disk-tier` at `/.vs-src-test/build-engine` (gitignored). The log is the same `:built` rows; `get-manifest` then finds both keys. Session 2 is a new graph atom (`assoc (miniature-graph) :cas t`) with an empty `:actions` map, simulating a new REPL, and the identical edit. Hits are served from `cas/get-manifest`, not from `:actions`.
+Session 1 is the same SYNTHETIC edit (placeholders `"core-1"` / `"app-1"`, nil action fields) on a graph with `(:cas g)` bound to a fresh W2-A `disk-tier` at `/.vs-src-test/build-engine` (gitignored). The log is the same `:built` rows; `get-manifest` then finds both keys. Session 2 is a new graph atom (`assoc (miniature-graph) :cas t`) with an empty `:actions` map, simulating a new REPL, and the identical edit. Hits are served from `cas/get-manifest`, not from `:actions`.
 
 Session 1 — expected `:built` log (tier 2), then both keys present in the CAS:
 
     plan=[mini.core mini.app]
-    {:label mini.core, :key "04ffeab2833e91404dcccc337a5d8accbdda554e353adbe921e63b35c0c55fd7", :tier 2, :outcome :built, :ms 0}
-    {:label mini.app,  :key "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb", :tier 2, :outcome :built, :ms 0}
+    {:label mini.core, :key "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb", :tier 2, :outcome :built, :ms 0}
+    {:label mini.app,  :key "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0", :tier 2, :outcome :built, :ms 0}
 
 Session 2 — fresh graph, `:actions` empty, identical keys, every entry a hit (tier 2), proven from the log:
 
-    {:label mini.core, :key "04ffeab2833e91404dcccc337a5d8accbdda554e353adbe921e63b35c0c55fd7", :tier 2, :outcome :hit, :ms 0}
-    {:label mini.app,  :key "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb", :tier 2, :outcome :hit, :ms 0}
+    {:label mini.core, :key "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb", :tier 2, :outcome :hit, :ms 0}
+    {:label mini.app,  :key "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0", :tier 2, :outcome :hit, :ms 0}
 
 `mini.unused` is not in the plan or any of the four logs.
 
@@ -108,6 +108,16 @@ What is real: the dirty-set and pruning, the plan (exactly `mini.core` then `min
 What is a seam: this engine does not execute or install (W2-C). `:built` means the outcome was recorded, not that records were installed; `:ms` is told (0 in the script). The real `session-start.vs` REPL is W2-C's.
 
 W2-B's own brief/plan gate (suite on synthetic + miniature, exact pruning, DP-1 decided and filed) is green. The Wave 2 exit is not closed by this lane alone (see Dependencies).
+
+## Real-fixture keys (Coordinator 12:20 ET)
+
+The logs above are the SYNTHETIC unit-test keys. Over the real `test-fixtures/build/mini` files, with the VS-leg `set-action` fields and project-relative `src/mini/…` paths in `:cmd`, engine B's keys (matching the published table) are:
+
+    mini.core    685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379
+    mini.app     4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970
+    mini.unused  afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b
+
+Unit digests in `:inputs` are `unit-digest` of `bytes-digest` of the file bytes (records empty). An absolute or repo-relative path in `:cmd` hashes to a different key.
 
 ## DP-1 (already filed; decision unchanged)
 
