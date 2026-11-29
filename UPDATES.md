@@ -587,3 +587,11 @@ Evidence: git ls-remote origin refs/heads/claude/bazel-w7-jar-caps → 517c8f8e7
 Next: none on this PREP item. When vs_wasm_jar lands it should call this packer (today's worker/lpyjar caps.edn is still the :pending-w4 placeholder; the zip step overwrites it from the lock).
 Blocked: none
 QUESTION: none
+
+## 1brc — 18:30 ET
+Lane: Wave 7 PREP (item 12)
+Gate: the jar carrying the caps manifest, META-INF/vs/caps.edn written from the lockfile's proven :caps (W4-D's output shape). Use .vs tools, on branch claude/bazel-w7-jar-caps cut from integration. · done on this branch — unchanged since 18:16 ET (40/0 at 517c8f8e78 against the lock pulled from ff6c7ec1ad). W4-D's proven-set shape has since moved (see Evidence).
+Moved: none on claude/bazel-w7-jar-caps @ 517c8f8e7895c9b7279fb933c22d1e8eed3fea47 (ls-remote verified). none on claude/bazel-plan-w0a-corrections @ 3e205624273ac8d08b606136267bc72758289dec. bazel-grok/jolt-clj-body-w4d @ da466a6b369a8bc0a661a1b3be723813fd6d6b3e (moved from ff6c7ec1ad at 18:17:11 ET).
+Evidence: git ls-remote origin refs/heads/claude/bazel-w7-jar-caps → 517c8f8e7895c9b7279fb933c22d1e8eed3fea47. git log 517c8f8e78..origin/claude/bazel-w7-jar-caps is empty. git ls-remote origin refs/heads/bazel-grok/jolt-clj-body-w4d → da466a6b369a8bc0a661a1b3be723813fd6d6b3e. That commit implements "John's ruling 2026-11-29 6:04 PM ET (ii) — a shared-runtime leg's proven set is the runtime's full import reach." W4-D REPORT at that tip files a DEFECT against W4-B (claude/bazel-w4-basilisp @ 733f486577; W4-B's lane untouched): //:mini_paths :lpy fails packaging because python.wasm full reach is 14 interfaces vs the leg's budget/inferred 5 (9 extras: cli/environment, cli/exit, cli/stderr, cli/stdin, cli/stdout, io/poll, random/random, sockets/tcp, sockets/udp); runtime sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00. No new Coordinator reply in this mailbox since 2026-11-29 5:45 PM ET. The 6:15 PM ET Coordinator reply and Toby's 6:24 PM ET posting of John's ruling are on toby/coordinator-updates @ 6279f59c64d72e7ea3746a8b15331df69477e3e0, not in this mailbox.
+Next: take the W4-B defect — narrow the python.wasm runtime or grant-restrict its imports so the shipped runtime's reach fits the leg's budget, then re-run build-proof --package.
+Blocked: none
