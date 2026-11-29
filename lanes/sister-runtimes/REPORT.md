@@ -14,6 +14,19 @@ Coordinator 9:15 PM ET reply in force: base on `claude/zealous-lamport-t99phl` @
 
 
 
+
+## 2026-11-29 12:37 PM ET — endive fetch-proof REHEARSAL on the box (NOT venue proof)
+
+Followed `fetch-proof/PLAN.md` after the four box rehearsals. The endive rehearsal artifact (sha256 `fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56`, 178720 bytes) was placed at `cas-standin/cas/<D>` on disk only — the blob was not committed.
+
+- LOAD-START: `4.21 4.37 3.26` at 2026-11-29 12:37:03 PM ET
+- LOAD-END: `4.21 4.37 3.26` at 2026-11-29 12:37:03 PM ET
+- WALL-SEC: 0 (finished in the same second; `date +%s` delta)
+- Commands: `cp` of `cas-standin/cas/<D>` into a new empty directory (`/tmp/tmp.xTguAFyxUp`) that contained no `spike/chicory-selfhost` sources; `chmod +x`; `sha256sum` matched `D` exactly (`DIGEST-MATCH yes`); ran `"$PROOF/vs-interp"` with no compile (`cc` / `aot/out/build` were not run)
+- Smoke: exit 64, stderr `usage: vs-interp [--so m.so] [--compiled spec] [--promote N] [--wasm m.wasm] [--engine path] [--link name=<m.vsi|m.so>]... [--stats] [--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]`
+
+This is a box rehearsal of the fetch-proof plan against the local CAS stand-in, not a venue or W2-A CAS receipt, and it does not claim the gate.
+
 ## 2026-11-29 12:36 PM ET — W3-D-4 REHEARSAL on the box (NOT venue proof)
 
 Pin `johnmn3/atom.broker` `lane-m/teavm-c1-j6` @ `8023e82aecacd98294399a468c15c6644a58dce9`. CLAUDE.md was not opened or copied (sparse checkout excluded it). The tree's `gradle/wrapper/gradle-wrapper.jar` is not stored in the repo; ran the sister's `multi-bodied/teavm/fetch-fork-upstream.sh` first (exit 0, 12:34:12–12:34:14 PM ET, restored wrapper jar from upstream tag 0.14.0). Then, from the tree root:

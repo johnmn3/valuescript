@@ -23,6 +23,22 @@
  :smoke     {:command "vs-interp   # no module; expect usage: vs-interp on stderr"
              :exit 64
              :result "usage: vs-interp [--so m.so] [--compiled spec] [--promote N] [--wasm m.wasm] [--engine path] [--link name=<m.vsi|m.so>]... [--stats] [--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]"}
- :cas       {:blob nil :action-key nil :ac-path nil}
+ :cas       {:blob "fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"
+             :action-key nil
+             :ac-path nil
+             :standin "cas-standin/cas/fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56 (on disk, not in git)"}
+ :fetch-proof {:kind "rehearsal"
+               :venue "box (REHEARSAL — not venue proof)"
+               :when-et "2026-11-29 12:37:03 PM ET"
+               :wall-s 0
+               :loadavg {:start "4.21 4.37 3.26"
+                         :start-et "2026-11-29 12:37:03 PM ET"
+                         :end "4.21 4.37 3.26"
+                         :end-et "2026-11-29 12:37:03 PM ET"}
+               :proof-dir "/tmp/tmp.xTguAFyxUp"
+               :digest-match true
+               :smoke-exit 64
+               :no-sources-in-proof true
+               :no-cc-or-aot-build true}
  :trust-tier :team/local
- :note "rehearsal / box only; do not treat sha256 as a venue CAS digest"}
+ :note "rehearsal / box only; do not treat sha256 as a venue CAS digest; blob not committed"}
