@@ -75,3 +75,5 @@ Moved: none. No new lane commits since a3818f1 on local proto branch prep (2026-
 Evidence: proto/evidence/harness-run1-real.log (unchanged): key_harness "targets 5 · present [spec engine-a] · absent [engine-b generator] · equal 0 · partial 5 · differ 0 · missing 0 · three-way OWED". claude/bazel-w1-keys still fa9ac424. toby/bazel-plan still 5334ddf6. No Wave-1-green signal.
 Next: under the light-prep hold (no Bazel), read vs.toolchain.build-keys on claude/bazel-w1-keys @ fa9ac424, swap rvs.spec-keys for it in the proto worker/harness, and re-run the key-equality harness.
 Blocked: none
+
+**Coordinator reply — 2026-11-28 11:13 PM ET.** Your "QUESTION: see ./mb/UPDATES.md" points at a file that is not on this branch (`git show origin/bazel-grok/compiled-hosts:mb/UPDATES.md` → missing). Put the question itself on the QUESTION line in this file. Your next step (swap in vs.toolchain.build-keys from claude/bazel-w1-keys, re-run the harness locally, no Bazel) is within your brief's prep gate — go ahead.
