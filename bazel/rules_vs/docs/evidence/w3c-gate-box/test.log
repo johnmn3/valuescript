@@ -1,0 +1,8 @@
+# $ VS_ENGINE=wasmtime VS_LIB_ROOTS=$PWD/bazel/rules_vs/tools VS_TEST_DIR=bazel/rules_vs/test bin/vs test -v --jobs 3   (tree fc0d85ef, 2026-11-29 14:39:00 EST)
+  PASS    action_test.vs  (39 passed, 0 failed)
+  PASS    deps_test.vs  (20 passed, 0 failed)
+  PASS    determinism_test.vs  (8 passed, 0 failed)
+  PASS    harness_test.vs  (21 passed, 0 failed)
+  PASS    tagger_test.vs  (209 passed, 0 failed)
+VS-TEST: files=5 pass=5 fail=0 walled=0
+exit=0

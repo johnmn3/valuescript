@@ -134,6 +134,10 @@ docs/REPORT.md, 2026-11-29 ~14:00 ET.
      (Bazel's `.vs.key.edn`), engine B (ds-lanes' table and engine_b_keys.vs on the venue), the generator (gen_keys.vs
      on the venue) and the generator's committed table (keys.edn). The values are mini.app 4df24fa7…, mini.core
      685f3ee9… and mini.unused afce5592…, as on the box (docs/evidence/w3-miniature-shape/harness.log) and J's W3C-2.
+   - bin/src/mini/*.vsjar/META-INF/vs/caps.edn: `:caps/status :layer1` (the rvs.tagger Layer-1 tagger, fc0d85ef+), mini.app's
+     `:leaf-facts` naming //src/mini:mini.core; all three `:aggregate-world #{}` (the miniature's VS namespaces are pure).
+   - Also run the box suite on the venue checkout (cheap, no Bazel): `VS_LIB_ROOTS=$PWD/bazel/rules_vs/tools VS_TEST_DIR=bazel/rules_vs/test
+     bin/vs test -v --jobs 3 2>&1 | tee $E/test.log`, which must read `files=5 pass=5 fail=0 walled=0`.
 
 ---
 
