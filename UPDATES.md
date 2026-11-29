@@ -3573,3 +3573,10 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.41 at branch check.
+
+## UPDATE — 2026-11-29 11:22 ET — toby
+## Bazel build-out
+Moved: rules_vs home DECIDED by John — a directory inside valuescript (not a separate repo, private or public). This settles the impl plan's open Wave-3-start call. W3-C (rules_vs core + key-equality harness) is unblocked to push. The plan and the W3-C brief are amended to carry the decision.
+Running: W3-B Starlark generator — no commit since 08:28 ET, gate unmet.
+Next: W3-C pushes rules_vs inside valuescript; the session follow-on landing goes through stream 1 pair production (land-with-conditions verdict banked at lanes/session-followon/REPORT.md).
+Blocked: none.
