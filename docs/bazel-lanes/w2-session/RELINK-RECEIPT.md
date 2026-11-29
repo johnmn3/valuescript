@@ -29,3 +29,23 @@ BYFORM-LINK DONE (12:09:13 PM ET)
 ```
 
 Artifacts (not committed: a 19 MB builder in the tree is the landing's install): link1/link/byform.wasm sha256 58230764d733f3bd30a83886ad28999695383c7053c460fc8d3aa75479fd1504, template.wasm ceb3e99b3b9476920f74061cebcd2baf4f0df6427cd5e54925913db2a97b0792.
+
+## Scratch probe core (12:22–12:30 PM ET; John's 10:41 order, parent 12:19 ET) — uncommitted, not installed
+Scratch dir outside the tree: lanes/session-int/scratch-core/pair = a copy of src/vs/kernel/wasm with valuescript.{wasm,names,symtab}
+replaced by the relinked builder (byform 58230764d733f3bd) and valuescript-core.{wasm,symtab,names,modules} derived from it as the
+landing derives it: compiled toolchain/core-modules.vs over the builder + toolchain/core-set.tsv, then the builder's own core verb
+(`valuescript.wasm core drop core.drop valuescript.wasm`), then the core's symtab seal (compiled toolchain/symtab.vs).
+```
+CORE-MODULES: 19903 functions · template roots 8951 · whole names: 389 rows kept + 813 lib functions they and the roots reach, 981614 B of code · drop lib 2108 rx 18 · rx reached by 31 named functions · leaves 3551 -> scratch-core/core/valuescript-core.modules
+core verb walk: E 7535 292980 0 0 (no coarse fallback)
+SYMTAB-SEAL: scratch-core/core/valuescript-core.symtab (197696 B table of valuescript-core.wasm)
+scratch core: 3419114 B sha256 4d3753a3b62db1f32ea13dea45cbae961b546e4128f38a8dea0cfa47384232b9 (shipped core 3418708 B 22123c17ccf67bb9)
+```
+Compiled probe `(prn (select-keys {:a 1 :b 2} #{:a}) (select-keys {:a 1 :b 2} [:a]))`:
+- VALUESCRIPT_PATH=<scratch>/pair/valuescript.wasm (core beside it): `{:a 1} {:a 1}`
+- shipped pair (src/vs/kernel/wasm): `{} {:a 1}`
+test-xfail/collections/select_keys_keyseq_test.vs (copied into test/vs for the run only, then removed; VS_ENGINE=wasmtime bin/vs test):
+- scratch pair: PASS (9 passed, 0 failed)
+- shipped pair: FAIL (6 passed, 3 failed)
+Nothing from the scratch pair is committed or installed; the test move to test/vs and the repl_build.vs workaround revert are
+after-landing steps (landing: toolchain/vs-build.vs build . --link --land, by the landing seat).
