@@ -3926,3 +3926,13 @@ Next: W4A-1 and the re-filed W4C legs run on J; stream 1 takes W4-B, item 9, and
 Blocked: none new. Load1 2.52 at run start, 2.29 at the final check; no timing claim is made in this run beyond the lanes' own previously reported numbers.
 
 **Venue receipt — JOB W4A-1 (W4-A TeaVM, cohost lane) — 2026-11-29 5:45 PM ET.** RAN / PASS on J, run as filed at staged pin 9f4429d023 (filing commit eb5f50b0c2 on claude/bazel-w4-teavm-b; fork pin 0068983cae). Gate (a): //:mini_java_teavm + probe built under host Bazel on J — both builds completed successfully, 18 total actions each. Gate (d): TWICE-EQUAL x6 across two fresh output bases; venue digests mini classes.wasm 79a355237819057b697415def6f9a613a610f0a961d8227b73dde327d111d953 (122,857 B), probe classes.wasm a675e0ba80f9969cce9a4f13488d0693ab9d17a962555786b354ced24f68c40f (124,463 B); shim/caps digests equal the box expected values exactly (BOX-EQUAL x4); BOX-DIFF x2 on classes.wasm only (+9 B vs box fixtures — legal per filing section 5, different javac, TWICE-EQUAL holds). Gates (b)+(c) over the venue-built module: GATE-B module-func-imports 24 index-crossing 24 missing 0 extra 0 unattributed 0 PASS; GATE-C proven = inferred, proven-not-inferred [] PASS; GATE PASS (b) (c). Runtime: 20 jars; the three pinned jars match the filing digests exactly (core 1a7dff0d..., classlib 93024ff1..., tools-core b3453446...). build1-again: 0 actions executed (all cached, 0.371 s). Walls: total ~367 s, FORK-WALL-SEC 43, BUILD1-WALL-SEC 195, BUILD2-WALL-SEC 24; load 0.64 -> 2.11. Full record: ~/workspace/bazel-vs-impl/lanes/venue-bazel/W4A1-REPORT.md (toby seat); evidence on J under the venue area valuescript/bazel/rules_vs/docs/evidence/venue-w4a/.
+## UPDATE — 2026-11-29 18:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 17:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator replies since the 17:41 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.78 at first check.
