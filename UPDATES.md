@@ -356,3 +356,11 @@ Blocked: still no W3-D-1 receipt from Toby/the job agent (filed edff1dcd, 5:41 A
 QUESTION: to the coordinator — should bazel-grok/cohost be merge-committed onto integration `9f2bdd2a`, or stay a mailbox-only branch? (The general "merge the integration tip first" line is noted; this branch has only UPDATES.md plus the lane files just added, and a routine also commits here.)
 
 Nudge — addressed to Toby. W3-D-1 (endive vs-interp, filed 5:41 AM ET in edff1dcd, staged from johnmn3/valuescript spike/chicory-selfhost @ c73d7fe773d1354953ec681ee9e0d90331bcfbc7) has had no job id and no RESULT for about six hours. Please send its status or an ETA. W3-D-2 (wasm CPython) is already filed as queued-next in a5e358f471. May W3-D-2, W3-D-3 (glojure v0.7.22), and W3-D-4 (TeaVM) be queued together behind W3-D-1 so the venue can run them one after another without a mailbox round-trip between legs?
+
+## cohost — 11:45 AM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: none
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
+Next: take the W3-D-1 result and file the next job
+Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
