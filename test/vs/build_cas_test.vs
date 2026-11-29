@@ -3,11 +3,14 @@
    round trip byte for byte (all 256 byte values, the empty blob, a 200,000-byte blob), the tier-2 layout and its
    markers, the publish discipline (an entry without its marker is a miss; the build lock), CORRUPT-ENTRY REFUSAL
    (the fixture: a published blob whose file is overwritten with other bytes of the same length, one cut short, a
-   doctored manifest, a doctored tier-1 value), result manifests (byte-stable text, round trip), the action log, and
+   doctored manifest, a manifest that no longer re-keys, one under another key, non-canonical text, doctored tier-1
+   values), keys and digests from vs.toolchain.build-keys, result manifests (canonical EDN, round trip), the action
+   log, the abandoned-lock rule, and
    the tier-3 read-only stub with the tier stack's promotion and repair. Files live under /.vs-src-test/build-cas
    (gitignored), removed before each test."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.bytes :as b]
+            [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-cas :as cas]))
 
 (b/init-bytes!)
@@ -129,43 +132,101 @@
       (wasi/path-write (str p ".ok") "garbage\n" 0)
       (is (= :corrupt (err-of #(cas/get-blob t d)))))))
 
-(def k1 (cas/digest "action one"))
-(def k2 (cas/digest "action two"))
+(def action1
+  {:rule :vs/compile-1 :tool {:id :vs-aot :digest (cas/digest "tool")} :cmd ["vs" "compile" "mini/core.vs"]
+   :env [["VS_ENGINE" "wasmtime"]] :inputs [(cas/digest "u2") (cas/digest "u1")] :sister :vs
+   :unit {:unit :ns :sister :vs :name 'mini.core} :grant #{:wasi:filesystem/read :wasi:filesystem/write}})
+(def action2 (assoc action1 :unit {:unit :record :sister :vs :name 'vs.kernel/boot} :cmd ["vs" "compile" "boot"]))
+(def k1 (bk/action-key action1))
+(def k2 (bk/action-key action2))
+
+(defn republish! "rewrites an entry AND its marker consistently (a well-formed but doctored entry)" [p s]
+  (wasi/path-write p s 0)
+  (wasi/path-write (str p ".ok") (cas/marker-text (cas/digest s) (count s)) 0))
+
+(deftest keys-are-build-keys
+  (testing "blob digests are bk/bytes-digest; action keys are bk/action-key"
+    (is (= (bk/bytes-digest all-bytes) (cas/digest all-bytes)))
+    (is (cas/digest? k1))
+    (is (not= k1 k2)))
+  (testing "the stored action is the keyed action: collection order never moves the key"
+    (is (= k1 (bk/action-key (cas/keyed-action action1))))
+    (is (= k1 (:key (cas/manifest (assoc action1 :inputs (reverse (:inputs action1)) :env {"VS_ENGINE" "wasmtime"}) 0 nil {})))))
+  (testing "the unit kind comes from the action's W1-B unit map; :ns default"
+    (is (= :ns (cas/action-unit action1)))
+    (is (= :record (cas/action-unit action2)))
+    (is (= :lib (cas/action-unit (assoc action1 :unit :lib))))
+    (is (= :ns (cas/action-unit (dissoc action1 :unit))))
+    (is (= :bad-unit (err-of #(cas/action-unit (assoc action1 :unit {:unit :file})))))))
+
+(deftest canonical-reader
+  (testing "read-canonical inverts bk/canonical-edn"
+    (doseq [v [nil true false 0 -7 42 "plain" "a\"b\\c\nd\re\tf" (str (char 1) (char 31)) :k :ns/k 'sym 'a.b/c
+               [] {} #{} [1 :a "x"] {:b 1 :a {:z [#{:q :p}]}} #{"x" "y"}]]
+      (is (= v (cas/read-canonical (bk/canonical-edn v))))))
+  (testing "a manifest round-trips through its canonical bytes"
+    (let [m (cas/manifest action1 0 [(cas/digest "log") 3] {"a.rec" [(cas/digest "r") 1]})]
+      (is (= m (cas/read-canonical (cas/manifest-text m))))))
+  (testing "non-canonical or malformed text is refused"
+    (is (= :corrupt (err-of #(cas/read-canonical "{:b 1 :a 2}"))))
+    (is (= :corrupt (err-of #(cas/read-canonical "[1  2]"))))
+    (is (= :corrupt (err-of #(cas/read-canonical "[1 2"))))
+    (is (= :corrupt (err-of #(cas/read-canonical "[1] [2]"))))))
 
 (deftest manifests-and-action-log
   (fresh!)
   (let [t (cas/disk-tier root)
-        m (cas/record-action! t k1 nil 0 "compiled ok\n" {"b.wasm" all-bytes "a.rec" "record"})]
-    (testing "the manifest names the unit (:ns default), the exit, the log and every output"
+        m (cas/record-action! t action1 0 "compiled ok\n" {"b.wasm" all-bytes "a.rec" "record"})]
+    (testing "the manifest names its key, the keyed action, the unit (:ns), the exit, the log and every output"
+      (is (= k1 (:key m)))
       (is (= :ns (:unit m)))
-      (is (= [(cas/digest "compiled ok\n") 12] (:log m)))
-      (is (= {"a.rec" [(cas/digest "record") 6] "b.wasm" [(cas/digest all-bytes) 256]} (:outputs m))))
+      (is (= {:digest (cas/digest "compiled ok\n") :size 12} (:log m)))
+      (is (= {"a.rec" {:digest (cas/digest "record") :size 6} "b.wasm" {:digest (cas/digest all-bytes) :size 256}}
+             (:outputs m))))
     (testing "manifest round trip through disk"
       (is (= m (cas/get-manifest t k1))))
-    (testing "manifest text is byte-stable: outputs sorted, insertion order irrelevant"
-      (is (= (cas/manifest-text m)
-             (cas/manifest-text (assoc m :outputs (into {} (reverse (vec (:outputs m))))))))
-      (is (= (str "vs-build-cas-manifest 1\nkey " k1 "\nunit ns\nexit 0\nlog " (cas/digest "compiled ok\n") " 12\n"
-                  "out a.rec " (cas/digest "record") " 6\nout b.wasm " (cas/digest all-bytes) " 256\n")
-             (cas/read-file (cas/ac-path t k1)))))
+    (testing "the manifest bytes are bk/canonical-edn of the manifest, under ac/<action-key>"
+      (is (= (str root "/ac/" k1) (cas/ac-path t k1)))
+      (is (= (bk/canonical-edn m) (cas/read-file (cas/ac-path t k1)))))
     (testing "outputs and log are fetchable by the manifest's digests"
-      (is (= all-bytes (cas/get-blob t (first (get (:outputs m) "b.wasm")))))
-      (is (= "compiled ok\n" (cas/get-blob t (first (:log m))))))
-    (testing ":record and :lib units carried; a bad output name refused"
-      (cas/record-action! t k2 :record 1 nil {"x" "y"})
+      (is (= all-bytes (cas/get-blob t (:digest (get (:outputs m) "b.wasm")))))
+      (is (= "compiled ok\n" (cas/get-blob t (:digest (:log m))))))
+    (testing ":record carried from the action; exit kept; a bad output name refused"
+      (cas/record-action! t action2 1 nil {"x" "y"})
       (is (= :record (:unit (cas/get-manifest t k2))))
       (is (= 1 (:exit (cas/get-manifest t k2))))
-      (is (= :bad-name (err-of #(cas/record-action! t k2 :lib 0 nil {"has space" "y"})))))
-    (testing "the action log holds one line per published manifest"
+      (is (= :bad-name (err-of #(cas/record-action! t action2 0 nil {"" "y"})))))
+    (testing "the action log holds one canonical line per published manifest"
       (let [ls (cas/action-log t)]
         (is (= 2 (count ls)))
-        (is (= [k1 "ns" "0"] (subvec (vec (clojure.string/split (first ls) #" ")) 1 4)))))
+        (is (= [k1 :ns 0] [(:key (first ls)) (:unit (first ls)) (:exit (first ls))]))
+        (is (= (cas/digest (bk/canonical-edn m)) (:manifest (first ls))))
+        (is (= [k2 :record 1] [(:key (second ls)) (:unit (second ls)) (:exit (second ls))]))))
     (testing "a miss is nil"
       (is (nil? (cas/get-manifest t (cas/digest "no such action")))))
-    (testing "FIXTURE: a doctored manifest (exit 0 → 9) is refused"
-      (let [p (cas/ac-path t k1) s (cas/read-file p) i (clojure.string/index-of s "exit 0")]
-        (wasi/path-write p (str (subs s 0 i) "exit 9" (subs s (+ i 6))) 0)
-        (is (= :corrupt (err-of #(cas/get-manifest t k1))))))))
+    (testing "FIXTURE: a doctored manifest (exit 0 → 9, marker untouched) is refused"
+      (let [p (cas/ac-path t k1) s (cas/read-file p) i (clojure.string/index-of s ":exit 0")]
+        (wasi/path-write p (str (subs s 0 i) ":exit 9" (subs s (+ i 7))) 0)
+        (is (= :corrupt (err-of #(cas/get-manifest t k1))))))
+    (testing "FIXTURE: a well-formed manifest whose action no longer re-keys to its key is refused"
+      (republish! (cas/ac-path t k1) (bk/canonical-edn (assoc-in m [:action :cmd] ["vs" "compile" "other.vs"])))
+      (is (= :corrupt (err-of #(cas/get-manifest t k1)))))
+    (testing "FIXTURE: a manifest filed under another action's key is refused"
+      (republish! (cas/ac-path t k1) (cas/read-file (cas/ac-path t k2)))
+      (is (= :corrupt (err-of #(cas/get-manifest t k1)))))
+    (testing "FIXTURE: non-canonical manifest text (with a matching marker) is refused"
+      (republish! (cas/ac-path t k1) (str " " (bk/canonical-edn m)))
+      (is (= :corrupt (err-of #(cas/get-manifest t k1)))))
+    (testing "republishing the true result repairs it"
+      (cas/record-action! t action1 0 "compiled ok\n" {"b.wasm" all-bytes "a.rec" "record"})
+      (is (= m (cas/get-manifest t k1))))))
+
+(deftest tier1-manifests
+  (let [t (cas/mem-tier) m (cas/record-action! t action1 0 nil {"o" "out"})]
+    (is (= m (cas/get-manifest t k1)))
+    (testing "FIXTURE: a doctored tier-1 manifest is refused"
+      (swap! (:acs t) update k1 (fn [[s md]] [(str s " ") md]))
+      (is (= :corrupt (err-of #(cas/get-manifest t k1)))))))
 
 (deftest tier3-stub-and-stack
   (fresh!)
@@ -180,7 +241,13 @@
     (testing "the stub reads the directory and refuses writes"
       (is (= "from the remote" (cas/get-blob r d)))
       (is (= :read-only (err-of #(cas/put! r "x"))))
-      (is (= :read-only (err-of #(cas/put-manifest! r {:key k1 :outputs {}})))))
+      (is (= :read-only (err-of #(cas/put-manifest! r (cas/manifest action1 0 nil {}))))))
+    (testing "§3.3 trust-tier instances: team/main, team/fetch, team/local read as subdirectories; others refused"
+      (let [rw2 (cas/disk-tier (str remote-root "/team/fetch"))]
+        (cas/put! rw2 "fetched")
+        (is (= "fetched" (cas/get-blob (cas/remote-stub remote-root "team/fetch") (cas/digest "fetched"))))
+        (is (nil? (cas/get-blob (cas/remote-stub remote-root "team/main") (cas/digest "fetched"))))
+        (is (= :bad-instance (err-of #(cas/remote-stub remote-root "team/other"))))))
     (testing "a stack miss in tiers 1-2 is served by tier 3 and promoted into both"
       (is (nil? (cas/get-blob t1 d)))
       (is (nil? (cas/get-blob t2 d)))
@@ -206,4 +273,10 @@
       (is (= :locked (err-of #(cas/put! t "while locked" ))))
       (cas/unlock! root)
       (is (not (cas/exists? (str root "/lock"))))
-      (is (= "after" (cas/get-blob t (cas/put! t "after")))))))
+      (is (= "after" (cas/get-blob t (cas/put! t "after")))))
+    (testing "aot.cljc's abandoned-lock rule: a lock older than the stale bound is broken; a fresh one is not"
+      (cas/mkdirs! (str root "/lock"))
+      (is (= :locked (err-of #(cas/lock! root 2 1800000))))
+      (Thread/sleep 30)
+      (is (true? (cas/lock! root 0 10)))
+      (cas/unlock! root))))

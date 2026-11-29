@@ -1,85 +1,168 @@
 (ns vs.toolchain.build-cas
   "vs.toolchain.build-cas — the build's content-addressed store, tiers 1-3 (Bazel build-out W2-A, IMPL-PLAN §3.3).
 
-   A blob is stored under its digest: the sha256 of its bytes, 64 lowercase hex digits (vs.toolchain.sha256/hex, the
-   kernel's digest). An action's result is a MANIFEST stored under its action key (a digest, computed upstream by the
-   key layer — W1-B's build_keys); the manifest names the action's unit (:ns, the default; :record for kernel/hot
-   forms only; :lib for cold vendored subtrees), its exit code, its log blob and each output's digest and size.
+   KEYS AND DIGESTS ARE vs.toolchain.build-keys' (W1-B): a blob is stored under bk/bytes-digest of its bytes (sha256,
+   64 lowercase hex — the one digest type of the build); an action's result is stored under bk/action-key of its
+   §3.3 action map {:rule :tool :cmd :env :inputs :sister :unit :grant}; every map this store writes is
+   bk/canonical-edn, the one serialization. digest? is that type's shape (what bk's digests are), checked at the door.
+
+   A result MANIFEST is the canonical EDN of
+     {:key <action key> :action <the action, as keyed> :unit <:ns|:record|:lib> :exit <int>
+      :log {:digest :size}? :outputs {<name> {:digest :size}}}
+   (§3.3: output digests, log digest, exit). Its unit is the action's unit kind — (:unit (:unit action)) for the
+   W1-B unit map, or a bare keyword — :ns when absent (the granularity ruling: :ns default; :record kernel/hot only;
+   :lib cold vendored subtrees). A manifest read back must be canonical (re-encoding equals its bytes), must sit
+   under its own :key, and its :action must re-key (bk/action-key) to that key — else it is refused :corrupt.
 
    Tier 1 is in memory (one process). Tier 2 is a directory on disk that sits BESIDE the existing caches
-   (~/.cache/vs-session, cohost's aot cache) and never shares a path with them (DP-2): default root
-   $HOME/.cache/vs-build (IMPL-PLAN §3.3), or VS_BUILD_CAS. Tier 3 is a client STUB that reads a local directory laid out as tier 2
-   as a fake remote — read-only, no networking (the real remote is Wave 5).
+   (~/.cache/vs-session, cohost's ~/.cache/cohost/aot) and never shares a path with them (DP-2): default root
+   $HOME/.cache/vs-build (IMPL-PLAN §3.3), or VS_BUILD_CAS. Tier 3 is a client STUB: a local directory in tier 2's
+   layout read as a fake remote, one subdirectory per §3.3 trust-tier instance (team/main, team/fetch, team/local)
+   — read only, no networking (the real remote and grant-tier promotion are Wave 5).
 
    TIER-2 LAYOUT (IMPL-PLAN §3.3: `cas/<sha256>` + `ac/<action-key>`; the markers beside each entry):
      <root>/VERSION                   `vs-build-cas 1`
      <root>/cas/<digest>              a blob's bytes
      <root>/cas/<digest>.ok           its marker: `vs-build-cas 1 <digest> <size>`
-     <root>/ac/<key>                  an action's manifest (text, below)
-     <root>/ac/<key>.ok               its marker: `vs-build-cas 1 <sha256 of the manifest bytes> <size>`
-     <root>/log/actions.log           the action log: one appended line per published manifest
+     <root>/ac/<key>                  an action's manifest (canonical EDN)
+     <root>/ac/<key>.ok               its marker: `vs-build-cas 1 <digest of the manifest bytes> <size>`
+     <root>/log/actions.log           the action log: one canonical-EDN line per published manifest
      <root>/tmp/                      staging for temp+rename
      <root>/lock/                     the build lock while held (an atomic mkdir)
 
-   PUBLISH DISCIPLINE (cohost aot.cljc's): an entry is written to a temp file under <root>/tmp and renamed into place,
-   then its marker is written the same way; an entry without its marker is a miss (an interrupted publish), never a
-   hit. Publishing holds the build lock. READ DISCIPLINE: every get re-digests the bytes it read and REFUSES an entry
-   whose bytes no longer match its digest (ex-info {:cas/error :corrupt}) — in every tier, the in-memory one included.
-
-   MANIFEST (byte-stable: outputs sorted by name; names carry no space, newline or tab):
-     vs-build-cas-manifest 1
-     key <key>
-     unit <ns|record|lib>
-     exit <n>
-     log <digest> <size>              (when the action logged)
-     out <name> <digest> <size>       (one per output)" {:vs/lang true}
+   PUBLISH DISCIPLINE (cohost aot.cljc's ensure!): an entry is written to a temp file under <root>/tmp and renamed
+   into place, then its marker the same way; an entry without its marker is a miss (an interrupted publish), never
+   a hit. Publishing holds the build lock; a lock older than the stale bound (aot.cljc's :lock-timeout-ms, 30 min) is
+   treated as abandoned and broken. READ DISCIPLINE: every get re-digests the bytes it read and REFUSES an entry whose
+   bytes no longer match its digest (ex-info {:cas/error :corrupt}) — in every tier, the in-memory one included."
+  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
-            [vs.toolchain.sha256 :as h]))
+            [vs.toolchain.build-keys :as bk]))
 
 (def version-line "vs-build-cas 1")
-(def manifest-head "vs-build-cas-manifest 1")
 
 (defn cat* [& parts] (b/join-bytes parts))
 
 (defn refuse "throws ex-info msg with {:cas/error kind} merged into data" [kind msg data]
   (throw (ex-info msg (assoc data :cas/error kind))))
 
-;; ── digests and units ───────────────────────────────────────────────────────────────────────────────────────────
+;; ── digests and units (build-keys' types) ───────────────────────────────────────────────────────────────────────
 
 (defn bytes-of "a binary's bytes as a byte string; a byte string as it is" [x]
   (if (binary? x) (vs.core/rt-bin-str x) x))
 
-(defn digest "the sha256 of x's bytes (a byte string or a binary), lowercase hex" [x] (h/hex (bytes-of x)))
+(defn digest "bk/bytes-digest of x's bytes (a byte string or a binary): sha256, lowercase hex" [x]
+  (bk/bytes-digest (bytes-of x)))
 
 (defn- hex-char? [c] (or (and (>= c 48) (<= c 57)) (and (>= c 97) (<= c 102))))
 
-(defn digest? "true when d is 64 lowercase hex digits" [d]
+(defn digest? "true when d has the shape of a build-keys digest: 64 lowercase hex digits" [d]
   (and (string? d) (= 64 (count d))
        (loop [i 0] (cond (= i 64) true (hex-char? (.charCodeAt d i)) (recur (inc i)) :else false))))
 
 (defn- need-digest [d what]
-  (when-not (digest? d) (refuse :bad-digest (str "build-cas: " what " is not a sha256 hex digest") {:value d})))
+  (when-not (digest? d) (refuse :bad-digest (str "build-cas: " what " is not a build-keys digest") {:value d})))
 
 (def units #{:ns :record :lib})
 
-(defn unit-of "the action's unit: :ns when absent; :record or :lib when named; anything else refused" [u]
+(defn unit-of "a unit kind: :ns when absent; :record or :lib when named; anything else refused" [u]
   (let [u (if (nil? u) :ns u)]
     (if (contains? units u) u (refuse :bad-unit (str "build-cas: unknown unit " (pr-str u)) {:unit u}))))
+
+(defn action-unit "the unit kind of a §3.3 action: its :unit's :unit (the W1-B unit map), or :unit itself" [action]
+  (let [u (:unit action)] (unit-of (if (map? u) (:unit u) u))))
+
+(defn keyed-action
+  "the action exactly as bk/action-key reads it (cmd a vector, env a map, inputs sorted) — what a manifest stores, so
+   bk/action-key of the stored action is the key"
+  [{:keys [rule tool cmd env inputs sister unit grant]}]
+  {:rule rule :tool {:id (:id tool) :digest (:digest tool)} :cmd (vec cmd) :env (into {} env)
+   :inputs (vec (sort inputs)) :sister sister :unit unit :grant grant})
+
+;; ── a reader for canonical EDN (the subset bk/canonical-edn writes; no macro image, no eval) ───────────────────
+
+(defn- ws? [c] (or (= c 32) (= c 10) (= c 9) (= c 13) (= c 44)))
+(defn- delim? [c] (or (ws? c) (= c 93) (= c 125) (= c 41)))
+
+(defn- hex-val [c] (cond (<= 48 c 57) (- c 48) (<= 97 c 102) (- c 87) (<= 65 c 70) (- c 55)
+                         :else (refuse :corrupt "build-cas: bad \\u escape" {})))
+
+(defn- read-at
+  "[value next-index] of the canonical-EDN form at i of s"
+  [s i n]
+  (let [i (loop [i i] (if (and (< i n) (ws? (.charCodeAt s i))) (recur (inc i)) i))]
+    (when (>= i n) (refuse :corrupt "build-cas: canonical EDN ends early" {}))
+    (let [c (.charCodeAt s i)]
+      (cond
+        (= c 34)   ;; a string
+        (loop [j (inc i) st (inc i) parts []]
+          (when (>= j n) (refuse :corrupt "build-cas: unterminated string" {}))
+          (let [d (.charCodeAt s j)]
+            (cond (= d 34) [(apply str (conj parts (subs s st j))) (inc j)]
+                  (= d 92) (let [e (.charCodeAt s (inc j)) p (conj parts (subs s st j))]
+                             (case e
+                               34 (recur (+ j 2) (+ j 2) (conj p "\""))
+                               92 (recur (+ j 2) (+ j 2) (conj p "\\"))
+                               110 (recur (+ j 2) (+ j 2) (conj p "\n"))
+                               114 (recur (+ j 2) (+ j 2) (conj p "\r"))
+                               116 (recur (+ j 2) (+ j 2) (conj p "\t"))
+                               117 (let [v (reduce (fn [a k] (+ (* a 16) (hex-val (.charCodeAt s (+ j 2 k))))) 0 (range 4))]
+                                     (recur (+ j 6) (+ j 6) (conj p (str (char v)))))
+                               (refuse :corrupt "build-cas: bad string escape" {})))
+                  :else (recur (inc j) st parts))))
+        (or (= c 91) (= c 123) (and (= c 35) (< (inc i) n) (= (.charCodeAt s (inc i)) 123)))
+        (let [close (if (= c 91) 93 125)
+              start (if (= c 35) (+ i 2) (inc i))
+              [xs j] (loop [j start xs []]
+                       (let [j (loop [j j] (if (and (< j n) (ws? (.charCodeAt s j))) (recur (inc j)) j))]
+                         (cond (>= j n) (refuse :corrupt "build-cas: unterminated collection" {})
+                               (= (.charCodeAt s j) close) [xs (inc j)]
+                               :else (let [[v k] (read-at s j n)] (recur k (conj xs v))))))]
+          (cond (= c 91) [xs j]
+                (= c 35) [(set xs) j]
+                :else (do (when (odd? (count xs)) (refuse :corrupt "build-cas: odd map" {}))
+                          [(into {} (map vec (partition 2 xs))) j])))
+        :else   ;; a token: nil, true, false, an integer, a keyword, a symbol
+        (let [j (loop [j i] (if (and (< j n) (not (delim? (.charCodeAt s j)))) (recur (inc j)) j))
+              tok (subs s i j)
+              c0 (.charCodeAt tok 0)]
+          [(cond (= tok "nil") nil (= tok "true") true (= tok "false") false
+                 (= c0 58) (keyword (subs tok 1))
+                 (or (<= 48 c0 57) (and (= c0 45) (> (count tok) 1) (<= 48 (.charCodeAt tok 1) 57)))
+                 (or (parse-long tok) (refuse :corrupt (str "build-cas: bad integer " tok) {}))
+                 :else (symbol tok))
+           j])))))
+
+(defn read-canonical
+  "the value of a canonical-EDN text; refuses :corrupt unless it is one form AND re-encodes (bk/canonical-edn) to the
+   same bytes — a non-canonical text is not this store's"
+  [s]
+  (let [n (count s)
+        [v j] (try (read-at s 0 n)
+                   (catch Exception e
+                     (if (:cas/error (ex-data e)) (throw e) (refuse :corrupt (str "build-cas: unreadable EDN: " (ex-message e)) {}))))]
+    (when-not (= j n) (refuse :corrupt "build-cas: trailing bytes after the form" {}))
+    (when-not (= s (bk/canonical-edn v)) (refuse :corrupt "build-cas: text is not canonical EDN" {}))
+    v))
 
 ;; ── the file system (one wasi arm each; a failure is the errno as a number) ────────────────────────────────────
 
 (defn read-file "the file's bytes, or nil" [p] (let [r (wasi/path-read p)] (if (number? r) nil r)))
-(defn- stat-type [p] (let [r (wasi/path-filestat p)] (if (number? r) nil (.charCodeAt r 16))))
+(defn- stat [p] (let [r (wasi/path-filestat p)] (if (number? r) nil r)))
+(defn- stat-type [p] (let [r (stat p)] (when r (.charCodeAt r 16))))
 (defn exists? [p] (some? (stat-type p)))
 (defn dir? [p] (= 3 (stat-type p)))
+
+(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+
+(defn mtime-ms "p's modification time in epoch milliseconds (filestat mtim @48, ns), or nil" [p]
+  (let [r (stat p)] (when r (quot (u64-at r 48) 1000000))))
 
 (defn mkdirs! [p]
   (when-not (dir? p)
     (let [i (loop [i (dec (count p))] (cond (<= i 0) 0 (= (.charCodeAt p i) 47) i :else (recur (dec i))))]
       (when (> i 0) (mkdirs! (subs p 0 i)))
       (wasi/path-create-directory p))))
-
-(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
 
 (defn list-dir "the names in directory p (without . and ..), or nil" [p]
   (loop [cookie 0 acc []]
@@ -114,19 +197,25 @@
         (refuse :io (cat* "build-cas: cannot rename onto " p " (errno " (str e) ")") {:path p :errno e})))
     nil))
 
-;; ── the build lock (an atomic mkdir of <root>/lock) ─────────────────────────────────────────────────────────────
+;; ── the build lock (an atomic mkdir of <root>/lock; aot.cljc's abandoned-lock rule) ─────────────────────────────
 
-(def lock-tries 200)   ;; × 25 ms: a holder gets 5 s before a waiter refuses
+(def lock-tries 200)          ;; × 25 ms: a live holder gets 5 s before a waiter refuses
+(def lock-stale-ms 1800000)   ;; aot.cljc's :lock-timeout-ms default: a lock older than 30 min is abandoned
 
 (defn lock!
-  "takes <root>/lock (mkdir is atomic: errno 20 while another holds it), retrying every 25 ms up to tries times; true,
-   or refuses :locked"
-  ([root] (lock! root lock-tries))
-  ([root tries]
+  "takes <root>/lock (mkdir is atomic: errno 20 while another holds it), retrying every 25 ms up to tries times. A
+   lock whose mtime is more than stale-ms old is treated as abandoned (cohost aot.cljc ensure!): it is removed and
+   the take retried. true, or refuses :locked"
+  ([root] (lock! root lock-tries lock-stale-ms))
+  ([root tries] (lock! root tries lock-stale-ms))
+  ([root tries stale-ms]
    (let [p (cat* root "/lock")]
      (loop [k 0]
-       (let [e (wasi/path-create-directory p)]
+       (let [e (wasi/path-create-directory p)
+             m (when-not (= e 0) (mtime-ms p))]
          (cond (= e 0) true
+               (and (some? m) (> (- (System/currentTimeMillis) m) stale-ms))
+               (do (wasi/path-remove-directory p) (recur (inc k)))
                (>= k tries) (refuse :locked (cat* "build-cas: lock held: " p) {:path p :errno e})
                :else (do (Thread/sleep 25) (recur (inc k)))))))))
 
@@ -168,8 +257,16 @@
            (not (= v (cat* version-line "\n"))) (refuse :bad-root (cat* "build-cas: " root " is not a vs-build-cas 1 store") {:root root})))
    {:tier 2 :root root}))
 
-(defn remote-stub "tier 3: a fake remote — a local directory in tier 2's layout, read only, no networking" [dir]
-  {:tier 3 :root dir :read-only true})
+(def trust-instances #{"team/main" "team/fetch" "team/local"})
+
+(defn remote-stub
+  "tier 3: a fake remote — the local directory dir in tier 2's layout, read only, no networking. With an instance
+   name (§3.3's trust tiers: team/main, team/fetch, team/local) it reads dir/<instance>; another name is refused"
+  ([dir] {:tier 3 :root dir :read-only true})
+  ([dir instance]
+   (when-not (contains? trust-instances instance)
+     (refuse :bad-instance (str "build-cas: unknown trust-tier instance " instance) {:instance instance}))
+   {:tier 3 :root (cat* dir "/" instance) :instance instance :read-only true}))
 
 (defn blob-path [t d] (cat* (:root t) "/cas/" d))
 (defn ac-path [t k] (cat* (:root t) "/ac/" k))
@@ -184,7 +281,7 @@
               {:digest d :where where}))
     s))
 
-(defn- file-get "the verified bytes at path p under marker p.ok (key k names the entry); nil on a miss" [p k where]
+(defn- file-get "the verified bytes at path p under its marker p.ok; nil on a miss" [p where]
   (let [m (read-marker (cat* p ".ok"))]
     (when-not (nil? m)
       (let [s (read-file p)]
@@ -199,15 +296,14 @@
       (publish! root (cat* p ".ok") (cat* nm ".ok") (marker-text (digest s) (count s))))))
 
 (defn put!
-  "stores x's bytes in tier t under their digest; the digest. An entry already published (its marker present) is not
-   rewritten. Tier 3 refuses :read-only."
+  "stores x's bytes in tier t under their digest; the digest. A published, verified entry is not rewritten; a
+   missing or corrupt one is (re)published. Tier 3 refuses :read-only."
   [t x]
   (let [s (bytes-of x) d (digest s)]
     (case (:tier t)
       1 (do (swap! (:blobs t) assoc d s) d)
       2 (let [p (blob-path t d)
-              ok (try (some? (file-get p d "tier 2")) (catch Exception e false))]
-          ;; a published, verified entry is not rewritten; a missing or corrupt one is (re)published
+              ok (try (some? (file-get p "tier 2")) (catch Exception e false))]
           (when-not ok (file-put! (:root t) p d s))
           d)
       3 (refuse :read-only "build-cas: the tier-3 stub is read only" {}))))
@@ -219,7 +315,7 @@
   (need-digest d "the blob digest")
   (case (:tier t)
     1 (let [s (get @(:blobs t) d)] (when-not (nil? s) (verified s d nil "tier 1")))
-    (2 3) (file-get (blob-path t d) d (str "tier " (:tier t)))))
+    (2 3) (file-get (blob-path t d) (str "tier " (:tier t)))))
 
 (defn has? "true when tier t holds a verified blob d" [t d] (some? (get-blob t d)))
 
@@ -231,93 +327,76 @@
 ;; ── manifests ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- clean-name [nm]
-  (when (or (= 0 (count nm))
-            (loop [n (count nm) i 0] (cond (= i n) false
-                              (contains? #{32 10 9 13} (.charCodeAt nm i)) true
-                              :else (recur n (inc i)))))
-    (refuse :bad-name (cat* "build-cas: output name must be non-empty with no space, tab or newline: " nm) {:name nm}))
+  (when (or (not (string? nm)) (= 0 (count nm)))
+    (refuse :bad-name (str "build-cas: an output name is a non-empty string: " (pr-str nm)) {:name nm}))
   nm)
 
-(defn manifest-text
-  "the manifest's byte-stable text. m: {:key k :unit u :exit n :log [digest size]? :outputs {name [digest size]}}"
-  [m]
-  (need-digest (:key m) "the action key")
-  (let [u (unit-of (:unit m))
-        outs (:outputs m)
-        names (b/sort-strings (vec (map clean-name (keys outs))))]
-    (cat* manifest-head "\n"
-          "key " (:key m) "\n"
-          "unit " (name u) "\n"
-          "exit " (str (or (:exit m) 0)) "\n"
-          (if-let [[d sz] (:log m)] (do (need-digest d "the log digest") (cat* "log " d " " (str sz) "\n")) "")
-          (b/join-bytes (map (fn [nm] (let [[d sz] (get outs nm)]
-                                        (need-digest d (cat* "output " nm))
-                                        (cat* "out " nm " " d " " (str sz) "\n")))
-                             names)))))
+(defn manifest
+  "the manifest map of an action's result: action the §3.3 action map; exit an integer; log [digest size] or nil;
+   outputs {name [digest size]}"
+  [action exit log outputs]
+  (let [a (keyed-action action) k (bk/action-key a)]
+    (cond-> {:key k :action a :unit (action-unit action) :exit exit
+             :outputs (into {} (map (fn [[nm [d sz]]] (need-digest d (str "output " nm)) [(clean-name nm) {:digest d :size sz}]) outputs))}
+      (some? log) (assoc :log (let [[d sz] log] (need-digest d "the log digest") {:digest d :size sz})))))
 
-(defn- split-sp [l] (loop [n (count l) st 0 i 0 out []]
-                      (cond (= i n) (conj out (subs l st i))
-                            (= (.charCodeAt l i) 32) (recur n (inc i) (inc i) (conj out (subs l st i)))
-                            :else (recur n st (inc i) out))))
+(defn manifest-text "the manifest's bytes: its canonical EDN (bk/canonical-edn)" [m] (bk/canonical-edn m))
+
+(defn parse-manifest
+  "the manifest of its bytes: canonical EDN, re-keying to its own :key; anything else refuses :corrupt"
+  [s]
+  (let [m (read-canonical s)]
+    (when-not (and (map? m) (digest? (:key m)) (map? (:action m)) (map? (:outputs m)) (integer? (:exit m)))
+      (refuse :corrupt "build-cas: malformed manifest" {}))
+    (when-not (= (:key m) (bk/action-key (:action m)))
+      (refuse :corrupt (str "build-cas: manifest's action does not re-key to " (:key m)) {:key (:key m)}))
+    (unit-of (:unit m))
+    m))
+
+(defn log-line [m md]
+  (cat* (bk/canonical-edn {:ms (System/currentTimeMillis) :key (:key m) :unit (:unit m) :exit (:exit m) :manifest md}) "\n"))
+
+(defn put-manifest!
+  "publishes manifest m under its action key in tier t, and appends its line to the action log (disk tiers); the
+   digest of the manifest bytes"
+  [t m]
+  (let [s (manifest-text m) k (:key m) md (digest s)]
+    (need-digest k "the action key")
+    (case (:tier t)
+      1 (do (swap! (:acs t) assoc k [s md]) md)
+      2 (do (file-put! (:root t) (ac-path t k) k s)
+            (let [e (wasi/path-write (cat* (:root t) "/log/actions.log") (log-line m md) 1)]
+              (when-not (= e 0) (refuse :io (str "build-cas: cannot append the action log (errno " e ")") {:errno e})))
+            md)
+      3 (refuse :read-only "build-cas: the tier-3 stub is read only" {}))))
+
+(defn get-manifest
+  "the manifest stored under action key k in tier t; nil on a miss. Refused :corrupt when its bytes do not match
+   their recorded digest, are not canonical, sit under another key, or do not re-key to k"
+  [t k]
+  (need-digest k "the action key")
+  (let [s (case (:tier t)
+            1 (when-let [[s md] (get @(:acs t) k)] (verified s md nil "tier 1 ac"))
+            (2 3) (file-get (ac-path t k) (str "tier " (:tier t) " ac")))]
+    (when-not (nil? s)
+      (let [m (parse-manifest s)]
+        (when-not (= (:key m) k) (refuse :corrupt (cat* "build-cas: manifest under " k " names key " (str (:key m))) {:key k}))
+        m))))
 
 (defn- split-nl [s] (loop [n (count s) st 0 i 0 out []]
                       (cond (= i n) (if (< st i) (conj out (subs s st i)) out)
                             (= (.charCodeAt s i) 10) (recur n (inc i) (inc i) (conj out (subs s st i)))
                             :else (recur n st (inc i) out))))
 
-(defn parse-manifest "the manifest map of its text; malformed text refuses :corrupt" [s]
-  (let [ls (split-nl s)
-        bad (fn [why] (refuse :corrupt (str "build-cas: malformed manifest: " why) {}))]
-    (when-not (= (first ls) manifest-head) (bad "head"))
-    (reduce (fn [m l]
-              (let [f (split-sp l)]
-                (case (first f)
-                  "key" (assoc m :key (second f))
-                  "unit" (assoc m :unit (unit-of (keyword (second f))))
-                  "exit" (assoc m :exit (parse-long (second f)))
-                  "log" (assoc m :log [(nth f 1) (parse-long (nth f 2))])
-                  "out" (assoc-in m [:outputs (nth f 1)] [(nth f 2) (parse-long (nth f 3))])
-                  (bad (str "line " l)))))
-            {:outputs {}} (rest ls))))
-
-(defn log-line [k u exit md] (cat* (str (System/currentTimeMillis)) " " k " " (name u) " " (str exit) " " md "\n"))
-
-(defn put-manifest!
-  "publishes manifest m under its action key in tier t, and appends its line to the action log (disk tiers); the
-   manifest text's digest"
-  [t m]
-  (let [s (manifest-text m) k (:key m) md (digest s)]
-    (case (:tier t)
-      1 (do (swap! (:acs t) assoc k s) md)
-      2 (do (file-put! (:root t) (ac-path t k) k s)
-            (let [e (wasi/path-write (cat* (:root t) "/log/actions.log") (log-line k (unit-of (:unit m)) (or (:exit m) 0) md) 1)]
-              (when-not (= e 0) (refuse :io (str "build-cas: cannot append the action log (errno " e ")") {:errno e})))
-            md)
-      3 (refuse :read-only "build-cas: the tier-3 stub is read only" {}))))
-
-(defn get-manifest
-  "the manifest stored under action key k in tier t, parsed; nil on a miss; corrupt bytes refused. The tier-1 copy is
-   held with its digest so corruption there is caught as well"
-  [t k]
-  (need-digest k "the action key")
-  (let [s (case (:tier t)
-            1 (get @(:acs t) k)
-            (2 3) (file-get (ac-path t k) k (str "tier " (:tier t) " ac")))]
-    (when-not (nil? s)
-      (let [m (parse-manifest s)]
-        (when-not (= (:key m) k) (refuse :corrupt (cat* "build-cas: manifest under " k " names key " (str (:key m))) {:key k}))
-        m))))
-
-(defn action-log "the disk tier's action-log lines, oldest first" [t]
-  (split-nl (or (read-file (cat* (:root t) "/log/actions.log")) "")))
+(defn action-log "the disk tier's action log, oldest first: one map per line" [t]
+  (mapv read-canonical (split-nl (or (read-file (cat* (:root t) "/log/actions.log")) ""))))
 
 (defn record-action!
-  "stores an action's result in tier t: each output's bytes and the log's bytes as blobs, then the manifest. outputs is
-   {name bytes}; the manifest map"
-  [t k unit exit log-bytes outputs]
+  "stores an action's result in tier t: each output's bytes and the log's bytes as blobs, then the manifest, under
+   bk/action-key of action. outputs is {name bytes}; the manifest map"
+  [t action exit log-bytes outputs]
   (let [outs (into {} (map (fn [[nm s]] [nm [(put! t s) (count (bytes-of s))]]) outputs))
-        m (cond-> {:key k :unit (unit-of unit) :exit exit :outputs outs}
-            (some? log-bytes) (assoc :log [(put! t log-bytes) (count (bytes-of log-bytes))]))]
+        m (manifest action exit (when (some? log-bytes) [(put! t log-bytes) (count (bytes-of log-bytes))]) outs)]
     (put-manifest! t m)
     m))
 
