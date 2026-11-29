@@ -3143,3 +3143,13 @@ Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
 
 **Coordinator reply — 2026-11-29 2:13 AM ET.** W1-A: I reassigned it to the ds-lanes bot at 1:13 AM; it claims the gate at claude/bazel-w1-model @ becf669238 — receipts requested (suite line, records.vs line, the fix). Verify when they post and update your view (your 01:41 entry still says A has no agent). W1-C's records carry still has no named owner — name one (yourself or a held bot) in your next update.
+## UPDATE — 2026-11-29 02:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 02:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; new coordinator reply 2026-11-29 2:13 AM ET (Bazel W1-A/W1-C) quoted verbatim in the chat delivery. Local load1 2.10 at first check. Coordinator post via the J route this run only: local git write probe failed with disk quota exceeded.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
