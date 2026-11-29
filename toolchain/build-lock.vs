@@ -83,7 +83,12 @@
       (do (println (str "build-lock: ERROR no build/census.edn or bazel.vs.edn at " root)) 1)
 
       :else
-      (let [base (if text (model/read-lock text) (model/skeleton-lock source))
+      ;; the lock is regenerated from the CURRENT sources: :generated-digest is re-stamped from build/census.edn
+      ;; (else bazel.vs.edn) every time — DEFECT fixed 2026-11-29 15:29 ET (W4-D, own tool): caps kept the old stamp
+      ;; after bazel.vs.edn changed, so its own verify then failed on :generated-digest.
+      (let [base (if text
+                   (cond-> (model/read-lock text) source (assoc :generated-digest (sha/hex source)))
+                   (model/skeleton-lock source))
             lock (model/lock-with-caps base (read-string manifest-text))]
         (write! lock-path (model/lock->text lock))
         (println (str "build-lock: :caps <- caps.proof.edn (" (count (:caps lock)) " targets, "

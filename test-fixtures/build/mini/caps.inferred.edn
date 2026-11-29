@@ -1,20 +1,21 @@
 ;; caps.inferred.edn — Layer-1 inferred sets for the miniature, {label {sister #{…}}} (IMPL-PLAN §3.6).
-;; ALL FIXTURE-STATED (hand-stated) at W4-D's base 9f2bdd2a26: no Layer-1 tagger output is in the base.
-;;   :vs   — the VS analyzer tagging (capability plan Phase 3) is not in the base; stated as the linked VS
-;;           runtime's import baseline (every `vs compile` module imports the same 22 preview1 functions).
-;;   :clj  — W4-A's Java tagger (java.time + java.nio.file in java/mini/TimeFiles.java): stated.
-;;   :lpy  — W4-B's Python tagger (pathlib + time in py/mini_paths.py): stated.
-;;   :glj  — W4-C's Go tagger (net/http in go/minihttp/minihttp.go): stated.
-;;   :jank — no tagger by design: the jank leg's inferred slot is its DECLARED :caps in bazel.vs.edn.
-;; Re-run the live comparison when the sibling taggers land: replace a leg's set here with its output.
+;;   :vs       — VS analyzer tagging (capability plan Phase 3) is not in the base; HAND-STATED as the linked VS
+;;               runtime's import baseline (every `vs compile` module imports the same 22 preview1 functions).
+;;   :clj      — W4-A's Java tagger: FIXTURE-STATED (no W4-A output yet).
+;;   :lpy      — W4-B's Python tagger: FIXTURE-STATED (no W4-B output yet).
+;;   :glojure  — LIVE: W4-C's Go tagger (toolchain/build-tags-go.vs + src/vs/toolchain/build_tags_go.edn at
+;;               claude/bazel-w4c-go-jank 9d31392f8b), re-derived by W4-D on the grok box 2026-11-29 15:27 ET:
+;;               build-tags-go --label //:miniprobe --dep example.com/mini/minihttp minihttp.caps.edn
+;;               go/cmd/miniprobe/main.go -> "inferred 21 findings 0" (minihttp alone: the same 21).
+;;   :jank     — no tagger by design: the jank leg's inferred slot is its DECLARED :caps in bazel.vs.edn, so
+;;               //jank/clock:clock has no entry here.
 {"//src/mini:mini.core"
  {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
         "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens"
         "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}
   :clj #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock" "wasi:filesystem/preopens"
          "wasi:filesystem/types" "wasi:io/streams"}
-  :lpy #{"wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
-  :glj #{"wasi:http/incoming-handler" "wasi:http/types" "wasi:io/streams"}}
+  :lpy #{"wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}}
  "//src/mini:mini.app"
  {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
         "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens"
@@ -22,4 +23,11 @@
  "//src/mini:mini.unused"
  {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
         "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens"
-        "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}}}
+        "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}}
+ "//:miniprobe"
+ {:glojure #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+             "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens"
+             "wasi:filesystem/types" "wasi:http/incoming-handler" "wasi:http/outgoing-handler" "wasi:http/types"
+             "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/instance-network"
+             "wasi:sockets/ip-name-lookup" "wasi:sockets/network" "wasi:sockets/tcp"
+             "wasi:sockets/tcp-create-socket" "wasi:sockets/udp"}}}
