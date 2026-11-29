@@ -8,15 +8,15 @@
 
    Tier 1 is in memory (one process). Tier 2 is a directory on disk that sits BESIDE the existing caches
    (~/.cache/vs-session, cohost's aot cache) and never shares a path with them (DP-2): default root
-   $HOME/.cache/vs-build-cas, or VS_BUILD_CAS. Tier 3 is a client STUB that reads a local directory laid out as tier 2
+   $HOME/.cache/vs-build (IMPL-PLAN §3.3), or VS_BUILD_CAS. Tier 3 is a client STUB that reads a local directory laid out as tier 2
    as a fake remote — read-only, no networking (the real remote is Wave 5).
 
-   TIER-2 LAYOUT (one version line, then fan-out by the first two hex digits):
+   TIER-2 LAYOUT (IMPL-PLAN §3.3: `cas/<sha256>` + `ac/<action-key>`; the markers beside each entry):
      <root>/VERSION                   `vs-build-cas 1`
-     <root>/cas/<d0d1>/<digest>       a blob's bytes
-     <root>/cas/<d0d1>/<digest>.ok    its marker: `vs-build-cas 1 <digest> <size>`
-     <root>/ac/<k0k1>/<key>           an action's manifest (text, below)
-     <root>/ac/<k0k1>/<key>.ok        its marker: `vs-build-cas 1 <sha256 of the manifest bytes> <size>`
+     <root>/cas/<digest>              a blob's bytes
+     <root>/cas/<digest>.ok           its marker: `vs-build-cas 1 <digest> <size>`
+     <root>/ac/<key>                  an action's manifest (text, below)
+     <root>/ac/<key>.ok               its marker: `vs-build-cas 1 <sha256 of the manifest bytes> <size>`
      <root>/log/actions.log           the action log: one appended line per published manifest
      <root>/tmp/                      staging for temp+rename
      <root>/lock/                     the build lock while held (an atomic mkdir)
@@ -156,7 +156,7 @@
   {:tier 1 :blobs (atom {}) :acs (atom {})})
 
 (defn default-root []
-  (or (System/getenv "VS_BUILD_CAS") (cat* (or (System/getenv "HOME") "") "/.cache/vs-build-cas")))
+  (or (System/getenv "VS_BUILD_CAS") (cat* (or (System/getenv "HOME") "") "/.cache/vs-build")))
 
 (defn disk-tier "tier 2: the disk store at root (created with its layout when absent); refuses a root whose VERSION
    is another store's"
@@ -171,9 +171,8 @@
 (defn remote-stub "tier 3: a fake remote — a local directory in tier 2's layout, read only, no networking" [dir]
   {:tier 3 :root dir :read-only true})
 
-(defn- fan [root kind d] (cat* root "/" kind "/" (subs d 0 2)))
-(defn blob-path [t d] (cat* (fan (:root t) "cas" d) "/" d))
-(defn ac-path [t k] (cat* (fan (:root t) "ac" k) "/" k))
+(defn blob-path [t d] (cat* (:root t) "/cas/" d))
+(defn ac-path [t k] (cat* (:root t) "/ac/" k))
 
 (defn- verified "s when its digest is d (and its size sz when given), else refuses :corrupt" [s d sz where]
   (let [got (digest s)]
@@ -226,9 +225,8 @@
 
 (defn blob-digests "the digests published in a disk tier (marker present), sorted" [t]
   (b/sort-strings
-   (vec (mapcat (fn [f] (let [ns (or (list-dir (cat* (:root t) "/cas/" f)) [])]
-                          (keep (fn [n] (when (and (= 67 (count n)) (= (subs n 64 67) ".ok")) (subs n 0 64))) ns)))
-                (or (list-dir (cat* (:root t) "/cas")) [])))))
+   (vec (keep (fn [n] (when (and (= 67 (count n)) (= (subs n 64 67) ".ok")) (subs n 0 64)))
+              (or (list-dir (cat* (:root t) "/cas")) [])))))
 
 ;; ── manifests ───────────────────────────────────────────────────────────────────────────────────────────────────
 

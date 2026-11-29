@@ -76,7 +76,7 @@
     (doseq [[nm s] [["all-256" all-bytes] ["empty" ""] ["big" big]]]
       (testing (str "put→get byte-identical through disk: " nm)
         (let [d (cas/put! t s) g (cas/get-blob t d) f (cas/read-file (cas/blob-path t d))]
-          (is (= (str root "/cas/" (subs d 0 2) "/" d) (cas/blob-path t d)))
+          (is (= (str root "/cas/" d) (cas/blob-path t d)))
           (is (= 0 (mismatches s g)))
           (is (= s g))
           (is (= s f))
