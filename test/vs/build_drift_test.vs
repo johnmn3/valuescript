@@ -202,34 +202,59 @@
     (testing "default kind is :library"
       (is (= :library (model/target-kind config "//fx:bare"))))))
 
-;; ── shared-runtime legs (W4-B :lpy, 17:33 ET): ceiling = the runtime's import proof, drift on the observed set ──
+;; ── shared-runtime legs (John's ruling 2026-11-29 6:04 PM ET, option (ii): "Require the runtime's full reach to fit
+;;    the budget."): proven = the runtime's full import reach; the observed set is information only ──────────────
 
-(deftest shared-runtime-leg-packages-its-observed-set
-  (let [rt (fixture "hello.wasm")
-        observed #{"wasi:filesystem/types" "wasi:io/streams" "wasi:clocks/wall-clock"}
-        inferred (conj observed "wasi:filesystem/preopens" "wasi:clocks/monotonic-clock")]
-    (testing "observed ⊆ inferred: the observed set ships; the runtime's reach past inferred is recorded"
-      (let [r (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes rt :observed observed
-                                        :inferred inferred :budget inferred})]
-        (is (= observed (:proven r)))
-        (is (= ["wasi:clocks/monotonic-clock" "wasi:filesystem/preopens"] (:headroom r)))
-        (is (= hello-proven (:ceiling r)))
-        (is (= (vec (sort (filter (fn [c] (not (contains? inferred c))) hello-proven))) (:runtime-excess r)))))
-    (testing "an observed capability outside inferred is drift, naming the runtime import that reaches it"
-      (let [e (thrown (fn [] (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes rt
-                                                        :observed (conj observed "wasi:cli/stdout")
-                                                        :inferred inferred})))]
+(def mini-paths-inferred
+  "W4-B's Layer-1 set for //:mini_paths (claude/bazel-w4-basilisp @ 733f486577)"
+  #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams" "wasi:clocks/wall-clock"
+    "wasi:clocks/monotonic-clock"})
+
+(def mini-paths-observed #{"wasi:filesystem/types" "wasi:io/streams" "wasi:clocks/wall-clock"})
+
+(deftest shared-runtime-leg-is-proven-on-the-runtimes-full-reach
+  (let [rt (fixture "hello.wasm")]
+    (testing "a runtime whose full reach fits inferred packages; proven = the reach, observed recorded only"
+      (let [r (proof/package-unit-leg! {:label "//:u" :leg :lpy :runtime-bytes rt :runtime-digest "d"
+                                        :observed #{"wasi:io/streams"} :inferred hello-proven :budget hello-proven})]
+        (is (= hello-proven (:proven r)))
+        (is (= #{"wasi:io/streams"} (:observed r)))
+        (is (= [] (:headroom r)))))
+    (testing "an observed set inside inferred does NOT pass when the runtime reaches further"
+      (let [e (thrown (fn [] (proof/package-unit-leg! {:label "//:u" :leg :lpy :runtime-bytes rt :runtime-digest "d"
+                                                        :observed #{"wasi:io/streams"}
+                                                        :inferred #{"wasi:io/streams"}})))]
         (is (= :build-proof/drift (:type (ex-data e))))
-        (is (= "wasi:cli/stdout" (:capability (ex-data e))))
-        (is (str/starts-with? (:import (ex-data e)) "wasi_snapshot_preview1/"))))
-    (testing "an observation the runtime cannot import is refused: it is not of this runtime"
-      (let [e (thrown (fn [] (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes rt
-                                                        :observed (conj observed "wasi:sockets/tcp")
-                                                        :inferred (conj inferred "wasi:sockets/tcp")})))]
-        (is (= :build-proof/observed-outside-runtime (:type (ex-data e))))
-        (is (= "wasi:sockets/tcp" (:capability (ex-data e))))))
-    (testing "a library's budget is re-checked on the observed set"
-      (is (= :build-proof/over-budget
-             (:type (ex-data (thrown (fn [] (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes rt
-                                                                       :observed observed :inferred inferred
-                                                                       :budget #{"wasi:io/streams"}}))))))))))
+        (is (true? (:shared-runtime (ex-data e))))
+        (is (= (vec (sort (disj hello-proven "wasi:io/streams"))) (:extra (ex-data e))))))))
+
+(deftest mini-paths-fails-on-pythons-full-reach
+  (let [rt (tf "shared-runtime/python-imports.wasm")
+        e (thrown (fn [] (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes rt
+                                                    :runtime-digest "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+                                                    :observed mini-paths-observed :inferred mini-paths-inferred
+                                                    :budget mini-paths-inferred})))
+        d (ex-data e)]
+    (testing "the leg fails the drift rule, not the budget re-check (drift runs first)"
+      (is (= :build-proof/drift (:type d)))
+      (is (= "//:mini_paths" (:label d)))
+      (is (= :lpy (:leg d))))
+    (testing "the 9 capabilities python.wasm reaches past W4-B's 5"
+      (is (= ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+              "wasi:io/poll" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"]
+             (:extra d))))
+    (testing "the message names the leg, the extra capabilities with their imports, and the runtime digest"
+      (is (str/includes? (ex-message e) "//:mini_paths leg :lpy on shared runtime sha256 739110bcce69adef"))
+      (is (str/includes? (ex-message e) "reaches 9 capabilities outside its inferred set"))
+      (is (str/includes? (ex-message e) "wasi:sockets/tcp (import wasi_snapshot_preview1/sock_accept"))
+      (is (= "wasi:cli/environment" (:capability d)))
+      (is (= "wasi_snapshot_preview1/args_get" (:import d)))
+      (is (= "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00" (:runtime-digest d))))))
+
+(deftest lock-verify-refuses-an-observed-set-record
+  (let [manifest {"//:mini_paths" {:lpy {:proven mini-paths-observed :proof :observed :runtime "out/lpy/python.wasm"
+                                         :digest "739110bc"}}}
+        lock (model/lock-with-caps {:caps {} :generated-digest "00" :resolved {} :targets {}} manifest)
+        problems (model/verify-lock {:lock-text (model/lock->text lock)
+                                     :manifest-text (pr-str manifest)})]
+    (is (some (fn [p] (str/includes? p "recorded on its OBSERVED set on shared runtime sha256 739110bc")) problems))))

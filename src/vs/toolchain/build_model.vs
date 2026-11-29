@@ -477,7 +477,8 @@
    strings, empty on PASS. Checks: (1) the lock is the canonical text of its own data; (2) against sources:
    :generated-digest is the sha256 of build/census.edn, else of bazel.vs.edn; (3) against the manifest:
    :caps equals the manifest's proven sets leg for leg, and each manifest module still has its recorded
-   digest (a shared-runtime leg: its :runtime module); (4) every :caps name is a registry name; (5) D2 program gate: no program leg's :caps widens past
+   digest (a shared-runtime leg: its :runtime module), and no shared-runtime row stands on an OBSERVED set
+   (John's ruling 2026-11-29 6:04 PM ET: proven is the runtime's full import reach); (4) every :caps name is a registry name; (5) D2 program gate: no program leg's :caps widens past
    its declared budget (each problem names the capability)."
   [{:keys [lock-text config-text census-text manifest-text module-digests]}]
   (if (nil? lock-text)
@@ -499,6 +500,12 @@
            (map (fn [p] (str "caps " (:label p) " " (:leg p) " " (name (:problem p))
                              " — lock " (pr-str (:lock p)) " vs proven " (pr-str (:proven p))))
                 (lock-manifest-problems lock manifest))
+           (for [[label legs] (sort-by key manifest)
+                 [leg row] (by-str legs)
+                 :when (= :observed (:proof row))]
+             (str "caps " label " " leg " recorded on its OBSERVED set on shared runtime sha256 " (:digest row)
+                  " — superseded: proven is the runtime's full import reach (ruling 2026-11-29 6:04 PM ET);"
+                  " re-run build-proof --package"))
            (for [[label legs] (sort-by key manifest)
                  [leg row] (by-str legs)
                  :let [mod (or (:module row) (:runtime row)) have (get module-digests mod ::absent)]

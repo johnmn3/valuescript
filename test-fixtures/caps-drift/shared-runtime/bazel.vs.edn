@@ -1,0 +1,9 @@
+;; W4-D negative fixture (John's ruling 2026-11-29 6:04 PM ET, option (ii)): W4-B's //:mini_paths :lpy leg, whose
+;; proven set is its shared runtime's FULL import reach. The runtime here is python.wasm's import section extracted
+;; (python-imports.wasm, 14 interfaces); the budget and inferred set are W4-B's 5 (claude/bazel-w4-basilisp @ 733f486577).
+;; Packaging must FAIL drift naming the 9 capabilities past inferred and the runtime digest.
+{:bazel/version 1 :module {:name "fx-shared-runtime" :version "0.0.1"}
+ :sisters {:lpy {:runtime :wasm-cpython}}
+ :targets [{:label "//:mini_paths" :rule :basilisp_library
+            :caps {:lpy #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"
+                          "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}}}]}

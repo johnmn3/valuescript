@@ -268,41 +268,47 @@
     {:proven (:proven p) :headroom (:headroom d) :imports (count (:imports p))}))
 
 (defn unit-proof
-  "a shared-runtime leg's proof: the runtime's import proof c (prove-module) and the unit's observed set ->
-   {:proven observed :imports [the runtime's import rows, each narrowed to the observed capabilities it reaches]
-    :ceiling (:proven c) :outside [observed names the runtime cannot import, sorted] :unknown (:unknown c)}"
+  "a shared-runtime leg's proof (John's ruling 2026-11-29 6:04 PM ET, option (ii): \"Require the runtime's full
+   reach to fit the budget.\"): proven = the runtime's FULL import reach c (prove-module of the shared runtime),
+   the upper bound of anything a unit on it can do. The unit's observed set (W4-B: a WASI trace of one driver run)
+   is recorded as information only. -> {:proven (:proven c) :imports (:imports c) :unknown (:unknown c)
+   :observed #{…} :unobserved [proven − observed, sorted] :outside [observed names the runtime cannot import]}"
   [c observed]
   (let [obs (set observed)]
-    {:proven obs
-     :imports (vec (keep (fn [r] (let [cs (into #{} (filter (fn [x] (contains? obs x)) (:caps r)))]
-                                   (when (seq cs) (assoc r :caps cs))))
-                         (:imports c)))
-     :ceiling (:proven c)
-     :outside (vec (sort (filter (fn [x] (not (contains? (:proven c) x))) obs)))
-     :unknown (:unknown c)}))
+    {:proven (:proven c)
+     :imports (:imports c)
+     :unknown (:unknown c)
+     :observed obs
+     :unobserved (vec (sort (filter (fn [x] (not (contains? obs x))) (:proven c))))
+     :outside (vec (sort (filter (fn [x] (not (contains? (:proven c) x))) obs)))}))
+
+(defn shared-runtime-drift-message
+  "the red line for a shared-runtime leg whose runtime reaches past inferred (one string; check-caps-drift and
+   package-unit-leg! both print it)"
+  [label leg digest violations]
+  (str "drift: " label " leg " leg " on shared runtime sha256 " digest " reaches " (count violations)
+       " capabilities outside its inferred set: "
+       (str/join "; " (map (fn [x] (str (:capability x) " (import " (str/join ", " (:imports x)) ")")) violations))
+       " — proven (the runtime's full import reach) ⊄ inferred"))
 
 (defn package-unit-leg!
-  "THE PACKAGING STEP for a SHARED-RUNTIME leg (W4-D, live :lpy from W4-B): the compiled unit (a hash-based
-   .pyc / .lpyc) is not a wasm module, it runs on the sister's shared runtime (python.wasm). Two Layer-2
-   inputs, both required:
-     · runtime-bytes — the runtime module; its import proof is the CEILING (all the unit can ever reach)
-     · observed      — the unit's observed set from the sister's prover (W4-B: WASI trace minus the
-                       interpreter baseline, clock/fd refined) — the W4-B §3.6 reading, adopted provisionally
-   observed ⊄ ceiling refuses (:build-proof/observed-outside-runtime: the observation is not of this runtime).
-   The drift rule and the library budget re-check then apply to the observed set, naming the runtime imports
-   that reach each capability. Answers {:proven observed :headroom […] :imports n :ceiling #{…}
-   :runtime-excess […]}, runtime-excess = ceiling − inferred: what the runtime can reach that the unit's
-   inferred set does not grant (recorded, not failed — the open §3.6 question for shared-runtime legs)."
-  [{:keys [label leg runtime-bytes observed inferred budget kind]}]
+  "THE PACKAGING STEP for a SHARED-RUNTIME leg (:lpy — a .pyc on python.wasm, no per-target module). Per John's
+   ruling (2026-11-29 6:04 PM ET, option (ii)) the proven set is the shared runtime's full import reach: the drift
+   rule (proven ⊆ inferred) and, for a library, the D2 budget re-check run against it. A violation throws
+   ex-info {:type :build-proof/drift :label :leg :capability (first) :import (first import proving it)
+   :violations […] :extra [every capability outside inferred] :runtime-digest} naming the leg, the extra
+   capabilities and the runtime digest. The observed set is recorded, never checked.
+   Answers {:proven #{…} :headroom […] :imports n :observed #{…} :unobserved […]}."
+  [{:keys [label leg runtime-bytes runtime-digest observed inferred budget kind]}]
   (let [c (prove-module! runtime-bytes)
         p (unit-proof c observed)
-        outside (:outside p)]
-    (when (seq outside)
-      (throw (ex-info (str "shared runtime: " label " leg " leg " observes " (str/join ", " outside)
-                           " which its runtime module cannot import — the observation is not of this runtime")
-                      {:type :build-proof/observed-outside-runtime :label label :leg leg
-                       :capability (first outside) :extra outside})))
-    (let [d (check-drift! label leg p inferred)]
-      (when-not (= kind :program) (check-budget! label leg p budget))
-      {:proven (:proven p) :headroom (:headroom d) :imports (count (:imports c)) :ceiling (:ceiling p)
-       :runtime-excess (vec (sort (filter (fn [x] (not (contains? (set inferred) x))) (:ceiling p))))})))
+        d (drift p inferred)
+        v (:violations d)]
+    (when (seq v)
+      (throw (ex-info (shared-runtime-drift-message label leg runtime-digest v)
+                      {:type :build-proof/drift :label label :leg leg :shared-runtime true
+                       :capability (:capability (first v)) :import (first (:imports (first v)))
+                       :violations v :extra (mapv :capability v) :runtime-digest runtime-digest})))
+    (when-not (= kind :program) (check-budget! label leg p budget))
+    {:proven (:proven p) :headroom (:headroom d) :imports (count (:imports c))
+     :observed (:observed p) :unobserved (:unobserved p)}))

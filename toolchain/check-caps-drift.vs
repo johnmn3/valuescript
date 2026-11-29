@@ -25,7 +25,8 @@
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
-            [vs.toolchain.build-proof :as proof]))
+            [vs.toolchain.build-proof :as proof]
+            [vs.toolchain.sha256 :as sha]))
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))
 
@@ -112,24 +113,29 @@
                     ;; the proven set on file is held to the inferred set as recorded; re-proved when the module exists
                     (let [extra (vec (sort (filter (fn [c] (not (contains? (set inferred) c))) (:proven on-file))))]
                       {:manifest-only 1 :on-file (norm (str root-rel "/" rel))
-                       :red (mapv (fn [c] (str "RED " where ": drift on file — recorded proven " c " outside its inferred set")) extra)})
+                       :red (vec (concat
+                                  (when (= :observed (:proof on-file))
+                                    [(str "RED " where ": recorded on its OBSERVED set (runtime sha256 " (:digest on-file)
+                                          ") — a shared-runtime leg's proven set is the runtime's full import reach"
+                                          " (ruling 2026-11-29 6:04 PM ET); re-run build-proof --package")])
+                                  (mapv (fn [c] (str "RED " where ": drift on file — recorded proven " c " outside its inferred set")) extra)))})
                     (nil? b) {:red [(str "RED " where ": cannot read module " rel)]}
                     (nil? inferred) {:red [(str "RED " where ": no inferred set (caps.inferred.edn / declared jank :caps)")]}
                     (and shared? (nil? observed)) {:red [(str "RED " where ": cannot read observed set " (:observed entry))]}
                     :else
-                    ;; a shared-runtime leg (lpy): the runtime's fresh proof is the ceiling, the sister prover's
-                    ;; observed set is what the drift rule holds to inferred (build_proof/unit-proof)
+                    ;; a shared-runtime leg (lpy): proven = the runtime's fresh full import reach (John's ruling
+                    ;; 2026-11-29 6:04 PM ET); the sister prover's observed set is information only
                     (let [c (proof/prove-module b)
                           p (if shared? (proof/unit-proof c (:proven observed)) c)
                           d (proof/drift p inferred)]
                       {:on-file (when on-file (norm (str root-rel "/" rel)))
                        :red (vec (concat
                                   (map (fn [u] (str "RED " where ": unknown import " (:module u) "/" (:name u))) (:unknown p))
-                                  (map (fn [x] (str "RED " where ": observes " x " which its runtime " rel " cannot import"))
-                                       (:outside p))
-                                  (map (fn [v] (str "RED " where ": drift — proves " (:capability v) " (import "
-                                                    (str/join ", " (:imports v)) ") outside its inferred set"))
-                                       (:violations d))
+                                  (if (and shared? (seq (:violations d)))
+                                    [(str "RED " where ": " (proof/shared-runtime-drift-message label leg (sha/hex b) (:violations d)))]
+                                    (map (fn [v] (str "RED " where ": drift — proves " (:capability v) " (import "
+                                                      (str/join ", " (:imports v)) ") outside its inferred set"))
+                                         (:violations d)))
                                   (cond (nil? manifest) [(str "RED " where ": no proven set on file (no caps.proof.edn; run build-proof --package)")]
                                         (nil? on-file) [(str "RED " where ": no proven set on file in caps.proof.edn")]
                                         (not= (set (:proven on-file)) (:proven p))

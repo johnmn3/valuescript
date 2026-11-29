@@ -212,3 +212,44 @@ I read all three branches without changing them, through detached worktrees.
 - **W4-B `lpy-prove --mini`** finds its source only with a cwd preopen. Under `--dir /::/` it fails with `build-tags-py: missing source test-fixtures/build/mini/py/mini_paths.py`; it passes with `--dir .::. --dir /::/`. Provenance: w4b-ro @ 733f486577, wasmtime 45.0.1, compiled with `bin/vs compile`.
 - **W4-A `teavm_gate.vs`** gives FileNotFound for an absolute module path outside its tree under the same flags. A relative path inside the tree passes.
 - Both match W4-D's own errno 44 seen at 14:10 ET with `--dir /::/`. That points at the guest's path resolution in the runner rather than either lane. Not reproduced further.
+
+## Ruling (ii) on shared-runtime legs (18:04–18:25 ET, grok box; logs/ruling-ii-run.txt)
+
+John, 2026-11-29 6:04 PM ET, answering the QUESTION with option (ii): **"Require the runtime's full reach to fit the budget."**
+
+Implemented on `bazel-grok/jolt-clj-body-w4d`:
+- **Packaging:** for a shared-runtime leg, `build_proof/unit-proof` + `package-unit-leg!` now set proven = the shared runtime's **full import reach** (a fresh `prove-module` of the runtime). The drift rule (proven ⊆ inferred) and, for a library, the D2 budget re-check run against that set.
+  - A violation throws `:build-proof/drift` with `:shared-runtime true :extra [...] :runtime-digest`.
+  - The message names the leg, each extra capability with the runtime imports that reach it, and the runtime sha256.
+  - The observed set (W4-B's trace) is recorded as `:observed` and is information only. It is never checked.
+  - A row that passes is written as `:proof :runtime-reach`.
+- **check-caps-drift:** on a shared-runtime leg it prints the same red line, which includes the leg, the extra capabilities and the runtime digest.
+  - If a checkout has no runtime module, and the record on file is an observed-set (`:proof :observed`) row, the gate is red instead of trusting it.
+- **verify-lock** (`build-lock verify`, `check-build-lock`): red on any manifest row that stands on an observed set.
+- **Negative fixture `test-fixtures/caps-drift/shared-runtime/` (EXPECT-RED):** W4-B's //:mini_paths with its 5-name budget and inferred set, on `python-imports.wasm`. That module is python.wasm's import section extracted by `make-fixtures.vs`: the 42 preview1 functions, which prove the same 14 interfaces.
+- **Tests:** `shared-runtime-leg-is-proven-on-the-runtimes-full-reach`, `mini-paths-fails-on-pythons-full-reach` (asserts the shape: `:build-proof/drift`, label, leg, the 9 extras exactly, the message with digest 739110bc…, and the first import `args_get`), and `lock-verify-refuses-an-observed-set-record`.
+
+**Result: //:mini_paths fails, as expected.** There is no fake green.
+- `build-proof --package` exits 1, so `caps.proof.edn` is **not** rewritten. The file on record is still the 17:43 ET one, where `:lpy` stands on its observed set. `build-lock verify` and `check-build-lock` now refuse that record.
+- Red lines, verbatim:
+```
+build-proof: FAIL drift: //:mini_paths leg :lpy on shared runtime sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00 reaches 9 capabilities outside its inferred set: wasi:cli/environment (import wasi_snapshot_preview1/args_get, wasi_snapshot_preview1/args_sizes_get, wasi_snapshot_preview1/environ_get, wasi_snapshot_preview1/environ_sizes_get); wasi:cli/exit (import wasi_snapshot_preview1/proc_exit); wasi:cli/stderr (import wasi_snapshot_preview1/fd_write); wasi:cli/stdin (import wasi_snapshot_preview1/fd_read); wasi:cli/stdout (import wasi_snapshot_preview1/fd_write); wasi:io/poll (import wasi_snapshot_preview1/poll_oneoff, wasi_snapshot_preview1/sched_yield); wasi:random/random (import wasi_snapshot_preview1/random_get); wasi:sockets/tcp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown); wasi:sockets/udp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown) — proven (the runtime's full import reach) ⊄ inferred
+build-lock: FAIL …/test-fixtures/build/mini/bazel.lock.edn: caps //:mini_paths :lpy recorded on its OBSERVED set on shared runtime sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00 — superseded: proven is the runtime's full import reach (ruling 2026-11-29 6:04 PM ET); re-run build-proof --package
+check-caps-drift: RED test-fixtures/build/mini //:mini_paths :lpy: drift: //:mini_paths leg :lpy on shared runtime sha256 739110bc…(same 9 capabilities and imports as above) — proven (the runtime's full import reach) ⊄ inferred
+check-caps-drift: RED test-fixtures/build/mini //:mini_paths :lpy: the proven set on file ["wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] is not the module's fresh proof [14 names]
+check-caps-drift: RED .: 363 wasm artifacts · 1 caps roots, 8 legs (0 manifest-only) · 4 EXPECT-RED fixture dirs skipped (2 finding(s))
+check-build-lock: RED test-fixtures/build/mini: caps //:mini_paths :lpy recorded on its OBSERVED set on shared runtime sha256 739110bc… — superseded …
+check-build-lock: RED .: 1 of 2 lockfiles fail
+```
+- **Other legs:** the remaining 7 legs are unchanged and have no drift. Packaging stops at the first failing leg, so none of them were re-packaged in this run; their 17:43 ET results stand, and `check-caps-drift` re-proved all 8 legs fresh with only `:lpy` red.
+- **Fixtures:** (a) and (b) are still red with their usual messages. The new shared-runtime fixture is red with the same 9 capabilities; its digest is a372cabc…, the extract module's.
+
+**DEFECT against W4-B** (`claude/bazel-w4-basilisp` @ 733f486577; report only, W4-B's lane is untouched):
+- //:mini_paths (`basilisp_library`, `caps = {"lpy": [5 names]}`) runs on a python.wasm whose full import reach is 14 interfaces. That is 9 past its declared/inferred 5: cli/environment, cli/exit, cli/stderr, cli/stdin, cli/stdout, io/poll, random/random, sockets/tcp, sockets/udp.
+- Under the 6:04 PM ET ruling the leg cannot package.
+- **Provenance:** box rehearsal python.wasm sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00 (W4-B `wasm-cpython-pin.edn` :rehearsal). Proof: 42 `wasi_snapshot_preview1` imports, 0 unknown, by `vs.toolchain.build-proof/prove-module` (W4-D tree ff6c7ec1ad+, wasmtime 45.0.1). This equals W4-B's own `evidence/python.wasm-ceiling.edn`. J's canonical blob 9a78637e… is the same CPython 3.13.18 / wasi-sdk 24 series; it was not re-proven, because it is not on the box.
+- **What W4-B must do:** either **narrow the runtime** or **grant-restrict it**, so that the reach of the runtime the leg ships on fits its budget.
+  - *Narrow:* a python.wasm built without the socket module, with no `sock_*` imports. The cli/random/poll surfaces still need to be either removed or added to the leg's budget deliberately.
+  - *Grant-restrict:* a per-leg runtime world whose imports are only the budgeted interfaces, e.g. componentized with a synthesized world (capability plan §5.3).
+  - Alternatively, if W4-B means the runtime's reach, it must declare the full 14-name budget on the leg, and the tagger's inferred set must match.
+  - After that, re-run `build-proof --package` here.

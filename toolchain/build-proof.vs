@@ -174,7 +174,8 @@
 ;;                           (the jank leg carries none: its inferred slot is its DECLARED budget)
 ;; <root>/caps.modules.edn   the built leg modules, {label {sister "path/relative/to/root.wasm"}}; a
 ;;                           shared-runtime leg (lpy) names {:runtime "<runtime.wasm>" :observed "<edn>"}
-;;                           instead (build_proof/package-unit-leg!: ceiling + observed set)
+;;                           instead (build_proof/package-unit-leg!: proven = the runtime's full import reach,
+;;                           John's ruling 2026-11-29 6:04 PM ET; the observed set is information only)
 ;; -> <root>/caps.proof.edn  {label {sister {:proven #{…} :inferred #{…} :headroom #{…} :budget #{…}|nil
 ;;                           :kind … :module "…" :digest "<sha256>" :imports n}}}, canonical EDN. Written
 ;;                           only when every leg passed; this is the manifest build-lock caps reads.
@@ -221,14 +222,13 @@
                  ;; a shared-runtime leg: {:runtime "<runtime.wasm>" :observed "<the sister prover's edn, :proven #{…}>"}
                  (let [rb (need (:runtime entry) "runtime module")
                        ob (read-string (need (:observed entry) "observed-set file"))
-                       r (proof/package-unit-leg! {:label label :leg leg :runtime-bytes rb :observed (:proven ob)
-                                                   :inferred inf :budget budget :kind kind})]
+                       r (proof/package-unit-leg! {:label label :leg leg :runtime-bytes rb :runtime-digest (sha/hex rb)
+                                                   :observed (:proven ob) :inferred inf :budget budget :kind kind})]
                    (assoc-in m [label leg]
                              {:proven (set (:proven r)) :inferred (set inf) :headroom (set (:headroom r))
-                              :budget (when (some? budget) (set budget)) :kind kind :proof :observed
+                              :budget (when (some? budget) (set budget)) :kind kind :proof :runtime-reach
                               :runtime (:runtime entry) :digest (sha/hex rb) :imports (:imports r)
-                              :observed (:observed entry) :ceiling (set (:ceiling r))
-                              :runtime-excess (set (:runtime-excess r))}))
+                              :observed-from (:observed entry) :observed (set (:observed r))}))
                  (let [bytes (need entry "module")
                        r (proof/package-leg! {:label label :leg leg :bytes bytes :inferred inf :budget budget :kind kind})]
                    (assoc-in m [label leg]
@@ -248,9 +248,9 @@
       (doseq [[label legs] (sort-by key manifest) [leg row] (sort-by (fn [e] (str (key e))) legs)]
         (println (str "  " label " " leg " proven " (pr-str (vec (sort (:proven row))))
                       (when (seq (:headroom row)) (str " headroom " (pr-str (vec (sort (:headroom row))))))
-                      (when (= :observed (:proof row))
-                        (str " [observed on shared runtime " (subs (:digest row) 0 8) "…; ceiling " (count (:ceiling row))
-                             ", runtime-excess " (pr-str (vec (sort (:runtime-excess row)))) "]")))))
+                      (when (= :runtime-reach (:proof row))
+                        (str " [shared runtime " (subs (:digest row) 0 8) "…: proven = its full import reach; observed "
+                             (pr-str (vec (sort (:observed row)))) ", information only]")))))
       0)))
 
 (defn- package! [root]
