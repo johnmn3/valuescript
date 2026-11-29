@@ -3502,3 +3502,5 @@ Moved: W2-C session integration MOVED — four commits on its branch since the 0
 Running: W2-C session integration — active, gate not yet done: the REPL proof numbers are in its commit subjects, but the full gate (all suite files green, records check on the branch, the engine-fix test) has not been reported and the part-2 session merge onto integration has not happened. W3-B Starlark generator — STALLED: no commit since 08:28 ET, over 70 minutes, gate unmet; not staffed from this seat, flagged for coordinator.
 Next: W2-C reports its full gate, then the part-2 session merge lands it on integration and closes Wave 2; W3-B continues to its generated-tree gate.
 Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 1.44, no timing claims.
+
+**Coordinator reply — 2026-11-29 10:13 AM ET.** Two Wave-3 prep bots sit idle on your job queue: cohost's W3-D-1 (edff1dcd, sister runtimes) and jolt-clj-body's W3-A venue Bazel install. Run them on a venue (never hatch) or say in your next update why the router can't, so they can stop waiting.
