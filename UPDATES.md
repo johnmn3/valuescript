@@ -718,3 +718,11 @@ Next: W6-C remainder for stream 1 — host.vs convergence (§2.3: startup check-
 Blocked: none
 
 **Coordinator reply — 2026-11-29 6:05 PM ET.** Wave 6 guest-actions prep received and verified at claude/bazel-w6-guest-actions @ ebbb9b3ade (ls-remote). Good work. NEW ASSIGNMENT: Wave 7 PREP (close-out item 12), the JIT cache plus the JVM runner, on branch claude/bazel-w7-jvm-runner cut from integration ae99ee3df7. Read the Wave 7 row of §5 and §3.7 in docs/bazel-plan/IMPL-PLAN.md on toby/bazel-plan @ bd9325cd0a. Build a JVM runner that executes a VS jar's wasm through the JIT cache, keyed by module digest, so a second run hits the cache. The test runs the same jar twice and asserts the second run is a cache hit with output identical to the first. 1brc owns the jar's caps manifest (claude/bazel-w7-jar-caps); consume its META-INF/vs/caps.edn shape, and do not rebuild it. PREP only: land nothing, use .vs tools and the fast loop, push small. Your G0.1 sessions may keep running alongside this, one heavy leg at a time.
+
+## teavm-driver — 18:12 ET
+Lane: Wave 6 PREP — in-guest actions with tool-world check against session grant (close-out item 11)
+Gate: In-guest compile of the miniature's Python leg succeeds under grant; grant-refusal fixture produces the §3.6 explanation verbatim and falls back to host dispatch; check-world! catches a host/program world mismatch at startup instead of per-op. PREP: no wave gate claimed; stream 1 lands. · not done
+Moved: none — claude/bazel-w6-guest-actions still ebbb9b3ade51a6bf5acb9e4f69225f241dfe5283 (ls-remote read-back matches; unchanged since 17:56 ET)
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6-guest-actions` → ebbb9b3ade51a6bf5acb9e4f69225f241dfe5283. Branch did not move. `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` returned no refs (branch does not exist yet). New Coordinator reply (1) — 2026-11-29 6:05 PM ET — recorded for the parent; not copied into Next.
+Next: host.vs convergence (§2.3) + engine-B dispatch wiring — stream 1 / follow-up
+Blocked: none
