@@ -6,6 +6,10 @@ venue (or a local LPY_PREFIX) supplies python.wasm plus its WASI prefix, and
 this rule checks the sha256 before dependents may use it.
 
 Do not run Bazel on the box; the venue executes this.
+
+Canonical wasm_cpython digest (W3-D-2 on J, folded from 6d298591c7):
+9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7 (size 29338256).
+The box rehearsal 739110bc… is not this pin. See docs/bazel-lanes/w4-basilisp/wasm-cpython-pin.edn.
 """
 
 load(":providers.bzl", "SisterRuntimeInfo")

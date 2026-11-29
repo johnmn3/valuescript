@@ -52,3 +52,9 @@ __pycache__/
 
 # Clojure CLI classpath cache (the Carve / Splint runs make it)
 .cpcache/
+
+# local wasm CPython prefix / python.wasm copies (not in git)
+.lpy-cache/
+# W4-B measured WASI traces (*.log is ignored globally)
+!/docs/bazel-lanes/w4-basilisp/evidence/
+!/docs/bazel-lanes/w4-basilisp/evidence/**/*.log

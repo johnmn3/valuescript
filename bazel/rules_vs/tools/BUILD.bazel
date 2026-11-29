@@ -11,5 +11,4 @@ filegroup(
 exports_files([
     "lpy_compile.py",
     "lpy_action.sh",
-    "check_lpy_determinism.sh",
 ])

@@ -1,6 +1,9 @@
 #!/bin/sh
-# Host wrapper for basilisp_library / the box determinism harness.
-# Speaks: lpy_action.sh --wasm PATH --prefix DIR --compile PATH [wasmtime flags implied] -- <lpy_compile.py args>
+# Bazel / host shim that execs the compile payload (lpy_compile.py) inside
+# python.wasm under wasmtime. This is not a gate: hashing, comparison, staging,
+# and the two-dir determinism check live in vs.toolchain.check-lpy-determinism.
+# The payload is Python because Basilisp is a Python compiler and must run in
+# the wasm CPython sister. Speaks: lpy_action.sh --wasm PATH --prefix DIR --compile PATH [wasmtime flags implied] -- <lpy_compile.py args>
 # wasmtime must be on PATH. The prefix is the slim CPython WASI tree (Lib/,
 # cross-build/wasm32-wasip1/python.wasm, optional site/).
 set -eu

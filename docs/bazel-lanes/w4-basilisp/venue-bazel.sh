@@ -58,19 +58,31 @@ wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 \
   --env PYTHONDONTWRITEBYTECODE=1 \
   "$WASM" -c 'import sys; print(sys.version)' | tee "$E/python.smoke.txt"
 
-# Box-style determinism (does not need Bazel): two dirs, swapped source order.
-bash bazel/rules_vs/tools/check_lpy_determinism.sh \
-  --prefix "$LPY_PREFIX" \
-  --wasm "$WASM" \
-  --compile "$ROOT/bazel/rules_vs/tools/lpy_compile.py" \
-  --work "$E/det-work" \
-  --src-root "$ROOT" \
-  --out-proof "$E/determinism-proof.edn" \
-  --digest "$LPY_WASM_DIGEST" \
-  ${LPY_SITE:+--site "$LPY_SITE"} \
-  -- \
-  test-fixtures/build/mini/py/mini_paths.py \
-  test-fixtures/build/mini/py/mini_util.py \
+# Determinism: compile the two sources twice (swapped order, two dirs) with
+# the sister payload, then the .vs gate compares the digest tables.
+ACTION="$ROOT/bazel/rules_vs/tools/lpy_action.sh"
+COMPILE="$ROOT/bazel/rules_vs/tools/lpy_compile.py"
+compile_one() {
+  name="$1"; shift
+  dir="$E/det-work/$name"
+  rm -rf "$dir"; mkdir -p "$dir/src" "$dir/out"
+  src_args=""; path_args=""
+  for rel in "$@"; do
+    mkdir -p "$dir/src/$(dirname "$rel")"
+    cp "$ROOT/$rel" "$dir/src/$rel"
+    src_args="$src_args --src /work/$rel"
+    path_args="$path_args --src-path $rel"
+  done
+  export LPY_DIRS="$dir/src::/work $dir/out::/out"
+  # shellcheck disable=SC2086
+  "$ACTION" --wasm "$WASM" --prefix "$LPY_PREFIX" --compile "$COMPILE" --digest "$LPY_WASM_DIGEST" ${LPY_SITE:+--site "$LPY_SITE"} -- \
+    --out /out --label //determinism:lpy --ns mini_paths --unit ns \
+    --digests-out /out/digests.txt $src_args $path_args
+  cp "$dir/out/digests.txt" "$dir/digests.txt"
+}
+compile_one A test-fixtures/build/mini/py/mini_paths.py test-fixtures/build/mini/py/mini_util.py
+compile_one B test-fixtures/build/mini/py/mini_util.py test-fixtures/build/mini/py/mini_paths.py
+VS_ENGINE=wasmtime bin/vs run toolchain/check-lpy-determinism.vs --tables "$E/det-work/A/digests.txt" "$E/det-work/B/digests.txt" \
   2>&1 | tee "$E/determinism.log"
 
 # Host Bazel: basilisp_library on the miniature.
@@ -94,5 +106,7 @@ END=$(date +%s)
 echo "WALL-SEC $((END-START))"
 echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
 echo "python.wasm sha256 $LPY_WASM_DIGEST"
-echo "box unit digest (rehearsal 739110bc python.wasm) d4283cbc66a7ef3c462bbb29d39c6ca9275939a1225c77caed4e85b04a2d0c18"
-echo "If this venue's python.wasm sha256 equals 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00, the unit digest should match. Otherwise report the new pair (wasm digest, unit digest) and the two-build equality."
+echo "canonical sister_runtime digest (venue J, W3-D-2): 9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7"
+echo "box rehearsal digest: 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00 (not canonical)"
+echo "box unit digest of the two .py files under the rehearsal runtime: d4283cbc66a7ef3c462bbb29d39c6ca9275939a1225c77caed4e85b04a2d0c18"
+echo "If this venue python.wasm sha equals 739110bc…, the unit digest should match; 9a78637e… is the same 3.13.18 series so the pyc digest may still match. If it does not, report the new pair and still require two-build equality."

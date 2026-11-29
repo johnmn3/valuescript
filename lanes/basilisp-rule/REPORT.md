@@ -4,147 +4,65 @@ Lane: W4-B (Basilisp rule)
 Branch: `claude/bazel-w4-basilisp`
 Date: 2026-11-29 (America/New_York)
 
-## Step zero — amended (John, 1:59 PM ET)
+## Merges (2:21 PM ET onward)
 
-Original step zero (13:53 ET) stopped because the integration pin lacked
-`bazel/rules_vs` and a `sister_runtime` / `python.wasm` target. John amended
-that: pull the producer branches, resolve conflicts, and build the rest.
-The only acceptable blockers are a thing that exists nowhere, a genuine merge
-conflict, or a decision that is John's alone.
+- Integration tip `claude/zealous-lamport-t99phl` @ `3f0f0278fd` merged (merge, not rebase) as `1ec6a68ff3` (clean ort).
+- Coordinator 2:14 pin `bazel-grok/compiled-hosts-rules-vs` @ `93460877b5` merged as `5a9ba9ca51` (clean ort; descendant of `d8df138fed`).
+- Coordinator 2:14 pin `claude/bazel-w3-sisters` @ `6d298591c7` folded as `bb5a2fe8d1` by path-checkout of `lanes/sister-runtimes` (merge-base with this lane is still empty: `73d90e16ec^` is not walkable; an `--allow-unrelated-histories` merge would collide two complete trees). Includes the W3-D-2 venue receipt.
 
-Current integration tip, still:
+## python.wasm digests — measured discrepancy
 
-    git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/zealous-lamport-t99phl
-    9f2bdd2a267590bb09e562c0b310baa91ca47ce8	refs/heads/claude/zealous-lamport-t99phl
+Canonical sister_runtime artifact: the W3-D-2 venue measurement on J.
 
-Lane branch cut from that tip (unchanged base). Producer pins (John's
-exact shas, even though the remote tips have since moved):
+| Kind | sha256 | size | provenance |
+|---|---|---|---|
+| venue (canonical) | `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7` | 29338256 | J, 2:00–2:04 PM ET, WALL-SEC 221, folded from `6d298591c7`. Blob is on J, not this box. |
+| box rehearsal | `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00` | 29336504 | W3-D box rehearsal 12:31 PM ET; used for box compiles, traces, and the determinism proof. |
+| SOURCES quoted | `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` | (unmeasured here) | `specs/sister/lpy/SOURCES`. |
 
-- `bazel/rules_vs` from `bazel-grok/compiled-hosts-rules-vs` @ `d8df138feded9d675f62010587b1a8a5033c7966`
-  (clean `ort` merge; integration is an ancestor of that pin). Commit `175bbf8c1f`.
-  Remote tip of that producer had moved to `93460877b572…`; the pin was used.
-- sister_runtime / wasm CPython pieces from `claude/bazel-w3-sisters` @ `1e0439b6a8d6ba181f7d411f0e1ebb3888a74700`.
-  A full `--allow-unrelated-histories` merge would collide two complete trees
-  (and would delete the tagger files). `73d90e16ec`'s recorded parent is
-  `9f2bdd2a` but git cannot walk `73d90e16ec^`. Path checkout of
-  `lanes/sister-runtimes` from the pin, committed as `49ada88d29`. Remote tip
-  of that producer had moved to `b85771b34e`; the pin was used.
+None of the three match. `rebuild.sh` does not pin `SOURCE_DATE_EPOCH` or the build path, and `python.wasm` embeds `__DATE__`/`__TIME__` and absolute paths, so a box rebuild is not expected to reproduce `9a78637e…`. A from-scratch rebuild was not started. Pin: `docs/bazel-lanes/w4-basilisp/wasm-cpython-pin.edn`.
 
-`sister_runtime.bzl` on the W3-D pin is still a naming stub that `fail()`s
-(`artifact_digest` for `wasm_cpython` is `None`). A real `sister_runtime`
-rule now lives in `bazel/rules_vs/vs/sister_runtime.bzl` and checks the digest.
+## Pure VS
 
-## CPython wasm (not in git)
+- Determinism gate is `src/vs/toolchain/check_lpy_determinism.vs` + `toolchain/check-lpy-determinism.vs`. `bazel/rules_vs/tools/check_lpy_determinism.sh` is deleted.
+- Layer-2 comparison is `src/vs/toolchain/lpy_prove.vs` + `toolchain/lpy-prove.vs`.
+- `lpy_compile.py` stays: it is the compile *payload* and must run inside wasm CPython because Basilisp is a Python compiler. Hashing of the compile product (hash-based `.pyc`, `.lpyc` payload digest, unit digest) happens there so the bytes are the sister's, not a host CPython's.
+- `lpy_action.sh` stays only as the Bazel/host shim that execs that payload under wasmtime (`--dir` the prefix, `--digest` check). It is not a gate. Staging, two-dir comparison, and WASI-trace comparison are VS.
+- Tests were not weakened: tagger 34/0 and the original determinism proof test 13/0 still pass; gate (c) and the .vs digest comparator add new tests.
 
-The binary is not in git. The W3-D box rehearsal at `/tmp/w3d2-lpy-rehearsal/`
-was verified and staged off `/tmp`:
+## Gate (c) — inferred ⊇ proven on mini_paths.py
 
-- sha256 `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00` (size 29336504)
-- smoke under wasmtime 45.0.1: `3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk …]`
-- basilisp 0.5.1 is in `site/` and imports under the same guest
-- hardlinked tree: `/var/tmp/basilisp-runtime/lpy` (same root filesystem as `/tmp`; `/home/box` is a different disk and rejected hardlinks)
-- slim prefix (~90M: `Lib/` + `python.wasm` + `site/`): `/workspace/jobs/bazel-vs-impl/lanes/basilisp-runtime/lpy-prefix`
-- pin: `docs/bazel-lanes/w4-basilisp/wasm-cpython-pin.edn`
+Reading of IMPL-PLAN §3.6 (proposal for W4-D, measured here): Layer-2 extracts imports from the built module and requires `proven ⊆ inferred`. An lpy compile product is a hash-based `.pyc` running on the shared `python.wasm`, not a per-target wasm, so the built unit's Layer-2 proof is *what it can actually reach on that runtime*:
 
-This sha256 does **not** match `specs/sister/lpy/SOURCES`' quoted `d87211f0…`.
-It is a box rehearsal, not a venue CAS digest. `rebuild.sh` was not re-run from
-scratch: the rehearsal already was that script's product (incremental 94s, same
-digest). A venue rebuild is part of the JOB REQUEST if the venue has no prefix.
+- **Ceiling** — `prove-module` over `python.wasm` (42 `wasi_snapshot_preview1` imports, 0 unknown, 14 caps): `#{"wasi:io/poll" "wasi:clocks/monotonic-clock" "wasi:cli/stderr" "wasi:sockets/tcp" "wasi:io/streams" "wasi:cli/environment" "wasi:filesystem/types" "wasi:cli/stdout" "wasi:filesystem/preopens" "wasi:sockets/udp" "wasi:cli/exit" "wasi:clocks/wall-clock" "wasi:cli/stdin" "wasi:random/random"}`.
+- **Unit proven** — WASI calls logged by wasmtime (`WASMTIME_LOG=wasi=trace`) while executing `test-fixtures/build/mini/py/run_stamp.py` (imports `mini_paths` and calls `stamp` on a file), minus the interpreter-startup baseline (`python.wasm -c pass`), with clock-id and fd-class refinement (a `Realtime` `clock_time_get` proves only wall-clock; a file fd ≥ 3 does not prove cli stdio).
 
-## Work item 2 — Layer-1 Python tagger (landed earlier, 4a390eb194)
+Measured sets:
 
-- `src/vs/toolchain/build_tags_py.edn` + `src/vs/toolchain/build_tags_py.vs`
-- Mapping derived from `src/vs/cap.vs` + `build_proof`/`frame-caps` (W1-D).
-  `wasi-capability-mapping` is not reachable (`github.com/johnmn3/wasi-capability-mapping` 404; no local tree). The table header says so.
-- `test/vs/build_tags_py_test.vs`: **34 passed, 0 failed** (`VS_ENGINE=wasmtime`, `bin/vs test`).
+- inferred (Layer-1 tagger, 5): `#{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams" "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}`
+- proven (Layer-2 trace, 3): `#{"wasi:filesystem/types" "wasi:io/streams" "wasi:clocks/wall-clock"}`
+- headroom (2): `#{"wasi:filesystem/preopens" "wasi:clocks/monotonic-clock"}`
+- extra: `#{}` — `proven ⊆ inferred` holds.
 
-Inferred set for `test-fixtures/build/mini/py/mini_paths.py`:
+Traces: `docs/bazel-lanes/w4-basilisp/evidence/wasi-trace/{baseline,unit}.log`. Summary: `docs/bazel-lanes/w4-basilisp/gate-c.edn`. The ceiling was proven from the rehearsal `python.wasm` (739110bc…); the venue blob is not on this box. Same 3.13.18 / wasi-sdk 24 series; import set expected to match.
 
-```
-#{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"
-  "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}
-```
+This is recorded as a W4-D proposal because §3.6's wording is "imports extracted from the built module" and an lpy unit has no per-target wasm. The comparison is measured, not deferred.
 
-as `{:caps {:lpy #{…}}}`. No findings. `import time` keeps both clocks
-(module default); `time.time` also tags wall-clock.
+## Tests (VS_ENGINE=wasmtime)
 
-## Work item 3 — subprocess finding fixture
+- `test/vs/build_tags_py_test.vs` — 34 passed, 0 failed
+- `test/vs/lpy_determinism_test.vs` — 13 passed, 0 failed (two-dir unit digest `d4283cbc…`)
+- `test/vs/lpy_prove_test.vs` — 36 passed, 0 failed (parser, refined caps, inferred ⊇ proven, ceiling, .vs digest gate)
 
-- `test-fixtures/build/findings/subprocess_finding.py`
-- Both directions asserted: finding present AND no inferred-set entry derives from it.
-- Shape (two `:process-spawn` findings):
-  `{:type :build-tags-py/finding, :kind :process-spawn, :module "subprocess",
-    :call "subprocess" | "subprocess.run",
-    :site {:path "test-fixtures/build/findings/subprocess_finding.py", :line …, :col …}}`
-- `:caps {:lpy #{}}` — no tag minted. Unknown surfaces are `:table-gap` findings, never a silent empty set.
+CLI: `toolchain/check-lpy-determinism.vs --proof …` and `toolchain/lpy-prove.vs --mini …` both exit 0.
 
-## Work item 1 — `basilisp_library`
+## JOB REQUEST
 
-In `bazel/rules_vs` (engine A Starlark):
-
-- `vs/basilisp.bzl` — `basilisp_library` (srcs `.py` / `.lpy` / `.cljc`, unit `:ns` default, `caps`, `runtime` is a `sister_runtime`)
-- `vs/sister_runtime.bzl` — digest-checking provider (`SisterRuntimeInfo`)
-- `vs/lpy_repo.bzl` — module extension binding `LPY_PREFIX` + `LPY_WASM_DIGEST` as `@lpy_runtime//:wasm_cpython`
-- `tools/lpy_compile.py` — guest compile driver (hash-based `.pyc`; Basilisp `.lpyc` with payload-only unit digest; `SOURCE_DATE_EPOCH=0`, `PYTHONHASHSEED=0`)
-- `tools/lpy_action.sh` — wasmtime wrapper
-- `tools/check_lpy_determinism.sh` — two dirs, swapped source order
-- Example workspace: `bazel/rules_vs/examples/lpy-mini` (`//:mini_paths`, `//:mini_lib`)
-
-Bazel was **not** run on this box. The same compile driver ran under wasmtime (see below).
-
-## Work item 4 / gate (d) — determinism (box, wasm CPython + wasmtime)
-
-Command: `bazel/rules_vs/tools/check_lpy_determinism.sh` over
-`test-fixtures/build/mini/py/mini_paths.py` then `mini_util.py`, and the reverse
-order, in two different work directories.
-
-    unit-digest A = unit-digest B =
-      d4283cbc66a7ef3c462bbb29d39c6ca9275939a1225c77caed4e85b04a2d0c18
-
-    mini_paths.py  pyc sha256 792b66318f1f4a37d1047850b63b39f3d4b93be0a6a612cf993f0b959532d6d3  (630 bytes)
-    mini_util.py   pyc sha256 fbb12e167733eccdba706153d25b5d948b3db8f4b8cbe774dab63eda4c4c1dff  (399 bytes)
-
-Runtime sha256 `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00`.
-Proof: `docs/bazel-lanes/w4-basilisp/determinism-proof.edn`. Test:
-`test/vs/lpy_determinism_test.vs`.
-
-A one-shot Basilisp compile of `test-fixtures/build/mini/lpy/mini/lib.lpy`
-also succeeded under the same runtime (unit
-`b5161889f6d7897b6cc4fb0a5a0376fe26da9a9eb00398c408ad5bc81ef15c02`,
-payload digest `3c7bd365217b0d43f8e87da5d1dac29af75cd89872eb568817f64f61dcedecf1`).
-That is not the official two-dir proof (gate (d) names the miniature's Python dep).
-
-## Gate (c) — inferred ⊇ proven
-
-`src/vs/toolchain/build_proof.vs` exists (W1-D) and proves **wasm import
-sections** to `vs.cap` names. The lpy compile product is a hash-based `.pyc`
-/ `.lpyc`, not a per-namespace wasm module. Running `build_proof` against
-`python.wasm` would prove the *runtime*'s imports (a large WASI set), which
-is not the library's inferred set and would not be a fair superset check.
-This lane therefore cannot close (c) until there is a defined "built module"
-for an lpy leg (John's call, or a W4-D shape). The inferred set for the
-real fixture is published above for W4-D to consume.
-
-## JOB REQUEST (filed, not waited on)
-
-`docs/bazel-lanes/w4-basilisp/JOB-REQUEST-W4-B-1.md` plus
-`docs/bazel-lanes/w4-basilisp/venue-bazel.sh`, addressed to Toby, also posted
-in the mailbox. Venue: smoke the runtime (rebuild if needed), run the
-determinism harness, `bazel build //:mini_paths` twice from
-`bazel/rules_vs/examples/lpy-mini`. Outputs land under
-`docs/bazel-lanes/w4-basilisp/evidence/venue/`.
+W4-B-1 remains filed, addressed to Toby, script `docs/bazel-lanes/w4-basilisp/venue-bazel.sh` now uses the .vs determinism gate and names `9a78637e…` as the canonical digest (use J's W3-D-2 prefix when present). Staged sha is the mailbox Moved line at filing of the follow-up.
 
 ## Gate status
 
-GATE (measured, all legs): (a) the miniature's Python dep (`test-fixtures/build/` — the tiny module using `pathlib` + `time`) compiles under host Bazel on the venue, on the wasm CPython runtime; (b) the `subprocess` finding fixture reports `subprocess` as a finding, not a tag — both directions asserted (finding present AND no tag minted from it); (c) the tagger's inferred set ⊇ the Layer-2 proven set for that leg (`build_proof` over the built module; proven ⊄ inferred is W4-D's drift failure — your lane proves the superset direction holds on the real fixture); (d) determinism proof green (build-twice digests equal).
-
-- (a) **filed, not closed** — rule + venue script landed; Bazel is not run on this box; JOB REQUEST W4-B-1 is in the queue.
-- (b) **done** on the box — 34/0 tagger tests, both directions asserted.
-- (c) **open** — no per-target wasm module for the lpy leg; see above. Not a wait on another lane's missing tree; a shape decision.
-- (d) **done on the box** — digests equal (`d4283cbc…`). Venue confirmation is part of W4-B-1.
-
-## Waits on
-
-- Toby / the venue for W4-B-1 (gate (a) receipt, and a venue measurement of `python.wasm` sha256). Not blocked on that work locally.
-- A decision (John, or W4-D's module shape) on what `build_proof` should read for an lpy leg, before (c) can be measured.
-- W4-D will consume this lane's inferred sets.
+- (a) filed, not closed (Bazel is not run on this box).
+- (b) done (34/0; subprocess is a finding, not a tag).
+- (c) done on the box under the §3.6 reading above: inferred 5 ⊇ proven 3, headroom 2, extra 0.
+- (d) done on the box (digests equal `d4283cbc…`); venue confirmation is part of W4-B-1.

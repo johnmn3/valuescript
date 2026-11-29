@@ -17,8 +17,9 @@ empty-but-present {:caps {:lpy #{}}} leaf; the Layer-1 tagger (vs.toolchain.buil
 fills the inferred set, which the venue / a later action can merge. Budget
 checking (inferred ⊆ budget) is a hard compile error in libraries (D2).
 
-Do not run Bazel on the box. The box proof is lpy_action.sh +
-check_lpy_determinism.sh under wasmtime, same compile driver.
+Do not run Bazel on the box. The box proof is lpy_compile.py under
+wasmtime (lpy_action.sh is only the exec shim) and the .vs gates
+check-lpy-determinism / lpy-prove.
 """
 
 load(":providers.bzl", "LpyInfo", "SisterRuntimeInfo", "VsInfo")
