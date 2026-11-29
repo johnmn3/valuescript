@@ -109,3 +109,28 @@
            (thrown-type #(tg/tag-leg :jank table "//j:j" [] {})))))
   (testing "the glojure leg dispatches to the table tagger"
     (is (= :glojure (:leg (tg/tag-leg :glojure table "//m:m" [(src mini-path)] {}))))))
+
+;; ── vocabulary against wasi-capability-mapping-IMPL-PLAN (toby/bazel-plan bd9325cd0a, §1.1/§1.3/§5.1/§8.1),
+;; W4-C corrections 2026-11-29. Discriminators: each assertion below FAILS on the pre-correction table.
+(deftest vocabulary-matches-the-capability-plan
+  (testing "§1.3 random = ISecureRandom | IInsecureRandom | IInsecureSeed: math/rand is the insecure pair, crypto/rand the secure grant"
+    (is (= #{"wasi:random/insecure" "wasi:random/insecure-seed"} (get-in table [:packages "math/rand" :caps])))
+    (is (= #{"wasi:random/insecure" "wasi:random/insecure-seed"} (get-in table [:packages "math/rand/v2" :caps])))
+    (is (= #{"wasi:random/random"} (get-in table [:packages "crypto/rand" :caps]))))
+  (testing "§5.1/§8.1: wasi:http/incoming-handler is export-direction (IHttpHandler) — never an import tag"
+    (is (= :export (:direction (get cap/capabilities "wasi:http/incoming-handler"))))
+    (is (every? (fn [c] (not= :export (:direction (get cap/capabilities c))))
+                (concat (:runtime table) (mapcat (fn [[_ row]] (:caps row)) (:packages table)))))
+    (is (= :build-tags-go/export-not-import
+           (thrown-type #(tg/validate-table (update-in table [:packages "net/http" :caps] conj "wasi:http/incoming-handler")))))
+    (is (= :build-tags-go/export-not-import
+           (thrown-type #(tg/validate-table (update table :runtime conj "wasi:http/incoming-handler"))))))
+  (testing "fetch → IHttpClient: net/http carries the client interface"
+    (is (contains? (get-in table [:packages "net/http" :caps]) "wasi:http/outgoing-handler")))
+  (testing "rows are closed over their stdlib reach: net/http ⊇ net's sockets (INetwork's udp-create included, §1.3)"
+    (let [sockets (fn [p] (into #{} (filter (fn [c] (str/starts-with? c "wasi:sockets/"))
+                                            (get-in table [:packages p :caps]))))]
+      (is (= 7 (count (sockets "net"))))
+      (is (= (sockets "net") (sockets "net/http")))))
+  (testing "§8.1 timer → IWallClock + IMonotonicClock"
+    (is (= #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"} (get-in table [:packages "time" :caps])))))

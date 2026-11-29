@@ -410,7 +410,7 @@
         "//src/vs/toolchain:vs.toolchain.build-proof" "57e22cfb9785fa10592a0d71de376ea6ef0c8d88646f2fd1f53b8486a4148692"
         "//src/vs/toolchain:vs.toolchain.build-starlark" "bb68009c94dbd8271486f13635af4153b794bc7658672032617098af06bae366"
         "//src/vs/toolchain:vs.toolchain.build-starlark-legs" "b9da34607dfdd7380367023e0420df7b7f847964c519beefd04576b50359c84d"
-        "//src/vs/toolchain:vs.toolchain.build-tags-go" "d3bcdb02d959fca921fe3ee82166b24961e4da7e5e061dc227cec398864db8a8"
+        "//src/vs/toolchain:vs.toolchain.build-tags-go" "b7c0475a958bb55f52c1cffc5220703af527c59749711ee947c86585381147d8"
         "//src/vs/toolchain:vs.toolchain.build-twice" "a324109cb751b48c337e3a3a388d38f239bdd98076fa6d1da285a6069dcd88f5"
         "//src/vs/toolchain:vs.toolchain.bytes" "4dec716756a3004d3a6503e9725e5832d91e18cde292fb77e689931323a30545"
         "//src/vs/toolchain:vs.toolchain.callgraph" "71a8218339d22d8c5e614a80bb49d44c748ee412b355b11e716a21127f9e1696"

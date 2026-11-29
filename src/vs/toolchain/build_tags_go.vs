@@ -38,6 +38,12 @@
     (when-not (contains? cap/capabilities n)
       (fail :build-tags-go/unknown-capability
             (str "unknown capability " (pr-str n) " in " where " — the vs.cap registry is the single vocabulary")
+            {:capability n :where where}))
+    ;; wasi-capability-mapping-IMPL-PLAN §5.1: an export-direction interface (wasi:http/incoming-handler) is declared
+    ;; by the world from a reachable handler impl; tags are imports, so a tag row naming one is a vocabulary error.
+    (when (= :export (:direction (get cap/capabilities n)))
+      (fail :build-tags-go/export-not-import
+            (str (pr-str n) " in " where " is an export-direction interface — the world declares it from a reachable handler, it is never an import tag")
             {:capability n :where where}))))
 
 (defn validate-table

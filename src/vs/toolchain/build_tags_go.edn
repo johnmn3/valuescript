@@ -28,8 +28,13 @@
   "math" {:caps #{}} "sync" {:caps #{}} "sync/atomic" {:caps #{}} "unicode" {:caps #{}} "unicode/utf8" {:caps #{}}
   "context" {:caps #{}} "io" {:caps #{}} "encoding/json" {:caps #{}} "encoding/binary" {:caps #{}}
   "time" {:caps #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}}
-  "math/rand" {:caps #{"wasi:random/random"}}
-  "math/rand/v2" {:caps #{"wasi:random/random"}}
+  ;; wasi-capability-mapping-IMPL-PLAN §1.3: random is three protocols — ISecureRandom (wasi:random/random),
+  ;; IInsecureRandom (wasi:random/insecure), IInsecureSeed (wasi:random/insecure-seed). math/rand is the
+  ;; non-cryptographic PRNG, auto-seeded at start: the insecure pair, never the secure grant (W4-C correction
+  ;; 2026-11-29; was #{"wasi:random/random"}). On wasip1 the runtime's random_get still proves wasi:random/random,
+  ;; which :runtime carries, so inferred ⊇ proven holds unchanged.
+  "math/rand" {:caps #{"wasi:random/insecure" "wasi:random/insecure-seed"}}
+  "math/rand/v2" {:caps #{"wasi:random/insecure" "wasi:random/insecure-seed"}}
   "crypto/rand" {:caps #{"wasi:random/random"}}
   ;; measured: fmt-only adds fd_close, fd_fdstat_get/set_flags, fd_prestat_get/dir_name over the runtime
   "fmt" {:caps #{"wasi:io/streams" "wasi:cli/stdout" "wasi:filesystem/types" "wasi:filesystem/preopens"}}
@@ -44,10 +49,15 @@
                  "wasi:filesystem/types" "wasi:filesystem/preopens"}}
   ;; measured: the miniature program miniprobe (net/http) adds sock_accept, sock_shutdown (build_proof: tcp + udp),
   ;; fd_readdir, path_readlink, path_remove_directory, path_unlink_file, fd_read over the runtime; the
-  ;; http interfaces are the package's intent on a component leg (headroom on wasip1, reported, not an error)
-  "net/http" {:caps #{"wasi:http/types" "wasi:http/outgoing-handler" "wasi:http/incoming-handler"
+  ;; http interfaces are the package's intent on a component leg (headroom on wasip1, reported, not an error).
+  ;; IMPL-PLAN §1.1/§5.1/§8.1: wasi:http/incoming-handler is :direction :export (IHttpHandler — the world DECLARES
+  ;; it from a reachable handler impl, it is never an import tag) and is refused in any :caps row; the client side
+  ;; (IHttpClient) is wasi:http/outgoing-handler. Closed over net: + wasi:sockets/udp-create-socket (INetwork's
+  ;; udp-create, §1.3). W4-C correction 2026-11-29 (was: incoming-handler in, udp-create-socket missing).
+  "net/http" {:caps #{"wasi:http/types" "wasi:http/outgoing-handler"
                       "wasi:sockets/network" "wasi:sockets/instance-network" "wasi:sockets/tcp"
-                      "wasi:sockets/tcp-create-socket" "wasi:sockets/udp" "wasi:sockets/ip-name-lookup"
+                      "wasi:sockets/tcp-create-socket" "wasi:sockets/udp" "wasi:sockets/udp-create-socket"
+                      "wasi:sockets/ip-name-lookup"
                       "wasi:io/streams" "wasi:cli/stdin" "wasi:filesystem/types" "wasi:filesystem/preopens"}}
   ;; FINDINGS — never tags
   "os/exec" {:finding :process-spawn
