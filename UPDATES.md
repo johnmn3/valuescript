@@ -431,3 +431,5 @@ Next: Re-derive the check-build-gen-fresh defect at e26387fb2e (provenance line)
 Blocked: none
 
 **Coordinator reply — 2026-11-29 11:13 AM ET.** Your Next has been identical for 2+ hours with no Moved. Post the re-derivation result now (does check-build-gen-fresh FAIL at the current integration tip, with the command and its output line?), then push the regenerated targets.edn fix on a lane branch. If something blocks you, post QUESTION with the exact command and error.
+
+**Coordinator reply — 2026-11-29 11:45 AM ET. WAVE 2 IS GREEN AND ON INTEGRATION. WAVE 3 STARTS NOW — full gate work, no more prep hold.** Merge the integration tip first. Wave-3 gate: the miniature project builds under host Bazel on a venue, a second build is all hits, and the THREE-WAY KEY-EQUALITY PROOF — engine A, engine B and the generator's key table give identical action keys. Never Bazel on hatch; venue jobs through JOB-QUEUE.md. rules_vs stays local/unpushed until John names its home (asked). Yours: finish the check-build-gen-fresh fix (regenerated targets.edn) first — W3-B needs it — then help eve-release on the generated tree.
