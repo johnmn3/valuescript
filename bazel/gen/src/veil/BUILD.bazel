@@ -1,0 +1,461 @@
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "veil.autocomplete",
+    ns = "veil.autocomplete",
+    srcs = ["//:src/veil/autocomplete.vs"],
+    deps = [
+        ":veil.selection",
+        ":veil.text",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.changeset",
+    ns = "veil.changeset",
+    srcs = ["//:src/veil/changeset.vs"],
+    deps = [":veil.text"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.collab",
+    ns = "veil.collab",
+    srcs = ["//:src/veil/collab.vs"],
+    deps = [":veil.changeset"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.commands",
+    ns = "veil.commands",
+    srcs = ["//:src/veil/commands.vs"],
+    deps = [
+        ":veil.changeset",
+        ":veil.facet",
+        ":veil.selection",
+        ":veil.state",
+        ":veil.text",
+        ":veil.view",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.decoration",
+    ns = "veil.decoration",
+    srcs = ["//:src/veil/decoration.vs"],
+    deps = [":veil.rangeset"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.facet",
+    ns = "veil.facet",
+    srcs = ["//:src/veil/facet.vs"],
+    deps = [
+        ":veil.changeset",
+        ":veil.selection",
+        ":veil.text",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.fold",
+    ns = "veil.fold",
+    srcs = ["//:src/veil/fold.vs"],
+    deps = [":veil.rangeset"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.gutter",
+    ns = "veil.gutter",
+    srcs = ["//:src/veil/gutter.vs"],
+    deps = [":veil.heightmap"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.heightmap",
+    ns = "veil.heightmap",
+    srcs = ["//:src/veil/heightmap.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.input",
+    ns = "veil.input",
+    srcs = ["//:src/veil/input.vs"],
+    deps = [
+        ":veil.commands",
+        ":veil.keymap",
+        ":veil.selection",
+        ":veil.text",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.keymap",
+    ns = "veil.keymap",
+    srcs = ["//:src/veil/keymap.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.lint",
+    ns = "veil.lint",
+    srcs = ["//:src/veil/lint.vs"],
+    deps = [":veil.rangeset"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.lsp",
+    ns = "veil.lsp",
+    srcs = ["//:src/veil/lsp.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.mobile",
+    ns = "veil.mobile",
+    srcs = ["//:src/veil/mobile.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.panel",
+    ns = "veil.panel",
+    srcs = ["//:src/veil/panel.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.peer-editor",
+    ns = "veil.peer-editor",
+    srcs = ["//:src/veil/peer_editor.vs"],
+    deps = [
+        ":veil.changeset",
+        ":veil.commands",
+        ":veil.keymap",
+        ":veil.state",
+        ":veil.text",
+        ":veil.view",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.rangeset",
+    ns = "veil.rangeset",
+    srcs = ["//:src/veil/rangeset.vs"],
+    deps = [":veil.changeset"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.search",
+    ns = "veil.search",
+    srcs = ["//:src/veil/search.vs"],
+    deps = [
+        ":veil.rangeset",
+        ":veil.text",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.selection",
+    ns = "veil.selection",
+    srcs = ["//:src/veil/selection.vs"],
+    deps = [":veil.changeset"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.state",
+    ns = "veil.state",
+    srcs = ["//:src/veil/state.vs"],
+    deps = [
+        ":veil.changeset",
+        ":veil.selection",
+        ":veil.text",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.term-editor",
+    ns = "veil.term-editor",
+    srcs = ["//:src/veil/term_editor.vs"],
+    deps = [
+        "//bazel/gen/src/vs/term:vs.term.io",
+        "//bazel/gen/src/vs/term:vs.term.lineedit",
+        ":veil.changeset",
+        ":veil.commands",
+        ":veil.input",
+        ":veil.peer-editor",
+        ":veil.selection",
+        ":veil.state",
+        ":veil.text",
+        ":veil.text-render",
+        ":veil.view",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.text",
+    ns = "veil.text",
+    srcs = ["//:src/veil/text.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.text-render",
+    ns = "veil.text-render",
+    srcs = ["//:src/veil/text_render.vs"],
+    deps = [
+        "//bazel/gen/src/vs/term:vs.term.lineedit",
+        ":veil.heightmap",
+        ":veil.selection",
+        ":veil.text",
+        ":veil.view",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.tooltip",
+    ns = "veil.tooltip",
+    srcs = ["//:src/veil/tooltip.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "veil.view",
+    ns = "veil.view",
+    srcs = ["//:src/veil/view.vs"],
+    deps = [
+        ":veil.changeset",
+        ":veil.facet",
+        ":veil.heightmap",
+        ":veil.rangeset",
+        ":veil.selection",
+        ":veil.state",
+        ":veil.text",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
