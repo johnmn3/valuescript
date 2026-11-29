@@ -9,4 +9,4 @@
            :clj {:runtime :teavm :version "fixture"}
            :lpy {:runtime :wasm-cpython :version "fixture"}}
  :targets [{:label "//src/mini:mini.vs-only" :sisters [:vs] :caps {:vs #{"wasi:cli/stdout"}}}]
- :cache {:remote nil :instance "team/local"}}
+ :cache {:instance "team/local"}}

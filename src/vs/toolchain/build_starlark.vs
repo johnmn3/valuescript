@@ -22,14 +22,16 @@
    Determinism: every collection is sorted before rendering; rendering is canonical (one attribute
    a line, multi-element lists one element a line with a trailing comma, buildifier's shape).
 
-   SEAM (W1-A): read-edn is the fixture reader (EDN text as data) until build_model lands; then it
-   and model-from-config are re-pointed at vs.toolchain.build-model (validation included).
+   The model is read through W1-A's vs.toolchain.build-model: read-config validates the §3.1
+   schema, then validate runs again with the generated ∪ override labels so every override :deps
+   edge must resolve (:build-model/unresolved-dep).
    SEAM (W3-C rules_vs): the .bzl load labels, the default rule symbol and the extension/tag names
    live only in call-shape and bridge-shape below; §3.5/§2.2 name the rules and the @deps/@pip/@go
    repos, not the load paths or tag names. No records for this namespace (W0-B ruling)."
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-gen :as gen]
+            [vs.toolchain.build-model :as model]
             [vs.toolchain.session :as session]
             [vs.toolchain.sha256 :as sha]))
 
@@ -226,33 +228,44 @@
                                     (not= (when (get ma p) (strip-header (get ma p))) (when (get mb p) (strip-header (get mb p))))))
                        (distinct (concat (keys ma) (keys mb))))))))
 
-;; ── the model (SEAM: W1-A build_model) ──────────────────────────────────────────────────────
+;; ── the model (W1-A: vs.toolchain.build-model) ─────────────────────────────────────────────
 
 (defn read-edn
-  "SEAM (W1-A): the fixture reader — a bazel.vs.edn text read as data (nil -> {})."
+  "A bazel.vs.edn text read and schema-validated by build-model/read-config (nil -> {}: a
+   project with no bazel.vs.edn generates from build-gen's defaults, unvalidated)."
   [text]
-  (if text (read-string text) {}))
+  (if text (model/read-config text) {}))
+
+(defn- validated-targets
+  "targets after build-model/validate of edn with the generated ∪ override labels, so an
+   override's :deps edge to an unseen label is an error. edn {} (no file) is not validated."
+  [edn targets]
+  (when (seq edn) (model/validate edn {:labels (set (map :label targets))}))
+  targets)
 
 (defn model-from-config
-  "SEAM (W1-A): the model from a bazel.vs.edn text and the project's source files ({:path :text}
-   …): W1-C's generate-targets for the EDN's sisters, its :targets overrides merged."
+  "The model from a bazel.vs.edn text and the project's source files ({:path :text} …): the
+   text read through build-model, W1-C's generate-targets for its sisters, its :targets
+   overrides merged, the result validated with the known labels."
   [edn-text files]
   (let [edn (read-edn edn-text)
-        sisters (vec (or (when (:sisters edn) (sort (keys (:sisters edn)))) [:vs]))]
-    {:targets (gen/merge-overrides (gen/generate-targets files sisters) (vec (:targets edn)))
+        sisters (vec (or (when (:sisters edn) (sort (keys (:sisters edn)))) [:vs]))
+        targets (gen/merge-overrides (gen/generate-targets files sisters) (vec (:targets edn)))]
+    {:targets (validated-targets edn targets)
      :deps (:deps edn)
      :edn-digest (when edn-text (sha/hex edn-text))}))
 
 (defn- read-or-nil [path] (try (slurp path) (catch Exception _ nil)))
 
 (defn project-model
-  "The model for the project at root: W1-C's project walk + overrides, its bazel.vs.edn's :deps
-   and digest."
+  "The model for the project at root: its bazel.vs.edn through build-model, W1-C's project
+   walk + overrides, validated with the known labels."
   [root]
   (let [text (read-or-nil (str root "/bazel.vs.edn"))
+        edn (read-edn text)
         g (gen/generate-project root)]
-    {:targets (:targets g)
-     :deps (:deps (read-edn text))
+    {:targets (validated-targets edn (:targets g))
+     :deps (:deps edn)
      :edn-digest (:bazel-digest g)}))
 
 (defn project-tree [root] (generate-tree (project-model root)))

@@ -6,6 +6,7 @@
    test-fixtures/build/starlark-mini/ (in-test file data, as W1-C's suite does)."
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
+            [vs.toolchain.build-model :as model]
             [vs.toolchain.build-starlark :as sl]
             [vs.toolchain.sha256 :as sha]))
 
@@ -19,7 +20,7 @@
        "           :clj {:runtime :teavm :version \"fixture\"}\n"
        "           :lpy {:runtime :wasm-cpython :version \"fixture\"}}\n"
        " :targets [{:label \"//src/mini:mini.vs-only\" :sisters [:vs] :caps {:vs #{\"wasi:cli/stdout\"}}}]\n"
-       " :cache {:remote nil :instance \"team/local\"}}\n"))
+       " :cache {:instance \"team/local\"}}\n"))
 
 (def files
   [{:path "src/app/main.vs" :text "(ns app.main\n  (:require [mini.core :as core]))\n"}
@@ -108,3 +109,18 @@
     (is (some? (try (tree-of (edit ":targets [" ":targets [{:label \"//src/mini:ghost\" :unit :lib} "))
                     nil
                     (catch Exception e e))))))
+
+(defn err-type [thunk] (try (thunk) nil (catch Exception e (:type (ex-data e)))))
+
+(deftest read-through-build-model
+  (testing "the fixture EDN validates under W1-A's §3.1 validator"
+    (is (map? (model/read-config edn-text))))
+  (testing "drift measured: the pre-W1-A fixture's :cache {:remote nil} is a schema violation"
+    (is (= :build-model/bad-cache
+           (err-type #(tree-of (edit ":cache {:instance" ":cache {:remote nil :instance"))))))
+  (testing "validation errors surface through the generator, by class"
+    (is (= :build-model/unknown-key (err-type #(tree-of (edit ":module" ":bogus 1 :module")))))
+    (is (= :build-model/unknown-capability
+           (err-type #(tree-of (edit "wasi:cli/stdout" "wasi:not/a-cap")))))
+    (is (= :build-model/unresolved-dep
+           (err-type #(tree-of (edit ":targets [" ":targets [{:label \"//src/app:app.main\" :deps [\"//src/mini:nope\"]} ")))))))
