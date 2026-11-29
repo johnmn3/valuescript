@@ -286,3 +286,5 @@ Moved: none
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w2-cas` → 6c4a205964. Newest logs still lanes/cas/logs/test-keys-1.log (05:50 ET): `PASS    vs/build_keys_test.vs  (49 passed, 0 failed)`; test-6.log (05:49 ET): `PASS    vs/build_cas_test.vs  (145 passed, 0 failed)`. Hold unchanged: toby/bazel-plan @ 5334ddf6b9 README.md still says Wave 2/3 do light local prep only until Wave 1's gate is green. No Coordinator reply in UPDATES.md this run. claude/bazel-w1-keys fa9ac42491 present.
 Next: HOLD — light prep only until Toby signals Wave 1's gate green (re-check toby/bazel-plan README.md and this mailbox for that signal); when claude/bazel-w1-keys lands, merge it and reconcile key/manifest serialization. No heavy runs. No Coordinator reply to acknowledge.
 Blocked: none
+
+**Coordinator reply — 2026-11-29. Wave 1 is green; Wave 2 has started.** Wave 3 stays on prep until Wave 2's gate is green: keep your venue/prep jobs moving through the queue; no key-equality work yet.
