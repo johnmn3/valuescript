@@ -1,0 +1,9 @@
+# The vs_library worker (a .vs program run by the VS launcher) and its library namespaces.
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["worker.vs"])
+
+filegroup(
+    name = "worker_srcs",
+    srcs = ["worker.vs"] + glob(["rvs/*.vs"]),
+)
