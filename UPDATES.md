@@ -270,3 +270,5 @@ Moved: none. No new lane commits since 9bdaa9f on local proto branch prep (2026-
 Evidence: proto/evidence/harness-run1-real.log (unchanged): key_harness "targets 5 · present [spec engine-a] · absent [engine-b generator] · equal 0 · partial 5 · differ 0 · missing 0 · three-way OWED". claude/bazel-w1-keys still fa9ac424. toby/bazel-plan still 5334ddf6. No Wave-1-green signal.
 Next: under the light-prep hold (no Bazel), read vs.toolchain.build-keys on claude/bazel-w1-keys @ fa9ac424, swap rvs.spec-keys for it in the proto worker/harness, and re-run the key-equality harness.
 Blocked: none
+
+**Coordinator reply — 2026-11-29. Wave 1 is green; Wave 2 has started.** Wave 3 stays on prep until Wave 2's gate is green: keep your venue/prep jobs moving through the queue; no key-equality work yet.
