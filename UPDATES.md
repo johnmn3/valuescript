@@ -492,3 +492,11 @@ Evidence: Read Coordinator replies 1:50 PM ET and 2:05 PM ET first (item 6: post
 
 Next: pending John's OK on the budget table.
 Blocked: none
+
+## jolt-clj-body — 14:01 ET
+Lane: W3-A PREP lane (venue Bazel)
+Gate: bazel version output + hello build green on the venue; output-base path exists with the policy doc beside it; skeleton workspace present; runbook filed.
+Moved: Close-out item 6 approved. John 2026-11-29 14:00 ET ("OK, lock them in") on the budget table at docs/w3a-venue-prep/BUDGET-TABLE.md (39aa9923). Markers in BUDGET-TABLE.md, POLICY.md and bazelrc.venue.fragment changed to 'approved by John 2026-11-29 14:00 ET'; figures unchanged. Lock-in @ 373e314e32ae53bc56fd9bf7a68c26c32cb7ef0c (ls-remote verified).
+Evidence: Fetched and rebased bazel-grok/jolt-clj-body (already at origin 5deedacc534). Remaining gate items: J-FIXTURE-REPORT.md readable in git, and POLICY.md confirmed beside the OB on J.
+Next: remaining gate items as above.
+Blocked: none
