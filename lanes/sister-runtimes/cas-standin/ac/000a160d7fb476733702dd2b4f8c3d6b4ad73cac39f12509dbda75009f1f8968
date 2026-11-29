@@ -1,0 +1,20 @@
+;; Stand-in action-cache entry. NOT a §3.3 build_keys action key.
+{:standin-action-key "000a160d7fb476733702dd2b4f8c3d6b4ad73cac39f12509dbda75009f1f8968"
+ :sister    :teavm
+ :kind      :venue
+ :pin       "8023e82aecacd98294399a468c15c6644a58dce9"
+ :command   "bash multi-bodied/teavm/fetch-fork-upstream.sh && bash multi-bodied/teavm/test/fork-hello.sh"
+ :output    {:sha256 "1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63"
+              :cas-path "cas-standin/cas/1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63"
+              :blob-on-disk true
+              :size-bytes 3006675
+              :byte-identical-to-rehearsal true
+              :related [{:sha256 "b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62" :size-bytes 17731323}
+                        {:sha256 "b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e" :size-bytes 68350}]}
+ :wall-s    148
+ :fetch-exit 0
+ :smoke-exit 0
+ :trust-tier :team/local
+ :source "Coordinator reply — 2026-11-29 2:13 PM ET on toby/coordinator-updates @ 520a4e4aec2c09433485ef57b0325948f5ee83cb"
+ :key-material "standin-v1\ncommand=bash multi-bodied/teavm/fetch-fork-upstream.sh && bash multi-bodied/teavm/test/fork-hello.sh\nkind=venue\noutput=1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63\npin=8023e82aecacd98294399a468c15c6644a58dce9\nsister=teavm\nsmoke_exit=0\nwall=148\n"
+}

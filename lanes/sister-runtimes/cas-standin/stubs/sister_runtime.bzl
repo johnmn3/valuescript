@@ -65,6 +65,10 @@ SISTER_RUNTIMES = {
         "artifact_size": 28580370,
         "reproducible": True,
         "historical_rehearsal_digest": "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06",
+        # venue J, original filed script, Go 1.27.4; full digest not in the published mail
+        "venue_digest_prefix": "ffb53ed3",
+        "venue_size": 30092686,
+        "venue_digest_complete": False,
         "smoke_command": "./glj --version",
         "smoke_expect": "glojure v0.7.22",
         "smoke_exit": 0,
@@ -78,6 +82,9 @@ SISTER_RUNTIMES = {
         "version": "0.14.1-c1",
         "platform": "wasm-gc",
         "artifact_digest": "1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63",
+        "venue_digest": "1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63",
+        "venue_size": 3006675,
+        "venue_byte_identical_to_rehearsal": True,
         "artifact_size": 3006675,
         "related_digests": {
             "classlib-0.14.1-c1.jar": "b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62",

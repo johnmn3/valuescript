@@ -5,9 +5,10 @@ Branch: `claude/bazel-w3-sisters`. Digests below are **box-rehearsal**
 CAS stand-in blobs unless a venue column is filled. They are not in
 git; fetch them from `lanes/sister-runtimes/cas-standin/cas/<sha256>`
 on a machine that has the stand-in disk, or rebuild at the pin. Do
-not treat a rehearsal digest as a venue receipt. W3-D-2/3/4 venue
-jobs are running on J; when those receipts land, fold the new
-digests into this file (see REPORT.md “fold in venue receipts”).
+not treat a rehearsal digest as a venue receipt. Venue receipts D-1
+through D-4 are recorded (2:13 PM ET coordinator reply). Wave 3
+landed on integration at `3f0f0278fd795bf42e36dac485a262efdaeae013`;
+this file is not that merge.
 
 The stand-in is a local directory, not a bazel-remote. No Bazel is
 required to fetch a blob (copy by digest and sha256sum).
@@ -26,7 +27,7 @@ required to fetch a blob (copy by digest and sha256sum).
   1. `bash multi-bodied/teavm/fetch-fork-upstream.sh` (the tree has no `gradle-wrapper.jar`)
   2. `bash multi-bodied/teavm/test/fork-hello.sh`
 - Smoke: `fork-hello.sh` should print a line starting `c1-fork-ok` and exit 0. A digest-only fetch can `unzip -t` the jars (valid zip; `org/teavm/vm/TeaVM.class` is in the core jar) but cannot replay `c1-fork-ok` without the fork tree.
-- Venue: NOT RUN (2:05 PM ET). The request file failed a runtime safety check on Toby's seat; nothing was staged. A re-file is in `job-requests/W3-D-4-teavm.md`. Until a venue digest exists, the rehearsal blobs above are what you can fetch here.
+- Venue (J, 2:13 PM ET, DONE): FETCH-EXIT 0, WALL-SEC 148, LOAD 0.38 → 3.21, smoke `c1-fork-ok …` with fork-hello exit 0. All three jars were byte-identical to the rehearsal blobs above, so the venue digest is the same: core `1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63`, classlib `b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62`, tools/core `b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e`. Those blobs are already in the stand-in and were fetch-proven on this box at 2:04 PM ET. A separate venue fetch is not required for TeaVM.
 
 ## W4-B — 1brc (wasm CPython)
 
@@ -53,7 +54,7 @@ required to fetch a blob (copy by digest and sha256sum).
 - Fetch: `cp cas-standin/cas/223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067 glj && chmod +x glj && test "$(sha256sum glj | awk '{print $1}')" = "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"`
 - Rebuild: do not rely on a system Go. Use official go1.24.13 (linux-amd64 sha256 `1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730`; linux-arm64 sha256 `74d97be1cc3a474129590c67ebf748a96e72d9f3a2b6fef3ed3275de591d49b3`) in a job-local dir, then `CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj`. That flag set was byte-identical on this box. A plain `go build -o glj ./cmd/glj` is not.
 - Smoke: `./glj --version` — expect `glojure v0.7.22`, exit 0. This smoke works from the blob alone in a clean directory.
-- Venue: the 1:54 PM ET filing FAILED (`go: command not found`, exit 127). Re-filed self-contained 2:11 PM ET in `job-requests/W3-D-3-glojure.md` (job-local go1.24.13, nothing installed system-wide). No venue digest yet.
+- Venue receipt (J, 2:13 PM ET, DONE): the ORIGINAL filed script ran as written at pin `28890e90…` under system-wide Go 1.27.4 at `/home/john/.local/go` — not the later self-contained go1.24.13 trimpath job. WALL-SEC 27, LOAD 0.18 → 2.42, glj 30092686 bytes, sha256 starts `ffb53ed3` (the published mail truncated the digest; `lanes/venue-bazel/W3D234-RECEIPTS.md` was not on a pushed branch, so the remaining hex is not recorded). Smoke `glojure v0.7.22`, exit 0. This digest is distinct from both the historical rehearsal `12bf3f5c…` and the canonical box blob `223b3805…`. Keep the canonical box blob as the reproducible artifact you fetch from this stand-in; treat the J result as the venue receipt row. Venue bytes are on J, not in this stand-in.
 
 ## Endive (not a Wave 4 consumer above, but the other built sister)
 

@@ -48,10 +48,31 @@
                    :note "kept as a historical row; not the canonical digest"}}
  :venue     {:kind "venue"
              :venue "J"
-             :source "Coordinator reply — 2026-11-29 2:05 PM ET on toby/coordinator-updates @ 19b54eeea207b6875cc71a5a3db156717b53c777"
-             :status "FAILED as filed (first filing); re-filed self-contained 2:11 PM ET"
-             :failure "go: command not found, script exit 127; go absent from PATH, /usr/local/go, /opt/go, ~/go, ~/.local/bin"
-             :refile "job-requests/W3-D-3-glojure.md — job-local official go1.24.13 tarball, sha-verified, nothing installed system-wide"}
+             :status "DONE (original filed script; not the later self-contained go1.24.13 trimpath job)"
+             :source "Coordinator reply — 2026-11-29 2:13 PM ET on toby/coordinator-updates @ 520a4e4aec2c09433485ef57b0325948f5ee83cb"
+             :receipts-file-cited "lanes/venue-bazel/W3D234-RECEIPTS.md"
+             :receipts-file-found false
+             :note "Full write-up was cited at lanes/venue-bazel/W3D234-RECEIPTS.md but that file was not on any pushed johnmn3/valuescript branch tip (including toby/coordinator-updates, toby/bazel-plan, toby/collate, and Wave 3 tip 3f0f0278). Numbers below are from the 2:13 PM ET mail only. The sha256 was published truncated; the rest is not invented."
+             :first-filing {:source "Coordinator reply — 2026-11-29 2:05 PM ET on toby/coordinator-updates @ 19b54eeea207b6875cc71a5a3db156717b53c777"
+                            :status "FAILED as filed"
+                            :failure "go: command not found, script exit 127; go absent from PATH, /usr/local/go, /opt/go, ~/go, ~/.local/bin"}
+             :command "go build -o glj ./cmd/glj"
+             :pin "28890e905f38cb8f136e681b920b09abbc5ba1f2"
+             :go "go1.27.4 (system-wide on J at /home/john/.local/go, on the standard PATH)"
+             :not-the-refiled-job "job-requests/W3-D-3-glojure.md (go1.24.13 trimpath) did not run for this receipt"
+             :wall-s 27
+             :loadavg {:start "0.18" :end "2.42" :note "single load figures as reported; no timestamps given"}
+             :artifact {:path "glj"
+                        :size-bytes 30092686
+                        :sha256-prefix "ffb53ed3"
+                        :sha256 nil
+                        :sha256-note "published only as ffb53ed3…; full 64-hex digest not recorded"}
+             :smoke {:command "./glj --version" :exit 0 :result "glojure v0.7.22"}
+             :differs-from {:historical-rehearsal "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"
+                            :canonical-box "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"}
+             :canonical-remains "the reproducible box blob 223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"
+             :cas {:blob-on-disk false
+                   :note "venue bytes are on J; not retrievable without ssh; no cas/<sha256> path written because the full digest is unknown"}}
  :determinism {:command "CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj"
                :go "go1.24.13 linux/amd64"
                :pin "28890e905f38cb8f136e681b920b09abbc5ba1f2"
