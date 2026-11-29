@@ -3,7 +3,7 @@
    the targets half (W1-C): PASS when <root>/build/targets.edn is byte-identical to a fresh
    generation from the project's sources + bazel.vs.edn, FAIL when it differs or is missing;
    the Starlark half (W3-B): when <root>/bazel/gen/gen.manifest exists, PASS when every file of the
-   Starlark tree (bazel/gen/: each package's BUILD.bazel, deps.MODULE.bazel, gen.manifest) is byte-identical to a
+   Starlark tree (bazel/gen/: each package's BUILD.bazel, deps.MODULE.bazel, keys.edn — the generator's key table —, gen.manifest) is byte-identical to a
    fresh generation and no manifest-listed file has gone, FAIL naming each stale path; a root with no
    manifest has no Starlark tree yet and the half reports as not generated. Exit 0 when every half
    that applies passes, 1 otherwise."

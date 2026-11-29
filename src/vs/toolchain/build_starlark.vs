@@ -30,7 +30,9 @@
    repos, not the load paths or tag names. No records for this namespace (W0-B ruling)."
   {:vs/lang true}
   (:require [clojure.string :as str]
+            [vs.toolchain.build-cas :as cas]
             [vs.toolchain.build-gen :as gen]
+            [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.session :as session]
             [vs.toolchain.sha256 :as sha]))
@@ -166,39 +168,52 @@
        ")\n"
        (apply str (map (fn [t] (str "\n" (render-call t gpkg))) targets))))
 
-;; ── the resolver bridges' inputs (SEAM: W3-C extension + tag names) ─────────────────────────
+;; ── the resolver bridges' inputs (reconciled to W3-C rules_vs @ 6968085b) ─────────────────
 
 (def bridge-shape
-  "Per :deps ecosystem: the repo the bridge produces (§3.5: @deps, @pip, @go) and — SEAM, W3-C —
-   the extension's .bzl, its name and its tag. :npm has no bridge in §3.5."
-  {:bzl "@rules_vs//vs:extensions.bzl"
-   :lock "//:bazel.lock.edn"
-   :ecosystems [[:maven {:ext "deps" :tag "maven" :repo "deps"}]
-                [:pip {:ext "pip" :tag "requirements" :repo "pip"}]
-                [:go {:ext "go" :tag "modules" :repo "go"}]]})
+  "The resolver bridges rules_vs provides (W3-C prep, bazel-grok/compiled-hosts-rules-vs @ 6968085b, merged
+   here read-only): tools.deps → @deps through rules_vs//vs:deps.bzl's `deps` extension and its one `lock` tag
+   (json + hub BUILD, rendered at LOCK time by rules_vs tools/deps_render.vs — resolution never runs at build
+   time, §3.5). :maven requests are carried as a comment (they are resolved from deps.edn at lock time).
+   §3.5 also names @pip and @go; rules_vs has no extension for them yet, so their requests are named in a
+   comment, never dropped and never called against an extension that does not exist."
+  {:maven {:bzl "@rules_vs//vs:deps.bzl" :ext "deps" :repo "deps"
+           :json "//build/deps:deps_lock.json" :build "//build/deps:deps.BUILD.bazel"}
+   :unbuilt [:pip :go]})
 
 (def module-path (str gen-root "/deps.MODULE.bazel"))
 
+(defn- request-comment
+  [what reqs]
+  (str "# " what ":\n" (apply str (map (fn [r] (str "#   " (starlark-str r) "\n")) reqs))))
+
 (defn render-module
-  "The MODULE.bazel extension calls for a bazel.vs.edn's :deps requests: one use_extension per
-   ecosystem that has requests, its requests sorted, pinned to bazel.lock.edn; ecosystems with no
-   bridge are named in a comment, never dropped silently."
+  "The MODULE.bazel fragment for a bazel.vs.edn's :deps requests: the @deps bridge (rules_vs deps.lock) when
+   there are :maven requests; requests of a §3.5 ecosystem rules_vs has no bridge for yet, and of an ecosystem
+   §3.5 has no bridge for, each named in a comment — never dropped silently. Requests sorted."
   [deps edn-digest]
-  (let [known (set (map first (:ecosystems bridge-shape)))
-        calls (keep (fn [[eco {:keys [ext tag repo]}]]
-                      (let [reqs (vec (sort (map str (get deps eco))))]
-                        (when (seq reqs)
-                          (str "\n" ext " = use_extension(" (starlark-str (:bzl bridge-shape)) ", " (starlark-str ext) ")\n"
-                               ext "." tag "(\n"
-                               "    lock = " (starlark-str (:lock bridge-shape)) ",\n"
-                               "    requests = " (starlark-list reqs "    ") ",\n"
-                               ")\n"
-                               "use_repo(" ext ", " (starlark-str repo) ")\n"))))
-                    (:ecosystems bridge-shape))
-        unbridged (vec (sort (map kw-name (filter #(and (not (contains? known %)) (seq (get deps %)))
-                                                  (keys deps)))))]
+  (let [reqs (fn [eco] (vec (sort (map str (get deps eco)))))
+        {:keys [bzl ext repo json build]} (:maven bridge-shape)
+        mvn (reqs :maven)
+        maven (when (seq mvn)
+                (str "\n" (request-comment ":maven requests (pinned at lock time by rules_vs tools/deps_render.vs)" mvn)
+                     ext " = use_extension(" (starlark-str bzl) ", " (starlark-str ext) ")\n"
+                     ext ".lock(\n"
+                     "    json = " (starlark-str json) ",\n"
+                     "    build = " (starlark-str build) ",\n"
+                     ")\n"
+                     "use_repo(" ext ", " (starlark-str repo) ")\n"))
+        unbuilt (keep (fn [eco] (let [r (reqs eco)]
+                                  (when (seq r)
+                                    (str "\n" (request-comment (str "no rules_vs bridge yet for :" (kw-name eco)
+                                                                     " (IMPL-PLAN §3.5 names @" (kw-name eco) "); requests")
+                                                                r)))))
+                      (:unbuilt bridge-shape))
+        known (set (cons :maven (:unbuilt bridge-shape)))
+        unbridged (vec (sort (map kw-name (filter #(and (not (contains? known %)) (seq (get deps %))) (keys deps)))))]
     (str (header edn-digest)
-         (apply str calls)
+         (or maven "")
+         (apply str unbuilt)
          (if (seq unbridged)
            (str "\n# no resolver bridge in IMPL-PLAN §3.5 for: " (str/join ", " unbridged) "\n")
            ""))))
@@ -212,13 +227,16 @@
   (str (header edn-digest)
        (apply str (map (fn [[p text]] (str (sha/hex text) " " p "\n")) (sort-by first files)))))
 
+(declare key-table-path key-table render-key-table)
+
 (defn generate-tree
-  "The generated tree for a model {:targets :deps :edn-digest}: a vector of [path text] sorted
-   by path, the manifest included."
-  [{:keys [targets deps edn-digest]}]
+  "The generated tree for a model {:targets :deps :src-digests :edn-digest}: a vector of [path text]
+   sorted by path — the BUILD files, the MODULE fragment, the key table — the manifest included."
+  [{:keys [targets deps src-digests edn-digest]}]
   (let [builds (map (fn [[gp ts]] [(build-file-path gp) (render-build-file gp ts edn-digest)])
                     (packages targets))
-        files (vec (sort-by first (conj (vec builds) [module-path (render-module (or deps {}) edn-digest)])))]
+        keys-file [key-table-path (render-key-table (key-table targets (fn [p] (get src-digests p))) edn-digest)]
+        files (vec (sort-by first (conj (vec builds) [module-path (render-module (or deps {}) edn-digest)] keys-file)))]
     (vec (sort-by first (conj files [manifest-path (render-manifest files edn-digest)])))))
 
 (defn changed-paths
@@ -261,6 +279,7 @@
         targets (gen/merge-overrides (gen/generate-targets files sisters) (vec (:targets edn)))]
     {:targets (validated-targets edn targets)
      :deps (:deps edn)
+     :src-digests (into {} (map (fn [f] [(:path f) (cas/digest (:text f))]) files))
      :edn-digest (when edn-text (sha/hex edn-text))}))
 
 (defn- read-or-nil [path] (try (slurp path) (catch Exception _ nil)))
@@ -271,9 +290,12 @@
   [root]
   (let [text (read-or-nil (str root "/bazel.vs.edn"))
         edn (read-edn text)
-        g (gen/generate-project root)]
-    {:targets (validated-targets edn (:targets g))
+        g (gen/generate-project root)
+        targets (validated-targets edn (:targets g))]
+    {:targets targets
      :deps (:deps edn)
+     :src-digests (into {} (map (fn [p] [p (cas/digest (or (read-or-nil (str root "/" p)) ""))])
+                                (distinct (mapcat :srcs targets))))
      :edn-digest (:bazel-digest g)}))
 
 (defn project-tree [root] (generate-tree (project-model root)))
@@ -304,3 +326,71 @@
     (vec (sort (distinct (concat (map first differing) (remove #(contains? fresh %) old-paths)))))))
 
 (defn fresh? [root] (empty? (stale-paths root)))
+
+;; ── tree stamp (D3) ─────────────────────────────────────────────────────────────────────────
+
+(defn tree-stamp
+  "The Starlark tree's stamp (§3.2's bazel.lock.edn :generated-digest, D3): sha256 of the tree's
+   gen.manifest text, which lists every other generated file's sha256. nil for a tree with no manifest."
+  [tree]
+  (when-let [m (get (into {} tree) manifest-path)] (sha/hex m)))
+
+;; ── the key table (§3.3 "a checked-in key table the generator emits"; the generator's column) ──
+
+(def key-table-path (str gen-root "/keys.edn"))
+
+(def vs-leg-action
+  "The VS leg's action fields as Wave 2's engine B keys them on integration (vs.toolchain.repl-build, W2-C,
+   integration 9f2bdd2a: project-graph's eng/set-action; the action-key map is vs.build-engine key-inputs).
+   Data here, not re-derived: engine B owns the action shape; the generator predicts its keys. :cmd is
+   [\"vs-leg\" <the target's first source path>]."
+  {:rule :vs.build/vs-leg-1
+   :tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"}
+   :env {}
+   :grant nil
+   :sister :vs
+   :unit :ns})
+
+(defn vs-targets
+  "The targets with a VS leg (:vs among their sisters) — the units engine B builds (repl-build vs-targets)."
+  [targets]
+  (filterv (fn [t] (some (fn [x] (= x :vs)) (:sisters t))) targets))
+
+(defn unit-digests
+  "{label → §3.3 unit digest} of every VS-leg target: W1-B's unit-digest over {:unit :ns :sister :vs :records []
+   (W0-B: none) :srcs [<its source's bytes digest>]} — engine B's (repl-build unit-digest). src-digest maps a
+   root-relative source path to vs.toolchain.build-cas/digest of its text."
+  [targets src-digest]
+  (into {} (map (fn [t] [(:label t)
+                         (bk/unit-digest {:unit :ns :sister :vs :records [] :srcs [(src-digest (first (:srcs t)))]})])
+                (vs-targets targets))))
+
+(defn key-table
+  "{label → §3.3 action key} of every VS-leg target: W1-B's action-key over vs-leg-action, :cmd naming its source,
+   :inputs its own unit digest and its direct deps' that are VS-leg targets (engine B's graph: deps by the targets'
+   :deps labels among its units)."
+  [targets src-digest]
+  (let [vts (vs-targets targets)
+        units (unit-digests vts src-digest)]
+    (into {} (map (fn [t]
+                    [(:label t)
+                     (bk/action-key {:rule (:rule vs-leg-action)
+                                     :tool (:tool vs-leg-action)
+                                     :cmd ["vs-leg" (first (:srcs t))]
+                                     :env (:env vs-leg-action)
+                                     :inputs (vec (cons (get units (:label t)) (keep #(get units %) (:deps t))))
+                                     :sister (:sister vs-leg-action)
+                                     :unit (:unit vs-leg-action)
+                                     :grant (:grant vs-leg-action)})])
+                  vts))))
+
+(defn render-key-table
+  "The key table's text: ;; header lines, then {:source :generator :keys {label key …}} — the format the
+   key-equality harness reads — one entry a line, labels sorted."
+  [table edn-digest]
+  (let [ls (sort (keys table))]
+    (str ";; generated from bazel.vs.edn " (or edn-digest "none") " — do not edit\n"
+         ";; key table (IMPL-PLAN §3.3): each VS-leg target's action key, engine B's action shape (vs.toolchain.repl-build)\n"
+         "{:source :generator\n :keys {"
+         (str/join "\n        " (map (fn [l] (str (bk/canonical-edn l) " " (bk/canonical-edn (get table l)))) ls))
+         "}}\n")))

@@ -35,6 +35,24 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-cas",
+    ns = "vs.toolchain.build-cas",
+    srcs = ["//:src/vs/toolchain/build_cas.vs"],
+    deps = [
+        ":vs.toolchain.build-keys",
+        ":vs.toolchain.bytes",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-gen",
     ns = "vs.toolchain.build-gen",
     srcs = ["//:src/vs/toolchain/build_gen.vs"],
@@ -108,7 +126,9 @@ vs_library(
     ns = "vs.toolchain.build-starlark",
     srcs = ["//:src/vs/toolchain/build_starlark.vs"],
     deps = [
+        ":vs.toolchain.build-cas",
         ":vs.toolchain.build-gen",
+        ":vs.toolchain.build-keys",
         ":vs.toolchain.build-model",
         ":vs.toolchain.session",
         ":vs.toolchain.sha256",
@@ -284,6 +304,28 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.repl-build",
+    ns = "vs.toolchain.repl-build",
+    srcs = ["//:src/vs/toolchain/repl_build.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.build-engine",
+        ":vs.toolchain.build-cas",
+        ":vs.toolchain.build-gen",
+        ":vs.toolchain.build-keys",
+        ":vs.toolchain.session",
+        ":vs.toolchain.session-hook",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.seal",
     ns = "vs.toolchain.seal",
     srcs = ["//:src/vs/toolchain/seal.vs"],
@@ -344,6 +386,26 @@ vs_library(
     deps = [
         ":vs.toolchain.bytes",
         ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.session-hook",
+    ns = "vs.toolchain.session-hook",
+    srcs = ["//:src/vs/toolchain/session_hook.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.build-engine",
+        ":vs.toolchain.build-cas",
+        ":vs.toolchain.build-gen",
+        ":vs.toolchain.build-keys",
     ],
     sisters = [
         "cloudflare",
