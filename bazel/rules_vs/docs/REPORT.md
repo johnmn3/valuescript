@@ -42,6 +42,7 @@ reorder its attrs — left verbatim so W3-B's --check stays FRESH), root BUILD e
 = build-gen's rendering. `vs_library` maps a `bazel/gen/<pkg>` label back to the generator's `//<pkg>:<name>`.
 
 **rules_java:** no pin on integration @9f2bdd2a or any W3 branch (git grep) — 8.6.1 placeholder kept.
+**ds-lanes' engine-B table** (claude/bazel-w3-engineb-keys @de882756, test/vs/build/ENGINE-B-key-table.edn, sha256 4ee6762c…f25c, verified 11:42 ET): its :keys map is byte-identical to engine_b_keys.vs's; its :rows :inputs equal the worker's unit digests. Harness with both (evidence/w3/harness-ds-lanes.log): 5 sources equal 3/3, three-way PROVEN, exit 0. W3C-2 now consumes it (committed copy, sha256-checked) with engine_b_keys.vs as cross-check.
 **JOB W3C-1** never ran (no venue Bazel yet; nothing under evidence/venue on any branch, no reply). Superseded by **W3C-2**
 (the gate job, JOB-REQUESTS.md). The old examples/mini fixture keeps the @deps bridge; its proto-era emu keys predate the
 convergence and are history.

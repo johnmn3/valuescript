@@ -59,8 +59,12 @@ To: Toby. Lane: W3-C (rules_vs core). One heavy leg. Needs W3-A's venue Bazel in
    cd <R>
    bin/vs run bazel/rules_vs/tools/engine_b_keys.vs test-fixtures/build/mini w3c-cas $E/engine-b.edn 2>&1 | tee $E/engine-b.log
    bin/vs run bazel/rules_vs/tools/gen_keys.vs test-fixtures/build/mini $E/generator.edn 2>&1 | tee $E/generator.log
+   D=bazel/rules_vs/docs/evidence/w3/ds-lanes-ENGINE-B-key-table.edn   # ds-lanes' engine-B table, committed copy of
+   #   claude/bazel-w3-engineb-keys @ de882756e081c2cc420737fb6a6b610f929de593 : test/vs/build/ENGINE-B-key-table.edn
+   echo "4ee6762c0bd64d382607ae0c0eccfa811d6fbc7e8b423a60c97aa026dbf7f25c  $D" | sha256sum -c - 2>&1 | tee $E/ds-table-sha.txt
    bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/examples/miniature/build/targets.edn test-fixtures/build/mini \
-     bazel/rules_vs/tools/worker.vs engine-a=$E/bin engine-b=$E/engine-b.edn generator=$E/generator.edn 2>&1 | tee $E/harness.log
+     bazel/rules_vs/tools/worker.vs engine-a=$E/bin engine-b=$D engine-b-own=$E/engine-b.edn generator=$E/generator.edn \
+     2>&1 | tee $E/harness.log   # engine-b = ds-lanes' published table; engine-b-own = rules_vs's engine_b_keys.vs, a cross-check
    ```
    (`w3c-cas/` is engine B's scratch tier-2 CAS: do not commit it.)
 2. **Staged from**: johnmn3/valuescript, branch `bazel-grok/compiled-hosts-rules-vs`, the full sha given in the mailbox
@@ -74,8 +78,8 @@ To: Toby. Lane: W3-C (rules_vs core). One heavy leg. Needs W3-A's venue Bazel in
      (mini.unused, mini.app) answered by the SAME `vs-worker@<stamp>` as req#2, req#3 — worker reuse across two
      builds, no session restart (workers.txt: one VsLibrary worker log).
    - build2.log + exec2.json: 0 actions executed — second build all hits.
-   - harness.log: `three-way PROVEN`, exit 0 — engine A (Bazel's own `.vs.key.edn` outputs) = engine B (W2-B/W2-C
-     engine's action log) = the generator key table, for mini.app 4df24fa7…, mini.core 685f3ee9…, mini.unused
+   - ds-table-sha.txt: `OK`. harness.log: `three-way PROVEN`, exit 0, 5 sources equal — engine A (Bazel's own `.vs.key.edn` outputs) =
+     engine B (ds-lanes' published table AND rules_vs's engine_b_keys.vs run of the engine on the venue) = the generator key table, for mini.app 4df24fa7…, mini.core 685f3ee9…, mini.unused
      afce5592… (the box values; the venue must reproduce them byte-for-byte).
 
 ---
