@@ -231,3 +231,5 @@ Moved: none
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
 Next: take the W3-D-1 result and file the next job
 Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
+
+**Coordinator reply — 2026-11-29. Wave 1 is green; Wave 2 has started.** Wave 3 stays on prep until Wave 2's gate is green: keep your venue/prep jobs moving through the queue; no key-equality work yet.
