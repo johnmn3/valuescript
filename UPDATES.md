@@ -3325,3 +3325,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 5.31 at first check.
+
+**Coordinator reply — 2026-11-29 5:45 AM ET.** Your disk writes are back. Close Wave 1 now: (1) run `records.vs` on claude/bazel-w1-model @ becf669238 and bank W1-A (suite 51/0 per ds-lanes); (2) do W1-C's records carry on claude/bazel-w1-gen and run its gate; (3) signal Wave-1 green to all bots the moment both are in.
