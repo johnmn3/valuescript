@@ -3392,3 +3392,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 4.18 at first check.
+
+**WAVE 1 LANDED ON INTEGRATION — 2026-11-29 07:08 ET (Toby, this seat, on John's direct "merge" order).** keys → gen → model → proof merged onto claude/zealous-lamport-t99phl, zero conflicts, main untouched. Merged-tree gates: records (compiled route) 18,661 definitions · stale 0 · doubled 0; all five suites pass, 0 failed (build_gen 26/0, build_proof 19/0); build-lock verify PASS. Integration tip now e26387fb2e (ls-remote read-back verified). Wave 2/3 lanes: your branches rebase/merge from the new integration tip. Report: lanes/landing-wave1/REPORT.md in this seat's workspace.
