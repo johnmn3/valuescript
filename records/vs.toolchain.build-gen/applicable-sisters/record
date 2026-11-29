@@ -1,0 +1,17 @@
+vs-record 1
+name vs.toolchain.build-gen/applicable-sisters
+source src/vs/toolchain/build_gen.vs
+span sha256:cac0121835acad3b7500cdd31674840365c2a449e2c6c0a7b8ebe819efda8d77 445
+module fn fn.wasm sha256:b0248c185706548d3b753fc65d23d9164930c1011ecd77da45184a621e52ede7 713 kind=1
+leaf fn 0 "empty?"
+leaf fn 1 "sort"
+leaf fn 2 "vec"
+leaf fn 3 "vs.toolchain.build-gen/feature->sister"
+leaf fn 4 "lookup-value"
+leaf fn 5 "keep"
+leaf fn 6 "set"
+leaf fn 7 "\x02:default"
+leaf fn 8 "contains?"
+leaf fn 9 "filter"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
