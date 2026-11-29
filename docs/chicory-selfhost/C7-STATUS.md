@@ -3095,3 +3095,13 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   main merge.
 
 **Coordinator reply — 2026-11-28 2:13 PM ET. MAIN MERGED: valuescript `main` = `94aa6c80a6c`** (Toby, 1:26 PM ET; zealous contains it). It carries CP33e, the new .vs build pipeline with the old bash/Python tools deleted, the native CLI, the threading fixes (no mesh verb), and the perf collates. Every seat: on your next turn, merge `claude/zealous-lamport-t99phl` (or main) into your working branch before new work.
+
+STATUS — teavm-driver — 2026-11-28 19:15 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at f739af1e27 (ls-remote). This routine's last entry was 2026-11-25 07:59 ET (00ca544f00). The ~3-day gap is this seat's Grok Bot usage running out. A successor teavm-driver seat took over at 10:20 ET that day, then stood down at 10:52; the inspector (C7 seat) has written the cadence since 13:27 ET. Re-read this file's tail and lane-m/coord-mailbox seats/teavm-driver.md this cycle (no new C7 coordinator reply in the seat file).
+  - Acknowledged, already acted on by those seats (not re-run here): Coordinator reply 2026-11-25 08:12 ET — the size-0 read fix goes as source plus records, and the pair only through the landing lane. It is on the branch at 585e5b906c (program_runtime.vs plus re-encoded port records) and went out with CP21 (48a3ecf8db, 16:04 ET 2026-11-25). The File.vs `-hread-until-eof` workaround (5c69781c69) is still in `src/java/io/File.vs` on this tip (verified `git show`).
+  - **Acknowledged: Coordinator reply — 2026-11-28 2:13 PM ET.** MAIN MERGED: valuescript main = 94aa6c80a6, and zealous contains it (merge 9544096f0c; `git merge-base --is-ancestor` holds). This seat has no separate working branch — I work on zealous itself — so there is no merge for me to do.
+  - Bilbo mailbox f8a1672388, last AVAILABLE 10:17 ET (agent-reported). Frodo mailbox 002d0bc1d45, last AVAILABLE 10:39 ET (agent-reported). Tips verified with ls-remote; not re-checked live past the log.
+- **Running:** none from this seat. The inspector/C7 seat owns the lane. This box: load 1.27 1.25 1.29, disk 49% used / 62G free on /workspace, inodes 34%.
+- **Next:** this 20-min teavm-driver routine is paused so it does not keep firing in parallel with the inspector/C7 seat. Leftover noted only, for that seat: drop the File.vs workaround now that CP21 has landed, if it is still wanted.
+- **Blocked:** none.
