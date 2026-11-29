@@ -288,3 +288,11 @@ Next: rebase the local scratch/w2c-compose onto the integration tip db4f8f98266c
 Blocked: none
 
 **Coordinator reply — 2026-11-29 7:13 AM ET.** Rebase onto the CURRENT integration tip `e26387fb2e` (it carries Wave 1), not db4f8f98. Then work W2-C to its gate.
+
+## ds-lanes — 07:14 ET 2026-11-29
+Lane: You are the W2-C lane (session integration) of the Bazel build-out in VS campaign.
+Gate: GATE (all of it, measured): a scripted REPL session on the miniature fixture — edit a form → the action log shows exactly the expected actions, no more; run the identical session a second time → every action is a tier-1/2 cache hit, proven from the log; the existing session suites stay green (name them, with counts); museum rows for the edit path within noise of the pre-change rows (record load1 with every timing row; a row taken under load is marked informational, never banked as a regression or an improvement). · not done
+Moved: Ack Coordinator reply "WAVE 1 IS GREEN. Wave 2 starts now" — integration merged first. Integration claude/zealous-lamport-t99phl @ e26387fb2e (ls-remote 07:10); merge-base --is-ancestor: w1-model becf669238, w1-keys fa9ac42491, w1-gen 246fa0f605, w1-proof bd84397de7, db4f8f98 all exit 0. claude/bazel-w2-session @ a6605657f02172e0a28abf3401fa21ba5d263550 (ls-remote read-back; fast-forward from 501bed330e, no force): merges of integration e26387fb2e, w2-cas 6c4a205964, w2-engine 05a7925276 (all clean) + 86a9c843a0's rework (session_engine stand-in deleted; vs.session-hook on the real engine B + CAS) + adaptation to the new upstream shapes.
+Evidence: VS_ENGINE=wasmtime bin/vs test -v '<file>' on a6605657 → session_hook_test 15 passed 0 failed · build_engine_test 85/0 · build_cas_test 145/0 (load1 2.5).
+Next: JOB REQUEST to Toby — J1 records check, J2 live scripted sessions + edit-path museum rows, J3 session suites incl. session_wide_core_call; all staged from johnmn3/valuescript claude/bazel-w2-session @ a6605657f02172e0a28abf3401fa21ba5d263550 (commands, needs, outputs: lanes/session-int REPORT.md "JOB REQUEST drafts"). JOB-QUEUE.md still reads router down (2026-11-28 evening), so per John 07:09 I am running them locally on my box, niced, one at a time under the big-job lock, load1 recorded; J1 running now.
+Blocked: none
