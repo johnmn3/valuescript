@@ -98,3 +98,28 @@
   (testing "member entries win over their class; a member falls back to its class"
     (is (= [:caps #{"wasi:clocks/wall-clock"}] (tags/api-caps table "java.lang.System#currentTimeMillis")))
     (is (= [:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}] (tags/api-caps table "java.nio.file.Files#readString")))))
+
+(deftest real-fixture-timefiles
+  ;; the §4.2 fixture itself: test-fixtures/build/mini/java/mini/TimeFiles.java on the TeaVM leg, built by the fork at
+  ;; atom.broker lane-m/teavm-c1-j6-transferto @ 0068983c (TReader.transferTo; before it the fixture did not compile).
+  ;; toolchain/fixtures/teavm-timefiles.wasm: 122,848 bytes, sha256 da4e62f8de42aca49fd49aec2aa7e484f3e1e979ba196dbbac082f9a9270f822.
+  (let [m (fixture-bin "teavm-timefiles.wasm")
+        imps (tags/module-imports m)
+        ix (tags/shim-index "//:mini_java_teavm" imps table)
+        inf (tags/infer ix table)
+        proven (:proven (proof/prove-module m))]
+    (testing "24 crossing calls, the measured set; all attributed"
+      (is (= 24 (count imps)))
+      (is (= expected-imports (set imps)))
+      (is (= [] (:unattributed ix))))
+    (testing "gate (b) on the fixture: exact both directions; doctored each way caught"
+      (is (= {:missing [] :extra [] :exact? true} (tags/check-index ix imps)))
+      (is (= ["teavmConsole/putcharStdout"]
+             (:missing (tags/check-index (update ix :crossing (fn [xs] (vec (remove (fn [r] (= "teavmConsole/putcharStdout" (:import r))) xs)))) imps))))
+      (is (= ["teavmDate/getYear"]
+             (:extra (tags/check-index (update ix :crossing conj {:import "teavmDate/getYear" :api "java.util.Date#local-time"}) imps)))))
+    (testing "gate (c) on the fixture: inferred ⊇ proven, no findings"
+      (is (= {:teavm #{"wasi:clocks/wall-clock" "wasi:cli/stdout" "vsx:host"}} (:caps inf)))
+      (is (= [] (:findings inf)))
+      (is (= {:ok? true :missing #{} :headroom #{}} (tags/check-superset (:teavm (:caps inf)) proven)))
+      (is (= #{"wasi:sockets/tcp"} (:missing (tags/check-superset (:teavm (:caps inf)) (conj proven "wasi:sockets/tcp"))))))))

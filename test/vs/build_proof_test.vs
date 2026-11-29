@@ -107,3 +107,10 @@
       (is (= [] (:unknown p))))
     (testing "proven: the clock (teavmDate), stdout (teavmConsole) and the JSO host door — no filesystem"
       (is (= #{"wasi:clocks/wall-clock" "wasi:cli/stdout" "vsx:host"} (:proven p))))))
+
+(deftest teavm-real-fixture
+  ;; the §4.2 fixture mini.TimeFiles on the TeaVM leg (fork 0068983c): 122,848 bytes, sha256 da4e62f8…
+  (let [p (proof/prove-module (fixture-bin "teavm-timefiles.wasm"))]
+    (is (= 25 (count (:imports p))))
+    (is (= [] (:unknown p)))
+    (is (= #{"wasi:clocks/wall-clock" "wasi:cli/stdout" "vsx:host"} (:proven p)))))

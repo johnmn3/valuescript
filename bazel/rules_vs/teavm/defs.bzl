@@ -19,9 +19,10 @@ load("@rules_java//java/common:java_common.bzl", "java_common")
 load("@rules_java//java/common:java_info.bzl", "JavaInfo")
 load(":providers.bzl", "TeavmInfo", "TeavmRuntimeInfo")
 
-# Build-twice (different dirs, reversed javac source order, fresh JVMs): classes.wasm digests EQUAL on the W4-A box
-# harness (2026-11-29; numbers in lanes/w4a/REPORT.md). Admitted to tier 3 on that evidence; a venue re-run under
-# Bazel is the receipt (JOB W4A-1). Flip to False on any mismatch: the actions then carry no-remote-cache.
+# Build-twice (different dirs, reversed javac source order, fresh JVMs) on the W4-A box harness, 2026-11-29, runtime
+# 0068983c: the §4.2 fixture mini.TimeFiles -> classes.wasm da4e62f8de42… (122,848 B) both builds; the probe ->
+# 7e4901403cb0… (124,454 B) both builds. Admitted to tier 3 on that evidence; the venue Bazel run is the receipt
+# (JOB W4A-1). Flip to False on any mismatch: the actions then carry no-remote-cache.
 _TIER3_ADMITTED = True
 
 _NO_REMOTE = {"no-remote-cache": "1", "no-remote": "1"}

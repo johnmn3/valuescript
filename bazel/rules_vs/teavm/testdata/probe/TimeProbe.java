@@ -5,8 +5,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 
-/** teavm_library mechanics probe (NOT the §4.2 fixture): the fixture's surface minus Files.readString,
- *  which the TeaVM 0.14.1-c1 classlib cannot compile (TReader has no transferTo(Writer)). */
+/** teavm_library mechanics probe (NOT the §4.2 fixture): the fixture's surface with Files.readAllBytes for
+ *  Files.readString (written before the fork's TReader.transferTo fix, 0068983c; kept as a second module). */
 public final class TimeProbe {
   private TimeProbe() {}
 

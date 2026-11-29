@@ -7,11 +7,12 @@ The directory holds the jars fork-classpath.sh names (+ the CLI classes as cli-c
 A jar whose sha256 is pinned below and does not match is a FETCH FAILURE (§3.5: pin/digest mismatch fails the fetch).
 """
 
-# Pinned from the W3-D rehearsal (lanes/sister-runtimes/cas-standin/manifests/teavm.edn) and re-derived by W4-A's box
-# rebuild at the same pin (2026-11-29 14:02 ET): byte-identical.
+# Built from atom.broker lane-m/teavm-c1-j6-transferto @ 0068983caef63043ecf2267944e05a2c00773754 (8023e82a + TReader.transferTo,
+# W4-A 2026-11-29). core and tools/core are byte-identical to W3-D's rehearsal at 8023e82a; classlib changed
+# (W3-D b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62 -> 93024ff1…, the TReader fix).
 _PINNED = {
     "core-0.14.1-c1.jar": "1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63",
-    "classlib-0.14.1-c1.jar": "b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62",
+    "classlib-0.14.1-c1.jar": "93024ff1b39d474efaddaab127ed49a83fbd0d9d3daab28aafa6c443ffa1b0cc",
     "tools-core-0.14.1-c1.jar": "b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e",
 }
 

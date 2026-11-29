@@ -1,5 +1,5 @@
-# teavm_library mechanics probe (W4-A). Not the §4.2 fixture: test-fixtures/build/mini/java does not compile on the
-# TeaVM 0.14.1-c1 classlib (Files.readString -> BufferedReader.transferTo(Writer), absent; lanes/w4a/REPORT.md).
+# teavm_library mechanics probe (W4-A): the §4.2 fixture's surface with readAllBytes for readString. Kept beside the
+# real fixture (examples/miniature //:mini_java_teavm) as a second module: same crossing set, different code.
 # expected/ holds the box-harness outputs (shim index + inferred caps) the venue build must reproduce byte-for-byte.
 load("//teavm:defs.bzl", "teavm_library")
 

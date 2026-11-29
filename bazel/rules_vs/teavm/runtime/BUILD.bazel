@@ -1,7 +1,7 @@
-# The TeaVM sister runtime as teavm_library consumes it. The jars are the W3-D sister_runtime artifact (atom.broker
-# lane-m/teavm-c1-j6 @ 8023e82aecacd98294399a468c15c6644a58dce9, fork 0.14.1-c1; box rebuild 2026-11-29 matched W3-D's
-# rehearsal digests: core 1a7dff0d…, classlib b37b3ba5…, tools/core b3453446…). @teavm_runtime is the venue's staging of
-# those jars (W3-D-4 JOB); this package never builds them.
+# The TeaVM sister runtime as teavm_library consumes it: the fork's jars built from atom.broker
+# lane-m/teavm-c1-j6-transferto @ 0068983caef63043ecf2267944e05a2c00773754 (W3-D's pin 8023e82a + TReader.transferTo).
+# Digests: core 1a7dff0d…, tools/core b3453446… (= W3-D); classlib 93024ff1… (W3-D b37b3ba5…; the fix). @teavm_runtime
+# is the venue's staging of those jars; this package never builds them.
 load("//teavm:defs.bzl", "teavm_runtime")
 
 package(default_visibility = ["//visibility:public"])
@@ -9,6 +9,6 @@ package(default_visibility = ["//visibility:public"])
 teavm_runtime(
     name = "teavm",
     jars = ["@teavm_runtime//:jars"],
-    pin = "johnmn3/atom.broker@8023e82aecacd98294399a468c15c6644a58dce9",
+    pin = "johnmn3/atom.broker@0068983caef63043ecf2267944e05a2c00773754",
     version = "0.14.1-c1",
 )
