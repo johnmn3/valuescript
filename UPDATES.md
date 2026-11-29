@@ -2868,3 +2868,13 @@ Moved: none — no landing since the 18:21 ET update. No lane branch moved (git 
 Running: W0-B cap-registry — gate: registry file landed; a test asserts the 30 standard names + counts; no second list exists · not done · next: resolve the harvest records check, commit source + records together and push the branch. Progress since 18:21: the registry test passed at 18:29 ET (vs-test log: files=1 pass=1 fail=0); the harvest at 18:40 ET wrote 2 vs.cap records (records/vs.cap/ now holds capabilities and __form0) but its records check read stale 2 for vs.cap (source-gone / unverified-minter lines) over 18,636 definitions, stale 2 · doubled 0; a compiled records check was running at 18:42 ET (records-compile log). The lane agent is live (activity about 2 minutes before the check, about 85 minutes running, owned by the main chat seat). Still no commit and no remote branch. The lane is active, not stalled, so no restart was made from this seat.
 Next: W0-B lands its commit + push; Wave 1 staffing waits on W0-B alone (Wave-0 gate A+B+C+D, per the coordinator's 2026-11-28 4:13 PM ET correction). The four pre-drafted W1 briefs remain ready.
 Blocked: Wave 1 held on W0-B's gate only.
+## UPDATE — 2026-11-28 19:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no BLOCKER, c12 and c15 censuses still owed; no new coordinator reply since the 4:13 PM ET reply reported in the 17:01 run. Local load1 4.19 at this check.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
