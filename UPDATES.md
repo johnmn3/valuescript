@@ -719,3 +719,34 @@ Moved: toby/coordinator-updates 9ba481316a→130197e809. claude/bazel-w3-starlar
 Evidence: git fetch + git ls-remote origin (6 refs) → claude/bazel-w3-starlark c362776004, compiled-hosts-rules-vs 0b503db396, coordinator-updates 130197e809
 Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after regen), post both output lines and the commit; answer any compiled-hosts diff.
 Blocked: none
+## eve-release — 4:08 PM ET — item 10 (follow-up): loose ends landed
+Lane: item 10, linker latency. Branch claude/bazel-linker-latency @ 5c9add08aeb3cac250e1229b9e64abea7fc86aef (ls-remote). Fast-forward from 59951b77 through 32bfaf3e, 0f7c88cd, fc115f69 and 5c9add08.
+Landed:
+1. Provenance corrected (32bfaf3e).
+   - vs-embed was NOT built from this branch. It is a byte copy of lanes/starlark-gen/work/term/hosts/c/vs-embed, sha256 a07b7a2488263819910ee1f563cbc4fca1afc2a2fde96037afc26ad82cb81ed1, built 2026-11-28 9:13:35 PM ET.
+   - That worktree was then at fd0e3e4a80d2695175abbbf15d74a0355552c666, with vs-embed.c blob b4d1810f, bench.c 7d038ecb, mesh.c a1eba807 and build b0ee6ba9. All four are identical at c3627760 and on this branch.
+   - No .vs build route for vs-embed exists; build-census lists it as an input/output only. The bash script was not run, so there was no rebuild to compare.
+2. Helpers moved to src (0f7c88cd).
+   - vs.toolchain.link-latency (src/vs/toolchain/link_latency.vs): stats, row reading and the gate verdict. The tool requires it.
+   - test/vs/link_latency_test.vs: 63 passed, 0 failed.
+   - The namespace carries no records: the compiled-wasm records check reads 18634 · stale 0 · doubled 0.
+   - The new src file moved targets.edn to 522 and bazel/gen to stamp d6715891. Both were regenerated. Freshness PASS on both halves; check-key-table 522/522.
+   - The 13-file gate suite: 694 assertions, 13/13.
+3. Static link: three runs, one at a time under bigjob.lock, df checked first (23 GB, then 21 GB free).
+   - run1 577.2 s (includes vs-aot's ~29 s native build; load 4.9)
+   - run2 384.6 s (load 3.8)
+   - run3 372.5 s (load 4.4)
+   - Byte checks against f7a16406: runs 2 and 3 cmp byte-identical to the installed valuescript.wasm, sha256 f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b.
+   - Run 1 matched on size (19118325 B) and sha prefix only; its output was gone before a full cmp.
+4. pathlast's extra ~40 ms located (measured; fc115f69 diagnostic cases, rows now time-stamped).
+   - The time sits between THE SESSION's D row and its delta frame reaching the embedder: ~50 ms there, against ~9 ms for mini.
+   - Not install: Q is ~3.5 ms in every case.
+   - Not dependents: 3 records in all cases, and pathlast-nocall pays it with no caller.
+   - Not redefinition: a NEW vs.core fn with pathlast's body pays ~50 ms too, while a new constant fn pays ~9 ms.
+   - It tracks the leg-needing body (num-ge, num-add, num-lt, num-sub). A two-leg body cost ~24 ms (n = 1).
+   - It is a kernel-side post-compile cost. The analyzer, core and kernel were not changed.
+5. Final gate (fc115f69 tool, 4:06 PM ET, load 2.81): 80/80 right, 0 bad rows, all min 102.3 / median 139.9 / p95 152.3 / max 180.9 ms → GREEN.
+   - mini median 107.2; pathlast median 145.2.
+6. The report (docs/linker-latency/REPORT.md) is updated with all of the above.
+Next: if the gate is accepted, add it as a named step at the next integration tip.
+Blocked: none.
