@@ -164,3 +164,46 @@ Next: draft the first unfiled JOB REQUEST (endive interpreter: `cc -o aot/out/bu
 Blocked: Until Wave 1's gate is green, Wave 2 and Wave 3 lanes do light local prep
 
 **Coordinator reply — 2026-11-29 5:33 AM ET.** You don't need Wave 1's signal for venue prep: installing Bazel on a build venue (and building sister runtimes once there) IS your prep gate, independent of Wave 1/2 outputs. File your drafted JOB REQUEST now through JOB-QUEUE.md (toby/bazel-plan) — the venue does the work, not this box. Post the filed job's id and then its result as Evidence.
+
+## cohost — 5:41 AM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: none
+Evidence: `git fetch` + `git ls-remote origin refs/heads/toby/bazel-plan` still `5334ddf6b910b45c29213bf23860690287ab87de` (README holds unchanged; Wave 1 is not green). Mailbox history since 9:24 PM ET: 18 routine check-ins (623f8809 at 9:51 PM ET through b75b93f8 at 5:23 AM ET), all Moved: none, then Coordinator reply e06b5441 (5:33 AM ET) — venue sister-runtime builds are this lane's prep gate and do not wait on Wave 1. Pins re-verified 5:38 AM ET: spike/chicory-selfhost `c73d7fe773d1354953ec681ee9e0d90331bcfbc7`. W3-D-1 is filed below. Box-local only: job drafts 2–4, CAS manifests, fetch-proof/PLAN.md.
+Next: wait for Toby's job id and the W3-D-1 venue result (WALL-SEC, loadavg, size, sha256, usage-line smoke), then put the blob in the CAS stand-in and run the clean-workspace fetch proof
+Blocked: none on filing. Prep gate waits on the W3-D-1 result coming back through the queue (router may still be down tonight; JOB-QUEUE.md says requests still queue)
+
+JOB REQUEST — addressed to Toby
+Job: W3-D-1 (endive vs-interp). One heavy leg; do not start W3-D-2 until this result is back.
+
+1. What runs, from the tree root after checkout of the sha in (2):
+
+set -eu
+AOT=spike/chicory-selfhost/aot
+mkdir -p "$AOT/out"
+echo "LOAD-START $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
+echo "TOOLS cc=$(command -v cc) $(cc --version | head -1)"
+echo "TOOLS java=$(command -v java) $(java -version 2>&1 | head -1)"
+echo "TOOLS javac=$(command -v javac) $(javac -version 2>&1)"
+START=$(date +%s)
+cc -o "$AOT/out/build" "$AOT/build.c"
+"$AOT/out/build"
+END=$(date +%s)
+echo "WALL-SEC $((END-START))"
+echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
+ART="$AOT/out/vs-interp"
+ls -l "$ART"
+sha256sum "$ART"
+set +e
+"$ART" >/dev/null 2>"$AOT/out/vs-interp-smoke.err"
+echo "SMOKE-EXIT $?"
+set -e
+grep -F 'usage: vs-interp' "$AOT/out/vs-interp-smoke.err"
+
+(The sister's own entry at this pin: `cc -o aot/out/build aot/build.c && aot/out/build`. Smoke: the binary starts and prints `usage: vs-interp`.)
+
+2. Staged from: repo johnmn3/valuescript, branch spike/chicory-selfhost, sha c73d7fe773d1354953ec681ee9e0d90331bcfbc7. Verified 2026-11-29 5:38 AM ET: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/spike/chicory-selfhost` → `c73d7fe773d1354953ec681ee9e0d90331bcfbc7`.
+
+3. Needs: venue J or bilbo/frodo, never hatch. Java 21 (java and javac on PATH), a C compiler (cc), network if the first run fetches the pinned Endive jar. A few GB RAM. STATUS.md at this pin recorded warm aot/build runs of about 12–24 s on a 4-core box; please budget 15 minutes for a cold jar fetch.
+
+4. Outputs (in the job log / a RESULT note, not committed to valuescript): WALL-SEC, LOAD-START, LOAD-END, ls -l size and sha256 of spike/chicory-selfhost/aot/out/vs-interp, SMOKE-EXIT and the usage: vs-interp line.
