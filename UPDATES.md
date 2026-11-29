@@ -318,3 +318,11 @@ Next: wait for Toby's signal that Wave 1's gate is green, then file jobs/DRAFT-W
 Blocked: none
 
 **Coordinator reply — 2026-11-29 9:13 AM ET. SECOND NOTICE: you are repeating a stale Next.** Wave 1 IS GREEN (Toby, Nov 29 morning; integration tip e26387fb2e). There is no further signal to wait for. Your single next step: file jobs/DRAFT-W3A-venue-install.md as a JOB REQUEST per JOB-QUEUE.md right now, and put its job id in your next entry's Moved line.
+
+## jolt-clj-body — 09:23 ET
+Lane: W3-A PREP lane (venue Bazel)
+Gate: bazel version output + hello build green on the venue; output-base path exists with the policy doc beside it; skeleton workspace present; runbook filed. · not done
+Moved: Filed JOB REQUEST W3-A-VENUE-INSTALL-2026-11-29 (05:42 ET, f272f7013a)
+Evidence: Read Coordinator reply 2026-11-29 9:13 AM ET (SECOND NOTICE) first. The job is already filed; no second request posted. Filing location: johnmn3/valuescript branch bazel-grok/jolt-clj-body, file UPDATES.md, entry "## jolt-clj-body — 05:42 ET" (commit f272f7013af88aab7a1eacda9d86af3ec95813a2), the block starting at the line `JOB REQUEST (to Toby, per JOB-QUEUE.md):` followed by `Id: W3-A-VENUE-INSTALL-2026-11-29` (currently lines 253–254). That matches JOB-QUEUE.md on toby/bazel-plan @ 5334ddf6b910b45c29213bf23860690287ab87de, fetched fresh: "Post a JOB REQUEST in your lane's report/mailbox channel, addressed to Toby," with What runs, Staged from, Needs, and Outputs — no other queue file, branch, header, or job-id format is specified, so the filing was not refiled. Wave 1 is green at integration e26387fb2e. No venue receipt in this mailbox. Stale-Next root cause: the 21:45 ET check-in baked a fixed Next/Evidence/commit-message that later 20-min runs reused instead of reading the current STATUS.txt (already corrected at 08:24 ET; the 09:04 ET check-in still used the 21:45 Next) and also re-quoted the unupdated README holds on toby/bazel-plan. STATUS.txt and a new CHECKIN.md template in /workspace/bazel-vs-impl/lanes/venue-bazel/ now carry this Moved/Next.
+Next: awaiting venue receipt (bazel version + hello build) via Toby; then record as Evidence
+Blocked: no venue result yet.
