@@ -125,8 +125,7 @@
                              [tier outcome] (if hit
                                               [(nth hit 0) :hit]
                                               (let [[exit out log] (execute @state a)]
-                                                (doseq [t [(:t1 @state) (:t2 @state)]]
-                                                  (cas/record-action! t (:key-inputs a) exit log {"out" out}))
+                                                (cas/record-action-tiers! [(:t1 @state) (:t2 @state)] (:key-inputs a) exit log {"out" out})
                                                 [2 :built]))]
                          (swap! state update :graph eng/settle-told a tier outcome (- (now) t0))
                          (short-row (last (:log (:graph @state))))))
@@ -214,8 +213,7 @@
                       (reduce (fn [g a]
                                 (let [hit (cas/stack-get-manifest stack (:key a))]
                                   (when-not hit
-                                    (doseq [t [t1 t2]]
-                                      (cas/record-action! t (:key-inputs a) 0 "" {"out" (bk/canonical-edn {:unit (str (:unit a))})})))
+                                    (cas/record-action-tiers! [t1 t2] (:key-inputs a) 0 "" {"out" (bk/canonical-edn {:unit (str (:unit a))})}))
                                   (eng/settle-told g a (if hit (nth hit 0) 2) (if hit :hit :built) 0)))
                               (:graph r) (:actions (:plan r)))))
                   (script-graph script) (:steps script))

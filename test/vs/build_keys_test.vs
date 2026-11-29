@@ -114,3 +114,12 @@
     (is (= (bk/canonical-digest {:a 1}) (bk/canonical-digest {:a 1})))
     (is (not= (bk/canonical-digest {:a 1}) (bk/canonical-digest {:a 2})))
     (is (= 64 (count (bk/canonical-digest {:a 1}))))))
+
+(deftest string-escapes-one-scan
+  (testing "canonical string escapes (W2-C overhead fix: one scan; the bytes are the pre-fix encoder's)"
+    (is (= "\"abc\"" (bk/canonical-edn "abc")))
+    (is (= "\"\"" (bk/canonical-edn "")))
+    (is (= "\"a\\\"b\\\\c\\nd\\re\\tf\\u0001g\"" (bk/canonical-edn (str "a\"b\\c\nd\re\tf" (char 1) "g"))))
+    (is (= "\"\\\"\"" (bk/canonical-edn "\"")))
+    (is (= "[\"x\" \"y z\" :k nil]" (bk/canonical-edn ["x" "y z" :k nil])))
+    (is (= "{:a \"1\" :b [2 3]}" (bk/canonical-edn {:b [2 3] :a "1"})))))

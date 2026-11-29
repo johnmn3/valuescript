@@ -39,7 +39,8 @@
    The grant is in the key: the same inputs under a wider grant are a
    different action and a different cache entry."
   {:vs/lang true}
-  (:require [vs.toolchain.sha256 :as sha256]))
+  (:require [clojure.string :as cstr]
+            [vs.toolchain.sha256 :as sha256]))
 
 (def ^:private hex-digits "0123456789abcdef")
 
@@ -50,29 +51,43 @@
                             (+ (bit-and (unsigned-bit-shift-right n shift) 15) 1)))]
     (str (d 12) (d 8) (d 4) (d 0))))
 
-(defn- escape-string
-  "s with the canonical escapes applied (no surrounding quotes)"
+(defn- escape-char
+  "the canonical escape of char code n, or nil when n stands for itself"
+  [n]
+  (cond (= n 34) "\\\""
+        (= n 92) "\\\\"
+        (= n 10) "\\n"
+        (= n 13) "\\r"
+        (= n 9) "\\t"
+        (< n 32) (str "\\u" (hex4 n))
+        :else nil))
+
+(defn- plain?
+  "true when s has no character to escape (the common case: digests, labels, paths)"
   [s]
-  (loop [cs (seq s) out ""]
-    (if (nil? cs)
-      out
-      (let [c (first cs) n (int c)]
-        (recur (next cs)
-               (str out (cond (= c \") "\\\""
-                              (= c \\) "\\\\"
-                              (= c \newline) "\\n"
-                              (= c \return) "\\r"
-                              (= c \tab) "\\t"
-                              (< n 32) (str "\\u" (hex4 n))
-                              :else (str c))))))))
+  (let [n (count s)]
+    (loop [i 0] (if (= i n) true (let [c (.charCodeAt s i)] (if (or (< c 32) (= c 34) (= c 92)) false (recur (inc i))))))))
+
+(defn- escape-string
+  "s with the canonical escapes applied (no surrounding quotes). One scan by char code: a string with nothing to
+   escape (every digest, label and path) is s itself; otherwise its runs and escapes joined once (W2-C overhead fix:
+   the per-char seq + str rebuild was O(n^2) and the hot spot of every key and manifest; bytes unchanged)"
+  [s]
+  (let [n (count s)]
+    (if (plain? s)
+      s
+      (loop [i 0 st 0 parts nil]
+        (if (= i n)
+          (if (nil? parts) s (cstr/join (conj parts (subs s st n))))
+          (if-let [e (escape-char (.charCodeAt s i))]
+            (recur (inc i) (inc i) (conj (or parts []) (subs s st i) e))
+            (recur (inc i) st parts)))))))
 
 (defn- join
-  "the strings of xs, space-separated"
+  "the strings of xs, space-separated (joined once: W2-C overhead fix, bytes unchanged)"
   [xs]
-  (loop [xs (seq xs) out ""]
-    (if (nil? xs)
-      out
-      (recur (next xs) (if (= "" out) (first xs) (str out " " (first xs)))))))
+  ;; clojure.string/join: measured 60x faster than (apply str (interpose ...)), which dominated every encoding
+  (cstr/join " " xs))
 
 (defn canonical-edn
   "the canonical EDN encoding of x, as defined in this namespace's docstring.
@@ -91,8 +106,10 @@
         (number? x) (throw (ex-info (str "build-keys: non-integer number has no canonical encoding: " x)
                                     {:type :build-keys/non-integer-number :value x}))
         (map? x) (str "{"
-                      (join (map (fn [e] (str (canonical-edn (key e)) " " (canonical-edn (val e))))
-                                 (sort-by (fn [e] (canonical-edn (key e))) x)))
+                      (join (map (fn [[ke v]] (str ke " " (canonical-edn v)))
+                                 ;; each key encoded once, then sorted by its encoding (W2-C overhead fix: the
+                                 ;; key-fn re-encoded a key per comparison; same order, same bytes)
+                                 (sort-by first (map (fn [e] [(canonical-edn (key e)) (val e)]) x))))
                       "}")
         (set? x) (str "#{" (join (sort-by identity (map canonical-edn x))) "}")
         (sequential? x) (str "[" (join (map canonical-edn x)) "]")

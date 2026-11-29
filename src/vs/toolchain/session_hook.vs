@@ -126,7 +126,7 @@
 (defn output-bytes
   "the action's output: the request's rows a line, less the clock's fields (T rows dropped, V field 7 and D field 6 `_`)"
   [rows]
-  (apply str (keep (fn [r] (cond (str/starts-with? r "T ") nil
+  (str/join (keep (fn [r] (cond (str/starts-with? r "T ") nil
                                  (str/starts-with? r "V ") (str (blank-field r 6) "\n")
                                  (str/starts-with? r "D ") (str (blank-field r 5) "\n")
                                  :else (str r "\n")))
@@ -144,7 +144,7 @@
    settled in the engine as told (eng/settle-told: the log row and the :actions table agree with the CAS); the report
    lines, one an action"
   [h looked rows ms]
-  (let [out (output-bytes rows) log (apply str (map (fn [r] (str r "\n")) rows)) od (cas/digest out)]
+  (let [out (output-bytes rows) log (str/join (map (fn [r] (str r "\n")) rows)) od (cas/digest out)]
     (mapv (fn [[a hit]]
             (let [[tier m] hit
                   ;; a dependent re-keyed by the edit is not re-sent (the session links it through its vars): output ""
@@ -154,7 +154,7 @@
                                 (= od (:digest (get (:outputs m) "rows"))) :hit
                                 :else :diverged)
                   _ (when (nil? hit)
-                      (doseq [t [(:t1 h) (:t2 h)]] (cas/record-action! t (:key-inputs a) 0 log {"rows" out})))
+                      (cas/record-action-tiers! [(:t1 h) (:t2 h)] (:key-inputs a) 0 log {"rows" out}))
                   ;; a miss is published to tiers 1 and 2: :built is labelled tier 2 (the harness contract, EXPECTED-action-log.txt)
                   tier (or tier 2)
                   _ (swap! (:engine h) eng/settle-told a tier outcome ms)
