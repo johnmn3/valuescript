@@ -155,7 +155,8 @@
                                 :else :diverged)
                   _ (when (nil? hit)
                       (doseq [t [(:t1 h) (:t2 h)]] (cas/record-action! t (:key-inputs a) 0 log {"rows" out})))
-                  tier (or tier 1)
+                  ;; a miss is published to tiers 1 and 2: :built is labelled tier 2 (the harness contract, EXPECTED-action-log.txt)
+                  tier (or tier 2)
                   _ (swap! (:engine h) eng/settle-told a tier outcome ms)
                   line (str "ACT " (pr-str {:label (:label a) :key (subs (:key a) 0 12) :tier tier :outcome outcome :ms ms}))]
               (swap! (:report h) conj line)
