@@ -1,0 +1,40 @@
+# //mini/... — genrule stand-ins over the §4.2 miniature sources.
+# Real sister compilation waits on rules_vs (W3-C). These targets exist so
+# `bazel build //mini/...` is a real host-Bazel build whose second run can
+# be checked for disk-cache hits.
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "core",
+    srcs = ["//mini/core:core.cljc"],
+    outs = ["core.cljc.out"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "java",
+    srcs = ["//mini/java:TimeFiles.java"],
+    outs = ["TimeFiles.java.out"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "python",
+    srcs = ["//mini/python:mini_paths.py"],
+    outs = ["mini_paths.py.out"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "go",
+    srcs = ["//mini/go:minihttp.go"],
+    outs = ["minihttp.go.out"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "vs",
+    srcs = ["//mini/vs:app.vs", "//mini/vs:unused.vs"],
+    outs = ["vs.out"],
+    cmd = "cat $(SRCS) > $@",
+)

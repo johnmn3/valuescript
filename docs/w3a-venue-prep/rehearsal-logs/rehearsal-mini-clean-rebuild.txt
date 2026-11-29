@@ -1,0 +1,15 @@
+Starting local Bazel server (8.9.0) and connecting to it...
+INFO: Invocation ID: af3f6012-519b-4490-a6bd-f9dca691116f
+INFO: Starting clean (this may take a while). Use --async if the clean takes more than several minutes.
+INFO: Invocation ID: b94db8e8-7beb-4007-b0a7-6fc84da81981
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 5 targets (6 packages loaded, 0 targets configured)
+Analyzing: 5 targets (6 packages loaded, 0 targets configured)
+
+INFO: Analyzed 5 targets (11 packages loaded, 18 targets configured).
+INFO: Found 5 targets...
+INFO: Elapsed time: 1.554s, Critical Path: 0.09s
+INFO: 6 processes: 1 internal, 5 linux-sandbox.
+INFO: Build completed successfully, 6 total actions

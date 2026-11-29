@@ -1,0 +1,22 @@
+# bazelrc.venue.fragment — W3-A, venue = the grok box (John override 2026-11-29 11:26 AM ET).
+# Supersedes the coordinator job-queue / no-Bazel-here rule for this run.
+# Output base is on the biggest disk, /dev/vdc (128G, 120G free at 11:26 ET).
+# / itself is not writable; /home/box and /workspace sit on /dev/vdb (30G free).
+# Writable path on vdc: /var/tmp/w3a-venue-bazel/bazel-out
+# Half of 120G free = 60G ceiling. Every numeric budget is PROPOSED, pending ratification.
+
+startup --output_user_root=/var/tmp/w3a-venue-bazel/bazel-out/user-root
+startup --output_base=/var/tmp/w3a-venue-bazel/bazel-out/ob-vs-mini
+startup --max_idle_secs=10800
+startup --host_jvm_args=-Xmx2g
+
+common --repository_cache=/var/tmp/w3a-venue-bazel/bazel-out/repo-cache
+build  --disk_cache=/var/tmp/w3a-venue-bazel/bazel-out/disk-cache
+
+build --experimental_disk_cache_gc_max_size=15G
+build --experimental_disk_cache_gc_max_age=14d
+build --experimental_disk_cache_gc_idle_delay=5m
+
+build --jobs=2
+build --local_resources=cpu=2
+build --local_resources=memory=4096

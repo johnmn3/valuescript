@@ -1,0 +1,15 @@
+Starting local Bazel server (8.9.0) and connecting to it...
+INFO: Invocation ID: a3e82921-bf51-409f-82b6-277415ea02f2
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Analyzing: 5 targets (6 packages loaded, 0 targets configured)
+Analyzing: 5 targets (6 packages loaded, 0 targets configured)
+
+INFO: Analyzed 5 targets (11 packages loaded, 18 targets configured).
+INFO: Found 5 targets...
+INFO: Elapsed time: 5.540s, Critical Path: 0.12s
+INFO: 6 processes: 1 internal, 5 linux-sandbox.
+INFO: Build completed successfully, 6 total actions

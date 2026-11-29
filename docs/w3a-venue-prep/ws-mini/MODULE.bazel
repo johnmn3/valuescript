@@ -1,0 +1,11 @@
+"""Bzlmod workspace for the VS miniature fixture (W3-A, grok box, John override 2026-11-29 11:26 AM ET).
+
+Sources from test-fixtures/build/ (IMPL-PLAN §4.2). Targets are genrule stand-ins that
+copy each fixture source to an output — host Bazel can build //mini/... before rules_vs
+exists. Not the three-way key-equality proof (that is W3-C).
+"""
+module(
+    name = "vs_mini",
+    version = "0.0.0",
+)
+bazel_dep(name = "bazel_skylib", version = "1.9.2")

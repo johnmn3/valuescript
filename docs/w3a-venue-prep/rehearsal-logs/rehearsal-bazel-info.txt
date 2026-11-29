@@ -1,0 +1,5 @@
+Starting local Bazel server (8.9.0) and connecting to it...
+INFO: Invocation ID: 733da4dd-2b03-4107-846c-5a553e2e1905
+output_base: /var/tmp/w3a-venue-bazel/bazel-out/ob-vs-mini
+install_base: /var/tmp/w3a-venue-bazel/bazel-out/user-root/install/8d96bb27cfbe53f341149f17f1292cf3
+ERROR: unknown key(s): 'disk_cache'

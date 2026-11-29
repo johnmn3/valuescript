@@ -1,0 +1,22 @@
+Starting local Bazel server (8.9.0) and connecting to it...
+INFO: Invocation ID: 4b220c0a-bbb8-487a-9ecd-8799b14375f3
+INFO: Reading 'startup' options from /var/tmp/w3a-venue-bazel/bazel-out/ws-mini/.bazelrc.venue: --output_user_root=/var/tmp/w3a-venue-bazel/bazel-out/user-root, --output_base=/var/tmp/w3a-venue-bazel/bazel-out/ob-vs-mini, --max_idle_secs=10800, --host_jvm_args=-Xmx2g
+INFO: Options provided by the client:
+  Inherited 'common' options: --isatty=0 --terminal_columns=80
+INFO: Reading rc options for 'build' from /var/tmp/w3a-venue-bazel/bazel-out/ws-mini/.bazelrc:
+  Inherited 'common' options: --enable_bzlmod --noenable_workspace
+INFO: Reading rc options for 'build' from /var/tmp/w3a-venue-bazel/bazel-out/ws-mini/.bazelrc.venue:
+  Inherited 'common' options: --repository_cache=/var/tmp/w3a-venue-bazel/bazel-out/repo-cache
+INFO: Reading rc options for 'build' from /var/tmp/w3a-venue-bazel/bazel-out/ws-mini/.bazelrc.venue:
+  'build' options: --disk_cache=/var/tmp/w3a-venue-bazel/bazel-out/disk-cache --experimental_disk_cache_gc_max_size=15G --experimental_disk_cache_gc_max_age=14d --experimental_disk_cache_gc_idle_delay=5m --jobs=2 --local_resources=cpu=2 --local_resources=memory=4096
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 5 targets (6 packages loaded, 0 targets configured)
+Analyzing: 5 targets (6 packages loaded, 0 targets configured)
+
+INFO: Analyzed 5 targets (11 packages loaded, 18 targets configured).
+INFO: Found 5 targets...
+INFO: Elapsed time: 2.942s, Critical Path: 0.06s
+INFO: 6 processes: 1 internal, 5 linux-sandbox.
+INFO: Build completed successfully, 6 total actions
