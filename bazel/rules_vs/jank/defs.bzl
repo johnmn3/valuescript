@@ -8,74 +8,195 @@ the built wasm module; the proven set is what ships. If the module's imports exc
 action FAILS naming the capability and the import that proved it (W4-D's drift comparison for this leg runs against
 the declared set in place of an inferred one).
 
-Build shape (the Wave 4 row: rules_cc/foreign_cc shape; LLVM as a cached toolchain target):
-  srcs     jank namespaces → `jank compile-module --output-target cpp` (the jank sister_runtime, by digest) → C++
-  cc_srcs  C++ compiled directly (the rules_cc half; the proof fixtures use it)
-  llvm     the LLVM toolchain as a sister_runtime fetched by digest: wasi-sdk 24 (clang 18.1.2, wasm32-wasip1 sysroot;
-           sha256 c6c38aab… re-derived 2026-11-29 = specs/sister/lpy/SOURCES) — built once, cached in the CAS, never
-           rebuilt per target. One clang++ action compiles + links the module: <name>.wasm (§3.3 native record).
+Two routes, both ending in one wasm32-wasip1 module <name>.wasm (§3.3 native record):
 
-MEASURED (W4-C, 2026-11-29 ET, box): jank 0.1-alpha (official deb, the box's ~/.local/bin/jank) emits C++ or native
-objects only (--output-target cpp|object); its runtime (libjank, Boehm GC, LLVM/Clang for JIT) has no wasm32 build,
-and upstream jank documents no wasm target. The srcs → C++ → wasm route is therefore wired here but cannot link a
-real jank namespace to wasm until a wasm32 jank runtime exists; the cc_srcs route (and the gate fixtures) builds today.
+  srcs (jank SOURCE → wasm; W4-C 2026-11-29, John t206u "make jank source link to wasm"):
+    1. JankCpp   `jank compile-module --output-target cpp` (jank_runtime = the jank 0.1-alpha compiler, sister_jank,
+                 by digest) → the namespace's C++
+    2. entry     wasm_runtime's share/jank_wasm_main.cpp.in expanded for `ns` (jank_init_static → core-aot → -main)
+    3. JankWasm  clang++ (llvm = wasi-sdk 24) compiles entry + namespace C++ against wasm_runtime's headers and
+                 overlay sysroot and links lib/libjank-wasm-runtime.a — jank f3d82d65's AOT runtime built from source
+                 for wasm32-wasip1 (recipe: jank/wasm/README.md; sister_jank_wasm, a cached toolchain/runtime target
+                 fetched by digest like the glojure runtime — never rebuilt per target)
+    4. JankWasmOpt binaryen wasm-opt (wasm_opt = sister_binaryen, by digest): --spill-pointers (bdwgc scans linear
+                 memory, not wasm locals) --translate-to-exnref (clang 18 emits legacy EH; wasmtime 45 runs exnref)
+    Run: wasmtime run -W exceptions=y <name>.wasm. The runtime alone proves 12 capabilities (jank/wasm/README.md
+    "Caps"), so a jank-source target declares at least those.
+  cc_srcs (C++ → wasm, the rules_cc half; the C++ proof fixtures use it): one clang++ action, -fno-exceptions.
 """
 
 load("//caps:actions.bzl", "CAPS_TOOL_ATTRS", "caps_edn", "proof_action")
 load("//caps:providers.bzl", "CapsLegInfo")
 load("//sister:providers.bzl", "SisterRuntimeInfo")
 
+# binaryen feature flags for the post-link pass (the module clang 18 emits uses these features).
+WASM_OPT_FLAGS = [
+    "--enable-exception-handling",
+    "--enable-bulk-memory",
+    "--enable-mutable-globals",
+    "--enable-sign-ext",
+    "--enable-nontrapping-float-to-int",
+    "--enable-reference-types",
+    "--enable-multivalue",
+    "--spill-pointers",
+    "--translate-to-exnref",
+]
+
+# The include roots inside the jank wasm runtime archive (share/include-dirs.txt in the archive, same order).
+JANK_WASM_INCLUDE_DIRS = [
+    "include/jank",
+    "include/folly",
+    "include/bdwgc",
+    "include/immer",
+    "include/zip",
+    "include/boost-preprocessor",
+    "include/boost-multiprecision",
+    "include/stduuid",
+    "include/json",
+]
+
 def _gen_label(label):
     return "//%s:%s" % (label.package, label.name)
 
-def _jank_library_impl(ctx):
+def jank_load_fn(ns):
+    """jank's module::module_to_load_function for the namespaces jank_library accepts.
+
+    Args:
+      ns: the namespace, [A-Za-z0-9._-] only.
+
+    Returns:
+      "jank_load_" + ns with "." and "-" munged to "_" (w4c.over-import → jank_load_w4c_over_import).
+    """
+    for c in ns.elems():
+        if not (c.isalnum() or c in ".-_"):
+            fail("jank_library ns %r: only [A-Za-z0-9._-] namespaces are supported (jank munging is not modelled)" % ns)
+    return "jank_load_" + ns.replace(".", "_").replace("-", "_")
+
+def _ns_file_suffix(ns):
+    return ns.replace(".", "/").replace("-", "_") + ".jank"
+
+def _module_root(ctx, label_text):
+    suffix = _ns_file_suffix(ctx.attr.ns)
+    for f in ctx.files.srcs:
+        if f.path.endswith("/" + suffix) or f.path == suffix:
+            return f.path[:len(f.path) - len(suffix)].rstrip("/") or "."
+    fail("jank_library %s: no src is the file of ns %s (expected …/%s)" % (label_text, ctx.attr.ns, suffix))
+
+def _runtime_file(rt, basename, label_text):
+    for f in rt.files.to_list():
+        if f.basename == basename:
+            return f
+    fail("jank_library %s: the jank wasm runtime %s ships no %s" % (label_text, rt.digest, basename))
+
+def _jank_source_module(ctx, label_text, llvm):
     name = ctx.label.name
-    label_text = _gen_label(ctx.label)
-    if "jank" not in ctx.attr.caps:
-        fail("jank_library %s declares no caps[\"jank\"] — jank has no Layer-1 tagger; declare the leg's caps" % label_text)
-    llvm = ctx.attr.llvm[SisterRuntimeInfo]
+    if not ctx.attr.ns:
+        fail("jank_library %s has jank srcs but no ns" % label_text)
+    if not ctx.attr.jank_runtime:
+        fail("jank_library %s has jank srcs but no jank_runtime (the jank compiler sister_runtime)" % label_text)
+    jrt = ctx.attr.jank_runtime[SisterRuntimeInfo]
+    wrt = ctx.attr.wasm_runtime[SisterRuntimeInfo]
+    wopt = ctx.attr.wasm_opt[SisterRuntimeInfo]
 
-    cpp = list(ctx.files.cc_srcs)
-    if ctx.files.srcs:
-        if not ctx.attr.jank_runtime:
-            fail("jank_library %s has jank srcs but no jank_runtime" % label_text)
-        jrt = ctx.attr.jank_runtime[SisterRuntimeInfo]
-        outdir = ctx.actions.declare_directory("%s.jank_cpp" % name)
-        ctx.actions.run(
-            executable = jrt.entry,
-            arguments = [
-                "--module-path",
-                ctx.files.srcs[0].dirname,
-                "--output-target",
-                "cpp",
-                "--target-dir",
-                outdir.path,
-                "compile-module",
-                ctx.attr.ns,
-            ],
-            inputs = depset(ctx.files.srcs, transitive = [jrt.files]),
-            outputs = [outdir],
-            mnemonic = "JankCpp",
-            progress_message = "jank → C++ %{label}",
-        )
-        cpp.append(outdir)
+    # 1. jank → C++
+    outdir = ctx.actions.declare_directory("%s.jank_cpp" % name)
+    ctx.actions.run(
+        executable = jrt.entry,
+        arguments = [
+            "--module-path",
+            _module_root(ctx, label_text),
+            "--output-target",
+            "cpp",
+            "-O0",
+            "--no-debug",
+            "--target-dir",
+            outdir.path,
+            "compile-module",
+            ctx.attr.ns,
+        ],
+        inputs = depset(ctx.files.srcs, transitive = [jrt.files]),
+        outputs = [outdir],
+        mnemonic = "JankCpp",
+        progress_message = "jank → C++ %{label}",
+    )
 
+    # 2. the entry point
+    entry = ctx.actions.declare_file("%s.jank_entry.cpp" % name)
+    ctx.actions.expand_template(
+        template = _runtime_file(wrt, "jank_wasm_main.cpp.in", label_text),
+        output = entry,
+        substitutions = {"@JANK_MODULE@": ctx.attr.ns, "@JANK_LOAD_FN@": jank_load_fn(ctx.attr.ns)},
+    )
+
+    # 3. compile + link against the jank wasm runtime
+    root = wrt.entry.dirname  # the archive root (entry = MANIFEST.edn)
+    legacy = ctx.actions.declare_file("%s.legacy-eh.wasm" % name)
+    args = ctx.actions.args()
+    args.add_all(["--target=wasm32-wasip1", "--sysroot=%s/sysroot" % root, "-no-canonical-prefixes"])
+    for d in JANK_WASM_INCLUDE_DIRS:
+        args.add_all(["-isystem", "%s/%s" % (root, d)])
+    args.add("@%s/share/cflags.txt" % root)
+    args.add_all(ctx.attr.copts)
+    args.add(entry)
+    args.add_all([outdir], expand_directories = True)
+    args.add("%s/lib/libjank-wasm-runtime.a" % root)
+    args.add("@%s/share/ldflags.txt" % root)
+    args.add("-o", legacy)
+    ctx.actions.run(
+        executable = llvm.entry,
+        arguments = [args],
+        inputs = depset([entry, outdir], transitive = [llvm.files, wrt.files]),
+        outputs = [legacy],
+        mnemonic = "JankWasm",
+        progress_message = "jank leg wasm (clang %s, jank wasm runtime %s) %%{label}" % (llvm.version, wrt.version),
+    )
+
+    # 4. binaryen post-link
     module = ctx.actions.declare_file("%s.wasm" % name)
-    clang = llvm.entry
-    sysroot = clang.dirname + "/../share/wasi-sysroot"
+    ctx.actions.run(
+        executable = wopt.entry,
+        arguments = [legacy.path] + WASM_OPT_FLAGS + ["-o", module.path],
+        inputs = depset([legacy], transitive = [wopt.files]),
+        outputs = [module],
+        mnemonic = "JankWasmOpt",
+        progress_message = "wasm-opt %s (spill-pointers, exnref) %%{label}" % wopt.version,
+    )
+    return module, [jrt, wrt, wopt]
+
+def _cc_module(ctx, llvm):
+    name = ctx.label.name
+    cpp = list(ctx.files.cc_srcs)
+    module = ctx.actions.declare_file("%s.wasm" % name)
+    sysroot = llvm.entry.dirname + "/../share/wasi-sysroot"
     args = ctx.actions.args()
     args.add_all(["--target=wasm32-wasip1", "--sysroot=" + sysroot, "-O2", "-fno-exceptions", "-s"])
     args.add_all(ctx.attr.copts)
     args.add("-o", module)
-    args.add_all(cpp, expand_directories = True)
+    args.add_all(cpp)
     ctx.actions.run(
-        executable = clang,
+        executable = llvm.entry,
         arguments = [args],
         inputs = depset(cpp, transitive = [llvm.files]),
         outputs = [module],
         mnemonic = "JankWasm",
         progress_message = "jank leg wasm (clang %s) %%{label}" % llvm.version,
     )
+    return module
+
+def _jank_library_impl(ctx):
+    name = ctx.label.name
+    label_text = _gen_label(ctx.label)
+    if "jank" not in ctx.attr.caps:
+        fail("jank_library %s declares no caps[\"jank\"] — jank has no Layer-1 tagger; declare the leg's caps" % label_text)
+    if ctx.files.srcs and ctx.files.cc_srcs:
+        fail("jank_library %s: give srcs (jank source → wasm) or cc_srcs (C++ → wasm), not both" % label_text)
+    llvm = ctx.attr.llvm[SisterRuntimeInfo]
+
+    runtimes = []
+    if ctx.files.srcs:
+        module, runtimes = _jank_source_module(ctx, label_text, llvm)
+    else:
+        module = _cc_module(ctx, llvm)
 
     declared = ctx.actions.declare_file("%s.declared.edn" % name)
     ctx.actions.write(declared, caps_edn({"jank": ctx.attr.caps["jank"]}))
@@ -83,11 +204,26 @@ def _jank_library_impl(ctx):
     proof_action(ctx, label_text, "jank", module, declared, "declared", proof)
 
     manifest = ctx.actions.declare_file("%s.legjar/META-INF/vs/artifact.edn" % name)
+    sisters = "".join([
+        "\n  {:runtime \"%s\" :version \"%s\" :platform \"%s\" :digest \"%s\"}" % (r.sister, r.version, r.platform, r.digest)
+        for r in runtimes
+    ])
     ctx.actions.write(manifest, (
-        "{:label \"%s\" :leg :jank :unit :%s :tagger :none\n" +
+        "{:label \"%s\" :leg :jank :unit :%s :tagger :none :route :%s\n" +
         " :toolchain {:runtime \"%s\" :version \"%s\" :platform \"%s\" :digest \"%s\"}\n" +
+        " :sisters [%s]\n" +
         " :native-record \"%s\"}\n"
-    ) % (label_text, ctx.attr.unit, llvm.sister, llvm.version, llvm.platform, llvm.digest, module.short_path))
+    ) % (
+        label_text,
+        ctx.attr.unit,
+        "jank-source" if ctx.files.srcs else "cc",
+        llvm.sister,
+        llvm.version,
+        llvm.platform,
+        llvm.digest,
+        sisters,
+        module.short_path,
+    ))
 
     own = [module, declared, proof, manifest]
     return [
@@ -107,15 +243,31 @@ def _jank_library_impl(ctx):
 
 jank_library = rule(
     implementation = _jank_library_impl,
-    doc = "A jank target: declared caps, Layer-2 proof only (no tagger exists for the leg).",
+    doc = "A jank target: declared caps, Layer-2 proof only (no tagger exists for the leg). srcs = jank source → wasm.",
     attrs = dict({
-        "ns": attr.string(doc = "the jank namespace srcs define (compile-module's argument)"),
+        "ns": attr.string(doc = "the jank namespace srcs define (compile-module's argument; srcs route)"),
         "srcs": attr.label_list(allow_files = [".jank", ".cljc"]),
         "cc_srcs": attr.label_list(allow_files = [".cpp", ".cc", ".c"]),
         "copts": attr.string_list(),
         "caps": attr.string_list_dict(mandatory = True, doc = "§3.1 per-sister budget; the \"jank\" entry is the declared set"),
         "unit": attr.string(default = "ns", values = ["ns", "record", "lib"]),
-        "jank_runtime": attr.label(providers = [SisterRuntimeInfo], cfg = "exec"),
+        "jank_runtime": attr.label(
+            default = Label("@sister_jank//:runtime"),
+            providers = [SisterRuntimeInfo],
+            cfg = "exec",
+            doc = "the jank compiler (0.1-alpha deb) — host code generator for the srcs route",
+        ),
+        "wasm_runtime": attr.label(
+            default = Label("@sister_jank_wasm//:runtime"),
+            providers = [SisterRuntimeInfo],
+            cfg = "exec",
+            doc = "jank's AOT runtime built for wasm32-wasip1 (lib + headers + overlay sysroot + entry template)",
+        ),
+        "wasm_opt": attr.label(
+            default = Label("@sister_binaryen//:runtime"),
+            providers = [SisterRuntimeInfo],
+            cfg = "exec",
+        ),
         "llvm": attr.label(default = Label("@sister_wasi_sdk//:runtime"), providers = [SisterRuntimeInfo], cfg = "exec"),
     }, **CAPS_TOOL_ATTRS),
 )

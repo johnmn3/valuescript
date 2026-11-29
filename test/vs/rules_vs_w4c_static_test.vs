@@ -31,7 +31,7 @@
 
 (deftest gate-workspace-caps-are-registry-names
   (let [caps (filterv (fn [s] (or (str/starts-with? s "wasi:") (str/starts-with? s "vsx:"))) (quoted-strings build))]
-    (is (= 8 (count caps)))
+    (is (= 20 (count caps)))  ; 8 (cc fixtures) + 12 (jank-source baseline)
     (is (every? (fn [c] (contains? cap/capabilities c)) caps))))
 
 (deftest gate-workspace-sources-exist
@@ -39,7 +39,7 @@
         tree (fn [s] (if (str/starts-with? s "go/")
                        (str "test-fixtures/build/mini/go/" (subs s 3))
                        (str "test-fixtures/build/w4c/" (subs s 3))))]
-    (is (= 5 (count srcs)))
+    (is (= 7 (count srcs)))
     (is (every? (fn [s] (string? (slurp (tree s)))) srcs))))
 
 (deftest glojure-targets-render-byte-equal
@@ -66,7 +66,7 @@
 
 (deftest module-pins
   (let [pins (filterv (fn [s] (= 64 (count s))) (quoted-strings module))]
-    (is (= 2 (count pins)))
+    (is (= 5 (count pins)))  ; glojure, wasi_sdk, jank, jank_wasm, binaryen
     (is (every? (fn [p] (every? (fn [c] (str/includes? "0123456789abcdef" (str c))) p)) pins))
     (is (str/includes? module "c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd"))
     (is (not (str/includes? module "sha256 = \"12bf3f5c")))))
@@ -79,3 +79,37 @@
   (testing "go: the tagger and the inferred proof"
     (is (str/includes? go-defs "tags_action(ctx, label_text"))
     (is (str/includes? go-defs "proof_action(ctx, label_text, \"glojure\", module, inferred, \"inferred\", proof)"))))
+
+;; ── jank SOURCE → wasm (W4-C, John t206u): jank_library's srcs route and its cached runtimes by digest.
+(def jank-wasm-pin "0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725")
+
+(deftest jank-source-route-wiring
+  (testing "the source route: jank → C++, entry template, clang++ against the wasm runtime, binaryen post-link"
+    (is (str/includes? jank-defs "mnemonic = \"JankCpp\""))
+    (is (str/includes? jank-defs "\"jank_wasm_main.cpp.in\""))
+    (is (str/includes? jank-defs "lib/libjank-wasm-runtime.a"))
+    (is (str/includes? jank-defs "mnemonic = \"JankWasmOpt\""))
+    (is (str/includes? jank-defs "\"--spill-pointers\""))
+    (is (str/includes? jank-defs "\"--translate-to-exnref\"")))
+  (testing "every runtime of the route is a sister_runtime fetched by digest, never built per target"
+    (is (str/includes? jank-defs "Label(\"@sister_jank//:runtime\")"))
+    (is (str/includes? jank-defs "Label(\"@sister_jank_wasm//:runtime\")"))
+    (is (str/includes? jank-defs "Label(\"@sister_binaryen//:runtime\")"))
+    (is (str/includes? module (str "sha256 = \"" jank-wasm-pin "\"")))
+    (is (str/includes? module "use_repo(sister, \"sister_binaryen\", \"sister_glojure\", \"sister_jank\", \"sister_jank_wasm\", \"sister_wasi_sdk\")")))
+  (testing "the source route still proves against the declared set only"
+    (is (str/includes? jank-defs "proof_action(ctx, label_text, \"jank\", module, declared, \"declared\", proof)")))
+  (testing "the gate workspace has the jank-source pair; the negative one is manual"
+    (is (str/includes? build "name = \"jank_src_hello\""))
+    (is (str/includes? build "ns = \"w4c.over-import\""))
+    (is (str/includes? build "srcs = [\"fx/jank/src/w4c/over_import.jank\"],\n    caps = {\"jank\": _JANK_SRC_DECLARED},\n    ns = \"w4c.over-import\",\n    tags = [\"manual\"],"))))
+
+(deftest jank-wasm-runtime-recipe-is-not-a-script
+  (testing "the recipe is CMake + patches + docs; no .sh / .py in bazel/rules_vs/jank/wasm"
+    (doseq [f ["CMakeLists.txt" "wasi-sdk-24-p1-eh.cmake" "unwind/CMakeLists.txt" "README.md"
+               "entry/jank_wasm_main.cpp.in" "patches/jank-f3d82d65-wasm32-wasip1.patch"
+               "patches/folly-e54ca53-wasi.patch" "patches/llvm-18.1.2-wasm-eh-init-primary-exception.patch"]]
+      (is (string? (slurp (str R "jank/wasm/" f))) f)))
+  (testing "the measured archive digest (evidence SHA256SUMS, sha256sum of the committed blob) is the MODULE.bazel pin"
+    (is (str/includes? (slurp (str R "docs/evidence/venue-w4c/jank-src/SHA256SUMS"))
+                       (str jank-wasm-pin "  jank-wasm-runtime-0.1-f3d82d65-wasm32-wasip1.tar.gz")))))

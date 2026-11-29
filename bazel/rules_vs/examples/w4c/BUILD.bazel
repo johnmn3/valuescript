@@ -7,6 +7,8 @@
 #       toolchain/check-build-twice.vs
 #   (e) //:jank_declared_ok builds with declared caps + Layer-2 proof only; //:jank_over_import FAILS its
 #       _LegProof naming wasi:random/random (manual tag: it is the negative fixture, built on its own)
+#   (e') jank SOURCE → wasm: //:jank_src_hello links jank source against the jank wasm runtime and proves 12 ⊆ 12;
+#       //:jank_src_over_import (manual) FAILS its _LegProof naming wasi:sockets/tcp + wasi:sockets/udp
 load("@rules_vs//go:defs.bzl", "glojure_library", "glojure_program")
 load("@rules_vs//jank:defs.bzl", "jank_library")
 
@@ -50,5 +52,38 @@ jank_library(
     name = "jank_over_import",
     caps = {"jank": _JANK_DECLARED},
     cc_srcs = ["fx/jank/over_import.cpp"],
+    tags = ["manual"],
+)
+
+# jank SOURCE → wasm32-wasip1 (W4-C; John t206u). The jank wasm runtime alone proves these 12 (jank/wasm/README.md
+# "Caps"); //:jank_src_hello declares exactly them and proves 12 ⊆ 12. //:jank_src_over_import's namespace adds one
+# C++ interop call, accept(2) → sock_accept, and its _LegProof FAILS naming wasi:sockets/tcp and wasi:sockets/udp.
+_JANK_SRC_DECLARED = [
+    "wasi:cli/environment",
+    "wasi:cli/exit",
+    "wasi:cli/stderr",
+    "wasi:cli/stdin",
+    "wasi:cli/stdout",
+    "wasi:clocks/monotonic-clock",
+    "wasi:clocks/wall-clock",
+    "wasi:filesystem/preopens",
+    "wasi:filesystem/types",
+    "wasi:io/poll",
+    "wasi:io/streams",
+    "wasi:random/random",
+]
+
+jank_library(
+    name = "jank_src_hello",
+    srcs = ["fx/jank/src/w4c/hello.jank"],
+    caps = {"jank": _JANK_SRC_DECLARED},
+    ns = "w4c.hello",
+)
+
+jank_library(
+    name = "jank_src_over_import",
+    srcs = ["fx/jank/src/w4c/over_import.jank"],
+    caps = {"jank": _JANK_SRC_DECLARED},
+    ns = "w4c.over-import",
     tags = ["manual"],
 )

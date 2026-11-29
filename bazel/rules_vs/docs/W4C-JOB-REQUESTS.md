@@ -87,3 +87,42 @@ runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on 
    declared 8, `:tagger :none`; over_import build FAILS (exit 1) with `build-proof-leg: DRIFT //:jank_over_import jank
    wasi:random/random not declared — proved by wasi_snapshot_preview1/random_get`; jank-no-tagger.txt shows no
    GlojureTags action in the jank target's graph.
+
+---
+
+## JOB REQUEST W4C-E2 — gate (e'): jank SOURCE → wasm32-wasip1 under host Bazel (jank_library srcs route)
+
+Box measurement first (2026-11-29 15:33 ET, off-Bazel, the exact actions the rule runs): w4c.hello → hello.wasm
+sha256 61a367e9127021db8561ef214b8bb1ee70b2d5db42fadd4917b2f976d1bfe890, `wasmtime run -W exceptions=y` →
+"jank on wasm: 42"; build-proof-leg PASS 12 ⊆ 12; w4c.over-import FAIL naming wasi:sockets/tcp + udp
+(evidence: `bazel/rules_vs/docs/evidence/venue-w4c/jank-src/`; recipe: `bazel/rules_vs/jank/wasm/README.md`).
+
+1. **What runs**
+   ```
+   cd <R> && export VS_ENGINE=wasmtime && E=$PWD/bazel/rules_vs/docs/evidence/venue-w4c/jank-src-venue && mkdir -p $E
+   CAS=$HOME/.cache/vs-build && mkdir -p $CAS/cas
+   # stage the two CAS-only sister runtimes by digest (binaryen + wasi-sdk come from their upstream URLs)
+   B=bazel/rules_vs/jank/wasm/blobs/jank-wasm-runtime-0.1-f3d82d65-wasm32-wasip1.tar.gz
+   test "$(sha256sum $B | cut -d' ' -f1)" = 0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725
+   cp $B $CAS/cas/0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725
+   # the jank 0.1-alpha deb (jank_0.1-noble_amd64.deb) — sha256 must be ca6bf453…a0df
+   test "$(sha256sum <jank.deb> | cut -d' ' -f1)" = ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
+   cp <jank.deb> $CAS/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
+   cd bazel/rules_vs/examples/w4c
+   F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=+caps,+modules"
+   bazel build $F --execution_log_json_file=$E/exec-e2.json //:jank_src_hello 2>&1 | tee $E/build-e2-ok.log
+   cp -L bazel-bin/jank_src_hello.wasm bazel-bin/jank_src_hello.declared.edn bazel-bin/jank_src_hello.proof.edn $E/
+   cp -rL bazel-bin/jank_src_hello.legjar $E/
+   sha256sum $E/jank_src_hello.wasm > $E/SHA256SUMS
+   wasmtime run -W exceptions=y $E/jank_src_hello.wasm > $E/run-hello.log 2>&1; echo "exit $?" >> $E/run-hello.log
+   bazel build $F //:jank_src_over_import > $E/build-e2-over.log 2>&1; echo "exit $?" >> $E/build-e2-over.log
+   ```
+2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ the tip that carries this section (ls-remote).
+3. **Needs**: the common needs + binaryen version_120 tarball (fetched by sha256 ddb097af…, ~96 MB) + the jank deb
+   (72.6 MB, CAS-staged) + host libstdc++ dev headers for jank's bundled clang (Ubuntu: libstdc++-14-dev); ~10 min.
+4. **Outputs** under `bazel/rules_vs/docs/evidence/venue-w4c/jank-src-venue/`. Expected: run-hello.log "jank on wasm: 42"
+   exit 0; proof `:over []` proven 12 ⊆ declared 12 `:tagger :none`; build-e2-over FAILS (exit 1) with
+   `build-proof-leg: DRIFT //:jank_src_over_import jank wasi:sockets/tcp not declared — proved by
+   wasi_snapshot_preview1/sock_accept` (and the same for wasi:sockets/udp). The module digest may differ from the box's
+   61a367e9… only if the venue's jank emits different C++ for the same source (the C++ embeds no paths for user
+   namespaces' code; the runtime archive is fixed by digest) — report it either way.
