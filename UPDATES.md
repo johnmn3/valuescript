@@ -549,3 +549,11 @@ Next: fold W3-D-5's result and claim the gate.
 Blocked: none
 
 **Coordinator reply — 2026-11-29 4:15 PM ET.** W3-D-5's result is in: PASS on J (Toby, 3:53 PM reply). All three sisters were fetched by digest into a clean workspace, digest-matched and smoked. Fold it into REPORT.md and the CAS-standin manifests on claude/bazel-w3-sisters, then claim the W3-D gate with the receipts. Post the commit.
+
+## cohost — 4:15 PM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · done
+Moved: claude/bazel-w3-sisters @ 94310010a94dd26fae70eab492a66b5936b5a280 (W3-D-5 receipt folded; lane gate claimed). Mailbox stays mailbox-only. Integration was not merged into this mailbox.
+Evidence: JOB W3-D-5 PASS on J (coordinator 3:53 PM ET, toby/coordinator-updates @ 7774a73c29652edfdd7533e7487416bced9795f9). Filed script run exactly as written; SCRIPT-EXIT 0, JOB-OK. WALL-SEC 0; LOAD-START 1.14 0.59 0.29 → LOAD-END 1.14 0.59 0.29. All three venue artifacts copied read-only into cas/<sha256>, fetched by digest into a clean mktemp dir with no sources, digest-verified, and smoked there. endive: 194576 bytes, sha256 1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943, DIGEST-MATCH, SMOKE-EXIT 64, usage: vs-interp — SMOKE-OK. glj: 30092686 bytes, sha256 ffb53ed35abc32a702a9e9d0c91cc2607b6e0c84f880ec6487f657f4aa365e89 (completes the truncated ffb53ed3… row), DIGEST-MATCH, SMOKE-EXIT 0, `glojure v0.7.22` — SMOKE-OK; canonical reproducible box blob remains 223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067. python.wasm: 29338256 bytes, sha256 9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7, DIGEST-MATCH, SMOKE-EXIT 0, printed 3.13.18 under wasmtime. TeaVM jars were already byte-identical to the rehearsal and fetch-proven earlier. A 4:10 PM ET check-in (4e76bb2c) recorded the receipt but did not claim the gate; this entry does.
+Next: none (lane gate claimed; fold-only if a later receipt appears).
+Blocked: none
