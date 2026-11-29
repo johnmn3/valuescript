@@ -7,6 +7,8 @@ the plan and briefs lived only on Toby's machine. This branch
 Contents:
 
 - `IMPL-PLAN.md` — the plan of record for the whole campaign.
+- `wasi-capability-mapping-IMPL-PLAN.md` — the capability plan: the WASI
+  capability-mapping implementation plan the briefs and item 9 cite.
 - `COORDINATOR-PROMPT.md` — the coordinator's standing instructions.
 - `briefs/` — the lane briefs: W0-C, W0-D, W1-A…W1-D, W2-A…W2-C, W3-A…W3-D
   (the W2/W3 briefs are the dispatch prompts exactly as issued).

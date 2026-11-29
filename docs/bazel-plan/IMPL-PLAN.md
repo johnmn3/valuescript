@@ -11,6 +11,21 @@ decisions D1/D2 locked). This document is the buildable version:
 codebase map, exact change surface, data formats, and a test-gated
 wave/lane breakdown.
 
+**The objective (John, 2026-11-29).** This build-out exists to
+make VS's own linker — implemented in pure VS — blazing fast
+and parallel: static linking (pair production) and dynamic
+linking (the session installing records into a running image),
+with the bar of per-edit compile + relink in milliseconds.
+That incremental caching and linking is what lets updates move
+through git in a shared work environment — an edit produces
+only its changed records, git carries them, other seats'
+sessions install just those — so records committed in git are
+the artifact store until a dedicated artifact repo exists.
+**Open planning item:** no current wave carries a
+link-latency gate; a measured per-edit relink bar
+(milliseconds) is to be added as a gate when the linker lane
+is staffed.
+
 **Standing constraints this plan is written under (not re-decided
 here):**
 - **Two engines, one model.** Host Bazel (engine A) for native tools;
@@ -70,7 +85,7 @@ establishes the working base (§5, W0-D).
 | Host surface | `src/vs/host.vs` (584 lines) | Op families announced via `VS_HOST_OPS` env (net, http, fetch, kv, sql, timer, opfs, idb, worker, prove, random); frames on fd 1, answers fd 0; per-op runtime failure `no host serves op family :x`. The capability plan's §8 convergence target; Wave 6 makes the announcement grant-derived. |
 | File surface today | `src/vs/file.vs` (31 lines), `src/vs/fetch.vs` (30), `src/vs/net.vs` (45) + `src/vs/net/*` (10 files, incl. `remote_atom.vs` — deletion already ruled), `src/vs/http/{router,server,url}.vs`, `src/vs/thread.vs` (344), `src/vs/crypto.vs` (180), `src/vs/mmap.vs` | The census's starting namespaces (capability plan §10) and the build census's first real tree. |
 | .vs toolchain tools | `src/vs/toolchain/{bake,bytes,callgraph,code,corpus,facts,manifest,seal,sha256,sourcemap}.vs`, `src/vs/toolchain/wasm` reader (used by `callgraph.vs`) | The pattern new tools follow: `{:vs/lang true}`, no host interop in solution code. **`vs.toolchain.wasm` already reads wasm modules in pure VS** — the Layer-2 import checker (Wave 1) is built on it, not on a host script. |
-| Toolchain scripts | `toolchain/{bake-cut,byform-link,byform-land,mint-records,session-start.vs,records.vs,kernel-assemble.vs,bake.vs,manifest.vs,merge2.vs,…}` | The ad-hoc build steps the Wave-0 census inventories as would-be targets. `byform-link`/`mint-records --into-existing` already refuse the decommissioned flow. |
+| Toolchain scripts | `toolchain/{bake-cut,byform-link,byform-land,mint-records,session-start.vs,records.vs,kernel-assemble.vs,bake.vs,manifest.vs,merge2.vs,…}` | The ad-hoc build steps the Wave-0 census inventories as would-be targets. `byform-link`/`mint-records --into-existing` already refuse the decommissioned flow. Correction (John, 2026-11-29): what is decommissioned is the python/shell mint/link *implementation* (347 s a relink, ~235 s a mint) — linking itself, static and dynamic, implemented in VS, is the product this plan builds (see the objective above); the session's record-install is dynamic linking, not a way of avoiding links. |
 | Test surface | `test/vs/*_test.vs` (`vs test <pattern>`), `test/` suites per area, `scripts/gate-battery` (12 static gates, one exit code, PASS/FAIL rows) | New suites land in `test/vs/build/` (§4); new static gates are `.vs` tools (§4.3) — `gate-battery` itself is not extended. |
 | Docs of record | `docs/procedure.md` (§1 fast loop, §3 landing), `docs/build.md`, `docs/testing.md`, `docs/import-dag.md` | `docs/build.md` is rewritten at Wave 3 to describe the two engines; procedure/testing gain sections at the waves that change them. |
 
@@ -288,7 +303,9 @@ artifacts). Tier 2: disk, content-addressed:
 manifest (output digests, log digest, exit). Tier 2 sits *beside*
 `~/.cache/vs-session` and `~/.cache/cohost/aot/` (same basis-key
 discipline; DP-2 decides merger). Tier 3: bazel-remote (CAS+AC
-over REAPI) with **trust-tier instance names**: `team/main`
+over REAPI; deployment HELD — §5 Wave 5: until a dedicated
+artifact repo exists, tier 3 remains the local-directory stub
+and git + tier 2 are the cache story) with **trust-tier instance names**: `team/main`
 (writers: CI + no-network actions), `team/fetch` (networked/fetch
 actions write here only), `team/local` (untrusted/local-only).
 Promotion: an action's result is written to the highest tier its
@@ -589,11 +606,19 @@ proven, and ships under budget.*
 grown-up — builds all legs in parallel under one graph, one
 lockfile, budgets enforced, drift enforced.
 
-### Wave 5 — Remote cache + trust tiers
+### Wave 5 — Remote cache + trust tiers — bazel-remote deployment HELD (John, 2026-11-29)
+
+*Hold: W5-A's bazel-remote deployment is HELD per John's
+2026-11-29 position. Tier 3 remains the local-directory stub
+(a directory read as a fake remote); no remote-cache service,
+credentials, or mTLS work is built ahead of a dedicated
+artifact repo. Records committed in git + the tier-2 disk CAS
+are the cache story until then. The trust-tier instance names
+below remain the model, served by the stub.*
 
 | Lane | Work | Gate |
 |---|---|---|
-| **W5-A bazel-remote** | Deployment (venue or small host), instance namespaces per trust tier (§3.3), CI writer / dev reader credentials, mTLS. | Cold machine (clean tier 2) builds the Wave-4 project from tier 3 in download-bound time; action log shows tier-3 hits. |
+| **W5-A bazel-remote — HELD** | Deployment (venue or small host), instance namespaces per trust tier (§3.3), CI writer / dev reader credentials, mTLS. | Cold machine (clean tier 2) builds the Wave-4 project from tier 3 in download-bound time; action log shows tier-3 hits. |
 | **W5-B Grants in keys, live** | Action grants (§3.6) computed on both engines; fetch actions confined to `team/fetch`; read-only dev credentials cannot write `team/main` (negative test). | Poison-tier test: a fetch-tier entry cannot be served as a `team/main` hit; grant-widening a rule changes its keys (old entries unreachable). |
 
 **Wave 5 exit:** Griffin's headline reproduced in our terms —
@@ -638,10 +663,9 @@ capability audit.
   directory; landings are sized accordingly (a lane's landing =
   its sources + their records, harvested together, check clean).
 - Waves 1–2 land as ordinary VS changes (additive namespaces +
-  the two small session edits). Wave 3's `rules_vs` is a separate
-  repo — its landing route is John's call at Wave 3 start
-  (private repo, like other dev work; nothing public without his
-  fresh word).
+  the two small session edits). Wave 3's `rules_vs` lives as a
+  directory inside valuescript — decided by John Nov 29 2026
+  (not a separate repo, private or public).
 - Host-Bazel artifacts (output bases, remote cache) live on
   venues, never in any repo. The J-disk lesson applies: budgets
   and GC are part of the deliverable, not an afterthought.
@@ -687,7 +711,7 @@ capability audit.
 | 2 Engine B (VS leg) | CAS · engine core · session integration | REPL edit → exact action log; second session all hits; DP-1/DP-2 decided |
 | 3 Engine A | venue Bazel · Starlark gen · rules_vs core · sister runtimes | Miniature builds under Bazel; **three-way key equality** |
 | 4 Sisters + caps | TeaVM · Basilisp · Go/jank · drift+budgets | All legs build; drift + budget negative fixtures fail as specified |
-| 5 Remote cache | bazel-remote · grants live | Cold machine builds from tier 3; poison-tier negative test green |
+| 5 Remote cache | bazel-remote (deployment HELD, John 2026-11-29 — tier 3 stays the local-directory stub until a dedicated artifact repo exists) · grants live | Cold machine builds from tier 3; poison-tier negative test green |
 | 6 REPL, all sisters | install/reload · host dispatch · in-guest actions | Edit → exactly the dependent legs rebuild + reload, in a live session |
 | 7 Packaging | jars · JIT cache/JVM runner · in-VS runner | One jar, three execution points, identical results, caps enforced |
 
