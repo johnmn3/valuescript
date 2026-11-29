@@ -36,7 +36,20 @@ Each case sends one warm request that is not measured, then N edits. Every edit 
 - Machine: the box `grok-bot-vm-524857728`, 8 CPUs (Intel Xeon), 16 GB RAM. Load average was 6.1 to 7.7 during the
   runs because other lanes were working (the `LL-MACHINE` row in each run).
 - Tool build: `bin/vs compile toolchain/link-latency.vs -o <lane>/tools/link-latency.wasm` (~35 s).
-- Embedder: the box's `term/hosts/c/vs-embed`, built from this tree's unchanged `vs-embed.c`.
+- Embedder (corrected provenance): **not built from this branch**. `term/hosts/c/vs-embed` here is a byte copy of
+  `/workspace/bazel-vs-impl/lanes/starlark-gen/work/term/hosts/c/vs-embed`; both copies have sha256
+  `a07b7a2488263819910ee1f563cbc4fca1afc2a2fde96037afc26ad82cb81ed1`. That binary's mtime is 2026-11-28 9:13:35 PM ET.
+  At that moment its worktree was at fd0e3e4a80d2695175abbbf15d74a0355552c666 (reflog: 9:11:39 PM, before the next
+  commit at 9:15:36 PM). The four inputs in that tree have the same git blobs as at c3627760 and at this branch:
+  - `vs-embed.c` b4d1810f05bbfc19e062ce10a29c5d39d3dfea71 (last changed in de7bfb594370e8642766bab9f674fcc3671e4035);
+  - `bench.c` 7d038ecbfbba831d1fccdd54c810a14526bc3622;
+  - `mesh.c` a1eba807be3c82bd8ab23c39bc9cce9f34a29b8a;
+  - `build` b0ee6ba988fc5be04e96dd76abd2d14ee3c1eecd.
+
+  Their worktree files have mtime 9:05:28 PM ET, before the binary. So the binary comes from the same source text,
+  linked against the wasmtime 45.0.1 C API in `~/.cache/vs-hosts`. Rebuilding it here was not attempted. There is no
+  .vs build route for vs-embed: `toolchain/build-census.vs` lists it as an input/output only, and the one build route
+  is the bash script `term/hosts/c/build`, which this lane does not run.
 - Launcher: `spike/chicory-selfhost/aot/out/vs-aot`, built by `aot/build.c` (~12 s).
 
 ```
