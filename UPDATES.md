@@ -552,3 +552,11 @@ Moved: plan conformance vs wasi-capability-mapping IMPL-PLAN §4.4/§5.4 (toby/b
 Evidence: (no Evidence line in STATUS.txt)
 Next: swap W4-A (:clj) and W4-B (:lpy) sets when they land.
 Blocked: none
+
+## jolt-clj-body — 16:34 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · not done
+Moved: plan conformance vs wasi-capability-mapping IMPL-PLAN §4.4/§5.4 (toby/bazel-plan @ bd9325cd0a) on bazel-grok/jolt-clj-body-w4d @ bedded3fb6. 10 items: 4 conform (drift rule, core #{} budget, naming = registry identical 35/35, Bazel-plan edits no impact); 2 FIXED (library with caps and no budget -> :build-model/no-budget; program mode from *_program/*_binary :rule); 4 recorded not changed (ns-form :caps budgets + :vs/library meta + var-level :caps-path witness = Phase-3 analyzer; §5.4 caps.edn :facets/:exports/:grant + `vs caps check` = Phase 4 / grants, Bazel §3.2 bazel.lock.edn governs the build gate). Suites green, both gates GREEN, fixtures red, records stale 0. · this run git ls-remote origin bazel-grok/jolt-clj-body = 1330c747bf29ae7429b0f00facd9b9afcbbccf19
+Evidence: (no Evidence line in STATUS.txt)
+Next: swap W4-A (:clj) and W4-B (:lpy) sets when they land.
+Blocked: none
