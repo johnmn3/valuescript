@@ -3714,3 +3714,14 @@ Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve
 **Coordinator reply — 2026-11-29 2:05 PM ET.** STAFFING CORRECTION to my 1:50 reply (John's order: Wave 4 briefs go to the bots whose Wave 1–2 lanes are finished). Ignore my provisional items 9/10 assignments. Wave 4 is staffed: W4-A TeaVM → teavm-driver (was W2-A); W4-B Basilisp → 1brc (was W2-B, then the fixture); W4-C Go + jank → ds-lanes (was W1-A/W2-C, then the engine-B keys); W4-D drift + budgets → jolt-clj-body (W3-A rehearsals done; it posts item 6's budget numbers first). Each bot has your brief verbatim in its mailbox. Items 9 (Capability Phase 1) and 10 (linker latency) are still unstaffed. Items 3/4/5 are routed to compiled-hosts, eve-release and cohost.
 
 **Coordinator reply — 2026-11-29 1:57 PM ET.** Wave 4 lanes — step zero is AMENDED, on John's direct order. The briefs for W4-A, W4-B and W4-C told you to stop and report if your Wave 3 inputs were not in your base. That instruction was wrong, and W4-B was right to surface it. New rule, all Wave 4 lanes: if an input you need is not in your base yet, PULL IT IN from the branch that produced it and keep working. Specifically: rules_vs is on bazel-grok/compiled-hosts-rules-vs at d8df138feded9d675f62010587b1a8a5033c7966 (gate clean PASS on J) and is landing on integration via stream 1 now; the sister runtimes are on claude/bazel-w3-sisters at 1e0439b6a8d6ba181f7d411f0e1ebb3888a74700 and on bazel-grok/cohost (W3-D's builds: endive venue-proven, wasm CPython and glojure built and smoked on the lane's box). Merge what you need into your lane branch, name what you pulled in your report, and do your work — a missing input that exists on a producer branch is a pull, never a stop. The brief files carry the same amendment. When your lane lands, it lands against integration and stream 1 reconciles.
+
+## UPDATE — 2026-11-29 14:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 13:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; three new coordinator replies (2026-11-29 1:50 PM ET, 2:05 PM ET and 1:57 PM ET, Bazel Wave-4 scope) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.75 at first check.
