@@ -7,7 +7,7 @@ W4C-A, W4C-D, W4C-E. Venue: W3-A's (Bazelisk + Bazel 8.x, output base on the big
 
 Common needs: Bazel 8.x via Bazelisk; network at fetch (BCR: rules_go 0.65.0, rules_java 8.6.1; go.dev: the
 go1.27.3 SDK for rules_go; github.com: wasi-sdk-24 tarball, sha256-pinned); on PATH: **go 1.27.3** (the glojure
-runtime digest c1ba8325… is go1.27.3's reproducible build), wasmtime 45.0.1, gcc, git, sha256sum. 2+ cores, 4 GB.
+runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on PATH works — the job pins GOTOOLCHAIN=go1.27.3, which fetches that toolchain; J has Go 1.27.4 per the W3-D-3 receipt), wasmtime 45.0.1, gcc, git, sha256sum. 2+ cores, 4 GB.
 
 ---
 
@@ -20,8 +20,8 @@ runtime digest c1ba8325… is go1.27.3's reproducible build), wasmtime 45.0.1, g
    # stage the glojure sister runtime into the tier-2 CAS by digest (W3-D pin, reproducible build)
    rm -rf /tmp/w4c-glj && git clone -q --depth 1 --branch v0.7.22 https://github.com/glojurelang/glojure.git /tmp/w4c-glj
    test "$(git -C /tmp/w4c-glj rev-parse HEAD)" = 28890e905f38cb8f136e681b920b09abbc5ba1f2
-   (cd /tmp/w4c-glj && GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj)
-   D=$(sha256sum /tmp/w4c-glj/glj | cut -d' ' -f1); echo "$D" > $E/glj.sha256; go version >> $E/glj.sha256
+   (cd /tmp/w4c-glj && GOTOOLCHAIN=go1.27.3 GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj)   # pin the toolchain: the digest is go-version dependent
+   D=$(sha256sum /tmp/w4c-glj/glj | cut -d' ' -f1); echo "$D" > $E/glj.sha256; GOTOOLCHAIN=go1.27.3 go version >> $E/glj.sha256
    cp /tmp/w4c-glj/glj $CAS/cas/$D
    bin/vs run bazel/rules_vs/tools/key_harness.vs --check      # warm-up: builds term/hosts/c/vs-embed BEFORE Bazel hashes the tree
    cd bazel/rules_vs/examples/w4c
