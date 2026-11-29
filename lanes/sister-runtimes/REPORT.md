@@ -12,6 +12,19 @@ Coordinator 9:15 PM ET reply in force: base on `claude/zealous-lamport-t99phl` @
 
 
 
+
+## 2026-11-29 12:32 PM ET — W3-D-3 REHEARSAL on the box (NOT venue proof)
+
+Pin `glojurelang/glojure` v0.7.22 peeled `28890e905f38cb8f136e681b920b09abbc5ba1f2`, command `go build -o glj ./cmd/glj` (Go 1.27.3):
+
+- LOAD-START: `3.26 3.48 2.63` at 2026-11-29 12:32:38 PM ET
+- LOAD-END: `5.24 3.94 2.80` at 2026-11-29 12:32:53 PM ET
+- WALL-SEC: 15 (BUILD-EXIT 0)
+- Artifact: `glj` — size 30087514 bytes; sha256 `12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06`
+- Smoke: `./glj --version` exit 0, printed `glojure v0.7.22`
+
+The `glj` binary was not committed. This is a box rehearsal, not a venue receipt.
+
 ## 2026-11-29 12:31 PM ET — W3-D-2 REHEARSAL on the box (NOT venue proof)
 
 First attempt at 12:29:10 PM ET failed in 22 s: CPython's `Tools/wasm/wasi.py` raised `FileNotFoundError: [Errno 2] No such file or directory: 'make'` (LOAD-START `3.99 2.23 2.03`). One fix: installed GNU Make 4.4.1 (and pkg-config, which configure had warned was missing) via apt. Did not change `rebuild.sh`.

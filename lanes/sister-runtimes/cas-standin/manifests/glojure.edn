@@ -1,14 +1,27 @@
-;; Filled from step-zero pins 2026-11-29. glj sha256 unset until W3-D-3.
-;; Plan §3.3 / W4-C favor upstream glojure over eve glj-eve. This manifest follows that.
+;; W3-D-3 REHEARSAL on the box, 2026-11-29 12:32 PM ET.
+;; These numbers are a box rehearsal, NOT venue proof and not a gate claim.
+;; The glj binary is not in git.
 {:sister    :glojure
  :pin       {:repo "glojurelang/glojure"
              :ref  "v0.7.22"
-             :sha  "28890e905f38cb8f136e681b920b09abbc5ba1f2"
-             :tag  "25419ebbda05f1f1e34ad00b129712ec44364d0d"}
+             :sha  "28890e905f38cb8f136e681b920b09abbc5ba1f2"}
  :build     {:command "go build -o glj ./cmd/glj"
-             :venue nil :wall-s nil :loadavg nil
-             :job "W3-D-3"}
- :artifact  {:path "glj" :size-bytes nil :sha256 nil}
- :smoke     {:command "./glj --version" :result nil}
+             :kind "rehearsal"
+             :venue "box (REHEARSAL — not venue proof)"
+             :wall-s 15
+             :loadavg {:start "3.26 3.48 2.63"
+                       :start-et "2026-11-29 12:32:38 PM ET"
+                       :end "5.24 3.94 2.80"
+                       :end-et "2026-11-29 12:32:53 PM ET"}
+             :tools "go version go1.27.3 linux/amd64"
+             :build-exit 0
+             :job "W3-D-3 rehearsal / box"}
+ :artifact  {:path "glj"
+             :size-bytes 30087514
+             :sha256 "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"}
+ :smoke     {:command "./glj --version"
+             :exit 0
+             :result "glojure v0.7.22"}
  :cas       {:blob nil :action-key nil :ac-path nil}
- :trust-tier :team/local}
+ :trust-tier :team/local
+ :note "rehearsal / box only; do not treat as a venue CAS digest"}
