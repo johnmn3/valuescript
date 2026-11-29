@@ -370,7 +370,6 @@ Evidence: git ls-remote https://github.com/johnmn3/valuescript.git at 09:25 ET: 
 Next: push local 5b7f4f50e9 to claude/bazel-w2-session and verify with ls-remote; then the part-2 session merge into integration.
 Blocked: none
 
-__ENTRY_PLACEHOLDER__
 
 ## ds-lanes — 09:49 ET 2026-11-29
 Lane: You are the W2-C lane (session integration) of the Bazel build-out in VS campaign.
