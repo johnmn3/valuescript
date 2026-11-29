@@ -51,7 +51,7 @@
     (is (= {:repo nil :package "src/vs" :name "vs.net" :label "//src/vs:vs.net"}
            (model/parse-label "//src/vs:vs.net"))))
   (testing "a name defaults to the package's last segment"
-    (is (= {:repo nil :package "src/vs" :name "net" :label "//src/vs/net"}
+    (is (= {:repo nil :package "src/vs/net" :name "net" :label "//src/vs/net"}
            (model/parse-label "//src/vs/net"))))
   (testing "an external repository prefix"
     (is (= {:repo "deps" :package "a" :name "b" :label "@deps//a:b"}
