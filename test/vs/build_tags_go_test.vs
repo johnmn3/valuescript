@@ -62,7 +62,7 @@
       (is (map? (bm/validate {:bazel/version 1 :module {:name "m" :version "0"}
                               :targets [{:label "//go/minihttp:minihttp" :rule :glojure_library
                                          :caps (:caps r)}]}))))
-    (testing "the measured Layer-2 set of the miniature's net/http probe (go1.27.3 wasip1, build_proof's
+    (testing "the measured Layer-2 set of the miniature program miniprobe (go1.27.3 wasip1, build_proof's
               preview1 table over its 28 imports) is inside the inferred set — the gate-(c) shape"
       (let [proven #{"wasi:io/poll" "wasi:cli/exit" "wasi:cli/environment" "wasi:clocks/wall-clock"
                      "wasi:clocks/monotonic-clock" "wasi:io/streams" "wasi:filesystem/types" "wasi:cli/stdout"
