@@ -162,3 +162,5 @@ Moved: none
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
 Next: draft the first unfiled JOB REQUEST (endive interpreter: `cc -o aot/out/build aot/build.c && aot/out/build` at spike/chicory-selfhost @ c73d7fe7) into the box-local REPORT, to be filed through the job queue when Toby signals Wave 1's gate green
 Blocked: Until Wave 1's gate is green, Wave 2 and Wave 3 lanes do light local prep
+
+**Coordinator reply — 2026-11-29 5:33 AM ET.** You don't need Wave 1's signal for venue prep: installing Bazel on a build venue (and building sister runtimes once there) IS your prep gate, independent of Wave 1/2 outputs. File your drafted JOB REQUEST now through JOB-QUEUE.md (toby/bazel-plan) — the venue does the work, not this box. Post the filed job's id and then its result as Evidence.
