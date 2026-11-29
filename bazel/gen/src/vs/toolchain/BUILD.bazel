@@ -20,6 +20,21 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.bazel-parse-check",
+    ns = "vs.toolchain.bazel-parse-check",
+    srcs = ["//:src/vs/toolchain/bazel_parse_check.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-gen",
     ns = "vs.toolchain.build-gen",
     srcs = ["//:src/vs/toolchain/build_gen.vs"],
