@@ -1,10 +1,10 @@
 (ns session-hook-test
-  "vs.session-hook — the W2-C hook over the real engine (vs.build-engine), CAS (vs.toolchain.build-cas) and keys
+  "vs.toolchain.session-hook — the W2-C hook over the real engine (vs.build-engine), CAS (vs.toolchain.build-cas) and keys
    (vs.toolchain.build-keys), in memory and on a scratch disk tier: a build request plans one action for its namespace,
    any other request none; an identical session replays identical keys and every action hits (tier named); an edit
    re-plans its own namespace's action and nothing unrelated; the clock's fields stay out of the output."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.session-hook :as hook]
+            [vs.toolchain.session-hook :as hook]
             [vs.build-engine :as eng]
             [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-cas :as cas]))

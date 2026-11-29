@@ -1,5 +1,5 @@
-(ns vs.session-hook
-  "vs.session-hook — THE SESSION's engine-B hook (Bazel build-out W2-C, IMPL-PLAN §2.3 / §3.4): after each eval batch
+(ns vs.toolchain.session-hook
+  "vs.toolchain.session-hook — THE SESSION's engine-B hook (Bazel build-out W2-C, IMPL-PLAN §2.3 / §3.4): after each eval batch
    the changed forms' namespaces and their new source digests go to vs.build-engine (W2-B), the engine plans, each
    VS-leg action executes on THE SESSION's own request path (the fast loop: the form sent as one request, records
    installed, nothing recompiled the session would not compile), its result and log go through vs.toolchain.build-cas
@@ -9,7 +9,9 @@
    WHERE. §2.3 names src/vs/session.vs for these hooks; at the base that file is vs.session, the cookie/HMAC library,
    and THE SESSION's eval loop is the builder guest (compiler territory). This namespace is the hook's body;
    toolchain/session-start.vs hands it the session's data (cache dir, builder image digest) and calls it once a
-   request. Placement is the open QUESTION in bazel-grok/ds-lanes UPDATES.md — this file moves wherever the answer says.
+   request. Placement RULED (John, 2026-11-29, Coordinator 8:29 AM ET): src/vs/session.vs stays build-agnostic, the hooks live on the
+   toolchain side (this namespace), and all build functionality stays drivable from the REPL (vs.toolchain.repl-build,
+   toolchain/build-repl.vs).
 
    UNITS. Default :unit :ns (W2-B, John Nov 28): a session's unit is the namespace its forms are evaluated in. A unit's
    digest is vs.toolchain.build-keys/unit-digest (§3.3, members sorted) whose one source member is the canonical digest

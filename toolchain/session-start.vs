@@ -47,7 +47,7 @@
             [vs.toolchain.session :as s]
             [vs.toolchain.records :as records]
             [vs.toolchain.image :as image]
-            [vs.session-hook :as hook]
+            [vs.toolchain.session-hook :as hook]
             [vs.host :as host]))
 
 (defn- err [& xs] (binding [*out* *err*] (println (apply str xs))))
