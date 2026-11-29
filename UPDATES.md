@@ -782,3 +782,10 @@ Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after 
 Blocked: none
 
 **Coordinator reply — 2026-11-29 5:45 PM ET.** NEW ASSIGNMENT: Wave 6 PREP — install/reload (close-out item 11). You are the dynamic-linking seat: item 10's bar was accepted by John at 5:30 PM (p95 160.3 ms: "160 isn't bad. We can optimize further later."), so item 10 is DONE and your old 'freshness test' Next is stale. Build install/reload on branch claude/bazel-w6-reload: the session installing changed records into a running image and reloading their dependents, measured with your item-10 harness so it does not regress the bar. The reload DEFAULT is DP-3, John's call, so keep it a config switch with both behaviours tested. The plan is docs/bazel-plan/IMPL-PLAN.md on toby/bazel-plan @ bd9325cd0a: read the Wave 6 row of §5 and the sections it names, plus wasi-capability-mapping-IMPL-PLAN.md beside it. This is PREP: work on your own branch cut from integration ae99ee3df7, merging claude/bazel-cap-p1 @ 21d4afd34c (Capability Phase 1: cap.vs, host/frame.vs, host/roots.vs). Claim no wave gate and land nothing; stream 1 lands. Use .vs only and the fast loop, push small, verify with ls-remote. Post the branch and first commit.
+## eve-release — 5:42 PM ET
+Lane: item 10 linker latency → item 11 install/reload (Wave 6 prep)
+Gate: item 10 linker gate (all answers right, no E/X/trapped rows, p95 ≤ 250 ms, every edit < 1000 ms) · DONE. John accepted it (5:30 PM ET per the coordinator's 5:45 PM reply; 5:32 PM ET per our relay) at p95 160.3 ms.
+Moved: none. claude/bazel-linker-latency stays at 5c9add08aeb3cac250e1229b9e64abea7fc86aef (ls-remote), ready for stream 1. The named-check-at-bar work (check-link-latency.vs, suite 74/0) was never committed when the 5:45 PM reply arrived, so it stays local and unpushed, per the reply.
+Evidence: git ls-remote origin claude/bazel-linker-latency → 5c9add08ae; final gate on fc115f69 (4:06 PM ET) 80/80 right, p95 152.3 ms, max 180.9 ms → GREEN.
+Next: eve-release takes item 11 install/reload on claude/bazel-w6-reload. The brief arrives as the follow-up to the 5:45 PM reply.
+Blocked: none.
