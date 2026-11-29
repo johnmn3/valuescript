@@ -1,7 +1,7 @@
 # Linker latency: per-edit compile + relink (campaign item 10)
 
 Branch `claude/bazel-linker-latency`, cut from `claude/bazel-w3-starlark` @ c3627760. Measured on the box on
-2026-11-29, between 3:26 and 3:28 PM ET. The harness is `toolchain/link-latency.vs`; there is no Python or bash in it.
+2026-11-29, between 3:26 and 3:28 PM ET. The harness is `toolchain/link-latency.vs`; there is no Python or bash in it. Its `time` mode times whole legs, such as the static link.
 
 ## What is measured
 
@@ -76,10 +76,28 @@ Where the time goes in a single edit:
 
 The **relink** is a Var publication. `mini.app/go` is never recompiled, yet it answers each new `stamp` body.
 
-A note on the **static** side (pair production). `probe-pair` takes 360 s and a harvest of one edited core.vs form takes
-22.3 s (prices.tsv). Both are seconds, not milliseconds, so they are not gated here. A builder-image session (records
-only, no install) compiled the same `stamp` edit with a D row of 36.2 ms in each of two edits (an exploratory run of
-`session-start exec`, n = 2, not committed).
+## The static leg: pair production (one run)
+
+The static link is `toolchain/vs-build.vs build <tree> --link <work>`. The tool was compiled with `bin/vs compile`
+and run under `vs-aot --host`. The harness's `time` mode timed it (`runs/static-link.time`, `runs/static-link.out`).
+Times are ET:
+
+| step | ET | s |
+|---|---|---|
+| start to plan: vs-aot's native build of vs-build.wasm (~29 s) plus the records check for the stale set | 3:33:35 to 3:35:19 PM | ~104 |
+| records check: 18634 · stale 0 · doubled 0 | 3:35:19 to 3:36:25 PM | 66 |
+| linkstream plus `toolchain/byform-link`: byform VALID 19,118,325 B, sha f7a16406d0478f27 | 3:36:25 to 3:43:12 PM | 407 |
+| **total** (load 4.9) | | **577.2** |
+
+- The linked byform.wasm hashes to **f7a16406d0478f27, the same sha as the installed builder**, so the static link
+  reproduces the pair.
+- The static leg is seconds-scale, about 4,000× the dynamic edit, so it gets no millisecond gate. Its price-ledger rows
+  are `link` 533 s and `probe-pair` 360 s.
+- There was one run, not three. Each run takes ~10 minutes of all 8 CPUs on a shared box.
+- The harvest leg (session-start harvest of one edited form) was not re-measured. Its ledger figure is 22.3 s for one
+  core.vs form.
+- A builder-image session compiles the miniature's `stamp` edit to records (records only, no install) with a D row of
+  36.2 ms (an exploratory `session-start exec` run, n = 2, not committed).
 
 ## Proposed gate
 

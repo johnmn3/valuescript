@@ -30,7 +30,10 @@
    <root>/src/vs/kernel/wasm/valuescript-dev.wasm, its .symtab beside it) · --cwasm <path> (default <work>/dev.cwasm: the
    embedder's compiled image, made on first use) · --n <edits per case> (default 40) · --p95-ms (default 250: the gate this file proposes, docs/linker-latency/REPORT.md) ·
    --max-ms (default 1000, prices.tsv t-edit's bar) · --cases <a,b> (default mini,pathlast) · --tsv <path> (one row
-   per edit). Exit 0 GREEN · 1 RED or refused · 2 usage." {:vs/lang true}
+   per edit). Exit 0 GREEN · 1 RED or refused · 2 usage.
+
+   link-latency time --runs <k> --label <l> [--cwd <dir>] [--log <prefix>] -- <argv…> times a leg that is not a session
+   request — the static link (`bin/vs build --link <work>`), a harvest — whole, k runs: LL-TIME rows, LL-TIME-STAT." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
@@ -45,7 +48,7 @@
 
 (defn- now-us [] (quot (System/nanoTime) 1000))
 
-(def value-opts #{"root" "embed" "work" "image" "cwasm" "n" "p95-ms" "max-ms" "cases" "tsv"})
+(def value-opts #{"root" "embed" "work" "image" "cwasm" "n" "p95-ms" "max-ms" "cases" "tsv" "runs" "label" "cwd" "log"})
 
 (defn- parse-args [args]
   (loop [a (seq args) o {}]
@@ -185,6 +188,33 @@
         key (str/trim (slurp-or (str (subs image 0 (- (count image) 5)) ".key") "-"))]
     (str "LL-MACHINE host " host " · cpus " cpus " · " model " · mem " mem " · load " load " · dev image " image " key " key)))
 
+;; ── time: a leg that is not a session request (the static link, a harvest), timed whole ─────────────────────────
+(defn- time-mode
+  "time --runs <k> --label <l> [--cwd <dir>] [--log <prefix>] -- <argv…>: runs argv k times (vs.host/proc-run, its
+   stdout and stderr into <prefix>.<i>.out / .err, default /tmp/link-latency-<label>), each timed by this side's
+   monotonic clock: one LL-TIME row a run, then LL-TIME-STAT (ms). Exit 1 when any run's exit is not 0"
+  [args]
+  (let [i (or (first (keep-indexed (fn [j x] (when (= x "--") j)) args)) -1)
+        _ (when (< i 0) (usage))
+        o (or (parse-args (take i args)) (usage))
+        argv (vec (drop (inc i) args))
+        k (uint-opt o "runs" 3)
+        label (or (get o "label") "leg")
+        prefix (or (get o "log") (str "/tmp/link-latency-" label))
+        opts (fn [j] (merge {:in :null :out :file :out-file (str prefix "." j ".out") :err :file :err-file (str prefix "." j ".err")}
+                            (if-let [d (get o "cwd")] {:cwd d} {})))]
+    (when (empty? argv) (usage))
+    (println (machine-line (or (get o "image") "-")))
+    (println (str "LL-CMD link-latency time " (str/join " " args)))
+    (let [rs (mapv (fn [j]
+                     (let [t0 (now-us) r (host/proc-run argv (opts j)) us (- (now-us) t0)]
+                       (println (str "LL-TIME " label " run " j " " (ms us) " ms exit " (:exit r) " (" prefix "." j ".out)"))
+                       {:us us :exit (:exit r)}))
+                   (range 1 (inc k)))
+          t (summary (map :us rs))]
+      (println (str "LL-TIME-STAT " label " n " (:n t) " min " (ms (:min t)) " med " (ms (:med t)) " max " (ms (:max t)) " ms"))
+      (if (every? (fn [r] (= 0 (:exit r))) rs) 0 1))))
+
 ;; ── main ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- main [args]
   (let [o (or (parse-args args) (usage))
@@ -237,7 +267,7 @@
                     " ms (gate <= " p95-ms ") · max " (ms (:max t)) " ms (gate < " max-ms ") -> " (if green "GREEN" "RED")))
       (if green 0 1))))
 
-(let [code (try (main (vec *command-line-args*))
+(let [code (try (let [a (vec *command-line-args*)] (if (= (first a) "time") (time-mode (vec (rest a))) (main a)))
                 (catch Exception e
                   (let [m (ex-message e) x (:exit (ex-data e))]
                     (when (and m (not= m "")) (err m))
