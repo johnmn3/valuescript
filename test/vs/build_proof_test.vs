@@ -9,8 +9,11 @@
    working directory, as the toolchain-wasm suite reads them."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.cap :as cap]
+            [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.build-proof :as proof]))
+
+(b/init-bytes!)
 
 (defn- fixture [f]
   (try (slurp (str "vs/toolchain/fixtures/" f))
@@ -51,7 +54,12 @@
       (is (= [{:module "env" :name "memory" :kind 2 :class :link :caps #{}}] (:imports p)))
       (is (= #{} (:proven p))))))
 
-(defn- u-str [v] (apply str (map (fn [c] (char c)) v)))
+(defn- u-str
+  "the byte string of a vector of byte values (wasm/enc-u's output). Built through vs.toolchain.bytes:
+   (str (char 241)) is two bytes in a VS string, so a LEB128 re-encoded through char corrupts the module —
+   measured: the spliced module's section walk derailed (section sizes overrun the module)."
+  [v]
+  (b/bytes-of-ints v))
 
 (defn- splice-import
   "the module s with one more import entry appended to its import section: module, name, kind 0 (func),
@@ -61,9 +69,11 @@
         sec (first (filter (fn [x] (= 2 (first x))) (:sections m)))
         cstart (nth sec 1) cend (nth sec 2) hdr (nth sec 3)
         cnt (wasm/uleb s cstart)
-        entry (str (char (count module)) module (char (count name)) name (char 0) (char 0))
-        content (str (u-str (wasm/enc-u (+ cnt 1))) (subs s (wasm/leb-end s cstart) cend) entry)]
-    (str (subs s 0 hdr) (char 2) (u-str (wasm/enc-u (count content))) content (subs s cend))))
+        entry (b/join-bytes [(b/byte-str (count module)) module (b/byte-str (count name)) name
+                             (b/byte-str 0) (b/byte-str 0)])
+        content (b/join-bytes [(u-str (wasm/enc-u (+ cnt 1))) (subs s (wasm/leb-end s cstart) cend) entry])]
+    (b/join-bytes [(subs s 0 hdr) (b/byte-str 2) (u-str (wasm/enc-u (count content))) content
+                   (subs s cend)])))
 
 (deftest unknown-import-fails
   (let [s (fixture "hello.wasm")
