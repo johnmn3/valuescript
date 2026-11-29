@@ -1,9 +1,8 @@
 (ns build-engine-test
   "W2-B gate suite for vs.build-engine (IMPL-PLAN §3.4 steps 1–3): the graph atom, dirty-set and pruning, the
    action plan and the Bazel-shaped action log. The pruning test is exact: edit a leaf form, the plan contains
-   only its unit + true dependents. Synthetic graphs live here. The miniature fixture's VS leg (test-fixtures/build/,
-   plan §4.2) is not in the tree at db4f8f98 and is not asserted until that fixture lands. Light prep: this file
-   is scaffolding; the wasmtime vs-test run waits until the Wave-1 hold lifts."
+   only its unit + true dependents. Synthetic graphs live here. The miniature fixture's VS leg lives under
+   test-fixtures/build/ (plan §4.2) and is asserted in deftest miniature-vs-leg."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]))
 
@@ -100,12 +99,14 @@
       (is (= :A (last (get-in r [:plan :units])))))))
 
 (deftest action-plan-and-log
-  (testing "a plan entry carries key-inputs for W1-B and leaves :key nil until that namespace lands"
+  (testing "a plan entry carries key-inputs and a local stand-in :key (seam :local until W1-B is composed)"
     (let [g  (chain)
           r  (eng/edit g #{:C} {"c.vs" "src-C1"} {:C "dig-C1" :B "dig-B1" :A "dig-A1"})
           a  (first (get-in r [:plan :actions]))]
       (is (= :C (:unit a)))
-      (is (nil? (:key a)))
+      (is (string? (:key a)))
+      (is (= 64 (count (:key a))))
+      (is (= :local (:key-seam a)))
       (is (= :vs (get-in a [:key-inputs :sister])))
       (is (= :ns (get-in a [:key-inputs :unit])))
       (is (= "dig-C1" (get-in a [:key-inputs :digest])))))
@@ -116,3 +117,35 @@
           e  (last (:log g2))]
       (is (= [] (:log (:graph r))))
       (is (= {:label :C :key nil :tier 2 :outcome :built :ms 12} e)))))
+
+(defn miniature-graph
+  "the miniature's VS-leg unit graph (plan §4.2): mini.app (VS-only) depends on mini.core (the .cljc library).
+   mini.unused is an unrelated VS unit in the same fixture. Java/Python/Go legs are present in the fixture
+   tree and are not units of this VS-leg plan."
+  []
+  (-> (eng/empty-graph)
+      (eng/add-unit 'mini.core :ns)
+      (eng/add-unit 'mini.app :ns)
+      (eng/add-unit 'mini.unused :ns)
+      (eng/add-dep 'mini.app 'mini.core)
+      (eng/set-digest 'mini.core "core-0")
+      (eng/set-digest 'mini.app "app-0")
+      (eng/set-digest 'mini.unused "unused-0")))
+
+(deftest miniature-vs-leg
+  (testing "edit the leaf form in mini.core: the plan is exactly mini.core plus mini.app, not mini.unused"
+    (let [g  (miniature-graph)
+          r  (eng/edit g #{'mini.core} {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
+                       {'mini.core "core-1" 'mini.app "app-1"})
+          ids (set (get-in r [:plan :units]))]
+      (is (= #{'mini.core 'mini.app} ids))
+      (is (= ['mini.core 'mini.app] (get-in r [:plan :units])))
+      (is (not (contains? ids 'mini.unused)))))
+  (testing "edit mini.core with an unchanged digest: only that unit is planned"
+    (let [g  (miniature-graph)
+          r  (eng/edit g #{'mini.core} {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-0"}
+                       {'mini.core "core-0"})
+          ids (set (get-in r [:plan :units]))]
+      (is (= #{'mini.core} ids))
+      (is (not (contains? ids 'mini.app)))
+      (is (not (contains? ids 'mini.unused))))))

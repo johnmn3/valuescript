@@ -75,8 +75,15 @@
 
    BASE. Cut from claude/zealous-lamport-t99phl @ db4f8f98266c59265d7457b0a956b46f9ab2db7c. Brief step zero named
    f739af1e; README and the coordinator supersede that. Discriminator: db4f8f98 is the docs-only C7-STATUS.md
-   change, parent f739af1e."
-  {:vs/lang true})
+   change, parent f739af1e.
+
+   SEAMS (W1-A / W1-B). Those namespaces may land on other branches; this file does not require them, so the
+   suite loads on this branch alone. local-unit-digest and local-action-key take the same maps as
+   vs.toolchain.build-keys/unit-digest and action-key. Their encoding is a temporary stand-in (sha256 of pr-str
+   of a sorted map), not §3.3 canonical EDN. Swap the bodies for the W1-B calls at compose time — the map
+   shapes do not change. :key-seam is :local until that swap."
+  {:vs/lang true}
+  (:require [vs.toolchain.sha256 :as sha256]))
 
 ;; ── graph ────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -87,6 +94,30 @@
   [k]
   (let [k (if (nil? k) :ns k)]
     (if (contains? unit-kinds k) k :invalid)))
+
+;; ── W1-B seams (swap bodies at compose; keep the map shapes) ───────────────────────────────────────────────
+
+(defn local-unit-digest
+  "stand-in for vs.toolchain.build-keys/unit-digest. Input {:unit :sister :records :srcs}.
+   Not the §3.3 canonical EDN key — sha256 of pr-str of the sorted member map."
+  [{:keys [unit sister records srcs]}]
+  (sha256/hex (pr-str {:unit (or unit :ns)
+                       :sister (or sister :vs)
+                       :records (vec (sort (or records [])))
+                       :srcs (vec (sort (or srcs [])))})))
+
+(defn local-action-key
+  "stand-in for vs.toolchain.build-keys/action-key. Input {:rule :tool :cmd :env :inputs :sister :unit :grant}.
+   Not the §3.3 canonical EDN key — sha256 of pr-str of the sorted-inputs map."
+  [{:keys [rule tool cmd env inputs sister unit grant]}]
+  (sha256/hex (pr-str {:rule rule
+                       :tool tool
+                       :cmd (vec (or cmd []))
+                       :env (into {} (or env {}))
+                       :inputs (vec (sort (or inputs [])))
+                       :sister sister
+                       :unit unit
+                       :grant grant})))
 
 (defn empty-graph
   "the session graph with every map and the log empty"
@@ -140,13 +171,21 @@
 
 ;; ── var graph → unit graph (DP-1's derivation) ───────────────────────────────────────────────────────────────
 
+(defn- slash-i
+  "the index of the first / in s, or -1"
+  [s]
+  (loop [i 0]
+    (cond (>= i (count s)) -1
+          (= (.charCodeAt s i) 47) i
+          :else (recur (inc i)))))
+
 (defn ns-of
   "the namespace of a var-id: the keyword or symbol namespace, or the string before the first /; else the id itself"
   [v]
   (cond
     (keyword? v) (if (namespace v) (keyword (namespace v)) v)
     (symbol? v)  (if (namespace v) (symbol (namespace v)) v)
-    (string? v)  (let [i (.indexOf v "/")] (if (neg? i) v (subs v 0 i)))
+    (string? v)  (let [i (slash-i v)] (if (neg? i) v (subs v 0 i)))
     :else        v))
 
 (defn derive-unit-graph
@@ -191,9 +230,9 @@
    A cycle is broken by emitting the remaining ids in the order they became blocked, so a plan is never dropped."
   [g ids]
   (let [want (set ids)
-        deps (fn [id] (filter want (or (get (:deps g) id) #{})))]
+        deps (fn [id] (filter (fn [d] (contains? want d)) (or (get (:deps g) id) #{})))]
     (loop [remain want
-           ready  (vec (filter (fn [id] (empty? (filter remain (deps id)))) remain))
+           ready  (vec (filter (fn [id] (empty? (filter (fn [d] (contains? remain d)) (deps id)))) remain))
            out    []]
       (if (empty? ready)
         (if (empty? remain) out (into out remain))
@@ -203,7 +242,7 @@
               out*   (conj out id)
               unlocked (filter (fn [d]
                                  (and (contains? rem* d)
-                                      (empty? (filter rem* (deps d)))
+                                      (empty? (filter (fn [x] (contains? rem* x)) (deps d)))
                                       (not (some (fn [x] (= x d)) ready*))))
                                (or (get (:dependents g) id) #{}))]
           (recur rem* (into ready* unlocked) out*))))))
@@ -255,13 +294,15 @@
      :digest (:digest u)}))
 
 (defn plan-entry
-  "one planned action for unit id (no execution)"
+  "one planned action for unit id (no execution). :key is the local stand-in until W1-B is composed."
   [g id]
-  (let [u (get (:units g) id)]
+  (let [u  (get (:units g) id)
+        ki (key-inputs g id)]
     {:label (or (:label u) id)
      :unit  id
-     :key   nil
-     :key-inputs (key-inputs g id)
+     :key   (local-action-key ki)
+     :key-seam :local
+     :key-inputs ki
      :deps  (vec (or (get (:deps g) id) #{}))}))
 
 (defn plan
