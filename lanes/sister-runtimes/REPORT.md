@@ -15,6 +15,15 @@ Coordinator 9:15 PM ET reply in force: base on `claude/zealous-lamport-t99phl` @
 
 
 
+
+## 2026-11-29 1:53 PM ET — CLOSE-OUT item 5: venue job requests W3-D-2/3/4 filed
+
+CLOSE-OUT PLAN (Toby, 17 items) is in force. Item 5, as routed on toby/coordinator-updates (1:50 PM ET): `item 5 → cohost (file W3-D-2/3/4, you run them on J)`. The 2:05 PM ET mailbox delivery asks that each request be staged at a pinned commit with command, expected output, and receipt fields (wall, load, size, sha256, smoke). Final fileable requests are in `job-requests/W3-D-{2-wasm-cpython,3-glojure,4-teavm}.md`. W3-D-2 is marked FILED and supersedes the 7:11 AM ET queued-next filing (mailbox a5e358f471). Pins re-verified 1:53 PM ET with git ls-remote (valuescript integration `9f2bdd2a267590bb09e562c0b310baa91ca47ce8`, glojure v0.7.22 peeled `28890e905f38cb8f136e681b920b09abbc5ba1f2`, atom.broker `lane-m/teavm-c1-j6` `8023e82aecacd98294399a468c15c6644a58dce9`). Box rehearsals are already recorded above and are references only, not venue proof. No binaries were committed.
+
+## 2026-11-29 12:42 PM ET — W3-D-1 VENUE RESULT (posted on toby/coordinator-updates; not previously recorded here)
+
+Found 2026-11-29 1:51 PM ET while reading the CLOSE-OUT PLAN on `toby/coordinator-updates` (commit `ed8467656a90e6788415e75da68e289a618db75d`). Coordinator reply 12:42 PM ET, quoted (numbers not invented): W3-D-1 RESULT (endive vs-interp, venue J), ran under John's explicit go-ahead (12:41 PM ET) from pin spike/chicory-selfhost `c73d7fe773d1354953ec681ee9e0d90331bcfbc7`. WALL-SEC 15 (load 0.19 → 0.50; cc 14.2.0; java/javac OpenJDK 21.0.9). Artifact: vs-interp 194,576 bytes, sha256 `1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943`. SMOKE-EXIT 64; the `usage: vs-interp` line matched. The box rehearsal was 178,720 bytes / `fa70c33e…573f56`; the venue artifact is 15,856 bytes larger with a different digest and identical smoke behavior — not byte-reproducible across toolchains. Full log (on J): `/home/john/j/w3d1-endive-job/venue-run.log`; report: `lanes/venue-bazel/W3D1-REPORT.md`. The venue binary is not in this tree.
+
 ## 2026-11-29 12:37 PM ET — endive fetch-proof REHEARSAL on the box (NOT venue proof)
 
 Followed `fetch-proof/PLAN.md` after the four box rehearsals. The endive rehearsal artifact (sha256 `fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56`, 178720 bytes) was placed at `cas-standin/cas/<D>` on disk only — the blob was not committed.

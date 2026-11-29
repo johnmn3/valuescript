@@ -40,5 +40,17 @@
                :smoke-exit 64
                :no-sources-in-proof true
                :no-cc-or-aot-build true}
+ :venue-receipt {:kind "venue"
+                 :venue "J"
+                 :source "Coordinator reply — 2026-11-29 12:42 PM ET on toby/coordinator-updates @ ed8467656a90e6788415e75da68e289a618db75d"
+                 :pin "spike/chicory-selfhost c73d7fe773d1354953ec681ee9e0d90331bcfbc7"
+                 :wall-s 15
+                 :loadavg {:start "0.19" :end "0.50"}
+                 :tools "cc 14.2.0; java/javac OpenJDK 21.0.9"
+                 :artifact {:path "spike/chicory-selfhost/aot/out/vs-interp"
+                            :size-bytes 194576
+                            :sha256 "1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943"}
+                 :smoke {:exit 64 :result "usage: vs-interp line matched"}
+                 :note "venue digest differs from box rehearsal fa70c33e…573f56 (178720 bytes); not byte-reproducible across toolchains; binary not in git"}
  :trust-tier :team/local
- :note "rehearsal / box only; do not treat sha256 as a venue CAS digest; blob not committed"}
+ :note "box rehearsal sha256 is not the venue digest; venue receipt is in :venue-receipt; rehearsal blob not committed"}
