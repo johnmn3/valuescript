@@ -796,3 +796,19 @@ Moved: none. No new coordinator reply since 5:45 PM ET. bazel-grok/eve-release 6
 Evidence: git ls-remote origin refs/heads/claude/bazel-w6-reload → (empty); df -i /workspace → 100% inodes used (63114 free), df -h 94% (7.4G free)
 Next: cut claude/bazel-w6-reload from ae99ee3df7 + merge claude/bazel-cap-p1, read IMPL-PLAN.md §5 Wave 6 row, write the reload-mode config switch and its two-behaviour tests.
 Blocked: none (note: box /workspace is out of inodes; a full-tree checkout failed with ENOSPC, so this entry was made from a sparse checkout)
+## eve-release — 5:58 PM ET — item 11 (Wave 6 prep: install/reload): branch cut
+Lane: item 11 install/reload (W6-A prep). PREP only: no wave gate claimed, nothing landed.
+Gate: W6-A prep (IMPL-PLAN §5 Wave 6 / §3.4). Install changed records into the running image and reload their dependents, with the :reload default (DP-3: :wait-crossing vs :proceed-stale, John's call) as a config switch and both behaviours tested; the item-10 bar must not regress · not done
+Moved:
+- claude/bazel-w6-reload @ 06e6ed3da8fa2c411107ad1362cb2279d14540ea (ls-remote), cut from integration ae99ee3df7.
+  - claude/bazel-cap-p1 @ 21d4afd34c merges in as a fast-forward: integration is its base.
+  - First commit 06e6ed3d regenerates for cap-p1's new namespaces.
+- Side items:
+  - claude/bazel-linker-gate-at-bar @ f9aa1638 (ls-remote): the named gate check-link-latency.vs at John's bar, suite 74/0. It is a separate branch; claude/bazel-linker-latency stays at 5c9add08 for stream 1.
+  - claude/bazel-cap-p1 has moved on to 0efe6d33 (a docs commit); not merged here.
+Evidence:
+- Finding: cap-p1 @ 21d4afd34c fails the merged-tree freshness check: "check-build-gen-fresh: FAIL build/targets.edn differs…" and stale bazel/gen/{gen.manifest,keys.edn,src/vs/host/BUILD.bazel}. check-key-table reads "FAIL generator = engine B 518/524" (DIFF //src/vs:vs.cap).
+- After regeneration (06e6ed3d): freshness PASS on both halves, key table 524/524, records check (compiled wasm) 18634 · stale 0 · doubled 0.
+- Suite: running.
+Next: build_install.vs, install/reload on the fast loop with a :reload switch, then measure with the item-10 harness.
+Blocked: none.
