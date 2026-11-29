@@ -11,9 +11,9 @@
 ;;
 ;; The :steps below are the one leaf edit that produces the contracted
 ;; EXPECTED action log (test/vs/build/EXPECTED-action-log.txt): plan
-;; [mini.core mini.app], keys 04ffeab2… / 54dd4395…, mini.unused absent.
+;; [mini.core mini.app], keys 54dd4395… / 82f95ed6…, mini.unused absent.
 ;; Those keys are the vs.build-engine (W2-B) keys for this unit graph
-;; (told digests core-1 / app-1, nil :rule/:tool/:cmd). The reference
+;; (told digests core-1 / app-1, nil :rule/:tool/:cmd; the unit's own digest is in :inputs). The reference
 ;; driver in wave2_gate_test.vs applies :steps through vs.build-engine
 ;; so the harness is green today.
 ;;

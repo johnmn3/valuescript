@@ -27,7 +27,8 @@
    branch does not merge or edit W2-C sources; the hook is not required here.
 
    The EXPECTED keys are the published W2-B engine keys for this graph
-   (mini.core 04ffeab2…, mini.app 54dd4395…). New namespace: no records."
+   (mini.core 54dd4395…, mini.app 82f95ed6…, after key-inputs included the unit's own digest).
+   New namespace: no records."
   {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
@@ -138,8 +139,8 @@
       (is (= 2 (count parsed-exp)))
       (is (= 'mini.core (:label (nth parsed1 0))))
       (is (= 'mini.app (:label (nth parsed1 1))))
-      (is (= "04ffeab2833e91404dcccc337a5d8accbdda554e353adbe921e63b35c0c55fd7" (:key (nth parsed1 0))))
-      (is (= "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb" (:key (nth parsed1 1))))
+      (is (= "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb" (:key (nth parsed1 0))))
+      (is (= "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0" (:key (nth parsed1 1))))
       (is (not (some (fn [e] (= 'mini.unused (:label e))) parsed1)))
       (is (not (clojure.string/includes? expected "mini.unused"))))
     (testing "run 2 is all cache hits, asserted by parsing the log, not internal state"
@@ -149,4 +150,16 @@
       (is (every? (fn [e] (= :hit (:outcome e))) parsed2))
       (is (every? (fn [e] (or (= 1 (:tier e)) (= 2 (:tier e)))) parsed2))
       (is (not (some (fn [e] (= 'mini.unused (:label e))) parsed2)))
-      (is (not (some (fn [e] (= :built (:outcome e))) parsed2))))))
+      (is (not (some (fn [e] (= :built (:outcome e))) parsed2))))
+    (testing "the leaf's own digest reaches its key: the same edit told core-2 re-keys mini.core and mini.app"
+      (let [s (load-script)
+            step (assoc-in (first (:steps s)) [:digests 'mini.core] "core-2")
+            s2 (assoc s :steps [step])
+            g0 (assoc (graph-from-script s2) :cas (cas/disk-tier (str cas-root "-d2")))
+            g2 (reduce apply-step g0 (:steps s2))
+            k1 (mapv :key (:log1 r))
+            k2 (mapv :key (:log g2))]
+        (rm-rf! (str cas-root "-d2"))
+        (is (= 2 (count k2)))
+        (is (not= (nth k1 0) (nth k2 0)))
+        (is (not= (nth k1 1) (nth k2 1)))))))
