@@ -3547,3 +3547,10 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.04 at first check.
+
+## UPDATE — 2026-11-29 11:10 ET — toby
+## Bazel build-out
+Moved: Wave 2 collation part 2 LANDED — W2-C session integration merged onto integration; Wave 2 is fully landed (CAS + engine in part 1, session in part 2). Gate verified firsthand before merging: session.vs byte-identical to integration (build-agnostic; hooks in the toolchain-side session hook), REPL proof 24 passed 0 failed (7 built, 7 tier-2 hits, 7 tier-3 hits, same keys), engine-fix discriminator verified both sides (135/0 with the fix, 134/1 without — the failure is a diverged action read as a hit), records compiled route 18,634 definitions · stale 0 · doubled 0. Merged-tree gates all green: records clean, build-lock PASS, suites zero-failed (registry 206, keys 49, model 51, generator 26, proof 19, CAS 153, engine 135, REPL 24, gate 19, session 25, hook 32, and the rest of the session set; session_wide_core_call 10/0 run on J on an identical merged tree after its hatch compile was killed by the toolchain price guard). W2-C is reported landed once here and drops from open work. Wave 3 is unblocked: W3-B comes forward onto the new integration tip.
+Running: W3-B Starlark generator — no commit since 08:28 ET, gate unmet.
+Next: verification pass over the session branch's post-gate commits (tier-contract + core select-keys fix) before any further landing; W3-B to its generated-tree gate.
+Blocked: none.
