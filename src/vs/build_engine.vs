@@ -475,21 +475,29 @@
    dependency units' stored digest strings, in unit-id sort order (sort the ids, then take each
    digest), then the unit's own digest when it has one. §3.3's :inputs are the action's unit
    digests: without the unit's own, a dep-free edit keeps the same key (a stale hit). The own
-   digest is not a separate :digest field of this map; it lives in :inputs and on the graph unit."
+   digest is not a separate :digest field of this map; it lives in :inputs and on the graph unit.
+   :rule :tool :cmd :env :grant are the unit's action fields (set-action), nil until set — so the
+   plan's :key is the key of the action that executes."
   [g id]
   (let [u    (get (:units g) id)
         kind (or (:kind u) :ns)
         dep-ids (sort (or (get (:deps g) id) #{}))
         ins  (mapv (fn [d] (get-in g [:units d :digest])) dep-ids)
         own  (:digest u)]
-    {:rule nil
-     :tool nil
-     :cmd nil
-     :env nil
+    {:rule (:rule u)
+     :tool (:tool u)
+     :cmd (:cmd u)
+     :env (:env u)
      :inputs (if (some? own) (conj ins own) ins)
      :sister (or (:sister u) :vs)
      :unit kind
-     :grant nil}))
+     :grant (:grant u)}))
+
+(defn set-action
+  "graph with unit id's action fields set (§3.3: :rule :tool {:id :digest} :cmd :env :grant) — the executor's
+   (W2-C) description of how the unit's action runs, so key-inputs keys exactly that action"
+  [g id fields]
+  (update-in g [:units id] (fn [u] (merge (or u {:id id :kind :ns}) (select-keys fields [:rule :tool :cmd :env :grant])))))
 
 (defn plan-entry
   "one planned action for unit id (no execution). :key is vs.toolchain.build-keys/action-key."

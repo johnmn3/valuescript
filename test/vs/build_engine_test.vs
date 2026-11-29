@@ -155,9 +155,13 @@
       (is (= 64 (count (first keys)))))))
 
 (defn miniature-graph
-  "the miniature's VS-leg unit graph (plan §4.2): mini.app (VS-only) depends on mini.core (the .cljc library).
-   mini.unused is an unrelated VS unit in the same fixture. Java/Python/Go legs are present in the fixture
-   tree and are not units of this VS-leg plan."
+  "SYNTHETIC unit graph shaped like the miniature's VS leg (plan §4.2): mini.app (VS-only) depends on
+   mini.core (the .cljc library). mini.unused is an unrelated VS unit in the same fixture.
+   Java/Python/Go legs are present in the fixture tree and are not units of this VS-leg plan.
+   Unit digests here are the placeholder strings \"core-0\" / \"app-0\" / \"unused-0\", not
+   unit-digest of the real file bytes. Tests that use \"core-1\" / \"app-1\" with nil
+   :rule/:tool/:cmd produce keys 54dd4395… / 82f95ed6… — those are not the real-fixture keys
+   (mini.core 685f3ee9…, mini.app 4df24fa7…, which also require the VS-leg set-action fields)."
   []
   (-> (eng/empty-graph)
       (eng/add-unit 'mini.core :ns)
@@ -279,7 +283,7 @@
       (rm-rf! cas-root))))
 
 (deftest leaf-edit-rekeys-self-and-dependents
-  (testing "two different leaf contents give different keys for the leaf and for each dependent"
+  (testing "SYNTHETIC placeholders core-1/app-1 (nil :rule/:tool/:cmd), not the real-fixture keys: two different leaf digests give different keys for the leaf and for each dependent"
     (let [plan-keys (fn [core-d app-d]
                       (let [r (eng/edit (miniature-graph) #{'mini.core}
                                         {"test-fixtures/build/mini/src/mini/core.cljc" "core-src"}
