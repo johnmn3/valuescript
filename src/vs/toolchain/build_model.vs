@@ -1,0 +1,511 @@
+(ns vs.toolchain.build-model
+  "vs.toolchain.build-model — the build model (Bazel build-out W1-A; IMPL-PLAN §3.1, §3.2):
+   the reader + schema validator for bazel.vs.edn, and the read/write for bazel.lock.edn.
+
+   bazel.vs.edn is the project's build description. Its top level is a CLOSED key set —
+   an unknown top-level key is an error, because a silently ignored key is a build that
+   does not mean what its author wrote. Validation (validate) throws ex-info whose
+   ex-data :type names the violation class:
+
+     :build-model/not-a-map           the top level is not a map
+     :build-model/unknown-key         a top-level key outside the §3.1 schema
+     :build-model/bad-version         :bazel/version missing or not 1
+     :build-model/bad-module          :module missing, not a map, or :name/:version not strings
+     :build-model/bad-deps            :deps not a map of known ecosystems to vectors of strings
+     :build-model/bad-sister          :sisters not a map, or an entry not a map carrying :runtime
+     :build-model/bad-cache           :cache not a map of :remote/:instance strings
+     :build-model/bad-paths           :paths not a vector of strings (§3.1 amendment: :paths IS
+                                      a known top-level key — W1-C's generator consumes it)
+     :build-model/bad-reload          :reload not a map of keyword policies
+     :build-model/bad-target          a :targets entry not a map carrying :label, or its
+                                      :deps not a sequence
+     :build-model/bad-label           a label string that does not parse (parse-label)
+     :build-model/bad-unit            :unit outside #{:ns :record :lib}
+     :build-model/bad-kind            :kind outside #{:library :program} (W4-D, D2)
+     :build-model/over-budget         (check-analysis-budgets!) a library's inferred set past its budget
+     :build-model/no-budget           (check-analysis-budgets!) a library leg with capabilities and no budget
+     :build-model/bad-caps            :caps neither a set of strings nor a per-sister map
+                                      of sets of strings
+     :build-model/unknown-capability  a :caps name absent from vs.cap/capabilities — the
+                                      registry is the single vocabulary (§3.1)
+     :build-model/unresolved-dep      with {:labels …} supplied: a target :deps edge naming
+                                      a label outside the known (generated ∪ override) set
+     :build-model/bad-lock            a bazel.lock.edn that is not a map or carries a
+                                      top-level key outside §3.2 (read-lock)
+
+   bazel.lock.edn is the resolved companion (§3.2): {:resolved … :targets … :caps …
+   :generated-digest …}. Its canonical text comes from the minimal canonical printer
+   below (render-edn): map keys and set members sorted by their printed form, so
+   write → read → write is byte-identical.
+
+   SEAM (named, W1-A): render-edn is the MINIMAL canonical printer. The canonical EDN
+   encoding of record is W1-B's build-keys encoding (IMPL-PLAN §3.3); when that lands,
+   render-edn is replaced by it and the lockfile's byte layout may change once, at that
+   landing. Until then the contract is the round-trip: lock->text ∘ read-lock ∘
+   lock->text is the identity on text."
+  {:vs/lang true}
+  (:require [clojure.string :as str]
+            [vs.cap :as cap]
+            [vs.toolchain.sha256 :as sha]))
+
+;; ── errors ──────────────────────────────────────────────────────────────────────────────────
+
+(defn- fail
+  "Throw the violation as ex-info with the class in ex-data :type."
+  [type msg data]
+  (throw (ex-info (str "build-model: " msg) (assoc data :type type))))
+
+;; ── labels ──────────────────────────────────────────────────────────────────────────────────
+
+(def ^:private segment-re #"[A-Za-z0-9_.\-]+")
+
+(defn- valid-segment? [s]
+  (and (string? s) (not (empty? s)) (not= s ".") (not= s "..")
+       (boolean (re-matches segment-re s))))
+
+(defn parse-label
+  "Parse a Bazel label — [@repo]//package[:name] — into {:repo <string|nil>
+   :package <string> :name <string> :label <the input>}. A missing :name defaults
+   to the package's last segment. Anything outside the grammar is
+   :build-model/bad-label."
+  [s]
+  (when-not (string? s)
+    (fail :build-model/bad-label (str "label is not a string: " (pr-str s)) {:label s}))
+  (let [[repo rest]
+        (if (str/starts-with? s "@")
+          (let [i (str/index-of s "//")]
+            (when-not (and i (> i 1) (valid-segment? (subs s 1 i)))
+              (fail :build-model/bad-label (str "bad repository prefix in label: " s) {:label s}))
+            [(subs s 1 i) (subs s i)])
+          [nil s])]
+    (when-not (str/starts-with? rest "//")
+      (fail :build-model/bad-label (str "label does not start with //: " s) {:label s}))
+    (let [body (subs rest 2)
+          ci (str/index-of body ":")
+          pkg (if ci (subs body 0 ci) body)
+          name (if ci (subs body (inc ci)) nil)
+          segments (if (empty? pkg) [] (str/split pkg #"/"))]
+      (when-not (every? valid-segment? segments)
+        (fail :build-model/bad-label (str "bad package in label: " s) {:label s}))
+      (when (and ci (or (empty? name) (str/includes? name "/") (str/includes? name ":")))
+        (fail :build-model/bad-label (str "bad target name in label: " s) {:label s}))
+      (when (and (not ci) (empty? segments))
+        (fail :build-model/bad-label (str "label names no target: " s) {:label s}))
+      {:repo repo
+       :package pkg
+       :name (or name (last segments))
+       :label s})))
+
+(defn label?
+  "True when s parses as a label."
+  [s]
+  (try (parse-label s) true (catch Exception _ false)))
+
+;; ── the bazel.vs.edn schema (§3.1) ──────────────────────────────────────────────────────────
+
+(def known-keys
+  "The closed top-level key set of bazel.vs.edn (§3.1, with :paths per the W1-A ruling:
+   W1-C's landed generator consumes :paths, so the validator accepts it)."
+  #{:bazel/version :module :deps :sisters :targets :cache :reload :paths})
+
+(def units "The :unit granularity dial (§3.1, §3.3)." #{:ns :record :lib})
+
+(def ecosystems "The :deps ecosystems (§3.1)." #{:maven :pip :go :npm})
+
+(def target-kinds
+  "A target override's :kind (W4-D, D2): a :library (the default) hard-errors over budget at analysis and
+   again at packaging; a :program takes the lockfile gate instead (its :caps in bazel.lock.edn may not widen
+   past its declared budget)."
+  #{:library :program})
+
+(defn- check-cap-names
+  [names where]
+  (doseq [n names]
+    (when-not (contains? cap/capabilities n)
+      (fail :build-model/unknown-capability
+            (str "unknown capability " (pr-str n) " in " where
+                 " — the vs.cap registry is the single vocabulary")
+            {:capability n :where where}))))
+
+(defn- check-caps
+  "A :caps value is a flat set of registry names, or a per-sister map
+   {sister-kw #{name …}} (§3.1's per-sister budget maps)."
+  [caps where]
+  (cond
+    (set? caps)
+    (do (when-not (every? string? caps)
+          (fail :build-model/bad-caps (str ":caps in " where " is not a set of strings")
+                {:caps caps :where where}))
+        (check-cap-names caps where))
+
+    (map? caps)
+    (doseq [[sister names] caps]
+      (when-not (keyword? sister)
+        (fail :build-model/bad-caps (str ":caps in " where " is keyed by a non-keyword: "
+                                          (pr-str sister))
+              {:caps caps :where where}))
+      (when-not (and (set? names) (every? string? names))
+        (fail :build-model/bad-caps (str ":caps budget for " sister " in " where
+                                          " is not a set of strings")
+              {:caps caps :where where}))
+      (check-cap-names names (str where " " sister)))
+
+    :else
+    (fail :build-model/bad-caps (str ":caps in " where " is neither a set nor a per-sister map")
+          {:caps caps :where where})))
+
+(defn- check-target
+  [t labels]
+  (when-not (map? t)
+    (fail :build-model/bad-target (str "target override is not a map: " (pr-str t)) {:target t}))
+  (when-not (contains? t :label)
+    (fail :build-model/bad-target (str "target override carries no :label: " (pr-str t)) {:target t}))
+  (parse-label (:label t))
+  (when (and (contains? t :unit) (not (contains? units (:unit t))))
+    (fail :build-model/bad-unit (str ":unit of " (:label t) " is " (pr-str (:unit t))
+                                     " — expected one of :ns :record :lib")
+          {:target t :unit (:unit t)}))
+  (when (and (contains? t :kind) (not (contains? target-kinds (:kind t))))
+    (fail :build-model/bad-kind (str ":kind of " (:label t) " is " (pr-str (:kind t))
+                                     " — expected :library or :program (D2: the two budget shapes)")
+          {:target t :kind (:kind t)}))
+  (when (contains? t :caps)
+    (check-caps (:caps t) (str "target " (:label t))))
+  (when (contains? t :deps)
+    (when-not (sequential? (:deps t))
+      (fail :build-model/bad-target (str ":deps of " (:label t) " is not a sequence")
+            {:target t}))
+    (doseq [d (:deps t)]
+      (parse-label d)
+      (when (and labels (not (contains? labels d)))
+        (fail :build-model/unresolved-dep
+              (str "target " (:label t) " depends on " d
+                   ", which no generated or override target provides")
+              {:target t :dep d}))))
+  t)
+
+(defn validate
+  "Validate a parsed bazel.vs.edn against the §3.1 schema. Returns the config on
+   success; throws ex-info with a :build-model/* :type on the first violation.
+   Opts: {:labels #{<label string> …}} — when supplied, every target :deps edge
+   must name a label in the set (the generated ∪ override labels), else
+   :build-model/unresolved-dep."
+  ([config] (validate config {}))
+  ([config {:keys [labels]}]
+   (when-not (map? config)
+     (fail :build-model/not-a-map (str "bazel.vs.edn is not a map: " (pr-str config)) {:config config}))
+   (doseq [k (keys config)]
+     (when-not (contains? known-keys k)
+       (fail :build-model/unknown-key (str "unknown top-level key " k
+                                           " — the bazel.vs.edn schema is a closed key set")
+             {:key k})))
+   (when-not (= 1 (:bazel/version config))
+     (fail :build-model/bad-version (str ":bazel/version is " (pr-str (:bazel/version config))
+                                         " — this validator speaks version 1")
+           {:version (:bazel/version config)}))
+   (let [m (:module config)]
+     (when-not (and (map? m) (string? (:name m)) (not (empty? (:name m)))
+                    (string? (:version m)) (not (empty? (:version m))))
+       (fail :build-model/bad-module (str ":module must be {:name <string> :version <string>}: "
+                                          (pr-str m))
+             {:module m})))
+   (when (contains? config :deps)
+     (let [d (:deps config)]
+       (when-not (map? d)
+         (fail :build-model/bad-deps (str ":deps is not a map: " (pr-str d)) {:deps d}))
+       (doseq [[eco coords] d]
+         (when-not (contains? ecosystems eco)
+           (fail :build-model/bad-deps (str "unknown ecosystem " eco " in :deps") {:deps d :eco eco}))
+         (when-not (and (vector? coords) (every? string? coords))
+           (fail :build-model/bad-deps (str ":deps " eco " is not a vector of coordinate strings")
+                 {:deps d :eco eco})))))
+   (when (contains? config :sisters)
+     (let [ss (:sisters config)]
+       (when-not (map? ss)
+         (fail :build-model/bad-sister (str ":sisters is not a map: " (pr-str ss)) {:sisters ss}))
+       (doseq [[sister entry] ss]
+         (when-not (keyword? sister)
+           (fail :build-model/bad-sister (str "sister key is not a keyword: " (pr-str sister))
+                 {:sisters ss :sister sister}))
+         (when-not (and (map? entry) (some? (:runtime entry)))
+           (fail :build-model/bad-sister (str "sister " sister
+                                              " must be a map carrying :runtime: " (pr-str entry))
+                 {:sisters ss :sister sister})))))
+   (when (contains? config :cache)
+     (let [c (:cache config)]
+       (when-not (map? c)
+         (fail :build-model/bad-cache (str ":cache is not a map: " (pr-str c)) {:cache c}))
+       (doseq [k (keys c)]
+         (when-not (contains? #{:remote :instance} k)
+           (fail :build-model/bad-cache (str "unknown :cache key " k) {:cache c :key k})))
+       (when (and (contains? c :remote) (not (string? (:remote c))))
+         (fail :build-model/bad-cache ":cache :remote is not a string" {:cache c}))
+       (when (and (contains? c :instance) (not (string? (:instance c))))
+         (fail :build-model/bad-cache ":cache :instance is not a string" {:cache c}))))
+   (when (contains? config :paths)
+     (let [p (:paths config)]
+       (when-not (and (vector? p) (every? string? p))
+         (fail :build-model/bad-paths (str ":paths is not a vector of strings: " (pr-str p))
+               {:paths p}))))
+   (when (contains? config :reload)
+     (let [r (:reload config)]
+       (when-not (map? r)
+         (fail :build-model/bad-reload (str ":reload is not a map: " (pr-str r)) {:reload r}))
+       (doseq [[ns policy] r]
+         (when-not (keyword? policy)
+           (fail :build-model/bad-reload (str ":reload policy for " ns
+                                              " is not a keyword: " (pr-str policy))
+                 {:reload r :ns ns})))))
+   (when (contains? config :targets)
+     (let [ts (:targets config)]
+       (when-not (sequential? ts)
+         (fail :build-model/bad-target (str ":targets is not a sequence of overrides: " (pr-str ts))
+               {:targets ts}))
+       (doseq [t ts] (check-target t labels))))
+   config))
+
+(defn read-config
+  "Parse bazel.vs.edn text (one EDN map) and validate it. Opts as in validate."
+  ([text] (read-config text {}))
+  ([text opts] (validate (read-string text) opts)))
+
+;; ── bazel.lock.edn (§3.2) — the minimal canonical printer ───────────────────────────────────
+;; SEAM (W1-A): this printer is minimal until W1-B's build-keys canonical EDN
+;; encoding lands (§3.3); then it is replaced by that encoding. Its contract
+;; until then is determinism: the same data renders the same bytes in any
+;; process, so a lockfile round-trips byte-identically.
+
+(defn render-edn
+  "Canonical EDN text for data: map entries sorted by their key's printed form,
+   set members sorted by printed form, vectors in order, everything else pr-str."
+  [x]
+  (cond
+    (map? x)
+    (str "{"
+         (str/join " "
+                   (map (fn [e] (str (render-edn (key e)) " " (render-edn (val e))))
+                        (sort-by (fn [e] (pr-str (key e))) x)))
+         "}")
+
+    (set? x)
+    (str "#{" (str/join " " (map render-edn (sort-by pr-str x))) "}")
+
+    (sequential? x)
+    (str "[" (str/join " " (map render-edn x)) "]")
+
+    :else (pr-str x)))
+
+(def lock-keys "The top-level keys of bazel.lock.edn (§3.2)." #{:resolved :targets :caps :generated-digest})
+
+(def lock-header
+  ";; bazel.lock.edn — resolved pins and proven caps (IMPL-PLAN §3.2); generated by\n;; toolchain/build-lock.vs (vs.toolchain.build-model) — do not edit by hand.\n")
+
+(defn read-lock
+  "Parse bazel.lock.edn text into its data (one EDN map; the header comment is
+   skipped by the reader). Structural sanity only — byte truth is lock->text."
+  [text]
+  (let [lock (read-string text)]
+    (when-not (map? lock)
+      (fail :build-model/bad-lock (str "bazel.lock.edn is not a map: " (pr-str lock)) {:lock lock}))
+    (doseq [k (keys lock)]
+      (when-not (contains? lock-keys k)
+        (fail :build-model/bad-lock (str "unknown top-level key " k " in bazel.lock.edn") {:key k})))
+    lock))
+
+(defn lock->text
+  "The canonical file text for a lock map: the header plus render-edn."
+  [lock]
+  (str lock-header (render-edn lock) "\n"))
+
+(defn skeleton-lock
+  "The Wave-1 skeleton lock for a project whose census text is census-text:
+   :resolved and :targets empty (no ecosystem requests to resolve, no unit
+   digests before W1-B's build-keys), :caps the empty map — W4 owns the
+   Layer-2 proven sets that populate it (§3.2) — and :generated-digest the
+   sha256 of the census the skeleton was cut from."
+  [census-text]
+  {:resolved {}
+   :targets {}
+   :caps {}
+   :generated-digest (sha/hex census-text)})
+
+;; ── D2 budgets and the lockfile :caps (W4-D; IMPL-PLAN §3.1, §3.2, §3.6) ────────────────────
+;;
+;; A target's budget is its override's :caps: a flat set (every leg) or a per-sister map
+;; {sister #{…}} (a sister absent from the map declares no budget for that leg). Its kind is
+;; the override's :kind, :library by default. D2, kept as two distinct shapes:
+;;   · a LIBRARY whose Layer-1 inferred set exceeds its budget is a HARD COMPILE ERROR at
+;;     analysis (check-analysis-budgets!, :build-model/over-budget :phase :analysis), and is
+;;     re-checked at Layer 2 by build-proof/check-budget! at packaging;
+;;   · a PROGRAM is never a compile error: its gate is the lockfile — the proven :caps written
+;;     to bazel.lock.edn may not widen past its budget (lock-caps-problems, which
+;;     build-lock verify / caps-diff and check-build-lock run).
+;; Inferred and proven sets share the lockfile's own shape: {label {sister #{name …}}}.
+
+(defn- sorted-strs [xs] (vec (sort (map str xs))))
+
+(defn- by-str [xs] (sort-by str xs))
+
+(defn target-override
+  "the :targets override map for label in config, or nil"
+  [config label]
+  (first (filter (fn [t] (= label (:label t))) (:targets config))))
+
+(defn- program-rule?
+  "a :rule naming a program/binary rule (glojure_program, vs_binary …): the Bazel-side form of the capability
+   plan's program mode (wasi-capability-mapping IMPL-PLAN §4.4)"
+  [rule]
+  (and (some? rule)
+       (let [n (name rule)] (or (str/ends-with? n "_program") (str/ends-with? n "_binary")))))
+
+(defn target-kind
+  "label's D2 kind in config: the override's :kind; else :program when its :rule is a *_program / *_binary
+   rule; else :library (every :paths root is a library root — capability plan §4.4's library mode)"
+  [config label]
+  (let [t (target-override config label)]
+    (or (:kind t) (if (program-rule? (:rule t)) :program :library))))
+
+(defn leg-budget
+  "label's declared budget for leg (a sister keyword) in config, or nil when none is declared"
+  [config label leg]
+  (let [c (:caps (target-override config label))]
+    (cond (set? c) c
+          (map? c) (get c leg)
+          :else nil)))
+
+(defn check-analysis-budgets!
+  "Layer 1 (analysis) budget enforcement over inferred {label {sister #{…}}}: for every LIBRARY leg with a
+   declared budget, inferred ⊆ budget, else the HARD COMPILE ERROR — ex-info :build-model/over-budget with
+   {:phase :analysis :label :leg :capability (first name past the budget) :extra […] :budget […]}.
+   A library leg with a non-empty inferred set and NO declared budget is also a compile error,
+   :build-model/no-budget (capability plan §4.4). Programs are skipped here (their gate is the lockfile).
+   Answers inferred."
+  [config inferred]
+  (doseq [label (by-str (keys inferred))
+          leg (by-str (keys (get inferred label)))]
+    (let [inf (get-in inferred [label leg])
+          b (leg-budget config label leg)]
+      ;; capability plan §4.4: a library with capability-tagged code and NO budget at all is an analyzer error
+      (when (and (nil? b) (seq inf) (not= :program (target-kind config label)))
+        (fail :build-model/no-budget
+              (str "compile error: library " label " leg " leg " infers " (str/join ", " (sorted-strs inf))
+                   " and declares no :caps budget for that leg — D2: a library with capabilities must declare its budget")
+              {:phase :analysis :label label :leg leg :capability (first (sorted-strs inf))
+               :extra (sorted-strs inf) :budget nil}))
+      (when (and (some? b) (not= :program (target-kind config label)))
+        (let [extra (sorted-strs (filter (fn [c] (not (contains? b c))) inf))]
+          (when (seq extra)
+            (fail :build-model/over-budget
+                  (str "compile error: library " label " leg " leg " infers " (str/join ", " extra)
+                       " outside its declared :caps budget " (pr-str (sorted-strs b))
+                       " — D2: a library over budget is a hard compile error")
+                  {:phase :analysis :label label :leg leg :capability (first extra)
+                   :extra extra :budget (sorted-strs b)}))))))
+  inferred)
+
+(defn lock-caps-problems
+  "the lockfile gate over lock-caps {label {sister #{…}}} (bazel.lock.edn's :caps): one problem row per
+   capability that (1) is not a vs.cap registry name — {:problem :unknown-capability}, or (2) sits in a
+   PROGRAM leg past its declared budget — {:problem :program-over-budget} (D2 program shape). Rows are
+   {:label :leg :capability :problem}, sorted. An empty vector is a pass."
+  [config lock-caps]
+  (vec
+   (for [label (by-str (keys lock-caps))
+         leg (by-str (keys (get lock-caps label)))
+         c (sorted-strs (get-in lock-caps [label leg]))
+         :let [b (leg-budget config label leg)
+               problem (cond (not (contains? cap/capabilities c)) :unknown-capability
+                             (and (= :program (target-kind config label)) (some? b)
+                                  (not (contains? b c))) :program-over-budget
+                             :else nil)]
+         :when problem]
+     {:label label :leg leg :capability c :problem problem})))
+
+(defn caps-diff
+  "old vs new lockfile :caps -> {:added [{:label :leg :capability}] :removed […]} (sorted): what a lock
+   change widens and narrows, the census CI reads for the D2 program gate"
+  [old-caps new-caps]
+  (let [rows (fn [a b]
+               (vec (for [label (by-str (keys b))
+                          leg (by-str (keys (get b label)))
+                          c (sorted-strs (get-in b [label leg]))
+                          :when (not (contains? (set (get-in a [label leg])) c))]
+                      {:label label :leg leg :capability c})))]
+    {:added (rows old-caps new-caps) :removed (rows new-caps old-caps)}))
+
+(defn manifest-caps
+  "a packaging proof manifest {label {sister {:proven #{…} :headroom #{…} …}}} -> its lockfile :caps
+   {label {sister #{proven …}}}: the proven set is what ships"
+  [manifest]
+  (into {} (map (fn [[label legs]]
+                  [label (into {} (map (fn [[leg row]] [leg (set (:proven row))]) legs))])
+                manifest)))
+
+(defn lock-with-caps
+  "lock with :caps replaced by the manifest's proven sets and each target's headroom recorded in the lock
+   census, :targets {label {:headroom {sister #{…}}}} (inferred ⊋ proven is headroom, not an error)"
+  [lock manifest]
+  (let [targets (reduce (fn [ts [label legs]]
+                          (assoc-in ts [label :headroom]
+                                    (into {} (map (fn [[leg row]] [leg (set (:headroom row))]) legs))))
+                        (or (:targets lock) {}) manifest)]
+    (assoc lock :caps (manifest-caps manifest) :targets targets)))
+
+(defn lock-manifest-problems
+  "bazel.lock.edn's :caps against the packaging manifest it was written from: one row per label/leg whose
+   lock set differs from the manifest's proven set, or that one side lacks. Rows {:label :leg :problem
+   :caps-mismatch|:missing-in-lock|:missing-in-manifest :lock […] :proven […]}; empty is a pass."
+  [lock manifest]
+  (let [lc (or (:caps lock) {})
+        mc (manifest-caps manifest)
+        labels (by-str (distinct (concat (keys lc) (keys mc))))]
+    (vec (for [label labels
+               leg (by-str (distinct (concat (keys (get lc label)) (keys (get mc label)))))
+               :let [l (get-in lc [label leg]) m (get-in mc [label leg])
+                     problem (cond (nil? l) :missing-in-lock
+                                   (nil? m) :missing-in-manifest
+                                   (not= (set l) (set m)) :caps-mismatch
+                                   :else nil)]
+               :when problem]
+           {:label label :leg leg :problem problem
+            :lock (sorted-strs (or l #{})) :proven (sorted-strs (or m #{}))}))))
+
+(defn verify-lock
+  "check-build-lock's verification, pure over the texts a root carries (nil when the file is absent):
+   {:lock-text bazel.lock.edn · :config-text bazel.vs.edn · :census-text build/census.edn ·
+    :manifest-text caps.proof.edn · :module-digests {rel-path sha256-or-nil}} -> a vector of problem
+   strings, empty on PASS. Checks: (1) the lock is the canonical text of its own data; (2) against sources:
+   :generated-digest is the sha256 of build/census.edn, else of bazel.vs.edn; (3) against the manifest:
+   :caps equals the manifest's proven sets leg for leg, and each manifest module still has its recorded
+   digest; (4) every :caps name is a registry name; (5) D2 program gate: no program leg's :caps widens past
+   its declared budget (each problem names the capability)."
+  [{:keys [lock-text config-text census-text manifest-text module-digests]}]
+  (if (nil? lock-text)
+    ["no bazel.lock.edn"]
+    (let [lock (read-lock lock-text)
+          config (when config-text (read-config config-text))
+          manifest (when manifest-text (read-string manifest-text))
+          source-text (or census-text config-text)
+          src-name (if census-text "build/census.edn" "bazel.vs.edn")]
+      (vec
+       (concat
+        (when-not (= lock-text (lock->text lock))
+          ["bazel.lock.edn is not the canonical text of its data (hand-edited?)"])
+        (when (and source-text (not= (:generated-digest lock) (sha/hex source-text)))
+          [(str ":generated-digest " (:generated-digest lock) " is not the sha256 of " src-name
+                " (" (sha/hex source-text) ")")])
+        (when manifest
+          (concat
+           (map (fn [p] (str "caps " (:label p) " " (:leg p) " " (name (:problem p))
+                             " — lock " (pr-str (:lock p)) " vs proven " (pr-str (:proven p))))
+                (lock-manifest-problems lock manifest))
+           (for [[label legs] (sort-by key manifest)
+                 [leg row] (by-str legs)
+                 :let [have (get module-digests (:module row) ::absent)]
+                 :when (and (not= have ::absent) (some? have) (not= have (:digest row)))]
+             (str "module " (:module row) " of " label " " leg " has digest " have
+                  ", the manifest recorded " (:digest row) " — re-run build-proof --package"))))
+        (map (fn [p] (str (if (= :program-over-budget (:problem p))
+                            (str "D2 program gate: " (:label p) " leg " (:leg p) " :caps widens past its declared budget with " (:capability p))
+                            (str "unknown capability " (:capability p) " in :caps of " (:label p) " " (:leg p)))))
+             (lock-caps-problems (or config {}) (or (:caps lock) {}))))))))

@@ -1,0 +1,7 @@
+{"arguments":["@bazel-out/k8-fastbuild/bin/bazel/gen/src/mini/mini.core.before.params"],"requestId":1}
+{"arguments":["@bazel-out/k8-fastbuild/bin/bazel/gen/src/mini/mini.core.params"],"requestId":2}
+{"arguments":["@bazel-out/k8-fastbuild/bin/bazel/gen/src/mini/mini.unused.params"],"requestId":3}
+{"arguments":["@bazel-out/k8-fastbuild/bin/bazel/gen/src/mini/mini.app.params"],"requestId":4}
+{"arguments":["@bazel-out/k8-fastbuild/bin/bazel/gen/src/mini/mini.core.params"],"requestId":5}
+{"arguments":["@bazel-out/k8-fastbuild/bin/bazel/gen/src/mini/mini.unused.params"],"requestId":6}
+{"arguments":["@bazel-out/k8-fastbuild/bin/bazel/gen/src/mini/mini.app.params"],"requestId":7}

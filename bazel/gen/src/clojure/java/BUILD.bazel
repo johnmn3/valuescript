@@ -1,0 +1,43 @@
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "clojure.java.io",
+    ns = "clojure.java.io",
+    srcs = ["//:src/clojure/java/io.vs"],
+    deps = [
+        "//bazel/gen/src/java/io:java.io.BufferedInputStream",
+        "//bazel/gen/src/java/io:java.io.BufferedOutputStream",
+        "//bazel/gen/src/java/io:java.io.BufferedReader",
+        "//bazel/gen/src/java/io:java.io.BufferedWriter",
+        "//bazel/gen/src/java/io:java.io.ByteArrayInputStream",
+        "//bazel/gen/src/java/io:java.io.CharArrayReader",
+        "//bazel/gen/src/java/io:java.io.File",
+        "//bazel/gen/src/java/io:java.io.FileInputStream",
+        "//bazel/gen/src/java/io:java.io.FileOutputStream",
+        "//bazel/gen/src/java/io:java.io.IOException",
+        "//bazel/gen/src/java/io:java.io.InputStream",
+        "//bazel/gen/src/java/io:java.io.InputStreamReader",
+        "//bazel/gen/src/java/io:java.io.OutputStream",
+        "//bazel/gen/src/java/io:java.io.OutputStreamWriter",
+        "//bazel/gen/src/java/io:java.io.Reader",
+        "//bazel/gen/src/java/io:java.io.StringReader",
+        "//bazel/gen/src/java/io:java.io.StringWriter",
+        "//bazel/gen/src/java/io:java.io.Writer",
+        "//bazel/gen/src/java/net:java.net.MalformedURLException",
+        "//bazel/gen/src/java/net:java.net.URI",
+        "//bazel/gen/src/java/net:java.net.URL",
+        "//bazel/gen/src/java/net:java.net.URLDecoder",
+        "//bazel/gen/src/java/net:java.net.URLEncoder",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
