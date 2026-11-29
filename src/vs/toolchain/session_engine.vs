@@ -86,11 +86,23 @@
           (put-ac! r k d)
           {:tier 2 :out d})))))
 
+(defn- blank-field
+  "row with its k-th space-separated field (from 0) replaced by `_`"
+  [row k]
+  (let [f (s/split-on row 32)] (if (> (count f) k) (apply str (interpose " " (assoc f k "_"))) row)))
+
 (defn output-bytes
-  "an action's output as the CAS keeps it: the session's rows for the request, one a line, the request id field
-   (a row's second word) left as it is — the ids replay with the session"
+  "an action's output as the CAS keeps it: the session's rows for the request, one a line, less what is the clock's —
+   MEASURED (two identical sessions, 2026-11-28, the W2-C fixture): every T row (the request's timing row) differs whole,
+   a V row only in its seventh field and a D row only in its sixth (both µs walls); every other row and field is the
+   same byte for byte. So T rows are dropped and those two fields read `_`; the request id (a row's second word) stays —
+   the ids replay with the session"
   [rows]
-  (apply str (map (fn [r] (str r "\n")) rows)))
+  (apply str (keep (fn [r] (cond (s/starts? r "T ") nil
+                                 (s/starts? r "V ") (str (blank-field r 6) "\n")
+                                 (s/starts? r "D ") (str (blank-field r 5) "\n")
+                                 :else (str r "\n")))
+                   rows)))
 
 (defn record!
   "the action done: its output into the CAS (and its AC entry, on a miss), its log line kept and returned"

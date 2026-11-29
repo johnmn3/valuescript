@@ -34,5 +34,10 @@
       (is (not= (get a 0) (get d 0))))))
 
 (deftest output-bytes
-  (is (= "V 1 a\nD 1\n" (engine/output-bytes ["V 1 a" "D 1"])))
-  (is (= "" (engine/output-bytes []))))
+  (testing "rows a line, the clock's fields out"
+    (is (= "V 7 2803 342 3181 2305 _ -\nP 7 2803 2305 2305 2305 2305 -\nD 7 1 0 2305 _ 3182 -\n"
+           (engine/output-bytes ["V 7 2803 342 3181 2305 5188 -" "T 7 2803 762 35 4400 2305 -"
+                                 "P 7 2803 2305 2305 2305 2305 -" "D 7 1 0 2305 5325 3182 -"])))
+    (is (= (engine/output-bytes ["V 2 1 2 3 4 10425 -" "D 2 1 0 9 73716 3 -"])
+           (engine/output-bytes ["V 2 1 2 3 4 10446 -" "D 2 1 0 9 74839 3 -"])))
+    (is (= "" (engine/output-bytes [])))))
