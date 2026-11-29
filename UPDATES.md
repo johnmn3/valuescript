@@ -3460,3 +3460,10 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.40 at first check.
+
+## UPDATE — 2026-11-29 09:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no lane branch moved since the 08:41 run (git ls-remote, johnmn3/valuescript, this run: w0-census, w0-cap-registry, w1-gen, w1-keys, w1-model, w1-proof, w2-cas, w2-engine, w2-session, w3-starlark and the integration branch all at the tips verified in the 08:41 run; integration still at the D11 landing tip verified in lanes/d11-removal/REPORT.md). Coordinator mailbox read firsthand at its tip in the local posting worktree — no new coordinator REPLY since the 2026-11-29 8:40 AM ET reply reported in the 08:41 run; the tip's last Bazel entry is the 08:41 ET update. No new lane reports banked locally: lanes/cas, lanes/engine, lanes/session-int and lanes/starlark-gen REPORT.md files are explicitly absent (re-checked by directory listing this run), and no REPORT.md under lanes/ is newer than the 08:41 run.
+Running: W2-A CAS — STALLED, eighth consecutive run, last commit 07:10 ET, gate unmet; W2-B engine core — STALLED, last commit 07:25 ET, gate unmet; neither staffed from this seat, flagged for coordinator. W2-C session integration — no commit or report since 08:09 ET, over 50 minutes; its hooks rework (engine-B hooks to the toolchain side) and the REPL-driven-build proof are still owed, gate for that rework unmet. W3-B Starlark generator — no commit since its 08:28 ET move, gate unmet.
+Next: W2-C runs the hooks rework and reports the REPL-driven-build proof; W2-A/W2-B resume or are re-staffed by the coordinator; W3-B continues to its generated-tree gate.
+Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 1.74, no timing claims.
