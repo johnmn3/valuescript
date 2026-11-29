@@ -1,0 +1,9 @@
+startup --output_user_root=/var/tmp/w3a-venue-bazel/bazel-out/user-root
+startup --output_base=/var/tmp/w3a-venue-bazel/bazel-out/ob-fixture
+startup --max_idle_secs=10800
+startup --host_jvm_args=-Xmx2g
+common --repository_cache=/var/tmp/w3a-venue-bazel/bazel-out/repo-cache
+build  --disk_cache=/var/tmp/w3a-venue-bazel/bazel-out/disk-cache-fixture
+build --jobs=2
+build --local_resources=cpu=2
+build --local_resources=memory=4096

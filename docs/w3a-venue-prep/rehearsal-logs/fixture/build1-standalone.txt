@@ -1,0 +1,14 @@
+INFO: Invocation ID: 91af179b-ea80-4b52-9c1b-411e399ce53a
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+[0 / 1] checking cached actions
+INFO: Analyzed 2 targets (0 packages loaded, 0 targets configured).
+ERROR: /var/tmp/w3a-venue-bazel/ws-fixture/bazel/gen/src/mini/BUILD.bazel:13:11: VS leg //bazel/gen/src/mini:mini.core failed: (Exit 1): vs failed: error executing VsLibrary command (from target //bazel/gen/src/mini:mini.core) external/rules_vs++vs+vs/tree/bin/vs run external/rules_vs+/tools/worker.vs @bazel-out/k8-fastbuild/bin/bazel/gen/src/mini/mini.core.vsjar/vs/mini.core.vs.leg-0.params
+ERROR src/mini/core.cljc (No such file or directory)
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.225s, Critical Path: 0.10s
+INFO: 2 processes: 2 internal.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,9 @@
+common --enable_bzlmod
+common --noenable_workspace
+common --incompatible_strict_action_env
+# Pin PATH so use_default_shell_env in vs_library cannot leak a changing
+# client PATH into Bazel's action digest. Include the dir that has wasmtime.
+build --action_env=PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin
+try-import %workspace%/.bazelrc.venue
+build --action_env=HOME=/home/box
+build --action_env=TMPDIR=/tmp

@@ -1,0 +1,28 @@
+# W3-A skeleton for the plan §4.2 miniature (workspace root = test-fixtures/build/mini).
+# Fixture sources and bazel/gen/ come from claude/bazel-w3-fixture @
+# 773b899840df003b7b93ebabad780344fab10043. This file is W3-A's: it exports
+# no generated BUILD (that's under bazel/gen/) and points @rules_vs at the
+# local monorepo package. Do not edit bazel/gen/.
+
+module(
+    name = "mini",
+    version = "0.0.1",
+)
+
+bazel_dep(name = "rules_vs", version = "0.0.1-prep")
+local_path_override(
+    module_name = "rules_vs",
+    path = "/workspace/bazel-vs-impl/lanes/rules-vs/vs-int/bazel/rules_vs",
+)
+
+# Placeholder pin, same as rules_vs itself; no pin on integration.
+bazel_dep(name = "rules_java", version = "8.6.1")
+
+vs = use_extension("@rules_vs//vs:extensions.bzl", "vs")
+# The valuescript checkout that provides bin/vs and the worker's toolchain.
+# On this box: the W3-C lane tree (bazel-grok/compiled-hosts-rules-vs), which
+# already has term/hosts/c/vs-embed built. Override with --repo_env=VS_TREE=.
+vs.tree(path = "/workspace/bazel-vs-impl/lanes/rules-vs/vs-int")
+
+# --- included from bazel/gen/deps.MODULE.bazel (W3-B generated fragment) ---
+# generated from bazel.vs.edn d92720c3ae3b5a823eedc25c9568c196e11552208eb02bd510e736d46b0d63b2 — do not edit

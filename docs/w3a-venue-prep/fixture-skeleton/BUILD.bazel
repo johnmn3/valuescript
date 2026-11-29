@@ -1,0 +1,14 @@
+# Root package of the miniature workspace (W3-A skeleton).
+# Overlay this file at the root of test-fixtures/build/mini (claude/bazel-w3-fixture
+# @ 773b899840df003b7b93ebabad780344fab10043). Generated vs_library targets under
+# bazel/gen/ name sources as //:src/mini/... , so the root must export them.
+package(default_visibility = ["//visibility:public"])
+
+exports_files(
+    [
+        "src/mini/app.vs",
+        "src/mini/core.cljc",
+        "src/mini/unused.vs",
+    ],
+    visibility = ["//bazel/gen:__subpackages__"],
+)

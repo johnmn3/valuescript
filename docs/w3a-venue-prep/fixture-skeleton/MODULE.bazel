@@ -1,0 +1,30 @@
+# W3-A skeleton for the plan §4.2 miniature.
+# Workspace root = test-fixtures/build/mini from claude/bazel-w3-fixture
+# @ 773b899840df003b7b93ebabad780344fab10043.
+#
+# Before `bazel build`, replace RULES_VS_DIR and VS_TREE_DIR (see README.md
+# and docs/w3a-venue-prep/jobs/J-FIXTURE-JOB.md). On J a typical layout is:
+#   RULES_VS_DIR = /home/john/j/w3a-rules-vs/bazel/rules_vs
+#   VS_TREE_DIR  = /home/john/j/w3a-rules-vs
+# You may instead set --repo_env=VS_TREE=<VS_TREE_DIR> and leave vs.tree() empty
+# of a path only if the extension allows it; this skeleton always passes path=.
+
+module(
+    name = "mini",
+    version = "0.0.1",
+)
+
+bazel_dep(name = "rules_vs", version = "0.0.1-prep")
+local_path_override(
+    module_name = "rules_vs",
+    path = "RULES_VS_DIR",
+)
+
+# Placeholder pin, same as rules_vs itself; no pin on integration.
+bazel_dep(name = "rules_java", version = "8.6.1")
+
+vs = use_extension("@rules_vs//vs:extensions.bzl", "vs")
+vs.tree(path = "VS_TREE_DIR")
+
+# --- included from bazel/gen/deps.MODULE.bazel (W3-B generated fragment) ---
+# generated from bazel.vs.edn d92720c3ae3b5a823eedc25c9568c196e11552208eb02bd510e736d46b0d63b2 — do not edit

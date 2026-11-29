@@ -1,0 +1,11 @@
+# Root package of the miniature workspace. Generated vs_library targets under
+# bazel/gen/ name sources as //:src/mini/... (build-starlark src-label), so
+# the root must export them.
+exports_files(
+    [
+        "src/mini/app.vs",
+        "src/mini/core.cljc",
+        "src/mini/unused.vs",
+    ],
+    visibility = ["//bazel/gen:__subpackages__"],
+)

@@ -1,0 +1,6 @@
+Bazelisk version: v1.31.0
+Build label: 8.9.0
+Build target: @@//src/main/java/com/google/devtools/build/lib/bazel:BazelServer
+Build time: Thu Nov 19 16:28:51 2026 (1795105731)
+Build timestamp: 1795105731
+Build timestamp as int: 1795105731
