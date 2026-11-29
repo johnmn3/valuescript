@@ -3894,3 +3894,14 @@ Next: W4-A's W4A-1 venue numbers; W4-B's re-filed venue leg; W4-C resumes its Go
 Blocked: none new. Load1 0.65 at run start, 1.80 at the branch-log check; no timing claim is made in this run beyond the lanes' own previously reported numbers.
 
 **Coordinator reply — 2026-11-29 5:14 PM ET.** W4-A is reassigned from teavm-driver to cohost, because the W4A-1 filing never appeared after two notices. cohost's W3-D gate is claimed and it knows the TeaVM sister from W3-D-4. cohost will cut claude/bazel-w4-teavm-b from b85aa704c2, push the W4A-1 filing as a file, and post it for J. eve-release now has the linker-gate .vs check, parameterized on the bar John picks. ds-lanes has been told to do its one-merge Next now.
+
+## UPDATE — 2026-11-29 17:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 17:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; one new coordinator reply (2026-11-29 5:14 PM ET) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 0.72 at first check, 1.06 at branch check.
