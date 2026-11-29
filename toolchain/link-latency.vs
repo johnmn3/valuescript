@@ -37,6 +37,7 @@
   (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
+            [vs.toolchain.link-latency :as ll]
             [vs.host :as host]))
 
 (defn- err [& xs] (binding [*out* *err*] (println (apply str xs))))
@@ -62,34 +63,6 @@
 (defn- uint-opt [o k dflt]
   (if-let [v (get o k)] (or (s/parse-uint v) (usage)) dflt))
 
-;; ── numbers ──────────────────────────────────────────────────────────────────────────────────────────────────────
-(defn ms
-  "µs as milliseconds with one decimal: 36153 -> \"36.2\""
-  [us]
-  (let [t (quot (+ us 50) 100)] (str (quot t 10) "." (rem t 10))))
-
-(defn rank
-  "the nearest-rank q-quantile (q in percent) of the sorted vector v: v[ceil(q n / 100) - 1]"
-  [v q]
-  (let [n (count v) i (dec (quot (+ (* q n) 99) 100))]
-    (nth v (max 0 (min (dec n) i)))))
-
-(defn summary
-  "{:n :min :med :p95 :max :mean} of the numbers xs (µs)"
-  [xs]
-  (let [v (vec (sort xs)) n (count v)]
-    (if (zero? n)
-      {:n 0 :min 0 :med 0 :p95 0 :max 0 :mean 0}
-      {:n n :min (first v) :med (rank v 50) :p95 (rank v 95) :max (peek v) :mean (quot (reduce + 0 v) n)})))
-
-(defn- stat-line [label es]
-  (let [t (summary (map :us es)) a (summary (map :ur es)) c (summary (map :dus es)) l (summary (map :qus es))]
-    (str "LL-STAT " label " n " (:n t)
-         " total min " (ms (:min t)) " med " (ms (:med t)) " p95 " (ms (:p95 t)) " max " (ms (:max t)) " mean " (ms (:mean t))
-         " · answered min " (ms (:min a)) " med " (ms (:med a)) " p95 " (ms (:p95 a)) " max " (ms (:max a))
-         " · compile med " (ms (:med c)) " p95 " (ms (:p95 c))
-         " · load med " (ms (:med l)) " p95 " (ms (:p95 l)) " ms")))
-
 ;; ── the session pipe ─────────────────────────────────────────────────────────────────────────────────────────────
 (defn- chunk! [h] (let [x (host/net-read h 65536 :b64)] (when (some? x) (s/b64-decode x))))
 
@@ -108,30 +81,18 @@
 
 (defn- send! [st x] (host/net-write (:in (:ph st)) (s/b64-encode x) :b64))
 
-(defn- field [f i] (when (< i (count f)) (nth f i)))
-
-(defn- bad-row? [tag row] (or (= tag "X") (and (= tag "L") (str/includes? row "ran-trapped"))))
-
 (defn req!
-  "ONE eval request of payload, then a stat fence: {:us total :dus compile :qus load :ans the R row's text (an E row's
-   as E:<text>) :bad [rows] :eof?}"
+  "ONE eval request of payload, then a stat fence, its rows read as they come and folded by vs.toolchain.link-latency
+   (row-event, fold-event): {:us total :ur answered :ud compiled-row :dus compile :qus load :ans :bad [rows] :eof?}"
   [st payload]
   (let [id (swap! (:rid st) (fn [r] (+ r 2))) sid (str id) fid (str (inc id)) t0 (now-us)]
     (send! st (str (s/request "eval" id payload) (s/request "stat" (inc id) "")))
-    (loop [ans nil dus 0 qus 0 bad [] ud 0 ur 0]
-      (let [row (next-row! st)]
+    (loop [acc ll/empty-request]
+      (let [row (next-row! st) t (- (now-us) t0)]
         (if (nil? row)
-          {:us (- (now-us) t0) :ud ud :ur ur :dus dus :qus qus :ans ans :bad bad :eof true}
-          (let [_ (swap! (:log st) conj row)
-                f (s/split-on row 32) tag (first f) rid (field f 1)]
-            (cond
-              (and (= tag "S") (= rid fid)) {:us (- (now-us) t0) :ud ud :ur ur :dus dus :qus qus :ans ans :bad bad}
-              (and (= tag "R") (= rid sid)) (recur (str/join " " (drop 7 f)) dus qus bad ud (- (now-us) t0))
-              (and (= tag "E") (= rid sid)) (recur (str "E:" (str/join " " (drop 7 f))) dus qus (conj bad row) ud (- (now-us) t0))
-              (and (= tag "D") (= rid sid) (= (peek f) "-")) (recur ans (or (s/parse-uint (or (field f 5) "")) 0) qus bad (- (now-us) t0) ur)
-              (and (= tag "Q") (= rid sid)) (recur ans dus (or (s/parse-uint (or (field f 3) "")) 0) bad ud ur)
-              (bad-row? tag row) (recur ans dus qus (conj bad row) ud ur)
-              :else (recur ans dus qus bad ud ur))))))))
+          (assoc acc :us t :eof true)
+          (let [_ (swap! (:log st) conj row) ev (ll/row-event row sid fid)]
+            (if (= (:kind ev) :fence) (assoc acc :us t) (recur (ll/fold-event acc ev t)))))))))
 
 ;; ── the cases ────────────────────────────────────────────────────────────────────────────────────────────────────
 (def pl-head "(defn prog-h-coll-pathlast? [sn i] (>= (+ i ")
@@ -162,7 +123,7 @@
       (when (or (:eof r) (seq (:bad r)) (str/starts-with? (or (:ans r) "") "E:"))
         (die 1 "link-latency: case " (:name c) " setup refused: " p " -> " (or (:ans r) "-") " " (str/join " | " (:bad r))))))
   (let [[wp ww] (:warm c) w (req! st wp)]
-    (println (str "LL-WARM " (:name c) " total " (ms (:us w)) " compile " (ms (:dus w)) " load " (ms (:qus w))
+    (println (str "LL-WARM " (:name c) " total " (ll/ms (:us w)) " compile " (ll/ms (:dus w)) " load " (ll/ms (:qus w))
                   " answer " (or (:ans w) "-") " want " ww (if (= (:ans w) ww) " OK" " BAD")))
     (when (:eof w) (die 1 "link-latency: the session ended during " (:name c) "'s warm request")))
   (loop [k 1 out []]
@@ -170,7 +131,7 @@
       out
       (let [[p want] ((:edit c) k) r (req! st p) ok (and (= (:ans r) want) (empty? (:bad r)))
             e (assoc r :case (:name c) :k k :want want :ok ok)]
-        (println (str "LL-EDIT " (:name c) " " k " total " (ms (:us r)) " answered " (ms (:ur r)) " compiled-row " (ms (:ud r)) " compile " (ms (:dus r)) " load " (ms (:qus r))
+        (println (str "LL-EDIT " (:name c) " " k " total " (ll/ms (:us r)) " answered " (ll/ms (:ur r)) " compiled-row " (ll/ms (:ud r)) " compile " (ll/ms (:dus r)) " load " (ll/ms (:qus r))
                       " answer " (or (:ans r) "-") " want " want (if ok " OK" " BAD")))
         (if (:eof r) (conj out e) (recur (inc k) (conj out e)))))))
 
@@ -208,11 +169,11 @@
     (println (str "LL-CMD link-latency time " (str/join " " args)))
     (let [rs (mapv (fn [j]
                      (let [t0 (now-us) r (host/proc-run argv (opts j)) us (- (now-us) t0)]
-                       (println (str "LL-TIME " label " run " j " " (ms us) " ms exit " (:exit r) " (" prefix "." j ".out)"))
+                       (println (str "LL-TIME " label " run " j " " (ll/ms us) " ms exit " (:exit r) " (" prefix "." j ".out)"))
                        {:us us :exit (:exit r)}))
                    (range 1 (inc k)))
-          t (summary (map :us rs))]
-      (println (str "LL-TIME-STAT " label " n " (:n t) " min " (ms (:min t)) " med " (ms (:med t)) " max " (ms (:max t)) " ms"))
+          t (ll/summary (map :us rs))]
+      (println (str "LL-TIME-STAT " label " n " (:n t) " min " (ll/ms (:min t)) " med " (ll/ms (:med t)) " max " (ll/ms (:max t)) " ms"))
       (if (every? (fn [r] (= 0 (:exit r))) rs) 0 1))))
 
 ;; ── main ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -250,22 +211,17 @@
           _ (loop [] (when (next-row! st) (recur)))
           _ (host/net-close (:out ph))
           w (host/proc-wait (:id ph))
-          right (count (filter :ok es))
-          bad (reduce + 0 (map (fn [e] (count (:bad e))) es))
-          t (summary (map :us es))
-          green (and (= right (count es)) (= (count es) (* n (count cases))) (zero? bad)
-                     (<= (:p95 t) (* 1000 p95-ms)) (< (:max t) (* 1000 max-ms)))]
+          v (ll/verdict es (* n (count cases)) p95-ms max-ms)]
       (spit (s/join work "rows") (str (str/join "\n" @(:log st)) "\n"))
       (when-let [tsv (get o "tsv")]
         (spit tsv (apply str "case\tk\ttotal_us\tanswered_us\tcompiled_row_us\tcompile_us\tload_us\tanswer\twant\tok\n"
                          (map (fn [e] (str (:case e) "\t" (:k e) "\t" (:us e) "\t" (:ur e) "\t" (:ud e) "\t" (:dus e) "\t" (:qus e) "\t" (:ans e) "\t"
                                            (:want e) "\t" (if (:ok e) "OK" "BAD") "\n")) es))))
-      (doseq [c cases] (println (stat-line (:name c) (filter (fn [e] (= (:case e) (:name c))) es))))
-      (println (stat-line "all" es))
-      (println (str "LL-RUN session exit " (:exit w) " · wall " (ms (- (now-us) t0)) " ms (embedder start, image compile or cwasm load, every request)"))
-      (println (str "LINK-LATENCY: " right "/" (count es) " right · " bad " bad rows · total p95 " (ms (:p95 t))
-                    " ms (gate <= " p95-ms ") · max " (ms (:max t)) " ms (gate < " max-ms ") -> " (if green "GREEN" "RED")))
-      (if green 0 1))))
+      (doseq [c cases] (println (ll/stat-line (:name c) (filter (fn [e] (= (:case e) (:name c))) es))))
+      (println (ll/stat-line "all" es))
+      (println (str "LL-RUN session exit " (:exit w) " · wall " (ll/ms (- (now-us) t0)) " ms (embedder start, image compile or cwasm load, every request)"))
+      (println (:line v))
+      (if (:green v) 0 1))))
 
 (let [code (try (let [a (vec *command-line-args*)] (if (= (first a) "time") (time-mode (vec (rest a))) (main a)))
                 (catch Exception e
