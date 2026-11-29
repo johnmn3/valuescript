@@ -491,13 +491,14 @@
 ;; ── action plan and log ──────────────────────────────────────────────────────────────────────────────────────
 
 (defn key-inputs
-  "the map W1-B's action-key will hash once that namespace lands (§3.3). :key stays nil until then.
-   inputs are the dependency units' stored digests, sorted by unit id when the ids compare."
+  "the map W1-B's action-key will hash (§3.3). :inputs is a vector of the dependency units' stored
+   digest strings, in unit-id sort order (sort the ids, then take each digest). The unit's own
+   digest is not a field of this map; it lives on the unit in the graph."
   [g id]
   (let [u    (get (:units g) id)
         kind (or (:kind u) :ns)
-        dep-ids (topo-units g (or (get (:deps g) id) #{}))
-        ins  (mapv (fn [d] [d (get-in g [:units d :digest])]) dep-ids)]
+        dep-ids (sort (or (get (:deps g) id) #{}))
+        ins  (mapv (fn [d] (get-in g [:units d :digest])) dep-ids)]
     {:rule nil
      :tool nil
      :cmd nil
@@ -505,8 +506,7 @@
      :inputs ins
      :sister (or (:sister u) :vs)
      :unit kind
-     :grant nil
-     :digest (:digest u)}))
+     :grant nil}))
 
 (defn plan-entry
   "one planned action for unit id (no execution). :key is the local stand-in until W1-B is composed."

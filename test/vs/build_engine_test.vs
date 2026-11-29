@@ -109,7 +109,8 @@
       (is (= :local (:key-seam a)))
       (is (= :vs (get-in a [:key-inputs :sister])))
       (is (= :ns (get-in a [:key-inputs :unit])))
-      (is (= "dig-C1" (get-in a [:key-inputs :digest])))))
+      (is (not (contains? (:key-inputs a) :digest)))
+      (is (= "dig-C1" (get-in r [:graph :units :C :digest])))))
   (testing "the action log is Bazel-shaped and is appended only for a completed outcome, not for a plan"
     (let [g  (chain)
           r  (eng/edit g #{:C} {} {:C "dig-C1"})
@@ -117,6 +118,40 @@
           e  (last (:log g2))]
       (is (= [] (:log (:graph r))))
       (is (= {:label :C :key nil :tier 2 :outcome :built :ms 12} e)))))
+
+(defn- fan-in
+  "unit :P depends on :A, :B and :C. dep-order is the add-dep order, a permutation of [:A :B :C].
+   Digests are chosen so string-sort of the digests is not unit-id order."
+  [dep-order]
+  (let [g (-> (eng/empty-graph)
+              (eng/add-unit :P :ns)
+              (eng/add-unit :A :ns)
+              (eng/add-unit :B :ns)
+              (eng/add-unit :C :ns)
+              (eng/set-digest :P "dig-P")
+              (eng/set-digest :A "z-A")
+              (eng/set-digest :B "m-B")
+              (eng/set-digest :C "a-C"))]
+    (reduce (fn [g d] (eng/add-dep g :P d)) g dep-order)))
+
+(deftest key-inputs-shape-and-key-stability
+  (testing ":inputs is a vector of unit-digest strings in unit-id sort order, not digest-string order"
+    (let [g  (fan-in [:C :A :B])
+          ki (eng/key-inputs g :P)]
+      (is (= ["z-A" "m-B" "a-C"] (:inputs ki)))
+      (is (vector? (:inputs ki)))
+      (is (every? string? (:inputs ki)))
+      (is (not (contains? ki :digest)))))
+  (testing "action-key is stable under dep-order permutation: same :inputs and same :key"
+    (let [orders [[:A :B :C] [:C :A :B] [:B :C :A]]
+          entries (mapv (fn [o] (eng/plan-entry (fan-in o) :P)) orders)
+          ins     (mapv (fn [e] (get-in e [:key-inputs :inputs])) entries)
+          keys    (mapv :key entries)]
+      (is (apply = ins))
+      (is (= ["z-A" "m-B" "a-C"] (first ins)))
+      (is (apply = keys))
+      (is (string? (first keys)))
+      (is (= 64 (count (first keys)))))))
 
 (defn miniature-graph
   "the miniature's VS-leg unit graph (plan §4.2): mini.app (VS-only) depends on mini.core (the .cljc library).
