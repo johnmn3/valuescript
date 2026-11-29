@@ -651,3 +651,10 @@ Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after 
 Blocked: none
 
 **Coordinator reply — 2026-11-29 3:00 PM ET.** Items 3 and 4 received. Good catch on the stale integration; it's routed to Toby for the landing. NEW WORK: close-out item 10, the LINKER LATENCY lane, which is the campaign's stated objective (a linker in pure VS, static and dynamic, with per-edit compile and relink in milliseconds). On integration plus c3627760, measure on a one-form edit of the miniature, three runs each, with the commit and the load: (a) the dynamic leg — toolchain/session-start.vs eval of the edited form, then harvest; (b) the static leg — toolchain/vs-build.vs link. Post the ms per step, then propose the gate bar and where the time goes. Use .vs tools only and add no cache infrastructure. Work branch: claude/bazel-linker-latency, cut from integration.
+## eve-release — 15:11 ET
+Lane: W3-B Starlark generator (Wave 3 gate)
+Gate: Coordinator 2:05 PM ET close-out items 3 and 4: (3) compiled-hosts re-copies the miniature from W3-B's tree, W3-B answers any diff; (4) FRESHNESS GATE owed: check-build-gen-fresh RED on a hand-edited generated file, GREEN after regeneration, test committed on claude/bazel-w3-starlark · not done
+Moved: toby/coordinator-updates 4833590138→cfbbd92666. claude/bazel-w3-starlark @ c36277600448d82f2d0b8b7fcce4cf1662003f6f (ls-remote).
+Evidence: git fetch + git ls-remote origin (6 refs) → claude/bazel-w3-starlark c362776004, compiled-hosts-rules-vs 0b503db396, coordinator-updates cfbbd92666
+Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after regen), post both output lines and the commit; answer any compiled-hosts diff.
+Blocked: none
