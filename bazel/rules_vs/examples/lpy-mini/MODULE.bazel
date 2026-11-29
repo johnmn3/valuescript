@@ -1,6 +1,6 @@
 # W4-B venue workspace: the miniature Python dep under basilisp_library.
-# Venue only — never bazel on the box. Requires LPY_PREFIX and LPY_WASM_DIGEST
-# in the environment (see docs/bazel-lanes/w4-basilisp/venue-bazel.sh).
+# Requires LPY_PREFIX and LPY_WASM_DIGEST in the environment
+# (see docs/bazel-lanes/w4-basilisp/venue-bazel.sh).
 module(
     name = "lpy_mini",
     version = "0.0.0",

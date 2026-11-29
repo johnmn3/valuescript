@@ -17,17 +17,39 @@ Canonical sister_runtime artifact: the W3-D-2 venue measurement on J.
 | Kind | sha256 | size | provenance |
 |---|---|---|---|
 | venue (canonical) | `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7` | 29338256 | J, 2:00–2:04 PM ET, WALL-SEC 221, folded from `6d298591c7`. Blob is on J, not this box. |
-| box rehearsal | `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00` | 29336504 | W3-D box rehearsal 12:31 PM ET; used for box compiles, traces, and the determinism proof. |
+| box rehearsal | `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00` | 29336504 | W3-D box rehearsal 12:31 PM ET; used for box compiles, traces, the determinism proof, and the 4:42 PM ET Bazel-leg rehearsal. |
 | SOURCES quoted | `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` | (unmeasured here) | `specs/sister/lpy/SOURCES`. |
 
 None of the three match. `rebuild.sh` does not pin `SOURCE_DATE_EPOCH` or the build path, and `python.wasm` embeds `__DATE__`/`__TIME__` and absolute paths, so a box rebuild is not expected to reproduce `9a78637e…`. A from-scratch rebuild was not started. Pin: `docs/bazel-lanes/w4-basilisp/wasm-cpython-pin.edn`.
+
+## W4-B-1 receipt (J) and label defect
+
+Coordinator reply 4:15 PM ET: W4-B-1 receipt arrived at 3:56 PM in Toby's mailbox. **FAIL at the Bazel leg** — a label defect in the example BUILD at `712f61b7c5`. **Determinism and runtime legs PASS on J** (python 3.13.18 smoke, same unit digest in both dirs).
+
+Re-derived on the box from that pin, Bazel 8.9.0, `//:mini_paths` in `bazel/rules_vs/examples/lpy-mini`:
+
+```
+ERROR: .../examples/lpy-mini/BUILD.bazel:7:17: Label '//:py/mini_paths.py' is invalid because 'py' is a subpackage; perhaps you meant to put the colon here: '//py:mini_paths.py'?
+ERROR: .../examples/lpy-mini/BUILD.bazel:7:17: Label '//:py/mini_util.py' is invalid because 'py' is a subpackage; perhaps you meant to put the colon here: '//py:mini_util.py'?
+```
+
+Cause: `srcs = ["py/mini_paths.py", "py/mini_util.py"]` is `//:py/…`. The example workspace symlinks `py/` to `test-fixtures/build/mini/py`, which has a `BUILD.bazel`, so `py` is a subpackage. Fix (not a generator): `368ea1a40d` — `srcs = ["//py:mini_paths.py", "//py:mini_util.py"]` and `exports_files` in `py/BUILD.bazel`.
+
+After the label fix, analysis passed; the compile action then failed once with `missing source: bazel-out/.../mini_paths.lpy_inputs/py/mini_paths.py` (the files existed on the host; the WASI guest had not preopened the execroot). Fix: `6cb0f580e6` — `lpy_action.sh` maps the execroot at `/execroot` and rewrites host-relative path flags. Absolute guest paths (`/work`, `/out`) used by the determinism harness are unchanged.
+
+## Box rehearsal of the Bazel leg (4:42 PM ET)
+
+On this box, never John's Mac. Bazelisk + Bazel 8.9.0, `LPY_PREFIX` = the box rehearsal tree (digest `739110bc…`), `VS` / wasmtime 45.0.1. `bazel build //:mini_paths` twice from `bazel/rules_vs/examples/lpy-mini` with the venue-script action env and `--strategy=BasilispLibrary=standalone`.
+
+- Build 1: PASS, 2.677s. Unit digest `0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6` (logical paths `py/mini_paths.py` + `py/mini_util.py`; file digests `116a2be9…` and `d39d5650…`). This unit digest differs from the harness proof `d4283cbc…` because the logical paths differ (`test-fixtures/build/mini/py/…` vs `py/…`); two-build equality is what the Bazel leg requires.
+- Build 2: PASS, 0.134s, all hits (`3 action cache hit, 1 internal`).
 
 ## Pure VS
 
 - Determinism gate is `src/vs/toolchain/check_lpy_determinism.vs` + `toolchain/check-lpy-determinism.vs`. `bazel/rules_vs/tools/check_lpy_determinism.sh` is deleted.
 - Layer-2 comparison is `src/vs/toolchain/lpy_prove.vs` + `toolchain/lpy-prove.vs`.
 - `lpy_compile.py` stays: it is the compile *payload* and must run inside wasm CPython because Basilisp is a Python compiler. Hashing of the compile product (hash-based `.pyc`, `.lpyc` payload digest, unit digest) happens there so the bytes are the sister's, not a host CPython's.
-- `lpy_action.sh` stays only as the Bazel/host shim that execs that payload under wasmtime (`--dir` the prefix, `--digest` check). It is not a gate. Staging, two-dir comparison, and WASI-trace comparison are VS.
+- `lpy_action.sh` stays only as the Bazel/host shim that execs that payload under wasmtime (`--dir` the prefix, `--digest` check, and `/execroot` for Bazel action paths). It is not a gate. Staging, two-dir comparison, and WASI-trace comparison are VS.
 - Tests were not weakened: tagger 34/0 and the original determinism proof test 13/0 still pass; gate (c) and the .vs digest comparator add new tests.
 
 ## Gate (c) — inferred ⊇ proven on mini_paths.py
@@ -50,19 +72,21 @@ This is recorded as a W4-D proposal because §3.6's wording is "imports extracte
 
 ## Tests (VS_ENGINE=wasmtime)
 
+Re-run after the label and wrapper fixes, still green:
+
 - `test/vs/build_tags_py_test.vs` — 34 passed, 0 failed
 - `test/vs/lpy_determinism_test.vs` — 13 passed, 0 failed (two-dir unit digest `d4283cbc…`)
 - `test/vs/lpy_prove_test.vs` — 36 passed, 0 failed (parser, refined caps, inferred ⊇ proven, ceiling, .vs digest gate)
 
-CLI: `toolchain/check-lpy-determinism.vs --proof …` and `toolchain/lpy-prove.vs --mini …` both exit 0.
+CLI: `toolchain/check-lpy-determinism.vs --proof …` exits 0 (`DETERMINISM OK d4283cbc…`).
 
 ## JOB REQUEST
 
-W4-B-1 remains filed, addressed to Toby, script `docs/bazel-lanes/w4-basilisp/venue-bazel.sh` now uses the .vs determinism gate and names `9a78637e…` as the canonical digest (use J's W3-D-2 prefix when present). Staged sha is the mailbox Moved line at filing of the follow-up.
+W4-B-1 is re-filed after the label fix and the box Bazel-leg rehearsal. Addressed to Toby. Script `docs/bazel-lanes/w4-basilisp/venue-bazel.sh`. Staged sha is the mailbox Moved line (this branch tip). Previous receipt at `712f61b7c5` failed at the Bazel leg only; J already PASSed the determinism and runtime legs.
 
 ## Gate status
 
-- (a) filed, not closed (Bazel is not run on this box).
+- (a) Bazel leg box rehearsal PASS (two builds, second all hits, unit `0b9603ff…`). W4-B-1 re-filed at the new pin; venue receipt pending. J's first receipt: FAIL at the Bazel leg (label defect at `712f61b7c5`); determinism and runtime legs PASS on J.
 - (b) done (34/0; subprocess is a finding, not a tag).
 - (c) done on the box under the §3.6 reading above: inferred 5 ⊇ proven 3, headroom 2, extra 0.
-- (d) done on the box (digests equal `d4283cbc…`); venue confirmation is part of W4-B-1.
+- (d) done on the box (harness digests equal `d4283cbc…`) and PASS on J (same unit digest in both dirs).

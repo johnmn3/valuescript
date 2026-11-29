@@ -1,6 +1,6 @@
 # lpy-mini
 
-Venue workspace for W4-B `basilisp_library`. Bazel is not run on the box.
+Venue workspace for W4-B `basilisp_library`. A box rehearsal of `bazel build //:mini_paths` was run after the label-defect receipt; venue receipt is still required.
 
 ```
 export LPY_PREFIX=...   # CPython WASI prefix (Lib/ + python.wasm)
