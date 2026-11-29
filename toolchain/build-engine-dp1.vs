@@ -1,11 +1,14 @@
 (ns vs.toolchain.build-engine-dp1
-  "DP-1 harness (W2-B): the cost of deriving the unit graph from the var graph, per batch, on the real VS tree.
-   Prints TSV rows: batch_size, n_vars, n_units, n_edges, cost_ms, load1. Does not edit the analyzer.
-   The var graph here is built from the tree's .vs files (one var per file; a parent-namespace edge when
-   the parent is in the batch). That is a stand-in for the analyzer's var graph, clearly named; the
-   derivation under test is vs.build-engine/derive-unit-graph, the function DP-1 decides on."
+  "DP-1 harness (W2-B): the cost of deriving the unit graph from the REAL var graph, per batch, on the VS tree.
+   The var graph is read from the tree's records (read-only): each definition directory under records/<ns>/<name>
+   is one var, and its deps file is that var's references — the graph the records tool already stores. This file
+   does not edit the analyzer, the records format, or any record. Prints TSV:
+   batch_size, n_vars, n_units, n_edges, cost_ms, load1."
   {:vs/lang true}
-  (:require [vs.build-engine :as eng]))
+  (:require [vs.build-engine :as eng]
+            [vs.toolchain.bytes :as b]))
+
+(b/init-bytes!)
 
 (defn- u64-at [s k]
   (loop [j 7 v 0]
@@ -41,40 +44,10 @@
   (let [r (wasi/path-read p)]
     (if (number? r) nil r)))
 
-(defn- ends-vs? [nm]
-  (let [n (count nm)]
-    (and (>= n 3) (= ".vs" (subs nm (- n 3) n)))))
+(defn- exists? [p] (some? (stat-type p)))
 
 (defn- join-path [a b]
   (if (= (.charCodeAt a (dec (count a))) 47) (str a b) (str a "/" b)))
-
-(defn- walk-vs
-  "the relative .vs paths under dir, rooted at prefix (prefix is the path as joined so far)"
-  [dir prefix]
-  (let [names (or (list-dir dir) [])]
-    (reduce (fn [out nm]
-              (let [p (join-path dir nm)
-                    rel (if (= prefix "") nm (join-path prefix nm))]
-                (cond (dir? p) (into out (walk-vs p rel))
-                      (ends-vs? nm) (conj out rel)
-                      :else out)))
-            []
-            names)))
-
-(defn- slash-to-dot [s]
-  (loop [i 0 out ""]
-    (if (>= i (count s))
-      out
-      (let [c (.charCodeAt s i)
-            ch (if (= c 47) "." (subs s i (inc i)))]
-        (recur (inc i) (str out ch))))))
-
-(defn- ns-from-rel
-  "src/vs/toolchain/sha256.vs → vs.toolchain.sha256 ; a path not under src/ is the dotted path without .vs"
-  [rel]
-  (let [noext (subs rel 0 (- (count rel) 3))
-        body  (if (= "src/" (subs noext 0 (min 4 (count noext)))) (subs noext 4) noext)]
-    (slash-to-dot body)))
 
 (defn- first-token [s]
   (loop [i 0]
@@ -88,39 +61,107 @@
   (let [s (or (read-file "/proc/loadavg") (read-file "dp1-loadavg"))]
     (if (nil? s) "unreadable" (first-token s))))
 
-(defn- var-of [ns-name] (symbol ns-name "form"))
+(defn- hexv [c]
+  (cond (and (>= c 48) (<= c 57)) (- c 48)
+        (and (>= c 97) (<= c 102)) (- c 87)
+        (and (>= c 65) (<= c 70)) (- c 55)
+        :else -1))
 
-(defn- parent-ns
-  "vs.toolchain.sha256 → vs.toolchain, or nil when the name has no dot"
-  [ns-name]
-  (loop [i (dec (count ns-name))]
-    (cond (< i 0) nil
-          (= (.charCodeAt ns-name i) 46) (subs ns-name 0 i)
-          :else (recur (dec i)))))
+(defn unesc
+  "records unesc, simple form: each %xx (hex) becomes that byte. A name with no % is returned as it is."
+  [s]
+  (let [n (count s)]
+    (loop [i 0 out ""]
+      (if (>= i n)
+        out
+        (if (and (= (.charCodeAt s i) 37) (< (+ i 2) n)
+                 (>= (hexv (.charCodeAt s (inc i))) 0)
+                 (>= (hexv (.charCodeAt s (+ i 2))) 0))
+          (recur (+ i 3)
+                 (str out (b/byte-str (+ (* 16 (hexv (.charCodeAt s (inc i))))
+                                         (hexv (.charCodeAt s (+ i 2)))))))
+          (recur (inc i) (str out (subs s i (inc i)))))))))
 
-(defn var-graph-of
-  "a var-graph {var → #{var}} from rel-paths. One var per file (the real tree's namespaces).
-   A cheap structural edge is added to the parent namespace when that parent is also in the
-   batch (vs.toolchain.sha256 → vs.toolchain). File-text scanning is not used: a previous
-   O(n^2) mention-scan stalled the first run past 60 s before the larger batches, while
-   derive-unit-graph itself was 2–6 ms on the small batches. The analyzer's true var graph
-   is the compose-time input; this stand-in is the real file set and a parent-ns edge set."
-  [root rels]
-  (let [names (mapv ns-from-rel rels)
-        present (set names)]
-    (reduce (fn [g nsn]
-              (let [src (var-of nsn)
-                    p (parent-ns nsn)
-                    deps (if (and p (contains? present p)) #{(var-of p)} #{})]
-                (assoc g src deps)))
+(defn- text-lines
+  "the newline-separated lines of s, without a trailing empty line"
+  [s]
+  (if (or (nil? s) (= s ""))
+    []
+    (let [n (count s)]
+      (loop [i 0 start 0 out []]
+        (if (>= i n)
+          (if (< start i) (conj out (subs s start i)) out)
+          (if (= (.charCodeAt s i) 10)
+            (let [end (if (and (> i start) (= (.charCodeAt s (dec i)) 13)) (dec i) i)]
+              (recur (inc i) (inc i) (if (< start end) (conj out (subs s start end)) out)))
+            (recur (inc i) start out)))))))
+
+(defn- var-name
+  "the definition's name: unescaped ns-dir / unescaped def-dir. Records store names with no slash under
+   the _ namespace; the var is _/name so ns-of groups those defs as one unit, not one unit per def."
+  [ns-dir def-dir]
+  (str (unesc ns-dir) "/" (unesc def-dir)))
+
+(defn- bare-name?
+  "true when s has no / (a deps line or a def with no namespace)"
+  [s]
+  (loop [i 0]
+    (cond (>= i (count s)) true
+          (= (.charCodeAt s i) 47) false
+          :else (recur (inc i)))))
+
+(defn- resolve-dep
+  "a deps-file line as a var name: qualified names stay; a bare name becomes _/name when that
+   definition exists in the graph, otherwise stays bare."
+  [names dep]
+  (if (bare-name? dep)
+    (let [q (str "_/" dep)]
+      (if (contains? names q) q dep))
+    dep))
+
+(defn- resolve-graph
+  "var-graph with every bare dep rewritten through resolve-dep"
+  [g]
+  (let [names (set (keys g))]
+    (reduce (fn [out v]
+              (assoc out v (set (map (fn [d] (resolve-dep names d)) (or (get g v) #{})))))
             {}
-            names)))
+            (keys g))))
+
+(defn records-var-graph
+  "the var graph {var-name → #{dep-name}} from a records root (read-only). A definition is a directory that
+   contains a record file; its deps file, if present, is its var references, one name a line."
+  [root]
+  (let [nss (or (list-dir root) [])]
+    (when (empty? nss)
+      (throw (ex-info (str "dp1: no namespaces under " root) {:root root})))
+    (resolve-graph
+     (reduce (fn [g ns-dir]
+               (let [nd (join-path root ns-dir)]
+                 (if-not (dir? nd)
+                   g
+                   (reduce (fn [g def-dir]
+                             (let [dd (join-path nd def-dir)]
+                               (if-not (and (dir? dd) (exists? (join-path dd "record")))
+                                 g
+                                 (let [v (var-name ns-dir def-dir)
+                                       deps (set (text-lines (read-file (join-path dd "deps"))))]
+                                   (assoc g v deps)))))
+                           g
+                           (or (list-dir nd) [])))))
+             {}
+             nss))))
 
 (defn- take-n [xs n]
   (loop [xs (seq xs) i 0 out []]
     (if (or (nil? xs) (>= i n))
       out
       (recur (next xs) (inc i) (conj out (first xs))))))
+
+(defn- subgraph
+  "the var-graph restricted to the named vars (keys only); each kept var keeps its full dep set"
+  [vg names]
+  (reduce (fn [g n] (assoc g n (or (get vg n) #{}))) {} names))
 
 (defn measure-batch
   "one DP-1 row: derive the unit graph of vg, with load1 sampled at the start of the derivation"
@@ -142,19 +183,30 @@
                 (:cost-ms m) "\t" (:load1 m))))
 
 (defn run-dp1
-  "walk root (the tree), build the var-graph, measure derive-unit-graph at each batch size, print TSV"
+  "read the records var-graph at root, measure derive-unit-graph at each batch size, print TSV"
   [root sizes]
   (println "batch_size\tn_vars\tn_units\tn_edges\tcost_ms\tload1")
-  (let [rels (sort (walk-vs root "src/vs"))
-        n    (count rels)]
+  (let [t0 (System/currentTimeMillis)
+        vg (records-var-graph root)
+        t1 (System/currentTimeMillis)
+        names (sort (keys vg))
+        n (count names)
+        n-edges (reduce (fn [c [_ d]] (+ c (count d))) 0 vg)]
+    (println (str "graph\tdefs=" n "\tedges=" n-edges "\tload_ms=" (- t1 t0) "\tload1=" (load1) "\troot=" root))
     (when (zero? n)
-      (println (str "DP1-ERROR: no .vs files under " root " (list-dir failed or empty)"))
-      (throw (ex-info "dp1: no files" {:root root})))
+      (throw (ex-info "dp1: no definitions" {:root root})))
     (doseq [sz sizes]
-      (let [k  (if (> sz n) n sz)
-            vg (var-graph-of "." (take-n rels k))]
-        (print-row (measure-batch k vg))))
+      (let [k (if (> sz n) n sz)
+            g (subgraph vg (take-n names k))]
+        (print-row (measure-batch k g))))
+    (let [vs-names (vec (filter (fn [s] (and (>= (count s) 3) (= "vs." (subs s 0 3)))) names))
+          nv (count vs-names)]
+      (println (str "vs_slice	defs=" nv "	of=" n))
+      (doseq [sz sizes]
+        (let [k (if (> sz nv) nv sz)
+              g (subgraph vg (take-n vs-names k))]
+          (print-row (assoc (measure-batch k g) :batch-size (str "vs:" k))))))
     n))
 
-;; default: the real src/vs tree, batch sizes 16 32 64 128 256 and the whole tree
-(run-dp1 "src/vs" [16 32 64 128 256 100000])
+;; default: the tree's records, batch sizes up to the full def set
+(run-dp1 "records" [16 32 64 128 256 1024 4096 16384 1000000])
