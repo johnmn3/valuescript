@@ -1,0 +1,12 @@
+;; Filled from step-zero pins 2026-11-29. artifact sha256 unset until W3-D-1 returns.
+{:sister    :endive
+ :pin       {:repo "johnmn3/valuescript"
+             :ref  "spike/chicory-selfhost"
+             :sha  "c73d7fe773d1354953ec681ee9e0d90331bcfbc7"}
+ :build     {:command "cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build"
+             :venue nil :wall-s nil :loadavg nil
+             :job "W3-D-1"}
+ :artifact  {:path "spike/chicory-selfhost/aot/out/vs-interp" :size-bytes nil :sha256 nil}
+ :smoke     {:command "vs-interp   # no module; expect usage: vs-interp on stderr" :result nil}
+ :cas       {:blob nil :action-key nil :ac-path nil}
+ :trust-tier :team/local}
