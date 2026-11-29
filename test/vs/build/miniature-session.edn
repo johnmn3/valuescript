@@ -1,0 +1,54 @@
+;; Scripted REPL session over the miniature fixture (IMPL-PLAN §4.2 VS leg).
+;; This file is the exact input the Wave-2 gate harness runs twice.
+;;
+;; Fixture paths (present on this branch, force-added):
+;;   test-fixtures/build/mini/src/mini/core.cljc
+;;   test-fixtures/build/mini/src/mini/app.vs
+;;   test-fixtures/build/mini/src/mini/unused.vs
+;;   test-fixtures/build/mini/java/mini/TimeFiles.java
+;;   test-fixtures/build/mini/py/mini_paths.py
+;;   test-fixtures/build/mini/go/minihttp/minihttp.go
+;;
+;; The :steps below are the one leaf edit that produces the contracted
+;; EXPECTED action log (test/vs/build/EXPECTED-action-log.txt): plan
+;; [mini.core mini.app], keys 54dd4395… / 82f95ed6… (W2-C D2 correction: the pinned 04ffeab2… / 54dd4395… left the leaf's own digest out of its key), mini.unused absent.
+;; Those keys are the vs.build-engine (W2-B) keys for this unit graph
+;; (told digests core-1 / app-1, nil :rule/:tool/:cmd). The reference
+;; driver in wave2_gate_test.vs applies :steps through vs.build-engine
+;; so the harness is green today.
+;;
+;; W2-C plug-in: implement the driver map documented in
+;; test/vs/build/wave2_gate_test.vs and feed these same :units / :steps
+;; (or the :repl eval payloads) through vs.session-hook. The EXPECTED
+;; file is the contract for run 1; run 2 must parse as all :hit, same
+;; keys, no mini.unused. hook/done! currently prints abbreviated ACT
+;; lines — the harness compares the engine log's full {:label :key :tier
+;; :outcome :ms} rows. W2-C's hook today keys :vs.session/eval-1 with a
+;; builder digest and form-sequence unit digests; to meet this EXPECTED
+;; file, emit these same rows for this script.
+{:fixture "test-fixtures/build/mini"
+ :units [{:id mini.core
+          :kind :ns
+          :source "test-fixtures/build/mini/src/mini/core.cljc"
+          :digest "core-0"}
+         {:id mini.app
+          :kind :ns
+          :source "test-fixtures/build/mini/src/mini/app.vs"
+          :digest "app-0"
+          :deps [mini.core]}
+         {:id mini.unused
+          :kind :ns
+          :source "test-fixtures/build/mini/src/mini/unused.vs"
+          :digest "unused-0"}]
+ :steps [{:op :edit
+          :dirty [mini.core]
+          :src {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
+          :digests {mini.core "core-1" mini.app "app-1"}}]
+ :repl [["eval" "(ns mini.core)"]
+        ["eval" "(defn stamp [] :mini.core/ok)"]
+        ["eval" "(ns mini.app (:require [mini.core :as core]))"]
+        ["eval" "(defn go [] (core/stamp))"]
+        ["eval" "(ns mini.core)"]
+        ["eval" "(defn stamp [] :mini.core/edited)"]
+        ["eval" "(ns mini.app)"]
+        ["eval" "(go)"]]}

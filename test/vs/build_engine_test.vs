@@ -5,6 +5,7 @@
    test-fixtures/build/ (plan §4.2) and is asserted in deftest miniature-vs-leg."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
+            [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-cas :as cas]))
 
 (defn chain
@@ -136,10 +137,10 @@
     (reduce (fn [g d] (eng/add-dep g :P d)) g dep-order)))
 
 (deftest key-inputs-shape-and-key-stability
-  (testing ":inputs is a vector of unit-digest strings in unit-id sort order, not digest-string order"
+  (testing ":inputs is a vector of unit-digest strings in unit-id sort order, not digest-string order, then the unit's own"
     (let [g  (fan-in [:C :A :B])
           ki (eng/key-inputs g :P)]
-      (is (= ["z-A" "m-B" "a-C"] (:inputs ki)))
+      (is (= ["z-A" "m-B" "a-C" "dig-P"] (:inputs ki)))
       (is (vector? (:inputs ki)))
       (is (every? string? (:inputs ki)))
       (is (not (contains? ki :digest)))))
@@ -149,7 +150,7 @@
           ins     (mapv (fn [e] (get-in e [:key-inputs :inputs])) entries)
           keys    (mapv :key entries)]
       (is (apply = ins))
-      (is (= ["z-A" "m-B" "a-C"] (first ins)))
+      (is (= ["z-A" "m-B" "a-C" "dig-P"] (first ins)))
       (is (apply = keys))
       (is (string? (first keys)))
       (is (= 64 (count (first keys)))))))
@@ -376,3 +377,61 @@
       (is (= #{:C :B :A :D} ids))
       (is (not (contains? ids :U)))
       (is (= :C (first (get-in r [:plan :units])))))))
+
+(deftest own-digest-and-action-fields-in-the-key
+  (testing "an edit to a unit with no deps changes its key (its own digest is one of its :inputs)"
+    (let [g  (-> (eng/empty-graph) (eng/add-unit :L :ns))
+          k1 (:key (first (get-in (eng/edit g #{:L} {} {:L "dig-L1"}) [:plan :actions])))
+          k2 (:key (first (get-in (eng/edit g #{:L} {} {:L "dig-L2"}) [:plan :actions])))]
+      (is (string? k1))
+      (is (not= k1 k2))))
+  (testing "set-action's fields are keyed: the plan's key is bk/action-key of the full action map"
+    (let [fields {:rule :vs.session/eval-1 :tool {:id "builder" :digest "b1"} :cmd ["session" "eval"] :env {} :grant nil}
+          g  (-> (eng/empty-graph) (eng/add-unit :L :ns) (eng/set-action :L fields))
+          a  (first (get-in (eng/edit g #{:L} {} {:L "dig-L1"}) [:plan :actions]))
+          b  (first (get-in (eng/edit (eng/set-action g :L (assoc-in fields [:tool :digest] "b2")) #{:L} {} {:L "dig-L1"})
+                            [:plan :actions]))]
+      (is (= :vs.session/eval-1 (get-in a [:key-inputs :rule])))
+      (is (= ["session" "eval"] (get-in a [:key-inputs :cmd])))
+      (is (= (bk/action-key (:key-inputs a)) (:key a)))
+      (is (not= (:key a) (:key b))))))
+
+(deftest told-outcomes
+  (testing "settle-told logs the executor's tier and outcome and stores it in :actions"
+    (let [g  (-> (eng/empty-graph) (eng/add-unit :L :ns))
+          a  (first (get-in (eng/edit g #{:L} {} {:L "d"}) [:plan :actions]))
+          g1 (eng/settle-told g a 3 :hit 5)]
+      (is (= {:label :L :key (:key a) :tier 3 :outcome :hit :ms 5} (last (:log g1))))
+      (is (= :hit (get-in g1 [:actions (:key a) :state])))))
+  (testing ":diverged is an outcome, logged, and never reused as a hit by settle-action"
+    (let [g  (-> (eng/empty-graph) (eng/add-unit :L :ns))
+          a  (first (get-in (eng/edit g #{:L} {} {:L "d"}) [:plan :actions]))
+          g1 (eng/settle-told g a 2 :diverged 5)
+          g2 (eng/settle-action g1 a 0)]
+      (is (contains? eng/outcomes :diverged))
+      (is (= :diverged (:outcome (last (:log g1)))))
+      (is (= :built (:outcome (last (:log g2)))))))
+  (testing "an unknown outcome is refused"
+    (is (thrown? Exception (eng/settle-told (eng/empty-graph) {:label :L :key "k"} 1 :maybe 0)))))
+
+(deftest diverged-meets-the-cas
+  (testing "a key settled :diverged is re-executed (:built), not a tier-2 CAS hit, and its CAS manifest is not overwritten"
+    (let [t  (fresh-cas)
+          g0 (assoc (-> (eng/empty-graph) (eng/add-unit :L :ns)) :cas t)
+          a  (first (get-in (eng/edit g0 #{:L} {} {:L "d"}) [:plan :actions]))
+          real (cas/record-action! t (:key-inputs a) 0 nil {"rows" "the real answer"})
+          g1 (eng/settle-told g0 a 2 :diverged 5)
+          g2 (eng/settle-action g1 a 0)]
+      (is (= (:key a) (:key real)))
+      (is (= :diverged (:outcome (last (:log g1)))))
+      (is (= :built (:outcome (last (:log g2)))))
+      (is (= real (cas/get-manifest t (:key a))))
+      (rm-rf! cas-root)))
+  (testing "a CAS hit is still a tier-2 hit for a key with no :actions state"
+    (let [t  (fresh-cas)
+          g0 (assoc (-> (eng/empty-graph) (eng/add-unit :L :ns)) :cas t)
+          a  (first (get-in (eng/edit g0 #{:L} {} {:L "d"}) [:plan :actions]))
+          _  (cas/record-action! t (:key-inputs a) 0 nil {"rows" "x"})
+          g1 (eng/settle-action g0 a 0)]
+      (is (= {:label :L :key (:key a) :tier 2 :outcome :hit :ms 0} (last (:log g1))))
+      (rm-rf! cas-root))))

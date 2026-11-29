@@ -473,20 +473,30 @@
 (defn key-inputs
   "the map passed to vs.toolchain.build-keys/action-key (§3.3). :inputs is a vector of the
    dependency units' stored digest strings, in unit-id sort order (sort the ids, then take each
-   digest). The unit's own digest is not a field of this map; it lives on the unit in the graph."
+   digest), then the unit's OWN digest when it has one — §3.3's :inputs are the action's unit digests,
+   and without its own an edit to a unit with no deps would keep its key (a stale hit). The unit's own
+   digest is not a separate field of this map. :rule :tool :cmd :env :grant are the unit's action fields
+   (set-action), nil until set — so the plan's :key is the key of the action that executes."
   [g id]
   (let [u    (get (:units g) id)
         kind (or (:kind u) :ns)
         dep-ids (sort (or (get (:deps g) id) #{}))
-        ins  (mapv (fn [d] (get-in g [:units d :digest])) dep-ids)]
-    {:rule nil
-     :tool nil
-     :cmd nil
-     :env nil
-     :inputs ins
+        ins  (mapv (fn [d] (get-in g [:units d :digest])) dep-ids)
+        own  (:digest u)]
+    {:rule (:rule u)
+     :tool (:tool u)
+     :cmd (:cmd u)
+     :env (:env u)
+     :inputs (if (some? own) (conj ins own) ins)
      :sister (or (:sister u) :vs)
      :unit kind
-     :grant nil}))
+     :grant (:grant u)}))
+
+(defn set-action
+  "graph with unit id's action fields set (§3.3: :rule :tool {:id :digest} :cmd :env :grant) — the executor's
+   (W2-C) description of how the unit's action runs, so key-inputs keys exactly that action"
+  [g id fields]
+  (update-in g [:units id] (fn [u] (merge (or u {:id id :kind :ns}) (select-keys fields [:rule :tool :cmd :env :grant])))))
 
 (defn plan-entry
   "one planned action for unit id (no execution). :key is vs.toolchain.build-keys/action-key."
@@ -509,17 +519,20 @@
      :actions (mapv (fn [id] (plan-entry g id)) ids)}))
 
 (defn log-entry
-  "one Bazel-shaped action-log row (§3.4): {:label :key :tier :hit|:built :ms}"
+  "one Bazel-shaped action-log row (§3.4): {:label :key :tier :outcome :ms}, :outcome one of outcomes"
   [label key tier outcome ms]
   {:label label :key key :tier tier :outcome outcome :ms ms})
 
 (defn append-log
-  "graph with a completed-action log entry appended. outcome is :hit or :built"
+  "graph with a completed-action log entry appended. outcome is one of outcomes"
   [g label key tier outcome ms]
   (assoc g :log (conj (or (:log g) []) (log-entry label key tier outcome ms))))
 
+(def outcomes "an action's outcomes in the log: :hit and :built (§3.4), and :diverged — a cache hit whose re-executed answer
+   differs from the cached one (the executor checks; never reported as a hit)" #{:hit :built :diverged})
+
 (defn- completed-action?
-  "true when st is a finished action state (:hit or :built)"
+  "true when st is a finished action state (:hit or :built; a :diverged result is not reused)"
   [st]
   (or (= st :hit) (= st :built)))
 
@@ -534,15 +547,16 @@
    action-key of the entry's :key-inputs (the same map plan-entry hashed). No-op without :cas."
   [g entry]
   (let [t (:cas g)]
-    (when t
+    (when (and t (nil? (cas/get-manifest t (:key entry))))
+      ;; never over an existing manifest: this engine does not execute, so its {} outputs must not replace a real result
       (cas/put-manifest! t (cas/manifest (:key-inputs entry) 0 nil {})))
     g))
 
 (defn settle-action
   "graph with one plan entry's outcome recorded. Lookup order: a completed result in :actions
    logs :hit at tier 1 (in-process, §3.4); else a manifest in g's :cas (a W2-A disk tier) logs
-   :hit at tier 2; else the log gets :built at tier 2, the key is stored in :actions, and a
-   manifest is published to :cas when present. This engine does not execute or install (W2-C).
+   :hit at tier 2 (skipped for a key whose :actions state is :diverged); else the log gets :built at tier 2, the key
+   is stored in :actions, and a manifest is published to :cas when present and the key has none. This engine does not execute or install (W2-C).
    ms is told."
   [g entry ms]
   (let [key   (:key entry)
@@ -550,13 +564,24 @@
         prev  (get (:actions g) key)]
     (cond (and prev (completed-action? (:state prev)))
           (append-log g label key 1 :hit ms)
-          (cas-lookup g key)
+          ;; a :diverged result (settle-told) is a cached answer known wrong: re-execute, never a CAS hit
+          (and (not (= :diverged (:state prev))) (cas-lookup g key))
           (append-log g label key 2 :hit ms)
           :else
           (-> g
               (append-log label key 2 :built ms)
               (assoc-in [:actions key] {:state :built :tier 2 :label label :unit (:unit entry)})
               (cas-record! entry)))))
+
+(defn settle-told
+  "graph with one plan entry's outcome recorded as the EXECUTOR measured it (W2-C: the CAS lookup's tier, :hit,
+   :built or :diverged) rather than inferred from :actions — the log row and the :actions table agree with the CAS"
+  [g entry tier outcome ms]
+  (when-not (contains? outcomes outcome)
+    (throw (ex-info (str "build-engine: unknown outcome " (pr-str outcome)) {:outcome outcome})))
+  (-> g
+      (append-log (:label entry) (:key entry) tier outcome ms)
+      (assoc-in [:actions (:key entry)] {:state outcome :tier tier :label (:label entry) :unit (:unit entry)})))
 
 (defn settle-plan
   "graph after recording every action in plan, in plan order. See settle-action."
