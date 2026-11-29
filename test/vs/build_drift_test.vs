@@ -177,3 +177,27 @@
                                           :config-text (tf "program-lock/bazel.vs.edn")
                                           :manifest-text (tf "program-lock/caps.proof.edn")
                                           :module-digests {}})))))))
+
+;; ── plan conformance (wasi-capability-mapping IMPL-PLAN §4.4, toby/bazel-plan @ bd9325cd0a) ─────────
+
+(deftest library-without-budget-is-a-compile-error
+  (let [config {:bazel/version 1 :module {:name "fx" :version "0.0.1"}
+                :targets [{:label "//fx:bare"}
+                          {:label "//fx:partial" :caps {:vs #{"wasi:cli/stdout"}}}
+                          {:label "//fx:bareprog" :rule :glojure_program}]}]
+    (testing "§4.4: a library with capability-tagged code and no budget at all errors at analysis"
+      (let [e (thrown (fn [] (model/check-analysis-budgets! config {"//fx:bare" {:vs #{"wasi:cli/stdout"}}})))]
+        (is (= :build-model/no-budget (:type (ex-data e))))
+        (is (= :analysis (:phase (ex-data e))))
+        (is (= "wasi:cli/stdout" (:capability (ex-data e))))))
+    (testing "a per-sister budget map with the leg absent declares no budget for that leg"
+      (is (= :build-model/no-budget
+             (:type (ex-data (thrown (fn [] (model/check-analysis-budgets!
+                                             config {"//fx:partial" {:lpy #{"wasi:clocks/wall-clock"}}}))))))))
+    (testing "a library with an empty inferred set needs no budget"
+      (is (some? (model/check-analysis-budgets! config {"//fx:bare" {:vs #{}}}))))
+    (testing "a *_program rule is program mode: no analysis error without a budget"
+      (is (= :program (model/target-kind config "//fx:bareprog")))
+      (is (some? (model/check-analysis-budgets! config {"//fx:bareprog" {:glojure #{"wasi:sockets/tcp"}}}))))
+    (testing "default kind is :library"
+      (is (= :library (model/target-kind config "//fx:bare"))))))

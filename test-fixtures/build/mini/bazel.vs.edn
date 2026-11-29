@@ -2,7 +2,7 @@
 ;; Base: the W3 fixture's file (claude/bazel-w3-fixture @ 737114bf78, not yet on
 ;; integration at this lane's base 9f2bdd2a26) plus W4-D's additions:
 ;;   · per-sister :caps budgets (§3.1) on every target — D2 is enforced on them;
-;;   · :kind :program on mini.app and //:miniprobe (D2's lockfile shape), libraries by default;
+;;   · :kind :program on mini.app, and //:miniprobe a program by its :rule :glojure_program (D2 lockfile shape);
 ;;   · the :glojure (Go) and :jank legs: LIVE from W4-C (claude/bazel-w4c-go-jank @ 9d31392f8b),
 ;;     in W4-C's own names — the Go leg is W4-C's program //:miniprobe (go/cmd/miniprobe, linking
 ;;     go/minihttp, net/http), the jank leg is W4-C's jank target //jank/clock:clock
@@ -39,7 +39,7 @@
                          "wasi:io/streams" "wasi:random/random"}}}
            ;; W4-C's Go program. Budget = W4-C's Layer-1 tagger output for it (21 names) — W4-D's choice;
            ;; narrowing it tightens the D2 program (lockfile) gate.
-           {:label "//:miniprobe" :kind :program
+           {:label "//:miniprobe" :rule :glojure_program
             :caps {:glojure #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
                               "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
                               "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:http/incoming-handler"
@@ -48,7 +48,7 @@
                               "wasi:sockets/network" "wasi:sockets/tcp" "wasi:sockets/tcp-create-socket"
                               "wasi:sockets/udp"}}}
            ;; W4-C's jank target: the DECLARED set from W4-C's build_jank_test (jank has no tagger).
-           {:label "//jank/clock:clock"
+           {:label "//jank/clock:clock" :rule :jank_library
             :caps {:jank #{"wasi:cli/stdout" "wasi:cli/stderr" "wasi:cli/exit" "wasi:io/streams"
                            "wasi:filesystem/types" "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"
                            "wasi:cli/environment"}}}]

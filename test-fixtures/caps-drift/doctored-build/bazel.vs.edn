@@ -1,4 +1,9 @@
-;; W4-D negative fixture (a): a library with no budget, whose built module carries one import beyond its inferred set.
+;; W4-D negative fixture (a): a library whose built module carries one import beyond its inferred set.
+;; Its budget is hello.wasm's proven set (capability plan §4.4: a library with capabilities must declare a
+;; budget — :build-model/no-budget otherwise), so analysis passes and the DRIFT RULE is what fails.
 {:bazel/version 1 :module {:name "fx-doctored" :version "0.0.1"}
  :sisters {:vs {:runtime :wasmtime}}
- :targets [{:label "//fx:doctored"}]}
+ :targets [{:label "//fx:doctored"
+            :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stdin" "wasi:cli/stdout"
+                         "wasi:cli/stderr" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}}}]}

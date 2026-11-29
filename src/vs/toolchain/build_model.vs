@@ -22,6 +22,8 @@
      :build-model/bad-label           a label string that does not parse (parse-label)
      :build-model/bad-unit            :unit outside #{:ns :record :lib}
      :build-model/bad-kind            :kind outside #{:library :program} (W4-D, D2)
+     :build-model/over-budget         (check-analysis-budgets!) a library's inferred set past its budget
+     :build-model/no-budget           (check-analysis-budgets!) a library leg with capabilities and no budget
      :build-model/bad-caps            :caps neither a set of strings nor a per-sister map
                                       of sets of strings
      :build-model/unknown-capability  a :caps name absent from vs.cap/capabilities — the
@@ -349,10 +351,19 @@
   [config label]
   (first (filter (fn [t] (= label (:label t))) (:targets config))))
 
+(defn- program-rule?
+  "a :rule naming a program/binary rule (glojure_program, vs_binary …): the Bazel-side form of the capability
+   plan's program mode (wasi-capability-mapping IMPL-PLAN §4.4)"
+  [rule]
+  (and (some? rule)
+       (let [n (name rule)] (or (str/ends-with? n "_program") (str/ends-with? n "_binary")))))
+
 (defn target-kind
-  "label's D2 kind in config: the override's :kind, else :library"
+  "label's D2 kind in config: the override's :kind; else :program when its :rule is a *_program / *_binary
+   rule; else :library (every :paths root is a library root — capability plan §4.4's library mode)"
   [config label]
-  (or (:kind (target-override config label)) :library))
+  (let [t (target-override config label)]
+    (or (:kind t) (if (program-rule? (:rule t)) :program :library))))
 
 (defn leg-budget
   "label's declared budget for leg (a sister keyword) in config, or nil when none is declared"
@@ -366,12 +377,21 @@
   "Layer 1 (analysis) budget enforcement over inferred {label {sister #{…}}}: for every LIBRARY leg with a
    declared budget, inferred ⊆ budget, else the HARD COMPILE ERROR — ex-info :build-model/over-budget with
    {:phase :analysis :label :leg :capability (first name past the budget) :extra […] :budget […]}.
-   Programs are skipped here (their gate is the lockfile). Answers inferred."
+   A library leg with a non-empty inferred set and NO declared budget is also a compile error,
+   :build-model/no-budget (capability plan §4.4). Programs are skipped here (their gate is the lockfile).
+   Answers inferred."
   [config inferred]
   (doseq [label (by-str (keys inferred))
           leg (by-str (keys (get inferred label)))]
     (let [inf (get-in inferred [label leg])
           b (leg-budget config label leg)]
+      ;; capability plan §4.4: a library with capability-tagged code and NO budget at all is an analyzer error
+      (when (and (nil? b) (seq inf) (not= :program (target-kind config label)))
+        (fail :build-model/no-budget
+              (str "compile error: library " label " leg " leg " infers " (str/join ", " (sorted-strs inf))
+                   " and declares no :caps budget for that leg — D2: a library with capabilities must declare its budget")
+              {:phase :analysis :label label :leg leg :capability (first (sorted-strs inf))
+               :extra (sorted-strs inf) :budget nil}))
       (when (and (some? b) (not= :program (target-kind config label)))
         (let [extra (sorted-strs (filter (fn [c] (not (contains? b c))) inf))]
           (when (seq extra)
