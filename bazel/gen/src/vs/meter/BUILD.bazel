@@ -1,0 +1,32 @@
+# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "vs.meter.input",
+    ns = "vs.meter.input",
+    srcs = ["//:src/vs/meter/input.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.meter.schedule",
+    ns = "vs.meter.schedule",
+    srcs = ["//:src/vs/meter/schedule.vs"],
+    deps = ["//bazel/gen/src/vs/toolchain:vs.toolchain.sha256"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)

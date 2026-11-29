@@ -1,0 +1,1242 @@
+# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "vs.alpha",
+    ns = "vs.alpha",
+    srcs = ["//:src/vs/alpha.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.analyzer",
+    ns = "vs.analyzer",
+    srcs = ["//:src/vs/analyzer.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.analyzer-scope",
+    ns = "vs.analyzer-scope",
+    srcs = ["//:src/vs/analyzer_scope.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.array",
+    ns = "vs.array",
+    srcs = ["//:src/vs/array.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.atom",
+    ns = "vs.atom",
+    srcs = ["//:src/vs/atom.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.atom"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.bin",
+    ns = "vs.bin",
+    srcs = ["//:src/vs/bin.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.browser-loader",
+    ns = "vs.browser-loader",
+    srcs = ["//:src/vs/browser_loader.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.build-engine",
+    ns = "vs.build-engine",
+    srcs = ["//:src/vs/build_engine.vs"],
+    deps = [
+        "//bazel/gen/src/vs/toolchain:vs.toolchain.build-cas",
+        "//bazel/gen/src/vs/toolchain:vs.toolchain.build-keys",
+        "//bazel/gen/src/vs/toolchain:vs.toolchain.build-model",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.cap",
+    ns = "vs.cap",
+    srcs = ["//:src/vs/cap.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.cli",
+    ns = "vs.cli",
+    srcs = ["//:src/vs/cli.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.cljs",
+    ns = "vs.cljs",
+    srcs = ["//:src/vs/cljs.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.clock",
+    ns = "vs.clock",
+    srcs = ["//:src/vs/clock.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.codec",
+    ns = "vs.codec",
+    srcs = ["//:src/vs/codec.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.compare",
+    ns = "vs.compare",
+    srcs = ["//:src/vs/compare.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.compiler-utils",
+    ns = "vs.compiler-utils",
+    srcs = ["//:src/vs/compiler_utils.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.core",
+    ns = "vs.core",
+    srcs = ["//:src/vs/core.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.core-vars",
+    ns = "vs.core-vars",
+    srcs = ["//:src/vs/core_vars.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.crc32",
+    ns = "vs.crc32",
+    srcs = ["//:src/vs/crc32.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.crypto",
+    ns = "vs.crypto",
+    srcs = ["//:src/vs/crypto.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.crypto"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.cst",
+    ns = "vs.cst",
+    srcs = ["//:src/vs/cst.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.dataset",
+    ns = "vs.dataset",
+    srcs = ["//:src/vs/dataset.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.deftype",
+    ns = "vs.deftype",
+    srcs = ["//:src/vs/deftype.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.digest",
+    ns = "vs.digest",
+    srcs = ["//:src/vs/digest.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.dom",
+    ns = "vs.dom",
+    srcs = ["//:src/vs/dom.vs"],
+    deps = [
+        ":vs.cljs",
+        ":vs.host",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.edn",
+    ns = "vs.edn",
+    srcs = ["//:src/vs/edn.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.encoding",
+    ns = "vs.encoding",
+    srcs = ["//:src/vs/encoding.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.eve-constants",
+    ns = "vs.eve-constants",
+    srcs = ["//:src/vs/eve_constants.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.eve-stream",
+    ns = "vs.eve-stream",
+    srcs = ["//:src/vs/eve_stream.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.file",
+    ns = "vs.file",
+    srcs = ["//:src/vs/file.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.flat",
+    ns = "vs.flat",
+    srcs = ["//:src/vs/flat.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.form-runtime",
+    ns = "vs.form-runtime",
+    srcs = ["//:src/vs/form_runtime.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.fsync",
+    ns = "vs.fsync",
+    srcs = ["//:src/vs/fsync.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.host",
+    ns = "vs.host",
+    srcs = ["//:src/vs/host.vs"],
+    deps = ["//bazel/gen/src/vs/cljs:vs.cljs.json"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.http",
+    ns = "vs.http",
+    srcs = ["//:src/vs/http.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.http"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.http-server",
+    ns = "vs.http-server",
+    srcs = ["//:src/vs/http_server.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.http-server"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.intern",
+    ns = "vs.intern",
+    srcs = ["//:src/vs/intern.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.interop",
+    ns = "vs.interop",
+    srcs = ["//:src/vs/interop.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.ir",
+    ns = "vs.ir",
+    srcs = ["//:src/vs/ir.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.jit-wasm",
+    ns = "vs.jit-wasm",
+    srcs = ["//:src/vs/jit_wasm.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.jlog",
+    ns = "vs.jlog",
+    srcs = ["//:src/vs/jlog.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.kernel-collections",
+    ns = "vs.kernel-collections",
+    srcs = ["//:src/vs/kernel_collections.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.kernel-k-twins",
+    ns = "vs.kernel-k-twins",
+    srcs = ["//:src/vs/kernel_k_twins.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.keyring",
+    ns = "vs.keyring",
+    srcs = ["//:src/vs/keyring.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.list",
+    ns = "vs.list",
+    srcs = ["//:src/vs/list.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.macros",
+    ns = "vs.macros",
+    srcs = ["//:src/vs/macros.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.main",
+    ns = "vs.main",
+    srcs = ["//:src/vs/main.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.map",
+    ns = "vs.map",
+    srcs = ["//:src/vs/map.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.map-entry",
+    ns = "vs.map-entry",
+    srcs = ["//:src/vs/map_entry.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.math",
+    ns = "vs.math",
+    srcs = ["//:src/vs/math.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.mem",
+    ns = "vs.mem",
+    srcs = ["//:src/vs/mem.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.memstat",
+    ns = "vs.memstat",
+    srcs = ["//:src/vs/memstat.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.merkle",
+    ns = "vs.merkle",
+    srcs = ["//:src/vs/merkle.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.meter",
+    ns = "vs.meter",
+    srcs = ["//:src/vs/meter.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.net",
+    ns = "vs.net",
+    srcs = ["//:src/vs/net.vs"],
+    deps = [":vs.host"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.nexus",
+    ns = "vs.nexus",
+    srcs = ["//:src/vs/nexus.vs"],
+    deps = [":vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.numeric",
+    ns = "vs.numeric",
+    srcs = ["//:src/vs/numeric.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.obj",
+    ns = "vs.obj",
+    srcs = ["//:src/vs/obj.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.protocol",
+    ns = "vs.protocol",
+    srcs = ["//:src/vs/protocol.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.read-region",
+    ns = "vs.read-region",
+    srcs = ["//:src/vs/read_region.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.reader",
+    ns = "vs.reader",
+    srcs = ["//:src/vs/reader.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.record",
+    ns = "vs.record",
+    srcs = ["//:src/vs/record.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.region",
+    ns = "vs.region",
+    srcs = ["//:src/vs/region.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.region"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.replicant",
+    ns = "vs.replicant",
+    srcs = ["//:src/vs/replicant.vs"],
+    deps = [
+        ":vs.cljs",
+        ":vs.dom",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.retire",
+    ns = "vs.retire",
+    srcs = ["//:src/vs/retire.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.sandbox-meter",
+    ns = "vs.sandbox-meter",
+    srcs = ["//:src/vs/sandbox_meter.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.session",
+    ns = "vs.session",
+    srcs = ["//:src/vs/session.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.crypto"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.set",
+    ns = "vs.set",
+    srcs = ["//:src/vs/set.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.sorted",
+    ns = "vs.sorted",
+    srcs = ["//:src/vs/sorted.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.src-api",
+    ns = "vs.src-api",
+    srcs = ["//:src/vs/src_api.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.src-cmd",
+    ns = "vs.src-cmd",
+    srcs = ["//:src/vs/src_cmd.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.src-eval",
+    ns = "vs.src-eval",
+    srcs = ["//:src/vs/src_eval.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.stm",
+    ns = "vs.stm",
+    srcs = ["//:src/vs/stm.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.tally",
+    ns = "vs.tally",
+    srcs = ["//:src/vs/tally.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.tensor",
+    ns = "vs.tensor",
+    srcs = ["//:src/vs/tensor.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.thread",
+    ns = "vs.thread",
+    srcs = ["//:src/vs/thread.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.thread"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.type",
+    ns = "vs.type",
+    srcs = ["//:src/vs/type.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.uuid",
+    ns = "vs.uuid",
+    srcs = ["//:src/vs/uuid.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.vec",
+    ns = "vs.vec",
+    srcs = ["//:src/vs/vec.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.view",
+    ns = "vs.view",
+    srcs = ["//:src/vs/view.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.vsfmt",
+    ns = "vs.vsfmt",
+    srcs = ["//:src/vs/vsfmt.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.watcher",
+    ns = "vs.watcher",
+    srcs = ["//:src/vs/watcher.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.wire",
+    ns = "vs.wire",
+    srcs = ["//:src/vs/wire.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.wire"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)

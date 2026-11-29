@@ -1,0 +1,36 @@
+# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "vs.nrepl.bencode",
+    ns = "vs.nrepl.bencode",
+    srcs = ["//:src/vs/nrepl/bencode.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.nrepl.server",
+    ns = "vs.nrepl.server",
+    srcs = ["//:src/vs/nrepl/server.vs"],
+    deps = [
+        "//bazel/gen/src/vs/repl:vs.repl.eval",
+        "//bazel/gen/src/vs/repl:vs.repl.session",
+        "//bazel/gen/src/vs/repl:vs.repl.vocab",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)

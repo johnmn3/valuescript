@@ -1,0 +1,131 @@
+# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "java.net.MalformedURLException",
+    ns = "java.net.MalformedURLException",
+    srcs = ["//:src/java/net/MalformedURLException.vs"],
+    deps = [
+        "//bazel/gen/src/java/io:java.io.IOException",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.net.URI",
+    ns = "java.net.URI",
+    srcs = ["//:src/java/net/URI.vs"],
+    deps = [
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.net.MalformedURLException",
+        ":java.net.URISyntaxException",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.net.URISyntaxException",
+    ns = "java.net.URISyntaxException",
+    srcs = ["//:src/java/net/URISyntaxException.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.net.URL",
+    ns = "java.net.URL",
+    srcs = ["//:src/java/net/URL.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.net.MalformedURLException",
+        ":java.net.URI",
+        ":java.net.UnknownHostException",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.net.URLDecoder",
+    ns = "java.net.URLDecoder",
+    srcs = ["//:src/java/net/URLDecoder.vs"],
+    deps = [
+        "//bazel/gen/src/java/io:java.io.UnsupportedEncodingException",
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.net.URLEncoder",
+    ns = "java.net.URLEncoder",
+    srcs = ["//:src/java/net/URLEncoder.vs"],
+    deps = [
+        "//bazel/gen/src/java/io:java.io.UnsupportedEncodingException",
+        "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.net.UnknownHostException",
+    ns = "java.net.UnknownHostException",
+    srcs = ["//:src/java/net/UnknownHostException.vs"],
+    deps = [
+        "//bazel/gen/src/java/io:java.io.IOException",
+        "//bazel/gen/src/vs:vs.interop",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
