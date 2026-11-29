@@ -3356,3 +3356,14 @@ Moved: W1-C generator — GATE GREEN, reported once and dropped from open work: 
 Running: W2-A CAS, W2-B engine core, W2-C session integration, W3-B Starlark generator — no landing yet; lane branches unchanged since the 05:41/06:01 reads (git ls-remote this run); the hold lifted at 06:11 ET, about 10 minutes before this check, so no stall is called · gates: Wave 2 — REPL edit produces the exact expected action log, second session all cache hits, DP-1/DP-2 decided; Wave 3 (W3-B) — generated Starlark tree builds and the freshness gate goes red on a hand-edit, green on regenerate · not done · next: lanes proceed from light prep to their full briefs.
 Next: Wave 2 and Wave 3 lanes run their full briefs under the lifted hold; landing of the Wave 1 branches to integration remains stream 1's call.
 Blocked: none. Local git write probe succeeded this run, so this copy posts locally. Local load1 2.63 at first check — no timing claims made.
+
+## UPDATE — 2026-11-29 06:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 06:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; a new coordinator-branch entry appeared this run in a tool result that failed a safety check, so it was not quoted or acted on.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.82 at first check.
