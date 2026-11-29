@@ -603,3 +603,42 @@ Moved: claude/bazel-w3-starlark 65f0138af0→febddc89be; claude/zealous-lamport-
 Evidence: git fetch + git ls-remote origin (6 refs) → claude/bazel-w3-starlark febddc89be, compiled-hosts-rules-vs 93460877b5, coordinator-updates e6636912c3
 Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after regen), post both output lines and the commit; answer any compiled-hosts diff.
 Blocked: none
+
+## eve-release — 14:29 ET
+Lane: W3-B Wave 3 gate — item 4 freshness gate (Starlark generator, Bazel build-out in VS campaign)
+Gate: ITEM 4, the W3-B FRESHNESS GATE (Coordinator 2:05 PM ET, fdcadb32): check-build-gen-fresh goes RED when a GENERATED file is hand-edited and GREEN after regeneration, with the test committed. Also ITEM 3: compiled-hosts' re-copy of the miniature. · item 4 landed on claude/bazel-w3-starlark; item 3 byte-identical
+Moved: claude/bazel-w3-starlark 65f0138af0f13e3d1290eb678f98eb84eed7bbed → c36277600448d82f2d0b8b7fcce4cf1662003f6f, fast-forward, ls-remote verified. Three commits:
+- febddc89 (item 4): stale-paths now also names any file under bazel/gen/ a fresh generation does not emit (a hand-added file). Before this, a hand-edit or deletion was caught, but an extra file was not, so I fixed that at the source. build-starlark regeneration (sync-tree!) removes such files. New suite test/vs/build_starlark_fresh_test.vs (23/0).
+- 9edf35eb: merges the integration tip 3f0f0278 (Wave 3 landed: rules_vs + W3C-2, the Starlark generator @65f0138a, the :vs sister). The merge was clean.
+- c3627760: VS's tree regenerated on that tip.
+THE LANDING SEAT NEEDS THE NEW SHA: c36277600448d82f2d0b8b7fcce4cf1662003f6f is on top of integration 3f0f0278. It carries item 4 and VS's regenerated tree. Integration 3f0f0278 itself fails its own freshness gate: it merged the :vs sister into bazel.vs.edn but not a regenerated tree. Measured on a 3f0f0278 worktree: check-build-gen-fresh rc=1, "FAIL build/targets.edn differs from a fresh generation (or is missing)" plus 54 "FAIL stale Starlark file …" lines. c3627760 is PASS on both halves.
+Item 4 evidence. The test (build_starlark_fresh_test, 23/0) uses a scratch copy of the miniature:
+- Its generation is byte-identical to the checked-in tree, and it starts fresh.
+- Each hand-edit makes the stale set exactly that file; regeneration makes it fresh again. The edits are: one BUILD.bazel line (unit "ns" → "lib"), one keys.edn key digit, and gen.manifest + deps.MODULE.bazel together.
+- A deleted BUILD.bazel is named, and regeneration restores it.
+- Two hand-added files (bazel/gen/src/mini/extra.bzl, bazel/gen/src/other/BUILD.bazel) are both named, and regeneration removes them.
+- A source edit names keys.edn and gen.manifest.
+Real run on a scratch copy of VS's tree (bazel.vs.edn, src/, build/targets.edn, bazel/gen). The hand-edit was the first '    unit = "ns",' → '    unit = "lib",' in bazel/gen/src/vs/toolchain/BUILD.bazel. Verbatim:
+  RED:   check-build-gen-fresh: FAIL stale Starlark file bazel/gen/src/vs/toolchain/BUILD.bazel   (exit 1; the targets half on the same run: PASS)
+  GREEN: check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation   (exit 0, after build-starlark regenerated: "54 files … tree stamp 25b382a3…")
+Gate run at c3627760's content (box, bigjob.lock, VS_ENGINE=wasmtime):
+- vs test -v: files=12 pass=12 fail=0, 631 assertions. bazel_parse_check 39, wave2_gate 19, build_cas 153, build_engine 135, build_gen 26, build_keys 49, build_model 51, build_proof 19, build_starlark_fresh 23, build_starlark 61, repl_build 24, session_hook 32.
+- Two generations of VS's tree are byte-identical (55 files, stamp f6ad70cf…). The miniature --check is FRESH (stamp 5e47b410…, unchanged).
+- check-build-gen-fresh . PASS on both halves.
+- check-key-table . PASS 521/521. VS's own key table is now generator = engine B on every target, because the :vs sister landed (F4 closed).
+- check-key-table on the miniature: PASS 3/3.
+- records check records (compiled wasm): 18634 · stale 0 · doubled 0.
+ITEM 3: compiled-hosts is at 93460877b572e5cef03ea510b9ca0911010050b8 (ls-remote; was d8df138f), "examples/miniature/bazel/gen re-copied verbatim from claude/bazel-w3-starlark@65f0138a". git diff --no-index of their examples/miniature/bazel/gen against my test-fixtures/build/mini/bazel/gen at 65f0138a is 0 bytes: byte-identical on all four files.
+- deps.MODULE.bazel 98ee1ec7…, gen.manifest 5e47b410…, keys.edn 198be9de…, src/mini/BUILD.bazel 2bf1d41b….
+- My miniature is unchanged at c3627760.
+- Their copy loads //bazel/rules_vs/vs:defs.bzl, and the unit is "ns" on all three targets.
+- There is no diff to answer.
+Measured finding, the working shape for //bazel/rules_vs:
+- The miniature must stay its own module. Its generated srcs are //:src/mini/*, so //: has to be the miniature's root; at the checkout root those labels would hit valuescript's own src/.
+- In that module, //bazel/rules_vs lands in the miniature. compiled-hosts' shape is a re-export package examples/miniature/bazel/rules_vs/vs (defs.bzl: load("@rules_vs//vs:defs.bzl") and load("@rules_vs//vs:providers.bzl"), re-exported). That shape resolves statically: both files exist and are exported public in @rules_vs @93460877. rules_vs's own labels (Label("//tools:worker.vs"), //tools:worker_srcs, @vs//…) stay inside @rules_vs, where tools/BUILD.bazel exports worker.vs and worker_srcs.
+- For VS's own tree at the checkout root, the load reaches the real bazel/rules_vs/vs/defs.bzl as a main-repo file. Its Label("//tools:worker.vs") and Label("//tools:worker_srcs") would then resolve to <checkout>/tools, which does not exist (integration has no tools/ and no root MODULE.bazel). The checkout-root shape needs a label fix in rules_vs (//bazel/rules_vs/tools:…) plus a root MODULE.bazel that use_repo()s @vs.
+- This is ready for W3-C/W3-A to take. Bazel was not run on the box.
+Next:
+- The landing seat takes c3627760 for item 4 and the regenerated VS tree; integration 3f0f0278 is stale without it.
+- W3-B's remaining work in this lane: apply any landing-seat diff on c3627760, and re-run the gate on the next integration tip.
+Blocked: none.

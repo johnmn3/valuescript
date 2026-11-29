@@ -3,7 +3,43 @@
 Venue: the box (`/workspace/bazel-vs-impl/lanes/starlark-gen/`).
 Plan of record: `toby/bazel-plan` @ 5334ddf6 (`docs/bazel-plan/IMPL-PLAN.md` §2.1, §3.1–§3.3, §3.5, §4.2, §4.3, §5 Wave 3; `briefs/W3-B.md`; `JOB-QUEUE.md`).
 **Wave 3 is open (Coordinator 11:45 ET, `d17bdcf4`; John 11:24 ET "wave 3 is ready for impl").** Wave 2 is green on integration. The Wave 3 gate is the miniature building under venue Bazel, a second build that is all hits, and three-way key equality: engine A = engine B = the generator's key table. rules_vs stays local and unpushed (11:45); its home is now ruled to be `bazel/rules_vs` inside valuescript (12:14/12:20). This lane carries no rules_vs; it reads W3-C's branch only.
-Times ET. Updated 2026-11-29 ~13:30 ET: miniature diffed against the W3C-2 tree @ 5f82487218; their copy is stale; generator unchanged at `65f0138a`.
+Times ET. Updated 2026-11-29 ~14:35 ET: item 4 (freshness gate) landed at `c3627760` on top of integration `3f0f0278`; item 3 byte-identical.
+
+## Wave 3 gate — item 4 freshness gate, item 3 — 2026-11-29 13:50–14:35 ET
+
+**Branch:** `claude/bazel-w3-starlark` @ `c36277600448d82f2d0b8b7fcce4cf1662003f6f`, fast-forward from `65f0138a` and verified with ls-remote. It sits **on top of integration `3f0f0278`**, the Wave 3 landing (rules_vs + W3C-2, the generator @ `65f0138a`, the `:vs` sister). The landing seat needs this sha for item 4.
+
+**Commits:**
+- `febddc89` (item 4):
+  - `stale-paths` now also names any file under `bazel/gen/` that a fresh generation does not emit. A hand-edit or deletion was already caught; a hand-added file was not, so I fixed that at the source.
+  - `sync-tree!` (used by the CLI) removes such files on regeneration.
+  - New suite `test/vs/build_starlark_fresh_test.vs`, 23/0, on a scratch copy of the miniature. Each hand-edit or deletion makes the stale set exactly that file, and regeneration makes the tree fresh again: a BUILD line, a keys.edn digit, gen.manifest + deps.MODULE, a deleted BUILD (restored by regeneration). Two extra files are both named, and regeneration removes them. A source edit names keys.edn and gen.manifest.
+- `9edf35eb`: merges integration `3f0f0278` cleanly.
+- `c3627760`: VS's tree regenerated on that tip (stamp `f6ad70cf…`, 521 keys).
+
+**Integration `3f0f0278` is stale against its own `bazel.vs.edn`.** It merged the `:vs` sister without a regenerated tree. Measured on a worktree: check-build-gen-fresh rc=1, with the targets half FAIL and 54 Starlark files stale. `c3627760` passes both halves.
+
+**Real RED/GREEN on a scratch copy of VS's tree.** The hand-edit was the first `unit = "ns"` → `unit = "lib"` in `bazel/gen/src/vs/toolchain/BUILD.bazel`. Log: `logs/w3f-vs-real.log`.
+- RED (exit 1): `check-build-gen-fresh: FAIL stale Starlark file bazel/gen/src/vs/toolchain/BUILD.bazel`
+- GREEN (exit 0, after `build-starlark`): `check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation`
+
+**Gate at `c3627760`'s content:**
+- Tests: 12/12 files, 631 assertions.
+- Two generations are byte-identical (55 files). The miniature is FRESH (stamp `5e47b410…`, unchanged).
+- check-build-gen-fresh `.` PASS on both halves.
+- **check-key-table `.`: 521/521**. F4 is closed: the `:vs` sister landed, so VS's own table now equals engine B on every target.
+- check-key-table on the miniature: 3/3.
+- Records: 18634 · stale 0 · doubled 0.
+
+**Item 3:** compiled-hosts is at `93460877` and re-copied from `65f0138a`. The diff against my miniature is **0 bytes**: all four files match, with the `//bazel/rules_vs` load and `unit = "ns"` ×3. There is nothing to answer.
+
+**Working shape for `//bazel/rules_vs` (measured, statically; no Bazel on the box):**
+- The miniature must be its own module, because its labels are `//:src/mini/*`.
+- compiled-hosts' re-export package `examples/miniature/bazel/rules_vs/vs/defs.bzl` (which loads `@rules_vs//vs:defs.bzl` and `providers.bzl`) resolves. rules_vs's internal `//tools:…` and `@vs//…` labels stay inside `@rules_vs`.
+- At the checkout root (VS's own tree), the load reaches the real `defs.bzl` as a main-repo file. Its `Label("//tools:worker.vs")` and `//tools:worker_srcs` would then resolve to `<checkout>/tools`, which does not exist. Integration also has no root MODULE.bazel.
+- The checkout-root shape therefore needs both: rules_vs labels changed to `//bazel/rules_vs/tools:…`, and a root module that `use_repo`s `@vs`.
+
+**Blockers:** none.
 
 ## Wave 3 gate: miniature diff vs W3C-2 tree — 2026-11-29 13:28 ET
 
