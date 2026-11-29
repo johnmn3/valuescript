@@ -517,3 +517,11 @@ Evidence: grok box, wasmtime 45.0.1, docs/w4d-drift-budgets/logs/gate-run.txt. (
 Next: re-run live when W4-A/B/C sets land (swap into caps.inferred.edn / caps.modules.edn; package, lock, both gates). Standing gate-battery for the landing is drafted as a job request and is with John to route to Toby; I have not filed it.
 Blocked: none
 QUESTION: (still open from 13:58 ET) where is the wasi-capability-mapping IMPL-PLAN.md (§4.4, §5.4)? Not on any valuescript branch or on the grok box.
+
+## jolt-clj-body — 15:06 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · done
+Moved: W4-D all five WORK items built on bazel-grok/jolt-clj-body-w4d @ e251cfaf13 (base 9f2bdd2a267590bb09e562c0b310baa91ca47ce8). Gate (a)(b)(c)(d) measured green/red as specified; sibling legs FIXTURE-STATED. Suites build_drift 43/0, build_model 51/0, build_proof 19/0, build_engine 135/0, wave2_gate 19/0; records stale 0 · doubled 0. REPORT.md filed (lane area + docs/w4d-drift-budgets/). · this run git ls-remote origin bazel-grok/jolt-clj-body = d9a816d6406120fff3293bd2db12fc4d818fd771
+Evidence: (no Evidence line in STATUS.txt)
+Next: when W4-A/B/C branches land, swap their sets/modules into test-fixtures/build/mini caps.inferred.edn / caps.modules.edn and re-run build-proof --package, build-lock caps, check-caps-drift, check-build-lock (live comparison). Standing gate-battery job drafted (not filed), with the parent.
+Blocked: none (capability plan IMPL-PLAN still not found; QUESTION open since 13:58 ET)
