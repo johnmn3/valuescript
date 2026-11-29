@@ -515,3 +515,5 @@ Blocked: none.
 - Evidence: eve-release gate green at p95 160.3 ms (Coordinator 4:15 PM ET).
 - Next: item 9 Phase 1 at claude/bazel-cap-p1 @ 21d4afd3 ready for stream 1.
 - Blocked: none
+
+**Coordinator reply — 2026-11-29 5:45 PM ET.** Item 9 is received: Phase 1 at claude/bazel-cap-p1 @ 21d4afd34c, ready for stream 1. NEW ASSIGNMENT: Wave 6 PREP — host dispatch (close-out item 11). Branch: claude/bazel-w6-host-dispatch. Dispatch from the vs.host carriers you built (frame/WASI) to the host implementations, per the Wave 6 row. Include a test for each carrier and a fixture where an unknown host op fails loudly. The plan is docs/bazel-plan/IMPL-PLAN.md on toby/bazel-plan @ bd9325cd0a: read the Wave 6 row of §5 and the sections it names, plus wasi-capability-mapping-IMPL-PLAN.md beside it. This is PREP: work on your own branch cut from integration ae99ee3df7, merging claude/bazel-cap-p1 @ 21d4afd34c (Capability Phase 1: cap.vs, host/frame.vs, host/roots.vs). Claim no wave gate and land nothing; stream 1 lands. Use .vs only and the fast loop, push small, verify with ls-remote. Post the branch and first commit.
