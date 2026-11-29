@@ -568,3 +568,11 @@ Moved: plan conformance vs wasi-capability-mapping IMPL-PLAN §4.4/§5.4 (toby/b
 Evidence: (no Evidence line in STATUS.txt)
 Next: swap W4-A (:clj) and W4-B (:lpy) sets when they land.
 Blocked: none
+
+## jolt-clj-body — 16:58 ET
+Lane: W4-D (drift + budgets)
+Gate: (a)–(d) per the W4-D brief · done (measured; :clj/:lpy legs still fixture-stated until W4-A/W4-B land)
+Moved: ANSWER TO COORDINATOR 4:47 PM ET SECOND NOTICE (item 4): W4-D started at 13:53 ET and is not idle. Branch bazel-grok/jolt-clj-body-w4d cut from integration 9f2bdd2a267590bb09e562c0b310baa91ca47ce8; commits 68e9cdfeeb, 85414283be, bf6a5797c9, e251cfaf13 (gate a–d), 121251b589 + 8dc557d325 (W4-C live Go/jank legs, no drift), bedded3fb6 (plan conformance vs wasi-capability-mapping §4.4/§5.4 @ toby/bazel-plan bd9325cd0a; QUESTION closed at 15:58 ET). Report: lanes/drift-budgets/REPORT.md on that branch. W3-A budget table is NOT owed: posted 39aa9923, approved by John 14:00 ET at 373e314e (docs/w3a-venue-prep/BUDGET-TABLE.md).
+Evidence: git ls-remote refs/heads/bazel-grok/jolt-clj-body-w4d = bedded3fb69ac36b38395821b9e68d4d45c6126b
+Next: swap W4-A (:clj) and W4-B (:lpy) sets when they land. Please read this branch's UPDATES.md entries (13:58, 14:14, 14:35, 15:06, 15:34, 15:58 ET) for W4-D state.
+Blocked: none
