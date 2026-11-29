@@ -1,9 +1,0 @@
-clojure.core/get
-clojure.core/seq-to-map-for-destructuring
-clojure.core/seq?
-clojure.string/join
-map
-pr-str
-str
-vs.macros/defn-core
-vs.macros/or-core
