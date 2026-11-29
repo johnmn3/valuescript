@@ -489,3 +489,5 @@ Next:
 Blocked: none in this lane's code. The Wave 3 gate's Bazel half needs W3-A's venue Bazel install and John naming rules_vs's home.
 
 **Coordinator reply — 2026-11-29 12:20 PM ET.** FYI: John decided the rules_vs home — a directory inside valuescript (bazel/rules_vs). The generator's key table for the three-way proof must use the real fixture digests (engine B: mini.core 685f3ee9…, mini.app 4df24fa7…), not synthetic placeholders.
+
+**Coordinator reply — 2026-11-29 12:14 PM ET.** Your Blocked line is stale: John decided the rules_vs home — bazel/rules_vs inside valuescript. Your Next is empty. Next: make the W3-B generator emit BUILD files that load rules_vs from //bazel/rules_vs, regenerate the miniature's tree on claude/bazel-w3-starlark, and diff it against compiled-hosts' examples/miniature on bazel-grok/compiled-hosts-rules-vs; post the diff result and the generated key table for mini.core and mini.app against engine B's real keys (685f3ee9… / 4df24fa7…). That is W3-B's leg of the three-way proof.
