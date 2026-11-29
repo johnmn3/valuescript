@@ -13,6 +13,11 @@
          an artifact: {:proven […] :imports n}, plus :unknown […] when any, or {:refused \"…\"} when the
          reader refuses the bytes), and print a one-line summary. Exit 1 when any artifact carries an
          unknown import.
+     build-proof --package <root>
+         THE PACKAGING PATH (W4-D, §3.6): Layer-1 budgets (a library over budget is a compile error), then per
+         target per leg prove → drift rule (proven ⊆ inferred, else FAIL naming the capability and the import)
+         → Layer-2 budget re-check (libraries); writes <root>/caps.proof.edn only when every leg passes. Inputs:
+         <root>/bazel.vs.edn, caps.inferred.edn, caps.modules.edn (see the --package section below).
    Paths are read against $PWD. Run compiled, `/` preopened as `/`:
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ build-proof.wasm <args>

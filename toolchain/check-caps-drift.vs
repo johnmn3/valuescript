@@ -104,6 +104,12 @@
                       b (read-bytes (str root "/" rel))
                       where (str tag " " label " " leg)]
                   (cond
+                    (and (nil? b) (some? on-file) (some? inferred))
+                    ;; not built in this checkout (e.g. the miniature's :vs legs, build outputs never committed):
+                    ;; the proven set on file is held to the inferred set as recorded; re-proved when the module exists
+                    (let [extra (vec (sort (filter (fn [c] (not (contains? (set inferred) c))) (:proven on-file))))]
+                      {:manifest-only 1 :on-file (norm (str root-rel "/" rel))
+                       :red (mapv (fn [c] (str "RED " where ": drift on file — recorded proven " c " outside its inferred set")) extra)})
                     (nil? b) {:red [(str "RED " where ": cannot read module " rel)]}
                     (nil? inferred) {:red [(str "RED " where ": no inferred set (caps.inferred.edn / declared jank :caps)")]}
                     :else
@@ -122,7 +128,8 @@
                                               " is not the module's fresh proof " (pr-str (vec (sort (:proven p)))))]
                                         :else [])))}))))
               rows)]
-    {:red (vec (mapcat :red results)) :legs (count rows) :on-file (set (keep :on-file results))}))
+    {:red (vec (mapcat :red results)) :legs (count rows) :on-file (set (keep :on-file results))
+     :manifest-only (reduce + 0 (keep :manifest-only results))}))
 
 (defn- report [label red legs]
   (doseq [l red] (println (str "check-caps-drift: " l)))
@@ -139,7 +146,7 @@
         red (vec (concat (mapcat :red checks)
                          (map (fn [w] (str "RED " w ": wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)")) missing)))]
     (report (str tree ": " (count wasm) " wasm artifacts" (if (empty? red) ", all with a proven set on file" "") " · "
-                 (count caps-roots) " caps roots, " (reduce + 0 (map :legs checks)) " legs" (if (empty? red) ", drift holds" "") " · "
+                 (count caps-roots) " caps roots, " (reduce + 0 (map :legs checks)) " legs (" (reduce + 0 (map :manifest-only checks)) " manifest-only)" (if (empty? red) ", drift holds" "") " · "
                  (count red-roots) " EXPECT-RED fixture dirs skipped")
             red 0)))
 
@@ -147,7 +154,7 @@
   (cond
     (and (= (count a) 2) (= (get a 0) "--root"))
     (let [r (check-root (abs-path (get a 1)) "")]
-      (report (str (get a 1) ": " (:legs r) " legs" (if (empty? (:red r)) ", drift holds, every proven set on file" "")) (:red r) (:legs r)))
+      (report (str (get a 1) ": " (:legs r) " legs (" (:manifest-only r) " manifest-only)" (if (empty? (:red r)) ", drift holds, every proven set on file" "")) (:red r) (:legs r)))
     (= (count a) 1) (tree-mode (abs-path (get a 0)))
     :else (do (println "usage: check-caps-drift <tree-root> · check-caps-drift --root <caps-root>") 2)))
 
