@@ -5,6 +5,8 @@
    re-plans its own namespace's action and nothing unrelated; the clock's fields stay out of the output."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.session-hook :as hook]
+            [vs.build-engine :as eng]
+            [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-cas :as cas]))
 
 (def root (str (or (System/getenv "TMPDIR") "/tmp") "/session-hook-test-" (System/currentTimeMillis)))
@@ -71,3 +73,32 @@
     (testing "run 2, identical: the same keys, every action a tier-2 hit"
       (is (= (mapv (fn [x] (mapv :key x)) r1) (mapv (fn [x] (mapv :key x)) r2)))
       (is (= {:actions 7 :built 0 :hit 7 :diverged 0 :t1 0 :t2 7 :t3 0} (hook/summary h2))))))
+
+(deftest engine-keys-labels-and-told-outcomes
+  (testing "the executed action's key is the engine's key: bk/action-key of its key-inputs, with the hook's action fields"
+    (let [h (hook/open {:on true :cas-root (str root "-k") :builder-digest "b"})
+          a (first (hook/plan! h "eval" "(ns k1)"))]
+      (is (= (bk/action-key (:key-inputs a)) (:key a)))
+      (is (= :vs.session/eval-1 (get-in a [:key-inputs :rule])))
+      (is (= {:id "valuescript-builder" :digest "b"} (get-in a [:key-inputs :tool])))
+      (is (= 'k1 (:unit a)))))
+  (testing "a reordered form sequence is another unit digest (the session's state is ordered)"
+    (is (not= (hook/unit-digest ["a" "b"]) (hook/unit-digest ["b" "a"])))
+    (is (= (hook/unit-digest ["a" "b"]) (hook/unit-digest ["a" "b"]))))
+  (testing "labels: the build-gen label of the namespace in the handoff's project, else its name"
+    (let [labels (hook/project-labels "/test-fixtures/build/mini")
+          h (hook/open {:on true :cas-root (str root "-l") :builder-digest "b" :labels labels})]
+      (is (= "//src/mini:mini.core" (get labels 'mini.core)))
+      (is (= "//src/mini:mini.core" (:label (first (hook/plan! h "eval" "(ns mini.core)")))))
+      (is (= "other" (:label (first (hook/plan! h "eval" "(ns other)")))))))
+  (testing "a hit whose answer differs is :diverged, settled in the engine as told"
+    (let [reqs [["eval" "(ns dv)"] ["eval" "(def x 1)"]]
+          _ (session (hook/open {:on true :cas-root (str root "-d") :builder-digest "b"}) reqs)
+          h (hook/open {:on true :cas-root (str root "-d") :builder-digest "b"})
+          looked (hook/lookups h (hook/plan! h "eval" "(ns dv)"))
+          lines (hook/done! h looked ["V 1 2 3 4 5 99 -" "P 1 other -"] 5)
+          e (last (:log @(:engine h)))]
+      (is (= :diverged (:outcome e)))
+      (is (= 2 (:tier e)))
+      (is (= :diverged (get-in @(:engine h) [:actions (:key e) :state])))
+      (is (= 1 (count lines))))))
