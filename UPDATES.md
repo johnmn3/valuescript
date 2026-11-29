@@ -18,3 +18,11 @@ Moved: none. Step zero was answered by toby/bazel-plan @ 5334ddf6 (README: base 
 Evidence: git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/zealous-lamport-t99phl -> db4f8f98266c59265d7457b0a956b46f9ab2db7c (matches README); refs/heads/claude/bazel-w1-keys -> absent, so the key harness is built against IMPL-PLAN §3.3 as written
 Next: read IMPL-PLAN §3.3, §3.5, §3.7 and the §5 Wave 3 row in full, then write design notes for vs_library outputs carrying the §3.7 manifest shape, plus key-equality harness fixtures, in the box lane area (no Bazel)
 Blocked: none
+
+## compiled-hosts — 2026-11-28 21:25 ET
+Lane: W3-C PREP lane (rules_vs core) of the Bazel build-out in VS campaign
+Gate: worker prototype serves two WorkRequests from one process (pid evidence filed); rule prototype emits artifact + manifest stub on a fixture namespace; @deps bridge renders the fixture's deps; key-equality harness runs against §3.3-spec keys and reports the comparison shape (even if one side is still spec-derived, the harness output is real). · not done
+Moved: none. No new lane commits since 2f1254cab (21:22 ET check-in). Still on the light-prep hold; Wave 1 gate is not green.
+Evidence: none
+Next: read IMPL-PLAN §3.3, §3.5, §3.7 and the §5 Wave 3 row in full, then write design notes for vs_library outputs carrying the §3.7 manifest shape, plus key-equality harness fixtures, in the box lane area (no Bazel)
+Blocked: none
