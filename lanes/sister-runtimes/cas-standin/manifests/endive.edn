@@ -1,0 +1,44 @@
+;; W3-D-1 REHEARSAL on the box, 2026-11-29 12:25 PM ET.
+;; These numbers are a box rehearsal, NOT venue proof and not a gate claim.
+;; The venue W3-D-1 job stays filed with Toby (edff1dcd). The vs-interp binary is not in git.
+{:sister    :endive
+ :pin       {:repo "johnmn3/valuescript"
+             :ref  "spike/chicory-selfhost"
+             :sha  "c73d7fe773d1354953ec681ee9e0d90331bcfbc7"}
+ :build     {:command "cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build"
+             :kind "rehearsal"
+             :venue "box (REHEARSAL — not venue proof)"
+             :wall-s 11
+             :loadavg {:start "1.43 1.62 1.88"
+                       :start-et "2026-11-29 12:25:14 PM ET"
+                       :end "1.76 1.68 1.90"
+                       :end-et "2026-11-29 12:25:25 PM ET"}
+             :tools "cc (Debian 14.2.0-19) 14.2.0; OpenJDK 21.0.13.1; javac 21.0.13.1"
+             :cc-exit 0
+             :build-exit 0
+             :job "W3-D-1 rehearsal / box"}
+ :artifact  {:path "spike/chicory-selfhost/aot/out/vs-interp"
+             :size-bytes 178720
+             :sha256 "fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"}
+ :smoke     {:command "vs-interp   # no module; expect usage: vs-interp on stderr"
+             :exit 64
+             :result "usage: vs-interp [--so m.so] [--compiled spec] [--promote N] [--wasm m.wasm] [--engine path] [--link name=<m.vsi|m.so>]... [--stats] [--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]"}
+ :cas       {:blob "fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"
+             :action-key nil
+             :ac-path nil
+             :standin "cas-standin/cas/fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56 (on disk, not in git)"}
+ :fetch-proof {:kind "rehearsal"
+               :venue "box (REHEARSAL — not venue proof)"
+               :when-et "2026-11-29 12:37:03 PM ET"
+               :wall-s 0
+               :loadavg {:start "4.21 4.37 3.26"
+                         :start-et "2026-11-29 12:37:03 PM ET"
+                         :end "4.21 4.37 3.26"
+                         :end-et "2026-11-29 12:37:03 PM ET"}
+               :proof-dir "/tmp/tmp.xTguAFyxUp"
+               :digest-match true
+               :smoke-exit 64
+               :no-sources-in-proof true
+               :no-cc-or-aot-build true}
+ :trust-tier :team/local
+ :note "rehearsal / box only; do not treat sha256 as a venue CAS digest; blob not committed"}

@@ -1,0 +1,35 @@
+;; W3-D-4 REHEARSAL on the box, 2026-11-29 12:36 PM ET.
+;; These numbers are a box rehearsal, NOT venue proof and not a gate claim.
+;; Jars are not in git. CLAUDE.md was not opened or copied.
+{:sister    :teavm
+ :pin       {:repo "johnmn3/atom.broker"
+             :ref  "lane-m/teavm-c1-j6"
+             :sha  "8023e82aecacd98294399a468c15c6644a58dce9"}
+ :build     {:command "bash multi-bodied/teavm/test/fork-hello.sh"
+             :kind "rehearsal"
+             :venue "box (REHEARSAL — not venue proof)"
+             :prerequisite "multi-bodied/teavm/fetch-fork-upstream.sh exit 0 (gradle-wrapper.jar not in tree; restored from upstream 0.14.0 at 12:34:12 PM ET)"
+             :wall-s 106
+             :loadavg {:start "4.18 3.89 2.88"
+                       :start-et "2026-11-29 12:34:21 PM ET"
+                       :end "5.81 4.64 3.27"
+                       :end-et "2026-11-29 12:36:07 PM ET"}
+             :tools "OpenJDK 21.0.13.1; javac 21.0.13.1; Node v24.22.1; Gradle 9.3.1; UnZip 6.00"
+             :build-exit 0
+             :job "W3-D-4 rehearsal / box"}
+ :artifact  {:path "multi-bodied/teavm/fork/core/build/libs/core-0.14.1-c1.jar"
+             :size-bytes 3006675
+             :sha256 "1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63"}
+ :related   [{:path "multi-bodied/teavm/fork/classlib/build/libs/classlib-0.14.1-c1.jar"
+              :size-bytes 17731323
+              :sha256 "b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62"}
+             {:path "multi-bodied/teavm/fork/tools/core/build/libs/core-0.14.1-c1.jar"
+              :size-bytes 68350
+              :sha256 "b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e"}]
+ :smoke     {:command "bash multi-bodied/teavm/test/fork-hello.sh (TeaVMRunner -t wasm-gc + node run-gc.js)"
+             :exit 0
+             :result "c1-fork-ok 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+             :note "fork-hello OK (27171 bytes)"}
+ :cas       {:blob nil :action-key nil :ac-path nil}
+ :trust-tier :team/local
+ :note "rehearsal / box only; do not treat as a venue CAS digest; jars not committed"}
