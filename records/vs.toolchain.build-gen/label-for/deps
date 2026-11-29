@@ -1,0 +1,4 @@
+clojure.string/last-index-of
+str
+subs
+vs.macros/defn-core

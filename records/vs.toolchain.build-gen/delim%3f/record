@@ -1,0 +1,9 @@
+vs-record 1
+name vs.toolchain.build-gen/delim?
+source src/vs/toolchain/build_gen.vs
+span sha256:ea8cbb1427fce280b2dd570388181a704959b836a48332ac2878db47a47ff48f 127
+module fn fn.wasm sha256:3a73ac508236b7984cb9c0830bb02d9d2853af0ee8e622f3479b2f438847b897 1555 kind=1
+leaf fn 0 "values-equal"
+inline vs.toolchain.build-gen/ws?
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

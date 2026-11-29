@@ -1,0 +1,8 @@
+vs-record 1
+name vs.toolchain.build-gen/ws?
+source src/vs/toolchain/build_gen.vs
+span sha256:38b1f2e4ae4a4a07e66ba3582aede4fa1c6dad6bb9bb4c56d16f34b949ef71eb 64
+module fn fn.wasm sha256:309998c68f356477ba6001293dc3d8dd28fbd3a54f85e8f8368ef6fa8c46d36b 751 kind=1
+leaf fn 0 "values-equal"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
