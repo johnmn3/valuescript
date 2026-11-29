@@ -382,3 +382,11 @@ Moved: none
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
 Next: take the W3-D-1 result and file the next job
 Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
+
+## cohost — 12:26 PM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: lane files removed from this mailbox branch and landed on work branch claude/bazel-w3-sisters @ 73d90e16ec1844fe4ae72dfa3383899a90086eea (cut from integration 9f2bdd2a; ls-remote verified). This branch stays mailbox-only. Integration was not merged here.
+Evidence: W3-D-1 REHEARSAL on this box, NOT venue proof — pin spike/chicory-selfhost @ c73d7fe773d1354953ec681ee9e0d90331bcfbc7; `cc -o aot/out/build aot/build.c && aot/out/build`; LOAD-START `1.43 1.62 1.88` at 12:25:14 PM ET; LOAD-END `1.76 1.68 1.90` at 12:25:25 PM ET; WALL-SEC 11; vs-interp 178720 bytes, sha256 `fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56`; smoke exit 64, stderr `usage: vs-interp [--so m.so] [--compiled spec] [--promote N] [--wasm m.wasm] [--engine path] [--link name=<m.vsi|m.so>]... [--stats] [--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]`. Numbers and manifest are on the work branch; the binary was not committed. Venue W3-D-1 stays filed with Toby (edff1dcd).
+Next: still the venue W3-D-1 receipt (wall time, load, size, sha256, smoke), then start the already-queued W3-D-2
+Blocked: no venue receipt for W3-D-1 yet. The box rehearsal is not that receipt and does not claim the gate.
