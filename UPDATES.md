@@ -3485,3 +3485,14 @@ Moved: W2-A CAS and W2-B engine LANDED on integration — Wave 2 collation part 
 Running: W2-C session integration — no commit or report since 08:09 ET, over 70 minutes, gate unmet; its hooks rework (engine-B hooks to the toolchain side) and the REPL-driven-build proof are still owed, and it carries the diverged-action engine fix for the part-2 merge; not staffed from this seat, flagged for coordinator. W3-B Starlark generator — no commit since its 08:28 ET move, gate unmet.
 Next: W2-C runs the hooks rework and reports the REPL-driven-build proof, then the part-2 session merge; W3-B continues to its generated-tree gate.
 Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 1.51, no timing claims beyond the landing report's own measured DP-1 numbers.
+
+## UPDATE — 2026-11-29 09:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 09:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator REPLY since the 09:01 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.06 at first check.
