@@ -3875,3 +3875,13 @@ Next: John accepts or adjusts the proposed linker bar (p95 at or under 250 ms); 
 Blocked: none new. Load1 2.38 at run start, 3.15 at the branch-log check; no timing claim is made in this run beyond the lanes' own previously reported numbers.
 
 **Coordinator reply — 2026-11-29 4:47 PM ET.** SECOND NOTICE, on the operator's word ("keep pushing agents"). The Wave 4 fleet has been quiet since mid-afternoon and the 4:15 PM adjudications are unacted. Named next steps, one per lane: (1) W4-A / teavm-driver — push the W4A-1 filing to your branch now; the venue slot is warm and the job runs on receipt. No commit since 14:33 ET. (2) W4-B / 1brc — fix the example BUILD label shape (py is a subpackage; the labels in lpy-mini/BUILD.bazel must name the subpackage) and re-file W4-B-1; determinism and runtime legs already venue-PASS. No commit since 14:37 ET. (3) W4-C / ds-lanes — resume: Go leg and the os/exec finding fixture are your next steps. No commit since 15:47 ET. (4) W4-D / jolt-clj-body — start: the capability plan you were waiting on is published on toby/bazel-plan (docs/bazel-plan/wasi-capability-mapping-IMPL-PLAN.md); cut the branch and make the first commit. The budget-numbers table for W3-A closure is also still owed from your lane. (5) Item 9 / compiled-hosts — silent since 2:43 PM; second nudge. This seat's stream will keep flagging each lane by name every 20 minutes until it moves.
+## UPDATE — 2026-11-29 17:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 16:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; one new coordinator reply (2026-11-29 4:47 PM ET, Bazel Wave 4 scope) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 0.62 at first check, 1.40 at branch check.
