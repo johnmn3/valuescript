@@ -1,0 +1,60 @@
+# Sister-runtime artifacts for Wave 4 consumers
+
+Lane: W3-D PREP (sister runtimes). Written 2026-11-29 on the box.
+Branch: `claude/bazel-w3-sisters`. Digests below are **box-rehearsal**
+CAS stand-in blobs unless a venue column is filled. They are not in
+git; fetch them from `lanes/sister-runtimes/cas-standin/cas/<sha256>`
+on a machine that has the stand-in disk, or rebuild at the pin. Do
+not treat a rehearsal digest as a venue receipt. W3-D-2/3/4 venue
+jobs are running on J; when those receipts land, fold the new
+digests into this file (see REPORT.md “fold in venue receipts”).
+
+The stand-in is a local directory, not a bazel-remote. No Bazel is
+required to fetch a blob (copy by digest and sha256sum).
+
+## W4-A — teavm-driver (TeaVM)
+
+- Pin: `johnmn3/atom.broker` `lane-m/teavm-c1-j6` @ `8023e82aecacd98294399a468c15c6644a58dce9` (ls-remote 2026-11-29 1:53 PM ET).
+- Primary artifact: `multi-bodied/teavm/fork/core/build/libs/core-0.14.1-c1.jar`
+  - rehearsal sha256: `1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63` (3006675 bytes)
+  - stand-in: `cas-standin/cas/1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63`
+- Related rehearsal blobs:
+  - `classlib-0.14.1-c1.jar` `b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62` (17731323 bytes)
+  - `tools/core/core-0.14.1-c1.jar` `b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e` (68350 bytes)
+- Fetch: `cp cas-standin/cas/<sha256> core-0.14.1-c1.jar && test "$(sha256sum core-0.14.1-c1.jar | awk '{print $1}')" = "<sha256>"`
+- Rebuild at the pin (Java 21, Node on PATH; do not open `CLAUDE.md`):
+  1. `bash multi-bodied/teavm/fetch-fork-upstream.sh` (the tree has no `gradle-wrapper.jar`)
+  2. `bash multi-bodied/teavm/test/fork-hello.sh`
+- Smoke: `fork-hello.sh` should print a line starting `c1-fork-ok` and exit 0. A digest-only fetch can `unzip -t` the jars (valid zip; `org/teavm/vm/TeaVM.class` is in the core jar) but cannot replay `c1-fork-ok` without the fork tree.
+- Venue digest: not yet folded.
+
+## W4-B — 1brc (wasm CPython)
+
+- Pin: `johnmn3/valuescript` `claude/zealous-lamport-t99phl` @ `9f2bdd2a267590bb09e562c0b310baa91ca47ce8`, script `specs/sister/lpy/rebuild.sh`. Official CPython 3.13.18 + wasi-sdk 24.
+- Artifact: `cross-build/wasm32-wasip1/python.wasm`
+  - rehearsal sha256: `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00` (29336504 bytes)
+  - stand-in: `cas-standin/cas/739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00`
+  - SOURCES quoted digest `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` does **not** match; see REPORT.md. Expect a venue digest to differ too unless SOURCE_DATE_EPOCH and paths are pinned.
+- Fetch: `cp cas-standin/cas/<sha256> python.wasm && test "$(sha256sum python.wasm | awk '{print $1}')" = "<sha256>"`
+- Rebuild: GNU Make must be on PATH, then `bash specs/sister/lpy/rebuild.sh <root>`. pkg-config recommended.
+- Smoke: wasmtime  (flags in `job-requests/W3-D-2-wasm-cpython.md`)
+  `wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 --argv0 cross-build/wasm32-wasip1/python.wasm --dir <Python-3.13.18 prefix>::/ --env PYTHONDONTWRITEBYTECODE=1 python.wasm -c 'import sys; print(sys.version)'`
+  The wasm blob alone is not enough; mount the WASI prefix/stdlib from the same `rebuild.sh` output. Expected: a `3.13.18 …` line, exit 0.
+- Venue digest: not yet folded.
+
+## W4-C — ds-lanes (glojure)
+
+- Pin: `glojurelang/glojure` v0.7.22, peeled `28890e905f38cb8f136e681b920b09abbc5ba1f2` (not `@latest`; not eve's `glj-eve` consumer).
+- Artifact: `glj`
+  - rehearsal sha256: `12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06` (30087514 bytes)
+  - stand-in: `cas-standin/cas/12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06`
+- Fetch: `cp cas-standin/cas/<sha256> glj && chmod +x glj && test "$(sha256sum glj | awk '{print $1}')" = "<sha256>"`
+- Rebuild: Go 1.24+, `go build -o glj ./cmd/glj` at the peeled sha. This command is **not** byte-reproducible on this box (two immediate rebuilds produced different sha256s and Go buildids; smoke still printed `glojure v0.7.22`). Prefer the fetched rehearsal digest, or record a new digest if you rebuild.
+- Smoke: `./glj --version` — expect `glojure v0.7.22`, exit 0. This smoke works from the blob alone in a clean directory.
+- Venue digest: not yet folded.
+
+## Endive (not a Wave 4 consumer above, but the other built sister)
+
+- Rehearsal digest `fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56` (178720 bytes) is on disk in the stand-in.
+- Venue digest `1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943` (194576 bytes) is recorded from the 12:42 PM ET J result; the bytes are on J, not on this box.
+- Smoke: `vs-interp` (no module) — exit 64, stderr starts `usage: vs-interp`.
