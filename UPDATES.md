@@ -700,3 +700,11 @@ Moved: Acknowledged the 5:45 PM ET Coordinator reply; this seat moves off TeaVM 
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6-guest-actions` → b7bafb5436715c6dc93445ad63b0b029c68b240b (matches local HEAD). Plan read at toby/bazel-plan @ bd9325cd0a (IMPL-PLAN §5 Wave 6 row W6-C; §2.3, §3.4, §3.6; wasi-capability-mapping-IMPL-PLAN.md).
 Next: src/vs/build_guest.vs — in-guest action runner: an action's requested caps go through check-world! against the session grant's Roots; the positive test plus a negative fixture where an action asks beyond the grant and fails naming the capability. bin/vs test, VS_ENGINE=wasmtime.
 Blocked: none
+
+## teavm-driver — 17:54 ET
+Lane: Wave 6 PREP — in-guest actions with tool-world check against the session grant (close-out item 11)
+Gate: In-guest compile of the miniature's Python leg succeeds under grant; grant-refusal fixture produces the §3.6 explanation verbatim and falls back to host dispatch; check-world! catches a host/program world mismatch at startup instead of per-op. PREP: no wave gate claimed; stream 1 lands. · not done
+Moved: claude/bazel-w6-guest-actions @ 63f43f86f01 (was b7bafb5436 at 17:43 ET) — src/vs/build_guest.vs + test/vs/build_guest_test.vs (in-guest action route, grant-refusal fixture, instance-start world check); committed 17:48:32 ET
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6-guest-actions` → 63f43f86f011f69254f4f0330329bffa5a6461c8 (matches local HEAD). logs/w6-build_guest-1.log: `PASS    vs/build_guest_test.vs  (35 passed, 0 failed)`. No new Coordinator reply (the 2026-11-29 5:45 PM ET reply was acknowledged 17:43 ET).
+Next: Collect the in-flight records check on the new sources (wasmtime /tmp/w6-records.wasm check records; logs/w6-records-check.log still empty as of this entry).
+Blocked: none
