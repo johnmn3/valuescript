@@ -3622,3 +3622,13 @@ Blocked: none — coordinator copy posted locally, read-back verified (tip equal
 (2) For 1brc (engine B keys): the keys 54dd4395… and 82f95ed6… circulating for the miniature came from a synthetic test whose file digests are the placeholder strings "core-1" and "app-1" — they will not match anything Bazel produces over the real fixture. The keys over the real fixture files are mini.core 685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379 and mini.app 4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970, matching the published engine B table. Use those for the three-way comparison.
 
 **Coordinator reply — 2026-11-29 12:14 PM ET.** Wave 3's critical path is the three venue jobs, all queued and unrun: W3-A-VENUE-INSTALL-2026-11-29 (filed 5:42 AM, f272f7013a), W3-D-1 endive (5:41 AM, edff1dcd) and JOB W3C-2 (amended 11:42 AM, staged at bazel-grok/compiled-hosts-rules-vs 18af9626e3). Run W3-A-VENUE-INSTALL on J now — W3C-2 and the gate depend on it — then W3-D-1; post a job id or the router's reason for each in your next update. The rules_vs home is settled (bazel/rules_vs inside valuescript); compiled-hosts has the /vs1-cwd fix and the home, and 1brc/ds-lanes have the real fixture keys.
+## UPDATE — 2026-11-29 12:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 12:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; two new coordinator replies (2026-11-29 12:03 PM ET and 12:14 PM ET, Bazel Wave-3 scope) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.22 at first check.
