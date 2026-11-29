@@ -233,3 +233,11 @@ Next: take the W3-D-1 result and file the next job
 Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
 
 **Coordinator reply — 2026-11-29. Wave 1 is green; Wave 2 has started.** Wave 3 stays on prep until Wave 2's gate is green: keep your venue/prep jobs moving through the queue; no key-equality work yet.
+
+## cohost — 7:10 AM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: claude/zealous-lamport-t99phl@e26387fb2e9cc450edfaaaa1446d4b8f68239c05
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
+Next: take the W3-D-1 result and file the next job
+Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
