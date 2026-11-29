@@ -26,10 +26,11 @@
    GREEN: every answer right, no E / X / trapped row, the p95 of total at most --p95-ms and every total under --max-ms.
 
    Options: --root <tree> (the directory holding src/vs) · --embed <vs-embed> · --work <dir> (the session's preopen is
-   <dir>/ses, emptied first; its stderr <dir>/err, its rows <dir>/rows) · --image <wasm> (default
+   <dir>/ses, emptied first; its stderr <dir>/err, its rows <dir>/rows, each `<µs since its request's write> <row>`) · --image <wasm> (default
    <root>/src/vs/kernel/wasm/valuescript-dev.wasm, its .symtab beside it) · --cwasm <path> (default <work>/dev.cwasm: the
    embedder's compiled image, made on first use) · --n <edits per case> (default 40) · --p95-ms (default 250: the gate this file proposes, docs/linker-latency/REPORT.md) ·
-   --max-ms (default 1000, prices.tsv t-edit's bar) · --cases <a,b> (default mini,pathlast) · --tsv <path> (one row
+   --max-ms (default 1000, prices.tsv t-edit's bar) · --cases <a,b> (default mini,pathlast; diagnostic: pathlast-nocall,
+   core-fresh, core-fresh2, user-fresh) · --tsv <path> (one row
    per edit). Exit 0 GREEN · 1 RED or refused · 2 usage.
 
    link-latency time --runs <k> --label <l> [--cwd <dir>] [--log <prefix>] -- <argv…> times a leg that is not a session
@@ -91,7 +92,7 @@
       (let [row (next-row! st) t (- (now-us) t0)]
         (if (nil? row)
           (assoc acc :us t :eof true)
-          (let [_ (swap! (:log st) conj row) ev (ll/row-event row sid fid)]
+          (let [_ (swap! (:log st) conj (str t " " row)) ev (ll/row-event row sid fid)]
             (if (= (:kind ev) :fence) (assoc acc :us t) (recur (ll/fold-event acc ev t)))))))))
 
 ;; ── the cases ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -115,6 +116,28 @@
      ;; body (+ i k); the call's sn: 3+k for odd k (3+k >= 3+k: true), 4+k for even k (false)
      :edit (fn [k] [(str pl-head k pl-tail "\n(str (prog-h-coll-pathlast? " (if (odd? k) (+ 3 k) (+ 4 k)) " 3))")
                     (if (odd? k) "true" "false")])}
+    ;; diagnostic cases (not in the default set): where the core edit's extra time goes
+    (= nm "pathlast-nocall")   ; the core member redefined, the call names nothing of it
+    {:name "pathlast-nocall"
+     :setup ["(in-ns 'vs.core)"]
+     :warm [(str pl-head 0 pl-tail "\n(str 1)") "1"]
+     :edit (fn [k] [(str pl-head k pl-tail "\n(str " k ")") (str k)])}
+    (= nm "core-fresh")        ; a NEW fn in vs.core (no image member of the name), called
+    {:name "core-fresh"
+     :setup ["(in-ns 'vs.core)" "(defn ll-probe [] 0)"]
+     :warm ["(defn ll-probe [] -1)\n(str (ll-probe))" "-1"]
+     :edit (fn [k] [(str "(defn ll-probe [] " k ")\n(str (ll-probe))") (str k)])}
+    (= nm "core-fresh2")       ; a NEW two-parameter fn in vs.core, its body pathlast's shape (arity 2, as the member)
+    {:name "core-fresh2"
+     :setup ["(in-ns 'vs.core)" "(defn ll-probe2 [sn i] (>= (+ i 0) sn))"]
+     :warm ["(defn ll-probe2 [sn i] (>= (+ i -1) sn))\n(str (ll-probe2 5 3))" "false"]
+     :edit (fn [k] [(str "(defn ll-probe2 [sn i] (>= (+ i " k ") (if (< sn 0) (- sn) sn)))\n(str (ll-probe2 " (if (odd? k) (+ 3 k) (+ 4 k)) " 3))")
+                    (if (odd? k) "true" "false")])}
+    (= nm "user-fresh")        ; the same new fn in user
+    {:name "user-fresh"
+     :setup ["(in-ns 'user)" "(defn ll-probe [] 0)"]
+     :warm ["(defn ll-probe [] -1)\n(str (ll-probe))" "-1"]
+     :edit (fn [k] [(str "(defn ll-probe [] " k ")\n(str (ll-probe))") (str k)])}
     :else (die 2 "link-latency: unknown case " nm)))
 
 (defn- run-case! [st c n]
