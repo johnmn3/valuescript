@@ -104,3 +104,20 @@
       (is (= 2 (:tier e)))
       (is (= :diverged (get-in @(:engine h) [:actions (:key e) :state])))
       (is (= 1 (count lines))))))
+
+(deftest tier-contract
+  (let [rows ["V 1 2 3 4 5 9 -" "D 1 1 0 2 77 3 -"]
+        h (hook/open {:on true :cas-root (str root "-t") :builder-digest "b"})
+        as (hook/plan! h "eval" "(ns tc)")
+        first-run (mapv (fn [l] (read-string (subs l 4))) (hook/done! h (hook/lookups h as) rows 5))
+        replay (mapv (fn [l] (read-string (subs l 4))) (hook/done! h (hook/lookups h as) rows 5))
+        h2 (hook/open {:on true :cas-root (str root "-t") :builder-digest "b"})
+        as2 (hook/plan! h2 "eval" "(ns tc)")
+        fresh (mapv (fn [l] (read-string (subs l 4))) (hook/done! h2 (hook/lookups h2 as2) rows 5))]
+    (testing "a fresh build (miss) is :built tier 2"
+      (is (= [[:built 2]] (mapv (juxt :outcome :tier) first-run))))
+    (testing "an in-process replay on the same hook is :hit tier 1"
+      (is (= [[:hit 1]] (mapv (juxt :outcome :tier) replay))))
+    (testing "a new session on the same CAS is :hit tier 2, same key"
+      (is (= [[:hit 2]] (mapv (juxt :outcome :tier) fresh)))
+      (is (= (mapv :key first-run) (mapv :key replay) (mapv :key fresh))))))
