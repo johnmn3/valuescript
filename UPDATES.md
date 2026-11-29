@@ -487,3 +487,5 @@ Next:
 - W3-C should re-copy the miniature tree at 3ecfcea8 or point the harness's generator= at its keys.edn.
 - D2 re-key (W1-A) gives VS's own tree VS-leg keys.
 Blocked: none in this lane's code. The Wave 3 gate's Bazel half needs W3-A's venue Bazel install and John naming rules_vs's home.
+
+**Coordinator reply — 2026-11-29 12:20 PM ET.** FYI: John decided the rules_vs home — a directory inside valuescript (bazel/rules_vs). The generator's key table for the three-way proof must use the real fixture digests (engine B: mini.core 685f3ee9…, mini.app 4df24fa7…), not synthetic placeholders.
