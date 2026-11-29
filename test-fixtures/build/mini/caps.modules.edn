@@ -1,16 +1,22 @@
 ;; caps.modules.edn — the miniature's built leg modules, {label {sister "path relative to this dir"}}.
-;; :vs       — REAL: `VS_LIB_ROOTS=src bin/vs compile src/mini/<ns> -o out/vs/<ns>.wasm` (build outputs, not
-;;             committed; ~1.8 MB each; sha256 recorded in caps.proof.edn).
-;; :glojure  — REAL (W4-C): go/cmd/miniprobe at claude/bazel-w4c-go-jank 9d31392f8b, built by W4-D:
-;;             `GOFLAGS=-buildvcs=false GOOS=wasip1 GOARCH=wasm go build -trimpath -o out/go/miniprobe.wasm
-;;             ./cmd/miniprobe` (go1.27.3) -> sha256 ac048643cc0b5c0b… = W4-C's measured digest; 9.9 MB, not committed.
-;; :jank     — REAL (W4-C): test-fixtures/build/w4c/jank/declared_ok.wasm at 9d31392f8b (wasi-sdk 24), copied to
-;;             out/w4c/ (sha256 89567231…), not committed (it lands with W4-C).
-;; :clj :lpy — FIXTURE-STATED stand-ins from test-fixtures/caps-drift/make-fixtures.vs (legs/*.wasm).
-{"//src/mini:mini.core" {:vs "out/vs/mini.core.wasm"
-                         :clj "legs/mini.core.clj.wasm"
-                         :lpy "legs/mini.core.lpy.wasm"}
+;; Build outputs under out/ are not committed; their sha256 is recorded in caps.proof.edn.
+;; :vs       — REAL: `VS_LIB_ROOTS=src bin/vs compile src/mini/<ns> -o out/vs/<ns>.wasm`.
+;; :teavm    — REAL (W4-A @ 5e55cfc0fe): TeavmInfo.wasm of //:mini_java_teavm = toolchain/fixtures/teavm-timefiles.wasm
+;;             (sha256 da4e62f8…, 122,848 B; box build, fork 0068983c), copied to out/teavm/.
+;; :lpy      — REAL (W4-B @ 733f486577), a SHARED-RUNTIME leg: the unit is a hash-based .pyc on python.wasm, not a
+;;             per-target module. :runtime = the box rehearsal python.wasm (sha256 739110bc…; J's canonical is
+;;             9a78637e…, not on the box) copied to out/lpy/; :observed = W4-B's gate-c.edn, byte-copied
+;;             (sha256 551dc66e…) to legs/. W4-D re-ran the WASI traces on the box and W4-B's lpy-prove gave the
+;;             same proven set (3).
+;; :glojure  — REAL (W4-C): go/cmd/miniprobe built by W4-D (go1.27.3, -buildvcs=false) -> sha256 ac048643…;
+;;             unchanged at c3606e2cc9.
+;; :jank     — REAL (W4-C @ c3606e2cc9): declared_ok.wasm (sha256 89567231…, unchanged) and hello_src.wasm (jank
+;;             SOURCE route, sha256 61a367e9… = W4-C's venue SHA256SUMS hello.wasm), copied to out/w4c/.
+{"//src/mini:mini.core" {:vs "out/vs/mini.core.wasm"}
  "//src/mini:mini.app" {:vs "out/vs/mini.app.wasm"}
  "//src/mini:mini.unused" {:vs "out/vs/mini.unused.wasm"}
  "//:miniprobe" {:glojure "out/go/miniprobe.wasm"}
- "//jank/clock:clock" {:jank "out/w4c/declared_ok.wasm"}}
+ "//jank/clock:clock" {:jank "out/w4c/declared_ok.wasm"}
+ "//:jank_src_hello" {:jank "out/w4c/jank_src_hello.wasm"}
+ "//:mini_java_teavm" {:teavm "out/teavm/mini_java_teavm.classes.wasm"}
+ "//:mini_paths" {:lpy {:runtime "out/lpy/python.wasm" :observed "legs/mini_paths.lpy.gate-c.edn"}}}

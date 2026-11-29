@@ -55,19 +55,8 @@
 
 (def stand-ins
   "rel path -> the stand-in leg's imports (FIXTURE-STATED crossing surfaces)"
-  {;; the miniature's sister legs (test-fixtures/build/mini): java/mini/TimeFiles.java (java.time +
-   ;; java.nio.file) and py/mini_paths.py (pathlib + time). The Go (:glojure) and jank legs are LIVE from
-   ;; W4-C (9d31392f8b) since 15:29 ET, so their stand-ins were removed.
-   "test-fixtures/build/mini/legs/mini.core.clj.wasm"
-   [["wasi:clocks/wall-clock@0.2.0" "now"]
-    ["wasi:filesystem/preopens@0.2.0" "get-directories"]
-    ["wasi:filesystem/types@0.2.0" "[method]descriptor.open-at"]
-    ["wasi:io/streams@0.2.0" "[method]output-stream.blocking-write-and-flush"]]
-   "test-fixtures/build/mini/legs/mini.core.lpy.wasm"
-   [["wasi:clocks/wall-clock@0.2.0" "now"]
-    ["wasi:filesystem/preopens@0.2.0" "get-directories"]
-    ["wasi:filesystem/types@0.2.0" "[method]descriptor.open-at"]
-    ["wasi:io/streams@0.2.0" "[method]input-stream.blocking-read"]]
+  {;; the miniature's sister legs are all LIVE since 17:33 ET (W4-A :teavm, W4-B :lpy, W4-C :glojure/:jank), so the
+   ;; :clj/:lpy stand-ins were removed; only the negative fixtures' modules are written here.
    ;; negative gate (c): a program whose proven set widens past its declared budget
    "test-fixtures/caps-drift/program-lock/prog.wasm"
    [["wasi:cli/stdout@0.2.0" "get-stdout"]

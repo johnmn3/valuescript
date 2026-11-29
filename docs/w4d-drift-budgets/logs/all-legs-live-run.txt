@@ -1,0 +1,84 @@
+Sun Nov 29 17:43:49 EST 2026
+tree: bazel-grok/jolt-clj-body-w4d working tree; W4-A claude/bazel-w4-teavm-b @ 5e55cfc0fe525b2ff1d2526b14c6274fd05e118e · W4-B claude/bazel-w4-basilisp @ 733f486577bcc624483bd38e9ecdbd9eafcb5fda · W4-C claude/bazel-w4c-go-jank @ c3606e2cc949bee280d2b2fc834f7134f7b22b37; wasmtime 45.0.1 (83166ba31 2026-06-05)
+== build-proof --package (miniature, all legs live)
+build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/caps.proof.edn
+  //:jank_src_hello :jank proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //:mini_java_teavm :teavm proven ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"]
+  //:mini_paths :lpy proven ["wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] headroom ["wasi:clocks/monotonic-clock" "wasi:filesystem/preopens"] [observed on shared runtime 739110bc…; ceiling 14, runtime-excess ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:io/poll" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"]]
+  //:miniprobe :glojure proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"] headroom ["wasi:http/incoming-handler" "wasi:http/outgoing-handler" "wasi:http/types" "wasi:sockets/instance-network" "wasi:sockets/ip-name-lookup" "wasi:sockets/network" "wasi:sockets/tcp-create-socket"]
+  //jank/clock:clock :jank proven ["wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] headroom ["wasi:cli/environment"]
+  //src/mini:mini.app :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.core :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.unused :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+exit 0
+== build-lock caps
+build-lock: :caps <- caps.proof.edn (8 targets, 8 legs) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== build-lock verify
+build-lock: PASS /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== check-caps-drift --root mini
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file
+exit 0
+== check-caps-drift tree
+check-caps-drift: RED toolchain/fixtures/teavm-probe.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED /workspace/bazel-vs-impl/lanes/drift-budgets/vs/.: 363 wasm artifacts · 1 caps roots, 8 legs (0 manifest-only) · 3 EXPECT-RED fixture dirs skipped (1 finding(s))
+exit 1
+== check-build-lock tree
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN .: 2 lockfiles verify · 3 EXPECT-RED fixture dirs skipped
+exit 0
+== (a) doctored: build-proof --package
+build-proof: FAIL drift: //fx:doctored leg :vs proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set — proven ⊄ inferred
+exit 1
+== (a) doctored: check-caps-drift --root
+check-caps-drift: RED . //fx:doctored :vs: drift — proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set
+check-caps-drift: RED . //fx:doctored :vs: no proven set on file (no caps.proof.edn; run build-proof --package)
+check-caps-drift: RED test-fixtures/caps-drift/doctored-build: 1 legs (0 manifest-only) (2 finding(s))
+exit 1
+== (b) library: build-proof --package
+build-proof: FAIL build-model: compile error: library //fx:lib leg :vs infers wasi:sockets/tcp outside its declared :caps budget ["wasi:cli/stdout"] — D2: a library over budget is a hard compile error
+exit 1
+== (b) program: build-lock verify
+build-lock: FAIL /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/caps-drift/program-lock/bazel.lock.edn: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp
+exit 1
+== (c) program: check-build-lock --root
+check-build-lock: RED test-fixtures/caps-drift/program-lock: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp
+check-build-lock: RED test-fixtures/caps-drift/program-lock
+exit 1
+== build-proof --tree . build/proof.edn, with test-fixtures/build/mini/out moved aside (regenerated over committed artifacts: + toolchain/fixtures/teavm-probe.wasm from the W4-A reader pick)
+build-proof: 358 artifacts · 3582 imports · 0 unknown · 23 refused -> build/proof.edn
+== check-caps-drift tree (re-run)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/drift-budgets/vs/.: 363 wasm artifacts, all with a proven set on file · 1 caps roots, 8 legs (0 manifest-only), drift holds · 3 EXPECT-RED fixture dirs skipped
+exit 0
+== build-lock caps-diff vs the lock at bedded3fb6 (fixture-stated :clj/:lpy)
+build-lock: caps + //:jank_src_hello :jank wasi:cli/environment
+build-lock: caps + //:jank_src_hello :jank wasi:cli/exit
+build-lock: caps + //:jank_src_hello :jank wasi:cli/stderr
+build-lock: caps + //:jank_src_hello :jank wasi:cli/stdin
+build-lock: caps + //:jank_src_hello :jank wasi:cli/stdout
+build-lock: caps + //:jank_src_hello :jank wasi:clocks/monotonic-clock
+build-lock: caps + //:jank_src_hello :jank wasi:clocks/wall-clock
+build-lock: caps + //:jank_src_hello :jank wasi:filesystem/preopens
+build-lock: caps + //:jank_src_hello :jank wasi:filesystem/types
+build-lock: caps + //:jank_src_hello :jank wasi:io/poll
+build-lock: caps + //:jank_src_hello :jank wasi:io/streams
+build-lock: caps + //:jank_src_hello :jank wasi:random/random
+build-lock: caps + //:mini_java_teavm :teavm vsx:host
+build-lock: caps + //:mini_java_teavm :teavm wasi:cli/stdout
+build-lock: caps + //:mini_java_teavm :teavm wasi:clocks/wall-clock
+build-lock: caps + //:mini_paths :lpy wasi:clocks/wall-clock
+build-lock: caps + //:mini_paths :lpy wasi:filesystem/types
+build-lock: caps + //:mini_paths :lpy wasi:io/streams
+build-lock: caps - //src/mini:mini.core :clj wasi:clocks/wall-clock
+build-lock: caps - //src/mini:mini.core :clj wasi:filesystem/preopens
+build-lock: caps - //src/mini:mini.core :clj wasi:filesystem/types
+build-lock: caps - //src/mini:mini.core :clj wasi:io/streams
+build-lock: caps - //src/mini:mini.core :lpy wasi:clocks/wall-clock
+build-lock: caps - //src/mini:mini.core :lpy wasi:filesystem/preopens
+build-lock: caps - //src/mini:mini.core :lpy wasi:filesystem/types
+build-lock: caps - //src/mini:mini.core :lpy wasi:io/streams
+build-lock: caps-diff 18 added · 8 removed
+build-lock: PASS /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
