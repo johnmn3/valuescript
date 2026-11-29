@@ -34,7 +34,7 @@
 
 (defn- now [] (System/currentTimeMillis))
 
-(defn- need [] (or @state (throw (ex-info "repl-build: no project open — (open! <root>) first" {}))))
+(defn- need [] (or (when (:t1 @state) @state) (throw (ex-info "repl-build: no project open — (open! <root>) first" {}))))
 
 (defn unit-digest "a source text's unit digest (§3.3)" [src]
   (bk/unit-digest {:unit :ns :sister :vs :records [] :srcs [(cas/digest src)]}))
@@ -165,23 +165,26 @@
    drives it (hook/plan! → hook/lookups → the request → hook/done!): opts :cas <tier-2 root> :remote <tier-3 dir>
    :project <root whose build-gen labels name the units> :exec (fn [op payload] -> the request's rows), the evaluator
    (toolchain/build-repl.vs passes a fresh REPL session a run). -> {:requests n :actions <log rows, keys 12> :summary
-   <hook/summary> :keys <sha-12 of the full key sequence>}"
+   <hook/summary> :keys <sha-12 of the full key sequence> :last-answer <the last request's rows>}"
   [script opts]
   (let [ex (or (:exec opts) (throw (ex-info "session-run!: no :exec (the evaluator)" {})))
         h (hook/open {:on true :cas-root (or (:cas opts) (cas/default-root)) :remote (:remote opts)
                       :builder-digest session-evaluator :labels (hook/project-labels (:project opts))})
         reqs (session-requests script)]
-    (doseq [[op payload] reqs]
-      (let [looked (hook/lookups h (hook/plan! h op payload))
-            t0 (now)
-            rows (ex op payload)]
-        (hook/done! h looked rows (- (now) t0))))
-    (let [log (:log @(:engine h))]
+    (let [answers (mapv (fn [[op payload]]
+                          (let [looked (hook/lookups h (hook/plan! h op payload))
+                                t0 (now)
+                                rows (ex op payload)]
+                            (hook/done! h looked rows (- (now) t0))
+                            rows))
+                        reqs)
+          log (:log @(:engine h))]
       (swap! state assoc :session h)
       {:requests (count reqs)
        :actions (mapv short-row log)
        :summary (hook/summary h)
-       :keys (subs (cas/digest (apply str (map :key log))) 0 12)})))
+       :keys (subs (cas/digest (apply str (map :key log))) 0 12)
+       :last-answer (last answers)})))
 
 (def repl-fns
   "the REPL's build vocabulary: name → fn, installed by toolchain/build-repl.vs (which gives session-run! its evaluator)"

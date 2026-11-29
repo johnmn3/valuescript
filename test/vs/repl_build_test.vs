@@ -74,6 +74,7 @@
         (is (= {:actions 7 :built 7 :hit 0 :diverged 0 :t1 0 :t2 0 :t3 0} (:summary r1)))
         (is (= {:actions 7 :built 0 :hit 7 :diverged 0 :t1 0 :t2 7 :t3 0} (:summary r2)))
         (is (= {:actions 7 :built 0 :hit 7 :diverged 0 :t1 0 :t2 0 :t3 7} (:summary r3)))
+        (is (= ["R 4"] (:last-answer r1)))
         (is (= (:keys r1) (:keys r2) (:keys r3)))
         (is (= (mapv :key (:actions r1)) (mapv :key (:actions r3))))))
     (testing "a session answer that moved is :diverged, never a hit"
