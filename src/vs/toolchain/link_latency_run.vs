@@ -43,7 +43,9 @@
    embedder's compiled image, made on first use) · --n <edits per case> (default 40) · --p95-ms (default 250: the bar John accepted 2026-11-29 5:32 PM ET, vs.toolchain.link-latency/bar) ·
    --max-ms (default 1000: the same bar; prices.tsv t-edit's) · --cases <a,b> (default mini,pathlast; diagnostic: pathlast-nocall,
    core-fresh, core-fresh2, user-fresh; item 11: reload) · --reload wait-crossing|proceed-stale (the reload case's policy;
-   vs.build-install/config: default :wait-crossing) · --tsv <path> (one row
+   vs.build-install/config: default :wait-crossing) · --reload-scope captures|namespace (what a reload re-sends: the
+   dependent's captures — its non-fn forms naming a changed value, vs.build-install/capture-forms — the default; or every
+   form of the namespace) · --tsv <path> (one row
    per edit). Exit 0 GREEN · 1 RED or refused · 2 usage.
 
    link-latency time --runs <k> --label <l> [--cwd <dir>] [--log <prefix>] -- <argv…> times a leg that is not a session
@@ -64,11 +66,11 @@
 (defn- die [code & xs] (throw (ex-info (apply str xs) {:exit code})))
 
 (defn- usage []
-  (die 2 "usage: link-latency | check-link-latency --root <tree> --embed <vs-embed> --work <dir> [--image w] [--cwasm c] [--n k] [--p95-ms m] [--max-ms m] [--cases a,b] [--reload wait-crossing|proceed-stale] [--tsv f]"))
+  (die 2 "usage: link-latency | check-link-latency --root <tree> --embed <vs-embed> --work <dir> [--image w] [--cwasm c] [--n k] [--p95-ms m] [--max-ms m] [--cases a,b] [--reload wait-crossing|proceed-stale] [--reload-scope captures|namespace] [--tsv f]"))
 
 (defn- now-us [] (quot (System/nanoTime) 1000))
 
-(def value-opts #{"root" "embed" "work" "image" "cwasm" "n" "p95-ms" "max-ms" "cases" "tsv" "runs" "label" "cwd" "log" "reload"})
+(def value-opts #{"root" "embed" "work" "image" "cwasm" "n" "p95-ms" "max-ms" "cases" "tsv" "runs" "label" "cwd" "log" "reload" "reload-scope"})
 
 (defn- parse-args [args]
   (loop [a (seq args) o {}]
@@ -191,6 +193,11 @@
       (die 1 "link-latency: reload " what " refused: " p " -> " (or (:ans r) "-") " " (str/join " | " (:bad r))))
     r))
 
+(defn- reload-texts
+  "the reload requests of nss (dependency-first) after the edit of the units in changed, under scope"
+  [scope src-of nss changed]
+  (vec (keep (fn [ns] (bi/reload-payload scope ns (src-of ns) (vec (concat changed nss)) s/split-forms-text)) nss)))
+
 (defn run-reload-case!
   "the reload case under policy (:wait-crossing | :proceed-stale, vs.build-install's switch): the fixture's graph from
    build-gen (vs.toolchain.repl-build/project-graph), its namespaces loaded into the running image, then n edits of
@@ -199,7 +206,7 @@
    answers 10k. :proceed-stale — the install and the call: answers the stale 10(k-1) with its pending-reload note; then
    the drain request (the reload and the call again): answers 10k, timed as its own row (case reload-drain). Every
    edit ends with the action-log proof: rl.other is never installed or reloaded"
-  [st n policy root]
+  [st n policy scope root]
   (let [froot (s/join root reload-fixture)
         g0 (rb/project-graph froot)
         cfg (bi/config nil policy)
@@ -210,7 +217,7 @@
         nm (if (= policy :wait-crossing) "reload-wait" "reload-stale")
         call "(str (rl.app/go))"
         base-src (fn [k] (str/replace (src-of 'rl.base) "(def base 0)" (str "(def base " k ")")))]
-    (println (str "LL-RELOAD " nm " policy " policy " (switch source " (name (:source cfg)) ") · units " (str/join " " nss)
+    (println (str "LL-RELOAD " nm " policy " policy " scope " scope " (switch source " (name (:source cfg)) ") · units " (str/join " " nss)
                   " · deps " (pr-str (:deps g1))))
     (doseq [ns nss] (reload-req! st (str "load " ns) (load-text ns)))
     (let [w (reload-req! st "warm" call)]
@@ -227,7 +234,7 @@
                                    " compile " (ll/ms (:dus r)) " load " (ll/ms (:qus r)) " answer " (or (:ans r) "-") " want " want
                                    (if ok " OK" " BAD") extra)))]
           (if (= policy :wait-crossing)
-            (let [p (str/join "\n" (concat [install] (map load-text (:reload-first d)) [call]))
+            (let [p (str/join "\n" (concat [install] (reload-texts scope src-of (:reload-first d) [(quote rl.base)]) [call]))
                   r (req! st p)
                   st3 (bi/reloaded st2 cfg (:reload-first d))
                   clean (not (contains? (bi/touched st3) 'rl.other))
@@ -241,7 +248,7 @@
                   e (assoc r :case nm :k k :want stale :ok ok)
                   _ (line nm r stale ok (str " · " (first (:notes d))))
                   dr (bi/drain st2 g2)
-                  r2 (req! st (str/join "\n" (concat (map load-text dr) [call])))
+                  r2 (req! st (str/join "\n" (concat (reload-texts scope src-of dr [(quote rl.base)]) [call])))
                   st3 (bi/reloaded st2 cfg dr)
                   ok2 (and (reload-ok? r2 fresh) (= ['rl.app] dr) (empty? (:pending st3)) (not (contains? (bi/touched st3) 'rl.other)))
                   e2 (assoc r2 :case "reload-drain" :k k :want fresh :ok ok2)]
@@ -308,6 +315,7 @@
         names (if-let [c (get o "cases")] (str/split c #",") gate-cases)
         cases (mapv case-of names)
         policy (:default (bi/config nil (get o "reload")))
+        scope (let [x (get o "reload-scope")] (cond (nil? x) :captures (contains? bi/scopes (keyword x)) (keyword x) :else (die 2 "link-latency: --reload-scope is captures or namespace")))
         expected (reduce + 0 (map (fn [c] (if (and (:reload c) (= policy :proceed-stale)) (* 2 n) n)) cases))
         ses (s/join work "ses")
         _ (when (< n 1) (usage))
@@ -321,7 +329,7 @@
     (let [t0 (now-us)
           ph (host/proc-open argv {:in :pipe :out :pipe :err :file :err-file (s/join work "err")})
           st {:ph ph :buf (atom "") :rid (atom 0) :log (atom [])}
-          es (try (vec (mapcat (fn [c] (if (:reload c) (run-reload-case! st n policy root) (run-case! st c n))) cases))
+          es (try (vec (mapcat (fn [c] (if (:reload c) (run-reload-case! st n policy scope root) (run-case! st c n))) cases))
                   (catch Exception e
                     (spit (s/join work "rows") (str (str/join "\n" @(:log st)) "\n"))
                     (host/proc-kill (:id ph))

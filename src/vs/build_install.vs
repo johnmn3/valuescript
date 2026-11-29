@@ -143,3 +143,59 @@
   (let [forms (split src)
         body (drop-while (fn [f] (str/starts-with? (str/triml f) "(ns ")) forms)]
     (str "(in-ns '" ns ")\n" (str/join "\n" body))))
+
+;; ── reload scope: the whole namespace, or only its captures ──────────────────────────────────────────────────────
+(def scopes #{:namespace :captures})
+
+(defn- tokens [f] (set (remove (fn [t] (= t "")) (str/split f #"[\s()\[\]{},'`~@^]+"))))
+
+(defn- head-of [f] (let [t (str/split (str/triml f) #"[\s()\[\]{}]+")] (when (> (count t) 1) (nth t 1))))
+
+(defn- var-form?
+  "f a fn or macro definition: its callers, and the namespace's own uses, reach the new value through the Var, so a
+   reload never needs to re-evaluate it"
+  [f]
+  (contains? #{"defn" "defn-" "defmacro"} (head-of f)))
+
+(defn- def-name [f] (when (contains? #{"def" "defonce"} (head-of f)) (let [t (str/split (str/triml f) #"[\s()\[\]{}]+")] (when (> (count t) 2) (nth t 2)))))
+
+(defn aliases
+  "the names src's ns form gives the namespaces of nss (symbols): each ns itself and its :as alias -> {name ns}"
+  [ns-form nss]
+  (let [t (vec (remove (fn [x] (= x "")) (str/split ns-form #"[\s()\[\]{}]+")))]
+    (reduce (fn [acc i]
+              (let [x (nth t i)]
+                (if (and (some (fn [n] (= x (str n))) nss) (< (+ i 2) (count t)) (= ":as" (nth t (inc i))))
+                  (assoc acc (nth t (+ i 2)) (symbol x))
+                  acc)))
+            (into {} (map (fn [n] [(str n) n]) nss))
+            (range (count t)))))
+
+(defn capture-forms
+  "the top-level forms of a dependent's source text src a reload must re-evaluate after nss (symbols) changed: in order,
+   every form that is not a fn or macro definition and names a changed value — <ns-or-alias>/<name> of an edited
+   namespace, or a def of this namespace already re-evaluated (so (def b (inc a)) follows (def a (* 10 base/x))). A
+   defn is never re-sent: it reaches the new value through its Var. split: text -> forms"
+  [src nss split]
+  (let [forms (split src)
+        nsf (first (filter (fn [f] (str/starts-with? (str/triml f) "(ns ")) forms))
+        quals (set (keys (aliases (or nsf "") nss)))
+        body (remove (fn [f] (str/starts-with? (str/triml f) "(ns ")) forms)]
+    (loop [fs body changed #{} out []]
+      (if (empty? fs)
+        out
+        (let [f (first fs) ts (tokens f)
+              hit (and (not (var-form? f))
+                       (or (some (fn [t] (let [i (str/index-of t "/")] (and (some? i) (pos? i) (contains? quals (subs t 0 i))))) ts)
+                           (some (fn [t] (contains? changed t)) ts)))
+              nm (when hit (def-name f))]
+          (recur (rest fs) (if nm (conj changed nm) changed) (if hit (conj out f) out)))))))
+
+(defn reload-payload
+  "the reload request text of namespace ns (source text src) after nss changed, under scope (:namespace — every form
+   after the ns form, reload-text; :captures — capture-forms only, nil when there is none)"
+  [scope ns src nss split]
+  (if (= scope :captures)
+    (let [fs (capture-forms src nss split)]
+      (when (seq fs) (str "(in-ns '" ns ")\n" (str/join "\n" fs))))
+    (reload-text ns src split)))

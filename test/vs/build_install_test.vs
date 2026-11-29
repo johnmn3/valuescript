@@ -113,3 +113,22 @@
   (let [split (fn [t] ["(ns rl.app\n  {:vs/lang true}\n  (:require [rl.base]))" "(def derived (* 10 rl.base/base))" "(defn go [] derived)"])]
     (is (= "(in-ns 'rl.app)\n(def derived (* 10 rl.base/base))\n(defn go [] derived)"
            (bi/reload-text 'rl.app "ignored" split)))))
+
+(def app-src "(ns rl.app\n  {:vs/lang true}\n  (:require [rl.base :as b] [rl.other]))\n\n(def derived (* 10 rl.base/base))\n\n(def twice (* 2 derived))\n\n(defn go [] derived)\n\n(def alias-use (inc b/base))\n\n(def unrelated (rl.other/ping))\n\n(def plain 7)\n")
+(defn- split3 [t] (vec (remove (fn [f] (= f "")) (map clojure.string/trim (clojure.string/split t #"\n\n")))))
+
+(deftest reload-scope
+  (testing "captures: the forms naming the edited namespace (qualified or by alias), then the defs that use them; no defn"
+    (is (= ["(def derived (* 10 rl.base/base))" "(def twice (* 2 derived))" "(def alias-use (inc b/base))"]
+           (bi/capture-forms app-src ['rl.base] split3))))
+  (testing "an edit of a namespace the dependent does not name captures nothing"
+    (is (= [] (bi/capture-forms app-src ['rl.zzz] split3)))
+    (is (nil? (bi/reload-payload :captures 'rl.app app-src ['rl.zzz] split3))))
+  (testing "the aliases a ns form gives"
+    (is (= {"rl.base" 'rl.base "b" 'rl.base} (bi/aliases "(ns rl.app (:require [rl.base :as b]))" ['rl.base]))))
+  (testing "the payloads"
+    (is (= "(in-ns 'rl.app)\n(def derived (* 10 rl.base/base))\n(def twice (* 2 derived))\n(def alias-use (inc b/base))"
+           (bi/reload-payload :captures 'rl.app app-src ['rl.base] split3)))
+    (is (clojure.string/starts-with? (bi/reload-payload :namespace 'rl.app app-src ['rl.base] split3)
+                                     "(in-ns 'rl.app)\n(def derived (* 10 rl.base/base))\n(def twice"))
+    (is (clojure.string/includes? (bi/reload-payload :namespace 'rl.app app-src ['rl.base] split3) "(defn go [] derived)"))))
