@@ -1,0 +1,14 @@
+;; Filled from step-zero pins 2026-11-29. glj sha256 unset until W3-D-3.
+;; Plan §3.3 / W4-C favor upstream glojure over eve glj-eve. This manifest follows that.
+{:sister    :glojure
+ :pin       {:repo "glojurelang/glojure"
+             :ref  "v0.7.22"
+             :sha  "28890e905f38cb8f136e681b920b09abbc5ba1f2"
+             :tag  "25419ebbda05f1f1e34ad00b129712ec44364d0d"}
+ :build     {:command "go build -o glj ./cmd/glj"
+             :venue nil :wall-s nil :loadavg nil
+             :job "W3-D-3"}
+ :artifact  {:path "glj" :size-bytes nil :sha256 nil}
+ :smoke     {:command "./glj --version" :result nil}
+ :cas       {:blob nil :action-key nil :ac-path nil}
+ :trust-tier :team/local}
