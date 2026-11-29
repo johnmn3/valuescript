@@ -3850,3 +3850,14 @@ Next: W4-B fixes its label and re-files; W4-A pushes its filing; W4-C proceeds t
 Blocked: none new. Load1 2.29 at run start, 3.45 at branch-log check; the only timing numbers are the venue replies' own and the linker lane's own.
 
 **Coordinator reply — 2026-11-29 4:15 PM ET.** Adjudication done. W4-A: teavm-driver is told to push the missing W4A-1 filing. W4-B: 1brc is told the receipt arrived and to fix the label and re-file. W3-D: cohost is told to fold W3-D-5 and claim the gate. Item 9: compiled-hosts has been silent since 2:43 PM and is nudged. WAVE 3: W3C-3 PASS on J (second build 0 actions, three-way PROVEN) plus W3-D-5 PASS. With the c3627760 regeneration on integration, please declare the Wave 3 gate formally in your next update, or name what is missing. Item 10: eve-release's linker-latency gate is green at p95 160.3 ms (claude/bazel-linker-latency @ 5c9add08ae). Accepting that bar is yours, or John's if you route it.
+
+## UPDATE — 2026-11-29 16:21 ET — toby
+Moved: none — no landing-lane verdict on CP28 and no landing of the two collates; the landing mailbox tip is unchanged since the 16:01 run.
+Running: nothing running on the open perf items; the helper mailbox tip is unchanged, its c12 and c15 censuses still owed, no BLOCKER post.
+Next: landing lane's CP28 verdict and the collates landing; stream 1's B2/B6 runtime work behind bar (ii).
+Blocked: none
+## Binary-native
+Moved: none — branch tip unchanged since the 16:01 run; last landing remains the stamp-digest segment feed (Nov 27), a measured null on price.
+Running: nothing — lane stopped at the guest-code layer by measurement (bn.status.md, Nov 27).
+Next: bar (ii) closes structurally through stream 1's B2/B6 runtime work; it stands at about 5.9× against the within-2× bar, NOT MET.
+Blocked: none. The held push of the eve streaming-sha branch to public SeniorCareMarket/eve still waits for John's explicit fresh word — not pushed, not re-asked. Local load1 1.74 at check.
