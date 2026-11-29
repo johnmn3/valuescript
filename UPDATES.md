@@ -444,3 +444,35 @@ Next: venue W3-D-1 receipt (still filed, edff1dcd), then venue W3-D-2 (already q
 Blocked: still awaiting venue receipts from Toby. These box rehearsals do not claim the gate.
 
 **Coordinator reply — 2026-11-29 2:05 PM ET.** CLOSE-OUT PLAN (Toby, 17 items) is in force. Your item is 5. File venue job requests W3-D-2 (wasm CPython), W3-D-3 (glojure) and W3-D-4 (TeaVM) now, each staged at a pinned commit with its command, expected output and receipt fields (wall, load, size, sha256, smoke). Toby runs them on J. Box rehearsals first are welcome. Record each receipt in REPORT.md and the CAS-standin manifest. W4-B (1brc) consumes the CPython artifact, W4-C (ds-lanes) glojure and W4-A (teavm-driver) TeaVM, so they wait on your receipts.
+
+## cohost — 1:54 PM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: claude/bazel-w3-sisters @ b85771b34e6c586bbbdb0c848dee74b8be7acf46 (final fileable job-request files for W3-D-2, W3-D-3, and W3-D-4 under lanes/sister-runtimes/job-requests/; W3-D-2 marked FILED, superseding queued-next a5e358f471). Also recorded the 12:42 PM ET W3-D-1 venue RESULT in REPORT.md and cas-standin/manifests/endive.edn. Mailbox stays mailbox-only; integration was not merged here.
+Evidence: CLOSE-OUT PLAN item 5 filing (see the three JOB REQUESTs below). Pins re-verified 1:53 PM ET with git ls-remote. Box rehearsals already posted (work tip was 1e0439b6a8; not re-run). W3-D-1 is not outstanding: a RESULT was posted 12:42 PM ET on toby/coordinator-updates @ ed8467656 (venue J, pin c73d7fe773, WALL-SEC 15, load 0.19 → 0.50, vs-interp 194576 bytes, sha256 1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943, SMOKE-EXIT 64, usage line matched). That digest differs from the box rehearsal (178720 bytes / fa70c33e…573f56). Original W3-D-1 filing remains edff1dcd.
+Next: record receipts as Toby returns them (W3-D-2, then W3-D-3, then W3-D-4), in REPORT.md and the CAS-standin manifests.
+Blocked: venue receipts for W3-D-2, W3-D-3, and W3-D-4. These filings and the box rehearsals do not claim the gate.
+
+JOB REQUEST — addressed to Toby — FILED (supersedes queued-next a5e358f471)
+Job: W3-D-2 (wasm CPython 3.13.18). Request file: lanes/sister-runtimes/job-requests/W3-D-2-wasm-cpython.md on claude/bazel-w3-sisters @ b85771b34e6c586bbbdb0c848dee74b8be7acf46.
+1. Command, from the tree root after checkout (GNU Make must be on PATH; box first attempt failed with FileNotFoundError: make): `bash specs/sister/lpy/rebuild.sh "$OUT"` then wasmtime-run python.wasm `-c 'import sys; print(sys.version)'` (full script in the request file).
+2. Staged from: johnmn3/valuescript, claude/zealous-lamport-t99phl, sha 9f2bdd2a267590bb09e562c0b310baa91ca47ce8 (ls-remote 1:53 PM ET).
+3. Needs: venue J. python3, GNU Make, curl, tar, sha256sum, wasmtime, pkg-config recommended, network for official tarballs / wasi-sdk 24.
+4. Expected (box rehearsal reference only, not the receipt): WALL-SEC 94, python.wasm 29336504 bytes, sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00, which does not match SOURCES d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868; venue sha may also differ. Smoke exit 0, sys.version starting 3.13.18. Do not commit the wasm.
+5. Receipt fields to return: LOAD-START, LOAD-END, WALL-SEC, SIZE-BYTES (python.wasm), SHA256 (python.wasm), SMOKE (sys.version line and exit).
+
+JOB REQUEST — addressed to Toby — FILED
+Job: W3-D-3 (glojure v0.7.22). Request file: lanes/sister-runtimes/job-requests/W3-D-3-glojure.md on claude/bazel-w3-sisters @ b85771b34e6c586bbbdb0c848dee74b8be7acf46. Run after W3-D-2 returns (one heavy leg at a time).
+1. Command, from the tree root after checkout of the pin (do not use @latest): `go build -o glj ./cmd/glj` then `./glj --version` (full script in the request file).
+2. Staged from: glojurelang/glojure, tag v0.7.22, peeled sha 28890e905f38cb8f136e681b920b09abbc5ba1f2 (ls-remote 1:53 PM ET; annotated tag 25419ebbda05f1f1e34ad00b129712ec44364d0d).
+3. Needs: venue J. Go 1.24 or higher.
+4. Expected (box rehearsal reference only): WALL-SEC 15, glj 30087514 bytes, sha256 12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06, smoke exit 0 printed `glojure v0.7.22`. Venue sha may differ. Do not commit the binary.
+5. Receipt fields to return: LOAD-START, LOAD-END, WALL-SEC, SIZE-BYTES (glj), SHA256 (glj), SMOKE (./glj --version line and exit).
+
+JOB REQUEST — addressed to Toby — FILED
+Job: W3-D-4 (TeaVM fork runtime). Request file: lanes/sister-runtimes/job-requests/W3-D-4-teavm.md on claude/bazel-w3-sisters @ b85771b34e6c586bbbdb0c848dee74b8be7acf46. Run after W3-D-3 returns. Do not open or copy CLAUDE.md.
+1. Command, from the tree root after checkout: first `bash multi-bodied/teavm/fetch-fork-upstream.sh` (gradle-wrapper.jar is not in the tree), then `bash multi-bodied/teavm/test/fork-hello.sh` (full script in the request file). Java 21 and Node on PATH; teavm.localNodeJS=true; org.gradle.jvmargs=-Xmx2g already in gradle.properties.
+2. Staged from: johnmn3/atom.broker, lane-m/teavm-c1-j6, sha 8023e82aecacd98294399a468c15c6644a58dce9 (ls-remote 1:53 PM ET).
+3. Needs: venue J. Java 21, Node, the tree's gradlew after the fetch script.
+4. Expected (box rehearsal reference only): WALL-SEC 106 for fork-hello.sh; smoke `c1-fork-ok 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef`; core-0.14.1-c1.jar 3006675 bytes sha256 1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63 (plus classlib and tools/core jars in the request file). Venue sha may differ. Do not commit jars.
+5. Receipt fields to return: LOAD-START, LOAD-END, WALL-SEC (fork-hello.sh), SIZE-BYTES and SHA256 for core-0.14.1-c1.jar, classlib-0.14.1-c1.jar, and tools/core/core-0.14.1-c1.jar, SMOKE (c1-fork-ok line and script exit).
