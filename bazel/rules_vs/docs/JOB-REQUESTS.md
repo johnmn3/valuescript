@@ -58,7 +58,9 @@ To: Toby. Lane: W3-C (rules_vs core). One heavy leg. Needs W3-A's venue Bazel in
    cp -rL bazel-bin/bazel/gen ../../docs/evidence/venue-w3/bin
    cd <R>
    bin/vs run bazel/rules_vs/tools/engine_b_keys.vs test-fixtures/build/mini w3c-cas $E/engine-b.edn 2>&1 | tee $E/engine-b.log
-   bin/vs run bazel/rules_vs/tools/gen_keys.vs test-fixtures/build/mini $E/generator.edn 2>&1 | tee $E/generator.log
+   mkdir -p bazel/rules_vs/examples/miniature/build   # targets.edn's home is gitignored (build/) — absent in a clean checkout
+   bin/vs run bazel/rules_vs/tools/gen_keys.vs test-fixtures/build/mini $E/generator.edn \
+     bazel/rules_vs/examples/miniature/build/targets.edn 2>&1 | tee $E/generator.log   # 3rd arg: emit build-gen's targets model where the harness step below reads it
    D=bazel/rules_vs/docs/evidence/w3/ds-lanes-ENGINE-B-key-table.edn   # ds-lanes' engine-B table, committed copy of
    #   claude/bazel-w3-engineb-keys @ 7848c9431a (comment-only change over de882756; :keys unchanged) : test/vs/build/ENGINE-B-key-table.edn
    echo "15825d868e5aae9b883d79b3a188858082b67005dc8cd9095205d647bfd7fd1b  $D" | sha256sum -c - 2>&1 | tee $E/ds-table-sha.txt
