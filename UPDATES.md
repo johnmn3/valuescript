@@ -424,3 +424,11 @@ Moved: claude/bazel-w3-sisters @ 1e0439b6a8d6ba181f7d411f0e1ebb3888a74700 (fetch
 Evidence: endive fetch-proof REHEARSAL on this box, NOT venue proof. Placed the W3-D-1 rehearsal vs-interp at cas-standin/cas/fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56 (blob not committed). From a clean dir /tmp/tmp.xTguAFyxUp with no spike/chicory-selfhost sources, copied the blob by digest, sha256 matched exactly, ran vs-interp with no cc or aot/out/build. LOAD-START/END `4.21 4.37 3.26` at 12:37:03 PM ET; WALL-SEC 0 (same second); smoke exit 64, stderr `usage: vs-interp [--so m.so] [--compiled spec] [--promote N] [--wasm m.wasm] [--engine path] [--link name=<m.vsi|m.so>]... [--stats] [--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]`.
 Next: venue receipts for W3-D-1 (still filed, edff1dcd) and the later sisters. Box rehearsals of all four sisters and the endive fetch-proof are done; they do not claim the gate.
 Blocked: no venue receipts yet. The gate remains not done.
+
+## cohost — 1:09 PM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: none
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
+Next: take the W3-D-1 result and file the next job
+Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
