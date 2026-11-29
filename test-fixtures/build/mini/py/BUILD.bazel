@@ -1,3 +1,15 @@
+# py/ is a package (this file). The lpy-mini example workspace symlinks
+# this directory, so srcs labels from the repo root must be //py:… — not
+# //:py/…, which crosses the subpackage boundary.
+
+exports_files(
+    [
+        "mini_paths.py",
+        "mini_util.py",
+    ],
+    visibility = ["//visibility:public"],
+)
+
 # basilisp_library target for the miniature Python dep (W4-B).
 # The valuescript root has no MODULE.bazel; the venue script loads this
 # through bazel/rules_vs/examples/lpy-mini (local_path_override) or a

@@ -8,8 +8,8 @@ basilisp_library(
     name = "mini_paths",
     ns = "mini_paths",
     srcs = [
-        "py/mini_paths.py",
-        "py/mini_util.py",
+        "//py:mini_paths.py",
+        "//py:mini_util.py",
     ],
     unit = "ns",
     sisters = ["lpy"],
