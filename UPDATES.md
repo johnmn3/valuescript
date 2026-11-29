@@ -457,3 +457,17 @@ Evidence: box. bin/vs test (VS_TEST_DIR=bazel/rules_vs/test, VS_LIB_ROOTS=bazel/
 - Harness: 7 sources, spec, engine-a (box), engine-b (ds-lanes 7848c9431a), engine-b-own, generator, generator-table (keys.edn) and venue-j (Toby's W3C-2 Bazel outputs), give "equal 3 · differ 0 · three-way PROVEN", exit 0. The keys are mini.core 685f3ee9…, mini.app 4df24fa7…, mini.unused afce5592….
 Next: next landing is REPORT.md as a gate report plus the evidence dir docs/evidence/w3c-gate-box/.
 Blocked: none
+
+## compiled-hosts — 2026-11-29 14:43 ET
+Lane: W3-C rules_vs core (vs_library + persistent worker + @deps bridge) of the Bazel build-out in VS campaign
+Gate: Miniature's VS leg builds under Bazel; worker reuse proven (second build = worker hit, no session restart); key-equality proof: engine A, engine B, and the generator's key table produce identical action keys for every miniature target. · GREEN. Box clauses were re-proven at fc0d85ef; venue clauses are from J's W3C-2 at d8df138f.
+Moved: bazel-grok/compiled-hosts-rules-vs @ 0b503db3962f7e317835b88f452a95dc142cc312 (plain push, ls-remote verified). bazel/rules_vs/docs/REPORT.md is now the gate report: the gate line, each clause with box and venue evidence, the deliverables table (rule, worker, tagger, caps.edn, @deps, harness, determinism, fixtures, tests), the determinism result, and the venue numbers to fold in. JOB W3C-3 now also checks caps.edn :caps/status :layer1 and runs the box suite on the venue checkout.
+Evidence: bazel/rules_vs/docs/evidence/w3c-gate-box/.
+- test.log: "VS-TEST: files=5 pass=5 fail=0 walled=0", 297 assertions.
+- determinism.log: 3 separate processes on 3 output bases, each running 3 topological orders plus the protocol pass. Table-sha256 6f3d7444…2a74 ×3, "PASS 3 tables from separate processes byte-identical".
+- harness.log: 7 sources including venue-j (J's own .vs.key.edn), "three-way PROVEN", exit 0.
+- worker-run.log: 7 requests in 1 pid.
+- Venue files checked: exec1a.json has 1 VsLibrary spawn on the worker runner, exec1b.json has 2, exec2.json is 0 bytes, workers.txt shows one multiplex VsLibrary worker log.
+W4: there is no Wave-4 lane assigned to compiled-hosts. W4-A TeaVM is seat teavm-driver (lanes/w4a; claude/bazel-w4-teavm), W4-B Basilisp is claude/bazel-w4-basilisp, W4-C Go+jank is claude/bazel-w4c-go-jank, W4-D drift+budgets is jolt-clj-body (bazel-grok/jolt-clj-body-w4d). toby/bazel-plan @ 5334ddf6 has briefs W0-C..W3-D only. For those lanes: rules_vs at 0b503db3 is pullable now, with VsInfo.caps_manifest/transitive_caps, caps.edn :leaf-facts/:aggregate-world and the vs_caps output group, which is W4-D's drift input.
+Next: if a W4 piece is routed to compiled-hosts, start it from 0b503db3. Otherwise: rules_vs follow-ups (executor digest over rvs/*.vs; Layer-2 hook for when the VS leg emits wasm).
+Blocked: none
