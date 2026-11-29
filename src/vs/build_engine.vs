@@ -1,0 +1,300 @@
+(ns vs.build-engine
+  "vs.build-engine — engine B core (Bazel build-out W2-B, IMPL-PLAN §3.4 steps 1–3 only).
+
+   SCOPE. This namespace holds the session graph, computes a dirty set from an edit, prunes it, and emits an action
+   plan plus the Bazel-shaped action log. It does not execute actions and it does not install artifacts — that is
+   W2-C's session integration. Wave 2 is on light prep until Toby signals that Wave 1's gate is green: this file is
+   the design note and the local scaffolding. No Bazel runs here.
+
+   PATH. Plan §2.1 places this file at src/vs/build_engine.vs, namespace vs.build-engine, beside vs.build-dispatch
+   and vs.build-install. The W2-B brief names src/vs/toolchain/build_engine.vs. The plan of record wins; the brief
+   path is banked as drift (the brief is the dispatch prompt as issued). The gate line names test/vs/build_engine_test.vs;
+   plan §4.1 names test/vs/build/build_engine_test.vs. The test follows the gate line and W2-A's precedent
+   (test/vs/build_cas_test.vs).
+
+   UPSTREAMS (as of this note).
+   - W1-A vs.toolchain.build-model (schema/validation, §3.1): branch claude/bazel-w1-model is absent. Targets in
+     the graph are plain maps matching the schema: {:label :rule :unit :caps :deps …}. Compose when the branch lands;
+     drift is a defect measurement, never silent.
+   - W1-B vs.toolchain.build-keys (action keys and unit digests, §3.3): branch claude/bazel-w1-keys is absent.
+     Plan entries carry the :key-inputs map the key function will hash; :key stays nil until that namespace lands.
+     A synthetic test may use a local stand-in, never reported as the real key.
+   - W2-A vs.toolchain.build-cas (action/result storage, §3.3): branch claude/bazel-w2-cas @
+     429a2ddc24777e7e0703ed0a244e486a4d88f5e7 is real. Public surface used later: disk-tier / mem-tier / stack,
+     put! / get-blob / has?, put-manifest! / get-manifest, record-action!, action-log. Unit vocabulary agrees
+     (#{:ns :record :lib}, default :ns). Not merged during the Wave-1 hold so this branch stays lane-files-only;
+     merge at compose time and require the real namespace, do not copy it.
+
+   GRAPH ATOM. One atom holding
+     {:targets     {label → target}
+      :units       {unit-id → {:digest :records :kind :ns :sister :label}}
+      :deps        {unit-id → #{unit-id}}   ;; the units this unit depends on
+      :dependents  {unit-id → #{unit-id}}   ;; reverse: units that depend on this unit
+      :record->unit {record-id → unit-id}
+      :actions     {key → {:state :hit|:built|:failed :outputs :label :unit}}
+      :sources     {path → digest}
+      :log         [{:label :key :tier :hit|:built :ms} …]}
+   The plan names eve.alpha for this atom. The tree's eve-atom tests use atom / swap! / deref; scaffolding uses
+   atom. An edit batch is one swap! transaction.
+
+   UNITS (John, Nov 28). Default :unit :ns — every var in a namespace is one unit. :record is kernel/hot forms
+   only; :lib is cold vendored subtrees. An ns-unit digest is the hash of its sorted native record digests (plus
+   source digests), per §3.3, computed by W1-B when it lands. This file stores :digest and :records; it does not
+   invent a second digest function.
+
+   UNIT GRAPH DERIVED FROM THE VAR GRAPH (DP-1). A var-graph is {var-id → #{var-id}} (the analyzer's reference
+   graph, consumed as-is — src/vs/analyzer.vs is not edited unless DP-1's measurement authorizes a unit-graph
+   export). derive-unit-graph groups vars by namespace into :ns units and lifts a var-ref across namespaces into
+   a unit edge. Default: re-derive per batch. DP-1 measures the cost of that derivation, per batch, on the real
+   VS tree (batch size, cost, load1 on every row) and closes at the Wave 2 gate. Switch to a maintained second
+   graph only on those numbers. Not measured under this hold (a real-tree run is a heavy job; file it through
+   JOB-QUEUE.md when the hold lifts).
+
+   EDIT FLOW (§3.4 steps 1–3).
+   1. The session hands this engine the changed forms' namespaces and the new source digests (the session.vs hook
+      is W2-C's). edit applies those digests to :sources and seeds the dirty set with the units of those namespaces.
+   2. Dirty set: the reverse-transitive closure over :dependents, seeded by those units. Change-pruned: walk the
+      dirty units with dependencies first; recompute each unit's digest; a unit whose digest is unchanged has its
+      dependents (the whole dependent cone) dropped from the dirty set. The unit itself stays if it was seeded, so
+      the digest was actually recomputed. Record-level pruning (planned, same walk): a recompiled unit whose
+      relevant record-subset digests are unchanged prunes dependents that only reach those records — the engine
+      keeps :record->unit and :dependents as the two maps §3.3 names.
+   3. Plan: the remaining dirty units, topologically ordered (dependencies first), each becoming one action. An
+      action is {:label :unit :key :key-inputs :deps}. The action log's entry shape is {:label :key :tier
+      :hit|:built :ms} — the REPL-time log Wave 2's gate compares against a Bazel log. The :hit|:built field is stored as :outcome. This engine appends a log
+      entry only when told the action's outcome (hit or built, with its tier and ms). Execution and CAS-put are
+      W2-C's; W2-A stores a separate disk action log under the CAS root, which is the persist of those outcomes,
+      not a second schema.
+
+   PRUNING GATE. Edit a leaf form: the plan contains exactly that leaf's unit plus its true dependents — nothing
+   else. True dependents are the units whose inputs actually change. An unrelated unit, even in the same graph,
+   is not planned. Asserted exactly in test/vs/build_engine_test.vs, on a synthetic graph now; on the miniature
+   fixture's VS leg (test-fixtures/build/, plan §4.2) when that fixture lands (it is not in the tree at db4f8f98).
+
+   RECORDS. New namespace, no records (W0-B ruling; source + test only).
+
+   BASE. Cut from claude/zealous-lamport-t99phl @ db4f8f98266c59265d7457b0a956b46f9ab2db7c. Brief step zero named
+   f739af1e; README and the coordinator supersede that. Discriminator: db4f8f98 is the docs-only C7-STATUS.md
+   change, parent f739af1e."
+  {:vs/lang true})
+
+;; ── graph ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(def unit-kinds #{:ns :record :lib})
+
+(defn unit-kind
+  "the unit granularity: :ns when absent; :record (kernel/hot) or :lib (cold vendored) when named; else :invalid"
+  [k]
+  (let [k (if (nil? k) :ns k)]
+    (if (contains? unit-kinds k) k :invalid)))
+
+(defn empty-graph
+  "the session graph with every map and the log empty"
+  []
+  {:targets {}
+   :units {}
+   :deps {}
+   :dependents {}
+   :record->unit {}
+   :actions {}
+   :sources {}
+   :log []})
+
+(defn engine
+  "a session engine: one atom holding the graph"
+  []
+  (atom (empty-graph)))
+
+(defn add-unit
+  "graph with unit id registered (kind defaults to :ns). An :invalid kind leaves the graph unchanged"
+  [g id kind]
+  (let [k (unit-kind kind)]
+    (if (= k :invalid)
+      g
+      (let [prev (get (:units g) id)
+            rec  (if (map? prev) prev {})]
+        (assoc-in g [:units id] (assoc rec :kind k :id id))))))
+
+(defn add-dep
+  "graph with edge from-id depends-on to-id (both units must already be present). No self-edges"
+  [g from-id to-id]
+  (if (or (= from-id to-id)
+          (not (contains? (:units g) from-id))
+          (not (contains? (:units g) to-id)))
+    g
+    (-> g
+        (assoc-in [:deps from-id] (conj (or (get (:deps g) from-id) #{}) to-id))
+        (assoc-in [:dependents to-id] (conj (or (get (:dependents g) to-id) #{}) from-id)))))
+
+(defn set-digest
+  "graph with unit id's digest recorded (and optional :records). Unknown units are left alone"
+  [g id digest]
+  (if (contains? (:units g) id)
+    (assoc-in g [:units id :digest] digest)
+    g))
+
+(defn set-source
+  "graph with path's source digest recorded"
+  [g path digest]
+  (assoc-in g [:sources path] digest))
+
+;; ── var graph → unit graph (DP-1's derivation) ───────────────────────────────────────────────────────────────
+
+(defn ns-of
+  "the namespace of a var-id: the keyword or symbol namespace, or the string before the first /; else the id itself"
+  [v]
+  (cond
+    (keyword? v) (if (namespace v) (keyword (namespace v)) v)
+    (symbol? v)  (if (namespace v) (symbol (namespace v)) v)
+    (string? v)  (let [i (.indexOf v "/")] (if (neg? i) v (subs v 0 i)))
+    :else        v))
+
+(defn derive-unit-graph
+  "a fresh graph of :ns units derived from var-graph, a map of var-id → #{var-id} of references.
+   Vars in the same namespace share one unit (the namespace). A reference that crosses namespaces becomes a
+   unit edge. This is the per-batch derivation DP-1 will measure on the real tree."
+  [var-graph]
+  (let [vars (keys var-graph)
+        g0   (reduce (fn [g v] (add-unit g (ns-of v) :ns)) (empty-graph) vars)]
+    (reduce (fn [g v]
+              (let [src (ns-of v)]
+                (reduce (fn [g w]
+                          (let [dst (ns-of w)]
+                            (if (= src dst) g (add-dep g src dst))))
+                        g
+                        (or (get var-graph v) #{}))))
+            g0
+            vars)))
+
+;; ── dirty set and pruning ────────────────────────────────────────────────────────────────────────────────────
+
+(defn trans-close
+  "the set of ids reachable from seeds (inclusive) by walking succ, a map of id → #{id}"
+  [succ seeds]
+  (loop [front (vec seeds) seen (set seeds)]
+    (if (empty? front)
+      seen
+      (let [id   (peek front)
+            more (reduce (fn [s x] (if (contains? seen x) s (conj s x)))
+                         []
+                         (or (get succ id) #{}))]
+        (recur (into (pop front) more)
+               (into seen more))))))
+
+(defn dirty-set
+  "the reverse-transitive closure over g's :dependents, seeded by units (the unpruned dirty set)"
+  [g seeds]
+  (trans-close (:dependents g) seeds))
+
+(defn topo-units
+  "ids in dependency-first order (a unit after the units it depends on). Only ids in `ids` are emitted.
+   A cycle is broken by emitting the remaining ids in the order they became blocked, so a plan is never dropped."
+  [g ids]
+  (let [want (set ids)
+        deps (fn [id] (filter want (or (get (:deps g) id) #{})))]
+    (loop [remain want
+           ready  (vec (filter (fn [id] (empty? (filter remain (deps id)))) remain))
+           out    []]
+      (if (empty? ready)
+        (if (empty? remain) out (into out remain))
+        (let [id     (nth ready 0)
+              ready* (subvec ready 1)
+              rem*   (disj remain id)
+              out*   (conj out id)
+              unlocked (filter (fn [d]
+                                 (and (contains? rem* d)
+                                      (empty? (filter rem* (deps d)))
+                                      (not (some (fn [x] (= x d)) ready*))))
+                               (or (get (:dependents g) id) #{}))]
+          (recur rem* (into ready* unlocked) out*))))))
+
+(defn prune-dirty
+  "the dirty units that still need a plan, walking dependency-first. digests is {unit-id → new-digest}.
+   A unit whose new digest equals the digest already stored has its dependent cone dropped. A unit with no
+   new digest is treated as changed (it stays, and so do its dependents). Seeded units stay even when their
+   digest is unchanged, so the edit that forced the recompute is visible in the plan; only the dependents
+   are pruned in that case."
+  [g dirty digests seeds]
+  (let [order  (topo-units g dirty)
+        seed?  (set seeds)
+        drop-cone (fn [kept id]
+                    (let [cone (disj (trans-close (:dependents g) #{id}) id)]
+                      (reduce disj kept cone)))]
+    (loop [ids order kept (set dirty)]
+      (if (empty? ids)
+        kept
+        (let [id (nth ids 0)
+              ids* (subvec (vec ids) 1)]
+          (if-not (contains? kept id)
+            (recur ids* kept)
+            (let [neu (get digests id)
+                  old (get-in g [:units id :digest])]
+              (if (and (some? neu) (= neu old))
+                (recur ids* (let [k* (drop-cone kept id)]
+                              (if (contains? seed? id) (conj k* id) k*)))
+                (recur ids* kept)))))))))
+
+;; ── action plan and log ──────────────────────────────────────────────────────────────────────────────────────
+
+(defn key-inputs
+  "the map W1-B's action-key will hash once that namespace lands (§3.3). :key stays nil until then.
+   inputs are the dependency units' stored digests, sorted by unit id when the ids compare."
+  [g id]
+  (let [u    (get (:units g) id)
+        kind (or (:kind u) :ns)
+        dep-ids (topo-units g (or (get (:deps g) id) #{}))
+        ins  (mapv (fn [d] [d (get-in g [:units d :digest])]) dep-ids)]
+    {:rule nil
+     :tool nil
+     :cmd nil
+     :env nil
+     :inputs ins
+     :sister (or (:sister u) :vs)
+     :unit kind
+     :grant nil
+     :digest (:digest u)}))
+
+(defn plan-entry
+  "one planned action for unit id (no execution)"
+  [g id]
+  (let [u (get (:units g) id)]
+    {:label (or (:label u) id)
+     :unit  id
+     :key   nil
+     :key-inputs (key-inputs g id)
+     :deps  (vec (or (get (:deps g) id) #{}))}))
+
+(defn plan
+  "the action plan for a dirty set: entries in dependency-first order, and the unit-id vector the pruning test
+   asserts against. This produces a plan; it does not install and it does not write the CAS."
+  [g dirty]
+  (let [ids (topo-units g dirty)]
+    {:units ids
+     :actions (mapv (fn [id] (plan-entry g id)) ids)}))
+
+(defn log-entry
+  "one Bazel-shaped action-log row (§3.4): {:label :key :tier :hit|:built :ms}"
+  [label key tier outcome ms]
+  {:label label :key key :tier tier :outcome outcome :ms ms})
+
+(defn append-log
+  "graph with a completed-action log entry appended. outcome is :hit or :built"
+  [g label key tier outcome ms]
+  (assoc g :log (conj (or (:log g) []) (log-entry label key tier outcome ms))))
+
+(defn edit
+  "one edit transaction on graph g: apply source-digests ({path → digest}), seed dirty from seeds (unit ids),
+   prune with new-digests ({unit-id → digest}), and return {:graph :dirty :plan}. The graph's unit digests are
+   updated to the new ones for every unit still in the (possibly pruned) dirty set, and for every seeded unit
+   whose digest was recomputed. No action is executed."
+  [g seeds source-digests new-digests]
+  (let [g1    (reduce (fn [g [p d]] (set-source g p d)) g (or source-digests {}))
+        dirty0 (dirty-set g1 seeds)
+        dirty  (prune-dirty g1 dirty0 (or new-digests {}) seeds)
+        g2    (reduce (fn [g id]
+                        (if-let [d (get new-digests id)]
+                          (set-digest g id d)
+                          g))
+                      g1
+                      (into dirty seeds))]
+    {:graph g2 :dirty dirty :plan (plan g2 dirty)}))

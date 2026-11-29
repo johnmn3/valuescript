@@ -1,0 +1,118 @@
+(ns build-engine-test
+  "W2-B gate suite for vs.build-engine (IMPL-PLAN §3.4 steps 1–3): the graph atom, dirty-set and pruning, the
+   action plan and the Bazel-shaped action log. The pruning test is exact: edit a leaf form, the plan contains
+   only its unit + true dependents. Synthetic graphs live here. The miniature fixture's VS leg (test-fixtures/build/,
+   plan §4.2) is not in the tree at db4f8f98 and is not asserted until that fixture lands. Light prep: this file
+   is scaffolding; the wasmtime vs-test run waits until the Wave-1 hold lifts."
+  (:require [clojure.test :refer [deftest is testing]]
+            [vs.build-engine :as eng]))
+
+(defn chain
+  "a graph A → B → C (A depends on B depends on C) plus an unrelated unit U, with starting digests"
+  []
+  (let [g (-> (eng/empty-graph)
+              (eng/add-unit :A :ns)
+              (eng/add-unit :B :ns)
+              (eng/add-unit :C :ns)
+              (eng/add-unit :U :ns)
+              (eng/add-dep :A :B)
+              (eng/add-dep :B :C)
+              (eng/set-digest :A "dig-A0")
+              (eng/set-digest :B "dig-B0")
+              (eng/set-digest :C "dig-C0")
+              (eng/set-digest :U "dig-U0"))]
+    g))
+
+(deftest unit-defaults
+  (testing "the unit defaults to :ns; :record and :lib are accepted; anything else is :invalid"
+    (is (= :ns (eng/unit-kind nil)))
+    (is (= :ns (eng/unit-kind :ns)))
+    (is (= :record (eng/unit-kind :record)))
+    (is (= :lib (eng/unit-kind :lib)))
+    (is (= :invalid (eng/unit-kind :form)))))
+
+(deftest graph-atom
+  (testing "the engine is one atom; an add is a swap, not a second graph"
+    (let [e (eng/engine)]
+      (is (= (eng/empty-graph) @e))
+      (swap! e eng/add-unit :leaf :ns)
+      (is (= :ns (get-in @e [:units :leaf :kind])))
+      (is (nil? (get-in (eng/empty-graph) [:units :leaf]))))))
+
+(deftest derive-from-var-graph
+  (testing "vars in one namespace share a unit; a cross-namespace ref becomes a unit edge; same-ns refs do not"
+    (let [vg {:a/x #{:a/y :b/z} :a/y #{} :b/z #{} :c/w #{}}
+          g  (eng/derive-unit-graph vg)]
+      (is (= :ns (get-in g [:units :a :kind])))
+      (is (= :ns (get-in g [:units :b :kind])))
+      (is (= :ns (get-in g [:units :c :kind])))
+      (is (= #{:b} (get-in g [:deps :a])))
+      (is (= #{:a} (get-in g [:dependents :b])))
+      (is (nil? (get-in g [:deps :c])))
+      (is (nil? (get-in g [:dependents :c]))))))
+
+(deftest dirty-set-is-reverse-transitive
+  (testing "editing the leaf C dirties C and its dependents A and B, not the unrelated U"
+    (let [g (chain)]
+      (is (= #{:C :B :A} (eng/dirty-set g #{:C})))
+      (is (= #{:U} (eng/dirty-set g #{:U})))
+      (is (= #{:A} (eng/dirty-set g #{:A}))))))
+
+(deftest pruning-edit-leaf-exact
+  (testing "edit a leaf whose digest changes: the plan is exactly the leaf plus its true dependents, nothing else"
+    (let [g  (chain)
+          r  (eng/edit g #{:C} {"c.vs" "src-C1"} {:C "dig-C1" :B "dig-B1" :A "dig-A1"})
+          ids (set (get-in r [:plan :units]))]
+      (is (= #{:C :B :A} ids))
+      (is (= #{:C :B :A} (:dirty r)))
+      (is (= [:C :B :A] (get-in r [:plan :units])))
+      (is (not (contains? ids :U)))))
+  (testing "edit a leaf whose digest is unchanged: the plan is exactly that leaf; dependents are pruned"
+    (let [g  (chain)
+          r  (eng/edit g #{:C} {"c.vs" "src-C0"} {:C "dig-C0"})
+          ids (set (get-in r [:plan :units]))]
+      (is (= #{:C} ids))
+      (is (= #{:C} (:dirty r)))
+      (is (not (contains? ids :B)))
+      (is (not (contains? ids :A)))
+      (is (not (contains? ids :U)))))
+  (testing "a diamond from the same leaf: all true dependents are planned, the unrelated unit is not"
+    (let [g (-> (eng/empty-graph)
+                (eng/add-unit :L :ns)
+                (eng/add-unit :B :ns)
+                (eng/add-unit :C :ns)
+                (eng/add-unit :A :ns)
+                (eng/add-unit :U :ns)
+                (eng/add-dep :B :L)
+                (eng/add-dep :C :L)
+                (eng/add-dep :A :B)
+                (eng/add-dep :A :C)
+                (eng/set-digest :L "L0")
+                (eng/set-digest :B "B0")
+                (eng/set-digest :C "C0")
+                (eng/set-digest :A "A0")
+                (eng/set-digest :U "U0"))
+          r (eng/edit g #{:L} {"l.vs" "src-L1"} {:L "L1" :B "B1" :C "C1" :A "A1"})
+          ids (set (get-in r [:plan :units]))]
+      (is (= #{:L :B :C :A} ids))
+      (is (not (contains? ids :U)))
+      (is (= :L (first (get-in r [:plan :units]))))
+      (is (= :A (last (get-in r [:plan :units])))))))
+
+(deftest action-plan-and-log
+  (testing "a plan entry carries key-inputs for W1-B and leaves :key nil until that namespace lands"
+    (let [g  (chain)
+          r  (eng/edit g #{:C} {"c.vs" "src-C1"} {:C "dig-C1" :B "dig-B1" :A "dig-A1"})
+          a  (first (get-in r [:plan :actions]))]
+      (is (= :C (:unit a)))
+      (is (nil? (:key a)))
+      (is (= :vs (get-in a [:key-inputs :sister])))
+      (is (= :ns (get-in a [:key-inputs :unit])))
+      (is (= "dig-C1" (get-in a [:key-inputs :digest])))))
+  (testing "the action log is Bazel-shaped and is appended only for a completed outcome, not for a plan"
+    (let [g  (chain)
+          r  (eng/edit g #{:C} {} {:C "dig-C1"})
+          g2 (eng/append-log (:graph r) :C nil 2 :built 12)
+          e  (last (:log g2))]
+      (is (= [] (:log (:graph r))))
+      (is (= {:label :C :key nil :tier 2 :outcome :built :ms 12} e)))))
