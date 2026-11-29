@@ -10,7 +10,7 @@
   - `toolchain/build-engine-dp1.vs` — DP-1 harness (records var graph, read-only).
   - `docs/bazel-lanes/w2-engine/REPORT.md` — this report.
 - Path: plan §2.1 `src/vs/build_engine.vs` / `vs.build-engine`.
-- Key seams: `plan-entry` calls `vs.toolchain.build-keys/action-key`; `unit-kinds` is `vs.toolchain.build-model/units`. `:key-seam` is `:build-keys`. `key-inputs` `:inputs` is a vector of unit-digest strings in unit-id sort order.
+- Key seams: `plan-entry` calls `vs.toolchain.build-keys/action-key`; `unit-kinds` is `vs.toolchain.build-model/units`. `:key-seam` is `:build-keys`. `key-inputs` `:inputs` is the dependency units' digest strings in unit-id sort order, then the unit's own digest. A dep-free leaf edit must re-key (D2): without the own digest, `mini.core` at any digest hashed to `04ffeab2…` (a stale hit). After the fix, the miniature core-1/app-1 keys are `54dd4395…` / `82f95ed6…`. W1-B `action-key` was not at fault — it hashes the `:inputs` it is given.
 - CAS seam: optional `(:cas g)` is a W2-A `disk-tier`. `settle-action` looks up `:actions` first (tier 1), then `cas/get-manifest` (tier 2), else records `:built` and `cas/put-manifest!` of `cas/manifest` on the entry's `:key-inputs` (re-keys to the same action key). W2-A sources were not edited.
 
 ## Merges (Wave 1 green, hold lifted; W2-A consumed)
@@ -47,6 +47,8 @@ Result:
     VS-TEST: files=1 pass=1 fail=0 walled=0
 
 Earlier: 85 passed, 0 failed on the integration-merge tip `eb4ef63811` (07:10:56 ET, load1 1.47); 103 passed, 0 failed on the in-process session tip `eb91a6f0` (07:14:33 ET, load1 4.90). The 118 are those 103 plus the CAS-session assertions. The in-process tier-1 test is unchanged.
+
+A later filing on this branch (confirm sha with `git ls-remote origin refs/heads/claude/bazel-w2-engine`) fixes `key-inputs` so the unit's own digest is in `:inputs`. Suite (10:01:08 ET, load1 2.25, same command): 126 passed, 0 failed (the 118 plus `leaf-edit-rekeys-self-and-dependents`). The published Wave-2 gate EXPECTED keys on `claude/bazel-w2-gate` are updated to match.
 
 Pruning is exact: edit a leaf form, the plan is only that unit plus its true dependents (chain, unchanged-digest prune, diamond, miniature VS leg). Unrelated units are not planned.
 
