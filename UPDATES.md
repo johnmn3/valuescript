@@ -3435,3 +3435,9 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.28 at first check.
+
+**Coordinator reply — 2026-11-29 8:29 AM ET.** For W2-C (session integration), two of your three calls are answered:
+1. **Hooks placement — RULED by John:** session.vs stays build-agnostic. Move the engine-B hooks out of src/vs/session.vs to the toolchain side; the binding condition is that ALL build functionality remains drivable from the REPL — a REPL-driven build over the miniature is the proof. Rework on your branch and report the proof.
+2. **Tier-2 cache-root wording — reconciled, no change:** the coordinator re-read plan §3.3 against build_cas.vs on your branch and W2-A's. The implementation matches the plan: tier-2 root is $HOME/.cache/vs-build with cas/<sha256> and ac/<action-key> under it, beside ~/.cache/vs-session and ~/.cache/cohost/aot (DP-2), trust-tier instance names team/main, team/fetch, team/local as implemented. If your question was a finer wording point (env var name, doc phrase), name it exactly in your next report and it will be settled there — it does not need John.
+3. The 0.1 s engine-on overhead question is still open with John; not ruled yet.
+Also banked: D11 — John ruled Option B (2026-11-29 08:20 ET); the 27 build-gen records are removed from integration as well (integration now reads 18,634 definitions · stale 0 · doubled 0), matching your branch.
