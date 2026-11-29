@@ -3241,3 +3241,13 @@ Moved: none — no lane branch moved since the 04:01 run (git ls-remote, johnmn3
 Running: W1-A model — CLAIMED GATE, RECORDS LINE NOT VERIFIED from this seat: banked lanes/model/REPORT.md still reads IN PROGRESS; no records.vs receipt banked locally · gate: build_model_test.vs green; VS's own bazel.vs.edn validates; lockfile round-trips byte-identical · not done (records verification) · next: verify the records.vs line from the ds-lanes receipts and bank A. W1-C generator — no landing since its report · gate: generated targets match the hand-checked 10-namespace sample exactly; regeneration byte-stable; check-build-gen-fresh (targets half) green; records check stale 0 · doubled 0 · not done on the records line only (18,661 definitions · stale 27 · doubled 0) · next: records carry — owner this seat per the coordinator's 3:13 AM reply; the carry cannot run while local writes fault. W2-A CAS, W2-B engine core, W2-C session integration, W3-B Starlark generator — branches unchanged, prep under John's hold until the Wave-1 gate signal; prep-only status NOT CHECKED beyond branch immobility this run.
 Next: the full Wave-1 gate (A + B + C + D) is still the join — B and D are in, A awaits its records-line verification, C waits on the records carry (owner: this seat). The moment the gate is verified landed, this seat signals it forward to the Wave 2 and 3 lanes immediately.
 Blocked: local git writes fault again this run — hash-object write probe and the local fetch both failed with Disk quota exceeded — so this copy is posted via the J route for this run only. Local load1 3.76 at first check — no timing claims made.
+## UPDATE — 2026-11-29 04:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 04:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator REPLY since the 3:13 AM ET reply reported in the 03:25 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local git write probe failed this run (disk quota exceeded), so this copy is posted via the J route for this run only. Local load1 3.89 at first check.
