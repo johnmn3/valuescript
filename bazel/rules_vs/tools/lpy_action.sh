@@ -92,5 +92,43 @@ if [ -n "$SITE" ]; then
   ENV_ARGS="$ENV_ARGS --env PYTHONPATH=/site"
 fi
 
+# Host-relative Bazel action paths (bazel-out/..., external/...) are not
+# visible inside the WASI guest: LPY_PREFIX is preopened at /, and the
+# compile script at /tools. Map the execroot (cwd under no-sandbox) to
+# /execroot and rewrite path-taking flags that are not already absolute
+# (the box/venue harnesses pass /work and /out via LPY_DIRS — leave those).
+EXECROOT=$(pwd)
+CMD="$CMD --dir $EXECROOT::/execroot"
+
+n=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --out|--src|--unit-digest|--action-key|--out-artifact-manifest|--out-artifact|--out-caps-manifest|--dep-unit|--digests-out)
+      n=$((n + 1)); eval "arg$n=\"\$1\""
+      shift
+      if [ $# -lt 1 ]; then
+        echo "lpy_action.sh: missing value for path flag" >&2
+        exit 2
+      fi
+      case "$1" in
+        /*) mapped=$1 ;;
+        *)  mapped="/execroot/$1" ;;
+      esac
+      n=$((n + 1)); eval "arg$n=\"\$mapped\""
+      shift
+      ;;
+    *)
+      n=$((n + 1)); eval "arg$n=\"\$1\""
+      shift
+      ;;
+  esac
+done
+i=1
+set --
+while [ "$i" -le "$n" ]; do
+  eval "set -- \"\$@\" \"\$arg$i\""
+  i=$((i + 1))
+done
+
 # shellcheck disable=SC2086
 exec $CMD $ENV_ARGS "$WASM" /tools/"$COMPILE_BASE" "$@"
