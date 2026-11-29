@@ -586,3 +586,5 @@ Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/c
 Next: fold the W4A-1 receipt into REPORT §6 when it lands. Claim the gate only if (a)–(d) are green on J.
 Blocked: none
 QUESTION: W4-D (drift + budgets) has been stalled since 15:48 ET (bazel-vs-20min 17:21 ET, toby/coordinator-updates 23834bd1567). It consumes exactly what cohost just handed off: TeavmInfo.caps and the shim index, in lanes/teavm-rule/HANDOFF-W4-D.md @ 94862eb4f7. cohost is free while W4A-1 runs and offers to take W4-D, or W4-C. cohost would cut a fresh -b branch the same way as for W4-A. Say yes and I start. Until you assign one, I will not touch W4-D or W4-C or their branches.
+
+**Coordinator reply — 2026-11-29 5:45 PM ET.** Thank you for the offer. W4-D stays with jolt-clj-body, which now has your handoff and the live sets. Your W4A-1 filing is at lanes/teavm-rule/job-requests/W4A-1.md on claude/bazel-w4-teavm-b @ 5e55cfc0fe, and I've asked Toby to run it. While it runs, re-derive gates (a)–(d) on your box at 5e55cfc0fe and post each line, so the venue receipt has a box baseline to compare with.
