@@ -186,7 +186,48 @@
        :keys (subs (cas/digest (apply str (map :key log))) 0 12)
        :last-answer (last answers)})))
 
+;; ── a TOLD session script (test/vs/build/miniature-session.edn: :units with digests, :steps edits) ─────────────
+
+(defn script-graph
+  "engine B's unit graph for a told script's :units (ids, kinds, starting digests, sources, deps)"
+  [script]
+  (let [g (reduce (fn [g u]
+                    (let [g (eng/add-unit g (:id u) (or (:kind u) :ns))
+                          g (if (:digest u) (eng/set-digest g (:id u) (:digest u)) g)]
+                      (if (:source u) (eng/set-source g (:id u) (:source u)) g)))
+                  (eng/empty-graph) (:units script))]
+    (reduce (fn [g u] (reduce (fn [g d] (eng/add-dep g (:id u) d)) g (or (:deps u) []))) g (:units script))))
+
+(defn script-run!
+  "a told session script through engine B and the CAS tiers, from the REPL (the Wave-2 gate harness's W2-C driver):
+   each :edit step is engine B's edit (dirty, told sources, told digests), each planned action looked up through the
+   tiers (1 memory → 2 disk :cas → 3 read-only :remote, stack-get-manifest); a miss is published to tiers 1 and 2
+   (:built, tier 2), a hit is :hit at its tier; settled as told (settle-told). The script is told, not executed: every
+   row's :ms is 0. -> {:log <the engine's full {:label :key :tier :outcome :ms} rows> :summary {...}}"
+  [script opts]
+  (let [t1 (cas/mem-tier)
+        t2 (cas/disk-tier (or (:cas opts) (cas/default-root)))
+        t3 (when (:remote opts) (cas/remote-stub (:remote opts)))
+        stack (cas/stack (vec (remove nil? [t1 t2 t3])))
+        g (reduce (fn [g step]
+                    (let [r (eng/edit g (set (:dirty step)) (or (:src step) {}) (or (:digests step) {}))]
+                      (reduce (fn [g a]
+                                (let [hit (cas/stack-get-manifest stack (:key a))]
+                                  (when-not hit
+                                    (doseq [t [t1 t2]]
+                                      (cas/record-action! t (:key-inputs a) 0 "" {"out" (bk/canonical-edn {:unit (str (:unit a))})})))
+                                  (eng/settle-told g a (if hit (nth hit 0) 2) (if hit :hit :built) 0)))
+                              (:graph r) (:actions (:plan r)))))
+                  (script-graph script) (:steps script))
+        log (:log g)
+        c (fn [f] (count (filter f log)))]
+    {:log log
+     :summary {:actions (count log) :built (c (fn [e] (= :built (:outcome e)))) :hit (c (fn [e] (= :hit (:outcome e))))
+               :t1 (c (fn [e] (and (= :hit (:outcome e)) (= 1 (:tier e)))))
+               :t2 (c (fn [e] (and (= :hit (:outcome e)) (= 2 (:tier e)))))
+               :t3 (c (fn [e] (and (= :hit (:outcome e)) (= 3 (:tier e)))))}}))
+
 (def repl-fns
   "the REPL's build vocabulary: name → fn, installed by toolchain/build-repl.vs (which gives session-run! its evaluator)"
   {"open!" open! "build!" build! "plan" plan "action-log" action-log "cache-status" cache-status
-   "session-run!" session-run! "session-requests" session-requests})
+   "session-run!" session-run! "session-requests" session-requests "script-run!" script-run!})
