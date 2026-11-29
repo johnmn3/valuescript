@@ -1,7 +1,7 @@
 (ns vs.tool.build-starlark
   "build-starlark <root> [--check] — the Starlark generator's CLI (Bazel build-out W3-B; the
-   library is vs.toolchain.build-starlark): regenerate <root>'s Starlark tree — one BUILD.bazel
-   per package, build/starlark/deps_bridge.bzl and build/starlark.manifest — from the project's
+   library is vs.toolchain.build-starlark): regenerate <root>/bazel/gen/ — one BUILD.bazel per
+   package, deps.MODULE.bazel (the resolver bridges' inputs) and gen.manifest — from the project's
    :paths and its bazel.vs.edn (through W1-C's project walk; the W1-A build_model seam); print the
    file count. With --check, write nothing: exit 0 when every generated file under <root> is
    byte-identical to a fresh generation, 1 (and one STALE line per path) when not."

@@ -1,110 +1,110 @@
 (ns build-starlark-test
-  "W3-B PREP suite for vs.toolchain.build-starlark: Starlark literals, labels and packages, the
-   canonical BUILD file (golden), the @deps bridge input, byte-stable generation (two runs), and a
-   hand-edit to the fixture EDN changing exactly the expected files. The fixture mirrors
+  "W3-B PREP suite for vs.toolchain.build-starlark (IMPL-PLAN §3.5, §3.1, §4.3): Starlark literals,
+   generated labels under bazel/gen/, the canonical BUILD file (golden), the resolver bridges'
+   MODULE.bazel inputs, the §3.5 digest header, byte-stable generation (two runs), and hand-edits
+   to the fixture EDN changing exactly the expected bodies. The fixture mirrors
    test-fixtures/build/starlark-mini/ (in-test file data, as W1-C's suite does)."
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
-            [vs.toolchain.build-starlark :as sl]))
+            [vs.toolchain.build-starlark :as sl]
+            [vs.toolchain.sha256 :as sha]))
 
-(def fixture-edn-text
-  "{:paths [\"src\"]\n :sisters {:vs {} :clj {}}\n :targets []}\n")
+(def edn-text
+  (str "{:bazel/version 1\n"
+       " :module {:name \"mini\" :version \"0.0.1\"}\n"
+       " :deps {:maven [\"org.example:mini-time:0.0.1\"]\n"
+       "        :pip [\"mini-path==0.0.1\"]\n"
+       "        :go [\"example.org/mini/net v0.0.1\"]}\n"
+       " :sisters {:vs {:runtime :wasmtime :version \"45.0.1\"}\n"
+       "           :clj {:runtime :teavm :version \"fixture\"}\n"
+       "           :lpy {:runtime :wasm-cpython :version \"fixture\"}}\n"
+       " :targets [{:label \"//src/mini:mini.vs-only\" :sisters [:vs] :caps {:vs #{\"wasi:cli/stdout\"}}}]\n"
+       " :cache {:remote nil :instance \"team/local\"}}\n"))
 
-(def fixture-files
-  [{:path "src/app/main.vs"
-    :text "(ns app.main\n  (:require [mini.core :as core]\n            [vs.host]))\n\n(defn -main [] (core/f))\n"}
-   {:path "src/mini/core.vs"
-    :text "(ns mini.core \"the core\" {:vs/lang true}\n  (:require [mini.util :as u]\n            clojure.string\n            [mini.deep.sub :as s]))\n\n(defn f [] (u/g))\n"}
-   {:path "src/mini/deep/sub.vs" :text "(ns mini.deep.sub)\n"}
-   {:path "src/mini/feat.cljc"
-    :text "(ns mini.feat\n  (:require #?(:clj [mini.util :as j] :vs [mini.core :as c])))\n"}
-   {:path "src/mini/util.vs" :text "(ns mini.util)\n\n(defn g [] 1)\n"}])
+(def files
+  [{:path "src/app/main.vs" :text "(ns app.main\n  (:require [mini.core :as core]))\n"}
+   {:path "src/mini/core.cljc"
+    :text "(ns mini.core\n  \"the miniature's one .cljc library\"\n  (:require clojure.string\n            #?(:vs [mini.vs-only :as v] :default [])))\n"}
+   {:path "src/mini/vs_only.vs" :text "(ns mini.vs-only {:vs/lang true})\n\n(defn hello [] (println \"hello\"))\n"}])
 
-(defn tree-of [edn-text]
-  (sl/generate-tree (:targets (sl/model-from-config (sl/read-fixture-edn edn-text) fixture-files))))
+(defn tree-of [text] (sl/generate-tree (sl/model-from-config text files)))
 
-(defn count-of
-  "Occurrences of needle in s."
-  [s needle]
-  (loop [i 0 n 0]
-    (let [j (str/index-of s needle i)]
-      (if j (recur (+ j (count needle)) (inc n)) n))))
+(defn edit [from to] (str/replace edn-text from to))
 
-(def tree (tree-of fixture-edn-text))
-(def tree-map (into {} tree))
+(def tree (tree-of edn-text))
+(def tm (into {} tree))
+(def head (str "# generated from bazel.vs.edn " (sha/hex edn-text) " — do not edit\n"))
 
 (deftest starlark-literals
-  (testing "strings escape backslash, quote and newline"
-    (is (= "\"a\\\\b\\\"c\\nd\"" (sl/starlark-str "a\\b\"c\nd")))
-    (is (= "\"plain\"" (sl/starlark-str "plain"))))
-  (testing "lists: empty, one element inline, many one a line with trailing commas"
-    (is (= "[]" (sl/starlark-list [] "")))
-    (is (= "[\"x\"]" (sl/starlark-list ["x"] "")))
-    (is (= "[\n    \"x\",\n    \"y\",\n]" (sl/starlark-list ["x" "y"] "")))))
+  (is (= "\"a\\\\b\\\"c\\nd\"" (sl/starlark-str "a\\b\"c\nd")))
+  (is (= "[]" (sl/starlark-list [] "")))
+  (is (= "[\"x\"]" (sl/starlark-list ["x"] "")))
+  (is (= "[\n    \"x\",\n    \"y\",\n]" (sl/starlark-list ["x" "y"] "")))
+  (is (= "{\n    \"vs\": [\"wasi:cli/stdout\"],\n}" (sl/starlark-caps {:vs #{"wasi:cli/stdout"}} ""))))
 
-(deftest labels-and-packages
+(deftest generated-labels
   (is (= ["src/mini" "mini.core"] (sl/split-label "//src/mini:mini.core")))
-  (is (= ["" "top"] (sl/split-label "//:top")))
-  (is (= ":mini.util" (sl/relative-label "//src/mini:mini.util" "src/mini")))
-  (is (= "//src/mini:mini.util" (sl/relative-label "//src/mini:mini.util" "src/app")))
-  (is (= "BUILD.bazel" (sl/build-file-path "")))
-  (is (= "src/mini/deep/BUILD.bazel" (sl/build-file-path "src/mini/deep")))
-  (is (= "core.vs" (sl/src-in-package "src/mini/core.vs" "src/mini"))))
+  (is (= "bazel/gen/src/mini" (sl/gen-package "src/mini")))
+  (is (= "bazel/gen" (sl/gen-package "")))
+  (is (= ":mini.core" (sl/gen-label "//src/mini:mini.core" "bazel/gen/src/mini")))
+  (is (= "//bazel/gen/src/mini:mini.core" (sl/gen-label "//src/mini:mini.core" "bazel/gen/src/app"))))
 
 (deftest tree-shape
-  (testing "one BUILD file per package, the bridge and the manifest, sorted by path"
-    (is (= ["build/starlark.manifest" "build/starlark/deps_bridge.bzl" "src/app/BUILD.bazel"
-            "src/mini/BUILD.bazel" "src/mini/deep/BUILD.bazel"]
+  (testing "one BUILD.bazel per package under bazel/gen/, the MODULE fragment, the manifest"
+    (is (= ["bazel/gen/deps.MODULE.bazel" "bazel/gen/gen.manifest"
+            "bazel/gen/src/app/BUILD.bazel" "bazel/gen/src/mini/BUILD.bazel"]
            (vec (map first tree)))))
+  (testing "every file starts with the §3.5 digest header"
+    (is (every? (fn [[_ text]] (str/starts-with? text head)) tree)))
   (testing "the canonical BUILD file (golden)"
-    (is (= (str "# Generated by toolchain/build-starlark.vs (vs.toolchain.build-starlark) from bazel.vs.edn; do not edit.\n"
+    (is (= (str head
                 "load(\"@rules_vs//vs:defs.bzl\", \"vs_library\")\n"
                 "\n"
                 "vs_library(\n"
-                "    name = \"mini.deep.sub\",\n"
-                "    ns = \"mini.deep.sub\",\n"
-                "    srcs = [\"sub.vs\"],\n"
-                "    deps = [],\n"
+                "    name = \"app.main\",\n"
+                "    ns = \"app.main\",\n"
+                "    srcs = [\"src/app/main.vs\"],\n"
+                "    deps = [\"//bazel/gen/src/mini:mini.core\"],\n"
                 "    sisters = [\n"
                 "        \"clj\",\n"
+                "        \"lpy\",\n"
                 "        \"vs\",\n"
                 "    ],\n"
                 "    unit = \"ns\",\n"
                 ")\n")
-           (get tree-map "src/mini/deep/BUILD.bazel"))))
-  (testing "same-package deps are relative, cross-package deps absolute, byte-sorted (\"//\" < \":\"); #? limits sisters"
-    (let [mini (get tree-map "src/mini/BUILD.bazel")]
-      (is (str/includes? mini "    deps = [\n        \"//src/mini/deep:mini.deep.sub\",\n        \":mini.util\",\n    ],\n"))
-      (is (str/includes? mini "    name = \"mini.feat\",\n"))
-      (is (= 3 (count-of mini "\nvs_library(\n")))))
-  (testing "the @deps bridge names exactly the unresolved requires"
-    (is (= (str "# Generated by toolchain/build-starlark.vs (vs.toolchain.build-starlark) from bazel.vs.edn; do not edit.\n"
-                "VS_EXTERNAL_REQUIRES = {\n"
-                "    \"//src/app:app.main\": [\"vs.host\"],\n"
-                "    \"//src/mini:mini.core\": [\"clojure.string\"],\n"
-                "}\n")
-           (get tree-map "build/starlark/deps_bridge.bzl"))))
-  (testing "the manifest has one sha256 line per other generated file"
-    (is (= 4 (count-of (get tree-map "build/starlark.manifest") "\n")))))
+           (get tm "bazel/gen/src/app/BUILD.bazel"))))
+  (testing "overrides reach the call site: :sisters narrowed, :caps rendered; same-package deps relative"
+    (let [mini (get tm "bazel/gen/src/mini/BUILD.bazel")]
+      (is (str/includes? mini "    name = \"mini.vs-only\",\n    ns = \"mini.vs-only\",\n    srcs = [\"src/mini/vs_only.vs\"],\n    deps = [],\n    sisters = [\"vs\"],\n    unit = \"ns\",\n    caps = {\n        \"vs\": [\"wasi:cli/stdout\"],\n    },\n)\n"))
+      (is (str/includes? mini "    deps = [\":mini.vs-only\"],\n"))))
+  (testing "the resolver bridges' inputs: one extension per ecosystem with requests, pinned to the lock"
+    (let [m (get tm "bazel/gen/deps.MODULE.bazel")]
+      (is (str/includes? m "deps = use_extension(\"@rules_vs//vs:extensions.bzl\", \"deps\")\ndeps.maven(\n    lock = \"//:bazel.lock.edn\",\n    requests = [\"org.example:mini-time:0.0.1\"],\n)\nuse_repo(deps, \"deps\")\n"))
+      (is (str/includes? m "use_repo(pip, \"pip\")\n"))
+      (is (str/includes? m "use_repo(go, \"go\")\n"))
+      (is (not (str/includes? m "no resolver bridge")))))
+  (testing "an ecosystem with no §3.5 bridge is named, never dropped"
+    (is (str/includes? (get (into {} (tree-of (edit ":go [" ":npm [\"left-pad@1.3.0\"] :go ["))) "bazel/gen/deps.MODULE.bazel")
+                       "# no resolver bridge in IMPL-PLAN §3.5 for: npm\n")))
+  (testing "the manifest: header + one sha256 line per other file"
+    (let [m (get tm "bazel/gen/gen.manifest")]
+      (is (str/includes? m (str (sha/hex (get tm "bazel/gen/src/app/BUILD.bazel")) " bazel/gen/src/app/BUILD.bazel\n"))))))
 
 (deftest byte-stable
-  (testing "two generations from the same EDN are byte-identical, file by file"
-    (let [a (tree-of fixture-edn-text)
-          b (tree-of fixture-edn-text)]
-      (is (= a b))
-      (is (= [] (sl/changed-paths a b))))))
+  (let [a (tree-of edn-text) b (tree-of edn-text)]
+    (is (= a b))
+    (is (= [] (sl/changed-paths a b)))))
 
 (deftest hand-edit-changes-exactly-expected
-  (testing "an override on one target changes only its package's BUILD file and the manifest"
-    (let [edited (tree-of "{:paths [\"src\"]\n :sisters {:vs {} :clj {}}\n :targets [{:label \"//src/mini/deep:mini.deep.sub\" :unit :lib}]}\n")]
-      (is (= ["build/starlark.manifest" "src/mini/deep/BUILD.bazel"] (sl/changed-paths tree edited)))
-      (is (str/includes? (get (into {} edited) "src/mini/deep/BUILD.bazel") "    unit = \"lib\",\n"))))
-  (testing "adding a sister changes every BUILD file whose targets apply to it, not the bridge"
-    (let [edited (tree-of "{:paths [\"src\"]\n :sisters {:vs {} :clj {} :cljs {}}\n :targets []}\n")]
-      (is (= ["build/starlark.manifest" "src/app/BUILD.bazel" "src/mini/BUILD.bazel" "src/mini/deep/BUILD.bazel"]
-             (sl/changed-paths tree edited)))))
+  (testing "an override on one target: its package's body changes, nothing else's; every header moves"
+    (let [e (tree-of (edit ":targets [" ":targets [{:label \"//src/app:app.main\" :unit :lib} "))]
+      (is (= ["bazel/gen/src/app/BUILD.bazel"] (sl/body-changed-paths tree e)))
+      (is (= (vec (map first tree)) (sl/changed-paths tree e)))
+      (is (str/includes? (get (into {} e) "bazel/gen/src/app/BUILD.bazel") "    unit = \"lib\",\n"))))
+  (testing "a new :pip request changes only the MODULE fragment's body"
+    (is (= ["bazel/gen/deps.MODULE.bazel"]
+           (sl/body-changed-paths tree (tree-of (edit ":pip [\"mini-path==0.0.1\"]" ":pip [\"mini-path==0.0.1\" \"mini-time==0.0.2\"]"))))))
   (testing "an override naming an unseen target is an error (W1-C's rule, carried through)"
-    (let [err (try (tree-of "{:sisters {:vs {}} :targets [{:label \"//src/mini:ghost\" :unit :lib}]}")
-                   nil
-                   (catch Exception e e))]
-      (is (some? err)))))
+    (is (some? (try (tree-of (edit ":targets [" ":targets [{:label \"//src/mini:ghost\" :unit :lib} "))
+                    nil
+                    (catch Exception e e))))))

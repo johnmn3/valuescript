@@ -1,0 +1,22 @@
+# generated from bazel.vs.edn 15f3fbf848821c089fc865e653141ba098a34562e113c796b20d07c928add886 — do not edit
+
+deps = use_extension("@rules_vs//vs:extensions.bzl", "deps")
+deps.maven(
+    lock = "//:bazel.lock.edn",
+    requests = ["org.example:mini-time:0.0.1"],
+)
+use_repo(deps, "deps")
+
+pip = use_extension("@rules_vs//vs:extensions.bzl", "pip")
+pip.requirements(
+    lock = "//:bazel.lock.edn",
+    requests = ["mini-path==0.0.1"],
+)
+use_repo(pip, "pip")
+
+go = use_extension("@rules_vs//vs:extensions.bzl", "go")
+go.modules(
+    lock = "//:bazel.lock.edn",
+    requests = ["example.org/mini/net v0.0.1"],
+)
+use_repo(go, "go")

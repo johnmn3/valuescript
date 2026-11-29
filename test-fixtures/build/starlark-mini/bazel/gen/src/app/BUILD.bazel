@@ -1,0 +1,15 @@
+# generated from bazel.vs.edn 15f3fbf848821c089fc865e653141ba098a34562e113c796b20d07c928add886 — do not edit
+load("@rules_vs//vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "app.main",
+    ns = "app.main",
+    srcs = ["src/app/main.vs"],
+    deps = ["//bazel/gen/src/mini:mini.core"],
+    sisters = [
+        "clj",
+        "lpy",
+        "vs",
+    ],
+    unit = "ns",
+)

@@ -1,29 +1,32 @@
 (ns vs.toolchain.build-starlark
-  "vs.toolchain.build-starlark — the Starlark generator (Bazel build-out W3-B, PREP; sibling of
-   W1-C's vs.toolchain.build-gen): from a project's build model — its bazel.vs.edn config and the
-   targets build-gen generates over its :paths — emit the Starlark tree engine A consumes:
+  "vs.toolchain.build-starlark — engine A's Starlark generator (Bazel build-out W3-B, PREP;
+   IMPL-PLAN §3.5, §2.1; sibling of W1-C's vs.toolchain.build-gen and in its idiom). From a
+   project's bazel.vs.edn (§3.1) and the targets build-gen generates over its :paths (overrides
+   merged), emit the generated tree, repo-side under bazel/gen/ (§2.1, §3.5):
 
-     <pkg>/BUILD.bazel           one per package (the directory part of a target's //<dir>:<ns>
-                                 label), one rule call per target, targets sorted by name
-     build/starlark/deps_bridge.bzl   the @deps bridge input: every require no walked namespace
-                                 resolves (the libs the deps map must supply), sorted, per target
-     build/starlark.manifest     one line per generated file: <sha256> <path>, sorted by path —
-                                 the Starlark half of the check-build-gen-fresh gate reads it
+     bazel/gen/<pkg>/BUILD.bazel     one per package of the generated labels (<pkg> is the
+                                     directory part of build-gen's //<pkg>:<ns> label), one rules_vs
+                                     call site per target, targets sorted by name
+     bazel/gen/deps.MODULE.bazel     the MODULE.bazel extension calls — the resolver bridges'
+                                     inputs (§3.5: tools.deps → @deps, pip → @pip, go → @go) from
+                                     bazel.vs.edn's :deps requests, pinned by bazel.lock.edn
+     bazel/gen/gen.manifest          one line per generated file, <sha256> <path>, sorted — the
+                                     Starlark half of check-build-gen-fresh (§4.3) reads it; its
+                                     digest is the candidate bazel.lock.edn :generated-digest (§3.2)
 
-   Determinism: every collection is sorted before it is rendered, rendering is canonical (one
-   attribute a line, lists one element a line, a trailing comma on each), and a BUILD file carries
-   no global digest — so the same model renders a byte-identical tree, and a change to one
-   target's model changes exactly its package's BUILD file (plus the manifest line naming it, and
-   the bridge file when its external requires change).
+   Every generated file is headed `# generated from bazel.vs.edn <digest> — do not edit` (§3.5 says
+   `;;`, which is not a Starlark comment — see the W3-B design note). The header digest is the
+   sha256 of the bazel.vs.edn text, so an edit to the EDN changes every file's first line; the
+   bodies change only where the edit reaches (body-changed-paths measures that).
 
-   SEAM (W1-A): the model is read through model-from-config below — W1-C's project-config +
-   generate-project — until W1-A's build_model lands; then model-from-config is re-pointed at it.
+   Determinism: every collection is sorted before rendering; rendering is canonical (one attribute
+   a line, multi-element lists one element a line with a trailing comma, buildifier's shape).
 
-   SEAM (IMPL-PLAN §3.5, UNVERIFIED): the plan text naming the rules_vs call-site shapes and the
-   @deps bridge format was unreachable from this seat (not in the repo at db4f8f98 or any
-   bazel branch). call-shape and bridge-text are the only two places that encode those shapes;
-   their current values are placeholders to be reconciled against §3.5, nothing else depends on
-   them. No records for this namespace (W0-B ruling: a new namespace carries source + test only)."
+   SEAM (W1-A): read-edn is the fixture reader (EDN text as data) until build_model lands; then it
+   and model-from-config are re-pointed at vs.toolchain.build-model (validation included).
+   SEAM (W3-C rules_vs): the .bzl load labels, the default rule symbol and the extension/tag names
+   live only in call-shape and bridge-shape below; §3.5/§2.2 name the rules and the @deps/@pip/@go
+   repos, not the load paths or tag names. No records for this namespace (W0-B ruling)."
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-gen :as gen]
@@ -48,8 +51,8 @@
             (recur (inc i) start acc)))))))
 
 (defn starlark-list
-  "The Starlark list literal for the strings xs, at indent (a string of spaces): [] when empty,
-   one element on one line, else one element a line with a trailing comma (buildifier's shape)."
+  "The Starlark list literal for the strings xs at indent (spaces): [] when empty, one element
+   inline, else one element a line with a trailing comma."
   [xs indent]
   (cond
     (empty? xs) "[]"
@@ -58,7 +61,24 @@
                (apply str (map (fn [x] (str indent "    " (starlark-str x) ",\n")) xs))
                indent "]")))
 
+(defn kw-name [k] (if (keyword? k) (name k) (str k)))
+
+(defn starlark-caps
+  "The Starlark dict for a per-sister caps budget {<sister> #{<cap> …}}: sisters sorted, each
+   value a sorted list of capability names."
+  [caps indent]
+  (if (empty? caps)
+    "{}"
+    (str "{\n"
+         (apply str (map (fn [s] (str indent "    " (starlark-str (kw-name s)) ": "
+                                      (starlark-list (vec (sort (map kw-name (get caps s)))) (str indent "    "))
+                                      ",\n"))
+                         (sort-by kw-name (keys caps))))
+         indent "}")))
+
 ;; ── labels and packages ─────────────────────────────────────────────────────────────────────
+
+(def gen-root "bazel/gen")
 
 (defn split-label
   "[package name] of a //<pkg>:<name> label (package \"\" for //:<name>)."
@@ -66,151 +86,179 @@
   (let [i (str/last-index-of label ":")]
     [(subs label 2 i) (subs label (inc i))]))
 
-(defn relative-label
-  "label as written inside package pkg: :<name> when it is in pkg, else the label unchanged."
-  [label pkg]
-  (let [[p n] (split-label label)]
-    (if (= p pkg) (str ":" n) label)))
-
-(defn build-file-path
-  "The BUILD file of package pkg, root-relative."
+(defn gen-package
+  "The generated package for a build-gen package: bazel/gen/<pkg> (bazel/gen for the root)."
   [pkg]
-  (if (= pkg "") "BUILD.bazel" (str pkg "/BUILD.bazel")))
+  (if (= pkg "") gen-root (str gen-root "/" pkg)))
+
+(defn gen-label
+  "A build-gen label as written in generated package gpkg: :<name> when its generated package is
+   gpkg, else //bazel/gen/<pkg>:<name>."
+  [label gpkg]
+  (let [[p n] (split-label label)
+        gp (gen-package p)]
+    (if (= gp gpkg) (str ":" n) (str "//" gp ":" n))))
+
+(defn build-file-path [gpkg] (str gpkg "/BUILD.bazel"))
 
 (defn packages
-  "targets grouped by package: a vector of [pkg [target …]], packages sorted, targets by label."
+  "targets grouped by generated package: a vector of [gpkg [target …]], sorted, targets by label."
   [targets]
-  (let [m (reduce (fn [m t] (let [[p _] (split-label (:label t))]
-                              (assoc m p (conj (get m p []) t))))
+  (let [m (reduce (fn [m t] (let [gp (gen-package (first (split-label (:label t))))]
+                              (assoc m gp (conj (get m gp []) t))))
                   {} targets)]
     (vec (map (fn [p] [p (vec (sort-by :label (get m p)))]) (sort (keys m))))))
 
-;; ── call-site shapes (SEAM: IMPL-PLAN §3.5, UNVERIFIED placeholder) ──────────────────────────
+;; ── headers ─────────────────────────────────────────────────────────────────────────────────
+
+(defn header
+  "The first line of every generated file (§3.5, with Starlark's # comment)."
+  [edn-digest]
+  (str "# generated from bazel.vs.edn " (or edn-digest "none") " — do not edit\n"))
+
+(defn strip-header
+  "text without its first line."
+  [text]
+  (let [i (str/index-of text "\n")] (if i (subs text (inc i)) text)))
+
+;; ── call sites (SEAM: W3-C rules_vs load path + default rule) ───────────────────────────────
 
 (def call-shape
-  "The rules_vs call site per target :unit. PLACEHOLDER pending IMPL-PLAN §3.5: the load source,
-   the rule symbol and the attribute set below are not derived from the plan (unreachable from this
-   seat). Attributes are the build-gen target keys, 1:1."
+  "rules_vs call-site shape. The rule names come from IMPL-PLAN §2.2 (vs_library, …); the load
+   label is a SEAM placeholder until rules_vs (W3-C) fixes it. A target's :rule (an override key,
+   §3.1) names its rule; absent, the default."
   {:load "@rules_vs//vs:defs.bzl"
-   :rules {:ns "vs_library"}
    :default-rule "vs_library"})
 
-(defn rule-for [unit] (or (get (:rules call-shape) unit) (:default-rule call-shape)))
-
-(defn kw-name [k] (if (keyword? k) (name k) (str k)))
-
-(defn src-in-package
-  "A root-relative source path as written in package pkg: relative to the package directory when
-   it lies under it, else unchanged."
-  [path pkg]
-  (cond
-    (= pkg "") path
-    (str/starts-with? path (str pkg "/")) (subs path (inc (count pkg)))
-    :else path))
+(defn rule-for [t] (if (:rule t) (kw-name (:rule t)) (:default-rule call-shape)))
 
 (defn render-call
-  "The rule call for target t inside package pkg."
-  [t pkg]
-  (let [[_ n] (split-label (:label t))
-        deps (vec (sort (map #(relative-label % pkg) (:deps t))))]
-    (str (rule-for (:unit t)) "(\n"
+  "The rule call for target t in generated package gpkg. :srcs stay root-relative paths (how a
+   generated package names sources outside it is a W3-A/W3-C decision; see the design note)."
+  [t gpkg]
+  (let [[_ n] (split-label (:label t))]
+    (str (rule-for t) "(\n"
          "    name = " (starlark-str n) ",\n"
          "    ns = " (starlark-str (str (:ns t))) ",\n"
-         "    srcs = " (starlark-list (vec (sort (map #(src-in-package % pkg) (:srcs t)))) "    ") ",\n"
-         "    deps = " (starlark-list deps "    ") ",\n"
+         "    srcs = " (starlark-list (vec (sort (:srcs t))) "    ") ",\n"
+         "    deps = " (starlark-list (vec (sort (map #(gen-label % gpkg) (:deps t)))) "    ") ",\n"
          "    sisters = " (starlark-list (vec (sort (map kw-name (:sisters t)))) "    ") ",\n"
          "    unit = " (starlark-str (kw-name (:unit t))) ",\n"
+         (if (:caps t) (str "    caps = " (starlark-caps (:caps t) "    ") ",\n") "")
          ")\n")))
 
-(defn rules-used [targets] (vec (sort (distinct (map #(rule-for (:unit %)) targets)))))
-
-(def build-header
-  "# Generated by toolchain/build-starlark.vs (vs.toolchain.build-starlark) from bazel.vs.edn; do not edit.\n")
-
 (defn render-build-file
-  "The BUILD.bazel text for package pkg holding targets."
-  [pkg targets]
-  (str build-header
+  "The BUILD.bazel text for generated package gpkg holding targets."
+  [gpkg targets edn-digest]
+  (str (header edn-digest)
        "load(" (starlark-str (:load call-shape))
-       (apply str (map (fn [r] (str ", " (starlark-str r))) (rules-used targets)))
+       (apply str (map (fn [r] (str ", " (starlark-str r))) (sort (distinct (map rule-for targets)))))
        ")\n"
-       (apply str (map (fn [t] (str "\n" (render-call t pkg))) targets))))
+       (apply str (map (fn [t] (str "\n" (render-call t gpkg))) targets))))
 
-;; ── the @deps bridge input (SEAM: IMPL-PLAN §3.5, UNVERIFIED placeholder format) ──────────────
+;; ── the resolver bridges' inputs (SEAM: W3-C extension + tag names) ─────────────────────────
 
-(defn external-requires
-  "A target's requires that no walked namespace resolves: its :requires minus the namespaces its
-   :deps name. Sorted strings."
-  [t]
-  (let [dep-nses (set (map (fn [l] (second (split-label l))) (:deps t)))]
-    (vec (sort (distinct (remove dep-nses (map str (:requires t))))))))
+(def bridge-shape
+  "Per :deps ecosystem: the repo the bridge produces (§3.5: @deps, @pip, @go) and — SEAM, W3-C —
+   the extension's .bzl, its name and its tag. :npm has no bridge in §3.5."
+  {:bzl "@rules_vs//vs:extensions.bzl"
+   :lock "//:bazel.lock.edn"
+   :ecosystems [[:maven {:ext "deps" :tag "maven" :repo "deps"}]
+                [:pip {:ext "pip" :tag "requirements" :repo "pip"}]
+                [:go {:ext "go" :tag "modules" :repo "go"}]]})
 
-(def bridge-path "build/starlark/deps_bridge.bzl")
+(def module-path (str gen-root "/deps.MODULE.bazel"))
 
-(defn bridge-text
-  "The @deps bridge input: VS_EXTERNAL_REQUIRES, a dict of label -> its external requires (targets
-   with none are omitted), labels sorted. Placeholder format pending IMPL-PLAN §3.5."
-  [targets]
-  (let [rows (keep (fn [t] (let [ext (external-requires t)] (when (seq ext) [(:label t) ext])))
-                   (sort-by :label targets))]
-    (str build-header
-         "VS_EXTERNAL_REQUIRES = {"
-         (if (empty? rows)
-           "}\n"
-           (str "\n"
-                (apply str (map (fn [[l ext]] (str "    " (starlark-str l) ": " (starlark-list ext "    ") ",\n"))
-                                rows))
-                "}\n")))))
+(defn render-module
+  "The MODULE.bazel extension calls for a bazel.vs.edn's :deps requests: one use_extension per
+   ecosystem that has requests, its requests sorted, pinned to bazel.lock.edn; ecosystems with no
+   bridge are named in a comment, never dropped silently."
+  [deps edn-digest]
+  (let [known (set (map first (:ecosystems bridge-shape)))
+        calls (keep (fn [[eco {:keys [ext tag repo]}]]
+                      (let [reqs (vec (sort (map str (get deps eco))))]
+                        (when (seq reqs)
+                          (str "\n" ext " = use_extension(" (starlark-str (:bzl bridge-shape)) ", " (starlark-str ext) ")\n"
+                               ext "." tag "(\n"
+                               "    lock = " (starlark-str (:lock bridge-shape)) ",\n"
+                               "    requests = " (starlark-list reqs "    ") ",\n"
+                               ")\n"
+                               "use_repo(" ext ", " (starlark-str repo) ")\n"))))
+                    (:ecosystems bridge-shape))
+        unbridged (vec (sort (map kw-name (filter #(and (not (contains? known %)) (seq (get deps %)))
+                                                  (keys deps)))))]
+    (str (header edn-digest)
+         (apply str calls)
+         (if (seq unbridged)
+           (str "\n# no resolver bridge in IMPL-PLAN §3.5 for: " (str/join ", " unbridged) "\n")
+           ""))))
 
 ;; ── the tree ────────────────────────────────────────────────────────────────────────────────
 
-(def manifest-path "build/starlark.manifest")
+(def manifest-path (str gen-root "/gen.manifest"))
 
 (defn render-manifest
-  "One line per generated file, <sha256-hex> <path>, sorted by path."
-  [files]
-  (apply str (map (fn [[p text]] (str (sha/hex text) " " p "\n")) (sort-by first files))))
+  [files edn-digest]
+  (str (header edn-digest)
+       (apply str (map (fn [[p text]] (str (sha/hex text) " " p "\n")) (sort-by first files)))))
 
 (defn generate-tree
-  "The Starlark tree for targets: a vector of [path text], sorted by path, the manifest last-
-   computed over every other file and included."
-  [targets]
-  (let [builds (map (fn [[pkg ts]] [(build-file-path pkg) (render-build-file pkg ts)]) (packages targets))
-        files (vec (sort-by first (conj (vec builds) [bridge-path (bridge-text targets)])))]
-    (vec (sort-by first (conj files [manifest-path (render-manifest files)])))))
+  "The generated tree for a model {:targets :deps :edn-digest}: a vector of [path text] sorted
+   by path, the manifest included."
+  [{:keys [targets deps edn-digest]}]
+  (let [builds (map (fn [[gp ts]] [(build-file-path gp) (render-build-file gp ts edn-digest)])
+                    (packages targets))
+        files (vec (sort-by first (conj (vec builds) [module-path (render-module (or deps {}) edn-digest)])))]
+    (vec (sort-by first (conj files [manifest-path (render-manifest files edn-digest)])))))
 
 (defn changed-paths
-  "The paths whose text differs between trees a and b (vectors of [path text]), or that only one
-   carries, sorted."
+  "Paths whose text differs between trees a and b, or that only one carries, sorted."
   [a b]
   (let [ma (into {} a) mb (into {} b)]
     (vec (sort (filter (fn [p] (not= (get ma p) (get mb p))) (distinct (concat (keys ma) (keys mb))))))))
 
+(defn body-changed-paths
+  "As changed-paths, comparing texts without their header line (manifest excluded: its body is
+   the other files' digests)."
+  [a b]
+  (let [ma (into {} a) mb (into {} b)]
+    (vec (sort (filter (fn [p] (and (not= p manifest-path)
+                                    (not= (when (get ma p) (strip-header (get ma p))) (when (get mb p) (strip-header (get mb p))))))
+                       (distinct (concat (keys ma) (keys mb))))))))
+
 ;; ── the model (SEAM: W1-A build_model) ──────────────────────────────────────────────────────
 
-(defn model-from-config
-  "SEAM (W1-A): the build model from a bazel.vs.edn's data and the project's source files
-   ({:path :text} …): W1-C's generate-targets over the files for the config's sisters, with the
-   config's :targets overrides merged. Re-point at build_model when W1-A lands."
-  [edn files]
-  (let [sisters (vec (or (when (:sisters edn) (sort (keys (:sisters edn)))) [:vs]))]
-    {:sisters sisters
-     :targets (gen/merge-overrides (gen/generate-targets files sisters) (vec (:targets edn)))}))
-
-(defn read-fixture-edn
-  "SEAM (W1-A): the fixture reader — a bazel.vs.edn text read as data (nil text -> {})."
+(defn read-edn
+  "SEAM (W1-A): the fixture reader — a bazel.vs.edn text read as data (nil -> {})."
   [text]
   (if text (read-string text) {}))
 
+(defn model-from-config
+  "SEAM (W1-A): the model from a bazel.vs.edn text and the project's source files ({:path :text}
+   …): W1-C's generate-targets for the EDN's sisters, its :targets overrides merged."
+  [edn-text files]
+  (let [edn (read-edn edn-text)
+        sisters (vec (or (when (:sisters edn) (sort (keys (:sisters edn)))) [:vs]))]
+    {:targets (gen/merge-overrides (gen/generate-targets files sisters) (vec (:targets edn)))
+     :deps (:deps edn)
+     :edn-digest (when edn-text (sha/hex edn-text))}))
+
 (defn- read-or-nil [path] (try (slurp path) (catch Exception _ nil)))
 
-(defn project-tree
-  "The Starlark tree for the project at root (W1-C's project walk + overrides)."
+(defn project-model
+  "The model for the project at root: W1-C's project walk + overrides, its bazel.vs.edn's :deps
+   and digest."
   [root]
-  (generate-tree (:targets (gen/generate-project root))))
+  (let [text (read-or-nil (str root "/bazel.vs.edn"))
+        g (gen/generate-project root)]
+    {:targets (:targets g)
+     :deps (:deps (read-edn text))
+     :edn-digest (:bazel-digest g)}))
+
+(defn project-tree [root] (generate-tree (project-model root)))
 
 (defn write-tree!
-  "Write tree under root, creating directories; returns the file count."
+  "Write tree under root, creating directories; the file count."
   [root tree]
   (doseq [[p text] tree]
     (let [full (str root "/" p)
@@ -220,18 +268,18 @@
   (count tree))
 
 (defn stale-paths
-  "The generated paths whose checked-in text under root differs from a fresh generation (or is
+  "Generated paths whose checked-in text under root differs from a fresh generation (or is
    missing), plus manifest-listed paths a fresh generation no longer emits. Empty = fresh."
   [root]
   (let [tree (project-tree root)
         fresh (into {} tree)
-        old-manifest (or (read-or-nil (str root "/" manifest-path)) "")
-        old-paths (keep (fn [line] (let [i (str/index-of line " ")] (when i (subs line (inc i)))))
-                        (session/text-lines old-manifest))
+        old (read-or-nil (str root "/" manifest-path))
+        old-paths (if old
+                    (keep (fn [line] (let [i (str/index-of line " ")]
+                                       (when (and i (not (str/starts-with? line "#"))) (subs line (inc i)))))
+                          (session/text-lines old))
+                    [])
         differing (filter (fn [[p text]] (not= (read-or-nil (str root "/" p)) text)) tree)]
     (vec (sort (distinct (concat (map first differing) (remove #(contains? fresh %) old-paths)))))))
 
-(defn fresh?
-  "True when root's checked-in Starlark tree is byte-identical to a fresh generation."
-  [root]
-  (empty? (stale-paths root)))
+(defn fresh? [root] (empty? (stale-paths root)))
