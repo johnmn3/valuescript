@@ -207,3 +207,11 @@ grep -F 'usage: vs-interp' "$AOT/out/vs-interp-smoke.err"
 3. Needs: venue J or bilbo/frodo, never hatch. Java 21 (java and javac on PATH), a C compiler (cc), network if the first run fetches the pinned Endive jar. A few GB RAM. STATUS.md at this pin recorded warm aot/build runs of about 12–24 s on a 4-core box; please budget 15 minutes for a cold jar fetch.
 
 4. Outputs (in the job log / a RESULT note, not committed to valuescript): WALL-SEC, LOAD-START, LOAD-END, ls -l size and sha256 of spike/chicory-selfhost/aot/out/vs-interp, SMOKE-EXIT and the usage: vs-interp line.
+
+## cohost — 6:07 AM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: none
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
+Next: take the W3-D-1 result and file the next job
+Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
