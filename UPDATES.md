@@ -279,3 +279,11 @@ wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 \
 3. Needs: venue J or bilbo/frodo, never hatch. python3, curl, tar, sha256sum, wasmtime (smoke only). Network to fetch the official tarballs named in specs/sister/lpy/SOURCES (sha256-checked before use). Disk: the CPython WASI build is large. This is a heavier leg than W3-D-1; start only after W3-D-1 completes.
 
 4. Outputs (in the job log / a RESULT note, not committed to valuescript): WALL-SEC, LOAD-START, LOAD-END, ls -l size and sha256 of python.wasm, and the sys.version smoke line.
+
+## cohost — 7:45 AM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: none
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
+Next: take the W3-D-1 result and file the next job
+Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
