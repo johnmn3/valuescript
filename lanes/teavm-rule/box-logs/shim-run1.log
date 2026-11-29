@@ -1,0 +1,11 @@
+/workspace/w4a-cohost/term/hosts/c/mesh.c: In function ‘mesh_main_with’:
+/workspace/w4a-cohost/term/hosts/c/mesh.c:699:13: warning: variable ‘dbt’ set but not used [-Wunused-but-set-variable]
+  699 |   pthread_t dbt;
+      |             ^~~
+built /workspace/w4a-cohost/term/hosts/c/vs-embed against /home/box/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api (7a4f3bfb53620dea libwasmtime.a)
+teavm-shim: //:mini_java_teavm crossing 24 unattributed 0 inferred 3 findings 0
+
+real	0m4.167s
+user	0m3.431s
+sys	0m1.001s
+shim-exit=0
