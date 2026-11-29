@@ -3536,3 +3536,14 @@ Moved: W2-C part-2 landing's merged-tree gate run completed locally (lanes/landi
 Running: W2-C session integration — part-2 landing IN PROGRESS: merged-tree gates green except the one unverdicted session suite above; push and the follow-on merge of the new session tip still owed; Wave 2 not closed. W3-B Starlark generator — STALLED: no commit since 08:28 ET, over 150 minutes, gate unmet; not staffed from this seat, flagged for coordinator. Wave-3 prep jobs (W3-A venue Bazel install, W3-D-1 sister runtimes, per the 10:13 AM ET reply) — still NOT RUN from this seat; no venue run attempted in this run, flagged for the queue operator.
 Next: re-run or resolve the session_wide_core_call compile on the merged tree, push the part-2 merge, then merge the new session tip and close Wave 2; W3-B continues to its generated-tree gate; the two Wave-3 prep jobs need a venue run or a router reason.
 Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 2.04 at first check, no timing claims beyond the landing logs' own suite counts and the link-kill figures above.
+
+## UPDATE — 2026-11-29 11:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 10:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator REPLY since the 2026-11-29 10:13 AM ET reply reported in the 10:21 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.04 at first check.
