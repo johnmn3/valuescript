@@ -136,10 +136,10 @@
     (reduce (fn [g d] (eng/add-dep g :P d)) g dep-order)))
 
 (deftest key-inputs-shape-and-key-stability
-  (testing ":inputs is a vector of unit-digest strings in unit-id sort order, not digest-string order"
+  (testing ":inputs is dep digests in unit-id sort order, then the unit's own digest"
     (let [g  (fan-in [:C :A :B])
           ki (eng/key-inputs g :P)]
-      (is (= ["z-A" "m-B" "a-C"] (:inputs ki)))
+      (is (= ["z-A" "m-B" "a-C" "dig-P"] (:inputs ki)))
       (is (vector? (:inputs ki)))
       (is (every? string? (:inputs ki)))
       (is (not (contains? ki :digest)))))
@@ -149,7 +149,7 @@
           ins     (mapv (fn [e] (get-in e [:key-inputs :inputs])) entries)
           keys    (mapv :key entries)]
       (is (apply = ins))
-      (is (= ["z-A" "m-B" "a-C"] (first ins)))
+      (is (= ["z-A" "m-B" "a-C" "dig-P"] (first ins)))
       (is (apply = keys))
       (is (string? (first keys)))
       (is (= 64 (count (first keys)))))))
@@ -277,6 +277,25 @@
       (is (= k1 (:key (nth log2 1))))
       (is (not (some (fn [e] (= 'mini.unused (:label e))) log2)))
       (rm-rf! cas-root))))
+
+(deftest leaf-edit-rekeys-self-and-dependents
+  (testing "two different leaf contents give different keys for the leaf and for each dependent"
+    (let [plan-keys (fn [core-d app-d]
+                      (let [r (eng/edit (miniature-graph) #{'mini.core}
+                                        {"test-fixtures/build/mini/src/mini/core.cljc" "core-src"}
+                                        {'mini.core core-d 'mini.app app-d})]
+                        (mapv (fn [a] [(:label a) (:key a)]) (get-in r [:plan :actions]))))
+          k1 (plan-keys "core-1" "app-1")
+          k2 (plan-keys "core-2" "app-1")
+          k3 (plan-keys "core-1" "app-2")]
+      (is (= ['mini.core 'mini.app] (mapv first k1)))
+      (is (= ['mini.core 'mini.app] (mapv first k2)))
+      (is (not= (second (nth k1 0)) (second (nth k2 0))))
+      (is (not= (second (nth k1 1)) (second (nth k2 1))))
+      (is (not= (second (nth k1 1)) (second (nth k3 1))))
+      (is (= 64 (count (second (nth k1 0)))))
+      (is (= "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb" (second (nth k1 0))))
+      (is (= "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0" (second (nth k1 1)))))))
 
 (defn- next-vg
   "var-graph vg with put applied: nil values remove the var, others replace its dep set"
