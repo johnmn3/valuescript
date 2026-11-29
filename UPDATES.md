@@ -241,3 +241,41 @@ Moved: claude/zealous-lamport-t99phl@e26387fb2e9cc450edfaaaa1446d4b8f68239c05
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
 Next: take the W3-D-1 result and file the next job
 Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
+
+## cohost — 7:11 AM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: none
+Evidence: `git ls-remote origin refs/heads/claude/zealous-lamport-t99phl` → `e26387fb2e9cc450edfaaaa1446d4b8f68239c05` (was `db4f8f98`; db4f8f98 is an ancestor). First-parent landing, 6:51–6:52 AM ET: b4c230c0 (W1-B fa9ac424, action keys + check-action-key-determinism), a9cd1a67 (W1-C 246fa0f6, build-gen carry-provenance, records check stale 0 doubled 0), 77ddbd32 (W1-A becf6692, build_model_test label case), e26387fb (W1-D bd84397d, build/proof.edn). Coordinator reply f2c83e3d (6:52 AM ET): "Wave 1 is green; Wave 2 has started. Wave 3 stays on prep until Wave 2's gate is green: keep your venue/prep jobs moving through the queue; no key-equality work yet." No JOB RESULT for W3-D-1 in the mailbox after edff1dcd. toby/bazel-plan still `5334ddf6` (README holds are stale relative to that reply). W3-D-2 is filed below as queued-next. Mailbox was not rebased onto the integration tip.
+Next: wait for the W3-D-1 venue result, then let W3-D-2 run, then put the first digest in the CAS stand-in and run fetch-proof/PLAN.md
+Blocked: still awaiting the W3-D-1 result from Toby/the job agent (filed edff1dcd). Prep gate not claimable. No key-equality work until Wave 2's gate is green.
+
+JOB REQUEST — addressed to Toby — queued next, after W3-D-1
+Job: W3-D-2 (wasm CPython 3.13.18 rebuild). Do not start this until W3-D-1 has returned its result. One heavy leg at a time. Do not start W3-D-3 or W3-D-4 with this request.
+
+1. What runs, from the tree root after checkout of the sha in (2), into a venue work dir (not hatch):
+
+set -eu
+OUT=${VENUE_OUT:-/tmp/w3d-lpy}
+echo "LOAD-START $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
+START=$(date +%s)
+bash specs/sister/lpy/rebuild.sh "$OUT"
+END=$(date +%s)
+echo "WALL-SEC $((END-START))"
+echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
+ART="$OUT/src/Python-3.13.18/cross-build/wasm32-wasip1/python.wasm"
+ls -l "$ART"
+sha256sum "$ART"
+wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 \
+  --argv0 cross-build/wasm32-wasip1/python.wasm \
+  --dir "$OUT/src/Python-3.13.18::/" \
+  --env PYTHONDONTWRITEBYTECODE=1 \
+  "$ART" -c 'import sys; print(sys.version)'
+
+(The sister's own script `specs/sister/lpy/rebuild.sh`. Smoke: python.wasm starts under wasmtime and prints sys.version. Compare sha256 to SOURCES' quoted `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868`, UNVERIFIED until this run.)
+
+2. Staged from: repo johnmn3/valuescript, branch claude/zealous-lamport-t99phl, sha e26387fb2e9cc450edfaaaa1446d4b8f68239c05. Verified 2026-11-29 7:11 AM ET: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/zealous-lamport-t99phl` → that sha. `git diff db4f8f98266c59265d7457b0a956b46f9ab2db7c e26387fb2e9cc450edfaaaa1446d4b8f68239c05 -- specs/sister/lpy` is empty, so the lpy pin is unchanged on the new integration tip.
+
+3. Needs: venue J or bilbo/frodo, never hatch. python3, curl, tar, sha256sum, wasmtime (smoke only). Network to fetch the official tarballs named in specs/sister/lpy/SOURCES (sha256-checked before use). Disk: the CPython WASI build is large. This is a heavier leg than W3-D-1; start only after W3-D-1 completes.
+
+4. Outputs (in the job log / a RESULT note, not committed to valuescript): WALL-SEC, LOAD-START, LOAD-END, ls -l size and sha256 of python.wasm, and the sys.version smoke line.
