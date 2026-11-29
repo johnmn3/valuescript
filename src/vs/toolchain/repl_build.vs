@@ -227,7 +227,43 @@
                :t2 (c (fn [e] (and (= :hit (:outcome e)) (= 2 (:tier e)))))
                :t3 (c (fn [e] (and (= :hit (:outcome e)) (= 3 (:tier e)))))}}))
 
+;; ── Wave 3: engine B's action-key table (three-way key-equality proof) ────────────────────────────────────────
+
+(defn key-table
+  "engine B's action-key table for the open project's current sources (a REPL source-build's plan — the same
+   plan build! would run). {:source :engine-b :keys {<build-gen label> <key>} :rows ({:label :key :inputs} sorted
+   by label)}. :key is the engine's own action key (full 64-hex, from the plan entry, never recomputed here);
+   :inputs is the action's unit-digest vector as action-key hashes it (sorted). Does not execute and does not
+   mutate state. (open! root) first, or use export-key-table."
+  []
+  (let [actions (:actions (:plan (edit-of (need))))
+        rows (vec (sort-by :label
+                           (map (fn [a]
+                                  {:inputs (vec (sort (or (:inputs (:key-inputs a)) [])))
+                                   :key (:key a)
+                                   :label (str (:label a))})
+                                actions)))]
+    {:source :engine-b
+     :keys (into {} (map (fn [r] [(:label r) (:key r)]) rows))
+     :rows rows}))
+
+(defn key-table-text
+  "the checked-in artifact body for table t: a header comment, then vs.toolchain.build-keys/canonical-edn,
+   then a trailing newline (deterministic, no pr-str whitespace variance)"
+  [t]
+  (str ";; engine B key table: vs.toolchain.repl-build source-build (open! + plan); keys from the engine's plan\n"
+       (bk/canonical-edn t) "\n"))
+
+(defn export-key-table
+  "open the project at root (opts like open!) and return {:table <key-table> :text <key-table-text>}"
+  ([root] (export-key-table root {}))
+  ([root opts]
+   (open! root opts)
+   (let [t (key-table)]
+     {:table t :text (key-table-text t)})))
+
 (def repl-fns
   "the REPL's build vocabulary: name → fn, installed by toolchain/build-repl.vs (which gives session-run! its evaluator)"
   {"open!" open! "build!" build! "plan" plan "action-log" action-log "cache-status" cache-status
-   "session-run!" session-run! "session-requests" session-requests "script-run!" script-run!})
+   "session-run!" session-run! "session-requests" session-requests "script-run!" script-run!
+   "key-table" key-table "key-table-text" key-table-text "export-key-table" export-key-table})
