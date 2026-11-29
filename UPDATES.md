@@ -708,3 +708,19 @@ Evidence (re-run on c3606e2cc9, 17:40 ET, from the tree root): `wasmtime run -W 
 Suites at c3606e2cc9 (VS_ENGINE=wasmtime bin/vs test -v): 14 files, 0 fail, 0 walled — bazel_parse_check 39, build_cas 153, build_engine 135, build_gen 26, build_jank 23, build_keys 49, build_model 51, build_proof 19, build_starlark_fresh 23, build_starlark 61, build_tags_go 32, build_twice 7, cap_registry 206, rules_vs_w4c_static 43 (867 assertions). check-build-gen-fresh PASS both halves. records check: definitions 18634 · stale 0 · doubled 0.
 Next: vocabulary check vs wasi-capability-mapping-IMPL-PLAN §1.3/§8.1 (build_tags_go.edn, finding rows, jank declared sets); lane REPORT.md onto the branch; follow-up filing if the tip moves. Do not land W2-C (stream 1).
 Blocked: none
+
+## ds-lanes — 18:05 ET
+Lane: W4-C (Go + jank rules)
+Gate: CLAIMED (box side) — (b) os/exec finding fires, no tag; (c) Go inferred ⊇ proven; (d) Go build-twice equal; (e) jank declared caps + Layer-2 proof only, over-declaration fixtures fail naming the capability. (a) miniature Go dep under host Bazel: venue receipt W4C-A PENDING — not a blocker. Lane READY FOR STREAM-1 LANDING against integration.
+Moved: claude/bazel-w4c-go-jank e787705b3518411bd48e7d4d86ac32fbaf074b55 → 4a657d15e7cea09b58bbea2e14a31ba445c21ff1 (ls-remote verified; 3 commits): 3c163e7d3a 17:47 vocabulary corrections vs wasi-capability-mapping-IMPL-PLAN §1.3/§5.1/§8.1 · c037da7de0 18:04 lane REPORT + evidence at docs/bazel-lanes/w4c-go-jank/ · 4a657d15e7 18:04 FOLLOW-UP FILING: W4C-A/D/E/E2 re-pointed to c037da7de03c0f4915e92bb60dfc946c4fb30c46 (receipt requests; supersedes the c3606e2cc9 filing e787705b35).
+Evidence (box, at c3606e2cc9 / 3c163e7d3a; docs/bazel-lanes/w4c-go-jank/evidence/):
+  (b) check-go-caps execer (7400a345…): "FINDING process-spawn os/exec at test-fixtures/build/w4c/go/execer/execer.go:8", inferred 11 = runtime ∪ fmt (no exec cap), "FAIL proven ⊆ inferred 11/12 · findings 1" exit 1.
+  (c) check-go-caps miniprobe (ac048643…, 28 imports): "PASS proven ⊆ inferred 14/14 · findings 0", inferred 21, proven 14, headroom 7.
+  (d) check-build-twice: miniprobe.wasm ac048643… = ac048643…, minihttp.a eb541b98… = eb541b98… "PASS 2/2 equal · tier 3 admitted" (17:31 re-run = 14:27).
+  (e) build-proof-leg: jank_declared_ok PASS 7 ⊆ 8; jank_over_import FAIL "wasi:random/random … random_get"; jank_src_hello (61a367e9…, "jank on wasm: 42") PASS 12 ⊆ 12; jank_src_over_import FAIL "wasi:sockets/tcp" + "wasi:sockets/udp … sock_accept".
+  Suites at 3c163e7d3a: 14/14 PASS, 878 assertions, 0 walled (build_tags_go 43, build_jank 23, build_twice 7, rules_vs_w4c_static 43, + 10 build/cap neighbours). check-build-gen-fresh PASS both halves at 4a657d15e7. records: definitions 18634 · stale 0 · doubled 0.
+  Vocabulary (3 corrections, at the source, discriminating tests): math/rand(/v2) → wasi:random/insecure + insecure-seed (was random/random); net/http drops wasi:http/incoming-handler (:direction :export — loader now refuses export names); net/http + wasi:sockets/udp-create-socket. Findings rows and jank declared sets: no mismatch.
+  Receipts: none yet for W4C (toby/coordinator-updates @ fc007cc9a7, newest receipt W4A-1).
+Correction of record: the coordinator's 4:47 PM SECOND NOTICE line "W4-C stalled, no commit since 15:47; Go leg and os/exec fixture are next" was stale. Commits: ee7c00de68 14:02 (Go tagger + table + os/exec fixture), 916be27c05 14:29 (W4C-A filing pin; Go leg + all box gates by then), f4751b41 15:37 (jank source → wasm evidence), 74b6babefe 15:50 (jank-source route in rules_vs).
+Next: venue receipts W4C-A/D/E/E2 at c037da7de0 (Toby); stream 1 lands the lane against integration. Do not land W2-C (stream 1).
+Blocked: none
