@@ -12,6 +12,10 @@ Contents:
   (the W2/W3 briefs are the dispatch prompts exactly as issued).
 - `JOB-QUEUE.md` — how heavy jobs reach the venues (read it before you plan
   any build, link, mint, or Bazel run).
+- Wave 4 briefs (W4-A…W4-D) published 2026-11-29 (in `briefs/`, step zero as
+  amended 2026-11-29: pull in the inputs you need from the producer branches,
+  never stop for one). The close-out list — 17 items, given to the coordinator
+  on 2026-11-29 — is in force for the remainder of the campaign.
 
 ## The three answers every lane asked for
 
