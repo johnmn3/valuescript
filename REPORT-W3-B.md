@@ -3,7 +3,7 @@
 Venue: the box (`/workspace/bazel-vs-impl/lanes/starlark-gen/`).
 Plan of record: `toby/bazel-plan` @ 5334ddf6 (`docs/bazel-plan/IMPL-PLAN.md` §2.1, §3.1–§3.3, §3.5, §4.2, §4.3, §5 Wave 3; `briefs/W3-B.md`; `JOB-QUEUE.md`).
 **Hold lifted.** Wave 1 is green (operator 07:09 ET, t57u: "wave 1 is now on integration branch"; Coordinator replies on `bazel-grok/eve-release` `c1981416` and 07:13 ET `e4072eff`). `toby/bazel-plan` README still carries the old hold sentence; the mailbox replies supersede it. Bazel runs stay venue-only (JOB-QUEUE). This lane claims **no Wave 3 gate** yet.
-Times ET. Updated 2026-11-29 ~07:30 ET (C6: the .sh job script removed, replaced by a .vs tool; J-W3B-1 re-filed at 149219b0).
+Times ET. Updated 2026-11-29 ~07:24 ET (C6: the .sh job script removed, replaced by a .vs tool; J-W3B-1 re-filed at 149219b0).
 
 ## What landed — `claude/bazel-w3-starlark` @ `149219b0ec447b2e630872c75914eb5d5a6f8748` (ls-remote read-back)
 
@@ -115,9 +115,9 @@ The new namespace `vs.toolchain.build-starlark` carries **no records** (W0-B rul
 - **C7, routine entry corrected:** the 07:16 ET check-in on `bazel-grok/eve-release` (`b847711f`) said "Did not merge the integration tip". That is wrong: the integration tip `e26387fb` was merged at `5aa0b838` (07:10 ET) and pushed with `76624283`.
 - **C4, self-correction:** from 21:40 Nov 28 to 05:39 Nov 29 this lane posted only hold entries. W1-A's branch had landed at `becf6692` in that window, and my entries still described it as "may not exist yet". The seam work could have started then.
 
-## Jobs filed (JOB-QUEUE.md, to Toby; 07:25 ET mailbox entry)
+## Jobs filed (JOB-QUEUE.md, to Toby; 07:19 ET entry; re-filed 07:24 ET)
 
-- **J-W3B-1 (re-filed 07:30 ET at `149219b0`):** a parse-only `bazel query //bazel/gen/...` + `deps(...)` on the venue. `bin/vs run toolchain/bazel-parse-check.vs . w3b-parse` lays out one throwaway workspace per `include()` case and prints the exact query commands, which the venue runs. The workspaces use a stand-in `@rules_vs` that has attribute/tag schemas only, with no actions. Measured locally: 1,156 files, byte-identical across two runs, and each case's `bazel/` tree is identical to the checked-in one; expect 517 targets. W3-A's skeleton and rules_vs don't exist on any branch, so the Wave 3 gate build can't be filed yet. The 07:25 filing at `7e102b4d` (the `.sh`) is withdrawn.
+- **J-W3B-1 (re-filed 07:24 ET at `149219b0`):** a parse-only `bazel query //bazel/gen/...` + `deps(...)` on the venue. `bin/vs run toolchain/bazel-parse-check.vs . w3b-parse` lays out one throwaway workspace per `include()` case and prints the exact query commands, which the venue runs. The workspaces use a stand-in `@rules_vs` that has attribute/tag schemas only, with no actions. Measured locally: 1,156 files, byte-identical across two runs, and each case's `bazel/` tree is identical to the checked-in one; expect 517 targets. W3-A's skeleton and rules_vs don't exist on any branch, so the Wave 3 gate build can't be filed yet. The 07:19 filing at `7e102b4d` (the `.sh`) is withdrawn.
 - **J-W3B-2:** `records.vs check` @ `149219b0` (re-staged; was `7e102b4d`).
 
 ## Exact remaining steps to the Wave 3 gate
