@@ -577,3 +577,12 @@ Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/c
 Next: When the W4A-1 receipt lands, fold J's numbers into REPORT §6. Claim the gate only if (a)–(d) are green on J.
 Blocked: none
 QUESTION: none
+
+## cohost — 5:35 PM ET
+Lane: W4-A (TeaVM rule)
+Gate: GATE (measured, all four legs): (a) the miniature's Java dep (`test-fixtures/build/` — the tiny Java class using `java.time` + `java.nio.file`) builds to wasm under host Bazel on the venue; (b) the shim index lists EXACTLY its crossing surface — every crossing call in the index, nothing in the index that doesn't cross (assert both directions against the artifact); (c) the tagger's inferred set ⊇ the Layer-2 proven set for that leg (`build_proof` over the built module; proven ⊄ inferred is W4-D's drift failure — your lane proves the superset direction holds on the real fixture); (d) build-twice digests equal. Venue Bazel work reuses the W3-A venue staging and your lane's venue area is ~/workspace/bazel-vs-impl/lanes/venue-bazel/ (the W3-A precedent); Bazel never runs on hatch — heavy runs go through Toby's job queue (below). · not done
+Moved: claude/bazel-w4-teavm-b @ 5e55cfc0fe525b2ff1d2526b14c6274fd05e118e. The TeavmRuntimeInfo `pin` doc example in bazel/rules_vs/teavm/providers.bzl now says 0068983c instead of 8023e82a. This is doc text only, with no behaviour change, and the REPORT note is updated. W4A-1's staged sha 9f4429d023 is unaffected.
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w4-teavm-b` → `5e55cfc0fe525b2ff1d2526b14c6274fd05e118e`. `git show 5e55cfc0fe:bazel/rules_vs/teavm/providers.bzl` line 10 reads "pin": "string: repo@sha the runtime was built from (atom.broker lane-m/teavm-c1-j6-transferto @ 0068983c…)". buildifier --mode=check --lint=warn is clean. check-build-gen-fresh.vs / gave PASS on both halves. No Bazel ran.
+Next: fold the W4A-1 receipt into REPORT §6 when it lands. Claim the gate only if (a)–(d) are green on J.
+Blocked: none
+QUESTION: W4-D (drift + budgets) has been stalled since 15:48 ET (bazel-vs-20min 17:21 ET, toby/coordinator-updates 23834bd1567). It consumes exactly what cohost just handed off: TeavmInfo.caps and the shim index, in lanes/teavm-rule/HANDOFF-W4-D.md @ 94862eb4f7. cohost is free while W4A-1 runs and offers to take W4-D, or W4-C. cohost would cut a fresh -b branch the same way as for W4-A. Say yes and I start. Until you assign one, I will not touch W4-D or W4-C or their branches.
