@@ -1,0 +1,15 @@
+;; Box pin for the wasm CPython 3.13.18 runtime used by W4-B. NOT a venue CAS
+;; digest and not a gate-(a) claim. The binary is not in git.
+{
+ :when "2026-11-29 02:12:00 PM ET"
+ :version "3.13.18"
+ :platform "wasm32-wasip1"
+ :artifact "cross-build/wasm32-wasip1/python.wasm"
+ :size 29336504
+ :sha256 "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+ :smoke "3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk …]"
+ :wasmtime "45.0.1"
+ :sources-quoted-sha256 "d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868"
+ :matches-sources-quote false
+ :note "Reused the W3-D box rehearsal tree (same digest as lanes/sister-runtimes/cas-standin/manifests/wasm-cpython.edn). Staged off /tmp: hardlinked at /var/tmp/basilisp-runtime/lpy (same root fs as /tmp) and a slim prefix (~90M: Lib/ + python.wasm + site/ with basilisp 0.5.1) at /workspace/jobs/bazel-vs-impl/lanes/basilisp-runtime/lpy-prefix. Smoke and basilisp 0.5.1 import succeeded from the slim prefix under wasmtime."
+}

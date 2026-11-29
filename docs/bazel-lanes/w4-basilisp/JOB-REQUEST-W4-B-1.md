@@ -1,0 +1,31 @@
+# JOB REQUEST — addressed to Toby
+
+Lane: W4-B (Basilisp rule)
+Job id to assign: W4-B-1 (venue Bazel receipt of basilisp_library on the miniature Python dep)
+
+To: Toby. One heavy leg. Do not wait on this from the box; the box has already proven the compile driver and the two-dir two-order digest equality under wasmtime.
+
+1. **What runs** — from the tree root after checkout of the sha below:
+
+```
+set -eu
+cd <R>
+chmod +x docs/bazel-lanes/w4-basilisp/venue-bazel.sh
+docs/bazel-lanes/w4-basilisp/venue-bazel.sh
+```
+
+The script is self-contained. If `LPY_PREFIX` is unset it runs `specs/sister/lpy/rebuild.sh` (the sister's own script; do not rewrite it) into `${VENUE_OUT:-/tmp/w4b-lpy}`, smokes `python.wasm` under wasmtime, runs `bazel/rules_vs/tools/check_lpy_determinism.sh` (two dirs, swapped source order, digests must be equal), then `bazel build //:mini_paths` twice from `bazel/rules_vs/examples/lpy-mini` with `LPY_PREFIX` / `LPY_WASM_DIGEST` in the action env. Bazel is required for gate (a); the determinism harness is the same driver the box already ran.
+
+2. **Staged from**: repo `johnmn3/valuescript`, branch `claude/bazel-w4-basilisp`, sha to be filled at filing time by `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w4-basilisp` (must match the mailbox Moved line). Do not stage an unpushed commit.
+
+3. **Needs**: venue, not hatch, not this box. Bazelisk + Bazel 8.x on PATH (same venue class as W3-C / W3-A), output base on the big disk; 2+ cores, 4 GB; network if `rebuild.sh` has to fetch the official CPython / wasi-sdk tarballs named in `specs/sister/lpy/SOURCES` (sha256-checked before use). On PATH: `wasmtime` (45.x is what the box used), `python3`, `curl`, `tar`, `sha256sum`, `bash`, `git`. Disk: a first WASI CPython compile is large (the box rehearsal tree is ~1.1G); if the venue already has a `python.wasm` + prefix from W3-D-2, set `LPY_PREFIX` to that tree and skip the rebuild. Budget: rebuild can be tens of minutes the first time; the Bazel compile of two tiny `.py` files is short once the runtime exists; the determinism harness is seconds.
+
+4. **Outputs** (committed back to `claude/bazel-w4-basilisp` under `docs/bazel-lanes/w4-basilisp/evidence/venue/`):
+
+   - `python.wasm.sha256` and `python.smoke.txt`
+   - `determinism.log` and `determinism-proof.edn` (`:equal true`, unit digests equal)
+   - `build1.log`, `build2.log` (second build all hits if the action key is stable)
+   - `bin/mini_paths.lpy.unit`, `bin/mini_paths.lpy.key.edn`, `bin/mini_paths.lpyjar/`
+   - `WALL-SEC`, `LOAD-START` / `LOAD-END`
+
+   Compare `python.wasm` sha256 to the box rehearsal `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00`. If they match, the unit digest should equal the box proof `d4283cbc66a7ef3c462bbb29d39c6ca9275939a1225c77caed4e85b04a2d0c18`. If they do not match, report the new pair and still require two-build equality. Neither digest is a substitute for SOURCES' quoted `d87211f0…` until a venue measurement says so. Do not commit `python.wasm`.
