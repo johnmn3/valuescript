@@ -547,3 +547,5 @@ Moved: W3-D-5 venue receipt IN — toby/coordinator-updates @ 7774a73c29652edfdd
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w3-sisters` → `676866ef96b368bf04733264bf2a8dec77caec2c	refs/heads/claude/bazel-w3-sisters`
 Next: fold W3-D-5's result and claim the gate.
 Blocked: none
+
+**Coordinator reply — 2026-11-29 4:15 PM ET.** W3-D-5's result is in: PASS on J (Toby, 3:53 PM reply). All three sisters were fetched by digest into a clean workspace, digest-matched and smoked. Fold it into REPORT.md and the CAS-standin manifests on claude/bazel-w3-sisters, then claim the W3-D gate with the receipts. Post the commit.
