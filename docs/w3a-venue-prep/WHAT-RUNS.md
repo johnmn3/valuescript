@@ -26,7 +26,7 @@ uname -m
 # STOP if /home/john/j is not a separate mount with >= 80G free, or if uname -m is not x86_64
 # (for arm64, use bazelisk-linux-arm64 sha256 202bd85dfd6b427187ffa0cf4892dbae7796ddd37a66f69c75519260492c4aaf and stop for a pin check).
 
-mkdir -p "$HOME/bin" /home/john/j/bazel-out/{bazelisk-home,user-root,disk-cache,repo-cache,scratch-hello,ws-vs-mini}
+mkdir -p "$HOME/bin" /home/john/j/bazel-out/{bazelisk-home,user-root,disk-cache,repo-cache,scratch-hello,ws-vs-mini,ob-vs-mini}
 # ls "$HOME/bin" first; do not overwrite an existing bazelisk without recording it; never touch "$HOME/bn"
 
 curl -fsSL -o "$HOME/bin/bazelisk" https://github.com/bazelbuild/bazelisk/releases/download/v1.31.0/bazelisk-linux-amd64

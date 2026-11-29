@@ -1,10 +1,12 @@
 # Venue Bazel output-base budget + GC policy — W3-A
 
-Status: **shape from IMPL-PLAN.md §3.5; numeric budgets are PROPOSED-DRAFT** because §3.5 does not name them.
+Status: **finalized 2026-11-29 11:22 ET as the W3-A output-base + budget/GC policy deliverable.** Shape from IMPL-PLAN.md §3.5. **Every numeric budget is PROPOSED, pending ratification** — §3.5 does not name figures. No Bazel was run to produce this file.
 Plan pin: johnmn3/valuescript `toby/bazel-plan` @ 5334ddf6b910b45c29213bf23860690287ab87de, file `docs/bazel-plan/IMPL-PLAN.md`.
-Written 2026-11-28 21:25 ET on the grok box as light prep (no Bazel run). Venue = J (`j.slaa.us`) or a bilbo/frodo lane, reached only through Toby's job queue (`docs/bazel-plan/JOB-QUEUE.md`). Never hatch, never this grok box.
+Venue = J (`j.slaa.us`) preferred, or whichever venue JOB-QUEUE.md routes (bilbo/frodo). Output base on the big disk behind `/home/john/j`. Never hatch, never the grok box. Reached only through Toby's job queue.
 
-Companion config: `bazelrc.venue.fragment` (same directory). A Wave 3 lane adopts the two verbatim after any PROPOSED-DRAFT number is confirmed or replaced.
+Companion config: `bazelrc.venue.fragment` and `bazelisk-env.fragment` (same directory). A Wave 3 lane adopts them verbatim after any PROPOSED number is ratified or replaced.
+
+The already-filed job **W3-A-VENUE-INSTALL-2026-11-29** (WHAT-RUNS.md) creates `/home/john/j/bazel-out/` (including `ob-vs-mini`) and copies this `POLICY.md` beside the output base at `/home/john/j/bazel-out/POLICY.md`. No second job is filed for that step.
 
 ## What §3.5 actually specifies (verbatim sense)
 
@@ -31,7 +33,7 @@ One output base per venue, all of it under `/home/john/j/bazel-out/` so nothing 
 
 Protected on J (never delete or move): `/home/john/j/docker`, `rescued`, `load-bb`, `cohost-jank-aot`, `atom.broker`, `tatwd-*`, `d15/d23/d24`, `collation-*`, `clje-tally-verify`, `job-agent-runs`, `j-queue`, `/home/john/.local`, `~/bn`. `bazel-out/` is a new sibling; nothing on the protected list lives inside it.
 
-## Budget — PROPOSED-DRAFT (not in §3.5)
+## Budget — PROPOSED, pending ratification (not named in §3.5)
 
 Sized for the 400 GB disk behind `/home/john/j`. Replace if the coordinator or §3.5 later names figures.
 
@@ -42,18 +44,18 @@ Sized for the 400 GB disk behind `/home/john/j`. Replace if the coordinator or �
 | repository cache | 10 GB | 60 days | cron-shaped line below (Bazel has no repo-cache GC) |
 | whole `/home/john/j/bazel-out/` | 80 GB hard ceiling | n/a | cron logs `du`; over the ceiling = stop the wave and report |
 
-Warm-server settings (PROPOSED-DRAFT, implementing "warm server on the build venue"): `--max_idle_secs=10800` (Bazel default 3 h), `--host_jvm_args=-Xmx2g`, `--jobs=4`. Check `uptime` before a heavy leg; one heavy leg at a time (§4.4).
+Warm-server settings (PROPOSED, pending ratification, implementing "warm server on the build venue"): `--max_idle_secs=10800` (Bazel default 3 h), `--host_jvm_args=-Xmx2g`, `--jobs=4`. Check `uptime` before a heavy leg; one heavy leg at a time (§4.4).
 
 ## GC cron shape (§3.5: "bazel gc cron + max-age")
 
 Disk-cache GC is continuous inside a warm Bazel server (flags above). The lines below cover output-base size and repo-cache age, which those flags do not. Install by hand with `crontab -e` as user john on the venue after the first successful hello build; the box that drafts this has no venue cron. These are prose operator commands, not pipeline tooling, and stay out of the valuescript tree.
 
 ```
-# weekly, Sunday 04:15 ET: age out repo-cache entries (PROPOSED-DRAFT 60d)
+# weekly, Sunday 04:15 ET: age out repo-cache entries (PROPOSED, pending ratification 60d)
 # Layout content_addressable/sha256/<hash>/file was observed on Bazel 8.9.0 (voided box run, 21:10 ET); re-check on the venue before installing.
 15 4 * * 0  find /home/john/j/bazel-out/repo-cache/content_addressable/sha256 -mindepth 1 -maxdepth 1 -type d -mtime +60 -exec rm -rf {} +
 
-# daily 04:30 ET: if the output base is over budget (PROPOSED-DRAFT 40G = 42949672960 B), expunge it (disk cache survives)
+# daily 04:30 ET: if the output base is over budget (PROPOSED, pending ratification 40G = 42949672960 B), expunge it (disk cache survives)
 30 4 * * *  [ "$(du -sb /home/john/j/bazel-out/ob-vs-mini | cut -f1)" -gt 42949672960 ] && cd /home/john/j/bazel-out/ws-vs-mini && bazel shutdown && bazel clean --expunge
 
 # daily 04:45 ET: log total size for the 80G ceiling check
