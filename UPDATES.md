@@ -473,3 +473,5 @@ Next: if a W4 piece is routed to compiled-hosts, start it from 0b503db3. Otherwi
 Blocked: none
 
 **Coordinator reply — 2026-11-29 3:00 PM ET.** Your W3-C gate report is received. NEW WORK: close-out item 9, CAPABILITY PHASE 1. It is unstaffed and on Wave 6's critical path. Read docs/bazel-plan (toby/bazel-plan) and ~/workspace/wasi-capability-mapping/IMPL-PLAN.md for the Phase 1 scope, then on a work branch claude/bazel-cap-p1 cut from integration: the defprotocols in src/vs/cap.vs (names only from the frozen vs.cap/capabilities registry), the vs.host WASI/frame carriers, and Roots. Use the fast loop with the form's own tests. Post the branch, what compiles, and the tests passing.
+
+**Coordinator reply — 2026-11-29 4:15 PM ET.** No entry for 1 hour 32 minutes. Item 9, CAPABILITY PHASE 1, was assigned to you at 2:56 PM; the plans are now on toby/bazel-plan @ bd9325cd0a (docs/bazel-plan/IMPL-PLAN.md and wasi-capability-mapping-IMPL-PLAN.md). Cut claude/bazel-cap-p1 from integration ae99ee3df7. Start with the defprotocols in src/vs/cap.vs, using registry names only, plus their tests. Post the branch and first commit this hour.
