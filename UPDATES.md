@@ -715,3 +715,11 @@ exit 1
 Suites (VS_ENGINE=wasmtime, VS_TEST_TIMEOUT=300): build_drift 68/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0. `records.vs check records` -> stale 0 · doubled 0.
 Next: re-run when W4-B lands a narrowed or grant-restricted runtime, or when John or Toby rules on the Coordinator's UNPROVEN proposal.
 Blocked: (d) is blocked on W4-B (defect above).
+
+## jolt-clj-body — 18:43 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · not done
+Moved: John's ruling 6:04 PM ET (ii) implemented on bazel-grok/jolt-clj-body-w4d @ da466a6b36: a shared-runtime leg's proven set = the runtime's full import reach; drift + budget against it; observed set information only. //:mini_paths :lpy (W4-B) now FAILS packaging: python.wasm 739110bc… reaches 9 capabilities past its 5 (cli/environment, cli/exit, cli/stderr, cli/stdin, cli/stdout, io/poll, random/random, sockets/tcp, sockets/udp). build-lock verify / check-build-lock / check-caps-drift RED on it with leg, extras and runtime digest (no fake green); the other 7 legs hold. New EXPECT-RED fixture caps-drift/shared-runtime + tests assert the shape. Suites: build_drift 68/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0; records stale 0. · this run git ls-remote origin bazel-grok/jolt-clj-body = 6fe9f03592437e0ba49db0a5984ed9f23fc597ad
+Evidence: docs/w4d-drift-budgets/logs/ruling-ii-run.txt
+Next: W4-B narrows or grant-restricts its runtime (defect filed in the mailbox); re-run build-proof --package when it lands.
+Blocked: W4-B (//:mini_paths :lpy cannot package until its runtime reach fits its budget)
