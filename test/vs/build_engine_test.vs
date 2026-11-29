@@ -99,14 +99,14 @@
       (is (= :A (last (get-in r [:plan :units])))))))
 
 (deftest action-plan-and-log
-  (testing "a plan entry carries key-inputs and a local stand-in :key (seam :local until W1-B is composed)"
+  (testing "a plan entry carries key-inputs and a W1-B action-key (seam :build-keys)"
     (let [g  (chain)
           r  (eng/edit g #{:C} {"c.vs" "src-C1"} {:C "dig-C1" :B "dig-B1" :A "dig-A1"})
           a  (first (get-in r [:plan :actions]))]
       (is (= :C (:unit a)))
       (is (string? (:key a)))
       (is (= 64 (count (:key a))))
-      (is (= :local (:key-seam a)))
+      (is (= :build-keys (:key-seam a)))
       (is (= :vs (get-in a [:key-inputs :sister])))
       (is (= :ns (get-in a [:key-inputs :unit])))
       (is (not (contains? (:key-inputs a) :digest)))

@@ -77,17 +77,18 @@
    f739af1e; README and the coordinator supersede that. Discriminator: db4f8f98 is the docs-only C7-STATUS.md
    change, parent f739af1e.
 
-   SEAMS (W1-A / W1-B). Those namespaces may land on other branches; this file does not require them, so the
-   suite loads on this branch alone. local-unit-digest and local-action-key take the same maps as
-   vs.toolchain.build-keys/unit-digest and action-key. Their encoding is a temporary stand-in (sha256 of pr-str
-   of a sorted map), not §3.3 canonical EDN. Swap the bodies for the W1-B calls at compose time — the map
-   shapes do not change. :key-seam is :local until that swap."
+   SEAMS (W1-A / W1-B). This compose branch merges claude/bazel-w1-model @ becf669238 and
+   claude/bazel-w1-keys @ fa9ac42491. unit-digest and action-key are the real W1-B functions
+   (canonical EDN, §3.3). :key-seam is :build-keys. unit-kinds is vs.toolchain.build-model/units
+   (#{:ns :record :lib}). key-inputs :inputs is a vector of unit-digest strings in unit-id sort
+   order, matching action-key's contract. The unit's own digest stays on the graph unit."
   {:vs/lang true}
-  (:require [vs.toolchain.sha256 :as sha256]))
+  (:require [vs.toolchain.build-keys :as bk]
+            [vs.toolchain.build-model :as mdl]))
 
 ;; ── graph ────────────────────────────────────────────────────────────────────────────────────────────────────
 
-(def unit-kinds #{:ns :record :lib})
+(def unit-kinds mdl/units)
 
 (defn unit-kind
   "the unit granularity: :ns when absent; :record (kernel/hot) or :lib (cold vendored) when named; else :invalid"
@@ -95,29 +96,7 @@
   (let [k (if (nil? k) :ns k)]
     (if (contains? unit-kinds k) k :invalid)))
 
-;; ── W1-B seams (swap bodies at compose; keep the map shapes) ───────────────────────────────────────────────
-
-(defn local-unit-digest
-  "stand-in for vs.toolchain.build-keys/unit-digest. Input {:unit :sister :records :srcs}.
-   Not the §3.3 canonical EDN key — sha256 of pr-str of the sorted member map."
-  [{:keys [unit sister records srcs]}]
-  (sha256/hex (pr-str {:unit (or unit :ns)
-                       :sister (or sister :vs)
-                       :records (vec (sort (or records [])))
-                       :srcs (vec (sort (or srcs [])))})))
-
-(defn local-action-key
-  "stand-in for vs.toolchain.build-keys/action-key. Input {:rule :tool :cmd :env :inputs :sister :unit :grant}.
-   Not the §3.3 canonical EDN key — sha256 of pr-str of the sorted-inputs map."
-  [{:keys [rule tool cmd env inputs sister unit grant]}]
-  (sha256/hex (pr-str {:rule rule
-                       :tool tool
-                       :cmd (vec (or cmd []))
-                       :env (into {} (or env {}))
-                       :inputs (vec (sort (or inputs [])))
-                       :sister sister
-                       :unit unit
-                       :grant grant})))
+;; ── W1-B seams (real vs.toolchain.build-keys functions) ────────────────────────────────────────────────────
 
 (defn empty-graph
   "the session graph with every map and the log empty"
@@ -491,9 +470,9 @@
 ;; ── action plan and log ──────────────────────────────────────────────────────────────────────────────────────
 
 (defn key-inputs
-  "the map W1-B's action-key will hash (§3.3). :inputs is a vector of the dependency units' stored
-   digest strings, in unit-id sort order (sort the ids, then take each digest). The unit's own
-   digest is not a field of this map; it lives on the unit in the graph."
+  "the map passed to vs.toolchain.build-keys/action-key (§3.3). :inputs is a vector of the
+   dependency units' stored digest strings, in unit-id sort order (sort the ids, then take each
+   digest). The unit's own digest is not a field of this map; it lives on the unit in the graph."
   [g id]
   (let [u    (get (:units g) id)
         kind (or (:kind u) :ns)
@@ -509,14 +488,14 @@
      :grant nil}))
 
 (defn plan-entry
-  "one planned action for unit id (no execution). :key is the local stand-in until W1-B is composed."
+  "one planned action for unit id (no execution). :key is vs.toolchain.build-keys/action-key."
   [g id]
   (let [u  (get (:units g) id)
         ki (key-inputs g id)]
     {:label (or (:label u) id)
      :unit  id
-     :key   (local-action-key ki)
-     :key-seam :local
+     :key   (bk/action-key ki)
+     :key-seam :build-keys
      :key-inputs ki
      :deps  (vec (or (get (:deps g) id) #{}))}))
 
