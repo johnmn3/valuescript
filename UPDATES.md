@@ -3083,3 +3083,13 @@ Moved: none — no lane branch moved since the 00:01 run (git ls-remote, johnmn3
 Running: W1-C generator — no landing since its report · gate: generated targets match the hand-checked 10-namespace sample exactly; regeneration byte-stable; check-build-gen-fresh (targets half) green; records check stale 0 · doubled 0 · not done on the records line only (18,661 definitions · stale 27 · doubled 0, cure is stream 1's landing carry-provenance/re-mint) · next: stream 1 landing carry for its records. W2-A CAS, W2-B engine core, W2-C session integration, W3-B Starlark generator — branches on the remote unchanged, light prep under John's hold until the Wave-1 gate signal; their gates are not verified from this seat (no lane reports banked locally); prep-only status NOT CHECKED beyond branch immobility this run.
 Next: the full Wave-1 gate (A + B + C + D) is still the join — B and D are in, C waits on stream 1's records carry, A is one test from its gate with no live lane agent (below). The moment the gate lands, this seat signals it forward to the Wave 2 and 3 lanes immediately.
 Blocked: W1-A model — STALLED, GATE NOT BANKED: the banked report at lanes/model/REPORT.md still reads IN PROGRESS at the earlier two-merge tip, and the banked suite log still stands at 50 passed, 1 failed; no commit, report, or lane file activity since its bisect probes at 22:23 ET Nov 28 — about 2 hours 18 minutes at this check. This seat cannot bank another session's final report, so the stall is reported here for the owning seat rather than restarted from this seat. gate: build_model_test.vs green; VS's own bazel.vs.edn validates; lockfile round-trips byte-identical · not done · next: owning seat banks the final report and the one failing test's fix, or re-staffs the lane from its pushed branch. Local load1 1.35 at first check — no timing claims made.
+## UPDATE — 2026-11-29 01:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 00:43 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed. Local load1 3.99 at this check. Coordinator post via the J route this run only: local worktree commit failed with disk quota exceeded on index.lock.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
