@@ -11,6 +11,10 @@ Pulled W4-D's lockfile proven `:caps` (the packaging path, the miniature lock,
 the drift/budget gates) from `bazel-grok/jolt-clj-body-w4d` @ bedded3fb6. Those
 sources did not change on integration after W4-D's base (9f2bdd2a26), so the
 apply at ae99ee3df7 is clean. That commit is `b7400849a8` (ls-remote verified).
+W4-D then moved to ff6c7ec1ad (every miniature leg LIVE). The miniature
+`bazel.lock.edn` was refreshed to that tip: `//src/mini:mini.core` ships `:vs`
+only; the live W4-B lpy set is `//:mini_paths`, with W4-A `//:mini_java_teavm`
+and W4-C `//:jank_src_hello` beside the earlier miniprobe / jank clock entries.
 
 W4-B's lpyjar at `claude/bazel-w4-basilisp` @ 733f4865 already writes a
 jar-shaped tree (`<name>.lpyjar/META-INF/vs/caps.edn`, empty-but-present
@@ -34,24 +38,26 @@ The Starlark `vs_wasm_jar` rule is not in this prep. When it lands it should
 call this packer (or `pack-jar`) instead of leaving `:pending-w4` in the
 manifest.
 
-## Gate (measured on the grok box at 6:09 PM ET, wasmtime 45.0.1)
+## Gate (measured on the grok box at 6:14 PM ET, wasmtime 45.0.1)
 
-`VS_ENGINE=wasmtime bin/vs test -v build_jar_test` → **38/0**
-(`test/vs/build_jar_test.vs`: 38 passed, 0 failed, 0 walled). 31 s wall after a
-prior compile of the same tree.
+`VS_ENGINE=wasmtime bin/vs test -v build_jar_test` → **40/0**
+(`test/vs/build_jar_test.vs`: 40 passed, 0 failed, 0 walled). 28 s wall after a
+prior compile of the same tree, against the live W4-D lock at ff6c7ec1ad.
 
 - caps.edn `:caps` equals the miniature lockfile's proven `:caps` for
-  `//src/mini:mini.core` (the `:vs`, `:clj`, and `:lpy` legs), for
-  `//src/mini:mini.app`, for `//src/mini:mini.unused`, and for every other
-  label in `test-fixtures/build/mini/bazel.lock.edn`.
+  `//src/mini:mini.core` (`:vs` only, as the live lock has it), for
+  `//:mini_paths` (live W4-B `:lpy`), for `//src/mini:mini.app`, for
+  `//src/mini:mini.unused`, and for every other label in
+  `test-fixtures/build/mini/bazel.lock.edn`.
 - Two packs of the same inputs are byte-identical (same sha256):
 
   | Target | sha256 (both packs) | bytes |
   |---|---|---|
-  | `//src/mini:mini.core` | `aea47e6063f76066fc954ac49ae4a56b49aa4c9788278be76aac4d72ef50b0cc` | 1886 |
+  | `//src/mini:mini.core` | `5e5617ce28db05700fcf5b067331240d1c4729e7b70402ee5f53a0e207c5e675` | 1188 |
   | `//src/mini:mini.app` | `fcc95d738cb53d150662d2f3a5363d2fadfa732a306270b008557fb4a5ed7d90` | 1183 |
+  | `//:mini_paths` | `ec5b3561c15d603403ec5a563d8c378ded75d053f1b2b783a05d30779fba51c1` | 637 |
 
-  Pair for mini.core: `aea47e6063f76066…` / `aea47e6063f76066…`.
+  Pair for mini.core: `5e5617ce28db0570…` / `5e5617ce28db0570…`.
 - A missing lockfile, a missing label, and a requested unproven leg
   (`mini.app` + `:lpy`) are hard errors of the types above.
 

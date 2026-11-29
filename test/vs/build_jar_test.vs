@@ -29,9 +29,10 @@
    (slurp-try "test-fixtures/build/mini/bazel.lock.edn"
               "/test-fixtures/build/mini/bazel.lock.edn")))
 
-(def mini-core-legs {:vs "mini.core.vs-leg" :clj "mini.core.clj-leg" :lpy "mini.core.lpy-leg"})
+(def mini-core-legs {:vs "mini.core.vs-leg"})
 (def mini-app-legs {:vs "mini.app.vs-leg"})
 (def mini-unused-legs {:vs "mini.unused.vs-leg"})
+(def mini-paths-legs {:lpy "mini_paths.lpy-leg"})
 
 (deftest crc32-iso
   (testing "CRC-32 of ASCII 123456789 is the ISO 3309 golden 0xCBF43926"
@@ -45,11 +46,15 @@
       (is (= proven (:caps caps)))
       (is (= "//src/mini:mini.core" (:label caps)))
       (is (= 1 (:vs/manifest caps)))
-      (is (= proven (jar/proven-caps mini-lock "//src/mini:mini.core" [:vs :clj :lpy])))
+      (is (= proven (jar/proven-caps mini-lock "//src/mini:mini.core" [:vs])))
       (is (= (:vs proven) (get-in caps [:namespaces "mini.core" :vs :proven])))
-      (is (= (:clj proven) (get-in caps [:namespaces "mini.core" :clj :proven])))
-      (is (= (:lpy proven) (get-in caps [:namespaces "mini.core" :lpy :proven])))
+      (is (nil? (get proven :clj)))
+      (is (nil? (get proven :lpy)))
       (is (= (reduce (fn [a s] (into a s)) #{} (vals proven)) (:aggregate-world caps)))))
+  (testing "live W4-B lpy leg //:mini_paths matches the lockfile entry"
+    (let [j (jar/pack-jar mini-lock "//:mini_paths" "mini_paths" mini-paths-legs)
+          caps (jar/jar-caps j)]
+      (is (= (get-in mini-lock [:caps "//:mini_paths"]) (:caps caps)))))
   (testing "mini.app (a program, :vs only) matches the lockfile entry"
     (let [j (jar/pack-jar mini-lock "//src/mini:mini.app" "mini.app" mini-app-legs)
           caps (jar/jar-caps j)]
@@ -81,11 +86,9 @@
   (testing "the packed jar is a readable STORE zip with caps.edn and each leg"
     (let [j (jar/pack-jar mini-lock "//src/mini:mini.core" "mini.core" mini-core-legs)
           ents (jar/jar-entries j)]
-      (is (= ["META-INF/vs/caps.edn" "clj/mini.core.clj.leg" "lpy/mini.core.lpy.leg" "vs/mini.core.vs.leg"]
+      (is (= ["META-INF/vs/caps.edn" "vs/mini.core.vs.leg"]
              (vec (sort (keys ents)))))
-      (is (= "mini.core.vs-leg" (get ents "vs/mini.core.vs.leg")))
-      (is (= "mini.core.clj-leg" (get ents "clj/mini.core.clj.leg")))
-      (is (= "mini.core.lpy-leg" (get ents "lpy/mini.core.lpy.leg"))))))
+      (is (= "mini.core.vs-leg" (get ents "vs/mini.core.vs.leg"))))))
 
 (deftest missing-or-unproven-is-hard-error
   (testing "a missing lockfile is a hard error"
