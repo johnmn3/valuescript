@@ -1,0 +1,2 @@
+# Placeholder package for the miniature's VS-only namespace. No targets here.
+package(default_visibility = ["//visibility:public"])

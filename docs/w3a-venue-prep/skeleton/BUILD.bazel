@@ -1,0 +1,2 @@
+# Root package stub. No targets (W3-A PREP skeleton).
+package(default_visibility = ["//visibility:public"])

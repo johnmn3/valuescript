@@ -1,0 +1,2 @@
+# //mini/... package tree. The Wave 3 gate is `bazel build //mini/...` once EDN and rules exist.
+package(default_visibility = ["//visibility:public"])

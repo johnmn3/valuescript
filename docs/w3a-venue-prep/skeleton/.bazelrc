@@ -1,0 +1,5 @@
+# Skeleton .bazelrc. Venue-specific output-base/cache/GC lines live in .bazelrc.venue
+# (copied from policy/bazelrc.venue.fragment). Bzlmod only — IMPL-PLAN §3.5.
+common --enable_bzlmod
+common --noenable_workspace
+try-import %workspace%/.bazelrc.venue

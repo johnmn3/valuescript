@@ -1,0 +1,4 @@
+# W3-B generated Starlark tree. Files here will be headed:
+#   ;; generated from bazel.vs.edn <digest> — do not edit
+# No generated fragments yet; no targets.
+package(default_visibility = ["//visibility:public"])

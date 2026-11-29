@@ -1,0 +1,2 @@
+# Placeholder package for the miniature's Python dep (pathlib + time). No targets here.
+package(default_visibility = ["//visibility:public"])

@@ -1,0 +1,2 @@
+# Placeholder package for the miniature's Java dep (java.time + java.nio.file). No targets here.
+package(default_visibility = ["//visibility:public"])

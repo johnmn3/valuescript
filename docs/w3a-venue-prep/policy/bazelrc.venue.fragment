@@ -1,0 +1,31 @@
+# bazelrc.venue.fragment — W3-A, venue = J (j.slaa.us) or a bilbo/frodo lane.
+# NEVER hatch, NEVER the grok box (holds of 2026-11-28 21:15/21:40 ET; JOB-QUEUE.md; IMPL-PLAN §4.4).
+# Install on the venue as <workspace>/.bazelrc.venue (the skeleton's .bazelrc try-imports it).
+# Shape from IMPL-PLAN.md §3.5 (toby/bazel-plan @ 5334ddf6b910b45c29213bf23860690287ab87de):
+#   Bazel 8.x / Bazelisk, Bzlmod only; warm server; one output base per venue;
+#   --output_base pinned to the big disk; size budget + GC policy (bazel gc cron + max-age).
+# §3.5 does not name numeric budgets. Every number below is PROPOSED-DRAFT, not a plan figure.
+
+# --- startup (one output base per venue, on the 400 GB disk behind /home/john/j) ---
+startup --output_user_root=/home/john/j/bazel-out/user-root
+startup --output_base=/home/john/j/bazel-out/ob-vs-mini
+# Warm server (§3.5). Bazel default max_idle_secs is 10800 (3h). PROPOSED-DRAFT.
+startup --max_idle_secs=10800
+# Heap cap so a warm server cannot eat the venue. PROPOSED-DRAFT (not in §3.5).
+startup --host_jvm_args=-Xmx2g
+
+# --- caches on the same big disk (keep ~/.cache/bazel off J root, 84% / ~15.6 GB free as of 2026-11-28) ---
+common --repository_cache=/home/john/j/bazel-out/repo-cache
+build  --disk_cache=/home/john/j/bazel-out/disk-cache
+
+# --- disk-cache GC: Bazel 8 flags implementing §3.5 "bazel gc cron + max-age" on the cache itself ---
+# Both criteria apply. GC runs in the background after the server has been idle for the delay.
+# Numbers are PROPOSED-DRAFT.
+build --experimental_disk_cache_gc_max_size=20G
+build --experimental_disk_cache_gc_max_age=14d
+build --experimental_disk_cache_gc_idle_delay=5m
+
+# --- load discipline; check `uptime` before a heavy leg. PROPOSED-DRAFT. ---
+build --jobs=4
+build --local_resources=cpu=4
+build --local_resources=memory=4096

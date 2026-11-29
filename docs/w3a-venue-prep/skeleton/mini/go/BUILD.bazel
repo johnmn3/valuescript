@@ -1,0 +1,2 @@
+# Placeholder package for the miniature's Go dep (net/http). No targets here.
+package(default_visibility = ["//visibility:public"])

@@ -1,0 +1,2 @@
+# Placeholder package for mini.core (.cljc library). Sources land with the fixture; no targets here.
+package(default_visibility = ["//visibility:public"])

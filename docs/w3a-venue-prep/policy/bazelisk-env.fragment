@@ -1,0 +1,3 @@
+# Source from the venue user's shell profile (see RUNBOOK.md). Venue = J / bilbo / frodo, not the grok box.
+export BAZELISK_HOME=/home/john/j/bazel-out/bazelisk-home
+export PATH="$HOME/bin:$PATH"

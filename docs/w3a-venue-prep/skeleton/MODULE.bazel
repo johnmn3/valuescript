@@ -1,0 +1,18 @@
+"""Bzlmod root module for the VS miniature fixture (W3-A PREP skeleton).
+
+Shape from IMPL-PLAN.md §4.2 and §3.5 (toby/bazel-plan @ 5334ddf6b9).
+Static only: no targets, and Bazel must not be run against this tree on the grok box
+(holds of 2026-11-28 21:15/21:40 ET). Venue validation is a JOB-QUEUE job after Wave 1 is green.
+
+The module name `vs_mini` is a local label, not named in the plan.
+W3-B emits MODULE.bazel extension calls and `bazel/gen/BUILD.bazel` fragments headed
+`;; generated from bazel.vs.edn <digest> — do not edit`.
+"""
+
+module(
+    name = "vs_mini",
+    version = "0.0.0",
+)
+
+# bazel_skylib 1.9.2: latest in bazel-central-registry as of 2026-11-28. Not specified in the plan.
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
