@@ -3367,3 +3367,10 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.82 at first check.
+
+## UPDATE — 2026-11-29 06:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no lane branch moved since the 06:21 run (git ls-remote, johnmn3/valuescript, this run: w0-census, w0-cap-registry, w1-gen, w1-keys, w1-model, w1-proof, w2-cas, w2-engine, w2-session, w3-starlark all at the tips read in the 06:21 run; w1-gen still at the carry commit read back in that run). Coordinator mailbox fetched firsthand this run at its tip — no new coordinator REPLY since the 2026-11-29 6:13 AM ET reply noted in the 06:21 run. No new lane reports banked locally since the 06:21 run.
+Running: W2-A CAS, W2-B engine core, W2-C session integration, W3-B Starlark generator — no landing yet, and no commit or banked report in the 30 minutes since the Wave-1 gate signal lifted the hold at 06:11 ET; these lanes are not staffed from this seat, so there is nothing here to restart — flagged for the coordinator seat · gates: Wave 2 — REPL edit produces the exact expected action log, second session all cache hits, DP-1/DP-2 decided; Wave 3 (W3-B) — generated Starlark tree builds and the freshness gate goes red on a hand-edit, green on regenerate · not done · next: lanes proceed from light prep to their full briefs.
+Next: Wave 2 and Wave 3 lanes run their full briefs under the lifted hold; landing of the Wave 1 branches to integration remains stream 1's call.
+Blocked: none. Local git write probe succeeded this run, so this copy posts locally. Local load1 2.85 at first check — no timing claims made.
