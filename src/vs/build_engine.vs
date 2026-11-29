@@ -517,6 +517,31 @@
   [g label key tier outcome ms]
   (assoc g :log (conj (or (:log g) []) (log-entry label key tier outcome ms))))
 
+(defn- completed-action?
+  "true when st is a finished action state (:hit or :built)"
+  [st]
+  (or (= st :hit) (= st :built)))
+
+(defn settle-action
+  "graph with one plan entry's outcome recorded. If :actions already holds a completed result
+   for the entry's :key, the log gets :hit at tier 1 (in-process :actions — the graph atom's
+   action table, §3.4). Otherwise the log gets :built at tier 2 and the key is stored; this
+   engine does not execute or install (W2-C) and does not write the CAS (W2-A). ms is told."
+  [g entry ms]
+  (let [key   (:key entry)
+        label (:label entry)
+        prev  (get (:actions g) key)]
+    (if (and prev (completed-action? (:state prev)))
+      (append-log g label key 1 :hit ms)
+      (-> g
+          (append-log label key 2 :built ms)
+          (assoc-in [:actions key] {:state :built :tier 2 :label label :unit (:unit entry)})))))
+
+(defn settle-plan
+  "graph after recording every action in plan, in plan order. See settle-action."
+  [g plan ms]
+  (reduce (fn [g e] (settle-action g e ms)) g (or (:actions plan) [])))
+
 (defn edit
   "one edit transaction on graph g: apply source-digests ({path → digest}), seed dirty from seeds (unit ids),
    prune with new-digests ({unit-id → digest}), and return {:graph :dirty :plan}. The graph's unit digests are

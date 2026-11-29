@@ -185,6 +185,48 @@
       (is (not (contains? ids 'mini.app)))
       (is (not (contains? ids 'mini.unused))))))
 
+(defn- expected-log
+  "the exact Bazel-shaped log for plan: one row per action, in plan order, with the given tier, outcome and ms"
+  [plan tier outcome ms]
+  (mapv (fn [a] (eng/log-entry (:label a) (:key a) tier outcome ms)) (:actions plan)))
+
+(deftest scripted-session-action-log
+  (testing "session 1: edit the miniature leaf; the action log equals the exact expected :built log"
+    (let [src  {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
+          digs {'mini.core "core-1" 'mini.app "app-1"}
+          r1   (eng/edit (miniature-graph) #{'mini.core} src digs)
+          g1   (eng/settle-plan (:graph r1) (:plan r1) 0)
+          log1 (:log g1)
+          exp1 (expected-log (:plan r1) 2 :built 0)]
+      (is (= ['mini.core 'mini.app] (get-in r1 [:plan :units])))
+      (is (not (contains? (set (get-in r1 [:plan :units])) 'mini.unused)))
+      (is (= exp1 log1))
+      (is (= 2 (count log1)))
+      (is (= 'mini.core (:label (nth log1 0))))
+      (is (= 'mini.app (:label (nth log1 1))))
+      (is (= :built (:outcome (nth log1 0))))
+      (is (= :built (:outcome (nth log1 1))))
+      (is (= 2 (:tier (nth log1 0))))
+      (is (= 64 (count (:key (nth log1 0)))))
+      (is (= 64 (count (:key (nth log1 1)))))))
+  (testing "session 2: the identical edit, with session 1's :actions; the log proves every action is a hit"
+    (let [src  {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
+          digs {'mini.core "core-1" 'mini.app "app-1"}
+          r1   (eng/edit (miniature-graph) #{'mini.core} src digs)
+          g1   (eng/settle-plan (:graph r1) (:plan r1) 0)
+          r2   (eng/edit (assoc (miniature-graph) :actions (:actions g1)) #{'mini.core} src digs)
+          g2   (eng/settle-plan (:graph r2) (:plan r2) 0)
+          log2 (:log g2)
+          exp2 (expected-log (:plan r2) 1 :hit 0)]
+      (is (= (get-in r1 [:plan :units]) (get-in r2 [:plan :units])))
+      (is (= (mapv :key (get-in r1 [:plan :actions]))
+             (mapv :key (get-in r2 [:plan :actions]))))
+      (is (= exp2 log2))
+      (is (= 2 (count log2)))
+      (is (every? (fn [e] (= :hit (:outcome e))) log2))
+      (is (every? (fn [e] (= 1 (:tier e))) log2))
+      (is (not (some (fn [e] (= 'mini.unused (:label e))) log2))))))
+
 (defn- next-vg
   "var-graph vg with put applied: nil values remove the var, others replace its dep set"
   [vg put]
