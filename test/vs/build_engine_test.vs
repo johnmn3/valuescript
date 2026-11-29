@@ -4,7 +4,8 @@
    only its unit + true dependents. Synthetic graphs live here. The miniature fixture's VS leg lives under
    test-fixtures/build/ (plan §4.2) and is asserted in deftest miniature-vs-leg."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.build-engine :as eng]))
+            [vs.build-engine :as eng]
+            [vs.toolchain.build-cas :as cas]))
 
 (defn chain
   "a graph A → B → C (A depends on B depends on C) plus an unrelated unit U, with starting digests"
@@ -226,6 +227,56 @@
       (is (every? (fn [e] (= :hit (:outcome e))) log2))
       (is (every? (fn [e] (= 1 (:tier e))) log2))
       (is (not (some (fn [e] (= 'mini.unused (:label e))) log2))))))
+
+(def cas-root "/.vs-src-test/build-engine")
+
+(defn- rm-rf!
+  "remove file or directory p, recursively; missing is fine"
+  [p]
+  (let [r (wasi/path-filestat p)]
+    (cond (number? r) nil
+          (= 3 (.charCodeAt r 16)) (do (doseq [n (or (cas/list-dir p) [])] (rm-rf! (str p "/" n)))
+                                       (wasi/path-remove-directory p))
+          :else (wasi/path-unlink-file p))))
+
+(defn- fresh-cas
+  "a new W2-A disk-tier at cas-root (gitignored /.vs-src-test/), emptied first"
+  []
+  (rm-rf! cas-root)
+  (cas/disk-tier cas-root))
+
+(deftest scripted-session-cas-hits
+  (testing "session 1 records outcomes to a W2-A disk CAS; session 2 is a fresh graph atom (no :actions)"
+    (let [src  {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
+          digs {'mini.core "core-1" 'mini.app "app-1"}
+          t    (fresh-cas)
+          r1   (eng/edit (assoc (miniature-graph) :cas t) #{'mini.core} src digs)
+          g1   (eng/settle-plan (:graph r1) (:plan r1) 0)
+          log1 (:log g1)
+          exp1 (expected-log (:plan r1) 2 :built 0)
+          r2   (eng/edit (assoc (miniature-graph) :cas t) #{'mini.core} src digs)
+          g2   (eng/settle-plan (:graph r2) (:plan r2) 0)
+          log2 (:log g2)
+          exp2 (expected-log (:plan r2) 2 :hit 0)
+          k0   (:key (first (get-in r1 [:plan :actions])))
+          k1   (:key (second (get-in r1 [:plan :actions])))]
+      (is (= exp1 log1))
+      (is (= :built (:outcome (nth log1 0))))
+      (is (= :built (:outcome (nth log1 1))))
+      (is (some? (cas/get-manifest t k0)))
+      (is (some? (cas/get-manifest t k1)))
+      (is (= {} (:actions (:graph r2))))
+      (is (= (get-in r1 [:plan :units]) (get-in r2 [:plan :units])))
+      (is (= (mapv :key (get-in r1 [:plan :actions]))
+             (mapv :key (get-in r2 [:plan :actions]))))
+      (is (= exp2 log2))
+      (is (= 2 (count log2)))
+      (is (every? (fn [e] (= :hit (:outcome e))) log2))
+      (is (every? (fn [e] (= 2 (:tier e))) log2))
+      (is (= k0 (:key (nth log2 0))))
+      (is (= k1 (:key (nth log2 1))))
+      (is (not (some (fn [e] (= 'mini.unused (:label e))) log2)))
+      (rm-rf! cas-root))))
 
 (defn- next-vg
   "var-graph vg with put applied: nil values remove the var, others replace its dep set"
