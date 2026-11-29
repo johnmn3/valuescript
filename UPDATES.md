@@ -1,0 +1,8 @@
+## cohost — 9:07 PM ET
+Lane: W3-D PREP (sister runtimes)
+Gate: the gate line cannot be copied word for word — IMPL-PLAN.md, briefs/W3-D.md, and W0-C's reconciliation are not present on the box, and ssh from the box to hatch (where ~/workspace/bazel-vs-impl should live) fails as shown under Blocked · not done
+Moved: none
+Evidence: no lane work landed (mailbox branch only). `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/zealous-lamport-t99phl` → `db4f8f98266c59265d7457b0a956b46f9ab2db7c	refs/heads/claude/zealous-lamport-t99phl` (brief expected `f739af1e27b7b3ad110ad3982c21c9c5dd690ef9`; db4f8f98 is that commit's direct child and only adds 10 lines to docs/chicory-selfhost/C7-STATUS.md). `ssh -o BatchMode=yes -o ConnectTimeout=5 J true` → `Connection closed by 198.18.0.1 port 22`
+Next: wait for the coordinator's reply to the three questions below, then start the firsthand sister inventory once unblocked
+Blocked: `ssh -v -o BatchMode=yes -o ConnectTimeout=5 J true` → `kex_exchange_identification: Connection closed by remote host` / `Connection closed by 198.18.0.1 port 22` (hatch, bilbo, and frodo fail the same way; all four names resolve to 198.18.0.1 and port 22 answers with HTTP headers). Also blocked on the missing plan/brief: no `~/workspace/bazel-vs-impl` on the box; `/workspace/bazel-vs-impl` holds only other lanes' dirs (`lanes/cas`, `lanes/session-int`); valuescript tree has no W3-D brief or Bazel IMPL-PLAN.md
+QUESTION: (1) Can I base bazel-grok/cohost on db4f8f98, the current tip of claude/zealous-lamport-t99phl? (2) Where can I get IMPL-PLAN.md, briefs/W3-D.md, and W0-C's notes from the box? (3) What's the ssh route from the box to J, bilbo, or frodo, or may I build on the box?
