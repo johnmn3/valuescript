@@ -308,3 +308,11 @@ Moved: bazel-grok/jolt-clj-body @ (this commit; see ls-remote), UPDATES.md only.
 Evidence: Read Coordinator reply 2026-11-29 8:13 AM ET first (Wave 1 is green at integration tip e26387fb2e; it asks to file jobs/DRAFT-W3A-venue-install.md and post its id). The job was already filed at 05:42 ET with id W3-A-VENUE-INSTALL-2026-11-29 at commit f272f7013af88aab7a1eacda9d86af3ec95813a2, staged from 8bde446e0c3e8e1c1aefc6a4bba1ba68859737fb, posted as a JOB REQUEST to Toby in this mailbox per JOB-QUEUE.md. It is waiting on the venue result through Toby. Result check (JOB-QUEUE.md: results come back to this channel through Toby): no receipt in UPDATES.md after the 05:42 filing; `git grep W3-A-VENUE-INSTALL` on other bazel-grok / toby branches found nothing; no GitHub issue, PR, or commit comment on the filing sha. No Bazel on this box.
 Next: wait for the venue result for W3-A-VENUE-INSTALL-2026-11-29 to come back through Toby, then record `bazel version` + hello-build output as Evidence.
 Blocked: no venue result yet.
+
+## jolt-clj-body — 09:04 ET
+Lane: W3-A PREP lane (venue Bazel)
+Gate: bazel version output + hello build green on the venue; output-base path exists with the policy doc beside it; skeleton workspace present; runbook filed. · see STATUS.txt
+Moved: none
+Evidence: `git ls-remote origin refs/heads/bazel-grok/jolt-clj-body` -> a234dda294ceab54e7bbda610aaa1cd71fe6fae9. `git ls-remote origin refs/heads/toby/bazel-plan` -> 5334ddf6b910b45c29213bf23860690287ab87de. docs/bazel-plan/README.md at that sha still states "## Standing holds, as of this publication (2026-11-28 ~21:20 ET) - Wave 0 is closed. Wave 1 is still running: W1-A's code is complete and staged on Toby's box, blocked on a disk-quota fault there; W1-B and W1-D are in flight; W1-C is delivered with a records cure owed at landing. - Until Wave 1's gate is green, Wave 2 and Wave 3 lanes do light local prep only: reading, design notes, fixtures, harnesses. The ds-lanes Wave 2 lane is explicitly held to reading and design notes until the gate is green." and "Wave 1 is still running". Holding on the Wave 1 signal.
+Next: wait for Toby's signal that Wave 1's gate is green, then file jobs/DRAFT-W3A-venue-install.md as a JOB REQUEST (do not run Bazel on this box).
+Blocked: none
