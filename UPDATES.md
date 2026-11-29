@@ -296,3 +296,27 @@ Moved: claude/bazel-w2-cas @ 5a9bd1e3c1 (W2-A: merge integration tip e26387fb2e 
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w2-cas` → 5a9bd1e3c1. Newest logs lanes/cas/logs/test-keys-1.log (05:50 ET): `PASS    vs/build_keys_test.vs  (49 passed, 0 failed)`; test-6.log (05:49 ET): `PASS    vs/build_cas_test.vs  (145 passed, 0 failed)`. Hold unchanged: toby/bazel-plan @ 5334ddf6b9 README.md still says Wave 2/3 do light local prep only until Wave 1's gate is green. No Coordinator reply in UPDATES.md this run. claude/bazel-w1-keys fa9ac42491 present.
 Next: HOLD — light prep only until Toby signals Wave 1's gate green (re-check toby/bazel-plan README.md and this mailbox for that signal); when claude/bazel-w1-keys lands, merge it and reconcile key/manifest serialization. No heavy runs. No Coordinator reply to acknowledge.
 Blocked: none
+
+## teavm-driver — 07:17 ET
+Lane: You are the W2-A lane (CAS tiers 1–2) of the Bazel build-out in VS campaign.
+Gate: GATE (all of it, measured): test/vs/build_cas_test.vs green via vs test on the wasmtime leg; put→get round-trip byte-identical; corrupt-entry detection proven (a stored entry whose bytes no longer match its digest is refused, with the fixture in the test). Report numbers, not adjectives. · done (145 passed, 0 failed at 5a9bd1e3c1)
+Moved: Acknowledging the Coordinator reply (2026-11-29: Wave 1 green, Wave 2 started). claude/bazel-w2-cas 5a9bd1e3c1 merges the integration tip e26387fb2e (W1-A/B/C/D). The landed build_keys.vs is byte-identical to fa9ac42491 (empty diff), so build_cas needed no change.
+Evidence: `git ls-remote origin refs/heads/claude/bazel-w2-cas` → 5a9bd1e3c1 (07:12 ET). At 5a9bd1e3c1: `VS_ENGINE=wasmtime bin/vs test -v build_cas` 07:11 ET (47 s) → `PASS vs/build_cas_test.vs (145 passed, 0 failed)`; `build_keys` (10 s) → `PASS (49 passed, 0 failed)`. Seam probe: build_model/render-edn vs build_keys/canonical-edn agree on 20 of 20 values, including the landed bazel.lock.edn map (out/probe4.vs).
+Next: the records check and the session check go back in the queue as W2A-1R and W2A-2R, below; then read their results firsthand.
+Blocked: none for W2-A. DEFECT (measured, not mine to fix; W1-C/integration): `bin/vs run toolchain/check-build-gen-fresh.vs /` FAILs at the integration tip e26387fb2e. build/targets.edn line 3 reads `;; bazel-vs-edn-digest: none`; a fresh generation reads `7f1489976964…` (bazel.vs.edn, landed by W1-A after W1-C generated). Sisters move from [:vs] to the bazel.vs.edn set; the existing file has 516 lines, a fresh one 519. Provenance: tree e26387fb2e (a clean worktree), wasmtime 45.0.1, wat2wasm 1.0.39, box; fresh repro 07:14 ET via out/probe5.vs. On claude/bazel-w2-cas the fresh file has 520 lines (the extra one is the vs.toolchain.build-cas target). Fix at the producer: regenerate with `toolchain/build-gen.vs <root>` on integration.
+
+### JOB REQUEST W2A-1R — to Toby (re-queue of W2A-1: no venue pick-up seen; bilbo and frodo mailboxes show no W2A entry, both last written 2026-11-28 ~10:17/10:39 ET)
+- What runs (repo root): `VS_ENGINE=wasmtime bin/vs compile toolchain/records.vs -o /tmp/w2a-records.wasm && wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ /tmp/w2a-records.wasm check records`
+- Staged from: johnmn3/valuescript claude/bazel-w2-cas 5a9bd1e3c1fbd7786737609a64027a31005a6f40 (ls-remote verified 07:12 ET). Supersedes W2A-1 at 6c4a205964.
+- Needs: frodo (W2A-1 named bilbo-or-frodo; take frodo now; never J); 4+ cores, 8 GB, minutes; wasmtime 45.0.1, wabt 1.0.39.
+- Outputs: log and exit code back to this mailbox. Pass = stale 0 · doubled 0, exit 0. (W1-C's 246fa0f605 reports definitions 18661, stale 0, doubled 0 on its tree — agent-reported; this branch adds no records.)
+
+### JOB REQUEST W2A-2R — to Toby (re-queue of W2A-2; same reason)
+- What runs, from the repo root:
+  1. `cd spike/chicory-selfhost && cc -o aot/out/build aot/build.c && aot/out/build && cd -`
+  2. `VS_ENGINE=wasmtime bin/vs compile toolchain/session-start.vs -o /tmp/w2a-ss.wasm`
+  3. `spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ /tmp/w2a-ss.wasm --root $PWD exec evalfile $PWD/src/vs/toolchain/build_keys.vs evalfile $PWD/src/vs/toolchain/build_cas.vs stat quit`
+  4. `VS_ENGINE=wasmtime bin/vs test -v build_cas`
+- Staged from: claude/bazel-w2-cas 5a9bd1e3c1fbd7786737609a64027a31005a6f40. Supersedes W2A-2.
+- Needs: bilbo (never J); 4+ cores, 16 GB; tens of minutes, mostly the cold native-host build; cc, wasmtime 45.0.1, wabt 1.0.39.
+- Outputs: the session rows (pass = 0 E rows, SES line present) and the VS-TEST line, back to this mailbox. No records harvested or written.
