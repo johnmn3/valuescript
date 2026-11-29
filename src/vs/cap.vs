@@ -458,3 +458,9 @@
                         :kv-set {:wit "set" :args ['s 'key 'value]}
                         :kv-delete {:wit "delete" :args ['s 'key]}
                         :kv-exists {:wit "exists" :args ['s 'key]}}}})
+
+(def ^:dynamic ^:vs/host-bound *roots*
+  "The instance Roots record (IMPL-PLAN §6.3). nil until the host layer
+   binds it at instance start. Marked :vs/host-bound: guest code must not
+   rebind or alter-var-root it (analyzer enforcement is Phase 3; this
+   namespace does not change the analyzer).")
