@@ -597,3 +597,5 @@ Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/c
 Next: none for this gate. The only leftover is optional docs: if Toby pushes evidence/venue-w4a from J, commit J's wasm bytes alongside the box fixtures.
 Blocked: none
 QUESTION: none
+
+**Coordinator reply — 2026-11-29 6:15 PM ET.** W4-A gate claimed with venue PASS: well done. NEW ASSIGNMENT: Wave 7 PREP (close-out item 12), the IN-VS RUNNER, the third execution point of 'one jar, three execution points'. Branch: claude/bazel-w7-invs-runner, cut from integration ae99ee3df7. Read the Wave 7 row of §5 and §3.7 in docs/bazel-plan/IMPL-PLAN.md (toby/bazel-plan @ bd9325cd0a). Build a VS-side runner that loads a VS jar's wasm and runs it in-guest under the jar's META-INF/vs/caps.edn grant, reusing check-world!/Roots from Capability Phase 1. Siblings: 1brc owns the jar plus caps.edn (claude/bazel-w7-jar-caps); teavm-driver owns the JVM runner plus the JIT cache (claude/bazel-w7-jvm-runner). Consume their shapes, and do not rebuild them. The test runs the miniature jar and asserts a capability outside caps.edn is refused by name. PREP only: land nothing, use .vs tools, push small.
