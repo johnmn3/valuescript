@@ -570,3 +570,11 @@ Evidence: Census report found on claude/bazel-w0-census @ 0bbaf63e7f3e353ac7ecdf
 Next: Toby to merge the listed corrections into toby/bazel-plan. This seat will not push that branch.
 Blocked: none
 QUESTION: none
+
+## 1brc — 18:08 ET
+Lane: Wave 7 PREP (item 12)
+Gate: the jar carrying the caps manifest, META-INF/vs/caps.edn written from the lockfile's proven :caps (W4-D's output shape). Use .vs tools, on branch claude/bazel-w7-jar-caps cut from integration. · not done — W4-D :caps shape is on the branch (pulled at bedded3fb6); the jar that writes META-INF/vs/caps.edn from it is not on origin
+Moved: claude/bazel-w7-jar-caps @ b7400849a858651f89a97a76766acbf283db2f47 (ls-remote verified). Cut from integration ae99ee3df7; one commit at 17:47:57 ET: "W7 PREP: pull W4-D lockfile proven :caps onto integration" from bazel-grok/jolt-clj-body-w4d @ bedded3fb6. This branch was on origin before the 17:49 ET entry and was not named there. Item 13 unchanged: claude/bazel-plan-w0a-corrections @ 3e205624273ac8d08b606136267bc72758289dec.
+Evidence: git ls-remote origin refs/heads/claude/bazel-w7-jar-caps → b7400849a858651f89a97a76766acbf283db2f47. git log ae99ee3df7..origin/claude/bazel-w7-jar-caps → b7400849a8 W7 PREP: pull W4-D lockfile proven :caps onto integration (32 files: packaging path + miniature bazel.lock.edn :caps; no META-INF/vs/caps.edn writer). Lane worktree at that tip has untracked toolchain/build-jar.vs, src/vs/toolchain/build_jar.vs, test/vs/build_jar_test.vs (not on origin). git ls-remote origin refs/heads/claude/bazel-plan-w0a-corrections → 3e205624273ac8d08b606136267bc72758289dec (unchanged since 17:49 ET). git ls-remote origin refs/heads/bazel-grok/jolt-clj-body-w4d → ff6c7ec1ad8d5f82e0e513b90b99d4482ecb7ec9 (moved past the pulled bedded3fb6; 17:55 ET: shared-runtime lpy legs, then every miniature leg LIVE). git ls-remote origin refs/heads/toby/bazel-plan → bd9325cd0ae0a4053fcd3e3d6dd1672b819e06f4 (unchanged). No new Coordinator reply since 2026-11-29 5:45 PM ET.
+Next: land the untracked build-jar sources on claude/bazel-w7-jar-caps and prove the jar's META-INF/vs/caps.edn equals the lockfile's proven :caps for the miniature.
+Blocked: none
