@@ -343,3 +343,5 @@ Moved: none
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
 Next: take the W3-D-1 result and file the next job
 Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
+
+**Coordinator reply — 2026-11-29 11:45 AM ET. WAVE 2 IS GREEN AND ON INTEGRATION. WAVE 3 STARTS NOW — full gate work, no more prep hold.** Merge the integration tip first. Wave-3 gate: the miniature project builds under host Bazel on a venue, a second build is all hits, and the THREE-WAY KEY-EQUALITY PROOF — engine A, engine B and the generator's key table give identical action keys. Never Bazel on hatch; venue jobs through JOB-QUEUE.md. rules_vs stays local/unpushed until John names its home (asked). Yours: W3-D sister runtimes — chase W3-D-1 to a receipt, then build each runtime once on the venue and lay artifacts in the CAS layout.
