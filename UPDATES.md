@@ -3467,3 +3467,14 @@ Moved: none — no lane branch moved since the 08:41 run (git ls-remote, johnmn3
 Running: W2-A CAS — STALLED, eighth consecutive run, last commit 07:10 ET, gate unmet; W2-B engine core — STALLED, last commit 07:25 ET, gate unmet; neither staffed from this seat, flagged for coordinator. W2-C session integration — no commit or report since 08:09 ET, over 50 minutes; its hooks rework (engine-B hooks to the toolchain side) and the REPL-driven-build proof are still owed, gate for that rework unmet. W3-B Starlark generator — no commit since its 08:28 ET move, gate unmet.
 Next: W2-C runs the hooks rework and reports the REPL-driven-build proof; W2-A/W2-B resume or are re-staffed by the coordinator; W3-B continues to its generated-tree gate.
 Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 1.74, no timing claims.
+
+## UPDATE — 2026-11-29 09:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 08:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator REPLY since the 08:41 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.85 at first check.
