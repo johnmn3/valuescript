@@ -26,6 +26,13 @@
      pathlast  a leg-needing core form, core.vs prog-h-coll-pathlast? (toolchain/fast-loop's case), its `(+ i <k>)`
                edited; the call answers true for odd k, false for even k.
 
+     reload    (item 11, W6-A prep; not in the gate set) install + reload: test-fixtures/build/reload, rl.app capturing
+               rl.base/base at load time. Each edit redefines rl.base/base (k); vs.build-install plans it from engine B
+               (rl.app pending, rl.other untouched) and --reload <policy> decides the crossing eval (str (rl.app/go)):
+               wait-crossing (the default) one request, install + reload + call, answers 10k; proceed-stale the install +
+               call answers the stale 10(k-1) with a pending-reload note, then a drain request (case reload-drain:
+               the reload + call) answers 10k. Every edit checks the action log: rl.other never installed or reloaded.
+
    Rows on stdout: LL-MACHINE, LL-CMD, one LL-EDIT per edit, LL-STAT per case and for all, then the gate:
      LINK-LATENCY: <right>/<n> right · <b> bad rows · total p95 <ms> (gate <= <p95-ms>) · max <ms> (gate < <max-ms>) -> GREEN|RED
    GREEN: every answer right, no E / X / trapped row, the p95 of total at most --p95-ms and every total under --max-ms.
@@ -35,7 +42,8 @@
    <root>/src/vs/kernel/wasm/valuescript-dev.wasm, its .symtab beside it) · --cwasm <path> (default <work>/dev.cwasm: the
    embedder's compiled image, made on first use) · --n <edits per case> (default 40) · --p95-ms (default 250: the bar John accepted 2026-11-29 5:32 PM ET, vs.toolchain.link-latency/bar) ·
    --max-ms (default 1000: the same bar; prices.tsv t-edit's) · --cases <a,b> (default mini,pathlast; diagnostic: pathlast-nocall,
-   core-fresh, core-fresh2, user-fresh) · --tsv <path> (one row
+   core-fresh, core-fresh2, user-fresh; item 11: reload) · --reload wait-crossing|proceed-stale (the reload case's policy;
+   vs.build-install/config: default :wait-crossing) · --tsv <path> (one row
    per edit). Exit 0 GREEN · 1 RED or refused · 2 usage.
 
    link-latency time --runs <k> --label <l> [--cwd <dir>] [--log <prefix>] -- <argv…> times a leg that is not a session
@@ -44,6 +52,9 @@
             [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
             [vs.toolchain.link-latency :as ll]
+            [vs.build-engine :as eng]
+            [vs.build-install :as bi]
+            [vs.toolchain.repl-build :as rb]
             [vs.host :as host]))
 
 (def gate-cases ["mini" "pathlast"])
@@ -53,11 +64,11 @@
 (defn- die [code & xs] (throw (ex-info (apply str xs) {:exit code})))
 
 (defn- usage []
-  (die 2 "usage: link-latency | check-link-latency --root <tree> --embed <vs-embed> --work <dir> [--image w] [--cwasm c] [--n k] [--p95-ms m] [--max-ms m] [--cases a,b] [--tsv f]"))
+  (die 2 "usage: link-latency | check-link-latency --root <tree> --embed <vs-embed> --work <dir> [--image w] [--cwasm c] [--n k] [--p95-ms m] [--max-ms m] [--cases a,b] [--reload wait-crossing|proceed-stale] [--tsv f]"))
 
 (defn- now-us [] (quot (System/nanoTime) 1000))
 
-(def value-opts #{"root" "embed" "work" "image" "cwasm" "n" "p95-ms" "max-ms" "cases" "tsv" "runs" "label" "cwd" "log"})
+(def value-opts #{"root" "embed" "work" "image" "cwasm" "n" "p95-ms" "max-ms" "cases" "tsv" "runs" "label" "cwd" "log" "reload"})
 
 (defn- parse-args [args]
   (loop [a (seq args) o {}]
@@ -145,6 +156,8 @@
      :setup ["(in-ns 'user)" "(defn ll-probe [] 0)"]
      :warm ["(defn ll-probe [] -1)\n(str (ll-probe))" "-1"]
      :edit (fn [k] [(str "(defn ll-probe [] " k ")\n(str (ll-probe))") (str k)])}
+    ;; item 11: install + reload (vs.build-install), the policy from --reload (run-reload-case!)
+    (= nm "reload") {:name "reload" :reload true}
     :else (die 2 "link-latency: unknown case " nm)))
 
 (defn- run-case! [st c n]
@@ -164,6 +177,76 @@
         (println (str "LL-EDIT " (:name c) " " k " total " (ll/ms (:us r)) " answered " (ll/ms (:ur r)) " compiled-row " (ll/ms (:ud r)) " compile " (ll/ms (:dus r)) " load " (ll/ms (:qus r))
                       " answer " (or (:ans r) "-") " want " want (if ok " OK" " BAD")))
         (if (:eof r) (conj out e) (recur (inc k) (conj out e)))))))
+
+;; ── reload: install + reload on the fast loop (item 11, W6-A prep; vs.build-install plans, this side sends) ──────────
+(def reload-fixture "test-fixtures/build/reload")
+
+(defn- reload-ok? [r want] (and (= (:ans r) want) (empty? (:bad r)) (not (:eof r))))
+
+(defn- reload-req!
+  "one reload-mode request, refused setup a die"
+  [st what p]
+  (let [r (req! st p)]
+    (when (or (:eof r) (str/starts-with? (or (:ans r) "") "E:"))
+      (die 1 "link-latency: reload " what " refused: " p " -> " (or (:ans r) "-") " " (str/join " | " (:bad r))))
+    r))
+
+(defn run-reload-case!
+  "the reload case under policy (:wait-crossing | :proceed-stale, vs.build-install's switch): the fixture's graph from
+   build-gen (vs.toolchain.repl-build/project-graph), its namespaces loaded into the running image, then n edits of
+   rl.base/base. Each edit: engine B's edit (vs.build-install/install: rl.app pending), the eval (str (rl.app/go))
+   decided by vs.build-install/on-eval. :wait-crossing — ONE request: the install, the reload of rl.app, the call:
+   answers 10k. :proceed-stale — the install and the call: answers the stale 10(k-1) with its pending-reload note; then
+   the drain request (the reload and the call again): answers 10k, timed as its own row (case reload-drain). Every
+   edit ends with the action-log proof: rl.other is never installed or reloaded"
+  [st n policy root]
+  (let [froot (s/join root reload-fixture)
+        g0 (rb/project-graph froot)
+        cfg (bi/config nil policy)
+        nss (vec (eng/topo-units g0 (keys (:units g0))))
+        src-of (fn [ns] (slurp (s/join froot (get-in g0 [:units ns :path]))))
+        load-text (fn [ns] (bi/reload-text ns (src-of ns) s/split-forms-text))
+        g1 (reduce (fn [g ns] (eng/set-digest g ns (rb/unit-digest (src-of ns)))) g0 nss)
+        nm (if (= policy :wait-crossing) "reload-wait" "reload-stale")
+        call "(str (rl.app/go))"
+        base-src (fn [k] (str/replace (src-of 'rl.base) "(def base 0)" (str "(def base " k ")")))]
+    (println (str "LL-RELOAD " nm " policy " policy " (switch source " (name (:source cfg)) ") · units " (str/join " " nss)
+                  " · deps " (pr-str (:deps g1))))
+    (doseq [ns nss] (reload-req! st (str "load " ns) (load-text ns)))
+    (let [w (reload-req! st "warm" call)]
+      (println (str "LL-WARM " nm " total " (ll/ms (:us w)) " answer " (or (:ans w) "-") " want 0" (if (= (:ans w) "0") " OK" " BAD"))))
+    (loop [k 1 g g1 state (bi/empty-state) out []]
+      (if (> k n)
+        out
+        (let [{st2 :state g2 :graph rl :reload} (bi/install state g ['rl.base] {'rl.base (rb/unit-digest (base-src k))})
+              install (str "(in-ns 'rl.base)\n(def base " k ")")
+              d (bi/on-eval st2 cfg g2 (bi/crossed call nss))
+              fresh (str (* 10 k))
+              line (fn [c r want ok extra]
+                     (println (str "LL-EDIT " c " " k " total " (ll/ms (:us r)) " answered " (ll/ms (:ur r)) " compiled-row " (ll/ms (:ud r))
+                                   " compile " (ll/ms (:dus r)) " load " (ll/ms (:qus r)) " answer " (or (:ans r) "-") " want " want
+                                   (if ok " OK" " BAD") extra)))]
+          (if (= policy :wait-crossing)
+            (let [p (str/join "\n" (concat [install] (map load-text (:reload-first d)) [call]))
+                  r (req! st p)
+                  st3 (bi/reloaded st2 cfg (:reload-first d))
+                  clean (not (contains? (bi/touched st3) 'rl.other))
+                  ok (and (reload-ok? r fresh) (= ['rl.app] rl) (= ['rl.app] (:reload-first d)) (empty? (:notes d)) clean)
+                  e (assoc r :case nm :k k :want fresh :ok ok)]
+              (line nm r fresh ok (str " · reloaded " (str/join " " (:reload-first d)) " · touched " (str/join " " (sort (map str (bi/touched st3))))))
+              (if (:eof r) (conj out e) (recur (inc k) g2 st3 (conj out e))))
+            (let [stale (str (* 10 (dec k)))
+                  r (req! st (str install "\n" call))
+                  ok (and (reload-ok? r stale) (= ['rl.app] (:stale d)) (= 1 (count (:notes d))) (empty? (:reload-first d)))
+                  e (assoc r :case nm :k k :want stale :ok ok)
+                  _ (line nm r stale ok (str " · " (first (:notes d))))
+                  dr (bi/drain st2 g2)
+                  r2 (req! st (str/join "\n" (concat (map load-text dr) [call])))
+                  st3 (bi/reloaded st2 cfg dr)
+                  ok2 (and (reload-ok? r2 fresh) (= ['rl.app] dr) (empty? (:pending st3)) (not (contains? (bi/touched st3) 'rl.other)))
+                  e2 (assoc r2 :case "reload-drain" :k k :want fresh :ok ok2)]
+              (line "reload-drain" r2 fresh ok2 (str " · reloaded " (str/join " " dr) " · touched " (str/join " " (sort (map str (bi/touched st3))))))
+              (if (or (:eof r) (:eof r2)) (conj out e e2) (recur (inc k) g2 st3 (conj out e e2))))))))))
 
 ;; ── the machine ──────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- slurp-or [p d] (try (slurp p) (catch Exception _ d)))
@@ -224,6 +307,8 @@
         max-ms (uint-opt o "max-ms" (:max-ms ll/bar))
         names (if-let [c (get o "cases")] (str/split c #",") gate-cases)
         cases (mapv case-of names)
+        policy (:default (bi/config nil (get o "reload")))
+        expected (reduce + 0 (map (fn [c] (if (and (:reload c) (= policy :proceed-stale)) (* 2 n) n)) cases))
         ses (s/join work "ses")
         _ (when (< n 1) (usage))
         _ (s/mkdirs! work)
@@ -236,7 +321,7 @@
     (let [t0 (now-us)
           ph (host/proc-open argv {:in :pipe :out :pipe :err :file :err-file (s/join work "err")})
           st {:ph ph :buf (atom "") :rid (atom 0) :log (atom [])}
-          es (try (vec (mapcat (fn [c] (run-case! st c n)) cases))
+          es (try (vec (mapcat (fn [c] (if (:reload c) (run-reload-case! st n policy root) (run-case! st c n))) cases))
                   (catch Exception e
                     (spit (s/join work "rows") (str (str/join "\n" @(:log st)) "\n"))
                     (host/proc-kill (:id ph))
@@ -246,13 +331,13 @@
           _ (loop [] (when (next-row! st) (recur)))
           _ (host/net-close (:out ph))
           w (host/proc-wait (:id ph))
-          v (ll/verdict es (* n (count cases)) p95-ms max-ms)]
+          v (ll/verdict es expected p95-ms max-ms)]
       (spit (s/join work "rows") (str (str/join "\n" @(:log st)) "\n"))
       (when-let [tsv (get o "tsv")]
         (spit tsv (apply str "case\tk\ttotal_us\tanswered_us\tcompiled_row_us\tcompile_us\tload_us\tanswer\twant\tok\n"
                          (map (fn [e] (str (:case e) "\t" (:k e) "\t" (:us e) "\t" (:ur e) "\t" (:ud e) "\t" (:dus e) "\t" (:qus e) "\t" (:ans e) "\t"
                                            (:want e) "\t" (if (:ok e) "OK" "BAD") "\n")) es))))
-      (doseq [c cases] (println (ll/stat-line (:name c) (filter (fn [e] (= (:case e) (:name c))) es))))
+      (doseq [c (distinct (map :case es))] (println (ll/stat-line c (filter (fn [e] (= (:case e) c)) es))))
       (println (ll/stat-line "all" es))
       (println (str "LL-RUN session exit " (:exit w) " · wall " (ll/ms (- (now-us) t0)) " ms (embedder start, image compile or cwasm load, every request)"))
       (println (:line v))

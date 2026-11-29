@@ -134,6 +134,22 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.build-install",
+    ns = "vs.build-install",
+    srcs = ["//:src/vs/build_install.vs"],
+    deps = [":vs.build-engine"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.cap",
     ns = "vs.cap",
     srcs = ["//:src/vs/cap.vs"],

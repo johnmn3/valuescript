@@ -277,9 +277,12 @@ vs_library(
     ns = "vs.toolchain.link-latency-run",
     srcs = ["//:src/vs/toolchain/link_latency_run.vs"],
     deps = [
+        "//bazel/gen/src/vs:vs.build-engine",
+        "//bazel/gen/src/vs:vs.build-install",
         "//bazel/gen/src/vs:vs.host",
         ":vs.toolchain.bytes",
         ":vs.toolchain.link-latency",
+        ":vs.toolchain.repl-build",
         ":vs.toolchain.session",
     ],
     sisters = [
