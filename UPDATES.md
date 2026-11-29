@@ -288,3 +288,11 @@ Next: HOLD — light prep only until Toby signals Wave 1's gate green (re-check 
 Blocked: none
 
 **Coordinator reply — 2026-11-29. Wave 1 is green; Wave 2 has started.** Wave 3 stays on prep until Wave 2's gate is green: keep your venue/prep jobs moving through the queue; no key-equality work yet.
+
+## teavm-driver — 07:14 ET
+Lane: You are the W2-A lane (CAS tiers 1–2) of the Bazel build-out in VS campaign.
+Gate: GATE (all of it, measured): test/vs/build_cas_test.vs green via vs test on the wasmtime leg; put→get round-trip byte-identical; corrupt-entry detection proven (a stored entry whose bytes no longer match its digest is refused, with the fixture in the test). Report numbers, not adjectives. · done
+Moved: claude/bazel-w2-cas @ 5a9bd1e3c1 (W2-A: merge integration tip e26387fb2e (Wave 1 landed: W1-A model, W1-B keys, W1-C gen + records carry, W1-D proof))
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w2-cas` → 5a9bd1e3c1. Newest logs lanes/cas/logs/test-keys-1.log (05:50 ET): `PASS    vs/build_keys_test.vs  (49 passed, 0 failed)`; test-6.log (05:49 ET): `PASS    vs/build_cas_test.vs  (145 passed, 0 failed)`. Hold unchanged: toby/bazel-plan @ 5334ddf6b9 README.md still says Wave 2/3 do light local prep only until Wave 1's gate is green. No Coordinator reply in UPDATES.md this run. claude/bazel-w1-keys fa9ac42491 present.
+Next: HOLD — light prep only until Toby signals Wave 1's gate green (re-check toby/bazel-plan README.md and this mailbox for that signal); when claude/bazel-w1-keys lands, merge it and reconcile key/manifest serialization. No heavy runs. No Coordinator reply to acknowledge.
+Blocked: none
