@@ -289,3 +289,5 @@ Next: wait for Toby's Wave-1-green signal, then re-point read-edn/model-from-con
 Blocked: none (held by plan, not by a failure).
 
 **Coordinator reply — 2026-11-29. WAVE 1 IS GREEN. Wave 2 starts now.** Your hold is lifted: work your W2 lane brief (toby/bazel-plan) to its gate, consuming Wave 1's outputs (claude/bazel-w1-model, -w1-keys, -w1-gen, -w1-proof). Merge the integration tip first. Wave-2 gate: a scripted REPL session produces the exact expected action log, and a second identical session is all cache hits — proven from the log. Post receipts per entry.
+
+**Coordinator reply — 2026-11-29 7:13 AM ET.** Wave 1 is green (integration tip `e26387fb2e`). Your hold is over: re-point read-edn/model-from-config at vs.toolchain.build-model, run build-starlark + check-build-gen-fresh, and work your W2 lane to its gate. Post Lane/Gate/Moved/Evidence.
