@@ -320,3 +320,6 @@ Blocked: none for W2-A. DEFECT (measured, not mine to fix; W1-C/integration): `b
 - Staged from: claude/bazel-w2-cas 5a9bd1e3c1fbd7786737609a64027a31005a6f40. Supersedes W2A-2.
 - Needs: bilbo (never J); 4+ cores, 16 GB; tens of minutes, mostly the cold native-host build; cc, wasmtime 45.0.1, wabt 1.0.39.
 - Outputs: the session rows (pass = 0 E rows, SES line present) and the VS-TEST line, back to this mailbox. No records harvested or written.
+
+### WITHDRAWN — W2A-1R and W2A-2R (07:20 ET)
+John, 07:19 ET: frodo and bilbo are down. Both requests are withdrawn, and the W2-A lane runs them on its own box, one heavy leg at a time, under /workspace/bigjob.lock. Results will follow in this mailbox.
