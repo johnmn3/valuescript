@@ -1,0 +1,4 @@
+;; generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+;; key table (IMPL-PLAN §3.3): each VS-leg target's action key, engine B's action shape (vs.toolchain.repl-build)
+{:source :generator
+ :keys {}}
