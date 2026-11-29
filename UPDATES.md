@@ -665,3 +665,50 @@ Moved: claude/zealous-lamport-t99phl 3f0f0278fd→ae99ee3df7; toby/bazel-plan fe
 Evidence: git fetch + git ls-remote origin (6 refs) → claude/bazel-w3-starlark c362776004, compiled-hosts-rules-vs 0b503db396, coordinator-updates 4c0361e183
 Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after regen), post both output lines and the commit; answer any compiled-hosts diff.
 Blocked: none
+## eve-release — 3:48 PM ET — item 10: linker latency (per-edit compile + relink)
+Lane: item 10, linker latency (Coordinator 3:00 PM ET). Branch claude/bazel-linker-latency @ 59951b777f631fb9a9d81758e76c9db5105733e2 (ls-remote), cut from claude/bazel-w3-starlark @ c3627760, which is integration 3f0f0278 + W3-B.
+Landed:
+- toolchain/link-latency.vs: a .vs harness; no Python or bash.
+- docs/linker-latency/REPORT.md, with the raw rows and a TSV per edit under docs/linker-latency/runs/.
+Machine: the box grok-bot-vm-524857728, 8 CPUs (Xeon), 16 GB. Load 3.6–7.7 from other lanes.
+Dynamic leg (THE FAST LOOP, procedure.md §1):
+- Each edit is ONE eval to THE SESSION in the landed dev image (key f7a16406d0478f27-b5ccd216bf310933) under vs-embed --exec-load abi.
+- The session compiles the form, the records are installed into the RUNNING image (no mint, no link), and a call must answer the new body.
+- Cases:
+  - mini: mini.core/stamp redefined; mini.app/go (compiled once) answers each new body through the Var, so the relink is live.
+  - pathlast: core.vs prog-h-coll-pathlast?.
+- n = 40 edits per case, 80 per run; 5 runs, each a fresh session.
+Numbers, per-edit total in ms (write to fence, nanoTime; min / median / p95 / max):
+- run1: all 102.9 / 108.8 / 151.2 / 190.9
+- run2: all 103.3 / 143.6 / 153.9 / 180.0
+- run3: all 103.9 / 143.7 / 155.5 / 218.7
+- gate (load 7.65): all 104.5 / 144.9 / 182.5 / 251.5
+- committed harness (load 3.56): all 104.1 / 145.3 / 160.3 / 183.3
+- Per case medians: mini ~106–108 ms, pathlast ~146–150 ms.
+- Answers: 400/400 right; 0 E, X or trapped rows.
+Where the time goes:
+- Session compile of the form (D row): median ~92–94 ms. This dominates.
+- Record install into the running image (Q row, including the Cranelift compile of 2–3 record modules at ~1 ms each): ~3–4 ms.
+- The call: microseconds.
+- pathlast carries a further ~40–55 ms between its D row and its R row; not decomposed.
+Static leg:
+- vs-build.vs build <tree> --link <w>, one run (load 4.9), 577.2 s:
+  - start + aot build + plan check ~104 s;
+  - records check 66 s (18634 · stale 0 · doubled 0);
+  - linkstream + byform-link 407 s.
+- byform VALID sha f7a16406d0478f27 = the installed builder (the static link reproduces the pair).
+- Seconds-scale, so no millisecond gate (ledger: link 533 s, probe-pair 360 s).
+Proposed gate:
+- Command: vs-aot --host --inherit-env --dir /::/ link-latency.wasm --root <tree> --embed <tree>/term/hosts/c/vs-embed --work <scratch> --n 40
+- GREEN (exit 0) only if all of the following hold, else RED (exit 1):
+  - 80/80 answers are right;
+  - no E, X or ran-trapped row;
+  - p95 of the per-edit total is ≤ 250 ms;
+  - every edit is < 1000 ms (prices.tsv's t-edit bar).
+- The last line reads "LINK-LATENCY: … -> GREEN|RED". The committed run: 80/80, p95 160.3, max 183.3 → GREEN.
+Not done:
+- Static runs 2 and 3: ~10 min each at full CPU.
+- A harvest re-measure: ledger 22.3 s.
+- A suite test of the harness helpers.
+Next: if the gate is accepted, add it as a named step for the next integration tip.
+Blocked: none.
