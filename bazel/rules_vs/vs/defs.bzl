@@ -24,13 +24,20 @@ _WORKER_REQUIREMENTS = {
     "requires-worker-protocol": "json",
 }
 
-# Declared env: part of the §3.3 key (:env), so it must match engine B's declared env exactly.
+# Executor env (VS_ENGINE picks the wasmtime leg). NOT a key input: the converged VS-leg key has :env {} (engine B,
+# src/vs/toolchain/repl_build.vs @ integration 9f2bdd2a), so an executor setting cannot split engine A from engine B.
 _DECLARED_ENV = {"VS_ENGINE": "wasmtime"}
 
 def _gen_label(label):
-    # The key carries the GENERATOR's label text. str(label) in Bazel 8 is "@@//pkg:name" for the main repo,
-    # which would split engine A's key from engine B's and the generator table's.
-    return "//%s:%s" % (label.package, label.name)
+    # Outputs and the harness carry the GENERATOR's label text (not a key input). str(label) in Bazel 8 is "@@//pkg:name",
+    # which would not join engine A's rows to engine B's and the generator table's.
+    # W3-B (build-starlark) writes a build-gen package <pkg> to bazel/gen/<pkg>; the generator's label is //<pkg>:<name>.
+    pkg = label.package
+    if pkg == "bazel/gen":
+        pkg = ""
+    elif pkg.startswith("bazel/gen/"):
+        pkg = pkg[len("bazel/gen/"):]
+    return "//%s:%s" % (pkg, label.name)
 
 def _vs_library_impl(ctx):
     name = ctx.label.name
@@ -72,7 +79,7 @@ def _vs_library_impl(ctx):
         outputs = [artifact, artifact_manifest, caps_manifest, unit_digest, action_key],
         env = _DECLARED_ENV,
         # HOME (launcher cache), PATH (wasmtime, cc) from the shell env; the declared env overrides it (Bazel 7+
-        # --incompatible_merge_fixed_and_default_shell_env) and is the only env in the key.
+        # --incompatible_merge_fixed_and_default_shell_env); no env enters the key (:env {}).
         use_default_shell_env = True,
         mnemonic = "VsLibrary",
         progress_message = "VS leg %{label}",

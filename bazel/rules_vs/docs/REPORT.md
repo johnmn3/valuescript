@@ -1,5 +1,51 @@
 # W3-C PREP — rules_vs core — REPORT
 
+## Update 2026-11-29 ~11:45 ET — WAVE 3 (John 11:24 ET "wave 3 is ready for impl"; Coordinator 11:45 AM ET)
+
+**Gate (IMPL-PLAN §5, W3-C row):** "Miniature's VS leg builds under Bazel; worker reuse proven (second build = worker
+hit, no session restart); key-equality proof: engine A, engine B, and the generator's key table produce identical action
+keys for every miniature target." — **NOT DONE**: the three-way equality passes on the box with engine A EMULATED (the
+worker fed vs_library's exact requests); the Bazel half needs the venue (JOB W3C-2), and the venue's Bazel install (W3-A)
+is still queued.
+
+**Base.** Integration moved e26387fb → **9f2bdd2a26** (Wave 2: W2-A CAS, W2-B engine, W2-C session + REPL build). Merged
+into the lane branch (merge commit, not a rebase: the branch was already pushed and is never force-pushed).
+
+**Key-input map — converged, re-derived from the tree (not from lane reports).** Engine B as landed
+(src/vs/toolchain/repl_build.vs + src/vs/build_engine.vs key-inputs @9f2bdd2a) keys a VS-leg unit as
+`{:rule :vs.build/vs-leg-1 :tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"} :cmd ["vs-leg" <project-relative src>]
+:env {} :inputs <direct dep unit digests + own> :sister :vs :unit :ns :grant nil}`, unit digest
+`bk/unit-digest {:unit :ns :sister :vs :records [] :srcs [bytes-digest <source>]}`. rules_vs now builds exactly that map
+(rvs.spec-keys/vs-leg-key-input, used by worker.vs and gen_keys.vs). Open questions answered by convergence: Q1 :unit =
+kind keyword; Q2 :rule = one versioned keyword; Q3 :inputs = direct deps + own; Q5 :cmd = ["vs-leg" path] with the
+PROJECT-relative path (Bazel: the source's path in the main repo; the worker's `--project-root` strips a prefix in box
+emulation); Q6 :tool = the leg definition, not the executor's bytes (worker.vs's digest moved to the manifest's
+`:executor`, a semantic change bumps vs-leg-1 in both engines); Q8 :env {} (VS_ENGINE is an executor setting), :grant nil,
+:sister :vs. The prep-era spec choices (DESIGN §6) are superseded.
+
+**The three columns** (box, VS_ENGINE=wasmtime, wasmtime 45.0.1, tree = lane branch on 9f2bdd2a; evidence/w3/):
+- engine B — `tools/engine_b_keys.vs`: runs vs.toolchain.repl-build open!/build! (:exec :read, fresh tier-2 CAS) over
+  test-fixtures/build/mini and reads the engine's own action-log keys. 3 units, 3 built, 100 s. (engine-b-run.log)
+- generator — `tools/gen_keys.vs`: W1-C build-gen's model of the miniature (the targets W3-B's build-starlark renders)
+  keyed directly with build-keys, no engine graph. 3 VS targets, 64 s. SEAM: W3-B emits no key table at 332cde5f.
+- engine A — worker.vs fed the 3 requests vs_library sends (emulate_rule.vs over build/targets.edn), then the same 3 again:
+  6 responses, ONE pid 310242 (starttime 12400196 after every response), stamp vs-worker@115890493 req#1..6, exit 0.
+  (worker-run.log)
+- harness (`harness-real.log`): `targets 3 · present [spec engine-a engine-b generator] · equal 3 · differ 0 ·
+  three-way PROVEN`, exit 0 — mini.app 4df24fa7…, mini.core 685f3ee9…, mini.unused afce5592…. Negative
+  (`harness-doctored.log`, generator's mini.core key doctored): `differ 1 · three-way OWED`, exit 1.
+
+**The miniature as a Bazel workspace** — `examples/miniature/`: `src` → `../../../../test-fixtures/build/mini/src`
+(symlink, one copy of the sources), `bazel/gen/` = W3-B's build-starlark output for the miniature, verbatim (run from
+claude/bazel-w3-starlark @332cde5f's two files in an untracked scratch dir, 94 s; gen.manifest kept; buildifier would
+reorder its attrs — left verbatim so W3-B's --check stays FRESH), root BUILD exports the three sources, `build/targets.edn`
+= build-gen's rendering. `vs_library` maps a `bazel/gen/<pkg>` label back to the generator's `//<pkg>:<name>`.
+
+**rules_java:** no pin on integration @9f2bdd2a or any W3 branch (git grep) — 8.6.1 placeholder kept.
+**JOB W3C-1** never ran (no venue Bazel yet; nothing under evidence/venue on any branch, no reply). Superseded by **W3C-2**
+(the gate job, JOB-REQUESTS.md). The old examples/mini fixture keeps the @deps bridge; its proto-era emu keys predate the
+convergence and are history.
+
 ## Update 2026-11-29 ~07:35 ET — monorepo layout (John, 07:22 ET: "I don't want a separate repo… monorepo")
 
 **Layout chosen.** rules_vs is a top-level package dir `bazel/rules_vs/` in johnmn3/valuescript (lane branch

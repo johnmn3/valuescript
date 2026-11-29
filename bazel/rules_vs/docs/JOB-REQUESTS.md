@@ -39,9 +39,50 @@ To: Toby. Lane: W3-C (rules_vs core). One heavy leg.
 
 ---
 
-## JOB REQUEST W3C-2 (after the hold; only if W2-C has not already staged it) — THE SESSION as the worker backend
+## JOB REQUEST W3C-2 — THE WAVE-3 W3-C GATE on the venue: the miniature under host Bazel, worker reuse across builds, second build all hits, three-way key equality (supersedes W3C-1: if W3C-1 has not run, skip it)
+
+To: Toby. Lane: W3-C (rules_vs core). One heavy leg. Needs W3-A's venue Bazel install first (queued per the 11:45 AM ET reply).
+
+1. **What runs** (`<R>` = the venue checkout of the staged sha; every path below is inside `<R>`):
+   ```
+   cd <R> && export VS_ENGINE=wasmtime && E=bazel/rules_vs/docs/evidence/venue-w3 && mkdir -p $E
+   bin/vs run bazel/rules_vs/tools/key_harness.vs --check            # warm-up: builds term/hosts/c/vs-embed BEFORE Bazel hashes the tree
+   cd bazel/rules_vs/examples/miniature
+   F="--action_env=HOME --action_env=PATH --strategy=VsLibrary=worker --output_groups=+vs_keys,+vs_units"
+   bazel build $F --worker_verbose --worker_max_instances=VsLibrary=1 --worker_max_multiplex_instances=VsLibrary=1 \
+     --execution_log_json_file=../../docs/evidence/venue-w3/exec1a.json //bazel/gen/src/mini:mini.core 2>&1 | tee ../../docs/evidence/venue-w3/build1a.log
+   bazel build $F --worker_verbose --worker_max_instances=VsLibrary=1 --worker_max_multiplex_instances=VsLibrary=1 \
+     --execution_log_json_file=../../docs/evidence/venue-w3/exec1b.json //bazel/gen/... 2>&1 | tee ../../docs/evidence/venue-w3/build1b.log
+   bazel build $F --execution_log_json_file=../../docs/evidence/venue-w3/exec2.json //bazel/gen/... 2>&1 | tee ../../docs/evidence/venue-w3/build2.log
+   ls -la "$(bazel info output_base)/bazel-workers/" > ../../docs/evidence/venue-w3/workers.txt
+   cp -rL bazel-bin/bazel/gen ../../docs/evidence/venue-w3/bin
+   cd <R>
+   bin/vs run bazel/rules_vs/tools/engine_b_keys.vs test-fixtures/build/mini w3c-cas $E/engine-b.edn 2>&1 | tee $E/engine-b.log
+   bin/vs run bazel/rules_vs/tools/gen_keys.vs test-fixtures/build/mini $E/generator.edn 2>&1 | tee $E/generator.log
+   bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/examples/miniature/build/targets.edn test-fixtures/build/mini \
+     bazel/rules_vs/tools/worker.vs engine-a=$E/bin engine-b=$E/engine-b.edn generator=$E/generator.edn 2>&1 | tee $E/harness.log
+   ```
+   (`w3c-cas/` is engine B's scratch tier-2 CAS: do not commit it.)
+2. **Staged from**: johnmn3/valuescript, branch `bazel-grok/compiled-hosts-rules-vs`, the full sha given in the mailbox
+   filing (ls-remote verified at filing).
+3. **Needs**: W3-A's venue: Bazelisk + Bazel 8.x on PATH, output base on the big disk; 2+ cores, 4 GB; network at
+   fetch (rules_java 8.6.1 — placeholder, no pin exists on integration or any W3 branch; W3-A may substitute its venue
+   pin); on PATH: wasmtime 45.0.1, gcc, node, git. Expected 10–20 min (the `@vs//:vs_tree` glob hashes ~100k files once;
+   the worker's first VS compile ~1–2 min; engine B ~100 s, generator ~65 s, harness ~40 s as measured on the box).
+4. **Outputs** (committed back to the lane branch under `bazel/rules_vs/docs/evidence/venue-w3/`), and what passes:
+   - build1a.log: 1 `VsLibrary` action (mini.core), `vs-worker@<stamp> req#1`; build1b.log: 2 `VsLibrary` actions
+     (mini.unused, mini.app) answered by the SAME `vs-worker@<stamp>` as req#2, req#3 — worker reuse across two
+     builds, no session restart (workers.txt: one VsLibrary worker log).
+   - build2.log + exec2.json: 0 actions executed — second build all hits.
+   - harness.log: `three-way PROVEN`, exit 0 — engine A (Bazel's own `.vs.key.edn` outputs) = engine B (W2-B/W2-C
+     engine's action log) = the generator key table, for mini.app 4df24fa7…, mini.core 685f3ee9…, mini.unused
+     afce5592… (the box values; the venue must reproduce them byte-for-byte).
+
+---
+
+## JOB REQUEST W3C-3 (draft, unfiled) — THE SESSION as the worker backend
 
 Purpose: host worker.vs's action in `session-start.vs serve` (IMPL-PLAN §3.5 "the fast-loop session is the
 worker"). Needs the dev image: `vs build --dev-image <work>` (a `:redef` link; the tree's own price line says
-618 s on a 4-core box). Draft held until W2-C names its session seam for engine B, so the worker and engine B
+618 s on a 4-core box). Held until W2-C names its session seam for engine B, so the worker and engine B
 share one backend rather than two. No command is drafted yet on purpose: the seam is W2-C's to name.

@@ -5,14 +5,8 @@
    and supplies the vs_library input maps (vs-leg-unit-input, vs-leg-key-input) both columns hash. Its canonical
    EDN is NOT the contract (W1-B's is).
 
-   Choices this stand-in makes where §3.3's text leaves a gap (each is a QUESTION for W1-B, see DESIGN.md §6):
-     Q1 :unit in the action key has no value in §3.3 (`:sister <configuration> :unit :grant ...`): taken as
-        :unit <unit kind keyword>.
-     Q2 :rule <kw+version> taken as a vector [rule-kw version-string].
-     Q3 :inputs <sorted unit digests> taken as the target's own unit digest + its DIRECT deps' unit digests.
-     Q4 a namespace with no records (W0-B: new namespaces carry none) digests with :records [].
-     Q5 :cmd is the LOGICAL argv (path-free), :grant facets are symbolic (:inputs/:outputs), so engine A's
-        bazel-out paths and engine B's session paths cannot split the key."
+   The prep-era Q1-Q8 stand-in choices (DESIGN.md §6) are SUPERSEDED (2026-11-29, Wave 3): the VS-leg input maps
+   below are converged on engine B as landed on integration @9f2bdd2a (see the block comment above vs-leg-key-input)."
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.sha256 :as h]))
@@ -68,32 +62,40 @@
 
 ;; ---- the vs_library VS-leg action, as both the worker (engine A prototype) and the harness key it ----
 
-(def rule-id [:vs_library "0.0.1-prep"])
-(def tool-id "@rules_vs//tools:worker.vs")
-(def leg-sister {:id :vs :platform :wasm32-wasi})
-(def declared-env {"VS_ENGINE" "wasmtime"})
-(def compile-grant {:caps #{} :facets {:fs {:read :inputs :write :outputs}}})
+;; ── the VS-leg key-input map, CONVERGED on what landed on integration (Wave 2, @9f2bdd2a) ───────────────────────
+;; Re-derived from the tree, not from a lane report: src/vs/toolchain/repl_build.vs (W2-C, engine B's project build)
+;; sets every VS-leg unit's action fields to {:rule :vs.build/vs-leg-1 :tool {:id "vs.toolchain.repl-build" :digest
+;; "vs-leg-1"} :cmd ["vs-leg" <project-relative src path>] :env {} :grant nil}; src/vs/build_engine.vs (W2-B)
+;; key-inputs adds :inputs <direct dep unit digests + the unit's own> :sister :vs :unit <kind>; the unit digest is
+;; bk/unit-digest {:unit :ns :sister :vs :records [] :srcs [bytes-digest <source bytes>]} (repl-build/unit-digest).
+;; That answers the lane's open questions by convergence, not by choice:
+;;   Q1 :unit = the unit kind keyword (:ns).          Q2 :rule = one keyword, version in its name (:vs.build/vs-leg-1).
+;;   Q3 :inputs = DIRECT deps' unit digests + own (bk sorts them).
+;;   Q5 :cmd = ["vs-leg" <src path relative to the project root>] (Bazel: the source's short_path).
+;;   Q6 :tool = the VS-leg action definition {:id "vs.toolchain.repl-build" :digest "vs-leg-1"}, NOT the executor's
+;;      digest: engine A's worker and engine B's REPL build are two executors of one action, so the executor's
+;;      bytes cannot enter the key (a semantic change to the leg bumps vs-leg-1 → vs-leg-2 in both).
+;;   Q8 :env {} (the declared VS_ENGINE is an executor setting, not key input), :grant nil, :sister :vs (a keyword).
 
-(defn logical-cmd [label ns unit]
-  ["vs_library" "--leg" "vs" "--label" label "--ns" (str ns) "--unit" (name unit)])
+(def rule :vs.build/vs-leg-1)
+(def tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"})
 
 (defn vs-leg-unit-input
-  "the §3.3 unit input of a VS-leg ns unit (no records: W0-B, Q4)"
+  "the §3.3 unit input of a VS-leg ns unit (no records: W0-B, Q4) — repl-build/unit-digest's map"
   [unit src-digests]
   {:unit unit :sister :vs :records [] :srcs src-digests})
 
 (defn vs-leg-key-input
-  "the §3.3 action-key input of a vs_library VS-leg action (the stand-in's Q1-Q8 choices). The SAME map is
-   hashed by this file's spec functions (the :spec column) and by vs.toolchain.build-keys (engine A, worker.vs)."
-  [{:keys [label ns unit tool-digest own-unit dep-units]}]
-  {:rule rule-id
-               :tool {:id tool-id :digest tool-digest}
-               :cmd (logical-cmd label ns unit)
-               :env declared-env
-               :inputs (vec (cons own-unit dep-units))
-               :sister leg-sister
-               :unit unit
-               :grant compile-grant})
+  "the §3.3 action-key input of a VS-leg action — engine B's key-inputs over repl-build's action fields"
+  [{:keys [unit src-path own-unit dep-units]}]
+  {:rule rule
+   :tool tool
+   :cmd ["vs-leg" src-path]
+   :env {}
+   :inputs (vec (concat dep-units [own-unit]))
+   :sister :vs
+   :unit unit
+   :grant nil})
 
 (defn vs-leg-unit [unit src-digests] (unit-digest (vs-leg-unit-input unit src-digests)))
 

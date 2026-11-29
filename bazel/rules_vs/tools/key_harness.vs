@@ -26,9 +26,9 @@
                       {} targets)]
     (reduce (fn [m tg]
               (assoc m (:label tg)
-                     (k/vs-leg-key {:label (:label tg) :ns (str (:ns tg)) :unit (:unit tg) :tool-digest tool-d
+                     (k/vs-leg-key {:unit (:unit tg) :src-path (first (:srcs tg))
                                     :own-unit (get units (:label tg))
-                                    :dep-units (mapv #(get units %) (:deps tg))})))
+                                    :dep-units (vec (keep #(get units %) (:deps tg)))})))
             {} targets)))
 
 (defn- read-source [targets spec]
@@ -62,7 +62,7 @@
       rest-args (drop 3 args)
       emit (second (drop-while #(not= % "--emit-spec") rest-args))
       specs (remove #(or (= % "--emit-spec") (= % emit)) rest-args)
-      targets (t/read-targets targets-p)
+      targets (filterv (fn [tg] (some #(= % :vs) (:sisters tg))) (t/read-targets targets-p))
       tool-d (k/sha (slurp tool))
       spec-a (spec-table targets prefix tool-d)
       spec-b (spec-table (reverse targets) prefix tool-d)

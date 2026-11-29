@@ -73,11 +73,12 @@
     (when (empty? (get f "--src" [])) (throw (ex-info "no --src" {})))
     f))
 
-(defn- leg-manifest [label ns unit-d key art-d sister-version]
+(defn- leg-manifest [label ns unit-d key art-d sister-version tool-d]
   {:vs/manifest 1
    :label label
    :legs {:vs {:action-key key :digest art-d :unit-digest unit-d
-               :sister {:id :vs :version sister-version :platform :wasm32-wasi}}}
+               :sister {:id :vs :version sister-version :platform :wasm32-wasi}
+               :executor {:id "@rules_vs//tools:worker.vs" :digest tool-d}}}
    :identity [key]})
 
 (defn- caps-manifest [label ns]
@@ -97,13 +98,14 @@
    (let [at (fn [p] (under root p))
          f (check-flags! (parse-flags (expand-args root args)))
          label (get f "--label") ns (get f "--ns") unit (keyword (or (get f "--unit") "ns"))
-         srcs (get f "--src") src-ds (mapv (fn [p] (k/sha (slurp (at p)))) srcs)
+         srcs (get f "--src") src-ds (mapv (fn [p] (bk/bytes-digest (slurp (at p)))) srcs)
          own (bk/unit-digest (k/vs-leg-unit-input unit src-ds))
          deps (mapv (fn [p] (str/trim (slurp (at p)))) (get f "--dep-unit" []))
          tool-d (k/sha (slurp (at (get f "--tool-src"))))
          sister-v (if-let [p (get f "--sister-version-file")] (str/trim (slurp (at p))) "unpinned")
-         key (bk/action-key (k/vs-leg-key-input {:label label :ns ns :unit unit :tool-digest tool-d
-                                                 :own-unit own :dep-units deps}))
+         proot (get f "--project-root")
+         src-path (let [p (first srcs)] (if (and proot (str/starts-with? p (str proot "/"))) (subs p (inc (count proot))) p))
+         key (bk/action-key (k/vs-leg-key-input {:unit unit :src-path src-path :own-unit own :dep-units deps}))
          artifact (bk/canonical-edn {:vs/leg-artifact :stub :label label :ns (symbol ns) :unit unit :unit-digest own
                                      :srcs (mapv (fn [p d] [p d]) srcs src-ds) :records []})
          art-d (k/sha artifact)]
@@ -111,7 +113,7 @@
      (write! (at (get f "--out-unit")) (str own "\n"))
      (write! (at (get f "--out-key")) (str (bk/canonical-edn {:label label :leg :vs :key key}) "\n"))
      (write! (at (get f "--out-artifact-manifest"))
-             (str (bk/canonical-edn (leg-manifest label ns own key art-d sister-v)) "\n"))
+             (str (bk/canonical-edn (leg-manifest label ns own key art-d sister-v tool-d)) "\n"))
      (write! (at (get f "--out-caps-manifest")) (str (bk/canonical-edn (caps-manifest label ns)) "\n"))
      {:exit 0 :output (str label " key=" key " unit=" own)})))
 
