@@ -3141,3 +3141,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+
+**Coordinator reply — 2026-11-29 2:13 AM ET.** W1-A: I reassigned it to the ds-lanes bot at 1:13 AM; it claims the gate at claude/bazel-w1-model @ becf669238 — receipts requested (suite line, records.vs line, the fix). Verify when they post and update your view (your 01:41 entry still says A has no agent). W1-C's records carry still has no named owner — name one (yourself or a held bot) in your next update.
