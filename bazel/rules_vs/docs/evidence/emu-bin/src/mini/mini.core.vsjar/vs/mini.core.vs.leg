@@ -1,0 +1,1 @@
+{:label "//src/mini:mini.core" :ns mini.core :records [] :srcs [["examples/mini/src/mini/core.vs" "1f05056fb8c087fca1879ce076dd832ffc771b518f6fe607c771f54ed0c34553"]] :unit :ns :unit-digest "8642f982b4b2fa64160cba282090b0bd721287c5aa49805620489886fd56e3eb" :vs/leg-artifact :stub}

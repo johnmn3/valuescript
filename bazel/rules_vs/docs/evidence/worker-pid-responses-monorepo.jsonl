@@ -1,0 +1,8 @@
+{"exitCode":0,"output":"vs-worker@114674987 req#1 //src/mini/deep:mini.deep.sub key=25b2d7209c93b01ca7c1e393301e80a7a9e8027c53619a20e5b400fdb5fa6f7b unit=384310daf668c04c4256bdfccfcf00f45afa24eabc92b5a2d43423188e2cc7e3","requestId":1}
+{"exitCode":0,"output":"vs-worker@114674987 req#2 //src/mini:mini.util key=d0b4f7789afe67ba8cb4b2ff4c7917b297aa97abcb49aa3df388d020b9c4fd28 unit=d6348d0dc0ebb069875c382c23371f5343d98fc2c531032a50fa6cd1dcdd87d8","requestId":2}
+{"exitCode":0,"output":"vs-worker@114674987 req#3 //src/mini:mini.core key=fd7f6c982126ca275c1d1203029d680825e8673efdd598e6fd1c956ddb83db3a unit=8642f982b4b2fa64160cba282090b0bd721287c5aa49805620489886fd56e3eb","requestId":3}
+{"exitCode":0,"output":"vs-worker@114674987 req#4 //src/app:app.main key=d2b27dd6378a71094ce0569bd69bffc09df178ef1c74c735dd829caa728049e8 unit=387cc2b7381771c401753e20f81eaa679f611ad9b4ada42bbabfd000b7d82697","requestId":4}
+{"exitCode":0,"output":"vs-worker@114674987 req#5 //src/mini:mini.feat key=1f73c3909244ec32564485c4f7a44f431b7ff73531008ddf08c937b76e993eb4 unit=79950a967d095dd069ee48c4bef6bc6c257020832780adbec1cfb66cfc21a240","requestId":5}
+{"exitCode":1,"output":"vs-worker@114674987 req#6 ERROR bad WorkRequest JSON: JSON: unexpected token at position 0","requestId":0}
+{"exitCode":0,"output":"vs-worker@114674987 req#7 //src/mini/deep:mini.deep.sub key=25b2d7209c93b01ca7c1e393301e80a7a9e8027c53619a20e5b400fdb5fa6f7b unit=384310daf668c04c4256bdfccfcf00f45afa24eabc92b5a2d43423188e2cc7e3","requestId":7}
+{"exitCode":1,"output":"vs-worker@114674987 req#8 ERROR missing flags [\"--label\"]","requestId":8}
