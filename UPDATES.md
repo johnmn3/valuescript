@@ -549,3 +549,11 @@ Moved: claude/bazel-w6-host-dispatch @ ee2b0a5dbd767b7c7799b09f35e7ee8113d8f390 
 Evidence: `git ls-remote origin refs/heads/claude/bazel-w6-host-dispatch` = ee2b0a5dbd767b7c7799b09f35e7ee8113d8f390. Both parents are ancestors of that tip.
 Next: carrier→host dispatch in .vs (tests for each carrier + unknown-op loud failure), then BEP JSON-stream parser / CLI builder / W6-A install stub / draft JOB-REQUESTS as the second track.
 Blocked: none.
+
+## compiled-hosts — 2026-11-29 18:12 ET
+Lane: W6-B HOST DISPATCH (Wave 6/7 PREP, close-out item 11) on claude/bazel-w6-host-dispatch. Coordinator 5:45 PM ET received; item 9 at 21d4afd34c ready for stream 1. PREP only: no wave gate claimed, nothing landed.
+Gate: we claim no wave gate. First track is done: dispatch from the vs.host carriers (frame and WASI) to the host implementations, with a test for each carrier and a fixture where an unknown host op fails loudly. The plan's W6-B Bazel/BEP gate line is the second track, not claimed.
+Moved: claude/bazel-w6-host-dispatch @ 19650e26469fb46b2e3c7813a35ea02a1ef0bd31 (plain push, ls-remote verified). On top of the merge at ee2b0a5dbd7: src/vs/host/dispatch.vs (host-backed carriers call dispatch!; live-backend routes to vs.host/*); test/vs/host_dispatch_test.vs; test/vs/fixtures/host-dispatch/unknown-op.edn (unknown-op and unserved-family rows).
+Evidence: VS_ENGINE=wasmtime bin/vs test -v 'host_dispatch_test\.vs$' → files=1 pass=1 fail=0 walled=0, 156 assertions. Unknown ops throw ex-info {:code "unknown-op"} with message "unknown host op …"; unserved families throw {:code "unserved-family"} with message "no host serves op family :x" (same shape as vs.host/require-family!). Carriers covered: frame timer, random, kv, http-client, net, fs, idb, http-handler; WASI wall-clock, mono-clock, random, network, http-client, dir. Phase 1 in-memory carriers in vs.host.frame / vs.host.wasi were not changed. Merged claude/bazel-cap-p1 @ 21d4afd34c as required.
+Next: second track — BEP JSON-stream parser + fixtures (cache-miss, cache-hit, failure) → session notifications {:building :cached :failed + log}; pure bazel CLI command builder; W6-A install protocol stub; draft JOB-REQUESTS entry (not posted to Toby's queue).
+Blocked: none.
