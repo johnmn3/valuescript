@@ -1,8 +1,8 @@
 # W4-C (Go + jank rules) — JOB REQUESTs (format: toby/bazel-plan docs/bazel-plan/JOB-QUEUE.md)
 
 Receipt requests only: every gate below already runs on the box off-Bazel (see the lane's REPORT.md); the venue
-numbers fold in when they come back. Staged from johnmn3/valuescript branch `claude/bazel-w4c-go-jank` @ `c3606e2cc949bee280d2b2fc834f7134f7b22b37`
-(RE-FILED 2026-11-29 17:41 ET at the lane tip after the integration merge ae99ee3df7 → c3606e2cc949bee280d2b2fc834f7134f7b22b37, ls-remote verified; supersedes the 2c8fa5d1a3 staging — receipt requests, Toby runs them per the Coordinator's 5:45 PM ET reply)
+numbers fold in when they come back. Staged from johnmn3/valuescript branch `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`
+(FOLLOW-UP FILING 18:04 ET at c037da7de03c0f4915e92bb60dfc946c4fb30c46 — the lane tip after the vocabulary corrections 3c163e7d3a and the lane REPORT c037da7de0; first re-filing 2026-11-29 17:41 ET at c3606e2cc949bee280d2b2fc834f7134f7b22b37 (e787705b35) after the integration merge ae99ee3df7. ls-remote verified; supersedes the 2c8fa5d1a3 staging — receipt requests, Toby runs them per the Coordinator's 5:45 PM ET reply)
 (ls-remote verified at filing). `<R>` = the venue checkout of that sha. One heavy leg at a time, in the order
 W4C-A, W4C-D, W4C-E, W4C-E2. Venue: W3-A's (Bazelisk + Bazel 8.x, output base on the big disk), the W3C-2 precedent.
 
@@ -31,7 +31,7 @@ runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on 
    cp -L bazel-bin/minihttp.caps.edn bazel-bin/miniprobe.caps.edn bazel-bin/miniprobe.proof.edn bazel-bin/execer.caps.edn $E/
    cp -rL bazel-bin/minihttp.legjar bazel-bin/miniprobe.legjar $E/
    ```
-2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c3606e2cc949bee280d2b2fc834f7134f7b22b37`.
+2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
 3. **Needs**: the common needs above; ~10–20 min first build (rules_go SDK fetch, @vs tree hash, VS tool compiles ~30 s each).
 4. **Outputs** (committed back to `claude/bazel-w4c-go-jank` under `bazel/rules_vs/docs/evidence/venue-w4c/`):
    glj.sha256 (expect c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd; a different value means the
@@ -47,7 +47,7 @@ runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on 
    ```
    cd <R> && export VS_ENGINE=wasmtime && E=$PWD/bazel/rules_vs/docs/evidence/venue-w4c/twice && mkdir -p $E/a $E/b
    CAS=$HOME/.cache/vs-build
-   rm -rf /tmp/w4c-twice-b && git worktree add --detach /tmp/w4c-twice-b c3606e2cc949bee280d2b2fc834f7134f7b22b37
+   rm -rf /tmp/w4c-twice-b && git worktree add --detach /tmp/w4c-twice-b c037da7de03c0f4915e92bb60dfc946c4fb30c46
    F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=native_records,modules"
    (cd bazel/rules_vs/examples/w4c && bazel --output_base=$HOME/.cache/w4c-ob-a build $F //:minihttp //:miniprobe 2>&1 | tee $E/a/build.log \
      && cp -L $(bazel --output_base=$HOME/.cache/w4c-ob-a cquery $F --output=files //:minihttp //:miniprobe 2>/dev/null) $E/a/)
@@ -57,7 +57,7 @@ runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on 
    bin/vs run toolchain/check-build-twice.vs $(for f in $(ls $E/a | grep -v build.log); do echo $E/a/$f $E/b/$f; done) 2>&1 | tee $E/check-build-twice.log
    git worktree remove --force /tmp/w4c-twice-b
    ```
-2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c3606e2cc949bee280d2b2fc834f7134f7b22b37`.
+2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
 3. **Needs**: the common needs; two output bases (~2× W4C-A's disk); ~20–30 min (two cold builds).
 4. **Outputs** under `bazel/rules_vs/docs/evidence/venue-w4c/twice/`: a/ and b/ (the export data + wasip1 module of each
    build), build logs, files.txt, check-build-twice.log. Expected: `check-build-twice: PASS 2/2 equal · tier 3 admitted`
@@ -81,7 +81,7 @@ runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on 
    bazel query 'kind(".*_leg|GlojureTags", deps(//:jank_declared_ok))' > $E/jank-no-tagger.txt 2>&1 || true
    bazel aquery 'mnemonic("GlojureTags", deps(//:jank_declared_ok))' >> $E/jank-no-tagger.txt 2>&1 || true
    ```
-2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c3606e2cc949bee280d2b2fc834f7134f7b22b37`.
+2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
 3. **Needs**: the common needs (the wasi-sdk-24 tarball is fetched by sha256 c6c38aab…, ~119 MB); ~10 min.
 4. **Outputs** under `bazel/rules_vs/docs/evidence/venue-w4c/`: build-e-ok.log, the module + declared + proof EDN,
    build-e-over.log, jank-no-tagger.txt. Expected (box, off-Bazel, same clang): declared_ok proof `:over []`, proven 7 ⊆
@@ -118,7 +118,7 @@ sha256 61a367e9127021db8561ef214b8bb1ee70b2d5db42fadd4917b2f976d1bfe890, `wasmti
    wasmtime run -W exceptions=y $E/jank_src_hello.wasm > $E/run-hello.log 2>&1; echo "exit $?" >> $E/run-hello.log
    bazel build $F //:jank_src_over_import > $E/build-e2-over.log 2>&1; echo "exit $?" >> $E/build-e2-over.log
    ```
-2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c3606e2cc949bee280d2b2fc834f7134f7b22b37`.
+2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
 3. **Needs**: the common needs + binaryen version_120 tarball (fetched by sha256 ddb097af…, ~96 MB) + the jank deb
    (72.6 MB, CAS-staged) + host libstdc++ dev headers for jank's bundled clang (Ubuntu: libstdc++-14-dev); ~10 min.
 4. **Outputs** under `bazel/rules_vs/docs/evidence/venue-w4c/jank-src-venue/`. Expected: run-hello.log "jank on wasm: 42"
