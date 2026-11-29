@@ -26,6 +26,21 @@
   (swap! ev/globals assoc (str "user/" nm) f)
   (swap! ev/host-names conj nm))
 
+;; session-run!'s evaluator: a FRESH REPL session a run (a run is one session, as a session-start exec is), each request
+;; evaluated by vs.repl.session/eval-input; its rows one a result, "R <printed>" or "E <error>". The calling input's
+;; context (vs.repl.eval/ctx, which eval-input resets) is restored when the run ends.
+(defn- session-exec []
+  (let [bs (atom (rs/new-session))]
+    (fn [op payload]
+      (let [saved @ev/ctx
+            [s2 results] (rs/eval-input @bs "build-session" payload (fn [_] nil))]
+        (reset! bs s2)
+        (reset! ev/ctx saved)
+        (mapv (fn [r] (if (:error r) (str "E " (:error r)) (str "R " (:printed r)))) results)))))
+
+(swap! ev/globals assoc "user/session-run!"
+       (fn [script opts] (rb/session-run! script (assoc opts :exec (or (:exec opts) (session-exec))))))
+
 (def session (atom (rs/new-session)))
 
 (defn run-input [text]

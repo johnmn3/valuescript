@@ -24,7 +24,8 @@
             [vs.toolchain.build-cas :as cas]
             [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-gen :as gen]
-            [vs.toolchain.session :as s]))
+            [vs.toolchain.session :as s]
+            [vs.toolchain.session-hook :as hook]))
 
 (def rule :vs.build/vs-leg-1)
 (def tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"})
@@ -142,6 +143,47 @@
   []
   (mapv short-row (or (:log (:graph (need))) [])))
 
+;; ── THE SESSION script, driven from the REPL through the toolchain-side hook (vs.toolchain.session-hook) ─────────
+
+(defn session-requests
+  "a session script as session-start exec spells it -> its requests: [:forms <path>] one [\"eval\" <form>] a top-level
+   form of the file (session-start's split: s/split-forms-text over universal newlines), [:eval <text>] one [\"eval\" <text>]"
+  [script]
+  (vec (mapcat (fn [[op x]]
+                 (if (= op :forms)
+                   (mapv (fn [f] ["eval" f]) (s/split-forms-text (s/universal-newlines (str (or (cas/read-file x) "")))))
+                   [["eval" x]]))
+               script)))
+
+(def session-evaluator
+  "the :builder-digest the REPL's session actions are keyed by: the evaluator that answers them (the REPL's, not the
+   builder guest's image)"
+  "vs.repl.session/eval-input-1")
+
+(defn session-run!
+  "one scripted session over engine B, from the REPL, through the toolchain-side hook exactly as toolchain/session-start.vs
+   drives it (hook/plan! → hook/lookups → the request → hook/done!): opts :cas <tier-2 root> :remote <tier-3 dir>
+   :project <root whose build-gen labels name the units> :exec (fn [op payload] -> the request's rows), the evaluator
+   (toolchain/build-repl.vs passes a fresh REPL session a run). -> {:requests n :actions <log rows, keys 12> :summary
+   <hook/summary> :keys <sha-12 of the full key sequence>}"
+  [script opts]
+  (let [ex (or (:exec opts) (throw (ex-info "session-run!: no :exec (the evaluator)" {})))
+        h (hook/open {:on true :cas-root (or (:cas opts) (cas/default-root)) :remote (:remote opts)
+                      :builder-digest session-evaluator :labels (hook/project-labels (:project opts))})
+        reqs (session-requests script)]
+    (doseq [[op payload] reqs]
+      (let [looked (hook/lookups h (hook/plan! h op payload))
+            t0 (now)
+            rows (ex op payload)]
+        (hook/done! h looked rows (- (now) t0))))
+    (let [log (:log @(:engine h))]
+      (swap! state assoc :session h)
+      {:requests (count reqs)
+       :actions (mapv short-row log)
+       :summary (hook/summary h)
+       :keys (subs (cas/digest (apply str (map :key log))) 0 12)})))
+
 (def repl-fns
-  "the REPL's build vocabulary: name → fn, installed by toolchain/build-repl.vs"
-  {"open!" open! "build!" build! "plan" plan "action-log" action-log "cache-status" cache-status})
+  "the REPL's build vocabulary: name → fn, installed by toolchain/build-repl.vs (which gives session-run! its evaluator)"
+  {"open!" open! "build!" build! "plan" plan "action-log" action-log "cache-status" cache-status
+   "session-run!" session-run! "session-requests" session-requests})

@@ -60,4 +60,25 @@
     (testing "an empty tier 2 over tier 3 = the first CAS: all tier-3 hits"
       (rb/open! proj {:cas c2 :remote c1})
       (is (= {:actions 3 :built 0 :hit 3 :t1 0 :t2 0 :t3 3} (:summary (rb/build!)))))
+    (testing "THE SESSION script through the toolchain-side hook: 7 built, then 7 tier-2 hits, then 7 tier-3 hits, same keys"
+      (spit (str proj "/src/mini/core.cljc") (slurp "/test-fixtures/build/mini/src/mini/core.cljc"))
+      (let [script [[:forms (str proj "/src/mini/core.cljc")] [:forms (str proj "/src/mini/app.vs")]
+                    [:eval "(ns mini.core)"] [:eval "(defn stamp [] :mini.core/edited)"] [:eval "(ns mini.app)"] [:eval "(go)"]]
+            ex (fn [op payload] [(str "R " (count payload))])
+            s1 (str root "/s1") s3 (str root "/s3")
+            r1 (rb/session-run! script {:cas s1 :project proj :exec ex})
+            r2 (rb/session-run! script {:cas s1 :project proj :exec ex})
+            r3 (rb/session-run! script {:cas s3 :remote s1 :project proj :exec ex})]
+        (is (= 8 (:requests r1)))
+        (is (= [core core app app core app app] (labels r1)))
+        (is (= {:actions 7 :built 7 :hit 0 :diverged 0 :t1 0 :t2 0 :t3 0} (:summary r1)))
+        (is (= {:actions 7 :built 0 :hit 7 :diverged 0 :t1 0 :t2 7 :t3 0} (:summary r2)))
+        (is (= {:actions 7 :built 0 :hit 7 :diverged 0 :t1 0 :t2 0 :t3 7} (:summary r3)))
+        (is (= (:keys r1) (:keys r2) (:keys r3)))
+        (is (= (mapv :key (:actions r1)) (mapv :key (:actions r3))))))
+    (testing "a session answer that moved is :diverged, never a hit"
+      (let [script [[:eval "(ns mini.core)"] [:eval "(defn stamp [] 1)"]]
+            s4 (str root "/s4")]
+        (rb/session-run! script {:cas s4 :project proj :exec (fn [_ p] ["R a"])})
+        (is (= 2 (:diverged (:summary (rb/session-run! script {:cas s4 :project proj :exec (fn [_ p] ["R b"])})))))))
     (rm-rf! root)))
