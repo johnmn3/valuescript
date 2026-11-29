@@ -27,11 +27,13 @@
    branch does not merge or edit W2-C sources; the hook is not required here.
 
    The EXPECTED keys are the published W2-B engine keys for this graph
-   (mini.core 04ffeab2…, mini.app 54dd4395…). New namespace: no records."
+   (mini.core 54dd4395…, mini.app 82f95ed6… since W2-C's D2 correction: the unit's own digest is in :inputs; the pinned
+   04ffeab2… / 54dd4395… keyed mini.core identically for every digest it could have). New namespace: no records."
   {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
-            [vs.toolchain.build-cas :as cas]))
+            [vs.toolchain.build-cas :as cas]
+            [vs.toolchain.repl-build :as rb]))
 
 (def session-path "test/vs/build/miniature-session.edn")
 (def expected-path "test/vs/build/EXPECTED-action-log.txt")
@@ -103,10 +105,17 @@
             (assoc session :log (:log g))))
    :log (fn [session] (:log session))})
 
+(def repl-build-driver
+  "W2-C's driver: the toolchain-side REPL entry point vs.toolchain.repl-build/script-run! (at the build REPL:
+   script-run! over this file read as EDN, with :cas the root) — engine B and the CAS
+   tiers; a new :open is a new REPL (tier 1 empty), so run 2 is served from tier 2"
+  {:open (fn [opts] {:cas-root (or (:cas-root opts) cas-root)})
+   :run (fn [session] (assoc session :log (:log (rb/script-run! (load-script) {:cas (:cas-root session)}))))
+   :log (fn [session] (:log session))})
+
 (def driver
-  "the driver this harness runs. Default: engine-driver. W2-C rebinds to a
-   vs.session-hook driver that implements the same :open / :run / :log keys."
-  engine-driver)
+  "the driver this harness runs: W2-C rebinds it to repl-build-driver (engine-driver stays the W2-B reference)"
+  repl-build-driver)
 
 (defn- run-once
   "one scripted session opened at cas-root (the root is not emptied here)"
@@ -138,8 +147,8 @@
       (is (= 2 (count parsed-exp)))
       (is (= 'mini.core (:label (nth parsed1 0))))
       (is (= 'mini.app (:label (nth parsed1 1))))
-      (is (= "04ffeab2833e91404dcccc337a5d8accbdda554e353adbe921e63b35c0c55fd7" (:key (nth parsed1 0))))
-      (is (= "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb" (:key (nth parsed1 1))))
+      (is (= "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb" (:key (nth parsed1 0))))
+      (is (= "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0" (:key (nth parsed1 1))))
       (is (not (some (fn [e] (= 'mini.unused (:label e))) parsed1)))
       (is (not (clojure.string/includes? expected "mini.unused"))))
     (testing "run 2 is all cache hits, asserted by parsing the log, not internal state"
@@ -149,4 +158,13 @@
       (is (every? (fn [e] (= :hit (:outcome e))) parsed2))
       (is (every? (fn [e] (or (= 1 (:tier e)) (= 2 (:tier e)))) parsed2))
       (is (not (some (fn [e] (= 'mini.unused (:label e))) parsed2)))
-      (is (not (some (fn [e] (= :built (:outcome e))) parsed2))))))
+      (is (not (some (fn [e] (= :built (:outcome e))) parsed2))))
+    (testing "the leaf's own digest reaches its key (D2): the same edit told core-2 keys mini.core and mini.app anew"
+      (let [s (load-script)
+            s2 (assoc s :steps [(assoc-in (first (:steps s)) [:digests (quote mini.core)] "core-2")])
+            k1 (mapv :key (:log1 r))
+            k2 (mapv :key (:log (rb/script-run! s2 {:cas (str cas-root "-d2")})))]
+        (rm-rf! (str cas-root "-d2"))
+        (is (= 2 (count k2)))
+        (is (not= (nth k1 0) (nth k2 0)))
+        (is (not= (nth k1 1) (nth k2 1)))))))
