@@ -56,6 +56,12 @@
     (is (= ["bazel/gen/deps.MODULE.bazel" "bazel/gen/gen.manifest"
             "bazel/gen/src/app/BUILD.bazel" "bazel/gen/src/mini/BUILD.bazel"]
            (vec (map first tree)))))
+  (testing "sisters are dialect legs; TeaVM is the :clj sister's provider, not a sister (operator rulings 2026-11-29 06:12/06:13 ET)"
+    (let [ss (:sisters (model/read-config edn-text))]
+      (is (= [:clj :lpy :vs] (vec (sort (keys ss)))))
+      (is (= :teavm (:runtime (get ss :clj))))
+      (is (not (contains? ss :teavm)))
+      (is (not (contains? ss :teavm-sister)))))
   (testing "every file starts with the §3.5 digest header"
     (is (every? (fn [[_ text]] (str/starts-with? text head)) tree)))
   (testing "the canonical BUILD file (golden)"

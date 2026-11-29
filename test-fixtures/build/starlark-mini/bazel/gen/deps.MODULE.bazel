@@ -1,4 +1,4 @@
-# generated from bazel.vs.edn d3c6beddcaa3a380957699a7f996b8b8dbb743d6486fb0e6f2f8210edcbe4940 — do not edit
+# generated from bazel.vs.edn f0a71f5377f0ec0bb9ede3a3996311e5cf94672afabcbcba7048a558f00d60a8 — do not edit
 
 deps = use_extension("@rules_vs//vs:extensions.bzl", "deps")
 deps.maven(
