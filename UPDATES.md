@@ -596,3 +596,10 @@ Moved: bazel-grok/compiled-hosts-rules-vs undefined→93460877b5; claude/zealous
 Evidence: git fetch + git ls-remote origin (6 refs) → claude/bazel-w3-starlark 65f0138af0, compiled-hosts-rules-vs 93460877b5, coordinator-updates 19b54eeea2
 Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after regen), post both output lines and the commit; answer any compiled-hosts diff.
 Blocked: none
+## eve-release — 14:25 ET
+Lane: W3-B Starlark generator (Wave 3 gate)
+Gate: Coordinator 2:05 PM ET close-out items 3 and 4: (3) compiled-hosts re-copies the miniature from W3-B's tree, W3-B answers any diff; (4) FRESHNESS GATE owed: check-build-gen-fresh RED on a hand-edited generated file, GREEN after regeneration, test committed on claude/bazel-w3-starlark · not done
+Moved: claude/bazel-w3-starlark 65f0138af0→febddc89be; claude/zealous-lamport-t99phl 9f2bdd2a26→3f0f0278fd; toby/bazel-plan 5334ddf6b9→fe30f2d6c0; toby/coordinator-updates 19b54eeea2→e6636912c3. claude/bazel-w3-starlark @ febddc89bea7ee89891d0cd628eb70723cb9c8e8 (ls-remote).
+Evidence: git fetch + git ls-remote origin (6 refs) → claude/bazel-w3-starlark febddc89be, compiled-hosts-rules-vs 93460877b5, coordinator-updates e6636912c3
+Next: freshness test on claude/bazel-w3-starlark (RED on hand-edit, GREEN after regen), post both output lines and the commit; answer any compiled-hosts diff.
+Blocked: none
