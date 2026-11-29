@@ -27,8 +27,8 @@
    branch does not merge or edit W2-C sources; the hook is not required here.
 
    The EXPECTED keys are the published W2-B engine keys for this graph
-   (mini.core 54dd4395…, mini.app 82f95ed6… since W2-C's D2 correction: the unit's own digest is in :inputs; the pinned
-   04ffeab2… / 54dd4395… keyed mini.core identically for every digest it could have). New namespace: no records."
+   (mini.core 54dd4395…, mini.app 82f95ed6…, after key-inputs included the unit's own digest).
+   New namespace: no records."
   {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
