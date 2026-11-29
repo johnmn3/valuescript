@@ -1,1 +1,0 @@
-{:aggregate-world #{} :analyzers {:layer1 nil :layer2 nil} :caps/status :pending-w4 :label "//src/app:app.main" :namespaces {"app.main" {:vs {:inferred #{} :proven #{}}}} :vs/manifest 1}

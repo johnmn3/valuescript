@@ -1,8 +1,0 @@
-# one-shot (non-worker) path, same execroot, 2026-11-29 13:05:15 EST
-BEFORE:
-ERROR src/mini/core.cljc (No such file or directory) [input src/mini/core.cljc: a symlinked input whose target leaves the guest's preopen reads as missing]
-exit=1
-AFTER:
-//src/mini:mini.core key=685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379 unit=448f3ed00c665b1f6b640eefb2c8dd4239444f0defbea0e7fc3e4571dc50935b
-exit=0
-artifact manifest :srcs:

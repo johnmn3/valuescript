@@ -8,8 +8,6 @@ build/
 # `build/` rule above would otherwise mask it (same pairing the parent
 # repo's .gitignore carries).
 !/src/vs/build/
-# Re-include the Wave-2 gate harness (plan §4.1: new suites land in test/vs/build/).
-!/test/vs/build/
 # … and a record directory named `build` (a definition named build: eve.hamt-batch/build) — records/ is a tree of
 # definitions, never build output. MEASURED: release/vs checked out fresh read 2 stale records against its missing dir
 !/records/**/build/

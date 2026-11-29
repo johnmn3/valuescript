@@ -1,5 +1,0 @@
-;; W3-C prep fixture deps: one Maven dep (a tiny, dependency-free library) so the @deps bridge has a real
-;; tools.deps resolution to render. Plan §3.5: tools.deps over deps.edn -> @deps (java_import targets,
-;; rules_jvm_external naming); resolution runs at LOCK time only, never at build time.
-{:paths ["src"]
- :deps {org.clojure/data.json {:mvn/version "2.5.0"}}}

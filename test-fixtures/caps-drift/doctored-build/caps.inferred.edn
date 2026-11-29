@@ -1,2 +1,0 @@
-;; W4-D negative fixture (a): inferred = hello.wasm's proven set (hand-stated).
-{"//fx:doctored" {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:cli/stderr" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}}}

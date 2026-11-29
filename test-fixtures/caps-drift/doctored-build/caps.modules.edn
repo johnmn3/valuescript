@@ -1,2 +1,0 @@
-;; W4-D negative fixture (a): the doctored module.
-{"//fx:doctored" {:vs "doctored.wasm"}}

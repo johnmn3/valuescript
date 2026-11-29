@@ -1,1 +1,0 @@
-{:label "//src/mini:mini.feat" :ns mini.feat :records [] :srcs [["examples/mini/src/mini/feat.cljc" "110148acf29f4e61a307683d2461af9ce40a1ca658dde346ae6c2c3ede9ba731"]] :unit :ns :unit-digest "79950a967d095dd069ee48c4bef6bc6c257020832780adbec1cfb66cfc21a240" :vs/leg-artifact :stub}

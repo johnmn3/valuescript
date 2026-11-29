@@ -1,4 +1,0 @@
-;; W4-D negative fixture (b2/c): a PROGRAM whose proven caps widen past its declared budget.
-{:bazel/version 1 :module {:name "fx-program-lock" :version "0.0.1"}
- :sisters {:vs {:runtime :wasmtime}}
- :targets [{:label "//fx:prog" :kind :program :caps {:vs #{"wasi:cli/stdout"}}}]}

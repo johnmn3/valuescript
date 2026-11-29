@@ -1,1 +1,0 @@
-{:label "//src/app:app.main" :ns app.main :records [] :srcs [["examples/mini/src/app/main.vs" "2413048b1c5110bc1143c3dd90080607edc1a812fa2f9f1387595bf0f4858d7b"]] :unit :ns :unit-digest "387cc2b7381771c401753e20f81eaa679f611ad9b4ada42bbabfd000b7d82697" :vs/leg-artifact :stub}

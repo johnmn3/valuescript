@@ -47,7 +47,6 @@
             [vs.toolchain.session :as s]
             [vs.toolchain.records :as records]
             [vs.toolchain.image :as image]
-            [vs.toolchain.session-hook :as hook]
             [vs.host :as host]))
 
 (defn- err [& xs] (binding [*out* *err*] (println (apply str xs))))
@@ -486,30 +485,20 @@
                              "presented" (:n st) "load_fallback_files" (:fallback st) "load_s" [:seconds load-ms]
                              "startup_total_s" [:seconds (- (now) t0)] "work" work]))
         _ (err "START " (s/json report nil 0))]
-    {:ph ph :buf buf :rid rid :req! req! :work work :builder-path bpath}))
-
-(defn- engine-handoff
-  "§2.3's env handoff to engine B: the session's cache roots and its builder image's digest (the image's cache name is its
-   content key; a bare .wasm is digested) — nil unless VS_ENGINE_B=1"
-  [bpath]
-  (when (= (System/getenv "VS_ENGINE_B") "1")
-    (hook/open (hook/handoff-from-env (if (let [n (count bpath)] (and (> n 6) (= (subs bpath (- n 6)) ".cwasm"))) (base-name bpath) (s/sha (slurp bpath)))))))
+    {:ph ph :buf buf :rid rid :req! req! :work work}))
 
 (defn- exec-mode
   "session-start.py exec: THE SESSION started (start-session!), then the commands — eval <form> · evalfile <path> ·
    forms <path> [n] · load <name> · stat · dump · quit — one request at a time through the pipe, each one's rows
    printed as they are read (--quiet: E, D and S rows only); the session's stdin closed, the child reaped, the SES line"
   [c cmds]
-  (let [{:keys [ph buf rid work builder-path]} (start-session! c)
-        h (engine-handoff builder-path)
+  (let [{:keys [ph buf rid work]} (start-session! c)
         t0 (now)
         [user unknown] (exec-requests cmds)
         ;; Session.request's own table: stat ends on its S row (the U row of `units`, unread, is printed with the next)
         cx (dissoc c :word)
         shown (reduce (fn [st [op payload]]
                         (let [r (swap! rid inc)
-                              looked (when h (hook/lookups h (hook/plan! h op payload)))
-                              tq (now)
                               rows (ses-request! cx ph buf op r payload)
                               eof? (map? rows)
                               rs (if eof? (:eof rows) rows)
@@ -518,7 +507,6 @@
                                              (when (or (not (:quiet c)) (contains? #{"" "E" "D" "S"} tag)) (println (latin1-utf8 x)))
                                              (if (contains? #{"V" "N" "E" "C"} tag) (update st tag inc) st)))
                                          st rs)]
-                          (when h (doseq [l (hook/done! h looked rs (- (now) tq))] (err l)))
                           (when (and eof? (not= op "quit"))
                             (die 1 "session ended during " op " " r " (rc=" (:exit (host/proc-wait (:id ph))) ")"))
                           (update st :requests inc)))
@@ -531,8 +519,7 @@
     (let [w (host/proc-wait (:id ph)) wall (- (now) t0)]
       (host/net-close (:out ph))
       (println (str "SES: requests=" (:requests shown) " V=" (get shown "V") " N=" (get shown "N") " E=" (get shown "E")
-                    " C=" (get shown "C") " wall=" (let [d (quot (+ wall 50) 100)] (str (quot d 10) "." (rem d 10))) "s rc=" (:exit w)
-                    (if h (let [m (hook/summary h)] (str " actions=" (:actions m) " built=" (:built m) " hit=" (:hit m) " t1=" (:t1 m) " t2=" (:t2 m) " t3=" (:t3 m) " diverged=" (:diverged m))) "")))
+                    " C=" (get shown "C") " wall=" (let [d (quot (+ wall 50) 100)] (str (quot d 10) "." (rem d 10))) "s rc=" (:exit w)))
       (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
       (when (not= (:exit w) 0) (die 1)))))
 

@@ -1,5 +1,0 @@
-{"exitCode":0,"output":"vs-worker@26599135 req#1 //src/mini/deep:mini.deep.sub key=847eccf4e6bfc7d624112dec8d80b055fde27be00f548978a9e33f11cbb1b997 unit=384310daf668c04c4256bdfccfcf00f45afa24eabc92b5a2d43423188e2cc7e3","requestId":1}
-{"exitCode":0,"output":"vs-worker@26599135 req#2 //src/mini:mini.util key=6d8888b5ff9b2cae9bd0a477c85f39e1d9cf7d84f0399f8c021d3a070132fb4d unit=d6348d0dc0ebb069875c382c23371f5343d98fc2c531032a50fa6cd1dcdd87d8","requestId":2}
-{"exitCode":0,"output":"vs-worker@26599135 req#3 //src/mini:mini.core key=267a8c66d1722d0122df1619b6e2da0f9084a22f4fa5e56a681e43d2f5d1ecb7 unit=8642f982b4b2fa64160cba282090b0bd721287c5aa49805620489886fd56e3eb","requestId":3}
-{"exitCode":0,"output":"vs-worker@26599135 req#4 //src/app:app.main key=3b1df0355e82f6c04f812e958c3d9f396c8ee9fe2db82af7ff6c67a43ffae2a3 unit=387cc2b7381771c401753e20f81eaa679f611ad9b4ada42bbabfd000b7d82697","requestId":4}
-{"exitCode":0,"output":"vs-worker@26599135 req#5 //src/mini:mini.feat key=168bd5091f374b1e635ac11927fbcb56cd623574d0ac26e4c1ac763ded857b2c unit=79950a967d095dd069ee48c4bef6bc6c257020832780adbec1cfb66cfc21a240","requestId":5}

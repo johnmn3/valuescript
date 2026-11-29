@@ -1,5 +1,0 @@
-Negative gate (b1), W4-D (IMPL-PLAN §4.1, D2 library shape): the budget-violating library fixture.
-//fx:lib is a library (:kind default) with :caps {:vs #{"wasi:cli/stdout"}}; its Layer-1 inferred set adds wasi:sockets/tcp.
-Expected: build-proof --package test-fixtures/caps-drift/budget-lib -> exit 1 at ANALYSIS (before any module is read),
-  build-proof: FAIL build-model: compile error: library //fx:lib leg :vs infers wasi:sockets/tcp outside its declared :caps budget ["wasi:cli/stdout"] — D2: a library over budget is a hard compile error
-The tree gates skip this dir (it is red on purpose).

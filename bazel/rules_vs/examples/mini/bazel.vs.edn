@@ -1,5 +1,0 @@
-;; W3-B prep fixture (SEAM: modelled on W1-C's in-test miniature; IMPL-PLAN §4.2 unreachable from this seat).
-;; Shape per W1-C's project-config (§3.1 as landed in vs.toolchain.build-gen): :paths, :sisters map, :targets overrides.
-{:paths ["src"]
- :sisters {:vs {} :clj {}}
- :targets []}
