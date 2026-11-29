@@ -1,13 +1,16 @@
-# JOB REQUEST — addressed to Toby  (DRAFT — do not file until W3-D-1's result is back; one heavy leg at a time)
-# Lane: W3-D PREP (sister runtimes)
-# Job id to assign: W3-D-2 (wasm CPython 3.13.18)
+# JOB REQUEST — addressed to Toby
+# Lane: W3-D PREP (sister runtimes) — CLOSE-OUT PLAN item 5
+# Job id: W3-D-2 (wasm CPython 3.13.18)
+# STATUS: FILED 2026-11-29 — this supersedes the 7:11 AM ET queued-next filing (mailbox a5e358f471).
+# W3-D-1 has a venue RESULT (coordinator 12:42 PM ET). Box rehearsal already ran on this box.
+# One heavy leg at a time on J; start this after any in-flight W3-D-1 work, then D-3, then D-4.
 
-1. What runs — from the tree root after checkout of the sha below, into a venue work dir (not hatch):
+1. What runs — from the tree root after checkout of the sha below, into a venue work dir (not hatch). GNU Make must be on PATH (the sister's `Tools/wasm/wasi.py` invokes `make`; the box rehearsal's first attempt failed in 22 s with `FileNotFoundError: [Errno 2] No such file or directory: 'make'`). pkg-config is recommended (configure warned when it was missing). Then:
 
 ```
 set -eu
-ROOT=$(pwd)
 OUT=${VENUE_OUT:-/tmp/w3d-lpy}
+echo "TOOLS python3=$(command -v python3) $(python3 --version) make=$(command -v make) $(make --version | head -1) wasmtime=$(command -v wasmtime) $(wasmtime --version | head -1)"
 echo "LOAD-START $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
 START=$(date +%s)
 bash specs/sister/lpy/rebuild.sh "$OUT"
@@ -17,7 +20,7 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
 ART="$OUT/src/Python-3.13.18/cross-build/wasm32-wasip1/python.wasm"
 ls -l "$ART"
 sha256sum "$ART"
-# smoke: the built runtime starts under wasmtime and prints its version
+stat -c 'SIZE-BYTES %s' "$ART"
 wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 \
   --argv0 cross-build/wasm32-wasip1/python.wasm \
   --dir "$OUT/src/Python-3.13.18::/" \
@@ -27,9 +30,18 @@ wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 \
 
 This is the sister's own script `specs/sister/lpy/rebuild.sh` (CPython's `Tools/wasm/wasi.py build` with wasi-sdk 24). Do not rewrite it.
 
-2. Staged from: repo `johnmn3/valuescript`, branch `claude/zealous-lamport-t99phl`, sha `e26387fb2e9cc450edfaaaa1446d4b8f68239c05` (integration tip after Wave 1 landed; `specs/sister/lpy` is byte-identical to `db4f8f98`).
-   Verified 2026-11-29 7:11 AM ET: `git ls-remote … refs/heads/claude/zealous-lamport-t99phl` → `e26387fb2e9cc450edfaaaa1446d4b8f68239c05`. `git diff db4f8f98 e26387fb -- specs/sister/lpy` is empty.
+2. Staged from: repo `johnmn3/valuescript`, branch `claude/zealous-lamport-t99phl`, sha `9f2bdd2a267590bb09e562c0b310baa91ca47ce8`.
+   Verified 2026-11-29 1:53 PM ET: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/zealous-lamport-t99phl` → `9f2bdd2a267590bb09e562c0b310baa91ca47ce8`. This is the same pin used for the box rehearsal.
 
-3. Needs: venue, not hatch. `python3`, `curl`, `tar`, `sha256sum`, `wasmtime` (for the smoke only; the compile is CPython's wasi.py). Network to fetch the official tarballs named in `SOURCES` (sha256-checked before use). Disk: the CPython WASI build is large (source tarball alone is 30215821 bytes). Budget: first WASI compile is a heavy leg (tens of minutes possible); do not file this until W3-D-1 is done.
+3. Needs: venue J, not hatch. `python3`, GNU Make, `curl`, `tar`, `sha256sum`, `wasmtime` (for the smoke only; the compile is CPython's wasi.py). pkg-config recommended. Network to fetch the official tarballs named in `SOURCES` (sha256-checked before use) and wasi-sdk 24 if not already cached. Disk: the CPython WASI build is large (source tarball 30215821 bytes; box `python.wasm` was 29336504 bytes). This is a heavy leg.
 
-4. Outputs: WALL-SEC, LOAD-START/END, size and sha256 of `python.wasm`, and the `sys.version` smoke line. Compare the sha256 to SOURCES' quoted `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` (UNVERIFIED until this run). Do not commit the wasm to valuescript.
+4. Expected output (box rehearsal is a reference only, not the venue receipt). On this box, after installing GNU Make 4.4.1: BUILD-EXIT 0, WALL-SEC 94, python.wasm 29336504 bytes, sha256 `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00`. That digest does **not** match SOURCES' quoted `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` (MISMATCH). The venue sha256 may also differ across toolchains — compare it to both the SOURCES quote and the box rehearsal digest, and record whichever you get. Smoke (wasmtime, exit 0) printed: `3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk (https://github.com/llvm/llvm-project 26a1d6601d727a96f43`. Do not commit the wasm to valuescript.
+
+5. Receipt fields (venue J must fill these; do not copy the box-rehearsal numbers as the receipt):
+
+- LOAD-START:
+- LOAD-END:
+- WALL-SEC:
+- SIZE-BYTES:   (python.wasm)
+- SHA256:       (python.wasm)
+- SMOKE:        (sys.version line and exit)
