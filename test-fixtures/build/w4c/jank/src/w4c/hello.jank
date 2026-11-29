@@ -1,0 +1,4 @@
+(ns w4c.hello)
+
+(defn -main [& args]
+  (println "jank on wasm:" (+ 40 2)))
