@@ -1,7 +1,0 @@
-vs-record 1
-name vs.toolchain.build-gen/__form0
-source src/vs/toolchain/build_gen.vs
-span sha256:a547161dac21ba629aa6feffbd07b447be7a1a87c93333c9e11aa3d8b8b7bcf8 1913
-module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
-layout none
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
