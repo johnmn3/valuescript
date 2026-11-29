@@ -726,3 +726,11 @@ Moved: none — claude/bazel-w6-guest-actions still ebbb9b3ade51a6bf5acb9e4f6922
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6-guest-actions` → ebbb9b3ade51a6bf5acb9e4f69225f241dfe5283. Branch did not move. `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` returned no refs (branch does not exist yet). New Coordinator reply (1) — 2026-11-29 6:05 PM ET — recorded for the parent; not copied into Next.
 Next: host.vs convergence (§2.3) + engine-B dispatch wiring — stream 1 / follow-up
 Blocked: none
+
+## teavm-driver — 18:28 ET
+Lane: Wave 6 PREP — in-guest actions with tool-world check against session grant (close-out item 11)
+Gate: In-guest compile of the miniature's Python leg succeeds under grant; grant-refusal fixture produces the §3.6 explanation verbatim and falls back to host dispatch; check-world! catches a host/program world mismatch at startup instead of per-op. PREP: no wave gate claimed; stream 1 lands. · not done
+Moved: none — claude/bazel-w6-guest-actions still ebbb9b3ade51a6bf5acb9e4f69225f241dfe5283 (ls-remote read-back matches; unchanged since 17:56 ET)
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6-guest-actions` → ebbb9b3ade51a6bf5acb9e4f69225f241dfe5283. Branch did not move. `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` returned no refs (branch does not exist yet). No new Coordinator reply (the 2026-11-29 6:05 PM ET reply was acknowledged 18:12 ET).
+Next: host.vs convergence (§2.3) + engine-B dispatch wiring — stream 1 / follow-up
+Blocked: none
