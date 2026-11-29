@@ -1,0 +1,117 @@
+# Capability Phase 1 — status and proposed gate
+
+Lane: close-out item 9, branch `claude/bazel-cap-p1`.
+Plan of record: `toby/bazel-plan` @ `bd9325cd0ae0a4053fcd3e3d6dd1672b819e06f4`,
+`docs/bazel-plan/wasi-capability-mapping-IMPL-PLAN.md`.
+Base of this branch: integration `ae99ee3df7abb990b1cdf1fd6916c63868a435cf`.
+This checklist is taken item-by-item from that plan (mainly §11 Phase 1, plus
+the Phase 1-facing acceptance text in §1–§2, §1.4, §5.2, §6.3 and §8.2).
+Snapshot of what was already on the branch at `21d4afd34c7` is recorded below;
+later rows say when a remaining item landed.
+
+## Proposed Phase 1 GATE
+
+Quoted from the plan's own acceptance text, with section numbers:
+
+> **§11 Phase 1 Gate:** "existing suites unchanged-green (carriers are
+> additive; nothing re-routed yet)."
+>
+> **§11 Phase 1 Tests:** "per-protocol conformance tests run against *both*
+> carrier families where the venue supports both (`vs test vs.cap-test`
+> pattern per protocol); error-shape test (§1.4)."
+>
+> **§1.4:** every host error value crossing into the guest becomes
+> `(ex-info msg {:capability <name> :interface <name> :code <wit-error-code> …})`.
+> "Implemented once in the host-bridge layer (`vs.host` answer path and the
+> WASI arm path), tested by a single conformance test per carrier."
+>
+> **§2 minting rule, as a gate:** "the census (§10) greps for carrier
+> constructor references outside `vs.host.*` as a gate."
+
+One line, for the lane's Gate field:
+
+**Phase 1 GATE:** existing suites unchanged-green (carriers additive, nothing
+re-routed) (§11); per-protocol conformance tests pass against both carrier
+families where the venue supports both, plus the §1.4 error-shape test
+(§11); constructor census greps source outside `vs.host.*` and is clean (§2).
+
+The full Phase 0 census (`toolchain/caps-census.vs`, unclassified
+dispositions) is a *different* phase (§11 Phase 0 / §10) and is not in this
+gate. The constructor grep named in §2 is.
+
+## Checklist
+
+Status at `21d4afd34c7` is in the "at 21d4afd3" column. "now" is filled as
+follow-up commits land on this branch.
+
+### §11 Phase 1 files
+
+| # | Item | Plan | at 21d4afd3 | now |
+|---|---|---|---|---|
+| F1 | `src/vs/cap.vs` — registry | §11, §1.1 (frozen W0-B; 30 standard + 3 provisional + 3 extensions) | **done.** Map byte-identical to blob `2d4d395dc9` on integration `ae99ee3df7`. `test/vs/cap_registry_test.vs` 206/0. | done |
+| F2 | `src/vs/cap.vs` — ~30 protocols | §11, §1.2–§1.3, names only from the frozen registry | **done.** 29 defprotocols + `vs.cap/protocols` table + `vs.cap/wasi-version` "0.2.6" (§5.2). `test/vs/cap_test.vs` 411/0. | done |
+| F3 | `src/vs/host/wasi.vs` — Family A carrier deftypes | §11, §2 Family A | **partial.** All named Family A types exist and implement the protocols, with private `mint-*`. They lower to in-memory handles, not yet to "existing arms" / preview1 fds (§2: "wraps a descriptor (component resource handle, or a preview1 fd integer in the arm path)"). | |
+| F4 | `src/vs/host/frame.vs` — Family B carrier deftypes | §11, §2 Family B | **partial.** FsDir, Net, HttpClient, TimerClock, FrameRandom, KvStore exist, with private `mint-*`. Ops are in-memory, not yet "lowered to frame families (`opfs`, plus a new `fs` family…)" / fetch / timer / random / kv (§2, §8.1). Browser-only `vsx:host` carriers (worker, prove) are not present. | |
+| F5 | `src/vs/host/roots.vs` — Roots record + binding + startup check §8.2 | §11, §2, §6.3, §8.2 | **partial.** `Roots` record, `roots-from-grant`, `bind-roots!` as the root binding of `vs.cap/*roots*` (`:vs/host-bound`), and `vs.host.roots/check-world!` all exist; `test/vs/host_roots_test.vs` 48/0. Not yet named `vs.host/check-world!`, not called at instance start, and served-ops is not taken from `vs.host/served` / `VS_HOST_OPS` unless the caller passes them. | |
+
+### §11 Phase 1 tests and gate
+
+| # | Item | Plan | at 21d4afd3 | now |
+|---|---|---|---|---|
+| T1 | Per-protocol conformance tests against *both* carrier families, `vs test vs.cap-test` pattern per protocol | §11 | **partial.** One combined file `test/vs/host_carriers_test.vs` (241/0) covers both families for fs, clocks, streams, http, and net; some protocols (cli, pollable, preopens, kv, seed) are only on one family. Not split as a vs.cap-test pattern per protocol. | |
+| T2 | Error-shape test (§1.4), a single conformance test per carrier | §11, §1.4 | **partial.** Filesystem `no-entry` is tested on both families. There is not yet a conformance test *per carrier*, and the shape is implemented in each carrier ns's local `fail`, not once in the `vs.host` answer path. | |
+| G1 | Existing suites unchanged-green (carriers additive; nothing re-routed) | §11 Gate | **not run** at 21d4afd3 against the integration receipt. Nothing in `src/` outside the new cap/host files was re-routed. | |
+
+### §2 minting rule
+
+| # | Item | Plan | at 21d4afd3 | now |
+|---|---|---|---|---|
+| M1 | Carrier constructors are not public vars; instances enter only via Roots, a protocol method, or an attenuation wrapper | §2 | **partial.** `mint-*` fns are private. VS `deftype` still emits public `->Type` / `Type--vs-new` factories (programs must not call them). | |
+| M2 | Census greps for carrier constructor references outside `vs.host.*` as a gate | §2 (points at the §10 census) | **not done.** No grep tool or test existed at 21d4afd3. The full Phase 0 census is out of scope; this constructor grep is in the Phase 1 minting gate. | |
+
+### §1.4 / §8.2 wiring beyond the three files
+
+| # | Item | Plan | at 21d4afd3 | now |
+|---|---|---|---|---|
+| E1 | Error shape implemented once in the host-bridge layer (`vs.host` answer path and the WASI arm path) | §1.4 | **not done** for the `vs.host` answer path (`value-of` still throws `ex-info` with only `{:answer m}`). The WASI *kernel* arm path is not touched (standing rule: do not change the kernel). WASI *carriers* already throw the §1.4 shape via a local `fail`. | |
+| W1 | `vs.host/check-world!` at instance start, comparing required families to `VS_HOST_OPS` + preopens / Roots | §8.2 | **not done.** The check lives at `vs.host.roots/check-world!` and must be passed a served-ops set by the caller. | |
+| W2 | Required-families manifest baked into the program as a data literal at build time | §8.2 | **not done.** Tags/budgets are Phase 3. `check-world!` already accepts a set (keywords or registry names) so a later bake can pass it. | |
+| W3 | `vs.core/eval` containment (eval takes an env whose capability content is the roots the caller passes) | §8.2 | **not in Phase 1, and blocked from this seat.** It would change the core, which this lane must not touch. It is recorded here so it is not silently dropped; it is not a Phase 1 file (§11). | |
+
+### Deliberately not Phase 1
+
+- Phase 0 full census and dispositions (§10, §11 Phase 0).
+- Phase 2 facades (`vs.fs`, `vs.io`, …) and `clojure.*` root-resolved compat (§3, §11 Phase 2, §6.3).
+- Phase 3 analyzer tagging, `:vs/host-bound` enforcement, budgets (§11 Phase 3). The analyzer is not changed.
+- Phase 4 worlds, lockfiles, launcher, WASI-Virt (§11 Phase 4).
+- Attenuation wrappers (§7) — a later library; Roots and protocol methods are the Phase 1 mint paths.
+- `ISql` / wasi-sql (§8.1): not in the frozen `vs.cap/capabilities` registry; omitted on purpose.
+- `IIoError` and `IHttpTypes` as dispatch protocols: the plan calls them data conventions (§1.3, §1.4).
+
+### Readings already recorded at 21d4afd3 (unchanged)
+
+- VS `defprotocol` emits a `defn` per method in one namespace, so method names cannot collide. Union methods live on the union protocol; language-level facets use a witness method; colliding WIT names are prefixed and `:wit` holds the WIT name.
+- `IByteSource` is the §9 public byte-source surface over `wasi:io/streams`. `IPollable` is marked `:internal-to "vs.io"`.
+- `satisfies?` on a cross-ns deftype is false even when the protocol table holds the impl under `:vs-type`; tests check the table and method results.
+
+## Test counts at 21d4afd3
+
+`VS_ENGINE=wasmtime bin/vs test -v 'cap_registry_test\.vs$|cap_test\.vs$|host_carriers_test\.vs$|host_roots_test\.vs$'`
+
+- `cap_registry_test.vs` 206 passed, 0 failed
+- `cap_test.vs` 411 passed, 0 failed
+- `host_carriers_test.vs` 241 passed, 0 failed
+- `host_roots_test.vs` 48 passed, 0 failed
+- `VS-TEST: files=4 pass=4 fail=0 walled=0` (906 assertions)
+
+## Remaining work (from this checklist)
+
+1. Name the Phase 1 GATE (this document).
+2. Constructor-grep gate over `src/` outside `vs.host.*` (M2, and M1 as far as the grep can enforce).
+3. Implement the §1.4 shape once on the `vs.host` answer path; one error-shape conformance test per carrier (E1, T2).
+4. Wire `vs.host/check-world!` to `vs.host/served` (W1).
+5. Per-protocol conformance tests, both families, `vs.cap-test` pattern (T1).
+6. Lower Family B (and A, where a handle names an arm/fd) to existing frames/arms, keeping the in-memory path for `vs test` (no host) (F3, F4).
+7. Run the existing suite and record unchanged-green (G1).
+
+Not remaining for this phase: W2 (Phase 3 bake), W3 (core, forbidden), Phase 0 census, ISql.
