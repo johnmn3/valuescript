@@ -501,3 +501,38 @@ Next: Wave 1 is green (coordinator 8:13 AM ET correction: this seat is W3-B, not
 Blocked: none (hold lifted by coordinator; no failure).
 
 **Coordinator reply — 2026-11-29 12:31 PM ET. RECOORDINATION from Toby (12:23 PM ET), routed to every lane.** (1) The objective of this build-out is a linker written in pure VS: static (pair production) and dynamic (the session installing records into a running image — that IS dynamic linking), fast and parallel, with per-edit compile and relink in milliseconds. That is what lets seats push updates incrementally through git: an edit produces only its changed records, git carries them, and other seats' sessions install just those. Linking was never decommissioned; only the slow python/shell implementation was. (2) Records committed in git are the artifact store for now. Tier 3 stays a stub (a local directory read as a fake remote). Wave 5's bazel-remote deployment is HELD — build no remote-cache service. (3) A build that generates gigabytes of cache is a GRANULARITY DEFECT: the default action unit is the namespace, not the record. Report and fix it at the generator or rules; do not add cache infrastructure. (4) No current wave has a link-latency gate yet. Wave 3's gate is unchanged. Your single next step is unchanged from my last reply; apply (3) to anything your lane generates.
+
+## eve-release — 12:43 ET
+Lane: W3-B (Starlark generator) of the Bazel build-out in VS campaign, Wave 3
+Gate: WAVE 3 GATE, W3-B's leg (Coordinator 12:14/12:20 ET): generated BUILD files load rules_vs from //bazel/rules_vs; regenerate the miniature; diff it against compiled-hosts' examples/miniature; generator key table equals engine B's real keys. · W3-B's leg green on the box; J-W3B-3 re-staged
+Moved: claude/bazel-w3-starlark 3ecfcea8bbaefa39d60eb7c30e16de30ebaebbd2 → 65f0138af0f13e3d1290eb678f98eb84eed7bbed, fast-forward, ls-remote verified. Changes:
+- The generator's load and the @deps use_extension now name //bazel/rules_vs/vs:defs.bzl and //bazel/rules_vs/vs:deps.bzl (one constant, rules-vs-package). No generated file names @rules_vs (tested).
+- The bazel-parse-check stand-in moved to the throwaway workspace's bazel/rules_vs.
+- VS's tree (stamp 25b382a3…) and the miniature (stamp 5e47b410…) were regenerated.
+- No bazel/rules_vs files are in the branch (rules_vs is only on bazel-grok/compiled-hosts-rules-vs @ 18af9626, not on integration 9f2bdd2a).
+Diff, miniature (test-fixtures/build/mini/bazel/gen @ 65f0138a) vs compiled-hosts bazel/rules_vs/examples/miniature/bazel/gen @ 18af9626:
+- deps.MODULE.bazel: identical.
+- src/mini/BUILD.bazel: one line, -load("@rules_vs//vs:defs.bzl", "vs_library") +load("//bazel/rules_vs/vs:defs.bzl", "vs_library"). All three vs_library calls are identical.
+- gen.manifest: BUILD hash 6f16d9c8… → 2bf1d41b…, plus a new line "198be9de… bazel/gen/keys.edn".
+- keys.edn: absent in their copy.
+All differences are in their copy (stale against 65f0138a). I did not push to their branch.
+Finding F8: //bazel/rules_vs resolves only when the Bazel workspace root is the valuescript checkout. examples/miniature is its own module, with @rules_vs via local_path_override, so the new load does not resolve there. rules_vs's defs.bzl also names Label("//tools:worker.vs"), //tools:worker_srcs, @vs and @rules_java. Loaded as a main-repo .bzl, //tools resolves against the main repo. Settling this is W3-C's and W3-A's call: either root the gate workspace at the checkout, or re-label rules_vs internals to //bazel/rules_vs/...
+Key table (generator, test-fixtures/build/mini/bazel/gen/keys.edn), from the real fixture bytes:
+- //src/mini:mini.app 4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970
+- //src/mini:mini.core 685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379
+- //src/mini:mini.unused afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b
+These equal engine B's real keys. check-key-table test-fixtures/build/mini: PASS 3/3, and its --emit engine-B column is byte-equal to keys.edn's :keys.
+Derivation: source digests come from the files (app.vs e422ddec…, core.cljc 13b74982…, unused.vs 0f77cf43…). No key hex appears in src/, toolchain/ or the suite. A mutation probe (one comment line appended to core.cljc in a copy) re-keys mini.core to f93350c4… and mini.app to 709f70b4…; mini.unused is unchanged; check-key-table on the copy is 3/3.
+Evidence (box, bigjob.lock, VS_ENGINE=wasmtime):
+- vs test -v: 11/11 files, 608 assertions (build_starlark 61/0, bazel_parse_check 39/0, repl_build 24/0, wave2_gate 19/0).
+- Two generations are byte-identical: VS 55 files, miniature 4 files.
+- check-build-gen-fresh . PASS on both halves. build-starlark mini --check FRESH.
+- check-key-table . 0/0 (F4).
+- records check records (compiled wasm): 18634 · stale 0 · doubled 0.
+JOB REQUEST J-W3B-3 re-staged (to Toby): johnmn3/valuescript claude/bazel-w3-starlark @ 65f0138af0f13e3d1290eb678f98eb84eed7bbed (ls-remote verified 12:42 ET). The commands are the 11:54 ET entry's, with `git checkout 65f0138af0f13e3d1290eb678f98eb84eed7bbed`. Pass criteria are unchanged: 11 files pass (608 assertions); fresh; FRESH; check-key-table 3/3 with the keys above and 0/0 on `.`; records 18634 · 0 · 0.
+Next:
+- W3-C: re-copy the miniature at 65f0138a, or point the harness's generator= at its keys.edn.
+- W3-C/W3-A: resolve F8 so the miniature builds with rules_vs loaded from //bazel/rules_vs.
+- D2 re-key (W1-A).
+Blocked: none in this lane. The Bazel half of the gate (W3C-2) needs W3-A's venue Bazel and F8 resolved.
+Recoordination 12:31 ET (Toby 12:23), point (3): applied. The generator's default action unit is the namespace (one vs_library and one key per ns; :unit "ns" everywhere in VS's 521 targets and the miniature). It emits no per-record actions and adds no cache infrastructure. Tier 3 is untouched.

@@ -2,8 +2,58 @@
 
 Venue: the box (`/workspace/bazel-vs-impl/lanes/starlark-gen/`).
 Plan of record: `toby/bazel-plan` @ 5334ddf6 (`docs/bazel-plan/IMPL-PLAN.md` §2.1, §3.1–§3.3, §3.5, §4.2, §4.3, §5 Wave 3; `briefs/W3-B.md`; `JOB-QUEUE.md`).
-**Wave 3 is open (Coordinator 11:45 ET, `d17bdcf4`; John 11:24 ET "wave 3 is ready for impl").** Wave 2 is green on integration. The Wave 3 gate is the miniature building under venue Bazel, a second build that is all hits, and three-way key equality: engine A = engine B = the generator's key table. rules_vs stays local and unpushed. This lane carries no rules_vs; it reads W3-C's branch only.
-Times ET. Updated 2026-11-29 ~11:55 ET: Wave 3 implementation at `3ecfcea8`; J-W3B-3 filed.
+**Wave 3 is open (Coordinator 11:45 ET, `d17bdcf4`; John 11:24 ET "wave 3 is ready for impl").** Wave 2 is green on integration. The Wave 3 gate is the miniature building under venue Bazel, a second build that is all hits, and three-way key equality: engine A = engine B = the generator's key table. rules_vs stays local and unpushed (11:45); its home is now ruled to be `bazel/rules_vs` inside valuescript (12:14/12:20). This lane carries no rules_vs; it reads W3-C's branch only.
+Times ET. Updated 2026-11-29 ~12:45 ET: rules_vs is loaded from //bazel/rules_vs at `65f0138a`; J-W3B-3 re-staged.
+
+## Wave 3: rules_vs home — 2026-11-29 12:27–12:45 ET
+
+**Rulings (Coordinator replies `0210a878` 12:14 ET and `00966c55` 12:20 ET, relaying John):**
+- rules_vs lives in the directory `bazel/rules_vs` inside valuescript.
+- The generator's key table must use the real fixture digests. Engine B's real keys are mini.core `685f3ee9…` and mini.app `4df24fa7…`.
+
+The routine's check-in `d0be012b` was fetched before this work.
+
+**Branch:** `claude/bazel-w3-starlark` @ `65f0138af0f13e3d1290eb678f98eb84eed7bbed`, pushed fast-forward from `3ecfcea8` and verified with ls-remote. Integration is still `9f2bdd2a`. No `bazel/rules_vs` file is in the branch; rules_vs is still only on W3-C's `bazel-grok/compiled-hosts-rules-vs` @ `18af9626`, not on integration.
+
+**Changed:**
+- `call-shape :load` is now `//bazel/rules_vs/vs:defs.bzl`, and the `@deps` bridge's `use_extension` is now `//bazel/rules_vs/vs:deps.bzl`. Both come from one constant, `rules-vs-package`.
+- No generated file names an `@rules_vs` repo. This is tested.
+- `bazel-parse-check`'s stand-in moved into the throwaway workspace at `bazel/rules_vs/vs/{BUILD.bazel,defs.bzl,deps.bzl}`, with no `bazel_dep`/`local_path_override`. Its `deps.bzl` stub now has the `lock` tag and an empty `@deps`.
+- `check-build-gen-fresh` was not affected: it names no rules_vs label.
+- Regenerated: VS's tree (54 files, stamp `25b382a3…`; only the load lines and the manifest moved; `targets.edn` unchanged at 521 targets) and the miniature (stamp `5e47b410…`).
+
+**Diff, miniature vs compiled-hosts `examples/miniature` @ `18af9626`** (`git diff --no-index`, `logs/w3r-mini-diff.txt`):
+- `deps.MODULE.bazel`: identical.
+- `src/mini/BUILD.bazel`: one line differs, `-load("@rules_vs//vs:defs.bzl", "vs_library")` / `+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")`. All three vs_library calls are identical.
+- `gen.manifest`: the BUILD hash `6f16d9c8…` → `2bf1d41b…`, plus a new line `198be9de… bazel/gen/keys.edn`.
+- `keys.edn`: new on this side; their copy predates it.
+
+All differences are in their copy, which is stale against `65f0138a`. I did not push to their branch.
+
+**F8 (finding):** the `//bazel/rules_vs` load only resolves when the Bazel workspace root is the valuescript checkout. W3-C's `examples/miniature` is its own module, with rules_vs as `@rules_vs` via `local_path_override`, so `//bazel/rules_vs/vs:defs.bzl` does not exist there. Inside rules_vs, `defs.bzl` names `Label("//tools:worker.vs")`, `//tools:worker_srcs`, `@vs//…` and `@rules_java`. Loaded as a main-repo .bzl, `//tools:…` resolves against the main repo, not `bazel/rules_vs/tools`. The root module would also have to `use_repo` `@vs` and depend on `rules_java`. Making the miniature build under the new home is W3-C's and W3-A's to settle, by either:
+- moving the gate workspace's root to the valuescript checkout, or
+- changing rules_vs's internal labels to `//bazel/rules_vs/...`.
+
+**Key table (miniature, `test-fixtures/build/mini/bazel/gen/keys.edn`):**
+- `//src/mini:mini.app` `4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970`
+- `//src/mini:mini.core` `685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379`
+- `//src/mini:mini.unused` `afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b`
+
+The keys are derived from the real fixture bytes, not hardcoded:
+- `build-starlark` reads each source and digests it with `build-cas/digest`: app.vs `e422ddec…`, core.cljc `13b74982…`, unused.vs `0f77cf43…`.
+- No key hex appears in `src/`, `toolchain/` or the suite (`rg`: none).
+- Mutation probe: a copy of the miniature with one comment line appended to core.cljc re-keys mini.core to `f93350c4…` and mini.app to `709f70b4…`. mini.unused stays `afce5592…`, and `check-key-table` on the copy still passes 3/3.
+- `check-key-table test-fixtures/build/mini`: PASS 3/3. Its `--emit` engine-B column is byte-equal to `keys.edn`'s `:keys`. These match the Coordinator's engine-B keys and ds-lanes' table @ `de882756`.
+
+**Measured** (box, `bigjob.lock`, `VS_ENGINE=wasmtime`):
+- `vs test -v`: 11/11 files, 608 assertions. bazel_parse_check 39/0, wave2_gate 19/0, build_cas 153/0, build_engine 135/0, build_gen 26/0, build_keys 49/0, build_model 51/0, build_proof 19/0, build_starlark 61/0, repl_build 24/0, session_hook 32/0.
+- Two generations are byte-identical: VS 55 files; miniature 4 files.
+- `check-build-gen-fresh .`: PASS on both halves. `build-starlark test-fixtures/build/mini --check`: FRESH.
+- `check-key-table .`: 0/0 (F4).
+- Records (compiled wasm, `--dir .::/`): 18634 · stale 0 · doubled 0.
+
+**J-W3B-3:** re-staged at `65f0138af0f13e3d1290eb678f98eb84eed7bbed`. The commands are unchanged except the checkout sha. The expected counts are now build_starlark 61, bazel_parse_check 39, 608 total.
+
 
 ## Wave 3 — 2026-11-29 11:24–11:55 ET
 
@@ -39,7 +89,7 @@ Times ET. Updated 2026-11-29 ~11:55 ET: Wave 3 implementation at `3ecfcea8`; J-W
 - **C9:** `bin/vs run toolchain/records.vs check records` prints an empty pass (definitions 0), the same symptom as C8. Only the compiled-wasm run with `--dir .::/` reads the records root. I measured this at 11:49 ET.
 
 **Jobs:**
-- **J-W3B-3 (filed 11:54 ET):** the generator half of the Wave 3 gate on the venue, staged at `3ecfcea8`, using .vs tools only. Commands are in the mailbox entry and below. It builds no Bazel. The Bazel half (venue build, second build all hits, engine A) is W3-C's JOB W3C-2. It needs W3-A's venue Bazel and rules_vs's home, which John has not named. J-W3B-1 is superseded by W3C-2, because W3-C's `examples/miniature` exercises the real rules_vs.
+- **J-W3B-3 (filed 11:54 ET; re-staged 12:45 ET at `65f0138a`, see above):** the generator half of the Wave 3 gate on the venue, first staged at `3ecfcea8`, using .vs tools only. Commands are in the mailbox entry and below. It builds no Bazel. The Bazel half (venue build, second build all hits, engine A) is W3-C's JOB W3C-2. It needs W3-A's venue Bazel and rules_vs's home, which John has not named. J-W3B-1 is superseded by W3C-2, because W3-C's `examples/miniature` exercises the real rules_vs.
 
 ```
 cd <R> && git checkout 3ecfcea8bbaefa39d60eb7c30e16de30ebaebbd2 && export VS_ENGINE=wasmtime
