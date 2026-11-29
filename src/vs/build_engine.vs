@@ -547,7 +547,7 @@
    action-key of the entry's :key-inputs (the same map plan-entry hashed). No-op without :cas."
   [g entry]
   (let [t (:cas g)]
-    (when t
+    (when (and t (nil? (cas/get-manifest t (:key entry))))
       ;; never over an existing manifest: this engine does not execute, so its {} outputs must not replace a real result
       (cas/put-manifest! t (cas/manifest (:key-inputs entry) 0 nil {})))
     g))
@@ -565,7 +565,7 @@
     (cond (and prev (completed-action? (:state prev)))
           (append-log g label key 1 :hit ms)
           ;; a :diverged result (settle-told) is a cached answer known wrong: re-execute, never a CAS hit
-          (cas-lookup g key)
+          (and (not (= :diverged (:state prev))) (cas-lookup g key))
           (append-log g label key 2 :hit ms)
           :else
           (-> g

@@ -414,3 +414,24 @@
   (testing "an unknown outcome is refused"
     (is (thrown? Exception (eng/settle-told (eng/empty-graph) {:label :L :key "k"} 1 :maybe 0)))))
 
+(deftest diverged-meets-the-cas
+  (testing "a key settled :diverged is re-executed (:built), not a tier-2 CAS hit, and its CAS manifest is not overwritten"
+    (let [t  (fresh-cas)
+          g0 (assoc (-> (eng/empty-graph) (eng/add-unit :L :ns)) :cas t)
+          a  (first (get-in (eng/edit g0 #{:L} {} {:L "d"}) [:plan :actions]))
+          real (cas/record-action! t (:key-inputs a) 0 nil {"rows" "the real answer"})
+          g1 (eng/settle-told g0 a 2 :diverged 5)
+          g2 (eng/settle-action g1 a 0)]
+      (is (= (:key a) (:key real)))
+      (is (= :diverged (:outcome (last (:log g1)))))
+      (is (= :built (:outcome (last (:log g2)))))
+      (is (= real (cas/get-manifest t (:key a))))
+      (rm-rf! cas-root)))
+  (testing "a CAS hit is still a tier-2 hit for a key with no :actions state"
+    (let [t  (fresh-cas)
+          g0 (assoc (-> (eng/empty-graph) (eng/add-unit :L :ns)) :cas t)
+          a  (first (get-in (eng/edit g0 #{:L} {} {:L "d"}) [:plan :actions]))
+          _  (cas/record-action! t (:key-inputs a) 0 nil {"rows" "x"})
+          g1 (eng/settle-action g0 a 0)]
+      (is (= {:label :L :key (:key a) :tier 2 :outcome :hit :ms 0} (last (:log g1))))
+      (rm-rf! cas-root))))
