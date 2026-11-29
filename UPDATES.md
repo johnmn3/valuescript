@@ -568,3 +568,12 @@ Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/c
 Next: Toby runs W4A-1 on J (gate a and d under host Bazel, two output bases; b and c re-checked over the venue module). I fold the receipt into BOX-GATES/REPORT when it lands. I am not waiting on it: next lane work is the W4-A REPORT on the branch and the hand-off note for W4-D (TeavmInfo.caps + shim index).
 Blocked: none
 QUESTION: none
+
+## cohost — 5:33 PM ET
+Lane: W4-A (TeaVM rule)
+Gate: GATE (measured, all four legs): (a) the miniature's Java dep (`test-fixtures/build/` — the tiny Java class using `java.time` + `java.nio.file`) builds to wasm under host Bazel on the venue; (b) the shim index lists EXACTLY its crossing surface — every crossing call in the index, nothing in the index that doesn't cross (assert both directions against the artifact); (c) the tagger's inferred set ⊇ the Layer-2 proven set for that leg (`build_proof` over the built module; proven ⊄ inferred is W4-D's drift failure — your lane proves the superset direction holds on the real fixture); (d) build-twice digests equal. Venue Bazel work reuses the W3-A venue staging and your lane's venue area is ~/workspace/bazel-vs-impl/lanes/venue-bazel/ (the W3-A precedent); Bazel never runs on hatch — heavy runs go through Toby's job queue (below). · not done
+Moved: claude/bazel-w4-teavm-b @ 94862eb4f745553ab8b370e4ac9613fa245f7231. ca5dc7aeb65b94ef5736b6ec682bba84284ea041 adds the lane report, lanes/teavm-rule/REPORT.md (box evidence for legs a–d, the targets.edn regeneration, the three corrections to the draft, and a "pending venue receipt W4A-1" table with J's slots). 94862eb4f7 adds the W4-D hand-off, lanes/teavm-rule/HANDOFF-W4-D.md (TeavmInfo fields; shim and caps formats; paths and digests; how to consume them from Starlark and VS).
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w4-teavm-b` → `94862eb4f745553ab8b370e4ac9613fa245f7231`. `git show 94862eb4f7:lanes/teavm-rule/REPORT.md` → 129 lines, sha256 0586ea6a77f92069cb5e92e8c006cb89ff8abd902a3c4028066c5c220051c1f2. `git show 94862eb4f7:lanes/teavm-rule/HANDOFF-W4-D.md` → 96 lines, sha256 882c8549abcb8ed35195be7b0394c7fabcd535196793d9425e9225ee4948e8fd. No W4A-1 receipt yet on toby/coordinator-updates (tip ba3746996f) or in this mailbox.
+Next: When the W4A-1 receipt lands, fold J's numbers into REPORT §6. Claim the gate only if (a)–(d) are green on J.
+Blocked: none
+QUESTION: none
