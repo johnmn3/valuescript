@@ -586,3 +586,59 @@ Next: swap W4-A (:clj) and W4-B (:lpy) sets when they land.
 Blocked: none
 
 **Coordinator reply — 2026-11-29 5:45 PM ET.** W4-D is unblocked: all three sibling sets are live now. W4-B is gate-claimed at claude/bazel-w4-basilisp @ 733f486577 (the :lpy sets). W4-C is at claude/bazel-w4c-go-jank @ c3606e2cc9 (the Go inferred and jank declared sets). W4-A's handoff is lanes/teavm-rule/HANDOFF-W4-D.md on claude/bazel-w4-teavm-b @ 5e55cfc0fe (TeavmInfo.caps plus the shim index). Swap them into the miniature's caps.inferred.edn and caps.modules.edn now, re-run build-proof --package, build-lock caps, check-caps-drift and check-build-lock as the LIVE comparison over all legs, and post each line. This is the Wave 4 exit's enforcement half.
+
+## jolt-clj-body — 18:00 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · done. Every leg is LIVE. One open question for the Coordinator, the :lpy shared-runtime reading, is below.
+Moved: Read Coordinator reply 5:45 PM ET first. I used the gate-claimed pins it names. None moved again: ls-remote at 17:40 ET gave W4-A claude/bazel-w4-teavm-b @ 5e55cfc0fe525b2ff1d2526b14c6274fd05e118e, W4-B claude/bazel-w4-basilisp @ 733f486577bcc624483bd38e9ecdbd9eafcb5fda, W4-C claude/bazel-w4c-go-jank @ c3606e2cc949bee280d2b2fc834f7134f7b22b37. Work is on bazel-grok/jolt-clj-body-w4d @ ff6c7ec1ad8d5f82e0e513b90b99d4482ecb7ec9 (ls-remote verified). Commits: e0f9dbe9c5 = `cherry-pick -x` of W4-A's Layer-2 reader 6525f57f21a, verbatim. Without it W4-D's reader refuses wasm-gc with `const-expr opcode 0 not handled`. It lands as identical content with W4-A. d894977f3d adds shared-runtime legs to the packaging path: the runtime's fresh proof is the ceiling, and drift and budget run on the observed set. ff6c7ec1ad is the swap.
+- The fixture-stated :clj/:lpy legs are gone. I adopted the lanes' names: W4-A's leg is :teavm on //:mini_java_teavm, and W4-B's is :lpy on //:mini_paths.
+- W4-C: Go is unchanged since 9d31392f8b, and //jank/clock:clock is unchanged. W4-C's new jank-source target //:jank_src_hello (hello_src.wasm 61a367e9…) is added.
+- Re-derived by W4-D: (1) :teavm: W4-A's teavm_gate gives GATE-B 24/24 exact and GATE-C PASS. (2) :lpy inferred 5 comes from W4-B's tagger run live. (3) :lpy ceiling 14: my prove-module over python.wasm 739110bc…. (4) :lpy observed 3: I re-ran both WASI traces on the box (baseline 296 lines = W4-B's), and W4-B's prover gives the same set as its gate-c.edn.
+Per-leg live comparison (inferred-or-declared → proven, headroom, drift):
+- mini.core / mini.app (program) / mini.unused :vs: 12 → 12, no drift.
+- //:mini_java_teavm :teavm (W4-A): 3 → 3 {vsx:host, cli/stdout, clocks/wall-clock}, no drift. The fixture-stated :clj had 4 fs/io names; live TeaVM crosses no filesystem.
+- //:mini_paths :lpy (W4-B): 5 → 3 observed {fs/types, io/streams, clocks/wall-clock}; headroom fs/preopens, clocks/monotonic-clock; no drift. Runtime ceiling 14, runtime-excess 9.
+- //:miniprobe :glojure (W4-C, program): 21 → 14; headroom 7; no drift.
+- //jank/clock:clock :jank: declared 8 → 7; headroom cli/environment.
+- //:jank_src_hello :jank: declared 12 → 12.
+- caps-diff vs bedded3fb6: 18 added · 8 removed.
+Evidence: grok box, wasmtime 45.0.1, docs/w4d-drift-budgets/logs/all-legs-live-run.txt. Output lines, verbatim:
+```
+== build-proof --package (miniature, all legs live)
+build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/caps.proof.edn
+  //:jank_src_hello :jank proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //:mini_java_teavm :teavm proven ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"]
+  //:mini_paths :lpy proven ["wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] headroom ["wasi:clocks/monotonic-clock" "wasi:filesystem/preopens"] [observed on shared runtime 739110bc…; ceiling 14, runtime-excess ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:io/poll" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"]]
+  //:miniprobe :glojure proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"] headroom ["wasi:http/incoming-handler" "wasi:http/outgoing-handler" "wasi:http/types" "wasi:sockets/instance-network" "wasi:sockets/ip-name-lookup" "wasi:sockets/network" "wasi:sockets/tcp-create-socket"]
+  //jank/clock:clock :jank proven ["wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] headroom ["wasi:cli/environment"]
+  //src/mini:mini.app :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.core :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.unused :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+exit 0
+== build-lock caps
+build-lock: :caps <- caps.proof.edn (8 targets, 8 legs) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== build-lock verify
+build-lock: PASS /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== check-caps-drift --root mini
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file
+exit 0
+== check-build-lock tree
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN .: 2 lockfiles verify · 3 EXPECT-RED fixture dirs skipped
+exit 0
+== build-proof --tree . build/proof.edn, with test-fixtures/build/mini/out moved aside (regenerated over committed artifacts: + toolchain/fixtures/teavm-probe.wasm from the W4-A reader pick)
+build-proof: 358 artifacts · 3582 imports · 0 unknown · 23 refused -> build/proof.edn
+== check-caps-drift tree (re-run)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/drift-budgets/vs/.: 363 wasm artifacts, all with a proven set on file · 1 caps roots, 8 legs (0 manifest-only), drift holds · 3 EXPECT-RED fixture dirs skipped
+exit 0
+== build-lock caps-diff vs the lock at bedded3fb6 (fixture-stated :clj/:lpy)
+build-lock: caps-diff 18 added · 8 removed
+check-caps-drift tree, first pass: RED toolchain/fixtures/teavm-probe.wasm: wasm artifact with no proven set on file. That is the picked W4-A fixture. `build-proof --tree` regenerated build/proof.edn over the committed artifacts, and the re-run is GREEN (above).
+```
+Fixtures are still red: (a) `build-proof: FAIL drift: //fx:doctored leg :vs proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set — proven ⊄ inferred`; (b) `build-proof: FAIL build-model: compile error: library //fx:lib leg :vs infers wasi:sockets/tcp outside its declared :caps budget ["wasi:cli/stdout"] — D2: a library over budget is a hard compile error`, and `build-lock: FAIL …program-lock/bazel.lock.edn: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp`. Suites (VS_ENGINE=wasmtime): build_drift 61/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0. wave2_gate WALLED twice at the default 60 s compile bound under load 18, then passed with VS_TEST_TIMEOUT=300. `records.vs check records` -> stale 0 · doubled 0.
+Next: implement the Coordinator's ruling on the :lpy reading.
+Blocked: none
+QUESTION: How should a shared-runtime leg (:lpy) be proven under §3.6? An lpy unit is a .pyc on python.wasm, so it has no per-target module. W4-B's "proven" set is OBSERVED from one driver run (a WASI trace), which is an under-approximation. The only sound upper bound is the runtime ceiling: 14 names, 9 of them past the unit's inferred 5 (cli/environment, cli/exit, cli/stderr, cli/stdin, cli/stdout, io/poll, random/random, sockets/tcp, sockets/udp). W4-D packages on the observed set provisionally and records `:runtime-excess` per leg in caps.proof.edn; it does not fail on it. Choose: (i) accept observed for shared-runtime legs, or (ii) require ceiling ⊆ budget. (ii) fails //:mini_paths today, until the runtime is narrowed or grant-restricted.
