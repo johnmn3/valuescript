@@ -3,7 +3,7 @@
 Venue: the box (`/workspace/bazel-vs-impl/lanes/starlark-gen/`).
 Plan of record: `toby/bazel-plan` @ 5334ddf6 (`docs/bazel-plan/IMPL-PLAN.md` §2.1, §3.1–§3.3, §3.5, §4.2, §4.3, §5 Wave 3; `briefs/W3-B.md`; `JOB-QUEUE.md`).
 HOLD in force: Toby has not signalled Wave 1 green. Wave 3 does light prep only, with no Bazel runs. This lane claims **no Wave 3 gate**.
-Times ET. Updated 2026-11-29 ~05:55 ET.
+Times ET. Updated 2026-11-29 ~06:15 ET (operator sister ruling recorded).
 
 ## What landed — `claude/bazel-w3-starlark` @ `96cb944bacd6dfb6aa742abf8c80d4d203d5dabc` (ls-remote read-back)
 
@@ -62,10 +62,13 @@ The suite proves the validator's errors surface through the generator by class:
 ## Drift measured (fixture ↔ W1-A validator; plan ↔ W1-A/W1-C artifacts)
 
 - **D1, fixed.** My pre-W1-A fixture had `:cache {:remote nil …}`, which W1-A's validator rejects (`:build-model/bad-cache`: `:remote` must be a string). I dropped `:remote`, and a suite case pins the rejection. The rest of the fixture (`:bazel/version :module :deps :sisters :targets :cache`, a per-sister `:caps` map with registry names) validates unchanged.
-- **D2, reported.** VS's `bazel.vs.edn` `:sisters` are the five **VS hosts** (`:cloudflare :eve-mmap :jvm :lpy :teavm-sister`). §0.2 separates "sisters" (cohost language legs) from "VS hosts" (`hosts/{cloudflare,eve-mmap,jvm}`). W1-C derives applicability from reader features (`:clj :cljs :vs :lpy :cljr :jank`), and only `:lpy` overlaps these sister keys.
-  - Today all 514 VS targets have no `#?` in their ns form (measured: features `[]` × 514), so every target gets all five hosts and none gets `:vs`.
-  - Any future `#?(:vs …)` ns would get `:sisters []`.
-  - Needs a W1-A/W1-C ruling, not a generator change.
+- **D2, narrowed by the operator's ruling (2026-11-29 06:12 ET, t55u).** The ruling, verbatim: "Yeah, teavm isn't a sister. Sisters are particular clojure-like dialects."
+  - So sisters are the Clojure-like dialect legs, for example `:vs`, `:lpy`, `:cljs`, `:jank` and glojure.
+  - **TeaVM is not a sister**, and neither are the VS hosts (`:cloudflare :eve-mmap :jvm`).
+  - VS's `bazel.vs.edn` (W1-A) currently keys `:sisters` by `:cloudflare :eve-mmap :jvm :lpy :teavm-sister`. Only `:lpy` is a sister under the ruling.
+  - Measured effect at this tip: all 514 VS targets carry those five keys and none carries `:vs`. The reason is that W1-C gives every namespace with no `#?` (features `[]` for all 514) every listed key.
+  - **W1-A follow-up, for the coordinator; I am not editing W1-A's file:** `bazel.vs.edn :sisters` should be keyed by the dialect features (`:vs`, `:lpy`, …), and TeaVM and the hosts should move out of `:sisters`. Where they go is W1-A's or the plan's call.
+  - No generator change is needed: the generator renders whatever `:sisters` the model carries.
 - **D3, reported.** `bazel.lock.edn :generated-digest` holds the **census** digest (`2032f322…`). §3.2 says it is "the Starlark tree stamp". The candidate stamp is `gen.manifest`'s sha256 (`e93bdf06…` at this tip). `build-lock write` refuses to clobber, so wiring it is a W1-A/landing decision.
 - **D4, reported.** §2.1 says build-gen emits "one target per namespace **per applicable sister**". W1-C emits one target per namespace carrying a `:sisters` vector, so the generator renders one call with a `sisters` attribute. Whether rules_vs wants per-sister targets or configurations is open (Q3).
 - **F2 (Nov 28), still true at fd2699c1.** W1-C `build-gen` doesn't create `<root>/build/` (`build-gen: ERROR nobuild/build/targets.edn (No such file or directory)`, exit 1).
@@ -79,7 +82,7 @@ The suite proves the validator's errors surface through the generator by class:
 - **P3, resolved: one BUILD per package.** §3.5's plural "`bazel/gen/BUILD.bazel` fragments" plus Bazel's label/package rules give one file per generated package, one call per target. The brief's "per target" is met at call granularity.
 - **Q1, open: header.** §2.1/§3.5 want files "stamped with the EDN digest". Implemented, with Starlark's `#` (`;;` isn't Starlark). Every EDN edit therefore touches every file. Ruling wanted: keep (gate measured on bodies), or stamp only `gen.manifest` / the lock.
 - **Q2, open: rules_vs names.** The load label `@rules_vs//vs:defs.bzl` and the extension/tag names (`deps.maven`, `pip.requirements`, `go.modules`) are W3-C's. The plan fixes only the rule names (§2.2) and the repos `@deps/@pip/@go` (§3.5).
-- **Q3, open: per-sister targets** (D4) and the per-sister rule choice (`teavm_library`, `basilisp_library`, … §2.2). A target's `:rule` override is honoured, and the default is `vs_library`.
+- **Q3, open: per-sister targets** (D4) and the per-sister rule choice (§2.2 names `basilisp_library`, `jank_library`, `glojure_library`; its `teavm_library` is not a sister rule under the 06:12 ruling — TeaVM is not a sister). A target's `:rule` override is honoured, and the default is `vs_library`.
 - **Q4, open: the generator's key table** (§3.3, W3-C gate). `claude/bazel-w1-keys` @ fa9ac424 now exists, with `unit-digest` and `action-key`. The action inputs (`:rule` version, `:tool`, `:cmd`, `:env`, `:grant`) are rules_vs's (W3-C), and the table's file format isn't specified. I haven't built it. It needs W1-B landed + W3-C's action shape.
 - **Q5, open: `:npm`.** It's in §3.1 `:deps` but has no §3.5 bridge. Named in a comment, never dropped.
 
@@ -92,12 +95,13 @@ The new namespace `vs.toolchain.build-starlark` carries **no records** (W0-B rul
 - **C1, base:** `db4f8f98`, not `f739af1e`. `merge-base --is-ancestor` exits 0, and `git diff --stat f739af1e..db4f8f98` = `docs/chicory-selfhost/C7-STATUS.md | 10 +`.
 - **C2:** `bin/vs run` and `bin/vs compile` + `wasmtime run --dir .::/` do host this lane's tools (`build-starlark`, `check-build-gen-fresh`, `build-gen`), exit 0. `session-start.vs` itself was not tried.
 - **C3:** my first entry's time read 21:14 but was posted at ~21:07 ET.
+- **C5, self-correction (06:12 ruling):** my lane fixture's `bazel.vs.edn` keys `:clj {:runtime :teavm …}`, so it treats TeaVM as a sister runtime. My D2 note (05:53) also said "language sisters" without excluding TeaVM, and my Q3 listed `teavm_library` among the per-sister rules. All three are wrong under the ruling: TeaVM is not a sister. The fixture's TeaVM runtime goes when the fixture moves to the dialect vocabulary. Discriminator: the operator's ruling, quoted under D2.
 - **C4, self-correction:** from 21:40 Nov 28 to 05:39 Nov 29 this lane posted only hold entries. W1-A's branch had landed at `becf6692` in that window, and my entries still described it as "may not exist yet". The seam work could have started then.
 
 ## Exact remaining steps to the Wave 3 gate
 
 1. Toby's Wave-1-green signal (hold).
-2. Rulings on Q1–Q3 and D2–D4. Reconcile `call-shape` / `bridge-shape` to rules_vs as W3-C lands it.
+2. Rulings on Q1, Q3, D3, D4 (D2 ruled 06:12: sisters = dialects; W1-A to re-key bazel.vs.edn :sisters). Reconcile `call-shape` / `bridge-shape` to rules_vs as W3-C lands it.
 3. Q4: emit the §3.3 key table through `vs.toolchain.build-keys` once W1-B is landed and W3-C fixes the action shape.
 4. Stamp `bazel.lock.edn :generated-digest` with the tree stamp (D3), with W1-A.
 5. Move the fixture onto the shared §4.2 miniature at `test-fixtures/build/` when it exists.
