@@ -1,32 +1,51 @@
-;; W3-D-2 REHEARSAL on the box, 2026-11-29 12:31 PM ET.
-;; These numbers are a box rehearsal, NOT venue proof and not a gate claim.
-;; First attempt failed (missing make, WALL-SEC 22); retry after GNU Make 4.4.1 is recorded here.
-;; The python.wasm binary is not in git.
+;; wasm CPython — complete manifest. Box rehearsal only so far for the venue
+;; column (W3-D-2 is running on J). python.wasm blob is on disk, not in git.
+;; SOURCES quoted digest does not match this box's build.
 {:sister    :wasm-cpython
  :pin       {:repo "johnmn3/valuescript"
              :ref  "claude/zealous-lamport-t99phl (specs/sister/lpy/rebuild.sh)"
              :sha  "9f2bdd2a267590bb09e562c0b310baa91ca47ce8"
              :source-tarball-sha256 "99dbc847fb6a3fb26358370fb4c591215864116ebb584f2b89ab0b74c51dfa2a"}
- :build     {:command "bash specs/sister/lpy/rebuild.sh /tmp/w3d2-lpy-rehearsal"
-             :kind "rehearsal"
+ :build     {:command "bash specs/sister/lpy/rebuild.sh /tmp/w3d2-lpy-rehearsal"}
+ :rehearsal {:kind "rehearsal"
              :venue "box (REHEARSAL — not venue proof)"
+             :when-et "2026-11-29 12:31 PM ET"
+             :first-attempt "FileNotFoundError: make; WALL-SEC 22 at 12:29:10 PM ET; then GNU Make 4.4.1 installed"
              :wall-s 94
              :loadavg {:start "5.06 2.82 2.25"
                        :start-et "2026-11-29 12:29:54 PM ET"
                        :end "6.34 3.90 2.69"
                        :end-et "2026-11-29 12:31:28 PM ET"}
-             :tools "Python 3.13.5; GNU Make 4.4.1 (installed after first miss); wasmtime 45.0.1"
-             :first-attempt "FileNotFoundError: make; WALL-SEC 22 at 12:29:10 PM ET"
+             :tools "Python 3.13.5; GNU Make 4.4.1; wasmtime 45.0.1"
              :build-exit 0
-             :job "W3-D-2 rehearsal / box"}
- :artifact  {:path "src/Python-3.13.18/cross-build/wasm32-wasip1/python.wasm"
-             :size-bytes 29336504
-             :sha256 "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
-             :sources-quoted-sha256 "d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868"
-             :sources-sha-match false}
- :smoke     {:command "wasmtime run … python.wasm -c 'import sys; print(sys.version)'"
-             :exit 0
-             :result "3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk (https://github.com/llvm/llvm-project 26a1d6601d727a96f43"}
- :cas       {:blob nil :action-key nil :ac-path nil}
+             :artifact {:path "src/Python-3.13.18/cross-build/wasm32-wasip1/python.wasm"
+                        :size-bytes 29336504
+                        :sha256 "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+                        :sources-quoted-sha256 "d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868"
+                        :sources-sha-match false}
+             :smoke {:command "wasmtime run … python.wasm -c 'import sys; print(sys.version)' with --dir $OUT/src/Python-3.13.18"
+                     :exit 0
+                     :result "3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk (https://github.com/llvm/llvm-project 26a1d6601d727a96f43"}
+             :cas {:blob "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+                   :blob-path "cas-standin/cas/739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+                   :blob-on-disk true
+                   :action-key "055499467911f3b42bfaa1ea03a77015375af58a7c10470947610ed89c96bd25"
+                   :ac-path "cas-standin/ac/055499467911f3b42bfaa1ea03a77015375af58a7c10470947610ed89c96bd25"
+                   :action-key-kind "stand-in (not a §3.3 build_keys key)"}}
+ :venue     {:kind "venue"
+             :venue "J"
+             :status "not yet folded — W3-D-2 is running on J; see REPORT.md fold-in section"}
+ :mismatch-note "python.wasm contains build timestamps (Nov 29 2026, 12:31:25 from Py_GetBuildInfo / __DATE__ / __TIME__) and absolute paths (/tmp/w3d2-lpy-rehearsal/...). wasi.py can set SOURCE_DATE_EPOCH from git log, but this rebuild was from the official tarball (no git), and rebuild.sh does not pin SOURCE_DATE_EPOCH. SDK in the binary is wasi-sdk 24 / Clang 18.1.2-wasi-sdk — same series SOURCES names. The 2026-11-23 SOURCES digest is therefore not expected to match a later build in a different directory without a pinned epoch and path."
+ :fetch-proof {:kind "rehearsal"
+               :when-et "2026-11-29 2:04:54 PM ET"
+               :wall-s 0
+               :loadavg {:start "5.70 5.20 3.60" :end "5.70 5.20 3.60"}
+               :proof-dir "/tmp/tmp.juuFBnx3Ro"
+               :digest-match true
+               :clean-smoke-exit 1
+               :clean-smoke "Could not find platform independent libraries <prefix>"
+               :prefix-smoke-exit 0
+               :prefix-smoke "3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk (https://github.com/llvm/llvm-project 26a1d6601d727a96f43"
+               :no-rebuild true}
  :trust-tier :team/local
- :note "rehearsal / box only; sha256 does not match SOURCES; do not treat as a venue CAS digest"}
+ :note "rehearsal blob on disk only, not committed; sha256 does not match SOURCES"}
