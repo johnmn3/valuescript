@@ -26,7 +26,7 @@ required to fetch a blob (copy by digest and sha256sum).
   1. `bash multi-bodied/teavm/fetch-fork-upstream.sh` (the tree has no `gradle-wrapper.jar`)
   2. `bash multi-bodied/teavm/test/fork-hello.sh`
 - Smoke: `fork-hello.sh` should print a line starting `c1-fork-ok` and exit 0. A digest-only fetch can `unzip -t` the jars (valid zip; `org/teavm/vm/TeaVM.class` is in the core jar) but cannot replay `c1-fork-ok` without the fork tree.
-- Venue digest: not yet folded.
+- Venue: NOT RUN (2:05 PM ET). The request file failed a runtime safety check on Toby's seat; nothing was staged. A re-file is in `job-requests/W3-D-4-teavm.md`. Until a venue digest exists, the rehearsal blobs above are what you can fetch here.
 
 ## W4-B — 1brc (wasm CPython)
 
@@ -40,7 +40,7 @@ required to fetch a blob (copy by digest and sha256sum).
 - Smoke: wasmtime  (flags in `job-requests/W3-D-2-wasm-cpython.md`)
   `wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 --argv0 cross-build/wasm32-wasip1/python.wasm --dir <Python-3.13.18 prefix>::/ --env PYTHONDONTWRITEBYTECODE=1 python.wasm -c 'import sys; print(sys.version)'`
   The wasm blob alone is not enough; mount the WASI prefix/stdlib from the same `rebuild.sh` output. Expected: a `3.13.18 …` line, exit 0.
-- Venue digest: not yet folded.
+- Venue digest (J, 2:05 PM ET): sha256 `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7` (29338256 bytes). Matches neither SOURCES nor the rehearsal digest. Bytes are on J, not in this stand-in yet. Prefer the venue digest for W4-B once the bytes are reachable; until then the rehearsal blob on disk is the one you can fetch here.
 
 ## W4-C — ds-lanes (glojure)
 
@@ -51,7 +51,7 @@ required to fetch a blob (copy by digest and sha256sum).
 - Fetch: `cp cas-standin/cas/<sha256> glj && chmod +x glj && test "$(sha256sum glj | awk '{print $1}')" = "<sha256>"`
 - Rebuild: Go 1.24+, `go build -o glj ./cmd/glj` at the peeled sha. This command is **not** byte-reproducible on this box (two immediate rebuilds produced different sha256s and Go buildids; smoke still printed `glojure v0.7.22`). Prefer the fetched rehearsal digest, or record a new digest if you rebuild.
 - Smoke: `./glj --version` — expect `glojure v0.7.22`, exit 0. This smoke works from the blob alone in a clean directory.
-- Venue digest: not yet folded.
+- Venue: FAILED as filed (2:05 PM ET). J has no Go (`go: command not found`, exit 127). No venue digest. Keep using the rehearsal blob or rebuild at the pin (Go 1.24+). The venue receipt completes when Go ≥ 1.24 exists on J.
 
 ## Endive (not a Wave 4 consumer above, but the other built sister)
 

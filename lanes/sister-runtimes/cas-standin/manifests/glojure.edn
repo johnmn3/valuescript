@@ -29,7 +29,11 @@
                    :action-key-kind "stand-in (not a §3.3 build_keys key)"}}
  :venue     {:kind "venue"
              :venue "J"
-             :status "not yet folded — W3-D-3 is queued behind W3-D-2 on J; see REPORT.md fold-in section"}
+             :source "Coordinator reply — 2026-11-29 2:05 PM ET on toby/coordinator-updates @ 19b54eeea207b6875cc71a5a3db156717b53c777"
+             :status "FAILED as filed"
+             :pin-verified "28890e905f38cb8f136e681b920b09abbc5ba1f2"
+             :failure "go: command not found, script exit 127; go absent from PATH, /usr/local/go, /opt/go, ~/go, ~/.local/bin"
+             :note "No build attempted, no fix improvised. The receipt completes the moment Go >= 1.24 exists on J. No artifact, no sha256."}
  :determinism {:command "go build -o glj ./cmd/glj"
                :pin "28890e905f38cb8f136e681b920b09abbc5ba1f2"
                :when-et "2026-11-29 2:02 PM ET"

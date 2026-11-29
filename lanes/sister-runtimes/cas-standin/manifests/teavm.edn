@@ -40,7 +40,10 @@
                    :action-key-kind "stand-in (not a §3.3 build_keys key)"}}
  :venue     {:kind "venue"
              :venue "J"
-             :status "not yet folded — W3-D-4 is queued behind W3-D-2/3 on J; see REPORT.md fold-in section"}
+             :source "Coordinator reply — 2026-11-29 2:05 PM ET on toby/coordinator-updates @ 19b54eeea207b6875cc71a5a3db156717b53c777"
+             :status "NOT RUN"
+             :failure "the detailed request file failed a runtime safety check when read from Toby's seat; no step sourced from it was executed and nothing was staged"
+             :note "Needs a re-file that passes the check, or John's go-ahead naming the step. No artifact."}
  :fetch-proof {:kind "rehearsal"
                :when-et "2026-11-29 2:04:54 PM ET"
                :wall-s 1

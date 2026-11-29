@@ -34,7 +34,30 @@
                    :action-key-kind "stand-in (not a §3.3 build_keys key)"}}
  :venue     {:kind "venue"
              :venue "J"
-             :status "not yet folded — W3-D-2 is running on J; see REPORT.md fold-in section"}
+             :source "Coordinator reply — 2026-11-29 2:05 PM ET on toby/coordinator-updates @ 19b54eeea207b6875cc71a5a3db156717b53c777"
+             :status "DONE"
+             :pin-verified "9f2bdd2a"
+             :wall-s 221
+             :loadavg {:start "0.37" :start-et "2026-11-29 2:00:31 PM ET"
+                       :end "3.65" :end-et "2026-11-29 2:04:12 PM ET"
+                       :note "coordinator reported these as single load figures, not a three-number loadavg"}
+             :artifact {:path "cross-build/wasm32-wasip1/python.wasm"
+                        :size-bytes 29338256
+                        :sha256 "9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7"
+                        :sources-quoted-sha256 "d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868"
+                        :sources-sha-match false
+                        :rehearsal-sha256 "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+                        :rehearsal-sha-match false}
+             :smoke {:command "wasmtime (as filed)"
+                     :exit 0
+                     :result "3.13.18 version line under wasmtime (exact line not quoted in the 2:05 PM ET reply)"}
+             :cas {:blob "9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7"
+                   :blob-path "cas-standin/cas/9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7"
+                   :blob-on-disk false
+                   :action-key "d8f582af6223fd94c8799237b9541a8383104f026aeec35e01acc841d012713a"
+                   :ac-path "cas-standin/ac/d8f582af6223fd94c8799237b9541a8383104f026aeec35e01acc841d012713a"
+                   :action-key-kind "stand-in (not a §3.3 build_keys key)"}
+             :note "third distinct digest for the same pin; blob is on J, not on this box"}
  :mismatch-note "python.wasm contains build timestamps (Nov 29 2026, 12:31:25 from Py_GetBuildInfo / __DATE__ / __TIME__) and absolute paths (/tmp/w3d2-lpy-rehearsal/...). wasi.py can set SOURCE_DATE_EPOCH from git log, but this rebuild was from the official tarball (no git), and rebuild.sh does not pin SOURCE_DATE_EPOCH. SDK in the binary is wasi-sdk 24 / Clang 18.1.2-wasi-sdk — same series SOURCES names. The 2026-11-23 SOURCES digest is therefore not expected to match a later build in a different directory without a pinned epoch and path."
  :fetch-proof {:kind "rehearsal"
                :when-et "2026-11-29 2:04:54 PM ET"

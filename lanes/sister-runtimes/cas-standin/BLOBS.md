@@ -11,6 +11,8 @@ Written 2026-11-29 on the box. No numbers invented.
 | teavm-rehearsal-core-0.14.1-c1.jar | teavm | rehearsal | 3006675 | `1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63` | `cas-standin/cas/1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63` | yes | no |
 | teavm-rehearsal-classlib-0.14.1-c1.jar | teavm | rehearsal | 17731323 | `b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62` | `cas-standin/cas/b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62` | yes | no |
 | teavm-rehearsal-tools-core-0.14.1-c1.jar | teavm | rehearsal | 68350 | `b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e` | `cas-standin/cas/b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e` | yes | no |
+| wasm-cpython-venue-python.wasm | wasm-cpython | venue | 29338256 | `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7` | `cas-standin/cas/9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7` | NO | no |
+|  |  |  |  |  |  |  | note: Venue binary is on J; not retrievable without ssh. Manifest only. Matches neither SOURCES d87211f0… nor rehearsal 739110bc…. |
 | endive-venue-vs-interp | endive | venue | 194576 | `1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943` | `cas-standin/cas/1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943` | NO | no |
 |  |  |  |  |  |  |  | note: Venue binary is on J (/home/john/j/w3d1-endive-job/); not retrievable without ssh. Manifest only. |
 

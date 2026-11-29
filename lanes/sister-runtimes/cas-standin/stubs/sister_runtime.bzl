@@ -45,6 +45,8 @@ SISTER_RUNTIMES = {
         "artifact_size": 29336504,
         "sources_quoted_digest": "d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868",
         "sources_sha_match": False,
+        "venue_digest": "9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7",
+        "venue_size": 29338256,
         "smoke_command": "wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 --argv0 cross-build/wasm32-wasip1/python.wasm --dir <Python-3.13.18 prefix>::/ --env PYTHONDONTWRITEBYTECODE=1 <python.wasm> -c 'import sys; print(sys.version)'",
         "smoke_expect": "3.13.18",
         "smoke_exit": 0,
