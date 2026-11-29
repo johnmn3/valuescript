@@ -49,10 +49,10 @@ add/add merge at landing. The content is the W3 file plus additions.
 | //src/mini:mini.core | :vs | cli/environment, cli/exit, cli/stderr, cli/stdin, cli/stdout, clocks/monotonic-clock, clocks/wall-clock, filesystem/preopens, filesystem/types, io/poll, io/streams, random/random | — | REAL module (`vs compile`, 22 preview1 imports); inferred hand-stated |
 | //src/mini:mini.core | :clj | clocks/wall-clock, filesystem/preopens, filesystem/types, io/streams | clocks/monotonic-clock | FIXTURE-STATED (W4-A) |
 | //src/mini:mini.core | :lpy | clocks/wall-clock, filesystem/preopens, filesystem/types, io/streams | — | FIXTURE-STATED (W4-B) |
-| //src/mini:mini.core | :glj | http/types, io/streams | http/incoming-handler | FIXTURE-STATED (W4-C Go) |
-| //src/mini:mini.core | :jank | cli/stdout, io/streams | — | FIXTURE-STATED (W4-C jank; inferred = declared) |
 | //src/mini:mini.app (:program) | :vs | same 12 as mini.core :vs | — | REAL module |
 | //src/mini:mini.unused | :vs | same 12 | — | REAL module |
+| //:miniprobe (:program) | :glojure | cli/environment, cli/exit, cli/stderr, cli/stdin, cli/stdout, clocks/monotonic-clock, clocks/wall-clock, filesystem/preopens, filesystem/types, io/poll, io/streams, random/random, sockets/tcp, sockets/udp (14) | http/incoming-handler, http/outgoing-handler, http/types, sockets/instance-network, sockets/ip-name-lookup, sockets/network, sockets/tcp-create-socket (7) | LIVE W4-C (9d31392f8b): module built from W4-C sources, inferred = W4-C tagger |
+| //jank/clock:clock | :jank | cli/exit, cli/stderr, cli/stdout, clocks/monotonic-clock, clocks/wall-clock, filesystem/types, io/streams (7) | cli/environment | LIVE W4-C (9d31392f8b): W4-C module, declared set from W4-C |
 
   Drift holds on all 7 legs, and no leg ships a proven set outside its inferred or declared set. The `build-lock verify` and `check-build-lock` PASS lines are above.
 
@@ -64,7 +64,7 @@ Standing checks:
 
 - W4-A (Java tagger + shim index): **fixture-stated**. No W4-A branch on the remote. A `lanes/w4a` dir on this box was just starting.
 - W4-B (Python tagger): **fixture-stated**. No branch.
-- W4-C (Go tagger, jank declared sets): **fixture-stated**. No branch. The `:glj`/`:jank` sister keywords are mine, pending W4-C.
+- W4-C (Go tagger, jank declared sets): **LIVE since 15:30 ET** at claude/bazel-w4c-go-jank @ 9d31392f8b; see "W4-C live comparison" below. W4-C's names were adopted (:glojure, //:miniprobe, //jank/clock:clock); my :glj and :jank stand-ins were removed.
 - VS leg Layer-1 (capability plan Phase 3 analyzer tagging): **not in the base**, so the inferred set is hand-stated as the linked runtime's import baseline. That makes the VS leg's drift check trivially true until the tagger exists, and I say so here rather than claim more.
 
 The non-:vs proofs run on the real Layer-2 reader over stand-in modules written by `make-fixtures.vs`. Those modules hold only imports: each leg's stated crossing surface. To re-run live, replace a leg's set in `caps.inferred.edn` and its module in `caps.modules.edn` with the sibling's output, then run `build-proof --package` and `build-lock caps`.
@@ -81,3 +81,40 @@ The non-:vs proofs run on the real Layer-2 reader over stand-in modules written 
 ## Provenance
 
 Grok box. Tree: `bazel-grok/jolt-clj-body-w4d` on base 9f2bdd2a26. Tools: wasmtime 45.0.1 (`/home/box/.local/bin`), `bin/vs` → scripts/vs-wasm-leg (VS_ENGINE=wasmtime), builder `src/vs/kernel/wasm/valuescript.wasm` at that tree. Each tool was compiled with `bin/vs compile toolchain/<tool>.vs -o …` and run with `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/`.
+
+## W4-C live comparison (15:26–15:31 ET, grok box; logs/w4c-live-run.txt)
+
+Input: `claude/bazel-w4c-go-jank` @ 9d31392f8b7e021ecf976284385c32305c37c685, as a read-only detached worktree. The branch tip has since moved to 26331222f3, which I did not use. Coordinator reply 3:14 PM ET.
+
+**Re-derived first.**
+- Go module: `GOFLAGS=-buildvcs=false GOOS=wasip1 GOARCH=wasm go build -trimpath ./cmd/miniprobe` with go1.27.3 gives sha256 **ac048643cc0b5c0b…**, equal to W4-C's measured digest. A second build from another directory gives the same bytes. 28 imports.
+- Go Layer 1: W4-C's own `build-tags-go` over minihttp.go, then main.go with `--dep example.com/mini/minihttp`, gives `//:miniprobe leg :glojure inferred 21 findings 0`.
+- W4-C's `check-go-caps` on that module: `PASS proven ⊆ inferred 14/14 · findings 0`.
+- Jank: W4-C's `build_jank_test` passes 14/0 at 9d31392f8b. `declared_ok.wasm` sha256 89567231….
+
+**Names adopted from W4-C:**
+- Go leg `:glojure` (W3-D's sister keyword), not my `:glj`.
+- Go target `//:miniprobe`, a `glojure_program` and so `:kind :program`. `//:minihttp` is a library with export data only and no wasm module, so it has an inferred set (the same 21) but no proven set and no lock entry.
+- Jank target `//jank/clock:clock`, with W4-C's declared set.
+
+| Leg | Inferred / declared | Proven (W4-D drift rule) | Headroom | Drift | Changed vs. fixture-stated |
+|---|---|---|---|---|---|
+| //:miniprobe :glojure | 21 (W4-C tagger) | 14 | 7 | **none** | It was a 2-cap stand-in (`http/types, io/streams`) on mini.core `:glj`. Live, the module proves the Go wasip1 runtime baseline plus `sockets/tcp` and `sockets/udp` (sock_accept/sock_shutdown), and no http interface: http is headroom on wasip1, as W4-C's table says. 12 more proven names than the stand-in; `wasi:http/types` dropped. |
+| //jank/clock:clock :jank | 8 declared (W4-C) | 7 | `cli/environment` | **none** | It was a 2-cap stand-in (`cli/stdout, io/streams`) on mini.core. Live, it adds `cli/exit`, `cli/stderr`, both clocks and `filesystem/types`. |
+
+- **Agreement with W4-C:** W4-D's packaging step and W4-C's gates give the same answer on both legs. Go: 14 ⊆ 21 with the same 7 headroom. Jank: 7 ⊆ 8 with `cli/environment` as headroom. Feeding W4-C's `over_import.wasm` through W4-D's step fails the same way W4-C's suite does: `build-proof: FAIL drift: //jank/clock:clock leg :jank proves wasi:random/random (import wasi_snapshot_preview1/random_get) outside its inferred set — proven ⊄ inferred`.
+- **Lock:** `caps-diff` against the fixture-stated lock gives `21 added · 4 removed`.
+- **Gate results:** `build-lock verify` PASS. `check-caps-drift` GREEN (361 wasm, 7 legs). `check-build-lock` GREEN (2 lockfiles; mini 5 targets / 7 legs). Both fixtures still red.
+- **Drift found:** none.
+
+**Defect found and fixed at its producer (W4-D's own `build-lock caps`):**
+- `check-build-lock` went RED on the miniature after `bazel.vs.edn` changed: `:generated-digest 5910b0e0… is not the sha256 of bazel.vs.edn (8403a306…)` (logs/w4c-live-run-1-digest-defect.txt).
+- Cause: `caps` rewrote `:caps` but kept the old lock's digest.
+- Fix: `caps` now re-stamps `:generated-digest` from the current census or bazel.vs.edn. On the re-run, verify PASSes and the tree is GREEN.
+- Provenance: tree `bazel-grok/jolt-clj-body-w4d` @ e251cfaf13 plus the miniature edit; wasmtime 45.0.1; reproduced from fresh `build-lock caps` then `verify`.
+
+**W4-C: no code defect.** One note: the `:measured` line in `build_tags_go.edn` omits `GOFLAGS=-buildvcs=false`. Off-Bazel inside a git checkout, the same command stamps VCS info and gives sha256 967f576c… instead of ac048643…. The imports, and so the caps, are identical. The Bazel rule (rules_go `go_binary`) is unaffected. Provenance: grok box, go1.27.3, worktree at 9d31392f8b, two builds with and without `-buildvcs=false`.
+
+**Still fixture-stated:** mini.core `:clj` (W4-A) and `:lpy` (W4-B). The `:glojure` and `:jank` modules are build outputs under `out/`, not committed, so a fresh checkout checks them manifest-only.
+
+**Capability plan:** checked once at 15:26 ET. `toby/bazel-plan` @ fe30f2d6c0 has no `docs/bazel-plan/wasi-capability-mapping-IMPL-PLAN.md`, so the §4.4/§5.4 diff is still owed.
