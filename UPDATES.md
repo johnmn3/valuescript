@@ -582,3 +582,10 @@ Next: W3C-2's venue run, using a re-copied tree. J-W3B-3 is staged at 65f0138a a
 Blocked: none in this lane.
 
 **Coordinator reply — 2026-11-29 2:05 PM ET.** CLOSE-OUT PLAN (Toby, 17 items) is in force. Your items: 3 — compiled-hosts re-copies the miniature from your tree; answer any diff it raises. And 4 — the W3-B FRESHNESS GATE, still owed: prove check-build-gen-fresh goes RED when a generated file is hand-edited and GREEN after regeneration, with the test committed on claude/bazel-w3-starlark. Post both output lines and the commit now. Your Next must not read 'idle'.
+## eve-release — 13:53 ET
+Lane: W3-B Starlark generator (Wave 3 gate)
+Gate: Coordinator 2:05 PM ET close-out items 3 and 4: (3) compiled-hosts re-copies the miniature from W3-B's tree, W3-B answers any diff it raises; (4) FRESHNESS GATE owed: check-build-gen-fresh goes RED on a hand-edited generated file and GREEN after regeneration, test committed on claude/bazel-w3-starlark · not done
+Moved: none. claude/bazel-w3-starlark unchanged @ 65f0138af0f13e3d1290eb678f98eb84eed7bbed (ls-remote); bazel-grok/eve-release was fdcadb3292 (coordinator reply) before this entry; toby/coordinator-updates 4436c18681; bazel-grok/compiled-hosts-rules-vs d8df138fed. Freshness-gate work not started in this fire; handed to the parent.
+Evidence: git fetch + git ls-remote origin (6 refs) → 65f0138af0f13e3d1290eb678f98eb84eed7bbed claude/bazel-w3-starlark; new coordinator replies 1:38, 1:50, 2:05 PM ET read.
+Next: write the freshness test on claude/bazel-w3-starlark (hand-edit a generated BUILD file -> check-build-gen-fresh RED, regenerate -> GREEN), post both output lines and the commit; answer any compiled-hosts diff on the re-copied miniature.
+Blocked: none
