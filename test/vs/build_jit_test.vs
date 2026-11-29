@@ -1,10 +1,15 @@
 ;; vs-test-timeout: 300
 (ns build-jit-test
-  "W7 PREP (item 12; IMPL-PLAN §3.7, §5 W7-B): the JVM runner executes a vs_wasm_jar's wasm through the JIT
-   cache keyed by (module digest, runtime+version, platform, grant shape). The same jar run twice: the second
-   run is a cache hit with output identical to the first. The jar is packed by 1brc's vs.toolchain.build-jar
-   from the miniature's bazel.lock.edn (META-INF/vs/caps.edn consumed, not rebuilt)."
-  (:require [clojure.test :refer [deftest is testing]]
+  "W7 PREP (item 12; IMPL-PLAN §3.7, §5 W7-B): the JVM runner on endive's JIT. The gate run is two separate JVM
+   processes of hosts/jvm `clojure -M:endive-jit` (endive 1.2.0, run.endive.compiler) over the miniature jar and one
+   tier-2 cache; its receipts, outputs and the cache it wrote are test-fixtures/build/jit/endive-gate/. This file
+   checks them from the VS side: run 1 a miss, run 2 a hit with byte-identical output; the runner's key equals the
+   key vs.toolchain.build-jit computes here; the cache the runner wrote is a build-cas tier-2 store whose manifest
+   re-keys under build-cas's own reader and whose artifact verifies; the jar is the one 1brc's packer makes from the
+   miniature lock; a narrower grant is refused naming the capability. The live JVM test is
+   hosts/jvm/test/vs/host/endive_jit_test.clj (clojure -M:endive-jit-test)."
+  (:require [clojure.string :as str]
+            [clojure.test :refer [deftest is testing]]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-cas :as cas]
@@ -14,100 +19,83 @@
 
 (b/init-bytes!)
 
-(def root "/.vs-src-test/build-jit")
-
-(defn rm-rf! [p]
-  (let [r (wasi/path-filestat p)]
-    (cond (number? r) nil
-          (= 3 (.charCodeAt r 16)) (do (doseq [n (or (cas/list-dir p) [])] (rm-rf! (str p "/" n)))
-                                       (wasi/path-remove-directory p))
-          :else (wasi/path-unlink-file p))))
-
-(defn fresh! [] (rm-rf! root) (cas/mkdirs! root))
-
-(defn- read-fixture [rel]
+(defn- fixture [rel]
   (or (cas/read-file (str "/" rel)) (cas/read-file rel)))
 
 (defn- type-of [f]
   (try (f) :no-throw (catch Exception e (or (:type (ex-data e)) [:other (ex-message e)]))))
 
-(def mini-lock (model/read-lock (read-fixture "test-fixtures/build/mini/bazel.lock.edn")))
-(def core-wasm (read-fixture "test-fixtures/build/mini/legs/mini.core.clj.wasm"))
-(def mini-jar (jar/pack-jar mini-lock "//src/mini:mini.core" "mini.core" {:vs core-wasm}))
+(def gate "test-fixtures/build/jit/endive-gate")
+(def gate-root (if (cas/read-file (str "/" gate "/cache/VERSION")) (str "/" gate "/cache") (str gate "/cache")))
+(def gate-tier {:tier 2 :root gate-root})   ;; read only: no disk-tier call, so nothing is created under the fixture
 
-(def world (get-in (:caps mini-lock) ["//src/mini:mini.core" :vs]))
+(def mini-lock (model/read-lock (fixture "test-fixtures/build/mini/bazel.lock.edn")))
+(def core-wasm (fixture "test-fixtures/build/mini/legs/mini.core.clj.wasm"))
+(def mini-jar (fixture "test-fixtures/build/jit/mini.core.jar"))
 
-(deftest fixture-is-real
-  (is (= 230 (count core-wasm)))
-  (is (= world (get-in (jar/jar-caps mini-jar) [:caps :vs])))
+(def run1 (read-string (fixture (str gate "/run1.edn"))))
+(def run2 (read-string (fixture (str gate "/run2.edn"))))
+(def out1 (fixture (str gate "/out1.txt")))
+(def out2 (fixture (str gate "/out2.txt")))
+
+(deftest the-jar-is-1brcs-pack-of-the-miniature
+  (is (= mini-jar (jar/pack-jar mini-lock "//src/mini:mini.core" "mini.core" {:vs core-wasm})))
   (let [l (jit/jar-leg mini-jar nil)]
     (is (= :vs (:leg l)))
-    (is (= "mini.core" (:ns l)))
-    (is (= core-wasm (:module l)))))
+    (is (= core-wasm (:module l)))
+    (is (= (get-in (:caps mini-lock) ["//src/mini:mini.core" :vs]) (:world l)))))
 
-(deftest same-jar-twice-second-run-is-a-cache-hit
-  (fresh!)
-  (let [n    (atom 0)
-        opts {:runtime (jit/stand-in-runtime n) :platform "jvm-21" :input "argv"}
-        r1   (jit/run-jar mini-jar (assoc opts :tier (cas/disk-tier root)))
-        ;; a fresh runner: new tier handle over the same disk store, nothing in memory carried over
-        r2   (jit/run-jar mini-jar (assoc opts :tier (cas/disk-tier root)))]
-    (is (= :miss (:cache r1)))
-    (is (= :hit (:cache r2)))
-    (is (= (:output r1) (:output r2)))
-    (is (= (:key r1) (:key r2)))
-    (is (= 1 @n))
-    (is (= (bk/bytes-digest core-wasm) (:module-digest r1)))
-    (is (= (str "module " (bk/bytes-digest core-wasm) "\n"
-                "import wasi:clocks/wall-clock@0.2.0 now\n"
-                "import wasi:filesystem/preopens@0.2.0 get-directories\n"
-                "import wasi:filesystem/types@0.2.0 [method]descriptor.open-at\n"
-                "import wasi:io/streams@0.2.0 [method]output-stream.blocking-write-and-flush\n"
-                "input \"argv\"\n")
-           (:output r1)))
-    (testing "the action log holds exactly one JIT action"
-      (is (= 1 (count (cas/action-log (cas/disk-tier root))))))))
+(deftest endive-second-run-is-a-cache-hit-with-identical-output
+  (is (= :miss (:cache run1)))
+  (is (= :hit (:cache run2)))
+  (is (= out1 out2))
+  (is (= (:output-digest run1) (:output-digest run2)))
+  (is (= (:key run1) (:key run2)))
+  (is (= (:artifact-digest run1) (:artifact-digest run2)))
+  (is (= "run.endive.$gen.CompiledMachine" (:machine run1)))
+  (is (= "endive-jit: miss " (subs (fixture (str gate "/err1.txt")) 0 17)))
+  (is (= "endive-jit: hit " (subs (fixture (str gate "/err2.txt")) 0 16)))
+  (is (str/includes? out1 (str "endive-key " (:endive-key run1) "\n")))
+  (is (str/includes? out1 "import wasi:io/streams@0.2.0 [method]output-stream.blocking-write-and-flush -> wasi:io/streams granted\n")))
+
+(deftest runner-key-is-the-vs-key
+  (let [md (bk/bytes-digest core-wasm)
+        g  (jit/grant-shape (:world (jit/jar-leg mini-jar nil)) nil)]
+    (is (= md (:module-digest run1)))
+    (is (= g (:grant run1)))
+    (is (= (jit/jit-key md jit/endive-runtime "jvm-21" g) (:key run1)))))
+
+(deftest runner-cache-is-a-build-cas-tier-2-store
+  (is (= "vs-build-cas 1\n" (fixture (str gate "/cache/VERSION"))))
+  (let [m (cas/get-manifest gate-tier (:key run1))]
+    (is (some? m))
+    (is (= (:key run1) (:key m)))
+    (is (= (:key run1) (bk/action-key (:action m))))
+    (is (= (:artifact-digest run1) (get-in m [:outputs "artifact" :digest])))
+    (is (= (:artifact-size run1) (get-in m [:outputs "artifact" :size]))))
+  (let [a (jit/lookup gate-tier (:key run1))]
+    (is (some? a))
+    (is (= (:artifact-digest run1) (bk/bytes-digest a))))
+  (is (= 1 (count (cas/action-log gate-tier)))))
+
+(deftest narrower-grant-refused-naming-the-capability
+  (let [g ["wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"]
+        r (jit/check-grant "//src/mini:mini.core" :vs core-wasm g)
+        refused (fixture (str gate "/refused.txt"))]
+    (is (= "wasi:io/streams" (:capability r)))
+    (testing "the VS check and the endive runner refuse with the same message (exit 3)"
+      (is (= (str "endive-jit: " (:message r) "\nexit 3\n") refused))))
+  (is (nil? (jit/check-grant "//src/mini:mini.core" :vs core-wasm (:grant run1)))))
 
 (deftest key-is-the-section-3-7-tuple
-  (let [rt (jit/stand-in-runtime)
+  (let [rt jit/endive-runtime
         md (bk/bytes-digest core-wasm)
-        g  (jit/grant-shape world nil)
+        g  (jit/grant-shape (:world (jit/jar-leg mini-jar nil)) nil)
         k  (jit/jit-key md rt "jvm-21" g)]
-    (is (= k (jit/jit-key md rt "jvm-21" g)))
     (is (not= k (jit/jit-key (bk/bytes-digest "other") rt "jvm-21" g)))
-    (is (not= k (jit/jit-key md (assoc rt :version "2") "jvm-21" g)))
+    (is (not= k (jit/jit-key md (assoc rt :version "1.3.0") "jvm-21" g)))
     (is (not= k (jit/jit-key md rt "jvm-17" g)))
     (is (not= k (jit/jit-key md rt "jvm-21" (vec (rest g)))))))
 
-(deftest grant-shape-change-misses
-  (fresh!)
-  (let [n  (atom 0)
-        rt (jit/stand-in-runtime n)
-        policy #{"wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
-        r1 (jit/run-jar mini-jar {:runtime rt :tier (cas/disk-tier root)})
-        r2 (jit/run-jar mini-jar {:runtime rt :tier (cas/disk-tier root) :policy policy})]
-    (is (= :miss (:cache r1)))
-    (is (= :miss (:cache r2)))
-    (is (= (vec (sort policy)) (:grant r2)))
-    (is (= 2 @n))
-    (is (= (:output r1) (:output r2)))))
-
-(deftest policy-narrower-than-module-refused-naming-the-capability
-  (fresh!)
-  (let [policy #{"wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"}
-        e (try (jit/run-jar mini-jar {:runtime (jit/stand-in-runtime) :tier (cas/disk-tier root) :policy policy})
-               nil (catch Exception e e))]
-    (is (= :build-jit/outside-grant (:type (ex-data e))))
-    (is (= "wasi:io/streams" (:capability (ex-data e))))
-    (is (re-find #"module needs wasi:io/streams" (ex-message e)))))
-
 (deftest no-such-leg
   (is (= :build-jit/no-leg (type-of #(jit/jar-leg mini-jar :lpy)))))
-
-(deftest mem-tier-twice
-  (let [t (cas/mem-tier)
-        rt (jit/stand-in-runtime)
-        r1 (jit/run-jar mini-jar {:runtime rt :tier t})
-        r2 (jit/run-jar mini-jar {:runtime rt :tier t})]
-    (is (= [:miss :hit] [(:cache r1) (:cache r2)]))
-    (is (= (:output r1) (:output r2)))))

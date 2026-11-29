@@ -1,32 +1,29 @@
 (ns vs.toolchain.build-jit
-  "vs.toolchain.build-jit — Wave 7 PREP (close-out item 12; IMPL-PLAN §3.7, §5 W7-B): the JIT cache and the
-   JVM runner's execution path for a vs_wasm_jar.
+  "vs.toolchain.build-jit — Wave 7 PREP (close-out item 12; IMPL-PLAN §3.7, §5 W7-B): the JIT cache contract that
+   the JVM runner on endive (hosts/jvm/src/vs/host/endive_jit.clj, vs.host.endive-jit) writes and this tree reads.
 
-   JIT CACHE (§3.7). Key = (module digest, runtime+version, target platform, grant shape) → native artifact,
-   stored in the tier-2 basis cache layout (vs.toolchain.build-cas). The key is a §3.3 action key
-   (bk/action-key), so the manifest machinery, the action log and the corruption refusals are build-cas's own:
-     {:rule :vs-jit/1 :tool {:id <runtime id> :digest <runtime+version digest>}
+   KEY (§3.7). (module digest, runtime+version, target platform, grant shape) → native artifact, stored in the tier-2
+   basis cache layout (vs.toolchain.build-cas). The key is the §3.3 action key (bk/action-key) of
+     {:rule :vs-jit/1 :tool {:id \"endive\" :digest <digest of {:id \"endive\" :version \"1.2.0\"}>}
       :cmd [\"jit\" \"--platform\" <platform>] :env {} :inputs [<module digest>]
-      :sister :jvm :unit :ns :grant <grant shape, sorted vector>}
-   Grant shape is IN the key (many-body §10.5: omitting it is the known bug shape) — a different grant over the
-   same module is a different artifact.
+      :sister :jvm :unit :ns :grant <grant shape: manifest world ∩ local policy, sorted>}
+   Grant shape is IN the key (many-body §10.5). The JVM runner computes the same key with its own port of
+   canonical EDN; the test asserts the two agree on the miniature jar.
 
-   RUNNER (§3.7 'Runners'). run-jar reads the jar with 1brc's reader (vs.toolchain.build-jar: jar-entries,
-   jar-caps — the META-INF/vs/caps.edn shape is consumed, never rebuilt), picks one leg's wasm, computes the
-   grant as manifest world ∩ local policy, looks the key up in the cache (hit: the stored artifact; miss: the
-   runtime's :jit, then publish), and instantiates + executes through the runtime's :execute. An artifact whose
-   proven imports are not inside the grant is refused at instantiation, naming the capability.
-
-   RUNTIME SEAM. A runtime is {:id :version :jit (fn [module-bytes grant] artifact-bytes)
-   :execute (fn [artifact grant input] output)}. stand-in-runtime is a pure .vs runtime (its 'native artifact'
-   is the module's proven import table, canonical EDN); the endive-on-JVM JIT plugs in through the same seam.
-   PREP: no endive build is on this box and no JIT-vs-interpreter bench is claimed (W7-B's evidence rule)."
+   RUNTIME. endive (run.endive, the Chicory successor) 1.2.0 from Maven Central, as published — its compiler
+   (run.endive.compiler.MachineFactoryCompiler) JIT-compiles the module to JVM bytecode on first use and takes a
+   run.endive.compiler.Cache; the runner's Cache stores the compiled machine under the key above. This namespace
+   does not run wasm; it holds the key, the jar/leg reading over 1brc's vs.toolchain.build-jar (META-INF/vs/caps.edn
+   consumed, never rebuilt), the grant check, and the cache lookup."
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-cas :as cas]
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.build-proof :as proof]))
+
+(def endive-runtime "the runtime the JVM runner uses (hosts/jvm deps.edn :endive-jit)" {:id "endive" :version "1.2.0"})
+
 
 (defn- fail [type msg data]
   (throw (ex-info msg (assoc data :type type))))
@@ -87,51 +84,19 @@
       (let [d (get-in m [:outputs "artifact" :digest])]
         (when d (cas/get-blob t d))))))
 
-(defn run-jar
-  "run one leg of jar bytes j through the JIT cache. opts {:runtime :platform :tier :policy :leg :input}.
-   → {:label :leg :key :module-digest :grant :cache :hit|:miss :output}"
-  [j opts]
-  (let [rt (:runtime opts)
-        t  (:tier opts)
-        pf (or (:platform opts) "jvm-21")
-        l  (jar-leg j (:leg opts))
-        md (bk/bytes-digest (:module l))
-        g  (grant-shape (:world l) (:policy opts))
-        a  (jit-action md rt pf g)
-        k  (bk/action-key a)
-        hit (lookup t k)
-        art (or hit
-                (let [b ((:jit rt) (:module l) g)]
-                  (cas/record-action! t a 0 nil {"artifact" b})
-                  b))
-        out ((:execute rt) art g (:input opts))]
-    {:label (:label l) :leg (:leg l) :key k :module-digest md :grant g
-     :cache (if hit :hit :miss) :output out}))
 
-;; ── the stand-in runtime (pure .vs; the endive-on-JVM runtime plugs in through the same seam) ───────────
+(defn import-capability
+  "the registry capability an import's module names: \"wasi:io/streams@0.2.0\" → \"wasi:io/streams\" (the runner's rule)"
+  [module]
+  (let [i (str/index-of module "@")] (if (nil? i) module (subs module 0 i))))
 
-(defn stand-in-runtime
-  "a pure .vs runtime. :jit lowers the module to its proven import table (prove-module!, unknown import refused);
-   :execute instantiates against the grant — an import outside the grant is refused naming the capability — and
-   answers a deterministic transcript. jit-count (an atom, optional) counts :jit calls."
-  ([] (stand-in-runtime nil))
-  ([jit-count]
-   {:id "vs-stand-in" :version "1"
-    :jit (fn [module grant]
-           (when jit-count (swap! jit-count inc))
-           (let [p (proof/prove-module! module)]
-             (bk/canonical-edn {:kind "stand-in-native"
-                                :module (bk/bytes-digest module)
-                                :imports (mapv (fn [r] [(:module r) (:name r) (vec (sort (:caps r)))]) (:imports p))
-                                :caps (vec (sort (:proven p)))})))
-    :execute (fn [artifact grant input]
-               (let [a    (cas/read-canonical artifact)
-                     gs   (set grant)
-                     over (first (remove gs (:caps a)))]
-                 (when over
-                   (fail :build-jit/outside-grant
-                         (str "instantiation refused: module needs " over ", grant has " (pr-str grant))
-                         {:capability over :grant grant}))
-                 (str "module " (:module a) "\n"
-                      (str/join "" (map (fn [i] (str "import " (nth i 0) " " (nth i 1) "\n")) (:imports a)))
-                      "input " (pr-str input) "\n")))}))
+(defn check-grant
+  "the instantiation check the runner applies: every import's capability must be in grant. nil when it is; else
+   {:capability c :message s}, c the first ungranted capability in import order"
+  [label leg module grant]
+  (let [gs   (set grant)
+        caps (map (fn [r] (import-capability (:module r))) (:imports (proof/prove-module module)))
+        over (first (remove gs caps))]
+    (when over
+      {:capability over
+       :message (str "instantiation refused: " label " leg " leg " imports " over ", grant has " (pr-str (vec grant)))})))
