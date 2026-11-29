@@ -82,3 +82,11 @@ Moved: none
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
 Next: draft the first unfiled JOB REQUEST (endive interpreter: `cc -o aot/out/build aot/build.c && aot/out/build` at spike/chicory-selfhost @ c73d7fe7) into the box-local REPORT, to be filed through the job queue when Toby signals Wave 1's gate green
 Blocked: Until Wave 1's gate is green, Wave 2 and Wave 3 lanes do light local prep
+
+## cohost — 1:30 AM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: none
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
+Next: draft the first unfiled JOB REQUEST (endive interpreter: `cc -o aot/out/build aot/build.c && aot/out/build` at spike/chicory-selfhost @ c73d7fe7) into the box-local REPORT, to be filed through the job queue when Toby signals Wave 1's gate green
+Blocked: Until Wave 1's gate is green, Wave 2 and Wave 3 lanes do light local prep
