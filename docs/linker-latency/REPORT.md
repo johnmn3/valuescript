@@ -62,8 +62,9 @@ one TSV row per edit in `runs/*.tsv`.
 | 3 | pathlast | 40 | 143.7 | 146.2 | 161.7 | 218.7 | 91.7 | 4.0 |
 | 3 | **all** | 80 | 103.9 | 143.7 | **155.5** | 218.7 | 92.4 | 3.8 |
 | gate (load 7.65) | **all** | 80 | 104.5 | 144.9 | **182.5** | 251.5 | 96.5 | 6.9 |
+| gate re-run on the committed harness edbceb00, 3:43 PM ET (load 3.56) | **all** | 80 | 104.1 | 145.3 | **160.3** | 183.3 | 93.7 | 4.0 |
 
-All four runs answered **320/320 right**, with 0 E rows, 0 X rows and 0 trapped L rows.
+All five runs answered **400/400 right**, with 0 E rows, 0 X rows and 0 trapped L rows.
 
 Where the time goes in a single edit:
 
