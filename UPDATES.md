@@ -2921,3 +2921,19 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
+## UPDATE — 2026-11-28 20:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no landing since the 20:01 ET update. No lane branch moved (git ls-remote, johnmn3/valuescript, 20:21 ET check: claude/bazel-w0-census, claude/bazel-w0-cap-registry and claude/bazel-w1-gen all unchanged at their prior tips; no claude/bazel-w1-model, claude/bazel-w1-keys or claude/bazel-w1-proof remote branches); coordinator mailbox fetched at its prior tip — no new coordinator REPLY since the 2026-11-28 4:13 PM ET reply reported in the 16:21 run. Lane reports unchanged on disk (gen REPORT 19:52 ET, keys REPORT ~19:05 ET, proof REPORT ~19:20 ET, model-work empty). Local load1 2.87 at branch check — no timing claims made.
+Running: W1-C generator — gate: generated targets match the hand-checked 10-namespace sample exactly; regeneration byte-stable; check-build-gen-fresh (targets half) green; records check stale 0 · doubled 0 · not done on the records line only (compiled-route check 18,661 definitions · stale 27 · doubled 0, all 27 the new namespace's unverified-minter records; cure is stream 1's landing carry-provenance/re-mint, W0-B stale-2 precedent) · next: stream 1 landing carry for its records. Its other gate evidence stands: build_gen_test green (26 assertions), 512 targets over VS itself, regeneration byte-stable, check-build-gen-fresh PASS, sample 10/10.
+Next: Wave 1 lanes A/B/D unblock, then land; Wave 2 staffing waits on the full Wave-1 gate.
+Blocked: W1-A model — gate: build_model_test.vs green; VS's own bazel.vs.edn validates; lockfile round-trips byte-identical · not done · next: John's explicit go-ahead to work in a fresh valuescript checkout after the execution-risk stop; no report file banked, no code/tests/branch, clone stop unconfirmed. W1-B keys — gate: build_keys_test.vs green incl. cross-process determinism; check-action-key-determinism gate green · not done · next: John's explicit go-ahead (same execution-risk stop, report lanes/keys/REPORT.md); design settled, no code/tests/branch. W1-D proof checker — gate: proven set for every shipped wasm artifact; wasm-tools cross-check agrees on 100% of imports; unknown-import fixture fails as specified · not done · next: free/raise the per-user disk quota or approve a sparse checkout, plus John's go-ahead if the coordinator reads its execution-risk flag the same way as W1-B (report lanes/proof/REPORT.md); design settled, lane branch local only, not pushed. No lane restarted from this seat — the blockers are John's go-ahead and quota, not dead agents staffed here.
+## UPDATE — 2026-11-28 20:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no BLOCKER, c12 and c15 censuses still owed; no new coordinator reply since the 4:13 PM ET reply reported in the 17:01 run. Local load1 2.88 at this check.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
