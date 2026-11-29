@@ -13,6 +13,24 @@ Coordinator 9:15 PM ET reply in force: base on `claude/zealous-lamport-t99phl` @
 
 
 
+
+## 2026-11-29 12:36 PM ET — W3-D-4 REHEARSAL on the box (NOT venue proof)
+
+Pin `johnmn3/atom.broker` `lane-m/teavm-c1-j6` @ `8023e82aecacd98294399a468c15c6644a58dce9`. CLAUDE.md was not opened or copied (sparse checkout excluded it). The tree's `gradle/wrapper/gradle-wrapper.jar` is not stored in the repo; ran the sister's `multi-bodied/teavm/fetch-fork-upstream.sh` first (exit 0, 12:34:12–12:34:14 PM ET, restored wrapper jar from upstream tag 0.14.0). Then, from the tree root:
+
+`bash multi-bodied/teavm/test/fork-hello.sh` (OpenJDK 21.0.13.1, Node v24.22.1, Gradle 9.3.1; `-Pteavm.localNodeJS=true`, `org.gradle.jvmargs=-Xmx2g` already in the fork's gradle.properties):
+
+- LOAD-START: `4.18 3.89 2.88` at 2026-11-29 12:34:21 PM ET
+- LOAD-END: `5.81 4.64 3.27` at 2026-11-29 12:36:07 PM ET
+- WALL-SEC: 106 for fork-hello.sh (BUILD-EXIT 0; Gradle itself reported BUILD SUCCESSFUL in 1m 44s)
+- Artifacts:
+  - `fork/core/build/libs/core-0.14.1-c1.jar` — 3006675 bytes; sha256 `1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63`
+  - `fork/classlib/build/libs/classlib-0.14.1-c1.jar` — 17731323 bytes; sha256 `b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62`
+  - `fork/tools/core/build/libs/core-0.14.1-c1.jar` — 68350 bytes; sha256 `b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e`
+- Smoke: printed `c1-fork-ok 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef`; script ended `fork-hello OK (27171 bytes)`
+
+The jars were not committed, and nothing was committed to atom.broker. This is a box rehearsal, not a venue receipt.
+
 ## 2026-11-29 12:32 PM ET — W3-D-3 REHEARSAL on the box (NOT venue proof)
 
 Pin `glojurelang/glojure` v0.7.22 peeled `28890e905f38cb8f136e681b920b09abbc5ba1f2`, command `go build -o glj ./cmd/glj` (Go 1.27.3):
