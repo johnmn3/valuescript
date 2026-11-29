@@ -74,12 +74,16 @@
   [h ns]
   (bk/canonical-digest {:ns ns :forms (get @(:forms h) ns) :unit (unit-digest h ns)}))
 
-(defn- action-key [h g a]
+(defn- action-map
+  "the §3.3 action map of a planned entry — the engine's key-inputs (dependency unit digests, :sister, :unit) with the
+   rule, the tool (the builder image), the command, and the unit's OWN digest folded into :inputs (key-inputs leaves
+   it on the unit in the graph; bk/action-key hashes only the §3.3 fields — drift D3)"
+  [h g a]
   (let [ki (:key-inputs a)]
-    (bk/action-key {:rule rule :tool {:id "valuescript-builder" :digest (:builder-digest h)}
-                      :cmd ["session" "eval"] :env {}
-                      :inputs (conj (mapv (fn [[_ d]] (str d)) (:inputs ki)) (str (:digest ki)))
-                      :sister :vs :unit (:unit ki) :grant nil})))
+    {:rule rule :tool {:id "valuescript-builder" :digest (:builder-digest h)}
+     :cmd ["session" "eval"] :env {}
+     :inputs (conj (mapv str (:inputs ki)) (str (get-in g [:units (:unit a) :digest])))
+     :sister (:sister ki) :unit (:unit ki) :grant nil}))
 
 (defn plan!
   "one eval batch handed to the engine (§3.4 steps 1–3): the request's namespace and its new source digest -> the
@@ -103,7 +107,7 @@
             g (:graph r)]
         (reset! (:engine h) g)
         ;; the edited unit executes on this request; its dependents in the session are re-keyed (their inputs moved)
-        (mapv (fn [a] (assoc a :key (action-key h g a) :self? (= (:unit a) ns))) (:actions (:plan r)))))))
+        (mapv (fn [a] (let [am (action-map h g a)] (assoc a :action am :key (bk/action-key am) :self? (= (:unit a) ns)))) (:actions (:plan r)))))))
 
 (defn- lookup
   "[tier manifest] from the first tier whose action cache holds key k, promoted into the writable tiers before it
@@ -146,11 +150,11 @@
                   out (if (:self? a) out "")
                   od (if (:self? a) od (cas/digest ""))
                   outcome (cond (nil? hit) :built
-                                (= od (first (get (:outputs m) "rows"))) :hit
+                                (= od (:digest (get (:outputs m) "rows"))) :hit
                                 :else :diverged)
                   _ (when (nil? hit)
-                      (doseq [t [(:t1 h) (:t2 h)]] (cas/record-action! t (:key a) :ns 0 log {"rows" out})))
-                  _ (when (and hit (not= tier 1)) (cas/record-action! (:t1 h) (:key a) :ns 0 log {"rows" out}))
+                      (doseq [t [(:t1 h) (:t2 h)]] (cas/record-action! t (:action a) 0 log {"rows" out})))
+                  _ (when (and hit (not= tier 1)) (cas/record-action! (:t1 h) (:action a) 0 log {"rows" out}))
                   tier (or tier 1)
                   _ (swap! (:engine h) eng/append-log (:label a) (:key a) tier outcome ms)
                   line (str "ACT " (pr-str {:label (:label a) :key (subs (:key a) 0 12) :tier tier :outcome outcome :ms ms}))]
