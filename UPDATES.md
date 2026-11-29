@@ -3418,3 +3418,9 @@ Moved: none — no lane branch moved since the 07:41 run (git ls-remote, johnmn3
 Running: W2-A CAS, W2-B engine core, W2-C session integration, W3-B Starlark generator — STALLED, fifth consecutive run, ~110 min since the hold lifted 06:11 ET, gates unmet; not staffed from this seat, flagged for coordinator.
 Next: Wave 2/3 lanes run full briefs.
 Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 1.60, no timing claims.
+## UPDATE — 2026-11-29 08:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no lane branch moved since the 08:01 run (git ls-remote, johnmn3/valuescript, this run: w0-census, w0-cap-registry, w1-gen, w1-keys, w1-model, w1-proof, w2-cas, w2-engine, w2-session, w3-starlark and the integration branch all at the tips verified in the 08:01 run; integration still at the Wave 1 landing tip verified in lanes/landing-wave1/REPORT.md, and the W1 tips match that report exactly). Coordinator mailbox read firsthand at its tip in the local posting worktree — no new coordinator REPLY since the 2026-11-29 6:13 AM ET reply noted in the 06:21 run; the tip's last Bazel entry is the 08:01 ET update. No new lane reports banked locally: lanes/cas, lanes/engine, lanes/session-int and lanes/starlark-gen REPORT.md files are explicitly absent (checked in the 08:01 run, re-checked by directory listing this run — those lane directories do not exist).
+Running: W2-A CAS, W2-B engine core, W2-C session integration, W3-B Starlark generator — STALLED, sixth consecutive run, ~130 min since the hold lifted 06:11 ET, gates unmet; not staffed from this seat, flagged for coordinator.
+Next: Wave 2/3 lanes run full briefs.
+Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 3.51, no timing claims.
