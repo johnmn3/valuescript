@@ -2,7 +2,7 @@
   "W4-D fixture generator (Bazel build-out IMPL-PLAN §4.1, §4.2): writes the wasm modules the drift/budget
    fixtures and the miniature's FIXTURE-STATED sister legs are proven over. Run from the tree root:
      bin/vs run test-fixtures/caps-drift/make-fixtures.vs
-   · test-fixtures/caps-drift/doctored.wasm — toolchain/fixtures/hello.wasm with ONE extra import spliced
+   · test-fixtures/caps-drift/doctored-build/doctored.wasm — toolchain/fixtures/hello.wasm with ONE extra import spliced
      into its import section (wasi:http/outgoing-handler@0.2.0 · handle), the rest byte-identical: the
      doctored module of negative gate (a).
    · stand-in leg modules: a minimal valid module (one func type, imports only) whose import section is the
@@ -86,6 +86,6 @@
 (doseq [[rel imports] (sort-by key stand-ins)]
   (write! rel (module-with-imports imports)))
 
-(write! "test-fixtures/caps-drift/doctored.wasm"
+(write! "test-fixtures/caps-drift/doctored-build/doctored.wasm"
         (splice-import (let [r (wasi/path-read (str pwd "/toolchain/fixtures/hello.wasm"))] (if (number? r) (throw (ex-info "cannot read hello.wasm" {})) r))
                        "wasi:http/outgoing-handler@0.2.0" "handle"))

@@ -1,0 +1,4 @@
+;; W4-D negative fixture (a): a library with no budget, whose built module carries one import beyond its inferred set.
+{:bazel/version 1 :module {:name "fx-doctored" :version "0.0.1"}
+ :sisters {:vs {:runtime :wasmtime}}
+ :targets [{:label "//fx:doctored"}]}

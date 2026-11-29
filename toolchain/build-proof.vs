@@ -222,7 +222,7 @@
                              ";; and the module digest. Do not edit; regenerate: build-proof --package <root>\n"
                              (model/render-edn manifest) "\n"))
       (println (str "build-proof: PACKAGED " (reduce + 0 (map count (vals manifest))) " legs of "
-                    (count manifest) " targets · drift holds on every leg · budgets hold -> " out))
+                    (count manifest) " targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> " out))
       (doseq [[label legs] (sort-by key manifest) [leg row] (sort-by (fn [e] (str (key e))) legs)]
         (println (str "  " label " " leg " proven " (pr-str (vec (sort (:proven row))))
                       (when (seq (:headroom row)) (str " headroom " (pr-str (vec (sort (:headroom row)))))))))
