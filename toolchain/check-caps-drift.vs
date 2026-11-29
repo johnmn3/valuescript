@@ -82,7 +82,7 @@
 (defn- norm
   "a/b/../c -> a/c (a manifest's module path joined to its root)"
   [p]
-  (str/join "/" (reduce (fn [acc seg] (cond (= seg "..") (pop acc) (or (= seg ".") (= seg "")) acc :else (conj acc seg)))
+  (str/join "/" (reduce (fn [acc seg] (cond (and (= seg "..") (seq acc) (not= ".." (peek acc))) (pop acc) (or (= seg ".") (= seg "")) acc :else (conj acc seg)))
                         [] (str/split p #"/"))))
 
 (defn check-root
@@ -114,36 +114,68 @@
                     (let [extra (vec (sort (filter (fn [c] (not (contains? (set inferred) c))) (:proven on-file))))]
                       {:manifest-only 1 :on-file (norm (str root-rel "/" rel))
                        :red (vec (concat
+                                  (when (and (some? (:status on-file)) (not= :proven (:status on-file)))
+                                    [(str "RED " where ": " (proof/unproven-line label leg (:runtime-sha256 on-file)
+                                                                                  (:runtime-excess on-file) on-file))])
+                                  (when (and shared? (nil? (:status on-file)) (not= :observed (:proof on-file)))
+                                    [(str "RED " where ": UNPROVEN — a shared-runtime leg with no spawn-grant record (:status/:grant)"
+                                          " on file; re-run build-proof --package")])
                                   (when (= :observed (:proof on-file))
                                     [(str "RED " where ": recorded on its OBSERVED set (runtime sha256 " (:digest on-file)
                                           ") — a shared-runtime leg's proven set is the runtime's full import reach"
                                           " (ruling 2026-11-29 6:04 PM ET); re-run build-proof --package")])
-                                  (mapv (fn [c] (str "RED " where ": drift on file — recorded proven " c " outside its inferred set")) extra)))})
+                                  (when (or (nil? (:status on-file)) (= :proven (:status on-file)))
+                                    (mapv (fn [c] (str "RED " where ": drift on file — recorded proven " c " outside its inferred set")) extra))))})
                     (nil? b) {:red [(str "RED " where ": cannot read module " rel)]}
                     (nil? inferred) {:red [(str "RED " where ": no inferred set (caps.inferred.edn / declared jank :caps)")]}
                     (and shared? (nil? observed)) {:red [(str "RED " where ": cannot read observed set " (:observed entry))]}
                     :else
-                    ;; a shared-runtime leg (lpy): proven = the runtime's fresh full import reach (John's ruling
-                    ;; 2026-11-29 6:04 PM ET); the sister prover's observed set is information only
+                    ;; a shared-runtime leg (lpy): its ceiling = the runtime's fresh full import reach; shipped proven =
+                    ;; ceiling ∩ the cohost harness's spawn grant (John 6:24 PM ET); observed is information only
                     (let [c (proof/prove-module b)
                           p (if shared? (proof/unit-proof c (:proven observed)) c)
-                          d (proof/drift p inferred)]
+                          d (proof/drift p inferred)
+                          r (when shared?
+                              (try (proof/package-unit-leg! {:label label :leg leg :runtime-bytes b :runtime-digest (sha/hex b)
+                                                             :observed (:proven observed) :inferred inferred
+                                                             :budget (when config (model/leg-budget config label leg))
+                                                             :kind (if config (model/target-kind config label) :library)
+                                                             :provisional true :grant (:grant entry)})
+                                   (catch Exception e {:status :error :message (ex-message e)})))
+                          fresh (if shared? (set (:proven r)) (:proven p))]
                       {:on-file (when on-file (norm (str root-rel "/" rel)))
                        :red (vec (concat
                                   (map (fn [u] (str "RED " where ": unknown import " (:module u) "/" (:name u))) (:unknown p))
-                                  (if (and shared? (seq (:violations d)))
-                                    [(str "RED " where ": " (proof/shared-runtime-drift-message label leg (sha/hex b) (:violations d)))]
+                                  (if shared?
+                                    ;; UNPROVEN (grant not enforced) / OVER-GRANT (grant ⊄ budget): red, never a soft pass
+                                    (cond (= :error (:status r)) [(str "RED " where ": " (:message r))]
+                                          (not= :proven (:status r))
+                                          [(str "RED " where ": " (proof/unproven-line label leg (:runtime-sha256 r) (:runtime-excess r) r))]
+                                          :else [])
                                     (map (fn [v] (str "RED " where ": drift — proves " (:capability v) " (import "
                                                       (str/join ", " (:imports v)) ") outside its inferred set"))
                                          (:violations d)))
                                   (cond (nil? manifest) [(str "RED " where ": no proven set on file (no caps.proof.edn; run build-proof --package)")]
                                         (nil? on-file) [(str "RED " where ": no proven set on file in caps.proof.edn")]
-                                        (not= (set (:proven on-file)) (:proven p))
+                                        (and shared? (not= :error (:status r)) (not= (:status on-file) (:status r)))
+                                        [(str "RED " where ": the status on file " (:status on-file) " is not the fresh status " (:status r))]
+                                        (not= (set (:proven on-file)) fresh)
                                         [(str "RED " where ": the proven set on file " (pr-str (vec (sort (:proven on-file))))
-                                              " is not the module's fresh proof " (pr-str (vec (sort (:proven p)))))]
+                                              " is not the module's fresh proof " (pr-str (vec (sort fresh))))]
                                         :else [])))}))))
-              rows)]
-    {:red (vec (mapcat :red results)) :legs (count rows) :on-file (set (keep :on-file results))
+              rows)
+        ;; unmapped is red, never a soft pass (John 6:22 PM ET: nothing runs in VS without its capabilities mapped):
+        ;; every bazel.vs.edn target and every caps.inferred.edn leg needs a module/runtime for its full-reach proof
+        unmapped (concat
+                  (for [t (:targets config) :let [label (:label t)] :when (nil? (get modules label))]
+                    (str "RED " tag " " label ": UNMAPPED — no module or runtime for its full-reach proof in caps.modules.edn"
+                         " (nothing runs in VS without its capabilities mapped)"))
+                  (for [label (sort (keys inferred-file)) leg (sort-by str (keys (get inferred-file label)))
+                        :when (and (nil? (get-in modules [label leg]))
+                                   (not (and (nil? (get modules label)) (some (fn [t] (= label (:label t))) (:targets config)))))]
+                    (str "RED " tag " " label " " leg ": UNMAPPED — an inferred set but no module or runtime for its"
+                         " full-reach proof in caps.modules.edn (nothing runs in VS without its capabilities mapped)")))]
+    {:red (vec (concat unmapped (mapcat :red results))) :legs (count rows) :on-file (set (keep :on-file results))
      :manifest-only (reduce + 0 (keep :manifest-only results))}))
 
 (defn- report [label red legs]

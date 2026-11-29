@@ -46,7 +46,8 @@
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
-            [vs.toolchain.sha256 :as sha]))
+            [vs.toolchain.sha256 :as sha]
+            [vs.toolchain.build-proof :as proof]))
 
 ;; ── errors ──────────────────────────────────────────────────────────────────────────────────
 
@@ -478,7 +479,9 @@
    :generated-digest is the sha256 of build/census.edn, else of bazel.vs.edn; (3) against the manifest:
    :caps equals the manifest's proven sets leg for leg, and each manifest module still has its recorded
    digest (a shared-runtime leg: its :runtime module), and no shared-runtime row stands on an OBSERVED set
-   (John's ruling 2026-11-29 6:04 PM ET: proven is the runtime's full import reach); (4) every :caps name is a registry name; (5) D2 program gate: no program leg's :caps widens past
+   (John's ruling 2026-11-29 6:04 PM ET: proven is the runtime's full import reach), and none has a :status
+   other than :proven (:unproven — spawn grant not enforced while the ceiling exceeds the budget; :over-grant —
+   grant wider than the budget: never passing, John 6:24 PM ET + Coordinator 6:15 PM ET); (4) every :caps name is a registry name; (5) D2 program gate: no program leg's :caps widens past
    its declared budget (each problem names the capability)."
   [{:keys [lock-text config-text census-text manifest-text module-digests]}]
   (if (nil? lock-text)
@@ -500,6 +503,10 @@
            (map (fn [p] (str "caps " (:label p) " " (:leg p) " " (name (:problem p))
                              " — lock " (pr-str (:lock p)) " vs proven " (pr-str (:proven p))))
                 (lock-manifest-problems lock manifest))
+           (for [[label legs] (sort-by key manifest)
+                 [leg row] (by-str legs)
+                 :when (and (some? (:status row)) (not= :proven (:status row)))]
+             (proof/unproven-line label leg (:runtime-sha256 row) (:runtime-excess row) row))
            (for [[label legs] (sort-by key manifest)
                  [leg row] (by-str legs)
                  :when (= :observed (:proof row))]

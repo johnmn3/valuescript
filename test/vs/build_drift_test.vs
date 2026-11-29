@@ -258,3 +258,71 @@
         problems (model/verify-lock {:lock-text (model/lock->text lock)
                                      :manifest-text (pr-str manifest)})]
     (is (some (fn [p] (str/includes? p "recorded on its OBSERVED set on shared runtime sha256 739110bc")) problems))))
+
+;; ── cross-runtime enforcement (John 6:24 PM ET, siding with the Coordinator's 6:15 PM ET shape; reconciles his
+;;    6:04 PM ET ruling): ceiling = the runtime's full reach; shipped proven = ceiling ∩ the cohost harness's spawn
+;;    grant; gate: ceiling ∩ grant ⊆ budget. Unenforced grant -> :unproven (red); grant ⊄ budget -> :over-grant (red) ──
+
+(def ^:private mp-sha "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00")
+
+(defn- mp-leg [grant]
+  (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes (tf "shared-runtime/python-imports.wasm")
+                            :runtime-digest mp-sha :observed mini-paths-observed :inferred mini-paths-inferred
+                            :budget mini-paths-inferred :kind :library :provisional true :grant grant}))
+
+(deftest unproven-record-shape
+  (let [r (mp-leg nil)]
+    (testing "no enforced grant: packaging does not throw; the leg is :unproven; ceiling = full reach (14)"
+      (is (= :unproven (:status r)))
+      (is (= 14 (count (:ceiling r))))
+      (is (= mp-sha (:runtime-sha256 r))))
+    (testing "the grant defaults to the declared budget, :enforced false; proven = ceiling ∩ grant"
+      (is (= {:caps mini-paths-inferred :enforced false} (:grant r)))
+      (is (= mini-paths-inferred (:proven r))))
+    (testing ":runtime-excess = the 9 names past the budget, each with the runtime imports that reach it"
+      (is (= ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+              "wasi:io/poll" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"]
+             (mapv :capability (:runtime-excess r))))
+      (is (= ["wasi_snapshot_preview1/proc_exit"]
+             (:imports (first (filter (fn [x] (= "wasi:cli/exit" (:capability x))) (:runtime-excess r)))))))
+    (testing "the observed set stays recorded, information only"
+      (is (= mini-paths-observed (:observed r))))
+    (testing "the UNPROVEN line names the leg, the 9, the runtime digest and the unenforced grant"
+      (let [l (proof/unproven-line "//:mini_paths" :lpy (:runtime-sha256 r) (:runtime-excess r) r)]
+        (is (str/starts-with? l (str "UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 " mp-sha)))
+        (is (str/includes? l "exceeds its budget by 9 capabilities"))
+        (is (str/includes? l "not enforced (:enforced false)"))
+        (is (str/includes? l "not a passing leg"))))
+    (testing "verify-lock reads an :unproven manifest row as a failing problem, even when lock = manifest"
+      (let [manifest {"//:mini_paths" {:lpy {:proven (:proven r) :status :unproven :proof :runtime-reach
+                                             :runtime-sha256 mp-sha :runtime-excess (:runtime-excess r) :grant (:grant r)}}}
+            lock (model/lock-with-caps {:caps {} :generated-digest "00" :resolved {} :targets {}} manifest)
+            problems (model/verify-lock {:lock-text (model/lock->text lock) :manifest-text (pr-str manifest)})]
+        (is (some (fn [p] (str/starts-with? p "UNPROVEN //:mini_paths leg :lpy")) problems))))))
+
+(deftest enforced-grant-within-budget-is-green
+  (let [r (mp-leg {:caps mini-paths-inferred :enforced true :enforcer "cohost-harness"})]
+    (testing "a ceiling (14) larger than the budget (5) is not by itself a failure once the grant is enforced"
+      (is (= :proven (:status r)))
+      (is (= 14 (count (:ceiling r))))
+      (is (= mini-paths-inferred (:proven r)))
+      (is (= {:caps mini-paths-inferred :enforced true :enforcer "cohost-harness"} (:grant r)))
+      (is (= 9 (count (:runtime-excess r))) "the excess stays recorded (ungranted, absent at spawn)"))
+    (testing "a narrower enforced grant ships only ceiling ∩ grant"
+      (let [g #{"wasi:filesystem/types" "wasi:io/streams"}]
+        (is (= g (:proven (mp-leg {:caps g :enforced true}))))))
+    (testing "a runtime whose reach fits is :proven without enforcement"
+      (is (= :proven (:status (proof/package-unit-leg! {:label "//:u" :leg :lpy :runtime-bytes (fixture "hello.wasm")
+                                                        :runtime-digest "d" :observed #{} :inferred hello-proven
+                                                        :budget hello-proven :provisional true})))))))
+
+(deftest grant-wider-than-budget-is-red
+  (let [r (mp-leg {:caps (conj mini-paths-inferred "wasi:sockets/tcp") :enforced true :enforcer "cohost-harness"})]
+    (is (= :over-grant (:status r)))
+    (is (= ["wasi:sockets/tcp"] (:grant-excess r)))
+    (is (str/starts-with? (proof/unproven-line "//:mini_paths" :lpy mp-sha (:runtime-excess r) r)
+                          "OVER-GRANT //:mini_paths leg :lpy"))
+    (let [manifest {"//:mini_paths" {:lpy (assoc r :proof :runtime-reach)}}
+          lock (model/lock-with-caps {:caps {} :generated-digest "00" :resolved {} :targets {}} manifest)]
+      (is (some (fn [p] (str/starts-with? p "OVER-GRANT //:mini_paths"))
+                (model/verify-lock {:lock-text (model/lock->text lock) :manifest-text (pr-str manifest)}))))))

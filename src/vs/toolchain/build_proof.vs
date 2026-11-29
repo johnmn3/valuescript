@@ -292,23 +292,71 @@
        " — proven (the runtime's full import reach) ⊄ inferred"))
 
 (defn package-unit-leg!
-  "THE PACKAGING STEP for a SHARED-RUNTIME leg (:lpy — a .pyc on python.wasm, no per-target module). Per John's
-   ruling (2026-11-29 6:04 PM ET, option (ii)) the proven set is the shared runtime's full import reach: the drift
-   rule (proven ⊆ inferred) and, for a library, the D2 budget re-check run against it. A violation throws
-   ex-info {:type :build-proof/drift :label :leg :capability (first) :import (first import proving it)
-   :violations […] :extra [every capability outside inferred] :runtime-digest} naming the leg, the extra
-   capabilities and the runtime digest. The observed set is recorded, never checked.
-   Answers {:proven #{…} :headroom […] :imports n :observed #{…} :unobserved […]}."
-  [{:keys [label leg runtime-bytes runtime-digest observed inferred budget kind]}]
+  "THE PACKAGING STEP for a SHARED-RUNTIME leg (:lpy — a .pyc on python.wasm, no per-target module).
+   Strict (default; John's 6:04 PM ET ruling (ii) as first implemented): proven = the runtime's full import reach
+   (its CEILING); reach ⊄ inferred throws ex-info {:type :build-proof/drift :label :leg :capability (first)
+   :import (first import proving it) :violations […] :extra […] :runtime-digest}; a library's budget re-check
+   runs against it.
+   :provisional true — the cross-runtime enforcement model (John 6:24 PM ET, siding with the Coordinator's 6:15
+   PM ET shape; the cohost harness is the global enforcer): the ceiling is mapped fresh per runtime digest; the
+   leg's budget is its declared needs (bound = inferred ∩ budget; a program: inferred, its budget gate is the
+   lockfile); the SPAWN GRANT is what the harness supplies when it spawns the runtime as a thread for this leg,
+   grant {:caps #{…} :enforced bool :enforcer \"…\"}, default {:caps bound :enforced false}. Shipped proven =
+   ceiling ∩ grant caps. A ceiling past the budget is not by itself a failure. Status:
+     :over-grant — the grant caps ⊄ bound (a grant wider than the budget): red, :grant-excess […];
+     :unproven   — the grant is not enforced (no harness / W6 check-world!/Roots enforcement yet) while the
+                   ceiling exceeds bound: red, never a soft pass;
+     :proven     — enforced grant (or a ceiling already ⊆ bound) and ceiling ∩ grant ⊆ bound.
+   :runtime-excess [{:capability c :imports [\"module/name\" …]} …] = ceiling − bound with the imports reaching it.
+   Answers {:status :proven :ceiling :headroom :imports n :observed :unobserved :runtime-excess :grant
+   :grant-excess :runtime-sha256}."
+  [{:keys [label leg runtime-bytes runtime-digest observed inferred budget kind provisional grant]}]
   (let [c (prove-module! runtime-bytes)
         p (unit-proof c observed)
         d (drift p inferred)
         v (:violations d)]
-    (when (seq v)
+    (when (and (seq v) (not provisional))
       (throw (ex-info (shared-runtime-drift-message label leg runtime-digest v)
                       {:type :build-proof/drift :label label :leg leg :shared-runtime true
                        :capability (:capability (first v)) :import (first (:imports (first v)))
                        :violations v :extra (mapv :capability v) :runtime-digest runtime-digest})))
-    (when-not (= kind :program) (check-budget! label leg p budget))
-    {:proven (:proven p) :headroom (:headroom d) :imports (count (:imports c))
-     :observed (:observed p) :unobserved (:unobserved p)}))
+    (when-not provisional
+      (when-not (= kind :program) (check-budget! label leg p budget)))
+    (let [ceiling (set (:proven p))
+          inf (set inferred)
+          bound (if (or (= kind :program) (nil? budget)) inf (set (filter (fn [x] (contains? inf x)) budget)))
+          g0 {:caps (set (if (some? (:caps grant)) (:caps grant) bound))
+              :enforced (true? (:enforced grant))}
+          g (if (and (:enforced g0) (:enforcer grant)) (assoc g0 :enforcer (:enforcer grant)) g0)
+          shipped (set (filter (fn [x] (contains? (:caps g) x)) ceiling))
+          with-imports (fn [names]
+                         (mapv (fn [x] {:capability x
+                                        :imports (mapv import-name (filter (fn [r] (contains? (:caps r) x)) (:imports p)))})
+                               names))
+          excess (with-imports (vec (sort (filter (fn [x] (not (contains? bound x))) ceiling))))
+          grant-excess (vec (sort (filter (fn [x] (not (contains? bound x))) (:caps g))))
+          status (cond (seq grant-excess) :over-grant
+                       (and (seq excess) (not (:enforced g))) :unproven
+                       :else :proven)]
+      {:status status :proven (if provisional shipped ceiling) :ceiling ceiling
+       :headroom (vec (sort (filter (fn [x] (not (contains? shipped x))) inf)))
+       :imports (count (:imports c)) :observed (:observed p) :unobserved (:unobserved p)
+       :runtime-excess excess :grant g :grant-excess grant-excess :runtime-sha256 runtime-digest})))
+
+(defn unproven-line
+  "the one red line for a shared-runtime leg that does not pass (build-proof, check-caps-drift, check-build-lock,
+   build-lock verify all print it): UNPROVEN (grant not enforced) or OVER-GRANT (grant wider than the budget),
+   the leg, the runtime sha256, every ceiling capability past the budget with the imports that reach it"
+  ([label leg sha excess] (unproven-line label leg sha excess nil))
+  ([label leg sha excess row]
+   (let [g (:grant row)]
+     (if (= :over-grant (:status row))
+       (str "OVER-GRANT " label " leg " leg " on shared runtime sha256 " sha ": its spawn grant "
+            (pr-str (vec (sort (:caps g)))) " is wider than its budget by " (pr-str (:grant-excess row))
+            " — red: the harness may only grant a lib its declared needs (John 6:24 PM ET)")
+       (str "UNPROVEN " label " leg " leg " on shared runtime sha256 " sha ": its ceiling (full import reach) exceeds"
+            " its budget by " (count excess) " capabilities: "
+            (str/join "; " (map (fn [x] (str (:capability x) " (import " (str/join ", " (:imports x)) ")")) excess))
+            " — spawn grant " (if g (pr-str (vec (sort (:caps g)))) "(budget)") " not enforced (:enforced false):"
+            " not a passing leg until the cohost harness (or W6 check-world!/Roots) enforces ceiling ∩ grant ⊆ budget"
+            " (John 6:04/6:24 PM ET + Coordinator 6:15 PM ET)")))))

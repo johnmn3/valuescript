@@ -253,3 +253,107 @@ check-build-lock: RED .: 1 of 2 lockfiles fail
   - *Grant-restrict:* a per-leg runtime world whose imports are only the budgeted interfaces, e.g. componentized with a synthesized world (capability plan §5.3).
   - Alternatively, if W4-B means the runtime's reach, it must declare the full 14-name budget on the leg, and the tagger's inferred set must match.
   - After that, re-run `build-proof --package` here.
+
+## Cross-runtime enforcement: ceiling ∩ spawn grant ⊆ budget (18:18–18:50 ET, grok box; logs/enforcement-run.txt)
+
+### Governing principle (John, 2026-11-29 6:22 PM ET, verbatim)
+
+> "all VS-cohost-sisters - which will be over a dozen runtimes eventually - all have all their capabilities mapped. Nothing gets to run in VS without their capabilities mapped and everything is secure. We are going to prevent supply chain attacks by giving libs only their narrowest access necessary."
+
+What this means for the gates: a runtime or leg that is unmapped (it has no proven full-reach set on file) is **red**. A leg that is **UNPROVEN** is also **red**. Neither ever gets a soft pass.
+
+### The rulings this section reconciles (verbatim)
+
+- **John, 6:04 PM ET:** "Require the runtime's full reach to fit the budget."
+- **Coordinator, 6:15 PM ET:** "On your :lpy QUESTION: my recommendation is NOT (i). An observed WASI trace is an under-approximation; shipping it as 'proven' would claim a guarantee the proof does not give, which breaks §3.6's meaning of proven. The sound shape is (ii), reached by narrowing rather than by failing forever. A shared-runtime leg's shipped proven set = runtime ceiling ∩ the grant the host actually instantiates it under. Once the runtime is grant-restricted at instantiation (only budgeted imports supplied, the rest absent and loud — teavm-driver's check-world!/Roots route on claude/bazel-w6-guest-actions is the mechanism), ceiling ∩ grant ⊆ budget holds by construction. Until that enforcement exists, keep packaging provisionally with :runtime-excess recorded and mark the :lpy leg UNPROVEN in caps.proof.edn; do not count it as a passing drift check. I've sent this to Toby for the ruling, since it is a plan-semantics call. Proceed on that basis now, and change course only if Toby rules otherwise."
+- **John, 6:24 PM ET** (refines 6:04 and sides with the 6:15 shape): "most runtimes will have _all_ the capabilities, right? They're a clojure-like, so they provide all the usual things. So we'll need the mapping across all of them. And we can use our cohost harness as the global enforcer of that across runtimes. In VS, you can spawn entire runtimes like python or go as threads. So the libs in those threads should only ever be given access to what those libs specify as their capability's needs."
+
+### Cross-runtime enforcement design (the cohost harness is the global enforcer)
+
+1. **Ceiling.** Every sister runtime has a mapped ceiling: its full import reach, proven fresh by `prove-module` and recorded per runtime digest (`:ceiling`, `:runtime-sha256`). A runtime with no ceiling is unmapped, and an unmapped runtime is red.
+2. **Budget.** A library or leg's budget is its declared needs, `:caps` in bazel.vs.edn. The bound the gate holds to is inferred ∩ budget. For a program it is inferred, and the lockfile is the program's budget gate.
+3. **Spawn grant.** The grant is the set of imports the cohost harness supplies when it spawns the runtime as a thread for this leg. The leg's shipped proven set is **ceiling ∩ grant**, and the gate requires **ceiling ∩ grant ⊆ budget**.
+4. **A ceiling larger than the budget is not, by itself, a failure.** Python and Go provide "all the usual things". What gets checked is what the leg is granted.
+5. **No enforcement means UNPROVEN.** Until a grant is enforced for a leg, the leg is `:status :unproven`, with `:runtime-excess` recorded (ceiling − budget, each entry with the imports that reach it). It is red and never counts as a pass.
+6. **Grant record (the harness contract).** Every shared-runtime leg row in caps.proof.edn now carries `:grant {:caps #{…} :enforced bool [:enforcer "…"]}`.
+   - `:caps` defaults to the declared budget, and `:enforced` defaults to false. A grant is read from the leg's `caps.modules.edn` entry, `:grant`.
+   - `:enforced` stays false until the cohost harness, or W6's teavm-driver check-world!/Roots on `claude/bazel-w6-guest-actions` (untouched by W4-D), actually supplies only the granted imports, leaving the rest absent and loud.
+   - A grant wider than the budget is `:status :over-grant`, with `:grant-excess`. It is red even when enforced.
+7. **Narrowing path.** Shipped proven = ceiling ∩ instantiation grant ⊆ budget, once grant-restricted instantiation exists. At that point, flipping the //:mini_paths grant to `:enforced true` (naming the enforcer) turns the leg green with proven = its 5 names. The `shared-runtime-enforced` fixture is that end state. Until then, the leg is UNPROVEN, red.
+
+### Implementation (bazel-grok/jolt-clj-body-w4d)
+
+- **`build_proof/package-unit-leg!`**
+  - Strict mode is unchanged, so the earlier tests still hold.
+  - `:provisional true` (the packaging path) adds `:grant`. It returns `:status :proven|:unproven|:over-grant`, `:ceiling`, `:proven` (= ceiling ∩ grant), `:runtime-excess`, `:grant`, `:grant-excess`, `:runtime-sha256`, and `:observed` (information only).
+  - `unproven-line` produces the single red line used by every tool.
+- **`build-proof --package`**
+  - It still writes caps.proof.edn, provisionally. All other legs package normally.
+  - For each leg that does not pass, it prints an `UNPROVEN` or `OVER-GRANT` line, and it **exits 1**.
+  - It is red with **UNMAPPED** for any declared target, or any inferred leg, that has no module or runtime in caps.modules.edn.
+- **`check-caps-drift`**
+  - Fresh re-proof applies the same model, including the shared leg's `:status` on file against the fresh status.
+  - In a manifest-only (clean) checkout, it is red for any row whose `:status` is not `:proven`, and for any shared row that has no grant record.
+  - It is red with **UNMAPPED** for any target in bazel.vs.edn, or any leg in caps.inferred.edn, that has no module or runtime.
+  - It also fixes `norm` for a `../` runtime path at a root.
+- **`verify-lock`** (`build-lock verify`, `check-build-lock`): any manifest row whose `:status` is not `:proven` is a problem, reported with the same UNPROVEN/OVER-GRANT line.
+- **Fixtures** (`test-fixtures/caps-drift/`):
+  - `shared-runtime` (EXPECT-RED): unenforced default grant, UNPROVEN.
+  - `shared-runtime-enforced` (GREEN): ceiling 14 > budget 5, enforced grant = budget, proven = the 5.
+  - `shared-runtime-wide-grant` (EXPECT-RED): grant adds `wasi:sockets/tcp`, OVER-GRANT.
+  - `unmapped` (EXPECT-RED): a declared target with no module, UNMAPPED.
+  - Note: `:enforced true` in the fixtures stands in for enforcement. The live miniature stays `:enforced false`.
+- **Tests** (build_drift 92/0):
+  - `unproven-record-shape` covers status, ceiling 14, the default grant, the 9 `:runtime-excess` names with imports, `:runtime-sha256`, observed, the UNPROVEN line, and verify-lock.
+  - `enforced-grant-within-budget-is-green` and `grant-wider-than-budget-is-red`.
+  - The existing tests are kept.
+
+### Result (live; logs/enforcement-run.txt)
+
+- //:mini_paths :lpy is **UNPROVEN, red**. The other 7 legs package normally.
+- Gate outcomes:
+  - build-proof --package: exit 1.
+  - build-lock caps: exit 0. The lock mirrors the provisional manifest.
+  - build-lock verify: exit 1.
+  - check-caps-drift: red at the root, in the tree, and from a clean checkout.
+  - check-build-lock: red at the root and in the tree.
+- Fixtures:
+  - The enforced fixture is GREEN, both in packaging (exit 0) and in check-caps-drift.
+  - The wide-grant fixture is OVER-GRANT, red.
+  - The unmapped fixture is UNMAPPED, red.
+  - (a) and (b) are unchanged and still red.
+- Red lines, verbatim:
+```
+build-proof: UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00: its ceiling (full import reach) exceeds its budget by 9 capabilities: wasi:cli/environment (import wasi_snapshot_preview1/args_get, wasi_snapshot_preview1/args_sizes_get, wasi_snapshot_preview1/environ_get, wasi_snapshot_preview1/environ_sizes_get); wasi:cli/exit (import wasi_snapshot_preview1/proc_exit); wasi:cli/stderr (import wasi_snapshot_preview1/fd_write); wasi:cli/stdin (import wasi_snapshot_preview1/fd_read); wasi:cli/stdout (import wasi_snapshot_preview1/fd_write); wasi:io/poll (import wasi_snapshot_preview1/poll_oneoff, wasi_snapshot_preview1/sched_yield); wasi:random/random (import wasi_snapshot_preview1/random_get); wasi:sockets/tcp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown); wasi:sockets/udp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown) — spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"] not enforced (:enforced false): not a passing leg until the cohost harness (or W6 check-world!/Roots) enforces ceiling ∩ grant ⊆ budget (John 6:04/6:24 PM ET + Coordinator 6:15 PM ET)
+build-lock: FAIL …/test-fixtures/build/mini/bazel.lock.edn: UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 739110bc…(same line)
+check-caps-drift: RED test-fixtures/build/mini //:mini_paths :lpy: UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 739110bc…(same line)
+check-caps-drift: RED /workspace/bazel-vs-impl/lanes/drift-budgets/vs/.: 363 wasm artifacts · 2 caps roots, 9 legs (0 manifest-only) · 5 EXPECT-RED fixture dirs skipped (1 finding(s))
+check-build-lock: RED test-fixtures/build/mini: UNPROVEN //:mini_paths leg :lpy …(same line)
+check-build-lock: RED .: 1 of 2 lockfiles fail
+build-proof: OVER-GRANT //:mini_paths leg :lpy on shared runtime sha256 a372cabcef7fa355f451e9032f3b5eac5f585f62280927096cb55e968b0a5d7c: its spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams" "wasi:sockets/tcp"] is wider than its budget by ["wasi:sockets/tcp"] — red: the harness may only grant a lib its declared needs (John 6:24 PM ET)
+build-proof: FAIL UNMAPPED //:unmapped_lib: no module or runtime for its full-reach proof in caps.modules.edn (nothing runs in VS without its capabilities mapped)
+```
+- Suites: build_drift 92/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0. Records: stale 0.
+
+**DEFECT against W4-B (reworded; supersedes the 18:17 ET wording):** //:mini_paths :lpy (`claude/bazel-w4-basilisp` @ 733f486577) **needs a spawn grant enforced by the harness (or a narrowed runtime)**.
+- Its python.wasm (sha256 739110bc…) has a ceiling of 14. Its budget is 5. The 9 past the budget are recorded as `:runtime-excess`.
+- The leg stays UNPROVEN, red, until an enforced grant record exists for it, or until the runtime it ships on is narrowed to fit.
+- This is report only. W4-B's lane is untouched.
+
+### Onboarding a new sister runtime
+
+Each runtime must supply all of the following before anything it runs can pass. The gates enforce every item, and a missing one is red, never a soft pass.
+
+1. **A ceiling input.** This is the runtime module, or a per-target module, that `prove-module` can read for its full import reach. It is listed in `caps.modules.edn`: `{label {leg "<module>.wasm"}}`, or for a shared runtime `{label {leg {:runtime "<runtime>.wasm" :observed "<edn>" :grant {…}}}}`.
+   - Every import has to map to a capability in `vs.cap`. An unknown import is red.
+   - A declared target with no entry is UNMAPPED, and so is an inferred leg with no entry.
+2. **An inferred or declared set per leg.** This is the Layer-1 tagger output in `caps.inferred.edn`, or declared `:caps` (for example jank's).
+   - Proven ⊆ inferred is the drift rule.
+   - A leg with no inferred set is red.
+3. **A budget.** This is `:caps` on the target in `bazel.vs.edn`: the lib's declared needs.
+   - For a library, going over budget is a compile error, and a library with no budget is a compile error.
+   - For a program, the gate is the lockfile.
+4. **For a shared runtime, a spawn grant.** This is `:grant {:caps <⊆ budget> :enforced <true only when the cohost harness/W6 enforcement supplies exactly these imports> :enforcer "<name>"}`.
+   - With no grant, the default is the budget with `:enforced false`, which is UNPROVEN, red.
+   - A grant wider than the budget is OVER-GRANT, red.
+5. **Packaging and lockfile.** Run `build-proof --package <root>`, which writes caps.proof.edn. Then run `build-lock caps <root>`. After that, `check-caps-drift` and `check-build-lock` must be GREEN.
