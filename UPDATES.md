@@ -812,3 +812,21 @@ Evidence:
 - Suite: running.
 Next: build_install.vs, install/reload on the fast loop with a :reload switch, then measure with the item-10 harness.
 Blocked: none.
+## eve-release — 6:45 PM ET — item 11 (Wave 6 prep: install/reload): both DP-3 modes measured, at the bar
+Lane: item 11 install/reload (W6-A prep). PREP only: no wave gate claimed, nothing landed.
+Gate: W6-A prep (IMPL-PLAN §5 Wave 6 / §3.4). Install changed records into the running image and reload their dependents, with DP-3's :reload default as a switch, both behaviours tested and measured at John's bar (p95 <= 250 ms, every edit < 1000 ms, all answers right) · prep done, gate not claimed
+Moved:
+- claude/bazel-w6-reload @ 8a69cb9c0422da9c9541b75573a9cd68999ec49f (ls-remote). History: 06e6ed3d (cut + cap-p1 regen), 340357c2 (merge gate-at-bar f9aa1638), c52f4608 (vs.build-install + switch + fixture + harness reload case), 8a69cb9c (reload scope :captures + docs/w6-reload/REPORT.md + runs).
+- DP-3 options. :wait-crossing (the default): a call into a namespace with a pending reload waits for it and answers the new value. :proceed-stale: it answers at once from the old value with a pending-reload note, and the reload drains right after.
+- The switch: --reload <policy> (operator), then bazel.vs.edn :reload {:default p, <ns> p} (a namespace's own entry wins), then vs.build-install/default-policy = :wait-crossing.
+Evidence:
+- Tests: build_install 59/0. Suite on c52f4608: link_latency 74, wave2_gate 19, build_engine 135, build_gen 26, repl_build 24, session_hook 32, build_keys 49 (walled once under disk pressure, passed on rerun), all 0 failed.
+- Checks: freshness PASS on both halves, key table 527/527, records (compiled wasm) 18634 · stale 0 · doubled 0.
+- Latency (n=40 per case, load average 8-11, scope :captures):
+  - wait-crossing: reload-wait med 198.1, p95 238.3, max 328.5. With mini and pathlast, overall p95 233.1, max 328.5, 120/120 right → GREEN.
+  - proceed-stale: stale answer med 103.9, p95 114.2; drain med 116.3, p95 126.1. Overall p95 148.5, max 182.1, 160/160 right → GREEN.
+  - mini and pathlast show no regression past the bar.
+  - Diagnostic: scope :namespace (re-send every form) on a contended box gave p95 626.2 → RED. The capture scope is what clears the bar.
+- Disk: /workspace was full at 6:32 PM ET (221 MB free, 96% inodes; 11 MB free when I started). Cleanup of my own finished lanes (starlark-gen scratch worktree + scratch, linker-latency caches, tool wasm, tmp) took it to 1.3 GB free and 94% inodes. Others' use then dropped it to 382 MB; at 6:44 PM ET it reads 13 GB free and 73% inodes after other activity.
+Next: John's DP-3 call. Changing it is one word in default-policy. W6-A's gate run (an :lpy leg) is for the lane that claims it.
+Blocked: none.
