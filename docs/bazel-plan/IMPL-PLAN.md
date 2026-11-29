@@ -69,9 +69,12 @@ here):**
 
 ## 0. Codebase map — ground truth (read firsthand 2026-11-28)
 
-Checkout: `~/src/valuescript`, branch `1brc` on this box. The
-landing target is the integration branch via stream 1; Wave 0
-establishes the working base (§5, W0-D).
+Checkout: the Wave-0 census was taken at the integration base
+`claude/zealous-lamport-t99phl` @
+`f739af1e27b7b3ad110ad3982c21c9c5dd690ef9` (2026-11-28), not the
+`1brc` checkout this section was first drawn from. The landing
+target is the integration branch via stream 1; Wave 0 establishes
+the working base (§5, W0-D).
 
 ### 0.1 The pieces this build stands on
 
@@ -85,7 +88,7 @@ establishes the working base (§5, W0-D).
 | Host surface | `src/vs/host.vs` (584 lines) | Op families announced via `VS_HOST_OPS` env (net, http, fetch, kv, sql, timer, opfs, idb, worker, prove, random); frames on fd 1, answers fd 0; per-op runtime failure `no host serves op family :x`. The capability plan's §8 convergence target; Wave 6 makes the announcement grant-derived. |
 | File surface today | `src/vs/file.vs` (31 lines), `src/vs/fetch.vs` (30), `src/vs/net.vs` (45) + `src/vs/net/*` (10 files, incl. `remote_atom.vs` — deletion already ruled), `src/vs/http/{router,server,url}.vs`, `src/vs/thread.vs` (344), `src/vs/crypto.vs` (180), `src/vs/mmap.vs` | The census's starting namespaces (capability plan §10) and the build census's first real tree. |
 | .vs toolchain tools | `src/vs/toolchain/{bake,bytes,callgraph,code,corpus,facts,manifest,seal,sha256,sourcemap}.vs`, `src/vs/toolchain/wasm` reader (used by `callgraph.vs`) | The pattern new tools follow: `{:vs/lang true}`, no host interop in solution code. **`vs.toolchain.wasm` already reads wasm modules in pure VS** — the Layer-2 import checker (Wave 1) is built on it, not on a host script. |
-| Toolchain scripts | `toolchain/{bake-cut,byform-link,byform-land,mint-records,session-start.vs,records.vs,kernel-assemble.vs,bake.vs,manifest.vs,merge2.vs,…}` | The ad-hoc build steps the Wave-0 census inventories as would-be targets. `byform-link`/`mint-records --into-existing` already refuse the decommissioned flow. Correction (John, 2026-11-29): what is decommissioned is the python/shell mint/link *implementation* (347 s a relink, ~235 s a mint) — linking itself, static and dynamic, implemented in VS, is the product this plan builds (see the objective above); the session's record-install is dynamic linking, not a way of avoiding links. |
+| Toolchain scripts | `toolchain/{bake-cut,byform-link,byform-land,vs-build.vs,session-start.vs,records.vs,kernel-assemble.vs,bake.vs,manifest.vs,merge2.vs,…}` | The ad-hoc build steps the Wave-0 census inventories as would-be targets (202 steps at the census base; no single build driver — the only composed entry is the landing, `vs build --land`). At that base `mint-records`, `pmint.py` and `session-start.py` do not exist; their roles are carried by `toolchain/vs-build.vs` and `toolchain/session-start.vs`. Eleven steps exist twice under one base name (a Python or shell original beside its `.vs` port: `records.py`/`records.vs`, `kernel-records`, `eve-kernel`, `served-stream`, `serving-table`, `wat-port-gen`, `wat-roundtrip`, `gen-net-fixtures`, and the `cljs-ns`/`core-modules` awk twins); the `.vs` twin is the live one everywhere (John's pure-VS directive). `byform-link` already refuses the decommissioned flow. Correction (John, 2026-11-29): what is decommissioned is the python/shell mint/link *implementation* (347 s a relink, ~235 s a mint) — linking itself, static and dynamic, implemented in VS, is the product this plan builds (see the objective above); the session's record-install is dynamic linking, not a way of avoiding links. |
 | Test surface | `test/vs/*_test.vs` (`vs test <pattern>`), `test/` suites per area, `scripts/gate-battery` (12 static gates, one exit code, PASS/FAIL rows) | New suites land in `test/vs/build/` (§4); new static gates are `.vs` tools (§4.3) — `gate-battery` itself is not extended. |
 | Docs of record | `docs/procedure.md` (§1 fast loop, §3 landing), `docs/build.md`, `docs/testing.md`, `docs/import-dag.md` | `docs/build.md` is rewritten at Wave 3 to describe the two engines; procedure/testing gain sections at the waves that change them. |
 
@@ -104,7 +107,13 @@ per memory (2026-11-14). Wave 0 reconciles which tree the cache
 generalization (§3.3) is written against.
 
 VS hosts: `hosts/{cloudflare,eve-mmap,jvm}` — the frame hosts whose
-`VS_HOST_OPS` announcements Wave 6 derives from grants.
+`VS_HOST_OPS` announcements Wave 6 derives from grants. At the
+census base the tree also carries `hosts/teavm-sister/` (a
+Python/wasmtime embedder for a TeaVM wasm-gc image; a host
+runtime, out of scope as a build step — the sister's own build
+story belongs to the TeaVM reconciliation lane) and
+`hosts/lpy/` (the basilisp sister host runtime, likewise not a
+build step).
 
 ### 0.3 What does not exist yet (the build list, in one view)
 
@@ -114,18 +123,23 @@ VS hosts: `hosts/{cloudflare,eve-mmap,jvm}` — the frame hosts whose
   (`~/.local/bin`) — transition tooling for Layer 2 only.
 - No Bazel anything in any tree: no `bazel.vs.edn`, no BUILD files,
   no Starlark, no `rules_vs`.
-- **TeaVM sister and endive are not in this box's checkouts.** They
-  live on the many-body line. Every TeaVM/endive-facing item in
-  this plan is specified against the shape in memory (VS primary,
-  sister same-thread lazy, shimmed calls never wake the sister,
-  endive interpreter carriable / AOT backend not) and gated on the
-  Wave-0 reconciliation report (W0-C) before its wave starts.
-- Vendored eve inside VS: this checkout carries eve through
-  `toolchain/eve-kernel*` + `src/vs/eve_constants.vs` /
-  `eve_disk.vs`; the `vendor/eve` layout of the Nov-26 layering
-  ruling is on the integration line, not this branch. Engine B's
-  graph home (§3.4) is specified against the Eve atom API
-  (`eve.alpha`) so it survives either layout.
+- **TeaVM sister host at the census base:** `hosts/teavm-sister/`
+  exists (a Python/wasmtime embedder for a TeaVM wasm-gc image).
+  It is a host runtime, not a build step of this tree; the
+  sister's own build story belongs to the TeaVM reconciliation
+  lane (W0-C). Endive / the in-guest runner tree is not claimed
+  by the census (W0-C's report). Every TeaVM/endive-facing item in
+  this plan remains specified against the shape in memory (VS
+  primary, sister same-thread lazy, shimmed calls never wake the
+  sister, endive interpreter carriable / AOT backend not) and
+  gated on the Wave-0 reconciliation report (W0-C) before its
+  wave starts.
+- Vendored eve inside VS: this tree (the integration / census
+  base) carries eve through `toolchain/eve-kernel*` +
+  `src/vs/eve_constants.vs` / `eve_disk.vs` and the `vendor/eve`
+  layout of the Nov-26 layering ruling. Engine B's graph home
+  (§3.4) is specified against the Eve atom API (`eve.alpha`) so
+  it survives either layout.
 
 ---
 
