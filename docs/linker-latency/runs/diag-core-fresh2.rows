@@ -1,0 +1,1213 @@
+336621 V 2 0 838 0 1617 26354 -
+337410 T 2 0 3564 236 22815 1617 -
+337468 P 2 0 1585 1601 1601 1617 -
+337525 D 2 1 0 1617 27268 2 -
+339618 L 2 0 0 916 141 5 0:ran row=6312
+340527 L 2 0 1 600 112 5 0:ran row=6313
+340584 Q 2 0 2481 0 0 82359936 abi modules 2 stream
+341178 R 2 0 82359936 25256 2 0 -
+341309 S 3 1 0 2 1649 2 -
+76969 V 4 1 565 2 1665 75164 #'vs.core/ll-probe2
+77034 T 4 1 15012 860 59467 1665 -
+77091 P 4 1 1649 1649 1649 1665 -
+77147 Y 2 0 0 0 0 0 vs.macros/defn-core
+77199 Y 2 0 0 0 0 0 vs.core/num-ge
+77256 Y 2 0 0 0 0 0 vs.core/num-add
+78134 Y 2 0 0 0 0 0 vs.core/prog-h-def-meta!
+78189 Y 2 0 0 0 0 0 vs.core/rt-var-of-fn
+78241 Y 2 0 0 0 0 0 clojure.core/merge
+78292 Y 2 0 0 0 0 0 vs.core/rt-kvmap-own
+78343 Y 2 0 0 0 0 0 vs.core/rt-ns-of
+78393 Y 2 0 0 0 0 0 vs.core/rt-kvmap-own
+78444 Y 2 0 0 0 0 0 clojure.core/merge
+78495 Y 2 0 0 0 0 0 vs.core/rt-kvmap-own
+78544 Y 2 0 0 0 0 0 list
+78593 K 2 1 0 39 0 12 vs.core/ll-probe2
+78641 D 4 1 0 1665 76174 3 -
+79690 L 4 0 2 1056 107 5 0:ran row=6314
+79753 Q 4 0 1854 0 0 82429504 abi modules 1 stream
+80388 R 4 2 82429504 25260 1 0 -
+80504 S 5 2 0 3 1665 3 -
+72465 V 6 2 565 3 1665 70497 #'vs.core/ll-probe2
+72536 T 6 2 10821 633 59255 1665 -
+72599 P 6 2 1665 1665 1665 1665 -
+72660 Y 3 0 0 0 0 0 vs.macros/defn-core
+72717 Y 3 0 0 0 0 0 vs.core/num-ge
+73588 Y 3 0 0 0 0 0 vs.core/num-add
+73640 Y 3 0 0 0 0 0 vs.core/prog-h-def-meta!
+73694 Y 3 0 0 0 0 0 vs.core/rt-var-of-fn
+73746 Y 3 0 0 0 0 0 clojure.core/merge
+73796 Y 3 0 0 0 0 0 vs.core/rt-kvmap-own
+73855 Y 3 0 0 0 0 0 vs.core/rt-ns-of
+73900 Y 3 0 0 0 0 0 vs.core/rt-kvmap-own
+73947 Y 3 0 0 0 0 0 clojure.core/merge
+73994 Y 3 0 0 0 0 0 vs.core/rt-kvmap-own
+74042 Y 3 0 0 0 0 0 list
+74103 K 3 1 0 40 0 12 vs.core/ll-probe2
+91072 V 6 3 430 4 1665 18444 -
+91134 T 6 3 1948 119 16404 1665 -
+91187 P 6 3 1665 1665 1665 1665 -
+91240 D 6 2 0 1665 90174 5 -
+114539 L 6 0 5 772 107 5 2:held row=6315
+116128 L 6 0 3 1003 119 5 0:ran row=6316
+117323 L 6 0 4 540 97 5 0:ran row=6317
+117387 Q 6 0 3885 0 0 82466432 abi modules 3 stream
+117506 R 6 3 82466432 25272 3 1 false
+117622 S 7 4 0 6 1665 6 -
+74599 V 8 4 565 6 1665 72051 #'vs.core/ll-probe2
+74665 T 8 4 12217 753 59337 1665 -
+74722 P 8 4 1665 1665 1665 1665 -
+74779 Y 6 0 0 0 0 0 vs.macros/defn-core
+74830 Y 6 0 0 0 0 0 vs.core/num-ge
+74885 Y 6 0 0 0 0 0 vs.core/num-add
+74938 Y 6 0 0 0 0 0 vs.core/num-lt
+74989 Y 6 0 0 0 0 0 vs.core/num-sub
+75816 Y 6 0 0 0 0 0 vs.core/prog-h-def-meta!
+75870 Y 6 0 0 0 0 0 vs.core/rt-var-of-fn
+75922 Y 6 0 0 0 0 0 clojure.core/merge
+75972 Y 6 0 0 0 0 0 vs.core/rt-kvmap-own
+76021 Y 6 0 0 0 0 0 vs.core/rt-ns-of
+76070 Y 6 0 0 0 0 0 vs.core/rt-kvmap-own
+76120 Y 6 0 0 0 0 0 clojure.core/merge
+76169 Y 6 0 0 0 0 0 vs.core/rt-kvmap-own
+76218 Y 6 0 0 0 0 0 list
+76266 K 6 1 0 60 0 14 vs.core/ll-probe2
+93892 V 8 5 430 7 1665 18765 -
+93954 T 8 5 1885 115 17021 1665 -
+94007 P 8 5 1665 1665 1665 1665 -
+94059 D 8 2 0 1665 92770 8 -
+145064 L 8 0 8 1595 104 5 2:held row=6318
+146273 L 8 0 6 681 91 5 0:ran row=6319
+147103 L 8 0 7 728 94 5 0:ran row=6320
+147160 Q 8 0 4128 0 0 82517440 abi modules 3 stream
+147777 R 8 6 82517440 25284 3 1 true
+147885 S 9 6 0 9 1665 9 -
+74006 V 10 6 565 9 1665 71773 #'vs.core/ll-probe2
+75115 T 10 6 12359 746 58703 1665 -
+75173 P 10 6 1665 1665 1665 1665 -
+75234 Y 9 0 0 0 0 0 vs.macros/defn-core
+75294 Y 9 0 0 0 0 0 vs.core/num-ge
+75345 Y 9 0 0 0 0 0 vs.core/num-add
+75400 Y 9 0 0 0 0 0 vs.core/num-lt
+75453 Y 9 0 0 0 0 0 vs.core/num-sub
+75505 Y 9 0 0 0 0 0 vs.core/prog-h-def-meta!
+75558 Y 9 0 0 0 0 0 vs.core/rt-var-of-fn
+75610 Y 9 0 0 0 0 0 clojure.core/merge
+75659 Y 9 0 0 0 0 0 vs.core/rt-kvmap-own
+75710 Y 9 0 0 0 0 0 vs.core/rt-ns-of
+75760 Y 9 0 0 0 0 0 vs.core/rt-kvmap-own
+75809 Y 9 0 0 0 0 0 clojure.core/merge
+75856 Y 9 0 0 0 0 0 vs.core/rt-kvmap-own
+75903 Y 9 0 0 0 0 0 list
+75949 K 9 1 0 60 0 14 vs.core/ll-probe2
+93269 V 10 7 430 10 1665 18731 -
+93970 T 10 7 1934 122 16840 1665 -
+94034 P 10 7 1665 1665 1665 1665 -
+94099 D 10 2 0 1665 92342 11 -
+143833 L 10 0 11 1140 111 5 2:held row=6321
+145056 L 10 0 9 798 94 5 0:ran row=6322
+146128 L 10 0 10 740 94 5 0:ran row=6323
+146186 Q 10 0 3820 0 0 82568640 abi modules 3 stream
+146787 R 10 9 82568640 25296 3 1 false
+146901 S 11 8 0 12 1665 12 -
+74319 V 12 8 565 12 1665 72235 #'vs.core/ll-probe2
+74389 T 12 8 12402 753 59116 1665 -
+74453 P 12 8 1665 1665 1665 1665 -
+74522 Y 12 0 0 0 0 0 vs.macros/defn-core
+74594 Y 12 0 0 0 0 0 vs.core/num-ge
+75597 Y 12 0 0 0 0 0 vs.core/num-add
+75652 Y 12 0 0 0 0 0 vs.core/num-lt
+75707 Y 12 0 0 0 0 0 vs.core/num-sub
+75761 Y 12 0 0 0 0 0 vs.core/prog-h-def-meta!
+75827 Y 12 0 0 0 0 0 vs.core/rt-var-of-fn
+75875 Y 12 0 0 0 0 0 clojure.core/merge
+75924 Y 12 0 0 0 0 0 vs.core/rt-kvmap-own
+75974 Y 12 0 0 0 0 0 vs.core/rt-ns-of
+76025 Y 12 0 0 0 0 0 vs.core/rt-kvmap-own
+76076 Y 12 0 0 0 0 0 clojure.core/merge
+76126 Y 12 0 0 0 0 0 vs.core/rt-kvmap-own
+76176 Y 12 0 0 0 0 0 list
+76226 K 12 1 0 60 0 14 vs.core/ll-probe2
+93371 V 12 9 430 13 1665 18937 -
+93982 T 12 9 1924 120 16924 1665 -
+94035 P 12 9 1665 1665 1665 1665 -
+94090 D 12 2 0 1665 92582 14 -
+143736 L 12 0 14 1059 106 5 2:held row=6324
+144804 L 12 0 12 705 97 5 0:ran row=6325
+146012 L 12 0 13 616 97 5 0:ran row=6326
+146076 Q 12 0 3535 0 0 82617792 abi modules 3 stream
+146197 R 12 12 82617792 25308 3 1 true
+146312 S 13 10 0 15 1665 15 -
+75139 V 14 10 565 15 1665 72602 #'vs.core/ll-probe2
+75212 T 14 10 12520 759 59366 1665 -
+75272 P 14 10 1665 1665 1665 1665 -
+75330 Y 15 0 0 0 0 0 vs.macros/defn-core
+75385 Y 15 0 0 0 0 0 vs.core/num-ge
+75440 Y 15 0 0 0 0 0 vs.core/num-add
+75495 Y 15 0 0 0 0 0 vs.core/num-lt
+75549 Y 15 0 0 0 0 0 vs.core/num-sub
+75603 Y 15 0 0 0 0 0 vs.core/prog-h-def-meta!
+75658 Y 15 0 0 0 0 0 vs.core/rt-var-of-fn
+75712 Y 15 0 0 0 0 0 clojure.core/merge
+75765 Y 15 0 0 0 0 0 vs.core/rt-kvmap-own
+75818 Y 15 0 0 0 0 0 vs.core/rt-ns-of
+76494 Y 15 0 0 0 0 0 vs.core/rt-kvmap-own
+76547 Y 15 0 0 0 0 0 clojure.core/merge
+76598 Y 15 0 0 0 0 0 vs.core/rt-kvmap-own
+76650 Y 15 0 0 0 0 0 list
+76699 K 15 1 0 60 0 14 vs.core/ll-probe2
+93936 V 14 11 430 16 1665 18939 -
+93998 T 14 11 1951 119 16899 1665 -
+94053 P 14 11 1665 1665 1665 1665 -
+94109 D 14 2 0 1665 92874 17 -
+145356 L 14 0 17 1052 106 5 2:held row=6327
+146383 L 14 0 15 621 116 5 0:ran row=6328
+147302 L 14 0 16 531 97 5 0:ran row=6329
+147385 Q 14 0 3421 0 0 82668992 abi modules 3 stream
+147969 R 14 15 82668992 25320 3 1 false
+148080 S 15 12 0 18 1665 18 -
+74465 V 16 12 565 18 1665 72334 #'vs.core/ll-probe2
+75613 T 16 12 12605 756 59168 1665 -
+75673 P 16 12 1665 1665 1665 1665 -
+75733 Y 18 0 0 0 0 0 vs.macros/defn-core
+75791 Y 18 0 0 0 0 0 vs.core/num-ge
+75842 Y 18 0 0 0 0 0 vs.core/num-add
+75896 Y 18 0 0 0 0 0 vs.core/num-lt
+75950 Y 18 0 0 0 0 0 vs.core/num-sub
+76001 Y 18 0 0 0 0 0 vs.core/prog-h-def-meta!
+76053 Y 18 0 0 0 0 0 vs.core/rt-var-of-fn
+76105 Y 18 0 0 0 0 0 clojure.core/merge
+76155 Y 18 0 0 0 0 0 vs.core/rt-kvmap-own
+76205 Y 18 0 0 0 0 0 vs.core/rt-ns-of
+76256 Y 18 0 0 0 0 0 vs.core/rt-kvmap-own
+76314 Y 18 0 0 0 0 0 clojure.core/merge
+76370 Y 18 0 0 0 0 0 vs.core/rt-kvmap-own
+76432 Y 18 0 0 0 0 0 list
+76479 K 18 1 0 60 0 14 vs.core/ll-probe2
+93578 V 16 13 430 19 1665 18900 -
+94176 T 16 13 1889 113 16936 1665 -
+94230 P 16 13 1665 1665 1665 1665 -
+94286 D 16 2 0 1665 92762 20 -
+143943 L 16 0 20 885 104 5 2:held row=6330
+145046 L 16 0 18 704 93 5 0:ran row=6331
+146024 L 16 0 19 644 96 5 0:ran row=6332
+146082 Q 16 0 3353 0 0 82720192 abi modules 3 stream
+146691 R 16 18 82720192 25332 3 1 true
+146805 S 17 14 0 21 1665 21 -
+74637 V 18 14 565 21 1665 72416 #'vs.core/ll-probe2
+74706 T 18 14 12405 750 59294 1665 -
+74793 P 18 14 1665 1665 1665 1665 -
+74846 Y 21 0 0 0 0 0 vs.macros/defn-core
+74912 Y 21 0 0 0 0 0 vs.core/num-ge
+74964 Y 21 0 0 0 0 0 vs.core/num-add
+75017 Y 21 0 0 0 0 0 vs.core/num-lt
+75916 Y 21 0 0 0 0 0 vs.core/num-sub
+75969 Y 21 0 0 0 0 0 vs.core/prog-h-def-meta!
+76022 Y 21 0 0 0 0 0 vs.core/rt-var-of-fn
+76074 Y 21 0 0 0 0 0 clojure.core/merge
+76124 Y 21 0 0 0 0 0 vs.core/rt-kvmap-own
+76175 Y 21 0 0 0 0 0 vs.core/rt-ns-of
+76225 Y 21 0 0 0 0 0 vs.core/rt-kvmap-own
+76275 Y 21 0 0 0 0 0 clojure.core/merge
+76324 Y 21 0 0 0 0 0 vs.core/rt-kvmap-own
+76374 Y 21 0 0 0 0 0 list
+76421 K 21 1 0 60 0 14 vs.core/ll-probe2
+94202 V 18 15 430 22 1665 19036 -
+94820 T 18 15 1947 117 17310 1665 -
+94878 P 18 15 1665 1665 1665 1665 -
+94951 D 18 2 0 1665 93619 23 -
+145158 L 18 0 23 1060 104 5 2:held row=6333
+146938 L 18 0 21 1257 94 5 0:ran row=6334
+147805 L 18 0 22 596 97 5 0:ran row=6335
+147864 Q 18 0 4041 0 0 82771392 abi modules 3 stream
+148480 R 18 21 82771392 25344 3 1 false
+148592 S 19 16 0 24 1665 24 -
+74353 V 20 16 565 24 1665 72457 #'vs.core/ll-probe2
+75442 T 20 16 12477 750 59387 1665 -
+75501 P 20 16 1665 1665 1665 1665 -
+75561 Y 24 0 0 0 0 0 vs.macros/defn-core
+75618 Y 24 0 0 0 0 0 vs.core/num-ge
+75668 Y 24 0 0 0 0 0 vs.core/num-add
+75722 Y 24 0 0 0 0 0 vs.core/num-lt
+75774 Y 24 0 0 0 0 0 vs.core/num-sub
+75825 Y 24 0 0 0 0 0 vs.core/prog-h-def-meta!
+75876 Y 24 0 0 0 0 0 vs.core/rt-var-of-fn
+75927 Y 24 0 0 0 0 0 clojure.core/merge
+75976 Y 24 0 0 0 0 0 vs.core/rt-kvmap-own
+76025 Y 24 0 0 0 0 0 vs.core/rt-ns-of
+76073 Y 24 0 0 0 0 0 vs.core/rt-kvmap-own
+76121 Y 24 0 0 0 0 0 clojure.core/merge
+76185 Y 24 0 0 0 0 0 vs.core/rt-kvmap-own
+76239 Y 24 0 0 0 0 0 list
+76291 K 24 1 0 60 0 14 vs.core/ll-probe2
+94026 V 20 17 430 25 1665 18943 -
+94093 T 20 17 1958 120 16929 1665 -
+94153 P 20 17 1665 1665 1665 1665 -
+94212 D 20 2 0 1665 93101 26 -
+144425 L 20 0 26 1086 106 5 2:held row=6336
+145846 L 20 0 24 1123 95 5 0:ran row=6337
+146762 L 20 0 25 572 108 5 0:ran row=6338
+146818 Q 20 0 3916 0 0 82820544 abi modules 3 stream
+147426 R 20 24 82820544 25356 3 1 true
+147541 S 21 18 0 27 1665 27 -
+73814 V 22 18 565 27 1665 72029 #'vs.core/ll-probe2
+74954 T 22 18 12444 750 58878 1665 -
+75012 P 22 18 1665 1665 1665 1665 -
+75073 Y 27 0 0 0 0 0 vs.macros/defn-core
+75133 Y 27 0 0 0 0 0 vs.core/num-ge
+75187 Y 27 0 0 0 0 0 vs.core/num-add
+75241 Y 27 0 0 0 0 0 vs.core/num-lt
+75305 Y 27 0 0 0 0 0 vs.core/num-sub
+75355 Y 27 0 0 0 0 0 vs.core/prog-h-def-meta!
+75406 Y 27 0 0 0 0 0 vs.core/rt-var-of-fn
+75456 Y 27 0 0 0 0 0 clojure.core/merge
+75504 Y 27 0 0 0 0 0 vs.core/rt-kvmap-own
+75553 Y 27 0 0 0 0 0 vs.core/rt-ns-of
+75600 Y 27 0 0 0 0 0 vs.core/rt-kvmap-own
+75648 Y 27 0 0 0 0 0 clojure.core/merge
+75695 Y 27 0 0 0 0 0 vs.core/rt-kvmap-own
+75743 Y 27 0 0 0 0 0 list
+75789 K 27 1 0 60 0 14 vs.core/ll-probe2
+93453 V 22 19 430 28 1665 18934 -
+93519 T 22 19 1892 116 17094 1665 -
+93576 P 22 19 1665 1665 1665 1665 -
+93636 D 22 2 0 1665 92522 29 -
+143216 L 22 0 29 1043 107 5 2:held row=6339
+144488 L 22 0 27 593 99 5 0:ran row=6340
+145517 L 22 0 28 606 100 5 0:ran row=6341
+145582 Q 22 0 3406 0 0 82871744 abi modules 3 stream
+145703 R 22 27 82871744 25368 3 1 false
+146297 S 23 20 0 30 1665 30 -
+75329 V 24 20 565 30 1681 73119 #'vs.core/ll-probe2
+75398 T 24 20 12535 757 59887 1681 -
+75459 P 24 20 1665 1665 1665 1681 -
+75519 Y 30 0 0 0 0 0 vs.macros/defn-core
+75574 Y 30 0 0 0 0 0 vs.core/num-ge
+75632 Y 30 0 0 0 0 0 vs.core/num-add
+75691 Y 30 0 0 0 0 0 vs.core/num-lt
+75747 Y 30 0 0 0 0 0 vs.core/num-sub
+75802 Y 30 0 0 0 0 0 vs.core/prog-h-def-meta!
+76598 Y 30 0 0 0 0 0 vs.core/rt-var-of-fn
+76650 Y 30 0 0 0 0 0 clojure.core/merge
+76701 Y 30 0 0 0 0 0 vs.core/rt-kvmap-own
+76752 Y 30 0 0 0 0 0 vs.core/rt-ns-of
+76801 Y 30 0 0 0 0 0 vs.core/rt-kvmap-own
+76863 Y 30 0 0 0 0 0 clojure.core/merge
+76912 Y 30 0 0 0 0 0 vs.core/rt-kvmap-own
+76962 Y 30 0 0 0 0 0 list
+77010 K 30 1 0 60 0 14 vs.core/ll-probe2
+94440 V 24 21 430 31 1681 18910 -
+94501 T 24 21 1983 133 17014 1681 -
+95060 P 24 21 1681 1681 1681 1681 -
+95112 D 24 2 0 1681 93759 32 -
+145522 L 24 0 32 927 117 5 2:held row=6342
+146648 L 24 0 30 566 95 5 0:ran row=6343
+147686 L 24 0 31 550 104 5 0:ran row=6344
+147750 Q 24 0 3195 0 0 109388352 abi modules 3 stream
+147863 R 24 30 109388352 25380 3 1 true
+148452 S 25 22 0 33 1681 33 -
+76547 V 26 22 565 33 1681 73799 #'vs.core/ll-probe2
+76613 T 26 22 12783 752 60478 1681 -
+76674 P 26 22 1681 1681 1681 1681 -
+76732 Y 33 0 0 0 0 0 vs.macros/defn-core
+76785 Y 33 0 0 0 0 0 vs.core/num-ge
+76840 Y 33 0 0 0 0 0 vs.core/num-add
+76894 Y 33 0 0 0 0 0 vs.core/num-lt
+76945 Y 33 0 0 0 0 0 vs.core/num-sub
+76996 Y 33 0 0 0 0 0 vs.core/prog-h-def-meta!
+77047 Y 33 0 0 0 0 0 vs.core/rt-var-of-fn
+77097 Y 33 0 0 0 0 0 clojure.core/merge
+77148 Y 33 0 0 0 0 0 vs.core/rt-kvmap-own
+77835 Y 33 0 0 0 0 0 vs.core/rt-ns-of
+77888 Y 33 0 0 0 0 0 vs.core/rt-kvmap-own
+77939 Y 33 0 0 0 0 0 clojure.core/merge
+77990 Y 33 0 0 0 0 0 vs.core/rt-kvmap-own
+78039 Y 33 0 0 0 0 0 list
+78086 K 33 1 0 61 0 14 vs.core/ll-probe2
+95635 V 26 23 430 34 1681 19054 -
+95695 T 26 23 1885 117 17256 1681 -
+95745 P 26 23 1681 1681 1681 1681 -
+95794 D 26 2 0 1681 94488 35 -
+146515 L 26 0 35 1004 115 5 2:held row=6345
+147451 L 26 0 33 609 95 5 0:ran row=6346
+148427 L 26 0 34 588 96 5 0:ran row=6347
+148486 Q 26 0 3383 0 0 109422016 abi modules 3 stream
+149091 R 26 33 109422016 25392 3 1 false
+149206 S 27 24 0 36 1681 36 -
+74532 V 28 24 565 36 1681 72572 #'vs.core/ll-probe2
+75682 T 28 24 12604 762 59242 1681 -
+75737 P 28 24 1681 1681 1681 1681 -
+75789 Y 36 0 0 0 0 0 vs.macros/defn-core
+75840 Y 36 0 0 0 0 0 vs.core/num-ge
+75891 Y 36 0 0 0 0 0 vs.core/num-add
+75941 Y 36 0 0 0 0 0 vs.core/num-lt
+75991 Y 36 0 0 0 0 0 vs.core/num-sub
+76042 Y 36 0 0 0 0 0 vs.core/prog-h-def-meta!
+76093 Y 36 0 0 0 0 0 vs.core/rt-var-of-fn
+76143 Y 36 0 0 0 0 0 clojure.core/merge
+76193 Y 36 0 0 0 0 0 vs.core/rt-kvmap-own
+76245 Y 36 0 0 0 0 0 vs.core/rt-ns-of
+76298 Y 36 0 0 0 0 0 vs.core/rt-kvmap-own
+76351 Y 36 0 0 0 0 0 clojure.core/merge
+76404 Y 36 0 0 0 0 0 vs.core/rt-kvmap-own
+76457 Y 36 0 0 0 0 0 list
+76510 K 36 1 0 61 0 14 vs.core/ll-probe2
+93373 V 28 25 430 37 1681 18656 -
+93994 T 28 25 1888 118 16676 1681 -
+94046 P 28 25 1681 1681 1681 1681 -
+94108 D 28 2 0 1681 92701 38 -
+143662 L 28 0 38 1144 108 5 2:held row=6348
+144935 L 28 0 36 662 96 5 0:ran row=6349
+145740 L 28 0 37 571 120 5 0:ran row=6350
+145798 Q 28 0 3660 0 0 109472192 abi modules 3 stream
+146419 R 28 36 109472192 25404 3 1 true
+146526 S 29 26 0 39 1681 39 -
+82998 V 30 26 565 39 1681 80246 #'vs.core/ll-probe2
+83069 T 30 26 19217 1178 59888 1681 -
+83131 P 30 26 1681 1681 1681 1681 -
+83194 Y 39 0 0 0 0 0 vs.macros/defn-core
+83250 Y 39 0 0 0 0 0 vs.core/num-ge
+83309 Y 39 0 0 0 0 0 vs.core/num-add
+83368 Y 39 0 0 0 0 0 vs.core/num-lt
+83424 Y 39 0 0 0 0 0 vs.core/num-sub
+83474 Y 39 0 0 0 0 0 vs.core/prog-h-def-meta!
+83526 Y 39 0 0 0 0 0 vs.core/rt-var-of-fn
+83576 Y 39 0 0 0 0 0 clojure.core/merge
+84309 Y 39 0 0 0 0 0 vs.core/rt-kvmap-own
+84363 Y 39 0 0 0 0 0 vs.core/rt-ns-of
+84415 Y 39 0 0 0 0 0 vs.core/rt-kvmap-own
+84467 Y 39 0 0 0 0 0 clojure.core/merge
+84518 Y 39 0 0 0 0 0 vs.core/rt-kvmap-own
+84569 Y 39 0 0 0 0 0 list
+84619 K 39 1 0 61 0 14 vs.core/ll-probe2
+101350 V 30 27 430 40 1681 18389 -
+101413 T 30 27 1890 126 16391 1681 -
+101468 P 30 27 1681 1681 1681 1681 -
+101524 D 30 2 0 1681 100373 41 -
+151619 L 30 0 41 990 106 5 2:held row=6351
+152693 L 30 0 39 561 108 5 0:ran row=6352
+153659 L 30 0 40 723 101 5 0:ran row=6353
+153715 Q 30 0 3459 0 0 109522368 abi modules 3 stream
+154311 R 30 39 109522368 25416 3 1 false
+154426 S 31 28 0 42 1681 42 -
+74536 V 32 28 565 42 1681 72442 #'vs.core/ll-probe2
+74605 T 32 28 12488 749 59239 1681 -
+74670 P 32 28 1681 1681 1681 1681 -
+74730 Y 42 0 0 0 0 0 vs.macros/defn-core
+74785 Y 42 0 0 0 0 0 vs.core/num-ge
+74843 Y 42 0 0 0 0 0 vs.core/num-add
+74902 Y 42 0 0 0 0 0 vs.core/num-lt
+74957 Y 42 0 0 0 0 0 vs.core/num-sub
+75800 Y 42 0 0 0 0 0 vs.core/prog-h-def-meta!
+75853 Y 42 0 0 0 0 0 vs.core/rt-var-of-fn
+75907 Y 42 0 0 0 0 0 clojure.core/merge
+75958 Y 42 0 0 0 0 0 vs.core/rt-kvmap-own
+76009 Y 42 0 0 0 0 0 vs.core/rt-ns-of
+76059 Y 42 0 0 0 0 0 vs.core/rt-kvmap-own
+76111 Y 42 0 0 0 0 0 clojure.core/merge
+76162 Y 42 0 0 0 0 0 vs.core/rt-kvmap-own
+76212 Y 42 0 0 0 0 0 list
+76260 K 42 1 0 61 0 14 vs.core/ll-probe2
+93073 V 32 29 430 43 1681 18397 -
+93134 T 32 29 1844 113 16470 1681 -
+93185 P 32 29 1681 1681 1681 1681 -
+93236 D 32 2 0 1681 92079 44 -
+142918 L 32 0 44 923 105 5 2:held row=6354
+144665 L 32 0 42 1126 109 5 0:ran row=6355
+145359 L 32 0 43 592 97 5 0:ran row=6356
+145420 Q 32 0 3816 0 0 109572544 abi modules 3 stream
+146038 R 32 42 109572544 25428 3 1 true
+146153 S 33 30 0 45 1681 45 -
+74240 V 34 30 565 45 1681 72109 #'vs.core/ll-probe2
+74305 T 34 30 12403 737 59004 1681 -
+74365 P 34 30 1681 1681 1681 1681 -
+74420 Y 45 0 0 0 0 0 vs.macros/defn-core
+74472 Y 45 0 0 0 0 0 vs.core/num-ge
+74526 Y 45 0 0 0 0 0 vs.core/num-add
+74578 Y 45 0 0 0 0 0 vs.core/num-lt
+74628 Y 45 0 0 0 0 0 vs.core/num-sub
+74677 Y 45 0 0 0 0 0 vs.core/prog-h-def-meta!
+75483 Y 45 0 0 0 0 0 vs.core/rt-var-of-fn
+75536 Y 45 0 0 0 0 0 clojure.core/merge
+75588 Y 45 0 0 0 0 0 vs.core/rt-kvmap-own
+75640 Y 45 0 0 0 0 0 vs.core/rt-ns-of
+75689 Y 45 0 0 0 0 0 vs.core/rt-kvmap-own
+75739 Y 45 0 0 0 0 0 clojure.core/merge
+75790 Y 45 0 0 0 0 0 vs.core/rt-kvmap-own
+75840 Y 45 0 0 0 0 0 list
+75888 K 45 1 0 61 0 14 vs.core/ll-probe2
+92646 V 34 31 430 46 1681 18369 -
+92708 T 34 31 1891 118 16380 1681 -
+92762 P 34 31 1681 1681 1681 1681 -
+92815 D 34 2 0 1681 91700 47 -
+142633 L 34 0 47 1313 106 5 2:held row=6357
+143678 L 34 0 45 657 104 5 0:ran row=6358
+145074 L 34 0 46 867 98 5 0:ran row=6359
+145139 Q 34 0 3992 0 0 109622720 abi modules 3 stream
+145805 R 34 45 109622720 25440 3 1 false
+145917 S 35 32 0 48 1681 48 -
+75144 V 36 32 565 48 1681 73156 #'vs.core/ll-probe2
+76244 T 36 32 12467 749 60152 1681 -
+76301 P 36 32 1681 1681 1681 1681 -
+76361 Y 48 0 0 0 0 0 vs.macros/defn-core
+76419 Y 48 0 0 0 0 0 vs.core/num-ge
+76469 Y 48 0 0 0 0 0 vs.core/num-add
+76523 Y 48 0 0 0 0 0 vs.core/num-lt
+76575 Y 48 0 0 0 0 0 vs.core/num-sub
+76627 Y 48 0 0 0 0 0 vs.core/prog-h-def-meta!
+76678 Y 48 0 0 0 0 0 vs.core/rt-var-of-fn
+76728 Y 48 0 0 0 0 0 clojure.core/merge
+76777 Y 48 0 0 0 0 0 vs.core/rt-kvmap-own
+76826 Y 48 0 0 0 0 0 vs.core/rt-ns-of
+76874 Y 48 0 0 0 0 0 vs.core/rt-kvmap-own
+76922 Y 48 0 0 0 0 0 clojure.core/merge
+76970 Y 48 0 0 0 0 0 vs.core/rt-kvmap-own
+77019 Y 48 0 0 0 0 0 list
+77066 K 48 1 0 61 0 14 vs.core/ll-probe2
+94477 V 36 33 430 49 1681 18513 -
+95074 T 36 33 1884 118 16718 1681 -
+95128 P 36 33 1681 1681 1681 1681 -
+95184 D 36 2 0 1681 93878 50 -
+144796 L 36 0 50 1297 109 5 2:held row=6360
+145978 L 36 0 48 569 97 5 0:ran row=6361
+147085 L 36 0 49 711 99 5 0:ran row=6362
+147150 Q 36 0 3768 0 0 109672896 abi modules 3 stream
+147269 R 36 48 109672896 25452 3 1 true
+147383 S 37 34 0 51 1681 51 -
+74235 V 38 34 565 51 1681 72402 #'vs.core/ll-probe2
+75352 T 38 34 12466 740 59270 1681 -
+75410 P 38 34 1681 1681 1681 1681 -
+75471 Y 51 0 0 0 0 0 vs.macros/defn-core
+75530 Y 51 0 0 0 0 0 vs.core/num-ge
+75585 Y 51 0 0 0 0 0 vs.core/num-add
+75639 Y 51 0 0 0 0 0 vs.core/num-lt
+75692 Y 51 0 0 0 0 0 vs.core/num-sub
+75743 Y 51 0 0 0 0 0 vs.core/prog-h-def-meta!
+75794 Y 51 0 0 0 0 0 vs.core/rt-var-of-fn
+75845 Y 51 0 0 0 0 0 clojure.core/merge
+75893 Y 51 0 0 0 0 0 vs.core/rt-kvmap-own
+75942 Y 51 0 0 0 0 0 vs.core/rt-ns-of
+75989 Y 51 0 0 0 0 0 vs.core/rt-kvmap-own
+76038 Y 51 0 0 0 0 0 clojure.core/merge
+76085 Y 51 0 0 0 0 0 vs.core/rt-kvmap-own
+76133 Y 51 0 0 0 0 0 list
+76179 K 51 1 0 61 0 14 vs.core/ll-probe2
+93463 V 38 35 430 52 1681 18996 -
+94062 T 38 35 1950 117 16984 1681 -
+94116 P 38 35 1681 1681 1681 1681 -
+94169 D 38 2 0 1681 92737 53 -
+144236 L 38 0 53 1174 108 5 2:held row=6363
+145414 L 38 0 51 804 103 5 0:ran row=6364
+146613 L 38 0 52 585 111 5 0:ran row=6365
+146678 Q 38 0 3740 0 0 109723072 abi modules 3 stream
+146799 R 38 51 109723072 25464 3 1 false
+147392 S 39 36 0 54 1681 54 -
+74125 V 40 36 565 54 1681 72178 #'vs.core/ll-probe2
+75189 T 40 36 12428 748 59047 1681 -
+75246 P 40 36 1681 1681 1681 1681 -
+75302 Y 54 0 0 0 0 0 vs.macros/defn-core
+75358 Y 54 0 0 0 0 0 vs.core/num-ge
+75410 Y 54 0 0 0 0 0 vs.core/num-add
+75475 Y 54 0 0 0 0 0 vs.core/num-lt
+75527 Y 54 0 0 0 0 0 vs.core/num-sub
+75581 Y 54 0 0 0 0 0 vs.core/prog-h-def-meta!
+75636 Y 54 0 0 0 0 0 vs.core/rt-var-of-fn
+75687 Y 54 0 0 0 0 0 clojure.core/merge
+75736 Y 54 0 0 0 0 0 vs.core/rt-kvmap-own
+75784 Y 54 0 0 0 0 0 vs.core/rt-ns-of
+75831 Y 54 0 0 0 0 0 vs.core/rt-kvmap-own
+75879 Y 54 0 0 0 0 0 clojure.core/merge
+75926 Y 54 0 0 0 0 0 vs.core/rt-kvmap-own
+75974 Y 54 0 0 0 0 0 list
+76019 K 54 1 0 61 0 14 vs.core/ll-probe2
+93492 V 40 37 430 55 1681 18824 -
+93553 T 40 37 1915 115 16966 1681 -
+93606 P 40 37 1681 1681 1681 1681 -
+93657 D 40 2 0 1681 92448 56 -
+143549 L 40 0 56 1228 108 5 2:held row=6366
+144979 L 40 0 54 859 98 5 0:ran row=6367
+145723 L 40 0 55 573 98 5 0:ran row=6368
+145782 Q 40 0 3815 0 0 109773248 abi modules 3 stream
+146423 R 40 54 109773248 25476 3 1 true
+146532 S 41 38 0 57 1681 57 -
+74248 V 42 38 565 57 1681 72324 #'vs.core/ll-probe2
+75116 T 42 38 12430 745 59366 1681 -
+75177 P 42 38 1681 1681 1681 1681 -
+75243 Y 57 0 0 0 0 0 vs.macros/defn-core
+75307 Y 57 0 0 0 0 0 vs.core/num-ge
+75362 Y 57 0 0 0 0 0 vs.core/num-add
+75421 Y 57 0 0 0 0 0 vs.core/num-lt
+75477 Y 57 0 0 0 0 0 vs.core/num-sub
+75528 Y 57 0 0 0 0 0 vs.core/prog-h-def-meta!
+75593 Y 57 0 0 0 0 0 vs.core/rt-var-of-fn
+76359 Y 57 0 0 0 0 0 clojure.core/merge
+76412 Y 57 0 0 0 0 0 vs.core/rt-kvmap-own
+76465 Y 57 0 0 0 0 0 vs.core/rt-ns-of
+76520 Y 57 0 0 0 0 0 vs.core/rt-kvmap-own
+76570 Y 57 0 0 0 0 0 clojure.core/merge
+76621 Y 57 0 0 0 0 0 vs.core/rt-kvmap-own
+76670 Y 57 0 0 0 0 0 list
+76718 K 57 1 0 61 0 14 vs.core/ll-probe2
+94424 V 42 39 430 58 1681 19107 -
+95021 T 42 39 2003 112 17152 1681 -
+95099 P 42 39 1681 1681 1681 1681 -
+95147 D 42 2 0 1681 93844 59 -
+145232 L 42 0 59 1035 105 5 2:held row=6369
+146486 L 42 0 57 621 99 5 0:ran row=6370
+147359 L 42 0 58 626 103 5 0:ran row=6371
+147428 Q 42 0 3474 0 0 109823424 abi modules 3 stream
+148085 R 42 57 109823424 25488 3 1 false
+148203 S 43 40 0 60 1681 60 -
+73717 V 44 40 565 60 1681 71933 #'vs.core/ll-probe2
+74868 T 44 40 12414 741 58818 1681 -
+74924 P 44 40 1681 1681 1681 1681 -
+74976 Y 60 0 0 0 0 0 vs.macros/defn-core
+75028 Y 60 0 0 0 0 0 vs.core/num-ge
+75079 Y 60 0 0 0 0 0 vs.core/num-add
+75130 Y 60 0 0 0 0 0 vs.core/num-lt
+75180 Y 60 0 0 0 0 0 vs.core/num-sub
+75241 Y 60 0 0 0 0 0 vs.core/prog-h-def-meta!
+75292 Y 60 0 0 0 0 0 vs.core/rt-var-of-fn
+75343 Y 60 0 0 0 0 0 clojure.core/merge
+75393 Y 60 0 0 0 0 0 vs.core/rt-kvmap-own
+75443 Y 60 0 0 0 0 0 vs.core/rt-ns-of
+75492 Y 60 0 0 0 0 0 vs.core/rt-kvmap-own
+75542 Y 60 0 0 0 0 0 clojure.core/merge
+75591 Y 60 0 0 0 0 0 vs.core/rt-kvmap-own
+75642 Y 60 0 0 0 0 0 list
+75692 K 60 1 0 61 0 14 vs.core/ll-probe2
+92637 V 44 41 430 61 1681 18342 -
+93269 T 44 41 1886 117 16498 1681 -
+93324 P 44 41 1681 1681 1681 1681 -
+93378 D 44 2 0 1681 91976 62 -
+142522 L 44 0 62 922 114 5 2:held row=6372
+143661 L 44 0 60 529 93 5 0:ran row=6373
+144783 L 44 0 61 671 101 5 0:ran row=6374
+144848 Q 44 0 3292 0 0 109873600 abi modules 3 stream
+145495 R 44 60 109873600 25500 3 1 true
+145604 S 45 42 0 63 1681 63 -
+75241 V 46 42 565 63 1681 73133 #'vs.core/ll-probe2
+76339 T 46 42 12657 775 59862 1681 -
+76398 P 46 42 1681 1681 1681 1681 -
+76458 Y 63 0 0 0 0 0 vs.macros/defn-core
+76517 Y 63 0 0 0 0 0 vs.core/num-ge
+76568 Y 63 0 0 0 0 0 vs.core/num-add
+76622 Y 63 0 0 0 0 0 vs.core/num-lt
+76674 Y 63 0 0 0 0 0 vs.core/num-sub
+76726 Y 63 0 0 0 0 0 vs.core/prog-h-def-meta!
+76778 Y 63 0 0 0 0 0 vs.core/rt-var-of-fn
+76830 Y 63 0 0 0 0 0 clojure.core/merge
+76879 Y 63 0 0 0 0 0 vs.core/rt-kvmap-own
+76939 Y 63 0 0 0 0 0 vs.core/rt-ns-of
+76988 Y 63 0 0 0 0 0 vs.core/rt-kvmap-own
+77037 Y 63 0 0 0 0 0 clojure.core/merge
+77086 Y 63 0 0 0 0 0 vs.core/rt-kvmap-own
+77135 Y 63 0 0 0 0 0 list
+77183 K 63 1 0 61 0 14 vs.core/ll-probe2
+94388 V 46 43 430 64 1681 18655 -
+94450 T 46 43 1899 119 16782 1681 -
+95051 P 46 43 1681 1681 1681 1681 -
+95114 D 46 2 0 1681 93597 65 -
+144915 L 46 0 65 953 110 5 2:held row=6375
+146138 L 46 0 63 553 96 5 0:ran row=6376
+147074 L 46 0 64 782 101 5 0:ran row=6377
+147130 Q 46 0 3453 0 0 109923776 abi modules 3 stream
+147737 R 46 63 109923776 25512 3 1 false
+147852 S 47 44 0 66 1681 66 -
+22085 V 48 44 838 66 1681 21117 -
+22731 T 48 44 1602 87 19468 1681 -
+22786 P 48 44 1681 1681 1681 1681 -
+22844 D 48 1 0 1681 21395 68 -
+23637 L 48 0 66 793 107 5 0:ran row=6378
+24525 L 48 0 67 531 105 5 0:ran row=6379
+24579 Q 48 0 1897 0 0 82359936 abi modules 2 stream
+25168 R 48 66 82359936 25520 2 1 -
+25281 S 49 45 0 68 1681 68 -
+75075 V 50 45 565 68 1681 72830 #'vs.core/prog-h-coll-pathlast?
+76252 T 50 45 12869 814 59225 1681 -
+76312 P 50 45 1681 1681 1681 1681 -
+76374 Y 68 0 0 0 0 0 vs.macros/defn-core
+76433 Y 68 0 0 0 0 0 vs.core/num-ge
+76486 Y 68 0 0 0 0 0 vs.core/num-add
+76540 Y 68 0 0 0 0 0 vs.core/num-lt
+76594 Y 68 0 0 0 0 0 vs.core/num-sub
+76646 Y 68 0 0 0 0 0 vs.core/prog-h-def-meta!
+76699 Y 68 0 0 0 0 0 vs.core/rt-var-of-fn
+76751 Y 68 0 0 0 0 0 clojure.core/merge
+76800 Y 68 0 0 0 0 0 vs.core/rt-kvmap-own
+76855 Y 68 0 0 0 0 0 vs.core/rt-ns-of
+76902 Y 68 0 0 0 0 0 vs.core/rt-kvmap-own
+76951 Y 68 0 0 0 0 0 clojure.core/merge
+77000 Y 68 0 0 0 0 0 vs.core/rt-kvmap-own
+77054 Y 68 0 0 0 0 0 list
+77101 K 68 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+94514 V 50 46 430 69 1681 18970 -
+95100 T 50 46 2284 117 16602 1681 -
+95151 P 50 46 1681 1681 1681 1681 -
+95205 D 50 2 0 1681 93584 70 -
+144868 L 50 0 70 1063 118 5 2:held row=6380
+146175 L 50 0 68 779 100 5 0:ran row=6381
+147097 L 50 0 69 585 99 5 0:ran row=6382
+147152 Q 50 0 3776 0 0 109981504 abi modules 3 stream
+147758 R 50 68 109981504 25532 3 2 false
+147872 S 51 47 0 71 1681 71 -
+73534 V 52 47 565 71 1697 71370 #'vs.core/prog-h-coll-pathlast?
+73600 T 52 47 12470 741 58207 1697 -
+73656 P 52 47 1681 1681 1681 1697 -
+73711 Y 71 0 0 0 0 0 vs.macros/defn-core
+74679 Y 71 0 0 0 0 0 vs.core/num-ge
+74732 Y 71 0 0 0 0 0 vs.core/num-add
+74787 Y 71 0 0 0 0 0 vs.core/num-lt
+74841 Y 71 0 0 0 0 0 vs.core/num-sub
+74892 Y 71 0 0 0 0 0 vs.core/prog-h-def-meta!
+74946 Y 71 0 0 0 0 0 vs.core/rt-var-of-fn
+74998 Y 71 0 0 0 0 0 clojure.core/merge
+75050 Y 71 0 0 0 0 0 vs.core/rt-kvmap-own
+75101 Y 71 0 0 0 0 0 vs.core/rt-ns-of
+75163 Y 71 0 0 0 0 0 vs.core/rt-kvmap-own
+75212 Y 71 0 0 0 0 0 clojure.core/merge
+75262 Y 71 0 0 0 0 0 vs.core/rt-kvmap-own
+75312 Y 71 0 0 0 0 0 list
+75363 K 71 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+91884 V 52 48 430 72 1697 18025 -
+91959 T 52 48 1893 115 16044 1697 -
+92038 P 52 48 1697 1697 1697 1697 -
+92092 D 52 2 0 1697 90801 73 -
+140042 L 52 0 73 1023 106 5 2:held row=6383
+141080 L 52 0 71 557 96 5 0:ran row=6384
+142108 L 52 0 72 655 112 5 0:ran row=6385
+142176 Q 52 0 3398 0 0 110029248 abi modules 3 stream
+142798 R 52 71 110029248 25544 3 2 true
+142914 S 53 49 0 74 1697 74 -
+72206 V 54 49 565 74 1697 70343 #'vs.core/prog-h-coll-pathlast?
+73311 T 54 49 12440 736 57197 1697 -
+73369 P 54 49 1697 1697 1697 1697 -
+73430 Y 74 0 0 0 0 0 vs.macros/defn-core
+73488 Y 74 0 0 0 0 0 vs.core/num-ge
+73540 Y 74 0 0 0 0 0 vs.core/num-add
+73594 Y 74 0 0 0 0 0 vs.core/num-lt
+73648 Y 74 0 0 0 0 0 vs.core/num-sub
+73704 Y 74 0 0 0 0 0 vs.core/prog-h-def-meta!
+73756 Y 74 0 0 0 0 0 vs.core/rt-var-of-fn
+73808 Y 74 0 0 0 0 0 clojure.core/merge
+73858 Y 74 0 0 0 0 0 vs.core/rt-kvmap-own
+73908 Y 74 0 0 0 0 0 vs.core/rt-ns-of
+73958 Y 74 0 0 0 0 0 vs.core/rt-kvmap-own
+74007 Y 74 0 0 0 0 0 clojure.core/merge
+74056 Y 74 0 0 0 0 0 vs.core/rt-kvmap-own
+74105 Y 74 0 0 0 0 0 list
+74153 K 74 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+91288 V 54 50 430 75 1697 18767 -
+91916 T 54 50 1951 122 16730 1697 -
+91970 P 54 50 1697 1697 1697 1697 -
+92021 D 54 2 0 1697 90449 76 -
+140022 L 54 0 76 1037 108 5 2:held row=6386
+141261 L 54 0 74 691 98 5 0:ran row=6387
+142284 L 54 0 75 688 100 5 0:ran row=6388
+142340 Q 54 0 3596 0 0 110079488 abi modules 3 stream
+142948 R 54 74 110079488 25556 3 2 false
+143062 S 55 51 0 77 1697 77 -
+72780 V 56 51 565 77 1697 70657 #'vs.core/prog-h-coll-pathlast?
+73909 T 56 51 12467 744 57608 1697 -
+73970 P 56 51 1697 1697 1697 1697 -
+74022 Y 77 0 0 0 0 0 vs.macros/defn-core
+74072 Y 77 0 0 0 0 0 vs.core/num-ge
+74122 Y 77 0 0 0 0 0 vs.core/num-add
+74171 Y 77 0 0 0 0 0 vs.core/num-lt
+74220 Y 77 0 0 0 0 0 vs.core/num-sub
+74270 Y 77 0 0 0 0 0 vs.core/prog-h-def-meta!
+74320 Y 77 0 0 0 0 0 vs.core/rt-var-of-fn
+74370 Y 77 0 0 0 0 0 clojure.core/merge
+74420 Y 77 0 0 0 0 0 vs.core/rt-kvmap-own
+74470 Y 77 0 0 0 0 0 vs.core/rt-ns-of
+74519 Y 77 0 0 0 0 0 vs.core/rt-kvmap-own
+74568 Y 77 0 0 0 0 0 clojure.core/merge
+74617 Y 77 0 0 0 0 0 vs.core/rt-kvmap-own
+74666 Y 77 0 0 0 0 0 list
+74713 K 77 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+91990 V 56 52 430 78 1697 18530 -
+92662 T 56 52 1907 115 16710 1697 -
+92721 P 56 52 1697 1697 1697 1697 -
+92782 D 56 2 0 1697 91231 79 -
+140934 L 56 0 79 1151 108 5 2:held row=6389
+141963 L 56 0 77 525 96 5 0:ran row=6390
+143076 L 56 0 78 790 98 5 0:ran row=6391
+143134 Q 56 0 3633 0 0 110129664 abi modules 3 stream
+143751 R 56 77 110129664 25568 3 2 true
+143860 S 57 53 0 80 1697 80 -
+72509 V 58 53 565 80 1713 70468 #'vs.core/prog-h-coll-pathlast?
+73639 T 58 53 12476 743 57456 1713 -
+73696 P 58 53 1697 1697 1697 1713 -
+73756 Y 80 0 0 0 0 0 vs.macros/defn-core
+73813 Y 80 0 0 0 0 0 vs.core/num-ge
+73873 Y 80 0 0 0 0 0 vs.core/num-add
+73927 Y 80 0 0 0 0 0 vs.core/num-lt
+73980 Y 80 0 0 0 0 0 vs.core/num-sub
+74030 Y 80 0 0 0 0 0 vs.core/prog-h-def-meta!
+74082 Y 80 0 0 0 0 0 vs.core/rt-var-of-fn
+74133 Y 80 0 0 0 0 0 clojure.core/merge
+74181 Y 80 0 0 0 0 0 vs.core/rt-kvmap-own
+74230 Y 80 0 0 0 0 0 vs.core/rt-ns-of
+74278 Y 80 0 0 0 0 0 vs.core/rt-kvmap-own
+74327 Y 80 0 0 0 0 0 clojure.core/merge
+74378 Y 80 0 0 0 0 0 vs.core/rt-kvmap-own
+74426 Y 80 0 0 0 0 0 list
+74477 K 80 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+91498 V 58 54 430 81 1713 18166 -
+92156 T 58 54 1905 115 16326 1713 -
+92211 P 58 54 1713 1713 1713 1713 -
+92266 D 58 2 0 1713 90978 82 -
+140406 L 58 0 82 1046 108 5 2:held row=6392
+141532 L 58 0 80 667 100 5 0:ran row=6393
+142736 L 58 0 81 515 97 5 0:ran row=6394
+142801 Q 58 0 3370 0 0 111466880 abi modules 3 stream
+142920 R 58 80 111466880 25580 3 2 false
+143586 S 59 55 0 83 1713 83 -
+73491 V 60 55 565 83 1713 71546 #'vs.core/prog-h-coll-pathlast?
+74593 T 60 55 12624 749 58207 1713 -
+74652 P 60 55 1713 1713 1713 1713 -
+74717 Y 83 0 0 0 0 0 vs.macros/defn-core
+74780 Y 83 0 0 0 0 0 vs.core/num-ge
+74832 Y 83 0 0 0 0 0 vs.core/num-add
+74885 Y 83 0 0 0 0 0 vs.core/num-lt
+74938 Y 83 0 0 0 0 0 vs.core/num-sub
+74989 Y 83 0 0 0 0 0 vs.core/prog-h-def-meta!
+75040 Y 83 0 0 0 0 0 vs.core/rt-var-of-fn
+75091 Y 83 0 0 0 0 0 clojure.core/merge
+75140 Y 83 0 0 0 0 0 vs.core/rt-kvmap-own
+75188 Y 83 0 0 0 0 0 vs.core/rt-ns-of
+75239 Y 83 0 0 0 0 0 vs.core/rt-kvmap-own
+75287 Y 83 0 0 0 0 0 clojure.core/merge
+75337 Y 83 0 0 0 0 0 vs.core/rt-kvmap-own
+75385 Y 83 0 0 0 0 0 list
+75432 K 83 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+92158 V 60 56 430 84 1713 18267 -
+92801 T 60 56 1910 114 16441 1713 -
+92856 P 60 56 1713 1713 1713 1713 -
+92911 D 60 2 0 1713 91287 85 -
+140775 L 60 0 85 881 106 5 2:held row=6395
+141768 L 60 0 83 520 94 5 0:ran row=6396
+142641 L 60 0 84 515 98 5 0:ran row=6397
+142697 Q 60 0 3077 0 0 111518848 abi modules 3 stream
+143305 R 60 83 111518848 25592 3 2 true
+143425 S 61 57 0 86 1713 86 -
+74310 V 62 57 565 86 1713 72365 #'vs.core/prog-h-coll-pathlast?
+75452 T 62 57 12648 756 59146 1713 -
+75510 P 62 57 1713 1713 1713 1713 -
+75571 Y 86 0 0 0 0 0 vs.macros/defn-core
+75630 Y 86 0 0 0 0 0 vs.core/num-ge
+75682 Y 86 0 0 0 0 0 vs.core/num-add
+75737 Y 86 0 0 0 0 0 vs.core/num-lt
+75798 Y 86 0 0 0 0 0 vs.core/num-sub
+75855 Y 86 0 0 0 0 0 vs.core/prog-h-def-meta!
+75906 Y 86 0 0 0 0 0 vs.core/rt-var-of-fn
+75958 Y 86 0 0 0 0 0 clojure.core/merge
+76006 Y 86 0 0 0 0 0 vs.core/rt-kvmap-own
+76054 Y 86 0 0 0 0 0 vs.core/rt-ns-of
+76102 Y 86 0 0 0 0 0 vs.core/rt-kvmap-own
+76150 Y 86 0 0 0 0 0 clojure.core/merge
+76197 Y 86 0 0 0 0 0 vs.core/rt-kvmap-own
+76245 Y 86 0 0 0 0 0 list
+76291 K 86 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+93260 V 62 58 430 87 1713 18361 -
+93353 T 62 58 1935 113 16357 1713 -
+93423 P 62 58 1713 1713 1713 1713 -
+93476 D 62 2 0 1713 92280 88 -
+142568 L 62 0 88 890 109 5 2:held row=6398
+143716 L 62 0 86 600 96 5 0:ran row=6399
+144707 L 62 0 87 721 105 5 0:ran row=6400
+144764 Q 62 0 3349 0 0 111569024 abi modules 3 stream
+145382 R 62 86 111569024 25604 3 2 false
+145497 S 63 59 0 89 1713 89 -
+72275 V 64 59 565 89 1713 70322 #'vs.core/prog-h-coll-pathlast?
+73447 T 64 59 12470 736 57150 1713 -
+73509 P 64 59 1713 1713 1713 1713 -
+73569 Y 89 0 0 0 0 0 vs.macros/defn-core
+73631 Y 89 0 0 0 0 0 vs.core/num-ge
+73683 Y 89 0 0 0 0 0 vs.core/num-add
+73741 Y 89 0 0 0 0 0 vs.core/num-lt
+73795 Y 89 0 0 0 0 0 vs.core/num-sub
+73851 Y 89 0 0 0 0 0 vs.core/prog-h-def-meta!
+73903 Y 89 0 0 0 0 0 vs.core/rt-var-of-fn
+73958 Y 89 0 0 0 0 0 clojure.core/merge
+74009 Y 89 0 0 0 0 0 vs.core/rt-kvmap-own
+74067 Y 89 0 0 0 0 0 vs.core/rt-ns-of
+74115 Y 89 0 0 0 0 0 vs.core/rt-kvmap-own
+74163 Y 89 0 0 0 0 0 clojure.core/merge
+74213 Y 89 0 0 0 0 0 vs.core/rt-kvmap-own
+74260 Y 89 0 0 0 0 0 list
+74309 K 89 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+90440 V 64 60 430 90 1713 18054 -
+91051 T 64 60 1911 118 16049 1713 -
+91104 P 64 60 1713 1713 1713 1713 -
+91158 D 64 2 0 1713 89797 91 -
+139020 L 64 0 91 898 115 5 2:held row=6401
+140098 L 64 0 89 598 97 5 0:ran row=6402
+141049 L 64 0 90 547 100 5 0:ran row=6403
+141106 Q 64 0 3226 0 0 111619200 abi modules 3 stream
+141725 R 64 89 111619200 25616 3 2 true
+141839 S 65 61 0 92 1713 92 -
+72169 V 66 61 565 92 1713 70223 #'vs.core/prog-h-coll-pathlast?
+73332 T 66 61 12544 740 56968 1713 -
+73393 P 66 61 1713 1713 1713 1713 -
+73452 Y 92 0 0 0 0 0 vs.macros/defn-core
+73510 Y 92 0 0 0 0 0 vs.core/num-ge
+73562 Y 92 0 0 0 0 0 vs.core/num-add
+73619 Y 92 0 0 0 0 0 vs.core/num-lt
+73672 Y 92 0 0 0 0 0 vs.core/num-sub
+73727 Y 92 0 0 0 0 0 vs.core/prog-h-def-meta!
+73779 Y 92 0 0 0 0 0 vs.core/rt-var-of-fn
+73833 Y 92 0 0 0 0 0 clojure.core/merge
+73884 Y 92 0 0 0 0 0 vs.core/rt-kvmap-own
+73937 Y 92 0 0 0 0 0 vs.core/rt-ns-of
+73987 Y 92 0 0 0 0 0 vs.core/rt-kvmap-own
+74039 Y 92 0 0 0 0 0 clojure.core/merge
+74089 Y 92 0 0 0 0 0 vs.core/rt-kvmap-own
+74142 Y 92 0 0 0 0 0 list
+74189 K 92 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+90637 V 66 62 430 93 1713 18165 -
+91309 T 66 62 1946 131 16113 1713 -
+91365 P 66 62 1713 1713 1713 1713 -
+91419 D 66 2 0 1713 89888 94 -
+138939 L 66 0 94 946 112 5 2:held row=6404
+139959 L 66 0 92 551 96 5 0:ran row=6405
+140910 L 66 0 93 604 102 5 0:ran row=6406
+140967 Q 66 0 3288 0 0 111669376 abi modules 3 stream
+141572 R 66 92 111669376 25628 3 2 false
+141688 S 67 63 0 95 1713 95 -
+72624 V 68 63 565 95 1713 70580 #'vs.core/prog-h-coll-pathlast?
+73734 T 68 63 12500 743 57394 1713 -
+73796 P 68 63 1713 1713 1713 1713 -
+73857 Y 95 0 0 0 0 0 vs.macros/defn-core
+73916 Y 95 0 0 0 0 0 vs.core/num-ge
+73969 Y 95 0 0 0 0 0 vs.core/num-add
+74023 Y 95 0 0 0 0 0 vs.core/num-lt
+74077 Y 95 0 0 0 0 0 vs.core/num-sub
+74129 Y 95 0 0 0 0 0 vs.core/prog-h-def-meta!
+74182 Y 95 0 0 0 0 0 vs.core/rt-var-of-fn
+74236 Y 95 0 0 0 0 0 clojure.core/merge
+74285 Y 95 0 0 0 0 0 vs.core/rt-kvmap-own
+74335 Y 95 0 0 0 0 0 vs.core/rt-ns-of
+74384 Y 95 0 0 0 0 0 vs.core/rt-kvmap-own
+74438 Y 95 0 0 0 0 0 clojure.core/merge
+74487 Y 95 0 0 0 0 0 vs.core/rt-kvmap-own
+74536 Y 95 0 0 0 0 0 list
+74584 K 95 1 0 72 0 14 vs.core/prog-h-coll-pathlast?
+91391 V 68 64 430 96 1713 18432 -
+92004 T 68 64 1949 116 16722 1713 -
+92064 P 68 64 1713 1713 1713 1713 -
+92116 D 68 2 0 1713 90678 97 -
+140339 L 68 0 97 1063 107 5 2:held row=6407
+141489 L 68 0 95 610 98 5 0:ran row=6408
+142882 L 68 0 96 847 103 5 0:ran row=6409
+142946 Q 68 0 3705 0 0 111719552 abi modules 3 stream
+143574 R 68 95 111719552 25640 3 2 true
+143689 S 69 65 0 98 1713 98 -
+73509 V 70 65 565 98 1713 71431 #'vs.core/prog-h-coll-pathlast?
+74577 T 70 65 12805 751 58045 1713 -
+74634 P 70 65 1713 1713 1713 1713 -
+74688 Y 98 0 0 0 0 0 vs.macros/defn-core
+74741 Y 98 0 0 0 0 0 vs.core/num-ge
+74793 Y 98 0 0 0 0 0 vs.core/num-add
+74845 Y 98 0 0 0 0 0 vs.core/num-lt
+74897 Y 98 0 0 0 0 0 vs.core/num-sub
+74948 Y 98 0 0 0 0 0 vs.core/prog-h-def-meta!
+74999 Y 98 0 0 0 0 0 vs.core/rt-var-of-fn
+75050 Y 98 0 0 0 0 0 clojure.core/merge
+75100 Y 98 0 0 0 0 0 vs.core/rt-kvmap-own
+75150 Y 98 0 0 0 0 0 vs.core/rt-ns-of
+75199 Y 98 0 0 0 0 0 vs.core/rt-kvmap-own
+75249 Y 98 0 0 0 0 0 clojure.core/merge
+75298 Y 98 0 0 0 0 0 vs.core/rt-kvmap-own
+75346 Y 98 0 0 0 0 0 list
+75403 K 98 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+92738 V 70 66 430 99 1713 18480 -
+92806 T 70 66 1928 114 16622 1713 -
+92865 P 70 66 1713 1713 1713 1713 -
+92923 D 70 2 0 1713 91789 100 -
+142166 L 70 0 100 930 108 5 2:held row=6410
+143633 L 70 0 98 671 121 5 0:ran row=6411
+144603 L 70 0 99 847 102 5 0:ran row=6412
+144660 Q 70 0 3653 0 0 111769728 abi modules 3 stream
+145294 R 70 98 111769728 25652 3 2 false
+145402 S 71 67 0 101 1713 101 -
+73054 V 72 67 565 101 1713 70712 #'vs.core/prog-h-coll-pathlast?
+74205 T 72 67 12568 736 57635 1713 -
+74263 P 72 67 1713 1713 1713 1713 -
+74323 Y 101 0 0 0 0 0 vs.macros/defn-core
+74381 Y 101 0 0 0 0 0 vs.core/num-ge
+74433 Y 101 0 0 0 0 0 vs.core/num-add
+74487 Y 101 0 0 0 0 0 vs.core/num-lt
+74541 Y 101 0 0 0 0 0 vs.core/num-sub
+74592 Y 101 0 0 0 0 0 vs.core/prog-h-def-meta!
+74643 Y 101 0 0 0 0 0 vs.core/rt-var-of-fn
+74694 Y 101 0 0 0 0 0 clojure.core/merge
+74744 Y 101 0 0 0 0 0 vs.core/rt-kvmap-own
+74793 Y 101 0 0 0 0 0 vs.core/rt-ns-of
+74841 Y 101 0 0 0 0 0 vs.core/rt-kvmap-own
+74890 Y 101 0 0 0 0 0 clojure.core/merge
+74939 Y 101 0 0 0 0 0 vs.core/rt-kvmap-own
+74988 Y 101 0 0 0 0 0 list
+75035 K 101 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+92047 V 72 68 430 102 1713 18265 -
+92109 T 72 68 1914 118 16398 1713 -
+92163 P 72 68 1713 1713 1713 1713 -
+92216 D 72 2 0 1713 90991 103 -
+141003 L 72 0 103 1370 122 5 2:held row=6413
+142344 L 72 0 101 593 94 5 0:ran row=6414
+142994 L 72 0 102 557 96 5 0:ran row=6415
+143052 Q 72 0 3687 0 0 111819904 abi modules 3 stream
+143654 R 72 101 111819904 25664 3 2 true
+143779 S 73 69 0 104 1713 104 -
+72610 V 74 69 565 104 1713 70331 #'vs.core/prog-h-coll-pathlast?
+72675 T 74 69 12459 739 57173 1713 -
+72735 P 74 69 1713 1713 1713 1713 -
+72791 Y 104 0 0 0 0 0 vs.macros/defn-core
+72842 Y 104 0 0 0 0 0 vs.core/num-ge
+72895 Y 104 0 0 0 0 0 vs.core/num-add
+72947 Y 104 0 0 0 0 0 vs.core/num-lt
+73006 Y 104 0 0 0 0 0 vs.core/num-sub
+73069 Y 104 0 0 0 0 0 vs.core/prog-h-def-meta!
+73121 Y 104 0 0 0 0 0 vs.core/rt-var-of-fn
+73899 Y 104 0 0 0 0 0 clojure.core/merge
+73966 Y 104 0 0 0 0 0 vs.core/rt-kvmap-own
+74019 Y 104 0 0 0 0 0 vs.core/rt-ns-of
+74070 Y 104 0 0 0 0 0 vs.core/rt-kvmap-own
+74120 Y 104 0 0 0 0 0 clojure.core/merge
+74171 Y 104 0 0 0 0 0 vs.core/rt-kvmap-own
+74221 Y 104 0 0 0 0 0 list
+74270 K 104 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+91335 V 74 70 430 105 1713 18526 -
+91400 T 74 70 1896 116 16716 1713 -
+91456 P 74 70 1713 1713 1713 1713 -
+92044 D 74 2 0 1713 90409 106 -
+139815 L 74 0 106 1102 105 5 2:held row=6416
+140881 L 74 0 104 522 106 5 0:ran row=6417
+141893 L 74 0 105 604 100 5 0:ran row=6418
+141959 Q 74 0 3382 0 0 111870080 abi modules 3 stream
+142080 R 74 104 111870080 25676 3 2 false
+142196 S 75 71 0 107 1713 107 -
+73143 V 76 71 565 107 1713 70859 #'vs.core/prog-h-coll-pathlast?
+73213 T 76 71 12660 738 57499 1713 -
+73277 P 76 71 1713 1713 1713 1713 -
+74330 Y 107 0 0 0 0 0 vs.macros/defn-core
+74390 Y 107 0 0 0 0 0 vs.core/num-ge
+74442 Y 107 0 0 0 0 0 vs.core/num-add
+74495 Y 107 0 0 0 0 0 vs.core/num-lt
+74545 Y 107 0 0 0 0 0 vs.core/num-sub
+74596 Y 107 0 0 0 0 0 vs.core/prog-h-def-meta!
+74647 Y 107 0 0 0 0 0 vs.core/rt-var-of-fn
+74697 Y 107 0 0 0 0 0 clojure.core/merge
+74746 Y 107 0 0 0 0 0 vs.core/rt-kvmap-own
+74795 Y 107 0 0 0 0 0 vs.core/rt-ns-of
+74845 Y 107 0 0 0 0 0 vs.core/rt-kvmap-own
+74892 Y 107 0 0 0 0 0 clojure.core/merge
+74940 Y 107 0 0 0 0 0 vs.core/rt-kvmap-own
+74987 Y 107 0 0 0 0 0 list
+75033 K 107 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+91984 V 76 72 430 108 1713 18322 -
+92046 T 76 72 1903 113 16585 1713 -
+92099 P 76 72 1713 1713 1713 1713 -
+92152 D 76 2 0 1713 91013 109 -
+173079 L 76 0 109 1374 185 5 2:held row=6419
+174472 L 76 0 107 721 107 5 0:ran row=6420
+175572 L 76 0 108 602 99 5 0:ran row=6421
+175649 Q 76 0 4147 0 0 111920256 abi modules 3 stream
+175779 R 76 107 111920256 25688 3 2 true
+176387 S 77 73 0 110 1729 110 -
+73168 V 78 73 565 110 1729 71095 #'vs.core/prog-h-coll-pathlast?
+74334 T 78 73 12622 823 57686 1729 -
+74393 P 78 73 1729 1729 1729 1729 -
+74454 Y 110 0 0 0 0 0 vs.macros/defn-core
+74514 Y 110 0 0 0 0 0 vs.core/num-ge
+74573 Y 110 0 0 0 0 0 vs.core/num-add
+74627 Y 110 0 0 0 0 0 vs.core/num-lt
+74685 Y 110 0 0 0 0 0 vs.core/num-sub
+74743 Y 110 0 0 0 0 0 vs.core/prog-h-def-meta!
+74795 Y 110 0 0 0 0 0 vs.core/rt-var-of-fn
+74846 Y 110 0 0 0 0 0 clojure.core/merge
+74894 Y 110 0 0 0 0 0 vs.core/rt-kvmap-own
+74943 Y 110 0 0 0 0 0 vs.core/rt-ns-of
+74991 Y 110 0 0 0 0 0 vs.core/rt-kvmap-own
+75039 Y 110 0 0 0 0 0 clojure.core/merge
+75087 Y 110 0 0 0 0 0 vs.core/rt-kvmap-own
+75135 Y 110 0 0 0 0 0 list
+75182 K 110 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+91856 V 78 74 430 111 1729 18093 -
+91923 T 78 74 1936 117 16065 1729 -
+92505 P 78 74 1729 1729 1729 1729 -
+92558 D 78 2 0 1729 91023 112 -
+142272 L 78 0 112 1146 104 5 2:held row=6422
+143342 L 78 0 110 658 95 5 0:ran row=6423
+144413 L 78 0 111 559 94 5 0:ran row=6424
+144515 Q 78 0 3485 0 0 111970432 abi modules 3 stream
+145601 R 78 110 111970432 25700 3 2 false
+145806 S 79 75 0 113 1729 113 -
+72782 V 80 75 565 113 1729 70219 #'vs.core/prog-h-coll-pathlast?
+72854 T 80 75 12494 740 57020 1729 -
+73944 P 80 75 1729 1729 1729 1729 -
+74001 Y 113 0 0 0 0 0 vs.macros/defn-core
+74059 Y 113 0 0 0 0 0 vs.core/num-ge
+74115 Y 113 0 0 0 0 0 vs.core/num-add
+74167 Y 113 0 0 0 0 0 vs.core/num-lt
+74221 Y 113 0 0 0 0 0 vs.core/num-sub
+74283 Y 113 0 0 0 0 0 vs.core/prog-h-def-meta!
+74332 Y 113 0 0 0 0 0 vs.core/rt-var-of-fn
+74381 Y 113 0 0 0 0 0 clojure.core/merge
+74432 Y 113 0 0 0 0 0 vs.core/rt-kvmap-own
+74483 Y 113 0 0 0 0 0 vs.core/rt-ns-of
+74532 Y 113 0 0 0 0 0 vs.core/rt-kvmap-own
+74580 Y 113 0 0 0 0 0 clojure.core/merge
+74627 Y 113 0 0 0 0 0 vs.core/rt-kvmap-own
+74674 Y 113 0 0 0 0 0 list
+74720 K 113 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+91158 V 80 76 430 114 1729 18086 -
+91753 T 80 76 1894 114 16102 1729 -
+91806 P 80 76 1729 1729 1729 1729 -
+91862 D 80 2 0 1729 89953 115 -
+139612 L 80 0 115 886 121 5 2:held row=6425
+140814 L 80 0 113 609 95 5 0:ran row=6426
+141507 L 80 0 114 519 98 5 0:ran row=6427
+141568 Q 80 0 3162 0 0 112020608 abi modules 3 stream
+142184 R 80 113 112020608 25712 3 2 true
+142301 S 81 77 0 116 1729 116 -
+88203 V 82 77 565 116 1729 85829 #'vs.core/prog-h-coll-pathlast?
+88273 T 82 77 12513 736 72762 1729 -
+88337 P 82 77 1729 1729 1729 1729 -
+88400 Y 116 0 0 0 0 0 vs.macros/defn-core
+88475 Y 116 0 0 0 0 0 vs.core/num-ge
+88536 Y 116 0 0 0 0 0 vs.core/num-add
+89481 Y 116 0 0 0 0 0 vs.core/num-lt
+89534 Y 116 0 0 0 0 0 vs.core/num-sub
+89588 Y 116 0 0 0 0 0 vs.core/prog-h-def-meta!
+89641 Y 116 0 0 0 0 0 vs.core/rt-var-of-fn
+89693 Y 116 0 0 0 0 0 clojure.core/merge
+89744 Y 116 0 0 0 0 0 vs.core/rt-kvmap-own
+89797 Y 116 0 0 0 0 0 vs.core/rt-ns-of
+89848 Y 116 0 0 0 0 0 vs.core/rt-kvmap-own
+89900 Y 116 0 0 0 0 0 clojure.core/merge
+89960 Y 116 0 0 0 0 0 vs.core/rt-kvmap-own
+90012 Y 116 0 0 0 0 0 list
+90059 K 116 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+107010 V 82 78 430 117 1729 18594 -
+107073 T 82 78 1904 114 16606 1729 -
+107126 P 82 78 1729 1729 1729 1729 -
+107178 D 82 2 0 1729 106061 118 -
+155770 L 82 0 118 1263 109 5 2:held row=6428
+157269 L 82 0 116 707 96 5 0:ran row=6429
+158014 L 82 0 117 735 99 5 0:ran row=6430
+158071 Q 82 0 3892 0 0 112070784 abi modules 3 stream
+158685 R 82 116 112070784 25724 3 2 false
+159263 S 83 79 0 119 1729 119 -
+72082 V 84 79 565 119 1729 70100 #'vs.core/prog-h-coll-pathlast?
+73197 T 84 79 12442 737 57084 1729 -
+73257 P 84 79 1729 1729 1729 1729 -
+73323 Y 119 0 0 0 0 0 vs.macros/defn-core
+73386 Y 119 0 0 0 0 0 vs.core/num-ge
+73441 Y 119 0 0 0 0 0 vs.core/num-add
+73498 Y 119 0 0 0 0 0 vs.core/num-lt
+73554 Y 119 0 0 0 0 0 vs.core/num-sub
+73627 Y 119 0 0 0 0 0 vs.core/prog-h-def-meta!
+73681 Y 119 0 0 0 0 0 vs.core/rt-var-of-fn
+73733 Y 119 0 0 0 0 0 clojure.core/merge
+73783 Y 119 0 0 0 0 0 vs.core/rt-kvmap-own
+73833 Y 119 0 0 0 0 0 vs.core/rt-ns-of
+73882 Y 119 0 0 0 0 0 vs.core/rt-kvmap-own
+73931 Y 119 0 0 0 0 0 clojure.core/merge
+73980 Y 119 0 0 0 0 0 vs.core/rt-kvmap-own
+74029 Y 119 0 0 0 0 0 list
+74077 K 119 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+90879 V 84 80 430 120 1729 18047 -
+90941 T 84 80 1909 116 16170 1729 -
+91504 P 84 80 1729 1729 1729 1729 -
+91557 D 84 2 0 1729 90170 121 -
+139584 L 84 0 121 944 105 5 2:held row=6431
+140679 L 84 0 119 588 95 5 0:ran row=6432
+141517 L 84 0 120 502 97 5 0:ran row=6433
+141575 Q 84 0 3187 0 0 112120960 abi modules 3 stream
+142184 R 84 119 112120960 25736 3 2 true
+142301 S 85 81 0 122 1729 122 -
+72349 V 86 81 565 122 1729 70247 #'vs.core/prog-h-coll-pathlast?
+72419 T 86 81 12551 745 56980 1729 -
+72483 P 86 81 1729 1729 1729 1729 -
+73544 Y 122 0 0 0 0 0 vs.macros/defn-core
+73599 Y 122 0 0 0 0 0 vs.core/num-ge
+73656 Y 122 0 0 0 0 0 vs.core/num-add
+73710 Y 122 0 0 0 0 0 vs.core/num-lt
+73763 Y 122 0 0 0 0 0 vs.core/num-sub
+73824 Y 122 0 0 0 0 0 vs.core/prog-h-def-meta!
+73876 Y 122 0 0 0 0 0 vs.core/rt-var-of-fn
+73928 Y 122 0 0 0 0 0 clojure.core/merge
+73978 Y 122 0 0 0 0 0 vs.core/rt-kvmap-own
+74030 Y 122 0 0 0 0 0 vs.core/rt-ns-of
+74079 Y 122 0 0 0 0 0 vs.core/rt-kvmap-own
+74129 Y 122 0 0 0 0 0 clojure.core/merge
+74178 Y 122 0 0 0 0 0 vs.core/rt-kvmap-own
+74227 Y 122 0 0 0 0 0 list
+74274 K 122 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+90520 V 86 82 430 123 1729 18069 -
+91165 T 86 82 1898 113 16087 1729 -
+91223 P 86 82 1729 1729 1729 1729 -
+91283 D 86 2 0 1729 89708 124 -
+139019 L 86 0 124 966 106 5 2:held row=6434
+140497 L 86 0 122 849 98 5 0:ran row=6435
+141203 L 86 0 123 553 96 5 0:ran row=6436
+141260 Q 86 0 3488 0 0 112171136 abi modules 3 stream
+141866 R 86 122 112171136 25748 3 2 false
+141981 S 87 83 0 125 1729 125 -
+72236 V 88 83 565 125 1729 70232 #'vs.core/prog-h-coll-pathlast?
+73383 T 88 83 12515 741 57089 1729 -
+73441 P 88 83 1729 1729 1729 1729 -
+73501 Y 125 0 0 0 0 0 vs.macros/defn-core
+73559 Y 125 0 0 0 0 0 vs.core/num-ge
+73610 Y 125 0 0 0 0 0 vs.core/num-add
+73664 Y 125 0 0 0 0 0 vs.core/num-lt
+73718 Y 125 0 0 0 0 0 vs.core/num-sub
+73769 Y 125 0 0 0 0 0 vs.core/prog-h-def-meta!
+73820 Y 125 0 0 0 0 0 vs.core/rt-var-of-fn
+73871 Y 125 0 0 0 0 0 clojure.core/merge
+73921 Y 125 0 0 0 0 0 vs.core/rt-kvmap-own
+73971 Y 125 0 0 0 0 0 vs.core/rt-ns-of
+74019 Y 125 0 0 0 0 0 vs.core/rt-kvmap-own
+74068 Y 125 0 0 0 0 0 clojure.core/merge
+74116 Y 125 0 0 0 0 0 vs.core/rt-kvmap-own
+74165 Y 125 0 0 0 0 0 list
+74212 K 125 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+90758 V 88 84 430 126 1729 18196 -
+91412 T 88 84 1904 114 16334 1729 -
+91468 P 88 84 1729 1729 1729 1729 -
+91523 D 88 2 0 1729 89980 127 -
+139361 L 88 0 127 1014 110 5 2:held row=6437
+140300 L 88 0 125 599 110 5 0:ran row=6438
+141526 L 88 0 126 544 101 5 0:ran row=6439
+141592 Q 88 0 3316 0 0 112221312 abi modules 3 stream
+141734 R 88 125 112221312 25760 3 2 true
+142422 S 89 85 0 128 1729 128 -
+72657 V 90 85 565 128 1745 70712 #'vs.core/prog-h-coll-pathlast?
+73811 T 90 85 12617 763 57367 1745 -
+73872 P 90 85 1729 1729 1729 1745 -
+73951 Y 128 0 0 0 0 0 vs.macros/defn-core
+74015 Y 128 0 0 0 0 0 vs.core/num-ge
+74071 Y 128 0 0 0 0 0 vs.core/num-add
+74126 Y 128 0 0 0 0 0 vs.core/num-lt
+74187 Y 128 0 0 0 0 0 vs.core/num-sub
+74238 Y 128 0 0 0 0 0 vs.core/prog-h-def-meta!
+74290 Y 128 0 0 0 0 0 vs.core/rt-var-of-fn
+74340 Y 128 0 0 0 0 0 clojure.core/merge
+74389 Y 128 0 0 0 0 0 vs.core/rt-kvmap-own
+74438 Y 128 0 0 0 0 0 vs.core/rt-ns-of
+74486 Y 128 0 0 0 0 0 vs.core/rt-kvmap-own
+74535 Y 128 0 0 0 0 0 clojure.core/merge
+74583 Y 128 0 0 0 0 0 vs.core/rt-kvmap-own
+74632 Y 128 0 0 0 0 0 list
+74678 K 128 1 0 73 0 14 vs.core/prog-h-coll-pathlast?
+91334 V 90 86 430 129 1745 18050 -
+91396 T 90 86 1905 116 16190 1745 -
+91449 P 90 86 1745 1745 1745 1745 -
+91502 D 90 2 0 1745 90344 130 -
+139610 L 90 0 130 1004 105 5 2:held row=6440
+140851 L 90 0 128 764 97 5 0:ran row=6441
+142127 L 90 0 129 878 101 5 0:ran row=6442
+142189 Q 90 0 3825 0 0 113566272 abi modules 3 stream
+142812 R 90 128 113566272 25772 3 2 false
+142929 S 91 87 0 131 1745 131 -

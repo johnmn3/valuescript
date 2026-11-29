@@ -257,6 +257,43 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.link-latency",
+    ns = "vs.toolchain.link-latency",
+    srcs = ["//:src/vs/toolchain/link_latency.vs"],
+    deps = [":vs.toolchain.session"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.link-latency-run",
+    ns = "vs.toolchain.link-latency-run",
+    srcs = ["//:src/vs/toolchain/link_latency_run.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.link-latency",
+        ":vs.toolchain.session",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.manifest",
     ns = "vs.toolchain.manifest",
     srcs = ["//:src/vs/toolchain/manifest.vs"],
