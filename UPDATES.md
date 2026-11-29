@@ -26,3 +26,11 @@ Moved: none. No new lane commits since 2f1254cab (21:22 ET check-in). Still on t
 Evidence: none
 Next: read IMPL-PLAN §3.3, §3.5, §3.7 and the §5 Wave 3 row in full, then write design notes for vs_library outputs carrying the §3.7 manifest shape, plus key-equality harness fixtures, in the box lane area (no Bazel)
 Blocked: none
+
+## compiled-hosts — 2026-11-28 21:46 ET
+Lane: W3-C PREP lane (rules_vs core) of the Bazel build-out in VS campaign
+Gate: worker prototype serves two WorkRequests from one process (pid evidence filed); rule prototype emits artifact + manifest stub on a fixture namespace; @deps bridge renders the fixture's deps; key-equality harness runs against §3.3-spec keys and reports the comparison shape (even if one side is still spec-derived, the harness output is real). · not done
+Moved: 91b99dbdb1d6b64fa0623aecb4077f06f2c825ca on local proto branch prep (2026-11-28 21:38 ET). No remote, so not ls-remote-verifiable. Uncommitted after that commit: deps_render.vs, harness tables, three harness-run logs, fixtures/mini/deps.edn, and key_harness.vs edits.
+Evidence: proto/evidence/harness-run3-selftest.log (newest, 21:40 ET): key-harness: targets 5 · present [spec engine-a selftest] · absent [] · equal 5 · partial 0 · differ 0 · missing 0 · three-way OWED
+Next: run deps_render.vs against scratch/fixture.basis and record maven.lock.edn, deps_lock.json, and deps.BUILD.bazel for the fixture (no Bazel), then point REPORT.md at the four evidence sets
+Blocked: none
