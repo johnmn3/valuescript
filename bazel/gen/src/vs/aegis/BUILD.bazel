@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.aegis.header",
     ns = "vs.aegis.header",
-    srcs = ["src/vs/aegis/header.vs"],
+    srcs = ["//:src/vs/aegis/header.vs"],
     deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
     sisters = [
         "cloudflare",

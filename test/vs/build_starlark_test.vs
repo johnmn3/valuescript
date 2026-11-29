@@ -48,7 +48,8 @@
   (is (= "bazel/gen/src/mini" (sl/gen-package "src/mini")))
   (is (= "bazel/gen" (sl/gen-package "")))
   (is (= ":mini.core" (sl/gen-label "//src/mini:mini.core" "bazel/gen/src/mini")))
-  (is (= "//bazel/gen/src/mini:mini.core" (sl/gen-label "//src/mini:mini.core" "bazel/gen/src/app"))))
+  (is (= "//bazel/gen/src/mini:mini.core" (sl/gen-label "//src/mini:mini.core" "bazel/gen/src/app")))
+  (is (= "//:src/mini/core.cljc" (sl/src-label "src/mini/core.cljc"))))
 
 (deftest tree-shape
   (testing "one BUILD.bazel per package under bazel/gen/, the MODULE fragment, the manifest"
@@ -64,7 +65,7 @@
                 "vs_library(\n"
                 "    name = \"app.main\",\n"
                 "    ns = \"app.main\",\n"
-                "    srcs = [\"src/app/main.vs\"],\n"
+                "    srcs = [\"//:src/app/main.vs\"],\n"
                 "    deps = [\"//bazel/gen/src/mini:mini.core\"],\n"
                 "    sisters = [\n"
                 "        \"clj\",\n"
@@ -76,7 +77,7 @@
            (get tm "bazel/gen/src/app/BUILD.bazel"))))
   (testing "overrides reach the call site: :sisters narrowed, :caps rendered; same-package deps relative"
     (let [mini (get tm "bazel/gen/src/mini/BUILD.bazel")]
-      (is (str/includes? mini "    name = \"mini.vs-only\",\n    ns = \"mini.vs-only\",\n    srcs = [\"src/mini/vs_only.vs\"],\n    deps = [],\n    sisters = [\"vs\"],\n    unit = \"ns\",\n    caps = {\n        \"vs\": [\"wasi:cli/stdout\"],\n    },\n)\n"))
+      (is (str/includes? mini "    name = \"mini.vs-only\",\n    ns = \"mini.vs-only\",\n    srcs = [\"//:src/mini/vs_only.vs\"],\n    deps = [],\n    sisters = [\"vs\"],\n    unit = \"ns\",\n    caps = {\n        \"vs\": [\"wasi:cli/stdout\"],\n    },\n)\n"))
       (is (str/includes? mini "    deps = [\":mini.vs-only\"],\n"))))
   (testing "the resolver bridges' inputs: one extension per ecosystem with requests, pinned to the lock"
     (let [m (get tm "bazel/gen/deps.MODULE.bazel")]

@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "mini.core",
     ns = "mini.core",
-    srcs = ["src/mini/core.cljc"],
+    srcs = ["//:src/mini/core.cljc"],
     deps = [":mini.vs-only"],
     sisters = [
         "clj",
@@ -17,7 +17,7 @@ vs_library(
 vs_library(
     name = "mini.vs-only",
     ns = "mini.vs-only",
-    srcs = ["src/mini/vs_only.vs"],
+    srcs = ["//:src/mini/vs_only.vs"],
     deps = [],
     sisters = ["vs"],
     unit = "ns",

@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "veil.app.highlight",
     ns = "veil.app.highlight",
-    srcs = ["src/veil/app/highlight.vs"],
+    srcs = ["//:src/veil/app/highlight.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "veil.app.tabs",
     ns = "veil.app.tabs",
-    srcs = ["src/veil/app/tabs.vs"],
+    srcs = ["//:src/veil/app/tabs.vs"],
     deps = [],
     sisters = [
         "cloudflare",

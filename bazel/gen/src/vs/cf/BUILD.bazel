@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.cf.analytics",
     ns = "vs.cf.analytics",
-    srcs = ["src/vs/cf/analytics.vs"],
+    srcs = ["//:src/vs/cf/analytics.vs"],
     deps = ["//bazel/gen/src/vs:vs.host"],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.cf.kv",
     ns = "vs.cf.kv",
-    srcs = ["src/vs/cf/kv.vs"],
+    srcs = ["//:src/vs/cf/kv.vs"],
     deps = [
         "//bazel/gen/src/vs/cljs:vs.cljs.json",
         "//bazel/gen/src/vs:vs.host",
@@ -37,7 +37,7 @@ vs_library(
 vs_library(
     name = "vs.cf.worker",
     ns = "vs.cf.worker",
-    srcs = ["src/vs/cf/worker.vs"],
+    srcs = ["//:src/vs/cf/worker.vs"],
     deps = [
         "//bazel/gen/src/vs/base:vs.base.http-server",
         "//bazel/gen/src/vs/cljs:vs.cljs.json",

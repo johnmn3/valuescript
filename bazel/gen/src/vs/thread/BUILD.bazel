@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.thread.domain",
     ns = "vs.thread.domain",
-    srcs = ["src/vs/thread/domain.vs"],
+    srcs = ["//:src/vs/thread/domain.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.thread.net",
     ns = "vs.thread.net",
-    srcs = ["src/vs/thread/net.vs"],
+    srcs = ["//:src/vs/thread/net.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -34,7 +34,7 @@ vs_library(
 vs_library(
     name = "vs.thread.pool",
     ns = "vs.thread.pool",
-    srcs = ["src/vs/thread/pool.vs"],
+    srcs = ["//:src/vs/thread/pool.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -49,7 +49,7 @@ vs_library(
 vs_library(
     name = "vs.thread.probe",
     ns = "vs.thread.probe",
-    srcs = ["src/vs/thread/probe.vs"],
+    srcs = ["//:src/vs/thread/probe.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -64,7 +64,7 @@ vs_library(
 vs_library(
     name = "vs.thread.server",
     ns = "vs.thread.server",
-    srcs = ["src/vs/thread/server.vs"],
+    srcs = ["//:src/vs/thread/server.vs"],
     deps = [],
     sisters = [
         "cloudflare",

@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.dom.codec",
     ns = "vs.dom.codec",
-    srcs = ["src/vs/dom/codec.vs"],
+    srcs = ["//:src/vs/dom/codec.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.dom.core",
     ns = "vs.dom.core",
-    srcs = ["src/vs/dom/core.vs"],
+    srcs = ["//:src/vs/dom/core.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -34,7 +34,7 @@ vs_library(
 vs_library(
     name = "vs.dom.headless",
     ns = "vs.dom.headless",
-    srcs = ["src/vs/dom/headless.vs"],
+    srcs = ["//:src/vs/dom/headless.vs"],
     deps = [],
     sisters = [
         "cloudflare",

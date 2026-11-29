@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.jit.runtime-abi",
     ns = "vs.jit.runtime-abi",
-    srcs = ["src/vs/jit/runtime_abi.vs"],
+    srcs = ["//:src/vs/jit/runtime_abi.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.jit.wasm-builder",
     ns = "vs.jit.wasm-builder",
-    srcs = ["src/vs/jit/wasm_builder.vs"],
+    srcs = ["//:src/vs/jit/wasm_builder.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -34,7 +34,7 @@ vs_library(
 vs_library(
     name = "vs.jit.wasm-numtype",
     ns = "vs.jit.wasm-numtype",
-    srcs = ["src/vs/jit/wasm_numtype.vs"],
+    srcs = ["//:src/vs/jit/wasm_numtype.vs"],
     deps = [],
     sisters = [
         "cloudflare",

@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.http.net",
     ns = "vs.http.net",
-    srcs = ["src/vs/http/net.vs"],
+    srcs = ["//:src/vs/http/net.vs"],
     deps = [
         "//bazel/gen/src/vs/base/net:vs.base.net.bytes",
         "//bazel/gen/src/vs:vs.host",
@@ -22,7 +22,7 @@ vs_library(
 vs_library(
     name = "vs.http.router",
     ns = "vs.http.router",
-    srcs = ["src/vs/http/router.vs"],
+    srcs = ["//:src/vs/http/router.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -37,7 +37,7 @@ vs_library(
 vs_library(
     name = "vs.http.url",
     ns = "vs.http.url",
-    srcs = ["src/vs/http/url.vs"],
+    srcs = ["//:src/vs/http/url.vs"],
     deps = [],
     sisters = [
         "cloudflare",

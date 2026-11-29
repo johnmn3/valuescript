@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "goog.Uri",
     ns = "goog.Uri",
-    srcs = ["src/goog/Uri.vs"],
+    srcs = ["//:src/goog/Uri.vs"],
     deps = [
         "//bazel/gen/src/goog/Uri:goog.Uri.QueryData",
         "//bazel/gen/src/js:js.globals",
@@ -23,7 +23,7 @@ vs_library(
 vs_library(
     name = "goog.array",
     ns = "goog.array",
-    srcs = ["src/goog/array.vs"],
+    srcs = ["//:src/goog/array.vs"],
     deps = [
         "//bazel/gen/src/js:js.Math",
         "//bazel/gen/src/vs:vs.cljs",
@@ -41,7 +41,7 @@ vs_library(
 vs_library(
     name = "goog.events",
     ns = "goog.events",
-    srcs = ["src/goog/events.vs"],
+    srcs = ["//:src/goog/events.vs"],
     deps = ["//bazel/gen/src/vs:vs.cljs"],
     sisters = [
         "cloudflare",
@@ -56,7 +56,7 @@ vs_library(
 vs_library(
     name = "goog.object",
     ns = "goog.object",
-    srcs = ["src/goog/object.vs"],
+    srcs = ["//:src/goog/object.vs"],
     deps = ["//bazel/gen/src/vs:vs.cljs"],
     sisters = [
         "cloudflare",
@@ -71,7 +71,7 @@ vs_library(
 vs_library(
     name = "goog.string",
     ns = "goog.string",
-    srcs = ["src/goog/string.vs"],
+    srcs = ["//:src/goog/string.vs"],
     deps = [
         "//bazel/gen/src/js:js.Number",
         "//bazel/gen/src/js:js.globals",

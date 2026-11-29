@@ -134,15 +134,23 @@
 
 (defn rule-for [t] (if (:rule t) (kw-name (:rule t)) (:default-rule call-shape)))
 
+(defn src-label
+  "A root-relative source path as a Bazel label: //:<path>. The project's sources sit in its root
+   package — no BUILD file exists under its :paths (measured for VS at the W1-A merge: 0 outside
+   bazel/gen/) — and a generated package under bazel/gen/ can only name a file outside itself by
+   label. The root package must exist and export these files: that BUILD.bazel is the workspace
+   skeleton's (W3-A), not this generator's."
+  [path]
+  (str "//:" path))
+
 (defn render-call
-  "The rule call for target t in generated package gpkg. :srcs stay root-relative paths (how a
-   generated package names sources outside it is a W3-A/W3-C decision; see the design note)."
+  "The rule call for target t in generated package gpkg."
   [t gpkg]
   (let [[_ n] (split-label (:label t))]
     (str (rule-for t) "(\n"
          "    name = " (starlark-str n) ",\n"
          "    ns = " (starlark-str (str (:ns t))) ",\n"
-         "    srcs = " (starlark-list (vec (sort (:srcs t))) "    ") ",\n"
+         "    srcs = " (starlark-list (vec (sort (map src-label (:srcs t)))) "    ") ",\n"
          "    deps = " (starlark-list (vec (sort (map #(gen-label % gpkg) (:deps t)))) "    ") ",\n"
          "    sisters = " (starlark-list (vec (sort (map kw-name (:sisters t)))) "    ") ",\n"
          "    unit = " (starlark-str (kw-name (:unit t))) ",\n"

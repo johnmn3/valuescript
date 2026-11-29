@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.util.concurrent.atomic.AtomicBoolean",
     ns = "java.util.concurrent.atomic.AtomicBoolean",
-    srcs = ["src/java/util/concurrent/atomic/AtomicBoolean.vs"],
+    srcs = ["//:src/java/util/concurrent/atomic/AtomicBoolean.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.atomic.AtomicInteger",
     ns = "java.util.concurrent.atomic.AtomicInteger",
-    srcs = ["src/java/util/concurrent/atomic/AtomicInteger.vs"],
+    srcs = ["//:src/java/util/concurrent/atomic/AtomicInteger.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.concurrent.atomic.AtomicLong",
@@ -37,7 +37,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.atomic.AtomicLong",
     ns = "java.util.concurrent.atomic.AtomicLong",
-    srcs = ["src/java/util/concurrent/atomic/AtomicLong.vs"],
+    srcs = ["//:src/java/util/concurrent/atomic/AtomicLong.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -52,7 +52,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.atomic.AtomicReference",
     ns = "java.util.concurrent.atomic.AtomicReference",
-    srcs = ["src/java/util/concurrent/atomic/AtomicReference.vs"],
+    srcs = ["//:src/java/util/concurrent/atomic/AtomicReference.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",

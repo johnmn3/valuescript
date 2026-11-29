@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.cljs.json",
     ns = "vs.cljs.json",
-    srcs = ["src/vs/cljs/json.vs"],
+    srcs = ["//:src/vs/cljs/json.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.cljs.seq",
     ns = "vs.cljs.seq",
-    srcs = ["src/vs/cljs/seq.vs"],
+    srcs = ["//:src/vs/cljs/seq.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -34,7 +34,7 @@ vs_library(
 vs_library(
     name = "vs.cljs.string",
     ns = "vs.cljs.string",
-    srcs = ["src/vs/cljs/string.vs"],
+    srcs = ["//:src/vs/cljs/string.vs"],
     deps = ["//bazel/gen/src/vs:vs.cljs"],
     sisters = [
         "cloudflare",

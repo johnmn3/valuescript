@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "goog.string.format",
     ns = "goog.string.format",
-    srcs = ["src/goog/string/format.vs"],
+    srcs = ["//:src/goog/string/format.vs"],
     deps = ["//bazel/gen/src/goog:goog.string"],
     sisters = [
         "cloudflare",

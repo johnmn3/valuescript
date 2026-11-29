@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "clojure.java.io",
     ns = "clojure.java.io",
-    srcs = ["src/clojure/java/io.vs"],
+    srcs = ["//:src/clojure/java/io.vs"],
     deps = [
         "//bazel/gen/src/java/io:java.io.BufferedInputStream",
         "//bazel/gen/src/java/io:java.io.BufferedOutputStream",

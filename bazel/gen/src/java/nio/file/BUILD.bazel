@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.nio.file.AccessDeniedException",
     ns = "java.nio.file.AccessDeniedException",
-    srcs = ["src/java/nio/file/AccessDeniedException.vs"],
+    srcs = ["//:src/java/nio/file/AccessDeniedException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.nio.file.FileSystemException",
@@ -22,7 +22,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.DirectoryNotEmptyException",
     ns = "java.nio.file.DirectoryNotEmptyException",
-    srcs = ["src/java/nio/file/DirectoryNotEmptyException.vs"],
+    srcs = ["//:src/java/nio/file/DirectoryNotEmptyException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.nio.file.FileSystemException",
@@ -40,7 +40,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.FileAlreadyExistsException",
     ns = "java.nio.file.FileAlreadyExistsException",
-    srcs = ["src/java/nio/file/FileAlreadyExistsException.vs"],
+    srcs = ["//:src/java/nio/file/FileAlreadyExistsException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.nio.file.FileSystemException",
@@ -58,7 +58,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.FileSystemException",
     ns = "java.nio.file.FileSystemException",
-    srcs = ["src/java/nio/file/FileSystemException.vs"],
+    srcs = ["//:src/java/nio/file/FileSystemException.vs"],
     deps = [
         "//bazel/gen/src/java/io:java.io.IOException",
         "//bazel/gen/src/vs:vs.interop",
@@ -76,7 +76,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.Files",
     ns = "java.nio.file.Files",
-    srcs = ["src/java/nio/file/Files.vs"],
+    srcs = ["//:src/java/nio/file/Files.vs"],
     deps = [
         "//bazel/gen/src/java/io:java.io.BufferedReader",
         "//bazel/gen/src/java/io:java.io.BufferedWriter",
@@ -109,7 +109,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.InvalidPathException",
     ns = "java.nio.file.InvalidPathException",
-    srcs = ["src/java/nio/file/InvalidPathException.vs"],
+    srcs = ["//:src/java/nio/file/InvalidPathException.vs"],
     deps = [
         "//bazel/gen/src/java/net:java.net.URISyntaxException",
         "//bazel/gen/src/vs:vs.interop",
@@ -127,7 +127,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.LinkOption",
     ns = "java.nio.file.LinkOption",
-    srcs = ["src/java/nio/file/LinkOption.vs"],
+    srcs = ["//:src/java/nio/file/LinkOption.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -142,7 +142,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.NoSuchFileException",
     ns = "java.nio.file.NoSuchFileException",
-    srcs = ["src/java/nio/file/NoSuchFileException.vs"],
+    srcs = ["//:src/java/nio/file/NoSuchFileException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.nio.file.FileSystemException",
@@ -160,7 +160,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.NotDirectoryException",
     ns = "java.nio.file.NotDirectoryException",
-    srcs = ["src/java/nio/file/NotDirectoryException.vs"],
+    srcs = ["//:src/java/nio/file/NotDirectoryException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.nio.file.FileSystemException",
@@ -178,7 +178,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.Path",
     ns = "java.nio.file.Path",
-    srcs = ["src/java/nio/file/Path.vs"],
+    srcs = ["//:src/java/nio/file/Path.vs"],
     deps = [
         "//bazel/gen/src/java/io:java.io.File",
         "//bazel/gen/src/vs:vs.interop",
@@ -197,7 +197,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.Paths",
     ns = "java.nio.file.Paths",
-    srcs = ["src/java/nio/file/Paths.vs"],
+    srcs = ["//:src/java/nio/file/Paths.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.nio.file.Path",
@@ -215,7 +215,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.StandardCopyOption",
     ns = "java.nio.file.StandardCopyOption",
-    srcs = ["src/java/nio/file/StandardCopyOption.vs"],
+    srcs = ["//:src/java/nio/file/StandardCopyOption.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -230,7 +230,7 @@ vs_library(
 vs_library(
     name = "java.nio.file.StandardOpenOption",
     ns = "java.nio.file.StandardOpenOption",
-    srcs = ["src/java/nio/file/StandardOpenOption.vs"],
+    srcs = ["//:src/java/nio/file/StandardOpenOption.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",

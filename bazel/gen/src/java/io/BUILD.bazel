@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.io.BufferedInputStream",
     ns = "java.io.BufferedInputStream",
-    srcs = ["src/java/io/BufferedInputStream.vs"],
+    srcs = ["//:src/java/io/BufferedInputStream.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.InputStream",
@@ -22,7 +22,7 @@ vs_library(
 vs_library(
     name = "java.io.BufferedOutputStream",
     ns = "java.io.BufferedOutputStream",
-    srcs = ["src/java/io/BufferedOutputStream.vs"],
+    srcs = ["//:src/java/io/BufferedOutputStream.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.OutputStream",
@@ -40,7 +40,7 @@ vs_library(
 vs_library(
     name = "java.io.BufferedReader",
     ns = "java.io.BufferedReader",
-    srcs = ["src/java/io/BufferedReader.vs"],
+    srcs = ["//:src/java/io/BufferedReader.vs"],
     deps = [
         "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
         "//bazel/gen/src/vs:vs.interop",
@@ -59,7 +59,7 @@ vs_library(
 vs_library(
     name = "java.io.BufferedWriter",
     ns = "java.io.BufferedWriter",
-    srcs = ["src/java/io/BufferedWriter.vs"],
+    srcs = ["//:src/java/io/BufferedWriter.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.File",
@@ -79,7 +79,7 @@ vs_library(
 vs_library(
     name = "java.io.ByteArrayInputStream",
     ns = "java.io.ByteArrayInputStream",
-    srcs = ["src/java/io/ByteArrayInputStream.vs"],
+    srcs = ["//:src/java/io/ByteArrayInputStream.vs"],
     deps = [
         "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
         "//bazel/gen/src/vs:vs.interop",
@@ -98,7 +98,7 @@ vs_library(
 vs_library(
     name = "java.io.ByteArrayOutputStream",
     ns = "java.io.ByteArrayOutputStream",
-    srcs = ["src/java/io/ByteArrayOutputStream.vs"],
+    srcs = ["//:src/java/io/ByteArrayOutputStream.vs"],
     deps = [
         "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
         "//bazel/gen/src/vs:vs.interop",
@@ -118,7 +118,7 @@ vs_library(
 vs_library(
     name = "java.io.CharArrayReader",
     ns = "java.io.CharArrayReader",
-    srcs = ["src/java/io/CharArrayReader.vs"],
+    srcs = ["//:src/java/io/CharArrayReader.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.Reader",
@@ -138,7 +138,7 @@ vs_library(
 vs_library(
     name = "java.io.EOFException",
     ns = "java.io.EOFException",
-    srcs = ["src/java/io/EOFException.vs"],
+    srcs = ["//:src/java/io/EOFException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.IOException",
@@ -156,7 +156,7 @@ vs_library(
 vs_library(
     name = "java.io.File",
     ns = "java.io.File",
-    srcs = ["src/java/io/File.vs"],
+    srcs = ["//:src/java/io/File.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.IOException",
@@ -174,7 +174,7 @@ vs_library(
 vs_library(
     name = "java.io.FileInputStream",
     ns = "java.io.FileInputStream",
-    srcs = ["src/java/io/FileInputStream.vs"],
+    srcs = ["//:src/java/io/FileInputStream.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.ByteArrayInputStream",
@@ -195,7 +195,7 @@ vs_library(
 vs_library(
     name = "java.io.FileNotFoundException",
     ns = "java.io.FileNotFoundException",
-    srcs = ["src/java/io/FileNotFoundException.vs"],
+    srcs = ["//:src/java/io/FileNotFoundException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.IOException",
@@ -213,7 +213,7 @@ vs_library(
 vs_library(
     name = "java.io.FileOutputStream",
     ns = "java.io.FileOutputStream",
-    srcs = ["src/java/io/FileOutputStream.vs"],
+    srcs = ["//:src/java/io/FileOutputStream.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.File",
@@ -233,7 +233,7 @@ vs_library(
 vs_library(
     name = "java.io.FileReader",
     ns = "java.io.FileReader",
-    srcs = ["src/java/io/FileReader.vs"],
+    srcs = ["//:src/java/io/FileReader.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.FileInputStream",
@@ -252,7 +252,7 @@ vs_library(
 vs_library(
     name = "java.io.FileWriter",
     ns = "java.io.FileWriter",
-    srcs = ["src/java/io/FileWriter.vs"],
+    srcs = ["//:src/java/io/FileWriter.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.FileOutputStream",
@@ -271,7 +271,7 @@ vs_library(
 vs_library(
     name = "java.io.FilterReader",
     ns = "java.io.FilterReader",
-    srcs = ["src/java/io/FilterReader.vs"],
+    srcs = ["//:src/java/io/FilterReader.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.Reader",
@@ -289,7 +289,7 @@ vs_library(
 vs_library(
     name = "java.io.IOException",
     ns = "java.io.IOException",
-    srcs = ["src/java/io/IOException.vs"],
+    srcs = ["//:src/java/io/IOException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -304,7 +304,7 @@ vs_library(
 vs_library(
     name = "java.io.InputStream",
     ns = "java.io.InputStream",
-    srcs = ["src/java/io/InputStream.vs"],
+    srcs = ["//:src/java/io/InputStream.vs"],
     deps = [
         "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
         "//bazel/gen/src/vs:vs.interop",
@@ -325,7 +325,7 @@ vs_library(
 vs_library(
     name = "java.io.InputStreamReader",
     ns = "java.io.InputStreamReader",
-    srcs = ["src/java/io/InputStreamReader.vs"],
+    srcs = ["//:src/java/io/InputStreamReader.vs"],
     deps = [
         "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
         "//bazel/gen/src/vs:vs.interop",
@@ -346,7 +346,7 @@ vs_library(
 vs_library(
     name = "java.io.LineNumberReader",
     ns = "java.io.LineNumberReader",
-    srcs = ["src/java/io/LineNumberReader.vs"],
+    srcs = ["//:src/java/io/LineNumberReader.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.BufferedReader",
@@ -365,7 +365,7 @@ vs_library(
 vs_library(
     name = "java.io.OutputStream",
     ns = "java.io.OutputStream",
-    srcs = ["src/java/io/OutputStream.vs"],
+    srcs = ["//:src/java/io/OutputStream.vs"],
     deps = [
         "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
         "//bazel/gen/src/vs:vs.interop",
@@ -385,7 +385,7 @@ vs_library(
 vs_library(
     name = "java.io.OutputStreamWriter",
     ns = "java.io.OutputStreamWriter",
-    srcs = ["src/java/io/OutputStreamWriter.vs"],
+    srcs = ["//:src/java/io/OutputStreamWriter.vs"],
     deps = [
         "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
         "//bazel/gen/src/vs:vs.interop",
@@ -406,7 +406,7 @@ vs_library(
 vs_library(
     name = "java.io.PipedInputStream",
     ns = "java.io.PipedInputStream",
-    srcs = ["src/java/io/PipedInputStream.vs"],
+    srcs = ["//:src/java/io/PipedInputStream.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.IOException",
@@ -425,7 +425,7 @@ vs_library(
 vs_library(
     name = "java.io.PipedOutputStream",
     ns = "java.io.PipedOutputStream",
-    srcs = ["src/java/io/PipedOutputStream.vs"],
+    srcs = ["//:src/java/io/PipedOutputStream.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.OutputStream",
@@ -444,7 +444,7 @@ vs_library(
 vs_library(
     name = "java.io.PrintWriter",
     ns = "java.io.PrintWriter",
-    srcs = ["src/java/io/PrintWriter.vs"],
+    srcs = ["//:src/java/io/PrintWriter.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.BufferedWriter",
@@ -465,7 +465,7 @@ vs_library(
 vs_library(
     name = "java.io.PushbackReader",
     ns = "java.io.PushbackReader",
-    srcs = ["src/java/io/PushbackReader.vs"],
+    srcs = ["//:src/java/io/PushbackReader.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.FilterReader",
@@ -484,7 +484,7 @@ vs_library(
 vs_library(
     name = "java.io.Reader",
     ns = "java.io.Reader",
-    srcs = ["src/java/io/Reader.vs"],
+    srcs = ["//:src/java/io/Reader.vs"],
     deps = [
         "//bazel/gen/src/java/nio/charset:java.nio.charset.Charset",
         "//bazel/gen/src/vs:vs.interop",
@@ -503,7 +503,7 @@ vs_library(
 vs_library(
     name = "java.io.StringReader",
     ns = "java.io.StringReader",
-    srcs = ["src/java/io/StringReader.vs"],
+    srcs = ["//:src/java/io/StringReader.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.Reader",
@@ -521,7 +521,7 @@ vs_library(
 vs_library(
     name = "java.io.StringWriter",
     ns = "java.io.StringWriter",
-    srcs = ["src/java/io/StringWriter.vs"],
+    srcs = ["//:src/java/io/StringWriter.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.Writer",
@@ -539,7 +539,7 @@ vs_library(
 vs_library(
     name = "java.io.UncheckedIOException",
     ns = "java.io.UncheckedIOException",
-    srcs = ["src/java/io/UncheckedIOException.vs"],
+    srcs = ["//:src/java/io/UncheckedIOException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -554,7 +554,7 @@ vs_library(
 vs_library(
     name = "java.io.UnsupportedEncodingException",
     ns = "java.io.UnsupportedEncodingException",
-    srcs = ["src/java/io/UnsupportedEncodingException.vs"],
+    srcs = ["//:src/java/io/UnsupportedEncodingException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.IOException",
@@ -572,7 +572,7 @@ vs_library(
 vs_library(
     name = "java.io.Writer",
     ns = "java.io.Writer",
-    srcs = ["src/java/io/Writer.vs"],
+    srcs = ["//:src/java/io/Writer.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.io.IOException",

@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.util.regex.Matcher",
     ns = "java.util.regex.Matcher",
-    srcs = ["src/java/util/regex/Matcher.vs"],
+    srcs = ["//:src/java/util/regex/Matcher.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "java.util.regex.Pattern",
     ns = "java.util.regex.Pattern",
-    srcs = ["src/java/util/regex/Pattern.vs"],
+    srcs = ["//:src/java/util/regex/Pattern.vs"],
     deps = [
         "//bazel/gen/src/java/util/function:java.util.function.Predicate",
         "//bazel/gen/src/vs:vs.interop",
@@ -39,7 +39,7 @@ vs_library(
 vs_library(
     name = "java.util.regex.PatternSyntaxException",
     ns = "java.util.regex.PatternSyntaxException",
-    srcs = ["src/java/util/regex/PatternSyntaxException.vs"],
+    srcs = ["//:src/java/util/regex/PatternSyntaxException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",

@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.nio.charset.CharacterCodingException",
     ns = "java.nio.charset.CharacterCodingException",
-    srcs = ["src/java/nio/charset/CharacterCodingException.vs"],
+    srcs = ["//:src/java/nio/charset/CharacterCodingException.vs"],
     deps = [
         "//bazel/gen/src/java/io:java.io.IOException",
         "//bazel/gen/src/vs:vs.interop",
@@ -22,7 +22,7 @@ vs_library(
 vs_library(
     name = "java.nio.charset.Charset",
     ns = "java.nio.charset.Charset",
-    srcs = ["src/java/nio/charset/Charset.vs"],
+    srcs = ["//:src/java/nio/charset/Charset.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.nio.charset.IllegalCharsetNameException",
@@ -42,7 +42,7 @@ vs_library(
 vs_library(
     name = "java.nio.charset.IllegalCharsetNameException",
     ns = "java.nio.charset.IllegalCharsetNameException",
-    srcs = ["src/java/nio/charset/IllegalCharsetNameException.vs"],
+    srcs = ["//:src/java/nio/charset/IllegalCharsetNameException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -57,7 +57,7 @@ vs_library(
 vs_library(
     name = "java.nio.charset.MalformedInputException",
     ns = "java.nio.charset.MalformedInputException",
-    srcs = ["src/java/nio/charset/MalformedInputException.vs"],
+    srcs = ["//:src/java/nio/charset/MalformedInputException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.nio.charset.CharacterCodingException",
@@ -75,7 +75,7 @@ vs_library(
 vs_library(
     name = "java.nio.charset.UnsupportedCharsetException",
     ns = "java.nio.charset.UnsupportedCharsetException",
-    srcs = ["src/java/nio/charset/UnsupportedCharsetException.vs"],
+    srcs = ["//:src/java/nio/charset/UnsupportedCharsetException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -90,7 +90,7 @@ vs_library(
 vs_library(
     name = "java.nio.charset.cjk",
     ns = "java.nio.charset.cjk",
-    srcs = ["src/java/nio/charset/cjk.vs"],
+    srcs = ["//:src/java/nio/charset/cjk.vs"],
     deps = [],
     sisters = [
         "cloudflare",

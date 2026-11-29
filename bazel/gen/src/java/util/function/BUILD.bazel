@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.util.function.Predicate",
     ns = "java.util.function.Predicate",
-    srcs = ["src/java/util/function/Predicate.vs"],
+    srcs = ["//:src/java/util/function/Predicate.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",

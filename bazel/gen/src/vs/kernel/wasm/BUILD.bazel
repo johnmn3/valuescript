@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.kernel.wasm.aead_module",
     ns = "vs.kernel.wasm.aead_module",
-    srcs = ["src/vs/kernel/wasm/aead_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/aead_module.vs"],
     deps = [
         ":vs.kernel.wasm.aes",
         ":vs.kernel.wasm.gcm",
@@ -24,7 +24,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.aes",
     ns = "vs.kernel.wasm.aes",
-    srcs = ["src/vs/kernel/wasm/aes.vs"],
+    srcs = ["//:src/vs/kernel/wasm/aes.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -39,7 +39,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.aes_module",
     ns = "vs.kernel.wasm.aes_module",
-    srcs = ["src/vs/kernel/wasm/aes_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/aes_module.vs"],
     deps = [
         ":vs.kernel.wasm.aes",
         ":vs.kernel.wasm.alloc",
@@ -58,7 +58,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.alloc",
     ns = "vs.kernel.wasm.alloc",
-    srcs = ["src/vs/kernel/wasm/alloc.vs"],
+    srcs = ["//:src/vs/kernel/wasm/alloc.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -73,7 +73,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.atom",
     ns = "vs.kernel.wasm.atom",
-    srcs = ["src/vs/kernel/wasm/atom.vs"],
+    srcs = ["//:src/vs/kernel/wasm/atom.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -88,7 +88,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.attest",
     ns = "vs.kernel.wasm.attest",
-    srcs = ["src/vs/kernel/wasm/attest.vs"],
+    srcs = ["//:src/vs/kernel/wasm/attest.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -103,7 +103,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.bnd",
     ns = "vs.kernel.wasm.bnd",
-    srcs = ["src/vs/kernel/wasm/bnd.vs"],
+    srcs = ["//:src/vs/kernel/wasm/bnd.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -118,7 +118,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.boot",
     ns = "vs.kernel.wasm.boot",
-    srcs = ["src/vs/kernel/wasm/boot.vs"],
+    srcs = ["//:src/vs/kernel/wasm/boot.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -133,7 +133,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.closures",
     ns = "vs.kernel.wasm.closures",
-    srcs = ["src/vs/kernel/wasm/closures.vs"],
+    srcs = ["//:src/vs/kernel/wasm/closures.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -148,7 +148,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.core",
     ns = "vs.kernel.wasm.core",
-    srcs = ["src/vs/kernel/wasm/core.vs"],
+    srcs = ["//:src/vs/kernel/wasm/core.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -163,7 +163,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.core_module",
     ns = "vs.kernel.wasm.core_module",
-    srcs = ["src/vs/kernel/wasm/core_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/core_module.vs"],
     deps = [":vs.kernel.wasm.core"],
     sisters = [
         "cloudflare",
@@ -178,7 +178,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.digest_module",
     ns = "vs.kernel.wasm.digest_module",
-    srcs = ["src/vs/kernel/wasm/digest_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/digest_module.vs"],
     deps = [
         ":vs.kernel.wasm.sha256",
         ":vs.kernel.wasm.sha512",
@@ -197,7 +197,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.ed25519",
     ns = "vs.kernel.wasm.ed25519",
-    srcs = ["src/vs/kernel/wasm/ed25519.vs"],
+    srcs = ["//:src/vs/kernel/wasm/ed25519.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -212,7 +212,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.ed25519_module",
     ns = "vs.kernel.wasm.ed25519_module",
-    srcs = ["src/vs/kernel/wasm/ed25519_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/ed25519_module.vs"],
     deps = [
         ":vs.kernel.wasm.ed25519",
         ":vs.kernel.wasm.sha512",
@@ -230,7 +230,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.enc",
     ns = "vs.kernel.wasm.enc",
-    srcs = ["src/vs/kernel/wasm/enc.vs"],
+    srcs = ["//:src/vs/kernel/wasm/enc.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -245,7 +245,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.enc_module",
     ns = "vs.kernel.wasm.enc_module",
-    srcs = ["src/vs/kernel/wasm/enc_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/enc_module.vs"],
     deps = [
         ":vs.kernel.wasm.aes",
         ":vs.kernel.wasm.alloc",
@@ -265,7 +265,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.eve",
     ns = "vs.kernel.wasm.eve",
-    srcs = ["src/vs/kernel/wasm/eve.vs"],
+    srcs = ["//:src/vs/kernel/wasm/eve.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -280,7 +280,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.eve-core",
     ns = "vs.kernel.wasm.eve-core",
-    srcs = ["src/vs/kernel/wasm/eve_core.vs"],
+    srcs = ["//:src/vs/kernel/wasm/eve_core.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -295,7 +295,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.eve-hamt-util",
     ns = "vs.kernel.wasm.eve-hamt-util",
-    srcs = ["src/vs/kernel/wasm/eve_hamt_util.vs"],
+    srcs = ["//:src/vs/kernel/wasm/eve_hamt_util.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -310,7 +310,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.extcid",
     ns = "vs.kernel.wasm.extcid",
-    srcs = ["src/vs/kernel/wasm/extcid.vs"],
+    srcs = ["//:src/vs/kernel/wasm/extcid.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -325,7 +325,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.field_bn254",
     ns = "vs.kernel.wasm.field_bn254",
-    srcs = ["src/vs/kernel/wasm/field_bn254.vs"],
+    srcs = ["//:src/vs/kernel/wasm/field_bn254.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -340,7 +340,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.field_bn254_module",
     ns = "vs.kernel.wasm.field_bn254_module",
-    srcs = ["src/vs/kernel/wasm/field_bn254_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/field_bn254_module.vs"],
     deps = [
         ":vs.kernel.wasm.field_bn254",
         ":vs.kernel.wasm.poseidon2",
@@ -358,7 +358,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.gcm",
     ns = "vs.kernel.wasm.gcm",
-    srcs = ["src/vs/kernel/wasm/gcm.vs"],
+    srcs = ["//:src/vs/kernel/wasm/gcm.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -373,7 +373,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.hamt",
     ns = "vs.kernel.wasm.hamt",
-    srcs = ["src/vs/kernel/wasm/hamt.vs"],
+    srcs = ["//:src/vs/kernel/wasm/hamt.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -388,7 +388,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.header-map",
     ns = "vs.kernel.wasm.header-map",
-    srcs = ["src/vs/kernel/wasm/header-map.vs"],
+    srcs = ["//:src/vs/kernel/wasm/header-map.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -403,7 +403,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.hkdf",
     ns = "vs.kernel.wasm.hkdf",
-    srcs = ["src/vs/kernel/wasm/hkdf.vs"],
+    srcs = ["//:src/vs/kernel/wasm/hkdf.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -418,7 +418,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.hmemo",
     ns = "vs.kernel.wasm.hmemo",
-    srcs = ["src/vs/kernel/wasm/hmemo.vs"],
+    srcs = ["//:src/vs/kernel/wasm/hmemo.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -433,7 +433,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.kcoll",
     ns = "vs.kernel.wasm.kcoll",
-    srcs = ["src/vs/kernel/wasm/kcoll.vs"],
+    srcs = ["//:src/vs/kernel/wasm/kcoll.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -448,7 +448,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.kernel",
     ns = "vs.kernel.wasm.kernel",
-    srcs = ["src/vs/kernel/wasm/kernel.vs"],
+    srcs = ["//:src/vs/kernel/wasm/kernel.vs"],
     deps = [
         ":vs.kernel.wasm.aes",
         ":vs.kernel.wasm.alloc",
@@ -498,7 +498,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.kmap",
     ns = "vs.kernel.wasm.kmap",
-    srcs = ["src/vs/kernel/wasm/kmap.vs"],
+    srcs = ["//:src/vs/kernel/wasm/kmap.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -513,7 +513,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.ks",
     ns = "vs.kernel.wasm.ks",
-    srcs = ["src/vs/kernel/wasm/ks.vs"],
+    srcs = ["//:src/vs/kernel/wasm/ks.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -528,7 +528,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.ks_module",
     ns = "vs.kernel.wasm.ks_module",
-    srcs = ["src/vs/kernel/wasm/ks_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/ks_module.vs"],
     deps = [
         ":vs.kernel.wasm.aes",
         ":vs.kernel.wasm.alloc",
@@ -548,7 +548,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.kval",
     ns = "vs.kernel.wasm.kval",
-    srcs = ["src/vs/kernel/wasm/kval.vs"],
+    srcs = ["//:src/vs/kernel/wasm/kval.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -563,7 +563,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.list",
     ns = "vs.kernel.wasm.list",
-    srcs = ["src/vs/kernel/wasm/list.vs"],
+    srcs = ["//:src/vs/kernel/wasm/list.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -578,7 +578,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.merkle",
     ns = "vs.kernel.wasm.merkle",
-    srcs = ["src/vs/kernel/wasm/merkle.vs"],
+    srcs = ["//:src/vs/kernel/wasm/merkle.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -593,7 +593,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.merkle_module",
     ns = "vs.kernel.wasm.merkle_module",
-    srcs = ["src/vs/kernel/wasm/merkle_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/merkle_module.vs"],
     deps = [
         ":vs.kernel.wasm.field_bn254",
         ":vs.kernel.wasm.merkle",
@@ -612,7 +612,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.mesh",
     ns = "vs.kernel.wasm.mesh",
-    srcs = ["src/vs/kernel/wasm/mesh.vs"],
+    srcs = ["//:src/vs/kernel/wasm/mesh.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -627,7 +627,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.node-shapes",
     ns = "vs.kernel.wasm.node-shapes",
-    srcs = ["src/vs/kernel/wasm/node_shapes.vs"],
+    srcs = ["//:src/vs/kernel/wasm/node_shapes.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -642,7 +642,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.numtower",
     ns = "vs.kernel.wasm.numtower",
-    srcs = ["src/vs/kernel/wasm/numtower.vs"],
+    srcs = ["//:src/vs/kernel/wasm/numtower.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -657,7 +657,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.poseidon2",
     ns = "vs.kernel.wasm.poseidon2",
-    srcs = ["src/vs/kernel/wasm/poseidon2.vs"],
+    srcs = ["//:src/vs/kernel/wasm/poseidon2.vs"],
     deps = [":vs.kernel.wasm.poseidon2_consts"],
     sisters = [
         "cloudflare",
@@ -672,7 +672,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.poseidon2_consts",
     ns = "vs.kernel.wasm.poseidon2_consts",
-    srcs = ["src/vs/kernel/wasm/poseidon2_consts.vs"],
+    srcs = ["//:src/vs/kernel/wasm/poseidon2_consts.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -687,7 +687,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.poseidon2_module",
     ns = "vs.kernel.wasm.poseidon2_module",
-    srcs = ["src/vs/kernel/wasm/poseidon2_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/poseidon2_module.vs"],
     deps = [
         ":vs.kernel.wasm.field_bn254",
         ":vs.kernel.wasm.poseidon2",
@@ -705,7 +705,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.program-runtime",
     ns = "vs.kernel.wasm.program-runtime",
-    srcs = ["src/vs/kernel/wasm/program_runtime.vs"],
+    srcs = ["//:src/vs/kernel/wasm/program_runtime.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -720,7 +720,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.rb",
     ns = "vs.kernel.wasm.rb",
-    srcs = ["src/vs/kernel/wasm/rb.vs"],
+    srcs = ["//:src/vs/kernel/wasm/rb.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -735,7 +735,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.retire",
     ns = "vs.kernel.wasm.retire",
-    srcs = ["src/vs/kernel/wasm/retire.vs"],
+    srcs = ["//:src/vs/kernel/wasm/retire.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -750,7 +750,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.runtime",
     ns = "vs.kernel.wasm.runtime",
-    srcs = ["src/vs/kernel/wasm/runtime.vs"],
+    srcs = ["//:src/vs/kernel/wasm/runtime.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -765,7 +765,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.runtime_module",
     ns = "vs.kernel.wasm.runtime_module",
-    srcs = ["src/vs/kernel/wasm/runtime_module.vs"],
+    srcs = ["//:src/vs/kernel/wasm/runtime_module.vs"],
     deps = [":vs.kernel.wasm.runtime"],
     sisters = [
         "cloudflare",
@@ -780,7 +780,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.sarr",
     ns = "vs.kernel.wasm.sarr",
-    srcs = ["src/vs/kernel/wasm/sarr.vs"],
+    srcs = ["//:src/vs/kernel/wasm/sarr.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -795,7 +795,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.serial",
     ns = "vs.kernel.wasm.serial",
-    srcs = ["src/vs/kernel/wasm/serial.vs"],
+    srcs = ["//:src/vs/kernel/wasm/serial.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -810,7 +810,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.sha256",
     ns = "vs.kernel.wasm.sha256",
-    srcs = ["src/vs/kernel/wasm/sha256.vs"],
+    srcs = ["//:src/vs/kernel/wasm/sha256.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -825,7 +825,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.sha512",
     ns = "vs.kernel.wasm.sha512",
-    srcs = ["src/vs/kernel/wasm/sha512.vs"],
+    srcs = ["//:src/vs/kernel/wasm/sha512.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -840,7 +840,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.slab-io",
     ns = "vs.kernel.wasm.slab-io",
-    srcs = ["src/vs/kernel/wasm/slab_io.vs"],
+    srcs = ["//:src/vs/kernel/wasm/slab_io.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -855,7 +855,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.sstruct",
     ns = "vs.kernel.wasm.sstruct",
-    srcs = ["src/vs/kernel/wasm/sstruct.vs"],
+    srcs = ["//:src/vs/kernel/wasm/sstruct.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -870,7 +870,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.string",
     ns = "vs.kernel.wasm.string",
-    srcs = ["src/vs/kernel/wasm/string.vs"],
+    srcs = ["//:src/vs/kernel/wasm/string.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -885,7 +885,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.tally",
     ns = "vs.kernel.wasm.tally",
-    srcs = ["src/vs/kernel/wasm/tally.vs"],
+    srcs = ["//:src/vs/kernel/wasm/tally.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -900,7 +900,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.thread-word",
     ns = "vs.kernel.wasm.thread-word",
-    srcs = ["src/vs/kernel/wasm/thread_word.vs"],
+    srcs = ["//:src/vs/kernel/wasm/thread_word.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -915,7 +915,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.vars",
     ns = "vs.kernel.wasm.vars",
-    srcs = ["src/vs/kernel/wasm/vars.vs"],
+    srcs = ["//:src/vs/kernel/wasm/vars.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -930,7 +930,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.vec",
     ns = "vs.kernel.wasm.vec",
-    srcs = ["src/vs/kernel/wasm/vec.vs"],
+    srcs = ["//:src/vs/kernel/wasm/vec.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -945,7 +945,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.vec-transient",
     ns = "vs.kernel.wasm.vec-transient",
-    srcs = ["src/vs/kernel/wasm/vec_transient.vs"],
+    srcs = ["//:src/vs/kernel/wasm/vec_transient.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -960,7 +960,7 @@ vs_library(
 vs_library(
     name = "vs.kernel.wasm.xxhash",
     ns = "vs.kernel.wasm.xxhash",
-    srcs = ["src/vs/kernel/wasm/xxhash.vs"],
+    srcs = ["//:src/vs/kernel/wasm/xxhash.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -975,7 +975,7 @@ vs_library(
 vs_library(
     name = "vs.tool.vs-to-wat",
     ns = "vs.tool.vs-to-wat",
-    srcs = ["src/vs/kernel/wasm/vs-to-wat.vs"],
+    srcs = ["//:src/vs/kernel/wasm/vs-to-wat.vs"],
     deps = [
         "//bazel/gen/src/vs/wasm:vs.wasm.transpile",
         ":vs.kernel.wasm.kernel",
@@ -993,7 +993,7 @@ vs_library(
 vs_library(
     name = "vs.tool.vs-to-wat-big",
     ns = "vs.tool.vs-to-wat-big",
-    srcs = ["src/vs/kernel/wasm/vs-to-wat-big.vs"],
+    srcs = ["//:src/vs/kernel/wasm/vs-to-wat-big.vs"],
     deps = ["//bazel/gen/src/vs/wasm:vs.wasm.transpile"],
     sisters = [
         "cloudflare",
@@ -1008,7 +1008,7 @@ vs_library(
 vs_library(
     name = "vs.tool.wat-port",
     ns = "vs.tool.wat-port",
-    srcs = ["src/vs/kernel/wasm/wat-port.vs"],
+    srcs = ["//:src/vs/kernel/wasm/wat-port.vs"],
     deps = [
         "//bazel/gen/src/vs/wasm:vs.wasm.transpile",
         ":vs.kernel.wasm.node-shapes",
@@ -1026,7 +1026,7 @@ vs_library(
 vs_library(
     name = "vs.tool.wat-to-vs",
     ns = "vs.tool.wat-to-vs",
-    srcs = ["src/vs/kernel/wasm/wat-to-vs.vs"],
+    srcs = ["//:src/vs/kernel/wasm/wat-to-vs.vs"],
     deps = ["//bazel/gen/src/vs/wasm:vs.wasm.parse"],
     sisters = [
         "cloudflare",

@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.term.io",
     ns = "vs.term.io",
-    srcs = ["src/vs/term/io.vs"],
+    srcs = ["//:src/vs/term/io.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.term.lineedit",
     ns = "vs.term.lineedit",
-    srcs = ["src/vs/term/lineedit.vs"],
+    srcs = ["//:src/vs/term/lineedit.vs"],
     deps = [],
     sisters = [
         "cloudflare",

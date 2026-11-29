@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.nrepl.bencode",
     ns = "vs.nrepl.bencode",
-    srcs = ["src/vs/nrepl/bencode.vs"],
+    srcs = ["//:src/vs/nrepl/bencode.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.nrepl.server",
     ns = "vs.nrepl.server",
-    srcs = ["src/vs/nrepl/server.vs"],
+    srcs = ["//:src/vs/nrepl/server.vs"],
     deps = [
         "//bazel/gen/src/vs/repl:vs.repl.eval",
         "//bazel/gen/src/vs/repl:vs.repl.session",

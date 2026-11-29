@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.util.AbstractCollection",
     ns = "java.util.AbstractCollection",
-    srcs = ["src/java/util/AbstractCollection.vs"],
+    srcs = ["//:src/java/util/AbstractCollection.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.Iterator",
@@ -22,7 +22,7 @@ vs_library(
 vs_library(
     name = "java.util.AbstractList",
     ns = "java.util.AbstractList",
-    srcs = ["src/java/util/AbstractList.vs"],
+    srcs = ["//:src/java/util/AbstractList.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -42,7 +42,7 @@ vs_library(
 vs_library(
     name = "java.util.AbstractMap",
     ns = "java.util.AbstractMap",
-    srcs = ["src/java/util/AbstractMap.vs"],
+    srcs = ["//:src/java/util/AbstractMap.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -61,7 +61,7 @@ vs_library(
 vs_library(
     name = "java.util.AbstractSequentialList",
     ns = "java.util.AbstractSequentialList",
-    srcs = ["src/java/util/AbstractSequentialList.vs"],
+    srcs = ["//:src/java/util/AbstractSequentialList.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractList",
@@ -79,7 +79,7 @@ vs_library(
 vs_library(
     name = "java.util.AbstractSet",
     ns = "java.util.AbstractSet",
-    srcs = ["src/java/util/AbstractSet.vs"],
+    srcs = ["//:src/java/util/AbstractSet.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -99,7 +99,7 @@ vs_library(
 vs_library(
     name = "java.util.ArrayDeque",
     ns = "java.util.ArrayDeque",
-    srcs = ["src/java/util/ArrayDeque.vs"],
+    srcs = ["//:src/java/util/ArrayDeque.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -120,7 +120,7 @@ vs_library(
 vs_library(
     name = "java.util.ArrayList",
     ns = "java.util.ArrayList",
-    srcs = ["src/java/util/ArrayList.vs"],
+    srcs = ["//:src/java/util/ArrayList.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractList",
@@ -138,7 +138,7 @@ vs_library(
 vs_library(
     name = "java.util.Arrays",
     ns = "java.util.Arrays",
-    srcs = ["src/java/util/Arrays.vs"],
+    srcs = ["//:src/java/util/Arrays.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -157,7 +157,7 @@ vs_library(
 vs_library(
     name = "java.util.Calendar",
     ns = "java.util.Calendar",
-    srcs = ["src/java/util/Calendar.vs"],
+    srcs = ["//:src/java/util/Calendar.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.GregorianCalendar",
@@ -176,7 +176,7 @@ vs_library(
 vs_library(
     name = "java.util.Collection",
     ns = "java.util.Collection",
-    srcs = ["src/java/util/Collection.vs"],
+    srcs = ["//:src/java/util/Collection.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -191,7 +191,7 @@ vs_library(
 vs_library(
     name = "java.util.Collections",
     ns = "java.util.Collections",
-    srcs = ["src/java/util/Collections.vs"],
+    srcs = ["//:src/java/util/Collections.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -215,7 +215,7 @@ vs_library(
 vs_library(
     name = "java.util.Comparator",
     ns = "java.util.Comparator",
-    srcs = ["src/java/util/Comparator.vs"],
+    srcs = ["//:src/java/util/Comparator.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -233,7 +233,7 @@ vs_library(
 vs_library(
     name = "java.util.ConcurrentModificationException",
     ns = "java.util.ConcurrentModificationException",
-    srcs = ["src/java/util/ConcurrentModificationException.vs"],
+    srcs = ["//:src/java/util/ConcurrentModificationException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -248,7 +248,7 @@ vs_library(
 vs_library(
     name = "java.util.Date",
     ns = "java.util.Date",
-    srcs = ["src/java/util/Date.vs"],
+    srcs = ["//:src/java/util/Date.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.TimeZone",
@@ -266,7 +266,7 @@ vs_library(
 vs_library(
     name = "java.util.DuplicateFormatFlagsException",
     ns = "java.util.DuplicateFormatFlagsException",
-    srcs = ["src/java/util/DuplicateFormatFlagsException.vs"],
+    srcs = ["//:src/java/util/DuplicateFormatFlagsException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -281,7 +281,7 @@ vs_library(
 vs_library(
     name = "java.util.EmptyStackException",
     ns = "java.util.EmptyStackException",
-    srcs = ["src/java/util/EmptyStackException.vs"],
+    srcs = ["//:src/java/util/EmptyStackException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -296,7 +296,7 @@ vs_library(
 vs_library(
     name = "java.util.Enumeration",
     ns = "java.util.Enumeration",
-    srcs = ["src/java/util/Enumeration.vs"],
+    srcs = ["//:src/java/util/Enumeration.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.Iterator",
@@ -315,7 +315,7 @@ vs_library(
 vs_library(
     name = "java.util.FormatFlagsConversionMismatchException",
     ns = "java.util.FormatFlagsConversionMismatchException",
-    srcs = ["src/java/util/FormatFlagsConversionMismatchException.vs"],
+    srcs = ["//:src/java/util/FormatFlagsConversionMismatchException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -330,7 +330,7 @@ vs_library(
 vs_library(
     name = "java.util.FormatterClosedException",
     ns = "java.util.FormatterClosedException",
-    srcs = ["src/java/util/FormatterClosedException.vs"],
+    srcs = ["//:src/java/util/FormatterClosedException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -345,7 +345,7 @@ vs_library(
 vs_library(
     name = "java.util.GregorianCalendar",
     ns = "java.util.GregorianCalendar",
-    srcs = ["src/java/util/GregorianCalendar.vs"],
+    srcs = ["//:src/java/util/GregorianCalendar.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.Date",
@@ -364,7 +364,7 @@ vs_library(
 vs_library(
     name = "java.util.HashMap",
     ns = "java.util.HashMap",
-    srcs = ["src/java/util/HashMap.vs"],
+    srcs = ["//:src/java/util/HashMap.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractMap",
@@ -382,7 +382,7 @@ vs_library(
 vs_library(
     name = "java.util.HashSet",
     ns = "java.util.HashSet",
-    srcs = ["src/java/util/HashSet.vs"],
+    srcs = ["//:src/java/util/HashSet.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractSet",
@@ -400,7 +400,7 @@ vs_library(
 vs_library(
     name = "java.util.Hashtable",
     ns = "java.util.Hashtable",
-    srcs = ["src/java/util/Hashtable.vs"],
+    srcs = ["//:src/java/util/Hashtable.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractMap",
@@ -419,7 +419,7 @@ vs_library(
 vs_library(
     name = "java.util.IllegalFormatArgumentIndexException",
     ns = "java.util.IllegalFormatArgumentIndexException",
-    srcs = ["src/java/util/IllegalFormatArgumentIndexException.vs"],
+    srcs = ["//:src/java/util/IllegalFormatArgumentIndexException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -434,7 +434,7 @@ vs_library(
 vs_library(
     name = "java.util.IllegalFormatCodePointException",
     ns = "java.util.IllegalFormatCodePointException",
-    srcs = ["src/java/util/IllegalFormatCodePointException.vs"],
+    srcs = ["//:src/java/util/IllegalFormatCodePointException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -449,7 +449,7 @@ vs_library(
 vs_library(
     name = "java.util.IllegalFormatConversionException",
     ns = "java.util.IllegalFormatConversionException",
-    srcs = ["src/java/util/IllegalFormatConversionException.vs"],
+    srcs = ["//:src/java/util/IllegalFormatConversionException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -464,7 +464,7 @@ vs_library(
 vs_library(
     name = "java.util.IllegalFormatException",
     ns = "java.util.IllegalFormatException",
-    srcs = ["src/java/util/IllegalFormatException.vs"],
+    srcs = ["//:src/java/util/IllegalFormatException.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.DuplicateFormatFlagsException",
@@ -493,7 +493,7 @@ vs_library(
 vs_library(
     name = "java.util.IllegalFormatFlagsException",
     ns = "java.util.IllegalFormatFlagsException",
-    srcs = ["src/java/util/IllegalFormatFlagsException.vs"],
+    srcs = ["//:src/java/util/IllegalFormatFlagsException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -508,7 +508,7 @@ vs_library(
 vs_library(
     name = "java.util.IllegalFormatPrecisionException",
     ns = "java.util.IllegalFormatPrecisionException",
-    srcs = ["src/java/util/IllegalFormatPrecisionException.vs"],
+    srcs = ["//:src/java/util/IllegalFormatPrecisionException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -523,7 +523,7 @@ vs_library(
 vs_library(
     name = "java.util.IllegalFormatWidthException",
     ns = "java.util.IllegalFormatWidthException",
-    srcs = ["src/java/util/IllegalFormatWidthException.vs"],
+    srcs = ["//:src/java/util/IllegalFormatWidthException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -538,7 +538,7 @@ vs_library(
 vs_library(
     name = "java.util.Iterator",
     ns = "java.util.Iterator",
-    srcs = ["src/java/util/Iterator.vs"],
+    srcs = ["//:src/java/util/Iterator.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.NoSuchElementException",
@@ -556,7 +556,7 @@ vs_library(
 vs_library(
     name = "java.util.LinkedHashMap",
     ns = "java.util.LinkedHashMap",
-    srcs = ["src/java/util/LinkedHashMap.vs"],
+    srcs = ["//:src/java/util/LinkedHashMap.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractMap",
@@ -575,7 +575,7 @@ vs_library(
 vs_library(
     name = "java.util.LinkedHashSet",
     ns = "java.util.LinkedHashSet",
-    srcs = ["src/java/util/LinkedHashSet.vs"],
+    srcs = ["//:src/java/util/LinkedHashSet.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractSet",
@@ -595,7 +595,7 @@ vs_library(
 vs_library(
     name = "java.util.LinkedList",
     ns = "java.util.LinkedList",
-    srcs = ["src/java/util/LinkedList.vs"],
+    srcs = ["//:src/java/util/LinkedList.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -617,7 +617,7 @@ vs_library(
 vs_library(
     name = "java.util.List",
     ns = "java.util.List",
-    srcs = ["src/java/util/List.vs"],
+    srcs = ["//:src/java/util/List.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -635,7 +635,7 @@ vs_library(
 vs_library(
     name = "java.util.Map",
     ns = "java.util.Map",
-    srcs = ["src/java/util/Map.vs"],
+    srcs = ["//:src/java/util/Map.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -654,7 +654,7 @@ vs_library(
 vs_library(
     name = "java.util.Map$Entry",
     ns = "java.util.Map$Entry",
-    srcs = ["src/java/util/Map$Entry.vs"],
+    srcs = ["//:src/java/util/Map$Entry.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -672,7 +672,7 @@ vs_library(
 vs_library(
     name = "java.util.MissingFormatArgumentException",
     ns = "java.util.MissingFormatArgumentException",
-    srcs = ["src/java/util/MissingFormatArgumentException.vs"],
+    srcs = ["//:src/java/util/MissingFormatArgumentException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -687,7 +687,7 @@ vs_library(
 vs_library(
     name = "java.util.MissingFormatWidthException",
     ns = "java.util.MissingFormatWidthException",
-    srcs = ["src/java/util/MissingFormatWidthException.vs"],
+    srcs = ["//:src/java/util/MissingFormatWidthException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -702,7 +702,7 @@ vs_library(
 vs_library(
     name = "java.util.NoSuchElementException",
     ns = "java.util.NoSuchElementException",
-    srcs = ["src/java/util/NoSuchElementException.vs"],
+    srcs = ["//:src/java/util/NoSuchElementException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -717,7 +717,7 @@ vs_library(
 vs_library(
     name = "java.util.Objects",
     ns = "java.util.Objects",
-    srcs = ["src/java/util/Objects.vs"],
+    srcs = ["//:src/java/util/Objects.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -735,7 +735,7 @@ vs_library(
 vs_library(
     name = "java.util.Optional",
     ns = "java.util.Optional",
-    srcs = ["src/java/util/Optional.vs"],
+    srcs = ["//:src/java/util/Optional.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -754,7 +754,7 @@ vs_library(
 vs_library(
     name = "java.util.PriorityQueue",
     ns = "java.util.PriorityQueue",
-    srcs = ["src/java/util/PriorityQueue.vs"],
+    srcs = ["//:src/java/util/PriorityQueue.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -774,7 +774,7 @@ vs_library(
 vs_library(
     name = "java.util.Properties",
     ns = "java.util.Properties",
-    srcs = ["src/java/util/Properties.vs"],
+    srcs = ["//:src/java/util/Properties.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractMap",
@@ -794,7 +794,7 @@ vs_library(
 vs_library(
     name = "java.util.Random",
     ns = "java.util.Random",
-    srcs = ["src/java/util/Random.vs"],
+    srcs = ["//:src/java/util/Random.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -809,7 +809,7 @@ vs_library(
 vs_library(
     name = "java.util.Set",
     ns = "java.util.Set",
-    srcs = ["src/java/util/Set.vs"],
+    srcs = ["//:src/java/util/Set.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -827,7 +827,7 @@ vs_library(
 vs_library(
     name = "java.util.Stack",
     ns = "java.util.Stack",
-    srcs = ["src/java/util/Stack.vs"],
+    srcs = ["//:src/java/util/Stack.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -848,7 +848,7 @@ vs_library(
 vs_library(
     name = "java.util.StringJoiner",
     ns = "java.util.StringJoiner",
-    srcs = ["src/java/util/StringJoiner.vs"],
+    srcs = ["//:src/java/util/StringJoiner.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -866,7 +866,7 @@ vs_library(
 vs_library(
     name = "java.util.TimeZone",
     ns = "java.util.TimeZone",
-    srcs = ["src/java/util/TimeZone.vs"],
+    srcs = ["//:src/java/util/TimeZone.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -881,7 +881,7 @@ vs_library(
 vs_library(
     name = "java.util.TreeMap",
     ns = "java.util.TreeMap",
-    srcs = ["src/java/util/TreeMap.vs"],
+    srcs = ["//:src/java/util/TreeMap.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -901,7 +901,7 @@ vs_library(
 vs_library(
     name = "java.util.TreeSet",
     ns = "java.util.TreeSet",
-    srcs = ["src/java/util/TreeSet.vs"],
+    srcs = ["//:src/java/util/TreeSet.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractCollection",
@@ -924,7 +924,7 @@ vs_library(
 vs_library(
     name = "java.util.UUID",
     ns = "java.util.UUID",
-    srcs = ["src/java/util/UUID.vs"],
+    srcs = ["//:src/java/util/UUID.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.Random",
@@ -942,7 +942,7 @@ vs_library(
 vs_library(
     name = "java.util.UnknownFormatConversionException",
     ns = "java.util.UnknownFormatConversionException",
-    srcs = ["src/java/util/UnknownFormatConversionException.vs"],
+    srcs = ["//:src/java/util/UnknownFormatConversionException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -957,7 +957,7 @@ vs_library(
 vs_library(
     name = "java.util.UnknownFormatFlagsException",
     ns = "java.util.UnknownFormatFlagsException",
-    srcs = ["src/java/util/UnknownFormatFlagsException.vs"],
+    srcs = ["//:src/java/util/UnknownFormatFlagsException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -972,7 +972,7 @@ vs_library(
 vs_library(
     name = "java.util.Vector",
     ns = "java.util.Vector",
-    srcs = ["src/java/util/Vector.vs"],
+    srcs = ["//:src/java/util/Vector.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.AbstractList",

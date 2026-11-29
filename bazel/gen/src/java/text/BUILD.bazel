@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.text.ParseException",
     ns = "java.text.ParseException",
-    srcs = ["src/java/text/ParseException.vs"],
+    srcs = ["//:src/java/text/ParseException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "java.text.SimpleDateFormat",
     ns = "java.text.SimpleDateFormat",
-    srcs = ["src/java/text/SimpleDateFormat.vs"],
+    srcs = ["//:src/java/text/SimpleDateFormat.vs"],
     deps = [
         "//bazel/gen/src/java/util:java.util.Date",
         "//bazel/gen/src/java/util:java.util.GregorianCalendar",

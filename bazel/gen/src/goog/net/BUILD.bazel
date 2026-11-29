@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "goog.net.XhrIo",
     ns = "goog.net.XhrIo",
-    srcs = ["src/goog/net/XhrIo.vs"],
+    srcs = ["//:src/goog/net/XhrIo.vs"],
     deps = ["//bazel/gen/src/vs:vs.cljs"],
     sisters = [
         "cloudflare",

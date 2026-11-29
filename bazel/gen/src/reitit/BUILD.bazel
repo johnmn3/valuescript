@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "reitit.Trie",
     ns = "reitit.Trie",
-    srcs = ["src/reitit/Trie.vs"],
+    srcs = ["//:src/reitit/Trie.vs"],
     deps = [],
     sisters = [
         "cloudflare",

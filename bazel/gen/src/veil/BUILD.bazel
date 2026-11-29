@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "veil.autocomplete",
     ns = "veil.autocomplete",
-    srcs = ["src/veil/autocomplete.vs"],
+    srcs = ["//:src/veil/autocomplete.vs"],
     deps = [
         ":veil.selection",
         ":veil.text",
@@ -22,7 +22,7 @@ vs_library(
 vs_library(
     name = "veil.changeset",
     ns = "veil.changeset",
-    srcs = ["src/veil/changeset.vs"],
+    srcs = ["//:src/veil/changeset.vs"],
     deps = [":veil.text"],
     sisters = [
         "cloudflare",
@@ -37,7 +37,7 @@ vs_library(
 vs_library(
     name = "veil.collab",
     ns = "veil.collab",
-    srcs = ["src/veil/collab.vs"],
+    srcs = ["//:src/veil/collab.vs"],
     deps = [":veil.changeset"],
     sisters = [
         "cloudflare",
@@ -52,7 +52,7 @@ vs_library(
 vs_library(
     name = "veil.commands",
     ns = "veil.commands",
-    srcs = ["src/veil/commands.vs"],
+    srcs = ["//:src/veil/commands.vs"],
     deps = [
         ":veil.changeset",
         ":veil.facet",
@@ -74,7 +74,7 @@ vs_library(
 vs_library(
     name = "veil.decoration",
     ns = "veil.decoration",
-    srcs = ["src/veil/decoration.vs"],
+    srcs = ["//:src/veil/decoration.vs"],
     deps = [":veil.rangeset"],
     sisters = [
         "cloudflare",
@@ -89,7 +89,7 @@ vs_library(
 vs_library(
     name = "veil.facet",
     ns = "veil.facet",
-    srcs = ["src/veil/facet.vs"],
+    srcs = ["//:src/veil/facet.vs"],
     deps = [
         ":veil.changeset",
         ":veil.selection",
@@ -108,7 +108,7 @@ vs_library(
 vs_library(
     name = "veil.fold",
     ns = "veil.fold",
-    srcs = ["src/veil/fold.vs"],
+    srcs = ["//:src/veil/fold.vs"],
     deps = [":veil.rangeset"],
     sisters = [
         "cloudflare",
@@ -123,7 +123,7 @@ vs_library(
 vs_library(
     name = "veil.gutter",
     ns = "veil.gutter",
-    srcs = ["src/veil/gutter.vs"],
+    srcs = ["//:src/veil/gutter.vs"],
     deps = [":veil.heightmap"],
     sisters = [
         "cloudflare",
@@ -138,7 +138,7 @@ vs_library(
 vs_library(
     name = "veil.heightmap",
     ns = "veil.heightmap",
-    srcs = ["src/veil/heightmap.vs"],
+    srcs = ["//:src/veil/heightmap.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -153,7 +153,7 @@ vs_library(
 vs_library(
     name = "veil.input",
     ns = "veil.input",
-    srcs = ["src/veil/input.vs"],
+    srcs = ["//:src/veil/input.vs"],
     deps = [
         ":veil.commands",
         ":veil.keymap",
@@ -173,7 +173,7 @@ vs_library(
 vs_library(
     name = "veil.keymap",
     ns = "veil.keymap",
-    srcs = ["src/veil/keymap.vs"],
+    srcs = ["//:src/veil/keymap.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -188,7 +188,7 @@ vs_library(
 vs_library(
     name = "veil.lint",
     ns = "veil.lint",
-    srcs = ["src/veil/lint.vs"],
+    srcs = ["//:src/veil/lint.vs"],
     deps = [":veil.rangeset"],
     sisters = [
         "cloudflare",
@@ -203,7 +203,7 @@ vs_library(
 vs_library(
     name = "veil.lsp",
     ns = "veil.lsp",
-    srcs = ["src/veil/lsp.vs"],
+    srcs = ["//:src/veil/lsp.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -218,7 +218,7 @@ vs_library(
 vs_library(
     name = "veil.mobile",
     ns = "veil.mobile",
-    srcs = ["src/veil/mobile.vs"],
+    srcs = ["//:src/veil/mobile.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -233,7 +233,7 @@ vs_library(
 vs_library(
     name = "veil.panel",
     ns = "veil.panel",
-    srcs = ["src/veil/panel.vs"],
+    srcs = ["//:src/veil/panel.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -248,7 +248,7 @@ vs_library(
 vs_library(
     name = "veil.peer-editor",
     ns = "veil.peer-editor",
-    srcs = ["src/veil/peer_editor.vs"],
+    srcs = ["//:src/veil/peer_editor.vs"],
     deps = [
         ":veil.changeset",
         ":veil.commands",
@@ -270,7 +270,7 @@ vs_library(
 vs_library(
     name = "veil.rangeset",
     ns = "veil.rangeset",
-    srcs = ["src/veil/rangeset.vs"],
+    srcs = ["//:src/veil/rangeset.vs"],
     deps = [":veil.changeset"],
     sisters = [
         "cloudflare",
@@ -285,7 +285,7 @@ vs_library(
 vs_library(
     name = "veil.search",
     ns = "veil.search",
-    srcs = ["src/veil/search.vs"],
+    srcs = ["//:src/veil/search.vs"],
     deps = [
         ":veil.rangeset",
         ":veil.text",
@@ -303,7 +303,7 @@ vs_library(
 vs_library(
     name = "veil.selection",
     ns = "veil.selection",
-    srcs = ["src/veil/selection.vs"],
+    srcs = ["//:src/veil/selection.vs"],
     deps = [":veil.changeset"],
     sisters = [
         "cloudflare",
@@ -318,7 +318,7 @@ vs_library(
 vs_library(
     name = "veil.state",
     ns = "veil.state",
-    srcs = ["src/veil/state.vs"],
+    srcs = ["//:src/veil/state.vs"],
     deps = [
         ":veil.changeset",
         ":veil.selection",
@@ -337,7 +337,7 @@ vs_library(
 vs_library(
     name = "veil.term-editor",
     ns = "veil.term-editor",
-    srcs = ["src/veil/term_editor.vs"],
+    srcs = ["//:src/veil/term_editor.vs"],
     deps = [
         "//bazel/gen/src/vs/term:vs.term.io",
         "//bazel/gen/src/vs/term:vs.term.lineedit",
@@ -364,7 +364,7 @@ vs_library(
 vs_library(
     name = "veil.text",
     ns = "veil.text",
-    srcs = ["src/veil/text.vs"],
+    srcs = ["//:src/veil/text.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -379,7 +379,7 @@ vs_library(
 vs_library(
     name = "veil.text-render",
     ns = "veil.text-render",
-    srcs = ["src/veil/text_render.vs"],
+    srcs = ["//:src/veil/text_render.vs"],
     deps = [
         "//bazel/gen/src/vs/term:vs.term.lineedit",
         ":veil.heightmap",
@@ -400,7 +400,7 @@ vs_library(
 vs_library(
     name = "veil.tooltip",
     ns = "veil.tooltip",
-    srcs = ["src/veil/tooltip.vs"],
+    srcs = ["//:src/veil/tooltip.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -415,7 +415,7 @@ vs_library(
 vs_library(
     name = "veil.view",
     ns = "veil.view",
-    srcs = ["src/veil/view.vs"],
+    srcs = ["//:src/veil/view.vs"],
     deps = [
         ":veil.changeset",
         ":veil.facet",

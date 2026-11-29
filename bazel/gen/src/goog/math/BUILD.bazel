@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "goog.math.Long",
     ns = "goog.math.Long",
-    srcs = ["src/goog/math/Long.vs"],
+    srcs = ["//:src/goog/math/Long.vs"],
     deps = ["//bazel/gen/src/vs:vs.cljs"],
     sisters = [
         "cloudflare",

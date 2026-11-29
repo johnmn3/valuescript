@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.repl.embed",
     ns = "vs.repl.embed",
-    srcs = ["src/vs/repl/embed.vs"],
+    srcs = ["//:src/vs/repl/embed.vs"],
     deps = [
         "//bazel/gen/src/clojure/java:clojure.java.io",
         "//bazel/gen/src/java/lang:java.lang.String",
@@ -29,7 +29,7 @@ vs_library(
 vs_library(
     name = "vs.repl.eval",
     ns = "vs.repl.eval",
-    srcs = ["src/vs/repl/eval.vs"],
+    srcs = ["//:src/vs/repl/eval.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":vs.repl.vocab",
@@ -47,7 +47,7 @@ vs_library(
 vs_library(
     name = "vs.repl.print",
     ns = "vs.repl.print",
-    srcs = ["src/vs/repl/print.vs"],
+    srcs = ["//:src/vs/repl/print.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -62,7 +62,7 @@ vs_library(
 vs_library(
     name = "vs.repl.read",
     ns = "vs.repl.read",
-    srcs = ["src/vs/repl/read.vs"],
+    srcs = ["//:src/vs/repl/read.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -77,7 +77,7 @@ vs_library(
 vs_library(
     name = "vs.repl.session",
     ns = "vs.repl.session",
-    srcs = ["src/vs/repl/session.vs"],
+    srcs = ["//:src/vs/repl/session.vs"],
     deps = [
         ":vs.repl.eval",
         ":vs.repl.print",
@@ -97,7 +97,7 @@ vs_library(
 vs_library(
     name = "vs.repl.vocab",
     ns = "vs.repl.vocab",
-    srcs = ["src/vs/repl/vocab.vs"],
+    srcs = ["//:src/vs/repl/vocab.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",

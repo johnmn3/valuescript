@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.browser.cdp",
     ns = "vs.browser.cdp",
-    srcs = ["src/vs/browser/cdp.vs"],
+    srcs = ["//:src/vs/browser/cdp.vs"],
     deps = [
         "//bazel/gen/src/java/io:java.io.File",
         "//bazel/gen/src/java/lang:java.lang.System",
@@ -25,7 +25,7 @@ vs_library(
 vs_library(
     name = "vs.browser.serve",
     ns = "vs.browser.serve",
-    srcs = ["src/vs/browser/serve.vs"],
+    srcs = ["//:src/vs/browser/serve.vs"],
     deps = [
         "//bazel/gen/src/java/io:java.io.File",
         "//bazel/gen/src/java/lang:java.lang.System",

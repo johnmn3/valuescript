@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "clojure.math",
     ns = "clojure.math",
-    srcs = ["src/clojure/math.vs"],
+    srcs = ["//:src/clojure/math.vs"],
     deps = ["//bazel/gen/src/java/lang:java.lang.Math"],
     sisters = [
         "cloudflare",

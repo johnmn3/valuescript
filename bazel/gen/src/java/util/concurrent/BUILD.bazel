@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.util.concurrent.BrokenBarrierException",
     ns = "java.util.concurrent.BrokenBarrierException",
-    srcs = ["src/java/util/concurrent/BrokenBarrierException.vs"],
+    srcs = ["//:src/java/util/concurrent/BrokenBarrierException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.Callable",
     ns = "java.util.concurrent.Callable",
-    srcs = ["src/java/util/concurrent/Callable.vs"],
+    srcs = ["//:src/java/util/concurrent/Callable.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -34,7 +34,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.CancellationException",
     ns = "java.util.concurrent.CancellationException",
-    srcs = ["src/java/util/concurrent/CancellationException.vs"],
+    srcs = ["//:src/java/util/concurrent/CancellationException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -49,7 +49,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.CompletableFuture",
     ns = "java.util.concurrent.CompletableFuture",
-    srcs = ["src/java/util/concurrent/CompletableFuture.vs"],
+    srcs = ["//:src/java/util/concurrent/CompletableFuture.vs"],
     deps = [
         "//bazel/gen/src/java/util:java.util.AbstractCollection",
         "//bazel/gen/src/vs:vs.interop",
@@ -72,7 +72,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.CompletionException",
     ns = "java.util.concurrent.CompletionException",
-    srcs = ["src/java/util/concurrent/CompletionException.vs"],
+    srcs = ["//:src/java/util/concurrent/CompletionException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -87,7 +87,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.ConcurrentHashMap",
     ns = "java.util.concurrent.ConcurrentHashMap",
-    srcs = ["src/java/util/concurrent/ConcurrentHashMap.vs"],
+    srcs = ["//:src/java/util/concurrent/ConcurrentHashMap.vs"],
     deps = [
         "//bazel/gen/src/java/util:java.util.AbstractMap",
         "//bazel/gen/src/vs:vs.interop",
@@ -105,7 +105,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.CountDownLatch",
     ns = "java.util.concurrent.CountDownLatch",
-    srcs = ["src/java/util/concurrent/CountDownLatch.vs"],
+    srcs = ["//:src/java/util/concurrent/CountDownLatch.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.concurrent.FutureTask",
@@ -123,7 +123,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.ExecutionException",
     ns = "java.util.concurrent.ExecutionException",
-    srcs = ["src/java/util/concurrent/ExecutionException.vs"],
+    srcs = ["//:src/java/util/concurrent/ExecutionException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -138,7 +138,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.Executor",
     ns = "java.util.concurrent.Executor",
-    srcs = ["src/java/util/concurrent/Executor.vs"],
+    srcs = ["//:src/java/util/concurrent/Executor.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -153,7 +153,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.ExecutorService",
     ns = "java.util.concurrent.ExecutorService",
-    srcs = ["src/java/util/concurrent/ExecutorService.vs"],
+    srcs = ["//:src/java/util/concurrent/ExecutorService.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -168,7 +168,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.Executors",
     ns = "java.util.concurrent.Executors",
-    srcs = ["src/java/util/concurrent/Executors.vs"],
+    srcs = ["//:src/java/util/concurrent/Executors.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.concurrent.FutureTask",
@@ -187,7 +187,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.Future",
     ns = "java.util.concurrent.Future",
-    srcs = ["src/java/util/concurrent/Future.vs"],
+    srcs = ["//:src/java/util/concurrent/Future.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -202,7 +202,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.FutureTask",
     ns = "java.util.concurrent.FutureTask",
-    srcs = ["src/java/util/concurrent/FutureTask.vs"],
+    srcs = ["//:src/java/util/concurrent/FutureTask.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.concurrent.CancellationException",
@@ -222,7 +222,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.RejectedExecutionException",
     ns = "java.util.concurrent.RejectedExecutionException",
-    srcs = ["src/java/util/concurrent/RejectedExecutionException.vs"],
+    srcs = ["//:src/java/util/concurrent/RejectedExecutionException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -237,7 +237,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.ScheduledExecutorService",
     ns = "java.util.concurrent.ScheduledExecutorService",
-    srcs = ["src/java/util/concurrent/ScheduledExecutorService.vs"],
+    srcs = ["//:src/java/util/concurrent/ScheduledExecutorService.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -252,7 +252,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.ThreadPoolExecutor",
     ns = "java.util.concurrent.ThreadPoolExecutor",
-    srcs = ["src/java/util/concurrent/ThreadPoolExecutor.vs"],
+    srcs = ["//:src/java/util/concurrent/ThreadPoolExecutor.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":java.util.concurrent.ExecutionException",
@@ -272,7 +272,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.TimeUnit",
     ns = "java.util.concurrent.TimeUnit",
-    srcs = ["src/java/util/concurrent/TimeUnit.vs"],
+    srcs = ["//:src/java/util/concurrent/TimeUnit.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -287,7 +287,7 @@ vs_library(
 vs_library(
     name = "java.util.concurrent.TimeoutException",
     ns = "java.util.concurrent.TimeoutException",
-    srcs = ["src/java/util/concurrent/TimeoutException.vs"],
+    srcs = ["//:src/java/util/concurrent/TimeoutException.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",

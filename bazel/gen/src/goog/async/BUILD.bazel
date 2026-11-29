@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "goog.async.nextTick",
     ns = "goog.async.nextTick",
-    srcs = ["src/goog/async/nextTick.vs"],
+    srcs = ["//:src/goog/async/nextTick.vs"],
     deps = ["//bazel/gen/src/vs:vs.cljs"],
     sisters = [
         "cloudflare",

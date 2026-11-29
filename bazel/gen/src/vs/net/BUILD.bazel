@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.net.blobs",
     ns = "vs.net.blobs",
-    srcs = ["src/vs/net/blobs.vs"],
+    srcs = ["//:src/vs/net/blobs.vs"],
     deps = [
         "//bazel/gen/src/vs/base/net:vs.base.net.blobs",
         "//bazel/gen/src/vs/base/net:vs.base.net.walk",
@@ -22,7 +22,7 @@ vs_library(
 vs_library(
     name = "vs.net.broker",
     ns = "vs.net.broker",
-    srcs = ["src/vs/net/broker.vs"],
+    srcs = ["//:src/vs/net/broker.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -37,7 +37,7 @@ vs_library(
 vs_library(
     name = "vs.net.bytes",
     ns = "vs.net.bytes",
-    srcs = ["src/vs/net/bytes.vs"],
+    srcs = ["//:src/vs/net/bytes.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -52,7 +52,7 @@ vs_library(
 vs_library(
     name = "vs.net.crypto",
     ns = "vs.net.crypto",
-    srcs = ["src/vs/net/crypto.vs"],
+    srcs = ["//:src/vs/net/crypto.vs"],
     deps = ["//bazel/gen/src/vs/base/net:vs.base.net.crypto"],
     sisters = [
         "cloudflare",
@@ -67,7 +67,7 @@ vs_library(
 vs_library(
     name = "vs.net.graft",
     ns = "vs.net.graft",
-    srcs = ["src/vs/net/graft.vs"],
+    srcs = ["//:src/vs/net/graft.vs"],
     deps = ["//bazel/gen/src/vs/base/net:vs.base.net.graft"],
     sisters = [
         "cloudflare",
@@ -82,7 +82,7 @@ vs_library(
 vs_library(
     name = "vs.net.pages",
     ns = "vs.net.pages",
-    srcs = ["src/vs/net/pages.vs"],
+    srcs = ["//:src/vs/net/pages.vs"],
     deps = ["//bazel/gen/src/vs/base/net:vs.base.net.pages"],
     sisters = [
         "cloudflare",
@@ -97,7 +97,7 @@ vs_library(
 vs_library(
     name = "vs.net.presign",
     ns = "vs.net.presign",
-    srcs = ["src/vs/net/presign.vs"],
+    srcs = ["//:src/vs/net/presign.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -112,7 +112,7 @@ vs_library(
 vs_library(
     name = "vs.net.run",
     ns = "vs.net.run",
-    srcs = ["src/vs/net/run.vs"],
+    srcs = ["//:src/vs/net/run.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -127,7 +127,7 @@ vs_library(
 vs_library(
     name = "vs.net.s3-sign",
     ns = "vs.net.s3-sign",
-    srcs = ["src/vs/net/s3_sign.vs"],
+    srcs = ["//:src/vs/net/s3_sign.vs"],
     deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
     sisters = [
         "cloudflare",
@@ -142,7 +142,7 @@ vs_library(
 vs_library(
     name = "vs.net.snapshot",
     ns = "vs.net.snapshot",
-    srcs = ["src/vs/net/snapshot.vs"],
+    srcs = ["//:src/vs/net/snapshot.vs"],
     deps = ["//bazel/gen/src/vs/base/net:vs.base.net.snapshot"],
     sisters = [
         "cloudflare",
@@ -157,7 +157,7 @@ vs_library(
 vs_library(
     name = "vs.net.store",
     ns = "vs.net.store",
-    srcs = ["src/vs/net/store.vs"],
+    srcs = ["//:src/vs/net/store.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -172,7 +172,7 @@ vs_library(
 vs_library(
     name = "vs.net.wire",
     ns = "vs.net.wire",
-    srcs = ["src/vs/net/wire.vs"],
+    srcs = ["//:src/vs/net/wire.vs"],
     deps = ["//bazel/gen/src/vs/base/net:vs.base.net.wire"],
     sisters = [
         "cloudflare",

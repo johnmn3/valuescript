@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "java.math.BigDecimal",
     ns = "java.math.BigDecimal",
-    srcs = ["src/java/math/BigDecimal.vs"],
+    srcs = ["//:src/java/math/BigDecimal.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",

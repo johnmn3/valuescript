@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.base.atom",
     ns = "vs.base.atom",
-    srcs = ["src/vs/base/atom.vs"],
+    srcs = ["//:src/vs/base/atom.vs"],
     deps = [":vs.base.region"],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.base.bin",
     ns = "vs.base.bin",
-    srcs = ["src/vs/base/bin.vs"],
+    srcs = ["//:src/vs/base/bin.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -34,7 +34,7 @@ vs_library(
 vs_library(
     name = "vs.base.crypto",
     ns = "vs.base.crypto",
-    srcs = ["src/vs/base/crypto.vs"],
+    srcs = ["//:src/vs/base/crypto.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -49,7 +49,7 @@ vs_library(
 vs_library(
     name = "vs.base.http",
     ns = "vs.base.http",
-    srcs = ["src/vs/base/http.vs"],
+    srcs = ["//:src/vs/base/http.vs"],
     deps = ["//bazel/gen/src/vs:vs.host"],
     sisters = [
         "cloudflare",
@@ -64,7 +64,7 @@ vs_library(
 vs_library(
     name = "vs.base.http-server",
     ns = "vs.base.http-server",
-    srcs = ["src/vs/base/http_server.vs"],
+    srcs = ["//:src/vs/base/http_server.vs"],
     deps = ["//bazel/gen/src/vs:vs.host"],
     sisters = [
         "cloudflare",
@@ -79,7 +79,7 @@ vs_library(
 vs_library(
     name = "vs.base.region",
     ns = "vs.base.region",
-    srcs = ["src/vs/base/region.vs"],
+    srcs = ["//:src/vs/base/region.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -94,7 +94,7 @@ vs_library(
 vs_library(
     name = "vs.base.thread",
     ns = "vs.base.thread",
-    srcs = ["src/vs/base/thread.vs"],
+    srcs = ["//:src/vs/base/thread.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -109,7 +109,7 @@ vs_library(
 vs_library(
     name = "vs.base.wire",
     ns = "vs.base.wire",
-    srcs = ["src/vs/base/wire.vs"],
+    srcs = ["//:src/vs/base/wire.vs"],
     deps = [
         "//bazel/gen/src/vs/base/net:vs.base.net.bytes",
         ":vs.base.bin",

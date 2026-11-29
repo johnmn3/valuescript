@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "clojure.lang.AFn",
     ns = "clojure.lang.AFn",
-    srcs = ["src/clojure/lang/AFn.vs"],
+    srcs = ["//:src/clojure/lang/AFn.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.PersistentVector",
@@ -22,7 +22,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.APersistentMap",
     ns = "clojure.lang.APersistentMap",
-    srcs = ["src/clojure/lang/APersistentMap.vs"],
+    srcs = ["//:src/clojure/lang/APersistentMap.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.AFn",
@@ -43,7 +43,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.APersistentSet",
     ns = "clojure.lang.APersistentSet",
-    srcs = ["src/clojure/lang/APersistentSet.vs"],
+    srcs = ["//:src/clojure/lang/APersistentSet.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.AFn",
@@ -63,7 +63,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.APersistentVector",
     ns = "clojure.lang.APersistentVector",
-    srcs = ["src/clojure/lang/APersistentVector.vs"],
+    srcs = ["//:src/clojure/lang/APersistentVector.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.AFn",
@@ -83,7 +83,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.ASeq",
     ns = "clojure.lang.ASeq",
-    srcs = ["src/clojure/lang/ASeq.vs"],
+    srcs = ["//:src/clojure/lang/ASeq.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.LazySeq",
@@ -103,7 +103,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.ExceptionInfo",
     ns = "clojure.lang.ExceptionInfo",
-    srcs = ["src/clojure/lang/ExceptionInfo.vs"],
+    srcs = ["//:src/clojure/lang/ExceptionInfo.vs"],
     deps = [
         "//bazel/gen/src/java/lang:java.lang.Throwable",
         "//bazel/gen/src/vs:vs.interop",
@@ -121,7 +121,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.Keyword",
     ns = "clojure.lang.Keyword",
-    srcs = ["src/clojure/lang/Keyword.vs"],
+    srcs = ["//:src/clojure/lang/Keyword.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.Symbol",
@@ -139,7 +139,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.LazySeq",
     ns = "clojure.lang.LazySeq",
-    srcs = ["src/clojure/lang/LazySeq.vs"],
+    srcs = ["//:src/clojure/lang/LazySeq.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.PersistentList",
@@ -158,7 +158,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.LineNumberingPushbackReader",
     ns = "clojure.lang.LineNumberingPushbackReader",
-    srcs = ["src/clojure/lang/LineNumberingPushbackReader.vs"],
+    srcs = ["//:src/clojure/lang/LineNumberingPushbackReader.vs"],
     deps = [
         "//bazel/gen/src/java/io:java.io.LineNumberReader",
         "//bazel/gen/src/java/io:java.io.PushbackReader",
@@ -178,7 +178,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.MapEntry",
     ns = "clojure.lang.MapEntry",
-    srcs = ["src/clojure/lang/MapEntry.vs"],
+    srcs = ["//:src/clojure/lang/MapEntry.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.APersistentVector",
@@ -196,7 +196,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.Murmur3",
     ns = "clojure.lang.Murmur3",
-    srcs = ["src/clojure/lang/Murmur3.vs"],
+    srcs = ["//:src/clojure/lang/Murmur3.vs"],
     deps = [
         "//bazel/gen/src/java/lang:java.lang.Double",
         "//bazel/gen/src/java/lang:java.lang.Number",
@@ -216,7 +216,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.PersistentArrayMap",
     ns = "clojure.lang.PersistentArrayMap",
-    srcs = ["src/clojure/lang/PersistentArrayMap.vs"],
+    srcs = ["//:src/clojure/lang/PersistentArrayMap.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.PersistentVector",
@@ -234,7 +234,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.PersistentHashMap",
     ns = "clojure.lang.PersistentHashMap",
-    srcs = ["src/clojure/lang/PersistentHashMap.vs"],
+    srcs = ["//:src/clojure/lang/PersistentHashMap.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.PersistentArrayMap",
@@ -252,7 +252,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.PersistentHashSet",
     ns = "clojure.lang.PersistentHashSet",
-    srcs = ["src/clojure/lang/PersistentHashSet.vs"],
+    srcs = ["//:src/clojure/lang/PersistentHashSet.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.PersistentVector",
@@ -270,7 +270,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.PersistentList",
     ns = "clojure.lang.PersistentList",
-    srcs = ["src/clojure/lang/PersistentList.vs"],
+    srcs = ["//:src/clojure/lang/PersistentList.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.interop",
         ":clojure.lang.PersistentVector",
@@ -288,7 +288,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.PersistentVector",
     ns = "clojure.lang.PersistentVector",
-    srcs = ["src/clojure/lang/PersistentVector.vs"],
+    srcs = ["//:src/clojure/lang/PersistentVector.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -303,7 +303,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.RT",
     ns = "clojure.lang.RT",
-    srcs = ["src/clojure/lang/RT.vs"],
+    srcs = ["//:src/clojure/lang/RT.vs"],
     deps = [
         "//bazel/gen/src/java/lang:java.lang.Class",
         "//bazel/gen/src/vs:vs.interop",
@@ -321,7 +321,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.SeqIterator",
     ns = "clojure.lang.SeqIterator",
-    srcs = ["src/clojure/lang/SeqIterator.vs"],
+    srcs = ["//:src/clojure/lang/SeqIterator.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -336,7 +336,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.Symbol",
     ns = "clojure.lang.Symbol",
-    srcs = ["src/clojure/lang/Symbol.vs"],
+    srcs = ["//:src/clojure/lang/Symbol.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",
@@ -351,7 +351,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.Util",
     ns = "clojure.lang.Util",
-    srcs = ["src/clojure/lang/Util.vs"],
+    srcs = ["//:src/clojure/lang/Util.vs"],
     deps = [
         "//bazel/gen/src/java/lang:java.lang.Double",
         "//bazel/gen/src/java/lang:java.lang.Number",
@@ -378,7 +378,7 @@ vs_library(
 vs_library(
     name = "clojure.lang.Var",
     ns = "clojure.lang.Var",
-    srcs = ["src/clojure/lang/Var.vs"],
+    srcs = ["//:src/clojure/lang/Var.vs"],
     deps = ["//bazel/gen/src/vs:vs.interop"],
     sisters = [
         "cloudflare",

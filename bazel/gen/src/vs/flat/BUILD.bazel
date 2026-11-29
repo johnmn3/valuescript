@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.flat.build",
     ns = "vs.flat.build",
-    srcs = ["src/vs/flat/build.vs"],
+    srcs = ["//:src/vs/flat/build.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.flat.check",
     ns = "vs.flat.check",
-    srcs = ["src/vs/flat/check.vs"],
+    srcs = ["//:src/vs/flat/check.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -34,7 +34,7 @@ vs_library(
 vs_library(
     name = "vs.flat.chunk",
     ns = "vs.flat.chunk",
-    srcs = ["src/vs/flat/chunk.vs"],
+    srcs = ["//:src/vs/flat/chunk.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -49,7 +49,7 @@ vs_library(
 vs_library(
     name = "vs.flat.column",
     ns = "vs.flat.column",
-    srcs = ["src/vs/flat/column.vs"],
+    srcs = ["//:src/vs/flat/column.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -64,7 +64,7 @@ vs_library(
 vs_library(
     name = "vs.flat.container",
     ns = "vs.flat.container",
-    srcs = ["src/vs/flat/container.vs"],
+    srcs = ["//:src/vs/flat/container.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -79,7 +79,7 @@ vs_library(
 vs_library(
     name = "vs.flat.contract",
     ns = "vs.flat.contract",
-    srcs = ["src/vs/flat/contract.vs"],
+    srcs = ["//:src/vs/flat/contract.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -94,7 +94,7 @@ vs_library(
 vs_library(
     name = "vs.flat.freeze",
     ns = "vs.flat.freeze",
-    srcs = ["src/vs/flat/freeze.vs"],
+    srcs = ["//:src/vs/flat/freeze.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -109,7 +109,7 @@ vs_library(
 vs_library(
     name = "vs.flat.image",
     ns = "vs.flat.image",
-    srcs = ["src/vs/flat/image.vs"],
+    srcs = ["//:src/vs/flat/image.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -124,7 +124,7 @@ vs_library(
 vs_library(
     name = "vs.flat.io",
     ns = "vs.flat.io",
-    srcs = ["src/vs/flat/io.vs"],
+    srcs = ["//:src/vs/flat/io.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -139,7 +139,7 @@ vs_library(
 vs_library(
     name = "vs.flat.place",
     ns = "vs.flat.place",
-    srcs = ["src/vs/flat/place.vs"],
+    srcs = ["//:src/vs/flat/place.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -154,7 +154,7 @@ vs_library(
 vs_library(
     name = "vs.flat.sio",
     ns = "vs.flat.sio",
-    srcs = ["src/vs/flat/sio.vs"],
+    srcs = ["//:src/vs/flat/sio.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -169,7 +169,7 @@ vs_library(
 vs_library(
     name = "vs.flat.sister",
     ns = "vs.flat.sister",
-    srcs = ["src/vs/flat/sister.vs"],
+    srcs = ["//:src/vs/flat/sister.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -184,7 +184,7 @@ vs_library(
 vs_library(
     name = "vs.flat.source",
     ns = "vs.flat.source",
-    srcs = ["src/vs/flat/source.vs"],
+    srcs = ["//:src/vs/flat/source.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -199,7 +199,7 @@ vs_library(
 vs_library(
     name = "vs.flat.stream",
     ns = "vs.flat.stream",
-    srcs = ["src/vs/flat/stream.vs"],
+    srcs = ["//:src/vs/flat/stream.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -214,7 +214,7 @@ vs_library(
 vs_library(
     name = "vs.flat.transfer",
     ns = "vs.flat.transfer",
-    srcs = ["src/vs/flat/transfer.vs"],
+    srcs = ["//:src/vs/flat/transfer.vs"],
     deps = [],
     sisters = [
         "cloudflare",

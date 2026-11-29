@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.wasm.backend",
     ns = "vs.wasm.backend",
-    srcs = ["src/vs/wasm/backend.vs"],
+    srcs = ["//:src/vs/wasm/backend.vs"],
     deps = [
         "//bazel/gen/src/vs/jit:vs.jit.runtime-abi",
         "//bazel/gen/src/vs/jit:vs.jit.wasm-builder",
@@ -25,7 +25,7 @@ vs_library(
 vs_library(
     name = "vs.wasm.cabi",
     ns = "vs.wasm.cabi",
-    srcs = ["src/vs/wasm/cabi.vs"],
+    srcs = ["//:src/vs/wasm/cabi.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -40,7 +40,7 @@ vs_library(
 vs_library(
     name = "vs.wasm.encode",
     ns = "vs.wasm.encode",
-    srcs = ["src/vs/wasm/encode.vs"],
+    srcs = ["//:src/vs/wasm/encode.vs"],
     deps = [
         "//bazel/gen/src/vs/jit:vs.jit.runtime-abi",
         "//bazel/gen/src/vs/jit:vs.jit.wasm-builder",
@@ -62,7 +62,7 @@ vs_library(
 vs_library(
     name = "vs.wasm.guest",
     ns = "vs.wasm.guest",
-    srcs = ["src/vs/wasm/guest.vs"],
+    srcs = ["//:src/vs/wasm/guest.vs"],
     deps = [":vs.wasm.transpile"],
     sisters = [
         "cloudflare",
@@ -77,7 +77,7 @@ vs_library(
 vs_library(
     name = "vs.wasm.module-macro",
     ns = "vs.wasm.module-macro",
-    srcs = ["src/vs/wasm/module_macro.vs"],
+    srcs = ["//:src/vs/wasm/module_macro.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -92,7 +92,7 @@ vs_library(
 vs_library(
     name = "vs.wasm.parse",
     ns = "vs.wasm.parse",
-    srcs = ["src/vs/wasm/parse.vs"],
+    srcs = ["//:src/vs/wasm/parse.vs"],
     deps = [":vs.wasm.types"],
     sisters = [
         "cloudflare",
@@ -107,7 +107,7 @@ vs_library(
 vs_library(
     name = "vs.wasm.recognize",
     ns = "vs.wasm.recognize",
-    srcs = ["src/vs/wasm/recognize.vs"],
+    srcs = ["//:src/vs/wasm/recognize.vs"],
     deps = [
         ":vs.wasm.cabi",
         ":vs.wasm.parse",
@@ -125,7 +125,7 @@ vs_library(
 vs_library(
     name = "vs.wasm.transpile",
     ns = "vs.wasm.transpile",
-    srcs = ["src/vs/wasm/transpile.vs"],
+    srcs = ["//:src/vs/wasm/transpile.vs"],
     deps = [":vs.wasm.types"],
     sisters = [
         "cloudflare",
@@ -140,7 +140,7 @@ vs_library(
 vs_library(
     name = "vs.wasm.types",
     ns = "vs.wasm.types",
-    srcs = ["src/vs/wasm/types.vs"],
+    srcs = ["//:src/vs/wasm/types.vs"],
     deps = [],
     sisters = [
         "cloudflare",

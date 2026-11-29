@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "vs.dataset.argops",
     ns = "vs.dataset.argops",
-    srcs = ["src/vs/dataset/argops.vs"],
+    srcs = ["//:src/vs/dataset/argops.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -19,7 +19,7 @@ vs_library(
 vs_library(
     name = "vs.dataset.batch",
     ns = "vs.dataset.batch",
-    srcs = ["src/vs/dataset/batch.vs"],
+    srcs = ["//:src/vs/dataset/batch.vs"],
     deps = [],
     sisters = [
         "cloudflare",
@@ -34,7 +34,7 @@ vs_library(
 vs_library(
     name = "vs.dataset.functional",
     ns = "vs.dataset.functional",
-    srcs = ["src/vs/dataset/functional.vs"],
+    srcs = ["//:src/vs/dataset/functional.vs"],
     deps = [],
     sisters = [
         "cloudflare",

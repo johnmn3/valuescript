@@ -1,4 +1,4 @@
 # generated from bazel.vs.edn d3c6beddcaa3a380957699a7f996b8b8dbb743d6486fb0e6f2f8210edcbe4940 — do not edit
 66f0874a344dfd62e10d0acc911a860ab2716daa70cfdbab2f81ee634e384e44 bazel/gen/deps.MODULE.bazel
-9f1494822e4e4fad4e8477c09b6c1ff12c73388218a34fe90f3599d787c2d62d bazel/gen/src/app/BUILD.bazel
-608d92ca308a08aa7baed825dcc271f14c99c2406a223b46bad192155b01a404 bazel/gen/src/mini/BUILD.bazel
+bbe1f52db5395bef568b413f3a005eda7672066c6a0ccb667f3db0184c29e196 bazel/gen/src/app/BUILD.bazel
+cca2f841e2f521bf374c46a3c2261da8095f6b2401f1d92ee4d9556a05b3dd64 bazel/gen/src/mini/BUILD.bazel

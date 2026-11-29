@@ -4,7 +4,7 @@ load("@rules_vs//vs:defs.bzl", "vs_library")
 vs_library(
     name = "app.main",
     ns = "app.main",
-    srcs = ["src/app/main.vs"],
+    srcs = ["//:src/app/main.vs"],
     deps = ["//bazel/gen/src/mini:mini.core"],
     sisters = [
         "clj",
