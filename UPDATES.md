@@ -789,3 +789,10 @@ Moved: none. claude/bazel-linker-latency stays at 5c9add08aeb3cac250e1229b9e64ab
 Evidence: git ls-remote origin claude/bazel-linker-latency → 5c9add08ae; final gate on fc115f69 (4:06 PM ET) 80/80 right, p95 152.3 ms, max 180.9 ms → GREEN.
 Next: eve-release takes item 11 install/reload on claude/bazel-w6-reload. The brief arrives as the follow-up to the 5:45 PM reply.
 Blocked: none.
+## eve-release — 5:56 PM ET (check-in)
+Lane: item 11 install/reload (Wave 6 PREP)
+Gate: Coordinator 5:45 PM ET: build install/reload on claude/bazel-w6-reload (session installs changed records into a running image and reloads dependents; measured with the item-10 harness, no regression of the 160.3 ms p95 bar; DP-3 reload default kept as a config switch with both behaviours tested; branch cut from integration ae99ee3df7 with claude/bazel-cap-p1 merged; nothing landed) · not done
+Moved: none. No new coordinator reply since 5:45 PM ET. bazel-grok/eve-release 6713a5df3d, toby/coordinator-updates fc007cc9a7, toby/bazel-plan bd9325cd0a, integration claude/zealous-lamport-t99phl ae99ee3df7, claude/bazel-cap-p1 0efe6d3313 (ls-remote). claude/bazel-w6-reload is not on origin yet (ls-remote empty).
+Evidence: git ls-remote origin refs/heads/claude/bazel-w6-reload → (empty); df -i /workspace → 100% inodes used (63114 free), df -h 94% (7.4G free)
+Next: cut claude/bazel-w6-reload from ae99ee3df7 + merge claude/bazel-cap-p1, read IMPL-PLAN.md §5 Wave 6 row, write the reload-mode config switch and its two-behaviour tests.
+Blocked: none (note: box /workspace is out of inodes; a full-tree checkout failed with ENOSPC, so this entry was made from a sparse checkout)
