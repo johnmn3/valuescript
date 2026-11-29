@@ -41,12 +41,18 @@
    --wt; BUILD-CUTOVER §5 C4) · --quiet. <root> is the layout root holding vs/ (session-start.py's REPO). The work dir is removed unless --work or
    --keep-work keeps it.
 
+   ENGINE B (Bazel build-out W2-C): exec under VS_ENGINE_B=1 plans each build request (eval, load) through
+   vs.toolchain.session-engine — the action looked up in the CAS (VS_ENGINE_B_CAS, else <cache>/engine-b; tier 2
+   VS_ENGINE_B_REMOTE), the request sent as ever, its rows recorded, one ACT line an action on stderr, and the SES line
+   carries actions · miss · hit · t1 · t2 · diverged · log (the action log's CAS digest). Unset: nothing changes.
+
    Exit 0 · 1 refused (the reason on stderr), the records check stale or the session's exit not 0 (serve: the session's
    own exit code) · 2 usage or an unknown exec command." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
             [vs.toolchain.records :as records]
             [vs.toolchain.image :as image]
+            [vs.toolchain.session-engine :as engine]
             [vs.host :as host]))
 
 (defn- err [& xs] (binding [*out* *err*] (println (apply str xs))))
@@ -110,6 +116,12 @@
      :no-cwasm (get o "no-cwasm")
      :aot (get o "aot")
      :quiet (get o "quiet")}))
+
+(defn- with-engine
+  "the configuration with engine B's seam when the environment hands it over (VS_ENGINE_B=1; vs.toolchain.session-engine
+   config: VS_ENGINE_B_CAS, VS_ENGINE_B_REMOTE) — :engine nil otherwise, and nothing below changes"
+  [c]
+  (assoc c :engine (engine/config (:cache c))))
 
 (def wflags ["-W" "exceptions=y" "-W" "shared-memory=y" "-W" "threads=y" "-W" "max-wasm-stack=67108864"])
 
@@ -485,20 +497,29 @@
                              "presented" (:n st) "load_fallback_files" (:fallback st) "load_s" [:seconds load-ms]
                              "startup_total_s" [:seconds (- (now) t0)] "work" work]))
         _ (err "START " (s/json report nil 0))]
-    {:ph ph :buf buf :rid rid :req! req! :work work}))
+    {:ph ph :buf buf :rid rid :req! req! :work work
+     :salt (when (:engine c) (engine/salt (s/sha (slurp bundle)) bpath (:word c) (mapcat second plan)))}))
 
 (defn- exec-mode
   "session-start.py exec: THE SESSION started (start-session!), then the commands — eval <form> · evalfile <path> ·
    forms <path> [n] · load <name> · stat · dump · quit — one request at a time through the pipe, each one's rows
    printed as they are read (--quiet: E, D and S rows only); the session's stdin closed, the child reaped, the SES line"
   [c cmds]
-  (let [{:keys [ph buf rid work]} (start-session! c)
+  (let [{:keys [ph buf rid work salt]} (start-session! c)
+        eng (:engine c)
         t0 (now)
         [user unknown] (exec-requests cmds)
         ;; Session.request's own table: stat ends on its S row (the U row of `units`, unread, is printed with the next)
         cx (dissoc c :word)
         shown (reduce (fn [st [op payload]]
                         (let [r (swap! rid inc)
+                              ;; engine B (VS_ENGINE_B=1): the request's actions planned and looked up before it is sent
+                              acts (when eng
+                                     (engine/plan eng salt op
+                                                   (if (= op "load")
+                                                     (let [p (s/join work payload)] (str payload "\n" (if (s/exists? p) (slurp p) "")))
+                                                     payload)))
+                              hits (mapv (fn [a] (engine/lookup eng a)) acts)
                               rows (ses-request! cx ph buf op r payload)
                               eof? (map? rows)
                               rs (if eof? (:eof rows) rows)
@@ -507,6 +528,7 @@
                                              (when (or (not (:quiet c)) (contains? #{"" "E" "D" "S"} tag)) (println (latin1-utf8 x)))
                                              (if (contains? #{"V" "N" "E" "C"} tag) (update st tag inc) st)))
                                          st rs)]
+                          (doseq [[a h] (map vector acts hits)] (err (engine/record! eng a h rs)))
                           (when (and eof? (not= op "quit"))
                             (die 1 "session ended during " op " " r " (rc=" (:exit (host/proc-wait (:id ph))) ")"))
                           (update st :requests inc)))
@@ -519,7 +541,12 @@
     (let [w (host/proc-wait (:id ph)) wall (- (now) t0)]
       (host/net-close (:out ph))
       (println (str "SES: requests=" (:requests shown) " V=" (get shown "V") " N=" (get shown "N") " E=" (get shown "E")
-                    " C=" (get shown "C") " wall=" (let [d (quot (+ wall 50) 100)] (str (quot d 10) "." (rem d 10))) "s rc=" (:exit w)))
+                    " C=" (get shown "C") " wall=" (let [d (quot (+ wall 50) 100)] (str (quot d 10) "." (rem d 10))) "s rc=" (:exit w)
+                    (if eng
+                      (let [m (engine/summary eng)]
+                        (str " actions=" (:actions m) " miss=" (:miss m) " hit=" (:hit m) " t1=" (:t1 m) " t2=" (:t2 m)
+                             " diverged=" (:diverged m) " log=" (subs (:log m) 0 12)))
+                      "")))
       (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
       (when (not= (:exit w) 0) (die 1)))))
 
@@ -562,7 +589,7 @@
     (cond
       (= mode "prepare") (if (= (count pos) 1) (prepare (config opts)) (usage))
       (= mode "harvest") (harvest (config opts) (vec (rest pos)))
-      (= mode "exec") (exec-mode (config opts) (vec (rest pos)))
+      (= mode "exec") (exec-mode (with-engine (config opts)) (vec (rest pos)))
       (and (= mode "serve") (= (count pos) 1)) (serve-mode (config opts))
       :else (usage))))
 
