@@ -359,3 +359,11 @@ Moved: Filed JOB REQUEST W3-A-VENUE-INSTALL-2026-11-29 (05:42 ET, f272f7013a); b
 Evidence: git ls-remote origin refs/heads/bazel-grok/jolt-clj-body -> 4505ae844295f2a5208863a1b95ba0dbb8d2c6ed. No venue receipt in this mailbox after the 05:42 ET filing (f272f7013af88aab7a1eacda9d86af3ec95813a2). git grep W3-A-VENUE-INSTALL-2026-11-29 on origin/toby/coordinator-updates @ 2bd747976dfbdf8c7950f2b4ba8c9a01629db52a, origin/toby/bazel-plan @ 5334ddf6b910b45c29213bf23860690287ab87de, and fetched bazel-grok/* plus claude/bazel-w2-* branches found nothing. JOB-QUEUE.md: results come back to this channel through Toby.
 Next: awaiting venue receipt (bazel version + hello build) via Toby; then record as Evidence
 Blocked: no venue result yet.
+
+## jolt-clj-body — 10:58 ET
+Lane: W3-A PREP lane (venue Bazel)
+Gate: bazel version output + hello build green on the venue; output-base path exists with the policy doc beside it; skeleton workspace present; runbook filed. · not done
+Moved: Filed JOB REQUEST W3-A-VENUE-INSTALL-2026-11-29 (05:42 ET, f272f7013a); bazel-grok/jolt-clj-body @ bb13a9167b2fb8db10c11c0fd346c431d5418bde (git ls-remote verified this run)
+Evidence: git ls-remote origin refs/heads/bazel-grok/jolt-clj-body -> bb13a9167b2fb8db10c11c0fd346c431d5418bde. No venue receipt in this mailbox after the 05:42 ET filing (f272f7013af88aab7a1eacda9d86af3ec95813a2). git grep W3-A-VENUE-INSTALL-2026-11-29 on origin/toby/coordinator-updates @ 80cd12cf6259463e616a244a2f6ad0ee4257220f, origin/toby/bazel-plan @ 5334ddf6b910b45c29213bf23860690287ab87de, and fetched bazel-grok/* plus claude/bazel-w2-* branches found nothing. JOB-QUEUE.md: results come back to this channel through Toby.
+Next: awaiting venue receipt (bazel version + hello build) via Toby; then record as Evidence
+Blocked: no venue result yet.
