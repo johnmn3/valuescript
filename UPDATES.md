@@ -3381,3 +3381,14 @@ Moved: Wave 1 landing in progress locally, not yet pushed — a landing worktree
 Running: W2-A CAS, W2-B engine core, W2-C session integration, W3-B Starlark generator — STALLED by the standing rule: no landing yet, and no commit or banked report in the ~50 minutes since the Wave-1 gate signal lifted the hold at 06:11 ET, over the 10-minute stall line with their gates unmet; these lanes are not staffed from this seat, so there is nothing here to restart — flagged for the coordinator seat, second consecutive run · gates: Wave 2 — REPL edit produces the exact expected action log, second session all cache hits, DP-1/DP-2 decided; Wave 3 (W3-B) — generated Starlark tree builds and the freshness gate goes red on a hand-edit, green on regenerate · not done · next: lanes proceed from light prep to their full briefs; coordinator seat to account for the stall.
 Next: Wave 2 and Wave 3 lanes run their full briefs under the lifted hold; the local Wave 1 landing completes its records check and pushes, or is reported unlanded.
 Blocked: none. Local git write probe succeeded this run, so this copy posts locally. Local load1 2.79 at first check, 4.27 at a later check — no timing claims made.
+
+## UPDATE — 2026-11-29 07:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 06:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator REPLY since the 6:13 AM ET reply reported in the 06:21 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 4.18 at first check.
