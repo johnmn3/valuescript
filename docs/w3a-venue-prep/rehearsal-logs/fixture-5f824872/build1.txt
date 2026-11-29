@@ -1,0 +1,33 @@
+INFO: Invocation ID: b2ead43a-b685-495a-9ae6-0538778b8b4b
+INFO: Reading 'startup' options from /var/tmp/w3a-venue-bazel/ws-fixture2/.bazelrc.venue: --output_user_root=/var/tmp/w3a-venue-bazel/bazel-out/user-root, --output_base=/var/tmp/w3a-venue-bazel/bazel-out/ob-fx2, --max_idle_secs=10800, --host_jvm_args=-Xmx2g
+INFO: Options provided by the client:
+  Inherited 'common' options: --isatty=0 --terminal_columns=80
+INFO: Reading rc options for 'build' from /var/tmp/w3a-venue-bazel/ws-fixture2/.bazelrc:
+  Inherited 'common' options: --enable_bzlmod --noenable_workspace --incompatible_strict_action_env
+INFO: Reading rc options for 'build' from /var/tmp/w3a-venue-bazel/ws-fixture2/.bazelrc.venue:
+  Inherited 'common' options: --repository_cache=/var/tmp/w3a-venue-bazel/bazel-out/repo-cache
+INFO: Reading rc options for 'build' from /var/tmp/w3a-venue-bazel/ws-fixture2/.bazelrc:
+  'build' options: --action_env=PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin --action_env=HOME=/home/box --action_env=TMPDIR=/tmp
+INFO: Reading rc options for 'build' from /var/tmp/w3a-venue-bazel/ws-fixture2/.bazelrc.venue:
+  'build' options: --disk_cache=/var/tmp/w3a-venue-bazel/bazel-out/disk-cache-fx2 --jobs=2 --local_resources=cpu=2 --local_resources=memory=4096
+Computing main repo mapping: 
+Computing main repo mapping: 
+WARNING: For repository 'rules_java', the root module requires module version rules_java@8.6.1, but got rules_java@8.14.0 in the resolved dependency graph. Please update the version in your MODULE.bazel or set --check_direct_dependencies=off
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 3 targets (1 packages loaded, 0 targets configured)
+Analyzing: 3 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 3 targets (8 packages loaded, 1487 targets configured).
+[10 / 13] VS leg //bazel/gen/src/mini:mini.unused; 0s disk-cache, multiplex-worker ... (2 actions running)
+INFO: From VS leg //bazel/gen/src/mini:mini.core:
+[11 / 13] VS leg //bazel/gen/src/mini:mini.unused; 8s disk-cache, multiplex-worker ... (2 actions, 1 running)
+vs-worker@157752154 req#1 //src/mini:mini.core key=685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379 unit=448f3ed00c665b1f6b640eefb2c8dd4239444f0defbea0e7fc3e4571dc50935b
+INFO: From VS leg //bazel/gen/src/mini:mini.unused:
+vs-worker@157752154 req#2 //src/mini:mini.unused key=afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b unit=586840079bab0e8ece649a682c4430d334b5189112d1ec8fd51a083ae85cddfd
+INFO: From VS leg //bazel/gen/src/mini:mini.app:
+vs-worker@157752154 req#3 //src/mini:mini.app key=4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970 unit=82b63ef7e9838152996f0728eaa8396f0eb9b63ff4c0d2ce2b492d26570bb8bc
+INFO: Found 3 targets...
+INFO: Elapsed time: 11.896s, Critical Path: 8.71s
+INFO: 13 processes: 10 internal, 3 worker.
+INFO: Build completed successfully, 13 total actions

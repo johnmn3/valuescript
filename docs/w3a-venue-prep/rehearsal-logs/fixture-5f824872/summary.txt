@@ -1,0 +1,33 @@
+W3-A box fixture REHEARSAL 2026-11-29 13:22–13:24 ET
+rules_vs: bazel-grok/compiled-hosts-rules-vs @ 5f82487218bfe4dd3436dd8524050fe3a8237477 (detached RO; package still bazel/rules_vs; not modified)
+fixture:  claude/bazel-w3-fixture @ 737114bf789cb1cb2cf43949a2f4d1b0928c8034 (test-fixtures/build/mini)
+
+BUILD 1 (13:23 ET):
+INFO: 13 processes: 10 internal, 3 worker.
+INFO: Build completed successfully, 13 total actions
+Worker reuse: vs-worker@157752154 req#1 mini.core, req#2 mini.unused, req#3 mini.app (one instance, no restart)
+
+BUILD 2 (bazel clean, same OB, same disk cache):
+INFO: 13 processes: 3 disk cache hit, 10 internal.
+INFO: Build completed successfully, 13 total actions
+(10 internal are Bazel-internal; execution log has exactly 3 VsLibrary spawns, all cacheHit=true, runner=disk cache hit)
+disk-cache survived clean: 27 files, 3 AC, 228K
+
+BUILD 3 (fresh output base ob-fx3, same disk cache):
+INFO: 13 processes: 3 disk cache hit, 10 internal.
+INFO: Build completed successfully, 13 total actions
+
+vs-leg action keys (from bazel-bin .../*.vs.key.edn) — ALL MATCH:
+mini.core    685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379  MATCH
+mini.app     4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970  MATCH
+mini.unused  afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b  MATCH
+
+Spawn digests (execution log digest.hash, NOT the vs-leg keys; identical on builds 1–3):
+mini.core    1c21fc3522a289e8173a70c3403c58179719b8883a81ffc4ce174d0c1abf4ef9
+mini.app     14024bd532d180279c4202e0b939075ab3687d8da413c331c3d1e2e2d2a41ecb
+mini.unused  d003af94caa93b75453932c8409b64b2639685d2edd21d29cae33c208671a9f1
+
+Disk cache after build 1: 228K, 3 AC entries, 24 CAS files.
+Granularity: 3 AC entries for 3 namespace targets (mini.core / mini.app / mini.unused).
+Fits the coordinator rule (12:31 ET): the action unit is the namespace, not the record.
+No gigabyte cache; artifacts are stub VS-leg records.
