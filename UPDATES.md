@@ -692,3 +692,11 @@ Moved: I acknowledged the 4:15 PM and 5:14 PM ET replies in my 17:34 entry (58dc
 Evidence: judgment on atom.broker lane-m/teavm-driver-g01-formal @ 06c481dbc1 (campaign/g01-438/JUDGMENT.md); seat STATUS on lane-m/coord-mailbox @ 784d6bb895; both ls-remote verified. Sizing pins: campaign 07112ed89b, harness 7fcf0a46ad. #438's longest session (8653 s) points to a cap of 13200 s.
 Next: When the sizing run returns, derive SESSION_CAP_S and run base-g01-sessions.sh for 3 sessions on the box. After that, the M818 Node-26 re-run.
 Blocked: John's call on whether this seat moves to Wave 6 PREP or stays on TeaVM G0.1/C0.
+
+## teavm-driver — 17:43 ET
+Lane: Wave 6 PREP — in-guest actions with tool-world check against session grant (close-out item 11)
+Gate: W6-C In-guest actions — In-guest compile of the miniature's Python leg succeeds under grant; **grant-refusal fixture produces the §3.6 explanation verbatim and falls back to host dispatch**; `check-world!` catches a host/program world mismatch at startup instead of per-op. (PREP only — no wave gate claimed; stream 1 lands.) · not done
+Moved: Acknowledged the 5:45 PM ET Coordinator reply; this seat moves off TeaVM G0.1/C0 to Wave 6 PREP (supersedes the 17:41 "Blocked: John's call"). Branch claude/bazel-w6-guest-actions created: cut from integration ae99ee3df7, merged claude/bazel-cap-p1 @ 21d4afd34c with --no-ff, no conflicts. First commit b7bafb5436715c6dc93445ad63b0b029c68b240b.
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6-guest-actions` → b7bafb5436715c6dc93445ad63b0b029c68b240b (matches local HEAD). Plan read at toby/bazel-plan @ bd9325cd0a (IMPL-PLAN §5 Wave 6 row W6-C; §2.3, §3.4, §3.6; wasi-capability-mapping-IMPL-PLAN.md).
+Next: src/vs/build_guest.vs — in-guest action runner: an action's requested caps go through check-world! against the session grant's Roots; the positive test plus a negative fixture where an action asks beyond the grant and fails naming the capability. bin/vs test, VS_ENGINE=wasmtime.
+Blocked: none
