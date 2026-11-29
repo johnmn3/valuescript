@@ -424,3 +424,23 @@
                                   (swap! (:blobs w) assoc d s)
                                   (file-put! (:root w) (blob-path w d) d s))))
               s))))))
+
+(defn stack-get-manifest
+  "[tier manifest] of action key k from the first tier whose action cache holds it, the manifest promoted into each
+   writable tier before it (put-manifest!: a tier-2 promotion appends its action-log line); a corrupt manifest in a
+   tier is refused (noted in :refused as [tier k]) and the lookup goes on; nil on a miss. The manifest's blobs are
+   not copied — stack-get promotes each when it is read"
+  [st k]
+  (loop [ts (:tiers st) seen []]
+    (if (empty? ts)
+      nil
+      (let [t (first ts)
+            m (try (get-manifest t k)
+                   (catch Exception e
+                     (if (= :corrupt (:cas/error (ex-data e)))
+                       (do (swap! (:refused st) conj [(:tier t) k]) nil)
+                       (throw e))))]
+        (if (nil? m)
+          (recur (rest ts) (conj seen t))
+          (do (doseq [w seen] (when-not (:read-only w) (put-manifest! w m)))
+              [(:tier t) m]))))))

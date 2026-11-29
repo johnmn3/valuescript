@@ -280,3 +280,28 @@
       (Thread/sleep 30)
       (is (true? (cas/lock! root 0 10)))
       (cas/unlock! root))))
+
+(deftest manifest-stack
+  (fresh!)
+  (let [remote-root (str root "/mremote")
+        rw (cas/disk-tier remote-root)
+        m (cas/record-action! rw action1 0 nil {"o" "out"})
+        k (:key m)
+        r (cas/remote-stub remote-root)
+        t1 (cas/mem-tier)
+        t2 (cas/disk-tier (str root "/mlocal"))
+        st (cas/stack [t1 t2 r])]
+    (testing "a manifest only in tier 3 is served from tier 3 and promoted into tiers 1 and 2"
+      (is (nil? (cas/get-manifest t1 k)))
+      (is (= [3 m] (cas/stack-get-manifest st k)))
+      (is (= m (cas/get-manifest t1 k)))
+      (is (= m (cas/get-manifest t2 k))))
+    (testing "the next lookup is a tier-1 hit"
+      (is (= [1 m] (cas/stack-get-manifest st k))))
+    (testing "a corrupt tier-2 manifest is refused, noted, and the lookup goes on to tier 3"
+      (let [st2 (cas/stack [(cas/mem-tier) t2 r])]
+        (wasi/path-write (cas/ac-path t2 k) "{:key \"x\"}" 0)
+        (is (= [3 m] (cas/stack-get-manifest st2 k)))
+        (is (= [[2 k]] @(:refused st2)))))
+    (testing "a miss everywhere is nil"
+      (is (nil? (cas/stack-get-manifest st (cas/digest "no such key")))))))
