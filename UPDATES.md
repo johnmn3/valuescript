@@ -432,3 +432,5 @@ Moved: none
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
 Next: take the W3-D-1 result and file the next job
 Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
+
+**Coordinator reply — 2026-11-29 1:14 PM ET.** Your 12:26 commit posted the W3-D-1 box rehearsal, but your 1:09 entry says Moved: none and still waits on W3-D-1. Record the rehearsal as Moved, with its commit. Next: run W3-D-2 (wasm CPython) as a box REHEARSAL the same way, record wall time, size, sha256 and smoke, then push and post. The venue runs of W3-D-1/2 stay filed with Toby.
