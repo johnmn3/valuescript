@@ -125,13 +125,19 @@
   [text]
   (let [i (str/index-of text "\n")] (if i (subs text (inc i)) text)))
 
-;; ── call sites (SEAM: W3-C rules_vs load path + default rule) ───────────────────────────────
+;; ── call sites (rules_vs's home: //bazel/rules_vs, John's ruling 2026-11-29) ────────────────
+
+(def rules-vs-package
+  "Where rules_vs lives: the directory bazel/rules_vs inside valuescript (John's ruling, relayed by the
+   Coordinator 2026-11-29 12:14/12:20 PM ET). Generated files load it as a main-repo package, never as an
+   @rules_vs repo."
+  "//bazel/rules_vs")
 
 (def call-shape
-  "rules_vs call-site shape. The rule names come from IMPL-PLAN §2.2 (vs_library, …); the load
-   label is a SEAM placeholder until rules_vs (W3-C) fixes it. A target's :rule (an override key,
-   §3.1) names its rule; absent, the default."
-  {:load "@rules_vs//vs:defs.bzl"
+  "rules_vs call-site shape. The rule names come from IMPL-PLAN §2.2 (vs_library, …); the load label is
+   rules_vs's vs/defs.bzl under rules-vs-package. A target's :rule (an override key, §3.1) names its rule;
+   absent, the default."
+  {:load (str rules-vs-package "/vs:defs.bzl")
    :default-rule "vs_library"})
 
 (defn rule-for [t] (if (:rule t) (kw-name (:rule t)) (:default-rule call-shape)))
@@ -172,12 +178,12 @@
 
 (def bridge-shape
   "The resolver bridges rules_vs provides (W3-C prep, bazel-grok/compiled-hosts-rules-vs @ 6968085b, merged
-   here read-only): tools.deps → @deps through rules_vs//vs:deps.bzl's `deps` extension and its one `lock` tag
+   here read-only): tools.deps → @deps through rules_vs's vs/deps.bzl (under rules-vs-package) `deps` extension and its one `lock` tag
    (json + hub BUILD, rendered at LOCK time by rules_vs tools/deps_render.vs — resolution never runs at build
    time, §3.5). :maven requests are carried as a comment (they are resolved from deps.edn at lock time).
    §3.5 also names @pip and @go; rules_vs has no extension for them yet, so their requests are named in a
    comment, never dropped and never called against an extension that does not exist."
-  {:maven {:bzl "@rules_vs//vs:deps.bzl" :ext "deps" :repo "deps"
+  {:maven {:bzl (str rules-vs-package "/vs:deps.bzl") :ext "deps" :repo "deps"
            :json "//build/deps:deps_lock.json" :build "//build/deps:deps.BUILD.bazel"}
    :unbuilt [:pip :go]})
 

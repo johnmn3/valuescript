@@ -66,9 +66,15 @@
       (is (not (contains? ss :teavm-sister)))))
   (testing "every file starts with the §3.5 digest header (the EDN key table's in ;; comment form)"
     (is (every? (fn [[p text]] (str/starts-with? text (if (= p "bazel/gen/keys.edn") (str ";;" (subs head 1)) head))) tree)))
+  (testing "rules_vs is loaded from its home, the main-repo package //bazel/rules_vs (John's ruling 2026-11-29); no file names an @rules_vs repo"
+    (is (= "//bazel/rules_vs" sl/rules-vs-package))
+    (is (every? (fn [[p text]] (or (not (str/ends-with? p "BUILD.bazel"))
+                                   (str/includes? text "\nload(\"//bazel/rules_vs/vs:defs.bzl\", ")))
+                tree))
+    (is (not-any? (fn [[_ text]] (str/includes? text "@rules_vs")) tree)))
   (testing "the canonical BUILD file (golden)"
     (is (= (str head
-                "load(\"@rules_vs//vs:defs.bzl\", \"vs_library\")\n"
+                "load(\"//bazel/rules_vs/vs:defs.bzl\", \"vs_library\")\n"
                 "\n"
                 "vs_library(\n"
                 "    name = \"app.main\",\n"
@@ -92,7 +98,7 @@
       (is (= (str (sl/header (sha/hex edn-text))
                   "\n# :maven requests (pinned at lock time by rules_vs tools/deps_render.vs):\n"
                   "#   \"org.example:mini-time:0.0.1\"\n"
-                  "deps = use_extension(\"@rules_vs//vs:deps.bzl\", \"deps\")\n"
+                  "deps = use_extension(\"//bazel/rules_vs/vs:deps.bzl\", \"deps\")\n"
                   "deps.lock(\n"
                   "    json = \"//build/deps:deps_lock.json\",\n"
                   "    build = \"//build/deps:deps.BUILD.bazel\",\n"

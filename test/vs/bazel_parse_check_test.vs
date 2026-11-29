@@ -1,6 +1,6 @@
 (ns bazel-parse-check-test
   "W3-B suite for vs.toolchain.bazel-parse-check: the throwaway parse workspace the venue job
-   (J-W3B-1) queries — its stand-in @rules_vs is schema only (no actions), the root package
+   (J-W3B-1) queries — its stand-in rules_vs (at //bazel/rules_vs) is schema only (no actions), the root package
    exports the sources the tree labels, each include() case is laid out byte-stably, and the
    printed commands are exactly the parse-only queries."
   (:require [clojure.test :refer [deftest is testing]]
@@ -12,11 +12,11 @@
    ["bazel/gen/gen.manifest" "# generated from bazel.vs.edn d — do not edit\nx bazel/gen/deps.MODULE.bazel\n"]
    ["bazel/gen/src/app/BUILD.bazel"
     (str "# generated from bazel.vs.edn d — do not edit\n"
-         "load(\"@rules_vs//vs:defs.bzl\", \"vs_library\")\n\n"
+         "load(\"//bazel/rules_vs/vs:defs.bzl\", \"vs_library\")\n\n"
          "vs_library(\n    name = \"app.main\",\n    srcs = [\"//:src/app/main.vs\"],\n    deps = [\"//bazel/gen/src/mini:mini.core\"],\n)\n")]
    ["bazel/gen/src/mini/BUILD.bazel"
     (str "# generated from bazel.vs.edn d — do not edit\n"
-         "load(\"@rules_vs//vs:defs.bzl\", \"vs_library\")\n\n"
+         "load(\"//bazel/rules_vs/vs:defs.bzl\", \"vs_library\")\n\n"
          "vs_library(\n    name = \"mini.core\",\n    srcs = [\"//:src/mini/core.cljc\"],\n    deps = [\":mini.vs-only\"],\n)\n\n"
          "vs_library(\n    name = \"mini.vs-only\",\n    srcs = [\"//:src/mini/vs_only.vs\"],\n    deps = [],\n)\n")]])
 
@@ -24,8 +24,8 @@
 
 (deftest stand-in-rules-vs-is-schema-only
   (let [m (into {} pc/stub-files)]
-    (testing "the files a bazel_dep + local_path_override module needs"
-      (is (= ["BUILD.bazel" "MODULE.bazel" "vs/BUILD.bazel" "vs/defs.bzl" "vs/extensions.bzl"] (vec (sort (keys m))))))
+    (testing "the files the main-repo package //bazel/rules_vs/vs needs"
+      (is (= ["vs/BUILD.bazel" "vs/defs.bzl" "vs/deps.bzl"] (vec (sort (keys m))))))
     (testing "no actions, no outputs: a parse harness, not rules_vs"
       (doseq [[p t] pc/stub-files]
         (is (not (str/includes? t "ctx.actions")) p)
@@ -33,10 +33,9 @@
     (testing "vs_library accepts every attribute the generator emits"
       (doseq [a ["\"ns\"" "\"srcs\"" "\"deps\"" "\"sisters\"" "\"unit\"" "\"caps\""]]
         (is (str/includes? (get m "vs/defs.bzl") a) a)))
-    (testing "the extensions and tag classes deps.MODULE.bazel names"
-      (doseq [a ["deps = module_extension" "pip = module_extension" "go = module_extension"
-                 "\"maven\"" "\"requirements\"" "\"modules\""]]
-        (is (str/includes? (get m "vs/extensions.bzl") a) a)))))
+    (testing "the extension and tag deps.MODULE.bazel names, and the @deps repo it use_repo()s"
+      (doseq [a ["deps = module_extension" "\"lock\"" "\"json\"" "\"build\"" "_empty(name = \"deps\")"]]
+        (is (str/includes? (get m "vs/deps.bzl") a) a)))))
 
 (deftest source-labels
   (is (= ["src/app/main.vs" "src/mini/core.cljc" "src/mini/vs_only.vs"] (pc/src-paths tree)))
@@ -51,8 +50,7 @@
   (doseq [[c label] pc/include-cases]
     (let [m (pc/module-text label)]
       (is (str/includes? m (str "include(\"" label "\")")) c)
-      (is (str/includes? m "local_path_override(module_name = \"rules_vs\", path = \"../rules_vs\")") c)
-      (is (str/includes? m "bazel_dep(name = \"rules_vs\", version = \"0.0.0-parse-stub\")") c))))
+      (is (not (str/includes? m "rules_vs")) c))))
 
 (deftest case-layout
   (let [files (pc/case-files "A" "//bazel/gen:deps.MODULE.bazel" tree srcs "{:lock 1}")
@@ -61,7 +59,7 @@
       (is (= (vec (sort (concat ["A/ws/MODULE.bazel" "A/ws/BUILD.bazel" "A/ws/bazel.lock.edn"]
                                 (map #(str "A/ws/" (first %)) tree)
                                 (map #(str "A/ws/" (first %)) srcs)
-                                (map #(str "A/rules_vs/" (first %)) pc/stub-files))))
+                                (map #(str "A/ws/bazel/rules_vs/" (first %)) pc/stub-files))))
              (vec paths))))
     (testing "the root package exports src/** and the lock"
       (is (= "# W3-B parse check: the root package exports the sources the generated tree labels //:src/….\nexports_files(glob([\"src/**\"]) + [\"bazel.lock.edn\"])\n"
