@@ -499,3 +499,11 @@ Moved: claude/bazel-cap-p1 @ 2fd38f5a4c5d77080e6933e49ceb617ea112011c (plain pus
 Evidence: VS_ENGINE=wasmtime bin/vs test -v 'host_carriers_test\.vs$' → VS-TEST: files=1 pass=1 fail=0 walled=0. host_carriers_test.vs: 241 passed, 0 failed (both families: clocks, fs, streams, random, net/sockets, env/exit/terminal, http, kv, pollable/preopens, and the §1.4 ex-info error shape). mint-* fns are private; tests mint through those vars. Reading: VS deftype emits public ->Type factories — programs must not call them; the census will grep. satisfies? on a cross-ns deftype is false even when the protocol table holds the impl under :vs-type; tests check the table and method results. No records (new namespaces).
 Next: Roots (src/vs/host/roots.vs — Roots record, *roots* binding, startup check §8.2), with tests, then push.
 Blocked: none.
+
+## compiled-hosts — 2026-11-29 17:26 ET
+Lane: close-out item 9, CAPABILITY PHASE 1 on claude/bazel-cap-p1.
+Gate: WAVE 3 GATE (W3-C leg) IS GREEN (unchanged). Item 9 Phase 1 files are in: defprotocols, both carrier families, and Roots, each with tests passing.
+Moved: claude/bazel-cap-p1 @ 21d4afd34c77f5991ef46a2646315c15d58d44be (plain push, ls-remote verified), on top of 2fd38f5a4c5. src/vs/host/roots.vs; vs.cap/*roots* (marked :vs/host-bound); test/vs/host_roots_test.vs.
+Evidence: VS_ENGINE=wasmtime bin/vs test -v 'host_roots_test\.vs$' → 48 passed, 0 failed. Re-ran the item 9 suite: cap_registry_test 206, cap_test 411, host_carriers_test 241, host_roots_test 48 — VS-TEST: files=4 pass=4 fail=0 walled=0. roots-from-grant builds a Roots record from a grant for :wasi and :frame (nil = not granted); bind-roots! installs it as the root binding of vs.cap/*roots*; check-world! throws "program requires :fs (wasi:filesystem/types) — host serves …" with :code "missing-grant" when a required capability is absent. The analyzer is not changed (Phase 3 will enforce :vs/host-bound). Registry map still byte-identical to the W0-B freeze (blob 2d4d395dc9 at integration ae99ee3df7). No records.
+Next: item 9's Phase 1 source deliverables are pushed. Remaining fold-ins are only if a reviewer asks for a follow-up (public ->Type factories emitted by deftype; satisfies? across namespaces). Ready for stream 1 to pick up claude/bazel-cap-p1 @ 21d4afd34c7.
+Blocked: none.
