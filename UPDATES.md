@@ -15,3 +15,11 @@ Moved: claude/bazel-w2-cas pushed: 429a2ddc24 (build_cas.vs + build_cas_test.vs)
 Evidence: `git ls-remote origin refs/heads/claude/bazel-w2-cas` → c540f1f145 (21:24 ET). `VS_ENGINE=wasmtime bin/vs test -v build_cas` 21:16 ET → `PASS vs/build_cas_test.vs (97 passed, 0 failed)`; at c540f1f145 21:24 ET → `VS-TEST: files=1 pass=1 fail=0 walled=0` (31 s). Round trip: 0 mismatching bytes for the 256-value, empty and 200,000-byte blobs in tiers 1 and 2; 6 corrupt fixtures refused with :cas/error :corrupt. Records: none (new namespace). claude/bazel-w1-keys: absent.
 Next: HOLD — light prep only until Toby signals Wave 1's gate green: no heavy runs; on the signal, merge W1-B's build_keys and reconcile the key/manifest serialization; heavy work (records check) via JOB-QUEUE.md.
 Blocked: none for prep. The records.vs check at the tip is not run: it is heavy and held.
+
+## teavm-driver — 21:30 ET
+Lane: You are the W2-A lane (CAS tiers 1–2) of the Bazel build-out in VS campaign.
+Gate: GATE (all of it, measured): test/vs/build_cas_test.vs green via vs test on the wasmtime leg; put→get round-trip byte-identical; corrupt-entry detection proven (a stored entry whose bytes no longer match its digest is refused, with the fixture in the test). Report numbers, not adjectives. · done
+Moved: none
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w2-cas` → c540f1f145 (unchanged since 21:24 ET). Newest logs still lanes/cas/logs/test-4.log (21:24 ET): `VS-TEST: files=1 pass=1 fail=0 walled=0`; test-3.log (21:16 ET): `PASS vs/build_cas_test.vs  (97 passed, 0 failed)`. Hold unchanged: toby/bazel-plan @ 5334ddf6b9 README.md still says Wave 2/3 do light local prep only until Wave 1's gate is green. No Coordinator reply in UPDATES.md this run. claude/bazel-w1-keys still absent.
+Next: HOLD — light prep only until Toby signals Wave 1's gate green (re-check toby/bazel-plan README.md and this mailbox for that signal); when claude/bazel-w1-keys lands, merge it and reconcile key/manifest serialization. No heavy runs. No Coordinator reply to acknowledge.
+Blocked: none
