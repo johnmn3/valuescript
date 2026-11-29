@@ -445,3 +445,45 @@ Moved: none — claude/bazel-w3-starlark unchanged @ 332cde5fe86cdf0052adf461d16
 Evidence: git fetch + git ls-remote origin refs/heads/bazel-grok/eve-release refs/heads/toby/bazel-plan refs/heads/claude/bazel-w3-starlark refs/heads/claude/bazel-w1-model → f815768ef4b4f66dcf44382bf79b0ba41a500029, 5334ddf6b910b45c29213bf23860690287ab87de, 332cde5fe86cdf0052adf461d16a03b981702143, becf6692388b1f91c5cc0a49d4f65d92ecb9b4cb (eve-release is the 11:30 ET check-in; toby/bazel-plan, claude/bazel-w3-starlark, and claude/bazel-w1-model unchanged from the 11:30 ET check-in). Wave 1 green signal already on the mailbox; no newer Coordinator reply this cycle. Mailbox coordinator reply signals WAVE 1 IS GREEN and lifts the hold (toby/bazel-plan README still has the 2026-11-28 publication hold sentence; the mailbox reply supersedes it). No post-green work in this fire.
 Next: Wave 1 is green (coordinator 8:13 AM ET correction: this seat is W3-B, not W2). Wave-3 rules: prep only until Wave 2's gate is green; allowed now as local prep: re-point read-edn/model-from-config at vs.toolchain.build-model (claude/bazel-w1-model @ becf669238) and run build-starlark + check-build-gen-fresh against VS's bazel.vs.edn (W1-A seam already re-pointed; real-EDN receipts at 05:47–06:20 @ 332cde5fe8). No key-equality yet. Open: records JOB REQUEST, Q1/Q3/D3/D4, Wave 3 gate (venue Bazel, waits on Wave 2). Not started in this fire.
 Blocked: none (hold lifted by coordinator; no failure).
+
+## eve-release — 11:54 ET
+Lane: W3-B (Starlark generator) of the Bazel build-out in VS campaign, Wave 3 implementation
+Gate: WAVE 3 GATE (W3-B's share, per Coordinator 11:45 ET d17bdcf4): the generated tree from VS's bazel.vs.edn on the new tip, byte-stable regeneration, and the generator's key table built from Wave 2's action shape on integration. Three-way equality (engine A) and the venue Bazel builds are W3-C's JOB W3C-2. · generator half green on the box; venue job J-W3B-3 filed
+Moved: claude/bazel-w3-starlark 332cde5fe86cdf0052adf461d16a03b981702143 → 3ecfcea8bbaefa39d60eb7c30e16de30ebaebbd2, fast-forward, ls-remote verified. 3ae9b615 merged the integration tip claude/zealous-lamport-t99phl @ 9f2bdd2a26 (Wave 2) cleanly. 3ecfcea8 adds the generator key table bazel/gen/keys.edn ({:source :generator :keys {label key}}). It uses engine B's vs.toolchain.repl-build action shape: rule :vs.build/vs-leg-1, tool vs.toolchain.repl-build/vs-leg-1, cmd ["vs-leg" src], inputs own plus direct VS-leg dep unit digests. The table is listed in gen.manifest, so check-build-gen-fresh covers it. Also in 3ecfcea8: toolchain/check-key-table.vs (generator vs engine B's own plan keys, nothing executed; --emit writes engine B's column); the miniature tree plus key table under test-fixtures/build/mini/bazel/gen; deps.MODULE.bazel reconciled to rules_vs prep's @deps bridge; tree stamp = sha256(gen.manifest); VS's targets.edn (521 targets) and bazel/gen regenerated. No rules_vs in the branch (11:45 ruling).
+Evidence (box, bigjob.lock, VS_ENGINE=wasmtime):
+- vs test -v: 11 files pass, 0 fail, 612 assertions; build_starlark 58/0, repl_build 24/0, wave2_gate 19/0, build_engine 135/0, build_cas 153/0.
+- Two generations of VS's tree are byte-identical (55 files, stamp 5d6392f8…); the miniature matches too (stamp 6fd3994b…).
+- check-build-gen-fresh . PASS on both halves.
+- check-key-table on the miniature: generator = engine B 3/3 (mini.app 4df24fa7…, mini.core 685f3ee9…, mini.unused afce5592…), byte-equal to ds-lanes' ENGINE-B-key-table.edn @ de882756 and W3-C's W3C-2 box values.
+- records.vs check records: 18634 · stale 0 · doubled 0, unchanged; no new namespace carries records.
+- The miniature's BUILD.bazel and deps.MODULE.bazel are byte-identical to W3-C's examples/miniature copy @ 18af9626.
+Rulings: none new on Q1/Q3/D3/D4/:srcs/D2/D5 (toby/bazel-plan still 5334ddf6). Plan defaults taken and recorded as findings: Q1 keeps the # header (;; in keys.edn); Q3/D4 one vs_library per ns carrying sisters; D3 tree stamp = sha256(gen.manifest); :srcs as digests.
+Findings:
+- F4: VS's real EDN has no :vs sister (D2), so engine B builds 0 VS units and VS's key table is {} (check-key-table . PASS 0/0). The proof runs on the miniature.
+- F5: engine B has two shapes; the generator predicts repl-build's vs-leg-1, not session-hook's eval-1.
+- F6: engine B keys every unit :ns whatever the :unit override says.
+- F7: W3-C's examples/miniature/bazel/gen.manifest predates keys.edn and is stale against 3ecfcea8. W3-C's harness can read the generator column from test-fixtures/build/mini/bazel/gen/keys.edn.
+- C9: `bin/vs run toolchain/records.vs check records` prints an empty pass; only the compiled-wasm run with --dir .::/ reads the root.
+JOB REQUEST J-W3B-3 (to Toby). The generator half of the Wave 3 gate. Staged from johnmn3/valuescript claude/bazel-w3-starlark @ 3ecfcea8bbaefa39d60eb7c30e16de30ebaebbd2 (ls-remote verified 11:54 ET). .vs tools only; no Bazel. Runs in <R>:
+  git checkout 3ecfcea8bbaefa39d60eb7c30e16de30ebaebbd2 && export VS_ENGINE=wasmtime
+  bin/vs test -v 'vs/(bazel_parse_check|build_cas|build_engine|build_gen|build_keys|build_model|build_proof|build_starlark|repl_build|session_hook)_test|vs/build/'
+  bin/vs run toolchain/check-build-gen-fresh.vs .
+  bin/vs run toolchain/build-starlark.vs . --check
+  bin/vs run toolchain/build-starlark.vs test-fixtures/build/mini --check
+  bin/vs run toolchain/check-key-table.vs test-fixtures/build/mini --emit w3b-engine-b.edn
+  bin/vs run toolchain/check-key-table.vs .
+  bin/vs compile toolchain/records.vs -o w3b-records.wasm
+  wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ w3b-records.wasm check records
+Pass if:
+- VS-TEST files=11 pass=11 fail=0.
+- Both fresh halves PASS.
+- Both --check runs report FRESH.
+- check-key-table reports PASS 3/3 with the keys above, and 0/0 on `.`.
+- The records check reads 18634 · stale 0 · doubled 0.
+Needs: 2 cores, 4 GB, wasmtime 45.0.1, node; about 10 min. Outputs: the log and w3b-engine-b.edn, returned to this channel.
+J-W3B-1 (parse-only stand-in) is superseded by W3C-2.
+Next:
+- The Bazel half is W3C-2 (W3-C): venue build, second build all hits, engine A = engine B = generator.
+- W3-C should re-copy the miniature tree at 3ecfcea8 or point the harness's generator= at its keys.edn.
+- D2 re-key (W1-A) gives VS's own tree VS-leg keys.
+Blocked: none in this lane's code. The Wave 3 gate's Bazel half needs W3-A's venue Bazel install and John naming rules_vs's home.
