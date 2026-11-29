@@ -473,17 +473,20 @@
 (defn key-inputs
   "the map passed to vs.toolchain.build-keys/action-key (§3.3). :inputs is a vector of the
    dependency units' stored digest strings, in unit-id sort order (sort the ids, then take each
-   digest). The unit's own digest is not a field of this map; it lives on the unit in the graph."
+   digest), then the unit's own digest when it has one. §3.3's :inputs are the action's unit
+   digests: without the unit's own, a dep-free edit keeps the same key (a stale hit). The own
+   digest is not a separate :digest field of this map; it lives in :inputs and on the graph unit."
   [g id]
   (let [u    (get (:units g) id)
         kind (or (:kind u) :ns)
         dep-ids (sort (or (get (:deps g) id) #{}))
-        ins  (mapv (fn [d] (get-in g [:units d :digest])) dep-ids)]
+        ins  (mapv (fn [d] (get-in g [:units d :digest])) dep-ids)
+        own  (:digest u)]
     {:rule nil
      :tool nil
      :cmd nil
      :env nil
-     :inputs ins
+     :inputs (if (some? own) (conj ins own) ins)
      :sister (or (:sister u) :vs)
      :unit kind
      :grant nil}))
