@@ -62,6 +62,18 @@
     (testing "regeneration is byte-identical to the checked-in artifact"
       (is (some? expected))
       (is (= expected text)))
+    (testing "these are the real-fixture keys (Coordinator 12:20 ET), not the Wave-2 synthetic core-1/app-1 keys"
+      (is (= "685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379"
+             (get (:keys table) "//src/mini:mini.core")))
+      (is (= "4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970"
+             (get (:keys table) "//src/mini:mini.app")))
+      (is (= "afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b"
+             (get (:keys table) "//src/mini:mini.unused")))
+      (let [ks (set (vals (:keys table)))]
+        (is (not (contains? ks "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb")))
+        (is (not (contains? ks "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0"))))
+      (is (not (some (fn [d] (or (= d "core-1") (= d "app-1") (= d "core-0") (= d "app-0")))
+                     (mapcat :inputs rows)))))
     (testing "run 1 builds every unit once, and the (shortened) action keys match the table"
       (let [by-short (into {} (map (fn [r] [(subs (:key r) 0 12) (:key r)]) rows))
             b (rb/build!)]

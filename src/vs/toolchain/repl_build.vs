@@ -249,9 +249,14 @@
 
 (defn key-table-text
   "the checked-in artifact body for table t: a header comment, then vs.toolchain.build-keys/canonical-edn,
-   then a trailing newline (deterministic, no pr-str whitespace variance)"
+   then a trailing newline (deterministic, no pr-str whitespace variance). The comment names the REAL
+   fixture (test-fixtures/build/mini file bytes) and separates it from the Wave-2 gate's told
+   placeholders \"core-1\"/\"app-1\" (EXPECTED-action-log.txt keys 54dd4395… / 82f95ed6…)."
   [t]
-  (str ";; engine B key table: vs.toolchain.repl-build source-build (open! + plan); keys from the engine's plan\n"
+  (str ";; engine B key table: vs.toolchain.repl-build source-build (open! + plan) over the REAL\n"
+       ";; test-fixtures/build/mini file bytes (three-way proof). NOT the Wave-2 gate's told\n"
+       ";; placeholders \"core-1\"/\"app-1\" (miniature-session.edn), whose keys 54dd4395… / 82f95ed6…\n"
+       ";; live only in test/vs/build/EXPECTED-action-log.txt.\n"
        (bk/canonical-edn t) "\n"))
 
 (defn export-key-table
