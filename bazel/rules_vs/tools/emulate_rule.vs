@@ -12,7 +12,7 @@
 (defn request [id prefix bin tool pin proot t]
   (let [o (t/out-paths bin (:label t) (:ns t))
         args (concat ["--label" (:label t) "--ns" (str (:ns t)) "--unit" (name (:unit t))]
-                     (mapcat (fn [s] ["--src" (str prefix "/" s)]) (:srcs t))
+                     (mapcat (fn [s] ["--src" (str prefix "/" s) "--src-path" s]) (:srcs t))
                      (mapcat (fn [d] ["--dep-unit" (:unit (t/out-paths bin d "_"))]) (:deps t))
                      ["--tool-src" tool
                       "--sister-version-file" pin]

@@ -19,6 +19,9 @@ load("@rules_java//java/common:java_info.bzl", "JavaInfo")
 load(":providers.bzl", "VsInfo")
 
 _WORKER_REQUIREMENTS = {
+    # no-sandbox: a sandbox would hand the guest symlinked inputs again (see _guest_copy); the worker strategy is
+    # unsandboxed already, this keeps a local fallback the same
+    "no-sandbox": "1",
     "supports-workers": "1",
     "supports-multiplex-workers": "1",
     "requires-worker-protocol": "json",
@@ -39,6 +42,24 @@ def _gen_label(label):
         pkg = pkg[len("bazel/gen/"):]
     return "//%s:%s" % (pkg, label.name)
 
+def _copy_path(f):
+    # an input's short_path under the copy dir: main-repo "src/mini/core.cljc"; external "../repo/x" -> "external/repo/x"
+    p = f.short_path
+    return "external/" + p[3:] if p.startswith("../") else p
+
+def _guest_copy(ctx, f):
+    """A real-file copy of input f under bazel-out, for the worker's WASI guest.
+
+    Bazel stages every source input in the execroot as a SYMLINK to the workspace (or the external repo). The worker
+    is a wasm guest (bin/vs: wasmtime, or the C embedder) whose only filesystem is the preopened working directory, and
+    WASI refuses a symlink whose target leaves the preopen: slurp('src/mini/core.cljc') answers "No such file or
+    directory" (J, 2026-11-29 12:04-12:13 ET; reproduced on the box). expand_template with no substitutions is Bazel's
+    own byte copy (no shell, no tool), so the guest reads a real file under bazel-out.
+    """
+    c = ctx.actions.declare_file("%s.vs_inputs/%s" % (ctx.label.name, _copy_path(f)))
+    ctx.actions.expand_template(template = f, output = c, substitutions = {})
+    return c
+
 def _vs_library_impl(ctx):
     name = ctx.label.name
     ns = ctx.attr.ns
@@ -51,15 +72,21 @@ def _vs_library_impl(ctx):
     vs_deps = [d[VsInfo] for d in ctx.attr.deps if VsInfo in d]
     java_deps = [d[JavaInfo] for d in ctx.attr.deps if JavaInfo in d]
     worker_src = ctx.file._worker_src
+    src_copies = [_guest_copy(ctx, f) for f in ctx.files.srcs]
+    tool_copy = _guest_copy(ctx, worker_src)
+    pin_copy = _guest_copy(ctx, ctx.file._vs_pin)
 
     args = ctx.actions.args()
     args.add("--label", _gen_label(ctx.label))
     args.add("--ns", ns)
     args.add("--unit", ctx.attr.unit)
-    args.add_all(ctx.files.srcs, before_each = "--src")
+    args.add_all(src_copies, before_each = "--src")
+
+    # the LOGICAL source paths (project-relative, what engine B keys as :cmd ["vs-leg" <path>]), in --src order
+    args.add_all([f.short_path for f in ctx.files.srcs], before_each = "--src-path")
     args.add_all([d.unit_digest for d in vs_deps], before_each = "--dep-unit")
-    args.add("--tool-src", worker_src)
-    args.add("--sister-version-file", ctx.file._vs_pin)
+    args.add("--tool-src", tool_copy)
+    args.add("--sister-version-file", pin_copy)
     args.add("--out-artifact", artifact)
     args.add("--out-unit", unit_digest)
     args.add("--out-key", action_key)
@@ -73,7 +100,7 @@ def _vs_library_impl(ctx):
         # startup args (the worker key): the launcher's verb and the worker program; the @flagfile is the request
         arguments = ["run", worker_src.path, args],
         inputs = depset(
-            ctx.files.srcs + [d.unit_digest for d in vs_deps] + [worker_src, ctx.file._vs_pin] + ctx.files._worker_lib,
+            src_copies + [d.unit_digest for d in vs_deps] + [worker_src, tool_copy, pin_copy] + ctx.files._worker_lib,
         ),
         tools = ctx.files._vs_tree,
         outputs = [artifact, artifact_manifest, caps_manifest, unit_digest, action_key],

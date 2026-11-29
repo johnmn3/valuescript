@@ -1,5 +1,44 @@
 # W3-C PREP — rules_vs core — REPORT
 
+## Update 2026-11-29 ~13:10 ET — the J build-step failure "src/mini/core.cljc (No such file or directory)": FIXED
+
+**Root cause (re-derived on the box, discriminator below):** a WASI preopen *symlink escape*, not the /vs1-cwd
+mount by itself. Bazel stages every source input in the execroot as a symlink into the workspace (or into an
+external repo). The worker is a wasm guest whose only filesystem is the preopened working directory. WASI won't
+follow a symlink whose target leaves the preopen, so `slurp "src/mini/core.cljc"` reads as missing.
+**Discriminator:** the unfixed worker, run with real files under the same remapped mounts, reads fine. That held under
+raw wasmtime with `--dir tools::/ --dir execroot::/vs1-cwd`, and under `bin/vs run`. Make src/mini a symlink to an
+absolute path (the way Bazel stages it) and both give exactly J's error.
+
+**Fix (defs.bzl + worker.vs, nothing in scripts/vs-wasm-leg):**
+- `vs_library` hands the guest **real-file copies** under bazel-out. They are made with `ctx.actions.expand_template`
+  and no substitutions, which is Bazel's own byte copy (no shell, no tool). The copies are of each src, the
+  worker.vs tool-src digest input, and the pin file, and they live at `<name>.vs_inputs/<short_path>`.
+- It passes `--src <copy> --src-path <short_path>`. The worker keys `:cmd ["vs-leg" <src-path>]` and the artifact
+  `:srcs` on the logical path, so **the keys don't change**.
+- It adds `no-sandbox` to the execution requirements, because a sandbox would re-symlink the inputs. The worker
+  strategy is unsandboxed already. Multiplex sandboxing (sandboxDir) would hand the guest symlinks again, so it is
+  not supported for this rule. The worker still re-roots sandboxDir paths, and with real files it works as before.
+- worker.vs: `--src-path` is accepted (multi, in --src order) and falls back to --src with the --project-root strip.
+  An input that fails to read now names the symlink-escape cause.
+- emulate_rule.vs passes --src-path the same way.
+
+**Before/after (box, Bazel-shaped execroot, `bin/vs run external/rules_vs+/tools/worker.vs`; evidence/w3-vs1cwd/):**
+- BEFORE (18af9626 arg shape, symlinked input):
+  `ERROR src/mini/core.cljc (No such file or directory) [input src/mini/core.cljc: a symlinked input whose target leaves the guest's preopen reads as missing]`, exit 1. This shows in both one-shot and persistent runs.
+- AFTER (real-file copy and --src-path): `//src/mini:mini.core key=685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379`, exit 0.
+- Persistent worker: 7 requests in one process (pid 1279418, starttime constant). Request 1 is the before shape and
+  gives the error. Requests 2–7 are core/unused/app twice: core 685f3ee9…, unused afce5592…, app 4df24fa7…, the same
+  both rounds. The worker exited on stdin close.
+- Harness (`evidence/w3-vs1cwd/harness.log`): engine-a = that execroot run; engine-b = ds-lanes' table at
+  7848c9431a, sha256 15825d86…fd1b; plus engine-b-own and the generator.
+  Result: "equal 3 · differ 0 · three-way PROVEN", exit 0.
+- The W3C-2 pin is updated to 7848c9431a and 15825d86…. No label move is needed (coordinator 12:45: the gate
+  workspace is the checkout root).
+- Still to be shown on the venue: under real Bazel, that expand_template keeps the bytes (it should, since there are
+  no substitutions). The unit digests in harness.log would catch it if it didn't.
+
+
 ## Update 2026-11-29 ~11:45 ET — WAVE 3 (John 11:24 ET "wave 3 is ready for impl"; Coordinator 11:45 AM ET)
 
 **Gate (IMPL-PLAN §5, W3-C row):** "Miniature's VS leg builds under Bazel; worker reuse proven (second build = worker

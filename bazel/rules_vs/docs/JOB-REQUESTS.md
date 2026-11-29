@@ -60,8 +60,8 @@ To: Toby. Lane: W3-C (rules_vs core). One heavy leg. Needs W3-A's venue Bazel in
    bin/vs run bazel/rules_vs/tools/engine_b_keys.vs test-fixtures/build/mini w3c-cas $E/engine-b.edn 2>&1 | tee $E/engine-b.log
    bin/vs run bazel/rules_vs/tools/gen_keys.vs test-fixtures/build/mini $E/generator.edn 2>&1 | tee $E/generator.log
    D=bazel/rules_vs/docs/evidence/w3/ds-lanes-ENGINE-B-key-table.edn   # ds-lanes' engine-B table, committed copy of
-   #   claude/bazel-w3-engineb-keys @ de882756e081c2cc420737fb6a6b610f929de593 : test/vs/build/ENGINE-B-key-table.edn
-   echo "4ee6762c0bd64d382607ae0c0eccfa811d6fbc7e8b423a60c97aa026dbf7f25c  $D" | sha256sum -c - 2>&1 | tee $E/ds-table-sha.txt
+   #   claude/bazel-w3-engineb-keys @ 7848c9431a (comment-only change over de882756; :keys unchanged) : test/vs/build/ENGINE-B-key-table.edn
+   echo "15825d868e5aae9b883d79b3a188858082b67005dc8cd9095205d647bfd7fd1b  $D" | sha256sum -c - 2>&1 | tee $E/ds-table-sha.txt
    bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/examples/miniature/build/targets.edn test-fixtures/build/mini \
      bazel/rules_vs/tools/worker.vs engine-a=$E/bin engine-b=$D engine-b-own=$E/engine-b.edn generator=$E/generator.edn \
      2>&1 | tee $E/harness.log   # engine-b = ds-lanes' published table; engine-b-own = rules_vs's engine_b_keys.vs, a cross-check
