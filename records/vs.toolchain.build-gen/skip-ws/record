@@ -1,0 +1,15 @@
+vs-record 1
+name vs.toolchain.build-gen/skip-ws
+source src/vs/toolchain/build_gen.vs
+span sha256:8e9145b006cfe4667693bd0c35e9c78128b497a5ed4ae2e26ab0947969668c3b 308
+module fn fn.wasm sha256:ea72fd369869916879d4c57493aabad0f480605f1ec692f7a2a5945a2d50803b 1479 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "count"
+leaf fn 2 "charCodeAt"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x0a"
+leaf fn 5 "clojure.string/index-of"
+inline vs.toolchain.build-gen/ws?
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,40 @@
+vs-record 1
+name vs.toolchain.build-gen/generate-project
+source src/vs/toolchain/build_gen.vs
+span sha256:66abd0a07b5b6addec199f89768e0d5f62bf790ca4a3d70d69340ea202267e08 873
+module fn fn.wasm sha256:2dbd599d5cce2ce8055da00e2fd40e07d7671e13573cc1a98c0784c793cd5137 1194 kind=1
+module clo-7c717c9a0f2f4e23 clo-7c717c9a0f2f4e23.wasm sha256:2d2b5de01da978796a8171040cfeaea5d07481bcd0728bfe235a2ed5033320df 367 kind=1 cid=clo-7c717c9a0f2f4e23 capc=1 argc=1
+module clo-2dc24245a7585184 clo-2dc24245a7585184.wasm sha256:cf8e81e6d8b5e13be1b83fb51014f5889c339f4dbae4969b527d3cdbf6650534 583 kind=1 cid=clo-2dc24245a7585184 capc=1 argc=1
+leaf fn 0 "vs.toolchain.build-gen/project-config"
+leaf fn 1 "clo-7c717c9a0f2f4e23"
+leaf fn 2 "\x02:paths"
+leaf fn 3 "get"
+leaf fn 4 "mapcat"
+leaf fn 5 "clo-2dc24245a7585184"
+leaf fn 6 "sort"
+leaf fn 7 "mapv"
+leaf fn 8 "\x02:sisters"
+leaf fn 9 "vs.toolchain.build-gen/generate-targets"
+leaf fn 10 "\x02:overrides"
+leaf fn 11 "vs.toolchain.build-gen/merge-overrides"
+leaf fn 12 "/build/census.edn"
+leaf fn 13 "str"
+leaf fn 14 "vs.toolchain.build-gen/read-or-nil"
+leaf fn 15 "/bazel.vs.edn"
+leaf fn 16 "\x02:targets"
+leaf fn 17 "\x02:config"
+leaf fn 18 "\x02:census-digest"
+leaf fn 19 "vs.toolchain.sha256/hex"
+leaf fn 20 "\x02:bazel-digest"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf clo-7c717c9a0f2f4e23 0 "vs.toolchain.build-gen/files-under"
+leaf clo-2dc24245a7585184 0 "/"
+leaf clo-2dc24245a7585184 1 "str"
+leaf clo-2dc24245a7585184 2 "vs.toolchain.build-gen/read-or-nil"
+leaf clo-2dc24245a7585184 3 ""
+leaf clo-2dc24245a7585184 4 "identity"
+leaf clo-2dc24245a7585184 5 "\x02:path"
+leaf clo-2dc24245a7585184 6 "\x02:text"
+leaf clo-2dc24245a7585184 7 "vs.core/rt-kvmap-own"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,22 @@
+vs-record 1
+name vs.toolchain.build-gen/collect-features
+source src/vs/toolchain/build_gen.vs
+span sha256:2ae5cbca51866930464deb23b1c9b9a183ddabf9e2f4c382e1f1ba27c3fa0f3d 366
+module fn fn.wasm sha256:a061ec4a87afa157dd60a0703c52dfef98d8537495cd3e8f54bb2b0087b8e55a 875 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "first"
+leaf fn 2 "\x02:reader-cond"
+leaf fn 3 "values-equal"
+leaf fn 4 "keyword?"
+leaf fn 5 "lookup-value"
+leaf fn 6 "rest"
+leaf fn 7 "take-nth"
+leaf fn 8 "filter"
+leaf fn 9 "set"
+leaf fn 10 "vs.toolchain.build-gen/collect-features"
+leaf fn 11 "make-fn-value"
+leaf fn 12 "mapcat"
+leaf fn 13 "into"
+leaf fn 14 "vs.core/rt-setof-own"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

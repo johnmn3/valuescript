@@ -1,0 +1,16 @@
+vs-record 1
+name vs.toolchain.build-gen/read-or-nil
+source src/vs/toolchain/build_gen.vs
+span sha256:c72a01e04e9fdbc2b8d7d45d71c2ca70b8566131bb667b9aa50afb5a4e63bc7f 69
+module fn fn.wasm sha256:7813ee0355ee15429762275f33722f18e96935bdb4b7597badca9a10a25df91e 455 kind=1
+module clo-fbfcacff79ad00a2 clo-fbfcacff79ad00a2.wasm sha256:214f064afeee3a204b3a5a68424b4b84e89a0436e12d7f0512b0f6c8722d31c6 336 kind=1 cid=clo-fbfcacff79ad00a2 capc=1 argc=0
+module clo-6ada057e932a1de4 clo-6ada057e932a1de4.wasm sha256:a3c01ececc3dafebcc7244e6c1cd1bed2f7c73fff82aff1680611f258aa2410c 510 kind=1 cid=clo-6ada057e932a1de4 capc=0 argc=1
+leaf fn 0 "clo-fbfcacff79ad00a2"
+leaf fn 1 "clo-6ada057e932a1de4"
+leaf fn 2 "try-runtime"
+leaf clo-fbfcacff79ad00a2 0 "slurp"
+leaf clo-6ada057e932a1de4 0 "java.lang.Exception"
+leaf clo-6ada057e932a1de4 1 "vs.core/prog-h-catch?"
+leaf clo-6ada057e932a1de4 2 "throw-error"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

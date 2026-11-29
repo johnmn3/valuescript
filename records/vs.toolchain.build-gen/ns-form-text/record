@@ -1,0 +1,12 @@
+vs-record 1
+name vs.toolchain.build-gen/ns-form-text
+source src/vs/toolchain/build_gen.vs
+span sha256:7e82b33936d73868d8dcaca6cfe7db1d3b98f06ff05866317fcfec2a8c75302e 205
+module fn fn.wasm sha256:96d33119c54a63dca94aa35f4eee820a9d250d3ea06ca11f54c14798dd4787bc 585 kind=1
+leaf fn 0 "(ns "
+leaf fn 1 "clojure.string/index-of"
+leaf fn 2 "vs.toolchain.build-gen/read-form"
+leaf fn 3 "nth"
+leaf fn 4 "subs"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
