@@ -1,0 +1,170 @@
+(ns vs.toolchain.build-proof
+  "vs.toolchain.build-proof — the Layer-2 import proof checker (Bazel build-out IMPL-PLAN §3.6, lane W1-D):
+   given a built wasm module's bytes, extract its import section on the pure-VS reader (vs.toolchain.wasm),
+   map every import to the capability it proves through the tables below, and answer the proven capability
+   set in the vs.cap registry's vocabulary. An import no table maps is an UNKNOWN: collected and reported,
+   never silently dropped; `prove-module!` refuses (ex-info naming every unknown) — the drift rule's
+   build-failure shape, since proven ⊄ inferred cannot even be stated for an unnamed capability.
+
+   The tables, as data:
+   · preview1-caps — wasi_snapshot_preview1 function names → the WASI 0.2 interfaces the call lowers to in
+     the standard preview1 adapter (wasi-libc's component adapter): fd_read/fd_write reach stdio as well as
+     files, so they name the cli stdio interfaces beside io/streams and filesystem/types; a bare resource
+     drop (fd_close) and fd_renumber lower to no interface call in 0.2 and prove the empty set. Every value
+     is a key of vs.cap/capabilities (the test pins that).
+   · frame-caps — the vs.host frame families (an import of module \"vs.host\" named <family>.<op>) → their
+     interfaces, per the capability plan's convergence table (wasi-capability-mapping IMPL-PLAN §8.1):
+     families land on their protocols' interfaces; sql is extension-tagged until the wasi-sql proposal
+     stabilizes, and worker/prove are the browser/frame profile — both read vsx:host; eval and threads
+     name their extensions.
+   · a component-model import names its interface directly: module \"wasi:io/streams\" (an @version suffix
+     is stripped) proves that interface when the registry carries it.
+   · link-modules — THE LINK's own module universe (the kernel modules of src/vs/kernel/wasm and the
+     linktools corpus): an import of a sibling module, satisfied by another module at link time. It proves
+     no host capability and is reported as :link, in the open — the set is enumerated here, never a
+     wildcard, and any module outside every table is UNKNOWN.
+
+   Solution code (rule 16): no host interop; the reader and the registry are the only inputs."
+  {:vs/lang true}
+  (:require [clojure.string :as str]
+            [vs.cap :as cap]
+            [vs.toolchain.wasm :as wasm]))
+
+;; ── the mapping tables ──────────────────────────────────────────────────────────────────────────────
+
+(def preview1-caps
+  "wasi_snapshot_preview1 function name -> the set of WASI 0.2 registry names the call lowers to"
+  {"args_get"            #{"wasi:cli/environment"}
+   "args_sizes_get"      #{"wasi:cli/environment"}
+   "environ_get"         #{"wasi:cli/environment"}
+   "environ_sizes_get"   #{"wasi:cli/environment"}
+   "clock_res_get"       #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}
+   "clock_time_get"      #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}
+   "random_get"          #{"wasi:random/random"}
+   "proc_exit"           #{"wasi:cli/exit"}
+   "poll_oneoff"         #{"wasi:io/poll" "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}
+   "sched_yield"         #{"wasi:io/poll"}
+   "fd_prestat_get"      #{"wasi:filesystem/preopens"}
+   "fd_prestat_dir_name" #{"wasi:filesystem/preopens"}
+   "fd_read"             #{"wasi:io/streams" "wasi:filesystem/types" "wasi:cli/stdin"}
+   "fd_write"            #{"wasi:io/streams" "wasi:filesystem/types" "wasi:cli/stdout" "wasi:cli/stderr"}
+   "fd_close"            #{}
+   "fd_renumber"         #{}
+   "fd_advise"           #{"wasi:filesystem/types"}
+   "fd_allocate"         #{"wasi:filesystem/types"}
+   "fd_datasync"         #{"wasi:filesystem/types"}
+   "fd_fdstat_get"       #{"wasi:filesystem/types"}
+   "fd_fdstat_set_flags" #{"wasi:filesystem/types"}
+   "fd_filestat_get"     #{"wasi:filesystem/types"}
+   "fd_filestat_set_size"  #{"wasi:filesystem/types"}
+   "fd_filestat_set_times" #{"wasi:filesystem/types"}
+   "fd_pread"            #{"wasi:filesystem/types"}
+   "fd_pwrite"           #{"wasi:filesystem/types"}
+   "fd_readdir"          #{"wasi:filesystem/types"}
+   "fd_seek"             #{"wasi:filesystem/types"}
+   "fd_sync"             #{"wasi:filesystem/types"}
+   "fd_tell"             #{"wasi:filesystem/types"}
+   "path_create_directory"   #{"wasi:filesystem/types"}
+   "path_filestat_get"       #{"wasi:filesystem/types"}
+   "path_filestat_set_times" #{"wasi:filesystem/types"}
+   "path_link"           #{"wasi:filesystem/types"}
+   "path_open"           #{"wasi:filesystem/types"}
+   "path_readlink"       #{"wasi:filesystem/types"}
+   "path_remove_directory" #{"wasi:filesystem/types"}
+   "path_rename"         #{"wasi:filesystem/types"}
+   "path_symlink"        #{"wasi:filesystem/types"}
+   "path_unlink_file"    #{"wasi:filesystem/types"}
+   "sock_accept"         #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_recv"           #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_recv_from"      #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_send"           #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_send_to"        #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_shutdown"       #{"wasi:sockets/tcp" "wasi:sockets/udp"}})
+
+(def frame-caps
+  "vs.host frame family -> the set of registry names its operations prove (capability plan §8.1)"
+  {"net"     #{"wasi:sockets/network" "wasi:sockets/tcp" "wasi:sockets/tcp-create-socket"
+               "wasi:sockets/udp" "wasi:sockets/udp-create-socket" "wasi:sockets/ip-name-lookup"}
+   "http"    #{"wasi:http/incoming-handler" "wasi:http/types"}
+   "fetch"   #{"wasi:http/outgoing-handler" "wasi:http/types"}
+   "kv"      #{"wasi:keyvalue/store"}
+   "sql"     #{"vsx:host"}
+   "timer"   #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}
+   "opfs"    #{"wasi:filesystem/types"}
+   "idb"     #{"wasi:filesystem/types"}
+   "fs"      #{"wasi:filesystem/types" "wasi:filesystem/preopens"}
+   "random"  #{"wasi:random/random"}
+   "worker"  #{"vsx:host"}
+   "prove"   #{"vsx:host"}
+   "eval"    #{"vsx:eval"}
+   "threads" #{"vsx:threads"}})
+
+(def link-modules
+  "THE LINK's own module universe: imports of these are satisfied by sibling modules at link time and
+   prove no host capability. Enumerated from the shipped corpus (the kernel modules of
+   src/vs/kernel/wasm — kernel, eve, atom, alloc, hamt — the value modules string/list/vec, the env and
+   host modules of the linktools fixtures, and the fixtures' single-letter module names)."
+  #{"kernel" "eve" "atom" "alloc" "hamt" "string" "list" "vec" "host" "env" "sha256" "xxhash" "rb" "u" "r" "h" "k" "m"})
+
+;; ── the checker ─────────────────────────────────────────────────────────────────────────────────────
+
+(defn- strip-version
+  "a component interface name without its @version suffix"
+  [module]
+  (let [i (str/index-of module "@")] (if (nil? i) module (subs module 0 i))))
+
+(defn classify-import
+  "one import (module name, field name, kind byte) -> {:caps #{registry names} :class :capability|:link|:unknown}.
+   A capability row's :caps may be empty (fd_close proves nothing); :link proves nothing by construction."
+  [module name kind]
+  (cond
+    (= module "wasi_snapshot_preview1")
+    (if (contains? preview1-caps name)
+      {:caps (get preview1-caps name) :class :capability}
+      {:caps #{} :class :unknown})
+
+    (= module "vs.host")
+    (let [i (str/index-of name ".")
+          family (if (nil? i) name (subs name 0 i))]
+      (if (contains? frame-caps family)
+        {:caps (get frame-caps family) :class :capability}
+        {:caps #{} :class :unknown}))
+
+    (contains? cap/capabilities (strip-version module))
+    {:caps #{(strip-version module)} :class :capability}
+
+    (contains? link-modules module)
+    {:caps #{} :class :link}
+
+    :else
+    {:caps #{} :class :unknown}))
+
+(defn- import-row
+  "one of the reader's import entries, named: {:module :name :kind :class :caps}"
+  [s imp]
+  (let [module (subs s (first (:module imp)) (second (:module imp)))
+        name (subs s (first (:name imp)) (second (:name imp)))
+        c (classify-import module name (:kind imp))]
+    {:module module :name name :kind (:kind imp) :class (:class c) :caps (:caps c)}))
+
+(defn prove-module
+  "the bytes b (a binary or a byte string, as the reader takes) -> {:imports [import-row …] in section
+   order · :proven #{registry names} · :unknown [the :unknown rows]}. Refuses (the reader's ex-info) what
+   is not a module."
+  [b]
+  (let [m (wasm/parse b)
+        rows (mapv (fn [imp] (import-row (:bytes m) imp)) (:imports m))]
+    {:imports rows
+     :proven (into #{} (mapcat (fn [r] (:caps r)) rows))
+     :unknown (filterv (fn [r] (= :unknown (:class r))) rows)}))
+
+(defn prove-module!
+  "prove-module, refusing an unknown import: throws ex-info {:unknown [\"module/name\" …]} naming every
+   unknown import — the build-failure shape of §3.6 (unknown import = build failure)."
+  [b]
+  (let [p (prove-module b)]
+    (when (seq (:unknown p))
+      (throw (ex-info (str "unknown import(s): "
+                           (str/join ", " (map (fn [r] (str (:module r) "/" (:name r))) (:unknown p))))
+                      {:unknown (mapv (fn [r] (str (:module r) "/" (:name r))) (:unknown p))})))
+    p))

@@ -1,0 +1,317 @@
+(ns vs.toolchain.build-model
+  "vs.toolchain.build-model — the build model (Bazel build-out W1-A; IMPL-PLAN §3.1, §3.2):
+   the reader + schema validator for bazel.vs.edn, and the read/write for bazel.lock.edn.
+
+   bazel.vs.edn is the project's build description. Its top level is a CLOSED key set —
+   an unknown top-level key is an error, because a silently ignored key is a build that
+   does not mean what its author wrote. Validation (validate) throws ex-info whose
+   ex-data :type names the violation class:
+
+     :build-model/not-a-map           the top level is not a map
+     :build-model/unknown-key         a top-level key outside the §3.1 schema
+     :build-model/bad-version         :bazel/version missing or not 1
+     :build-model/bad-module          :module missing, not a map, or :name/:version not strings
+     :build-model/bad-deps            :deps not a map of known ecosystems to vectors of strings
+     :build-model/bad-sister          :sisters not a map, or an entry not a map carrying :runtime
+     :build-model/bad-cache           :cache not a map of :remote/:instance strings
+     :build-model/bad-paths           :paths not a vector of strings (§3.1 amendment: :paths IS
+                                      a known top-level key — W1-C's generator consumes it)
+     :build-model/bad-reload          :reload not a map of keyword policies
+     :build-model/bad-target          a :targets entry not a map carrying :label, or its
+                                      :deps not a sequence
+     :build-model/bad-label           a label string that does not parse (parse-label)
+     :build-model/bad-unit            :unit outside #{:ns :record :lib}
+     :build-model/bad-caps            :caps neither a set of strings nor a per-sister map
+                                      of sets of strings
+     :build-model/unknown-capability  a :caps name absent from vs.cap/capabilities — the
+                                      registry is the single vocabulary (§3.1)
+     :build-model/unresolved-dep      with {:labels …} supplied: a target :deps edge naming
+                                      a label outside the known (generated ∪ override) set
+     :build-model/bad-lock            a bazel.lock.edn that is not a map or carries a
+                                      top-level key outside §3.2 (read-lock)
+
+   bazel.lock.edn is the resolved companion (§3.2): {:resolved … :targets … :caps …
+   :generated-digest …}. Its canonical text comes from the minimal canonical printer
+   below (render-edn): map keys and set members sorted by their printed form, so
+   write → read → write is byte-identical.
+
+   SEAM (named, W1-A): render-edn is the MINIMAL canonical printer. The canonical EDN
+   encoding of record is W1-B's build-keys encoding (IMPL-PLAN §3.3); when that lands,
+   render-edn is replaced by it and the lockfile's byte layout may change once, at that
+   landing. Until then the contract is the round-trip: lock->text ∘ read-lock ∘
+   lock->text is the identity on text."
+  {:vs/lang true}
+  (:require [clojure.string :as str]
+            [vs.cap :as cap]
+            [vs.toolchain.sha256 :as sha]))
+
+;; ── errors ──────────────────────────────────────────────────────────────────────────────────
+
+(defn- fail
+  "Throw the violation as ex-info with the class in ex-data :type."
+  [type msg data]
+  (throw (ex-info (str "build-model: " msg) (assoc data :type type))))
+
+;; ── labels ──────────────────────────────────────────────────────────────────────────────────
+
+(def ^:private segment-re #"[A-Za-z0-9_.\-]+")
+
+(defn- valid-segment? [s]
+  (and (string? s) (not (empty? s)) (not= s ".") (not= s "..")
+       (boolean (re-matches segment-re s))))
+
+(defn parse-label
+  "Parse a Bazel label — [@repo]//package[:name] — into {:repo <string|nil>
+   :package <string> :name <string> :label <the input>}. A missing :name defaults
+   to the package's last segment. Anything outside the grammar is
+   :build-model/bad-label."
+  [s]
+  (when-not (string? s)
+    (fail :build-model/bad-label (str "label is not a string: " (pr-str s)) {:label s}))
+  (let [[repo rest]
+        (if (str/starts-with? s "@")
+          (let [i (str/index-of s "//")]
+            (when-not (and i (> i 1) (valid-segment? (subs s 1 i)))
+              (fail :build-model/bad-label (str "bad repository prefix in label: " s) {:label s}))
+            [(subs s 1 i) (subs s i)])
+          [nil s])]
+    (when-not (str/starts-with? rest "//")
+      (fail :build-model/bad-label (str "label does not start with //: " s) {:label s}))
+    (let [body (subs rest 2)
+          ci (str/index-of body ":")
+          pkg (if ci (subs body 0 ci) body)
+          name (if ci (subs body (inc ci)) nil)
+          segments (if (empty? pkg) [] (str/split pkg #"/"))]
+      (when-not (every? valid-segment? segments)
+        (fail :build-model/bad-label (str "bad package in label: " s) {:label s}))
+      (when (and ci (or (empty? name) (str/includes? name "/") (str/includes? name ":")))
+        (fail :build-model/bad-label (str "bad target name in label: " s) {:label s}))
+      (when (and (not ci) (empty? segments))
+        (fail :build-model/bad-label (str "label names no target: " s) {:label s}))
+      {:repo repo
+       :package pkg
+       :name (or name (last segments))
+       :label s})))
+
+(defn label?
+  "True when s parses as a label."
+  [s]
+  (try (parse-label s) true (catch Exception _ false)))
+
+;; ── the bazel.vs.edn schema (§3.1) ──────────────────────────────────────────────────────────
+
+(def known-keys
+  "The closed top-level key set of bazel.vs.edn (§3.1, with :paths per the W1-A ruling:
+   W1-C's landed generator consumes :paths, so the validator accepts it)."
+  #{:bazel/version :module :deps :sisters :targets :cache :reload :paths})
+
+(def units "The :unit granularity dial (§3.1, §3.3)." #{:ns :record :lib})
+
+(def ecosystems "The :deps ecosystems (§3.1)." #{:maven :pip :go :npm})
+
+(defn- check-cap-names
+  [names where]
+  (doseq [n names]
+    (when-not (contains? cap/capabilities n)
+      (fail :build-model/unknown-capability
+            (str "unknown capability " (pr-str n) " in " where
+                 " — the vs.cap registry is the single vocabulary")
+            {:capability n :where where}))))
+
+(defn- check-caps
+  "A :caps value is a flat set of registry names, or a per-sister map
+   {sister-kw #{name …}} (§3.1's per-sister budget maps)."
+  [caps where]
+  (cond
+    (set? caps)
+    (do (when-not (every? string? caps)
+          (fail :build-model/bad-caps (str ":caps in " where " is not a set of strings")
+                {:caps caps :where where}))
+        (check-cap-names caps where))
+
+    (map? caps)
+    (doseq [[sister names] caps]
+      (when-not (keyword? sister)
+        (fail :build-model/bad-caps (str ":caps in " where " is keyed by a non-keyword: "
+                                          (pr-str sister))
+              {:caps caps :where where}))
+      (when-not (and (set? names) (every? string? names))
+        (fail :build-model/bad-caps (str ":caps budget for " sister " in " where
+                                          " is not a set of strings")
+              {:caps caps :where where}))
+      (check-cap-names names (str where " " sister)))
+
+    :else
+    (fail :build-model/bad-caps (str ":caps in " where " is neither a set nor a per-sister map")
+          {:caps caps :where where})))
+
+(defn- check-target
+  [t labels]
+  (when-not (map? t)
+    (fail :build-model/bad-target (str "target override is not a map: " (pr-str t)) {:target t}))
+  (when-not (contains? t :label)
+    (fail :build-model/bad-target (str "target override carries no :label: " (pr-str t)) {:target t}))
+  (parse-label (:label t))
+  (when (and (contains? t :unit) (not (contains? units (:unit t))))
+    (fail :build-model/bad-unit (str ":unit of " (:label t) " is " (pr-str (:unit t))
+                                     " — expected one of :ns :record :lib")
+          {:target t :unit (:unit t)}))
+  (when (contains? t :caps)
+    (check-caps (:caps t) (str "target " (:label t))))
+  (when (contains? t :deps)
+    (when-not (sequential? (:deps t))
+      (fail :build-model/bad-target (str ":deps of " (:label t) " is not a sequence")
+            {:target t}))
+    (doseq [d (:deps t)]
+      (parse-label d)
+      (when (and labels (not (contains? labels d)))
+        (fail :build-model/unresolved-dep
+              (str "target " (:label t) " depends on " d
+                   ", which no generated or override target provides")
+              {:target t :dep d}))))
+  t)
+
+(defn validate
+  "Validate a parsed bazel.vs.edn against the §3.1 schema. Returns the config on
+   success; throws ex-info with a :build-model/* :type on the first violation.
+   Opts: {:labels #{<label string> …}} — when supplied, every target :deps edge
+   must name a label in the set (the generated ∪ override labels), else
+   :build-model/unresolved-dep."
+  ([config] (validate config {}))
+  ([config {:keys [labels]}]
+   (when-not (map? config)
+     (fail :build-model/not-a-map (str "bazel.vs.edn is not a map: " (pr-str config)) {:config config}))
+   (doseq [k (keys config)]
+     (when-not (contains? known-keys k)
+       (fail :build-model/unknown-key (str "unknown top-level key " k
+                                           " — the bazel.vs.edn schema is a closed key set")
+             {:key k})))
+   (when-not (= 1 (:bazel/version config))
+     (fail :build-model/bad-version (str ":bazel/version is " (pr-str (:bazel/version config))
+                                         " — this validator speaks version 1")
+           {:version (:bazel/version config)}))
+   (let [m (:module config)]
+     (when-not (and (map? m) (string? (:name m)) (not (empty? (:name m)))
+                    (string? (:version m)) (not (empty? (:version m))))
+       (fail :build-model/bad-module (str ":module must be {:name <string> :version <string>}: "
+                                          (pr-str m))
+             {:module m})))
+   (when (contains? config :deps)
+     (let [d (:deps config)]
+       (when-not (map? d)
+         (fail :build-model/bad-deps (str ":deps is not a map: " (pr-str d)) {:deps d}))
+       (doseq [[eco coords] d]
+         (when-not (contains? ecosystems eco)
+           (fail :build-model/bad-deps (str "unknown ecosystem " eco " in :deps") {:deps d :eco eco}))
+         (when-not (and (vector? coords) (every? string? coords))
+           (fail :build-model/bad-deps (str ":deps " eco " is not a vector of coordinate strings")
+                 {:deps d :eco eco})))))
+   (when (contains? config :sisters)
+     (let [ss (:sisters config)]
+       (when-not (map? ss)
+         (fail :build-model/bad-sister (str ":sisters is not a map: " (pr-str ss)) {:sisters ss}))
+       (doseq [[sister entry] ss]
+         (when-not (keyword? sister)
+           (fail :build-model/bad-sister (str "sister key is not a keyword: " (pr-str sister))
+                 {:sisters ss :sister sister}))
+         (when-not (and (map? entry) (some? (:runtime entry)))
+           (fail :build-model/bad-sister (str "sister " sister
+                                              " must be a map carrying :runtime: " (pr-str entry))
+                 {:sisters ss :sister sister})))))
+   (when (contains? config :cache)
+     (let [c (:cache config)]
+       (when-not (map? c)
+         (fail :build-model/bad-cache (str ":cache is not a map: " (pr-str c)) {:cache c}))
+       (doseq [k (keys c)]
+         (when-not (contains? #{:remote :instance} k)
+           (fail :build-model/bad-cache (str "unknown :cache key " k) {:cache c :key k})))
+       (when (and (contains? c :remote) (not (string? (:remote c))))
+         (fail :build-model/bad-cache ":cache :remote is not a string" {:cache c}))
+       (when (and (contains? c :instance) (not (string? (:instance c))))
+         (fail :build-model/bad-cache ":cache :instance is not a string" {:cache c}))))
+   (when (contains? config :paths)
+     (let [p (:paths config)]
+       (when-not (and (vector? p) (every? string? p))
+         (fail :build-model/bad-paths (str ":paths is not a vector of strings: " (pr-str p))
+               {:paths p}))))
+   (when (contains? config :reload)
+     (let [r (:reload config)]
+       (when-not (map? r)
+         (fail :build-model/bad-reload (str ":reload is not a map: " (pr-str r)) {:reload r}))
+       (doseq [[ns policy] r]
+         (when-not (keyword? policy)
+           (fail :build-model/bad-reload (str ":reload policy for " ns
+                                              " is not a keyword: " (pr-str policy))
+                 {:reload r :ns ns})))))
+   (when (contains? config :targets)
+     (let [ts (:targets config)]
+       (when-not (sequential? ts)
+         (fail :build-model/bad-target (str ":targets is not a sequence of overrides: " (pr-str ts))
+               {:targets ts}))
+       (doseq [t ts] (check-target t labels))))
+   config))
+
+(defn read-config
+  "Parse bazel.vs.edn text (one EDN map) and validate it. Opts as in validate."
+  ([text] (read-config text {}))
+  ([text opts] (validate (read-string text) opts)))
+
+;; ── bazel.lock.edn (§3.2) — the minimal canonical printer ───────────────────────────────────
+;; SEAM (W1-A): this printer is minimal until W1-B's build-keys canonical EDN
+;; encoding lands (§3.3); then it is replaced by that encoding. Its contract
+;; until then is determinism: the same data renders the same bytes in any
+;; process, so a lockfile round-trips byte-identically.
+
+(defn render-edn
+  "Canonical EDN text for data: map entries sorted by their key's printed form,
+   set members sorted by printed form, vectors in order, everything else pr-str."
+  [x]
+  (cond
+    (map? x)
+    (str "{"
+         (str/join " "
+                   (map (fn [e] (str (render-edn (key e)) " " (render-edn (val e))))
+                        (sort-by (fn [e] (pr-str (key e))) x)))
+         "}")
+
+    (set? x)
+    (str "#{" (str/join " " (map render-edn (sort-by pr-str x))) "}")
+
+    (sequential? x)
+    (str "[" (str/join " " (map render-edn x)) "]")
+
+    :else (pr-str x)))
+
+(def lock-keys "The top-level keys of bazel.lock.edn (§3.2)." #{:resolved :targets :caps :generated-digest})
+
+(def lock-header
+  ";; bazel.lock.edn — resolved pins and proven caps (IMPL-PLAN §3.2); generated by\n;; toolchain/build-lock.vs (vs.toolchain.build-model) — do not edit by hand.\n")
+
+(defn read-lock
+  "Parse bazel.lock.edn text into its data (one EDN map; the header comment is
+   skipped by the reader). Structural sanity only — byte truth is lock->text."
+  [text]
+  (let [lock (read-string text)]
+    (when-not (map? lock)
+      (fail :build-model/bad-lock (str "bazel.lock.edn is not a map: " (pr-str lock)) {:lock lock}))
+    (doseq [k (keys lock)]
+      (when-not (contains? lock-keys k)
+        (fail :build-model/bad-lock (str "unknown top-level key " k " in bazel.lock.edn") {:key k})))
+    lock))
+
+(defn lock->text
+  "The canonical file text for a lock map: the header plus render-edn."
+  [lock]
+  (str lock-header (render-edn lock) "\n"))
+
+(defn skeleton-lock
+  "The Wave-1 skeleton lock for a project whose census text is census-text:
+   :resolved and :targets empty (no ecosystem requests to resolve, no unit
+   digests before W1-B's build-keys), :caps the empty map — W4 owns the
+   Layer-2 proven sets that populate it (§3.2) — and :generated-digest the
+   sha256 of the census the skeleton was cut from."
+  [census-text]
+  {:resolved {}
+   :targets {}
+   :caps {}
+   :generated-digest (sha/hex census-text)})

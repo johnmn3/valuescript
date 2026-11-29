@@ -1,0 +1,31 @@
+vs-record 1
+name vs.toolchain.build-gen/require-libs-in
+source src/vs/toolchain/build_gen.vs
+span sha256:ee162575305931bc3417314c8262a888e7ac17f267804eefc3e4ea14d45d342a 1002
+module fn fn.wasm sha256:9faa8726ca30466df4e3ef7fdff7b0ef4464f0aa0b1dd995ec6aadfde19a6c8a 1687 kind=1
+module clo-63a1ff0565086a5e clo-63a1ff0565086a5e.wasm sha256:31f5c827e37e4834fe934306b0e903ba6b0ddc9c1623a247aa9a0980f74c0261 616 kind=1 cid=clo-63a1ff0565086a5e capc=1 argc=1
+leaf fn 0 "symbol?"
+leaf fn 1 "vector?"
+leaf fn 2 "empty?"
+leaf fn 3 "first"
+leaf fn 4 "\x02:reader-cond"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.toolchain.build-gen/require-libs-in"
+leaf fn 7 "make-fn-value"
+leaf fn 8 "drop"
+leaf fn 9 "take-nth"
+leaf fn 10 "mapcat"
+leaf fn 11 "count"
+leaf fn 12 "greater-than"
+leaf fn 13 "second"
+leaf fn 14 "keyword?"
+leaf fn 15 "clo-63a1ff0565086a5e"
+leaf fn 16 "rest"
+leaf clo-63a1ff0565086a5e 0 "symbol?"
+leaf clo-63a1ff0565086a5e 1 "first"
+leaf clo-63a1ff0565086a5e 2 "."
+leaf clo-63a1ff0565086a5e 3 "str"
+leaf clo-63a1ff0565086a5e 4 "symbol"
+leaf clo-63a1ff0565086a5e 5 "vector?"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

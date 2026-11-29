@@ -1,0 +1,15 @@
+vs-record 1
+name vs.toolchain.build-gen/feature->sister
+source src/vs/toolchain/build_gen.vs
+span sha256:51bf89092336b6f0d1b70e8162127e3265bd3ae9147d404af4721c61928a60d1 204
+module value value.wasm sha256:ab5fe7327ed161320698ae42a48cc53fafe631e9e861cbc8ddce0c010e513192 478 kind=2
+leaf value 0 "\x02:clj"
+leaf value 1 "\x02:cljs"
+leaf value 2 "\x02:vs"
+leaf value 3 "\x02:lpy"
+leaf value 4 "\x02:cljr"
+leaf value 5 "\x02:jank"
+leaf value 6 "\x02:default"
+leaf value 7 "zipmap"
+layout none
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

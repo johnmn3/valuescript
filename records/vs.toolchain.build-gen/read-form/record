@@ -1,0 +1,25 @@
+vs-record 1
+name vs.toolchain.build-gen/read-form
+source src/vs/toolchain/build_gen.vs
+span sha256:bb2db96174bb132d447b976b1c25921119584d593bd5d1a75532686b66ebf11b 1476
+module fn fn.wasm sha256:65f52b487ee5bc8fa79f049d7c26455c01893938bcae509e675db14ec9015bee 4426 kind=1
+leaf fn 0 "vs.toolchain.build-gen/skip-ws"
+leaf fn 1 "count"
+leaf fn 2 "charCodeAt"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.toolchain.build-gen/read-collection"
+leaf fn 5 "vs.toolchain.build-gen/read-string-literal"
+leaf fn 6 "vs.toolchain.build-gen/read-form"
+leaf fn 7 "nth"
+leaf fn 8 "less-than"
+leaf fn 9 "vs.toolchain.build-gen/read-token"
+leaf fn 10 "\\"
+leaf fn 11 "str"
+leaf fn 12 "vs.toolchain.build-gen/discard-marker"
+leaf fn 13 "lookup-value"
+leaf fn 14 "\x02:reader-cond"
+leaf fn 15 "vector?"
+leaf fn 16 "into"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
