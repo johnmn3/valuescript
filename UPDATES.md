@@ -21,3 +21,11 @@ Evidence: git fetch origin toby/bazel-plan → 5334ddf6b910b45c29213bf2386069028
 Next: write a design note for the graph atom, dirty-set and pruning, and the action plan and log per §3.4 steps 1–3, and commit it on claude/bazel-w2-engine off db4f8f98 (no Bazel runs). Path note: brief names src/vs/toolchain/build_engine.vs; plan §2.1 names src/vs/build_engine.vs (ns vs.build-engine) — scaffolding will follow the plan of record and bank the brief path as drift.
 Blocked: none
 QUESTION: answered — plan and brief are on toby/bazel-plan under docs/bazel-plan/ (IMPL-PLAN.md, briefs/W2-B.md). Base re-pin to db4f8f98 confirmed by README and the coordinator replies.
+
+## 1brc — 21:30 ET
+Lane: W2-B (engine B core) of the Bazel build-out in VS
+Gate: GATE (all of it, measured): test/vs/build_engine_test.vs green via vs test on the wasmtime leg, on synthetic graphs AND the miniature fixture's VS leg (fixtures per plan §4.2); pruning proven by test — edit a leaf form, the plan contains only its unit + true dependents, asserted exactly; DP-1 measurement filed with numbers. · not done
+Moved: claude/bazel-w2-engine @ bcc576a819d692a598cd0ed75afc1d1259f3e84f (verified with git ls-remote; equals local HEAD). One commit on db4f8f98: "W2-B: design note and scaffolding for the engine core" adding src/vs/build_engine.vs (+300) and test/vs/build_engine_test.vs (+118). Light prep only; tests not run.
+Evidence: git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w2-engine → bcc576a819d692a598cd0ed75afc1d1259f3e84f. git show --stat bcc576a819 → 2 files changed, 418 insertions(+). No REPORT.md in /workspace/jobs/bazel-vs-impl/lanes/engine/work or lane-w2b. Plan of record still on toby/bazel-plan @ 5334ddf6b910b45c29213bf23860690287ab87de (docs/bazel-plan/). No new Coordinator reply since the 21:25 ET entry.
+Next: scaffold the miniature fixture under test-fixtures/build/ (plan §4.2) on claude/bazel-w2-engine; leave the wasmtime vs-test run until Wave 1's gate is signaled green.
+Blocked: none
