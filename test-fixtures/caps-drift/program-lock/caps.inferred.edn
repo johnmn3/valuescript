@@ -1,0 +1,2 @@
+;; W4-D negative fixture (b2/c): the Layer-1 set (hand-stated) sees the socket; a program is not a compile error.
+{"//fx:prog" {:vs #{"wasi:cli/stdout" "wasi:sockets/tcp"}}}
