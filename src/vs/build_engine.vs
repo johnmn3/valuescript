@@ -84,7 +84,8 @@
    order, matching action-key's contract. The unit's own digest stays on the graph unit."
   {:vs/lang true}
   (:require [vs.toolchain.build-keys :as bk]
-            [vs.toolchain.build-model :as mdl]))
+            [vs.toolchain.build-model :as mdl]
+            [vs.toolchain.build-cas :as cas]))
 
 ;; ── graph ────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -535,20 +536,42 @@
   [st]
   (or (= st :hit) (= st :built)))
 
+(defn- cas-lookup
+  "the W2-A manifest for key in g's :cas, or nil when there is no CAS or the key misses"
+  [g key]
+  (let [t (:cas g)]
+    (when (and t key) (cas/get-manifest t key))))
+
+(defn- cas-record!
+  "g, after publishing a manifest for entry to g's :cas when present. The manifest is W1-B
+   action-key of the entry's :key-inputs (the same map plan-entry hashed). No-op without :cas."
+  [g entry]
+  (let [t (:cas g)]
+    (when t
+      ;; never over an existing manifest: this engine does not execute, so its {} outputs must not replace a real result
+      (cas/put-manifest! t (cas/manifest (:key-inputs entry) 0 nil {})))
+    g))
+
 (defn settle-action
-  "graph with one plan entry's outcome recorded. If :actions already holds a completed result
-   for the entry's :key, the log gets :hit at tier 1 (in-process :actions — the graph atom's
-   action table, §3.4). Otherwise the log gets :built at tier 2 and the key is stored; this
-   engine does not execute or install (W2-C) and does not write the CAS (W2-A). ms is told."
+  "graph with one plan entry's outcome recorded. Lookup order: a completed result in :actions
+   logs :hit at tier 1 (in-process, §3.4); else a manifest in g's :cas (a W2-A disk tier) logs
+   :hit at tier 2 (skipped for a key whose :actions state is :diverged); else the log gets :built at tier 2, the key
+   is stored in :actions, and a manifest is published to :cas when present and the key has none. This engine does not execute or install (W2-C).
+   ms is told."
   [g entry ms]
   (let [key   (:key entry)
         label (:label entry)
         prev  (get (:actions g) key)]
-    (if (and prev (completed-action? (:state prev)))
-      (append-log g label key 1 :hit ms)
-      (-> g
-          (append-log label key 2 :built ms)
-          (assoc-in [:actions key] {:state :built :tier 2 :label label :unit (:unit entry)})))))
+    (cond (and prev (completed-action? (:state prev)))
+          (append-log g label key 1 :hit ms)
+          ;; a :diverged result (settle-told) is a cached answer known wrong: re-execute, never a CAS hit
+          (cas-lookup g key)
+          (append-log g label key 2 :hit ms)
+          :else
+          (-> g
+              (append-log label key 2 :built ms)
+              (assoc-in [:actions key] {:state :built :tier 2 :label label :unit (:unit entry)})
+              (cas-record! entry)))))
 
 (defn settle-told
   "graph with one plan entry's outcome recorded as the EXECUTOR measured it (W2-C: the CAS lookup's tier, :hit,
