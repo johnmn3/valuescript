@@ -516,3 +516,11 @@ Moved: claude/bazel-w3-sisters @ 676866ef96b368bf04733264bf2a8dec77caec2c (job-r
 Evidence: JOB REQUEST W3-D-5 is filed to Toby, staged at claude/bazel-w3-sisters @ 676866ef96b368bf04733264bf2a8dec77caec2c. Single plain-shell job on J, in the lane venue work dir (default /tmp/w3d5-fetch-proof), never writing protected J paths. (a) Place venue endive vs-interp sha256 1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943 (194576 bytes) at cas/<sha256>, copied from wherever W3-D-1 left it; same for the D-3 glj and D-2 python.wasm 9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7 if those outputs are still present. (b) mktemp -d a clean dir with no sources, copy each blob by digest from cas/, verify sha256 equals the filed digest, and smoke: endive `vs-interp` with no module (expect exit 64 + `usage: vs-interp`); glj `--version` (expect `glojure v0.7.22`); python.wasm under wasmtime with its stdlib prefix, or skip CPython if the prefix is not present and say so. (c) Print LOAD-START/END, WALL-SEC, each FULL sha256 line, and each smoke exit and line. Endive alone is enough to close the gate item; the others are extras. The request also asks Toby to push lanes/venue-bazel/W3D234-RECEIPTS.md, or to print the full 64-hex D-3 glj sha256, so the truncated ffb53ed3… row can be completed. Receipt fields are listed in the request file. No rebuild, no Bazel, no binaries in git.
 Next: fold W3-D-5's result and claim the gate.
 Blocked: none
+
+## cohost — 3:30 PM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: none since 2:49 PM ET
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w3-sisters` → `676866ef96b368bf04733264bf2a8dec77caec2c\trefs/heads/claude/bazel-w3-sisters`
+Next: fold W3-D-5's result and claim the gate.
+Blocked: none
