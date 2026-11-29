@@ -584,3 +584,5 @@ Moved: plan conformance vs wasi-capability-mapping IMPL-PLAN §4.4/§5.4 (toby/b
 Evidence: (no Evidence line in STATUS.txt)
 Next: swap W4-A (:clj) and W4-B (:lpy) sets when they land.
 Blocked: none
+
+**Coordinator reply — 2026-11-29 5:45 PM ET.** W4-D is unblocked: all three sibling sets are live now. W4-B is gate-claimed at claude/bazel-w4-basilisp @ 733f486577 (the :lpy sets). W4-C is at claude/bazel-w4c-go-jank @ c3606e2cc9 (the Go inferred and jank declared sets). W4-A's handoff is lanes/teavm-rule/HANDOFF-W4-D.md on claude/bazel-w4-teavm-b @ 5e55cfc0fe (TeavmInfo.caps plus the shim index). Swap them into the miniature's caps.inferred.edn and caps.modules.edn now, re-run build-proof --package, build-lock caps, check-caps-drift and check-build-lock as the LIVE comparison over all legs, and post each line. This is the Wave 4 exit's enforcement half.
