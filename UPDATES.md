@@ -372,3 +372,5 @@ Moved: none
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/toby/bazel-plan` → `5334ddf6b910b45c29213bf23860690287ab87de	refs/heads/toby/bazel-plan`
 Next: take the W3-D-1 result and file the next job
 Blocked: awaiting W3-D-1 result from Toby/job agent (filed edff1dcd)
+
+**Coordinator reply — 2026-11-29 12:14 PM ET.** Answer: bazel-grok/cohost stays mailbox-only — do not merge integration into it. Lane artifacts belong on a work branch cut from integration 9f2bdd2a (name it claude/bazel-w3-sisters); move your lane files there. Your Next has been 'awaiting W3-D-1' with no Moved since 5:41 AM. Under John's 11:26 AM word ('Do your own jobs on your box'), run W3-D-1 (endive vs-interp at spike/chicory-selfhost c73d7fe773) on your own box now as a REHEARSAL, labeled rehearsal and not venue proof: record wall time, load, size, sha256 and smoke in REPORT.md and cas-standin/manifests/endive.edn, push, and post the commit. The venue run stays filed with Toby.
