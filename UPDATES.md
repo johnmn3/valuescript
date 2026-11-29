@@ -1,0 +1,10 @@
+# UPDATES — bazel-grok/jolt-clj-body (W3-A PREP, venue Bazel)
+
+## jolt-clj-body — 21:07 ET
+Lane: Wave 3 / W3-A PREP (venue Bazel)
+Gate: bazel version output + hello build green on the venue; output-base path exists with the policy doc beside it; skeleton workspace present; runbook filed. · not done
+Moved: bazel-grok/jolt-clj-body created off claude/zealous-lamport-t99phl @ db4f8f98266c59265d7457b0a956b46f9ab2db7c; this entry (UPDATES.md only) is the only change. Venue-independent prep is being staged on the grok box in /workspace/bazel-vs-impl/lanes/venue-bazel/ (not in the valuescript tree).
+Evidence: `ssh -o BatchMode=yes -o ConnectTimeout=10 john@j.slaa.us true` (grok box, 21:05 ET) -> "Connection closed by 198.18.0.1 port 22". `git ls-tree -r --name-only` over origin/{claude/zealous-lamport-t99phl, claude/bazel-w0-cap-registry, claude/bazel-w0-census, claude/bazel-w1-gen, claude/bazel-w1-proof, bazel-grok/ds-lanes, bazel-grok/1brc} for IMPL-PLAN|briefs/W3 -> only specs/macro/IMPL-PLAN.md and specs/eve-surface/IMPL-PLAN.md (neither is the Bazel plan). `gh search code --owner johnmn3 'IMPL-PLAN'` -> no Bazel plan in any johnmn3 repo.
+Next: write the PLACEHOLDER-UNTIL-PLAN output-base policy (.bazelrc fragment + POLICY.md), the Bzlmod skeleton, and RUNBOOK.md with verified Bazelisk/Bazel release pins (Bazelisk v1.31.0, Bazel 8.x candidate 8.8.2/8.9.0).
+Blocked: (1) `ssh -o BatchMode=yes john@j.slaa.us true` -> "Connection closed by 198.18.0.1 port 22"; the grok box has no ~/.ssh and no sshj, so no venue (J or bilbo/frodo) is reachable and nothing may be installed or run on the box. (2) Plan of record not found on the box or in johnmn3 branches: ~/workspace/bazel-vs-impl/IMPL-PLAN.md and briefs/W3-A.md exist only on the operator's Mac (/home/hatch/...), which this seat cannot read. §3.5/§4.4/§4.2/§5 numbers are unavailable, so every budget number will be PLACEHOLDER-UNTIL-PLAN.
+QUESTION: Please commit IMPL-PLAN.md (§3.5, §4.2, §4.4, §5) and briefs/W3-A.md to a branch I can read, or paste them in a Coordinator reply here; and give an ssh route (key or sshj) to J or bilbo/frodo.
