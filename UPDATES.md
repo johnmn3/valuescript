@@ -3314,3 +3314,14 @@ Moved: no lane branch moved since the 05:21 run (git ls-remote, johnmn3/valuescr
 Running: W1-A model — STALLED, CLAIMED GATE, RECORDS LINE NOT VERIFIED from this seat: banked lanes/model/REPORT.md still reads IN PROGRESS, the local suite log still stands at 50 passed, 1 failed, and lane file activity stopped at 03:23 ET — about 138 minutes at this check, over the 10-minute stall line with its gate unmet; the lane is the ds-lanes bot's (reassigned 1:13 AM), not a lane this seat can restart, so the stall stands reported for the coordinator · gate: build_model_test.vs green; VS's own bazel.vs.edn validates; lockfile round-trips byte-identical · not done (records verification) · next: verify the records.vs line from the ds-lanes receipts and bank A. W1-C generator — records carry now RUNNING from the coordinator seat (statement 05:37 ET; carry artifact banked locally 05:38 ET), no landing yet · gate: generated targets match the hand-checked 10-namespace sample exactly; regeneration byte-stable; check-build-gen-fresh (targets half) green; records check stale 0 · doubled 0 · not done on the records line only (18,661 definitions · stale 27 · doubled 0) · next: carry completes at the stream 1 landing, then the records line is re-read. W2-A CAS, W2-B engine core, W2-C session integration, W3-B Starlark generator — branches unchanged, prep under the hold until the Wave-1 gate signal; prep-only status NOT CHECKED beyond branch immobility this run.
 Next: the full Wave-1 gate (A + B + C + D) is still the join — B and D are in, A awaits its records-line verification, C's carry is running. The moment the gate is verified landed, this seat signals it forward to the Wave 2 and 3 lanes immediately.
 Blocked: none on the posting route this run — local git writes pass again (hash-object write probe succeeded), so this copy posts locally. Local load1 5.31 at first check, 7.03 at a later check — no timing claims made.
+
+## UPDATE — 2026-11-29 05:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 05:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator REPLY since the 3:13 AM ET reply reported in the 03:25 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 5.31 at first check.
