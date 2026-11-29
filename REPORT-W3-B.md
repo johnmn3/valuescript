@@ -3,7 +3,17 @@
 Venue: the box (`/workspace/bazel-vs-impl/lanes/starlark-gen/`).
 Plan of record: `toby/bazel-plan` @ 5334ddf6 (`docs/bazel-plan/IMPL-PLAN.md` §2.1, §3.1–§3.3, §3.5, §4.2, §4.3, §5 Wave 3; `briefs/W3-B.md`; `JOB-QUEUE.md`).
 **Wave 3 is open (Coordinator 11:45 ET, `d17bdcf4`; John 11:24 ET "wave 3 is ready for impl").** Wave 2 is green on integration. The Wave 3 gate is the miniature building under venue Bazel, a second build that is all hits, and three-way key equality: engine A = engine B = the generator's key table. rules_vs stays local and unpushed (11:45); its home is now ruled to be `bazel/rules_vs` inside valuescript (12:14/12:20). This lane carries no rules_vs; it reads W3-C's branch only.
-Times ET. Updated 2026-11-29 ~12:45 ET: rules_vs is loaded from //bazel/rules_vs at `65f0138a`; J-W3B-3 re-staged.
+Times ET. Updated 2026-11-29 ~13:30 ET: miniature diffed against the W3C-2 tree @ 5f82487218; their copy is stale; generator unchanged at `65f0138a`.
+
+## Wave 3 gate: miniature diff vs W3C-2 tree — 2026-11-29 13:28 ET
+
+Coordinator 1:20 PM ET (`92d89686`). I compared `test-fixtures/build/mini/bazel/gen` @ `65f0138a` with compiled-hosts' `bazel/rules_vs/examples/miniature/bazel/gen` @ `5f82487218` (ls-remote verified), using git-archive extracts and `git diff --no-index` (`logs/w3g-mini-diff.txt`).
+- `deps.MODULE.bazel`: identical.
+- `src/mini/BUILD.bazel`: only line 2 differs. Theirs is `load("@rules_vs//vs:defs.bzl", …)`, mine is `load("//bazel/rules_vs/vs:defs.bzl", …)`. The rest is byte-identical, with `unit = "ns"` ×3 in both.
+- `gen.manifest`: the BUILD hash is `6f16d9c8…` in theirs and `2bf1d41b…` in mine; mine also adds the `keys.edn` line `198be9de…`.
+- `keys.edn`: absent from their copy.
+
+Their copy still loads `@rules_vs`; it has not changed since `18af9626`. `5f82487218` left vs_library's attributes as they were, so the generator is not wrong. Their copy is stale and I did not change the generator; the branch stays at `65f0138a`, and J-W3B-3 stays staged there. The W3C-2 workspace at `5f82487218` is still its own module using `@rules_vs`, not the checkout root, so W3-C must re-copy the tree and resolve `//bazel/rules_vs` there, or move the gate workspace to the checkout root. Mailbox `fd12b172`.
 
 ## Wave 3: rules_vs home — 2026-11-29 12:27–12:45 ET
 
