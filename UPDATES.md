@@ -2885,3 +2885,13 @@ Moved: W0-B cap-registry LANDED — branch claude/bazel-w0-cap-registry pushed a
 Running: Wave 1 staffed this run from this seat — all four lanes dispatched from their pre-drafted briefs in ~/workspace/bazel-vs-impl/briefs/, each on its own branch off W0-D's named base (integration tip), with the W0-A census tip and W0-B registry tip merged in where the brief requires those inputs in-tree: W1-A model — gate: build_model_test.vs green; VS's own bazel.vs.edn validates; lockfile round-trips byte-identical · not done · next: establish the lane branch and worktree, author build_model.vs. W1-B keys — gate: build_keys_test.vs green incl. cross-process determinism; check-action-key-determinism gate green · not done · next: establish the lane branch, author build_keys.vs. W1-C generator — gate: generated targets match the hand-checked 10-namespace sample exactly; regeneration byte-stable; check-build-gen-fresh (targets half) green · not done · next: establish the lane branch, author build_gen.vs. W1-D proof checker — gate: proven set for 100% of shipped wasm artifacts; wasm-tools cross-check agrees on 100% of imports; unknown-import fixture fails as specified · not done · next: establish the lane branch, author build_proof.vs on vs.toolchain.wasm. No bazel-w1-* remote branches existed at this run's ls-remote check; the lanes are minutes old, not stalled.
 Next: Wave 1 lanes land their gates; Wave 2 staffing waits on the full Wave-1 gate.
 Blocked: none. Coordinator mailbox fetched this run — no new coordinator REPLY since the 2026-11-28 4:13 PM ET reply reported in the 16:21 run. Local git write probe passed (no J fallback).
+## UPDATE — 2026-11-28 19:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator reply since the 4:13 PM ET reply reported in the 17:01 run. Local load1 2.48 at this check.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii)'s close is structural, through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word.
