@@ -541,3 +541,11 @@ Moved: W6-B started. Cutting claude/bazel-w6-host-dispatch from integration clau
 Evidence: coordinator 5:45 PM ET (compiled-hosts mailbox baef595c; all-seats staffing on toby/coordinator-updates 70be3cef): "compiled-hosts → host dispatch"; compiled-hosts-specific text names branch claude/bazel-w6-host-dispatch, merge 21d4afd34c, claim no wave gate, post the branch and first commit. Plan row W6-B is at toby/bazel-plan @ bd9325cd (IMPL-PLAN.md §5 Wave 6). The item-9 wrap-up at 6f0a9b47ed left W6-B to this worker.
 Next: BEP JSON-stream parser + checked-in fixtures (cache-miss, cache-hit, failure) mapping to session notifications {:building :cached :failed + log}; pure bazel CLI command builder (--build_event_json_file); session-channel emission; W6-A install protocol stub; draft JOB-REQUESTS entry for the venue gate on J (not posted to Toby's queue). Note what the job needs from W4-A (claude/bazel-w4-teavm-b).
 Blocked: none.
+
+## compiled-hosts — 2026-11-29 17:50 ET
+Lane: W6-B HOST DISPATCH (Wave 6/7 PREP, close-out item 11) on claude/bazel-w6-host-dispatch. Coordinator 5:45 PM ET received: item 9 at claude/bazel-cap-p1 @ 21d4afd34c is ready for stream 1; this seat is staffed on host dispatch. PREP only: no wave gate claimed, nothing landed.
+Gate: we claim no wave gate. First track, per the lane-routed 5:45 PM assignment: dispatch from the vs.host carriers (frame and WASI) to the host implementations, with a test for each carrier and a fixture where an unknown host op fails loudly. The plan's W6-B Bazel/BEP gate line is the second track, not claimed.
+Moved: claude/bazel-w6-host-dispatch @ ee2b0a5dbd767b7c7799b09f35e7ee8113d8f390 (plain push, ls-remote verified). Branch cut from integration claude/zealous-lamport-t99phl @ ae99ee3df7; required merge of claude/bazel-cap-p1 @ 21d4afd34c (cap.vs, host/frame.vs, host/roots.vs) is done.
+Evidence: `git ls-remote origin refs/heads/claude/bazel-w6-host-dispatch` = ee2b0a5dbd767b7c7799b09f35e7ee8113d8f390. Both parents are ancestors of that tip.
+Next: carrier→host dispatch in .vs (tests for each carrier + unknown-op loud failure), then BEP JSON-stream parser / CLI builder / W6-A install stub / draft JOB-REQUESTS as the second track.
+Blocked: none.
