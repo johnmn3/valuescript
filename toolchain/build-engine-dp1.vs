@@ -245,8 +245,9 @@
      [64 (into (into core an) mac)]]))
 
 (defn run-dp1-inc
-  "load the records var-graph once, full-derive once (both one-time, printed separately), then measure
-   apply-var-edit for realistic batches of 1, 4, 16, 64 changed defs. Each row is the edit cost only."
+  "load the records var-graph once, derive-unit-graph once, index-unit-graph once (all one-time,
+   printed separately), then measure apply-var-edit for realistic batches of 1, 4, 16, 64 changed
+   defs. Each row is the edit cost only; it does not include load, derive, or index."
   [root]
   (let [t0 (System/currentTimeMillis)
         vg (records-var-graph root)
@@ -254,21 +255,73 @@
         names (sort (keys vg))
         t2 (System/currentTimeMillis)
         g0 (eng/derive-unit-graph vg)
-        t3 (System/currentTimeMillis)]
+        t3 (System/currentTimeMillis)
+        gx (eng/index-unit-graph g0)
+        t4 (System/currentTimeMillis)]
     (println (str "one_time	load_ms=" (- t1 t0) "	derive_ms=" (- t3 t2)
-                  "	defs=" (count vg) "	units=" (count (:units g0))
+                  "	index_ms=" (- t4 t3)
+                  "	defs=" (count vg) "	units=" (count (:units gx))
                   "	load1=" (load1) "	root=" root))
     (println "batch_size	cost_ms	load1	defs")
     (doseq [[k picked] (inc-batches names)]
       (let [put (into {} (map (fn [v] [v (flipped-deps vg v)]) picked))
             l1  (load1)
             s0  (System/currentTimeMillis)
-            gi  (eng/apply-var-edit g0 put)
+            gi  (eng/apply-var-edit gx put)
             s1  (System/currentTimeMillis)]
         (println (str k "	" (- s1 s0) "	" l1 "	" (join-names picked)))
         ;; keep gi referenced so the edit is not DCE'd; a cheap sanity on unit count
         (when (nil? (:units gi))
           (throw (ex-info "dp1-inc: apply-var-edit returned no units" {:k k})))))))
 
-;; this run: incremental edits on the real records graph (full-derive table already filed)
+(defn- derive-shape
+  "the 2b518b derive-unit-graph: units and edges only, no :vars / :members / :referrers / :edge-n"
+  [var-graph]
+  (let [vars (keys var-graph)
+        g0   (reduce (fn [g v] (eng/add-unit g (eng/ns-of v) :ns)) (eng/empty-graph) vars)]
+    (reduce (fn [g v]
+              (let [src (eng/ns-of v)]
+                (reduce (fn [g w]
+                          (let [dst (eng/ns-of w)]
+                            (if (= src dst) g (eng/add-dep g src dst))))
+                        g
+                        (or (get var-graph v) #{}))))
+            g0
+            vars)))
+
+(defn- timed
+  "run f, print label / cost_ms / load1, return f's value"
+  [label f]
+  (let [l1 (load1)
+        t0 (System/currentTimeMillis)
+        v  (f)
+        t1 (System/currentTimeMillis)]
+    (println (str label "	" (- t1 t0) "	" l1))
+    v))
+
+(defn run-dp1-explain
+  "time derive-unit-graph against the 2b518b shape-only algorithm, then index-unit-graph, twice."
+  [root]
+  (let [t0 (System/currentTimeMillis)
+        vg (records-var-graph root)
+        t1 (System/currentTimeMillis)]
+    (println (str "one_time	load_ms=" (- t1 t0) "	defs=" (count vg)
+                  "	edges=" (reduce (fn [n [_ d]] (+ n (count d))) 0 vg)
+                  "	load1=" (load1) "	root=" root))
+    (println "phase	cost_ms	load1")
+    (let [g-cur1 (timed "derive-unit-graph-1" (fn [] (eng/derive-unit-graph vg)))
+          g-shp1 (timed "derive-shape-2b518b-1" (fn [] (derive-shape vg)))
+          g-idx1 (timed "index-unit-graph-1" (fn [] (eng/index-unit-graph g-cur1)))
+          g-cur2 (timed "derive-unit-graph-2" (fn [] (eng/derive-unit-graph vg)))
+          g-shp2 (timed "derive-shape-2b518b-2" (fn [] (derive-shape vg)))
+          g-idx2 (timed "index-unit-graph-2" (fn [] (eng/index-unit-graph g-cur2)))]
+      (println (str "units_derive=" (count (:units g-cur1))
+                    "	units_shape=" (count (:units g-shp1))
+                    "	edge_n_derive=" (if (nil? (:edge-n g-cur1)) "no" "yes")
+                    "	edge_n_indexed=" (if (nil? (:edge-n g-idx1)) "no" "yes")
+                    "	units_derive2=" (count (:units g-cur2))
+                    "	units_shape2=" (count (:units g-shp2))
+                    "	edge_n_indexed2=" (if (nil? (:edge-n g-idx2)) "no" "yes"))))))
+
+;; default: incremental edits with derive and index timed separately
 (run-dp1-inc "records")

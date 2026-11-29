@@ -233,8 +233,9 @@
 (defn derive-unit-graph
   "a fresh graph of :ns units derived from var-graph, a map of var-id → #{var-id} of references.
    Vars in the same namespace share one unit (the namespace). A reference that crosses namespaces becomes a
-   unit edge. The graph also stores :vars, :members and :referrers so apply-var-edit can update it
-   incrementally without a full re-derive."
+   unit edge. The graph stores :vars so apply-var-edit can update it incrementally. Edit indexes
+   (:members, :referrers, :edge-n) are not built here — call index-unit-graph, or apply-var-edit
+   which indexes if needed, so a full derive stays the shape-only cost."
   [var-graph]
   (let [vars (keys var-graph)
         g0   (reduce (fn [g v] (add-unit g (ns-of v) :ns)) (empty-graph) vars)
@@ -246,10 +247,21 @@
                                  g
                                  (or (get var-graph v) #{}))))
                      g0
-                     vars)
-        mem  (members-index var-graph)]
-    (assoc g1 :vars var-graph :members mem :referrers (referrers-index var-graph)
-           :edge-n (edge-n-of var-graph))))
+                     vars)]
+    (assoc g1 :vars var-graph)))
+
+(defn index-unit-graph
+  "g with :members, :referrers and :edge-n for apply-var-edit. Idempotent when they are already present.
+   Reads :vars (or an empty map). This is the one-time cost of preparing a derived graph for incremental edits;
+   it is not part of derive-unit-graph."
+  [g]
+  (if (and (:vars g) (:members g) (:referrers g) (:edge-n g))
+    g
+    (let [vg (or (:vars g) {})]
+      (assoc g :vars vg
+             :members (members-index vg)
+             :referrers (referrers-index vg)
+             :edge-n (edge-n-of vg)))))
 
 (defn unit-shape
   "the unit-level shape of g, for exact comparison: unit ids, :deps and :dependents, empty sets dropped"
@@ -371,12 +383,14 @@
   "unit graph g after applying put, a map of var-id → new dep set, or nil to remove that var.
    Only the put vars' outgoing unit-edge counts are adjusted (and empty units dropped). The
    unit-level result equals derive-unit-graph of the updated :vars. g may be empty (all adds)
-   or a graph previously returned by derive-unit-graph or apply-var-edit."
+   or a graph previously returned by derive-unit-graph or apply-var-edit. Missing edit indexes
+   are built once via index-unit-graph."
   [g put]
-  (let [vars0 (or (:vars g) {})
-        mem0  (or (:members g) (members-index vars0))
-        ref0  (or (:referrers g) (referrers-index vars0))
-        en0   (or (:edge-n g) (edge-n-of vars0))
+  (let [g     (index-unit-graph g)
+        vars0 (or (:vars g) {})
+        mem0  (or (:members g) {})
+        ref0  (or (:referrers g) {})
+        en0   (or (:edge-n g) {})
         [vars1 mem1 ref1] (reduce
                            (fn [[vs mem ref] v]
                              (let [neu (get put v)
