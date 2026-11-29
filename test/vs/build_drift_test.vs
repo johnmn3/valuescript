@@ -201,3 +201,35 @@
       (is (some? (model/check-analysis-budgets! config {"//fx:bareprog" {:glojure #{"wasi:sockets/tcp"}}}))))
     (testing "default kind is :library"
       (is (= :library (model/target-kind config "//fx:bare"))))))
+
+;; ── shared-runtime legs (W4-B :lpy, 17:33 ET): ceiling = the runtime's import proof, drift on the observed set ──
+
+(deftest shared-runtime-leg-packages-its-observed-set
+  (let [rt (fixture "hello.wasm")
+        observed #{"wasi:filesystem/types" "wasi:io/streams" "wasi:clocks/wall-clock"}
+        inferred (conj observed "wasi:filesystem/preopens" "wasi:clocks/monotonic-clock")]
+    (testing "observed ⊆ inferred: the observed set ships; the runtime's reach past inferred is recorded"
+      (let [r (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes rt :observed observed
+                                        :inferred inferred :budget inferred})]
+        (is (= observed (:proven r)))
+        (is (= ["wasi:clocks/monotonic-clock" "wasi:filesystem/preopens"] (:headroom r)))
+        (is (= hello-proven (:ceiling r)))
+        (is (= (vec (sort (filter (fn [c] (not (contains? inferred c))) hello-proven))) (:runtime-excess r)))))
+    (testing "an observed capability outside inferred is drift, naming the runtime import that reaches it"
+      (let [e (thrown (fn [] (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes rt
+                                                        :observed (conj observed "wasi:cli/stdout")
+                                                        :inferred inferred})))]
+        (is (= :build-proof/drift (:type (ex-data e))))
+        (is (= "wasi:cli/stdout" (:capability (ex-data e))))
+        (is (str/starts-with? (:import (ex-data e)) "wasi_snapshot_preview1/"))))
+    (testing "an observation the runtime cannot import is refused: it is not of this runtime"
+      (let [e (thrown (fn [] (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes rt
+                                                        :observed (conj observed "wasi:sockets/tcp")
+                                                        :inferred (conj inferred "wasi:sockets/tcp")})))]
+        (is (= :build-proof/observed-outside-runtime (:type (ex-data e))))
+        (is (= "wasi:sockets/tcp" (:capability (ex-data e))))))
+    (testing "a library's budget is re-checked on the observed set"
+      (is (= :build-proof/over-budget
+             (:type (ex-data (thrown (fn [] (proof/package-unit-leg! {:label "//:mini_paths" :leg :lpy :runtime-bytes rt
+                                                                       :observed observed :inferred inferred
+                                                                       :budget #{"wasi:io/streams"}}))))))))))

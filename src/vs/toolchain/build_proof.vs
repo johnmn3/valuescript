@@ -266,3 +266,43 @@
         d (check-drift! label leg p inferred)]
     (when-not (= kind :program) (check-budget! label leg p budget))
     {:proven (:proven p) :headroom (:headroom d) :imports (count (:imports p))}))
+
+(defn unit-proof
+  "a shared-runtime leg's proof: the runtime's import proof c (prove-module) and the unit's observed set ->
+   {:proven observed :imports [the runtime's import rows, each narrowed to the observed capabilities it reaches]
+    :ceiling (:proven c) :outside [observed names the runtime cannot import, sorted] :unknown (:unknown c)}"
+  [c observed]
+  (let [obs (set observed)]
+    {:proven obs
+     :imports (vec (keep (fn [r] (let [cs (into #{} (filter (fn [x] (contains? obs x)) (:caps r)))]
+                                   (when (seq cs) (assoc r :caps cs))))
+                         (:imports c)))
+     :ceiling (:proven c)
+     :outside (vec (sort (filter (fn [x] (not (contains? (:proven c) x))) obs)))
+     :unknown (:unknown c)}))
+
+(defn package-unit-leg!
+  "THE PACKAGING STEP for a SHARED-RUNTIME leg (W4-D, live :lpy from W4-B): the compiled unit (a hash-based
+   .pyc / .lpyc) is not a wasm module, it runs on the sister's shared runtime (python.wasm). Two Layer-2
+   inputs, both required:
+     · runtime-bytes — the runtime module; its import proof is the CEILING (all the unit can ever reach)
+     · observed      — the unit's observed set from the sister's prover (W4-B: WASI trace minus the
+                       interpreter baseline, clock/fd refined) — the W4-B §3.6 reading, adopted provisionally
+   observed ⊄ ceiling refuses (:build-proof/observed-outside-runtime: the observation is not of this runtime).
+   The drift rule and the library budget re-check then apply to the observed set, naming the runtime imports
+   that reach each capability. Answers {:proven observed :headroom […] :imports n :ceiling #{…}
+   :runtime-excess […]}, runtime-excess = ceiling − inferred: what the runtime can reach that the unit's
+   inferred set does not grant (recorded, not failed — the open §3.6 question for shared-runtime legs)."
+  [{:keys [label leg runtime-bytes observed inferred budget kind]}]
+  (let [c (prove-module! runtime-bytes)
+        p (unit-proof c observed)
+        outside (:outside p)]
+    (when (seq outside)
+      (throw (ex-info (str "shared runtime: " label " leg " leg " observes " (str/join ", " outside)
+                           " which its runtime module cannot import — the observation is not of this runtime")
+                      {:type :build-proof/observed-outside-runtime :label label :leg leg
+                       :capability (first outside) :extra outside})))
+    (let [d (check-drift! label leg p inferred)]
+      (when-not (= kind :program) (check-budget! label leg p budget))
+      {:proven (:proven p) :headroom (:headroom d) :imports (count (:imports c)) :ceiling (:ceiling p)
+       :runtime-excess (vec (sort (filter (fn [x] (not (contains? (set inferred) x))) (:ceiling p))))})))

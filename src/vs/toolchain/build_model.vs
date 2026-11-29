@@ -477,7 +477,7 @@
    strings, empty on PASS. Checks: (1) the lock is the canonical text of its own data; (2) against sources:
    :generated-digest is the sha256 of build/census.edn, else of bazel.vs.edn; (3) against the manifest:
    :caps equals the manifest's proven sets leg for leg, and each manifest module still has its recorded
-   digest; (4) every :caps name is a registry name; (5) D2 program gate: no program leg's :caps widens past
+   digest (a shared-runtime leg: its :runtime module); (4) every :caps name is a registry name; (5) D2 program gate: no program leg's :caps widens past
    its declared budget (each problem names the capability)."
   [{:keys [lock-text config-text census-text manifest-text module-digests]}]
   (if (nil? lock-text)
@@ -501,9 +501,9 @@
                 (lock-manifest-problems lock manifest))
            (for [[label legs] (sort-by key manifest)
                  [leg row] (by-str legs)
-                 :let [have (get module-digests (:module row) ::absent)]
+                 :let [mod (or (:module row) (:runtime row)) have (get module-digests mod ::absent)]
                  :when (and (not= have ::absent) (some? have) (not= have (:digest row)))]
-             (str "module " (:module row) " of " label " " leg " has digest " have
+             (str "module " mod " of " label " " leg " has digest " have
                   ", the manifest recorded " (:digest row) " — re-run build-proof --package"))))
         (map (fn [p] (str (if (= :program-over-budget (:problem p))
                             (str "D2 program gate: " (:label p) " leg " (:leg p) " :caps widens past its declared budget with " (:capability p))

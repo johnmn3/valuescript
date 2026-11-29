@@ -172,7 +172,9 @@
 ;; <root>/bazel.vs.edn       the project's build description: per-target :caps budgets and :kind
 ;; <root>/caps.inferred.edn  Layer-1 inferred sets, {label {sister #{name …}}} — the taggers' output
 ;;                           (the jank leg carries none: its inferred slot is its DECLARED budget)
-;; <root>/caps.modules.edn   the built leg modules, {label {sister "path/relative/to/root.wasm"}}
+;; <root>/caps.modules.edn   the built leg modules, {label {sister "path/relative/to/root.wasm"}}; a
+;;                           shared-runtime leg (lpy) names {:runtime "<runtime.wasm>" :observed "<edn>"}
+;;                           instead (build_proof/package-unit-leg!: ceiling + observed set)
 ;; -> <root>/caps.proof.edn  {label {sister {:proven #{…} :inferred #{…} :headroom #{…} :budget #{…}|nil
 ;;                           :kind … :module "…" :digest "<sha256>" :imports n}}}, canonical EDN. Written
 ;;                           only when every leg passed; this is the manifest build-lock caps reads.
@@ -206,18 +208,33 @@
     (let [manifest
           (reduce
            (fn [m [label leg]]
-             (let [rel (get-in modules [label leg])
-                   bytes (read-bytes (str root "/" rel))
-                   _ (when (nil? bytes) (throw (ex-info (str "cannot read module " rel " of " label " leg " leg) {:label label :leg leg})))
+             (let [entry (get-in modules [label leg])
                    inf (leg-inferred config inferred label leg)
                    _ (when (nil? inf) (throw (ex-info (str "no inferred set for " label " leg " leg " in caps.inferred.edn") {:label label :leg leg})))
                    budget (model/leg-budget config label leg)
                    kind (model/target-kind config label)
-                   r (proof/package-leg! {:label label :leg leg :bytes bytes :inferred inf :budget budget :kind kind})]
-               (assoc-in m [label leg]
-                         {:proven (set (:proven r)) :inferred (set inf) :headroom (set (:headroom r))
-                          :budget (when (some? budget) (set budget)) :kind kind :module rel
-                          :digest (sha/hex bytes) :imports (:imports r)})))
+                   need (fn [rel what]
+                          (let [b (read-bytes (str root "/" rel))]
+                            (when (nil? b) (throw (ex-info (str "cannot read " what " " rel " of " label " leg " leg) {:label label :leg leg})))
+                            b))]
+               (if (map? entry)
+                 ;; a shared-runtime leg: {:runtime "<runtime.wasm>" :observed "<the sister prover's edn, :proven #{…}>"}
+                 (let [rb (need (:runtime entry) "runtime module")
+                       ob (read-string (need (:observed entry) "observed-set file"))
+                       r (proof/package-unit-leg! {:label label :leg leg :runtime-bytes rb :observed (:proven ob)
+                                                   :inferred inf :budget budget :kind kind})]
+                   (assoc-in m [label leg]
+                             {:proven (set (:proven r)) :inferred (set inf) :headroom (set (:headroom r))
+                              :budget (when (some? budget) (set budget)) :kind kind :proof :observed
+                              :runtime (:runtime entry) :digest (sha/hex rb) :imports (:imports r)
+                              :observed (:observed entry) :ceiling (set (:ceiling r))
+                              :runtime-excess (set (:runtime-excess r))}))
+                 (let [bytes (need entry "module")
+                       r (proof/package-leg! {:label label :leg leg :bytes bytes :inferred inf :budget budget :kind kind})]
+                   (assoc-in m [label leg]
+                             {:proven (set (:proven r)) :inferred (set inf) :headroom (set (:headroom r))
+                              :budget (when (some? budget) (set budget)) :kind kind :module entry
+                              :digest (sha/hex bytes) :imports (:imports r)})))))
            {}
            (for [label (sort (keys modules)) leg (sort-by str (keys (get modules label)))] [label leg]))
           out (str root "/caps.proof.edn")]
@@ -230,7 +247,10 @@
                     (count manifest) " targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> " out))
       (doseq [[label legs] (sort-by key manifest) [leg row] (sort-by (fn [e] (str (key e))) legs)]
         (println (str "  " label " " leg " proven " (pr-str (vec (sort (:proven row))))
-                      (when (seq (:headroom row)) (str " headroom " (pr-str (vec (sort (:headroom row)))))))))
+                      (when (seq (:headroom row)) (str " headroom " (pr-str (vec (sort (:headroom row))))))
+                      (when (= :observed (:proof row))
+                        (str " [observed on shared runtime " (subs (:digest row) 0 8) "…; ceiling " (count (:ceiling row))
+                             ", runtime-excess " (pr-str (vec (sort (:runtime-excess row)))) "]")))))
       0)))
 
 (defn- package! [root]

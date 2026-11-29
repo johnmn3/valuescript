@@ -97,7 +97,10 @@
         rows (for [label (sort (keys modules)) leg (sort-by str (keys (get modules label)))] [label leg])
         results
         (mapv (fn [[label leg]]
-                (let [rel (get-in modules [label leg])
+                (let [entry (get-in modules [label leg])
+                      shared? (map? entry)
+                      rel (if shared? (:runtime entry) entry)
+                      observed (when shared? (read-edn (str root "/" (:observed entry))))
                       on-file (get-in manifest [label leg])
                       inferred (or (:inferred on-file) (get-in inferred-file [label leg])
                                    (when (and config (= leg :jank)) (model/leg-budget config label :jank)))
@@ -112,12 +115,18 @@
                        :red (mapv (fn [c] (str "RED " where ": drift on file — recorded proven " c " outside its inferred set")) extra)})
                     (nil? b) {:red [(str "RED " where ": cannot read module " rel)]}
                     (nil? inferred) {:red [(str "RED " where ": no inferred set (caps.inferred.edn / declared jank :caps)")]}
+                    (and shared? (nil? observed)) {:red [(str "RED " where ": cannot read observed set " (:observed entry))]}
                     :else
-                    (let [p (proof/prove-module b)
+                    ;; a shared-runtime leg (lpy): the runtime's fresh proof is the ceiling, the sister prover's
+                    ;; observed set is what the drift rule holds to inferred (build_proof/unit-proof)
+                    (let [c (proof/prove-module b)
+                          p (if shared? (proof/unit-proof c (:proven observed)) c)
                           d (proof/drift p inferred)]
                       {:on-file (when on-file (norm (str root-rel "/" rel)))
                        :red (vec (concat
                                   (map (fn [u] (str "RED " where ": unknown import " (:module u) "/" (:name u))) (:unknown p))
+                                  (map (fn [x] (str "RED " where ": observes " x " which its runtime " rel " cannot import"))
+                                       (:outside p))
                                   (map (fn [v] (str "RED " where ": drift — proves " (:capability v) " (import "
                                                     (str/join ", " (:imports v)) ") outside its inferred set"))
                                        (:violations d))
