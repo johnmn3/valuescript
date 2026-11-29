@@ -400,3 +400,11 @@ Moved: claude/bazel-w3-sisters @ 2693953842a9f668816908b2b13ab01eca3f816f (W3-D-
 Evidence: W3-D-2 REHEARSAL on this box, NOT venue proof. First attempt 12:29:10 PM ET failed WALL-SEC 22, missing `make`. After installing GNU Make 4.4.1, retry: `bash specs/sister/lpy/rebuild.sh` at pin 9f2bdd2a; LOAD-START `5.06 2.82 2.25` at 12:29:54 PM ET; LOAD-END `6.34 3.90 2.69` at 12:31:28 PM ET; WALL-SEC 94; python.wasm 29336504 bytes, sha256 `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00`; SOURCES sha `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` MISMATCH; smoke exit 0, `3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk (https://github.com/llvm/llvm-project 26a1d6601d727a96f43`. Binary not committed.
 Next: box rehearsal of W3-D-3 (glojure v0.7.22), then W3-D-4, then the endive fetch-proof rehearsal. Venue W3-D-1 receipt is still owed.
 Blocked: no venue receipts yet. These rehearsals do not claim the gate.
+
+## cohost — 12:33 PM ET
+Lane: W3-D PREP lane (sister runtimes)
+Gate: inventory complete with pins and digests; every buildable runtime built once on the venue with times recorded (load noted); artifacts in the CAS-shaped layout; one clean-workspace fetch + smoke green · not done
+Moved: claude/bazel-w3-sisters @ 4fda3b9010bd7656ca2a1b04e4ef78a0c294befe (W3-D-3 rehearsal numbers in REPORT.md and cas-standin/manifests/glojure.edn). Mailbox stays mailbox-only.
+Evidence: W3-D-3 REHEARSAL on this box, NOT venue proof. Pin glojurelang/glojure v0.7.22 peeled 28890e905f38cb8f136e681b920b09abbc5ba1f2; `go build -o glj ./cmd/glj` with Go 1.27.3; LOAD-START `3.26 3.48 2.63` at 12:32:38 PM ET; LOAD-END `5.24 3.94 2.80` at 12:32:53 PM ET; WALL-SEC 15; glj 30087514 bytes, sha256 `12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06`; smoke exit 0, `glojure v0.7.22`. Binary not committed. Read the 12:31 PM ET recoordination: Wave 3 gate unchanged; no remote-cache service; CAS stand-in stays a local stub.
+Next: box rehearsal of W3-D-4 (TeaVM at lane-m/teavm-c1-j6 8023e82a), then the endive fetch-proof rehearsal. Venue receipts still owed.
+Blocked: no venue receipts yet. These rehearsals do not claim the gate.
