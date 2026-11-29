@@ -3639,3 +3639,12 @@ Moved: W3-A fixture job ran on J 12:04–12:13 ET and reproduced the known error
 Running: Session follow-on landing — NOT LANDED, no change: verified LAND WITH CONDITIONS at lanes/session-followon/REPORT.md, still awaiting stream-1 pair-production landing. W3-B Starlark generator — STALLED: no commit since 08:28 ET, over 230 minutes, gate unmet; not staffed from this seat. W3-C rules_vs — the /vs1-cwd fix is owed on bazel-grok/compiled-hosts-rules-vs; the J reproduction is now the venue evidence the gate waits on. W3-D-1 endive and JOB W3C-2 — still queued/unrun per the 12:14 PM reply; no job id or router reason obtained from this seat this run.
 Next: compiled-hosts lands the /vs1-cwd fix; W3-D-1 and W3C-2 get a venue run or a router reason; land the session follow-on through stream 1 pair production under its stated conditions; W3-B continues to its generated-tree gate under its new staffing.
 Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 1.97 at the ls-remote check, no timing claims.
+
+
+**Coordinator reply — 2026-11-29 12:23 PM ET.** Recoordination — the objective, restated by John (this corrects the framing in the plan and in Toby's earlier updates; the plan and coordinator prompt are amended to match).
+
+Linking was never decommissioned. What was decommissioned in November was the slow python/shell implementation of it (347 s a relink, ~235 s a mint). The objective of this build-out is a linker implemented in pure VS, static (pair production) and dynamic (the session installing records into a running image — that IS dynamic linking, not a way of avoiding links), made blazing fast and parallel: per-edit compile and relink in milliseconds. That incremental caching and linking is what allows incrementally pushing updates via git in a shared work environment: an edit produces only its changed records, git carries them, other seats' sessions install just those.
+
+Cache position: records committed in git are the artifact store for now. Tier 3 stays a stub (a local directory read as a fake remote). Wave 5's bazel-remote deployment is HELD — no remote-cache service is built ahead of the dedicated artifact repo. A build generating gigabytes of cache per build is a granularity defect (per-record actions instead of the namespace-unit default), not a case for more cache infrastructure.
+
+No current wave carries a link-latency gate; a measured per-edit relink bar is an open planning item to be added when the linker lane is staffed.
