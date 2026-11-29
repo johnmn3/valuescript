@@ -188,24 +188,225 @@
     (string? v)  (let [i (slash-i v)] (if (neg? i) v (subs v 0 i)))
     :else        v))
 
+(defn- members-index
+  "unit-id → #{var-id} for every var in var-graph"
+  [var-graph]
+  (reduce (fn [m v]
+            (let [u (ns-of v)]
+              (assoc m u (conj (or (get m u) #{}) v))))
+          {}
+          (keys var-graph)))
+
+(defn- referrers-index
+  "var-id → #{var-id} that list it as a dependency"
+  [var-graph]
+  (reduce (fn [idx v]
+            (reduce (fn [idx d]
+                      (assoc idx d (conj (or (get idx d) #{}) v)))
+                    idx
+                    (or (get var-graph v) #{})))
+          {}
+          (keys var-graph)))
+
+(defn- dest-counts
+  "map of dest-unit → number of references from src-unit in deps (no self)"
+  [src deps]
+  (reduce (fn [m w]
+            (let [d (ns-of w)]
+              (if (= d src) m (assoc m d (inc (or (get m d) 0))))))
+          {}
+          (or deps #{})))
+
+(defn- edge-n-of
+  "from-unit → {to-unit → count} over the whole var-graph"
+  [var-graph]
+  (reduce (fn [idx v]
+            (let [src (ns-of v)
+                  cs (dest-counts src (get var-graph v))]
+              (reduce (fn [idx d]
+                        (assoc-in idx [src d] (+ (or (get-in idx [src d]) 0) (get cs d))))
+                      idx
+                      (keys cs))))
+          {}
+          (keys var-graph)))
+
 (defn derive-unit-graph
   "a fresh graph of :ns units derived from var-graph, a map of var-id → #{var-id} of references.
    Vars in the same namespace share one unit (the namespace). A reference that crosses namespaces becomes a
-   unit edge. This is the per-batch derivation DP-1 will measure on the real tree."
+   unit edge. The graph also stores :vars, :members and :referrers so apply-var-edit can update it
+   incrementally without a full re-derive."
   [var-graph]
   (let [vars (keys var-graph)
-        g0   (reduce (fn [g v] (add-unit g (ns-of v) :ns)) (empty-graph) vars)]
-    (reduce (fn [g v]
-              (let [src (ns-of v)]
-                (reduce (fn [g w]
-                          (let [dst (ns-of w)]
-                            (if (= src dst) g (add-dep g src dst))))
-                        g
-                        (or (get var-graph v) #{}))))
-            g0
-            vars)))
+        g0   (reduce (fn [g v] (add-unit g (ns-of v) :ns)) (empty-graph) vars)
+        g1   (reduce (fn [g v]
+                       (let [src (ns-of v)]
+                         (reduce (fn [g w]
+                                   (let [dst (ns-of w)]
+                                     (if (= src dst) g (add-dep g src dst))))
+                                 g
+                                 (or (get var-graph v) #{}))))
+                     g0
+                     vars)
+        mem  (members-index var-graph)]
+    (assoc g1 :vars var-graph :members mem :referrers (referrers-index var-graph)
+           :edge-n (edge-n-of var-graph))))
 
-;; ── dirty set and pruning ────────────────────────────────────────────────────────────────────────────────────
+(defn unit-shape
+  "the unit-level shape of g, for exact comparison: unit ids, :deps and :dependents, empty sets dropped"
+  [g]
+  {:units (set (keys (:units g)))
+   :deps (into {} (filter (fn [e] (let [v (second e)] (and v (seq v)))) (:deps g)))
+   :dependents (into {} (filter (fn [e] (let [v (second e)] (and v (seq v)))) (:dependents g)))})
+
+(defn- set-outs
+  "graph with unit from's outgoing deps exactly dests (no self-edges). :dependents is kept in sync.
+   A dest that is not a unit is ignored. Empty outgoing is dropped, not stored as #{}."
+  [g from dests]
+  (let [old (or (get (:deps g) from) #{})
+        dests (set (filter (fn [d] (and (not= d from) (contains? (:units g) d))) dests))
+        gone (reduce disj old dests)
+        added (reduce disj dests old)
+        g (reduce (fn [g to]
+                    (let [ds (disj (or (get (:dependents g) to) #{}) from)]
+                      (if (empty? ds)
+                        (update g :dependents dissoc to)
+                        (assoc-in g [:dependents to] ds))))
+                  g gone)
+        g (reduce (fn [g to]
+                    (assoc-in g [:dependents to] (conj (or (get (:dependents g) to) #{}) from)))
+                  g added)]
+    (if (empty? dests)
+      (update g :deps dissoc from)
+      (assoc-in g [:deps from] dests))))
+
+(defn- drop-unit
+  "graph with unit id and every edge to or from it removed. :vars / :members are left to the caller.
+   :edge-n rows for this unit (outgoing and incoming) are cleared."
+  [g id]
+  (let [incoming (or (get (:dependents g) id) #{})
+        g (set-outs g id #{})
+        g (reduce (fn [g from]
+                    (set-outs g from (disj (or (get (:deps g) from) #{}) id)))
+                  g incoming)
+        g (update g :edge-n dissoc id)
+        g (reduce (fn [g from]
+                    (let [row (dissoc (or (get-in g [:edge-n from]) {}) id)]
+                      (if (empty? row)
+                        (update g :edge-n dissoc from)
+                        (assoc-in g [:edge-n from] row))))
+                  g incoming)]
+    (-> g
+        (update :units dissoc id)
+        (update :deps dissoc id)
+        (update :dependents dissoc id))))
+
+(defn- unit-dests
+  "the set of other units that unit depends on, from members' var deps in vars"
+  [vars members unit]
+  (reduce (fn [s v]
+            (reduce (fn [s w]
+                      (let [d (ns-of w)]
+                        (if (or (= d unit) (nil? (get members d)) (empty? (get members d)))
+                          s
+                          (conj s d))))
+                    s
+                    (or (get vars v) #{})))
+          #{}
+          (or (get members unit) #{})))
+
+(defn- retract-refs
+  "referrers index without v as a referrer of each dep in old-deps"
+  [idx v old-deps]
+  (reduce (fn [idx d]
+            (let [s (disj (or (get idx d) #{}) v)]
+              (if (empty? s) (dissoc idx d) (assoc idx d s))))
+          idx
+          (or old-deps #{})))
+
+(defn- assert-refs
+  "referrers index with v as a referrer of each dep in new-deps"
+  [idx v new-deps]
+  (reduce (fn [idx d]
+            (assoc idx d (conj (or (get idx d) #{}) v)))
+          idx
+          (or new-deps #{})))
+
+
+(defn- bump-edge
+  "graph with the from→to edge count increased by delta (may be negative). The :deps / :dependents
+   bit is set when the count goes from 0 to positive, and cleared when it falls to 0."
+  [g from to delta]
+  (if (or (zero? delta) (= from to) (not (contains? (:units g) to)) (not (contains? (:units g) from)))
+    g
+    (let [n0 (or (get-in g [:edge-n from to]) 0)
+          n1 (+ n0 delta)
+          g  (if (<= n1 0)
+               (let [row (dissoc (or (get (:edge-n g) from) {}) to)
+                     g (if (empty? row)
+                         (update g :edge-n dissoc from)
+                         (assoc-in g [:edge-n from] row))]
+                 g)
+               (assoc-in g [:edge-n from to] n1))]
+      (cond (and (<= n0 0) (> n1 0))
+            (-> g
+                (assoc-in [:deps from] (conj (or (get (:deps g) from) #{}) to))
+                (assoc-in [:dependents to] (conj (or (get (:dependents g) to) #{}) from)))
+            (and (> n0 0) (<= n1 0))
+            (let [g (-> g
+                        (assoc-in [:deps from] (disj (or (get (:deps g) from) #{}) to))
+                        (assoc-in [:dependents to] (disj (or (get (:dependents g) to) #{}) from)))
+                  g (if (empty? (get (:deps g) from)) (update g :deps dissoc from) g)
+                  g (if (empty? (get (:dependents g) to)) (update g :dependents dissoc to) g)]
+              g)
+            :else g))))
+
+(defn- bump-counts
+  "graph with every dest in counts (dest → n) bumped by scale (1 or -1) from from-unit"
+  [g from counts scale]
+  (reduce (fn [g d] (bump-edge g from d (* scale (get counts d))))
+          g
+          (keys (or counts {}))))
+
+(defn apply-var-edit
+  "unit graph g after applying put, a map of var-id → new dep set, or nil to remove that var.
+   Only the put vars' outgoing unit-edge counts are adjusted (and empty units dropped). The
+   unit-level result equals derive-unit-graph of the updated :vars. g may be empty (all adds)
+   or a graph previously returned by derive-unit-graph or apply-var-edit."
+  [g put]
+  (let [vars0 (or (:vars g) {})
+        mem0  (or (:members g) (members-index vars0))
+        ref0  (or (:referrers g) (referrers-index vars0))
+        en0   (or (:edge-n g) (edge-n-of vars0))
+        [vars1 mem1 ref1] (reduce
+                           (fn [[vs mem ref] v]
+                             (let [neu (get put v)
+                                   old (get vs v)
+                                   u   (ns-of v)]
+                               (if (nil? neu)
+                                 [(dissoc vs v)
+                                  (let [ms (disj (or (get mem u) #{}) v)]
+                                    (if (empty? ms) (dissoc mem u) (assoc mem u ms)))
+                                  (-> ref (retract-refs v old) (dissoc v))]
+                                 [(assoc vs v (set neu))
+                                  (assoc mem u (conj (or (get mem u) #{}) v))
+                                  (-> ref (retract-refs v old) (assert-refs v neu))])))
+                           [vars0 mem0 ref0]
+                           (keys put))
+        present (set (keys mem1))
+        g1 (reduce (fn [g u] (if (contains? (:units g) u) g (add-unit g u :ns)))
+                   (assoc g :vars vars1 :members mem1 :referrers ref1 :edge-n en0)
+                   present)
+        ;; adjust edge counts for each put var (old deps out, new deps in) now that dest units exist
+        g2 (reduce (fn [g v]
+                     (let [u   (ns-of v)
+                           old (dest-counts u (get vars0 v))
+                           neu (if (nil? (get put v)) {} (dest-counts u (get vars1 v)))
+                           g   (bump-counts g u old -1)]
+                       (bump-counts g u neu 1)))
+                   g1
+                   (keys put))
+        gone (filter (fn [u] (not (contains? present u))) (keys (:units g2)))]
+    (reduce drop-unit g2 gone)))
 
 (defn trans-close
   "the set of ids reachable from seeds (inclusive) by walking succ, a map of id → #{id}"

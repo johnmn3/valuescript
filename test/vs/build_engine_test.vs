@@ -149,3 +149,102 @@
       (is (= #{'mini.core} ids))
       (is (not (contains? ids 'mini.app)))
       (is (not (contains? ids 'mini.unused))))))
+
+(defn- next-vg
+  "var-graph vg with put applied: nil values remove the var, others replace its dep set"
+  [vg put]
+  (reduce (fn [m [v d]] (if (nil? d) (dissoc m v) (assoc m v (set d)))) vg put))
+
+(deftest incremental-equals-full
+  (testing "adds: a new def and a new cross-unit edge match a full re-derive"
+    (let [vg {:a/x #{} :b/y #{}}
+          g0 (eng/derive-unit-graph vg)
+          put {:a/z #{:b/y}}
+          gi (eng/apply-var-edit g0 put)
+          gf (eng/derive-unit-graph (next-vg vg put))]
+      (is (= (eng/unit-shape gf) (eng/unit-shape gi)))
+      (is (= #{:b} (get-in gi [:deps :a])))
+      (is (contains? (:vars gi) :a/z))))
+  (testing "removes: dropping the only cross-unit ref drops the edge; equals a full re-derive"
+    (let [vg {:a/x #{:b/y} :a/z #{} :b/y #{}}
+          g0 (eng/derive-unit-graph vg)
+          put {:a/x nil}
+          gi (eng/apply-var-edit g0 put)
+          gf (eng/derive-unit-graph (next-vg vg put))]
+      (is (= (eng/unit-shape gf) (eng/unit-shape gi)))
+      (is (nil? (get-in gi [:deps :a])))
+      (is (not (contains? (:vars gi) :a/x)))
+      (is (contains? (get-in gi [:units]) :a))))
+  (testing "cross-unit edge moves: a ref that pointed at b now points at c"
+    (let [vg {:a/x #{:b/y} :b/y #{} :c/w #{}}
+          g0 (eng/derive-unit-graph vg)
+          put {:a/x #{:c/w}}
+          gi (eng/apply-var-edit g0 put)
+          gf (eng/derive-unit-graph (next-vg vg put))]
+      (is (= (eng/unit-shape gf) (eng/unit-shape gi)))
+      (is (= #{:c} (get-in gi [:deps :a])))
+      (is (nil? (get (:dependents gi) :b)))
+      (is (= #{:a} (get-in gi [:dependents :c])))))
+  (testing "unit creation: a def in a new namespace adds that unit"
+    (let [vg {:a/x #{} :b/y #{}}
+          g0 (eng/derive-unit-graph vg)
+          put {:c/w #{:a/x}}
+          gi (eng/apply-var-edit g0 put)
+          gf (eng/derive-unit-graph (next-vg vg put))]
+      (is (= (eng/unit-shape gf) (eng/unit-shape gi)))
+      (is (contains? (:units gi) :c))
+      (is (= #{:a} (get-in gi [:deps :c])))))
+  (testing "unit deletion: removing the last def of a unit drops the unit and its edges"
+    (let [vg {:a/x #{:c/w} :b/y #{} :c/w #{}}
+          g0 (eng/derive-unit-graph vg)
+          put {:c/w nil}
+          gi (eng/apply-var-edit g0 put)
+          gf (eng/derive-unit-graph (next-vg vg put))]
+      (is (= (eng/unit-shape gf) (eng/unit-shape gi)))
+      (is (not (contains? (:units gi) :c)))
+      (is (nil? (get-in gi [:deps :a])))
+      (is (contains? (:units gi) :a))))
+  (testing "a mixed batch: add, remove, and move in one put equals a full re-derive"
+    (let [vg {:a/x #{:b/y} :b/y #{} :c/w #{}}
+          g0 (eng/derive-unit-graph vg)
+          put {:a/x #{:c/w} :b/y nil :d/p #{:c/w}}
+          gi (eng/apply-var-edit g0 put)
+          gf (eng/derive-unit-graph (next-vg vg put))]
+      (is (= (eng/unit-shape gf) (eng/unit-shape gi)))
+      (is (not (contains? (:units gi) :b)))
+      (is (contains? (:units gi) :d))
+      (is (= #{:c} (get-in gi [:deps :a])))
+      (is (= #{:c} (get-in gi [:deps :d]))))))
+
+(deftest pruning-after-incremental
+  (testing "after an incremental add in the leaf unit, edit-the-leaf pruning is still exact"
+    (let [vg {:C/x #{} :B/y #{:C/x} :A/z #{:B/y} :U/w #{}}
+          g0 (eng/set-digest
+              (eng/set-digest
+               (eng/set-digest
+                (eng/set-digest (eng/derive-unit-graph vg) :A "A0")
+                :B "B0")
+               :C "C0")
+              :U "U0")
+          gi (eng/apply-var-edit g0 {:C/x2 #{}})
+          r  (eng/edit gi #{:C} {"c.vs" "src-C1"} {:C "C1" :B "B1" :A "A1"})
+          ids (set (get-in r [:plan :units]))]
+      (is (= (eng/unit-shape (eng/derive-unit-graph (next-vg vg {:C/x2 #{}})))
+             (eng/unit-shape gi)))
+      (is (= #{:C :B :A} ids))
+      (is (not (contains? ids :U)))))
+  (testing "after an incremental add of a new dependent unit, that unit is in the leaf's plan"
+    (let [vg {:C/x #{} :B/y #{:C/x} :A/z #{:B/y} :U/w #{}}
+          g0 (eng/set-digest
+              (eng/set-digest
+               (eng/set-digest
+                (eng/set-digest (eng/derive-unit-graph vg) :A "A0")
+                :B "B0")
+               :C "C0")
+              :U "U0")
+          gi (eng/apply-var-edit g0 {:D/p #{:C/x}})
+          r  (eng/edit gi #{:C} {"c.vs" "src-C1"} {:C "C1" :B "B1" :A "A1" :D "D1"})
+          ids (set (get-in r [:plan :units]))]
+      (is (= #{:C :B :A :D} ids))
+      (is (not (contains? ids :U)))
+      (is (= :C (first (get-in r [:plan :units])))))))

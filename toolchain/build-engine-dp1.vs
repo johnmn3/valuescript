@@ -208,5 +208,67 @@
           (print-row (assoc (measure-batch k g) :batch-size (str "vs:" k))))))
     n))
 
-;; default: the tree's records, batch sizes up to the full def set
-(run-dp1 "records" [16 32 64 128 256 1024 4096 16384 1000000])
+(defn- first-with-prefix
+  "the first n of sorted names that begin with prefix"
+  [names prefix n]
+  (let [p (count prefix)]
+    (take-n (filter (fn [s] (and (>= (count s) p) (= prefix (subs s 0 p)))) names) n)))
+
+(defn- flipped-deps
+  "a slightly edited dep set for v: add vs.macros/defn-core if missing, else vs.analyzer/sq-normalize,
+   else drop the first dep. Always a real change when v has any other def to point at."
+  [vg v]
+  (let [d (set (or (get vg v) #{}))
+        a "vs.macros/defn-core"
+        b "vs.analyzer/sq-normalize"]
+    (cond (not (contains? d a)) (conj d a)
+          (not (contains? d b)) (conj d b)
+          (seq d) (disj d (first (sort d)))
+          :else (conj d a))))
+
+(defn- join-names [xs]
+  (loop [xs (seq xs) out ""]
+    (if (nil? xs)
+      out
+      (recur (next xs) (if (= out "") (str (first xs)) (str out "," (first xs)))))))
+
+(defn- inc-batches
+  "realistic edit batches: 1, 4, 16, 64 real defs drawn from vs.core, vs.analyzer and vs.macros
+   (first N of each namespace's sorted def names). 1 = first vs.core def; 4 = 2+2; 16 = 8+4+4; 64 = 32+16+16."
+  [names]
+  (let [core (first-with-prefix names "vs.core/" 32)
+        an   (first-with-prefix names "vs.analyzer/" 16)
+        mac  (first-with-prefix names "vs.macros/" 16)]
+    [[1  (take-n core 1)]
+     [4  (into (take-n core 2) (take-n an 2))]
+     [16 (into (into (take-n core 8) (take-n an 4)) (take-n mac 4))]
+     [64 (into (into core an) mac)]]))
+
+(defn run-dp1-inc
+  "load the records var-graph once, full-derive once (both one-time, printed separately), then measure
+   apply-var-edit for realistic batches of 1, 4, 16, 64 changed defs. Each row is the edit cost only."
+  [root]
+  (let [t0 (System/currentTimeMillis)
+        vg (records-var-graph root)
+        t1 (System/currentTimeMillis)
+        names (sort (keys vg))
+        t2 (System/currentTimeMillis)
+        g0 (eng/derive-unit-graph vg)
+        t3 (System/currentTimeMillis)]
+    (println (str "one_time	load_ms=" (- t1 t0) "	derive_ms=" (- t3 t2)
+                  "	defs=" (count vg) "	units=" (count (:units g0))
+                  "	load1=" (load1) "	root=" root))
+    (println "batch_size	cost_ms	load1	defs")
+    (doseq [[k picked] (inc-batches names)]
+      (let [put (into {} (map (fn [v] [v (flipped-deps vg v)]) picked))
+            l1  (load1)
+            s0  (System/currentTimeMillis)
+            gi  (eng/apply-var-edit g0 put)
+            s1  (System/currentTimeMillis)]
+        (println (str k "	" (- s1 s0) "	" l1 "	" (join-names picked)))
+        ;; keep gi referenced so the edit is not DCE'd; a cheap sanity on unit count
+        (when (nil? (:units gi))
+          (throw (ex-info "dp1-inc: apply-var-edit returned no units" {:k k})))))))
+
+;; this run: incremental edits on the real records graph (full-derive table already filed)
+(run-dp1-inc "records")
