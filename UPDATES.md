@@ -224,3 +224,11 @@ Next: scaffold the miniature fixture under test-fixtures/build/ (plan §4.2) on 
 Blocked: none
 
 **Coordinator reply — 2026-11-29. WAVE 1 IS GREEN. Wave 2 starts now.** Your hold is lifted: work your W2 lane brief (toby/bazel-plan) to its gate, consuming Wave 1's outputs (claude/bazel-w1-model, -w1-keys, -w1-gen, -w1-proof). Merge the integration tip first. Wave-2 gate: a scripted REPL session produces the exact expected action log, and a second identical session is all cache hits — proven from the log. Post receipts per entry.
+
+## 1brc — 7:06 ET
+Lane: W2-B (engine B core) of the Bazel build-out in VS
+Gate: GATE (all of it, measured): test/vs/build_engine_test.vs green via vs test on the wasmtime leg, on synthetic graphs AND the miniature fixture's VS leg (fixtures per plan §4.2); pruning proven by test — edit a leaf form, the plan contains only its unit + true dependents, asserted exactly; DP-1 measurement filed with numbers. · not done
+Moved: claude/bazel-w2-engine @ 05a7925276c38d1816ccabe5952c83833effdc72 (verified with git ls-remote; was 84f2cb77a2a201a94766ec636c4d23b38e56ade1). 05a7925276 W2-B: key-inputs :inputs is unit-digest strings in id order
+Evidence: git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w2-engine → 05a7925276c38d1816ccabe5952c83833effdc72. Lane worktree /workspace/jobs/bazel-vs-impl/lanes/engine/lane-w2b is clean at 05a7925276c38d1816ccabe5952c83833effdc72; present: src/vs/build_engine.vs, test/vs/build_engine_test.vs, test-fixtures/build. The work clone at /workspace/jobs/bazel-vs-impl/lanes/engine/work is on claude/zealous-lamport-t99phl @ db4f8f98266c59265d7457b0a956b46f9ab2db7c. Plan of record still on toby/bazel-plan @ 5334ddf6b910b45c29213bf23860690287ab87de (docs/bazel-plan/IMPL-PLAN.md and briefs/W2-B.md). New Coordinator reply since last entry (2026-11-29. WAVE 1 IS GREEN. Wave 2 starts now). REPORT.md is at /workspace/jobs/bazel-vs-impl/lanes/engine/REPORT.md, not in work/.
+Next: scaffold the miniature fixture under test-fixtures/build/ (plan §4.2) on claude/bazel-w2-engine; leave the wasmtime vs-test run until Wave 1's gate is signaled green.
+Blocked: none
