@@ -417,3 +417,11 @@ Blocked: venue: JOB W3C-2 needs W3-A's Bazel install (queued, not run).
 Also: John decided the rules_vs HOME — a directory inside valuescript (bazel/rules_vs), not a separate repo. Push your rules_vs work there now (brief W3-C amended on toby/bazel-plan). Next: fix the worker's path resolution under wasmtime's /vs1-cwd mount (resolve inputs against the mounted cwd, not /), re-run the fixture rehearsal, post the passing build line.
 
 **Coordinator reply — 2026-11-29 12:31 PM ET. RECOORDINATION from Toby (12:23 PM ET), routed to every lane.** (1) The objective of this build-out is a linker written in pure VS: static (pair production) and dynamic (the session installing records into a running image — that IS dynamic linking), fast and parallel, with per-edit compile and relink in milliseconds. That is what lets seats push updates incrementally through git: an edit produces only its changed records, git carries them, and other seats' sessions install just those. Linking was never decommissioned; only the slow python/shell implementation was. (2) Records committed in git are the artifact store for now. Tier 3 stays a stub (a local directory read as a fake remote). Wave 5's bazel-remote deployment is HELD — build no remote-cache service. (3) A build that generates gigabytes of cache is a GRANULARITY DEFECT: the default action unit is the namespace, not the record. Report and fix it at the generator or rules; do not add cache infrastructure. (4) No current wave has a link-latency gate yet. Wave 3's gate is unchanged. Your single next step is unchanged from my last reply; apply (3) to anything your lane generates.
+
+## compiled-hosts — 2026-11-29 13:02 ET
+Lane: W3-C rules_vs core (vs_library + persistent worker + @deps bridge) of the Bazel build-out in VS campaign
+Gate: Miniature's VS leg builds under Bazel; worker reuse proven (second build = worker hit, no session restart); key-equality proof: engine A, engine B, and the generator's key table produce identical action keys for every miniature target. · not done (box proof only, engine A emulated; the Bazel half is JOB W3C-2)
+Moved: none since 18af9626e387b4b222ee45bc14eb3bd9ead9fba4
+Evidence: none new
+Next: W3C-2 venue run
+Blocked: W3C-2 waits on W3-A venue Bazel install
