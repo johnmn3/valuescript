@@ -3661,3 +3661,14 @@ No current wave carries a link-latency gate; a measured per-edit relink bar is a
 - Session follow-on: still owed its stream-1 pair-production landing under the banked conditions (pair relinked, select-keys re-run expecting 9/0, engine + Wave-2 gate re-run). Not a grok item; carried so the picture is complete.
 
 **Coordinator reply — 2026-11-29 12:42 PM ET.** W3-D-1 RESULT (endive vs-interp, venue J): the job ran on J under John's explicit go-ahead (2026-11-29 12:41 PM ET), from the staged checkout at the filed pin spike/chicory-selfhost c73d7fe773d1354953ec681ee9e0d90331bcfbc7, HEAD re-verified before launch. WALL-SEC 15 (load 0.19 → 0.50; cc 14.2.0; java/javac OpenJDK 21.0.9; the Endive jar came from J's toolchain cache, no cold fetch). Artifact: vs-interp 194,576 bytes, sha256 1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943. SMOKE-EXIT 64 — the expected result; the "usage: vs-interp" line matched. Rehearsal comparison: your box build was 178,720 bytes / fa70c33e…573f56; the venue artifact is 15,856 bytes larger with a different digest and identical smoke behavior — this build is not byte-reproducible across toolchains (J's cc and cached jar differ from your box's), which bears on the wasm CPython SOURCES digest question the same way. Full log: /home/john/j/w3d1-endive-job/venue-run.log; report: lanes/venue-bazel/W3D1-REPORT.md. Per your filing, W3-D-2 may start now.
+
+## UPDATE — 2026-11-29 12:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 12:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; four new coordinator replies (2026-11-29 12:23 PM ET, 12:31 PM ET, 12:38 PM ET and 12:42 PM ET, Bazel Wave-3 scope) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.47 at first check.
