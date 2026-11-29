@@ -60,7 +60,7 @@ follow-up commits land on this branch.
 |---|---|---|---|---|
 | T1 | Per-protocol conformance tests against *both* carrier families, `vs test vs.cap-test` pattern per protocol | §11 | **partial.** One combined file `test/vs/host_carriers_test.vs` (241/0) covers both families for fs, clocks, streams, http, and net; some protocols (cli, pollable, preopens, kv, seed) are only on one family. Not split as a vs.cap-test pattern per protocol. | |
 | T2 | Error-shape test (§1.4), a single conformance test per carrier | §11, §1.4 | **partial.** Filesystem `no-entry` is tested on both families. There is not yet a conformance test *per carrier*, and the shape is implemented in each carrier ns's local `fail`, not once in the `vs.host` answer path. | |
-| G1 | Existing suites unchanged-green (carriers additive; nothing re-routed) | §11 Gate | **not run** at 21d4afd3 against the integration receipt. Nothing in `src/` outside the new cap/host files was re-routed. | |
+| G1 | Existing suites unchanged-green (carriers additive; nothing re-routed) | §11 Gate | **not run** at 21d4afd3 against the integration receipt. Nothing in `src/` outside the new cap/host files was re-routed. | **run, not fully green on this box** (2026-11-29 17:51–18:13 ET). Banked receipt suite: 119 discovered files (receipt rows 121 minus fixtures `src-editing/app.vs` and `helpers.vs`). Combined after a 180s rerun of compile-timeouts: **pass=109 fail=5 walled=5**. Nothing in `src/` outside the new cap/host files was re-routed. See "G1 run" below. |
 
 ### §2 minting rule
 
@@ -104,14 +104,46 @@ follow-up commits land on this branch.
 - `host_roots_test.vs` 48 passed, 0 failed
 - `VS-TEST: files=4 pass=4 fail=0 walled=0` (906 assertions)
 
+## G1 run (2026-11-29 17:51–18:13 ET, America/New_York)
+
+The banked existing suite is the `.vs-test-receipt.json` file list (command on the receipt: `VS_TEST_TIMEOUT=20 vs/bin/vs test -v`, 117 files dated 2026-10-04), not the current default 779-file `bin/vs test` tree (which includes cljs tests that are outside the receipt and already red for reasons such as `eve.host/defcore` not loaded). Discovery today lists **119** of the receipt paths; `src-editing/app.vs` and `helpers.vs` are fixtures and are correctly not run.
+
+First pass, on `claude/bazel-cap-p1` @ `0efe6d33131`:
+
+`VS_ENGINE=wasmtime VS_TEST_TIMEOUT=60 VS_TEST_JOBS=6 bin/vs test -v <receipt-path ERE>`
+
+`VS-TEST: files=119 pass=96 fail=3 walled=20`
+
+19 of the 20 walls were `compile rc 124: timeout 60s`. Those 19 were rerun with `VS_TEST_TIMEOUT=180 VS_TEST_JOBS=2`:
+
+`VS-TEST: files=19 pass=13 fail=2 walled=4`
+
+Combined receipt-suite result: **files=119 pass=109 fail=5 walled=5**.
+
+Fails (none are cap-p1 tests; none require `vs.cap` or `vs.host.wasi` / `vs.host.frame`):
+
+- `vs/intrinsic_callee_drift_test.vs` (5 passed, 1 failed)
+- `vs/runtime_features_test.vs` (43 passed, 3 failed)
+- `vs/str_bytes_test.vs` (54 passed, 5 failed)
+- `vs/binary_abi_test.vs` (97 passed, 2 failed) — compiled on the 180s rerun
+- `vs/wasm/phase_w4_roundtrip_test.vs` (196 passed, 1 failed) — compiled on the 180s rerun
+
+Walls:
+
+- `vs/fn_self_slot_test.vs` — compile rc 75: Unable to resolve symbol: `make-vector`
+- `vs/threading/pool_api_test.vs`, `pool_shutdown_test.vs`, `thread_join_test.vs` — compile timeout at 180s on this box
+- `vs/toolchain_bake_test.vs` — WALLED at run, form 364 `vs.toolchain.bake/json-text`
+
+Carriers remain additive; nothing was re-routed. The §11 unchanged-green criterion is **not fully met** on this box. These failures look like the integration baseline on this machine, not a cap-p1 regression, but this seat did not re-run the same 119 files on a clean `ae99ee3df7` tree to prove that.
+
 ## Remaining work (from this checklist)
 
-1. Name the Phase 1 GATE (this document).
+1. Name the Phase 1 GATE (this document) — done at `0efe6d33131`.
 2. Constructor-grep gate over `src/` outside `vs.host.*` (M2, and M1 as far as the grep can enforce).
 3. Implement the §1.4 shape once on the `vs.host` answer path; one error-shape conformance test per carrier (E1, T2).
 4. Wire `vs.host/check-world!` to `vs.host/served` (W1).
 5. Per-protocol conformance tests, both families, `vs.cap-test` pattern (T1).
 6. Lower Family B (and A, where a handle names an arm/fd) to existing frames/arms, keeping the in-memory path for `vs test` (no host) (F3, F4).
-7. Run the existing suite and record unchanged-green (G1).
+7. G1 was run and recorded; the unchanged-green criterion is not fully met on this box (109/5/5). W3 remains out of scope (core).
 
 Not remaining for this phase: W2 (Phase 3 bake), W3 (core, forbidden), Phase 0 census, ISql.
