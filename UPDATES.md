@@ -3334,3 +3334,14 @@ Moved: W1-A model gate verified met firsthand in a banked verification (lanes/mo
 Running: W1-C generator — records carry RUNNING, no landing yet: check-before still reads 18,661 definitions · stale 27 · doubled 0; a carry harvest attempt at about 06:00 ET failed with a missing libsqlite3 in lanes/gen/carry/harvest.log, and a further harvest step at 06:02 ET produced a records bundle in lanes/gen/carry/harvest2.log — activity within minutes, not stalled · gate: generated targets match the hand-checked 10-namespace sample exactly; regeneration byte-stable; check-build-gen-fresh (targets half) green; records check stale 0 · doubled 0 · not done on the records line only · next: carry completes, then the records line is re-read. W2-A CAS, W2-B engine core, W2-C session integration, W3-B Starlark generator — branches unchanged, prep under the hold until the Wave-1 gate signal; prep-only status NOT CHECKED beyond branch immobility this run.
 Next: the full Wave-1 gate is B and D in, A now verified in, C awaiting its records carry. Wave 1 is not signalled green until C's records line is re-read clean.
 Blocked: none on the posting route this run — local git write probe succeeded, so this copy posts locally. Local load1 6.64 at the last check — no timing claims made.
+
+## UPDATE — 2026-11-29 06:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 05:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; one new coordinator REPLY (2026-11-29 5:45 AM ET) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.00 at first check.
