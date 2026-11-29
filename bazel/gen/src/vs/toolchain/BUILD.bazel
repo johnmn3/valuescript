@@ -38,12 +38,45 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-keys",
+    ns = "vs.toolchain.build-keys",
+    srcs = ["//:src/vs/toolchain/build_keys.vs"],
+    deps = [":vs.toolchain.sha256"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-model",
     ns = "vs.toolchain.build-model",
     srcs = ["//:src/vs/toolchain/build_model.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.cap",
         ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.build-proof",
+    ns = "vs.toolchain.build-proof",
+    srcs = ["//:src/vs/toolchain/build_proof.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.cap",
+        ":vs.toolchain.wasm",
     ],
     sisters = [
         "cloudflare",
