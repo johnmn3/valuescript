@@ -1,0 +1,3 @@
+# generated from bazel.vs.edn d92720c3ae3b5a823eedc25c9568c196e11552208eb02bd510e736d46b0d63b2 — do not edit
+a3fe78c9b863008273eaff671b8e14388febd495bf3b540b3a25e13aeae74114 bazel/gen/deps.MODULE.bazel
+2a58d00f3cb726028f2265c5b2112531cdf8ad214a6c0fdb8471904350141a1d bazel/gen/src/mini/BUILD.bazel

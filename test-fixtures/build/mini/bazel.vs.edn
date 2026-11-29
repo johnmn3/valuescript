@@ -1,0 +1,20 @@
+;; bazel.vs.edn for the plan §4.2 miniature (test-fixtures/build/mini).
+;; This is the generator's input. BUILD/MODULE files under bazel/gen/ are
+;; emitted by toolchain/build-starlark.vs (vs.toolchain.build-starlark) —
+;; do not hand-edit them.
+;;
+;; :paths is the VS/Clojure-like source tree (mini.core, mini.app, mini.unused).
+;; The fixture's Java / Python / Go legs (java/mini/TimeFiles.java,
+;; py/mini_paths.py, go/minihttp/minihttp.go) sit beside src/ and are not
+;; walked by W1-C (source-extensions are vs/cljc/clj/cljs only).
+;; :targets overrides mark the VS-only namespaces (mini.app, mini.unused)
+;; so they are not attributed to every sister.
+{:bazel/version 1
+ :module {:name "mini" :version "0.0.1"}
+ :paths ["src"]
+ :sisters {:vs {:runtime :wasmtime :version "45.0.1"}
+           :clj {:runtime :teavm :version "fixture"}
+           :lpy {:runtime :wasm-cpython :version "fixture"}}
+ :targets [{:label "//src/mini:mini.app" :sisters [:vs]}
+           {:label "//src/mini:mini.unused" :sisters [:vs]}]
+ :cache {:instance "team/local"}}
