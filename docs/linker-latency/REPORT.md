@@ -76,8 +76,9 @@ one TSV row per edit in `runs/*.tsv`.
 | 3 | **all** | 80 | 103.9 | 143.7 | **155.5** | 218.7 | 92.4 | 3.8 |
 | gate (load 7.65) | **all** | 80 | 104.5 | 144.9 | **182.5** | 251.5 | 96.5 | 6.9 |
 | gate re-run on the committed harness edbceb00, 3:43 PM ET (load 3.56) | **all** | 80 | 104.1 | 145.3 | **160.3** | 183.3 | 93.7 | 4.0 |
+| final gate on fc115f69 (helpers in vs.toolchain.link-latency), 4:06 PM ET (load 2.81) | **all** | 80 | 102.3 | 139.9 | **152.3** | 180.9 | 92.3 | 3.6 |
 
-All five runs answered **400/400 right**, with 0 E rows, 0 X rows and 0 trapped L rows.
+All six runs answered **480/480 right**, with 0 E rows, 0 X rows and 0 trapped L rows.
 
 Where the time goes in a single edit:
 
@@ -85,16 +86,47 @@ Where the time goes in a single edit:
 - Installing the records into the running image takes ~3–4 ms (Q row). This includes the Cranelift compile of 2–3
   small record modules at ~0.6–1.2 ms each (L rows).
 - The call itself takes microseconds.
-- `pathlast` adds ~40 ms after the D row and before the R row, compared with `mini`. Reading the rows does not explain
-  this; it is not decomposed here.
+- `pathlast` adds ~40 ms after the D row and before the R row, compared with `mini`. The next section breaks it down.
+
+## Where pathlast's extra ~40 ms goes (measured)
+
+Each row in `<work>/rows` now carries its arrival time, in µs after the request's write. I added diagnostic cases
+(`--cases`, not in the gate's set): `runs/diag-cases.out` (n = 20 each) and `runs/diag-core-fresh2.out` with its
+timed rows `runs/diag-core-fresh2.rows`. The gap measured is from the session's D row to the embedder's first L row:
+
+| case (n = 20) | what the edit is | total med | compile med | D row → first L row |
+|---|---|---|---|---|
+| pathlast | core member `prog-h-coll-pathlast?` redefined and called | 149.6 | 93.7 | ~50–54 ms |
+| pathlast-nocall | the same redefinition; the call names nothing of it, `(str k)` | 140.7 | 86.5 | ~49–51 ms |
+| core-fresh2 | a **new** vs.core fn `ll-probe2 [sn i]` with pathlast's body | 147.4 | 92.8 | ~50 ms |
+| core-fresh | a new vs.core fn `(defn ll-probe [] k)` | 96.4 | 82.1 | ~9 ms |
+| user-fresh | the same new fn in `user` | 118.4 | 104.0 | ~9–11 ms |
+| mini | `mini.core/stamp` (a constant body) | 117.2 | 102.5 | ~9 ms |
+
+What this shows:
+- **It is not install.** The Q row (the embedder's clock, starting at the delta frame) is ~3.5 ms in every case. The
+  first L row compiles in ~1 ms.
+- **It is not dependents.** Every case installs 3 records (the R row's fields). `pathlast-nocall` pays the gap with no
+  caller in the request.
+- **It is not redefinition, and not the namespace.** A brand-new vs.core fn with pathlast's body pays the same ~50 ms;
+  a new constant fn in vs.core pays ~9 ms.
+- **It tracks the body.** pathlast's body names four numeric legs, `num-ge`, `num-add`, `num-lt` and `num-sub` (its
+  Y rows). core-fresh2's warm request has a two-leg body, `(>= (+ i -1) sn)`: 117.6 ms total against 90.2 ms compile,
+  so ~24 ms beyond compile and install against ~50 ms for four legs. That is one request, so read it as consistent
+  with a per-leg cost, not proof.
+- **Where it sits.** The time falls inside THE SESSION, after it prints its D row and before its delta frame reaches
+  the embedder (vs-embed.c starts Q's clock when it parses the frame). It is not the analyzer's compile, which the D
+  row covers.
+
+The work this points at is in the session or kernel's post-compile step, which emits the stream for a leg-needing body.
+Those are kernel sources, so the analyzer, core and kernel were not changed here.
 
 The **relink** is a Var publication. `mini.app/go` is never recompiled, yet it answers each new `stamp` body.
 
-## The static leg: pair production (one run)
+## The static leg: pair production (three runs)
 
 The static link is `toolchain/vs-build.vs build <tree> --link <work>`. The tool was compiled with `bin/vs compile`
-and run under `vs-aot --host`. The harness's `time` mode timed it (`runs/static-link.time`, `runs/static-link.out`).
-Times are ET:
+and run under `vs-aot --host`. The harness's `time` mode timed it (`runs/static-link{,-r2,-r3}.{time,out}`). Run 1 (times in ET):
 
 | step | ET | s |
 |---|---|---|
@@ -103,11 +135,21 @@ Times are ET:
 | linkstream plus `toolchain/byform-link`: byform VALID 19,118,325 B, sha f7a16406d0478f27 | 3:36:25 to 3:43:12 PM | 407 |
 | **total** (load 4.9) | | **577.2** |
 
-- The linked byform.wasm hashes to **f7a16406d0478f27, the same sha as the installed builder**, so the static link
-  reproduces the pair.
+All three runs, one at a time under `/workspace/bigjob.lock`, with `df -h` checked first (23 GB free, then 21 GB):
+
+| run | ET | load | start + plan | records check | linkstream + byform-link | **total s** | byte check against the installed builder |
+|---|---|---|---|---|---|---|---|
+| 1 | 3:33:35–3:43:12 PM | 4.9 | ~104 (includes vs-aot's ~29 s native build of vs-build.wasm) | 66 | 407 | **577.2** | the link's own line only: `byform VALID 19118325 B sha f7a16406d0478f27` (the size and the 16-hex sha match `valuescript.wasm`); that run's output was removed before a full cmp |
+| 2 | 3:45:56–3:52:21 PM | 3.8 | ~75 | 58 | 251 | **384.6** | **cmp: byte-identical**; sha256 f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b |
+| 3 | 3:52:21–3:58:33 PM | 4.4 | ~73 | 51 | 248 | **372.5** | **cmp: byte-identical**; the same sha256 |
+
+- The installed `src/vs/kernel/wasm/valuescript.wasm` has sha256
+  f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b. **Every byte-for-byte check run (2 and 3) matched**;
+  run 1 matched on size and sha prefix.
+- Run 2 overlapped this lane's two short suite runs (~30 s and ~60 s, not under the lock), so it carries a little
+  contention. The run-1 total includes the one-time native build.
 - The static leg is seconds-scale, about 4,000× the dynamic edit, so it gets no millisecond gate. Its price-ledger rows
   are `link` 533 s and `probe-pair` 360 s.
-- There was one run, not three. Each run takes ~10 minutes of all 8 CPUs on a shared box.
 - The harvest leg (session-start harvest of one edited form) was not re-measured. Its ledger figure is 22.3 s for one
   core.vs form.
 - A builder-image session compiles the miniature's `stamp` edit to records (records only, no install) with a D row of
@@ -139,7 +181,12 @@ Both thresholds are flags (`--p95-ms`, `--max-ms`) if a quieter machine warrants
 
 - The dev image must already be present. Here it is the committed landing's image. `vs build --dev-image` (~618 s)
   makes it when it is missing.
-- The embedder is built by `term/hosts/c/build`, which is outside this harness.
+- The embedder is built by `term/hosts/c/build`, which is outside this harness (see the corrected provenance above).
 - The gate measures the dynamic path only. The static pair is seconds-scale and has no millisecond gate.
-- There is no suite test for the harness's pure helpers (`ms`, `rank`, `summary`). The tool file runs `main` at load,
-  so a test would need those helpers moved into a src namespace.
+- The pure helpers now live in `src/vs/toolchain/link_latency.vs` (`vs.toolchain.link-latency`): `ms`, `rank`,
+  `summary`, `stat-line`, `row-event`, `fold-event`, `read-request` and `verdict`.
+  - Their suite is `test/vs/link_latency_test.vs`, **63 passed, 0 failed** (`VS_ENGINE=wasmtime bin/vs test -v`).
+  - The namespace carries no records: the compiled-wasm records check reads definitions 18634 · stale 0 · doubled 0.
+  - The new src file moved `build/targets.edn` to 522 targets and `bazel/gen` to stamp d6715891. Both were
+    regenerated; check-build-gen-fresh passes both halves, and check-key-table reads generator = engine B 522/522.
+  - The gate's 13-file suite reads 694 assertions, 13/13 pass.
