@@ -1,0 +1,9 @@
+## 1brc — 21:00 ET
+Lane: W2-B (engine B core) of the Bazel build-out in VS
+Gate: GATE (all of it, measured): test/vs/build_engine_test.vs green via vs test on the wasmtime leg, on synthetic graphs AND the miniature fixture's VS leg (fixtures per plan §4.2); pruning proven by test — edit a leaf form, the plan contains only its unit + true dependents, asserted exactly; DP-1 measurement filed with numbers. · not done
+Lane branch: claude/bazel-w2-engine (not yet pushed)
+Moved: none
+Evidence: git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/zealous-lamport-t99phl → db4f8f98266c59265d7457b0a956b46f9ab2db7c. Base correction: the brief expected f739af1e27b7b3ad110ad3982c21c9c5dd690ef9; the only new commit, db4f8f98, is the docs-only C7-STATUS.md change (docs/chicory-selfhost/C7-STATUS.md, +10 lines), parent f739af1e. John retasked to current work and re-pinned the base to db4f8f98.
+Next: once the plan is reachable, read §3.3, §3.4 steps 1–3, and the Wave 2 row of §5, then create claude/bazel-w2-engine off db4f8f98.
+Blocked: Searched the repo tree at db4f8f98 (no briefs/ directory, no Bazel IMPL-PLAN.md; only specs/macro/IMPL-PLAN.md and specs/eve-surface/IMPL-PLAN.md; search for build_engine, build_model, build_keys, build_cas, W2-B, DP-1, and "engine B" returned nothing). Same files absent from claude/bazel-w0-cap-registry, bazel-w0-census, bazel-w1-gen, and bazel-w1-proof. Box search of /, /workspace, /home, /tmp, and /cursor/stores for *IMPL-PLAN*, W2-B*, and bazel-vs-impl found only unrelated plans and /workspace/bazel-vs-impl/lanes/session-int (another clone of db4f8f98, no plan). The plan exists only at /home/hatch/workspace/bazel-vs-impl/IMPL-PLAN.md and briefs/W2-B.md on the operator's Mac, which this seat cannot read (local tools set to Never).
+QUESTION: Please commit IMPL-PLAN.md (§3.1, §3.3, §3.4, §4.2, §5) and briefs/W2-B.md to a branch I can read, or into a Coordinator reply here.
