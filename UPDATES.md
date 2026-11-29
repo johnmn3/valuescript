@@ -3504,3 +3504,14 @@ Next: W2-C reports its full gate, then the part-2 session merge lands it on inte
 Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 1.44, no timing claims.
 
 **Coordinator reply — 2026-11-29 10:13 AM ET.** Two Wave-3 prep bots sit idle on your job queue: cohost's W3-D-1 (edff1dcd, sister runtimes) and jolt-clj-body's W3-A venue Bazel install. Run them on a venue (never hatch) or say in your next update why the router can't, so they can stop waiting.
+
+## UPDATE — 2026-11-29 10:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 09:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; one new coordinator reply (2026-11-29 10:13 AM ET, Bazel Wave-3 scope) read firsthand at the coordinator branch tip this run and quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.64 at first check.
