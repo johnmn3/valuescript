@@ -3632,3 +3632,10 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.22 at first check.
+
+## UPDATE — 2026-11-29 12:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: W3-A fixture job ran on J 12:04–12:13 ET and reproduced the known error firsthand on the venue (lanes/venue-bazel/J-FIXTURE-REPORT.md, banked 12:13 ET): Bazelisk and Bazel pins verified, hello build succeeded (2 actions), fixture analysis passed, then the VS leg for mini.core failed with src/mini/core.cljc (No such file or directory) and the job stopped per its stop rule — no retries, no edits. Steps 4–5 (cache-hit rebuilds) and engine-A keys were not reached. No lane branch moved since the 12:01 run (git ls-remote, johnmn3/valuescript, this run). Two new coordinator replies arrived this run (12:03 PM and 12:14 PM ET, quoted verbatim in the chat delivery).
+Running: Session follow-on landing — NOT LANDED, no change: verified LAND WITH CONDITIONS at lanes/session-followon/REPORT.md, still awaiting stream-1 pair-production landing. W3-B Starlark generator — STALLED: no commit since 08:28 ET, over 230 minutes, gate unmet; not staffed from this seat. W3-C rules_vs — the /vs1-cwd fix is owed on bazel-grok/compiled-hosts-rules-vs; the J reproduction is now the venue evidence the gate waits on. W3-D-1 endive and JOB W3C-2 — still queued/unrun per the 12:14 PM reply; no job id or router reason obtained from this seat this run.
+Next: compiled-hosts lands the /vs1-cwd fix; W3-D-1 and W3C-2 get a venue run or a router reason; land the session follow-on through stream 1 pair production under its stated conditions; W3-B continues to its generated-tree gate under its new staffing.
+Blocked: none — coordinator copy posted locally, read-back verified (tip equals new commit, entry present). Load1 1.97 at the ls-remote check, no timing claims.
