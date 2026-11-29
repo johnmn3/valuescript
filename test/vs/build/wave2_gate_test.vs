@@ -1,0 +1,152 @@
+(ns wave2-gate-test
+  "Wave-2 gate harness for W2-C: a scripted REPL session over the miniature
+   fixture (test-fixtures/build/mini, plan §4.2) produces an exact expected
+   action log, and a second identical session is all cache hits — proven by
+   parsing the log, not by inspecting engine or CAS state.
+
+   Files:
+     test/vs/build/miniature-session.edn     — the scripted session (units, edit steps, :repl payloads)
+     test/vs/build/EXPECTED-action-log.txt   — exact run-1 log lines (the contract)
+     test/vs/build/wave2_gate_test.vs        — this test
+
+   How W2-C runs it (from the tree root, wasmtime leg):
+
+       VS_ENGINE=wasmtime bin/vs test -v 'test/vs/build/wave2_gate_test\\.vs$'
+
+   SESSION DRIVER. A driver is a map with:
+     :open  [opts] -> session     opts is {:cas-root <path>}
+     :run   [session] -> session  apply miniature-session.edn once; the session then has a log
+     :log   [session] -> [row]    Bazel-shaped {:label :key :tier :outcome :ms} in plan order
+
+   `engine-driver` (the default, bound to `driver`) is the W2-B reference:
+   vs.build-engine + a W2-A disk-tier, so a fresh session 2 is served from
+   the CAS when :actions is empty. W2-C plugs in by rebinding `driver` to a
+   map whose :run feeds the same script (or its :repl payloads) through
+   vs.session-hook (open, plan!, lookups, done!) and whose :log returns the
+   hook engine's full log rows (not the abbreviated ACT report lines). This
+   branch does not merge or edit W2-C sources; the hook is not required here.
+
+   The EXPECTED keys are the published W2-B engine keys for this graph
+   (mini.core 04ffeab2…, mini.app 54dd4395…). New namespace: no records."
+  {:vs/lang true}
+  (:require [clojure.test :refer [deftest is testing]]
+            [vs.build-engine :as eng]
+            [vs.toolchain.build-cas :as cas]))
+
+(def session-path "test/vs/build/miniature-session.edn")
+(def expected-path "test/vs/build/EXPECTED-action-log.txt")
+(def cas-root "/.vs-src-test/build-wave2-gate")
+
+(defn- read-text
+  "the file at p as a string, or nil if it is missing"
+  [p]
+  (let [r (wasi/path-read p)]
+    (if (number? r) nil r)))
+
+(defn- log-text
+  "the exact action-log file body for rows: one pr-str line each, trailing newline"
+  [rows]
+  (apply str (map (fn [e] (str (pr-str e) "\n")) rows)))
+
+(defn- parse-log
+  "rows parsed from an action-log file body (one EDN map per non-blank line)"
+  [s]
+  (let [ls (filter (fn [l] (not= l "")) (clojure.string/split (or s "") "\n"))]
+    (mapv read-string ls)))
+
+(defn- rm-rf!
+  "remove file or directory p, recursively; missing is fine"
+  [p]
+  (let [r (wasi/path-filestat p)]
+    (cond (number? r) nil
+          (= 3 (.charCodeAt r 16)) (do (doseq [n (or (cas/list-dir p) [])] (rm-rf! (str p "/" n)))
+                                       (wasi/path-remove-directory p))
+          :else (wasi/path-unlink-file p))))
+
+(defn- load-script
+  "the scripted session map from miniature-session.edn"
+  []
+  (read-string (read-text session-path)))
+
+(defn- graph-from-script
+  "the W2-B unit graph for the script's :units (ids, kinds, starting digests, deps).
+   :source is recorded on the unit when present but is not part of the action key."
+  [script]
+  (let [g (reduce (fn [g u]
+                    (let [g (eng/add-unit g (:id u) (or (:kind u) :ns))
+                          g (if (:digest u) (eng/set-digest g (:id u) (:digest u)) g)]
+                      (if (:source u) (eng/set-source g (:id u) (:source u)) g)))
+                  (eng/empty-graph)
+                  (:units script))]
+    (reduce (fn [g u]
+              (reduce (fn [g d] (eng/add-dep g (:id u) d)) g (or (:deps u) [])))
+            g
+            (:units script))))
+
+(defn- apply-step
+  "graph after one :edit step (dirty set, told sources, told digests), then settle-plan at ms 0"
+  [g step]
+  (let [r (eng/edit g (set (:dirty step)) (or (:src step) {}) (or (:digests step) {}))]
+    (eng/settle-plan (:graph r) (:plan r) 0)))
+
+(def engine-driver
+  "reference driver: vs.build-engine over an optional W2-A disk-tier at :cas-root.
+   Session 1 records :built manifests; a later :open with the same root and a
+   fresh graph (empty :actions) is served from cas/get-manifest."
+  {:open (fn [opts]
+           (let [root (or (:cas-root opts) cas-root)]
+             {:cas-root root :cas (cas/disk-tier root)}))
+   :run (fn [session]
+          (let [script (load-script)
+                g0 (assoc (graph-from-script script) :cas (:cas session))
+                g (reduce apply-step g0 (:steps script))]
+            (assoc session :log (:log g))))
+   :log (fn [session] (:log session))})
+
+(def driver
+  "the driver this harness runs. Default: engine-driver. W2-C rebinds to a
+   vs.session-hook driver that implements the same :open / :run / :log keys."
+  engine-driver)
+
+(defn- run-once
+  "one scripted session opened at cas-root (the root is not emptied here)"
+  [root]
+  (let [d driver
+        s ((:run d) ((:open d) {:cas-root root}))]
+    ((:log d) s)))
+
+(defn- run-twice
+  "two identical sessions: a fresh CAS, run 1, then a new session on the same CAS (simulating a new REPL)"
+  []
+  (rm-rf! cas-root)
+  (let [log1 (run-once cas-root)
+        log2 (run-once cas-root)]
+    (rm-rf! cas-root)
+    {:log1 log1 :log2 log2}))
+
+(deftest wave2-gate-scripted-session
+  (let [r (run-twice)
+        expected (read-text expected-path)
+        text1 (log-text (:log1 r))
+        text2 (log-text (:log2 r))
+        parsed1 (parse-log text1)
+        parsed2 (parse-log text2)
+        parsed-exp (parse-log expected)]
+    (testing "run 1 matches the expected action log exactly (file bytes / lines)"
+      (is (some? expected))
+      (is (= expected text1))
+      (is (= 2 (count parsed-exp)))
+      (is (= 'mini.core (:label (nth parsed1 0))))
+      (is (= 'mini.app (:label (nth parsed1 1))))
+      (is (= "04ffeab2833e91404dcccc337a5d8accbdda554e353adbe921e63b35c0c55fd7" (:key (nth parsed1 0))))
+      (is (= "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb" (:key (nth parsed1 1))))
+      (is (not (some (fn [e] (= 'mini.unused (:label e))) parsed1)))
+      (is (not (clojure.string/includes? expected "mini.unused"))))
+    (testing "run 2 is all cache hits, asserted by parsing the log, not internal state"
+      (is (= (count parsed-exp) (count parsed2)))
+      (is (= (mapv :key parsed-exp) (mapv :key parsed2)))
+      (is (= (mapv :label parsed-exp) (mapv :label parsed2)))
+      (is (every? (fn [e] (= :hit (:outcome e))) parsed2))
+      (is (every? (fn [e] (or (= 1 (:tier e)) (= 2 (:tier e)))) parsed2))
+      (is (not (some (fn [e] (= 'mini.unused (:label e))) parsed2)))
+      (is (not (some (fn [e] (= :built (:outcome e))) parsed2))))))
