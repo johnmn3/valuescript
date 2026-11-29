@@ -45,13 +45,15 @@ required to fetch a blob (copy by digest and sha256sum).
 ## W4-C — ds-lanes (glojure)
 
 - Pin: `glojurelang/glojure` v0.7.22, peeled `28890e905f38cb8f136e681b920b09abbc5ba1f2` (not `@latest`; not eve's `glj-eve` consumer).
-- Artifact: `glj`
-  - rehearsal sha256: `12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06` (30087514 bytes)
-  - stand-in: `cas-standin/cas/12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06`
-- Fetch: `cp cas-standin/cas/<sha256> glj && chmod +x glj && test "$(sha256sum glj | awk '{print $1}')" = "<sha256>"`
-- Rebuild: Go 1.24+, `go build -o glj ./cmd/glj` at the peeled sha. This command is **not** byte-reproducible on this box (two immediate rebuilds produced different sha256s and Go buildids; smoke still printed `glojure v0.7.22`). Prefer the fetched rehearsal digest, or record a new digest if you rebuild.
+- Canonical artifact: `glj` built with `CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj` under official go1.24.13.
+  - sha256: `223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067` (28580370 bytes)
+  - stand-in: `cas-standin/cas/223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067`
+  - Proven byte-identical across two box builds (2:10:48–2:11:07 PM ET).
+- Historical row (not canonical): earlier `go build -o glj ./cmd/glj` with go 1.27.3, sha256 `12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06` (30087514 bytes) still on disk at `cas-standin/cas/12bf3f5c…`.
+- Fetch: `cp cas-standin/cas/223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067 glj && chmod +x glj && test "$(sha256sum glj | awk '{print $1}')" = "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"`
+- Rebuild: do not rely on a system Go. Use official go1.24.13 (linux-amd64 sha256 `1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730`; linux-arm64 sha256 `74d97be1cc3a474129590c67ebf748a96e72d9f3a2b6fef3ed3275de591d49b3`) in a job-local dir, then `CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj`. That flag set was byte-identical on this box. A plain `go build -o glj ./cmd/glj` is not.
 - Smoke: `./glj --version` — expect `glojure v0.7.22`, exit 0. This smoke works from the blob alone in a clean directory.
-- Venue: FAILED as filed (2:05 PM ET). J has no Go (`go: command not found`, exit 127). No venue digest. Keep using the rehearsal blob or rebuild at the pin (Go 1.24+). The venue receipt completes when Go ≥ 1.24 exists on J.
+- Venue: the 1:54 PM ET filing FAILED (`go: command not found`, exit 127). Re-filed self-contained 2:11 PM ET in `job-requests/W3-D-3-glojure.md` (job-local go1.24.13, nothing installed system-wide). No venue digest yet.
 
 ## Endive (not a Wave 4 consumer above, but the other built sister)
 

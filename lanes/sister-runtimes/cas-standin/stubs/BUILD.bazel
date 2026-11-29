@@ -24,7 +24,7 @@ sister_runtime(
     name = "glojure",
     sister = "glojure",
     version = "0.7.22",
-    digest = "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06",
+    digest = "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067",
     smoke_command = "./glj --version",
 )
 

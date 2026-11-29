@@ -1,56 +1,64 @@
-;; glojure — complete manifest. Box rehearsal artifact is the CAS blob.
-;; A later same-box rebuild at the same pin was not byte-identical (see REPORT).
+;; glojure — complete manifest.
+;; Canonical artifact is the reproducible box build (go1.24.13, CGO_ENABLED=0
+;; -trimpath -ldflags=-buildid=), proven byte-identical across two builds.
+;; The earlier 12:32 PM ET rehearsal digest is kept as a historical row.
 {:sister    :glojure
  :pin       {:repo "glojurelang/glojure"
              :ref  "v0.7.22"
              :sha  "28890e905f38cb8f136e681b920b09abbc5ba1f2"}
- :build     {:command "go build -o glj ./cmd/glj"}
- :rehearsal {:kind "rehearsal"
-             :venue "box (REHEARSAL — not venue proof)"
+ :build     {:command "CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj"
+             :go "go1.24.13 (official tarball, job-local PATH)"}
+ :canonical {:kind "reproducible-rehearsal"
+             :venue "box (REHEARSAL of the re-filed flag set — not venue proof)"
+             :when-et "2026-11-29 2:10:48–2:11:07 PM ET"
+             :command "CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj"
+             :go "go version go1.24.13 linux/amd64"
+             :tarball {:name "go1.24.13.linux-amd64.tar.gz"
+                       :sha256 "1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730"}
+             :byte-identical true
+             :rebuild-1 {:wall-s 18 :sha256 "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067" :size-bytes 28580370}
+             :rebuild-2 {:wall-s 1  :sha256 "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067" :size-bytes 28580370}
+             :loadavg {:start "6.49 5.93 4.47"
+                       :start-et "2026-11-29 2:10:48 PM ET"
+                       :end "9.27 6.61 4.73"
+                       :end-et "2026-11-29 2:11:07 PM ET"}
+             :artifact {:path "glj"
+                        :size-bytes 28580370
+                        :sha256 "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"}
+             :smoke {:command "./glj --version" :exit 0 :result "glojure v0.7.22"}
+             :cas {:blob "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"
+                   :blob-path "cas-standin/cas/223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"
+                   :blob-on-disk true
+                   :action-key "404754ab1450d14e90b2e7a7a70fbb0bc9d95b0d816bc5e958ada67996b3bd78"
+                   :ac-path "cas-standin/ac/404754ab1450d14e90b2e7a7a70fbb0bc9d95b0d816bc5e958ada67996b3bd78"
+                   :action-key-kind "stand-in (not a §3.3 build_keys key)"}}
+ :rehearsal {:kind "historical-rehearsal"
+             :venue "box (REHEARSAL — not venue proof; superseded as the canonical digest)"
              :when-et "2026-11-29 12:32 PM ET"
-             :wall-s 15
-             :loadavg {:start "3.26 3.48 2.63"
-                       :start-et "2026-11-29 12:32:38 PM ET"
-                       :end "5.24 3.94 2.80"
-                       :end-et "2026-11-29 12:32:53 PM ET"}
+             :command "go build -o glj ./cmd/glj"
              :tools "go version go1.27.3 linux/amd64"
-             :build-exit 0
+             :wall-s 15
              :artifact {:path "glj"
                         :size-bytes 30087514
                         :sha256 "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"}
-             :smoke {:command "./glj --version"
-                     :exit 0
-                     :result "glojure v0.7.22"}
+             :smoke {:command "./glj --version" :exit 0 :result "glojure v0.7.22"}
              :cas {:blob "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"
                    :blob-path "cas-standin/cas/12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"
                    :blob-on-disk true
-                   :action-key "75d06869401bf3b85f9bb43624b961a94165f9126f46cc42fc0d1e1e189d266b"
-                   :ac-path "cas-standin/ac/75d06869401bf3b85f9bb43624b961a94165f9126f46cc42fc0d1e1e189d266b"
-                   :action-key-kind "stand-in (not a §3.3 build_keys key)"}}
+                   :note "kept as a historical row; not the canonical digest"}}
  :venue     {:kind "venue"
              :venue "J"
              :source "Coordinator reply — 2026-11-29 2:05 PM ET on toby/coordinator-updates @ 19b54eeea207b6875cc71a5a3db156717b53c777"
-             :status "FAILED as filed"
-             :pin-verified "28890e905f38cb8f136e681b920b09abbc5ba1f2"
+             :status "FAILED as filed (first filing); re-filed self-contained 2:11 PM ET"
              :failure "go: command not found, script exit 127; go absent from PATH, /usr/local/go, /opt/go, ~/go, ~/.local/bin"
-             :note "No build attempted, no fix improvised. The receipt completes the moment Go >= 1.24 exists on J. No artifact, no sha256."}
- :determinism {:command "go build -o glj ./cmd/glj"
+             :refile "job-requests/W3-D-3-glojure.md — job-local official go1.24.13 tarball, sha-verified, nothing installed system-wide"}
+ :determinism {:command "CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj"
+               :go "go1.24.13 linux/amd64"
                :pin "28890e905f38cb8f136e681b920b09abbc5ba1f2"
-               :when-et "2026-11-29 2:02 PM ET"
-               :byte-identical false
-               :rehearsal {:sha256 "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06" :size-bytes 30087514}
-               :rebuild-1 {:sha256 "8362b2e26e8d74a3bb318aac01e89ca97bbee95cd9a17201a06244ce96bbdd1b" :size-bytes 30083346 :wall-s 11}
-               :rebuild-2 {:sha256 "e6029cf30fcf8b826e4af5daf59b69b90b86b713d4a377267f2f951618b762f7" :size-bytes 30083354 :wall-s 9}
-               :smoke "all three printed glojure v0.7.22, exit 0"
-               :note "Go buildids differed; the filed command does not pass -trimpath or -ldflags=-buildid="}
- :fetch-proof {:kind "rehearsal"
-               :when-et "2026-11-29 2:04:54 PM ET"
-               :wall-s 0
-               :loadavg {:start "5.70 5.20 3.60" :end "5.70 5.20 3.60"}
-               :proof-dir "/tmp/tmp.r8uUs6Bjy9"
-               :digest-match true
-               :smoke-exit 0
-               :smoke "glojure v0.7.22"
-               :no-rebuild true}
+               :when-et "2026-11-29 2:10:48–2:11:07 PM ET"
+               :byte-identical true
+               :sha256 "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"
+               :earlier-unflagged-builds {:byte-identical false
+                                          :note "plain go build ./cmd/glj at 2:02 PM ET with go 1.27.3 produced three different digests; see REPORT.md"}}
  :trust-tier :team/local
- :note "rehearsal blob on disk only, not committed; later rebuilds are not the CAS digest"}
+ :note "canonical blob on disk only, not committed"}

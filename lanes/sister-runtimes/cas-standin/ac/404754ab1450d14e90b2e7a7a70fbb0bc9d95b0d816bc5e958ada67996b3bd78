@@ -1,0 +1,17 @@
+;; Stand-in action-cache entry. NOT a §3.3 build_keys action key.
+{:standin-action-key "404754ab1450d14e90b2e7a7a70fbb0bc9d95b0d816bc5e958ada67996b3bd78"
+ :sister    :glojure
+ :kind      :reproducible-rehearsal
+ :pin       "28890e905f38cb8f136e681b920b09abbc5ba1f2"
+ :command   "CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj"
+ :go        "go1.24.13 linux/amd64"
+ :output    {:sha256 "223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"
+              :cas-path "cas-standin/cas/223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067"
+              :blob-on-disk true
+              :size-bytes 28580370}
+ :wall-s    18
+ :smoke-exit 0
+ :byte-identical-across-two-builds true
+ :trust-tier :team/local
+ :key-material "standin-v1\ncommand=CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj\ngo=go1.24.13 linux/amd64\nkind=reproducible-rehearsal\noutput=223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067\npin=28890e905f38cb8f136e681b920b09abbc5ba1f2\nsister=glojure\nsmoke_exit=0\nwall=18\n"
+}

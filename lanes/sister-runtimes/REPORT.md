@@ -10,7 +10,7 @@ Consumers: `CONSUMERS.md`. CAS stand-in: `cas-standin/` (`BLOBS.md` is the commi
 |---|---|---|---|---|---|---|
 | endive (`vs-interp`) | `johnmn3/valuescript` `spike/chicory-selfhost` `c73d7fe773d1354953ec681ee9e0d90331bcfbc7` | `cc -o aot/out/build aot/build.c && aot/out/build` | cc Debian 14.2.0; OpenJDK 21.0.13.1 | WALL-SEC 11; LOAD-START `1.43 1.62 1.88` at 12:25:14 PM ET; LOAD-END `1.76 1.68 1.90` at 12:25:25 PM ET | 178720 bytes; sha256 `fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56`; smoke exit 64, `usage: vs-interp …` | **J, 12:42 PM ET**: WALL-SEC 15; load 0.19 → 0.50; cc 14.2.0, OpenJDK 21.0.9; 194576 bytes; sha256 `1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943`; SMOKE-EXIT 64, usage line matched. Blob is on J, not on this box. |
 | wasm CPython 3.13.18 | `johnmn3/valuescript` `claude/zealous-lamport-t99phl` `9f2bdd2a267590bb09e562c0b310baa91ca47ce8` (`specs/sister/lpy/rebuild.sh`) | `bash specs/sister/lpy/rebuild.sh <root>` then wasmtime sys.version | Python 3.13.5; GNU Make 4.4.1 (required); wasmtime 45.0.1; wasi-sdk 24 | WALL-SEC 94 (retry; first attempt failed in 22 s, missing `make`); LOAD-START `5.06 2.82 2.25` at 12:29:54 PM ET; LOAD-END `6.34 3.90 2.69` at 12:31:28 PM ET | 29336504 bytes; sha256 `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00` (**does not** match SOURCES `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868`); smoke exit 0, `3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk …]` | **J, 2:05 PM ET, DONE**: WALL-SEC 221; LOAD-START 0.37 at 2:00:31 PM ET; LOAD-END 3.65 at 2:04:12 PM ET (single load figures as reported); 29338256 bytes; sha256 `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7`; matches neither SOURCES `d87211f0…` nor rehearsal `739110bc…`; smoke 3.13.18 version line under wasmtime, exit 0 (exact line not quoted). Blob is on J, not on this box. |
-| glojure v0.7.22 | `glojurelang/glojure` tag v0.7.22 peeled `28890e905f38cb8f136e681b920b09abbc5ba1f2` | `go build -o glj ./cmd/glj` then `./glj --version` | go 1.27.3 linux/amd64 (go.mod asks 1.24+) | WALL-SEC 15; LOAD-START `3.26 3.48 2.63` at 12:32:38 PM ET; LOAD-END `5.24 3.94 2.80` at 12:32:53 PM ET | 30087514 bytes; sha256 `12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06`; smoke exit 0, `glojure v0.7.22` | **J, 2:05 PM ET, FAILED as filed**: staged at `28890e905f`; `go: command not found`, exit 127; go absent from PATH, `/usr/local/go`, `/opt/go`, `~/go`, `~/.local/bin`. No build, no artifact. Completes when Go ≥ 1.24 exists on J. |
+| glojure v0.7.22 | `glojurelang/glojure` tag v0.7.22 peeled `28890e905f38cb8f136e681b920b09abbc5ba1f2` | **canonical:** `CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj` under official go1.24.13 (job-local tarball). Historical: `go build -o glj ./cmd/glj` | official go1.24.13 linux/amd64 (tarball sha256 `1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730`) | two builds, byte-identical: WALL-SEC 18 then 1; LOAD-START `6.49 5.93 4.47` at 2:10:48 PM ET; LOAD-END `9.27 6.61 4.73` at 2:11:07 PM ET | **canonical** 28580370 bytes; sha256 `223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067`; smoke exit 0, `glojure v0.7.22`. Historical (12:32, go 1.27.3, not reproducible): 30087514 bytes, `12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06` | First filing FAILED (`go: command not found`, exit 127). **Re-filed self-contained 2:11 PM ET** (`job-requests/W3-D-3-glojure.md`): job-local go1.24.13, nothing installed system-wide. |
 | TeaVM 0.14.1-c1 | `johnmn3/atom.broker` `lane-m/teavm-c1-j6` `8023e82aecacd98294399a468c15c6644a58dce9` | `bash multi-bodied/teavm/fetch-fork-upstream.sh` then `bash multi-bodied/teavm/test/fork-hello.sh` | OpenJDK 21.0.13.1; Node v24.22.1; Gradle 9.3.1 | WALL-SEC 106; LOAD-START `4.18 3.89 2.88` at 12:34:21 PM ET; LOAD-END `5.81 4.64 3.27` at 12:36:07 PM ET | core-0.14.1-c1.jar 3006675 bytes, sha256 `1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63`; classlib 17731323 / `b37b3ba5…`; tools/core 68350 / `b3453446…`; smoke exit 0, `c1-fork-ok 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef` | **J, 2:05 PM ET, NOT RUN**: the request file failed a runtime safety check on Toby's seat; nothing was staged. Re-file is `job-requests/W3-D-4-teavm.md` (same pin and commands; see 2:07 PM ET note). |
 
 Jank is omitted (see discrepancies). Times are America/New_York.
@@ -43,6 +43,16 @@ The other three were proven 2026-11-29 2:04:54–2:04:55 PM ET from the stand-in
 
 `go version -m` showed the same `vcs.revision=28890e90…` and `vcs.modified=false` on all three. The filed command does not pass `-trimpath` or `-ldflags=-buildid=`. The CAS blob is the original rehearsal `glj`, not a later rebuild. Endive was already known not to be byte-reproducible across the box and J toolchains (178720 / `fa70c33e…` vs 194576 / `1860108a…`, same smoke).
 
+
+The filed command without those flags is not reproducible. The re-filed command is. On this box, official go1.24.13 linux/amd64 (tarball sha256 `1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730`, verified against go.dev/dl) was unpacked into `/tmp/w3d3-go124` and used only via `PATH` (nothing installed system-wide). Two independent `CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj` at pin `28890e90…`, 2:10:48–2:11:07 PM ET, produced the same digest. `cmp` reported identical files; `go tool buildid` was empty. Both smoked `glojure v0.7.22`, exit 0.
+
+| build | WALL-SEC | size | sha256 | smoke |
+|---|---:|---:|---|---|
+| repro 1 (go1.24.13, trimpath, CGO_ENABLED=0, -buildid=) | 18 | 28580370 | `223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067` | `glojure v0.7.22` |
+| repro 2 (same flags, same toolchain, fresh dir) | 1 | 28580370 | `223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067` | `glojure v0.7.22` |
+
+That digest is now the canonical glojure artifact in the CAS stand-in, `BLOBS.md`, the manifest, stubs, and `CONSUMERS.md`. The 12:32 rehearsal digest `12bf3f5c…` is kept as a historical row.
+
 ## wasm CPython SOURCES digest mismatch
 
 The 2026-11-23 SOURCES row quotes `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` for `python.wasm`. This box's 2026-11-29 build is `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00`. Cause, from the artifact and CPython sources (not a guess):
@@ -52,6 +62,19 @@ The 2026-11-23 SOURCES row quotes `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c359
 3. **SDK series looks the same.** The binary identifies as `Clang 18.1.2-wasi-sdk` and `wasi-sdk-24.0-x86_64-linux`, which is the SDK SOURCES names. The mismatch is not explained by a different wasi-sdk major.
 
 This has not been re-proven by reproducing `d87211f0…` under a pinned epoch and path. The venue sha256 should also be compared to both digests and is allowed to differ.
+
+
+## wasm CPython reproducibility fix (not rebuilt)
+
+Do not rebuild CPython on this box now. For a later venue run or a re-file, pin both a `SOURCE_DATE_EPOCH` and a fixed output path in the job command so the artifact does not bake in the clock or the work-dir path. CPython's `Tools/wasm/wasi.py` already honors `SOURCE_DATE_EPOCH`. A suggested command (epoch is 2026-11-23 10:48:00 ET, the start time named in the SOURCES comment; it is **not** proven to reproduce `d87211f0…` because this was not rebuilt):
+
+```
+export SOURCE_DATE_EPOCH=1795448880
+OUT=/tmp/w3d-lpy
+bash specs/sister/lpy/rebuild.sh "$OUT"
+```
+
+The already-filed W3-D-2 command used `OUT=/tmp/w3d-lpy` but did not set `SOURCE_DATE_EPOCH`; the venue digest `9a78637e…` is a third distinct value, which fits. The box rehearsal used `/tmp/w3d2-lpy-rehearsal` and that path is visible in `python.wasm`.
 
 ## Plan discrepancies (already noted, still true)
 
@@ -82,6 +105,10 @@ When a later RESULT lands (or a venue blob becomes readable without ssh), fill e
 Endive's venue fields (1–5) are already filled from the 12:42 PM ET coordinator reply; step 7 is still open because the venue binary is not on this box.
 
 toby/coordinator-updates was re-read at 2:07 PM ET. Commit `19b54eeea207b6875cc71a5a3db156717b53c777` (2:05 PM ET) is the W3-D-2/3/4 venue note folded above. Full venue write-up is cited as `lanes/venue-bazel/W3D234-RECEIPTS.md` (not pulled into this branch here).
+
+### 2026-11-29 2:11 PM ET — W3-D-3 re-filed self-contained; reproducible glj is canonical
+
+W3-D-3 is re-filed in `job-requests/W3-D-3-glojure.md`. The job downloads official go1.24.13 (linux-amd64 sha256 `1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730`; linux-arm64 sha256 `74d97be1cc3a474129590c67ebf748a96e72d9f3a2b6fef3ed3275de591d49b3`) into the venue work dir, verifies the sha, and puts it on `PATH` for that job only — nothing is installed system-wide on J. The build is `CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= -o glj ./cmd/glj` at `28890e90…`. Two box builds with that flag set were byte-identical at sha256 `223b38051997fd0896f384a464bdd4b4ceab1441da507a7f2eb0b3e204a33067` (28580370 bytes). That digest is now the canonical CAS blob; `12bf3f5c…` remains as a historical row.
 
 ### 2026-11-29 2:07 PM ET — venue receipts folded from 19b54eeea
 
