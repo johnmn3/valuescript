@@ -12,3 +12,46 @@ bazel_dep(name = "rules_java", version = "8.6.1")
 
 vs = use_extension("//vs:extensions.bzl", "vs")
 use_repo(vs, "vs")
+
+# ── W4-C (Go + jank rules) ────────────────────────────────────────────────────────────────────────────────────────
+# rules_go for glojure_library / glojure_program (BCR latest 0.65.0, read 2026-11-29 from bazel-central-registry
+# modules/rules_go/metadata.json — not yet resolved on a venue; W4-C's venue job pins it). The Go SDK is the box's
+# measured toolchain: go1.27.3 (every W4-C local measurement used it).
+bazel_dep(name = "rules_go", version = "0.65.0")
+
+go_sdk = use_extension("@rules_go//go:extensions.bzl", "go_sdk")
+go_sdk.download(version = "1.27.3")
+
+# Sister runtimes, fetched by digest (//sister:extensions.bzl; tier-2 CAS first via --repo_env=VS_CAS_ROOT).
+sister = use_extension("//sister:extensions.bzl", "sister")
+
+# glojure v0.7.22 (glojurelang/glojure @ 28890e905f38cb8f136e681b920b09abbc5ba1f2, W3-D's pin). DIGEST: the
+# REPRODUCIBLE build `GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj` with go1.27.3 linux/amd64 —
+# measured equal from two checkout dirs on the box (2026-11-29 14:14 ET): c1ba8325…. W3-D's rehearsal digest
+# 12bf3f5c… (manifests/glojure.edn) is a plain `go build` without -trimpath, and plain builds measured path-dependent
+# (c578b33e… vs ec160c91… from two dirs), so it cannot serve as a cross-machine CAS digest. No upstream URL serves
+# this blob: the venue stages it into $VS_CAS_ROOT/cas/<sha256> (JOB W4C-A step 1).
+sister.runtime(
+    name = "sister_glojure",
+    entry = "glj",
+    platform = "linux-amd64",
+    sha256 = "c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd",
+    sister = "glojure",
+    version = "0.7.22",
+)
+
+# LLVM as a cached toolchain target for jank_library: wasi-sdk 24 (clang 18.1.2, wasm32-wasip1 sysroot). sha256
+# re-derived on the box 2026-11-29 = specs/sister/lpy/SOURCES line 3.
+sister.runtime(
+    name = "sister_wasi_sdk",
+    archive = True,
+    entry = "bin/clang++",
+    platform = "linux-amd64/wasm32-wasip1",
+    sha256 = "c6c38aab56e5de88adf6c1ebc9c3ae8da72f88ec2b656fb024eda8d4167a0bc5",
+    sister = "wasi_sdk",
+    strip_prefix = "wasi-sdk-24.0-x86_64-linux",
+    type = "tar.gz",
+    urls = ["https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-24/wasi-sdk-24.0-x86_64-linux.tar.gz"],
+    version = "24.0",
+)
+use_repo(sister, "sister_glojure", "sister_wasi_sdk")

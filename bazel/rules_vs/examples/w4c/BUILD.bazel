@@ -1,0 +1,54 @@
+# W4-C gate targets. Gates (IMPL-PLAN Wave 4 row, W4-C brief GATE):
+#   (a) //:minihttp builds (the miniature's Go dep, net/http) — and //:miniprobe, its wasip1 program
+#   (b) //:execer — the os/exec finding fixture: tagger FINDING, no tag (fail_on_findings = False so the
+#       finding is asserted from execer.caps.edn; with the default True the action fails naming it)
+#   (c) //:miniprobe's _LegProof: proven ⊆ inferred (build fails otherwise, naming capability + import)
+#   (d) build-twice: //:minihttp's export data + //:miniprobe's module from two output bases, compared by
+#       toolchain/check-build-twice.vs
+#   (e) //:jank_declared_ok builds with declared caps + Layer-2 proof only; //:jank_over_import FAILS its
+#       _LegProof naming wasi:random/random (manual tag: it is the negative fixture, built on its own)
+load("@rules_vs//go:defs.bzl", "glojure_library", "glojure_program")
+load("@rules_vs//jank:defs.bzl", "jank_library")
+
+glojure_library(
+    name = "minihttp",
+    srcs = ["go/minihttp/minihttp.go"],
+    importpath = "example.com/mini/minihttp",
+)
+
+glojure_program(
+    name = "miniprobe",
+    srcs = ["go/cmd/miniprobe/main.go"],
+    deps = [":minihttp"],
+)
+
+glojure_library(
+    name = "execer",
+    srcs = ["fx/go/execer/execer.go"],
+    fail_on_findings = False,
+    importpath = "example.com/w4c/execer",
+)
+
+_JANK_DECLARED = [
+    "wasi:cli/stdout",
+    "wasi:cli/stderr",
+    "wasi:cli/exit",
+    "wasi:io/streams",
+    "wasi:filesystem/types",
+    "wasi:clocks/wall-clock",
+    "wasi:clocks/monotonic-clock",
+    "wasi:cli/environment",
+]
+
+jank_library(
+    name = "jank_declared_ok",
+    caps = {"jank": _JANK_DECLARED},
+    cc_srcs = ["fx/jank/declared_ok.cpp"],
+)
+
+jank_library(
+    name = "jank_over_import",
+    caps = {"jank": _JANK_DECLARED},
+    cc_srcs = ["fx/jank/over_import.cpp"],
+    tags = ["manual"],
+)

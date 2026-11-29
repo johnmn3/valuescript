@@ -9,6 +9,7 @@
    the import(s) that proved it and exits 1 (the build failure). Paths are cwd-relative."
   {:vs/lang true}
   (:require [clojure.string :as str]
+            [vs.cap :as cap]
             [vs.toolchain.build-model :as bm]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.bytes :as b]))
@@ -26,6 +27,10 @@
               (throw (ex-info "usage: build-proof-leg --label L --leg kw --module M --against F --kind inferred|declared --out O" {})))
           legk (keyword leg)
           aset (or (get-in (read-string (slurp against)) [:caps legk]) #{})
+          _ (doseq [c aset]
+              (when-not (contains? cap/capabilities c)
+                (throw (ex-info (str "unknown capability " (pr-str c) " in " kind " caps of " label
+                                     " — the vs.cap registry is the single vocabulary") {}))))
           p (proof/prove-module! (slurp-bytes module))
           proven (:proven p)
           over (mapv (fn [c] {:capability c
