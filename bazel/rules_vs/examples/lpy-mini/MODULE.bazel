@@ -1,0 +1,20 @@
+# W4-B venue workspace: the miniature Python dep under basilisp_library.
+# Venue only — never bazel on the box. Requires LPY_PREFIX and LPY_WASM_DIGEST
+# in the environment (see docs/bazel-lanes/w4-basilisp/venue-bazel.sh).
+module(
+    name = "lpy_mini",
+    version = "0.0.0",
+)
+
+bazel_dep(name = "rules_vs", version = "0.0.1-prep")
+local_path_override(
+    module_name = "rules_vs",
+    path = "../..",
+)
+
+# placeholder; W3-A's venue pin may replace it. rules_java is a transdep of rules_vs.
+bazel_dep(name = "rules_java", version = "8.6.1")
+
+lpy = use_extension("@rules_vs//vs:lpy_repo.bzl", "lpy")
+lpy.runtime()
+use_repo(lpy, "lpy_runtime")

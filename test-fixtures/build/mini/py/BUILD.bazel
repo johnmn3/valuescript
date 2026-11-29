@@ -1,0 +1,24 @@
+# basilisp_library target for the miniature Python dep (W4-B).
+# The valuescript root has no MODULE.bazel; the venue script loads this
+# through bazel/rules_vs/examples/lpy-mini (local_path_override) or a
+# generated overlay. Kept here so the call-site shape is in the fixture.
+
+# load("@rules_vs//vs:basilisp.bzl", "basilisp_library")
+#
+# basilisp_library(
+#     name = "mini_paths",
+#     ns = "mini_paths",
+#     srcs = ["mini_paths.py", "mini_util.py"],
+#     unit = "ns",
+#     sisters = ["lpy"],
+#     caps = {
+#         "lpy": [
+#             "wasi:filesystem/types",
+#             "wasi:filesystem/preopens",
+#             "wasi:io/streams",
+#             "wasi:clocks/wall-clock",
+#             "wasi:clocks/monotonic-clock",
+#         ],
+#     },
+#     runtime_digest = "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00",
+# )

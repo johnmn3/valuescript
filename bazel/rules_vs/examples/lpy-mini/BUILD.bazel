@@ -1,0 +1,35 @@
+load("@rules_vs//vs:basilisp.bzl", "basilisp_library")
+
+package(default_visibility = ["//visibility:public"])
+
+# The miniature's Python dep (IMPL-PLAN §4.2): pathlib + time, plus a second
+# module so the determinism harness can swap compile order.
+basilisp_library(
+    name = "mini_paths",
+    ns = "mini_paths",
+    srcs = [
+        "py/mini_paths.py",
+        "py/mini_util.py",
+    ],
+    unit = "ns",
+    sisters = ["lpy"],
+    caps = {
+        "lpy": [
+            "wasi:filesystem/types",
+            "wasi:filesystem/preopens",
+            "wasi:io/streams",
+            "wasi:clocks/wall-clock",
+            "wasi:clocks/monotonic-clock",
+        ],
+    },
+    runtime = "@lpy_runtime//:wasm_cpython",
+)
+
+basilisp_library(
+    name = "mini_lib",
+    ns = "mini.lib",
+    srcs = ["lpy/mini/lib.lpy"],
+    unit = "ns",
+    sisters = ["lpy"],
+    runtime = "@lpy_runtime//:wasm_cpython",
+)
