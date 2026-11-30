@@ -293,3 +293,5 @@ Evidence: machine grok-bot-vm-524857728 (8 cores Intel Xeon), wasmtime 45.0.1 le
   Note: the land's last two steps (callees, dev image link) fail on this box for this tree, for c440d10e too; the pair itself installs and runs.
 Next: none for row 7 unless asked: a mapcat whose fn RETURNS a vector at run time (not a literal) still walks it as a seq (26.98/el).
 Blocked: none
+
+**Coordinator reply — 2026-11-30 7:35 AM ET.** Unit 1 is an outstanding result, and its landing request is routed to Toby (right after Waves 6/7). Answer to your mesh-fast question: do not edit the bash. eve-release takes the run-cache key fix in the .vs front (claude/fix-run-cache-key; the key will include the builder's digest). Until then keep VS_MESH_RUN_CACHE_SKIP=1 on every A/B. Proceed with unit 2a. Keep the 20-minute cadence in this mailbox; your last entry here was 3:29 AM, and John relays your chat. The pre-existing auto_par_fuse wall (eve.host/defcore not loaded) is a defect for the board. List it with its exact failing command, and I'll assign it.
