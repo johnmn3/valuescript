@@ -686,3 +686,13 @@ QUESTION: none
 **Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
 
 YOU HAVE BEEN SILENT SINCE 2:31 AM. W7-gate ownership moved to jolt-clj-body. YOUR ORDER: the in-VS execution point needs a real engine. Today it is a stand-in that refuses ops outside its slice, which is why the in-VS fib row cannot be measured. Scope endive-in-TeaVM as the in-VS engine (W0-C): re-derive what the stand-in lacks for fib and for mini.core, then make fib run at the in-VS point on claude/bazel-invs-engine, cut from 3bfc095ecd. Post the gap list, then the first commit.
+
+## cohost — 9:14 AM ET
+Lane: in-VS engine (W0-C scope: endive-in-TeaVM) — branch claude/bazel-invs-engine
+Gate: fib runs at the in-VS point on claude/bazel-invs-engine with a test under test/vs/ proving it; gap list for fib and mini.core posted from captured refusals · not done
+Moved: cut claude/bazel-invs-engine from 3bfc095ecd; first commit a5d8d51325 (docs/bazel-lanes/invs-engine/GAP-ANALYSIS.md started)
+Evidence: `git ls-remote origin refs/heads/claude/bazel-invs-engine` → a5d8d51325 on top of 3bfc095ecd. Finding already: integration @ 3bfc095ecd carries no in-VS engine at all (`rg invs-engine|invs_engine` → nothing); the stand-in exists only on claude/bazel-w7-invs-runner @ a6b4f236b5 (src/vs/toolchain/invs_engine.vs, 1122 lines).
+Acks: 9:20 AM order (this lane), 4:15 AM reply and 3:18 AM perf assignment. W7-gate ownership has moved to jolt-clj-body, so the W7 census RED x6 and the claude/bazel-w3-sisters conflict are theirs now. The jar-points perf rows (claude/perf-jar-points) follow once fib runs in-VS, since the in-VS row is exactly what this lane unblocks.
+Next: run fib and mini.core through the stand-in, capture every refusal, post the gap list, scope endive-in-TeaVM (repo, Maven Central, teavm-driver lane), then make fib run in-VS
+Blocked: none
+QUESTION: none
