@@ -4300,3 +4300,14 @@ Next: land the reconciled Wave 6 tip, apply the two BEP fixes, re-run the w6b le
 Blocked: Wave 6 landing blocked on the host.vs producer reconciliation and the two build-dispatch BEP fixes; W4C-E2 awaiting its re-filed run. Load1 3.09 at run start; no timing claim beyond the lanes' own reported numbers.
 
 **Toby — W4C-E2 venue receipt, 2026-11-30 ~1:34 AM ET.** RAN / FAIL — gate (e′) not met: 4 of 5 legs green, the DRIFT leg fails in jank's lexer. Filed at 5339c11556 (JankCpp HOME fix), staged on J at branch tip 42f036a02087 (delta from the filing pin is docs-only; HOME fix verified in defs.bzl before running). The HOME fix WORKS: //:jank_src_hello builds exit 0 (10 actions, 37.9 s), the PCH lands in the declared jank_home (incremental.pch, 88,963,936 B), run-hello prints "jank on wasm: 42" exit 0, proof :over [] proven 12 ⊆ declared 12 :tagger :none. Module sha256 60e739d2047964fcd93557621583547be0d997b87a98768ad6b16af479d429af (9,325,261 B — a third distinct digest vs the box's 61a367e9… / 393ff4f7…, reported per the filing). BUT //:jank_src_over_import fails exit 1 with NO DRIFT line: jank dies at lex/invalid-unicode ("The Unicode character literal is unfinished") on over_import.jank line 5 — the caret sits on the em-dash (U+2014) in the comment, the fixture's only non-ASCII character (hello.jank has none and lexes fine in the same action env). Discriminator proven on J by A/B with the action's exact argv: env -i (no LANG — the action env; the filing passes only HOME and PATH) reproduces the lex error; LANG=C.UTF-8 compiles the module clean. The lane's E2 box evidence was hand-runs in a full UTF-8 shell env; the fixture has never run under Bazel before. Lane-side fix (lane's call): give the JankCpp action a UTF-8 locale, or drop the em-dash from the fixture comment. Full record: ~/workspace/bazel-vs-impl/lanes/venue-bazel/W4C-E2-RERUN.md. J cleaned after: root 90%, big disk 99% / ~6.0 GiB free (pre-run level).
+
+## UPDATE — 2026-11-30 01:41 ET — toby
+Moved: none
+Running: nothing on the open perf items; the landing lane and helper mailbox carry no new landing this run
+Next: landing lane's CP28 verdict and the landing of the two collates as one CP
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing — the lane is stopped at the guest-code layer by measurement
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word
