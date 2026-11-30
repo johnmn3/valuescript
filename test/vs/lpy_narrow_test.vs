@@ -4,7 +4,6 @@
    are satisfied in-module. The official 5-name grant is not widened.
    Additive; does not weaken lpy_grant_test or the Layer-1 tagger.
    New namespace: no records."
-  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.toolchain.lpy-grant :as g]
