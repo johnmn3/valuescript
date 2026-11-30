@@ -139,7 +139,7 @@
             t2 (System/nanoTime)
             m (deserialize engine b)]
         {:module m :cache :hit :key k :ms {:key t-key :read t-read :deserialize (ms-since t2)}})
-      (let [r (ew/emit in level)
+      (let [r (ew/emit-fast in level)
             t3 (System/nanoTime)
             m (compile! engine (:bytes r))
             t-compile (ms-since t3)]

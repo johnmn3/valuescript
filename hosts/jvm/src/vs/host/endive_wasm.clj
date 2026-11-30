@@ -614,3 +614,13 @@
       (catch clojure.lang.ExceptionInfo e
         (println (str "endive-wasm: " (ex-message e)))
         (System/exit 1)))))
+
+(defn emit-fast
+  "emit with the module parsed by parse-chunked over the machine's processors (validation off: wasmtime validates the
+   emitted module at compile); the bytes are those of emit (the harness checks it). A module parse-chunked cannot frame
+   (no code section, say) falls back to endive's whole, validated parse."
+  [^bytes in level]
+  (let [t0 (System/nanoTime)
+        m (try (parse-chunked in (.availableProcessors (Runtime/getRuntime)))
+               (catch Exception _ (parse in)))]
+    (emit-parsed in m level t0)))
