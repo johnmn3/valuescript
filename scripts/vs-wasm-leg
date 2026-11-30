@@ -821,33 +821,12 @@ ns_requires_raw() {
 # features); a cljs file's ns form is read by scripts/cljs-ns (its reader
 # conditionals selected for :cljs). With no cljs file in a compile, every root and rule below answers what lib_chain
 # answered before (a .vs under <vsroot>/src).
-# project_paths — the working directory's deps.edn :paths (scripts/cljs-ns.awk paths: Clojure's default src when it
-# names none), each an existing directory, absolute, one a line; nothing without a deps.edn or at the vs tree itself
-# (its own src is a root already). MEASURED before (3bfc095ecd): `VS_ENGINE=wasmtime vs run src/hello/main.vs` in a
-# project whose deps.edn says {:paths ["src"]} exited 75, `Could not locate hello/core.vs … on the library roots`
-project_paths_read() {
-  local p here
-  [ -f "$PWD/deps.edn" ] || return 0
-  here="$(pwd)"
-  [ "$here" = "$(cd "$VSROOT" && pwd)" ] && return 0
-  while IFS= read -r p; do
-    case "$p" in /*) ;; *) p="$here/$p" ;; esac
-    [ -d "$p" ] && printf '%s\n' "$(cd "$p" && pwd)"
-  done < <(awk -v mode=paths -f "$VSROOT/scripts/cljs-ns.awk" "$PWD/deps.edn")
-}
-# read once a working directory (lib_roots runs per lookup, in subshells): the answer rides the environment, keyed by $PWD
-if [ "${VS_PROJECT_PATHS_PWD:-}" != "$PWD" ]; then
-  VS_PROJECT_PATHS="$(project_paths_read)"; VS_PROJECT_PATHS_PWD="$PWD"; export VS_PROJECT_PATHS VS_PROJECT_PATHS_PWD
-fi
-project_paths() { [ -n "${VS_PROJECT_PATHS:-}" ] && printf '%s\n' "$VS_PROJECT_PATHS"; return 0; }
 lib_roots() {
   local d
   # THE PROGRAM'S OWN DIRECTORY first (L11 C14; VSv1 loader.js basePaths ['.']): `vs compile`, `vs run` and `vs test`
   # export it as VS_SOURCE_DIR — the SOURCE file's directory, not the scratch copy's. A program beside my/prog/util.clj
   # composes my.prog.util with no root set. Unset (kernel-rebuild, the editor): no own-directory root.
   [ -n "${VS_SOURCE_DIR:-}" ] && [ -d "$VS_SOURCE_DIR" ] && printf '%s\n' "${VS_SOURCE_DIR%/}"
-  # then THE PROJECT'S :paths (vs.main.compose/project-paths, the front's): the working directory's deps.edn :paths
-  project_paths
   # then VS_CLJ_ROOTS (colon-separated, Clojure dialect), then the git libraries' source roots (git_prefetch), then
   # the families the CLJS prelude always had
   local IFS=:
