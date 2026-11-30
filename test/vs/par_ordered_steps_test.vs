@@ -24,6 +24,9 @@
 (defn take-sum [v] (reduce + 0 (take 3 (map sq v))))
 (defn take-nth-sum [v] (reduce + 0 (take-nth 3 (map sq v))))
 (defn take-while-sum [v] (reduce + 0 (take-while small? (map sq v))))
+;; the count as a local, not a literal: the slot PAR judges holds a symbol
+(defn take-k-sum [v k] (reduce + 0 (take k (map sq v))))
+(defn take-nth-k-sum [v k] (reduce + 0 (take-nth k (map sq v))))
 (defn plain-sum [v] (reduce + 0 (map sq v)))
 
 ;; the museum's spectral_norm (bench/museum/c13-rosetta-numeric/spectral_norm.vs): the ratio its answer is the root of
@@ -61,7 +64,15 @@
   (is (= 66 (take-nth-sum v8)))
   (is (= 112761 (take-nth-sum v100)))
   (is (= 30 (take-while-sum v8)))
-  (is (= 30 (take-while-sum v5k))))
+  (is (= 30 (take-while-sum v5k)))
+  (testing "a seed whose elements pass again after the first that fails: take-while is not filter"
+    (is (= 5 (take-while-sum [1 2 9 3 4])))
+    (is (= 5 (take-while-sum (vec (concat [1 2 9] (range 100)))))))
+  (testing "the count held by a local"
+    (is (= 14 (take-k-sum v8 3)))
+    (is (= 5 (take-k-sum v100 3)))
+    (is (= 66 (take-nth-k-sum v8 3)))
+    (is (= 112761 (take-nth-k-sum v100 3)))))
 
 (deftest a-chain-with-no-ordered-step-still-answers-right
   (is (= 204 (plain-sum v8)))
