@@ -1251,3 +1251,21 @@ Evidence: THE KERNEL PAIR (your 3:11 ruling), one build, started ~4:30 PM by P4b
   STILL JOHN'S: digest at construction or on first need (P5). The number it now has: the seal is about a third of building a small map or record.
 Next: the museum runner's checks → integration. The kernel pair's proof → integration. P2's vector door → integration.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 4:50 PM ET
+Lane: the museum's .vs runner LANDED on integration
+Gate: claude/perf-museum-vs-runner proven on integration's tip and landed · done.
+Moved: integration claude/zealous-lamport-t99phl d1d430745fdc → 4b7953317bd8 (fast-forward, not forced; ls-remote verified) = perfc/land-museum-runner.
+  THE SHA FOR TOBY'S RELINK AND MAIN #2 IS NOW 4b7953317bd8 (it supersedes d1d430745fdc; batches A and C build onto it).
+Evidence: claude/perf-museum-vs-runner @ cb061def47 (12 commits: vs.toolchain.museum, museum-run, toolchain/museum.vs, test/vs/museum_test.vs, receipts). No
+  corpus record; the only conflicts were bazel/gen (regenerated). On the merged tree (receipt bench/perfc/runs-2026-11-30/land-museum-runner.txt):
+    records check                       VS-BUILD stale set: 0 · RECORDS-CHECK: definitions 18819 · stale 0 · doubled 0
+    build-gen / build-starlark --check   FRESH (551 targets) / FRESH (55 files, stamp 2fbed90b71f1)
+    vs test museum_test                  VS-TEST: files=1 pass=1 fail=0 walled=0
+  Verdict changes: claude/perf-museum-vs-runner → IN INTEGRATION. claude/determined-thompson-4gk3bm (5 lines in the bash harness) → SUPERSEDED by it.
+  JOHN asked in chat what the digest question is; restated to him: when a collection gets its SHA-256 identity — at construction (today; about a third of the
+  cost of building a small map or record) or at the crossing (atom entry, disk, wire, attestation, a digest compare). My recommendation to him: at the
+  crossing, sealed at publication and never as a late write into a shared block, with one door for reading a digest. P5's unit waits on his answer.
+Next: the kernel pair's proof → integration. P2's vector door → integration.
+Blocked: none
