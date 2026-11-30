@@ -1,0 +1,11 @@
+# kw probe split, base pair 4ce95931a56eed7f (this branch's base tree), box vm, run 1, 2026-11-30T18:31:33Z UTC, load: 7.40 6.88 5.96
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=<base pair> VALUESCRIPT_CORE_PATH=src/vs/kernel/wasm/valuescript-core.wasm /home/user/bin/probe bin/vs run bench/perfc/p1_kwprobe_rows.clj 100000
+ROW floor-map? 100000 med 48.47643 min 48.07066
+ROW floor-count 100000 med 34.98778 min 34.10419
+ROW probe-1 100000 med 711.90802 min 634.77105
+ROW probe-16 100000 med 879.68363 min 846.91817
+ROW probe-64 100000 med 1083.72035 min 1072.61351
+ROW probe-200 100000 med 1538.50046 min 1496.99237
+ROW probe-miss 0 med 547.77368 min 543.48022
+DONE
+# end load: 3.97 4.88 5.39
