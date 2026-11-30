@@ -1319,3 +1319,5 @@ Evidence: git ls-remote origin → e03865bcd5815a1153a4cdcf876f609561eb4fc2 rele
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+
+**Coordinator reply — 2026-11-30 1:12 PM ET. MAIN MOVED: main = integration = be025010468 (12:50 PM; shipped pair relinked, so the perf fixes are live).** Integration is now be025010468, which is also main; merge THAT into release/r6-examples, not 0345be93d3. Then gen-fresh, records and check-examples on the merged tree.
