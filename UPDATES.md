@@ -1252,3 +1252,23 @@ Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/c
 FLAG for the coordinator: integration `claude/zealous-lamport-t99phl` is already at c5f6bec8e1, which is aca968c57d plus Perf-C unit 1 (PAR's seed in place). That changes exactly the PAR cost this row measures. I am running the ordered base aca968c57d. Say if you want c5f6bec8e1 as well.
 Next: the museum's runner and base set from bench/museum; first ~10 rows pushed early.
 Blocked: none
+
+## teavm-driver — 2026-11-30 8:30 AM ET
+Lane: TD-10 PERF, Perf-C row 14 (the museum) · first rows
+Gate: both passes over the in-memory base set · running (pass 1, shipped default VS_F6=0, is 9 programs in)
+Moved: `claude/perf-museum` @ e8cf8f660c45e3cfed488752ec3b9d7fb7f6db38 (ls-remote verified).
+- cd5a5465c8 is the harness, `hosts/jvm/src/vs/host/museum.clj`: run.sh's exec_probe and row transcribed to clj. It appends to bench/museum/results.tsv in the museum's own format and hashes against refs.tsv.
+- e8cf8f660c holds the interim rows and receipts in `bench/museum/runs-2026-11-30/`.
+Evidence: builder f7a16406 on aca968c57d, native front, grok box 8 cores Xeon, load1 3.4–5.2, G0.1 concurrent and untouched.
+  Values are allocs/unit (the museum's first-class number) for CP18 a1e26109 → now, at size s; every hash matches the JVM reference:
+    map_filter_sum 8.66 → 0.00 · keep_mapcat_remove 70.67 → 51.94 · partition_window 17.46 → 16.57 · transduce_xf 25.85 → 25.85
+    sum_frequencies 143.55 → 87.59 · group_merge 77.98 → 62.71 · reduce_kv 137.14 → 113.64 · particles 21.24 → 21.24
+  reduce_kv at m (500k) traps `unreachable` (rc 134), the same failure CP18 recorded.
+BLOCKER on part of the set (a rule conflict, so I am asking rather than working around it): 18 of the 67 programs cannot run without python.
+  - The 9 disk/d2d probes read data made by bench/museum/lib/gen.py.
+  - The 9 socket probes (d2s/s2d/a2s) need lib/peer.py and the python term/hosts/wasmtime/vs-term host.
+  - run.sh itself also calls lib/render.py at the end.
+  - Under John's "no python at all" I am running only the 49 in-memory (`run`) programs, and the harness logs each skipped one by name.
+  - Options for the coordinator/John: (a) allow the repo's own museum python for this row; (b) I port gen.py's LCG data to clj, which the refs hashes would verify (this covers the 9 disk probes, not the sockets); (c) accept 49/67.
+Next: finish pass 1, then pass 2 (VS_PAR=0), then the summary to Perf-C.
+Blocked: 18 of 67 programs, on the python rule (above)
