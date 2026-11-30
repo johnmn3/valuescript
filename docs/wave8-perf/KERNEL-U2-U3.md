@@ -69,12 +69,70 @@ Whichever part is ready first waits for the other. P4b runs the build.
 
 **U3: ready (P3)** — 2026-11-30 4:05 PM ET.
 
+## Part 3, THE KEYWORD PROBE: xxh3_128's workspace is the thread's. Seat P1. Files: `xxhash.vs`, `thread_word.vs`, `digest_module.vs`
+
+- **What it does.** `xxh3_128` used to claim a 128-B workspace (`alloc_block 5`) and free it (`free_block_off`) on
+  every call. It now takes `thw_xxh_ws`: one 128-B block per thread, made on that thread's first hash with the
+  tally quiet. Inputs of 0–3 bytes take no workspace at all, because `len0` and `len1to3` never read one. Every
+  digest is unchanged.
+- **Why.** 2,000 gdb samples of a keyword-probe loop on pair 4ce95931 (`p1-kwprobe-stacks.txt`): `xxh3_128` is on
+  the stack in 24.5 % of samples. Of that, the per-call `alloc_block` is 6.9 % and `free_block_off` 13.5 %; the hash
+  arithmetic (`len1to3`) is 3.0 %.
+- **Changes** (from perfc/p1-generic-paths commit 719a2263377, carried here as one commit; no `program_runtime.vs`
+  line):
+  - `xxhash.vs` `xxh3_128`: the 0- and 1–3-byte paths run before the workspace is taken; the rest take `(thw_xxh_ws)`
+    and no longer free it.
+  - `thread_word.vs`: the global `ThreadUnsafe_THW_XXH_WS`, appended last after `ThreadUnsafe_THW_HM_SCRATCH` so no
+    global index moves, and the function `thw_xxh_ws`, appended last after `thw_hm_scratch`.
+  - `digest_module.vs`: a `thw_xxh_ws` stand-in over its fixed band at 2048, the same band its `alloc_block`
+    stand-in answered. That module splices `xxhash.vs`'s body and has no `thread_word.vs`.
+- **Rule 12's four conditions, as they hold in the code:**
+  - (a) Its one name is the global `ThreadUnsafe_THW_XXH_WS` (thread_word.vs:128), one per wasm instance and so one
+    per thread (rule 11). Nothing stores or publishes the address; `xxh3_128` gets it from `thw_xxh_ws` on each call.
+  - (b) It holds no value. Its words are raw i64 intermediates: `MUL_HI` @0, `MIX32_LO` @8, `MIX32_HI` @16 and the
+    eight accumulators @24–87. No value word, slot, reader or count names the block. `xxh3_128` returns its digest at
+    the caller's `out_off`, never inside `ws`.
+  - (c) Every word is written before it is read, in the same call; nothing zeroes it and nothing needs to. By path:
+    - `len0`, `len1to3`: never read `ws`.
+    - `len4to8`: reads `ws+0` only after `mul64to128` stored it. That store is unconditional at xxhash.vs:118, and the
+      load follows in the same `let`.
+    - `len9to16`: two `mul64to128` calls, each storing `ws+0` before the load after it.
+    - `len17to128`, `len129to240`: each `mix32B` runs `mul128_fold64`, which stores `ws+0` through `mul64to128`
+      before loading it (xxhash.vs:122–124). `mix32B` then stores `ws+8`/`ws+16`, and only after that do
+      `mix32B_lo`/`_hi` read them.
+    - `hash_long`: `acc_init` writes all eight accumulators @24–87 before `hash_long_loop` reads them (accumulate,
+      `scramble_acc`); `merge_accs` reads them afterwards and stores `ws+0` before each load, through
+      `mul128_fold64`.
+    - `xxh3_128` calls nothing that hashes, so no call on the thread nests inside another and overwrites the block.
+  - (d) `thw_xxh_ws` claims the block between `tally_quiet_begin` / `tally_quiet_end`, so no open scope's log notes
+    it. It keeps the block for the instance's life and nothing frees it. The tally, the epoch and the free lists
+    never learn of it — the same lifecycle as `thw_hm_scratch` / `thw_atom_scratch` (thread_word.vs:171–195).
+- **The name.** The thread-local store is the global `ThreadUnsafe_THW_XXH_WS` (thread_word.vs:128), which carries
+  the prefix. The accessor follows the existing `thw_*` convention of `thw_hm_scratch` (thread_word.vs:183, global
+  `ThreadUnsafe_THW_HM_SCRATCH` at :127) and `thw_atom_scratch` (:171). Both read a `ThreadUnsafe_…` global and
+  neither name carries the prefix. Rule 12 names the backing store, not its accessor, so no rename.
+- **Proven on its own kernel pair** (47f3e3cf84e23964: kernel K1 ac491c560ff18859 over the P1 tree, records stale 0
+  · doubled 0):
+  - class-5 claims over 1,000 keyword lookups: 1,001 → 1 at every key length (`p1-xxh3-allocs-{base,pair}.txt`);
+  - `rt-hm-get3` of a 1-character key: 697 / 917 → 275 / 475 ns; a miss 762 / 1,125 → 207 / 344 (two paired runs,
+    `p1-kwprobe-x-*` on perfc/p1-generic-paths);
+  - prim_rows (with P1's keyword door): kw-lookup ~2,950 → ~1,130, record-field ~4,300 → ~1,190.
+- **Test:** `test/vs/xxh3_thread_workspace_test.vs`, no Java interop. It pins `hash` of strings and keywords at every
+  length path (0, 1–3, 4–8, 9–16, 17–128, 129–240, 241+, past 1,024) to the base pair's values, a repeat-on-one-
+  thread check, lookups at every length, and the allocation count (< 1,000 class-5 claims over 1,000 lookups per
+  key). Base pair: 5 passed, 4 failed (the allocation rows). Pair 47f3e3cf: 9 passed, 0 failed.
+- **Rows on the shared pair:** kw-lookup and record-field each about 300–400 ns under the U2+U3 tip's own numbers;
+  every other row unchanged or lower, since any hash of more than 3 bytes no longer allocates.
+
+**Part 3: ready (P1)** — 2026-11-30 3:55 PM ET. It touches no `program_runtime.vs` line, so the port gate for
+`program-runtime` is unaffected.
+
 ## The build (P4b runs it, once, after both parts read "ready")
 
 1. `scripts/dsl-port-gate program-runtime` must print `EMITTED … 1/1`.
 2. `/home/user/bin/vsbuild build <tree> --kernel --link <work>`, in the background with a 2-hour job timeout. Kill
    line: 2 × (kernel-rebuild 1,236 s + link 1,500 s).
 3. On the pair:
-   - both parts' tests;
+   - every part's tests (Part 3: `xxh3_thread_workspace_test`, 9/0 expected);
    - `vs run --workers 4` on par_ordered_steps_test (27/0) and par_light_steps_test (18/0);
    - each part's rows, 3 processes a side through `/home/user/bin/probe`, loadavg in each receipt.

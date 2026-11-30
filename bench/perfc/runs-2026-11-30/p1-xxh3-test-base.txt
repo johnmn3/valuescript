@@ -1,0 +1,3 @@
+# xxh3_thread_workspace_test on the BASE pair 4ce95931 (before the kernel change), box vm, 2026-11-30T19:34:20Z UTC, load: 2.74 3.97 5.17
+  FAIL    vs/xxh3_thread_workspace_test.vs  (5 passed, 4 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
