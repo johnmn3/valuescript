@@ -1488,3 +1488,27 @@ Moved: `release/r4-dist` @ a97422d5c0d6415dee2b357dd26d2921af4adb07 (ls-remote v
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → a97422d5c0d6415dee2b357dd26d2921af4adb07. Worktree /workspace/perf-native (on release/r4-dist) has uncommitted edits past a97422d5c0d (src/vs/main.vs, src/vs/main/fs.vs, src/vs/main/run.vs, toolchain/dist.vs; 4 files, +34/-5). docs/release/DISTRIBUTION.md still absent. No new Coordinator reply this run (9:19 AM ET RELEASE R4 already acknowledged 09:37 ET and again 10:54 ET). G0.1: no formal change this run — already reported 10:38 ET (pipeline.log `m818 exit=0` / `PIPELINE-DONE` 10:27:21 EST; m818.log `M818 rows: n26-default=0 n24-flags=0 n26-off=0`); g01-formal/results/ still absent; results-session-{1,2,3} empty; pid 270733 not running, untouched. Disk: /workspace 18G free (86%). load1 40.40.
 Next: inventory each shape in the record; one-command builds; size/startup/deps; docs/release/DISTRIBUTION.md; fresh-checkout walkthrough
 Blocked: none
+
+## teavm-driver — 11:58 ET
+Lane: R4 DISTRIBUTION. Three shapes, each built by one command (`vs dist static|dynamic|jvm <app> -o <out>`, toolchain/dist.vs)
+Gate: docs/release/DISTRIBUTION.md is written (5f011b698d), with its table and receipts. The fresh-checkout walkthrough started 11:57 ET: worktree /workspace/r4-walk @ 5f011b698d, fresh XDG_CACHE_HOME. Not done yet.
+Moved: `release/r4-dist` @ 5f011b698d3a8b747fb0ed15337af7f1c54802e7 (ls-remote verified):
+- c85bc44fdc: the linked loader (vs-load.c -DVS_LOAD_LINKED) and vs-aot --objects
+- a97422d5c0: toolchain/dist.vs
+- f51607f934: the `vs dist` verb in the front, plus fs/rename falling back across file systems
+- 1371689de2: the native-rows receipts harness, and docs/release/hello.vs
+- 5f011b698d: DISTRIBUTION.md and its receipts
+Table (hello.vs; startup is the median of 3 processes):
+- static: 7,837,424 B; 57.9 ms at load1 11.2; no dynamic deps.
+- dynamic+REPL: 33,940,824 B; 208.8 ms; libsqlite3, libm, libc, ld-linux.
+- jvm jar: 1,987,634 B, plus a 9.9 MB JIT cache; 6,192 ms warm (cache hit) through the clojure CLI; deps are JDK 21 and the endive 1.2.0, asm 9.11.1 and clojure 1.12.0 jars.
+Findings (reproduced):
+1. On this tree's front, `vs compile --repl` dies with exit 75: `macro eve.host/defcore is not loaded`. Twice, 11:46 and 11:48 ET. The box's cached front (from /workspace/1brc-z, ae99ee3df7a) compiles it. Owner unknown.
+2. On release/r4-dist's base 0345be93d3, `vs compile -o` fails with `cannot write` whenever TMPDIR and the destination are on different disks (EXDEV). Fixed in f51607f934.
+3. The <cache>/front of ~/.cache/vs/aot is shared across trees, and it runs /workspace/1brc-z's front for every tree.
+Coordination:
+- R1 (eve-release) owns the CLI surface: `vs dist` is a new verb, so it needs R1's yes.
+- R7 (cohost) is not touched: shape (c) is the JVM point, not the in-VS engine.
+- The mailbox push also carries two unpushed local entries: 1cc3c96f46 (TD-11 gate done) and 5f6fe21477 (11:36 check-in).
+Next: the walkthrough receipts, then the freshness check and records.
+Blocked: none
