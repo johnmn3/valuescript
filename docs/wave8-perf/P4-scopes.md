@@ -53,10 +53,12 @@ boxed long anywhere). Columns are per operation; the tally's counters are read w
 
 | row | ns/op | blocks freed /op | lost-attempt frees /op | same row, all numbers < 65,536 | freed /op |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| closure-call | 1,587 | 1.34 | 0.34 | 143 | 0 |
-| hof-call (through `g`) | 1,347 | 1.34 | 0.34 | 145 | 0 |
-| protocol-mono | 1,937 | 1.34 | 0.34 | 654 | 0 |
-| kw-lookup | 2,999 | 0.66 | 0 | 2,328 | 0 |
+| closure-call | 1,587 · 2,035 | 1.34 | 0.34 | 143 · 147 | 0 |
+| hof-call (through `g`) | 1,347 · 1,666 | 1.34 | 0.34 | 145 · 164 | 0 |
+| protocol-mono | 1,937 · 1,902 | 1.34 | 0.34 | 654 · 673 | 0 |
+| kw-lookup | 2,999 · 3,581 | 0.66 | 0 | 2,328 · 2,486 | 0 |
+
+Two runs, each row once: the ns are single readings and vary by up to 28 %; the counts are exact and equal in both.
 
 The blocks are the boxed longs (M4): `i` once it passes 65,535 (34 % of the iterations at n = 100,000), the
 callee's answer, and `acc` (past 65,535 after ~360 iterations). Each is made inside a scope and freed by that
@@ -73,13 +75,16 @@ WASI's clock. Below: ns an iteration over the empty loop, receipt `p4-scope-shap
 
 | arm | shape | ns over the empty loop |
 | --- | --- | ---: |
-| A1 | today: `r.so` · `r.sc(immediate)`, nothing logged | RECEIPT_A1 |
-| A2 | (a)(ii): depth bump; at the close, 4 global reads and a branch, no call | RECEIPT_A2 |
-| A9 | one box allocated, no scope (the allocation alone, never freed) | RECEIPT_A9 |
-| A3 | today: a scope whose form makes one box and lets it go | RECEIPT_A3 |
-| A10 | the same with a raw `alloc_block 3` (no CID stores): the box's stores cost nothing | RECEIPT_A10 |
-| A4 | today: two boxes | RECEIPT_A4 |
-| A8 | today: a box that escapes, kept into the parent and freed by the parent's toss | RECEIPT_A8 |
+| A1 | today: `r.so` · `r.sc(immediate)`, nothing logged | 7.9 – 12.3 |
+| A2 | (a)(ii): depth bump; at the close, 4 global reads and a branch, no call | −0.01 – 0.00 |
+| A9 | one box allocated, no scope (the allocation alone, never freed) | 124 – 136 |
+| A3 | today: a scope whose form makes one box and lets it go | 373 – 418 |
+| A10 | the same with a raw `alloc_block 3` (no CID stores): the box's stores cost nothing | 378 – 391 |
+| A4 | today: two boxes | 610 – 705 |
+| A8 | today: a box that escapes, kept into the parent and freed by the parent's toss | 738 – 757 |
+
+Ranges are over the three passes of `p4-scope-shapes.txt` (n 2,000,000, best of 5 an arm, one process an arm,
+10:04–10:05 ET, load 1.2–1.9 inside the box lock).
 
 - **(a)(i): a call whose callee is proven to allocate nothing and answer an immediate opens no scope.** On these
   four rows the callee is never known at the call site. It is a closure in a local, an fn passed as an argument, a
@@ -141,10 +146,13 @@ persistent scratch keeps (memory-model.md: "the scratch backstop traps one that 
 
 | arm | shape | ns over the empty loop |
 | --- | --- | ---: |
-| A5 | one box bumped and released with one store | RECEIPT_A5 |
-| A6 | two boxes | RECEIPT_A6 |
-| A11 | a callee's box returned to the caller's scope (a slide down), then released | RECEIPT_A11 |
-| A7 | a box that escapes, copied out to a counted block and kept into the parent | RECEIPT_A7 |
+| A5 | one box bumped and released with one store | −0.45 – −0.38 (≈ 0) |
+| A6 | two boxes | 1.9 – 2.5 |
+| A11 | a callee's box returned to the caller's scope (a slide down), then released | 13.8 – 14.3 ¹ |
+| A7 | a box that escapes, copied out to a counted block and kept into the parent | 750 – 817 |
+
+¹ A11's slide is wasmtime's `memory.copy`, a host libcall for 32 bytes. The emitted slide would be four `i64` moves,
+A6's cost class; not re-measured.
 
 **What it would buy on the four rows.** Every box these rows make is a long that dies within the operation or is
 carried by the loop. With (b) they cost what the same rows cost with no boxes at all, plus 1–2 ns a bump:

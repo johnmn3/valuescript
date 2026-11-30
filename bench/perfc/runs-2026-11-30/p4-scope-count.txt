@@ -1,0 +1,25 @@
+# P4 scope count — box vm (4 cores Xeon 2.10 GHz), wasmtime 45.0.1, the tree's shipped pair at 3bfc095ecd414e0f658367a8ec2f037c592c676c
+# command: VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 VS_WORKERS=1 VS_TALLY_STATS=1 bin/vs run bench/perfc/p4_scope_count.clj 100000
+# one process a run, each row run once (ns are single readings; the counts are exact and equal in both runs)
+# columns per operation: ns · allocator claims (page claims, not blocks: 0 in every row) · THE TALLY's holds drops zeros
+# (observation counters) · blocks freed · lost-attempt frees · flush rounds · the row's answer
+## run 1 — 2026-11-30 09:52 ET, load 2.41, outside the box lock
+closure-call ns/op 1586.98 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 1.34 lostfree 0.34 flushes 0.0 = 5000650000
+hof-call ns/op 1346.69 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 1.34 lostfree 0.34 flushes 0.0 = 5000250000
+protocol-mono ns/op 1937.04 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 1.34 lostfree 0.34 flushes 0.0 = 5000250000
+kw-lookup ns/op 2998.51 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.66 lostfree 0.0 flushes 0.0 = 200000
+closure-small ns/op 143.2 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 3344
+hof-small ns/op 2.1 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 656
+hof-small2 ns/op 144.63 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 656
+protocol-small ns/op 653.71 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 656
+kw-small ns/op 2328.47 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 3392
+## run 2 — 2026-11-30 ~10:06 ET, inside the box lock (/home/user/bin/heavy), load at its end 1.06
+closure-call ns/op 2035.22 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 1.34 lostfree 0.34 flushes 0.0 = 5000650000
+hof-call ns/op 1666.28 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 1.34 lostfree 0.34 flushes 0.0 = 5000250000
+protocol-mono ns/op 1902.34 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 1.34 lostfree 0.34 flushes 0.0 = 5000250000
+kw-lookup ns/op 3581.36 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.66 lostfree 0.0 flushes 0.0 = 200000
+closure-small ns/op 147.41 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 3344
+hof-small ns/op 1.87 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 656
+hof-small2 ns/op 163.92 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 656
+protocol-small ns/op 673.49 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 656
+kw-small ns/op 2486.06 claims 0.0 holds 0.0 drops 0.0 zeros 0.0 freed 0.0 lostfree 0.0 flushes 0.0 = 3392
