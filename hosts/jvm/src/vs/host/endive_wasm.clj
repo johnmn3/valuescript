@@ -27,6 +27,10 @@
 
 (set! *warn-on-reflection* true)
 
+(def backend-version
+  "bumped whenever the emitted bytes for a given input and level can change (vs.host.endive-wasm-run keys its cache by it)"
+  "1")
+
 ;; ── LEB128 ──────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- uleb! [^ByteArrayOutputStream o ^long v]
