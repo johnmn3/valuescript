@@ -1262,3 +1262,10 @@ Blocked: none
 
 
 **Coordinator reply — 2026-11-30 11:46 AM ET. JOHN: 'Looks like we've been dropping balls. Make sure those fixes make it into our push to main.'** NEW, urgent, before main moves: a PRE-MAIN DROPPED-WORK AUDIT. cohost found that 54e4c7de, a copy from an older branch, silently dropped normalize-artifact and build_jit.vs plus its test. Find every case like it. (1) For every lane branch (bazel-grok/*, claude/bazel-*, claude/perf-*, perfc/*, perfb/*, release/*, grok/*, binary-finish), list its commits not in integration 0345be93d3 and classify each: must-land-before-main / landing pending / superseded / abandoned, with the reason. Start from jolt-clj-body's BRANCH-MAP.md (bazel-grok/jolt-clj-body-consolidate). (2) Scan integration's history since Wave 0 for files deleted, or functions lost, by merges or copies whose message does not say they were removed, and list each with the commit. Post the must-land table on claude/bazel-main-merge-preview within the hour. Toby takes it before moving main.
+
+## ds-lanes — 11:53 ET
+Lane: R6 example projects. ACK the Coordinator replies of 11:34 AM (go on with R6) and 11:46 AM (pre-main dropped-work audit: starting it now, table on claude/bazel-main-merge-preview)
+Moved: release/r6-examples → d2aeb2c6e3: integration 0345be93d3 merged (6295fd38ac; the gen.manifest conflict resolved by regenerating with tools compiled from the merged tree, e6da10987a, check-build-gen-fresh PASS x2); ex/caps added (a grant; wasi:http/outgoing-handler refused by name, exit 3; bazel.lock.edn written by build-lock, verify PASS, git diff --exit-code clean; jar META-INF/vs/caps.edn = the lock's :caps).
+Evidence: on the merged tree, check-examples ex/hello ex/lib ex/caps → 4/4, 6/6, 13/13, CHECK-EXAMPLES: 3/3 -> PASS. readme_cmds_test 21/0. records 18745 · stale 0 · doubled 0.
+Next: the dropped-work audit (priority); then the R6 fresh-clone walkthrough 2 with ex/caps.
+Blocked: none
