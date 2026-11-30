@@ -87,7 +87,10 @@
 (defn canon-int
   "v itself, in the kernel's 32-bit integer form when it fits one (the form parse-long and (long x) answer)"
   [v]
-  (if (and (<= -2147483648 v) (<= v 2147483647)) (long v) v))
+  ;; clojure.core's long by its core row, not this namespace's `long`: {:vs/lang true} reads (long v) as the VS-language
+  ;; truncation, whose answer stays in the double form (MEASURED: with (long v) here, re-minted, rt-int32? still false
+  ;; and the loop still 201-208 ns)
+  (if (and (<= -2147483648 v) (<= v 2147483647)) (vs.core/prog--long--1 v) v))
 
 (defn join64
   "the integer hi * 2^32 + lo: a double while it is exact (below 2^53 in magnitude), past that the long of those
