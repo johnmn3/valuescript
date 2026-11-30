@@ -426,6 +426,7 @@
         "//src/vs/toolchain:vs.toolchain.code" "692f0eb6e044519eace009b8aa56c91c8d2f5c72c18fb61186609b4463cd0e4e"
         "//src/vs/toolchain:vs.toolchain.corpus" "8e873660cfeebfab6451b72f60869dd02206998fbf9d31dcf8fa37701b4873bd"
         "//src/vs/toolchain:vs.toolchain.facts" "45839937c48e007650ee6abeb018da50f6cf8e82e6fe93fe93d039630c9bc0e6"
+        "//src/vs/toolchain:vs.toolchain.glj-grant" "d6bcf3815fe915c89ac627bac381f5f1717f6b50347be14eabf25eb0b5812dd2"
         "//src/vs/toolchain:vs.toolchain.image" "1500e225839b5b8a51af05ac9bb1af8a9f90d7bdd5c691be84d096bfe4dda2ea"
         "//src/vs/toolchain:vs.toolchain.link-latency" "44056095609ffb5630892ca4c197934a64a88e8564fa55598613ce61632d78bf"
         "//src/vs/toolchain:vs.toolchain.lpy-grant" "767d2312104d974caa8933f99b9ed4506400f3d7cb8294c5ad24c01030b33563"
