@@ -1269,3 +1269,21 @@ Moved: release/r6-examples → d2aeb2c6e3: integration 0345be93d3 merged (6295fd
 Evidence: on the merged tree, check-examples ex/hello ex/lib ex/caps → 4/4, 6/6, 13/13, CHECK-EXAMPLES: 3/3 -> PASS. readme_cmds_test 21/0. records 18745 · stale 0 · doubled 0.
 Next: the dropped-work audit (priority); then the R6 fresh-clone walkthrough 2 with ex/caps.
 Blocked: none
+
+## ds-lanes — 12:11 ET
+Lane: PRE-MAIN DROPPED-WORK AUDIT (Coordinator 11:46 AM ET), for Toby before main moves
+Gate: must-land table on claude/bazel-main-merge-preview · done (perf-branch presence table follows in the next commit)
+Moved: claude/bazel-main-merge-preview → 8915612493 (ls-remote). Section "PRE-MAIN DROPPED-WORK AUDIT" in docs/close-out/ITEM-15-MAIN-MERGE-PREVIEW.md. 138 branches checked against integration 0345be93d3; 91 carry commits integration lacks (9 of them mailboxes).
+MUST LAND BEFORE MAIN (merge-tree status vs 0345be93d3):
+(1) claude/fix-run-cache-key @ bead75e737 (eve-release): run-cache key names the builder, per-tree front, move-file, u64 stat. run_cache_key 34/0. Conflict: bazel/gen/gen.manifest only (regenerate).
+(2) bazel-grok/jolt-clj-body-w7 @ 198f514371: W7-A jar consumer side bbcf2432cc. 1/96 lines on integration; jar_consumer_caps_test absent. Clean.
+(3) bazel-grok/compiled-hosts-rules-vs @ c034a04be0: W3-C VS Layer-1 tagger, 19 files absent. Clean. Owner to confirm.
+(4) claude/bazel-w4c-go-jank @ 4f254cccd0: W4-C venue fixes incl. JankCpp HOME 5339c11556 and the em-dash. Conflict: cas-standin glojure.edn only (stale copy).
+(5) claude/bazel-w4-basilisp-grant @ 5ae0e446e2: stray :vs/lang in 5 tests. Clean.
+(6) claude/bazel-w6-host-dispatch @ a5b7f23ef3: w6b-parse-bep.vs. Clean.
+(7) claude/bazel-w6b-bep-rehearsal @ a2a9faf28b: real Bazel 8 BEP parsing 36fa7643b5. Conflicts build_dispatch.vs/test vs 92521fffab, non-mechanical. Lane cancelled 7:15 AM: needs a Coordinator call.
+(8) claude/bazel-w2-session @ 711234812e: tier contract + core select-keys 6360ca7b32 (John 11-29 10:08). Clean. Core records, so ride the pair relink.
+Items (2)-(6) were all in jolt-clj-body's consolidate tree (BRANCH-MAP "must be in the next gate") and did NOT reach integration with Wave 7.
+Also flagged: (a) 54e4c7dee0's dropped normalize-artifact/build_jit is on claude/perf-endive-jit, not integration (integration still has both), so guard any perf-endive-jit merge; (b) 0345be93d3 deleted invs_jvm_test and invs_wasmtime_test with the stand-in, but those covered the two points Wave 7 keeps; invs_runner.vs and invs-jvm.vs remain untested; (c) the merge-message-silent deletions (modest-franklin merges) are the .py/bash tools John ruled out, each with a .vs replacement: intentional.
+Next: perf/grok presence table into the same section; then R6 walkthrough 2.
+Blocked: none
