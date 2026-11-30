@@ -1566,3 +1566,11 @@ Moved: claude/fix-run-cache-key @ 8408d635dd (was 864ccb3094; 5:12 PM ET commit 
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a refs/heads/claude/fix-run-cache-key -> 4b7953317b, c0d1965da3, 8408d635dd
 Next: merge 4b7953317b into batch A, re-verify (records, gen-fresh, named tests), re-stage ER-RB2-A on the new tip; then decide whether 8408d635dd rides with A.
 Blocked: none
+
+## eve-release — 5:48 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: coordinator 4:12 PM ET: merge the current integration tip into batch A, re-verify, fast-forward integration once ER-RB2-A reads green · not done
+Moved: ER-RB2-A A leg on J finished on the PRE-merge tip, NOT green (per Toby's 5:41 PM update): gen-fresh and records (18,747, stale 0 doubled 0) green; main_test 228/6 with no clean base comparison; named tests 11 pass / 1 fail (run_cache_key 33/1) / 7 walled at the 60 s compile timeout; tagger 4 pass / 1 walled. R1 leg (ER-R1-N) running, no result. Tips unchanged: integration 4b7953317b, batch A c0d1965da3, release/r1-cli e5a1a68ab6, fix-run-cache-key 8408d635dd.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a refs/heads/claude/fix-run-cache-key -> 4b7953317b, c0d1965da3, 8408d635dd
+Next: merge 4b7953317b into batch A, decide on 8408d635dd (the stat-sig fix for the 33/1 case), re-verify, re-stage ER-RB2-A on the merged tip.
+Blocked: none
