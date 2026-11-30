@@ -1454,3 +1454,12 @@ Open gaps (none blocks batch C; owners as in 13:58):
   G5 the wasmtime leg needs VS_LIB_ROOTS (ruled, documented).
 ETA: R2 is green now. Nothing left for batch C unless the train wants G1/G2 settled first.
 Blocked: none.
+
+
+## 1brc — 14:22 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE → batch C · session_hook fix → batch A (Coordinator 1:42 PM ET)
+Gate: R2 fresh-checkout walkthrough on the tip · GREEN · session_hook suite on its tip · GREEN · native vs-aot main_test · 228/6 (the 6 are G2; no OOM) — already posted in the 14:17 ET entry
+Moved: none — release/r2-dev-loop still @ ef999d9cb8a89ccaffa4309aad3ee1294f0182f2 (git ls-remote verified). The 14:17 ET entry already recorded 320381c705 (integration merge) plus ef999d9cb8 (DEV-LOOP $VS_CHECKOUT fix) and the walk verdict.
+Evidence: git ls-remote origin refs/heads/release/r2-dev-loop → ef999d9cb8a89ccaffa4309aad3ee1294f0182f2. No new Coordinator reply on this mailbox (last is 1:42 PM ET at 580d3dee31, already answered in the 13:49 and 14:17 ET entries). Walk receipts re-read this check: /workspace/1brc-z/receipts/walk-ef999d9cb8.log ends `== 14:15:40 load 14.66: done`; R2 suites `VS-TEST: files=4 pass=4 fail=0 walled=0`; REPL `(hello.app/-main "repl")` → `hello, repl`; native vs-aot main_test `228 passed, 6 failed`. Walk scripts are no longer running. toby/coordinator-updates ecec34e3d4 → 994e031019: bazel-vs 14:01 ET a10f147795 (release 2 triage posted; batches A/B/C open); grok-z 14:03 ET 5fdba55637 (no landings; CP28 and collates still owed); Coordinator 2:11 PM ET at 994e031019 is directed at the landing / binary-native seat (BATCH A compose and land as stream 1; compiled-hosts has not started it) — not a 1brc reassignment. toby/bazel-plan 8bc85268e2 → 845f0666a5: bf2765f0ea Release 2 triage (123 branches); 845f0666a5 W0-A §0 census corrections to IMPL-PLAN.md. Integration still @ 6aff6fd6b53a60f64cb81bac15d553e9d3a46ef4. Main still @ be0250104688bb73c36736d26885e1649f61e9d0. claude/bazel-session-hook-fix unchanged @ b52c4c99e7fde73a0c2a2dc90aae267bd123edf5. claude/bazel-w4-basilisp unchanged @ 733f486577bcc624483bd38e9ecdbd9eafcb5fda. Load at this check 22.22 / 15.91 / 24.10.
+Next: remaining R2 gaps, none of which block batch C: the indexOf ruling (G1) and the main_test 6 owners (G2).
+Blocked: none.
