@@ -1,0 +1,9 @@
+=== BEFORE: check-caps-drift with build/proof.edn from claude/bazel-w7-gate @ b687ca58a0 (rest of tree = W7 preview) (04:26:52)
+check-caps-drift: RED test-fixtures/build/jit/bench/fib.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/build/mini/legs/mini.core.clj.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/build/mini/legs/mini.core.lpy.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/build/w7-invs/mini-core-compiled.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/build/w7-invs/print-42.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/build/w7-invs/sockets.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED /workspace/bazel-vs-impl/lanes/w67-preview/vs: 379 wasm artifacts · 2 caps roots, 9 legs (8 manifest-only) · 6 EXPECT-RED fixture dirs skipped (6 finding(s))
+exit 1
