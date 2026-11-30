@@ -1,126 +1,147 @@
-# Installers: ship wasm, compile native on the first run (Release R5)
+# Installers: ship wasm and its universal C, compile native on the first run (Release R5)
 
-An installer carries the app **precompiled to wasm**: the module, its capabilities, its libraries' jars and the
-runtime. The native compile is the **last step before the app runs on the user's machine**. The first run compiles
-the module to machine code and caches it. Every later run starts from the cached native code. A changed module, or
-a changed engine or engine setting, is a new cache key, never a stale hit.
+An installer carries the app **precompiled**: its wasm module, the module's **universal C** (the C that vs-aot's
+build system emits from it), its capabilities and its libraries' jars, plus **the universal C launcher**, vs-aot.
+The native compile is the **last step before the app runs on the user's machine**. The first run of
+`<I>/bin/<app>` compiles the shipped C with the host's C compiler and caches the native object in the install. Every
+later run execs that object. A changed module is a new key. The old object is never served for it.
 
 The example is R3's consumer (docs/release/LIBRARIES.md): the `app.main` project that depends on `acme/greet`
 v0.1.0 from the private repo `johnmn3/vs-lib-demo` through a `deps.edn` git coordinate, and prints `Hello, VS!`.
 
+## The launcher: vs-aot, the universal C launcher
+
+- **Where:** `spike/chicory-selfhost/aot/vs-aot.c` (one portable C file, POSIX and Windows branches), with its loader
+  `vs-load.c`. It is documented in docs/chicory-selfhost/STATUS.md, "The shape: one universal launcher, a build system
+  that outputs universal AOT". It came in at e5030fd514 and bea248eec7. The operator's words on 2026-11-23 were "One
+  universal launcher with a build system that outputs universal aot. That runs at native speed."
+- **Built by:** `mkdir -p <aot>/out && cc -o <aot>/out/build <aot>/build.c && <aot>/out/build`, which writes vs-aot,
+  vs-load, vs-interp, vs, vs-term, vs-embed-native and modc/ into `<aot>/out/` (16.8 to 43.6 s here). The sources'
+  path is compiled in (`-DVS_AOT_DIR`).
+- **What it reads:** the module and its `.names` beside it, and the toolchain id's inputs under its sources directory.
+  Those inputs are `aot/vsmod.h`, `emit-c/spike/modc/ModC.java`,
+  `endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java` and `pins.sha256`. Env: `VS_AOT_DIR`,
+  `VS_AOT_CACHE` (else `$XDG_CACHE_HOME/vs/aot`, else `~/.cache/vs/aot`), `CC`, `VS_AOT_JOBS`, `VS_AOT_STORE`. It
+  reads no other manifest or config.
+- **How it picks the runtime and cache:** there is no separate wasm runtime. The module becomes native code and
+  runs under `vs-load` beside the launcher. The key is `sha256("toolchain:<id>\nmodule:<sha>\nnames:<sha>\n")`, and the
+  cheapest tier present wins:
+  1. `<cache>/<key>/<host>.<recipe8>/module.so` is exec'd by vs-load.
+  2. Otherwise, the universal C `<cache>/<key>/c/` is compiled by the host's `cc` (no JVM), each file's object kept
+     in `<cache>/.objects/`.
+  3. Otherwise, the C is emitted from the wasm (Endive + the ModC emitter, which needs Java and the pinned jar).
+
+  A content-keyed `module.so` can also come from `VS_AOT_STORE` or `<aot>/prebuilt`.
+- **What R5 added (vs-aot.c, THE INSTALLED APP; provenance: John, 12:48 PM ET):** copied into an installer as
+  `<I>/bin/<app>`, i.e. any name but `vs-aot`, the launcher runs `<I>/app/<app>.wasm` with the arguments given. It
+  takes its sources from `<I>/toolchain/aot` and uses `<I>/cache` as its cache, unless `VS_AOT_DIR` or
+  `VS_AOT_CACHE` name others. A name with no `<I>/app/<name>.wasm` behaves as vs-aot always has. That is the whole
+  change (34 lines). The tiers, the key and the cache law are untouched.
+
 ## The commands
 
 ```sh
-VS=<a valuescript checkout>          # the build machine's tree (bin/vs, toolchain/)
-cd <the app's directory>              # deps.edn + src/app/main.vs
+VS=<a valuescript checkout>; A=$VS/spike/chicory-selfhost/aot
+cd <the app's directory>                      # deps.edn + src/app/main.vs
 
-# build the installer
-mkdir -p build
-VS_CLJ_ROOTS="$(clojure -Spath)" $VS/bin/vs compile src/app/main.vs -o build/app.wasm   # 1. precompile to wasm
-cp <gitlibs>/libs/acme/greet/<sha>/jar/acme.greet.jar build/                             # 2. the library's jar
-$VS/bin/vs run $VS/toolchain/vs-install.vs build build/app.wasm greet-app build/acme.greet.jar   # 3. stage
-cp "$(command -v wasmtime)" greet-app/runtime/wasmtime                                    # 4. the runtime
-$VS/bin/vs run $VS/toolchain/vs-install.vs check greet-app                                # 5. the ship gate
-tar -czf greet-app.tar.gz greet-app                                                       # 6. the archive
+# once per checkout: the native toolchain, and the installer tool compiled
+mkdir -p $A/out && cc -o $A/out/build $A/build.c && $A/out/build
+mkdir -p build && VS_ENGINE=wasmtime $VS/bin/vs compile $VS/toolchain/vs-install.vs -o build/vs-install.wasm
 
-# install (the user's machine: no VS tree, no wasmtime on PATH)
+# build the installer: one command (clojure -Spath, vs compile, vs-aot --build, copy, caps, INSTALL.edn, tar)
+$A/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm build $VS src/app/main.vs $PWD/greet-app \
+    --lib <gitlibs>/libs/acme/greet/<sha>/jar/acme.greet.jar
+$A/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm check $VS greet-app      # the ship gate
+
+# install (the user's machine: a C compiler; no VS tree, no JVM, no wasmtime)
 mkdir -p $I && tar -xzf greet-app.tar.gz -C $I --strip-components=1
 
-# run: the first run compiles native and caches it; later runs start native
-$I/runtime/wasmtime run --config $I/app/run.toml $I/app/app.wasm
+# run
+$I/bin/greet-app
 ```
 
-`vs-install.vs` runs under `vs run`, which makes the working directory the program's `/`. Run it from the app's
-directory with paths below it (that is why the jar is copied into `build/` first).
+`vs-install.vs` runs on the launcher with the bridge on (`--host`), the way `vs build` runs toolchain/vs-build.vs
+and R4's `vs dist` runs toolchain/dist.vs, so it can start `clojure`, `vs compile`, `vs-aot --build`, `cp` and `tar`
+itself. `VS_ENGINE=wasmtime` keeps the tool's compile on the leg, which is the path R3 measured.
 
-## What the installer holds
+## What the installer holds (greet-app.tar.gz, 3.77 MB; 36 MB unpacked)
 
 ```
 greet-app/
-  INSTALL.edn                  the manifest: module sha256 and size, proven caps, each lib jar's sha256 and caps,
-                               the engine pin (wasmtime 45.0.1), the run argv, the native cache law
-  app/app.wasm                 the app, precompiled to wasm (vs compile), 1.84 MB
-  app/app.names                its names (for a named native build: vs-aot, below)
-  app/run.toml                 the engine flags every `vs compile` module needs: threads, shared-memory, exceptions,
-                               max-wasm-stack 64 MiB (the leg's own `wasmtime run` flags), read by `wasmtime run --config`
-  app/META-INF/vs/caps.edn     the capabilities the module's imports prove (vs.toolchain.build-proof/prove-module!)
-  lib/acme.greet.jar           the library's jar (R3), its META-INF/vs/caps.edn inside the app's proven set
-  runtime/wasmtime             the runtime, 67.5 MB
+  INSTALL.edn                  the manifest: :run ["bin/greet-app"], module and names sha256, proven caps, lib jars,
+                               the launcher, the toolchain id, the key
+  bin/greet-app                the universal C launcher (vs-aot, 44.5 KB), named for the app
+  bin/vs-load                  its loader (104 KB; libc, libm, libsqlite3)
+  app/greet-app.wasm, .names   the app, precompiled to wasm (vs compile), 1.84 MB
+  app/META-INF/vs/caps.edn     the capabilities the module's imports prove (build-proof/prove-module!)
+  cache/<key>/c/               the module's universal C (528 files, 32 MB), emitted at build time
+  toolchain/                   the toolchain id's four inputs, in the spike's layout
+  lib/acme.greet.jar           the library's jar (R3), its caps within the app's
 ```
 
-The archive is 18.4 MB (gzip). Almost all of it is the runtime.
+`vs-install build` refuses an unknown import, a library whose caps are not within the app's, an output directory
+that already holds an installer, and a key that disagrees with the one it recomputes from vs-aot's law. `check`
+recomputes the toolchain id from the shipped inputs and the key from it and the module. It then requires the
+shipped `cache/<key>/c`, the launcher, the loader, and each jar's sha256.
 
-`vs-install build` refuses a module with an unknown import (build-proof's rule), a library whose caps are not within
-the app's proven caps, and an output directory that already holds an installer. `vs-install check` is the ship gate:
-the module's sha256 is INSTALL.edn's, its proven caps are caps.edn's and INSTALL.edn's, every jar's sha256 is the
-recorded one, and the runtime and run.toml are present.
+## The walkthrough (fresh clone, empty caches): docs/release/r5-runs/launcher/
 
-## The native step and its cache
-
-The native compile is wasmtime's: Cranelift compiles the module at the first run, and wasmtime's code cache keeps
-the machine code at
-
-```
-$XDG_CACHE_HOME/wasmtime/modules/wasmtime-<engine commit>/<hash of the module bytes and the engine configuration>
-```
-
-(on by default in wasmtime 45.0.1, `~/.cache/wasmtime` without `XDG_CACHE_HOME`). So the key is the wasm digest, the
-engine version (its commit, 83166ba31 for 45.0.1), and the target and compiler settings. The second run loads that
-entry and compiles nothing.
-
-## The walkthrough (fresh clone, empty caches) — docs/release/r5-runs/
-
-A fresh clone of this branch, a new `XDG_CACHE_HOME` and `GITLIBS` for the build, and for the user's side
-`env -i HOME=<new> PATH=/usr/bin:/bin XDG_CACHE_HOME=<new>`: no VS tree and no wasmtime on PATH. The box was loaded
-(load average 14 to 40, 8 cores), so the build times are pessimistic.
+Setup: `git clean -xdf` clone @ ddc1c673a8, a new `XDG_CACHE_HOME` and `GITLIBS` for the build, and
+`env -i HOME=<new> PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent` for the user, which leaves no JVM for
+vs-aot and no wasmtime on PATH. Box load average was 12 to 40 on 8 cores.
 
 | Step | Wall | What happened |
 |---|---|---|
-| **Build installer** | **472.8 s** | `clojure -Spath` 3.5 s · `vs compile` 177.0 s (empty compile cache) · `vs-install build` 285.6 s (its first `vs run` compiles the tool) · runtime copy 0.3 s · `vs-install check` 0.5 s · tar 5.9 s. Warm (tool and deps compiled), the whole build is **30.4 s** (step 5's v2) |
-| **Install** | **1.05 s** | untar to an empty directory |
-| **First run** | **1.76 s** | native compile + run: `Hello, VS!`; one cache entry, 3.43 MB of machine code |
-| **Second run** | **0.125 s** | from the cache: `Hello, VS!`; four more runs 0.107 to 0.129 s; still one entry |
+| **Build installer** | **409.3 s** cold | native toolchain 43.6 s · tool compile 280.2 s · `vs-install build` 85.0 s (the tool's own native build 46 s, `clojure -Spath` 2.9 s, `vs compile` 6.1 s, `vs-aot --build` 27.8 s, tar 1.1 s) · check 0.4 s. A rebuild with everything warm takes **8.1 s** |
+| **Install** | **0.24 s** | untar |
+| **First run** | **25.0 s** | tier 2: 528 C files compiled by cc, 8 at a time, no JVM; `Hello, VS!`; module.so 4.8 MB + 12 MB object cache in `<I>/cache` |
+| **Second run** | **0.028 s** | tier 1: `Hello, VS!` (then 0.031 / 0.037 / 0.048 s) |
 
-Cache behaviour (05-cache-invalidation.txt):
+Cache behaviour (05-cache-invalidation.txt, 06-compare-wasmtime-cache.txt):
 
-- **The wasm changed** (`"VS"` → `"R5"` in main.vs, the installer rebuilt and installed beside v1): v2's first run
-  compiled again, 2.28 s, `Hello, R5!`, and a **second entry** appeared. Its second run was cached, 0.22 s. v1 still
-  ran from its own entry, 0.46 s. A changed module never gets the old module's code.
-- **The engine configuration changed** (`-C inlining=y` on v1): a **third entry** (7.28 MB), a 12.7 s compile, then
-  0.49 s cached. `-O opt-level=1` made no new entry: it is not a key input as this wasmtime spells it.
-- A new wasmtime is a new `wasmtime-<commit>/` directory, so an engine upgrade compiles once again.
+- **The wasm changed under the launcher** (one byte appended to an installed copy's module): a new key
+  (`a2dd71a3…`) with no shipped C for it. The launcher went to tier 3, which has no JVM on the target, and refused:
+  exit 72, its log kept at `cache/<key>.failed/`. The old object was **not** run.
+- **An upgrade in place** (v2 prints `Hello, R5!`; rebuilt warm in 13.6 s; untarred over v1): a second key beside
+  the first. v2's first run compiled **3 of 528** C files, because the per-install object cache kept the other 525:
+  **5.0 s**. Its second run took 0.020 s. Both keys' module.so stay in `<I>/cache` (4.8 MB each, objects 14 MB).
+- **v2 into an empty directory:** the full 528-file compile, 16.3 s (the box was quieter than at 03), then 0.020 s.
+- **A toolchain change** (any of the four `toolchain/` inputs) is a new toolchain id, hence a new key: `check`
+  refuses an installer whose inputs give another id than INSTALL.edn's.
+- **wasmtime's code cache on the same installed module** (06, same box minutes later): first 0.537 s, then 0.051 and
+  0.050 s.
 
-## Other native paths (measured, not chosen)
 
-| Path | First run | Second run | Needs on the user's machine | Why not the default |
+## Other native paths
+
+| Path | First run | Later runs | Needs on the target | Note |
 |---|---|---|---|---|
-| wasmtime code cache (**chosen**) | 1.76 s | 0.125 s | the wasmtime binary (shipped) | — |
-| `vs-aot` (wasm → C → cc → `module.so`, `vs-load`) | 277.3 s (528 C files, 4 jobs, empty object cache, load 40 to 167) · 16.1 s with 521 of 528 objects already cached | 0.119 s (0.038 s on a quiet box) | Java, the pinned Endive jar, a C compiler, and a VS checkout (vs-aot's sources path is compiled in) | far heavier first run and toolchain; the fastest steady start. Cache: `~/.cache/vs/aot/<sha256(toolchain id, module sha)>/<host>.<recipe8>/module.so`, 48 MB for this app |
-| `wasmtime compile` → `.cwasm` (the leg's `vs compile --aot`) | same machine code as the cache | `--allow-precompiled` | wasmtime | the launcher has to choose the key and start `wasmtime compile`: a process-spawning launcher (gap 1) |
-| C embedder `vs-embed` run cache (scripts/mesh-fast) | — | — | a VS checkout | its key names a tree and a `.vs` source, not a shipped module: a dev-loop cache |
-| R4 `vs dist static|dynamic` (release/r4-dist) | — | native | nothing | native before shipping (R4). R5 ships wasm and compiles on the target; `vs dist` could be the "build native at install" path once a launcher can call it |
+| **vs-aot, the universal C launcher (chosen)** | 25.0 s (tier 2 cc; 5.0 s for an upgrade in place) | 0.020 to 0.048 s | a C compiler | per-install cache; no runtime binary shipped |
+| wasmtime's code cache (R5's first cut, docs/release/r5-runs/ top level) | 0.54 s (1.76 s under load) | 0.050 s (0.125 s under load) | the wasmtime binary (67.5 MB shipped, 18.4 MB archive) | per-user cache `$XDG_CACHE_HOME/wasmtime`; a `wasmtime run --config …` line, no launcher |
+| vs-aot tier 3 on the target | 277 s (empty object cache, load 40 to 167) | 0.119 s | Java, the Endive jar, cc | what happens when no C is shipped |
+| R4 `vs dist static|dynamic` (release/r4-dist) | none | native | nothing | native at build time: the same objects (`vs-aot --objects`) and `vs-load -DVS_LOAD_LINKED` |
+| prebuilt `module.so` (`VS_AOT_STORE` / `<aot>/prebuilt`) | none on a matching host | native | the same host and recipe | could ship beside the C for a known target |
 
-Survey note: 1brc reported `vs-aot` emit-c of `toolchain/link-latency.vs` failing on 3bfc095ecd. It does **not**
-reproduce on this tree (0345be93d3 + R3): `vs compile toolchain/link-latency.vs` then `vs-aot --build` emitted the C in
-6.5 s and linked `module.so`, rc 0 (r5-runs/link-latency-emit-c.txt).
+The trade: a first run 16 to 25 s longer, and a C compiler on the target (no JVM). In return the archive is
+5x smaller (no 67.5 MB runtime), the cache is per install, one command runs the app, and later starts are 0.020 to
+0.048 s against wasmtime's 0.050 s.
 
-## Gaps and proposals (for R1 / R4 / John)
+Survey note: 1brc reported vs-aot emit-c of `toolchain/link-latency.vs` failing on 3bfc095ecd. It does **not**
+reproduce on this tree (r5-runs/link-latency-emit-c.txt: emit 6.5 s, module.so linked, rc 0).
 
-1. **No one-word launcher.** The run is one `wasmtime run --config …` line, not `greet-app/bin/greet`. A launcher
-   that is a `.vs` program cannot start `wasmtime` under `vs run` (WASI starts no process: R3's limit). It can on the
-   native launcher with the bridge (`vs-aot --host`, as `vs build` and R4's `vs dist` run their tools), but that
-   needs the VS native toolchain on the user's machine. Proposal for R1/R4: a native `vs install` / launcher stub
-   (a small C executable beside the runtime, like vs-aot's, that reads INSTALL.edn's `:run` and execs it), and
-   `vs install build` as one command over steps 1 to 6.
-2. **Build is six commands, not one.** Same cause: the stage tool cannot run `vs compile`, copy the runtime, or tar.
-   With a native verb these fold into one.
-3. **Per-user cache, not per-install.** The native code lives in the user's wasmtime cache, so uninstalling the
-   directory leaves it (wasmtime's own cache cleanup bounds it). A per-install cache needs an absolute
-   `cache-config` path written at install time, which a plain untar cannot do.
-4. **One target per archive.** The shipped runtime is linux-x86_64. Other targets need their own wasmtime binary in
-   the archive (the wasm and caps are the same).
-5. **Caps are the 12-capability VS runtime baseline** for every module until the W3-C tagger lands (as in R3).
+## Gaps (corrected)
 
-## Quick checks (r5-runs/checks.txt, tools compiled from this tree @ 7358ae8da4, wasmtime 45.0.1)
+The first cut of this document proposed a new native launcher stub. **That was wrong.** The universal C launcher
+(vs-aot) already exists for this purpose, and R5 now ships it. What remains:
 
-check-build-gen-fresh PASS (absolute root) · check-caps-drift GREEN 379 · check-build-lock GREEN 2 lockfiles · records definitions 18745 stale 0 · doubled 0. Commits after 7358ae8da4 are docs only.
+1. **The target needs a C compiler for the first run** (tier 2). A target without one needs a prebuilt `module.so`
+   for its host and recipe (`VS_AOT_STORE`, already in vs-aot) or R4's `vs dist`.
+2. **The build is one command after a once-per-checkout setup of two** (the native toolchain, the tool's compile). A
+   front verb (`vs install`, as R4 added `vs dist`) would fold the tool's compile in. That is R1's CLI surface.
+3. **`<aot>/out` must exist before `cc -o <aot>/out/build`**: build.c's header omits the mkdir, and a fresh clone
+   has no `out/`. Doc only; the commands above include it.
+4. **The install directory must be writable** (the cache lives in it). For a read-only install, `VS_AOT_CACHE`
+   points the cache elsewhere.
+5. **One host per archive for the launcher and loader** (linux-x86_64 here). The universal C and the wasm are
+   portable. Another host needs its own vs-aot and vs-load (the universal C is the same).
+6. **Caps are the 12-capability VS runtime baseline** until the W3-C tagger lands (as in R3).
