@@ -1,0 +1,17 @@
+;; Stand-in action-cache entry. This is NOT a §3.3 vs.toolchain.build-keys action key.
+;; The §3.3 formula is sha256(canonical-edn {:rule ... :tool ... :cmd ... :inputs ...}).
+;; That function was not run here. The key is sha256 of the standin-v1 body below.
+;; trust-tier :team/local
+{:standin-action-key "f028a1a161d17ef29c150e6b154174ec73adce4ab34ed8b31a69a04a9d5bd526"
+ :sister    :endive
+ :kind      :rehearsal
+ :pin       "c73d7fe773d1354953ec681ee9e0d90331bcfbc7"
+ :command   "cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build"
+ :output    {:sha256 "fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"
+              :cas-path "cas-standin/cas/fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"
+              :blob-on-disk true}
+ :wall-s    11
+ :smoke-exit 64
+ :trust-tier :team/local
+ :key-material "standin-v1\ncommand=cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build\nkind=rehearsal\noutput=fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56\npin=c73d7fe773d1354953ec681ee9e0d90331bcfbc7\nsister=endive\nsmoke_exit=64\nwall=11\n"
+}

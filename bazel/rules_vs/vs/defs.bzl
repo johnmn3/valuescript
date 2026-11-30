@@ -1,3 +1,5 @@
+"""See also basilisp.bzl (basilisp_library) and sister_runtime.bzl."""
+
 """vs_library — the VS leg of a namespace target (IMPL-PLAN §3.5; W3-C PREP prototype, NOT yet run under Bazel).
 
 Call-site shape is exactly what W3-B's generator emits (claude/bazel-w3-starlark @350289cf, fixture

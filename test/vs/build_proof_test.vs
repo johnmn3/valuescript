@@ -93,3 +93,24 @@
       (is (= [] (:unknown p)))
       (is (contains? (:proven p) "wasi:clocks/wall-clock"))
       (is (contains? (:proven p) "wasi:clocks/monotonic-clock")))))
+
+(deftest teavm-gc-module
+  ;; W4-A: a TeaVM 0.14 wasm-gc module (bazel/rules_vs/teavm/testdata/probe, built by the fork at atom.broker
+  ;; lane-m/teavm-c1-j6 @ 8023e82a; sha256 7e4901403cb0794fad81dcc6996868a377d8a6629c073dd67be473aa641a0f73).
+  ;; Before parse-imports the proof refused it ("const-expr opcode 0 not handled", in a section it never needs).
+  (testing "the TeaVM table names only registry capabilities"
+    (is (every? (fn [c] (contains? cap/capabilities c)) (mapcat (fn [e] (val e)) proof/teavm-caps))))
+  (let [p (proof/prove-module (fixture-bin "teavm-probe.wasm"))]
+    (testing "25 imports (24 functions + env.memory), none unknown"
+      (is (= 25 (count (:imports p))))
+      (is (= 24 (count (filter (fn [r] (= 0 (:kind r))) (:imports p)))))
+      (is (= [] (:unknown p))))
+    (testing "proven: the clock (teavmDate), stdout (teavmConsole) and the JSO host door — no filesystem"
+      (is (= #{"wasi:clocks/wall-clock" "wasi:cli/stdout" "vsx:host"} (:proven p))))))
+
+(deftest teavm-real-fixture
+  ;; the §4.2 fixture mini.TimeFiles on the TeaVM leg (fork 0068983c): 122,848 bytes, sha256 da4e62f8…
+  (let [p (proof/prove-module (fixture-bin "teavm-timefiles.wasm"))]
+    (is (= 25 (count (:imports p))))
+    (is (= [] (:unknown p)))
+    (is (= #{"wasi:clocks/wall-clock" "wasi:cli/stdout" "vsx:host"} (:proven p)))))

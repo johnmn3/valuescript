@@ -1,0 +1,2 @@
+;; the shared-runtime leg: the runtime module (python.wasm's import section) + W4-B's observed set (information only)
+{"//:mini_paths" {:lpy {:runtime "python-imports.wasm" :observed "../../build/mini/legs/mini_paths.lpy.gate-c.edn"}}}

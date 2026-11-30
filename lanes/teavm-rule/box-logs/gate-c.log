@@ -1,0 +1,5 @@
+GATE-C imports 25 unknown 0
+GATE-C proven ("vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock")
+GATE-C inferred ("vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock")
+GATE-C proven-minus-inferred () headroom 0
+GATE-C PASS inferred ⊇ proven
