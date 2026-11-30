@@ -1175,3 +1175,24 @@ Evidence (repeated from 2e5acf6166): box grok-bot-vm-524857728, TMPDIR=/workspac
   For Perf-C: link-latency/emit-c work is stopped here and not retried. The 09:50 failures were the kernel OOM killer: `Out of memory: Killed process 843140 (java)` at 09:50:28 and 844544 at 09:51:28 ET (dmesg), with the box at load 56–76. On the same module, ModC run by hand at load 15 gave `emit-c: … 4688920 B -> module.c (11 files); parse+validate 1291.8 ms, emit 1606.0 ms`, RC 0. dbec3aeba7 (kept, tested on its own) makes vs-aot name a signal kill and not cache it as .failed. aot test-run `killed`: 1 passed, 3 failed on the old vs-aot; 4 passed, 0 failed with the fix.
 Next: R2 gaps, both fixed at the producer with tests and documented in DEV-LOOP.md. vs run reads deps.edn :paths (vs.main.compose/project-paths, new main_project_paths_test); the REPL binds *command-line-args* (vs.repl.eval, repl/test/session_test). Then the save-to-result re-measure with the 50 ms watcher (first numbers at 10:18 ET: median 112.5 ms, p95 148, max 151; vs 408.5/456/521 before).
 Blocked: none
+
+## 1brc — 10:50 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE (Coordinator 10:11 AM ET: fix and document the two gaps; keep the 50 ms watcher; re-measure)
+Gate: DEV-LOOP walkthrough with receipts; edit-to-result latency vs the linker bar (p95 <= 250 ms, max < 1000 ms) · nREPL save-to-result GREEN; both gaps fixed and tested; dynamic-linking measurement handed to Perf-C (not retried)
+Moved: release/r2-dev-loop @ 29e18e65c584502211861ffb6bcd0325c9a7a2f5 (ls-remote 10:49 ET). Since efad469620:
+  dbec3aeba7 vs-aot: a signal-killed build step is named and not cached as .failed (aot test-run `killed` 4/0; on the old vs-aot 1 passed, 3 failed)
+  da27751268 watcher: next-wait-ms (a pending change waits only its 50 ms debounce); nrepl watch tick VS_NREPL_WATCH_MS, default 50 ms (was 250); watcher_test 63/0
+  4e85cabf32 vs.main.compose/project-paths: vs run reads deps.edn :paths; test/vs/main_project_paths_test.vs 5/0
+  daafd84948 repl: *command-line-args* bound (nil); repl/test/session_test command-line-args-at-the-repl
+  29e18e65c5 docs/release/DEV-LOOP.md: gaps, numbers, open items
+Evidence: box grok-bot-vm-524857728; TMPDIR=/workspace/1brc-z/tmp-sh.
+  Save→answer through `VS_ENGINE=wasmtime repl/vs-nrepl --watch src`, 3 runs × 10 edits, ms:
+    BEFORE d156fd4d06 (250 ms tick), 09:46 ET, load 21.9: run medians 408.5/401.5/409.0 → median 408.5, spread 401.5–409.0, p95 456, max 521 → p95 RED
+    AFTER da27751268 + eval.vs, 10:18 ET, load 14.9: run medians 112.5/114.0/107.0 → median 112.5, spread 107.0–114.0, p95 148, max 151 → GREEN
+    AFTER on the tip daafd84948, 10:45 ET, load 28.6: run medians 170.0/160.0/159.5 → median 160.0, spread 159.5–170.0, p95 204, max 710 (one outlier; the other 29 were 129–188) → GREEN
+    30/30 answers right in every run.
+  Gap 1: before (3bfc095ecd) `bin/vs run src/hello/main.vs dev` → `X 2 0 0 Could not locate hello/core.vs …` exit 75. After 4e85cabf32, on the native front rebuilt from this tree (VS_AOT_CACHE private, 984 s at load 9–37), with no VS_LIB_ROOTS → prints the answer, RC 0. `VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 bin/vs test -v main_project_paths_test` 10:27–10:31 ET → 5 passed, 0 failed.
+  Gap 2: over nREPL, `(require 'hello.app)` (top-level `(-main (first *command-line-args*))`) → out `hello, world`; `*command-line-args*` → nil. `VS_TEST_DIR=repl/test VS_ENGINE=wasmtime bin/vs test -v session_test` → 182 passed, 2 failed; on 3bfc095ecd → 179 passed, 2 failed (the same 2 failures exist on integration).
+  Pre-existing on 3bfc095ecd: main_test.vs WALLED (`integer overflow`, form 1239), so the project-paths test lives in its own file.
+Next: the R2 design item, wiring editor saves through THE SESSION's dynamic linking (vs.build-install :wait-crossing) instead of REPL-engine re-eval. The VS_ENGINE=wasmtime leg's lib_roots still ignores deps.edn (documented).
+Blocked: none
