@@ -3506,6 +3506,46 @@
 ;; next element is pulled (-f1-head), so no element past the n-th is evaluated — Clojure's take
 (defn- -f1-sts [cx] (if (> (vs.form-runtime/formCount cx) 6) (-fnth cx 6) (-make-vector (-acc0))))
 (defn- -f1-svs [cx] (if (> (vs.form-runtime/formCount cx) 7) (-fnth cx 7) (-f1-sts cx)))
+;; THE LITERAL INNER (C11, 2026-11-30): a mapcat step whose fn is a beta-reducible literal of one param whose body is
+;; one vector literal of 1 to 8 elements, (fn [p] [e0 e1 …]), never builds that vector: each element is bound in order
+;; (the vector's own evaluation order, each element once, under its own (let [p v] e)), and the inner walk is a counted
+;; loop that picks the i-th bound element — no vector, no seq over it, no first / next. MEASURED before (pair 67446ee4 with
+;; VS_ZH=0 and the shipped pair, bench/c11/mapcat_rows.vs, n = 20,000): the inner walk over the literal is 26.98
+;; allocations an input element — the literal itself a kernel VEC root and leaf (2 x 576 B, the 1,152-B small vector),
+;; (seq v) 13 more, first / next and the boxed sum the rest; the same walk by index over the built vector 5.97.
+(declare -f1-body)
+;; -f1-mc-lit: the literal's vector body, else nil (not beta-reducible, another body, or no / more than 8 elements)
+(defn- -f1-mc-lit [g beta?]
+  (if beta?
+    (let [ps (-f1-beta g 1)]
+      (if (nil? ps)
+        nil
+        (if (= (vs.form-runtime/formCount g) 3)
+          (let [b (-fnth g 2) m (if (vs.form-runtime/isVector b) (vs.form-runtime/formCount b) 0)]
+            (if (and (> m 0) (<= m 8)) b nil))
+          nil)))
+    nil))
+;; (let [e0 (let [p v] x0) …] (recur NXT (loop [i 0 a ACC] (if (< i m) (let [y (if (= i 0) e0 …)] REST…(inc i)) a)) …))
+(defn- -f1-mc-lit-walk [cx j k v acc nxt fl lit]
+  (let [g (-fnth (-fnth cx 1) (+ j 1))
+        pairs (-f1-pairs (-fnth g 1) (-vec1 v))
+        m (vs.form-runtime/formCount lit)
+        es (-make-vector (loop [i 0 a (-acc0)] (if (< i m) (recur (+ i 1) (-acc-push a (-f1-tj (str "me" i) k j))) a)))
+        binds (-make-vector (loop [i 0 a (-acc0)]
+                              (if (< i m)
+                                (recur (+ i 1) (-acc-push (-acc-push a (-fnth es i)) (-list3 (-sym "let") pairs (-fnth lit i))))
+                                a)))
+        ii (-f1-tj "mi" k j) a2 (-f1-tj "ac" k j) yy (-f1-tj "y" k j)
+        sel (loop [i (- m 2) s (-fnth es (- m 1))]
+              (if (< i 0) s (recur (- i 1) (-list4 (-sym "if") (-list3 (-sym "=") ii i) (-fnth es i) s))))]
+    (-list3 (-sym "let") binds
+            (-f1-recur cx nxt
+                       (-list3 (-sym "loop") (-vec4 ii 0 a2 acc)
+                               (-list4 (-sym "if") (-list3 (-sym "<") ii m)
+                                       (-list3 (-sym "let") (-vec2 yy sel)
+                                               (-f1-body cx (+ j 1) yy a2 (-list2 (-sym "inc") ii)))
+                                       a2))
+                       fl))))
 (defn- -f1-body [cx j v acc nxt]
   (let [kinds (-fnth cx 0)
         callees (-fnth cx 1)
@@ -3545,14 +3585,17 @@
           ;; THE INNER WALK (analyzer.vs f1-mapcat-ok?: no flag, no state, a never-reduced F): an inner loop over (seq (f v)),
           ;; each element through the rest of the steps; its exit is the accumulator the outer recur carries on
           (-val-eq kind "mapcat")
-            (let [ys (-f1-tj "ys" k j) a2 (-f1-tj "ac" k j) yy (-f1-tj "y" k j)]
+            (let [ys (-f1-tj "ys" k j) a2 (-f1-tj "ac" k j) yy (-f1-tj "y" k j)
+                  lit (if exp nil (-f1-mc-lit (-fnth callees (+ j 1)) (-fnth betas (+ j 1))))]
+             (if lit
+              (-f1-mc-lit-walk cx j k v acc nxt fl lit)
               (-f1-recur cx nxt
                          (-list3 (-sym "loop") (-vec4 ys (-list2 (-core-sym "seq") call) a2 acc)
                                  (-list4 (-sym "if") ys
                                          (-list3 (-sym "let") (-vec2 yy (-list2 (-core-sym "first") ys))
                                                  (-f1-body cx (+ j 1) yy a2 (-list2 (-core-sym "next") ys)))
                                          a2))
-                         fl))
+                         fl)))
           (-val-eq kind "map-indexed")
             (-list3 (-sym "let") (-vec2 y (-f1-apply (-fnth callees (+ j 1)) (-fnth betas (+ j 1)) (-vec2 cs v)))
                     (-f1-body cxn (+ j 1) y acc nxt))
