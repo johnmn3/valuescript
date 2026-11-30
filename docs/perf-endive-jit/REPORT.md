@@ -215,3 +215,102 @@ What regressed on this branch, with evidence:
 The box got busier between rounds (concurrent cc1 builds), so compare within a column; after is 3.2-3.9x faster than before and ~0.6-1.5 s above the bare JVM+Clojure floor.
 
 Receipts: receipts/track-a/startup-precache.txt. The remaining ~1.1 s is JVM + Clojure runtime start (`clojure -M -e nil` 0.55 s) plus the 0.2 s run; AppCDS needs the host classes in a jar (it refuses non-empty classpath directories) — the next startup target.
+
+## Host jar + JDK 25 AOT cache (2026-11-30 ~11:55 AM ET)
+
+vs.host.boot now fills three caches, each on the first run that finds it missing or stale: classes (.work/classes),
+the host jar (.work/host/host.jar, first on the classpath) and a JDK AOT cache per alias (.work/host/<alias>.aot,
+trained by a child JVM with -XX:AOTCacheOutput over the classpath's leading run of jars, stamped with the JVM
+version, classpath, jar size/time and options). The JVM refuses a non-empty directory inside the archived classpath,
+so src/ became the local dep vs/host-src (src/deps.edn), which tools.deps places after the Maven jars; spec.alpha,
+core.specs.alpha and run.endive/log are named so they land inside the archived run.
+
+| wall median, n=9 alternating, load 9-34 | before (a80e7d2254, class dir) | after (25830c70fe, jar + AOT) |
+|---|---|---|
+| fib -O via endive-wasm-run (module cache hit) | 813 ms | 591 ms |
+| mini.core via endive-jit (JIT cache hit) | 702 ms | 405 ms |
+| floor: `clojure -M -e` (no AOT) | 508 ms | 508 ms |
+
+A cached run is now at or below the bare JVM + Clojure floor (the AOT cache also covers clojure.core's own loading).
+Cost: first-run training 1.8-2.2 s; 25-27 MB per alias cache. Repacking host.jar (any alias compiling a namespace)
+makes the other aliases retrain once on their next run. Receipts: receipts/track-a/startup-aot.txt.
+
+## Endive parse (2026-11-30 ~12:55 PM ET)
+
+Endive's public API (run.endive.wasm.Parser/builder) gives two knobs: withValidation and includeSectionId.
+Validation is ~70% of a warm parse. Section filtering only works with validation off (with it on, a parse of
+sections 1,2,3,10 fails "unknown global 58"), and even unvalidated endive checks the function and code counts
+agree. There is no lazy body decoding in the API, so "parse only the code section" is done by framing: parse-chunked
+reads the function section itself and decodes the code section in k byte-balanced pieces, each wrapped as a tiny
+module and parsed in parallel with validation off. Every variant's -O1 bytes equal the default parse's (checked
+per run by the harness).
+
+| fib.wasm (1.84 MB), in-process harness, 10 runs rotated | default | novalidate | fast (1,2,3,10, novalidate) | chunked (k=8) |
+|---|---|---|---|---|
+| warm median of run medians | 817 ms | 254 ms | 228 ms | 123 ms |
+| cold, first in the process | 1604-2023 ms | 862-1083 ms | 956-1314 ms | 896-1016 ms |
+
+Cold, the first parse is mostly class loading and interpretation of endive's decoder, so the win there is ~2x, not
+6x. A parsed module is reused across levels by emit-parsed (the harness emits O0/O1/O2 from one parse). The cached
+path never parses: a hit maps the .cwasm (key = sha256 of the input, now found via a size+mtime index).
+
+endive-wasm-run's miss path now uses emit-fast (parse-chunked over the processors, falling back to the whole
+validated parse; wasmtime validates the emitted module at compile). Bytes are identical at O0/O1/O2 on fib and
+mini-core. n=9 alternating, load 17-19: parse 1140 -> 672 ms, but emit 515 -> 624 and compile 797 -> 946 (the
+JIT and allocator pay later what the single-threaded parse warmed), so wall median 3328 -> 3296 ms (mean 3832 -> 3398).
+Receipts: receipts/track-a/cold/parse-variants.txt, receipts/track-a/cold/miss-path.txt.
+
+## Cached-run gap (2026-11-30 ~12:45 PM ET)
+
+Trace of a hit (VS_BOOT_TRACE=1): ~0.6-0.8 s is process start (clojure script + JVM) before boot's main; then boot's
+cache checks, the input's sha256 (54 ms cold), libwasmtime load + engine (~90-125 ms cold), read + deserialize and
+the run. Changes: boot takes a fast path when the jar, classes and AOT stamp are fresh (cheap stamp, no
+ManagementFactory; the AOT path comes from -Dvs.host.aot); the input's sha is found by a size+mtime index; the
+.cwasm is mapped by wasmtime_module_deserialize_file; the engine is made on a future while the key is found.
+
+| fib -O module-cache hit, wall, n=9 alternating B A N, load 16-20 | median |
+|---|---|
+| B before (083dd75d04) | 1431 ms |
+| A after (59fd86af66 + 2ddac23252) | 1240 ms |
+| N floor: `clojure -M -e` (no AOT, nothing of ours) | 1244 ms |
+
+A cached run is now at the bare `clojure -M -e` floor under the same load. What remains is the JVM + clojure CLI
+start itself; the next lever is launching java directly from a cached classpath file instead of the clojure script.
+Receipts: receipts/track-a/startup-gap.txt.
+
+## Launch file, workload-trained AOT cache, C1 only (2026-11-30 ~1:35 PM ET)
+
+Three changes on the cached path. (1) Each alias gets a launch file, .work/host/<alias>.args: the JVM's own command
+(options, classpath, `clojure.main -m vs.host.boot <target>`) written by any run through the clojure script that
+finds it missing or stale, stamped with deps.edn's and src/deps.edn's size and time. `java @.work/host/<alias>.args
+[args]` (from hosts/jvm) starts the alias without the script. A run launched from a stale file goes back through the
+clojure script, which writes a new one. (2) AOT training runs the target's `aot-train` workload when it has one;
+endive-wasm-run's does a miss and then a hit over a minimal module in a temporary directory. Classes loaded outside
+the cache on a fib hit drop from 740 to ~300, ~200 of them FFM's generated downcall classes. (3) :endive-wasm-run runs
+C1 only (-XX:TieredStopAtLevel=1): the program runs in wasmtime, and the JVM's part is one short burst.
+
+| fib -O cache hit, wall, n=9 alternating, load 15-16 | median |
+|---|---|
+| B: db23085538 via `clojure -M:endive-wasm-run` | 1164 ms |
+| J: `java @.work/host/endive-wasm-run.args` | 787 ms |
+| C: new tree via `clojure -M:endive-wasm-run` | 816 ms |
+| N: floor, `clojure -M -e` | 1239 ms |
+
+The launch file itself is worth ~30 ms (J vs C); most of the gain is the workload-trained cache and C1. Receipts:
+receipts/track-a/startup-launch.txt.
+
+## Why emit and compile slowed after the parallel parse
+
+Diagnosed with n=7 alternating runs of whole vs chunked parse under four JVM settings (receipts/track-a/cold/jit-diag.txt).
+GC is not the cause: both modes make 4 young pauses totaling ~140 ms. A bigger young gen does not help, and fewer
+compiler threads hurt. C1 only fixes it (chunked parse 515 -> 241 ms median, emit 532 -> 374), which points at
+tiered compilation: likely the tier-3 profiling counters the 8 parse threads share, and the C2 queue they fill
+while emit and compile run. Not isolated further.
+
+| fib -O cache miss, n=9 alternating, load 15-28, medians | parse | emit | compile | wall |
+|---|---|---|---|---|
+| B: db23085538 (emit-fast, tiered) | 865 | 1048 | 1481 | 4908 ms |
+| J: launch file, C1 only | 464 | 844 | 1228 | 3920 ms |
+| C: clojure script, C1 only | 447 | 787 | 1276 | 3810 ms |
+
+The cache-miss wall drops by about 1 s (20%). Receipts: receipts/track-a/cold/miss-path-c1.txt.

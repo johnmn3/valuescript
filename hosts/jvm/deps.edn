@@ -1,29 +1,42 @@
-;; host aliases launch through vs.host.boot: the first run pre-caches the host namespaces as class files in .work/classes,
-;; later runs load them instead of compiling source (see src/vs/host/boot.clj)
-{:paths ["src"]
- :deps {org.clojure/clojure {:mvn/version "1.12.0"}}
+;; host aliases launch through vs.host.boot, which fills its caches on the first run that finds one missing or out of
+;; date and uses them afterwards (see src/vs/host/boot.clj): the host namespaces compiled (.work/classes), packed
+;; (.work/host/host.jar, first on the classpath), a JDK AOT cache per alias (.work/host/<alias>.aot) and a launch
+;; file per alias (.work/host/<alias>.args: `java @.work/host/<alias>.args [args]` starts it without the clojure script).
+;; src/ is the local dep vs/host-src (src/deps.edn), so it comes after the Maven jars: the JVM archives only a leading
+;; run of jars, and a non-empty directory inside it would void the AOT cache.
+{:paths []
+ :deps {org.clojure/clojure {:mvn/version "1.12.0"}
+        ;; named here (the versions clojure 1.12.0 brings) so they sit in the archived run of jars before src/
+        org.clojure/spec.alpha {:mvn/version "0.5.238"}
+        org.clojure/core.specs.alpha {:mvn/version "0.4.74"}
+        vs/host-src {:local/root "src"}}
  :aliases
  {;; the host: clojure -M:run [--dir HOST::GUEST]… [--env NAME=VALUE]… <program.wasm> [args…]
-  :run {:extra-paths [".work/classes"]
-               :main-opts ["-m" "vs.host.boot" "vs.host.jvm"]
-        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+  :run {:extra-paths [".work/host/host.jar"]
+        :main-opts ["-m" "vs.host.boot" "vs.host.jvm"]
+        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"
+                   "-XX:AOTCache=.work/host/run.aot" "-Dvs.host.aot=.work/host/run.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; the host serving the endive family (--serve endive): the in-VS point's [endive run <jar> <leg> <capmap> <cache>]
   ;; frame runs the jar's leg on vs.host.endive-point (endive 1.2.0's JIT): clojure -M:run-endive --serve endive …
   :run-endive {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
                             run.endive/runtime {:mvn/version "1.2.0"}
                             run.endive/wasm {:mvn/version "1.2.0"}
-                            run.endive/wasi {:mvn/version "1.2.0"}}
-               :extra-paths [".work/classes"]
+                            run.endive/wasi {:mvn/version "1.2.0"}
+                            run.endive/log {:mvn/version "1.2.0"}}
+               :extra-paths [".work/host/host.jar"]
                :main-opts ["-m" "vs.host.boot" "--also" "vs.host.endive-point" "vs.host.jvm"]
-               :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+               :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"
+                          "-XX:AOTCache=.work/host/run-endive.aot" "-Dvs.host.aot=.work/host/run-endive.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; the JVM runner on endive's JIT (IMPL-PLAN §3.7, W7-B): clojure -M:endive-jit <jar> --cache <dir> …
   ;; endive consumed from Maven Central as published (run.endive 1.2.0, the pin spike/chicory-selfhost/pins.sha256 names)
   :endive-jit {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
                             run.endive/runtime {:mvn/version "1.2.0"}
                             run.endive/wasm {:mvn/version "1.2.0"}
-                            run.endive/wasi {:mvn/version "1.2.0"}}
-               :extra-paths [".work/classes"]
-               :main-opts ["-m" "vs.host.boot" "vs.host.endive-jit"]}
+                            run.endive/wasi {:mvn/version "1.2.0"}
+                            run.endive/log {:mvn/version "1.2.0"}}
+               :extra-paths [".work/host/host.jar"]
+               :main-opts ["-m" "vs.host.boot" "vs.host.endive-jit"]
+               :jvm-opts ["-XX:AOTCache=.work/host/endive-jit.aot" "-Dvs.host.aot=.work/host/endive-jit.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; JIT-vs-interpreter bench, single-threaded posture: clojure -M:endive-bench <wasm> --mode jit|interp --reps N
   :endive-bench {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
                               run.endive/runtime {:mvn/version "1.2.0"}
@@ -34,20 +47,33 @@
   ;; Track A's runner: the leg through the backend and wasmtime in this JVM, cached by content (first run populates):
   ;; clojure -M:endive-wasm-run <in.wasm> [-O|-O2] [--cache <dir> | --no-cache] [-- args]
   :endive-wasm-run {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
-                    :extra-paths [".work/classes"]
-               :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm-run"]
-                    :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+                    :extra-paths [".work/host/host.jar"]
+                    :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm-run"]
+                    :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"
+                               ;; C1 only: a run is one short burst (the program runs in wasmtime); tiered profiling
+                               ;; under the parallel parse made parse, emit and compile slower (receipts/track-a/cold/jit-diag.txt)
+                               "-XX:TieredStopAtLevel=1"
+                               "-XX:AOTCache=.work/host/endive-wasm-run.aot" "-Dvs.host.aot=.work/host/endive-wasm-run.aot" "-Xlog:aot*=off,cds*=off"]}
+  ;; Track A's in-process phase harness: clojure -M:endive-wasm-bench <in.wasm> [--levels 0,1,2] [--n 9] [--warm 2]
+  :endive-wasm-bench {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
+                      :extra-paths [".work/host/host.jar"]
+                      :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm-bench"]
+                      :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"
+                                 "-XX:AOTCache=.work/host/endive-wasm-bench.aot" "-Dvs.host.aot=.work/host/endive-wasm-bench.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; Track A: endive's frontend -> a wasm module (the wasm-emitting backend): clojure -M:endive-wasm <in.wasm> -o <out.wasm>
   :endive-wasm {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
-                :extra-paths [".work/classes"]
-               :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm"]}
+                :extra-paths [".work/host/host.jar"]
+                :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm"]
+                :jvm-opts ["-XX:AOTCache=.work/host/endive-wasm.aot" "-Dvs.host.aot=.work/host/endive-wasm.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; W7-C: the JVM execution point (endive JIT + WASI preview1, grant from the capability map): clojure -M:endive-point …
   :endive-point {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
                               run.endive/runtime {:mvn/version "1.2.0"}
                               run.endive/wasm {:mvn/version "1.2.0"}
-                              run.endive/wasi {:mvn/version "1.2.0"}}
-                 :extra-paths [".work/classes"]
-               :main-opts ["-m" "vs.host.boot" "vs.host.endive-point"]}
+                              run.endive/wasi {:mvn/version "1.2.0"}
+                              run.endive/log {:mvn/version "1.2.0"}}
+                 :extra-paths [".work/host/host.jar"]
+                 :main-opts ["-m" "vs.host.boot" "vs.host.endive-point"]
+                 :jvm-opts ["-XX:AOTCache=.work/host/endive-point.aot" "-Dvs.host.aot=.work/host/endive-point.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; the in-VS point on endive, live: clojure -M:invs-endive-test (JDK 22+)
   :invs-endive-test {:extra-paths ["test"]
                      :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}

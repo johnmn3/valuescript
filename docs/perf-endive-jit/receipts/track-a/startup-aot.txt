@@ -1,0 +1,57 @@
+Perf-C: host jar + JDK 25 AOT cache vs the class-cache launcher (John 11:37 AM ET: 'a cached run approaches bare JVM start')
+WB/WA = clojure -M:endive-wasm-run test-fixtures/build/jit/bench/fib.wasm -O --cache (module cache hit), before/after
+JB/JA = clojure -M:endive-jit test-fixtures/build/jit/mini.core.jar --cache (endive JIT cache hit), before/after
+N = clojure -M -e '(print 196418)': JVM + Clojure, nothing of ours, no AOT cache
+n=9 alternating WB WA JB JA N; wall ms per process
+machine: grok-bot-vm-524857728, 8 vCPU; JDK 25.0.5.1+2; before = a80e7d2254 (class cache dir), after = 25830c70fe (host jar + AOT cache); all caches warm; 2026-11-30 11:51 EST
+load before: 35.48 17.76 21.13
+WB run1 774 ms out=196418 load=35.48
+WA run1 3164 ms out=196418 load=33.84
+JB run1 702 ms out=module_5491006e2a22e load=33.84
+JA run1 3469 ms out=module_5491006e2a22e load=33.84
+N run1 1463 ms out=196418 load=32.65
+WB run2 896 ms out=196418 load=32.65
+WA run2 564 ms out=196418 load=32.65
+JB run2 753 ms out=module_5491006e2a22e load=32.65
+JA run2 403 ms out=module_5491006e2a22e load=32.65
+N run2 463 ms out=196418 load=32.65
+WB run3 813 ms out=196418 load=32.65
+WA run3 576 ms out=196418 load=31.48
+JB run3 636 ms out=module_5491006e2a22e load=31.48
+JA run3 382 ms out=module_5491006e2a22e load=31.48
+N run3 422 ms out=196418 load=31.48
+WB run4 767 ms out=196418 load=31.48
+WA run4 509 ms out=196418 load=31.48
+JB run4 551 ms out=module_5491006e2a22e load=31.48
+JA run4 399 ms out=module_5491006e2a22e load=31.48
+N run4 461 ms out=196418 load=31.48
+WB run5 734 ms out=196418 load=30.24
+WA run5 622 ms out=196418 load=30.24
+JB run5 621 ms out=module_5491006e2a22e load=30.24
+JA run5 435 ms out=module_5491006e2a22e load=30.24
+N run5 438 ms out=196418 load=30.24
+WB run6 860 ms out=196418 load=30.24
+WA run6 639 ms out=196418 load=30.24
+JB run6 954 ms out=module_5491006e2a22e load=29.42
+JA run6 589 ms out=module_5491006e2a22e load=29.42
+N run6 635 ms out=196418 load=29.42
+WB run7 1058 ms out=196418 load=29.42
+WA run7 766 ms out=196418 load=29.42
+JB run7 864 ms out=module_5491006e2a22e load=29.42
+JA run7 405 ms out=module_5491006e2a22e load=29.42
+N run7 888 ms out=196418 load=30.51
+WB run8 1115 ms out=196418 load=30.51
+WA run8 585 ms out=196418 load=30.51
+JB run8 605 ms out=module_5491006e2a22e load=30.51
+JA run8 382 ms out=module_5491006e2a22e load=30.51
+N run8 508 ms out=196418 load=30.51
+WB run9 799 ms out=196418 load=30.51
+WA run9 591 ms out=196418 load=30.51
+JB run9 739 ms out=module_5491006e2a22e load=29.43
+JA run9 787 ms out=module_5491006e2a22e load=29.43
+N run9 1540 ms out=196418 load=29.43
+load after: 29.43 18.15 21.13
+NOTE run1 WA and JA each retrained their AOT cache (the in-VS point run just before had repacked host.jar, 11:49:58 ET), so run1 of WA/JA is a pre-cache event, not a warm run; kept in the medians
+medians: WB 813 ms, WA 591 ms, JB 702 ms, JA 405 ms, N 508 ms
+first-run pre-cache costs (11:48-11:50 AM ET, load ~9): compile 305 classes 564 ms, pack jar 38 ms, AOT training 1.8-2.2 s; cache sizes: host.jar 0.7 MB, each <alias>.aot 25-27 MB (3 aliases used = 79 MB)
+in-VS point test under the new launcher (run-endive, first run incl. pre-cache): 11/11 PASS, fib hit wall_ms 2591, mini.core hit 2471

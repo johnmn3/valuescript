@@ -1,6 +1,6 @@
 (ns vs.host.wasmtime
     "The wasmtime C API (45.0.1) over Java's FFM API (java.lang.foreign, final in JDK 22): the calls the JVM host makes,
-   one downcall each, nothing else. Layouts are the C compiler's (sizeof / offsetof on the release's headers):
+   each through one shared downcall handle (call-handle), nothing else. Layouts are the C compiler's (sizeof / offsetof on the release's headers):
    wasmtime_extern_t 32 B with its union at +8 (kind u8 at +0), wasmtime_func_t 16 B, wasmtime_instance_t 16 B,
    wasm_byte_vec_t {size_t size; char *data} 16 B. The library is VS_WASMTIME_LIB, else the release `fetch` unpacked
    under vs/.work/jvm-host/."
@@ -24,18 +24,46 @@
 (def ^ValueLayout i64 ValueLayout/JAVA_LONG)
 (def ^ValueLayout bool* ValueLayout/JAVA_BOOLEAN)
 
-(defn- handle ^MethodHandle [nm ret args]
-       (let [sym (.orElseThrow (.find lookup nm))
-             ^"[Ljava.lang.foreign.MemoryLayout;" a (into-array MemoryLayout args)
-             fd (if ret (FunctionDescriptor/of ret a) (FunctionDescriptor/ofVoid a))]
-            (.downcallHandle linker ^MemorySegment sym fd (into-array java.lang.foreign.Linker$Option []))))
+(defn arg
+  "a downcall argument as the long every binding takes: a pointer's address, a bool as 0/1, an integer as itself (the
+   SysV ABI passes all three in an integer register; the callee reads the width it declares)"
+  ^long [x]
+  (cond (instance? MemorySegment x) (.address ^MemorySegment x)
+        (instance? Boolean x) (if x 1 0)
+        :else (long x)))
+
+(def ^:private max-args 10)
+
+(def ^:private call-handle
+  "THE downcall: one handle for every C function the host calls, (fn-address, long x 10) -> long. The SysV x86-64 ABI
+   makes that sound for functions of up to 10 integer/pointer parameters: the callee reads the registers and stack
+   slots it declares and ignores the rest (the caller owns and pops the stack), and a narrower result is the low bits
+   of rax. One shape means one downcall stub and one set of method-handle adapters per JVM start, where a handle per
+   signature made the JVM generate ~200 classes (receipts/track-a/ffm-classes.txt)."
+  (delay (.downcallHandle linker (FunctionDescriptor/of i64 (into-array MemoryLayout (repeat max-args i64)))
+                          (into-array java.lang.foreign.Linker$Option []))))
+
+(defn- sym ^MemorySegment [nm] (.orElseThrow (.find lookup nm)))
 
 (defmacro ^:private defc
-          "a C function as a Clojure fn of the same name (underscores kept): ret nil for void"
+          "a C function as a Clojure fn of the same name (underscores kept), called through call-handle: ret nil for void,
+   ptr (a zero-length segment, as the ADDRESS layout gives), bool*, i64 or ValueLayout/JAVA_BYTE. Safe to pass
+   addresses as longs here: every segment the host passes is a native pointer or from the global arena, never freed."
           [nm ret & args]
-          (let [h (gensym "h") xs (repeatedly (count args) gensym)]
-               `(let [~h (delay (handle ~(str nm) ~ret [~@args]))]
-                     (defn ~nm [~@xs] (.invokeWithArguments ^MethodHandle @~h ^java.util.List (list ~@xs))))))
+          (when (> (count args) max-args) (throw (ex-info (str nm ": more than " max-args " parameters") {})))
+          (let [s (gensym "sym") xs (repeatedly (count args) gensym) r (gensym "r")
+                call `(long (.invokeWithArguments ^MethodHandle @call-handle
+                                                  ^java.util.List (list @~s ~@(map (fn [x] `(arg ~x)) xs)
+                                                                        ~@(repeat (- max-args (count args)) 0))))]
+               `(let [~s (delay (sym ~(str nm)))]
+                     (defn ~nm [~@xs]
+                       (let [~r ~call]
+                         ~(case ret
+                            nil nil
+                            ptr `(MemorySegment/ofAddress ~r)
+                            bool* `(not (zero? (bit-and ~r 0xff)))
+                            i64 r
+                            ValueLayout/JAVA_BYTE `(unchecked-byte ~r)))))))
 
 (defc wasm_config_new ptr)
 (defc wasmtime_config_wasm_threads_set nil ptr bool*)
@@ -94,9 +122,21 @@
 ;; the wasm-emitting backend's runner (vs.host.endive-wasm-run): precompiled modules, a captured stdout
 (defc wasmtime_module_serialize ptr ptr ptr)
 (defc wasmtime_module_deserialize ptr ptr ptr i64 ptr)
+(defc wasmtime_module_deserialize_file ptr ptr ptr ptr)
 (defc wasm_byte_vec_delete nil ptr)
 (defc wasmtime_module_delete nil ptr)
 (defc wasi_config_set_stdout_file bool* ptr ptr)
+;; compile settings (endive-wasm-run's -Dvs.wasmtime.compile): wasmtime_strategy_t, wasmtime_opt_level_t and wasmtime_regalloc_algorithm_t are uint8_t
+(defc wasmtime_config_strategy_set nil ptr i64)
+(defc wasmtime_config_cranelift_opt_level_set nil ptr i64)
+(defc wasmtime_config_cranelift_regalloc_algorithm_set nil ptr i64)
+(defc wasmtime_config_parallel_compilation_set nil ptr bool*)
+(defc wasmtime_pooling_allocation_config_new ptr)
+(defc wasmtime_pooling_allocation_config_total_memories_set nil ptr i64)
+(defc wasmtime_pooling_allocation_config_total_tables_set nil ptr i64)
+(defc wasmtime_pooling_allocation_config_total_stacks_set nil ptr i64)
+(defc wasmtime_pooling_allocation_config_total_core_instances_set nil ptr i64)
+(defc wasmtime_pooling_allocation_strategy_set nil ptr ptr)
 
 ;; ── memory helpers ──
 (def extern-func 0)
