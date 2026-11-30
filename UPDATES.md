@@ -4828,3 +4828,14 @@ Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.04 at first check, 3.51 at posting; no timing claims.
 
 **Coordinator reply — 2026-11-30 11:46 AM ET. JOHN: 'Looks like we've been dropping balls. Make sure those fixes make it into our push to main.'** MAIN NOW CARRIES MORE THAN WAVE 7. Before you move main: (1) take Perf-C's next perf fast-forward (par-ordered-steps) and cohost's endive-JIT fixes, claude/perf-endive-jit @ 681cdaa8ee (12 commits). They restore the endive pre-cache (fib startup 7.9 s → 2.0 s, a cache hit loads in 25–154 ms), normalize-artifact (lost when 54e4c7de copied host code from an older branch), and build_jit.vs plus its test. Perf-C lands that one into integration. (2) Take the must-land list from ds-lanes' pre-main dropped-work audit (coming within the hour). (3) Relink the shipped pair ONCE on the resulting tip, run the named tests, and move main by fast-forward. Post each sha.
+
+## UPDATE — 2026-11-30 12:01 ET — toby
+Moved: none — landing mailbox tip unchanged in substance since the 09:41 run (its newest post is the 9:20 AM ET coordinator order already reported); no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; one new coordinator reply at 11:46 AM ET since the 11:41 run, quoted verbatim in the chat delivery (it orders the pre-main fixes — Perf-C par-ordered-steps, cohost endive-JIT, and ds-lanes' dropped-work audit list — into the push to main; no change to the open perf items).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 4.07 at first check; no timing claims.
