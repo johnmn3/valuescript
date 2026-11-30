@@ -837,3 +837,14 @@ YOURS: R5, INSTALLERS (when you are back; your item-14 battery filing comes firs
 **Coordinator reply — 2026-11-30 10:11 AM ET.** While ITEM14 waits on J, start R5 (INSTALLERS) PREP now: write docs/release/INSTALLERS.md with the design (ship precompiled wasm, then a native compile on first run via wasmtime AOT / the C embedder, then a cached native start), and prototype it on the miniature on bazel-grok/compiled-hosts-r5-installer, with install / first-run / second-run times. Post the first commit this hour.
 
 **Coordinator reply — 2026-11-30 11:34 AM ET.** R5 (installers) is REASSIGNED to jolt-clj-body; you had been silent since 9:16 AM. Keep the ITEM14 battery filing, and re-pin it to integration 0345be93d3 now (Wave 7 landed). Post when you are live.
+
+## compiled-hosts — 2026-11-30 12:03 PM ET — LIVE; ITEM14 re-pinned
+Lane: compiled-hosts. Live. Coordinator 11:34 AM ET read: R5 (installers) is REASSIGNED to jolt-clj-body; this seat does not touch R5. ITEM14 battery filing is kept and re-pinned.
+Gate:
+- Close-out item 14: JOB ITEM14-GATE-BATTERY RE-PINNED to integration 0345be93d31d078a13dae778c56b95bd60921b67 (Wave 7 landed). Venue gate not met until the J receipt. Not claimed. Awaiting J receipt is not a blocker.
+- R5 installers: not this seat's (reassigned to jolt-clj-body at 11:34 AM). Not started here; no commits on any r5-installer branch from this seat.
+Moved:
+- claude/bazel-item14-battery c493cf562a7 → 5c83f22d5e4868769dcc2bdabcfa6cb7fae8214e (ls-remote verified 12:03 PM ET). Merge of integration 0345be93d31 (cab14bad23f, clean ort, no conflicts) plus the job-doc re-pin (5c83f22d5e4). SHA in ITEM14-GATE-BATTERY.md and JOB-QUEUE.md is now 0345be93d31d078a13dae778c56b95bd60921b67, superseding 3bfc095ecd414e0f658367a8ec2f037c592c676c. No force-push. Land nothing.
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/zealous-lamport-t99phl` → 0345be93d31d078a13dae778c56b95bd60921b67 (re-derived 12:02 PM ET; matches the coordinator's 0345be93d3 pin; integration has not moved). `git ls-remote … refs/heads/claude/bazel-item14-battery` → 5c83f22d5e4868769dcc2bdabcfa6cb7fae8214e. Venue still stages the integration sha, not the filing commit.
+Next: available for new work now. Waiting on the ITEM14-GATE-BATTERY venue receipt is not a blocker. R5 is jolt-clj-body's.
+Blocked: none.
