@@ -1,0 +1,41 @@
+vs-record 1
+name eve.thread.pool/desc-for!
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:0d6af9c553e8b06e832e237831a7607b28583444ffe84dabb9369ed1ff3bdfe6 563
+module meta meta.wasm sha256:8c972a18633f3ced3cf4bc1f509007a635a8ba8ed8a703b08dcaa646a57424f5 1239 kind=0
+module fn fn.wasm sha256:9febbc9e7ed39e6a7944595f4ceba15c33db18e027f83917c785d2f39aceae4f 889 kind=1 arity=66
+leaf meta 0 "eve.thread.pool/desc-for!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01desc-for!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The pool as a routed task message carries it to member to: the whole descriptor the first time this isolate routes\x0a   to to (a member binds it as *pool*), nothing after that \xe2\x80\x94 each pair of threads is first in, first out, so to has it\x0a   by then, and a member runs only its own pool's work. (A whole descriptor costs the Node adapter's send ~4\xc3\x97 a\x0a   name: 188 against 43 \xc2\xb5s on nbb, measured.)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01to"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:told"
+leaf fn 4 "contains?"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "update"
+leaf fn 7 "lookup-value"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-setof-own"
+leaf fn 10 "fnil"
+leaf fn 11 "swap!"
+leaf fn 12 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
+leaf fn 13 "vs.core/rt-ptab-call1"
+inline eve.thread.pool/pool-descriptor
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

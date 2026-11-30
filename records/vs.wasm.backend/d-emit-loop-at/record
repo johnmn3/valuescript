@@ -1,69 +1,16 @@
 vs-record 1
 name vs.wasm.backend/d-emit-loop-at
 source src/vs/wasm/backend.vs
-span sha256:9efa9d59a5d778d568d6e422d607ae2c645821a43129cd76a8da1519660f983a 3132
-module fn fn.wasm sha256:2f2cf0d983005af3fce888fdf25ce68d4fc498672cd829087328a9b389bce890 5336 kind=1
+span sha256:8e93001a3869bae03e84d8b8c9ab2b8f2634d4920b8219d333d94a04c07153cf 497
+module fn fn.wasm sha256:ae81522fc67c7f1ea09a0b685904ab807a09ae18560a52d50bcd8e5cd5195aef 826 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/nbinds"
-leaf fn 2 "vs.jit-wasm/w5-loop-mts"
-leaf fn 3 "vs.jit-wasm/w5-rng-loop-env"
-leaf fn 4 "vs.jit-wasm/w5-loop-slots"
-leaf fn 5 "vs.jit-wasm/w5-tail-result-mt"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.jit-wasm/w5-hold-fi"
-leaf fn 8 "vs.jit-wasm/w5-hold-loop-id"
-leaf fn 9 "vs.jit-wasm/w5-loop-hold-flags"
-leaf fn 10 "vs.jit-wasm/-vempty"
-leaf fn 11 "vs.jit-wasm/w5-cx-positions"
-leaf fn 12 "vs.jit-wasm/-vcount"
-leaf fn 13 "vs.jit-wasm/w5-cx-carry?"
-leaf fn 14 "vs.jit-wasm/w5-sc-elide?"
-leaf fn 15 "vs.jit-wasm/w5-sc-depth"
-leaf fn 16 "vs.compiler-utils/dsl-list0"
-leaf fn 17 "vs.jit-wasm/-vnth"
-leaf fn 18 "vs.jit-wasm/w5-env-put"
-leaf fn 19 "\x01wasm\x00set!"
-leaf fn 20 "vs.jit-wasm/windex"
-leaf fn 21 "l"
-leaf fn 22 "str"
-leaf fn 23 "vs.reader-host/sym"
-leaf fn 24 "vs.jit-wasm/bind-init"
-leaf fn 25 "vs.jit-wasm/w5-rung-type?"
-leaf fn 26 "vs.wasm.backend/d-emit-rung"
-leaf fn 27 "vs.compiler-utils/pair"
-leaf fn 28 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 29 "vs.compiler-utils/pair-form"
-leaf fn 30 "vs.jit-wasm/w5-hold-loop-slot?"
-leaf fn 31 "vs.compiler-utils/dsl-list1"
-leaf fn 32 "vs.wasm.backend/callee"
-leaf fn 33 "vs.compiler-utils/dsl-list*"
-leaf fn 34 "vs.compiler-utils/dsl-list3"
-leaf fn 35 "vs.compiler-utils/form-conj"
-leaf fn 36 "vs.jit-wasm/w5-sc-base"
-leaf fn 37 "vs.wasm.backend/d-sc-open"
-leaf fn 38 "vs.wasm.backend/d-cx-keep-ps"
-leaf fn 39 "vs.jit-wasm/w5-hold-loop-env"
-leaf fn 40 "vs.jit-wasm/w5-holdmark"
-leaf fn 41 "identity"
-leaf fn 42 "vs.jit-wasm/w5-sc-open-env"
-leaf fn 43 "vs.jit-wasm/w5-cx-env"
-leaf fn 44 "vs.jit-wasm/w5-cx-marks"
-leaf fn 45 "vs.jit-wasm/w5-sc-open-loop?"
-leaf fn 46 "vs.jit-wasm/w5-sc-loop-env"
-leaf fn 47 "L"
-leaf fn 48 "vs.compiler-utils/fresh-label"
-leaf fn 49 "vs.wasm.backend/d-emit-tail"
-leaf fn 50 "\x01wasm\x00do"
-leaf fn 51 "\x01wasm\x00loop"
-leaf fn 52 "\x02:-"
-leaf fn 53 "vs.jit-wasm/w6-valtype"
-leaf fn 54 "vs.wasm.backend/vt-kw"
-leaf fn 55 "vs.compiler-utils/dsl-list5"
-leaf fn 56 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.jit-wasm/w5-idoor-cands"
+leaf fn 2 "vs.jit-wasm/-vcount"
+leaf fn 3 "greater-than"
+leaf fn 4 "vs.jit-wasm/w5-idoor-inits"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.wasm.backend/d-emit-idoor"
+leaf fn 7 "vs.wasm.backend/d-emit-loop-at1"
 inline vs.wasm.backend/cx-mb
-inline vs.wasm.backend/d-emit-as
-inline vs.wasm.backend/d-hold-form
-inline vs.wasm.backend/loop-form
-inline vs.wasm.backend/lsym
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

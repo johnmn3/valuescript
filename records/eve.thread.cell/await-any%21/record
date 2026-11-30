@@ -1,0 +1,29 @@
+vs-record 1
+name eve.thread.cell/await-any!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:883b858d1e6af62ad649910a397bf7cb0eccc6caec4adfc9b3ac5be801eb1418 323
+module meta meta.wasm sha256:c72aa7d603d281f453c5273be15c7da2744e042a71e4f8fd51cf129e89476844 998 kind=0
+module fn fn.wasm sha256:1c9da2f73a368df49e16c419675fcaf21ae7411a2ca63b11a9b8bcbca5c5d60c 661 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/await-any!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01await-any!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Wait until one of entries es is done; that entry. Untimed: it runs a queued one it may help with first; each\x0a   registration is consumed by its wake or undone. Entries of which any is remote are read in turn instead."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01es"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/remote?"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "some"
+leaf fn 3 "eve.thread.cell/await-any-remote!"
+leaf fn 4 "eve.thread.cell/await-any-local!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

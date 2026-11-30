@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/lazy-nth
 source src/vs/core.vs
 span sha256:21be058cdc24706d1632d85768528682dc27c2d36576713a72bc3eb07c049f1d 333
-module fn fn.wasm sha256:bfe65e2a46b56d3f52f34eeb06be406e116f5e70acc9fd047a4091f3ec849da7 2187 kind=1
+module fn fn.wasm sha256:fac0cf152c01997d257e621e7eddf821968a0e57c715c48f48e48764104e615b 2272 kind=1
 leaf fn 0 "vs.core/coll-nth-oob"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/lazy-force"
@@ -10,4 +10,4 @@ leaf fn 3 "vs.core/-c2-nth2"
 inline vs.core/carrier-head
 inline vs.core/lazy-cell?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

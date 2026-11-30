@@ -1,0 +1,26 @@
+vs-record 1
+name java.lang.StrictMath/copySign
+source src/java/lang/StrictMath.vs
+span sha256:de6ecaa99d231d0b4bc48f90e6cc992dbb20230441104b0ca98b69298d4e48af 108
+order 1000000
+module fn fn.wasm sha256:32d0210f9fd9ad9c0e7a8b78580df809e45dd452ed848c1f14c877909a8d9669 2473 kind=1 arity=66
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "copySign"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "NaN?"
+leaf fn 13 "less-than"
+leaf fn 14 "values-equal"
+leaf fn 15 "java.lang.StrictMath/-nz"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.core/rt-dbl"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

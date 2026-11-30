@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/thread-configure-pool
 source src/vs/core.vs
 span sha256:d56263f6ea86a945855fa81a0a944f1d19784f418aa73734ff626801f8f9b466 110
-module fn fn.wasm sha256:a24b55250dbcd8f6f78fffce3e8952a7f6c16592d7a98c010bba4ef9ace35aac 820 kind=1
+module fn fn.wasm sha256:171acad3349bd43b15bcc6cfbc9a3c3b46ae043d4d23471f907897a758944160 825 kind=1
 module clo-f43a097262076f24 clo-f43a097262076f24.wasm sha256:eea1c8ed5596a89a9f6fd6c5bc2f0eb1421c3f3a71d0f8c51f00aa99bf878ef2 313 kind=1 cid=clo-f43a097262076f24 capc=1 argc=1
-leaf fn 0 "vs.thread/pool-config"
+leaf fn 0 "vs.base.thread/pool-config"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-nil"
@@ -15,4 +15,4 @@ leaf fn 7 "clo-f43a097262076f24"
 leaf fn 8 "vs.core/prog-h-place-swap!"
 inline vs.core/prog-h-pool-config-place
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

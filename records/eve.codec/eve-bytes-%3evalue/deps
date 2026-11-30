@@ -17,6 +17,8 @@ eve.codec/read-twos
 eve.codec/read-u32-le
 eve.codec/read-u8
 eve.codec/read-utf8
+eve.codec/read-varint
+eve.deftype-proto.serialize/bin-view
 eve.deftype-proto.serialize/get-type-constructor
 eve.deftype-proto.serialize/handle->ref
 eve.deftype-proto.serialize/read-value-block

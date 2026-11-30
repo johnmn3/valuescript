@@ -3,7 +3,7 @@
   "V10 (Act 8, D8-1 U2): 2 workers each run 2,000 (alter-meta! a assoc k i) on ONE atom with distinct keys; the final
    meta map must hold all 4,000 keys. alter-meta! is a read (meta) + f + reset-meta!: outside a swap, two workers read
    one map and one assoc is lost. On `vs test` the futures share one thread; the racing leg is
-   vs/wasm-threads/tests/progs/a8_v10_atom_meta_contention.vs (`vs mesh <it> --workers 2`). vs-test-timeout: 300"
+   vs/wasm-threads/tests/progs/a8_v10_atom_meta_contention.vs (`vs run --workers 2 <it>`). vs-test-timeout: 300"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 

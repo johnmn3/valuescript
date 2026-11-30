@@ -4,7 +4,14 @@
 vs.form-runtime/formCount
 vs.macros/-core-sym
 vs.macros/-f1-apply
+vs.macros/-f1-exit
 vs.macros/-f1-expand
+vs.macros/-f1-flag
+vs.macros/-f1-nored?
+vs.macros/-f1-recur
+vs.macros/-f1-st-pos
+vs.macros/-f1-sv-set
+vs.macros/-f1-svs
 vs.macros/-f1-t
 vs.macros/-f1-tj
 vs.macros/-fnth
@@ -15,5 +22,6 @@ vs.macros/-sym
 vs.macros/-val-eq
 vs.macros/-vec1
 vs.macros/-vec2
+vs.macros/-vec4
 vs.macros/cond-core
 vs.macros/defn-core

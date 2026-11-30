@@ -5,7 +5,7 @@
    invoking the promise delivers — it answers the promise when it delivered and nil otherwise (the value stays the
    first's); deref answers the value; a timed deref of an undelivered promise answers its timeout value; realized?
    whether it was delivered. The race needs real threads: on `vs test` futures share one thread, so the mesh leg is
-   vs/wasm-threads/tests/progs/g1_y2_promise_race.vs (`vs mesh <it> --workers 2`: `rounds= K one-winner= K agree= K`)."
+   vs/wasm-threads/tests/progs/g1_y2_promise_race.vs (`vs run --workers 2 <it>`: `rounds= K one-winner= K agree= K`)."
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 

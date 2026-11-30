@@ -2,8 +2,6 @@ vs-record 1
 name clo-cea9ba10b172e674
 source vendor/eve/src/eve/array.cljc
 span sha256:f824d24dcc70d2e5df21a9d3924b6c47aff0d4e71b26e32b88d12e7875f22d23 240
-order 1011223
-module clo-cea9ba10b172e674 clo-cea9ba10b172e674.wasm sha256:eea1c8ed5596a89a9f6fd6c5bc2f0eb1421c3f3a71d0f8c51f00aa99bf878ef2 313 kind=1 cid=clo-cea9ba10b172e674 capc=1 argc=1 arity=66
-module clo-cea9ba10b172e674.1 clo-cea9ba10b172e674.1.wasm sha256:eea1c8ed5596a89a9f6fd6c5bc2f0eb1421c3f3a71d0f8c51f00aa99bf878ef2 313 kind=1 cid=clo-cea9ba10b172e674 capc=1 argc=1 arity=66
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+module clo-cea9ba10b172e674 clo-cea9ba10b172e674.wasm sha256:cf39ead1554890022d9705d858054a07305df6f89139505637e78f4cfe993346 438 kind=1 cid=clo-cea9ba10b172e674 capc=1 argc=1 arity=66
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

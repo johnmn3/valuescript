@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/pack-all
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:391b5a2d723d3fbd9f8861bda041038d605d755ccc41d41cb058bd2e93f86b3c 2039
-module meta meta.wasm sha256:cc7890dc61adac1c0415885363e688aec3a28a57193f3d8ba1b7597c8c38e21d 1585 kind=0
-module fn fn.wasm sha256:896401b9b045ba351956a2e87f2e5fa630fe80e47c958bc21bec4586fd6cd984 1769 kind=1 arity=65
+span sha256:3d8457c4c3358005e5c0d95dd28759f5a778db00538c579120ce2dbef249dba6 2067
+module meta meta.wasm sha256:9da8e62b2c537860ee29026b6ef15584fe2ef0b9a4bdad72841ad391d51c0d96 1663 kind=0
+module fn fn.wasm sha256:ebdeadbfa7d84b424f6fcb4b33c2b28935e9b691ddc3a47052261916138cb5bc 2598 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pack-all"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,13 +33,12 @@ leaf fn 9 "clo-6f8cf575803a3c80"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "=="
 leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "vs.core/num-add"
-leaf fn 15 "vs.core/num-quot"
-leaf fn 16 "vs.core/num-dec"
-leaf fn 17 "subvec"
-leaf fn 18 "conj"
-leaf fn 19 "vs.core/rt-supersede"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-quot"
+leaf fn 15 "vs.core/num-dec"
+leaf fn 16 "subvec"
+leaf fn 17 "conj"
+leaf fn 18 "vs.core/rt-supersede"
 inline eve.flat.chunk/pack-rep
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

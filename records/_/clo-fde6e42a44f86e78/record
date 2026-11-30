@@ -1,0 +1,9 @@
+vs-record 1
+name clo-fde6e42a44f86e78
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:7f7a26b7a1419e83f496e7b579491d7464929201def9a347991dcf65fcc18c3c 173
+module clo-fde6e42a44f86e78 clo-fde6e42a44f86e78.wasm sha256:51bc99db94aa0c44bd555ff5d98940848fd164e73570c936dfd4b1854e928c66 502 kind=1 cid=clo-fde6e42a44f86e78 capc=0 argc=0 arity=64
+leaf clo-fde6e42a44f86e78 0 "clo-1eae6ae7afad63db"
+leaf clo-fde6e42a44f86e78 1 "delay*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

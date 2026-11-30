@@ -1,0 +1,14 @@
+vs-record 1
+name eve.thread.pool/__form38
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:ca96f98aa95078b95e0c8e8d288c37117122eba947b71e17a7ff6f36062f671e 44
+module meta meta.wasm sha256:97f0f3694c7412071c9886bd0f2c04e4caae1e867c229717c6969353abf68447 557 kind=0
+leaf meta 0 "eve.thread.cell/hooks"
+leaf meta 1 "lookup-value"
+leaf meta 2 "assoc"
+leaf meta 3 "\x02:pool-view"
+leaf meta 4 "eve.thread.pool/routed-view"
+leaf meta 5 "make-fn-value"
+leaf meta 6 "swap!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

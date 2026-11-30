@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/INext--vs-t--next
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:23ec1a480e02e418e276afb93c8a6d0c194ffac1d7be954f4a2f9d52ec38a124 34
-order 4
-module value value.wasm sha256:9ed5212910e490bddbaa66e273d8f12b2fcb47601cf6b0267c2153bd2b789f28 409 kind=2
-module meta meta.wasm sha256:ccab67bb68e78ab16c06be8471117d00079b3be217e296ba773567b9f5518d08 413 kind=0
-module meta.1 meta.1.wasm sha256:94dbfb7842a8ed0a5d8674afb316749542a7f97dc2ee2b252cf0d3072744e1c3 486 kind=0
-module meta.2 meta.2.wasm sha256:1c350f7a30bd2bb66bbf31ce050a1accf55f5d077d326afb4a038b75e5aaf486 448 kind=0
-module meta.3 meta.3.wasm sha256:6eb08490ac5debb07b025764e0fe4b0d549acef1ef019beed8e323b7ffb5b1f3 627 kind=0
+order 1
+module value value.wasm sha256:d9b5d1edfcde2715ee6c83ff1e7e452b8cf9eba232731b1418fe2d984133c900 487 kind=2
+module meta meta.wasm sha256:44bfbee1a93cc2c345409af59a4e005018b7da8dc692186dfca21081f09848b6 491 kind=0
+module meta.1 meta.1.wasm sha256:e20d05a486b1773d81b4e525165416aa94b854fb14fd8a9686dc70036514d5f9 588 kind=0
+module meta.2 meta.2.wasm sha256:029322c822a34b563a2761e7237f8eed855337c7a281fc8a33cded8ed7d067e4 526 kind=0
+module meta.3 meta.3.wasm sha256:10d850b28b8df854174bf1a559e12850daf85df694a8d59af145652e68b0346b 706 kind=0
 leaf value 0 "eve.core/INext--vs-t--next"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

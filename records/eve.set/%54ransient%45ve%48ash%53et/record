@@ -2,22 +2,22 @@ vs-record 1
 name eve.set/TransientEveHashSet
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
-module value value.wasm sha256:ebfaa27715d39c69ae472d9bac860bafd9b4bd917641d24dec9a4330df1efa3b 419 kind=2
-module meta meta.wasm sha256:de8980f29025de7022b4d217e80c898a5fef0c947d70b164c0d450136512d69c 414 kind=0
-module meta.1 meta.1.wasm sha256:bdef76172b49e14acd77a125fe49594b910bc27b971f715fdf8d7be249cf0c95 706 kind=0
-module meta.2 meta.2.wasm sha256:6ec2a32d55bacee7271d9599e53a0ec0d5cd19abea323261e7df0fa8f837adce 694 kind=0
-module meta.3 meta.3.wasm sha256:56a575e673049caad88d561654301d3258c7cc3d2c851ccee8fcd0d63527db72 497 kind=0
-module meta.4 meta.4.wasm sha256:43be2b54f356b3deddd0abe7e4e707a65673061a5ebf5f84edae23a04a6a661c 770 kind=0
-module meta.5 meta.5.wasm sha256:8d6910dd6cbf26b61424db330df289d541e699f3fa60b6adcaa731204db845c0 492 kind=0
-module meta.6 meta.6.wasm sha256:6493c6e11a44ec6e51ad4193bc11425ba1f4453bf1358ec69ca4b93cdab813dd 762 kind=0
-module meta.7 meta.7.wasm sha256:1f576b58dd4bc7b2179d4dc4ec568034e9cfca077c7daeb0f3dc32ff29990c07 504 kind=0
-module meta.8 meta.8.wasm sha256:4a2af32bfeee4426b7c790415b16aba7ed2c06cb879094183b9bc034b253ad5b 760 kind=0
-module meta.9 meta.9.wasm sha256:f87b651a33b224b97738251de3d1adce92f41d21e04282022da49461eeeee120 780 kind=0
-module meta.10 meta.10.wasm sha256:82f473df4e25d7f4aa8eaf2a07ab169c9de089708df0771ebc45e359bb9879b5 503 kind=0
-module meta.11 meta.11.wasm sha256:0ab8288a75c74590f2a099d51ea5f9030e0285264aaeac53d1f88f26c51fae8d 765 kind=0
-module meta.12 meta.12.wasm sha256:83ce777dcdfaa0e02a413d81dc63a73e73b708ef776b155aa11cff583501cc1e 500 kind=0
-module meta.13 meta.13.wasm sha256:4f6a9d4afb3c309f43fcb538ff2aea059b356c6fc635ce27b92db694838dad72 788 kind=0
-module meta.14 meta.14.wasm sha256:7572eea404fee9078887a66ffcce718e73c5bdd717ed0fce070a3119cb11adcf 967 kind=0
+module value value.wasm sha256:b89336513caa26b9853d77b5dad0045d23b33c879b9a085c59bf8c239c1004e7 497 kind=2
+module meta meta.wasm sha256:e0bcda91ffe70c9ea158876173930950b82fb883ba5195f340cfd5df06854cc4 492 kind=0
+module meta.1 meta.1.wasm sha256:30c6842ca964f2db1a9e61e6d41f93e4919f792470299c11428cce4b30c5e998 785 kind=0
+module meta.2 meta.2.wasm sha256:b1e2e5828c2e23f06f20e328694bdc8ed9a2651b5f0bdecf8dd360f83932bdcd 773 kind=0
+module meta.3 meta.3.wasm sha256:980ed334daef46fb48d56892dd14dfc273d61273951177d93fcc8d72cdb5ad37 575 kind=0
+module meta.4 meta.4.wasm sha256:632e07fe0aa6ee82cda131abdd6f2a72c829e5d67aeba38fb2c5ef5bf9b5aca8 891 kind=0
+module meta.5 meta.5.wasm sha256:c10a7368bdaa370c8f4fd926ae9951fc039c8c1608c4853db0bad3c558301fe9 570 kind=0
+module meta.6 meta.6.wasm sha256:3433f0169a2b1750a536b7af5523b9e1524693e496db93436b2fcf19c7d300b4 883 kind=0
+module meta.7 meta.7.wasm sha256:d1fb778921c677a91e42cf49252cd0ac299ebcc6d4c8b33550388534f3f864ce 582 kind=0
+module meta.8 meta.8.wasm sha256:06cada804505f6da09a3e7afb595451f847f7e617ef94d7498aaabd31b2a5780 881 kind=0
+module meta.9 meta.9.wasm sha256:22c5b3489822904f6c3eb6178f914db80d05a27e6131f91f2bf98724a756cc9e 901 kind=0
+module meta.10 meta.10.wasm sha256:27ad27608f82482123f0570b32e5bcfb0dae903f776cf00f6ef8c5039ade106b 581 kind=0
+module meta.11 meta.11.wasm sha256:105a9982bb82e7c8137b7a3b3d09d7a952da0197f9aa162d09777807618e34ab 886 kind=0
+module meta.12 meta.12.wasm sha256:1c625ec8c3ef4f75a1d35fbf1c24320abadb37f5d52ac2c22af5f863557f7199 578 kind=0
+module meta.13 meta.13.wasm sha256:95a391537678e8a0ac57dac80d792d09f392f885737a79ecae9cddd15e8efda2 909 kind=0
+module meta.14 meta.14.wasm sha256:34287bb08d00da9bfd2195fd27edb694512b8f65cfdd0a8d3538dc07b5881652 1178 kind=0
 leaf value 0 "eve.set/TransientEveHashSet"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -148,7 +148,7 @@ leaf meta.13 0 "eve.set/TransientEveHashSet"
 leaf meta.13 1 "lookup-value"
 leaf meta.13 2 "vs.core/prog-h-type-key"
 leaf meta.13 3 "identity"
-leaf meta.13 4 "clo-c9d06c5c5e134986"
+leaf meta.13 4 "clo-63a88f9b85957c89"
 leaf meta.13 5 "vs.core/rt-win-open"
 leaf meta.13 6 "vs.core/rt-win-q1"
 leaf meta.13 7 "vs.core/rt-win-q2"
@@ -173,7 +173,7 @@ leaf meta.14 12 "clo-181b7ded0e8b6a9a"
 leaf meta.14 13 "-type-fields"
 leaf meta.14 14 "clo-921ae333a5829b3c"
 leaf meta.14 15 "-pr-writer"
-leaf meta.14 16 "clo-04dbdbc192dac0a3"
+leaf meta.14 16 "clo-cefc579224471fc8"
 leaf meta.14 17 "toString"
 leaf meta.14 18 "clo-317843429c37a049"
 leaf meta.14 19 "vs.core/rt-kvmap-own"
@@ -186,5 +186,5 @@ inline eve.deftype-proto.alloc/stop-logging!
 inline eve.set/TransientEveHashSet--vs-new
 inline eve.set/edit
 inline eve.set/serialize-val-bytes
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

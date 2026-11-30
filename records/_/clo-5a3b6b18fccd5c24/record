@@ -1,0 +1,19 @@
+vs-record 1
+name clo-5a3b6b18fccd5c24
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-5a3b6b18fccd5c24 clo-5a3b6b18fccd5c24.wasm sha256:1f31cc9a5b734e9086410dedfe4a92ac0d93ebf7a96de13a8ef483b663fc28e2 819 kind=1 cid=clo-5a3b6b18fccd5c24 capc=0 argc=2 arity=66
+leaf clo-5a3b6b18fccd5c24 0 "\x02:ctx"
+leaf clo-5a3b6b18fccd5c24 1 "vs.core/prog-h-raw-get"
+leaf clo-5a3b6b18fccd5c24 2 "\x02:off"
+leaf clo-5a3b6b18fccd5c24 3 "\x02:_h"
+leaf clo-5a3b6b18fccd5c24 4 "\x02:_d"
+leaf clo-5a3b6b18fccd5c24 5 "vs.core/prog-h-cell-get"
+leaf clo-5a3b6b18fccd5c24 6 "\x02:vs-type"
+leaf clo-5a3b6b18fccd5c24 7 "eve.flat.chunk/FlatList"
+leaf clo-5a3b6b18fccd5c24 8 "\x02:mm"
+leaf clo-5a3b6b18fccd5c24 9 "vs.core/prog-h-field-cell"
+leaf clo-5a3b6b18fccd5c24 10 "vs.core/rt-kvmap-own"
+leaf clo-5a3b6b18fccd5c24 11 "vs.core/rt-typed-t"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

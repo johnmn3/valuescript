@@ -3,3 +3,7 @@ vs-pos 1 relative
 b0+11 2 1 52 1 89
 b0+19 2 1 32 1 90 vs.core/prog-h-ns-db-swap!
 b0+175 0 0 0 0 0
+== clo-aa9bba7ea093b9ab
+vs-pos 1 relative
+b0+11 2 1 61 1 88 vs.core/prog-h-ns-db-with
+b0+275 0 0 0 0 0

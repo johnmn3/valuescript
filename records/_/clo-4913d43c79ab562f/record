@@ -1,0 +1,7 @@
+vs-record 1
+name clo-4913d43c79ab562f
+source src/java/lang/Throwable.vs
+span sha256:85a9c64ca7a9cadd8a53ff5b5cfa80098a9097fd0d92ef3f3fdf5bd970415855 830
+module clo-4913d43c79ab562f clo-4913d43c79ab562f.wasm sha256:57d102ff8757fdb67785fcf56676bbaf03f8619d5c7d549c6b8f5351d26f3cf7 419 kind=1 cid=clo-4913d43c79ab562f capc=0 argc=1 arity=65
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

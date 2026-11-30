@@ -1,37 +1,36 @@
 == fn
 vs-pos 1 relative
-b0+9 2 -6 17 -4 153
-b0+100 2 4 3 16 46
-b0+102 2 5 5 5 81
+b0+11 2 4 7 4 18
+b0+102 2 4 3 16 46
 b0+104 2 5 35 5 66 vs.wasm.backend/d-raw-addr
-b0+148 2 5 5 5 81
-b0+160 2 4 3 16 46
-b0+161 2 6 5 16 45
-b0+167 2 6 37 6 55 vs.wasm.backend/d-raw-kind=
-b0+191 2 7 19 11 44
-b0+193 2 7 49 7 80 vs.wasm.backend/d-raw-addr
-b0+237 2 8 39 8 50
-b0+328 2 8 33 10 48 cond
-b0+330 2 8 51 8 90
-b0+338 2 8 33 10 48 cond
-b0+339 2 9 39 9 50
-b0+430 2 8 33 10 48 cond
-b0+432 2 9 51 9 90
-b0+440 2 8 33 10 48 cond
-b0+445 2 7 19 11 44
-b0+455 2 12 19 16 44
-b0+457 2 12 49 12 80 vs.wasm.backend/d-raw-addr
-b0+501 2 13 39 13 50
-b0+592 2 13 33 15 48 cond
-b0+594 2 13 51 13 91
-b0+602 2 13 33 15 48 cond
-b0+603 2 14 39 14 50
-b0+694 2 13 33 15 48 cond
-b0+696 2 14 51 14 132
-b0+698 2 14 88 14 131
-b0+706 2 14 51 14 132
-b0+710 2 13 33 15 48 cond
-b0+715 2 12 19 16 44
-b0+725 2 6 5 16 45
-b0+729 2 4 3 16 46
-b0+730 0 0 0 0 0
+b0+160 2 5 5 5 81 vs.compiler-utils/dsl-list5
+b0+178 2 4 3 16 46
+b0+179 2 6 37 6 55 vs.wasm.backend/d-raw-kind=
+b0+207 2 6 5 16 45 vs.compiler-utils/dsl-list6
+b0+209 2 7 49 7 80 vs.wasm.backend/d-raw-addr
+b0+265 2 7 19 11 44 vs.compiler-utils/dsl-list5
+b0+267 2 8 39 8 50
+b0+358 2 8 33 10 48 cond
+b0+360 2 8 51 8 90 vs.compiler-utils/dsl-list2
+b0+368 2 8 33 10 48 cond
+b0+369 2 9 39 9 50
+b0+460 2 8 33 10 48 cond
+b0+462 2 9 51 9 90 vs.compiler-utils/dsl-list2
+b0+470 2 8 33 10 48 cond
+b0+475 2 7 19 11 44 vs.compiler-utils/dsl-list5
+b0+493 2 6 5 16 45 vs.compiler-utils/dsl-list6
+b0+495 2 12 49 12 80 vs.wasm.backend/d-raw-addr
+b0+551 2 12 19 16 44 vs.compiler-utils/dsl-list5
+b0+553 2 13 39 13 50
+b0+644 2 13 33 15 48 cond
+b0+646 2 13 51 13 91 vs.compiler-utils/dsl-list2
+b0+654 2 13 33 15 48 cond
+b0+655 2 14 39 14 50
+b0+746 2 13 33 15 48 cond
+b0+748 2 14 88 14 131 vs.compiler-utils/dsl-list2
+b0+756 2 14 51 14 132 vs.compiler-utils/dsl-list2
+b0+766 2 13 33 15 48 cond
+b0+771 2 12 19 16 44 vs.compiler-utils/dsl-list5
+b0+789 2 6 5 16 45 vs.compiler-utils/dsl-list6
+b0+807 2 4 3 16 46
+b0+808 0 0 0 0 0

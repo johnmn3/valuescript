@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/par-or-emit
+source src/vs/analyzer.vs
+span sha256:e2924e1047bacba40232a94d2f041fe7edc2cda6caef292c3465168dea8bc6a8 155
+module fn fn.wasm sha256:260dc751ed494e8a28fdc5346c334e941d5caca328be27ef556124480c65d1c4 521 kind=1
+leaf fn 0 "vs.analyzer/par-site?"
+leaf fn 1 "vs.analyzer/par-emit"
+leaf fn 2 "vs.analyzer/f1-emit"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

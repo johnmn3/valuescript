@@ -1,0 +1,13 @@
+vs-record 1
+name clo-89eb7302c1841d9e
+source src/vs/base/region.vs
+span sha256:304bc20e85c3a4d17c34bb68ee0b38655490bf955f7c292f2125bc235aae344f 252
+module clo-89eb7302c1841d9e clo-89eb7302c1841d9e.wasm sha256:4dc7817f7c6109446c5fb4c9fb98a2dba8732c133b3450dcee3c96fc5c7bbac6 695 kind=1 cid=clo-89eb7302c1841d9e capc=1 argc=1 arity=66
+leaf clo-89eb7302c1841d9e 0 "\x02:bits"
+leaf clo-89eb7302c1841d9e 1 "get"
+leaf clo-89eb7302c1841d9e 2 "quot"
+leaf clo-89eb7302c1841d9e 3 "nth"
+leaf clo-89eb7302c1841d9e 4 "rem"
+leaf clo-89eb7302c1841d9e 5 "values-not-equal"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

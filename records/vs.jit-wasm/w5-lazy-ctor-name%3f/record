@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w5-lazy-ctor-name?
+source src/vs/jit_wasm.vs
+span sha256:ee4046881104502403bf999973412f6cf616941b7087751db65e1f9cc9777d33 432
+module fn fn.wasm sha256:01bf46b7ba599457a2d4fa2f65b37f093caf804c963541e64da191e9b3249e20 2602 kind=1
+leaf fn 0 "take"
+leaf fn 1 "values-equal"
+leaf fn 2 "drop"
+leaf fn 3 "map"
+leaf fn 4 "filter"
+leaf fn 5 "remove"
+leaf fn 6 "keep"
+leaf fn 7 "partition"
+leaf fn 8 "partition-all"
+leaf fn 9 "partition-by"
+leaf fn 10 "interleave"
+leaf fn 11 "concat"
+leaf fn 12 "take-while"
+leaf fn 13 "drop-while"
+leaf fn 14 "mapcat"
+leaf fn 15 "take-nth"
+leaf fn 16 "map-indexed"
+leaf fn 17 "keep-indexed"
+leaf fn 18 "distinct"
+leaf fn 19 "dedupe"
+leaf fn 20 "reductions"
+leaf fn 21 "interpose"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

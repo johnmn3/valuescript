@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.BufferedReader/dm
+source src/java/io/BufferedReader.vs
+span sha256:b9eae7fd26edb4402e92d2b722816eeb4526a5c144672306b2b11ae63abeb73c 68
+order 1000000
+module fn fn.wasm sha256:475daff1376873aa8fcc0df52c0aba5d3bd94dd0fbcc7d956a2fc502b255c4be 538 kind=1 arity=65
+leaf fn 0 "clo-60c8cccb521c1580"
+leaf fn 1 "make-variadic-fn"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

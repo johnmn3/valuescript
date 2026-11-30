@@ -1,33 +1,39 @@
 == fn
 vs-pos 1 relative
-b0+11 2 5 11 5 31
-b0+47 2 5 3 18 57
-b0+53 2 6 14 6 50 vs.wasm.backend/d-emit-jstype-host-leg
-b0+149 2 5 3 18 57
-b0+151 2 7 12 7 51
-b0+161 2 5 3 18 57
-b0+163 2 8 14 18 45
-b0+169 2 8 45 8 70 vs.wasm.backend/d-eq-emit-bad?
-b0+625 2 8 14 18 45
-b0+627 2 10 12 18 44
-b0+633 2 10 43 10 58
-b0+645 2 11 18 11 47
-b0+651 2 -8 35 -8 86
-b0+657 2 12 49 12 65
-b0+669 2 13 24 13 53
-b0+675 2 14 24 18 42
-b0+681 2 -9 18 -8 88
-b0+683 2 14 82 14 98
-b0+695 2 -2 45 -2 85 vs.wasm.backend/d-eq-emit-word-eq
-b0+707 2 -9 18 -8 88
-b0+711 2 15 30 15 60
-b0+717 2 16 30 18 41
-b0+723 2 -19 18 -19 77
-b0+735 2 17 36 17 65
-b0+741 2 16 30 18 41
-b0+747 2 14 24 18 42
-b0+751 2 -8 35 -8 86
-b0+755 2 10 12 18 44
-b0+759 2 8 14 18 45
-b0+763 2 8 5 18 56
-b0+773 0 0 0 0 0
+b0+11 2 5 11 5 31 vs.jit-wasm/call-arg
+b0+56 2 5 3 18 57
+b0+62 2 6 14 6 50
+b0+72 2 5 3 18 57
+b0+74 2 7 12 7 51
+b0+84 2 5 3 18 57
+b0+86 2 8 45 8 70
+b0+96 2 8 14 18 45 vs.compiler-utils/dsl-list6
+b0+98 2 10 43 10 58
+b0+110 2 10 12 18 44 vs.compiler-utils/dsl-list6
+b0+112 2 11 18 11 47
+b0+118 2 10 12 18 44 vs.compiler-utils/dsl-list6
+b0+120 2 12 49 12 65
+b0+132 2 12 18 18 43 vs.compiler-utils/dsl-list6
+b0+134 2 13 24 13 53
+b0+140 2 12 18 18 43 vs.compiler-utils/dsl-list6
+b0+142 2 14 82 14 98
+b0+154 2 14 55 14 116 vs.compiler-utils/dsl-list3
+b0+156 2 14 99 14 115
+b0+168 2 14 55 14 116 vs.compiler-utils/dsl-list3
+b0+180 2 14 24 18 42 vs.compiler-utils/dsl-list6
+b0+182 2 15 30 15 60
+b0+188 2 14 24 18 42 vs.compiler-utils/dsl-list6
+b0+190 2 16 61 16 76
+b0+202 2 16 30 18 41 vs.compiler-utils/dsl-list6
+b0+204 2 17 36 17 65
+b0+210 2 16 30 18 41 vs.compiler-utils/dsl-list6
+b0+228 2 14 24 18 42 vs.compiler-utils/dsl-list6
+b0+246 2 12 18 18 43 vs.compiler-utils/dsl-list6
+b0+264 2 10 12 18 44 vs.compiler-utils/dsl-list6
+b0+282 2 8 14 18 45 vs.compiler-utils/dsl-list6
+b0+300 2 8 5 18 56 vs.compiler-utils/pair
+b0+318 0 0 0 0 0
+== clo-08f63e87d79ec210
+vs-pos 1 relative
+b0+11 2 7 20 7 50 vs.wasm.backend/d-eq-emit-word-eq
+b0+560 0 0 0 0 0

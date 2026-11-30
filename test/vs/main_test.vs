@@ -38,9 +38,31 @@
 
 ;; ── the front ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn- help-blocks
+  "{the block's first two words: its lines} of a usage text — a block is a line starting `  vs ` and the lines under it"
+  [text]
+  (loop [ls (str/split-lines text) k nil acc {}]
+    (if (empty? ls)
+      acc
+      (let [l (first ls)]
+        (if (str/starts-with? l "  vs ")
+          (let [k2 (str/join " " (take 2 (str/split (str/trim l) #" ")))]
+            (recur (rest ls) k2 (assoc acc k2 [l])))
+          (recur (rest ls) k (if k (update acc k conj l) acc)))))))
+
 (deftest help-and-version
-  (let [usage (heredoc "usage")]
-    (is (= 66 (count (str/split-lines usage))))   ; 63 before stream 5's `vs run [--workers N]` (bcb7673fb4)
+  ;; the front's help is the leg's (scripts/vs-wasm-leg `usage`, frozen) but for the blocks whose meaning changed on
+  ;; 2026-11-27 — every run multi-threaded (run, eval, -e) and no mesh verb (operator: "There's just no such thing as a
+  ;; \"mesh\" verb in clojure world")
+  (let [usage main/usage-text
+        leg (help-blocks (heredoc "usage"))
+        front (help-blocks usage)
+        changed #{"vs run" "vs eval" "vs -e" "vs mesh"}]
+    (is (str/starts-with? usage "usage:\n"))
+    (is (contains? leg "vs mesh"))
+    (is (not (contains? front "vs mesh")))
+    (is (= (set (remove changed (keys leg))) (set (remove changed (keys front)))))
+    (doseq [k (remove changed (keys leg))] (is (= [k (get leg k)] [k (get front k)])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["--help"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-h"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-?"])))
@@ -74,10 +96,6 @@
          (main/plan ctx ["detranspile"])))
   (is (= {:exit 2 :err "vs: dwarf: --comp-dir needs a directory"} (main/plan ctx ["dwarf" "x.wasm" "--comp-dir"])))
   (is (= {:exit 2 :err "vs: no such module: nope.wasm"} (main/plan ctx ["dwarf" "nope.wasm"])))
-  (is (= {:exit 2 :err "vs: mesh: no program file (`vs mesh <file.vs> [--host embed|wasmtime|node] [--workers N]`)"}
-         (main/plan ctx ["mesh"])))
-  (is (= {:exit 2 :err "vs: mesh: --host is embed, wasmtime or node, not 'jvm'"} (main/plan ctx ["mesh" fx "--host" "jvm"])))
-  (is (= {:exit 2 :err "vs: mesh: --workers is a count >= 1, not '0'"} (main/plan ctx ["mesh" fx "--workers" "0"])))
   (is (= {:exit 2 :err "vs: edit: no file (`vs edit [--browser | --dom] <file>`)"} (main/plan ctx ["edit"])))
   (is (= {:exit 2 :err "vs: edit: /test is a directory — `vs edit` edits one file"} (main/plan ctx ["edit" "/test"])))
   (is (= {:exit 2 :err "vs: edit: --port takes a number, not 'x'"} (main/plan ctx ["edit" "--port" "x" "f"])))
@@ -94,22 +112,29 @@
       (is (= ["eval" fx ["a"]] [(:verb p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["-e" "(+ 1 2)" "-q" "--" "a" "--" "b"])]
       (is (= ["(+ 1 2)" ["a" "--" "b"]] [(:form p) (:args p)])))
-    (let [p (main/plan ctx ["mesh" fx "--" "a" "--"])]
-      (is (= ["mesh" ["a" "--"]] [(:verb p) (:args p)])))
+    (let [p (main/plan ctx ["eval" "--workers" "3" fx "a"])]
+      (is (= [:eval "3" ["a"]] [(:do p) (:workers p) (:args p)])))
     (let [p (main/plan ctx ["-M" fx "a" "--" "b"])]
       (is (= [:clj fx ["a" "--" "b"]] [(:do p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["--" fx "a"])]
       (is (= [fx ["a"]] [(:file p) (:args p)])))))
 
-(deftest the-default-mesh-count
-  (testing "`vs run --workers N <file>`: the count before the file, run only, digits and at least 1 (run_default_mesh)"
+(deftest the-run-workers
+  (testing "every program run of `vs` is multi-threaded: no mesh verb, and the help names no one-thread run (operator,
+            2026-11-27: \"There's just no such thing as a 'mesh' verb in clojure world\")"
+    (is (= {:exit 2 :err "vs: unknown verb 'mesh' (see `vs --help`)"} (err (main/plan ctx ["mesh" fx]))))
+    (is (not (str/includes? main/usage-text "vs mesh")))
+    (is (not (str/includes? main/usage-text "on one thread"))))
+  (testing "`vs run|eval --workers N <file>`: the count before the file, digits and at least 1"
     (let [p (main/plan ctx ["run" "--workers" "4" fx "a"])]
       (is (= [:run "4" ["a"]] [(:do p) (:workers p) (:args p)])))
     (is (= ["--workers" "2"] (:args (main/plan ctx ["run" fx "--workers" "2"]))))
     (is (nil? (:workers (main/plan ctx ["run" fx]))))
     (is (= {:exit 2 :err "vs: run: --workers needs a count"} (err (main/plan ctx ["run" "--workers"]))))
     (is (= {:exit 2 :err "vs: run: no program file (`vs run <file.vs>`)"} (err (main/plan ctx ["run" "--workers" "2"]))))
-    (is (= {:exit 2 :err "vs: unknown option '--workers' (see `vs --help`)"} (err (main/plan ctx ["eval" "--workers" "2" fx]))))
+    (is (= "2" (:workers (main/plan ctx ["eval" "--workers" "2" fx]))))
+    (is (= "3" (:workers (main/plan (main/context "" "/" {"VS_WORKERS" "3"}) ["eval" fx]))))
+    (is (= {:exit 2 :err "vs: unknown option '--workers' (see `vs --help`)"} (err (main/plan ctx ["count" "--workers" "2" fx]))))
     (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not '0'"} (err (main/plan ctx ["run" "--workers" "0" fx]))))
     (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not 'x'"} (err (main/plan ctx ["run" "--workers" "x" fx]))))
     (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not '1a'"}
@@ -181,19 +206,13 @@
                                    "(def d 1)\n(defn e ([x & ys] ys))\n(defn f [x&y] \"[a & b]\")\n"))))))
 
 (deftest the-wait
-  (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"
-    (doseq [argv [["edit" fx] []]]
-      (let [p (main/plan ctx argv)]
-        (is (= 69 (:exit p)) (pr-str argv))
-        (is (str/includes? (:err p) "§5a group") (pr-str argv))
-        (is (nil? (:do p)) (pr-str argv)))))
-  (is (str/includes? (:err (main/plan ctx [])) "§5a group 6"))
-  (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"])))))
+  (testing "no verb in vs.main waits on §5a anymore; test pattern parsing holds"
+    (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"]))))))
 
 (deftest the-work
   (testing "the verbs groups 3 and 4 port are planned as work (vs.main.run/execute), not waited on"
-    (doseq [[argv w] [[["run" fx] :run] [["mesh" fx] :mesh] [["count" fx] :count] [["eval" fx] :eval] [[fx "a"] :run]
-                      [["inspect" "--port" "8000"] :inspect]
+    (doseq [[argv w] [[[] :repl] [["run" fx] :run] [["count" fx] :count] [["eval" fx] :eval] [[fx "a"] :run]
+                      [["edit" fx] :edit] [["inspect" "--port" "8000"] :inspect]
                       [["compile" fx "--aot"] :compile] [["compile" fx "--print-sources"] :print-sources]
                       [["-e" "1"] :eval-form] [["src" "f.vs"] :src] [["dwarf" fx] :dwarf] [["detranspile" fx] :detranspile]
                       [["-M" fx] :clj] [["-M" "-e" "1"] :clj] [["-M" "-"] :clj]
@@ -297,7 +316,9 @@
       (is (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"]
              (take 3 (c/default-libs cctx deps))))
       (is (= "/src/vs/eve_disk.vs" (last (c/default-libs cctx deps))))
-      (is (= 19 (count (c/default-libs cctx deps))))
+      ;; 21: the bash's default_libs on this fixture, re-read 2026-11-25 after eve's re-vendor (97093d7f30) put
+      ;; eve/fsync.cljc and eve/fast_proto.cljc on vs.eve-disk's chain (19 before it)
+      (is (= 21 (count (c/default-libs cctx deps))))
       (is (= ["N" "R vs.eve-disk" "M getName" (str "F java" ".io.File") "S Long parseLong"]
              (j/java-scan (fs/read-text deps))))
       (is (= ["/src/vs/interop.vs" "/src/java/io/IOException.vs" "/src/java/io/File.vs" "/src/java/lang/Character.vs"

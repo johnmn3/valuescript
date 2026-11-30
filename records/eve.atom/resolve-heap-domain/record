@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/resolve-heap-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:4ad171e3ac6f1dd615d2cc3252cba3cef1dccf9ea82c2a4107601c9254c6d1e7 202
-module meta meta.wasm sha256:907bb985adc9b31e28217705548b2b50a7006a6f0a9e51527fb632427ec1ec18 712 kind=0
-module fn fn.wasm sha256:3ef693e89ce72123c79e4e393561ce04c4050e94087df395859e1acba7be5f38 984 kind=1 arity=65
+module meta meta.wasm sha256:4114b23c43dc00d85c3073c9c5f74013925ba73fa3fe03fd103a0db578a24e4c 791 kind=0
+module fn fn.wasm sha256:07d154c73c7bf87ba2c3f49db50b59f62d410ad6c9ae302ef34eab6eb9ee877b 1082 kind=1 arity=65
 leaf meta 0 "eve.atom/resolve-heap-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 14 "assoc"
 leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
 inline eve.atom/MmapAtomDomain--vs-new
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

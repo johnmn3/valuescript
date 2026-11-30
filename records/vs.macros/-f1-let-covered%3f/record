@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-f1-let-covered?
 source src/vs/macros.vs
 span sha256:47ad6fcdc864d2675052c1bae645c7efcfd05160ee473d58ba94962997186b56 1053
-module fn fn.wasm sha256:8b6e7b886b7e6caf1835cf159f54725d9e9f97199d8f96d07d120eb50f55e276 2810 kind=1
+module fn fn.wasm sha256:f1dcc9c090ef411de505805993340dc2d6f15871f86eb59fd9d9b09fed70977b 2834 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -13,4 +13,4 @@ leaf fn 6 "values-equal"
 inline vs.macros/-f1-even?
 inline vs.macros/-val-eq
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

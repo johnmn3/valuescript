@@ -1,0 +1,13 @@
+vs-record 1
+name clo-816a20817811e506
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
+module clo-816a20817811e506 clo-816a20817811e506.wasm sha256:ceeab2da404e39cc32832967fbb4ed6075340d58514594cfcb5b8a6bb44a6f6a 532 kind=1 cid=clo-816a20817811e506 capc=0 argc=0 arity=64
+leaf clo-816a20817811e506 0 "\x01chunkedMore"
+leaf clo-816a20817811e506 1 "\x01this"
+leaf clo-816a20817811e506 2 "\x01or"
+leaf clo-816a20817811e506 3 "\x01.chunkedNext"
+leaf clo-816a20817811e506 4 "list"
+leaf clo-816a20817811e506 5 "\x01clojure.lang.PersistentList\x00EMPTY"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

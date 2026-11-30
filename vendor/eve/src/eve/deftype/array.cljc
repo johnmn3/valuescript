@@ -36,6 +36,7 @@
             [eve.deftype-proto.alloc :as alloc]
             [eve.deftype-proto.data :as d]
             [eve.deftype-proto.serialize :as ser]
+            [eve.fast-proto :as fp]
             [eve.encoding :as enc]
             [eve.platform :as p]
             ;; a slot holds any eve value: Clojure data stored in one becomes
@@ -79,23 +80,41 @@
 (defn- decode [sio bs]
   (codec/decode sio bs))
 
-(defn- byte-len [bs]
+;; bs is a byte[] on the JVM (eve.codec's byte-array adapter): hinted, so the host macros' aget/alength compile to
+;; RT's primitive overloads. Unhinted, every byte read went through clojure.lang.Reflector (getMethods, Method.copy)
+;; — measured 2026-11-20 ET, 53% of a ds-in-eve build's samples under write-slot!, 44% in the Reflector.
+(defn- byte-len [#?(:clj ^bytes bs :default bs)]
   (eve.host/alength bs))
 
-(defn- magic? [bs]
+(defn- magic? [#?(:clj ^bytes bs :default bs)]
   (and (>= (byte-len bs) 3)
        (== d/DIRECT_MAGIC_0 (bit-and (eve.host/aget bs 0) 0xFF))
        (== d/DIRECT_MAGIC_1 (bit-and (eve.host/aget bs 1) 0xFF))))
 
-(defn- byte-at [bs i]
+(defn- byte-at [#?(:clj ^bytes bs :default bs) i]
   (bit-and (eve.host/aget bs i) 0xFF))
 
-(defn- i32-at [bs i]
+(defn- i32-at [#?(:clj ^bytes bs :default bs) i]
   (let [v (bit-or (byte-at bs i)
                   (bit-shift-left (byte-at bs (+ i 1)) 8)
                   (bit-shift-left (byte-at bs (+ i 2)) 16)
                   (bit-shift-left (byte-at bs (+ i 3)) 24))]
     (p/int32 v)))
+
+(defn- eve-pointer
+  "[tag offset] when v is an eve value of sio's domain the slot can hold by pointer — what the codec's IEveRoot arm
+   would answer as [EE DB tag offset], without building those bytes — else nil (the codec decides, as before)."
+  [sio v]
+  (when (fp/fast-satisfies? d/IEveRoot v)
+    (let [vs (d/-eve-sio v)]
+      (when (or (nil? vs) (ser/same-domain? vs sio))
+        (let [o   (d/-root-header-off v)
+              h   (ser/read-header-tag sio o)
+              tag (case (int h) 0xED 0x10 0xEE 0x11 h)]
+          (when (some? (ser/get-type-constructor tag))
+            ;; an existing piece stored again: a transient's scope stops freeing within itself (the codec's arm)
+            (ser/stored-piece! sio)
+            [tag o]))))))
 
 (defn- write-slot!
   "Store v in slot i of the n-slot array at off."
@@ -107,6 +126,8 @@
                (slab/write-i32! sio off (+ pb (* 4 i)) payload))]
     (if (nil? v)
       (put! KIND_NIL 0 0)
+      (if-let [[tag o] (eve-pointer sio v)]
+        (put! KIND_POINTER tag o)
       (let [bs  (encode sio v)
             len (byte-len bs)]
         (cond
@@ -125,7 +146,7 @@
           (let [blk (slab/alloc! sio (+ 4 len))]
             (slab/write-i32! sio blk 0 len)
             (slab/write-bytes! sio blk 4 bs)
-            (put! KIND_BLOCK 0 blk)))))))
+            (put! KIND_BLOCK 0 blk))))))))
 
 (defn- read-slot
   "The value in slot i of the n-slot array at off."
@@ -254,10 +275,21 @@
 ;; The array functions — an eve array, or a host array
 ;;-----------------------------------------------------------------------------
 
+(declare make-array-in)
+
 (defn make-array
-  "A new eve array of n slots (each nil), in the current eve domain."
+  "A new eve array of n slots (each nil): in the current eve domain inside an
+   atom (a swap!, an explicit domain context); outside every atom, its flat
+   form — a host array, written while new like any array (the value model,
+   EVE-FIX-PLAN V3)."
   ([n]
-   (let [sio (alloc/current-sio)
+   (if (nil? d/*domain-sio*)
+     (object-array n)
+     (make-array-in n)))
+  ([_type n] (make-array n)))
+
+(defn- make-array-in [n]
+  (let [sio (alloc/current-sio)
          off (slab/alloc! sio (block-size n))]
      (slab/write-u8! sio off 0 ValueArray-type-id)
      (slab/write-i32! sio off 4 n)
@@ -266,14 +298,15 @@
      (when (pos? n)
        (slab/write-bytes! sio off HEADER (enc/make-bytes n)))
      (->value-array sio off n)))
-  ([_type n] (make-array n)))
 
 (defn aget
-  "The value at index i."
+  "The value at index i: an eve array's slot, a delivered (flat) eve array's
+   element, or the host array's."
   [a i]
-  (if (value-array? a)
-    (read-slot (-va-sio a) (-va-off a) (-va-count a) i)
-    (eve.host/aget a (int i))))
+  (cond
+    (value-array? a) (read-slot (-va-sio a) (-va-off a) (-va-count a) i)
+    (vector? a) (nth a i)
+    :else (eve.host/aget a (int i))))
 
 (defn aset
   "Store v at index i. An eve array is written while it is new: by the code
@@ -286,9 +319,10 @@
 (defn alength
   "The number of slots."
   [a]
-  (if (value-array? a)
-    (-va-count a)
-    (eve.host/alength a)))
+  (cond
+    (value-array? a) (-va-count a)
+    (vector? a) (count a)
+    :else (eve.host/alength a)))
 
 (defn aclone
   "A new array with a's values (an eve array: a new one in the current domain,
@@ -305,8 +339,12 @@
   "Copy len values from (from, i) to (to, j) — ClojureScript's array-copy."
   [from i to j len]
   (if (and (value-array? from) (value-array? to))
-    (copy-slots! (-va-sio from) (-va-off from) (-va-count from) i
-                 (-va-sio to) (-va-off to) (-va-count to) j len)
+    (do (when (pos? len)
+          ;; the copied pointers are existing pieces stored again: a transient's scope stops freeing within
+          ;; itself, as aset's pointer arm does per slot
+          (ser/stored-piece! (-va-sio to)))
+        (copy-slots! (-va-sio from) (-va-off from) (-va-count from) i
+                     (-va-sio to) (-va-off to) (-va-count to) j len))
     (dotimes [k len]
       (aset to (+ j k) (aget from (+ i k)))))
   to)

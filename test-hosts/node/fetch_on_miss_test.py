@@ -3,7 +3,7 @@
 verifies each and reads the value back, on the node host: test-hosts/wasmtime/fetch_on_miss_test.py's run over
 test-hosts/progs/page_tier.vs under vs-serve-node — run 1 encodes a 300-entry map into its blocks (eve.net.codec) and
 PUTs them to an object-store stand-in by presigned URL; run 2 starts EMPTY with only the key and reads the map back
-equal (vs.net.blob-io/fetch-tree, every block checked against its key, decoded by eve.net.codec); a blob served with
+equal (vs.base.net.blobs/fetch-tree, every block checked against its key, decoded by eve.net.codec); a blob served with
 one flipped byte makes the read throw naming its key. Never a /blob/<sha> endpoint.
 
 This driver still read L14's page form (page:<cid> lines, pages/<cid> keys, an adoption count) after page_tier.vs moved

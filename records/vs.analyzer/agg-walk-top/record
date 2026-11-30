@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/agg-walk-top
 source src/vs/analyzer.vs
-span sha256:daf4b31bb3e1978d2cee3062bb53733d44b63706aee991e290cf4f23030fa9cc 1845
-module fn fn.wasm sha256:7886bbc2d46e8d84f81d5306dbe9d6f87b1a6c1019bda3430e088feb562178a5 5060 kind=1
+span sha256:67d680fc823b4923f46f7215e4c5a3ca999fc0496f87395081f036110f83983f 1836
+module fn fn.wasm sha256:6a447ad2665183862104be3532d80b6f527af552f4a49a4adce80f94be02597c 5231 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/make-vector"
 leaf fn 2 "vs.analyzer/agg-emit-names-ok?"
@@ -37,7 +37,7 @@ leaf fn 30 "println"
 leaf fn 31 "identity"
 leaf fn 32 "values-equal"
 leaf fn 33 "do"
-leaf fn 34 "vs.reader-host/sym"
+leaf fn 34 "vs.analyzer/reader-symbol"
 leaf fn 35 "vs.analyzer/make-list"
 leaf fn 36 "vs.analyzer/f6-s1-top"
 inline vs.analyzer/agg-census-pack
@@ -46,4 +46,4 @@ inline vs.analyzer/agg-macro-heads
 inline vs.analyzer/agg-trace!
 inline vs.analyzer/f1-locals0
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

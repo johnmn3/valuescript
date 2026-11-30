@@ -2,13 +2,14 @@ vs-record 1
 name vs.wasm.backend/d-raw-kind2
 source src/vs/wasm/backend.vs
 span sha256:32a070faa4f8f511d4ae6bf7b0734640a2dfc3b39e4848f02c24c1cec5e2e5b0 134
-module fn fn.wasm sha256:7be84da954e6d496d1343505be8207aa8357507d00cfa59991f541ab21f0156d 478 kind=1
-leaf fn 0 "\x01wasm\x00<u"
-leaf fn 1 "\x01wasm\x00-"
-leaf fn 2 "\x01wasm\x00i32-load"
-leaf fn 3 "\x02:offset"
-leaf fn 4 "vs.compiler-utils/dsl-list4"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:b9ea6e56f6244d81c4a761a180375aa4d0dadf7a3f25d1d06287df3d35058063 468 kind=1
+leaf fn 0 "\x01wasm\x00i32-load"
+leaf fn 1 "\x02:offset"
+leaf fn 2 "vs.core/rt-flist4"
+leaf fn 3 "\x01wasm\x00-"
+leaf fn 4 "vs.core/rt-flist3"
+leaf fn 5 "\x01wasm\x00<u"
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/d-raw-kind
 layout none
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

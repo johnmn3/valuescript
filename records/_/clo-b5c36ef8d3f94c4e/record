@@ -1,0 +1,15 @@
+vs-record 1
+name clo-b5c36ef8d3f94c4e
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-b5c36ef8d3f94c4e clo-b5c36ef8d3f94c4e.wasm sha256:ac35903d47d1604e938d0c7eb59fde15326536911ba1a3b95623b65c9d565236 1047 kind=1 cid=clo-b5c36ef8d3f94c4e capc=0 argc=2 arity=66
+leaf clo-b5c36ef8d3f94c4e 0 "\x02:sio__"
+leaf clo-b5c36ef8d3f94c4e 1 "vs.core/prog-h-raw-get"
+leaf clo-b5c36ef8d3f94c4e 2 "\x02:offset__"
+leaf clo-b5c36ef8d3f94c4e 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-b5c36ef8d3f94c4e 4 "vs.core/num-integer?"
+leaf clo-b5c36ef8d3f94c4e 5 "vs.core/num-ge"
+leaf clo-b5c36ef8d3f94c4e 6 "vs.core/num-lt"
+leaf clo-b5c36ef8d3f94c4e 7 "eve.vec/nth-impl"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

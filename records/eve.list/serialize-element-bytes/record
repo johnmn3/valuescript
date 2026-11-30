@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/serialize-element-bytes
 source vendor/eve/src/eve/list.cljc
 span sha256:856d3f42529a9bfe68de2e6e945b044a5c6961f49e1e4553f75ad3c0dbe29ccd 68
-module meta meta.wasm sha256:107e985d99c0314a7c9c59e0a6a5d8bff30a60768da0fd1f006a386691709c36 739 kind=0
-module fn fn.wasm sha256:bbf07128d85d39587af768c2562e696d369992b7fd16b57c8cb6806b40981e8e 363 kind=1 arity=66
+module meta meta.wasm sha256:57fa5aa2818f111f14313c70ae71d617edfde201a4916a05957c09766b933fef 817 kind=0
+module fn fn.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 arity=66
 leaf meta 0 "eve.list/serialize-element-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 inline eve.codec/encode-value
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

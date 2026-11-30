@@ -1,0 +1,8 @@
+vs-record 1
+name clo-345e07f5ade080d9
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:8f9aa630d044cffd800d2a9a441f5469623e1f970cffadf5c4f1367ef0487a1c 409
+module clo-345e07f5ade080d9 clo-345e07f5ade080d9.wasm sha256:e32614767f7c09de4c692037bed1a5906bdf29fa4ea9cde2b063b6d247ece87f 441 kind=1 cid=clo-345e07f5ade080d9 capc=0 argc=1 arity=65
+leaf clo-345e07f5ade080d9 0 "vs.core/num-long"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

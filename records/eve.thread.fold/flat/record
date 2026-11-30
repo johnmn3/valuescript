@@ -1,0 +1,27 @@
+vs-record 1
+name eve.thread.fold/flat
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:cff625412e803b356b5d12457eae3ba6c4513eaeb904202c187d6d70571395ef 303
+module meta meta.wasm sha256:67a71c549d024431e4d512524814a1958d61126c8e9154f7c6bf7caa74e414d7 898 kind=0
+module fn fn.wasm sha256:1516f2dc440e3a996dfa2284a0825cc55bf525ea3ebfc9d5b6c103b952a9f6d6 541 kind=1 arity=65
+leaf meta 0 "eve.thread.fold/flat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The elements of a seq of vectors, lazily (empty vectors skipped without nesting)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01vs"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-b9cb576715a10a18"
+leaf fn 1 "lazy-seq*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

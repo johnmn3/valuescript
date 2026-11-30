@@ -1,13 +1,13 @@
 vs-record 1
 name eve.flat.chunk/sha-vec
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:42eac3e22bcc19817042235c692d8f57b511140083c7a16934d56e85646e0fe0 574
-module meta meta.wasm sha256:ddb64d3ce866cdfadf66cfdbab74ca31a887544956aa85f85487c859b97d20a3 868 kind=0
-module value value.wasm sha256:eb8c199754189fea24e26308195c461f608d065eef2250665d90bdea7f8ebdc1 396 kind=2
-module meta.1 meta.1.wasm sha256:ad65dc4b1f63779eb394dc24572f27f4a92afa1349589c09cbe1c5a5b2af887e 618 kind=0
-module value.1 value.1.wasm sha256:eb8c199754189fea24e26308195c461f608d065eef2250665d90bdea7f8ebdc1 396 kind=2
-module meta.2 meta.2.wasm sha256:ad65dc4b1f63779eb394dc24572f27f4a92afa1349589c09cbe1c5a5b2af887e 618 kind=0
-module fn fn.wasm sha256:32d5dda68b6f49a40230bb2ad3fde0ad6d288f76ec140e6bccd016fda9f23b04 1394 kind=1 arity=65
+span sha256:e0eb33bbeed80a6f8b00699e9eaccc7b47935f5b346078d1f2cf32679e23bb77 934
+module meta meta.wasm sha256:4a73afbc3359705759a1323e1902e71c60ccf069e266a13227e20a4d07385d10 946 kind=0
+module value value.wasm sha256:ac3de03015381e85a23b7818a076e5fbe7dc181e8896db9433d8b425000a2f7c 474 kind=2
+module meta.1 meta.1.wasm sha256:22c0cb54ca32fd299b34842cb68fc32293c6314627a9d236173a28468c2b8b18 696 kind=0
+module value.1 value.1.wasm sha256:ac3de03015381e85a23b7818a076e5fbe7dc181e8896db9433d8b425000a2f7c 474 kind=2
+module meta.2 meta.2.wasm sha256:22c0cb54ca32fd299b34842cb68fc32293c6314627a9d236173a28468c2b8b18 696 kind=0
+module fn fn.wasm sha256:36996d080cda433693040fe78584f28cf2331273aaa5864a44959d5e597e5826 1555 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/sha-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,18 +59,18 @@ leaf fn 2 "vec"
 leaf fn 3 "count"
 leaf fn 4 "number-zero?"
 leaf fn 5 ""
-leaf fn 6 "vs.net.bytes/-table"
+leaf fn 6 "vs.base.net.bytes/-table"
 leaf fn 7 "vs.core/rt-strleaf"
 leaf fn 8 "nth"
 leaf fn 9 "vs.core/rt-strput"
 leaf fn 10 "vs.core/rt-strleaf-done"
 leaf fn 11 "vs.core/rt-crypto-sha256"
-leaf fn 12 "vs.net.bytes/len"
+leaf fn 12 "vs.base.net.bytes/len"
 leaf fn 13 "transient"
-leaf fn 14 "vs.net.bytes/at"
+leaf fn 14 "vs.base.net.bytes/at"
 leaf fn 15 "conj!"
 leaf fn 16 "persistent!"
 leaf fn 17 "mapv"
 inline eve.crypto/sha256
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

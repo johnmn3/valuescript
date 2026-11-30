@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.data/collection-preds
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:887ebd4ef8f816d22ca53960fe3419e0bdc356f0b831a0d21669e4456b591b79 258
+module value value.wasm sha256:25b2905630bec112d00e246970a1808d684069d4f8ca6a4dff32b0ab2c8ae213 637 kind=2
+module meta meta.wasm sha256:9cc3107dd957b05438af551597c5d9190bf4519d52cc189231770283011d24be 726 kind=0
+leaf value 0 "eve.deftype-proto.data/collection-preds"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/collection-preds"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collection-preds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

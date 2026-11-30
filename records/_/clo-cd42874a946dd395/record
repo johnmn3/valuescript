@@ -1,0 +1,8 @@
+vs-record 1
+name clo-cd42874a946dd395
+source src/vs/base/thread.vs
+span sha256:de892b9c0998d5a574a928d3338505126f628e90813c93c6de92217ba4c58ce7 955
+module clo-cd42874a946dd395 clo-cd42874a946dd395.wasm sha256:df51e7f9a8767ad8d127f348c9e615095540dd275d6e7002bbd70068cb5ae1cb 472 kind=1 cid=clo-cd42874a946dd395 capc=2 argc=0 arity=66
+leaf clo-cd42874a946dd395 0 "with-bindings*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,18 @@
+vs-record 1
+name java.lang.StrictMath/-krem-ih
+source src/java/lang/StrictMath.vs
+span sha256:36ead15463a2e2f813a41723023e7453cfad9c10d46fc270cbfadd98f7ac7044 1364
+order 1000000
+module fn fn.wasm sha256:401e1d1b1b5671915e56dd1e85c9cf90d3d7588c008283d30189cec429557210 5472 kind=1 arity=69
+leaf fn 0 "nth"
+leaf fn 1 "assoc"
+leaf fn 2 "values-equal"
+leaf fn 3 "values-not-equal"
+leaf fn 4 "NaN?"
+leaf fn 5 "rem"
+leaf fn 6 "less-than"
+leaf fn 7 "java.lang.StrictMath/-pow2"
+leaf fn 8 "java.lang.StrictMath/-nz"
+leaf fn 9 "lookup-value"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

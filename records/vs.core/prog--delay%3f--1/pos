@@ -1,13 +1,8 @@
 == fn
 vs-pos 1 relative
 b0+9 2 1 31 1 48 vs.core/prog-h-delay?
-b0+185 2 0 52 0 77 vs.core/prog-h-future-failed?
-b0+189 2 1 31 1 48 vs.core/prog-h-delay?
 b0+295 2 1 27 1 97
-b0+297 2 0 80 0 102
-b0+385 2 0 26 0 106
-b0+497 2 0 80 0 102
-b0+583 2 0 52 0 77 vs.core/prog-h-future-failed?
+b0+297 2 1 53 1 78 vs.core/prog-h-future-failed?
 b0+687 2 1 49 1 90
 b0+699 2 1 27 1 97
 b0+705 0 0 0 0 0

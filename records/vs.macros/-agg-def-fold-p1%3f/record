@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-def-fold-p1?
 source src/vs/macros.vs
 span sha256:cffc58f18018a4d6421aa61e83b4a1201bb1aa9cb11e39b5bcaf355df63c979e 3039
-module fn fn.wasm sha256:b339fff611065a74911bf9381af74ffe32d567c346281376799aa1bab1defb94 3208 kind=1
+module fn fn.wasm sha256:fbe9d9d1fa76b679a9212d9acdf731352b153e9c8375063a1e309afe0760e2af 3280 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-agg-find-site"
 leaf fn 2 "vs.macros/-agg-resolve-qname"
@@ -23,4 +23,4 @@ inline vs.macros/-acc0
 inline vs.macros/-acc1
 inline vs.macros/-make-vector
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

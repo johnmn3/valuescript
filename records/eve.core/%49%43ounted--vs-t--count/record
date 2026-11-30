@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/ICounted--vs-t--count
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:829e7989c3da5ee70d699aa6e5c483f6e877d69d517c0214ffb90811f8b0e473 38
-order 4
-module value value.wasm sha256:5e9d98eb5e5a870a7fb29cb1203d8282c2f01dc05dd769037cd9ddb5ff4dd655 413 kind=2
-module meta meta.wasm sha256:9790327a78c87f859aa9fcea89e56334f23b3880b244d3ae5e749f1490f43ae1 417 kind=0
-module meta.1 meta.1.wasm sha256:544ca0ce4a1abe75d5cbfb1be688bcdb71f17f30e7b2d73f7ba8d6bd82ba6135 490 kind=0
-module meta.2 meta.2.wasm sha256:856a889dac7528e3494cbfc4b4b291a16bf9089445df357922ebb92a0e151cc7 456 kind=0
-module meta.3 meta.3.wasm sha256:ee8f5e629e8c10de886a4a195135e69dfe7ebab28183e11074096395f14d6887 629 kind=0
+order 1
+module value value.wasm sha256:ecbe4f249d34c13697a41a6f7cb329b77b21ad2d467edd399646c3f02bb585e7 491 kind=2
+module meta meta.wasm sha256:3d69c4465a2dd24c6abd70b2e3348bd0b8284cf65f420f8c44a0e0e66b04810c 495 kind=0
+module meta.1 meta.1.wasm sha256:51cbd935b675a1aadd00ae79b58bc11283f6868e525eb6c589cecfc4dc8302f5 592 kind=0
+module meta.2 meta.2.wasm sha256:0ca3bcb3cfef655cbc38ae1b3ea3b411244ae72e7b9c1981e0d13e21d11aafc6 534 kind=0
+module meta.3 meta.3.wasm sha256:53b5b63309247f6e5f458cf37ec16f43c39eb1d20328318de8854bf982a191cd 708 kind=0
 leaf value 0 "eve.core/ICounted--vs-t--count"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

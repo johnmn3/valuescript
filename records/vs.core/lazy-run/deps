@@ -2,6 +2,7 @@
 vs.core/frame-create
 vs.core/frame-set-slot-int
 vs.core/frame-set-slot-offset
+vs.core/lazy-bare?
 vs.core/lazy-cas!
 vs.core/lazy-force
 vs.core/rt-rethrow

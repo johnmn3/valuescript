@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/seq-hash-ordered
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:5e52f91a5fb7c9fa1b1f51b5372d6a5a04f919cd3635daa55ecf03d20c4b9557 505
-module meta meta.wasm sha256:c9864013e6f711e07d0f1af08852519d6b7d600d21e4db4b38d7668caa95b89b 911 kind=0
-module value value.wasm sha256:787c22643dd52e0b875b28e52a13eb5a9620144c5c4a2ab64cb186b9f99a34cd 399 kind=2
-module meta.1 meta.1.wasm sha256:2b304152744e64b89177dabcc6f00f3540270ab55b3f093e6d62b6570750c84c 624 kind=0
-module fn fn.wasm sha256:5b4a89db892f2b26971bbbcdeb1b5360f22c8c1f412fc405556ae29759586adb 1791 kind=1 arity=65
+module meta meta.wasm sha256:2ec32708ce729288b5da187fa23f061e72edcc8b4084dd1b363f0c1276cff0e5 989 kind=0
+module value value.wasm sha256:9716cd2636bbaea056dfbba5681f0baaae83e977f4018e1f202d32257d148d34 477 kind=2
+module meta.1 meta.1.wasm sha256:a51db94efed4cce32b97900e8afb36baff401322a7785f31e0cafaeb03166344 702 kind=0
+module fn fn.wasm sha256:21d647c2b7a5f182f0f641861cb665f03a2473aaa0110fd939378c820854000b 1926 kind=1 arity=65
 leaf meta 0 "eve.core/seq-hash-ordered"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

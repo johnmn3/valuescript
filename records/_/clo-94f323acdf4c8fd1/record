@@ -1,0 +1,20 @@
+vs-record 1
+name clo-94f323acdf4c8fd1
+source src/java/lang/Long.vs
+span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
+module clo-94f323acdf4c8fd1 clo-94f323acdf4c8fd1.wasm sha256:0a44bb7ca70cb9755a525587cc389b4094f48d8aafa9ed916ce4f4c890a75058 865 kind=1 cid=clo-94f323acdf4c8fd1 capc=0 argc=1 arity=65
+leaf clo-94f323acdf4c8fd1 0 "number?"
+leaf clo-94f323acdf4c8fd1 1 "class "
+leaf clo-94f323acdf4c8fd1 2 "vs.interop/class-name-of"
+leaf clo-94f323acdf4c8fd1 3 " cannot be cast to class "
+leaf clo-94f323acdf4c8fd1 4 "java.lang.Number"
+leaf clo-94f323acdf4c8fd1 5 "str"
+leaf clo-94f323acdf4c8fd1 6 "\x02:vs-type"
+leaf clo-94f323acdf4c8fd1 7 "java.lang.ClassCastException"
+leaf clo-94f323acdf4c8fd1 8 "\x02:message"
+leaf clo-94f323acdf4c8fd1 9 "\x02:cause"
+leaf clo-94f323acdf4c8fd1 10 "vs.core/rt-kvmap-own"
+leaf clo-94f323acdf4c8fd1 11 "throw-error"
+leaf clo-94f323acdf4c8fd1 12 "java.lang.Number/integral->string"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

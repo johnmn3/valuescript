@@ -1,0 +1,28 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 7 2 25
+b0+142 2 2 3 8 11
+b0+144 2 3 18 3 38
+b0+167 2 3 9 3 54 vs.macros/-val-eq
+b0+547 2 3 5 7 13
+b0+549 2 4 16 4 38
+b0+572 2 4 7 6 82
+b0+574 2 5 13 5 29 vs.macros/-val-eq
+b0+872 2 5 9 6 81 or
+b0+961 2 5 30 5 46 vs.macros/-val-eq
+b0+1259 2 5 9 6 81 or
+b0+1348 2 5 47 5 63 vs.macros/-val-eq
+b0+1646 2 5 9 6 81 or
+b0+1735 2 5 64 5 82 vs.macros/-val-eq
+b0+2033 2 5 9 6 81 or
+b0+2122 2 5 83 5 101 vs.macros/-val-eq
+b0+2420 2 5 9 6 81 or
+b0+2509 2 6 13 6 35 vs.macros/-val-eq
+b0+2807 2 5 9 6 81 or
+b0+2896 2 6 36 6 57 vs.macros/-val-eq
+b0+3194 2 5 9 6 81 or
+b0+3283 2 6 58 6 80 vs.macros/-val-eq
+b0+3581 2 5 9 6 81 or
+b0+3588 2 3 5 7 13
+b0+3594 2 2 3 8 11
+b0+3600 0 0 0 0 0

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3b47cb9a6c1a7787
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-3b47cb9a6c1a7787 clo-3b47cb9a6c1a7787.wasm sha256:7e36b6cce32c8a7e78bbaef731bbaeb0de9c4cdd25d22741e36a90e9cbac9959 644 kind=1 cid=clo-3b47cb9a6c1a7787 capc=1 argc=1 arity=66
+leaf clo-3b47cb9a6c1a7787 0 "eve.bin/ubyte"
+leaf clo-3b47cb9a6c1a7787 1 "vs.core/num-lt"
+leaf clo-3b47cb9a6c1a7787 2 "vs.core/num-sub"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

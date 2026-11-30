@@ -1,0 +1,22 @@
+vs-record 1
+name clo-a9ae45dd40e7868a
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-a9ae45dd40e7868a clo-a9ae45dd40e7868a.wasm sha256:5bd9176c86c0c7e489db92d8559cab971e858b54dddf8d69f635a58265aa472b 1245 kind=1 cid=clo-a9ae45dd40e7868a capc=0 argc=1 arity=65
+leaf clo-a9ae45dd40e7868a 0 "\x02:queue"
+leaf clo-a9ae45dd40e7868a 1 "get"
+leaf clo-a9ae45dd40e7868a 2 "deref"
+leaf clo-a9ae45dd40e7868a 3 "seq?"
+leaf clo-a9ae45dd40e7868a 4 "seq-to-map-for-destructuring"
+leaf clo-a9ae45dd40e7868a 5 "\x02:h"
+leaf clo-a9ae45dd40e7868a 6 "\x02:t"
+leaf clo-a9ae45dd40e7868a 7 "\x02:q"
+leaf clo-a9ae45dd40e7868a 8 "vs.core/num-lt"
+leaf clo-a9ae45dd40e7868a 9 "vs.core/num-inc"
+leaf clo-a9ae45dd40e7868a 10 "dissoc"
+leaf clo-a9ae45dd40e7868a 11 "assoc"
+leaf clo-a9ae45dd40e7868a 12 "compare-and-set!"
+leaf clo-a9ae45dd40e7868a 13 "conj"
+leaf clo-a9ae45dd40e7868a 14 "vs.core/rt-supersede"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

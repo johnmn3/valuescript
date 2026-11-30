@@ -1,0 +1,10 @@
+vs-record 1
+name clo-985ee5491776daa7
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+module clo-985ee5491776daa7 clo-985ee5491776daa7.wasm sha256:e9c7c23a88e7f1547f97bf8d7527232a891264acaa867da1b9e019648134789b 544 kind=1 cid=clo-985ee5491776daa7 capc=2 argc=1 arity=67
+leaf clo-985ee5491776daa7 0 "-sio-write-u16!"
+leaf clo-985ee5491776daa7 1 "get"
+leaf clo-985ee5491776daa7 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

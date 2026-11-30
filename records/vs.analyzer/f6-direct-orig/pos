@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 14 2 31
-b0+43 2 -11 14 -11 29
+b0+43 2 2 3 6 73
 b0+45 2 3 15 3 32
-b0+77 2 -11 14 -11 29
+b0+77 2 2 3 6 73
 b0+79 2 4 19 4 36
 b0+111 2 4 5 6 72 vs.analyzer/f6-direct-l4
 b0+113 2 4 37 4 54
@@ -15,7 +15,7 @@ b0+213 2 5 19 6 71 vs.analyzer/f6-direct-l3
 b0+215 2 5 51 5 68
 b0+247 2 5 19 6 71 vs.analyzer/f6-direct-l3
 b0+249 2 6 47 6 65
-b0+281 2 -9 17 -9 39 vs.analyzer/f6-direct-l3
+b0+281 2 6 33 6 70 vs.analyzer/f6-direct-l3
 b0+297 2 5 19 6 71 vs.analyzer/f6-direct-l3
 b0+313 2 4 5 6 72 vs.analyzer/f6-direct-l4
 b0+331 0 0 0 0 0

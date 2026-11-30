@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.Math/subtractExact
+source src/java/lang/Math.vs
+span sha256:76a3407ec47745758c6a57ecded990d2d787b42a285ed5a3db29edfe99e4c992 49
+order 1000000
+module fn fn.wasm sha256:0efa92233fcc4e3c9e75dce78a210b9c60c2aa4a873a2690af388e50abe575b3 538 kind=1 arity=66
+leaf fn 0 "subtractExact"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "vs.core/num-subx"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

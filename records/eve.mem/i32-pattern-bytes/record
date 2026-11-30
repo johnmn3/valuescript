@@ -2,10 +2,8 @@ vs-record 1
 name eve.mem/i32-pattern-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:7a901be634703567f56845629d65918597eb37be5f0aca1120ad81c566d23743 2736
-module meta meta.wasm sha256:a6622dcb389864b2cba137069cc4685315116d1af01c79cd9e88e9d8c96a8dcd 834 kind=0
-module fn fn.wasm sha256:f6fb694da4b35490274a09e8ad3a241b9a727090a92f574cbf9784e6626ffa82 4557 kind=1 arity=66
-module clo-c0db09d3793c1d4c clo-c0db09d3793c1d4c.wasm sha256:6219314b651571946e2cd4f38abf9b73f0b8ea896482d29d28562b84d026ac5b 9744 kind=1 cid=clo-c0db09d3793c1d4c capc=0 argc=4 arity=68
-module clo-17b7336c580fb305 clo-17b7336c580fb305.wasm sha256:c4af5a8491363c022f3c75844e0013ccc1a27230b1d850b5c65c9d5ebeaa091c 379 kind=1 cid=clo-17b7336c580fb305 capc=2 argc=1 arity=67
+module meta meta.wasm sha256:f53a3ded3a58165078b8c627b9d6bcc190049231bba36a20c87b03ac08ca3bc7 912 kind=0
+module fn fn.wasm sha256:dc37c518beaf0debf596b5d384b2f74014e92db4b516e7f42d4a7ab1181a6fcd 5084 kind=1 arity=66
 leaf meta 0 "eve.mem/i32-pattern-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,28 +33,5 @@ leaf fn 7 "aset"
 leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.core/num-inc"
 leaf fn 10 "vs.core/num-lt"
-leaf clo-c0db09d3793c1d4c 0 "eve.mem/fill-chunk-slots"
-leaf clo-c0db09d3793c1d4c 1 "lookup-value"
-leaf clo-c0db09d3793c1d4c 2 "vs.core/num-min"
-leaf clo-c0db09d3793c1d4c 3 "vs.core/num-mul"
-leaf clo-c0db09d3793c1d4c 4 "byte-array"
-leaf clo-c0db09d3793c1d4c 5 "vs.core/num-bnot"
-leaf clo-c0db09d3793c1d4c 6 "vs.core/rt-lng-bits"
-leaf clo-c0db09d3793c1d4c 7 "vs.core/num-ubyte"
-leaf clo-c0db09d3793c1d4c 8 "vs.core/num-lt"
-leaf clo-c0db09d3793c1d4c 9 "vs.core/rt-store!"
-leaf clo-c0db09d3793c1d4c 10 "vs.core/rt-acc-set"
-leaf clo-c0db09d3793c1d4c 11 "aset"
-leaf clo-c0db09d3793c1d4c 12 "vs.core/num-add"
-leaf clo-c0db09d3793c1d4c 13 "vs.core/num-inc"
-leaf clo-c0db09d3793c1d4c 14 "vs.core/num-sub"
-leaf clo-c0db09d3793c1d4c 15 "vs.core/num-gt"
-leaf clo-c0db09d3793c1d4c 16 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf clo-c0db09d3793c1d4c 17 "vs.core/rt-ptab-call3"
-leaf clo-c0db09d3793c1d4c 18 "vs.core/num-equals"
-leaf clo-c0db09d3793c1d4c 19 "vs.core/num-pos?"
-leaf clo-17b7336c580fb305 0 "-fill-i32!"
-leaf clo-17b7336c580fb305 1 "get"
-leaf clo-17b7336c580fb305 2 "assoc"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

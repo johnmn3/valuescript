@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-shift-note!
 source src/vs/analyzer.vs
 span sha256:48a24c430b9eeb78375f012ff96107dde6a4b9c39883d76b43bd1e02c6ec5d6d 636
-module fn fn.wasm sha256:d844ed3033a2dacde26bc08f8fda9d75dc643c82aa438d03bcb53acf14d1ce42 1336 kind=1
+module fn fn.wasm sha256:18b537f4cad8d2a98b78f4f019d58c199a8f99252e1cfd0ecdc18640ad0f569b 1360 kind=1
 leaf fn 0 "vs.analyzer/agg-shifts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -18,4 +18,4 @@ leaf fn 11 "vs.analyzer/accumulator-2"
 leaf fn 12 "vs.analyzer/make-vector"
 leaf fn 13 "reset!"
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

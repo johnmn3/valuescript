@@ -1,0 +1,9 @@
+=
+nil?
+not
+vs.analyzer-scope/nsc-registered
+vs.analyzer-scope/nsc-resolve-alias
+vs.core/prog-h-load-ns
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

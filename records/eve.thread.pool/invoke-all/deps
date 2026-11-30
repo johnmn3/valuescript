@@ -1,0 +1,16 @@
+clojure.core/first
+clojure.core/merge
+clojure.core/next
+clojure.core/seq
+eve.thread.cell/await!
+eve.thread.future/-entry
+eve.thread.pool/submit
+list
+mapv
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/doseq-core
+vs.macros/when-core

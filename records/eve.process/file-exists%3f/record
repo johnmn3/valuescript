@@ -2,8 +2,8 @@ vs-record 1
 name eve.process/file-exists?
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:7921fd72ccefda708d373085a18defd5e124dd0810e14ac66e0246d91ea5545b 70
-module meta meta.wasm sha256:313a5f43bfd9958432e20d43f88f124550471eb08090db906ee7d2da58d69509 647 kind=0
-module fn fn.wasm sha256:cf8cc5a3a85c365d2dcc4187b9b254d1e798c9fce4f1e4f6adcb329e9c25e4de 461 kind=1 arity=65
+module meta meta.wasm sha256:75bd25f6376e6927bc9a261574e4baa50c0ad3cd8bd115e6dfe3dce72f2bcb22 726 kind=0
+module fn fn.wasm sha256:7bc4faa81a87c6fc2fcf2587f3fef40f06f44b05f8fb41732b8ef4df009f8298 560 kind=1 arity=65
 leaf meta 0 "eve.process/file-exists?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,4 +20,4 @@ leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "wasi/path-filestat"
 leaf fn 1 "number?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.base.net.bytes/u32le
+source src/vs/base/net/bytes.vs
+span sha256:9e684edf35cbe72810ceb4b072f5243906d28f6ef1c21fae73668cf8c42d44cb 164
+order 1000000
+module fn fn.wasm sha256:5299076f5685626596c904a159f3d36dbd9f15cecc7389b0c60550b885f39b96 1016 kind=1 arity=65
+leaf fn 0 "vs.core/rt-byte"
+leaf fn 1 "identity"
+leaf fn 2 "vector?"
+leaf fn 3 "vec"
+leaf fn 4 "count"
+leaf fn 5 "vs.base.net.bytes/join-range"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

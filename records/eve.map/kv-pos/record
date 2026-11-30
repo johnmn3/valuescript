@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/kv-pos
 source vendor/eve/src/eve/map.cljc
 span sha256:1a9825655635ebc40c638c8ae750f5fd9720d1cae033b45521d1fba93d4cdc6c 654
-module meta meta.wasm sha256:d5eabcfe3e4d054886444985deec21fd1de984f797d3735ad66b8378afba8b2a 1028 kind=0
-module fn fn.wasm sha256:fed2e4aeb5ac4988345c82f2390a29914480cc117d9b726be2ac10407670e219 19053 kind=1 arity=68
+module meta meta.wasm sha256:e21c368052d6d36fac7b3f0a8cd4ea6a7aba9897aef09dc5a8643b36a1e37c57 1106 kind=0
+module fn fn.wasm sha256:01a085466f61c7aac02edec5489d0a7464d38e646f205e97f1b8d44d29c91e68 24946 kind=1 arity=68
 leaf meta 0 "eve.map/kv-pos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,12 +57,13 @@ leaf fn 26 "\x02:data-offsets"
 leaf fn 27 "\x02:block-sizes"
 leaf fn 28 "vs.core/num-mul"
 leaf fn 29 "vs.core/num-ulong"
-leaf fn 30 "vs.core/num-uadd-int"
-leaf fn 31 "vs.core/num-bor"
-leaf fn 32 "vs.core/num-uint"
+leaf fn 30 "vs.core/num-double"
+leaf fn 31 "vs.core/num-uadd-int"
+leaf fn 32 "vs.core/num-bor"
+leaf fn 33 "vs.core/num-uint"
 inline eve.deftype-proto.alloc/bytes-i32
 inline eve.deftype-proto.alloc/node-base
 inline eve.deftype-proto.alloc/node-heap-array
 inline eve.map/skip-kv-at
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/free-list-chain!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-order 1010209
-module fn fn.wasm sha256:5b8f5d1aaed19816d42fa3c6b4444a35e5f386a8b282b2fd7c7b395351f52620 4565 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:d9376402147364f649a114a3a911b117f2e5925e1ca8f3f7cb7da8dcbb8ac716 4738 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
@@ -22,4 +22,4 @@ leaf fn 14 "nth"
 leaf fn 15 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 16 "eve.deftype-proto.alloc/-sio-free!"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

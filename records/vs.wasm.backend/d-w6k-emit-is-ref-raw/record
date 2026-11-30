@@ -2,39 +2,31 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-is-ref-raw
 source src/vs/wasm/backend.vs
 span sha256:394706d0df67a14c35fbe1ccacba601c98f7f870cf2aafc30528fbe259ef20be 568
-module fn fn.wasm sha256:45b0901580040e924be846aa397c0bba06e18d5eea0845e3dcaaee4f5cbd7c24 1670 kind=1
+module fn fn.wasm sha256:6de152f7476075c199fe931619da2a6a52c88e1272030938e913f585cc6df38d 1049 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "\x01wasm\x00do"
+leaf fn 5 "vs.wasm.backend/d-host-operand-c"
 leaf fn 6 "\x01wasm\x00set!"
-leaf fn 7 "vs.wasm.backend/d-host-operand-c"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf fn 9 "\x01wasm\x00if"
-leaf fn 10 "\x02:-"
-leaf fn 11 "\x02:i32"
-leaf fn 12 "\x01wasm\x00zero?"
-leaf fn 13 "vs.compiler-utils/dsl-list2"
-leaf fn 14 "\x01wasm\x00>=u"
-leaf fn 15 "\x01wasm\x00*"
-leaf fn 16 "\x01wasm\x00memory-size"
-leaf fn 17 "vs.compiler-utils/dsl-list1"
-leaf fn 18 "greater-or-equal"
-leaf fn 19 "less-than"
-leaf fn 20 "values-equal"
-leaf fn 21 "\x01wasm\x00bit-xor"
-leaf fn 22 "\x01wasm\x00bit-or"
-leaf fn 23 "vs.wasm.backend/d-w6k-emit-coll-root-p"
-leaf fn 24 "\x01wasm\x00="
-leaf fn 25 "\x01wasm\x00local-tee"
-leaf fn 26 "\x01wasm\x00shr-u"
-leaf fn 27 "\x01wasm\x00i32-load"
-leaf fn 28 "vs.compiler-utils/dsl-list6"
-inline vs.wasm.backend/d-w6k-emit-handle-p
-inline vs.wasm.backend/d-w6k-emit-node-p
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "\x01wasm\x00zero?"
+leaf fn 9 "vs.core/rt-flist2"
+leaf fn 10 "vs.wasm.backend/d-w6k-emit-handle-p"
+leaf fn 11 "vs.wasm.backend/d-w6k-emit-lo-eq"
+leaf fn 12 "\x01wasm\x00bit-or"
+leaf fn 13 "vs.wasm.backend/d-w6k-emit-node-p"
+leaf fn 14 "\x01wasm\x00if"
+leaf fn 15 "\x02:-"
+leaf fn 16 "\x02:i32"
+leaf fn 17 "vs.core/rt-flist6"
+leaf fn 18 "\x01wasm\x00do"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
+inline vs.wasm.backend/d-w6k-emit-coll-root-p
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/w6k-s
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+layout none
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

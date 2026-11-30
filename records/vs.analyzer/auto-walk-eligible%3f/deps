@@ -19,6 +19,9 @@ vs.analyzer/f1-on?
 vs.analyzer/f5-on?
 vs.analyzer/f6-c9-has?
 vs.analyzer/f6-fwd-note-form!
+vs.analyzer/ksr-has?
+vs.analyzer/ksr-note-def!
+vs.analyzer/ksr-on?
 vs.analyzer/opt-allow-unresolved
 vs.core/rt-drop-own
 vs.macros/defn-core

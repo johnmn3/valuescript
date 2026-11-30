@@ -1,0 +1,32 @@
+vs-record 1
+name eve.thread.descriptor/done?
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:1932d14f8485e7651b08aa0c0afd6c78a59670a3b61bc9ab307b76f3cb8e4e9c 144
+module meta meta.wasm sha256:35a69269b4171c5a0e7ce980b7116a295548176ecca88fc3bd13d32fa8f6edf5 853 kind=0
+module fn fn.wasm sha256:a48fa74cc63ce081e103ff61a168b96dde748db6d1f810f02114b54f3eb1cffc 673 kind=1 arity=65
+leaf meta 0 "eve.thread.descriptor/done?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01done?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Is d's future done (Java's isDone): settled, or cancelled while it ran."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01d"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.descriptor/settled-states"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:state"
+leaf fn 3 "get"
+leaf fn 4 "contains?"
+leaf fn 5 "\x02:cancel-requested"
+leaf fn 6 "true?"
+inline eve.thread.descriptor/settled?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

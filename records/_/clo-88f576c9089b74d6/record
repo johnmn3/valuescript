@@ -1,0 +1,11 @@
+vs-record 1
+name clo-88f576c9089b74d6
+source src/vs/base/thread.vs
+span sha256:85ed9d7b7732fb9a217b6817246e80c8eefce76b72b3e5b23a9ca607ec30dfe0 320
+module clo-88f576c9089b74d6 clo-88f576c9089b74d6.wasm sha256:6d78203f7cc550a617ef88c61591a5b4fcbd8a142dde5ad58d7a82295be1c10f 797 kind=1 cid=clo-88f576c9089b74d6 capc=0 argc=1 arity=65
+leaf clo-88f576c9089b74d6 0 "java.util.concurrent.ExecutionException"
+leaf clo-88f576c9089b74d6 1 "vs.core/prog-h-catch?"
+leaf clo-88f576c9089b74d6 2 "ex-cause"
+leaf clo-88f576c9089b74d6 3 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

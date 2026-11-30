@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/validate-slab-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:83b0c7b1fa3315e7c82712ee2c69a14ed633d8d03f4a97fdfbd4ba65de0a41eb 555
-module meta meta.wasm sha256:77bafc2222db454f7e5da85f4f68ce0dabcf55fccd2250f5cce5031f26fd2908 828 kind=0
-module fn fn.wasm sha256:5bd0efbdfeb69bf06b9658f20a0ea8131a9c291e6c77021eae64117fbdb6649b 2605 kind=1 arity=65
+module meta meta.wasm sha256:a1e9143d8b23e6dbf84a1b2bb9f7df15867d628b66011449fd7d76edcaaee638 906 kind=0
+module fn fn.wasm sha256:2858df98586105e50f8b4905b6f0d3c8b033796480cd7217b7bccba8c0d1a88a 3550 kind=1 arity=65
 leaf meta 0 "eve.map/validate-slab-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,17 +26,20 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
 leaf fn 3 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 6 "invalid class-idx="
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 " (expected 0-5)"
-leaf fn 9 "cons"
-leaf fn 10 "seq-rest"
-leaf fn 11 "vs.interop/java-str"
-leaf fn 12 "negative block-idx="
-leaf fn 13 "suspiciously large block-idx="
-leaf fn 14 "vs.core/num-long"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-ulong"
+leaf fn 7 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-gt"
+leaf fn 10 "invalid class-idx="
+leaf fn 11 " (expected 0-5)"
+leaf fn 12 "cons"
+leaf fn 13 "seq-rest"
+leaf fn 14 "vs.interop/java-str"
+leaf fn 15 "negative block-idx="
+leaf fn 16 "suspiciously large block-idx="
+leaf fn 17 "vs.core/num-long"
 inline eve.deftype-proto.alloc/decode-block-idx
 inline eve.deftype-proto.alloc/decode-class-idx
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

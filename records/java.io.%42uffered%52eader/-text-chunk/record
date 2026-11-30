@@ -1,0 +1,9 @@
+vs-record 1
+name java.io.BufferedReader/-text-chunk
+source src/java/io/BufferedReader.vs
+span sha256:65c5f11582b9538e035096036a030653ea42b2878549508930e44af9d9a732ca 25
+module value value.wasm sha256:ed950b86d7cb1a599b701e17085b6883852d638bc9e0af2223e9e2d22efcf1a9 478 kind=2
+leaf value 0 "java.io.BufferedReader/-text-chunk"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

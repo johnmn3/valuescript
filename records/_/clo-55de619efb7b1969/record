@@ -1,0 +1,10 @@
+vs-record 1
+name clo-55de619efb7b1969
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-55de619efb7b1969 clo-55de619efb7b1969.wasm sha256:782b4a06a528ab3776c1f50e03cde6309891d9a6277cafc14ab75e4163545ace 535 kind=1 cid=clo-55de619efb7b1969 capc=2 argc=1 arity=67
+leaf clo-55de619efb7b1969 0 "-hmeta"
+leaf clo-55de619efb7b1969 1 "get"
+leaf clo-55de619efb7b1969 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

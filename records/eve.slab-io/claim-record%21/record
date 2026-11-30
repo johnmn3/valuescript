@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/claim-record!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:73ac07db838c04ec2a6967845d0d7ddc93a92825066e9cd0a9cf47c4bc086751 291
-module meta meta.wasm sha256:b28409b1f75c355b4f8f6fb0ed5319fa56c6d55dc32b9fc1c2c6b4e5f7d6877e 689 kind=0
-module fn fn.wasm sha256:0262d488d9ca3df95d658fd6dfe72e896c8a3322e60925548262b3595072e184 1332 kind=1 arity=64
+module meta meta.wasm sha256:68171b476887e056a3c41627d29db40e71fb786b1e38f54c4d4e4a61d1e418e7 768 kind=0
+module fn fn.wasm sha256:d08df0be2e37036b8b0c3357567969e7c22d9d4653c8b6c3ab62c85a11557002 1410 kind=1 arity=64
 leaf meta 0 "eve.slab-io/claim-record!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 13 "throw-error"
 leaf fn 14 "mmap/cas-i32!"
 leaf fn 15 "vs.core/num-equals"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

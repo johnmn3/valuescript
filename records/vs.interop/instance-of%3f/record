@@ -3,7 +3,7 @@ name vs.interop/instance-of?
 source src/vs/interop.vs
 span sha256:e8c884ede136ab1b15de7f8b1e93ceacead1e06fcb2cb110af1c02d9a6ab5ae9 265
 order 1000000
-module fn fn.wasm sha256:d007e7db214cc15772f2b53abc430d70721b017328356bb9346cb770fc856cac 1230 kind=1 arity=66
+module fn fn.wasm sha256:d1e799eb75ea16d3c083ebcaaf2f2037d3c22b8012f416f43bdb67b6a48b3984 1379 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -16,4 +16,4 @@ leaf fn 8 "empty?"
 leaf fn 9 "first"
 leaf fn 10 "rest"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

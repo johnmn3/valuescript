@@ -1,0 +1,23 @@
+vs-record 1
+name eve.thread.cell/call-thunk
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:20c3acae51e5701f789dde662ee6d09c9e8492059b0afccd213285bdff2b951d 26
+module meta meta.wasm sha256:92bff58da41b77b42d8f91a48e6deba169c03f86b94a11ce07fa62c9aceb5de9 786 kind=0
+module fn fn.wasm sha256:1f97bef9f5ac9fcf65b5404c30028bfbfe4527d1e3863a815ccfa2106573ca42 449 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/call-thunk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01call-thunk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

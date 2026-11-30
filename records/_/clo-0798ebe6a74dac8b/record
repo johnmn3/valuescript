@@ -1,0 +1,9 @@
+vs-record 1
+name clo-0798ebe6a74dac8b
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:1ba9a880e9685efcce5a2b2aec547a311f6d4b4bfdc72c5ca294839d6d28525f 127
+module clo-0798ebe6a74dac8b clo-0798ebe6a74dac8b.wasm sha256:83aef4be6250cced1a4bba8462c4dc9b5ffe8dd965cd89c6d2cd1ca474bec142 541 kind=1 cid=clo-0798ebe6a74dac8b capc=0 argc=1 arity=65
+leaf clo-0798ebe6a74dac8b 0 "clo-fafb5665dbf8f2e1"
+leaf clo-0798ebe6a74dac8b 1 "lazy-seq*"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

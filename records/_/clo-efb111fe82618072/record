@@ -1,0 +1,10 @@
+vs-record 1
+name clo-efb111fe82618072
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
+module clo-efb111fe82618072 clo-efb111fe82618072.wasm sha256:c2c8ed1f3ad3301210ed530633259cfa6a9caa2689b400f58db0bdd416a0f318 531 kind=1 cid=clo-efb111fe82618072 capc=1 argc=1 arity=66
+leaf clo-efb111fe82618072 0 "\x02:protocol"
+leaf clo-efb111fe82618072 1 "get"
+leaf clo-efb111fe82618072 2 "vs.core/num-equals"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

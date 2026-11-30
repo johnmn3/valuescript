@@ -1,0 +1,35 @@
+vs-record 1
+name eve.thread.cell/loop-state
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:0cea5e9bb6c72ff2eebcc1db0bf1bd66d17a23c2dbbd51fa0fa2a7ed58455b40 166
+module meta meta.wasm sha256:a71070d538795771079c17c1923651f4af5283dba42681b016c423d5370cce5b 886 kind=0
+module fn fn.wasm sha256:478d59061dc72f88a294a5cbfc3b48347332ed973048d48fb43b7e7ca9ca3200 657 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/loop-state"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01loop-state"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "member: the pool this thread serves (a pump), or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01member"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:st"
+leaf fn 1 "\x02:woken"
+leaf fn 2 "\x02:foreign"
+leaf fn 3 "\x02:running"
+leaf fn 4 "\x02:stop"
+leaf fn 5 "vs.core/rt-setof-own"
+leaf fn 6 "zipmap"
+leaf fn 7 "atom"
+leaf fn 8 "\x02:member"
+leaf fn 9 "vs.core/rt-kvmap-own"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

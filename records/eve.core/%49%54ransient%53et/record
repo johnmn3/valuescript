@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/ITransientSet
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ca2695e72bcadf35e5b6045ad67ecc8bbd0a8b17a0f913bd0b0cb5c687de2019 49
-module value value.wasm sha256:6d1fe29fb77d2895122aeeb84a8e39b8b71fff23817f3bf86fcb4dd22bcf5b60 410 kind=2
-module meta meta.wasm sha256:b0d0dfcf6c1da2e15ab628efb9cd644e24105b5d162f30bef0b3fef14b454e8a 409 kind=0
-module meta.1 meta.1.wasm sha256:a7b0f26b4b3475895305fa5030f325bbb9bc080ed7e8acc1e1265b964602d45c 675 kind=0
-module meta.2 meta.2.wasm sha256:ae58c421b74c5bd922817787c5e9c33c5aecd77f959015a3f9e3eef2ce54061b 661 kind=0
+module value value.wasm sha256:07e92f493442f50472ce9bf1d9fd77c2496bf52b14aa1c3ec91a9fe2bd0d84c8 488 kind=2
+module meta meta.wasm sha256:137c07bf3a6412e07581397a3f9d26b8b9b4960f9bbfc37b08e805ff3ef64e7d 487 kind=0
+module meta.1 meta.1.wasm sha256:3bf56c9e09eb4365278bb4fc84c1c37b8053580f9fb4e48ae172c668d728b60c 754 kind=0
+module meta.2 meta.2.wasm sha256:97adc01493a8fbb6d740c0f8e4973f93501154656dcd42170f23addc53b93153 740 kind=0
 leaf value 0 "eve.core/ITransientSet"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/ITransientSet--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

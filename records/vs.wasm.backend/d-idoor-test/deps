@@ -1,0 +1,9 @@
+vs.compiler-utils/dsl-list6
+vs.jit-wasm/call-arg
+vs.jit-wasm/local-windex
+vs.macros/defn-core
+vs.wasm.backend/cx-mb
+vs.wasm.backend/d-raw-ix-ok
+vs.wasm.backend/d-raw-kind2
+vs.wasm.backend/d-raw-test
+vs.wasm.backend/lsym

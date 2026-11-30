@@ -1,0 +1,10 @@
+vs-record 1
+name clo-55b5d7b2383b7854
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:d49070ebda1c286a2b3551e581e728559fe521051d317c729aa58209cb5e91c9 2642
+module clo-55b5d7b2383b7854 clo-55b5d7b2383b7854.wasm sha256:8f9a942476bcec882296ac62fe1d876074434c8e1e244f51280be2f703bc0f8a 629 kind=1 cid=clo-55b5d7b2383b7854 capc=1 argc=2 arity=67
+leaf clo-55b5d7b2383b7854 0 "apply"
+leaf clo-55b5d7b2383b7854 1 "reduced?"
+leaf clo-55b5d7b2383b7854 2 "reduced"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

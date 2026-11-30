@@ -1,0 +1,13 @@
+vs-record 1
+name clo-0c9fd4265184ae6d
+source src/java/util/Map$Entry.vs
+span sha256:66cf04758cea49bd093403da017fae643853a7648e448e9dbac0b684264effd5 229
+module clo-0c9fd4265184ae6d clo-0c9fd4265184ae6d.wasm sha256:17f85c2bc41a270bd2e4f2d013a2300cdade7ca5ba555e45a487249d9bdecbd2 1169 kind=1 cid=clo-0c9fd4265184ae6d capc=1 argc=2 arity=67
+leaf clo-0c9fd4265184ae6d 0 "second"
+leaf clo-0c9fd4265184ae6d 1 "compare"
+leaf clo-0c9fd4265184ae6d 2 "fn?"
+leaf clo-0c9fd4265184ae6d 3 "true?"
+leaf clo-0c9fd4265184ae6d 4 "false?"
+leaf clo-0c9fd4265184ae6d 5 "vs.interop/invoke"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-dac320f9360a08ad
+source vendor/eve/src/eve/crc32.cljc
+span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
+module clo-dac320f9360a08ad clo-dac320f9360a08ad.wasm sha256:5f7b89f8d7cc8a8f98e355fd27f17f99af3b16cd42ccbd60d09a677939593aa9 541 kind=1 cid=clo-dac320f9360a08ad capc=0 argc=1 arity=65
+leaf clo-dac320f9360a08ad 0 "clo-7c70dcd198ca21d0"
+leaf clo-dac320f9360a08ad 1 "lazy-seq*"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

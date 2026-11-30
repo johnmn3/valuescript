@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/scalar-body
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a211a8f33e416604e7b52c6fb513dcb707401a5c3ed3ce95ba90d5e10df5c74b 1160
-module meta meta.wasm sha256:6f43433e13bd798561cddaec8721c589afad237877372f8b9b09c74be8152ed2 1175 kind=0
-module fn fn.wasm sha256:dc6e4716971fcab65bd04e3f2cd9a2f0188645751771f04c25377c53c953b49f 9639 kind=1 arity=65
+module meta meta.wasm sha256:f573092e684b5d0a7a8e75e0b6668c70a672aa70404c0f46fb3c9f97045767bf 1253 kind=0
+module fn fn.wasm sha256:5c12296682d56e5f622a23fb52f0b5e65b90000a7a7c7c715cfb038d5a315925 21355 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/scalar-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "byte-array"
-leaf fn 1 "[B"
-leaf fn 2 "vs.interop/for-name"
+leaf fn 1 "eve.flat.chunk/byte-array-class"
+leaf fn 2 "lookup-value"
 leaf fn 3 "map?"
 leaf fn 4 "\x02:vs-type"
 leaf fn 5 "get"
@@ -40,46 +40,53 @@ leaf fn 13 "rest"
 leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "alength"
 leaf fn 16 "vs.core/num-ulong"
-leaf fn 17 "eve.flat-io/buf"
-leaf fn 18 "wU8"
-leaf fn 19 "vs.interop/invoke"
-leaf fn 20 "wVarint"
-leaf fn 21 "wBytes"
-leaf fn 22 "wPos"
-leaf fn 23 "wRaw"
-leaf fn 24 "eve.flat-io/ba-copy-of"
-leaf fn 25 "eve.flat-io/chunk-bytes"
-leaf fn 26 "eve.codec/value->eve-bytes"
-leaf fn 27 "eve.flat-io/chunk"
-leaf fn 28 "eve.flat-io/chunk-len"
-leaf fn 29 "vs.core/num-gt"
-leaf fn 30 "vs.core/num-int"
+leaf fn 17 "\x02:b"
+leaf fn 18 "atom"
+leaf fn 19 "\x02:p"
+leaf fn 20 "\x02:width"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "deref"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "vs.core/num-gt"
+leaf fn 25 "vs.core/num-mul"
+leaf fn 26 "vs.core/num-max"
+leaf fn 27 "vs.core/rt-scope-open-mark"
+leaf fn 28 "vs.core/num-lt"
+leaf fn 29 "vs.core/num-add"
+leaf fn 30 "vs.core/num-double"
 leaf fn 31 "aget"
-leaf fn 32 "vs.core/num-long"
-leaf fn 33 "=="
-leaf fn 34 "flat chunk: a value held by reference cannot be packed"
-leaf fn 35 "\x02:type"
-leaf fn 36 "\x02:eve.flat.chunk/unwritable"
-leaf fn 37 "\x02:value"
-leaf fn 38 "vs.core/rt-kvmap-own"
-leaf fn 39 "ex-info"
-leaf fn 40 "throw-error"
-leaf fn 41 "vs.core/num-sub"
-leaf fn 42 "vs.core/num-lt"
-leaf fn 43 "vs.core/num-add"
-leaf fn 44 "aset"
-leaf fn 45 "vs.core/num-inc"
-leaf fn 46 "vs.core/rt-drop-own"
+leaf fn 32 "aset"
+leaf fn 33 "vs.core/rt-drop-own"
+leaf fn 34 "reset!"
+leaf fn 35 "vs.core/num-ubyte"
+leaf fn 36 "vs.core/num-bnot"
+leaf fn 37 "binary?"
+leaf fn 38 "binary-ubyte"
+leaf fn 39 "binary"
+leaf fn 40 "eve.codec/value->eve-bytes"
+leaf fn 41 "vs.core/char-count"
+leaf fn 42 "=="
+leaf fn 43 "flat chunk: a value held by reference cannot be packed"
+leaf fn 44 "\x02:type"
+leaf fn 45 "\x02:eve.flat.chunk/unwritable"
+leaf fn 46 "\x02:value"
+leaf fn 47 "ex-info"
+leaf fn 48 "throw-error"
+leaf fn 49 "vs.core/num-sub"
 inline eve.encoding/make-bytes
+inline eve.flat-io/buf
 inline eve.flat-io/buf-bytes
 inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
+inline eve.flat-io/chunk
+inline eve.flat-io/chunk-bytes
+inline eve.flat-io/chunk-len
 inline eve.flat-io/u8
 inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/flat-bytes-of-plain
 inline eve.flat.chunk/host-bytes?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

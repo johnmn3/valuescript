@@ -34,8 +34,23 @@
 
    The Eve wire format is unchanged (FORMAT-DECISIONS.md §8: tags 0x16/0x17/0x18)."
   (:refer-clojure :exclude [bigint biginteger bigdec ratio? decimal?
-                            numerator denominator])
+                            numerator denominator imul divide])
   (:require [clojure.string :as str]
+            ;; squint: the registry is required statically, as in
+            ;; eve.type-readers — squint has no find-ns/resolve, and
+            ;; the load cycle that keeps cljs from requiring it does
+            ;; not exist on this seat (its codec requires no
+            ;; eve.numeric). On squint the registry registration IS
+            ;; the installation (register-exact-io! / install! below).
+            ;; The protocol names are referred from eve.core for the
+            ;; same seat: SCI resolves a deftype's protocol names from
+            ;; the current ns's refers (eve.core's SCI face carries
+            ;; them as stubs), while the cljs fork below keeps the
+            ;; bare names the ClojureScript compiler requires.
+            #?@(:squint [[eve.deftype.registry :as registry]
+                         [eve.core :refer [IEquiv IHash IComparable
+                                           IPrintWithWriter]]]
+                :default [])
             #?(:cljs [eve.encoding :as enc]
                :clje [eve.encoding :as enc]
                :jank [eve.encoding :as enc]
@@ -195,48 +210,47 @@
 ;; Host-specific exact integer (the value inside a bigint).
 ;; ---------------------------------------------------------------------------
 
-#?(:cljs (do
-     (def ^:private BI-0 (js/BigInt 0))
-     (def ^:private BI-1 (js/BigInt 1))
-     (def ^:private BI-10 (js/BigInt 10))
-     (def ^:private BI-32 (js/BigInt 32))
-     (def ^:private BI-MASK32 (js/BigInt 0xffffffff))
-     (def ^:private BI-MOD32 (js/BigInt 4294967296))
-     (def ^:private BI-LONG-MIN (js/BigInt LONG-MIN))
-     (def ^:private BI-LONG-MAX (js/BigInt LONG-MAX))
-     (defn- bi? [x] (and (some? x) (identical? (.-constructor x) js/BigInt)))
-     (defn- bi= [a b] (= a b))
-     (defn- bi< [a b] (< a b))
-     (defn- bi<= [a b] (<= a b))
-     (defn- bi> [a b] (> a b))
-     (defn- bi+ [a b] (+ a b))
-     (defn- bi- [a b] (- a b))
-     (defn- bi* [a b] (* a b))
-     (defn- bi-quot [a b] (/ a b))
-     (defn- bi-rem [a b] (- a (* (/ a b) b)))
-     (defn- bi-neg [a] (- a))
-     (defn- bi-abs [a] (if (bi< a BI-0) (bi-neg a) a))
-     (defn- bi-zero? [a] (bi= a BI-0))
-     (defn- bi-pos? [a] (bi> a BI-0))
-     (defn- bi-neg? [a] (bi< a BI-0))
-     (defn- bi-cmp [a b] (if (bi< a b) -1 (if (bi> a b) 1 0)))
-     (defn- bi-from [x]
+#?(:cljs (def ^:private BI-0 (js/BigInt 0)))
+#?(:cljs (def ^:private BI-1 (js/BigInt 1)))
+#?(:cljs (def ^:private BI-10 (js/BigInt 10)))
+#?(:cljs (def ^:private BI-32 (js/BigInt 32)))
+#?(:cljs (def ^:private BI-MASK32 (js/BigInt 0xffffffff)))
+#?(:cljs (def ^:private BI-MOD32 (js/BigInt 4294967296)))
+#?(:cljs (def ^:private BI-LONG-MIN (js/BigInt LONG-MIN)))
+#?(:cljs (def ^:private BI-LONG-MAX (js/BigInt LONG-MAX)))
+#?(:cljs (defn- bi? [x] (and (some? x) (identical? (.-constructor x) js/BigInt))))
+#?(:cljs (defn- bi= [a b] (= a b)))
+#?(:cljs (defn- bi< [a b] (< a b)))
+#?(:cljs (defn- bi<= [a b] (<= a b)))
+#?(:cljs (defn- bi> [a b] (> a b)))
+#?(:cljs (defn- bi+ [a b] (+ a b)))
+#?(:cljs (defn- bi- [a b] (- a b)))
+#?(:cljs (defn- bi* [a b] (* a b)))
+#?(:cljs (defn- bi-quot [a b] (/ a b)))
+#?(:cljs (defn- bi-rem [a b] (- a (* (/ a b) b))))
+#?(:cljs (defn- bi-neg [a] (- a)))
+#?(:cljs (defn- bi-abs [a] (if (bi< a BI-0) (bi-neg a) a)))
+#?(:cljs (defn- bi-zero? [a] (bi= a BI-0)))
+#?(:cljs (defn- bi-pos? [a] (bi> a BI-0)))
+#?(:cljs (defn- bi-neg? [a] (bi< a BI-0)))
+#?(:cljs (defn- bi-cmp [a b] (if (bi< a b) -1 (if (bi> a b) 1 0))))
+#?(:cljs (defn- bi-from [x]
        (cond
          (bi? x) x
          (number? x) (js/BigInt (js/Math.trunc x))
          (string? x) (js/BigInt (if (and (pos? (count x)) (= (first x) \+)) (subs x 1) x))
-         :else (js/BigInt (str x))))
-     (defn- bi-str [a] (.toString a 10))
-     (defn- bi-gcd [a b]
+         :else (js/BigInt (str x)))))
+#?(:cljs (defn- bi-str [a] (.toString a 10)))
+#?(:cljs (defn- bi-gcd [a b]
        (loop [a (bi-abs a) b (bi-abs b)]
-         (if (bi-zero? b) a (recur b (bi-rem a b)))))
-     (defn- bi>= [a b] (>= a b))
-     (defn- bi-in-long? [a] (and (bi<= a BI-LONG-MAX) (bi>= a BI-LONG-MIN)))
-     (defn- bi-long [a] (js/Number a))
-     (defn- bi-pow10 [k]
+         (if (bi-zero? b) a (recur b (bi-rem a b))))))
+#?(:cljs (defn- bi>= [a b] (>= a b)))
+#?(:cljs (defn- bi-in-long? [a] (and (bi<= a BI-LONG-MAX) (bi>= a BI-LONG-MIN))))
+#?(:cljs (defn- bi-long [a] (js/Number a)))
+#?(:cljs (defn- bi-pow10 [k]
        (loop [i 0 p BI-1]
-         (if (< i k) (recur (inc i) (bi* p BI-10)) p)))
-     (defn- bi-limbs32
+         (if (< i k) (recur (inc i) (bi* p BI-10)) p))))
+#?(:cljs (defn- bi-limbs32
        "Big-endian unsigned 32-bit limbs of |n|, or empty for 0."
        [n]
        (let [n (bi-abs n)]
@@ -246,8 +260,7 @@
              (if (bi-zero? n)
                (vec acc)
                (recur (bi-quot n BI-MOD32)
-                      (cons (js/Number (bi-rem n BI-MOD32)) acc)))))))
-     ))
+                      (cons (js/Number (bi-rem n BI-MOD32)) acc))))))))
 
 #?(:cljs nil
    :default
@@ -261,7 +274,7 @@
             :jank (if (re-matches #"[+-]?\d+" (str s))
                     (read-string t)
                     (throw (ex-info (str "not an integer: " s) {})))
-            :cljr (BigInteger. (str t))
+            :cljr (clojure.lang.BigInteger/Parse (str t))
             :default (BigInteger. ^String (str t)))))
      (defn- bi-from [x]
        (cond
@@ -282,6 +295,38 @@
                          (throw (ex-info "ratio has no integer value" {:value x}))
                          (number? x) (BigInteger/valueOf #?(:clje x :default (long x)))
                          :else (BigInteger. (str x)))
+                  :glj (cond
+                         (instance? clojure.lang.BigInt x)
+                         (.toBigInteger ^clojure.lang.BigInt x)
+                         (instance? java.math.BigInteger x) x
+                         (instance? java.math.BigDecimal x)
+                         (.toBigInteger x)
+                         (instance? clojure.lang.Ratio x)
+                         (throw (ex-info "ratio has no integer value" {:value x}))
+                         :else (java.math.BigInteger. (str x)))
+                  :cljr (cond
+                          (instance? clojure.lang.BigInt x)
+                          (.toBigInteger ^clojure.lang.BigInt x)
+                          (instance? clojure.lang.BigInteger x) x
+                          (instance? clojure.lang.BigDecimal x)
+                          ;; inline: bi-from sits above bi* / bi-pow10 in this do,
+                          ;; and ClojureCLR resolves those names at compile time.
+                          (let [e (.Exponent ^clojure.lang.BigDecimal x)
+                                c (.Coefficient ^clojure.lang.BigDecimal x)
+                                pow10 (fn [k]
+                                        (loop [i 0 p (clojure.lang.BigInteger/Parse "1")]
+                                          (if (< i k) (recur (inc i) (*' p 10)) p)))]
+                            (if (>= e 0)
+                              (*' c (pow10 e))
+                              (let [div (pow10 (- e))
+                                    q (quot c div)
+                                    r (rem c div)]
+                                (if (zero? r) q
+                                  (throw (ex-info "Nonintegral decimal has no integer value" {:value x}))))))
+                          (instance? clojure.lang.Ratio x)
+                          (throw (ex-info "ratio has no integer value" {:value x}))
+                          (number? x) (clojure.lang.BigInteger/Parse (str (long x)))
+                          :else (bi-from (str x)))
                   :default (bi-from (str x)))))
      (defn- bi-str [a] (str a))
      (defn- bi-zero? [a] (zero? a))
@@ -290,11 +335,11 @@
      ;; basilisp's unprimed + - * are checked long ops (an exact token
      ;; past a long threw ArithmeticException: integer overflow); its
      ;; primed ops promote, exactly as on :clj.
-     (defn- bi-abs [a] (if (neg? a) #?(:clj (-' a) :lpy (-' a) :jank (-' a) :default (- a)) a))
-     (defn- bi-neg [a] #?(:clj (-' a) :lpy (-' a) :jank (-' a) :default (- a)))
-     (defn- bi+ [a b] #?(:clj (+' a b) :lpy (+' a b) :jank (+' a b) :default (+ a b)))
-     (defn- bi- [a b] #?(:clj (-' a b) :lpy (-' a b) :jank (-' a b) :default (- a b)))
-     (defn- bi* [a b] #?(:clj (*' a b) :lpy (*' a b) :jank (*' a b) :default (* a b)))
+     (defn- bi-abs [a] (if (neg? a) #?(:clj (-' a) :glj (-' a) :lpy (-' a) :jank (-' a) :cljr (-' a) :default (- a)) a))
+     (defn- bi-neg [a] #?(:clj (-' a) :glj (-' a) :lpy (-' a) :jank (-' a) :cljr (-' a) :default (- a)))
+     (defn- bi+ [a b] #?(:clj (+' a b) :glj (+' a b) :lpy (+' a b) :jank (+' a b) :cljr (+' a b) :default (+ a b)))
+     (defn- bi- [a b] #?(:clj (-' a b) :glj (-' a b) :lpy (-' a b) :jank (-' a b) :cljr (-' a b) :default (- a b)))
+     (defn- bi* [a b] #?(:clj (*' a b) :glj (*' a b) :lpy (*' a b) :jank (*' a b) :cljr (*' a b) :default (* a b)))
      ;; basilisp's quot/rem are long ops: an unscaled value past a long
      ;; threw ArithmeticException: integer overflow (numeric-tags
      ;; decimals-round-trip). Python's floordiv/mod floor; Clojure's
@@ -326,7 +371,9 @@
      (defn- bi-pow10 [k]
        #?(:jank (loop [i 0 p (bi-from 1)] (if (< i k) (recur (inc i) (bi* p (bi-from 10))) p))
           :clj (.pow (BigInteger/TEN) (int k))
+          :glj (loop [i 0 p (bi-from 1)] (if (< i k) (recur (inc i) (bi* p (bi-from 10))) p))
           :lpy (python/pow 10 k)
+          :cljr (loop [i 0 p (bi-from 1)] (if (< i k) (recur (inc i) (bi* p (bi-from 10))) p))
           :default (loop [i 0 p 1] (if (< i k) (recur (inc i) (#?(:clj *' :default *) p 10)) p))))
      (defn- bi-limbs32 [n]
        #?(:jank
@@ -409,6 +456,8 @@
 
 (defn- host-ratio? [v]
   #?(:clj (instance? clojure.lang.Ratio v)
+     :glj (instance? clojure.lang.Ratio v)
+     :cljr (instance? clojure.lang.Ratio v)
      :lpy (instance? fractions/Fraction v)
      ;; jank's (type x) is the completion's type-key string
      :jank (= "ratio" (type v))
@@ -416,12 +465,18 @@
 
 (defn- host-decimal? [v]
   #?(:clj (instance? java.math.BigDecimal v)
+     :glj (instance? java.math.BigDecimal v)
+     :cljr (instance? clojure.lang.BigDecimal v)
      :lpy (instance? decimal/Decimal v)
      :default false))
 
 (defn- host-bigint? [v]
   #?(:clj (or (instance? clojure.lang.BigInt v)
               (instance? java.math.BigInteger v))
+     :glj (or (instance? clojure.lang.BigInt v)
+              (instance? java.math.BigInteger v))
+     :cljr (or (instance? clojure.lang.BigInt v)
+               (instance? clojure.lang.BigInteger v))
      ;; jank's (type x) is the completion's type-key string
      :jank (= "big_integer" (type v))
      :default false))
@@ -444,8 +499,7 @@
   (str "#" tag " " (pr-str (str payload))))
 
 
-#?(:cljs (do
-     (deftype EveBigInt [n]
+#?(:cljs (deftype EveBigInt [n]
        IEquiv
        (-equiv [_ other]
          (cond
@@ -469,9 +523,25 @@
        IPrintWithWriter
        (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/N" (bi-str n))))
        Object
-       (toString [_] (bi-str n)))
+       (toString [_] (bi-str n))))
 
-     (deftype EveRatio [num den]
+;; clojerl: an Erlang integer is already unbounded, but 123 and 123N must
+;; stay distinct (pr-number / host-pr-number spell 123N or #eve/N "123"), as
+;; basilisp's EveBigInt keeps them; (= 5 5N) holds through equiv
+#?(:clje (host-deftype EveBigInt [n]
+           clojure.lang.IHashEq
+           (hasheq [_] (if (bi-in-long? n) (hash n) (bigint-jhash n)))
+           IPrintWithWriter
+           (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/N" (bi-str n))))
+           java.lang.Object
+           (equals [_ other]
+             (cond
+               (instance? EveBigInt other) (= n (.-n other))
+               (integer? other) (= n other)
+               :else false))
+           (toString [_] (bi-str n))))
+
+#?(:cljs (deftype EveRatio [num den]
        IEquiv
        (-equiv [_ other]
          (and (instance? EveRatio other)
@@ -487,9 +557,9 @@
        IPrintWithWriter
        (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/ratio" (str (bi-str num) "/" (bi-str den)))))
        Object
-       (toString [_] (str (bi-str num) "/" (bi-str den))))
+       (toString [_] (str (bi-str num) "/" (bi-str den)))))
 
-     (deftype EveBigDec [unscaled scale]
+#?(:cljs (deftype EveBigDec [unscaled scale]
        IEquiv
        (-equiv [_ other]
          (if (instance? EveBigDec other)
@@ -512,8 +582,7 @@
        IPrintWithWriter
        (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/M" (decimal-layout unscaled scale))))
        Object
-       (toString [_] (decimal-layout unscaled scale)))
-     ))
+       (toString [_] (decimal-layout unscaled scale))))
 
 ;; ---------------------------------------------------------------------------
 ;; EveRatio / EveBigDec — ONE definition per type (trunk consolidation,
@@ -533,7 +602,7 @@
 ;; :clj, so an unarmed :clj skip would catch it; :cljs/:clj/:lpy skip —
 ;; cljs keeps its fork above (it cannot require eve.deftype-proto.macros:
 ;; the JS codec closes a load cycle through eve.deftype.registry), the
-;; JVM family and basilisp use their host types; :clje and any other
+;; JVM family, ClojureCLR and basilisp use their host types; :clje and any other
 ;; wrapping host take :default. The :jank and :default texts are
 ;; byte-identical — reader conditionals have no OR; the :jank arm exists
 ;; only to beat the :clj skip.
@@ -585,9 +654,11 @@
              (and (bi= (nth a 0) (nth b 0)) (= (nth a 1) (nth b 1))))
            false))
        (toString [_] (decimal-layout unscaled scale))))
-   :cljs (do)
-   :clj (do)
-   :lpy (do)
+   :cljs nil
+   :clj nil
+   :glj nil
+   :lpy nil
+   :cljr nil
    :default
    (do
      (host-deftype EveRatio [num den]
@@ -656,6 +727,7 @@
 (defn- eve-bigint-type? [x]
   #?(:cljs (instance? EveBigInt x)
      :lpy (instance? EveBigInt x)
+     :clje (instance? EveBigInt x)
      :default false))
 
 (defn- eve-ratio-type? [x]
@@ -679,6 +751,12 @@
                                (or (.-bipart ^clojure.lang.BigInt x)
                                    (BigInteger/valueOf (.-lpart ^clojure.lang.BigInt x)))
                                x)
+                        :glj (if (instance? clojure.lang.BigInt x)
+                               (.toBigInteger ^clojure.lang.BigInt x)
+                               x)
+                        :cljr (if (instance? clojure.lang.BigInt x)
+                                (.toBigInteger ^clojure.lang.BigInt x)
+                                x)
                         :default x)
     :else (bi-from x)))
 
@@ -745,8 +823,11 @@
 (defn- wrap-bigint [n]
   #?(:cljs (EveBigInt. (if (bi? n) n (bi-from n)))
      :clj (clojure.core/bigint n)
+     :glj (clojure.core/bigint n)
+     :cljr (clojure.core/bigint n)
      :jank (clojure.core/bigint n)
      :lpy (if (instance? EveBigInt n) n (EveBigInt. (bi-from n)))
+     :clje (if (instance? EveBigInt n) n (EveBigInt. (bi-from n)))
      :default n))
 
 (defn bigint
@@ -757,6 +838,8 @@
   [x]
   (cond
     (bigint? x) #?(:clj (clojure.core/bigint x)
+                   :glj (clojure.core/bigint x)
+                   :cljr (clojure.core/bigint x)
                    :cljs (if (eve-bigint-type? x) x (EveBigInt. (unwrap-bi x)))
                    :default x)
     (string? x) (wrap-bigint (bi-from x))
@@ -769,6 +852,13 @@
                                     (throw (ex-info "Nonintegral decimal has no bigint value" {:value x}))))
                                 (bi* u (bi-pow10 (- s))))))
                     :clj (.toBigIntegerExact ^java.math.BigDecimal x)
+                    :glj (let [s (scale x) u (unwrap-bi (unscaled-value x))]
+                           (if (zero? s) u
+                             (if (pos? s)
+                               (let [q (bi-quot u (bi-pow10 s)) r (bi-rem u (bi-pow10 s))]
+                                 (if (bi-zero? r) q
+                                   (throw (ex-info "Nonintegral decimal has no bigint value" {:value x}))))
+                               (bi* u (bi-pow10 (- s))))))
                     :cljs (let [u (.-unscaled x) s (.-scale x)]
                             (if (zero? s) u
                               (if (pos? s)
@@ -777,6 +867,15 @@
                                     (throw (js/Error. "Nonintegral decimal has no bigint value"))))
                                 (bi* u (bi-pow10 (- s))))))
                     :lpy (python/int x)
+                    :cljr (let [e (.Exponent ^clojure.lang.BigDecimal x)
+                                c (.Coefficient ^clojure.lang.BigDecimal x)]
+                            (if (>= e 0)
+                              (bi* c (bi-pow10 e))
+                              (let [div (bi-pow10 (- e))
+                                    q (bi-quot c div)
+                                    r (bi-rem c div)]
+                                (if (bi-zero? r) q
+                                  (throw (ex-info "Nonintegral decimal has no bigint value" {:value x}))))))
                     :default (bi-from (str x))))
     (ratio? x) (throw (#?(:cljs js/Error. :default ex-info)
                        #?(:cljs "Ratio has no integer value"
@@ -801,13 +900,14 @@
     (if (bi= d (bi-from 1))
       (wrap-bigint n)
       #?(:clj (/ (clojure.core/bigint n) (clojure.core/bigint d))
+         :glj (/ (clojure.core/bigint n) (clojure.core/bigint d))
          :lpy (fractions/Fraction n d)
          :cljs (EveRatio. n d)
          :clje (EveRatio. n d)
-         ;; ClojureCLR, like the JVM, has host ratios: this namespace
-         ;; defines no EveRatio deftype for it (the deftype blocks above
-         ;; are only for hosts whose number tower lacks the type), so
-         ;; cljr takes the :clj arm's host construction.
+         ;; ClojureCLR and glojure, like the JVM, have host ratios: this
+         ;; namespace defines no EveRatio deftype for them (the deftype
+         ;; blocks above are only for hosts whose number tower lacks the
+         ;; type), so cljr and :glj take the :clj arm's host construction.
          :cljr (/ (clojure.core/bigint n) (clojure.core/bigint d))
          :default (EveRatio. n d)))))
 
@@ -854,6 +954,15 @@
        (instance? clojure.lang.BigInt x) (.toBigInteger ^clojure.lang.BigInt x)
        (instance? java.math.BigDecimal x) (.toBigIntegerExact ^java.math.BigDecimal x)
        (number? x) (java.math.BigInteger/valueOf #?(:clje x :default (long x)))
+       :else (java.math.BigInteger. (str x))))
+   :glj
+   (defn- bi->biginteger
+     "unscaled as a host integer. glojure's BigInteger is a *big.Int:
+      the string ctor works; BigInteger/valueOf does not (EvalASTMaybeHostForm)."
+     [x]
+     (cond
+       (instance? java.math.BigInteger x) x
+       (instance? clojure.lang.BigInt x) (.toBigInteger ^clojure.lang.BigInt x)
        :else (java.math.BigInteger. (str x)))))
 
 (defn- make-bigdec [unscaled scale]
@@ -862,6 +971,7 @@
   ;; normalizes a negative scale away (1E+2 came back as 100).
   #?(:jank (EveBigDec. unscaled (int scale))
      :clj (java.math.BigDecimal. (bi->biginteger unscaled) (int scale))
+     :glj (clojure.core/bigdec (str unscaled "E" (- scale)))
      :lpy (decimal/Decimal (str unscaled "E" (- scale)))
      :cljs (EveBigDec. (bi-from unscaled) (int scale))
      :clje (EveBigDec. unscaled (int scale))
@@ -876,6 +986,8 @@
   [x]
   (cond
     (host-ratio? x) #?(:clj (clojure.core/numerator x)
+                       :glj (clojure.core/numerator x)
+                       :cljr (clojure.core/numerator x)
                        :jank (clojure.core/numerator x)
                        :lpy (.-numerator x)
                        :default x)
@@ -891,6 +1003,8 @@
   [x]
   (cond
     (host-ratio? x) #?(:clj (clojure.core/denominator x)
+                       :glj (clojure.core/denominator x)
+                       :cljr (clojure.core/denominator x)
                        :jank (clojure.core/denominator x)
                        :lpy (.-denominator x)
                        :default 1)
@@ -902,6 +1016,8 @@
                      :default "denominator requires a ratio or integer")
                   #?(:default {:value x} :cljs nil)))))
 
+#?(:glj (declare glj-decimal-unscaled-scale))
+
 (defn scale
   "The scale of a decimal (digits to the right of the decimal point; may be
    negative, as in 1E+2M). Not the canonical/wire scale."
@@ -909,6 +1025,8 @@
   (cond
     (host-decimal? x) #?(:jank 0
                          :clj (.scale ^java.math.BigDecimal x)
+                         :glj (second (glj-decimal-unscaled-scale x))
+                         :cljr (- (.Exponent ^clojure.lang.BigDecimal x))
                          :lpy (- (.-exponent (.as-tuple x)))
                          :default 0)
     (eve-bigdec-type? x) (.-scale x)
@@ -924,6 +1042,8 @@
     (host-decimal? x)
     #?(:jank x
        :clj (clojure.core/bigint (.unscaledValue ^java.math.BigDecimal x))
+       :glj (clojure.core/bigint (first (glj-decimal-unscaled-scale x)))
+       :cljr (clojure.core/bigint (.Coefficient ^clojure.lang.BigDecimal x))
        :lpy (let [t (.as-tuple x)
                   mag (reduce (fn [acc d] (clojure.core/+ (* acc 10) d)) 0 (.-digits t))]
               (if (= 1 (.-sign t)) (- mag) mag))
@@ -958,12 +1078,13 @@
                    ;; basilisp: (double an EveBigInt) is float() of the
                    ;; wrapper, which is not a number; unwrap first.
                    :lpy (double (unwrap-bi x))
-                   :clje (float x)
+                   :clje (float (unwrap-bi x))
                    :default (double x))
     (js-bigint? x) #?(:cljs (js/Number x) :clje (float x) :default (double x))
     (ratio? x) (/ (as-double (numerator x)) (as-double (denominator x)))
     (decimal? x) #?(:clje (float x)
                     :clj (double x)
+                    :glj (double x)
                     :cljs (let [u (.-unscaled x) s (.-scale x)]
                             (if (zero? s) (js/Number u)
                               (/ (js/Number u) (js/Number (bi-pow10 s)))))
@@ -1357,6 +1478,35 @@
     (when (re-matches #"\d+" s)
       [s 0])))
 
+#?(:glj
+   (defn- glj-decimal-unscaled-scale
+     "Unscaled integer and scale of a glojure BigDecimal, from its
+      printed form (ToPlainString / str). *lang.BigDecimal has no
+      .scale or .unscaledValue; the string ctor keeps the original
+      text, including an E form from make-bigdec."
+     [x]
+     (let [s (str x)
+           neg? (= (first s) \-)
+           s (cond (= (first s) \-) (subs s 1)
+                   (= (first s) \+) (subs s 1)
+                   :else s)
+           e-idx (or (str/index-of s \e) (str/index-of s \E))
+           [digits frac-digits exp]
+           (if e-idx
+             (let [parts (split-decimal-significand (subs s 0 e-idx))
+                   exp (parse-exponent (subs s (inc e-idx)))]
+               (when (and parts exp)
+                 [(nth parts 0) (nth parts 1) exp]))
+             (when-let [parts (split-decimal-significand s)]
+               [(nth parts 0) (nth parts 1) 0]))]
+       (when digits
+         (let [scale (- frac-digits exp)
+               digits (or (second (re-matches #"^0+(.*)$" digits)) digits)
+               digits (if (= digits "") "0" digits)
+               u (bi-from digits)
+               u (if neg? (bi-neg u) u)]
+           [u scale])))))
+
 (defn- make-dec-from-parts [neg? digits frac-digits exp]
   (let [exp (or exp 0)
         scale (- frac-digits exp)
@@ -1561,7 +1711,11 @@
                   (reg! type-key
                         {:type-key type-key
                          :type-io {:tag tag :read read-fn :print exact-print-info}}))))]
-    #?(:cljs (when (find-ns 'eve.deftype.registry) (go!))
+    #?(:squint (doseq [[type-key tag read-fn] exact-io]
+                 (registry/register-type! type-key
+                   {:type-key type-key
+                    :type-io {:tag tag :read read-fn :print exact-print-info}}))
+       :cljs (when (find-ns 'eve.deftype.registry) (go!))
        :lpy (try (require 'eve.deftype.registry) (go!) (catch python/Exception _))
        :cljr (try (require 'eve.deftype.registry) (go!) (catch Exception _))
        :default (try (require 'eve.deftype.registry) (go!) (catch Throwable _)))))
@@ -1572,9 +1726,10 @@
   []
   (register-exact-io!)
   (let [local (into {} (map (fn [[_ tag read-fn]] [tag read-fn]) exact-io))]
-    (if-let [dr (resolve 'eve.deftype.registry/data-readers)]
-      (merge local (select-keys (dr) (keys local)))
-      local)))
+    #?(:squint (merge local (select-keys (registry/data-readers) (keys local)))
+       :default (if-let [dr (resolve 'eve.deftype.registry/data-readers)]
+                  (merge local (select-keys (dr) (keys local)))
+                  local))))
 
 
 (defn read-edn
@@ -1635,7 +1790,11 @@
   []
   (register-exact-io!)
   (when (compare-and-set! installed* false true)
-    #?(:cljs
+    ;; squint: register-exact-io! above IS the installation, as in
+    ;; eve.type-readers — the cljs arm's var-root and extend-type
+    ;; machinery has no counterpart in squint's module world.
+    #?(:squint nil
+       :cljs
        (do
          ;; (= 5 5N) in either order: keep cljs (= 1 1.0) (do not change it).
          ;; nbb/SCI cannot extend IEquiv onto number; tests use equiv.

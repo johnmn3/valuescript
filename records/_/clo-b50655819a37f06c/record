@@ -1,0 +1,8 @@
+vs-record 1
+name clo-b50655819a37f06c
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-b50655819a37f06c clo-b50655819a37f06c.wasm sha256:39afb5612aebd9a0960728df24937fc78a5294cba1dbcb0a7031d7280b42db3a 435 kind=1 cid=clo-b50655819a37f06c capc=0 argc=1 arity=65
+leaf clo-b50655819a37f06c 0 "format"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

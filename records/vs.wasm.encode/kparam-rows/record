@@ -2,21 +2,27 @@ vs-record 1
 name vs.wasm.encode/kparam-rows
 source src/vs/wasm/encode.vs
 span sha256:454dabf3e3e1d89d83ff0ce9db16f668ecba21888a4a6161e5726014acbc12ba 336
-module fn fn.wasm sha256:9fd31943f6edb36e953a6ce28bb5675f74f3ae129c496a883157c70c865074c7 864 kind=1
-module clo-572ad76c377350b7 clo-572ad76c377350b7.wasm sha256:c741e7c470432770301363cda668ea7fcb5555ee6c37881e107b7fd43b87896f 575 kind=1 cid=clo-572ad76c377350b7 capc=1 argc=1
-module clo-9a8cd6f798144138 clo-9a8cd6f798144138.wasm sha256:4c557092de92a45f67032c30d59973c29c307276750f91e41fbe2a283ca0f785 371 kind=1 cid=clo-9a8cd6f798144138 capc=0 argc=1
-leaf fn 0 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:0b633343ab0a146e63eadd3626d8a7cff77024a1603fb87381e2b0fe9e56340e 1348 kind=1
+module clo-572ad76c377350b7 clo-572ad76c377350b7.wasm sha256:b2a20f431fc774cdcadda0cd907ffe26a89b32d9a7aec544db47eec6be37a82a 581 kind=1 cid=clo-572ad76c377350b7 capc=1 argc=1
+module clo-9a8cd6f798144138 clo-9a8cd6f798144138.wasm sha256:0f57e4e2e392b47ce221d61e273b655083912eb4030dea322dbe0c11505c7063 361 kind=1 cid=clo-9a8cd6f798144138 capc=0 argc=1
+leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "greater-than"
-leaf fn 2 "vs.compiler-utils/form-nth"
+leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "\x02:-"
 leaf fn 4 "values-equal"
 leaf fn 5 "clo-572ad76c377350b7"
-leaf fn 6 "vs.compiler-utils/form-range"
-leaf fn 7 "clo-9a8cd6f798144138"
-leaf fn 8 "vs.compiler-utils/form-map"
-leaf clo-572ad76c377350b7 0 "vs.compiler-utils/form-nth"
-leaf clo-572ad76c377350b7 1 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/makeList"
+leaf fn 9 "clo-9a8cd6f798144138"
+leaf clo-572ad76c377350b7 0 "vs.form-runtime/formNth"
+leaf clo-572ad76c377350b7 1 "vs.core/rt-flist2"
 leaf clo-9a8cd6f798144138 0 "\x02:i32"
-leaf clo-9a8cd6f798144138 1 "vs.compiler-utils/dsl-list2"
+leaf clo-9a8cd6f798144138 1 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-map
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/form-range
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

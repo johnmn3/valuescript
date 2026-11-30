@@ -1,33 +1,32 @@
 == fn
 vs-pos 1 relative
-b0+11 2 5 3 14 131
-b0+17 2 5 34 5 76
-b0+21 2 5 59 5 75 vs.wasm.backend/int-form
-b0+427 2 5 34 5 76
-b0+431 2 6 17 6 56
-b0+439 2 7 17 14 130
-b0+445 2 7 48 7 113
-b0+447 2 7 70 7 101
-b0+455 2 7 48 7 113
-b0+467 2 8 31 8 111
-b0+469 2 8 68 8 110
-b0+483 2 8 31 8 111
-b0+487 2 9 31 14 129
-b0+493 2 10 45 12 146
-b0+495 2 11 59 11 144
-b0+497 2 11 81 11 122
-b0+511 2 11 123 11 143 vs.wasm.backend/int-form
-b0+912 2 11 59 11 144
-b0+916 2 12 59 12 145
-b0+918 2 12 81 12 123
-b0+932 2 12 124 12 144 vs.wasm.backend/int-form
-b0+1333 2 12 59 12 145
-b0+1337 2 10 45 12 146
-b0+1341 2 13 45 13 87
-b0+1355 2 14 45 14 128
-b0+1357 2 14 85 14 127
-b0+1371 2 14 45 14 128
-b0+1375 2 9 31 14 129
-b0+1379 2 7 17 14 130
-b0+1383 2 5 3 14 131
-b0+1387 0 0 0 0 0
+b0+11 2 5 59 5 75 vs.wasm.backend/int-form
+b0+421 2 5 34 5 76 vs.compiler-utils/dsl-list3
+b0+433 2 5 3 14 131 vs.compiler-utils/dsl-list6
+b0+435 2 6 17 6 56 vs.compiler-utils/dsl-list2
+b0+443 2 5 3 14 131 vs.compiler-utils/dsl-list6
+b0+445 2 7 70 7 101 vs.compiler-utils/dsl-list2
+b0+453 2 7 48 7 113 vs.compiler-utils/dsl-list3
+b0+471 2 7 17 14 130 vs.compiler-utils/dsl-list6
+b0+473 2 8 68 8 110 vs.compiler-utils/dsl-list4
+b0+487 2 8 31 8 111 vs.compiler-utils/dsl-list2
+b0+497 2 7 17 14 130 vs.compiler-utils/dsl-list6
+b0+499 2 11 81 11 122 vs.compiler-utils/dsl-list4
+b0+513 2 11 59 11 144 vs.compiler-utils/dsl-list3
+b0+515 2 11 123 11 143 vs.wasm.backend/int-form
+b0+920 2 11 59 11 144 vs.compiler-utils/dsl-list3
+b0+932 2 10 45 12 146 vs.compiler-utils/dsl-list3
+b0+934 2 12 81 12 123 vs.compiler-utils/dsl-list4
+b0+948 2 12 59 12 145 vs.compiler-utils/dsl-list3
+b0+950 2 12 124 12 144 vs.wasm.backend/int-form
+b0+1355 2 12 59 12 145 vs.compiler-utils/dsl-list3
+b0+1367 2 10 45 12 146 vs.compiler-utils/dsl-list3
+b0+1379 2 9 31 14 129 vs.compiler-utils/dsl-list6
+b0+1381 2 13 45 13 87 vs.compiler-utils/dsl-list4
+b0+1395 2 9 31 14 129 vs.compiler-utils/dsl-list6
+b0+1397 2 14 85 14 127 vs.compiler-utils/dsl-list4
+b0+1411 2 14 45 14 128 vs.compiler-utils/dsl-list2
+b0+1421 2 9 31 14 129 vs.compiler-utils/dsl-list6
+b0+1439 2 7 17 14 130 vs.compiler-utils/dsl-list6
+b0+1457 2 5 3 14 131 vs.compiler-utils/dsl-list6
+b0+1475 0 0 0 0 0

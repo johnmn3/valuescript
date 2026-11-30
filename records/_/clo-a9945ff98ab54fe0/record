@@ -1,0 +1,18 @@
+vs-record 1
+name clo-a9945ff98ab54fe0
+source vendor/eve/src/eve/set.cljc
+span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
+module clo-a9945ff98ab54fe0 clo-a9945ff98ab54fe0.wasm sha256:0bcf61ca62b0d844c3dd95af4108d96bf2e1b6cde9a6ff25f885b78f697f9c0f 905 kind=1 cid=clo-a9945ff98ab54fe0 capc=0 argc=1 arity=65
+leaf clo-a9945ff98ab54fe0 0 "\x02:s"
+leaf clo-a9945ff98ab54fe0 1 "vs.core/prog-h-raw-get"
+leaf clo-a9945ff98ab54fe0 2 "\x02:sio"
+leaf clo-a9945ff98ab54fe0 3 "\x02:pending"
+leaf clo-a9945ff98ab54fe0 4 "vs.core/prog-h-cell-get"
+leaf clo-a9945ff98ab54fe0 5 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf clo-a9945ff98ab54fe0 6 "lookup-value"
+leaf clo-a9945ff98ab54fe0 7 "vs.core/rt-ptab-call1"
+leaf clo-a9945ff98ab54fe0 8 "eve.set/build-batch-set"
+leaf clo-a9945ff98ab54fe0 9 "vs.core/prog-h-cell-put!"
+leaf clo-a9945ff98ab54fe0 10 "eve.core/ICounted--vs-t--count"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

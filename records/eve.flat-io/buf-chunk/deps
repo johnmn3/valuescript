@@ -1,8 +1,12 @@
+binary
+byte-array
 clojure.core/merge
-eve.flat-io/ba-copy-of
-eve.flat-io/buf-raw
+deref
+eve.encoding/arraycopy
+get
 list
 vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

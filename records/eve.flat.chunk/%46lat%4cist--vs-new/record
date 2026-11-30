@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/FlatList--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-order 1009301
-module fn fn.wasm sha256:499f9bce606c0764e2b99c92683309a950b9737d08c55341e7960f475db9c285 577 kind=1 arity=69
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+order 1000000
+module fn fn.wasm sha256:9aa85e967f6565ba341f42fbe2441ebb16f874bcec26e750de9a840bfb2e85e5 836 kind=1 arity=69
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.flat.chunk/FlatList"
 leaf fn 2 "\x02:ctx"
@@ -14,5 +14,5 @@ leaf fn 6 "vs.core/prog-h-field-cell"
 leaf fn 7 "\x02:_d"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "vs.core/rt-typed-t"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-9bf0a9b31750791b
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:3a0240eb76979d08da4f3d622ae95073f9224098757973086d5a8a4655d0c03f 10608
+module clo-9bf0a9b31750791b clo-9bf0a9b31750791b.wasm sha256:fa70c8342f21d8017205981ff4d0f5a69f5f0c5318634054182e9cf19b8a5544 505 kind=1 cid=clo-9bf0a9b31750791b capc=1 argc=1 arity=66
+leaf clo-9bf0a9b31750791b 0 "eve.deftype-proto/user-provides-protocol?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

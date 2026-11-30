@@ -1,0 +1,26 @@
+vs-record 1
+name java.lang.Math/round
+source src/java/lang/Math.vs
+span sha256:a36c737a3c26c4542a29bc0c00655412e863ea64b3b3834b34145aee71bada2e 29
+order 1000000
+module fn fn.wasm sha256:40143ac59f3a2b3ee5f8aba816ee1b0bf121c39123afcc5fc29e9c006b1828bb 2415 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "round"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "NaN?"
+leaf fn 13 "values-equal"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "greater-or-equal"
+leaf fn 16 "less-or-equal"
+leaf fn 17 "quot"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

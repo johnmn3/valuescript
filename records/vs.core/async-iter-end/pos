@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 33
-360 2 2 3 2 68
-361 2 2 58 2 66
-368 2 2 34 2 67 vs.core/async-iter-result
-409 0 0 0 0 0
+b0+11 2 2 7 2 33
+b0+23 2 2 3 2 68
+b0+24 2 2 58 2 66
+b0+28 2 2 34 2 67 vs.core/async-iter-result
+b0+52 0 0 0 0 0

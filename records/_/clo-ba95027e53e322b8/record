@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ba95027e53e322b8
+source vendor/eve/src/eve/atom.cljc
+span sha256:f79b165505f6ecc71b24b83044356264d0eab9ad05fe7d996150c8e4645e1cb4 12739
+module clo-ba95027e53e322b8 clo-ba95027e53e322b8.wasm sha256:f1b9a34df1903ab0f7dcaa0eecf2308d5891fabde1630a173ca15c0dae33dec8 490 kind=1 cid=clo-ba95027e53e322b8 capc=2 argc=0 arity=66
+leaf clo-ba95027e53e322b8 0 "nth"
+leaf clo-ba95027e53e322b8 1 "apply"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

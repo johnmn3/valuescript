@@ -12,7 +12,7 @@
 ;;  2. concurrency — with recording begun ONCE on the main thread, 2 workers place 200 distinct
 ;;     forms each; every form's record must read back. A lost swap (a put that exits on a lost CAS,
 ;;     the D1-27 class) drops records and breaks the count.
-;;     Run: vs mesh vs/test/vs/srcloc_atom_test.vs --workers 2
+;;     Run: vs run --workers 2 vs/test/vs/srcloc_atom_test.vs
 (ns srcloc-atom-test
   (:require [clojure.test :refer [deftest is testing]]
             [vs.reader :as rd]

@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/w5-idoor-node-key
+source src/vs/jit_wasm.vs
+span sha256:4c4c1e9fb1fb9e38304a9e5b7a15f04bb8979ff70830906d91cc0fcbefe6a891 33
+module fn fn.wasm sha256:16f5fee9ea56085d63cc8fe0acac5d6c4f362f1e7ca5a121e7e1d2542abce532 317 kind=1
+layout none
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

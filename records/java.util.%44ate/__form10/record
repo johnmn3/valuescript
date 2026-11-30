@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Date/__form10
 source src/java/util/Date.vs
 span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
-module meta meta.wasm sha256:e7a654dd2263b4e95b283725d3c7c3e1892d7770128f6cfac4eb8a72429956ec 2066 kind=0
+module meta meta.wasm sha256:e82bc8ac3018d7318fb920d75f5515c598dd8067363364650889ad41a576cdbc 2564 kind=0
 leaf meta 0 "java.util.Date"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -76,5 +76,5 @@ inline java.util.TimeZone/-pad
 inline java.util.TimeZone/-utc-of-local
 inline java.util.TimeZone/getDefault
 inline vs.interop/throw!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

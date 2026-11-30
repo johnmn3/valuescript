@@ -1,0 +1,25 @@
+vs-record 1
+name eve.thread.pool/terminated?
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:52d4c9a94a5a18045a863832607017e531984a36dcefdab66f5d0e2dff0546fe 39
+module meta meta.wasm sha256:b75b97371a8152b9865bdeb14db463b88a5d9f512e757ba7b03c3ca4b33f95b3 729 kind=0
+module fn fn.wasm sha256:6e76df4d9438eef54df9621946c48ec3368aa96bf09fc54c04b9ffa35b3751cd 524 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/terminated?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01terminated?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.pool/IExecutor--vs-t--terminated?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+inline eve.thread.pool/-terminated?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

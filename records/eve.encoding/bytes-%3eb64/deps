@@ -1,2 +1,9 @@
-vs.core/prog-h-def-var!
-vs.core/rt-var-of
+clojure.core/merge
+eve.encoding/run-bytes
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-b64-encode
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

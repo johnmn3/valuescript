@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/children
 source vendor/eve/src/eve/retire.cljc
 span sha256:061dd4e3a5d8c8c3a325248cb3ee5b9daadaf95588a6574e66854356995b17d0 955
-module meta meta.wasm sha256:f1ff5d26de30c86d1ce1837fab52817bf5dcc55f7c334e8354d1d00262572d88 825 kind=0
-module fn fn.wasm sha256:0875e32d78b4817ead092b8227701b0d77e0fddb7852eaba80ee2182dba0ce80 39799 kind=1 arity=67
+module meta meta.wasm sha256:06a1d546f0a21e6db0f2764a241f4316cb2ba738497d42e7f7ce3729056c8cc2 903 kind=0
+module fn fn.wasm sha256:ba7e5718b4125eecbabb915ed0640bc0a24a2598310f69c42576ba2728effa3c 38647 kind=1 arity=67
 leaf meta 0 "eve.retire/children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,11 +34,11 @@ leaf fn 8 "number?"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-bnot"
-leaf fn 13 "mmap/load-i32"
-leaf fn 14 "mmap/i32"
-leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 16 "=="
+leaf fn 12 "mmap/load-i32"
+leaf fn 13 "mmap/i32"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 15 "=="
+leaf fn 16 "vs.core/num-bnot"
 leaf fn 17 "\x02:cell"
 leaf fn 18 "eve.retire/NIL"
 leaf fn 19 "lookup-value"
@@ -60,5 +60,5 @@ inline eve.retire/inline-pointer
 inline eve.retire/slots
 inline eve.retire/trie-live
 inline eve.slab-io/read-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

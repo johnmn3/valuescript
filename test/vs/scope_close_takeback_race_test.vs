@@ -17,7 +17,7 @@
 ;; THREADS. On `vs test` the futures share one thread (lazy_atom_test.vs's note) and run in turn, so this file passes there
 ;; trivially and only checks the shapes compute. The race needs real workers — run it on the mesh, as
 ;; scope_threads_test.vs is run:
-;;   vs mesh vs/test/vs/scope_close_takeback_race_test.vs --workers 4
+;;   vs run --workers 4 vs/test/vs/scope_close_takeback_race_test.vs
 ;; Two tasks bind quiet boxes in lets and keep what each let answers; two tasks run tight loops whose every recur ends in
 ;; the r.cf leg's advancing flush (pg_num_quiet's note: "r.cf … then the advancing flush (tally_flush …)"). A box freed
 ;; inside the window is handed out again by its owner's next allocation, so a kept answer reads another number (or its

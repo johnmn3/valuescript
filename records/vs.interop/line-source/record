@@ -1,0 +1,19 @@
+vs-record 1
+name vs.interop/line-source
+source src/vs/interop.vs
+span sha256:4a3b5b4f35ac768eac8e077b23acef1b4caa55a05ba98699d5fd12277dd6cd54 349
+order 1000000
+module fn fn.wasm sha256:9db91bf8b682b57f93177f88e3495f7945bddb6df578ff6c2928d3433e97652d 1164 kind=1 arity=65
+leaf fn 0 "vs.core/rt-stream?"
+leaf fn 1 "vs.core/prog-h-lines-source"
+leaf fn 2 "map?"
+leaf fn 3 "java.io.BufferedReader"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "get"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x02:st"
+leaf fn 8 "vs.core/-atom?"
+leaf fn 9 "deref"
+leaf fn 10 "vs.interop/line-seq"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

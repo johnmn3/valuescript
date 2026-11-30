@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/f1-step-kind-x
+source src/vs/analyzer.vs
+span sha256:ed937ba1fe8c463cb439b66355bac0a22002efb5b5bb4401ef4d586256f0a743 681
+module fn fn.wasm sha256:e668833d08ee4ffb36f19259ae54b519bbdd83af89a35aeaa99b687c597d8c5e 1797 kind=1
+leaf fn 0 "vs.analyzer/f1-step-kind"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "js-nth"
+leaf fn 4 ""
+leaf fn 5 "take-while"
+leaf fn 6 "take"
+leaf fn 7 "take-nth"
+leaf fn 8 "map-indexed"
+leaf fn 9 "mapcat"
+leaf fn 10 "vs.analyzer/f1-core-head?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

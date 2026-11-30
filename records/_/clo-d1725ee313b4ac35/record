@@ -1,0 +1,24 @@
+vs-record 1
+name clo-d1725ee313b4ac35
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
+module clo-d1725ee313b4ac35 clo-d1725ee313b4ac35.wasm sha256:21f464a613fc380147e4959120a783cb86ad38622d2f758329b24550fbd84648 1430 kind=1 cid=clo-d1725ee313b4ac35 capc=0 argc=1 arity=65
+leaf clo-d1725ee313b4ac35 0 "\x02:vs-lay--1333778344"
+leaf clo-d1725ee313b4ac35 1 "vs.core/rt-slot-ref"
+leaf clo-d1725ee313b4ac35 2 "\x02:parent"
+leaf clo-d1725ee313b4ac35 3 "vs.core/rt-field"
+leaf clo-d1725ee313b4ac35 4 "identity"
+leaf clo-d1725ee313b4ac35 5 "\x02:idx"
+leaf clo-d1725ee313b4ac35 6 "clo-ec78864dfdcfbb5f"
+leaf clo-d1725ee313b4ac35 7 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf clo-d1725ee313b4ac35 8 "lookup-value"
+leaf clo-d1725ee313b4ac35 9 "vs.core/rt-ptab-call1"
+leaf clo-d1725ee313b4ac35 10 "eve.core/ISeqable--vs-t--seq"
+leaf clo-d1725ee313b4ac35 11 "seq?"
+leaf clo-d1725ee313b4ac35 12 "eve.core/host-seq"
+leaf clo-d1725ee313b4ac35 13 "first"
+leaf clo-d1725ee313b4ac35 14 "\x02:field-keys"
+leaf clo-d1725ee313b4ac35 15 "get"
+leaf clo-d1725ee313b4ac35 16 "map"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

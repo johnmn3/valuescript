@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/alloc-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:a66f851e138bcd51e9e41fe619f55dd4d5960cbeadcddd06ddca8653bc77c939 175
-module meta meta.wasm sha256:44d138bac58c36df4c3d9455a88e88a278d2e9ccdb40ad299d1ddefd938f601d 695 kind=0
-module fn fn.wasm sha256:bab40631fb330ed1cde4e38a4c057b317439386db307a5a004091125056caae4 5178 kind=1 arity=65
+module meta meta.wasm sha256:f29ee05ea13c0e24ceee38e62726082cec0777172ea451c1edf1030eb88f629b 774 kind=0
+module fn fn.wasm sha256:d89f5b9d34148bdb44e2e3550891696ded4e2e5671fca2ff8a893bd920e8b018 5123 kind=1 arity=65
 leaf meta 0 "eve.vec/alloc-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 19 "vs.core/num-inc"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

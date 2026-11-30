@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3dd9b41a5646576f
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:cf60de7043d9d836f3c2729ae09fb57277e067a4c09531f94a3dc5498288e8a1 107
+module clo-3dd9b41a5646576f clo-3dd9b41a5646576f.wasm sha256:f54312f1102cc38bbd863c304026cd47aabe033f3082e9e0a9858560a9a8fdbb 538 kind=1 cid=clo-3dd9b41a5646576f capc=2 argc=1 arity=67
+leaf clo-3dd9b41a5646576f 0 "-schedule"
+leaf clo-3dd9b41a5646576f 1 "get"
+leaf clo-3dd9b41a5646576f 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-89ed6235c6506ec8
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:8775b42231fb956041dbfe083ac62407e2c6a6d94264ef3d5af1fe5d50bdce45 273
+module clo-89ed6235c6506ec8 clo-89ed6235c6506ec8.wasm sha256:d2d89a846d16003ff4e7e1beb6e4498d001d8c28e117bb57b3a891fd4b68fc65 453 kind=1 cid=clo-89ed6235c6506ec8 capc=0 argc=1 arity=65
+leaf clo-89ed6235c6506ec8 0 "key"
+leaf clo-89ed6235c6506ec8 1 "val"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -7,6 +7,7 @@ concat
 contains?
 filter
 get
+hash-set
 list
 mapcat
 mapv

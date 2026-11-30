@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/parse-typetab
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:96dea9ab2d353a495284f293bc972955208ecf2e9f7d7b2f052134c32c3d9b13 845
-module meta meta.wasm sha256:bfe7ba8d17931e4e3b86e732b6e76bc4110fab24f2ad425caf77c69e57389019 807 kind=0
-module fn fn.wasm sha256:1e173bd4aac099376eb0218c45999bf5542a60651f510ca07b049d29c463c360 4956 kind=1 arity=66
+module meta meta.wasm sha256:b6022fd9fd76f343bda7daf9b3d25c5fe62aff31c33247aa079878d1936d2f5f 885 kind=0
+module fn fn.wasm sha256:601e34d4dc004040fe695caa7622607149e870eb74e1a358a62cbe430684ff7c 22879 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/parse-typetab"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,28 +24,45 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "eve.flat-io/varint"
-leaf fn 2 "nth"
-leaf fn 3 "=="
-leaf fn 4 "eve.flat-io/utf8"
+leaf fn 1 "binary-ubyte"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-inc"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "eve.flat-io/i64"
-leaf fn 7 "vs.core/num-long"
-leaf fn 8 "vs.core/num-int"
-leaf fn 9 "aget"
-leaf fn 10 "vs.core/num-ulong"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "\x02:prim"
-leaf fn 14 "\x02:ref"
-leaf fn 15 "\x02:ser"
-leaf fn 16 "identity"
-leaf fn 17 "\x02:class"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "conj"
-leaf fn 20 "\x02:key"
-leaf fn 21 "\x02:fp"
-leaf fn 22 "\x02:fields"
+leaf fn 6 "nth"
+leaf fn 7 "=="
+leaf fn 8 "byte-array"
+leaf fn 9 "vs.core/num-ubyte"
+leaf fn 10 "vs.core/rt-store!"
+leaf fn 11 "vs.core/rt-acc-set"
+leaf fn 12 "aset"
+leaf fn 13 "eve.encoding/-cell"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "eve.encoding/CELL_BYTES"
+leaf fn 17 "mmap/reserve!"
+leaf fn 18 "reset!"
+leaf fn 19 "vs.core/rt-scope-open-mark"
+leaf fn 20 "vs.core/num-double"
+leaf fn 21 "aget"
+leaf fn 22 "mmap/u8!"
+leaf fn 23 "mmap/bytes"
+leaf fn 24 "vs.core/num-int"
+leaf fn 25 "vs.core/num-equals"
+leaf fn 26 "\x02:prim"
+leaf fn 27 "\x02:ref"
+leaf fn 28 "\x02:ser"
+leaf fn 29 "identity"
+leaf fn 30 "\x02:class"
+leaf fn 31 "vs.core/rt-kvmap-own"
+leaf fn 32 "conj"
+leaf fn 33 "\x02:key"
+leaf fn 34 "\x02:fp"
+leaf fn 35 "\x02:fields"
+leaf fn 36 "vs.core/num-long"
+inline eve.flat-io/i64
 inline eve.flat-io/u8
+inline eve.flat-io/utf8
+inline eve.flat-io/varint
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

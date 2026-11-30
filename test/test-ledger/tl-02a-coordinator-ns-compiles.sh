@@ -17,7 +17,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
 cat > "$tmp/probe.vs" <<'EOF'
-(ns tl-02a-probe (:require [vs.net.coordinator :as c]))
+(ns tl-02a-probe (:require [vs.net.wire :as c]))
 (println (some? c/createAtom))
 EOF
 

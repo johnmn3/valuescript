@@ -5,7 +5,7 @@ b0+373 2 1 24 1 87
 b0+375 2 1 49 1 57
 b0+381 2 1 45 1 86
 b0+383 2 1 71 1 78
-b0+395 2 0 21 0 70 vs.wasm.encode/fnth
+b0+395 2 1 63 1 79 vs.wasm.encode/fnth
 b0+452 2 1 58 1 80 vs.wasm.encode/kwv
 b0+552 2 1 45 1 86
 b0+556 0 0 0 0 0

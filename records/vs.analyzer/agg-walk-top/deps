@@ -25,6 +25,6 @@ vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
 vs.macros/agg-walk-form
 vs.macros/defn-core
-vs.reader-host/sym

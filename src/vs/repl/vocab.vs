@@ -1437,7 +1437,7 @@
 
 (def coll-methods #{"count" "get" "nth"})
 
-(def js-aliases {"fetch" "vs.fetch/fetch"})
+(def js-aliases {"fetch" "vs.http/fetch"})
 
 (def arglists
   {"*" "([] [x] [x y] [x y & more])"

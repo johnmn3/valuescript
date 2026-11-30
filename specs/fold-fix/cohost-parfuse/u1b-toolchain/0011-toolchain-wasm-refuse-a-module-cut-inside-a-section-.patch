@@ -1,0 +1,62 @@
+From e5e2220e457f3ab819edbc6f015952d0e1b60c21 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 27 Nov 2026 12:35:20 +0000
+Subject: [PATCH 11/11] toolchain/wasm: refuse a module cut inside a section's
+ size; the refusal test spells a wrong magic
+
+read-sections read a section's size LEB past the module's end when the module stopped after the id byte,
+and threw with no message instead of 'section sizes overrun the module'. toolchain_wasm_test's 'not a wasm
+module' case built (str "\u0000asm" version "x"): it passed only while "\u0000" read as two bytes;
+with a one-byte NUL the magic is right and the cut module reached that read. The case now writes a wrong
+magic byte (0x02, not 0x01, which str drops at a string's head), and a new case pins the cut module.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018km5WuEFEJLfce8ejgR1wK
+---
+ src/vs/toolchain/wasm.vs       | 11 +++++++++--
+ test/vs/toolchain_wasm_test.vs |  3 ++-
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/src/vs/toolchain/wasm.vs b/src/vs/toolchain/wasm.vs
+index 8b3ede3c46..c868923985 100644
+--- a/src/vs/toolchain/wasm.vs
++++ b/src/vs/toolchain/wasm.vs
+@@ -173,12 +173,19 @@
+        (= (.charCodeAt s 0) 0) (= (.charCodeAt s 1) 0x61) (= (.charCodeAt s 2) 0x73) (= (.charCodeAt s 3) 0x6d)
+        (= (.charCodeAt s 4) 1) (= (.charCodeAt s 5) 0) (= (.charCodeAt s 6) 0) (= (.charCodeAt s 7) 0)))
+ 
++(defn- leb-end-within
++  "the offset after the LEB128 at p, or nil when it does not end before n"
++  [s p n]
++  (loop [p p] (cond (>= p n) nil (< (.charCodeAt s p) 128) (+ p 1) :else (recur (+ p 1)))))
++
+ (defn- read-sections [s]
++  ;; a section's size LEB must end inside the module: MEASURED before (2026-11-27), a module cut after a section's id
++  ;; byte read past its last byte and threw with no message instead of this refusal
+   (let [n (count s)]
+     (loop [p 8 out []]
+       (if (< p n)
+-        (let [q (leb-end s (+ p 1)) e (+ q (uleb s (+ p 1)))]
+-          (if (> e n)
++        (let [q (leb-end-within s (+ p 1) n) e (when q (+ q (uleb s (+ p 1))))]
++          (if (or (nil? e) (> e n))
+             (refuse "section sizes overrun the module" {:section (count out) :at p})
+             (recur e (conj out [(.charCodeAt s p) q e p]))))
+         out))))
+diff --git a/test/vs/toolchain_wasm_test.vs b/test/vs/toolchain_wasm_test.vs
+index 2e6d34d834..e01ceaa8a2 100644
+--- a/test/vs/toolchain_wasm_test.vs
++++ b/test/vs/toolchain_wasm_test.vs
+@@ -115,7 +115,8 @@
+ (deftest refusals
+   (let [s (fixture "tiny.wasm")]
+     (is (= "not a wasm module" (refusal "")))
+-    (is (= "not a wasm module" (refusal (str "\u0000asm" (subs s 4 8) "x"))))
++    (is (= "not a wasm module" (refusal (str "\u0002asm" (subs s 4)))) "a wrong magic byte")
++    (is (= "section sizes overrun the module" (refusal (str (subs s 0 8) "\u0001"))) "cut after a section's id")
+     (is (= "not a wasm module" (refusal (str (subs s 0 4) "\u0002" (subs s 5)))))
+     (is (= "section sizes overrun the module" (refusal (subs s 0 100))))
+     (is (= "section sizes overrun the module" (refusal (subs s 0 (- (count s) 1)))))))
+-- 
+2.43.0
+

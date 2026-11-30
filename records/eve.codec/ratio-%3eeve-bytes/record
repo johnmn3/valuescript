@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/ratio->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ccbb7f4f778c5a586b7ce722a48046ca870decbf828501da51c91f776eaa2d41 313
-module meta meta.wasm sha256:c3ed2d7fbf84f6324072b1fdf86452ba7854097e1818937f73879b92ad805d8e 821 kind=0
-module fn fn.wasm sha256:12c6e7adf57c7fde5872bf760bd778dbc4f46fb3b5e7d11e7373c72190c6f9b8 3409 kind=1 arity=65
+module meta meta.wasm sha256:a9fa7dc3e0fc2e843e209c3447eff5bb23f2f493e19b97ce2e830f4410fc4e15 899 kind=0
+module fn fn.wasm sha256:cc429290772cef3b9c81fe91cbf68f3a57a3438d72cf11a8b53bae5dc1cb2d22 3581 kind=1 arity=65
 leaf meta 0 "eve.codec/ratio->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ inline eve.codec/tagged
 inline eve.encoding/integer->twos
 inline eve.encoding/ratio-parts
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,29 @@
+vs-record 1
+name vs.base.region/extend-file!
+source src/vs/base/region.vs
+span sha256:e86453c440e9a629603e83f682f1df67850b5a83e3c701cccdc855bbe4440e3b 251
+order 1000000
+module fn fn.wasm sha256:dbdfef5b2421870cf366e7bcbbf9f0427cc15659a889bfa470eba49c8dc78f71 1409 kind=1 arity=66
+leaf fn 0 "\x02:len"
+leaf fn 1 "get"
+leaf fn 2 "vs.mmap: "
+leaf fn 3 "\x02:path"
+leaf fn 4 " must reach "
+leaf fn 5 " B, past its "
+leaf fn 6 " B window"
+leaf fn 7 "str"
+leaf fn 8 "\x02:w"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.base.region/OP_EXTEND"
+leaf fn 13 "lookup-value"
+leaf fn 14 "\x02:addr"
+leaf fn 15 "vs.base.region/request!"
+leaf fn 16 "number?"
+leaf fn 17 "less-than"
+leaf fn 18 "cannot extend "
+leaf fn 19 ": errno "
+leaf fn 20 "\x02:errno"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

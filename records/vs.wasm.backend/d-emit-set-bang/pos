@@ -1,44 +1,42 @@
 == fn
 vs-pos 1 relative
-b0+11 2 5 12 5 22 vs.wasm.backend/cx-mb
-b0+21 2 5 3 20 88
-b0+23 2 6 16 6 44
-b0+47 2 5 3 20 88
-b0+49 2 7 13 7 38
-b0+73 2 5 3 20 88
-b0+75 2 8 12 8 35
-b0+123 2 8 9 8 47
-b0+217 2 8 5 20 87
-b0+219 2 9 18 9 43
-b0+225 2 -6 37 -6 47
-b0+227 2 10 13 10 23
-b0+261 2 10 9 13 111
-b0+263 2 11 11 11 81 vs.wasm.backend/gap!
-b0+715 2 10 9 13 111
-b0+716 2 12 20 12 44
-b0+724 2 12 11 13 110
-b0+726 2 13 22 13 105
-b0+728 2 13 52 13 63 vs.wasm.backend/lsym
-b0+744 2 13 78 13 103 vs.wasm.backend/d-emit-as
-b0+864 2 13 64 13 104
-b0+868 2 13 22 13 105
-b0+872 2 13 13 13 109
-b0+878 2 10 9 13 111
-b0+879 2 8 5 20 87
-b0+880 2 -2 15 -2 36
-b0+886 2 -1 21 -1 88 vs.wasm.backend/gap!
-b0+888 2 -6 15 -6 48 and
-b0+972 2 14 41 14 64
-b0+1020 2 14 38 14 76
-b0+1034 2 -6 15 -6 48 and
-b0+1120 2 14 80 14 107
+b0+15 2 5 12 5 22 vs.wasm.backend/cx-mb
+b0+25 2 5 3 20 88
+b0+27 2 6 16 6 44 vs.jit-wasm/ir-set-bang-target
+b0+35 2 5 3 20 88
+b0+37 2 7 13 7 38 vs.jit-wasm/ir-set-bang-val
+b0+45 2 5 3 20 88
+b0+47 2 8 12 8 35
+b0+95 2 8 9 8 47
+b0+189 2 8 5 20 87
+b0+191 2 9 18 9 43 vs.jit-wasm/ir-local-slot
+b0+199 2 9 7 13 112
+b0+201 2 10 13 10 23
+b0+235 2 10 9 13 111
+b0+237 2 11 11 11 81 vs.wasm.backend/gap!
+b0+689 2 10 9 13 111
+b0+690 2 12 20 12 44
+b0+698 2 12 11 13 110
+b0+700 2 13 52 13 63 vs.wasm.backend/lsym
+b0+716 2 13 22 13 105 vs.compiler-utils/dsl-list3
+b0+718 2 13 78 13 103 vs.wasm.backend/d-emit-as
+b0+842 2 13 64 13 104 vs.compiler-utils/pair-form
+b0+854 2 13 22 13 105 vs.compiler-utils/dsl-list3
+b0+866 2 13 13 13 109 vs.compiler-utils/pair
+b0+876 2 10 9 13 111
+b0+877 2 8 5 20 87
+b0+878 2 14 16 14 37
+b0+884 2 14 11 14 111 and
+b0+970 2 14 41 14 64
+b0+1018 2 14 38 14 76
+b0+1032 2 14 11 14 111 and
+b0+1118 2 14 80 14 107 vs.jit-wasm/ir-interop-kind
 b0+1126 2 14 77 14 110
-b0+1134 2 -6 15 -6 48 and
-b0+1142 2 -1 21 -1 88 vs.wasm.backend/gap!
+b0+1134 2 14 11 14 111 and
 b0+1222 2 14 7 20 86
 b0+1224 2 15 20 15 39
 b0+1230 2 15 9 19 60
-b0+1232 2 -11 16 -11 41
+b0+1232 2 15 45 15 80
 b0+1238 2 15 9 19 60
 b0+1240 2 16 19 16 29
 b0+1250 2 16 15 16 41 or
@@ -47,18 +45,18 @@ b0+1349 2 16 15 16 41 or
 b0+1430 2 16 11 19 59
 b0+1432 2 17 13 17 95 vs.wasm.backend/gap!
 b0+1884 2 16 11 19 59
-b0+1885 2 18 70 18 99
-b0+1891 2 18 51 18 104 vs.wasm.backend/d-host-operand
-b0+1907 2 18 37 18 138
-b0+1909 2 18 110 18 137 vs.wasm.backend/d-host-operand
-b0+1923 2 18 37 18 138
-b0+1927 2 18 22 19 47 vs.wasm.backend/dcall-form
-b0+1929 2 19 31 19 46
-b0+1933 2 18 22 19 47 vs.wasm.backend/dcall-form
-b0+1959 2 18 13 19 58
-b0+1969 2 16 11 19 59
-b0+1970 2 14 7 20 86
-b0+1971 2 20 9 20 85 vs.wasm.backend/gap!
-b0+2423 2 14 7 20 86
-b0+2424 2 8 5 20 87
-b0+2425 0 0 0 0 0
+b0+1885 2 18 70 18 99 vs.jit-wasm/ir-interop-target
+b0+1893 2 18 51 18 104 vs.wasm.backend/d-host-operand
+b0+1909 2 18 37 18 138 vs.compiler-utils/dsl-list3
+b0+1911 2 18 110 18 137 vs.wasm.backend/d-host-operand
+b0+1925 2 18 37 18 138 vs.compiler-utils/dsl-list3
+b0+1937 2 18 22 19 47 vs.wasm.backend/dcall-form
+b0+1939 2 19 31 19 46
+b0+1943 2 18 22 19 47 vs.wasm.backend/dcall-form
+b0+2184 2 18 13 19 58 vs.compiler-utils/pair
+b0+2202 2 16 11 19 59
+b0+2203 2 14 7 20 86
+b0+2204 2 20 9 20 85 vs.wasm.backend/gap!
+b0+2656 2 14 7 20 86
+b0+2657 2 8 5 20 87
+b0+2658 0 0 0 0 0

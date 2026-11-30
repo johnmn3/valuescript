@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/u32
 source vendor/eve/src/eve/retire.cljc
 span sha256:cbc370a937b48392a5778e72e3cbd7b6e9e1b36480376acf4a856ffee82f2a2c 41
-module meta meta.wasm sha256:6d38aa5b78b2b9a65d3c89cb67ce42a849a9576b11c05b786271102c62483238 626 kind=0
-module fn fn.wasm sha256:3162a62d0894a50d39c495e9bdde54934ea8486c3c20e878fb7df77ec9e86b4f 596 kind=1 arity=65
+module meta meta.wasm sha256:9e34d42b8eff08428d6a2c3c817fadfc018d8c4cf140ff4476ba74084318d207 705 kind=0
+module fn fn.wasm sha256:54544b025f5a5b3cdadee68b3c728ad36bec83b9b33a374d6df794d205b62d84 694 kind=1 arity=65
 leaf meta 0 "eve.retire/u32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,4 +20,4 @@ leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

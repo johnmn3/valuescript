@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-cap-raw!
 source src/vs/analyzer.vs
 span sha256:fd3dc19e77fbc0715bb653cfa127221f6ad3cf0fe2665ddd5e67b3c4c011b77b 472
-module fn fn.wasm sha256:fda2296d30a19e0f4fd4a539d98d49658838ba388d6db6a34f09b134aaad33c6 1872 kind=1
+module fn fn.wasm sha256:2d33123a73f6b6499819ab00795a1dfb8ad56f8d8f1f78198cd2ace1672f12f6 1920 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "__f6cap"
 leaf fn 2 "str"
@@ -28,4 +28,4 @@ inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-pushv
 inline vs.analyzer/f6-direct-sym
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/encode-key
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:c9625b1cb31b48ca76c1691dc71e4278f5558cb6abb55535b4a2ca746e0f11b7 186
-module meta meta.wasm sha256:b364ec43b22ba69b866461bb56fb68710fbe957614f8cae374fc0090f430e71b 825 kind=0
-module fn fn.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 arity=65
+module meta meta.wasm sha256:78c6bf3c4fac24c0d50b483d67540370232c4846c4d51f37f1dd7fb743bbfe59 903 kind=0
+module fn fn.wasm sha256:04f7de6547e886fca9dd7624f071d47c88b6b96a2112a6fc45de14aabfed250f 455 kind=1 arity=65
 leaf meta 0 "eve.codec/encode-key"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,5 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value->eve-bytes"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,29 +2,8 @@ vs-record 1
 name clojure.lang.Var/-tag
 source src/clojure/lang/Var.vs
 span sha256:50d68fa2afb1b516076c28eb34e3d97f64120f944cdaef1fc4c832b7c517abbc 430
-order 1007152
-module fn fn.wasm sha256:c8c30d54b43309916363e599f6bff6bc080dcc553b91b4448f6f994d2fa8a66c 2183 kind=1 arity=65
-module clo-d2717cea44e6680d clo-d2717cea44e6680d.wasm sha256:8b503e10d0d7e50188c8f7e5f955e1b6aaebd6bc3bf085a8ad8a8eab75cefbd3 380 kind=1 cid=clo-d2717cea44e6680d capc=0 argc=1 arity=65
-module clo-995cf089c07305f3 clo-995cf089c07305f3.wasm sha256:cadfa523f288fe27d8f6f5b64a981533ba758b174f10bb0fab035dd87091d1e1 415 kind=1 cid=clo-995cf089c07305f3 capc=0 argc=1 arity=65
-module clo-d057f08334955336 clo-d057f08334955336.wasm sha256:5b97a538cec7ab3cb5d9d84568de32707cca85aa335d1dff9fc557b5c907f0e0 337 kind=1 cid=clo-d057f08334955336 capc=0 argc=1 arity=65
-module clo-6b920bb1ee76b74c clo-6b920bb1ee76b74c.wasm sha256:246959868b9b32e661c48db7bd7667aa841f3e2179b13589c3cf30faa4ccaacd 355 kind=1 cid=clo-6b920bb1ee76b74c capc=0 argc=1 arity=65
-module clo-7a0b770ffa06308f clo-7a0b770ffa06308f.wasm sha256:349de7cdbbf4c114903eb8fa5a1adee601cf214eb80dc9ddec7799d5116202e7 358 kind=1 cid=clo-7a0b770ffa06308f capc=0 argc=1 arity=65
-module clo-e9ec283f9cff2c44 clo-e9ec283f9cff2c44.wasm sha256:5c424b03ab2351109ae2431e49cbaaabb737a3d591ee5a2c31de7c60b154624b 383 kind=1 cid=clo-e9ec283f9cff2c44 capc=0 argc=1 arity=65
-module clo-53654e693ab462ef clo-53654e693ab462ef.wasm sha256:e99128413f3c02e83b5a5869bd38bac36377c2cf0e49609c46c7aac3bc6f0b33 367 kind=1 cid=clo-53654e693ab462ef capc=0 argc=2 arity=66
-module clo-204f72aaf67e3077 clo-204f72aaf67e3077.wasm sha256:508cdd4bf498e8729dcd3db4d5a6c3960fa8b5a5b7465f1ffd1c0f07d6b592d0 460 kind=1 cid=clo-204f72aaf67e3077 capc=0 argc=1 arity=65
-module clo-fd586f1bcdb9d636 clo-fd586f1bcdb9d636.wasm sha256:3c870f946e0595f048f714536a96c0782812904374950f8f84560a8c34e613af 338 kind=1 cid=clo-fd586f1bcdb9d636 capc=0 argc=1 arity=65
-module clo-23f78df7b3bf3080 clo-23f78df7b3bf3080.wasm sha256:2e5bad49f08fd83ea239a47946933eac4b3dd31d3e0a8946fdc8b3cd9719d011 350 kind=1 cid=clo-23f78df7b3bf3080 capc=0 argc=1 arity=65
-module clo-dabd92868dd920a7 clo-dabd92868dd920a7.wasm sha256:748ac00afd58a704133dbdd611f060a5381f544e607528819ccfa4c8c47aaec0 2183 kind=1 cid=clo-dabd92868dd920a7 capc=0 argc=1 arity=65
-module clo-4bff4458b43b9adb clo-4bff4458b43b9adb.wasm sha256:67e8bc20a474b433bc66d652f33d9fe9b66f18c104a8b6fdb1ef963ac8a71043 376 kind=1 cid=clo-4bff4458b43b9adb capc=0 argc=2 arity=66
-module clo-a7e8d7ad21c28ee0 clo-a7e8d7ad21c28ee0.wasm sha256:39c1b3e92b0361e2b16877681b697727496cc0f7b632a20768a7551b55f923c2 365 kind=1 cid=clo-a7e8d7ad21c28ee0 capc=0 argc=3 arity=67
-module clo-0b582612f6fcb903 clo-0b582612f6fcb903.wasm sha256:66a17ddfe8a5b8aa966e72bf1695eeab8c20174d4038003b3158c3f2b9c43f76 362 kind=1 cid=clo-0b582612f6fcb903 capc=0 argc=1 arity=65
-module clo-eeabe0294993f077 clo-eeabe0294993f077.wasm sha256:f2a43c3aa71fab5f0a6ab5e219428e11155b23591e248e109425a0cc0e7bb197 356 kind=1 cid=clo-eeabe0294993f077 capc=0 argc=1 arity=65
-module clo-cc8a7dec5cc8911c clo-cc8a7dec5cc8911c.wasm sha256:f1bd3fe42f3485e83846354a98f885c028f67ef485cf55e05040da3219d025ff 352 kind=1 cid=clo-cc8a7dec5cc8911c capc=0 argc=1 arity=65
-module clo-f27cb3938ca869c5 clo-f27cb3938ca869c5.wasm sha256:24605cecc1824a260567d35945b08eaf4dfa92e542a784f19326816fd0597f0c 353 kind=1 cid=clo-f27cb3938ca869c5 capc=0 argc=1 arity=65
-module clo-36d980a27a7c3ea4 clo-36d980a27a7c3ea4.wasm sha256:7d62c69e62f21b1afb4154c5e86ea93c5c9abfadf8fb266646d00c0c40a332ae 340 kind=1 cid=clo-36d980a27a7c3ea4 capc=0 argc=2 arity=66
-module clo-d0ae93ec91bd8364 clo-d0ae93ec91bd8364.wasm sha256:ec6cd1be92df779b762cc25b51038d8f40f59db0400583145955fd10b113db3b 570 kind=1 cid=clo-d0ae93ec91bd8364 capc=0 argc=1 arity=65
-module clo-79ababdd0038fc1c clo-79ababdd0038fc1c.wasm sha256:7f8ad5c1c09f44e5d680f61f62c6c9d64d686b793adea7630b139ce1380f9986 350 kind=1 cid=clo-79ababdd0038fc1c capc=0 argc=1 arity=65
-module clo-45126cc8ce7ba615 clo-45126cc8ce7ba615.wasm sha256:7aa0d9467937ccf16442297849535d21bb01c1c9f926401ee4273eec8def796f 334 kind=1 cid=clo-45126cc8ce7ba615 capc=0 argc=1 arity=65
+order 1000000
+module fn fn.wasm sha256:e13d1daee55cd7921282110e629a7df5b17d0f87d1129e05817329c483a9db6b 2281 kind=1 arity=65
 leaf fn 0 "meta"
 leaf fn 1 "\x02:tag"
 leaf fn 2 "get"
@@ -42,52 +21,5 @@ leaf fn 13 "\x02:vs-type"
 leaf fn 14 "java.lang.Class"
 leaf fn 15 "\x02:name"
 leaf fn 16 "vs.core/rt-kvmap-own"
-leaf clo-d2717cea44e6680d 0 "meta"
-leaf clo-d2717cea44e6680d 1 "\x02:macro"
-leaf clo-d2717cea44e6680d 2 "get"
-leaf clo-d2717cea44e6680d 3 "boolean"
-leaf clo-995cf089c07305f3 0 "assoc"
-leaf clo-995cf089c07305f3 1 "lookup-value"
-leaf clo-995cf089c07305f3 2 "\x02:macro"
-leaf clo-995cf089c07305f3 3 "alter-meta!"
-leaf clo-d057f08334955336 0 "bound?"
-leaf clo-6b920bb1ee76b74c 0 "vs.core/prog-h-has-root?"
-leaf clo-7a0b770ffa06308f 0 "vs.core/prog-h-var-dynamic?"
-leaf clo-e9ec283f9cff2c44 0 "vs.core/prog-h-var-set-dynamic!"
-leaf clo-53654e693ab462ef 0 "vs.core/prog-h-var-set-dynamic!"
-leaf clo-204f72aaf67e3077 0 "meta"
-leaf clo-204f72aaf67e3077 1 "\x02:private"
-leaf clo-204f72aaf67e3077 2 "get"
-leaf clo-fd586f1bcdb9d636 0 "var-get"
-leaf clo-23f78df7b3bf3080 0 "vs.core/rt-var-root"
-leaf clo-dabd92868dd920a7 0 "meta"
-leaf clo-dabd92868dd920a7 1 "\x02:tag"
-leaf clo-dabd92868dd920a7 2 "get"
-leaf clo-dabd92868dd920a7 3 "symbol?"
-leaf clo-dabd92868dd920a7 4 "str"
-leaf clo-dabd92868dd920a7 5 "java.lang."
-leaf clo-dabd92868dd920a7 6 "vs.interop/-builtin"
-leaf clo-dabd92868dd920a7 7 "lookup-value"
-leaf clo-dabd92868dd920a7 8 "deref"
-leaf clo-dabd92868dd920a7 9 "vs.interop/-read-builtin"
-leaf clo-dabd92868dd920a7 10 "reset!"
-leaf clo-dabd92868dd920a7 11 "vs.interop/registry"
-leaf clo-dabd92868dd920a7 12 "merge"
-leaf clo-dabd92868dd920a7 13 "\x02:vs-type"
-leaf clo-dabd92868dd920a7 14 "java.lang.Class"
-leaf clo-dabd92868dd920a7 15 "\x02:name"
-leaf clo-dabd92868dd920a7 16 "vs.core/rt-kvmap-own"
-leaf clo-4bff4458b43b9adb 0 "vs.core/prog-h-var-root!"
-leaf clo-a7e8d7ad21c28ee0 0 "vs.core/prog-h-var-alter-root!"
-leaf clo-0b582612f6fcb903 0 "vs.core/prog-h-var-unbind-root!"
-leaf clo-eeabe0294993f077 0 "vs.core/prog-h-var-symbol"
-leaf clo-cc8a7dec5cc8911c 0 "vs.core/prog-h-var-ns"
-leaf clo-f27cb3938ca869c5 0 "vs.core/prog-h-var-sym"
-leaf clo-36d980a27a7c3ea4 0 "var-set"
-leaf clo-d0ae93ec91bd8364 0 "var-get"
-leaf clo-d0ae93ec91bd8364 1 "vs.interop/class-name-of"
-leaf clo-d0ae93ec91bd8364 2 "vs.core/prog-h-var-fn"
-leaf clo-79ababdd0038fc1c 0 "vs.core/prog-h-tbox"
-leaf clo-45126cc8ce7ba615 0 "str"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

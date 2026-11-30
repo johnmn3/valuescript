@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/convert-nominal-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:66b9dca78a599a24a9937c5d202597686e205d9684599162f27c9cb9c7726c3a 145
-module meta meta.wasm sha256:3ce43f47c5875e1334d8b5fceae16b017bfb0115191320a29361320cb834ddf9 825 kind=0
-module fn fn.wasm sha256:40f06d662b0b2bda5d68c8923d28b49c547aeca1b196911e0b54960146154c0b 510 kind=1 arity=65
+module meta meta.wasm sha256:52f1d0854298dfce5f182a77f3d45e45ad2bbcf1d8ae18b564cfe7eae1e08696 903 kind=0
+module fn fn.wasm sha256:189605f5501f6cd1e41413a903db9f2c2a830663fa10d5f90bea9ca9ffd55314 632 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/convert-nominal-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 1 "eve.flat.chunk/nominal-rep-converters"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "some"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

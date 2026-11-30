@@ -2,9 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-guard-remap-on
 source src/vs/jit_wasm.vs
 span sha256:e1072f19f79d3d451dd2332e7a6734819f0cc3c6cc6b1011b4c9df6f06612d3b 294
-module fn fn.wasm sha256:db6539688b1b38d0e76a9bb3619d5c624199bf07ee627f6bf7affc3510330f0d 925 kind=1
+module fn fn.wasm sha256:e3360e6cff57195f6ecb6b5f7083febc674a8560056de20e4525f6f00240bf76 962 kind=1
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/-wasm-buffer-map-new"
 leaf fn 2 "vs.jit-wasm/mb-set-remap"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

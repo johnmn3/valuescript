@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/inflight-corrupt!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2389e4f43b5e8ae323a6195cbfaea09b2b24c366768a76488ee6f0a3819e9ec2 234
-module meta meta.wasm sha256:39d881f2f31eff25c8b0fb7567c48130cd0df388f87bf5005a1e27509ecd0ce7 749 kind=0
-module fn fn.wasm sha256:c4ccccfcd1afe9cd55e1cb380290a78042d8a18c5b6e95ea7288601a5b292f42 695 kind=1 arity=67
+module meta meta.wasm sha256:4f6529824b96909fd8d77b29a7d64911c26bc1be24440c9a8b439ccfd84f98fa 827 kind=0
+module fn fn.wasm sha256:24b0bce8ea11180f86f36cc77bbf996fed1c7d8d09eef6cd41acdb9369feed5a 855 kind=1 arity=67
 leaf meta 0 "eve.atom/inflight-corrupt!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,5 +34,5 @@ leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "ex-info"
 leaf fn 11 "throw-error"
 inline eve.mem/-load-i32
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

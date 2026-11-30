@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/descriptor
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:0abea890aa6264cd6d89641684debb946225d137293be5569c810ddea7519346 262
-module meta meta.wasm sha256:28a17929d24e7a5bebd9fc989e46e7400554745fb6b5868f03390a0d210f726d 905 kind=0
-module fn fn.wasm sha256:6f1b3c065a69b5ddf216979d0cf0d95f84839b0d04a5a4ce603f878d375b396b 406 kind=1 arity=65
+module meta meta.wasm sha256:1d60749de9154ade86e9613e1b0c6285d7714d6e99c8fe5503b9663e8ad99327 983 kind=0
+module fn fn.wasm sha256:a4c8e9f4587b291caa60e4a4bacc08fb67287fddc271615b46bcd6f2c84dd59e 504 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/descriptor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf fn 0 "eve.flat.sister/descriptors"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "get"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

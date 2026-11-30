@@ -1,0 +1,15 @@
+vs-record 1
+name eve.thread/future-cancel
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+module value value.wasm sha256:6b2da49ac147f942361979d2bf7a2e958dc50ca7f0dea174ca62271b538144dd 520 kind=2
+module meta meta.wasm sha256:f5f9f31d30c21fba03da9fff79101d86e9cd99a089c63fb4e2d75ae4c3dc8f14 489 kind=0
+leaf value 0 "eve.thread/future-cancel"
+leaf value 1 "eve.thread.future/future-cancel"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread/future-cancel"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

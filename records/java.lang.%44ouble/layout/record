@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/layout
 source src/java/lang/Double.vs
 span sha256:ffcb5d7bfafd7694da87830a5c47e28621dbad6241409ff37e64f45898cce2a5 699
-order 1007038
-module fn fn.wasm sha256:55ff56c082a7d80195d95170f97c4bbfcff95e4c76cc8e33f1447707764125f2 1555 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:2851597500bb93f5f50133470468063d53d3fc7afb32cc014304e6f5a059910a 1714 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "less-than"
@@ -18,5 +18,5 @@ leaf fn 10 ".0"
 leaf fn 11 "0."
 leaf fn 12 "E"
 leaf fn 13 "-"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

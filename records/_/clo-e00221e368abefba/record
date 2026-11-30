@@ -1,0 +1,19 @@
+vs-record 1
+name clo-e00221e368abefba
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-e00221e368abefba clo-e00221e368abefba.wasm sha256:f73a102ba96d356fc7a79cdce0619e899c8f6f005145f201b3514e3fe906d28d 989 kind=1 cid=clo-e00221e368abefba capc=0 argc=2 arity=66
+leaf clo-e00221e368abefba 0 "\x02:sio__"
+leaf clo-e00221e368abefba 1 "vs.core/prog-h-raw-get"
+leaf clo-e00221e368abefba 2 "\x02:offset__"
+leaf clo-e00221e368abefba 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-e00221e368abefba 4 "vs.core/num-zero?"
+leaf clo-e00221e368abefba 5 "\x02:eve.map/none"
+leaf clo-e00221e368abefba 6 "volatile!"
+leaf clo-e00221e368abefba 7 "identity"
+leaf clo-e00221e368abefba 8 "clo-eee6d2e6f91136c0"
+leaf clo-e00221e368abefba 9 "eve.map/hamt-kv-reduce"
+leaf clo-e00221e368abefba 10 "deref"
+leaf clo-e00221e368abefba 11 "unreduced"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

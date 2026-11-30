@@ -1,0 +1,8 @@
+vs-record 1
+name clo-99a2f4db15639fd3
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:2c2717e37f4e8668c14721d1feb94a0a72177cb49d9844d8f24530ac2a41c486 106
+module clo-99a2f4db15639fd3 clo-99a2f4db15639fd3.wasm sha256:99b1e1f48a57726f209df5ca3a6a1b563d272a918f9265265494409e77187aac 434 kind=1 cid=clo-99a2f4db15639fd3 capc=0 argc=1 arity=65
+leaf clo-99a2f4db15639fd3 0 "empty"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

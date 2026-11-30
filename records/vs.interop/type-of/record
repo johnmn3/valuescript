@@ -3,7 +3,7 @@ name vs.interop/type-of
 source src/vs/interop.vs
 span sha256:29d7a4837787954ca2acd6c50e4fcaa77f3efd1f099a44f62ee0df6f3de2fa90 112
 order 1000000
-module fn fn.wasm sha256:a328393f3231a77f43ddb83780468fa91c85679d1f33c59d5eef4854b0ce4dab 1331 kind=1 arity=65
+module fn fn.wasm sha256:9ff211d446d7dbbdc549e0ea2dc7a0842a296eadd56738ebb4e7c88aa3815649 1429 kind=1 arity=65
 leaf fn 0 "meta"
 leaf fn 1 "\x02:type"
 leaf fn 2 "get"
@@ -21,4 +21,4 @@ leaf fn 13 "java.lang.Class"
 leaf fn 14 "\x02:name"
 leaf fn 15 "vs.core/rt-kvmap-own"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

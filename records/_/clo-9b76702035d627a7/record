@@ -1,0 +1,19 @@
+vs-record 1
+name clo-9b76702035d627a7
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:448a1d4986dc1867a67312a3a2c95df009cf10f244b2c44bbe32f840bf7d2dca 128
+module clo-9b76702035d627a7 clo-9b76702035d627a7.wasm sha256:69600b91ed9e5f10ac288ba488a86c1657e3c608a97c2383091467af2972bbaf 984 kind=1 cid=clo-9b76702035d627a7 capc=1 argc=1 arity=66
+leaf clo-9b76702035d627a7 0 "eve.thread.descriptor/settled-states"
+leaf clo-9b76702035d627a7 1 "lookup-value"
+leaf clo-9b76702035d627a7 2 "\x02:state"
+leaf clo-9b76702035d627a7 3 "get"
+leaf clo-9b76702035d627a7 4 "contains?"
+leaf clo-9b76702035d627a7 5 "\x02:cancel-requested"
+leaf clo-9b76702035d627a7 6 "true?"
+leaf clo-9b76702035d627a7 7 "\x02:waiters"
+leaf clo-9b76702035d627a7 8 "conj"
+leaf clo-9b76702035d627a7 9 "vs.core/rt-setof-own"
+leaf clo-9b76702035d627a7 10 "fnil"
+leaf clo-9b76702035d627a7 11 "update"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

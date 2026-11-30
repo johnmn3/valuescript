@@ -32,30 +32,30 @@ b0+1688 2 2 3 19 13 cond
 b0+1689 2 11 5 11 18
 b0+1775 2 2 3 19 13 cond
 b0+1777 2 11 54 11 76 vs.core/prog-h-rd-post-seq
-b0+1954 2 11 42 11 77
-b0+1958 2 11 19 11 78 vs.core/prog-h-rd-keep-meta
-b0+2068 2 2 3 19 13 cond
-b0+2069 2 12 5 12 25 vs.core/prog--vector?--1
-b0+2251 2 2 3 19 13 cond
-b0+2253 2 12 60 12 82 vs.core/prog-h-rd-post-seq
-b0+2430 2 12 49 12 83
-b0+2434 2 12 26 12 84 vs.core/prog-h-rd-keep-meta
-b0+2544 2 2 3 19 13 cond
-b0+2545 2 13 5 13 16
-b0+2631 2 2 3 19 13 cond
-b0+2633 2 14 11 14 31 vs.core/prog-h-host-obj?
-b0+3589 2 14 7 18 14
-b0+3594 2 16 22 16 43 vs.core/prog-h-rec-fields
-b0+4276 2 16 13 16 44
-b0+4360 2 16 9 18 13
-b0+4362 2 17 38 17 49
-b0+4448 2 17 34 17 96
-b0+4450 2 17 50 17 72 vs.core/prog-h-rd-post-set
-b0+4650 2 17 34 17 96
-b0+4655 2 17 73 17 95 vs.core/prog-h-rd-post-map
-b0+4877 2 17 34 17 96
-b0+4882 2 17 11 17 97 vs.core/prog-h-rd-keep-meta
-b0+4992 2 16 9 18 13
-b0+4996 2 14 7 18 14
-b0+4997 2 2 3 19 13 cond
-b0+5007 0 0 0 0 0
+b0+1978 2 11 42 11 77
+b0+1982 2 11 19 11 78 vs.core/prog-h-rd-keep-meta
+b0+2092 2 2 3 19 13 cond
+b0+2093 2 12 5 12 25 vs.core/prog--vector?--1
+b0+2275 2 2 3 19 13 cond
+b0+2277 2 12 60 12 82 vs.core/prog-h-rd-post-seq
+b0+2478 2 12 49 12 83
+b0+2482 2 12 26 12 84 vs.core/prog-h-rd-keep-meta
+b0+2592 2 2 3 19 13 cond
+b0+2593 2 13 5 13 16
+b0+2679 2 2 3 19 13 cond
+b0+2681 2 14 11 14 31 vs.core/prog-h-host-obj?
+b0+3637 2 14 7 18 14
+b0+3642 2 16 22 16 43 vs.core/prog-h-rec-fields
+b0+4324 2 16 13 16 44
+b0+4408 2 16 9 18 13
+b0+4410 2 17 38 17 49
+b0+4496 2 17 34 17 96
+b0+4498 2 17 50 17 72 vs.core/prog-h-rd-post-set
+b0+4735 2 17 34 17 96
+b0+4740 2 17 73 17 95 vs.core/prog-h-rd-post-map
+b0+4999 2 17 34 17 96
+b0+5004 2 17 11 17 97 vs.core/prog-h-rd-keep-meta
+b0+5114 2 16 9 18 13
+b0+5118 2 14 7 18 14
+b0+5119 2 2 3 19 13 cond
+b0+5129 0 0 0 0 0

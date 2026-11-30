@@ -1,0 +1,10 @@
+vs-record 1
+name clo-7fdc7d292ab28cfd
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-7fdc7d292ab28cfd clo-7fdc7d292ab28cfd.wasm sha256:cd13e9555a898189fecf6cf1ca4175200982101d3ac3b64d2c17ba95927424fe 538 kind=1 cid=clo-7fdc7d292ab28cfd capc=2 argc=1 arity=67
+leaf clo-7fdc7d292ab28cfd 0 "-cas-i64!"
+leaf clo-7fdc7d292ab28cfd 1 "get"
+leaf clo-7fdc7d292ab28cfd 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

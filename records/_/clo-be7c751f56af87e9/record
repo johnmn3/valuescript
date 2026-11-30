@@ -1,0 +1,21 @@
+vs-record 1
+name clo-be7c751f56af87e9
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-be7c751f56af87e9 clo-be7c751f56af87e9.wasm sha256:a80d364c6df2267463b296e64420beda05ecfb7ea80c4be1f769f8c8e7f6cdf0 1278 kind=1 cid=clo-be7c751f56af87e9 capc=0 argc=2 arity=66
+leaf clo-be7c751f56af87e9 0 "\x02:vs-lay-184380227"
+leaf clo-be7c751f56af87e9 1 "vs.core/rt-slot-ref"
+leaf clo-be7c751f56af87e9 2 "\x02:sio__"
+leaf clo-be7c751f56af87e9 3 "vs.core/rt-field"
+leaf clo-be7c751f56af87e9 4 "\x02:offset__"
+leaf clo-be7c751f56af87e9 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-be7c751f56af87e9 6 "vs.core/num-zero?"
+leaf clo-be7c751f56af87e9 7 "\x02:eve.map/none"
+leaf clo-be7c751f56af87e9 8 "volatile!"
+leaf clo-be7c751f56af87e9 9 "identity"
+leaf clo-be7c751f56af87e9 10 "clo-f727aff9c8775842"
+leaf clo-be7c751f56af87e9 11 "eve.map/hamt-kv-reduce"
+leaf clo-be7c751f56af87e9 12 "deref"
+leaf clo-be7c751f56af87e9 13 "unreduced"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

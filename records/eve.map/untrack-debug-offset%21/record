@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/untrack-debug-offset!
 source vendor/eve/src/eve/map.cljc
 span sha256:f35c84af3ff0b814768f700e771213b9005fa2ac70beb4747bd332c2d6e2ebfc 126
-module meta meta.wasm sha256:7ad93414ed3c15cb5a40a6918e4d6d665ad4d39885873f55ef3416229be3a42d 789 kind=0
-module fn fn.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 arity=65
+module meta meta.wasm sha256:72bc2efcef88988be93ddc22a1bb03d323889af1a651b906985fd5b59f11f140 867 kind=0
+module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 arity=65
 leaf meta 0 "eve.map/untrack-debug-offset!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,5 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

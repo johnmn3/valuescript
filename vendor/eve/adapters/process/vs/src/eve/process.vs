@@ -1,6 +1,6 @@
 (ns eve.process
   "eve's process primitives (HOST-CONTRACT §5) over ValueScript's: the clock, sleep, and the running thread's identity
-   (vs.thread/worker-id: 0 on the main thread, a mesh worker its id — answered + 1, so no thread is 0). Files
+   (vs.base.thread/worker-id: 0 on the main thread, a mesh worker its id — answered + 1, so no thread is 0). Files
    over the runtime's wasi/path-* arms (file-exists?, create-exclusive!, ensure-parent-dir!). No timer
    thread and no exit hook: the fixed WASI surface has no timer or exit-hook arm, and a mesh's workers are
    a build-time shape, not a runtime spawn; standard input's lines (WASI fd 0).
@@ -10,7 +10,7 @@
    table's realm (FORMAT-DECISIONS §9: told apart from another process's); it is no source for eve.keyring's keys."
   (:refer-clojure :exclude [read-line])
   (:require [clojure.string :as str]
-            [vs.thread :as th]))
+            [vs.base.thread :as th]))
 
 (defn now-ms [] (System/currentTimeMillis))
 (defn thread-id [] (inc (th/worker-id)))
@@ -26,6 +26,17 @@
 
 (defn file-exists? [path]
   (not (number? (wasi/path-filestat path))))
+
+(defn file-size
+  "The size in bytes of the file at path, or nil when there is none. Not on this host yet: a legacy journal
+   migration (eve.jlog, eve-mmap-journal-plan §4.7) refuses here rather than guess."
+  [path]
+  (throw (ex-info "eve.process: file-size is not on this host" {:path path})))
+
+(defn rename-file!
+  "Rename the file at from to to. Not on this host yet (as file-size)."
+  [from to]
+  (throw (ex-info "eve.process: rename-file! is not on this host" {:from from :to to})))
 
 (defn create-exclusive!
   "Create the file at path, empty, if no file is there — one atomic step

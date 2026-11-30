@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Iterator/__form3
 source src/java/util/Iterator.vs
 span sha256:a9b995227c5dfd72af2880c01b9023e789be0aba9903439c64b8e02c027f7839 914
-module meta meta.wasm sha256:2fbda6e8f82e34c833700e3d13b5b12804b22b5cdbec501ec6f02e12f693d467 801 kind=0
+module meta meta.wasm sha256:e47dd9f2432cbea592d1bb34fdf86f37b97b2f7c68fe6a2e49dce03b7dfb6db7 959 kind=0
 leaf meta 0 "java.util.Iterator"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -21,5 +21,5 @@ leaf meta 14 "zipmap"
 leaf meta 15 "vs.interop/register-class!"
 inline java.util.Iterator/-next
 inline vs.interop/throw!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

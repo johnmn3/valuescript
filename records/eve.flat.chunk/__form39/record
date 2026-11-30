@@ -1,0 +1,28 @@
+vs-record 1
+name eve.flat.chunk/__form39
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
+module meta meta.wasm sha256:8faf8a2839fa04c3191b7dfd11743f0f08249ce271c0e3ab8d48565876e3ec20 1313 kind=0
+leaf meta 0 "eve.flat.chunk/fingerprint"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fingerprint"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The 64-bit layout fingerprint of \xc2\xa76: a hash over the type key, the\x0a   field names and the field value classes, in declaration order.\x0a   The digest goes through eve.crypto (sha-vec) rather than\x0a   java.security.MessageDigest directly: the bytes are the same\x0a   SHA-256 on every host, and a :clj-reading host without a JDK\x0a   provider for MessageDigest (jolt, measured) still answers."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tkey"
+leaf meta 12 "\x01fields"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

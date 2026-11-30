@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.serialize/register-header-name-hash-reader!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:036166edc7dd5556778a710879ca9381d85db8d9951ecc58028d266029e69602 148
-module meta meta.wasm sha256:3d67d59b1de3e895062c9e8a1333afa0528585cde92d2a5ac259edfdb54888f6 832 kind=0
-module fn fn.wasm sha256:6303355b6d6387012b254d0296a03983a02c2a7b8c3bc306c580c6784d049515 418 kind=1 arity=65
+module meta meta.wasm sha256:3596e7304c75d3d7c71099eeda23dff29ab7fabd393579603d47af969cecb286 910 kind=0
+module fn fn.wasm sha256:561d313c4da5a19c66f8c011a276c1a7e11f69f52bdb4ec67df237929276c959 516 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/register-header-name-hash-reader!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/header-name-hash-reader"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

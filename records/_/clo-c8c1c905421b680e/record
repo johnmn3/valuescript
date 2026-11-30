@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c8c1c905421b680e
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
+module clo-c8c1c905421b680e clo-c8c1c905421b680e.wasm sha256:d92de4506076da8b193af62a1d9f48d0a762852a65fe911dc9a3ad9588b4ae8d 489 kind=1 cid=clo-c8c1c905421b680e capc=0 argc=1 arity=65
+leaf clo-c8c1c905421b680e 0 "\x02:e"
+leaf clo-c8c1c905421b680e 1 "vs.core/prog-h-raw-get"
+leaf clo-c8c1c905421b680e 2 "array-map"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

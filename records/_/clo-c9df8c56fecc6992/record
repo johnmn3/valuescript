@@ -2,8 +2,7 @@ vs-record 1
 name clo-c9df8c56fecc6992
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:7c89ccf8057fc372505d296c310e089b791fa8c880621ed38513951be1eec1e3 819
-order 1010939
-module clo-c9df8c56fecc6992 clo-c9df8c56fecc6992.wasm sha256:5362818f032d3ee467fb9fe731dd75e101bce2050d827f0f4eb852c0099fe789 478 kind=1 cid=clo-c9df8c56fecc6992 capc=1 argc=1 arity=66
+module clo-c9df8c56fecc6992 clo-c9df8c56fecc6992.wasm sha256:6f4ff13edcb7342d1fab349115c6aa7b9239cb5cd5136ffb57db8cc4c8c6ecde 612 kind=1 cid=clo-c9df8c56fecc6992 capc=1 argc=1 arity=66
 leaf clo-c9df8c56fecc6992 0 "identity"
 leaf clo-c9df8c56fecc6992 1 "lookup-value"
 leaf clo-c9df8c56fecc6992 2 "vs.core/num-mul"
@@ -11,5 +10,5 @@ leaf clo-c9df8c56fecc6992 3 "vs.core/num-add"
 leaf clo-c9df8c56fecc6992 4 "subvec"
 leaf clo-c9df8c56fecc6992 5 "mapcat"
 leaf clo-c9df8c56fecc6992 6 "vec"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

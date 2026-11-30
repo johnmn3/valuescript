@@ -1,0 +1,12 @@
+vs-record 1
+name clo-7e30031f407bd1d4
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-7e30031f407bd1d4 clo-7e30031f407bd1d4.wasm sha256:cad40811cd09d6d97d5da06f926dbbeb41dfd05b69fa96d16e197b8e30508bf1 1221 kind=1 cid=clo-7e30031f407bd1d4 capc=0 argc=3 arity=67
+leaf clo-7e30031f407bd1d4 0 "vs.core/rt-lng-bits"
+leaf clo-7e30031f407bd1d4 1 "vs.core/num-add"
+leaf clo-7e30031f407bd1d4 2 "vs.core/num-bnot"
+leaf clo-7e30031f407bd1d4 3 "mmap/store-i64!"
+leaf clo-7e30031f407bd1d4 4 "mmap/i64!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -8,7 +8,7 @@
    for unknown SHAs (blob_io.vs: 'answers nil for offset 0 (a miss)'), and
    `fetchBlob` on a miss must surface a queryable error rather than trap."
   (:require [clojure.test :refer [deftest testing is]]
-            [vs.net.blob-io :as b]
+            [vs.net.blobs :as b]
             [tl-fixtures :as fx]))
 
 (deftest tl-01d-blob-missing-returns-documented-error

@@ -1,13 +1,12 @@
 vs-record 1
 name eve.flat.chunk/FlatSet
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-order 117
-module value value.wasm sha256:1a3889492d3f199f5a9984e7dbfc8f357d68cbeec1759bdba3f3261539a5c3e5 414 kind=2
-module meta meta.wasm sha256:a024b69030e08896472a937b6ec72c8cd9c133e17d61e7118fd5de704b73426e 409 kind=0
-module meta.1 meta.1.wasm sha256:6513adc246960718bb164b29eae7b4694911392e42d0de46c8c06b8b5c24ae9c 729 kind=0
-module meta.2 meta.2.wasm sha256:9a8c58386af9b4a6a9a4327ce14309c644d91ea72b17756b62d938f37730093d 717 kind=0
-module meta.3 meta.3.wasm sha256:49182fb44fbd7dd2ec0e0c3a8fad1737d7726f6ff6542182f04d4432b4d945d9 2637 kind=0
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module value value.wasm sha256:c65b9412582f95359f1be2858d6321b3abdbe65a08be65835a8e91e640a2cdf2 492 kind=2
+module meta meta.wasm sha256:330d4eb340d3b8bd3dcc77805655358aa31055e71cb3b3d7b816a251dd4fb884 487 kind=0
+module meta.1 meta.1.wasm sha256:6092f38180890f72476953dd64776ff0d0f7bd802a17271700fc1868da0304ee 807 kind=0
+module meta.2 meta.2.wasm sha256:e473ab65f2b866316ee5712e7372356377a83830508a6405a19f8b7c95be74f2 795 kind=0
+module meta.3 meta.3.wasm sha256:68bd537c69b63e6fe074ae3acd3ef081e22e22b68b9c2ffef468ca39644b1d1c 3369 kind=0
 leaf value 0 "eve.flat.chunk/FlatSet"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -140,5 +139,5 @@ inline eve.flat.chunk/MetaVal--vs-new
 inline eve.flat.chunk/node-equiv
 inline eve.flat.chunk/node-hasheq
 inline eve.flat.chunk/set-parts
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

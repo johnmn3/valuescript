@@ -9,7 +9,14 @@
    (@56) · slots 0-14 (i32, @64) · nstub (@124) · trampolines[9] (i32, @128) · stubs off (@164) · slots 15-18 (@168);
    rows of 24 bytes: key off (u32, into the pool) · key len (u16) · kind (u8) · n (u8) · funcidx (i32) · typeidx (u16) ·
    params (u8) · sig (u8) · flags (u32) · extra (u32). A table here is the sidecar's bytes and the offsets the
-   accessors read through; a row is its index." {:vs/lang true})
+   accessors read through; a row is its index.
+
+   A sidecar and a names file are read as binaries (`slurp-bytes`, the core's value), each through ONE string view
+   (`view`): the core has no binary sub-range row yet, and a row's key is a cut of the pool, so the accessors read the
+   view in place (`.charCodeAt` one byte, `subs` a key), as vs.base.wire's decode does." {:vs/lang true})
+
+(defn- view "a binary's one string view (rt-bin-str, one copy); a byte string as it is" [b]
+  (if (binary? b) (vs.core/rt-bin-str b) b))
 
 (defn- u8 [s o] (.charCodeAt s o))
 (defn- u16 [s o] (+ (u8 s o) (* 256 (u8 s (+ o 1)))))
@@ -44,7 +51,7 @@
    :rows (the rows' offset) :pool (the pool's offset) :nfunc :nimp :slots :tramps}. Refused (ex-info) when it is not a
    sealed sidecar of version 1, or its image is not a VSYM image of version 1 and its own size"
   [path]
-  (let [b (try (slurp path) (catch Exception e (refuse (str path ": cannot be read"))))]
+  (let [b (view (try (slurp-bytes path) (catch Exception e (refuse (str path ": cannot be read")))))]
     (when (or (< (count b) 52) (not= (subs b 0 8) "VSYMSEAL")) (refuse (str path ": not a sealed sidecar (no VSYMSEAL magic)")))
     (when (not= 1 (u32 b 8)) (refuse (str path ": sidecar version " (u32 b 8) " is not 1")))
     (when (not= (count b) (+ 52 (u32 b 48))) (refuse (str path ": the sidecar is " (count b) " B, its header says 52 + " (u32 b 48))))
@@ -102,7 +109,7 @@
   "the names file at path -> {:bytes :n :idx :at :end :last} (every line whose head is an index: its index and its
    name's range; :last over the indices, each one's last line), or nil when there is none"
   [path]
-  (let [b (try (slurp path) (catch Exception e nil))]
+  (let [b (try (view (slurp-bytes path)) (catch Exception e nil))]
     (when b
       (let [n (count b)
             lines (loop [i 0 k 0] (if (< i n) (recur (+ i 1) (if (= 10 (.charCodeAt b i)) (+ k 1) k)) (+ k 1)))

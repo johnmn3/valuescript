@@ -1,0 +1,24 @@
+vs-record 1
+name clo-0ff41f114b2fa6da
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-0ff41f114b2fa6da clo-0ff41f114b2fa6da.wasm sha256:e2b3e016384758f37576fc509a43fb130e8c7ee812183a4c58404487c45a08e8 1179 kind=1 cid=clo-0ff41f114b2fa6da capc=0 argc=1 arity=65
+leaf clo-0ff41f114b2fa6da 0 "java.util.ArrayList"
+leaf clo-0ff41f114b2fa6da 1 "seq"
+leaf clo-0ff41f114b2fa6da 2 "vs.interop/construct"
+leaf clo-0ff41f114b2fa6da 3 "\x02:vs-type"
+leaf clo-0ff41f114b2fa6da 4 "java.lang.NullPointerException"
+leaf clo-0ff41f114b2fa6da 5 "\x02:message"
+leaf clo-0ff41f114b2fa6da 6 "\x02:cause"
+leaf clo-0ff41f114b2fa6da 7 "vs.core/rt-kvmap-own"
+leaf clo-0ff41f114b2fa6da 8 "throw-error"
+leaf clo-0ff41f114b2fa6da 9 "map?"
+leaf clo-0ff41f114b2fa6da 10 "get"
+leaf clo-0ff41f114b2fa6da 11 "string?"
+leaf clo-0ff41f114b2fa6da 12 "\x02:backing"
+leaf clo-0ff41f114b2fa6da 13 "java.util.Collections$UnmodifiableList"
+leaf clo-0ff41f114b2fa6da 14 "assoc"
+leaf clo-0ff41f114b2fa6da 15 "listIterator"
+leaf clo-0ff41f114b2fa6da 16 "vs.interop/invoke"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

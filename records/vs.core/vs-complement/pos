@@ -2,3 +2,8 @@
 vs-pos 1 relative
 b0+9 2 14 3 15 38
 b0+15 0 0 0 0 0
+== clo-dcb43d7b129023dc
+vs-pos 1 relative
+b0+11 2 15 16 15 36
+b0+19 2 15 5 15 37 vs.core/js-falsy?
+b0+921 0 0 0 0 0

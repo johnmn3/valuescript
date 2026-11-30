@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_core_iskip
 source src/vs/kernel/wasm/boot.vs
 span sha256:947b0c649423555930854f470b7f3f38cc750db947053837b4b3009e0dd01e76 690
-module kbody k1.body sha256:58255f9fd3234491be8483b6bdd838c18b3dd4c68bbd1e2dc107e009d08f3aeb 119 mode=k1
+module kbody k1.body sha256:128970e26697a6acd53c733f43c83462f2778e57f8e76a4df8bc711aad85f22a 119 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 6452f0b0b07e20c3c308471ec59718da7ccbde10ead7392d56b084e43da18e2f

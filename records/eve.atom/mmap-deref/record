@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/mmap-deref
 source vendor/eve/src/eve/atom.cljc
-span sha256:2a56a40b15a7d519f60e0ee38778a383a30c27a67567858a9202a5b802012ac3 620
-module meta meta.wasm sha256:b8d03852e26de76ffd0fd5861b3d17ed47bc47e3e035b83ec3d1a303f2963f87 1166 kind=0
-module fn fn.wasm sha256:71e3d90b1d37a44e55993747b8857c82dc86bf7fbce3a9002fe06dae59b514f9 694 kind=1 arity=66
+span sha256:0e46a13cb6d5bce7d25fb0b3febce41089d99283f9d619eccdc3b5455e35a227 706
+module meta meta.wasm sha256:c6893ad0f22c20e70422b49e25d224d2f0e884b41e251967e6ce4d34a21851be 1244 kind=0
+module fn fn.wasm sha256:23af177b0c029bbf58941d9a2639da60baf74bb9203d583f0acc15ce0b869635 1180 kind=1 arity=66
 leaf meta 0 "eve.atom/mmap-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,8 +28,11 @@ leaf fn 2 "some?"
 leaf fn 3 "eve.atom/region-deref"
 leaf fn 4 "eve.guard/*extent*"
 leaf fn 5 "eve.atom/guard-deref"
-leaf fn 6 "eve.atom/flat-deref"
+leaf fn 6 "eve.atom/view-read-fn"
+leaf fn 7 "eve.deftype-proto.data/*parent-atom*"
+leaf fn 8 "eve.atom/view-deref"
+leaf fn 9 "eve.atom/flat-deref"
 inline eve.guard/active?
 inline eve.read-region/active?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

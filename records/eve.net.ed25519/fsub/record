@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/fsub
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:daaeedbbaf194575d7aaf77352454e4990855dbea60b2eff02ee89978c3bcc01 30
-module meta meta.wasm sha256:da554cf6afc5cda07330b55d7861c28353d6d6086925f76cbc28b44fee7011ed 652 kind=0
-module fn fn.wasm sha256:17bea16ca557225faeb1b8d1c88b3a515e37bbe1422b4693d48c0f5c796cedf8 382 kind=1 arity=66
+module meta meta.wasm sha256:919560902e7fe1f38bff12959a4fe29ce899e487cfa0e89c3b748bb7b4ddf92c 731 kind=0
+module fn fn.wasm sha256:97afeeba427bdae483c91be6f81bac1dda2a0d94b424cff136ee588ff2bf5f78 507 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/fsub"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,5 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

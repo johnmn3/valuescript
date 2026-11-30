@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-kv-v
 source src/vs/core.vs
 span sha256:fde596571a94793cddf07a0d328ef6fb73b60a8060d10db07843d8a6d5c9af72 337
-module fn fn.wasm sha256:8bf7c0423bc4bb23f5dc37caba16ffd60e26cd7cedcdd55e8abc5eb297428caf 1753 kind=1
+module fn fn.wasm sha256:75b1637eaba3b50bcc45c743ab95b8458efdc8e15374996250dfe9497292991f 1777 kind=1
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-nil"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.core/rt-accvec"
 inline vs.core/flat-map-key
 inline vs.core/flat-map-ord
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

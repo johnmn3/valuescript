@@ -1,0 +1,17 @@
+vs-record 1
+name clo-21878a7fa0491a6b
+source src/java/util/concurrent/ConcurrentHashMap.vs
+span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
+module clo-21878a7fa0491a6b clo-21878a7fa0491a6b.wasm sha256:6a6fcd71618aa735365a5f4e989329272af3bd751d2ae0a16321ec321a7ed01b 1100 kind=1 cid=clo-21878a7fa0491a6b capc=0 argc=3 arity=67
+leaf clo-21878a7fa0491a6b 0 "java.util.AbstractMap/-methods"
+leaf clo-21878a7fa0491a6b 1 "lookup-value"
+leaf clo-21878a7fa0491a6b 2 "replace"
+leaf clo-21878a7fa0491a6b 3 "get"
+leaf clo-21878a7fa0491a6b 4 "\x02:vs-type"
+leaf clo-21878a7fa0491a6b 5 "java.lang.NullPointerException"
+leaf clo-21878a7fa0491a6b 6 "\x02:message"
+leaf clo-21878a7fa0491a6b 7 "\x02:cause"
+leaf clo-21878a7fa0491a6b 8 "vs.core/rt-kvmap-own"
+leaf clo-21878a7fa0491a6b 9 "throw-error"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

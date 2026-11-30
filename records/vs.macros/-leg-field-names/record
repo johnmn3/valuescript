@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-leg-field-names
 source src/vs/macros.vs
 span sha256:572a28a58fec2b24bfe97a20793b4ec5291619a33b5f90502c7475cf26922045 347
-module fn fn.wasm sha256:144a5742adb89a51f8b71592fb258b64d75e4ce19edec9051cc9512b9c7279f0 1344 kind=1
+module fn fn.wasm sha256:3a4cc27552aa8e0908ce956a0258453d61657997fc1619844ebf386831b35944 1392 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -14,4 +14,4 @@ leaf fn 7 "vs.macros/-form-conj"
 inline vs.macros/-vec0
 inline vs.macros/arr-push
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -15,6 +15,7 @@ vs.core/num-add
 vs.core/num-dec
 vs.core/num-ge
 vs.core/num-le
+vs.core/num-long
 vs.core/num-quot
 vs.core/num-sub
 vs.core/prog-h-def-meta!

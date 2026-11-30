@@ -1,0 +1,28 @@
+vs-record 1
+name java.io.BufferedReader/arm-ts
+source src/java/io/BufferedReader.vs
+span sha256:e5cbb9c3bd9fae96911353d539f8bd5198bbad49816a32782ef7ce5467abb338 1127
+order 1000000
+module fn fn.wasm sha256:5de2fdc85d3dc8affbc199418e9c4f1051cd34dc69371adad1d05c2eda36de9c 2727 kind=1 arity=65
+leaf fn 0 "\x02:tb"
+leaf fn 1 "get"
+leaf fn 2 "\x02:tp"
+leaf fn 3 "count"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "\x02:slf"
+leaf fn 6 "vs.core/rt-str-byte-at"
+leaf fn 7 "values-equal"
+leaf fn 8 "\x02:lcr"
+leaf fn 9 "some?"
+leaf fn 10 "\x0a"
+leaf fn 11 "vs.core/rt-str-find-last"
+leaf fn 12 "\x0d"
+leaf fn 13 "vs.core/rt-str-find"
+leaf fn 14 "identity"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/rt-stream-new"
+leaf fn 17 "vs.core/rt-ssub"
+leaf fn 18 "vs.core/rt-stream-set!"
+leaf fn 19 "\x02:ts"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

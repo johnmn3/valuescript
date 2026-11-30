@@ -1,0 +1,46 @@
+vs-record 1
+name eve.thread.cell/run-claimed!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:f64dd32763c4b3ed81ab5d944fba859116a2e93facba81770247e64a64ac0e05 426
+module meta meta.wasm sha256:0273dc999ddb2a3599088daa8c1d95c0c8bb96c2618afd73b83e8eaed657f5dd 908 kind=0
+module fn fn.wasm sha256:670baee00708d282f50ef7244550ee73d65fbae258b0fd0deca6f930a50e27c4 1109 kind=1 arity=66
+leaf meta 0 "eve.thread.cell/run-claimed!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01run-claimed!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Run the descriptor this thread claimed with token, inside its pool (*pool* bound to it), and settle it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01e"
+leaf meta 12 "\x01token"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "deref"
+leaf fn 1 "identity"
+leaf fn 2 "\x02:pool"
+leaf fn 3 "get"
+leaf fn 4 "eve.thread.cell/pools"
+leaf fn 5 "lookup-value"
+leaf fn 6 "eve.thread.cell/*loop*"
+leaf fn 7 "clo-4ec92f679688540a"
+leaf fn 8 "eve.thread-host/attempt"
+leaf fn 9 "nth"
+leaf fn 10 "\x02:class"
+leaf fn 11 "vs.interop/type-of"
+leaf fn 12 "str"
+leaf fn 13 "\x02:message"
+leaf fn 14 "ex-message"
+leaf fn 15 "\x02:data"
+leaf fn 16 "ex-data"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "eve.thread.cell/settle!"
+inline eve.thread-host/error-data
+inline eve.thread.cell/find-pool
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

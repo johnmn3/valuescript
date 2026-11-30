@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/ObjArray
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
-module value value.wasm sha256:820c9a089ad92f2093993fcc9fc90de289e4467e4eb5e129f4579bd7f35d6082 413 kind=2
-module meta meta.wasm sha256:ab4f0a7a2e994419adda80e78d08a44ba789bc929da1be3172719448fd6ef016 408 kind=0
+module value value.wasm sha256:7e1df5fe0dbfa5936df3b2953d73ced1d6889bd00ac19696b1d0f4232ea2e72c 491 kind=2
+module meta meta.wasm sha256:64f18d8962215054029af0983e277483b8e0116d3d33a480d04a74acae78e9d0 486 kind=0
 leaf value 0 "eve.obj.impl/ObjArray"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -16,5 +16,5 @@ inline eve.encoding/index-out-of-bounds
 inline eve.obj.impl/ObjArray--vs-new
 inline eve.obj.impl/ObjArrayRow--vs-new
 inline eve.obj.impl/obj-array-str
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

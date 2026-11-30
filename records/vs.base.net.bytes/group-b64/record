@@ -1,0 +1,15 @@
+vs-record 1
+name vs.base.net.bytes/group-b64
+source src/vs/base/net/bytes.vs
+span sha256:3fb1efa7d8417d2ee0f4f6ee4ac3f2d4f324574eae75c06de82279f5e87cc4ff 592
+order 1000000
+module fn fn.wasm sha256:c819e2ca28c1e180661682d6d1f67ef5467bfe82dc240cc14954a785e559f6de 1402 kind=1 arity=67
+leaf fn 0 "vs.base.net.bytes/at"
+leaf fn 1 "vs.base.net.bytes/B64"
+leaf fn 2 "lookup-value"
+leaf fn 3 "charAt"
+leaf fn 4 "="
+leaf fn 5 "str"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

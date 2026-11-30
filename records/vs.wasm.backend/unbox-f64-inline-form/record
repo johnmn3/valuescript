@@ -2,10 +2,12 @@ vs-record 1
 name vs.wasm.backend/unbox-f64-inline-form
 source src/vs/wasm/backend.vs
 span sha256:45df6f8496ab0a80dc0aaf054ed782a81a88b7c01c24f1a8885e5b71edd86913 172
-module fn fn.wasm sha256:4dacf8bf165499596d4752c2291c12abeee08937896bb2216ab1a19a2e010396 436 kind=1
-leaf fn 0 "\x01wasm\x00f64-load"
-leaf fn 1 "\x01wasm\x00+"
-leaf fn 2 "vs.compiler-utils/dsl-list3"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
+module fn fn.wasm sha256:563bf24e830229d110461dc9a7185069bb325123e028676d98e1eb07768aa1c8 422 kind=1
+leaf fn 0 "\x01wasm\x00+"
+leaf fn 1 "vs.core/rt-flist3"
+leaf fn 2 "\x01wasm\x00f64-load"
+leaf fn 3 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

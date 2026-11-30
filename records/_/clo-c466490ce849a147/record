@@ -1,0 +1,22 @@
+vs-record 1
+name clo-c466490ce849a147
+source vendor/eve/src/eve/jlog.cljc
+span sha256:46ee224b94ef3d36cdb2399ba4bbe15622eeb7c8a2aa50bafc33ede1bd9af434 606
+module clo-c466490ce849a147 clo-c466490ce849a147.wasm sha256:298d25abcf521cd9f4e43742c12d59a8f7d8b7660590b75605110f7bcb439538 3207 kind=1 cid=clo-c466490ce849a147 capc=2 argc=1 arity=67
+leaf clo-c466490ce849a147 0 "eve.jlog/REC_MAX_BODY"
+leaf clo-c466490ce849a147 1 "lookup-value"
+leaf clo-c466490ce849a147 2 "vs.core/num-mul"
+leaf clo-c466490ce849a147 3 "vs.core/num-min"
+leaf clo-c466490ce849a147 4 "vs.core/rt-lng-bits"
+leaf clo-c466490ce849a147 5 "vs.core/num-inc"
+leaf clo-c466490ce849a147 6 "vs.core/num-sub"
+leaf clo-c466490ce849a147 7 "byte-array"
+leaf clo-c466490ce849a147 8 "vs.core/num-pos?"
+leaf clo-c466490ce849a147 9 "vs.core/rt-scope-open-mark"
+leaf clo-c466490ce849a147 10 "vs.core/num-lt"
+leaf clo-c466490ce849a147 11 "vs.core/num-add"
+leaf clo-c466490ce849a147 12 "vs.core/num-double"
+leaf clo-c466490ce849a147 13 "aget"
+leaf clo-c466490ce849a147 14 "aset"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

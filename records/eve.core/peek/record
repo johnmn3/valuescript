@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/peek
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:9f7183862a904953a4668d0b08b5899bdf9e17a7251265dc45cafac7060bf4e3 31
-module meta meta.wasm sha256:5659a4a3f657273fc39edc543611208b374d0a7745463933ce8b9109aca65c2d 622 kind=0
-module value value.wasm sha256:40e5f916ab38f85d6df711b12e811cfc6a7888b1049f9db5066a413380bb867c 387 kind=2
-module meta.1 meta.1.wasm sha256:ed3ebe5da8f20295a8161840e1de72e0493fd05370bea8ce320758b1bd2b47f0 597 kind=0
+module meta meta.wasm sha256:948eba9d36c9e44dc25566e4e37735e8d37920038cacf29126030ee15647efd3 701 kind=0
+module value value.wasm sha256:01a238429c53eeac742928b0c18b8b02a6c81c2a43810661be4f7a4cc705afc4 465 kind=2
+module meta.1 meta.1.wasm sha256:2dc8dc8a865a9a845e889700f3ec77356d758ae9ba805438824bce231eb46d7e 675 kind=0
 module fn fn.wasm sha256:4f21b3ece5600f9d57bbe674e4293566b9edc7f3ddf3ea9fb4c7dc76ca93a435 507 kind=1 arity=65
 leaf meta 0 "eve.core/peek"
 leaf meta 1 "vs.core/rt-var-of"
@@ -38,4 +38,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.core/-peek
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

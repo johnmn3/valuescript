@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.String/starts-with?*
 source src/java/lang/String.vs
 span sha256:7bba7ebe2ac1d43d91f5e34f1e012b284679bedf83b285a34c9ffbf2c4333e4c 221
-order 1007509
-module fn fn.wasm sha256:88a6a22c02f046a57f9150769ab4866eb2df9fa87af8d1688379441be6584cb7 367 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:50effdd2f50554456790823fbb98889c7cdac031004a90008c791f7e00cecbb6 3103 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:4ca0cdc20112154db5db5ddad4680640c4dc20c9222554602033df269bdd27d5 492 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:2566283b0b432790b41b710b88ec9e01532602895f4ed812434c48ea5144e6e1 3286 kind=1 arity=67
 leaf fn 0 "java.lang.String/starts-with?*"
 leaf fn.1 0 "java.lang.String/units"
 leaf fn.1 1 "string?"
@@ -40,5 +40,5 @@ leaf fn.1 30 "count"
 leaf fn.1 31 "less-or-equal"
 leaf fn.1 32 "nth"
 leaf fn.1 33 "values-not-equal"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/mmap-domain-sio!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:36f70d5cee41f7b70a2160c3778f3a808c25f893b3f9c669254d96ef8caf6ded 518
-module meta meta.wasm sha256:3ecaa7d44e507d6f5f29131630483daaddf12484d51db487fefae1788a13f468 1122 kind=0
-module fn fn.wasm sha256:9a7cb8244957ad3226155099fa2ec9f6b12f948f30118412b5b2fb16a96b13e6 626 kind=1 arity=66
+module meta meta.wasm sha256:419480e9053a10569ec076144d118708620676af01a2057aaf6112a0f9175db9 1200 kind=0
+module fn fn.wasm sha256:e18ce1f4323b5eda1f73a25b8d6d6b31703803c1b70bb6ba80d362717f85a6ea 751 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/mmap-domain-sio!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 4 "get"
 leaf fn 5 "eve.deftype-proto.alloc/jvm-mmap-domain-sio!"
 inline eve.deftype-proto.alloc/host-op
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

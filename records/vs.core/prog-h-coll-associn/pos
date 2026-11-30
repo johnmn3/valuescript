@@ -8,9 +8,9 @@ b0+109 2 2 3 7 67
 b0+111 2 3 11 3 38 vs.core/prog-h-coll-pathk
 b0+163 2 2 3 7 67
 b0+165 2 4 9 4 37 vs.core/prog-h-coll-pathlast?
-b0+348 2 -1 63 -1 85 vs.core/prog-h-coll-pathn
+b0+348 2 4 5 7 66
 b0+350 2 5 7 5 24
-b0+360 2 -1 63 -1 85 vs.core/prog-h-coll-pathn
+b0+360 2 4 5 7 66
 b0+361 2 6 7 7 65
 b0+365 2 6 47 6 58
 b0+451 2 6 43 6 92
@@ -24,5 +24,5 @@ b0+471 2 6 22 7 64
 b0+475 2 7 54 7 61
 b0+509 2 6 22 7 64
 b0+562 2 6 7 7 65
-b0+566 2 -1 63 -1 85 vs.core/prog-h-coll-pathn
+b0+566 2 4 5 7 66
 b0+567 0 0 0 0 0

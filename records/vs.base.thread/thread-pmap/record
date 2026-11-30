@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.thread/thread-pmap
+source src/vs/base/thread.vs
+span sha256:c27346d98809384fb8aa42175595ae842a216053ff81dc1011ff047026091ef1 281
+order 1000000
+module fn fn.wasm sha256:f1d0f822c030f4e56a0fea84dc3ec002ca5e69cf3ee6ed1397bee16202fafa13 486 kind=1 arity=66
+leaf fn 0 "vs.core/prog--thread-pmap--2"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

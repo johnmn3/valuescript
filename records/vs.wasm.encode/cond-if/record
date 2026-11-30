@@ -2,9 +2,9 @@ vs-record 1
 name vs.wasm.encode/cond-if
 source src/vs/wasm/encode.vs
 span sha256:9bdcd5c06211a9f3e3fd3d7f17886d5a30f3d9ca0a443b25e4fcd70201938758 489
-module fn fn.wasm sha256:1a423a07ab93e3b95a7a235025c0b5289feb29ada0a68811f8afb28ab0d8c98f 1539 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:bf656d6dede8c936fdb72cb485220e93c2fea6bbd7b82dc199e6e979f719f39e 1572 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.form-runtime/formNth"
 leaf fn 2 "\x02:else"
 leaf fn 3 "values-equal"
 leaf fn 4 "vs.wasm.backend/gap-mode"
@@ -21,7 +21,10 @@ leaf fn 14 "str"
 leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "throw-error"
 leaf fn 17 "\x01wasm\x00if"
-leaf fn 18 "vs.compiler-utils/dsl-list4"
+leaf fn 18 "vs.core/rt-flist4"
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/refuse!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

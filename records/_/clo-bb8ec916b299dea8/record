@@ -1,0 +1,11 @@
+vs-record 1
+name clo-bb8ec916b299dea8
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:f08521a9a5f3be4b1d05cf1080b161e37ecd466f5405d156cfa31cb03d853f15 589
+module clo-bb8ec916b299dea8 clo-bb8ec916b299dea8.wasm sha256:315fcc3926eeee4f12d338b48996bb6d113f817e6babf51be0747cc65bdc655b 567 kind=1 cid=clo-bb8ec916b299dea8 capc=1 argc=1 arity=66
+leaf clo-bb8ec916b299dea8 0 "eve.thread.future/IFuture--vs-t--entry"
+leaf clo-bb8ec916b299dea8 1 "lookup-value"
+leaf clo-bb8ec916b299dea8 2 "vs.core/rt-ptab-call1"
+leaf clo-bb8ec916b299dea8 3 "identical?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

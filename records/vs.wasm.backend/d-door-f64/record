@@ -2,32 +2,40 @@ vs-record 1
 name vs.wasm.backend/d-door-f64
 source src/vs/wasm/backend.vs
 span sha256:317aaedb0135a92571711ec390c407f7f51d0bfb44a86ccc88d0b6e9951e6923 978
-module fn fn.wasm sha256:2bad1ce877525fd75b75fd108b8ebbb610cd259611e2c3693530eb3c325e8283 1938 kind=1
+module fn fn.wasm sha256:9f8cb75d31773a10ce3f7dc059735f9144c9e67d27cc7287a4e1c72a497cf1ff 2217 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-door-leaf"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.jit-wasm/w5-rung-mt"
 leaf fn 4 "vs.wasm.backend/d-emit-rung"
 leaf fn 5 "\x01wasm\x00f64-convert-i64"
-leaf fn 6 "vs.compiler-utils/dsl-list2"
-leaf fn 7 "\x01wasm\x00f64-load"
-leaf fn 8 "vs.jit-wasm/local-windex"
-leaf fn 9 "l"
-leaf fn 10 "str"
-leaf fn 11 "vs.reader-host/sym"
+leaf fn 6 "vs.core/rt-flist2"
+leaf fn 7 "vs.jit-wasm/local-windex"
+leaf fn 8 "l"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "\x01wasm\x00f64-load"
 leaf fn 12 "\x02:offset"
-leaf fn 13 "vs.compiler-utils/dsl-list4"
-leaf fn 14 "\x01wasm\x00+"
-leaf fn 15 "\x01wasm\x00i32-load"
-leaf fn 16 "\x01wasm\x00shl"
+leaf fn 13 "vs.core/rt-flist4"
+leaf fn 14 "args"
+leaf fn 15 "vs.jit-wasm/ir-get"
+leaf fn 16 "\x01wasm\x00i32-load"
 leaf fn 17 "vs.wasm.backend/d-raw-idx"
-leaf fn 18 "vs.compiler-utils/dsl-list3"
-leaf fn 19 "vs.jit-wasm/w5-door-op"
-leaf fn 20 "\x01wasm\x00-"
-leaf fn 21 "\x01wasm\x00*"
-leaf fn 22 "vs.wasm.backend/d-door-f64"
+leaf fn 18 "\x01wasm\x00shl"
+leaf fn 19 "vs.core/rt-flist3"
+leaf fn 20 "\x01wasm\x00+"
+leaf fn 21 "vs.jit-wasm/ir-count"
+leaf fn 22 "vs.jit-wasm/w5-door-op"
+leaf fn 23 "\x01wasm\x00-"
+leaf fn 24 "\x01wasm\x00*"
+leaf fn 25 "vs.wasm.backend/d-door-f64"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/lsym
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

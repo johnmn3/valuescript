@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Random/-next-int-bounded!
 source src/java/util/Random.vs
 span sha256:28a44c99eb3e4f3ba08e3ffb86926a1aef1a3b1bf4d2157b0731263de8c1c9b8 406
-order 1006789
-module fn fn.wasm sha256:b140e0f72089104d8179e3ee5b8490bd966f2b4b912757c42b0792becf63d7ef 1072 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:77574e7a52f79f700966ad5e61fb3171719b7210172d7d150b89dc0250351da8 1221 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "\x02:message"
@@ -16,4 +16,4 @@ leaf fn 8 "values-equal"
 leaf fn 9 "quot"
 leaf fn 10 "mod"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

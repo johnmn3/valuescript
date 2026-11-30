@@ -53,6 +53,18 @@ const wasi = {
       m.set(f.data.subarray(pos, pos + k), p); pos += k; got += k; }
     v.setUint32(nread, got, true); return 0;
   },
+  fd_pwrite(fd, iovs, n, offset, nw) {   // fd_write at an offset, the position left where it was (fd_pread's pair; every
+                                          // artifact imports it: without it the instantiate refused every program)
+    const f = files[fd], v = dv(), m = u8(); let total = 0, pos = Number(offset);
+    if (!(f && f.write)) return EBADF;
+    const parts = [];
+    for (let i = 0; i < n; i++) { const p = v.getUint32(iovs + 8 * i, true), len = v.getUint32(iovs + 8 * i + 4, true);
+      parts.push(m.slice(p, p + len)); total += len; }
+    const d = new Uint8Array(Math.max(f.data.length, pos + total)); d.set(f.data);
+    for (const x of parts) { d.set(x, pos); pos += x.length; }
+    f.data = d; f.dirty = true; if (!save(f)) return EIO;
+    v.setUint32(nw, total, true); return 0;
+  },
   fd_write(fd, iovs, n, nw) {
     const f = files[fd];
     if (!(f && f.write) && fd !== 1 && fd !== 2) return EBADF;

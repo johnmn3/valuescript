@@ -33,7 +33,7 @@ if len(sys.argv) > 1:
     sys.exit(2)
 T = load('transform', os.path.join(VS, 'wasm-threads', 'transform.py'))
 CE = load('corpus_emit', os.path.join(VS, 'scripts', 'corpus-emit'))
-FILES = {'vs.core': 'src/vs/core.vs', 'vs.thread': 'src/vs/thread.vs'}
+FILES = {'vs.core': 'src/vs/core.vs', 'vs.base.thread': 'src/vs/base/thread.vs'}
 SYM = r'(?<![\w\-?!*<>=/.+&%$]){}(?![\w\-?!*<>=/.+&%$])'
 
 

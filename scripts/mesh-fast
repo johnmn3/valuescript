@@ -4,7 +4,7 @@
 #
 # THE COMPILER'S SWITCHES (env words the guest reads: they change the emitted module) — one definition, read by
 # guest_env_args, compile_cache_key and THE MESH RUN CACHE
-GUEST_SWITCHES=(VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_F3j VS_RUNG VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_BYTEROW VS_SBV)
+GUEST_SWITCHES=(VS_PAR VS_PAR_TRACE VS_ZH VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_F3j VS_RUNG VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_BYTEROW VS_KSR VS_SBV)
 # _session_image_id <vs root> <builder path> — THE IMAGE A SESSION COMPILE RUNS IN, named as macro_image (vs-wasm-leg) finds it:
 # VS_CLI_SESSION_IMAGE's path, else the landed <pair dir>/valuescript-dev.wasm by content, else the builder's sha16 and the
 # records tree's git id — the dev-image cache dir. A program that compiles in THE SESSION is compiled by that image's
@@ -13,9 +13,12 @@ GUEST_SWITCHES=(VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_
 # image linked from the pre-CP13 records (same builder bytes) — fold 11.5 s where CP13's analyzer folds it in 25-43 ms.
 _session_image_id() {
   if [ -n "${VS_CLI_SESSION_IMAGE:-}" ]; then printf 'image:%s' "$VS_CLI_SESSION_IMAGE"; return 0; fi
-  local d; d="$(dirname "$2")/valuescript-dev.wasm"
-  if [ -f "$d" ]; then printf 'landed:%s' "$(sha256sum < "$d" | cut -c1-16)"; return 0; fi
-  printf 'dev:%s-%s' "$(sha256sum < "$2" | cut -c1-16)" "$(git -C "$1" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  local d k r; d="$(dirname "$2")/valuescript-dev.wasm"
+  k="$(sha256sum < "$2" | cut -c1-16)"; r="$(git -C "$1" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  # landed only when its valuescript-dev.key names this pair and records tree (macro_image's own test)
+  if [ -f "$d" ] && [ -f "${d%.wasm}.key" ] && [ "$(tr -d '[:space:]' < "${d%.wasm}.key")" = "$k-${r:-norev}" ]; then
+    printf 'landed:%s' "$(sha256sum < "$d" | cut -c1-16)"; return 0; fi
+  printf 'dev:%s-%s' "$k" "$r"
 }
 # _mesh_fast <vs root> <vs-wasm-leg> <the mesh verb's arguments…>: when an entry for this program stands under the same
 # switches, exec the C embedder on it (`vs-embed mesh --cache-entry`), which checks the entry's stat signature with

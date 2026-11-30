@@ -1,0 +1,40 @@
+vs-record 1
+name eve.mem/IFreshRegion--vs-t--fresh?
+source vendor/eve/src/eve/mem.cljc
+span sha256:0ad47f90b70c4d220f9bb89716cda4bed75bc8303eec98ff0d46de118b74461a 128
+order 1
+module value value.wasm sha256:555f8cc82bcf58d75ee84105007cff34771bec6fd73b93dae730384194799ae9 495 kind=2
+module meta meta.wasm sha256:00e019fb56140eccc4c4f2a793ac936d92db1a2828058a06323a9657c9e6992d 499 kind=0
+module meta.1 meta.1.wasm sha256:9bf523a6148d2aa1498c15b0e095ad2c66298d769ebc3a663823e450b87984bc 596 kind=0
+module meta.2 meta.2.wasm sha256:8eefa8b5935f507946973b8c6c13ca7e68e0f82237dd6579e30e300eac887c95 542 kind=0
+module meta.3 meta.3.wasm sha256:3382bd7bb51cad08d15cad46c99d57e66921cb263448fb155fe968c702e3b4ce 708 kind=0
+leaf value 0 "eve.mem/IFreshRegion--vs-t--fresh?"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.mem/IFreshRegion--vs-t--fresh?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.mem/IFreshRegion--vs-t--fresh?"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-19b256fa0bd8d175"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.mem/IFreshRegion"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-fresh?"
+leaf meta.2 3 "eve.mem/IFreshRegion--vs-t--fresh?"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.mem/-fresh?"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.mem"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-fresh?"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

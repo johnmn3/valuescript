@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/auto-walk-eligible?
 source src/vs/analyzer.vs
-span sha256:071784aeeae658b94d42c3025b35ff8c6249e1d85375d661483771005aa1fe1f 1450
-module fn fn.wasm sha256:5d45af741f0404a81ea63fae30bb6e2d475e496af2175b7b355c287c7d4108d6 2958 kind=1
+span sha256:d2b3be04b22a43d709dfea9918c63538671d74b81d991ecae76ec0e580c7b407 1545
+module fn fn.wasm sha256:b4422178c23210a17fedb81e36c16696a88f89d37ef893ed18d2dea5e72234dc 3491 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "vs.analyzer/opt-allow-unresolved"
 leaf fn 2 "vs.analyzer-scope/nsc-name"
@@ -13,23 +13,28 @@ leaf fn 6 "vs.analyzer/agg-shift-root!"
 leaf fn 7 "vs.analyzer/agg-census-root!"
 leaf fn 8 "vs.core/rt-drop-own"
 leaf fn 9 "vs.analyzer/f6-fwd-note-form!"
-leaf fn 10 "vs.analyzer/auto-walk-busy"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.analyzer/auto-walk-has?"
-leaf fn 14 "vs.analyzer/f1-mode"
-leaf fn 15 "values-equal"
-leaf fn 16 "VS_F1"
-leaf fn 17 "System/getenv"
-leaf fn 18 "0"
-leaf fn 19 "reset!"
-leaf fn 20 "vs.analyzer/f1-has?"
-leaf fn 21 "vs.analyzer/f5-mode"
-leaf fn 22 "VS_F5"
-leaf fn 23 "vs.analyzer/agg-has?"
-leaf fn 24 "vs.analyzer/f6-c9-has?"
-leaf fn 25 "vs.analyzer/auto-walk-off?"
+leaf fn 10 "vs.analyzer/ksr-note-def!"
+leaf fn 11 "vs.analyzer/auto-walk-busy"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "vs.analyzer/auto-walk-has?"
+leaf fn 15 "vs.analyzer/f1-mode"
+leaf fn 16 "values-equal"
+leaf fn 17 "VS_F1"
+leaf fn 18 "System/getenv"
+leaf fn 19 "0"
+leaf fn 20 "reset!"
+leaf fn 21 "vs.analyzer/f1-has?"
+leaf fn 22 "vs.analyzer/f5-mode"
+leaf fn 23 "VS_F5"
+leaf fn 24 "vs.analyzer/agg-has?"
+leaf fn 25 "vs.analyzer/f6-c9-has?"
+leaf fn 26 "vs.analyzer/ksr-mode"
+leaf fn 27 "VS_KSR"
+leaf fn 28 "vs.analyzer/ksr-has?"
+leaf fn 29 "vs.analyzer/auto-walk-off?"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
+inline vs.analyzer/ksr-on?
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

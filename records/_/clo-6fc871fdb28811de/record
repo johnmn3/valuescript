@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6fc871fdb28811de
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:3e6e0be75f6378de024318dd463acfd8c2d86687568c727a27bc5bbc2a9b5add 233
+module clo-6fc871fdb28811de clo-6fc871fdb28811de.wasm sha256:5dd3bb9aa29a4967c5ed68508feb85cb3fef081457e6cb951c88250cb8e162a4 544 kind=1 cid=clo-6fc871fdb28811de capc=3 argc=0 arity=67
+leaf clo-6fc871fdb28811de 0 "vs.core/num-inc"
+leaf clo-6fc871fdb28811de 1 "eve.thread.fold/emit"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

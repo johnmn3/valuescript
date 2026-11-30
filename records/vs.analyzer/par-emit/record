@@ -1,0 +1,93 @@
+vs-record 1
+name vs.analyzer/par-emit
+source src/vs/analyzer.vs
+span sha256:e6723c48c59b51a6c5a555e736b6ba9104006d56df596ddc1891d90ed28c3b81 4147
+module fn fn.wasm sha256:b6fc15f4e69d9808b7739efa402abdc86d6a6aef480b7d918734938328347c72 8551 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/f1-sites"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "par__"
+leaf fn 5 "f"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "i"
+leaf fn 9 "s"
+leaf fn 10 "q"
+leaf fn 11 "c"
+leaf fn 12 "form-count"
+leaf fn 13 "values-equal"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "par__unused"
+leaf fn 18 "vs.analyzer/par-heavy?"
+leaf fn 19 "vs.analyzer/par-seed"
+leaf fn 20 "first--mark"
+leaf fn 21 "vs.f1"
+leaf fn 22 "w"
+leaf fn 23 "z"
+leaf fn 24 "wa"
+leaf fn 25 "wx"
+leaf fn 26 "reduce"
+leaf fn 27 "clojure.core"
+leaf fn 28 "vs.analyzer/accumulator-3"
+leaf fn 29 "vs.analyzer/make-list"
+leaf fn 30 "vs.analyzer/accumulator-4"
+leaf fn 31 "vs.analyzer/accumulator-6"
+leaf fn 32 "vs.analyzer/par-inner"
+leaf fn 33 "reset!"
+leaf fn 34 "vs.analyzer/f1-emit"
+leaf fn 35 "transient"
+leaf fn 36 "vs.analyzer/accumulator-2"
+leaf fn 37 "conj!"
+leaf fn 38 "rt-accnew"
+leaf fn 39 "vs.core"
+leaf fn 40 "vs.analyzer/accumulator-1"
+leaf fn 41 "vs.analyzer/f1-walk"
+leaf fn 42 "fn"
+leaf fn 43 "if"
+leaf fn 44 "identical?"
+leaf fn 45 "prog-h-fold-site"
+leaf fn 46 "vs.analyzer/par-rf"
+leaf fn 47 "persistent!"
+leaf fn 48 "vs.analyzer/par-slices"
+leaf fn 49 "let"
+leaf fn 50 "vs.analyzer/par-go"
+leaf fn 51 "transduce"
+leaf fn 52 "site "
+leaf fn 53 " in "
+leaf fn 54 ": "
+leaf fn 55 " over "
+leaf fn 56 " fused step(s), "
+leaf fn 57 "heavy (MIN 1)"
+leaf fn 58 "core-only (MIN 4095)"
+leaf fn 59 "partition-all"
+leaf fn 60 "vs.analyzer/f1-core-head?"
+leaf fn 61 ", seed partition-all"
+leaf fn 62 ""
+leaf fn 63 "vs.core/rt-scat"
+leaf fn 64 "vs.analyzer/par-trace-mode"
+leaf fn 65 "VS_PAR_TRACE"
+leaf fn 66 "System/getenv"
+leaf fn 67 "1"
+leaf fn 68 "VS_PAR "
+leaf fn 69 "println"
+inline vs.analyzer/f1-first-mark?
+inline vs.analyzer/f1-local?
+inline vs.analyzer/f1-walk-or
+inline vs.analyzer/par-c
+inline vs.analyzer/par-chain
+inline vs.analyzer/par-inner-emit
+inline vs.analyzer/par-l2
+inline vs.analyzer/par-l3
+inline vs.analyzer/par-l4
+inline vs.analyzer/par-l6
+inline vs.analyzer/par-locals
+inline vs.analyzer/par-partition?
+inline vs.analyzer/par-s
+inline vs.analyzer/par-t
+inline vs.analyzer/par-trace!
+inline vs.analyzer/par-v
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

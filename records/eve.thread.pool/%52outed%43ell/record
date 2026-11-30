@@ -1,0 +1,79 @@
+vs-record 1
+name eve.thread.pool/RoutedCell
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:542f919d4bb907e25f603c24d5ba5ae1100d552782463b1bad5965d2a8fba63a 25
+module value value.wasm sha256:3a79e8808e6ad3e717a58f461dce75609e6ba0fd77ad5a2d935367ba9a714c32 496 kind=2
+module meta meta.wasm sha256:aa29f0d26bb406dc93de28d677072ff6e8fb21b50c260f20a17b29faabeb5885 491 kind=0
+module meta.1 meta.1.wasm sha256:9954ddd3fe9f5d6c2fb2bbebfcdf7b94a98ec9c18202e89dfb6863a2d29d23ec 726 kind=0
+module meta.2 meta.2.wasm sha256:0291be52bd458cb128b108e83d208ba36f6d1b39d47cfff2e2297ec270a743e6 714 kind=0
+module meta.3 meta.3.wasm sha256:e906b6c3e342934a835d01f5189e9520c54ad84bb30d9eead253d22267f2d826 781 kind=0
+module meta.4 meta.4.wasm sha256:5f4d41bde79a4025b801d00b374ac8beef4b6a05523c3079f24b73e5b14264e7 561 kind=0
+module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
+module meta.6 meta.6.wasm sha256:687a0f893cf9e1434958fc86b14aaa0d43b82a8597a332ae095dc4d787e79ebb 740 kind=0
+leaf value 0 "eve.thread.pool/RoutedCell"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.pool/RoutedCell"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.thread.pool/RoutedCell--vs-new"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread.pool"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01RoutedCell--vs-new"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "list"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.thread.pool/->RoutedCell"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.thread.pool"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01->RoutedCell"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "list"
+leaf meta.2 10 "merge"
+leaf meta.2 11 "vs.core/prog-h-def-meta!"
+leaf meta.3 0 "eve.thread.pool/RoutedCell--vs-new-ext"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.thread.pool"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01RoutedCell--vs-new-ext"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01m__vsrec"
+leaf meta.3 10 "\x01e__vsrec"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
+leaf meta.4 0 " vs-record "
+leaf meta.4 1 "eve.thread.pool/RoutedCell"
+leaf meta.4 2 "lookup-value"
+leaf meta.4 3 "vs.core/prog-h-type-key"
+leaf meta.4 4 "vs.core/rt-scat"
+leaf meta.4 5 "vs.core/rt-var-set!"
+leaf meta.5 0 "vs.core/prog-h-pr-install!"
+leaf meta.6 0 "eve.thread.pool/map->RoutedCell"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.thread.pool"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01map->RoutedCell"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01m__0"
+leaf meta.6 10 "list"
+leaf meta.6 11 "merge"
+leaf meta.6 12 "vs.core/prog-h-def-meta!"
+inline eve.thread.pool/RoutedCell--vs-new
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

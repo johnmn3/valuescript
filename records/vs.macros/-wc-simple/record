@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-wc-simple
 source src/vs/macros.vs
 span sha256:80faf6dafa5de9b220f2c1a77d2fcb700f27561c773d023db2656e9a65202533 7023
-module fn fn.wasm sha256:6cdf3aaa584712d9a83d5e125ec8654198ecc528921aceafa298f807cc5a6f30 23228 kind=1
+module fn fn.wasm sha256:e323e8cbffa7c0483e38b3536071cecbbb1fdfa17ad419556c5f48e531f42e93 23950 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.reader-host/isSet"
@@ -96,4 +96,4 @@ inline vs.macros/-wc-lit-byte
 inline vs.macros/-wc-lookup
 inline vs.macros/-wc-sub
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/pop-tail
 source vendor/eve/src/eve/vec.cljc
 span sha256:87ae657c1b0b60aaa8bbdf290d6afb20103c36c50fb773e3f6a1f440b7e83f6f 1132
-module meta meta.wasm sha256:7daa4e576bc3bef0e264e78e1b67dc9fc5cbe86f9c1fe075eb1a5a23d679eb75 1252 kind=0
-module fn fn.wasm sha256:9193f7dc21f1eda826a7f7aab4c4a65ed6ae979c50d0591087414c660d437c56 21501 kind=1 arity=68
+module meta meta.wasm sha256:1d0908a2987aafa8d1523fa44e470af92080971fc2f27b114f324a35c0d528e4 1330 kind=0
+module fn fn.wasm sha256:d666db69f0cd109b0a862eaf0aa0c68efb29a432bf0854f40cdbc61b2829f364 21388 kind=1 arity=68
 leaf meta 0 "eve.vec/pop-tail"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,5 +54,5 @@ leaf fn 26 "eve.deftype-proto.alloc/-sio-write-i32!"
 inline eve.vec/clone-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

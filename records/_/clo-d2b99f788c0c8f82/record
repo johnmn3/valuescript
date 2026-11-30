@@ -1,0 +1,11 @@
+vs-record 1
+name clo-d2b99f788c0c8f82
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:3ed12183472cfd3d2cb399252bdcc0c57b151321985388f5ffae87596f8c569c 250
+module clo-d2b99f788c0c8f82 clo-d2b99f788c0c8f82.wasm sha256:8e1b76adbfab87f876643da51962f9ee129a2b4dc1448f2a68e8d3dc5d982c43 550 kind=1 cid=clo-d2b99f788c0c8f82 capc=1 argc=1 arity=66
+leaf clo-d2b99f788c0c8f82 0 "\x02:name"
+leaf clo-d2b99f788c0c8f82 1 "get"
+leaf clo-d2b99f788c0c8f82 2 "symbol"
+leaf clo-d2b99f788c0c8f82 3 "eve.deftype-proto.sio/jvm-emit-field-read"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

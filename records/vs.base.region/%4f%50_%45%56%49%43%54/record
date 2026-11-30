@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/OP_EVICT
+source src/vs/base/region.vs
+span sha256:5516f7a18d6ee22072bf1aec74770780e9660650ca9c1f061984c1e911b854f0 26
+module value value.wasm sha256:3e8498078d0b5e8c25dcd038eabd9c945fab1e70cb7bd97f04c7a4396a5321f5 461 kind=2
+leaf value 0 "vs.base.region/OP_EVICT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,4 @@
 vs-pos 1 relative
 b0+15 2 2 11 2 39 vs.macros/-agg-pscr
 b0+23 2 2 3 2 44 vs.macros/-list2
-b0+25 2 -10 67 -10 118
-b0+29 2 2 3 2 44 vs.macros/-list2
-b0+233 2 -10 59 -9 86 vs.macros/-list3
-b0+406 2 2 3 2 44 vs.macros/-list2
-b0+414 0 0 0 0 0
+b0+438 0 0 0 0 0

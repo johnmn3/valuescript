@@ -5,7 +5,7 @@ b0+21 2 4 7 4 43
 b0+111 2 4 3 15 46
 b0+113 2 5 35 5 45 vs.wasm.backend/cx-mb
 b0+123 2 5 16 5 46
-b0+127 2 -2 24 -2 34 vs.wasm.backend/cx-mb
+b0+127 2 5 13 5 49
 b0+161 2 5 5 14 99
 b0+163 2 6 15 6 40 vs.wasm.backend/d-host-operand
 b0+177 2 5 5 14 99
@@ -17,30 +17,27 @@ b0+409 2 7 11 7 52 and
 b0+493 2 7 7 14 98
 b0+495 2 8 18 8 26 vs.wasm.backend/lsym
 b0+558 2 8 9 11 99
-b0+560 2 9 11 11 98
-b0+566 2 9 42 9 143
-b0+568 2 9 64 9 131
-b0+570 2 9 93 9 130
-b0+580 2 9 64 9 131
-b0+584 2 9 42 9 143
-b0+596 2 10 17 10 43 vs.wasm.backend/unbox-f64-inline-form
-b0+614 2 11 17 11 97
-b0+616 2 11 53 11 96
-b0+630 2 11 17 11 97
-b0+634 2 9 11 11 98
-b0+638 2 7 7 14 98
-b0+639 2 12 9 14 97
-b0+645 2 12 40 12 107
-b0+647 2 12 62 12 95
-b0+655 2 12 40 12 107
-b0+667 2 13 15 13 42 vs.wasm.backend/unbox-f64-inline-form
-b0+685 2 14 15 14 96
-b0+687 2 14 51 14 95
-b0+701 2 14 15 14 96
-b0+705 2 12 9 14 97
-b0+709 2 7 7 14 98
-b0+710 2 4 3 15 46
-b0+711 2 15 19 15 44 vs.wasm.backend/d-emit-as
-b0+843 2 15 5 15 45
-b0+847 2 4 3 15 46
-b0+848 0 0 0 0 0
+b0+560 2 9 93 9 130 vs.compiler-utils/dsl-list3
+b0+570 2 9 64 9 131 vs.compiler-utils/dsl-list2
+b0+580 2 9 42 9 143 vs.compiler-utils/dsl-list3
+b0+598 2 9 11 11 98 vs.compiler-utils/dsl-list6
+b0+600 2 10 17 10 43 vs.wasm.backend/unbox-f64-inline-form
+b0+622 2 9 11 11 98 vs.compiler-utils/dsl-list6
+b0+624 2 11 53 11 96 vs.compiler-utils/dsl-list4
+b0+638 2 11 17 11 97 vs.compiler-utils/dsl-list2
+b0+648 2 9 11 11 98 vs.compiler-utils/dsl-list6
+b0+666 2 7 7 14 98
+b0+667 2 12 62 12 95 vs.compiler-utils/dsl-list2
+b0+675 2 12 40 12 107 vs.compiler-utils/dsl-list3
+b0+693 2 12 9 14 97 vs.compiler-utils/dsl-list6
+b0+695 2 13 15 13 42 vs.wasm.backend/unbox-f64-inline-form
+b0+717 2 12 9 14 97 vs.compiler-utils/dsl-list6
+b0+719 2 14 51 14 95 vs.compiler-utils/dsl-list4
+b0+733 2 14 15 14 96 vs.compiler-utils/dsl-list2
+b0+743 2 12 9 14 97 vs.compiler-utils/dsl-list6
+b0+761 2 7 7 14 98
+b0+762 2 4 3 15 46
+b0+763 2 15 19 15 44 vs.wasm.backend/d-emit-as
+b0+899 2 15 5 15 45 vs.compiler-utils/pair-form
+b0+911 2 4 3 15 46
+b0+912 0 0 0 0 0

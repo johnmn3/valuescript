@@ -1,16 +1,27 @@
 vs-record 1
 name clo-6479bb7013a888ba
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:a83c0f56c25eddf3bb859579cdd79ddd7d53203918d91dc100d7db84294808ea 505
-order 1011037
-module clo-6479bb7013a888ba clo-6479bb7013a888ba.wasm sha256:62f80868c904b777e32792bb74e724f4fa03bed251a483c572e68858ab049336 554 kind=1 cid=clo-6479bb7013a888ba capc=2 argc=0 arity=66
-leaf clo-6479bb7013a888ba 0 "eve.flat-io/buf"
-leaf clo-6479bb7013a888ba 1 "eve.flat.chunk/flat-emit!"
-leaf clo-6479bb7013a888ba 2 "wPos"
-leaf clo-6479bb7013a888ba 3 "vs.interop/invoke"
-leaf clo-6479bb7013a888ba 4 "wRaw"
-leaf clo-6479bb7013a888ba 5 "eve.flat-io/ba-copy-of"
-leaf clo-6479bb7013a888ba 6 "eve.flat-io/chunk-bytes"
-leaf clo-6479bb7013a888ba 7 "eve.flat.chunk/sha-vec"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+span sha256:d1e2141c983dd9aff6a916e352742f8167757065ee2c51e92c9b80bf9940d9e1 752
+module clo-6479bb7013a888ba clo-6479bb7013a888ba.wasm sha256:5f3b898718ea3a28165df556c303b49416616d98144497f17b6796443b30f2f6 1729 kind=1 cid=clo-6479bb7013a888ba capc=2 argc=0 arity=66
+leaf clo-6479bb7013a888ba 0 "\x02:b"
+leaf clo-6479bb7013a888ba 1 "byte-array"
+leaf clo-6479bb7013a888ba 2 "atom"
+leaf clo-6479bb7013a888ba 3 "\x02:p"
+leaf clo-6479bb7013a888ba 4 "\x02:width"
+leaf clo-6479bb7013a888ba 5 "vs.core/rt-kvmap-own"
+leaf clo-6479bb7013a888ba 6 "eve.flat.chunk/flat-emit!"
+leaf clo-6479bb7013a888ba 7 "get"
+leaf clo-6479bb7013a888ba 8 "deref"
+leaf clo-6479bb7013a888ba 9 "vs.core/rt-scope-open-mark"
+leaf clo-6479bb7013a888ba 10 "vs.core/rt-lng-bits"
+leaf clo-6479bb7013a888ba 11 "vs.core/num-lt"
+leaf clo-6479bb7013a888ba 12 "vs.core/num-add"
+leaf clo-6479bb7013a888ba 13 "vs.core/num-double"
+leaf clo-6479bb7013a888ba 14 "aget"
+leaf clo-6479bb7013a888ba 15 "aset"
+leaf clo-6479bb7013a888ba 16 "vs.core/num-inc"
+leaf clo-6479bb7013a888ba 17 "vs.core/rt-drop-own"
+leaf clo-6479bb7013a888ba 18 "binary"
+leaf clo-6479bb7013a888ba 19 "eve.flat.chunk/sha-vec"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,11 +2,14 @@ vs-record 1
 name vs.wasm.encode/head?
 source src/vs/wasm/encode.vs
 span sha256:5c6549131cc1510fb92077e97791324f0c4ffdd5215bd94a9362808b083217e5 102
-module fn fn.wasm sha256:e0a02a6a3ebf737cf7802d80a7d73862df5bca5f102bf5506519ab1bb5b17891 681 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:014f1d4211499049af0ecd95dd8bb31a562c15c904441e03405e240a9cb3fc26 663 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "greater-than"
-leaf fn 3 "vs.compiler-utils/form-nth"
+leaf fn 3 "vs.form-runtime/formNth"
 leaf fn 4 "values-equal"
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

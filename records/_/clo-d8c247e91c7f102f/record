@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d8c247e91c7f102f
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-d8c247e91c7f102f clo-d8c247e91c7f102f.wasm sha256:ae16dbb3a41bf95b4920788029bf9c09b3073b91c70202f6326f80aca26f3e0f 534 kind=1 cid=clo-d8c247e91c7f102f capc=2 argc=1 arity=67
+leaf clo-d8c247e91c7f102f 0 "-eve?"
+leaf clo-d8c247e91c7f102f 1 "get"
+leaf clo-d8c247e91c7f102f 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

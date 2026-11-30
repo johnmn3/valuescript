@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/register-notify-listener!
 source vendor/eve/src/eve/atom.cljc
 span sha256:78ac4c9502db3d2605f7f458e0527dcc5fba1dcc4080717c9632d503039885e2 313
-module meta meta.wasm sha256:d9f15e508d2bbe7c00e2c5d93f5b794aca6803029de11b0596097c5c4d477eca 945 kind=0
-module fn fn.wasm sha256:cee6b6930791859f09fb38f5d99f48bbda61dc2347781fbf49ed3bf605aef4c2 525 kind=1 arity=65
+module meta meta.wasm sha256:0755d6fc2c3baaa8d67615b06ad3c99f1dd4afa4daf1892db0e86e17ded90708 1023 kind=0
+module fn fn.wasm sha256:1af8ff5335193d4a3d7b1eada1db3094cc9c9e583385abeb1af552abe55ed94b 623 kind=1 arity=65
 leaf meta 0 "eve.atom/register-notify-listener!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,5 @@ leaf fn 3 "eve.atom/watch-notify-listeners"
 leaf fn 4 "lookup-value"
 leaf fn 5 "conj"
 leaf fn 6 "vs.core/prog-h-state-swap-stmt3"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

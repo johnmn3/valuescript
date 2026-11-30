@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/global-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:a33aaea9591e63b9894c844d5be738aa449ef2604f4c72f642ba56b74d4eb3a1 196
-module meta meta.wasm sha256:ef48e53e0842bd9ac481d028902a76250f008dba6e3bce46244de12a52194293 795 kind=0
-module fn fn.wasm sha256:f366189917fc2f54c2ce90a2ce5dbb4a85d33eb17cd89a0d37a79b8152cfc3e3 524 kind=1 arity=64
+module meta meta.wasm sha256:a89b5d909ec08f206fc9383e90a358082c5ddb5b89e232f9f23974e199a72fc0 874 kind=0
+module fn fn.wasm sha256:a6c53c3602cc9d2d078a31c6857c72e14cca8ded049b07b325b0f6b23cc43f07 603 kind=1 arity=64
 leaf meta 0 "eve.atom/global-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "eve.atom/last-atom-domain"
 leaf fn 3 "deref"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

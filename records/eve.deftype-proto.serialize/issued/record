@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.serialize/issued
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:77345e942ff407729ce17e0324ecb6d308fd56b1aa8d3fd8216c85a135dd0b14 92
-module meta meta.wasm sha256:9318ccaa50eeeff9b486c2586aa05ce8fc5a7e31322306a690743d0293178d52 758 kind=0
+module meta meta.wasm sha256:5819d68211a2966ce173ed265c5a9b94e74459e5a767eb895d056c8fb5efe810 836 kind=0
 module fn fn.wasm sha256:e2e4494c2a1a2b6dedb56e5ae0d93c0609dd85680cf3a2a4cd6c6b97edb42b44 635 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.serialize/issued"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -26,4 +26,4 @@ leaf fn 1 "\x02:by-ref"
 leaf fn 2 "get"
 leaf fn 3 "some"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

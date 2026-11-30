@@ -1,0 +1,28 @@
+vs-record 1
+name eve.thread.task/core-namespaces
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:7a9322e6103068d169f4ac6c9cc355311105160d81458bec32cdd6b3d32efde6 262
+module value value.wasm sha256:d1a8743ac82071983a8cfc293f342d95d83fd32b6a15cf81a3204629d65d0001 550 kind=2
+module meta meta.wasm sha256:b880a81fb448ffdd75e904bfd439cc9ad29d57b9701ab5bfeec14dca883e3e86 926 kind=0
+leaf value 0 "eve.thread.task/core-namespaces"
+leaf value 1 "clojure.core"
+leaf value 2 "\x01clojure.core\x00deref"
+leaf value 3 "namespace"
+leaf value 4 "set"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.task/core-namespaces"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-namespaces"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "The namespaces a reader qualifies the core vocabulary with (@x reads as (<core>/deref x)): clojure.core's, and the\x0a   host's own as its syntax-quote names it \xe2\x80\x94 they differ by host."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

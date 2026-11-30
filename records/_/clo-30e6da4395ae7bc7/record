@@ -1,0 +1,23 @@
+vs-record 1
+name clo-30e6da4395ae7bc7
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+module clo-30e6da4395ae7bc7 clo-30e6da4395ae7bc7.wasm sha256:5f788bc6d74198b59e976ac0f60ba1b1587cfb4b458d4a4ad422737c8f7066ee 3288 kind=1 cid=clo-30e6da4395ae7bc7 capc=0 argc=3 arity=67
+leaf clo-30e6da4395ae7bc7 0 "\x02:vs-lay--1267614709"
+leaf clo-30e6da4395ae7bc7 1 "vs.core/rt-slot-ref"
+leaf clo-30e6da4395ae7bc7 2 "\x02:regions"
+leaf clo-30e6da4395ae7bc7 3 "vs.core/rt-field"
+leaf clo-30e6da4395ae7bc7 4 "\x02:data-offsets"
+leaf clo-30e6da4395ae7bc7 5 "\x02:block-sizes"
+leaf clo-30e6da4395ae7bc7 6 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf clo-30e6da4395ae7bc7 7 "lookup-value"
+leaf clo-30e6da4395ae7bc7 8 "vs.core/num-bnot"
+leaf clo-30e6da4395ae7bc7 9 "vs.core/rt-lng-bits"
+leaf clo-30e6da4395ae7bc7 10 "vs.core/num-ulong"
+leaf clo-30e6da4395ae7bc7 11 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf clo-30e6da4395ae7bc7 12 "aget"
+leaf clo-30e6da4395ae7bc7 13 "vs.core/num-mul"
+leaf clo-30e6da4395ae7bc7 14 "vs.core/num-add"
+leaf clo-30e6da4395ae7bc7 15 "vs.core/num-long"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

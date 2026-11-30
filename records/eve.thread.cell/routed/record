@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.cell/routed
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:02bc66efb03624ac8789ea6b2f810da46200f472045dcf3b3b54cb456078df3b 26
+module value value.wasm sha256:98bd47bc2ffa8982968c606b1f8bce0a01d634bd342e0c3edce6b9e5f33d6d3f 620 kind=2
+module meta meta.wasm sha256:0cac2d2cb05e0078bb76db7c57b15358eae4d3de6fecc530f88a102925f462e5 487 kind=0
+leaf value 0 "eve.thread.cell/routed"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.cell/routed"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

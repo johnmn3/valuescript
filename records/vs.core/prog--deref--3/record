@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--deref--3
 source src/vs/core.vs
-span sha256:bb8d182aaf42e63c6d012cf6dc7ae782b583b5363863351f7a9360cdb8c7de5b 337
-module fn fn.wasm sha256:3b1b2161e1ca7e4a98f9f69c946a75d8317bbf068b977d1cdabedeceb220b0b7 1508 kind=1
+span sha256:4228fe7ba79ef4476bf6a30ceb44b3d429613d8acd717fcc29cd8841ace0ede3 603
+module fn fn.wasm sha256:6bc19256fa70775e5c11a658a159d6628ed913085ffd2c98a065fcbe792d8afa 3285 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -15,9 +15,31 @@ leaf fn 8 "vs.core/rt-vfn?"
 leaf fn 9 "vs.core/rt-clo?"
 leaf fn 10 "vs.core/prog-h-promise-cap"
 leaf fn 11 "vs.core/rt-nil?"
-leaf fn 12 "vs.core/prog-h-promise-val"
-leaf fn 13 "vs.core/deref"
+leaf fn 12 "vs.core/rt-num?"
+leaf fn 13 "vs.core/rt-trunc"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "deref: ms must be a number"
+leaf fn 16 "vs.core/prog-h-throwable"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/rt-nano-time"
+leaf fn 19 "vs.core/rt-num"
+leaf fn 20 "vs.core/prog-h-promise-ready?"
+leaf fn 21 "vs.core/prog-h-promise-val"
+leaf fn 22 "greater-than"
+leaf fn 23 "Thread/sleep"
+leaf fn 24 "vs.core/prog-h-struct?"
+leaf fn 25 "vs.core/prog--get--2"
+leaf fn 26 "vs.core/rt-str?"
+leaf fn 27 "eve.thread.future/IFuture"
+leaf fn 28 "vs.core/rt-var-find"
+leaf fn 29 "vs.core/-atom?"
+leaf fn 30 "vs.core/deref"
+leaf fn 31 "-deref-within"
+leaf fn 32 "vs.core/rt-call3"
+inline vs.core/prog-h-eve-proto-impl
+inline vs.core/prog-h-promise-get
+inline vs.core/prog-h-promise-ms
 inline vs.core/prog-h-promise?
 inline vs.core/prog-h-vfuture?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

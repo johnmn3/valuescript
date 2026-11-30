@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/child-offsets-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b150851fc4552188b0a9cd34a918982652051f598302438f83227a981901d1fc 223
-module meta meta.wasm sha256:c2323827f3ccb46960ca24ff6b0e29752084417d42be08cd4c722ab3a5870566 948 kind=0
-module fn fn.wasm sha256:308e9bf0d7d64d6d7f35f3bf525d2cb4106518a47ee5112842b383461133f78f 2356 kind=1 arity=66
+module meta meta.wasm sha256:648ccafbdf29e1f513b8ecc162d1b3a90bc522eabd94a161dc5a0f1d7826a6a7 1026 kind=0
+module fn fn.wasm sha256:56294fa8a20050032cd764f78af0858268ae02308db9e440c0c14ef9755afc44 4424 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/child-offsets-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,15 +33,18 @@ leaf fn 3 "\x02:b"
 leaf fn 4 "vs.core/rt-field"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "eve.flat-io/varint"
-leaf fn 8 "nth"
-leaf fn 9 "\x02:wide?"
-leaf fn 10 "vs.core/num-ulong"
-leaf fn 11 "clo-8e5ba6df17dac64a"
-leaf fn 12 "range"
-leaf fn 13 "mapv"
-leaf fn 14 "vs.core/num-long"
+leaf fn 7 "binary-ubyte"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "nth"
+leaf fn 12 "\x02:wide?"
+leaf fn 13 "vs.core/num-ulong"
+leaf fn 14 "clo-8e5ba6df17dac64a"
+leaf fn 15 "range"
+leaf fn 16 "mapv"
+leaf fn 17 "vs.core/num-long"
 inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/width-of
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

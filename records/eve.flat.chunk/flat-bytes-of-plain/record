@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/flat-bytes-of-plain
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:584dcb5e29fa08a016b290dcd4b8ef63ce66111da76411551d44d1c2ea8e4773 473
-module meta meta.wasm sha256:8a86277d0c28a792ac3ea9125e25b297335d8e8ef8c06b157b9e8a4712193f97 1116 kind=0
-module fn fn.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 arity=65
+module meta meta.wasm sha256:34683f1473941a99badc2ed9622b7bdd0606df5f56b5d80646341aa22c2dcf70 1194 kind=0
+module fn fn.wasm sha256:04f7de6547e886fca9dd7624f071d47c88b6b96a2112a6fc45de14aabfed250f 455 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/flat-bytes-of-plain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value->eve-bytes"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

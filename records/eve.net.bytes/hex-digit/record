@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/hex-digit
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:01173a62b2f218e13fe4dd896376a8325f6f00e1507d1fae7f04547a2afe6234 98
-module meta meta.wasm sha256:46075acb48f1f22def3f580b63856f2c49595bd2c979cc5e62e1c1c998f42bd8 701 kind=0
-module fn fn.wasm sha256:af15562acc15f7433fce92b489e3da8bdfdb200603a25b9d0519b277f140c833 613 kind=1 arity=65
+module meta meta.wasm sha256:75456865ff7e905c6f145471f9a0c9714f1801b40306020592a9769fce5589bf 780 kind=0
+module fn fn.wasm sha256:f93f5eca851d5ac2b6376d5dffec03d1a1c2c430723ff45b3aade678bd7634d4 711 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/hex-digit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
 inline eve.net.bytes/hex-value
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

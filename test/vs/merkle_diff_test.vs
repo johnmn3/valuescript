@@ -17,8 +17,8 @@
    would test the runtime's key canonicalization, not the diff."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.merkle :as m]
-            [vs.net.bytes :as bytes]
-            [vs.net.walk :as walk]))
+            [vs.base.net.bytes :as bytes]
+            [vs.net.blobs :as walk]))
 
 ;; ── a seeded generator (MINSTD: s' = 48271 s mod 2^31 - 1, every product under 2^53) ────────────────────────────────
 (defn- rng [seed] (atom (inc (mod seed 2147483646))))
@@ -221,7 +221,7 @@
 ;; CID and INNER_OFFSET, which the page table rebases) or a block by its content (eve_block_adopt: a block page of this
 ;; slab's, each collection child slot a reference by content — page-CID 0, INNER_OFFSET 0, the child's SHA). Either way
 ;; the raw INNER_OFFSET names no block of this slab, and the walk must ask the kernel's resolver. Here every block of two
-;; values is cut as its wire image (vs.net.walk/walk-all) and adopted again under its key (rt-block-adopt!): the same
+;; values is cut as its wire image (vs.base.net.walk/walk-all) and adopted again under its key (rt-block-adopt!): the same
 ;; entries, at other offsets, every slot by content.
 
 (defn- by-content

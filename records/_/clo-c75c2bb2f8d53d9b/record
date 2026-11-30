@@ -1,0 +1,24 @@
+vs-record 1
+name clo-c75c2bb2f8d53d9b
+source src/java/util/Iterator.vs
+span sha256:a9b995227c5dfd72af2880c01b9023e789be0aba9903439c64b8e02c027f7839 914
+module clo-c75c2bb2f8d53d9b clo-c75c2bb2f8d53d9b.wasm sha256:3f114fdda25dc342dbab2aa9c4f704f7d726cb59c11681dd2a29bf972b9ed18e 1226 kind=1 cid=clo-c75c2bb2f8d53d9b capc=0 argc=2 arity=66
+leaf clo-c75c2bb2f8d53d9b 0 "\x02:pos"
+leaf clo-c75c2bb2f8d53d9b 1 "get"
+leaf clo-c75c2bb2f8d53d9b 2 "deref"
+leaf clo-c75c2bb2f8d53d9b 3 "\x02:items"
+leaf clo-c75c2bb2f8d53d9b 4 "count"
+leaf clo-c75c2bb2f8d53d9b 5 "reset!"
+leaf clo-c75c2bb2f8d53d9b 6 "\x02:last"
+leaf clo-c75c2bb2f8d53d9b 7 "nth"
+leaf clo-c75c2bb2f8d53d9b 8 "\x02:vs-type"
+leaf clo-c75c2bb2f8d53d9b 9 "java.util.NoSuchElementException"
+leaf clo-c75c2bb2f8d53d9b 10 "\x02:message"
+leaf clo-c75c2bb2f8d53d9b 11 "\x02:cause"
+leaf clo-c75c2bb2f8d53d9b 12 "vs.core/rt-kvmap-own"
+leaf clo-c75c2bb2f8d53d9b 13 "throw-error"
+leaf clo-c75c2bb2f8d53d9b 14 "fn?"
+leaf clo-c75c2bb2f8d53d9b 15 "accept"
+leaf clo-c75c2bb2f8d53d9b 16 "vs.interop/invoke"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,36 @@
+vs-record 1
+name eve.thread.cell/enqueue!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:6e5f311381c0d39de05418b32fad42600d04dc901e45d8d072bdf59c963ec4fb 160
+module meta meta.wasm sha256:71ae47ae5b30a95233ef4088bf777c55f21134e703c6e1a4a8e41ac28a6ac299 847 kind=0
+module fn fn.wasm sha256:2edced20764dffbd1a3ba464216ff3a0993b861f763046bfc8ea4c80984e6aec 807 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/enqueue!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01enqueue!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Put entry e (queued) into the cell of its pool and wake an idle thread."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01e"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "deref"
+leaf fn 1 "\x02:pool"
+leaf fn 2 "get"
+leaf fn 3 "eve.thread.cell/pools"
+leaf fn 4 "lookup-value"
+leaf fn 5 "eve.thread.cell/IPoolEngine--vs-t--cell"
+leaf fn 6 "vs.core/rt-ptab-call1"
+leaf fn 7 "eve.thread.cell/ICell--vs-t--submit!"
+leaf fn 8 "vs.core/rt-ptab-call2"
+inline eve.thread.cell/-cell
+inline eve.thread.cell/-submit!
+inline eve.thread.cell/find-pool
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

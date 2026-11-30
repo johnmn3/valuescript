@@ -111,9 +111,10 @@
 
 (defn view
   "the module at path, as read for the comparison: {:m :names :stream :record}, the stream and record whose leaves mask
-   its i32.consts; nil when the file is missing, empty or not a module (objdump prints no code for it)"
+   its i32.consts; nil when the file is missing, empty or not a module (objdump prints no code for it). The file is
+   read as a binary (slurp-bytes); wasm/parse reads it through one view"
   [path st k]
-  (let [b (try (slurp path) (catch Exception e ""))]
+  (let [b (try (slurp-bytes path) (catch Exception e (binary)))]
     (when (> (count b) 0)
       (let [m (try (wasm/parse b) (catch Exception e nil))]
         (when m {:m m :names (names m) :stream st :record k})))))

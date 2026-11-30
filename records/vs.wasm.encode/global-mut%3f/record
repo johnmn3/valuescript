@@ -2,12 +2,12 @@ vs-record 1
 name vs.wasm.encode/global-mut?
 source src/vs/wasm/encode.vs
 span sha256:70ed6e2519e6f6969a683f97c03f0cc6bb5156f90e2c45d079bad13ed15b7dcc 95
-module fn fn.wasm sha256:6ad59edf10796350bc053e5d7e64cda81e8ef6fdd85f3624e4075128e7f58dda 693 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:bbefd0fdfbf2c54b57185c9650b03e8f5c4ac25bbaefb6bccd86ea96c40ebff1 683 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.form-runtime/formNth"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:mut"
 leaf fn 4 "get"
 inline vs.wasm.encode/fnth-or
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

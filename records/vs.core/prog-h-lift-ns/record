@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lift-ns
 source src/vs/core.vs
 span sha256:50fe8f43bdb79b84c73d9a5932f3f58c9f0d53623357152bcd2f6c0515eb5667 497
-module fn fn.wasm sha256:a2ea70f2b415ecf38d66d93749a254de6f406f1e6b1f9ceb559efcb4b1585ba3 2185 kind=1
+module fn fn.wasm sha256:228f038b77e673c20a924fae60673239ea6f1df426a04691a7c702a90a168b93 2235 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-nil?"
@@ -23,4 +23,4 @@ leaf fn 16 "vs.core/prog--symbol--1"
 leaf fn 17 "vs.core/prog--conj"
 inline vs.core/prog-h-strip-ns
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/decimal-value
 source src/java/lang/Character.vs
 span sha256:16b983fac422f80dbe38d3b0929ed6ed42b4f5f17fdb703f85ef5c1c29a674aa 340
-order 1006957
-module fn fn.wasm sha256:07923dadda1b884107ad3ffc7f9c09d39c974bf7f6df438f99679491e5a3dfea 1380 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:c13ebd9709c560b6c246a3f06977e53729f818bf793e6f3b40436f70e1faa39b 1478 kind=1 arity=65
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
 leaf fn 2 "java.lang.Character/digit-zeros"
@@ -12,4 +12,4 @@ leaf fn 4 "count"
 leaf fn 5 "values-equal"
 leaf fn 6 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

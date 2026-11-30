@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+11 2 3 3 3 71
-b0+13 2 3 28 3 38 vs.wasm.backend/w6k-s
-b0+45 2 -2 32 -2 141 vs.wasm.backend/d-host-operand
-b0+59 2 3 3 3 71
-b0+63 0 0 0 0 0
+b0+11 2 3 28 3 38 vs.wasm.backend/w6k-s
+b0+43 2 3 3 3 71 vs.compiler-utils/dsl-list3
+b0+45 2 3 39 3 70 vs.wasm.backend/d-host-operand
+b0+59 2 3 3 3 71 vs.compiler-utils/dsl-list3
+b0+71 0 0 0 0 0

@@ -2,14 +2,16 @@ vs-record 1
 name vs.wasm.backend/sym-bytes
 source src/vs/wasm/backend.vs
 span sha256:1590d9cbaf81f74106322e7c1b8ae0cd78099dd4665031cab3344e29a5c80feb 294
-module fn fn.wasm sha256:53a66d012f0d938a2a122d689445c5202f4280875185b12ab2a739fc78457635 541 kind=1
-leaf fn 0 "\x01wasm\x00bit-and"
-leaf fn 1 "\x01wasm\x00>"
-leaf fn 2 "\x01wasm\x00i32-load"
-leaf fn 3 "\x02:offset"
-leaf fn 4 "vs.compiler-utils/dsl-list4"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:03469d477f5c3c2fe1e5af7c414784ab969e87e9db0a7a59f36ed6a148fa4a85 539 kind=1
+leaf fn 0 "\x01wasm\x00i32-load"
+leaf fn 1 "\x02:offset"
+leaf fn 2 "vs.core/rt-flist4"
+leaf fn 3 "\x01wasm\x00>"
+leaf fn 4 "vs.core/rt-flist3"
+leaf fn 5 "\x01wasm\x00i32-load8-u"
 leaf fn 6 "\x01wasm\x00="
-leaf fn 7 "\x01wasm\x00i32-load8-u"
+leaf fn 7 "\x01wasm\x00bit-and"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

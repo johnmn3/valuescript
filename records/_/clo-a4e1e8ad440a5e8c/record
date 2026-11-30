@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a4e1e8ad440a5e8c
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-a4e1e8ad440a5e8c clo-a4e1e8ad440a5e8c.wasm sha256:02308cc34dcebe158d2fb28c465cefe68f886adb78493227dbaa6862508cdd3c 613 kind=1 cid=clo-a4e1e8ad440a5e8c capc=0 argc=4 arity=68
+leaf clo-a4e1e8ad440a5e8c 0 "vs.core/num-add"
+leaf clo-a4e1e8ad440a5e8c 1 "mmap/cas-i64!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.thread.pool/reroute-fn
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:1c588a34f2234056490242d1f6afd7626da4b71c3b1c7f976f02bb71f7ac29a3 49
+module meta meta.wasm sha256:dba85f6b63b788c1c81c02f845c0ad9fea7b8d44a65a1caca0d02366354fac73 786 kind=0
+module fn fn.wasm sha256:5ac6b69c07499f07c554a3b07033253f91cac6ebe6caeb403701bb306b093128 508 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/reroute-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reroute-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-ab05b599b5575f97"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -15,7 +15,7 @@ b0+101 2 3 16 3 38
 b0+111 2 2 15 4 31
 b0+113 2 3 39 3 59
 b0+123 2 2 15 4 31
-b0+125 2 -30 12 -19 73 vs.macros/-acc-into
+b0+125 2 3 60 3 80
 b0+135 2 2 15 4 31
 b0+137 2 3 81 3 95
 b0+147 2 2 15 4 31
@@ -25,48 +25,46 @@ b0+161 2 4 16 4 30
 b0+171 2 2 15 4 31
 b0+173 2 2 3 19 45
 b0+175 2 8 5 19 44
-b0+180 2 9 67 9 80 vs.macros/-sym
-b0+190 2 9 60 9 81 vs.macros/-acc1
-b0+202 2 9 49 10 122 vs.macros/-acc-push
-b0+204 2 10 68 10 115
-b0+212 2 10 60 10 121 vs.macros/-list2
-b0+603 2 9 49 10 122 vs.macros/-acc-push
-b0+613 2 9 38 11 111 vs.macros/-acc-push
-b0+615 2 11 57 11 104
-b0+623 2 11 49 11 110 vs.macros/-list2
-b0+1014 2 9 38 11 111 vs.macros/-acc-push
-b0+1024 2 9 27 12 71 vs.macros/-acc-push
-b0+1026 2 12 46 12 64 vs.macros/-core-sym
-b0+1034 2 12 38 12 70 vs.macros/-list2
-b0+1425 2 9 27 12 71 vs.macros/-acc-push
-b0+1435 2 9 16 13 33 vs.macros/-acc-push
-b0+1445 2 8 5 19 44
-b0+1466 2 14 11 14 30
-b0+1468 2 14 16 14 29
-b0+1474 2 14 11 14 30
-b0+1505 2 14 7 19 43
-b0+1507 2 15 16 15 23
-b0+1513 2 15 74 15 87
-b0+1568 2 15 69 15 90
-b0+1576 2 15 58 15 91 vs.macros/-core-sym
-b0+1586 2 15 50 15 97 vs.macros/-list2
-b0+1977 2 15 35 15 98 vs.macros/-acc-push
-b0+1987 2 15 24 15 121 vs.macros/-acc-push
-b0+1989 2 15 104 15 117
-b0+2044 2 15 99 15 120
-b0+2052 2 15 24 15 121 vs.macros/-acc-push
-b0+2062 2 14 7 19 43
-b0+2085 2 16 77 16 119
-b0+2093 2 16 69 16 125 vs.macros/-list2
-b0+2484 2 16 54 16 126 vs.macros/-acc-push
-b0+2494 2 16 43 17 63 vs.macros/-acc-push
-b0+2504 2 16 32 18 56 vs.macros/-acc-push
-b0+2506 2 18 43 18 55 vs.macros/-kw
-b0+2516 2 16 32 18 56 vs.macros/-acc-push
-b0+2526 2 16 21 19 41 vs.macros/-acc-push
-b0+2536 2 16 9 19 42 vs.macros/-make-list
-b0+2538 2 -15 23 -15 59 vs.macros/-list2
-b0+2720 2 16 9 19 42 vs.macros/-make-list
-b0+2917 2 14 7 19 43
-b0+2918 2 8 5 19 44
-b0+2919 0 0 0 0 0
+b0+188 2 9 67 9 80 vs.macros/-sym
+b0+198 2 9 60 9 81 vs.macros/-acc1
+b0+210 2 9 49 10 122 vs.macros/-acc-push
+b0+212 2 10 68 10 115
+b0+220 2 10 60 10 121 vs.macros/-list2
+b0+635 2 9 49 10 122 vs.macros/-acc-push
+b0+645 2 9 38 11 111 vs.macros/-acc-push
+b0+647 2 11 57 11 104
+b0+655 2 11 49 11 110 vs.macros/-list2
+b0+1070 2 9 38 11 111 vs.macros/-acc-push
+b0+1080 2 9 27 12 71 vs.macros/-acc-push
+b0+1082 2 12 46 12 64 vs.macros/-core-sym
+b0+1090 2 12 38 12 70 vs.macros/-list2
+b0+1505 2 9 27 12 71 vs.macros/-acc-push
+b0+1515 2 9 16 13 33 vs.macros/-acc-push
+b0+1525 2 8 5 19 44
+b0+1562 2 14 11 14 30
+b0+1564 2 14 16 14 29
+b0+1570 2 14 11 14 30
+b0+1601 2 14 7 19 43
+b0+1603 2 15 16 15 23
+b0+1609 2 15 74 15 87
+b0+1664 2 15 69 15 90
+b0+1672 2 15 58 15 91 vs.macros/-core-sym
+b0+1682 2 15 50 15 97 vs.macros/-list2
+b0+2097 2 15 35 15 98 vs.macros/-acc-push
+b0+2107 2 15 24 15 121 vs.macros/-acc-push
+b0+2109 2 15 104 15 117
+b0+2164 2 15 99 15 120
+b0+2172 2 15 24 15 121 vs.macros/-acc-push
+b0+2182 2 14 7 19 43
+b0+2205 2 16 77 16 119
+b0+2213 2 16 69 16 125 vs.macros/-list2
+b0+2628 2 16 54 16 126 vs.macros/-acc-push
+b0+2638 2 16 43 17 63 vs.macros/-acc-push
+b0+2648 2 16 32 18 56 vs.macros/-acc-push
+b0+2650 2 18 43 18 55 vs.macros/-kw
+b0+2660 2 16 32 18 56 vs.macros/-acc-push
+b0+2670 2 16 21 19 41 vs.macros/-acc-push
+b0+2680 2 16 9 19 42 vs.macros/-make-list
+b0+3085 2 14 7 19 43
+b0+3086 2 8 5 19 44
+b0+3087 0 0 0 0 0

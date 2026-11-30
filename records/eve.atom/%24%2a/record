@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/$*
 source vendor/eve/src/eve/atom.cljc
-span sha256:0d03350ae07d458b8d85236c0dab5791342d70a07c0767373b58c843b01f49a8 330
-module meta meta.wasm sha256:8d5f4159bbbe8f6ff4dd17706160da935082ac2bf0af36e77255c9b036343933 959 kind=0
-module fn fn.wasm sha256:e597b5ffc18c9f806f60dfe583578076e6f6015f71a3860827e2dde44dc56931 412 kind=1 arity=65
+span sha256:6b2fe7a42a7036d607b59b006078cf6b6d9588a17a90278dc2cfe58810ff244e 374
+module meta meta.wasm sha256:17dda5dd2d18f5434b514fcbd7e5aaebc664eb52464f6a95336a83dba9562114 1037 kind=0
+module fn fn.wasm sha256:cb6459caa2ce8fd7855fba6037406e3c7c18bf6f712c7e36f3851582bb23e23a 696 kind=1 arity=65
 leaf meta 0 "eve.atom/$*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,8 +20,12 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.deftype-proto.data/eve->clj"
-leaf fn 1 "make-fn-value"
-leaf fn 2 "eve.read-region/run"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 0 "eve.atom/region-off"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve.deftype-proto.data/eve->clj"
+leaf fn 4 "make-fn-value"
+leaf fn 5 "eve.read-region/run"
+inline eve.atom/region-off?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

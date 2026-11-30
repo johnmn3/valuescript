@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-coll-merge-with
 source src/vs/core.vs
 span sha256:eff8f311cb627b5683485b9433e8becb21c628e2502c0f0a4eb49fdf0c4a7275 1677
-module fn fn.wasm sha256:0a30f3fbd44948bc213045a55d74eab249a18e58a9e94fd05e4725699106289f 3274 kind=1
+module fn fn.wasm sha256:1d687bb23f50ce5cc0055756c04d9cb4de3180927f2bf53a059025af2c78c20b 3298 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/flat-promote"
 leaf fn 2 "vs.core/rt-nil?"
@@ -40,4 +40,4 @@ leaf fn 33 "Don't know how to create ISeq from: "
 inline vs.core/prog-h-lin-map?
 inline vs.core/prog-h-lin-seal
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

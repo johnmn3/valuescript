@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 13 2 34 vs.jit-wasm/ir-params-nil?
-b0+74 2 1 1 8 33 defn
+b0+74 2 2 8 2 35
 b0+155 2 2 3 8 32 and
 b0+241 2 3 11 3 30
 b0+247 2 3 8 3 33

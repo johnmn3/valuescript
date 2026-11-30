@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c247b7f48ea63601
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:b1fc2162ea772656f01351fd25f7c9098d822dedf9a161182950e95d92462f4d 74
+module clo-c247b7f48ea63601 clo-c247b7f48ea63601.wasm sha256:44e78aa2e8e2ca975a43afb0dd9c95e497d031ec4699377f0030ee5317f88e04 542 kind=1 cid=clo-c247b7f48ea63601 capc=2 argc=1 arity=67
+leaf clo-c247b7f48ea63601 0 "-chunked-next"
+leaf clo-c247b7f48ea63601 1 "get"
+leaf clo-c247b7f48ea63601 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

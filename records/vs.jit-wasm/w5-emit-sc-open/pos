@@ -1,8 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 3 2 64
-b0+13 2 -4 82 -4 99 vs.jit-wasm/w5-guarded?
-b0+101 2 -11 96 -11 118
+b0+13 2 2 44 2 63 vs.jit-wasm/w5-sc-fi-open
 b0+105 2 2 3 2 64
 b0+156 0 0 0 0 0
 b0+157 2 3 3 3 40

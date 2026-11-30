@@ -2,21 +2,23 @@ vs-record 1
 name vs.wasm.backend/d-w6z-emit-frame-store-off
 source src/vs/wasm/backend.vs
 span sha256:28a5a6d52acfa39be14b8e278192e7a545a531aee80dcbfb471d4b91d080bde8 381
-module fn fn.wasm sha256:b871d64081c526fc79baa18276c4e2b46aee8014226bc4dfb57fdc0b093eade3 787 kind=1
+module fn fn.wasm sha256:d54a0db2bb6ae5e6e00880c102f018e0e8b456bf58b57c11b05d3227a6cb082e 787 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "l"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "\x01wasm\x00*"
+leaf fn 5 "vs.wasm.backend/d-host-operand-c"
 leaf fn 6 "\x01wasm\x00local-tee"
-leaf fn 7 "vs.wasm.backend/d-host-operand-c"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf fn 9 "\x01wasm\x00not="
-leaf fn 10 "\x01wasm\x00i32-load"
-leaf fn 11 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "vs.core/rt-flist2"
+leaf fn 10 "\x01wasm\x00not="
+leaf fn 11 "\x01wasm\x00*"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

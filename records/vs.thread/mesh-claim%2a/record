@@ -1,8 +1,0 @@
-vs-record 1
-name vs.thread/mesh-claim*
-source src/vs/thread.vs
-span sha256:198e5e59bf29e7bc5f53017de05eb80aac742ea6819a5aae661f7430c56a37c7 30
-order 1007638
-module fn fn.wasm sha256:bb83092d103faa1b94c471b0a2527cf5fb093525616a14883c345aa182e82ee7 315 kind=1 arity=66
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

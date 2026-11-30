@@ -1,0 +1,9 @@
+vs-record 1
+name clo-62365c347a8afbbb
+source src/java/io/Reader.vs
+span sha256:af03ebdc433161610638b6591ee305d32eade66c8f9ddc41d8f1dd4cbd630280 767
+module clo-62365c347a8afbbb clo-62365c347a8afbbb.wasm sha256:c6fec27c9390130022cea7be7b0107f49e44428599f5423a9f0b175494992ca8 460 kind=1 cid=clo-62365c347a8afbbb capc=0 argc=1 arity=65
+leaf clo-62365c347a8afbbb 0 "-ready"
+leaf clo-62365c347a8afbbb 1 "vs.interop/invoke"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

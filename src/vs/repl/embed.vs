@@ -34,7 +34,7 @@
             [clojure.java.io]
             [java.lang.String]
             [java.util.Date]
-            [vs.fetch]
+            [vs.http]
             [vs.repl.eval :as ev]
             [vs.repl.read :as rd]
             [vs.repl.session :as rs]

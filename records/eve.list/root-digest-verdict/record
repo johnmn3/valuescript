@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/root-digest-verdict
 source vendor/eve/src/eve/list.cljc
 span sha256:3a94e24edaac9cefe651600c829d3c02ad5917334f755438d0de8f255bf68555 1259
-module meta meta.wasm sha256:bedcaa76bc0a978540965c1a688fedea9d1bdbfbd59826e01fea9ca838d3bc74 1832 kind=0
-module fn fn.wasm sha256:e8d7049cc05366b537d28ad709f8c0a6a37ef15b947cbd4e1dc16e0e9061f01b 1171 kind=1 arity=66
+module meta meta.wasm sha256:92113ffdbcc95e57f4d714bdb70b2f2193c223aa4da4dfd0f7379560e774c49e 1910 kind=0
+module fn fn.wasm sha256:1208894ce34370cf66561450e90545ebc14885feac35875be0536933e086a53e 1296 kind=1 arity=66
 leaf meta 0 "eve.list/root-digest-verdict"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.digest/digest-verdict
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,32 @@
+vs-record 1
+name clo-d450a92e748d334d
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-d450a92e748d334d clo-d450a92e748d334d.wasm sha256:c1ca573662b90ecd526a97e323b15f49a4b7d03ef7d1564ffbb98d6564c23a88 3006 kind=1 cid=clo-d450a92e748d334d capc=0 argc=2 arity=66
+leaf clo-d450a92e748d334d 0 "\x02:vs-lay-1936406032"
+leaf clo-d450a92e748d334d 1 "vs.core/rt-slot-ref"
+leaf clo-d450a92e748d334d 2 "\x02:sio__"
+leaf clo-d450a92e748d334d 3 "vs.core/rt-field"
+leaf clo-d450a92e748d334d 4 "\x02:offset__"
+leaf clo-d450a92e748d334d 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-d450a92e748d334d 6 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
+leaf clo-d450a92e748d334d 7 "lookup-value"
+leaf clo-d450a92e748d334d 8 "vs.core/rt-ptab-call1"
+leaf clo-d450a92e748d334d 9 "eve.deftype-proto.data/ISabStorable--vs-t--sab-tag"
+leaf clo-d450a92e748d334d 10 "eve.deftype-proto.serialize/sab-tag->fast-tag*"
+leaf clo-d450a92e748d334d 11 "deref"
+leaf clo-d450a92e748d334d 12 "get"
+leaf clo-d450a92e748d334d 13 "encode-eve-pointer: no pointer tag registered for -sab-tag"
+leaf clo-d450a92e748d334d 14 "\x02:sab-tag"
+leaf clo-d450a92e748d334d 15 "vs.core/rt-kvmap-own"
+leaf clo-d450a92e748d334d 16 "ex-info"
+leaf clo-d450a92e748d334d 17 "throw-error"
+leaf clo-d450a92e748d334d 18 "byte-array"
+leaf clo-d450a92e748d334d 19 "vs.core/num-long"
+leaf clo-d450a92e748d334d 20 "vs.core/num-ubyte"
+leaf clo-d450a92e748d334d 21 "vs.core/rt-store!"
+leaf clo-d450a92e748d334d 22 "vs.core/rt-acc-set"
+leaf clo-d450a92e748d334d 23 "aset"
+leaf clo-d450a92e748d334d 24 "vs.core/rt-lng-bits"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

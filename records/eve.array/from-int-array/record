@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/from-int-array
 source vendor/eve/src/eve/array.cljc
 span sha256:d0777c9a970351dd2458e754ee75331c2c8e99c589174339408772ccf51a12ae 304
-module meta meta.wasm sha256:246f7375c3cf71bf5d2592a65caec6acd23152e37420f7aa379abd64224e1ac5 854 kind=0
-module fn fn.wasm sha256:5cb969f06bed4ae4c5e228bd459141e1b7021287244f1220a90ab70a76b2de57 4479 kind=1 arity=65
+module meta meta.wasm sha256:139cf1f164bb68d253608cae88f1ec552590de941f8b61f6ecc70ffaee960fd3 932 kind=0
+module fn fn.wasm sha256:57fddda532c17510c5c826e9bdac0987ea852690bb319922d4eac1b34cc3f59c 5167 kind=1 arity=65
 leaf meta 0 "eve.array/from-int-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,30 +28,32 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "alength"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "byte-array"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "aget"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "vs.core/num-ubyte"
-leaf fn 11 "aset"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "\x02:int32"
-leaf fn 14 "eve.array/eve-array-uninit"
-leaf fn 15 "vs.core/num-pos?"
-leaf fn 16 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 17 "vs.core/rt-ptab-call1"
-leaf fn 18 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 19 "eve.array/HEADER_SIZE"
-leaf fn 20 "number?"
-leaf fn 21 "mmap/i32"
-leaf fn 22 "mmap/u8!"
-leaf fn 23 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 24 "clo-727a46a9b38607d2"
-leaf fn 25 "range"
-leaf fn 26 "mapv"
-leaf fn 27 "eve.array/flat-eve-array"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-double"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "vs.core/num-ubyte"
+leaf fn 13 "aset"
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "\x02:int32"
+leaf fn 16 "eve.array/eve-array-uninit"
+leaf fn 17 "vs.core/num-pos?"
+leaf fn 18 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 19 "vs.core/rt-ptab-call1"
+leaf fn 20 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 21 "eve.array/HEADER_SIZE"
+leaf fn 22 "number?"
+leaf fn 23 "mmap/i32"
+leaf fn 24 "mmap/u8!"
+leaf fn 25 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 26 "clo-727a46a9b38607d2"
+leaf fn 27 "range"
+leaf fn 28 "mapv"
+leaf fn 29 "eve.array/flat-eve-array"
 inline eve.array/from-element-bytes
 inline eve.encoding/i32s->bytes-le
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

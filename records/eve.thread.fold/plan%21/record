@@ -1,0 +1,24 @@
+vs-record 1
+name eve.thread.fold/plan!
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:f97b30f5ba5ad1c39ecaaafd194bd1e7efc5f4cfbcf4742bb39bffe3c9055a0b 63
+module meta meta.wasm sha256:bea3ef36e85cd232cfaafa6b1505f2c90c536f0fbfd9a17f4c2af60d982c10fa 802 kind=0
+module fn fn.wasm sha256:25f7099e5e4ac6aca25b3deadfeb0f96ef91a41cbad18fccbe1680f750e4d129 582 kind=1 arity=66
+leaf meta 0 "eve.thread.fold/plan!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01plan!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01on-plan"
+leaf meta 10 "\x01plan"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

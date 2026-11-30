@@ -13,6 +13,12 @@
   (try (slurp (str "vs/toolchain/fixtures/" f))
        (catch Exception e (slurp (str "toolchain/fixtures/" f)))))
 
+(defn- fixture-bin
+  "the fixture's bytes as a binary (the core's value, slurp-bytes): the reader takes it through one view"
+  [f]
+  (try (slurp-bytes (str "vs/toolchain/fixtures/" f))
+       (catch Exception e (slurp-bytes (str "toolchain/fixtures/" f)))))
+
 (defn- refusal [bytes]
   (try (wasm/parse bytes) nil (catch Exception e (ex-message e))))
 
@@ -96,16 +102,27 @@
                                         :slots [["link.init" 12] ["rest.new" -1]]})))))
     (testing "every fact, byte for byte"
       (is (= (fixture "tiny.facts") (facts/facts m nil)))
-      (is (= (fixture "tiny.tramps.facts") (facts/facts m #{11 13}))))))
+      (is (= (fixture "tiny.tramps.facts") (facts/facts m #{11 13}))))
+    (testing "the module as a binary reads as its byte string does: parse and parse-code take one view"
+      (let [b (fixture-bin "tiny.wasm") mb (wasm/parse b) cb (wasm/parse-code b) cs (wasm/parse-code s)]
+        (is (binary? b))
+        (is (= s (:bytes mb)))
+        (is (= (fixture "tiny.facts") (facts/facts mb nil)))
+        (is (= [(:sections cs) (:customs cs) (:nimp cs) (:ndef cs) (vec (:bodies cs))]
+               [(:sections cb) (:customs cb) (:nimp cb) (:ndef cb) (vec (:bodies cb))]))
+        (is (= "not a wasm module" (refusal (binary))))))))
 
 (deftest refusals
   (let [s (fixture "tiny.wasm")]
     (is (= "not a wasm module" (refusal "")))
-    (is (= "not a wasm module" (refusal (str "\u0000asm" (subs s 4 8) "x"))))
+    (is (= "not a wasm module" (refusal (str "\u0002asm" (subs s 4)))) "a wrong magic byte")
+    (is (= "section sizes overrun the module" (refusal (str (subs s 0 8) "\u0001"))) "cut after a section's id")
     (is (= "not a wasm module" (refusal (str (subs s 0 4) "\u0002" (subs s 5)))))
     (is (= "section sizes overrun the module" (refusal (subs s 0 100))))
     (is (= "section sizes overrun the module" (refusal (subs s 0 (- (count s) 1)))))))
 
 (deftest real-artifact
   (testing "the committed core: every fact, byte for byte"
-    (is (= (fixture "valuescript-core.facts") (facts/facts (wasm/parse (fixture "valuescript-core.wasm")) nil)))))
+    (is (= (fixture "valuescript-core.facts") (facts/facts (wasm/parse (fixture "valuescript-core.wasm")) nil))))
+  (testing "the committed core as a binary: the same facts"
+    (is (= (fixture "valuescript-core.facts") (facts/facts (wasm/parse (fixture-bin "valuescript-core.wasm")) nil)))))

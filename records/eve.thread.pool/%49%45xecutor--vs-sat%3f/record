@@ -1,0 +1,45 @@
+vs-record 1
+name eve.thread.pool/IExecutor--vs-sat?
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:5e395f027d6ac94b293de58a122353c3ee437c7fc78e67fd2c782f47f4e0dc6a 449
+order 1000000
+module fn fn.wasm sha256:538519966fc7931f16dac59d255f92f2f4a580fc26b6be6c8998c3c45d854785 2878 kind=1 arity=65
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "map?"
+leaf fn 2 "map"
+leaf fn 3 "string?"
+leaf fn 4 "string"
+leaf fn 5 "number?"
+leaf fn 6 "number"
+leaf fn 7 "boolean?"
+leaf fn 8 "boolean"
+leaf fn 9 "nil"
+leaf fn 10 "fn?"
+leaf fn 11 "function"
+leaf fn 12 "keyword?"
+leaf fn 13 "keyword"
+leaf fn 14 "vector?"
+leaf fn 15 "vector"
+leaf fn 16 "symbol?"
+leaf fn 17 "symbol"
+leaf fn 18 "set?"
+leaf fn 19 "set"
+leaf fn 20 "list?"
+leaf fn 21 "list"
+leaf fn 22 "seq?"
+leaf fn 23 "seq"
+leaf fn 24 "vs.core/rt-regex?"
+leaf fn 25 "regexp"
+leaf fn 26 "object"
+leaf fn 27 "eve.thread.pool/IExecutor"
+leaf fn 28 "lookup-value"
+leaf fn 29 "deref"
+leaf fn 30 "vals"
+leaf fn 31 "first"
+leaf fn 32 "contains?"
+leaf fn 33 "vs.core/prog-h-proto-find"
+leaf fn 34 "some?"
+leaf fn 35 "default"
+leaf fn 36 "rest"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

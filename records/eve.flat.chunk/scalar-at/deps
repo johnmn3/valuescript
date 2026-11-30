@@ -2,13 +2,13 @@
 clojure.core/merge
 clojure.core/nth
 eve.codec/decode
+eve.deftype-proto.serialize/bin-view
 eve.encoding/arraycopy
 eve.encoding/make-bytes
 eve.flat-io/chunk-bytes
 eve.flat-io/u8
 eve.flat-io/varint
 eve.flat.chunk/MAGIC
-eve.flat.chunk/bytes-range
 eve.flat.chunk/scalar-len
 list
 vs.core/num-add

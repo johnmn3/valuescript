@@ -2,8 +2,8 @@ vs-record 1
 name java.util.UUID/fromString
 source src/java/util/UUID.vs
 span sha256:28f671768fd560cd719a70568f76ef48fa00852fb96f787be325e6f5fe31fbf6 644
-order 1006821
-module fn fn.wasm sha256:3fdaa76fd82cb22db103122846b739f36e1ea69c65d13a31ff680d9544e08850 1400 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:20aaa45226d82445c4a0742d3aaf0405fe9a43cdf65bb13463b40724b5516c73 1498 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -26,4 +26,4 @@ leaf fn 18 "\x02:uuid"
 leaf fn 19 "java.util.UUID"
 leaf fn 20 "assoc"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

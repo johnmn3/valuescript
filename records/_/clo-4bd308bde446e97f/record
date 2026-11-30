@@ -1,0 +1,8 @@
+vs-record 1
+name clo-4bd308bde446e97f
+source src/java/util/AbstractSet.vs
+span sha256:46861e825a5ee2b3361e1272004c910c78de8a02875ee80cd562bb9be1110843 113
+module clo-4bd308bde446e97f clo-4bd308bde446e97f.wasm sha256:f3d4dde5723d07179a6cf80637016f48ca2b74444d35819e34520068761882c8 484 kind=1 cid=clo-4bd308bde446e97f capc=1 argc=1 arity=66
+leaf clo-4bd308bde446e97f 0 "java.util.AbstractMap/-del"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

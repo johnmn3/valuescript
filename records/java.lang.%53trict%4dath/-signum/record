@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/-signum
+source src/java/lang/StrictMath.vs
+span sha256:1f343934418a6759bcf8bc49967f7eb93e9dfd6e6370add1b6c485b53d42fbd9 162
+order 1000000
+module fn fn.wasm sha256:384257646fa5631fc199070a713aa1a7d09b7b9670a3226e173717246a4b230d 758 kind=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 "NaN?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

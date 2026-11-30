@@ -1,0 +1,16 @@
+vs-record 1
+name clo-568594e75c3554d3
+source src/java/io/Reader.vs
+span sha256:af03ebdc433161610638b6591ee305d32eade66c8f9ddc41d8f1dd4cbd630280 767
+module clo-568594e75c3554d3 clo-568594e75c3554d3.wasm sha256:3fc70830dc44e96ba2aac4a798b35cace1d3a9af90428033dadb151cf26450d9 681 kind=1 cid=clo-568594e75c3554d3 capc=0 argc=1 arity=65
+leaf clo-568594e75c3554d3 0 "vs.core/rt-win-open"
+leaf clo-568594e75c3554d3 1 "vs.core/rt-win-q1"
+leaf clo-568594e75c3554d3 2 "vs.core/rt-win-q2"
+leaf clo-568594e75c3554d3 3 "\x02:st"
+leaf clo-568594e75c3554d3 4 "get"
+leaf clo-568594e75c3554d3 5 "assoc"
+leaf clo-568594e75c3554d3 6 "lookup-value"
+leaf clo-568594e75c3554d3 7 "\x02:closed"
+leaf clo-568594e75c3554d3 8 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

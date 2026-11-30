@@ -1,0 +1,7 @@
+vs-record 1
+name clo-bfac1e2da97bead6
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:8b57cf0324164eabc78f670da76048353442a56bc7afbe6b11494cc64fed359e 726
+module clo-bfac1e2da97bead6 clo-bfac1e2da97bead6.wasm sha256:aa04d3d04d3d0a0250d3de355b13a1feeec8165e1ee0c7b737ce464edb2100ed 458 kind=1 cid=clo-bfac1e2da97bead6 capc=1 argc=1 arity=66
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

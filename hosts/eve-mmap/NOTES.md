@@ -34,7 +34,7 @@ serves:
   memory instructions on the very pages the other processes see: an `i32.atomic.rmw.cmpxchg` there is the same
   `lock cmpxchg` the JVM's VarHandle and Node's native addon issue.
 
-`vs.mmap` (`vs/src/vs/mmap.vs`) is the program's side: `map-file!`, `try-map-file!`, `extend-file!`, `file-size`,
+`vs.region` (`vs/src/vs/region.vs`, over `vs.base.region`, was `vs.mmap`) is the program's side: `map-file!`, `try-map-file!`, `extend-file!`, `file-size`,
 `unmap!`, `scratch!`; under `--cache-path DIR` (the program's own slab as per-page files, L14 C11) also `evict!`,
 `resident-regions` (the working-set mechanism vs.tier's policy runs, C9/C10) and `page-window!`, `map-page!`,
 `tier-counts` (the disk tier past 2 GiB, C12: OP_PAGE remaps a window region over `DIR/page.<k>.bin`, k past slot 2046

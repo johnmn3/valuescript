@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-cx-keep-all
 source src/vs/jit_wasm.vs
-span sha256:d77fdb7c444b11859e5ab680a3a519cab9ee63e81feb27bc6d25f6a328141c6b 248
-module fn fn.wasm sha256:9026116b5bc92064f9a5b6783b14278fdc7bcc505f99963d5d08b42dc9767ec0 3524 kind=1
+span sha256:0eb9f507aee5d08b41baade03bfdbed250efd44a7aaf5fe5c9673c1dadf6cfdc 301
+module fn fn.wasm sha256:92313fb9255ad4e3d31df5cbd97d135ab307844aa185705cd1427f2f76806e97 2938 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
 leaf fn 2 "lookup-value"
@@ -20,5 +20,6 @@ inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-cx-index
 inline vs.jit-wasm/w5-emit-cx-keep
+inline vs.jit-wasm/w5-hold-mt?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

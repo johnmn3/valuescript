@@ -1,13 +1,41 @@
 vs-record 1
 name eve.encoding/hex->bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
-span sha256:85abe92f0d481da18d137d5010f881ac31353ccf1417f357239cd8833166b10e 20
-module value value.wasm sha256:2eba77ae1021b019b1fa9fb0028bde75f72ccfb5390907fe83dab134899a1fe4 475 kind=2
-module meta meta.wasm sha256:509c2a4532b68d667123f7c00126b13a6840228089d00ae1d345ff2587d01259 488 kind=0
-leaf value 0 "eve.encoding/hex->bytes"
-leaf value 1 "vs.core/rt-def-set!"
+span sha256:6c1ec3396fec8d56736cb2d476472dca2e464d758cb4920285195a55286b0f66 373
+module meta meta.wasm sha256:c082c400812786331429442a0b248b0971586236f031c6c7cae0081ba36fc6ac 721 kind=0
+module fn fn.wasm sha256:d588f554297a60ecfbe3dc2fbb5846bc47a3a378d6bd85a374f30a553f5366da 4411 kind=1 arity=65
 leaf meta 0 "eve.encoding/hex->bytes"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hex->bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-4f80bed87cd774fd"
+leaf fn 1 "length"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "byte-array"
+leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-map?"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "get"
+leaf fn 10 "charCodeAt"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.interop/invoke"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/num-ubyte"
+leaf fn 16 "vs.core/rt-store!"
+leaf fn 17 "vs.core/rt-acc-set"
+leaf fn 18 "aset"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

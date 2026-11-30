@@ -2,17 +2,20 @@ vs-record 1
 name vs.wasm.encode/kbody!
 source src/vs/wasm/encode.vs
 span sha256:a66dfc4788bb7d9823bff641dad071b8dfcde3b603206ea5367587c9f827794c 615
-module fn fn.wasm sha256:a793b624bb6eeabef2b3fa91e1cb3fbce4d1b0230b1409cfa1fdf45e56110b69 1649 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:49b306817acef6dbb809d1b87e0e16e6d808a99e1cefed0ff31d5807d1fb9361 1694 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.form-runtime/formNth"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.compiler-utils/dsl-form?"
-leaf fn 4 "vs.jit-wasm/rt-pos-enter"
-leaf fn 5 "vs.wasm.encode/enc-form!"
-leaf fn 6 "vs.jit-wasm/rt-pos-leave"
-leaf fn 7 "vs.wasm.encode/void?"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 3 "vs.form-runtime/isList"
+leaf fn 4 "vs.compiler-utils/form-nth"
+leaf fn 5 "vs.jit-wasm/rt-pos-enter"
+leaf fn 6 "vs.wasm.encode/enc-form!"
+leaf fn 7 "vs.jit-wasm/rt-pos-leave"
+leaf fn 8 "vs.wasm.encode/void?"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-byte"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/enc!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

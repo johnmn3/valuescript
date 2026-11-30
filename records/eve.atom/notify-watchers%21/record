@@ -2,11 +2,10 @@ vs-record 1
 name eve.atom/notify-watchers!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c78b25fa659ed42c5dd994292456b66373113d772d6031c44efb9abb0023f358 644
-module meta meta.wasm sha256:7f69bfbcec43535eeaf3b50f27e742a67fd0237f0d8befdaa6b01973dd4c2d5f 1169 kind=0
-module value value.wasm sha256:7841de9d523abc42fbc142e70477a4e26bc2eebbcba6ce075326f6df6e2fae0f 399 kind=2
-module meta.1 meta.1.wasm sha256:514aa6bb02e353743ad907d4b46789269252758dd6b5efec64b091324c215dc5 624 kind=0
-module fn fn.wasm sha256:4f98ad149f1e16678851ad4068963b903646cf2afd83ebe114f9a41eef3a58aa 1426 kind=1 arity=68
-module clo-57f0852a4280651b clo-57f0852a4280651b.wasm sha256:65a90f0b91af160e1cd249c928de487a08e468b70a079a8b811d8b2fec88edba 1071 kind=1 cid=clo-57f0852a4280651b capc=3 argc=1 arity=68
+module meta meta.wasm sha256:8cb0c8ea69dbf8f56187c592d5e328e97e2ba5e0972d1a56e4a1b7bcd6d1790b 1247 kind=0
+module value value.wasm sha256:2515e9ce0b82fd8ad864069fd107f13741370a446eef771ac1fcda740137b1d2 477 kind=2
+module meta.1 meta.1.wasm sha256:8251edc92b9021f59488cc56327a3eb79b64a226903050162ff40b04be7c6428 702 kind=0
+module fn fn.wasm sha256:8aa271092741944b48540595ce417092d0ded4818049322e0c886628c3f05570 1469 kind=1 arity=68
 leaf meta 0 "eve.atom/notify-watchers!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,15 +54,8 @@ leaf fn 10 "nth"
 leaf fn 11 "apply"
 leaf fn 12 "next"
 leaf fn 13 "eve.atom/watch-notify-listeners"
-leaf clo-57f0852a4280651b 0 "vs.core/rt-kvmap-own"
-leaf clo-57f0852a4280651b 1 "eve.core/ILookup--vs-t--lookup"
-leaf clo-57f0852a4280651b 2 "lookup-value"
-leaf clo-57f0852a4280651b 3 "vs.core/rt-ptab-fn"
-leaf clo-57f0852a4280651b 4 "some?"
-leaf clo-57f0852a4280651b 5 "vreset!"
-leaf clo-57f0852a4280651b 6 "eve.core/assoc"
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/fire-watches!
 inline eve.atom/watches-for
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -3,7 +3,7 @@ name vs.interop/-object?
 source src/vs/interop.vs
 span sha256:474fac363193906ad9aa1082d6a1e6e8c2ab06073e4435df98d53f82a84dfa0c 464
 order 1000000
-module fn fn.wasm sha256:e57c1c9c69ef7b92a7e8fd1012389b53bb976658dc72b9b71834ab0afb7d3675 748 kind=1 arity=65
+module fn fn.wasm sha256:30294dba72af0539dc96959bb26144f2337f83a49be91102d5e52141f3463aec 846 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "less-than"
 leaf fn 2 "map?"
@@ -12,4 +12,4 @@ leaf fn 4 "get"
 leaf fn 5 "string?"
 leaf fn 6 "vs.core/prog-h-struct?"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

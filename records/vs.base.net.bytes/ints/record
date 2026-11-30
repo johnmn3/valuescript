@@ -1,0 +1,13 @@
+vs-record 1
+name vs.base.net.bytes/ints
+source src/vs/base/net/bytes.vs
+span sha256:99c9b9d40ed64dbe31488f898a9393fe78435a7b9411fc6b99f5a21895e68820 179
+order 1000000
+module fn fn.wasm sha256:d9ab834fafa2c51d33fd4fb4d0b746c71c14f5b7d1f10c73a7009b8ff24a747f 746 kind=1 arity=65
+leaf fn 0 "vs.base.net.bytes/len"
+leaf fn 1 "transient"
+leaf fn 2 "vs.base.net.bytes/at"
+leaf fn 3 "conj!"
+leaf fn 4 "persistent!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

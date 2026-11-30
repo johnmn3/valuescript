@@ -2,31 +2,44 @@ vs-record 1
 name vs.wasm.backend/d-rung-let
 source src/vs/wasm/backend.vs
 span sha256:0ab0b3cf28eb0c6fc4a5b4e7ea89406ad77ff500e52fbb560a757aa4617d1448 712
-module fn fn.wasm sha256:adc57a2cdad3bdf1b44a42c4d84461c7db72034203ee4f07e399381ca5b05ce4 1443 kind=1
+module fn fn.wasm sha256:4993882842f0bfba78beec02c7cb314774284f6f5ab353414dbd184590353b47 2410 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/nbinds"
-leaf fn 2 "vs.compiler-utils/dsl-list0"
-leaf fn 3 "vs.jit-wasm/ir-bind-slot"
-leaf fn 4 "vs.jit-wasm/bind-init"
-leaf fn 5 "vs.jit-wasm/w5-binding-mt"
-leaf fn 6 "vs.jit-wasm/w5-env-put"
-leaf fn 7 "\x01wasm\x00set!"
+leaf fn 1 "bindings"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.core/rt-flist0"
+leaf fn 5 "slot"
+leaf fn 6 "vs.jit-wasm/w5-binding-mt"
+leaf fn 7 "vs.jit-wasm/w5-env-put"
 leaf fn 8 "vs.jit-wasm/windex"
 leaf fn 9 "l"
 leaf fn 10 "str"
 leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "vs.jit-wasm/w5-rung-type?"
 leaf fn 13 "vs.wasm.backend/d-emit-rung"
-leaf fn 14 "vs.compiler-utils/pair"
+leaf fn 14 "vs.core/rt-flist2"
 leaf fn 15 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 16 "vs.compiler-utils/pair-form"
-leaf fn 17 "vs.compiler-utils/dsl-list3"
-leaf fn 18 "vs.compiler-utils/form-conj"
-leaf fn 19 "\x01wasm\x00do"
-leaf fn 20 "nth"
-leaf fn 21 "vs.compiler-utils/dsl-list*"
+leaf fn 16 "vs.form-runtime/formNth"
+leaf fn 17 "\x01wasm\x00set!"
+leaf fn 18 "vs.core/rt-flist3"
+leaf fn 19 "vs.form-runtime/formCount"
+leaf fn 20 "vs.kernel-collections/reader_accum_new"
+leaf fn 21 "vs.kernel-collections/reader_accum_push"
+leaf fn 22 "vs.form-runtime/makeList"
+leaf fn 23 "nth"
+leaf fn 24 "body"
+leaf fn 25 "\x01wasm\x00do"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-conj
+inline vs.compiler-utils/pair-form
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/ir-bind-slot
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/nbinds
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/lsym
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

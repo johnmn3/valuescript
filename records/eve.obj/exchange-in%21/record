@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/exchange-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:1d37fd67507b0b46caa5ed084535a65140e3d4b49825817fe44967dd8a80896d 87
-module meta meta.wasm sha256:0d1a3612cbafde4cc67926ec080462f31d74d4cf9776e3ac42cccf8e77b02300 704 kind=0
-module fn fn.wasm sha256:ebc40fe0c58684e9368e1e786ebcbb50077d8707d5da3e5f62f3b6e2eab08ab3 777 kind=1 arity=67
+module meta meta.wasm sha256:73a2298c5ef70404dff8d5df5044cb96079e9f2e1b0bbdee149a1ebdee934a42 782 kind=0
+module fn fn.wasm sha256:af21cb5225efb930a12fb88c3954cb88e05242bd1eaa8359573bc5221ca2b75d 936 kind=1 arity=67
 leaf meta 0 "eve.obj/exchange-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,5 +33,5 @@ leaf fn 9 "ex-info"
 leaf fn 10 "throw-error"
 leaf fn 11 "eve.array/exchange!"
 inline eve.obj/column!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

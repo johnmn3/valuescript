@@ -1,0 +1,10 @@
+vs-record 1
+name clo-9a3e6f340db758e5
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:e7e94d2e6b2a4c4f3d961301b8defdd914f7f06265d72084081910ddf020c9ec 284
+module clo-9a3e6f340db758e5 clo-9a3e6f340db758e5.wasm sha256:02eb7aa9dc751b8c58ab9328d9391bd8a53559dcefc07110b34f96e1ebbda9b6 541 kind=1 cid=clo-9a3e6f340db758e5 capc=2 argc=1 arity=67
+leaf clo-9a3e6f340db758e5 0 "-threadless?"
+leaf clo-9a3e6f340db758e5 1 "get"
+leaf clo-9a3e6f340db758e5 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

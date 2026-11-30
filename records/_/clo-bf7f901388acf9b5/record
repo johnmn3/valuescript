@@ -1,0 +1,20 @@
+vs-record 1
+name clo-bf7f901388acf9b5
+source vendor/eve/src/eve/atom.cljc
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
+module clo-bf7f901388acf9b5 clo-bf7f901388acf9b5.wasm sha256:95c5a4b044eb7f45b7396fc848e5176b218f9683e95bb50441a86f759cab859f 1242 kind=1 cid=clo-bf7f901388acf9b5 capc=0 argc=1 arity=65
+leaf clo-bf7f901388acf9b5 0 "\x02:domain-state"
+leaf clo-bf7f901388acf9b5 1 "vs.core/prog-h-raw-get"
+leaf clo-bf7f901388acf9b5 2 "\x02:atom-slot-idx"
+leaf clo-bf7f901388acf9b5 3 "eve.read-region/*region*"
+leaf clo-bf7f901388acf9b5 4 "lookup-value"
+leaf clo-bf7f901388acf9b5 5 "some?"
+leaf clo-bf7f901388acf9b5 6 "eve.atom/region-deref"
+leaf clo-bf7f901388acf9b5 7 "eve.guard/*extent*"
+leaf clo-bf7f901388acf9b5 8 "eve.atom/guard-deref"
+leaf clo-bf7f901388acf9b5 9 "eve.atom/view-read-fn"
+leaf clo-bf7f901388acf9b5 10 "eve.deftype-proto.data/*parent-atom*"
+leaf clo-bf7f901388acf9b5 11 "eve.atom/view-deref"
+leaf clo-bf7f901388acf9b5 12 "eve.atom/flat-deref"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

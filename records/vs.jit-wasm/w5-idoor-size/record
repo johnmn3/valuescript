@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-idoor-size
+source src/vs/jit_wasm.vs
+span sha256:66ba485166cedd81d2bb4397aa4e1ac5f936aadf858c22baf67357b80ce56597 753
+module fn fn.wasm sha256:0729ecf26aa8e9e840d065cbe99aafdaf221ec2820136560f5fcd0dedf2cd6b8 2843 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "bindings"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "body"
+leaf fn 5 "vs.jit-wasm/w5-idoor-size"
+leaf fn 6 "less-than"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "vs.jit-wasm/w5-idoor-size-kids"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/nbinds
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

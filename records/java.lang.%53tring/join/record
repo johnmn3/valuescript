@@ -2,11 +2,11 @@ vs-record 1
 name java.lang.String/join
 source src/java/lang/String.vs
 span sha256:6b635e2b803e71f0513ff005e3ec946dd42925b68a7654733ce470f46e65e56a 308
-order 1007539
-module fn fn.wasm sha256:be06c42d31b98f851ccf4e9de473dba12c22c6fd4673fb91dab0a7e686405452 2440 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:f90ccc214b16548a9a44253556eb693f4469ce75cf5eb6a665bc18aae115a61a 2452 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:b58bb3ffe7ea1966e74959a2b54c7a8048f2423ed8a25b68149bc72fa2d0742f 2456 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:a2ea1e6ba04fe3395059ba1829addd4e016fcc98c594b62d031e49214370eb22 2460 kind=1 arity=69
+order 1000000
+module fn fn.wasm sha256:e6a353fabd9e67c198291e601483c94dc3cfb184cfca65a0d44bb504ab5cd236 2597 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:b0165a6032e2512053d493d0d4a421128d7e219a79fb00cfceb759329d4e3b58 2643 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:cc45c207290f44f315d623d303b7d75c26b15342e88fd50f2067ccd229689340 2721 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:b85fdf05c791237651c4209827e360a8e4254a729c966bb0c56a8f8775ba7264 2750 kind=1 arity=69
 leaf fn 0 "string?"
 leaf fn 1 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
 leaf fn 2 "delimiter"
@@ -135,5 +135,5 @@ leaf fn.3 28 "java.lang.String/str-of"
 leaf fn.3 29 "make-fn-value"
 leaf fn.3 30 "map"
 leaf fn.3 31 "clojure.string/join"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

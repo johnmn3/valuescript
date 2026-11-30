@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/scalarbase
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:7c32254662e9dd65715141e76f480736f62f2f423870d9545f26b3b374247158 68
-module meta meta.wasm sha256:94e71c217834e618dffbf0809747da6d57aca9c9ba663a2333aeb448d7c819bf 706 kind=0
-module fn fn.wasm sha256:7993abbb573e9e64c3af4cb8370b23eff3263e0297aae5d890f3504fc37b0327 518 kind=1 arity=65
+module meta meta.wasm sha256:2f5a102dcc82db9cac4ea2263fc5e2e468f4b5e537d1b3f2b9553f480506997c 784 kind=0
+module fn fn.wasm sha256:114b1afb9135ea4fde192ddd1a120348c0802fca88fb611e032e388bf43950d0 616 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/scalarbase"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 2 "eve.net.ed25519/BY"
 leaf fn 3 "eve.net.ed25519/gf1"
 leaf fn 4 "eve.net.ed25519/fmul"
 leaf fn 5 "eve.net.ed25519/scalarmult"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

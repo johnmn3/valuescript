@@ -1,0 +1,18 @@
+vs-record 1
+name vs.base.region/resident-regions
+source src/vs/base/region.vs
+span sha256:304bc20e85c3a4d17c34bb68ee0b38655490bf955f7c292f2125bc235aae344f 252
+order 1000000
+module fn fn.wasm sha256:183031bd20052725c3ec376bd4b32f6f233ddcb8764e69aea3ea0a3967d57782 717 kind=1 arity=65
+leaf fn 0 "vs.base.region/resident-bitmap"
+leaf fn 1 "identity"
+leaf fn 2 "\x02:count"
+leaf fn 3 "get"
+leaf fn 4 "\x02:resident"
+leaf fn 5 "clo-89eb7302c1841d9e"
+leaf fn 6 "range"
+leaf fn 7 "filter"
+leaf fn 8 "set"
+leaf fn 9 "vs.core/rt-kvmap-own"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

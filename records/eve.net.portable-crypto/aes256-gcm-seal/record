@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/aes256-gcm-seal
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:817fe3da7c5a796f7428b1a03b432fc1d21113aa84916b15381b257273a6235d 144
-module meta meta.wasm sha256:240ab14a7726d49bccd948d249778e19d02f74ccb663ac8312e899737a592e45 846 kind=0
-module fn fn.wasm sha256:20b1e931c0f5d0b139dee23e65b92a0a6b6bb0557caae5587f704991cf89b0c4 406 kind=1 arity=68
+module meta meta.wasm sha256:9fa2fad70ba9ff5ee75f8abc5a4eeab40a735253bf4d3ca5b826ef227585e1d8 924 kind=0
+module fn fn.wasm sha256:91baca3b7c5af72a2f288a8ab03e7f122cbb118b78a546c7cf17ac0b63ab9ffd 640 kind=1 arity=68
 leaf meta 0 "eve.net.portable-crypto/aes256-gcm-seal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.aes/aes256-ctr"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "eve.net.gcm/seal"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

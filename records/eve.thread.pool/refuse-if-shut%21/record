@@ -1,0 +1,38 @@
+vs-record 1
+name eve.thread.pool/refuse-if-shut!
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:5eeee1f96a61421676dd336aad19d82f7d634a6cbb0136ea64140569d2aea2fa 236
+module meta meta.wasm sha256:8c96c7a9fc9e8a14594301fa79e25996b2d9f29bc4d7142fa3d810190c8d6f06 796 kind=0
+module fn fn.wasm sha256:c2192d57a22e84fa38fc3b7adbd9bcf9f7359e11da787ae4685933a9e4c5a7eb 947 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/refuse-if-shut!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01refuse-if-shut!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:running"
+leaf fn 1 "\x02:state"
+leaf fn 2 "get"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "eve.thread: pool "
+leaf fn 6 "\x02:name"
+leaf fn 7 " is shut down: submission refused"
+leaf fn 8 "str"
+leaf fn 9 "\x02:eve.thread/refused"
+leaf fn 10 "\x02:shutdown"
+leaf fn 11 "\x02:pool"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

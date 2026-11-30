@@ -39,7 +39,7 @@ b0+1265 2 3 5 22 28 cond
 b0+1267 2 17 25 19 66
 b0+1269 2 17 47 17 64 vs.jit-wasm/ir-if-test
 b0+1277 2 17 34 17 65
-b0+1281 2 -6 46 -6 77 vs.jit-wasm/ir-if-then
+b0+1281 2 18 47 18 64 vs.jit-wasm/ir-if-then
 b0+1289 2 18 34 18 65
 b0+1293 2 19 47 19 64 vs.jit-wasm/ir-if-else
 b0+1301 2 19 34 19 65

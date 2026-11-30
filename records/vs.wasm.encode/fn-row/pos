@@ -2,10 +2,10 @@
 vs-pos 1 relative
 b0+11 2 2 29 2 39 vs.wasm.encode/st-fs
 b0+21 2 2 11 2 44
-b0+27 2 -1 9 -1 16
+b0+27 2 2 3 2 90
 b0+29 2 2 50 2 57
-b0+63 2 -1 17 -1 45 vs.wasm.encode/refuse!
-b0+70 2 -3 25 -3 35 vs.wasm.encode/st-fr
-b0+80 2 2 62 2 88
-b0+86 2 -1 17 -1 45 vs.wasm.encode/refuse!
-b0+87 0 0 0 0 0
+b0+63 2 2 46 2 89
+b0+70 2 2 75 2 85 vs.wasm.encode/st-fr
+b0+80 2 2 62 2 88 vs.compiler-utils/form-nth
+b0+90 2 2 46 2 89
+b0+91 0 0 0 0 0

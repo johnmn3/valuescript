@@ -2,8 +2,8 @@ vs-record 1
 name java.util.TimeZone/-env-default
 source src/java/util/TimeZone.vs
 span sha256:1b10751c3cbedd790d830071032da24450b51d4b8eab0a88bfd95a53766d6353 246
-order 1006720
-module fn fn.wasm sha256:ba9f40e385deebb953928f21bda0265e6dd5bff09030a66e3968a40bb7a99132 775 kind=1 arity=64
+order 1000000
+module fn fn.wasm sha256:c6279aa40079c349ff8fad0ca6fe9796fbf19e61743de3cce9bbd4ae25905a02 853 kind=1 arity=64
 leaf fn 0 "TZ"
 leaf fn 1 "System/getenv"
 leaf fn 2 "string?"
@@ -13,4 +13,4 @@ leaf fn 5 "contains?"
 leaf fn 6 "java.util.TimeZone/-aliases"
 leaf fn 7 "UTC"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

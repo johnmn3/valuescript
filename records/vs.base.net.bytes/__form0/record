@@ -1,0 +1,7 @@
+vs-record 1
+name vs.base.net.bytes/__form0
+source src/vs/base/net/bytes.vs
+span sha256:7b4e6d494230b1117e42bd3ed7f74c4e8528ba1ca63b7903830577ed95de35dd 917
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+layout none
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

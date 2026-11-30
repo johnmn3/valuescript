@@ -1,6 +1,10 @@
 vs.core/deref
-vs.core/prog-h-promise-val
+vs.core/prog-h-eve-proto-impl
+vs.core/prog-h-promise-get
+vs.core/prog-h-promise-ms
 vs.core/prog-h-promise?
 vs.core/prog-h-vfuture-deref-timeout
 vs.core/prog-h-vfuture?
+vs.core/rt-call3
+vs.core/rt-nil?
 vs.macros/defn-core

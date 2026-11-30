@@ -1,0 +1,29 @@
+vs-record 1
+name eve.deftype-proto.serialize/bin-run
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:62038aebe6c5a6765a2bc99b89de9f1f217c708e7a47fd9cdf0ca4e7019acf06 77
+module meta meta.wasm sha256:7232e3b6426d0994a2105abd95688e448b1e6b5015dc96dff34b74e6e583ecaf 833 kind=0
+module fn fn.wasm sha256:57f81c37e0aac91ac19d163cc88f5466d472b4341d30d714a3a37ff2a471b620 556 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.serialize/bin-run"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bin-run"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[host-bytes off] of binary b's run."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:run"
+leaf fn 4 "get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

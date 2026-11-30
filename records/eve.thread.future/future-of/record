@@ -1,0 +1,27 @@
+vs-record 1
+name eve.thread.future/future-of
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:1f255e6cf52be2ea5cac9bc1da4aa35ee359d0e89c6c1989713e081239b1c525 33
+module meta meta.wasm sha256:a5c470cd853c126bb13a68d046b45e92331d29c2b6389ece9868e9f240555150 729 kind=0
+module fn fn.wasm sha256:097e27704d921e690e59e263394214debcadc2ce0d8dc57f7ba0908cca4bc3f0 606 kind=1 arity=65
+leaf meta 0 "eve.thread.future/future-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.future"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01future-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.future/Future--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--1479808203"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+inline eve.thread.future/->Future
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

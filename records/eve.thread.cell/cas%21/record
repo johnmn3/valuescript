@@ -1,0 +1,27 @@
+vs-record 1
+name eve.thread.cell/cas!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:8fae73fdd20209296034025d7f8c2601028734a1248f3a0a756ad2b1ae2c782b 333
+module meta meta.wasm sha256:de3bf79203d1eff78bf1c8a8e4790953e2bfe0715661c1ae78b606a8c48c4890 937 kind=0
+module fn fn.wasm sha256:6346f989f62295981ceb913330b5912c2b565ef469b1a151f412403b7c8bdde7 812 kind=1 arity=66
+leaf meta 0 "eve.thread.cell/cas!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cas!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Change atom a by f \xe2\x80\x94 f answers the new value, or nil for no change \xe2\x80\x94 retried until it holds; [old new] when it\x0a   changed, nil when f answered nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01f"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "deref"
+leaf fn 1 "compare-and-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

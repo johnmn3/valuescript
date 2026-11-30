@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -8 9 -8 19 vs.jit-wasm/ir-call-argc
+b0+11 2 2 11 2 30 vs.jit-wasm/ir-call-argc
 b0+172 2 2 3 10 20
-b0+174 2 -13 24 -13 60
+b0+174 2 3 12 3 107
 b0+180 2 2 3 10 20
 b0+182 2 5 7 5 14
 b0+272 2 4 5 10 19 cond
@@ -18,11 +18,9 @@ b0+535 2 5 69 5 100
 b0+542 2 5 82 5 99 vs.jit-wasm/call-arg
 b0+587 2 5 69 5 100
 b0+592 2 5 66 5 112
-b0+606 2 -46 71 -46 91 vs.jit-wasm/w5-mmap-scratch
+b0+606 2 5 15 6 88 and
 b0+692 2 5 113 5 119
-b0+700 2 -46 71 -46 91 vs.jit-wasm/w5-mmap-scratch
-b0+702 2 -18 5 -18 45
-b0+784 2 -27 20 -27 58
+b0+700 2 5 15 6 88 and
 b0+786 2 6 36 6 53 vs.jit-wasm/call-arg
 b0+831 2 6 23 6 54
 b0+847 2 6 36 6 53 vs.jit-wasm/call-arg
@@ -32,12 +30,10 @@ b0+949 2 6 23 6 54
 b0+956 2 6 36 6 53 vs.jit-wasm/call-arg
 b0+1001 2 6 23 6 54
 b0+1006 2 6 20 6 66
-b0+1020 2 -27 20 -27 58
+b0+1020 2 5 15 6 88 and
 b0+1106 2 6 71 6 84
 b0+1112 2 6 67 6 87
-b0+1120 2 -27 20 -27 58
-b0+1128 2 -46 71 -46 91 vs.jit-wasm/w5-mmap-scratch
-b0+1132 2 5 15 6 88 and
+b0+1120 2 5 15 6 88 and
 b0+1136 2 4 5 10 19 cond
 b0+1137 2 7 7 7 14
 b0+1227 2 4 5 10 19 cond
@@ -83,3 +79,14 @@ b0+2481 2 9 20 9 40
 b0+2489 2 7 15 9 41 and
 b0+2513 2 4 5 10 19 cond
 b0+2520 0 0 0 0 0
+== clo-355ad01d5fbc533f
+vs-pos 1 relative
+b0+11 2 3 38 3 55 vs.jit-wasm/call-arg
+b0+120 2 3 25 3 56 vs.jit-wasm/w5-lit-i32?
+b0+504 2 3 20 3 106 and
+b0+590 2 3 81 3 98 vs.jit-wasm/call-arg
+b0+699 2 3 69 3 99 vs.jit-wasm/ir-lit-int
+b0+709 2 3 60 3 102
+b0+778 2 3 57 3 105
+b0+788 2 3 20 3 106 and
+b0+792 0 0 0 0 0

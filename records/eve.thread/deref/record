@@ -1,0 +1,13 @@
+vs-record 1
+name eve.thread/deref
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+order 1000000
+module fn fn.wasm sha256:8114655f0f2fdc486840bd64dbb0eeea2cd278454ec4e638cdfab130f7ef1bd1 434 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:5ddd4156744973eb2bd74f0ee58677b60a54e8cd63d57b70304b05a318674d89 591 kind=1 arity=67
+leaf fn 0 "deref"
+leaf fn.1 0 "eve.thread.future/IFuture--vs-t--deref-within"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-call3"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

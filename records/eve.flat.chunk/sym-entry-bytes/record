@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/sym-entry-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:fc649f3e9958220cd6e57ae71201680115de3b98f2ccc05dda01368f91f25569 398
-module meta meta.wasm sha256:70b786fb30c033642ccd570e881d1652843ce936b70ba91cf10a51092b5833d8 828 kind=0
-module value value.wasm sha256:c05f0cfddc62da370a375383b1b01366add119a6d34925a6e01ec129c538ec4e 404 kind=2
-module meta.1 meta.1.wasm sha256:b00b23fafae8a1be87a019a55014c2f14112d9ed2698343d8215aa5b75c52ea8 634 kind=0
-module fn fn.wasm sha256:e2bff9cfa25d3686fabf2e5fa5cbebd88bf771d65c6d4dc704d324f35be34d1c 6072 kind=1 arity=66
+span sha256:0ab54e6ada96b46e18df55b75907522d049137ebde16e7591d40f08fb94c7f89 403
+module meta meta.wasm sha256:d41158bc2af125454bd99c28edcd4a798b021224823a3f6e88ded8ad6ba98bf3 982 kind=0
+module value value.wasm sha256:4a6c188038d303fc34388cd81e7b7a40278daf4104a7882be1f869fd19251f8f 482 kind=2
+module meta.1 meta.1.wasm sha256:e1b6dc945ec29adeaa4b02bc92f28c2a929fdd0835e3648fb1b5b7d4d2df104d 712 kind=0
+module fn fn.wasm sha256:37a23d61778322a9f87e25a6cbd9b2e963878c9265b61e6c8d5610b8b400e2fe 18649 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/sym-entry-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,12 +18,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The stored scalar bytes of symbol code c (no magic)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01c"
-leaf meta 13 "\x02:private"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Ctx"
 leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01c"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/sym-entry-bytes"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/sym-entry-bytes"
@@ -42,12 +45,12 @@ leaf fn 0 "\x02:vs-lay--1363630886"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:b"
 leaf fn 3 "vs.core/rt-field"
-leaf fn 4 "eve.flat-io/u32"
-leaf fn 5 "eve.flat-io/u16"
+leaf fn 4 "binary-ubyte"
+leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "\x02:wide?"
-leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "vs.core/num-inc"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "\x02:wide?"
+leaf fn 9 "vs.core/num-ulong"
 leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/num-long"
@@ -56,12 +59,16 @@ leaf fn 14 "\x02:bs"
 leaf fn 15 "vs.core/rt-field2"
 leaf fn 16 "vs.core/num-sub"
 leaf fn 17 "byte-array"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "aget"
-leaf fn 20 "aset"
-leaf fn 21 "vs.core/rt-drop-own"
+leaf fn 18 "vs.core/rt-scope-open-mark"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-double"
+leaf fn 21 "aget"
+leaf fn 22 "aset"
+leaf fn 23 "vs.core/rt-drop-own"
+inline eve.flat-io/u16
+inline eve.flat-io/u32
 inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/off-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

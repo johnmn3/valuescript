@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-hashcode
 source src/vs/core.vs
 span sha256:299ccb815454d5bcee7357f1024dbfd6294679bf90430afe21f76bdafbac2562 1671
-module fn fn.wasm sha256:715a25c3bd0bdb5c264d8be56bb87336840bbe7ba1f5490c0e489d9e32bda2ea 5772 kind=1
+module fn fn.wasm sha256:30302dee28360fea0b8a237426e3410db48fcaadc01e4aa6378b8dbd9ad757f9 5883 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-raw?"
 leaf fn 2 "vs.core/rt-str?"
@@ -52,4 +52,4 @@ inline vs.core/prog-h-fmt-long-hash
 inline vs.core/prog-h-fmt-ratio-hash
 inline vs.core/prog-h-fmt-sym-hash
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

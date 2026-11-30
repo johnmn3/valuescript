@@ -1,0 +1,40 @@
+vs-record 1
+name eve.thread.cell/exit-notice!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:d4e113f2f4b347854eafbb13f12c2140d859158eae1e3df2134380e86deaca3a 129
+module meta meta.wasm sha256:b851dd3e200ca91d7872282f8656bd9fec097de9b85f4bf091869dffcad77af7 790 kind=0
+module fn fn.wasm sha256:7ae36d6d90a82435f3d862a02a8019d7639e2c9624fdc4a9b27d336c173475d7 902 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/exit-notice!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01exit-notice!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/thread-pools"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:eve.thread/exit"
+leaf fn 4 "get"
+leaf fn 5 "eve.thread.cell/pools"
+leaf fn 6 "eve.thread.cell/IPoolEngine--vs-t--on-exit!"
+leaf fn 7 "vs.core/rt-ptab-call2"
+leaf fn 8 "eve.thread.cell/*loop*"
+leaf fn 9 "\x02:st"
+leaf fn 10 "update"
+leaf fn 11 "\x02:foreign"
+leaf fn 12 "conj"
+leaf fn 13 "swap!"
+inline eve.thread.cell/-on-exit!
+inline eve.thread.cell/find-pool
+inline eve.thread.cell/foreign!
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

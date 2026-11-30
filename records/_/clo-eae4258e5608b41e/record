@@ -1,16 +1,27 @@
 vs-record 1
 name clo-eae4258e5608b41e
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:22c9313cf51c7f45321f6d7827dec4df45ba0dee0e33c152558d690662383efa 183
-order 1011043
-module clo-eae4258e5608b41e clo-eae4258e5608b41e.wasm sha256:4052db6ddc7effe407b9df08cfece9b74dbce2c520cb16a435d4245605a871b6 556 kind=1 cid=clo-eae4258e5608b41e capc=1 argc=0 arity=65
-leaf clo-eae4258e5608b41e 0 "eve.flat-io/buf"
-leaf clo-eae4258e5608b41e 1 "eve.flat.chunk/emit-flat-any!"
-leaf clo-eae4258e5608b41e 2 "wPos"
-leaf clo-eae4258e5608b41e 3 "vs.interop/invoke"
-leaf clo-eae4258e5608b41e 4 "wRaw"
-leaf clo-eae4258e5608b41e 5 "eve.flat-io/ba-copy-of"
-leaf clo-eae4258e5608b41e 6 "eve.flat-io/chunk-bytes"
-leaf clo-eae4258e5608b41e 7 "eve.flat.chunk/sha-vec"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+span sha256:4a1209be67a4cf71841e4280d6dad8208ef6b4795da02da4ce8ac72e8eab6eb9 252
+module clo-eae4258e5608b41e clo-eae4258e5608b41e.wasm sha256:5b28637c0a66f1188bf8a4113451af7ff06356f924c268893f9719d7fb782c50 1704 kind=1 cid=clo-eae4258e5608b41e capc=1 argc=0 arity=65
+leaf clo-eae4258e5608b41e 0 "\x02:b"
+leaf clo-eae4258e5608b41e 1 "byte-array"
+leaf clo-eae4258e5608b41e 2 "atom"
+leaf clo-eae4258e5608b41e 3 "\x02:p"
+leaf clo-eae4258e5608b41e 4 "\x02:width"
+leaf clo-eae4258e5608b41e 5 "vs.core/rt-kvmap-own"
+leaf clo-eae4258e5608b41e 6 "eve.flat.chunk/emit-flat-any!"
+leaf clo-eae4258e5608b41e 7 "get"
+leaf clo-eae4258e5608b41e 8 "deref"
+leaf clo-eae4258e5608b41e 9 "vs.core/rt-scope-open-mark"
+leaf clo-eae4258e5608b41e 10 "vs.core/rt-lng-bits"
+leaf clo-eae4258e5608b41e 11 "vs.core/num-lt"
+leaf clo-eae4258e5608b41e 12 "vs.core/num-add"
+leaf clo-eae4258e5608b41e 13 "vs.core/num-double"
+leaf clo-eae4258e5608b41e 14 "aget"
+leaf clo-eae4258e5608b41e 15 "aset"
+leaf clo-eae4258e5608b41e 16 "vs.core/num-inc"
+leaf clo-eae4258e5608b41e 17 "vs.core/rt-drop-own"
+leaf clo-eae4258e5608b41e 18 "binary"
+leaf clo-eae4258e5608b41e 19 "eve.flat.chunk/sha-vec"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

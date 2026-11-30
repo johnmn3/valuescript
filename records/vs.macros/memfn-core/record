@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/memfn-core
 source src/vs/macros.vs
 span sha256:a2038aea647bafcf895815a77e7a4eb0908eebe77e55a9089618d2fa0e8dec16 226
-module fn fn.wasm sha256:8ebce74b5c293682dfb82bb308bec78a1dbc69552e3e1f9f00cb7a88f8020124 2314 kind=1
+module fn fn.wasm sha256:dae9e11e9538a135c3cbc03f830d95030d7d57be0cabe6360086e3bd80a32d87 2434 kind=1
 leaf fn 0 "memfn_target__"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -25,4 +25,4 @@ inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/tmp-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

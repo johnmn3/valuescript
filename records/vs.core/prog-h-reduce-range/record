@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog-h-reduce-range
 source src/vs/core.vs
 span sha256:5360cd14ca824a5fee3bb4be87a2b391e8bb1b0d09d510d06892aa6b3ea94cb7 488
-module fn fn.wasm sha256:83457a05ea32c347b324b8a85f47600500c6762de9e1d71cb7222119c5937c68 1590 kind=1
+module fn fn.wasm sha256:877a80ab95be4d586cad9eba2ec4796c9f2c720ebf4043ba19a15c91460119a7 1627 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-call0"
 leaf fn 2 "vs.core/rt-call2"
 leaf fn 3 "vs.core/prog-h-reduced?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

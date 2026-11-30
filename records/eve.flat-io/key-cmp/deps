@@ -5,7 +5,6 @@ eve.flat-io/bytes-cmp
 eve.flat-io/len-cmp
 list
 vs.core/num-gt
-vs.core/num-long
 vs.core/num-lt
 vs.core/num-zero?
 vs.core/prog-h-def-meta!

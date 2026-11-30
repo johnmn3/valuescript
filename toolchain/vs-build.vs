@@ -283,6 +283,25 @@
   (when (exists? p)
     (doseq [q (reverse (vec (file-seq p)))] (mp/delete! q))))
 
+(defn- ship-per-def!
+  "mint-records' ship_per_def: the reference tree rs shipped into out-root with PER-DEF REPLACEMENT (--into-existing's
+   contract): each definition directory the mint wrote replaces the one already there, whole; a top-level file is
+   copied. MEASURED before (landing lane, 2026-11-27 11:20 AM ET, CP32's builder 7f54f5677572151f, `vs-build mint …
+   --into-existing --jobs 4 universe` into a tree holding the eve family): copy-tree! merged, so every old built/ stamp
+   stayed beside the new one — the mint's own check said doubled 0, records.py check over the tree said doubled 1978
+   ('stamps two versions of vs.analyzer-scope/nsc-refers-text'), the defect mint-records fixed on 2026-11-24"
+  [rs out-root]
+  (mp/mkdir! out-root)
+  (doseq [ns (sort (mp/list-dir rs))]
+    (let [src-ns (str rs "/" ns) dst-ns (str out-root "/" ns)]
+      (if (not (dir? src-ns))
+        (file/write-file dst-ns (file/read-file src-ns))
+        (do (mp/mkdir! dst-ns)
+            (doseq [d (mp/list-dir src-ns)]
+              (let [a (str src-ns "/" d) b (str dst-ns "/" d)]
+                (delete-tree! b)
+                (if (dir? a) (copy-tree! a b) (file/write-file b (file/read-file a))))))))))
+
 (defn- spawn-gap
   "the step needs a process the launcher spawns (BUILD-CUTOVER.md C9): named, and the run stops, exit 3"
   [what]
@@ -548,7 +567,7 @@
         (when (and partition cur)
           (partition! {:vsdir vsdir :work work :out-root out-root :builder builder :jobs jobs :minter bsha :t-all t-all :serial-s serial-s})
           (System/exit 0))
-        (copy-tree! rs out-root)
+        (ship-per-def! rs out-root)
         (if (not cur)
           (do (println (str "MINT-RECORDS-COLD: no reusable reference — shipped the whole-file sessions' tree (file-parallel, the "
                             "serial reference's own unit) as the product and banked the reference dump at " rs "; the next mint in "
@@ -645,22 +664,63 @@
     (when (seq specs)
       (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest") "harvest"]) (into specs)))))
 
+(defn- dev-image!
+  "THE MACRO IMAGE beside the installed pair (procedure.md §1 step 1; scripts/vs-wasm-leg macro_image_link, whose key
+   it writes): a :redef link of the landing's own stream (<link>/stream) into <link>/dev, shipped as
+   valuescript-dev.wasm + .symtab + .key (<pair sha16>-<HEAD:records id16>) in k and into this box's cache dir
+   (~/.cache/vs-hosts/dev-image/<key>/byform.*), so neither a later compile nor eve-mint links it again -> true when
+   shipped. Refused while the records tree has uncommitted changes: the key names HEAD's records, not the worktree's."
+  [tree root w link k]
+  (let [rid (let [o (or (:out (host/proc-run ["git" "-C" tree "rev-parse" "HEAD:records"] {:out :capture :err :null})) "")]
+              (subs o 0 (min 16 (count o))))
+        dirty (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) ""))
+        key (str (subs (sha-file (str k "/valuescript.wasm")) 0 16) "-" (if (= rid "") "norev" rid))
+        d (str link "/dev")]
+    (cond (not= dirty "")
+          (do (say "dev image: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --dev-image") false)
+          (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") d (str link "/stream")]
+                            {:cwd root :env {"KERNEL_KEYSTREAM" "1" "BYFORM_LINK_POLICY" "redef" "BYFORM_LINK_PURPOSE" "macro-image"}}
+                            (str w "/dev-link.log")))
+          (do (say "dev image link FAILED (" w "/dev-link.log)") false)
+          :else
+          (let [c (str (or (System/getenv "HOME") "") "/.cache/vs-hosts/dev-image/" key)]
+            (mkdirs! c)
+            (doseq [[f t] [["byform.wasm" "valuescript-dev.wasm"] ["byform.symtab" "valuescript-dev.symtab"]]]
+              (file/write-file (str k "/" t) (file/read-file (str d "/" f)))
+              (file/write-file (str c "/" f) (file/read-file (str d "/" f))))
+            (when (exists? (str d "/byform.names")) (file/write-file (str c "/byform.names") (file/read-file (str d "/byform.names"))))
+            (file/write-file (str k "/valuescript-dev.key") (str key "\n"))
+            (say "dev image " (subs (sha-file (str k "/valuescript-dev.wasm")) 0 16) " beside the pair, key " key " (cache " c ")")
+            true))))
+
 (defn build
   "toolchain/vs-build's run: [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel]
-   [--tests <names>] over the tree"
+   [--tests <names>] [--dev-image <work>] over the tree. --dev-image alone links only the macro image of the installed
+   pair over the committed records (a landing links it itself, after the install)"
   [tree args]
-  (let [[plan? jobs link land src kernel tests]
-        (loop [a args plan? false jobs nil link nil land false src nil kernel false tests nil]
+  (let [[plan? jobs link land src kernel tests dev]
+        (loop [a args plan? false jobs nil link nil land false src nil kernel false tests nil dev nil]
           (if (empty? a)
-            [plan? jobs link land src kernel tests]
+            [plan? jobs link land src kernel tests dev]
             (let [x (first a)]
-              (cond (= x "--plan") (recur (rest a) true jobs link land src kernel tests)
-                    (= x "--jobs") (recur (drop 2 a) plan? (second a) link land src kernel tests)
-                    (= x "--link") (recur (drop 2 a) plan? jobs (second a) land src kernel tests)
-                    (= x "--land") (recur (drop 3 a) plan? jobs (second a) true (nth (vec a) 2) kernel tests)
-                    (= x "--kernel") (recur (rest a) plan? jobs link land src true tests)
-                    (= x "--tests") (recur (drop 2 a) plan? jobs link land src kernel (second a))
+              (cond (= x "--plan") (recur (rest a) true jobs link land src kernel tests dev)
+                    (= x "--jobs") (recur (drop 2 a) plan? (second a) link land src kernel tests dev)
+                    (= x "--link") (recur (drop 2 a) plan? jobs (second a) land src kernel tests dev)
+                    (= x "--land") (recur (drop 3 a) plan? jobs (second a) true (nth (vec a) 2) kernel tests dev)
+                    (= x "--kernel") (recur (rest a) plan? jobs link land src true tests dev)
+                    (= x "--tests") (recur (drop 2 a) plan? jobs link land src kernel (second a) dev)
+                    (= x "--dev-image") (recur (drop 2 a) plan? jobs link land src kernel tests (second a))
                     :else (fail (str "vs-build: unknown argument " x))))))
+        _ (when (and dev (nil? link))
+            (let [w (str tree "/.work/vs-build") root (str tree "/.work/layout") dl (normpath tree dev)]
+              (mkdirs! w) (mkdirs! root) (mkdirs! dl)
+              (host/proc-run ["ln" "-sfn" "../.." (str root "/vs")])
+              (when (not (try (do (file/write-file (str w "/linkstream.log")
+                                                   (with-out-str (records/linkstream tree (str tree "/records") (str dl "/stream") (str dl "/stream"))))
+                                  true)
+                              (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
+                (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
+              (System/exit (if (dev-image! tree root w dl (str tree "/src/vs/kernel/wasm")) 0 1))))
         jobs (or jobs (trimmed (or (:out (host/proc-run ["nproc"] {:out :capture})) "4")))
         w (str tree "/.work/vs-build") root (str tree "/.work/layout")
         _ (mkdirs! w) _ (mkdirs! root)
@@ -741,6 +801,7 @@
                " kernel " (subs (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (subs (sha-file (str k "/runtime.wasm")) 0 16))
           (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
           (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
+          (when (not (dev-image! tree root w link k)) (System/exit 1))
           (when (nil? tests) (System/exit 0))
           (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
                     {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
@@ -812,13 +873,25 @@
         ses (str w "/r0")
         _ (mkdirs! ses)
         [reqs m nsrc dump] (eve-requests! tree srcs ses)
-        _ (file/write-file (str w "/reqs") reqs)
-        _ (file/write-file (str w "/rows") "")
-        _ (eprint "eve-mint: " nsrc " sources, " dump " requests · image " img " · work " w " · start " (clock24 (System/currentTimeMillis)) " ET")
+        ;; THE RESUME (EVE_MINT_RESUME=1): a session whose rows already answer this list's dump (`D <dump> `) and whose
+        ;; p.rec stands is not run again — the family's removal and the write run over its dump. MEASURED before (landing
+        ;; lane, 2026-11-27): the session ended (rc 0 · 6,801 s · E 0, its dump written) and the harness's 2-hour job
+        ;; limit stopped the write after the family's removal, leaving out-root without its 7,691 eve records; a rerun
+        ;; repaid the whole session. The removal is idempotent, so a resumed write lands on the tree a full run would.
+        resume? (and (= (System/getenv "EVE_MINT_RESUME") "1")
+                     (exists? (str w "/rows")) (> (mp/file-size (str ses "/p.rec")) 0)
+                     (> (count-tag (file/read-file (str w "/rows")) (str "D " dump " ")) 0)
+                     (exists? (str w "/reqs")) (= (file/read-file (str w "/reqs")) reqs))
+        _ (when (not resume?) (file/write-file (str w "/reqs") reqs) (file/write-file (str w "/rows") ""))
+        _ (eprint "eve-mint: " nsrc " sources, " dump " requests · image " img " · work " w
+                  (if resume? " · RESUMED: the session's dump stands, the write runs over it" "")
+                  " · start " (clock24 (System/currentTimeMillis)) " ET")
         t0 (System/currentTimeMillis)
-        r (host/proc-run (-> [(str tree "/term/hosts/c/vs-embed") "--exec-load" "abi"] (into cwa)
-                             (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
-                         {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")})
+        r (if resume?
+            {:exit 0}
+            (host/proc-run (-> [(str tree "/term/hosts/c/vs-embed") "--exec-load" "abi"] (into cwa)
+                               (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                           {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]
     (eprint "eve-mint: session rc " (:exit r) " · " (quot (- (System/currentTimeMillis) t0) 1000) " s · V " (count-tag rows "V ") " · E " (count-tag rows "E "))
     (when (> (count-tag rows "E ") 0)
@@ -835,8 +908,12 @@
                      (recur (inc k) gone))
                    gone))]
       (eprint "eve-mint: " gone " records of the list's sources removed from " out " before the write"))
-    (let [v (System/getenv "RECORDS_VANAMES")]
-      (records/write tree ses (str w "/rows") out (conj m "--forms" (str "--minter=" minter)) (when (and v (not= v "")) v)))
+    (let [v (System/getenv "RECORDS_VANAMES")
+          args (conj m "--forms" (str "--minter=" minter))]
+      ;; the write's own arguments beside the dump (<work>/write-args, one a line), so another writer can be run over
+      ;; the same session and its tree compared with this one's (the writers' comparison proof)
+      (file/write-file (str w "/write-args") (apply str (map (fn [a] (str a "\n")) args)))
+      (records/write tree ses (str w "/rows") out args (when (and v (not= v "")) v)))
     (records/stamps tree out)
     (System/exit (records/check tree out nil))))
 

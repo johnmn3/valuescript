@@ -1,0 +1,15 @@
+vs-record 1
+name clo-e94039052f01cc96
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:67a6b3c556d4b865751f33009c0e2262883ed69fd0004d30ddaf343b3fb2bcd2 668
+module clo-e94039052f01cc96 clo-e94039052f01cc96.wasm sha256:1ebc1e69c714a33c9d3ebeb3aeb9fd7b8191bb314dc1272545e0128004b070f6 825 kind=1 cid=clo-e94039052f01cc96 capc=0 argc=1 arity=65
+leaf clo-e94039052f01cc96 0 "clojure.lang.ExceptionInfo"
+leaf clo-e94039052f01cc96 1 "vs.core/prog-h-catch?"
+leaf clo-e94039052f01cc96 2 "\x02:eve.flat.chunk/append-overflow"
+leaf clo-e94039052f01cc96 3 "ex-data"
+leaf clo-e94039052f01cc96 4 "\x02:type"
+leaf clo-e94039052f01cc96 5 "get"
+leaf clo-e94039052f01cc96 6 "vs.core/num-equals"
+leaf clo-e94039052f01cc96 7 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

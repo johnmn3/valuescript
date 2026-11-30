@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c7e78fcd993fe139
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
+module clo-c7e78fcd993fe139 clo-c7e78fcd993fe139.wasm sha256:0ee93f0456345db663a685cefe6ca4211649ec5e7f68123822e8ccf6f9891080 537 kind=1 cid=clo-c7e78fcd993fe139 capc=2 argc=1 arity=67
+leaf clo-c7e78fcd993fe139 0 "-cancel!"
+leaf clo-c7e78fcd993fe139 1 "get"
+leaf clo-c7e78fcd993fe139 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

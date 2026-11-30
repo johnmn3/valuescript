@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/atom-name
 source vendor/eve/src/eve/atom.cljc
 span sha256:7def299143050a4caff7a3dcbf8a1c3fcf612394526d3150288f370ed222f4dd 118
-module meta meta.wasm sha256:f8eacb89628cd31b433fb0be917dc7a4ebb0af22d632efdc8c0eb634b9a7e8be 692 kind=0
-module fn fn.wasm sha256:823cd04ce7638ab99f0fd97efaf976c1d99f651d9f3f649bd11db1058c5d2c13 670 kind=1 arity=65
+module meta meta.wasm sha256:848402aa5f4d723d6960ef07c010971e386f88c20e9a15aef2bd4b70a91057fe 771 kind=0
+module fn fn.wasm sha256:3151e31f31d78607eaeff0332f44cf21ac96a1b07c53cad0c82e4eac78b75a1d 768 kind=1 arity=65
 leaf meta 0 "eve.atom/atom-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 8 "lookup-value"
 leaf fn 9 "vs.core/num-inc"
 leaf fn 10 "swap!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

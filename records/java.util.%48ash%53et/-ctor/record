@@ -2,12 +2,12 @@ vs-record 1
 name java.util.HashSet/-ctor
 source src/java/util/HashSet.vs
 span sha256:89519542e982e16d86d93494a21cebb31b6d3f78e39769211ab3d2eeb8e4b74e 307
-order 1007313
-module fn fn.wasm sha256:d8defe8bd9af3f062108d9d15f7745bbcfe6fa3dd62c64a504f9f1f761cc29e3 537 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:e4b0de99651cdb4bd0afc02c0daa5841c517852057211bc5483a12a8697c9c1b 697 kind=1 arity=65
 leaf fn 0 "clo-a19c568d38400419"
 leaf fn 1 "clo-2db0de9d3562e17a"
 leaf fn 2 "clo-7a5fd63abbcae110"
 leaf fn 3 "cons"
 leaf fn 4 "make-arity-fn"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

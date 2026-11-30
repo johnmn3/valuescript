@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.String/get-bytes
 source src/java/lang/String.vs
 span sha256:3180bb5d70ddc0ebad8b909a9bacd60b5f11f893537e8968aff3dbbcddde1b70 341
-order 1007530
-module fn fn.wasm sha256:8b6962202cbf862b4b66f25b5886b7c920dc7b7a1e74c8457bfa5e1f60739868 422 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e860f078d923cf97c719a3cd99795cd1ef9b1fae9d616909553c499fbd57bb05 832 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:bb58e13639f1a6a8e26351af67d2abd98fd569d355a74fb0edb333611e32aaad 520 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:eff9e94942d200059153b1ba13a8f3b104763f1b2fa6b38c59fa515248f2927a 957 kind=1 arity=66
 leaf fn 0 "UTF-8"
 leaf fn 1 "java.nio.charset.Charset/-encode"
 leaf fn 2 "java.nio.charset.Charset/-byte-array"
@@ -20,4 +20,4 @@ leaf fn.1 8 "java.nio.charset.Charset/-canonical"
 leaf fn.1 9 "java.nio.charset.Charset/-encode"
 leaf fn.1 10 "java.nio.charset.Charset/-byte-array"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

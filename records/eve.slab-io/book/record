@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/book
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:dfce6508272eaceabd9e0b67ef94af363ea92d84cf570267799aed25bb11c9c3 41
-module value value.wasm sha256:4318a18a1e6e2f8983024af8711086b851e7d358cc8a218685b8af85c51ff149 441 kind=2
-module meta meta.wasm sha256:e24ac93ba6a80c4ad2ff232b541ce9077b3e46644038b313e9ca0e9433915f54 602 kind=0
+module value value.wasm sha256:2a4a6a8501609c35ac723e5fe704b56c67cf31b4f216ace5300418356992bdb2 519 kind=2
+module meta meta.wasm sha256:ab528371f138e5e7b91ee9f3c01e0f6b085ae666804ec7385ee0611289c75e41 680 kind=0
 leaf value 0 "eve.slab-io/book"
 leaf value 1 "eve.slab-io/BOOK"
 leaf value 2 "lookup-value"
@@ -21,5 +21,5 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

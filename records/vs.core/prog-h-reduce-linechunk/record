@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-reduce-linechunk
 source src/vs/core.vs
 span sha256:50713b47ab85150518fd2818a7190d567fc6c910837eb188a3b3076b48124f92 644
-module fn fn.wasm sha256:b46375649a096be8a3eaaad0f399092f5eed4c611ec6f42c0513bdfbe4615194 2822 kind=1
+module fn fn.wasm sha256:5f6204b73c1bd279c6d72331040ce59a11b937f943f0daca9e1b24e74a479a54 2846 kind=1
 leaf fn 0 "vs.core/rt-call0"
 leaf fn 1 "\x0a"
 leaf fn 2 "vs.core/rt-str-find"
@@ -15,4 +15,4 @@ inline vs.core/line-range-eol
 inline vs.core/line-range-line
 inline vs.core/prog-h-reduced?
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

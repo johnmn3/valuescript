@@ -1,0 +1,21 @@
+vs-record 1
+name clo-b98df5824fd2119e
+source src/java/util/Iterator.vs
+span sha256:a9b995227c5dfd72af2880c01b9023e789be0aba9903439c64b8e02c027f7839 914
+module clo-b98df5824fd2119e clo-b98df5824fd2119e.wasm sha256:a0bc0310af15c4af779b4140cb0077ecd05feb9e993d8c6f412aff9a0b17ddb5 899 kind=1 cid=clo-b98df5824fd2119e capc=0 argc=1 arity=65
+leaf clo-b98df5824fd2119e 0 "\x02:pos"
+leaf clo-b98df5824fd2119e 1 "get"
+leaf clo-b98df5824fd2119e 2 "deref"
+leaf clo-b98df5824fd2119e 3 "\x02:items"
+leaf clo-b98df5824fd2119e 4 "count"
+leaf clo-b98df5824fd2119e 5 "reset!"
+leaf clo-b98df5824fd2119e 6 "\x02:last"
+leaf clo-b98df5824fd2119e 7 "nth"
+leaf clo-b98df5824fd2119e 8 "\x02:vs-type"
+leaf clo-b98df5824fd2119e 9 "java.util.NoSuchElementException"
+leaf clo-b98df5824fd2119e 10 "\x02:message"
+leaf clo-b98df5824fd2119e 11 "\x02:cause"
+leaf clo-b98df5824fd2119e 12 "vs.core/rt-kvmap-own"
+leaf clo-b98df5824fd2119e 13 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

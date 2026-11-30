@@ -1,0 +1,19 @@
+vs-record 1
+name clo-782442bbed710160
+source src/java/lang/Number.vs
+span sha256:167108d66f02844b52c081c741de6c0b8039a21f51cf64dce641462342bc7fb0 270
+module clo-782442bbed710160 clo-782442bbed710160.wasm sha256:be48a79feeba4bcaa646b93b31d95d922c393f9c4ac11b4b3cc026e04bf720e8 2578 kind=1 cid=clo-782442bbed710160 capc=0 argc=1 arity=65
+leaf clo-782442bbed710160 0 "intValue"
+leaf clo-782442bbed710160 1 "vs.interop/invoke"
+leaf clo-782442bbed710160 2 "values-equal"
+leaf clo-782442bbed710160 3 "java.lang.Number/two32"
+leaf clo-782442bbed710160 4 "lookup-value"
+leaf clo-782442bbed710160 5 "vs.core/rt-litkind"
+leaf clo-782442bbed710160 6 "vs.core/rt-litbits-lo"
+leaf clo-782442bbed710160 7 "vs.core/rt-litbits-hi"
+leaf clo-782442bbed710160 8 "quot"
+leaf clo-782442bbed710160 9 "less-than"
+leaf clo-782442bbed710160 10 "values-not-equal"
+leaf clo-782442bbed710160 11 "nth"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

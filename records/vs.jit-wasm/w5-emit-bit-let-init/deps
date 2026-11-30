@@ -1,0 +1,4 @@
+vs.jit-wasm/w5-emit-raw-read
+vs.jit-wasm/w5-emit-raw-read-var
+vs.jit-wasm/w5-raw-read?
+vs.macros/defn-core

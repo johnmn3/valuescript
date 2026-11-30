@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/par-rf
+source src/vs/analyzer.vs
+span sha256:8b9842e0110ad25cc982876574e2e732d0b7f69f6d7dccf5c21e30282c9f8920 929
+module fn fn.wasm sha256:cd51f7eb3c922dbb74a1550b2319115e6f8bf6edd856cf1570133367f9eed8a4 1226 kind=1
+leaf fn 0 "par__"
+leaf fn 1 "a"
+leaf fn 2 "str"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "p"
+leaf fn 5 "n"
+leaf fn 6 "j"
+leaf fn 7 "b"
+leaf fn 8 "r"
+leaf fn 9 "fn"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "let"
+leaf fn 13 "count"
+leaf fn 14 "clojure.core"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "loop"
+leaf fn 17 "vs.analyzer/accumulator-4"
+leaf fn 18 "if"
+leaf fn 19 "<"
+leaf fn 20 "vs.analyzer/accumulator-3"
+leaf fn 21 "nth"
+leaf fn 22 "reduced?"
+leaf fn 23 "recur"
+leaf fn 24 "inc"
+inline vs.analyzer/par-c
+inline vs.analyzer/par-l2
+inline vs.analyzer/par-l3
+inline vs.analyzer/par-l4
+inline vs.analyzer/par-s
+inline vs.analyzer/par-t
+layout none
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

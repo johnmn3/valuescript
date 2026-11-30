@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/kv-pos-and-size
 source vendor/eve/src/eve/map.cljc
 span sha256:02ef8f04a9aab2a18d438c9b51e5f0e25c920b03d54de47ca01fa048d36d1cc3 362
-module meta meta.wasm sha256:264e6cc92d899e4915005c88616902efb3e860c476caeb91cf89c43eb154b2e6 886 kind=0
-module fn fn.wasm sha256:d941f1be3ec442cfb9636e244bf47b9e25d8c25fdd58005a26247d742c359837 6058 kind=1 arity=69
+module meta meta.wasm sha256:055d0b3d50a75df98dcf4833dd9f08f99f2a14ec1d538393208ae052e98995f5 964 kind=0
+module fn fn.wasm sha256:fcdcbd2dc016cbdb36892b7b5bc4ce2020d04b1459bc2d18cd0f4d424138b985 6449 kind=1 arity=69
 leaf meta 0 "eve.map/kv-pos-and-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,5 +38,5 @@ leaf fn 9 "eve.deftype-proto.alloc/node-i32"
 leaf fn 10 "vs.core/num-inc"
 inline eve.map/kv-data-start-off
 inline eve.map/skip-kv-at
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

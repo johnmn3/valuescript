@@ -2,9 +2,9 @@ vs-record 1
 name vs.analyzer/lu-body-has-recur?
 source src/vs/analyzer.vs
 span sha256:c167049fe6d16d4d4f9031f4370e51421ca8d197b801953bd7a139dc6b9229fb 162
-module fn fn.wasm sha256:04bae6b60cde2e07077c60ffb99b4e81f8fad5926981995e9712a401acb16669 756 kind=1
+module fn fn.wasm sha256:423d453d267599006dd28732e84938842b9e5845c7589355247bd65abafd1e11 780 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/lu-has-recur?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-026402f91f3a97b0
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:08cf17a7eac2df276a76ad2d5c3b1fe135426566edf4f785cc283f8e3f1975b3 135
+module clo-026402f91f3a97b0 clo-026402f91f3a97b0.wasm sha256:07830136a06c4b76679f09704565bffc2e409c8797046435e360f23969d8c4e3 440 kind=1 cid=clo-026402f91f3a97b0 capc=0 argc=1 arity=65
+leaf clo-026402f91f3a97b0 0 "persistent!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,10 +1,9 @@
 vs-record 1
 name clo-ddd740b27b9e30f7
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:28671490df8c0d16a610d289f7a690c6ace8198e0766b85b48765ff5a4eaaf27 1436
-order 1011096
-module clo-ddd740b27b9e30f7 clo-ddd740b27b9e30f7.wasm sha256:0ba16c092a074c92a09ef2cbbc1e4b797c233ada932e484989bf4e4b9e1ec124 371 kind=1 cid=clo-ddd740b27b9e30f7 capc=2 argc=1 arity=67
+span sha256:45bd0cd31228389b0689aa64a4eb14364f963c95902bf8816b1d4c4ae98ca05e 1441
+module clo-ddd740b27b9e30f7 clo-ddd740b27b9e30f7.wasm sha256:955210bf14ab925f1d920f9da6d6da80956c640e17c75b00750e9508d6aab7ff 531 kind=1 cid=clo-ddd740b27b9e30f7 capc=2 argc=1 arity=67
 leaf clo-ddd740b27b9e30f7 0 "eve.flat.chunk/to-rep"
 leaf clo-ddd740b27b9e30f7 1 "assoc"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

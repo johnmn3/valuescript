@@ -1,0 +1,24 @@
+vs-record 1
+name eve.jlog/ANCHOR_RIDS_MAX
+source vendor/eve/src/eve/jlog.cljc
+span sha256:d20e7c5cbe35b02f716abb886d212c2cfdc0724af1d6575537672ec03e24be67 131
+module value value.wasm sha256:dce43e877683da86080b7bf6112018ac40d18b3a11c774196e2894f2900a571a 463 kind=2
+module meta meta.wasm sha256:e1b3d359935c434e85cb8683d8004148884d30a0aebc5f39253c7372abf7f7f2 818 kind=0
+leaf value 0 "eve.jlog/ANCHOR_RIDS_MAX"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/ANCHOR_RIDS_MAX"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ANCHOR_RIDS_MAX"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "The clients an ANCHOR's request-id table holds (the rest of its slot after the atom table)."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

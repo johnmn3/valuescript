@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/line-src-form
 source src/vs/analyzer.vs
-span sha256:d44cf13930c664c930719b911d664d70ca47120b5a764c33d703671314629f07 1532
-module fn fn.wasm sha256:9abde62016aa5078870169a476260c534552f5857610eee4cf62ae0867c5196e 5665 kind=1
+span sha256:54d99c35cd4ee5c656c7e1fe75d66c77913831a8489dd34da56e90bbbc9d756e 1523
+module fn fn.wasm sha256:92de73da8772a4600ecef03a10f035b939a1065d490fe3f1c9ac6a1a807dd44e 5692 kind=1
 leaf fn 0 "vs.analyzer/java-lowering?"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
@@ -29,10 +29,11 @@ leaf fn 22 "vs.analyzer/accumulator-4"
 leaf fn 23 "doseq"
 leaf fn 24 "greater-or-equal"
 leaf fn 25 "fn"
-leaf fn 26 "vs.analyzer/accumulator-1"
-leaf fn 27 "vs.analyzer/make-vector"
-leaf fn 28 "vs.analyzer/accumulator-3"
+leaf fn 26 "vs.analyzer/reader-symbol"
+leaf fn 27 "vs.analyzer/accumulator-1"
+leaf fn 28 "vs.analyzer/make-vector"
+leaf fn 29 "vs.analyzer/accumulator-3"
 inline vs.analyzer/ls-core-name?
 inline vs.analyzer/ls-source
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,0 +1,14 @@
+vs-record 1
+name clo-047176f1a5a75f61
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-047176f1a5a75f61 clo-047176f1a5a75f61.wasm sha256:0d45f2e5e8adf40c7dcb798180be6840c2757f9496e03933d159d85bb607b19b 694 kind=1 cid=clo-047176f1a5a75f61 capc=0 argc=2 arity=66
+leaf clo-047176f1a5a75f61 0 "\x02:ctx"
+leaf clo-047176f1a5a75f61 1 "vs.core/prog-h-raw-get"
+leaf clo-047176f1a5a75f61 2 "\x02:off"
+leaf clo-047176f1a5a75f61 3 "clo-fe8ae5e8f123f82d"
+leaf clo-047176f1a5a75f61 4 "eve.flat.chunk/set-elements"
+leaf clo-047176f1a5a75f61 5 "some"
+leaf clo-047176f1a5a75f61 6 "boolean"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,11 +2,10 @@ vs-record 1
 name clo-f436cd8b9631779c
 source vendor/eve/src/eve/array.cljc
 span sha256:15fbdc9b4f454b9badfac5a37629b34229c4d3df71507434a1ab8762baded536 694
-order 1011230
-module clo-f436cd8b9631779c clo-f436cd8b9631779c.wasm sha256:e118575d470b299226dca06446f5f114dd01b2be4a4cfff0f60ba81db6e4e72f 399 kind=1 cid=clo-f436cd8b9631779c capc=0 argc=2 arity=66
+module clo-f436cd8b9631779c clo-f436cd8b9631779c.wasm sha256:39fdf48d11af34409ee95a46e404885ba3fc5c40e164a4162acef7a9853b136d 524 kind=1 cid=clo-f436cd8b9631779c capc=0 argc=2 arity=66
 leaf clo-f436cd8b9631779c 0 "\x02:vs-reify"
 leaf clo-f436cd8b9631779c 1 "get"
 leaf clo-f436cd8b9631779c 2 "-root-header-off"
 leaf clo-f436cd8b9631779c 3 "apply"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

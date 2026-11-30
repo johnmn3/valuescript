@@ -2,8 +2,8 @@ vs-record 1
 name vaeve.guard/with-guard
 source vendor/eve/src/eve/guard.clj
 span sha256:1b4f9e18d5cd047ad15744e3d3b72c9cad6635da13f92d23de2534e97fb96eae 100
-order 4
-module fn fn.wasm sha256:ecd983df979681dddc79edbb7e209ec1fb147688115af2c8d474beb56bcf4c00 652 kind=1 arity=67
+order 1
+module fn fn.wasm sha256:f8f7a4249b7aa8406dc561a68075a3485419573463e175128c6d799b81902ec5 668 kind=1 arity=67
 leaf fn 0 "\x01eve.guard\x00guard*"
 leaf fn 1 "list"
 leaf fn 2 "\x01clojure.core\x00fn"
@@ -13,4 +13,4 @@ leaf fn 5 "concat"
 leaf fn 6 "seq"
 leaf fn 7 "apply"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

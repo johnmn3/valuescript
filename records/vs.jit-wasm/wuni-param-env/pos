@@ -1,13 +1,9 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
-b0+545 2 -38 7 -38 64 and
-b0+549 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
 b0+825 2 2 3 9 10
 b0+827 2 4 11 4 25 vs.jit-wasm/w5-rung-why?
 b0+1141 2 2 3 9 10
-b0+1143 2 4 26 4 46 vs.jit-wasm/w5-why-def-set!
-b0+1209 2 2 3 9 10
 b0+1210 2 4 47 4 84
 b0+1216 2 4 66 4 83 vs.jit-wasm/w5-why-frame
 b0+1540 2 4 47 4 84

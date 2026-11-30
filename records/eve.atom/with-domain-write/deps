@@ -1,12 +1,10 @@
-clojure.core/get
 clojure.core/merge
-clojure.core/seq-to-map-for-destructuring
-clojure.core/seq?
 deref
 eve.atom/with-exclusive-hold*
 eve.atom/with-held-write*
 eve.atom/with-root-write*
 eve.process/thread-id
+get
 list
 reset!
 vs.core/num-equals

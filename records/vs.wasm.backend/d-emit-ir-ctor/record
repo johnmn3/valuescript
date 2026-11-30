@@ -2,12 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-emit-ir-ctor
 source src/vs/wasm/backend.vs
 span sha256:94aea8d9cbc8c96015f2b95f6338425f61c544b22d311e2ef4b4055d84731925 2701
-module fn fn.wasm sha256:93e7ea0b40b2c47b960d28e14a6167a36f5b1ab287a4372553ec5872374c1b08 8184 kind=1
-module clo-94235c47c59115af clo-94235c47c59115af.wasm sha256:a61c71560fda7de353a9ea07895965ec3ec71eeb43a54ec144f9fecbd3d34af3 419 kind=1 cid=clo-94235c47c59115af capc=1 argc=1
+module fn fn.wasm sha256:908e15e8f6873bc40277bfe89ea2da688b752d4f2b705557fc6989ce66cf4754 8336 kind=1
+module clo-94235c47c59115af clo-94235c47c59115af.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-94235c47c59115af capc=1 argc=1
 module clo-6ae909aa307c1691 clo-6ae909aa307c1691.wasm sha256:b6a8d8ca4fafb43d10a49229faba79adcb3369dbd6c6638ca0253bb19fd35bfc 423 kind=1 cid=clo-6ae909aa307c1691 capc=3 argc=1
-module clo-7cc50d073704bcc9 clo-7cc50d073704bcc9.wasm sha256:a38d12d99a9c36d84d150b2dca8f5f431155545ea3e00f246e97aced109e7df1 657 kind=1 cid=clo-7cc50d073704bcc9 capc=3 argc=1
+module clo-7cc50d073704bcc9 clo-7cc50d073704bcc9.wasm sha256:7fb1304b82264ca96597c2d1a37820c9457f0a61c201918a472fb5cd6e824bb0 660 kind=1 cid=clo-7cc50d073704bcc9 capc=3 argc=1
 module clo-a99100eb6f1dd3a5 clo-a99100eb6f1dd3a5.wasm sha256:3d994a4216166421c4166129e0773e093827a0ca3cbe52560870ca8ebe0477c1 469 kind=1 cid=clo-a99100eb6f1dd3a5 capc=3 argc=1
-module clo-4f8ea822aca31b75 clo-4f8ea822aca31b75.wasm sha256:41dbdc5050cb96d4635d77f37260d19e1b87c5290c54941466cba35a3e581746 565 kind=1 cid=clo-4f8ea822aca31b75 capc=1 argc=3
+module clo-4f8ea822aca31b75 clo-4f8ea822aca31b75.wasm sha256:43792d5a62bdd77d17865a057767b10bfa3999e0358d2d5df1069c7d07a90a58 1140 kind=1 cid=clo-4f8ea822aca31b75 capc=1 argc=3
 leaf fn 0 "clo-94235c47c59115af"
 leaf fn 1 "identity"
 leaf fn 2 "clo-6ae909aa307c1691"
@@ -16,13 +16,13 @@ leaf fn 4 "clo-a99100eb6f1dd3a5"
 leaf fn 5 "clo-4f8ea822aca31b75"
 leaf fn 6 "ir-throw-create"
 leaf fn 7 "values-equal"
-leaf fn 8 "vs.compiler-utils/dsl-list1"
+leaf fn 8 "vs.core/rt-flist1"
 leaf fn 9 "ir-js-await-create"
 leaf fn 10 "ir-do-create"
 leaf fn 11 "greater-or-equal"
 leaf fn 12 "less-than"
 leaf fn 13 "\x01wasm\x00bit-xor"
-leaf fn 14 "vs.compiler-utils/dsl-list3"
+leaf fn 14 "vs.core/rt-flist3"
 leaf fn 15 "ir-recur-create"
 leaf fn 16 "ir-vector-create"
 leaf fn 17 "ir-set-create"
@@ -31,7 +31,7 @@ leaf fn 19 "ir-symbol-ref-create"
 leaf fn 20 "ir-var-ref-create"
 leaf fn 21 "ir-if-create"
 leaf fn 22 "ir-set-bang-create"
-leaf fn 23 "vs.compiler-utils/dsl-list2"
+leaf fn 23 "vs.core/rt-flist2"
 leaf fn 24 "ir-catch-create"
 leaf fn 25 "ir-call-create"
 leaf fn 26 "ir-js-star-create"
@@ -43,7 +43,7 @@ leaf fn 31 "ir-new-create"
 leaf fn 32 "ir-def-create"
 leaf fn 33 "vs.wasm.backend/d-anode-push-ref-n"
 leaf fn 34 "ir-interop-create"
-leaf fn 35 "vs.compiler-utils/dsl-list4"
+leaf fn 35 "vs.core/rt-flist4"
 leaf fn 36 "ir-try-create"
 leaf fn 37 "ir-loop-create"
 leaf fn 38 "w5-emit-ir-ctor: "
@@ -63,21 +63,35 @@ leaf fn 51 "vs.jit-wasm/emit-gap"
 leaf fn 52 "\x02:dsl-gap"
 leaf fn 53 "vs.core/rt-kvmap-own"
 leaf fn 54 "throw-error"
+leaf clo-94235c47c59115af 0 "args"
+leaf clo-94235c47c59115af 1 "vs.jit-wasm/ir-get"
 leaf clo-6ae909aa307c1691 0 "vs.wasm.backend/d-host-operand-c"
 leaf clo-7cc50d073704bcc9 0 "vs.jit-wasm/w5-rung-type?"
 leaf clo-7cc50d073704bcc9 1 "vs.wasm.backend/d-emit-rung"
-leaf clo-7cc50d073704bcc9 2 "vs.compiler-utils/pair"
+leaf clo-7cc50d073704bcc9 2 "vs.core/rt-flist2"
 leaf clo-7cc50d073704bcc9 3 "vs.wasm.backend/d-emit-as-boxed"
-leaf clo-7cc50d073704bcc9 4 "vs.compiler-utils/pair-form"
+leaf clo-7cc50d073704bcc9 4 "vs.form-runtime/formNth"
 leaf clo-a99100eb6f1dd3a5 0 "vs.wasm.backend/d-host-operand-c"
 leaf clo-a99100eb6f1dd3a5 1 "vs.wasm.backend/unbox-int-form"
-leaf clo-4f8ea822aca31b75 0 "vs.compiler-utils/dsl-list1"
-leaf clo-4f8ea822aca31b75 1 "vs.compiler-utils/form-concat"
-leaf clo-4f8ea822aca31b75 2 "vs.wasm.backend/callee"
-leaf clo-4f8ea822aca31b75 3 "vs.compiler-utils/dsl-list*"
-leaf clo-4f8ea822aca31b75 4 "vs.wasm.backend/host-type"
-leaf clo-4f8ea822aca31b75 5 "lookup-value"
-leaf clo-4f8ea822aca31b75 6 "vs.compiler-utils/pair"
+leaf clo-4f8ea822aca31b75 0 "vs.core/rt-flist1"
+leaf clo-4f8ea822aca31b75 1 "vs.form-runtime/formCount"
+leaf clo-4f8ea822aca31b75 2 "vs.kernel-collections/reader_accum_new"
+leaf clo-4f8ea822aca31b75 3 "vs.form-runtime/formNth"
+leaf clo-4f8ea822aca31b75 4 "vs.kernel-collections/reader_accum_push"
+leaf clo-4f8ea822aca31b75 5 "vs.form-runtime/makeList"
+leaf clo-4f8ea822aca31b75 6 "vs.wasm.backend/callee"
+leaf clo-4f8ea822aca31b75 7 "vs.compiler-utils/dsl-list*"
+leaf clo-4f8ea822aca31b75 8 "vs.wasm.backend/host-type"
+leaf clo-4f8ea822aca31b75 9 "lookup-value"
+leaf clo-4f8ea822aca31b75 10 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/form-concat
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-anode-push-field
 inline vs.wasm.backend/d-anode-push-i32
@@ -85,4 +99,4 @@ inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

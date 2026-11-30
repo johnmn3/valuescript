@@ -1,15 +1,25 @@
 vs-record 1
 name vs.interop/line-seq
 source src/vs/interop.vs
-span sha256:c17e4e93627daaafad92ef09db3fc20e70e45f109f5ad3981e214f0dfe4bc73d 401
+span sha256:a2594ffcce2d0a427e513611c6c0ea808b0bd36a13e2be182b424ed5de04cbb0 1131
 order 1000000
-module fn fn.wasm sha256:7de424498e72657c8c408f7d1c075c28c6012045abc6cee264f1842cbb5fa1ef 784 kind=1 arity=65
+module fn fn.wasm sha256:4dfd3f52b9566bc8e9204699de4ebc961ebd224458f4bebfcfffa618de0711c8 1986 kind=1 arity=65
 leaf fn 0 "vs.core/rt-stream?"
-leaf fn 1 "vs.core/prog-h-stream-lines"
-leaf fn 2 "readLine"
-leaf fn 3 "vs.interop/invoke"
-leaf fn 4 "clo-0bd21a470aad969d"
-leaf fn 5 "lazy-seq*"
-leaf fn 6 "cons"
+leaf fn 1 "vs.core/rt-stream-kind"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/prog-h-lines-view"
+leaf fn 4 "vs.core/prog-h-stream-lines"
+leaf fn 5 "map?"
+leaf fn 6 "java.io.BufferedReader"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "\x02:st"
+leaf fn 10 "vs.core/-atom?"
+leaf fn 11 "deref"
+leaf fn 12 "readLine"
+leaf fn 13 "vs.interop/invoke"
+leaf fn 14 "clo-0bd21a470aad969d"
+leaf fn 15 "lazy-seq*"
+leaf fn 16 "cons"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

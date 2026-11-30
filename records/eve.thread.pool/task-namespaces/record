@@ -1,0 +1,33 @@
+vs-record 1
+name eve.thread.pool/task-namespaces
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:1fc06f2c2772c6d65a888136b7e38295284f2da9f565d1bdb9dffd26559f4e8b 294
+module meta meta.wasm sha256:afcca018e510163ab3b21873f50d5540140cba9ae02c2af76f6f517fd0ece3b9 936 kind=0
+module fn fn.wasm sha256:20fd707771220ce4f28884f07c92dd5c4152293a0249350d9c3fb7fe8426e9bd 688 kind=1 arity=64
+leaf meta 0 "eve.thread.pool/task-namespaces"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01task-namespaces"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The namespaces that registered a task or a conveyed var here: what an isolate must load to run what crosses to it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-ae5128286c04859f"
+leaf fn 1 "eve.thread.task/tasks"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "keys"
+leaf fn 5 "eve.thread.task/conveyed"
+leaf fn 6 "concat"
+leaf fn 7 "keep"
+leaf fn 8 "distinct"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

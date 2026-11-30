@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-special-form
 source src/vs/analyzer.vs
 span sha256:d3b62a7c32626dba3ef348b2763b67c1a211d587adbc288b99a77855e5f804cf 4154
-module fn fn.wasm sha256:857d53425acac16bab99c11feec8b30067d01fa29b7b8b85dc7d8c0fdaa38370 17783 kind=1
+module fn fn.wasm sha256:a1ae7b792ebfb507052c49971071d0ec6ac092854f0ceab5ddb97208d7f57cff 18241 kind=1
 leaf fn 0 "defmacro"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer-scope/sc-lookup"
@@ -61,4 +61,4 @@ inline vs.analyzer/cljs-sym
 inline vs.analyzer/form-slice
 inline vs.analyzer/scope-local
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
