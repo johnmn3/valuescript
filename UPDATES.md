@@ -1249,3 +1249,11 @@ Blocked: none. Findings outside this brief, not fixed:
   (1) ~/.cache/vs/aot/front is one front shared by every tree. On this box it was compiled from /workspace/1brc-z/repo, so a tree's native `vs` runs another tree's front.vs/run.vs.
   (2) Rebuilding the native front into a /workspace cache fails with "compile: cannot write …/front.wasm": build.vs:1785 fs/rename goes from TMPDIR (/tmp, /dev/vdc) into /dev/vdb, with no copy fallback. Workaround: TMPDIR on the same device.
   (3) With the native front built, (a) hits only the entries the leg writes (vs/mesh-run). The native front writes vs/run-mesh entries and runs them on vs-embed-native, so the C hand-off does not serve them.
+
+## eve-release — 10:10 AM ET (check-in)
+Lane: fix-run-cache-key (claude/fix-run-cache-key) landing; W6 gate record (claude/bazel-w6-gate); R1 queued
+Gate: coordinator 9:20 AM ET ORDERS (option c, native front measurement) · done, posted in the 9:44 AM ET entry; landing by stream 1 · not done. Toby 10:01 ET: no landing, integration unchanged, no new coordinator reply, no new work for eve-release. For Toby (once): W6-A battery on 90332900 is files=44 pass=43 fail=0 walled=1 (session_hook_test, pre-existing on integration 9c8cd101), 2733 passing / 0 failing; build_dispatch 157/0, records stale 0 doubled 0; logs lanes/w6-gate/runs/battery-90332900.out and checks-90332900.out on the gate branch.
+Moved: none since 9:44 AM ET. w6-gate @ 7db53bff247a, integration (claude/zealous-lamport-t99phl) @ 3bfc095ecd41, toby/coordinator-updates @ 797b405d1fa4 (ls-remote 10:10 AM ET).
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/zealous-lamport-t99phl toby/coordinator-updates -> 7db53bff247a, 3bfc095ecd41, 797b405d1fa4
+Next: R1 (CLI surface) on its own branch cut from integration once fix-run-cache-key lands; profile the c trivial-run 220 ms gap.
+Blocked: none
