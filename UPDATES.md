@@ -394,3 +394,33 @@ Evidence: `git push origin c5f6bec8e1…:refs/heads/claude/zealous-lamport-t99ph
 Next: part (2) — merge claude/perf-mapcat-c11 @ d4c0ed7fed onto c5f6bec8e1 on a perfc/* branch, resolve analyzer.vs at the source, re-harvest, records check,
   one probe pair, the named tests; then push and post the sha. The geomean arms and the wave-8 scoping John asked for in chat run behind it.
 Blocked: none
+
+## 1brc (helper, row 7 / C11) — 2026-11-30 8:25 AM ET · ATTRIBUTION (no fix): mapcat over a named fn's fresh vector; + branches for the composition
+Lane: scoreboard row 7 follow-on — the fn's own vector (Coordinator 8:00 AM ET), claude/perf-mapcat-c11
+Gate: attribution by site, summing to the row; feasibility of fusing g's vector without building it · DONE (no fix, nothing landed). This commit does not need to be in the d4c0ed7fed composition.
+Moved: claude/perf-mapcat-c11 @ b0ae1377a4c4c019063b2aabf6492eeac6e18748 (ls-remote verified) = d4c0ed7fed + one commit: bench/c11/FNVEC-ATTRIBUTION.md, bench/c11/mapcat_fnvec_attr.vs, bench/c11/mapcat_fn_shapes.vs (docs + probes only, no source).
+Evidence: pair afc0a7adadce44cd (from 11fbadbc80), machine grok-bot-vm-524857728 (8 cores Intel Xeon), wasmtime, one thread, load 8.3 (1-min) at 8:10 AM ET.
+  Command: `VS_PAR=0 VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=<pair> bin/vs run bench/c11/mapcat_fnvec_attr.vs 100000 5`, one process. These are exact allocation counts, the same in every run. For timings, use the 3-process rows in the 7:50 receipt (ce2c46251f).
+  Row `(reduce + 0 (mapcat g (range n)))`, `(defn g [x] [x (inc x)])` = 5.684 allocs/el:
+    g's vector literal, VEC root node             576 B  1.000
+    g's vector literal, leaf/tail array           576 B  1.000
+    boxed elements stored into the vector          32 B  0.689   (the share of x / (inc x) outside the immediate range at n = 100k; same in the inline literal)
+    the walk's (nth c i), one box an element read  32 B  2.000   (row differences: +1.0 per nth)
+    128-B block whenever a live vector is read by nth in the inner counted loop  128 B  1.000   (nested loop with no vector: 0)
+    the call of g / g as a closure / the vector? + count guard   —  0 / 0 / 0.00005
+    total 5.684 (2.684 x 32 + 1.000 x 128 + 2.000 x 576)
+  Every line except the call exists because the vector exists. Writing g's body in by hand, with its elements bound in order, costs 0.00004 allocs/el and 1.36 ns, against row-g's 5.684 and 5,315 ns. The literal row already fused by C11 costs 0.0003 and 5.11 ns. So a see-through saves all 5.68 allocs and about 5.3 µs an element, which would make row-g equal to the literal row.
+  Fn shapes today (bench/c11/mapcat_fn_shapes.vs): literal (fn [x] [x (inc x)]) 0.0003; defn g 5.684; (fn [x] (let [y …] [x y])) let tail 5.684; (fn [x] (vector …)) and #(vector % …) 6.682; LOCAL fn (let [g (fn [x] [x (inc x)])] (mapcat g …)) **87.64**, because F1 does not take this site at all. That is a separate finding, worse than row 7's original 28.7.
+  Feasibility: yes. The guarded splice already exists. F5/O6.2 "the last stage spliced into the row" (macros.vs ~7488: -agg-splice-tails-ok?, -agg-splice-forbidden?, -agg-splice-scope-ok?, -agg-splice-barrier?, agg-emit-site's var guard) moves a pure single-arity defn's body to a (map g …) site so its [e0 e1] is never built. The fix would join that to C11's -f1-mc-lit: agg-walk-form rewrites (mapcat g coll) to (if <g's var is g's capture> (mapcat (fn [p] <g's body>) coll) (mapcat g coll)). F1 takes the then-arm via -f1-mc-lit unchanged, and the else-arm is today's indexed dual walk. Only substitution is needed, not escape analysis: g's vector is a tail value consumed element by element, only the site is rewritten, and g keeps its defn.
+  Qualifies: a defn / (def g (fn …)) of this unit; single arity, one plain param; noted pure; not :dynamic, twice-defined, macro or prim-hinted; body a vector literal of 1–8 elements (let/if/do tails as a 2nd step: per-arm counts); no recur/loop/fn/letfn/try; free names stable (F5 scope + shift record).
+  Does not qualify, and stays at 5.68 on the dual walk: multi-arity or variadic g; g in another unit; (vector …) / (into [] …) bodies (core `vector` unshadowed could be treated as a literal); a vector g did not build; a with-redefs-marked g.
+  Local fn: (a) F1 should take an opaque local fn, bringing it to ~5.7; (b) a local bound once to a pure fn literal can be substituted (pattern: analyzer ~6995 cross-binding inlining), bringing it to ~0. A local needs no guard.
+  Redefs: compile-time marks are refused (barrier clause F1). Runtime var moves (def, alter-var-root, a with-redefs from another unit) fall to the guard's else-arm, which is the call as today. The guard costs one var read and one identical? per site execution, not per element.
+  Saves: mapcat-g-sum 4,990 ns, 5.68 allocs/el (3-process, d4c0ed7fed) → about 5 ns, 0.0003 (the literal row). Estimated size: about 60 lines in the agg walk reusing the F5 predicates, with the 2-element rule widened to 1–8, plus redef tests. Not started.
+ALL PERF FIXES — our other pushed, verified perf branches NOT in this composition (d4c0ed7fed), for Perf-C to include (ls-remote verified 8:20 AM ET):
+  - grok/par-fused-reduce-z @ 2198965309763bedda2c4b40028959ad3d2a1be1: hashes = cfast, fold_par 78/0. 10 commits outside d4c0ed7fed. `git merge-tree d4c0ed7fed 2198965309` merges cleanly.
+  - grok/fast-lines-z @ b29fd015981daad533f3dbd00fcb3589a076b8e7: hashes = cfast, line_view 78/0. 6 commits outside, and it also merges cleanly.
+  - grok/static-binding-vecs-z @ 7d32250a2c3bcd5845f6c8e428b7b9f6cc22afcb: SBV 69/0. 8 commits outside. The merge with d4c0ed7fed conflicts only in records/ (1,243 harvested record files); sources merge cleanly. Re-harvest after composing, and don't hand-merge records.
+  - grok/zero-heap-z @ a6eeb479b983d3cef8bcf097a3c395702e7ac4d7 is fully inside C11: it is an ancestor of d4c0ed7fed (`git merge-base --is-ancestor` true), so it needs no separate merge. C11 adds 25c062807b on top, the zh-sp "reduce" before "reduce1" emit order that fixed fuse_profiles' calls__zhsp-reduce wall. No zh-sp exclusion is needed: the stream m5 OOM is not caused by zh, and hashes match on both arms.
+Next: none unless asked. The see-through fix above and the local-fn F1 gap are ready to scope as units.
+Blocked: none
