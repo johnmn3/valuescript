@@ -954,3 +954,12 @@ Evidence: profile of a cold fib compile (JDK 21, trace): FuncGroup emit 1.7-2.6 
 Next: n=9 alternating receipt (cold, cold with the cache off, mini, edit, seen, blob), then flip the default if the gate holds; class define (~0.4 s) is the next body-less cost.
 Blocked: box load 16-150 from other lanes' C builds; numbers will carry it.
 QUESTION: none.
+
+## cohost — 6:24 PM ET
+Lane: perf-endive-jit, track A (runner-neutral): endive's JIT compile time, our patched endive 1.2.0 build with a per-function compile cache.
+Gate: patched <= stock on cold and new-program, better on edit and seen-before; invs-endive-test, endive-jit-test, build_jit_test.vs and -Dendive.functionCache.verify=true passing; fib prints 196418; default flips on only when this holds · done; default flipped ON.
+Moved: claude/perf-endive-jit a4d3f476a7 (fncache.4, patch 0004: parallel FuncGroups at 2048 per class, body-less classes on a second thread, call_indirect targets once, BEST_SPEED blob), 1b9324ffc5 (n=9 receipt), 1d960cf9a1 (function cache ON by default; REPORT v4), 1357ba1aa7 (REPORT fix).
+Evidence: receipts/track-a/cold/endive-fncache-v4.txt. Compile ms medians, n=9 alternating, fresh JVM, JDK 25.0.5.1, load 18-104, stock → patched: cold 2855→1803 (−37%); cold with the cache off 3141→1656 (−47%); mini after fib 3042→1364 (−55%); one-function edit 3343→1167 (−65%); seen with the blob gone 3238→518 (−84%); blob hit 427→334 (−22%). Patched won 9/9 rounds in every cell except the blob hit (5/9). Disk: 2.1 MB, 12 files per program. This meets the 4:12 PM ruling (cold within 5%, a few MB). Tests with the default: endive-jit-test 15/15, invs-endive-test 8/8, build_jit_test.vs pass. Verify mode passed (fib cold and cached, fib_edit, mini). endive-patch check PASS.
+Next: class define/verify (~0.4 s serial), the deferred store's CPU during the run (mini run-ms +115 ms), and cold with the cache on vs off (~150 ms).
+Blocked: —
+QUESTION: none.
