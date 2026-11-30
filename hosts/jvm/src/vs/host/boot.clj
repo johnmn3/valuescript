@@ -94,9 +94,12 @@
 (defn- jvm-args [] (vec (.getInputArguments (ManagementFactory/getRuntimeMXBean))))
 
 (defn aot-file
-  "the cache this JVM was started with (-XX:AOTCache=<f>), or nil"
+  "the cache this JVM was started with: the alias names it twice, -XX:AOTCache=<f> for the JVM and -Dvs.host.aot=<f>
+   for this launcher (reading a system property costs nothing; the JVM's input arguments need java.management, ~50 ms
+   of class loading on every start); nil when there is none"
   ^java.io.File []
-  (some #(when (str/starts-with? % "-XX:AOTCache=") (io/file (subs % (count "-XX:AOTCache=")))) (jvm-args)))
+  (if-let [p (System/getProperty "vs.host.aot")] (io/file p)
+   (some #(when (str/starts-with? % "-XX:AOTCache=") (io/file (subs % (count "-XX:AOTCache=")))) (jvm-args))))
 
 (defn- archived-classpath
   "the leading run of jar entries of this JVM's classpath — what the cache archives (the JVM refuses a non-empty
@@ -107,9 +110,11 @@
 
 (defn- aot-stamp [nss]
   (let [j (host-jar)]
-    (pr-str {:jvm (System/getProperty "java.vm.version") :classpath (archived-classpath)
-             :jar [(.length j) (.lastModified j)] :nss (vec (sort (map str nss)))
-             :opts (vec (remove #(or (str/starts-with? % "-XX:AOTCache") (str/starts-with? % "-Dclojure.basis")) (jvm-args)))})))
+    ;; one line per field, joined (pr-str of a map costs a cold JVM ~15 ms)
+    (str/join "\n" [(System/getProperty "java.vm.version") (archived-classpath)
+                     (.length j) (.lastModified j) (str/join " " (sort (map str nss)))
+             ;; the JVM options come from deps.edn: its size and time stand for them (no java.management on a cached run)
+                     (let [d (io/file "deps.edn")] (str (.length d) " " (.lastModified d)))])))
 
 (defn- stamp-file ^java.io.File [^java.io.File aot] (io/file (str (.getPath aot) ".stamp")))
 
@@ -139,13 +144,10 @@
 
 (defn- ms [t0] (/ (- (System/nanoTime) t0) 1e6))
 
-(defn -main
-  "[--also <ns>]… <ns> [args…]: --also names a namespace the target loads at run time (requiring-resolve), pre-cached with it"
-  [& argv]
-  (let [[also [target & args]] (loop [also [] [a b & more :as v] argv]
-                                 (if (= a "--also") (recur (conj also (symbol b)) more) [also v]))
-        ns-sym (symbol target)
-        all (conj also ns-sym (quote vs.host.boot))]
+(defn- refresh!
+  "the slow path: compile, pack and train whatever is missing or out of date, as the first run does"
+  [all]
+  (do
     (when-not (some stale? all) (doseq [n all] (require n)))
     (when-let [todo (if (some stale? all)
                       all
@@ -164,4 +166,30 @@
             (note "AOT cache %s trained (%d bytes, %.0f ms)" (.getPath aot) (.length aot) (ms t0))
             (note "AOT cache %s NOT trained (child exit %d, see %s.train.log); this run and the next go without it"
                   (.getPath aot) rc (.getPath aot))))))
+    nil))
+
+(defn- newest-source ^long []
+  (reduce max 0 (map (fn [^java.io.File f] (.lastModified f)) (filter (fn [^java.io.File f] (.isFile f)) (file-seq (io/file "src"))))))
+
+(defn cached?
+  "the fast path's test, a handful of stats and one small read: every namespace pre-cached, the jar newer than every
+   source, and the AOT cache (when the alias names one) stamped for this JVM, classpath, jar and deps.edn"
+  [all]
+  (let [j (host-jar)]
+    (and (.exists j) (not-any? stale? all) (< (newest-source) (.lastModified j))
+         (if-let [aot (aot-file)] (not (aot-stale? aot all)) true))))
+
+(defn -main
+  "[--also <ns>]… <ns> [args…]: --also names a namespace the target loads at run time (requiring-resolve), pre-cached with it"
+  [& argv]
+  (let [[also [target & args]] (loop [also [] [a b & more :as v] argv]
+                                 (if (= a "--also") (recur (conj also (symbol b)) more) [also v]))
+        ns-sym (symbol target)
+        all (conj also ns-sym (quote vs.host.boot))]
+    (let [t0 (System/nanoTime) at-main (- (System/currentTimeMillis) (.toEpochMilli ^java.time.Instant (.get (.startInstant (.info (ProcessHandle/current))))))
+          fast (cached? all) t1 (System/nanoTime)]
+      (if fast (doseq [n all] (require n)) (refresh! all))
+      (when (System/getenv "VS_BOOT_TRACE")
+        (note "trace: process start -> boot main %d ms, cache checks %.1f ms (%s), require %.1f ms"
+              at-main (/ (- t1 t0) 1e6) (if fast "fast path" "refreshed") (ms t1))))
     (apply (requiring-resolve (symbol target "-main")) args)))
