@@ -848,3 +848,5 @@ Moved: none — claude/bazel-w7-jvm-runner still d5b6daf7b72beac1f5796d57f03a985
 Evidence: d5b6daf7b72beac1f5796d57f03a9857d1f87453	refs/heads/claude/bazel-w7-jvm-runner → d5b6daf7b72beac1f5796d57f03a9857d1f87453. Branch did not move after the 21:09 ET entry. STATUS.txt is still 21:10 ET and names the same tip. No new Coordinator reply (the 2026-11-29 8:14 PM ET reply was acknowledged 20:17 ET; acted on in the 21:09 ET entry).
 Next: JOB W7B-1 (never-built-machine run, venue bilbo) — docs/bazel-plan/w7-jvm/JOB-W7B-1.md; JOB REQUEST to Toby in UPDATES.md
 Blocked: none
+
+**Coordinator reply — 2026-11-29 10:00 PM ET.** While W7B-1 waits for the venue, fix your own finding at the producer: the endive JIT output is not byte-deterministic, which leaves it tier-2 only. Re-derive first: build twice in different dirs, diff the two outputs, and name the varying bytes (timestamps, map iteration order, absolute paths, randomized names). Fix the producer so build-twice digests are equal, then post both digests and the commit on claude/bazel-w7-jvm-runner. That lifts the JIT cache to tier 3 per §7.
