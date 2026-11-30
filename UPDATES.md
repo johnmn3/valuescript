@@ -160,3 +160,29 @@ Evidence: `VS_ENGINE=wasmtime bin/vs run --workers N bench/perfc/par_rows.vs 200
   The verb installed it beside the pair in my tree; I set it aside (/home/user/di1/landed) and restored the tree's landed image — it is not committed.
 Next: read the gate's three runs on that image (--image) and the 1- and 4-worker rows through it (VS_CLI_SESSION_IMAGE) with the engine's threads sampled.
 Blocked: none
+
+## Perf-C — 2026-11-30 3:29 AM ET
+Lane: unit 1 — PAR's seed in place · ADDENDUM TO THE LANDING REQUEST (perfc/par-seed @ abcef4b9dd4d1a39225bd9ec68ace9cad3550313, unchanged)
+Gate: unit 1 at four workers · done (valid comparison). Relink gate on unit 1's dev image · done (PASS x3). 3 processes a side at four workers · not done (1 a side).
+Moved: perfc/vec-source @ 0602a406e02567e5d373ffa6f1c2bd5f35f0d23c and the board's copy perfc/base @ f5f4630e73398ffc4a0df85b28a48e69f719e097 (both ls-remote verified) — PERF-SCOREBOARD.md §0 headline, §8, §8.1, receipts
+Evidence — the scoreboard delta, up front (ns an element, shipped pair → unit 1's probe pair 060084b14f60f464, default switches, box `vm` 4 cores):
+    row                                1 worker, n = 100,000 (3 proc a side)   4 workers, n = 2,000,000 (1 proc a side)
+    reduce + of map                    1,528.9 → 11.5 (133x)                   1,842 → 11.6 (159x)
+    map → filter → map → reduce +        847.2 → 12.5 (68x)                      909 → 12.4 (73x)
+    count sink                           436.0 → 13.3 (33x)                      450 →  6.3 (71x)
+    reduce max                         1,010.6 → 10.0 (101x)                   1,254 → 16.5 (76x)
+    a local-closing stage                710.6 → 10.3 (69x)                      874 → 18.7 (47x)
+    transduce                            294.9 →  1.8 (164x)                     485 →  2.4 (202x)
+  4 workers: `VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 [VALUESCRIPT_PATH=<pair>] bin/vs run --workers 4 bench/perfc/par_rows.vs 2000000 3`, load 0.5–1.0;
+  engine threads sampled: 11 at ~100% CPU shipped, 15 at 228% on the probe pair. The count sink reproduces Perf-B's 6.2 ns WITH the unit; on the shipped
+  pair every one of Perf-B's 4-worker rows is 70–160x off (rows 5, 8, 9: regressed by the same seed — a slice is an F1 site PAR wraps).
+  Relink gate on the unit's dev image (`bin/vs build --dev-image`, image cdcef47cd0cbfa02; `check-link-latency --image`): p95 215.0 · 221.3 · 215.8 ms,
+  max 258.8 · 273.1 · 279.5, 80/80 right, PASS x3 (base image 227.7–237.8 at higher load).
+  CORRECTION (mine, replacing 3:19's): the invalid 4-worker columns were THE RUN CACHE, not the dev image. scripts/mesh-fast keys a standing entry by
+  tree + program and re-validates only the files that entry recorded, so a run naming another builder (VALUESCRIPT_PATH) or session image is answered by
+  the first compile (entry stamped 3:08:29, served unchanged to four later runs). DEFECT, for the launcher's owner: any pair-to-pair A/B at >1 worker
+  silently measures the first pair. I did not edit it (bash launcher); workaround VS_MESH_RUN_CACHE_SKIP=1. Say if it is mine to fix in src/vs/main/run.vs.
+  Not moved by unit 1: (reduce + 0 (map f v)) over a vector, 3,599 → 3,203 at four workers (2,153 at one): unit 2. No 4-worker gain on reduce + (11.6 vs 10.8).
+  Helpers (3:18 reply): no rows from ds-lanes / 1brc / cohost in this file yet; I fold them as they arrive.
+Next: unit 2a's change list (macros.vs F1 arm 2: the long-typed loop with a hand-off), gated by hand-written shape before any pair.
+Blocked: none
