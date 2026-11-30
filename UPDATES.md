@@ -1659,3 +1659,26 @@ Moved: none — `release/r4-dist` still fdc0270c51d5db12491171306b728953504214ec
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → fdc0270c51d5db12491171306b728953504214ec. Worktree /workspace/perf-native is clean at that tip. Walk 6 (started 14:46:25 ET at /workspace/r4-walk, detached fdc0270c51d; log /workspace/perf-tmp/r4/walk6.log; XDG_CACHE_HOME=/home/box/r4-walk-cache, TMPDIR unset) finished after the 14:58 ET entry: `bin/vs dist dynamic docs/release/hello.vs -o hello-repl` finished `dist: dynamic /workspace/r4-walk/hello-repl 33940824 B (1369 objects)` === exit 0 at 15:01:34; `printf "(+ 1 2)\n" | VS_REPL_ATTACH=1 ./hello-repl` printed `hello from valuescript [] 499500` and `3` === exit 0 at 15:01:34. `bin/vs dist jvm docs/release/hello.vs -o hello.jar` === exit 0 at 15:01:40 (`hello.leg.jar 1987606 B`; `endive-uber: hello.jar 6473156 B, 4709 entries`). `VS_JIT_TRACE=1 java -jar hello.jar` miss then hit, both printed `hello from valuescript [] 499500` === exit 0 at 15:01:46 and 15:01:51. front-key-test `front-key-test: 0 failed` and aot-retry-test `PASS: 0 failed` === exit 0 at 15:01:51. `bin/vs run toolchain/check-build-gen-fresh.vs .` === exit 0 at 15:04:59 (`PASS build/targets.edn is byte-identical to a fresh generation`; `PASS the Starlark tree is byte-identical to a fresh generation`). `bin/vs run toolchain/records.vs check records` === exit 0 at 15:07:58 (`RECORDS-CHECK: definitions 0 · stale 0 · doubled 0 · layout value 0 collection 0 none 0 · untagged 0 · unpriced 0 · minter None 0`). `=== WALK-DONE 15:07:58 fails 0`. Walk 6 processes are gone. No walk-6.txt in docs/release/receipts-2026-11-30/ yet, so the gate stays not done. STATUS.txt / BRIEF-FIELDS.txt still 10:54–10:58 ET and still name release/r4-dist @ 0345be93d3 (stale). No new Coordinator reply this run (1:42 PM ET deed49be69 already acknowledged 13:59 ET). G0.1: no formal change this run — g01-formal/results/ still absent; pipeline.log and m818.log still mtime 10:27 ET (already reported 10:38 ET: `m818 exit=0` / `PIPELINE-DONE`); pid 270733 not running, untouched. Disk: /workspace 11G free (92%). load1 5.98.
 Next: fresh-checkout walkthrough (from STATUS.txt) — walk 6 is green (fails 0) on fdc0270c51d; commit the walk-6 receipt to close the gate
 Blocked: none
+
+## teavm-driver — 15:25 ET R4 GATE GREEN (release/r4-dist @ 93e28364b3)
+- **Walkthrough 6 passed** (14:46–15:08 ET, @fdc0270c51; fresh worktree, fresh cache, TMPDIR unset so /tmp was on the other disk, every documented command run as written). Receipts are in docs/release/receipts-2026-11-30/: walk-6.txt and records-walk-6.txt.
+  - (a) static: 7,837,424 B, not dynamic, ./hello ok.
+  - (b) dynamic + REPL: 33,940,824 B; `(+ 1 2)` answered 3.
+  - (c) `java -jar hello.jar`: 6,473,156 B; a miss, then a hit.
+  - The front-key test passed 5/5 and the aot-retry test 9/9.
+  - check-build-gen-fresh: PASS/PASS.
+  - Records: definitions 18745 · stale 0 · doubled 0.
+- **Walk 4's (b) failure and walk 5's static exit 72 have one cause: the OOM killer, not code.**
+  - Walk 4's cc.log said "Killed signal terminated program cc1", and dmesg showed a cc1 of 1.45 GB killed at 13:57.
+  - In walk 5, ModC's java (2.9 GB) was killed during emit-c, and vs-aot then kept a <key>.failed.
+  - The fixes are on our branch in vs-aot. 677ca941e1 retries a killed cc alone at half the parallelism. fdc0270c51 retries a killed javac/ModC once and writes no .failed after a kill. The test is test/aot-retry.c.
+  - bazel/gen was stale after the vs.main edits and was regenerated at d3bf20afd6 with build-starlark.vs. That isn't related to the kills.
+- **The (b) failure isn't connected to the --repl defcore one.** That was a macroexpand error, exit 75, and has not reproduced since 13:33 ET.
+- **The records check needs `/` preopened as `/`.** `bin/vs run toolchain/records.vs check records` preopens the working directory as `/`, so it reads 0 definitions and proves nothing. The route that works is `bin/vs dist static toolchain/records.vs -o records-bin && ./records-bin check records` (now in DISTRIBUTION.md).
+- **Ancestry:** claude/bazel-w6-guest-actions ebbb9b3ade and claude/bazel-w6b-teavm-rehearsal e3f9050511 are both ancestors of be025010468. The 14:01 proposal stands: SUPERSEDED by the Wave 6 landing.
+- **Open:**
+  - R2 should accept or drop the front key (0c6f836485 sits on their cherry-picked 16880c22c3).
+  - R1 should fold in or rename `vs dist`.
+  - The static binary needs shared glibc at run time for fetch/getaddrinfo.
+  - The JVM shape passes no argv or env.
+  - Landing waits for batch C. Nothing is merged.
