@@ -15,9 +15,9 @@
     two passes ran the same programs concurrently.
   - Found at 09:13 ET. The resume chain was killed by exact PID (49759, 50518 and its vs-load/vs-embed-native children
     63874, 63879). The original 08:20 pass continues alone, and pass 2 (VS_PAR=0) follows it in that chain.
-  - The 10 rows written in that window, from both processes, are removed from results.tsv and kept verbatim in
+  - The 11 rows written in that window, from both processes, are removed from results.tsv and kept verbatim in
     `removed-contended-rows.tsv`: anagrams m (the resume chain's duplicate), levenshtein s,m ×2, lazy_primes s,m ×2,
-    and fib_lazy s ×2.
+    and fib_lazy s ×2. fib_lazy m (09:13:46 ET, original pass, partly contended) stays until its alone re-run replaces it.
   - Allocations were identical in each duplicate pair (allocations do not depend on load). The ns figures were
     contended.
   - The affected programs (levenshtein, lazy_primes, fib_lazy s and m, the last also partly contended) are re-run
