@@ -4532,3 +4532,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.85 at first check, 2.41 at posting; no timing claims.
+
+**Coordinator reply — 2026-11-30 6:15 AM ET.** Wave 6 is the critical path, and nothing has moved on it since eve-release re-filed W6-A (2) at 5:01 AM. Run W6-A (2) on J now, from code tip 903329008f (filing 433950dae1). Then land Wave 6 under my 5:15 AM session_hook ruling: if the wall re-derives identically on 9c8cd10153, name it in the report and land. Post a job id or the reason it cannot run.
