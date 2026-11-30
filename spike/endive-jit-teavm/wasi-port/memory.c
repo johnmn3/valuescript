@@ -36,8 +36,13 @@ int64_t teavm_gc_maxAvailableBytes;
 static int64_t teavm_gc_pageSize;
 
 #if defined(__EMSCRIPTEN__) || defined(__wasi__)
+    /* Track B WASI port: the heap, GC work area, region table and card table must start zeroed, as anonymous mmap
+       pages do on the native branch. TeaVM only clears the region and card tables on a full GC, so a young GC over a
+       malloc block that reuses freed memory read stale Region.start values and walked the heap from bogus (odd)
+       addresses: sweep looped forever or trapped out of bounds (GcProbe; the in-module compile died the same way).
+       calloc gives the mmap contract. */
     static void* teavm_virtualAlloc(int64_t size) {
-        return malloc(size);
+        return calloc(1, (size_t) size);
     }
     static void teavm_virtualCommit(void* address, int64_t size) {
     }

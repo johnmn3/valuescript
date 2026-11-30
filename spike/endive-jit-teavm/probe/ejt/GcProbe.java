@@ -13,12 +13,14 @@ public final class GcProbe {
         Boom(int v) { super("boom " + v); this.v = v; }
     }
 
+    static boolean throwing = true;
+
     static int deep(int depth, int seed, List<int[]> keep) {
         int[] a = new int[16 + (seed & 63)];
         a[0] = seed;
         keep.add(a);
         if (depth == 0) {
-            if ((seed % 3) == 0) {
+            if (throwing && (seed % 3) == 0) {
                 throw new Boom(seed);
             }
             return seed;
@@ -33,6 +35,7 @@ public final class GcProbe {
 
     public static void main(String[] args) {
         int rounds = args.length > 0 ? Integer.parseInt(args[0]) : 2000;
+        throwing = !(args.length > 1 && "nothrow".equals(args[1]));
         long sum = 0;
         Map<String, List<int[]>> live = new HashMap<>();
         for (int r = 0; r < rounds; r++) {
