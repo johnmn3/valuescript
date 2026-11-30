@@ -702,3 +702,24 @@ Needs: 4+ cores, 16 GB · ~70 min on a vm-class box (kernel-rebuild 1,236 s, too
   wasmtime 45.0.1, wabt 1.0.39 (wat2wasm --enable-threads --enable-exceptions), the native front `bin/vs build` uses (it rebuilds itself ~16 min if stale), JDK/Clojure not needed · no other inputs
 Outputs: committed back to perfc/p4b-call-views: the records `bin/vs build .` changed (records/…), and $R/p4b-venue-{harvest,link,test-answers,test-alloc,probe-before,probe-after,prim-before,prim-after}.txt.
   Not committed: the pair, the dev image, $W.
+
+
+## Perf-C — 2026-11-30 11:16 AM ET
+Lane: PAR's ordered steps (the spectral_norm wrong answer) — the reach measured; a CORRECTION to my 11:07 entry; the scoreboard tool
+Gate: the defect pinned by a test that fails before the fix · done (16 passed, 11 failed at four workers on the shipped pair). Fix proven on a pair · NOT done: the harvest has been queued behind agent builds since 11:06 AM.
+Moved: perfc/par-ordered-steps @ 42a46793bc92 (sources, test, before-fix receipt; records follow) · perfc/wave8-scope @ cef23f178ce9 (bench/perfc/scoreboard.vs + smoke receipt) · perfc/p4b-call-views @ 7f0ebe9b42e5 (agent P4b) — ls-remote verified.
+Evidence: CORRECTION of 11:07 (direction: I overstated the reach). I wrote that take, take-nth and take-while are affected. MEASURED, `vs run --workers 4 test/vs/par_ordered_steps_test.vs`
+  on the shipped pair f7a16406d0478f27: WRONG — every map-indexed case ((= 316 36): each index read as 0) and take-while over a seed whose elements pass again after
+  one fails ((= 5 30): it answers as filter does). RIGHT before the fix — take and take-nth, count a literal or a local: their sites do not reach the split. The fix
+  still refuses all four kinds, as one class. Receipt: bench/perfc/runs-2026-11-30/par-ordered-steps-before.txt.
+  SECOND CORRECTION: `vs test` runs one thread, so my first "before" run of the test PASSED on the unfixed pair (VS-TEST pass=1). The run that shows the defect is
+  `vs run --workers N <file>` (auto_par_scan_test.vs's convention); the test's header says so. No one-thread gate can see this class of defect.
+  THIRD: "RUN-TRIP … java.lang.Math/sqrt" on my probe pair is the probe-pair kit, not the perf landing: a 3-line program calling Math/sqrt runs on the shipped pair and
+  trips the same way on BOTH probe pairs (pp1 = unit 1 alone, pp2 = the composed landing), "unresolved callees: 1". A bare probe-pair builder does not resolve the
+  Java shims. The test now has no Java interop, so a probe pair can run it.
+  P0 TOOL: bench/perfc/scoreboard.vs — one command: prim_rows on VS and JVM Clojure, K processes a side, answers checked (31/31 agree), geomean. Smoke run only
+  (1 process, n 20,000 / 200,000, load 3.7–6.5): ×114.9. Not a bar; the three-process run needs a quiet box.
+  AGENT P4b: the in-frame pass (vector and keyword-map literals → typed locals; `dvw_*` after the inliner) is written with its tests; it is a kernel change, so its
+  pair is the venue job it filed at 11:06 AM. Records and destination-passing across a call are not built. Nothing to merge until the venue returns.
+Next: the harvest → probe pair → this test at 4 workers + the landing's seven named tests → push records → fast-forward integration.
+Blocked: none (box lock)
