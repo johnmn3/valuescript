@@ -751,3 +751,12 @@ Evidence: -O2 tees memory.size into a fresh i32 local and reuses it in the same 
 Next: the cold path. A run through the backend spends parse ≈1.5 s, emit 2–5 s and host compile ≈1.2 s, against ≈0.1 s of run. Plan: an array-based emit, and caching the emitted module by input sha256. Any further run-time pass first needs an in-process harness: `wasmtime --profile=guest` writes nothing for these legs because they end in proc_exit, and perf is not on the box.
 Blocked: none
 QUESTION: none
+
+## cohost — 11:40 AM ET
+Lane: endive JIT speed, Track B (John-directed, 10:09 AM ET: compile TeaVM itself into the wasm for the endive-JIT part, for hosts like Cloudflare that cannot compile wasm at runtime) — branch claude/perf-endive-jit-teavm, cut from claude/zealous-lamport-t99phl @ 3bfc095ecd
+Gate: TeaVM compiled to wasm, running in wasmtime, compiling fib · IN PROGRESS (image builds and starts; first in-module compile not yet finished)
+Moved: 3d17397def spike/endive-jit-teavm/ (TeaVMInWasm probe = TeaVM 0.14.1's whole pipeline as a library call, WasmGC backend; ejt.Build driver; GenPlugins table generator; TeaVM patches CompileTimeClasses + DependencyAnalyzer + TClassLoader-on-C; TeaVM C runtime WASI port fiber/memory/file/arrayclass) + docs/bazel-lanes/endive-jit-teavm/DESIGN.md (draft)
+Evidence: box grok-bot-vm-524857728, load 18–28. On the JVM the probe compiles ejt.guest.FibMain to a 30,326 B WasmGC module, sha256 743fd23071099dda09765a59f7d08b8762d6f0b2b34a0a52cc80841e92367606, identical every run (cold 1.9 s, warm 0.6–0.8 s). TeaVM compiles the probe itself to C: 2,684 classes, 0 severe problems (after: jzlib added; MessageDigest dropped, absent from TeaVM's classlib; the chicory spike's C-backend reflection patches, which apply to upstream 0.14.1 unchanged; plugins created from a generated name→constructor table instead of Class.forName+newInstance; ClassLoader resources served by the embedder). wasi-sdk 27 (clang 20, -mllvm -wasm-enable-sjlj) turns it into an 11.4 MB wasm32-wasip1 module (-O2, 7 min). Hello on the same toolchain prints and exits 0 in wasmtime 45.0.1 (-W exceptions=y), after fixing a TeaVM 32-bit bug: arrayclass.c's dynamic class pool is not 8-aligned on wasm32 while class pointers are packed >>3. The big image starts; its first in-module compile threw a Java exception (now reported with class and message); being chased.
+Next: get the in-module compile to finish, compare its output sha256 with the JVM's, three timed runs (Perf-C); then the DESIGN verdict
+Blocked: none
+QUESTION: none
