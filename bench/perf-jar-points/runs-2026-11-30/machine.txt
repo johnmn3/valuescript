@@ -1,0 +1,8 @@
+MACHINE host grok-bot-vm-524857728
+MACHINE cores 8 (/proc/cpuinfo processors)
+MACHINE cpu Intel(R) Xeon(R) Processor
+MACHINE mem 16386416 kB
+MACHINE uptime 05:24:20 up 2 days,  4:14,  0 users,  load average: 8.51, 8.37, 7.55
+MACHINE commit efb8796860f2c379c1e6308f4414b5685b89058e
+MACHINE java 21.0.13.1+2-1-deb13u1-Debian OpenJDK 64-Bit Server VM
+MACHINE wasmtime wasmtime 45.0.1 (83166ba31 2026-06-05)

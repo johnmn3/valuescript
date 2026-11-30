@@ -1,0 +1,4 @@
+SPAWN cwd /workspace/w6b
+SPAWN argv wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/w6b --dir /::/ /workspace/perf-tmp/invs_points.wasm /workspace/perf-tmp/fib.jar 5
+REP 0 load1-start 9.70 load1-end 9.70 wall-ms 552.5 exit 3 stdout-sha256 e0c002a02d1d5fc96289ff8341cff4ca7f3e7fdda8143cfe8154404c1b34f230 first-line "REACH refused :invs-runner/unsupported-op vs-interp-standin: opcode 2 is outside the stand-in slice (endive engine's)"
+SUMMARY wall-ms median 552.5 min 552.5 max 552.5 n 1
