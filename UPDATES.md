@@ -4344,3 +4344,10 @@ Moved: none
 Running: nothing — the lane is stopped at the guest-code layer by measurement
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word
+
+## UPDATE — 2026-11-30 02:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: New coordinator reply at 2:16 AM ET (quoted verbatim in the chat delivery): eve-release is folding the W4-D enforcer into claude/bazel-w6-gate and re-filing the prep pin for this seat's w6b re-run on J, teavm-driver adds the W6-C live leg; JOB-W7G-1 is being amended to claude/bazel-w7-gate (already includes jar caps 72/0) — run it whole when cohost posts the amended filing; compiled-hosts is building a combined Wave 6+7 landing preview with a red/green table; a main-merge preview is in progress. Firsthand this run: integration unchanged at the Wave 4 tip, w7-gate tip matches the reply's named pin, no w67-landing-preview branch on the remote yet, no new lane reports banked since the 02:01 ET run. Local git writes are healthy again this run (hash-object -w probe passed), so this copy posts via the local route.
+Running: Wave 6 landing — gate: live-session demonstration on the miniature (edit rebuilds exactly the dependent legs) · not done · next: eve-release producer pass (host.vs reconciliation + the two build-dispatch BEP fixes + W4-D enforcer fold-in), prep pin re-filed, then this seat re-runs the w6b leg on J and lands prep + gate. Wave 7 — gate: one jar, three execution points, identical results, caps enforced · not done · next: run JOB-W7G-1 whole once cohost posts the amended filing at the w7-gate pin named in the reply. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing; no change this run.
+Next: w6b venue re-run on the re-filed prep pin; Wave 7 gate job when its amended filing posts.
+Blocked: Wave 6 landing blocked on the eve-release producer pass (in progress per the 02:16 ET reply, not stalled). Load1 10.17 at the branch check; no timing claim beyond the lanes' own reported numbers.
