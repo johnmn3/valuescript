@@ -424,3 +424,19 @@ The wasmtime runner path, the shared FFM handle and its guard, and our module ca
 via `--changed-vs`); its wasmtime compile timings are gone. The receipts cold/wasmtime-settings.txt, cold/wasmtime-cache.txt
 and cold/split-probe.txt record what those switches measured, as history.
 The custom libwasmtime build (Cranelift incremental cache) was declined and never started.
+
+## Per-function compile cache on endive's JIT: QUESTION (2026-11-30 ~2:45 PM ET)
+
+`vs.host.endive-jit-reuse` (receipts/track-a/cold/endive-jit-reuse.txt) checks what endive 1.2.0's public API allows.
+- **Reuse is there.** fib and mini-core share 9971 of 9996 leg bodies. With one function per class, 10058 of 10109
+  generated class files are byte-identical.
+- **endive can't compile part of a module.** Its Cache is whole-module, keyed by the module digest, and stores a
+  private jar. The only partial-compile knob, withInterpretedFunctions, saves little: 1000 or 3000 functions
+  interpreted still take 1.6-1.7 s against a 1.1-2.4 s full compile. With the 9971 shared functions marked it fails,
+  because CompiledMachine.<init> grows past the JVM's 64 KB method limit.
+- **Today:** n=9 medians at load 15-17 are fib cold 1898 ms vs hit 288 ms, and mini-core cold 2066 ms vs hit 257 ms.
+  A different program or an edited one is a full cold compile.
+- **What a per-function cache needs:** either splicing cached class files into endive's private blob, relying on its
+  internal generated-class layout, or a change in endive. Both are outside the public API, so this is a QUESTION and
+  nothing was built. The real one-function VS edit measurement waits on the answer: with no per-function cache an
+  edit is a full miss (the cold numbers above).
