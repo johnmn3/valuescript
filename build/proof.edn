@@ -90,6 +90,9 @@
 "src/vs/kernel/wasm/valuescript.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"] :imports 22}
 "src/vs/kernel/wasm/vs_kernel.wasm" {:proven [] :imports 1}
 "src/vs/main/front.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"] :imports 22}
+"test-fixtures/caps-drift/budget-lib/lib.wasm" {:proven ["wasi:cli/stdout" "wasi:sockets/tcp"] :imports 2}
+"test-fixtures/caps-drift/doctored-build/doctored.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:http/outgoing-handler" "wasi:io/poll" "wasi:io/streams"] :imports 14}
+"test-fixtures/caps-drift/program-lock/prog.wasm" {:proven ["wasi:cli/stdout" "wasi:sockets/tcp"] :imports 2}
 "test/vs/wasm/foreign/fib.wasm" {:proven [] :imports 0}
 "test/vs/wasm/polyglot/c/shapes-c.wasm" {:proven [] :imports 0}
 "test/vs/wasm/polyglot/go/shapes-go.wasm" {:proven [] :imports 0}
@@ -196,7 +199,7 @@
 "toolchain/fixtures/linktools/modules/probes/gi-import-mut.wasm" {:proven [] :imports 1}
 "toolchain/fixtures/linktools/modules/probes/gi-type.wasm" {:proven [] :imports 0}
 "toolchain/fixtures/linktools/modules/probes/global-import-mut-export.wasm" {:proven [] :imports 1}
-"toolchain/fixtures/linktools/modules/probes/global-init-ext.wasm" {:refused "const-expr opcode 106 not handled"}
+"toolchain/fixtures/linktools/modules/probes/global-init-ext.wasm" {:proven [] :imports 0}
 "toolchain/fixtures/linktools/modules/probes/global-init-local.wasm" {:proven [] :imports 0}
 "toolchain/fixtures/linktools/modules/probes/global-init-mut.wasm" {:proven [] :imports 0}
 "toolchain/fixtures/linktools/modules/probes/global-set-immut.wasm" {:proven [] :imports 0}
@@ -355,6 +358,7 @@
 "toolchain/fixtures/linktools/windows2/w6/m1.wasm" {:proven [] :imports 26}
 "toolchain/fixtures/linktools/windows2/w6/m2.wasm" {:proven [] :imports 22}
 "toolchain/fixtures/runtime.wasm" {:proven [] :imports 49}
+"toolchain/fixtures/teavm-probe.wasm" {:proven ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"] :imports 25}
 "toolchain/fixtures/tiny.wasm" {:proven [] :imports 7}
 "toolchain/fixtures/valuescript-core.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"] :imports 13}
 "toolchain/fixtures/valuescript.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"] :imports 13}
