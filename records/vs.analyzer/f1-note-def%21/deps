@@ -23,6 +23,8 @@ vs.analyzer/f1-on?
 vs.analyzer/f1-purity
 vs.analyzer/f1-verdict!
 vs.analyzer/f1-walk-q
+vs.analyzer/par-fn-light?
+vs.analyzer/par-light!
 vs.analyzer/reader-symbol-meta-form
 vs.macros/and-core
 vs.macros/cond-core
