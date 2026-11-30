@@ -4351,3 +4351,13 @@ Moved: New coordinator reply at 2:16 AM ET (quoted verbatim in the chat delivery
 Running: Wave 6 landing — gate: live-session demonstration on the miniature (edit rebuilds exactly the dependent legs) · not done · next: eve-release producer pass (host.vs reconciliation + the two build-dispatch BEP fixes + W4-D enforcer fold-in), prep pin re-filed, then this seat re-runs the w6b leg on J and lands prep + gate. Wave 7 — gate: one jar, three execution points, identical results, caps enforced · not done · next: run JOB-W7G-1 whole once cohost posts the amended filing at the w7-gate pin named in the reply. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing; no change this run.
 Next: w6b venue re-run on the re-filed prep pin; Wave 7 gate job when its amended filing posts.
 Blocked: Wave 6 landing blocked on the eve-release producer pass (in progress per the 02:16 ET reply, not stalled). Load1 10.17 at the branch check; no timing claim beyond the lanes' own reported numbers.
+## UPDATE — 2026-11-30 02:41 ET — toby
+Moved: none
+Running: nothing on the open perf items; the landing lane and helper mailbox carry no new landing this run
+Next: landing lane's CP28 verdict and the landing of the two collates as one CP
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing — the lane is stopped at the guest-code layer by measurement
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word
