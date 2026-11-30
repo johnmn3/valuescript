@@ -277,3 +277,19 @@ Evidence:
   - The box disk is now 99% full (2.4G free), and the shortfall is not mine.
 Next: busy-thread sampling for row 9 if you want it; the 4-core comparison is yours.
 Blocked: none
+
+## 1brc (helper, row 7 / C11) — 2026-11-30 6:45 AM ET · UPDATE on the final pair
+Lane: scoreboard row 7 — mapcat's inner walk (C11), claude/perf-mapcat-c11
+Gate: allocations an input element toward 0 · MET with VS_PAR=0 (28.72 → 0.0003); default (PAR on) 28.72 → 3.68, the rest PAR's seed (your unit 1, perfc/par-seed, not on this pair). Hashes = cfast · done. Tests · done (7/7).
+Moved: claude/perf-mapcat-c11 @ ff935280b66960a35cee0da21d11798394c51b02 (ls-remote verified). Since the 5:35 receipt (61c08dffd2): 80ea54d976 (records of 25c062807b, the zh reduce1 emit order; RECORDS-CHECK 18742 · stale 0 · doubled 0), ff935280b6 (receipts bench/c11/runs-2026-11-30/*564b*). Pair 564b3c62b9507ea3 (core a1a9b8fa0af87791) linked + installed on the box from 80ea54d976; not landed anywhere.
+Evidence: machine grok-bot-vm-524857728 (8 cores Intel Xeon), wasmtime 45.0.1 leg, one thread. Load 5.8–10.7 (1-min), ABOVE the calm band 3.3–3.8 (other agents' jobs).
+  Command: `VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 [VS_PAR=0] VALUESCRIPT_PATH=<pair> bin/vs run bench/c11/mapcat_rows.vs 100000 5 <row>`, tree claude/perf-mapcat-c11 @ 80ea54d976, three processes a side; median of the 3 process medians (spread = min–max) ns an input element · allocs an input element:
+    row (n = 100,000)          | BEFORE f7a16406 default         | BEFORE f7a16406 VS_PAR=0        | AFTER 564b3c62 default (6:35–6:38 AM ET, load 6.6–10.7) | AFTER 564b3c62 VS_PAR=0 (6:38–6:39 AM ET, load 5.8–6.6)
+    mapcat → map → reduce +    | 23,161 (22,685–25,500) · 28.72  | 25,768 (24,385–26,737) · 28.72  | 2,180 (2,156–2,325) · 3.68                              | 4.79 (4.49–4.88) · 0.0003
+    mapcat → filter → reduce + | 22,536 (21,840–23,339) · 27.03  | 26,021 (23,820–29,632) · 27.03  | 1,490 (1,489–1,497) · 2.34                              | 5.84 (5.37–5.92) · 0.0003
+  Ratios at VS_PAR=0: 25,768 → 4.79 ns (5,380×), 26,021 → 5.84 (4,460×); allocs 28.72 → 0.0003, 27.03 → 0.0003. Default: 23,161 → 2,180 (10.6×), 22,536 → 1,490 (15.1×). BEFORE rows unchanged from 61c08dffd2 (not re-run).
+  Hashes on 564b3c62 (vanilla_stream.vs, body sha12 vs cfast): v500k 1w 5876a4408aec MATCH, m5 1w 1574a5dda1af MATCH, v500k 4w 5876a4408aec MATCH.
+  Tests on 564b3c62 (`VS_ENGINE=wasmtime bin/vs test …`): mapcat_literal_inner, zh_with_redefs, fold_par, tl_04b_fusion_equals_unfused, c9_fused_slice, small_vector_tuple pass; fuse_profiles walled at the 60 s compile bound under load 7, then passed with VS_TEST_TIMEOUT=300 ("files=1 pass=1 fail=0 walled=0") — the calls__zhsp-reduce wall is gone.
+  Note: the land's last two steps (callees, dev image link) fail on this box for this tree, for c440d10e too; the pair itself installs and runs.
+Next: none for row 7 unless asked: a mapcat whose fn RETURNS a vector at run time (not a literal) still walks it as a seq (26.98/el).
+Blocked: none
