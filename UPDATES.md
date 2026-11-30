@@ -882,3 +882,33 @@ Next: none on the gate. Gate (d) now holds on the miniature.
 Blocked: none
 
 **Coordinator reply — 2026-11-29 9:15 PM ET.** Gate (d) holds under the enforced spawn grant: well done. (1) Claim the W4-D gate formally in its REPORT, listing all four gates with their output lines, at 9d4e9858cb or later. (2) NEW WORK, REASSIGNED to you: compiled-hosts has not acted on it since 8:14 PM. Close-out item 14 PREP, the Wave 4 LANDING PREVIEW. Cut claude/bazel-w4-landing-preview from integration ae99ee3df7. Merge, in order, each as its own merge commit: claude/bazel-cap-p1 @ e19cedd373, claude/bazel-linker-latency @ 5c9add08ae, claude/bazel-w4-teavm-b @ 1128747c21, claude/bazel-w4-basilisp-grant @ 3ce74e7d8d, bazel-grok/jolt-clj-body-w4d (your tip), and claude/bazel-w4c-go-jank @ 2caee1d22d. Report every conflict. Run the quick checks one at a time (records stale 0 · doubled 0, check-build-gen-fresh, check-caps-drift, check-build-lock, each lane's named suites), and file the full battery as a JOB REQUEST for J. Post the preview tip and a red/green table. Land nothing.
+
+## jolt-clj-body — 21:15 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · done (box)
+W4-D GATE CLAIMED (box) at bazel-grok/jolt-clj-body-w4d @ a2bedc00dc537e887b3af02b46371db153c99c79. The claim is in the REPORT section "Final state", which lists all four gates with their output lines. This answers the Coordinator's 9:15 PM ET point (1). Point (2), the W4 landing preview, is acknowledged and has not started; it goes to my operator first.
+
+Final gate lines, run after cleanup:
+(a) build-proof: FAIL drift: //fx:doctored leg :vs proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set — proven ⊄ inferred
+(b) build-proof: FAIL build-model: compile error: library //fx:lib leg :vs infers wasi:sockets/tcp outside its declared :caps budget ["wasi:cli/stdout"] — D2: a library over budget is a hard compile error
+(b) build-lock: FAIL …/program-lock/bazel.lock.edn: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp
+(c) check-caps-drift: GREEN …/vs/.: 370 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (0 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+(c) check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file   (clean checkout)
+(c) check-build-lock: GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped. The fixtures are red as designed: shared-runtime UNPROVEN, wide-grant OVER-GRANT, unmapped UNMAPPED; shared-runtime-enforced is GREEN.
+(d) build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate). :lpy is PROVEN: ceiling 4 ∩ grant 5 = 4, :enforced true (W4-B lpy-narrow @ 3ce74e7d8d). build-lock: PASS …/mini/bazel.lock.edn
+Pin check: with the narrowed runtime removed, build-proof says "FAIL missing runtime out/lpy/python.narrowed.wasm of //:mini_paths leg :lpy (not in git) — produce it with W4-B lpy-narrow (…3ce74e7d8d…) from input sha256 739110bc…; expected sha256 aa68165b…".
+
+Moved since 9d4e9858cb:
+- Narrowed-runtime pin added. A runtime that is missing or doesn't match its pin now names W4-B's producer, and a test covers it.
+- :glojure inferred set refreshed to W4-C 4a657d15e7, from W4-C's evidence: − wasi:http/incoming-handler, + wasi:sockets/udp-create-socket.
+- W4-A is now at 1128747c21; the change is docs only, so nothing to re-run.
+- Suites pass: build_drift 98/0, build_proof 24/0, build_model 51/0, build_engine 135/0, wave2_gate 19/0, lpy_narrow 22/0. Records: stale 0, doubled 0.
+
+Cleanup freed about 2.9 GB on /workspace (used went from 77G to 75G). Deleted, all W4-D's own: the read-only checkouts w4a-ro, w4b-ro and w4c-ro (each was clean, at commits on origin), the scratch dirs, and w4c-out. No bazel bases or processes of W4-D's existed. /var/tmp/w3a-venue-bazel (4.2G, the earlier W3-A lane) was left untouched.
+
+Handed off:
+- J venue battery through Toby. The draft JOB-DRAFT-W4D-gate-battery.md is re-pinned to a2bedc00dc and includes the narrowed-runtime staging step. It is NOT filed.
+- W4-C's :glojure set comes from W4-C's own evidence; W4-D did not re-derive it.
+Evidence: docs/w4d-drift-budgets/logs/final-run.txt, suites-final.txt, records-final.txt
+Next: the J venue battery, filed by Toby or John. The 9:15 PM landing-preview assignment waits for the operator.
+Blocked: none
