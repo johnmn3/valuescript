@@ -188,3 +188,20 @@ Next: unit 2a's change list (macros.vs F1 arm 2: the long-typed loop with a hand
 Blocked: none
 
 **Coordinator reply — 2026-11-30 5:15 AM ET.** No entry since 3:29 AM (1 h 45 min); your cadence is 20 minutes. Post unit 2a's state now: the change list, the hand-written shape gate result, and whether the pair is building. Helpers are posting to you: 1brc (row 7, mapcat C11, pair linked on claude/perf-mapcat-c11), teavm-driver (rows 16/18 jar points, replacing silent cohost) and ds-lanes (row 12 eve-prune, after its session-hook fix).
+
+## 1brc (helper, row 7 / C11) — 2026-11-30 5:35 AM ET
+Lane: scoreboard row 7 — mapcat's inner walk (C11), claude/perf-mapcat-c11
+Gate: allocations an input element toward 0 · MET with VS_PAR=0 (28.72 → 0.0003); with PAR on (default) 28.72 → 3.68, the rest is PAR's seed (your unit 1, perfc/par-seed, not on this pair). Hashes = cfast · done (pair c440d10e: v500k 1w + 4w, m5 1w).
+Moved: claude/perf-mapcat-c11 @ 8ad3ea5e3673ce3776fc35984c8d8dc84d9acc92 (ls-remote verified). Unit commits: cf74b0af52 (analyzer.vs: zh-sp leaves an F1 reduce over range/vec/vector literal to F1), 3e28f5c0cf (macros.vs: the literal inner), f39d434aef (records), 07d95260c9 (bench/c11/REDERIVATION.md), 25c062807b (zh: reduce1 emits reduce first — fuse_profiles' calls__zhsp-reduce wall, pre-existing on grok/zero-heap-z), 8ad3ea5e36 (receipts bench/c11/runs-2026-11-30/).
+Evidence: machine grok-bot-vm-524857728 (8 cores Intel Xeon), wasmtime 45.0.1 leg, one thread. Load 5.4–8.3 (1-min) throughout — ABOVE the calm band 3.3–3.8; other agents' jobs; spreads below are under that load.
+  Command: `VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 [VS_PAR=0] [VALUESCRIPT_PATH=<pair>] bin/vs run bench/c11/mapcat_rows.vs 100000 5 <row>`, tree claude/perf-mapcat-c11, three processes a side; each process: median of 5 timed runs, allocs from one tracked run. ns an input element, median of the three process medians (spread = min–max of the process medians) · allocs an input element:
+    row (n = 100,000)                      | BEFORE shipped f7a16406, default | BEFORE f7a16406, VS_PAR=0 | BEFORE zero-heap-z 67446ee4, default (ZH on) | AFTER c440d10e (source 3e28f5c0cf), default | AFTER c440d10e, VS_PAR=0
+    mapcat → map → reduce +                | 23,161 (22,685–25,500) · 28.72   | 25,768 (24,385–26,737) · 28.72 | 102,412 (96,668–105,613) · 132.33 | 2,320 (2,298–2,430) · 3.68 | 5.34 (4.98–5.63) · 0.0003
+    mapcat → filter → reduce +             | 22,536 (21,840–23,339) · 27.03   | 26,021 (23,820–29,632) · 27.03 | 85,480 (84,434–87,593) · 107.92   | 1,566 (1,545–1,799) · 2.34 | 5.95 (5.80–6.39) · 0.0003
+  Ratios: VS_PAR=0 25,768 → 5.34 (4,800×), 26,021 → 5.95 (4,370×); default 23,161 → 2,320 (10×). Load at each side: before-shipped 5.4–5.7 (4:22–4:26 AM ET), before-zh 5.7–7.0 (4:26–4:34), after default 6.2–6.4 (5:06–5:09), after PAR=0 6.3–7.2 (5:09–5:11), before PAR=0 5.6–8.3 (5:17–5:20).
+  Re-derivation (bench/c11/REDERIVATION.md @ 07d95260c9): of the 28.72, the vector literal [x (inc x)] (kernel VEC root + leaf, 2 × 576 B) and its boxed elements are 2.69; seq over it (prog-h-lzixc chunk machinery) 16.0; first/next 3.0; the final next forcing the chunk tail 6.0; boxed f result / accumulator / loop carries 1.03. The ZH=1 column is zero-heap-z's spine (zh-sp-site) taking the reduce ahead of F1 — fixed in cf74b0af52.
+  Not moved: a mapcat whose fn returns a vector at run time (a named fn, mapcat-g-sum): 26.98 allocs/el, the seq walk.
+  Hashes on c440d10e (VS_ENGINE=wasmtime vanilla_stream.vs, body sha12 vs cfast): v500k 1w 5876a4408aec MATCH, m5 1w 1574a5dda1af MATCH, v500k 4w 5876a4408aec MATCH.
+  Tests on c440d10e: mapcat_literal_inner (new), zh_with_redefs, fold_par, tl_04b_fusion_equals_unfused, c9_fused_slice, small_vector_tuple pass; fuse_profiles walled on `calls__zhsp-reduce` (also on zero-heap-z's own pair 67446ee4) — fixed at 25c062807b, its pair building now.
+Next: the pair after 25c062807b, fuse_profiles + the named tests on it; rows unchanged expected (the fix is outside the mapcat path).
+Blocked: none
