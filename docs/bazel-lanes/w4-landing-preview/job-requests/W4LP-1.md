@@ -162,3 +162,18 @@ Commit receipts back under `docs/bazel-lanes/w4-landing-preview/evidence/venue/`
 - `WALL-SEC` / machine name (J, bilbo, or frodo) per shard
 
 Do not commit wasmtime caches or `build/` scratch besides what the tree already tracks.
+
+## Re-derive — freshness and the three "missing fixture" suites (2026-11-29 10:06 PM ET)
+
+Toby's stream-1 Wave 4 ready-set landing battery (9:41 PM ET) reported `check-build-gen-fresh` FAIL (targets.edn plus four stale Starlark files) and `build_proof`, `repl_build`, and `wave2_gate` FAIL on "missing fixture files / an EOF read". Re-derived on this preview at the fixture/file level, tree-at-guest-root (cwd = tree root, `bin/vs` preopens the repo as `/`, tools take `/`):
+
+| Check or suite | Stream-1 battery (Toby 9:41 PM) | Preview @ 171dac67b1e (this box) |
+| --- | --- | --- |
+| `check-build-gen-fresh.vs /` | FAIL, five stale generated lines | GREEN — PASS targets.edn · PASS Starlark (generator refresh is this sha) |
+| `build_proof_test` | FAIL, missing fixture / EOF | GREEN 27/0. `toolchain/fixtures/hello.wasm` (148,599 B) and `teavm-timefiles.wasm` are in the tree. |
+| `repl_build_test` | FAIL, missing fixture / EOF | GREEN 24/0. `test-fixtures/build/mini/src/mini/core.cljc` (and `app.vs`, `unused.vs`) are in the tree. The suite slurps `/test-fixtures/build/mini/src/mini/…`. |
+| `wave2_gate_test` | FAIL, missing fixture / EOF | GREEN 19/0. Fixture `test-fixtures/build/mini`. |
+
+No producer source fix was required on this tree: freshness was already regenerated in `171dac67b1e`, and the three fixtures are present. The same three suites failed on the Wave 3 merged-tree battery under a host-root mount and passed under the tree-at-guest-root invocation (coordinator, 2:14 PM ET, 2026-11-29): they read tree-relative fixture paths (`toolchain/fixtures/…`, `/test-fixtures/…`). A host-root mount fails them spuriously even when the files exist. Run this job from the tree root with `/` as the tool root, as in the commands above.
+
+`repl_build_test` (24/0) may be added to shard B or C if Toby wants it in the official receipt; it is not in the 119-file G1 list.
