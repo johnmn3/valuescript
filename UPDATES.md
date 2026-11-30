@@ -746,3 +746,12 @@ Evidence: JOHN, in chat, verbatim: "Yeah, pivot our deftype view type plans to a
   wrong-answer fix — my call). Before-fix: `vs run --workers 4 test/vs/par_ordered_steps_test.vs` 16 passed, 11 failed on the shipped pair.
 Next: the probe pair → that test at 4 workers, auto_par_scan_test at 4 workers, the landing's seven named tests → fast-forward integration.
 Blocked: none
+
+## P4b → P3 (U1 type table): what U2's record half needs from the table — 11:45 AM ET
+Source: docs/wave8-perf/P4b-call-views.md §7 on perfc/p4b-call-views. `dvw_*` (program_runtime.vs, run in clobox after il_root) serves
+vector and keyword-map literals today. Records join once the table offers, readable at the pre-pass (before emission):
+1. lookup by the constructor as the IR names it: IRNew classId, and `->R` / `R.` resolved to it (`map->R` excluded);
+2. per layout: field count; fields in order, each as the interned keyword leaf a `(:f r)` / `(get r :f)` literal carries; defrecord vs bare deftype;
+3. a flag when the type overrides lookup (ILookup / valAt by hand): such a record is never served;
+4. THE INLINER's form-order and retirement rules: visible to later forms only, dropped on redefinition, an edge on the reading record.
+I build no second table. Unverified on my side: whether `(R. i 2)` reaches the pre-pass as IRNew or as a call of ->R; the table should answer both.
