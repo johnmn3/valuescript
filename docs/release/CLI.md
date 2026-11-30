@@ -157,7 +157,7 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 
 - **The surface does not depend on the leg** (coordinator, 11:11 AM ET). `scripts/vs-wasm-leg` is frozen: every new verb and every fix (R2's `deps.edn :paths` included) lives in `.vs`, in `vs.main` and the programs it runs. On a tree without the native front the leg keeps today's verbs only, and a new verb answers `vs <verb>: needs the native front (vs doctor)`, rc 3. G2 (`mesh`) and G1 (help drift) are fixed on the `.vs` side: the leg's help stops being the source the front is tested against.
 - **Errors have one shape:** `vs <verb>: <what>` plus one hint line, `(see \`vs <verb> --help\`)`.
-- **One spelling per flag across verbs:** `-o/--out`, `-j/--jobs`, `-w/--workers`, `-v/--verbose`, `-q/--quiet`,
+- **One spelling per flag across verbs:** `-o/--out`, `-j/--jobs`, `--max-threads` (a cap, not a count; John 11:22), `-v/--verbose`, `-q/--quiet`,
   `--port`, `--no-open`, `--json` (machine output, for `deps`, `caps`, `test`, `-Sdescribe`).
 
 | verb | what it does | today | owner of the work |
@@ -177,7 +177,7 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | `vs inspect`, `vs edit`, `vs src`, `vs src!` | developer tools, kept | exist | R1 (help only) |
 | `vs dwarf`, `vs detranspile` | module tools; move under `vs tool …`, keeping the old spellings with a one-line deprecation note | exist | R1 |
 | `vs dev build`, `vs dev test`, `vs dev mint`, … | the compiler's own build and suite (today's `vs build` and `vs test`) | `vs build` and `vs test` | R1 (rename); stream 1 (callers in scripts, CI and docs) |
-| `vs mesh` | gone from the front (operator 2026-11-27); the frozen leg keeps it until it retires | the leg still has it | R1 (doc) |
+| `vs mesh` | gone from the front (operator 2026-11-27) and the leg (John 11:20 "fix it"): rc 2 naming `vs run` | done (§9) | R1 (doc) |
 | `vs -M`, `vs -Sdescribe` | the clj grammar, kept; the resolver spellings answered by `vs deps` once R3 lands | exist | R1 / R3 |
 | `vs --help`, `vs <verb> --help`, `vs --version` | generated from the specs; instant | the help has two copies; `src` and `build` compile before helping | R1 |
 | `vs doctor` | check the toolchain (wasmtime, cc, java, the native front built or not, the cache dirs) and print what is missing | missing (`-Sdescribe` is part of it) | R1 |
