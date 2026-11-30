@@ -1,95 +1,138 @@
-# P3 (a) — the 31-bit immediate: the scope, not the build
+# P3 — numbers that are not blocks
 
-Wave 8, unit P3, 2026-11-30 (ET). PLAN.md §3 P3(a): widen the immediate integer from 16 bits to 31. **This changes the
-value representation across the kernel and is John's decision.** This file scopes it; nothing here is built.
+Wave 8, unit P3, 2026-11-30 (ET). John, 10:40 AM ET, verbatim: *"We should strive for zero boxing for any numbers. We're an
+immutable language and we know all value types up front."* The target is that **no number is ever a heap block**. This note
+lists (1) every place a number is boxed today, (2) what knowing the types up front lets the compiler do instead, and (3)
+only for what is left, the tagged-word scheme and its measured price. Nothing in (2) or (3) is built here; what P3 did build
+is in the last section.
 
-## What a number is today
+Box, in this tree: a value is an `i32` handle into the slab. `0` is nil; `1 … 65,535` is a raw integer (the slab's first
+64 KiB is the header band, never a block); every other integer is an INT32 block (payload at `+16`), past i32 a LONG
+block, and every Double a FLOAT64 block (`program_runtime.vs` `k7nthv` ≈ 10494 reads all three). The boxer is `cbox_i32`
+(`program_runtime.vs:20840`): 0 … 4,095 a permanent constant-table box, −1,024 … −1 and 4,096 … 65,535 a permanent
+wide-table box, anything else a fresh block. P4's measurement (branch `perfc/p4-scopes`, `docs/wave8-perf/P4-scopes.md`):
+closing a scope that frees one boxed number costs 373–418 ns against 8–12 for an empty one — a box is paid at its birth
+and again at its death.
 
-A value is an `i32` handle into the slab. `program_runtime.vs` `k7nthv` (≈ line 10494) shows the three cases every
-numeric reader handles:
+## 1. Where a number is boxed today
 
-| handle                    | meaning                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------ |
-| `0`                       | nil                                                                            |
-| `1 … 65,535`              | a raw scalar: the integer itself (the slab's first 64 KiB is the header band, never a block) |
-| `≥ 65,536`, type key `0xD0D0D0D1` | an INT32 block, the payload at `+16`                                   |
-| type key FLOAT64          | a Double block                                                                 |
-| a LONG / BIGF block       | an integer past i32 / past a long                                              |
+Shipped pair f7a16406, wasmtime, one worker. "disasm" = `bin/vs compile --debug` + `wasm-objdump -d`, this session.
 
-`cbox_i32` (`program_runtime.vs:20840`) boxes: 0 … 4,095 answer a permanent box from the constant table (`bcache`);
-−1,024 … −1 and 4,096 … 65,535 one from the wide table (`bc_wide`); anything else a fresh INT32 block (memoized outside
-scopes). The raw sub-65,536 handle is what emitted code passes (the parameter edge's comment: "the raw scalars every
-caller passes"); every reader accepts both forms. So a small integer has two representations today, and the census
-below is also the list of readers that reconcile them.
-Every block is 16-aligned (`alloc.vs:675`, `:2119`, L00's invariant), so a block handle's low four bits are zero.
+| # | site | evidence |
+| - | ---- | -------- |
+| B1 | **A long ≥ 65,536 passed to any call that is not inlined** (core fns included) | `(identity (+ i 70000))`: 312 ns, 1 allocation (PLAN §1.1); disasm of `bench/perfc/p3_calls.vs` `id-big`: `runtime.box-i32` before `vs.core/prog--identity` |
+| B2 | **A vector index ≥ 65,536** (the index is an argument of `nth`) | `nth-only` 0.34 allocations an element over `(vec (range 100000))` = exactly the 34,464 indices ≥ 65,536 (`runs-2026-11-30/vec-par0-f6off-1.txt`) |
+| B3 | **The result of untyped arithmetic** | `(+ acc x)`, `x` an untyped local: 615 ns, 0.9 allocations (same receipt, `const-add`); 775–838 ns here (`p3-dbl-tag-shipped.txt`) |
+| B4 | **An element read from a collection is already a box**, so everything computed from it is B3 | F1's vector arm: 1,474 ns, 1.69 allocations an element; the same chain with the element typed by hand 539 / 0.34 (`p3-gate-1.txt`) |
+| B5 | **A Double leaving a typed loop or frame** (the loop's value, a return, an argument) | disasm `bench/perfc/p3_dbl.vs` `dloop`: the exit is `runtime.box-f64` + `vs.core/num-double/1` |
+| B6 | **A Double literal outside the rung** | `jit_wasm.vs:4696`: a Double is `r.bf` then `vs.core/num-double` — fixed inside loops by P3 step 2 below |
+| B7 | **An argument to a closure or a fn value** (and its return) | disasm `closure-call` / `apply-f`: `runtime.box-i32` then `utility.apply-value-1`; 1,690 ns / 1,357 ns (PLAN); P4: 143 / 145 ns with no boxes against 1,587 / 1,347 |
+| B8 | **Every fn's return value** | a frame answers an `i32` handle (the uni frame's result type); a numeric result ≥ 65,536 or any Double is a box at the return |
+| B9 | **A number stored in a vector, map, record or atom** | the slot holds a handle (`k7nthv`'s cases); a record is a hash map (PLAN M5b); `swap!` boxes the new value |
+| B10 | **An integer from the Java shims** — a second representation, not a box of its own | `Long/parseLong` / `Integer/parseInt` → `src/java/lang/Number.vs` `parse-integral` → `join64` (`Number.vs:80-84`) answers `(+ (* hi two32) lo)`. The namespace is `{:vs/lang true}`, so `analyzer.vs` `num-literal-node` (352–363; `text-chars-ns?` is false for a lang ns) compiles `(def two32 4294967296)` as the reader's own past-i32 token, not as `rt-lng-bits`, and the sum keeps that arithmetic's class even when it fits i32. **Born at `join64`'s sum** (read from source, not executed here). The perf seat's measurement: `=` and printing agree, `vs.core/rt-int32?` does not; a loop bounded by it 186–194 ns and 0.34 allocations against 1.4 and 0 |
 
-## The tag scheme
+### 1.1 The census on prim_rows' number rows, by producer
 
-**Low bit 1 = an immediate integer; low bit 0 = a block (or 0, nil).** An immediate `h` is the integer `h >> 1`
-(arithmetic shift): the range −2^30 … 2^30 − 1. Block handles are untouched (16-aligned, even). Because block
-alignment already leaves the low bit free, nothing about allocation changes.
+`bench/perfc/p3_census.vs` (prim_rows.clj's definitions as they are, the allocation tracker around one run after a
+warm-up); receipt `runs-2026-11-30/p3-census-shipped.txt` (shipped pair, wasmtime, one worker, n = 100,000, load 2.0).
+32-B blocks are the number boxes. The split by producer is **inferred** from the values, not traced: 34.5 % of `i` in
+0 … 99,999 are ≥ 65,536, and an accumulator passes 65,536 within its first few hundred adds, so it is boxed ≈ 1.0 an op.
 
-- untag: `i32.shr_s h 1`; tag: `(v << 1) | 1`, valid when `v` is in range (`(v << 1) >> 1 == v`).
-- add of two immediates without untagging: `a + (b − 1)`, overflow by the i32 add's sign test; sub `a − (b − 1)`.
-- compare of two immediates: the handles compare as the integers (the shift is monotone).
-- `nil` stays 0; `true` / `false` and the other canonical blocks stay blocks.
-- Integers outside ±2^30 stay INT32 / LONG blocks. One integer has one representation: a value in range is always
-  immediate (the boxers must never make an INT32 block for an in-range value), or `identical?` and the seal diverge.
+| row | 32-B blocks an op | producers (inferred) |
+| --- | ----------------- | -------------------- |
+| long-add, double-add, double-mul-add, double-cmp, defn-call-long, defn-call-double, aget-long | 0 | none (typed loop, or the callee inlined) |
+| closure-call | 1.686 | generic-callee argument `i` 0.34 · untyped return `(+ x k)` 0.34 · the accumulator over an untyped operand 1.0 |
+| hof-call | 1.686 | the same, through `apply-value-1` |
+| protocol-mono | 1.686 (+ 0.345 of 128 B) | the same, through the protocol's table call |
+| vec-nth | 0.996 | the accumulator over an element read boxed (B4) |
+| aset-long | 0.689 | the stored value `i` boxed on its way into a long-array slot (0.34) and its read-back path; not traced further |
+| atom-swap | 1.341 | `swap!`'s new value (the atom's slot) 1.0 · `+` called as a fn value with `i` 0.34 |
+| vec-reduce | 1.996 | `reduce +` over a vector: element and accumulator through the generic reduce |
+| lazy-map-reduce | 2.686 | `(map f1 (range n))`: the lazy seq's element, `f1`'s boxed return, the generic accumulator |
 
-## What changes — the census (this tree, `3bfc095ecd41`, measured by `grep`)
+Interop answer (B10) is not on this table: prim_rows parses its size with `parse-long` on purpose.
 
-| where                                    | sites | what each becomes                          |
-| ---------------------------------------- | ----- | ------------------------------------------ |
-| kernel `src/vs/kernel/wasm/*.vs`, comparisons `(<u x 65536)` and kin | 236 lines, of which 14 are Unicode code-point tests (`cp` / `c`), not values → **222** | `(bit-and x 1)` for "is an immediate"; the value read `x` becomes `(shr_s x 1)` |
-| — `program_runtime.vs`                   | 185 (11 code-point) | the reader / tower / boxers; `$i32p`, `$i32x`, `k7nthv`, `cbox_i32`, `bc_wide` |
-| — `boot.vs`                              | 23    | the boot driver's value decode             |
-| — `eve_core.vs`                          | 21 (3 code-point) | eve's value readers                 |
-| — `vars.vs` 2 · `numtower.vs` 2 · `mesh.vs` 1 · `node_shapes.vs` 1 · `runtime.vs` 1 | 7 |                    |
-| all `65536` lines in the kernel          | 445   | the other ~209 are page arithmetic (`memory.size × 65536`) and the header band; they stay |
-| emitter `src/vs/jit_wasm.vs`             | 108 lines | the parameter edge (`w5-emit-guard-test-one`, `-unbox-one`), the rung's box / unbox, inline readers |
-| DSL twin `src/vs/wasm/backend.vs`        | 24 lines | the same arms, form for form                |
-| `src/vs/core.vs`                         | 8 lines |                                             |
+## 2. What "types known up front" lets the compiler do instead
 
-Command: `grep -nE '\((wasm/)?(<u|>=u|<|>=|<=|>u|>) [a-zA-Z_0-9-]+ 65536\)' src/vs/kernel/wasm/*.vs` (and `grep -c 65536`
-for the compiler files, which mix page arithmetic in).
+| site | instead | what it needs |
+| ---- | ------- | ------------- |
+| B1, B7, B8 (calls) | **Typed entry points.** Each defn gets a second wasm function whose parameters and result are `i64` / `f64` where its body's rung types them; a call site whose arguments the rung types calls it directly, no box either way. The boxed entry stays for `apply` and unknown callers. Today the only unboxed crossing is the inliner (`defn-call-long` 1.6 ns has no call to `f1` at all in the disasm) | the emitter's frame signature, the link's export of both entries |
+| B7 (closures, fn values) | A let-bound fn literal that never escapes is inlined like an IIFE (`analyzer.vs` `iife-let-form` already does the immediate case). A fn value carries its typed entry's index and signature; the call site compares the signature (one load, one compare) and calls it typed, else the boxed entry. A HOF called with a known defn (`(apply-f f1 n)`) specializes | the closure layout, `call_indirect` by signature |
+| B2, B4, B9 (collections) | **Numeric storage is flat.** A vector whose elements are all longs (or all doubles) stores a leaf of raw `i64` / `f64` and says so once per leaf, not once per element; `nth` into a rung answers the raw number. `(vec (range n))`, `mapv` of a typed fn and `vector-of` build that leaf. Records / struct values get typed fields (the struct value of `lane-m/vs-struct-value`). An atom of a number keeps the raw word | the vector leaf kind (eve's vector builder), the struct field type, the reader's leaf test |
+| B3 | Untyped arithmetic whose operands come from B1–B9 disappears with them: once elements, slots and returns are typed, the operands of `(+ acc x)` are typed | the rows above |
+| B5, B6 | A Double crosses frames by typed entries (B1) and lands in typed slots (B9); a literal is a constant | step 2 below for loops; the rest is B1 / B9 |
+| B10 | `join64` answers the canonical representation: an integer that fits i32 is spelled as the user namespace spells it (one representation per value — `identical?`, seals and `rt-int32?` depend on it) | an edit of `Number.vs` and its re-mint (the perf seat's two attempts did not change the answer; the cause is not established here) |
 
-## What breaks
+## 3. The tagged word — RULED OUT (John, 10:50 AM ET)
 
-1. **Identity.** A collection's seal hashes its element handles' encodings. Every collection holding an integer of
-   1 … 65,535 (raw today, tagged after) or 65,536 … 2^30 (a block today, immediate after) gets a new CID. Everything
-   sealed and stored — eve's durable domains, the mmap tier's files, the broker's atom roots, records that carry
-   sealed data — is a different value after the flip. A migration, or a version byte in the CID, is part of the change.
-2. **The header band as data.** Today a handle below 65,536 is never dereferenced, and several sites use that band for
-   other meanings: `why < 65536` is a gap-site index, not a string (`eve_core.vs` ≈ 411), header-band words stay raw in
-   the atomics wrapper (`program_runtime.vs:106`). Each such site must be re-read: an odd handle in that band is now a
-   number, an even one still means what it meant.
-3. **Every kernel port is rebuilt** (`--kernel`), and the dev image; the shipped pair's records are all re-minted
-   because the emitter's inline readers change (no record compiled against the old edge stays valid).
-4. **Host embedders** that decode values (`hosts/cloudflare/`, `term/hosts/node/`, the browser page) decode a scalar.
-5. **Negative small integers** move from a wide-table box to immediates — `bc_wide` and the box memo shrink to the
-   range outside ±2^30.
-6. **`0` is nil** today and the integer 0 is the constant table's box when boxed (how the emitter's raw path
-   spells 0 is not traced here); with the tag, integer 0 is handle 1 and the ambiguity is gone.
+John, verbatim: *"Shouldn't our view deftype variant allow for a no-boxing world for all types? As long as we have the
+source types and the target types, with our views we should be able to use transducers and cursors to achieve goose-like,
+allocationless, optimal hydration of values by their target type rather than intermediates and boxes. And because we're
+immutable we should be able to do that pervasively."* The mechanism is THE VIEW (`docs/binary-native.md` §5.2; FORMAT-V1
+§3/§5 already stores every scalar inline or in a typed column): a number is a wasm local in a frame, a typed param / result
+across a call, and its parent's bytes in a structure, read by a cursor straight into the type its consumer wants. A tagged
+handle would be a third integer representation beside the two of B10. What follows is kept as the record of what was
+measured before the ruling; it is not a proposal.
 
-## The measured price (hand shape)
+After §2, a number still meets code that cannot know its type: a heterogeneous collection (`[1 2.5 1/3]`), a map's
+values, an atom shared across sites, the arguments of a protocol or multimethod with mixed impls, `apply`, values from the
+wire or the disk. Under the ruling those are a slot's typed bytes in the parent, hydrated by the view; under the tag they
+would have been:
 
-`bench/perfc/p3_tag.vs`: the same untyped add, `(+ acc x)` with `x` a local the compiler does not type, today against
-the tagged path written by hand in the rung (both tags tested, one untagged, the add, the 31-bit range check, the slow
-arm present and untaken). Receipt: `bench/perfc/runs-2026-11-30/p3-dbl-tag-shipped.txt`.
+- **Integers in the current `i32` handle: the 31-bit immediate.** Low bit 1 = an immediate integer `h >> 1` (−2^30 …
+  2^30 − 1); low bit 0 = a block or nil. Every block is 16-aligned (`alloc.vs:675`, `:2119`), so the bit is free. Add of
+  two immediates is `a + (b − 1)` with the i32 overflow test; compare is the handle compare.
+- **Doubles cannot fit a 32-bit word.** Zero boxing for a Double in an untyped slot needs a 64-bit value word (NaN-boxing:
+  a Double is itself, a block or a 51-bit integer lives in the NaN space). That changes every handle in the kernel from
+  `i32` to `i64` — a larger change than the 31-bit immediate, and not measured here.
 
-| row (shipped pair f7a16406, wasmtime, one worker, n = 1,000,000, 3 runs, load 1.2–2.7) | ns an add         |
-| --------------------------------------------------------------------------------------- | ----------------- |
-| `untyped-add-today` — `(+ acc x)`, acc past 65,536 after 9,363 adds                      | 838 · 775 · 781   |
-| `untyped-add-tagged` — the tagged path by hand                                          | 16.3 · 15.0 · 15.5 |
+**What a tag changes — census at `3bfc095ecd41`** (`grep -nE '\((wasm/)?(<u|>=u|<|>=|<=|>u|>) [a-zA-Z_0-9-]+ 65536\)'`):
+222 kernel tests of "a raw scalar" (236 comparisons less 14 Unicode code-point tests): `program_runtime.vs` 174,
+`boot.vs` 23, `eve_core.vs` 18, `vars.vs` 2, `numtower.vs` 2, `mesh.vs` 1, `node_shapes.vs` 1, `runtime.vs` 1; the
+other ~209 of the kernel's 445 `65536` lines are page arithmetic and stay. Compiler: `jit_wasm.vs` 108 lines,
+`wasm/backend.vs` 24, `core.vs` 8 (page arithmetic mixed in). What breaks: every collection's seal over integers changes
+(stored domains, mmap files, the broker's roots need a migration or a CID version); header-band uses of small handles that
+are not numbers (`eve_core.vs` ≈ 411 a gap-site index, `program_runtime.vs:106`); host embedders that decode values; a
+kernel rebuild and every record re-minted.
 
-About ×50 on the add itself. The tagged hand shape does not reach the typed loop's 1.5 ns: it carries the two tag
-tests, the range check and a live slow arm; how much of the 15 ns the emitter would keep is not measured.
+**Measured price, hand shape** (`bench/perfc/p3_tag.vs`; receipt `runs-2026-11-30/p3-dbl-tag-shipped.txt`; shipped pair,
+wasmtime, one worker, n = 1,000,000, 3 runs, load 1.2–2.7): an untyped `(+ acc x)`
 
-The hand shape is the floor of the tagged path: the arithmetic and the tag tests, no read. It does not measure what
-the change costs elsewhere (one extra `shr_s` on every integer read the kernel makes; the seal's re-encode).
+| row | ns an add |
+| --- | --------- |
+| today (acc past 65,536 after 9,363 adds) | 838 · 775 · 781 |
+| the 31-bit tagged path by hand (both tags tested, untag, add, range check, the slow arm present and untaken) | 16.3 · 15.0 · 15.5 |
 
-## What P3 shipped instead (the typed half, no representation change)
+About ×50, and still ×10 the typed loop's 1.5 ns: a typed slot costs nothing, a tag costs tests on every operation.
 
-The long loop of F1's indexed arm, the inline int edge, and Double literals in the rung's scope decision — branch
-`perfc/p3-numbers`. Those make typed code cheaper without changing what a value is. The immediate is the half that
-makes *untyped* code cheaper, and only John can say yes to it.
+## 4. Store into a collection — the change list (not built; for John and the landing lane)
+
+Eve first: every item is a change to eve's builders and readers that every eve user gains, then the VS reader.
+
+1. **Vector leaf of a scalar kind.** eve's vector builder writes a leaf of raw `i64` (or `f64`) when every element it is
+   given is that kind, and marks the KIND once in the leaf's header (FORMAT-V1 §3's typed column is the layout); a mixed
+   leaf stays a leaf of handles. A transient's `conj` keeps the kind until the first element of another kind, then the
+   leaf converts once (copy-on-write, as any edit of an immutable leaf already copies).
+2. **The reader.** `k7nthv` / `kk_vnth` answer from a scalar leaf without a box when the consumer is a rung (the cursor
+   hydrates into `i64` / `f64`); a consumer that wants a value handle is the place a box would remain, and §2's typed
+   entries are what remove those consumers.
+3. **Map values and record / struct fields.** The struct value (`lane-m/vs-struct-value`) gets typed field columns; a
+   HAMT leaf's value slot holds the scalar inline with a kind byte where FORMAT-V1 §5 already allows it. Keys keep their
+   hashing contract: a scalar key hashes its value bytes, as its box hashes today.
+4. **The content address.** A leaf's CID is the seal of its bytes; a scalar leaf's bytes are its numbers and the kind
+   byte, so `=` across representations must compare by value, not by seal, whenever one side is a scalar leaf and the
+   other a handle leaf (or every builder must always pick the scalar kind for an all-scalar leaf, making the
+   representation a function of the value — the simpler rule, and the one that keeps seal equality exact). This is the
+   decision item: **one representation per value**, chosen by the builder, never by the producer.
+5. **Atoms.** An atom whose value is a number stores the scalar in its root slot with a kind; `swap!` with a typed fn
+   stays unboxed.
+
+## What P3 built (the typed half; branch `perfc/p3-numbers`)
+
+1. **The long loop of F1's indexed arm** (`macros.vs` `-f1-arm2`, `-f1-lb-self`): where F is a numeric reducer, the site
+   runs on longs while the elements are ints and hands its state to today's loop at the first that is not. Hand gate
+   1,474 → 539 ns, 1.69 → 0.34 allocations an element (the 0.34 is B2, the index box).
+2. **The int edge in a test** (`jit_wasm.vs` `w5-emit-int-edge-test`, `wasm/backend.vs` `d-int-edge-test`): `(int? x)` of
+   a boxed local reads `$i32p` inline instead of calling `num-int?`.
+3. **Double literals in the scope decision** (`jit_wasm.vs` `w5-sc-lit-call?`): a loop over a Double literal opened and
+   closed a scope every iteration (`SCOPE-OPEN … first-impure=call:vs.core/rt-dbl-bits`); hand gate 13.0 → 2.5 ns.
