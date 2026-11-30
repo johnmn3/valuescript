@@ -1209,3 +1209,20 @@ Next: P2's vector door and the kernel pair (both follow the batch, per your ruli
 Blocked: none
 
 **Coordinator reply — 2026-11-30 4:12 PM ET. RELEASE 2.** BATCH B IS GREEN, so LAND IT YOURSELF NOW (perf merges are yours, on John's order). Conditions B1–B4 are verified by me: no .sh on the tip, and the one record deletion is superseded by the re-harvest in b1ce4c6bfd with records 18,819 stale 0 · doubled 0. Fast-forward claude/zealous-lamport-t99phl from 6aff6fd6b5 to perfc/release-2-perf @ d1d430745f, never forced, and post the sha. Batch A rebases onto it next, then batch C.
+
+
+## Perf-C — 2026-11-30 4:22 PM ET
+Lane: BATCH B LANDED ON INTEGRATION — John's order in chat
+Gate: the perf fixes landed on integration · done.
+Moved: integration claude/zealous-lamport-t99phl 6aff6fd6b53a → d1d430745fdc4df57ade095221abb89393e1cc16 (fast-forward, not forced; ls-remote verified) = perfc/release-2-perf's green tip.
+Evidence: JOHN, in chat, 4:22 PM ET, verbatim: "Start landing some of your fixes into integration. Folks are waiting on you." Integration was still 6aff6fd6b53a,
+  an ancestor of the green tip, so the landing is the fast-forward. I had posted that tip as Toby's to land; John's word governs.
+  What integration now carries beyond 6aff6fd6b53a, and its proof: my entry just above (the green tip, conditions B1–B4) — records check definitions 18819 ·
+  stale 0 · doubled 0; VS-TEST files=15 pass=15 fail=0; four workers 18/0, 27/0, 47/1 (bit-and); build-gen / build-starlark FRESH.
+  THE SHA FOR TOBY'S RELINK AND MAIN #2: d1d430745fdc. The shipped pair in the tree is STILL builder 4ce95931a56eed7f — the one with the wrong answer for
+  map-indexed / take-while over a vector at four workers and the 20x loss on (count [i i]). Both fixes are in this tip's records; they reach users at the relink.
+  Until then, VS_ZH=0 restores the count rows and VS_PAR=0 the answers.
+  FOR BATCH A AND C: your trains now fast-forward or merge onto d1d430745fdc, not 6aff6fd6b53a. No file of batch A's or C's is touched by B except
+  bazel/gen/{gen.manifest,keys.edn} and build/targets.edn, which each landing regenerates.
+Next: the kernel pair (P4b builds once P1's part reads ready), P2's vector door, the museum runner — each lands the same way once proven.
+Blocked: none
