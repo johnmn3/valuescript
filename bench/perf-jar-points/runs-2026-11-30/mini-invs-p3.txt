@@ -1,0 +1,6 @@
+SPAWN cwd /workspace/w6b
+SPAWN argv wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/w6b --dir /::/ /workspace/perf-tmp/invs_points.wasm /workspace/w6b/test-fixtures/build/w7-invs/mini-core-print-42.jar 5
+REP 0 load1-start 8.87 load1-end 8.87 wall-ms 370.4 exit 0 stdout-sha256 7cf9bf6e92c9ed12783eb68dbf87cd4f1f4d7a7dea1f38365250a6bf405139fd first-line "REP 0 ms 21.685826 stdout \"42\\n\""
+   ROW invs-cold "42\n" engine :vs-interp-standin ms 21.685826
+   ROW invs-warm "42\n" med 21.25266 min 20.665247 max 22.054427 n 5
+SUMMARY wall-ms median 370.4 min 370.4 max 370.4 n 1

@@ -1,0 +1,4 @@
+SPAWN cwd /workspace/w6b/hosts/jvm
+SPAWN argv clojure -M:endive-bench /workspace/w6b/test-fixtures/build/jit/bench/fib.wasm --mode jit --reps 6
+REP 0 load1-start 11.43 load1-end 11.06 wall-ms 7505.1 exit 0 stdout-sha256 3dfd623935260951ada75e0e4e286cf218924d637e7ca956fe97b3c5f5f21f12 first-line "{:compile-ms 3134.948404, :parse-ms 848.276433, :exit [0 0 0 0 0 0], :reps 6, :cold-ms 4690.714543, :reach true, :mode \"jit\", :jvm \"OpenJDK 64-Bit Server VM 21.0.13.1\", :wasm-bytes 1840167, :wasm \"/workspace/w6b/test-fixtures/build/jit/bench/fib.wasm\", :run-ms [707.489706 251.835024 251.035863 200.096172 237.609766 196.345742], :cpus 1}"
+SUMMARY wall-ms median 7505.1 min 7505.1 max 7505.1 n 1

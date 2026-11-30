@@ -87,4 +87,8 @@
                                  run.endive/runtime {:mvn/version "1.2.0"}
                                  run.endive/wasm {:mvn/version "1.2.0"}
                                  run.endive/wasi {:mvn/version "1.2.0"}}
-                    :main-opts ["-m" "vs.host.endive-jit-test"]}}}
+                    :main-opts ["-m" "vs.host.endive-jit-test"]}
+  ;; TD-10 PERF harness, scoreboard row 14 (the museum's in-memory probes, no python): clojure -M:museum <tree> …
+  :museum {:main-opts ["-m" "vs.host.museum"]}
+  ;; TD-9 PERF harness, scoreboard rows 5/9/15 (native host): clojure -M:native-rows machine|spawn …
+  :native-rows {:main-opts ["-m" "vs.host.native-rows"]}}}
