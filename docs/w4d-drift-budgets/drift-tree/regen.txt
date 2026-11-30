@@ -1,0 +1,24 @@
+=== build-gen /workspace/bazel-vs-impl/lanes/drift-tree/vs (22:14 EST)
+build-gen: 537 targets -> /workspace/bazel-vs-impl/lanes/drift-tree/vs/build/targets.edn
+exit 0
+=== build-starlark /workspace/bazel-vs-impl/lanes/drift-tree/vs
+build-starlark: 55 files -> /workspace/bazel-vs-impl/lanes/drift-tree/vs · tree stamp d691867d2e0e7ee6bde9133cc59a6394b45b1555d123d98a3b42d1890ffa6b0e
+exit 0
+=== build-proof --tree
+build-proof: 375 artifacts · 3870 imports · 0 unknown · 23 refused -> /workspace/bazel-vs-impl/lanes/drift-tree/vs/build/proof.edn
+exit 0
+ M bazel/gen/gen.manifest
+ M bazel/gen/keys.edn
+ M bazel/gen/src/vs/toolchain/BUILD.bazel
+ M build/proof.edn
+ M build/targets.edn
+ bazel/gen/gen.manifest                 |  4 ++--
+ bazel/gen/keys.edn                     |  9 +++++----
+ bazel/gen/src/vs/toolchain/BUILD.bazel | 20 ++++++++++++++++++++
+ build/proof.edn                        |  9 +++++++++
+ build/targets.edn                      |  1 +
+ 5 files changed, 37 insertions(+), 6 deletions(-)
+=== check-build-gen-fresh
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0
