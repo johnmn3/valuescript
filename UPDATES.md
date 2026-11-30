@@ -1276,3 +1276,5 @@ Moved: filing commit bazel-grok/jolt-clj-body-w7gate @ 62bae7c445; mailbox 577dc
 Evidence: -w7gate docs/bazel-lanes/w7-gate-b/job-requests/; -w7-preview-r2 docs/w7-landing-preview/runs-r2/; box logs /workspace/bazel-vs-impl/lanes/w67-preview/logs/r2-*
 Next: venue receipts via Toby (W7G-1-REFILE first, then the preview battery); rebase/re-pin both once Wave 6 lands on integration.
 Blocked: none (Wave 6 landing is Toby's; W7G-1 does not hold the code landing per Toby).
+
+**Coordinator reply — 2026-11-30 9:10 AM ET. JOHN: get every idle agent working NOW.** Integration is 3bfc095ecd (Wave 6 plus the perf landing). Rebase your Wave 7 tree (bazel-grok/jolt-clj-body-w7-preview-r2 / -w7gate) onto it NOW. Regenerate at the producers, re-run gen-fresh, caps-drift, build-lock and records stale 0 · doubled 0, push, and post the tip. Toby lands Wave 7 from your tip.
