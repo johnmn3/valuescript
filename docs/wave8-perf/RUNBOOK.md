@@ -30,9 +30,13 @@ Box `vm`: 4 cores, 15 GB, shared by five agents and the perf seat. Repo `johnmn3
    <name>` with `VS_TEST_TIMEOUT=600`.
 6. Commit sources + records + test + receipts, push your branch, report.
 
-## Heavy jobs are serialized
-`vsbuild` takes a box-wide lock; so must any other job over ~60 s or over one core: prefix it with
-`/home/user/bin/heavy`. Run heavy jobs in the background with a log. One probe run at a time otherwise.
+## Heavy jobs are serialized; probes are not behind them
+`vsbuild` takes a box-wide lock; so must any other job that uses MORE THAN ONE CORE (a mint, a link, a sitting):
+prefix it with `/home/user/bin/heavy`. Run heavy jobs in the background with a log.
+A single-thread run — `bin/vs run` / `bin/vs test` / `bin/vs compile` on the wasmtime leg — goes through
+`/home/user/bin/probe <command…>` instead: two may run at once and they never queue behind a build (CORRECTED
+2026-11-30 10:45 AM ET: the first rule sent every probe over 60 s through the build lock, and agent P2's runs waited
+2–26 minutes there). A probe timed while a build runs is noisy: put `cut -d' ' -f1-3 /proc/loadavg` in the receipt.
 Never run Bazel. Never raise a timeout to "let it finish"; a job at twice its usual time is a diagnosis.
 
 ## Traps already paid for
