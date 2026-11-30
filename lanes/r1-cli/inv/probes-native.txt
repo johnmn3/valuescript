@@ -7,3 +7,12 @@ $ vs hello.vs b   → rc=0 (233 ms)
 $ vs run --workers 1 hello.vs   → rc=0 (10185 ms)
   out| hello nil
 $ vs run exit3.vs   → rc=3 (142960 ms)
+$ vs run throw.vs   → rc=1 (153809 ms)
+  err| RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}
+$ vs run bad.vs   → rc=75 (1754 ms)
+  err| X 1 0 1553 EOF while reading string (line 2, col 1)
+$ vs run unres.vs   → rc=75 (1322 ms)
+  err| 2
+  err| X 2 0 1569 Unable to resolve symbol: undefined-thing in this context
+$ vs run nope.vs   → rc=2 (519 ms)
+  err| vs: no such program file: nope.vs

@@ -5,7 +5,7 @@ packaging and dev experience smoothed for release"). The order is: **inventory**
 has, then **propose one coherent verb set**, then list the **gaps** (exists / renamed / missing). **No implementation
 until Toby's plan (R0) accepts the surface.** This file changes no code.
 
-Cut from integration `claude/zealous-lamport-t99phl` @ `3bfc095ecd`. The run-cache fix (`claude/fix-run-cache-key` @
+Cut from integration `claude/zealous-lamport-t99phl` @ `3bfc095ecd` and merged with integration @ `0345be93d3` (Wave 7) when it moved. The run-cache fix (`claude/fix-run-cache-key` @
 `bead75e737`) has not landed and is **not merged here**: nothing in this inventory depends on it, and the timings below
 are the ones a user gets on integration.
 
@@ -33,6 +33,7 @@ compile can be told from a warm run; they are not benchmarks.
 | `repl/vs-nrepl` | the nREPL server for Calva (Python 3) | `vs/repl/vs-nrepl [--port N]` (repl/README.md, repl/CALVA.md) | `repl_vs-nrepl_--help.txt` |
 | `toolchain/vs-build.vs` | the compiler's self-build (records mint, link, land) | `vs build …` on the native front only | `native_build_help.txt` |
 | `package.json` scripts | `npm test` = `bin/vs test`; `postinstall` and `vendor` = `python3 scripts/vendor.py` | `npm install` | `package.json` |
+| `bazel.vs.edn` + `bazel/rules_vs` | the Bazel build description and rules; since Wave 7 a `.vsjar` carries `META-INF/vs/caps.edn` (its proven caps) | Bazel, not `vs` (never run locally by the lanes) | `bazel/rules_vs/docs/DESIGN.md`, `test/vs/build_jar_test.vs` |
 | `bb.edn` | lint tasks only (splint, clj-kondo) | `bb …` | `bb.edn` |
 
 ## 2. Verb inventory: what each verb really does today
@@ -120,7 +121,7 @@ The leg's `--help` is the only place the table is written. `vs --help` names onl
 ## 4. The six pre-existing main_test FAILs
 
 `test/vs/main_test.vs` fails 6 of 234 assertions on integration. The receipt is
-`lanes/r1-cli/inv/main_test-6fails.log` (copied from `claude/fix-run-cache-key`).
+`lanes/r1-cli/inv/main_test-6fails.txt` (copied from `claude/fix-run-cache-key`).
 
 | # | assertion | CLI surface? | cause | owner |
 | --- | --- | --- | --- | --- |
@@ -197,7 +198,7 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | G11 | No `vs lib publish` | missing | | R3 |
 | G12 | No static or dynamic distribution verb | missing | | R4 |
 | G13 | No `vs package` or `vs install` | missing | | R5 |
-| G14 | No `vs caps` | missing | | R1 (verb) / TBD |
+| G14 | No `vs caps`. Caps exist only inside the Bazel rules (Wave 7: a `.vsjar`'s `META-INF/vs/caps.edn` equals the lock's proven `:caps`); there is no project-level `caps.edn` and no CLI reads one | missing | `test/vs/build_jar_test.vs`, `bazel/rules_vs` | R1 (verb) over the rules_vs caps model; R6 shows it |
 | G15 | The exit codes are written only in the leg's `--help`; dead code 69 ("THE WAIT") in `vs.main` | exists, undocumented | §2 | R1 |
 | G16 | The first run prints gcc warnings on the user's stderr (the embedder is built on first use) | exists, wrong | `probes-leg.txt` row 2 | R1 (quiet build) / R5 (prebuilt) |
 | G17 | `vs compile` prints nothing on success; the docs say it prints stage receipts | doc or behavior wrong | `probes-*.txt` | R1 |
