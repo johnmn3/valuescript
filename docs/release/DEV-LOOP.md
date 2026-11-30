@@ -11,9 +11,17 @@ dynamic-linking measurement (`toolchain/link-latency.vs`) went to Perf-C (Coordi
 
 ## 0. Requirements
 
-`wasmtime` 45+ on PATH, `cc`, Python 3 (for the existing `repl/vs-repl` and `repl/vs-nrepl` hosts). The first `bin/vs`
-use builds the C embedder `term/hosts/c/vs-embed` against wasmtime's C API (~7 s); nothing else needs building to run
-from source.
+`wasmtime` 45+ on PATH, `cc`, Java (vs-aot's native build), Python 3 (for the existing `repl/vs-repl` and
+`repl/vs-nrepl` hosts). Build the native launcher once per checkout; its `out/` is not committed, and without it
+`bin/vs` runs the `VS_ENGINE=wasmtime` fallback leg (step 2's extra step):
+
+```sh
+$ export VS=$PWD                      # the checkout
+$ cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
+```
+
+The first `bin/vs` after that builds this checkout's front (`<cache>/front/<tree key>`, from the committed seed
+`src/vs/main/front.wasm`), and the C embedder `term/hosts/c/vs-embed` against wasmtime's C API (~7 s).
 
 ## 1. A project
 
@@ -53,8 +61,15 @@ answer, exit 0.
 - This is the front's path (`spike/chicory-selfhost/aot/out/vs`, built by `cc -o …/out/build …/build.c && …/out/build`).
   `toolchain/check-project-paths.vs` checks it from `test/vs/main/fixtures-proj`, whose `app/main.vs` reaches `src`
   and `extra` only through the `deps.edn`: `PASS native · exit 0 · out "project-paths 42 1"` (11:24 AM ET, load 18).
-  The `VS_ENGINE=wasmtime` leg (`scripts/vs-wasm-leg` `lib_roots`, frozen) still needs `VS_LIB_ROOTS`; the same check's
-  `wasmtime` leg reads `FAIL wasmtime · exit 75 · … Could not locate proj/core.vs`.
+- **The `VS_ENGINE=wasmtime` fallback leg takes one extra step** (Coordinator, 11:34 AM ET: `scripts/vs-wasm-leg` stays
+  frozen). It does not read `deps.edn`, so name the project's paths yourself, colon-separated:
+
+  ```sh
+  VS_ENGINE=wasmtime VS_LIB_ROOTS=src $VS/bin/vs run src/hello/main.vs dev
+  ```
+
+  Without it, the check's `wasmtime` leg reads `FAIL wasmtime · exit 75 · … Could not locate proj/core.vs`. The release
+  dev loop runs on the default native front, which needs no variable.
 - The front is cached per tree (`<cache>/front/<tree key>`, 16880c22c3). Before, one `~/.cache/vs/aot/front` served
   every tree on a box, and a tree whose sources the cached manifest did not name ran another tree's front unchanged.
 - `vs compile -o` moves its module out of the scratch directory with a copy when a rename crosses file systems
@@ -149,8 +164,7 @@ see Open items.
    kernel OOM killer (dmesg: `Out of memory: Killed process … (java)` at 09:50:28 and 09:51:28 ET, load 56–76). By hand at
    load 15, ModC emitted the same module, RC 0. vs-aot now names a signal kill and does not cache it as `.failed`
    (dbec3aeba7; aot `test-run killed`: 4 passed, 0 failed; 1 passed, 3 failed on the old vs-aot).
-3. The `VS_ENGINE=wasmtime` leg still ignores `deps.edn` `:paths` (step 2). `scripts/vs-wasm-leg` is frozen and its
-   library roots are composed in bash, so no `.vs` code runs before them; reaching this leg needs the leg itself or
-   `bin/vs` changed (Coordinator's call).
+3. Ruled (Coordinator, 11:34 AM ET): the `VS_ENGINE=wasmtime` leg keeps reading `VS_LIB_ROOTS` (step 2's one extra
+   step); `scripts/vs-wasm-leg` stays frozen.
 4. Found while testing: `test/vs/main_test.vs` walls on integration 3bfc095ecd (`integer overflow`, form 1239), and
    `repl/test/session_test.vs` has 2 failures there. Both predate this branch.
