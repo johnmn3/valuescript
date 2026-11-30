@@ -1,0 +1,70 @@
+$ rm -rf /workspace/r5-walk/install-t && cp -a /workspace/r5-walk/install-l /workspace/r5-walk/install-t && printf '\0' >> /workspace/r5-walk/install-t/app/greet-app.wasm && env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-t/bin/greet-app   # tampered module (one byte appended): not the cached object
+# 2026-11-30 13:39:29 ET
+vs-aot: building module 84203dd8f4c4 (key a2dd71a33725) ahead of time
+vs-aot: build failed after 123 ms; log /workspace/r5-walk/install-t/cache/a2dd71a3372533faefea2bf59d3b6947966564ffd542be5e71ac3ae55fa1716c.failed/build.log
+# exit 72 · 0.230 s
+$ sed -i 's/"VS"/"R5"/' src/app/main.vs && rm -rf v2 && mkdir v2 && $A/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm build $VS src/app/main.vs $PWD/v2/greet-app --lib /workspace/r5-walk/gitlibs3/libs/acme/greet/03f646b77a256f8a4259f891eee92835f0e33968/jar/acme.greet.jar
+# 2026-11-30 13:39:30 ET
+vs-install: mkdir 0.003 s
+vs-install: clojure -Spath 0.022 s
+4
+4
+4
+2027
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)
+vs-install: vs compile 4.832 s
+vs-aot: building module 88f30652be61 (key 16b3f93fe44e) ahead of time
+vs-aot: emitted the universal C in 2744 ms
+vs-aot: 528 C files for linux-x86_64: 525 from the object cache, 3 to compile, 8 at a time
+vs-aot: compiled in 4831 ms, linked in 147 ms
+vs-install: vs-aot --build 7.744 s
+vs-install: toolchain id 0.002 s
+vs-install: mkdir 0.002 s
+vs-install: copy universal C 0.032 s
+vs-install: copy launcher 0.003 s
+vs-install: copy loader 0.002 s
+vs-install: mkdir 0.002 s
+vs-install: copy aot/vsmod.h 0.002 s
+vs-install: mkdir 0.002 s
+vs-install: copy emit-c/spike/modc/ModC.java 0.002 s
+vs-install: mkdir 0.002 s
+vs-install: copy endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java 0.002 s
+vs-install: mkdir 0.001 s
+vs-install: copy pins.sha256 0.002 s
+vs-install: toolchain id 0.003 s
+vs-install: tar 0.667 s
+vs-install: BUILT /workspace/r5-walk/app/v2/greet-app · app/greet-app.wasm 1844777 B sha256 88f30652be618a3e85235e16f2c583b1f6243efe6916b31696ced71e81c70040 · key 16b3f93fe44e · caps 12 · libs 1 · /workspace/r5-walk/app/v2/greet-app.tar.gz · 13.444 s
+# exit 0 · 13.639 s
+$ tar -xzf /workspace/r5-walk/app/v2/greet-app.tar.gz -C /workspace/r5-walk/install-l --strip-components=1 && ls /workspace/r5-walk/install-l/cache
+# 2026-11-30 13:39:43 ET
+16b3f93fe44e1d47806ab19c8f80faf756b7554e27c0d5b8c38a41ad84a9d519
+17e9727713e4eab3f451bebd10838c7ba28dccecb82211827d1d35d1eba3f66f
+# exit 0 · 0.168 s
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-l/bin/greet-app   # v2 first run: a new key; the per-install object cache keeps every unchanged file's object
+# 2026-11-30 13:39:43 ET
+vs-aot: 528 C files for linux-x86_64: 525 from the object cache, 3 to compile, 8 at a time
+vs-aot: compiled in 4818 ms, linked in 152 ms
+Hello, R5!
+# exit 0 · 5.015 s
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-l/bin/greet-app   # v2 second run: tier 1
+# 2026-11-30 13:39:48 ET
+Hello, R5!
+# exit 0 · 0.020 s
+$ ls /workspace/r5-walk/install-l/cache; du -sh /workspace/r5-walk/install-l/cache/*/linux-* /workspace/r5-walk/install-l/cache/.objects
+# 2026-11-30 13:39:48 ET
+16b3f93fe44e1d47806ab19c8f80faf756b7554e27c0d5b8c38a41ad84a9d519
+17e9727713e4eab3f451bebd10838c7ba28dccecb82211827d1d35d1eba3f66f
+4.8M	/workspace/r5-walk/install-l/cache/16b3f93fe44e1d47806ab19c8f80faf756b7554e27c0d5b8c38a41ad84a9d519/linux-x86_64.8e8064be
+4.8M	/workspace/r5-walk/install-l/cache/17e9727713e4eab3f451bebd10838c7ba28dccecb82211827d1d35d1eba3f66f/linux-x86_64.8e8064be
+14M	/workspace/r5-walk/install-l/cache/.objects
+# exit 0 · 0.005 s
+$ rm -rf /workspace/r5-walk/install-v2 && mkdir -p /workspace/r5-walk/install-v2 && tar -xzf /workspace/r5-walk/app/v2/greet-app.tar.gz -C /workspace/r5-walk/install-v2 --strip-components=1 && env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-v2/bin/greet-app
+# 2026-11-30 13:39:49 ET
+vs-aot: 528 C files for linux-x86_64: 0 from the object cache, 528 to compile, 8 at a time
+vs-aot: compiled in 15935 ms, linked in 144 ms
+Hello, R5!
+# exit 0 · 16.277 s
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-v2/bin/greet-app
+# 2026-11-30 13:40:05 ET
+Hello, R5!
+# exit 0 · 0.020 s

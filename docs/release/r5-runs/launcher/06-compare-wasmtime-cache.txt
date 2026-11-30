@@ -1,0 +1,12 @@
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin XDG_CACHE_HOME=/workspace/r5-walk/wt-cache /home/box/.local/bin/wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 /workspace/r5-walk/install-v2/app/greet-app.wasm
+# 2026-11-30 13:40:05 ET
+Hello, R5!
+# exit 0 · 0.537 s
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin XDG_CACHE_HOME=/workspace/r5-walk/wt-cache /home/box/.local/bin/wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 /workspace/r5-walk/install-v2/app/greet-app.wasm
+# 2026-11-30 13:40:05 ET
+Hello, R5!
+# exit 0 · 0.051 s
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin XDG_CACHE_HOME=/workspace/r5-walk/wt-cache /home/box/.local/bin/wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 /workspace/r5-walk/install-v2/app/greet-app.wasm
+# 2026-11-30 13:40:05 ET
+Hello, R5!
+# exit 0 · 0.050 s

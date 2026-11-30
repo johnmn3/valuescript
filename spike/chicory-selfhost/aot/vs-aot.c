@@ -17,6 +17,8 @@
  *   vs-aot --law                        the cache law: the toolchain id, the cache directory and the host-recipe
  *                                       directory's name, one a line (a host building into the same cache reads it)
  *   vs-aot --toolchain-id               print the toolchain id
+ *   <I>/bin/<app> [args...]             THE INSTALLED APP (Release R5): this executable under another name runs
+ *                                       <I>/app/<app>.wasm, sources <I>/toolchain/aot, cache <I>/cache (main)
  *
  * The cache law (PROVIDER-SPEC P2): a module's artifacts live under <cache>/<key>,
  * key = sha256("toolchain:<id>\nmodule:<sha256 of the module>\n"); the toolchain id hashes every input of the C a
@@ -905,6 +907,38 @@ int main(int argc, char **argv) {
   char selfdir[4096], loader[4200], obj[4600], tid[65];
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
+  /* THE INSTALLED APP (Release R5, docs/release/INSTALLERS.md). Provenance: John, 2026-11-30 12:48 PM ET — "That small
+   * native launcher already exists. It's the 'universal C launcher' that has been built for this purpose." This
+   * executable, copied into an installer as <I>/bin/<app> (any name but vs-aot), runs <I>/app/<app>.wasm with the
+   * arguments given; its sources (the toolchain id's inputs) are <I>/toolchain/aot and its cache <I>/cache unless
+   * VS_AOT_DIR / VS_AOT_CACHE name others. The installer ships the module's universal C (<I>/cache/<key>/c, tier 2),
+   * so the first run compiles it with this host's cc and every later run execs the cached object (tier 1); vs-load
+   * is found beside this executable, as always. A name with no <I>/app/<name>.wasm is vs-aot as before. */
+  {
+    const char *b = strrchr(argv[0], '/');
+    char root[4096], app[4400], dir[4400];
+    char *sl;
+    b = b ? b + 1 : argv[0];
+    snprintf(root, sizeof root, "%s", selfdir);
+    if (strcmp(b, "vs-aot") && (sl = strrchr(root, '/')) != 0) {
+      *sl = 0;
+      snprintf(app, sizeof app, "%s/app/%s.wasm", root, b);
+      if (exists(app)) {
+        char **nargv = malloc((size_t) (argc + 2) * sizeof *nargv);
+        if (!nargv) die(71, "memory", "out of memory");
+        snprintf(dir, sizeof dir, "%s/toolchain/aot", root);
+        if (!getenv("VS_AOT_DIR")) setenv("VS_AOT_DIR", dir, 1);
+        snprintf(dir, sizeof dir, "%s/cache", root);
+        if (!getenv("VS_AOT_CACHE")) setenv("VS_AOT_CACHE", dir, 1);
+        nargv[0] = argv[0];
+        nargv[1] = strdup(app);
+        for (int i = 1; i < argc; i++) nargv[i + 1] = argv[i];
+        nargv[argc + 1] = 0;
+        argc++;
+        argv = nargv;
+      }
+    }
+  }
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
     fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());

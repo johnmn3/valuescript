@@ -1,0 +1,12 @@
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-l/bin/greet-app
+# 2026-11-30 13:37:52 ET
+vs-aot: 528 C files for linux-x86_64: 0 from the object cache, 528 to compile, 8 at a time
+vs-aot: compiled in 24810 ms, linked in 163 ms
+Hello, VS!
+# exit 0 · 25.020 s
+$ ls /workspace/r5-walk/install-l/cache; du -sh /workspace/r5-walk/install-l/cache/*/linux-* /workspace/r5-walk/install-l/cache/.objects
+# 2026-11-30 13:38:17 ET
+17e9727713e4eab3f451bebd10838c7ba28dccecb82211827d1d35d1eba3f66f
+4.8M	/workspace/r5-walk/install-l/cache/17e9727713e4eab3f451bebd10838c7ba28dccecb82211827d1d35d1eba3f66f/linux-x86_64.8e8064be
+12M	/workspace/r5-walk/install-l/cache/.objects
+# exit 0 · 0.008 s
