@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-sc-numeric-call?
 source src/vs/jit_wasm.vs
-span sha256:e7994205a13c53a02356122a8635dbaedcaee5e463fd6bcb14ee855564786bb5 103
-module fn fn.wasm sha256:7ed5013c612722d4d36a98d6e67e5d1defb44b6ec21e320c44bec9e38012f172 1289 kind=1
+span sha256:adfaa789834dafca8400416125d2b0e6b381d69dfa2389a8a708cd641c1fa35a 126
+module fn fn.wasm sha256:967712202c81b47d1520740bd0762f59bd6a7914ab9da235170ce36ed845d2df 1776 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -11,7 +11,9 @@ leaf fn 4 "less-than"
 leaf fn 5 "greater-or-equal"
 leaf fn 6 "less-or-equal"
 leaf fn 7 "vs.jit-wasm/w5-ah-numeric-callee?"
+leaf fn 8 "vs.jit-wasm/w5-dbl-lit?"
 inline vs.jit-wasm/w5-rung-num-op?
 inline vs.jit-wasm/w5-rung-op
+inline vs.jit-wasm/w5-sc-lit-call?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

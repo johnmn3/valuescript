@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-test-node
 source src/vs/jit_wasm.vs
-span sha256:032a770ab2061eaf19e4dc9f73e68b73210c28f3b8567c1f87a68550d0ea2806 2752
-module fn fn.wasm sha256:f3eba320c6d9e3465ba0d2b91b3b1d381beb6dae58a7868041e0af4607fd909a 2744 kind=1
+span sha256:14b4048c208275cd43d7fc7e569210e9d3ef83179230497787ed95bcf1de293b 2837
+module fn fn.wasm sha256:c99ebca13aaccaa3534f071cf33db641e0b3e064b19a41a64c815dab3cd06240 2925 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-test?"
 leaf fn 1 "vs.jit-wasm/w5-emit-rung-test"
 leaf fn 2 "\x02:ok"
@@ -26,9 +26,11 @@ leaf fn 19 "strict-equal?"
 leaf fn 20 "vs.jit-wasm/-wcoff"
 leaf fn 21 "vs.jit-wasm/wasm-intern-str"
 leaf fn 22 "vs.jit-wasm/w5-emit-eq-typekey"
-leaf fn 23 "vs.jit-wasm/w5-emit-test-generic"
+leaf fn 23 "vs.jit-wasm/w5-int-edge-test?"
+leaf fn 24 "vs.jit-wasm/w5-emit-int-edge-test"
+leaf fn 25 "vs.jit-wasm/w5-emit-test-generic"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-eq-test-name-off
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
