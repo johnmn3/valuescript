@@ -9,23 +9,28 @@
      need     = the leg's proven imports (vs.toolchain.build-proof/prove-module!, Layer 2) ∪ any extra
                 capability the caller's instantiation attempt requests
      roots    = vs.host.roots/roots-from-grant over the grant, masked to the granted fields, bound with
-                bind-roots! (Capability Phase 1, claude/bazel-cap-p1)
-     check    = vs.host.roots/check-world! over need (Phase 1's startup check, reused as is), then the
+                bind-roots! at in-VS instance start (Capability Phase 1, claude/bazel-cap-p1)
+     check    = vs.host.roots/check-world! over need (Phase 1, its explicit-grant arity), then the
                 manifest gate: need ⊆ grant exactly. Either refusal NAMES the capability.
 
    Nothing executes before both checks pass. A refused instantiation binds no roots.
 
-   ENGINE. §3.7 names endive-in-TeaVM (interpreter-grade) as this point's engine; it depends on the W0-C
+   TWO EXECUTION POINTS, ONE ADMISSION. `admit` is the grant check both points run (John's shared-runtime
+   ruling, 6279f59c: the leg's full reach is mapped as its ceiling; reach beyond the spawn grant refuses,
+   naming every extra capability, each import reaching it, and the leg digest):
+     in-VS     instantiate! / run-leg! / run-jar! — in-guest, Roots bound, the stand-in engine below
+     wasmtime  wasmtime-plan — the wasmtime 45 CLI argv whose WASI flags grant exactly the caps.edn
+               families (wasmtime-flags); a refused leg gets no argv. VS cannot spawn a process, so the
+               argv is run by the host and its receipt is checked by test/vs/invs_wasmtime_test.vs.
+
+   ENGINE. §3.7 names endive-in-TeaVM (interpreter-grade) as the in-VS engine; it depends on the W0-C
    TeaVM tree and is not built here. This PREP carries a pure-VS stand-in interpreter (:engine
-   :vs-interp-standin) behind the same instantiate/run contract, so the grant path is the one the endive
-   engine will sit behind. The stand-in runs the MVP i32 slice only — locals, i32.const/add/sub/mul,
-   call (defined and imported), drop, return, end — and refuses any other opcode BY NAME, never guessing.
-   Imports are served from the bound Roots carriers (vs.cap protocols) under a stand-in ABI (scalar i32
-   in/out; a component import's canonical-ABI lowering is the endive engine's job):
-     wasi:clocks/wall-clock      now                          () -> i32   cap/now
-     wasi:clocks/monotonic-clock now                          () -> i32   cap/monotonic-now
-     wasi:cli/stdout|stderr      [method]output-stream.blocking-write-and-flush  (i32) -> ()  decimal text
-   A call reaching an import whose Roots field is nil is refused by name (defence in depth).
+   :vs-interp-standin) behind the same contract. It runs the MVP i32 slice only — locals,
+   i32.const/add/sub/mul/div_u/rem_u, i32.load/load8_u/store/store8 over one linear memory with
+   active data segments, call, drop, return, end — and refuses any other opcode BY NAME. Imports are
+   served from the bound Roots carriers: wasi_snapshot_preview1 fd_write (fd 1/2), and, under a scalar
+   stand-in ABI, wasi:clocks/wall-clock|monotonic-clock now and wasi:cli/stdout|stderr write. A call
+   reaching an import whose Roots field is nil is refused by name (defence in depth).
 
    Solution code (rule 16): no host interop; the reader, the jar reader, the proof tables and the Phase 1
    carriers are the only inputs."
@@ -34,8 +39,12 @@
             [vs.cap :as cap]
             [vs.host.roots :as roots]
             [vs.toolchain.build-jar :as jar]
+            [vs.toolchain.bytes :as b]
             [vs.toolchain.build-proof :as proof]
+            [vs.toolchain.sha256 :as sha]
             [vs.toolchain.wasm :as wasm]))
+
+(b/init-bytes!)
 
 (defn- fail [type msg data]
   (throw (ex-info msg (assoc data :type type))))
@@ -117,56 +126,119 @@
   "every capability some Roots field carries (check-world! can only judge these)"
   (reduce (fn [a [_ cs]] (into a cs)) #{} roots/field-caps))
 
-;; ── instantiation ────────────────────────────────────────────────────────────────────────────────────
+;; ── admission: the one grant check every execution point runs ───────────────────────────────────────
+;;
+;; John's shared-runtime ruling (toby/coordinator-updates 6279f59c, 2026-11-29 6:24 PM ET): a runtime's
+;; FULL reach is mapped and recorded as its ceiling — mapped, not narrowed — and what must fit is
+;; reach ∩ spawn grant ⊆ the declared needs. Here the leg's reach is its proven import set (the
+;; Layer-2 capability map; an unmapped import refuses: no map on file = fail), the spawn grant is
+;; caps.edn ∩ local policy, and an instantiation whose reach exceeds that grant is refused, the error
+;; naming every extra capability, each import reaching it, and the leg's digest. A refused leg is RED
+;; until a spawn grant exists that admits it; nothing is narrowed silently.
 
-(defn instantiate!
-  "Instantiate leg of the jar in-guest under its caps.edn grant. opts: :policy (local narrowing set),
-   :request (extra capability names the instantiation attempt asks for), :clock/:random/:env/:args (host
-   values for the carriers). Refusals, each naming the capability:
-     :invs-runner/refused — check-world! (Phase 1) refused the need against the bound grant roots
-                            (:via :check-world!, its message and ex-data kept), or the manifest gate found
-                            a need outside the grant that no Roots field separates (:via :manifest).
-     plus prove-module!'s unknown-import refusal and :invs-runner/no-manifest-leg.
-   Returns the instance map; *roots* is left bound to the instance's roots (host layer at instance start)."
-  ([jar-bytes leg] (instantiate! jar-bytes leg {}))
+(defn- extras-by-import
+  "{capability [\"module/name\" …]} for the capabilities in `outside`, from prove-module's rows"
+  [rows outside]
+  (reduce (fn [acc r]
+            (reduce (fn [a c]
+                      (if (contains? outside c)
+                        (assoc a c (conj (or (get a c) []) (str (:module r) "/" (:name r))))
+                        a))
+                    acc (:caps r)))
+          {} rows))
+
+(defn admit
+  "The grant check shared by the in-VS and the wasmtime execution points. -> {:label :leg :bytes
+   :digest :reach (the leg's full mapped reach, its ceiling) :grant (spawn grant = caps.edn ∩ policy)
+   :need (reach ∪ requested) :roots (Phase 1 Roots for the grant, masked; NOT bound)}. Refusals, each
+   naming the capability (first in registry order) and carrying :extras {cap [imports]} and :digest:
+     :invs-runner/refused :via :check-world! — Phase 1's check-world! (explicit-grant arity) refused
+                                               the need against the grant's Roots; its ex-data kept
+     :invs-runner/refused :via :manifest     — a need no Roots field separates is outside the grant
+   plus prove-module!'s unknown-import refusal, :invs-runner/no-leg and :invs-runner/no-manifest-leg."
+  ([jar-bytes leg] (admit jar-bytes leg {}))
   ([jar-bytes leg opts]
    (let [{:keys [manifest label legs]} (open-jar jar-bytes)
          bs (get legs leg)]
      (when (nil? bs)
        (fail :invs-runner/no-leg (str "instantiation refused: " label " jar carries no " leg " leg")
              {:label label :leg leg :legs (vec (sort (keys legs)))}))
-     (let [grant (manifest-grant manifest leg (:policy opts))
-           proven (:proven (proof/prove-module! bs))
-           need (into proven (or (:request opts) #{}))
+     (let [digest (sha/hex bs)
+           grant (manifest-grant manifest leg (:policy opts))
+           pm (proof/prove-module! bs)
+           reach (:proven pm)
+           need (into reach (or (:request opts) #{}))
            outside (into (sorted-set) (remove grant need))
+           extras (extras-by-import (:imports pm) outside)
            r (mask-roots (roots/roots-from-grant (roots-grant grant opts) :wasi) grant)
-           prev cap/*roots*]
-       (roots/bind-roots! r)
-       (let [cw (try (roots/check-world! (into #{} (filter roots-representable need))) nil
-                     (catch :default e e))]
-         (cond
-           (some? cw)
-           (let [d (ex-data cw)]
-             (roots/bind-roots! prev)
-             (fail :invs-runner/refused
-                   (str "instantiation refused: " label " leg " leg " — " (ex-message cw)
-                        " (not in META-INF/vs/caps.edn grant)")
-                   {:via :check-world! :capability (:capability d) :code (:code d)
-                    :check-world d :label label :leg leg :outside outside :grant grant}))
+           base {:label label :leg leg :digest digest :outside outside :extras extras
+                 :grant grant :reach reach}
+           cw (try (roots/check-world! (into #{} (filter roots-representable need)) r #{}) nil
+                   (catch :default e e))]
+       (cond
+         (some? cw)
+         (let [d (ex-data cw)]
+           (fail :invs-runner/refused
+                 (str "instantiation refused: " label " leg " leg " (sha256 " digest ") — " (ex-message cw)
+                      " (not in META-INF/vs/caps.edn grant; extras " (pr-str extras) ")")
+                 (assoc base :via :check-world! :capability (:capability d) :code (:code d)
+                        :check-world (dissoc d :grant))))
 
-           (seq outside)
-           (do
-             (roots/bind-roots! prev)
-             (fail :invs-runner/refused
-                   (str "instantiation refused: " label " leg " leg " needs " (first outside)
-                        " — not in META-INF/vs/caps.edn grant")
-                   {:via :manifest :capability (first outside) :code "missing-grant"
-                    :label label :leg leg :outside outside :grant grant}))
+         (seq outside)
+         (fail :invs-runner/refused
+               (str "instantiation refused: " label " leg " leg " (sha256 " digest ") needs " (first outside)
+                    " — not in META-INF/vs/caps.edn grant (extras " (pr-str extras) ")")
+               (assoc base :via :manifest :capability (first outside) :code "missing-grant"))
 
-           :else
-           {:label label :leg leg :engine :vs-interp-standin
-            :grant grant :need need :roots r
-            :module (wasm/parse bs) :out (atom "")}))))))
+         :else
+         (assoc base :bytes bs :need need :roots r))))))
+
+;; ── execution point 3: in-VS (in-guest) ─────────────────────────────────────────────────────────────
+
+(defn instantiate!
+  "Instantiate leg of the jar in-guest under its caps.edn grant (admit, then bind the Roots: the host
+   layer at instance start). opts as admit, plus :clock/:random/:env/:args host values for carriers."
+  ([jar-bytes leg] (instantiate! jar-bytes leg {}))
+  ([jar-bytes leg opts]
+   (let [a (admit jar-bytes leg opts)
+         m (wasm/parse (:bytes a))]
+     (roots/bind-roots! (:roots a))
+     (assoc a :engine :vs-interp-standin :module m :mem (atom nil) :out (atom "")))))
+
+;; ── execution point 2: wasmtime ─────────────────────────────────────────────────────────────────────
+
+(defn wasmtime-flags
+  "the wasmtime 45 CLI WASI flags that grant exactly the families of `grant` to a preview1 core module:
+   everything the grant does not name is switched off (network, sockets, name lookup, http, keyvalue,
+   inherited env and stdio); a preopen (host dir `preopen`, default the cwd, as guest /) is passed only when the filesystem is
+   granted. Ordered, so the argv is a stable value."
+  [grant preopen]
+  (let [yn (fn [b] (if b "y" "n"))
+        has (fn [cs] (boolean (any-of? grant cs)))]
+    (vec (concat
+          ["-S" "cli=y"
+           "-S" (str "inherit-network=" (yn (has ["wasi:sockets/network" "wasi:sockets/instance-network"])))
+           "-S" (str "tcp=" (yn (has ["wasi:sockets/tcp" "wasi:sockets/tcp-create-socket"])))
+           "-S" (str "udp=" (yn (has ["wasi:sockets/udp" "wasi:sockets/udp-create-socket"])))
+           "-S" (str "allow-ip-name-lookup=" (yn (has ["wasi:sockets/ip-name-lookup"])))
+           "-S" (str "http=" (yn (has ["wasi:http/outgoing-handler" "wasi:http/types"])))
+           "-S" (str "keyvalue=" (yn (has ["wasi:keyvalue/store"])))
+           "-S" "inherit-env=n"
+           "-S" (str "inherit-stdin=" (yn (has ["wasi:cli/stdin"])))
+           "-S" (str "inherit-stdout=" (yn (has ["wasi:cli/stdout"])))
+           "-S" (str "inherit-stderr=" (yn (has ["wasi:cli/stderr"])))]
+          (if (has ["wasi:filesystem/preopens"]) ["--dir" (str (or preopen ".") "::/")] [])))))
+
+(defn wasmtime-plan
+  "Execution point 2: the same admission, then the wasmtime invocation that runs the jar's leg with the
+   caps.edn grant enforced as wasmtime's own WASI configuration. -> admit's map plus :argv
+   [\"wasmtime\" \"run\" flags… leg-path] and :leg-path. The leg file holds exactly the jar's leg bytes
+   (:digest); a refused leg gets no argv — wasmtime is never started for it."
+  ([jar-bytes leg leg-path] (wasmtime-plan jar-bytes leg leg-path {}))
+  ([jar-bytes leg leg-path opts]
+   (let [a (admit jar-bytes leg opts)]
+     (assoc (dissoc a :roots) :leg-path leg-path
+            :argv (vec (concat ["wasmtime" "run"] (wasmtime-flags (:grant a) (:preopen opts)) [leg-path]))))))
 
 ;; ── the stand-in engine (pure-VS MVP i32 slice) ──────────────────────────────────────────────────────
 
@@ -176,6 +248,8 @@
         {:opcode op :at at}))
 
 (defn- wrap32 [v] (bit-and v 4294967295))
+
+(defn- u32 [v] (let [n (bit-and v 4294967295)] (if (neg? n) (+ n 4294967296) n)))
 
 (defn- type-shape
   "function f's [nparams nresults]"
@@ -194,33 +268,104 @@
     [(strip-version (subs s (first (:module imp)) (second (:module imp))))
      (subs s (first (:name imp)) (second (:name imp)))]))
 
+;; linear memory: one int array, a byte a slot, sized from the memory section's minimum; the active
+;; data segments (flag 0, an i32.const offset) are copied in at first use
+
+(defn- memory-pages [m]
+  (let [sec (wasm/section m 5) s (:bytes m)]
+    (if (and sec (> (wasm/uleb s (first sec)) 0))
+      (let [p (wasm/leb-end s (first sec))] (wasm/uleb s (+ p 1)))
+      0)))
+
+(defn- init-memory! [inst]
+  (let [m (:module inst) s (:bytes m)
+        mem (int-array (* 65536 (memory-pages m)))
+        sec (wasm/section m 11)]
+    (when sec
+      (loop [i 0 p (wasm/leb-end s (first sec))]
+        (when (< i (wasm/uleb s (first sec)))
+          (let [fl (wasm/uleb s p)
+                p (wasm/leb-end s p)]
+            (when-not (and (= fl 0) (= (.charCodeAt s p) 0x41))
+              (fail :invs-runner/unsupported-op "vs-interp-standin: only active i32.const data segments"
+                    {:at p}))
+            (let [off (wasm/sleb s (+ p 1))
+                  p (+ (wasm/leb-end s (+ p 1)) 1)
+                  n (wasm/uleb s p)
+                  p (wasm/leb-end s p)]
+              (dotimes [k n] (aset mem (+ off k) (.charCodeAt s (+ p k))))
+              (recur (inc i) (+ p n)))))))
+    (reset! (:mem inst) mem)
+    mem))
+
+(defn- mem-of [inst] (or @(:mem inst) (init-memory! inst)))
+
+(defn- load32 [mem a]
+  (wrap32 (+ (aget mem a) (* 256 (aget mem (+ a 1))) (* 65536 (aget mem (+ a 2)))
+             (* 16777216 (aget mem (+ a 3))))))
+
+(defn- store32! [mem a v]
+  (let [v (u32 v)]
+    (aset mem a (rem v 256)) (aset mem (+ a 1) (rem (quot v 256) 256))
+    (aset mem (+ a 2) (rem (quot v 65536) 256)) (aset mem (+ a 3) (quot v 16777216))))
+
+(defn- mem-text [mem a n]
+  (apply str (map (fn [k] (b/byte-str (aget mem (+ a k)))) (range n))))
+
 (def ^:private import-field
   {"wasi:clocks/wall-clock" :wall-clock
    "wasi:clocks/monotonic-clock" :mono-clock
    "wasi:cli/stdout" :stdout
    "wasi:cli/stderr" :stderr})
 
+(defn- write-out! [inst field t]
+  (let [carrier (get (:roots inst) field)]
+    (when (nil? carrier)
+      (fail :invs-runner/refused
+            (str "call refused: wasi:cli/" (name field) " is not granted to this instance")
+            {:via :call :capability (str "wasi:cli/" (name field)) :code "missing-grant"}))
+    (cap/blocking-write-and-flush carrier t)
+    (when (= field :stdout) (swap! (:out inst) (fn [o] (str o t))))))
+
+(defn- preview1-call
+  "wasi_snapshot_preview1 imports the stand-in serves: fd_write to fd 1/2 (iovecs in linear memory,
+   nwritten stored back, errno 0; any other fd errno 8 EBADF). Others refuse by name."
+  [inst fname args]
+  (if (= fname "fd_write")
+    (let [[fd iovs n nw] args
+          mem (mem-of inst)]
+      (if (or (= fd 1) (= fd 2))
+        (let [t (apply str (map (fn [i] (let [a (+ iovs (* 8 i))]
+                                          (mem-text mem (load32 mem a) (load32 mem (+ a 4)))))
+                                (range n)))]
+          (write-out! inst (if (= fd 1) :stdout :stderr) t)
+          (store32! mem nw (count t))
+          [0])
+        [8]))
+    (fail :invs-runner/no-host-binding
+          (str "vs-interp-standin: no stand-in binding for wasi_snapshot_preview1 " fname)
+          {:capability "wasi_snapshot_preview1" :name fname})))
+
 (defn- host-call
   "serve import f from the instance's Roots carriers"
   [inst f args]
-  (let [[iface fname] (import-names (:module inst) f)
-        field (get import-field iface)
-        carrier (when field (get (:roots inst) field))]
-    (when (nil? field)
-      (fail :invs-runner/no-host-binding
-            (str "vs-interp-standin: no stand-in binding for " iface " " fname)
-            {:capability iface :name fname}))
-    (when (nil? carrier)
-      (fail :invs-runner/refused
-            (str "call refused: " iface " is not granted to this instance")
-            {:via :call :capability iface :code "missing-grant"}))
-    (cond
-      (= field :wall-clock) [(wrap32 (cap/now carrier))]
-      (= field :mono-clock) [(wrap32 (cap/monotonic-now carrier))]
-      :else (let [t (str (first args))]
-              (cap/blocking-write-and-flush carrier t)
-              (when (= field :stdout) (swap! (:out inst) (fn [o] (str o t))))
-              []))))
+  (let [[iface fname] (import-names (:module inst) f)]
+    (if (= iface "wasi_snapshot_preview1")
+      (preview1-call inst fname args)
+      (let [field (get import-field iface)
+            carrier (when field (get (:roots inst) field))]
+        (when (nil? field)
+          (fail :invs-runner/no-host-binding
+                (str "vs-interp-standin: no stand-in binding for " iface " " fname)
+                {:capability iface :name fname}))
+        (when (nil? carrier)
+          (fail :invs-runner/refused
+                (str "call refused: " iface " is not granted to this instance")
+                {:via :call :capability iface :code "missing-grant"}))
+        (cond
+          (= field :wall-clock) [(wrap32 (cap/now carrier))]
+          (= field :mono-clock) [(wrap32 (cap/monotonic-now carrier))]
+          :else (do (write-out! inst field (str (first args))) []))))))
 
 (declare invoke)
 
@@ -236,6 +381,10 @@
 
 (defn- pop-n [stack n]
   [(subvec stack 0 (- (count stack) n)) (subvec stack (- (count stack) n))])
+
+(defn- memarg-end [s q] (wasm/leb-end s (wasm/leb-end s q)))
+
+(defn- memarg-offset [s q] (wasm/uleb s (wasm/leb-end s q)))
 
 (defn- exec
   "run defined function f with args; returns its result vector"
@@ -255,9 +404,24 @@
           (= op 0x20) (recur (wasm/leb-end s q) (conj stack (nth locals (wasm/uleb s q))) locals)
           (= op 0x21) (recur (wasm/leb-end s q) (pop stack) (assoc locals (wasm/uleb s q) (peek stack)))
           (= op 0x22) (recur (wasm/leb-end s q) stack (assoc locals (wasm/uleb s q) (peek stack)))
-          (or (= op 0x6a) (= op 0x6b) (= op 0x6c))
+          (or (= op 0x6a) (= op 0x6b) (= op 0x6c) (= op 0x6e) (= op 0x70))
           (let [b (peek stack) st (pop stack) a (peek st) st (pop st)]
-            (recur q (conj st (wrap32 (cond (= op 0x6a) (+ a b) (= op 0x6b) (- a b) :else (* a b)))) locals))
+            (when (and (or (= op 0x6e) (= op 0x70)) (= b 0))
+              (fail :invs-runner/trap "vs-interp-standin: integer divide by zero" {:at pc}))
+            (recur q (conj st (wrap32 (cond (= op 0x6a) (+ a b) (= op 0x6b) (- a b) (= op 0x6c) (* a b)
+                                            (= op 0x6e) (quot (u32 a) (u32 b))
+                                            :else (rem (u32 a) (u32 b)))))
+                   locals))
+          (= op 0x28)                                     ;; i32.load
+          (let [a (+ (u32 (peek stack)) (memarg-offset s q))]
+            (recur (memarg-end s q) (conj (pop stack) (load32 (mem-of inst) a)) locals))
+          (= op 0x2d)                                     ;; i32.load8_u
+          (let [a (+ (u32 (peek stack)) (memarg-offset s q))]
+            (recur (memarg-end s q) (conj (pop stack) (aget (mem-of inst) a)) locals))
+          (or (= op 0x36) (= op 0x3a))                    ;; i32.store / i32.store8
+          (let [v (peek stack) st (pop stack) a (+ (u32 (peek st)) (memarg-offset s q))]
+            (if (= op 0x36) (store32! (mem-of inst) a v) (aset (mem-of inst) a (rem (u32 v) 256)))
+            (recur (memarg-end s q) (pop st) locals))
           (= op 0x10)
           (let [g (wasm/uleb s q)
                 [np _] (type-shape m g)
