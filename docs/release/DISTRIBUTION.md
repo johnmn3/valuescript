@@ -56,7 +56,7 @@ Startup is the whole process, from spawn to exit. Every run printed `hello from 
 4. Build the native front and its tools. A fresh checkout has no `out/` directory, so make it first: `mkdir -p spike/chicory-selfhost/aot/out && cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build`.
    This takes about 13 s. The Endive jar is fetched once and checked against its pin.
 
-Without `out/vs`, `bin/vs` falls back to the wasmtime leg, which has no `dist` verb. Walkthrough 1 (11:52 ET, `walk-1-failed.log`) found this: the `cc` step had no `out/`, and every `vs dist` then said `unknown verb 'dist'`.
+Without `out/vs`, `bin/vs` falls back to the wasmtime leg, which has no `dist` verb. Walkthrough 1 (11:52 ET, `walk-1-failed.txt`) found this: the `cc` step had no `out/`, and every `vs dist` then said `unknown verb 'dist'`.
 
 The first `vs` builds its front from the committed seed, and the first compile builds the builder's native object.
 Both are cache hits afterwards.
@@ -82,7 +82,7 @@ Both are cache hits afterwards.
 
 * **Walkthrough 1** (11:52 ET, @5f011b698d): the native build had no `out/`. Fixed in 912e5f5f95.
 * **Walkthrough 2** (11:53–12:04 ET, @912e5f5f95): fresh worktree `/workspace/r4-walk`, fresh `XDG_CACHE_HOME`.
-  Receipts: `walk-2-front-seed.log` and `walk-2-front-build.log`.
+  Receipts: `walk-2-front-seed.txt` and `walk-2-front-build.txt`.
   * The native build passed in 22 s.
   * `vs dist static` exited 75. The first `vs` rebuilds the front from the committed seed, and the seed's compile
     died with `cannot write …/vs-tools/attach-sourcemap-….wasm`.
