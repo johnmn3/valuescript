@@ -908,8 +908,8 @@
         fnm (str (.slice f 0 (- (.-length f) 5)) ".names") tnm (str (.slice t 0 (- (.-length t) 5)) ".names")]
     (if (and (fs/file? f) (fs/file? (str f ".tcb.json")))
       (when-not (= f t)
-        (when (fs/rename f t) (fs/rename (str f ".tcb.json") (str t ".tcb.json")))
-        (if (fs/file? fnm) (fs/rename fnm tnm) (fs/unlink tnm)))
+        (when (fs/move-file f t) (fs/move-file (str f ".tcb.json") (str t ".tcb.json")))
+        (if (fs/file? fnm) (fs/move-file fnm tnm) (fs/unlink tnm)))
       (do (fs/unlink t) (fs/unlink (str t ".tcb.json")) (fs/unlink tnm)))))
 
 ;; ── the toolchain's programs (vs_tool) and the source map (attach_begin / attach_end) ────────────────────────────────
@@ -1438,11 +1438,14 @@
                  (:vsroot ctx) (session-image-box ctx)))
 
 (defn session-image-id
-  "_session_image_id (scripts/mesh-fast): the session image's identity in a compile-cache key — image:<path>,
-   landed:<sha16>, or dev:<artifact sha16>-<records tree id16>."
+  "_session_image_id (scripts/mesh-fast): the session image's identity in a compile-cache key — image:<path>:<sha16>,
+   landed:<sha16>, or dev:<artifact sha16>-<records tree id16>. THE IMAGE BY ITS BYTES (2026-11-30): a named image
+   (VS_CLI_SESSION_IMAGE) carries its content's sha16 beside its path — named by path alone, an image linked again at
+   that path kept its key (the run cache's stats do not list the image), the hazard Perf-C measured on the bash fast
+   path (PERF-SCOREBOARD.md §8, 2026-11-30 3:24–3:28 AM ET: the standing module answered another image's run)."
   [ctx]
   (if-let [v (env ctx "VS_CLI_SESSION_IMAGE")]
-    (str "image:" v)
+    (str "image:" v ":" (.slice (file-sha ctx v) 0 16))
     (let [d (landed-image ctx)]
       (if d
         (str "landed:" (.slice (file-sha ctx d) 0 16))
@@ -1620,8 +1623,8 @@
                                  (not (attach-sourcemap ctx lk stem src pre nil)) 1
                                  :else 0)))]
           (when (and (= rc 0) (fs/file? (str lk "/" stem ".wasm")))
-            (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
-            (fs/rename (str lk "/" stem ".wasm") (str dir "/" stem ".wasm")))
+            (when (fs/file? (str lk "/" stem ".names")) (fs/move-file (str lk "/" stem ".names") (str dir "/" stem ".names")))
+            (fs/move-file (str lk "/" stem ".wasm") (str dir "/" stem ".wasm")))
           ;; THE MESH LINK's outputs (VS_LINK_MESH=1: link-stream's mesh-link!) travel with the module, as the bash's
           ;; compile_session ends (`mesh_move`); without it a session-compiled program's threads module was removed with
           ;; the scratch dir
@@ -1779,9 +1782,9 @@
                   (do (cleanup) (die (str "compile: the stream's link wrote no program " stem ".wasm — this artifact's pairlink has no `program` flavor") 65))
                   (not (attach-sourcemap ctx lk stem file pre fb)) (do (cleanup) 1)
                   :else
-                  (do (when-not (fs/rename (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
+                  (do (when-not (fs/move-file (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
                         (die (str "compile: cannot write " dir "/" stem ".wasm") 1))
-                      (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
+                      (when (fs/file? (str lk "/" stem ".names")) (fs/move-file (str lk "/" stem ".names") (str dir "/" stem ".names")))
                       (mesh-move (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
                       (cleanup)
                       0)))))))))
@@ -2040,9 +2043,9 @@
           (not (fs/file? produced))
           (do (fs/rm-rf tmp) (die (str "compile: the artifact completed (rc 0) but wrote no " stem ".wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact") 65))
           :else
-          (do (when-not (fs/rename produced dest) (fs/rm-rf tmp) (die (str "compile: cannot write " dest) 1))
+          (do (when-not (fs/move-file produced dest) (fs/rm-rf tmp) (die (str "compile: cannot write " dest) 1))
               (when (fs/file? (str tmp "/" stem ".names"))
-                (when-not (fs/rename (str tmp "/" stem ".names") names) (fs/rm-rf tmp) (die (str "compile: cannot write " names) 1)))
+                (when-not (fs/move-file (str tmp "/" stem ".names") names) (fs/rm-rf tmp) (die (str "compile: cannot write " names) 1)))
               (mesh-move produced dest)   ; THE MESH LINK's outputs (VS_LINK_MESH=1), when the link wrote them
               (fs/rm-rf tmp)
               (cond

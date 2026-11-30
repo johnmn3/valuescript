@@ -184,8 +184,22 @@
                base)]
     (= saved want)))
 
-(defn- run-fast-key [ctx abs]
-  (str (str/replace (:vsroot ctx) #"/" "%") "@@" (str/replace abs #"/" "%")))
+;; THE KEY NAMES THE BUILDER (2026-11-30): an entry is the tree, the program, the builder's digest (sha16 of its bytes)
+;; and, when VS_CLI_SESSION_IMAGE names the image THE SESSION compiles in, that image's digest. Two builders (or two
+;; images) of one tree and program are two entries, so an A/B run alternating between them is never served the other's
+;; module and keeps both warm. The digests are b/file-sha's, kept by stat signature (THE DIGEST KEPT): a warm lookup
+;; stats the builder and reads one small file, it does not hash 19 MB. The implicit images (landed beside the pair, or
+;; this box's dev image) are named by the builder's digest already, and the `session-image=` switch carries the rest.
+;; MEASURED before (PERF-SCOREBOARD.md §8, Perf-C 2026-11-30 3:24–3:28 AM ET): scripts/mesh-fast's run cache, keyed by
+;; tree and program, served the first compile to every later run that named another builder (VALUESCRIPT_PATH) or
+;; session image (VS_CLI_SESSION_IMAGE): runs meant for a probe pair measured the shipped pair's module.
+(defn run-cache-key
+  "The run cache's entry name for the program at `abs` (vs/run-fast and vs/run-mesh): the tree, the program, `b` and
+   the builder's sha16, and `s` and the named session image's sha16 when VS_CLI_SESSION_IMAGE is set."
+  [ctx abs]
+  (str (str/replace (:vsroot ctx) #"/" "%") "@@" (str/replace abs #"/" "%")
+       "@@b" (.slice (b/file-sha ctx (b/artifact ctx)) 0 16)
+       (when-let [img (env ctx "VS_CLI_SESSION_IMAGE")] (str "@@s" (.slice (b/file-sha ctx img) 0 16)))))
 
 ;; the native loader is in the stats beside the builder: it runs the builder's link, so what an entry holds — a threads
 ;; module, or a refusal — is its answer too. MEASURED (2026-11-27): the loader without fd_pwrite refused every mesh link,
@@ -237,7 +251,7 @@
 
 (defn- run-fast-hit [ctx abs]
   (when (run-cache-on? ctx)
-    (let [d (str (b/cache-home ctx) "/vs/run-fast/" (run-fast-key ctx abs))]
+    (let [d (str (b/cache-home ctx) "/vs/run-fast/" (run-cache-key ctx abs))]
       (when (and (fs/file? (str d "/out.wasm"))
                  (when-let [sw (fs/read-text (str d "/switches"))]
                    (run-switches-match? ctx sw ""))
@@ -248,7 +262,7 @@
 (defn- run-fast-put! [ctx abs module names unres]
   (when (and (run-cache-on? ctx) (fs/file? module))
     (let [root (str (b/cache-home ctx) "/vs/run-fast")
-          k (run-fast-key ctx abs)
+          k (run-cache-key ctx abs)
           tmp (str root "/.tmp." k "." (fs/unique))
           dst (str root "/" k)
           [ps ss] (run-paths-stats ctx abs)
@@ -663,9 +677,9 @@
 (defn- run-mesh-cache-on? [ctx]
   (and (run-cache-on? ctx) (not= "0" (env ctx "VS_MESH_RUN_CACHE"))))
 
-(defn- run-mesh-hit [ctx abs mlink host]
+(defn run-mesh-hit [ctx abs mlink host]
   (when (and (run-mesh-cache-on? ctx) (= mlink "1"))
-    (let [d (str (b/cache-home ctx) "/vs/run-mesh/" (run-fast-key ctx abs))
+    (let [d (str (b/cache-home ctx) "/vs/run-mesh/" (run-cache-key ctx abs))
           tw (str d "/prog.threads.wasm")]
       (when (and (fs/file? tw)
                  (fs/file? (str tw ".tcb.json"))
@@ -674,10 +688,10 @@
                  (run-stats-hit? d))
         {:tw tw :tn (str d "/prog.threads.names")}))))
 
-(defn- run-mesh-put! [ctx abs mlink host tw tn]
+(defn run-mesh-put! [ctx abs mlink host tw tn]
   (when (and (run-mesh-cache-on? ctx) (= mlink "1") (fs/file? tw) (fs/file? (str tw ".tcb.json")))
     (let [root (str (b/cache-home ctx) "/vs/run-mesh")
-          k (run-fast-key ctx abs)
+          k (run-cache-key ctx abs)
           tmp (str root "/.tmp." k "." (fs/unique))
           dst (str root "/" k)
           [ps ss] (run-paths-stats ctx abs)

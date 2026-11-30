@@ -1,0 +1,27 @@
+== PROFILE (fix 3), 10:06:41 ET,  10:06:41 up 2 days,  8:54,  0 users,  load average: 16.21, 29.93, 27.63
+   F1 = this tree's front (run.vs with @@b); F2 = /workspace/frc-tree2's front (integration 3bfc095ecd = this tree without this branch's changes); same vs/vs-aot/vs-embed-native binaries, same cache
+  r1 F1 front: 579 503 551 481 614 (median 551)   F2 front: 499 526 538 529 532 (median 529)
+  r1 F1 entry alone: 173 174 138 133 152 (median 152)   F2 entry alone: 231 137 133 134 149 (median 137)
+  r2 F1 front: 562 492 528 493 509 (median 509)   F2 front: 468 485 496 459 531 (median 485)
+  r2 F1 entry alone: 147 152 199 156 151 (median 152)   F2 entry alone: 128 123 166 209 154 (median 154)
+  r3 F1 front: 488 457 489 477 482 (median 482)   F2 front: 546 478 610 463 457 (median 478)
+  r3 F1 entry alone: 142 138 142 141 121 (median 141)   F2 entry alone: 133 135 166 151 194 (median 151)
+  load times (VS_LOAD_TIMES=1, the front process: dlopen / init / run incl. the child):
+   F1: vs-load: dlopen 0.4 ms, init 0.6 ms, run 524.7 ms   F2: vs-load: dlopen 0.4 ms, init 0.6 ms, run 562.7 ms
+   F1: vs-load: dlopen 0.5 ms, init 0.8 ms, run 468.8 ms   F2: vs-load: dlopen 0.3 ms, init 0.6 ms, run 431.7 ms
+   F1: vs-load: dlopen 0.5 ms, init 0.6 ms, run 475.9 ms   F2: vs-load: dlopen 0.4 ms, init 0.6 ms, run 482.1 ms
+  entry sizes: F1 3090782 B, F2 3090786 B; paths F1 6, F2 6
+== front startup alone (vs --version, VS_FRONT named: no manifest), interleaved 3x5, 10:07:33 ET  10:07:33 up 2 days,  8:55,  0 users,  load average: 14.26, 27.29, 26.85
+  r1 F1: 288 282 283 278 304
+  r1 F2: 277 275 298 292 283
+  r1 OLD: 42596 221 191 184 186
+  r2 F1: 304 344 482 436 418
+  r2 F2: 427 348 283 275 303
+  r2 OLD: 172 181 166 172 247
+  r3 F1: 283 279 284 387 374
+  r3 F2: 281 264 275 288 334
+  r3 OLD: 167 167 214 198 308
+  F1 median 304 ms
+  F2 median 283 ms
+  OLD median 186 ms
+  F1 = this tree's front 6971926 B; F2 = frc-tree2 (integration) 6967180 B; OLD = the shared ~/.cache/vs/aot/front (1brc-z sources) 5841187 B
