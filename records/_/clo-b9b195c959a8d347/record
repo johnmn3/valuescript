@@ -1,0 +1,26 @@
+vs-record 1
+name clo-b9b195c959a8d347
+source vendor/eve/src/eve/atom.cljc
+span sha256:cd1d1f41f7a2b5433ab9e21635f406ba9cde368a25c5f590cec121e3cbb4c740 1181
+module clo-b9b195c959a8d347 clo-b9b195c959a8d347.wasm sha256:db061fc65658dd8015d7cf19cfe2bb0706f013250f52bc4d85316a23d5f4a370 3157 kind=1 cid=clo-b9b195c959a8d347 capc=2 argc=1 arity=67
+leaf clo-b9b195c959a8d347 0 "\x02:mask"
+leaf clo-b9b195c959a8d347 1 "get"
+leaf clo-b9b195c959a8d347 2 "vs.core/num-bnot"
+leaf clo-b9b195c959a8d347 3 "seq?"
+leaf clo-b9b195c959a8d347 4 "seq-to-map-for-destructuring"
+leaf clo-b9b195c959a8d347 5 "\x02:n"
+leaf clo-b9b195c959a8d347 6 "\x02:s"
+leaf clo-b9b195c959a8d347 7 "eve.jlog/STATE_BASE"
+leaf clo-b9b195c959a8d347 8 "lookup-value"
+leaf clo-b9b195c959a8d347 9 "vs.core/num-mul"
+leaf clo-b9b195c959a8d347 10 "vs.core/rt-lng-bits"
+leaf clo-b9b195c959a8d347 11 "vs.core/num-add"
+leaf clo-b9b195c959a8d347 12 "vs.core/num-inc"
+leaf clo-b9b195c959a8d347 13 "\x02:r"
+leaf clo-b9b195c959a8d347 14 "eve.jlog/OWNER_SEALING"
+leaf clo-b9b195c959a8d347 15 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf clo-b9b195c959a8d347 16 "vs.core/rt-ptab-fn"
+leaf clo-b9b195c959a8d347 17 "apply"
+leaf clo-b9b195c959a8d347 18 "=="
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-8ae7383e0d69925f
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-8ae7383e0d69925f clo-8ae7383e0d69925f.wasm sha256:3cfe58a69f1a10f450e4cc42d6e127fc601112fc4ddff3c82a823dc374d927dd 470 kind=1 cid=clo-8ae7383e0d69925f capc=0 argc=1 arity=65
+leaf clo-8ae7383e0d69925f 0 "\x02:sio"
+leaf clo-8ae7383e0d69925f 1 "vs.core/prog-h-raw-get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

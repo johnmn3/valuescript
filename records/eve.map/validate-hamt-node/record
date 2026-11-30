@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/validate-hamt-node
 source vendor/eve/src/eve/map.cljc
 span sha256:8d5d762aa6cc945e9ddd34f51c110c328a2bba6a40cdcf3807a7bd99329bd354 1537
-module meta meta.wasm sha256:e910e8a933af7fe0dfaa3ad33fd82153b542cddb07b6e98ec06d9ab1f034b399 870 kind=0
-module fn fn.wasm sha256:183f9a9f0cc11073e0f5f77e90212a5d0f22a402ad16b2ea8a3c739512c07f0a 11924 kind=1 arity=69
+module meta meta.wasm sha256:027f40aa387726297bcf192b699745412b68791c44affee8d9e23a1721342254 948 kind=0
+module fn fn.wasm sha256:f3f5e96d52bcb5b9c22a02c807b442ad3295481d4e9eb61a95ca57daf172e5f8 12931 kind=1 arity=69
 leaf meta 0 "eve.map/validate-hamt-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,35 +49,36 @@ leaf fn 20 " already visited"
 leaf fn 21 "vs.core/num-not-equals"
 leaf fn 22 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 23 "vs.core/num-bnot"
-leaf fn 24 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 25 "invalid class-idx="
-leaf fn 26 "vs.core/rt-lng-bits"
-leaf fn 27 " (expected 0-5)"
-leaf fn 28 "negative block-idx="
-leaf fn 29 "suspiciously large block-idx="
-leaf fn 30 "invalid offset "
-leaf fn 31 ": "
-leaf fn 32 "vreset!"
-leaf fn 33 "number?"
-leaf fn 34 "vs.core/num-mul"
-leaf fn 35 "vs.core/num-add"
-leaf fn 36 "mmap/u8"
-leaf fn 37 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 38 "vs.core/num-int"
-leaf fn 39 "vs.core/num-equals"
-leaf fn 40 "mmap/load-i32"
-leaf fn 41 "mmap/i32"
-leaf fn 42 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 43 "vs.core/num-long"
-leaf fn 44 "vs.core/num-sub"
-leaf fn 45 "vs.core/num-ulong"
-leaf fn 46 "clo-6c2dc4e4139d189d"
-leaf fn 47 "range"
-leaf fn 48 "mapv"
-leaf fn 49 "invalid node type "
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-ulong"
+leaf fn 26 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 27 "vs.core/num-lt"
+leaf fn 28 "invalid class-idx="
+leaf fn 29 " (expected 0-5)"
+leaf fn 30 "negative block-idx="
+leaf fn 31 "suspiciously large block-idx="
+leaf fn 32 "invalid offset "
+leaf fn 33 ": "
+leaf fn 34 "vreset!"
+leaf fn 35 "number?"
+leaf fn 36 "vs.core/num-mul"
+leaf fn 37 "vs.core/num-add"
+leaf fn 38 "mmap/u8"
+leaf fn 39 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 40 "vs.core/num-int"
+leaf fn 41 "vs.core/num-equals"
+leaf fn 42 "mmap/load-i32"
+leaf fn 43 "mmap/i32"
+leaf fn 44 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 45 "vs.core/num-long"
+leaf fn 46 "vs.core/num-sub"
+leaf fn 47 "clo-6c2dc4e4139d189d"
+leaf fn 48 "range"
+leaf fn 49 "mapv"
+leaf fn 50 "invalid node type "
 inline eve.hamt-util/popcount32
 inline eve.map/validate-slab-offset
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

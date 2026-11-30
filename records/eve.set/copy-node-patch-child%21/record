@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/copy-node-patch-child!
 source vendor/eve/src/eve/set.cljc
 span sha256:5efc0a1e30654ff48465a960517aea320f7b2f6d06e3a63f3608854c20d6ddc5 335
-module meta meta.wasm sha256:cee957adbcd38b60d8e7bfdc22bff839212febef8c166f0764abc4b46780f2a4 837 kind=0
-module fn fn.wasm sha256:546cdec69d81ac4f8de9af05b51afe19b0ff22f100315e689f44b4948af4a07b 8863 kind=1 arity=70
+module meta meta.wasm sha256:fad0c5520160b02235124f584779a64195370e8c7ab579b7bc18b51397af2847 915 kind=0
+module fn fn.wasm sha256:27845360ae96acc544838da06592bd26bc8fd82fb49fc4352e3d80a88a1de4d2 9138 kind=1 arity=70
 leaf meta 0 "eve.set/copy-node-patch-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,5 +47,5 @@ leaf fn 19 "vs.core/num-uint"
 inline eve.slab-io/alloc!
 inline eve.slab-io/copy-block!
 inline eve.slab-io/write-i32!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.chunk/__form20
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c999931ea46e15291c981de89969129911e7b0851f5b56ea80bec657fec333fa 267
+module meta meta.wasm sha256:33fbc5e97395b995f7ccf4524cc9dbc63f8e7dc6d0fc8b02d28e91fa7168a472 884 kind=0
+leaf meta 0 "eve.flat.chunk/i64-delta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01i64-delta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A narrowed cell's stored delta, v - base."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x01base"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

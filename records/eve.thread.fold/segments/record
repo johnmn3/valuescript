@@ -1,0 +1,26 @@
+vs-record 1
+name eve.thread.fold/segments
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:9a9e689bd6c2ba5a5501453f7d94730101e04f9b0171120624e348809af80325 633
+module meta meta.wasm sha256:588ab1729c0bf13ebd71db95afe8dcd93105ade4a629f83f4dc7e07fdb95925a 994 kind=0
+module fn fn.wasm sha256:89164e6e3eb64710b6103389263a20ea65b378e09f4feb9eb8b9d425c653b272 540 kind=1 arity=65
+leaf meta 0 "eve.thread.fold/segments"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01segments"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "=>>'s plan of a thread: each [form qhead] classified, the consecutive registered transducers grouped into runs\x0a   ({:kind :par} chunk-separable, {:kind :seq} not), every other form a {:kind :step} of its own."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form-heads"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-3fa7a6310a897eb7"
+leaf fn 1 "reduce"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

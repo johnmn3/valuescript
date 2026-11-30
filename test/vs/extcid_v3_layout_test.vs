@@ -1,7 +1,7 @@
 ;; vs-test-timeout: 120
 (ns extcid-v3-layout-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.net.bytes :as bytes]))
+            [vs.base.net.bytes :as bytes]))
 
 ;; ExtCID v3 — docs/extcid-v3-format.md §2.1 (the core: the first 64 bytes of every own header and the whole of
 ;; every slot) and §2.4 D (a child pointer is 64 bytes: a slot occupies bytes 0..63 of its position and the next slot

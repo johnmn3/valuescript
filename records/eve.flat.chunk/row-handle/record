@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/row-handle
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5721403ea888fd048e9cd19cce8dea70c8f8bd26888c1061cb954a8a7cb919a7 610
-module meta meta.wasm sha256:0edd5479598cdf632cd909bf52aa1ad8ffbddece019ef5ceafd2b52247e25be3 1119 kind=0
-module value value.wasm sha256:901ba76d3ab97b89d9b01951743fce49570dfb75db9abbe2cee9d48461461ba2 399 kind=2
-module meta.1 meta.1.wasm sha256:09ad7ae1647b5b0e0ed694aa960ff211e51496d83a07c031df40c82145c0d4f1 624 kind=0
-module fn fn.wasm sha256:75c1237724847d3d6ec1aab83deea1bd76367cdaecb67bc0b0072f025c47d298 4876 kind=1 arity=67
+module meta meta.wasm sha256:e744aebe2795e777c403b45f7624f22aafacd03d3d4778340d21bb8c2c36dfdd 1197 kind=0
+module value value.wasm sha256:bee98c50bac1da679a81bf8168b90a7f83ca178bb5c03345693b0da59895df6b 477 kind=2
+module meta.1 meta.1.wasm sha256:edf6e1be3dda6cb2cbc000bd81859cf9502f2f7e814483bfdc9659bd4c18555e 702 kind=0
+module fn fn.wasm sha256:061f2da31d0735308f918c149606176c11ff2c0efc3d99042b4dd9bfa6d1d137 5048 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/row-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,16 +64,15 @@ leaf fn 18 "\x02:types"
 leaf fn 19 "\x02:key"
 leaf fn 20 "\x02:fp"
 leaf fn 21 "eve.flat.chunk/type-registry"
-leaf fn 22 "eve.flat.chunk/fp-key"
-leaf fn 23 "eve.flat.chunk/batch-field-cols"
-leaf fn 24 "eve.flat.chunk/RowSource--vs-shape"
-leaf fn 25 "\x02:vs-lay--1724047067"
-leaf fn 26 "vs.core/rt-struct-alloc-t"
-leaf fn 27 "vs.core/rt-struct-set-mut"
-leaf fn 28 "eve.flat.chunk/->FlatRow"
-leaf fn 29 "vs.core/num-long"
+leaf fn 22 "eve.flat.chunk/batch-field-cols"
+leaf fn 23 "eve.flat.chunk/RowSource--vs-shape"
+leaf fn 24 "\x02:vs-lay--1724047067"
+leaf fn 25 "vs.core/rt-struct-alloc-t"
+leaf fn 26 "vs.core/rt-struct-set-mut"
+leaf fn 27 "eve.flat.chunk/->FlatRow"
+leaf fn 28 "vs.core/num-long"
 inline eve.flat.chunk/->RowSource
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/sister-factory
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/cp
 source src/java/lang/Character.vs
 span sha256:404ced31a99bb25f2d59db8cae542064be46c7b7fd7494e4d5d0026eb7503645 401
-order 1006955
-module fn fn.wasm sha256:fec7b32782f116e3e63c7de9783fd74c872a224da404e93319f1412bd775dd52 1155 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:1f58f5fdedb95e6a90d2da654dd091818efd0eb53b2c487b43f93498f5faa1c1 1253 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -20,4 +20,4 @@ leaf fn 12 " cannot be cast to class java.lang.Character"
 leaf fn 13 "str"
 leaf fn 14 "java.lang.ClassCastException"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

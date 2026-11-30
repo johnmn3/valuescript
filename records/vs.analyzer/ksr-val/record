@@ -1,0 +1,72 @@
+vs-record 1
+name vs.analyzer/ksr-val
+source src/vs/analyzer.vs
+span sha256:94de7d774a652982b938b271c12af31321f124f5359a3e2b5306e00c3e9aea46 9847
+module fn fn.wasm sha256:a9913c1305c656595ac82daf38790e9def0712bba8fedd26d77a0411e5f78d2f 42260 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.analyzer/ksr-entry-read"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/ksr-val"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/reader-map"
+leaf fn 9 "vs.analyzer/form-set?"
+leaf fn 10 "vs.analyzer/accumulator-1"
+leaf fn 11 "vs.analyzer/ksr-val-seq"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "quote"
+leaf fn 14 "syntax-quote"
+leaf fn 15 "get"
+leaf fn 16 "get-in"
+leaf fn 17 "assoc"
+leaf fn 18 "update"
+leaf fn 19 "assoc-in"
+leaf fn 20 "update-in"
+leaf fn 21 "dissoc"
+leaf fn 22 "merge"
+leaf fn 23 "->"
+leaf fn 24 "vs.analyzer/ksr-state"
+leaf fn 25 "vs.analyzer/ksr-materialize"
+leaf fn 26 "vs.analyzer/ksr-val-thread"
+leaf fn 27 "->>"
+leaf fn 28 "cond->"
+leaf fn 29 "cond->>"
+leaf fn 30 "if"
+leaf fn 31 "\x02:ksr-no-else"
+leaf fn 32 "vs.analyzer/accumulator-4"
+leaf fn 33 "vs.analyzer/accumulator-3"
+leaf fn 34 "when"
+leaf fn 35 "when-not"
+leaf fn 36 "do"
+leaf fn 37 "let"
+leaf fn 38 "loop"
+leaf fn 39 "vs.analyzer/ksr-ctx-bind"
+leaf fn 40 "fn"
+leaf fn 41 "greater-than"
+leaf fn 42 "case"
+leaf fn 43 "cond"
+leaf fn 44 "try"
+leaf fn 45 ""
+leaf fn 46 "catch"
+leaf fn 47 "finally"
+leaf fn 48 "throw"
+leaf fn 49 "vs.analyzer/accumulator-2"
+leaf fn 50 "var"
+leaf fn 51 "def"
+leaf fn 52 "defn"
+leaf fn 53 "defn-"
+leaf fn 54 "ns"
+leaf fn 55 "declare"
+leaf fn 56 "letfn"
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/ksr-acc-cat
+inline vs.analyzer/ksr-entry-chain
+inline vs.analyzer/ksr-env-form
+inline vs.analyzer/ksr-keylocal-path
+inline vs.analyzer/ksr-sym-named?
+inline vs.analyzer/ksr-val-call
+inline vs.analyzer/ksr-val-seq
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

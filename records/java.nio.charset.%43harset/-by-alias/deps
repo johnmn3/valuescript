@@ -3,4 +3,7 @@ first
 java.nio.charset.Charset/-names
 reduce
 second
+vs.core/prog-h-lin-asis?
+vs.core/prog-h-lin-assoc
+vs.core/prog-h-lin-seal
 vs.core/rt-kvmap-own

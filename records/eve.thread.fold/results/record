@@ -1,0 +1,46 @@
+vs-record 1
+name eve.thread.fold/results
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
+module meta meta.wasm sha256:dde98d12c9b5e93291f43ca7be6e598841754b0b0faca8ceabfb006dffe98601 1157 kind=0
+module fn fn.wasm sha256:8ab56fb7f326c5341af54974285d8c9f7ecb14b5e06cb559c0a5aa7439136d05 1322 kind=1 arity=67
+leaf meta 0 "eve.thread.fold/results"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01results"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The values of each [f args] of calls on pool p, in order, semi-lazily: realizing value i submits through call\x0a   i + (lookahead p), each submission with the call's bindings b. The calls are walked once, by this cursor (as\x0a   pmap-calls walks them: a host's lazy seq need not memoize); one consumer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x01calls"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cached"
+leaf fn 1 "\x02:per-task"
+leaf fn 2 "set"
+leaf fn 3 "\x02:kind"
+leaf fn 4 "get"
+leaf fn 5 "contains?"
+leaf fn 6 "vs.base.thread/mesh-active?*"
+leaf fn 7 "vs.base.thread/mesh-pool-size*"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "\x02:size"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "identity"
+leaf fn 12 "\x02:futs"
+leaf fn 13 "\x02:more"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "atom"
+leaf fn 16 "clo-1ac754d35c0af7d3"
+leaf fn 17 "clo-b6d224870c31a330"
+inline eve.thread.pool/lookahead
+layout value collection
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

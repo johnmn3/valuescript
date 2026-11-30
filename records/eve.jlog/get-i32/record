@@ -1,0 +1,37 @@
+vs-record 1
+name eve.jlog/get-i32
+source vendor/eve/src/eve/jlog.cljc
+span sha256:e013ea7147fe483ab694d94a2ec26832bca5a566a23c02733730ab7670b9df9c 355
+module meta meta.wasm sha256:da3b45a44e6e562340b429a12abbde3532a58791b8d114b2f5130901347ed945 955 kind=0
+module fn fn.wasm sha256:2c49308ee5d34f175759ebf834137affda95973584bbf19bd84767433b23d901 1543 kind=1 arity=66
+leaf meta 0 "eve.jlog/get-i32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get-i32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The little-endian u32 at OFF in B, as a signed i32."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01off"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "aget"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-bor"
+leaf fn 5 "vs.core/num-uint"
+leaf fn 6 "vs.core/num-long"
+inline eve.int32/i32
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

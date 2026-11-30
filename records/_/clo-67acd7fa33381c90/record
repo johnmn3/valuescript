@@ -1,0 +1,21 @@
+vs-record 1
+name clo-67acd7fa33381c90
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module clo-67acd7fa33381c90 clo-67acd7fa33381c90.wasm sha256:f004f3f1952bfb6d82c01db0dbd0bf5183deb2bb92ddd80592d1b22b07844cdd 948 kind=1 cid=clo-67acd7fa33381c90 capc=1 argc=1 arity=66
+leaf clo-67acd7fa33381c90 0 "map?"
+leaf clo-67acd7fa33381c90 1 "Eve tagged type expects a field map"
+leaf clo-67acd7fa33381c90 2 "\x02:tag"
+leaf clo-67acd7fa33381c90 3 "\x01eve.obj.impl\x00ObjArray"
+leaf clo-67acd7fa33381c90 4 "\x02:value"
+leaf clo-67acd7fa33381c90 5 "vs.core/rt-kvmap-own"
+leaf clo-67acd7fa33381c90 6 "ex-info"
+leaf clo-67acd7fa33381c90 7 "throw-error"
+leaf clo-67acd7fa33381c90 8 "\x02:schema"
+leaf clo-67acd7fa33381c90 9 "get"
+leaf clo-67acd7fa33381c90 10 "\x02:length"
+leaf clo-67acd7fa33381c90 11 "\x02:columns"
+leaf clo-67acd7fa33381c90 12 "\x02:mta"
+leaf clo-67acd7fa33381c90 13 "apply"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

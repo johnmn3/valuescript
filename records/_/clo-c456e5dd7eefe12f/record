@@ -1,0 +1,12 @@
+vs-record 1
+name clo-c456e5dd7eefe12f
+source vendor/eve/src/eve/atom.cljc
+span sha256:c9b1d8108c5aec658b1017cf3ec0fceaa9b632da06a5697f9cf205fa6f5cade9 880
+module clo-c456e5dd7eefe12f clo-c456e5dd7eefe12f.wasm sha256:1c10418c10a3e32d06339696f65f90a8e83196a3f2d88ce94d63d68dba9301ad 667 kind=1 cid=clo-c456e5dd7eefe12f capc=1 argc=1 arity=66
+leaf clo-c456e5dd7eefe12f 0 "\x02:eve.atom/views"
+leaf clo-c456e5dd7eefe12f 1 "get"
+leaf clo-c456e5dd7eefe12f 2 "sorted-map"
+leaf clo-c456e5dd7eefe12f 3 "vs.core/num-inc"
+leaf clo-c456e5dd7eefe12f 4 "assoc"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

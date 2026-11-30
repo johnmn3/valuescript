@@ -1,16 +1,6 @@
 == fn
 vs-pos 1 relative
-331 2 -50 42 -50 51
-414 2 2 3 2 66 vs.core/prog-h-fmt-halves-xor
-763 2 -50 42 -50 51
-764 2 2 3 2 66 vs.core/prog-h-fmt-halves-xor
-768 2 -93 36 -93 45
-877 2 -76 89 -76 97
-882 2 -93 36 -93 45
-945 2 2 3 2 66 vs.core/prog-h-fmt-halves-xor
-1064 2 -59 25 -59 33
-1127 2 2 3 2 66 vs.core/prog-h-fmt-halves-xor
-1190 2 -50 74 -50 100 vs.core/prog-h-fmt-has?
-1246 2 2 3 2 66 vs.core/prog-h-fmt-halves-xor
-1471 2 -50 42 -50 51
-1476 0 0 0 0 0
+b0+98 2 2 3 2 66 vs.core/prog-h-fmt-halves-xor
+b0+429 0 0 0 0 0
+b0+430 2 2 3 2 66 vs.core/prog-h-fmt-halves-xor
+b0+1113 0 0 0 0 0

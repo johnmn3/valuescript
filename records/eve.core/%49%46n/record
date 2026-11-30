@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/IFn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e2a52e8ccbc6810d7113a5b2173654126cca8e4e04487b168fbaf8cbd7089ade 55
-module value value.wasm sha256:520af8fffb424c201236ab0fa8440818ed562a63862dcad5820b54d06ff8887b 400 kind=2
-module meta meta.wasm sha256:9c66579606304e7d07cb3c0c3c26ad0639012d7e1650c1c6a965659644e58ed1 399 kind=0
-module meta.1 meta.1.wasm sha256:3f471a430e411769ebabbc9e382d8d407aa2648945eb734f807ce13634f7dd08 655 kind=0
-module meta.2 meta.2.wasm sha256:19a5c1ec66e24ac7f72801e84804f3d084e104f3a6fedb034d22fda8910d2c6b 641 kind=0
+module value value.wasm sha256:1b6bdee7a9f088ffa24a6509331071e8110f102904cd07f5477fdc30ad9caa58 478 kind=2
+module meta meta.wasm sha256:5d56452edcb0531c6120df1527fadae5b99f02b98b55acde952fed9dd84d6f69 477 kind=0
+module meta.1 meta.1.wasm sha256:3569a35cc8870e0ac668d2b976a1d2b1b9dfe08af881a06ba36bbc2976cbae41 734 kind=0
+module meta.2 meta.2.wasm sha256:68562bd51d12ff5d12b3e8a85d28ed0db906b8ea000a4f6d80559594c785e190 720 kind=0
 leaf value 0 "eve.core/IFn"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/IFn--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

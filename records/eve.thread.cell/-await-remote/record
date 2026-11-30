@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.cell/-await-remote
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:c292057856fa086fa87550cf6b1b023f9a88bfbd5bed5a4a705f8c45475f0ff4 409
+order 1000000
+module fn fn.wasm sha256:1006e6f44068038b9c3585abde9aa342691d7a54149f5e49a159bc0eb5295fba 557 kind=1 arity=66
+leaf fn 0 "eve.thread.cell/IRemoteEntry--vs-t--await-remote"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

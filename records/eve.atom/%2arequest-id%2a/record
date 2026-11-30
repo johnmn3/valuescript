@@ -1,0 +1,24 @@
+vs-record 1
+name eve.atom/*request-id*
+source vendor/eve/src/eve/atom.cljc
+span sha256:e6220806ba8363833d4f6989fc4f216d75523438f57ae41d9d093ff21534e276 380
+module value value.wasm sha256:a49a793f26638d52708fa48128b9f0308367db80d43cf16239ec3e9916b83c24 473 kind=2
+module meta meta.wasm sha256:b2bbaa6a895269085bb8a902ae359d475355790367f5de1e8df8160e3a6fd29b 1065 kind=0
+leaf value 0 "eve.atom/*request-id*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/*request-id*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*request-id*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "When bound to [client seq] (two i32s: the OPFS tier's follower server, applying a follower tab's compare-and-set),\x0a  the journaled commit a swap! wins carries it in its record (eve.jlog's request-id trailer), and anchors carry each\x0a  client's highest seq (applied-request-seq), so a request resent after the owner's tab went is applied once."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-af5557f09e176ff3
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:24250aa50a30febb193e90f74b4cdc0c10f872bb0290037225a997ebfd73eac4 365
+module clo-af5557f09e176ff3 clo-af5557f09e176ff3.wasm sha256:8bd9250e58abb8edc30b2ce0dae5deeab6786f39741a24193b2000203797632d 740 kind=1 cid=clo-af5557f09e176ff3 capc=0 argc=1 arity=65
+leaf clo-af5557f09e176ff3 0 "vs.core/num-int"
+leaf clo-af5557f09e176ff3 1 "vs.core/num-gt"
+leaf clo-af5557f09e176ff3 2 "vs.core/num-sub"
+leaf clo-af5557f09e176ff3 3 "vs.core/num-quot"
+leaf clo-af5557f09e176ff3 4 "vs.core/num-add"
+leaf clo-af5557f09e176ff3 5 "vs.core/num-mod"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

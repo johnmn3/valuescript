@@ -1,0 +1,18 @@
+vs-record 1
+name clo-a30641ed3d759ab0
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-a30641ed3d759ab0 clo-a30641ed3d759ab0.wasm sha256:4d5ebfb0b064d665b7615b7f7a71b50afc007ee1fee9f14fd53227f0e5991150 832 kind=1 cid=clo-a30641ed3d759ab0 capc=0 argc=1 arity=65
+leaf clo-a30641ed3d759ab0 0 "number?"
+leaf clo-a30641ed3d759ab0 1 "\x02:millis"
+leaf clo-a30641ed3d759ab0 2 "vs.core/rt-kvmap-own"
+leaf clo-a30641ed3d759ab0 3 "\x02:vs-type"
+leaf clo-a30641ed3d759ab0 4 "java.util.Date"
+leaf clo-a30641ed3d759ab0 5 "assoc"
+leaf clo-a30641ed3d759ab0 6 "java.lang.IllegalArgumentException"
+leaf clo-a30641ed3d759ab0 7 "\x02:message"
+leaf clo-a30641ed3d759ab0 8 "Date(String) is not carried: use SimpleDateFormat.parse"
+leaf clo-a30641ed3d759ab0 9 "\x02:cause"
+leaf clo-a30641ed3d759ab0 10 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

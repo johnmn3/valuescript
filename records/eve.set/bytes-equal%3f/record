@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/bytes-equal?
 source vendor/eve/src/eve/set.cljc
 span sha256:a5000114596bf610071bf1c569301e5d3ed14d2a53f6eee3318b293b6aa26329 45
-module meta meta.wasm sha256:d56262681cf3a3e203acc140a2ac2984bd349e2c12134ec9762d1a51ade89193 713 kind=0
-module fn fn.wasm sha256:08c672f6c52cdd43ecdfdc9181c5de88bc99c40cac0db266dd818b0a880dc830 1150 kind=1 arity=66
+module meta meta.wasm sha256:9e4f6315b707778eed11ce63ab09bb24bf23e5c857c3621369e426f80ca4e652 791 kind=0
+module fn fn.wasm sha256:5ecf7154ae96788826a7a5847b086c0ed8b5aed581ea907f9e50aa304eae72ef 1673 kind=1 arity=66
 leaf meta 0 "eve.set/bytes-equal?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,11 +22,13 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "=="
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-ge"
-leaf fn 4 "aget"
-leaf fn 5 "vs.core/num-not-equals"
-leaf fn 6 "vs.core/num-inc"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "aget"
+leaf fn 7 "vs.core/num-not-equals"
+leaf fn 8 "vs.core/num-inc"
 inline eve.encoding/bytes=
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

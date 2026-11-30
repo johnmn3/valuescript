@@ -1,0 +1,26 @@
+vs-record 1
+name clo-e4b3e5ea1c202c4c
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-e4b3e5ea1c202c4c clo-e4b3e5ea1c202c4c.wasm sha256:11edf9db01ec98d2460485a7583f9e8d9df56d9cf6dd9437a07b39c604eab952 3541 kind=1 cid=clo-e4b3e5ea1c202c4c capc=3 argc=0 arity=67
+leaf clo-e4b3e5ea1c202c4c 0 "vs.core/prog-h-line-parts"
+leaf clo-e4b3e5ea1c202c4c 1 "nth"
+leaf clo-e4b3e5ea1c202c4c 2 "long"
+leaf clo-e4b3e5ea1c202c4c 3 "vs.core/rt-addr"
+leaf clo-e4b3e5ea1c202c4c 4 "vs.core/rt-scan16"
+leaf clo-e4b3e5ea1c202c4c 5 "mmap/u8"
+leaf clo-e4b3e5ea1c202c4c 6 "values-equal"
+leaf clo-e4b3e5ea1c202c4c 7 "vs.core/bw-view"
+leaf clo-e4b3e5ea1c202c4c 8 "int"
+leaf clo-e4b3e5ea1c202c4c 9 "reduced?"
+leaf clo-e4b3e5ea1c202c4c 10 "unreduced"
+leaf clo-e4b3e5ea1c202c4c 11 "vs.core/rt-indexed?"
+leaf clo-e4b3e5ea1c202c4c 12 "count"
+leaf clo-e4b3e5ea1c202c4c 13 "vs.core/rt-range-parts"
+leaf clo-e4b3e5ea1c202c4c 14 "less-than"
+leaf clo-e4b3e5ea1c202c4c 15 "greater-than"
+leaf clo-e4b3e5ea1c202c4c 16 "seq"
+leaf clo-e4b3e5ea1c202c4c 17 "first"
+leaf clo-e4b3e5ea1c202c4c 18 "next"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

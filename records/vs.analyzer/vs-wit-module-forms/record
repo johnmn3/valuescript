@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-module-forms
 source src/vs/analyzer.vs
 span sha256:33d957d114db242577395d97ed3e7ab05256b3860d64b2ab4848061e9387d4ef 2765
-module fn fn.wasm sha256:b4d071db20cc46fb8e44bb56b60a2a77a4efbb30f3bcb03acb1f0d9422114f9d 4885 kind=1
+module fn fn.wasm sha256:ff67145c1852a89155f5eb6a99f0cbca6de7de8ffe0de93dea8fe68e58f20b6d 4933 kind=1
 module clo-131aefd9a8912a34 clo-131aefd9a8912a34.wasm sha256:d1f8f619686df3f69e5c0e463e79fa20abd6610353a488bf76a49dbd78fa5d29 367 kind=1 cid=clo-131aefd9a8912a34 capc=3 argc=1
 module clo-1656ece9a4da0c1c clo-1656ece9a4da0c1c.wasm sha256:c90354b6a57813686c123b2724957ce3721a204dc18e8d7ac35307c4cfdc2f77 1409 kind=1 cid=clo-1656ece9a4da0c1c capc=3 argc=1
 module clo-e2b5f4a8e1a8a1f9 clo-e2b5f4a8e1a8a1f9.wasm sha256:6ba68ce17925a79b7d2364e6c611b148e19348d3b1211219fd513de2e3227392 361 kind=1 cid=clo-e2b5f4a8e1a8a1f9 capc=2 argc=1
@@ -77,4 +77,4 @@ inline vs.analyzer/vs-wit-lower-defn
 inline vs.analyzer/wm-export-of
 inline vs.analyzer/wm-sig
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

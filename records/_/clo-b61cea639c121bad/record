@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b61cea639c121bad
+source src/vs/base/net/bytes.vs
+span sha256:53214e7d58d268f2f2ed4e7d164d5763668556fc9e10d9865d8393aa74d4399e 267
+module clo-b61cea639c121bad clo-b61cea639c121bad.wasm sha256:8bd59231034f5cfdb5710a4d1618de7f9d2b6f215db52e0d11b19730a3034503 857 kind=1 cid=clo-b61cea639c121bad capc=2 argc=1 arity=67
+leaf clo-b61cea639c121bad 0 "vs.base.net.bytes/at"
+leaf clo-b61cea639c121bad 1 "vs.core/rt-byte"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

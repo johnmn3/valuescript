@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/unwrap
 source vendor/eve/src/eve/guard.clj
 span sha256:ce051b3a4b2695c6e5bf7a5bbd539387ce131f45a97023947db53e11f51f8bde 145
-module meta meta.wasm sha256:4ff1b0d389cac438e030c7ce7d0c1c5b29ea6326bc1a293da57e1f744e8bd11b 749 kind=0
-module fn fn.wasm sha256:acffbe139ff78da3b0bd1b725c621e301a602c32d8051fd5b5d7845ff36b2463 1475 kind=1 arity=65
+module meta meta.wasm sha256:4db65fd4140ad6dcbf509ccdd616347a496df6cc05e6fd4b101573abf2660236 827 kind=0
+module fn fn.wasm sha256:9787a3ad28f117bfef6495463036ad44112b9b3510db16618edd827e027e0df8 1597 kind=1 arity=65
 leaf meta 0 "eve.guard/unwrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 15 "vs.core/rt-ptab-call1"
 inline eve.guard/-unwrap
 inline vs.interop/instance-of?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/kv-data-start-off
 source vendor/eve/src/eve/map.cljc
 span sha256:e811133923c60de97084efff00ac66af24b9fceefc091a238a3998f7198664aa 191
-module meta meta.wasm sha256:6a947f563995f0e22250b1f5d4436c87f80774243d2cbc2dde543a31f5bfdf9e 978 kind=0
-module fn fn.wasm sha256:6347091934a257cd4ceee911e968e9f3adc9a51d9a249d0d17e45a453cd2fdea 3261 kind=1 arity=66
+module meta meta.wasm sha256:cd825db6f77decc800514c338992cbefcccc3d578e1b5757bf67d69f4ef522b6 1056 kind=0
+module fn fn.wasm sha256:531168e16af3fb8e0f5097b006345945291b141a35ab34fa7d8770bd3c459184 3423 kind=1 arity=66
 leaf meta 0 "eve.map/kv-data-start-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 6 "vs.core/num-ulong"
 leaf fn 7 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

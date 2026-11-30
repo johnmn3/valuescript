@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/await-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5b125cc23b8ca03e210d6113a5cc2f1dcb655f67cba95a1c1e4c361f763795bc 874
-module meta meta.wasm sha256:3e88c16494ac19eb9cb84437fd29d8225a152159023b5a9777c42e9d0ec308d8 988 kind=0
-module fn fn.wasm sha256:971bec2c1c17edf03f4ffc48c792464bf1272416ed5a492d55bf1edd51aa5607 1555 kind=1 arity=66
+module meta meta.wasm sha256:7b462dd29c83cd9d9ced0a879ccdff0d4a9c427ff7e400750f7b534ff3cf7ee8 1066 kind=0
+module fn fn.wasm sha256:dd3870207e8fecbe5fc43cb83f00fb431e3da7ec70b5ded0adc65bba323b50da 1680 kind=1 arity=66
 leaf meta 0 "eve.atom/await-domain-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

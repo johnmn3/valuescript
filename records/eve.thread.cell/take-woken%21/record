@@ -1,0 +1,33 @@
+vs-record 1
+name eve.thread.cell/take-woken!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3fc32893d5494962fd37efdc120606194e4f24948b31e739e7a34012bcde26f2 114
+module meta meta.wasm sha256:aaca8736af6d8080627db706a93086e9a034dcb28afd2cbdfcd3db503fee9785 789 kind=0
+module fn fn.wasm sha256:966e617147a28d2626fe4a8a0ce4d9b01e3ff430a60eae911e2d358d6ddbfff0 972 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/take-woken!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01take-woken!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01id"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/*loop*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:st"
+leaf fn 3 "get"
+leaf fn 4 "clo-036848b953500937"
+leaf fn 5 "deref"
+leaf fn 6 "compare-and-set!"
+leaf fn 7 "some?"
+inline eve.thread.cell/cas!
+inline eve.thread.cell/st
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

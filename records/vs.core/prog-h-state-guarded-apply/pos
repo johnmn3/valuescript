@@ -20,5 +20,5 @@ b0+334 2 2 3 8 61
 b0+335 0 0 0 0 0
 == clo-b0e5ef6cb8690b3a
 vs-pos 1 relative
-b0+310 2 7 9 7 28
-b0+314 0 0 0 0 0
+b0+11 2 8 25 8 56 vs.core/prog-h-hof-apply
+b0+319 0 0 0 0 0

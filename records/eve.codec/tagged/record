@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/tagged
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:8854d3bfcf3215d9fce439b1cdcfd1c30a17cdb9640f52eb4a9ef34b70ce3361 205
-module meta meta.wasm sha256:58cf22ae782dcde75a2e3d557b1414f75f27b4d26334d7b11f6fbbf2bc20a282 801 kind=0
-module fn fn.wasm sha256:6dcb1cdb5bdfeddb866747ce3d901e8ffc5fab15adb6401cf3205bc78589e528 503 kind=1 arity=66
+module meta meta.wasm sha256:d01d7ce4a73198d00fe8a4c7552265e9d9193c8b45cc43962f9955d06eefa10a 879 kind=0
+module fn fn.wasm sha256:fe8dbed23b662fe2db19875230106ed6da470f213ae74f7ebaa910a55685a137 629 kind=1 arity=66
 leaf meta 0 "eve.codec/tagged"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,5 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-ubyte"
 leaf fn 4 "aset"
 leaf fn 5 "eve.codec/MAGIC-1"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

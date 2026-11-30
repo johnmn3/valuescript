@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ksr-slot-sym
+source src/vs/analyzer.vs
+span sha256:37a72e7ee0da8bc687378f3513c90bd293525aabbdb38bd0c47638362c1a231b 253
+module fn fn.wasm sha256:994c07610fc11c7db20dca41d217a5bf2ba7d7c8d6092ea83614b59d56fb2139 759 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "ksr$"
+leaf fn 2 "str"
+leaf fn 3 "form-count"
+leaf fn 4 "$"
+leaf fn 5 "js-nth"
+leaf fn 6 "name"
+leaf fn 7 "vs.analyzer/reader-symbol"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

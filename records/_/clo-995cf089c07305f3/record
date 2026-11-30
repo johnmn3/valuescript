@@ -1,0 +1,11 @@
+vs-record 1
+name clo-995cf089c07305f3
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-995cf089c07305f3 clo-995cf089c07305f3.wasm sha256:798fa6561d90ef67cd31347f90a198482fba777c32a112a30ea86e7dc7e68b59 513 kind=1 cid=clo-995cf089c07305f3 capc=0 argc=1 arity=65
+leaf clo-995cf089c07305f3 0 "assoc"
+leaf clo-995cf089c07305f3 1 "lookup-value"
+leaf clo-995cf089c07305f3 2 "\x02:macro"
+leaf clo-995cf089c07305f3 3 "alter-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

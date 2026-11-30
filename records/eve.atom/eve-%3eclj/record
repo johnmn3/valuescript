@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/eve->clj
+source vendor/eve/src/eve/atom.cljc
+span sha256:da75e1f7b4fd33ad3b9d5e097d8f56ae8f3c9739266967d1bcdfd78349c52b19 323
+module meta meta.wasm sha256:aa0aab8cfe4b78dd48e1313b0e3a24182ea6717ea8b96507288235a4dfa79589 1043 kind=0
+module fn fn.wasm sha256:361279ae8a51b0441aab6c929bf87b894c5c99393a34a5049a24fda0df9a15cd 460 kind=1 arity=65
+leaf meta 0 "eve.atom/eve->clj"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve->clj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Eve data as this host's Clojure data (eve->cljs's rule, on every host):\x0a   eve maps, vectors, sets, lists \xe2\x86\x92 host collections, recursively; an\x0a   eve-deftype \xe2\x86\x92 its flat instance. Inside an atom, storing the result back\x0a   makes it eve data again; outside, it runs on flat data."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/eve->clj"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

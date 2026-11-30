@@ -1,0 +1,41 @@
+vs-record 1
+name vaeve.thread/deftask
+source vendor/eve/src/eve/thread.cljc
+span sha256:dad31130368d4a5dedc41b5d4800956f8c00506fdb9d612df1c0d9165061d64b 292
+module meta meta.wasm sha256:bd759541580716d25ed1e7737e12731de933731a676b11799b9dbdb01593cb05 542 kind=0
+module meta.1 meta.1.wasm sha256:cd141eda0e2bf2bf43f3145f320ddb6336c409548a529d656e441eb774707e20 926 kind=0
+module meta.2 meta.2.wasm sha256:bd759541580716d25ed1e7737e12731de933731a676b11799b9dbdb01593cb05 542 kind=0
+module meta.3 meta.3.wasm sha256:e5affb6203f3140d4eb654fc3240fc3a151f30a4b78110ec4487dc28ad543349 453 kind=0
+leaf meta 0 "\x01vaeve.thread/deftask"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.thread/deftask"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01deftask"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01name"
+leaf meta.1 10 "\x01&"
+leaf meta.1 11 "\x01fdecl"
+leaf meta.1 12 "list"
+leaf meta.1 13 "\x02:doc"
+leaf meta.1 14 "defn, and the fn registered under its qualified name with its form's hash: a task that may cross a heap by name."
+leaf meta.1 15 "zipmap"
+leaf meta.1 16 "merge"
+leaf meta.1 17 "\x02:macro"
+leaf meta.1 18 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.thread/deftask"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.thread/deftask"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

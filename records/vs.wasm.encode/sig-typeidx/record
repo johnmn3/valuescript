@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/sig-typeidx
 source src/vs/wasm/encode.vs
 span sha256:fb8d8fd52dd87d5406fcd4824eadb0db589b8982d1da0f24e35ba1cf3e9ea56e 627
-module fn fn.wasm sha256:8d5ae31599ca4b374fae8b5f8882a458e19aab6adb8fe5f950435c29e222f5f4 2440 kind=1
+module fn fn.wasm sha256:85e87ccafa9b27359e6da003fa17c4c6209129da25d7882baea4c935d2f5a24d 2660 kind=1
 module clo-7ec81934e8a114fd clo-7ec81934e8a114fd.wasm sha256:243c23d5ad2261029c1eb09222616fb52017fe10bb3fcf8985489a43f54c3bbd 356 kind=1 cid=clo-7ec81934e8a114fd capc=0 argc=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "values-equal"
@@ -19,18 +19,20 @@ leaf fn 11 "\x02:encode"
 leaf fn 12 "vs.wasm.encode: "
 leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "throw-error"
-leaf fn 15 "vs.compiler-utils/form-count"
-leaf fn 16 "vs.compiler-utils/form-nth"
+leaf fn 15 "vs.form-runtime/formCount"
+leaf fn 16 "vs.form-runtime/formNth"
 leaf fn 17 "\x02:f64"
 leaf fn 18 "clo-7ec81934e8a114fd"
-leaf fn 19 "vs.compiler-utils/form-every?"
-leaf fn 20 "signature "
-leaf fn 21 "pr-str"
-leaf fn 22 "vs.jit.runtime-abi/wuni-arity-typeidx"
-leaf fn 23 "a function of "
-leaf fn 24 " params"
+leaf fn 19 "signature "
+leaf fn 20 "pr-str"
+leaf fn 21 "vs.jit.runtime-abi/wuni-arity-typeidx"
+leaf fn 22 "a function of "
+leaf fn 23 " params"
 leaf clo-7ec81934e8a114fd 0 "\x02:i32"
 leaf clo-7ec81934e8a114fd 1 "values-equal"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-every?
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/refuse!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

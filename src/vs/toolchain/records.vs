@@ -499,27 +499,41 @@
 (defn- mem-offsets
   "the set of `offset=` immediates of every load / store / atomic access (atomic.fence has none) in a module"
   [s acc]
+  ;; the walk is step's, inlined: a LEB is skipped by a loop in place and the opcode table is read from a local, not a
+  ;; call and a var a byte (MEASURED 2026-11-25, records.wasm on this box: a call 1.5 us, a def'd array's aget 0.25 us
+  ;; over a local's, a set's contains? 1.3 us; the walk was :r-offs 23.1 s of check's 79 s over 18,913 modules). An
+  ;; offset below 512 is seen once through a local mark array; the set is asked only on a first sight
   (if (= (count s) 0)
     acc
-    (reduce (fn [acc [id a e]]
-              (if (not= id 10) acc
-                  (each-body s a e
-                             (fn [acc _ is be]
-                               (loop [p is acc acc]
-                                 (if (>= p be) acc
-                                     (let [op (.charCodeAt s p) q (step s p)]
-                                       ;; a conj only for a new immediate: a module's few distinct offsets recur
-                                       ;; across its loads and stores (MEASURED 2026-11-24: a conj a load or store
-                                       ;; cost 43.5 s over the tree's 24,852 modules)
-                                       (cond (and (>= op 0x28) (<= op 0x3e))
-                                             (let [o (wasm/uleb s (wasm/leb-end s (inc p)))] (recur q (if (contains? acc o) acc (conj acc o))))
-                                             (= op 0xfe)
-                                             (let [sub (wasm/uleb s (inc p)) r (wasm/leb-end s (inc p))]
-                                               (if (= sub 3) (recur q acc)
-                                                   (let [o (wasm/uleb s (wasm/leb-end s r))] (recur q (if (contains? acc o) acc (conj acc o))))))
-                                             :else (recur q acc))))))
-                             acc)))
-            acc (sections s))))
+    (let [oc op-class seen (int-array 512)]
+      (reduce (fn [acc [id a e]]
+                (if (not= id 10) acc
+                    (each-body s a e
+                               (fn [acc _ is be]
+                                 (loop [p is acc acc]
+                                   (if (>= p be) acc
+                                       (let [op (.charCodeAt s p)]
+                                         (cond (and (>= op 0x28) (<= op 0x3e))
+                                               (let [q (loop [q (inc p)] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))
+                                                     o (loop [q q r 0 m 1] (let [c (.charCodeAt s q)] (if (< c 128) (+ r (* c m)) (recur (inc q) (+ r (* (- c 128) m)) (* m 128)))))
+                                                     q (loop [q q] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))]
+                                                 (recur q (if (< o 512)
+                                                            (if (= (aget seen o) 1) acc (do (aset seen o 1) (if (contains? acc o) acc (conj acc o))))
+                                                            (if (contains? acc o) acc (conj acc o)))))
+                                               (= op 0xfe)
+                                               (let [q (step s p) sub (wasm/uleb s (inc p)) r (wasm/leb-end s (inc p))]
+                                                 (if (= sub 3) (recur q acc)
+                                                     (let [o (wasm/uleb s (wasm/leb-end s r))] (recur q (if (contains? acc o) acc (conj acc o))))))
+                                               :else
+                                               (let [c (aget oc op)]
+                                                 (recur (cond (= c 0) (inc p)
+                                                              (= c 1) (loop [q (inc p)] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))
+                                                              (= c 2) (let [q (loop [q (inc p)] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))]
+                                                                        (loop [q q] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q)))))
+                                                              :else (step s p))
+                                                        acc)))))))
+                               acc)))
+              acc (sections s)))))
 
 (def ^:private layout-value #{0 4 8 12 16 20 24 28 36 40 44 48 52 328 332 336})
 (def ^:private layout-collection #{256 325 32 328 332 336})
@@ -1425,7 +1439,16 @@
                             (if (and (seq (:k go)) (not (some (fn [i] (not (clo? (:name (rec i))))) stay)))
                               (do (mo-add! (first (:k go)) stay) keep-units)
                               (do (when (seq (:k go)) (swap! u assoc :idxs stay :r0 (first stay) :nr (count stay)))
-                                  (if (and (number? ureq) (not (contains? (get vreqs nm #{}) ureq)))
+                                  ;; ONLY A FN DEFINITION IS FRAMED BY REACH (records.py: `own is None or recs[own]['kind'] in (1, 3,
+                                  ;; 4)`): a value def no V row names — a defprotocol's `<P>--vs-t--<m>` table, a deftype's
+                                  ;; `--vs-shape` — was analyzed where its form's request emitted it and stays there. MEASURED
+                                  ;; before (the landing lane, 2026-11-28, CP33c's eve-mint dump): the port moved
+                                  ;; eve.obj.impl/IEveObj--vs-t--obj-parts (kind 2) to impl.cljc form 10, ahead of its
+                                  ;; protocol's atom def, and every vs.thread program tripped at load (`RUN-TRIP form 6353 …
+                                  ;; #object[fn]`); records.py over the same dump kept it at its defprotocol
+                                  (if (and (number? ureq) (not (contains? (get vreqs nm #{}) ureq))
+                                           (let [own (some (fn [i] (when (= (:name (rec i)) nm) i)) (idxs-of u))]
+                                             (or (nil? own) (contains? #{1 3 4} (:kind (rec own))))))
                                     (let [tgt (home-req nm (idxs-of u))]
                                       (if (and (some? tgt) (in-req? tgt) (not= tgt ureq))
                                         (do (mo-add! nm (idxs-of u)) keep-units)

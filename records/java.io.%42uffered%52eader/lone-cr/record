@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.BufferedReader/lone-cr
+source src/java/io/BufferedReader.vs
+span sha256:6acae06fa54cf10e78fa462af3abd3c32ca521c5040fdab79b126ec1701a7c26 843
+order 1000000
+module fn fn.wasm sha256:db0ea7b005c90a85e2cd22d1135949aee478b0a36edcd36bc305d2cf92a92865 1543 kind=1 arity=65
+leaf fn 0 "\x02:lcr"
+leaf fn 1 "get"
+leaf fn 2 "some?"
+leaf fn 3 "\x02:tb"
+leaf fn 4 "\x0a"
+leaf fn 5 "vs.core/rt-str-find-last"
+leaf fn 6 "count"
+leaf fn 7 "\x0d"
+leaf fn 8 "vs.core/rt-str-find"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "vs.core/rt-str-byte-at"
+leaf fn 11 "values-equal"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

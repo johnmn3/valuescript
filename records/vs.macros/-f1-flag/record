@@ -1,0 +1,9 @@
+vs-record 1
+name vs.macros/-f1-flag
+source src/vs/macros.vs
+span sha256:89764cd019181a00c91b7660b5bc9255b21db35ff0742e173f967907fe7e918a 80
+module fn fn.wasm sha256:5acc0ae295c326f36535c472720cf196fb69870ddd24f871d7575a7b62074034 443 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

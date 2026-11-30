@@ -1,0 +1,14 @@
+vs-record 1
+name java.lang.StrictMath/-zlo
+source src/java/lang/StrictMath.vs
+span sha256:6533cab469395c0953655b3f605b29890ed1ceb0a05e1311ca35e42f348f65c1 556
+order 1000000
+module fn fn.wasm sha256:66e3e7608b54d67ccff843a9144932b48d5086c51c2537e810c0776d87319afa 1647 kind=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 "NaN?"
+leaf fn 2 "quot"
+leaf fn 3 "java.lang.StrictMath/-bexp"
+leaf fn 4 "nth"
+leaf fn 5 "java.lang.StrictMath/-pow2"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

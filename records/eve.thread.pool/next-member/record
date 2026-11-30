@@ -1,0 +1,44 @@
+vs-record 1
+name eve.thread.pool/next-member
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:488909216bdc2d4913ed227a93eef67c56087f5354ae87c8df40d51d8909efdd 275
+module meta meta.wasm sha256:7846a30f1baabdaff24ac1e4a0e21daf3c9782e16377f370327c13a89e1e71f3 788 kind=0
+module fn fn.wasm sha256:82a141e738ff0f2802156faeffc9bfca5434ac1721b3d0854213f129c6379951 963 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/next-member"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01next-member"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "update"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x02:rr"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "swap!"
+leaf fn 7 "\x02:members"
+leaf fn 8 "empty?"
+leaf fn 9 "eve.thread: pool "
+leaf fn 10 "\x02:name"
+leaf fn 11 " has no thread to run on"
+leaf fn 12 "str"
+leaf fn 13 "\x02:eve.thread/refused"
+leaf fn 14 "\x02:no-threads"
+leaf fn 15 "zipmap"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/char-count"
+leaf fn 19 "vs.core/num-mod"
+leaf fn 20 "nth"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

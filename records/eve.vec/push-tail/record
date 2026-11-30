@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/push-tail
 source vendor/eve/src/eve/vec.cljc
 span sha256:9ed62d965b92e2515d5a00b446c6d1f951c1c9b70eba1cf102bdc92e638fcd61 744
-module meta meta.wasm sha256:d70d77f14af89498bb6c6ac9bc5b6d1c5f217f7bbaff260ef55fcbf9467aeb84 779 kind=0
-module fn fn.wasm sha256:79dd3a53bde300c51a025a5b5b32181ad5ba8a2fdfd34085fc8d12b8c8a401df 21180 kind=1 arity=69
+module meta meta.wasm sha256:e69b2ff1b7f6a301bf82243b9cd3bcc336255f04f307e95ccb175e8db9c04f8d 857 kind=0
+module fn fn.wasm sha256:5a03b93b8bbf8e51a96d1e827cd28d3772dc85bf098ee744147dcad90e24f5d4 20581 kind=1 arity=69
 leaf meta 0 "eve.vec/push-tail"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,5 +57,5 @@ inline eve.vec/alloc-node!
 inline eve.vec/clone-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

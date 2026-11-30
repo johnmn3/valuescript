@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.net.bytes/read-i32le
+source src/vs/base/net/bytes.vs
+span sha256:04d00f6e5f6af03f3d8f8f410ee0d2f054c462de16a70bb1295a9b54e216c9c2 136
+order 1000000
+module fn fn.wasm sha256:7631a2efed9fb38c1c219b3d4f6b2813ac59e2d67dde0859eccddcc0fca2889d 981 kind=1 arity=66
+leaf fn 0 "vs.base.net.bytes/at"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/WASM_PAGE
+source src/vs/base/region.vs
+span sha256:13937994decb9004928ad5a321b019725992a01e728aab2199733ba6c3eef934 31
+module value value.wasm sha256:089d2dd25bb1895037fff400ffa8dc523dd1e32fe22c2c14026eed5c0f94aa7c 467 kind=2
+leaf value 0 "vs.base.region/WASM_PAGE"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

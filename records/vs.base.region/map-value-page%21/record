@@ -1,0 +1,22 @@
+vs-record 1
+name vs.base.region/map-value-page!
+source src/vs/base/region.vs
+span sha256:9272a2df003d65daab1c9cc7422c0c3e47b0548fe663e7919ca405e8ac8bcaa5 512
+order 1000000
+module fn fn.wasm sha256:951fd79c1c9f28766e430fe7ca79284b55566dc25015ac2037add64c865dc8fc 1145 kind=1 arity=66
+leaf fn 0 "vs.base.region/OP_PAGE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.base.region/request!"
+leaf fn 3 "number?"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.mmap: "
+leaf fn 6 "cannot map page file page."
+leaf fn 7 ": errno "
+leaf fn 8 "str"
+leaf fn 9 "\x02:errno"
+leaf fn 10 "\x02:path"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

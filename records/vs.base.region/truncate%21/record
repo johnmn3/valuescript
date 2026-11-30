@@ -1,0 +1,24 @@
+vs-record 1
+name vs.base.region/truncate!
+source src/vs/base/region.vs
+span sha256:ed855b3e582628b35877e589346508830b32050406ef551647770817f12c924e 367
+order 1000000
+module fn fn.wasm sha256:5f3dc888dee05bd84236a9053a9fe68ead0b0892516851535d16db0163768c72 1173 kind=1 arity=66
+leaf fn 0 "\x02:path"
+leaf fn 1 "get"
+leaf fn 2 "vs.base.region/OP_TRUNC"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x02:addr"
+leaf fn 5 "vs.base.region/request!"
+leaf fn 6 "number?"
+leaf fn 7 "less-than"
+leaf fn 8 "vs.mmap: "
+leaf fn 9 "cannot truncate "
+leaf fn 10 ": errno "
+leaf fn 11 "str"
+leaf fn 12 "\x02:errno"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

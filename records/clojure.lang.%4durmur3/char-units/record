@@ -1,0 +1,21 @@
+vs-record 1
+name clojure.lang.Murmur3/char-units
+source src/clojure/lang/Murmur3.vs
+span sha256:bb159660ce761f538cb7b8e6e6dcf0bd604c929901dfb0f879704ba9253af3ab 502
+order 1000000
+module fn fn.wasm sha256:20bfd40fd33e7a3e6225da6b8661293aa7a0b4414c4cc770398abd3c3ee9d66e 1509 kind=1 arity=65
+leaf fn 0 "clo-2e924252fefc42c5"
+leaf fn 1 "identity"
+leaf fn 2 "clo-d2e881efa430d0fb"
+leaf fn 3 "vs.core/prog-h-worker?"
+leaf fn 4 "vs.core/prog--available-processors--0"
+leaf fn 5 "vs.core/prog-h-fold-counted?"
+leaf fn 6 "count"
+leaf fn 7 "less-than"
+leaf fn 8 "clo-a153cdabb8dc40e6"
+leaf fn 9 "clo-0f1f4215a8a17154"
+leaf fn 10 "quot"
+leaf fn 11 "vs.core/split"
+leaf fn 12 "vs.core/prog-h-fold-site"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

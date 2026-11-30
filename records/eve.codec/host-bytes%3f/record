@@ -1,0 +1,29 @@
+vs-record 1
+name eve.codec/host-bytes?
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:a727d6093f7bef2399f66b11b87d8774ac9b3b951bc9cc3a6526bc0f29d73d28 184
+module meta meta.wasm sha256:75be9d4166d4fd9df29c9f425508d82ca1f53cd3a4d6070f6e24ba959ab454cb 874 kind=0
+module fn fn.wasm sha256:a4e95414d48f7f168e37b91d8686c33c0b1ea8276ddc08d3b247eb9ec911c58e 628 kind=1 arity=65
+leaf meta 0 "eve.codec/host-bytes?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-bytes?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "v is a host byte array: written as the bytes scalar (tag 0x28), never as a\x0a   reference or an eve array."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "some?"
+leaf fn 1 "eve.codec/bytes-type"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.interop/type-of"
+leaf fn 4 "identical?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -57,7 +57,7 @@
 ;; task; catchable errors are caught per item and delivered/recorded, never wedging the loop).
 
 (ns cljs-thread.core {:vs/lang true}
-  (:require [vs.thread :as thread]))
+  (:require [vs.base.thread :as thread]))
 
 ;; ── the current logical thread ───────────────────────────────────────
 ;; The named context a body runs in: :core on the main thread and anywhere outside a named
@@ -372,7 +372,7 @@
   (let [[_conveyer _opts body] (if (and (= 1 (count xs)) (map? (first xs)))
                                  [[] {} xs]
                                  (-parse-args xs))]
-    `(vs.thread/thread-future (fn [] ~@body))))
+    `(vs.base.thread/thread-future (fn [] ~@body))))
 
 (defmacro in
   "Run the body on the target thread; the answer is a derefable handle whose deref blocks

@@ -1,0 +1,31 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-idoor
+source src/vs/jit_wasm.vs
+span sha256:df56af274af9337f12337eed9e774355fa237f16c556e43fefea09acdcbd96ff 718
+module fn fn.wasm sha256:7179ff3211d261540e4c75b0f1d82a6fe7e0f3046f6bb2ff595495d0323a287c 3960 kind=1
+leaf fn 0 "vs.jit-wasm/w5-idoor-rmt"
+leaf fn 1 "vs.jit-wasm/w5-idoor-inits"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/-ACCB-TK"
+leaf fn 4 "lookup-value"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "vs.jit-wasm/emit-gap"
+leaf fn 7 "nth"
+leaf fn 8 "vs.jit-wasm/w5-emit-idoor-test"
+leaf fn 9 "count"
+leaf fn 10 "vs.jit.wasm-builder/i32-and"
+leaf fn 11 "vs.jit-wasm/w6-valtype"
+leaf fn 12 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 13 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 14 "vs.jit-wasm/w5-idoor-env"
+leaf fn 15 "vs.jit-wasm/w5-emit-loop-at1"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 17 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 18 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 19 "vs.jit-wasm/frame-create"
+leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/-vnth
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

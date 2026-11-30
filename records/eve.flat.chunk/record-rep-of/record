@@ -1,14 +1,14 @@
 vs-record 1
 name eve.flat.chunk/record-rep-of
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-order 1009355
-module fn fn.wasm sha256:cee4ac6d50811f4e32540013bd4a47b14c15e0e3f9af4beabaa087d36840f4b1 575 kind=1 arity=65
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+order 1000000
+module fn fn.wasm sha256:9652c427ae3e1991b0633c682febd3efd4b36d28e60092e1d5352284b4da0f0b 650 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IRecordInfo--vs-t--tkey"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 leaf fn 3 "eve.flat.chunk/IRecordInfo--vs-t--fp"
-leaf fn 4 "eve.flat.chunk/IMapSource--vs-t--entries"
+leaf fn 4 "eve.flat.chunk/-entries"
 leaf fn 5 "eve.flat.chunk/record-entries-rep"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

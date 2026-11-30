@@ -1,0 +1,27 @@
+vs-record 1
+name eve.crc32/table
+source vendor/eve/src/eve/crc32.cljc
+span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
+module value value.wasm sha256:cf127581a326bf93d1b8cc0b4f6fd1c1dd4e21aee1fddf0f457dcdada1f974f1 615 kind=2
+module meta meta.wasm sha256:7cf6fa46683feb21e731ddbd5e5bc1e84ea7b28585e0a3d7fcd4ea572d9cae8f 784 kind=0
+leaf value 0 "eve.crc32/table"
+leaf value 1 "clo-dac320f9360a08ad"
+leaf value 2 "range"
+leaf value 3 "vec"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.crc32/table"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crc32"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01table"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "The 256-entry table of the reflected polynomial, each entry in [0, 2^32)."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

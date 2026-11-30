@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ef97fe2fc758632a
+source src/java/lang/Boolean.vs
+span sha256:a16ac0f05ad0963f5c1f8dbf141cc1b350f26899d930a08652ceeae1c5a618df 485
+module clo-ef97fe2fc758632a clo-ef97fe2fc758632a.wasm sha256:c8246af925caf4e59f78beab4f61f4a2b967501f2a2bcfc1e121ce7b6fdc8222 521 kind=1 cid=clo-ef97fe2fc758632a capc=0 argc=1 arity=65
+leaf clo-ef97fe2fc758632a 0 "true"
+leaf clo-ef97fe2fc758632a 1 "false"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/w5-lazy-arg-call?
+source src/vs/jit_wasm.vs
+span sha256:ad6b23275716d50a2348cee12fad48c0b946a4249b3c705290bb00ba6281336e 274
+module fn fn.wasm sha256:04222eba39be59504c33ff5f961fcf8d425a85da19486207162367df16c4e152 1311 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-u5-core-name"
+leaf fn 2 "vs.jit-wasm/w5-lazy-ctor-name?"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

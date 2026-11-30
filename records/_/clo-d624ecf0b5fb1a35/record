@@ -1,0 +1,38 @@
+vs-record 1
+name clo-d624ecf0b5fb1a35
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-d624ecf0b5fb1a35 clo-d624ecf0b5fb1a35.wasm sha256:4f10971f6cd4cd7574568a7ee9d89ce2b1393506e542485b25c17023d1df7682 2731 kind=1 cid=clo-d624ecf0b5fb1a35 capc=0 argc=3 arity=67
+leaf clo-d624ecf0b5fb1a35 0 "\x02:vs-type"
+leaf clo-d624ecf0b5fb1a35 1 "java.lang.NullPointerException"
+leaf clo-d624ecf0b5fb1a35 2 "\x02:message"
+leaf clo-d624ecf0b5fb1a35 3 "Cannot invoke \"String.length()\" because \"regex\" is null"
+leaf clo-d624ecf0b5fb1a35 4 "\x02:cause"
+leaf clo-d624ecf0b5fb1a35 5 "vs.core/rt-kvmap-own"
+leaf clo-d624ecf0b5fb1a35 6 "throw-error"
+leaf clo-d624ecf0b5fb1a35 7 "re-pattern"
+leaf clo-d624ecf0b5fb1a35 8 "string?"
+leaf clo-d624ecf0b5fb1a35 9 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-d624ecf0b5fb1a35 10 "replacement"
+leaf clo-d624ecf0b5fb1a35 11 "\" is null"
+leaf clo-d624ecf0b5fb1a35 12 "str"
+leaf clo-d624ecf0b5fb1a35 13 "map?"
+leaf clo-d624ecf0b5fb1a35 14 "get"
+leaf clo-d624ecf0b5fb1a35 15 "some?"
+leaf clo-d624ecf0b5fb1a35 16 "java.lang.CharSequence"
+leaf clo-d624ecf0b5fb1a35 17 "java.lang.Class"
+leaf clo-d624ecf0b5fb1a35 18 "values-equal"
+leaf clo-d624ecf0b5fb1a35 19 "\x02:name"
+leaf clo-d624ecf0b5fb1a35 20 "vs.interop/class-name-of"
+leaf clo-d624ecf0b5fb1a35 21 "vs.interop/linearize"
+leaf clo-d624ecf0b5fb1a35 22 "empty?"
+leaf clo-d624ecf0b5fb1a35 23 "first"
+leaf clo-d624ecf0b5fb1a35 24 "rest"
+leaf clo-d624ecf0b5fb1a35 25 "toString"
+leaf clo-d624ecf0b5fb1a35 26 "vs.interop/invoke"
+leaf clo-d624ecf0b5fb1a35 27 "class "
+leaf clo-d624ecf0b5fb1a35 28 " cannot be cast to class java.lang.String"
+leaf clo-d624ecf0b5fb1a35 29 "java.lang.ClassCastException"
+leaf clo-d624ecf0b5fb1a35 30 "clojure.string/replace-first"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

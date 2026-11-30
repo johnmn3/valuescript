@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/prog--vs-core--num-addp--&
 source src/vs/core.vs
 span sha256:8478c26e7e775327bb5d87fab470f61d0a4ae0a2aa08451ecfbc8abb325b6fd5 52
-module fn fn.wasm sha256:a47fd26d59d025e91cd02350bd01322ef98025c50196c91d2c739c08cbaafd9d 669 kind=1
+module fn fn.wasm sha256:03cdcbf0f98578dd380a6393f836ac782fb695121eb49ff849d29d528c29ca8b 693 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/num-op1"
 leaf fn 2 "vs.core/rt-seqat"
 leaf fn 3 "vs.core/num-op2"
 inline vs.core/num-fold
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

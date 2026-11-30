@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.cell/-claim-next!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:524bbe7ed26041156976fbe270d0bd86ee6abb3589a22c9785c8dbbe24832c44 537
+order 1000000
+module fn fn.wasm sha256:a5d029732a44f5fc6b745d86c879e79144a7a5e80e426956799c04c51e108d60 520 kind=1 arity=65
+leaf fn 0 "eve.thread.cell/ICell--vs-t--claim-next!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

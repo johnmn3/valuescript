@@ -1,0 +1,15 @@
+vs-record 1
+name eve.thread/schedule-at-fixed-rate!
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+module value value.wasm sha256:de6acf0e1631f6b8737e9b3bac7f057f145ebb94473bd4c5cb33c1f59e74adfb 538 kind=2
+module meta meta.wasm sha256:04d0a1bd855f6e145b93d552bfc63c3cb28f170a56c6dfc55646477f1bface21 499 kind=0
+leaf value 0 "eve.thread/schedule-at-fixed-rate!"
+leaf value 1 "eve.thread.pool/schedule-at-fixed-rate!"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread/schedule-at-fixed-rate!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

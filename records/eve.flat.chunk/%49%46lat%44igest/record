@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/IFlatDigest
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1bd6736410b8c7db3ff6c64838306061b66fffd012a5dcf1f59d3e6e33a2bb4d 39
-module value value.wasm sha256:939a3e35c95f55140c41f4858a1c54c126b386cfc0f4e0fb0281952564afef85 414 kind=2
-module meta meta.wasm sha256:73ab0bba1a46c2ef6b443d19daca59cade8c70bdd6624068a2ed701246352dcf 413 kind=0
-module meta.1 meta.1.wasm sha256:0fed4de3e4f615da05ab8a59ab399c2835b77bcfea10ee1f8d4ee31ba16dc34a 683 kind=0
-module meta.2 meta.2.wasm sha256:26483c0c75bfb5041deb496aceb6f6496d8c59e0bcab987db3de17ac1e5ac640 669 kind=0
+module value value.wasm sha256:0d845a6e8ae800c3394aca69576626f22dc4e639246c82073f5233e7a4858f29 492 kind=2
+module meta meta.wasm sha256:cde1ea64bec97516d2512a13472b0b30879971818f4feeb78d06f68e844ae7b1 491 kind=0
+module meta.1 meta.1.wasm sha256:8278346d93d3c5e128a7ca6b1839e09207180ff57b4e9d4479b4b2b93cec8332 762 kind=0
+module meta.2 meta.2.wasm sha256:93dac7ef8d8a5a4efc6b50fa49175a5980cd561191a5758018d7911e097e475a 748 kind=0
 leaf value 0 "eve.flat.chunk/IFlatDigest"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/IFlatDigest--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

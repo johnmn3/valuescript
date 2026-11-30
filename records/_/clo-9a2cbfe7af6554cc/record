@@ -1,0 +1,29 @@
+vs-record 1
+name clo-9a2cbfe7af6554cc
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:da3aa04a40a3409d63669fdaf41e2d9b8650644d2eb64a157e506099d9fa4c33 1194
+module clo-9a2cbfe7af6554cc clo-9a2cbfe7af6554cc.wasm sha256:6a8d5a3ae3241c4689b42f894284b07771309614839b921c8f14d5a1a980142f 1424 kind=1 cid=clo-9a2cbfe7af6554cc capc=0 argc=1 arity=65
+leaf clo-9a2cbfe7af6554cc 0 "seq?"
+leaf clo-9a2cbfe7af6554cc 1 "first"
+leaf clo-9a2cbfe7af6554cc 2 "\x01let"
+leaf clo-9a2cbfe7af6554cc 3 "\x01let*"
+leaf clo-9a2cbfe7af6554cc 4 "\x01loop"
+leaf clo-9a2cbfe7af6554cc 5 "\x01loop*"
+leaf clo-9a2cbfe7af6554cc 6 "\x01binding"
+leaf clo-9a2cbfe7af6554cc 7 "set"
+leaf clo-9a2cbfe7af6554cc 8 "contains?"
+leaf clo-9a2cbfe7af6554cc 9 "second"
+leaf clo-9a2cbfe7af6554cc 10 "vector?"
+leaf clo-9a2cbfe7af6554cc 11 "eve.types/bind-names"
+leaf clo-9a2cbfe7af6554cc 12 "make-fn-value"
+leaf clo-9a2cbfe7af6554cc 13 "take-nth"
+leaf clo-9a2cbfe7af6554cc 14 "mapcat"
+leaf clo-9a2cbfe7af6554cc 15 "\x01fn"
+leaf clo-9a2cbfe7af6554cc 16 "\x01fn*"
+leaf clo-9a2cbfe7af6554cc 17 "clo-19a3406962dc2fa3"
+leaf clo-9a2cbfe7af6554cc 18 "rest"
+leaf clo-9a2cbfe7af6554cc 19 "\x01letfn"
+leaf clo-9a2cbfe7af6554cc 20 "vs.core/num-equals"
+leaf clo-9a2cbfe7af6554cc 21 "clo-07726216712495f9"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,7 @@ vs-record 1
 name clo-ec78864dfdcfbb5f
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
-order 1011245
-module clo-ec78864dfdcfbb5f clo-ec78864dfdcfbb5f.wasm sha256:91daed9eb23399c31eaa15c5968591fc54fdc95fbd842922fdadb71fab6f0849 1415 kind=1 cid=clo-ec78864dfdcfbb5f capc=2 argc=1 arity=67
+module clo-ec78864dfdcfbb5f clo-ec78864dfdcfbb5f.wasm sha256:d29898ca21eec01cfb69c18933e697c2a07f05714bbab5d743bac51e87d03f8b 1574 kind=1 cid=clo-ec78864dfdcfbb5f capc=2 argc=1 arity=67
 leaf clo-ec78864dfdcfbb5f 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf clo-ec78864dfdcfbb5f 1 "lookup-value"
 leaf clo-ec78864dfdcfbb5f 2 "vs.core/rt-ptab-call1"
@@ -24,5 +23,5 @@ leaf clo-ec78864dfdcfbb5f 16 "eve.array/IEveArray--vs-t--aget"
 leaf clo-ec78864dfdcfbb5f 17 "vs.core/rt-ptab-call2"
 leaf clo-ec78864dfdcfbb5f 18 "vs.core/rt-kvmap-own"
 leaf clo-ec78864dfdcfbb5f 19 "first"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

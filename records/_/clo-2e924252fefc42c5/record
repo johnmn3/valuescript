@@ -1,0 +1,10 @@
+vs-record 1
+name clo-2e924252fefc42c5
+source src/clojure/lang/Murmur3.vs
+span sha256:bb159660ce761f538cb7b8e6e6dcf0bd604c929901dfb0f879704ba9253af3ab 502
+module clo-2e924252fefc42c5 clo-2e924252fefc42c5.wasm sha256:7740493e7d0896064e6bdcb74aa961f1dc0ae6472e206d1fcd72e55c16cc06ce 872 kind=1 cid=clo-2e924252fefc42c5 capc=0 argc=2 arity=66
+leaf clo-2e924252fefc42c5 0 "quot"
+leaf clo-2e924252fefc42c5 1 "conj"
+leaf clo-2e924252fefc42c5 2 "rem"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

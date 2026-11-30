@@ -1,0 +1,23 @@
+vs-record 1
+name clo-cf410ab74e12f6a4
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:4ba0790341046921d3d7023386b553a23d7a8f8dad9089fa8343ec51fafbc692 500
+module clo-cf410ab74e12f6a4 clo-cf410ab74e12f6a4.wasm sha256:075d3cadf34cab717e82e5f6fe17b6ffe9b82446c7e55659346ac27e6983b1ca 1482 kind=1 cid=clo-cf410ab74e12f6a4 capc=3 argc=1 arity=68
+leaf clo-cf410ab74e12f6a4 0 "System/currentTimeMillis"
+leaf clo-cf410ab74e12f6a4 1 "\x02:claim"
+leaf clo-cf410ab74e12f6a4 2 "get"
+leaf clo-cf410ab74e12f6a4 3 "vs.core/num-equals"
+leaf clo-cf410ab74e12f6a4 4 "\x02:running"
+leaf clo-cf410ab74e12f6a4 5 "\x02:state"
+leaf clo-cf410ab74e12f6a4 6 "\x02:blocked"
+leaf clo-cf410ab74e12f6a4 7 "\x02:done"
+leaf clo-cf410ab74e12f6a4 8 "\x02:value"
+leaf clo-cf410ab74e12f6a4 9 "assoc"
+leaf clo-cf410ab74e12f6a4 10 "\x02:blocked-on"
+leaf clo-cf410ab74e12f6a4 11 "\x02:failed"
+leaf clo-cf410ab74e12f6a4 12 "\x02:error"
+leaf clo-cf410ab74e12f6a4 13 "identical?"
+leaf clo-cf410ab74e12f6a4 14 "\x02:waiters"
+leaf clo-cf410ab74e12f6a4 15 "vs.core/rt-setof-own"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

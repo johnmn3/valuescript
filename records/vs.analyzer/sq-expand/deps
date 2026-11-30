@@ -14,6 +14,7 @@ vs.analyzer/keyword-form?
 vs.analyzer/make-list
 vs.analyzer/mx-err
 vs.analyzer/reader-accum-new
+vs.analyzer/reader-symbol
 vs.analyzer/sq-concat
 vs.analyzer/sq-intern!
 vs.analyzer/sq-nested?

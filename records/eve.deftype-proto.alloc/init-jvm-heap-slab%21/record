@@ -1,9 +1,28 @@
 vs-record 1
 name eve.deftype-proto.alloc/init-jvm-heap-slab!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
-order 1003225
+span sha256:8df2511622fc8c312c275258867461e85ab118431e82940c198b9a85dc263fae 1248
+module meta meta.wasm sha256:f0c5b179f49efaa1b77562036989f88d1c53c134ce045a2e37bf583af55dd70d 1043 kind=0
 module fn fn.wasm sha256:0d793ea7810db09e9cce12612eaf71acdf5d4eb6f2696c185915b84a085b2ba9 4227 kind=1 arity=66 rest=1
+leaf meta 0 "eve.deftype-proto.alloc/init-jvm-heap-slab!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01init-jvm-heap-slab!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create a single in-memory slab for class-idx using a heap region.\x0a        Writes the slab header and returns the initialized region."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01class-idx"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x02:keys"
+leaf meta 14 "\x01capacity"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "seq?"
@@ -53,5 +72,9 @@ leaf fn 45 "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"
 leaf fn 46 "eve.deftype-proto.data/SLAB_HDR_CLASS_IDX"
 leaf fn 47 "eve.deftype-proto.data/SLAB_HDR_BITMAP_OFFSET"
 leaf fn 48 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
+inline eve.deftype-proto.data/slab-layout
+inline eve.deftype-proto.data/slab-size
+inline eve.mem/-store-i32!
+inline eve.region/make-heap-region
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-341 2 2 3 2 31
-435 0 0 0 0 0
-436 2 3 36 3 57
-445 2 3 3 3 58 vs.reader/reader-wrap-core
-494 0 0 0 0 0
+b0+11 2 2 3 2 31
+b0+102 0 0 0 0 0
+b0+103 2 3 36 3 57
+b0+109 2 3 3 3 58 vs.reader/reader-wrap-core
+b0+137 0 0 0 0 0

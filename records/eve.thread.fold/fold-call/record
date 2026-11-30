@@ -1,0 +1,48 @@
+vs-record 1
+name eve.thread.fold/fold-call
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:5e3493586fbcb34a07c7c16d79ab1a4c0b1befaae67fbe73452a22a804bbf03d 638
+module meta meta.wasm sha256:567e71f62690b13c4cbf4c13c1593b456b5a4e7a4bd095c7a69df2a3d40920fb 1148 kind=0
+module fn fn.wasm sha256:cdb2ff5a508269c435ba61b7ee104e4e99903cca102c8829204b7f3d74569e1b 2378 kind=1 arity=68
+leaf meta 0 "eve.thread.fold/fold-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fold-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A fold chunk's [f args] on p: a closure where its threads share this heap; else the registered task reduce-chunk\x0a   with combinef's and reducef's names \xe2\x80\x94 or, when either is no registered task, the closure, which the pool refuses\x0a   with the rule's message."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01kv?"
+leaf meta 13 "\x01combinef"
+leaf meta 14 "\x01reducef"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:local"
+leaf fn 1 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "\x02:form"
+leaf fn 5 "get"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "symbol?"
+leaf fn 8 "eve.thread.task/task-names"
+leaf fn 9 "deref"
+leaf fn 10 "eve.thread.task/tasks"
+leaf fn 11 "\x02:eve.thread.fold/task"
+leaf fn 12 "\x02:hash"
+leaf fn 13 "identity"
+leaf fn 14 "eve.thread.task/task-fn"
+leaf fn 15 "clo-b5580742ff259173"
+leaf fn 16 "clo-a6ad75cd74302a3b"
+inline eve.thread.fold/a-fn
+inline eve.thread.fold/fn-ref
+inline eve.thread.fold/shares-heap?
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

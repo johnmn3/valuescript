@@ -1,10 +1,11 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.flat-io/u16
 eve.flat-io/u32
 eve.flat.chunk/bytes-range
 eve.flat.chunk/off-at
 eve.flat.chunk/width-of
-list
 vs.core/num-add
 vs.core/num-inc
 vs.core/num-mul

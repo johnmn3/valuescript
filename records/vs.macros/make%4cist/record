@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/makeList
 source src/vs/macros.vs
 span sha256:81f6051ac45e4ed5c22ec5164b9d83327fb679811d05944764a1087d2576da16 38
-module fn fn.wasm sha256:1e3bdb97a52adb9fe45eec6979310f1a9844c2d25773e942258b4480f76e687b 941 kind=1
+module fn fn.wasm sha256:f829381d785ece17f67b95ff0dd69ce7edb8f978dc5e9ef83b9a5cdb4e5df94f 965 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.kernel-collections/reader_accum_push"
 leaf fn 6 "vs.form-runtime/makeList"
 inline vs.macros/-make-list
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

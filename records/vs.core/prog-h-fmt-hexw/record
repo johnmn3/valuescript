@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-hexw
 source src/vs/core.vs
 span sha256:a58dfd1d95477d89908e51f4248d508100d399781f15cf877892d08811ae0141 117
-module fn fn.wasm sha256:550ef39e529dc63ea1f782cb1f86e54aa1721d0fe04e7d6b28bc6d571bc70d67 1131 kind=1
+module fn fn.wasm sha256:460af89a1194a4dace6ad110a17724ae1d49803d43faf224d884d7e7edc3f2ad 1192 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "0"
 leaf fn 2 ""
@@ -15,4 +15,4 @@ leaf fn 8 "vs.core/rt-strlen"
 inline vs.core/prog-h-fmt-radix
 inline vs.core/prog-h-fmt-rep
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

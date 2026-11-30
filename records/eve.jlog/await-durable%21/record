@@ -1,0 +1,76 @@
+vs-record 1
+name eve.jlog/await-durable!
+source vendor/eve/src/eve/jlog.cljc
+span sha256:c0cb9c28fdbabf21c1aa2ffdb2c4e621d22f9df7e00914d892c1456b43073770 675
+module meta meta.wasm sha256:ad51e5486ff540b72f97d7809e2ad7129d4c5728654d75ec9399756513ca8865 1075 kind=0
+module fn fn.wasm sha256:eb141b29db4aab2a097c1867f041b184fd5a8a280e9ecf653cf98426c584c6db 15592 kind=1 arity=69
+leaf meta 0 "eve.jlog/await-durable!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01await-durable!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Return once the watermark has passed SEQ. Forces what is ready (force-through!); a hole at the watermark whose\x0a   reserver is dead (STALE?, STALE-MS) is voided after (FORCE!); otherwise waits on the watermark word."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01seq"
+leaf meta 13 "\x01stale?"
+leaf meta 14 "\x01stale-ms"
+leaf meta 15 "\x01force!"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "get"
+leaf fn 2 "eve.jlog/H_DURABLE"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 5 "vs.core/rt-ptab-call2"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "\x02:mask"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "eve.jlog/decode-at"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "vs.core/num-uint"
+leaf fn 12 "vs.core/num-long"
+leaf fn 13 "=="
+leaf fn 14 "\x02:n"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-pos?"
+leaf fn 17 "vs.core/num-min"
+leaf fn 18 "seq?"
+leaf fn 19 "seq-to-map-for-destructuring"
+leaf fn 20 "\x02:data-off"
+leaf fn 21 "eve.jlog/SLOT_BYTES"
+leaf fn 22 "vs.core/num-mul"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "eve.mem/sync-region!"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 27 "vs.core/rt-ptab-fn"
+leaf fn 28 "apply"
+leaf fn 29 "eve.mem/IMemRegion--vs-t--notify-i32!"
+leaf fn 30 "vs.core/rt-ptab-call3"
+leaf fn 31 "System/currentTimeMillis"
+leaf fn 32 "\x02:s"
+leaf fn 33 "eve.jlog/STATE_BASE"
+leaf fn 34 "vs.core/num-gt"
+leaf fn 35 "eve.jlog/OWNER_RESOLVED"
+leaf fn 36 "eve.jlog/K_VOID"
+leaf fn 37 "\x02:nonce"
+leaf fn 38 "eve.jlog/encode-record"
+leaf fn 39 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 40 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 41 "eve.mem/IMemRegion--vs-t--wait-i32!"
+inline eve.jlog/force-through!
+inline eve.jlog/hole-dead?
+inline eve.jlog/resolve-void!
+inline eve.jlog/serial-
+inline eve.mem/-wait-i32!
+inline eve.process/now-ms
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

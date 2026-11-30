@@ -1,0 +1,9 @@
+vs-record 1
+name clo-baf918f9795eb052
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-baf918f9795eb052 clo-baf918f9795eb052.wasm sha256:5e8419284f64a2fcb1b03cbab422748ab41aa33359459bc4f2542a3cd2957770 582 kind=1 cid=clo-baf918f9795eb052 capc=0 argc=2 arity=66
+leaf clo-baf918f9795eb052 0 "string?"
+leaf clo-baf918f9795eb052 1 "values-equal"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

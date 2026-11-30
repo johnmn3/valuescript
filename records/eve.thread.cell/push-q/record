@@ -1,0 +1,31 @@
+vs-record 1
+name eve.thread.cell/push-q
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:4f323584e74e5ce679cd7c255b0954ebdf4ddfb6cd82205402d50987881b5059 68
+module meta meta.wasm sha256:d3108b4cb7609e1a40be65eb2dc624c094fdd7a0bfacef5b587326618b8d8892 795 kind=0
+module fn fn.wasm sha256:7168e7685b89e0bb9e0833e7c6f753f5a41cd2788817b8196fe93a4a8489590d 572 kind=1 arity=66
+leaf meta 0 "eve.thread.cell/push-q"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01push-q"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "\x01e"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:q"
+leaf fn 1 "\x02:t"
+leaf fn 2 "get"
+leaf fn 3 "assoc-in"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "lookup-value"
+leaf fn 6 "update"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

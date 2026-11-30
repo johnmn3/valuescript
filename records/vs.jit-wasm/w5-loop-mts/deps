@@ -1,6 +1,7 @@
 *
 +
 <
+=
 >=
 inc
 vs.jit-wasm/-v2
@@ -12,7 +13,9 @@ vs.jit-wasm/ir-bind-slot
 vs.jit-wasm/ir-body
 vs.jit-wasm/nbinds
 vs.jit-wasm/w5-collect-recur-feeds
+vs.jit-wasm/w5-env-get
 vs.jit-wasm/w5-env-put
+vs.jit-wasm/w5-idoor-mark
 vs.jit-wasm/w5-init-mt
 vs.jit-wasm/w5-loop-env
 vs.jit-wasm/w5-loop-join

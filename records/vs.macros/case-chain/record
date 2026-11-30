@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/case-chain
 source src/vs/macros.vs
 span sha256:5ae54f8e0c5bb1a5f83c81309b3a8e61fe690af15860644417e5291c09ff57e4 654
-module fn fn.wasm sha256:d58aed6e97a24eab19b21e198075ab28066d6abd0ac34962813dcd31158266e4 2874 kind=1
+module fn fn.wasm sha256:146724c3527833abdc0e10f3250f48bd5e0abe9566a32c8443b5422660d1f08e 2946 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.form-runtime/formCount"
@@ -24,4 +24,4 @@ inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,0 +1,28 @@
+vs-record 1
+name eve.deftype-proto.emission/lookup-protocols
+source vendor/eve/src/eve/deftype_proto/emission.cljc
+span sha256:3d37608d8c2439e179fc4fd08295abe289df36d57c6ab3eccea604211210c55d 465
+module value value.wasm sha256:8fd7687b9c58757e6216f23c8a9355d791d6a95a07bcc1c949f3be7a07eb8862 625 kind=2
+module meta meta.wasm sha256:492686b8b375dc559cb7ebd4339672a1a2c6eb2eabda0c9a1407064f74265af7 734 kind=0
+leaf value 0 "eve.deftype-proto.emission/lookup-protocols"
+leaf value 1 "\x01ILookup"
+leaf value 2 "\x01cljs.core\x00ILookup"
+leaf value 3 "\x01clojure.lang.ILookup"
+leaf value 4 "\x01IKeywordLookup"
+leaf value 5 "\x01clojure.lang.IKeywordLookup"
+leaf value 6 "hash-set"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.emission/lookup-protocols"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.emission"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lookup-protocols"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

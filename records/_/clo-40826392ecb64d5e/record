@@ -1,0 +1,9 @@
+vs-record 1
+name clo-40826392ecb64d5e
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:1a7f22d34b1d224d86848cb740e056053f86bacfad326374f56b6984be1301a6 1093
+module clo-40826392ecb64d5e clo-40826392ecb64d5e.wasm sha256:21ac328e444c5df4b9abd6b42d30fe26911dd5a7b6ac9a959f2079b25587f2f7 461 kind=1 cid=clo-40826392ecb64d5e capc=0 argc=0 arity=64
+leaf clo-40826392ecb64d5e 0 "\x01eve.flat.freeze\x00frozen-value"
+leaf clo-40826392ecb64d5e 1 "requiring-resolve"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

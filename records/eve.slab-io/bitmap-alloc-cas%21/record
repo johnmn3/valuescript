@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/bitmap-alloc-cas!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:020c1770bbdc6817bcc6f99418e21efec3410533863eb7adb94b29f2063d6804 501
-module meta meta.wasm sha256:71251e48174f12dfba9fd25fbf9e75a80bdf8ada8925f3a94b1eeaeea41e1e90 803 kind=0
-module fn fn.wasm sha256:0a3b75da98784e448fd665f3cdf579f7b65c8a134dc6fbe214f384c73ca971cc 2461 kind=1 arity=67
+module meta meta.wasm sha256:c667696c234563b44c8ede4cb340625c04895ff7e20893093af3f0666301212a 881 kind=0
+module fn fn.wasm sha256:a4d845c7ca84e0a381026f551e830b1d9fbcd4b97011df57dd92b7c09741d3f2 2620 kind=1 arity=67
 leaf meta 0 "eve.slab-io/bitmap-alloc-cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,5 @@ leaf fn 4 "eve.mem/imr-bitmap-alloc-cas!"
 leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "mmap/load-i32"
 leaf fn 7 "mmap/cas-i32!"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

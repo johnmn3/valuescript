@@ -2,9 +2,8 @@ vs-record 1
 name clo-53044babaecb00cb
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:ae6d84d17a4a96114097c9b592e29e09021ff0059d3deda27de636d0e167d76d 113
-order 1010907
-module clo-53044babaecb00cb clo-53044babaecb00cb.wasm sha256:218a5ffbd37c9aec80bfc4b749317df17cb1e1af1002887f9126fc79e0e88e09 620 kind=1 cid=clo-53044babaecb00cb capc=1 argc=2 arity=67
+module clo-53044babaecb00cb clo-53044babaecb00cb.wasm sha256:d2b9a1e68448865f5111f7cbeb038ff3a307a5865909507d2f54812d16822847 779 kind=1 cid=clo-53044babaecb00cb capc=1 argc=2 arity=67
 leaf clo-53044babaecb00cb 0 "eve.net.ed25519/fmul"
 leaf clo-53044babaecb00cb 1 "vs.core/num-equals"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

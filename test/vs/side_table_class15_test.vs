@@ -9,7 +9,7 @@
 ;; the symbol dropped (its row must die with it — a later block reusing the offset must not
 ;; read it). The 2-worker leg puts and gets rows on distinct long symbols concurrently
 ;; (the table's swaps under contention) and checks every read.
-;; Run: vs mesh vs/test/vs/side_table_class15_test.vs --workers 2
+;; Run: vs run --workers 2 vs/test/vs/side_table_class15_test.vs
 (ns vs.test.side-table-class15-test
   (:require [clojure.test :refer [deftest is]]))
 

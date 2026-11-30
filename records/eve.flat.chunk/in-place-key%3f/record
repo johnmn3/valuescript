@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/in-place-key?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5fe08496385e191ad34edbe69ca3e7603624bd65ccfa10b58c98baa4f250c855 473
-module meta meta.wasm sha256:19fdc925a329de3f2d6c770a7fe9bba58e06289c5f26dc41a3db995451739d44 1116 kind=0
-module fn fn.wasm sha256:fc46d2bdb9bdb08c0bc31ff1d354616b0bad36bc5ae429a3858f83c44ff7ffec 900 kind=1 arity=65
+module meta meta.wasm sha256:9095ea7191eec6bd327e0938cfb6c789157379e1d44961cb5fc528ba0955f787 1194 kind=0
+module fn fn.wasm sha256:0c8b0a8744c082ee81989b51dd3ef435d18a1ae8e9d2fc03ed1d34860f17710b 998 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/in-place-key?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 3 "vs.core/num-integer?"
 leaf fn 4 "boolean?"
 leaf fn 5 "char?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

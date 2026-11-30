@@ -1,0 +1,17 @@
+vs-record 1
+name clo-625137c5a0e60d43
+source vendor/eve/src/eve/mem.cljc
+span sha256:14ade33df7075ee5f136f4a7d5a1de9d849b0b2f501dccfb131a3e2dd22f0409 546
+module clo-625137c5a0e60d43 clo-625137c5a0e60d43.wasm sha256:dc479cf9bbe13891e6be4c76b8116e9af5c6c478ec86dff525a681dacc4f69ce 2180 kind=1 cid=clo-625137c5a0e60d43 capc=0 argc=3 arity=67
+leaf clo-625137c5a0e60d43 0 "byte-array"
+leaf clo-625137c5a0e60d43 1 "vs.core/num-bnot"
+leaf clo-625137c5a0e60d43 2 "vs.core/rt-lng-bits"
+leaf clo-625137c5a0e60d43 3 "vs.core/num-ubyte"
+leaf clo-625137c5a0e60d43 4 "vs.core/rt-store!"
+leaf clo-625137c5a0e60d43 5 "vs.core/rt-acc-set"
+leaf clo-625137c5a0e60d43 6 "aset"
+leaf clo-625137c5a0e60d43 7 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf clo-625137c5a0e60d43 8 "lookup-value"
+leaf clo-625137c5a0e60d43 9 "vs.core/rt-ptab-call3"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

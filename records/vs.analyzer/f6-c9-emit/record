@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
-span sha256:4eb8f8e74a41dbec5a8a8f27d84d00083a94266f5a635bb86c1f12b7d3036902 1535
-module fn fn.wasm sha256:15046238a3fada11b438e0b6079bfe48ef15e7f21aa6bc151e61afe3bbf40c45 3282 kind=1
+span sha256:6a50bf0c66e1bb454b5050abcce5a0a8b042b5e919446148bba3dce822992505 4724
+module fn fn.wasm sha256:9e3567d3d55ebda9b10b5bb56dcd00309d22c3e37abf7171f62a2e71d375193b 4877 kind=1
 leaf fn 0 "i--vs-c9"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "b--vs-c9"
@@ -12,20 +12,31 @@ leaf fn 5 "vs.analyzer/accumulator-3"
 leaf fn 6 "vs.analyzer/make-list"
 leaf fn 7 "values-equal"
 leaf fn 8 "vs.analyzer/accumulator-2"
-leaf fn 9 "vs.analyzer/accumulator-4"
-leaf fn 10 "prog-h-c9-site"
-leaf fn 11 "vs.core"
-leaf fn 12 "vs.analyzer/f6-direct-walk"
-leaf fn 13 "none"
-leaf fn 14 "vs.fold"
-leaf fn 15 "vs.reader-host/keyword"
-leaf fn 16 "vs.analyzer/accumulator-6"
-leaf fn 17 "fn"
-leaf fn 18 "vs.analyzer/reader-accum-new"
-leaf fn 19 "vs.analyzer/make-vector"
-leaf fn 20 "vs.analyzer/reader-accum-push"
-leaf fn 21 "let"
+leaf fn 9 "number?"
+leaf fn 10 "vs.analyzer/accumulator-4"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/f6-c9-locals-of"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/f6-c9-ident"
+leaf fn 15 "vs.analyzer/f6-c9-slice-form"
+leaf fn 16 "r--vs-c9"
+leaf fn 17 "rerun"
+leaf fn 18 "vs.fold"
+leaf fn 19 "vs.reader-host/keyword"
+leaf fn 20 "prog-h-c9-site"
+leaf fn 21 "vs.core"
+leaf fn 22 "vs.analyzer/f6-direct-walk"
+leaf fn 23 "none"
+leaf fn 24 "vs.analyzer/accumulator-6"
+leaf fn 25 "fn"
+leaf fn 26 "vs.analyzer/reader-symbol"
+leaf fn 27 "vs.analyzer/reader-accum-push"
+leaf fn 28 "let"
+leaf fn 29 "prog-h-c9-site-e"
+leaf fn 30 "if"
+leaf fn 31 "identical?"
+leaf fn 32 "clojure.core"
 inline vs.analyzer/f6-c9-rebuild
 inline vs.analyzer/f6-c9-walked
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

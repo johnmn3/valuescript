@@ -2,14 +2,15 @@ vs-record 1
 name clo-ebf320e0d3874d4e
 source vendor/eve/src/eve/set.cljc
 span sha256:8a774ce8e09a6d19b2308becdb3806ba85d32ef7d310b0e1e28b75768bcd6ea9 9830
-order 1011185
-module clo-ebf320e0d3874d4e clo-ebf320e0d3874d4e.wasm sha256:29b85950a58ea124d4feea7f9969fbdafb0d7b6af42458de7158bbfcc7ca3f81 1154 kind=1 cid=clo-ebf320e0d3874d4e capc=1 argc=1 arity=66
+module clo-ebf320e0d3874d4e clo-ebf320e0d3874d4e.wasm sha256:72d2d2175bf7021a9178b95aae610314cc2203b443e1e5a26df7d0f735acaad6 1677 kind=1 cid=clo-ebf320e0d3874d4e capc=1 argc=1 arity=66
 leaf clo-ebf320e0d3874d4e 0 "alength"
 leaf clo-ebf320e0d3874d4e 1 "=="
-leaf clo-ebf320e0d3874d4e 2 "vs.core/rt-lng-bits"
-leaf clo-ebf320e0d3874d4e 3 "vs.core/num-ge"
-leaf clo-ebf320e0d3874d4e 4 "aget"
-leaf clo-ebf320e0d3874d4e 5 "vs.core/num-not-equals"
-leaf clo-ebf320e0d3874d4e 6 "vs.core/num-inc"
+leaf clo-ebf320e0d3874d4e 2 "vs.core/rt-scope-open-mark"
+leaf clo-ebf320e0d3874d4e 3 "vs.core/rt-lng-bits"
+leaf clo-ebf320e0d3874d4e 4 "vs.core/num-ge"
+leaf clo-ebf320e0d3874d4e 5 "vs.core/num-double"
+leaf clo-ebf320e0d3874d4e 6 "aget"
+leaf clo-ebf320e0d3874d4e 7 "vs.core/num-not-equals"
+leaf clo-ebf320e0d3874d4e 8 "vs.core/num-inc"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

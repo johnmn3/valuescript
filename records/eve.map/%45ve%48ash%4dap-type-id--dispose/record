@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/EveHashMap-type-id--dispose
 source vendor/eve/src/eve/map.cljc
 span sha256:0569b78d3f080783afc970ca0fbfa9b4f173d02338bd0724c37edc606fd95e47 327
-order 1009953
-module fn fn.wasm sha256:26c2f59009a6cbf1c9bddb5d6fa75e2d97a10db763972d44bbb7e7ad2d300960 5298 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:d4277dc92adf31a6031d46e7b2254a9816147654c781f68f94446c266334c1fd 5447 kind=1 arity=66
 leaf fn 0 "eve.map/EveHashMap--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-184380227"
@@ -31,4 +31,4 @@ leaf fn 23 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 24 "eve.deftype-proto.alloc/-sio-free!"
 leaf fn 25 "vs.core/num-long"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

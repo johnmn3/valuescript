@@ -1,0 +1,13 @@
+vs-record 1
+name clo-b717b17a4e215aa5
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:2237efabfa882e2c4bcad95f8eda3f999c32b6541748d3769525b12403f31d2e 1319
+module clo-b717b17a4e215aa5 clo-b717b17a4e215aa5.wasm sha256:f40f94f0c4d3eadf1331141dd665818bdc5af3a7a0d68f2ec0b90251e4db9588 739 kind=1 cid=clo-b717b17a4e215aa5 capc=1 argc=1 arity=66
+leaf clo-b717b17a4e215aa5 0 "seq?"
+leaf clo-b717b17a4e215aa5 1 "seq-to-map-for-destructuring"
+leaf clo-b717b17a4e215aa5 2 "\x02:methods"
+leaf clo-b717b17a4e215aa5 3 "get"
+leaf clo-b717b17a4e215aa5 4 "clo-6d61fd693f82d830"
+leaf clo-b717b17a4e215aa5 5 "mapcat"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

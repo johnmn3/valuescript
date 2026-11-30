@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Collections/frequency
 source src/java/util/Collections.vs
 span sha256:9b1214cdcdc090a03552ccae2011813eb35d96f1292ff004c085a392ede9de02 84
-order 1007371
-module fn fn.wasm sha256:3844610b53fac1e45e20191699bdba86627826a419bd10f0afd4579878c0deb4 2324 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:ae7259f1c17b9b0a292c061f677bd3ff2cd7d41dccbe8003033b0a0f15a19b19 2473 kind=1 arity=66
 leaf fn 0 "clo-a8016f5729011441"
 leaf fn 1 "map?"
 leaf fn 2 "\x02:vs-type"
@@ -31,4 +31,4 @@ leaf fn 23 "seq"
 leaf fn 24 "filter"
 leaf fn 25 "count"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

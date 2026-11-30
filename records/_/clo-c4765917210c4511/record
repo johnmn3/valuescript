@@ -1,13 +1,8 @@
 vs-record 1
 name clo-c4765917210c4511
 source vendor/eve/src/eve/vec.cljc
-span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
-order 1009699
-module clo-c4765917210c4511 clo-c4765917210c4511.wasm sha256:83eafb81aab9a677e7a298ef7655a3443b1e19af904f3fe4f2256b80c9723ff8 659 kind=1 cid=clo-c4765917210c4511 capc=0 argc=2 arity=66
-module clo-c4765917210c4511.1 clo-c4765917210c4511.1.wasm sha256:83eafb81aab9a677e7a298ef7655a3443b1e19af904f3fe4f2256b80c9723ff8 659 kind=1 cid=clo-c4765917210c4511 capc=0 argc=2 arity=66
-module clo-c4765917210c4511.2 clo-c4765917210c4511.2.wasm sha256:83eafb81aab9a677e7a298ef7655a3443b1e19af904f3fe4f2256b80c9723ff8 659 kind=1 cid=clo-c4765917210c4511 capc=0 argc=2 arity=66
-module clo-c4765917210c4511.3 clo-c4765917210c4511.3.wasm sha256:83eafb81aab9a677e7a298ef7655a3443b1e19af904f3fe4f2256b80c9723ff8 659 kind=1 cid=clo-c4765917210c4511 capc=0 argc=2 arity=66
-module clo-c4765917210c4511.4 clo-c4765917210c4511.4.wasm sha256:83eafb81aab9a677e7a298ef7655a3443b1e19af904f3fe4f2256b80c9723ff8 659 kind=1 cid=clo-c4765917210c4511 capc=0 argc=2 arity=66
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-c4765917210c4511 clo-c4765917210c4511.wasm sha256:862759ebce9e6196371d6cfbf42763378fbd1fbf28ec16921167825845930cb9 784 kind=1 cid=clo-c4765917210c4511 capc=0 argc=2 arity=66
 leaf clo-c4765917210c4511 0 "eve.flat.sister/freeze-hook"
 leaf clo-c4765917210c4511 1 "lookup-value"
 leaf clo-c4765917210c4511 2 "deref"
@@ -16,37 +11,5 @@ leaf clo-c4765917210c4511 4 "\x02:value"
 leaf clo-c4765917210c4511 5 "vs.core/rt-kvmap-own"
 leaf clo-c4765917210c4511 6 "ex-info"
 leaf clo-c4765917210c4511 7 "throw-error"
-leaf clo-c4765917210c4511.1 0 "eve.flat.sister/freeze-hook"
-leaf clo-c4765917210c4511.1 1 "lookup-value"
-leaf clo-c4765917210c4511.1 2 "deref"
-leaf clo-c4765917210c4511.1 3 "freeze: eve.flat.freeze is not loaded"
-leaf clo-c4765917210c4511.1 4 "\x02:value"
-leaf clo-c4765917210c4511.1 5 "vs.core/rt-kvmap-own"
-leaf clo-c4765917210c4511.1 6 "ex-info"
-leaf clo-c4765917210c4511.1 7 "throw-error"
-leaf clo-c4765917210c4511.2 0 "eve.flat.sister/freeze-hook"
-leaf clo-c4765917210c4511.2 1 "lookup-value"
-leaf clo-c4765917210c4511.2 2 "deref"
-leaf clo-c4765917210c4511.2 3 "freeze: eve.flat.freeze is not loaded"
-leaf clo-c4765917210c4511.2 4 "\x02:value"
-leaf clo-c4765917210c4511.2 5 "vs.core/rt-kvmap-own"
-leaf clo-c4765917210c4511.2 6 "ex-info"
-leaf clo-c4765917210c4511.2 7 "throw-error"
-leaf clo-c4765917210c4511.3 0 "eve.flat.sister/freeze-hook"
-leaf clo-c4765917210c4511.3 1 "lookup-value"
-leaf clo-c4765917210c4511.3 2 "deref"
-leaf clo-c4765917210c4511.3 3 "freeze: eve.flat.freeze is not loaded"
-leaf clo-c4765917210c4511.3 4 "\x02:value"
-leaf clo-c4765917210c4511.3 5 "vs.core/rt-kvmap-own"
-leaf clo-c4765917210c4511.3 6 "ex-info"
-leaf clo-c4765917210c4511.3 7 "throw-error"
-leaf clo-c4765917210c4511.4 0 "eve.flat.sister/freeze-hook"
-leaf clo-c4765917210c4511.4 1 "lookup-value"
-leaf clo-c4765917210c4511.4 2 "deref"
-leaf clo-c4765917210c4511.4 3 "freeze: eve.flat.freeze is not loaded"
-leaf clo-c4765917210c4511.4 4 "\x02:value"
-leaf clo-c4765917210c4511.4 5 "vs.core/rt-kvmap-own"
-leaf clo-c4765917210c4511.4 6 "ex-info"
-leaf clo-c4765917210c4511.4 7 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

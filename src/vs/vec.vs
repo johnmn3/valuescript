@@ -1,0 +1,28 @@
+(ns vs.vec
+  "vs.vec — eve's eve.vec, the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1): eve's own implementation, every public name of eve.vec under a vs.* name (its macros expand into eve's own). A program names this namespace, never eve.vec."
+  (:refer-clojure :exclude [EveVector-type-id SabVecRoot-type-id node-get nth-impl write-vec-header! read-vec-header live-offsets vec-from-header empty-vec eve-vec dispose! retire-replaced-trie-path! collect-retire-diff-offsets eve-vector? elem-block-offsets build-vec wrap-elem-block! splice-vec subvec-sharing concat-vec replace-range-vec reset-pools!])
+  (:require [eve.vec :as e]))
+
+(def EveVector-type-id e/EveVector-type-id)
+(def SabVecRoot-type-id e/SabVecRoot-type-id)
+(def node-get e/node-get)
+(def nth-impl e/nth-impl)
+(def write-vec-header! e/write-vec-header!)
+(def read-vec-header e/read-vec-header)
+(def live-offsets e/live-offsets)
+(def vec-from-header e/vec-from-header)
+(def empty-vec e/empty-vec)
+(def eve-vec e/eve-vec)
+(def dispose! e/dispose!)
+(def retire-replaced-trie-path! e/retire-replaced-trie-path!)
+(def collect-retire-diff-offsets e/collect-retire-diff-offsets)
+(def eve-vector? e/eve-vector?)
+(def elem-block-offsets e/elem-block-offsets)
+(def build-vec e/build-vec)
+(def wrap-elem-block! e/wrap-elem-block!)
+(def splice-vec e/splice-vec)
+(def subvec-sharing e/subvec-sharing)
+(def concat-vec e/concat-vec)
+(def replace-range-vec e/replace-range-vec)
+(def reset-pools! e/reset-pools!)
+

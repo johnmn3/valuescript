@@ -2,9 +2,8 @@ vs-record 1
 name eve.types/bound-names
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:da3aa04a40a3409d63669fdaf41e2d9b8650644d2eb64a157e506099d9fa4c33 1194
-module meta meta.wasm sha256:7411e95178ad14ee73a469ab0e7fccefaecafbfda5a0df446563f61f6a2e15b7 943 kind=0
-module fn fn.wasm sha256:a5f99cd42caeb89f0362aa3db19a4433adb83097aba694234d303617b455e438 619 kind=1 arity=65
-module clo-091866dc34a97348 clo-091866dc34a97348.wasm sha256:d36db8d0ac2572370991135870c7ce54758c41cbf915c69f76f1373a2d0a5d9e 538 kind=1 cid=clo-091866dc34a97348 capc=2 argc=1 arity=67
+module meta meta.wasm sha256:9cad94e3d71b7bac25b6d2ea75d8dd598f4804756ca222eea9c01ab7a41e967a 1021 kind=0
+module fn fn.wasm sha256:77285a76e745e49ca44f98f64e5edd799e0d03790d99db9d6a959e6df2e4cade 627 kind=1 arity=65
 leaf meta 0 "eve.types/bound-names"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,14 +21,12 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-0d8d7c70ca5811b4"
+leaf fn 0 "clo-9a2cbfe7af6554cc"
 leaf fn 1 "coll?"
 leaf fn 2 "lookup-value"
 leaf fn 3 "seq"
 leaf fn 4 "tree-seq"
 leaf fn 5 "mapcat"
 leaf fn 6 "set"
-leaf clo-091866dc34a97348 0 "first"
-leaf clo-091866dc34a97348 1 "eve.types/rewrite-body"
-layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

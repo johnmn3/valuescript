@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.String/str-of
 source src/java/lang/String.vs
 span sha256:ffa2880ca38082418cc01be9a4923a500cbb5e8830cd7be2ab71c6bc240c2b65 370
-order 1007534
-module fn fn.wasm sha256:5049a3c8c62893dabb4548774fdb0dab3e7b5d08c908e5adfd95052514e08034 1005 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:77c98acc448eb7327441e4bbf2b2a7f713b7f8c58bf7974d3369d3fab1324e53 1103 kind=1 arity=65
 leaf fn 0 "null"
 leaf fn 1 "string?"
 leaf fn 2 "number?"
@@ -15,4 +15,4 @@ leaf fn 7 "toString"
 leaf fn 8 "vs.interop/invoke"
 leaf fn 9 "str"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,9 +2,9 @@ vs-record 1
 name eve.array/eve-array-uninit
 source vendor/eve/src/eve/array.cljc
 span sha256:0c999535aa95cc60ca50cc65ab75973a14273987309e47cb1fb37810b80d6d72 526
-module meta meta.wasm sha256:f9c4a7600b1c6162601b82303d9240c6d6e6cfa756027536cbe0196bd402dc17 1041 kind=0
-module fn fn.wasm sha256:599cd7f27ec0eb0ce396fdda7dd6dcdb67778f8796390c51b8a1fe6556bf0970 719 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:873ad9c85a36ca1a26d3f94f0984ce9d7d55d271596ba0b0611ad2e702b1679f 8536 kind=1 arity=67
+module meta meta.wasm sha256:70d23b0e0d037c24839dba4f0f7c94b39cf8f6deae01e93d826a6b9920971b50 1119 kind=0
+module fn fn.wasm sha256:707de915c978dd344637d5553216ac3290b6e67e47b4afee82c9f8233b294909 844 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:9df5f55583acde68f747fde81433890254800d59829cc57680e4b64608a0f55e 8695 kind=1 arity=67
 leaf meta 0 "eve.array/eve-array-uninit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -88,5 +88,5 @@ leaf fn.1 52 "mmap/i32"
 inline eve.array/default-sio
 inline eve.array/make-eve-array-instance
 inline eve.array/type-kw->subtype
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

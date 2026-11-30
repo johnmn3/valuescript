@@ -1,0 +1,10 @@
+vs-record 1
+name clo-4f80bed87cd774fd
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:6c1ec3396fec8d56736cb2d476472dca2e464d758cb4920285195a55286b0f66 373
+module clo-4f80bed87cd774fd clo-4f80bed87cd774fd.wasm sha256:0e7ae82acb4c61ffd1222a25f895004fbea09a2c520d76c0d207ded02fa32809 1121 kind=1 cid=clo-4f80bed87cd774fd capc=0 argc=1 arity=65
+leaf clo-4f80bed87cd774fd 0 "vs.core/num-ge"
+leaf clo-4f80bed87cd774fd 1 "vs.core/num-le"
+leaf clo-4f80bed87cd774fd 2 "vs.core/num-sub"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

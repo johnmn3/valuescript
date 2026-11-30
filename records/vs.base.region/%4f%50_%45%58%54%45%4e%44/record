@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/OP_EXTEND
+source src/vs/base/region.vs
+span sha256:8328388ee6b98ec2823696c2af72b7216e5f25e08bdd1ca817527d93cec1cba8 27
+module value value.wasm sha256:8b36d117e080869e8f016601424393a9af3a232438fb161732f9fe8c07c42de8 462 kind=2
+leaf value 0 "vs.base.region/OP_EXTEND"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,7 @@
+vs-record 1
+name clo-5952e070bb6a6e0d
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
+module clo-5952e070bb6a6e0d clo-5952e070bb6a6e0d.wasm sha256:fba9ea9131cea1bf5fad23c9884133bf6de24a52dfabc9e9fa1ae88c2da73b15 454 kind=1 cid=clo-5952e070bb6a6e0d capc=0 argc=2 arity=66
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

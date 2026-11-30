@@ -1,0 +1,21 @@
+vs-record 1
+name clo-c7093b77f73bd7a3
+source src/java/lang/Double.vs
+span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
+module clo-c7093b77f73bd7a3 clo-c7093b77f73bd7a3.wasm sha256:10edccb85e4c7d2524ec35ea1f049d1f01fda0778e2befb3e12f79b8c7ac5488 1039 kind=1 cid=clo-c7093b77f73bd7a3 capc=0 argc=1 arity=65
+leaf clo-c7093b77f73bd7a3 0 "number?"
+leaf clo-c7093b77f73bd7a3 1 "class "
+leaf clo-c7093b77f73bd7a3 2 "vs.interop/class-name-of"
+leaf clo-c7093b77f73bd7a3 3 " cannot be cast to class "
+leaf clo-c7093b77f73bd7a3 4 "java.lang.Number"
+leaf clo-c7093b77f73bd7a3 5 "str"
+leaf clo-c7093b77f73bd7a3 6 "\x02:vs-type"
+leaf clo-c7093b77f73bd7a3 7 "java.lang.ClassCastException"
+leaf clo-c7093b77f73bd7a3 8 "\x02:message"
+leaf clo-c7093b77f73bd7a3 9 "\x02:cause"
+leaf clo-c7093b77f73bd7a3 10 "vs.core/rt-kvmap-own"
+leaf clo-c7093b77f73bd7a3 11 "throw-error"
+leaf clo-c7093b77f73bd7a3 12 "java.lang.Double/double-limbs"
+leaf clo-c7093b77f73bd7a3 13 "nth"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

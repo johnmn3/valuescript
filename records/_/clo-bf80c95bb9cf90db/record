@@ -1,0 +1,18 @@
+vs-record 1
+name clo-bf80c95bb9cf90db
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-bf80c95bb9cf90db clo-bf80c95bb9cf90db.wasm sha256:bef72bb4a72d78c2ed2bf6ea683d76cee9ea397764383331980bd2138e7f3a89 1212 kind=1 cid=clo-bf80c95bb9cf90db capc=0 argc=1 arity=65
+leaf clo-bf80c95bb9cf90db 0 "\x01_h"
+leaf clo-bf80c95bb9cf90db 1 "\x01_d"
+leaf clo-bf80c95bb9cf90db 2 "vs.core/rt-setof-own"
+leaf clo-bf80c95bb9cf90db 3 "\x02:unsynchronized-mutable"
+leaf clo-bf80c95bb9cf90db 4 "zipmap"
+leaf clo-bf80c95bb9cf90db 5 "with-meta"
+leaf clo-bf80c95bb9cf90db 6 "\x01ctx"
+leaf clo-bf80c95bb9cf90db 7 "vs.core/num-equals"
+leaf clo-bf80c95bb9cf90db 8 "\x02:tag"
+leaf clo-bf80c95bb9cf90db 9 "\x01Ctx"
+leaf clo-bf80c95bb9cf90db 10 "vs.core/rt-kvmap-own"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

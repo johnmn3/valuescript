@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+11 2 2 24 2 46
 b0+19 2 2 12 2 47 vs.jit-wasm/-u5-strget
 b0+172 2 2 3 3 60
-b0+174 2 -4 19 -4 37
+b0+174 2 3 9 3 18
 b0+311 2 3 5 3 59
 b0+318 2 3 39 3 57 vs.jit-wasm/-u5-strip-dot
 b0+548 2 3 22 3 58

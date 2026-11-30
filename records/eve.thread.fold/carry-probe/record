@@ -1,0 +1,23 @@
+vs-record 1
+name eve.thread.fold/carry-probe
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:6ef840a6707741a13e36d940a64568e6ab0816633e5e3f12ba204d7884909acb 76
+module value value.wasm sha256:13e56734602ed0d203f9ad84349142698e037324bbefcd9e45c06a4ccbcdb26c 466 kind=2
+module meta meta.wasm sha256:8c2f97848ae7eeca9bee7ae44caffc7e4348685e64630d8e264ded8ab14b0b6d 736 kind=0
+leaf value 0 "eve.thread.fold/carry-probe"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.fold/carry-probe"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01carry-probe"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The elements the carrying cost is measured with."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

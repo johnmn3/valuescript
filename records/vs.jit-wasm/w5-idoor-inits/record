@@ -1,0 +1,27 @@
+vs-record 1
+name vs.jit-wasm/w5-idoor-inits
+source src/vs/jit_wasm.vs
+span sha256:c48e670ca7fd6965c3db3febd28a0f93f15ec2229b7c80e48639e17227a29ed0 329
+module fn fn.wasm sha256:9c9a8771921ad79cbca7fb27e6d07ced63f5301c114b25acb2e50b1433f9e0dc 2731 kind=1
+leaf fn 0 "bindings"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 6 "vs.jit-wasm/frame-create"
+leaf fn 7 "vs.jit-wasm/-ACCB-TK"
+leaf fn 8 "vs.jit-wasm/w5-rung-mt"
+leaf fn 9 "vs.jit-wasm/w5-value-mt"
+leaf fn 10 "vs.jit-wasm/w6-mt-host"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.jit-wasm/w5-idoor-init?"
+leaf fn 13 "vs.jit-wasm/-acc-append"
+leaf fn 14 "conj"
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/w5-init-mt
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

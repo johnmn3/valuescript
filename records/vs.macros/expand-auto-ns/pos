@@ -14,9 +14,7 @@ b0+829 2 7 32 7 51 vs.macros/-acc1
 b0+841 2 7 21 8 65 vs.macros/-acc-into
 b0+843 2 8 32 8 64
 b0+859 2 7 21 8 65 vs.macros/-acc-into
-b0+1034 2 7 9 8 66 vs.macros/-make-list
-b0+1262 2 -67 52 -67 59
-b0+1398 2 7 9 8 66 vs.macros/-make-list
-b0+1407 2 5 7 8 67
-b0+1408 2 3 5 8 68
-b0+1409 0 0 0 0 0
+b0+1058 2 7 9 8 66 vs.macros/-make-list
+b0+1455 2 5 7 8 67
+b0+1456 2 3 5 8 68
+b0+1457 0 0 0 0 0

@@ -1,8 +1,6 @@
-clojure.core/get
 clojure.core/merge
-clojure.core/seq-to-map-for-destructuring
-clojure.core/seq?
 eve.deftype-proto.alloc/refresh!
+get
 list
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

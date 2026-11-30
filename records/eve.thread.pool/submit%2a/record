@@ -1,0 +1,59 @@
+vs-record 1
+name eve.thread.pool/submit*
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:49983e0e6bfa3ac0d4bf1eb70def4060c4ab3ef6ea8819f5de8f35b3db596986 268
+module meta meta.wasm sha256:15cf8dafe1f5bcd3335d0079d37f44bba8e18b60fe100095897e60186d85de91 835 kind=0
+module fn fn.wasm sha256:71ea438a76203e1450a7e31b9b197eec5e61695c226b90c7bfb83b35e50390a5 1938 kind=1 arity=68
+leaf meta 0 "eve.thread.pool/submit*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01submit*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01args"
+leaf meta 12 "\x01opts"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:running"
+leaf fn 1 "\x02:state"
+leaf fn 2 "get"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "eve.thread: pool "
+leaf fn 6 "\x02:name"
+leaf fn 7 " is shut down: submission refused"
+leaf fn 8 "str"
+leaf fn 9 "\x02:eve.thread/refused"
+leaf fn 10 "\x02:shutdown"
+leaf fn 11 "\x02:pool"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "eve.thread.pool/work-of"
+leaf fn 16 "eve.thread.pool/new-entry"
+leaf fn 17 "\x02:routed"
+leaf fn 18 "\x02:mode"
+leaf fn 19 "eve.thread.pool/route-next!"
+leaf fn 20 "\x02:cell"
+leaf fn 21 "eve.thread.cell/ICell--vs-t--submit!"
+leaf fn 22 "lookup-value"
+leaf fn 23 "vs.core/rt-ptab-call2"
+leaf fn 24 "\x02:door"
+leaf fn 25 "eve.thread.pool/grow!"
+leaf fn 26 "eve.thread.future/Future--vs-shape"
+leaf fn 27 "\x02:vs-lay--1479808203"
+leaf fn 28 "vs.core/rt-struct-alloc-t"
+leaf fn 29 "vs.core/rt-struct-set-mut"
+inline eve.thread.cell/-submit!
+inline eve.thread.future/future-of
+inline eve.thread.pool/refuse-if-shut!
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

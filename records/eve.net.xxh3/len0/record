@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/len0
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:c1bc8ca1461ec6566c74353c8a6fb246ee762e5f1a5c4222ea1e99caa4c4a302 97
-module meta meta.wasm sha256:0d7e023c735ba0b07a6e1bc1a321dfa03cad26830d6399bb64f3934e5ed9b166 673 kind=0
-module fn fn.wasm sha256:5475b47ba273d48961c3f6b30d9aa03f61aff4c7b00e7a977fda06d70042208c 2439 kind=1 arity=64
+module meta meta.wasm sha256:a96fe71c334ddb50d55f7ad5478a526a34a60da012d46ccebd09c61d05d6d751 752 kind=0
+module fn fn.wasm sha256:1ef50d7cd8c92457442b1acd33b4c299b765f9b25cf985312adb112e96d9441e 2517 kind=1 arity=64
 leaf meta 0 "eve.net.xxh3/len0"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 9 "eve.net.xxh3/avalanche64"
 inline eve.net.u64/xor
 inline eve.net.xxh3/s64
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

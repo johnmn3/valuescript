@@ -1,0 +1,49 @@
+vs-record 1
+name eve.thread.task/task-fn
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:fe48b9f6c052d7ac717694c48f173382a5f7438cccb4fc5e00ac2dac6bdb318c 676
+module meta meta.wasm sha256:73d377b3a43735911fa69666f52373ddffaaafa85c2d5dc7d97e82ae0d6e2333 962 kind=0
+module fn fn.wasm sha256:5d50daf87af0430aeee1fc62bff81a456ab1a5ab5451385a1e7d2b9bb1efd95a 470 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:b7483a8cc1b0209f142e32a23c9b50a752a2c97cab78e0d30430a38568d166bd 1367 kind=1 arity=66
+leaf meta 0 "eve.thread.task/task-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01task-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The fn registered as sym; when h is given it must be the form's hash this runtime registered (a runtime with\x0a   another version of the task fails loudly)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sym"
+leaf meta 12 "\x01h"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.task/task-fn"
+leaf fn.1 0 "eve.thread.task/tasks"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "deref"
+leaf fn.1 3 "get"
+leaf fn.1 4 "eve.thread: no task registered as "
+leaf fn.1 5 " in this runtime"
+leaf fn.1 6 "str"
+leaf fn.1 7 "\x02:eve.thread/refused"
+leaf fn.1 8 "\x02:unknown-task"
+leaf fn.1 9 "\x02:task"
+leaf fn.1 10 "vs.core/rt-kvmap-own"
+leaf fn.1 11 "ex-info"
+leaf fn.1 12 "throw-error"
+leaf fn.1 13 "some?"
+leaf fn.1 14 "\x02:hash"
+leaf fn.1 15 "vs.core/num-not-equals"
+leaf fn.1 16 "eve.thread: task "
+leaf fn.1 17 " differs here (form hash "
+leaf fn.1 18 ", submitted "
+leaf fn.1 19 ")"
+leaf fn.1 20 "\x02:task-skew"
+leaf fn.1 21 "\x02:fn"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,45 @@
+vs-record 1
+name eve.thread.pool/submit-through!
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:dd9cb4ca12711c29507f935bf9fcda1eb37d832bb9da591fc66b310d79ad741b 558
+module meta meta.wasm sha256:67be69fba2dd13de9b2fbbecd5dad8441004636c9b15d47faca5fb678b42b5d7 1086 kind=0
+module fn fn.wasm sha256:bbfa3dc7244407550c788d6e9845cfd5d8336a9a8cfbb6f89f36a46e33275d0c 1300 kind=1 arity=67
+leaf meta 0 "eve.thread.pool/submit-through!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01submit-through!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Submit the calls of pmap-calls' cursor st until index upto is submitted or the calls end; each call realized and\x0a   submitted once, the cursor holding what is submitted (by index) and the calls not yet realized."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01st"
+leaf meta 13 "\x01upto"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "deref"
+leaf fn 1 "seq?"
+leaf fn 2 "seq-to-map-for-destructuring"
+leaf fn 3 "\x02:futs"
+leaf fn 4 "get"
+leaf fn 5 "\x02:more"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/num-le"
+leaf fn 8 "some?"
+leaf fn 9 "seq"
+leaf fn 10 "first"
+leaf fn 11 "nth"
+leaf fn 12 "assoc"
+leaf fn 13 "lookup-value"
+leaf fn 14 "eve.thread.pool/submit"
+leaf fn 15 "conj"
+leaf fn 16 "rest"
+leaf fn 17 "swap!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

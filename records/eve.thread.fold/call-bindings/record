@@ -1,0 +1,35 @@
+vs-record 1
+name eve.thread.fold/call-bindings
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:0ca6f8d6b6c94bd13dad7f8f235a4711b5731849b4bad12d46c2d4cfee20b577 85
+module meta meta.wasm sha256:0a5a3db51a361ba1835ab77a354ec6c771fedf953ff3a927244a8dad92e003e5 776 kind=0
+module fn fn.wasm sha256:d090e253754958dec8bbceba54b1b844d52753425a33b756873716dc8c056b3d 680 kind=1 arity=64
+leaf meta 0 "eve.thread.fold/call-bindings"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01call-bindings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:frame"
+leaf fn 1 "get-thread-bindings"
+leaf fn 2 "\x02:conveyed"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "eve.thread.task/changed-binding"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "keep"
+leaf fn 7 "eve.thread.task/conveyed"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "into"
+inline eve.thread-host/capture-frame
+inline eve.thread.task/capture-conveyed
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

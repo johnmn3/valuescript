@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.String/CASE_INSENSITIVE_ORDER
 source src/java/lang/String.vs
 span sha256:c1335f508816c915a21880758897ccc24a7e0a7ad93854f19a23f7de806da6d1 66
-order 1007548
-module fn fn.wasm sha256:df473b77b1ef0392a3d843e42db1f5526a0342e52039b5b4fe4a1b48f62ec6ab 1823 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:32a9b73554937ae48cefe6b3482dccbc1249e1f2628a48f0fd72179b950b80e7 1948 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -24,4 +24,4 @@ leaf fn 16 "count"
 leaf fn 17 "values-equal"
 leaf fn 18 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/encode-body
 source src/vs/wasm/encode.vs
 span sha256:a9d611209ddf7694f14fb11449a55e17671c1c83495a4c7ff813fd6a4598c55d 873
-module fn fn.wasm sha256:901a5e93f93569c87bd13071b38bd6efced6e3aa81691acb663b77a158aa5b94 1586 kind=1
+module fn fn.wasm sha256:d1e7fc3bc1f002fa2c78f9db843ce37e732eb1859fa3c21c9151c8192f91cf6d 1644 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buf-new"
 leaf fn 1 "vs.wasm.encode/od-ensure-bytes!"
 leaf fn 2 "nth"
@@ -19,16 +19,17 @@ leaf fn 12 "str"
 leaf fn 13 "throw-error"
 leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-length"
 leaf fn 15 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 16 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
-leaf fn 17 "vs.wasm.encode/od-byte-state"
-leaf fn 18 "lookup-value"
-leaf fn 19 "deref"
-leaf fn 20 "second"
-leaf fn 21 "aget"
-leaf fn 22 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 16 "vs.core/rt-scope-open-mark"
+leaf fn 17 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
+leaf fn 18 "vs.wasm.encode/od-byte-state"
+leaf fn 19 "lookup-value"
+leaf fn 20 "deref"
+leaf fn 21 "second"
+leaf fn 22 "aget"
+leaf fn 23 "vs.wasm.encode/__vs-rt-strput"
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put8
 inline vs.wasm.encode/strv
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

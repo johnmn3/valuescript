@@ -1,0 +1,25 @@
+vs-record 1
+name clo-d29188e2912f0989
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-d29188e2912f0989 clo-d29188e2912f0989.wasm sha256:ff4a063c732cd0fdd10bd7045595a76f35b73654025ec1d3186df3791564bc42 1909 kind=1 cid=clo-d29188e2912f0989 capc=0 argc=2 arity=66
+leaf clo-d29188e2912f0989 0 "vs.core/rt-map?"
+leaf clo-d29188e2912f0989 1 "\x02:vs-type"
+leaf clo-d29188e2912f0989 2 "get"
+leaf clo-d29188e2912f0989 3 "count"
+leaf clo-d29188e2912f0989 4 "vs.interop/invoke"
+leaf clo-d29188e2912f0989 5 "coll?"
+leaf clo-d29188e2912f0989 6 "vs.core/char-count"
+leaf clo-d29188e2912f0989 7 "alength"
+leaf clo-d29188e2912f0989 8 "vs.core/num-lt"
+leaf clo-d29188e2912f0989 9 "seq"
+leaf clo-d29188e2912f0989 10 "object-array"
+leaf clo-d29188e2912f0989 11 "vs.core/rt-lng-bits"
+leaf clo-d29188e2912f0989 12 "nth"
+leaf clo-d29188e2912f0989 13 "vs.core/rt-store!"
+leaf clo-d29188e2912f0989 14 "vs.core/rt-acc-set"
+leaf clo-d29188e2912f0989 15 "aset"
+leaf clo-d29188e2912f0989 16 "vs.core/num-inc"
+leaf clo-d29188e2912f0989 17 "vs.core/num-gt"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

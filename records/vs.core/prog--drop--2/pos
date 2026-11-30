@@ -1,9 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -5 58 -5 76 vs.core/prog-h-lzcount
-b0+97 2 2 11 2 32 vs.core/prog-h-count-num
-b0+99 2 -5 93 -5 111 vs.core/prog-h-lzcount
-b0+289 2 2 11 2 32 vs.core/prog-h-count-num
+b0+11 2 2 11 2 32 vs.core/prog-h-count-num
 b0+293 2 2 3 7 84
 b0+295 2 3 9 3 35 vs.core/prog-h-async-iterable?
 b0+581 2 3 5 7 83
@@ -32,7 +29,5 @@ b0+2094 2 3 5 7 83
 b0+2095 0 0 0 0 0
 == clo-8fb0be657789a91a
 vs-pos 1 relative
-b0+217 2 5 15 5 53
-b0+222 0 0 0 0 0
-b0+261 2 5 58 5 69
-b0+295 0 0 0 0 0
+b0+15 2 7 55 7 78 vs.core/prog-h-lzdropstep
+b0+332 0 0 0 0 0

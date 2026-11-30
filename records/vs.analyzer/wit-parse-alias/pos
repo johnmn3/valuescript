@@ -10,11 +10,9 @@ b0+169 2 2 3 6 78
 b0+171 2 4 12 4 42
 b0+181 2 2 3 6 78
 b0+183 2 5 30 5 48 vs.analyzer/wit-parse-pos
-b0+215 2 -4 27 -4 60 vs.analyzer/accumulator-3
+b0+215 2 5 14 5 61 vs.analyzer/wit-match
 b0+870 2 2 3 6 78
 b0+872 2 6 51 6 70 vs.analyzer/wit-parse-node
-b0+904 2 -6 29 -6 47
-b0+906 2 -5 11 -5 75 or
-b0+922 2 -3 9 -1 54
+b0+904 2 6 23 6 71 vs.analyzer/accumulator-3
 b0+928 2 6 5 6 77 vs.analyzer/wit-parse-result
 b0+946 0 0 0 0 0

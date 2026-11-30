@@ -1,0 +1,43 @@
+vs-record 1
+name clo-814ea91b79b0447e
+source vendor/eve/src/eve/bin.cljc
+span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
+module clo-814ea91b79b0447e clo-814ea91b79b0447e.wasm sha256:2c2e52f54ac7ee6c28522ff79477083e73401cb60e9c8732c5dec509d0980868 7502 kind=1 cid=clo-814ea91b79b0447e capc=0 argc=2 arity=66
+leaf clo-814ea91b79b0447e 0 "\x02:b"
+leaf clo-814ea91b79b0447e 1 "vs.core/prog-h-raw-get"
+leaf clo-814ea91b79b0447e 2 "\x02:vs-lay-1414753326"
+leaf clo-814ea91b79b0447e 3 "vs.core/rt-slot-ref"
+leaf clo-814ea91b79b0447e 4 "\x02:c"
+leaf clo-814ea91b79b0447e 5 "vs.core/rt-field"
+leaf clo-814ea91b79b0447e 6 "some?"
+leaf clo-814ea91b79b0447e 7 "eve.bin/host-bytes-type"
+leaf clo-814ea91b79b0447e 8 "lookup-value"
+leaf clo-814ea91b79b0447e 9 "vs.interop/type-of"
+leaf clo-814ea91b79b0447e 10 "identical?"
+leaf clo-814ea91b79b0447e 11 "\x02:off"
+leaf clo-814ea91b79b0447e 12 "eve.bin/->bytes"
+leaf clo-814ea91b79b0447e 13 "eve.core/IIndexed--vs-t--nth"
+leaf clo-814ea91b79b0447e 14 "vs.core/rt-ptab-fn"
+leaf clo-814ea91b79b0447e 15 "\x02:n"
+leaf clo-814ea91b79b0447e 16 "vs.core/num-add"
+leaf clo-814ea91b79b0447e 17 "vs.core/num-sub"
+leaf clo-814ea91b79b0447e 18 "vs.core/num-lt"
+leaf clo-814ea91b79b0447e 19 "vs.core/num-long"
+leaf clo-814ea91b79b0447e 20 "vs.core/rt-scope-open-mark"
+leaf clo-814ea91b79b0447e 21 "vs.core/num-double"
+leaf clo-814ea91b79b0447e 22 "vs.core/rt-lng-bits"
+leaf clo-814ea91b79b0447e 23 "aget"
+leaf clo-814ea91b79b0447e 24 "vs.core/num-bnot"
+leaf clo-814ea91b79b0447e 25 "=="
+leaf clo-814ea91b79b0447e 26 "vs.core/num-inc"
+leaf clo-814ea91b79b0447e 27 "vs.core/num-ulong"
+leaf clo-814ea91b79b0447e 28 "eve.bin/slice"
+leaf clo-814ea91b79b0447e 29 "\x02:sio"
+leaf clo-814ea91b79b0447e 30 "\x02:blk"
+leaf clo-814ea91b79b0447e 31 "\x02:pin"
+leaf clo-814ea91b79b0447e 32 "eve.bin/Bin--vs-shape"
+leaf clo-814ea91b79b0447e 33 "vs.core/rt-struct-alloc-t"
+leaf clo-814ea91b79b0447e 34 "vs.core/rt-struct-set-mut"
+leaf clo-814ea91b79b0447e 35 "eve.bin/reduce-lines"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

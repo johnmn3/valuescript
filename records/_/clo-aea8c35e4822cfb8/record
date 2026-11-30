@@ -1,0 +1,13 @@
+vs-record 1
+name clo-aea8c35e4822cfb8
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:28c9834a4e9a5b917a9d45610377eb8bb331c01467c1bf7a389c688e1bba3e1d 987
+module clo-aea8c35e4822cfb8 clo-aea8c35e4822cfb8.wasm sha256:598c22f737b3469d0793577d264bfb16849610b76e08efe95556682569f5f6ae 555 kind=1 cid=clo-aea8c35e4822cfb8 capc=1 argc=1 arity=66
+leaf clo-aea8c35e4822cfb8 0 "\x02:timer"
+leaf clo-aea8c35e4822cfb8 1 "assoc"
+leaf clo-aea8c35e4822cfb8 2 "\x02:pending-notices"
+leaf clo-aea8c35e4822cfb8 3 "conj"
+leaf clo-aea8c35e4822cfb8 4 "lookup-value"
+leaf clo-aea8c35e4822cfb8 5 "update"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

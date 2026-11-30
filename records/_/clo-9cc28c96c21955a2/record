@@ -1,0 +1,20 @@
+vs-record 1
+name clo-9cc28c96c21955a2
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-9cc28c96c21955a2 clo-9cc28c96c21955a2.wasm sha256:64d1a351c016e4f7d84c808b19467f5b9ce661ff2e450f96f9d3260d6a448ce6 2167 kind=1 cid=clo-9cc28c96c21955a2 capc=0 argc=2 arity=66
+leaf clo-9cc28c96c21955a2 0 "vs.core/rt-lng-bits"
+leaf clo-9cc28c96c21955a2 1 "vs.core/rt-map?"
+leaf clo-9cc28c96c21955a2 2 "\x02:vs-type"
+leaf clo-9cc28c96c21955a2 3 "get"
+leaf clo-9cc28c96c21955a2 4 "count"
+leaf clo-9cc28c96c21955a2 5 "vs.interop/invoke"
+leaf clo-9cc28c96c21955a2 6 "coll?"
+leaf clo-9cc28c96c21955a2 7 "vs.core/char-count"
+leaf clo-9cc28c96c21955a2 8 "=="
+leaf clo-9cc28c96c21955a2 9 "nth"
+leaf clo-9cc28c96c21955a2 10 "vs.core/num-equals"
+leaf clo-9cc28c96c21955a2 11 "vs.core/num-inc"
+leaf clo-9cc28c96c21955a2 12 "vs.core/num-int"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

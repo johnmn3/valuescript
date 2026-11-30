@@ -1,0 +1,24 @@
+vs-record 1
+name clo-2f4adf9cc3b0df6e
+source src/java/util/AbstractCollection.vs
+span sha256:040d0d798f04512c4ae285bc9398741be1516604a0a3d98bc432d0cc87fb7556 139
+module clo-2f4adf9cc3b0df6e clo-2f4adf9cc3b0df6e.wasm sha256:986b9d4b58b7004b7da5e0797acec0d3eb3f799bab34be02dbcbe423ed8cf651 1729 kind=1 cid=clo-2f4adf9cc3b0df6e capc=0 argc=2 arity=66
+leaf clo-2f4adf9cc3b0df6e 0 "vs.interop/class-name-of"
+leaf clo-2f4adf9cc3b0df6e 1 "#"
+leaf clo-2f4adf9cc3b0df6e 2 "hashCode"
+leaf clo-2f4adf9cc3b0df6e 3 "str"
+leaf clo-2f4adf9cc3b0df6e 4 "vs.interop/-methods"
+leaf clo-2f4adf9cc3b0df6e 5 "lookup-value"
+leaf clo-2f4adf9cc3b0df6e 6 "deref"
+leaf clo-2f4adf9cc3b0df6e 7 "contains?"
+leaf clo-2f4adf9cc3b0df6e 8 "get"
+leaf clo-2f4adf9cc3b0df6e 9 "vs.interop/find-method*"
+leaf clo-2f4adf9cc3b0df6e 10 "vs.core/rt-win-open"
+leaf clo-2f4adf9cc3b0df6e 11 "vs.core/rt-win-q1"
+leaf clo-2f4adf9cc3b0df6e 12 "vs.core/rt-win-q2"
+leaf clo-2f4adf9cc3b0df6e 13 "assoc"
+leaf clo-2f4adf9cc3b0df6e 14 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-2f4adf9cc3b0df6e 15 "hash"
+leaf clo-2f4adf9cc3b0df6e 16 "mod"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

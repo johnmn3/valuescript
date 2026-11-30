@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/now-ms
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:e17758aea57de935349d8e272e795f6cd9d3c241431ae4863bccdbf82ea3dda6 44
-module meta meta.wasm sha256:2ab18880ccb31edface95cb533eba90cae400efac90dfccee4122adaff5c3bf8 683 kind=0
-module fn fn.wasm sha256:7894001800a5fdf08bc4a624390d1a65754ea5c764f9f66538e689dc47caaa54 353 kind=1 arity=64
+module meta meta.wasm sha256:008e82688db2b06083934f11eccd89c02e7ff4597ce761695dcdec2dcda6d98b 762 kind=0
+module fn fn.wasm sha256:ae326aa592a55fe929aa82b4474dcbaf7236e8180f5354da82e022c9fd1df2fc 431 kind=1 arity=64
 leaf meta 0 "eve.thread-host/now-ms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +19,5 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

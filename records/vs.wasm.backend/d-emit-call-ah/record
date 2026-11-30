@@ -2,34 +2,43 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-ah
 source src/vs/wasm/backend.vs
 span sha256:888f338663e31f9ec08d5feca7272bc32393cf0128614cabca60b8021ea4704f 831
-module fn fn.wasm sha256:9cafd570d0eabe759ae2df911b2e14cf1d323380d61c22601f339b7e5b934e2b 1232 kind=1
-module clo-a25f5e211d76e7ed clo-a25f5e211d76e7ed.wasm sha256:a30f172360f8e711d856a970a2ac72d01915653dc7c7ef0038a24c40a25de02e 483 kind=1 cid=clo-a25f5e211d76e7ed capc=1 argc=1
+module fn fn.wasm sha256:5374527d50f6e8710ee0ccd76d05a8816dd50c287db99e0c14862f151b26f2cc 2361 kind=1
+module clo-b609b10e5d9bc972 clo-b609b10e5d9bc972.wasm sha256:993e3423e71271779a0d7f87505b49f595b5e2a5a7f5cf1627ccdd2d8f01c2e2 477 kind=1 cid=clo-b609b10e5d9bc972 capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-ah-locals"
 leaf fn 2 "identity"
 leaf fn 3 "vs.jit-wasm/-vcount"
 leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit-wasm/call-self-slot"
-leaf fn 6 "vs.wasm.backend/d-emit-self-call"
-leaf fn 7 "vs.wasm.backend/d-emit-call"
-leaf fn 8 "vs.jit-wasm/w5-ah-mark-env"
-leaf fn 9 "clo-a25f5e211d76e7ed"
-leaf fn 10 "vs.compiler-utils/form-range"
-leaf fn 11 "vs.compiler-utils/pair-form"
-leaf fn 12 "vs.compiler-utils/pair-mt"
-leaf fn 13 "vs.wasm.backend/d-rel-all"
-leaf fn 14 "\x01wasm\x00do"
-leaf fn 15 "vs.compiler-utils/form-conj"
-leaf fn 16 "vs.compiler-utils/dsl-list*"
-leaf fn 17 "vs.compiler-utils/pair"
-leaf clo-a25f5e211d76e7ed 0 "\x01wasm\x00set!"
-leaf clo-a25f5e211d76e7ed 1 "vs.jit-wasm/-vnth"
-leaf clo-a25f5e211d76e7ed 2 "l"
-leaf clo-a25f5e211d76e7ed 3 "str"
-leaf clo-a25f5e211d76e7ed 4 "vs.reader-host/sym"
-leaf clo-a25f5e211d76e7ed 5 "vs.compiler-utils/dsl-list3"
+leaf fn 5 "fn"
+leaf fn 6 "vs.jit-wasm/ir-get"
+leaf fn 7 "slot"
+leaf fn 8 "vs.wasm.backend/d-emit-self-call"
+leaf fn 9 "vs.wasm.backend/d-emit-call"
+leaf fn 10 "vs.jit-wasm/w5-ah-mark-env"
+leaf fn 11 "clo-b609b10e5d9bc972"
+leaf fn 12 "vs.kernel-collections/reader_accum_new"
+leaf fn 13 "vs.kernel-collections/reader_accum_push"
+leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 15 "vs.form-runtime/formNth"
+leaf fn 16 "vs.wasm.backend/d-rel-all"
+leaf fn 17 "vs.form-runtime/formCount"
+leaf fn 18 "\x01wasm\x00do"
+leaf fn 19 "vs.core/rt-flist2"
+leaf clo-b609b10e5d9bc972 0 "vs.jit-wasm/-vnth"
+leaf clo-b609b10e5d9bc972 1 "l"
+leaf clo-b609b10e5d9bc972 2 "str"
+leaf clo-b609b10e5d9bc972 3 "vs.reader-host/sym"
+leaf clo-b609b10e5d9bc972 4 "\x01wasm\x00set!"
+leaf clo-b609b10e5d9bc972 5 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-conj
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
+inline vs.compiler-utils/pair-mt
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-call-plain
 inline vs.wasm.backend/lsym
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

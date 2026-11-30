@@ -1,0 +1,20 @@
+vs-record 1
+name clo-df3af09a436d3e6c
+source vendor/eve/src/eve/atom.cljc
+span sha256:7806fb61350fb7b3c223b48f46e47061fb44797f3631f1b0c0d049436530c053 3085
+module clo-df3af09a436d3e6c clo-df3af09a436d3e6c.wasm sha256:307dc45c7d3803f85c47c061be9fc3adc06b7e288e7cde481367ead47fe10a7d 1581 kind=1 cid=clo-df3af09a436d3e6c capc=3 argc=0 arity=67
+leaf clo-df3af09a436d3e6c 0 "\x02:closed?"
+leaf clo-df3af09a436d3e6c 1 "get"
+leaf clo-df3af09a436d3e6c 2 "deref"
+leaf clo-df3af09a436d3e6c 3 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf clo-df3af09a436d3e6c 4 "lookup-value"
+leaf clo-df3af09a436d3e6c 5 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-df3af09a436d3e6c 6 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-df3af09a436d3e6c 7 "vs.core/num-mul"
+leaf clo-df3af09a436d3e6c 8 "vs.core/num-add"
+leaf clo-df3af09a436d3e6c 9 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf clo-df3af09a436d3e6c 10 "vs.core/rt-ptab-call3"
+leaf clo-df3af09a436d3e6c 11 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf clo-df3af09a436d3e6c 12 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

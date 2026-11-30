@@ -1,0 +1,8 @@
+vs-record 1
+name clo-9339a1b90d53024b
+source src/java/util/Random.vs
+span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
+module clo-9339a1b90d53024b clo-9339a1b90d53024b.wasm sha256:e655f04f6cc61a630eff9dd73b254d961700b223e582c671bc7122ff28d9fe72 528 kind=1 cid=clo-9339a1b90d53024b capc=0 argc=3 arity=67
+leaf clo-9339a1b90d53024b 0 "java.util.Random/-next-int-range!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

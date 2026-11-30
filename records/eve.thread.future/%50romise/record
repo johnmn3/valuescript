@@ -1,0 +1,19 @@
+vs-record 1
+name eve.thread.future/Promise
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:ebc26f4836aa47d46175528471fd3664591be62c5f89ab262fbf852f9a6791d6 302
+module value value.wasm sha256:200281ee54f4c285239feb3ba01f332886f134d111562aae440fe275eac09fc2 495 kind=2
+module meta meta.wasm sha256:dad640160fd376c3d5cb1dba0a22f077938e84909d8847fdd077ef7480f418a6 490 kind=0
+leaf value 0 "eve.thread.future/Promise"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.future/Promise"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.thread.cell/await!
+inline eve.thread.descriptor/done?
+inline eve.thread.future/Promise--vs-new
+inline eve.thread.future/outcome
+inline eve.thread.future/within
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

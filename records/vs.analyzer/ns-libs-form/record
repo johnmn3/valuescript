@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-libs-form
 source src/vs/analyzer.vs
 span sha256:e9955ce42aa4769c06a365ef4a5aa3e038244ca8924e00efde36e88b104ac5f1 345
-module fn fn.wasm sha256:f6d31dcf61a96a7fd12552e63fbf68f98c9b4c3fc3268bd451335c8a9349be62 857 kind=1
+module fn fn.wasm sha256:1b7d9d91263d65aa8d9901bfe6e7ec05afb3cb8de93cc41e5c3debc3a9229175 881 kind=1
 leaf fn 0 "prog-h-ns-load-libs!"
 leaf fn 1 "vs.core"
 leaf fn 2 "vs.reader-host/sym"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-2
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,11 +1,11 @@
 vs-record 1
 name clo-6ec95eabd59843f4
 source src/vs/interop.vs
-order 33
-module clo-6ec95eabd59843f4 clo-6ec95eabd59843f4.wasm sha256:6eed4300d1e8457787b76fa6e8178aa3bfa659dc4f219980c8ab0bd6f272c3ed 577 kind=1 cid=clo-6ec95eabd59843f4 capc=0 argc=1
+span sha256:f463f05b2bd21740496fc5a1d7f72258076bf7416f52af6bc7e88a1487fa13de 102
+module clo-6ec95eabd59843f4 clo-6ec95eabd59843f4.wasm sha256:91573cdd5e57db000982a9ac4afd2fdd21dab3ca7f41a56e386eb716b5a69d1b 675 kind=1 cid=clo-6ec95eabd59843f4 capc=0 argc=1 arity=65
 leaf clo-6ec95eabd59843f4 0 "vs.interop/class-name-of"
 leaf clo-6ec95eabd59843f4 1 "vs.interop/linearize"
 leaf clo-6ec95eabd59843f4 2 "rest"
 leaf clo-6ec95eabd59843f4 3 "vec"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

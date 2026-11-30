@@ -2,12 +2,12 @@ vs-record 1
 name eve.list/list-from-header
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
-order 1010216
-module fn fn.wasm sha256:0a2388f5b5e6872e8f8ef33fed32e8d76f99e9938802e499feaec31e3b0ea647 510 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:389a90aacae418f7c782744ca3cc265716655b54d2b051b0cc34215a86533cea 636 kind=1 arity=66
 leaf fn 0 "eve.list/EveList--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-466857137"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

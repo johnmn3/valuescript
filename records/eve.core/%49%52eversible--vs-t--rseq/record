@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/IReversible--vs-t--rseq
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28f375f11a750a15bdf27f8632b3198e354a7d390d35c0ccefa813fe766a5a53 40
-order 4
-module value value.wasm sha256:0c8881d4593882177b797aa2f26ed7db64b95f9b150a30ee883d617d0af9add9 415 kind=2
-module meta meta.wasm sha256:64567aaa5c0ed132d4cef39b2058a7b48951a3899dde9e620dab8b840d36dc52 419 kind=0
-module meta.1 meta.1.wasm sha256:42709c59735213da207b96d354925fbb9892009ba9612b69479f69857937222b 492 kind=0
-module meta.2 meta.2.wasm sha256:4ad04accf406b7645bf58ec1937dbafbbc08c7b24398038fd02314c503d05473 460 kind=0
-module meta.3 meta.3.wasm sha256:20686d8eb61db6bcc5e87d86fc31b5e4df5bc1ed816210b3aed5075f19c5c070 627 kind=0
+order 1
+module value value.wasm sha256:cdd68fe3ca538638d0c96b299ca582b50500215c04e5b92aa27b3ec53d5005c0 493 kind=2
+module meta meta.wasm sha256:ec2430c0385fb4f3dce0e70adb9f41d76beac1d895a61ce954e8a33e5dee2213 497 kind=0
+module meta.1 meta.1.wasm sha256:6f8cf8f931246db7e1e8c56ce9a144dae3499316cdd2502df7efc8e2fa6b231c 594 kind=0
+module meta.2 meta.2.wasm sha256:0609d4c66c0394eae72903ead8daf71a96e9de6acae84fed2becf20029fd81f2 538 kind=0
+module meta.3 meta.3.wasm sha256:86689ff3ac6357397b4df54df74587c7c68518a8b139d8e2a88b9580b337b200 706 kind=0
 leaf value 0 "eve.core/IReversible--vs-t--rseq"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

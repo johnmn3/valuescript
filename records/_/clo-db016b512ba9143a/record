@@ -1,0 +1,17 @@
+vs-record 1
+name clo-db016b512ba9143a
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
+module clo-db016b512ba9143a clo-db016b512ba9143a.wasm sha256:12adb91f4e0439db691fc26080721c82273553e11f52f8ba083840780bc241cc 2017 kind=1 cid=clo-db016b512ba9143a capc=1 argc=2 arity=67
+leaf clo-db016b512ba9143a 0 "vec"
+leaf clo-db016b512ba9143a 1 "nth"
+leaf clo-db016b512ba9143a 2 "vs.core/num-mod"
+leaf clo-db016b512ba9143a 3 "vs.core/num-sub"
+leaf clo-db016b512ba9143a 4 "assoc"
+leaf clo-db016b512ba9143a 5 "vs.core/num-add"
+leaf clo-db016b512ba9143a 6 "rseq"
+leaf clo-db016b512ba9143a 7 "vs.core/num-equals"
+leaf clo-db016b512ba9143a 8 "vs.core/rt-lng-bits"
+leaf clo-db016b512ba9143a 9 "vs.core/num-dec"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

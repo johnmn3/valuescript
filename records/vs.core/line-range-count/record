@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/line-range-count
 source src/vs/core.vs
 span sha256:8ff676aa6a0a2f80b6665cedfc84c784c3e17d409bc2e5db6851ef46f9af5220 241
-module fn fn.wasm sha256:c6b729771e03b4442c0708d45055d28e2951142e1da7494cd1cfbb8ce0531865 886 kind=1
+module fn fn.wasm sha256:8535905f64bca98c3c128be4e968376d65e8c5c3561887372e32148346597f2a 910 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "\x0a"
 leaf fn 2 "vs.core/rt-str-find"
 leaf fn 3 "vs.core/rt-nil?"
 inline vs.core/line-range-eol
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

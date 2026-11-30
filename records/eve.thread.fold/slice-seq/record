@@ -1,0 +1,28 @@
+vs-record 1
+name eve.thread.fold/slice-seq
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:571c732c5b736caa538debf68a1a6722b543d2d8f2d3217f2af0be7359b4bd7d 236
+module meta meta.wasm sha256:4911b1faab26b132cf7a34c3687a5f7bde5e105245101311ce815f2744a58b23 959 kind=0
+module fn fn.wasm sha256:4c19b226c5d6c566a6656fe92ca3b95b554a993d489d33fba15e5e43c978eb7f 598 kind=1 arity=66
+leaf meta 0 "eve.thread.fold/slice-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slice-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The rest of the input as a lazy seq of chunks of n, each chunk taken when realized (the input walked once)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01next-slice!"
+leaf meta 12 "\x01n"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-b0432fe83929b852"
+leaf fn 1 "lazy-seq*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

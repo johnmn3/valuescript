@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fold-line-chunks
 source src/vs/core.vs
 span sha256:b658a75a658b2519d69b152f1aa11006ca81753b93e8ff11085c8c8b358bb012 460
-module fn fn.wasm sha256:d725742518d44ad3a8a0174ca30a4b52a8f0f8569c8d3ef86408fcf8218472d7 2121 kind=1
+module fn fn.wasm sha256:34e5cb750a543884d2ade675573d6424f37dc0232a74a39c211b39b85f672bd3 2145 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
 leaf fn 2 "vs.core/num-int?"
@@ -21,4 +21,4 @@ leaf fn 14 "vs.core/rt-nil"
 inline vs.core/line-range-lim
 inline vs.core/prog-h-lzcount
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

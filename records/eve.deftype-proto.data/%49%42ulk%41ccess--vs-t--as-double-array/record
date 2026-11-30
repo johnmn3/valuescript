@@ -2,17 +2,17 @@ vs-record 1
 name eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:27cb080b7682cfea79b31260a7d61d14e968e136a6b0abd8e0a9ad5fc54ddf8e 435
-order 4
-module value value.wasm sha256:b415818290de36070f5684ab98244fe95656123d3473a005e8aafb46db04e72f 440 kind=2
-module meta meta.wasm sha256:cea05d4216a108d2c06b18c079d9c652cd1ee8494ed7b2e0a326ea9fce4f3398 444 kind=0
-module meta.1 meta.1.wasm sha256:3cc9f19f48ca72c8c371259e391b0e05ff04de59804ed90640ac6f5991237d29 517 kind=0
-module meta.2 meta.2.wasm sha256:4db4a68a033803f09709930feea6aee83b7d2f69abd36007c385bec1d377c6af 510 kind=0
-module meta.3 meta.3.wasm sha256:2376f7a5bd1dd34400f14237a6b9117dff4a6b6b5956d4316eaa5695324e6491 677 kind=0
-module value.1 value.1.wasm sha256:92ef91c783a5674de0fc2c0ed1051d946a1f4f24e25ed0ab2361afb94e2d2f4b 437 kind=2 fname=eve.deftype-proto.data%2f%49%42ulk%41ccess--vs-t--as-int-array
-module meta.4 meta.4.wasm sha256:94ddc5f7bdb75fc954fc09c177c533c954b14279a22e6f2aaae988ffc4bdd1db 441 kind=0
-module meta.5 meta.5.wasm sha256:7f69dbb134b5a9d038da24a1325b557afbd45b1c10a8b8221cacbc4236c112e8 514 kind=0
-module meta.6 meta.6.wasm sha256:7156008c71b8108d18059aa6139ced360019cbe13b79dc69a0dff28030243885 504 kind=0
-module meta.7 meta.7.wasm sha256:98bba910b9642b2eb0e1d20c6e2e5c6a13b2c854e10d51b1454ae2503e47f452 671 kind=0
+order 1
+module value value.wasm sha256:253ac15028c6388f112df0bf9921d5679cde1eb85cb561965ff77eeb82970731 518 kind=2
+module meta meta.wasm sha256:72e10ca53d7ee483b53b449ecd9dd608d90533f8f95b99fc7312ac4c16e8302c 522 kind=0
+module meta.1 meta.1.wasm sha256:2db16b186e8732b7cb86d795a858fdf303c6d18c985c396258c7ec273fe6336d 619 kind=0
+module meta.2 meta.2.wasm sha256:786adaaaeacf4ae61d8c924f64d66ac8222e0759754ba3c31c5b531343fa5ab7 588 kind=0
+module meta.3 meta.3.wasm sha256:448f8211388354405d51e02d7e20729fcb51d145755bc54233e03f8112043da1 756 kind=0
+module value.1 value.1.wasm sha256:e9ef28b1e64620b604c9f209a3520270730c041c531fa657c7f2b8e3a9090b44 515 kind=2 fname=eve.deftype-proto.data%2f%49%42ulk%41ccess--vs-t--as-int-array
+module meta.4 meta.4.wasm sha256:2735e253ddd02f555ab02e1a044ae0298fb9e942b2c876b3cbfb56977c7b63c7 519 kind=0
+module meta.5 meta.5.wasm sha256:9a7338e28fc8e0e7283af1700ffb2d07ca8d3786574c58a531efb5f61c00cb0b 616 kind=0
+module meta.6 meta.6.wasm sha256:6d16c14a41304c48fdcf2a128afddc883a11427cedcb221e25dd4b9839aeaf2d 582 kind=0
+module meta.7 meta.7.wasm sha256:d0b0c37a08ca9086cb4be704e301032f2f7b04e444f1b17f3acbbfe327f4b3ca 750 kind=0
 leaf value 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -69,5 +69,5 @@ leaf meta.7 9 "\x01this"
 leaf meta.7 10 "list"
 leaf meta.7 11 "merge"
 leaf meta.7 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

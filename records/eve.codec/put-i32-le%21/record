@@ -1,9 +1,9 @@
 vs-record 1
 name eve.codec/put-i32-le!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
-span sha256:2d1b560195f723bd9bae172d0e6d8faf567d5105972662eebb5524b522f03a4c 297
-module meta meta.wasm sha256:8796e8bff9d4d7e92e74b589457d756ce2a2b772176daa7d5e397496ba417848 902 kind=0
-module fn fn.wasm sha256:c8f6303b0751271e60418d516d554134ab956cbd0b50823466da927bae8e762b 2701 kind=1 arity=67
+span sha256:c738454df45c9a5fcab7e612b368887572ac59ab77f997fe4ff7e980bec4237c 391
+module meta meta.wasm sha256:5d762410b8247230b6162275d0dfdb07b993009e5e541c0725cc8673c953dc42 980 kind=0
+module fn fn.wasm sha256:e738ff4eb42d270cf7d1a7092964c3328d1bf1973d2ade6a280954601804600c 2884 kind=1 arity=67
 leaf meta 0 "eve.codec/put-i32-le!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,5 @@ leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.core/num-long"
 leaf fn 5 "vs.core/rt-store!"
 leaf fn 6 "vs.core/rt-acc-set"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

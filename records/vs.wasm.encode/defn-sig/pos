@@ -2,10 +2,8 @@
 vs-pos 1 relative
 b0+15 2 1 30 1 50
 b0+21 2 1 22 1 51 vs.wasm.encode/vec-of
-b0+23 2 -2 33 -2 40 vs.wasm.encode/kwv
-b0+29 2 1 22 1 51 vs.wasm.encode/vec-of
-b0+208 0 0 0 0 0
-b0+214 2 1 52 1 69 vs.wasm.encode/kernel-fn-ret
-b0+575 0 0 0 0 0
-b0+581 2 1 21 1 70
-b0+591 0 0 0 0 0
+b0+232 0 0 0 0 0
+b0+238 2 1 52 1 69 vs.wasm.encode/kernel-fn-ret
+b0+643 0 0 0 0 0
+b0+649 2 1 21 1 70
+b0+659 0 0 0 0 0

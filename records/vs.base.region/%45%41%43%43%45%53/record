@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/EACCES
+source src/vs/base/region.vs
+span sha256:b2496bd7745ff1789396615e2b423ca5f2b05edba3bd7e849b7c6192a8041664 25
+module value value.wasm sha256:3af439e67c25ede2abec3b54acca21f7ac69233f76ac68ff9278e8fcfd78a73f 459 kind=2
+leaf value 0 "vs.base.region/EACCES"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

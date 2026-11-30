@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/mx-macro-ref
 source src/vs/analyzer.vs
-span sha256:e47dc8a133fdbb46828e1c107ae258408b23016963194eb2e498bd3e46250340 427
-module fn fn.wasm sha256:d0bd0195ed739b00a77cef86768b1545e389f6dd5c1e55fc65fa70c4c1e227b3 2582 kind=1
+span sha256:2aaf2bcfe68eace4583569166d930cbd37cbed8e4f5f10ff2b628cadc61a89dc 1043
+module fn fn.wasm sha256:7ff79a020d666c1a121c51e3bf6bed11e5625a00e187b420b51e85cbbc5cc66c 3353 kind=1
 leaf fn 0 "vs.analyzer/mx-var-of"
 leaf fn 1 "vs.analyzer/mx-table"
 leaf fn 2 "lookup-value"
@@ -30,4 +30,4 @@ inline vs.analyzer/mx-var-flag?
 inline vs.analyzer/str-last-slash
 inline vs.analyzer/vs-compile-error!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

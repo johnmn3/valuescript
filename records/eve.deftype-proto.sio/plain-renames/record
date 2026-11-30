@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.sio/plain-renames
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:cb0ab82f3da10299f28fa6d2ede6d2b75c4c0d3e7eb726dad376c903bd64a296 1044
-module meta meta.wasm sha256:ad5a5489b56cf4b1544d751fdd6ed1a0c1eaf80dc26ae6961c6ec498a8c71b86 1022 kind=0
-module fn fn.wasm sha256:f887d620f6120d54759420515ee9b0ca47fccb6216eb25557bddc51522245a32 749 kind=1 arity=67
+module meta meta.wasm sha256:acdd8cbd99266166aace9e9a2d15ea976ebf44fe9298364fd66db7b8ea25bd8b 1100 kind=0
+module fn fn.wasm sha256:6ce662f29a3e72f41e1cb809af305f2ff280a406503c48f571b9536d9e625ffc 950 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.sio/plain-renames"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,5 @@ leaf fn 6 "eve.deftype-proto.vocab/rename-syms"
 leaf fn 7 "seq"
 leaf fn 8 "clo-cf371eb61b080a60"
 leaf fn 9 "map"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -7,7 +7,7 @@ progs/do_pages.vs behind vs/hosts/cloudflare/do.mjs in local `workerd` with on-d
   * the plan's 64-page bound (GET /bound; L14 unit 7): under vs.tier/working-set! (:memory mode — the object's wasm memory
     never shrinks, so the bound is logical: adopted pages past it written back and released, their regions reused) the map
     reads back equal with the adopted pages resident <= 64 and the regions claimed <= 64 + 4; under a 4-page bound the
-    policy evicts, reloads and reuses (vs.tier/kstat-tier, the plan's rt-kstat-tier — claimed regions, not memory bytes).
+    policy evicts, reloads and reuses (vs.base.net.pages/kstat-tier, the plan's rt-kstat-tier — claimed regions, not memory bytes).
 """
 import re
 import os

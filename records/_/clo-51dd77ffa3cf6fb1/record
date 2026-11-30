@@ -1,0 +1,9 @@
+vs-record 1
+name clo-51dd77ffa3cf6fb1
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:5a63805be012c8e6aa7a094ee3aec8827345f60f522c28148c97367ed70c2832 293
+module clo-51dd77ffa3cf6fb1 clo-51dd77ffa3cf6fb1.wasm sha256:d726c88fa7ccd171940c529d564dff8ef50e28955ae65d288cdbf210b85ea0dd 556 kind=1 cid=clo-51dd77ffa3cf6fb1 capc=1 argc=1 arity=66
+leaf clo-51dd77ffa3cf6fb1 0 "nth"
+leaf clo-51dd77ffa3cf6fb1 1 "eve.thread.task/rename"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

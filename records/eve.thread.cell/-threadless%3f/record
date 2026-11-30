@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.cell/-threadless?
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:efd8419aa3d83b8a3ff9a70b2af5da3dc982415df5be94863fc5b50f9f997d43 482
+order 1000000
+module fn fn.wasm sha256:87a411b3dfc84c2ef9710787d95df21fbc8fe5bfd4b3a9f7199d52878c44cb42 526 kind=1 arity=65
+leaf fn 0 "eve.thread.cell/IPoolEngine--vs-t--threadless?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

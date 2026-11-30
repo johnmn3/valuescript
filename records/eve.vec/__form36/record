@@ -2,8 +2,7 @@ vs-record 1
 name eve.vec/__form36
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
-order 2
-module meta meta.wasm sha256:9c368308a438ef70c42707880f8becf845db846c0a43d0b63e116666a978ed8c 798 kind=0
+module meta meta.wasm sha256:f7432f0f2741009f6f14841ef4ed6a30277069be28617d6a6a77ee54bea26a88 876 kind=0
 leaf meta 0 "eve.vec/vec-pop-impl"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +28,5 @@ inline eve.vec/alloc-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
 inline eve.vec/tail-offset-calc
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

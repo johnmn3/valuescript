@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/placed-counts
 source vendor/eve/src/eve/tally.cljc
 span sha256:e59ce2cb084be68368857e3ec1e11f07b53fa674a3f066b43de2af91c718a37b 1001
-module meta meta.wasm sha256:6b311edc43d583da35a58eff9bfecd0dbd315b9e3c575636dc4d2b0ee9bc3de2 1230 kind=0
-module fn fn.wasm sha256:024a1fa9391d64585c246a5927cf01d69eddd39fda26c57067c6ce08f959164d 14125 kind=1 arity=68
+module meta meta.wasm sha256:4dd2e7456bc3e0a4bae463295969b1b34330d83eec43b20768268997406338d4 1308 kind=0
+module fn fn.wasm sha256:4b64472928d757917be66c0d00c33f25ef5db71fadb7b57dd3bf1e65f54390c9 14507 kind=1 arity=68
 leaf meta 0 "eve.tally/placed-counts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,11 +50,10 @@ leaf fn 22 "eve.deftype-proto.serialize/type-refs-registry"
 leaf fn 23 "lookup-value"
 leaf fn 24 "deref"
 leaf fn 25 "vs.core/num-int"
-leaf fn 26 "get-in"
-leaf fn 27 "some?"
-leaf fn 28 "into"
-leaf fn 29 "conj"
-leaf fn 30 "mmap/i32"
+leaf fn 26 "some?"
+leaf fn 27 "into"
+leaf fn 28 "conj"
+leaf fn 29 "mmap/i32"
 inline eve.tally/readable?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

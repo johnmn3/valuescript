@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/sequential?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c8af6bd06d749fbaeab55b274ff0d94f5878930c19554a07a04760c9622094ca 83
-module meta meta.wasm sha256:d725ff0c03a9387df71843220769c7d52425e04fed77f7f4dbc0ae1b4165231e 633 kind=0
-module value value.wasm sha256:bfeadaf65fc70227ec6bd5643769812d02203bdfecbbb146594980a8aa4e315c 394 kind=2
-module meta.1 meta.1.wasm sha256:8014ba3511516c8bd386547713c932f8b3306ef4c2544a610934db6160551385 611 kind=0
-module fn fn.wasm sha256:452a94a07a231fe5330ff6d558d224540d3daa3d2d6d77a1bf67ce4d83587484 2962 kind=1 arity=65
+module meta meta.wasm sha256:7bbc65a792da183b556bf3b18bd6c000aa166ad6ef3fafef3a0d67c416468f00 712 kind=0
+module value value.wasm sha256:f070df0540275bea95b2e3ee4e892e800619c3d5052b1f12c71629985d32094a 472 kind=2
+module meta.1 meta.1.wasm sha256:819eb823c935e5944f3a6969cabe64f395ca1b9bfc3556414383abb7832d9b6c 689 kind=0
+module fn fn.wasm sha256:326812cc271372ddc98462bd254c9a3999185c27b5dc1d72669e7a41d56352c9 2986 kind=1 arity=65
 leaf meta 0 "eve.core/sequential?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ leaf fn 36 "default"
 leaf fn 37 "rest"
 inline eve.core/ISequential--vs-sat?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

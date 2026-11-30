@@ -1,0 +1,14 @@
+vs-record 1
+name clo-93f1089818d53c7c
+source src/java/io/Reader.vs
+span sha256:af03ebdc433161610638b6591ee305d32eade66c8f9ddc41d8f1dd4cbd630280 767
+module clo-93f1089818d53c7c clo-93f1089818d53c7c.wasm sha256:ed0ca14bab6f1470b961b887f054051470c0440614205d38e5867df6bdc09d89 605 kind=1 cid=clo-93f1089818d53c7c capc=0 argc=1 arity=65
+leaf clo-93f1089818d53c7c 0 "\x02:vs-type"
+leaf clo-93f1089818d53c7c 1 "java.io.IOException"
+leaf clo-93f1089818d53c7c 2 "\x02:message"
+leaf clo-93f1089818d53c7c 3 "reset() not supported"
+leaf clo-93f1089818d53c7c 4 "\x02:cause"
+leaf clo-93f1089818d53c7c 5 "vs.core/rt-kvmap-own"
+leaf clo-93f1089818d53c7c 6 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

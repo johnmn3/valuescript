@@ -1,0 +1,35 @@
+vs-record 1
+name eve.thread.pool/left!
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:9f00d92c4983980eab712030a88fb49b407f8c1acfdd08f139a9f3fa128e0ce8 348
+module meta meta.wasm sha256:8e92337c2b6f039001ab22aa0c707628fc033691cf90553afb55c4d83cb74452 983 kind=0
+module fn fn.wasm sha256:e95b45ea42d608f154055dc2345abfb920ca5567bdaac65296bc425f4e0f8d16 792 kind=1 arity=67
+leaf meta 0 "eve.thread.pool/left!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01left!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A local pool's thread no longer serves it; counted? false when its count was already taken (a cached thread that\x0a   retired)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01me"
+leaf meta 13 "\x01counted?"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "\x02:state"
+leaf fn 4 "get"
+leaf fn 5 "clo-daa8ddb757360952"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 7 "eve.thread.pool/terminate-if-done!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

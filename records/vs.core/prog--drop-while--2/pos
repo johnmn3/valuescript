@@ -8,3 +8,7 @@ b0+306 2 2 80 2 116
 b0+314 2 2 69 2 117
 b0+318 2 2 3 2 118
 b0+319 0 0 0 0 0
+== clo-17a7d0a938582a47
+vs-pos 1 relative
+b0+11 2 2 87 2 115 vs.core/prog-h-lzdropwhilestep
+b0+297 0 0 0 0 0

@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.pool/defaults
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:7088f985ae1b9eea2b90c25052ba56093a0aadd8713ec9e8f780c1157232287f 28
+module value value.wasm sha256:cc6ed6c59ccf5c02ffb28f71f0a94414889011919c20585b48e3362212d29a33 622 kind=2
+module meta meta.wasm sha256:0c92ddc4c14664aa5770487da8d029bfb5fe76fd4e3a81a86bdde535a65c1669 489 kind=0
+leaf value 0 "eve.thread.pool/defaults"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.pool/defaults"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,37 @@
+vs-record 1
+name vs.base.thread/thread-future
+source src/vs/base/thread.vs
+span sha256:de892b9c0998d5a574a928d3338505126f628e90813c93c6de92217ba4c58ce7 955
+order 1000000
+module fn fn.wasm sha256:19b6d5c924cdc0d5d542b22787209ca4a5331b36889a32b32f24a80065e57731 1810 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:ac22d1781447e012e91cf9561f17c0b8e8c63ad645d161af928bbfc211e72431 603 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:906f670fadc19a6b3f63899a5b60a03c35e2344d7b2e787458cdf7e4f2a07535 640 kind=1 arity=67
+leaf fn 0 "vs.base.thread/pool-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:closed"
+leaf fn 4 "get"
+leaf fn 5 " vs-pool-closed"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "boolean"
+leaf fn 8 "java.util.concurrent.RejectedExecutionException"
+leaf fn 9 "thread-future: the pool was shut down (thread-shutdown)"
+leaf fn 10 "vs.core/prog-h-throwable"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.base.thread/mesh-active?"
+leaf fn 13 "get-thread-bindings"
+leaf fn 14 "identity"
+leaf fn 15 "empty?"
+leaf fn 16 "clo-cd42874a946dd395"
+leaf fn 17 "vs.base.thread/mesh-spawn"
+leaf fn 18 "number-negative?"
+leaf fn 19 "java.lang.IllegalStateException"
+leaf fn 20 "thread-future: every mesh slot holds a task or a future nobody joined"
+leaf fn 21 "vs.core/prog-h-vfuture-from-slot"
+leaf fn 22 "future-call"
+leaf fn.1 0 "clo-bd6f7f9daaf5a7bf"
+leaf fn.1 1 "vs.base.thread/thread-future"
+leaf fn.2 0 "clo-2f5af183ff01a7f5"
+leaf fn.2 1 "vs.base.thread/thread-future"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

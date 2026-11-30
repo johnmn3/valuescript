@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/f1-mentions-local?
+source src/vs/analyzer.vs
+span sha256:42991de766b17340e6cdd38c38f106d4f9a68ba09c0582caa5167649235077a6 336
+module fn fn.wasm sha256:9e0edf6df7d9d40d65b222ce499ec589f4fd04798900f279083fbdd2b52ee586 1651 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/f1-mentions-local?"
+inline vs.analyzer/f1-local?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

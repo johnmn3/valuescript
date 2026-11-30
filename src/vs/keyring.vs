@@ -1,0 +1,25 @@
+(ns vs.keyring
+  "vs.keyring — eve's eve.keyring, the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1): eve's own implementation, every public name of eve.keyring under a vs.* name (its macros expand into eve's own). A program names this namespace, never eve.keyring."
+  (:refer-clojure :exclude [fingerprint init! status read-gak domain-salt eek-alloc! eek-find eek-key eek-add-reader! eek-remove-reader! eek-drain! eek-summary class-key keystream-chunk encrypted-sio encrypted-sio? keyring-path open-ring open-encrypted-domain!])
+  (:require [eve.keyring :as e]))
+
+(def fingerprint e/fingerprint)
+(def init! e/init!)
+(def status e/status)
+(def read-gak e/read-gak)
+(def domain-salt e/domain-salt)
+(def eek-alloc! e/eek-alloc!)
+(def eek-find e/eek-find)
+(def eek-key e/eek-key)
+(def eek-add-reader! e/eek-add-reader!)
+(def eek-remove-reader! e/eek-remove-reader!)
+(def eek-drain! e/eek-drain!)
+(def eek-summary e/eek-summary)
+(def class-key e/class-key)
+(def keystream-chunk e/keystream-chunk)
+(def encrypted-sio e/encrypted-sio)
+(def encrypted-sio? e/encrypted-sio?)
+(def keyring-path e/keyring-path)
+(def open-ring e/open-ring)
+(def open-encrypted-domain! e/open-encrypted-domain!)
+

@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/clone-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:4aeace03772967125c78f8f77fb1f2ef6f6c24208c283a0d8aba81a9dee856ef 182
-module meta meta.wasm sha256:e52afdcef0643614fc74c4b5f6649d80f2db70ad35d90e90ae2f014b3faac7b7 719 kind=0
-module fn fn.wasm sha256:72fae3fb5053c6b8d842ab287e0775f27ac0e59686729f1225dd58dcd9c264ad 5676 kind=1 arity=66
+module meta meta.wasm sha256:720fdc77f405dc1911272757926276558fe32575113367717fd76566dcfb2b93 797 kind=0
+module fn fn.wasm sha256:5b21ff26bf7ee46820fae6b5d1a9bcc4442eb70cce1125c356703d5fcf36d6d9 5801 kind=1 arity=66
 leaf meta 0 "eve.vec/clone-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 14 "eve.deftype-proto.alloc/-sio-copy-block!"
 inline eve.slab-io/alloc!
 inline eve.slab-io/copy-block!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

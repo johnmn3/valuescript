@@ -2,9 +2,8 @@ vs-record 1
 name clo-c81346d986a10cfa
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:094e708e9fdd5fa1a404751582a6594b99ef11d35f380c8a627206a7b868e105 241
-order 1010995
-module clo-c81346d986a10cfa clo-c81346d986a10cfa.wasm sha256:ccd06566eaa229978559243c2d41141d4a191b32c70df578c20b24276afbb941 376 kind=1 cid=clo-c81346d986a10cfa capc=3 argc=1 arity=68
+module clo-c81346d986a10cfa clo-c81346d986a10cfa.wasm sha256:ee467a80eb7367755689a1fc0cd4ded5ed9eca35baab9e1a08d52fdd83ce8856 610 kind=1 cid=clo-c81346d986a10cfa capc=3 argc=1 arity=68
 leaf clo-c81346d986a10cfa 0 "get"
 leaf clo-c81346d986a10cfa 1 "eve.flat.chunk/write-node!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

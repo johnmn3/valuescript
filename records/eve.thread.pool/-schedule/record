@@ -1,0 +1,12 @@
+vs-record 1
+name eve.thread.pool/-schedule
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:6c3da6d957bce9a298acc7e735afbcbfdffb5629c9581f84d8830b8600e3ccf5 138
+order 1000000
+module fn fn.wasm sha256:51a14bef07107ff4397d2dd86c2e736d7003b9872745aee065fc12df315ed0e5 746 kind=1 arity=70
+leaf fn 0 "eve.thread.pool/IScheduled--vs-t--schedule"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn 3 "apply"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

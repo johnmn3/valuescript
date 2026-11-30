@@ -1,0 +1,17 @@
+vs-record 1
+name clo-d2dcee3e773f23bb
+source vendor/eve/src/eve/atom.cljc
+span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
+module clo-d2dcee3e773f23bb clo-d2dcee3e773f23bb.wasm sha256:f0591681abd77fa9e9c2fa1231a44eb81ee6c9fb9dd2f48c4ac552a6fd6147ac 1631 kind=1 cid=clo-d2dcee3e773f23bb capc=1 argc=1 arity=66
+leaf clo-d2dcee3e773f23bb 0 "eve.deftype-proto.alloc/desc-row"
+leaf clo-d2dcee3e773f23bb 1 "nth"
+leaf clo-d2dcee3e773f23bb 2 "number?"
+leaf clo-d2dcee3e773f23bb 3 "vs.core/num-add"
+leaf clo-d2dcee3e773f23bb 4 "vs.core/num-bnot"
+leaf clo-d2dcee3e773f23bb 5 "mmap/load-i32"
+leaf clo-d2dcee3e773f23bb 6 "mmap/i32"
+leaf clo-d2dcee3e773f23bb 7 "eve.mem/-load-i32"
+leaf clo-d2dcee3e773f23bb 8 "eve.tally/F_PUB"
+leaf clo-d2dcee3e773f23bb 9 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

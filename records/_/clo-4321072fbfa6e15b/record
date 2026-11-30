@@ -1,0 +1,8 @@
+vs-record 1
+name clo-4321072fbfa6e15b
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module clo-4321072fbfa6e15b clo-4321072fbfa6e15b.wasm sha256:8bfa67c9a1b8792c4bad48f07c135bb3347cba331103afa43ad91bbb70863771 507 kind=1 cid=clo-4321072fbfa6e15b capc=0 argc=3 arity=67
+leaf clo-4321072fbfa6e15b 0 "eve.core/nth"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

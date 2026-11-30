@@ -3,6 +3,7 @@ eve.flat-io/buf
 eve.flat-io/buf-chunk
 eve.flat-io/buf-u8
 eve.flat-io/chunk-bytes
+identity
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

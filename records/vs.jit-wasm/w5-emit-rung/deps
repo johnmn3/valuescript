@@ -11,10 +11,12 @@ vs.jit-wasm/w5-emit-rung-boxed-long
 vs.jit-wasm/w5-emit-rung-call
 vs.jit-wasm/w5-emit-rung-charcode
 vs.jit-wasm/w5-emit-rung-let
+vs.jit-wasm/w5-emit-rung-noret
 vs.jit-wasm/w5-emit-test
 vs.jit-wasm/w5-op
 vs.jit-wasm/w5-rung-local-index
 vs.jit-wasm/w5-rung-mt
+vs.jit-wasm/w5-rung-noret?
 vs.jit-wasm/w6-valtype
 vs.jit.wasm-builder/i32-const-int
 vs.jit.wasm-builder/if-result

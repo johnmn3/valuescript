@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/reverseBytes
 source src/java/lang/Character.vs
 span sha256:f1729f242dd5291ce7931e9ddbd8561afbaec5bd047195235d69acd51a19e91e 89
-order 1006997
-module fn fn.wasm sha256:db95228b0ef3d2ddd59d688e4c393074d9681a06f4aebc252d4c0fcc66867aac 1615 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:6ecb6a172f6f750bf0c2483ac0269a0eb72a9053a8d0c481b13ece6cafcebd9d 1713 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -23,4 +23,4 @@ leaf fn 15 "rem"
 leaf fn 16 "quot"
 leaf fn 17 "char"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

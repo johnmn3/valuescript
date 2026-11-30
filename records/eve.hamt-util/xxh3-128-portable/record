@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-128-portable
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9faccf8c3fc877808d00a1e89d1d2441f87993b4c715f35d2f75fa3fd96ec64e 663
-module meta meta.wasm sha256:0dbf67835cd5766a4c1a1e91c9187e0161d19cda75465f6cb72be48fa5749470 952 kind=0
-module fn fn.wasm sha256:2fd259f1e3a237a106c4187a720daa899530f3b777047d35ba3e30cec0ec6094 6414 kind=1 arity=65
+module meta meta.wasm sha256:10973b2a93833574c782f7d534d37b2b6bbfb52c72416407d85ee6173b9f811e 1030 kind=0
+module fn fn.wasm sha256:1f142f981d7add344ccabf24576da92c7a855360059d48d6f4347c927c1d3d0c 6486 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh3-128-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ inline eve.hamt-util/byte-len
 inline eve.hamt-util/digest->bytes
 inline eve.hamt-util/xxh3-long
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-fold
 source src/vs/jit_wasm.vs
 span sha256:a57d53e20d7935a96cb7742dd083db8a05815a2f73534ae786ee8ed909957277 334
-module fn fn.wasm sha256:ab4c30cde14009a7159f8f894d21e406ae949d7907f293b6f21a9145557c34c3 997 kind=1
+module fn fn.wasm sha256:19c6b88aa9957d7f4faa218b7c800a0a0713d8dcdc42bf4eeb8e7f9821405f4d 1021 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.jit-wasm/w5-emit-fold-step"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

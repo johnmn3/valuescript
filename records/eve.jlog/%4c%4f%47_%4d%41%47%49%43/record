@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/LOG_MAGIC
+source vendor/eve/src/eve/jlog.cljc
+span sha256:20e5f128c79abcbf7e4c9d52ecab0e8f262ad7ced0b72707e64bda7b370edc09 34
+module value value.wasm sha256:a48fb45a7bdba9d77d4a45096c7edc46c44215e9158649d19d0103302346ea8c 460 kind=2
+module meta meta.wasm sha256:e3d169fe7b23c3819bc87d3ebce719cd5fff1fa3230558c9b90a0c8278e45c85 682 kind=0
+leaf value 0 "eve.jlog/LOG_MAGIC"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/LOG_MAGIC"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01LOG_MAGIC"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

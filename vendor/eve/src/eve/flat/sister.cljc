@@ -35,6 +35,7 @@
    field's bits are decoded by eve.flat-io (fio/f32, fio/f64 over the
    field's bytes), with no host branch (flat lanes U4a, 2026-11-17:
    the sister realized on the JVM, babashka and ClojureScript)."
+  (:refer-clojure :exclude [unchecked-multiply])
   (:require [eve.deftype-proto.data :as d]
             [eve.deftype-proto.serialize :as serialize]
             [eve.deftype.slab-runtime :as slab-runtime]
@@ -42,6 +43,7 @@
             [eve.flat.source :as source]
             [eve.deftype.registry :as registry]
             [eve.flat-io :as fio]
+            #?(:jolt [jolt.scheme :as scheme])
             ;; unchecked-multiply is eve.host's: ClojureDart's core has
             ;; none, and sister's siblings refer it from there the same way
             [eve.host :refer [unchecked-multiply]]
@@ -122,7 +124,16 @@
      ^long [type-key fields]
      (let [s (pr-str [type-key (mapv (fn [f] [(:name f) (:type-class f) (:type-hint f)])
                                      fields)])]
-       (loop [i 0 h (long -3750763034362895579)]
+       ;; the seed is the FNV offset basis as a signed long,
+       ;; -3750763034362895579 (0xCBF29CE484222325), built from its two
+       ;; 32-bit halves instead of written as a negative literal:
+       ;; jolt's --dev AOT constant path mis-encodes a negative long
+       ;; literal (it emits magnitude - 2^64), so (long -3750763034362895579)
+       ;; throws "Value out of range for long: -14695981039346656037" in
+       ;; the AOT binary while interpreted jolt and the JVM compute it
+       ;; fine — measured 2026-11-21, micro-probe + the fingerprint
+       ;; probe. The bit-built form is bit-exact on all three.
+       (loop [i 0 h (long (bit-or (bit-shift-left 3421674724 32) 2216829733))]
          (if (< i (count s))
            (recur (inc i)
                   ;; the char's code, in eve.numeric/char-code's arms:
@@ -185,16 +196,25 @@
        open flat-chunk/open
        nil))
    :default
-   (defn- chunk-var
-     "The var of sym in eve.flat.chunk, or nil when the chunk is not
-      loadable on this host."
-     [sym]
-     (try (requiring-resolve (symbol "eve.flat.chunk" (name sym)))
-          (catch #?(:cljs :default :cljd dynamic :cljr Exception :lpy python/BaseException :clje _ :glj go/any :jank jank.runtime.object_ref :default Throwable) _ nil))))
+   (do
+     ;; each name resolved once: the delivery path asks for chunk fns for every value it packs, and
+     ;; requiring-resolve built a symbol and walked the namespace map each time (7% of a ds read's samples,
+     ;; 2026-11-20 ET). A name that does not resolve is asked again (the chunk may load later).
+     (defonce ^:private chunk-vars (atom {}))
+     (defn- chunk-var
+       "The var of sym in eve.flat.chunk, or nil when the chunk is not
+        loadable on this host."
+       [sym]
+       (or (get @chunk-vars sym)
+           (when-let [v (try (requiring-resolve (symbol "eve.flat.chunk" (name sym)))
+                             (catch #?(:cljs :default :cljd dynamic :cljr Exception :lpy python/BaseException :clje _ :glj go/any :jank jank.runtime.object_ref :default Throwable) _ nil))]
+             (swap! chunk-vars assoc sym v)
+             v)))))
 
 ;; defined with the converter at the foot of this namespace; registering
 ;; a descriptor is what first forces it
-(declare converter-registered)
+#?(:clje (declare register-converter!)
+   :default (declare converter-registered))
 
 (defn register-descriptor!
   "Register a sister descriptor: held here, and — on a host with the
@@ -202,12 +222,16 @@
    [type key, fingerprint], so the type's typed nodes and batch rows
    read as its sister. Answers the descriptor."
   [desc]
+  ;; whether it is an eve.record type's, answered once here: the delivery path asks it for every value it
+  ;; packs (record->typed-rep, own-type-instance?), and it built a set of the field keywords each time
+  (let [ks (into #{} (map :keyword) (:fields desc))
+        desc (assoc desc :record? (and (contains? ks :record-extmap__) (contains? ks :record-meta__)))]
   (swap! descriptors assoc (:type-key desc) desc)
-  @converter-registered
+  #?(:clje (register-converter!) :default @converter-registered)
   (when-let [factory (:factory desc)]
     (when-let [register! (chunk-var 'register-type!)]
       (register! (:type-key desc) (:fingerprint desc) factory)))
-  desc)
+  desc))
 
 (defn register-sister!
   "What eve-deftype's expansion calls for every type it defines:
@@ -403,11 +427,22 @@
 ;; a slab instance, a sister or a frozen value: answered before any
 ;; satisfies? (eve.flat.chunk's fast handle test, the same rule). bb,
 ;; glojure and jank keep satisfies? (their types generate no JVM classes).
+;; jolt: "a clojure.lang collection" — the JVM arm's class-name test — without (class x), .getName and .startsWith
+;; (measured on jolt v0.8.28: ~400 ns a collection, the class name a hashed string lookup; string-hash was 7% of a ds
+;; find, jseam r6). A jolt built-in collection is a Chez value that is not a jolt record (jrec): every deftype and
+;; defrecord instance is one, and their class names are their own, never clojure.lang's — checked equal to the
+;; class-name test on 37 values (maps, vectors, sets, lists, seqs, sorted, queue, subvec, map entry, records,
+;; deftypes, vector-of, scalars; probe/jseam/src/jseam/hashprobe3.clj; the same test as eve.flat.chunk's). ~40 ns.
+#?(:jolt
+   (do (scheme/eval-string "(define (eve-not-jrec? x) (not (jrec? x)))")
+       (def ^:private not-jrec?* (scheme/proc "eve-not-jrec?"))))
+
 (defn- plain-value? [x]
   #?(:bb false :jank false :glj false
      :clj (or (nil? x) (string? x) (number? x) (keyword? x) (symbol? x) (boolean? x) (char? x)
               (and (instance? clojure.lang.IPersistentCollection x)
-                   (.startsWith (.getName (class x)) "clojure.lang.")))
+                   #?(:jolt (not-jrec?* x)
+                      :clj (.startsWith (.getName (class x)) "clojure.lang."))))
      :default false))
 
 (defonce ^:private flat-rep-hook (atom nil))
@@ -432,6 +467,13 @@
      (when-not (plain-value? v)
       (or (when-let [h @flat-rep-hook] (h v))
          (cond
+       ;; an eve value array (e/make-array) packs as the vector of its
+       ;; slots: it is content, not a reference (EVE-FIX-PLAN X3)
+       (and (satisfies? d/ISabpType v)
+            (= "eve/ValueArray" (d/-sabp-type-key v)))
+       (when-let [to-rep (chunk-var 'to-rep)]
+         (to-rep (vec (seq v))))
+
        (satisfies? source/ISister v)
        (let [tkey (source/-sister-type-key v)]
          (when-let [desc (descriptor tkey)]
@@ -454,9 +496,11 @@
       record type's slab fields, and they ride the descriptor. The
       collection types' descriptors never carry them."
      [desc]
-     (let [ks (into #{} (map :keyword) (:fields desc))]
-       (and (contains? ks :record-extmap__)
-            (contains? ks :record-meta__))))
+     (if (contains? desc :record?)
+       (:record? desc)                                 ;; register-descriptor!'s answer
+       (let [ks (into #{} (map :keyword) (:fields desc))]
+         (and (contains? ks :record-extmap__)
+              (contains? ks :record-meta__)))))
 
 (defn record->typed-rep
      "A slab-backed eve.record instance as the chunk writer's typed
@@ -527,13 +571,26 @@
              desc (descriptor tkey)]
          (typed-rep-of tkey (:fingerprint desc) (field-values desc v)))))
 
+#?(:clje nil :default
 (defonce ^:private converter-registered
      (delay (when-let [register! (chunk-var 'register-rep-converter!)]
               (register! instance->typed-rep)
               (when-let [register-nominal! (chunk-var 'register-nominal-rep-converter!)]
                 (register-nominal! record->typed-rep)
                 (register-nominal! own-type->typed-rep))
-              true)))
+              true))))
+;; clojerl: a top-level def's value compiles in as a literal, so there is no
+;; delay to hold; the same registration runs once behind a flag instead
+;; (and a declare there binds the var, so a defonce after one never ran)
+#?(:clje (defonce ^:private converter-done (atom false)))
+#?(:clje (defn- register-converter! []
+           (when (compare-and-set! converter-done false true)
+             (when-let [register! (chunk-var 'register-rep-converter!)]
+               (register! instance->typed-rep)
+               (when-let [register-nominal! (chunk-var 'register-nominal-rep-converter!)]
+                 (register-nominal! record->typed-rep)
+                 (register-nominal! own-type->typed-rep))))
+           true))
 
 (defn construct-flat
      "Build type-key's flat sister from its slab-field values, in

@@ -2,8 +2,7 @@ vs-record 1
 name clo-246ea4ed32bf6501
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:35ee03a8a3d396d4ab938ddfc7605f6bcc73b48166d057d1edeb57490aa8a4c3 830
-order 1010892
-module clo-246ea4ed32bf6501 clo-246ea4ed32bf6501.wasm sha256:a52729e0046016b8ff34cf3f70eac9e76325d080fcf61671829b5a4709bedcf2 2238 kind=1 cid=clo-246ea4ed32bf6501 capc=2 argc=1 arity=67
+module clo-246ea4ed32bf6501 clo-246ea4ed32bf6501.wasm sha256:ed8edb10c7d315f4bb40265e057d6e00fb20cd7c2fc351d0bd3bb9cadab74400 2397 kind=1 cid=clo-246ea4ed32bf6501 capc=2 argc=1 arity=67
 leaf clo-246ea4ed32bf6501 0 "nth"
 leaf clo-246ea4ed32bf6501 1 "vs.core/rt-lng-bits"
 leaf clo-246ea4ed32bf6501 2 "vs.core/num-add"
@@ -14,5 +13,5 @@ leaf clo-246ea4ed32bf6501 6 "vs.core/num-quot"
 leaf clo-246ea4ed32bf6501 7 "vs.core/num-mod"
 leaf clo-246ea4ed32bf6501 8 "\x04="
 leaf clo-246ea4ed32bf6501 9 "vs.core/num-lt"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

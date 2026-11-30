@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/__form54
 source vendor/eve/src/eve/vec.cljc
 span sha256:bead465740c0af5a0092bcb235edcdd8237d414243ddd641ac0126c87e1c20d5 697
-module meta meta.wasm sha256:6ce4243e93377b8edc7c5c550a22e4e88ea49472bcc6990fe231201fd1fe570b 501 kind=0
-module meta.1 meta.1.wasm sha256:524ada1ef6352e499275209d946a0bf68f3089a34dee1f6a265d0c0ca4187188 768 kind=0
+module meta meta.wasm sha256:15a87491e45c7949b5c8d3b9ea35259c8d262c42353c81ee04aa98b9e8229ccc 579 kind=0
+module meta.1 meta.1.wasm sha256:581995513424cc1959b0194bdfa141152accee37c67473ec09a33c0994eb614f 889 kind=0
 leaf meta 0 "eve.deftype-proto.data/ISabRetirable"
 leaf meta 1 "lookup-value"
 leaf meta 2 "eve.vec/EveVector"
@@ -26,5 +26,5 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/read-i32
 inline eve.vec/dispose!
 inline eve.vec/retire-replaced-trie-path!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

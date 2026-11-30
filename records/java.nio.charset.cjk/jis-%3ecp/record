@@ -2,12 +2,12 @@ vs-record 1
 name java.nio.charset.cjk/jis->cp
 source src/java/nio/charset/cjk.vs
 span sha256:ba7ac4e001c1503215e8d4ac511dc936e7e232bdf12ccc1634f8b20f20d1d1e4 250
-order 1007452
-module fn fn.wasm sha256:546c0fddbc89848b599ead8d62226061936316fa97deb1640a0d7e1c03b4bac8 1363 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:7b86f0a57f96d5501a36cc9f1e88ac3e923a08dfab78a418fa0a5fbed598fc5a 1488 kind=1 arity=66
 leaf fn 0 "values-equal"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "less-or-equal"
 leaf fn 3 "zipmap"
 leaf fn 4 "get"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

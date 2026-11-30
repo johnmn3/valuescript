@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/emit-magic!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a0d2f6fb47a26d0eb9f32a464f35f87e55fcab78f6fa542479116a9a42017251 57
-module meta meta.wasm sha256:765780a707469823600041bf99a293f25f1d1ba35bee56bafcde4573a9f4d43b 709 kind=0
-module fn fn.wasm sha256:dd1e4b91d9b600fb4c8600f2e1ffbd5fa40ad2834c7ab2e84376ec5e468835f7 426 kind=1 arity=65
+module meta meta.wasm sha256:8e1cdbe54f735756916e6f887580cc72ae08bdf87f4a33b5c8aa798343e7a40d 788 kind=0
+module fn fn.wasm sha256:8f97208f42e1fb20851a25add43feb5e318b5e783d832a52a694dc418b6996d5 2825 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/emit-magic!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +21,29 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/MAGIC"
 leaf fn 1 "lookup-value"
-leaf fn 2 "wBytes"
-leaf fn 3 "vs.interop/invoke"
+leaf fn 2 "\x02:p"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "\x02:b"
+leaf fn 7 "alength"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-max"
+leaf fn 11 "byte-array"
+leaf fn 12 "vs.core/rt-scope-open-mark"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-double"
+leaf fn 16 "aget"
+leaf fn 17 "aset"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "vs.core/rt-drop-own"
+leaf fn 20 "reset!"
+leaf fn 21 "binary?"
+leaf fn 22 "binary-ubyte"
+leaf fn 23 "vs.core/num-bnot"
+leaf fn 24 "vs.core/num-ubyte"
 inline eve.flat-io/buf-bytes
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.PersistentArrayMap/__form7
 source src/clojure/lang/PersistentArrayMap.vs
 span sha256:f281552d5fc5cf18a3747d830ee3045ab34c0d45670269278827d969e7a77df2 255
-module meta meta.wasm sha256:cf7569aa292b734865c056db41e84c5519b96a776e9a76368585bb8b562c2c7e 664 kind=0
+module meta meta.wasm sha256:ecec7fd8140062cdc2b8b4d72e1b2940bfa30725f3d8daf60bdbfea870b21533 742 kind=0
 leaf meta 0 "clojure.lang.APersistentMap"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -15,5 +15,5 @@ leaf meta 8 "clojure.lang.MapEquivalence"
 leaf meta 9 "clojure.lang.IHashEq"
 leaf meta 10 "zipmap"
 leaf meta 11 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

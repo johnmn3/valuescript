@@ -3,3 +3,7 @@ vs-pos 1 relative
 b0+11 2 1 43 1 74
 b0+17 2 1 29 1 75 vs.core/prog--map--1
 b0+33 0 0 0 0 0
+== clo-4fc2946006f909c0
+vs-pos 1 relative
+b0+11 2 1 51 1 73 vs.core/prog-h-replace1
+b0+435 0 0 0 0 0

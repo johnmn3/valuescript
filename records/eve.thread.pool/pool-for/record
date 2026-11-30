@@ -1,0 +1,31 @@
+vs-record 1
+name eve.thread.pool/pool-for
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:1a8f0ba398fac134d6f14e4c48dd7ee93f88b54d8f2eea7cb818d3870d30be51 146
+module meta meta.wasm sha256:d4163ab4b1e7bdf00bdb087e46ad141aa49255f3a1672c48af6ab94ad39d1eff 852 kind=0
+module fn fn.wasm sha256:1e3893713f7bf361662b1e16adec0aec1ab9eeb690023121afb6625a164cf8ff 789 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/pool-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pool-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The pool work goes to: *pool* when bound, else the default pool for kind."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01kind"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/hooks"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:current"
+leaf fn 4 "get"
+leaf fn 5 "eve.thread.pool/default-pool"
+inline eve.thread.cell/current-pool
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

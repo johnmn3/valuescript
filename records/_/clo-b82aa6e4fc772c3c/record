@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b82aa6e4fc772c3c
+source vendor/eve/src/eve/atom.cljc
+span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
+module clo-b82aa6e4fc772c3c clo-b82aa6e4fc772c3c.wasm sha256:496bd3c982529b7ac99c8b7d9c0ee66c6c52ea6037f518f3678c4806d6bcccf7 736 kind=1 cid=clo-b82aa6e4fc772c3c capc=2 argc=1 arity=67
+leaf clo-b82aa6e4fc772c3c 0 "contains?"
+leaf clo-b82aa6e4fc772c3c 1 "eve.deftype-proto.alloc/desc-row"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

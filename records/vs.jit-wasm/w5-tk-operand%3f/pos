@@ -5,8 +5,6 @@ b0+277 2 2 3 4 57 or
 b0+366 2 3 15 3 33
 b0+414 2 3 12 3 45
 b0+428 2 3 7 4 56 and
-b0+430 2 2 3 4 57 or
-b0+512 2 3 7 4 56 and
 b0+514 2 4 34 4 54 vs.jit-wasm/ir-local-slot
 b0+522 2 4 12 4 55 vs.jit-wasm/w5-typekey-slot?
 b0+622 2 3 7 4 56 and

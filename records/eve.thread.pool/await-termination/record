@@ -1,0 +1,29 @@
+vs-record 1
+name eve.thread.pool/await-termination
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:d54eeffa81958aa4e4bc0147144173ad63ebb0d0d26448a0a3309b0a1b21bdfa 128
+module meta meta.wasm sha256:4825b932db82da5c829aea1516d83d47f91cc878e29ce79222b148680adfa71d 880 kind=0
+module fn fn.wasm sha256:56ff64c928b76ccc60183c4b0ef5d9731619a9f7f47b85d8c4b5c98ccddfac48 559 kind=1 arity=66
+leaf meta 0 "eve.thread.pool/await-termination"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01await-termination"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "wait up to ms for the pool's threads to end; true when they all have"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01ms"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.pool/IExecutor--vs-t--await-termination"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+inline eve.thread.pool/-await-termination
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

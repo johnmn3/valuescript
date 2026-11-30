@@ -1,5 +1,7 @@
 vs.jit-wasm/ir-body
 vs.jit-wasm/w5-let-env
+vs.jit-wasm/w5-rung-bound-let?
 vs.jit-wasm/w5-rung-mt
 vs.jit-wasm/w5-sc-elide?
 vs.macros/defn-core
+vs.macros/or-core

@@ -15,7 +15,13 @@
    API: render · unmount · set-dispatch! · register-alias! · get-aliases · render-to-string · reconcile (the
    renderer-level entry, any renderer)." {:vs/lang true}
   (:require [vs.cljs :as j]
-            [vs.dom :as dom]))
+            [vs.dom :as dom]
+            [eve.dom.core :as core]))
+
+(defn- node-key
+  "a page node's identity: its eve.dom handle (one proxy per handle, so a node read twice keys the same)"
+  [x]
+  (:h (core/meta-of x)))
 
 ;; ── hiccup headers: [tag-name id classes key attrs children ns sexp text alias-sexp] ────────────────────────────────
 (defn- h-tag [h] (nth h 0))
@@ -275,7 +281,7 @@
          unmount-hooks (get impl :unmount-hooks)
          target (if headers (h-attrs headers) (v-attrs vdom))
          new-hooks (keep* (fn [lk] (let [hook (get target lk)] (when hook [lk hook]))) life-cycle-keys)
-         nk (dom/id-of node)]
+         nk (node-key node)]
      (when (and (get (deref unmount-hooks) nk) headers (empty? new-hooks))
        (vswap! unmount-hooks dissoc nk))
      (when (not (empty? new-hooks))
@@ -732,9 +738,9 @@
         unmount-hooks (get impl :unmount-hooks)
         potential-unmounts (deref unmount-hooks)
         hooks-to-call (deref (get impl :hooks))
-        hooked (set (mapv (fn [h] (dom/id-of (nth h 2))) hooks-to-call))
+        hooked (set (mapv (fn [h] (node-key (nth h 2))) hooks-to-call))
         unmounted (vec (remove (fn [nk] (or (contains? hooked nk)
-                                            ((r-call renderer :attached?) (dom/handle nk))))
+                                            ((r-call renderer :attached?) (nth (get potential-unmounts nk) 2))))
                                (keys potential-unmounts)))]
     (when (seq unmounted)
       (vswap! unmount-hooks (fn [h] (apply dissoc h unmounted))))
@@ -796,64 +802,76 @@
         ((r-call renderer :remove-event-handler) node event opts))))
   nil)
 
+(defn- set-prop! [el k v] (j/set-prop! el k v))
+
+(defn- set-attr!
+  ([el attr v] (j/invoke el "setAttribute" attr (if (string? v) v (str v))))
+  ([el attr v ns] (j/invoke el "setAttributeNS" ns attr (if (string? v) v (str v)))))
+
+(defn- remove-attr! [el attr] (j/invoke el "removeAttribute" attr))
+
 (defn dom-renderer
-  "the IRender of replicant.dom over vs.dom: the guest's document (the page's own, through the bridge, with a page)"
+  "the IRender of replicant.dom over the page's own nodes (vs.dom over eve.dom: plain interop). An event's listener is
+   one per node and event, added once: it calls the handler the last render remembered, so a re-render swaps the
+   handler without a second listener, and removing the handler leaves the listener calling nothing"
   []
-  {:attached? (fn [el] (boolean (j/get-prop el "isConnected")))
-   :create-text-node (fn [text] (dom/create-text! text))
-   :create-element (fn [tag-name options] (dom/create-element! tag-name (get options :ns)))
-   :set-style (fn [el style v] (dom/set-style! el (name style) v))
-   :remove-style (fn [el style] (dom/set-style! el (name style) nil))
-   :add-class (fn [el cn] (dom/class-add! el cn))
-   :remove-class (fn [el cn] (dom/class-remove! el cn))
-   :set-attribute (fn [el attr v opt]
-                    (cond (= "innerHTML" attr) (dom/prop-set! el "innerHTML" v)
-                          (= "value" attr) (dom/prop-set! el "value" v)
-                          (= "default-value" attr) (dom/set-attr! el "value" v)
-                          (= "selected" attr) (dom/prop-set! el "selected" v)
-                          (= "default-selected" attr) (dom/set-attr! el "selected" v)
-                          (= "checked" attr) (dom/prop-set! el "checked" v)
-                          (= "default-checked" attr) (dom/set-attr! el "checked" v)
-                          (get opt :ns) (dom/set-attr! el attr v (get opt :ns))
-                          :else (dom/set-attr! el attr (if (string? v) v (str v)))))
-   :remove-attribute (fn [el attr]
-                       (cond (= "innerHTML" attr) (dom/prop-set! el "innerHTML" "")
-                             (= "value" attr) (dom/prop-set! el "value" nil)
-                             (= "default-value" attr) (dom/remove-attr! el "value")
-                             (= "selected" attr) (dom/prop-set! el "selected" nil)
-                             (= "default-selected" attr) (dom/remove-attr! el "selected")
-                             (= "checked" attr) (dom/prop-set! el "checked" nil)
-                             (= "default-checked" attr) (dom/remove-attr! el "checked")
-                             :else (dom/remove-attr! el attr)))
-   :set-event-handler (fn [el event handler opt]
-                        (let [ev (name event)
-                              k [(dom/id-of el) ev]
-                              old (get (deref memories) [:handler k])]
-                          (when old (dom/remove-listener! el ev old nil))
-                          (swap! memories assoc [:handler k] handler)
-                          (dom/add-listener! el ev handler opt)))
-   :remove-event-handler (fn [el event opt]
-                           (let [ev (name event)
-                                 k [(dom/id-of el) ev]
-                                 old (get (deref memories) [:handler k])]
-                             (when old (dom/remove-listener! el ev old opt))
-                             (swap! memories dissoc [:handler k])))
-   :append-child (fn [el child] (dom/append-child! el child))
-   :insert-before (fn [el child ref] (dom/insert-before! el child ref))
-   :remove-child (fn [el child] (dom/remove-child! el child))
-   :on-transition-end (fn [el f] (j/set-timer! f 0 false))   ; the shadow document runs no CSS transition
-   :replace-child (fn [el insert-child replace-child] (dom/replace-child! el insert-child replace-child))
-   :remove-all-children (fn [el] (dom/set-text-content! el ""))
-   :get-child (fn [el idx] (let [cs (j/get-prop el "childNodes")] (j/js-aget cs idx)))
-   :next-frame (fn [f] (dom/request-animation-frame! (fn [_] (dom/request-animation-frame! (fn [_] (f))))))
-   :remember (fn [node memory] (swap! memories assoc [:memory (dom/id-of node)] memory))
-   :recall (fn [node] (get (deref memories) [:memory (dom/id-of node)]))})
+  (let [doc (fn [] (j/global "document"))]
+    {:attached? (fn [el] (boolean (j/get-prop el "isConnected")))
+     :create-text-node (fn [text] (j/invoke (doc) "createTextNode" text))
+     :create-element (fn [tag-name options]
+                       (if-let [ns (get options :ns)]
+                         (j/invoke (doc) "createElementNS" ns tag-name)
+                         (j/invoke (doc) "createElement" tag-name)))
+     :set-style (fn [el style v] (j/invoke (j/get-prop el "style") "setProperty" (name style) (str v)))
+     :remove-style (fn [el style] (j/invoke (j/get-prop el "style") "removeProperty" (name style)))
+     :add-class (fn [el cn] (j/invoke (j/get-prop el "classList") "add" cn))
+     :remove-class (fn [el cn] (j/invoke (j/get-prop el "classList") "remove" cn))
+     :set-attribute (fn [el attr v opt]
+                      (cond (= "innerHTML" attr) (set-prop! el "innerHTML" v)
+                            (= "value" attr) (set-prop! el "value" v)
+                            (= "default-value" attr) (set-attr! el "value" v)
+                            (= "selected" attr) (set-prop! el "selected" v)
+                            (= "default-selected" attr) (set-attr! el "selected" v)
+                            (= "checked" attr) (set-prop! el "checked" v)
+                            (= "default-checked" attr) (set-attr! el "checked" v)
+                            (get opt :ns) (set-attr! el attr v (get opt :ns))
+                            :else (set-attr! el attr v)))
+     :remove-attribute (fn [el attr]
+                         (cond (= "innerHTML" attr) (set-prop! el "innerHTML" "")
+                               (= "value" attr) (set-prop! el "value" nil)
+                               (= "default-value" attr) (remove-attr! el "value")
+                               (= "selected" attr) (set-prop! el "selected" nil)
+                               (= "default-selected" attr) (remove-attr! el "selected")
+                               (= "checked" attr) (set-prop! el "checked" nil)
+                               (= "default-checked" attr) (remove-attr! el "checked")
+                               :else (remove-attr! el attr)))
+     :set-event-handler (fn [el event handler opt]
+                          (let [ev (name event)
+                                k [(node-key el) ev]]
+                            (when-not (get (deref memories) [:listener k])
+                              (swap! memories assoc [:listener k] true)
+                              (j/invoke el "addEventListener" ev
+                                        (fn [e] (when-let [h (get (deref memories) [:handler k])] (h e)))
+                                        (when opt (j/to-js opt))))
+                            (swap! memories assoc [:handler k] handler)))
+     :remove-event-handler (fn [el event opt]
+                             (swap! memories dissoc [:handler [(node-key el) (name event)]]))
+     :append-child (fn [el child] (j/invoke el "appendChild" child))
+     :insert-before (fn [el child ref] (j/invoke el "insertBefore" child ref))
+     :remove-child (fn [el child] (j/invoke el "removeChild" child))
+     :on-transition-end (fn [el f] (j/invoke el "addEventListener" "transitionend" (fn [_] (f)) (j/to-js {:once true})))
+     :replace-child (fn [el insert-child replace-child] (j/invoke el "replaceChild" insert-child replace-child))
+     :remove-all-children (fn [el] (set-prop! el "textContent" ""))
+     :get-child (fn [el idx] (j/invoke (j/get-prop el "childNodes") "item" idx))
+     :next-frame (fn [f] (dom/request-animation-frame! (fn [_] (dom/request-animation-frame! (fn [_] (f))))))
+     :remember (fn [node memory] (swap! memories assoc [:memory (node-key node)] memory))
+     :recall (fn [node] (get (deref memories) [:memory (node-key node)]))}))
 
 (defn logging-renderer
   "`base` with every mutation recorded in the volatile `log` as [op args…] (nodes by their vs.dom id) — the tests'
    mutation log; reads (attached?, get-child, recall) are not recorded"
   [base log]
-  (let [id (fn [x] (if (and (map? x) (get x :vs-node)) [:node (dom/id-of x)] x))
+  (let [id (fn [x] (if-let [h (and (map? x) (core/meta-of x) (node-key x))] [:node h] x))
         rec (fn [op f] (fn [& args] (vswap! log conj (vec (cons op (map id args)))) (apply f args)))]
     (reduce (fn [r op] (if (contains? #{:attached? :get-child :recall :next-frame :on-transition-end} op)
                          r
@@ -870,9 +888,9 @@
    map, dom-renderer by default). Returns el."
   ([el hiccup] (render el hiccup nil))
   ([el hiccup opts]
-   (let [k (dom/id-of el)]
+   (let [k (node-key el)]
      (when (not (contains? (deref state) k))
-       (dom/set-text-content! el "")
+       (j/set-prop! el "textContent" "")
        (swap! state assoc k {:renderer (or (get opts :renderer) (dom-renderer))
                              :unmounts (volatile! #{})
                              :unmount-hooks (volatile! {})
@@ -904,7 +922,7 @@
 (defn unmount
   "removes what render made in `el` (unmount hooks run) and forgets it"
   [el]
-  (let [k (dom/id-of el)
+  (let [k (node-key el)
         rendering? (get (get (deref state) k) :rendering?)]
     (render el nil)
     (if rendering?

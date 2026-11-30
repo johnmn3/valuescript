@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.thread.cell/-threadless?
+eve.thread.cell/find-pool
+eve.thread.cell/now
+get
+list
+some?
+vs.core/num-pos?
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core
+vs.macros/when-let-core

@@ -1,7 +1,7 @@
 ;; vs-test-timeout: 600
 (ns ^{:vs/repl true} scalar-blocks-test   ;; R-A4.7's quoted form is evaluated: `vs test` compiles it with the REPL
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.net.bytes :as bytes]))
+            [vs.base.net.bytes :as bytes]))
 
 ;; ExtCID v3, work A4 — every element a collection holds is a BLOCK the slot names (IMPL-PLAN.md §5 A4: R-A4.1, R-A4.2,
 ;; R-A4.6, R-A4.7; R9 — the INT32 direct path is gone; invariant J). A slot's address band holds an address and nothing

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.future/-deliver!
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:da8a392b48536d552cc2fc494c18eb4e8acca77d711270ba9f73b4a3df81d093 274
+order 1000000
+module fn fn.wasm sha256:1cd2a863c26f0c40207d528bee8212dbd35fcfaa8aee7549f0a3b3fa64e89f09 550 kind=1 arity=66
+leaf fn 0 "eve.thread.future/IFuture--vs-t--deliver!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

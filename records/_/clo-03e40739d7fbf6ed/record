@@ -1,20 +1,21 @@
 vs-record 1
 name clo-03e40739d7fbf6ed
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:8d025509d87c82d88d067fa7488afaefc75d3f1bf05de38effa67208d31df952 3476
-order 1011004
-module clo-03e40739d7fbf6ed clo-03e40739d7fbf6ed.wasm sha256:3f9e69d0ccc43dbdaece42ee81ff6f7111e558044ee4478a7c0c10ee4453fa84 2017 kind=1 cid=clo-03e40739d7fbf6ed capc=0 argc=2 arity=66
+span sha256:6d041100829c3a3455f568658cece5bac7ada4c592eb441f4cd30ba2830295fe 3523
+module clo-03e40739d7fbf6ed clo-03e40739d7fbf6ed.wasm sha256:70db5899aa7f9c42939bc786994ce9281e0b485abce05cf9614cc46c6b1cb633 2540 kind=1 cid=clo-03e40739d7fbf6ed capc=0 argc=2 arity=66
 leaf clo-03e40739d7fbf6ed 0 "first"
 leaf clo-03e40739d7fbf6ed 1 "alength"
 leaf clo-03e40739d7fbf6ed 2 "vs.core/num-lt"
-leaf clo-03e40739d7fbf6ed 3 "vs.core/rt-lng-bits"
-leaf clo-03e40739d7fbf6ed 4 "aget"
-leaf clo-03e40739d7fbf6ed 5 "vs.core/num-bnot"
-leaf clo-03e40739d7fbf6ed 6 "=="
-leaf clo-03e40739d7fbf6ed 7 "vs.core/num-inc"
-leaf clo-03e40739d7fbf6ed 8 "vs.core/num-sub"
-leaf clo-03e40739d7fbf6ed 9 "second"
-leaf clo-03e40739d7fbf6ed 10 "pr-str"
-leaf clo-03e40739d7fbf6ed 11 "compare"
+leaf clo-03e40739d7fbf6ed 3 "vs.core/rt-scope-open-mark"
+leaf clo-03e40739d7fbf6ed 4 "vs.core/rt-lng-bits"
+leaf clo-03e40739d7fbf6ed 5 "vs.core/num-double"
+leaf clo-03e40739d7fbf6ed 6 "aget"
+leaf clo-03e40739d7fbf6ed 7 "vs.core/num-bnot"
+leaf clo-03e40739d7fbf6ed 8 "=="
+leaf clo-03e40739d7fbf6ed 9 "vs.core/num-inc"
+leaf clo-03e40739d7fbf6ed 10 "vs.core/num-sub"
+leaf clo-03e40739d7fbf6ed 11 "second"
+leaf clo-03e40739d7fbf6ed 12 "pr-str"
+leaf clo-03e40739d7fbf6ed 13 "compare"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

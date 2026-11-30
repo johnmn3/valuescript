@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/IMapSource
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
-module value value.wasm sha256:de4b70b8098548f6d63db501277541287aa7c390dffca3f64cce53d0ebd47b80 413 kind=2
-module meta meta.wasm sha256:c8f0f999f2e410658dff63bfbeb0ba8ee9611714a4952258b70a9d0351859373 412 kind=0
-module meta.1 meta.1.wasm sha256:329e3319eb18dc6a6100b173e0af7df1dc1cf534d52d404e1069d1abc111e01d 681 kind=0
-module meta.2 meta.2.wasm sha256:a7aed74ae83b19a43a817c7b50f072f7cc1d35a91e176f78cc2463c847a3e4ff 667 kind=0
+module value value.wasm sha256:af2d8405f172c39fc02fc31e97cabc47e26f48e9f0ccc5deb0acd138b4df8d1d 491 kind=2
+module meta meta.wasm sha256:a842dcef60f7bc90748dcaa0619cd0aa9261a56c59d9ebe7e5dc47c880ed1046 490 kind=0
+module meta.1 meta.1.wasm sha256:2a7b963a6ebe2ef4e325950704a5ece98c88656af27397213b918b7df109d162 760 kind=0
+module meta.2 meta.2.wasm sha256:83c4bd2bf0fb89e647a55da91cb6e9ce789409772820afae90cdfbd393af745e 746 kind=0
 leaf value 0 "eve.flat.chunk/IMapSource"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/IMapSource--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

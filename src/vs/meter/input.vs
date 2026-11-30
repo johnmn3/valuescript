@@ -44,7 +44,7 @@
 
    Reads only (vs.core/rt-addr, rt-block-text, rt-block-image; the layout from rt-extcid-*, the kernel's one
    definition): nothing is written or freed (rule 12)." {:vs/lang true}
-  (:require [vs.net.bytes :as bytes]))
+  (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 (def ^:private base 65536)
 (def ^:private T-MAP 0xED)
@@ -86,7 +86,7 @@
 (defn- rd [off n]
   (let [s (vs.core/rt-block-text off n)]
     (when (nil? s) (throw (ex-info (str "input-commitment: " n " bytes at " off " are outside the slab") {:off off})))
-    s))
+    (bytes/bin s)))
 
 (defn- u32 [s o] (bytes/read-u32le s o))
 (defn- u16 [s o] (+ (bytes/at s o) (* 256 (bytes/at s (+ o 1)))))
@@ -138,8 +138,9 @@
    each key leaf (kmap.vs) and each 64-B kv value — · a collision node's kv entries. A key minted by its identity,
    [1][0x07][its address] (program_runtime.vs $ident_key), is refused like a reference image"
   [off]
-  (let [image (vs.core/rt-block-image off)]
-    (when (nil? image) (throw (refused "a block the kernel cuts no image of" {:off off})))
+  (let [image (vs.core/rt-block-image off)
+        _ (when (nil? image) (throw (refused "a block the kernel cuts no image of" {:off off})))
+        image (bytes/bin image)]
     (let [tag (bytes/at image 0)
           n (bytes/len image)
           slot! (fn [pos b] (let [c (band-child off image pos b)] (when (some? c) (scan-block! c))))]
@@ -247,7 +248,7 @@
 
 ;; ── the opening and the checker ─────────────────────────────────────────────────────────────────────────────────────
 
-(defn- slice [s from to] (bytes/slice s from to))
+(defn- slice [s from to] (bytes/slice s from to))   ; vs.base.bin/slice: one kernel cut
 
 (defn- slot-image
   "the 32-byte image of the 64-B slot at offset h of the raw block s (eve.vs _ser_slot, §2.6): the image it carries
@@ -260,7 +261,8 @@
    vector node of 265 + 64·n B holding n occupied slots), derived here from its bytes — [tag][payload], each slot as its
    32-byte image; throws for any other block"
   [s]
-  (let [n (bytes/len s) tag (if (> n OWN) (bytes/at s OWN) -1)]
+  (let [s (bytes/bin s)   ; a binary; a host's byte string is taken
+        n (bytes/len s) tag (if (> n OWN) (bytes/at s OWN) -1)]
     (cond
       (and (= tag T-MAP) (= n MAP-ROOT-SIZE)) (bytes/join [(slice s OWN MAP-SLOT) (slot-image s MAP-SLOT)])
       (and (= tag T-VEC) (= n VEC-ROOT-SIZE)) (bytes/join [(slice s OWN VEC-TAIL) (slot-image s VEC-TAIL) (slot-image s VEC-TRIE)])
@@ -270,7 +272,13 @@
                             {:vs.meter.input/check :block-kind})))))
 
 (defn- key-of [s] (bytes/hex (vs.core/rt-crypto-sha256 (block-image s))))
-(defn- xor-ee [hex-key] (bytes/hex (bytes/of-ints (map (fn [b] (bit-xor b 0xEE)) (bytes/ints (bytes/unhex hex-key))))))
+;; XOR 0xEE flips each nibble with 0xE, so a hex text's XOR-0xEE is a digit-for-digit map, one pass (U1b: this was hex →
+;; bytes → a vector of ints → bytes → hex); either case in, lower-case out
+(def ^:private -XE-DIGIT
+  (let [h "0123456789abcdef" H "0123456789ABCDEF"]
+    (into {} (mapcat (fn [i] [[(.charCodeAt h i) (.charCodeAt h (bit-xor i 14))] [(.charCodeAt H i) (.charCodeAt h (bit-xor i 14))]])
+                     (range 16)))))
+(defn- xor-ee [hex-key] (vs.core/rt-bin-str (bytes/of-ints (mapv (fn [i] (get -XE-DIGIT (.charCodeAt hex-key i))) (range (.-length hex-key))))))   ; hex TEXT
 
 (defn- leaf-path
   "the argument vector's path to element i, from its root's count @257, shift @261 and tail length @265: [[slot-offset
@@ -319,7 +327,7 @@
                   (= tag T-VEC) (rd arg-off VEC-ROOT-SIZE)
                   :else (throw (ex-info "input-commitment: argument is not a map, a set or a vector"
                                         {:vs.meter.input/check :argument-kind})))
-        image (vs.core/rt-block-image arg-off)
+        image (let [i (vs.core/rt-block-image arg-off)] (when (some? i) (bytes/bin i)))
         ;; an image written under the defer flag reads 32 zero bytes in the slab; the opening carries the image the
         ;; kernel's seal folded for it (eve.vs _ser_deferred), so the block is the one an eager writer would have made
         filled (fn [s h ib] (if (bytes/zero-at? s (+ h SHA-OFF) IMG)
@@ -336,7 +344,7 @@
    (opening's shape) has re-hashed bottom-up to the commitment; throws {:vs.meter.input/check …} at the first re-hash
    that disagrees"
   [commitment o]
-  (let [i (:index o) blocks (:blocks o) rb (:root-block o)
+  (let [i (:index o) blocks (when (vector? (:blocks o)) (mapv bytes/bin (:blocks o))) rb (bytes/bin (:root-block o))
         _ (check! (and (string? commitment) (= "sha256:" (subs commitment 0 7))) :commitment-form)
         _ (check! (and (vector? blocks) (seq blocks)) :blocks)
         path (leaf-path (first blocks) i)

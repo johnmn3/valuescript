@@ -1,0 +1,29 @@
+vs-record 1
+name eve.thread.future/deliver
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:9e18a64caad7b4eb65efa4d3bba03f36b83c82fae046deddf1a0a20192252102 148
+module meta meta.wasm sha256:d74ffa756344e546f842d794b6506c5ee92983683a47dcffe8a02a37f2f138ff 886 kind=0
+module fn fn.wasm sha256:d64d3eb96cec24316a27e2a5de4fc4195c1ff08ae32fd29f57ea00aa1313a3e0 655 kind=1 arity=66
+leaf meta 0 "eve.thread.future/deliver"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.future"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deliver"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Deliver v to promise p once; p when this call delivered it, nil when it was already delivered."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01v"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.future/IFuture--vs-t--deliver!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+inline eve.thread.future/-deliver!
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

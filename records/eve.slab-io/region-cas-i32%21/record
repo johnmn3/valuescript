@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/region-cas-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:11d2e6bb3428c3e4e22758df12759e08947af59c64a4dbb7f48b6e6926a17dcb 192
-module meta meta.wasm sha256:9532e0e92061ff4f6229e66c478f13fdbd9e738fe87101b8e8738633fb365e56 714 kind=0
-module fn fn.wasm sha256:73f4c99b508de926d178ee32cf2e2f2eafd371056d6bee8fcdaa94506c43a30f 1231 kind=1 arity=68
+module meta meta.wasm sha256:7707b46e7956ea5953c1a0d5fdfee2ee6528741d80fcf256a40232f17a6bcfd3 792 kind=0
+module fn fn.wasm sha256:6a8eea6381a72d9b9a417637d2b1fd4d5205217b66b25f6b9d7d04e2533f6cab 1464 kind=1 arity=68
 leaf meta 0 "eve.slab-io/region-cas-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 2 "vs.core/num-add"
 leaf fn 3 "mmap/cas-i32!"
 leaf fn 4 "eve.mem/-cas-i32!"
 leaf fn 5 "vs.core/num-uint"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

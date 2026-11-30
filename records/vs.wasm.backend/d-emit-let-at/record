@@ -1,62 +1,79 @@
 vs-record 1
 name vs.wasm.backend/d-emit-let-at
 source src/vs/wasm/backend.vs
-span sha256:7d0abaee8b19c344a21aaa8d42f8ed6d7d7f99a7979e340108f41c4932e7956a 2269
-module fn fn.wasm sha256:deadc53d487d21929f222bb8c4c4c9bb90d4b6e1b1613d9011c00d60afb3c453 4170 kind=1
+span sha256:90647e14d3e7463a73fc725c0b92ba0f547daba4ae0596b3c4d9f671fea45c1a 2430
+module fn fn.wasm sha256:9abcc982ffc7f3c6e8ad6377cb40c707cce79e1b0811ba79832333380a8e113e 6058 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/nbinds"
-leaf fn 2 "vs.jit-wasm/w5-sc-open?"
-leaf fn 3 "vs.jit-wasm/w5-sc-depth"
-leaf fn 4 "vs.jit-wasm/w5-sc-base"
-leaf fn 5 "vs.jit-wasm/w5-sc-open-env-for"
-leaf fn 6 "vs.wasm.backend/d-sc-open"
-leaf fn 7 "vs.compiler-utils/dsl-list1"
-leaf fn 8 "vs.compiler-utils/dsl-list0"
-leaf fn 9 "vs.jit-wasm/-vempty"
-leaf fn 10 "vs.jit-wasm/ir-bind-slot"
-leaf fn 11 "vs.jit-wasm/bind-init"
-leaf fn 12 "vs.jit-wasm/w5-binding-mt"
-leaf fn 13 "vs.jit-wasm/w5-hold-slot?"
-leaf fn 14 "vs.jit-wasm/w5-hold-scalar-node?"
-leaf fn 15 "vs.jit-wasm/w5-rung-type?"
-leaf fn 16 "vs.wasm.backend/d-emit-rung"
-leaf fn 17 "vs.compiler-utils/pair"
-leaf fn 18 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 19 "vs.compiler-utils/pair-form"
-leaf fn 20 "vs.jit-wasm/w5-hold-fi"
-leaf fn 21 "vs.wasm.backend/callee"
-leaf fn 22 "vs.compiler-utils/dsl-list*"
-leaf fn 23 "vs.jit-wasm/w5-env-put"
-leaf fn 24 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 25 "values-equal"
-leaf fn 26 "greater-than"
-leaf fn 27 "vs.jit-wasm/w5-boolmark"
-leaf fn 28 "vs.jit-wasm/w5-nummark-env"
-leaf fn 29 "vs.jit-wasm/w5-typekey-call?"
-leaf fn 30 "vs.jit-wasm/w5-typekey-marker"
-leaf fn 31 "\x01wasm\x00set!"
-leaf fn 32 "vs.jit-wasm/windex"
-leaf fn 33 "l"
-leaf fn 34 "str"
-leaf fn 35 "vs.reader-host/sym"
-leaf fn 36 "vs.compiler-utils/dsl-list3"
-leaf fn 37 "vs.compiler-utils/form-conj"
-leaf fn 38 "vs.jit-wasm/-vconj"
-leaf fn 39 "vs.wasm.backend/d-emit-stmt"
-leaf fn 40 "vs.wasm.backend/d-rel-neutral"
-leaf fn 41 "\x01wasm\x00drop"
-leaf fn 42 "vs.jit-wasm/w5-sc-fi-close"
-leaf fn 43 "vs.compiler-utils/dsl-list2"
-leaf fn 44 "identity"
-leaf fn 45 "\x01wasm\x00do"
-leaf fn 46 "vs.wasm.backend/d-emit-typed"
-leaf fn 47 "vs.compiler-utils/pair-mt"
-leaf fn 48 "vs.wasm.backend/d-rel-all"
-leaf fn 49 "vs.wasm.backend/d-sc-close-all"
+leaf fn 1 "bindings"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/w5-sc-open?"
+leaf fn 5 "vs.jit-wasm/w5-sc-depth"
+leaf fn 6 "vs.jit-wasm/w5-sc-base"
+leaf fn 7 "vs.jit-wasm/w5-sc-open-env-for"
+leaf fn 8 "vs.wasm.backend/d-sc-open"
+leaf fn 9 "vs.core/rt-flist1"
+leaf fn 10 "vs.core/rt-flist0"
+leaf fn 11 "vs.jit-wasm/-vempty"
+leaf fn 12 "slot"
+leaf fn 13 "vs.jit-wasm/w5-bit-let?"
+leaf fn 14 "vs.jit-wasm/w5-binding-mt"
+leaf fn 15 "vs.jit-wasm/w5-hold-slot?"
+leaf fn 16 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 17 "vs.jit-wasm/w5-raw-read?"
+leaf fn 18 "vs.wasm.backend/d-emit-raw-read"
+leaf fn 19 "vs.wasm.backend/d-emit-raw-read-var"
+leaf fn 20 "vs.jit-wasm/w5-rung-type?"
+leaf fn 21 "vs.wasm.backend/d-emit-rung"
+leaf fn 22 "vs.core/rt-flist2"
+leaf fn 23 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 24 "vs.form-runtime/formNth"
+leaf fn 25 "vs.jit-wasm/w5-hold-fi"
+leaf fn 26 "vs.wasm.backend/callee"
+leaf fn 27 "vs.compiler-utils/dsl-list*"
+leaf fn 28 "vs.jit-wasm/w5-env-put"
+leaf fn 29 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 30 "values-equal"
+leaf fn 31 "greater-than"
+leaf fn 32 "vs.jit-wasm/w5-boolmark"
+leaf fn 33 "vs.jit-wasm/w5-nummark-env"
+leaf fn 34 "vs.jit-wasm/w5-typekey-call?"
+leaf fn 35 "vs.jit-wasm/w5-typekey-marker"
+leaf fn 36 "vs.jit-wasm/windex"
+leaf fn 37 "l"
+leaf fn 38 "str"
+leaf fn 39 "vs.reader-host/sym"
+leaf fn 40 "\x01wasm\x00set!"
+leaf fn 41 "vs.core/rt-flist3"
+leaf fn 42 "vs.form-runtime/formCount"
+leaf fn 43 "vs.kernel-collections/reader_accum_new"
+leaf fn 44 "vs.kernel-collections/reader_accum_push"
+leaf fn 45 "vs.form-runtime/makeList"
+leaf fn 46 "vs.jit-wasm/-vconj"
+leaf fn 47 "body"
+leaf fn 48 "vs.wasm.backend/d-emit-stmt"
+leaf fn 49 "vs.wasm.backend/d-rel-neutral"
+leaf fn 50 "vs.wasm.backend/d-sc-close-neutral-all"
+leaf fn 51 "\x01wasm\x00do"
+leaf fn 52 "vs.wasm.backend/d-emit-typed"
+leaf fn 53 "vs.wasm.backend/d-rel-all"
+leaf fn 54 "vs.wasm.backend/d-sc-close-all"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-conj
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
+inline vs.compiler-utils/pair-mt
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/ir-bind-slot
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/nbinds
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
+inline vs.wasm.backend/d-emit-bit-let-init
 inline vs.wasm.backend/d-hold-form
-inline vs.wasm.backend/d-sc-close-neutral-all
 inline vs.wasm.backend/lsym
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

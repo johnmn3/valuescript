@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+11 2 5 11 5 22 vs.core/task-host
-b0+125 2 5 3 5 29 vs.core/reset!
-b0+141 0 0 0 0 0
+b0+125 0 0 0 0 0
 b0+142 2 6 3 6 11
 b0+146 0 0 0 0 0

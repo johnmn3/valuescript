@@ -1,0 +1,8 @@
+vs-record 1
+name clo-cfb2c0106e4e450d
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
+module clo-cfb2c0106e4e450d clo-cfb2c0106e4e450d.wasm sha256:cf687f7d41dcf52ab9e316fd207940fae31cf35f662e356aae4217c2f37e1047 1009 kind=1 cid=clo-cfb2c0106e4e450d capc=1 argc=2 arity=67
+leaf clo-cfb2c0106e4e450d 0 "nth"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

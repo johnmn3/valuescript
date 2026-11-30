@@ -1,0 +1,14 @@
+vs-record 1
+name java.io.BufferedReader/last-whole
+source src/java/io/BufferedReader.vs
+span sha256:9714f500fa5aa45fb804d81c52e0d67d91a6c0eac29a65bebad0489db0bf3df0 662
+order 1000000
+module fn fn.wasm sha256:889a0067892caa08c916840348712b9971119572284d5d43730397414bce7b3d 1581 kind=1 arity=66
+leaf fn 0 "\x0a"
+leaf fn 1 "vs.core/rt-str-find-last"
+leaf fn 2 "less-than"
+leaf fn 3 "greater-than"
+leaf fn 4 "vs.core/rt-str-byte-at"
+leaf fn 5 "values-equal"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

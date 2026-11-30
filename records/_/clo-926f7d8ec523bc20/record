@@ -2,7 +2,6 @@ vs-record 1
 name clo-926f7d8ec523bc20
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-order 26
 module clo-926f7d8ec523bc20 clo-926f7d8ec523bc20.wasm sha256:3741595476eb5f3f50943d17e0c033c950e4bf4578bfc6110d53f265e5478b01 763 kind=1 cid=clo-926f7d8ec523bc20 capc=0 argc=1 arity=65
 leaf clo-926f7d8ec523bc20 0 "\x02:state"
 leaf clo-926f7d8ec523bc20 1 "get"
@@ -16,4 +15,4 @@ leaf clo-926f7d8ec523bc20 8 "vs.core/rt-kvmap-own"
 leaf clo-926f7d8ec523bc20 9 "throw-error"
 leaf clo-926f7d8ec523bc20 10 "first"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

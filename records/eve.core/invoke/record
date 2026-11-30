@@ -2,11 +2,11 @@ vs-record 1
 name eve.core/invoke
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ffc883364ec742186cb536598dcf7710c4303565be4221a91edded48a6e7231f 113
-module meta meta.wasm sha256:704ebfb67f4d8c780e118506f7c96bdee694d183c5064deb43b39c13d182f984 742 kind=0
-module fn fn.wasm sha256:a6c160271fe96c6d57349896a4f80ad4d899e2b3d05a27bcbd877d773447ce52 437 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:28215fdfec24bcc858486bfc80565ed0683b35063e8d6e71c92e415d0cdd4b2b 349 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:382668e3f7a4df38a0aebf3f21862e599d946bfa047c98bb877e54ea82e8dd45 351 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:163f5190b37a5a876c97c0a1c6e4db58516e464f43db51f15b269d89f30ad32d 353 kind=1 arity=68
+module meta meta.wasm sha256:24514ed15aafe2654dbae913dcf1eba2668a855e96529ef369db8f6125c0eda3 820 kind=0
+module fn fn.wasm sha256:f9da1fa4c28c0fa41480f665e1b2510c26c71cd31153347821a448760f8b111d 535 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:027460bafc58005c66e927bdea6983d3d5e376530b4aa8f1a6bcae58af113e51 474 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:9611a5050dabeb1b35a48c71e45f46569302f362f50a507f846d8a57d337c59e 511 kind=1 arity=67
+module fn.3 fn.3.wasm sha256:494ee401ae7ae13234f0cd6c9246c64ecc23c5b7c5fbe93a1dfca9c3b8288466 587 kind=1 arity=68
 leaf meta 0 "eve.core/invoke"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,5 @@ leaf fn.1 0 "eve.core/-invoke"
 leaf fn.2 0 "eve.core/-invoke"
 leaf fn.3 0 "eve.core/-invoke"
 inline eve.core/-invoke
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

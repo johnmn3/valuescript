@@ -1,0 +1,153 @@
+# ZH (zero-heap, item 4) — progress report, paused 2026-11-24 12:55 PM ET
+
+Paused at John's 12:44 PM ET order. Source on `grok/zero-heap`; design and sources are in `README.md` beside this file.
+
+## The goose method (sources)
+
+Goose, Wouter van Oortmerssen's language (https://github.com/aardappel/goose). It has no heap, no GC and no refcounts.
+
+- Every dynamic value is owned by one variable and lives on one of N compiler-assigned bump-pointer _data stacks_.
+- At most one growable value sits on top of each stack, so growth is in place and nothing moves.
+- Scope exit frees with one store.
+- Results are built at their destination.
+
+Sources: spec §1.2–1.3 (https://aardappel.github.io/goose/docs/goose_spec.html), the C++/Rust translation guide
+(github docs/) and the prior-art survey (https://aardappel.github.io/goose/docs/design/prior_art.html). Not MIT's
+Goose (the Go-to-Coq verifier).
+
+## Built and landed
+
+The ownership half: an owned, linear reduce / reduce-kv accumulator is updated in place. This is the analyzer pass
+`zh_block.vs`, which runs after F5 and before F1. It rewrites such a fold to
+`(persistent! (reduce F! (transient INIT) C))`, found by AST linearity analysis with no shape matching. `VS_ZH=0`
+turns it off.
+
+- Landing: a scoped analyzer mint (10150 definitions, stale 0, doubled 0) on pair 13 (kernel 533eb891, runtime
+  7173432c) gave builder **666b24d87d44c51e** and core **79b02df73a53e305**.
+- Land speed gate: 5.76 s vs 5.63 s, ratio 1.02 (tolerance 1.034), PASS.
+- Banked at `/workspace/jobs/vol/1brc/wzh/delta/pair`.
+
+## Measured (box; heap counts are vs.memstat lap! blocks; load1 shown; NOT calm unless stated)
+
+Allocation probes, 200k rows, 1 worker. All result hashes are equal between ZH on and off:
+
+| probe (as written)                 | VS_ZH=0 allocs / bytes    | ZH on allocs / bytes    | hand transient twin     |
+| ---------------------------------- | ------------------------- | ----------------------- | ----------------------- |
+| freq_p `(update m k (fnil inc 0))` | 9,253,545 / 1,886,513,664 | 6,408,845 / 412,024,000 | 3,808,844 / 245,623,680 |
+| vec_p `(conj v x)`                 | 1,113,173 / 300,457,824   | 630,093 / 71,214,688    | 630,093 / 71,214,688    |
+| merge_p reduce-kv merge            | 643,276 / 170,262,080     | 355,731 / 60,101,888    | 355,731 / 60,101,632    |
+
+- Load during these rows was 3.4–8.9. ms are not bar numbers: freq_p took 11,085 ms off and 5,388 ms on.
+- sem_q (transient semantics) printed the same output with ZH on and off.
+
+PLAIN `vanilla_stream.vs` (922d1f63a), m5. Hashes equal cfast's (3499125e058dcd12) in every row:
+
+- ROW armed (2 `__row-run`, 2 `__zh` names): fold allocs 24,299 with ZH on vs 23,686 off (+613, +120 KB).
+  - Calm rows at load1 2.98 (12:10 PM ET): m5 60 ns/row at 1w and 34 at 4w; v500k 294 and 286.
+  - The ZH-off calm rows were not run (calm gate not reached; load 4.5–8).
+- ROW off (VS_F6=0), the general path, at load1 5.1–5.6: fold allocs 43,400,002 with ZH on vs 43,556,283 off
+  (−0.36%); 7,168 vs 7,302 ns/row at 1w.
+  - Vanilla's per-row cost is substring and vector building (items 2 and 3). The merge ZH rewrites is a tiny share.
+
+Battery (pair7-battery-linux.sh, same pair): **17/26 with ZH on vs 18/26 with VS_ZH=0. NOT green.**
+
+- 8 rows fail with ZH off too: they are pre-existing on pair 13, whose battery had never been run.
+- One regression with ZH on: `file_range_test.vs` and `idiomatic_1brc_fold.vs` fail to **compile** (rc=75, log tail
+  `X 2 0 <n> rem`). The idiomatic_fold row is blank. With ZH off, file_range is 37/1 and idiomatic_fold runs.
+- Logs: `wzh/delta/battery-zh1/`, `wzh/delta/logs/driver.log`.
+
+## Left
+
+1. Fix the rc=75 compile regression at its producer (the ZH rewrite of a site in file_range_test / idiomatic fold),
+   then re-run the battery to the 18/26 control or better.
+2. Calm-gate rows for vanilla with ZH off. A heap-count win on vanilla needs items 2 and 3 (per-row substrings and
+   vectors).
+3. freq_p still makes 2.6M more allocations than its twin: `(fnil inc 0)` is rebuilt per row by the `update`
+   rewrite. The fix is to hoist a pure fn argument.
+4. Extend to loop/recur accumulators and to update-in / assoc-in.
+5. The data-stack / region half (non-escaping values on a bump stack, freed at scope exit) is NOT built. It conflicts
+   with memory-model.md's "No arenas" ruling (2026-10-29) and needs John's ruling on rule-12 persistent scratch.
+
+## On the integration branch (grok/zero-heap-z, 2026-11-24 afternoon)
+
+The two commits above were cherry-picked onto claude/zealous-lamport-t99phl 6d7de39c9f7 cleanly, with no records/. On
+this branch the pass is source, not an applier: the block is in `src/vs/analyzer.vs` and VS_ZH is in
+`scripts/mesh-fast`. apply_zh.py, zh-linux.sh and zh_block.vs are deleted, and no own landing is made.
+
+- **The rc=75 `X … rem` compiles.** The block's cond-arity test called core `rem`, which compiler code cannot call.
+  It is now `(= 0 (bit-and (- n 1) 1))`, the analyzer's own parity idiom (lu-let-form). The new loop code halves by
+  counting (zh-half), not with quot. This is not verified by a build yet: it needs the stream 1 landing.
+- **The fnil rebuild per row.** THE HOIST builds update's constant fn builder once (README).
+- **New sites.** loop/recur accumulators and assoc-in / update-in accumulators (README).
+
+## ZH lane verification at the integration tip (2026-11-24, this seat)
+
+Provenance: tree grok/zero-heap-z @ c481425a05b6 over claude/zealous-lamport-t99phl
+@ 6d7de39c9f; worktree ~/workspace/1brc-z/zh-wt; scratch probe tree
+~/workspace/1brc-z/zh-work/vs. Every claim below was re-derived at this pin.
+
+**Item 1 — the rc=75 `X … rem` compiles: producer found, fix read firsthand.**
+The old-base defect re-derives textually: the pre-port block (grok/zero-heap's
+zh_block.vs, line 156) had zh-lin-cond call core `rem` — `(= (rem (- n 1) 2) 0)` —
+inside compiler code, which cannot call core rem; any linear step under a `cond`
+(the two battery programs' folds) tripped the compiler with `X … rem`. On this
+branch the same test (analyzer.vs:8983) reads `(= 0 (bit-and (- n 1) 1))` — the
+same parity ((n−1) even ⟺ n odd), the analyzer's own idiom; zh-half (9086) counts
+pairs instead of calling quot, and zh-tail-cond / zh-loop-site use the same
+bit-and parity. A word scan of the whole ZH region (analyzer.vs 8780–9350) finds
+no rem / quot / mod call left in compiler code. The branch diff against the tip
+is only the ZH block, its eligibility gate and dispatch, the two switch lists,
+and this lane's docs/probes — no records. Build-level proof (both programs
+compile with VS_ZH on; battery at the control line) is recorded below when the
+probe pair exists.
+
+**Item 4 — scoping, as built by c481425a05b6 and read firsthand.**
+The port built the two extensions instead of only scoping them; their gates, as
+written, are conservative in the same style as the fold sites:
+
+- loop/recur (zh-loop-site, zh-tail, zh-exit): the seed must be an empty
+  collection literal bound to a plain name no other binding shadows; every tail
+  (through if / if-let / if-some / let / do / cond with a keyword last test) must
+  be a recur whose accumulator argument is linear (zh-lin), whose earlier
+  arguments only read the accumulator and whose later arguments never name it,
+  or an exit — an exit that is the accumulator becomes (persistent! a), an exit
+  naming it is wrapped so it reads the persistent value, any other exit passes
+  as written. A tail the walk does not recognize leaves the whole loop as
+  written.
+- assoc-in / update-in (zh-lin-in): only the outer level goes in place —
+  (let [t T! k' k] (assoc! t k' INNER)) — with INNER the ordinary persistent
+  assoc-in / update-in on (get t k'), or the value / hoisted fn call at one key.
+  The path must be a non-empty vector literal; anything else is not a site.
+  Both stand or fall by the same evidence as the fold sites: the battery and the
+  allocation probes below. The Goose bump-stack / data-stack half remains NOT
+  built: it is an arena in VS's terms and conflicts with docs/memory-model.md's
+  "No arenas" ruling (2026-10-29); it needs John's ruling and has not been given
+  it. Nothing in this lane builds it.
+
+**RULING (John, 2026-11-24 15:16 ET) — the arena is allowed under this
+project.** John's words: "We can allow it under this project — the arena must
+be built according to these semantics. Fully thread local unless made thread
+safe explicitly." This supersedes the closing sentences of the item-4 scoping
+above for THIS project; the memory-model ruling stands elsewhere.
+
+Binding semantics for the build:
+
+- The arena is FULLY THREAD-LOCAL by default: per-thread bump state; a value
+  allocated in one thread's arena is never reachable from another thread — no
+  cross-thread pointers into another thread's arena, ever.
+- A thread-safe arena exists only when a site makes it thread-safe
+  EXPLICITLY — named / opted-in at the site, in the source, where a reader can
+  see it. Nothing is silently shared: no site becomes shared by inference, by
+  escaping analysis failing to prove locality, or by a default flipping. An
+  unproven site stays thread-local or is not an arena site at all.
+- The design (written before any build, on the fast loop like everything
+  else) must state: the per-thread bump state's shape and lifetime (scope
+  exit frees with one store, per the Goose method), what an explicit
+  thread-safe arena costs (synchronization on bump / free, contention under
+  the fold's workers) and where it may be requested.
+
+Sequencing: item 1's build-level proof (probe pair → the two compiles →
+battery at the ZH-off control line → allocation A/B) stays FIRST and
+blocking. The arena is a new item after it, under the same generality rules:
+no shape keyed to a literal program, allocation counts first, timings only
+behind the calm gate.

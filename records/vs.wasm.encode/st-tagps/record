@@ -2,8 +2,11 @@ vs-record 1
 name vs.wasm.encode/st-tagps
 source src/vs/wasm/encode.vs
 span sha256:2bc8905dbd86398c73affca5549aa55e679cc27d4d7fc0db7719aa65199a4e66 97
-module fn fn.wasm sha256:6bc4b38a675af4d6c4e6b064070a1781e633574e9efdcb276ce97824302ee678 401 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-list0"
-leaf fn 1 "vs.compiler-utils/form-nth-or"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+module fn fn.wasm sha256:03882e68e342e6a32efe82c0fe2ddd8b34225aa299e0f24edc4831cbc1bedbe3 480 kind=1
+leaf fn 0 "vs.core/rt-flist0"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.form-runtime/formNth"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/form-nth-or
+layout value
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

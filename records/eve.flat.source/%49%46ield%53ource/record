@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.source/IFieldSource
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:160e296de1676c87d712c1c003a04981ae60901ec15d70e1321adfca8f36cfa5 453
-module value value.wasm sha256:043491913dbe7a6e03e2a8dbb3439b06df06363c6e5d7e1ff0c288e4c6ae5fcf 416 kind=2
-module meta meta.wasm sha256:6af30b8ca5bae8cc1c22abba1be75e7deef5aaf7f473d2d91f2c265be1473ae2 415 kind=0
-module meta.1 meta.1.wasm sha256:8462f5c8919cee44b64f133106985858bbbc6875925636d63aa6272628102eac 687 kind=0
-module meta.2 meta.2.wasm sha256:6c7b5bee26482b21ec4ea61fafa3fabb538abfab6909eaddd0acb3dcd778097f 673 kind=0
+module value value.wasm sha256:cf521d29e449f530a8da401a33b103da3668143b0883e3de4ee8bdb77da85553 494 kind=2
+module meta meta.wasm sha256:4d3bac22b476709f78e16579d995ade8443ed94a65d182df8ce20e29dae58da6 493 kind=0
+module meta.1 meta.1.wasm sha256:a4138ace388a74fc5157f44fa3db18889dc21457fab2f2fe6b7fcd563df2460b 766 kind=0
+module meta.2 meta.2.wasm sha256:01921e20e1818ecad417fde6e70c0a005b8ef49b7679aeec81a521bd17433a5b 752 kind=0
 leaf value 0 "eve.flat.source/IFieldSource"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.flat.source/IFieldSource--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

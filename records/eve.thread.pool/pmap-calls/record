@@ -1,0 +1,43 @@
+vs-record 1
+name eve.thread.pool/pmap-calls
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:b4e88ffe5234c5fb1dc2311231c653befaa028c17e247ffc0d360a4455afc312 861
+module meta meta.wasm sha256:30b0eb0705b2ade384fd03ffcb0d64e19fe33a0eceb868cc6e27d31afe9fe698 1348 kind=0
+module fn fn.wasm sha256:3a8b8108e5e92ac7cd6363195c00b7b9a308778124588d8b619740fdb38bacca 1228 kind=1 arity=66
+leaf meta 0 "eve.thread.pool/pmap-calls"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pmap-calls"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The values of each [f args] of calls on pool p, semi-lazily: realizing value i submits through call i + (lookahead\x0a   p). The calls are walked once, by a cursor of pmap's own, and each is submitted once, whatever the host's lazy seqs\x0a   do: clojerl's do not memoize \xe2\x80\x94 a lazy seq walked again through another reference runs its body again (measured:\x0a   drop 3, seq, drop 3, seq, take 4 realized 12 elements where the JVM realizes 4) \xe2\x80\x94 so neither the answer seq nor\x0a   the input is trusted to remember. (One consumer, as pmap's answer is used.)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01calls"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cached"
+leaf fn 1 "\x02:per-task"
+leaf fn 2 "set"
+leaf fn 3 "\x02:kind"
+leaf fn 4 "get"
+leaf fn 5 "contains?"
+leaf fn 6 "vs.base.thread/mesh-active?*"
+leaf fn 7 "vs.base.thread/mesh-pool-size*"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "\x02:size"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "identity"
+leaf fn 12 "\x02:futs"
+leaf fn 13 "\x02:more"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "atom"
+leaf fn 16 "clo-f51bcda3bfc95604"
+inline eve.thread.pool/lookahead
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

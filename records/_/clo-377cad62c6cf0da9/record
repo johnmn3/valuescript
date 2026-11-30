@@ -1,0 +1,11 @@
+vs-record 1
+name clo-377cad62c6cf0da9
+source src/java/lang/Long.vs
+span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
+module clo-377cad62c6cf0da9 clo-377cad62c6cf0da9.wasm sha256:ab4958fc9849c2d0a51205f6e6cff2a9ab7c654096c301326953fc405fc2e3e6 628 kind=1 cid=clo-377cad62c6cf0da9 capc=0 argc=2 arity=66
+leaf clo-377cad62c6cf0da9 0 "vs.core/rt-dbl"
+leaf clo-377cad62c6cf0da9 1 "empty?"
+leaf clo-377cad62c6cf0da9 2 "first"
+leaf clo-377cad62c6cf0da9 3 "java.lang.Double/toFixed"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

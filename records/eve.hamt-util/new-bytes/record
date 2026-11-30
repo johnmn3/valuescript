@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/new-bytes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f6976e58b0938b0b4d445758fab1d6f260c55b8902f2aab553370b26b2bbf6a8 42
-module meta meta.wasm sha256:a4a102b88748f4ec22b8c48ba76476902bc0043bafc6342dc0fcdec537b5e038 701 kind=0
-module fn fn.wasm sha256:694509b015c72a2bd9565157ca5828363d01bb754cc10524dfe9d9c65bdc942c 341 kind=1 arity=65
+module meta meta.wasm sha256:3e9922ecf1ff53ec9fbd7ca1195d58960749c3be31cd6dc2179a2e940177ca5b 780 kind=0
+module fn fn.wasm sha256:21488c275945ebfdb5d3920d3adc83d4fe8bcca3b98d95f11f69712a172d526b 439 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/new-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,5 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "byte-array"
 inline eve.encoding/make-bytes
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

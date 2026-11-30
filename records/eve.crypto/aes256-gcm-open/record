@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/aes256-gcm-open
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:f8108bd1ec14f014c71ed258ca43027133022abe57cc1d96fd42c88f8b284dda 149
-module meta meta.wasm sha256:9537a21c6cdbe7cf02514abd19de1407d0d33189ee8826985f14650df467fee2 827 kind=0
-module fn fn.wasm sha256:408c0528e8779cf98e6613edd77dc609cc36202282e53d451129283f1c13acb2 406 kind=1 arity=68
+span sha256:7ac431b493274ddc6969e0a6e00f41111ea4344bf4f70ac82d29936d93501f01 277
+module meta meta.wasm sha256:5e273e0c213d84525452fcfc93c89532372eed947453fb019ef831d890ba88f0 944 kind=0
+module fn fn.wasm sha256:4a232d1b9b2b19d467487c01b3f3eda0a88e9c6214ec6cdf50d6313ba3ebf557 3317 kind=1 arity=68
 leaf meta 0 "eve.crypto/aes256-gcm-open"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01aes256-gcm-open"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "the plaintext of AES-256-GCM ciphertext \xe2\x80\x96 tag, or nil (portable)"
+leaf meta 9 "the plaintext of AES-256-GCM ciphertext \xe2\x80\x96 tag, or nil when the tag does not verify \xe2\x80\x94 the kernel's row"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01key"
 leaf meta 12 "\x01iv"
@@ -23,9 +23,24 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.net.aes/aes256-ctr"
-leaf fn 1 "make-fn-value"
-leaf fn 2 "eve.net.gcm/open"
-inline eve.net.portable-crypto/aes256-gcm-open
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 0 "vec"
+leaf fn 1 "vector?"
+leaf fn 2 "count"
+leaf fn 3 "number-zero?"
+leaf fn 4 ""
+leaf fn 5 "vs.base.net.bytes/-table"
+leaf fn 6 "vs.core/rt-strleaf"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/rt-strput"
+leaf fn 9 "vs.core/rt-strleaf-done"
+leaf fn 10 "vs.core/rt-crypto-aead-open"
+leaf fn 11 "some?"
+leaf fn 12 "vs.base.net.bytes/len"
+leaf fn 13 "transient"
+leaf fn 14 "vs.base.net.bytes/at"
+leaf fn 15 "conj!"
+leaf fn 16 "persistent!"
+inline eve.crypto/run
+inline vs.base.net.bytes/ints
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

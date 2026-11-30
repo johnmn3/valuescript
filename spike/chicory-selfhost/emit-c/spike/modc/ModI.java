@@ -161,7 +161,7 @@ public final class ModI {
     private final List<TableImport> timports = new ArrayList<>();
     private final List<TagImport> tagimports = new ArrayList<>();
     private final List<Import> allImports = new ArrayList<>();
-    private MemoryLimits importedMemory;
+    private final List<MemoryImport> mimports = new ArrayList<>();
     private final List<String> sigs = new ArrayList<>();
     private final Map<String, Integer> sigIdx = new HashMap<>();
     int refused, words, slotsMax;
@@ -175,7 +175,7 @@ public final class ModI {
             allImports.add(im);
             switch (im.importType()) {
                 case FUNCTION: fimports.add((FunctionImport) im); break;
-                case MEMORY: importedMemory = ((MemoryImport) im).limits(); break;
+                case MEMORY: mimports.add((MemoryImport) im); break;
                 case GLOBAL: gimports.add((GlobalImport) im); break;
                 case TABLE: timports.add((TableImport) im); break;
                 case TAG: tagimports.add((TagImport) im); break;
@@ -285,7 +285,7 @@ public final class ModI {
     byte[] emit() {
         Out o = new Out();
         o.need(4);
-        o.b[0] = 'V'; o.b[1] = 'S'; o.b[2] = 'I'; o.b[3] = '1';
+        o.b[0] = 'V'; o.b[1] = 'S'; o.b[2] = 'I'; o.b[3] = '2';
         o.n = 4;
         o.u32(ISA.size());
         for (String s : ISA) o.str(s);
@@ -386,22 +386,26 @@ public final class ModI {
             for (char c : tagTypes(t)) s.append(c);
             o.str(s.toString());
         }
-        MemoryLimits lim = importedMemory;
-        if (lim == null && m.memorySection().isPresent() && m.memorySection().get().memoryCount() > 0) {
-            lim = m.memorySection().get().getMemory(0).limits();
+        int nmi = mimports.size();
+        int nmem = nmi + (m.memorySection().isPresent() ? m.memorySection().get().memoryCount() : 0);
+        o.u32(nmi);
+        o.u32(nmem);
+        for (int k = 0; k < nmem; k++) {
+            MemoryLimits ml = k < nmi ? mimports.get(k).limits() : m.memorySection().get().getMemory(k - nmi).limits();
+            o.u32(ml.initialPages());
+            o.u32((int) Math.min(ml.maximumPages(), 65536L));
+            o.u32(ml.shared() ? 1 : 0);
         }
-        o.u32(lim != null ? 1 : 0);
-        o.u32(importedMemory != null ? 1 : 0);
-        o.u32(lim != null ? lim.initialPages() : 0);
-        o.u32(lim != null ? lim.maximumPages() : 65536);
-        o.u32(lim != null && lim.shared() ? 1 : 0);
         DataSegment[] segs = m.dataSection().dataSegments();
         o.u32(segs.length);
         for (DataSegment s : segs) {
             if (s instanceof ActiveDataSegment) {
+                ActiveDataSegment a = (ActiveDataSegment) s;
                 o.u32(1);
-                constExpr(o, ((ActiveDataSegment) s).offsetInstructions());
+                o.u32((int) a.index());
+                constExpr(o, a.offsetInstructions());
             } else if (s instanceof PassiveDataSegment) {
+                o.u32(0);
                 o.u32(0);
                 o.u32(0);
                 o.u64(0);

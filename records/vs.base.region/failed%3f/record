@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.region/failed?
+source src/vs/base/region.vs
+span sha256:418fca9876c44d76263a2f1451e70d6c3f0feacf27b3b5d91e01a81f6c77a11a 82
+order 1000000
+module fn fn.wasm sha256:e3a9b5b5b90c6137435f2e563aecbdaae356795fb6fb525d77507393266cb313 556 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "less-than"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

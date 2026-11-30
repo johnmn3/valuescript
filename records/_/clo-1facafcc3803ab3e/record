@@ -1,0 +1,10 @@
+vs-record 1
+name clo-1facafcc3803ab3e
+source src/java/util/UUID.vs
+span sha256:045f4cd640d48d27812a56d4d92c717284017303305af8fec11c161d40225d12 1816
+module clo-1facafcc3803ab3e clo-1facafcc3803ab3e.wasm sha256:2cce959dc7384815e332e47619ee8d04be33a785ad57ee0c188f7270a0caecaa 571 kind=1 cid=clo-1facafcc3803ab3e capc=0 argc=1 arity=65
+leaf clo-1facafcc3803ab3e 0 "java.util.UUID/-hex-digits"
+leaf clo-1facafcc3803ab3e 1 "lookup-value"
+leaf clo-1facafcc3803ab3e 2 "subs"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

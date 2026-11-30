@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/f64-of-text
 source src/vs/wasm/encode.vs
 span sha256:2b47decefbadf698f388273c35500eed7304435a4c619b95e66aa338affe4de6 677
-module fn fn.wasm sha256:734c545656daa4fe9e73e3b96463bd2d1f9829f434b2d4c574db7899cd8acbbf 1806 kind=1
+module fn fn.wasm sha256:57f0d476e3978a06fe024bd5e013165323ad0e957a79b0ab29a4f611982dada7 1809 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-pow2"
 leaf fn 1 "nan"
 leaf fn 2 "values-equal"
@@ -15,6 +15,7 @@ leaf fn 8 "-"
 leaf fn 9 "vs.wasm.encode/f64-of-text"
 leaf fn 10 "vs.core/rt-str-byte-at"
 leaf fn 11 "vs.wasm.encode/hexf-of-text"
-leaf fn 12 "vs.reader/vs-parse-float"
+leaf fn 12 "vs.reader/decimal-to-double"
+inline vs.reader/vs-parse-float
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

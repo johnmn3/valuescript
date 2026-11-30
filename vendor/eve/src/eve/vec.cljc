@@ -566,10 +566,6 @@
   d/IEveSio
   (d/-eve-sio [_] sio__)
 
-  ;; what a deref of an atom holding it answers: a plain Clojure vector
-  ;; (see EveHashMap's IPlain note: eve->clj cannot rely on vector? here).
-  d/IPlain
-  (-plain [this] (mapv d/eve->clj (ecore/seq this)))
 
   java.lang.Iterable
   (iterator [this] (clojure.lang.SeqIterator. (.seq this)))
@@ -864,6 +860,8 @@
    the host's own vector (eve.types/reader-of), so one read there is not one."
   [x]
   (instance? EveVector x))
+
+(d/register-collection-pred! :vector eve-vector?)
 
 ;;=============================================================================
 ;; Registration

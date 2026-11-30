@@ -2,11 +2,9 @@ vs-record 1
 name clo-6c63559aced5e3c4
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
-order 1010994
-module clo-6c63559aced5e3c4 clo-6c63559aced5e3c4.wasm sha256:90a7d4aabb7a982c0e2c3fa056f7e2ea83d48fdb08916697a0bae8b388df0f39 619 kind=1 cid=clo-6c63559aced5e3c4 capc=1 argc=2 arity=67
+module clo-6c63559aced5e3c4 clo-6c63559aced5e3c4.wasm sha256:a6b5e5d962bf83af546c6e90a253ab47ad6b5efd17b40f0284ab85609f4fd8d0 613 kind=1 cid=clo-6c63559aced5e3c4 capc=1 argc=2 arity=67
 leaf clo-6c63559aced5e3c4 0 "nth"
 leaf clo-6c63559aced5e3c4 1 "vs.core/num-add"
-leaf clo-6c63559aced5e3c4 2 "wU32"
-leaf clo-6c63559aced5e3c4 3 "vs.interop/invoke"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf clo-6c63559aced5e3c4 2 "eve.flat-io/buf-u32"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-ld
 source src/vs/core.vs
 span sha256:4338c64e2b54c5c55d82b161c4c44dd34456ce8cb58f2af8e07c7dc5504ae5b2 95
-module fn fn.wasm sha256:fc1fe7dafc2bf13e3b3e557ed32f3e9cd6f7e865616806975af9e813d3028beb 1700 kind=1
+module fn fn.wasm sha256:6e2f6b4eda84ac44428b7f55e2263d29dafae50830408b46d7b7a0eafcec760d 1774 kind=1
 leaf fn 0 "-"
 leaf fn 1 "values-equal"
 leaf fn 2 "0"
@@ -14,4 +14,4 @@ leaf fn 7 "vs.core/rt-scat"
 leaf fn 8 "vs.core/prog-h-fmt-big-dec"
 inline vs.core/prog-h-fmt-dec
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

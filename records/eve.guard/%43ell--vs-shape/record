@@ -2,11 +2,11 @@ vs-record 1
 name eve.guard/Cell--vs-shape
 source vendor/eve/src/eve/guard.clj
 span sha256:4ae96bcca8bc869c31ec4cd9153814428ba977de76a2ff605bd44b09b11a2f50 29
-order 2
-module value value.wasm sha256:5df153c7835e49ecfd9e0241dcd3c6ce4b378113b3e98bafba20b7ede1487baa 485 kind=2
-module meta meta.wasm sha256:5a64b325653923542d39966b78ca6783105a459f2e0385182461bcbd79f5509b 411 kind=0
-module meta.1 meta.1.wasm sha256:c8fef17a5ad4ba0d16049c7fc25657a58ce322f7f1f906befeb282dfa840b33f 665 kind=0
-module meta.2 meta.2.wasm sha256:875fa182fd6c8bf1806f83e0cbe11b9d60a8cabd01960d5d30bca268583066f5 653 kind=0
+order 1
+module value value.wasm sha256:d850ab11a693e6b050f49a4d51656b20bce162d04539cdaee2ee1335ba487a3a 563 kind=2
+module meta meta.wasm sha256:81edf606da27984f3fe459f3a4aab815f795b05a538b48f0d9f9e1f497d7e7ae 489 kind=0
+module meta.1 meta.1.wasm sha256:41574cb30bec52e9e1e4625a84bc8526e9a9d0f5a81aed0785685ce8603b8ca5 744 kind=0
+module meta.2 meta.2.wasm sha256:e51118f0317f76242476948649cf0420d9c264f026b8340b29ebe47beee22893 732 kind=0
 leaf value 0 "eve.guard/Cell--vs-shape"
 leaf value 1 "eve.guard/Cell"
 leaf value 2 "open?"
@@ -44,5 +44,5 @@ leaf meta.2 10 "\x01parent"
 leaf meta.2 11 "list"
 leaf meta.2 12 "merge"
 leaf meta.2 13 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

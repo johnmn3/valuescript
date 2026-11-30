@@ -2,10 +2,10 @@ vs-record 1
 name vs.interop/__form58
 source src/vs/interop.vs
 span sha256:5638a9f26cff20188fe9090c3052fd0a2d95dc8d7e05c359d30519d714da6613 50
-module meta meta.wasm sha256:3cffe8bddd95202fcea82710368eb6d2757f9fb14ee2c6812db34feaa81f908c 423 kind=0
+module meta meta.wasm sha256:aa41d7608c6c2a5fd54fe2f401c6c21334d3b7b4c6613d17cd728f68af54c233 501 kind=0
 leaf meta 0 " vs-nth-method"
 leaf meta 1 "vs.interop/-nth-method"
 leaf meta 2 "make-fn-value"
 leaf meta 3 "vs.core/rt-var-set!"
-layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

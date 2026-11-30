@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/hamt-disj
 source vendor/eve/src/eve/set.cljc
 span sha256:2b56e126afa8f4e60328650ad777d7073a5a56c58208f17d7e61b4c8081927a1 3947
-module meta meta.wasm sha256:bd7d378fd5132c192ca872314845e643ba2e2b9e66df816cc5c56f94eb5be556 770 kind=0
-module fn fn.wasm sha256:55c747429a4f5b3767d40eab7cf33e8a5b159dd91acbdfcbb684136a4c656a66 106439 kind=1 arity=69
+module meta meta.wasm sha256:59ebe7d958431ef58ee37e607053a09c83ed1c925335c50cb42b3b9bb1545ab0 848 kind=0
+module fn fn.wasm sha256:089a3b92882e06d6bf40e4516366047900cc8b2ef823a7a845c6a05859e361ea 106893 kind=1 arity=69
 leaf meta 0 "eve.set/hamt-disj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,12 +34,12 @@ leaf fn 7 "mmap/u8"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 9 "vs.core/num-int"
 leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "mmap/i32"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 15 "vs.core/num-long"
-leaf fn 16 "vs.core/num-ulong"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "vs.core/num-ulong"
+leaf fn 16 "vs.core/num-bnot"
 leaf fn 17 "vs.core/num-dec"
 leaf fn 18 "vs.core/num-sub"
 leaf fn 19 "eve.set/NODE_HEADER_SIZE"
@@ -60,24 +60,24 @@ leaf fn 33 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf fn 34 "identity"
 leaf fn 35 "vs.core/num-inc"
 leaf fn 36 "alength"
-leaf fn 37 "vs.core/num-ge"
-leaf fn 38 "aget"
-leaf fn 39 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 40 "vs.core/num-not-equals"
-leaf fn 41 "vs.core/num-zero?"
-leaf fn 42 "byte-array"
-leaf fn 43 "vs.core/num-lt"
-leaf fn 44 "vs.core/num-ubyte"
-leaf fn 45 "vs.core/rt-store!"
-leaf fn 46 "vs.core/rt-acc-set"
-leaf fn 47 "aset"
-leaf fn 48 "conj"
-leaf fn 49 "clo-629f622a4b49013e"
-leaf fn 50 "reduce"
-leaf fn 51 "eve.set/NODE_TYPE_BITMAP"
-leaf fn 52 "mmap/u8!"
-leaf fn 53 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 54 "mmap/u16!"
+leaf fn 37 "vs.core/rt-scope-open-mark"
+leaf fn 38 "vs.core/num-ge"
+leaf fn 39 "vs.core/num-double"
+leaf fn 40 "aget"
+leaf fn 41 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 42 "vs.core/num-not-equals"
+leaf fn 43 "vs.core/num-zero?"
+leaf fn 44 "byte-array"
+leaf fn 45 "vs.core/num-lt"
+leaf fn 46 "vs.core/num-ubyte"
+leaf fn 47 "vs.core/rt-store!"
+leaf fn 48 "vs.core/rt-acc-set"
+leaf fn 49 "aset"
+leaf fn 50 "conj"
+leaf fn 51 "clo-629f622a4b49013e"
+leaf fn 52 "reduce"
+leaf fn 53 "eve.set/NODE_TYPE_BITMAP"
+leaf fn 54 "eve.deftype-proto.alloc/-sio-write-u8!"
 leaf fn 55 "eve.deftype-proto.alloc/-sio-write-u16!"
 leaf fn 56 "vs.core/num-pos?"
 leaf fn 57 "clo-77583aa775e11a70"
@@ -91,6 +91,8 @@ leaf fn 64 "vec"
 leaf fn 65 "clo-1951c2bb1c8b5d35"
 leaf fn 66 "mapv"
 leaf fn 67 "eve.set/make-collision-node!"
+leaf fn 68 "mmap/u8!"
+leaf fn 69 "mmap/u16!"
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
 inline eve.hamt-util/node-bit
@@ -107,5 +109,5 @@ inline eve.slab-io/read-u8
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

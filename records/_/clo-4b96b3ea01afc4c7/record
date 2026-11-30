@@ -1,0 +1,12 @@
+vs-record 1
+name clo-4b96b3ea01afc4c7
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
+module clo-4b96b3ea01afc4c7 clo-4b96b3ea01afc4c7.wasm sha256:b3a56eda6d087e17f180c5acff186c6511f59f75bf0eab2c90d622d71117acf5 549 kind=1 cid=clo-4b96b3ea01afc4c7 capc=0 argc=2 arity=66
+leaf clo-4b96b3ea01afc4c7 0 "\x01eve.slab-io\x00write-u8!"
+leaf clo-4b96b3ea01afc4c7 1 "\x01sio__"
+leaf clo-4b96b3ea01afc4c7 2 "\x01off__"
+leaf clo-4b96b3ea01afc4c7 3 "vs.core/num-inc"
+leaf clo-4b96b3ea01afc4c7 4 "list"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

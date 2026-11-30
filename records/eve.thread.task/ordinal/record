@@ -1,0 +1,32 @@
+vs-record 1
+name eve.thread.task/ordinal
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:6aa4441dde294d607f556e4ffa863a3567188147a0981785975300cd6bd323b2 438
+module meta meta.wasm sha256:d8dd74b0bc99dbad572beda81a1a18dbc5af8cc477d444db560420f8f7860526 1008 kind=0
+module fn fn.wasm sha256:7783dba283f87dc3c0a8e554fef58cf8ec1c8bdb791d596f75b458ae2529167c 1419 kind=1 arity=66
+leaf meta 0 "eve.thread.task/ordinal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ordinal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Strings compared by their UTF-16 units (a host's own string order is not everyone's: ClojureCLR's is culture-aware,\x0a   putting : before \" where the JVM's puts it after)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.encoding/utf16-units"
+leaf fn 1 "seq"
+leaf fn 2 "first"
+leaf fn 3 "compare"
+leaf fn 4 "vs.core/num-zero?"
+leaf fn 5 "next"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

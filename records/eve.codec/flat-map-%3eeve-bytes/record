@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/flat-map->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:fb4238285ffe5d6f95cd49e663bd50a7fccaa9bb419ba083c635f89c2bc57483 802
-module meta meta.wasm sha256:ab08afe2b8859b04acfddae73afade2564c3c9520af7311f00203a413a0bac0f 1028 kind=0
-module fn fn.wasm sha256:e8def745823ae197ada155bd0d7a447b7253cce7063614f523f4fc50777b3847 2415 kind=1 arity=65
+module meta meta.wasm sha256:d4ed5e2cd0297daacbb638b6cb3c7377c07ee4c7ddb7173f38160313d096a825 1106 kind=0
+module fn fn.wasm sha256:0441815f69e1f7e3a12a1136fce64b170c9df917ce9c8e477a1cb67d5cd594e1 2447 kind=1 arity=65
 leaf meta 0 "eve.codec/flat-map->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 21 "mapcat"
 leaf fn 22 "eve.codec/put-flat-elements!"
 inline eve.codec/put-i32-le!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

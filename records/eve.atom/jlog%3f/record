@@ -1,0 +1,44 @@
+vs-record 1
+name eve.atom/jlog?
+source vendor/eve/src/eve/atom.cljc
+span sha256:eacd37791d59a667e4756d51287a4c1968569103735dbebed4bdbe3a7033e6da 103
+module meta meta.wasm sha256:d2a9ef66dfa4055e63ff4879a3a582e6c20bd07263ae4a315b2343d5e3a43383 859 kind=0
+module value value.wasm sha256:3271739fac1f2888ad3f5acbde1a3f300376812937fefb02fdfbfa40d88224bd 466 kind=2
+module meta.1 meta.1.wasm sha256:809c480ad9221aebc93dc25a50fd073b520875afe0214df060375d2ca4a9617a 680 kind=0
+module fn fn.wasm sha256:a7ebe1fa7e10a804826171a28565be9d326e5b29198e1abfec965efa19b36ded 464 kind=1 arity=65
+leaf meta 0 "eve.atom/jlog?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jlog?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The domain is journaled (its commit log, <base>.jlog)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.atom/jlog?"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.atom/jlog?"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.atom"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01jlog?"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:journal"
+leaf fn 1 "get"
+leaf fn 2 "some?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

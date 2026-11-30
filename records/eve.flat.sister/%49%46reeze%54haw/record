@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.sister/IFreezeThaw
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
-module value value.wasm sha256:e2bd874f5866b62db463f4d58879d93cb11664c2a02680c8a17a27bf75371738 415 kind=2
-module meta meta.wasm sha256:6e382af454e7fb0969133464907141752112f0b92ca66a0cca992a79cf0c2e68 414 kind=0
-module meta.1 meta.1.wasm sha256:4d983fa859da0b45dab25a794d7857bfc535daa9622930bd669f0e62e5ba5fe7 685 kind=0
-module meta.2 meta.2.wasm sha256:b19a74b97b6179c5eac16104308af0b240f5375743e7d54ad66fa9539b0a7f99 671 kind=0
+module value value.wasm sha256:f6b3e05d709e7fb1a25db2728c8a489f4aae619e47f400722908a0f1dfa8cda2 493 kind=2
+module meta meta.wasm sha256:1865248f85496d962d254d8fe01c4bae7ff2daff88246c3f1f9b0850085b6eb4 492 kind=0
+module meta.1 meta.1.wasm sha256:62c5bec7c193da517d7e5feca27498ddfeb14cd4fe444c3efafff01375ee5fab 764 kind=0
+module meta.2 meta.2.wasm sha256:dfac78b28a161c7a19e70cd815f10487692fe39ebf61ecd2f485dc13ddfea3fe 750 kind=0
 leaf value 0 "eve.flat.sister/IFreezeThaw"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.flat.sister/IFreezeThaw--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,26 @@
+vs-record 1
+name java.lang.StrictMath/ulp
+source src/java/lang/StrictMath.vs
+span sha256:2f486ebefa65c9dd0840f484714cd39d66c54df9ab3331400b8107cbc6edd1bc 46
+order 1000000
+module fn fn.wasm sha256:4acbe7c04781779cb9536fd6a0fadab1891408af14074e4a1f1c9824eaddaaff 1693 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "ulp"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "NaN?"
+leaf fn 13 "values-equal"
+leaf fn 14 "java.lang.StrictMath/-bexp"
+leaf fn 15 "nth"
+leaf fn 16 "java.lang.StrictMath/-pow2"
+leaf fn 17 "vs.core/rt-dbl"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

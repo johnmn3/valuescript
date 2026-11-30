@@ -1,0 +1,18 @@
+vs-record 1
+name vs.base.net.bytes/of-ints
+source src/vs/base/net/bytes.vs
+span sha256:05bcca7802723d1434950495de87af315b7ce26f882d62bb98567c99c13cb672 439
+order 1000000
+module fn fn.wasm sha256:a95b91c6cdf27a0a589ee2542f7316ddb4951a9afefcffe210d2c1c2f3909462 1101 kind=1 arity=65
+leaf fn 0 "vector?"
+leaf fn 1 "vec"
+leaf fn 2 "count"
+leaf fn 3 "number-zero?"
+leaf fn 4 ""
+leaf fn 5 "vs.base.net.bytes/-table"
+leaf fn 6 "vs.core/rt-strleaf"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/rt-strput"
+leaf fn 9 "vs.core/rt-strleaf-done"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -6,7 +6,7 @@ VERIFICATION, read when someone needs the answer — never a lane step and never
 
   fixed-point run <records-root> <builder.wasm> <work-dir> [--link <cut-work>]
       1. copies <records-root> to <work-dir>/tree and mints the universe into it with <builder.wasm>, serial,
-         --into-existing (mint-records; price: the `mint-universe` row of prices.tsv). records.py's write path marks
+         --into-existing (`vs build mint`; price: the `mint-universe` row of prices.tsv). The write path marks
          each definition: an unchanged output gains `cutoff=<builder>`, a changed output with its span and stamped
          dependencies unchanged gains `diverged=<old minter>` (records.py, THE PROVENANCE RULE);
       2. compares <records-root> with <work-dir>/tree (the `compare` leg below);
@@ -75,9 +75,12 @@ def run(root, builder, work, cut=None):
     tree = os.path.join(work, 'tree')
     if os.path.exists(tree): shutil.rmtree(tree)
     shutil.copytree(root, tree)
-    rc = subprocess.call([sys.executable, os.path.join(HERE, 'mint-records'), os.path.join(work, 'mint'), tree,
+    # the universe mint through `vs build mint` (toolchain/vs-build.vs: mint-records' run in the language; its tree is
+    # <REPO>/vs, the layout this tool already reads the installed pair from)
+    vs = os.path.join(REPO, 'vs')
+    rc = subprocess.call([os.path.join(vs, 'bin', 'vs'), 'build', 'mint', vs, os.getcwd(), os.path.join(work, 'mint'), tree,
                           '--builder', builder, '--into-existing', '--serial', 'universe'])
-    print(f'FIXED-POINT-MINT: mint-records exit {rc} (its own check reads the provenance rule: a divergence is red there too)')
+    print(f'FIXED-POINT-MINT: vs build mint exit {rc} (its own check reads the provenance rule: a divergence is red there too)')
     res = compare(root, tree)
     # a failed mint leaves the copy (in part) as it was, so the compare above may read equal: it is not a fixed point.
     # MEASURED before (Act 3, 4:37 PM, the landed 0dd5c7c2 trapping on 5 of 13 files): `equal 6001 · disagree 0`, exit 0

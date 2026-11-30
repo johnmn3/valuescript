@@ -2,17 +2,17 @@ vs-record 1
 name eve.mem/IPlainLoad--vs-t--plain-load-i32
 source vendor/eve/src/eve/mem.cljc
 span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
-order 4
-module value value.wasm sha256:5e15b43d919cbc3ab177cbf6e6ff676b03f8e8118c38039754aebc0731b4f590 423 kind=2
-module meta meta.wasm sha256:7f11a5e868e6c88a6325e92893bbe9f104e21fc75793a67d87a58f7d59250c59 427 kind=0
-module meta.1 meta.1.wasm sha256:08de49a55735ba82b929d0b0694792dc33ae589be19f9a5ba1625e793c7da59d 500 kind=0
-module meta.2 meta.2.wasm sha256:5d25bbc75601a7afdb68f05617b17cd09011cc72e701374eb3e62ae5828813fb 476 kind=0
-module meta.3 meta.3.wasm sha256:dfb9487d8c0b3c7b563d019f56d9ae77c515a7b406cafd17f2c406539bdf8266 664 kind=0
-module value.1 value.1.wasm sha256:b27d1119fb0f67082755d9046c36edb507afa71f5a9814aa63051c3e34e0e484 422 kind=2 fname=eve.mem%2f%49%50lain%4coad--vs-t--plain-load-u8
-module meta.4 meta.4.wasm sha256:5e8afd6a16e755e04c9c5cd7b9313d32085049dd440e163971ab1c8dc3864f43 426 kind=0
-module meta.5 meta.5.wasm sha256:892f387bf841b1e92887cfc947adea762fef96a41640d4e78b3691b84c55049c 499 kind=0
-module meta.6 meta.6.wasm sha256:9d6ec17c798217845696b47641cb76bbb0ac54558a801f614e24a108c38f051a 474 kind=0
-module meta.7 meta.7.wasm sha256:784dc59a05e6b40fa1e905d2c79b2c3f5d8221fc6c74965e8ba8416739f34bfe 662 kind=0
+order 1
+module value value.wasm sha256:70e6df048d363593c447225dc3ed736a32e4aeb3aa9661ade381d15605ea0ead 501 kind=2
+module meta meta.wasm sha256:0e06bf511ce05a4157ecec0147e0f69642ff610f64c2dba4108e20eec5c37ed4 505 kind=0
+module meta.1 meta.1.wasm sha256:7e02e6be99b6c0a84158c8fcfb055060be8aa07e5b5baad39767b922545ac624 602 kind=0
+module meta.2 meta.2.wasm sha256:5204036a557fee3201c209aa51a22b7c72b7b93e93b0743c46b10de5438f6215 554 kind=0
+module meta.3 meta.3.wasm sha256:d8b90fb90428da839911ed4955b8c3ee7f1bc6dbe60d448027a57e24ac39901c 743 kind=0
+module value.1 value.1.wasm sha256:3e8b70d657da1a240a398fa15a2d19c06cb84a958b531e0b455c17becaf979e1 500 kind=2 fname=eve.mem%2f%49%50lain%4coad--vs-t--plain-load-u8
+module meta.4 meta.4.wasm sha256:29c136ce0bfc8fad65e49f93e41f09dac48f2be0860e000ccee4ee38b57bead6 504 kind=0
+module meta.5 meta.5.wasm sha256:587af02bd8fb49a6f71b112b39efb74137d3d2cd28d1e04856cf0158d79b6c3f 601 kind=0
+module meta.6 meta.6.wasm sha256:59444d13560b6f275f0f3ce3a638eb59aa02bc25de555442520eddfe72315fa2 552 kind=0
+module meta.7 meta.7.wasm sha256:0be696efcdaa8031b1d8eb5e6b0319782936b7c7861de2a211378dbdd5de63d5 741 kind=0
 leaf value 0 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -71,5 +71,5 @@ leaf meta.7 10 "\x01a1__"
 leaf meta.7 11 "list"
 leaf meta.7 12 "merge"
 leaf meta.7 13 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

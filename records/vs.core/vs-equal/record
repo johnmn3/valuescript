@@ -2,23 +2,25 @@ vs-record 1
 name vs.core/vs-equal
 source src/vs/core.vs
 span sha256:d17fb064468c7a7003bc16b992f2b5eb6acd14c2428e56196c4415c92635efeb 1734
-module fn fn.wasm sha256:e7fe9350a9acc5bdde9cabeffba94208782b888d6734a72f785e4204a777e72d 4647 kind=1
+module fn fn.wasm sha256:dd88006336a72fd69fa772010cae8fbd7f5c4c9dfad3f80c7a222de09a6494ea 5030 kind=1
 leaf fn 0 "vs.core/strict-equal?"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/equal-maps"
 leaf fn 3 "vs.core/__vs-setSeqArm"
 leaf fn 4 "alength"
 leaf fn 5 "values-not-equal"
-leaf fn 6 "aget"
-leaf fn 7 "vs.core/set-has-arm"
-leaf fn 8 "vs.core/equal-seqs"
-leaf fn 9 "vs.core/coll-equal-rest"
-leaf fn 10 "vs.core/coll-node?"
-leaf fn 11 "vs.core/coll-lazy?"
+leaf fn 6 "vs.core/rt-scope-open-mark"
+leaf fn 7 "vs.core/num-double"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/set-has-arm"
+leaf fn 10 "vs.core/equal-seqs"
+leaf fn 11 "vs.core/coll-equal-rest"
+leaf fn 12 "vs.core/coll-node?"
+leaf fn 13 "vs.core/coll-lazy?"
 inline vs.core/consish?
 inline vs.core/equal-sets
 inline vs.core/known-collection-type?
 inline vs.core/map-type?
 inline vs.core/sequential-type?
 layout value collection
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

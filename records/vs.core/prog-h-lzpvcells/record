@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzpvcells
 source src/vs/core.vs
 span sha256:6ca27bd94d51a8e3ada054251ba1c5e89564cfa8c8af9256c36a8be44dcc08ee 308
-module fn fn.wasm sha256:6dbca67230cbaa56bfb3b483f6a41912acaad888b5bca6e720d043a90dc8ce5b 1141 kind=1
+module fn fn.wasm sha256:3c233abdb6c355752dd3aff323e30a1751e6508c52529ffeea056a52a931c001 1165 kind=1
 module clo-38c346a327890dec clo-38c346a327890dec.wasm sha256:b4500c7e1e6c8b95144275b33d08a7d7ba9cb53bd7173f779b238d299877853c 359 kind=1 cid=clo-38c346a327890dec capc=3 argc=0
 leaf fn 0 "identity"
 leaf fn 1 "clo-38c346a327890dec"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.core/frame-create"
 leaf clo-38c346a327890dec 0 "vs.core/prog-h-lzpvcells"
 inline vs.core/lazy-cell
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

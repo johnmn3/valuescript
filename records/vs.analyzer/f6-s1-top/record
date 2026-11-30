@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-s1-top
 source src/vs/analyzer.vs
-span sha256:687a86e750d5950b79d2ccca204c8b1ef440d7e3f358d6a6b98d502ad7a441d0 1891
-module fn fn.wasm sha256:a9290756f367b26d51e2dc98cdff342a7e1538da36d6c01792fd5b1e8f9d851c 3989 kind=1
+span sha256:6a6e95d29241d2e703e62cfcc072a73ad0a709cf323c8e98790fd2f6a751f98e 1882
+module fn fn.wasm sha256:6d81d8ae21acbef096baf960405d62214fdbbf74e8e9ea49600344b19656eee5 4136 kind=1
 leaf fn 0 "vs.macros/f6-on?"
 leaf fn 1 "vs.macros/f6-site-rf"
 leaf fn 2 "vs.macros/f6-root-lowered?"
@@ -22,9 +22,9 @@ leaf fn 15 "vs.macros/f6-descriptor"
 leaf fn 16 "vs.macros/f6-identity-wrap"
 leaf fn 17 "reset!"
 leaf fn 18 "do"
-leaf fn 19 "vs.reader-host/sym"
+leaf fn 19 "vs.analyzer/reader-symbol"
 leaf fn 20 "vs.macros/f6-cap-defn"
 leaf fn 21 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

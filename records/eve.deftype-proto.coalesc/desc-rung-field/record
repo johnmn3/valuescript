@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/desc-rung-field
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:0bac0adf2c47557e9dedb1b476cd6f63f4040aa269f7a71174217e630f787922 474
-module meta meta.wasm sha256:16469cd87516362c2f9e3c48b650498c7bf22b8a9d0e6a62a2a326405e00bb6a 1184 kind=0
-module fn fn.wasm sha256:84b28c492d23efe853c1e450cb158fa6d9191a54a24869f45e765feb11c603a9 5865 kind=1 arity=68
+module meta meta.wasm sha256:260ec846557363b382714dbaf8a0ba54501e9783aa1349b0c7b68a1229c287ff 1262 kind=0
+module fn fn.wasm sha256:dce03445176f56f3715f5fb6a54fe36c57ab9ddbf3a7870b5793391e2627cd56 6161 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/desc-rung-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,5 +49,5 @@ leaf fn 18 "vs.core/num-long"
 leaf fn 19 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
 leaf fn 20 "vs.core/num-ulong"
 inline eve.deftype-proto.coalesc/desc-load
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

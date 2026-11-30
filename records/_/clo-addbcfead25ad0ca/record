@@ -1,0 +1,34 @@
+vs-record 1
+name clo-addbcfead25ad0ca
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-addbcfead25ad0ca clo-addbcfead25ad0ca.wasm sha256:e84aae41657464536de6b1785c438574c5ad395bcc05700bb6c85d9042dec4fc 1857 kind=1 cid=clo-addbcfead25ad0ca capc=0 argc=1 arity=65
+leaf clo-addbcfead25ad0ca 0 "\x02:idle"
+leaf clo-addbcfead25ad0ca 1 "get"
+leaf clo-addbcfead25ad0ca 2 "clo-85346e7feff2e63d"
+leaf clo-addbcfead25ad0ca 3 "deref"
+leaf clo-addbcfead25ad0ca 4 "compare-and-set!"
+leaf clo-addbcfead25ad0ca 5 "nth"
+leaf clo-addbcfead25ad0ca 6 "seq"
+leaf clo-addbcfead25ad0ca 7 "first"
+leaf clo-addbcfead25ad0ca 8 "\x02:eve.thread/op"
+leaf clo-addbcfead25ad0ca 9 "\x02:work"
+leaf clo-addbcfead25ad0ca 10 "zipmap"
+leaf clo-addbcfead25ad0ca 11 "identity"
+leaf clo-addbcfead25ad0ca 12 "eve.thread-host/registry"
+leaf clo-addbcfead25ad0ca 13 "lookup-value"
+leaf clo-addbcfead25ad0ca 14 "vs.core/rt-win-open"
+leaf clo-addbcfead25ad0ca 15 "vs.core/rt-win-q1"
+leaf clo-addbcfead25ad0ca 16 "vs.core/rt-win-q2"
+leaf clo-addbcfead25ad0ca 17 "\x02:queue"
+leaf clo-addbcfead25ad0ca 18 "conj"
+leaf clo-addbcfead25ad0ca 19 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-addbcfead25ad0ca 20 "eve.thread-host/window"
+leaf clo-addbcfead25ad0ca 21 "vs.core/num-mul"
+leaf clo-addbcfead25ad0ca 22 "vs.core/num-add"
+leaf clo-addbcfead25ad0ca 23 "mmap/add-i32!"
+leaf clo-addbcfead25ad0ca 24 "mmap/notify!"
+leaf clo-addbcfead25ad0ca 25 "vs.core/rt-drop-own"
+leaf clo-addbcfead25ad0ca 26 "next"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

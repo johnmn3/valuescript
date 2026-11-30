@@ -1,0 +1,41 @@
+vs-record 1
+name clo-80ff960628186b91
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-80ff960628186b91 clo-80ff960628186b91.wasm sha256:50c0003bd72c2e98c2fbee0db8b2f27bcbe9895769d9d5202d25896eea04d6d2 3569 kind=1 cid=clo-80ff960628186b91 capc=0 argc=2 arity=66
+leaf clo-80ff960628186b91 0 "java.lang.String/units"
+leaf clo-80ff960628186b91 1 "number?"
+leaf clo-80ff960628186b91 2 "char"
+leaf clo-80ff960628186b91 3 "str"
+leaf clo-80ff960628186b91 4 "char?"
+leaf clo-80ff960628186b91 5 "string?"
+leaf clo-80ff960628186b91 6 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-80ff960628186b91 7 "\" is null"
+leaf clo-80ff960628186b91 8 "\x02:vs-type"
+leaf clo-80ff960628186b91 9 "java.lang.NullPointerException"
+leaf clo-80ff960628186b91 10 "\x02:message"
+leaf clo-80ff960628186b91 11 "\x02:cause"
+leaf clo-80ff960628186b91 12 "vs.core/rt-kvmap-own"
+leaf clo-80ff960628186b91 13 "throw-error"
+leaf clo-80ff960628186b91 14 "map?"
+leaf clo-80ff960628186b91 15 "get"
+leaf clo-80ff960628186b91 16 "some?"
+leaf clo-80ff960628186b91 17 "java.lang.CharSequence"
+leaf clo-80ff960628186b91 18 "java.lang.Class"
+leaf clo-80ff960628186b91 19 "values-equal"
+leaf clo-80ff960628186b91 20 "\x02:name"
+leaf clo-80ff960628186b91 21 "vs.interop/class-name-of"
+leaf clo-80ff960628186b91 22 "vs.interop/linearize"
+leaf clo-80ff960628186b91 23 "empty?"
+leaf clo-80ff960628186b91 24 "first"
+leaf clo-80ff960628186b91 25 "rest"
+leaf clo-80ff960628186b91 26 "toString"
+leaf clo-80ff960628186b91 27 "vs.interop/invoke"
+leaf clo-80ff960628186b91 28 "class "
+leaf clo-80ff960628186b91 29 " cannot be cast to class java.lang.String"
+leaf clo-80ff960628186b91 30 "java.lang.ClassCastException"
+leaf clo-80ff960628186b91 31 "count"
+leaf clo-80ff960628186b91 32 "nth"
+leaf clo-80ff960628186b91 33 "values-not-equal"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

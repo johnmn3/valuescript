@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/conj!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8ce3dd8440274ee09649418b8cf8917393ed86275d34ac6c1d0114129d4b8b48 39
-module meta meta.wasm sha256:c37093f387f05c0af606651662c42992110fad695c756fb16a5cb603bfe0dd60 641 kind=0
-module value value.wasm sha256:36b09236440def79c56fe103ef7db79828c03084549e583e70466a649301eecc 388 kind=2
-module meta.1 meta.1.wasm sha256:e42127636fc9cfe759b396952e7cfe4e1396701e1bf0467f5c1e6a052c567904 599 kind=0
+module meta meta.wasm sha256:0b0ead6563cf2afb78dc3b8058fd47ffe3fa4f95aec08fe0b1fabb8b29baf57b 720 kind=0
+module value value.wasm sha256:f4f0ac262b4f18cc00fca3535af7123512d9f228ccf44341fc84c6efb39a7c1e 466 kind=2
+module meta.1 meta.1.wasm sha256:bf2af8f8209671988b28fb983fe30dbcb20c2ba53f89aba9684bc2aee0da68d2 677 kind=0
 module fn fn.wasm sha256:9a266a3719bdaac5b4b7d6fd74120ddcd82427f12d11e9435162a044ae553f3b 551 kind=1 arity=66
 leaf meta 0 "eve.core/conj!"
 leaf meta 1 "vs.core/rt-var-of"
@@ -39,4 +39,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call2"
 inline eve.core/-conj!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,69 @@
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "java.util.concurrent.atomic.AtomicBoolean",
+    ns = "java.util.concurrent.atomic.AtomicBoolean",
+    srcs = ["//:src/java/util/concurrent/atomic/AtomicBoolean.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.util.concurrent.atomic.AtomicInteger",
+    ns = "java.util.concurrent.atomic.AtomicInteger",
+    srcs = ["//:src/java/util/concurrent/atomic/AtomicInteger.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.interop",
+        ":java.util.concurrent.atomic.AtomicLong",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.util.concurrent.atomic.AtomicLong",
+    ns = "java.util.concurrent.atomic.AtomicLong",
+    srcs = ["//:src/java/util/concurrent/atomic/AtomicLong.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "java.util.concurrent.atomic.AtomicReference",
+    ns = "java.util.concurrent.atomic.AtomicReference",
+    srcs = ["//:src/java/util/concurrent/atomic/AtomicReference.vs"],
+    deps = ["//bazel/gen/src/vs:vs.interop"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)

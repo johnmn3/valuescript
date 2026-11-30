@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/agg-emit-site
 source src/vs/macros.vs
 span sha256:4cdc0b294c906711bcd602840d422fbf10660450d45ab588b888f86d066ad48a 3028
-module fn fn.wasm sha256:fb5ea1e3586f85883589a1d2714f4d04428f3a9767a4dff665ff3cc2e281fedf 12401 kind=1
+module fn fn.wasm sha256:ecdd0194563aaf114ff8d412b9d531e0c29e8b7714753c8219bea4790c783eeb 13097 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "__aggcap"
 leaf fn 2 "str"
@@ -45,4 +45,4 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec2
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,0 +1,19 @@
+vs-record 1
+name clo-01ffe4da5f8d752f
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-01ffe4da5f8d752f clo-01ffe4da5f8d752f.wasm sha256:ba31dc9051d38ad1781aa22d056b1407a9897305221408d63ee0d0ba6100d033 1171 kind=1 cid=clo-01ffe4da5f8d752f capc=0 argc=1 arity=65
+leaf clo-01ffe4da5f8d752f 0 "\x02:_d"
+leaf clo-01ffe4da5f8d752f 1 "vs.core/prog-h-raw-get"
+leaf clo-01ffe4da5f8d752f 2 "vs.core/prog-h-cell-get"
+leaf clo-01ffe4da5f8d752f 3 "some?"
+leaf clo-01ffe4da5f8d752f 4 "\x02:eve.flat.chunk/none"
+leaf clo-01ffe4da5f8d752f 5 "identical?"
+leaf clo-01ffe4da5f8d752f 6 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf clo-01ffe4da5f8d752f 7 "lookup-value"
+leaf clo-01ffe4da5f8d752f 8 "vs.core/rt-ptab-call1"
+leaf clo-01ffe4da5f8d752f 9 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf clo-01ffe4da5f8d752f 10 "eve.flat.chunk/handle-digest"
+leaf clo-01ffe4da5f8d752f 11 "vs.core/prog-h-cell-put!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

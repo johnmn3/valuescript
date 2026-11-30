@@ -2,10 +2,10 @@ vs-record 1
 name java.util.Collections/min
 source src/java/util/Collections.vs
 span sha256:bac99cb94076954fa3952e21669be5d61ff8ae341233a51866f5eec1a7e9ef01 66
-order 1007369
-module fn fn.wasm sha256:55309cba544d9a47473533e218e149be4157dea38c5182cb41135f7a8eabcd81 383 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:20ec23bfe76868e47080dd13eee9e2006042da73d96950dd0a30d842298f027c 367 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:b7b0f5ff8453aae6986fedcd2c769df35509e7f4a330df35921d4d72de679325 481 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:249f6d7fa1d39a0ce32bb88a3ae65af6c774bbd6f890ea5b94a0fb5796b36a0a 492 kind=1 arity=66
 leaf fn 0 "java.util.Collections/-extreme"
 leaf fn.1 0 "java.util.Collections/-extreme"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

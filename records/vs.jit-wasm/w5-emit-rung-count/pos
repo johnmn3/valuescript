@@ -1,13 +1,12 @@
 == fn
 vs-pos 1 relative
-b0+11 2 3 13 3 60 cond
-b0+13 2 -13 121 -13 136 vs.jit-wasm/call-arg
-b0+58 2 3 13 3 60 cond
+b0+11 2 2 3 2 47
+b0+13 2 2 20 2 37 vs.jit-wasm/call-arg
+b0+58 2 2 3 2 47
 b0+69 0 0 0 0 0
-b0+70 2 -7 44 -7 74
+b0+70 2 3 19 3 28
 b0+160 2 3 13 3 60 cond
 b0+166 2 3 34 3 43
 b0+256 2 3 13 3 60 cond
-b0+267 2 -9 13 -9 28 vs.jit-wasm/w5-op
-b0+269 2 -19 34 -19 50 vs.jit-wasm/w5-rung-s
+b0+267 2 3 3 3 61 vs.jit-wasm/w5-op
 b0+279 0 0 0 0 0

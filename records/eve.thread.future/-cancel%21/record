@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.future/-cancel!
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:da8a392b48536d552cc2fc494c18eb4e8acca77d711270ba9f73b4a3df81d093 274
+order 1000000
+module fn fn.wasm sha256:0255063a1d3c8d8bc8d1846f1ae43bdff1e7a8c704341c73659024b342a0ae0c 520 kind=1 arity=65
+leaf fn 0 "eve.thread.future/IFuture--vs-t--cancel!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,53 @@
+vs-record 1
+name eve.thread/defconveyed
+source vendor/eve/src/eve/thread.cljc
+span sha256:b6b2d569b50163a430d4312eaacf587c46dd8c25858d1da8da40824abc307f72 402
+module meta meta.wasm sha256:3f39d2aba6cfac74353933f7d434d021957aae3a99f566d9584d5243ff6f25b7 450 kind=0
+module meta.1 meta.1.wasm sha256:fb3e892904c769772d8134e01eca3676d13252fc83cbdefe4d9113cbac6c258d 888 kind=0
+module meta.2 meta.2.wasm sha256:3f39d2aba6cfac74353933f7d434d021957aae3a99f566d9584d5243ff6f25b7 450 kind=0
+module meta.3 meta.3.wasm sha256:740d0ffacecd67c9b3db6cb1728a6df73b0ac6ccc3f05fda88de8662f300ffda 457 kind=0
+module fn fn.wasm sha256:271e6ca25c6a0e20db87c42c7be5593eb16310db90a853a311b05764613de8e4 1269 kind=1 arity=68
+leaf meta 0 "eve.thread/defconveyed"
+leaf meta 1 "make-fn-value"
+leaf meta.1 0 "eve.thread/defconveyed"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01defconveyed"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01name"
+leaf meta.1 10 "\x01init"
+leaf meta.1 11 "list"
+leaf meta.1 12 "\x02:doc"
+leaf meta.1 13 "A dynamic var whose binding is conveyed to a task wherever it runs, as a value."
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "\x02:macro"
+leaf meta.1 17 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.thread/defconveyed"
+leaf meta.2 1 "make-fn-value"
+leaf meta.3 0 "eve.thread/defconveyed"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf fn 0 "\x01do"
+leaf fn 1 "list"
+leaf fn 2 "\x01def"
+leaf fn 3 "assoc"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:dynamic"
+leaf fn 6 "vary-meta"
+leaf fn 7 "concat"
+leaf fn 8 "seq"
+leaf fn 9 "\x01eve.thread.task\x00register-conveyed!"
+leaf fn 10 "\x01eve.thread-host\x00var-symbol"
+leaf fn 11 "\x01var"
+leaf fn 12 "\x01clojure.core\x00fn"
+leaf fn 13 "vector"
+leaf fn 14 "apply"
+leaf fn 15 "\x01v__f512778968_0__auto__"
+leaf fn 16 "\x01t__f512778968_1__auto__"
+leaf fn 17 "\x01clojure.core\x00binding"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

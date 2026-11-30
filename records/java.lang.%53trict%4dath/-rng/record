@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/-rng
+source src/java/lang/StrictMath.vs
+span sha256:13af8213d5f0712d847fb0adbd8eb1d314079076449410f78ffd10250d6ed276 21
+module value value.wasm sha256:6713550b2ca9bc10956c709d6b16bf9a82bb4c8e2a58bc1981c424c870ecce19 491 kind=2
+leaf value 0 "java.lang.StrictMath/-rng"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

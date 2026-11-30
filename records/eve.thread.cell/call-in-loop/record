@@ -1,0 +1,44 @@
+vs-record 1
+name eve.thread.cell/call-in-loop
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:9b68916b44129f672708c3997bc2e8ab5b83e8068487c69774d97ee4c28fc1e9 381
+module meta meta.wasm sha256:989fe8aac9f6a53c9a46fd9aaaf5031529885453662a12182aa7972b40875a25 998 kind=0
+module fn fn.wasm sha256:40ab8dd023d825d2831b4f56ddf820edd36bf6f9363e0064e578066262f64201 1095 kind=1 arity=66
+leaf meta 0 "eve.thread.cell/call-in-loop"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01call-in-loop"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "f inside this thread's eve.thread loop state \xe2\x80\x94 the outermost call makes one (member: the pool this thread pumps\x0a   for) and hands back, when f ends, the messages that were not eve.thread's."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01member"
+leaf meta 12 "\x01f"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/*loop*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-var-of"
+leaf fn 3 "\x02:st"
+leaf fn 4 "\x02:woken"
+leaf fn 5 "\x02:foreign"
+leaf fn 6 "\x02:running"
+leaf fn 7 "\x02:stop"
+leaf fn 8 "vs.core/rt-setof-own"
+leaf fn 9 "zipmap"
+leaf fn 10 "atom"
+leaf fn 11 "\x02:member"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "hash-map"
+leaf fn 14 "push-thread-bindings"
+leaf fn 15 "clo-2f16fd95f262ea3a"
+leaf fn 16 "clo-162e40408396c845"
+leaf fn 17 "try-runtime"
+inline eve.thread.cell/loop-state
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

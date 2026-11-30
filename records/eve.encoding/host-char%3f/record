@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/host-char?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2e26d56977b9785cccfd7bbd4f4bd35d3d2ecdabdf8c7139443190b491239de8 31
-module meta meta.wasm sha256:9f86f0d905569f492c375aadb9084ba77b89461e5b66f361ece549dce97e1c6c 642 kind=0
-module fn fn.wasm sha256:0751bd491a4b53d7dc5d4c8d10bd75a93201f43d64b19aea30b62f117ee3d4c3 336 kind=1 arity=65
+module meta meta.wasm sha256:8de1e2a011e74582c3ce8f707eec8e512d6cb7e1cd5144ad0bf8374a34222f85 721 kind=0
+module fn fn.wasm sha256:1eab68cf9c11948c242f6292f600b4bd23fbc1f873a45ee0794e9014086f1a4e 434 kind=1 arity=65
 leaf meta 0 "eve.encoding/host-char?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +18,5 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "char?"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

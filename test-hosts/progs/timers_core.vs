@@ -7,7 +7,7 @@
    preopened file its argument names. After `done`, a timer the program never drains itself prints `exit-hook:drained` —
    the exit hook's line (not under a Worker, whose program serves and never exits)."
   (:require [vs.host :as host]
-            [vs.http.server :as server]))
+            [vs.http-server :as server]))
 
 (defn- cases []
   (let [out (atom [])

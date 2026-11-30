@@ -1,0 +1,10 @@
+vs-record 1
+name clo-537b3507e9aeab41
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+module clo-537b3507e9aeab41 clo-537b3507e9aeab41.wasm sha256:409756de8badad1521da24e6ad9782f4e5fb520bda04b1641bf015092cc8542b 544 kind=1 cid=clo-537b3507e9aeab41 capc=2 argc=1 arity=67
+leaf clo-537b3507e9aeab41 0 "-sio-alloc-run!"
+leaf clo-537b3507e9aeab41 1 "get"
+leaf clo-537b3507e9aeab41 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

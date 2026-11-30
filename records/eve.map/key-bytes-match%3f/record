@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/key-bytes-match?
 source vendor/eve/src/eve/map.cljc
 span sha256:986da03c6ad1622393f8ecf369d2fb87b1ee56ab2cae3ba23a5bc3977895c041 258
-module meta meta.wasm sha256:c18b18fc090cf946ec4aac1c73d0a91b06e153ab5fefc443199889d58e4a1ec1 958 kind=0
-module fn fn.wasm sha256:cc6cd6c457a3cd5a69db50991972b45f0dc9fa9d362ef883c2527d1d215b71a4 2132 kind=1 arity=68
+module meta meta.wasm sha256:4a8b3357ac64eea1a55117d197591a0f36a18e54b964240582b915a783790467 1036 kind=0
+module fn fn.wasm sha256:364a824083cc828ede40fc6892b855299f3477a6afc39a1c352e71341ca0df74 2402 kind=1 arity=68
 leaf meta 0 "eve.map/key-bytes-match?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,5 +35,5 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "eve.deftype-proto.alloc/node-bytes-equal?"
 leaf fn 6 "vs.core/num-long"
 inline eve.map/bytes-length
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name java.nio.charset.Charset/byte-encode
 source src/java/nio/charset/Charset.vs
 span sha256:b120c465333f3ff64f1a3402ce29ffb8e3095135b27403033f50811eae36ab6e 115
-order 1007477
-module fn fn.wasm sha256:17c38f610b249c6eabbe3d639310b31820c48dcbeb489787c68923e0ba8e683e 535 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:4e3a0b4439f805bbde1454b67a876807dbe3dbc64d2ed8998f215b108c2f1471 693 kind=1 arity=66
 leaf fn 0 "bytes"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-5aa2c2f2362aedcf"
@@ -12,5 +12,5 @@ leaf fn 4 "seq"
 leaf fn 5 "mapv"
 leaf fn 6 "map"
 leaf fn 7 "apply"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

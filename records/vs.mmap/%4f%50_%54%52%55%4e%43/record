@@ -1,9 +1,0 @@
-vs-record 1
-name vs.mmap/OP_TRUNC
-source src/vs/mmap.vs
-span sha256:10b08465e1e7a8efcadab46b1da6260fcdd79e4fcc27fda367afb9b5624b3f12 27
-module value value.wasm sha256:466fe1980cc8ed9d9cd9777ca619d312df9592b2f0c3978ca033263f46624adc 454 kind=2
-leaf value 0 "vs.mmap/OP_TRUNC"
-leaf value 1 "vs.core/rt-def-set!"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

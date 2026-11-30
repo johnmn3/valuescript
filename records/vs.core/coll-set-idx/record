@@ -2,9 +2,11 @@ vs-record 1
 name vs.core/coll-set-idx
 source src/vs/core.vs
 span sha256:5ba1030cc842ff7ff82fe30366905040180c341186a80a34238d261cf332451a 129
-module fn fn.wasm sha256:211edb810633dd956250528dd23f34b5a037a0bd6823d9ba5087d27cfe0b6560 850 kind=1
-leaf fn 0 "alength"
-leaf fn 1 "aget"
-leaf fn 2 "values-equal"
+module fn fn.wasm sha256:c4d47a945e2e79d7565c134651edc9c7efd217499246cc62c3a5b9edea84deca 1194 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "alength"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "aget"
+leaf fn 4 "values-equal"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

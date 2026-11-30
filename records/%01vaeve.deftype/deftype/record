@@ -2,8 +2,8 @@ vs-record 1
 name vaeve.deftype/deftype
 source vendor/eve/src/eve/deftype.cljc
 span sha256:6b9c69b8db8685cf72e744d5bc0d71e909e57646e3de4d7ec2395d3d22b4d42d 506
-order 4
+order 1
 module fn fn.wasm sha256:bfd1d4102872d7cba109c40e0d99ba9bee17b457bf281f809aaa81abff1abf21 627 kind=1 arity=69
 leaf fn 0 "eve.deftype.macros/eve-deftype*"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

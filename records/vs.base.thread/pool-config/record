@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.thread/pool-config
+source src/vs/base/thread.vs
+span sha256:b008c7beaafaaf98c28a0069918464857c9985835e2142eda008165afa325705 28
+module value value.wasm sha256:4a355f11932abb61ee5ffe576354f5d753ad7265cbb33f47009b66d0039bd021 492 kind=2
+leaf value 0 "vs.base.thread/pool-config"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

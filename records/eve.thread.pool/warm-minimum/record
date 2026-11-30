@@ -1,0 +1,50 @@
+vs-record 1
+name eve.thread.pool/warm-minimum
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:b5b06d5e664d655914fe92a922c7274cf6bccf14977e052acad374234fa49275 399
+module meta meta.wasm sha256:14a2cb50ccf5d46db1cbc9212ad577bd4f0f53acf4e9cc6e456487493e4a2678 1052 kind=0
+module fn fn.wasm sha256:d8f4d6162853d5e4e4352b036fc048fb3266d2a7b3299d6a05a20a61258110da 1951 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/warm-minimum"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01warm-minimum"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The threads a growing pool keeps: :core if given; else none where a thread starts in a few ms, and the host's\x0a   parallelism (bounded by :max) where a start costs more (P\xc2\xa72.2's Piscina row: a Node worker's 79.8 ms)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01opts"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:core"
+leaf fn 1 "get"
+leaf fn 2 "vs.base.thread/mesh-active?*"
+leaf fn 3 "\x02:block"
+leaf fn 4 "\x02:thread"
+leaf fn 5 "\x02:parallel"
+leaf fn 6 "\x02:closures"
+leaf fn 7 "\x02:eval"
+leaf fn 8 "\x02:wake"
+leaf fn 9 "\x02:futex"
+leaf fn 10 "\x02:spawn-ms"
+leaf fn 11 "\x02:max-threads"
+leaf fn 12 "vs.base.thread/mesh-pool-size*"
+leaf fn 13 "\x02:runtime"
+leaf fn 14 "\x02:vs"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "\x02:poll"
+leaf fn 17 "zipmap"
+leaf fn 18 "identity"
+leaf fn 19 "vs.core/num-gt"
+leaf fn 20 "\x02:max"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "vs.core/num-min"
+inline eve.thread-host/driving
+inline eve.thread-host/parallelism
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

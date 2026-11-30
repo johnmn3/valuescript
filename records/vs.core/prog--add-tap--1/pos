@@ -4,3 +4,11 @@ b0+9 2 2 23 2 42 vs.core/prog-h-taps-place
 b0+19 2 2 43 2 106
 b0+25 2 2 3 2 107
 b0+29 0 0 0 0 0
+== clo-1c3a52c5df2669b3
+vs-pos 1 relative
+b0+11 2 2 59 2 82 vs.core/prog-h-tap-index
+b0+259 2 2 56 2 85
+b0+263 2 2 52 2 105
+b0+265 2 2 86 2 101
+b0+273 2 2 52 2 105
+b0+277 0 0 0 0 0

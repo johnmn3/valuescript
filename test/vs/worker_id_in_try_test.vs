@@ -7,7 +7,7 @@
    every worker answered 0 (MEASURED on pair c3b47e11: vs/wasm-threads/tests/progs/g1_y2a_cce_where.vs, `results=
    [[:ok 0 0] [:ok 0 0]]` six runs of six, wasmtime and node; the same read outside the try answered 1 and 2). On one
    thread a thread-future runs at creation, on main: every id is 0 and nothing spins. The pin is the mesh run:
-   vs mesh vs/test/vs/worker_id_in_try_test.vs --workers 2 (wasmtime, and --host node)."
+   vs run --workers 2 vs/test/vs/worker_id_in_try_test.vs (measured on the wasmtime and node hosts)."
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 

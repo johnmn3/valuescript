@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -3 61 -3 83 vs.analyzer/f6-c9-core?
+b0+11 2 3 5 3 27 vs.analyzer/f6-c9-core?
 b0+515 2 2 3 9 15 cond
 b0+522 2 4 5 4 27 vs.analyzer/f6-c9-core?
 b0+1026 2 2 3 9 15 cond

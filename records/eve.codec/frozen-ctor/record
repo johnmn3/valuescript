@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/frozen-ctor
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:1a7f22d34b1d224d86848cb740e056053f86bacfad326374f56b6984be1301a6 1093
-module meta meta.wasm sha256:ded2312251249610b2ae7fcdecf33ca82480fe2f0a6d3dc74870c64316fcc983 1204 kind=0
-module fn fn.wasm sha256:0189b7631e44ae0184bc93f8dd6d1ca3178ff747340e50439bdef3f6f74ebf3f 1037 kind=1 arity=64
+module meta meta.wasm sha256:1b7ca81d4031f7c101a02ec101c45a92fe81743d8a3ad015e74628ccc20ea642 1282 kind=0
+module fn fn.wasm sha256:f22cc439543bcfe03f80ca11fa50a6273fbe5c2f27b3424a921c6654ab3c61d3 1037 kind=1 arity=64
 leaf meta 0 "eve.codec/frozen-ctor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,9 +26,9 @@ leaf fn 2 "deref"
 leaf fn 3 "fn?"
 leaf fn 4 "\x02:eve.codec/none"
 leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "clo-22b1cf53c83cb24b"
+leaf fn 6 "clo-40826392ecb64d5e"
 leaf fn 7 "clo-e05a8dec63968c1f"
 leaf fn 8 "try-runtime"
 leaf fn 9 "reset!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

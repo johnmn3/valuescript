@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--nth--2
 source src/vs/core.vs
-span sha256:e60ade387b939d0cf310f7f3d062b52f706769e83117f6be98c2e5704ea3b733 2507
-module fn fn.wasm sha256:30f25a23391be5f395c258d5319f8a83a57bd671ab6217ebc118479d2ec35646 5145 kind=1
+span sha256:17b7fe8961f3eae02d4e0f00d3f169c290ed3f5f3d82919e6747e0b9019a8aa9 2572
+module fn fn.wasm sha256:7ddec6f911e65a7ee9934b25956eba2f9e2d304471c69f0935e43e2af1030756 5312 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-int32?"
 leaf fn 2 "vs.core/vector-nth2"
@@ -36,17 +36,19 @@ leaf fn 29 "vs.core/rt-text-count"
 leaf fn 30 "vs.core/prog-h-sioobe"
 leaf fn 31 "vs.core/line-view?"
 leaf fn 32 "vs.core/line-view-nth"
-leaf fn 33 "vs.core/lazy-nth"
-leaf fn 34 "vs.core/rt-idx"
-leaf fn 35 "vs.core/prog-h-ea?"
-leaf fn 36 "vs.core/prog-h-ea-nth"
-leaf fn 37 "vs.core/prog-h-nth-method"
-leaf fn 38 "vs.core/coll-nth-checked"
-leaf fn 39 "vs.core/rt-call2"
+leaf fn 33 "vs.core/prog-h-iterate-nth?"
+leaf fn 34 "vs.core/prog-h-iterate-nth"
+leaf fn 35 "vs.core/lazy-nth"
+leaf fn 36 "vs.core/rt-idx"
+leaf fn 37 "vs.core/prog-h-ea?"
+leaf fn 38 "vs.core/prog-h-ea-nth"
+leaf fn 39 "vs.core/prog-h-nth-method"
+leaf fn 40 "vs.core/coll-nth-checked"
+leaf fn 41 "vs.core/rt-call2"
 inline vs.core/coll-nth-index-error
 inline vs.core/coll-nth-oob
 inline vs.core/lazy-cell?
 inline vs.core/lazy-seq?
 inline vs.core/tuple-nth
 layout value collection
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

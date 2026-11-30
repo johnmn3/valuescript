@@ -1,0 +1,19 @@
+vs-record 1
+name java.io.Reader/-skip
+source src/java/io/Reader.vs
+span sha256:279c717cfdeb5b861df8d4aae102db5a37a78d2ee25e94e279903ddf43aa86e4 333
+order 1000000
+module fn fn.wasm sha256:a7be51c32588686325a076e3ab1c23bf2c4a463223f9978b782e44e177f0f3a8 1197 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "skip value is negative"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "min"
+leaf fn 8 "-readChars"
+leaf fn 9 "vs.interop/invoke"
+leaf fn 10 "count"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

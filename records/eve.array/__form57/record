@@ -1,0 +1,12 @@
+vs-record 1
+name eve.array/__form57
+source vendor/eve/src/eve/array.cljc
+span sha256:1643600646a7d9f2f933bf8591047da8527854c3c7652c3233049d319c529e94 106
+module meta meta.wasm sha256:a170a7bd649e8d13b654543c63c9e12878b47cf77b9c01452e37acdaf2a1e4f6 629 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/EVE_ARRAY_SLAB_TYPE_ID"
+leaf meta 1 "lookup-value"
+leaf meta 2 "clo-65be0a687cb85823"
+leaf meta 3 "eve.deftype-proto.serialize/register-header-disposer!"
+inline eve.slab-io/free!
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

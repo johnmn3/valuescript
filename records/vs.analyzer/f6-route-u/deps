@@ -19,6 +19,7 @@ vs.analyzer/f6u-l6
 vs.analyzer/f6u-transient-init?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
+vs.analyzer/reader-symbol
 vs.macros/defn-core
 vs.macros/f6-combiner-op
 vs.macros/f6-hint

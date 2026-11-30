@@ -7,37 +7,33 @@ b0+33 2 4 25 4 53
 b0+67 2 4 3 16 35
 b0+69 2 5 9 5 16
 b0+75 2 5 5 16 34
-b0+77 2 6 7 6 64
-b0+79 2 6 36 6 63
-b0+91 2 6 7 6 64
-b0+95 2 5 5 16 34
-b0+96 2 7 16 7 24 vs.wasm.backend/lsym
-b0+159 2 7 7 16 33
-b0+161 2 8 9 16 32
-b0+167 2 8 40 8 111
-b0+169 2 8 64 8 99
-b0+179 2 8 100 8 110 vs.wasm.backend/slab-end
-b0+597 2 8 40 8 111
-b0+601 2 8 9 16 32
-b0+603 2 10 15 16 31
-b0+609 2 10 46 10 112
-b0+611 2 10 68 10 100
-b0+619 2 10 46 10 112
-b0+631 2 11 21 11 64
-b0+645 2 12 21 16 30
-b0+651 2 12 52 12 118
-b0+653 2 12 74 12 106
-b0+661 2 12 52 12 118
-b0+673 2 13 27 15 110
-b0+757 2 14 47 14 90
-b0+771 2 14 29 14 91 vs.wasm.backend/f64-toint32-form
-b0+787 2 13 27 15 110
-b0+788 2 15 29 15 109
-b0+790 2 15 65 15 108
-b0+804 2 15 29 15 109
-b0+808 2 13 27 15 110
-b0+809 2 12 21 16 30
-b0+815 2 10 15 16 31
-b0+819 2 8 9 16 32
-b0+823 2 5 5 16 34
-b0+824 0 0 0 0 0
+b0+77 2 6 36 6 63 vs.compiler-utils/dsl-list3
+b0+89 2 6 7 6 64 vs.compiler-utils/dsl-list2
+b0+99 2 5 5 16 34
+b0+100 2 7 16 7 24 vs.wasm.backend/lsym
+b0+163 2 7 7 16 33
+b0+165 2 8 64 8 99 vs.compiler-utils/dsl-list3
+b0+175 2 8 40 8 111 vs.compiler-utils/dsl-list3
+b0+177 2 8 100 8 110 vs.wasm.backend/slab-end
+b0+607 2 8 40 8 111 vs.compiler-utils/dsl-list3
+b0+619 2 8 9 16 32 vs.compiler-utils/dsl-list6
+b0+621 2 10 68 10 100 vs.compiler-utils/dsl-list2
+b0+629 2 10 46 10 112 vs.compiler-utils/dsl-list3
+b0+647 2 10 15 16 31 vs.compiler-utils/dsl-list6
+b0+649 2 11 21 11 64 vs.compiler-utils/dsl-list4
+b0+663 2 10 15 16 31 vs.compiler-utils/dsl-list6
+b0+665 2 12 74 12 106 vs.compiler-utils/dsl-list2
+b0+673 2 12 52 12 118 vs.compiler-utils/dsl-list3
+b0+691 2 12 21 16 30 vs.compiler-utils/dsl-list6
+b0+693 2 13 27 15 110
+b0+777 2 14 47 14 90 vs.compiler-utils/dsl-list4
+b0+791 2 14 29 14 91 vs.wasm.backend/f64-toint32-form
+b0+811 2 13 27 15 110
+b0+812 2 15 65 15 108 vs.compiler-utils/dsl-list4
+b0+826 2 15 29 15 109 vs.compiler-utils/dsl-list2
+b0+836 2 13 27 15 110
+b0+837 2 12 21 16 30 vs.compiler-utils/dsl-list6
+b0+855 2 10 15 16 31 vs.compiler-utils/dsl-list6
+b0+873 2 8 9 16 32 vs.compiler-utils/dsl-list6
+b0+891 2 5 5 16 34
+b0+892 0 0 0 0 0

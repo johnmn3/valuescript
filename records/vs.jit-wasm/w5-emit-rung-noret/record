@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-rung-noret
+source src/vs/jit_wasm.vs
+span sha256:07bb6b8dd5cd34a9a26bfb520dea71559d1706fd0e8380f1b45c2e0a981047c0 127
+module fn fn.wasm sha256:ba702d129a1189fade72ae380bc97dd9d5a2130c05d6ac2bdfd529bc19e690b6 462 kind=1
+leaf fn 0 "vs.jit-wasm/w5-emit-typed"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
+inline vs.jit-wasm/w5-op
+layout none
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

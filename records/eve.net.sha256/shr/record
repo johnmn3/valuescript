@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha256/shr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:6024019e61f8ac2445925f90086da3b191cae7cc055a730ef85a43397d8f5bf0 41
-module meta meta.wasm sha256:6e014ea0d3bc86cd9d85b9460f4c6217aec52be634b30f3123bc90628bcab6fe 709 kind=0
-module fn fn.wasm sha256:8d0b8a3ee2064c397dd649e69202457d1a483a83afca880b0bbf35e68f20d0ec 408 kind=1 arity=66
+module meta meta.wasm sha256:20a59d4ffc96e69b7408cfeb2895595930df99e2ed2be5febcba75583556192a 787 kind=0
+module fn fn.wasm sha256:0b03c812f6fbf9f45a2dd96e9ed318afa5b4c90c55001ae90462dcec8411974d 533 kind=1 arity=66
 leaf meta 0 "eve.net.sha256/shr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf fn 0 "eve.net.u64/POW2"
 leaf fn 1 "lookup-value"
 leaf fn 2 "nth"
 leaf fn 3 "vs.core/num-quot"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

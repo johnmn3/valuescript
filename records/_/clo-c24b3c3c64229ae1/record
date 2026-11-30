@@ -1,0 +1,7 @@
+vs-record 1
+name clo-c24b3c3c64229ae1
+source src/java/lang/Long.vs
+span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
+module clo-c24b3c3c64229ae1 clo-c24b3c3c64229ae1.wasm sha256:b0a62167f41d090f9dd513e4831aed5def6dc9eacfd3f6dc7d92366ad829428d 598 kind=1 cid=clo-c24b3c3c64229ae1 capc=0 argc=2 arity=66
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

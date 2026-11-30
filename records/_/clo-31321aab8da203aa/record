@@ -1,0 +1,10 @@
+vs-record 1
+name clo-31321aab8da203aa
+source src/java/lang/String.vs
+span sha256:087e08e82a08985d4f9ae4561f434d096e9c2c5df1c1c816e4275a297ba8cec7 248
+module clo-31321aab8da203aa clo-31321aab8da203aa.wasm sha256:c60747c90871ad8350e62c4615073ef093ecf7a11c5d9141a2e9a59fd0eea27e 484 kind=1 cid=clo-31321aab8da203aa capc=0 argc=1 arity=65
+leaf clo-31321aab8da203aa 0 "java.lang.Character/lower-cp"
+leaf clo-31321aab8da203aa 1 "char"
+leaf clo-31321aab8da203aa 2 "str"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

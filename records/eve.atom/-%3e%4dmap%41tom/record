@@ -1,105 +1,13 @@
 vs-record 1
 name eve.atom/->MmapAtom
 source vendor/eve/src/eve/atom.cljc
-span sha256:9ab831329d98f2db9dfc5c6c5d9eb9874212a62885be0aea78e8d485b13306e6 1803
-order 1010601
-module fn fn.wasm sha256:4241050dcca2199cb44b1498c8b52bde1cf879e9bf6af54f10a9e975c5b358c8 514 kind=1 arity=66
-module clo-8f84d8956e5bfa06 clo-8f84d8956e5bfa06.wasm sha256:0f0701ff575d266d3785a1f9ca1b5d4df6d6d7ac4c04e405703f4833aa225c82 1076 kind=1 cid=clo-8f84d8956e5bfa06 capc=0 argc=1 arity=65
-module clo-9b7fb59806f33fd1 clo-9b7fb59806f33fd1.wasm sha256:1102283852a45c0ed74855590848b1703f4862151e007a1b9a72823628b5e632 375 kind=1 cid=clo-9b7fb59806f33fd1 capc=2 argc=1 arity=67
-module clo-f13a189c7c933c69 clo-f13a189c7c933c69.wasm sha256:40cccdc3759a8b76a9cd9abd2ba2559d295b14d41d1347b9ed07e98bb4b903e6 551 kind=1 cid=clo-f13a189c7c933c69 capc=0 argc=1 arity=65
-module clo-3116acca18e9e005 clo-3116acca18e9e005.wasm sha256:5f76653e3e19c28462da2decb5fe49582e8f4565121a2a5d6d6c27259b9c6a29 382 kind=1 cid=clo-3116acca18e9e005 capc=2 argc=1 arity=67
-module clo-333416d61eebb1c2 clo-333416d61eebb1c2.wasm sha256:8decc89f833b55798bc037b09643899351b9d51da060d8b9f1c896da6879dfef 552 kind=1 cid=clo-333416d61eebb1c2 capc=0 argc=1 arity=65
-module clo-713a74ef48ef5995 clo-713a74ef48ef5995.wasm sha256:5f0e2a4bd7c81b1dae577c85e0b649f3bc4f60fa4c382eaa06cd4e28475028bb 383 kind=1 cid=clo-713a74ef48ef5995 capc=2 argc=1 arity=67
-module clo-7501a76c58223fa5 clo-7501a76c58223fa5.wasm sha256:f9232ad17f611e62231c1e3f10fdee623e715c0556b48ca810505bfdc0911004 635 kind=1 cid=clo-7501a76c58223fa5 capc=0 argc=3 arity=67
-module clo-b91b9fd87e6da225 clo-b91b9fd87e6da225.wasm sha256:5c0b84fdef2bc93a077b2777175253b85ed935e2ba6a4f8c5dc93492949f1559 379 kind=1 cid=clo-b91b9fd87e6da225 capc=2 argc=1 arity=67
-module clo-bf7f901388acf9b5 clo-bf7f901388acf9b5.wasm sha256:8ae5d5af2b4f71c1526dee0a50d15876f1ee44e7eda956b6eb80144333ad47ac 785 kind=1 cid=clo-bf7f901388acf9b5 capc=0 argc=1 arity=65
-module clo-adb6bbfb3d7e045d clo-adb6bbfb3d7e045d.wasm sha256:dd283e8837e76764d1822efce2d7b3f6ddd8ccd509e69ca25d4a87247ec87531 381 kind=1 cid=clo-adb6bbfb3d7e045d capc=0 argc=1 arity=65
-module clo-db3511646db994de clo-db3511646db994de.wasm sha256:ed59d4fa36d5c2c6c2ce0ab5827bad6c0a04e41ac49fb5c25f77802e15bbbc31 382 kind=1 cid=clo-db3511646db994de capc=0 argc=1 arity=65
-module clo-7fe463db5f1530dd clo-7fe463db5f1530dd.wasm sha256:06195c5106b3d63e211beec3fab8688d8c46f45d3b3a091c56ff88d357995589 635 kind=1 cid=clo-7fe463db5f1530dd capc=0 argc=3 arity=67
-module clo-723e69ab45a3d680 clo-723e69ab45a3d680.wasm sha256:c997a3f6cb3fafc1bdf6302fd0fa535353818c88d341bedb1cab6ff5f852c820 576 kind=1 cid=clo-723e69ab45a3d680 capc=0 argc=1 arity=65
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
+order 1000000
+module fn fn.wasm sha256:d0af7a0bd0be3ca4e3e2a181c7441f5b798bd93302b9e6b77858204144021d73 640 kind=1 arity=66
 leaf fn 0 "eve.atom/MmapAtom--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1739884453"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-leaf clo-8f84d8956e5bfa06 0 "\x02:vs-lay--1739884453"
-leaf clo-8f84d8956e5bfa06 1 "vs.core/rt-slot-ref"
-leaf clo-8f84d8956e5bfa06 2 "\x02:domain-state"
-leaf clo-8f84d8956e5bfa06 3 "vs.core/rt-field"
-leaf clo-8f84d8956e5bfa06 4 "\x02:atom-slot-idx"
-leaf clo-8f84d8956e5bfa06 5 "eve.read-region/*region*"
-leaf clo-8f84d8956e5bfa06 6 "lookup-value"
-leaf clo-8f84d8956e5bfa06 7 "some?"
-leaf clo-8f84d8956e5bfa06 8 "eve.atom/region-deref"
-leaf clo-8f84d8956e5bfa06 9 "eve.guard/*extent*"
-leaf clo-8f84d8956e5bfa06 10 "eve.atom/guard-deref"
-leaf clo-8f84d8956e5bfa06 11 "eve.atom/flat-deref"
-leaf clo-9b7fb59806f33fd1 0 "-deref"
-leaf clo-9b7fb59806f33fd1 1 "get"
-leaf clo-9b7fb59806f33fd1 2 "assoc"
-leaf clo-f13a189c7c933c69 0 "\x02:vs-lay--1739884453"
-leaf clo-f13a189c7c933c69 1 "vs.core/rt-slot-ref"
-leaf clo-f13a189c7c933c69 2 "\x02:domain-state"
-leaf clo-f13a189c7c933c69 3 "vs.core/rt-field"
-leaf clo-3116acca18e9e005 0 "-domain-state"
-leaf clo-3116acca18e9e005 1 "get"
-leaf clo-3116acca18e9e005 2 "assoc"
-leaf clo-333416d61eebb1c2 0 "\x02:vs-lay--1739884453"
-leaf clo-333416d61eebb1c2 1 "vs.core/rt-slot-ref"
-leaf clo-333416d61eebb1c2 2 "\x02:atom-slot-idx"
-leaf clo-333416d61eebb1c2 3 "vs.core/rt-field"
-leaf clo-713a74ef48ef5995 0 "-atom-slot-idx"
-leaf clo-713a74ef48ef5995 1 "get"
-leaf clo-713a74ef48ef5995 2 "assoc"
-leaf clo-7501a76c58223fa5 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
-leaf clo-7501a76c58223fa5 1 "lookup-value"
-leaf clo-7501a76c58223fa5 2 "vs.core/rt-ptab-call1"
-leaf clo-7501a76c58223fa5 3 "#eve/shared-atom {:id "
-leaf clo-7501a76c58223fa5 4 " :idx "
-leaf clo-7501a76c58223fa5 5 "}"
-leaf clo-7501a76c58223fa5 6 "cons"
-leaf clo-7501a76c58223fa5 7 "seq-rest"
-leaf clo-7501a76c58223fa5 8 "vs.interop/java-str"
-leaf clo-7501a76c58223fa5 9 "write"
-leaf clo-7501a76c58223fa5 10 "str"
-leaf clo-7501a76c58223fa5 11 "vs.interop/invoke"
-leaf clo-b91b9fd87e6da225 0 "-pr-writer"
-leaf clo-b91b9fd87e6da225 1 "get"
-leaf clo-b91b9fd87e6da225 2 "assoc"
-leaf clo-bf7f901388acf9b5 0 "\x02:domain-state"
-leaf clo-bf7f901388acf9b5 1 "vs.core/prog-h-raw-get"
-leaf clo-bf7f901388acf9b5 2 "\x02:atom-slot-idx"
-leaf clo-bf7f901388acf9b5 3 "eve.read-region/*region*"
-leaf clo-bf7f901388acf9b5 4 "lookup-value"
-leaf clo-bf7f901388acf9b5 5 "some?"
-leaf clo-bf7f901388acf9b5 6 "eve.atom/region-deref"
-leaf clo-bf7f901388acf9b5 7 "eve.guard/*extent*"
-leaf clo-bf7f901388acf9b5 8 "eve.atom/guard-deref"
-leaf clo-bf7f901388acf9b5 9 "eve.atom/flat-deref"
-leaf clo-adb6bbfb3d7e045d 0 "\x02:domain-state"
-leaf clo-adb6bbfb3d7e045d 1 "vs.core/prog-h-raw-get"
-leaf clo-db3511646db994de 0 "\x02:atom-slot-idx"
-leaf clo-db3511646db994de 1 "vs.core/prog-h-raw-get"
-leaf clo-7fe463db5f1530dd 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
-leaf clo-7fe463db5f1530dd 1 "lookup-value"
-leaf clo-7fe463db5f1530dd 2 "vs.core/rt-ptab-call1"
-leaf clo-7fe463db5f1530dd 3 "#eve/shared-atom {:id "
-leaf clo-7fe463db5f1530dd 4 " :idx "
-leaf clo-7fe463db5f1530dd 5 "}"
-leaf clo-7fe463db5f1530dd 6 "cons"
-leaf clo-7fe463db5f1530dd 7 "seq-rest"
-leaf clo-7fe463db5f1530dd 8 "vs.interop/java-str"
-leaf clo-7fe463db5f1530dd 9 "write"
-leaf clo-7fe463db5f1530dd 10 "str"
-leaf clo-7fe463db5f1530dd 11 "vs.interop/invoke"
-leaf clo-723e69ab45a3d680 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
-leaf clo-723e69ab45a3d680 1 "lookup-value"
-leaf clo-723e69ab45a3d680 2 "vs.core/rt-ptab-call1"
-leaf clo-723e69ab45a3d680 3 "#eve/shared-atom {:id "
-leaf clo-723e69ab45a3d680 4 " :idx "
-leaf clo-723e69ab45a3d680 5 "}"
-leaf clo-723e69ab45a3d680 6 "cons"
-leaf clo-723e69ab45a3d680 7 "seq-rest"
-leaf clo-723e69ab45a3d680 8 "vs.interop/java-str"
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.int32/imul
 source vendor/eve/adapters/int32/vs/src/eve/int32.vs
 span sha256:a8b0fc51937e4c75254b586d77dcadddab94145d297e9e259d99bb50a67df622 118
-module meta meta.wasm sha256:c9acd151a84c8e253748f5ed1a33d226646364e1c823d31c39d030149110ad16 719 kind=0
-module fn fn.wasm sha256:52b5bb694583b9f4da41f62543613989627e0500ba04cbd4b008d37ef0a1fb4b 413 kind=1 arity=66
+module meta meta.wasm sha256:3a14abf609d6d37fe791c9ef510d0f377ac8e5f37f4f7aafa4bb68c692027fe1 797 kind=0
+module fn fn.wasm sha256:f56462f90ce6b58d55fed81dc262977ab489b241dc131234617db0d98ef30a63 538 kind=1 arity=66
 leaf meta 0 "eve.int32/imul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-uint"
 leaf fn 1 "vs.core/num-umul-int"
 leaf fn 2 "vs.core/num-long"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

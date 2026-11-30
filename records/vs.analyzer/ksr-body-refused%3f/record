@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ksr-body-refused?
+source src/vs/analyzer.vs
+span sha256:8feec15ca065ce03135853c2389faacc4978d7f25f4a535f5c8f65b02ed7e60b 372
+module fn fn.wasm sha256:d71b9c5f384ebc44ec90b828171548409d22b6975de58c3016068a4806a02bad 1094 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "reduced"
+leaf fn 3 "vs.analyzer/ksr-form-has-sym?"
+leaf fn 4 "recur"
+leaf fn 5 "ksr$"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

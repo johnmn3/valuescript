@@ -1,0 +1,16 @@
+vs-record 1
+name eve.thread.task/task-names
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:bba68d99c0455769b60767cd6a03edf23764adfd2873c98e07201b5221687059 30
+module value value.wasm sha256:40c853014a9272ccce016309d18bd802daa9bdef0c5ec681e4988658f1524ef5 624 kind=2
+module meta meta.wasm sha256:a67fddbf92b368fb277c3f6ac09733ffd816dcb57a08346cd24ae9241454450f 491 kind=0
+leaf value 0 "eve.thread.task/task-names"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.task/task-names"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

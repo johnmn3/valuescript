@@ -1,0 +1,27 @@
+vs-record 1
+name clo-0563461327f7158e
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
+module clo-0563461327f7158e clo-0563461327f7158e.wasm sha256:5ab003427bea357f24c71a534dbeedfeb9f8ea8316b710a7ca0aaa5acbc2e89c 5007 kind=1 cid=clo-0563461327f7158e capc=3 argc=0 arity=67
+leaf clo-0563461327f7158e 0 "vs.core/prog-h-line-parts"
+leaf clo-0563461327f7158e 1 "clo-4f2cc46d676efaef"
+leaf clo-0563461327f7158e 2 "nth"
+leaf clo-0563461327f7158e 3 "vs.core/num-long"
+leaf clo-0563461327f7158e 4 "vs.core/rt-addr"
+leaf clo-0563461327f7158e 5 "vs.core/rt-lng-bits"
+leaf clo-0563461327f7158e 6 "vs.core/num-add"
+leaf clo-0563461327f7158e 7 "vs.core/num-inc"
+leaf clo-0563461327f7158e 8 "vs.core/num-dec"
+leaf clo-0563461327f7158e 9 "vs.core/bw-view"
+leaf clo-0563461327f7158e 10 "reduced?"
+leaf clo-0563461327f7158e 11 "unreduced"
+leaf clo-0563461327f7158e 12 "vs.core/rt-indexed?"
+leaf clo-0563461327f7158e 13 "vs.core/char-count"
+leaf clo-0563461327f7158e 14 "vs.core/num-sub"
+leaf clo-0563461327f7158e 15 "vs.core/rt-range-parts"
+leaf clo-0563461327f7158e 16 "vs.core/num-mul"
+leaf clo-0563461327f7158e 17 "seq"
+leaf clo-0563461327f7158e 18 "first"
+leaf clo-0563461327f7158e 19 "next"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

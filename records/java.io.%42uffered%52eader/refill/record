@@ -1,0 +1,21 @@
+vs-record 1
+name java.io.BufferedReader/refill
+source src/java/io/BufferedReader.vs
+span sha256:c5ea696f8c10255beea28cfa533201bc92e833f3af61b12dda6b9d2207756b48 391
+order 1000000
+module fn fn.wasm sha256:483c5536372b4d5c80cb8307236bc03f0d321b079971c750b79281cb65ea9609 1070 kind=1 arity=66
+leaf fn 0 "\x02:rt"
+leaf fn 1 "get"
+leaf fn 2 "\x02:in"
+leaf fn 3 "java.io.BufferedReader/-text-chunk"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:tb"
+leaf fn 6 "\x02:tp"
+leaf fn 7 "assoc"
+leaf fn 8 "\x02:cr"
+leaf fn 9 "\x02:lcr"
+leaf fn 10 "reset!"
+leaf fn 11 "count"
+leaf fn 12 "values-equal"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

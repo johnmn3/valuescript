@@ -7,7 +7,7 @@
 ;;
 ;; Run: vs test mm_p2_value_words
 (ns mm-p2-value-words-test
-  (:require [clojure.test :refer [deftest is testing]] [clojure.string] [vs.net.bytes]))
+  (:require [clojure.test :refer [deftest is testing]] [clojure.string] [vs.base.net.bytes]))
 
 (def cmpf (fn [a b] (compare a b)))
 (def rev (fn [a b] (compare b a)))
@@ -131,7 +131,7 @@
         a (apply str (repeat 12000 "a"))                      ;; ASCII
         mixed (str (apply str (repeat 7000 "ab")) "é" (apply str (repeat 3000 "cd")))
         joined (clojure.string/join "," (repeat 3000 "xé"))
-        hex (vs.net.bytes/hex (vs.net.bytes/of-ints (range 6000)))]   ;; a corpus builder (rt-strleaf-done)
+        hex (vs.base.net.bytes/hex (vs.base.net.bytes/of-ints (range 6000)))]   ;; a corpus builder (rt-strleaf-done)
     (doseq [_ [1 2]]
       (is (= 6000 (count u)))
       (is (= (first "é") (nth u 5999)))

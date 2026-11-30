@@ -1,22 +1,22 @@
 == fn
 vs-pos 1 relative
-b0+11 2 4 12 4 32
-b0+47 2 4 3 8 135
-b0+49 2 5 12 5 32
-b0+85 2 4 3 8 135
-b0+87 2 6 16 6 42
-b0+175 2 6 12 6 49
-b0+183 2 4 3 8 135
-b0+185 2 7 17 7 43
-b0+273 2 7 13 7 50
-b0+281 2 4 3 8 135
-b0+283 2 8 28 8 58
-b0+373 2 8 73 8 99 vs.wasm.backend/d-emit-as
-b0+489 2 -1 44 -1 54 vs.wasm.backend/cx-mb
-b0+504 2 8 73 8 99 vs.wasm.backend/d-emit-as
-b0+505 2 8 59 8 100
-b0+509 2 8 111 8 126
-b0+515 2 8 101 8 127 vs.wasm.backend/int-form
-b0+1024 2 8 14 8 128
-b0+1028 2 8 5 8 134
-b0+1037 0 0 0 0 0
+b0+11 2 4 12 4 32 vs.jit-wasm/call-arg
+b0+56 2 4 3 8 135
+b0+58 2 5 12 5 32 vs.jit-wasm/call-arg
+b0+103 2 4 3 8 135
+b0+105 2 6 16 6 42
+b0+193 2 6 12 6 49
+b0+201 2 4 3 8 135
+b0+203 2 7 17 7 43
+b0+291 2 7 13 7 50
+b0+299 2 4 3 8 135
+b0+301 2 8 28 8 58
+b0+391 2 8 14 8 128 vs.compiler-utils/dsl-list3
+b0+393 2 8 73 8 99 vs.wasm.backend/d-emit-as
+b0+529 2 8 59 8 100 vs.compiler-utils/pair-form
+b0+541 2 8 14 8 128 vs.compiler-utils/dsl-list3
+b0+543 2 8 111 8 126
+b0+549 2 8 101 8 127 vs.wasm.backend/int-form
+b0+1062 2 8 14 8 128 vs.compiler-utils/dsl-list3
+b0+1074 2 8 5 8 134 vs.compiler-utils/pair
+b0+1087 0 0 0 0 0

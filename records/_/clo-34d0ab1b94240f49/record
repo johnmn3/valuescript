@@ -1,0 +1,12 @@
+vs-record 1
+name clo-34d0ab1b94240f49
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:5554733341c6de4083067f5f872191edc0fbca2682d8f68a0a80a7a9ce23a4e7 446
+module clo-34d0ab1b94240f49 clo-34d0ab1b94240f49.wasm sha256:e5fb1db7e02b5e5804d81e23d0c378071492fcbb7ea67111030f7da619519024 890 kind=1 cid=clo-34d0ab1b94240f49 capc=3 argc=1 arity=68
+leaf clo-34d0ab1b94240f49 0 "deref"
+leaf clo-34d0ab1b94240f49 1 "vs.core/num-add"
+leaf clo-34d0ab1b94240f49 2 "vs.core/num-min"
+leaf clo-34d0ab1b94240f49 3 "reset!"
+leaf clo-34d0ab1b94240f49 4 "subvec"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/OP_RESIDENT
+source src/vs/base/region.vs
+span sha256:906b9a32736990dde72778a1c9cf614c71d53b6296e9327f6072978a1c70d75b 29
+module value value.wasm sha256:7174699ea3a44e080c421c0e5c478829baa4a5ce569c14a090fbe7fe4174ba64 464 kind=2
+leaf value 0 "vs.base.region/OP_RESIDENT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

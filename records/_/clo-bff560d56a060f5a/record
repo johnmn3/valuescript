@@ -1,0 +1,16 @@
+vs-record 1
+name clo-bff560d56a060f5a
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:48446f6337abf258f2556ce7fcb139ff4250726fd7c2da47235326e18b8a7c9f 942
+module clo-bff560d56a060f5a clo-bff560d56a060f5a.wasm sha256:fa33bdbdf253547ea53b3287e5a84ab7d09ead43fb8aa76713eaa0cd338161da 1460 kind=1 cid=clo-bff560d56a060f5a capc=2 argc=1 arity=67
+leaf clo-bff560d56a060f5a 0 "alength"
+leaf clo-bff560d56a060f5a 1 "vs.core/num-lt"
+leaf clo-bff560d56a060f5a 2 "aget"
+leaf clo-bff560d56a060f5a 3 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
+leaf clo-bff560d56a060f5a 4 "lookup-value"
+leaf clo-bff560d56a060f5a 5 ".desc-count"
+leaf clo-bff560d56a060f5a 6 "str"
+leaf clo-bff560d56a060f5a 7 ".desc-flags"
+leaf clo-bff560d56a060f5a 8 ".desc-pointer"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

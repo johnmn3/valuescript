@@ -45,7 +45,7 @@ STRING_LEAF_CID = bytes.fromhex("329d9c9b9a999897aaaaaaaaaaaaaaaa")
 
 
 def value_blob(data):
-    """a byte string's wire form as a VALUE blob (vs.net.walk/string-blob; eve's doc/network-atoms/WIRE.md §7): the
+    """a byte string's wire form as a VALUE blob (vs.base.net.walk/string-blob; eve's doc/network-atoms/WIRE.md §7): the
     kernel's canonical STRING_LEAF bytes [CID 16][len u32 LE][0 u32][bytes] — what the kernel adopts, under its SHA-256"""
     import struct
     return STRING_LEAF_CID + struct.pack("<II", len(data), 0) + data

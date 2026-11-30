@@ -1,0 +1,13 @@
+vs-record 1
+name clo-c8472ddb9cd33509
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:c8b8a8d46964ee3814ffd093291edf3e05887bcbc2748d414c9b04ec9c516a8a 1597
+module clo-c8472ddb9cd33509 clo-c8472ddb9cd33509.wasm sha256:b9a15c498d44d7964f45d50451cc572352c60760fdb09c449b3f3e2cd1d2d98e 577 kind=1 cid=clo-c8472ddb9cd33509 capc=1 argc=1 arity=66
+leaf clo-c8472ddb9cd33509 0 "\x01defmacro"
+leaf clo-c8472ddb9cd33509 1 "\x01&"
+leaf clo-c8472ddb9cd33509 2 "\x01args"
+leaf clo-c8472ddb9cd33509 3 "\x01cons"
+leaf clo-c8472ddb9cd33509 4 "\x01quote"
+leaf clo-c8472ddb9cd33509 5 "list"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

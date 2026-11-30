@@ -10,7 +10,7 @@ compare-and-set!
 concat
 conj
 deref
-eve.deftype-proto.alloc/desc-of
+eve.deftype-proto.alloc/desc-row
 eve.host/volatile!
 eve.host/vswap!
 eve.tally/CDEAD

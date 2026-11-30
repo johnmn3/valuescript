@@ -1,0 +1,41 @@
+vs-record 1
+name eve.crc32/crc32-portable
+source vendor/eve/src/eve/crc32.cljc
+span sha256:7ba8368767ab292b0cb2d00c6bdb35b2c7d5df0ade99b12f9c0ce2c39fbdfffb 433
+module meta meta.wasm sha256:3c98b18994203c413f46d8eeb9974240b74d09f059303a1866e64a586cc89efb 992 kind=0
+module fn fn.wasm sha256:7b2dae90934e0013ea07e865d0cc974ac7e41156160e382600cb94047cfe4486 3035 kind=1 arity=67
+leaf meta 0 "eve.crc32/crc32-portable"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crc32"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01crc32-portable"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "CRC-32 of byte array B from OFF for LEN bytes, by the table walk every host\x0a   can run. A signed i32."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01off"
+leaf meta 17 "\x01len"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "eve.crc32/table"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "aget"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "vs.core/num-lt"
+inline eve.int32/i32
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

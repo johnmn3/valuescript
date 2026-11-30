@@ -2,17 +2,17 @@ vs-record 1
 name eve.core/IStack--vs-t--peek
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
-order 4
-module value value.wasm sha256:dd02515800607e6ab3bc195d2dbfdcbc72cb41e042e823f87043dc7e90ca8230 410 kind=2
-module meta meta.wasm sha256:ba884de5ba12134656423810dd62b882c2c4b14f32e76500c1e09a9ead58e4c9 414 kind=0
-module meta.1 meta.1.wasm sha256:f7789c98b75eec2b1ab2775da35a64db09021df7357c1c41f6d401c02acd5f30 487 kind=0
-module meta.2 meta.2.wasm sha256:9f3009859f90e2239ebe1f638a50ff952de07841b9b1154b56391809acdcd8b2 450 kind=0
-module meta.3 meta.3.wasm sha256:eafc50ad04d9f938a63704075f67ca66d25e43be8be2d385cb52fd1bf03e895e 627 kind=0
-module value.1 value.1.wasm sha256:8640be1efb71d4f202c91496d333befa87cfd2b640ca9bb726edd5fca9a5426b 409 kind=2 fname=eve.core%2f%49%53tack--vs-t--pop
-module meta.4 meta.4.wasm sha256:cadc58c027ffa83f07bd8f5e77248bc9968ef211cb4417d3b50e8f1cc08b2c35 413 kind=0
-module meta.5 meta.5.wasm sha256:9db9ad4eb1d666816ee148778180d8641b20115f81cb1eb9dd936296cf0c2a59 486 kind=0
-module meta.6 meta.6.wasm sha256:c8dc9e28cbdd4ab4e9d300c4be27725968d07ba692986219b7dddd3ca2de1651 448 kind=0
-module meta.7 meta.7.wasm sha256:d31246862135e138eb406db34feba2131ee39d7b19995e61e77825d6a22cfc26 625 kind=0
+order 1
+module value value.wasm sha256:16de33a1afc6f863a11a7b3db301f622f8b135c5c1e67126bf3039326b14c46d 488 kind=2
+module meta meta.wasm sha256:885d1e4394a8226630091dd51b55c6e393948b008c69defce9b5582d5d51c52a 492 kind=0
+module meta.1 meta.1.wasm sha256:fed5d04969ed9d92fe110c67f525a8432a1ab2440924ce287a66ad91455fff64 589 kind=0
+module meta.2 meta.2.wasm sha256:782d483242da5f881e94c439e0ed919ea3ed77e216f37b56e34b3cbba7c93124 528 kind=0
+module meta.3 meta.3.wasm sha256:47aa9ca032f9e10fdb5d7c0618d0a62a330046dced5eaf2fd240eb9dac01b46b 706 kind=0
+module value.1 value.1.wasm sha256:2e8b9a9a5e6b82b1e7e25fb1ae61be5acbe70769df9f5347fd151af2a17c38fa 487 kind=2 fname=eve.core%2f%49%53tack--vs-t--pop
+module meta.4 meta.4.wasm sha256:4243eb9c84b52bb51f3720a2fbc0507e658bfa77e5424e1c31799ec11a1ac66b 491 kind=0
+module meta.5 meta.5.wasm sha256:dc807e9301d45695c9970f3fe88c7645c94b38a15561837e302d749e59bcbc26 588 kind=0
+module meta.6 meta.6.wasm sha256:aa9674c338d30138753c798bc2986b6980575740814cae0c6c94c33a5b4850d2 526 kind=0
+module meta.7 meta.7.wasm sha256:fd1967a58140f5f6842d0d29cd7460a34f2b43abf73e88f57fb34b7f35e9bea5 704 kind=0
 leaf value 0 "eve.core/IStack--vs-t--peek"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -69,5 +69,5 @@ leaf meta.7 9 "\x01this"
 leaf meta.7 10 "list"
 leaf meta.7 11 "merge"
 leaf meta.7 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

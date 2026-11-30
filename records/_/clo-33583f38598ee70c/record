@@ -2,24 +2,25 @@ vs-record 1
 name clo-33583f38598ee70c
 source vendor/eve/src/eve/set.cljc
 span sha256:8a774ce8e09a6d19b2308becdb3806ba85d32ef7d310b0e1e28b75768bcd6ea9 9830
-order 1011184
-module clo-33583f38598ee70c clo-33583f38598ee70c.wasm sha256:d5f956e6eafb34db9061a35d149c6dae74e8962e73612eb90bf8846b6c0d3d0f 7273 kind=1 cid=clo-33583f38598ee70c capc=2 argc=2 arity=68
+module clo-33583f38598ee70c clo-33583f38598ee70c.wasm sha256:d67fe495fe4ffc2cae24a541337f741669cfd9dc992cc9e72adaffa827cb1698 7527 kind=1 cid=clo-33583f38598ee70c capc=2 argc=2 arity=68
 leaf clo-33583f38598ee70c 0 "alength"
 leaf clo-33583f38598ee70c 1 "number?"
 leaf clo-33583f38598ee70c 2 "vs.core/rt-lng-bits"
 leaf clo-33583f38598ee70c 3 "vs.core/num-mul"
 leaf clo-33583f38598ee70c 4 "vs.core/num-add"
-leaf clo-33583f38598ee70c 5 "vs.core/num-bnot"
-leaf clo-33583f38598ee70c 6 "vs.core/num-uint"
-leaf clo-33583f38598ee70c 7 "mmap/store-i32!"
-leaf clo-33583f38598ee70c 8 "mmap/i32!"
-leaf clo-33583f38598ee70c 9 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf clo-33583f38598ee70c 10 "vs.core/num-pos?"
+leaf clo-33583f38598ee70c 5 "vs.core/num-uint"
+leaf clo-33583f38598ee70c 6 "mmap/store-i32!"
+leaf clo-33583f38598ee70c 7 "mmap/i32!"
+leaf clo-33583f38598ee70c 8 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-33583f38598ee70c 9 "vs.core/num-pos?"
+leaf clo-33583f38598ee70c 10 "vs.core/rt-scope-open-mark"
 leaf clo-33583f38598ee70c 11 "vs.core/num-lt"
-leaf clo-33583f38598ee70c 12 "aget"
-leaf clo-33583f38598ee70c 13 "mmap/u8!"
-leaf clo-33583f38598ee70c 14 "vs.core/num-inc"
-leaf clo-33583f38598ee70c 15 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf clo-33583f38598ee70c 16 "mmap/i32"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+leaf clo-33583f38598ee70c 12 "vs.core/num-double"
+leaf clo-33583f38598ee70c 13 "aget"
+leaf clo-33583f38598ee70c 14 "vs.core/num-bnot"
+leaf clo-33583f38598ee70c 15 "vs.core/num-inc"
+leaf clo-33583f38598ee70c 16 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-33583f38598ee70c 17 "mmap/i32"
+leaf clo-33583f38598ee70c 18 "mmap/u8!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

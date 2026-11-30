@@ -1,0 +1,39 @@
+vs-record 1
+name java.io.Reader/-read
+source src/java/io/Reader.vs
+span sha256:206800cd3266c2d151718f6843f58c61190fc2560780ec8efbd1140c3073959d 360
+order 1000000
+module fn fn.wasm sha256:6847e15bbb75f23b3261b397b3b8f2b6efed03b74ddb98047e29ef43862605ed 650 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:d4cd0d323436ce7531eb19b106ae87b0338192305521b7d597d84a19d5738775 508 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:f92938a6c30432d74888a3211c0fac4ac019e20e2963a1df859de5a5148cd9c9 2119 kind=1 arity=68
+leaf fn 0 "-readChars"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "first"
+leaf fn.1 0 "read"
+leaf fn.1 1 "count"
+leaf fn.1 2 "vs.interop/invoke"
+leaf fn.2 0 "count"
+leaf fn.2 1 "less-than"
+leaf fn.2 2 "greater-than"
+leaf fn.2 3 "Range ["
+leaf fn.2 4 ", "
+leaf fn.2 5 " + "
+leaf fn.2 6 ") out of bounds for length "
+leaf fn.2 7 "str"
+leaf fn.2 8 "\x02:vs-type"
+leaf fn.2 9 "java.lang.IndexOutOfBoundsException"
+leaf fn.2 10 "\x02:message"
+leaf fn.2 11 "\x02:cause"
+leaf fn.2 12 "vs.core/rt-kvmap-own"
+leaf fn.2 13 "throw-error"
+leaf fn.2 14 "values-equal"
+leaf fn.2 15 "-readChars"
+leaf fn.2 16 "vs.interop/invoke"
+leaf fn.2 17 "vector?"
+leaf fn.2 18 "java.lang.UnsupportedOperationException"
+leaf fn.2 19 "a vector is not a mutable char array"
+leaf fn.2 20 "nth"
+leaf fn.2 21 "char"
+leaf fn.2 22 "aset"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

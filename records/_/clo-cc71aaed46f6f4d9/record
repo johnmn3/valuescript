@@ -1,0 +1,15 @@
+vs-record 1
+name clo-cc71aaed46f6f4d9
+source vendor/eve/src/eve/read_region.cljc
+span sha256:d2065445efeb4d69736bfe269e685c3861f24ee3dd3a004d5ed42a6b53949a54 493
+module clo-cc71aaed46f6f4d9 clo-cc71aaed46f6f4d9.wasm sha256:3f596ada63e0308114dfb2ac39ed6c01332bcb6a949fcc29bf3112e6bb92c4a2 784 kind=1 cid=clo-cc71aaed46f6f4d9 capc=1 argc=0 arity=65
+leaf clo-cc71aaed46f6f4d9 0 "\x02:held"
+leaf clo-cc71aaed46f6f4d9 1 "get"
+leaf clo-cc71aaed46f6f4d9 2 "deref"
+leaf clo-cc71aaed46f6f4d9 3 "rseq"
+leaf clo-cc71aaed46f6f4d9 4 "seq"
+leaf clo-cc71aaed46f6f4d9 5 "first"
+leaf clo-cc71aaed46f6f4d9 6 "nth"
+leaf clo-cc71aaed46f6f4d9 7 "next"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

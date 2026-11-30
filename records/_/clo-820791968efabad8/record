@@ -1,0 +1,17 @@
+vs-record 1
+name clo-820791968efabad8
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
+module clo-820791968efabad8 clo-820791968efabad8.wasm sha256:41206c5161a462c41b450c41709a709b2b7ef09dbfefab8f8928cc69a128f096 834 kind=1 cid=clo-820791968efabad8 capc=0 argc=1 arity=65
+leaf clo-820791968efabad8 0 "seq?"
+leaf clo-820791968efabad8 1 "seq-to-map-for-destructuring"
+leaf clo-820791968efabad8 2 "\x02:protocol"
+leaf clo-820791968efabad8 3 "get"
+leaf clo-820791968efabad8 4 "\x02:methods"
+leaf clo-820791968efabad8 5 "\x01Object"
+leaf clo-820791968efabad8 6 "\x01java.lang.Object"
+leaf clo-820791968efabad8 7 "vs.core/rt-setof-own"
+leaf clo-820791968efabad8 8 "contains?"
+leaf clo-820791968efabad8 9 "empty?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/get-schema
 source vendor/eve/src/eve/obj.cljc
 span sha256:685b5a802daf31aa835e0df028a24506b0e97f583adf39806bae120ea6ba7ccf 224
-module meta meta.wasm sha256:5f1812365440fb1eb1b2281971682dadb52f9842145d526f352a7b808dc51291 641 kind=0
-module fn fn.wasm sha256:a51ed2a613171e2747676dc8daab45744cd9996391df613d974e44bef69d4f76 789 kind=1 arity=65
+module meta meta.wasm sha256:c40ed92b94bdcb0aac8c37142a4cbf37c8b222f43652f5b49c452f5ebb0971fa 720 kind=0
+module fn fn.wasm sha256:e12e4e7d950b0d602dfa91c44a036786b8f238a1769e209e6326193fa5471483 887 kind=1 arity=65
 leaf meta 0 "eve.obj/get-schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 7 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 inline eve.obj.impl/-obj-array-parts
 inline eve.obj.impl/-obj-parts
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

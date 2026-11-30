@@ -1,0 +1,21 @@
+vs-record 1
+name java.io.Reader/-check-range
+source src/java/io/Reader.vs
+span sha256:9b1940dfd6ca3f365d60f1bd6dd4a71d7896c0334a976cfb52b8f889375bbf02 340
+order 1000000
+module fn fn.wasm sha256:ef692aff5a5e8ebd21071e477db806524ddee1417709efab9422b4316a4bb007 1227 kind=1 arity=67
+leaf fn 0 "less-than"
+leaf fn 1 "greater-than"
+leaf fn 2 "Range ["
+leaf fn 3 ", "
+leaf fn 4 " + "
+leaf fn 5 ") out of bounds for length "
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IndexOutOfBoundsException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -28,13 +28,18 @@
               (i/new-object "java.io.BufferedInputStream"
                             {:st (atom {:in in :buf "" :pos 0 :mk -1 :lim 0 :size size :closed false})})))
    :methods {"-readBytes"    (fn [this n]
-                               (let [s (open-state this)
-                                     s (if (>= (get s :pos) (count (get s :buf))) (fill s) s)]
+                               (let [s (open-state this)]
+                                 ;; the JDK's read1 bypass: a read of at least the buffer's size, unmarked, with the
+                                 ;; buffer used up, reads the wrapped stream directly (fast-lines: a FileInputStream's
+                                 ;; 64 KB chunk reaches InputStreamReader whole, so its all-ASCII test can answer)
+                                 (if (and (>= (get s :pos) (count (get s :buf))) (>= n (get s :size)) (< (get s :mk) 0))
+                                   (is/-read-bytes (get s :in) n)
+                               (let [s (if (>= (get s :pos) (count (get s :buf))) (fill s) s)]
                                  (if (or (nil? s) (>= (get s :pos) (count (get s :buf))))
                                    nil
                                    (let [e (min (count (get s :buf)) (+ (get s :pos) n))]
                                      (reset! (is/-st this) (assoc s :pos e))
-                                     (subs (get s :buf) (get s :pos) e)))))
+                                     (subs (get s :buf) (get s :pos) e)))))))
              "-available"    (fn [this] (let [s (open-state this)]
                                           (+ (- (count (get s :buf)) (get s :pos)) (i/invoke (get s :in) "available"))))
              "markSupported" (fn [this] true)

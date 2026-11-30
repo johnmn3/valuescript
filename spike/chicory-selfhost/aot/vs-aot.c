@@ -164,6 +164,48 @@ static const char *aot_dir(void) {
   return v && *v ? v : VS_AOT_DIR;
 }
 
+/* ---- THE DIGEST KEPT: a file's sha256 kept across launches by its stat signature ----
+ * <cache>/.sha/<the path, '/' as '%'> holds `<dev>:<ino>:<size>:<mtime-ns> <hex>`; reused while the file's stat is the
+ * same (the front's run cache's rule, vs.main build.vs file-sha), written only when the stat held across the read, through
+ * a temporary file and a rename. Used where a LAUNCH keys its object (the module, its names, the toolchain id's inputs);
+ * the build paths hash as before. MEASURED before (2026-11-25, 4-core box, CP20 tip): `vs --version` warm 0.26 s, of which
+ * vs-aot hashed the 5.9 MB front, its names and the toolchain's inputs on every launch (strace: ~0.2 s between vs-aot's
+ * open of the front and its exec of vs-load, under strace). */
+static int sha_kept(const char *path, char out[65]) {
+  struct stat st, st2;
+  char cache[4096], kf[8400], esc[4096], sig[128], line[256], tmp[8500];
+  size_t i, j = 0;
+  if (stat(path, &st) != 0) return sha_file(path, out);
+  for (i = 0; path[i] && j + 1 < sizeof esc; i++) esc[j++] = path[i] == '/' ? '%' : path[i];
+  esc[j] = 0;
+  cache_dir(cache, sizeof cache);
+  snprintf(kf, sizeof kf, "%s/.sha/%s", cache, esc);
+  snprintf(sig, sizeof sig, "%llu:%llu:%llu:%lld%09ld", (unsigned long long) st.st_dev, (unsigned long long) st.st_ino,
+           (unsigned long long) st.st_size, (long long) st.st_mtim.tv_sec, (long) st.st_mtim.tv_nsec);
+  FILE *f = fopen(kf, "r");
+  if (f) {
+    size_t sl = strlen(sig);
+    int hit = fgets(line, sizeof line, f) && !strncmp(line, sig, sl) && line[sl] == ' ' && strlen(line + sl + 1) >= 64;
+    fclose(f);
+    if (hit) { memcpy(out, line + sl + 1, 64); out[64] = 0; return 1; }
+  }
+  if (!sha_file(path, out)) return 0;
+  if (stat(path, &st2) == 0 && st2.st_ino == st.st_ino && st2.st_size == st.st_size &&
+      st2.st_mtim.tv_sec == st.st_mtim.tv_sec && st2.st_mtim.tv_nsec == st.st_mtim.tv_nsec) {
+    char dir[4200];
+    snprintf(dir, sizeof dir, "%s/.sha", cache);
+    mkdirs(dir);
+    snprintf(tmp, sizeof tmp, "%s.%ld", kf, (long) getpid());
+    FILE *w = fopen(tmp, "w");
+    if (w) {
+      int ok = fprintf(w, "%s %s\n", sig, out) > 0;
+      if (fclose(w) != 0) ok = 0;
+      if (!ok || rename(tmp, kf) != 0) remove(tmp);
+    }
+  }
+  return 1;
+}
+
 /* ---- processes, by argv (no shell) ---- */
 /* spawn argv[0] (found on PATH), its stdout and stderr appended to `log` (0: inherited); without_java_opts drops
  * JAVA_TOOL_OPTIONS and _JAVA_OPTIONS from its environment (the JVM prints them, and they are no input of the C) */
@@ -233,9 +275,9 @@ static void toolchain_id(char out[65]) {
   snprintf(modc, sizeof modc, "%s/../emit-c/spike/modc/ModC.java", aot_dir());
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
   encoding_patch(enc, sizeof enc);
-  if (!sha_file(modc, a)) die(64, "toolchain: the emitter's source", modc);
-  if (!sha_file(hdr, b)) die(64, "toolchain: the ABI header", hdr);
-  if (!sha_file(enc, e)) die(64, "toolchain: the Endive patch", enc);
+  if (!sha_kept(modc, a)) die(64, "toolchain: the emitter's source", modc);
+  if (!sha_kept(hdr, b)) die(64, "toolchain: the ABI header", hdr);
+  if (!sha_kept(enc, e)) die(64, "toolchain: the Endive patch", enc);
   pin_of(pin);
   snprintf(line, sizeof line, "emit-c %s\nvsmod.h %s\nendive-encoding %s\njar %s\nsplit %s\n", a, b, e, pin, SPLIT);
   sha_str(line, out);
@@ -404,10 +446,10 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     FILE *f;
     snprintf(build, sizeof build, "%s/BUILD", cdir);
     f = fopen(build, "w");
-    sha_file(wasm, wasmhex);
+    sha_kept(wasm, wasmhex);
     if (f) {
       char nhex[65] = "-";
-      if (names) sha_file(names, nhex);
+      if (names) sha_kept(names, nhex);
       fprintf(f, "toolchain %s\nmodule %s\nnames %s\nsplit %s\nbuilt in %.0f ms\n", tid, wasmhex, nhex, SPLIT, now_ms() - t0);
       fclose(f);
     }
@@ -469,11 +511,11 @@ static void translator_id(char out[65], char ***srcs, int *nsrc) {
   sha_init(&s);
   for (int i = 0; i < *nsrc; i++) {
     const char *b = strrchr((*srcs)[i], '/');
-    if (!sha_file((*srcs)[i], h)) die(64, "translator: a source", (*srcs)[i]);
+    if (!sha_kept((*srcs)[i], h)) die(64, "translator: a source", (*srcs)[i]);
     snprintf(line, sizeof line, "%s %s\n", b ? b + 1 : (*srcs)[i], h);
     sha_update(&s, line, strlen(line));
   }
-  if (!sha_file(enc, h)) die(64, "translator: the Endive patch", enc);
+  if (!sha_kept(enc, h)) die(64, "translator: the Endive patch", enc);
   pin_of(pin);
   snprintf(line, sizeof line, "endive-encoding %s\njar %s\n", h, pin);
   sha_update(&s, line, strlen(line));
@@ -485,7 +527,7 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   char **srcs = 0;
   int nsrc = 0;
   double t0 = now_ms();
-  if (!sha_file(wasm, mhex)) die(66, "module", wasm);
+  if (!sha_kept(wasm, mhex)) die(66, "module", wasm);
   translator_id(tid, &srcs, &nsrc);
   snprintf(line, sizeof line, "translator:%s\nmodule:%s\n", tid, mhex);
   sha_str(line, key);
@@ -720,15 +762,76 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
 
 /* ---- the native object of a module: tiers 3 and 2 as needed; its path in `obj`. With `build` 0 nothing is built:
  * the answer is whether tier 1 stands (1) or not (0) — `--built`, the run engine's question (vs.main.build) ---- */
+/* ---- content-keyed prebuilt object store (VS_AOT_STORE: comma/semicolon-separated dirs or http(s):// URLs, plus
+ * <aot>/prebuilt if present): fetches <store>/<key>/<HOST>.<recipe8>/module.so into `obj` before building ---- */
+static int fetch_one_store(const char *store, const char *key, const char *rhex, const char *hostdir, const char *obj) {
+  char base[4096], rel[160], part[4600];
+  size_t len = strlen(store);
+  if (!len || len >= sizeof base) return 0;
+  memcpy(base, store, len + 1);
+  while (len > 1 && base[len - 1] == '/') base[--len] = 0;
+  snprintf(rel, sizeof rel, "%s/" HOST ".%.8s/module.so", key, rhex);
+  snprintf(part, sizeof part, "%s.part.%ld", obj, (long) getpid());
+  if (!strncmp(base, "http://", 7) || !strncmp(base, "https://", 8)) {
+    char url[4600], log[4600];
+    mkdirs(hostdir);
+    snprintf(url, sizeof url, "%s/%s", base, rel);
+    snprintf(log, sizeof log, "%s/fetch.log", hostdir);
+    char *argv[] = {"curl", "-fsSL", "-o", part, url, 0};
+    if (run(argv, log, 0) && exists(part)) {
+      chmod(part, 0755);
+      if (rename(part, obj) == 0 || exists(obj)) { remove(part); remove(log); return 1; }
+    }
+    remove(part);
+    return 0;
+  } else {
+    char src[4600];
+    snprintf(src, sizeof src, "%s/%s", base, rel);
+    if (!strcmp(src, obj) || !exists(src)) return 0;
+    mkdirs(hostdir);
+    if (copy_file(src, part)) {
+      chmod(part, 0755);
+      if (rename(part, obj) == 0 || exists(obj)) { remove(part); return 1; }
+    }
+    remove(part);
+    return 0;
+  }
+}
+static int fetch_from_store(const char *key, const char *rhex, const char *hostdir, const char *obj) {
+  const char *env = getenv("VS_AOT_STORE");
+  char prebuilt[4300];
+  if (env && *env) {
+    const char *p = env;
+    while (*p) {
+      while (*p == ',' || *p == ';' || *p == ' ' || *p == '\t') p++;
+      if (!*p) break;
+      const char *q = p;
+      while (*q && *q != ',' && *q != ';' && *q != ' ' && *q != '\t') {
+        if (*q == ':' && !(q[1] == '/' && q[2] == '/')) break;
+        q++;
+      }
+      if (q > p && (size_t) (q - p) < 4096) {
+        char item[4096];
+        memcpy(item, p, (size_t) (q - p));
+        item[q - p] = 0;
+        if (fetch_one_store(item, key, rhex, hostdir, obj)) return 1;
+      }
+      p = (*q == ':' || *q == ',' || *q == ';' || *q == ' ' || *q == '\t') ? q + 1 : q;
+    }
+  }
+  snprintf(prebuilt, sizeof prebuilt, "%s/prebuilt", aot_dir());
+  if (exists(prebuilt) && fetch_one_store(prebuilt, key, rhex, hostdir, obj)) return 1;
+  return 0;
+}
 static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512],
        names[4200], nhex[65], objcache[4300];
   size_t wl = strlen(wasm);
   int named = 0;
-  if (!sha_file(wasm, mhex)) die(66, "module", wasm);
+  if (!sha_kept(wasm, mhex)) die(66, "module", wasm);
   if (wl > 5 && wl < sizeof names && !strcmp(wasm + wl - 5, ".wasm")) { /* the link's names file beside the module */
     snprintf(names, sizeof names, "%.*s.names", (int) (wl - 5), wasm);
-    named = exists(names) && sha_file(names, nhex);
+    named = exists(names) && sha_kept(names, nhex);
   }
   toolchain_id(tid);
   if (named) snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\nnames:%s\n", tid, mhex, nhex);
@@ -742,6 +845,10 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   snprintf(obj, objn, "%s/module.so", hostdir);
   if (exists(obj)) return 1;
   if (!build) return 0;
+  if (fetch_from_store(key, rhex, hostdir, obj)) {
+    fprintf(stderr, "vs-aot: fetched module %.12s (key %.12s) from store\n", mhex, key);
+    return 1;
+  }
   if (!exists(built)) {
     char failed[4400];
     const char *retry = getenv("VS_AOT_RETRY");

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-lookup-value-name?
+source src/vs/jit_wasm.vs
+span sha256:f2a9624a01a00c17a6f54bed2267bb9f9fc0f2d43bfc0e23e152bfefda54ee4a 253
+module fn fn.wasm sha256:312b3ae214c6eb2bc3d649d8bf23c77468808fa54e5f2a2022998919061f2648 875 kind=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "nth"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

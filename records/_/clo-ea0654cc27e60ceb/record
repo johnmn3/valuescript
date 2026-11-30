@@ -2,14 +2,27 @@ vs-record 1
 name clo-ea0654cc27e60ceb
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9948cc33ea5c17c7c00d615fba67d28c05885c88a1ca74f87f87d0eaa8f1eb00 509
-order 1011002
-module clo-ea0654cc27e60ceb clo-ea0654cc27e60ceb.wasm sha256:99ba06578e4569d84c2778fa388691d250c62674798e7433f929926947a258a4 399 kind=1 cid=clo-ea0654cc27e60ceb capc=2 argc=0 arity=66
-module clo-ea0654cc27e60ceb.1 clo-ea0654cc27e60ceb.1.wasm sha256:99ba06578e4569d84c2778fa388691d250c62674798e7433f929926947a258a4 399 kind=1 cid=clo-ea0654cc27e60ceb capc=2 argc=0 arity=66
+module clo-ea0654cc27e60ceb clo-ea0654cc27e60ceb.wasm sha256:0b8bbfca318cb642a0a4096455c22224b9e1fdd4fa4e9c1a4dfd9ef73e67e330 3068 kind=1 cid=clo-ea0654cc27e60ceb capc=2 argc=0 arity=66
 leaf clo-ea0654cc27e60ceb 0 "vs.core/char-count"
-leaf clo-ea0654cc27e60ceb 1 "wVarint"
-leaf clo-ea0654cc27e60ceb 2 "vs.interop/invoke"
-leaf clo-ea0654cc27e60ceb.1 0 "vs.core/char-count"
-leaf clo-ea0654cc27e60ceb.1 1 "wVarint"
-leaf clo-ea0654cc27e60ceb.1 2 "vs.interop/invoke"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf clo-ea0654cc27e60ceb 1 "\x02:p"
+leaf clo-ea0654cc27e60ceb 2 "get"
+leaf clo-ea0654cc27e60ceb 3 "deref"
+leaf clo-ea0654cc27e60ceb 4 "vs.core/num-inc"
+leaf clo-ea0654cc27e60ceb 5 "\x02:b"
+leaf clo-ea0654cc27e60ceb 6 "alength"
+leaf clo-ea0654cc27e60ceb 7 "vs.core/num-gt"
+leaf clo-ea0654cc27e60ceb 8 "vs.core/num-mul"
+leaf clo-ea0654cc27e60ceb 9 "vs.core/num-max"
+leaf clo-ea0654cc27e60ceb 10 "byte-array"
+leaf clo-ea0654cc27e60ceb 11 "vs.core/rt-scope-open-mark"
+leaf clo-ea0654cc27e60ceb 12 "vs.core/rt-lng-bits"
+leaf clo-ea0654cc27e60ceb 13 "vs.core/num-lt"
+leaf clo-ea0654cc27e60ceb 14 "vs.core/num-add"
+leaf clo-ea0654cc27e60ceb 15 "vs.core/num-double"
+leaf clo-ea0654cc27e60ceb 16 "aget"
+leaf clo-ea0654cc27e60ceb 17 "aset"
+leaf clo-ea0654cc27e60ceb 18 "vs.core/rt-drop-own"
+leaf clo-ea0654cc27e60ceb 19 "reset!"
+leaf clo-ea0654cc27e60ceb 20 "vs.core/num-ubyte"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

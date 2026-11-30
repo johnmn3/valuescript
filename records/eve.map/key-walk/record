@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/key-walk
 source vendor/eve/src/eve/map.cljc
 span sha256:d874236d06e1d6ddec673bae1c6f11c7c92c622b39f79b00dadc68ed773c2bbf 168
-module meta meta.wasm sha256:344d480ea3c65158d648004b1d7b397965bdd7d9fac7540c4d9bb34ef1ba7042 778 kind=0
-module fn fn.wasm sha256:88d925242335d3d71e197e0110ef1249ce1bcdc4b5614628944b9b3ea2885ac2 446 kind=1 arity=65
+module meta meta.wasm sha256:cee357de99c3658f83f73252ecdc0a9f59a7249bf95c48e2b5fa60cc73ca36f9 856 kind=0
+module fn fn.wasm sha256:7bd402aa908d5091bd016e14c1258284816c63ed328c24b2dced2bca8d8ae508 568 kind=1 arity=65
 leaf meta 0 "eve.map/key-walk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf fn 0 "eve.codec/value->eve-bytes"
 leaf fn 1 "identity"
 leaf fn 2 "clo-436a8a78b249c599"
 inline eve.map/serialize-key-bytes
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

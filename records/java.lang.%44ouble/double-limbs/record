@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/double-limbs
 source src/java/lang/Double.vs
 span sha256:d6cf5d9d7ec17b36fa8bc0e15f8af1e2159a2223a3917c5290a97bf5a8dcf0d9 808
-order 1000379
-module fn fn.wasm sha256:d1036cb08d92ba6568c205e65066dc3193f4c08d13ed8d361cd127da63cf4f3b 3584 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:a030fbbea4eedebb20e95ad94d8b67e32f17bc967739e0452e1fe1a38f91e212 3656 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
@@ -15,4 +15,4 @@ leaf fn 7 "quot"
 leaf fn 8 "values-not-equal"
 leaf fn 9 "java.lang.Number/two31"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

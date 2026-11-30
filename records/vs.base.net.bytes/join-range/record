@@ -1,0 +1,14 @@
+vs-record 1
+name vs.base.net.bytes/join-range
+source src/vs/base/net/bytes.vs
+span sha256:a0a01f7f74b3031ab3bac9aa9879f3277237b1296ed846316fe58021d2210404 253
+order 1000000
+module fn fn.wasm sha256:12cc1f3ee8fe650f5ab882243ab6aa831217ea4453b3142dd78552c79e5efbe3 1055 kind=1 arity=67
+leaf fn 0 ""
+leaf fn 1 "values-equal"
+leaf fn 2 "nth"
+leaf fn 3 "quot"
+leaf fn 4 "vs.base.net.bytes/join-range"
+leaf fn 5 "vs.core/rt-bytes"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

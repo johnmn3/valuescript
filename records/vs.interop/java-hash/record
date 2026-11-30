@@ -3,7 +3,7 @@ name vs.interop/java-hash
 source src/vs/interop.vs
 span sha256:804f7a48c22fa5b0fa4aff2a96d6318b3fe7c8202fa23a90018d6023cb1221e5 339
 order 1000000
-module fn fn.wasm sha256:c26628214577476aab368883b1907d87e90dedac6ee69fd388a946b4d2924abe 1129 kind=1 arity=65
+module fn fn.wasm sha256:84be1e57aac0f6a892b925937161bd45cf580854285a31f5f6792ca537740706 1227 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "less-than"
 leaf fn 2 "map?"
@@ -16,4 +16,4 @@ leaf fn 8 "hashCode"
 leaf fn 9 "vs.interop/-own-method"
 leaf fn 10 "hash"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

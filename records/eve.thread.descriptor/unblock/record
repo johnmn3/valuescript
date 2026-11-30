@@ -1,0 +1,48 @@
+vs-record 1
+name eve.thread.descriptor/unblock
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:67507f6f776d6323c7d52e504ac378b31c15bde81eb534de3233406face7e56b 182
+module meta meta.wasm sha256:8642590bf14678b8a3e12b4a3f01bfc56d994511329960ca95ec75dc93bcf342 874 kind=0
+module fn fn.wasm sha256:cadaab381a5aea26141de3dc773b2b9d442f4cf840c5c9c78644f864e4652ded 1188 kind=1 arity=65
+leaf meta 0 "eve.thread.descriptor/unblock"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unblock"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "What the task waited on settled: :blocked \xe2\x86\x92 :running. Unchanged when d is not blocked."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01d"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:blocked"
+leaf fn 1 "\x02:state"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "\x02:blocked-on"
+leaf fn 5 "zipmap"
+leaf fn 6 "identity"
+leaf fn 7 "eve.thread.descriptor/transitions"
+leaf fn 8 "lookup-value"
+leaf fn 9 "\x02:running"
+leaf fn 10 "contains?"
+leaf fn 11 "assoc"
+leaf fn 12 "merge"
+leaf fn 13 "eve.thread: illegal descriptor transition "
+leaf fn 14 " -> "
+leaf fn 15 " ("
+leaf fn 16 "\x02:id"
+leaf fn 17 ")"
+leaf fn 18 "str"
+leaf fn 19 "\x02:eve.thread/illegal"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "ex-info"
+leaf fn 22 "throw-error"
+inline eve.thread.descriptor/step
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,9 +2,10 @@ vs-record 1
 name vs.core/seq-nth
 source src/vs/core.vs
 span sha256:3cd48e05b2450afd0486c389e5e3a31f2d643de5482875ca50ee32137f429050 141
-module fn fn.wasm sha256:2f26ee06aadcef543527d5c89add4e725e19596fb96af947af5192644a2d5a7b 1243 kind=1
+module fn fn.wasm sha256:06ffa9053c0d92a93c98c7474d223fcd147d960df8b16f0ac680fc24bdb2f551 1553 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vector-nth-arm"
-leaf fn 2 "aget"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "aget"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
