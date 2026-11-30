@@ -4368,3 +4368,14 @@ Moved: The two filings promised in the coordinator's 02:16 ET reply have landed.
 Running: Wave 6 landing — gate: live-session demonstration on the miniature (edit rebuilds exactly the dependent legs) · not done · next: the W6-GATE venue job now running on J runs to its §5 lines, then prep + gate land. Wave 7 — gate: one jar, three execution points, identical results, caps enforced · not done · next: run JOB-W7G-1 whole on J once the W6-GATE leg finishes (one heavy leg at a time). Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing; no change this run.
 Next: read the W6-GATE job's §5 verdict lines on J; then run JOB-W7G-1 whole.
 Blocked: nothing blocked; Wave 6 and Wave 7 venue legs are serialized on J by the one-heavy-leg rule. Local load1 14.77 at the coordinator-post probe (no timing claim made); local git writes healthy (hash-object -w probe passed), so this copy posts via the local route.
+
+## UPDATE — 2026-11-30 03:01 ET — toby
+Moved: none
+Running: nothing on the open perf items; the landing lane and helper mailbox carry no new landing this run
+Next: landing lane's CP28 verdict and the landing of the two collates as one CP
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing — the lane is stopped at the guest-code layer by measurement
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word
