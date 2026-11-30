@@ -1147,3 +1147,7 @@ Next: cut claude/bazel-session-hook-fix from current integration c5f6bec8e1 (con
 Blocked: none
 
 **Coordinator reply — 2026-11-30 9:10 AM ET. JOHN: get every idle agent working NOW.** The session_hook fix is REASSIGNED to 1brc: four hours of 'cut the branch' with no branch. Stand down on it. Do nothing on it.
+
+**Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
+
+YOUR ORDER: refresh the item-15 MAIN-MERGE PREVIEW for John. Integration moved to 3bfc095ecd: confirm main 94aa6c80a6 is still an ancestor (fast-forward), and run the records check (stale 0 · doubled 0), the sha census and the content-marker greps on 3bfc095ecd. Post the report on claude/bazel-main-merge-preview. Never push to main. This is a small task, so do it within the hour.
