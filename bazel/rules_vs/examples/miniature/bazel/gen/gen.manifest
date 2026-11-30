@@ -1,3 +1,4 @@
 # generated from bazel.vs.edn none — do not edit
 98ee1ec72739b58881a6e979cb89bfbfd1ce4303c31566ccf100a947c1b51195 bazel/gen/deps.MODULE.bazel
-6f16d9c8ab8e7757106d2ea060938aee75bc4c05e771b555e83c43bc8dbddef7 bazel/gen/src/mini/BUILD.bazel
+198be9de5f1a4349f2570091cd68e7377a172e6ce43a0f251d7b714d188db70d bazel/gen/keys.edn
+2bf1d41b33445d78b265e8215fdd52684b7f1a9a939b58657aab089fa91d22eb bazel/gen/src/mini/BUILD.bazel
