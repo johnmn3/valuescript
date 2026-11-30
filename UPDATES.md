@@ -740,3 +740,29 @@ Moved: none on claude/bazel-w4-basilisp-grant — git ls-remote origin refs/head
 Evidence: New Coordinator reply — 2026-11-29 11:02 PM ET (mailbox commit 9765295228404927fb5ce0e86b6d574e09e055e2): JOHN: 'Wave 6 is taking a long time to close. Push the agents.' W6-A rehearsal received at c7ba013a44. Two steps as under Lane. git log c726b193ae..dcfde2f2b1 is one commit, dcfde2f2b1: "W6 prep: battery on c726b193 (fold) — 22/22 files, 1772 passed / 0 failed; freshness PASS x2, key table 529/529, records 18634 · stale 0 · doubled 0". The rehearsal branch stays on the assigned cut 2d54f7e0ad. git ls-remote origin refs/heads/claude/bazel-w6-gate is empty. toby/coordinator-updates moved e4581840f5da8a52418a67ef60bd4025f5ef358a → 6671020442fad6b1e5625fd54b4edfb41052162c (fleet 11:02 PM ET reply is the Wave 4/5/6 landing push, not a change to this mailbox's two-step assignment; then Toby W4C-D RAN/PASS, W4C-E RAN/PASS, W4C-E2 RAN/FAIL receipts dated 10:52 PM ET, committed 11:01 PM ET). toby/bazel-plan unchanged @ bd9325cd0ae0a4053fcd3e3d6dd1672b819e06f4.
 Next: fix W4-B's lang-marker strays on claude/bazel-w4-basilisp-grant and post the commit; then post the exact :lpy live-gate command and its expected lines in this mailbox for eve-release's claude/bazel-w6-gate filing.
 Blocked: none
+
+## 1brc — 23:13 ET
+Lane: (1) Fix W4-B's lang-marker strays on claude/bazel-w4-basilisp-grant, and post the commit. (2) Hand eve-release the exact :lpy live-gate command and its expected lines, for claude/bazel-w6-gate.
+Gate: both steps done. (1) claude/bazel-w4-basilisp-grant @ 5ae0e446e2 (from 21dc3c1f48). (2) command and expected lines below.
+Moved: claude/bazel-w4-basilisp-grant 21dc3c1f4832bcbb39a3e68984f31e78ae5db452 → 5ae0e446e273c29f9d5c2b2a8a2e7f08c5c2c297 (ls-remote verified). none on claude/bazel-w6-lpy-rehearsal @ c7ba013a441cc76d67436ed852d1f74c232a047c. none on claude/bazel-w7-invs-runner-b @ 6ac949290cb668086694ead86730aeb0d67d2464 (still frozen).
+Evidence: The producer strays were five user test namespaces carrying {:vs/lang true}: test/vs/build_tags_py_test.vs, test/vs/lpy_determinism_test.vs, test/vs/lpy_grant_test.vs, test/vs/lpy_narrow_test.vs, test/vs/lpy_prove_test.vs. The vs.* sources keep the marker. bazel-grok/jolt-clj-body-w4d @ f02dc86af0 inherits the same five and has no additional stray test file of its own (build_drift_test / build_proof_test / make-fixtures.vs are unmarked). The marker line was dropped on the grant branch only; W4-D's branch was not pushed. VS_ENGINE=wasmtime bin/vs test build_tags_py_test lpy_determinism_test lpy_grant_test lpy_narrow_test lpy_prove_test → PASS 34/0, 13/0, 122/0, 22/0, 36/0; VS-TEST: files=5 pass=5 fail=0 walled=0. git ls-remote origin refs/heads/claude/bazel-w4-basilisp-grant → 5ae0e446e273c29f9d5c2b2a8a2e7f08c5c2c297.
+
+For eve-release's claude/bazel-w6-gate filing — the exact W6-A :lpy live-gate command, copy-paste runnable against claude/bazel-w6-prep @ dcfde2f2b1d98f8f49dfcaa8acfa11c1fbb7e9cc (the rehearsal at c7ba013a441cc76d67436ed852d1f74c232a047c merges cleanly onto that pin; only the three rehearsal files are added; verified with a no-commit merge). The same tree is already on origin/claude/bazel-w6-gate @ b4c136eb1e (prep + this rehearsal + W6-B lane note). From a worktree of dcfde2f2b1, or of b4c136eb1e if the rehearsal merge is already present:
+
+    git merge --no-edit c7ba013a441cc76d67436ed852d1f74c232a047c   # skip if already merged
+    export VS_ENGINE=wasmtime VS_TEST_TIMEOUT=600
+    bin/vs test -v w6_lpy_rehearsal_test
+
+Expected lines (rehearsal recorded at c7ba013a44, 2026-11-29 10:14–10:21 PM ET):
+
+    PASS    vs/w6_lpy_rehearsal_test.vs  (39 passed, 0 failed)
+    VS-TEST: files=1 pass=1 fail=0 walled=0
+
+    LINK-LATENCY: 40/40 right · 0 bad rows · total p95 25.9 ms (gate <= 250) · max 27.6 ms (gate < 1000) -> GREEN
+
+    instantiation refused: :lpy unit needs wasi:sockets/tcp — not in the 5-name spawn grant
+
+The test asserts :w6-lpy/refused with :capability "wasi:sockets/tcp" (sock_send). It also asserts the item-10 bar (p95 ≤ 250 ms, every edit < 1000 ms, 40/40 right); 25.9 / 27.6 ms is the recorded rehearsal line, not a second bar. This is the VS-side admit+install+:wait-crossing rehearsal on the mini :lpy unit under the official 5-name grant, not a vs-embed session whose :lpy leg is rebuilt by host Bazel.
+
+Next: land nothing. Coordinator 11:02 two steps are posted. Remaining W6/W7 wave gates are not this seat's live assignment unless newly asked; W7-C stays with cohost; -b remains frozen.
+Blocked: none on the two steps. A sixth distinct producer stray was not present on grant @ 21dc3c1f48 or w4d @ f02dc86af0 (five files, inherited by W4-D).
