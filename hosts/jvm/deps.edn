@@ -1,6 +1,7 @@
-;; host aliases launch through vs.host.boot, which fills three caches on the first run that finds one missing or out of
+;; host aliases launch through vs.host.boot, which fills its caches on the first run that finds one missing or out of
 ;; date and uses them afterwards (see src/vs/host/boot.clj): the host namespaces compiled (.work/classes), packed
-;; (.work/host/host.jar, first on the classpath), and a JDK AOT cache per alias (.work/host/<alias>.aot).
+;; (.work/host/host.jar, first on the classpath), a JDK AOT cache per alias (.work/host/<alias>.aot) and a launch
+;; file per alias (.work/host/<alias>.args: `java @.work/host/<alias>.args [args]` starts it without the clojure script).
 ;; src/ is the local dep vs/host-src (src/deps.edn), so it comes after the Maven jars: the JVM archives only a leading
 ;; run of jars, and a non-empty directory inside it would void the AOT cache.
 {:paths []

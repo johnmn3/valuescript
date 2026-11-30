@@ -17,6 +17,10 @@
       does not void the cache); a stamp beside it (JVM version, that classpath, the jar's size and time) retrains it
       when any of those changes. With no usable cache the JVM starts without one (AOTMode auto), so a run never fails
       for want of it.
+   4. LAUNCH   .work/host/<alias>.args: this JVM's command as a java argument file, so `java @.work/host/<alias>.args
+      [args…]` (from hosts/jvm) starts the alias without the clojure script; written by a run through the script
+      when missing or when deps.edn or src/deps.edn changed (its -Dvs.host.launch stamp); a run launched from an
+      out-of-date file goes through the clojure script instead, which writes it again.
    Then the namespace's -main. It decides nothing a program means."
   (:require [clojure.java.io :as io] [clojure.string :as str])
   (:import [java.nio.file Files StandardCopyOption CopyOption]
@@ -179,17 +183,72 @@
     (and (.exists j) (not-any? stale? all) (< (newest-source) (.lastModified j))
          (if-let [aot (aot-file)] (not (aot-stale? aot all)) true))))
 
+;; ── the launch file: java @.work/host/<alias>.args, no clojure script ─────────────────────────────────────────────
+
+(defn- alias-name
+  "the alias this JVM runs: its AOT cache's file name without .aot (deps.edn names each alias's cache after it)"
+  []
+  (when-let [a (aot-file)] (let [n (.getName a)] (when (str/ends-with? n ".aot") (subs n 0 (- (count n) 4))))))
+
+(defn launch-file ^java.io.File [alias] (io/file (.getParentFile (host-jar)) (str alias ".args")))
+
+(defn- launch-stamp
+  "what the launch file's classpath and options come from: deps.edn (aliases, deps) and src/deps.edn, size and time"
+  []
+  (str/join ";" (for [f ["deps.edn" "src/deps.edn"] :let [d (io/file f)]] (str f ":" (.length d) ":" (.lastModified d)))))
+
+(defn- quote-arg [^String s] (str "\"" (-> s (str/replace "\\" "\\\\") (str/replace "\"" "\\\"")) "\""))
+
+(defn- launch-file-fresh? [^java.io.File f stamp]
+  (and (.exists f)
+       (some #(= % (quote-arg (str "-Dvs.host.launch=" stamp))) (str/split-lines (slurp f)))))
+
+(defn write-launch-file!
+  "this JVM's command (its options, classpath, clojure.main -m vs.host.boot and boot's own arguments) as a java
+   argument file, stamped (-Dvs.host.launch) with deps.edn's and src/deps.edn's size and time; written when missing
+   or stamped otherwise -> the file written, or nil"
+  [alias boot-args]
+  (let [f (launch-file alias) stamp (launch-stamp)]
+    (when-not (launch-file-fresh? f stamp)
+      (let [opts (remove #(str/starts-with? % "-Dvs.host.launch=") (jvm-args))
+            lines (concat opts [(str "-Dvs.host.launch=" stamp) "-cp" (System/getProperty "java.class.path")
+                                "clojure.main" "-m" "vs.host.boot"] boot-args)
+            tmp (tmp-of f)]
+        (.mkdirs (.getParentFile f))
+        (spit tmp (str (str/join "\n" (map quote-arg lines)) "\n"))
+        (move! tmp f)
+        f))))
+
+(defn- relaunch!
+  "the launch file is out of date (deps.edn or src/deps.edn changed since it was written): run this command through
+   the clojure script instead (the alias supplies boot's own arguments; argv is the program's), which computes the
+   classpath again and writes a new launch file -> its exit status"
+  [alias argv]
+  (let [p (-> (ProcessBuilder. ^java.util.List (vec (concat ["clojure" (str "-M:" alias)] argv))) (.inheritIO) (.start))]
+    (.waitFor p)))
+
 (defn -main
-  "[--also <ns>]… <ns> [args…]: --also names a namespace the target loads at run time (requiring-resolve), pre-cached with it"
+  "[--also <ns>]… <ns> [args…]: --also names a namespace the target loads at run time (requiring-resolve), pre-cached
+   with it. Launched by the clojure script, it writes the alias's launch file when missing or out of date; launched
+   from that file (java @.work/host/<alias>.args …) whose stamp no longer matches, it runs the command through the
+   clojure script instead (which writes the file again) and exits with its status."
   [& argv]
   (let [[also [target & args]] (loop [also [] [a b & more :as v] argv]
                                  (if (= a "--also") (recur (conj also (symbol b)) more) [also v]))
         ns-sym (symbol target)
-        all (conj also ns-sym (quote vs.host.boot))]
+        all (conj also ns-sym (quote vs.host.boot))
+        launched (System/getProperty "vs.host.launch")
+        alias (alias-name)]
+    (when (and launched alias (not= launched (launch-stamp)))
+      (note "launch file %s is out of date (deps.edn changed); running through the clojure script" (.getPath (launch-file alias)))
+      (System/exit (relaunch! alias args)))
     (let [t0 (System/nanoTime) at-main (- (System/currentTimeMillis) (.toEpochMilli ^java.time.Instant (.get (.startInstant (.info (ProcessHandle/current))))))
           fast (cached? all) t1 (System/nanoTime)]
       (if fast (doseq [n all] (require n)) (refresh! all))
+      (when (and alias (not launched))
+        (when-let [f (write-launch-file! alias (take (- (count argv) (count args)) argv))]
+          (note "launch file %s written: java @%s <args> starts this alias without the clojure script" (.getPath f) (.getPath f))))
       (when (System/getenv "VS_BOOT_TRACE")
-        (note "trace: process start -> boot main %d ms, cache checks %.1f ms (%s), require %.1f ms"
-              at-main (/ (- t1 t0) 1e6) (if fast "fast path" "refreshed") (ms t1))))
+        (note "trace: process start -> boot main %d ms, cache checks %.1f ms (%s), require %.1f ms%s"
+              at-main (/ (- t1 t0) 1e6) (if fast "fast path" "refreshed") (ms t1) (if launched ", launched from the launch file" ""))))
     (apply (requiring-resolve (symbol target "-main")) args)))
