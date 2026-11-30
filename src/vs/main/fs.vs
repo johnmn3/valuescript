@@ -227,20 +227,6 @@
   [from to]
   (if-let [b (read-text from)] (write-file to b) false))
 
-;; THE MOVE ACROSS DEVICES (2026-11-30): a compile's scratch is under TMPDIR, its output wherever -o names, and rename(2)
-;; does not cross file systems. MEASURED before (2026-11-30 9:11–9:16 AM ET, this box: /tmp on /dev/vdc, /workspace on
-;; /dev/vdb): the native front's rebuild into VS_AOT_CACHE=/workspace/…/.work/aot died "compile: cannot write
-;; …/front.wasm" twice, after a whole compile (2m19s, 3m58s).
-(defn move-file
-  "Moves the file `from` to `to`: one rename when both are on one file system, else the bytes copied to a temporary
-   beside `to` and renamed into place (a reader of `to` never sees a part), then `from` unlinked. true when it moved."
-  [from to]
-  (or (rename from to)
-      (let [tmp (str to ".move." (unique))]
-        (if (and (file? from) (copy-file from tmp) (= (size from) (size tmp)) (rename tmp to))
-          (do (unlink from) true)
-          (do (unlink tmp) false)))))
-
 (defn last-byte
   "The byte index of the last byte `b` in `s`, or -1."
   [s b]
@@ -287,6 +273,20 @@
   "A name part no other call of this process makes: the seed and a counter."
   []
   (str @temp-seed "-" (swap! temp-counter inc)))
+
+;; THE MOVE ACROSS DEVICES (2026-11-30): a compile's scratch is under TMPDIR, its output wherever -o names, and rename(2)
+;; does not cross file systems. MEASURED before (2026-11-30 9:11–9:16 AM ET, this box: /tmp on /dev/vdc, /workspace on
+;; /dev/vdb): the native front's rebuild into VS_AOT_CACHE=/workspace/…/.work/aot died "compile: cannot write
+;; …/front.wasm" twice, after a whole compile (2m19s, 3m58s).
+(defn move-file
+  "Moves the file `from` to `to`: one rename when both are on one file system, else the bytes copied to a temporary
+   beside `to` and renamed into place (a reader of `to` never sees a part), then `from` unlinked. true when it moved."
+  [from to]
+  (or (rename from to)
+      (let [tmp (str to ".move." (unique))]
+        (if (and (file? from) (copy-file from tmp) (= (size from) (size tmp)) (rename tmp to))
+          (do (unlink from) true)
+          (do (unlink tmp) false)))))
 
 (defn temp-dir
   "`mktemp -d <parent>/<prefix>.XXXXXX`: a new directory under `parent`, its name the prefix and a suffix no other

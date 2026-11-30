@@ -252,6 +252,23 @@ static int sibling_adopt(const char *fronts, const char *mine, const char *dir) 
   return ok;
 }
 
+/* the front's two compiles (its sources, then the module) by `builder`, into <tmp>; 1 on success */
+static int rebuild_in(const char *tmp, const char *builder, const char *entry, const char *list, const char *log,
+                      const char *wasm) {
+  (void) tmp;
+  {
+    char *a[] = {"compile", (char *) entry, "--print-sources", 0};
+    int rc = run_front(builder, a, list, log);
+    if (rc != 0) { fprintf(stderr, "vs: the front's sources: exit %d (log %s)\n", rc, log); return 0; }
+  }
+  {
+    char *a[] = {"compile", (char *) entry, "-o", (char *) wasm, 0};
+    int rc = run_front(builder, a, log, log);
+    if (rc != 0 || !exists(wasm)) { fprintf(stderr, "vs: the front's compile: exit %d (log %s)\n", rc, log); return 0; }
+  }
+  return 1;
+}
+
 /* rebuild the front in <dir> with `builder`; 1 on success */
 static int rebuild(const char *dir, const char *builder, const char *entry) {
   char tmp[PATH_MAX], list[PATH_MAX + 32], log[PATH_MAX + 32], wasm[PATH_MAX + 32], names[PATH_MAX + 32],
@@ -263,16 +280,17 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   snprintf(wasm, sizeof wasm, "%s/front.wasm", tmp);
   snprintf(names, sizeof names, "%s/front.names", tmp);
   snprintf(man, sizeof man, "%s/front.sources", tmp);
-  {
-    char *a[] = {"compile", (char *) entry, "--print-sources", 0};
-    int rc = run_front(builder, a, list, log);
-    if (rc != 0) { fprintf(stderr, "vs: the front's sources: exit %d (log %s)\n", rc, log); return 0; }
-  }
-  {
-    char *a[] = {"compile", (char *) entry, "-o", wasm, 0};
-    int rc = run_front(builder, a, log, log);
-    if (rc != 0 || !exists(wasm)) { fprintf(stderr, "vs: the front's compile: exit %d (log %s)\n", rc, log); return 0; }
-  }
+  /* the compile's scratch beside its output (TMPDIR = the build directory): a builder whose compile renames its output
+   * out of TMPDIR — the committed seed's does — cannot cross file systems. MEASURED before (2026-11-30 9:44–9:47 AM ET,
+   * this box: /tmp on /dev/vdc, the cache on /dev/vdb): the seed's rebuild of this tree's front died "compile: cannot
+   * write …/front.wasm" after 2m15s; src/vs/main/fs.vs move-file fixes the fronts built after it, this the seed's. */
+  const char *otmp = getenv("TMPDIR");
+  char saved[PATH_MAX];
+  snprintf(saved, sizeof saved, "%s", otmp ? otmp : "");
+  setenv("TMPDIR", tmp, 1);
+  int built = rebuild_in(tmp, builder, entry, list, log, wasm);
+  if (otmp) setenv("TMPDIR", saved, 1); else unsetenv("TMPDIR");
+  if (!built) return 0;
   if (!manifest_write(list, man)) { fprintf(stderr, "vs: the front's manifest (log %s)\n", log); return 0; }
   snprintf(dst, sizeof dst, "%s/front.wasm", dir);
   if (rename(wasm, dst) != 0) return 0;
