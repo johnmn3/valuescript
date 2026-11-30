@@ -1,0 +1,2 @@
+build-proof-leg: PASS //:jank_src_hello jank proven 12 ⊆ declared 12 over 0
+exit 0

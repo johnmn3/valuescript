@@ -1,0 +1,8 @@
+=== check-build-gen-fresh at 171dac67b1 (22:11 EST)
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0
+=== records check records
+RECORDS-CHECK-KERNEL: 3731 kernel-port records · layout kernel · minter 6452f0b0b07e20c3 486 7c781f158d7e89af 82 7f54f5677572151f 3105 a1e26109de831770 36 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 18634 · stale 0 · doubled 0 · layout value 13057 collection 2077 none 1846 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 14903 (shown equivalent per file: 772121dabcafbc4d f7a16406d0478f27)
+exit 0

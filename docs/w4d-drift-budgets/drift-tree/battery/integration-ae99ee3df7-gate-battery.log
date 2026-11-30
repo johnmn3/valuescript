@@ -1,0 +1,298 @@
+start 22:36:55 EST at ae99ee3df7abb990b1cdf1fd6916c63868a435cf
+--- 3 check-imports output ---
+IMPORTS: valuescript.wasm -> FAILED
+  vs/docs/abi.md has no `| imports |` row
+IMPORTS: valuescript-core.wasm -> FAILED
+  vs/docs/abi.md has no `| imports |` row
+--- 6 check-symbol-fence output ---
+SYMBOL-FENCE: 3 files use a reader of the export / name / custom sections · allowlisted 0 · outside the list 3 · listed but gone 21 -> FAILED
+  OUTSIDE THE LIST: scripts/check-symbol-fence — a tool reads the shipped surfaces; read the sealed table (vs.toolchain.symtab, or the symtab tool's rows / stats / flags) instead, or allowlist it with its reason
+  OUTSIDE THE LIST: scripts/dsl-port-gate — a tool reads the shipped surfaces; read the sealed table (vs.toolchain.symtab, or the symtab tool's rows / stats / flags) instead, or allowlist it with its reason
+  OUTSIDE THE LIST: scripts/the-link/wasmlite.py — a tool reads the shipped surfaces; read the sealed table (vs.toolchain.symtab, or the symtab tool's rows / stats / flags) instead, or allowlist it with its reason
+  LISTED BUT GONE: vs/scripts/check-abi — remove its allowlist entry
+  LISTED BUT GONE: vs/scripts/check-symbol-fence — remove its allowlist entry
+  LISTED BUT GONE: vs/scripts/the-link/mint-check.py — remove its allowlist entry
+  LISTED BUT GONE: vs/scripts/the-link/wasmlite.py — remove its allowlist entry
+  LISTED BUT GONE: vs/src/vs/toolchain/bake.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/src/vs/toolchain/callgraph.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/src/vs/toolchain/code.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/src/vs/toolchain/facts.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/src/vs/toolchain/manifest.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/src/vs/toolchain/sourcemap.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/src/vs/toolchain/validate.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/src/vs/toolchain/wasm.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/toolchain/attach-names.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/toolchain/attach-sourcemap.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/toolchain/dropdel.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/toolchain/dwarf.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/toolchain/fixtures/linktools/repo-deleted/vs/src/vs/analyzer.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/toolchain/fixtures/linktools/repo-tree/vs/src/vs/analyzer.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/toolchain/fixtures/linktools/repo-tree/vs/src/vs/jit/wasm_builder.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/toolchain/vs1-freeze-check.vs — remove its allowlist entry
+  LISTED BUT GONE: vs/toolchain/vs1-freeze.vs — remove its allowlist entry
+--- 7 check-import-dag output ---
+IMPORT-DAG: kernel.wasm (layer 1) imports 1: ↓ 1
+IMPORT-DAG: runtime.wasm (layer 2) imports 56: ↓ 53 · host 3
+IMPORT-DAG: slab-io.wat (layer 3, the kernel WATs) imports 0 — not assembled
+IMPORT-DAG: vars.wat (layer 3, the kernel WATs) imports 0 — not assembled
+IMPORT-DAG: program-runtime.wat (layer 3, the kernel WATs) imports 0 — not assembled
+IMPORT-DAG: closures.wat (layer 3, the kernel WATs) imports 0 — not assembled
+IMPORT-DAG: mesh.wat (layer 3, the kernel WATs) imports 0 — not assembled
+IMPORT-DAG: boot.wat (layer 5, the driver) imports 0 — not assembled
+IMPORT-DAG: the memory ← kernel.wasm ← runtime.wasm ← the kernel WATs ← the corpus ← the driver · 8 modules, 57 imports · upward 0 (kept 0) · feature floor wabt 1.0.39 + wasmtime 45.0.1 over 4 modules -> FAILED (DOC FEATURE)
+  FEATURE: boot.wat: wabt 1.0.39 cannot assemble it under --enable-threads --enable-exceptions — no emitted WAT at .work/dsl-port-gate/boot/dsl.wat: run scripts/dsl-port-gate first (it writes the emit)
+  FEATURE: slab-io.wat: wabt 1.0.39 cannot assemble it under --enable-threads --enable-exceptions — no emitted WAT at .work/dsl-port-gate/slab-io/dsl.wat: run scripts/dsl-port-gate first (it writes the emit)
+  FEATURE: vars.wat: wabt 1.0.39 cannot assemble it under --enable-threads --enable-exceptions — no emitted WAT at .work/dsl-port-gate/vars/dsl.wat: run scripts/dsl-port-gate first (it writes the emit)
+  FEATURE: program-runtime.wat: wabt 1.0.39 cannot assemble it under --enable-threads --enable-exceptions — no emitted WAT at .work/dsl-port-gate/program-runtime/dsl.wat: run scripts/dsl-port-gate first (it writes the emit)
+  FEATURE: closures.wat: wabt 1.0.39 cannot assemble it under --enable-threads --enable-exceptions — no emitted WAT at .work/dsl-port-gate/closures/dsl.wat: run scripts/dsl-port-gate first (it writes the emit)
+  FEATURE: mesh.wat: wabt 1.0.39 cannot assemble it under --enable-threads --enable-exceptions — no emitted WAT at .work/dsl-port-gate/mesh/dsl.wat: run scripts/dsl-port-gate first (it writes the emit)
+  DOC: the doc's measured block differs from the tree — rewrite it with check-import-dag --write-doc:
+      @@ -7,28 +6,0 @@
+      -| 3 | `slab-io.wat` | `env` | the memory | ↓ 0 |
+      -| 3 | `slab-io.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+      -| 3 | `vars.wat` | `env` | the memory | ↓ 0 |
+      -| 3 | `vars.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+      -| 3 | `vars.wat` | `runtime` | `runtime.wasm` | ↓ 2 |
+      -| 3 | `vars.wat` | `closures` | `closures.wat` | → 3 |
+      -| 3 | `vars.wat` | `program` | `program-runtime.wat` | → 3 |
+      -| 3 | `program-runtime.wat` | `env` | the memory | ↓ 0 |
+      -| 3 | `program-runtime.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+--- 10 check-core-minimal output ---
+CORE-MINIMAL NAMES OK: 0 of the core's 5087 named functions are members of the compiler's namespaces
+CORE-MINIMAL LINK FAIL: (ns hello) (println "hi") linked over the core — 1,823,945 B (bound 797,000 B); 1,823,945 B is over the bound 797,000 B
+CORE-MINIMAL: /workspace/bazel-vs-impl/lanes/drift-budgets/battery-int/src/vs/kernel/wasm core 3,418,708 B · 7,607 functions · hello 1,823,945 B -> FAILED (LINK)
+--- 11 check-lang-marker output ---
+STRAY bazel/rules_vs/docs/evidence/venue-w3/bin/src/mini/mini.app.vs_inputs/external/rules_vs+/tools/worker.vs
+STRAY bazel/rules_vs/docs/evidence/venue-w3/bin/src/mini/mini.app.vs_inputs/src/mini/app.vs
+STRAY bazel/rules_vs/docs/evidence/venue-w3/bin/src/mini/mini.core.vs_inputs/external/rules_vs+/tools/worker.vs
+STRAY bazel/rules_vs/docs/evidence/venue-w3/bin/src/mini/mini.unused.vs_inputs/external/rules_vs+/tools/worker.vs
+STRAY bazel/rules_vs/docs/evidence/venue-w3/bin/src/mini/mini.unused.vs_inputs/src/mini/unused.vs
+STRAY bazel/rules_vs/examples/mini/src/mini/core.vs
+STRAY bazel/rules_vs/tools/deps_render.vs
+STRAY bazel/rules_vs/tools/emulate_rule.vs
+STRAY bazel/rules_vs/tools/encoding_probe.vs
+STRAY bazel/rules_vs/tools/engine_b_keys.vs
+STRAY bazel/rules_vs/tools/gen_keys.vs
+STRAY bazel/rules_vs/tools/key_harness.vs
+STRAY bazel/rules_vs/tools/rvs/spec_keys.vs
+STRAY bazel/rules_vs/tools/rvs/targets.vs
+STRAY bazel/rules_vs/tools/worker.vs
+UNMARKED inspect/dashboard.vs
+STRAY src/cljs_thread/core.vs
+UNMARKED src/vs/aegis/header.vs
+UNMARKED src/vs/alpha.vs
+UNMARKED src/vs/alpha/col.vs
+UNMARKED src/vs/alpha/ds.vs
+UNMARKED src/vs/alpha/tensor.vs
+UNMARKED src/vs/array.vs
+UNMARKED src/vs/atom.vs
+UNMARKED src/vs/bin.vs
+UNMARKED src/vs/browser/serve.vs
+UNMARKED src/vs/cap.vs
+UNMARKED src/vs/cli.vs
+UNMARKED src/vs/clock.vs
+UNMARKED src/vs/codec.vs
+UNMARKED src/vs/compare.vs
+UNMARKED src/vs/crc32.vs
+UNMARKED src/vs/crypto.vs
+UNMARKED src/vs/dataset.vs
+UNMARKED src/vs/dataset/argops.vs
+UNMARKED src/vs/dataset/batch.vs
+UNMARKED src/vs/dataset/functional.vs
+UNMARKED src/vs/deftype.vs
+UNMARKED src/vs/digest.vs
+UNMARKED src/vs/dom/codec.vs
+UNMARKED src/vs/dom/core.vs
+UNMARKED src/vs/dom/headless.vs
+UNMARKED src/vs/edn.vs
+UNMARKED src/vs/encoding.vs
+UNMARKED src/vs/eve_stream.vs
+UNMARKED src/vs/flat.vs
+UNMARKED src/vs/flat/build.vs
+UNMARKED src/vs/flat/check.vs
+UNMARKED src/vs/flat/chunk.vs
+UNMARKED src/vs/flat/column.vs
+UNMARKED src/vs/flat/container.vs
+UNMARKED src/vs/flat/contract.vs
+UNMARKED src/vs/flat/freeze.vs
+UNMARKED src/vs/flat/image.vs
+UNMARKED src/vs/flat/io.vs
+UNMARKED src/vs/flat/place.vs
+UNMARKED src/vs/flat/sio.vs
+UNMARKED src/vs/flat/sister.vs
+UNMARKED src/vs/flat/source.vs
+UNMARKED src/vs/flat/stream.vs
+UNMARKED src/vs/flat/transfer.vs
+UNMARKED src/vs/fsync.vs
+UNMARKED src/vs/http.vs
+UNMARKED src/vs/http_server.vs
+UNMARKED src/vs/jlog.vs
+UNMARKED src/vs/kernel/wasm/mesh.vs
+UNMARKED src/vs/keyring.vs
+UNMARKED src/vs/list.vs
+UNMARKED src/vs/main.vs
+UNMARKED src/vs/main/build.vs
+UNMARKED src/vs/main/compose.vs
+UNMARKED src/vs/main/fs.vs
+UNMARKED src/vs/main/java.vs
+UNMARKED src/vs/main/read.vs
+UNMARKED src/vs/main/run.vs
+UNMARKED src/vs/main/seslink.vs
+UNMARKED src/vs/main/test.vs
+UNMARKED src/vs/map.vs
+UNMARKED src/vs/map_entry.vs
+UNMARKED src/vs/math.vs
+UNMARKED src/vs/mem.vs
+UNMARKED src/vs/merkle.vs
+UNMARKED src/vs/net/blobs.vs
+UNMARKED src/vs/net/broker.vs
+UNMARKED src/vs/net/bytes.vs
+UNMARKED src/vs/net/crypto.vs
+UNMARKED src/vs/net/graft.vs
+UNMARKED src/vs/net/pages.vs
+UNMARKED src/vs/net/presign.vs
+UNMARKED src/vs/net/run.vs
+UNMARKED src/vs/net/snapshot.vs
+UNMARKED src/vs/net/store.vs
+UNMARKED src/vs/net/wire.vs
+UNMARKED src/vs/numeric.vs
+UNMARKED src/vs/obj.vs
+UNMARKED src/vs/protocol.vs
+UNMARKED src/vs/read_region.vs
+UNMARKED src/vs/record.vs
+UNMARKED src/vs/region.vs
+UNMARKED src/vs/retire.vs
+UNMARKED src/vs/set.vs
+UNMARKED src/vs/sorted.vs
+UNMARKED src/vs/stm.vs
+UNMARKED src/vs/tally.vs
+UNMARKED src/vs/tensor.vs
+UNMARKED src/vs/thread.vs
+UNMARKED src/vs/thread/domain.vs
+UNMARKED src/vs/thread/net.vs
+UNMARKED src/vs/thread/pool.vs
+UNMARKED src/vs/thread/probe.vs
+UNMARKED src/vs/thread/server.vs
+UNMARKED src/vs/type.vs
+UNMARKED src/vs/uuid.vs
+UNMARKED src/vs/vec.vs
+UNMARKED src/vs/view.vs
+UNMARKED src/vs/wasm/cabi.vs
+UNMARKED src/vs/wasm/recognize.vs
+UNMARKED src/vs/wire.vs
+STRAY test-fixtures/build/mini/src/mini/app.vs
+STRAY test-fixtures/build/mini/src/mini/unused.vs
+STRAY test-fixtures/build/starlark-mini/src/mini/vs_only.vs
+STRAY test/vs/build/wave2_gate_test.vs
+UNMARKED test/vs/kwrite_contention_test.vs
+UNMARKED test/vs/ns_marker_clojure_prefix_test.vs
+UNMARKED test/vs/ns_marker_js_prefix_test.vs
+STRAY test/vs/ns_marker_opt_in_test.vs
+UNMARKED test/vs/reader_cond_vs_feature_test.vs
+UNMARKED test/vs/reader_meta_tables_test.vs
+UNMARKED test/vs/self_slot_counter_test.vs
+UNMARKED test/vs/side_table_class15_test.vs
+UNMARKED test/vs/vars_cache_contention_test.vs
+UNMARKED toolchain/build-proof.vs
+UNMARKED toolchain/build-repl.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/analyzer.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/analyzer_scope.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/core.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/ir.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/jit/runtime_abi.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/jit/wasm_builder.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/jit/wasm_numtype.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/jit_wasm.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/macros.vs
+UNMARKED toolchain/fixtures/linktools/repo-declared/vs/src/vs/reader.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/analyzer.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/analyzer_scope.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/core.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/ir.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/jit/runtime_abi.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/jit/wasm_builder.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/jit/wasm_numtype.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/jit_wasm.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/macros.vs
+UNMARKED toolchain/fixtures/linktools/repo-deleted/vs/src/vs/reader.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/analyzer.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/analyzer_scope.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/core.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/ir.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/jit/runtime_abi.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/jit/wasm_builder.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/jit/wasm_numtype.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/jit_wasm.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/macros.vs
+UNMARKED toolchain/fixtures/linktools/repo-retyped/vs/src/vs/reader.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/analyzer.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/analyzer_scope.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/core.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/ir.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/jit/runtime_abi.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/jit/wasm_builder.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/jit/wasm_numtype.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/jit_wasm.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/macros.vs
+UNMARKED toolchain/fixtures/linktools/repo-tree/vs/src/vs/reader.vs
+UNMARKED toolchain/kernel-onedefn.vs
+UNMARKED toolchain/recognize-wasm.vs
+UNMARKED vendor/cljs/test.check/clojure/test/check.cljc
+UNMARKED vendor/cljs/test.check/clojure/test/check/clojure_test.cljc
+UNMARKED vendor/cljs/test.check/clojure/test/check/clojure_test/assertions.cljc
+UNMARKED vendor/cljs/test.check/clojure/test/check/clojure_test/assertions/cljs.cljc
+UNMARKED vendor/cljs/test.check/clojure/test/check/generators.cljc
+UNMARKED vendor/cljs/test.check/clojure/test/check/impl.cljc
+UNMARKED vendor/cljs/test.check/clojure/test/check/properties.cljc
+UNMARKED vendor/cljs/test.check/clojure/test/check/rose_tree.cljc
+RESULT: FAIL unmarked=162 stray=21 files=726
+--- 14 check-mesh-hooks output ---
+  src/vs/core.vs: prog-h-fold-deopt-mark is named as a fn VALUE at line 6779: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-floor is named as a fn VALUE at line 6786: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-cache is named as a fn VALUE at line 6884: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-cache is named as a fn VALUE at line 6885: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-deopt-mark is named as a fn VALUE at line 6914: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-cache is named as a fn VALUE at line 6917: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-cache is named as a fn VALUE at line 6923: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-cache is named as a fn VALUE at line 6927: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-lin-none is named as a fn VALUE at line 9701: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-lin-none is named as a fn VALUE at line 9702: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-deopt-mark is named as a fn VALUE at line 18277: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-cache is named as a fn VALUE at line 18280: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-cache is named as a fn VALUE at line 18286: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-fold-cache is named as a fn VALUE at line 18290: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-c9-lim52 is named as a fn VALUE at line 18951: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-c9-lim52 is named as a fn VALUE at line 18955: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+  src/vs/core.vs: prog-h-c9-nlim52 is named as a fn VALUE at line 18956: a prog-h-* row (no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)
+CHECK-MESH-HOOKS: src/vs/core.vs hooks=15 callers=20 values=17 -> FAILED
+CHECK-MESH-HOOKS: src/vs/base/thread.vs hooks=16 callers=16 values=0 -> OK
+--- 16 check-scaling output ---
+check-scaling: vs not on PATH
+--- 17 check-crypto-smoke output ---
+scripts/check-crypto-smoke: line 13: cd: /workspace/bazel-vs-impl/lanes/drift-budgets/eve: No such file or directory
+----- Error --------------------------------------------------------------------
+Type:     java.lang.Exception
+Message:  File does not exist: test:bb-smoke
+
+=== gate battery ===
+PASS  1 check-wasm-ratchet
+PASS  2 check-intern-table
+FAIL  3 check-imports (exit=1)
+PASS  4 check-js
+PASS  5 check-abi
+FAIL  6 check-symbol-fence (exit=1)
+FAIL  7 check-import-dag (exit=1)
+PASS  8 dsl-port-gate
+PASS  9 check-dsl-one-definition
+FAIL  10 check-core-minimal (exit=1)
+FAIL  11 check-lang-marker (exit=1)
+PASS  12 check-unresolved-callees
+PASS  13 check-kernel-modules
+FAIL  14 check-mesh-hooks (exit=1)
+PASS  15 check-js-roster
+FAIL  16 check-scaling (exit=2)
+FAIL  17 check-crypto-smoke (exit=1)
+ARTIFACT-FRESHNESS: (check-artifact-freshness did not produce its line)
+CHECK-JS: js-files=87 all admitted -> OK
+RESULT: RED
+exit 1

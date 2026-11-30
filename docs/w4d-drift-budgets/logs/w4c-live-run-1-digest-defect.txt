@@ -1,0 +1,57 @@
+Sun Nov 29 15:29:29 EST 2026
+tree: bazel-grok/jolt-clj-body-w4d working tree; W4-C input claude/bazel-w4c-go-jank @ 9d31392f8b7e021ecf976284385c32305c37c685; wasmtime 45.0.1 (83166ba31 2026-06-05); go version go1.27.3 linux/amd64
+== package the miniature (W4-C :glojure + :jank live)
+build-proof: PACKAGED 7 legs of 5 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> test-fixtures/build/mini/caps.proof.edn
+  //:miniprobe :glojure proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"] headroom ["wasi:http/incoming-handler" "wasi:http/outgoing-handler" "wasi:http/types" "wasi:sockets/instance-network" "wasi:sockets/ip-name-lookup" "wasi:sockets/network" "wasi:sockets/tcp-create-socket"]
+  //jank/clock:clock :jank proven ["wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] headroom ["wasi:cli/environment"]
+  //src/mini:mini.app :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.core :clj proven ["wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"] headroom ["wasi:clocks/monotonic-clock"]
+  //src/mini:mini.core :lpy proven ["wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"]
+  //src/mini:mini.core :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.unused :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+exit 0
+== build-lock caps + verify
+build-lock: :caps <- caps.proof.edn (5 targets, 7 legs) -> test-fixtures/build/mini/bazel.lock.edn
+exit 0
+build-lock: FAIL test-fixtures/build/mini/bazel.lock.edn: :generated-digest 5910b0e0b2e53a17952ada4f8ee7fbd65a960bf02780cb322038129f09e5d3c6 is not the sha256 of bazel.vs.edn (8403a30668f2f213b3d5f3f79ce056b0badabd799966a070c70e0c44b08a2dc8)
+exit 1
+== caps-diff vs the fixture-stated lock (HEAD before this change)
+build-lock: caps + //:miniprobe :glojure wasi:cli/environment
+build-lock: caps + //:miniprobe :glojure wasi:cli/exit
+build-lock: caps + //:miniprobe :glojure wasi:cli/stderr
+build-lock: caps + //:miniprobe :glojure wasi:cli/stdin
+build-lock: caps + //:miniprobe :glojure wasi:cli/stdout
+build-lock: caps + //:miniprobe :glojure wasi:clocks/monotonic-clock
+build-lock: caps + //:miniprobe :glojure wasi:clocks/wall-clock
+build-lock: caps + //:miniprobe :glojure wasi:filesystem/preopens
+build-lock: caps + //:miniprobe :glojure wasi:filesystem/types
+build-lock: caps + //:miniprobe :glojure wasi:io/poll
+build-lock: caps + //:miniprobe :glojure wasi:io/streams
+build-lock: caps + //:miniprobe :glojure wasi:random/random
+build-lock: caps + //:miniprobe :glojure wasi:sockets/tcp
+build-lock: caps + //:miniprobe :glojure wasi:sockets/udp
+build-lock: caps + //jank/clock:clock :jank wasi:cli/exit
+build-lock: caps + //jank/clock:clock :jank wasi:cli/stderr
+build-lock: caps + //jank/clock:clock :jank wasi:cli/stdout
+build-lock: caps + //jank/clock:clock :jank wasi:clocks/monotonic-clock
+build-lock: caps + //jank/clock:clock :jank wasi:clocks/wall-clock
+build-lock: caps + //jank/clock:clock :jank wasi:filesystem/types
+build-lock: caps + //jank/clock:clock :jank wasi:io/streams
+build-lock: caps - //src/mini:mini.core :glj wasi:http/types
+build-lock: caps - //src/mini:mini.core :glj wasi:io/streams
+build-lock: caps - //src/mini:mini.core :jank wasi:cli/stdout
+build-lock: caps - //src/mini:mini.core :jank wasi:io/streams
+build-lock: caps-diff 21 added · 4 removed
+build-lock: FAIL test-fixtures/build/mini/bazel.lock.edn: :generated-digest 5910b0e0b2e53a17952ada4f8ee7fbd65a960bf02780cb322038129f09e5d3c6 is not the sha256 of bazel.vs.edn (8403a30668f2f213b3d5f3f79ce056b0badabd799966a070c70e0c44b08a2dc8)
+exit 1
+== check-caps-drift --root mini
+check-caps-drift: GREEN test-fixtures/build/mini: 7 legs (0 manifest-only), drift holds, every proven set on file
+exit 0
+== check-caps-drift tree
+check-caps-drift: GREEN .: 361 wasm artifacts, all with a proven set on file · 1 caps roots, 7 legs (0 manifest-only), drift holds · 3 EXPECT-RED fixture dirs skipped
+exit 0
+== check-build-lock tree
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: RED test-fixtures/build/mini: :generated-digest 5910b0e0b2e53a17952ada4f8ee7fbd65a960bf02780cb322038129f09e5d3c6 is not the sha256 of bazel.vs.edn (8403a30668f2f213b3d5f3f79ce056b0badabd799966a070c70e0c44b08a2dc8)
+check-build-lock: RED .: 1 of 2 lockfiles fail
+exit 1

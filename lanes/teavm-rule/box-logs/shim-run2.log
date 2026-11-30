@@ -1,0 +1,6 @@
+teavm-shim: //:mini_java_teavm crossing 24 unattributed 0 inferred 3 findings 0
+
+real	0m2.138s
+user	0m2.022s
+sys	0m0.550s
+shim-exit=0
