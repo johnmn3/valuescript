@@ -29,6 +29,7 @@
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <ftw.h>
 #include <limits.h>
 #include <signal.h>
 #include <spawn.h>
@@ -252,6 +253,14 @@ static int sibling_adopt(const char *fronts, const char *mine, const char *dir) 
   return ok;
 }
 
+static int rm_one(const char *p, const struct stat *st, int flag, struct FTW *ftw) {
+  (void) st; (void) flag; (void) ftw;
+  remove(p);
+  return 0;
+}
+/* `rm -rf dir`, symlinks not followed */
+static void rm_tree(const char *dir) { nftw(dir, rm_one, 16, FTW_DEPTH | FTW_PHYS); }
+
 /* the front's two compiles (its sources, then the module) by `builder`, into <tmp>; 1 on success */
 static int rebuild_in(const char *tmp, const char *builder, const char *entry, const char *list, const char *log,
                       const char *wasm) {
@@ -299,9 +308,7 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   else remove(dst);
   snprintf(dst, sizeof dst, "%s/front.sources", dir);
   if (rename(man, dst) != 0) return 0;
-  remove(list);
-  remove(log);
-  rmdir(tmp);
+  rm_tree(tmp);   /* the compile's scratch too (TMPDIR was here): MEASURED 9.5 MB left per rebuild before */
   return 1;
 }
 

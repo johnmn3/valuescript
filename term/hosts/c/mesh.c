@@ -694,6 +694,133 @@ static void rc_miss(int argc, char **argv) {   /* argv: "mesh" "--run-cache" <bi
   perror("vs-embed mesh --run-cache: exec bin/vs");
   _exit(127);
 }
+/* " NAME=value" for every quoted name of the vector `marker` opens in the .vs source `src` (vs.main's own lists: the
+ * switches the native front keys its run cache by); VS_SOURCE_DIR and VS_FRONT, which the front sets itself when the
+ * environment does not, take `sdir` and `front`. 0 when the list cannot be read. */
+static int rc_vs_switches(const char *src, const char *marker, const char *sdir, const char *front, char *out, size_t cap,
+                          size_t *k) {
+  size_t n;
+  char *s = slurp_file(src, &n), *b, *e;
+  if (!s || !(b = strstr(s, marker)) || !(e = strstr(b, "]"))) { free(s); return 0; }
+  *e = 0;
+  for (char *q = strchr(b + strlen(marker), '"'); q; q = strchr(q, '"')) {
+    char *z = strchr(++q, '"');
+    if (!z) break;
+    *z = 0;
+    const char *v = getenv(q);
+    if (!v || !*v) v = !strcmp(q, "VS_SOURCE_DIR") ? sdir : !strcmp(q, "VS_FRONT") ? front : "";
+    int m = snprintf(out + *k, cap - *k, " %s=%s", q, v ? v : "");
+    if (m < 0 || (size_t)m >= cap - *k) { free(s); return 0; }
+    *k += (size_t)m;
+    q = z + 1;
+  }
+  free(s);
+  return 1;
+}
+/* THE ONE ENTRY (2026-11-30, John's 9:41 AM ET brief, item 4): with the native front built, the hand-off serves the
+ * native front's entry — <cache>/vs/run-mesh/<src/vs/main/run.vs run-cache-key>, its `paths`, `stats` (one
+ * `<dev>:<ino>:<size>:<mtime ns>` a path, "-" for none) and `switches` (vs.main.build/guest-switches and run.vs
+ * run-cache-env-keys, " mesh-link=1 host=embed") — and runs it as the front's mesh-exec does: vs-embed-native beside the
+ * native launcher, the working directory preopened. MEASURED before (lanes/run-cache-key/latency-handoff.txt, 9:26 AM
+ * ET): the hand-off read only the leg's vs/mesh-run, so every warm native run missed it and paid the front (710 ms
+ * trivial against 209 ms on the leg's entry). Never returns: a hit execs the native embedder, a miss bin/vs. */
+static void rc_native(int argc, char **argv, const char *vsroot, const char *file, int i, int workers, const char *base) {
+  static char root[4096], cwd[4096], abs[8400], dir[8400], p[8600], front[8600], sw[16384], wbuf[16], d16[17], imd[17];
+  const char *r = getenv("VSROOT");
+  snprintf(root, sizeof root, "%s", r && *r ? r : vsroot);   /* the front's :vsroot (vs.c: VSROOT, else its build's tree) */
+  if (!getcwd(cwd, sizeof cwd)) rc_miss(argc, argv);         /* vs.c hands the front its getcwd as PWD */
+  const char *f = file;
+  while (f[0] == '.' && f[1] == '/') f += 2;
+  if (file[0] == '/') snprintf(abs, sizeof abs, "%s", file); else snprintf(abs, sizeof abs, "%s/%s", cwd, f);
+  /* the front: VS_FRONT, else vs.c's <cache>/front/<the tree's realpath, / as %>/front.wasm */
+  const char *vf = getenv("VS_FRONT");
+  if (vf && *vf) snprintf(front, sizeof front, "%s", vf);
+  else {
+    char real[4096], ac[4400];
+    const char *c = getenv("VS_AOT_CACHE"), *x = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+    if (c && *c) snprintf(ac, sizeof ac, "%s", c);
+    else if (x && *x) snprintf(ac, sizeof ac, "%s/vs/aot", x);
+    else if (h && *h) snprintf(ac, sizeof ac, "%s/.cache/vs/aot", h);
+    else rc_miss(argc, argv);
+    if (!realpath(root, real)) rc_miss(argc, argv);
+    for (char *q = real; *q; q++) if (*q == '/') *q = '%';
+    snprintf(front, sizeof front, "%s/front/%s/front.wasm", ac, real);
+  }
+  const char *vp = getenv("VALUESCRIPT_PATH");
+  if (vp && *vp) snprintf(p, sizeof p, "%s", vp); else snprintf(p, sizeof p, "%s/src/vs/kernel/wasm/valuescript.wasm", root);
+  if (!rc_digest16(p, d16)) rc_miss(argc, argv);
+  int k = snprintf(dir, sizeof dir, "%s/vs/run-mesh/", base);
+  for (const char *q = root; *q && k < (int)sizeof dir - 1; q++) dir[k++] = *q == '/' ? '%' : *q;
+  k += snprintf(dir + k, sizeof dir - (size_t)k, "@@");
+  for (const char *q = abs; *q && k < (int)sizeof dir - 1; q++) dir[k++] = *q == '/' ? '%' : *q;
+  k += snprintf(dir + k, sizeof dir - (size_t)k, "@@b%s", d16);
+  const char *im = getenv("VS_CLI_SESSION_IMAGE");
+  if (im && *im) { if (!rc_digest16(im, imd)) rc_miss(argc, argv); k += snprintf(dir + k, sizeof dir - (size_t)k, "@@s%s", imd); }
+  if (k >= (int)sizeof dir - 1) rc_miss(argc, argv);
+  /* the switches, as run.vs run-switches-base writes them */
+  char sdir[8400];
+  snprintf(sdir, sizeof sdir, "%s", abs);
+  char *sl = strrchr(sdir, '/');
+  if (sl) *sl = 0;
+  size_t n = 0;
+  sw[0] = 0;
+  snprintf(p, sizeof p, "%s/src/vs/main/build.vs", vsroot);
+  if (!rc_vs_switches(p, "(def guest-switches", sdir, front, sw, sizeof sw, &n)) rc_miss(argc, argv);
+  snprintf(p, sizeof p, "%s/src/vs/main/run.vs", vsroot);
+  if (!rc_vs_switches(p, "(def ^:private run-cache-env-keys", sdir, front, sw, sizeof sw, &n)) rc_miss(argc, argv);
+  snprintf(sw + n, sizeof sw - n, " mesh-link=1 host=embed");
+  snprintf(p, sizeof p, "%s/switches", dir);
+  size_t hn;
+  char *have = slurp_file(p, &hn);
+  if (!have) rc_miss(argc, argv);
+  int ok = !strcmp(have, sw);
+  if (!ok && im && *im) {
+    static char want[16600];
+    snprintf(want, sizeof want, "%s session-image=image:%s:%s", sw, im, imd);
+    ok = !strcmp(have, want);
+  }
+  free(have);
+  if (!ok) rc_miss(argc, argv);
+  /* the stats: every path's signature now, as fs/stat-sig writes it ("-" for a path that was absent) */
+  size_t np, ns;
+  snprintf(p, sizeof p, "%s/paths", dir);
+  char *paths = slurp_file(p, &np);
+  snprintf(p, sizeof p, "%s/stats", dir);
+  char *stats = slurp_file(p, &ns);
+  ok = paths && stats;
+  char *sp = NULL, *ss = NULL, *a = ok ? strtok_r(paths, "\n", &sp) : NULL, *b = ok ? strtok_r(stats, "\n", &ss) : NULL;
+  int count = 0;
+  for (; ok && a && b; a = strtok_r(NULL, "\n", &sp), b = strtok_r(NULL, "\n", &ss), count++) {
+    struct stat st;
+    char sig[128];
+    if (stat(a, &st)) snprintf(sig, sizeof sig, "-");
+    else snprintf(sig, sizeof sig, "%llu:%llu:%lld:%lld%09ld", (unsigned long long)st.st_dev, (unsigned long long)st.st_ino,
+                  (long long)st.st_size, (long long)st.st_mtim.tv_sec, st.st_mtim.tv_nsec);
+    if (strcmp(sig, b)) ok = 0;
+  }
+  ok = ok && !a && !b && count > 0;
+  free(paths); free(stats);
+  if (!ok) rc_miss(argc, argv);
+  snprintf(p, sizeof p, "%s/prog.threads.wasm", dir);
+  static char tcb[8700];
+  snprintf(tcb, sizeof tcb, "%s.tcb.json", p);
+  if (access(p, R_OK) || access(tcb, R_OK)) rc_miss(argc, argv);
+  /* mesh-exec: <aot dir>/vs-embed-native mesh <tw> --workers N [-- args], VS_MESH_PREOPEN = the front's pwd */
+  static char emb[4400];
+  const char *va = getenv("VS_AOT");
+  if (va && *va) { snprintf(emb, sizeof emb, "%s", va); char *s2 = strrchr(emb, '/'); if (s2) *s2 = 0; strncat(emb, "/vs-embed-native", sizeof emb - strlen(emb) - 1); }
+  else snprintf(emb, sizeof emb, "%s/spike/chicory-selfhost/aot/out/vs-embed-native", root);
+  if (access(emb, X_OK)) rc_miss(argc, argv);
+  snprintf(wbuf, sizeof wbuf, "%d", workers);
+  char **nv = malloc(sizeof(char *) * (size_t)(argc + 8));
+  int m = 0;
+  nv[m++] = emb; nv[m++] = "mesh"; nv[m++] = p; nv[m++] = "--workers"; nv[m++] = wbuf;
+  if (i < argc) { nv[m++] = "--"; for (; i < argc; i++) nv[m++] = argv[i]; }
+  nv[m] = NULL;
+  setenv("VS_MESH_PREOPEN", cwd, 1);
+  execv(emb, nv);
+  rc_miss(argc, argv);
+}
 /* a hit: argv rewritten to `mesh <entry>/prog.threads.wasm --workers N [-- args]`, the environment the leg's run sets
  * (run_default_mesh: VS_MESH_FALLBACK=1, VS_MESH_PREOPEN=$PWD); a miss does not return */
 static int rc_route(int argc, char **argv, char ***out) {
@@ -739,6 +866,10 @@ static int rc_route(int argc, char **argv, char ***out) {
   const char *base = getenv("XDG_CACHE_HOME");
   char home[4096];
   if (!base || !*base) { const char *h = getenv("HOME"); if (!h) rc_miss(argc, argv); snprintf(home, sizeof home, "%s/.cache", h); base = home; }
+  /* THE FLIP's configuration (bin/vs: the native front when it is built and VS_ENGINE is not wasmtime): the entry is
+   * the native front's own — read where it writes it, run on the host it runs it on */
+  if (snprintf(tmp, sizeof tmp, "%s/spike/chicory-selfhost/aot/out/vs", vsroot) >= (int)sizeof tmp) rc_miss(argc, argv);
+  if (!rc_env_is("VS_ENGINE", "wasmtime") && access(tmp, X_OK) == 0) rc_native(argc, argv, vsroot, file, i, workers, base);
   int k = snprintf(dir, sizeof dir, "%s/vs/mesh-run/", base);
   for (const char *p = vsroot; *p && k < (int)sizeof dir - 1; p++) dir[k++] = *p == '/' ? '%' : *p;
   k += snprintf(dir + k, sizeof dir - (size_t)k, "@@");

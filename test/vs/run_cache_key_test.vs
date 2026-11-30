@@ -122,3 +122,21 @@
         k2 (key-of {"VALUESCRIPT_PATH" b1 "VS_CLI_SESSION_IMAGE" p})]
     (is (not= k1 k2))
     (is (str/ends-with? k2 (str "@@s" (sha16 "image after, relinked"))))))
+
+;; THE MOVE ACROSS DEVICES (fs/move-file, 2026-11-30): a compile's outputs leave TMPDIR by move-file. On one file system
+;; it is one rename; across two (the native receipts: TMPDIR=/tmp on /dev/vdc, the output on /dev/vdb — this runner
+;; preopens one tree, so the copy arm is exercised there, lanes/run-cache-key/move-*.txt) the bytes are copied beside
+;; the destination and renamed in. Either way: the destination holds the source's bytes, the source is gone.
+(deftest move-file-moves-bytes-and-leaves-no-source
+  (let [src (str scratch "/move/from/core.wasm")
+        dst (str scratch "/move/to/core.wasm")
+        bytes (fs/read-text "/src/vs/kernel/wasm/core.wasm")]
+    (fs/mkdirs (str scratch "/move/from")) (fs/mkdirs (str scratch "/move/to"))
+    (fs/write-file src bytes)
+    (is (fs/move-file src dst))
+    (is (not (fs/file? src)))
+    (is (= (fs/size "/src/vs/kernel/wasm/core.wasm") (fs/size dst)))
+    (is (= bytes (fs/read-text dst)))
+    (testing "a source that is not there moves nothing and leaves no part beside the destination"
+      (is (not (fs/move-file (str scratch "/move/from/absent.wasm") (str scratch "/move/to/absent.wasm"))))
+      (is (= ["core.wasm"] (vec (fs/list-names (str scratch "/move/to"))))))))
