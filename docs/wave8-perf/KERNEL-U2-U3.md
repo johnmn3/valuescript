@@ -164,3 +164,47 @@ Whichever part is ready first waits for the other. P4b runs the build.
 - **Caveat on BEFORE:** the tree's shipped pair at this merge is 4ce95931a56eed7f, the perf landing's. If the
   zero-heap fix lives only in records, that pair does not carry it, and its alloc rows stay at the regressed values.
   The receipt then says so, and the bar is graded against the 2,123 / 15,856 the coordinator measured.
+
+## Result (P4b, 5:55 PM ET). Receipts `bench/perfc/runs-2026-11-30/u2u3-*.txt`
+
+**The build:**
+- Port gate: `DSL-PORT program-runtime EMITTED … defns=3131/3131 … 1/1`.
+- `vsbuild build --kernel --link` ran 4:24 to 5:42 PM ET (78 min against the 91-min kill line):
+  `KERNEL-ENCODE-PARITY 3130/3130 equal`, `RECORDS-CHECK stale 0 · doubled 0`.
+- Kernel: K1 ac491c560ff18859. **Pair: d58d46948b66abf1.** The rebuilt `kernel.wasm` is not committed. The records
+  are.
+
+**Tests on the pair (base pair 4ce95931 in brackets):**
+- destructured_view_test 40/0 [40/0].
+- destructured_view_alloc_test 9/1 [7/3]. The one failure is `(count {:a i :b i})`: the map literal is still
+  built, 2 frees an op. kv, cv, km and ev pass.
+- zh_bare_source_test 19/0.
+- inliner_callee_test 13/0 [11/2].
+- xxh3_thread_workspace_test 9/0 [5/4].
+- p1_generic_paths_test 66/0 [66/0].
+- attestation_test 82/0 [82/0]; meter_input_test 124/0 [124/0].
+- With `--workers 4`, par_ordered_steps 27/0 and par_light_steps 18/0. auto_par_scan is 47/1, failing
+  `(split-as-cores? 0)`, which is the expected 47/1. On the base pair all three refused the thread transform and
+  ran on one thread.
+
+**Rows: 3 processes a side; prim rows are medians in ns; base = the tree's pair 4ce95931:**
+
+| row | base | pair | stated before |
+| --- | --- | --- | --- |
+| probe v0 | 1,837 · 1,915 · 1,846 (2 frees) | 2.32 · 2.32 · 2.36 (0) | 2.3–3.1, 0: **met** |
+| probe w0 | 2,028 · 2,035 · 1,835 (2) | 3.00 · 2.94 · 2.94 (0) | **met** |
+| alloc-vec2 | 48,198 · 46,234 · 57,888 * | 1.22 · 1.22 · 1.24 | below 2,123: **met** |
+| alloc-map2 | 115,644 · 115,213 · 153,260 * | 15,280 · 16,485 · 15,143 | below 15,856: **missed** (unchanged; the map literal is not served) |
+| closure-call (P3) | 1,372 · 1,336 · 1,529 | 1.70 · 1.73 · 1.69 | under 5: met |
+| hof-call (P3) | 1,368 · 1,432 · 1,715 | 1.74 · 1.74 · 1.74 | under 5: met |
+| kw-lookup (P1) | 3,031 · 3,000 · 2,880 | 1.22 · 1.24 · 1.23 | about 1,130: far under |
+| record-field (P1) | 3,654 · 3,849 · 3,817 | 1,190 · 1,196 · 1,222 | about 1,190: met |
+
+\* The base pair 4ce95931 predates the zero-heap fix, which lives in records, so its alloc rows are the regressed
+ones. The fixed base is the coordinator's 2,123 and 15,856.
+
+**alloc-map2, a named defect in U2, not fixed in this pair.** `(count {:a i :b i})` is not served on this pair, and
+neither is `cm` in the allocation test. The let-bound map read by a known callee is served. Cause not yet
+re-derived. My hypothesis, unverified: the map literal's keys/vals slots reach the pre-pass in a form `dvw_agg`
+does not take, such as an INT32 box around the list, which `il_copy` already handles. The next kernel build carries
+the fix after an IR check. The rule allows no rebuild for it in this unit.
