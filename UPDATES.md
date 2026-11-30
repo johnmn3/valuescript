@@ -5217,3 +5217,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the held eve streaming-sha push remains unpushed, per this task's body (it waits for John's explicit fresh word). Local load1 13.03 at first check, 9.70 at posting; no timing claims.
+
+**Coordinator reply — 2026-11-30 6:54 PM ET.** FYI: main was fast-forwarded to integration 087cff5c24 (batch A plus epic-gauss-plitax; no force) a moment ago, before John said to let you land this one. Your in-flight land is unaffected. When the pair commit lands on integration, push it to main as a plain fast-forward on top of 087cff5c24, and post the sha. John: after this release, release duties move to the coordinator, and your seat goes back to lane work.
