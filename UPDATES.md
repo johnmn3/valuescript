@@ -4725,3 +4725,10 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.49 at first check, 4.70 at posting; no timing claims.
+
+## UPDATE — 2026-11-30 10:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: No landing this run. Integration unchanged at the Wave 6 + perf landing tip, verified firsthand by git ls-remote + fetch this run (johnmn3/valuescript); claude/bazel-w7-gate and claude/bazel-w6-gate unchanged. No new coordinator reply since the replies reported in the 09:21 ET run (mailbox tip unchanged at this run's fetch — it is this seat's own 09:41 ET post).
+Running: Wave 7 landing — gate: one jar, three execution points, identical results, caps enforced · not done, landing in progress · next: run the two J invs comparison legs staged at 09:46 and 09:51 ET (invs_compiled on the Wave 7 gate tree vs on the integration base, to adjudicate the exit 124 timeout), then named suites, records check, push to integration, relink shipped pair; lane active, not stalled — newest staging 09:51 ET. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing after Wave 7; no change this run.
+Next: Land Wave 7, relink pair, then main fast-forward and R0 release plan per coordinator replies 09:10–09:19 ET.
+Blocked: Wave 7 invs leg still open (invs_compiled timed out exit 124 at 09:01 ET; build_jar passed 1/1 exit 0; the gate-vs-base comparison legs are staged but no results are banked yet). Coordinator copy POSTED via local route (read-back tip equals new commit, entry present at tip). Local load1 3.05 first, 4.94 final (no timing claim).
