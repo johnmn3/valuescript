@@ -139,3 +139,60 @@ Sibling suites on this merged tree (cap-p1 @ 3f87217af5): `host_roots_test` 48/0
   Grant enforcement there = admission (refuse before start) + wasmtime's WASI flags; wasmtime has no
   per-import preview1 denial, so a refused leg is never started rather than started narrowed.
 - endive-in-TeaVM as the in-VS engine; compiled `vs compile` legs (outside the stand-in slice).
+
+## Update — 2026-11-29 ~10:45 PM ET: the three-point test (coordinator correction 10:00 PM ET, 90161f1eff)
+
+Continued from 640ee37fc1. Folded teavm-driver's JVM runner in by merge of
+`claude/bazel-w7-jvm-runner @ d5b6daf7b7` into this lane branch only (c94be76fd2;
+nothing landed in integration). Their branch tip has since moved to 2148d134b7
+(a sandbox repro, fixtures only); the named commit is the one consumed.
+
+### The JVM point
+- `invs-runner/capability-map` + `capmap-edn`: admission now carries the
+  Layer-2 import→capability rows (from build-proof) and writes them as the
+  capability map on file for the leg digest (ruling 6279f59c: gates fail any
+  runtime with no map on file).
+- `invs-runner/jvm-plan`: VS admission first (refusal before any JVM starts);
+  an admitted leg becomes `clojure -M:endive-point <jar> --cache <dir> --leg vs --capmap <file>`.
+  `toolchain/invs-wasmtime.vs --point jvm --capmap <file>` drives it.
+- `hosts/jvm/src/vs/host/endive_point.clj` (alias `:endive-point`): reuses
+  teavm-driver's `vs.host.endive-jit` (jar-leg, grant-shape, JIT action key,
+  build-cas tier-2 store) rather than editing it. Their runner maps an import's
+  module name directly to a capability and never calls exports, so it cannot run a
+  preview1 leg; endive-point re-checks the grant itself against VS's capability
+  map (digest mismatch → "no capability map on file"; unmapped import or any cap
+  outside the grant → `REFUSED <cap>`, exit 3, every extra named), binds endive
+  WASI preview1 host functions only for granted imports, and calls `_start`.
+- Receipt `test-fixtures/build/w7-invs/RECEIPT-JVM.edn` (OpenJDK 21.0.13.1,
+  run.endive 1.2.0): print-42 → stdout `"42\n"`, exit 0, run 1 JIT cache `:miss`,
+  run 2 `:hit` on key adc471f1…, bound = `[wasi_snapshot_preview1/fd_write]` only;
+  sockets → VS planner REFUSED `wasi:sockets/tcp` (no argv), and endive-point's own
+  check REFUSED `wasi:sockets/tcp`, exit 3, no output.
+
+### Gate (box, ~10:40 PM ET, wasmtime 45.0.1, load ~15–20)
+`VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 bin/vs test --jobs 3 …`
+
+| test | result |
+|---|---|
+| invs_three_point_test | 44 passed, 0 failed |
+| invs_wasmtime_test | 41 passed, 0 failed |
+| invs_runner_test | 39 passed, 0 failed |
+| build_jit_test (teavm-driver, on merged tree) | 35 passed, 0 failed |
+| build_jar_test (1brc, on merged tree) | 40 passed, 0 failed |
+| hosts/jvm `clojure -M:endive-jit-test` (teavm-driver) | 3 tests, 15 assertions, 0 failures |
+
+`invs_three_point_test`: the receipts ran exactly these jars/legs; the JVM argv,
+capability map and JIT key are recomputed in VS and equal the receipt; in-VS
+stdout `"42\n"` = wasmtime receipt = both JVM runs; the out-of-grant
+`wasi:sockets/tcp` is refused by name at all three points (in-VS via check-world!,
+wasmtime planner + receipt, JVM planner + endive-point), with the leg digest and
+the `sock_send` import named. Negative check: altering the JVM receipt stdout
+makes the test fail.
+
+### Claimed / not claimed
+- Claimed: the coordinator's W7-C three-point test as specified (identical output
+  on the miniature jar, same out-of-grant capability refused by name) — green.
+- Not claimed: the plan's in-VS point as endive-in-TeaVM interpreted (needs the
+  W0-C tree); here in-VS is the pure-VS stand-in interpreter. The wasmtime and
+  JVM runs are host receipts re-verified in VS, not executed inside `bin/vs test`.
+  Compiled (non-miniature) VS legs are not run at any point. Nothing landed.
