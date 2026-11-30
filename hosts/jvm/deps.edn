@@ -28,5 +28,6 @@
   :endive-jit-test {:extra-paths ["test"]
                     :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
                                  run.endive/runtime {:mvn/version "1.2.0"}
-                                 run.endive/wasm {:mvn/version "1.2.0"}}
+                                 run.endive/wasm {:mvn/version "1.2.0"}
+                                 run.endive/wasi {:mvn/version "1.2.0"}}
                     :main-opts ["-m" "vs.host.endive-jit-test"]}}}

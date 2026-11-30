@@ -68,7 +68,7 @@
     (when (nil? j) (throw (ex-info (str "cannot read jar " (:jar m)) {:type :invs-wasmtime/missing-jar})))
     (try
       (let [p (if jvm?
-                (run/jvm-plan j leg {:jar-path (:jar m) :cache (or (:cache m) "jit-cache")
+                (run/endive-point-plan j leg {:jar-path (:jar m) :cache (or (:cache m) "jit-cache")
                                      :capmap-path (or (:capmap m) "leg.capmap.edn")})
                 (run/wasmtime-plan j leg (:out m) {:preopen (:preopen m)}))]
         (write-capmap! m p)

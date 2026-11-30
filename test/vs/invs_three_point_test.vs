@@ -43,7 +43,7 @@
     (is (= fx/label (get-in jv [:admitted :run1 :label])))))
 
 (deftest the-jvm-point-is-this-admission
-  (let [p (run/jvm-plan good-jar :vs {:jar-path (str fx-dir "mini-core-print-42.jar")
+  (let [p (run/endive-point-plan good-jar :vs {:jar-path (str fx-dir "mini-core-print-42.jar")
                                       :cache "/tmp/mbchk/jvm-cache"
                                       :capmap-path (str fx-dir "print-42.capmap.edn")})]
     (testing "the in-VS planner derives the JVM argv the receipt ran"
@@ -93,7 +93,7 @@
       (is (= 1 (get-in wt [:refused :exit]))))
     (testing "JVM: the planner refused it too, and the JVM point's OWN check (from the capability map) refused
               it by the same name, exit 3, nothing bound, no output"
-      (is (= name3 (:capability (ex-data (thrown (fn [] (run/jvm-plan sockets-jar :vs {})))))))
+      (is (= name3 (:capability (ex-data (thrown (fn [] (run/endive-point-plan sockets-jar :vs {})))))))
       (is (= name3 (get-in jv [:refused :capability])))
       (is (nil? (get-in jv [:refused :plan-argv])))
       (is (has-sub (get-in jv [:refused :plan-line]) (str "REFUSED " name3)))
