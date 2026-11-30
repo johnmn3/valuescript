@@ -163,3 +163,19 @@ latency-fixes.txt (interleaved 3×5, load 17–26, bigjob.lock held elsewhere):
   c-before big: 1203 ms (900–2118)
 == end 10:11:53 ET
 run_cache_key_test 34 passed, 0 failed · main_test 228/6, FAIL lines identical · gen-fresh PASS (Starlark regenerated, stamp 7b80c5e0) · records stale 0 · doubled 0
+
+### MUST-LAND re-merge (coordinator 11:46 / 12:11 PM ET, John: "Make sure those fixes make it into our push to main"), 12:02–13:39 ET
+Merged integration three times as it moved (merge, no rebase): 0345be93d3 → c5012ca0fc, e5bb0b72e7 (PAR ordered steps) → 87a3a20bd6, be02501046 (pair relink) → b37d78d0d8.
+Conflicts: one per merge for the first two, bazel/gen/gen.manifest only (generated; its keys.edn digest line). Resolved by regenerating with
+  toolchain/build-starlark.vs (stamps e7ccb557, bbba933f); keys.edn auto-merged byte-identical to the regeneration, carrying integration's keys
+  (build-jar, build-jit, invs-*, vs.analyzer, vs.macros) and this fix's (main.build, main.fs, main.run). Third merge (relink): clean.
+No source file was changed by both sides (comm of the two diffs from base 3bfc095ecd: bazel/gen/gen.manifest, bazel/gen/keys.edn only).
+At b37d78d0d8 (integration be02501046 merged):
+  run_cache_key_test 34 passed, 0 failed (logs/run_cache_key-merge-be02.log; also 34/0 at c5012ca0fc and 87a3a20bd6)
+  main_test 228 passed, 6 failed; integration be02501046 as is: 228/6; FAIL lines identical (diff empty) (logs/main_test-{merge,int}-be02.log;
+    same at 0345be93d3 and e5bb0b72e7)
+  gen-fresh PASS both halves (logs/gen-fresh-merge-be02.log)
+  records (compiled records.vs, wasmtime --env PWD --dir /::/ check records): definitions 18747 · stale 0 · doubled 0 (logs/records-merge-be02.log)
+  The relinked pair gets its own key: warm entries are @@b4ce95931a56eed7f (were @@bf7a16406d0478f27) — the fix doing its job.
+  Warm latency (latency-merge-be02.txt, run 3, interleaved 3×5, load 19–21), median of 15: a trivial 165 ms (was 181), a big 708 ms (was 715);
+    a-leg 215 / 967; program alone (vs-embed-native on the entry's prog.threads.wasm) 198 / 900. Runs 1–2 in that file have invalid alone rows (noted there).
