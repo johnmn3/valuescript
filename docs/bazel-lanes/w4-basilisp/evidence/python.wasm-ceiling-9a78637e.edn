@@ -1,0 +1,12 @@
+; Canonical venue (J) python.wasm digest from W3-D-2 / W4-B-1.
+;; The blob is not on this box, so its import section was not re-proven.
+;; Gates fail a runtime with no capability map on file: this file records the
+;; digest and the absence of a proof, it is not a ceiling map.
+{:kind :venue-canonical
+ :runtime-sha256 "9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7"
+ :size 29338256
+ :blob-on-box false
+ :import-count nil
+ :proven nil
+ :unknown :not-proven
+ :note "Same CPython 3.13.18 / wasi-sdk 24 series as the rehearsal 739110bc… ceiling (42 preview1 imports, 14 interfaces). Expected to match, not measured. Cannot be derived without the blob or an import-section dump from J."}

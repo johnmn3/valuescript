@@ -360,3 +360,18 @@
             " — spawn grant " (if g (pr-str (vec (sort (:caps g)))) "(budget)") " not enforced (:enforced false):"
             " not a passing leg until the cohost harness (or W6 check-world!/Roots) enforces ceiling ∩ grant ⊆ budget"
             " (John 6:04/6:24 PM ET + Coordinator 6:15 PM ET)")))))
+
+(defn runtime-pin-problem
+  "a shared runtime that is a build output not kept in git (W4-B's narrowed python.wasm, 7 MB) carries a pin in its
+   caps.modules.edn entry, :pin {:sha256 \"…\" :input-sha256 \"…\" :producer \"…\"}. -> nil when the runtime's digest
+   (nil when the file is absent) matches; else the red line, naming the producer and the input to make it from."
+  [label leg entry digest]
+  (let [pin (:pin entry)]
+    (cond (nil? pin) nil
+          (nil? digest)
+          (str "missing runtime " (:runtime entry) " of " label " leg " leg " (not in git) — produce it with "
+               (:producer pin) " from input sha256 " (:input-sha256 pin) "; expected sha256 " (:sha256 pin))
+          (not= digest (:sha256 pin))
+          (str "runtime " (:runtime entry) " of " label " leg " leg " has sha256 " digest ", not its pin " (:sha256 pin)
+               " — re-produce it with " (:producer pin) " from input sha256 " (:input-sha256 pin))
+          :else nil)))

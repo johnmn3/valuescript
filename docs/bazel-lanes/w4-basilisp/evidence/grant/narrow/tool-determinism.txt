@@ -1,0 +1,6 @@
+# two runs of narrow_python_wasm.py on rehearsal python.wasm 739110bc…, equal sha
+A aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf
+B aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf
+# two runs on test-fixtures/lpy-narrow/python-imports.skel.wasm, equal sha
+skel-A 2ad616d3f98d38b134157695d7f5c7b2111c2d9423ce8f526d34b7f3f0f41362
+skel-B 2ad616d3f98d38b134157695d7f5c7b2111c2d9423ce8f526d34b7f3f0f41362
