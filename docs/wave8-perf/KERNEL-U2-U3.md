@@ -136,3 +136,22 @@ Whichever part is ready first waits for the other. P4b runs the build.
    - every part's tests (Part 3: `xxh3_thread_workspace_test`, 9/0 expected);
    - `vs run --workers 4` on par_ordered_steps_test (27/0) and par_light_steps_test (18/0);
    - each part's rows, 3 processes a side through `/home/user/bin/probe`, loadavg in each receipt.
+
+**Frozen before the build (P4b, 4:07 PM ET).**
+- **Base:** `origin/perfc/release-2-perf` @ d1d430745fd, merged into this branch at 6a8709635f9. It carries the
+  zero-heap bare-source fix (24264687629), P2's array edge and P3's emitter unit. The merge was clean and changed
+  no kernel source.
+- **Kernel edits the pair carries, and nothing else:**
+  - Part 1: `program_runtime.vs` `dvw_*` (P4b).
+  - Part 2: `program_runtime.vs` THE INLINER (P3).
+  - Part 3: `xxhash.vs`, `thread_word.vs`, `digest_module.vs` (P1).
+- **P5's seal is out.**
+- **Tests on the pair:**
+  - destructured_view_test and destructured_view_alloc_test (VS_TALLY_STATS=1);
+  - inliner_callee_test, xxh3_thread_workspace_test, p1_generic_paths_test;
+  - attestation_test (82/0) and meter_input_test (124/0);
+  - `vs run --workers 4` on par_ordered_steps_test (27/0), par_light_steps_test (18/0) and auto_par_scan_test (47/1).
+- **Rows, 3 processes a side (base pair = the tree's shipped pair at this merge):**
+  - probe v0/w0, alloc-vec2, alloc-map2;
+  - closure-call, hof-call;
+  - kw-lookup, record-field.
