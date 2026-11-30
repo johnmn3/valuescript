@@ -1005,3 +1005,11 @@ Moved: claude/bazel-w6-prep @ 92521fffab2ea8bfee365e341eea0d97dd36897a (ls-remot
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 92521fffab2e..., 5386e8327e68...
 Next: confirm regeneration at the producers (build-gen, build-starlark, gen-fresh PASS both halves) on 92521fff, then re-file the prep pin for Toby's w6b re-run.
 Blocked: none
+
+## eve-release — 2:07 AM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep)
+Gate: Toby 1:24 AM ET (owner eve-release, assigned 1:24 AM; no newer coordinator reply since 1:16 AM): reconcile host.vs, apply the two build_dispatch BEP fixes, regenerate, gen-fresh PASS, re-file the prep pin · BEP fixes done on the branch; regeneration confirmation and pin re-file not done
+Moved: claude/bazel-w6-prep @ 92521fffab2ea8bfee365e341eea0d97dd36897a (ls-remote 2:05 AM ET), unchanged since the 1:35 AM ET BEP-fix commit. claude/bazel-w6-gate @ 6e7fb3cc0bf01a5269fabcecd66d4950d38f409d (was 5386e832). claude/bazel-w6-reload @ 6f5e50a09d and integration @ 9c8cd10153 unchanged.
+Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 92521fffab2e..., 6e7fb3cc0bf0...
+Next: confirm regeneration at the producers (build-gen, build-starlark, gen-fresh both halves) on 92521fff and re-file the prep pin for Toby's w6b re-run on J.
+Blocked: none
