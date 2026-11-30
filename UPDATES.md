@@ -1268,3 +1268,11 @@ Moved: FILED JOB REQUESTS **W7G-1-REFILE** and **W7-PREVIEW-BATTERY-1**. John ap
 Evidence: the request files above; receipts on -w7-gate-b docs/bazel-lanes/w7-gate-b/runs/ and -w7-preview-r2 docs/w7-landing-preview/runs-r2/
 Next: venue receipts via Toby. Nothing landed, tagged, or pushed to claude/*.
 Blocked: none
+
+## jolt-clj-body — 08:17 ET
+Lane: W4-D (drift + budgets)
+Gate: Wave 7 jobs FILED 7:54 AM ET (John approved 7:42 AM ET) to Toby per JOB-QUEUE.md: W7G-1-REFILE @ 0557ea0a29 (gate-b; pin unchanged) and W7-PREVIEW-BATTERY-1 @ 6ee80cebd5 (bazel-grok/jolt-clj-body-w7-preview-r2; re-pinned after claude/bazel-w6-gate moved to 7db53bff24). Nothing landed; no claude/* push.
+Moved: filing commit bazel-grok/jolt-clj-body-w7gate @ 62bae7c445; mailbox 577dcee191 (requests at docs/w4d-drift-budgets/job-requests/W7G-1-REFILE-2026-11-30.md, W7-PREVIEW-BATTERY-1-2026-11-30.md). r2 box: gen-fresh PASS, caps-drift GREEN 379, build-lock GREEN, records 0/0, --tree 383/0, package 8/8, suites 9/9. this run git ls-remote: 577dcee1912ce9706a82057d079be89b0cd623d1	refs/heads/bazel-grok/jolt-clj-body; f02dc86af05485456c7dcf6f163b78f6da1ffd34	refs/heads/bazel-grok/jolt-clj-body-w4d; df6ca1c9743095ec056669504c2d47cda3715bd7	refs/heads/claude/bazel-w4-drift-tree
+Evidence: -w7gate docs/bazel-lanes/w7-gate-b/job-requests/; -w7-preview-r2 docs/w7-landing-preview/runs-r2/; box logs /workspace/bazel-vs-impl/lanes/w67-preview/logs/r2-*
+Next: venue receipts via Toby (W7G-1-REFILE first, then the preview battery); rebase/re-pin both once Wave 6 lands on integration.
+Blocked: none (Wave 6 landing is Toby's; W7G-1 does not hold the code landing per Toby).
