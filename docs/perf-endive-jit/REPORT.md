@@ -555,3 +555,54 @@ In the two quiet rounds (load 4.5–7.7), stock → patched:
 | seen | 1944, 2200 | 502, 507 |
 
 Cold is the one cell that is not clearly settled: a quiet re-measure follows before the default flips.
+
+## Function cache v4: parallel emission, body-less classes off the critical path; default ON (2026-11-30 ~6:25 PM ET)
+
+The endive build is now 1.2.0-vs-fncache.4, patches 0001–0004 (endive-patch/README.md).
+
+**Profile** (cold fib, `-Dendive.compile.trace=true`, JDK 21, load 15–25): FuncGroup emission 1.7–2.6 s; the main
+class 0.6–1.1 s, nearly all call_indirect dispatch; the whole-module blob jar 0.27–0.49 s (deflate); defining and
+verifying the classes 0.34–0.45 s; analyzer and Shaded ~0.1 s each.
+
+**0004** (real work removed or overlapped, no change to what runs):
+- FuncGroup classes are emitted on up to availableProcessors threads into their own collectors and then put in
+  chunk order. With this on, the default is 2048 functions per class (fib: 5 FuncGroups instead of 1). An explicit
+  `withMaxFunctionsPerClass` is kept. At the same functions per class, the classes are byte-identical to one-thread
+  emission (checked on fib). vs stock 1.2.0, only Shaded differs, as before.
+- MachineCall and the main class (with their dispatch chunks) are emitted on a second thread during the FuncGroups.
+  The result is used only if the layout (functions per class, interpreted set, bridges) did not change; otherwise
+  it is emitted again, serially.
+- call_indirect targets are computed once per type, testing each function type index once.
+- The blob is deflated at BEST_SPEED: about 4x faster, 1.86 MB either way.
+- Switches: `-Dendive.compiler.parallel=false` turns all of this off; `-Dendive.compile.trace=true` prints the phases.
+
+**Numbers** (compile ms, n=9 alternating, fresh JVM, JDK 25.0.5.1, load 18–104 from other lanes). Receipt:
+[endive-fncache-v4.txt](receipts/track-a/cold/endive-fncache-v4.txt).
+
+| cell | stock 1.2.0 | patched | delta | CPU ms stock / patched |
+|---|---|---|---|---|
+| cold fib (cache on, empty) | 2855 | 1803 | −37% | 6290 / 5330 |
+| cold fib, function cache off | 3141 | 1656 | −47% | 6140 / 4690 |
+| mini-core after fib (new program) | 3042 | 1364 | −55% | 5820 / 3660 |
+| fib after a one-function edit | 3343 | 1167 | −65% | 6020 / 2310 |
+| fib seen before, whole-module cache missing | 3238 | 518 | −84% | 5790 / 680 |
+| whole-module hit | 427 | 334 | −22% | 460 / 420 |
+
+Patched is ahead in every round of every cell except the blob hit (6 of 9). Disk: one fib compile stores 12 files,
+2.1 MB. run-ms is about the same (the cold run with the cache on and the mini run are ~70–115 ms slower: the
+deferred store's key hashing runs on the writer thread during the run).
+
+**Gate held → default ON.** `vs.host.endive-fncache/default-on?` is true: `~/.cache/vs-hosts/endive-fn`, pruned
+to 64 MB; `-Dvs.endive.fncache=off` turns it off. Checks at fncache.4:
+- endive-jit-test 15/15: cache off, on, and default.
+- invs-endive-test 8/8: off, on (empty and warm dir), and default. One cache-on run at load 88–150 had 5
+  failures that did not reproduce at load 16.
+- build_jit_test.vs pass: off, on, and default.
+- Verify mode passed on fib cold, fib cached, fib_edit after fib and mini after fib.
+- `endive-patch check` PASS on a fresh prepare.
+
+**Gaps.**
+- Class define/verify (~0.4 s) is still serial on the compile thread.
+- Cold with the cache on is ~150 ms behind cold with it off: lookups plus the store thread.
+- The deferred store competes with the run.
+- Parallel emission gives nothing on a 1-CPU host; there it is serial, at the same cost as before.

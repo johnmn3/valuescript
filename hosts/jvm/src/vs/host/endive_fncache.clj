@@ -10,7 +10,7 @@
    shutdown hook (and flush!) waits for them. The directory is kept under -Dvs.endive.fncache.max-mb (default 64):
    when over, the least recently used entries go until it is under 80% of that.
 
-   Off by default (default-on?). -Dvs.endive.fncache=on uses ~/.cache/vs-hosts/endive-fn, -Dvs.endive.fncache=<dir> that
+   On by default (default-on?). -Dvs.endive.fncache=on uses ~/.cache/vs-hosts/endive-fn, -Dvs.endive.fncache=<dir> that
    directory, -Dvs.endive.fncache=off turns it off."
   (:import [java.io ByteArrayOutputStream]
            [java.nio.file Files LinkOption Path StandardCopyOption]
@@ -22,9 +22,9 @@
 (set! *warn-on-reflection* true)
 
 (def default-on?
-  "whether the cache is on when -Dvs.endive.fncache is unset: off until it is a win on every case (cold, a new
-   program, an edit, a module seen before) against stock endive 1.2.0"
-  false)
+  "whether the cache is on when -Dvs.endive.fncache is unset: on since fncache.4 beat stock endive 1.2.0 on every case
+   (cold, a new program, an edit, a module seen before; receipts/track-a/cold/endive-fncache-v4.txt)"
+  true)
 
 (defn root []
   (let [p (System/getProperty "vs.endive.fncache")
