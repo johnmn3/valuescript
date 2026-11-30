@@ -8,6 +8,7 @@ vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core
 vs.wasm.backend/d-rung-addr
+vs.wasm.backend/d-rung-arr-aget
 vs.wasm.backend/d-rung-bit
 vs.wasm.backend/d-rung-count
 vs.wasm.backend/d-rung-dbl-lit

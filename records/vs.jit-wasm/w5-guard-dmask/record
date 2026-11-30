@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-dmask
+source src/vs/jit_wasm.vs
+span sha256:2cb29261e41a212b5af1cc5046193c16e120eb01c424128d6b85fdf5d109017a 101
+module fn fn.wasm sha256:cfbd9e959df6e66ba1551c663a45aa4198e7c9dd8c2ab835deb8375410e0fd85 500 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+inline vs.jit-wasm/w5-guard-dmask-key
+layout value
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
