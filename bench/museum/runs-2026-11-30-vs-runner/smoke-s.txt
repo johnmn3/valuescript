@@ -1,0 +1,7 @@
+[2026-11-30 09:56:13 AM ET] START builder f7a16406d0478f27 tree /workspace/museum-vs-runner/. sizes 's' sets base only '^(brc_plain|sales_rollup|log_status|csv_project|number_lines|log_to_tsv|lines_to_sink|report_to_sink|source_to_file|source_wordfreq|swap_counts|swap_stats|snapshot_to_sink|events_to_sink|word_freq|event_writes|event_format_batched|source_lines_to_writer)$' workers '1'
+[2026-11-30 09:56:17 AM ET] brc_plain s n=20000 [VS_F6=0] w=1: hash yes (dae15b5a9f705e97) allocs 709979 (35.50/unit) ns/unit 90697 load1 16.08 rc 0
+[2026-11-30 09:58:36 AM ET] sales_rollup s n=20000 [VS_F6=0] w=1: hash yes (21417af92bd8e39e) allocs 4473411 (223.67/unit) ns/unit 216501 load1 15.91 rc 0
+[2026-11-30 10:04:20 AM ET] log_status s n=20000 [VS_F6=0] w=1: hash yes (1b107241bae6eeca) allocs 2231104 (111.56/unit) ns/unit 211359 load1 13.45 rc 0
+[2026-11-30 10:06:38 AM ET] csv_project s n=20000 [VS_F6=0] w=1: hash yes (ebe8b9055c99203b) allocs 1249255 (62.46/unit) ns/unit 60306 load1 31.33 rc 0
+[2026-11-30 10:17:09 AM ET] number_lines s n=20000 [VS_F6=0] w=1: hash yes (5384fc591db8ed55) allocs 5456494 (272.82/unit) ns/unit 227179 load1 16.93 rc 0
+[2026-11-30 10:18:46 AM ET] log_to_tsv s n=20000 [VS_F6=0] w=1: hash yes (673bde3935b5f240) allocs 797347 (39.87/unit) ns/unit 61597 load1 16.08 rc 0
