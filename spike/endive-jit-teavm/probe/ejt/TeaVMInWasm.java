@@ -34,6 +34,8 @@ import org.teavm.vm.TeaVMOptimizationLevel;
  * runs compile-time code through a JVM class loader, and nothing this guest reaches uses it.
  */
 public final class TeaVMInWasm {
+    static boolean progress;
+
     private TeaVMInWasm() {
     }
 
@@ -42,6 +44,8 @@ public final class TeaVMInWasm {
         String mainClass = args[1];
         File out = new File(args[2]);
         int reps = args.length > 3 ? Integer.parseInt(args[3]) : 1;
+        // a fifth argument "progress": phases on stderr (a TeaVM C image has no system properties and no getenv)
+        progress = args.length > 4 && "progress".equals(args[4]);
         out.mkdirs();
         CompileTimeClassTable.install();
         for (int rep = 1; rep <= reps; rep++) {
@@ -49,24 +53,26 @@ public final class TeaVMInWasm {
             int problems = compileReporting(root, mainClass, out);
             long ms = (System.nanoTime() - t0) / 1_000_000;
             File wasm = new File(out, "fib.wasm");
-            System.out.println("TeaVMInWasm rep=" + rep + " ms=" + ms + " problems=" + problems + " out="
-                    + wasm.length() + "B");
+            say("TeaVMInWasm rep=" + rep + " ms=" + ms + " problems=" + problems + " out=" + wasm.length() + "B");
         }
     }
 
-    // the exception chain on stdout, class and message first: a TeaVM C image's uncaught-exception report prints
+    // the exception chain, class then message: a TeaVM C image's uncaught-exception report prints
     // only the frames
+    // one line on stdout, flushed: a TeaVM C image buffers stdout and loses the buffer if it aborts
+    static void say(String line) {
+        System.out.println(line);
+        System.out.flush();
+    }
+
     static int compileReporting(File root, String mainClass, File out) {
         try {
             return compile(root, mainClass, out);
         } catch (Throwable t) {
             for (Throwable c = t; c != null; c = c.getCause()) {
-                System.out.println("TeaVMInWasm FAILED: " + c.getClass().getName() + ": " + c.getMessage());
-                for (StackTraceElement e : c.getStackTrace()) {
-                    System.out.println("    at " + e);
-                }
+                say("TeaVMInWasm FAILED: " + c.getClass().getName());
+                say("TeaVMInWasm message: " + c.getMessage());
             }
-            System.out.flush();
             return -1;
         }
     }
@@ -81,6 +87,9 @@ public final class TeaVMInWasm {
             if (entry.isDirectory()) {
                 cp.add(entry);
             }
+        }
+        if (progress) {
+            say("TeaVMInWasm class path: " + cp.size() + " entries");
         }
         try (ResourceProvider rp = ResourceProvider.ofClassPath(cp)) {
             WasmGCTarget target = new WasmGCTarget();
@@ -99,6 +108,20 @@ public final class TeaVMInWasm {
             vm.setProgramCache(EmptyProgramCache.INSTANCE);
             vm.setCacheStatus(AlwaysStaleCacheStatus.INSTANCE);
             vm.setOptimizationLevel(TeaVMOptimizationLevel.ADVANCED);
+            if (progress) {
+                vm.setProgressListener(new org.teavm.vm.TeaVMProgressListener() {
+                    @Override
+                    public org.teavm.vm.TeaVMProgressFeedback phaseStarted(org.teavm.vm.TeaVMPhase phase, int count) {
+                        say("TeaVMInWasm phase " + phase + " count=" + count);
+                        return org.teavm.vm.TeaVMProgressFeedback.CONTINUE;
+                    }
+
+                    @Override
+                    public org.teavm.vm.TeaVMProgressFeedback progressReached(int progress) {
+                        return org.teavm.vm.TeaVMProgressFeedback.CONTINUE;
+                    }
+                });
+            }
             new PlatformPlugin().install(vm);
             new JCLPlugin().install(vm);
             new JSOPlugin().install(vm);
