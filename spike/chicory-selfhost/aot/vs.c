@@ -13,7 +13,7 @@
  * the file system at `/`, runs other programs through the bridge's proc family (aot/vs-bridge.h), and its exit code
  * is this command's.
  *
- * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/<source key>/ (main: front_key) holds the
+ * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/ holds the
  * current one (front.wasm, its front.names) and its manifest (front.sources: `<sha256> <path>` for every source its
  * compile composed — `vs compile <entry> --print-sources`, the front's own answer). A launch hashes those files; all
  * equal, the cached front runs. Any differing (or no cached front), the front is rebuilt by the cached front — or, the
@@ -144,33 +144,6 @@ static int manifest_current(const char *manifest) {
   }
   fclose(f);
   return ok && n > 0;
-}
-
-/* <cache>/front/<key>: the front's directory for this tree's front sources (see main) */
-static void front_key(char *dir, size_t n, const char *cache) {
-  char sman[PATH_MAX + 32], line[PATH_MAX + 80], path[PATH_MAX * 2], hex[65];
-  sha256 s;
-  int k = 0;
-  snprintf(sman, sizeof sman, "%s/src/vs/main/front.sources", ROOT);
-  FILE *f = fopen(sman, "r");
-  sha_init(&s);
-  sha_update(&s, "vs-front-key-v1\n", 16);
-  while (f && fgets(line, sizeof line, f)) {
-    line[strcspn(line, "\n")] = 0;
-    if (strlen(line) < 66 || line[64] != ' ' || line[65] == '/') continue;
-    snprintf(path, sizeof path, "%s/%s", ROOT, line + 65);
-    if (!sha_file(path, hex)) snprintf(hex, sizeof hex, "-");
-    sha_update(&s, hex, strlen(hex));
-    sha_update(&s, " ", 1);
-    sha_update(&s, line + 65, strlen(line + 65));
-    sha_update(&s, "\n", 1);
-    k++;
-  }
-  if (f) fclose(f);
-  if (k) { sha_hex(&s, hex); snprintf(dir, n, "%s/front/%.16s", cache, hex); return; }
-  unsigned long long h = 1469598103934665603ULL;
-  for (const char *c = ROOT; *c; c++) { h ^= (unsigned char) *c; h *= 1099511628211ULL; }
-  snprintf(dir, n, "%s/front/%016llx", cache, h);
 }
 
 /* the manifest of the sources listed one per line in `list` (the front's --print-sources answer) */
