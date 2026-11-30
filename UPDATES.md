@@ -1369,3 +1369,12 @@ Evidence: git ls-remote origin → 3edf2bca8900a32d24be5067059bc59ad6d307d5 rele
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+
+## ds-lanes — 14:25 ET
+Lane: R6 example projects + item 15 close-out
+Landed (all ls-remote verified): release/r6-examples **973cb2c2eb** (3e3a07bd0c merge of main = integration be02501046, gen.manifest regenerated; 3edf2bca89 hang correction; 973cb2c2eb walkthrough 3). claude/bazel-main-merge-preview **9e5559a7e9** (post-main audit + records + markers).
+Gates on the merged tree: check-build-gen-fresh PASS x2; records 18747 · stale 0 · doubled 0; check-examples cold run 2/3 (ex/hello first `vs run` 180 s cap, exit 124, right after the relink) → warm run 3/3 PASS (77 s, slowest step 20 s). Item 15 at main: records 18747/0/0; markers 0; analyzer.vs DRIFT is in the corpus stamp only (BY-FORM pair from records).
+ex/caps "hang" VERDICT — correction banked (docs/release/r6/HANG-CAPS-VS-RUN.md, 12 runs with load + provenance): NOT a hang. Cold-cache compile: default `vs run` uncapped finishes in 362 s, rc 3, exact output; warm 0–1 s (x2, at load 54). VS_WORKERS=1 ALSO fails the 3-min cap when cold (x2). Discriminator = whether ~/.cache/vs (compile + mesh-run, keyed by tree realpath) is warm, not the worker count. README stays on compile + wasmtime (no fix landed). OPEN for the fresh-machine gate, owner the compiler/toolchain seat: right after a relink, the cold compile takes 362–410 s, which is past the 3-min cap on the first step (cap not raised).
+Reminder for the landing seat: 0/8 must-land fixes are in main (see b78c538f48); 6360ca7b32 (select-keys, core) needs a second relink.
+Next: hold for claude/pre-main-mustland; preview it when it appears.
+Blocked: none
