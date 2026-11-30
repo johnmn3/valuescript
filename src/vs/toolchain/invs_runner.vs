@@ -46,6 +46,7 @@
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.build-proof :as proof]
+            [vs.toolchain.invs-engine :as eng]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.wasm :as wasm]))
 
@@ -518,3 +519,10 @@
            :argv (vec (concat ["clojure" "-M:endive-point" (:jar-path opts)
                                "--cache" (:cache opts) "--leg" (name leg) "--capmap" (:capmap-path opts)]
                               (if (:policy opts) ["--policy" (str/join "," (sort (:policy opts)))] []))))))
+
+;; ── compiled legs: the in-VS engine (vs.toolchain.invs-engine) ──────────────────────────────────────────
+
+(defn run-module
+  "run module bytes' _start on the in-VS engine under host (vs.toolchain.invs-engine/instantiate's map) -> {:exit}"
+  [bytes host]
+  (eng/run-start (eng/instantiate bytes (count bytes) host)))
