@@ -60,7 +60,7 @@ follow-up commits land on this branch.
 |---|---|---|---|---|
 | T1 | Per-protocol conformance tests against *both* carrier families, `vs test vs.cap-test` pattern per protocol | §11 | **partial.** One combined file `test/vs/host_carriers_test.vs` (241/0) covers both families for fs, clocks, streams, http, and net; some protocols (cli, pollable, preopens, kv, seed) are only on one family. Not split as a vs.cap-test pattern per protocol. | |
 | T2 | Error-shape test (§1.4), a single conformance test per carrier | §11, §1.4 | **partial.** Filesystem `no-entry` is tested on both families. There is not yet a conformance test *per carrier*, and the shape is implemented in each carrier ns's local `fail`, not once in the `vs.host` answer path. | |
-| G1 | Existing suites unchanged-green (carriers additive; nothing re-routed) | §11 Gate | **not run** at 21d4afd3 against the integration receipt. Nothing in `src/` outside the new cap/host files was re-routed. | **run, not fully green on this box** (2026-11-29 17:51–18:13 ET). Banked receipt suite: 119 discovered files (receipt rows 121 minus fixtures `src-editing/app.vs` and `helpers.vs`). Combined after a 180s rerun of compile-timeouts: **pass=109 fail=5 walled=5**. Nothing in `src/` outside the new cap/host files was re-routed. See "G1 run" below. |
+| G1 | Existing suites unchanged-green (carriers additive; nothing re-routed) | §11 Gate | **not run** at 21d4afd3 against the integration receipt. Nothing in `src/` outside the new cap/host files was re-routed. | **met** (2026-11-29 19:05 ET). Same 119-file receipt suite on integration `ae99ee3df7` (no cap-p1 changes) and cap-p1 `aeaa0758`: both **pass=112 fail=5 walled=2** after timeout reruns. cap-p1 introduced **no** new failures or walls. See the classification table below. |
 
 ### §2 minting rule
 
@@ -134,7 +134,28 @@ Walls:
 - `vs/threading/pool_api_test.vs`, `pool_shutdown_test.vs`, `thread_join_test.vs` — compile timeout at 180s on this box
 - `vs/toolchain_bake_test.vs` — WALLED at run, form 364 `vs.toolchain.bake/json-text`
 
-Carriers remain additive; nothing was re-routed. The §11 unchanged-green criterion is **not fully met** on this box. These failures look like the integration baseline on this machine, not a cap-p1 regression, but this seat did not re-run the same 119 files on a clean `ae99ee3df7` tree to prove that.
+Carriers remain additive; nothing was re-routed.
+
+### G1 triage vs integration `ae99ee3df7` (2026-11-29 18:26–19:05 ET)
+
+The same 119 paths were run on a detached worktree at integration `ae99ee3df7abb990b1cdf1fd6916c63868a435cf` (no cap-p1 files) and compared to cap-p1 @ `aeaa0758887`. Protocol on both trees: first pass `VS_TEST_TIMEOUT=60 VS_TEST_JOBS=6`; compile-timeouts rerun at `VS_TEST_TIMEOUT=180 VS_TEST_JOBS=2`; remaining threading compile-timeouts rerun once at `VS_TEST_TIMEOUT=300 VS_TEST_JOBS=1`.
+
+Final comparable counts: **both trees files=119 pass=112 fail=5 walled=2**. G1 is **met**: cap-p1 adds no new failures or walls relative to integration.
+
+| File | cap-p1 @ aeaa0758 | integration @ ae99ee3df7 | Class |
+|---|---|---|---|
+| `vs/intrinsic_callee_drift_test.vs` | FAIL (5 passed, 1 failed) | FAIL (5 passed, 1 failed) | PRE-EXISTING |
+| `vs/runtime_features_test.vs` | FAIL (43 passed, 3 failed) | FAIL (43 passed, 3 failed) | PRE-EXISTING |
+| `vs/str_bytes_test.vs` | FAIL (54 passed, 5 failed) | FAIL (54 passed, 5 failed) | PRE-EXISTING |
+| `vs/binary_abi_test.vs` | FAIL (97 passed, 2 failed) | FAIL (97 passed, 2 failed) | PRE-EXISTING |
+| `vs/wasm/phase_w4_roundtrip_test.vs` | FAIL (196 passed, 1 failed) | FAIL (196 passed, 1 failed) | PRE-EXISTING |
+| `vs/fn_self_slot_test.vs` | WALLED(compile rc 75: X 2 0 1649 Unable to resolve symbol: make-vector in this context) | same line | PRE-EXISTING |
+| `vs/toolchain_bake_test.vs` | WALLED(run: form 364 vs.toolchain.bake/json-text) | same line | PRE-EXISTING |
+| `vs/threading/pool_api_test.vs` | WALLED compile timeout at 60s and 180s; PASS (10 passed, 0 failed) at 300s | same: timeout/rc-1 at 180s, PASS (10/0) at 300s | PRE-EXISTING (timeout; not a cap-p1 regression) |
+| `vs/threading/pool_shutdown_test.vs` | WALLED compile timeout at 60s and 180s; PASS (3 passed, 0 failed) at 300s | same: timeout 180s, PASS (3/0) at 300s | PRE-EXISTING (timeout; not a cap-p1 regression) |
+| `vs/threading/thread_join_test.vs` | WALLED compile timeout at 60s and 180s; PASS (10 passed, 0 failed) at 300s | same: timeout/rc-1 at 180s, PASS (10/0) at 300s | PRE-EXISTING (timeout; not a cap-p1 regression) |
+
+INTRODUCED by cap-p1: none. No cap-p1 fix was required.
 
 ## M2 run (2026-11-29 18:15 ET, America/New_York)
 
@@ -152,6 +173,6 @@ The first census test attempts walled on `Unmatched delimiter: )` at col 84 beca
 4. Wire `vs.host/check-world!` to `vs.host/served` (W1) — done; grant is an explicit argument for W4-D.
 5. Per-protocol conformance tests, both families, `vs.cap-test` pattern (T1).
 6. Lower Family B (and A, where a handle names an arm/fd) to existing frames/arms, keeping the in-memory path for `vs test` (no host) (F3, F4).
-7. G1 was run and recorded; the unchanged-green criterion is not fully met on this box (109/5/5). W3 remains out of scope (core).
+7. G1 — **met** (no new failures vs integration `ae99ee3df7`; both 112/5/2). W3 remains out of scope (core).
 
 Not remaining for this phase: W2 (Phase 3 bake), W3 (core, forbidden), Phase 0 census, ISql.
