@@ -1,0 +1,14 @@
+== shipped f7a16406 · loadavg 5.91 5.36 5.32 · 19:40:59Z
+== run 1 · loadavg 5.91 5.36 5.32
+ROW vec-reduce-row 49950000 med 2808.65387 min 2488.20634
+ROW vec-reduce-checked-hand 49950000 med 23.13819 min 22.75379
+DONE
+== run 2 · loadavg 8.12 6.87 6.02
+ROW vec-reduce-row 49950000 med 3355.21421 min 2569.66773
+ROW vec-reduce-checked-hand 49950000 med 43.26128 min 42.0872
+DONE
+== run 3 · loadavg 7.89 7.00 6.11
+ROW vec-reduce-row 49950000 med 2548.64619 min 2329.36161
+ROW vec-reduce-checked-hand 49950000 med 23.68279 min 23.09055
+DONE
+ALLDONE

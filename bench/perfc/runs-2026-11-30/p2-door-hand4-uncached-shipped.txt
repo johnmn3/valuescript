@@ -1,0 +1,15 @@
+== shipped f7a16406 · 19:41:41Z
+== run 1 · loadavg 7.08 5.72 5.44
+ROW vec-reduce-row 49950000 med 2840.33909 min 2828.56995
+ROW vec-reduce-door-hand 49950000 med 1575.60544 min 1407.71938
+DONE
+== run 2 · loadavg 8.00 6.91 6.05
+ROW vec-reduce-row 49950000 med 3272.29823 min 2936.04365
+ROW vec-reduce-door-hand 49950000 med 2513.9717 min 1575.06214
+DONE
+== run 3 · loadavg 7.84 7.04 6.14
+ROW vec-reduce-row 49950000 med 3497.0824 min 2841.71997
+ROW vec-reduce-door-hand 49950000 med 1563.91595 min 1297.89389
+DONE
+ALLDONE
+== NOTE: hand4's vector-tag test reads the tag byte at +256 and compares it to itself (a cost stand-in); the vector passed is known to be one
