@@ -243,6 +243,8 @@
            "-S" (str "inherit-stderr=" (yn (has ["wasi:cli/stderr"])))]
           (if (has ["wasi:filesystem/preopens"]) ["--dir" (str (or preopen ".") "::/")] [])))))
 
+(declare module-features wasmtime-feature-flags)
+
 (defn wasmtime-plan
   "Execution point 2: the same admission, then the wasmtime invocation that runs the jar's leg with the
    caps.edn grant enforced as wasmtime's own WASI configuration. -> admit's map plus :argv
@@ -252,7 +254,8 @@
   ([jar-bytes leg leg-path opts]
    (let [a (admit jar-bytes leg opts)]
      (assoc (dissoc a :roots) :leg-path leg-path
-            :argv (vec (concat ["wasmtime" "run"] (wasmtime-flags (:grant a) (:preopen opts)) [leg-path]))))))
+            :argv (vec (concat ["wasmtime" "run"] (wasmtime-feature-flags (module-features (:bytes a)))
+                          (wasmtime-flags (:grant a) (:preopen opts)) [leg-path]))))))
 
 ;; ── execution point 1: JVM + endive JIT ─────────────────────────────────────────────────────────────
 
@@ -526,3 +529,86 @@
   "run module bytes' _start on the in-VS engine under host (vs.toolchain.invs-engine/instantiate's map) -> {:exit}"
   [bytes host]
   (eng/run-start (eng/instantiate bytes (count bytes) host)))
+
+(defn module-features
+  "the post-MVP features a core module's bytes declare, as wasmtime 45 must be told them: :threads (a shared
+   memory, the VS compiled leg's slab) and :exceptions (a tag section). -> a set"
+  [bs]
+  (let [n (count bs)]
+    (loop [p 8 f #{}]
+      (if (>= p n)
+        f
+        (let [id (.charCodeAt bs p) sz (wasm/uleb bs (inc p)) c (wasm/leb-end bs (inc p))
+              f (cond (= id 13) (conj f :exceptions)
+                      (and (= id 5) (> (wasm/uleb bs c) 0)
+                           (= 2 (bit-and 2 (.charCodeAt bs (wasm/leb-end bs c))))) (conj f :threads)
+                      :else f)]
+          (recur (+ c sz) f))))))
+
+(defn wasmtime-feature-flags
+  "the -W flags a leg with `features` needs under wasmtime 45 (none for an MVP leg, so its argv is unchanged).
+   A VS compiled leg recurses deeply, so a featured leg also gets the stack bin/vs compile's legs run with."
+  [features]
+  (vec (concat (if (contains? features :threads) ["-W" "threads=y" "-W" "shared-memory=y"] [])
+               (if (contains? features :exceptions) ["-W" "exceptions=y"] [])
+               (if (seq features) ["-W" "max-wasm-stack=67108864"] []))))
+
+(defn- carrier-or-refuse [r field cap-name nm]
+  (let [c (get r field)]
+    (when (nil? c)
+      (fail :invs-runner/refused (str "call refused: wasi_snapshot_preview1/" nm " reaches " cap-name
+                                      ", not granted to this instance")
+            {:via :call :capability cap-name :code "missing-grant"}))
+    c))
+
+(defn- bytes-vec [x]
+  (if (string? x) (mapv (fn [i] (.charCodeAt x i)) (range (count x))) (vec x)))
+
+(defn compiled-host
+  "the in-VS engine's host for admitted leg `a` (admit's map): every import call passes the gate first — the
+   import's capability-map row must lie inside the spawn grant, else it is refused BY NAME — then is served
+   from the bound Roots carriers (stdout/stderr writes, clocks, secure random, environment). stdin reads
+   are empty (EOF). Output is also collected in `out` {:stdout :stderr}."
+  [a out]
+  (let [r (:roots a) grant (:grant a)
+        rows (reduce (fn [m [mo nm cs]] (assoc m nm cs)) {} (:capmap a))
+        inst {:roots r :out (atom "")}]
+    {:gate (fn [nm]
+             (doseq [c (get rows nm)]
+               (when-not (contains? grant c)
+                 (fail :invs-runner/refused
+                       (str "call refused: wasi_snapshot_preview1/" nm " reaches " c " — not in the spawn grant")
+                       {:via :call :capability c :code "missing-grant" :import nm}))))
+     :write (fn [fd bs]
+              (if (or (= fd 1) (= fd 2))
+                (let [t (apply str (map (fn [x] (b/byte-str x)) bs)) k (if (= fd 1) :stdout :stderr)]
+                  (write-out! inst k t)
+                  (swap! out (fn [o] (assoc o k (str (get o k) t))))
+                  0)
+                8))
+     :read (fn [fd n] (if (= fd 0) [] nil))
+     :clock (fn [id]
+              (if (= id 0)
+                (cap/now (carrier-or-refuse r :wall-clock "wasi:clocks/wall-clock" "clock_time_get"))
+                (cap/monotonic-now (carrier-or-refuse r :mono-clock "wasi:clocks/monotonic-clock" "clock_time_get"))))
+     :random (fn [n] (bytes-vec (cap/get-random-bytes
+                                 (carrier-or-refuse r :secure-random "wasi:random/random" "random_get") n)))
+     :args (let [c (get r :env)] (if c (vec (cap/get-arguments c)) []))
+     :env (let [c (get r :env)]
+            (if c (mapv (fn [[k v]] (str k "=" v)) (cap/get-environment c)) []))}))
+
+(defn run-compiled!
+  "Execution point 3 for a COMPILED leg (bin/vs compile output: shared memory, exceptions, the full
+   wasi_snapshot_preview1 import set): the same admission as every point, the Roots bound, then the leg's
+   _start on the in-VS engine (vs.toolchain.invs-engine) under compiled-host.
+   -> {:exit :stdout :stderr :label :leg :digest :engine :vs-invs-engine}. A refused leg runs nothing."
+  ([jar-bytes leg] (run-compiled! jar-bytes leg {}))
+  ([jar-bytes leg opts]
+   (let [a (admit jar-bytes leg (assoc opts :args (or (:args opts) ["mini.core.vs.wasm"])))
+         out (atom {:stdout "" :stderr ""})
+         prev cap/*roots*]
+     (roots/bind-roots! (:roots a))
+     (let [res (run-module (:bytes a) (compiled-host a out))]
+       (roots/bind-roots! prev)
+       (merge @out {:exit (:exit res) :label (:label a) :leg (:leg a) :digest (:digest a)
+                    :engine :vs-invs-engine})))))
