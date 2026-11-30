@@ -4971,3 +4971,13 @@ Moved: Batch C movement verified firsthand this run by git ls-remote + fetch (jo
 Running: Batch A — gate: the 9 LAND-A branches land in order through stream 1 · not done · next: land batch A as composers post green tips, clean merges first, generated-conflict items next, w2-session last; no movement this run. Batch B — gate: the 18 LAND-B perf branches land through Perf-C's compose · not done · next: Perf-C's release-2-perf compose advanced this run (above); land it as it posts a green tip. Batch C — gate: each R1–R7 branch lands only once its fresh-checkout walkthrough is green · not done · next: R6's walkthrough 3 is green on the merged tree this run (above); R1, R2 and R4 advanced in earlier runs; the rest land as their walkthroughs go green. Main push #2 — gate: batches A, B and C composed on integration, ONE pair relink at the end, main fast-forwarded · not done · next: waits on the batches; integration ahead of main by the endive-JIT landing only.
 Next: land batch A in the triage's order, then B through Perf-C's compose, then C as walkthroughs go green; one relink and main push #2 at the end. Open questions for John remain in TRIAGE.md (held eve push, BEP lane reopening, branch retirements).
 Blocked: None new. Local load1 4.12 at first check, 3.60 at posting check (no timing claim made).
+## UPDATE — 2026-11-30 15:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 14:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator reply this run (mailbox tip advanced only by the bazel-vs seat's 14:41 ET post).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.26 at first check, 2.62 at posting; no timing claims.
