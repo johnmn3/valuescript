@@ -97,7 +97,7 @@
 (declare compare!)
 
 (defn -main [tree & args]
-  (when (= tree "compare") (let [[t c b] args] (compare! t c b)) (shutdown-agents) (System/exit 0))
+  (when (= tree "compare") (let [[t c b sd sp] args] (compare! t c b sd sp)) (shutdown-agents) (System/exit 0))
   (let [o (loop [xs args m {:switches ["VS_F6=0"] :sizes ["s" "m"] :only "." :data "/workspace/perf-tmp/museum-data"}]
             (if (empty? xs) m
                 (let [[k v & r] xs]
@@ -117,10 +117,10 @@
                            (when (and (= b builder) (= sw switches)) [[id sz] {:ok ok :apu apu :npu npu}])))
                  (tsv results))))
 
-(defn- num [s] (when (and s (not= s "-")) (parse-double s)))
+(defn- num* [s] (when (and s (not= s "-")) (parse-double s)))
 
 (defn- verdict [old new]
-  (let [o (num (:apu old)) n (num (:apu new))]
+  (let [o (num* (:apu old)) n (num* (:apu new))]
     (cond (nil? old) "no-cp18-row"
           (not= "yes" (:ok new)) (str "new-" (:ok new) (when (not= "yes" (:ok old)) "(cp18-too)"))
           (not= "yes" (:ok old)) "cp18-failed"
@@ -129,18 +129,18 @@
           (> n (* o 1.02)) "regressed"
           :else "unchanged")))
 
-(defn compare! [tree cp18 builder]
+(defn compare! [tree cp18 builder & [sw-default sw-par0]]
   (let [results (str tree "/bench/museum/results.tsv")
         old (rows-of results cp18 "VS_F6=0")
-        d (rows-of results builder "VS_F6=0")
-        p0 (rows-of results builder "VS_F6=0,VS_PAR=0")
+        d (rows-of results builder (or sw-default "VS_F6=0"))
+        p0 (rows-of results builder (or sw-par0 "VS_F6=0,VS_PAR=0"))
         ks (sort (set (concat (keys d) (keys p0))))
         fmt (fn [x] (or (:apu x) "·"))]
     (println (str/join "\t" ["probe" "size" "cp18 a/u" "default a/u" "par0 a/u" "cp18 ns/u" "default ns/u" "par0 ns/u"
                              "default vs cp18" "par0 vs cp18" "PAR cost a/u (default÷par0)" "PAR cost ns/u"]))
     (doseq [k ks]
       (let [o (old k) a (d k) b (p0 k)
-            r (fn [x y] (let [x (num x) y (num y)] (cond (or (nil? x) (nil? y)) "·" (zero? y) (if (zero? x) "1.00x" "∞") :else (format "%.2fx" (/ x y)))))]
+            r (fn [x y] (let [x (num* x) y (num* y)] (cond (or (nil? x) (nil? y)) "·" (zero? y) (if (zero? x) "1.00x" "∞") :else (format "%.2fx" (/ x y)))))]
         (println (str/join "\t" [(first k) (second k) (fmt o) (fmt a) (fmt b) (or (:npu o) "·") (or (:npu a) "·") (or (:npu b) "·")
                                  (if a (verdict o a) "·") (if b (verdict o b) "·")
                                  (if (and a b (= "yes" (:ok a)) (= "yes" (:ok b))) (r (:apu a) (:apu b)) "·")
