@@ -16053,20 +16053,38 @@
          (wasm/set! b (alloc_sized sz))
          (wasm/memory-copy b x sz)
          b))
-     ;; a call arg that a param may be replaced by outright: a literal, or a local (no effect, read any number of times)
+     ;; a call arg that a param may be replaced by outright: a literal, or a local (no effect, read any number of times),
+     ;; or THE PROVEN CALLEE (U3, P3, 2026-11-30): the name of a template ($il_tname) — a defn that is never ^:dynamic /
+     ;; ^:redef (a template never is: $il_root, D9-41), so every read of the name is the same fn. Substituted, a param
+     ;; called in the body becomes a call of that name, which $il_subwalk then inlines. MEASURED before (hand shape,
+     ;; shipped pair of 842e88c8bce5, p3-callee-hand.txt): hof-call `(apply-f f1 n)` 1,306–1,417 ns and 1.686 allocations
+     ;; an op as compiled (the param let-bound to f1 and called through apply-value); its body inlined by hand 1.58–2.64 / 0
      (wasm/defn- il_pure [x]
        (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
-       (wasm/bit-or (wasm/= (wasm/i32-load x) 1313622356) (wasm/= (wasm/i32-load x) 1313623875)))
+       (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load x) 1313622356) (wasm/= (wasm/i32-load x) 1313623875))
+         (wasm/return 1))
+       (il_tname x))
+     ;; is $x an IRSymRef naming a template this root may use (THE FORM ORDER)?
+     (wasm/defn- il_tname [x]
+       (wasm/let [nm 0]
+         (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load x) 1314085197) (wasm/return 0))   ;; IRSymRef
+         (wasm/set! nm (wasm/i32-load (wasm/+ x 24)))
+         (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+         (wasm/when (wasm/zero? (irnode_p (vars/vr-find-str (il_key nm)))) (wasm/return 0))
+         (wasm/when (il_late nm) (wasm/return 0))
+         1))
      ;; a copy of template subtree $x: every IRLocal of slot s is slot $base + s, or — when s is the slot of param i
      ;; (list $ps) and call arg i (list $as) is pure — a copy of that arg. $ps 0 copies with no params.
-     (wasm/defn- il_copy [x base ps as]
+     (wasm/defn- il_copy [x base ps as bnd]
        (wasm/let [tk 0 n 0 i 0 b 0 s 0 y 0 p 0]
          (wasm/when (wasm/<=u x 65535) (wasm/return x))
          ;; an INT32 box around a node or a list: the copy, boxed again (the slot keeps its class)
          (wasm/when (wasm/= (wasm/i32-load x) -791621423)
            (wasm/set! y (wasm/i32-load (wasm/+ x 16)))
            (wasm/when (wasm/bit-or (irnode_p y) (irlist_p y))
-             (wasm/return (cbox_i32 (il_copy y base ps as))))
+             (wasm/return (cbox_i32 (il_copy y base ps as bnd))))
            (wasm/return x))
          (wasm/when (irlist_p x)
            (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -16075,7 +16093,7 @@
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
                (wasm/set! p (wasm/+ 24 (wasm/shl i 2)))
-               (wasm/i32-store (wasm/+ b p) (il_copy (wasm/i32-load (wasm/+ x p)) base ps as))
+               (wasm/i32-store (wasm/+ b p) (il_copy (wasm/i32-load (wasm/+ x p)) base ps as bnd))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return b))
@@ -16096,22 +16114,25 @@
                    (wasm/br d1))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br l1))))
+           ;; THE INLINED CLOSURE ($il_call): with $bnd (the fn's own bound slots, $fv_walk mode 1) a slot outside it is a
+           ;; CAPTURE — the enclosing frame's own local (slots are unique per form) — and stays as it is
+           (wasm/when (wasm/bit-and (wasm/not= bnd 0) (wasm/zero? (cb_has bnd s))) (wasm/return (il_copy1 x)))
            (wasm/set! b (il_copy1 x))
            (wasm/i32-store (wasm/+ b 24) (wasm/+ base s))
            (wasm/return b))
          (wasm/set! b (il_copy1 x))
          (wasm/when (wasm/= tk 1313427028)   ;; IRInterop: target · args
-           (wasm/i32-store (wasm/+ b 28) (il_copy (wasm/i32-load (wasm/+ x 28)) base ps as))
-           (wasm/i32-store (wasm/+ b 36) (il_copy (wasm/i32-load (wasm/+ x 36)) base ps as))
+           (wasm/i32-store (wasm/+ b 28) (il_copy (wasm/i32-load (wasm/+ x 28)) base ps as bnd))
+           (wasm/i32-store (wasm/+ b 36) (il_copy (wasm/i32-load (wasm/+ x 36)) base ps as bnd))
            (wasm/return b))
          ;; THE INLINED LOOP ($il_size): an IRLoop's bindings and body (its budget an i32, kept) · an IRRecur's args (a
          ;; two-slot one, $sv_fix's [args args], keeps both slots the one copy) · an IRThrow's expr
          (wasm/when (wasm/= tk 1313624096)
-           (wasm/i32-store (wasm/+ b 24) (il_copy (wasm/i32-load (wasm/+ x 24)) base ps as))
-           (wasm/i32-store (wasm/+ b 28) (il_copy (wasm/i32-load (wasm/+ x 28)) base ps as))
+           (wasm/i32-store (wasm/+ b 24) (il_copy (wasm/i32-load (wasm/+ x 24)) base ps as bnd))
+           (wasm/i32-store (wasm/+ b 28) (il_copy (wasm/i32-load (wasm/+ x 28)) base ps as bnd))
            (wasm/return b))
          (wasm/when (wasm/bit-or (wasm/= tk 1314014531) (wasm/= tk 1314146386))
-           (wasm/i32-store (wasm/+ b 24) (il_copy (wasm/i32-load (wasm/+ x 24)) base ps as))
+           (wasm/i32-store (wasm/+ b 24) (il_copy (wasm/i32-load (wasm/+ x 24)) base ps as bnd))
            (wasm/when (wasm/>= (wasm/i32-load (wasm/+ x 16)) 2) (wasm/i32-store (wasm/+ b 28) (wasm/i32-load (wasm/+ b 24))))
            (wasm/return b))
          (wasm/when (il_inner tk)
@@ -16120,18 +16141,28 @@
              (wasm/loop l2
                (wasm/br-if d2 (wasm/>= i n))
                (wasm/set! p (wasm/+ 24 (wasm/shl i 2)))
-               (wasm/i32-store (wasm/+ b p) (il_copy (wasm/i32-load (wasm/+ x p)) base ps as))
+               (wasm/i32-store (wasm/+ b p) (il_copy (wasm/i32-load (wasm/+ x p)) base ps as bnd))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l2))))
          b))
      ;; the call at slot address $a, inlined when its callee names a template at its arity: the template body's copy
      ;; (slots moved to fresh ones), wrapped in an IRLet binding each param whose arg is not pure to that arg, in order.
-     ;; -> 1 when the slot was rewritten.
-     (wasm/defn- il_call [a]
-       (wasm/let [c 0 f 0 nm 0 t 0 as 0 ps 0 n 0 i 0 base 0 nb 0 bl 0 j 0 x 0 body 0 l 0]
+     ;; -> 1 when the slot was rewritten. $sub 1: a call $il_subwalk reached inside a copy just inserted (no further
+     ;; sub-walk from it, so a name passed to itself — `(h h)` — inlines once and stops).
+     ;; THE INLINED CLOSURE (U3, P3, 2026-11-30): a callee that is a LOCAL whose binding is a fn literal of this root
+     ;; ($il_lfn: a let-bound single fixed arity of the admitted kinds, never set!) is inlined the same way, its own
+     ;; bound slots renumbered and its captures left as they are (slots are unique per form). MEASURED before (hand shape,
+     ;; shipped pair of 842e88c8bce5, p3-callee-hand.txt): closure-call `(let [g (fn [x] (+ x k))] … (g i) …)` 1,300–1,529
+     ;; ns and 1.686 allocations an op (the arg boxed, apply-value, the answer boxed); its body inlined by hand 1.74–2.15 / 0
+     (wasm/defn- il_call [a sub]
+       (wasm/let [c 0 f 0 nm 0 t 0]
          (wasm/set! c (wasm/i32-load a))
          (wasm/set! f (wasm/i32-load (wasm/+ c 24)))
          (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
+         (wasm/when (wasm/= (wasm/i32-load f) 1313623875)   ;; the callee: a local
+           (wasm/set! t (il_lfn (wasm/i32-load (wasm/+ f 24))))
+           (wasm/when (wasm/zero? t) (wasm/return 0))
+           (wasm/return (il_splice a c t 0 (fv_walk t 1 (vec_create)) sub)))
          (wasm/when (wasm/not= (wasm/i32-load f) 1314085197) (wasm/return 0))   ;; the callee: a name
          (wasm/set! nm (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
@@ -16146,13 +16177,18 @@
          (wasm/set! t (vars/vr-find-str (il_key nm)))
          (wasm/when (wasm/zero? (irnode_p t)) (wasm/return 0))
          (wasm/when (il_late nm) (wasm/return 0))   ;; a later form's template (THE FORM ORDER)
+         (il_splice a c t nm 0 sub)))
+     ;; the splice of $il_call: fn $t (a template, or a local fn literal with its bound slots $bnd) at call $c in slot $a.
+     ;; $nm the template's name (0 for a local fn: no template edge, no source breadcrumb). -> 1 when the slot was rewritten
+     (wasm/defn- il_splice [a c t nm bnd sub]
+       (wasm/let [as 0 ps 0 n 0 i 0 base 0 nb 0 bl 0 j 0 x 0 body 0 l 0 r 0]
          (wasm/set! as (wasm/i32-load (wasm/+ c 28)))
          (wasm/when (wasm/zero? (irlist_p as)) (wasm/return 0))
          (wasm/set! ps (wasm/i32-load (wasm/+ t 24)))
          (wasm/set! n (wasm/i32-load (wasm/+ ps 16)))
          (wasm/when (wasm/not= n (wasm/i32-load (wasm/+ as 16))) (wasm/return 0))
          (wasm/set! base (il_fresh (wasm/+ (maxslot t) 1)))
-         (wasm/set! body (il_copy (wasm/i32-load (wasm/+ t 28)) base ps as))
+         (wasm/set! body (il_copy (wasm/i32-load (wasm/+ t 28)) base ps as bnd))
          (wasm/block d
            (wasm/loop l0
              (wasm/br-if d (wasm/>= i n))
@@ -16160,28 +16196,159 @@
                (wasm/set! nb (wasm/+ nb 1)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l0)))
-         ;; the copy maps to the call, naming the callee (THE SOURCE-LOCATION TABLE, $srcinl)
-         (wasm/when (wasm/zero? nb) (srcinl body c nm) (il_note nm) (wasm/i32-store a body) (wasm/return 1))
-         (wasm/set! bl (ppblk 1818850164 (wasm/shl nb 1)))   ;; [local init …]
-         (wasm/set! i 0)
+         (wasm/set! r body)
+         (wasm/when nb
+           (wasm/set! bl (ppblk 1818850164 (wasm/shl nb 1)))   ;; [local init …]
+           (wasm/set! i 0)
+           (wasm/block d2
+             (wasm/loop l2
+               (wasm/br-if d2 (wasm/>= i n))
+               (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ as 24) (wasm/shl i 2))))
+               (wasm/when (wasm/zero? (il_pure x))
+                 (wasm/i32-store (wasm/+ (wasm/+ bl 24) (wasm/shl j 2))
+                   (il_copy (wasm/i32-load (wasm/+ (wasm/+ ps 24) (wasm/shl i 2))) base 0 0 0))   ;; the param's IRLocal, moved
+                 (wasm/i32-store (wasm/+ (wasm/+ bl 28) (wasm/shl j 2)) x)
+                 (wasm/set! j (wasm/+ j 2)))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l2)))
+           (wasm/set! l (ppblk 1313621332 2))   ;; IRLet [bindings body]
+           (wasm/i32-store (wasm/+ l 24) bl)
+           (wasm/i32-store (wasm/+ l 28) body)
+           (wasm/set! r l))
+         ;; the copy maps to the call, naming the callee (THE SOURCE-LOCATION TABLE, $srcinl), and the template edge
+         (wasm/when nm (srcinl r c nm) (il_note nm))
+         (wasm/i32-store a r)
+         ;; THE PROVEN CALLEE: a template's name passed as an arg is now the callee of the copy's calls of that param
+         (wasm/when (wasm/zero? sub) (il_subwalk a as))
+         1))
+     ;; the calls under slot address $a (a copy $il_splice just inserted) whose callee is a template name one of the call's
+     ;; args $as passed ($il_pure's proven callee): inlined, once ($il_call's $sub 1), outside nested fns ($il_walkslot)
+     (wasm/defn- il_subwalk {:return :none} [a as]
+       (wasm/let [x 0 tk 0 n 0 i 0]
+         (wasm/set! x (wasm/i32-load a))
+         (wasm/when (irlist_p x)
+           (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>= i n))
+               (il_subwalk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) as)
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l)))
+           (wasm/return))
+         (wasm/when (wasm/zero? (irnode_p x)) (wasm/return))
+         (wasm/set! tk (wasm/i32-load x))
+         (wasm/when (wasm/= tk 1313030476)   ;; IRCall: the args, then the call
+           (il_subwalk (wasm/+ x 28) as)
+           (wasm/when (il_argname (wasm/i32-load (wasm/+ x 24)) as) (wasm/drop (il_call a 1)))
+           (wasm/return))
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
          (wasm/block d2
            (wasm/loop l2
              (wasm/br-if d2 (wasm/>= i n))
-             (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ as 24) (wasm/shl i 2))))
-             (wasm/when (wasm/zero? (il_pure x))
-               (wasm/i32-store (wasm/+ (wasm/+ bl 24) (wasm/shl j 2))
-                 (il_copy (wasm/i32-load (wasm/+ (wasm/+ ps 24) (wasm/shl i 2))) base 0 0))   ;; the param's IRLocal, moved
-               (wasm/i32-store (wasm/+ (wasm/+ bl 28) (wasm/shl j 2)) x)
-               (wasm/set! j (wasm/+ j 2)))
+             (wasm/when (il_walkslot tk i) (il_subwalk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) as))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l2)))))
+     ;; is callee $f a template name that one of the args $as passed?
+     (wasm/defn- il_argname [f as]
+       (wasm/let [n 0 i 0 y 0]
+         (wasm/when (wasm/zero? (il_tname f)) (wasm/return 0))
+         (wasm/when (wasm/zero? (irlist_p as)) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load (wasm/+ as 16)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ as 24) (wasm/shl i 2))))
+             (wasm/when (il_tname y)
+               (wasm/when (str_content_eq (wasm/i32-load (wasm/+ f 24)) (wasm/i32-load (wasm/+ y 24))) (wasm/return 1)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; THE INLINED CLOSURE's map, for the root $il_root walks (01 "ilv"): [slot-box fn …] of every let binding in the root
+     ;; whose init is a fn literal $il_lfok admits; a slot some set! targets is listed with a box in place of the fn
+     (wasm/defn- il_lfkey []
+       (mklit 1986816257 0 4))
+     ;; the fn literal local slot $s is bound to, or 0 (none, a set! slot, or no map)
+     (wasm/defn- il_lfn [s]
+       (wasm/let [v 0 n 0 i 0 r 0 y 0]
+         (wasm/set! v (vars/vr-find-str (il_lfkey)))
+         (wasm/when (wasm/zero? v) (wasm/return 0))
+         (wasm/set! n (kernel/vec_count v))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= (wasm/+ i 1) n))
+             (wasm/when (wasm/= (uzp1 (vnth v i)) s)
+               (wasm/set! y (vnth v (wasm/+ i 1)))
+               (wasm/when (wasm/zero? (irnode_p y)) (wasm/return 0))   ;; a set! slot
+               (wasm/set! r y))
+             (wasm/set! i (wasm/+ i 2))
+             (wasm/br l)))
+         r))
+     ;; a fn literal THE INLINED CLOSURE takes: one fixed arity of at most 8 IRLocal params, a body $il_size admits as a
+     ;; vs. template (64 nodes, no interop, no `js/` name, no self slot)
+     (wasm/defn- il_lfok [f]
+       (wasm/let [ps 0 n 0 i 0 p 0]
+         (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load f) 1313230368) (wasm/return 0))   ;; IRFn
+         (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
+         (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return 0))   ;; multi-arity
+         (wasm/when (uzp (wasm/i32-load (wasm/+ f 40))) (wasm/return 0))   ;; variadic
+         (wasm/set! n (wasm/i32-load (wasm/+ ps 16)))
+         (wasm/when (wasm/>u n 8) (wasm/return 0))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! p (wasm/i32-load (wasm/+ (wasm/+ ps 24) (wasm/shl i 2))))
+             (wasm/when (wasm/zero? (nlocp p)) (wasm/return 0))
+             (wasm/when (wasm/< (wasm/i32-load (wasm/+ p 24)) 0) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/when (wasm/< (il_size (wasm/i32-load (wasm/+ f 28)) (mklit 1 0 1) 64 0 0) 0) (wasm/return 0))
+         1))
+     ;; the map's entries under $x, onto $acc: each IRLet binding whose init $il_lfok admits; each set! of a local poisons it
+     (wasm/defn- il_lfscan [x acc]
+       (wasm/let [tk 0 n 0 i 0 b 0 p 0 y 0]
+         (wasm/when (wasm/<=u x 65535) (wasm/return acc))
+         (wasm/when (irlist_p x)
+           (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>= i n))
+               (wasm/set! acc (il_lfscan (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) acc))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l)))
+           (wasm/return acc))
+         (wasm/when (wasm/zero? (irnode_p x)) (wasm/return acc))
+         (wasm/set! tk (wasm/i32-load x))
+         (wasm/when (wasm/= tk 1313621332)   ;; IRLet: [local init …]
+           (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+           (wasm/when (irlist_p b)
+             (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+             (wasm/block d1
+               (wasm/loop l1
+                 (wasm/br-if d1 (wasm/>= (wasm/+ i 1) n))
+                 (wasm/set! p (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))))
+                 (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))))
+                 (wasm/when (nlocp p)
+                   (wasm/when (il_lfok y)
+                     (wasm/set! acc (vjl (vjl acc (cbox_i32 (wasm/i32-load (wasm/+ p 24)))) y))))
+                 (wasm/set! i (wasm/+ i 2))
+                 (wasm/br l1))))
+           (wasm/set! i 0))
+         (wasm/when (wasm/= tk 1314079265)   ;; IRSetBang: a local target is never a fn's
+           (wasm/set! y (wasm/i32-load (wasm/+ x 24)))
+           (wasm/when (nlocp y)
+             (wasm/set! acc (vjl (vjl acc (cbox_i32 (wasm/i32-load (wasm/+ y 24)))) (cbox_i32 0)))))
+         (wasm/when (wasm/= tk 1313230368)   ;; IRFn: its body (a set! there poisons a capture too)
+           (wasm/return (il_lfscan (wasm/i32-load (wasm/+ x 28)) acc)))
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+         (wasm/block d2
+           (wasm/loop l2
+             (wasm/br-if d2 (wasm/>= i n))
+             (wasm/when (il_walkslot tk i)
+               (wasm/set! acc (il_lfscan (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) acc)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l2)))
-         (wasm/set! l (ppblk 1313621332 2))   ;; IRLet [bindings body]
-         (wasm/i32-store (wasm/+ l 24) bl)
-         (wasm/i32-store (wasm/+ l 28) body)
-         (srcinl l c nm)
-         (il_note nm)
-         (wasm/i32-store a l)
-         1))
+         acc))
      ;; slot $i of node kind $tk is walked for calls (the SHAPE TABLE's refs, an IRFn's never, IRDef's meta never)
      (wasm/defn- il_walkslot [tk i]
        ;; IRTry: none of its slots. $sv_walk (after this pass, $clobox) rewrites every try into (try-runtime (fn [] body)
@@ -16235,7 +16402,7 @@
            (wasm/when (wasm/not= (wasm/i32-load (wasm/i32-load (wasm/+ x 24))) 1314085197)
              (wasm/set! k (il_walk (wasm/+ x 24) k)))
            (wasm/when (wasm/< k 64)
-             (wasm/when (il_call a)
+             (wasm/when (il_call a 0)
                (wasm/set! k (wasm/+ k 1))))
            (wasm/return k))
          (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -16264,12 +16431,17 @@
            (wasm/drop (vars/vr-set (intern_leaf key) 0)))
          (wasm/set! f (wasm/i32-load (wasm/+ d 28)))
          (wasm/when (wasm/zero? (irnode_p f)) (wasm/return))
+         ;; THE INLINED CLOSURE's map ($il_lfn) holds for this root's walk only: set from the root's own IR, cleared after
          (wasm/when (wasm/not= (wasm/i32-load f) 1313230368)   ;; not a fn: the init itself
+           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan f (vec_create))))
            (wasm/drop (il_walk (wasm/+ d 28) 0))
+           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
            (wasm/return))
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return))   ;; multi-arity: masplit's
+         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan (wasm/i32-load (wasm/+ f 28)) (vec_create))))
          (wasm/drop (il_walk (wasm/+ f 28) 0))
+         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
          ;; D9-41: never a template of an OPTED def (^:dynamic / ^:redef, $defvarp on the def's meta, slot 2): its callers
          ;; must CALL it, so THE LINK routes the call through its Var (boot.vs, the per-var opt-out) — as Clojure never
          ;; inlines a dynamic or redef var. MEASURED before (probe build 15841a6009785ff9, PROBE rows of $lk_dres): a 1-arity
@@ -16327,8 +16499,8 @@
          (wasm/when (wasm/bit-and (wasm/not= (vars/vr-find-str key) 0) (us_is (vars/vr-find-str (il_ukey nm))))
            (wasm/return))
          (wasm/set! t (il_copy1 f))
-         (wasm/i32-store (wasm/+ t 24) (il_copy ps 0 0 0))
-         (wasm/i32-store (wasm/+ t 28) (il_copy (wasm/i32-load (wasm/+ f 28)) 0 0 0))
+         (wasm/i32-store (wasm/+ t 24) (il_copy ps 0 0 0 0))
+         (wasm/i32-store (wasm/+ t 28) (il_copy (wasm/i32-load (wasm/+ f 28)) 0 0 0 0))
          (wasm/drop (vars/vr-set (intern_leaf key) t))
          (wasm/drop (vars/vr-set (intern_leaf (il_ukey nm)) (cbox_i32 (us_now))))   ;; its unit
          ;; its form (THE FORM ORDER, $il_late)
