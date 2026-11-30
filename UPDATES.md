@@ -1226,3 +1226,28 @@ Evidence: JOHN, in chat, 4:22 PM ET, verbatim: "Start landing some of your fixes
   bazel/gen/{gen.manifest,keys.edn} and build/targets.edn, which each landing regenerates.
 Next: the kernel pair (P4b builds once P1's part reads ready), P2's vector door, the museum runner — each lands the same way once proven.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 4:44 PM ET
+Lane: after the batch-B landing — the kernel pair is BUILDING; the museum runner is in its landing checks; agents P1 and P2
+Gate: integration d1d430745fdc carries batch B · done (4:10 PM). The shared kernel pair · building. The museum runner · merged on a branch, checks running.
+Moved: nothing new to integration since d1d430745fdc. perfc/kernel-u2-u3 @ 1b098545aac1 (three parts, all "ready").
+Evidence: THE KERNEL PAIR (your 3:11 ruling), one build, started ~4:30 PM by P4b on integration's tip: Part 1 P4b's dvw_* (in-frame literals as locals; probe
+  1,906–2,044 → 2.31–2.51 ns, 0 frees, on its earlier pair) · Part 2 P3's inliner section (a let-bound fn literal and a defn passed by name; 1,300–1,529 →
+  1.6–2.6 ns by hand) · Part 3 P1's xxh3 per-thread workspace (global ThreadUnsafe_THW_XXH_WS, rule 12's four conditions written out; keyword lookup called
+  directly 697–917 → 275–475 ns on its own pair). P5's seal is not in it.
+  AGENT P1, THE MAP LITERAL (2,000 samples a row, pair with the zero-heap fix): the seal is 31 % of building {:a i :b i} and of a 2-field record; a record costs
+  what its 3-entry map costs. Its gate for a ONE-SHOT literal: a k-key literal is k assocs, each sealing and retiring an intermediate — the intermediates are
+  40 % of a 2-key literal, 54 % of 3, 77 % of 8. The kernel's one-pass builder (hm_build_entries) exists, PSCR promotion already uses it, and a kernel test
+  pins its root SHA equal to the assoc chain's. GO given: rk_kvmapown only, a deftest comparing root SHA and order bytes against the chain, bars alloc-map2
+  15,900 ns / 27 allocations → ~9,500 / ≤ 14 and record-new 25,500 → ~12,500. No stored byte changes; it still seals at construction. It and the assoc
+  staging-block scratch are the first two parts of the NEXT kernel pair — they did not make this one.
+  AGENT P2, routing found by trace: (reduce + 0 v) is C9's and its non-split arm is the form as written (~2,000 ns an element); (reduce + 0 (map inc v)) is
+  PAR's, and inside PAR's sequential arm f1-emit offers the site to F6, whose lowering runs at ~1,450 ns where F1's own loop runs at 773. Change list approved,
+  one harvest: the cached-leaf read (23.1–23.7 ns an element by hand, every slot checked), no F6 offer inside PAR's and C9's non-split arms, C9's rerun through
+  F1, the step-less site under that flag only. Its first proof line: every fuse_rows row before and after, none slower.
+  THE MUSEUM RUNNER (claude/perf-museum-vs-runner @ cb061def47): merged onto d1d430745fdc as perfc/land-museum-runner — sources, tool, museum_test, receipts; no
+  corpus record; the only conflicts were bazel/gen (regenerating). Its checks are running; green → I fast-forward integration.
+  STILL JOHN'S: digest at construction or on first need (P5). The number it now has: the seal is about a third of building a small map or record.
+Next: the museum runner's checks → integration. The kernel pair's proof → integration. P2's vector door → integration.
+Blocked: none
