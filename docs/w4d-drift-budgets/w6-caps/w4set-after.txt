@@ -1,0 +1,30 @@
+=== build-proof.wasm --package /workspace/bazel-vs-impl/lanes/w6-caps/w4set/test-fixtures/build/mini (23:10:14)
+build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> /workspace/bazel-vs-impl/lanes/w6-caps/w4set/test-fixtures/build/mini/caps.proof.edn
+  //:jank_src_hello :jank proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //:mini_java_teavm :teavm proven ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"]
+  //:mini_paths :lpy proven ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"] headroom ["wasi:io/streams"] [shared runtime aa68165b…: ceiling 4 caps; proven = ceiling ∩ spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"] (:enforced true); observed ["wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"], information only · PROVEN]
+  //:miniprobe :glojure proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"] headroom ["wasi:http/outgoing-handler" "wasi:http/types" "wasi:sockets/instance-network" "wasi:sockets/ip-name-lookup" "wasi:sockets/network" "wasi:sockets/tcp-create-socket" "wasi:sockets/udp-create-socket"]
+  //jank/clock:clock :jank proven ["wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] headroom ["wasi:cli/environment"]
+  //src/mini:mini.app :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.core :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.unused :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+exit 0
+=== check-caps-drift.wasm /workspace/bazel-vs-impl/lanes/w6-caps/w4set (23:10:15)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/w6-caps/w4set: 381 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (0 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== check-caps-drift.wasm --root /workspace/bazel-vs-impl/lanes/w6-caps/w4set/test-fixtures/build/mini (23:10:17)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/w6-caps/w4set/test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file
+exit 0
+=== check-build-lock.wasm /workspace/bazel-vs-impl/lanes/w6-caps/w4set (23:10:18)
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/w6-caps/w4set: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== check-build-lock.wasm /workspace/bazel-vs-impl/lanes/w6-caps/w4set/test-fixtures/build/mini (23:10:19)
+check-build-lock: PASS . (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/w6-caps/w4set/test-fixtures/build/mini: 1 lockfiles verify · 0 EXPECT-RED fixture dirs skipped
+exit 0
+=== check-build-gen-fresh.wasm /workspace/bazel-vs-impl/lanes/w6-caps/w4set (23:10:20)
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0
