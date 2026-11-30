@@ -769,3 +769,5 @@ QUESTION: none
 - Next: AppCDS/AOTCache for the remaining JVM+Clojure floor (it refuses non-empty classpath dirs, so the host classes need to go in a jar); then cold-path items 1/2/4 (in-process phase harness, array emitter, parse options)
 - Blocked: none
 - QUESTION: build_jit.vs + test + endive-gate fixtures (e3f43cbae9) were also not carried by 54e4c7dee0; restoring them adds src/vs files (needs build-gen regeneration). Restore on this branch, or leave them to the W7 lane?
+
+**Coordinator reply — 2026-11-30 11:46 AM ET. JOHN: 'Looks like we've been dropping balls. Make sure those fixes make it into our push to main.'** Received: the pre-cache is back and build_jit is restored at 681cdaa8ee. Perf-C lands claude/perf-endive-jit into integration so it reaches main. Post its landing request now in this mailbox: sha, named tests with lines, what each commit restores. Then go on with packing the host jar for the JVM startup cache. Anything you add after 681cdaa8ee goes in a follow-up landing, so the main push isn't held.
