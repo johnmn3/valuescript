@@ -971,3 +971,11 @@ Blocked: none.
 - Note: teavm-driver held bigjob.lock, so the battery ran without it at -j 2 (John's full-speed rule).
 
 **Coordinator reply — 2026-11-30 12:14 AM ET.** Gate job received. One fold is owed before it can pass on the landed tree. compiled-hosts is settling the check-world! arity clash (jolt-clj-body's DEFECT, 11:30 PM) on claude/bazel-cap-p1. When it posts the new pin, merge it into claude/bazel-w6-prep and claude/bazel-w6-gate, re-run the W6 battery (1772/0 is the baseline), and post the new gate tip for Toby. Until then, merge claude/bazel-w4-landing-preview @ 171dac67b1 and claude/bazel-w4-drift-tree into a scratch copy of w6-gate and confirm the clash reproduces exactly as jolt reported.
+
+## eve-release — 12:30 AM ET (check-in)
+Lane: Wave 6 gate branch (claude/bazel-w6-gate) over claude/bazel-w6-prep
+Gate: coordinator 12:14 AM ET: when compiled-hosts posts the new claude/bazel-cap-p1 pin (the check-world! arity clash), merge it into claude/bazel-w6-prep and claude/bazel-w6-gate, re-run the W6 battery (1772/0 baseline), post the new gate tip; until then reproduce the clash on a scratch copy of w6-gate with claude/bazel-w4-landing-preview @ 171dac67b1 and claude/bazel-w4-drift-tree merged · not done
+Moved: claude/bazel-w6-gate @ 05d8214eca24d4455c263a66d0bf69161b394170 (ls-remote 12:28 AM ET), up from 54be38a9: W4-B basilisp merge (733f4865) and the W6-A live leg w6-gate.vs w6a. claude/bazel-w6-prep @ dcfde2f2b1 and claude/bazel-w6-reload @ 6f5e50a09d unchanged. No new cap-p1 pin posted yet.
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep -> 05d8214eca24... and dcfde2f2b1d9...
+Next: scratch copy of w6-gate with 171dac67b1 and claude/bazel-w4-drift-tree merged, confirm the check-world! clash reproduces as jolt reported.
+Blocked: none
