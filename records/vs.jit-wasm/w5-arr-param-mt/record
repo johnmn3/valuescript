@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-arr-param-mt
+source src/vs/jit_wasm.vs
+span sha256:3ccd0760ef18b539f1a389b726840167a8e52e7da908c37582a0f06e4d31dbaa 205
+module fn fn.wasm sha256:9ee1c1aa72b750cd09ff7c5ba57c9af071355b0ff73a05e373019fd15726dc98 802 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-guard-arr-param?"
+leaf fn 4 "vs.jit-wasm/w5-guard-darr-param?"
+inline vs.jit-wasm/ir-local-slot
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,28 +1,30 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-stmt
 source src/vs/jit_wasm.vs
-span sha256:2793c511cf0cd466e9651754bbc12dd36c9202bbab27373794357f62ff76a4d9 1112
-module fn fn.wasm sha256:80851112e690d72aac037494ef3743ae06a84eeec553b00eacad65b45b305bda 2415 kind=1
+span sha256:071af994157df8d4007a6883a3351069874696525a02cd98042b5f6d56be5349 1219
+module fn fn.wasm sha256:5930a706e834234c865638a279306b6f99ed2c34b0c925feba01ba206486b632 2588 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-emit-let-at"
-leaf fn 2 "vs.jit-wasm/w5-aset-stmt?"
-leaf fn 3 "vs.jit-wasm/w5-emit-aset-stmt"
-leaf fn 4 "else"
-leaf fn 5 "vs.jit-wasm/ir-get"
-leaf fn 6 "test"
-leaf fn 7 "vs.jit-wasm/rt-pos-enter"
-leaf fn 8 "vs.jit-wasm/w5-emit-test-node"
-leaf fn 9 "vs.jit-wasm/rt-pos-leave"
-leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 11 "then"
-leaf fn 12 "vs.jit-wasm/w5-emit-stmt"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 15 "forms"
-leaf fn 16 "vs.jit-wasm/ir-count"
-leaf fn 17 "vs.jit-wasm/w5-emit-typed-node"
-leaf fn 18 "vs.jit-wasm/w5-ah-hook"
-leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 2 "vs.jit-wasm/w5-arr-aset?"
+leaf fn 3 "vs.jit-wasm/w5-emit-arr-aset-stmt"
+leaf fn 4 "vs.jit-wasm/w5-aset-stmt?"
+leaf fn 5 "vs.jit-wasm/w5-emit-aset-stmt"
+leaf fn 6 "else"
+leaf fn 7 "vs.jit-wasm/ir-get"
+leaf fn 8 "test"
+leaf fn 9 "vs.jit-wasm/rt-pos-enter"
+leaf fn 10 "vs.jit-wasm/w5-emit-test-node"
+leaf fn 11 "vs.jit-wasm/rt-pos-leave"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 13 "then"
+leaf fn 14 "vs.jit-wasm/w5-emit-stmt"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 17 "forms"
+leaf fn 18 "vs.jit-wasm/ir-count"
+leaf fn 19 "vs.jit-wasm/w5-emit-typed-node"
+leaf fn 20 "vs.jit-wasm/w5-ah-hook"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-drop"
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 inline vs.jit-wasm/ir-if-else
@@ -32,4 +34,4 @@ inline vs.jit-wasm/w5-emit-test
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w5-op
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

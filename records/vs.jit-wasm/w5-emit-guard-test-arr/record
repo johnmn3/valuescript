@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-guard-test-arr
+source src/vs/jit_wasm.vs
+span sha256:5da24a97c27535cae221056e07e1cf4a045523cde8be2a3797cc9afcef94d552 383
+module fn fn.wasm sha256:940e39f160cbc15708d7a017e7a2f4f54e4285beb2c7483a47c28a30175d8a5b 691 kind=1
+leaf fn 0 "vs.jit-wasm/w5-emit-acc-test"
+leaf fn 1 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 2 "vs.jit.wasm-builder/local-get"
+leaf fn 3 "vs.jit.wasm-builder/i32-load"
+leaf fn 4 "vs.jit.wasm-builder/i32-const"
+leaf fn 5 "vs.jit.wasm-builder/i32-eq"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
+layout none
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

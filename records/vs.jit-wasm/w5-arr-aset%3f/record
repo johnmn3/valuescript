@@ -1,0 +1,37 @@
+vs-record 1
+name vs.jit-wasm/w5-arr-aset?
+source src/vs/jit_wasm.vs
+span sha256:87f9eb61f07e069140104f94ca79da27357c3b852d3257275e3e0f0fc84ed834 607
+module fn fn.wasm sha256:f7cc89482cccb0557af7e643b4cadbbfd92df32eedc158499e04795fec3df26d 4368 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "greater-than"
+leaf fn 2 "values-equal"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.jit-wasm/uni-callee-name"
+leaf fn 7 "aset"
+leaf fn 8 "clojure.core/aset"
+leaf fn 9 "vs.core/aset"
+leaf fn 10 "vs.jit-wasm/-wcoff"
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "slot"
+leaf fn 13 "vs.jit-wasm/w5-guard-arr-param?"
+leaf fn 14 "vs.jit-wasm/w5-guard-darr-param?"
+leaf fn 15 "vs.jit-wasm/w5-rung-mt"
+leaf fn 16 "vs.jit-wasm/w5-arr-dbl-pure?"
+leaf fn 17 "vs.jit-wasm/w5-ah-locals"
+leaf fn 18 "vs.jit-wasm/-ACCB-TK"
+leaf fn 19 "lookup-value"
+leaf fn 20 "count"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-arr-param-mt
+inline vs.jit-wasm/w5-aset-name?
+inline vs.jit-wasm/w5-guard-amask
+inline vs.jit-wasm/w5-guard-dmask
+inline vs.jit-wasm/w5-rung-simple?
+inline vs.jit-wasm/w5-rung-type?
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

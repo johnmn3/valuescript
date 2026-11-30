@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-arr-vs
+source src/vs/jit_wasm.vs
+span sha256:901872bcb8b279c2bbdcff588cf7d3b961483de63d92927b125e1bc0c7ca3205 78
+module fn fn.wasm sha256:8e8b81b9b0b191a1211cd6bef8e7f3ef93344e3f2fe29fd483fcfab7e6bdf50f 563 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+inline vs.jit-wasm/w5-rung-s
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

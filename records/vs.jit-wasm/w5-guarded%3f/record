@@ -1,11 +1,13 @@
 vs-record 1
 name vs.jit-wasm/w5-guarded?
 source src/vs/jit_wasm.vs
-span sha256:4eff3904369848487f3b49018cb1a8eb332e78e78130505d50e4ff4fa40bb27e 82
-module fn fn.wasm sha256:0186d06aa8dcc6aa8e052af67acf4fe565b8663535f992dea99140200a70dd47 759 kind=1
+span sha256:b1799cc130ff3df0c20510202305ba772745a1e14b8964e072d3eeda6e7b8159 138
+module fn fn.wasm sha256:8b98a75cab2ed771feeda9be0b183a5831403df904a43e8da8920d978ab30fbf 1031 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "greater-than"
+leaf fn 2 "vs.jit-wasm/w5-guard-amask"
+leaf fn 3 "vs.jit-wasm/w5-guard-dmask"
 inline vs.jit-wasm/w5-guard-mask
 inline vs.jit-wasm/w5-guard-smask
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
