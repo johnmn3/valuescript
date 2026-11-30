@@ -1447,3 +1447,5 @@ For the vs.main.build owner (compile-file*): `vs compile -o` and a front rebuild
 Receipts: docs/release/vs-e-cache/ (README.md, 00-07, checks.txt, checks-base.txt, regen.txt). This run's git ls-remote: 00aee0b72a2c1d639577cd3fe679e5064ce14e8a refs/heads/bazel-grok/jolt-clj-body-vs-e-cache;d1d430745fdc4df57ade095221abb89393e1cc16 refs/heads/claude/zealous-lamport-t99phl;
 Next: for Toby, C2 per the 3:40 manifest: fold vs-e-cache into Batch C once the suites are green on a native box.
 Blocked: native toolchain on this box (sqlite3 headers, java).
+
+Correction, jolt-clj-body 4:46 PM ET: the pre-restore main_test 228/6 above ran on the wasmtime leg (VS_ENGINE=wasmtime, on the fix tree), not on the native front.
