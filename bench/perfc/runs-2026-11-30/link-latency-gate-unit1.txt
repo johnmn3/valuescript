@@ -1,0 +1,15 @@
+== gate run 1 on the unit's dev image 03:19:33 ET load 0.80 1.05 1.08
+LL-RUN session exit 0 · wall 32869.5 ms (embedder start, image compile or cwasm load, every request)
+LINK-LATENCY: 80/80 right · 0 bad rows · total p95 215.0 ms (gate <= 250) · max 258.8 ms (gate < 1000) -> GREEN
+check-link-latency: PASS · bar p95 <= 250 ms, every edit < 1000 ms · 80/80 right · 0 bad rows · p95 215.0 · max 258.8
+rc=0
+== gate run 2 on the unit's dev image 03:20:06 ET load 1.11 1.10 1.10
+LL-RUN session exit 0 · wall 32989.3 ms (embedder start, image compile or cwasm load, every request)
+LINK-LATENCY: 80/80 right · 0 bad rows · total p95 221.3 ms (gate <= 250) · max 273.1 ms (gate < 1000) -> GREEN
+check-link-latency: PASS · bar p95 <= 250 ms, every edit < 1000 ms · 80/80 right · 0 bad rows · p95 221.3 · max 273.1
+rc=0
+== gate run 3 on the unit's dev image 03:20:39 ET load 1.23 1.14 1.11
+LL-RUN session exit 0 · wall 32821.0 ms (embedder start, image compile or cwasm load, every request)
+LINK-LATENCY: 80/80 right · 0 bad rows · total p95 215.8 ms (gate <= 250) · max 279.5 ms (gate < 1000) -> GREEN
+check-link-latency: PASS · bar p95 <= 250 ms, every edit < 1000 ms · 80/80 right · 0 bad rows · p95 215.8 · max 279.5
+rc=0
