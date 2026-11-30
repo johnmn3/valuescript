@@ -43,20 +43,20 @@ Columns: **leg** = a fresh checkout (no native build); **native** = the native f
 
 | verb / spelling | flags | leg | native | exit codes (measured) | receipt / notes |
 | --- | --- | --- | --- | --- | --- |
-| `vs run <file.vs> [args…]` | `--workers N` (before the file only; after the file it is a program argument) | compiles, links and runs it multi-threaded; the first ever run also builds the C embedder and **prints gcc warnings on the user's stderr** (`mesh.c:699 'dbt' set but not used`) | the same through the front | 0 · program's code (3) · 1 for an uncaught throw (`RUN-TRIP …`) · 75 for a read or resolve error · 2 for usage | `probes-*.txt`; cold 60–140 s at load 22, warm 0.1–0.2 s |
+| `vs run <file.vs> [args…]` | `--max-threads N` (before the file; caps the threads, native front) — `--workers N` **removed** 2026-11-30 (refused, rc 2, naming `--max-threads`; the frozen leg still takes it) | compiles, links and runs it multi-threaded; the first ever run also builds the C embedder and **prints gcc warnings on the user's stderr** (`mesh.c:699 'dbt' set but not used`) | the same through the front | 0 · program's code (3) · 1 for an uncaught throw (`RUN-TRIP …`) · 75 for a read or resolve error · 2 for usage | `probes-*.txt`; cold 60–140 s at load 22, warm 0.1–0.2 s |
 | `vs <file.vs> [args…]` | none | the same as `run` | the same | the same | |
-| `vs eval <file.vs>` | `--workers N` (the native front; the leg's help omits it) | runs it, then prints the last value | the same | as `run` | |
+| `vs eval <file.vs>` | `--max-threads N` (native front) — `--workers` removed as for `run` | runs it, then prints the last value | the same | as `run` | |
 | `vs -e '<form>' [-q] [-- args]` / `--eval` | `-q` | evaluates one form; a nil result is not printed | the same | as `run` | `-e` and `-M -e` print the same |
 | `vs count <file.vs>` | none | prints the number of top-level forms | the same | 0, 2 | |
 | `vs compile <file.vs>` | `-o/--out`, `--aot` (in the leg's contract, **not in either help's usage line**), `--sourcemap`, `--debug`, `--validate`, `--repl`/`--no-repl`, `--print-sources` (native only, **in no help**) | writes `<stem>.wasm` and `<stem>.names`; **prints nothing on success** although docs/build.md says it prints "one receipt per stage on stdout" | the same | 0 · 75 · 77 (a gap) · 65 (no output) · 66 (does not validate) · 2 | |
 | `vs detranspile <module.wasm>` | `-o`, `--map`, `--mappings`, `--dsl` | reads the module back through its source map | the same | 0, 2 | |
 | `vs dwarf <module.wasm>` | `-o`, `--comp-dir` | DWARF from the source map | the same | 0, 2 | |
 | `vs test [pattern…]` | `-v`, `-j/--jobs N`, `--rebank`, `--list` | **the compiler's own suite** under `test/` (`VS_TEST_DIR` overrides); it is not a project's tests | the same | 0 · 1 (a file failed) · 2 | `bin_vs_test_--help.txt` |
-| `vs mesh <file.vs>` | `--host embed\|wasmtime\|node`, `--workers N` | **still a verb, and in the leg's help** | `unknown verb 'mesh'` rc 2 (operator 2026-11-27: no mesh verb) | leg 0 / native 2 | the two routes disagree |
-| `vs build …` | `--plan`, `--jobs`, `--link`, `--land`, `--kernel`, `--tests`; `mint`, `eve-mint` | `unknown verb 'build'` rc 2 | **the compiler's self-build** (records), not a project build; `vs build --help` first **compiles the whole build tool** (over 60 s) before printing anything | 2 on the leg | `native_build_help.txt` |
+| ~~`vs mesh <file.vs>`~~ | — | **removed** 2026-11-30 (John "fix it"): rc 2, "there is no `vs mesh` … run it with `vs run <file.vs>`"; gone from the leg's help | the same refusal | 2 on both | `lanes/r1-cli/fix-pass.txt` |
+| `vs build …` | `--plan`, `--jobs`, `--link`, `--land`, `--kernel`, `--tests`; `mint`, `eve-mint` | `unknown verb 'build'` rc 2 | **the compiler's self-build** (records), not a project build; `vs build --help` prints from `vs.main.help` without compiling (G5, fixed 2026-11-30; it compiled the build tool for over 60 s) | 2 on the leg | `native_build_help.txt` |
 | `vs edit <file>` | `--debug`, `--browser`, `--dom`, `--port`, `--no-open` | Veil, the editor | the same | 0, 2 | |
-| `vs inspect` | `--port`, `--no-open` | the local network dashboard; **in the leg's contract, not in `vs --help`** | the same | 0, 2 | |
-| `vs src …` / `vs src! …` | 16 subverbs (`find`, `refs`, `callers`, `overview`, `history`, `rename!`, …) | structural source editing; `vs src --help` **first compiles the src program (over 60 s)** | the same | | `bin_vs_src_--help.txt` (timed out at 60 s) |
+| `vs inspect` | `--port`, `--no-open` | the local network dashboard; in `vs --help` since G20 (2026-11-30) | the same | 0, 2 | |
+| `vs src …` / `vs src! …` | 16 subverbs (`find`, `refs`, `callers`, `overview`, `history`, `rename!`, …) | structural source editing; native: `vs src --help` prints without compiling (G5, fixed); the frozen leg still compiles first (over 60 s) | the same | | `bin_vs_src_--help.txt` (timed out at 60 s) |
 | `vs` (no arguments), `vs --repl`, `vs -M -r` | none | the REPL: `repl/vs-repl` (needs **Python 3**) | the REPL: `repl/host.vs` on `vs-aot --term` | | 1brc: **the REPL leaves `*command-line-args*` unbound** |
 | `vs repl` | | `unknown verb 'repl'` rc 2 | the same | 2 | the REPL has no verb of its own |
 | `vs -M [-e …] [-i …] [file \| -] [args]` | the clj grammar | runs | runs | the clj table (the program's code, 1 a throw, 2 usage) | |
@@ -96,7 +96,7 @@ The leg's `--help` is the only place the table is written. `vs --help` names onl
 ### Environment
 
 - `vs.main` reads **86** environment names (`src/vs/main.vs` `env-names`); the leg reads **63** `VS_*` names.
-- The leg's ENVIRONMENT section documents 28. `vs --help` names four (`VS_WORKERS`, `VS_COMPILE_VALIDATE`, `VS_REPL`,
+- The leg's ENVIRONMENT section documents 28. `vs --help` names four (`VS_MAX_THREADS` — `VS_WORKERS` until 2026-11-30, now refused —, `VS_COMPILE_VALIDATE`, `VS_REPL`,
   `VS_REPL_ATTACH`).
 - Most are internal switches: `VS_F1` … `VS_F6_LINES`, `VS_ROW`, `VS_RUNG`, `VS_TUPLE`, …
 - No documented user-facing set exists.
