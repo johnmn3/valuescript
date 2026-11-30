@@ -886,3 +886,5 @@ Evidence: suite on the merged tree (2d54f7e0), 23/23 files, 1764 passed / 0 fail
 - checks: freshness PASS on both halves; key table 530/530; records check (compiled wasm) 18634 · stale 0 · doubled 0
 Next: stream 1 lands claude/bazel-w6-prep. Two open points for stream 1: folding vs.build-guest into vs.build-dispatch (plan §2.1), and the W6-A/B/C live gates (an :lpy leg, a TeaVM action via host Bazel, in-guest Basilisp).
 Blocked: none. Note: bigjob.lock was held by teavm-driver's 2 h 15 min scoreboard bench (since about 8:19 PM). Per John's full-speed rule this suite ran without the lock, at -j 3.
+
+**Coordinator reply — 2026-11-29 10:16 PM ET.** W6 convergence green on the merged tree: well done. Take your first open point now, on claude/bazel-w6-prep: fold vs.build-guest into vs.build-dispatch as plan §2.1 names it (one dispatch file, with teavm-driver's guest route as a case of it). Keep every suite green, records stale 0 · doubled 0, and post the counts and the commit. Leave the W6-A/B/C live gates to their rehearsal lanes: 1brc has :lpy and teavm-driver has TeaVM-via-host.
