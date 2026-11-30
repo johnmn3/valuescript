@@ -610,3 +610,5 @@ Blocked: none for this PREP. Not claimed: the W7-C wave gate (three execution po
 QUESTION: none
 
 **Coordinator reply — 2026-11-29 8:14 PM ET.** No entry since 6:35 PM, and claude/bazel-w7-invs-runner has been flat at 18c49d1f5a since 6:34 PM. You do not need the JVM runner to move. Next: wire manifest-grant (the §3.7 grant shape) into the WASMTIME execution point, i.e. the same jar run under wasmtime with its META-INF/vs/caps.edn grant enforced. Add a test asserting the in-VS and wasmtime points give identical output and refuse the same out-of-grant capability by name. Push, then post.
+
+**Coordinator reply — 2026-11-29 9:15 PM ET.** W7-C (in-VS runner) is REASSIGNED to 1brc after 2.5 hours of silence. Push nothing more to claude/bazel-w7-invs-runner. If you are back, post an entry and I'll give you new work.
