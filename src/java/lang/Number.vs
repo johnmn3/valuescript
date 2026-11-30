@@ -77,12 +77,24 @@
     (let [hi (floor-num (/ n two32))]
       [hi (- n (* hi two32))])))
 
+;; THE FAST FORM (perf-C 2026-11-30): the limb arithmetic below runs through two32, so what it answers is the
+;; double form of an integer even when the value fits 32 bits — equal to the kernel's INT32 form by `=`, printed the
+;; same, but not `rt-int32?`, and every compare or add against it leaves the compiled fast path. MEASURED before
+;; (integration 3bfc095ecd, pair f7a16406d0478f27, wasmtime 45.0.1, bench/perfc/loop_floor_rows.vs, n = 100,000): a
+;; counted loop whose bound came from Long/parseLong or Integer/parseInt 186–194 ns and 0.34 allocations an iteration;
+;; the same bound from parse-long, or through (long n), 1.0–1.4 ns and 0. 58 of bench/jolt's programs parse their size
+;; with Integer/parseInt. So an integer that fits 32 bits leaves here in the INT32 form: (long v) is exact for it.
+(defn canon-int
+  "v itself, in the kernel's 32-bit integer form when it fits one (the form parse-long and (long x) answer)"
+  [v]
+  (if (and (<= -2147483648 v) (<= v 2147483647)) (long v) v))
+
 (defn join64
   "the integer hi * 2^32 + lo: a double while it is exact (below 2^53 in magnitude), past that the long of those
    bits exactly (UP1 A2: the double nearest it was no long — Double/doubleToLongBits of 0.1 lost its low bits)"
   [hi lo]
   (let [v (+ (* hi two32) lo)]
-    (if (and (< -9007199254740992 v) (< v 9007199254740992)) v (vs.core/rt-lng-bits hi lo))))
+    (if (and (< -9007199254740992 v) (< v 9007199254740992)) (canon-int v) (vs.core/rt-lng-bits hi lo))))
 
 (defn neg-limbs
   "the limbs of -(hi * 2^32 + lo)"
@@ -140,7 +152,7 @@
       (loop [k k0 hi 0 lo 0]
         (if (= k n)
           (cond (and (= hi 0) (= lo 0)) 0
-                neg (- (* (- 0 hi) two32) lo)
+                neg (canon-int (- (* (- 0 hi) two32) lo))
                 :else (join64 hi lo))
           (let [d (digit-value (nth cps k) radix)]
             (if (< d 0)
