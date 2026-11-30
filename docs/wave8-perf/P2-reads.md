@@ -143,4 +143,19 @@ scopes: jit_wasm.vs 4676-4693, mirrored in jit/runtime_abi.vs and the DSL twin).
 PLAN §3 P2: "all four plb2 programs are `aget`/`aset` loops … so this is most of the ×346 against node". At this pin the
 four programs use `make-array` (an object array of boxed values — the builder arm, already inline) and `double-array`
 (THE DOUBLE DOOR covers matmul's inner statement), take their size by `js/parseInt` (PLAN M6), and none uses a
-long-array or a hint. The matmul measurement below separates the size's representation from the reads.
+long-array or a hint. Measured (receipt `bench/perfc/runs-2026-11-30/p2-matmul-shipped-1.txt`, one process a row, the
+clock inside the box lock): matmul 300 − matmul 50 = 1.86 s over 26.9 M inner iterations, **≈ 69 ns an iteration** for
+two `aget`s, one `aset` and a multiply-add on double arrays; node runs the whole n = 300 program in 0.07-0.10 s. So
+matmul's inner statement pays no 135-150 ns guarded read, and its gap to node at that size is mostly the VS run's fixed
+3.2-3.4 s compile and start (n = 50). Whatever P2 does to reads moves matmul by at most the 69 ns an iteration, and
+the ×346 headline needs its own re-derivation at the plan's sizes (start cost versus loop cost) before any unit is
+graded on it.
+
+## The decision this needs
+
+The plan's P2 rests on M3 ("every kernel read runs inside the reader's guard"); at this pin the guard is on no array
+path, and on the vector path it costs two loads when no tier is installed. P2 as scoped is therefore two other pieces
+of work: (1) the emitter's long-array arms (above: analyzer hint + rung arm + index binding + DSL twins, one probe pair,
+expected `aget-long` ~930 → ~18 ns and `aset-long` ~2,300 → ~15 ns on this box against a 12 ns row floor), and (2) a
+vector leaf door that needs a change to the frame's fixed local layout. Which of these wave 8 wants, and whether the
+prim_rows bar should be restated against the rows' own 12 ns `rem` floor, is the perf seat's call.
