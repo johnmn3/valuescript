@@ -3720,15 +3720,18 @@
 ;; 100,000, the two-loop shape of (filter some?) 668 ns and 0.69 allocations an element against 468 / 0.34). MEASURED, the
 ;; hand shape on the shipped pair: (reduce + 0 (map (fn [x] (+ x 3)) v)) as today's loop 1,474 ns and 1.69 allocations an
 ;; element, as the two loops 539 / 0.34 with the int? call (bench/perfc/runs-2026-11-30/p3-gate-1.txt)
+;; today's indexed loop over the bindings lb (a top-level fn, not a local closure: a closure of five or more captures is
+;; packed into a run-time vector, which the compiler image does not serve — MEASURED, probe pair c6b24660: every F1 site
+;; walled `X 2 0 … vs.core/eve-vector-raw` with this loop written as a six-capture fn)
+(defn- -f1-arm2-loop [cx s n i acc x lb]
+  (-list3 (-sym "loop") lb
+          (-list4 (-sym "if") (-list3 (-sym "<") i n)
+                  (-f1-head cx (-list3 (-sym "let") (-vec2 x (-list3 (-core-sym "nth") s i))
+                                       (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
+                            (-f1-exit cx acc))
+                  (-f1-exit cx acc))))
 (defn- -f1-arm2 [cx s init]
   (let [k (-fnth cx 3) n (-f1-t "n" k) i (-f1-t "i" k) acc (-f1-t "acc" k) x (-f1-t "x" k) x0 (-f1-t "x0" k)
-        gen-body (fn [lb]
-                   (-list3 (-sym "loop") lb
-                           (-list4 (-sym "if") (-list3 (-sym "<") i n)
-                                   (-f1-head cx (-list3 (-sym "let") (-vec2 x (-list3 (-core-sym "nth") s i))
-                                                        (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
-                                             (-f1-exit cx acc))
-                                   (-f1-exit cx acc))))
         long? (-f1-nored? (-fnth (-fnth cx 1) 0))]
     (-list3 (-sym "let") (-vec2 n (-list2 (-core-sym "count") s))
             (if long?
@@ -3738,10 +3741,10 @@
                                                    (-list4 (-sym "if") (-list2 (-core-sym "int?") x0)
                                                            (-list3 (-sym "let") (-vec2 x (-list2 (-sym "long") x0))
                                                                    (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
-                                                           (gen-body (-f1-lb-self cx i acc))))
+                                                           (-f1-arm2-loop cx s n i acc x (-f1-lb-self cx i acc))))
                                         (-f1-exit cx acc))
                               (-f1-exit cx acc)))
-              (gen-body (-f1-lb cx i 0 acc init))))))
+              (-f1-arm2-loop cx s n i acc x (-f1-lb cx i 0 acc init))))))
 ;; ARM 3: the seq walk, Clojure's reduce over seq / first / next
 (defn- -f1-arm3 [cx s init]
   (let [k (-fnth cx 3) c (-f1-t "c" k) acc (-f1-t "acc" k) x (-f1-t "x" k)]
