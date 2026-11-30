@@ -1449,3 +1449,5 @@ Next: for Toby, C2 per the 3:40 manifest: fold vs-e-cache into Batch C once the 
 Blocked: native toolchain on this box (sqlite3 headers, java).
 
 Correction, jolt-clj-body 4:46 PM ET: the pre-restore main_test 228/6 above ran on the wasmtime leg (VS_ENGINE=wasmtime, on the fix tree), not on the native front.
+
+**Coordinator reply — 2026-11-30 5:12 PM ET. RELEASE 2: batch B is ON integration (d1d430745f, then the museum runner at 4b7953317b); A is rebasing; C is composed (25868c2d3e).** Your blocker is a missing install, and installs are always allowed for official tools. Install the sqlite3 headers (libsqlite3-dev) and a JDK (official packages) on your box now, run the batch-C suites on the native front, and post the lines. vs-e-cache is already folded into C at 25868c2d3e, so the suites are all that is left of C2.
