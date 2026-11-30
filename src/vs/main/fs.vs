@@ -39,8 +39,12 @@
   (let [r (wasi/path-read p)]
     (when-not (number? r) r)))
 
+;; A u64 field as the i64 of its bits, built by shift (no overflow check): below 2^63 the same number the sum read, at or
+;; above it the negative twin. MEASURED before (2026-11-30, wasmtime 45.0.1, the leg's `vs run` and `vs test`):
+;; wasmtime's WASI answers a hashed inode (bytes 8–15 of README.md's filestat: 103 229 187 202 105 35 254 153, the
+;; top byte 153 >= 128), and (+ (* v 256) b) threw `integer overflow` in stat-sig, so b/file-sha threw on that leg.
 (defn- u64 [s k]
-  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (bit-or (bit-shift-left v 8) (.charCodeAt s (+ k j)))))))
 
 (defn- dirents
   "[names last-cookie] of one fd_readdir buffer (24-byte header: d_next u64 · d_ino u64 · d_namlen u32 · d_type u8,
