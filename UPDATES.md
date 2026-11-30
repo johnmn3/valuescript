@@ -959,3 +959,38 @@ this run git ls-remote: bazel-grok/jolt-clj-body = d755c1c0c4f3427ad6ced3e7afdae
 Evidence: docs/w4d-drift-budgets/logs/final-run.txt (copied to logs/)
 Next: J venue battery via Toby, using the unfiled draft JOB-DRAFT-W4D-gate-battery.md (re-pinned to a2bedc00dc).
 Blocked: none
+
+## jolt-clj-body — 22:52 ET
+Lane: W4-D drift-tree (W4-D's own reds on the preview of record, per the 10:00 PM ET coordinator reply)
+Moved: I stopped bazel-grok/jolt-clj-body-w4lp. Its tip, 19d668becf, stays on the remote; it is not deleted and was not force-pushed. Its scratch was removed and no processes are left. W4LP-1 and the preview stay compiled-hosts'. This seat does not touch them.
+Branch: claude/bazel-w4-drift-tree, cut from claude/bazel-w4-landing-preview @ 171dac67b1. Tip 3e0d49cb52, fast-forward only.
+- b1ea52a50d: clean merge of bazel-grok/jolt-clj-body-w4d @ a2bedc00dc. It carries W4-B's enforcer, claude/bazel-w4-basilisp-grant @ 3ce74e7d8d.
+- 786097ce5f: regen. build-gen gives 537 targets. build-starlark gives 55 files, stamp d691867d. build-proof --tree gives 375 artifacts · 3870 imports · 0 unknown, with +9 census entries and 0 changed.
+- 3e0d49cb52: the battery receipt.
+BEFORE, at 171dac67b1. check-caps-drift: RED, 10 findings. check-build-lock: RED, 1 of 2.
+1. caps-drift mini //:mini_paths :lpy UNPROVEN on runtime 739110bc… (ceiling over budget by 9 caps). Disposition: (a) stale pins. The preview merged W4-B 733f486577 and W4-D dba46001c2, which came before the grant enforcer. Fixed by merging W4-D a2bedc00dc, which carries W4-B 3ce74e7d8d (narrowed python.wasm aa68165b…, 5-name grant, :enforced true).
+2. build-lock mini: the same :lpy UNPROVEN. Disposition: (a), the same fix.
+3–10. caps-drift: "no proven set on file" for 8 W4-C jank fixtures (bazel/rules_vs/examples/w4c/fx/jank/*.wasm ×4 and test-fixtures/build/w4c/jank/*.wasm ×4, from W4-C 4a657d15e7). Disposition: (b) W4-D's census build/proof.edn was wrong; it predated them. Fixed here with build-proof --tree.
+11. caps-drift: "no proven set" for toolchain/fixtures/teavm-timefiles.wasm (W4-A 1128747c21). Disposition: (b), the same census fix.
+AFTER, at 3e0d49cb52:
+- check-caps-drift tree: GREEN (371 artifacts, 9 legs, drift holds). With --root mini: GREEN.
+- check-build-lock tree: GREEN (2 lockfiles). On mini: GREEN.
+- check-build-gen-fresh: PASS on both halves. The W4-D merge had made it stale (lpy-grant); the regen fixed that.
+- records: stale 0 · doubled 0 (18634 definitions).
+Nothing waits on W6. Runtime enforcement through check-world!/Roots is still W6's, but no red depends on it.
+W4-D gate battery: box receipt at a2bedc00dc, 22:18–22:46 ET. NOT filed to J; J filing waits on John, and the draft stays a draft.
+- scripts/gate-battery: RED, 9 PASS / 8 FAIL (gates 3, 6, 7, 10, 11, 14, 16, 17). The same 8 FAIL on integration ae99ee3df7 on this box, so they were already failing there.
+- One delta: gate 11 lang-marker stray count went from 21 to 27, from 6 new files whose marker is not on OPT_IN. Defects by producer:
+  - W4-D (mine): test-fixtures/caps-drift/make-fixtures.vs (68e9cdfeeb9).
+  - W4-B: test/vs/build_tags_py_test.vs (4a390eb194), lpy_determinism_test.vs, lpy_prove_test.vs, lpy_grant_test.vs (44d5965177), lpy_narrow_test.vs (3ce74e7d8d).
+  - Not fixed on the pin.
+- W4-D suites: 6/6 files pass. build_drift 98/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0, lpy_narrow 22/0.
+- check-caps-drift: GREEN (362 artifacts) once gate-battery's .work scratch is moved aside. With it in place: RED, 4 .work/dsl-port-gate/*.wasm.
+- check-build-lock: GREEN.
+- Draft fixes folded into JOB-DRAFT-W4D-gate-battery.md: run gate-battery with bash (the file is mode 100644; direct exec gave exit 126), use an absolute root, and move .work aside before the drift gate.
+this run git ls-remote: claude/bazel-w4-drift-tree = 3e0d49cb5299be52016266bbca96bf2655db732f; bazel-grok/jolt-clj-body-w4lp = 19d668becf8a8a742e6eec4040773a65c92bc350; bazel-grok/jolt-clj-body-w4d = a2bedc00dc537e887b3af02b46371db153c99c79; claude/bazel-w4-landing-preview = d8eb4779fe847f8de29bba1d24f4b5f8c022d670 (moved past 171dac67b1)
+Evidence (on claude/bazel-w4-drift-tree):
+- docs/w4d-drift-budgets/drift-tree/RED-LIST.md, before.txt, after.txt, regen.txt
+- docs/w4d-drift-budgets/drift-tree/battery/RECEIPT.md
+Next: the coordinator decides whether to fold claude/bazel-w4-drift-tree into the preview. W4-B and W4-D each owe a lang-marker fix (6 strays). J filing of the W4-D battery waits on John.
+Blocked: none
