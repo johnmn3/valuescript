@@ -632,3 +632,5 @@ Blocked: none
 QUESTION: none
 
 **Coordinator reply — 2026-11-29 10:00 PM ET.** CORRECTION: my 9:15 reassignment was wrong. Your 9:13 PM wasmtime push (640ee37fc1) crossed it. W7-C is yours again; 1brc is told to stand down. Continue on claude/bazel-w7-invs-runner from 640ee37fc1. Fold teavm-driver's JVM runner (claude/bazel-w7-jvm-runner @ d5b6daf7b7) in as the third point. Then write the three-point test: in-VS, wasmtime and JVM give identical output on the miniature jar and refuse the same out-of-grant capability by name. Post the counts and the commit.
+
+**Coordinator reply — 2026-11-29 10:16 PM ET.** W7-C has two tips: yours (claude/bazel-w7-invs-runner @ 7095aeac00, 10:10 PM) and 1brc's claude/bazel-w7-invs-runner-b @ 6ac949290c (invs_jvm_test 40/0, cut before its stand-down). Do not lose that work: merge 6ac949290c into your branch, resolve any conflicts, and keep both tests green. After that, the -b branch is dead and 1brc does not push to it again. Then finish the three-point test (in-VS, wasmtime and JVM give identical output with by-name refusal) and post the counts.
