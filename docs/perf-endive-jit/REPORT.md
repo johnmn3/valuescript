@@ -166,3 +166,32 @@ with leverage; devirtualising call_indirect is not.
   compile`, or takes INVS_ENDIVE_WASM). 10:37 AM ET, load 27: 1 test, 8 assertions, 0 failures; fib `196418\n` exit 0
   (miss 9,724 ms, hit 3,653 ms), mini.core `:mini.core/ok\n` exit 0 (miss 4,941 ms, hit 2,335 ms), both
   `run.endive.$gen.CompiledMachine`; a narrow grant refused in VS. Receipt: receipts/invs-endive/invs-endive-test.txt.
+
+## Track A — -O2: memory.size caching (11:00 AM ET) — correct, no win
+
+`-O2` = `-O`, then `cache-memory-size`: within a region, the first `memory.size` becomes `memory.size; local.tee $c`
+(a fresh i32 local) and later ones `local.get $c`. Correct on a shared memory: reusing a read is the interleaving in
+which no other thread ran between the two reads, which is legal only if this thread does nothing in between that
+synchronises or grows. So the cache dies at memory.grow, at every 0xFE atomic, and at every call that may grow or
+synchronise. Those are call_indirect, call_ref, imports, and defined functions not proven `sync-free` (an interprocedural
+greatest fixpoint: no grow, no atomics, no indirect calls, no imports, only sync-free callees). Loops are entered with
+the cache dead (nothing is carried round a back edge, so a wait on growth still sees it). Reuse needs dominance:
+arms start from the state at entry, `else` restarts from the if's entry, and after `end` the cache lives only if it
+lived at entry and nothing inside killed it.
+
+Result (receipts/track-a/passes-O2.txt, load 18.9–19.6, n=9 alternating id/-O/-O2):
+- Static reach is tiny: **94 of 9,594 sites** reused (fib and mini.core alike). Nearly every call reaches the
+  allocator's memory.grow or an import, so in practice the bounds checks are separated by cache-killing calls.
+- Precompiled whole-process run, median (spread): fib id 130 (62–169) · -O 131 (66–163) · -O2 143 (97–185) ms;
+  mini.core id 72 (42–102) · -O 72 (49–265) · -O2 80 (34–105) ms. **No win; the differences are noise.** An empty
+  module's process costs 17–39 ms on this box, so fib's own compute is about 60 ms and whole-process timing cannot
+  resolve a change of a few ms.
+- wasmtime compile median: fib 1,190 / 1,206 / 1,032 ms, mini 1,340 / 1,142 / 1,168 ms (id / -O / -O2), within noise.
+- Both -O2 modules validate and give identical output (196418 / :mini.core/ok, exit 0).
+
+Next target: the COLD path. One fib execution through this backend costs parse ≈1.5 s plus emit 2–5 s (-O2 adds
+≈1–2 s for the analysis) plus host compile ≈1.2 s, against ≈0.1 s of run. Run-time passes cannot move the total; cutting
+emit (one pass over primitive arrays instead of persistent vectors of [op operands]) and caching the emitted module
+by input sha256 (as the JIT's tier-2 cache does) can. The guest profiler (`wasmtime run --profile=guest`) writes no
+profile for these legs: they end in proc_exit before it is written, and `perf` is not on the box. So any later
+run-time pass needs an in-process harness first.

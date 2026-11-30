@@ -5,7 +5,7 @@
    model instead of JVM bytecode, and the host (wasmtime: `vs.host.jvm` in this JVM through FFM, or the
    wasmtime CLI) compiles and instantiates the emitted module.
 
-     clojure -M:endive-wasm <in.wasm> -o <out.wasm> [-O] [--receipt <r.edn>]
+     clojure -M:endive-wasm <in.wasm> -o <out.wasm> [-O | -O2] [--receipt <r.edn>]
 
    WHAT IS EMITTED. Every non-code section passes through byte for byte (the module's structure: types, imports,
    memory, globals, tables, tags, data, elements, exports). The CODE section is re-emitted function by function
@@ -192,21 +192,114 @@
                             [out stats]))]
         (recur more out stats)))))
 
-(defn- locals! [^ByteArrayOutputStream o ^FunctionBody fb]
+;; ── -O2: memory.size caching ──────────────────────────────────────────────────────────────────────────────────
+;; A VS leg checks its own bounds against memory.size (fib: 9,594 sites, 9,359 of them in the 859 functions with two or
+;; more). On a shared memory wasmtime reloads the size from the shared definition at each one. This pass keeps the size
+;; in a fresh i32 local: the first memory.size of a region becomes `memory.size; local.tee $c`, every later one in the
+;; region `local.get $c`.
+;;
+;; WHY THIS IS CORRECT ON A SHARED MEMORY. Memory only grows, and another thread may grow it at any time. Reusing a read
+;; is the same as the program having made its second read right after its first, with no other thread running in
+;; between — a legal interleaving — PROVIDED this thread does nothing in between that synchronises or grows: so the
+;; cache dies at every call that may (call_indirect, call_ref, an import, a defined function not sync-free: see sync-free), at
+;; memory.grow and at every 0xFE atomic (loads, stores, rmw, wait, notify, fence). A loop is entered with the cache dead
+;; (a value is never carried round a back edge, so a loop waiting on growth still sees it), and a read is reused only
+;; where it dominates: a block or if arm starts with the state before it; else restarts from the if's entry; after any
+;; end the cache lives only if it lived at the entry and nothing inside killed it. A stale size can only be SMALLER, so
+;; the worst a reuse can do is fail a check the original might pass only in an execution this interleaving excludes.
+
+(def ^:private kills-cache
+  #{OpCode/CALL OpCode/CALL_INDIRECT OpCode/CALL_REF OpCode/RETURN_CALL OpCode/RETURN_CALL_INDIRECT OpCode/RETURN_CALL_REF
+    OpCode/MEMORY_GROW})
+
+(def ^:private never-free
+  #{OpCode/MEMORY_GROW OpCode/CALL_INDIRECT OpCode/CALL_REF OpCode/RETURN_CALL_INDIRECT OpCode/RETURN_CALL_REF})
+
+(defn sync-free
+  "the defined functions (by index into the code section) that can neither grow memory nor synchronise, transitively:
+   no memory.grow, no 0xFE atomic, no indirect or ref call, no call to an import (a host function may do anything), and
+   calls only to functions that are themselves sync-free (the greatest fixpoint: a recursive cycle of otherwise free
+   functions is free) -> a boolean array"
+  [bodies ^long nimports]
+  (let [n (count bodies)
+        info (mapv (fn [^FunctionBody fb]
+                     (reduce (fn [[bad cs] ^Instruction i]
+                               (let [op (.opcode i)]
+                                 (cond (or (never-free op) (= 0xfe (bit-shift-right (.opcode op) 8))) [true cs]
+                                       (#{OpCode/CALL OpCode/RETURN_CALL} op)
+                                       (let [f (.operand i 0)] (if (< f nimports) [true cs] [bad (conj cs (- f nimports))]))
+                                       :else [bad cs])))
+                             [false #{}] (.instructions fb)))
+                   bodies)
+        callers (reduce (fn [m [i [_ cs]]] (reduce (fn [m c] (update m c (fnil conj []) i)) m cs)) {} (map-indexed vector info))
+        free (boolean-array n true)]
+    (loop [work (vec (keep-indexed (fn [i [bad _]] (when bad i)) info))]
+      (if (empty? work)
+        free
+        (let [i (peek work) work (pop work)]
+          (if (aget free i)
+            (do (aset free i false) (recur (into work (get callers i))))
+            (recur work)))))))
+
+(defn- kills?
+  "does op end the cache? a call to a sync-free defined function (free?, by function index) does not"
+  [^OpCode op ^longs ops free?]
+  (cond (#{OpCode/CALL OpCode/RETURN_CALL} op) (not (free? (aget ops 0)))
+        :else (or (kills-cache op) (= 0xfe (bit-shift-right (.opcode op) 8)))))
+
+(defn cache-memory-size
+  "[op operands] vector, the index a new i32 local gets -> [vector, {:msize-def n :msize-reuse n}] (the vector unchanged,
+   and no local needed, when nothing is reused)"
+  [xs local free?]
+  (let [loc (long-array [local])]
+    (loop [i 0 out (transient []) valid false frames [] defs 0 reuses 0]
+      (if (= i (count xs))
+        (if (zero? reuses) [xs {}] [(persistent! out) {:msize-def defs :msize-reuse reuses}])
+        (let [[^OpCode op ^longs ops :as x] (nth xs i)]
+          (cond
+            (and (= op OpCode/MEMORY_SIZE) (zero? (aget ops 0)))
+            (if valid
+              (recur (inc i) (conj! out [OpCode/LOCAL_GET loc]) true frames defs (inc reuses))
+              (recur (inc i) (-> out (conj! x) (conj! [OpCode/LOCAL_TEE loc])) true frames (inc defs) reuses))
+
+            (kills? op ops free?)
+            (recur (inc i) (conj! out x) false (mapv (fn [f] (assoc f :dirty true)) frames) defs reuses)
+
+            (#{OpCode/BLOCK OpCode/IF OpCode/TRY_TABLE} op)
+            (recur (inc i) (conj! out x) valid (conj frames {:entry valid :dirty false}) defs reuses)
+
+            (= op OpCode/LOOP)
+            (recur (inc i) (conj! out x) false (conj frames {:entry valid :dirty false}) defs reuses)
+
+            (= op OpCode/ELSE)
+            (recur (inc i) (conj! out x) (:entry (peek frames)) frames defs reuses)
+
+            (= op OpCode/END)
+            (if (empty? frames)
+              (recur (inc i) (conj! out x) false frames defs reuses)   ; the function's end
+              (let [f (peek frames)]
+                (recur (inc i) (conj! out x) (and (:entry f) (not (:dirty f))) (pop frames) defs reuses)))
+
+            :else (recur (inc i) (conj! out x) valid frames defs reuses)))))))
+
+(defn- locals! [^ByteArrayOutputStream o ^FunctionBody fb extra]
   (let [runs (reduce (fn [acc t] (if (and (seq acc) (= t (first (peek acc))))
                                    (conj (pop acc) [t (inc (second (peek acc)))])
                                    (conj acc [t 1])))
-                     [] (.localTypes fb))]
+                     [] (concat (.localTypes fb) extra))]
     (uleb! o (count runs))
     (doseq [[t n] runs] (uleb! o n) (.write o (int (vt-byte t))))))
 
 (defn- emit-body
-  "a function body -> [its bytes, instructions emitted, {rule count}] (-O: through optimize)"
-  [^FunctionBody fb opt?]
+  "a function body (nparams: its type's parameter count) -> [its bytes, instructions emitted, {rule count}]; level 1
+   (-O) runs optimize, level 2 (-O2) optimize then cache-memory-size"
+  [^FunctionBody fb level nparams free?]
   (let [o (ByteArrayOutputStream.)
         xs (mapv (fn [^Instruction i] [(.opcode i) (.operands i)]) (.instructions fb))
-        [xs stats] (if opt? (optimize xs) [xs {}])]
-    (locals! o fb)
+        [xs stats] (if (>= level 1) (optimize xs) [xs {}])
+        [xs s2] (if (>= level 2) (cache-memory-size xs (+ nparams (count (.localTypes fb))) free?) [xs {}])
+        stats (merge stats s2)]
+    (locals! o fb (if (seq s2) [ValType/I32] []))
     (doseq [[op ops] xs] (encode! o op ops))
     [(.toByteArray o) (count xs) stats]))
 
@@ -224,14 +317,17 @@
   (apply str (map (fn [x] (format "%02x" (bit-and (int x) 255))) (.digest (MessageDigest/getInstance "SHA-256") b))))
 
 (defn emit
-  "module bytes -> {:bytes emitted :functions n :instructions n :code-identical bool :ms {...}}; opt? runs the passes
+  "module bytes -> {:bytes emitted :functions n :instructions n :code-identical bool :ms {...}}; level 1 (-O) or 2 (-O2) runs the passes
    (:instructions-out and :rewrites then count them)"
-  ([in] (emit in false))
-  ([^bytes in opt?]
+  ([in] (emit in 0))
+  ([^bytes in level]
   (let [t0 (System/nanoTime)
         ^WasmModule m (Parser/parse in)
         t1 (System/nanoTime)
         bodies (.functionBodies (.codeSection m))
+        nimp (long (count (filter (fn [k] (= "FUNCTION" (str (.importType (.getImport (.importSection m) (int k)))))) (range (.importCount (.importSection m))))))
+        ^booleans sf (when (>= level 2) (sync-free bodies nimp))
+        free? (fn [f] (and sf (>= f nimp) (aget sf (int (- f nimp)))))
         o (ByteArrayOutputStream.)
         ninstr (atom 0) nout (atom 0) rw (atom {})]
     (.write o in 0 8)
@@ -239,8 +335,9 @@
       (if (= id 10)
         (let [co (ByteArrayOutputStream.)]
           (uleb! co (alength bodies))
-          (doseq [^FunctionBody fb bodies]
-            (let [[^bytes bb k stats] (emit-body fb opt?)]
+          (doseq [[fi ^FunctionBody fb] (map-indexed vector bodies)]
+            (let [np (.size (.params (.getFunctionType (.functionSection m) (int fi) (.typeSection m))))
+                  [^bytes bb k stats] (emit-body fb level np free?)]
               (swap! ninstr + (count (.instructions fb))) (swap! nout + k) (swap! rw (fn [m] (merge-with + m stats)))
               (uleb! co (alength bb)) (.write co bb 0 (alength bb))))
           (let [cb (.toByteArray co)]
@@ -249,18 +346,19 @@
     (let [out (.toByteArray o) t2 (System/nanoTime)
           code-in (some (fn [[id c sz]] (when (= id 10) (java.util.Arrays/copyOfRange in (int c) (int (+ c sz))))) (sections in))
           code-out (some (fn [[id c sz]] (when (= id 10) (java.util.Arrays/copyOfRange out (int c) (int (+ c sz))))) (sections out))]
-      {:bytes out :functions (alength bodies) :instructions @ninstr :instructions-out @nout :optimized opt?
+      {:bytes out :functions (alength bodies) :instructions @ninstr :instructions-out @nout :level level
        :rewrites (into (sorted-map) @rw)
        :code-identical (java.util.Arrays/equals ^bytes code-in ^bytes code-out)
        :in-sha256 (sha256 in) :out-sha256 (sha256 out) :in-bytes (alength in) :out-bytes (alength out)
        :ms {:parse (/ (- t1 t0) 1e6) :emit (/ (- t2 t1) 1e6)}}))))
 
 (defn -main [& args]
-  (let [opt? (some #{"-O"} args) [in & more] (remove #{"-O"} args) o (apply hash-map more)]
+  (let [level (cond (some #{"-O2"} args) 2 (some #{"-O"} args) 1 :else 0)
+        [in & more] (remove #{"-O" "-O2"} args) o (apply hash-map more)]
     (when (or (nil? in) (nil? (get o "-o")))
-      (println "usage: endive-wasm <in.wasm> -o <out.wasm> [-O] [--receipt <r.edn>]") (System/exit 2))
+      (println "usage: endive-wasm <in.wasm> -o <out.wasm> [-O | -O2] [--receipt <r.edn>]") (System/exit 2))
     (try
-      (let [r (emit (Files/readAllBytes (Path/of ^String in (into-array String []))) (boolean opt?))]
+      (let [r (emit (Files/readAllBytes (Path/of ^String in (into-array String []))) level)]
         (Files/write (Path/of ^String (get o "-o") (into-array String [])) ^bytes (:bytes r)
                      ^"[Ljava.nio.file.OpenOption;" (into-array java.nio.file.OpenOption []))
         (let [rc (assoc (dissoc r :bytes) :in in :out (get o "-o"))]
