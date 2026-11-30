@@ -1055,3 +1055,11 @@ Moved: none — claude/bazel-w6-prep @ 136fe7427cb3caeb3d4b4f8d95744a565ec36cac,
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 136fe7427cb3..., b65b5d38d11f...
 Next: read Toby's W6-GATE §5 verdict; fix any defect at its producer on prep and re-file the pin.
 Blocked: none
+
+## eve-release — 4:12 AM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep) + W6 gate branch (claude/bazel-w6-gate)
+Gate: coordinator 2:16 AM ET (latest reply; none newer): enforcer 763c8892fb into w6-gate, re-file prep pin, post gate tip · done (re-filed 2:50 AM ET). Toby 4:01 AM ET: W6-GATE venue job on J finished 3:58 AM ET — W6-C 5/5 PASS, W6-A and W6-B GATE PASS, battery 44 files / 43 pass / 0 fail / 1 walled (session_hook, pre-existing), freshness PASS both halves, key table 543/543, caps drift GREEN, build-proof 377/0 unknown, build-lock PASS; landing of prep + gate through stream 1 is next · not landed yet
+Moved: none — claude/bazel-w6-prep @ 136fe7427cb3caeb3d4b4f8d95744a565ec36cac, claude/bazel-w6-gate @ b65b5d38d11f32524b68e5fb04534c1ad6727148, claude/bazel-w6-reload @ 6f5e50a09d5de7fe2ba4da6568ddb7cdcad62ed9, integration @ 9c8cd101530a7775335d9b72e726eb58833d9148 (ls-remote 4:10 AM ET). One note from Toby's report: W6-A's own lpy Bazel build exited 1 (grant-patched python.wasm trapped on environ init) while all four W6-A gate checks pass; not a gate failure per Toby, logged in the job log.
+Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 136fe7427cb3..., b65b5d38d11f...
+Next: wait for the stream-1 landing of prep + gate; fix any defect at its producer on prep and re-file the pin.
+Blocked: none
