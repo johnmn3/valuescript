@@ -293,8 +293,8 @@ write in the slab; the leg OOMed), and `memory.grow` doubling a capacity leaf in
 every page. endive-point now returns the guest's `proc_exit` code.
 
 Gate: `test/vs/invs_compiled_test.vs` **39 passed, 0 failed** (box, wasmtime 45.0.1; the in-VS run of the whole
-leg takes ~16 min on the box, so the file carries `;; vs-test-timeout: 5400`). Regression suites: see the
-mailbox entry.
+leg takes ~16 min on the box, so the file carries `;; vs-test-timeout: 5400`). Re-run 1:18 AM ET: 39/0, 1,170 s wall incl. compile. Regression suites on this tip (12:54 AM ET, `-j 3`): invs_three_point_test 44/0 · invs_jvm_test 40/0 ·
+invs_wasmtime_test 41/0 · invs_runner_test 39/0 · build_jit_test 35/0 · build_jar_test 40/0 · `clojure -M:endive-jit-test` 3 tests / 15 assertions / 0 failures.
 
 ### Still not claimed
 
