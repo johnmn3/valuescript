@@ -115,6 +115,7 @@ vs_library(
     srcs = ["//:src/vs/toolchain/build_model.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.cap",
+        ":vs.toolchain.build-proof",
         ":vs.toolchain.sha256",
     ],
     sisters = [
@@ -223,6 +224,22 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-tags-py",
+    ns = "vs.toolchain.build-tags-py",
+    srcs = ["//:src/vs/toolchain/build_tags_py.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cap"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-twice",
     ns = "vs.toolchain.build-twice",
     srcs = ["//:src/vs/toolchain/build_twice.vs"],
@@ -237,7 +254,6 @@ vs_library(
     ],
     unit = "ns",
 )
-
 
 vs_library(
     name = "vs.toolchain.bytes",
@@ -260,6 +276,38 @@ vs_library(
     ns = "vs.toolchain.callgraph",
     srcs = ["//:src/vs/toolchain/callgraph.vs"],
     deps = [":vs.toolchain.wasm"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.caps-ctor-check",
+    ns = "vs.toolchain.caps-ctor-check",
+    srcs = ["//:src/vs/toolchain/caps_ctor_check.vs"],
+    deps = ["//bazel/gen/src/vs:vs.file"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.check-lpy-determinism",
+    ns = "vs.toolchain.check-lpy-determinism",
+    srcs = ["//:src/vs/toolchain/check_lpy_determinism.vs"],
+    deps = [],
     sisters = [
         "cloudflare",
         "eve-mmap",
@@ -349,6 +397,22 @@ vs_library(
     ns = "vs.toolchain.link-latency",
     srcs = ["//:src/vs/toolchain/link_latency.vs"],
     deps = [":vs.toolchain.session"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.lpy-prove",
+    ns = "vs.toolchain.lpy-prove",
+    srcs = ["//:src/vs/toolchain/lpy_prove.vs"],
+    deps = [":vs.toolchain.build-proof"],
     sisters = [
         "cloudflare",
         "eve-mmap",
