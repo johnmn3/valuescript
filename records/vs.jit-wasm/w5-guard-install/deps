@@ -3,6 +3,9 @@
 nil?
 not
 vs.jit-wasm/contains-recur
+vs.jit-wasm/ir-body
+vs.jit-wasm/w5-dbl-lit-scan
+vs.jit-wasm/w5-guard-aparams
 vs.jit-wasm/w5-guard-params
 vs.jit-wasm/w5-guard-sparams
 vs.jit-wasm/w5-guard-try

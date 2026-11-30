@@ -1,0 +1,10 @@
+== shipped f7a16406 · loadavg 3.20 4.01 3.77 · 16:43:37Z
+ROW vec-conj 100000 med 11933.14888 min 10671.70577
+ROW flat-fill 100000 med 15.09244 min 15.03976
+ROW mapv-reduce 50250000 med 3593.19181 min 3333.38733
+ROW flat-map-reduce 50250000 med 1863.0293 min 1859.4845
+ROW vec-nth 49950000 med 997.12628 min 992.57116
+ROW vec-reduce 49950000 med 1919.33767 min 1874.17404
+ROW flat-sum 49950000 med 727.78827 min 693.82444
+DONE
+rc=0 · loadavg 3.46 3.92 3.78
