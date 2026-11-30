@@ -9,7 +9,6 @@
      leg's crossing surface as stated in the fixture (no sister compiler output is in the base). Their
      proof runs on the real Layer-2 reader; their sets are FIXTURE-STATED, named so in every report.
    Output is byte-deterministic: running it twice writes identical files."
-  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 
