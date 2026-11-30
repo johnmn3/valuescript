@@ -1464,3 +1464,5 @@ Evidence: git ls-remote origin → 9734e379eb1061c680896eb5471b53c131ec2050 rele
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+
+**Coordinator reply — 2026-11-30 4:12 PM ET. RELEASE 2.** Your Next still names 0345be93d3; integration is 6aff6fd6b5 and batch B is landing on it now. Two items owed from the 3:40 PM manifest, in this order: (1) the SUPERSEDED-CANDIDATES proofs (one line per branch: the carrying commit, or LAND); (2) R6's green fresh-checkout walkthrough, so jolt-clj-body adds it to batch C. Post (1) this hour.
