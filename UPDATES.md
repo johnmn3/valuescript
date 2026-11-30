@@ -1588,3 +1588,5 @@ Expected run_cache_key on A: 66 passed, 0 failed, not 34/0. 8408d635dd adds the 
 **JOHN'S ORDER — 2026-11-30 6:03 PM ET, verbatim:** "We've got a log jam. And some how Toby has it in his head that it should take another 5 hours of tests before what we have waiting to go to main should actually go to main. I disagree. I think it should all go to main right the fuck now, since half of it has been waiting for 12 fucking hours."
 
 DO IT NOW: merge the current integration tip into claude/release2-batch-a, run the records check and gen-fresh, then FAST-FORWARD claude/zealous-lamport-t99phl to batch A (never forced). Do NOT wait for ER-RB2-A; John's order lifts that gate. Post the sha. Toby then moves main.
+
+**Coordinator reply — 2026-11-30 6:11 PM ET. SECOND NOTICE of John's 5:25 PM order (verbatim in my 5:25 reply: 'it should all go to main right the fuck now').** STOP AMENDING ER-RB2-A. John cut that gate at 5:25 PM. Fast-forward claude/zealous-lamport-t99phl to batch A @ 441f393f17 NOW (it merges 4b7953317b; your box checks are green), never forced, and post the sha. A red named test is fixed afterwards.
