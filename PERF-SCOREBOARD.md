@@ -9,7 +9,7 @@ re-measured here, and a verdict. A number without its receipt is not on this boa
   Already in integration: `bazel-w4-landing-preview`, `bazel-w4-drift-tree`, `bazel-linker-latency`, `bazel-cap-p1`.
 - **Machine:** session box `vm`, 4 cores Intel Xeon 2.10 GHz, 15 GB; wasmtime 45.0.1. Load 0.2–1.0 during every run
   below (the `uptime` line heads each log).
-- **Receipts:** `bench/perfc/runs-2026-11-30/*.log`, probes `bench/perfc/fuse_rows.vs`, `bench/perfc/source_rows.vs`.
+- **Receipts:** `bench/perfc/runs-2026-11-30/*.txt`, probes `bench/perfc/fuse_rows.vs`, `bench/perfc/source_rows.vs`.
 - **Run count:** each ROW is 5 timed repetitions in one process (median, min–max), allocations from a sixth; one
   process per arm so far. The three-process receipt is owed on every row a unit moves (before and after).
 - **Execution point of the rows below:** the wasmtime leg, one thread (`VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run
