@@ -5,3 +5,8 @@
 [2026-11-30 10:06:38 AM ET] csv_project s n=20000 [VS_F6=0] w=1: hash yes (ebe8b9055c99203b) allocs 1249255 (62.46/unit) ns/unit 60306 load1 31.33 rc 0
 [2026-11-30 10:17:09 AM ET] number_lines s n=20000 [VS_F6=0] w=1: hash yes (5384fc591db8ed55) allocs 5456494 (272.82/unit) ns/unit 227179 load1 16.93 rc 0
 [2026-11-30 10:18:46 AM ET] log_to_tsv s n=20000 [VS_F6=0] w=1: hash yes (673bde3935b5f240) allocs 797347 (39.87/unit) ns/unit 61597 load1 16.08 rc 0
+[2026-11-30 10:21:50 AM ET] lines_to_sink s n=20000 [VS_F6=0] w=1: hash yes (39f22d45f73414d5) allocs 1081178 (54.06/unit) ns/unit 222924 load1 13.13 rc 0
+[2026-11-30 10:23:52 AM ET] report_to_sink s n=20000 [VS_F6=0] w=1: hash yes (a6811c8443f0eb33) allocs 2491425 (124.57/unit) ns/unit 121349 load1 12.37 rc 0
+[2026-11-30 10:26:00 AM ET] source_to_file s n=20000 [VS_F6=0] w=1: hash NO (6378b193fcfca329) allocs 1459257 (72.96/unit) ns/unit 240014 load1 8.92 rc 0
+[2026-11-30 10:40:37 AM ET] source_wordfreq s n=20000 [VS_F6=0] w=1: hash NO (6378b193fcfca329) allocs 7018415 (350.92/unit) ns/unit 3019802 load1 8.75 rc 0
+[2026-11-30 10:52:43 AM ET] swap_counts s n=20000 [VS_F6=0] w=1: hash yes (73b54549b9d7c86b) allocs 8195310 (409.77/unit) ns/unit 4517278 load1 29.95 rc 0
