@@ -1,0 +1,43 @@
+;; Track A first passes (-O) — box grok-bot-vm-524857728 (8 vCPU Intel Xeon), wasmtime 45.0.1, JDK 25.0.5.1 (Temurin,
+;; ~/.jdks/jdk-25.0.5.1+2) for the emitter. Tree: claude/perf-endive-jit @46cdb8745d + the -O passes (the commit that
+;; adds this file). 2026-11-30 10:52:31–10:52:50 AM ET, load 20.82 25.00 26.83 -> 22.05 25.07 26.82.
+;; *.id = clojure -M:endive-wasm <leg> -o X.id.wasm (identity); *.O = same with -O.
+;; F = -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864
+;; compile: wasmtime compile $F X.wasm -o X.cwasm (one process each, 3 rounds interleaved)
+;; run: wasmtime run $F --allow-precompiled X.cwasm (whole process wall, 3 per round, 3 rounds interleaved)
+;; wasm-validate --enable-all: fib.id fib.O mini.id mini.O valid. fib.O -> 196418 exit 0; mini.O -> :mini.core/ok exit 0.
+
+emit fib  -O: {:instructions 738519 :instructions-out 709368 :in-bytes 1840167 :out-bytes 1791911
+               :rewrites {:cond-ne0 91 :eq0 105 :fold-eqz 4 :fold-extend 3 :fold-i32 10707 :fold-i64 2 :identity-0 203
+                          :pure-drop 58 :reassoc-add 4 :set-get 6909} :out-sha256 b9746b2d9c025a2f24779dfd1c2c1a3c9307c90ebb01a361f29bb98e8dbb54ca
+               :ms {:parse 1702.1 :emit 2099.4}}
+emit mini -O: {:instructions 739258 :instructions-out 710087 :in-bytes 1842479 :out-bytes 1794188
+               :rewrites {:cond-ne0 91 :eq0 105 :fold-eqz 4 :fold-extend 3 :fold-i32 10715 :fold-i64 2 :identity-0 204
+                          :pure-drop 58 :reassoc-add 4 :set-get 6911} :out-sha256 b769526c2fea4befa996e539ad64db63d3ddc395ad3a005ae7a893c9eef5e49a
+               :ms {:parse 1707.2 :emit 2991.8}}
+
+compile fib.id r1 1151 ms
+compile fib.O r1 1176 ms
+compile mini.id r1 1233 ms
+compile mini.O r1 1107 ms
+compile fib.id r2 1398 ms
+compile fib.O r2 1218 ms
+compile mini.id r2 1009 ms
+compile mini.O r2 1220 ms
+compile fib.id r3 1188 ms
+compile fib.O r3 1277 ms
+compile mini.id r3 1230 ms
+compile mini.O r3 1342 ms
+run fib.id r1 169 68 82 ms
+run fib.O r1 137 105 152 ms
+run mini.id r1 68 60 81 ms
+run mini.O r1 71 68 73 ms
+run fib.id r2 164 119 120 ms
+run fib.O r2 111 117 109 ms
+run mini.id r2 59 67 80 ms
+run mini.O r2 141 80 64 ms
+run fib.id r3 82 135 139 ms
+run fib.O r3 164 130 109 ms
+run mini.id r3 164 71 72 ms
+run mini.O r3 77 66 79 ms
+cwasm bytes: fib.id 9148640 · fib.O 9148728 · mini.id 9159088 · mini.O 9159176

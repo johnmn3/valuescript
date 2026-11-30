@@ -1,0 +1,30 @@
+;; Track A -O2 (memory.size caching) — box grok-bot-vm-524857728 (8 vCPU Intel Xeon), wasmtime 45.0.1; emitter on JDK 25.0.5.1
+;; (~/.jdks/jdk-25.0.5.1+2). Tree: claude/perf-endive-jit @bbff35ebc7 + the -O2 pass (the commit adding this file).
+;; 2026-11-30 AM ET. compile 11:00:25 (load 18.90 18.29 22.48); runs 11:00:46-11:00:53 (load 19.60 -> 19.23).
+;; X.id / X.O / X.O2 = clojure -M:endive-wasm <leg> -o X.wasm [ -O | -O2 ]
+;; F = -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864
+;; compile: wasmtime compile $F X.wasm -o X.cwasm — 3 rounds, the six modules alternating within each round
+;; run: wasmtime run $F --allow-precompiled X.cwasm — 9 rounds, one run of each of the six modules per round (whole process)
+;; wasm-validate --enable-all: fib.O2, mini.O2 valid. fib.O2 -> 196418 exit 0; mini.O2 -> :mini.core/ok exit 0 (also from .cwasm).
+;; floor: an empty module, precompiled, same flags: 29 39 26 28 17 19 21 25 22 ms
+
+emit fib  -O2: instructions 738519 -> 710033, bytes 1840167 -> 1793251, :msize-def 665 :msize-reuse 94 (of 9,594 memory.size sites),
+               out-sha256 see fib.O2 below; :ms {:parse 1475.2 :emit 3952.5}
+emit mini -O2: instructions 739258 -> 710752, bytes 1842479 -> 1795528, :msize-def 665 :msize-reuse 94; :ms {:parse 1740.6 :emit 5040.7}
+(first cut, a call always killing the cache: 667 defs, 90 reuses)
+
+compile fib.id   1221 1190 1170 ms   median 1190
+compile fib.O    1132 1266 1206 ms   median 1206
+compile fib.O2   1032 1286 1027 ms   median 1032
+compile mini.id  1434 1340 1272 ms   median 1340
+compile mini.O   1142 1216 1096 ms   median 1142
+compile mini.O2   996 1389 1168 ms   median 1168
+
+run fib.id   121 135 130  62 115 139 169 114 133 ms   median 130 (62-169)
+run fib.O    101 163  77  66 138 133 123 131 132 ms   median 131 (66-163)
+run fib.O2   113  97 127 183 144 139 163 143 185 ms   median 143 (97-185)
+run mini.id   89  63 102  96  72  70  71  76  42 ms   median 72 (42-102)
+run mini.O    71  72  49 100 265 115  67  65  82 ms   median 72 (49-265)
+run mini.O2   74  68  34  80  96 105  67  88  95 ms   median 80 (34-105)
+
+cwasm bytes: fib.id 9148640 · fib.O 9148728 · fib.O2 9143288 · mini.id 9159088 · mini.O 9159176 · mini.O2 9157832
