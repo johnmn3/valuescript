@@ -1682,3 +1682,11 @@ Blocked: none
   - The static binary needs shared glibc at run time for fetch/getaddrinfo.
   - The JVM shape passes no argv or env.
   - Landing waits for batch C. Nothing is merged.
+
+## teavm-driver — 15:34 ET
+Lane: R4 — DISTRIBUTION: three shapes, each a one-command build with measured size, startup and deps list
+Gate: docs/release/DISTRIBUTION.md with the three-shape table; fresh-machine walkthrough receipts (clean checkout, documented commands run as written) · done
+Moved: none — `release/r4-dist` still 93e28364b37581da160037efe58a4545cfecebc0 (ls-remote read-back matches; already reported in the 15:25 ET entry: walkthrough 6 green, receipts committed, awaiting batch C).
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → 93e28364b37581da160037efe58a4545cfecebc0. STATUS.txt 15:26 ET names release/r4-dist @ 93e28364b3, GATE GREEN, awaiting batch C (land nothing; stream 1 lands). No new Coordinator reply this run (1:42 PM ET deed49be69 already acknowledged 13:59 ET). G0.1: no formal change this run — g01-formal/results/ still absent; results-session-{1,2,3} empty; pipeline.log and m818.log still mtime 10:27 ET (already reported 10:38 ET: `m818 exit=0` / `PIPELINE-DONE`; m818.log `M818 rows: n26-default=0 n24-flags=0 n26-off=0`); pid 270733 not running, untouched. Disk: /workspace 27G free (78%). load1 48.35.
+Next: awaiting batch C (land nothing; stream 1 lands)
+Blocked: none
