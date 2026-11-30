@@ -1,0 +1,22 @@
+$ git init -b main && git add -A && git commit -m "acme/greet 0.1.0" && git tag v0.1.0 && git remote add origin https://github.com/johnmn3/vs-lib-demo.git && git push -u origin main v0.1.0
+# 2026-11-30 10:46:25 ET · cwd <walk>/greet · repo visibility: PRIVATE
+.gitignore
+bazel.lock.edn
+bazel.vs.edn
+caps.inferred.edn
+caps.modules.edn
+caps.proof.edn
+deps.edn
+jar/acme.greet.jar
+lib.edn
+src/acme/greet.vs
+To https://github.com/johnmn3/vs-lib-demo.git
+ * [new branch]      main -> main
+ * [new tag]         v0.1.0 -> v0.1.0
+branch 'main' set up to track 'origin/main'.
+# exit 0
+$ git rev-parse "v0.1.0^{commit}"; git ls-remote origin
+03f646b77a256f8a4259f891eee92835f0e33968
+03f646b77a256f8a4259f891eee92835f0e33968	HEAD
+03f646b77a256f8a4259f891eee92835f0e33968	refs/heads/main
+03f646b77a256f8a4259f891eee92835f0e33968	refs/tags/v0.1.0

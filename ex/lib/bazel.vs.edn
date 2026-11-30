@@ -1,0 +1,12 @@
+;; ex/lib's build file (Bazel build-out §3.1): the library greet.core and its capability budget. A library whose
+;; capabilities exceed its :caps budget is a compile error (D2); `build-proof --package .` checks it on the box,
+;; rules_vs checks it under Bazel.
+{:bazel/version 1
+ :module {:name "ex-lib" :version "1.0.0"}
+ :paths ["src"]
+ :sisters {:vs {:runtime :wasmtime :version "45.0.1"}}
+ :targets [{:label "//src/greet:greet.core" :sisters [:vs] :kind :library
+            :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                         "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                         "wasi:io/streams" "wasi:random/random"}}}]}

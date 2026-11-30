@@ -1,0 +1,39 @@
+== ldd hello
+	not a dynamic executable
+/workspace/perf-tmp/r4/m/hello: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=5176b986a44f301a2d22d4f33c0cad19eb0fe130, for GNU/Linux 3.2.0, not stripped
+== ldd hello-repl
+	linux-vdso.so.1 (0x00007fc149ba0000)
+	libsqlite3.so.0 => /lib/x86_64-linux-gnu/libsqlite3.so.0 (0x00007fc149a0e000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fc147b10000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fc14791c000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fc149ba2000)
+/workspace/perf-tmp/r4/m/hello-repl: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=f6ed8cd5116679ee70ba21df8dd045f5f05de1c1, for GNU/Linux 3.2.0, not stripped
+== clojure -Stree -M:endive-jit
+org.clojure/clojure 1.12.0
+  . org.clojure/spec.alpha 0.5.238
+  . org.clojure/core.specs.alpha 0.4.74
+run.endive/compiler 1.2.0
+  . org.ow2.asm/asm 9.11.1
+  . org.ow2.asm/asm-commons 9.11.1
+    . org.ow2.asm/asm 9.11.1
+    . org.ow2.asm/asm-tree 9.11.1
+      . org.ow2.asm/asm 9.11.1
+  . org.ow2.asm/asm-util 9.11.1
+    . org.ow2.asm/asm 9.11.1
+    . org.ow2.asm/asm-tree 9.11.1
+    . org.ow2.asm/asm-analysis 9.11.1
+      . org.ow2.asm/asm-tree 9.11.1
+  X run.endive/runtime 1.2.0 :use-top
+  X run.endive/wasm 1.2.0 :use-top
+run.endive/runtime 1.2.0
+  X run.endive/wasm 1.2.0 :use-top
+run.endive/wasm 1.2.0
+run.endive/wasi 1.2.0
+  . run.endive/log 1.2.0
+  X run.endive/runtime 1.2.0 :use-top
+  X run.endive/wasm 1.2.0 :use-top
+== java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+Clojure CLI version 1.12.6.1673

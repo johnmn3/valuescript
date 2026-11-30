@@ -1,0 +1,2 @@
+usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id
+  host linux-x86_64, loader /workspace/fix-run-cache-key/spike/chicory-selfhost/aot/out/vs-load, sources /workspace/fix-run-cache-key/spike/chicory-selfhost/aot

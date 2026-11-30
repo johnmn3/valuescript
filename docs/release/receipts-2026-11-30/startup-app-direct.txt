@@ -1,0 +1,50 @@
+ 13:39:16 up 2 days, 12:27,  0 users,  load average: 14.38, 17.37, 29.01
+miss 1
+hello from valuescript [] 499500
+endive-app: miss 76c8c24a627fccee5ac5d4c5abb710f843539425600e62003eb8d5bdfcb4957e
+
+real	0m4.912s
+user	0m16.486s
+sys	0m0.638s
+miss 2
+hello from valuescript [] 499500
+endive-app: miss 76c8c24a627fccee5ac5d4c5abb710f843539425600e62003eb8d5bdfcb4957e
+
+real	0m5.851s
+user	0m18.424s
+sys	0m0.716s
+miss 3
+hello from valuescript [] 499500
+endive-app: miss 76c8c24a627fccee5ac5d4c5abb710f843539425600e62003eb8d5bdfcb4957e
+
+real	0m5.591s
+user	0m17.809s
+sys	0m0.736s
+hit 1
+hello from valuescript [] 499500
+endive-app: hit 76c8c24a627fccee5ac5d4c5abb710f843539425600e62003eb8d5bdfcb4957e
+
+real	0m5.066s
+user	0m12.698s
+sys	0m0.455s
+hit 2
+hello from valuescript [] 499500
+endive-app: hit 76c8c24a627fccee5ac5d4c5abb710f843539425600e62003eb8d5bdfcb4957e
+
+real	0m5.276s
+user	0m13.261s
+sys	0m0.456s
+hit 3
+hello from valuescript [] 499500
+endive-app: hit 76c8c24a627fccee5ac5d4c5abb710f843539425600e62003eb8d5bdfcb4957e
+
+real	0m4.620s
+user	0m12.916s
+sys	0m0.501s
+clojure runtime floor
+1
+
+real	0m2.790s
+user	0m7.831s
+sys	0m0.263s
+ 13:39:50 up 2 days, 12:27,  0 users,  load average: 13.22, 16.71, 28.35

@@ -1,0 +1,22 @@
+$ VS_AOT_CACHE=/workspace/r5-walk/aot-cache VS_AOT_JOBS=4 /workspace/bazel-vs-impl/lanes/r5-installer/vs/spike/chicory-selfhost/aot/out/vs-aot --law
+# 2026-11-30 12:19:54 ET
+83cce6880719ba47b4703d28e849cf98f1ef971137085472cde5842abd0ccd2e
+/workspace/r5-walk/aot-cache
+linux-x86_64.8e8064be
+# exit 0 · 0.084 s
+$ VS_AOT_CACHE=/workspace/r5-walk/aot-cache VS_AOT_JOBS=4 /workspace/bazel-vs-impl/lanes/r5-installer/vs/spike/chicory-selfhost/aot/out/vs-aot /workspace/r5-walk/install-1/app/app.wasm   # first run: emit C, cc, link, run
+# 2026-11-30 12:19:54 ET
+vs-aot: building module 143559b0110a (key 8d6096bacb18) ahead of time
+vs-aot: emitted the universal C in 12638 ms
+vs-aot: 528 C files for linux-x86_64: 0 from the object cache, 528 to compile, 4 at a time
+vs-aot: compiled in 263182 ms, linked in 1314 ms
+Hello, VS!
+# exit 0 · 277.252 s
+$ VS_AOT_CACHE=/workspace/r5-walk/aot-cache VS_AOT_JOBS=4 /workspace/bazel-vs-impl/lanes/r5-installer/vs/spike/chicory-selfhost/aot/out/vs-aot /workspace/r5-walk/install-1/app/app.wasm   # second run: the cached module.so
+# 2026-11-30 12:24:31 ET
+Hello, VS!
+# exit 0 · 0.119 s
+$ du -sh /workspace/r5-walk/aot-cache
+# 2026-11-30 12:24:31 ET
+48M	/workspace/r5-walk/aot-cache
+# exit 0 · 0.052 s

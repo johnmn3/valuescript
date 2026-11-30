@@ -1,0 +1,28 @@
+vs-nrepl — an nREPL server for VS: the TCP side of the engine (vs/repl/nrepl.vs), for editor jack-in (Calva).
+
+    vs-nrepl [--port N] [--host 127.0.0.1] [--port-file PATH] [--engine nrepl.wasm|nrepl.vs]
+             [--wasmtime PATH] [--env NAME=VALUE]... [--watch DIR]...
+
+Listens (port 0 = any free port), writes the port to ./.nrepl-port (removed on exit) and prints
+`nREPL server started on port N on host H - nrepl://H:N`. Every connection's requests go to ONE engine process —
+one runtime, its sessions binding sets in it (vs/repl/REPL-DECISIONS.md ruling 6) — framed as `i<conn>e` + the
+request's own bytes; the engine's replies come back the same way and go to their connection unchanged.
+
+The host decodes bencode only to find message boundaries and to read an `interrupt` (ruling 2, E3):
+
+  * ONE request in flight: the next is written only after the engine's idle mark, so a rebuild loses only the
+    request that was running;
+  * `interrupt` naming the running eval (its session; its id when interrupt-id is given) kills the engine; a fresh
+    one replays the journal (sessions and inputs, output suppressed); the host hands it {op abandoned … why
+    interrupt} and then the interrupt request, and the ENGINE answers both — interrupted + done to the eval, done
+    to the interrupt;
+  * an engine that dies (a wasm trap) is rebuilt the same way; its running request is answered with the trap.
+
+--watch DIR (repeatable; the old valuescript-nrepl --watch): the engine watches DIR's source files — a Clojure-family
+file that changes is re-parsed into the `vs src` registry (VS_SRC_CACHE, default
+${XDG_CACHE_HOME:-~/.cache}/vs-src/registry: the registry `vs src` reads) and, a .vs/.clj/.cljc/.cljs one, evaluated
+into the session's instance; .edn, JavaScript and TypeScript files are announced only, as the old watcher's were. src,
+src-defs, src-raw and src! are bound in the instance over that registry. The host prints `[watch] watching DIR…` once
+and `[watch] reloaded PATH` (or `[watch] error in PATH: …` on stderr) per reload (vs/repl/nrepl.vs, THE WATCH).
+
+Python 3 standard library only.

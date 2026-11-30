@@ -20,7 +20,10 @@ case "$src" in */*) d="${src%/*}" ;; *) d=. ;; esac
 # front's run below (the native front's run cache, src/vs/main/run.vs run-cache-key, or the leg's cli_mesh). MEASURED
 # (lanes/run-cache-key/latency-*.txt): 143 ms warm with the old fast path (wrong: keyed by tree and program alone),
 # 652 ms with none.
-case "${1:-}" in run|*.vs) if [ -n "${VS_RUN_CACHE_MISSED:-}" ]; then unset VS_RUN_CACHE_MISSED; elif [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] && [ -x "$d/../term/hosts/c/vs-embed" ]; then exec "$d/../term/hosts/c/vs-embed" mesh --run-cache "$src" "$@"; fi ;; esac
+# R1's thread model (Batch C): a run with VS_WORKERS, a thread cap (VS_MAX_THREADS) or a flag before the file goes to the
+# front, which refuses VS_WORKERS/--workers naming --max-threads and keeps the cap; the hand-off serves only `vs run <file>`
+# and `vs <file.vs>` uncapped.
+case "${1:-}" in run|*.vs) if [ -n "${VS_RUN_CACHE_MISSED:-}" ]; then unset VS_RUN_CACHE_MISSED; elif [ -z "${VS_WORKERS:-}${VS_MAX_THREADS:-}" ] && { [ "$1" != run ] || case "${2:-}" in -*|'') false ;; *) true ;; esac; } && [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] && [ -x "$d/../term/hosts/c/vs-embed" ]; then exec "$d/../term/hosts/c/vs-embed" mesh --run-cache "$src" "$@"; fi ;; esac
 # THE FLIP (BUILD-CUTOVER §5 C7): every verb runs on the native front — the `vs` command (spike/chicory-selfhost/aot/vs.c)
 # over the native launcher, its front a ValueScript program (src/vs/main) — when it is built. VS_ENGINE=wasmtime keeps the
 # leg (scripts/vs-wasm-leg on wasmtime), as does a tree whose native launcher is not built. C7's gates (STATUS "C7's

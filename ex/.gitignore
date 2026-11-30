@@ -1,0 +1,5 @@
+# what the example READMEs build: compiled modules and the caps manifest build-proof writes
+*.wasm
+*.names
+caps.proof.edn
+*.jar

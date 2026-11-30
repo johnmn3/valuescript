@@ -1,0 +1,7 @@
+=== vs compile + vs-lib build on integration 0345be93d3 + R3 (43af4b1863) 10:53:15 ET, a copy of the published lib
+compile exit 0
+vs-lib: BUILT acme/greet 0.1.0 · 1 target(s) · budgets hold · drift holds
+  //src/acme:acme.greet -> jar/acme.greet.jar sha256 bd0436806350e00dac83e1fdc1a192d6af2a05954afdac062cd0ea6e21ad5a1e (1844544 bytes)
+  jar/acme.greet.jar!META-INF/vs/caps.edn:
+  wrote caps.proof.edn bazel.lock.edn lib.edn
+exit 0

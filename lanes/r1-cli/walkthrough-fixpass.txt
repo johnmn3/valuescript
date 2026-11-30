@@ -1,0 +1,106 @@
+# R1 walkthrough after the fix pass: fresh git clone of release/r1-cli @ 31b3379b004 in /tmp/r1-walk2/repo, empty HOME /tmp/r1-walk2/home, env -i (PATH with repo/bin first, HOME, TERM only: no VS_* or XDG), cwd /tmp/r1-walk2/w, no native front (the leg route), 2026-11-30 12:38:21 PM EST, nproc 8
+$ vs --version   → rc=0 (104 ms, 12:38:22, load 27.89)
+  out| vs 0.0.1
+$ vs --help   → rc=0 (79 ms, 12:38:22, load 27.89)
+  out| usage:
+  out|   vs run [--workers N] <file.vs> [args…]
+  out|                                         compile and link the program through valuescript.wasm, then run it on
+  out|                                         N workers (default: one a core; --workers 1 or VS_WORKERS=1 runs it on one
+  out|                                         thread; a program the mesh cannot take runs on one thread, said on stderr);
+  out|                                         the working directory preopened at /; the args are the program's own,
+  out|                                         bound to *command-line-args*
+  out|   vs <file.vs>                          the same
+  out|   vs eval <file.vs>                     run the program (as vs run), then print its last value
+  out|   vs -e | --eval '<form>' [-q]          eval an inline form
+  out|   vs count <file.vs>                    print the number of top-level forms
+  out|   vs compile <file.vs> [-o | --out <out.wasm>] [--sourcemap] [--debug] [--validate] [--repl | --no-repl]
+  out|                                         the artifact's compile verb (contract: scripts/vs-wasm-leg --help);
+  out|                                         the module carries its source map; --sourcemap embeds the source's text;
+$ vs -e (println (+ 1 2))   → rc=0 (119446 ms, 12:40:21, load 20.33)
+  out| 3
+$ vs compile hello.vs   → rc=0 (6786 ms, 12:40:28, load 20.14)
+  out| 1
+  out| 1
+  out| 1
+  out| 354
+  err| V 0 354 1585
+  err| S 0 0 0 0
+  err| E 729 14934 0 0
+  err| Z 6209 2471215 3781 9990
+  err| I 955 1567 1680 13418
+  err| B 974 1513 65 35269
+  err| L 1830687 11 5 4
+  err| LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:println)
+$ vs compile hello.vs -o out.wasm   → rc=0 (950 ms, 12:40:29, load 20.14)
+$ vs run hello.vs a   → rc=0 (38552 ms, 12:41:08, load 15.98)
+  out| hello (a)
+  err| /tmp/r1-walk2/repo/term/hosts/c/mesh.c: In function 'mesh_main_with':
+  err| /tmp/r1-walk2/repo/term/hosts/c/mesh.c:699:13: warning: variable 'dbt' set but not used [-Wunused-but-set-variable]
+  err|   699 |   pthread_t dbt;
+  err|       |             ^~~
+  err| built /tmp/r1-walk2/repo/term/hosts/c/vs-embed against /tmp/r1-walk2/home/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api (7a4f3bfb53620dea libwasmtime.a)
+$ vs hello.vs b   → rc=0 (30 ms, 12:41:08, load 15.98)
+  out| hello (b)
+$ vs count hello.vs   → rc=0 (779 ms, 12:41:08, load 15.98)
+  out| 1
+$ vs eval hello.vs   → rc=0 (7334 ms, 12:41:16, load 15.34)
+  out| hello nil
+  out| nil
+$ vs run cores.vs   → rc=0 (64955 ms, 12:42:21, load 15.23)
+  out| 8
+$ vs mesh hello.vs   → rc=0 (72 ms, 12:42:21, load 15.23)
+  out| hello nil
+$ vs run --workers 4 hello.vs   → rc=0 (1241 ms, 12:42:22, load 15.21)
+  out| hello nil
+$ vs run --max-threads 2 hello.vs   → rc=2 (56 ms, 12:42:22, load 15.21)
+  err| vs: unknown option '--max-threads' (see `vs --help`)
+$ vs run unres.vs   → rc=75 (3352 ms, 12:42:26, load 15.21)
+  err| 2
+  err| X 2 0 1569 Unable to resolve symbol: undefined-thing in this context
+$ vs -Sdescribe   → rc=0 (101 ms, 12:42:26, load 15.21)
+  out| {:version "0.0.1"
+  out|  :config-files ["/tmp/r1-walk2/repo/deps.edn" "/tmp/r1-walk2/home/.config/clojure/deps.edn" "/tmp/r1-walk2/w/deps.edn"]
+  out|  :config-user "/tmp/r1-walk2/home/.config/clojure/deps.edn"
+  out|  :config-project "/tmp/r1-walk2/w/deps.edn"
+  out|  :install-dir "/tmp/r1-walk2/repo"
+  out|  :cache-dir "/tmp/r1-walk2/home/.cache/vs/compile"
+  out|  :artifact "/tmp/r1-walk2/repo/src/vs/kernel/wasm/valuescript.wasm"
+  out|  :artifact-present true
+  out|  :core "/tmp/r1-walk2/repo/src/vs/kernel/wasm/valuescript-core.wasm"
+  out|  :wasmtime "/home/box/.local/bin/wasmtime"
+  out|  :sister :unloaded
+  out|  :repl "/tmp/r1-walk2/repo/repl/vs-repl"}
+$ vs src --help   → rc=0 (178684 ms, 12:45:24, load 20.70)
+  out| vs src / vs src! — structural reads and edits of Clojure-family source (.vs .clj .cljc .cljs .edn).
+  out| 
+  out|   vs src  <file>                                  list all defs
+  out|   vs src  <file> <name> [path...]                 print a def, or the node at a path inside it
+  out|   vs src  <file> [<name> [path...]] --json        the same as JSON: [{name, kind}...] / {name, source}
+  out|   vs src  find <pattern> [paths...]               symbols and keywords whose text holds <pattern>
+  out|   vs src  refs <ns/name> [paths...]               references (aliases, :refer, same-namespace names)
+  out|   vs src  callers <ns/name> [paths...]            call sites
+  out|   vs src  overview [paths...]                     each namespace's defs: type, arity, line, docstring
+  out|   vs src  history <ns|file> [name]                the version history of a file (or of one def)
+  out| 
+  out|   vs src! <file> <name> [path...] -- <src>        replace a def or the node at a path
+  out|   vs src! <file> <name> [path...] --remove        remove a def or the node at a path
+  out|   vs src! <file> assoc-in <name> [path...] -- <src>
+  err| vs src: compiling the src program (once per build) ...
+$ vs build --help   → rc=2 (57 ms, 12:45:24, load 20.70)
+  err| vs: unknown verb 'build' (see `vs --help`)
+$ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ hello.wasm   → rc=0 (1236 ms, 12:45:26, load 20.70)
+  out| hello nil
+# end 12:45:26 PM EST
+# after the leg fast-path fix: the same clone moved to 9d4192e6709, the same HOME, 12:47:33 PM EST
+$ vs mesh hello.vs   → rc=2 (55 ms)
+  err| vs: there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)
+$ vs run hello.vs a   → rc=0 (20945 ms)
+  out| hello (a)
+$ vs hello.vs b   → rc=0 (118 ms)
+  out| hello (b)
+$ vs mesh   → rc=2 (69 ms)
+  err| vs: there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)
+$ (cd repo) vs test -v 'test/vs/cli_test\.vs$'   → rc=1 (130611 ms)
+  |   WALLED(compile rc 124: timeout 120s) vs/cli_test.vs
+  | VS-TEST: files=1 pass=0 fail=0 walled=1
+# end 12:50:09 PM EST
