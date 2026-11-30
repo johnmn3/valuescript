@@ -1,0 +1,2 @@
+endive-jit: instantiation refused: //src/mini:mini.core leg :vs imports wasi:io/streams, grant has ["wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"]
+exit 3

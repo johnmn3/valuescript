@@ -1,0 +1,19 @@
+== jit process 1 20:59:46 load 13.48 6.99 4.81
+{:compile-ms 2417.576255, :parse-ms 1007.386065, :exit [0 0 0 0 0 0], :reps 6, :cold-ms 4180.162744, :reach true, :mode "jit", :jvm "OpenJDK 64-Bit Server VM 21.0.13.1", :wasm-bytes 1840167, :wasm "../../test-fixtures/build/jit/bench/fib.wasm", :run-ms [755.200424 363.971063 298.863985 339.240876 294.544774 204.384442], :cpus 1}
+== jit process 2 20:59:52 load 13.12 7.02 4.83
+{:compile-ms 2325.522755, :parse-ms 900.272293, :exit [0 0 0 0 0 0], :reps 6, :cold-ms 3878.966284, :reach true, :mode "jit", :jvm "OpenJDK 64-Bit Server VM 21.0.13.1", :wasm-bytes 1840167, :wasm "../../test-fixtures/build/jit/bench/fib.wasm", :run-ms [653.171236 480.691478 369.628789 358.156798 285.538081 328.70556], :cpus 1}
+== jit process 3 20:59:59 load 12.94 7.19 4.91
+{:compile-ms 2592.63981, :parse-ms 959.474223, :exit [0 0 0 0 0 0], :reps 6, :cold-ms 4372.735565, :reach true, :mode "jit", :jvm "OpenJDK 64-Bit Server VM 21.0.13.1", :wasm-bytes 1840167, :wasm "../../test-fixtures/build/jit/bench/fib.wasm", :run-ms [820.621532 343.024859 386.850732 321.482371 401.882514 298.007592], :cpus 1}
+== interp process 1 21:00:06 load 13.42 7.38 4.98
+{:compile-ms 0.00809, :parse-ms 1899.024605, :exit [0 0 0], :reps 3, :cold-ms 18583.169611, :reach true, :mode "interp", :jvm "OpenJDK 64-Bit Server VM 21.0.13.1", :wasm-bytes 1840167, :wasm "../../test-fixtures/build/jit/bench/fib.wasm", :run-ms [16684.136916 14738.89208 15316.652237], :cpus 1}
+== interp process 2 21:00:56 load 17.02 9.59 5.88
+{:compile-ms 0.009413, :parse-ms 749.248317, :exit [0 0 0], :reps 3, :cold-ms 13816.515744999999, :reach true, :mode "interp", :jvm "OpenJDK 64-Bit Server VM 21.0.13.1", :wasm-bytes 1840167, :wasm "../../test-fixtures/build/jit/bench/fib.wasm", :run-ms [13067.258015 13116.950201 11399.849492], :cpus 1}
+== interp process 3 21:01:35 load 13.90 9.71 6.08
+{:compile-ms 0.007627, :parse-ms 779.916826, :exit [0 0 0], :reps 3, :cold-ms 13804.582134, :reach true, :mode "interp", :jvm "OpenJDK 64-Bit Server VM 21.0.13.1", :wasm-bytes 1840167, :wasm "../../test-fixtures/build/jit/bench/fib.wasm", :run-ms [13024.657681 12323.845469 11889.396677], :cpus 1}
+== wasmtime reference 21:02:14
+196418
+wasmtime-ms 99
+196418
+wasmtime-ms 79
+196418
+wasmtime-ms 85
