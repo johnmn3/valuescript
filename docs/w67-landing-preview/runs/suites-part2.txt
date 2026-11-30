@@ -1,0 +1,5 @@
+  PASS    vs/w6_convergence_test.vs  (39 passed, 0 failed)
+  PASS    vs/w6_lpy_rehearsal_test.vs  (39 passed, 0 failed)
+  PASS    vs/w6b_teavm_rehearsal_test.vs  (29 passed, 0 failed)
+VS-TEST: files=3 pass=3 fail=0 walled=0
+exit 0 162s
