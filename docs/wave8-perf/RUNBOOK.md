@@ -31,6 +31,10 @@ Box `vm`: 4 cores, 15 GB, shared by five agents and the perf seat. Repo `johnmn3
 6. Commit sources + records + test + receipts, push your branch, report.
 
 ## Heavy jobs are serialized; probes are not behind them
+**CORRECTED AGAIN 2026-11-30 1:15 PM ET:** a harvest (`vsbuild build <tree>`), a `--plan` and a `--link` each use ONE core
+(measured: user ≈ real, 13–14 min and 10–11 min), so `vsbuild` no longer puts them behind the box-wide lock: three run
+at once. Only `--kernel` builds and `eve-mint` (4 jobs) take the heavy lock. Before this fix single-core jobs queued behind
+each other — a `--plan` waited 34 minutes and a link 85. Nothing to change in how you call `vsbuild`.
 `vsbuild` takes a box-wide lock; so must any other job that uses MORE THAN ONE CORE (a mint, a link, a sitting):
 prefix it with `/home/user/bin/heavy`. Run heavy jobs in the background with a log.
 A single-thread run — `bin/vs run` / `bin/vs test` / `bin/vs compile` on the wasmtime leg — goes through
