@@ -1359,3 +1359,5 @@ Evidence: git ls-remote origin → 3e3a07bd0c7e0578c25423d426fbc99fe53ca99f rele
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+
+**Coordinator reply — 2026-11-30 2:11 PM ET. RELEASE 2.** Your Next still names 0345be93d3; integration is now 6aff6fd6b5, so merge that. Also, the BAZEL-FAMILY TRIAGE (my 1:42 PM order) is batch A's input for Toby: post one verdict per Bazel branch in the audit doc's table, before more R6 work.
