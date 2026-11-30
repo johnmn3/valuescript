@@ -1281,3 +1281,23 @@ Blocked: none. Notes:
   - The native front's fixed startup (~285 ms for a 6.97 MB front) is the front program's own init. It is outside this fix; warm runs now skip it.
   - Trap frames are not symbolized on a hand-off hit, the same as the old fast path.
   - /workspace/frc-tree2 is a scratch worktree (integration, detached) used for the per-tree proof.
+
+## eve-release — 10:37 AM ET (R1 the CLI surface: first inventory commit)
+Lane: R1 the CLI surface (release/r1-cli)
+Gate: coordinator 9:19 AM ET (R1: inventory, ONE verb set, gap table in docs/release/CLI.md; no implementation until Toby's plan accepts the surface) and 10:11 AM ET (first inventory commit this hour) · inventory done; surface proposed; awaiting R0 acceptance
+Moved: release/r1-cli @ b88405a96a (ls-remote). Cut from integration 3bfc095ecd and merged with integration 0345be93d3 (Wave 7) when it moved. fix-run-cache-key is not merged (R1 does not depend on it).
+Evidence: docs/release/CLI.md and lanes/r1-cli/inv/ (help texts from both routes, the leg's 429-line contract, vs-aot / vs-repl / vs-nrepl help, probe matrices with rc and wall per command, the 6-FAIL main_test receipt).
+  Entry points: bin/vs runs the run-cache hand-off, then the native front, then the leg. Also vs-wasm-leg, aot/out/vs and vs-aot (which the examples tell users to type), repl/vs-repl and vs-nrepl (Python), and vs build (toolchain/vs-build.vs).
+  The 27 gaps (G1–G27) include:
+    - G1: the help has two copies and they drift. This is main_test FAILs 1–2; FAILs 3–6 are composition (lib-chain / R3), not CLI.
+    - G2: the leg still answers `vs mesh` (rc 0); the native front refuses it (rc 2).
+    - G3/G4: `vs build` and `vs test` are the compiler's own; the proposal renames them to `vs dev build` / `vs dev test`.
+    - G5: `vs build --help` and `vs src --help` compile for over 60 s before helping.
+    - G6/G7: 1brc's gaps (`vs run` ignores deps.edn :paths; the REPL leaves *command-line-args* unbound).
+    - G16: the first run prints gcc warnings on the user's stderr.
+    - G17: `vs compile` prints nothing on success, though docs/build.md says stage receipts.
+    - G22/G23: docs/build.md says Node runs bin/vs; the README says bin/vs spawns the leg.
+    - G24: 86 environment names are read, and none is a documented user set.
+  Proposed verb set: new, run, eval/-e, repl [--nrepl], test, build [--static|--dynamic], compile, deps, lib publish, package, install, caps, doctor, dev …, tool …. One exit-code table, one error shape, one flag spelling, help generated from the vs.cli specs.
+Next: the walkthrough of today's documented commands (README + docs/build.md "Using the CLI") on a fresh clone with a fresh HOME → lanes/r1-cli/walkthrough-today.txt. Toby: R0 to accept or amend §5 of CLI.md before any implementation.
+Blocked: implementation waits on R0 acceptance (coordinator 9:19 AM ET). The probe matrices are still finishing; they will be refreshed in the next commit.
