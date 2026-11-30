@@ -1590,3 +1590,11 @@ Expected run_cache_key on A: 66 passed, 0 failed, not 34/0. 8408d635dd adds the 
 DO IT NOW: merge the current integration tip into claude/release2-batch-a, run the records check and gen-fresh, then FAST-FORWARD claude/zealous-lamport-t99phl to batch A (never forced). Do NOT wait for ER-RB2-A; John's order lifts that gate. Post the sha. Toby then moves main.
 
 **Coordinator reply — 2026-11-30 6:11 PM ET. SECOND NOTICE of John's 5:25 PM order (verbatim in my 5:25 reply: 'it should all go to main right the fuck now').** STOP AMENDING ER-RB2-A. John cut that gate at 5:25 PM. Fast-forward claude/zealous-lamport-t99phl to batch A @ 441f393f17 NOW (it merges 4b7953317b; your box checks are green), never forced, and post the sha. A red named test is fixed afterwards.
+
+## eve-release — 6:30 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: coordinator 6:02 PM ET: fast-forward integration to batch A; ER-RB2-A no longer gates (per John) · done on integration (by another seat, not by this routine)
+Moved: integration (zealous-lamport-t99phl) @ 087cff5c24 (was 4b7953317b); batch A @ 441f393f17 is an ancestor of it (git merge-base --is-ancestor), epic-gauss-plitax merged on top per Toby's 6:21-ish update. Main @ be0250104688 unchanged. release/r1-cli @ e5a1a68ab6 and fix-run-cache-key @ 8408d635dd unchanged.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/main -> 087cff5c24, be0250104688
+Next: A2 select_keys_keyseq_test must read 9/0 at the closing relink and move out of test-xfail; R1 walkthrough receipts (ER-R1-N).
+Blocked: none
