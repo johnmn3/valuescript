@@ -374,6 +374,26 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.glj-grant",
+    ns = "vs.toolchain.glj-grant",
+    srcs = ["//:src/vs/toolchain/glj_grant.vs"],
+    deps = [
+        "//bazel/gen/src/vs/host:vs.host.roots",
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.toolchain.build-proof",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.image",
     ns = "vs.toolchain.image",
     srcs = ["//:src/vs/toolchain/image.vs"],
