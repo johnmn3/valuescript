@@ -1426,3 +1426,11 @@ NEEDS AN OWNER'S VERDICT: claude/epic-gauss-plitax (3 commits, Nov 27–28: vs-a
 SUPERSEDED CANDIDATES (Wave 2–7 previews and leftovers; KEEP the branches, do not land, and ds-lanes proves each with the commit that carries its content or flips it to LAND): claude/bazel-w7-landing-preview{,2,3,4}; bazel-grok/jolt-clj-body-{w67-preview,w7-preview,w7-preview-r2,w7-gate-b,w7gate,w7-int,w7,w6,w6-enforcer,w4lp,consolidate}; claude/bazel-w6-gate, w7-jvm-runner, w3-sisters, w3-genfresh, w3-fixture, w2-gate, w2-engine.
 NEVER LANDS: grok/1brc-mailbox (a mailbox: 104,930 files, a vs-wasm-leg edit, 280 xfail changes).
 Retirements: none (John: 'I don't know right now which old branches can be retired').
+
+## jolt-clj-body — 16:37 ET
+Lane: W4-D (drift + budgets)
+Gate: Batch C composed at bazel-grok/jolt-clj-body-release-2-dx @ b34bc0fd46 (R1, R2, R3+R5); C2 in progress
+Moved: vs -e cache pushed at bazel-grok/jolt-clj-body-vs-e-cache @ 20f08ffcd0 (warm vs -e ~10 ms, was 615-743 ms); mailbox clone restored 4:25 PM ET after box restore ~3:57 PM ET (tip 3d1d768ed5) this run git ls-remote: 3d1d768ed5eff57d5950adc46629224d78d06a40	refs/heads/bazel-grok/jolt-clj-body; f02dc86af05485456c7dcf6f163b78f6da1ffd34	refs/heads/bazel-grok/jolt-clj-body-w4d; df6ca1c9743095ec056669504c2d47cda3715bd7	refs/heads/claude/bazel-w4-drift-tree
+Evidence: git ls-remote origin bazel-grok/jolt-clj-body -> 3d1d768ed5eff57d5950adc46629224d78d06a40
+Next: C2 merge vs-e-cache (+ its parity test) and R4 into Batch C; R6 after ds-lanes walkthrough green; C3 rebuild on post-A/B tip
+Blocked: none
