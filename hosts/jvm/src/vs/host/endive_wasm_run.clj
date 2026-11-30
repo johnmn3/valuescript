@@ -12,7 +12,8 @@
    Entries are written whole and then renamed into place. The directory must be private to the user: wasmtime trusts
    a .cwasm it deserializes (the same rule as `wasmtime run --allow-precompiled`).
    Exit: the program's exit status; 134 when it traps; 1 a host failure; 2 usage. The receipt (stderr, and --receipt)
-   carries the phase times."
+   carries the phase times. -Dvs.endive.parse=whole makes a miss parse with endive's whole validated parse (emit) instead of
+   emit-fast, for comparison."
   (:require [clojure.java.io :as io]
             [vs.host.endive-wasm :as ew]
             [vs.host.wasmtime :as w])
@@ -139,7 +140,7 @@
             t2 (System/nanoTime)
             m (deserialize engine b)]
         {:module m :cache :hit :key k :ms {:key t-key :read t-read :deserialize (ms-since t2)}})
-      (let [r (ew/emit-fast in level)
+      (let [r (if (= "whole" (System/getProperty "vs.endive.parse")) (ew/emit in level) (ew/emit-fast in level))
             t3 (System/nanoTime)
             m (compile! engine (:bytes r))
             t-compile (ms-since t3)]

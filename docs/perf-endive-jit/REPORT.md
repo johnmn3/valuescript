@@ -277,3 +277,40 @@ ManagementFactory; the AOT path comes from -Dvs.host.aot); the input's sha is fo
 A cached run is now at the bare `clojure -M -e` floor under the same load. What remains is the JVM + clojure CLI
 start itself; the next lever is launching java directly from a cached classpath file instead of the clojure script.
 Receipts: receipts/track-a/startup-gap.txt.
+
+## Launch file, workload-trained AOT cache, C1 only (2026-11-30 ~1:35 PM ET)
+
+Three changes on the cached path. (1) Each alias gets a launch file, .work/host/<alias>.args: the JVM's own command
+(options, classpath, `clojure.main -m vs.host.boot <target>`) written by any run through the clojure script that
+finds it missing or stale, stamped with deps.edn's and src/deps.edn's size and time. `java @.work/host/<alias>.args
+[args]` (from hosts/jvm) starts the alias without the script. A run launched from a stale file goes back through the
+clojure script, which writes a new one. (2) AOT training runs the target's `aot-train` workload when it has one;
+endive-wasm-run's does a miss and then a hit over a minimal module in a temporary directory. Classes loaded outside
+the cache on a fib hit drop from 740 to ~300, ~200 of them FFM's generated downcall classes. (3) :endive-wasm-run runs
+C1 only (-XX:TieredStopAtLevel=1): the program runs in wasmtime, and the JVM's part is one short burst.
+
+| fib -O cache hit, wall, n=9 alternating, load 15-16 | median |
+|---|---|
+| B: db23085538 via `clojure -M:endive-wasm-run` | 1164 ms |
+| J: `java @.work/host/endive-wasm-run.args` | 787 ms |
+| C: new tree via `clojure -M:endive-wasm-run` | 816 ms |
+| N: floor, `clojure -M -e` | 1239 ms |
+
+The launch file itself is worth ~30 ms (J vs C); most of the gain is the workload-trained cache and C1. Receipts:
+receipts/track-a/startup-launch.txt.
+
+## Why emit and compile slowed after the parallel parse
+
+Diagnosed with n=7 alternating runs of whole vs chunked parse under four JVM settings (receipts/track-a/cold/jit-diag.txt).
+GC is not the cause: both modes make 4 young pauses totaling ~140 ms. A bigger young gen does not help, and fewer
+compiler threads hurt. C1 only fixes it (chunked parse 515 -> 241 ms median, emit 532 -> 374), which points at
+tiered compilation: likely the tier-3 profiling counters the 8 parse threads share, and the C2 queue they fill
+while emit and compile run. Not isolated further.
+
+| fib -O cache miss, n=9 alternating, load 15-28, medians | parse | emit | compile | wall |
+|---|---|---|---|---|
+| B: db23085538 (emit-fast, tiered) | 865 | 1048 | 1481 | 4908 ms |
+| J: launch file, C1 only | 464 | 844 | 1228 | 3920 ms |
+| C: clojure script, C1 only | 447 | 787 | 1276 | 3810 ms |
+
+The cache-miss wall drops by about 1 s (20%). Receipts: receipts/track-a/cold/miss-path-c1.txt.

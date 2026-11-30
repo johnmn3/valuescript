@@ -50,6 +50,9 @@
                     :extra-paths [".work/host/host.jar"]
                     :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm-run"]
                     :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"
+                               ;; C1 only: a run is one short burst (the program runs in wasmtime); tiered profiling
+                               ;; under the parallel parse made parse, emit and compile slower (receipts/track-a/cold/jit-diag.txt)
+                               "-XX:TieredStopAtLevel=1"
                                "-XX:AOTCache=.work/host/endive-wasm-run.aot" "-Dvs.host.aot=.work/host/endive-wasm-run.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; Track A's in-process phase harness: clojure -M:endive-wasm-bench <in.wasm> [--levels 0,1,2] [--n 9] [--warm 2]
   :endive-wasm-bench {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
