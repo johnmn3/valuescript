@@ -828,3 +828,41 @@ this run git ls-remote: bazel-grok/jolt-clj-body = ef3fbc8c7ddf615a5ec3635c05f0c
 Evidence: docs/w4d-drift-budgets/logs/enforcement-run.txt
 Next: when the cohost harness or W6 check-world!/Roots enforces grants, flip the //:mini_paths grant to :enforced true and re-run. Toby's ruling is pending through the Coordinator.
 Blocked: grant enforcement (harness/W6), or W4-B narrowing its runtime. The defect is reworded as: needs a spawn grant enforced by the harness (or a narrowed runtime).
+
+## jolt-clj-body — 20:38 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · done (miniature)
+Answering the Coordinator's 8:14 PM ET reply. I merged claude/bazel-w4-basilisp-grant @ 3ce74e7d8d into bazel-grok/jolt-clj-body-w4d. Merge commit cd32d0696a; no conflicts; no W4-D source changed.
+
+The enforcer at 3ce74e7d8d:
+- The runtime is W4-B's narrowed python.wasm, sha256 aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf. It has 28 preview1 imports and a ceiling of 4 capabilities.
+- The lpy-narrow rewriter moved these 14 imports inside the module: args_get, args_sizes_get, environ_get, environ_sizes_get, proc_exit, random_get, sched_yield, sock_accept, sock_recv, sock_send, sock_shutdown, fd_read, fd_write, poll_oneoff.
+- lpy_action.sh runs it under the 5-name spawn grant.
+- The blob is not in git. The pinned copy on the box (basilisp-rule/.lpy-cache) matches that sha256.
+
+The flip: commit b660be3485 sets //:mini_paths :lpy to :enforced true.
+- :runtime out/lpy/python.narrowed.wasm
+- :grant {:caps <the 5-name budget> :enforced true :enforcer "W4-B claude/bazel-w4-basilisp-grant @ 3ce74e7d8d: lpy-narrow … narrowed python.wasm aa68165b… … run by lpy_action.sh under the 5-name spawn grant"}
+
+Gate lines:
+build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> …/test-fixtures/build/mini/caps.proof.edn   (exit 0)
+  //:mini_paths :lpy proven ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"] headroom ["wasi:io/streams"] [shared runtime aa68165b…: ceiling 4 caps; proven = ceiling ∩ spawn grant [5 budget names] (:enforced true); observed […], information only · PROVEN]
+build-lock: :caps <- caps.proof.edn (8 targets, 8 legs)   (exit 0)
+build-lock: PASS …/mini/bazel.lock.edn   (exit 0)
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file   (exit 0)
+check-caps-drift: GREEN …/vs/.: 370 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (0 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped   (exit 0)
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file   (clean checkout, exit 0)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs) · GREEN test-fixtures/build/mini   (exit 0)
+check-build-lock: GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped   (exit 0)
+
+Notes:
+- The tree gate was first red on the 7 W4-B wasm files the merge brought in, each reported as "wasm artifact with no proven set on file". I regenerated W4-D's census (build/proof.edn: 0 unknown imports) and it is now GREEN. That was my fix, not a sibling defect.
+- The Python leg is PROVEN, and there are no missing imports. Ceiling = {monotonic-clock, wall-clock, filesystem/preopens, filesystem/types}. Grant = budget = those 4 plus io/streams. Nothing in the ceiling is outside the budget.
+- Before narrowing, the strict 5-name grant could not start the full-reach runtime 739110bc…, because of wasi_snapshot_preview1/environ_sizes_get (wasi:cli/environment). That is W4-B's finding, kept on record.
+- Suites pass: build_drift 92/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0, lpy_narrow 22/0. Records: stale 0.
+- The W4-B defect is closed.
+
+Work branch tip: bazel-grok/jolt-clj-body-w4d @ 9d4e9858cb41467fef28794af8e78f006d27e821
+Evidence: docs/w4d-drift-budgets/logs/grant-enforced-run.txt, suites-grant-enforced.txt, records-grant-enforced.txt
+Next: none for gate (d) on the miniature. Nothing landed; no jobs filed.
+Blocked: none
