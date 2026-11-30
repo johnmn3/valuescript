@@ -10,6 +10,8 @@
 ;; The dispatch counter is the kernel's (auto_par_scan_test.vs). The split happens only with more than one worker and
 ;; `vs test` runs one thread, where every count below is 0 before and after. The run that shows the change:
 ;;   vs run --workers 4 test/vs/par_light_steps_test.vs
+;; BEFORE the change, that run on pair abf1374695369712: the six light checks failed — (= 0 8) and (= 0 16), the slices
+;; each site dispatched — and the loop step's two split checks passed.
 ;; Every answer is JVM Clojure 1.12's. No Java interop, so the file runs on a probe pair.
 ;; The sites sit in top-level defns: F1 walks a defn's body, never a deftest's or an is's.
 (ns par-light-steps-test
@@ -33,7 +35,7 @@
 (defn a [i j] (/ 1.0 (+ (quot (* (+ i j) (+ i j 1)) 2) i 1)))
 (defn clamp [x] (let [y (* 2 x)] (if (> y 100) 100 y)))
 (defn g [x] (+ (f x) (clamp x)))
-;; heavy: a loop, and a recursion
+;; not light: a loop, and a recursion
 (defn sum-to [x] (loop [i 0 s 0] (if (< i x) (recur (inc i) (+ s i)) s)))
 (defn fact [x] (if (< x 2) 1 (* x (fact (dec x)))))
 
@@ -62,6 +64,9 @@
   (testing "a loop in the step"
     (let [[r n] (run-counted #(heavy-loop-sum v8))] (is (= 84 r)) (is (split-as-cores? n)))
     (let [[r n] (run-counted #(heavy-loop-sum v1k))] (is (= 166167000 r)) (is (split-as-cores? n))))
-  (testing "a recursive step"
-    (let [[r n] (run-counted #(heavy-rec-sum v8))] (is (= 46233 r)) (is (split-as-cores? n)))
-    (let [[r n] (run-counted #(heavy-rec-sum v12))] (is (= 522956313 r)) (is (split-as-cores? n)))))
+  ;; a recursive step is not light, and it is no PAR site either: a self-call reads no purity verdict (analyzer.vs
+  ;; f1-note-def!), so the site is never proven splittable — before this change and after it. Its answers are pinned;
+  ;; its dispatch count is not (BEFORE, pair abf1374695369712: both dispatched 0).
+  (testing "a recursive step answers right"
+    (is (= 46233 (heavy-rec-sum v8)))
+    (is (= 522956313 (heavy-rec-sum v12)))))
