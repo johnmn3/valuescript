@@ -1,0 +1,17 @@
+== c9_fused_slice 02:43:01 ET load 0.96
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== c9_slice_codes 02:44:01 ET load 0.99
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== auto_par_fuse 02:45:23 ET load 1.00
+  WALLED(compile rc 75: X 2 0 5777 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's sess
+VS-TEST: files=1 pass=0 fail=0 walled=1
+== auto_par_scan 02:48:15 ET load 1.63
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== fold_par 02:48:48 ET load 1.38
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== fuse_profiles 02:49:19 ET load 1.18
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== tatwd_d3_bars 02:50:45 ET load 1.06
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== tl_04b_fusion_equals_unfused 02:52:12 ET load 1.01
+VS-TEST: files=1 pass=1 fail=0 walled=0
