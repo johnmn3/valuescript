@@ -1,5 +1,5 @@
 # generated from bazel.vs.edn none — do not edit
-load("@rules_vs//vs:defs.bzl", "vs_library")
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
 
 vs_library(
     name = "mini.app",

@@ -1,0 +1,4 @@
+  PASS    vs/build_proof_test.vs  (27 passed, 0 failed)
+  PASS    vs/build_tags_java_test.vs  (37 passed, 0 failed)
+  PASS    vs/toolchain_wasm_test.vs  (70 passed, 0 failed)
+VS-TEST: files=3 pass=3 fail=0 walled=0
