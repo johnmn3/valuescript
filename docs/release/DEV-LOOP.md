@@ -5,8 +5,9 @@ run on the box (`grok-bot-vm-524857728`, 8 CPUs, 16 GB RAM) on 2026-11-30, betwe
 checkout of this branch. The output shown is what the commands printed. `$VS` is the checkout (here
 `/workspace/1brc-z/w-r2`). Load average was 16–35 the whole time, because other lanes were working on the box.
 
-Status: steps 1–5 are verified. Step 6 (the session's dynamic-linking reload, measured by `toolchain/link-latency.vs`)
-is **not** verified on this tip: see "Open items".
+Status, updated 10:47 AM ET, branch tip after the fixes below: steps 1–5 are verified. Two gaps found while verifying
+are fixed at their producers and tested, and the reload-on-save latency now meets the bar (step 5). The session's
+dynamic-linking measurement (`toolchain/link-latency.vs`) went to Perf-C (Coordinator, 10:11 AM ET).
 
 ## 0. Requirements
 
@@ -25,22 +26,37 @@ hello/
   src/hello/main.vs      (ns hello.main (:require [hello.app :as app])) (app/-main (first *command-line-args*))
 ```
 
-Keep the program's top-level call in its own entry namespace (`hello.main`). The REPL does not bind
-`*command-line-args*`, so a namespace that calls `(-main (first *command-line-args*))` at load time cannot be required at
-the REPL (verified: `Unable to resolve symbol: hello.app/*command-line-args*`).
+**Gap 2 — FIXED** (`vs.repl.eval`, test `repl/test/session_test.vs` `command-line-args-at-the-repl`). The REPL
+now binds `*command-line-args*`: it is nil, as clojure.main's REPL binds it. Before the fix (3bfc095ecd), a namespace that
+calls `(-main (first *command-line-args*))` at load time could not be required at the REPL:
+`Unable to resolve symbol: hello.app/*command-line-args*`. After the fix, verified over nREPL, `(require 'hello.app)`
+prints `hello, world` and `*command-line-args*` answers `nil`. session_test: 182 passed, 2 failed. It was 179 passed,
+2 failed on 3bfc095ecd: the same 2 failures exist there, and the 3 new assertions pass.
 
 ## 2. Run from source: `vs run`, no build step
 
 ```
 $ cd hello
-$ VS_LIB_ROOTS=src $VS/bin/vs run src/hello/main.vs dev
+$ $VS/bin/vs run src/hello/main.vs dev       # 3bfc095ecd needed VS_LIB_ROOTS=src (gap 1, fixed)
 hello, dev                         # first run: compile + link, 99 s at load 27 (31 s at load 25 for 2 namespaces)
-$ VS_LIB_ROOTS=src $VS/bin/vs run src/hello/main.vs dev
+$ $VS/bin/vs run src/hello/main.vs dev       # 3bfc095ecd needed VS_LIB_ROOTS=src (gap 1, fixed)
 hello, dev                         # unchanged sources: served from cache, 0.4 s
 ```
 
-`vs run` does **not** read the project's `deps.edn` `:paths`. Without `VS_LIB_ROOTS=src` it fails with
-`Could not locate hello/core.vs … on the library roots` (exit 75). The REPL and nREPL do read `deps.edn`.
+**Gap 1 — FIXED** (`vs.main.compose/project-paths`, test `test/vs/main_project_paths_test.vs`, 5 passed, 0 failed).
+`vs run` now puts the working directory's `deps.edn` `:paths` on the library roots, right after the program's own
+directory, as the REPL does. Clojure's default `["src"]` applies when the file names no `:paths`. Before the fix
+(3bfc095ecd), `vs run` failed without `VS_LIB_ROOTS=src` with `Could not locate hello/core.vs … on the library roots`
+(exit 75). After the fix, on the native front, `bin/vs run src/hello/main.vs dev` with no `VS_LIB_ROOTS` printed the
+answer, exit 0.
+
+- This is the front's path (`spike/chicory-selfhost/aot/out/vs`, built by `cc -o …/out/build …/build.c && …/out/build`).
+  The `VS_ENGINE=wasmtime` leg (`scripts/vs-wasm-leg` `lib_roots`) still needs `VS_LIB_ROOTS`.
+- The first `vs` after a front-source change rebuilds the front: 984 s at load 9–37 here. The committed seed
+  `src/vs/main/front.wasm` is already stale on integration 3bfc095ecd (10 of its 21 sources changed since 2026-11-26), so
+  a fresh machine pays this rebuild once in any case. Refreshing the seed is the landing's step.
+- On a box shared by several worktrees, `~/.cache/vs/aot/front` is shared too, and it can hold another tree's current
+  front. Set `VS_AOT_CACHE` per tree to get your own.
 
 `vs run` after an edit recompiles and relinks the whole program: 35–39 s per edit at load 17–20 (3 edits of
 `hello.core/greeting`, each answering the new string). That is the cold path, not the edit loop. Use step 3 or 4 for that.
@@ -83,46 +99,45 @@ client here was raw bencode over TCP, carrying the same `eval` op Calva sends:
 ```
 
 **Save → reload → answer.** Saving `src/hello/core.vs` makes the server print `[watch] reloaded …/src/hello/core.vs`.
-The next eval answers the new body: 30 of 30 edits were right. The watcher ticks every 250 ms, and only while no request
-is waiting, so an editor that polls the server non-stop delays the reload.
+The next eval answers the new body: 30 of 30 edits were right in every run.
+
+- The watch ticks every `VS_NREPL_WATCH_MS`: default 50 ms, was 250 ms; set it with `vs-nrepl --env VS_NREPL_WATCH_MS=<n>`.
+- While a change is pending, the watch waits only until the change's 50 ms debounce runs out (`vs.watcher/next-wait-ms`),
+  not a whole tick.
+- Each tick costs about 0.5 KB of slab per watched path (vs.watcher's MEMORY note). A slab that runs out makes the host
+  rebuild the engine, which replays the journal.
 
 ## 5. Edit-to-result latency vs the linker bar
 
 The bar is p95 <= 250 ms and max < 1000 ms (`vs.toolchain.link-latency/bar`; John, 2026-11-29 5:32 PM ET).
 
-**nREPL `--watch`, save → new answer (step 4)**
+**nREPL `--watch`, save → new answer (step 4).** Every run is on the box `grok-bot-vm-524857728`. Each edit: idle 1 s,
+rewrite `greeting`'s string, wait for `[watch] reloaded`, then eval `(hello.core/greeting "x")` and check the new string.
+The time runs from the file write to the eval's answer. All times in ms.
 
-- Machine: `grok-bot-vm-524857728`.
-- Load: 21.88 18.09 16.21 at the start, 19.89 18.04 16.27 at the end.
-- Commit: d156fd4d06; the tree's sources are 3bfc095ecd.
-- Times: 9:46:28–9:47:11 AM ET.
-- Each edit: idle 1 s, rewrite `greeting`'s string, wait for `[watch] reloaded`, then eval `(hello.core/greeting "x")`
-  and check the new string. The time runs from the file write to the eval's answer.
+| measure | commit | load (start → end) | run medians | median · spread | p95 (30 edits) | max | bar |
+|---|---|---|---|---|---|---|---|
+| before: 250 ms tick, 9:46 AM ET | d156fd4d06 | 21.9 → 19.9 | 408.5 · 401.5 · 409.0 | 408.5 · 401.5–409.0 | 456 | 521 | p95 **RED**, max ok |
+| after: 50 ms tick + debounce wait, 10:18 AM ET | da27751268 (+ eval.vs, committed in daafd84948) | 14.9 → 13.6 | 112.5 · 114.0 · 107.0 | 112.5 · 107.0–114.0 | 148 | 151 | **GREEN** |
+| after, re-measured on the tip, 10:45 AM ET | daafd84948 | 28.6 → 27.3 | 170.0 · 160.0 · 159.5 | 160.0 · 159.5–170.0 | 204 | 710 | **GREEN** |
 
-| run | n | min | median | p95 | max | right |
-|---|---|---|---|---|---|---|
-| 1 | 10 | 361 | 408.5 | 456 | 456 | 10/10 |
-| 2 | 10 | 366 | 401.5 | 452 | 452 | 10/10 |
-| 3 | 10 | 373 | 409.0 | 521 | 521 | 10/10 |
-| all | 30 | 361 | **406.0** | **456** | **521** | 30/30 |
+In the 10:45 run, one edit took 710 ms at load ~28. It was an outlier: the other 29 were 129–188 ms.
 
-- Median of the three run medians: 408.5 ms. Spread of the run medians: 401.5–409.0 ms.
-- Against the bar: **max passes** (521 < 1000), **p95 fails** (456 > 250).
-- Of that time, the write → `[watch] reloaded` part has a median of 386 ms. The eval round trip is about 20 ms.
-- The 250 ms watch tick alone adds up to 250 ms; the rest is the in-engine reload.
-- This path re-evaluates the file in the REPL engine. It does **not** go through the session's dynamic linking.
+This path re-evaluates the file in the REPL engine. It does not go through the session's dynamic linking; for that path,
+see Open items.
 
 **`vs run` after an edit (step 2):** 35–39 s, far over the bar. It is the cold path.
 
-## 6. Open items (found while verifying this walkthrough)
+## 6. Open items
 
 1. **The IDE path does not reach the session's dynamic linking.** nREPL `--watch` reloads by evaluating the file in the
-   REPL engine. The fast loop (THE SESSION in the dev image, records installed by the embedder, `vs.build-install` reload
-   with `:wait-crossing`) is reachable only from `toolchain/link-latency.vs` and `toolchain/fast-loop`. Earlier receipts
-   for it: reload-wait median 198 ms, p95 238 ms (docs/w6-reload/REPORT.md).
-2. **link-latency does not run on this tip.** `bin/vs compile toolchain/link-latency.vs` exited 66 ("the linked module
-   does not validate: … the native engine's build exited 72"). `vs-aot` then failed in the same way twice: first from
-   its cache, then with `VS_AOT_RETRY=1` after 45 s, both times `emit-c refused or failed`. `wasmtime compile` accepts
-   the same module. Under the two-failures rule the measurement stopped there.
-3. `vs run` ignores `deps.edn` `:paths`, so `VS_LIB_ROOTS=src` is needed (step 2).
-4. The REPL does not bind `*command-line-args*` (step 1).
+   REPL engine. The fast loop (THE SESSION in the dev image, records installed by the embedder, `vs.build-install`
+   reload with `:wait-crossing`) is reachable only from `toolchain/link-latency.vs` and `toolchain/fast-loop`. Wiring
+   editor saves through it is an R2 design item.
+2. **link-latency → Perf-C** (Coordinator, 10:11 AM ET; not retried here). The 9:50 AM ET native-build failures were the
+   kernel OOM killer (dmesg: `Out of memory: Killed process … (java)` at 09:50:28 and 09:51:28 ET, load 56–76). By hand at
+   load 15, ModC emitted the same module, RC 0. vs-aot now names a signal kill and does not cache it as `.failed`
+   (dbec3aeba7; aot `test-run killed`: 4 passed, 0 failed; 1 passed, 3 failed on the old vs-aot).
+3. The `VS_ENGINE=wasmtime` leg still ignores `deps.edn` `:paths` (step 2).
+4. Found while testing: `test/vs/main_test.vs` walls on integration 3bfc095ecd (`integer overflow`, form 1239), and
+   `repl/test/session_test.vs` has 2 failures there. Both predate this branch.
