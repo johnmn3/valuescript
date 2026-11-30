@@ -1,0 +1,12 @@
+# one-shot literal gate 1(a), base: release-2-perf @ d1d430745fdc via its zero-heap-fix pair ae0d1731ee8d6a6f (/home/user/pp-zh) + the release core, box vm, run 1, 2026-11-30T21:29:07Z UTC, load: 6.52 6.14 5.59
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=<pair> VALUESCRIPT_CORE_PATH=<core> /home/user/bin/probe bin/vs run bench/perfc/p1_oneshot_gate.clj 100000
+ROW lit2 med 29123.93223 min 27175.20573 allocs/op 27.6893
+ROW one2 med 17585.34421 min 15480.34007 allocs/op 13.34466
+ROW lit3 med 43614.04543 min 36482.97146 allocs/op 40.03394
+ROW one3 med 20035.13322 min 18571.94122 allocs/op 13.34466
+ROW lit8 med 139523.28665 min 137086.12723 allocs/op 101.75714
+ROW one8 med 31913.16755 min 30559.75509 allocs/op 15.34466
+ROW rec-new med 50871.39261 min 49977.47806 allocs/op 42.34466
+ROW rec-one med 25337.73564 min 24482.11791 allocs/op 16.34458
+DONE
+# end load: 8.33 8.00 6.73
