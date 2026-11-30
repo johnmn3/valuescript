@@ -1,0 +1,29 @@
+;; W7-C PREP JVM+endive execution point — receipt (1brc, grok box, 2026-11-29 9:40 PM ET;
+;; endive 1.2.0, OpenJDK 21.0.13.1). Produced by running, from hosts/jvm:
+;;   toolchain/invs-jvm.vs compiled (vs compile), run under wasmtime with --dir /::/ :
+;;     invs-jvm --jar test-fixtures/build/w7-invs/mini-core-print-42.jar --leg vs --cache jit-cache
+;;       --jar-path ../../test-fixtures/build/w7-invs/mini-core-print-42.jar
+;;       -> ADMITTED, printed :argv; then :argv run as printed (cwd hosts/jvm)
+;;     invs-jvm --jar test-fixtures/build/w7-invs/mini-core-sockets.jar --leg vs --cache jit-cache
+;;       --jar-path ../../test-fixtures/build/w7-invs/mini-core-sockets.jar
+;;       -> REFUSED (:line, exit 1), no argv, the JVM never started
+;;   The same sockets jar started directly with clojure -M:endive-jit --run-export _start is also
+;;   refused by the runner itself (exit 3), naming wasi:sockets/tcp — defence in depth, not the
+;;   admission receipt (admission already refused, so the gate never starts the JVM).
+;; Checked by test/vs/invs_jvm_test.vs. Hand-transcribed from the run output; do not edit.
+{:receipt/kind :w7-invs-jvm
+ :endive "1.2.0"
+ :cwd "hosts/jvm"
+ :admitted {:jar "test-fixtures/build/w7-invs/mini-core-print-42.jar"
+            :jar-sha256 "b9e5326c18e79b82ef4cece4be16b19a63bb4aad69e7ae7d8b45c8bcd71b1fe4"
+            :leg-sha256 "5169e7baff81fd5c2664789bc748d6d238d389c1bd3b2766de1585f78a406086"
+            :argv ["clojure" "-M:endive-jit" "../../test-fixtures/build/w7-invs/mini-core-print-42.jar" "--cache" "jit-cache" "--leg" "vs" "--run-export" "_start"]
+            :stdout "42\n"
+            :exit 0}
+ :refused {:jar "test-fixtures/build/w7-invs/mini-core-sockets.jar"
+           :jar-sha256 "9ae72b668b40354dad1b0995cd32acb499d87178d171760fae33bf1ebb19fd0e"
+           :leg-sha256 "d6f53ef9b4fbc0ec89225cd86d22789ee3185ba978aa33978b357ffeb170d74c"
+           :capability "wasi:sockets/tcp"
+           :line "REFUSED wasi:sockets/tcp :invs-runner/refused: instantiation refused: //src/mini:mini.core leg :vs (sha256 d6f53ef9b4fbc0ec89225cd86d22789ee3185ba978aa33978b357ffeb170d74c) — program requires :net (wasi:sockets/tcp) — host serves #{\"wasi:clocks/monotonic-clock\" \"wasi:cli/stderr\" \"wasi:io/streams\" \"wasi:cli/environment\" \"wasi:filesystem/types\" \"wasi:cli/stdout\" \"wasi:filesystem/preopens\" \"wasi:cli/exit\" \"wasi:clocks/wall-clock\" \"wasi:cli/stdin\" \"wasi:random/random\"} (not in META-INF/vs/caps.edn grant; extras {\"wasi:sockets/udp\" [\"wasi_snapshot_preview1/sock_send\"], \"wasi:sockets/tcp\" [\"wasi_snapshot_preview1/sock_send\"]})"
+           :argv nil
+           :exit 1}}
