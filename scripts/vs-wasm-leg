@@ -445,7 +445,7 @@ set -uo pipefail
 # prelude edit with no builder or launcher change is served the old module — VS_MESH_RUN_CACHE=0 turns the cache off.
 case "$0" in */*) _vsfast="${0%/*}" ;; *) _vsfast="$(dirname "$(command -v "$0")")" ;; esac
 . "$_vsfast/mesh-fast"
-if [ "${1:-}" = --cli ] && [ "${2:-}" = mesh ]; then _mesh_fast "$_vsfast/.." "$0" "${@:3}"; fi
+# (no `--cli mesh` fast path: there is no mesh verb, John 2026-11-30 "fix it"; bin/vs serves `vs run` from the cache)
 VSROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # LIBS_DIR — the libraries beside vs/ in the repository vs/ is nested in (<repo>/libs, each laid out as the
 # repository it will be extracted to: libs/README.md): every libs/<lib>/src is a library root after <vsroot>/src, so

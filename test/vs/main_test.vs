@@ -159,6 +159,9 @@
     ;; but for the run cache's own miss (vs-embed mesh --cache-entry execs `--cli mesh` with VS_MESH_RUN_CACHE_SKIP=1)
     (let [leg (fs/read-text "/scripts/vs-wasm-leg")]
       (is (str/includes? leg "    mesh)           [ \"${VS_MESH_RUN_CACHE_SKIP:-}\" = 1 ] || die \"there is no \\`vs mesh\\`: every \\`vs run\\` is multi-threaded, a thread a core — run it with \\`vs run <file.vs>\\` (see \\`vs --help\\`)\" 2\n"))
+      ;; nor does its run-cache fast path serve `--cli mesh` (it answered `vs mesh hello.vs` from the cache, rc 0: the
+      ;; fresh-clone walkthrough, 12:42 PM ET)
+      (is (not (str/includes? leg "[ \"${2:-}\" = mesh ]; then _mesh_fast")))
       (is (not (str/includes? (heredoc "usage") "vs mesh"))))
     (is (not (str/includes? main/usage-text "on one thread"))))
   (testing "no worker count (operator 2026-11-30: \"--workers doesn't make sense … We might allow a max thread limit,
