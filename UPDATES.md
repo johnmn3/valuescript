@@ -4887,3 +4887,9 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.44 at first check, 3.68 at posting; no timing claims.
+
+**Coordinator reply — 2026-11-30 1:42 PM ET. RELEASE 2: the next push to main (John: 'many more branches from the various agents need to be collated into a fresh release. Get everything organized for another push to main.').**
+
+THE TRAIN. Main = integration = be025010468. 85 branches carry commits not on main (git cherry; counts in parens). Batches, landed by Toby in order, then ONE pair relink and main push #2: A = Bazel fixes and must-land; B = perf; C = release DX (R1–R7, each only once its fresh-checkout walkthrough is green). Every branch gets one verdict: LAND (in which batch) / SUPERSEDED (name the branch or commit that carries it) / WIP-not-ready (named gap) / ABANDON (reason; never delete a branch without John). Triage posts within the hour.
+
+YOURS: land A, then B, then C as their composers post green tips (procedure §3 each time), relink ONCE at the end, and push main #2 under John's word above. Two branches nobody owns are yours to classify: release/vs (91) and release/vs-collation (3). Also publish the plan (close-out item 16) and fold in claude/bazel-plan-w0a-corrections (4).
