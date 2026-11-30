@@ -24,12 +24,13 @@
 BEGIN { TE = " \t\r\n,()[]{}\";"; WS = " \t\r\n,"; NN = 0; src = ""; RS = "\001\002\003\004" }
 { src = src $0 }
 END {
-  KEEP = (mode == "gitdeps")
+  KEEP = (mode == "gitdeps" || mode == "paths")
   T = src; N = length(T); P = 1
   if (mode == "requires") do_requires()
   else if (mode == "guarded") do_guarded()
   else if (mode == "gitdeps") do_gitdeps()
-  else { print "cljs-ns.awk: mode is requires, guarded or gitdeps" > "/dev/stderr"; exit 2 }
+  else if (mode == "paths") do_paths()
+  else { print "cljs-ns.awk: mode is requires, guarded, gitdeps or paths" > "/dev/stderr"; exit 2 }
 }
 
 # ── the reader: a node is NK[id] (kind: ( [ { #{ #? ^ S A), NT[id] (an atom's text, a kept string's text, a reader
@@ -271,4 +272,21 @@ function do_gitdeps(   f, s, k, c, j, spec, head, m, q, key, val, v, repo, pin, 
       print NT[head] "\t" repo "\t" pin
     }
   }
+}
+
+# paths: a deps.edn's :paths, one a line, as written — the first top-level form a map; its :paths vector's strings
+# (an alias keyword in it names no directory and is skipped); no :paths key -> src (Clojure's default); a :paths that is
+# not a vector, or a file whose first form is not a map -> nothing. vs.main.compose/project-paths reads the same.
+function do_paths(   m, q, v, k) {
+  read_all(0)
+  if (TN < 1 || NK[m = TOP[1]] != "{") return
+  for (q = 1; q + 1 <= NC[m]; q += 2) {
+    if (CH[m, q] > 0 && NK[CH[m, q]] == "A" && NT[CH[m, q]] == ":paths") {
+      v = CH[m, q + 1]
+      if (v <= 0 || NK[v] != "[") return
+      for (k = 1; k <= NC[v]; k++) if (CH[v, k] > 0 && NK[CH[v, k]] == "S") print unescape(NT[CH[v, k]])
+      return
+    }
+  }
+  print "src"
 }
