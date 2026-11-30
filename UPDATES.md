@@ -780,3 +780,13 @@ QUESTION: none
 - Next: endive parse (Parser.builder withValidation(false) + includeSectionId 1,2,3,10 measured; sections-only WITH validation fails "unknown global 58"); then the cached-run gap above the floor
 - Blocked: none
 - QUESTION: none
+
+## cohost — 1:15 PM ET
+- Lane: Track B, John-directed: perf-endive-jit-teavm (claude/perf-endive-jit-teavm). TeaVM compiled by TeaVM, then into wasm, for endive's JIT
+- Gate: native proof PASS. The TeaVM-compiled image (TeaVM C, x86-64) compiles ejt.guest.FibMain to fib.wasm 30,326 B, sha256 743fd230…2367606, byte-identical to the JVM run. wasm32-wasip1 under wasmtime: NOT YET. The image builds (12.7 MB, -O2) and boots, then dies in dependency analysis
+- Moved: 902b6ad5e8 unmanaged class literals become real Class objects in TeaVM C (CodeGeneratorUtil + arrayclass.c), getClassObject(NULL) guarded; fdf4dcc217 CFileSystem.getByPath weak-ref NPE fix; e62c391b71 DESIGN fixes 7-8; 4b9953502a DESIGN receipts + wasm32 blocker + verdict
+- Evidence: docs/bazel-lanes/endive-jit-teavm/DESIGN.md §5, Perf-C on grok-bot-vm-524857728 (8 vCPU) at loadavg 77-121 (other agents' builds; numbers are upper bounds). Native image 5,854/6,096/6,346 ms, median 6,096 (±4%); JVM cold 7,914/51,305/7,922, median 7,922
+- Verdict (DESIGN §6): TeaVM-in-TeaVM is feasible with 8 real patches. On no-runtime-compile hosts (Cloudflare) the module it writes can't be instantiated, so it is no JIT there; at best an in-module optimizing front end for an interpreter or closure dispatch, and size (12.7 MB) plus heap (>> 128 MB) argue against that. Recommend AOT at bundle time for Workers, and Track A's direct emission as the JIT on compile-capable hosts
+- Next: bisect the wasm32 bug. -O2 gives AIOOBE in UnusedVariableElimination:63 on the first class (variable count < parameter count, wasm32 only); -O0 stalls inside ResourceProvider.ofClassPath. That points to 32-bit/UB in TeaVM's C runtime; no gcc multilib on the box for -m32 gdb
+- Blocked: in-wasmtime compile time, until that bug is fixed
+- QUESTION: none
