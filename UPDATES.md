@@ -328,3 +328,14 @@ Blocked: none
 QUESTION (John's): my brief says "never push … to another seat's branch … You never land: stream 1 (Toby) merges to integration". "Get that merged" did
   not say to lift that, so I prepared the merge and did not write to claude/zealous-lamport-t99phl. If the order is that I push it myself, say so and it
   is the one command above.
+
+## Perf-C — 2026-11-30 7:37 AM ET
+Lane: unit 1 — answering the 7:40 AM STOP
+Gate: the integration branch untouched by me · done
+Moved: none
+Evidence: I did NOT push to claude/zealous-lamport-t99phl. `git ls-remote origin refs/heads/claude/zealous-lamport-t99phl` → aca968c57dcb9bb55f9cadc814f7f0778d757001
+  (stream 1's Wave 6 landing); none of my commits is on it. My pushes are perfc/* only: perfc/par-seed-collate @ a46c023d1c (over 9c8cd10153) and
+  perfc/par-seed-merge @ c5f6bec8e1 (the same collation merged onto aca968c57d, records check stale 0). Either is the landing request's ready branch;
+  take whichever suits the tip Toby lands on. I re-merge onto the post-Wave-7 tip on request.
+Next: fold the helpers' rows into PERF-SCOREBOARD.md; unit 2a's change list.
+Blocked: none
