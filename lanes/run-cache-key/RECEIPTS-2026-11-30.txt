@@ -75,3 +75,41 @@ FAIL: (= ["/src/vs/cljs/json.vs" "/src/vs/host.vs" "/src/vs/fetch.vs"] ["/src/vs
 FAIL: (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"] ())
 FAIL: (= "/src/vs/eve_disk.vs" nil)
 FAIL: (= 21 0)
+
+## after John's 8:24 AM ET ruling (bash fast path retired), tree 6ceef41fea (merged integration c5f6bec8e1)
+
+### run_cache_key-3.log
+== run_cache_key 08:30:39 ET tree 1fa13d2379
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  PASS    vs/run_cache_key_test.vs  (21 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+rc=0
+
+### gen-fresh-3.log
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/gen.manifest
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/keys.edn
+rc=1
+
+### build-starlark-2.log
+== build-starlark 08:37:37 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+build-starlark: 55 files -> . · tree stamp 2f99a20bea64dfef0ec96236695b8f74bc0f92c18bb259cdbf9c209cb0133803
+rc=0
+
+### gen-fresh-4.log
+== gen-fresh 08:39:26 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+rc=0
+
+### records-2.log
+== records check 08:41:27 ET
+RECORDS-CHECK-KERNEL: 3731 kernel-port records · layout kernel · minter 6452f0b0b07e20c3 486 7c781f158d7e89af 82 7f54f5677572151f 3105 a1e26109de831770 36 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 18635 · stale 0 · doubled 0 · layout value 13058 collection 2077 none 1846 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 14904 (shown equivalent per file: 772121dabcafbc4d f7a16406d0478f27)
+rc=0
+
+### main_test: this branch (VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run test/vs/main_test.vs): 228 passed, 6 failed; integration c5f6bec8e1 as is: RUN-TRIP form 1239 throw #error {  :cause "integer overflow"  :via  [{:type java.lang.ArithmeticException    :message "i; c5f6bec8e1 + the fs.vs fix only: 228 passed, 6 failed — FAIL lines identical (diff empty)
+A/B and latency: ab-before.txt, ab-after.txt, latency-before.txt, latency-after.txt beside this file
