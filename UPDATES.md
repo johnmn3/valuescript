@@ -1080,3 +1080,37 @@ Evidence: FOUND in agent P1's paired receipts (bench/perfc/runs-2026-11-30/p1-pr
     checked. The three callee proofs in THE INLINER (closure / hof / protocol calls) are P4b's next kernel build, without P5. P3 takes the type table in jit_wasm.vs.
 Next: the bisect's verdict → the fix at its producer, pinned by a prim-row test → into the batch. P2's and P3's proofs → tips #3 and #4.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 3:25 PM ET
+Lane: THE REGRESSION — confirmed on the landed pair, named to its pass, fix written and in its build · RELEASE 2 batch B, TIP #3 · your 3:11 PM ruling applied
+Gate: regression re-derived on the pair as landed and named to a pass · done. Fix proven and in the batch · NOT done (harvest running). Tip #3 · done.
+Moved: perfc/release-2-perf @ d02d1126a593 (TIP #3 FOR TOBY = tip #2 + agent P2's array edge; ls-remote verified) · perfc/zh-bare-source @ c500788437e5 (the fix, sources and test; records follow).
+Evidence: THE REGRESSION IS REAL. I first read it from P1's runs, which put the new builder over the OLD core (a kit that resolves some core callees by name), so
+  I re-derived it on the pair AS LANDED — integration's builder 4ce95931a56eed7f with its own core 6f92f3d91cf88bc6, no override — against the old pair, and with
+  each switch. One worker, n = 20,000, ns / allocations an op (bench/perfc/zh_rows.vs; receipt zh-bare-source-before.txt on the fix branch):
+    row                          OLD pair f7a16406     LANDED pair          LANDED, VS_ZH=0
+    (count [i i])                 2,165 /   2      →   44,551 /  36          2,084 /   2      20.6x slower
+    (count {:a i :b i})          16,393 /  27      →  109,796 / 117         15,626 /  27       6.7x
+    (count #{i (inc i)})         15,822 /  27      →   81,591 /  78         17,783 /  27       5.2x
+    (last [i i])                  3,592 /   3      →   45,251 /  37          2,839 /   3      12.6x
+    (count (range 8))            26,445 /  25      →   98,087 /  88         25,214 /  25       3.7x
+    (count (vec (list i i)))     18,304 /  17      →   60,458 /  51         18,096 /  17       3.3x
+    (reduce + 0 [i i])           27,632 /  24      →   30,029 /  24         28,551 /  24       level
+    (let [v [i i]] (count v))     4,191 /   3      →    2,874 /   3          2,687 /   3       level
+  CAUSE (analyzer.vs zh-sp-site / zh-sp-pipe-or-src): the zero-heap releasing walk took any terminal over a "provably fresh" value, pipeline stage or not. A count
+  or a last directly over a bare source has nothing to release; the site calls the walk through a by-name guard (agent P4b read it in the compiled frame:
+  lookup-value x2, rt-var-of-as x2, identical? x2). VS_SBV=0 does not change it; VS_ZH=0 restores every row.
+  THE FIX (written, 1 form): count and last need a pipeline stage (zh-sp-pipe); a bare source leaves the form as written. A reduce over a bare source keeps
+  the walk (level). Pin: test/vs/zh_bare_source_test.vs — allocation counts for the six shapes, answers, a count over a pipeline still answering right.
+  It is stacked on the SBV + P2 + P3 tree: ONE harvest and ONE link prove the fix and P3's emitter unit together (running since 3:25 PM ET).
+  WHERE IT IS SHIPPED: integration's shipped pair and main (be0250104688) both carry it. VS_ZH=0 is the workaround until the release's relink.
+  TIP #3: perfc/release-2-perf @ d02d1126a593 = tip #2 + perfc/p2-raw-reads @ 4e7f5879ec3e. P2's sources and test merged clean onto the SBV tree; records
+  harvested there (definitions 18813 · stale 0 · doubled 0); pair d708b2924c2d0301: p2_raw_array_test + sbv test VS-TEST files=2 pass=2; the perf pins
+  files=10 pass=10; four workers 18/0, 27/0, 47/1 (bit-and). build-gen / build-starlark FRESH after regenerating. All three tips carry the regression above.
+  YOUR 3:11 PM RULING (P3 edits THE INLINER's section; P4b keeps dvw_*; one kernel pair, one combined change list): I had answered P3 the other way before
+  reading it. Reversed with both agents: shared branch perfc/kernel-u2-u3 from release-2-perf, P4b runs the single kernel build, P5's seal stays out
+  (attestation_test 80/2 and meter_input_test 103/21 on the kernel pair). P4b also withdrew its "the inliner copies count's body" reading: the frame's
+  slow call is the by-name guard above.
+Next: the fix's proof → tip #4 (tip #3 + P3's emitter unit + the fix) → posted at once. Then the museum runner.
+Blocked: none
