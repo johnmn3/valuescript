@@ -104,7 +104,7 @@ comment. 1980-01-01 was tried first and failed under TZ=Asia/Tokyo: the JDK wrot
 (`b461c4ce…` vs `f0a9c9a0…`); 1980-02-01 is a month inside the DOS range in every zone. endive reads the
 normalized jar back via `Cache.get` on a hit (`JarInputStream`).
 
-**After the fix** (2026-11-29 22:10 ET): three fresh builds, each in a fresh cache in a different dir, the third
+**After the fix** (2026-11-29 22:03 ET): three fresh builds, each in a fresh cache in a different dir, the third
 under TZ=Asia/Tokyo (`-Duser.timezone=Asia/Tokyo`), all under key `7b68c412…`:
 
 | build | dir | artifact sha256 | size |
