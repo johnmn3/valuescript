@@ -101,6 +101,7 @@
     (write! (str out "/app/app.wasm") bytes)
     (when names (write! (str out "/app/app.names") names))
     (write! (str out "/app/run.toml") run-toml)
+    (mkdirs! (str out "/runtime"))
     (write! (str out "/app/META-INF/vs/caps.edn") (caps-edn proven))
     (doseq [l libs] (write! (str out "/" (:jar l)) (:bytes l)))
     (write! (str out "/INSTALL.edn")
