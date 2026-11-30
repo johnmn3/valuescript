@@ -9,6 +9,8 @@
  *                                       loader opts (--dir <h>[::<g>], --env K=V, --inherit-env, --host, --term, --plain,
  *                                       --names <file>) go to vs-load
  *   vs-aot --build <module.wasm>        build (or find) the module's native object; print its path
+ *   vs-aot --objects <module.wasm>      build (or find) the module's native object; print its objects, one a line in link
+ *                                       order (named builds), for a linked program (vs-load.c -DVS_LOAD_LINKED)
  *   vs-aot --built <module.wasm>        the module's native object when it is built already: its path, exit 0; else
  *                                       exit 1, nothing built (the run engine's warm test, vs.main.build/program-argv)
  *   vs-aot --ir <module.wasm>           translate (or find) the module for the interpreter (ModI's IR, cached by
@@ -875,7 +877,7 @@ int main(int argc, char **argv) {
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
-    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
+    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
   }
@@ -913,6 +915,34 @@ int main(int argc, char **argv) {
     if (argc != 3) die(64, "usage", "vs-aot --build <module.wasm>");
     native_object(argv[2], obj, sizeof obj, 1);
     printf("%s\n", obj);
+    return 0;
+  }
+  if (!strcmp(argv[1], "--objects")) { /* the module's native objects, one path a line in link order (named builds:
+                                         the object cache keeps each file's object) — what a linked program links,
+                                         vs-load.c -DVS_LOAD_LINKED (docs/release/DISTRIBUTION.md) */
+    char keydir[4600], cdir[4700], cache[4096], objcache[4300], hhex[65], rhex[65], h[4800], *sl;
+    char **srcs;
+    int n;
+    if (argc != 3) die(64, "usage", "vs-aot --objects <module.wasm>");
+    native_object(argv[2], obj, sizeof obj, 1);
+    snprintf(keydir, sizeof keydir, "%s", obj);
+    if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key>/<host>.<recipe8> */
+    if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key> */
+    snprintf(cdir, sizeof cdir, "%s/c", keydir);
+    snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+    if (!sha_file(h, hhex)) die(73, "objects: the module's C is absent (fetched from a store, or emitted unnamed)", cdir);
+    recipe_hash(rhex);
+    cache_dir(cache, sizeof cache);
+    snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+    srcs = list_c(cdir, &n);
+    for (int i = 0; i < n; i++) {
+      char src[4800], key[65], o[4400];
+      snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+      if (!obj_key(src, hhex, rhex, key)) die(73, "objects: read", src);
+      snprintf(o, sizeof o, "%s/%s.o", objcache, key);
+      if (!exists(o)) die(73, "objects: not in the object cache (an unnamed build keeps none)", o);
+      printf("%s\n", o);
+    }
     return 0;
   }
   if (!strcmp(argv[1], "--built")) { /* the native object when it is built already (exit 0, its path printed), else

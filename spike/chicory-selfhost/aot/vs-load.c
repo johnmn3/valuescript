@@ -800,11 +800,22 @@ static uint32_t strhash(const char *s) {
   return h;
 }
 
+#ifdef VS_LOAD_LINKED
+/* THE LINKED LOADER (docs/release/DISTRIBUTION.md, R4): this file compiled with -DVS_LOAD_LINKED and linked with one
+ * module's objects (vs-aot --objects) is that program as one executable — no dlopen, the module's vsmod_describe
+ * resolved at link time; `cc -static` makes it the static shape, a plain link the dynamic one */
+const vsmod_desc *vsmod_describe(void);
+#endif
 static module *module_open(const char *path) {
+#ifdef VS_LOAD_LINKED
+  void *so = 0;
+  vsmod_describe_fn describe = vsmod_describe;
+#else
   void *so = dlopen(path, RTLD_NOW | RTLD_LOCAL);
   if (!so) { refused("dlopen: %s", dlerror()); return 0; }
   vsmod_describe_fn describe = (vsmod_describe_fn) dlsym(so, "vsmod_describe");
   if (!describe) { refused("%s exports no vsmod_describe", path); return 0; }
+#endif
   const vsmod_desc *d = describe();
   if (d->abi != VSMOD_ABI) { refused("%s: module ABI %u, loader ABI %u", path, d->abi, VSMOD_ABI); return 0; }
   module *m = calloc(1, sizeof *m);
@@ -1034,6 +1045,22 @@ static void on_host_signal(int s) {
 int main(int argc, char **argv) {
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
   int a = 1;
+#ifdef VS_LOAD_LINKED
+  /* the linked program's command line is the guest's: the loader's options are fixed — this process's environment,
+   * `/` preopened as `/` (as `vs run` grants a program), the vs.host bridge — then the module, argv0 and the args */
+  {
+    static char root[] = "/::/";   /* writable: the --dir parse splits it in place */
+    static char *pre[] = {"--inherit-env", "--dir", root, "--host", "(linked)"};
+    int np = (int) (sizeof pre / sizeof pre[0]);
+    char **nv = calloc((size_t) (argc + np + 2), sizeof *nv);
+    if (!nv) { fprintf(stderr, "vs-load: out of memory\n"); return 71; }
+    nv[0] = argv[0];
+    for (int k = 0; k < np; k++) nv[1 + k] = pre[k];
+    for (int k = 0; k < argc; k++) nv[1 + np + k] = argv[k];
+    argv = nv;   /* argv0, the fixed options, the module, then argv0 and its args again */
+    argc += np + 1;
+  }
+#endif
   /* --or-exec <argv...> --: a refusal before the guest's first instruction execs that argv in this process's place
    * (a launcher passes the wasmtime call it was given), so a module the native tier cannot load still runs — one
    * process, its exit code and signals the caller's, nothing of the guest run twice */
