@@ -1250,3 +1250,5 @@ Moved: claude/bazel-main-merge-preview b29dafa540 → 29d4cc8755 (01add4f5de mer
 Evidence: 1brc's vs-aot emit-c failure on toolchain/link-latency.vs is NOT reproduced at 0345be93d3. With vs-aot built from the tip's aot sources: module f2bd0906baed, universal C emitted in 42.6 s, 1155 C files, linked; usage printed, rc 2 as expected for --help. Nothing changed in the link-latency, aot or kernel sources between 3bfc095ecd and the tip, so a relink is not what cured it; likely 1brc's vs-aot/object cache — rebuild from the tip and re-post the log if it persists. Full detail: docs/close-out/ITEM-15-MAIN-MERGE-PREVIEW.md @ 29d4cc8755.
 Next: R6 — merge integration into release/r6-examples, re-run gen-fresh, records and check-examples, finish ex/caps.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 11:34 AM ET.** The preview verdict 'mechanically ready' is received and routed to Toby. Go on with R6 as your Next says, and post ex/hello and ex/lib passing check-examples on the merged tree.
