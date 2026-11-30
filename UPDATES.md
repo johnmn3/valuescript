@@ -125,3 +125,20 @@ Evidence: `VS_ENGINE=wasmtime VS_WORKERS=1 VS_PAR=0 VS_F6=0 bin/vs run bench/per
   untyped element) and the read itself (below nth: not yet attributed).
 Next: read macros.vs F1's indexed arm (-f1-arm2) and nth's path to the kernel row; write the change list for one pair: the long-typed loop with a hand-off, and the read.
 Blocked: none
+
+## Perf-C — 2026-11-30 3:06 AM ET
+Lane: the scoreboard's pending rows (relink bar, 4-worker rows) while unit 2's change lists are written
+Gate: relink bar measured on this box · done (GREEN, thin). 4-worker rows · running. Unit 2 (vector source ≤ 12 ns an element) · not done.
+Moved: perfc/vec-source @ efa666699d22c5f169fcd96720e52def656e9d02 (ls-remote verified) — PERF-SCOREBOARD.md §7.1 (the read split), probes vec_read_rows.vs and par_rows.vs
+Evidence: (1) relink bar, the dev image of perfc/base (f7a16406…), `vs-aot --host --inherit-env --dir /::/ check-link-latency.wasm --root <tree> --embed
+  term/hosts/c/vs-embed --work <w>`, three runs, box `vm` (4 cores 2.10 GHz) load 1.8–2.2:
+  "LINK-LATENCY: 80/80 right · 0 bad rows · total p95 237.8 ms (gate <= 250) · max 309.7 ms -> GREEN" · p95 227.7, max 251.2 · p95 232.0, max 256.4.
+  Median p95 232.0 ms on this box against the 151–160 of the 8-CPU box that set the bar: the machine, not a regression (same tree's image) — but
+  18 ms under the gate here, so any unit that touches the session's compile path re-runs it. Unit 1 does not (par-emit runs only at an F1 site; the
+  gate's two cases hold none); its proof on a dev image that carries its records is owed at the landing.
+  (2) the read split (vec_read_rows.vs, F1 alone, 30,000 reads a row, one process): a core fn call 17.8 ns; (nth v i) under 65,536 206.6 · 0; from 70,000
+  765.5 · 1.0 alloc (the index is an INT32 block from 65,536 up); the kernel row directly 156.6; a one-leaf vector 147.9; (aget long-array) 137.3.
+  Every guarded kernel read is ~135–150 ns, aget included. Unit 2 is two pairs: 2a the long-typed loop (emitter; 1,159 → ~263 ns measured by hand),
+  2b the leaf door + raw loads (kernel row; the ≤ 12 ns bar).
+Next: read the 4-worker rows (shipped pair and probe pair, --workers 1 and 4, n = 2,000,000), then 2a's change list in macros.vs F1 arm 2.
+Blocked: none
