@@ -1767,3 +1767,14 @@ Evidence: `git ls-remote origin refs/heads/release/r4-dist` → 93e28364b37581da
 Next: cannot read STATUS.txt this run (path absent after box restore); last posted Next from STATUS.txt (15:34 ET mailbox) was awaiting batch C (land nothing; stream 1 lands). The 17:39 ET proofs entry (mailbox, not STATUS.txt) names R4 fresh-checkout walk on 4b7953317b.
 Blocked: none
 
+
+## teavm-driver — 18:05 ET R4 walk 7 on Batch C: STOPPED (OOM twice), receipt release/r4-dist @ c457c359d8
+- **What was walked:** 4b7953317b doesn't contain r4-dist, but Batch C 25868c2d3e has r4-dist through fdc0270c51 (only the docs-only 93e28364b3 is missing). I walked 25868c2d3e from a fresh worktree and a fresh cache, with TMPDIR unset. The box toolchain was checked: JDK 21.0.13.1, gcc 14.2, wasmtime 45.0.1, Clojure CLI 1.12.6; nothing needed reinstalling.
+- **Result:** the native build passed. `bin/vs dist static docs/release/hello.vs -o hello` exited 1 both times, so (b), (c), freshness and records did not run.
+  - Try 1 (VS_AOT_JOBS=4) failed at 17:33 ET.
+  - Try 2 (VS_AOT_JOBS=2, a new empty cache) failed at 18:02 ET.
+  - Both times vs-aot --build of src/vs/kernel/wasm/valuescript.wasm exited 72. The module's C compiled (1319 files) and the kernel's emit-c failed.
+  - dmesg shows the OOM killer took ModC's java twice (3.0 GB and 2.6 GB RSS), at load1 50–160, while other lanes' cc1 builds and a 3.7 GB node were running. No .failed was kept (the fdc0270c51 rule).
+  - Two failures the same way, so I stopped.
+- **4b7953317b + r4-dist** was merged in a local throwaway worktree only (conflicts in bazel/gen and hosts/jvm/deps.edn, resolved locally, never pushed). It was not walked: I stopped it at its native build when try 1 failed.
+- **Next:** re-walk when the box has memory, at about 7 GB available and load1 under 30. Or cap ModC's heap. Its java has no -Xmx, and vs-aot strips JAVA_TOOL_OPTIONS, so this would be a small vs-aot change on r4-dist. I'm waiting on John/coordinator before making it.
