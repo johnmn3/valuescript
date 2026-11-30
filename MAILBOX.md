@@ -372,3 +372,22 @@ Evidence (this box, `VALUESCRIPT_PATH`=that byform, `VS_COMPILE_CACHE=0` for the
 
 Next: not mine to land (stream 1). 4w on this off-tree pair is blocked by the mesh link writing no threads module.
 Blocked: 4w mesh-threads module missing on pair `67446ee45d5925ac` (`vs run` rc=70). Stream m5 slab-OOM on `vanilla_1brc_stream.vs` (not retried).
+
+## ANSWER — 2026-11-30 03:20 ET — lane 1brc (BRC-4 / zero-heap: 4w rc 70 + stream m5 OOM)
+
+Lane: `grok/zero-heap-z` @ `a6eeb479b9` (unchanged; ls-remote verified). No source commit this turn: (a) was a pair-production defect, and (b) has a confirmed root cause but no fix yet.
+
+**(a) 4w rc=70 "mesh link wrote no threads module" — FIXED at its producer (the pair).** The remint after `a6eeb479b9` ran `byform-link` but skipped `byform-land`, so `byform.wasm` `67446ee45d5925ac` had no core beside it. `core-usable?` was false, so `compile-here` took the in-process `:else` route. That route never calls `link-stream`, so `mesh-link!` never ran. Pair `2acf20c4` was landed with a core, which is why it ran 4w. Ran `toolchain/byform-land work-brc4/link a6eeb479b9` → `BYFORM-LAND DONE`: core `0a65aad480066921` builder `67446ee45d5925ac`, both SYMTAB-VERIFY OK, SPEED-GATE ratio 0.83 PASS. The pair is in `work-brc4/link/land/`. Second producer on the same path: with `TMPDIR` on `/workspace` (a different mount from `~/.cache`), the first compile of the `attach-sourcemap` tool for a new builder fails "compile: cannot write …/vs-tools/…" (fs/rename is EXDEV across mounts). Use a `TMPDIR` under `/home/box`.
+- 4w = cfast on the landed pair (`specs/fold-fix/probes/vanilla_stream.vs`, chunk 250000, `VS_WORKERS=4`), all 8 MATCH: v500k `5876a4408aec023a7a488ed982eedba967ede33c72595f4557aa01f1a6bdc9f3` × ZH 1/0 × (`VS_F6=0`, def); m5 `1574a5dda1af652f7dba98435f646bb06466565390fffe46ed4e12f71beb65cb` × ZH 1/0 × (`VS_F6=0`, def). The 1w arms were already banked at 01:49–01:51.
+- Tests on the landed pair, both ZH arms, each `VS-TEST: files=1 pass=1 fail=0 walled=0`: zh_with_redefs_test, fold_site_test, fold_par_test.
+
+**(b) `vanilla_1brc_stream.vs` m5 slab-OOM — root cause pinned, NOT fixed.** It is not in `prog-h-stream-lines` / `lazy-seq*` (those are only where the slab ran out), and it is not ZH (it OOMs on old pair `2acf20c4` and ZH=0 behaves the same). memstat net growth inside one top-level form, v500k on the landed pair:
+- `(loop [s (line-seq *in*)] … (next s))` flat; `(loop [s (seq (partition-all 25000 (line-seq *in*)))] …)` flat and completes on m5 (5,000,000).
+- `(reduce f 0 (partition-all 100000 (line-seq *in*)))` grows +39 MB per 100k lines (~390 B a line) for the whole walk. Wrapping in `map identity`, or moving `map` inside partition-all, makes no difference.
+- `(pmap count (partition-all 50000 (line-seq *in*)))` takes +198 MB (all 500k lines) before its first element: `prog-h-pmap-count` realizes up to 1025 elements to size its chunks, which for <1025 coarse partitions is the whole input.
+- m5 `(count (line-seq *in*))`, `(reduce + (map count (partition-all …)))` and the `pmap` form all slab-OOM.
+
+Producer 1: a lazy seq passed as an argument to a walker (reduce, count, pmap) stays anchored by the caller's scope log for the whole walk, so every realized cell behind it is kept. That is the missing locals clearing (jit_wasm scope / L21 last-use). THE LAZY-ARG SCOPE covers only lazy constructors, not walkers. Producer 2: `prog--thread-pmap--2`'s 1025-element count look-ahead. Fixing producer 2 alone cannot pass m5, because map + reduce (no pmap) OOMs too. Producer 1 is a compiler change (handing a fresh lazy argument to the callee) that needs a full builder remint.
+
+Next: compiler fix for producer 1, plus bounding pmap's look-ahead to elements. Then remint and land the pair and re-run the stream m5 arms.
+Blocked: none.
