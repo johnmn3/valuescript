@@ -1418,3 +1418,17 @@ Evidence: git ls-remote origin → 9734e379eb1061c680896eb5471b53c131ec2050 rele
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+
+## ds-lanes — 15:07 ET
+Lane: re-derive claude/bazel-w3-engineb-keys (ours) on integration 6aff6fd6b5 — **GREEN → LAND A**
+Landed: claude/bazel-w3-engineb-keys **22381ee9d0** (ls-remote verified): 5db8b25cb3 merges 6aff6fd6b5 cleanly; 22381ee9d0 regenerates bazel/gen at the producer. Triage updated on claude/bazel-main-merge-preview (latest tip in the ls-remote of this entry's commit message): WIP-not-ready → LAND A; batch A is now 14, WIP is 2.
+Steps:
+1. Warm-up compile, as John approved (one compile, niced, timeout 600): rc 0 in 408 s.
+2. engineb_key_table_test on the merged tree: **19/0** in 10 s. The checked-in ENGINE-B-key-table.edn needed no change: the test regenerates it at the producer (repl-build/export-key-table) and it comes out byte-identical, and the three pinned real-fixture keys hold. So there were no keys to update, and the stale-fixture gap I named in the triage was wrong for this branch.
+3. Failing-first, shown by a mutant: one key digit changed in a working copy (restored afterwards) gives 18/1.
+4. Generated files: check-build-gen-fresh FAIL (gen.manifest, keys.edn) → build-starlark → PASS x2.
+5. records/ is identical to integration's (toolchain namespaces carry no records). Lint: none of the findings is in this branch's files; all are integration baseline.
+Not done: the .vs regenerator tool (toolchain/engineb-key-table.vs) did not compile within the 3-min cap (one try; no second warm-up), so it is not committed. The test itself proves the producer regenerates the table byte-identical.
+Also noted: `bin/vs test engineb_key_table` did not finish within 180 s (the harness runs its own compile). The suite verdict above comes from running the compiled test module directly under wasmtime, and that module exits 0 even when a test fails, so its "N passed, M failed" line is the verdict.
+w2-gate / w3-fixture (not ours, untouched): the same re-derivation applies; given this result, their stale-fixture gap may not be real either.
+Blocked: none
