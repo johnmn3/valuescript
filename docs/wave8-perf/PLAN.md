@@ -38,6 +38,48 @@ What it changes below: **P3** is no longer "widen the immediate" — it is (1) a
 across a call). **P2** is the cursor read by element kind (agent P2: long and double arrays first, then the vector leaf).
 **P1**'s record read is a schema read at a fixed offset. P5 is unchanged.
 
+### 0.1 THE PIVOT (John, 2026-11-30 ~11:32 AM ET, verbatim): full unboxing, for all types
+
+> "Yeah, pivot our deftype view type plans to attempt full unboxing, like julia does for numbers, but for all types."
+
+Julia's numeric model is five rules. Each is restated here for every VS type; a unit below owns each.
+
+| Julia | VS, for every type | today (measured or read) |
+| --- | --- | --- |
+| 1. A value of a concrete immutable type is its bits: no header, no identity | Every VS value is immutable, so every value of a KNOWN type qualifies: long, double, boolean, char, keyword, a deftype / defrecord, a literal-shaped vector (a tuple), a keyword-keyed map literal (a named tuple), a string or binary (a run: address + length) | only a long below 65,536 is its bits; every other number is a block; a record is a hash map (`rt-kvmap-own`) |
+| 2. Two unboxed forms: in registers, or inline in the parent | IN FLIGHT: the fields as wasm locals; across a call, flattened parameters and multi-value results. AT REST: bytes inline in the parent (a struct field, a typed leaf's cell, a file window), reached as a VIEW = schema + base + offset. deftype's third construction is the at-rest form of EVERY type, no longer the IO tier's alone | the view is scoped to IO / disk (binary-native §5.2); in flight only the rung's long / double locals (jit_wasm.vs `w5-*`) |
+| 3. Code is specialized per concrete type tuple | ONE TYPE TABLE shared by every pass (scalar kinds, tuple shapes, deftype schemas, typed vectors, T-or-nil), widening the rung's two kinds. A defn gets an instance per signature its callers prove, beside its generic entry | each pass has its own notion: the rung's slot valtypes, F1's kinds, P4b's `dvw_*` literal shapes |
+| 4. Containers carry their element type; small unions inline with a tag | a vector whose elements have one concrete type holds them inline in typed leaves; T-or-nil is a tag beside the payload | a leaf slot is a handle; typed arrays exist (long-array, double-array) |
+| 5. A box only at `Any` | the persistent block is built only where a value enters an untyped slot, an atom, or code the compiler cannot see — once, into its destination | the block is built at every construction |
+
+Where VS is NOT Julia, and what it costs — stated so no unit assumes it away:
+- Julia compiles at run time, when it holds the concrete types. VS compiles ahead, by form, into records. So an instance exists only for
+  a signature a call site PROVES at compile time; every other call takes the generic entry. Redefinition (the session, `:redef`) must
+  retire instances with their form — the by-form build already recompiles callers built against an edited form.
+- Vars, `apply`, protocols extended later and multimethods are dynamic: they call the generic entry. The cost there is one build at the
+  boundary, never a wrong answer.
+- Persistent collections share structure and are content-addressed. A typed leaf changes stored bytes, so it changes the address:
+  that half is a change list for eve and the landing lane (and John, if a stored format changes) before any build.
+- Clojure operations whose result type depends on VALUES, not types (integer `/`, overflow) break rule 3 wherever they occur. NOT YET
+  VERIFIED on VS which exist; the type-table unit lists them first.
+- This is an ATTEMPT (John's word). Each unit starts with its hand gate — the shape written by hand, measured — and is graded against
+  it. A unit whose hand gate does not move its row is reported as such and dropped.
+
+The units (same five agents, re-pointed; no unit is new work relabeled — each names the rows it must move, VS ns / VS÷JVM from
+`bench/perfc/scoreboard.vs`'s smoke run of 11:13 AM ET, shipped pair, one process, loaded box):
+
+| unit | owner | what | rows it must move | basis already measured |
+| --- | --- | --- | --- | --- |
+| U1 the type table | P3 | one table of concrete layouts in the emitter; the rung's slot typing reads it; long / double first (no number is a block), then tuple, named tuple, deftype | double-add 12.0 / ×14.8 · closure-call 889 / ×137 · every row a boxed number crosses | no-box call rows 143 / 145 / 654 ns against 1,587 / 1,347 / 1,937 (P4); the hand shape 15 ns against 775–838 (P3) |
+| U2 in the frame | P4b | an aggregate whose producer and consumers share a frame is never built (`dvw_*`, written; venue job filed 11:06 AM). Then deftype / defrecord through U1's table | alloc-vec2 2,085 / ×470 · alloc-map2 15,946 / ×3,030 · record-new 27,962 / ×3,273 | pair 1,835–2,561 ns · 2 frees → 2.3–2.6 ns · 0 by hand |
+| U3 across a call | P4b | a callee returning or taking a shaped value: flattened parameters, multi-value results; a large value by destination (binary-native §5.2 item 2) | hof-call 888 / ×52 · protocol-mono 1,287 / ×285 · the vec-return probe | unknown callee 3,312–3,626 → 140–192 ns by hand |
+| U4 at rest: the struct and its view | P1 | defrecord / deftype fields at fixed offsets in their own types; `(:a r)` on a known type is one load; eve.deftype's third construction as the at-rest form (eve-first: staged on a perfc/* branch, Toby carries it; vendored eve is not forked) | record-field 3,365 / ×697 · kw-lookup 2,440 / ×398 · record-new | hand gate owed (step 1) |
+| U5 typed leaves | P2 | after the array edge (aget / aset by one load / store): a vector of one element type read by kind; the leaf layout as a change list first | aget-long 185 / ×134 · aset-long 959 / ×927 · vec-nth 1,006 / ×122 · vec-reduce 1,658 / ×312 | aget 17.9 and aset 14.4 ns by hand; loop floor 12.3 |
+| P5 | P5 | unchanged: seal at the crossing | map-assoc 44,529 / ×419 · vec-assoc 36,004 / ×466 | prototype; venue job filed 10:05 AM |
+
+File ownership while the units run side by side (I merge): P3 `jit_wasm.vs` slot typing · P4b `program_runtime.vs` `dvw_*` · P1 the record
+paths of `core.vs` and the staged eve.deftype change · P2 the array and leaf arms. A unit that needs another's file asks first.
+
 ## 1. Where we are
 
 | scoreboard                                   | reference            | VS ÷ reference                                         |
