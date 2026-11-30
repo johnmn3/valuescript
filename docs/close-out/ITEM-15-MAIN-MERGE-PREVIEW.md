@@ -135,3 +135,49 @@ Toby folds them into toby/bazel-plan).
   with no test. Re-adding stand-in-free versions of those two suites belongs with the landing.
 - 64807d4dbd "D11 (John's Option B ruling)" and 3df02c6487 "records" delete only records/ entries. The ruling and records churn
   explain them; records 18745 · stale 0 · doubled 0 at the tip.
+
+### Perf and grok branches: content presence (code commits only; plain rev-list, so cherry-picked work shows as present)
+
+| branch | code commits outside integration | added lines found on integration | files absent on integration | reading |
+|---|---|---|---|---|
+| binary-finish | 5 | 36/248 | 0 | 4 of 5 absent: John's word pending (binary-native) |
+| claude/perf-endive-jit | 13 | 1213/1498 | 13 | absent: landing pending (perf stream). Guard build_jit and normalize-artifact on merge |
+| claude/perf-endive-jit-teavm | 2 | 0/0 | 15 | absent: landing pending (perf stream). Guard build_jit and normalize-artifact on merge |
+| claude/perf-jar-points | 1 | 6/14 | 2 | absent: landing pending (perf stream). Guard build_jit and normalize-artifact on merge |
+| claude/perf-mapcat-c11 | 1 | 0/0 | 2 | the mapcat fix landed via 696d0f9333; 2 files absent (receipts): superseded |
+| claude/perf-museum | 16 | 1/211 | 9 | absent: bench/museum work, landing pending (perf stream) |
+| claude/perf-museum-vs-runner | 10 | 0/0 | 24 | absent: bench/museum work, landing pending (perf stream) |
+| claude/perf-native-rows | 1 | 34/36 | 1 | absent: landing pending (perf stream). Guard build_jit and normalize-artifact on merge |
+| claude/perf-par-seed | 5 | 223/223 | 0 | landed by rework or cherry-pick: superseded |
+| grok/fast-lines | 2 | 307/355 | 0 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/fast-lines-z | 1 | 11/85 | 0 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/keyed-state-z | 4 | 2186/2686 | 0 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/main-perf-z | 10 | 3282/3461 | 7 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/par-carry-z | 17 | 3713/3920 | 9 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/par-fused-reduce | 4 | 524/707 | 2 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/par-fused-reduce-z | 1 | 17/17 | 0 | landed by rework or cherry-pick: superseded |
+| grok/shape-museum-z | 4 | 0/50 | 2 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/static-binding-vecs | 2 | 312/461 | 3 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/static-binding-vecs-z | 3 | 1/8 | 0 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/transducers-rewrite-z | 2 | 208/397 | 1 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/transducers-zhsp-z | 3 | 1054/1197 | 0 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| grok/zero-heap | 1 | 182/182 | 3 | older grok/* lane (11-24..11-27), partly present: superseded by later reworks unless the perf owner names a gap |
+| perfb/eve-prune-wip | 1 | 2/88 | 0 | WIP, absent: owner decides |
+| perfb/fuse-ab | 1 | 27/30 | 0 | landed by rework or cherry-pick: superseded |
+| perfb/line-view | 1 | 45/45 | 0 | landed by rework or cherry-pick: superseded |
+| perfc/base | 3 | 1499/1499 | 0 | landed by rework or cherry-pick: superseded |
+| perfc/interop-long | 1 | 0/13 | 1 | absent: landing pending (Perf-C CPs) |
+| perfc/interop-long-remint-wip | 4 | 0/17 | 1 | absent: landing pending (Perf-C CPs) |
+| perfc/kernel-u2-p5 | 4 | 90/475 | 14 | absent: landing pending (Perf-C CPs) |
+| perfc/p1-generic-paths | 5 | 4/56 | 8 | absent: landing pending (Perf-C CPs) |
+| perfc/p2-raw-reads | 3 | 93/395 | 8 | absent: landing pending (Perf-C CPs) |
+| perfc/p3-numbers | 6 | 22/117 | 16 | absent: landing pending (Perf-C CPs) |
+| perfc/p4-scopes | 1 | 0/0 | 2 | absent: landing pending (Perf-C CPs) |
+| perfc/p4b-call-views | 3 | 88/386 | 10 | absent: landing pending (Perf-C CPs) |
+| perfc/p5-seal | 1 | 2/89 | 4 | absent: landing pending (Perf-C CPs) |
+| perfc/par-ordered-steps | 5 | 0/17 | 5 | absent: landing pending (Perf-C CPs) |
+| perfc/par-seed | 5 | 223/223 | 0 | landed by rework or cherry-pick: superseded |
+| perfc/vec-source | 8 | 347/347 | 0 | landed by rework or cherry-pick: superseded |
+| perfc/wave8-scope | 12 | 347/347 | 14 | partly landed: 14 files absent, landing pending (Perf-C) |
+
+No perf or grok branch is classed must-land by this audit. The perf coordinators own these classes; the table is so that they can confirm each one.
