@@ -11,7 +11,8 @@
    target platform, grant shape) — written as the §3.3 action key of vs.toolchain.build-jit/jit-action, so the
    key, the manifest and the markers are byte-for-byte what vs.toolchain.build-cas reads (cas/<digest> + .ok,
    ac/<key> + .ok, log/actions.log, VERSION). endive's own key (sha-256 of the module) is reported beside it.
-   A run whose key is present is a HIT: endive loads the cached machine and compiles nothing.
+   A run whose key is present is a HIT: endive loads the cached machine and compiles nothing. What is stored is
+   normalize-artifact of endive's bytes (see there), so build-twice digests are equal (IMPL-PLAN §7).
 
    THE GRANT. The leg's world is its META-INF/vs/caps.edn :caps set (1brc's manifest, consumed as packed);
    the grant is world ∩ --policy. Every import's capability (its module name without @version) must be in the
@@ -146,6 +147,43 @@
                                                        java.nio.file.StandardOpenOption/APPEND]))
     m))
 
+
+;; ── determinism: endive's artifact container, normalized by this host before it is stored ────────────────────
+;; endive packs the compiled machine as a jar (JarOutputStream) whose class bytes are stable, but two compiles of
+;; the same module differ in (1) the `#<date>` comment java.util.Properties.store writes into
+;; wasm-module.properties and (2) every entry's DOS mtime. normalize-artifact drops the comment lines (comments are
+;; ignored by Properties.load) and rewrites the container with entries in endive's order, STORED (no compressor
+;; version in the bytes), mtime fixed at 1980-02-01T00:00 DOS (a month inside the DOS range, so no zone puts it before 1980 and the JDK
+;; writes no UT extra field — 1980-01-01 did, zone-dependently), no extra fields, no zip
+;; comment. endive is not patched: it reads the normalized bytes back through Cache.get on a hit.
+
+(def ^:private fixed-mtime (java.time.LocalDateTime/of 1980 2 1 0 0 0))
+
+(defn- strip-properties-comments ^bytes [^bytes b]
+  (let [s (String. b StandardCharsets/ISO_8859_1)
+        kept (remove #(str/starts-with? % "#") (str/split-lines s))]
+    (.getBytes ^String (apply str (map #(str % "\n") kept)) StandardCharsets/ISO_8859_1)))
+
+(defn normalize-artifact
+  "endive's compiled-machine jar bytes → the canonical container (idempotent)"
+  ^bytes [^bytes b]
+  (let [entries (with-open [in (java.util.zip.ZipInputStream. (java.io.ByteArrayInputStream. b))]
+                  (loop [acc []]
+                    (if-let [e (.getNextEntry in)]
+                      (let [nm (.getName e) body (.readAllBytes in)]
+                        (recur (conj acc [nm (if (= nm "wasm-module.properties") (strip-properties-comments body) body)])))
+                      acc)))
+        bo (java.io.ByteArrayOutputStream.)]
+    (with-open [zo (java.util.zip.ZipOutputStream. bo)]
+      (doseq [[^String nm ^bytes body] entries]
+        (let [crc (doto (java.util.zip.CRC32.) (.update body))
+              e (doto (java.util.zip.ZipEntry. nm)
+                  (.setMethod java.util.zip.ZipEntry/STORED)
+                  (.setSize (alength body)) (.setCompressedSize (alength body)) (.setCrc (.getValue crc))
+                  (.setTimeLocal fixed-mtime))]
+          (.putNextEntry zo e) (.write zo body) (.closeEntry zo))))
+    (.toByteArray bo)))
+
 ;; ── the jar (1brc's vs_wasm_jar: META-INF/vs/caps.edn + <sister>/<ns>.<sister>.leg) ─────────────────────────
 
 (defn jar-leg [^String jar leg]
@@ -199,8 +237,9 @@
                       (swap! state assoc :endive-key ekey :cache (if b :hit :miss) :artifact b)
                       b))
                   (putIfAbsent [_ ekey b]
-                    (swap! state assoc :endive-key ekey :artifact b)
-                    (record! root action b)))
+                    (let [nb (normalize-artifact b)]
+                      (swap! state assoc :endive-key ekey :artifact nb)
+                      (record! root action nb))))
           factory (-> (MachineFactoryCompiler/builder module) (.withCache cache) (.compile))
           calls (atom [])
           host-fns (mapv (fn [im]

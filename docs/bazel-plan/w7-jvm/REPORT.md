@@ -10,7 +10,7 @@ Same jar run twice by `clojure -M:endive-jit` in two JVM processes over one tier
 `:hit` (key `7b68c412…`), stdout byte-identical. Evidence: `test-fixtures/build/jit/endive-gate/`;
 `VS_ENGINE=wasmtime bin/vs test build_jit` 35/0; `clojure -M:endive-jit-test` 15 assertions, 0 failures.
 
-## 2. FINDING — endive JIT output is not byte-deterministic → tier-2 only (IMPL-PLAN §7)
+## 2. FINDING — endive JIT output was not byte-deterministic → tier-2 only (IMPL-PLAN §7) — FIXED in §6
 
 Firsthand, 2026-11-29 21:02 ET: three fresh compiles of the same module (mini.core :vs leg, module digest
 `5491006e…`) into three empty caches, all under the **same §3.7 key**
@@ -31,7 +31,7 @@ generated class (`CompiledMachine*.class`) has the same size and CRC-32 across c
 are the zip entries' timestamps and the `#<date>` comment line `java.util.Properties` writes into
 `wasm-module.properties`. So the compiled code is stable; the container is not.
 
-**Ruling applied (plan §7, determinism admissions):** the endive JIT cache is **tier-2 only** — no tier-3 writes of
+**Ruling applied until the §6 fix (plan §7, determinism admissions):** the endive JIT cache is **tier-2 only** — no tier-3 writes of
 JIT artifacts as packaged today. A host-side normalization (zero entry mtimes, drop the Properties date line before
 `putIfAbsent` stores the bytes; endive unchanged) is the candidate fix that would make it admissible; it is not
 done in this PREP and needs a build-twice check before any tier-3 claim.
@@ -82,3 +82,47 @@ Result: exit 0; `endive-jit: hit 7b68c41270644c1cfa50371da70beb9352f247665d8eaa7
 Scope, stated plainly: this shows the jar runs from cache + JIT with nothing previously built or resolved **in the
 sandbox**. It is the same host, the same JDK install and the same Clojure CLI install, so it does not replace a
 separate-machine receipt. JOB W7B-1 (bilbo) stays filed as that receipt request.
+
+## 6. Determinism fixed at the producer (our host) → build-twice digests equal; JIT cache tier-3 admissible (§7)
+
+Per the Coordinator reply of 2026-11-29 10:00 PM ET.
+
+**Re-derived first** (2026-11-29 22:01 ET, unfixed host at `2148d134b7`): two fresh builds into caches in different
+dirs (`/tmp/w7det/a`, `/tmp/w7det/deep/b`), 4 s apart → artifacts `1af946db…` (18,553 B) and `1255aa84…` (18,554 B).
+Unzipped, the four `CompiledMachine*.class` entries are byte-identical, entry order is identical (5 entries), and
+the only differing entry is `wasm-module.properties`, line 2: `#Sun Nov 29 22:01:14 EST 2026` vs `…22:01:18…`.
+The varying bytes are therefore **timestamps only**: (1) the date comment `java.util.Properties.store` writes
+(which also shifts the deflated size and so every later offset), and (2) each entry's DOS mtime in the local and
+central headers (first differing byte: offset 11, the first local header's mod-time). No absolute paths, no map
+iteration order, no randomized names. Evidence: `test-fixtures/build/jit/determinism-fixed/rederive-before-fix.txt`.
+
+**Fix (host only; endive consumed, not patched):** `vs.host.endive-jit/normalize-artifact`, applied in the
+runner's `Cache.putIfAbsent` before `record!` stores the bytes. It drops `#` comment lines from
+`wasm-module.properties` (ignored by `Properties.load`), keeps endive's entry order, writes entries STORED (no
+compressor version in the bytes), sets every mtime to 1980-02-01T00:00 DOS, and adds no extra fields and no zip
+comment. 1980-01-01 was tried first and failed under TZ=Asia/Tokyo: the JDK wrote a zone-dependent UT extra field
+(`b461c4ce…` vs `f0a9c9a0…`); 1980-02-01 is a month inside the DOS range in every zone. endive reads the
+normalized jar back via `Cache.get` on a hit (`JarInputStream`).
+
+**After the fix** (2026-11-29 22:10 ET): three fresh builds, each in a fresh cache in a different dir, the third
+under TZ=Asia/Tokyo (`-Duser.timezone=Asia/Tokyo`), all under key `7b68c412…`:
+
+| build | dir | artifact sha256 | size |
+|---|---|---|---|
+| a | /tmp/w7det3/a/cache | `1be9ca46ee26878464380d3481d1de5722cc1d4aa9f8baab7a090edb52d28cf5` | 53,380 |
+| b | /tmp/w7det3/deep/er/b/cache | `1be9ca46ee26878464380d3481d1de5722cc1d4aa9f8baab7a090edb52d28cf5` | 53,380 |
+| tz | /tmp/w7det3/tz/cache (Asia/Tokyo) | `1be9ca46ee26878464380d3481d1de5722cc1d4aa9f8baab7a090edb52d28cf5` | 53,380 |
+
+A fourth run over cache `a` is a **hit** serving `1be9ca46…`, and its stdout is identical to `endive-gate/out1.txt`
+(md5 `6ea8de6b…`). Receipts are in `test-fixtures/build/jit/determinism-fixed/`. The live test
+`clojure -M:endive-jit-test` (4 tests, 20 assertions, 0 failures) now has `build-twice-digests-equal`. It runs two
+fresh builds in different dirs more than 2 s apart and expects equal digests. It also checks that endive's raw
+18:49 ET gate artifact (`e850598f…`) normalizes to the same `1be9ca46…` and that normalizing is idempotent.
+
+**Ruling:** with build-twice digests equal, the JIT cache meets plan §7's determinism admission for tier 3, as
+the Coordinator ruled. Scope and limits:
+- Same host and same JDK (OpenJDK 21.0.13.1).
+- Class bytes are endive's own, so a different endive version is a different key (runtime digest).
+- Byte-equality under a different JDK is not claimed.
+- Caches written before this fix hold raw artifacts under the same key. They still load (backward compatible),
+  but they are not the canonical bytes. Tier-3 must only accept normalized writes: re-derive before publishing.
