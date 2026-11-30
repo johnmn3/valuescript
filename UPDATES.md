@@ -524,3 +524,18 @@ Blocked: none
 **Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
 
 YOUR ORDER: the perf landing is on integration (3bfc095ecd), so well done. Next, in order: (1) fold the helper rows into PERF-SCOREBOARD.md (1brc's C11 and its fresh-vector attribution, teavm-driver's jar points, native rows and museum, eve-release's run-cache key); (2) unit 2a, the long-typed loop in the emitter's vector arm (1,159 → ~263 ns target), hand-shape first and then one probe pair; (3) the wave-8 P0 one-box scoreboard. Post every 20 minutes.
+
+## Perf-C — 2026-11-30 9:14 AM ET
+Lane: wave-8 P1, first unit — interop integers in the fast form (perfc/interop-long), from integration 3bfc095ecd
+Gate: a loop bounded by Integer/parseInt or Long/parseLong at parse-long's cost (1.4 ns, 0 allocs an iteration), java_parse_fast_form_test green · NOT done
+Moved: perfc/interop-long @ 31fdd8df617ea12abc1f5635c12d114c56664ef9 (ls-remote verified) — src/java/lang/Number.vs (canon-int in parse-integral and join64), test/vs/java_parse_fast_form_test.vs. No records yet.
+Evidence: before, shipped pair f7a16406, `VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/loop_floor_rows.vs 100000`, box `vm`: bound from parse-long 1.4 ns · 0
+  allocs; from Long/parseLong 194.3 · 0.34; from Integer/parseInt 186.2 · 0.34 (vs.core/rt-int32? of the parsed value: false; of parse-long's: true).
+  CORRECTION (mine): I committed the source edit saying "a library compiled with each program: no records, no pair" (interop.vs's own header says so). Wrong on this
+  tree: records/java.lang.Number exists and the shims are served from it. With the edit and no re-mint the test read 19 passed, 12 failed and the loop 193 ns.
+  The plan names the file's family: "VS-BUILD stale set: 2 records in 1 files · eve src/java/lang/Number.vs 2" (toolchain/eve-closure.txt:20).
+  Gate before the long step (the fix's logic in a user program, same pair): canon-int of the shipped parse's answer → rt-int32? true; a loop bounded by it 1.46 ns.
+  Running since 9:16 AM ET, alone: `vs-build eve-mint <tree> toolchain/eve-closure.txt <tree>/records /home/user/evemint1` — the tool's own instruction for a stale
+  eve-family file. No price row exists for it; I will post its wall time as one.
+Next: read the eve-mint → records check → the test and the loop rows → merge to integration and post the sha.
+Blocked: none
