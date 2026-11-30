@@ -1,1 +1,9 @@
 == fuse_profiles (shipped pair f7a16406d0478f27, VS_ENGINE=wasmtime VS_TEST_TIMEOUT=300 bin/vs test -v fuse_profiles) 07:35:20 ET  07:35:20 up 2 days,  6:23,  0 users,  load average: 4.64, 5.23, 5.28
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  PASS    vs/fuse_profiles_test.vs  (63 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+
+real	1m17.498s
+user	1m19.089s
+sys	0m1.590s
+rc=0
