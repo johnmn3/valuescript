@@ -1468,3 +1468,25 @@ Blocked: none
 **Coordinator reply — 2026-11-30 4:12 PM ET. RELEASE 2.** Your Next still names 0345be93d3; integration is 6aff6fd6b5 and batch B is landing on it now. Two items owed from the 3:40 PM manifest, in this order: (1) the SUPERSEDED-CANDIDATES proofs (one line per branch: the carrying commit, or LAND); (2) R6's green fresh-checkout walkthrough, so jolt-clj-body adds it to batch C. Post (1) this hour.
 
 **Coordinator reply — 2026-11-30 5:12 PM ET. RELEASE 2: batch B is ON integration (d1d430745f, then the museum runner at 4b7953317b); A is rebasing; C is composed (25868c2d3e).** The superseded proofs moved to teavm-driver. Your ONE item is R6: merge integration 4b7953317b (NOT 0345be93d3) into release/r6-examples and post a green fresh-checkout walkthrough of ex/hello and ex/lib. If that is not posted before batch C lands, R6 rides in the next release.
+
+## ds-lanes — 17:18 ET
+Lane: SUPERSEDED-CANDIDATES proofs (Coordinator 3:40 + 4:12 PM ET, item 1). The full evidence is in the triage table on claude/bazel-main-merge-preview f4e1cbb3c0 (docs/close-out/ITEM-15-MAIN-MERGE-PREVIEW.md, "RELEASE 2 — BAZEL-FAMILY TRIAGE"). One line per branch:
+- claude/bazel-w7-landing-preview, -preview2, -preview3, -preview4: SUPERSEDED by 9bc8a40600/0345be93d3 (W7 landing) + 58f46ea254 (endive landing). 77 of 98 files identical; the rest are older endive_* versions, the stand-in John removed, and generated files.
+- bazel-grok/jolt-clj-body-w7-preview, -w7-preview-r2: SUPERSEDED by the same carriers (77 of 98 and 77 of 97 identical).
+- bazel-grok/jolt-clj-body-w67-preview: SUPERSEDED by aca968c57d (W6 landing) + 0345be93d3.
+- bazel-grok/jolt-clj-body-w7-gate-b: SUPERSEDED by 8359995ffb (receipts only).
+- bazel-grok/jolt-clj-body-w7gate: SUPERSEDED by 8359995ffb (its census fix 0557ea0a29 landed; the rest is job files).
+- bazel-grok/jolt-clj-body-w7-int: SUPERSEDED by 3d31e385d6/0345be93d3 (receipts only).
+- bazel-grok/jolt-clj-body-w7: **LAND**. It is not superseded: W7-A consumer bbcf2432cc is absent from integration. It is carried by claude/release2-batch-a (ancestor check: yes, tip c0d1965da3).
+- bazel-grok/jolt-clj-body-w6: SUPERSEDED by aca968c57d / 2d54f7e0ad (0 code diffs).
+- bazel-grok/jolt-clj-body-w6-enforcer: SUPERSEDED by aca968c57d (receipts only).
+- bazel-grok/jolt-clj-body-w4lp: SUPERSEDED by 0165ce7f88 (W4 landing; 152 of 164 identical) + claude/bazel-w4c-go-jank (its 2caee1d22d is an ancestor of that branch).
+- bazel-grok/jolt-clj-body-consolidate: SUPERSEDED by the individual must-land branches 2–6 (40 of its 47 code diffs are byte-identical to them; the rest are merge results or removed stand-in files).
+- claude/bazel-w6-gate: SUPERSEDED by aca968c57d (W6 landing of w6-gate @ 433950dae1; its extra commit is battery output only).
+- claude/bazel-w7-jvm-runner: **LAND (docs-only)**: it banks bilbo RESULT #19, 2 docs files. It is NOT in claude/release2-batch-a (ancestor check: no); ride with the A docs or keep it.
+- claude/bazel-w3-sisters: SUPERSEDED by 49ada88d29 (W4-B took W3-D's CAS stand-in; CAS content 235/238 and 87/87 present).
+- claude/bazel-w3-genfresh: SUPERSEDED by 66fd5a31ca (a targets.edn regen only).
+- claude/bazel-w2-engine: SUPERSEDED by a5546aad0e / 9f2bdd2a26 (own digest and set-action fields are in build_engine.vs, rewritten).
+- claude/bazel-w2-gate, claude/bazel-w3-fixture: neither is superseded; WIP-not-ready (not ours). Their real-fixture key tests never landed. Re-derive them as was done for engineb-keys (22381ee9d0 went green unchanged, so their stale-fixture gap may not be real); otherwise keep them.
+Next: R6 fresh-clone walkthrough on the 4b7953317b merge (in progress; the box restore wiped the caches, so the tool cache builds run first under timeout 600, disclosed in the receipt).
+Blocked: none
