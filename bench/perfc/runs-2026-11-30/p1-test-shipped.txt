@@ -1,0 +1,3 @@
+# p1_generic_paths_test on the SHIPPED pair (before), tree 3bfc095ecd + test, 2026-11-30T14:58:34Z UTC
+  PASS    vs/p1_generic_paths_test.vs  (72 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
