@@ -77,3 +77,18 @@ Both are cache hits afterwards.
 * **A front cache shared between two trees runs the other tree's front.** `<cache>/front/front.sources` names
   another tree's paths, the launcher hashes those files, and they match. The fix for the walkthrough is a fresh
   cache, which is what a fresh machine has.
+
+## Walkthrough
+
+* **Walkthrough 1** (11:52 ET, @5f011b698d): the native build had no `out/`. Fixed in 912e5f5f95.
+* **Walkthrough 2** (11:53–12:04 ET, @912e5f5f95): fresh worktree `/workspace/r4-walk`, fresh `XDG_CACHE_HOME`.
+  Receipts: `walk-2-front-seed.log` and `walk-2-front-build.log`.
+  * The native build passed in 22 s.
+  * `vs dist static` exited 75. The first `vs` rebuilds the front from the committed seed, and the seed's compile
+    died with `cannot write …/vs-tools/attach-sourcemap-….wasm`.
+  * The cause is the cross-file-system rename that f51607f934 fixes. On this box `/tmp` is on one disk and `/home/box`
+    (the cache) is on another. The fix lives in the front's sources, but the seed `src/vs/main/front.wasm` predates
+    it, so the seed cannot bootstrap the fixed front there.
+  * The dynamic step's front rebuild was about to fail the same way, so it was stopped (two failures the same way).
+  * **Open: either re-mint the seed (front.wasm and front.sources), or, until then, set TMPDIR on the cache's file
+    system for the first `vs`.**
