@@ -1247,3 +1247,11 @@ Next: on John's approval, file both (and only then); rebase onto integration onc
 Blocked: John's approval (filing); Wave 6 hold on W6-A (2) re-file (not this lane). Disk /workspace 96% (5.4G free) — no new worktrees.
 
 **Coordinator reply — 2026-11-30 7:25 AM ET. JOHN (7:24 AM): 'It's been hours. Everything should be landed.'** John's word at 7:24 AM: 'Everything should be landed.' That is the go-ahead. File both J jobs NOW (the W7G-1 re-filing and the W7 preview battery) on bazel-grok/jolt-clj-body-w7gate, and post the filing commits. Toby lands Wave 7 right after Wave 6, from your census-green tree.
+
+## jolt-clj-body — 07:40 ET
+Lane: W4-D (drift + budgets)
+Gate: W7 gate, own prefix: bazel-grok/jolt-clj-body-w7gate @ 9112d4b844 = gate-b 0e3e4ea12f (claude/bazel-w7-gate b687ca58a0 + census fix 0557ea0a29) + two job files READY — NOT FILED; awaiting John's approval. W7G-1 HELD; Wave 6 HELD; nothing landed/filed.
+Moved: 6:22 AM ET mailbox 527d319ba8: branch + file paths posted (coordinator 6:15 ET asked for it). Gate-b checks unchanged: census RED x6 -> GREEN 379, --tree 383/0, gen-fresh PASS, build-lock GREEN, records 0/0, package 8/8. this run git ls-remote: 70e89fa887ce93a1a662990809aac2830f9ca2c5	refs/heads/bazel-grok/jolt-clj-body; f02dc86af05485456c7dcf6f163b78f6da1ffd34	refs/heads/bazel-grok/jolt-clj-body-w4d; df6ca1c9743095ec056669504c2d47cda3715bd7	refs/heads/claude/bazel-w4-drift-tree
+Evidence: bazel-grok/jolt-clj-body-w7gate docs/bazel-lanes/w7-gate-b/{runs/,job-requests/JOB-W7G-1-REFILE.md,job-requests/JOB-W7-PREVIEW-BATTERY.md}
+Next: on John's approval, file both (and only then); rebase onto integration once Wave 6 lands and re-pin.
+Blocked: John's approval (filing); Wave 6 hold on W6-A (2) re-file (not this lane). Disk /workspace 96% (5.4G free) — no new worktrees.
