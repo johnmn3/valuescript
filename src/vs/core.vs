@@ -20652,14 +20652,25 @@
                   (prog-h-mm-ambiguous st v k b)))
               (recur (prog--next s) found best))))))))
 ;; the wrapper's body: a is the multimethod's STATE ATOM, deref'd once per call
+;; THE EXACT DOOR (wave 8 P1, M5): a call of one argument applies the dispatch fn to it directly (rt-call1), and a dispatch
+;; value the methods map holds as a key, with no preference recorded, is the answer outright — MultiFn's own first case
+;; (an exact key isa? itself and dominates every other match: prog-h-mm-best's first arm), without the hierarchy's
+;; deref or the [found? key] pair; the key is one kernel probe (rt-coll-map-has?: the methods map is a kernel map, built
+;; by rt-passoc). Every other value takes the full choice. MEASURED before (shipped pair f7a16406, box vm,
+;; bench/perfc/runs-2026-11-30/p1-gate2-1.txt): (get-method mm :a) 13,606 ns, the whole call 24,614 ns (p1-split-1.txt)
 (defn prog-h-mm-dispatch [a args]
   (let [st (deref a)
-        v (prog-h-hof-applyv (prog--nth--2 st 4) (rt-accnew) args)
-        r (prog-h-mm-best st v)]
-    (if (rt-seqat r 1 0)
-      (rt-seqat r 1 1)
-      (throw (prog-h-throwable "java.lang.IllegalArgumentException"
-                               (prog--str--4 "No method in multimethod '" (prog--nth--2 st 5) "' for dispatch value: " (vs-pr-str v)))))))
+        d (prog--nth--2 st 4)
+        v (if (rt-nil? (prog--seq args))
+            (prog-h-hof-applyv d (rt-accnew) args)
+            (if (rt-nil? (prog--next args)) (rt-call1 d (prog--first args)) (prog-h-hof-applyv d (rt-accnew) args)))]
+    (if (if (= (rt-count (prog--nth--2 st 1)) 0) (rt-truthy? (rt-coll-map-has? (prog--nth--2 st 0) v)) false)
+      v
+      (let [r (prog-h-mm-best st v)]
+        (if (rt-seqat r 1 0)
+          (rt-seqat r 1 1)
+          (throw (prog-h-throwable "java.lang.IllegalArgumentException"
+                                   (prog--str--4 "No method in multimethod '" (prog--nth--2 st 5) "' for dispatch value: " (vs-pr-str v)))))))))
 ;; the defmulti: an existing multimethod in v is kept (defonce); else a fresh block over a fresh state atom, whose
 ;; dispatch is the wrapper closed over that atom (the block is not needed: no self cell)
 (defn prog-h-defmulti [v nm d dflt h]
