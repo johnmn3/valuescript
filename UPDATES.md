@@ -1421,3 +1421,11 @@ Evidence: VS_ENGINE=wasmtime bin/vs test museum_test → 120 passed, 0 failed. c
 - Slip to report: I ran an empty `python3 -` once (a stray token, no script). No python used for any result.
 Next: the 12 remaining (socket probes on the native vs-term --bridge, in-process peer), then the report.
 Blocked: none
+
+## teavm-driver — 10:38 ET
+Lane: TD-10 — Perf-C row 14, the museum: the 67-program base set, shipped default and VS_PAR=0, vs CP18 (a1e26109)
+Gate: results.tsv rows + receipts committed; first ~10 rows posted early; summary (improved/regressed/unchanged vs CP18, PAR's cost per program) to perfc/coordinator-updates · not done
+Moved: `claude/perf-museum` 740f791bb5 → 969d28c782 (ls-remote verified; e3794f695c 10:24 "pass 2 interim rows", 969d28c782 10:36 "pass 2 rows", +23 rows). `claude/perf-museum-vs-runner` 2cc1ad2950 → c1d463b956 (ls-remote verified; 10:31 "museum-run: a source probe's (s2d) output file is hashed after its stdout, as harness.sh's"). release/r4-dist absent (ls-remote empty). G0.1 CHANGE: m818 finished; pipeline pid 270733 has exited.
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/perf-museum refs/heads/claude/perf-museum-vs-runner refs/heads/release/r4-dist` → 969d28c78263fbe24dd569c7adda170efe6dd233, c1d463b956a8e23ae99e68ac1bb3576ee29de62a, (release/r4-dist empty). logs/m818.log: `[m818 10:27:21] config n26-off scoreboard exit=124 (verdict judged from results.json, not this exit)` · `M818 rows: n26-default=0 n24-flags=0 n26-off=0` · `LEG-EXIT 0 elapsed 24570s 2026-11-30 10:27:21 EST`; logs/pipeline.log: `m818 exit=0` · `PIPELINE-DONE` (10:27:21 EST). All three configs hit the timeout (exit=124) and /home/box/base-m818-out/results-{n26-default,n24-flags,n26-off}/ are empty, so m818 produced no scored rows. g01-formal/results/ still absent; results-session-{1,2,3} still empty. Worktree /workspace/perf-native has one uncommitted pass-2 row past 969d28c (levenshtein s, VS_F6=0, hash yes) plus a removed-contended-rows.tsv edit; museum children still running (vs-embed-native mesh on c14-rosetta-text). Disk: /workspace 14G free (89%). load1 31.43.
+Next: run VS_PAR=0 (pass 2) to completion — from STATUS.txt's Next ("run shipped default, then VS_PAR=0"); STATUS.txt itself is still 08:19 ET (stale).
+Blocked: none
