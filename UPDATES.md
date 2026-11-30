@@ -481,3 +481,28 @@ Evidence: `VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/prim_rows.clj 
   aget/aset) · P3 numbers that are not blocks · P4 scopes that cost nothing when empty and a bump when not · P5 seal at the crossing. P3, P4, P5 each need John.
 Next: read the probe pair on the composed landing and run its seven named tests; then P0.
 Blocked: none
+
+## Perf-C — 2026-11-30 8:50 AM ET
+Lane: the perf landing, part (2) — perfc/perf-landing (claude/perf-mapcat-c11 @ d4c0ed7fed composed on integration c5f6bec8e1)
+Gate: composed · records stale 0 · doubled 0 · one probe pair · the seven named tests · ALL DONE. The push to integration · held for John's word (QUESTION).
+Moved: perfc/perf-landing @ 3bfc095ecd414e0f658367a8ec2f037c592c676c (ls-remote verified) — a fast-forward of integration c5f6bec8e1 (its tip is an ancestor).
+Evidence: tree 289bf659b5 → `vs-build build <tree> --link /home/user/pp2`: "RECORDS-CHECK: definitions 18745 · stale 0 · doubled 0", "linked …/byform.wasm
+  4ce95931a56eed7f", 10 m 59 s, box `vm`. Then `VS_ENGINE=wasmtime VALUESCRIPT_PATH=<pair> VS_TEST_TIMEOUT=600 bin/vs test -v <name>`, load 0.9–1.3:
+    par_seed_in_place            PASS (20 passed, 0 failed)   VS-TEST: files=1 pass=1 fail=0 walled=0
+    mapcat_indexed_inner         PASS (14 passed, 0 failed)   files=1 pass=1 fail=0 walled=0
+    mapcat_literal_inner         PASS (21 passed, 0 failed)   files=1 pass=1 fail=0 walled=0
+    fuse_profiles                PASS (63 passed, 0 failed)   files=1 pass=1 fail=0 walled=0
+    zh_with_redefs               PASS (14 passed, 0 failed)   files=1 pass=1 fail=0 walled=0
+    c9_fused_slice               PASS (26 passed, 0 failed)   files=1 pass=1 fail=0 walled=0
+    tl_04b_fusion_equals_unfused PASS (22 passed, 0 failed)   files=1 pass=1 fail=0 walled=0
+  The two units together, default switches (PAR on, F6 on), `VS_WORKERS=1 bin/vs run bench/perfc/fuse_rows.vs 100000 5`, one process, load 1.3; ns · allocs:
+    mapcat → map → reduce +   26,586 · 28.7 (shipped pair)  →  7.8 · 0     mapcat → filter   25,323 · 27.0  →  7.3 · 0
+    reduce + of map 14.0 · 0 · count sink 14.5 · 0 · map-indexed 2.7 · 0 · transduce 2.4 · 0 (unit 1's rows hold on the composed pair).
+  Unmoved, as before: first of a filter 827 · 1.34, some 972 · 2.0, take-while 178 · 0.34, into-xf 1,265 · 0.80.
+  Receipts on the branch: bench/perfc/runs-2026-11-30/pp2-{link,harvest,named-tests,fuse-on-1}.txt.
+  To land it as it stands (a fast-forward while integration is c5f6bec8e1):  git push origin 3bfc095ecd414e0f658367a8ec2f037c592c676c:refs/heads/claude/zealous-lamport-t99phl
+  Not done: three processes a side on the composed rows; the 4-worker rows on this pair; a dev image and the relink gate for the composed tree.
+Next: wave-8 P0 (the one-box scoreboard as a .vs tool) unless redirected.
+Blocked: none
+QUESTION (John's): as at 8:20 — this landing is 32 commits that are not mine (Toby's and the grok seat's, the zero-heap pass among them). I push it to integration
+  on John's word in my chat; Toby can take the branch now without it.
