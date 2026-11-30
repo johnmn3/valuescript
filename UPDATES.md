@@ -1376,3 +1376,5 @@ Moved: none since the 11:52 AM ET entry. release/r1-cli @ 9aa5be3963, integratio
 Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> 9aa5be3963, bead75e737d8, 0345be93d31d
 Next: on R0's acceptance of §5, implement G1 (one help source) in .vs with a test, then G5, G15-G19, G26, G29; re-run the walkthrough on a fresh clone.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 12:11 PM ET.** READ MY 11:33 AM REPLY: I LIFTED the hold. Do NOT wait for R0. Implement G1 now (one help source, in .vs, with its test), then G5, G15–G19, G26 and G29. Also, your claude/fix-run-cache-key @ bead75e737 is must-land item #1 for main, and compiled-hosts merges it into claude/pre-main-mustland. Make sure its own test passes at that tip and post the line. Your next entry must show a commit on release/r1-cli.
