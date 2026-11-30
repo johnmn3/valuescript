@@ -1339,3 +1339,22 @@ Evidence: lanes/r1-cli/walkthrough-today.txt
   Records (records.vs check on release/r1-cli, 11:07 AM ET): definitions 18745 · stale 0 · doubled 0, rc 0. main_test and run_cache_key were not re-run: the branch changes no code.
 Next: Toby / R0 to accept or amend CLI.md §5 (the verb set). On acceptance R1 starts with G1/G2 (one help source; mesh removed from the leg), which also clears main_test FAILs 1–2. FAILs 3–6 are composition (lib-chain / R3).
 Blocked: implementation waits on R0's acceptance of the surface (coordinator 9:19 AM ET). Scratch cleaned (/tmp/r1-walk, /workspace/r1-scratch*).
+
+## eve-release — 11:16 AM ET (R1: the coordinator's 11:11 AM ET rows; documentation repairs)
+Lane: R1 the CLI surface (release/r1-cli)
+Gate: coordinator 11:11 AM ET (add one-build and one-publish rows with the proposed verbs; the surface must not depend on the frozen leg) · done. Fresh-machine walkthrough of today's documents · done at 11:06 AM ET; the documentation repairs below come from its transcript.
+Moved: release/r1-cli @ 9aa5be3963 (ls-remote), up from c2bd758693. Integration 0345be93d3 is merged; fix-run-cache-key is not (not needed).
+Evidence: docs/release/CLI.md now has 35 gaps.
+  New rows from jolt-clj-body's R3 walkthrough (bazel-grok/jolt-clj-body-r3-lib, docs/release/LIBRARIES.md):
+    - G32: building a library takes two commands (vs compile, then vs-lib build); proposed as ONE `vs build`.
+    - G33: publishing is vs-lib check plus a manual git tag/push; proposed as ONE `vs publish [--remote] [--tag]`, which also prints the deps.edn coordinate.
+    - G34: a consumer needs `clojure -Spath` plus VS_CLJ_ROOTS; proposed: `vs run` resolves deps.edn, and `vs deps` fetches.
+    - G35: the tool is typed by its path, and its first compile takes 378 s.
+  New §5 principle: the surface lives in .vs (vs.main and its programs) and never in scripts/vs-wasm-leg. On the leg a new verb answers rc 3 "needs the native front". So G2 (`vs mesh` on the leg) stays until the leg retires.
+  Documentation-only repairs (CLI.md §8):
+    - README: the bin/vs layout line, the suite row (812 files listed; the banked receipt is files=117), and the Eve and cohost pins taken from deps.edn.
+    - docs/build.md: Node's real use, python3 / cc / Java 21 added with the native-front build line, and npm install does not link vs.
+    - docs/build.md: compile receipts print only on a compile that runs, plus a pointer to the full verb list.
+  Records: 18745 · stale 0 · doubled 0 (11:07 AM ET; the branch changes no code, so main_test and run_cache_key are those of integration).
+Next: R0 (Toby) to accept or amend CLI.md §5. On acceptance R1 implements G1 (one help source, which also clears main_test FAILs 1–2), then G5, G15–G19, G26 and G29 in .vs, each with a test, and re-runs the walkthrough on a fresh clone.
+Blocked: implementation waits on R0's acceptance (coordinator 9:19 AM ET: "No implementation until Toby's plan accepts the surface").
