@@ -19,6 +19,7 @@
 (defn- program []
   (or (System/getenv "INVS_ENDIVE_WASM")
       (let [w (str root "/hosts/jvm/.work/invs-endive-point.wasm")
+            _ (.mkdirs (.getParentFile (io/file w)))
             {:keys [exit out]} (sh root (str root "/bin/vs") "compile" "test-hosts/jvm/invs_endive_point.vs" "-o" w)]
         (when-not (zero? exit) (throw (ex-info (str "bin/vs compile failed:\n" out) {})))
         w)))
@@ -27,6 +28,8 @@
   (let [w (program)
         cache "/.work/invs-endive-test"
         _ (doseq [^java.io.File f (reverse (file-seq (io/file (str root cache))))] (.delete f))
+        ;; the guest writes into the cache directory but does not make it: make it here (a fresh clone has no .work)
+        _ (.mkdirs (io/file (str root cache)))
         java (str (System/getProperty "java.home") "/bin/java")
         {:keys [exit out]} (sh (str root "/hosts/jvm") java "--enable-native-access=ALL-UNNAMED" "-Xss64m"
                                "-cp" (System/getProperty "java.class.path") "clojure.main" "-m" "vs.host.jvm"
