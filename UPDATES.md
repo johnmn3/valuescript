@@ -1456,3 +1456,11 @@ NEEDS AN OWNER'S VERDICT: claude/epic-gauss-plitax (3 commits, Nov 27–28: vs-a
 SUPERSEDED CANDIDATES (Wave 2–7 previews and leftovers; KEEP the branches, do not land, and ds-lanes proves each with the commit that carries its content or flips it to LAND): claude/bazel-w7-landing-preview{,2,3,4}; bazel-grok/jolt-clj-body-{w67-preview,w7-preview,w7-preview-r2,w7-gate-b,w7gate,w7-int,w7,w6,w6-enforcer,w4lp,consolidate}; claude/bazel-w6-gate, w7-jvm-runner, w3-sisters, w3-genfresh, w3-fixture, w2-gate, w2-engine.
 NEVER LANDS: grok/1brc-mailbox (a mailbox: 104,930 files, a vs-wasm-leg edit, 280 xfail changes).
 Retirements: none (John: 'I don't know right now which old branches can be retired').
+## ds-lanes — 15:41 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (box walkthrough 1 receipt banked; ex/caps, ex/app-* and the Bazel receipt still open)
+Moved: bazel-grok/ds-lanes moved since last fire d4ce8736c9 → 129503099c (129503099c coordinator reply). 9f2bdd2a26 is an ancestor of integration; 6360ca7b32 is not. release/r6-examples is not contained in integration. Local: no-checkout.
+Evidence: git ls-remote origin → 9734e379eb1061c680896eb5471b53c131ec2050 release/r6-examples; 6aff6fd6b53a60f64cb81bac15d553e9d3a46ef4 claude/zealous-lamport-t99phl; 7fe98618f7516c4ffedb5add20327b7aea6141bf claude/bazel-w4c-go-jank; 711234812ea1cb3259154e628149e78c8089cd1a claude/bazel-w2-session; be0250104688bb73c36736d26885e1649f61e9d0 main; 129503099c8f8333d2f0ee32155a4b2d77dd8539 bazel-grok/ds-lanes (pre-append); 556ec921171548ddd62a16bccd1c52e9481cbf60 toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → no; release/r6-examples in integration → no. Local: no-checkout. /proc/loadavg 12.13 29.99 31.85 10/1779 1297770 at 2026-11-30 15:41 ET; /dev/vdb        125G   93G   26G  79% /workspace. No Bazel on this box. No new Coordinator reply heading since the last known reply.
+Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
+Blocked: none
+
