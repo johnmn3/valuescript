@@ -1,0 +1,41 @@
+vs-record 1
+name clo-808ac00c8fd83c22
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-808ac00c8fd83c22 clo-808ac00c8fd83c22.wasm sha256:d51c5942146a884840ade9c9da49bad2967059e3b860e95e942a14bf312f7c41 5041 kind=1 cid=clo-808ac00c8fd83c22 capc=0 argc=1 arity=65
+leaf clo-808ac00c8fd83c22 0 "\x02:sio__"
+leaf clo-808ac00c8fd83c22 1 "vs.core/prog-h-raw-get"
+leaf clo-808ac00c8fd83c22 2 "\x02:offset__"
+leaf clo-808ac00c8fd83c22 3 "\x02:subtype__"
+leaf clo-808ac00c8fd83c22 4 "eve.deftype-proto.alloc/node-i32"
+leaf clo-808ac00c8fd83c22 5 "=="
+leaf clo-808ac00c8fd83c22 6 "eve.array/HEADER_SIZE"
+leaf clo-808ac00c8fd83c22 7 "lookup-value"
+leaf clo-808ac00c8fd83c22 8 "vs.core/num-mul"
+leaf clo-808ac00c8fd83c22 9 "number?"
+leaf clo-808ac00c8fd83c22 10 "vs.core/num-bnot"
+leaf clo-808ac00c8fd83c22 11 "vs.core/rt-lng-bits"
+leaf clo-808ac00c8fd83c22 12 "vs.core/num-add"
+leaf clo-808ac00c8fd83c22 13 "mmap/i32"
+leaf clo-808ac00c8fd83c22 14 "byte-array"
+leaf clo-808ac00c8fd83c22 15 "vs.core/num-lt"
+leaf clo-808ac00c8fd83c22 16 "mmap/u8"
+leaf clo-808ac00c8fd83c22 17 "vs.core/num-ubyte"
+leaf clo-808ac00c8fd83c22 18 "vs.core/rt-store!"
+leaf clo-808ac00c8fd83c22 19 "vs.core/rt-acc-set"
+leaf clo-808ac00c8fd83c22 20 "aset"
+leaf clo-808ac00c8fd83c22 21 "vs.core/num-inc"
+leaf clo-808ac00c8fd83c22 22 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-808ac00c8fd83c22 23 "double-array"
+leaf clo-808ac00c8fd83c22 24 "eve.encoding/-cell"
+leaf clo-808ac00c8fd83c22 25 "deref"
+leaf clo-808ac00c8fd83c22 26 "eve.encoding/CELL_BYTES"
+leaf clo-808ac00c8fd83c22 27 "mmap/reserve!"
+leaf clo-808ac00c8fd83c22 28 "reset!"
+leaf clo-808ac00c8fd83c22 29 "vs.core/rt-scope-open-mark"
+leaf clo-808ac00c8fd83c22 30 "vs.core/num-double"
+leaf clo-808ac00c8fd83c22 31 "aget"
+leaf clo-808ac00c8fd83c22 32 "mmap/u8!"
+leaf clo-808ac00c8fd83c22 33 "mmap/f64"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

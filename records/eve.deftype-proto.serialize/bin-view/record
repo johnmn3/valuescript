@@ -1,0 +1,37 @@
+vs-record 1
+name eve.deftype-proto.serialize/bin-view
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:327f59d663148f02bcea911fa70f4cae20149416c1bd504521bd005725946fba 297
+module meta meta.wasm sha256:1c4ad439e5d554b665a494c87cb9c79e504fe91fe26657af993772e132f4c994 912 kind=0
+module fn fn.wasm sha256:00c469927cc16e50869d9eaecddbc70e44a9456bde8ed56e761603fce34b02c2 964 kind=1 arity=67
+leaf meta 0 "eve.deftype-proto.serialize/bin-view"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bin-view"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The eve binary of the n bytes at off of host byte array bs: a view, no copy."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01n"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:eve/no-bin"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:view-bytes"
+leaf fn 10 "get"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

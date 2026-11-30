@@ -1,0 +1,10 @@
+vs-record 1
+name clo-69d0d028de853fef
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+module clo-69d0d028de853fef clo-69d0d028de853fef.wasm sha256:ddaaba123333f3c884a5e4927bf803a7bb894dd8d44d2fe70629545d430a5094 542 kind=1 cid=clo-69d0d028de853fef capc=2 argc=1 arity=67
+leaf clo-69d0d028de853fef 0 "-sio-cas-i32!"
+leaf clo-69d0d028de853fef 1 "get"
+leaf clo-69d0d028de853fef 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

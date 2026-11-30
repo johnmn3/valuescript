@@ -1,0 +1,18 @@
+vs-record 1
+name eve.thread.task/map->Tfn
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:6fb3a602103e8d9bb1522a21ea84753aebd8e1a4d6785b4f5456a1f687334794 29
+order 1000000
+module fn fn.wasm sha256:7c7972ec9ff00e4ec0d6378fe9ee6bc73139990b775532baa25eeac0c01b15aa 675 kind=1 arity=65
+leaf fn 0 "\x02:f"
+leaf fn 1 "get"
+leaf fn 2 "\x02:form"
+leaf fn 3 "\x02:args"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "eve.thread.task/Tfn"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "vs.core/rt-typed-t"
+leaf fn 8 "dissoc"
+leaf fn 9 "merge"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

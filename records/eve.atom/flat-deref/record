@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/flat-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:e4d8b8c34cb569290e7372eee0c9a25d1076af30fc1528f4f5b8d379994e54e4 1153
-module meta meta.wasm sha256:41f4a678a0e8c3dbc5920c52e8c8129af22cc76957dd992a66fbb5a75cf34bde 1344 kind=0
-module fn fn.wasm sha256:1f67e030e753665a064bba4866e7eb1ba1ac82357a447349deb36543e5232b80 4431 kind=1 arity=66
+module meta meta.wasm sha256:51a30e29b8ddaebbdf2f1ba0789b9a5912b0fc80a3948560062e743dd5c16d12 1422 kind=0
+module fn fn.wasm sha256:91bfd5960e970c1de6eb8c19150bc6d401e6693edcf462d911a0e9a573574440 4539 kind=1 arity=66
 leaf meta 0 "eve.atom/flat-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,11 +83,11 @@ leaf fn 53 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 54 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 55 "vs.core/rt-ptab-call2"
 leaf fn 56 "eve.atom/pin-epoch!"
-leaf fn 57 "clo-7adaf82c2e0d2948"
+leaf fn 57 "clo-d958f27bb9641dce"
 leaf fn 58 "clo-bc2ba9416d1f21f3"
 leaf fn 59 "try-runtime"
 leaf fn 60 "eve.atom/plain-deref"
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

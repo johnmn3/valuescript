@@ -5,7 +5,7 @@
    root_key / new_root_key), a 409 is read from current_key / current_epoch, a 403 from reason / detail, an existing
    atom's create answers its epoch, and the skeleton blob's counts are little-endian (§4)."
   (:require [clojure.test :refer [deftest testing is]]
-            [vs.net.coordinator :as c]
+            [vs.base.net.wire :as c]
             [vs.net.s3-sign :as s3]
             [net-wire-stand-in :as fx]))
 
@@ -57,14 +57,14 @@
       (let [d (c/deref-atom cfg)]
         (is (= sha-a (:root-key d)))
         (is (= 1 (:epoch d)))
-        (is (= "snap-1" (:root-blob d)))
+        (is (= (binary "snap-1") (:root-blob d)) "a binary of the stored bytes")
         (is (= 1 (:root-count d)))))
     (testing "a stale CAS is a 409 (§2): current_key, current_epoch, the stored blobs; nothing swapped"
       (let [r (c/cas-root cfg {:old-key nil :new-key sha-b :root-blob "snap-2" :root-count 2 :retired-keys []})]
         (is (= "conflict" (:status r)))
         (is (= sha-a (:current-key r)))
         (is (= 1 (:current-epoch r)))
-        (is (= "snap-1" (:root-blob r)))
+        (is (= (binary "snap-1") (:root-blob r)))
         (is (= sha-a (get-in (deref state) [:atoms "a1" :root_key])))
         (is (= 1 (:conflicts (deref state))))))
     (testing "retired_keys reach the broker's collection queue at the new epoch (§2)"
@@ -115,7 +115,7 @@
     (testing "an unknown or expired lease is a 404 {status not-found}, read as an answer"
       (is (= {:status "not-found"} (c/renew-lease cfg "lease-none"))))))
 
-(defn- bytes-of [s] (mapv (fn [i] (.charCodeAt s i)) (range (count s))))
+(defn- bytes-of [b] (mapv (fn [i] (binary-ubyte b i)) (range (count b))))   ; a binary's bytes (U1b: blobs are binaries)
 
 (deftest dialect-skeleton-blob
   (testing "the SKEL blob (§4): the magic as the bytes S K E L, the counts

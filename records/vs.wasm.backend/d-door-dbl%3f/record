@@ -2,27 +2,31 @@ vs-record 1
 name vs.wasm.backend/d-door-dbl?
 source src/vs/wasm/backend.vs
 span sha256:516a666f4a075f8ecc2fa5510a479c222838c3ad55ef2bc7efa03777a3b1843d 907
-module fn fn.wasm sha256:7d21ed86b8e217d5323c50b5455c70de14ee0f098a72e2ac0c43f9af76f0b25c 2464 kind=1
-leaf fn 0 "\x01wasm\x00if"
-leaf fn 1 "\x02:-"
-leaf fn 2 "\x02:i32"
-leaf fn 3 "\x01wasm\x00<u"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-than"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x01wasm\x00bit-xor"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf fn 9 "\x01wasm\x00*"
-leaf fn 10 "\x01wasm\x00memory-size"
-leaf fn 11 "vs.compiler-utils/dsl-list1"
-leaf fn 12 "\x01wasm\x00="
-leaf fn 13 "\x01wasm\x00i32-load"
-leaf fn 14 "vs.compiler-utils/dsl-list2"
-leaf fn 15 "\x01wasm\x00bit-and"
-leaf fn 16 "\x02:offset"
-leaf fn 17 "vs.compiler-utils/dsl-list4"
-leaf fn 18 "vs.compiler-utils/dsl-list6"
+module fn fn.wasm sha256:803a228413172622c07db2a14894535fbdc403cfb4fd17028c7c5ca4d2dff7b0 2498 kind=1
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-than"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x01wasm\x00bit-xor"
+leaf fn 4 "vs.core/rt-flist3"
+leaf fn 5 "\x01wasm\x00<u"
+leaf fn 6 "\x01wasm\x00memory-size"
+leaf fn 7 "vs.core/rt-flist1"
+leaf fn 8 "\x01wasm\x00*"
+leaf fn 9 "\x01wasm\x00i32-load"
+leaf fn 10 "vs.core/rt-flist2"
+leaf fn 11 "\x01wasm\x00="
+leaf fn 12 "\x02:offset"
+leaf fn 13 "vs.core/rt-flist4"
+leaf fn 14 "\x01wasm\x00bit-and"
+leaf fn 15 "\x01wasm\x00if"
+leaf fn 16 "\x02:-"
+leaf fn 17 "\x02:i32"
+leaf fn 18 "vs.core/rt-flist6"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

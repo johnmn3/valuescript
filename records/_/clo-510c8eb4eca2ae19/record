@@ -1,0 +1,36 @@
+vs-record 1
+name clo-510c8eb4eca2ae19
+source vendor/eve/src/eve/bin.cljc
+span sha256:67ffb4945a6fe8084773e2c1584a9e40c452f608e73fe3008d95ec6070b2f6dc 575
+module clo-510c8eb4eca2ae19 clo-510c8eb4eca2ae19.wasm sha256:b68a1cefd9d4e216665a00c7124558fdef8a126bd4b1aabf8c5d23bc845fa810 6231 kind=1 cid=clo-510c8eb4eca2ae19 capc=1 argc=0 arity=65
+leaf clo-510c8eb4eca2ae19 0 "nth"
+leaf clo-510c8eb4eca2ae19 1 "vs.core/num-lt"
+leaf clo-510c8eb4eca2ae19 2 "chunk-buffer"
+leaf clo-510c8eb4eca2ae19 3 "vs.core/num-long"
+leaf clo-510c8eb4eca2ae19 4 "vs.core/rt-scope-open-mark"
+leaf clo-510c8eb4eca2ae19 5 "vs.core/num-double"
+leaf clo-510c8eb4eca2ae19 6 "vs.core/rt-lng-bits"
+leaf clo-510c8eb4eca2ae19 7 "aget"
+leaf clo-510c8eb4eca2ae19 8 "vs.core/num-bnot"
+leaf clo-510c8eb4eca2ae19 9 "=="
+leaf clo-510c8eb4eca2ae19 10 "vs.core/num-inc"
+leaf clo-510c8eb4eca2ae19 11 "vs.core/num-ulong"
+leaf clo-510c8eb4eca2ae19 12 "vs.core/num-add"
+leaf clo-510c8eb4eca2ae19 13 "\x02:vs-lay-1414753326"
+leaf clo-510c8eb4eca2ae19 14 "vs.core/rt-slot-ref"
+leaf clo-510c8eb4eca2ae19 15 "\x02:c"
+leaf clo-510c8eb4eca2ae19 16 "vs.core/rt-field"
+leaf clo-510c8eb4eca2ae19 17 "\x02:sio"
+leaf clo-510c8eb4eca2ae19 18 "\x02:blk"
+leaf clo-510c8eb4eca2ae19 19 "vs.core/num-sub"
+leaf clo-510c8eb4eca2ae19 20 "\x02:pin"
+leaf clo-510c8eb4eca2ae19 21 "eve.bin/Bin--vs-shape"
+leaf clo-510c8eb4eca2ae19 22 "lookup-value"
+leaf clo-510c8eb4eca2ae19 23 "vs.core/rt-struct-alloc-t"
+leaf clo-510c8eb4eca2ae19 24 "vs.core/rt-struct-set-mut"
+leaf clo-510c8eb4eca2ae19 25 "chunk-append"
+leaf clo-510c8eb4eca2ae19 26 "chunk"
+leaf clo-510c8eb4eca2ae19 27 "eve.bin/lines-seq"
+leaf clo-510c8eb4eca2ae19 28 "chunk-cons"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

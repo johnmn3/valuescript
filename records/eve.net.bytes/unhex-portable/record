@@ -2,9 +2,8 @@ vs-record 1
 name eve.net.bytes/unhex-portable
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:e02dfac35a111654758c6274a55ce6149307b2396bb276a50cfa7cf8624203ee 336
-module meta meta.wasm sha256:f0194f2869b9d035449e9e94f2ce353b1235e6e7ae575831e01df9642e8e2b0d 810 kind=0
+module meta meta.wasm sha256:20b89e86aee5574880c638f6b1dd7203411f49b55933a48f75e9b83b8bbc187b 888 kind=0
 module fn fn.wasm sha256:3019aba88172a5a26b8ddcf8cad9de2dff2ceceaec63d6e06f7ac54f3fb33106 1076 kind=1 arity=65
-module clo-30864ee9c8b6d920 clo-30864ee9c8b6d920.wasm sha256:c2cedcdca885c76ed827c52f728092f6905d1d50d56ea0b245749ea3d06a9b30 1002 kind=1 cid=clo-30864ee9c8b6d920 capc=1 argc=1 arity=66
 leaf meta 0 "eve.net.bytes/unhex-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,18 +31,5 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-quot"
 leaf fn 9 "range"
 leaf fn 10 "mapv"
-leaf clo-30864ee9c8b6d920 0 "vs.core/num-mul"
-leaf clo-30864ee9c8b6d920 1 "nth"
-leaf clo-30864ee9c8b6d920 2 "eve.net.bytes/HEX-VAL"
-leaf clo-30864ee9c8b6d920 3 "lookup-value"
-leaf clo-30864ee9c8b6d920 4 "str"
-leaf clo-30864ee9c8b6d920 5 "get"
-leaf clo-30864ee9c8b6d920 6 "not a hex digit: "
-leaf clo-30864ee9c8b6d920 7 "\x02:char"
-leaf clo-30864ee9c8b6d920 8 "vs.core/rt-kvmap-own"
-leaf clo-30864ee9c8b6d920 9 "ex-info"
-leaf clo-30864ee9c8b6d920 10 "throw-error"
-leaf clo-30864ee9c8b6d920 11 "vs.core/num-inc"
-leaf clo-30864ee9c8b6d920 12 "vs.core/num-add"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

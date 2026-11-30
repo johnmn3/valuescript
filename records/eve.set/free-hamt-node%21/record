@@ -2,10 +2,10 @@ vs-record 1
 name eve.set/free-hamt-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:50b928b9ea67fa4fb1b6479ab0d3c7251cf54e629bf27f5a66daa18239fdbb74 722
-module meta meta.wasm sha256:ea6b08d7aa7feb0af8544dc3eb1b755fc63ada0e8beaa1a737e62d2f349bbecb 831 kind=0
-module value value.wasm sha256:536160c78cfcb784f70b900d738164773a8454ca02b76f3888b1b2a7bb92a3b4 397 kind=2
-module meta.1 meta.1.wasm sha256:68ac5bfb22fd4981267565f1bfed471333b217461481bc49a2c3e07514e4267a 620 kind=0
-module fn fn.wasm sha256:c4a2d2e16b0e0c3d86788b4a8f17a81563dec43428314b46c3496991134eddbc 13122 kind=1 arity=66
+module meta meta.wasm sha256:4a5a73050f115f9654d959dbf99657160a25e44350490feb895bc49db58ace01 909 kind=0
+module value value.wasm sha256:383708e58ba88e5bbb955268ee9da8825c2489e68ef32a0486a39c8107d50242 475 kind=2
+module meta.1 meta.1.wasm sha256:5b9dc218f609beaba8c76ae75e6fccb4c931b1d6b3749db6a2c9094df8dbbe4c 698 kind=0
+module fn fn.wasm sha256:ffe1c0dcf457788440405442a54c5bbdd31a7c7256f04158030fb40bcb63fc63 13150 kind=1 arity=66
 leaf meta 0 "eve.set/free-hamt-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,15 +49,15 @@ leaf fn 7 "mmap/u8"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 9 "vs.core/num-int"
 leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "mmap/i32"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 15 "vs.core/num-long"
-leaf fn 16 "vs.core/num-sub"
-leaf fn 17 "vs.core/num-ulong"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "eve.set/NODE_HEADER_SIZE"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-ulong"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "eve.set/NODE_HEADER_SIZE"
+leaf fn 19 "vs.core/num-bnot"
 leaf fn 20 "eve.set/free-hamt-node!"
 leaf fn 21 "vs.core/num-inc"
 leaf fn 22 "eve.slab-io/domains"
@@ -70,4 +70,4 @@ inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

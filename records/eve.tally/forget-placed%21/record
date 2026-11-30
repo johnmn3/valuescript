@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/forget-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
-module meta meta.wasm sha256:73ca19f0760cd1c107863104187d88409c366d27aa9d0f031f461f14f4349824 868 kind=0
-module fn fn.wasm sha256:46b49f3bd44e84748adbda1ab212b703fd659d96ed0102d9f7fae84283f69ee6 6478 kind=1 arity=66
+module meta meta.wasm sha256:8d899b7476d136f0cbe973b4b62db390598a98e7c68120fa0ce457ea4f452e32 946 kind=0
+module fn fn.wasm sha256:f37383bdb4c2b1613be144ae24c012b0533dfc62ddddccdb9e5d89185407f445 6531 kind=1 arity=66
 leaf meta 0 "eve.tally/forget-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,7 +83,7 @@ leaf fn 58 "mmap/cas-i32!"
 leaf fn 59 "vs.core/num-inc"
 leaf fn 60 "vs.core/num-dec"
 leaf fn 61 "vs.core/num-bnot"
-leaf fn 62 "vs.thread/worker-id*"
+leaf fn 62 "vs.base.thread/worker-id*"
 leaf fn 63 "mmap/i32"
 leaf fn 64 "mmap/i32!"
 leaf fn 65 "vs.core/num-zero?"
@@ -94,4 +94,4 @@ leaf fn 69 "try-runtime"
 inline eve.deftype-proto.alloc/domain-root
 inline eve.host/lock!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

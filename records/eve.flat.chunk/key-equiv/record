@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/key-equiv
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:478c1a0c2b370b8ce764072e73d3d6ede8a8f8739d94283c691ab9d57847caac 176
-module meta meta.wasm sha256:008299212726d8788e2ba0e9393d18b08d8c8b7b6ae7a16c2b27909ec9828e80 899 kind=0
-module fn fn.wasm sha256:8d37e81bfa2e8061e4a7e5b7f928bd6a10b08521d11e8c415a870e30e6ffada1 369 kind=1 arity=66
+module meta meta.wasm sha256:bce184e9fb97ccba5c89a1c0b6959212c4964fdb55dd63b21d8ecb6e4c83ccba 977 kind=0
+module fn fn.wasm sha256:0ef24b440e63108fbe86d30649e7beee0f9237932f9c5bef53c149b2118e77f3 494 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/key-equiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-equals"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

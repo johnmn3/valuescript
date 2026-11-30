@@ -1,0 +1,5 @@
+lines 500000
+checksum 287949863
+longest-name 26
+neg-count 43078
+TIME fold-ms 691

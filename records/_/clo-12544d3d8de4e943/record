@@ -1,0 +1,29 @@
+vs-record 1
+name clo-12544d3d8de4e943
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-12544d3d8de4e943 clo-12544d3d8de4e943.wasm sha256:bd9cd31698ddcbe7e1cc9f6253776200e8e2281d9fc7f69c6f9c52abc979b99c 3503 kind=1 cid=clo-12544d3d8de4e943 capc=0 argc=1 arity=65
+leaf clo-12544d3d8de4e943 0 "transient"
+leaf clo-12544d3d8de4e943 1 "vs.core/prog-h-line-parts"
+leaf clo-12544d3d8de4e943 2 "nth"
+leaf clo-12544d3d8de4e943 3 "long"
+leaf clo-12544d3d8de4e943 4 "vs.core/rt-addr"
+leaf clo-12544d3d8de4e943 5 "vs.core/rt-scan16"
+leaf clo-12544d3d8de4e943 6 "mmap/u8"
+leaf clo-12544d3d8de4e943 7 "values-equal"
+leaf clo-12544d3d8de4e943 8 "vs.core/bw-view"
+leaf clo-12544d3d8de4e943 9 "int"
+leaf clo-12544d3d8de4e943 10 "conj!"
+leaf clo-12544d3d8de4e943 11 "reduced?"
+leaf clo-12544d3d8de4e943 12 "unreduced"
+leaf clo-12544d3d8de4e943 13 "vs.core/rt-indexed?"
+leaf clo-12544d3d8de4e943 14 "count"
+leaf clo-12544d3d8de4e943 15 "vs.core/rt-range-parts"
+leaf clo-12544d3d8de4e943 16 "less-than"
+leaf clo-12544d3d8de4e943 17 "greater-than"
+leaf clo-12544d3d8de4e943 18 "seq"
+leaf clo-12544d3d8de4e943 19 "first"
+leaf clo-12544d3d8de4e943 20 "next"
+leaf clo-12544d3d8de4e943 21 "persistent!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

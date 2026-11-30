@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/sub!
 source vendor/eve/src/eve/array.cljc
 span sha256:17d8a3b81af1bd6f9c680b3a91ad7370ad2335bef31fb9959b9ae1312561951f 237
-module meta meta.wasm sha256:03e2ed5d2e4b8a6f0deebd5a164d6baa3f939f61e2795551966efb3be6e57ffc 807 kind=0
-module fn fn.wasm sha256:1c4e9934adfa6abf2541309c879e223a511f49ff8da8278b142001c9e7c027a3 1638 kind=1 arity=67
+module meta meta.wasm sha256:b21d3c026db248f93884552b94c47a7f22071e2bdb5b460aa6a6948577d0b359 885 kind=0
+module fn fn.wasm sha256:bdf28fb1c519117c15586845d5a13f68a2268fb3105d0013f90c9dc40d5479e9 1817 kind=1 arity=67
 leaf meta 0 "eve.array/sub!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,5 +50,5 @@ leaf fn 24 "vs.core/rt-ptab-call3"
 inline eve.array/-update-elem!
 inline eve.array/bounds-check!
 inline eve.array/require-atomic!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

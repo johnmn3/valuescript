@@ -1,0 +1,21 @@
+vs-record 1
+name java.lang.StrictMath/incrementExact
+source src/java/lang/StrictMath.vs
+span sha256:a58b2ca2c8c5caab2cea4d7f05e9772436dba23a1ee3ed860be094ae60e3e1ed 77
+order 1000000
+module fn fn.wasm sha256:5d5441d2fe3a22e823ce5f1f0273010c8c0c99e98397a5ba5d3862ff1f9469c6 852 kind=1 arity=65
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "No matching method "
+leaf fn 2 "incrementExact"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/num-addx"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

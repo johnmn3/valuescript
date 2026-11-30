@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/domain
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:4736d1c6ed8a6019ede20d70a62fd4a4bbe172c6ac2bf8af06dfa09cf77d2d24 269
-module meta meta.wasm sha256:eb61f6676d50079cd81fb990d1ae602dac063bf987bb4196869e68fdaa6fb228 743 kind=0
-module fn fn.wasm sha256:8a23f42877d63456822f2c8f5b6a9cd7f00ea16528facfc667b12ac7914fe1a7 3529 kind=1 arity=65
+module meta meta.wasm sha256:70a8473754fdf87a8b0e7105c0a2cea013c2f385110e8bb5c4a15c2e220c6dcd 821 kind=0
+module fn fn.wasm sha256:4b48eec4afc3c4fd1d0671ae4cf263863944909f449a05f90a5824fb4afe3e32 4191 kind=1 arity=65
 leaf meta 0 "eve.slab-io/domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,11 +53,13 @@ leaf fn 29 "block-sizes"
 leaf fn 30 "\x02:block-sizes"
 leaf fn 31 "alength"
 leaf fn 32 "vs.core/num-min"
-leaf fn 33 "vs.core/num-lt"
-leaf fn 34 "aget"
-leaf fn 35 "vs.core/num-mul"
-leaf fn 36 "vs.core/num-inc"
+leaf fn 33 "vs.core/rt-scope-open-mark"
+leaf fn 34 "vs.core/num-lt"
+leaf fn 35 "vs.core/num-double"
+leaf fn 36 "aget"
+leaf fn 37 "vs.core/num-mul"
+leaf fn 38 "vs.core/num-inc"
 inline eve.slab-io/claim-record!
 inline eve.slab-io/sync-record!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

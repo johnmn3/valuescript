@@ -1,0 +1,35 @@
+vs-record 1
+name eve.crc32/crc32
+source vendor/eve/src/eve/crc32.cljc
+span sha256:e2c10bb67dde6acc4b5807d60b22a01fcd80c4a6dace69f7faa4d9ff6b2e3bba 547
+module meta meta.wasm sha256:a098955910bb7e2264f767552f6a7d7040c39607feca43b32e328a7f9db2af7c 885 kind=0
+module fn fn.wasm sha256:63f492cc2aab400f2ac402e792441f0c0df92e45871e4550fb7e66ad58557c9f 701 kind=1 arity=67
+leaf meta 0 "eve.crc32/crc32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crc32"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01crc32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "CRC-32 of byte array B from OFF for LEN bytes, by the host's fastest arm. A\x0a   signed i32."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01len"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "java.util.zip.CRC32"
+leaf fn 1 "vs.interop/construct"
+leaf fn 2 "update"
+leaf fn 3 "vs.core/num-int"
+leaf fn 4 "vs.interop/invoke"
+leaf fn 5 "getValue"
+leaf fn 6 "vs.core/num-uint"
+leaf fn 7 "vs.core/num-long"
+inline eve.int32/i32
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

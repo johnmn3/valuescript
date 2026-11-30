@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/check!
 source vendor/eve/src/eve/guard.clj
 span sha256:fb58daa2feffade9f6a10dcf30781193f11f9b1de7fe970fb68d2f5612864379 206
-module meta meta.wasm sha256:7d8526cc5762c9cd6feb7015305cfdf4e94f27b73129dfd8af19d7590710bfce 628 kind=0
-module fn fn.wasm sha256:3f803b244b8a269a60594943bb5334866603e8ceafe94929b89ec6f245ad1a56 1451 kind=1 arity=65
+module meta meta.wasm sha256:0fa2b4db7b6bd2e0722903cf2d8a9b5a99f282faca9e1f380dd2be23949ae841 707 kind=0
+module fn fn.wasm sha256:9a35b42c2460bb88a9412f264b2f2e8677396d8cc5cba6d67e921704f38c3a51 1573 kind=1 arity=65
 leaf meta 0 "eve.guard/check!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 9 "ex-info"
 leaf fn 10 "throw-error"
 inline eve.guard/valid?
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

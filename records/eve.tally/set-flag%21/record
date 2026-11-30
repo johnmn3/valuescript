@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/set-flag!
 source vendor/eve/src/eve/tally.cljc
 span sha256:08521ad520a7a6d233c86363a99d461c003ce24c38de6ae16e6e7aa0ec46cbb5 343
-module meta meta.wasm sha256:fb8ca277bb5640875bf6883d536f750faf39685999b1dee543ab32e4398eb43e 905 kind=0
-module fn fn.wasm sha256:5637ce9e7f31fc7eaeb3df41e22d7bce4c345caef826e64d783589fe3a95f1eb 3484 kind=1 arity=66
+module meta meta.wasm sha256:f4ce63908e68b0a83d2899ff748a80926b95620e9b060c595c45bf900b4d980d 983 kind=0
+module fn fn.wasm sha256:28ed4781544cc1a8e14b8a885e3908c7bd3eb32714f97fbda6d965a0cd7b6cc2 3545 kind=1 arity=66
 leaf meta 0 "eve.tally/set-flag!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 11 "=="
 inline eve.tally/fcas
 inline eve.tally/flags
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

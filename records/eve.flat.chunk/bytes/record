@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:cde2dacd2ccda36f5e64c1a626a9c0ff370bfde83576f5d09db7b0843f7d67b5 115
-module meta meta.wasm sha256:c79dfb2c8cea23a1aa036d104ea544c58fa4c6976f47b438d61f6cc9d9ff96bb 761 kind=0
-module fn fn.wasm sha256:ed4ea109c629911d936135c1169fc0ae5aaf70b47baf74f4a499d07436fac9c6 1771 kind=1 arity=65
+module meta meta.wasm sha256:11eb96f1f3bd12195d2ab477880ec37e595fae883080af6d7e941bc549b34fb9 839 kind=0
+module fn fn.wasm sha256:8822eb83d535b758b7c3713d08bccc7db9838d8fb75b5f6829079b7b74f66944 1897 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/bytes"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,26 +24,25 @@ leaf fn 0 "eve.flat.chunk/flat-handle?"
 leaf fn 1 "eve.flat.chunk/IFlatHandle--vs-t--chunk-bytes"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/rt-ptab-call1"
-leaf fn 4 "[B"
-leaf fn 5 "vs.interop/for-name"
-leaf fn 6 "map?"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "get"
-leaf fn 9 "java.lang.Class"
-leaf fn 10 "values-equal"
-leaf fn 11 "\x02:name"
-leaf fn 12 "vs.interop/class-name-of"
-leaf fn 13 "vs.interop/linearize"
-leaf fn 14 "empty?"
-leaf fn 15 "first"
-leaf fn 16 "rest"
-leaf fn 17 "flat chunk: not a flat handle"
-leaf fn 18 "\x02:type"
-leaf fn 19 "\x02:eve.flat.chunk/not-a-handle"
-leaf fn 20 "\x02:value"
-leaf fn 21 "vs.core/rt-kvmap-own"
-leaf fn 22 "ex-info"
-leaf fn 23 "throw-error"
+leaf fn 4 "eve.flat.chunk/byte-array-class"
+leaf fn 5 "map?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "get"
+leaf fn 8 "java.lang.Class"
+leaf fn 9 "values-equal"
+leaf fn 10 "\x02:name"
+leaf fn 11 "vs.interop/class-name-of"
+leaf fn 12 "vs.interop/linearize"
+leaf fn 13 "empty?"
+leaf fn 14 "first"
+leaf fn 15 "rest"
+leaf fn 16 "flat chunk: not a flat handle"
+leaf fn 17 "\x02:type"
+leaf fn 18 "\x02:eve.flat.chunk/not-a-handle"
+leaf fn 19 "\x02:value"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "ex-info"
+leaf fn 22 "throw-error"
 inline eve.flat.chunk/chunk-bytes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

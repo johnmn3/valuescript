@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/active?
 source vendor/eve/src/eve/guard.clj
 span sha256:dc3f7417ff3e0f6abf2dd6164c590ff10bff202dbe27a3106bf8e021a93e3205 34
-module meta meta.wasm sha256:0d7bbb48160e7fb03c4d1bf7c91c5b399e94705ffd95bc4af33e8532ddddc884 614 kind=0
-module fn fn.wasm sha256:7fcf91170961513c8a2c1f631a6d3dc7b1e8c7ad3ecb4f5020884120c9ffbde9 382 kind=1 arity=64
+module meta meta.wasm sha256:2d5d53f04bf35ae1f16c3877ceeb4ea6a4f106244f2d4f0e4d9b4c4a238b9aa2 692 kind=0
+module fn fn.wasm sha256:004eb7798ed8747e303cc033dd705ff37df3605ef2dc1ef8f78aa75d1c7b2164 460 kind=1 arity=64
 leaf meta 0 "eve.guard/active?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +19,5 @@ leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.guard/*extent*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "some?"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

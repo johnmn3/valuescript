@@ -1,0 +1,11 @@
+vs-record 1
+name clo-3f506bbcecee23e7
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:8f702c6f46e77e5468bec308dd90441775e75ff1cc2bda24f1291551d64f0e7d 876
+module clo-3f506bbcecee23e7 clo-3f506bbcecee23e7.wasm sha256:9e568536594f4f92b5933d31f41bfed48c89ca3462bd638390c21af38271c472 543 kind=1 cid=clo-3f506bbcecee23e7 capc=0 argc=1 arity=65
+leaf clo-3f506bbcecee23e7 0 "nth"
+leaf clo-3f506bbcecee23e7 1 "eve.thread.task/canonical"
+leaf clo-3f506bbcecee23e7 2 " "
+leaf clo-3f506bbcecee23e7 3 "str"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,41 @@
+vs-record 1
+name java.io.BufferedReader/-read
+source src/java/io/BufferedReader.vs
+span sha256:bbc3dfde81bfd9194486d5c65865a2fbc86256b8be7bf3c0628458b862586b55 330
+order 1000000
+module fn fn.wasm sha256:e881a131cfac2f5a3f8ab56531d5cc6cfd9fefd49c62a03328358e739b7a8491 458 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:56795cf1d4fcc0391c51bd292699ae1866289688b9d29bc212cfd459330440f0 507 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:65d1daaf43cfe2540e3cf10a607695bcb966baea86408b2c05d9cc563246d55c 2352 kind=1 arity=68
+leaf fn 0 "java.io.BufferedReader/-read1"
+leaf fn.1 0 "count"
+leaf fn.1 1 "java.io.BufferedReader/-read"
+leaf fn.2 0 "\x02:st"
+leaf fn.2 1 "get"
+leaf fn.2 2 "deref"
+leaf fn.2 3 "\x02:closed"
+leaf fn.2 4 "\x02:vs-type"
+leaf fn.2 5 "java.io.IOException"
+leaf fn.2 6 "\x02:message"
+leaf fn.2 7 "Stream closed"
+leaf fn.2 8 "\x02:cause"
+leaf fn.2 9 "vs.core/rt-kvmap-own"
+leaf fn.2 10 "throw-error"
+leaf fn.2 11 "count"
+leaf fn.2 12 "less-than"
+leaf fn.2 13 "greater-than"
+leaf fn.2 14 "Range ["
+leaf fn.2 15 ", "
+leaf fn.2 16 " + "
+leaf fn.2 17 ") out of bounds for length "
+leaf fn.2 18 "str"
+leaf fn.2 19 "java.lang.IndexOutOfBoundsException"
+leaf fn.2 20 "values-equal"
+leaf fn.2 21 "java.io.BufferedReader/-read-chars"
+leaf fn.2 22 "vector?"
+leaf fn.2 23 "java.lang.UnsupportedOperationException"
+leaf fn.2 24 "a vector is not a mutable char array"
+leaf fn.2 25 "nth"
+leaf fn.2 26 "char"
+leaf fn.2 27 "aset"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

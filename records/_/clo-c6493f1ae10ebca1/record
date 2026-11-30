@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c6493f1ae10ebca1
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-c6493f1ae10ebca1 clo-c6493f1ae10ebca1.wasm sha256:973c3c77fcb4170a47c88848bfae54d137ab90c9a11a92f753aa2d26c0203dd3 589 kind=1 cid=clo-c6493f1ae10ebca1 capc=0 argc=3 arity=67
+leaf clo-c6493f1ae10ebca1 0 "\x02:v"
+leaf clo-c6493f1ae10ebca1 1 "vs.core/prog-h-raw-get"
+leaf clo-c6493f1ae10ebca1 2 "vs.core/prog-h-cell-get"
+leaf clo-c6493f1ae10ebca1 3 "eve.core/nth"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

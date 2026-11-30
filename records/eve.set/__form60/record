@@ -2,8 +2,7 @@ vs-record 1
 name eve.set/__form60
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
-order 18
-module meta meta.wasm sha256:4b496a6065672bbe4282f827851504c64d8787b003798b9050615f4661af042b 642 kind=0
+module meta meta.wasm sha256:25156342c7a589818ef6add2a446f982bae0f7a48d338082a1d7d788e8e1fade 721 kind=0
 leaf meta 0 "eve.set/->transient-set"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +22,5 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.set/->TransientEveHashSet
 inline eve.set/hash-set-from-header
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

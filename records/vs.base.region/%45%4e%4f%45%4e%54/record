@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/ENOENT
+source src/vs/base/region.vs
+span sha256:8c94a8f1b2ffb60bf16718e1faf43fb8de2a409474263be2277e0b12f279d6d4 24
+module value value.wasm sha256:a61cfc89d756efe409f99703b626fa3b91f7142e13c9989513b5dd32565e4db4 459 kind=2
+leaf value 0 "vs.base.region/ENOENT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

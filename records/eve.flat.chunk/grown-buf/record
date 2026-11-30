@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/grown-buf
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3ab644d8e080abbc98bcf171d4370cd368e0703c34c34c7c4ec2c82047b0fc59 258
-module meta meta.wasm sha256:573d8a6cdf23986723f22eb7e3250bf1883d7c4ea7706e7320e033807dc170f0 938 kind=0
-module fn fn.wasm sha256:2d8b1e43d2eac4bb44c3f5ab6f58945398821d1b81e93baf54d35dbe77d8866d 1024 kind=1 arity=65
+module meta meta.wasm sha256:a809dd55142c6d13cf42b68a865a7b8b0411ab9f4b8f0041a7427b3a022f0e73 1016 kind=0
+module fn fn.wasm sha256:96ba0dfd6d159cff04b1632bd26dae2cbdc20fbfa416e0d6102846960c7c9937 3651 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/grown-buf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,12 +31,35 @@ leaf fn 3 "\x02:bs"
 leaf fn 4 "vs.core/rt-field2"
 leaf fn 5 "\x02:wide?"
 leaf fn 6 "vs.core/rt-field"
-leaf fn 7 "eve.flat-io/buf"
-leaf fn 8 "alength"
-leaf fn 9 "vs.core/num-ulong"
-leaf fn 10 "wBytes"
-leaf fn 11 "vs.interop/invoke"
+leaf fn 7 "\x02:b"
+leaf fn 8 "byte-array"
+leaf fn 9 "atom"
+leaf fn 10 "\x02:p"
+leaf fn 11 "\x02:width"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "alength"
+leaf fn 15 "vs.core/num-ulong"
+leaf fn 16 "get"
+leaf fn 17 "deref"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "vs.core/num-gt"
+leaf fn 20 "vs.core/num-mul"
+leaf fn 21 "vs.core/num-max"
+leaf fn 22 "vs.core/rt-scope-open-mark"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "vs.core/num-double"
+leaf fn 25 "aget"
+leaf fn 26 "aset"
+leaf fn 27 "vs.core/num-inc"
+leaf fn 28 "vs.core/rt-drop-own"
+leaf fn 29 "reset!"
+leaf fn 30 "binary?"
+leaf fn 31 "binary-ubyte"
+leaf fn 32 "vs.core/num-bnot"
+leaf fn 33 "vs.core/num-ubyte"
+inline eve.flat-io/buf
 inline eve.flat-io/buf-bytes
 inline eve.flat.chunk/byte-len
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

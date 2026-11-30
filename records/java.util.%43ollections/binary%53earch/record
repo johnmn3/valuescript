@@ -2,9 +2,9 @@ vs-record 1
 name java.util.Collections/binarySearch
 source src/java/util/Collections.vs
 span sha256:c4f69bd9a3c05ce6d4fa8f3aacecbfa0bff1be8aa6f19b0f5b2a95fb5502620c 457
-order 1007373
-module fn fn.wasm sha256:76af2cc68f2d27513e596729777d64c03ea26b60e59df4c3406889c10159002b 385 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:fe770dbdb26cbab9f81fddb666e403d62994a72c1c83b54038bfcc5da1a25a77 3263 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:be6ada444f929f55abb1b9169a13904c4cd554eb956eafd41c9cc2bfddaf0e2f 510 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:faefdc6e349720d7486bf5a7472228b0780ad2eeb31f91d8d6cedc9feb56d24a 3422 kind=1 arity=67
 leaf fn 0 "java.util.Collections/binarySearch"
 leaf fn.1 0 "map?"
 leaf fn.1 1 "\x02:vs-type"
@@ -36,5 +36,5 @@ leaf fn.1 26 "compare"
 leaf fn.1 27 "fn?"
 leaf fn.1 28 "true?"
 leaf fn.1 29 "false?"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/retire-replaced-path!
 source vendor/eve/src/eve/set.cljc
 span sha256:beaadda73d5d81c6a8f6f8a44482d2ef132816fc751377bf7a8498b481f4d727 1621
-module meta meta.wasm sha256:12babbeac19ae091cd3a3a59c4835226f248f43290be11f8e950ba890f17c6c3 952 kind=0
-module fn fn.wasm sha256:e02ab653b5949140cc718f45bc610ff98563ada07da806b344bf8ed1676c5e99 28630 kind=1 arity=68
+module meta meta.wasm sha256:e32da80644da730e1e435d0f75962ea3919be26936fae4ccc17d32a225296131 1030 kind=0
+module fn fn.wasm sha256:d49c41d883ddc90c3c966b910c60d71543ac01e5c0d5d30a62ec2d358241a541 28633 kind=1 arity=68
 leaf meta 0 "eve.set/retire-replaced-path!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,5 +53,5 @@ inline eve.hamt-util/popcount32
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

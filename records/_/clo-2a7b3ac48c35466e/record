@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2a7b3ac48c35466e
+source src/java/lang/Throwable.vs
+span sha256:85a9c64ca7a9cadd8a53ff5b5cfa80098a9097fd0d92ef3f3fdf5bd970415855 830
+module clo-2a7b3ac48c35466e clo-2a7b3ac48c35466e.wasm sha256:18df5738ac8b90748a063da871e23cface08c26995b1c595cb0dcc82b902b518 449 kind=1 cid=clo-2a7b3ac48c35466e capc=0 argc=1 arity=65
+leaf clo-2a7b3ac48c35466e 0 "\x02:message"
+leaf clo-2a7b3ac48c35466e 1 "get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

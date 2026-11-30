@@ -122,7 +122,60 @@
 ;; int-array, object-array… answer in a CLJS namespace (UP1 finish unit 7: the core's arrays are Java arrays, no vector?),
 ;; where ClojureScript's answer a JS array. MEASURED on bake 14: the suite's core_async_test.cljs (green at BASE) read
 ;; (alength (make-array 2)) as nil, so its RingBuffer's (js-mod (inc head) (alength arr)) threw NullPointerException
-(defn -js-arr? [x] (or (vector? x) (< 0 (vs.core/rt-arr-kind x))))
+;; THE GROWABLE ARRAY (operator, 2026-11-25: "Growable arrays, backed by VS vectors"; objects are backed by VS maps, as
+;; a box's :vs-props is): a JavaScript array is {:vs-type "js.Array" :vs-items (atom <vector>)} — one identity whose
+;; vector push / pop / shift / unshift / splice replace, as a JavaScript array grows in place. The core reads it as its
+;; items (seq, count, reduce, into, vec … through vs.core's " vs-jview" hook, -install-jview! below); the core's own
+;; fixed arrays (make-array, int-array …) stay arrays too, without growth. MEASURED before: borkdude/reagami 562cf3d's
+;; (.push new-children …) on a #js [] threw `Array.prototype.push changes an array's length, which this runtime's arrays
+;; cannot` — its first render stopped after clearing its root
+(defn -js-arr-box? [x] (and (map? x) (= "js.Array" (get x :vs-type)) (contains? x :vs-items)))
+(defn arr-items
+  "the elements of a JavaScript array as a vector (a growable array's current vector; a vector or a fixed array as it is)"
+  [a]
+  (if (-js-arr-box? a) (deref (get a :vs-items)) a))
+(defn arr-reset!
+  "replaces the elements of growable array `a` with vector `v`; a"
+  [a v]
+  (reset! (get a :vs-items) (vec v))
+  a)
+(defn -js-arr? [x] (or (-js-arr-box? x) (vector? x) (< 0 (vs.core/rt-arr-kind x))))
+
+(def -jview-own (atom nil))
+(defn -install-jview!
+  "makes vs.core's collection view read a growable array as its items, ahead of the hook another library set
+   (java.util.AbstractCollection's): each one wraps the hook it found. Again only when the hook is not this one"
+  []
+  (let [cur (vs.core/rt-var-find " vs-jview")]
+    (when (or (nil? (deref -jview-own)) (not (identical? cur (deref -jview-own))))
+      (let [prev cur
+            f (fn [c] (if (-js-arr-box? c) (deref (get c :vs-items)) (if (nil? prev) c (prev c))))]
+        (reset! -jview-own f)
+        (vs.core/rt-var-set! " vs-jview" f))))
+  nil)
+
+;; a JavaScript value prints as CLJS prints it: an array #js [..], an Object #js {..} (its own keys as keywords).
+;; MEASURED before: (pr-str (array-of [1 2])) printed the box, {:vs-type "js.Array", :vs-items #object[...]}
+(def -print-own (atom nil))
+
+(declare js-object? own-keys get-prop)
+
+(defn -install-print!
+  "makes vs.core's printer write a JavaScript array or Object as CLJS does, ahead of the hook another library set
+   (vs.interop's): each one wraps the hook it found. Again only when the hook is not this one"
+  []
+  (vs.core/prog-h-pr-install!)
+  (let [cur (vs.core/rt-var-find " vs-print-object")]
+    (when (or (nil? (deref -print-own)) (not (identical? cur (deref -print-own))))
+      (let [prev cur
+            f (fn [x]
+                (cond (-js-arr-box? x) (str "#js " (pr-str (deref (get x :vs-items))))
+                      (js-object? x) (str "#js " (pr-str (into {} (map (fn [k] [(keyword k) (get-prop x k)]) (own-keys x)))))
+                      (nil? prev) nil
+                      :else (prev x)))]
+        (reset! -print-own f)
+        (vs.core/rt-var-set! " vs-print-object" f))))
+  nil)
 
 (defn error?
   "is `x` an Error in the CLJS sense: an Error box (any Error class) or an ex-info value"
@@ -231,6 +284,14 @@
           (-bound o f)
           (let [w (-lookup c :getters "*")] (if w (w o p) miss)))))))
 
+;; A FUNCTION'S OWN PROPERTIES. In JavaScript a function is an object: reagami keeps a ref's state on the ref function
+;; itself ((aset ref ::is-run true), (aset ref ::data data)). Kept here keyed by the function — as js.WeakMap keeps its
+;; entries, and with its stated limit: not weak (this runtime has no collector that could observe a key's
+;; reachability), so a function's properties live as long as the program. MEASURED before (2026-11-27,
+;; test/vs/reagami_test.vs on CP32's pair, the native front): on-render-refs read [[:mount nil] [:mount nil]
+;; [:unmount nil]] — set-prop! dropped the write to a function as it drops one to a primitive.
+(def ^:private -fn-props (atom {}))
+
 (defn get-prop
   "(.-p o) / (aget o \"p\") / (goog.object/get o \"p\") in a CLJS namespace: an own property of a box, a field of a
    CLJS deftype or a map's :p key (a ^:mutable field's cell read through), then what its class answers (a getter, a
@@ -239,13 +300,14 @@
   [o p]
   (cond
     (nil? o) (throw-type-error! (str "Cannot read properties of null (reading '" p "')"))
-    (and (= p "length") (or (string? o) (-js-arr? o))) (count o)
+    (and (= p "length") (or (string? o) (-js-arr? o))) (count (arr-items o))
     (box? o) (let [m (-props o)]
                (if (contains? m p) (get m p) (-class-read o p nil)))
     (-props-map? o) (let [k (keyword p)]
                (if (-props-has? o k)
                  (cell-get (get o k))
                  (let [v (-class-read o p :vs-cljs-none)] (if (= v :vs-cljs-none) (get o p) v))))
+    (and (fn? o) (contains? (get @-fn-props o) p)) (get (get @-fn-props o) p)
     :else (-class-read o p nil)))
 
 (defn- -class-setter
@@ -270,12 +332,16 @@
                      s (do (s o v) v)
                      :else (throw-type-error! (str "Cannot assign to property '" p "' of " (-describe o)))))
     :else (let [s (-class-setter o p)]
-            (if s (do (s o v) v) v))))                ; a primitive: the write is dropped, as JavaScript drops it
+            (cond s (do (s o v) v)
+                  (fn? o) (do (swap! -fn-props update o assoc p v) v)   ; a function is an object: its own property
+                  :else v))))                ; a primitive: the write is dropped, as JavaScript drops it
 
 (defn delete-prop!
   "(js-delete o p): removes a box's own property; true"
   [o p]
-  (if (box? o) (do (swap! (get o :vs-props) -del-prop p) true) true))
+  (cond (box? o) (do (swap! (get o :vs-props) -del-prop p) true)
+        (fn? o) (do (swap! -fn-props update o dissoc p) true)
+        :else true))
 
 (defn has-prop?
   "(js-in p o): does `o` have property `p` (own, or a getter or method of its class)"
@@ -284,6 +350,7 @@
                      (not (nil? (-lookup (class-of o) :getters p)))
                      (not (nil? (-lookup (class-of o) :methods p))))
         (-props-map? o) (-props-has? o (keyword p))
+        (fn? o) (contains? (get @-fn-props o) p)
         :else false))
 
 (defn own-keys
@@ -291,7 +358,7 @@
   [o]
   (cond (box? o) (-prop-keys o)
         (map? o) (vec (map (fn [k] (if (keyword? k) (name k) (str k))) (keys o)))
-        (-js-arr? o) (vec (map (fn [i] (str i)) (range (count o))))
+        (-js-arr? o) (vec (map (fn [i] (str i)) (range (count (arr-items o)))))
         (string? o) (vec (map (fn [i] (str i)) (range (count o))))
         :else []))
 
@@ -379,7 +446,12 @@
         (call* own args)
         (let [f (find-method o m)]
           (if (nil? f)
-            (throw-type-error! (str (-describe o) "." m " is not a function"))
+            ;; a class of open-ended methods (a page object's: every name is the page's to answer) takes the call
+            ;; through its "*" method, with o, the name and the arguments — the method side of the "*" getter
+            (let [w (-lookup (class-of o) :methods "*")]
+              (if (nil? w)
+                (throw-type-error! (str (-describe o) "." m " is not a function"))
+                (apply w o m args)))
             (apply f o args)))))))
 
 ;; the lowering's call shape: (.m x a b) -> (invoke x "m" a b) — fixed arities for 0-4 arguments, variadic from 5
@@ -420,10 +492,23 @@
                                                        callf))))
 
 ;; ── globals ──────────────────────────────────────────────────────────────────────────────────────────────────────
+(def -global-miss
+  "a host's fn of a global name no shim registered (vs.dom: the page's own global, d3 or confetti), its value; nil: none"
+  (atom nil))
+
+(defn set-global-miss!
+  "makes `f` (a fn of a global name) answer the globals no shim registered; nil removes it"
+  [f]
+  (reset! -global-miss f))
+
+(defn- -missing-global [gname]
+  (let [f (deref -global-miss)]
+    (if (nil? f) (throw-reference-error! (str gname " is not defined")) (f gname))))
+
 (defn global
   "the value of the global `gname`: a registered name, else a dotted name's property of its longest registered prefix
    (goog.events.EventType.POPSTATE is the POPSTATE of the registered goog.events.EventType); one no shim registered is
-   the ReferenceError JavaScript throws"
+   the host's (set-global-miss!: a page's own global), else the ReferenceError JavaScript throws"
   [gname]
   (let [g (deref globals)]
     (if (contains? g gname)
@@ -433,8 +518,8 @@
           (let [base (subs gname 0 i)]
             (if (or (contains? g base) (clojure.string/includes? base "."))
               (get-prop (global base) (subs gname (inc i)))
-              (throw-reference-error! (str base " is not defined"))))
-          (throw-reference-error! (str gname " is not defined")))))))
+              (get-prop (-missing-global base) (subs gname (inc i)))))
+          (-missing-global gname))))))
 
 (defn global? [gname] (contains? (deref globals) gname))
 
@@ -463,13 +548,11 @@
 
 ;; ── arrays ───────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn array-of
-  "a fresh JavaScript array holding the elements of `xs` (any seqable)"
+  "a fresh JavaScript array holding the elements of `xs` (any seqable): growable, backed by their vector"
   [xs]
-  (let [v (vec xs)
-        n (count v)
-        a (js-array-block n)]
-    (loop [i 0] (when (< i n) (aset a i (nth v i)) (recur (inc i))))
-    a))
+  (-install-jview!)
+  (-install-print!)
+  {:vs-type "js.Array" :vs-items (atom (vec (arr-items xs)))})
 
 (defn js-array
   ([] (array-of []))
@@ -487,12 +570,12 @@
 ;; runtime models an Array as (vector?, count, nth). make-array marks its builder a Java Object[] (UP1 finish unit 7: a
 ;; Java array is no vector?), which every Array read here tests for: MEASURED on the b11 builder, the suite's dom_test.cljs
 ;; (.-length (.-attributes btn)) answered nil and its replicant_test.cljs failed 13 (both green at BASE)
-(defn js-array-block [n] (vs.core/rt-arr-kind! (make-array n) 0))
+(defn js-array-block [n] (array-of (vec (repeat n nil))))
 
 (defn -index? [k] (and (number? k) (>= k 0)))
 
 (defn -aget1 [o k]
-  (cond (and (-js-arr? o) (-index? k)) (if (< k (count o)) (nth o k) nil)
+  (cond (and (-js-arr? o) (-index? k)) (let [v (arr-items o)] (if (< k (count v)) (nth v k) nil))
         (and (string? o) (-index? k)) (if (< k (count o)) (subs o k (inc k)) nil)
         (nil? o) (throw-type-error! (str "Cannot read properties of null (reading '" k "')"))
         :else (get-prop o (if (string? k) k (str k)))))
@@ -505,7 +588,11 @@
   ([o k1 k2 k3 k4 & more] (reduce (fn [x k] (-aget1 x k)) (-aget1 (-aget1 (-aget1 (-aget1 o k1) k2) k3) k4) more)))
 
 (defn -aset1 [o k v]
-  (cond (and (-js-arr? o) (-index? k))
+  (cond (and (-js-arr-box? o) (-index? k))   ;; a growable array: past its end it grows, the gap undefined (nil)
+        (do (swap! (get o :vs-items)
+                   (fn [xs] (if (< k (count xs)) (assoc xs k v) (conj (into xs (repeat (- k (count xs)) nil)) v))))
+            v)
+        (and (-js-arr? o) (-index? k))
         (if (< k (count o))
           (do (aset o k v) v)
           (throw-type-error! (str "Cannot grow an array past its length (" (count o) ") on this runtime: index " k)))
@@ -517,7 +604,7 @@
   ([o k1 k2 v] (-aset1 (-aget1 o k1) k2 v))
   ([o k1 k2 k3 v] (-aset1 (-aget1 (-aget1 o k1) k2) k3 v)))
 
-(defn js-alength [o] (if (or (-js-arr? o) (string? o)) (count o) (get-prop o "length")))
+(defn js-alength [o] (if (or (-js-arr? o) (string? o)) (count (arr-items o)) (get-prop o "length")))
 
 ;; ── objects ──────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn -key-name [k] (cond (keyword? k) (name k) (string? k) k :else (str k)))
@@ -555,7 +642,7 @@
     (map? x) (if (string? (get x :vs-type))
                x
                (make-object (vec (map (fn [e] [(-key-name (-to-js-key (key e))) (to-js (val e))]) x))))
-    (or (-js-arr? x) (seq? x) (list? x) (set? x)) (array-of (map (fn [y] (to-js y)) x))
+    (or (-js-arr? x) (seq? x) (list? x) (set? x)) (array-of (map (fn [y] (to-js y)) (arr-items x)))
     (symbol? x) (str x)
     :else x))
 
@@ -570,7 +657,7 @@
      (and (box? x) (= (get x :vs-type) "js.Object"))
      (let [m (-props x)]
        (reduce (fn [acc k] (assoc acc (if kw? (keyword k) k) (to-clj (get m k) kw?))) {} (-prop-keys x)))
-     (-js-arr? x) (vec (map (fn [y] (to-clj y kw?)) x))
+     (-js-arr? x) (vec (map (fn [y] (to-clj y kw?)) (arr-items x)))
      :else x)))
 
 ;; ── JavaScript's conversions ─────────────────────────────────────────────────────────────────────────────────────
@@ -913,3 +1000,6 @@
    is pending (no timer, no host work). A program that uses promises, timers or a host ends with this call."
   []
   (vs.core/task-loop! nil))
+
+;; a JavaScript Object or array prints as #js from the first one made (-install-print!)
+(-install-print!)

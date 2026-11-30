@@ -1,0 +1,18 @@
+vs-record 1
+name clo-581df86ea23e9ab5
+source src/java/util/Random.vs
+span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
+module clo-581df86ea23e9ab5 clo-581df86ea23e9ab5.wasm sha256:fe9fe3035b9a416e48ea3a46c6204fa6e2b14c50edd1688a23568e1b83b9c42d 1221 kind=1 cid=clo-581df86ea23e9ab5 capc=0 argc=2 arity=66
+leaf clo-581df86ea23e9ab5 0 "\x02:vs-type"
+leaf clo-581df86ea23e9ab5 1 "java.lang.IllegalArgumentException"
+leaf clo-581df86ea23e9ab5 2 "\x02:message"
+leaf clo-581df86ea23e9ab5 3 "bound must be positive"
+leaf clo-581df86ea23e9ab5 4 "\x02:cause"
+leaf clo-581df86ea23e9ab5 5 "vs.core/rt-kvmap-own"
+leaf clo-581df86ea23e9ab5 6 "throw-error"
+leaf clo-581df86ea23e9ab5 7 "java.util.Random/-next!"
+leaf clo-581df86ea23e9ab5 8 "values-equal"
+leaf clo-581df86ea23e9ab5 9 "quot"
+leaf clo-581df86ea23e9ab5 10 "mod"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

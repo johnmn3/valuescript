@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/transducify-thread
 source src/vs/macros.vs
 span sha256:11c617af01750c42751c6706d33cc09733e5ec187ecf8b6d76317683ea514e48 587
-module fn fn.wasm sha256:8fc550f4d4c7dd85d2672565023a46e36c22d2e523ae97e2bca8fe3154046560 2375 kind=1
+module fn fn.wasm sha256:bba77d5698b868ec1f8bfb4ec5578d43943c64bc380c32e6863a9525d0c67e8a 2484 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.macros/flush-xfs"
 inline vs.macros/-vec0
 inline vs.macros/arr-push
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

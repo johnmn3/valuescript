@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/drop-root!
 source vendor/eve/src/eve/tally.cljc
 span sha256:e7212bcba551bf58e6090594c0b1570bd5656c7f7cd54c4ae06ee5eb11e6ed13 249
-module meta meta.wasm sha256:128da218fb3865668d7da752c775c279c48547278b305d90947ffdb73724b2df 844 kind=0
-module fn fn.wasm sha256:490bd38e6f196fc82e33d6ff48d4cdddbe75d3eefbb2fcf73b6a14f5d8e80035 9325 kind=1 arity=67
+module meta meta.wasm sha256:2e6e585dc3aa45d49f1c92086228b7ea4f877ad8b651a7693d3c5f405c144dd0 922 kind=0
+module fn fn.wasm sha256:3f4790679660cf9577d345542ef6cbe3b573f27cb6550b55c68bca0108cc6fda 9671 kind=1 arity=67
 leaf meta 0 "eve.tally/drop-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,32 +26,33 @@ leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "eve.tally/forget-placed!"
-leaf fn 7 "number?"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "mmap/u8"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 12 "vs.core/num-int"
-leaf fn 13 "vs.core/num-equals"
-leaf fn 14 "\x02:map"
-leaf fn 15 "\x02:set"
-leaf fn 16 "\x02:vec"
-leaf fn 17 "\x02:list"
-leaf fn 18 "\x02:leaf"
-leaf fn 19 "\x02:varray"
-leaf fn 20 "\x02:frozen"
-leaf fn 21 "vs.core/num-ge"
-leaf fn 22 "vs.core/num-le"
-leaf fn 23 "\x02:deftype"
-leaf fn 24 "\x02:opaque"
-leaf fn 25 "eve.tally/drop-one!"
-leaf fn 26 "vs.core/num-long"
-leaf fn 27 "mmap/i32"
+leaf fn 4 "vs.core/num-ulong"
+leaf fn 5 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "eve.tally/forget-placed!"
+leaf fn 8 "number?"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "mmap/u8"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 13 "vs.core/num-int"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "\x02:map"
+leaf fn 16 "\x02:set"
+leaf fn 17 "\x02:vec"
+leaf fn 18 "\x02:list"
+leaf fn 19 "\x02:leaf"
+leaf fn 20 "\x02:varray"
+leaf fn 21 "\x02:frozen"
+leaf fn 22 "vs.core/num-ge"
+leaf fn 23 "vs.core/num-le"
+leaf fn 24 "\x02:deftype"
+leaf fn 25 "\x02:opaque"
+leaf fn 26 "eve.tally/drop-one!"
+leaf fn 27 "vs.core/num-long"
+leaf fn 28 "mmap/i32"
 inline eve.tally/drop!
 inline eve.tally/live?
 inline eve.tally/root-kind
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-runs
 source src/vs/wasm/backend.vs
 span sha256:c07d3bfabab62f161f1596fff251ace69c66eeb740bd811063c447714fc89b45 834
-module fn fn.wasm sha256:c31cc29a3b6c98957285457808b808ed8cbbd368cbfc7bfcda433fd3a96a1123 2205 kind=1
-module clo-b310a7b53ad9ff79 clo-b310a7b53ad9ff79.wasm sha256:96f81cd6f39aa590609c1ab6e212f10b23e7c2ce44aa7a2722c9942a1d92e706 487 kind=1 cid=clo-b310a7b53ad9ff79 capc=4 argc=1
+module fn fn.wasm sha256:c18cac8fc9af96e923ea24bd0c2a6253b0ec04cb24474c1507185179653a86b4 2993 kind=1
+module clo-b310a7b53ad9ff79 clo-b310a7b53ad9ff79.wasm sha256:e1227de107de46519ec3d957a207a305805c9ca3a9213af2b91cfcb713d3b1eb 538 kind=1 cid=clo-b310a7b53ad9ff79 capc=4 argc=1
 leaf fn 0 "vs.core/rt-scat"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 leaf fn 2 "vs.wasm.backend/gap-mode"
@@ -24,17 +24,25 @@ leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 leaf fn 18 "identity"
 leaf fn 19 "clo-b310a7b53ad9ff79"
-leaf fn 20 "vs.compiler-utils/form-range"
-leaf fn 21 "vs.jit-wasm/w5-str-run-fi"
-leaf fn 22 "vs.compiler-utils/form-conj"
-leaf fn 23 "vs.wasm.backend/callee"
-leaf fn 24 "vs.compiler-utils/dsl-list*"
-leaf fn 25 "vs.compiler-utils/dsl-list2"
-leaf fn 26 "vs.wasm.backend/host-type"
-leaf fn 27 "vs.compiler-utils/pair"
-leaf clo-b310a7b53ad9ff79 0 "vs.wasm.backend/d-host-operand-c"
+leaf fn 20 "vs.kernel-collections/reader_accum_new"
+leaf fn 21 "vs.kernel-collections/reader_accum_push"
+leaf fn 22 "vs.form-runtime/makeList"
+leaf fn 23 "vs.jit-wasm/w5-str-run-fi"
+leaf fn 24 "vs.form-runtime/formCount"
+leaf fn 25 "vs.form-runtime/formNth"
+leaf fn 26 "vs.wasm.backend/callee"
+leaf fn 27 "vs.compiler-utils/dsl-list*"
+leaf fn 28 "vs.core/rt-flist2"
+leaf fn 29 "vs.wasm.backend/host-type"
+leaf clo-b310a7b53ad9ff79 0 "args"
+leaf clo-b310a7b53ad9ff79 1 "vs.jit-wasm/ir-get"
+leaf clo-b310a7b53ad9ff79 2 "vs.wasm.backend/d-host-operand-c"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

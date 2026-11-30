@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/var-symbol
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:877f15c0f6587955094623aa6fbd9e8fb125421deaaf686e5433115e0fdf898f 95
-module meta meta.wasm sha256:ff13a41adc4608df7ed3303ca5a9059d274be2bdfe886b3a444f99c656ae7335 648 kind=0
-module fn fn.wasm sha256:8cceba41d342d54f656346a424b87f998e1571774c46f642a93c5d4055c42901 436 kind=1 arity=65
+module meta meta.wasm sha256:2ab36cd1029220decab66f3f86235ca9a94ced15bcfad98a1ffcdf2ccfbd6741 727 kind=0
+module fn fn.wasm sha256:617fa6fb155ee892495491ae56d741067d24654903ee57155e559ffc038dce51 534 kind=1 arity=65
 leaf meta 0 "eve.thread-host/var-symbol"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf fn 3 "ns-name"
 leaf fn 4 "str"
 leaf fn 5 "\x02:name"
 leaf fn 6 "symbol"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

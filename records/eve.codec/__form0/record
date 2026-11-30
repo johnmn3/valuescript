@@ -1,14 +1,14 @@
 vs-record 1
 name eve.codec/__form0
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
-span sha256:1823445042c70be6763a02efce935cb5a432134beb8fa67cab7656f65eaf290e 1248
+span sha256:c73f873d1aa8d5bac24817932f4313985df3a241bb43b923eb2250e241c21b0a 1313
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
-module meta.1 meta.1.wasm sha256:45147fb9dc76d8fb3d60e0c4ea8d5e56a955ad47403105d0604802b57c1811fe 1563 kind=0
+module meta.1 meta.1.wasm sha256:755672e355d0a79575211892ae40186372d8ac47fb3ac7e7cce7f620f16dc16b 1581 kind=0
 leaf meta.1 0 "eve.codec"
-leaf meta.1 1 "d eve.deftype-proto.data ser eve.deftype-proto.serialize enc eve.encoding"
+leaf meta.1 1 "d eve.deftype-proto.data ser eve.deftype-proto.serialize enc eve.encoding fp eve.fast-proto"
 leaf meta.1 2 "alength locking long-array class byte-array unchecked-long objects into-array persistent! transient double bytes const-bytes object-array unchecked-byte assoc! conj! aget aset int-array unchecked-int unsigned-bit-shift-right const-objects unchecked-inc-int long"
 leaf meta.1 3 "aget eve.host/aget aset eve.host/aset alength eve.host/alength byte-array eve.host/byte-array int-array eve.host/int-array long-array eve.host/long-array object-array eve.host/object-array into-array eve.host/into-array unchecked-byte eve.host/unchecked-byte unchecked-int eve.host/unchecked-int unchecked-long eve.host/unchecked-long unchecked-inc-int eve.host/unchecked-inc-int unsigned-bit-shift-right eve.host/unsigned-bit-shift-right long eve.host/long double eve.host/double class eve.host/class locking eve.host/locking transient eve.host/transient persistent! eve.host/persistent! conj! eve.host/conj! assoc! eve.host/assoc! bytes eve.host/bytes objects eve.host/objects const-bytes eve.host/const-bytes const-objects eve.host/const-objects"
 leaf meta.1 4 ""
 leaf meta.1 5 "vs.core/prog-h-ns-load!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,18 @@
+vs-record 1
+name vs.base.net.bytes/slice-b64
+source src/vs/base/net/bytes.vs
+span sha256:0d43eeb093f430b25d352fd828cf56f11d93f3afafc6f29375422ecc8267ed7c 364
+order 1000000
+module fn fn.wasm sha256:b25b6ab20be72ed2054f506c8c626606d58f83741ac9d63b2c5be969180ca54d 914 kind=1 arity=65
+leaf fn 0 "vs.core/rt-b64-encode"
+leaf fn 1 "vs.base.net.bytes/len"
+leaf fn 2 "identity"
+leaf fn 3 "clo-bc3a9e16d2da45d3"
+leaf fn 4 "range"
+leaf fn 5 "mapv"
+leaf fn 6 "vector?"
+leaf fn 7 "vec"
+leaf fn 8 "count"
+leaf fn 9 "vs.base.net.bytes/join-range"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

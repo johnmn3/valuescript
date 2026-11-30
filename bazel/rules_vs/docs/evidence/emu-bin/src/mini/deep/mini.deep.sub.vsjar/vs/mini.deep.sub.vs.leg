@@ -1,0 +1,1 @@
+{:label "//src/mini/deep:mini.deep.sub" :ns mini.deep.sub :records [] :srcs [["examples/mini/src/mini/deep/sub.vs" "f6779b4418bd000f3d980bc5c0d5ea8f44196498bbbef5693bc1d2de6ce5a679"]] :unit :ns :unit-digest "384310daf668c04c4256bdfccfcf00f45afa24eabc92b5a2d43423188e2cc7e3" :vs/leg-artifact :stub}

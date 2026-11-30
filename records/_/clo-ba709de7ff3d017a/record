@@ -1,0 +1,14 @@
+vs-record 1
+name clo-ba709de7ff3d017a
+source src/java/util/Random.vs
+span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
+module clo-ba709de7ff3d017a clo-ba709de7ff3d017a.wasm sha256:c71e99ad5dc76d69dc923e7e6852a554f59d62384fcd840a02cf33e0cee8a38c 668 kind=1 cid=clo-ba709de7ff3d017a capc=0 argc=2 arity=66
+leaf clo-ba709de7ff3d017a 0 "\x02:vs-type"
+leaf clo-ba709de7ff3d017a 1 "java.lang.UnsupportedOperationException"
+leaf clo-ba709de7ff3d017a 2 "\x02:message"
+leaf clo-ba709de7ff3d017a 3 "Random.nextLong(bound) is not carried"
+leaf clo-ba709de7ff3d017a 4 "\x02:cause"
+leaf clo-ba709de7ff3d017a 5 "vs.core/rt-kvmap-own"
+leaf clo-ba709de7ff3d017a 6 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

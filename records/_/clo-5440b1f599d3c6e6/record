@@ -1,0 +1,8 @@
+vs-record 1
+name clo-5440b1f599d3c6e6
+source src/vs/interop.vs
+span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 1244
+module clo-5440b1f599d3c6e6 clo-5440b1f599d3c6e6.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-5440b1f599d3c6e6 capc=0 argc=2 arity=66
+leaf clo-5440b1f599d3c6e6 0 "values-equal"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

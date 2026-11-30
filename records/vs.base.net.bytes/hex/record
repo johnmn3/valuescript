@@ -1,0 +1,16 @@
+vs-record 1
+name vs.base.net.bytes/hex
+source src/vs/base/net/bytes.vs
+span sha256:f7d1181dd7073ba0374c11ea1804c1a586c049a82b64d912aae396ec5b701b3a 74
+order 1000000
+module fn fn.wasm sha256:fd69f5b07fec033648e69aa789b0199d91d1a4945c465e488aff01e3cdcc23b4 966 kind=1 arity=65
+leaf fn 0 "vs.base.net.bytes/len"
+leaf fn 1 ""
+leaf fn 2 "vs.base.net.bytes/-table"
+leaf fn 3 "vs.core/rt-strleaf"
+leaf fn 4 "vs.base.net.bytes/at"
+leaf fn 5 "nth"
+leaf fn 6 "vs.core/rt-strput"
+leaf fn 7 "vs.core/rt-strleaf-done"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

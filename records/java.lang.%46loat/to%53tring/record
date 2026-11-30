@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Float/toString
 source src/java/lang/Float.vs
 span sha256:448dc2673013603383cb1703c97341c63c049359967d36ce36fa88cb2f1f0423 1132
-order 1007094
-module fn fn.wasm sha256:1f92ff6152e0831f706130f4fd311e68f1149ab9cb9e69ac7f4c79356746201f 6859 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:7b65e70e9fea9dd476165d8a96aba263b5a05395c8f3398f7f08ffe0c14e9028 7005 kind=1 arity=65
 leaf fn 0 "java.lang.Float/round-float"
 leaf fn 1 "NaN?"
 leaf fn 2 "NaN"
@@ -37,4 +37,4 @@ leaf fn 29 "apply"
 leaf fn 30 ".0"
 leaf fn 31 "-"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

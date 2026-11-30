@@ -1,0 +1,24 @@
+vs-record 1
+name java.lang.StrictMath/floorDivExact
+source src/java/lang/StrictMath.vs
+span sha256:c7a8cc57bb16ea9219f7effb2792bcd0ca3a70c2a71bf442b8a15019d7e73d4d 128
+order 1000000
+module fn fn.wasm sha256:2964f6f512f051b8bbc5fc3f3432682152a2a6aabd0e33c022dba04a9f60d0c6 1947 kind=1 arity=66
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/num-integer?"
+leaf fn 2 "less-or-equal"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArithmeticException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "long overflow"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "floorDiv"
+leaf fn 11 "java.lang.StrictMath/-longs!"
+leaf fn 12 "/ by zero"
+leaf fn 13 "quot"
+leaf fn 14 "less-than"
+leaf fn 15 "values-not-equal"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

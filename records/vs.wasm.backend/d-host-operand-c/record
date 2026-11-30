@@ -2,45 +2,47 @@ vs-record 1
 name vs.wasm.backend/d-host-operand-c
 source src/vs/wasm/backend.vs
 span sha256:f6205b7ffdefc564b6ea7fdd89ffe9b8334b4bedb7609b0607a04e470edb6ff8 974
-module fn fn.wasm sha256:a7038dc5621b7839b029e49efd7a45d7fd718c0990671f61329a7e011437ed4f 2800 kind=1
+module fn fn.wasm sha256:f89b76d40e5c6b5b8d6092a418fea0a087a35532c1684b00cb114e547efdbe3c 2763 kind=1
 leaf fn 0 "vs.jit-wasm/w6-string-literal?"
 leaf fn 1 "vs.wasm.backend/d-interned"
 leaf fn 2 "vs.wasm.backend/d-emit-typed"
-leaf fn 3 "vs.compiler-utils/pair-form"
-leaf fn 4 "vs.compiler-utils/pair-mt"
-leaf fn 5 "vs.wasm.backend/host-type"
-leaf fn 6 "lookup-value"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.wasm.backend/host-type-f64"
-leaf fn 9 "vs.compiler-utils/form-nth"
-leaf fn 10 "vs.jit-wasm/boolbox-abi"
-leaf fn 11 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 12 "vs.jit-wasm/boxnil-fi"
-leaf fn 13 "vs.jit-wasm/boxbool-fi"
-leaf fn 14 "vs.compiler-utils/dsl-list1"
-leaf fn 15 "vs.wasm.backend/callee"
-leaf fn 16 "vs.compiler-utils/dsl-list*"
-leaf fn 17 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 18 "vs.jit-wasm/uni-flag"
-leaf fn 19 "vs.wasm.backend/box-num-runtime-form"
-leaf fn 20 "vs.jit-wasm/wh-fi-box-f64"
-leaf fn 21 "vs.wasm.backend/gap-mode"
-leaf fn 22 "deref"
-leaf fn 23 "vs.wasm.backend/gap-why-mode"
-leaf fn 24 "VS_UNI_FRAME"
-leaf fn 25 "System/getenv"
-leaf fn 26 "why"
-leaf fn 27 "reset!"
-leaf fn 28 "UNI-GAP"
-leaf fn 29 "w6-emit-host-operand: a non-offset, non-scalar operand"
-leaf fn 30 "println"
-leaf fn 31 "vs.jit-wasm/emit-gap"
-leaf fn 32 "\x02:dsl-gap"
-leaf fn 33 "vs.core/rt-kvmap-own"
-leaf fn 34 "throw-error"
+leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 4 "vs.wasm.backend/host-type"
+leaf fn 5 "lookup-value"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.wasm.backend/host-type-f64"
+leaf fn 8 "vs.compiler-utils/form-nth"
+leaf fn 9 "vs.jit-wasm/boolbox-abi"
+leaf fn 10 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 11 "vs.jit-wasm/boxnil-fi"
+leaf fn 12 "vs.jit-wasm/boxbool-fi"
+leaf fn 13 "vs.core/rt-flist1"
+leaf fn 14 "vs.wasm.backend/callee"
+leaf fn 15 "vs.compiler-utils/dsl-list*"
+leaf fn 16 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 17 "vs.jit-wasm/uni-flag"
+leaf fn 18 "vs.wasm.backend/box-num-runtime-form"
+leaf fn 19 "vs.jit-wasm/wh-fi-box-f64"
+leaf fn 20 "vs.wasm.backend/gap-mode"
+leaf fn 21 "deref"
+leaf fn 22 "vs.wasm.backend/gap-why-mode"
+leaf fn 23 "VS_UNI_FRAME"
+leaf fn 24 "System/getenv"
+leaf fn 25 "why"
+leaf fn 26 "reset!"
+leaf fn 27 "UNI-GAP"
+leaf fn 28 "w6-emit-host-operand: a non-offset, non-scalar operand"
+leaf fn 29 "println"
+leaf fn 30 "vs.jit-wasm/emit-gap"
+leaf fn 31 "\x02:dsl-gap"
+leaf fn 32 "vs.core/rt-kvmap-own"
+leaf fn 33 "throw-error"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/pair-form
+inline vs.compiler-utils/pair-mt
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

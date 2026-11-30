@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/generic-record?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:34aaff6ecd9603627e5dffe958c1a7326e0f6fd69613d09e9801657598d74516 135
-module meta meta.wasm sha256:0e4a71a09e95911e77f156ad620c4ea5ead0fe109cef32c28405daef4e025697 780 kind=0
-module fn fn.wasm sha256:818b8b0df2b2c3be515d300b0bd2f897c25f2928042ca923417cd833cdbf03a5 2760 kind=1 arity=65
+module meta meta.wasm sha256:245dcb1f9a92b798e23c2cc9e15fd299f53aded5f6f107b718491be5c4d56f1f 858 kind=0
+module fn fn.wasm sha256:4a5dc3ed6549fd93cd72ccb2190413650cd23bfd6bc181ab3b442f4b65e07d14 2882 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/generic-record?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ leaf fn 35 "default"
 leaf fn 36 "rest"
 inline eve.flat.chunk/IGenericRecord--vs-sat?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

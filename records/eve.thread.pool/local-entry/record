@@ -1,0 +1,31 @@
+vs-record 1
+name eve.thread.pool/local-entry
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:6a291b03fdfb03bab96fe0eb187436ab3d4869a02426c71f23348953e9d501d2 131
+module meta meta.wasm sha256:775234828d28a22be28c73e945a67b80f2bbda399ca993b7e829dfd00190803a 839 kind=0
+module fn fn.wasm sha256:73a2e9297d0cb21aa1711fbff03b4ecbee7657c1be4537f380f0f9c56a341509 563 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/local-entry"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01local-entry"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The entry of a local pool's thread: boot {:pool name}."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01boot"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:pool"
+leaf fn 1 "get"
+leaf fn 2 "eve.thread.cell/pools"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "eve.thread.pool/run-local-pump!"
+inline eve.thread.pool/find-pool
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

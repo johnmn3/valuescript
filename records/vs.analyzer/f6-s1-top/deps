@@ -17,6 +17,7 @@ vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
 vs.macros/defn-core
 vs.macros/f6-cap-defn
 vs.macros/f6-descriptor
@@ -25,4 +26,3 @@ vs.macros/f6-on?
 vs.macros/f6-root-lowered?
 vs.macros/f6-site-rf
 vs.macros/or-core
-vs.reader-host/sym

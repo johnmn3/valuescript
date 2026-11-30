@@ -161,11 +161,13 @@
 (def ^:private hex-pairs (atom nil))
 
 (defn sha
-  "the sha256 of the bytes of s, lowercase hex (the kernel's digest, vs.toolchain.sha256's; its 32 bytes written as
-   pairs from a table into one leaf)"
+  "the sha256 of the bytes of s (a binary, hashed in place, or a byte string), lowercase hex (the kernel's digest,
+   vs.toolchain.sha256's; its 32 bytes written as pairs from a table into one leaf; a binary's digest is a binary, read
+   through its 32-byte view)"
   [s]
   (let [t (or @hex-pairs (reset! hex-pairs (mapv hex2 (range 256))))
-        d (vs.core/rt-crypto-sha256 s)]
+        d (vs.core/rt-crypto-sha256 s)
+        d (if (binary? d) (vs.core/rt-bin-str d) d)]
     (let [out (b/leaf 64)]
       (loop [i 0] (when (< i 32) (b/put-str out (* 2 i) (nth t (bit-and (vs.core/rt-str-byte-at d i) 255))) (recur (inc i))))
       out)))

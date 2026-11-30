@@ -1,0 +1,33 @@
+vs-record 1
+name eve.thread.fold/xf-chunk
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:3a36ada5fa49ec0668e646c39199a5a861aafe73218245237acdf637bf026d0f 258
+module meta meta.wasm sha256:0dea77306dd1d6cef3cc5ad1bd68399160f77dfd01386eaa98e6f974ab0da037 970 kind=0
+module fn fn.wasm sha256:cdc42ff5637623095193436f609b8e2cf6a3e34c8a059d665f9ebdeaffe66f0e 596 kind=1 arity=66
+leaf meta 0 "eve.thread.fold/xf-chunk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xf-chunk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "=>>'s chunk where it crosses a heap: the run's transducers written as data ([k arg-ref ...] each, rebuilt here from\x0a   the registry's own constructors) applied to chunk."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01spec"
+leaf meta 12 "\x01chunk"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "comp"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.thread.fold/build-xf"
+leaf fn 3 "make-fn-value"
+leaf fn 4 "map"
+leaf fn 5 "apply"
+leaf fn 6 "into"
+inline eve.thread.fold/into-chunk
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

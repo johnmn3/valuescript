@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog-h-c9-nlim52
+source src/vs/core.vs
+span sha256:4ac758cbcbdb85d87f441f00f695e41fda12ec672cfed131a9b31dfc3af278a4 50
+module value value.wasm sha256:49f546b2dd8d1a4f3d42e5c888865739ba0bd6419adad010938117a5172a3ea7 405 kind=2
+leaf value 0 "vs.core/prog-h-c9-lim52"
+leaf value 1 "lookup-value"
+leaf value 2 "vs.core/num-sub"
+layout none
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

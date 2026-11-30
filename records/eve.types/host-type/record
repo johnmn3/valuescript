@@ -2,8 +2,8 @@ vs-record 1
 name eve.types/host-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:0924ca195d84229cc31ba1dcc2f08b07570ca26fe1fa288a6a5c10e88d4ededf 198
-module meta meta.wasm sha256:93959e67f189f96e2a1a8bc57da23452e69360065a6bb588d83e107d9cb1cb31 815 kind=0
-module fn fn.wasm sha256:3fe403593e395981ca9635cd701cec6ad68d784e1fadb1ae5e602f1bf47b71ac 476 kind=1 arity=68
+module meta meta.wasm sha256:ac76d8c531d7518599e768f19c31784281608bf00db1e6fa9a9a1a96201f0023 893 kind=0
+module fn fn.wasm sha256:24d740cde3c99445e485ba913e1b22bede847d30a39dc3f3e4fd2713ae09aa77 718 kind=1 arity=68
 leaf meta 0 "eve.types/host-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 2 "eve.types/translate-protos"
 leaf fn 3 "eve.deftype-proto.vocab/impls->forms"
 leaf fn 4 "concat"
 leaf fn 5 "seq"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

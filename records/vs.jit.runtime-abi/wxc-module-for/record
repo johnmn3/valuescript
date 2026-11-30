@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wxc-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:364bf4a9cf82c5413ce4cecf056c1f37d319aa3032f22f995a4b23a5f1dcfec1 7488
-module fn fn.wasm sha256:60f51d5b4f081bd3f2fa51f4f7559b6102927e6b04c7bc6d03b74230ecf6bb20 8068 kind=1
+module fn fn.wasm sha256:dde0291348bec3f504f1f9cfa57d7214b8bc171b9fc8fd92bb737d9664cc590a 8064 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -107,4 +107,4 @@ inline vs.jit.runtime-abi/wh-n0
 inline vs.jit.runtime-abi/wh-n1
 inline vs.jit.runtime-abi/wh-n2
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

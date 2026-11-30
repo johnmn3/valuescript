@@ -1,0 +1,18 @@
+vs-record 1
+name java.lang.StrictMath/-cbrt
+source src/java/lang/StrictMath.vs
+span sha256:16dac16fc986e7d2e7d2765f4355a7d2eee3e2dfa3a9a2252ab788625cef5077 1105
+order 1000000
+module fn fn.wasm sha256:38814925525a5e2796acc7a3d0c93196626f971b668b4c8d225ef63bc50b408a 13858 kind=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 "NaN?"
+leaf fn 2 "less-than"
+leaf fn 3 "quot"
+leaf fn 4 "java.lang.StrictMath/-bexp"
+leaf fn 5 "nth"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "java.lang.StrictMath/-pow2"
+leaf fn 8 "java.lang.StrictMath/-nz"
+leaf fn 9 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

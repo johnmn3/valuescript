@@ -1,0 +1,13 @@
+vs-record 1
+name vs.base.thread/thread-warm-pool!
+source src/vs/base/thread.vs
+span sha256:4580e5c576d32ace61749355437ffdae486939858a7595c18eeeb42fac1ec85c 233
+order 1000000
+module fn fn.wasm sha256:d4e5c535b6662e2fca657ab050044ce86d92a2169d76fc9f753f2ee27037e928 526 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:292a2e9815a4fc2bbb729adc46c6fdb92cecc49b73b52c1f7181fdb376283cb9 459 kind=1 arity=65
+leaf fn 0 "clo-002a8b73b7a5491d"
+leaf fn 1 "delay*"
+leaf fn 2 "force"
+leaf fn.1 0 "vs.base.thread/thread-warm-pool!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

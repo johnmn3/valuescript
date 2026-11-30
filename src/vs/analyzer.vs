@@ -41,7 +41,7 @@
 ;; nor under any post-Branch-A generation — a chain from main's tree died at gen-2 on every analyzer window
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message)
+(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -164,6 +164,17 @@
         (cljs-js-symbol (str sNs "." nm) scope ns opts)              ;; Math/PI: an implicit js/ (CLJS INTEROP)
       (and sNs (cljs-lowering? ns) (cljs-goog-global? sNs nm))
         (cljs-js-symbol (substring-from nm 7) scope ns opts)          ;; goog/global.XMLHttpRequest: js/XMLHttpRequest
+      ;; local.a.b — ClojureScript's dotted read off a local: (vs.cljs/get-prop (vs.cljs/get-prop local "a") "b"), the
+      ;; reads (.-a local) makes; a dotted name whose head is no local (a class, goog.x) is left to the arms below.
+      ;; MEASURED before: borkdude/reagami 562cf3d's (.apply parent.replaceChildren parent …) refused, `Unable to
+      ;; resolve symbol: parent.replaceChildren in this context`
+      (and (not sNs) (cljs-lowering? ns) (cljs-local-dotted? nm scope))
+        (let [segs (cljs-dots nm)]
+          (vs-analyze (loop [i 1 acc (vs.reader-host/sym (nth segs 0) nil)]
+                        (if (< i (count segs))
+                          (recur (+ i 1) (make-list (accumulator-3 (cljs-sym "get-prop") acc (nth segs i))))
+                          acc))
+                      scope ns opts))
 
       ;; a CORE DYNAMIC VAR (UP1 A5): the binding in force, else its root (core-dyn-read-form) — unless the namespace
       ;; defines the name itself (the REPL's session settings, vs.repl.eval own-names; a program's own def)
@@ -1010,9 +1021,9 @@
                  (if (reader-symbol? b) o (reader-accum-push (reader-accum-push o b) g))
                  (reader-accum-push (reader-accum-push lb g) g)
                  (reader-accum-push (reader-accum-push inner b) g)))
-        (make-list (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector outer)
+        (make-list (accumulator-3 (reader-symbol "let") (make-vector outer)
           (make-list (accumulator-3 (vs.reader-host/sym "loop*" nil) (make-vector lb)
-            (make-list (mx-acc-onto (accumulator-2 (vs.reader-host/sym "let" nil) (make-vector inner)) form 2 (form-count form)))))))))))
+            (make-list (mx-acc-onto (accumulator-2 (reader-symbol "let") (make-vector inner)) form 2 (form-count form)))))))))))
 
 (defn vs-loop* [form scope nsc opts]
   (vs-loop form scope nsc opts))
@@ -1604,8 +1615,8 @@
         ;; stays pending (THE DEFERRED EMIT), and a macro's callers are the compiler, never such a site. MEASURED (dev image
         ;; 9b9a2273, U2.5): without the read every later (apply (deref (var m)) …) trapped `text=user/m`; with it, `(inc 1)`.
         ;; The var last, Clojure's defmacro value (`#'user/m4`, MEASURED: the read before it still reaches the def)
-        r (vs-analyze (make-list (accumulator-4 (vs.reader-host/sym "do" nil) (mx-defmacro! form ns) (form-nth form 1)
-                                                (make-list (accumulator-2 (vs.reader-host/sym "var" nil) (form-nth form 1)))))
+        r (vs-analyze (make-list (accumulator-4 (reader-symbol "do") (mx-defmacro! form ns) (form-nth form 1)
+                                                (make-list (accumulator-2 (reader-symbol "var") (form-nth form 1)))))
                       scope ns opts)]
     (reset! def-meta-kind pk)
     (reset! def-meta-form pf)
@@ -4197,7 +4208,7 @@
                  (not (iife-ret-hint? ps))
                  (iife-args-clear? form ps)
                  (iife-body-clear? fh))
-          (make-list (mx-acc-onto (reader-accum-push (reader-accum-push (reader-accum-new) (vs.reader-host/sym "let" nil))
+          (make-list (mx-acc-onto (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "let"))
                                                      (iife-bindings form ps n))
                                   fh 2 (form-count fh)))
           nil))
@@ -4257,7 +4268,7 @@
         (and (= uname "doseq") (>= n 3) (form-vector? (form-nth form 1)) (= (form-count (form-nth form 1)) 2)
              (ls-lines-arg? (form-nth (form-nth form 1) 1) scope ns) (ls-core-name? "doseq" scope ns))
         (make-list (accumulator-3 (vs.reader-host/sym "run!" "clojure.core")
-                                  (make-list (mx-acc-onto (accumulator-2 (vs.reader-host/sym "fn" nil)
+                                  (make-list (mx-acc-onto (accumulator-2 (reader-symbol "fn")
                                                                          (make-vector (accumulator-1 (form-nth (form-nth form 1) 0))))
                                                           form 2 n))
                                   (ls-source (form-nth (form-nth form 1) 1))))
@@ -4384,7 +4395,15 @@
       ;; auto-explain QUOTES its argument (vs.macros/expand-auto-explain prints the canonical form of the form AS WRITTEN):
       ;; no walk may rewrite it first. MEASURED (lane D3, CP17 and probe pair 3a8527fe alike): F6 C9 entered it and
       ;; (auto-explain (reduce + 0 (map inc [1 2 3]))) answered C9's (let [i--vs-c9 0 …] (vs.core/prog-h-c9-site …))
-      (= nm "auto-explain")))
+      (= nm "auto-explain")
+      ;; THE THREADING MACROS' STEPS ARE NO CALLS (perf-B 2026-11-26): an x>> / x> / =>> / => / -> / some-> / some->> / cond-> /
+      ;; cond->> / as-> / doto step is a form the macro threads a value INTO, so a hook walking it as written reads a
+      ;; (reduce + 0) step as a call: F6's C9 walk rewrote it as a reduce over the collection 0 — MEASURED, CP26 7c781f15 and
+      ;; b3445dd7 alike: (x>> (range 10) (map inc) (filter even?) (reduce + 0)) threw "Don't know how to create ISeq from:
+      ;; number" (30 under VS_F5=0 or VS_F6=0). `->>` is not here: F1, F5 and F6 read it as its thread-last expansion, and
+      ;; F1 reads an x>> chain so too (f1-xthread-form?) before this list is asked
+      (= nm "x>>") (= nm "x>") (= nm "=>>") (= nm "=>") (= nm "->") (= nm "some->") (= nm "some->>")
+      (= nm "cond->") (= nm "cond->>") (= nm "as->") (= nm "doto")))
 ;; does the form hold a `->>` or `->` call outside a quoted / no-fuse form
 (defn auto-walk-has? [form]
   (if (form-list? form)
@@ -4664,7 +4683,7 @@
 ;; outside it. It reads any reducer over a local transient (no program's wording), and it is how the direct fold walk's
 ;; arm A proves a chunk fn pure (f6-direct-a-site -> rd-f1-site -> f1-site's step gate); without it every such site is
 ;; refused. It arrived with the row fold's pair (PAIR13-ROWF1); the row fold is deleted, this rule is not its.
-(declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts f1-step-kind f1-step-pure? f1-thread-form? f1-thread-last-expand)
+(declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts f1-step-kind f1-step-pure? f1-thread-form? f1-thread-last-expand par-wide)
 (defn f1-tl-mut-name [nm]
   (cond (= nm "assoc!") "assoc" (= nm "conj!") "conj" (= nm "dissoc!") "dissoc" (= nm "disj!") "disj" :else nil))
 ;; x with every (assoc!|conj!|dissoc!|disj! ACC …) of clojure.core's, ACC the bare symbol named acc, spelled as its
@@ -4752,6 +4771,25 @@
                  (f1-tl-rf (form-nth x 2) locals ns))
         (f1-purity x locals ns))
     :else (f1-purity x locals ns)))
+;; PAR-HOFDATA (grok/par-fused-reduce, box 2026-11-24): the first argument index a consumer never calls
+(defn f1-hof-data-from [nm n]
+  (cond
+    (or (= nm "map") (= nm "mapv") (= nm "filter") (= nm "filterv") (= nm "remove") (= nm "keep") (= nm "mapcat")
+        (= nm "map-indexed") (= nm "keep-indexed") (= nm "reduce") (= nm "reduce-kv") (= nm "some") (= nm "every?")
+        (= nm "not-any?") (= nm "not-every?") (= nm "sort-by") (= nm "group-by") (= nm "partition-by")
+        (= nm "take-while") (= nm "drop-while") (= nm "run!") (= nm "apply")) 2
+    (= nm "transduce") 3
+    (or (= nm "into") (= nm "sequence") (= nm "sort")) (- n 1)
+    :else n))
+(defn f1-hof-kids-purity [f nm locals ns]
+  (let [n (form-count f)
+        d (f1-hof-data-from nm n)]
+    (loop [i 1 v "pure"]
+      (if (< i n)
+        (let [x (form-nth f i)
+              v2 (f1-join v (if (< i d) (f1-arg-purity x locals ns) (f1-purity x locals ns)))]
+          (if (= v2 "impure") "impure" (recur (+ i 1) v2)))
+        v))))
 (defn f1-call-purity [f h locals ns]
   (let [nm (reader-symbol-name h)
         sn (reader-symbol-ns h)]
@@ -4773,8 +4811,14 @@
         (let [q (f1-qname h ns)
               v (f1-qverdict q)]
           (if (= v "pure")
-            (f1-kids-purity f 1 locals ns (if (nil? q) false
-                                              (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false)))
+            ;; PAR-HOFDATA's widened judging is PAR-local: it applies only while par-site? holds
+            ;; par-wide (below). Every other purity consumer — F1's fusion gates, F6's gates, the
+            ;; transient-local fold — gets the pre-HOFDATA call verbatim, so the default path's
+            ;; verdicts are the tip's own (the widening fused fold-chunk on the default path:
+            ;; vanilla fold 34 ms -> 1,541 ms at v500k, perf-eval EVAL.md).
+            (if (if (deref par-wide) (if (nil? q) false (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false)) false)
+              (f1-hof-kids-purity f (substring-from q 13) locals ns)
+              (f1-kids-purity f 1 locals ns (if (nil? q) false (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false))))
             v)))))
 ;; f in value position: "pure" | "impure" | "unknown". A symbol read is pure (a fn read is not a call of it).
 (defn f1-purity [f locals ns]
@@ -4911,6 +4955,31 @@
   (if (if (form-list? f) (> (form-count f) 1) false)
     (f1-core-head? (form-nth f 0) "->>" locals ns)
     false))
+;; PROFILE B READ AS PROFILE A (perf-B 2026-11-26): an (x>> X step…) — injest's fused threading, which vs.macros expands to
+;; (sequence (comp …)) runs (Profile B, the rewrite of the source) — has the value of its thread-last expansion: x>>
+;; changes how a chain runs, never what it answers. So F1 reads it as it reads ->> (f1-thread-last-expand) and claims the
+;; expansion when its top is a site: the chain then runs as F1's fused loop, the canonical form both profiles reach. Only
+;; an x>> the builtin names (no local, def, user macro or refer of another x>>), and only when every step is a list, a
+;; symbol or a keyword — a bare int or string step is injest.path's path lookup, which the plain thread-last spelling
+;; does not mean. A chain whose expansion's top is no site stays as written: Profile B's own fused shape.
+(defn f1-xthread-form? [f locals ns]
+  (if (if (form-list? f) (> (form-count f) 1) false)
+    (let [h (form-nth f 0)]
+      (if (if (reader-symbol? h) (if (= (reader-symbol-name h) "x>>") (nil? (reader-symbol-ns h)) false) false)
+        (and (not (f1-local? locals "x>>"))
+             (not (vs.analyzer-scope/nsc-defs-has? ns "x>>"))
+             (let [r (vs.analyzer-scope/nsc-resolve-refer ns "x>>")]
+               (or (nil? r) (= r "injest.core/x>>") (= r "injest.path/x>>")))
+             (nil? (mx-macro-for-head h ns))
+             (let [n (form-count f)]
+               (loop [i 2]
+                 (if (< i n)
+                   (let [st (form-nth f i)]
+                     (if (or (form-list? st) (reader-symbol? st) (reader-keyword? st)) (recur (+ i 1)) false))
+                   true))))
+        false))
+    false))
+(defn f1-any-thread-form? [f locals ns] (or (f1-thread-form? f locals ns) (f1-xthread-form? f locals ns)))
 ;; does the form hold a (reduce …) / (transduce …) call outside a quoted / no-fuse form — the cheap test; the walk
 ;; decides. A ->>-headed form is tested as its thread-last expansion (the threaded shape, U2.2 HOOK): the
 ;; expansion holds every subform of the chain, so a site in a step or in the seed is found the same way.
@@ -4919,9 +4988,12 @@
     (let [n (form-count form)
           h (if (> n 0) (form-nth form 0) nil)
           hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) nil)]
-      (if (if (= hn "->>") (> n 1) false)
+      (if (if (or (= hn "->>") (= hn "x>>")) (> n 1) false)
         (f1-has? (f1-thread-last-expand form))
-        (if (if (nil? hn) false (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false))
+        (if (if (nil? hn) false (or (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false)
+                                    (if (= n 3) (or (= hn "reduce") (= hn "into") (= hn "some")) false)   ;; f1-reduce2 · f1-into2 · f1-sink
+                                    (if (= n 2) (or (= hn "count") (= hn "first")) false)       ;; f1-sink
+                                    (if (= n 4) (= hn "transduce") false)))    ;; THE THREE-ARITY TRANSDUCE (f1-reduce2)
           true
           (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false))
             false
@@ -5000,6 +5072,23 @@
         nm
         nil))
     nil))
+;; THE STOP STEP (perf-B 2026-11-27): F1's own reading of a step — f1-step-kind's four, and clojure.core's take-while, whose
+;; element either goes on or ends the loop with the accumulator (the predicate runs on the first failing element and no
+;; element after it, Clojure's order). F1 only: C9 / F5 / the apar stage keep f1-step-kind (an order-dependent stop is no
+;; stage of a split chain)
+(defn f1-step-kind-x [c len locals ns]
+  (let [k (f1-step-kind c len locals ns)]
+    (if (nil? k)
+      (if (if (form-list? c) (= (form-count c) len) false)
+        (let [h (form-nth c 0)
+              nm (if (reader-symbol? h) (reader-symbol-name h) "")]
+          ;; THE COUNTED STEPS: take / take-nth (the slot holds n, bound once like any fn form) and map-indexed (f of
+          ;; the index and the element) — each carries a counter through the loop (macros.vs -f1-st)
+          (if (or (= nm "take-while") (= nm "take") (= nm "take-nth") (= nm "map-indexed") (= nm "mapcat"))
+            (if (f1-core-head? h nm locals ns) nm nil)
+            nil))
+        nil)
+      k)))
 (defn f1-step-pure? [g locals ns]
   (if (f1-fn-literal? g locals ns)
     (= (f1-purity g locals ns) "pure")
@@ -5012,13 +5101,13 @@
 ;; map / filter / remove / keep, or (comp step…) of them, every head clojure.core's — else nil (the transduce arm's own
 ;; reading of its XF)
 (defn f1-xf-steps [xf locals ns]
-  (let [one (f1-step-kind xf 2 locals ns)]
+  (let [one (f1-step-kind-x xf 2 locals ns)]
     (if (nil? one)
       (if (if (form-list? xf) (if (> (form-count xf) 1) (f1-core-head? (form-nth xf 0) "comp" locals ns) false) false)
         (let [nx (form-count xf)]
           (loop [i 1 ks (reader-accum-new) gs (reader-accum-new)]
             (if (< i nx)
-              (let [kd (f1-step-kind (form-nth xf i) 2 locals ns)]
+              (let [kd (f1-step-kind-x (form-nth xf i) 2 locals ns)]
                 (if (nil? kd)
                   nil
                   (recur (+ i 1) (reader-accum-push ks kd) (reader-accum-push gs (form-nth (form-nth xf i) 1)))))
@@ -5121,7 +5210,22 @@
           acc)))
     nil))
 ;; a site: [mode F INIT kinds fns X] (kinds / fns in the order an element meets them), else nil
-(defn f1-site [f locals ns]
+;; THE REDUCING FN THAT NEVER ANSWERS REDUCED (perf-B 2026-11-26): F, when it is clojure.core's + * - max min bit-and bit-or
+;; bit-xor (THE SYMBOL CHECK: no local, def, refer or user macro of the name), is handed to the emitter qualified,
+;; clojure.core/<name> — vs.macros' site then recurs on (F acc v) with no (reduced? …) test after it (none of these ever
+;; answers a reduced), so the accumulator is a number the emitter keeps unboxed when the chain's values are. MEASURED
+;; before (pair 68f58fd1, VS_F6=0, n = 100,000): the site of (reduce + 0 (map m (filter even? (map sq (range n))))) 1.92
+;; allocations and ~1,190 ns an element, num-add / box-i32 / reduced? in its loop; the plain loop 0 and 13 ns
+(defn f1-nored-f [F locals ns]
+  (if (reader-symbol? F)
+    (let [nm (reader-symbol-name F)]
+      (if (if (or (= nm "+") (= nm "*") (= nm "-") (= nm "max") (= nm "min") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor"))
+            (f1-core-head? F nm locals ns)
+            false)
+        (vs.reader-host/sym nm "clojure.core")
+        F))
+    F))
+(defn f1-site0 [f locals ns]
   (let [n (form-count f)
         h (form-nth f 0)
         hn (if (reader-symbol? h) (reader-symbol-name h) "")]
@@ -5148,10 +5252,10 @@
                       ks (reader-accum-new)
                       gs (reader-accum-new)
                       m 0]
-                 (let [c (if (f1-thread-form? c locals ns)
+                 (let [c (if (f1-any-thread-form? c locals ns)
                            (f1-thread-last-expand c)
                            c)
-                       kd (f1-step-kind c 3 locals ns)]
+                       kd (f1-step-kind-x c 3 locals ns)]
                    (if (nil? kd)
                      (make-vector (accumulator-4 (make-vector ks)
                                                  (make-vector gs) c m))
@@ -5163,12 +5267,15 @@
           nil
           (let [bad (loop [i 0]
                       (if (< i m)
-                        (if (f1-step-pure? (form-nth gs i) locals ns)
+                        ;; take / take-nth's slot holds n, a value evaluated once in Clojure's order (the site binds it), not
+                        ;; a step fn: no purity test (MEASURED, pair 1f7d9f0c: every take / take-nth site refused, (take 50) too)
+                        (if (or (= (form-nth (form-nth ch 0) i) "take") (= (form-nth (form-nth ch 0) i) "take-nth")
+                                (f1-step-pure? (form-nth gs i) locals ns))
                           (recur (+ i 1))
                           i)
                         nil))]
             (if (nil? bad)
-              (make-vector (accumulator-6 "reduce" (form-nth f 1) (form-nth f 2)
+              (make-vector (accumulator-6 "reduce" (f1-nored-f (form-nth f 1) locals ns) (form-nth f 2)
                                           (f1-rev (form-nth ch 0)) (f1-rev gs)
                                           (form-nth ch 2)))
               (do
@@ -5176,7 +5283,7 @@
                 nil)))))
       (if (= n 5) (f1-core-head? h "transduce" locals ns) false)
       (let [xf (form-nth f 1)
-            one (f1-step-kind xf 2 locals ns)
+            one (f1-step-kind-x xf 2 locals ns)
             xs (if (nil? one)
                  (if (if (form-list? xf)
                        (if (> (form-count xf) 1)
@@ -5188,7 +5295,7 @@
                             ks (reader-accum-new)
                             gs (reader-accum-new)]
                        (if (< i nx)
-                         (let [kd (f1-step-kind (form-nth xf i) 2 locals ns)]
+                         (let [kd (f1-step-kind-x (form-nth xf i) 2 locals ns)]
                            (if (nil? kd)
                              (do
                                (f1-why-step-off! (form-nth xf i) locals ns)
@@ -5206,10 +5313,57 @@
           (do
             (f1-why-xs-off! xf locals ns)
             nil)
-          (make-vector (accumulator-6 "transduce" (form-nth f 2) (form-nth f 3)
+          (make-vector (accumulator-6 "transduce" (f1-nored-f (form-nth f 2) locals ns) (form-nth f 3)
                                       (form-nth xs 0) (form-nth xs 1)
                                       (form-nth f 4)))))
       :else nil)))
+;; THE PLAIN SOURCE GATE (perf-B 2026-11-27): a site whose chain holds a stop or counted step (take-while, take, take-nth,
+;; map-indexed — the kinds F1 reads beyond f1-step-kind's four) is taken only over a plain source, written as a symbol, a
+;; vector literal, (range …) or (vec …): over a deep lazy chain the fused loop's seq walk (arm 3: first / next) priced above
+;; core's reduce of the same chain. MEASURED (pair 3d8fd691, museum c07 keep_mapcat_remove, (->> xs (keep …) (mapcat …)
+;; (remove …) (map …) dedupe (take-while …) (reduce + 0)), n = 100,000): 13,891,343 allocations F1 on, 5,194,234 F1 off
+;; (pair 12, without the stop step: 5,194,231); over (range n) the stop step took the same reduce 32,062 → 14.8 ns an element
+(declare f1-first-mark?)
+(defn f1-plain-source? [x locals ns]
+  (cond
+    (reader-symbol? x) true
+    (form-vector? x) true
+    (form-list? x) (if (> (form-count x) 0) (or (f1-core-head? (form-nth x 0) "range" locals ns) (f1-core-head? (form-nth x 0) "vec" locals ns)) false)
+    :else false))
+(defn f1-new-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed") (= k "mapcat")))
+;; THE INNER WALK (perf-B 2026-11-27): a mapcat step runs an inner loop over (seq (f x)) whose exit hands its accumulator back
+;; to the outer recur, so nothing inside it may end the reduction early: taken only with a never-reduced core F (+ * - max
+;; min bit-*), no stop or counted step, and not the two-arity reduce (its flag would cross the inner loop). MEASURED before
+;; (pair 80a80af6, pb/fuse/mc.vs, n = 100,000): (reduce + 0 (map f (mapcat (fn [x] [x (inc x)]) (range n)))) 75,814 ns and
+;; 80.9 allocations an input element; (->> (range n) (mapcat g) (filter even?) (reduce + 0)) 81,134 / 74.6
+(defn f1-mapcat-ok? [site]
+  (let [ks (form-nth site 3)
+        F (form-nth site 1)
+        nored (if (reader-symbol? F)
+                (if (= (reader-symbol-ns F) "clojure.core")
+                  (let [nm (reader-symbol-name F)]
+                    (or (= nm "+") (= nm "*") (= nm "-") (= nm "max") (= nm "min") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor")))
+                  false)
+                false)
+        stops (loop [i 0] (if (< i (form-count ks))
+                            (let [k (form-nth ks i)] (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")) true (recur (+ i 1))))
+                            false))]
+    (if nored (if stops false (not (f1-first-mark? (form-nth site 2)))) false)))
+(defn f1-site [f locals ns]
+  (let [site (f1-site0 f locals ns)]
+    (if (nil? site)
+      nil
+      (if (if (form-vector? site) (if (>= (form-count site) 6) (or (= (form-nth site 0) "reduce") (= (form-nth site 0) "transduce")) false) false)
+        (let [ks (form-nth site 3)
+              nk (loop [i 0] (if (< i (form-count ks)) (if (f1-new-kind? (form-nth ks i)) true (recur (+ i 1))) false))]
+          (if (if nk (not (f1-plain-source? (form-nth site 5) locals ns)) false)
+            nil
+            (if (if (loop [i 0] (if (< i (form-count ks)) (if (= (form-nth ks i) "mapcat") true (recur (+ i 1))) false))
+                  (not (f1-mapcat-ok? site))
+                  false)
+              nil
+              site)))
+        site))))
 (declare f1-walk)
 ;; the locals f's children see: every name a binding form of f binds (over-approximated — see THE SYMBOL CHECK)
 (defn f1-form-locals [f locals]
@@ -5441,7 +5595,7 @@
                                  (f1-acc-from seen 0 (form-count seen)) capname)))
           (let [cur (deref f1-helpers)
                 a (if (nil? cur)
-                    (reader-accum-push (reader-accum-new) (vs.reader-host/sym "do" nil))
+                    (reader-accum-push (reader-accum-new) (reader-symbol "do"))
                     (f1-acc-from cur 0 (form-count cur)))]
             (reset! f1-helpers (make-list (reader-accum-push a (vs.macros/f6-cap-defn rf)))))
           nil))))
@@ -5527,11 +5681,11 @@
           (let [xf (vs.macros/f6-xf-spell (form-nth spec 3) (form-nth spec 4))]
             (if (or (nil? xf) (= xf "refuse"))
               nil
-              (let [c (vs.reader-host/sym "c--vs-u" nil)
+              (let [c (reader-symbol "c--vs-u")
                     step (if (= xf "none")
                            c
                            (f6u-l3 (vs.reader-host/sym "sequence" "clojure.core") xf c))
-                    slice-fn (f6u-l3 (vs.reader-host/sym "fn" nil)
+                    slice-fn (f6u-l3 (reader-symbol "fn")
                                      (make-vector (accumulator-1 c))
                                      (f6u-l2 (vs.reader-host/sym "persistent!" "clojure.core")
                                              (f6u-l4 (vs.reader-host/sym "reduce" "clojure.core")
@@ -5544,14 +5698,41 @@
                                 hint slice-fn
                                 (f6u-l3 (vs.reader-host/sym "prog-h-fold-slices-of" "vs.core") nil x)
                                 (form-nth init 1)
-                                (f6u-l3 (vs.reader-host/sym "fn" nil)
+                                (f6u-l3 (reader-symbol "fn")
                                         (make-vector (reader-accum-new))
                                         (f6u-l2 (vs.reader-host/sym "persistent!" "clojure.core") orig))))))))))))
 
+;; THE CAPTURE THAT BOXES (perf-B 2026-11-27): does the form g mention a name the site's locals bind (over-approximated: a
+;; shadowing binder inside g counts too, which only costs arm 1)
+(defn f1-mentions-local? [g locals]
+  (cond
+    (reader-symbol? g) (if (nil? (reader-symbol-ns g)) (f1-local? locals (reader-symbol-name g)) false)
+    (or (form-list? g) (form-vector? g))
+    (let [n (form-count g)] (loop [i 0] (if (< i n) (if (f1-mentions-local? (form-nth g i) locals) true (recur (+ i 1))) false)))
+    :else false))
+;; is any of the site's fns (F first, then the steps) a fn literal that closes over a local. Arm 1's call hands every
+;; non-direct fn to its helper as a VALUE, so such a literal becomes a closure over that local — and a local any closure
+;; captures is held boxed in the whole frame, the inlined arms' loops included. MEASURED (pair 5ff228c9, pb/fuse/kl.vs, kl4.vs,
+;; n = 100,000): (defn kd [n k] (->> (range n) (map #(mod (* % k) 1000003)) (reduce + 0))) 2,020–2,860 ns and 4.16–4.77
+;; allocations an element; the same site with k bound where nothing captures it 15.3 / 0; with 7 in place of k 17.3 / 0
+(defn f1-fns-capture? [f fns locals]
+  (let [lit? (fn [g] (if (form-list? g)
+                       (if (> (form-count g) 0)
+                         (let [h (form-nth g 0)]
+                           (if (reader-symbol? h)
+                             (if (nil? (reader-symbol-ns h)) (or (= (reader-symbol-name h) "fn") (= (reader-symbol-name h) "fn*")) false)
+                             false))
+                         false)
+                       false))
+        cap? (fn [g] (if (lit? g) (f1-mentions-local? g locals) false))
+        n (form-count fns)]
+    (if (cap? f) true (loop [i 0] (if (< i n) (if (cap? (form-nth fns i)) true (recur (+ i 1))) false)))))
+(declare f1-first-mark?)
 (defn f1-emit [site locals ns top orig]
-  (let [mode (form-nth site 0)
+  (let [two (f1-first-mark? (form-nth site 2))   ;; THE FIRST-ELEMENT FLAG (f1-reduce2): mode reduce2, the literal 0 seed
+        mode (if two "reduce2" (form-nth site 0))
         f (f1-walk-or (form-nth site 1) locals ns top)
-        init (f1-walk-or (form-nth site 2) locals ns top)
+        init (if two 0 (f1-walk-or (form-nth site 2) locals ns top))
         fns0 (form-nth site 4)
         nf (form-count fns0)
         fns (make-vector (loop [i 0 a (reader-accum-new)] (if (< i nf) (recur (+ i 1) (reader-accum-push a (f1-walk-or (form-nth fns0 i) locals ns top))) a)))
@@ -5570,7 +5751,11 @@
         _ (reset! f1-sites k)
         ;; arm 1 only where the seed can be a LineRange: a symbol or a call, not a literal (PLAN §2.C F1); and only in a
         ;; top-level def, whose name with k (numbered per top-level form) names the helper the same in every compile
-        helper (if (nil? top)
+        helper (if (or two (nil? top) (f1-fns-capture? f fns locals)   ;; THE CAPTURE THAT BOXES: no arm 1
+                       (let [ks (form-nth site 3)]
+                         (loop [i 0] (if (< i (form-count ks))
+                                       (let [k (form-nth ks i)] (if (or (= k "take") (= k "take-nth") (= k "map-indexed") (= k "take-while") (= k "mapcat")) true (recur (+ i 1))))
+                                       false))))
                  false
                  (if (or (reader-symbol? x) (form-list? x)) (vs.reader-host/sym (str top "__line-fold" k) nil) false))
         spec (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
@@ -5579,7 +5764,14 @@
         ;; in play (the helper's LineRange door is F1's own shape for that site). On
         ;; acceptance the capture defn is minted through the f1-helpers channel and the
         ;; fused form is identity-wrapped against the original site form, S1's discipline.
-        fused (if (and (vs.macros/f6-on?) (not (reader-symbol? helper)))
+        ;; a stop or counted step: no F6 offer, no arm 1 (the helper's walk carries no state)
+        tw (let [ks (form-nth site 3)]
+             (loop [i 0]
+               (if (< i (form-count ks))
+                 (let [k (form-nth ks i)]
+                   (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed") (= k "mapcat")) true (recur (+ i 1))))
+                 false)))
+        fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper)))
                 (let [u (f6-route-u spec locals ns orig)]
                   (if (nil? u)
                     (vs.macros/f6-produce spec
@@ -5602,7 +5794,7 @@
     (if (form-list? hdef)
       (let [cur (deref f1-helpers)
             a (if (nil? cur)
-                (reader-accum-push (reader-accum-new) (vs.reader-host/sym "do" nil))
+                (reader-accum-push (reader-accum-new) (reader-symbol "do"))
                 (f1-acc-from cur 0 (form-count cur)))]
         (reset! f1-helpers (make-list (reader-accum-push a hdef))))
       nil)
@@ -5610,6 +5802,350 @@
 ;; f walked: the rewritten form, nil when nothing in it changed. Not entered: a quoted / no-fuse / ns form
 ;; (auto-walk-skip-head?), a comment, a call of a user macro (it receives its arguments as data, so a rewritten site
 ;; would change what it reads) and is / are / assert (they print their form on failure).
+;; THE TWO-ARITY REDUCE (perf-B 2026-11-26): (reduce F CHAIN) — no init — over a chain F1 reads (map / filter / remove / keep
+;; steps, a ->> or an x>> of them) is Clojure's reduce of the chain's seq: F of nothing when it is empty, its first element
+;; when it holds one, else F folded from the first element. Read as the three-arity site over a fresh seed u:
+;;   (let [f F u (vs.core/rt-accnew)]
+;;     (let [r (reduce (fn [a x] (if (clojure.core/identical? a u) x (f a x))) u CHAIN)]
+;;       (if (clojure.core/identical? r u) (f) r)))
+;; u is a block no element can be, so the first element replaces it and every later one is folded by F, in order; F is
+;; evaluated once, before CHAIN (Clojure's argument order) — a symbol F is used as written, as the three-arity site uses
+;; it. Only when that inner reduce is a site F1 takes (else nil: the form as written). MEASURED before (pair b3445dd7, PB
+;; box, n = 100,000): (->> (range n) (map sq) (filter even?) (map m) (reduce +)) 13,546 ns and 12.23 allocations an element
+;; (no site: the lazy chain) against (reduce + 0) of the same 2,286 ns and 3.76 — museum c07 map_filter_sum is spelled so
+;; THE THREE-ARITY TRANSDUCE: (transduce XF F COLL) is Clojure's (transduce XF F (F) COLL) — read so, F bound once (a
+;; symbol F as written), when the four-arity form is a site F1 takes. XF is inline and its stages pure whenever it is,
+;; so evaluating F before it is not observable.
+(defn f1-transduce3 [f locals ns]
+  (if (if (= (form-count f) 4) (f1-core-head? (form-nth f 0) "transduce" locals ns) false)
+    (let [F (form-nth f 2)
+          sym? (reader-symbol? F)
+          fb (if sym? F (reader-symbol "f__vs-f1t"))
+          ;; THE IDENTITY IN PLACE (perf-B 2026-11-27): clojure.core's + / * of nothing is 0 / 1 — the literal, so the site
+          ;; seeds its accumulator in place (THE LITERAL SEED IN PLACE) instead of from a (F) call's box. MEASURED before
+          ;; (pair 19778dc7, n = 100,000): (transduce xf + coll) 670 ns / 0.97 allocations an element, (transduce xf + 0 coll) 14 / 0
+          ident (if sym? (cond (f1-core-head? F "+" locals ns) 0 (f1-core-head? F "*" locals ns) 1 :else nil) nil)
+          inner (make-list (accumulator-5 (form-nth f 0) (form-nth f 1) fb (if (nil? ident) (make-list (accumulator-1 fb)) ident) (form-nth f 3)))
+          g (if sym? inner (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 fb F)) inner)))]
+      (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false) g nil))
+    nil))
+;; THE PLAIN INTO (perf-B 2026-11-26): (into [] CHAIN) — CHAIN map / filter / remove / keep steps, a ->> or an x>> of them,
+;; every step fn pure (f1-step-pure?, the gate F1's reduce chains reorder under) — is read as (into [] (comp XF…) X), the
+;; stages innermost first, which f1-into-form reads as Clojure's into/3: the plain spelling, and Profile B's
+;; (x>> X step… (into [])), reach the fused site the transducer spelling does. nil for anything else.
+(defn f1-into2 [f locals ns]
+  (if (if (= (form-count f) 3)
+        (if (reader-symbol? (form-nth f 0)) (= (reader-symbol-name (form-nth f 0)) "into") false)
+        false)
+    (let [t (form-nth f 1)
+          c0 (form-nth f 2)
+          c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
+      (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false) false)
+        (let [ch (loop [c c ks (reader-accum-new) gs (reader-accum-new) m 0]
+                   (let [kd (f1-step-kind-x c 3 locals ns)]
+                     (if (nil? kd)
+                       (make-vector (accumulator-4 (make-vector ks) (make-vector gs) c m))
+                       (recur (form-nth c 2) (reader-accum-push ks (form-nth c 0)) (reader-accum-push gs (form-nth c 1)) (+ m 1)))))
+              heads (form-nth ch 0) gs (form-nth ch 1) x (form-nth ch 2) m (form-nth ch 3)]
+          (if (= m 0)
+            nil
+            (if (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) false) true))
+              (let [xf (make-list (loop [i (- m 1) acc (accumulator-1 (vs.reader-host/sym "comp" "clojure.core"))]
+                                    (if (>= i 0)
+                                      (recur (- i 1) (reader-accum-push acc (make-list (accumulator-2 (form-nth heads i) (form-nth gs i)))))
+                                      acc)))
+                    g (make-list (accumulator-4 (form-nth f 0) t xf x))]
+                (if (nil? (f1-into-form g locals ns)) nil g))
+              nil)))
+        nil))
+    nil))
+;; THE SINKS (perf-B 2026-11-27): a chain F1 reads ending in count / vec / first / some, rewritten as the site it equals —
+;;   (count C)   → (reduce (fn [n _] (inc n)) 0 C)              the number of elements C yields
+
+;;   (first C)   → (reduce (fn [_ x] (reduced x)) nil C)        the first element, nil for none
+;;   (some P C)  → (reduce (fn [_ x] (let [r (P x)] (if r (reduced r) nil))) nil C)   P bound once first unless a symbol
+;;                 or a fn literal (Clojure evaluates it before C)
+;; each only when the rewritten form is a site F1 takes (else nil: the form as written). MEASURED before (pair b29ad2b2,
+;; pb/fuse/sk.vs, n = 100,000, ns / allocs an element): (count (filter even? (map f (range n)))) 12,355 / 10.0; ->> …
+;; count 11,492 / 9.4; (first (filter p …)) 9,230 / 8.8; (some p …) 8,994 / 8.3. Not vec: (vec C) as (into [] C) priced
+;; above core's vec of the lazy chain (pair 8851239b: (vec (map f (range n))) 3,243 → 3,514 ns, 3.5 → 4.2 allocations)
+(defn f1-chain-arg? [c0 locals ns]
+  (let [c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
+    (not (nil? (f1-step-kind-x c 3 locals ns)))))
+(defn f1-fn-lit-form? [g]
+  (if (form-list? g)
+    (if (> (form-count g) 0)
+      (let [h (form-nth g 0)] (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (or (= (reader-symbol-name h) "fn") (= (reader-symbol-name h) "fn*")) false) false))
+      false)
+    false))
+(defn f1-sink [f locals ns]
+  (if (if (form-list? f) (if (>= (form-count f) 2) (reader-symbol? (form-nth f 0)) false) false)
+    (let [h (form-nth f 0)
+          n (form-count f)
+          rsym (vs.reader-host/sym "reduce" "clojure.core")
+          fnsym (reader-symbol "fn")
+          a (vs.reader-host/sym "a__vs-f1s" nil)
+          x (vs.reader-host/sym "x__vs-f1s" nil)
+          r (vs.reader-host/sym "r__vs-f1s" nil)
+          site-ok? (fn [g] (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site g locals ns))) false))]
+      (cond
+        (if (= n 2) (if (f1-core-head? h "count" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
+        (let [g (make-list (accumulator-4 rsym
+                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
+                                                                    (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
+                                          0 (form-nth f 1)))]
+          (if (site-ok? g) g nil))
+        (if (= n 2) (if (f1-core-head? h "first" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
+        (let [g (make-list (accumulator-4 rsym
+                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
+                                                                    (make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") x))))
+                                          nil (form-nth f 1)))]
+          (if (site-ok? g) g nil))
+        (if (= n 3) (if (f1-core-head? h "some" locals ns) (f1-chain-arg? (form-nth f 2) locals ns) false) false)
+        (let [P (form-nth f 1)
+              bind? (not (or (reader-symbol? P) (f1-fn-lit-form? P)))
+              pv (if bind? (vs.reader-host/sym "p__vs-f1s" nil) P)
+              g (make-list (accumulator-4 rsym
+                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
+                                                                    (make-list (accumulator-3 (reader-symbol "let")
+                                                                                              (make-vector (accumulator-2 r (make-list (accumulator-2 pv x))))
+                                                                                              (make-list (accumulator-4 (reader-symbol "if") r
+                                                                                                                        (make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") r))
+                                                                                                                        nil))))))
+                                          nil (form-nth f 2)))]
+          (if (site-ok? g)
+            (if bind? (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 pv P)) g)) g)
+            nil))
+        :else nil))
+    nil))
+(defn f1-reduce2 [f locals ns]
+  (if (if (= (form-count f) 3) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
+    (let [c0 (form-nth f 2)
+          c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
+      (if (nil? (f1-step-kind-x c 3 locals ns))
+        nil
+        (let [F (form-nth f 1)
+              sym? (reader-symbol? F)
+              fb (if sym? F (vs.reader-host/sym "f__vs-f1r" nil))
+              u (vs.reader-host/sym "u__vs-f1r" nil)
+              a (vs.reader-host/sym "a__vs-f1r" nil)
+              x (vs.reader-host/sym "x__vs-f1r" nil)
+              r (vs.reader-host/sym "r__vs-f1r" nil)
+              idq (fn [p q] (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") p q)))
+              wrap (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
+                                             (make-list (accumulator-4 (reader-symbol "if") (idq a u) x
+                                                                       (make-list (accumulator-3 fb a x))))))
+              inner (make-list (accumulator-4 (form-nth f 0) wrap u c0))
+              body (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 r inner))
+                                             (make-list (accumulator-4 (reader-symbol "if") (idq r u)
+                                                                       (make-list (accumulator-1 fb)) r))))
+              seed (make-list (accumulator-1 (vs.reader-host/sym "rt-accnew" "vs.core")))
+              binds (if sym? (make-vector (accumulator-2 u seed)) (make-vector (accumulator-4 fb F u seed)))
+              g (make-list (accumulator-3 (reader-symbol "let") binds body))]
+          (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false)
+            (if (f1-view-call? c0 locals ns)
+              g
+              ;; THE FIRST-ELEMENT FLAG (macros.vs -f1-flag): the site over the marker INIT vs.f1/first--mark, which f1-emit
+              ;; reads as mode "reduce2" — the loop seeds its accumulator from the first element under a flag. A symbol, read
+              ;; by name and namespace: a marker that ever escaped F1 is an unresolved name, a compile error, never a value
+              (make-list (accumulator-4 (form-nth f 0) F (vs.reader-host/sym "first--mark" "vs.f1") c0)))
+            nil))))
+    nil))
+;; is x the two-arity reduce's marker INIT (f1-reduce2). MEASURED, pair 12bd41cc: a keyword marker compared with = against
+;; a fresh keyword never matched in the analyzer's runtime, so the marker reached the loop as its seed — (reduce + (map
+;; :allocs …)) threw ClassCastException (Keyword to Number); the symbol is read the way every name here is
+(defn f1-first-mark? [x]
+  (if (reader-symbol? x)
+    (if (= (reader-symbol-name x) "first--mark") (= (reader-symbol-ns x) "vs.f1") false)
+    false))
+;; PAR (grok/par-fused-reduce, box 2026-11-24) — THE PARALLEL FUSED REDUCE (John t71u item 1; switches VS_PAR=0 off, VS_PAR_TRACE=1).
+;; An F1 site whose steps are all pure is lowered to a run-time choice between F1's sequential fused loop (a worker
+;; thread, one processor, a seed that is not a counted collection of more than MIN elements) and the ordered engine
+;; vs.core/prog-h-fold-site over the seed's slices: each slice runs the fused steps into a vector on a worker, and F
+;; is applied on the caller to those outputs in source order from INIT — F is never run per slice, so no algebra is
+;; assumed of it and the answer is the sequential one. MIN is 1 when a step names a defn of a program namespace (a
+;; heavy element), else 4095 (core-only steps are cheap per element).
+(def par-mode (atom 0))
+(defn par-on? []
+  (let [m (deref par-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_PAR") "0"))]
+        (reset! par-mode (if b 2 1))
+        b)
+      (= m 2))))
+(def par-trace-mode (atom 0))
+(defn par-trace? []
+  (let [m (deref par-trace-mode)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_PAR_TRACE") "1")]
+        (reset! par-trace-mode (if b 2 1))
+        b)
+      (= m 2))))
+(defn par-trace! [msg] (if (par-trace?) (println (str "VS_PAR " msg)) nil))
+;; true while PAR's own inner sites are lowered: F1 lowers them as written, they are never wrapped again
+(def par-inner (atom false))
+;; par-wide: held only by par-site? while it judges a site's steps; f1-call-purity reads it to
+;; decide whether PAR-HOFDATA's widened data-position judging applies (see there).
+(def par-wide (atom false))
+(defn par-s [nm] (vs.reader-host/sym nm nil))
+(defn par-c [nm] (vs.reader-host/sym nm "clojure.core"))
+(defn par-v [nm] (vs.reader-host/sym nm "vs.core"))
+(defn par-l2 [a b] (make-list (accumulator-2 a b)))
+(defn par-l3 [a b c] (make-list (accumulator-3 a b c)))
+(defn par-l4 [a b c d] (make-list (accumulator-4 a b c d)))
+(defn par-l6 [a b c d e f] (make-list (accumulator-6 a b c d e f)))
+(defn par-t [nm k] (par-s (str "par__" nm k)))
+;; does x name a var outside clojure.* (a program defn): the element is heavy enough for one-element slices
+(defn par-heavy? [x locals ns]
+  (cond
+    (reader-symbol? x)
+      (if (f1-local? locals (reader-symbol-name x))
+        false
+        (let [q (f1-qname x ns)] (if (nil? q) false (not (starts-with q "clojure.")))))
+    (or (form-list? x) (form-vector? x))
+      (loop [i 0]
+        (if (< i (form-count x)) (if (par-heavy? (form-nth x i) locals ns) true (recur (+ i 1))) false))
+    :else false))
+;; CHAIN over the seed x: the steps (kinds / fns in meet order) applied innermost first, heads clojure.core's
+(defn par-chain [kinds fns x]
+  (let [m (form-count kinds)]
+    (loop [i 0 c x]
+      (if (< i m) (recur (+ i 1) (par-l3 (par-c (form-nth kinds i)) (form-nth fns i) c)) c))))
+(defn par-partition? [x locals ns]
+  (if (if (form-list? x) (= (form-count x) 3) false) (f1-core-head? (form-nth x 0) "partition-all" locals ns) false))
+;; the seed as the engine reads it: (partition-all n coll) of clojure.core's answers, for a counted coll (a vector, a
+;; line view) and a positive integer n, its own partitions realized into a vector — the same chunk values in the same
+;; order (over a vector each is a window seq over the rows, no row copied); any other n / coll is the (partition-all n
+;; coll) as written. Every other seed is the seed walked as written
+(defn par-seed [x k locals ns top]
+  (if (par-partition? x locals ns)
+    (let [pn (par-t "pn" k) pv (par-t "pv" k)]
+      (par-l3 (par-s "let")
+              (make-vector (accumulator-4 pn (f1-walk-or (form-nth x 1) locals ns top)
+                                          pv (f1-walk-or (form-nth x 2) locals ns top)))
+              (par-l4 (par-s "if")
+                      (par-l4 (par-s "if") (par-l2 (par-v "prog-h-fold-counted?") pv) (par-l2 (par-c "pos-int?") pn) nil)
+                      (par-l2 (par-c "vec") (par-l3 (par-c "partition-all") pn pv))
+                      (par-l3 (par-c "partition-all") pn pv))))
+    (f1-walk-or x locals ns top)))
+(defn par-locals [locals a b c d]
+  (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+    (f1-acc-from locals 0 (form-count locals)) a) b) c) d)))
+;; F1's lowering of an inner site, never wrapped by PAR
+(defn par-inner-emit [site locals ns top orig]
+  (let [old (deref par-inner)]
+    (reset! par-inner true)
+    (let [r (f1-emit site locals ns top orig)]
+      (reset! par-inner old)
+      r)))
+(defn par-site? [site locals ns]
+  (if (if (par-on?) (not (deref par-inner)) false)
+    (let [fns (form-nth site 4)
+          m (form-count fns)]
+      (if (< m 1)
+        false
+        (let [old (deref par-wide)]
+          (reset! par-wide true)
+          (let [r (loop [i 0]
+                    (if (< i m) (if (f1-step-pure? (form-nth fns i) locals ns) (recur (+ i 1)) false) true))]
+            (reset! par-wide old)
+            r))))
+    false))
+;; the engine's go test: not on a worker, more than one processor, a counted seed of more than mn elements
+(defn par-go [ps mn]
+  (par-l4 (par-s "if") (make-list (accumulator-1 (par-v "prog-h-worker?")))
+          nil
+          (par-l4 (par-s "if") (par-l3 (par-s "<") (make-list (accumulator-1 (par-v "prog--available-processors--0"))) 2)
+                  nil
+                  (par-l4 (par-s "if") (par-l2 (par-v "prog-h-fold-counted?") ps)
+                          (par-l3 (par-s "<") mn (par-l2 (par-c "count") ps))
+                          nil))))
+;; the slice plan: one element a slice up to 64 elements, else 4·W slices
+(defn par-slices [ps k]
+  (let [pn (par-t "sn" k) pw (par-t "sw" k)]
+    (par-l3 (par-v "split") ps
+            (par-l3 (par-s "let")
+                    (make-vector (accumulator-4 pn (par-l2 (par-c "count") ps)
+                                                pw (par-l3 (par-c "*") 4 (make-list (accumulator-1 (par-v "prog--available-processors--0"))))))
+                    (par-l4 (par-s "if") (par-l3 (par-s "<") pn 65)
+                            1
+                            (par-l3 (par-c "quot") (par-l3 (par-s "+") pn (par-l3 (par-c "-") pw 1)) pw))))))
+;; the combine: F over one slice's outputs in order from acc; a reduced answer is handed back as it is (the engine
+;; unwraps it and stops)
+(defn par-rf [fx k]
+  (let [pa (par-t "a" k) pp (par-t "p" k) pn (par-t "n" k) pj (par-t "j" k) pb (par-t "b" k) pr (par-t "r" k)]
+    (par-l3 (par-s "fn") (make-vector (accumulator-2 pa pp))
+            (par-l3 (par-s "let") (make-vector (accumulator-2 pn (par-l2 (par-c "count") pp)))
+                    (par-l3 (par-s "loop") (make-vector (accumulator-4 pj 0 pb pa))
+                            (par-l4 (par-s "if") (par-l3 (par-s "<") pj pn)
+                                    (par-l3 (par-s "let")
+                                            (make-vector (accumulator-2 pr (par-l3 fx pb (par-l3 (par-c "nth") pp pj))))
+                                            (par-l4 (par-s "if") (par-l2 (par-c "reduced?") pr)
+                                                    pr
+                                                    (par-l3 (par-s "recur") (par-l2 (par-s "inc") pj) pr)))
+                                    pb))))))
+(defn par-emit [site locals ns top orig]
+  (let [mode (form-nth site 0)
+        f0 (form-nth site 1)
+        kinds (form-nth site 3)
+        fns (form-nth site 4)
+        k (+ (deref f1-sites) 1)
+        pf (par-t "f" k) pi (par-t "i" k) ps (par-t "s" k) pq (par-t "q" k) pc (par-t "c" k)
+        fsym? (if (reader-symbol? f0) (not (f1-local? locals (reader-symbol-name f0))) false)
+        fx (if fsym? f0 pf)
+        l2 (par-locals locals (reader-symbol-name pf) (reader-symbol-name pi) (reader-symbol-name ps) (reader-symbol-name pq))
+        l3 (par-locals l2 (reader-symbol-name pc) "par__unused" "par__unused" "par__unused")
+        heavy (par-heavy? fns locals ns)
+        seed (par-seed (form-nth site 5) k locals ns top)
+        ;; THE FIRST-ELEMENT SITE (f1-reduce2's marker INIT vs.f1/first--mark: the two-arity reduce). The marker is a
+        ;; flag f1-emit reads from the site's INIT slot, never a value: the sequential loop keeps it there (F1's
+        ;; first-element loop), and the engine seeds from a fresh sentinel pi (rt-accnew) and combines through pw, which
+        ;; answers the first output while the accumulator is still pi and F after it; an answer still pi (no element) is
+        ;; (F), Clojure's empty two-arity reduce. MEASURED before (CP33's pair 22d18996bf704357): par-emit bound the
+        ;; marker as pi and the inner site read pi as an ordinary seed, so every two-arity reduce over a fused step
+        ;; threw ClassCastException (Object to Number) — (reduce + (map inc [1 2 3])), c9_fused_slice's two / cv
+        two (f1-first-mark? (form-nth site 2))
+        pw (par-t "w" k) pz (par-t "z" k) pwa (par-t "wa" k) pwx (par-t "wx" k)
+        seq-init (if two (form-nth site 2) pi)
+        seq-orig (par-l4 (par-c "reduce") fx seq-init (par-chain kinds fns ps))
+        seq-site (make-vector (accumulator-6 "reduce" fx seq-init kinds fns ps))
+        seq-form (par-inner-emit seq-site l2 ns top seq-orig)
+        tv (par-l2 (par-c "transient") (make-vector (reader-accum-new)))
+        sl-orig (par-l4 (par-c "reduce") (par-c "conj!") tv (par-chain kinds fns pc))
+        sl-site (make-vector (accumulator-6 "reduce" (par-c "conj!") tv kinds fns pc))
+        sl-form (par-inner-emit sl-site l3 ns top sl-orig)
+        init-x (if two (make-list (accumulator-1 (par-v "rt-accnew"))) (f1-walk-or (form-nth site 2) locals ns top))
+        binds (let [a (if fsym? (reader-accum-new) (accumulator-2 pf (f1-walk-or f0 locals ns top)))
+                    b (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+                        (reader-accum-push (reader-accum-push a pi) init-x)
+                        ps) seed)
+                        pq) (par-l3 (par-s "fn") (make-vector (reader-accum-new)) seq-form))]
+                (make-vector
+                  (if two
+                    (reader-accum-push (reader-accum-push b pw)
+                      (par-l3 (par-s "fn") (make-vector (accumulator-2 pwa pwx))
+                              (par-l4 (par-s "if") (par-l3 (par-c "identical?") pwa pi) pwx (par-l3 fx pwa pwx))))
+                    b)))
+        engine0 (par-l6 (par-v "prog-h-fold-site")
+                        (par-rf (if two pw fx) k)
+                        (par-l3 (par-s "fn") (make-vector (accumulator-1 pc)) (par-l2 (par-c "persistent!") sl-form))
+                        (par-slices ps k)
+                        pi
+                        pq)
+        engine (if two
+                 (par-l3 (par-s "let") (make-vector (accumulator-2 pz engine0))
+                         (par-l4 (par-s "if") (par-l3 (par-c "identical?") pz pi) (make-list (accumulator-1 fx)) pz))
+                 engine0)
+        body (par-l4 (par-s "if") (par-go ps (if heavy 1 4095)) engine (make-list (accumulator-1 pq)))
+        out (par-l3 (par-s "let") binds (if (= mode "transduce") (par-l2 fx body) body))]
+    (par-trace! (str "site " k " in " top ": " mode " over " (form-count kinds) " fused step(s), "
+                     (if heavy "heavy (MIN 1)" "core-only (MIN 4095)")
+                     (if (par-partition? (form-nth site 5) locals ns) ", seed partition-all" "")))
+    out))
+(defn par-or-emit [site locals ns top orig]
+  (if (par-site? site locals ns)
+    (par-emit site locals ns top orig)
+    (f1-emit site locals ns top orig)))
 (defn f1-walk [f locals ns top]
   (cond
     (form-list? f)
@@ -5621,13 +6157,17 @@
       (if (or (= n 0)
               (if (nil? hn)
                 false
-                (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is")
-                    (= hn "are") (= hn "assert")))
+                (or (if (auto-walk-skip-head? hn) (not (f1-xthread-form? f locals ns)) false)
+                    (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
               (if (reader-symbol? h)
                 (not (nil? (mx-macro-for-head h ns)))
                 false))
         nil
-        (let [fi (f1-into-form f locals ns)
+        (let [r2 (let [q (f1-reduce2 f locals ns)]
+                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (f1-sink f locals ns) q3)) q2)) q))]
+         (if (not (nil? r2))
+          (f1-walk r2 locals ns top)
+          (let [fi (f1-into-form f locals ns)
               site0 (if (nil? fi) (f1-site f locals ns) nil)
               site (if (nil? site0)
                      nil
@@ -5649,9 +6189,19 @@
             (if (f1-thread-form? f locals ns)
               ;; the threaded shape: walk the expansion; nil (no site in it) leaves the form as written
               (f1-walk (f1-thread-last-expand f) locals ns top)
-              (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
-                (if (nil? acc) nil (make-list acc)))))
-            (f1-emit site locals ns top f)))))
+              (if (f1-xthread-form? f locals ns)
+                ;; x>> (PROFILE B READ AS PROFILE A): the expansion only when its top is a site — else x>> as written
+                (let [e (f1-thread-last-expand f)]
+                  (if (if (nil? (f1-site e locals ns))
+                        (if (nil? (f1-reduce2 e locals ns))
+                          (if (nil? (f1-transduce3 e locals ns)) (if (nil? (f1-into2 e locals ns)) (nil? (f1-sink e locals ns)) false) false)
+                          false)
+                        false)
+                    nil
+                    (f1-walk e locals ns top)))
+                (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
+                  (if (nil? acc) nil (make-list acc))))))
+            (par-or-emit site locals ns top f)))))))
     (form-vector? f)
     (let [acc (f1-walk-kids f locals ns top)]
       (if (nil? acc) nil (make-vector acc)))
@@ -6257,7 +6807,7 @@
                 (make-list (reader-accum-push
                              (reader-accum-push
                                (reader-accum-push (reader-accum-new)
-                                                  (vs.reader-host/sym "do" nil))
+                                                  (reader-symbol "do"))
                                (vs.macros/f6-cap-defn rf))
                              wrapped)))))))))
 
@@ -8058,6 +8608,13 @@
           s (if (nil? v) s0 v)
           kd (f1-step-kind s 3 (form-nth cx 0) (form-nth cx 5))]
       (if (nil? kd)
+        ;; THE F1-ONLY STEP STOPS C9 (perf-B 2026-11-27): where the peel stops at a step only F1 fuses (mapcat, take-while,
+        ;; take, take-nth, map-indexed — f1-step-kind-x beyond the four), C9 leaves the site so F1 reads the whole chain:
+        ;; split, its base would be that step's lazy seq. MEASURED (pair db714a8b, pb/fuse/mc.vs, n = 100,000): (reduce + 0
+        ;; (map f (mapcat g (range n)))) under C9 36,215 ns / 34.5 allocations an input element (only the map fused, over the
+        ;; lazy mapcat), before THE INNER WALK 75,814 / 80.9
+        (if (not (nil? (f1-step-kind-x s 3 (form-nth cx 0) (form-nth cx 5))))
+          nil
         (let [stages (make-vector acc)
               n (form-count stages)
               xs (loop [i (- n 1) a (reader-accum-new)]
@@ -8070,7 +8627,7 @@
                                       (cond (= n 0) nil
                                             (= n 1) (form-nth xv 0)
                                             :else (make-list (loop [j 0 a (reader-accum-push (reader-accum-new) (vs.reader-host/sym "comp" "clojure.core"))]
-                                                               (if (< j n) (recur (+ j 1) (reader-accum-push a (form-nth xv j))) a)))))))
+                                                               (if (< j n) (recur (+ j 1) (reader-accum-push a (form-nth xv j))) a))))))))
         (if (if (f1-step-pure? (form-nth s 1) (form-nth cx 0) (form-nth cx 5))
               (not (vs.macros/f6-reduced-scan (form-nth s 1) 0))
               false)
@@ -8086,6 +8643,111 @@
         (recur (- i 1) (make-list (accumulator-3 (form-nth st 0) (form-nth st 1) acc)))))))
 (defn f6-c9-walked [x cx]
   (let [w (f6-direct-walk x cx)] (if (nil? w) x w)))
+;; (if (< v hi) (if (< lo v) body deopt) deopt)
+(declare f6-c9-hi f6-c9-lo)
+(defn f6-c9-inb [v b deopt body]
+  (let [lt (vs.reader-host/sym "<" "clojure.core")]
+    (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 lt v (f6-c9-hi b)))
+                              (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 lt (f6-c9-lo b) v)) body deopt))
+                              deopt))))
+;; the bound written in place at each use — (clojure.core/bit-shift-left 1 b) and its negation, a fresh form each time:
+;; the program's shift is 64-bit and a rung op over two int literals. MEASURED (pair cb292644, pb/fuse/st2.vs, n =
+;; 100,000): the step compared against a let-bound bound, even (let [hi 1000000000] …), 227 ns and 0.50 allocations an
+;; element (a local bound outside F1's site reached its loop boxed); against (bit-shift-left 1 62) in place 16.5 / 0
+(defn f6-c9-hi [b] (make-list (accumulator-3 (vs.reader-host/sym "bit-shift-left" "clojure.core") 1 b)))
+(defn f6-c9-lo [b] (make-list (accumulator-3 (vs.reader-host/sym "-" "clojure.core") 0 (f6-c9-hi b))))
+;; THE FUSED SLICE (perf-B 2026-11-27; core.vs prog-h-c9-site-s): for a checked + / * site (code 1 / 2), the slice's
+;; reduction as source — (fn [s] (clojure.core/reduce STEP SEED <the stages as written over s>)) — so F1's walk, which runs
+;; after F6's, claims it as a fused site (F1's range arm runs a range slice by arithmetic in the rung) instead of the
+;; stage closures core composes per element. STEP is prog-h-c9-arith inline: x a Long (int?, folded true for a rung long)
+;; strictly inside (-2^b, 2^b), the answer too, else prog-h-fold-deopt! (the site reruns the written form, as core's
+;; checked step does); the accumulator needs no test — the seed (0 / 1) and every answer are inside the bound. Inside the
+;; bound neither + (b 62) nor * (b 31) can overflow: the program's arithmetic is 64-bit. nil for any other code (core
+;; keeps prog-h-c9-slice)
+;; the locals (cx's) the stage forms read, in order of mention (a name read twice is listed twice: its two bindings in the
+;; slice hold the one value) — the site's ENV
+(defn f6-c9-locals-of [g locals acc]
+  (cond
+    (reader-symbol? g)
+    (if (if (nil? (reader-symbol-ns g)) (f1-local? locals (reader-symbol-name g)) false)
+      (reader-accum-push acc (reader-symbol-name g))
+      acc)
+    (or (form-list? g) (form-vector? g))
+    (let [n (form-count g)] (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (f6-c9-locals-of (form-nth g i) locals a)) a)))
+    :else acc))
+;; THE IDENTITY SEED (perf-B 2026-11-27): a code-0 site with an INIT whose rf is clojure.core's max / min / bit-and / bit-or /
+;; bit-xor folds each slice from that rf's identity, a literal — every element checked a long (int?), any other deopts,
+;; as the checked + / * slice does — so the slice's accumulator stays a rung value. The extremes are read from their
+;; text, the form a program's own literal is; -2^63 is at most and 2^63 at least every long, so they are identities
+;; to every element the check admits even where the box rounds. Read here, not held by a def: a top-level def is a
+;; template root the core carries (a first build with two such defs grew the core by 327 B and changed every program
+;; linked over it — the speed gate's probe among them). MEASURED before (the native front, VS_F6=0, n =
+;; 1,000,000, pb/fuse/mxv*.vs, ns an element): the step from the seed :vs.fold/none 828, from nil 807, from a local 786;
+;; from the literal 0 or -2^63, 10-13 (the seed :vs.fold/none's slice ran (reduce max 0 …) at 4 workers 326-364 against
+;; 10-13 at one). nil when not such a site: [the rf qualified, its identity form]
+(defn f6-c9-ident [code rf init cx]
+  (if (if (= code 0) (if (nil? init) false (reader-symbol? rf)) false)
+    (cond
+      (f6-c9-core? rf "max" cx) [(vs.reader-host/sym "max" "clojure.core") (vs.reader/read-string "-9223372036854775808" nil)]
+      (f6-c9-core? rf "min" cx) [(vs.reader-host/sym "min" "clojure.core") (vs.reader/read-string "9223372036854775807" nil)]
+      (f6-c9-core? rf "bit-and" cx) [(vs.reader-host/sym "bit-and" "clojure.core") -1]
+      (f6-c9-core? rf "bit-or" cx) [(vs.reader-host/sym "bit-or" "clojure.core") 0]
+      (f6-c9-core? rf "bit-xor" cx) [(vs.reader-host/sym "bit-xor" "clojure.core") 0]
+      :else nil)
+    nil))
+(defn f6-c9-slice-form [code ch env rf ident]
+  (if (or (= code 1) (= code 2) (= code 8) (if (= code 0) (reader-symbol? rf) false))
+    (let [s (vs.reader-host/sym "s--vs-c9s" nil)
+          ev (vs.reader-host/sym "env--vs-c9s" nil)
+          ne (form-count env)
+          binds (loop [j 0 a (reader-accum-new)]
+                  (if (< j ne)
+                    (recur (+ j 1) (reader-accum-push (reader-accum-push a (vs.reader-host/sym (form-nth env j) nil))
+                                                      (make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") ev j))))
+                    a))
+          a (vs.reader-host/sym "a--vs-c9s" nil)
+          x (vs.reader-host/sym "x--vs-c9s" nil)
+          r (vs.reader-host/sym "r--vs-c9s" nil)
+          b (if (= code 2) 31 62)
+          deopt (make-list (accumulator-1 (vs.reader-host/sym "prog-h-fold-deopt!" "vs.core")))
+          none (vs.reader-host/keyword "none" "vs.fold")
+          step (cond
+                 ;; THE OTHER FAMILIES' FUSED SLICE (perf-B 2026-11-27): count (code 8) counts; an associative rf (code 0:
+                 ;; min max bit-and bit-or bit-xor …) folds from the slice's first element — the seed :vs.fold/none, which a
+                 ;; slice that met no element answers (core hands the combine an empty partial for it, as its checked slice
+                 ;; does). MEASURED before (pair 2482f2f4, pb/fuse/pc.vs, `vs run --workers 4`, n = 2,000,000): (count (filter
+                 ;; …)) 2,480–2,607 ns an element, (reduce max 0 (map …)) 2,292–2,328, against 14–16 at one worker
+                 (= code 8)
+                 (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
+                                           (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
+                 (if (= code 0) (not (nil? ident)) false)
+                 (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
+                                           (make-list (accumulator-4 (reader-symbol "if")
+                                                                     (make-list (accumulator-2 (vs.reader-host/sym "int?" "clojure.core") x))
+                                                                     (make-list (accumulator-3 (nth ident 0) a x))
+                                                                     deopt))))
+                 (= code 0)
+                 (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
+                                           (make-list (accumulator-4 (reader-symbol "if")
+                                                                     (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") a none))
+                                                                     x
+                                                                     (make-list (accumulator-3 rf a x))))))
+                 :else
+                 (make-list
+                 (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
+                                (make-list (accumulator-4 (reader-symbol "if")
+                                                          (make-list (accumulator-2 (vs.reader-host/sym "int?" "clojure.core") x))
+                                                          (f6-c9-inb x b deopt (make-list (accumulator-3 (reader-symbol "let")
+                                                                                           (make-vector (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym (if (= code 2) "*" "+") "clojure.core") a x))))
+                                                                                           (f6-c9-inb r b deopt r))))
+                                                          deopt)))))]
+      ;; (fn [s env] (let [k (nth env 0) …] (reduce STEP SEED chain))): the locals arrive as values, never captured
+      (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 s ev))
+                                (make-list (accumulator-3 (reader-symbol "let") (make-vector binds)
+                                                          (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
+                                                                                    (cond (= code 2) 1 (= code 0) (if (nil? ident) none (nth ident 1)) :else 0)
+                                                                                    (f6-c9-rebuild (form-nth ch 1) s))))))))
+    nil))
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
 ;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
 ;; RF in REDO is a plain symbol again (no reader meta: a hint there would offer the rerun to S2)
@@ -8101,17 +8763,97 @@
                (= code 7) (make-list (accumulator-3 head rf0 src))
                (= code 8) (make-list (accumulator-2 head src))
                (nil? init) (make-list (accumulator-3 head rf0 src))
-               :else (make-list (accumulator-4 head rf0 i src)))
-        call (make-list (reader-accum-push
-                          (accumulator-6 (vs.reader-host/sym "prog-h-c9-site" "vs.core") code
-                                         (if (nil? rf) nil (f6-c9-walked rf cx)) (form-nth ch 2)
-                                         (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
-                          (make-list (accumulator-3 (vs.reader-host/sym "fn" nil) (make-vector (reader-accum-new)) redo))))]
-    (make-list (accumulator-3 (vs.reader-host/sym "let" nil)
+               ;; THE LITERAL SEED IN THE RERUN (perf-B 2026-11-27): a number INIT is written into REDO itself, so F1's site
+               ;; over the rerun seeds its accumulator in place (macros.vs THE LITERAL SEED IN PLACE) — through the let temp i
+               ;; it boxed. MEASURED before (pair aec70c6f, n = 100,000): (->> … (reduce + 0)) under C9 706 ns / 1.00
+               ;; allocations an element; the 2-arity twin, whose REDO has no INIT, 13.8 / 0
+               :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
+        ;; the chain's locals, then the rf's: code 0's slice calls a symbol rf, which may be a local of the frame
+        env (make-vector (f6-c9-locals-of rf0 (form-nth cx 0) (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new))))
+        sl (f6-c9-slice-form code ch env rf0 (f6-c9-ident code rf init cx))
+        rv (vs.reader-host/sym "r--vs-c9" nil)
+        rk (vs.reader-host/keyword "rerun" "vs.fold")
+        call (if (nil? sl)
+               (make-list (reader-accum-push
+                            (accumulator-6 (vs.reader-host/sym "prog-h-c9-site" "vs.core") code
+                                           (if (nil? rf) nil (f6-c9-walked rf cx)) (form-nth ch 2)
+                                           (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
+                            (make-list (accumulator-3 (reader-symbol "fn") (make-vector (reader-accum-new)) redo))))
+               ;; THE SITE WITH NO CLOSURE OVER THE PROGRAM'S LOCALS (core.vs prog-h-c9-site-e): the slice takes the locals
+               ;; as ENV, the transducer is not built when the stages read a local (its closures would capture them), and
+               ;; the written form runs inline on :vs.fold/rerun — nothing the site makes closes over a local of the frame
+               (make-list (accumulator-3 (reader-symbol "let")
+                                         (make-vector (accumulator-2 rv
+                                                                     (make-list (reader-accum-push
+                                                                                  (reader-accum-push
+                                                                                    (accumulator-6 (vs.reader-host/sym "prog-h-c9-site-e" "vs.core") code
+                                                                                                   (if (nil? rf) nil (f6-c9-walked rf cx))
+                                                                                                   (if (> (form-count env) 0) nil (form-nth ch 2))
+                                                                                                   (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
+                                                                                    sl)
+                                                                                  (make-vector (loop [j 0 a (reader-accum-new)]
+                                                                                                 (if (< j (form-count env))
+                                                                                                   (recur (+ j 1) (reader-accum-push a (vs.reader-host/sym (form-nth env j) nil)))
+                                                                                                   a)))))))
+                                         (make-list (accumulator-4 (reader-symbol "if")
+                                                                   (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rv rk))
+                                                                   redo rv)))))]
+    (make-list (accumulator-3 (reader-symbol "let")
                               (make-vector (if (nil? init)
                                              (accumulator-2 b (f6-c9-walked (form-nth ch 0) cx))
                                              (accumulator-4 i (f6-c9-walked init cx) b (f6-c9-walked (form-nth ch 0) cx))))
                               call))))
+;; THE FOLD ROUTE: a reduce site this arm would claim is re-spelled (reduce RF INIT (eduction XF SRC))
+;; instead of taking the C-9 emission — RF / INIT the site's own elements, SRC / XF the chain's, all
+;; raw as written. WHY: the C-9 runtime step refuses any accumulator that leaves the immediate-number
+;; class (prog-h-c9-small? / rt-xnum? — at pin acc4968589d0, (prog-h-c9-small? 2000000000 62) is
+;; false), so a long + / * fold deopts inside its first slice and the site reruns as the plain lazy
+;; pipeline, the dearest route measured (museum c07 chain: 14.22 allocations/unit rerun vs 4.458
+;; through the eduction route, 8.58 through the sequential auto>> shape; PROGRESS step 5). The
+;; canonical (rt-reduce …) classifier cannot take these sites — measured at the same pin, its gates
+;; refuse a chain three independent ways: -f6-pure-fn? admits only roster SYMBOL stage fns (a #()
+;; stage refuses), f6-src-inline? / -f6-range-lits? and the f6-lattice range proof both require
+;; Long-LITERAL source bounds (a (range n) source refuses) — so the classifier's fold serves
+;; literal-bounded, symbol-staged sites only. The eduction spelling is the route that reaches the
+;; fold for a written chain: F1 claims an eduction site wherever its walk looks and lowers it
+;; through its own SPEC discipline (the l3e shape prices at the fold floor on this pin); a root
+;; whose walks decline the spelling still compiles it as written — a plain transducer fold, never
+;; the C-9 rerun. Eligibility: a 4-form site (INIT as written), or a 3-form site whose code carries
+;; a literal identity (1 → 0, 2 → 1, the seeds prog-h-c9-seed itself encodes); any other 3-form code
+;; has no literal identity to spell. A chain of no stages has no XF to spell and is not re-spelled.
+(defn f6-c9-eduction-form [code site rf init ch]
+  (let [n (form-count site)]
+    (if (and (or (= n 4) (and (= n 3) (or (= code 1) (= code 2))))
+             (not (nil? (form-nth ch 2))))
+      (make-list (accumulator-4 (form-nth site 0)
+                                rf
+                                (if (= n 4) init (if (= code 1) 0 1))
+                                (make-list (accumulator-3 (vs.reader-host/sym "eduction" "clojure.core")
+                                                          (form-nth ch 2)
+                                                          (form-nth ch 0)))))
+      nil)))
+;; a chain every fold route refuses at its outermost stage: the chain reader read no stages (so
+;; the eduction re-spell above refuses too — its XF is nil) and the form it took as the base is a
+;; stage call no route's vocabulary holds — take / take-while / halt-when (the C-9 header's own
+;; no-stage trio: "a site holding one stays as written") and the other chain stages F1's step
+;; kinds and the classifier's stateless recipe both exclude. Such a site is DECLINED (below): it
+;; compiles as written — for a threaded site the expander's sequential auto>> shape — instead of
+;; taking the C-9 emission, whose checked step deopts when the accumulator leaves the
+;; immediate-number class and reruns the whole site as the plain lazy pipeline (museum c20
+;; iterate_chain: 146.82 allocations/unit claimed against 61.79 as written and 19.84 spelled as
+;; an eduction; PROGRESS step 5's named follow-up, step 6).
+(defn f6-c9-refused-stage? [ch cx]
+  (if (= (form-count (form-nth ch 1)) 0)
+    (let [b (form-nth ch 0)]
+      (if (if (form-list? b) (> (form-count b) 1) false)
+        (let [h (form-nth b 0)]
+          (or (f6-c9-core? h "take" cx) (f6-c9-core? h "take-while" cx) (f6-c9-core? h "take-nth" cx)
+              (f6-c9-core? h "drop" cx) (f6-c9-core? h "drop-while" cx) (f6-c9-core? h "halt-when" cx)
+              (f6-c9-core? h "mapcat" cx) (f6-c9-core? h "map-indexed" cx) (f6-c9-core? h "keep-indexed" cx)
+              (f6-c9-core? h "dedupe" cx) (f6-c9-core? h "distinct" cx)
+              (f6-c9-core? h "partition-by" cx) (f6-c9-core? h "partition-all" cx)))
+        false))
+    false))
 ;; the site's emission, or nil (the form stays as written and the walk goes on into it)
 (defn f6-c9-site [x cx]
   (if (if (form-list? x) (if (> (form-count x) 1) (not (f1-local? (form-nth cx 0) " c9-off")) false) false)
@@ -8125,7 +8867,11 @@
           (cond
             (nil? ch) nil
             (if (= n 3) (= code 5) false) nil
-            :else (f6-c9-emit code x rf (if (= n 4) (form-nth x 2) nil) ch cx)))
+            :else (let [init (if (= n 4) (form-nth x 2) nil)
+                        ed (f6-c9-eduction-form code x rf init ch)]
+                    (if (nil? ed)
+                      (if (f6-c9-refused-stage? ch cx) nil (f6-c9-emit code x rf init ch cx))
+                      ed))))
         (if (f6-c9-core? h "frequencies" cx) (= n 2) false)
         (let [ch (f6-c9-chain (form-nth x 1) cx)]
           (if (nil? ch) nil (f6-c9-emit 6 x nil nil ch cx)))
@@ -8397,7 +9143,7 @@
                    w2
                    (make-list (reader-accum-push (loop [i 0
                                                         a (reader-accum-push (reader-accum-new)
-                                                                             (vs.reader-host/sym "do" nil))]
+                                                                             (reader-symbol "do"))]
                                                    (if (< i (form-count fresh))
                                                      (recur (+ i 1)
                                                             (reader-accum-push a
@@ -8773,6 +9519,2176 @@
   (if (agg-emit-names-ok? (f1-locals0) ns)
     (form-nth (f6-direct-top form form ns) 0)
     form))
+;; ── KSR · KEYED-STATE SCALAR REPLACEMENT (specs/keyed-state/PROGRESS.md) ─────────────
+;; A loop/reduce whose state is a map with a statically known key set — a literal-map
+;; init, its step a named same-namespace fn used at the site — is rewritten so the state
+;; is never built as a map inside the iteration: one slot local per flattened key path,
+;; assoc/update on known keys become slot writes sequenced as value forms, and the map
+;; materializes once, where the reduce's result is consumed. The census behind this
+;; (specs/keyed-state/PROGRESS.md): the keyed state is 82–100% of its probes'
+;; allocations, persistence copying is the smaller half of that, and a transient alone
+;; captures only the smaller half — the rewrite must produce the plain-locals shape.
+;; VS_KSR, read once per process (f5-on?'s pattern): 0 only when exactly "0"; served in
+;; scripts/mesh-fast GUEST_SWITCHES so bench/museum/run.sh --sets lanes toggles it.
+;; No core rem/quot in the ksr-* forms (the analyzer image does not resolve them).
+;; BAIL DISCIPLINE: any shape the compilers below do not read exactly returns nil from
+;; the compiler that met it, and ksr-walk-top then returns the top form unchanged — the
+;; site keeps the source's own reduce. The bails are enumerated per compiler.
+(declare ksr-materialize ksr-entry-read ksr-entry-chain ksr-val ksr-val-seq
+         ksr-state ksr-state-seq ksr-state-step ksr-rewrite-site ksr-walk
+         ksr-walk-generic)
+
+(def ksr-mode (atom -1))
+
+(defn ksr-on? []
+  (let [m (deref ksr-mode)]
+    (if (= m -1)
+      (let [on (if (= (System/getenv "VS_KSR") "0") 0 1)]
+        (reset! ksr-mode on)
+        (= on 1))
+      (= m 1))))
+
+;; the unit's noted defs for ksr recognition: [qname form flags] entries in note order —
+;; flags a vector holding :twice-defined when a name is noted again with a different
+;; form (recognition refuses it); noted again with the same printed form it is kept.
+;; The same discipline as agg-defs, one registry over.
+(def ksr-defs (atom nil))
+
+;; the registry key for a name in a namespace: the analyzer's one construction
+;; ((vs.analyzer-scope/nsc-name ns) — the ns argument is the namespace object,
+(defn ksr-qname [ns nm]
+  (str (vs.analyzer-scope/nsc-name ns) "/" nm))
+
+(defn ksr-def-entry [q]
+  (let [cur (deref ksr-defs)]
+    (if (nil? cur)
+      nil
+      (loop [i 0]
+        (if (< i (form-count cur))
+          (if (= (form-nth (form-nth cur i) 0) q)
+            (form-nth cur i)
+            (recur (+ i 1)))
+          nil)))))
+
+;; step (3): the unit's noted defrecords: [qname ctor-qname fields] entries in
+;; note order — fields a vector of the record's field keywords in defrecord
+;; order, or nil when the name is re-noted with different fields (recognition
+;; refuses it). The same discipline as ksr-defs, one registry over.
+(def ksr-recs (atom nil))
+
+(defn ksr-rec-entry [q]
+  (let [cur (deref ksr-recs)]
+    (if (nil? cur)
+      nil
+      (loop [i 0]
+        (if (< i (form-count cur))
+          (if (= (form-nth (form-nth cur i) 0) q)
+            (form-nth cur i)
+            (recur (+ i 1)))
+          nil)))))
+
+(defn ksr-rec-by-ctor [cq]
+  (let [cur (deref ksr-recs)]
+    (if (nil? cur)
+      nil
+      (loop [i 0]
+        (if (< i (form-count cur))
+          (if (= (form-nth (form-nth cur i) 1) cq)
+            (form-nth cur i)
+            (recur (+ i 1)))
+          nil)))))
+
+(defn ksr-note-record! [form ns nm]
+  (let [fv (if (> (form-count form) 2) (form-nth form 2) nil)]
+    (if (form-vector? fv)
+      (let [fields (loop [i 0
+                          a (reader-accum-new)
+                          bad false]
+                     (if (< i (form-count fv))
+                       (let [f (form-nth fv i)]
+                         (if (reader-symbol? f)
+                           (recur (+ i 1) (reader-accum-push a (reader-keyword (reader-symbol-name f))) bad)
+                           (recur (+ i 1) a true)))
+                       (if bad nil (make-vector a))))]
+        (if (nil? fields)
+          nil
+          (let [q (ksr-qname ns nm)
+                cq (ksr-qname ns (str "->" nm))
+                cur (deref ksr-recs)
+                old (ksr-rec-entry q)]
+            (cond
+              (nil? old)
+              (reset! ksr-recs
+                      (make-vector (reader-accum-push (if (nil? cur)
+                                                        (reader-accum-new)
+                                                        (f1-acc-from cur 0 (form-count cur)))
+                                                      (make-vector (accumulator-3 q cq fields)))))
+              (mx= (form-nth old 2) fields) nil
+              :else
+              (reset! ksr-recs
+                      (make-vector (loop [i 0
+                                          a (reader-accum-new)]
+                                     (if (< i (form-count cur))
+                                       (recur (+ i 1)
+                                              (reader-accum-push a
+                                                                 (if (= (form-nth (form-nth cur i) 0) q)
+                                                                   (make-vector (accumulator-3 q cq nil))
+                                                                   (form-nth cur i))))
+                                       a))))))))
+      nil)))
+
+;; a loop binding vector holding a literal-map init (a step-(2) candidate)?
+(defn ksr-loop-map-init? [bv]
+  (if (form-vector? bv)
+    (loop [i 1]
+      (if (< i (form-count bv))
+        (if (form-map? (form-nth bv i)) true (recur (+ i 2)))
+        false))
+    false))
+
+(defn ksr-note-def! [form ns]
+  (if (form-list? form)
+    (if (> (form-count form) 2)
+      (let [h (form-nth form 0)
+            nmf (form-nth form 1)]
+        (if (if (reader-symbol? h)
+              (if (nil? (reader-symbol-ns h)) (reader-symbol? nmf) false)
+              false)
+          (let [hn (reader-symbol-name h)
+                nm (reader-symbol-name nmf)]
+            (if (= hn "defrecord")
+              (ksr-note-record! form ns nm)
+              (if (or (= hn "defn") (= hn "defn-") (= hn "def"))
+              (let [q (ksr-qname ns nm)
+                    cur (deref ksr-defs)
+                    old (ksr-def-entry q)]
+                (cond
+                  (nil? old)
+                  (reset! ksr-defs
+                          (make-vector (reader-accum-push (if (nil? cur)
+                                                            (reader-accum-new)
+                                                            (f1-acc-from cur 0 (form-count cur)))
+                                                          (make-vector (accumulator-3 q form (make-vector (reader-accum-new)))))))
+                  ;; the walk's own rewrite of this def, re-analyzed while the walk is
+                  ;; busy, is not a second definition (agg-note-def!'s rule)
+                  (if (deref auto-walk-busy) true false) nil
+                  (mx= (form-nth old 1) form) nil
+                  ;; the analyzer re-presents every defn as (def name (fn ...))
+                  ;; during its own pipeline; that re-presentation of the same
+                  ;; definition is not a redefinition - keep the raw defn form,
+                  ;; whose params carry the destructuring the template reads
+                  (if (nil? (form-nth old 1))
+                    false
+                    (if (and (or (= (reader-symbol-name (form-nth (form-nth old 1) 0)) "defn")
+                                 (= (reader-symbol-name (form-nth (form-nth old 1) 0)) "defn-"))
+                             (= (reader-symbol-name (form-nth form 0)) "def"))
+                      true
+                      false)) nil
+                  :else
+                  (reset! ksr-defs
+                          (make-vector (loop [i 0
+                                              a (reader-accum-new)]
+                                         (if (< i (form-count cur))
+                                           (recur (+ i 1)
+                                                  (reader-accum-push a
+                                                                     (if (= (form-nth (form-nth cur i) 0) q)
+                                                                       (make-vector (accumulator-3 q nil (make-vector (accumulator-1 :twice-defined))))
+                                                                       (form-nth cur i))))
+                                           a))))))
+              nil)))
+          nil))
+      nil)
+    nil))
+
+;; the eligibility scan (agg-has?'s shape): a 4-element reduce anywhere outside
+;; quote / comment / syntax-quote heads the walk refuses to enter
+(defn ksr-has? [form]
+  (if (form-list? form)
+    (let [n (form-count form)
+          h (if (> n 0) (form-nth form 0) nil)
+          hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) nil)]
+      (if (if (nil? hn) false (or (if (> n 3) (= hn "reduce") false) (if (= hn "loop") (if (> n 1) (ksr-loop-map-init? (form-nth form 1)) false) false)))
+        true
+        (if (if (nil? hn)
+              false
+              (if (nil? (reader-symbol-ns h))
+                (or (auto-walk-skip-head? hn) (= hn "comment"))
+                false))
+          false
+          (loop [i 0]
+            (if (< i n)
+              (if (ksr-has? (form-nth form i)) true (recur (+ i 1)))
+              false)))))
+    (if (form-vector? form)
+      (let [n (form-count form)]
+        (loop [i 0] (if (< i n) (if (ksr-has? (form-nth form i)) true (recur (+ i 1))) false)))
+      false)))
+
+;; ── small form helpers ───────────────────────────────────────────────────────────────
+;; an accumulator with every element of the form vector v appended
+(defn ksr-acc-cat [acc v]
+  (loop [i 0
+         a acc]
+    (if (< i (form-count v))
+      (recur (+ i 1) (reader-accum-push a (form-nth v i)))
+      a)))
+
+;; a form vector with x appended (the registry idiom: rebuild through an accumulator)
+(defn ksr-vec-push [v x]
+  (make-vector (reader-accum-push (f1-acc-from v 0 (form-count v)) x)))
+
+(defn ksr-vec-has? [v x]
+  (loop [i 0]
+    (if (< i (form-count v))
+      (if (= (form-nth v i) x) true (recur (+ i 1)))
+      false)))
+
+(defn ksr-sym-named? [x nm]
+  (if (reader-symbol? x)
+    (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) nm) false)
+    false))
+
+(defn ksr-vec-has-sym? [v nm]
+  (loop [i 0]
+    (if (< i (form-count v))
+      (if (ksr-sym-named? (form-nth v i) nm) true (recur (+ i 1)))
+      false)))
+
+(defn ksr-list2 [a b] (make-list (accumulator-2 a b)))
+(defn ksr-list3 [a b c] (make-list (accumulator-3 a b c)))
+
+;; does form contain a symbol named nm anywhere (quote included — the conservative
+;; direction for the capture scans that use this)?
+(defn ksr-form-has-sym? [form nm]
+  (cond
+    (reader-symbol? form) (= (reader-symbol-name form) nm)
+    (or (form-list? form) (form-vector? form) (form-map? form) (form-set? form))
+    (loop [i 0]
+      (if (< i (form-count form))
+        (if (ksr-form-has-sym? (form-nth form i) nm) true (recur (+ i 1)))
+        false))
+    :else false))
+
+;; the symbols a binding form binds: a plain symbol; a vector's every symbol (nested
+;; destructuring included); a map's :as value, its :keys / :strs / :syms elements,
+;; and its symbol keys (the {a :a} spelling). :or defaults are reads, not bindings,
+;; and are not collected (a name bound only there does not exist)
+(defn ksr-bound-syms [bf]
+  (cond
+    (reader-symbol? bf) (make-vector (accumulator-1 bf))
+    (form-vector? bf)
+    (make-vector (loop [i 0
+                        a (reader-accum-new)]
+                   (if (< i (form-count bf))
+                     (recur (+ i 1) (ksr-acc-cat a (ksr-bound-syms (form-nth bf i))))
+                     a)))
+    (form-map? bf)
+    (make-vector (loop [i 0
+                        a (reader-accum-new)]
+                   (if (< i (form-count bf))
+                     (let [k (form-nth bf i)
+                           v (form-nth bf (+ i 1))]
+                       (recur (+ i 2)
+                              (cond
+                                (reader-symbol? k) (reader-accum-push a k)
+                                (and (reader-keyword? k) (= (name k) "as")) (reader-accum-push a v)
+                                (and (reader-keyword? k) (or (= (name k) "keys") (= (name k) "strs") (= (name k) "syms"))) (ksr-acc-cat a v)
+                                :else a)))
+                     a)))
+    :else (make-vector (reader-accum-new))))
+
+;; ── the step template ────────────────────────────────────────────────────────────────
+;; a noted defn form → [name-sym params body-vec] when it is a plain single-arity
+;; defn (an optional docstring / attr map is stepped over; a multi-arity defn and an
+;; arity list read nil)
+(defn ksr-defn-parts [form]
+  (let [n (form-count form)
+        nm (form-nth form 1)]
+    (loop [i 2]
+      (if (< i n)
+        (let [x (form-nth form i)]
+          (cond
+            (form-vector? x)
+            (make-vector (accumulator-3 nm x (make-vector (f1-acc-from form (+ i 1) n))))
+            (or (js-string? x) (form-map? x)) (recur (+ i 1))
+            :else nil))
+        nil))))
+
+;; the template a noted entry yields, or nil:
+;; [root-sym elem-sym keylocals body-vec] — root-sym names the whole state inside
+;; the body (the first param when it is a symbol, else the destructuring map's
+;; :as); keylocals are [local-sym path-vec] for a {:keys […]} first param;
+;; body-vec the defn's body forms. Refused: not a defn, a :twice-defined name,
+;; other than two fixed params, a destructured element param, a first param that
+;; is a map without :keys and :as or carrying any other key (:strs / :syms / :or
+;; change what the locals read, so the shape is refused rather than misread)
+(defn ksr-template [entry]
+  (if (nil? entry)
+    nil
+    (let [flags (form-nth entry 2)
+          form (form-nth entry 1)]
+      (if (or (nil? form) (ksr-vec-has? flags :twice-defined))
+        nil
+        (let [h (form-nth form 0)]
+          (if (not (or (ksr-sym-named? h "defn") (ksr-sym-named? h "defn-")))
+            nil
+            (let [parts (ksr-defn-parts form)]
+              (if (nil? parts)
+                nil
+                (let [params (form-nth parts 1)
+                      body (form-nth parts 2)]
+                  (if (not (= (form-count params) 2))
+                    nil
+                    (let [p0 (form-nth params 0)
+                          p1 (form-nth params 1)]
+                      (if (not (reader-symbol? p1))
+                        nil
+                        (cond
+                          (reader-symbol? p0)
+                          (make-vector (accumulator-4 p0 p1 (make-vector (reader-accum-new)) body))
+                          (form-map? p0)
+                          (let [kl (loop [i 0
+                                          names (reader-accum-new)
+                                          as nil
+                                          bad false]
+                                     (if (< i (form-count p0))
+                                       (let [k (form-nth p0 i)
+                                             v (form-nth p0 (+ i 1))]
+                                         (cond
+                                           (and (reader-keyword? k) (= (name k) "keys")) (recur (+ i 2) (ksr-acc-cat names v) as bad)
+                                           (and (reader-keyword? k) (= (name k) "as")) (recur (+ i 2) names v bad)
+                                           :else (recur (+ i 2) names as true)))
+                                       (make-vector (accumulator-3 (make-vector names) as bad))))]
+                            (if (or (form-nth kl 2) (nil? (form-nth kl 1)))
+                              nil
+                              (let [names (form-nth kl 0)]
+                                (make-vector (accumulator-4 (form-nth kl 1)
+                                                            p1
+                                                            (make-vector (loop [j 0
+                                                                                a (reader-accum-new)]
+                                                                           (if (< j (form-count names))
+                                                                             (recur (+ j 1)
+                                                                                    (reader-accum-push a
+                                                                                                       (make-vector (accumulator-2 (form-nth names j)
+                                                                                                                                   (make-vector (accumulator-1 (reader-keyword (reader-symbol-name (form-nth names j)))))))))
+                                                                             a)))
+                                                            body)))))
+                          :else nil)))))))))))))
+
+;; the body's own refusal scan: a step body the rewrite cannot carry — it returns a
+;; (reduced …) (reduce's early exit has no slot spelling), it recurs (its recur
+;; would retarget the site's loop), it names the step fn itself (a self-call would
+;; inline without end), or it already spells a ksr$ name (the generated names'
+;; capture guard)
+(defn ksr-body-refused? [body nm]
+  (loop [i 0]
+    (if (< i (form-count body))
+      (let [f (form-nth body i)]
+        (if (or (ksr-form-has-sym? f "reduced")
+                (ksr-form-has-sym? f "recur")
+                (ksr-form-has-sym? f (reader-symbol-name nm))
+                (ksr-form-has-sym? f "ksr$"))
+          true
+          (recur (+ i 1))))
+      false)))
+
+;; ── the literal init → slots ─────────────────────────────────────────────────────────
+;; a literal map form → the slot table: a vector of [path-vec init-form] entries,
+;; nested literal maps flattened recursively (a work vector of [map prefix] pairs;
+;; entry order is immaterial — the chain is parallel to the table and the
+;; materialization groups by prefix). nil when any key is not an unqualified
+;; keyword (a string / symbol / qualified key has no slot spelling here)
+(defn ksr-init-slots [init]
+  (loop [work (make-vector (accumulator-1 (make-vector (accumulator-3 init (make-vector (reader-accum-new)) 0))))
+         a (reader-accum-new)
+         bad false]
+    (if (= (form-count work) 0)
+      (if bad nil (make-vector a))
+      (let [top (form-nth work 0)
+            m (form-nth top 0)
+            prefix (form-nth top 1)
+            i (form-nth top 2)
+            rest-work (make-vector (f1-acc-from work 1 (form-count work)))]
+        (if (>= i (form-count m))
+          (recur rest-work a bad)
+          (let [k (form-nth m i)
+                v (form-nth m (+ i 1))
+                advanced (ksr-vec-push rest-work (make-vector (accumulator-3 m prefix (+ i 2))))]
+            (if (not (if (reader-keyword? k) (nil? (vs.reader/keyword-ns k)) false))
+              (recur advanced a true)
+              (let [path (ksr-vec-push prefix k)]
+                (if (form-map? v)
+                  (recur (ksr-vec-push advanced (make-vector (accumulator-3 v path 0))) a bad)
+                  (recur advanced (reader-accum-push a (make-vector (accumulator-2 path v))) bad))))))))))
+
+
+;; ── the slot table ───────────────────────────────────────────────────────────────────
+;; slot entries are [path-vec init-form slot-sym] triples once a site has named them
+;; (ksr-init-slots yields [path-vec init-form] pairs; ksr-rewrite-site extends them)
+
+;; duplicate paths in a slot table (a repeated key, possibly through nesting)?
+(defn ksr-slots-dup? [slots]
+  (loop [i 0]
+    (if (< i (form-count slots))
+      (if (loop [j (+ i 1)]
+            (if (< j (form-count slots))
+              (if (mx= (form-nth (form-nth slots i) 0) (form-nth (form-nth slots j) 0))
+                true
+                (recur (+ j 1)))
+              false))
+        true
+        (recur (+ i 1)))
+      false)))
+
+;; the index of path in slots, or -1 (paths compare by their printed form)
+(defn ksr-slot-idx [slots path]
+  (loop [i 0]
+    (if (< i (form-count slots))
+      (if (mx= (form-nth (form-nth slots i) 0) path)
+        i
+        (recur (+ i 1)))
+      -1)))
+
+;; is path a strict prefix of some slot path? (a submap read boundary)
+(defn ksr-path-prefix? [slots path]
+  (loop [i 0]
+    (if (< i (form-count slots))
+      (let [p (form-nth (form-nth slots i) 0)]
+        (if (if (< (form-count path) (form-count p))
+              (loop [j 0]
+                (if (< j (form-count path))
+                  (if (mx= (form-nth path j) (form-nth p j)) (recur (+ j 1)) false)
+                  true))
+              false)
+          true
+          (recur (+ i 1))))
+      false)))
+
+;; the slot symbol for a path at a site: ksr$<site>$<key>$<key>… — the init parse
+;; refused qualified keys, so plain concatenation of the keys' names is safe
+(defn ksr-slot-sym [site path]
+  (reader-symbol (loop [i 0
+                        s (str "ksr$" site)]
+                   (if (< i (form-count path))
+                     (recur (+ i 1) (str s "$" (.-name (form-nth path i))))
+                     s))))
+
+;; ── the compilers' context ───────────────────────────────────────────────────────────
+;; ctx is a form vector: [root-sym keylocals env slots writes rec]
+;;   root-sym  — the symbol naming the state in the body
+;;   keylocals — [local-sym path-vec] for the destructured keys (entry reads)
+;;   env       — [sym init-form] of the body's own plain-symbol let bindings, in
+;;               scope order (the var-key value-set proofs read it)
+;;   slots     — the site's slot table ([path-vec init-form slot-sym] entries)
+;;   writes    — [path-vec value-form-or-:nonliteral] for every state write in the
+;;               body (ksr-collect-writes; the case value-set proof reads it)
+;;   rec       — step (3): nil at a map site; at a record site, the pair
+;;               [ctor-head fields-vec] naming the state's record constructor
+;;               and its fields in defrecord order (the slots are the fields)
+;; A chain is a form vector of value forms, parallel to slots; the entry chain is
+;; the slot symbols themselves. Step 1 refuses any body that binds the root, the
+;; element, or a keylocal name inside itself (ksr-rewrite-site's scan), so no
+;; shadowing of a rewritten name can occur and the compilers track none.
+(def ksr-temps (atom 0))
+
+(defn ksr-temp! []
+  (let [n (+ (deref ksr-temps) 1)]
+    (reset! ksr-temps n)
+    (reader-symbol (str "ksr$t" n))))
+
+(defn ksr-keylocal-path [ctx sym]
+  (let [kl (form-nth ctx 1)
+        nm (reader-symbol-name sym)]
+    (loop [i 0]
+      (if (< i (form-count kl))
+        (if (= (reader-symbol-name (form-nth (form-nth kl i) 0)) nm)
+          (form-nth (form-nth kl i) 1)
+          (recur (+ i 1)))
+        nil))))
+
+(defn ksr-env-form [ctx sym]
+  (let [env (form-nth ctx 2)
+        nm (reader-symbol-name sym)]
+    (loop [i 0
+           found nil]
+      (if (< i (form-count env))
+        (recur (+ i 1) (if (= (reader-symbol-name (form-nth (form-nth env i) 0)) nm)
+                         (form-nth (form-nth env i) 1)
+                         found))
+        found))))
+
+(defn ksr-ctx-bind [ctx bf init]
+  (make-vector (loop [i 0
+                      a (reader-accum-new)]
+                 (if (< i 6)
+                   (recur (+ i 1) (reader-accum-push a (if (= i 2)
+                                                         (if (reader-symbol? bf)
+                                                           (ksr-vec-push (form-nth ctx 2) (make-vector (accumulator-2 bf init)))
+                                                           (form-nth ctx 2))
+                                                         (form-nth ctx i))))
+                   a))))
+
+;; the entry chain: every slot's own symbol
+(defn ksr-entry-chain [slots]
+  (make-vector (loop [i 0
+                      a (reader-accum-new)]
+                 (if (< i (form-count slots))
+                   (recur (+ i 1) (reader-accum-push a (form-nth (form-nth slots i) 2)))
+                   a))))
+
+;; the entry read of a path: the slot symbol when path is a slot; a materialized
+;; submap (built from the entry slot symbols) when it is a strict prefix; nil else
+(defn ksr-entry-read [ctx path]
+  (let [slots (form-nth ctx 3)
+        idx (ksr-slot-idx slots path)]
+    (if (>= idx 0)
+      (form-nth (form-nth slots idx) 2)
+      (if (ksr-path-prefix? slots path)
+        (ksr-materialize slots (ksr-entry-chain slots) path)
+        nil))))
+
+;; build the map form for the slot subtree under prefix (an empty prefix builds
+;; the whole state) from a chain of value forms parallel to slots
+(defn ksr-materialize [slots chain prefix]
+  (let [plen (form-count prefix)
+        keys (loop [i 0
+                    a (reader-accum-new)]
+               (if (< i (form-count slots))
+                 (let [p (form-nth (form-nth slots i) 0)]
+                   (if (if (< plen (form-count p))
+                         (loop [j 0]
+                           (if (< j plen)
+                             (if (mx= (form-nth prefix j) (form-nth p j)) (recur (+ j 1)) false)
+                             true))
+                         false)
+                     (let [k (form-nth p plen)]
+                       (recur (+ i 1) (if (loop [j 0]
+                                                (if (< j (form-count a))
+                                                  (if (mx= (form-nth a j) k) true (recur (+ j 1)))
+                                                  false))
+                                          a
+                                          (reader-accum-push a k))))
+                     (recur (+ i 1) a)))
+                 a))]
+    (reader-map (loop [i 0
+                       a (reader-accum-new)]
+                  (if (< i (form-count keys))
+                    (let [k (form-nth keys i)
+                          p2 (ksr-vec-push prefix k)
+                          idx (ksr-slot-idx slots p2)]
+                      (recur (+ i 1)
+                             (reader-accum-push (reader-accum-push a k)
+                                                (if (>= idx 0)
+                                                  (form-nth chain idx)
+                                                  (ksr-materialize slots chain p2)))))
+                    a)))))
+
+;; a form safe to emit more than once (a merge duplicates its test / discriminant
+;; once per differing slot): an atom, or a call of a known-pure core head over
+;; duplicable args. Anything else refuses the merge that would duplicate it
+(defn ksr-duplicable? [form]
+  (cond
+    (or (reader-symbol? form) (reader-keyword? form)) true
+    (form-list? form)
+    (let [h (form-nth form 0)]
+      (if (reader-symbol? h)
+        (let [hn (reader-symbol-name h)]
+          (if (or (= hn "zero?") (= hn "pos?") (= hn "neg?") (= hn "even?") (= hn "odd?")
+                  (= hn "nil?") (= hn "some?") (= hn "not") (= hn "=") (= hn "not=")
+                  (= hn "<") (= hn ">") (= hn "<=") (= hn ">=") (= hn "+") (= hn "-")
+                  (= hn "*") (= hn "inc") (= hn "dec") (= hn "and") (= hn "or")
+                  (= hn "count") (= hn "first") (= hn "rest") (= hn "next")
+                  (= hn "second") (= hn "get") (= hn "contains?") (= hn "boolean")
+                  (= hn "int") (= hn "long") (= hn "double") (= hn "char")
+                  (= hn "mod") (= hn "quot") (= hn "rem"))
+            (loop [i 1]
+              (if (< i (form-count form))
+                (if (ksr-duplicable? (form-nth form i)) (recur (+ i 1)) false)
+                true))
+            false))
+        false))
+    (or (form-vector? form) (form-map? form) (form-set? form)) false
+    :else true))
+
+;; the keyword value set a form can produce, or nil when it is not provably a
+;; finite keyword set: a keyword literal; an if whose arms both prove; a cond
+;; with a final :else whose every arm proves; a symbol bound in env (depth-bound)
+(defn ksr-value-set [form ctx depth]
+  (cond
+    (reader-keyword? form) (make-vector (accumulator-1 form))
+    (reader-symbol? form)
+    (if (< depth 4)
+      (let [bf (ksr-env-form ctx form)]
+        (if (nil? bf) nil (ksr-value-set bf ctx (+ depth 1))))
+      nil)
+    (form-list? form)
+    (let [h (form-nth form 0)]
+      (cond
+        (ksr-sym-named? h "if")
+        (if (= (form-count form) 4)
+          (let [a (ksr-value-set (form-nth form 2) ctx depth)
+                b (ksr-value-set (form-nth form 3) ctx depth)]
+            (if (or (nil? a) (nil? b))
+              nil
+              (make-vector (loop [i 0
+                                  acc (f1-acc-from a 0 (form-count a))]
+                             (if (< i (form-count b))
+                               (recur (+ i 1) (if (loop [j 0]
+                                                         (if (< j (form-count a))
+                                                           (if (mx= (form-nth a j) (form-nth b i)) true (recur (+ j 1)))
+                                                           false))
+                                                 acc
+                                                 (reader-accum-push acc (form-nth b i))))
+                               acc)))))
+          nil)
+        (ksr-sym-named? h "cond")
+        (let [n (form-count form)]
+          (if (if (if (>= n 3) (= 0 (bit-and (- n 1) 1)) false) (and (reader-keyword? (form-nth form (- n 2))) (= (name (form-nth form (- n 2))) "else")) false)
+            (loop [i 2
+                   acc (reader-accum-new)
+                   bad false]
+              (if (< i n)
+                (let [s (ksr-value-set (form-nth form i) ctx depth)]
+                  (if (nil? s)
+                    (recur (+ i 2) acc true)
+                    (recur (+ i 2) (ksr-acc-cat acc s) bad)))
+                (if bad nil (make-vector acc))))
+            nil))
+        :else nil))
+    :else nil))
+
+;; every state write in a body, as [path-vec value-form] for assoc / assoc-in and
+;; [path-vec :nonliteral] for update / update-in (their written value is computed,
+;; not a literal): the case discriminant proof reads the top-key entries. The scan
+;; skips quote; a write whose target is not the root symbol is not the state's
+(defn ksr-collect-writes [form rootname]
+  (cond
+    (form-list? form)
+    (let [h (if (> (form-count form) 0) (form-nth form 0) nil)
+          hn (if (reader-symbol? h) (reader-symbol-name h) "")
+          n (form-count form)
+          self (if (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false)
+                     (cond
+                       (= hn "assoc") (>= n 4)
+                       (= hn "assoc-in") (>= n 4)
+                       (= hn "update") (>= n 4)
+                       (= hn "update-in") (>= n 5)
+                       :else false)
+                     false)
+                 (cond
+                   (= hn "assoc")
+                   (loop [i 2
+                          a (reader-accum-new)]
+                     (if (< i n)
+                       (recur (+ i 2) (reader-accum-push a (make-vector (accumulator-2 (make-vector (accumulator-1 (form-nth form i))) (form-nth form (+ i 1))))))
+                       a))
+                   (= hn "assoc-in")
+                   (reader-accum-push (reader-accum-new) (make-vector (accumulator-2 (form-nth form 2) (form-nth form 3))))
+                   (= hn "update")
+                   (reader-accum-push (reader-accum-new) (make-vector (accumulator-2 (make-vector (accumulator-1 (form-nth form 2))) :nonliteral)))
+                   :else
+                   (reader-accum-push (reader-accum-new) (make-vector (accumulator-2 (form-nth form 2) :nonliteral))))
+                 (reader-accum-new))]
+      (if (or (= hn "quote") (= hn "syntax-quote"))
+        (make-vector (reader-accum-new))
+        (make-vector (loop [i 0
+                            a self]
+                       (if (< i n)
+                         (recur (+ i 1) (ksr-acc-cat a (ksr-collect-writes (form-nth form i) rootname)))
+                         a)))))
+    (or (form-vector? form) (form-map? form) (form-set? form))
+    (make-vector (loop [i 0
+                        a (reader-accum-new)]
+                   (if (< i (form-count form))
+                     (recur (+ i 1) (ksr-acc-cat a (ksr-collect-writes (form-nth form i) rootname)))
+                     a)))
+    :else (make-vector (reader-accum-new))))
+
+;; every symbol bound anywhere in a body (let / loop bindings, fn params, catch
+;; names), quote skipped — the no-shadowing scan of ksr-rewrite-site
+(defn ksr-all-bound [form]
+  (cond
+    (form-list? form)
+    (let [h (if (> (form-count form) 0) (form-nth form 0) nil)
+          hn (if (reader-symbol? h) (reader-symbol-name h) "")]
+      (cond
+        (or (= hn "quote") (= hn "syntax-quote")) (make-vector (reader-accum-new))
+        (or (= hn "let") (= hn "loop"))
+        (let [bv (form-nth form 1)]
+          (make-vector (loop [i 0
+                              a (reader-accum-new)]
+                         (if (< i (form-count form))
+                           (recur (+ i 1) (ksr-acc-cat a (if (= i 1)
+                                                           (make-vector (loop [j 0
+                                                                               b (reader-accum-new)]
+                                                                          (if (< j (form-count bv))
+                                                                            (recur (+ j 2) (ksr-acc-cat b (ksr-bound-syms (form-nth bv j))))
+                                                                            b)))
+                                                           (ksr-all-bound (form-nth form i)))))
+                           a))))
+        (= hn "fn")
+        (make-vector (loop [i 0
+                            a (reader-accum-new)]
+                       (if (< i (form-count form))
+                         (recur (+ i 1) (ksr-acc-cat a (if (form-vector? (form-nth form i))
+                                                         (ksr-bound-syms (form-nth form i))
+                                                         (ksr-all-bound (form-nth form i)))))
+                         a)))
+        (= hn "catch")
+        (make-vector (loop [i 0
+                            a (reader-accum-new)]
+                       (if (< i (form-count form))
+                         (recur (+ i 1) (ksr-acc-cat a (if (= i 2)
+                                                         (make-vector (accumulator-1 (form-nth form i)))
+                                                         (ksr-all-bound (form-nth form i)))))
+                         a)))
+        (or (= hn "defn") (= hn "defn-") (= hn "def"))
+        (make-vector (loop [i 0
+                            a (reader-accum-new)]
+                       (if (< i (form-count form))
+                         (recur (+ i 1) (ksr-acc-cat a (cond
+                                                         (= i 1) (make-vector (accumulator-1 (form-nth form i)))
+                                                         (form-vector? (form-nth form i)) (ksr-bound-syms (form-nth form i))
+                                                         :else (ksr-all-bound (form-nth form i)))))
+                         a)))
+        (= hn "letfn")
+        (let [bv (form-nth form 1)]
+          (make-vector (loop [i 0
+                              a (reader-accum-new)]
+                         (if (< i (form-count form))
+                           (recur (+ i 1) (ksr-acc-cat a (if (= i 1)
+                                                           (make-vector (loop [j 0
+                                                                               b (reader-accum-new)]
+                                                                          (if (< j (form-count bv))
+                                                                            (let [bd (form-nth bv j)]
+                                                                              (recur (+ j 1) (ksr-acc-cat (ksr-acc-cat b (make-vector (accumulator-1 (form-nth bd 0))))
+                                                                                                          (if (form-vector? (form-nth bd 1)) (ksr-bound-syms (form-nth bd 1)) (make-vector (reader-accum-new))))))
+                                                                            b)))
+                                                           (ksr-all-bound (form-nth form i)))))
+                           a))))
+        (form-vector? h)
+        (make-vector (loop [i 0
+                            a (reader-accum-new)]
+                       (if (< i (form-count form))
+                         (recur (+ i 1) (ksr-acc-cat a (if (= i 0)
+                                                         (ksr-bound-syms (form-nth form i))
+                                                         (ksr-all-bound (form-nth form i)))))
+                         a)))
+        :else
+        (make-vector (loop [i 0
+                            a (reader-accum-new)]
+                       (if (< i (form-count form))
+                         (recur (+ i 1) (ksr-acc-cat a (ksr-all-bound (form-nth form i))))
+                         a)))))
+    (or (form-vector? form) (form-map? form) (form-set? form))
+    (make-vector (loop [i 0
+                        a (reader-accum-new)]
+                   (if (< i (form-count form))
+                     (recur (+ i 1) (ksr-acc-cat a (ksr-all-bound (form-nth form i))))
+                     a)))
+    :else (make-vector (reader-accum-new))))
+
+
+;; ── the value compiler ───────────────────────────────────────────────────────────────
+;; ksr-val compiles a form in VALUE position: the state may be read only through
+;; its entry image (a (:k s) / (get s :k) / (get-in s […]) read, or a keylocal,
+;; becomes the entry slot read); the bare state as a value, a state write in
+;; value position, and ->> over the state refuse (nil). -> / cond-> over the
+;; state compile through the state compiler and materialize. Everything else
+;; recurses structurally; inner bindings extend ctx's env. A name an inner
+;; binding has bound resolves through env to that binding, shadowing a
+;; keylocal of the same name (the loop site admits such bodies under its own
+;; capture guards; the reduce site's scan still refuses them).
+
+(defn ksr-val-call [form ctx]
+  (let [els (ksr-val-seq (f1-acc-from form 0 (form-count form)) ctx)]
+    (if (nil? els) nil (make-list els))))
+
+(defn ksr-val-thread [form ctx last?]
+  (let [n (form-count form)]
+    (if (< n 2)
+      nil
+      (let [x0 (ksr-val (form-nth form 1) ctx)]
+        (if (nil? x0)
+          nil
+          (loop [i 2
+                 cur x0
+                 bad false]
+            (if (< i n)
+              (let [st (form-nth form i)
+                    st' (cond
+                          (reader-symbol? st) (make-list (accumulator-2 st cur))
+                          (form-list? st)
+                          (let [args (ksr-val-seq (f1-acc-from st 1 (form-count st)) ctx)]
+                            (if (nil? args)
+                              nil
+                              (if last?
+                                (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) (form-nth st 0)) (ksr-vec-push args cur)))
+                                (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth st 0)) cur) args)))))
+                          :else nil)]
+                (recur (+ i 1) (if (nil? st') cur st') (or bad (nil? st'))))
+              (if bad nil cur))))))))
+
+(defn ksr-val-seq [forms ctx]
+  (loop [i 0
+         a (reader-accum-new)
+         bad false]
+    (if (< i (form-count forms))
+      (let [v (ksr-val (form-nth forms i) ctx)]
+        (recur (+ i 1) (if (nil? v) a (reader-accum-push a v)) (or bad (nil? v))))
+      (if bad nil (make-vector a)))))
+
+(defn ksr-val [form ctx]
+  (cond
+    (reader-symbol? form)
+    (if (ksr-sym-named? form (reader-symbol-name (form-nth ctx 0)))
+      nil
+      ;; a symbol the body itself has bound (ctx env, via an inner let) names
+      ;; the generated binding of that name, never the keylocal it shadows:
+      ;; the keylocal read applies only while the name is unbound in the body
+      (if (nil? (ksr-env-form ctx form))
+        (let [p (ksr-keylocal-path ctx form)]
+          (if (nil? p) form (ksr-entry-read ctx p)))
+        form))
+    (form-vector? form)
+    (let [els (ksr-val-seq (f1-acc-from form 0 (form-count form)) ctx)]
+      (if (nil? els) nil (make-vector els)))
+    (form-map? form)
+    (let [els (ksr-val-seq (f1-acc-from form 0 (form-count form)) ctx)]
+      (if (nil? els) nil (reader-map (f1-acc-from els 0 (form-count els)))))
+    (form-set? form) nil
+    (form-list? form)
+    (let [n (form-count form)
+          h (if (> n 0) (form-nth form 0) nil)
+          rootname (reader-symbol-name (form-nth ctx 0))]
+      (cond
+        (nil? h) nil
+        (reader-keyword? h)
+        (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false)
+          (if (<= n 3) (ksr-entry-read ctx (make-vector (accumulator-1 h))) nil)
+          (ksr-val-call form ctx))
+        (form-list? h) (ksr-val-call form ctx)
+        (not (reader-symbol? h)) nil
+        :else
+        (let [hn (reader-symbol-name h)]
+          (cond
+            (= hn "quote") form
+            (= hn "syntax-quote") nil
+            (= hn rootname)
+            (if (if (>= n 2) (reader-keyword? (form-nth form 1)) false)
+              (if (<= n 3) (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 1)))) nil)
+              nil)
+            (= hn "get")
+            (if (if (if (>= n 3) (ksr-sym-named? (form-nth form 1) rootname) false) (reader-keyword? (form-nth form 2)) false)
+              (if (<= n 4) (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 2)))) nil)
+              (ksr-val-call form ctx))
+            (= hn "get-in")
+            (if (if (>= n 3) (ksr-sym-named? (form-nth form 1) rootname) false)
+              (let [pv (form-nth form 2)]
+                (if (if (form-vector? pv)
+                      (loop [i 0]
+                        (if (< i (form-count pv)) (if (reader-keyword? (form-nth pv i)) (recur (+ i 1)) false) true))
+                      false)
+                  (if (<= n 4) (ksr-entry-read ctx pv) nil)
+                  nil))
+              (ksr-val-call form ctx))
+            (or (= hn "assoc") (= hn "update") (= hn "assoc-in") (= hn "update-in") (= hn "dissoc") (= hn "merge"))
+            (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false) nil (ksr-val-call form ctx))
+            (= hn "->")
+            (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false)
+              (let [r (ksr-state form ctx (ksr-entry-chain (form-nth ctx 3)) (reader-accum-new))]
+                (if (nil? r) nil (ksr-materialize (form-nth ctx 3) (form-nth r 1) (make-vector (reader-accum-new)))))
+              (ksr-val-thread form ctx false))
+            (= hn "->>")
+            (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false) nil (ksr-val-thread form ctx true))
+            (= hn "cond->")
+            (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false)
+              (let [r (ksr-state form ctx (ksr-entry-chain (form-nth ctx 3)) (reader-accum-new))]
+                (if (nil? r) nil (ksr-materialize (form-nth ctx 3) (form-nth r 1) (make-vector (reader-accum-new)))))
+              nil)
+            (= hn "cond->>") nil
+            (= hn "if")
+            (if (or (= n 3) (= n 4))
+              (let [t' (ksr-val (form-nth form 1) ctx)
+                    a' (ksr-val (form-nth form 2) ctx)
+                    b' (if (= n 4) (ksr-val (form-nth form 3) ctx) :ksr-no-else)]
+                (if (or (nil? t') (nil? a') (nil? b'))
+                  nil
+                  (if (= n 4)
+                    (make-list (accumulator-4 h t' a' b'))
+                    (make-list (accumulator-3 h t' a')))))
+              nil)
+            (or (= hn "when") (= hn "when-not"))
+            (let [t' (ksr-val (form-nth form 1) ctx)
+                  b' (ksr-val-seq (f1-acc-from form 2 n) ctx)]
+              (if (or (nil? t') (nil? b'))
+                nil
+                (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) h) t') b'))))
+            (= hn "do")
+            (let [b' (ksr-val-seq (f1-acc-from form 1 n) ctx)]
+              (if (nil? b') nil (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) h) b'))))
+            (or (= hn "let") (= hn "loop"))
+            (let [bv (form-nth form 1)]
+              (if (form-vector? bv)
+                (let [r (loop [i 0
+                               cctx ctx
+                               bacc (reader-accum-new)
+                               bad false]
+                          (if (< i (form-count bv))
+                            (let [init' (ksr-val (form-nth bv (+ i 1)) cctx)]
+                              (recur (+ i 2)
+                                     (ksr-ctx-bind cctx (form-nth bv i) (form-nth bv (+ i 1)))
+                                     (if (nil? init') bacc (reader-accum-push (reader-accum-push bacc (form-nth bv i)) init'))
+                                     (or bad (nil? init'))))
+                            (make-vector (accumulator-3 cctx bacc bad))))
+                      body' (ksr-val-seq (f1-acc-from form 2 n) (form-nth r 0))]
+                  (if (or (form-nth r 2) (nil? body'))
+                    nil
+                    (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) h) (make-vector (form-nth r 1))) body'))))
+                nil))
+            (= hn "fn")
+            (let [i0 (if (reader-symbol? (form-nth form 1)) 2 1)]
+              (cond
+                (>= i0 n) nil
+                (form-vector? (form-nth form i0))
+                (let [b' (ksr-val-seq (f1-acc-from form (+ i0 1) n) ctx)]
+                  (if (nil? b')
+                    nil
+                    (make-list (ksr-acc-cat (f1-acc-from form 0 (+ i0 1)) b'))))
+                (form-list? (form-nth form i0))
+                (loop [i i0
+                       a (f1-acc-from form 0 i0)
+                       bad false]
+                  (if (< i n)
+                    (let [ar (form-nth form i)]
+                      (if (if (form-list? ar) (> (form-count ar) 0) false)
+                        (let [b' (ksr-val-seq (f1-acc-from ar 1 (form-count ar)) ctx)]
+                          (recur (+ i 1) (if (nil? b') a (reader-accum-push a (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) (form-nth ar 0)) b')))) (or bad (nil? b'))))
+                        (recur (+ i 1) a true)))
+                    (if bad nil (make-list a))))
+                :else nil))
+            (= hn "case")
+            (let [d' (ksr-val (form-nth form 1) ctx)]
+              (if (nil? d')
+                nil
+                (loop [i 2
+                       a (reader-accum-push (reader-accum-push (reader-accum-new) h) d')
+                       bad false]
+                  (if (< i n)
+                    (if (and (= i (- n 1)) (= 1 (bit-and (- n 2) 1)))
+                      (let [v (ksr-val (form-nth form i) ctx)]
+                        (recur (+ i 1) (if (nil? v) a (reader-accum-push a v)) (or bad (nil? v))))
+                      (let [v (ksr-val (form-nth form (+ i 1)) ctx)]
+                        (recur (+ i 2) (if (nil? v) a (reader-accum-push (reader-accum-push a (form-nth form i)) v)) (or bad (nil? v)))))
+                    (if bad nil (make-list a))))))
+            (= hn "cond")
+            (if (= 0 (bit-and (- n 1) 1))
+              (loop [i 1
+                     a (reader-accum-push (reader-accum-new) h)
+                     bad false]
+                (if (< i n)
+                  (let [t' (ksr-val (form-nth form i) ctx)
+                        v' (ksr-val (form-nth form (+ i 1)) ctx)]
+                    (recur (+ i 2) (if (or (nil? t') (nil? v')) a (reader-accum-push (reader-accum-push a t') v')) (or bad (nil? t') (nil? v'))))
+                  (if bad nil (make-list a))))
+              nil)
+            (= hn "try")
+            (loop [i 1
+                   a (reader-accum-push (reader-accum-new) h)
+                   bad false]
+              (if (< i n)
+                (let [el (form-nth form i)
+                      eh (if (form-list? el) (if (> (form-count el) 0) (form-nth el 0) nil) nil)
+                      ehn (if (reader-symbol? eh) (reader-symbol-name eh) "")]
+                  (cond
+                    (= ehn "catch")
+                    (let [b' (ksr-val-seq (f1-acc-from el 3 (form-count el)) ctx)]
+                      (recur (+ i 1) (if (nil? b') a (reader-accum-push a (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) eh) (form-nth el 1)) (form-nth el 2)) b')))) (or bad (nil? b'))))
+                    (= ehn "finally")
+                    (let [b' (ksr-val-seq (f1-acc-from el 1 (form-count el)) ctx)]
+                      (recur (+ i 1) (if (nil? b') a (reader-accum-push a (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) eh) b')))) (or bad (nil? b'))))
+                    :else
+                    (let [v (ksr-val el ctx)]
+                      (recur (+ i 1) (if (nil? v) a (reader-accum-push a v)) (or bad (nil? v))))))
+                (if bad nil (make-list a))))
+            (= hn "throw")
+            (let [v (ksr-val (form-nth form 1) ctx)]
+              (if (nil? v) nil (make-list (accumulator-2 h v))))
+            (or (= hn "var") (= hn "def") (= hn "defn") (= hn "defn-") (= hn "ns") (= hn "declare") (= hn "letfn")) nil
+            :else (ksr-val-call form ctx)))))
+    :else form))
+
+;; ── the state compiler ───────────────────────────────────────────────────────────────
+;; ksr-state compiles a form in STATE position to [bindings chain']: the form's
+;; value is the successor state. bindings is an accumulator of [sym form] pairs
+;; the caller sequences before the chain is consumed (arm merges re-wrap an
+;; arm's extra bindings in a let around that arm's chain values). A chain value
+;; is emitted once per slot; merges duplicate only tests / discriminants, which
+;; is why those must pass ksr-duplicable?.
+
+(defn ksr-chain-put [chain idx v]
+  (make-vector (loop [i 0
+                      a (reader-accum-new)]
+                 (if (< i (form-count chain))
+                   (recur (+ i 1) (reader-accum-push a (if (= i idx) v (form-nth chain i))))
+                   a))))
+
+(defn ksr-maybe-temp [bindings form]
+  (if (or (form-list? form) (form-vector? form) (form-map? form) (form-set? form))
+    (let [t (ksr-temp!)]
+      (make-vector (accumulator-2 (reader-accum-push (reader-accum-push bindings t) form) t)))
+    (make-vector (accumulator-2 bindings form))))
+
+(defn ksr-count-under [slots path]
+  (loop [i 0
+         c 0]
+    (if (< i (form-count slots))
+      (let [p (form-nth (form-nth slots i) 0)]
+        (recur (+ i 1) (if (if (< (form-count path) (form-count p))
+                             (loop [j 0]
+                               (if (< j (form-count path))
+                                 (if (mx= (form-nth path j) (form-nth p j)) (recur (+ j 1)) false)
+                                 true))
+                             false)
+                         (+ c 1)
+                         c)))
+      c)))
+
+;; resolve an assoc-in / update-in path form to [candidate-paths varsym-or-nil]:
+;; a fully literal path naming a leaf slot, or a path with exactly one symbol
+;; element whose keyword value set the env proves, every substitution naming a
+;; leaf slot
+(defn ksr-resolve-path [pv ctx]
+  (let [slots (form-nth ctx 3)]
+    (if (form-vector? pv)
+      (loop [i 0
+             varpos -1
+             bad false]
+        (if (< i (form-count pv))
+          (if (reader-keyword? (form-nth pv i))
+            (recur (+ i 1) varpos bad)
+            (if (reader-symbol? (form-nth pv i))
+              (recur (+ i 1) (if (>= varpos 0) varpos i) (or bad (>= varpos 0)))
+              (recur (+ i 1) varpos true)))
+          (if bad
+            nil
+            (if (< varpos 0)
+              (if (>= (ksr-slot-idx slots pv) 0)
+                (make-vector (accumulator-2 (make-vector (accumulator-1 pv)) nil))
+                nil)
+              (let [vs (ksr-value-set (form-nth pv varpos) ctx 0)]
+                (if (nil? vs)
+                  nil
+                  (loop [j 0
+                         a (reader-accum-new)
+                         bd false]
+                    (if (< j (form-count vs))
+                      (let [cand (make-vector (loop [k 0
+                                                     b (reader-accum-new)]
+                                                (if (< k (form-count pv))
+                                                  (recur (+ k 1) (reader-accum-push b (if (= k varpos) (form-nth vs j) (form-nth pv k))))
+                                                  b)))]
+                        (recur (+ j 1) (reader-accum-push a cand) (or bd (< (ksr-slot-idx slots cand) 0))))
+                      (if bd nil (make-vector (accumulator-2 (make-vector a) (form-nth pv varpos))))))))))))
+      nil)))
+
+;; assoc's pairs (a flat form vector of k v k v …) applied to a chain
+(defn ksr-apply-assoc [pairs ctx chain bindings]
+  (if (= 1 (bit-and (form-count pairs) 1))
+    nil
+    (let [slots (form-nth ctx 3)]
+      (loop [i 0
+             ch chain
+             bd false]
+      (if (< i (form-count pairs))
+        (let [k (form-nth pairs i)
+              v (form-nth pairs (+ i 1))]
+          (if (reader-keyword? k)
+            (let [path (make-vector (accumulator-1 k))
+                  idx (ksr-slot-idx slots path)]
+              (cond
+                (>= idx 0)
+                (let [v' (ksr-val v ctx)]
+                  (recur (+ i 2) (if (nil? v') ch (ksr-chain-put ch idx v')) (or bd (nil? v'))))
+                (ksr-path-prefix? slots path)
+                (if (form-map? v)
+                  (let [sub (ksr-init-slots v)]
+                    (if (if (nil? sub) true (not (= (ksr-count-under slots path) (form-count sub))))
+                      (recur (+ i 2) ch true)
+                      (loop [j 0
+                             ch2 ch
+                             bd2 bd]
+                        (if (< j (form-count sub))
+                          (let [sp (ksr-vec-push path (form-nth (form-nth sub j) 0))
+                                sidx (ksr-slot-idx slots sp)
+                                sv' (ksr-val (form-nth (form-nth sub j) 1) ctx)]
+                            (recur (+ j 1) (if (or (< sidx 0) (nil? sv')) ch2 (ksr-chain-put ch2 sidx sv')) (or bd2 (< sidx 0) (nil? sv'))))
+                          (recur (+ i 2) ch2 bd2)))))
+                  (recur (+ i 2) ch true))
+                :else (recur (+ i 2) ch true)))
+            (recur (+ i 2) ch true)))
+        (if bd nil (make-vector (accumulator-2 bindings ch))))))))
+
+;; update at a single keyword (a leaf slot)
+(defn ksr-apply-update [k f args ctx chain bindings]
+  (let [slots (form-nth ctx 3)
+        idx (if (reader-keyword? k) (ksr-slot-idx slots (make-vector (accumulator-1 k))) -1)]
+    (if (< idx 0)
+      nil
+      (let [f' (ksr-val f ctx)
+            args' (ksr-val-seq args ctx)]
+        (if (or (nil? f') (nil? args'))
+          nil
+          (make-vector (accumulator-2 bindings (ksr-chain-put chain idx (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) f') (form-nth chain idx)) args'))))))))))
+
+;; assoc-in at a resolved path
+(defn ksr-apply-assoc-in [pv v ctx chain bindings]
+  (let [r (ksr-resolve-path pv ctx)]
+    (if (nil? r)
+      nil
+      (let [cands (form-nth r 0)
+            varsym (form-nth r 1)
+            v' (ksr-val v ctx)]
+        (if (nil? v')
+          nil
+          (if (nil? varsym)
+            (make-vector (accumulator-2 bindings (ksr-chain-put chain (ksr-slot-idx (form-nth ctx 3) (form-nth cands 0)) v')))
+            (let [tb (ksr-maybe-temp bindings v')
+                  b2 (form-nth tb 0)
+                  v2 (form-nth tb 1)]
+              (make-vector (accumulator-2 b2 (loop [j 0
+                                                    ch chain]
+                                               (if (< j (form-count cands))
+                                                 (let [cand (form-nth cands j)
+                                                       idx (ksr-slot-idx (form-nth ctx 3) cand)]
+                                                   (recur (+ j 1) (ksr-chain-put ch idx (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 (reader-symbol "=") varsym (form-nth cand (- (form-count cand) 1)))) v2 (form-nth ch idx))))))
+                                                 ch)))))))))))
+
+;; update-in at a resolved path
+(defn ksr-apply-update-in [pv f args ctx chain bindings]
+  (let [r (ksr-resolve-path pv ctx)]
+    (if (nil? r)
+      nil
+      (let [cands (form-nth r 0)
+            varsym (form-nth r 1)
+            f' (ksr-val f ctx)
+            args' (ksr-val-seq args ctx)]
+        (if (or (nil? f') (nil? args'))
+          nil
+          (if (nil? varsym)
+            (let [idx (ksr-slot-idx (form-nth ctx 3) (form-nth cands 0))]
+              (make-vector (accumulator-2 bindings (ksr-chain-put chain idx (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) f') (form-nth chain idx)) args'))))))
+            (let [tb (ksr-maybe-temp bindings f')
+                  b1 (form-nth tb 0)
+                  f2 (form-nth tb 1)
+                  tb2 (loop [j 0
+                             b b1
+                             a2 (reader-accum-new)]
+                        (if (< j (form-count args'))
+                          (let [t (ksr-maybe-temp b (form-nth args' j))]
+                            (recur (+ j 1) (form-nth t 0) (reader-accum-push a2 (form-nth t 1))))
+                          (make-vector (accumulator-2 b (make-vector a2)))))
+                  b2 (form-nth tb2 0)
+                  args2 (form-nth tb2 1)]
+              (make-vector (accumulator-2 b2 (loop [j 0
+                                                    ch chain]
+                                               (if (< j (form-count cands))
+                                                 (let [cand (form-nth cands j)
+                                                       idx (ksr-slot-idx (form-nth ctx 3) cand)
+                                                       nv (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) f2) (form-nth ch idx)) args2))]
+                                                   (recur (+ j 1) (ksr-chain-put ch idx (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 (reader-symbol "=") varsym (form-nth cand (- (form-count cand) 1)))) nv (form-nth ch idx))))))
+                                                 ch)))))))))))
+
+;; one -> / cond-> step applied to a chain (the target is the chain itself)
+(defn ksr-state-step [step ctx chain bindings]
+  (cond
+    (reader-symbol? step) nil
+    (form-list? step)
+    (let [n (form-count step)
+          h (if (> n 0) (form-nth step 0) nil)
+          hn (if (reader-symbol? h) (reader-symbol-name h) "")]
+      (cond
+        (= hn "assoc") (if (>= n 2) (ksr-apply-assoc (f1-acc-from step 1 n) ctx chain bindings) nil)
+        (= hn "update") (if (>= n 3) (ksr-apply-update (form-nth step 1) (form-nth step 2) (f1-acc-from step 3 n) ctx chain bindings) nil)
+        (= hn "assoc-in") (if (>= n 3) (ksr-apply-assoc-in (form-nth step 1) (form-nth step 2) ctx chain bindings) nil)
+        (= hn "update-in") (if (>= n 4) (ksr-apply-update-in (form-nth step 1) (form-nth step 2) (f1-acc-from step 3 n) ctx chain bindings) nil)
+        :else nil))
+    :else nil))
+
+;; an arm's chain value at slot p, with the arm's extra bindings (beyond the
+;; base the merge started from) wrapped in a let around it
+(defn ksr-arm-val [r base p]
+  (let [rb (form-nth r 0)
+        v (form-nth (form-nth r 1) p)]
+    (if (= (form-count rb) (form-count base))
+      v
+      (make-list (accumulator-3 (reader-symbol "let")
+                                (make-vector (f1-acc-from (make-vector rb) (form-count base) (form-count rb)))
+                                v)))))
+
+
+(defn ksr-str-in? [v s]
+  (loop [i 0]
+    (if (< i (form-count v))
+      (if (= (form-nth v i) s) true (recur (+ i 1)))
+      false)))
+
+(defn ksr-state-seq [forms ctx chain bindings]
+  (let [n (form-count forms)]
+    (if (= n 0)
+      nil
+      (loop [i 0
+             b bindings
+             bad false]
+        (if (< i (- n 1))
+          (let [v (ksr-val (form-nth forms i) ctx)]
+            (if (nil? v)
+              (recur (+ i 1) b true)
+              (let [t (ksr-temp!)]
+                (recur (+ i 1) (reader-accum-push (reader-accum-push b t) v) bad))))
+          (if bad nil (ksr-state (form-nth forms (- n 1)) ctx chain b)))))))
+
+;; the no-default case proof: the discriminant is a slot read of path; the
+;; slot's init is a keyword among the clause constants; every write to the path
+;; writes a keyword among them (a write at a strict prefix must be a literal
+;; map holding such a keyword at the path's next key). Then the original case
+;; always matches a clause, so the merged per-slot cases — also defaultless —
+;; match too, and slots no arm changes emit no case at all
+(defn ksr-case-proof [d' arms ctx]
+  (let [slots (form-nth ctx 3)
+        idx (if (reader-symbol? d')
+              (loop [i 0]
+                (if (< i (form-count slots))
+                  (if (= (reader-symbol-name d') (reader-symbol-name (form-nth (form-nth slots i) 2))) i (recur (+ i 1)))
+                  -1))
+              -1)]
+    (if (< idx 0)
+      false
+      (let [path (form-nth (form-nth slots idx) 0)
+            initv (form-nth (form-nth slots idx) 1)
+            cs (loop [i 0
+                      a (reader-accum-new)
+                      bad false]
+                 (if (< i (form-count arms))
+                   (let [c (form-nth (form-nth arms i) 0)]
+                     (recur (+ i 1) (if (reader-keyword? c) (reader-accum-push a (.-name c)) a) (or bad (not (reader-keyword? c)))))
+                   (make-vector (accumulator-2 a bad))))
+            cnames (form-nth cs 0)
+            writes (form-nth ctx 4)]
+        (if (or (form-nth cs 1) (not (reader-keyword? initv)) (not (ksr-str-in? cnames (.-name initv))))
+          false
+          (loop [i 0]
+            (if (< i (form-count writes))
+              (let [wp (form-nth (form-nth writes i) 0)
+                    wv (form-nth (form-nth writes i) 1)]
+                (cond
+                  (mx= wp path)
+                  (if (if (reader-keyword? wv) (ksr-str-in? cnames (.-name wv)) false) (recur (+ i 1)) false)
+                  (if (< (form-count wp) (form-count path))
+                    (loop [j 0]
+                      (if (< j (form-count wp))
+                        (if (mx= (form-nth wp j) (form-nth path j)) (recur (+ j 1)) false)
+                        true))
+                    false)
+                  (if (and (form-map? wv) (= (- (form-count path) (form-count wp)) 1))
+                    (let [k (form-nth path (form-count wp))
+                          leaf (loop [j 0]
+                                 (if (< j (form-count wv))
+                                   (if (mx= (form-nth wv j) k) (form-nth wv (+ j 1)) (recur (+ j 2)))
+                                   :ksr-absent))]
+                      (if (if (reader-keyword? leaf) (ksr-str-in? cnames (.-name leaf)) false) (recur (+ i 1)) false))
+                    false)
+                  :else (recur (+ i 1))))
+              true)))))))
+
+(defn ksr-state [form ctx chain bindings]
+  (let [rootname (reader-symbol-name (form-nth ctx 0))]
+    (cond
+      (reader-symbol? form)
+      (if (ksr-sym-named? form rootname) (make-vector (accumulator-2 bindings chain)) nil)
+      (form-list? form)
+      (let [n (form-count form)
+            h (if (> n 0) (form-nth form 0) nil)
+            hn (if (reader-symbol? h) (reader-symbol-name h) "")]
+        (cond
+          (= hn "assoc")
+          (let [t (ksr-state (form-nth form 1) ctx chain bindings)]
+            (if (nil? t) nil (ksr-apply-assoc (f1-acc-from form 2 n) ctx (form-nth t 1) (form-nth t 0))))
+          (= hn "update")
+          (let [t (if (>= n 4) (ksr-state (form-nth form 1) ctx chain bindings) nil)]
+            (if (nil? t) nil (ksr-apply-update (form-nth form 2) (form-nth form 3) (f1-acc-from form 4 n) ctx (form-nth t 1) (form-nth t 0))))
+          (= hn "assoc-in")
+          (let [t (if (>= n 4) (ksr-state (form-nth form 1) ctx chain bindings) nil)]
+            (if (nil? t) nil (ksr-apply-assoc-in (form-nth form 2) (form-nth form 3) ctx (form-nth t 1) (form-nth t 0))))
+          (= hn "update-in")
+          (let [t (if (>= n 5) (ksr-state (form-nth form 1) ctx chain bindings) nil)]
+            (if (nil? t) nil (ksr-apply-update-in (form-nth form 2) (form-nth form 3) (f1-acc-from form 4 n) ctx (form-nth t 1) (form-nth t 0))))
+          (= hn "->")
+          (let [t (ksr-state (form-nth form 1) ctx chain bindings)]
+            (if (nil? t)
+              nil
+              (loop [i 2
+                     b (form-nth t 0)
+                     ch (form-nth t 1)
+                     bad false]
+                (if (< i n)
+                  (let [r (ksr-state-step (form-nth form i) ctx ch b)]
+                    (if (nil? r) (recur (+ i 1) b ch true) (recur (+ i 1) (form-nth r 0) (form-nth r 1) bad)))
+                  (if bad nil (make-vector (accumulator-2 b ch)))))))
+          (= hn "cond->")
+          (let [t (ksr-state (form-nth form 1) ctx chain bindings)]
+            (if (nil? t)
+              nil
+              (loop [i 2
+                     b (form-nth t 0)
+                     ch (form-nth t 1)
+                     bad false]
+                (if (< i n)
+                  (let [test' (ksr-val (form-nth form i) ctx)
+                        r (if (nil? test') nil (ksr-state-step (form-nth form (+ i 1)) ctx ch b))]
+                    (if (or (nil? test') (nil? r) (not (ksr-duplicable? test')) (not (= (form-count (form-nth r 0)) (form-count b))))
+                      (recur (+ i 2) b ch true)
+                      (recur (+ i 2)
+                             b
+                             (make-vector (loop [p 0
+                                                 a (reader-accum-new)]
+                                            (if (< p (form-count ch))
+                                              (recur (+ p 1) (reader-accum-push a (if (mx= (form-nth (form-nth r 1) p) (form-nth ch p))
+                                                                                     (form-nth ch p)
+                                                                                     (make-list (accumulator-4 (reader-symbol "if") test' (form-nth (form-nth r 1) p) (form-nth ch p))))))
+                                              a)))
+                             bad)))
+                  (if bad nil (make-vector (accumulator-2 b ch)))))))
+          ;; arm agreement on a slot means the arms assign it the same value,
+          ;; not that it keeps its entry value: the merged element is the
+          ;; agreed arm value (the case merge follows the same rule)
+          (= hn "if")
+          (if (or (= n 3) (= n 4))
+            (let [test' (ksr-val (form-nth form 1) ctx)
+                  rt (if (nil? test') nil (ksr-state (form-nth form 2) ctx chain bindings))
+                  re (if (= n 4) (if (nil? test') nil (ksr-state (form-nth form 3) ctx chain bindings)) (make-vector (accumulator-2 bindings chain)))]
+              (if (or (nil? test') (nil? rt) (nil? re) (not (ksr-duplicable? test')))
+                nil
+                (make-vector (accumulator-2 bindings (make-vector (loop [p 0
+                                                                         a (reader-accum-new)]
+                                                                    (if (< p (form-count chain))
+                                                                      (recur (+ p 1) (reader-accum-push a (if (mx= (ksr-arm-val rt bindings p) (ksr-arm-val re bindings p))
+                                                                                                            (ksr-arm-val rt bindings p)
+                                                                                                            (make-list (accumulator-4 (reader-symbol "if") test' (ksr-arm-val rt bindings p) (ksr-arm-val re bindings p))))))
+                                                                      a)))))))
+            nil)
+          (or (= hn "when") (= hn "when-not"))
+          (let [test' (ksr-val (form-nth form 1) ctx)
+                r (if (nil? test') nil (ksr-state-seq (f1-acc-from form 2 n) ctx chain bindings))]
+            (if (or (nil? test') (nil? r) (not (ksr-duplicable? test')))
+              nil
+              (make-vector (accumulator-2 bindings (make-vector (loop [p 0
+                                                                       a (reader-accum-new)]
+                                                                  (if (< p (form-count chain))
+                                                                    (recur (+ p 1) (reader-accum-push a (if (mx= (ksr-arm-val r bindings p) (form-nth chain p))
+                                                                                                          (form-nth chain p)
+                                                                                                          (if (= hn "when")
+                                                                                                            (make-list (accumulator-4 (reader-symbol "if") test' (ksr-arm-val r bindings p) (form-nth chain p)))
+                                                                                                            (make-list (accumulator-4 (reader-symbol "if") test' (form-nth chain p) (ksr-arm-val r bindings p)))))))
+                                                                    a)))))))
+          (= hn "cond")
+          (if (if (>= n 5) (and (reader-keyword? (form-nth form (- n 2))) (= (name (form-nth form (- n 2))) "else")) false)
+            (let [arms (loop [i 1
+                              a (reader-accum-new)
+                              bad false]
+                         (if (< i n)
+                           (let [else? (and (reader-keyword? (form-nth form i)) (= (name (form-nth form i)) "else"))
+                                 t' (if else? (reader-keyword "else") (ksr-val (form-nth form i) ctx))
+                                 r (if (nil? t') nil (ksr-state (form-nth form (+ i 1)) ctx chain bindings))]
+                             (recur (+ i 2) (if (nil? r) a (reader-accum-push a (make-vector (accumulator-2 t' r)))) (or bad (nil? t') (nil? r) (if else? false (not (ksr-duplicable? t'))))))
+                           (make-vector (accumulator-2 a bad))))]
+              (if (form-nth arms 1)
+                nil
+                (make-vector (accumulator-2 bindings (make-vector (loop [p 0
+                                                                         a (reader-accum-new)]
+                                                                    (if (< p (form-count chain))
+                                                                      (recur (+ p 1) (reader-accum-push a (if (loop [q 0]
+                                                                                                                     (if (< q (form-count (form-nth arms 0)))
+                                                                                                                       (if (mx= (ksr-arm-val (form-nth (form-nth (form-nth arms 0) q) 1) bindings p) (form-nth chain p)) (recur (+ q 1)) false)
+                                                                                                                       true))
+                                                                                                            (form-nth chain p)
+                                                                                                            (make-list (loop [q 0
+                                                                                                                              b (reader-accum-push (reader-accum-new) (reader-symbol "cond"))]
+                                                                                                                         (if (< q (form-count (form-nth arms 0)))
+                                                                                                                           (recur (+ q 1) (reader-accum-push (reader-accum-push b (form-nth (form-nth (form-nth arms 0) q) 0)) (ksr-arm-val (form-nth (form-nth (form-nth arms 0) q) 1) bindings p)))
+                                                                                                                           b))))))
+                                                                      a)))))))
+            nil)
+          (= hn "case")
+          (let [d' (ksr-val (form-nth form 1) ctx)
+                has-def (= 1 (bit-and (- n 2) 1))
+                arms (loop [i 3
+                            a (reader-accum-new)
+                            bad false]
+                       (if (< i (if has-def (- n 1) n))
+                         (let [c (form-nth form (- i 1))
+                               r (ksr-state (form-nth form i) ctx chain bindings)]
+                           (recur (+ i 2) (if (nil? r) a (reader-accum-push a (make-vector (accumulator-2 c r)))) (or bad (nil? r) (form-list? c) (form-vector? c) (form-map? c) (form-set? c))))
+                         (make-vector (accumulator-2 a bad))))
+                rdef (if has-def (ksr-state (form-nth form (- n 1)) ctx chain bindings) (make-vector (accumulator-2 bindings chain)))
+                armv (form-nth arms 0)]
+            (if (or (nil? d') (nil? rdef) (form-nth arms 1) (not (ksr-duplicable? d')) (if has-def false (not (ksr-case-proof d' armv ctx))))
+              nil
+              (make-vector (accumulator-2 bindings (make-vector (loop [p 0
+                                                                       a (reader-accum-new)]
+                                                                  (if (< p (form-count chain))
+                                                                    (recur (+ p 1) (reader-accum-push a (if (loop [q 0]
+                                                                                                                   (if (< q (form-count armv))
+                                                                                                                     (if (mx= (ksr-arm-val (form-nth (form-nth armv q) 1) bindings p) (ksr-arm-val rdef bindings p)) (recur (+ q 1)) false)
+                                                                                                                     true))
+                                                                                                          (ksr-arm-val rdef bindings p)
+                                                                                                          (make-list (loop [q 0
+                                                                                                                            b (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "case")) d')]
+                                                                                                                       (if (< q (form-count armv))
+                                                                                                                         (recur (+ q 1) (reader-accum-push (reader-accum-push b (form-nth (form-nth armv q) 0)) (ksr-arm-val (form-nth (form-nth armv q) 1) bindings p)))
+                                                                                                                         (if has-def (reader-accum-push b (ksr-arm-val rdef bindings p)) b)))))))
+                                                                    a)))))))
+          (= hn "let")
+          (let [bv (form-nth form 1)]
+            (if (form-vector? bv)
+              (let [r (loop [i 0
+                             cctx ctx
+                             b bindings
+                             bad false]
+                        (if (< i (form-count bv))
+                          (let [init' (ksr-val (form-nth bv (+ i 1)) cctx)]
+                            (recur (+ i 2)
+                                   (ksr-ctx-bind cctx (form-nth bv i) (form-nth bv (+ i 1)))
+                                   (if (nil? init') b (reader-accum-push (reader-accum-push b (form-nth bv i)) init'))
+                                   (or bad (nil? init'))))
+                          (make-vector (accumulator-3 cctx b bad))))]
+                (if (form-nth r 2) nil (ksr-state-seq (f1-acc-from form 2 n) (form-nth r 0) chain (form-nth r 1))))
+              nil))
+          (= hn "do") (ksr-state-seq (f1-acc-from form 1 n) ctx chain bindings)
+          ;; step (3): a call to the site's record constructor — the successor
+          ;; state's fields are the call's arguments, each a value form read
+          ;; against the entry slots, and the chain is the argument vector
+          ;; itself (parallel to the field slots)
+          (if (> (form-count ctx) 5)
+            (if (nil? (form-nth ctx 5))
+              false
+              (= hn (reader-symbol-name (form-nth (form-nth ctx 5) 0))))
+            false)
+          (if (= n (+ 1 (form-count (form-nth (form-nth ctx 5) 1))))
+            (let [args (ksr-val-seq (f1-acc-from form 1 n) ctx)]
+              (if (nil? args)
+                nil
+                (make-vector (accumulator-2 bindings args))))
+            nil)
+          :else nil))
+      :else nil)))
+
+;; every symbol occurring in a form, quote skipped
+(defn ksr-all-syms [form]
+  (cond
+    (reader-symbol? form) (make-vector (accumulator-1 form))
+    (or (form-list? form) (form-vector? form) (form-map? form) (form-set? form))
+    (if (if (form-list? form)
+          (if (> (form-count form) 0)
+            (let [h (form-nth form 0)]
+              (if (reader-symbol? h) (let [hn (reader-symbol-name h)] (or (= hn "quote") (= hn "syntax-quote"))) false))
+            false)
+          false)
+      (make-vector (reader-accum-new))
+      (make-vector (loop [i 0
+                          a (reader-accum-new)]
+                     (if (< i (form-count form))
+                       (recur (+ i 1) (ksr-acc-cat a (ksr-all-syms (form-nth form i))))
+                       a))))
+    :else (make-vector (reader-accum-new))))
+
+;; special-form head names: a site local sharing one of these names is not a
+;; capture (the body occurrence is the special form, not a var reference)
+(def ksr-head-names
+  (make-vector (loop [i 0
+                      a (reader-accum-new)
+                      hs ["let" "loop" "fn" "if" "do" "case" "cond" "when" "when-not" "->" "->>" "cond->" "cond->>" "quote" "syntax-quote" "try" "catch" "finally" "throw" "recur" "var" "new" "set!" "def" "defn" "defn-" "ns" "declare" "letfn"]]
+                 (if (< i (count hs))
+                   (recur (+ i 1) (reader-accum-push a (reader-symbol (nth hs i))) hs)
+                   a))))
+
+(def ksr-sites (atom 0))
+
+;; rewrite one walked (reduce stepfn init coll) site, or nil to leave it be
+(defn ksr-rewrite-site [form ns ordinal locals]
+  (let [step (form-nth form 1)
+        init (form-nth form 2)
+        coll (form-nth form 3)]
+    (if (reader-symbol? step)
+      (let [sn (reader-symbol-name step)
+            sns (reader-symbol-ns step)
+            entry (if (or (nil? sns) (= sns (vs.analyzer-scope/nsc-name ns))) (ksr-def-entry (ksr-qname ns sn)) nil)
+            tpl (if (nil? entry) nil (ksr-template entry))]
+        (if (nil? tpl)
+          nil
+          (let [root (form-nth tpl 0)
+                elem (form-nth tpl 1)
+                keylocals (form-nth tpl 2)
+                body (form-nth tpl 3)
+                slots0 (ksr-init-slots init)]
+            (if (or (nil? slots0) (= (form-count slots0) 0) (ksr-slots-dup? slots0))
+              nil
+              (let [slots (make-vector (loop [i 0
+                                              a (reader-accum-new)]
+                                         (if (< i (form-count slots0))
+                                           (recur (+ i 1) (reader-accum-push a (make-vector (accumulator-3 (form-nth (form-nth slots0 i) 0) (form-nth (form-nth slots0 i) 1) (ksr-slot-sym ordinal (form-nth (form-nth slots0 i) 0))))))
+                                           a)))
+                    xs (reader-symbol (str "ksr$xs$" ordinal))
+                    gens (ksr-vec-push (make-vector (loop [i 0
+                                                          a (reader-accum-new)]
+                                                      (if (< i (form-count slots))
+                                                        (recur (+ i 1) (reader-accum-push a (form-nth (form-nth slots i) 2)))
+                                                        a)))
+                                       xs)
+                    keys-ok (let [ko (loop [i 0]
+                              (if (< i (form-count keylocals))
+                                (let [p (form-nth (form-nth keylocals i) 1)]
+                                  (if (or (>= (ksr-slot-idx slots p) 0) (ksr-path-prefix? slots p)) (recur (+ i 1)) false))
+                                true))] ko)
+                    bound (ksr-all-bound body)
+                    shadow-bad (or (ksr-vec-has-sym? bound (reader-symbol-name root))
+                                   (ksr-vec-has-sym? bound (reader-symbol-name elem))
+                                   (loop [i 0]
+                                     (if (< i (form-count keylocals))
+                                       (if (ksr-vec-has-sym? bound (reader-symbol-name (form-nth (form-nth keylocals i) 0))) true (recur (+ i 1)))
+                                       false)))
+                    syms (ksr-all-syms body)
+                    free-bad (loop [i 0]
+                               (if (< i (form-count locals))
+                                 (let [ln (reader-symbol-name (form-nth locals i))]
+                                   (if (if (ksr-vec-has-sym? syms ln)
+                                         (if (= ln (reader-symbol-name root)) false
+                                           (if (= ln (reader-symbol-name elem)) false
+                                             (if (loop [j 0]
+                                                   (if (< j (form-count keylocals))
+                                                     (if (= ln (reader-symbol-name (form-nth (form-nth keylocals j) 0))) true (recur (+ j 1)))
+                                                     false))
+                                               false
+                                               (not (ksr-vec-has-sym? ksr-head-names ln)))))
+                                         false)
+                                     true
+                                     (recur (+ i 1))))
+                                 false))]
+                (if (or (not keys-ok) shadow-bad free-bad (ksr-form-has-sym? body gens) (ksr-form-has-sym? form gens))
+                  nil
+                  (let [ctx (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) root) keylocals) (make-vector (reader-accum-new))) slots) (ksr-collect-writes body (reader-symbol-name root))) nil))
+                        r (ksr-state-seq body ctx (ksr-entry-chain slots) (reader-accum-new))]
+                    (if (nil? r)
+                      nil
+                      (let [bindvec (make-vector (form-nth r 0))
+                            chain' (form-nth r 1)
+                            loopbinds (make-vector (loop [i 0
+                                                          a (reader-accum-new)]
+                                                     (if (< i (form-count slots))
+                                                       (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth (form-nth slots i) 2)) (form-nth (form-nth slots i) 1)))
+                                                       (reader-accum-push (reader-accum-push a xs) (make-list (accumulator-2 (reader-symbol "seq") coll))))))
+                            recurargs (make-vector (loop [i 0
+                                                          a (reader-accum-new)]
+                                                     (if (< i (form-count chain'))
+                                                       (recur (+ i 1) (reader-accum-push a (form-nth chain' i)))
+                                                       (reader-accum-push a (make-list (accumulator-2 (reader-symbol "next") xs))))))
+                            inner (make-list (accumulator-3 (reader-symbol "let")
+                                                            (make-vector (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) elem) (make-list (accumulator-2 (reader-symbol "first") xs))) bindvec))
+                                                            (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) (reader-symbol "recur")) recurargs))))
+                            result (ksr-materialize slots (ksr-entry-chain slots) (make-vector (reader-accum-new)))]
+                        (make-list (accumulator-3 (reader-symbol "loop")
+                                                  loopbinds
+                                                  (make-list (accumulator-4 (reader-symbol "if") xs inner result)))))))))))))
+      nil)))
+
+;; ── step (2): the loop site ──────────────────────────────────────────────────
+;; (loop [.. s <literal map> ..] (if test (recur .. (step s extra?) ..) exit)):
+;; the step fn is inlined over slot locals exactly as at a reduce site; the
+;; test, the exit, the step call's extra arg and the non-state recur args are
+;; read-walked against the state (field reads become slot reads, a bare state
+;; becomes one materialization at that position). Any shape the compilers
+;; below do not read exactly returns nil and the site keeps the source's loop.
+
+;; ── step (3): the record site ──
+;; (reduce step (->Rec a1 … aN) coll), where Rec is a noted defrecord of N
+;; fields: the record's fields become the slots (in defrecord order), the
+;; constructor call's arguments are the slots' entry values, and the loop's
+;; exit builds (->Rec …) once over the final chain instead of materializing
+;; a map. The step body compiles through the same ksr-state machinery as a
+;; map site — field reads are entry reads, assoc / update / if / let compose
+;; over the fields, and a call to the record's own constructor is the
+;; successor-state form (ksr-state's ctor case). Any shape outside the
+;; contract returns nil and the site keeps the source's reduce.
+
+;; an init argument the record site can carry: an atom or a symbol (a var or
+;; local read once, at loop entry, in the same scope the source's constructor
+;; call reads it in). A compound form is refused — it has no slot spelling.
+(defn ksr-rec-init-arg? [x]
+  (not (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))))
+
+;; a call in the body to a same-named constructor of a different namespace?
+;; (ksr-state matches the ctor by name; a foreign ->Rec is not the site's)
+(defn ksr-rec-foreign-ctor? [form cname cns]
+  (cond
+    (form-list? form)
+    (let [h (if (> (form-count form) 0) (form-nth form 0) nil)
+          hn (if (reader-symbol? h) (reader-symbol-name h) "")]
+      (if (or (= hn "quote") (= hn "syntax-quote"))
+        false
+        (if (if (reader-symbol? h)
+              (if (= hn cname) (not (= (reader-symbol-ns h) cns)) false)
+              false)
+          true
+          (loop [i 0]
+            (if (< i (form-count form))
+              (if (ksr-rec-foreign-ctor? (form-nth form i) cname cns) true (recur (+ i 1)))
+              false)))))
+    (or (form-vector? form) (form-map? form) (form-set? form))
+    (loop [i 0]
+      (if (< i (form-count form))
+        (if (ksr-rec-foreign-ctor? (form-nth form i) cname cns) true (recur (+ i 1)))
+        false))
+    :else false))
+
+(defn ksr-rewrite-rec-site [form ns ordinal locals]
+  (let [step (form-nth form 1)
+        init (form-nth form 2)
+        coll (form-nth form 3)]
+    (if (and (reader-symbol? step) (form-list? init) (> (form-count init) 1))
+      (let [head (form-nth init 0)]
+        (if (reader-symbol? head)
+          (let [cname (reader-symbol-name head)
+                cns (reader-symbol-ns head)
+                cq (if (nil? cns) (ksr-qname ns cname) (str cns "/" cname))
+                rec (ksr-rec-by-ctor cq)
+                fields (if (nil? rec) nil (form-nth rec 2))]
+            (if (or (nil? fields) (not (= (form-count fields) (- (form-count init) 1))))
+              nil
+              (let [sn (reader-symbol-name step)
+                    sns (reader-symbol-ns step)
+                    entry (if (or (nil? sns) (= sns (vs.analyzer-scope/nsc-name ns))) (ksr-def-entry (ksr-qname ns sn)) nil)
+                    tpl (if (nil? entry) nil (ksr-template entry))]
+                (if (or (nil? tpl) (not (= (form-count (form-nth tpl 2)) 0)))
+                  nil
+                  (let [root (form-nth tpl 0)
+                        elem (form-nth tpl 1)
+                        keylocals (form-nth tpl 2)
+                        body (form-nth tpl 3)
+                        slots0 (make-vector (loop [i 0
+                                                   a (reader-accum-new)]
+                                              (if (< i (form-count fields))
+                                                (recur (+ i 1) (reader-accum-push a (make-vector (accumulator-2 (make-vector (accumulator-1 (form-nth fields i))) (form-nth init (+ i 1))))))
+                                                a)))
+                        init-ok (loop [i 1]
+                                  (if (< i (form-count init))
+                                    (if (ksr-rec-init-arg? (form-nth init i)) (recur (+ i 1)) false)
+                                    true))]
+                    (if (or (not init-ok) (ksr-slots-dup? slots0))
+                      nil
+                      (let [slots (make-vector (loop [i 0
+                                                      a (reader-accum-new)]
+                                                 (if (< i (form-count slots0))
+                                                   (recur (+ i 1) (reader-accum-push a (make-vector (accumulator-3 (form-nth (form-nth slots0 i) 0) (form-nth (form-nth slots0 i) 1) (ksr-slot-sym ordinal (form-nth (form-nth slots0 i) 0))))))
+                                                   a)))
+                            xs (reader-symbol (str "ksr$xs$" ordinal))
+                            bound (ksr-all-bound body)
+                            shadow-bad (or (ksr-vec-has-sym? bound (reader-symbol-name root))
+                                           (ksr-vec-has-sym? bound (reader-symbol-name elem))
+                                           (ksr-vec-has-sym? bound cname)
+                                           (ksr-rec-foreign-ctor? body cname cns))
+                            syms (ksr-all-syms body)
+                            free-bad (loop [i 0]
+                                       (if (< i (form-count locals))
+                                         (let [ln (reader-symbol-name (form-nth locals i))]
+                                           (if (if (ksr-vec-has-sym? syms ln)
+                                                 (if (= ln (reader-symbol-name root)) false
+                                                   (if (= ln (reader-symbol-name elem)) false
+                                                     (not (ksr-vec-has-sym? ksr-head-names ln))))
+                                                 false)
+                                             true
+                                             (recur (+ i 1))))
+                                         false))
+                            gens-bad (loop [i 0]
+                                       (if (< i (form-count slots))
+                                         (let [gn (reader-symbol-name (form-nth (form-nth slots i) 2))]
+                                           (if (or (ksr-form-has-sym? body gn) (ksr-form-has-sym? form gn))
+                                             true
+                                             (recur (+ i 1))))
+                                         (or (ksr-form-has-sym? body (reader-symbol-name xs))
+                                             (ksr-form-has-sym? form (reader-symbol-name xs)))))]
+                        (if (or shadow-bad free-bad gens-bad)
+                          nil
+                          (let [rec-info (make-vector (accumulator-2 head fields))
+                                ctx (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) root) keylocals) (make-vector (reader-accum-new))) slots) (ksr-collect-writes body (reader-symbol-name root))) rec-info))
+                                r (ksr-state-seq body ctx (ksr-entry-chain slots) (reader-accum-new))]
+                            (if (nil? r)
+                              nil
+                              (let [bindvec (make-vector (form-nth r 0))
+                                    chain' (form-nth r 1)
+                                    loopbinds (make-vector (loop [i 0
+                                                                  a (reader-accum-new)]
+                                                             (if (< i (form-count slots))
+                                                               (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth (form-nth slots i) 2)) (form-nth (form-nth slots i) 1)))
+                                                               (reader-accum-push (reader-accum-push a xs) (make-list (accumulator-2 (reader-symbol "seq") coll))))))
+                                    recurargs (make-vector (loop [i 0
+                                                                  a (reader-accum-new)]
+                                                             (if (< i (form-count chain'))
+                                                               (recur (+ i 1) (reader-accum-push a (form-nth chain' i)))
+                                                               (reader-accum-push a (make-list (accumulator-2 (reader-symbol "next") xs))))))
+                                    inner (make-list (accumulator-3 (reader-symbol "let")
+                                                                    (make-vector (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) elem) (make-list (accumulator-2 (reader-symbol "first") xs))) bindvec))
+                                                                    (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) (reader-symbol "recur")) recurargs))))
+                                    result (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) head) (ksr-entry-chain slots)))]
+                                (make-list (accumulator-3 (reader-symbol "loop")
+                                                          loopbinds
+                                                          (make-list (accumulator-4 (reader-symbol "if") xs inner result)))))))))))))))
+          nil))
+      nil)))
+
+(declare ksr-exit-form)
+
+;; a let / loop binding vector that binds the state name (plainly or by
+;; destructuring)? a non-vector binding form refuses the exit walk outright
+(defn ksr-exit-binds-root? [bv rootname]
+  (if (form-vector? bv)
+    (loop [i 0]
+      (if (< i (form-count bv))
+        (if (ksr-vec-has-sym? (ksr-bound-syms (form-nth bv i)) rootname)
+          true
+          (recur (+ i 2)))
+        false))
+    true))
+
+;; element-wise exit walk of a list form; nil when any element refuses
+(defn ksr-exit-list [form root slots]
+  (let [r (loop [i 0
+                 a (reader-accum-new)
+                 bad false]
+            (if (< i (form-count form))
+              (let [x (ksr-exit-form (form-nth form i) root slots)]
+                (recur (+ i 1) (if (nil? x) a (reader-accum-push a x)) (if (nil? x) true bad)))
+              (make-vector (accumulator-2 a bad))))]
+    (if (form-nth r 1) nil (make-list (form-nth r 0)))))
+
+;; element-wise exit walk of a vector or map form; nil when any element refuses
+(defn ksr-exit-coll [form root slots vec?]
+  (let [r (loop [i 0
+                 a (reader-accum-new)
+                 bad false]
+            (if (< i (form-count form))
+              (let [x (ksr-exit-form (form-nth form i) root slots)]
+                (recur (+ i 1) (if (nil? x) a (reader-accum-push a x)) (if (nil? x) true bad)))
+              (make-vector (accumulator-2 a bad))))]
+    (if (form-nth r 1)
+      nil
+      (if vec? (make-vector (form-nth r 0)) (reader-map (form-nth r 0))))))
+
+;; a value form read against the loop state. nil (refuse) on: a keyword / get
+;; read whose key is not a literal keyword or whose arity the read cannot
+;; settle, the state under fn / quote / syntax-quote / comment or inside a
+;; set, a let / loop binding the state name, the state called as a fn on a
+;; non-keyword
+(defn ksr-exit-form [form root slots]
+  (let [ctx (make-vector (reader-accum-push (accumulator-3 root (make-vector (reader-accum-new)) (make-vector (reader-accum-new))) slots))]
+    (cond
+      (mx= form root) (ksr-materialize slots (ksr-entry-chain slots) (make-vector (reader-accum-new)))
+      (reader-symbol? form) form
+      (form-list? form)
+      (let [n (form-count form)
+            h (if (> n 0) (form-nth form 0) nil)
+            hn (if (if (nil? h) false (reader-symbol? h)) (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) "") "")]
+        (cond
+          (and (reader-keyword? h) (>= n 2) (mx= (form-nth form 1) root))
+          (cond
+            (= n 2) (ksr-entry-read ctx (make-vector (accumulator-1 h)))
+            (= n 3) (let [r (ksr-entry-read ctx (make-vector (accumulator-1 h)))]
+                      (if (nil? r) (ksr-exit-form (form-nth form 2) root slots) r))
+            :else nil)
+          (mx= h root)
+          (if (and (= n 2) (reader-keyword? (form-nth form 1)))
+            (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 1))))
+            nil)
+          (and (= hn "get") (>= n 3) (mx= (form-nth form 1) root) (reader-keyword? (form-nth form 2)))
+          (cond
+            (= n 3) (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 2))))
+            (= n 4) (let [r (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 2))))]
+                      (if (nil? r) (ksr-exit-form (form-nth form 3) root slots) r))
+            :else nil)
+          (or (= hn "quote") (= hn "syntax-quote") (= hn "comment") (= hn "fn") (= hn "fn*")) nil
+          (and (or (= hn "let") (= hn "loop")) (ksr-exit-binds-root? (form-nth form 1) (reader-symbol-name root))) nil
+          :else (ksr-exit-list form root slots)))
+      (form-vector? form) (ksr-exit-coll form root slots true)
+      (form-map? form) (ksr-exit-coll form root slots false)
+      (form-set? form) nil
+      :else form)))
+
+;; the step template for a loop site: ksr-template's two-param contract, or a
+;; one-param step (a symbol param, or a {:keys [...] :as s} param) whose elem
+;; is nil — the loop carries no per-iteration element beyond the recur args
+(defn ksr-template-loop [entry]
+  (let [t (ksr-template entry)]
+    (if (nil? t)
+      (if (nil? entry)
+        nil
+        (let [flags (form-nth entry 2)]
+          (if (if (nil? flags) false (ksr-vec-has? flags :twice-defined))
+            nil
+            (let [parts (ksr-defn-parts (form-nth entry 1))
+                  params (if (nil? parts) nil (form-nth parts 1))
+                  body (if (nil? parts) nil (form-nth parts 2))]
+              (if (if (nil? params) false (= (form-count params) 1))
+                (let [p0 (form-nth params 0)]
+                  (cond
+                    (reader-symbol? p0)
+                    (make-vector (reader-accum-push (accumulator-3 p0 nil (make-vector (reader-accum-new))) body))
+                    (form-map? p0)
+                    (let [kl (loop [j 0
+                                    names (reader-accum-new)
+                                    as nil
+                                    bad false]
+                               (if (< j (form-count p0))
+                                 (let [k (form-nth p0 j)
+                                       v (form-nth p0 (+ j 1))]
+                                   (cond
+                                     (and (reader-keyword? k) (= (name k) "keys")) (recur (+ j 2) (ksr-acc-cat names v) as bad)
+                                     (and (reader-keyword? k) (= (name k) "as")) (recur (+ j 2) names v bad)
+                                     :else (recur (+ j 2) names as true)))
+                                 (make-vector (accumulator-3 (make-vector names) as bad))))]
+                      (if (or (form-nth kl 2) (nil? (form-nth kl 1)))
+                        nil
+                        (let [names (form-nth kl 0)]
+                          (make-vector (reader-accum-push (accumulator-3 (form-nth kl 1)
+                                                                         nil
+                                                                         (make-vector (loop [q 0
+                                                                                             a (reader-accum-new)]
+                                                                                        (if (< q (form-count names))
+                                                                                          (recur (+ q 1)
+                                                                                                 (reader-accum-push a
+                                                                                                                    (make-vector (accumulator-2 (form-nth names q)
+                                                                                                                                                (make-vector (accumulator-1 (reader-keyword (reader-symbol-name (form-nth names q)))))))))
+                                                                                          a))))
+                                                           body)))))
+                    :else nil))
+                nil)))))
+      t)))
+
+;; the binding ordinal of a loop's state: the first binding whose init is a
+;; literal map; -1 when there is none
+(defn ksr-loop-state-idx [bv nb]
+  (loop [i 0]
+    (if (< i nb)
+      (if (and (reader-symbol? (form-nth bv (* i 2)))
+               (form-map? (form-nth bv (+ (* i 2) 1))))
+        i
+        (recur (+ i 1)))
+      -1)))
+
+;; (loop [.. s init ..] (if test (recur .. (step s extra?) ..) exit)) over slot
+;; locals; nil on any shape outside the contract (ksr-rewrite-site's bails,
+;; plus: the body is not exactly one if form, the then arm is not a recur of
+;; the loop's arity, the state recur arg is not a call of the step on the
+;; state binding, or a read-walked position refuses)
+(defn ksr-rewrite-loop-site [form ns ordinal locals]
+  (let [bv (form-nth form 1)
+        nb (if (form-vector? bv) (/ (form-count bv) 2) 0)
+        body (if (= (form-count form) 3) (form-nth form 2) nil)]
+    (if (or (< nb 1)
+            (not (= (* nb 2) (form-count bv)))
+            (nil? body)
+            (not (form-list? body))
+            (not (and (reader-symbol? (form-nth body 0)) (nil? (reader-symbol-ns (form-nth body 0))) (= (reader-symbol-name (form-nth body 0)) "if")))
+            (not (or (= (form-count body) 3) (= (form-count body) 4))))
+      nil
+      (let [then (form-nth body 2)
+            si (ksr-loop-state-idx bv nb)]
+        (if (or (< si 0)
+                (not (form-list? then))
+                (not (and (reader-symbol? (form-nth then 0)) (nil? (reader-symbol-ns (form-nth then 0))) (= (reader-symbol-name (form-nth then 0)) "recur")))
+                (not (= (form-count then) (+ nb 1))))
+          nil
+          (let [state-sym (form-nth bv (* si 2))
+                slots0 (ksr-init-slots (form-nth bv (+ (* si 2) 1)))
+                ra (form-nth then (+ si 1))]
+            (if (or (nil? slots0)
+                    (= (form-count slots0) 0)
+                    (ksr-slots-dup? slots0)
+                    (not (form-list? ra))
+                    (< (form-count ra) 2)
+                    (not (reader-symbol? (form-nth ra 0)))
+                    (not (mx= (form-nth ra 1) state-sym)))
+              nil
+              (let [step (form-nth ra 0)
+                    sn (reader-symbol-name step)
+                    sns (reader-symbol-ns step)
+                    tpl (if (or (nil? sns) (= sns (vs.analyzer-scope/nsc-name ns)))
+                          (ksr-template-loop (ksr-def-entry (ksr-qname ns sn)))
+                          nil)]
+                (if (or (nil? tpl)
+                        (ksr-vec-has-sym? locals sn)
+                        (loop [j 0]
+                          (if (< j nb)
+                            (if (and (reader-symbol? (form-nth bv (* j 2)))
+                                     (= (reader-symbol-name (form-nth bv (* j 2))) sn))
+                              true
+                              (recur (+ j 1)))
+                            false))
+                        (not (= (form-count ra) (if (nil? (form-nth tpl 1)) 2 3))))
+                  nil
+                  (let [root (form-nth tpl 0)
+                        elem (form-nth tpl 1)
+                        keylocals (form-nth tpl 2)
+                        tbody (form-nth tpl 3)
+                        rootname (reader-symbol-name root)
+                        slots (make-vector (loop [i 0
+                                                  a (reader-accum-new)]
+                                             (if (< i (form-count slots0))
+                                               (recur (+ i 1) (reader-accum-push a (make-vector (reader-accum-push (accumulator-2 (form-nth (form-nth slots0 i) 0) (form-nth (form-nth slots0 i) 1)) (ksr-slot-sym ordinal (form-nth (form-nth slots0 i) 0))))))
+                                               a)))
+                        keys-ok (loop [i 0]
+                                  (if (< i (form-count keylocals))
+                                    (let [p (form-nth (form-nth keylocals i) 1)]
+                                      (if (or (>= (ksr-slot-idx slots p) 0) (ksr-path-prefix? slots p))
+                                        (recur (+ i 1))
+                                        false))
+                                    true))
+                        bound (ksr-all-bound tbody)
+                        slocals (make-vector (loop [j 0
+                                                    a (f1-acc-from locals 0 (form-count locals))]
+                                               (if (< j nb)
+                                                 (recur (+ j 1) (reader-accum-push a (form-nth bv (* j 2))))
+                                                 a)))
+                        ;; the body may bind a keylocal name (ksr-val resolves the
+                        ;; shadowed name through ctx env to the generated binding);
+                        ;; it may not bind the root, the elem, or any site local —
+                        ;; the read-walked recur args are evaluated inside the
+                        ;; generated let's scope and would capture such a binding
+                        shadow-bad (or (ksr-vec-has-sym? bound rootname)
+                                       (if (nil? elem) false (ksr-vec-has-sym? bound (reader-symbol-name elem)))
+                                       (loop [i 0]
+                                         (if (< i (form-count slocals))
+                                           (if (and (reader-symbol? (form-nth slocals i))
+                                                    (ksr-vec-has-sym? bound (reader-symbol-name (form-nth slocals i))))
+                                             true
+                                             (recur (+ i 1)))
+                                           false))
+                                       (if (nil? elem) false (ksr-vec-has-sym? slocals (reader-symbol-name elem))))
+                        syms (ksr-all-syms tbody)
+                        free-bad (loop [i 0]
+                                   (if (< i (form-count slocals))
+                                     (if (reader-symbol? (form-nth slocals i))
+                                       (let [ln (reader-symbol-name (form-nth slocals i))]
+                                         (if (and (ksr-vec-has-sym? syms ln)
+                                                  (not (= ln rootname))
+                                                  (not (if (nil? elem) false (= ln (reader-symbol-name elem))))
+                                                  (not (loop [j 0]
+                                                         (if (< j (form-count keylocals))
+                                                           (if (= ln (reader-symbol-name (form-nth (form-nth keylocals j) 0))) true (recur (+ j 1)))
+                                                           false)))
+                                                  (not (ksr-vec-has-sym? ksr-head-names ln)))
+                                           true
+                                           (recur (+ i 1))))
+                                       (recur (+ i 1)))
+                                     false))
+                        gens-bad (loop [i 0]
+                                   (if (< i (form-count slots))
+                                     (let [gn (reader-symbol-name (form-nth (form-nth slots i) 2))]
+                                       (if (or (ksr-form-has-sym? tbody gn) (ksr-form-has-sym? form gn))
+                                         true
+                                         (recur (+ i 1))))
+                                     false))]
+                    (if (or (not keys-ok)
+                            shadow-bad
+                            free-bad
+                            gens-bad)
+                      nil
+                      (let [writes (ksr-collect-writes tbody rootname)
+                            ctx (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-3 root keylocals (make-vector (reader-accum-new))) slots) writes) nil))
+                            r (ksr-state-seq tbody ctx (ksr-entry-chain slots) (reader-accum-new))]
+                        (if (nil? r)
+                          nil
+                          (let [test2 (ksr-exit-form (form-nth body 1) state-sym slots)
+                                else2 (if (= (form-count body) 4) (ksr-exit-form (form-nth body 3) state-sym slots) (reader-symbol "nil"))
+                                extra2 (if (nil? elem) (reader-symbol "nil") (ksr-exit-form (form-nth ra 2) state-sym slots))
+                                argws (let [rr (loop [j 0
+                                                      a (reader-accum-new)
+                                                      bad false]
+                                                 (if (< j nb)
+                                                   (if (= j si)
+                                                     (recur (+ j 1) (reader-accum-push a state-sym) bad)
+                                                     (let [x (ksr-exit-form (form-nth then (+ j 1)) state-sym slots)]
+                                                       (recur (+ j 1) (if (nil? x) a (reader-accum-push a x)) (if (nil? x) true bad))))
+                                                   (make-vector (accumulator-2 a bad))))]
+                                        (make-vector (accumulator-2 (make-vector (form-nth rr 0)) (form-nth rr 1))))]
+                            (if (or (nil? test2)
+                                    (if (= (form-count body) 4) (nil? else2) false)
+                                    (if (nil? elem) false (nil? extra2))
+                                    (form-nth argws 1))
+                              nil
+                              (let [newbv (make-vector (loop [j 0
+                                                              a (reader-accum-new)]
+                                                         (if (< j nb)
+                                                           (recur (+ j 1)
+                                                                  (if (= j si)
+                                                                    (loop [q 0
+                                                                           a2 a]
+                                                                      (if (< q (form-count slots))
+                                                                        (recur (+ q 1) (reader-accum-push (reader-accum-push a2 (form-nth (form-nth slots q) 2)) (form-nth (form-nth slots q) 1)))
+                                                                        a2))
+                                                                    (reader-accum-push (reader-accum-push a (form-nth bv (* j 2))) (form-nth bv (+ (* j 2) 1)))))
+                                                           a)))
+                                    letbv (make-vector (ksr-acc-cat (if (nil? elem)
+                                                                      (reader-accum-new)
+                                                                      (reader-accum-push (reader-accum-push (reader-accum-new) elem) extra2))
+                                                                    (make-vector (form-nth r 0))))
+                                    recur2 (make-list (loop [j 0
+                                                             a (reader-accum-push (reader-accum-new) (form-nth then 0))]
+                                                        (if (< j nb)
+                                                          (recur (+ j 1)
+                                                                 (if (= j si)
+                                                                   (ksr-acc-cat a (form-nth r 1))
+                                                                   (reader-accum-push a (form-nth (form-nth argws 0) j))))
+                                                          a)))
+                                    let2 (make-list (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "let")) letbv) recur2))
+                                    if2 (make-list (let [a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth body 0)) test2)
+                                                         a2 (reader-accum-push a let2)]
+                                                     (if (= (form-count body) 4)
+                                                       (reader-accum-push a2 else2)
+                                                       a2)))]
+                                (make-list (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth form 0)) newbv) if2))))))))))))))))))
+
+(defn ksr-walk-generic [form ns locals redefs]
+  (make-list (loop [i 0
+                    a (reader-accum-new)]
+               (if (< i (form-count form))
+                 (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                 a))))
+
+;; the walk: children first, then a reduce site is attempted. locals / redefs
+;; are form vectors of symbols in scope at this point (a shadowed reduce or
+;; step name, or a with-redefs binding of the step var, refuses the site). A
+;; noted template's own defn is never descended into
+(defn ksr-walk [form ns locals redefs]
+  (cond
+    (form-list? form)
+    (let [n (form-count form)
+          h (if (> n 0) (form-nth form 0) nil)
+          hn (if (reader-symbol? h) (reader-symbol-name h) "")]
+      (cond
+        (or (= hn "quote") (= hn "syntax-quote") (= hn "comment")) form
+        (or (= hn "defn") (= hn "defn-"))
+        (let [nm (if (> n 1) (form-nth form 1) nil)]
+          (if (if (reader-symbol? nm) (not (nil? (ksr-template (ksr-def-entry (ksr-qname ns (reader-symbol-name nm)))))) false)
+            form
+            (let [parts (ksr-defn-parts form)
+                  plocals (if (nil? parts) locals (ksr-acc-cat (f1-acc-from locals 0 (form-count locals)) (ksr-bound-syms (form-nth parts 0))))]
+              (make-list (loop [i 0
+                                a (reader-accum-new)]
+                           (if (< i n)
+                             (recur (+ i 1) (reader-accum-push a (if (< i 2) (form-nth form i) (ksr-walk (form-nth form i) ns plocals redefs))))
+                             a))))))
+        (or (= hn "let") (= hn "loop"))
+        (let [bv (form-nth form 1)]
+          (if (form-vector? bv)
+            (let [walked-bv (make-vector (loop [i 0
+                                                a (reader-accum-new)]
+                                           (if (< i (form-count bv))
+                                             (recur (+ i 2) (reader-accum-push (reader-accum-push a (form-nth bv i)) (ksr-walk (form-nth bv (+ i 1)) ns locals redefs)))
+                                             a)))
+                  blocals (ksr-acc-cat (f1-acc-from locals 0 (form-count locals))
+                                       (loop [i 0
+                                              a (reader-accum-new)]
+                                         (if (< i (form-count bv))
+                                           (recur (+ i 2) (ksr-acc-cat a (ksr-bound-syms (form-nth bv i))))
+                                           a)))]
+              (let [walked (make-list (loop [i 0
+                                             a (reader-accum-new)]
+                                        (if (< i n)
+                                          (recur (+ i 1) (reader-accum-push a (cond
+                                                                                (= i 1) walked-bv
+                                                                                (< i 1) (form-nth form i)
+                                                                                :else (ksr-walk (form-nth form i) ns blocals redefs))))
+                                          a)))]
+                (if (and (= hn "loop") (not (ksr-vec-has-sym? locals "loop")))
+                  (let [rw (ksr-rewrite-loop-site walked ns (deref ksr-sites) locals)]
+                    (if (nil? rw)
+                      walked
+                      (do (reset! ksr-sites (+ (deref ksr-sites) 1)) rw)))
+                  walked)))
+            (ksr-walk-generic form ns locals redefs)))
+        (= hn "fn")
+        (let [flocals (ksr-acc-cat (f1-acc-from locals 0 (form-count locals))
+                                   (loop [i 0
+                                          a (reader-accum-new)]
+                                     (if (< i n)
+                                       (recur (+ i 1) (ksr-acc-cat a (if (form-vector? (form-nth form i)) (ksr-bound-syms (form-nth form i)) (make-vector (reader-accum-new)))))
+                                       a)))]
+          (make-list (loop [i 0
+                            a (reader-accum-new)]
+                       (if (< i n)
+                         (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns flocals redefs)))
+                         a))))
+        (= hn "with-redefs")
+        (let [bv (form-nth form 1)]
+          (if (form-vector? bv)
+            (let [rdefs2 (ksr-acc-cat (f1-acc-from redefs 0 (form-count redefs))
+                                      (loop [i 0
+                                             a (reader-accum-new)]
+                                        (if (< i (form-count bv))
+                                          (recur (+ i 2) (if (reader-symbol? (form-nth bv i)) (reader-accum-push a (form-nth bv i)) a))
+                                          a)))
+                  walked-bv (make-vector (loop [i 0
+                                                a (reader-accum-new)]
+                                           (if (< i (form-count bv))
+                                             (recur (+ i 2) (reader-accum-push (reader-accum-push a (form-nth bv i)) (ksr-walk (form-nth bv (+ i 1)) ns locals redefs)))
+                                             a)))]
+              (make-list (loop [i 0
+                                a (reader-accum-new)]
+                           (if (< i n)
+                             (recur (+ i 1) (reader-accum-push a (if (= i 1) walked-bv (ksr-walk (form-nth form i) ns locals rdefs2))))
+                             a))))
+            (ksr-walk-generic form ns locals redefs)))
+        (and (= hn "reduce") (= n 4))
+        (let [walked (make-list (loop [i 0
+                                       a (reader-accum-new)]
+                                  (if (< i n)
+                                    (recur (+ i 1) (reader-accum-push a (if (= i 0) (form-nth form i) (ksr-walk (form-nth form i) ns locals redefs))))
+                                    a)))
+              step (form-nth walked 1)
+              ord (deref ksr-sites)
+              _ (reset! ksr-sites (+ ord 1))]
+          (if (if (reader-symbol? step)
+                (if (ksr-vec-has-sym? locals "reduce")
+                  false
+                  (if (ksr-vec-has-sym? locals (reader-symbol-name step))
+                    false
+                    (not (ksr-vec-has-sym? redefs (reader-symbol-name step)))))
+                false)
+            (let [r (ksr-rewrite-site walked ns ord locals)]
+              (if (nil? r)
+                (let [r2 (ksr-rewrite-rec-site walked ns ord locals)]
+                  (if (nil? r2) walked r2))
+                r))
+            walked))
+        :else (ksr-walk-generic form ns locals redefs)))
+    (form-vector? form)
+    (make-vector (loop [i 0
+                        a (reader-accum-new)]
+                   (if (< i (form-count form))
+                     (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                     a)))
+    (form-map? form)
+    (reader-map (loop [i 0
+                       a (reader-accum-new)]
+                  (if (< i (form-count form))
+                    (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                    a)))
+    :else form))
+
+(defn ksr-walk-top [form ns]
+  (reset! ksr-sites 0)
+  (reset! ksr-temps 0)
+  (ksr-walk form ns (make-vector (reader-accum-new)) (make-vector (reader-accum-new))))
+
 (defn auto-walk-eligible? [form scope ns opts]
   (if (if (form-list? form) true (form-vector? form))
     (if (nil? (vs.analyzer-scope/sc-parent scope))
@@ -8791,10 +11707,12 @@
             (agg-shift-root! form ns)
             (agg-census-root! form ns)
             (f6-fwd-note-form! form ns)
+            (ksr-note-def! form ns)
             (if @auto-walk-busy
               false
               (if (or (auto-walk-has? form) (if (f1-on?) (f1-has? form) false)
-                      (if (f5-on?) (or (agg-has? form) (f6-c9-has? form)) false))
+                      (if (f5-on?) (or (agg-has? form) (f6-c9-has? form)) false)
+                      (if (ksr-on?) (ksr-has? form) false))
                 (not (auto-walk-off? ns))
                 false))))
         false)
@@ -8853,7 +11771,8 @@
 (defn auto-walk-analyze [form scope ns opts]
   (let [_ (reset! auto-walk-busy true)
         _ (reset! rd-walk-held nil)
-        f5w (if (f5-on?) (agg-has? form) false)
+        k0 (if (if (ksr-on?) (ksr-has? form) false) (ksr-walk-top form ns) form)
+        f5w (if (f5-on?) (agg-has? k0) false)
         ;; F1's premark only. Premarking under VS_F1=0 (the fix agent's `(or (f1-on?) f5w)`) rerouted a with-redefs'd
         ;; name's EARLIER calls in the root form through var-get — D61's wrong answers for a variadic defn (the fix
         ;; review, 2026-11-10, verified on 756da5f9). With F1 off, agg-walk-shifts refuses the root form's splices instead.
@@ -8864,8 +11783,8 @@
                     nil
                     (str (vs.analyzer-scope/nsc-name ns) "/" tn)))
         f5 (if f5w
-             (agg-walk-top form ns)
-             (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top form ns) form) form))
+             (agg-walk-top k0 ns)
+             (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top k0 ns) k0) k0))
         f1 (if (if (f1-on?) (f1-has? f5) false) (f1-walk-top f5 ns) f5)
         w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]
@@ -13334,6 +16253,18 @@
             (= (subs s i (+ i 1)) ".") (recur (+ i 1) (+ i 1) (conj out (subs s from i)))
             :else (recur (+ i 1) from out)))))
 
+;; is nm "a.b…" whose first segment a is a local of scope (every segment non-empty) — ClojureScript's dotted read off a
+;; local (vs-analyze-symbol's local.a.b arm)
+(defn cljs-local-dotted? [nm scope]
+  (let [n (string-length nm)]
+    (if (< n 3)
+      false
+      (let [segs (cljs-dots nm)
+            k (count segs)]
+        (and (> k 1)
+             (loop [i 0] (if (< i k) (if (= (string-length (nth segs i)) 0) false (recur (+ i 1))) true))
+             (not (nil? (scope-local scope (nth segs 0)))))))))
+
 ;; the form that reads the first k of segs: (vs.cljs/global "X"), then a get-prop per further segment
 (defn cljs-path-form [segs k]
   (loop [i 1 acc (make-list (accumulator-2 (cljs-sym "global") (nth segs 0)))]
@@ -13498,6 +16429,11 @@
   (let [t (form-nth form 1)
         v (form-nth form 2)]
     (cond
+      ;; (set! o -p v): ClojureScript's three-argument field set, (set! (.-p o) v). MEASURED before: borkdude/reagami
+      ;; 562cf3d's (set! root -textContent "") refused, `Unable to resolve symbol: -textContent in this context`
+      (and (= (form-count form) 4) (reader-symbol? v) (nil? (reader-symbol-ns v))
+           (string-starts-with? (reader-symbol-name v) "-") (> (string-length (reader-symbol-name v)) 1))
+        (make-list (accumulator-4 (cljs-sym "set-prop!") t (substring-from (reader-symbol-name v) 1) (form-nth form 3)))
       (and (reader-symbol? t) (nil? (reader-symbol-ns t)) (cljs-cell-local scope (reader-symbol-name t)))
         (make-list (accumulator-3 (cljs-sym "cell-set!") (reader-symbol (str (reader-symbol-name t) "--vs-cell")) v))
       (and (reader-symbol? t) (not (= (reader-symbol-ns t) "js")) (nil? (scope-local scope (reader-symbol-name t))))
@@ -14516,9 +17452,16 @@
       (let [nsn (subs qname 0 i)]
         (if (or (= nsn "clojure.core") (= nsn "cljs.core"))
           nil                                     ;; the core's macros are the analyzer's own (macros.vs), never a Var's fn
-          (if (vs.core/prog-h-ns-known? nsn)
-            (let [v (vs.core/prog-h-ns-own nsn (subs qname (+ i 1)))] (if (nil? v) nil v))
-            nil))))))
+          ;; the namespace's own map (a user namespace's interns, a carried library's publics), else the var registry
+          ;; by the qualified name: a language namespace's ({:vs/lang true}) defs are never interned, so a defmacro the
+          ;; session loaded there was found by neither. MEASURED before (CP21's dev image, 2026-11-25): a program
+          ;; requiring cljs-thread.core — future, spawn, in — failed its compile, `the macro cljs-thread.core/future is
+          ;; not loaded`; a two-file repro, (ns aa.lang {:vs/lang true}) (defmacro twice …), the same E row, gone with
+          ;; this fallback loaded into the running image
+          (let [v (if (vs.core/prog-h-ns-known? nsn) (vs.core/prog-h-ns-own nsn (subs qname (+ i 1))) nil)]
+            (cond (not (nil? v)) v
+                  (nil? (vs.core/rt-var-find qname)) nil
+                  :else (vs.core/rt-var-named qname))))))))
 (defn mx-var-flag? [v k] (if (vs.core/-c2-get3 (vs.core/prog--meta--1 v) k nil) true false))
 ;; a def's metadata FORM carrying :macro true — `^:macro`, `^{:macro true}`, a defn's attr map (meta-form-private?'s walk)
 (defn meta-form-macro? [mf]
@@ -14563,6 +17506,12 @@
                  (not (= (subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
           (vs-compile-error! (str "var: #'" q " is not public"))
           (make-list (accumulator-2 q q)))
+      ;; a defmacro of a language namespace ({:vs/lang true}): its Var carries no metadata (user-def-meta?), so no
+      ;; :macro flag — this compile's own defmacro table names it. MEASURED before (the session over the dev image,
+      ;; 2026-11-25): (ns aa.lang {:vs/lang true}) (defmacro spawn …) referred and called expanded the core's spawn
+      ;; (a FutureTask), and cljs-thread.core's spawn / in likewise — reagami_counter's `in renderer` threw
+      ;; `thread-dispatch: unsupported target`; a user namespace's spawn won as it should
+      (not (nil? (mx-lookup q))) (make-list (accumulator-2 q q))
       :else nil)))
 ;; the user macro a call head names: bare, this namespace's own def or a refer's; qualified, through the alias or by its
 ;; ns. A bare name that is neither is no Var of the program's (a core name, a local, a host name): nothing is looked up
@@ -14614,8 +17563,8 @@
   (let [nm (form-nth form 1)
         arities (mx-defmacro-arities form ns)]
     (mx-register! (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nm)) arities)
-    (make-list (accumulator-3 (vs.reader-host/sym "def" nil) nm
-      (make-list (loop [i 0 a (accumulator-2 (vs.reader-host/sym "fn" nil) nm)]
+    (make-list (accumulator-3 (reader-symbol "def") nm
+      (make-list (loop [i 0 a (accumulator-2 (reader-symbol "fn") nm)]
                    (if (< i (form-count arities))
                      (let [ar (form-nth arities i) ps (form-nth ar 0)]
                        (recur (+ i 1)
@@ -14689,6 +17638,39 @@
             nil)
           true)
       false)))
+;; A CLASS DECLARATION LOADS (ses-load-now?'s one non-core head): a top-level `(vs.interop/register-class! "C" {…})` —
+;; or vs.cljs's, the JS classes' — is the class file's definition of C, not program work: Clojure's compiler has every
+;; JDK class before it compiles a form, so a value def a compile loads may construct one. MEASURED before (2026-11-24,
+;; gen-1 dev image 677a1aac16333e5b, `session lazy macros library` over eve-closure's first 23 files + a probe): the
+;; registry was EMPTY — `(count (keys @vs.interop/registry))` 0, `java.util.Random` and `ConcurrentHashMap` unregistered —
+;; so eve.fast-proto's `(def answers (java.util.concurrent.ConcurrentHashMap.))` stopped `No matching ctor found for
+;; class java.util.concurrent.ConcurrentHashMap taking 0 args` (the eve mint's request 1,062 / 1,066), while `vs run`,
+;; which runs every top-level form, constructed one. hs is the head's namespace as written: an alias is resolved in the
+;; namespace being loaded (its ns form loaded first, above).
+(defn ses-class-decl? [hs hn]
+  (if (and (= hn "register-class!") (not (nil? hs)))
+    (if (or (= hs "vs.interop") (= hs "vs.cljs"))
+      true
+      (let [c (vs.analyzer-scope/nsc-registered (vs.core/prog-h-load-ns))
+            a (if (nil? c) nil (vs.analyzer-scope/nsc-resolve-alias c hs))]
+        (or (= a "vs.interop") (= a "vs.cljs"))))
+    false))
+;; A CLASS-DECLARING TYPE LOADS (ses-load-now?'s deftype arm; a defrecord's expansion is its deftype, asked in its turn):
+;; a top-level deftype with a Java block registers `<ns>.<T>` with vs.interop — the analyzer rewrites it to
+;; `(do <the deftype> (vs.interop/register-class! …))` inside its own analysis (java-deftype-form), so ses-class-decl? never
+;; sees that call — and a CLJS host block registers with vs.cljs (cljs-deftype-form). Either is the class's declaration, as
+;; Clojure's compiler defines a deftype's class before it compiles the next form; this asks the analyzer's own tests.
+;; MEASURED before (2026-11-24, CP19 dev images cdacfd50 and d225b5aa, `session lazy macros library`, interop.vs first):
+;; a definterface + a deftype implementing it + a value def calling the method stopped `No matching method wU8 found
+;; taking 1 args for class repro.ibuf.B` — (vs.interop/class-info "repro.ibuf.B") nil — while `vs run` printed X = 6; the
+;; eve mint stopped there at eve.flat.chunk's MAGIC (eve.flat-io.Buf, IBuf a :clj definterface), E 2517 / E 2535.
+(defn ses-type-decl? [form]
+  (let [ns (vs.analyzer-scope/nsc-registered (vs.core/prog-h-load-ns))]
+    (cond
+      (nil? ns) false
+      (and (cljs-lowering? ns) (cljs-type-form? form ns)) true
+      (java-type-part form 3 ns 3) true
+      :else false)))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
@@ -14707,7 +17689,7 @@
             hs (reader-symbol-ns h)
             core? (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))]
         (cond
-          (not core?) false
+          (not core?) (ses-class-decl? hs hn)
           (= hn "defmacro") true
           (= hn "def")
             (if (< (form-count form) 3)
@@ -14749,6 +17731,15 @@
           ;; (def EveVector-type-id 0x12), so eve/deftype emitted a second def of it, derived from its type key
           (= hn "ns") true
           (= hn "in-ns") true
+          ;; a deftype that declares a class loads (ses-type-decl?, above)
+          (= hn "deftype") (ses-type-decl? form)
+          ;; … and so does every defprotocol, the declaration such a deftype's protocol blocks extend: Clojure's compiler
+          ;; has evaluated a top-level defprotocol before the next form. MEASURED before (2026-11-24, CP19 dev image
+          ;; 57a116925c9a1b71, `session lazy macros library`, interop.vs first): `(defprotocol IG (-unwrap [this]))` then
+          ;; `(deftype L [v] IG (-unwrap [_] v) clojure.lang.ILookup (valAt [_ k] k) (valAt [_ k nf] nf))` stopped
+          ;; `ClassCastException "#object[fn]"` at L's load — IG was the lazy install's stand-in fn (fn? true, map? false)
+          ;; while L's class registered; the eve mint stopped so at eve.guard's LazyMap and LazyColl (E 1557, E 1558)
+          (= hn "defprotocol") true
           :else false))
       false)))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
@@ -14879,8 +17870,8 @@
                        (cond (>= i n) a
                              (form-map? (form-nth f i)) (reader-accum-push a (form-nth f i))
                              :else (recur (+ i 1) (reader-accum-push a (mx-defmacro-arity (form-nth f i)))))))
-        v (make-list (accumulator-2 (vs.reader-host/sym "var" nil) nm))]
-    (make-list (accumulator-4 (vs.reader-host/sym "do" nil)
+        v (make-list (accumulator-2 (reader-symbol "var") nm))]
+    (make-list (accumulator-4 (reader-symbol "do")
                               (make-list decl)
                               (make-list (accumulator-3 (vs.reader-host/sym "." nil) v
                                                         (make-list (accumulator-1 (vs.reader-host/sym "setMacro" nil)))))
@@ -14899,7 +17890,7 @@
         (if (nil? body)
           (vs-compile-error! (str "definline " (reader-symbol-name (form-nth form 1)) ": its template must be a syntax-quote"
                                   " over its params — the compiler evaluates no template (THE MACRO EVALUATOR is deleted, U2.5)"))
-          (make-list (reader-accum-push (reader-accum-push (mx-acc-onto (accumulator-1 (vs.reader-host/sym "defn" nil))
+          (make-list (reader-accum-push (reader-accum-push (mx-acc-onto (accumulator-1 (reader-symbol "defn"))
                                                                         form 1 i)
                                                            args)
                                         (form-nth body 0))))))))
@@ -14981,7 +17972,7 @@
             (if (and (not (nil? dk)) (form-list? r) (> (form-count r) 2) (mx-sym-named? (form-nth r 0) "def")
                      (reader-symbol? (form-nth r 1)))
               (mx-fold-defn-named x r (= dk "defn-"))
-              (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) r))))
+              (make-list (accumulator-2 (reader-symbol "quote") r))))
           nil))
       nil)))
 ;; a quoted (defn …) / (defn- …) folded: Clojure's defn expansion names its def with the defn's metadata — :arglists
@@ -15003,14 +17994,14 @@
   (let [mf (defn-meta-form x private?)   ;; (clojure.core/merge {:arglists (quote …)} …): each map quoted, as data
         qm (loop [i 1 a (accumulator-1 (vs.reader-host/sym "merge" "clojure.core"))]
              (if (< i (form-count mf))
-               (recur (+ i 1) (reader-accum-push a (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (form-nth mf i)))))
+               (recur (+ i 1) (reader-accum-push a (make-list (accumulator-2 (reader-symbol "quote") (form-nth mf i)))))
                a))]
     (make-list (accumulator-4 (vs.reader-host/sym "list*" "clojure.core")
-                              (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (form-nth r 0)))
+                              (make-list (accumulator-2 (reader-symbol "quote") (form-nth r 0)))
                               (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
-                                                        (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (form-nth r 1)))
+                                                        (make-list (accumulator-2 (reader-symbol "quote") (form-nth r 1)))
                                                         (make-list qm)))
-                              (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (mx-list-from r 2)))))))
+                              (make-list (accumulator-2 (reader-symbol "quote") (mx-list-from r 2)))))))
 
 ;; ══ SYNTAX-QUOTE, as Clojure's reader expands it (UP1 D3) ════════════════════════════════════════════════════════
 ;; `x expands to the form that builds x: a symbol to (quote <resolved>) — a special form or & bare, foo# a gensym shared
@@ -15117,7 +18108,7 @@
     (sq-unquote? form) (form-nth form 1)
     (sq-splice? form) (mx-err "splice not in list")
     (sq-nested? form) (sq-expand (sq-expand (form-nth form 1) scope ns (reader-accum-new)) scope ns gs)
-    (reader-symbol? form) (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (sq-symbol form scope ns gs)))
+    (reader-symbol? form) (make-list (accumulator-2 (reader-symbol "quote") (sq-symbol form scope ns gs)))
     ;; THE COLLECTIONS, AS CLOJURE'S READER WRITES THEM (LispReader.SyntaxQuoteReader.syntaxQuote, 1.12.0 :1089-1117; the
     ;; macro lane, 2026-11-17): a list is `(seq (concat part…))` — every element its own `(list x)` part, a splice its
     ;; form (sqExpandList) — and never a `(list …)` call, so its value is a seq as Clojure's is; a vector `(apply vector
@@ -15136,7 +18127,7 @@
     (form-map? form)
       (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-map" "clojure.core") (sq-concat form scope ns gs)))
     (or (string-form? form) (keyword-form? form) (__vs-isNumberForm form) (vs.core/rt-char? form)) form
-    :else (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) form)))))
+    :else (make-list (accumulator-2 (reader-symbol "quote") form)))))
 ;; does x hold a syntax-quote anywhere (so sq-normalize has something to expand)
 (defn sq-has? [x]
   (cond

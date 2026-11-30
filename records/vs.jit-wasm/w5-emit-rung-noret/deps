@@ -1,0 +1,4 @@
+vs.jit-wasm/w5-emit-typed
+vs.jit-wasm/w5-op
+vs.jit.wasm-builder/wasm-buffer-drop
+vs.macros/defn-core

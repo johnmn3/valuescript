@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/uni-self-slot
 source src/vs/jit_wasm.vs
 span sha256:53560a0efafe8ab3f4399df45a84d5c33ed2f0a5162683269aef31e25292fba6 73
-module fn fn.wasm sha256:2a73770c5b5ce1225c82e7de94dae8e2a1691af5de2f7738d2d46a6c16ba37e6 505 kind=1
-leaf fn 0 "_selfSlot"
+module fn fn.wasm sha256:556c88fd1eb3b994f1b0bef088d508732f5e941f2d678f0b5b53a25ba735e760 539 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_selfSlot"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

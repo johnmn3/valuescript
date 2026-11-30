@@ -1,0 +1,21 @@
+vs-record 1
+name java.lang.Math/floorMod
+source src/java/lang/Math.vs
+span sha256:1162b77fe188f01cdc5c418bcb8169d11cf06084090c11ad2abad0fab8146624 39
+order 1000000
+module fn fn.wasm sha256:4177324bcfcf93597e106e2e6148a56d016231ef2a622c3a5c599e066c14ffb7 1179 kind=1 arity=66
+leaf fn 0 "floorMod"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArithmeticException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "/ by zero"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "rem"
+leaf fn 11 "values-not-equal"
+leaf fn 12 "less-than"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

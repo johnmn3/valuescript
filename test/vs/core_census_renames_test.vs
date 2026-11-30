@@ -19,7 +19,7 @@
   (:require [clojure.test :refer [deftest is testing]]
             [vs.analyzer :as an]
             [vs.cljs :as cljs]
-            [vs.mmap :as mmap]
+            [vs.region :as mmap]
             [vs.thread :as th]))
 
 (defn- caught [thunk] (try (thunk) :returned (catch :default e e)))

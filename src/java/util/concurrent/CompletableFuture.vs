@@ -1,20 +1,21 @@
 (ns java.util.concurrent.CompletableFuture
-  "java.util.concurrent.CompletableFuture — the JDK surface (UP1 A6c; A6-CONTRACT.md §4) on one thread: an *Async
-   stage runs its function at once (as the synchronous executors do), a future made with the constructor stays
-   incomplete until complete / completeExceptionally / cancel / obtrude*, and the stages registered on it run then
-   (the most recent first, as the JDK's dependent stack pops).
+  "java.util.concurrent.CompletableFuture — the JDK surface (UP1 A6c; A6-CONTRACT.md §4). Multi-threaded, as every `vs`
+   run is (2026-11-27; before, one thread: an *Async stage ran at once and join / get of an incomplete future threw
+   \"no other thread can complete\"): supplyAsync / runAsync / completeAsync run on a worker (a core future), or on
+   the executor given; join / get wait until another thread completes the future (get's timed form for at most that
+   long); orTimeout / completeOnTimeout start a timer on a worker; delayedExecutor's tasks wait their delay on one.
+   A dependent stage runs on the thread that completes its source (the most recent first, as the JDK's dependent
+   stack pops); completing and registering are compare-and-set loops over the one state atom, so a dependent
+   registered while another thread completes runs exactly once.
 
    The JDK's exception rules: a stage whose function throws completes with a CompletionException wrapping the throw
    (one already a CompletionException is kept); a dependent of a failed stage completes with the failure wrapped
    the same way; completeExceptionally stores its argument as given. join throws the stored CompletionException
    (wrapping a raw one), get throws ExecutionException with the underlying cause, a cancelled future throws
    CancellationException from both; exceptionally / handle / whenComplete see the stored exception.
-   {:vs-type \"java.util.concurrent.CompletableFuture\" :state <atom> :vs-deref <thunk>} — deref is get's.
-
-   Named limits: no thread can complete a future while join / get waits, so join / get of an incomplete future is
-   IllegalStateException — or, after orTimeout / completeOnTimeout, the timeout's outcome (TimeoutException / the
-   value) at once; delayedExecutor does not delay." {:vs/lang true}
+   {:vs-type \"java.util.concurrent.CompletableFuture\" :state <atom> :vs-deref <thunk>} — deref is get's." {:vs/lang true}
   (:require [vs.interop :as i]
+            [Thread :as arm]
             [java.util.AbstractCollection :as ac]
             [java.util.concurrent.FutureTask :as ft]
             [java.util.concurrent.ExecutionException]
@@ -49,22 +50,32 @@
 
 (defn -settle!
   "completes cf (if it is still pending) as status :done / :failed with value or error; runs its dependents, the
-   most recently registered first. True when this call completed it."
+   most recently registered first. True when this call completed it (one compare-and-set wins among threads)."
   [cf status value error]
-  (let [a (get cf :state)
-        st (deref a)]
-    (if (not (= (get st :status) :pending))
-      false
-      (do (reset! a (assoc st :status status :value value :error error :deps []))
-          (doseq [d (reverse (get st :deps))] (d))
-          true))))
+  (let [a (get cf :state)]
+    (loop []
+      (let [st (deref a)]
+        (cond (not (= (get st :status) :pending)) false
+              (compare-and-set! a st (assoc st :status status :value value :error error :deps []))
+              (do (doseq [d (reverse (get st :deps))] (d)) true)
+              :else (recur))))))
 
 (defn -when-done!
-  "calls f (of no args) once cf is complete: now, or when it completes"
+  "calls f (of no args) once cf is complete: now, or by the thread that completes it"
   [cf f]
-  (if (-done? cf)
-    (f)
-    (swap! (get cf :state) (fn [st] (assoc st :deps (conj (get st :deps) f))))))
+  (let [a (get cf :state)]
+    (loop []
+      (let [st (deref a)]
+        (cond (not (= (get st :status) :pending)) (f)
+              (compare-and-set! a st (assoc st :deps (conj (get st :deps) f))) nil
+              :else (recur))))))
+
+(defn -async!
+  "runs thunk on a worker (a core future), or through executor's execute when one is given"
+  [executor thunk]
+  (if (nil? executor)
+    (do (future (thunk)) nil)
+    (i/invoke executor "execute" (fn [] (thunk)))))
 
 (defn -outcome
   "[:ok v] or [:err e] of calling thunk"
@@ -93,14 +104,17 @@
 
 ;; ── reading ───────────────────────────────────────────────────────────────────────────────────────────────────
 (defn -await!
-  "an incomplete future at join / get: its timeout's outcome, else IllegalStateException (no thread can complete it)"
-  [cf]
-  (when (not (-done? cf))
-    (let [t (get (-st cf) :timeout)]
-      (cond (nil? t) (i/throw! "java.lang.IllegalStateException"
-                               "CompletableFuture: waiting on an incomplete future that no other thread can complete (single-threaded ValueScript)")
-            (= (first t) :fail) (-settle! cf :failed nil (i/throwable "java.util.concurrent.TimeoutException" nil nil))
-            :else (-settle! cf :done (second t) nil)))))
+  "waits until another thread completes cf (ms: at most that long — then TimeoutException, get's timed form)"
+  ([cf] (-await! cf nil))
+  ([cf ms]
+   (when-not (ft/-wait-until (fn [] (-done? cf)) ms)
+     (i/throw! "java.util.concurrent.TimeoutException" nil))))
+
+(defn -timer!
+  "after ms on a worker: cf completed by (settle cf), when it is still pending"
+  [cf ms settle]
+  (future (when (> ms 0) (arm/sleep ms)) (settle cf))
+  cf)
 
 (defn -join [cf]
   (-await! cf)
@@ -109,8 +123,8 @@
           (-cancellation? e) (throw e)
           :else (throw (-wrap e)))))
 
-(defn -get [cf]
-  (-await! cf)
+(defn -get [cf & [ms]]
+  (-await! cf ms)
   (let [st (-st cf) e (get st :error)]
     (cond (= (get st :status) :done) (get st :value)
           (-cancellation? e) (throw e)
@@ -130,13 +144,16 @@
   (if (and (not (fn? s)) (ac/-shim? s) (ac/-has-method? s "get")) (i/invoke s "get") (ft/-call-task s)))
 
 (defn supplyAsync
-  "CompletableFuture/supplyAsync: the supplier run at once (an executor argument is not needed to run it)"
-  ([supplier] (let [cf (-new-cf)] (-settle-with! cf (-outcome (fn [] (-supply supplier)))) cf))
-  ([supplier executor] (supplyAsync supplier)))
+  "CompletableFuture/supplyAsync: the supplier run on a worker, or on the executor given"
+  ([supplier] (supplyAsync supplier nil))
+  ([supplier executor]
+   (let [cf (-new-cf)] (-async! executor (fn [] (-settle-with! cf (-outcome (fn [] (-supply supplier)))))) cf)))
 
 (defn runAsync
-  ([runnable] (let [cf (-new-cf)] (-settle-with! cf (-outcome (fn [] (ft/-call-task runnable) nil))) cf))
-  ([runnable executor] (runAsync runnable)))
+  "CompletableFuture/runAsync: the runnable run on a worker, or on the executor given"
+  ([runnable] (runAsync runnable nil))
+  ([runnable executor]
+   (let [cf (-new-cf)] (-async! executor (fn [] (-settle-with! cf (-outcome (fn [] (ft/-call-task runnable) nil))))) cf)))
 
 (defn -futures [cfs]
   (if (and (= 1 (count cfs)) (not (map? (first cfs))) (or (vector? (first cfs)) (seq? (first cfs)) (< 0 (vs.core/rt-arr-kind (first cfs))))) (vec (first cfs)) (vec cfs)))
@@ -164,7 +181,21 @@
     (if (nil? ready) (doseq [f fs] (-when-done! f (relay f))) ((relay ready)))
     dst))
 
-(defn delayedExecutor [& args] (i/throw! "java.lang.UnsupportedOperationException" "CompletableFuture.delayedExecutor: no delay without a thread"))
+(i/register-class! "java.util.concurrent.CompletableFuture$DelayedExecutor"
+  {:super "java.lang.Object"
+   :interfaces ["java.util.concurrent.Executor"]
+   :methods {"execute" (fn [this task]
+                         (let [ms (get this :ms) ex (get this :executor)]
+                           (future (when (> ms 0) (arm/sleep ms))
+                                   (if (nil? ex) (ft/-call-task task) (i/invoke ex "execute" task)))
+                           nil))}})
+
+(defn delayedExecutor
+  "CompletableFuture/delayedExecutor (delay unit [executor]): an Executor whose tasks wait delay on a worker, then
+   run there (or on executor)"
+  ([d unit] (delayedExecutor d unit nil))
+  ([d unit executor]
+   (i/new-object "java.util.concurrent.CompletableFuture$DelayedExecutor" {:ms (ft/-ms d unit) :executor executor})))
 
 ;; ── the class ─────────────────────────────────────────────────────────────────────────────────────────────────
 (defn -fn1 [f x] (ac/-fn1 f x "apply"))
@@ -247,8 +278,8 @@
    {"complete"              (fn [this v] (-settle! this :done v nil))
     "completeExceptionally" (fn [this e] (when (nil? e) (i/throw! "java.lang.NullPointerException" nil))
                               (-settle! this :failed nil e))
-    "completeAsync"         (fn ([this supplier] (-settle-with! this (-outcome (fn [] (-supply supplier)))) this)
-                                ([this supplier executor] (-settle-with! this (-outcome (fn [] (-supply supplier)))) this))
+    "completeAsync"         (fn ([this supplier] (-async! nil (fn [] (-settle-with! this (-outcome (fn [] (-supply supplier)))))) this)
+                                ([this supplier executor] (-async! executor (fn [] (-settle-with! this (-outcome (fn [] (-supply supplier)))))) this))
     "cancel"                (fn [this interrupt?] (-cancel! this))
     "obtrudeValue"          (fn [this v] (swap! (get this :state) (fn [st] (assoc st :status :done :value v :error nil))) nil)
     "obtrudeException"      (fn [this e] (swap! (get this :state) (fn [st] (assoc st :status :failed :value nil :error e))) nil)
@@ -256,7 +287,7 @@
     "isCancelled"           (fn [this] (and (= (-status this) :failed) (-cancellation? (get (-st this) :error))))
     "isCompletedExceptionally" (fn [this] (= (-status this) :failed))
     "join"                  (fn [this] (-join this))
-    "get"                   (fn ([this] (-get this)) ([this timeout unit] (-get this)))
+    "get"                   (fn ([this] (-get this)) ([this timeout unit] (-get this (ft/-ms timeout unit))))
     "getNow"                (fn [this default] (if (-done? this) (-join this) default))
     "resultNow"             (fn [this] (if (= (-status this) :done) (get (-st this) :value)
                                            (i/throw! "java.lang.IllegalStateException" "Task has not completed normally")))
@@ -266,8 +297,10 @@
                                          (cond (= s :done) "SUCCESS" (= s :pending) "RUNNING"
                                                (-cancellation? (get (-st this) :error)) "CANCELLED" :else "FAILED")))
     "getNumberOfDependents" (fn [this] (count (get (-st this) :deps)))
-    "orTimeout"             (fn [this t unit] (swap! (get this :state) (fn [st] (assoc st :timeout [:fail]))) this)
-    "completeOnTimeout"     (fn [this v t unit] (swap! (get this :state) (fn [st] (assoc st :timeout [:value v]))) this)
+    "orTimeout"             (fn [this t unit]
+                              (-timer! this (ft/-ms t unit)
+                                       (fn [cf] (-settle! cf :failed nil (i/throwable "java.util.concurrent.TimeoutException" nil nil)))))
+    "completeOnTimeout"     (fn [this v t unit] (-timer! this (ft/-ms t unit) (fn [cf] (-settle! cf :done v nil))))
     "thenApply"             (fn [this f] (-stage this (fn [v] (-fn1 f v)) nil))
     "thenApplyAsync"        (fn ([this f] (-stage this (fn [v] (-fn1 f v)) nil)) ([this f ex] (-stage this (fn [v] (-fn1 f v)) nil)))
     "thenAccept"            (fn [this f] (-stage this (fn [v] (-accept1 f v)) nil))

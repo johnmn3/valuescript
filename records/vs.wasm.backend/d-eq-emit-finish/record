@@ -2,15 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-eq-emit-finish
 source src/vs/wasm/backend.vs
 span sha256:ecc25c048feb0c7da3be43fae810a3fac3720f97eb982dfda56dae3386941856 253
-module fn fn.wasm sha256:3bd4b3b0892197e48ed98d2bad7dc70be2df21c522bb26caf32dc8e41bdeac4d 758 kind=1
+module fn fn.wasm sha256:eb85ff5e27d516b1b46d038e6cf34dc1ab9ffd1988b700ad45254fee8430513c 738 kind=1
 leaf fn 0 "\x01wasm\x00zero?"
-leaf fn 1 "vs.compiler-utils/dsl-list2"
+leaf fn 1 "vs.core/rt-flist2"
 leaf fn 2 "vs.compiler-utils/form-nth"
 leaf fn 3 "vs.jit-wasm/boxbool-fi"
-leaf fn 4 "vs.compiler-utils/dsl-list1"
+leaf fn 4 "vs.core/rt-flist1"
 leaf fn 5 "vs.wasm.backend/callee"
 leaf fn 6 "vs.compiler-utils/dsl-list*"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,0 +1,24 @@
+vs-record 1
+name clo-79ee4db9c78391b5
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-79ee4db9c78391b5 clo-79ee4db9c78391b5.wasm sha256:fb9851472a8d7c5fb22293ac06cd825d365b34a8bfb19070c62d70260ab00564 1024 kind=1 cid=clo-79ee4db9c78391b5 capc=0 argc=1 arity=65
+leaf clo-79ee4db9c78391b5 0 "\x02:ctx"
+leaf clo-79ee4db9c78391b5 1 "vs.core/prog-h-raw-get"
+leaf clo-79ee4db9c78391b5 2 "\x02:off"
+leaf clo-79ee4db9c78391b5 3 "\x02:mm"
+leaf clo-79ee4db9c78391b5 4 "vs.core/rt-setof-own"
+leaf clo-79ee4db9c78391b5 5 "eve.flat.chunk/rep-of"
+leaf clo-79ee4db9c78391b5 6 "make-fn-value"
+leaf clo-79ee4db9c78391b5 7 "map"
+leaf clo-79ee4db9c78391b5 8 "eve.flat.chunk/set-elements"
+leaf clo-79ee4db9c78391b5 9 "into"
+leaf clo-79ee4db9c78391b5 10 "some?"
+leaf clo-79ee4db9c78391b5 11 "eve.flat.chunk/to-rep"
+leaf clo-79ee4db9c78391b5 12 "eve.flat.chunk/MetaVal--vs-shape"
+leaf clo-79ee4db9c78391b5 13 "lookup-value"
+leaf clo-79ee4db9c78391b5 14 "\x02:vs-lay--249236041"
+leaf clo-79ee4db9c78391b5 15 "vs.core/rt-struct-alloc-t"
+leaf clo-79ee4db9c78391b5 16 "vs.core/rt-struct-set-mut"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

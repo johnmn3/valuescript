@@ -1,0 +1,27 @@
+vs-record 1
+name clo-c0db09d3793c1d4c
+source vendor/eve/src/eve/mem.cljc
+span sha256:1bc9d17a54ecf1d565cd7a037085d33b11160efac65d130e7135fbb4ace6eb99 642
+module clo-c0db09d3793c1d4c clo-c0db09d3793c1d4c.wasm sha256:2a52768ef49ca98c2d8a3928df0d64ee2dca2330e4cf11defb6d46082496f1bd 10829 kind=1 cid=clo-c0db09d3793c1d4c capc=0 argc=4 arity=68
+leaf clo-c0db09d3793c1d4c 0 "eve.mem/fill-chunk-slots"
+leaf clo-c0db09d3793c1d4c 1 "lookup-value"
+leaf clo-c0db09d3793c1d4c 2 "vs.core/num-min"
+leaf clo-c0db09d3793c1d4c 3 "vs.core/num-mul"
+leaf clo-c0db09d3793c1d4c 4 "byte-array"
+leaf clo-c0db09d3793c1d4c 5 "vs.core/num-bnot"
+leaf clo-c0db09d3793c1d4c 6 "vs.core/rt-lng-bits"
+leaf clo-c0db09d3793c1d4c 7 "vs.core/num-ubyte"
+leaf clo-c0db09d3793c1d4c 8 "vs.core/num-lt"
+leaf clo-c0db09d3793c1d4c 9 "vs.core/rt-store!"
+leaf clo-c0db09d3793c1d4c 10 "vs.core/rt-acc-set"
+leaf clo-c0db09d3793c1d4c 11 "aset"
+leaf clo-c0db09d3793c1d4c 12 "vs.core/num-add"
+leaf clo-c0db09d3793c1d4c 13 "vs.core/num-inc"
+leaf clo-c0db09d3793c1d4c 14 "vs.core/num-sub"
+leaf clo-c0db09d3793c1d4c 15 "vs.core/num-gt"
+leaf clo-c0db09d3793c1d4c 16 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf clo-c0db09d3793c1d4c 17 "vs.core/rt-ptab-call3"
+leaf clo-c0db09d3793c1d4c 18 "vs.core/num-equals"
+leaf clo-c0db09d3793c1d4c 19 "vs.core/num-pos?"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,44 +2,60 @@ vs-record 1
 name vs.wasm.backend/d-emit-jsobj-fold
 source src/vs/wasm/backend.vs
 span sha256:758815aaa55bdb13798d1161fbce6c8feeb0c10629cffda7833d589a394bdb41 939
-module fn fn.wasm sha256:ab307e72faa5d4608093385ae5c450a05a9aa9b4bdcb2805eee060fd2b5e1ecf 2256 kind=1
-module clo-97bb78c816d9e92e clo-97bb78c816d9e92e.wasm sha256:df818bb1979644ec7e4c1804dcbb66a6baeeef9fd8350fc987014983d046de24 491 kind=1 cid=clo-97bb78c816d9e92e capc=3 argc=1
-module clo-e02bd6d5fc75c378 clo-e02bd6d5fc75c378.wasm sha256:de5a2d01d4e4da681ff61853aa2143d2a4951f424fed210d29e5282b0d7446ce 408 kind=1 cid=clo-e02bd6d5fc75c378 capc=1 argc=1
-leaf fn 0 "clo-97bb78c816d9e92e"
-leaf fn 1 "identity"
-leaf fn 2 "values-equal"
-leaf fn 3 "\x01wasm\x00do"
-leaf fn 4 "clo-e02bd6d5fc75c378"
-leaf fn 5 "vs.compiler-utils/form-range"
-leaf fn 6 "vs.compiler-utils/dsl-list1"
-leaf fn 7 "vs.compiler-utils/form-conj"
-leaf fn 8 "vs.wasm.backend/callee"
-leaf fn 9 "vs.compiler-utils/dsl-list*"
-leaf fn 10 "vs.wasm.backend/host-type"
-leaf fn 11 "lookup-value"
-leaf fn 12 "vs.compiler-utils/pair"
-leaf fn 13 "vs.jit-wasm/-w5-objasg-off"
-leaf fn 14 "vs.wasm.backend/gap-mode"
-leaf fn 15 "deref"
-leaf fn 16 "vs.wasm.backend/gap-why-mode"
-leaf fn 17 "VS_UNI_FRAME"
-leaf fn 18 "System/getenv"
-leaf fn 19 "why"
-leaf fn 20 "reset!"
-leaf fn 21 "UNI-GAP"
-leaf fn 22 "w5-emit-jsobj-fold: an un-internable object-assign name (the current frame gaps)"
-leaf fn 23 "println"
-leaf fn 24 "vs.jit-wasm/emit-gap"
-leaf fn 25 "\x02:dsl-gap"
-leaf fn 26 "vs.core/rt-kvmap-own"
-leaf fn 27 "throw-error"
-leaf fn 28 "vs.compiler-utils/dsl-list2"
-leaf fn 29 "vs.compiler-utils/dsl-list3"
-leaf clo-97bb78c816d9e92e 0 "vs.wasm.backend/d-host-operand-c"
-leaf clo-e02bd6d5fc75c378 0 "\x01wasm\x00drop"
-leaf clo-e02bd6d5fc75c378 1 "vs.compiler-utils/dsl-list2"
+module fn fn.wasm sha256:e1e3e04f479d4fdb56dc550289b701ba79fa8cd3d24305b1a0d97b331ee0a619 3954 kind=1
+module clo-97bb78c816d9e92e clo-97bb78c816d9e92e.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-97bb78c816d9e92e capc=3 argc=1
+module clo-cb3cf6284a1c5e19 clo-cb3cf6284a1c5e19.wasm sha256:f0999569bd38d74bd0842f56d69640668e2f6ecb215efdc956d732e4cf0107cb 404 kind=1 cid=clo-cb3cf6284a1c5e19 capc=1 argc=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "clo-97bb78c816d9e92e"
+leaf fn 4 "identity"
+leaf fn 5 "values-equal"
+leaf fn 6 "clo-cb3cf6284a1c5e19"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 10 "vs.core/rt-flist1"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.form-runtime/formNth"
+leaf fn 13 "vs.wasm.backend/callee"
+leaf fn 14 "vs.compiler-utils/dsl-list*"
+leaf fn 15 "\x01wasm\x00do"
+leaf fn 16 "vs.wasm.backend/host-type"
+leaf fn 17 "lookup-value"
+leaf fn 18 "vs.core/rt-flist2"
+leaf fn 19 "vs.jit-wasm/-w5-objasg-off"
+leaf fn 20 "vs.wasm.backend/gap-mode"
+leaf fn 21 "deref"
+leaf fn 22 "vs.wasm.backend/gap-why-mode"
+leaf fn 23 "VS_UNI_FRAME"
+leaf fn 24 "System/getenv"
+leaf fn 25 "why"
+leaf fn 26 "reset!"
+leaf fn 27 "UNI-GAP"
+leaf fn 28 "w5-emit-jsobj-fold: an un-internable object-assign name (the current frame gaps)"
+leaf fn 29 "println"
+leaf fn 30 "vs.jit-wasm/emit-gap"
+leaf fn 31 "\x02:dsl-gap"
+leaf fn 32 "vs.core/rt-kvmap-own"
+leaf fn 33 "throw-error"
+leaf fn 34 "vs.core/rt-flist3"
+leaf clo-97bb78c816d9e92e 0 "args"
+leaf clo-97bb78c816d9e92e 1 "vs.jit-wasm/ir-get"
+leaf clo-97bb78c816d9e92e 2 "vs.wasm.backend/d-host-operand-c"
+leaf clo-cb3cf6284a1c5e19 0 "\x01wasm\x00drop"
+leaf clo-cb3cf6284a1c5e19 1 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-conj
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

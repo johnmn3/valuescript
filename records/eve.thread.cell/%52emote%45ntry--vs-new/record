@@ -1,0 +1,13 @@
+vs-record 1
+name eve.thread.cell/RemoteEntry--vs-new
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3cb7053a5cad1f0e8d7d542578a4734e3cf4f00d07828c00baf5d5c892665573 195
+order 1000000
+module fn fn.wasm sha256:e56e9477a1f2a8cbbcce80487d9f5ac4ba584d2684bbe336376fecea73c4f132 696 kind=1 arity=67
+leaf fn 0 "eve.thread.cell/RemoteEntry--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-1806515015"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

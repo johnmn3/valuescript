@@ -1,0 +1,36 @@
+vs-record 1
+name eve.bin/lines-seq
+source vendor/eve/src/eve/bin.cljc
+span sha256:67ffb4945a6fe8084773e2c1584a9e40c452f608e73fe3008d95ec6070b2f6dc 575
+module meta meta.wasm sha256:c2b4f5ec75a0646745650cab5f2be7003145265241d9c53d2987468eec6f0c7c 1064 kind=0
+module fn fn.wasm sha256:f50ba8c70e4d701df1dd0c67cfd41fde6474e20aa5e05e99a29f5a531dc58681 750 kind=1 arity=69
+leaf meta 0 "eve.bin/lines-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lines-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The lines of b from run index s (of b's run hb; d its offset in b's source) as a chunked seq, 32 lines a chunk."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01hb"
+leaf meta 17 "\x01d"
+leaf meta 18 "\x01s"
+leaf meta 19 "\x01lim"
+leaf meta 20 "\x02:private"
+leaf meta 21 "list"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vector"
+leaf fn 1 "identity"
+leaf fn 2 "clo-510c8eb4eca2ae19"
+leaf fn 3 "lazy-seq*"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

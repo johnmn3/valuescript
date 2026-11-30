@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/IEditableCollection--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:52e175adc626d680799d2854d8c0e5669e4519844f0465bee6fb8747f886de66 56
-order 1008135
-module fn fn.wasm sha256:82fbbe501c720991e361538569d277677ea2c6d1e8b004bb18985fac67ec755d 5403 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:df31a6bb7f6523670bf3bff1aa834b1e7dafe6ce93704bd018d5574225c3bb37 5528 kind=1 arity=66
 leaf fn 0 "eve.core/IEditableCollection"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

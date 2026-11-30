@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c259327953ced11d
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
+module clo-c259327953ced11d clo-c259327953ced11d.wasm sha256:a0614a133f1e16529d4fb7457e48cbb7f0870e3bfba36a20f05841e759168a81 547 kind=1 cid=clo-c259327953ced11d capc=2 argc=1 arity=67
+leaf clo-c259327953ced11d 0 "-await-termination"
+leaf clo-c259327953ced11d 1 "get"
+leaf clo-c259327953ced11d 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

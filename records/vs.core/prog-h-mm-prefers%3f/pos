@@ -11,13 +11,21 @@ b0+124 2 4 33 4 69
 b0+132 2 4 21 4 91 vs.core/prog--some
 b0+134 2 4 70 4 90 vs.core/prog--parents--1
 b0+500 2 4 21 4 91 vs.core/prog--some
-b0+1302 2 4 9 4 92
-b0+1386 2 4 5 6 91
-b0+1393 2 6 31 6 67
-b0+1401 2 6 19 6 89 vs.core/prog--some
-b0+1403 2 6 68 6 88 vs.core/prog--parents--1
-b0+1769 2 6 19 6 89 vs.core/prog--some
-b0+2571 2 6 7 6 90
-b0+2575 2 4 5 6 91
-b0+2576 2 2 3 6 92
-b0+2577 0 0 0 0 0
+b0+1326 2 4 9 4 92
+b0+1410 2 4 5 6 91
+b0+1417 2 6 31 6 67
+b0+1425 2 6 19 6 89 vs.core/prog--some
+b0+1427 2 6 68 6 88 vs.core/prog--parents--1
+b0+1793 2 6 19 6 89 vs.core/prog--some
+b0+2619 2 6 7 6 90
+b0+2623 2 4 5 6 91
+b0+2624 2 2 3 6 92
+b0+2625 0 0 0 0 0
+== clo-db25cc2a30b19b98
+vs-pos 1 relative
+b0+9 2 4 41 4 68
+b0+19 0 0 0 0 0
+== clo-52d5ec9438888a1f
+vs-pos 1 relative
+b0+9 2 6 39 6 66
+b0+19 0 0 0 0 0

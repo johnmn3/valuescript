@@ -2,12 +2,12 @@ vs-record 1
 name eve.flat.chunk/node-hasheq*
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d001c848919f8887ea5779f89ae1771953c79e7eadcf4ebd3a82f0b7cc90cf54 1098
-module meta meta.wasm sha256:1f813613595a6807141bb7dce2c39b50243b0b24dea94f80ac57b59fdcabd140 898 kind=0
-module value value.wasm sha256:9711095ea96a991c6041bcea8d9a3ec30b6e2cf6b564cbb79b0aed5c5fb6a91a 401 kind=2
-module meta.1 meta.1.wasm sha256:832dd124e87c3a9ad5a1f98406196fd478351c94128ff9114e11e8f9c06e0a1e 628 kind=0
-module value.1 value.1.wasm sha256:9711095ea96a991c6041bcea8d9a3ec30b6e2cf6b564cbb79b0aed5c5fb6a91a 401 kind=2
-module meta.2 meta.2.wasm sha256:832dd124e87c3a9ad5a1f98406196fd478351c94128ff9114e11e8f9c06e0a1e 628 kind=0
-module fn fn.wasm sha256:3a5508aa8d658196c217422f30924b192dc8604d657d7b94519132f308498923 22385 kind=1 arity=66
+module meta meta.wasm sha256:9a302f8c1880a107f95ee3efd6e1d4774dd815f993f64cec80d8616ce7010246 976 kind=0
+module value value.wasm sha256:e3b9a9c2857df16c5e87b7d2235e29228dbd346d5fa44ee868f98d869c3b591b 479 kind=2
+module meta.1 meta.1.wasm sha256:48b801c0d0eb513e729c30c258eba12e44b9ab418fab92f8ae8473376e552311 706 kind=0
+module value.1 value.1.wasm sha256:e3b9a9c2857df16c5e87b7d2235e29228dbd346d5fa44ee868f98d869c3b591b 479 kind=2
+module meta.2 meta.2.wasm sha256:48b801c0d0eb513e729c30c258eba12e44b9ab418fab92f8ae8473376e552311 706 kind=0
+module fn fn.wasm sha256:31e4d6afda3a2360d1b7b12bf47d272f8cec3cdeb8d91614778af8e6b06e3e74 29689 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/node-hasheq*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,57 +63,55 @@ leaf fn 3 "\x02:vs-lay--1363630886"
 leaf fn 4 "vs.core/rt-slot-ref"
 leaf fn 5 "\x02:b"
 leaf fn 6 "vs.core/rt-field"
-leaf fn 7 "vs.core/num-int"
-leaf fn 8 "aget"
-leaf fn 9 "vs.core/num-ulong"
-leaf fn 10 "=="
-leaf fn 11 "eve.flat.chunk/seq-of-node"
-leaf fn 12 "eve.core/seq-hash-ordered"
-leaf fn 13 "clo-c55676b3d346761d"
-leaf fn 14 "\x02:plans"
-leaf fn 15 "deref"
-leaf fn 16 "get"
-leaf fn 17 "eve.flat.chunk/batch-parts*"
-leaf fn 18 "vs.core/rt-win-open"
-leaf fn 19 "vs.core/rt-win-q1"
-leaf fn 20 "vs.core/rt-win-q2"
-leaf fn 21 "assoc"
-leaf fn 22 "lookup-value"
-leaf fn 23 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 24 "\x02:n"
-leaf fn 25 "range"
-leaf fn 26 "map"
-leaf fn 27 "vs.core/num-inc"
-leaf fn 28 "eve.flat-io/varint"
-leaf fn 29 "nth"
-leaf fn 30 "\x02:shapes"
-leaf fn 31 "\x02:ks"
-leaf fn 32 "\x02:wide?"
-leaf fn 33 "clo-2fa2a16207025eb1"
-leaf fn 34 "vs.core/char-count"
-leaf fn 35 "eve.core/seq-hash-unordered"
-leaf fn 36 "eve.flat-io/u32"
-leaf fn 37 "eve.flat-io/u16"
-leaf fn 38 "vs.core/num-add"
-leaf fn 39 "clo-887ba4a1787eaca9"
-leaf fn 40 "clo-75330e706c33b6bc"
-leaf fn 41 "\x02:root"
-leaf fn 42 "\x02:rhq"
-leaf fn 43 "some?"
-leaf fn 44 "eve.flat.chunk/node-hasheq*"
-leaf fn 45 "eve.flat.chunk/read-value"
-leaf fn 46 "vs.core/rt-typed-kind"
-leaf fn 47 "less-than"
-leaf fn 48 "map?"
-leaf fn 49 "\x02:vs-type"
-leaf fn 50 "string?"
-leaf fn 51 "vs.core/prog-h-struct?"
-leaf fn 52 "vs.interop/class-name-of"
-leaf fn 53 "hashCode"
-leaf fn 54 "vs.interop/-own-method"
-leaf fn 55 "hash"
+leaf fn 7 "binary-ubyte"
+leaf fn 8 "vs.core/num-ulong"
+leaf fn 9 "=="
+leaf fn 10 "eve.flat.chunk/seq-of-node"
+leaf fn 11 "eve.core/seq-hash-ordered"
+leaf fn 12 "clo-c55676b3d346761d"
+leaf fn 13 "\x02:plans"
+leaf fn 14 "deref"
+leaf fn 15 "get"
+leaf fn 16 "eve.flat.chunk/batch-parts*"
+leaf fn 17 "vs.core/rt-win-open"
+leaf fn 18 "vs.core/rt-win-q1"
+leaf fn 19 "vs.core/rt-win-q2"
+leaf fn 20 "assoc"
+leaf fn 21 "lookup-value"
+leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 23 "\x02:n"
+leaf fn 24 "range"
+leaf fn 25 "map"
+leaf fn 26 "vs.core/num-inc"
+leaf fn 27 "vs.core/num-lt"
+leaf fn 28 "vs.core/num-bnot"
+leaf fn 29 "vs.core/num-add"
+leaf fn 30 "nth"
+leaf fn 31 "\x02:shapes"
+leaf fn 32 "\x02:ks"
+leaf fn 33 "\x02:wide?"
+leaf fn 34 "clo-2fa2a16207025eb1"
+leaf fn 35 "vs.core/char-count"
+leaf fn 36 "eve.core/seq-hash-unordered"
+leaf fn 37 "eve.flat.chunk/kmap-parts"
+leaf fn 38 "clo-4d9106ace421ec99"
+leaf fn 39 "clo-ef36b5bcb35b93be"
+leaf fn 40 "\x02:root"
+leaf fn 41 "\x02:rhq"
+leaf fn 42 "some?"
+leaf fn 43 "eve.flat.chunk/node-hasheq*"
+leaf fn 44 "eve.flat.chunk/read-value"
+leaf fn 45 "vs.core/rt-typed-kind"
+leaf fn 46 "less-than"
+leaf fn 47 "map?"
+leaf fn 48 "\x02:vs-type"
+leaf fn 49 "string?"
+leaf fn 50 "vs.core/prog-h-struct?"
+leaf fn 51 "vs.interop/class-name-of"
+leaf fn 52 "hashCode"
+leaf fn 53 "vs.interop/-own-method"
+leaf fn 54 "hash"
 inline eve.flat.chunk/batch-parts
-inline eve.flat.chunk/kmap-parts
 inline eve.flat.chunk/map-parts
 inline eve.flat.chunk/node-hasheq
 inline eve.flat.chunk/off-at
@@ -124,4 +122,4 @@ inline eve.flat.chunk/width-of
 inline eve.platform/hash-ordered
 inline eve.platform/hash-unordered
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

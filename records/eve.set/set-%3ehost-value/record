@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/set->host-value
 source vendor/eve/src/eve/set.cljc
 span sha256:498976f1a13f9164a5486ea501653dcc397a2952f9f09b8842cdfe625b50e95c 301
-module meta meta.wasm sha256:4470024faa1fc66a304f586226cc6e2a9e1ba493daac3d3841b448007cd83ab7 906 kind=0
-module fn fn.wasm sha256:7448b375bc58685e4667fa2b97ec2e101b75c9c652819dab2fe08f7c333e1468 5852 kind=1 arity=66
+module meta meta.wasm sha256:6d5bd0b4fb8f46a3d0916ceced5ec830e9b1638c69122962d8995d4c596e5319 984 kind=0
+module fn fn.wasm sha256:8b722b55ebccce3a844639ad4c706e162a6aa68975f2046cb6c1a79c52ed865a 6019 kind=1 arity=66
 leaf meta 0 "eve.set/set->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 14 "vs.core/rt-setof-own"
 leaf fn 15 "eve.set/hamt-val-reduce"
 inline eve.set/read-set-header
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

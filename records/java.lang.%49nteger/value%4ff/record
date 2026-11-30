@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.Integer/valueOf
 source src/java/lang/Integer.vs
 span sha256:8495199549382e44e53a20196a804f1ce731592e928bb1d4f102f0cae542653d 141
-order 1007252
-module fn fn.wasm sha256:636f8f28b4a625cd505a9dad20ef1f4e9ab699e15203244efe33cbf907f6e13c 1808 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:4d6d51ee6a7cbea367192ada1cda68c5a83f5432f5985cbb26e34ee4e67e7bb4 359 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:e94d4c8ba2ba1822afc248b46c3a0812cf102ad7d5079134222e783ecb480255 1906 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:4a4f6e00ed85ba63acc608a0d37f06b059528df94fca008372d205b11c9812e4 484 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "java.lang.Integer/pos-lo"
 leaf fn 2 "lookup-value"
@@ -33,4 +33,4 @@ leaf fn 24 "\""
 leaf fn 25 "\" under radix "
 leaf fn.1 0 "java.lang.Integer/parseInt"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

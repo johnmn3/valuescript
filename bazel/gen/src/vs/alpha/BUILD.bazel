@@ -1,0 +1,50 @@
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "vs.alpha.col",
+    ns = "vs.alpha.col",
+    srcs = ["//:src/vs/alpha/col.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.alpha.ds",
+    ns = "vs.alpha.ds",
+    srcs = ["//:src/vs/alpha/ds.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.alpha.tensor",
+    ns = "vs.alpha.tensor",
+    srcs = ["//:src/vs/alpha/tensor.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)

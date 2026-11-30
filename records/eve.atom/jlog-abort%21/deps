@@ -1,0 +1,15 @@
+clojure.core/merge
+eve.atom/jlog-write!
+eve.int32/i32
+eve.jlog/K_ABORT
+list
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/dotimes-core
+vs.macros/when-core

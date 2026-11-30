@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/w5-bit-operand-use?
+source src/vs/jit_wasm.vs
+span sha256:97ee1798d07dc079a20cdc55712e70a9234e43e753f96ab28c08993bf4db724d 138
+module fn fn.wasm sha256:6961bd7c8e3507ca49b8810a13496f9616796b81e210587e95061c38bd7d9330 686 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-bit-uses-only?"
+inline vs.jit-wasm/ir-local-slot
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

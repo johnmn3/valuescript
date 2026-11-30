@@ -5,7 +5,7 @@
 (ns hi-net-refused-test
   "L15 C25: vs.fetch and vs.net fail loudly, naming the missing op family, where no host serves it."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.fetch :as fetch]
+            [vs.http :as fetch]
             [vs.net :as net]))
 
 (defn- msg [g] (try (g) nil (catch :default e (ex-message e))))

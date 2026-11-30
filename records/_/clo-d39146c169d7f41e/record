@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d39146c169d7f41e
+source src/java/util/UUID.vs
+span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+module clo-d39146c169d7f41e clo-d39146c169d7f41e.wasm sha256:6ff5571f9997160f033a97baecf74a28633fa82610c0b4286ff716f1327ac946 2257 kind=1 cid=clo-d39146c169d7f41e capc=0 argc=2 arity=66
+leaf clo-d39146c169d7f41e 0 "java.util.UUID/-words"
+leaf clo-d39146c169d7f41e 1 "nth"
+leaf clo-d39146c169d7f41e 2 "values-equal"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

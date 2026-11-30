@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-extract-2
 source src/vs/macros.vs
 span sha256:9086f8710d7203157f766d1de307b967bca2c8999abeeeec2cec89f4ea017f4c 646
-module fn fn.wasm sha256:66785dcd48527b582794e33ee4c5c4e21241021ba6e114120f112eb51f2f3b48 2093 kind=1
+module fn fn.wasm sha256:787ec43d6a45928134faf6106b74e2c053f09204cf7e916cc1b167738d62868c 2117 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-agg-assoc-val"
 leaf fn 2 "vs.macros/-agg-value-fields"
@@ -23,4 +23,4 @@ leaf fn 16 "vs.macros/-agg-extract-3"
 inline vs.macros/-kw
 inline vs.macros/-vec3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

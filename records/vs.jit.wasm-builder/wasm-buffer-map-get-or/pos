@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-345 2 2 11 2 37 vs.jit.wasm-builder/wasm-buffer-map-find
-1085 2 2 3 3 49
-1087 2 -1 33 -1 65
-1121 2 3 5 3 48
-1126 2 3 22 3 47 vs.jit.wasm-builder/wasm-buffer-map-val
-1351 2 3 5 3 48
-1354 0 0 0 0 0
+b0+15 2 2 11 2 37 vs.jit.wasm-builder/wasm-buffer-map-find
+b0+746 2 2 3 3 49
+b0+748 2 3 9 3 16
+b0+782 2 3 5 3 48
+b0+787 2 3 22 3 47 vs.jit.wasm-builder/wasm-buffer-map-val
+b0+1012 2 3 5 3 48
+b0+1015 0 0 0 0 0

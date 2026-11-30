@@ -1,0 +1,14 @@
+vs-record 1
+name clo-b14639c93d11d503
+source vendor/eve/src/eve/atom.cljc
+span sha256:54d8d570bc41c22f44ad161c219129adc4ccd10ecb96e79659d88c02bdc95db9 919
+module clo-b14639c93d11d503 clo-b14639c93d11d503.wasm sha256:2db133b52733538bb413e4591c14738f5cc7e0a0202af3717f801edd88519e52 848 kind=1 cid=clo-b14639c93d11d503 capc=3 argc=0 arity=67
+leaf clo-b14639c93d11d503 0 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
+leaf clo-b14639c93d11d503 1 "lookup-value"
+leaf clo-b14639c93d11d503 2 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf clo-b14639c93d11d503 3 "vs.core/rt-ptab-call3"
+leaf clo-b14639c93d11d503 4 "clo-e1101e691af8b0a6"
+leaf clo-b14639c93d11d503 5 "clo-589c5fbeb37c8c10"
+leaf clo-b14639c93d11d503 6 "try-runtime"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

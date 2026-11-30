@@ -1,0 +1,13 @@
+vs-record 1
+name clo-6d005d11338e70cc
+source src/clojure/lang/Symbol.vs
+span sha256:66ad83f5eda13c0dad3ffad85b0449790aedf6be5b070debb926e9872e856731 679
+module clo-6d005d11338e70cc clo-6d005d11338e70cc.wasm sha256:58f7540972832e5b7e678e5e4c043d3ec9d33e0437eb02b4d4afce5ce032198b 1357 kind=1 cid=clo-6d005d11338e70cc capc=0 argc=2 arity=66
+leaf clo-6d005d11338e70cc 0 "namespace"
+leaf clo-6d005d11338e70cc 1 "values-equal"
+leaf clo-6d005d11338e70cc 2 "some?"
+leaf clo-6d005d11338e70cc 3 "values-not-equal"
+leaf clo-6d005d11338e70cc 4 "compare"
+leaf clo-6d005d11338e70cc 5 "name"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fold-slices
 source src/vs/core.vs
 span sha256:e7120754943be420052b3dced572441657b72929bcf75515c08a6477da7e9202 3613
-module fn fn.wasm sha256:7b3ce65774a33bc6727b45593d41dbf39ae8ee6483ae17005634e72f20429bcd 1468 kind=1
+module fn fn.wasm sha256:38cae869e7dcc28ac016968de59a7c48d54f3e85bb1a90ea57b6509915dfb0fc 1492 kind=1
 module clo-28c8901af02825a9 clo-28c8901af02825a9.wasm sha256:0df7693a0a588f54ac3c700ef4714a021a75e0441ced57acca0d0b7e0f8b30e7 485 kind=1 cid=clo-28c8901af02825a9 capc=1 argc=1
 module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f41edb2100fb296e132871e001468ed9de5b60033f1f0c 363 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0
 module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:b3552e30ba037d397b4e648a2e123711ce456e1b94960a4d48a45fd465a3ab45 730 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
@@ -63,4 +63,4 @@ leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
 inline vs.core/prog--get--2
 inline vs.core/prog-h-fold-slice-key
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

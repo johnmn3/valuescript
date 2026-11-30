@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-wc-inline
 source src/vs/macros.vs
 span sha256:ad38417a747da035969586982887e2d1a227cae8e7647aa05cca2df1c409d903 768
-module fn fn.wasm sha256:a0f88764dc62d101e5bf0b6d87f38bc59ebe9b31be1c91bdf8558fba57513745 3656 kind=1
+module fn fn.wasm sha256:f1ff176dc0a08e6189c814cd5bc6c2945d6146fa8a17fbff1d888c9b7ad22771 3778 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "values-equal"
@@ -32,4 +32,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec4
 inline vs.macros/-wc-sym
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,8 +2,7 @@ vs-record 1
 name clo-b34d9b6c915b03d3
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
-order 1010991
-module clo-b34d9b6c915b03d3 clo-b34d9b6c915b03d3.wasm sha256:09473f26f3c999bb519922591b8523852b2514e1737dfdcc11d5d3dfad20b181 1482 kind=1 cid=clo-b34d9b6c915b03d3 capc=0 argc=1 arity=65
+module clo-b34d9b6c915b03d3 clo-b34d9b6c915b03d3.wasm sha256:8bbd89a0c3264693001afb52f0b5a496fded980fcaab55c779e5931082c63868 1580 kind=1 cid=clo-b34d9b6c915b03d3 capc=0 argc=1 arity=65
 leaf clo-b34d9b6c915b03d3 0 "byte-array"
 leaf clo-b34d9b6c915b03d3 1 "eve.encoding/-cell"
 leaf clo-b34d9b6c915b03d3 2 "lookup-value"
@@ -22,4 +21,4 @@ leaf clo-b34d9b6c915b03d3 14 "vs.core/rt-acc-set"
 leaf clo-b34d9b6c915b03d3 15 "aset"
 leaf clo-b34d9b6c915b03d3 16 "vs.core/num-inc"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

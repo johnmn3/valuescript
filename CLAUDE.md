@@ -9,7 +9,8 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
 - **THE FAST LOOP is the dev flow** (`docs/procedure.md` §1; operator, 2026-11-18: "that needs to be the main dev
   flow and the other flows need to be decommissioned"). One session in the landing's dev image, for the whole lane:
   edit a form → send it as one `eval` → it loads into the RUNNING image → its `R` row answers the new body → run the
-  form's own tests → `python3 toolchain/session-start.py harvest <path>=<logical>` writes its records (MEASURED 2026-11-18, `core.vs`:
+  form's own tests → `vs build` writes its records (the stale set's harvest through `toolchain/session-start.vs`; every
+  build step is a `vs build` verb — `toolchain/vs-build.vs`, `docs/procedure.md`; MEASURED 2026-11-18, `core.vs`:
   22.3 s against a file mint's 228.1 s; the edited form's record and stamps byte-equal to the mint's, check stale 0;
   since 2026-11-18 it also recompiles every caller built against an edited form — the first version re-stamped an
   inlining caller without recompiling it). An edit is
@@ -33,8 +34,10 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
   read it before touching anything that frees.
   `docs/contention-domains.md` holds the frame the model sits in — atoms as contention domains, deref and swap as the
   only crossings — read it before designing anything that holds a value across atoms.
-- **The CLI is the artifact.** Every `vs` verb runs `wasmtime … src/vs/kernel/wasm/valuescript.wasm <verb> …` through
-  `scripts/vs-wasm-leg`; `bin/vs` only spawns it. `scripts/vs-wasm-leg --help` is the full contract (compile, link,
+- **The CLI is the artifact.** Since C7's flip (2026-11-26) `bin/vs` runs every verb on the native front —
+  `spike/chicory-selfhost/aot/out/vs`, the native launcher over the front program `src/vs/main` — when it is built;
+  `VS_ENGINE=wasmtime` (or a tree whose native launcher is not built) runs it as before: `wasmtime …
+  src/vs/kernel/wasm/valuescript.wasm <verb> …` through `scripts/vs-wasm-leg`. `scripts/vs-wasm-leg --help` is the full contract (compile, link,
   windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is bash or Python; write no JavaScript.
 - **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added
   `compiler_utils.vs`, `wasm/backend.vs` and `wasm/encode.vs`) are what the committed builder was compiled from; its
@@ -43,7 +46,7 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
   build over the merged tree: recompile the affected forms in a session, write their records into `vs/records/`, link
   the pair from the records tree, copy the nine landed files; `toolchain/core-set.tsv` is landed the same way); a
   comment or whitespace edit outside every form changes no definition and is no drift. The records tree itself is held
-  by the provenance rule (`docs/procedure.md` §1.3; `records.py check`): each record is valid while its source span,
+  by the provenance rule (`docs/procedure.md` §1.3; the records check `vs build` runs): each record is valid while its source span,
   its dependencies, its layout family and its minter are unchanged. Plan corpus edits as a landing.
 - **The kernel modules are assembled from their `.vs` ports, not the hand WATs.** `bake-cut` emits each of
   `boot.vs`, `slab_io.vs`, `vars.vs`, `program_runtime.vs` and `closures.vs` through `toolchain/dsl-emit` and

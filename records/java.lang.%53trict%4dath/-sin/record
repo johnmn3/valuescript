@@ -1,0 +1,16 @@
+vs-record 1
+name java.lang.StrictMath/-sin
+source src/java/lang/StrictMath.vs
+span sha256:26e096e3a2744d965f6075a9e3377a38562386853a4d43ffa44a4bbb6d1d3dc6 473
+order 1000000
+module fn fn.wasm sha256:ae85ff24eff3d2e248f7782600e8976bb2d3b90c1a2466047b74f22f1d471f7e 10341 kind=1 arity=65
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+leaf fn 2 "less-than"
+leaf fn 3 "quot"
+leaf fn 4 "java.lang.StrictMath/-bexp"
+leaf fn 5 "nth"
+leaf fn 6 "java.lang.StrictMath/-rem-pio2"
+leaf fn 7 "java.lang.StrictMath/-kcos"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

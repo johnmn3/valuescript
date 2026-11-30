@@ -182,7 +182,7 @@ static void *t_pump(void *unused) {
       if (s == SIGWINCH) t_resize();
       else if (s == SIGINT || s == SIGQUIT) t_event("\x03", 1);
       else if (s == SIGTERM || s == SIGHUP) {   /* the programs proc started go with this one, as the Python hosts killed theirs */
-        for (int i = 0; i < NKIDS; i++) if (KIDS[i].pid) kill(KIDS[i].pid, SIGKILL);
+        proc_signal_kids(SIGINT, SIGKILL);      /* a :session child's group, so eve's thread servers go with bb */
         term_restore();
         _exit(128 + s);
       }

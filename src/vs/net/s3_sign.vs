@@ -12,8 +12,9 @@
        ':'-prefixed string spelling is still read (`-opt`);
      - bytes are vectors of 0..255; a string's bytes ARE its UTF-8 (this
        leg's strings are UTF-8: MEASURED `(.charCodeAt \"é\" 0)` = 195);
-     - SHA-256 is the kernel's digest over a byte string
-       (vs.core/rt-crypto-sha256); HMAC-SHA256 (RFC 2104) is two digests
+     - SHA-256 is the kernel's digest over a binary
+       (vs.core/rt-crypto-sha256, binary in, binary out; U1b: the pads,
+       digests and signing key are binaries, vs.base.bin); HMAC-SHA256 (RFC 2104) is two digests
        over the key's pads, and the signing key's pads are cached, so a URL
        costs two digests — a compiled program never frees what it
        allocates, and a long-lived broker Worker signs URLs without end;
@@ -28,7 +29,7 @@
    hexToBytes, resetSigningKeyCache. A multi-arity defn does not run in a
    linked program on this leg (MEASURED `RUN-TRIP … g2`), so the optional
    trailing arguments are a variadic tail." {:vs/lang true}
-  (:require [vs.net.bytes :as bytes]))
+  (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 ;; ── config ──────────────────────────────────────────────────────────
 
@@ -75,27 +76,27 @@
       acc)))
 
 ;; ── SHA-256 and HMAC-SHA256 (RFC 2104) on the kernel's digest ──────
-;; vs.core/rt-crypto-sha256 over a byte string: exact, and it allocates nothing on the slab. The pure-.vs SHA-256 this
+;; vs.core/rt-crypto-sha256 over a binary: exact, and it allocates nothing on the slab. The pure-.vs SHA-256 this
 ;; replaces built vectors per byte that a compiled program never frees: the broker's Worker ran out of slab on its fifth
 ;; 32-key /presign (each SigV4 URL is ~11 digests; measured 2026-10-16, eve's doc/network-atoms/IMPL-PLAN.md §9 A9 (k)).
 
-(defn- -bstr [x]                         ;; the byte string of a string's bytes or of a byte vector
-  (if (bytes/byte-string? x) x (bytes/of-ints x)))
+(defn- -bstr [x]                         ;; the binary of a string's bytes, a binary or a byte vector
+  (bytes/bin x))
 
 (defn sha256Hex [data] (bytes/hex (vs.core/rt-crypto-sha256 (-bstr data))))
 
 ;; An HMAC key as its two 64-byte pads: the key (hashed past 64 bytes) zero-padded and xored with 0x36 / 0x5c. The
 ;; signer keeps the signing key's pads cached, so a URL costs two digests over two joins.
 (defn- -pads [key]
-  (let [k0 (if (bytes/byte-string? key) key (bytes/of-ints key))
+  (let [k0 (bytes/bin key)
         k  (if (> (bytes/len k0) 64) (vs.core/rt-crypto-sha256 k0) k0)
         n  (bytes/len k)
         xp (fn [x] (bytes/of-ints (mapv (fn [i] (bit-xor (if (< i n) (bytes/at k i) 0) x)) (range 64))))]
     [(xp 54) (xp 92)]))
 
-(defn- -hmac [pads data]                 ;; the 32 digest bytes, as a byte string
+(defn- -hmac [pads data]                 ;; the 32 digest bytes, as a binary
   (vs.core/rt-crypto-sha256
-    (vs.core/rt-bytes (nth pads 1) (vs.core/rt-crypto-sha256 (vs.core/rt-bytes (nth pads 0) (-bstr data))))))
+    (bytes/join [(nth pads 1) (vs.core/rt-crypto-sha256 (bytes/join [(nth pads 0) (-bstr data)]))])))
 
 (defn hmacSha256 [key data] (bytes/ints (-hmac (-pads key) data)))
 
@@ -124,7 +125,7 @@
 
 ;; ── signing key derivation + the single-slot cache ──────────────────
 
-(defn- -derive [secret dateStamp region service]     ;; the signing key, as a byte string
+(defn- -derive [secret dateStamp region service]     ;; the signing key, as a binary
   (let [kDate    (-hmac (-pads (str "AWS4" secret)) dateStamp)
         kRegion  (-hmac (-pads kDate) region)
         kService (-hmac (-pads kRegion) service)]

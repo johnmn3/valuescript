@@ -1,0 +1,15 @@
+clojure.core/list
+clojure.core/merge
+clojure.core/with-meta
+eve.bin/->bytes
+eve.bin/host-bytes?
+eve.flat-io/chunk-bytes
+eve.host/field
+some?
+vs.core/prog-h-def-meta!
+vs.core/rt-field
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

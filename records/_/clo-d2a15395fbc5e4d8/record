@@ -1,0 +1,9 @@
+vs-record 1
+name clo-d2a15395fbc5e4d8
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
+module clo-d2a15395fbc5e4d8 clo-d2a15395fbc5e4d8.wasm sha256:dfc301eb47cb8429f62ef000ba6e9be63151ce68b0abc50675493882953eb457 454 kind=1 cid=clo-d2a15395fbc5e4d8 capc=0 argc=1 arity=65
+leaf clo-d2a15395fbc5e4d8 0 "\x02:name"
+leaf clo-d2a15395fbc5e4d8 1 "get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

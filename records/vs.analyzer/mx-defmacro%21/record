@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/mx-defmacro!
 source src/vs/analyzer.vs
-span sha256:5268f886bd21e78b002a0f708f795e90ccf8aa161481991b357a344b9f5398d8 986
-module fn fn.wasm sha256:5aefe6b21e46f493a8fd96499271f600c27fb3ade8eae6b02e495c101f17bffa 1857 kind=1
+span sha256:3322e24a7086775697043de40e9385cad5cc5fafa05003c2e3d8e026ec0350ed 968
+module fn fn.wasm sha256:79a00dd8a61e57e786fe34eb11169292ae26c581c475f8a69fb76dafc3c135d0 1952 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/mx-defmacro-arities"
 leaf fn 2 "vs.analyzer-scope/nsc-name"
@@ -11,18 +11,19 @@ leaf fn 4 "str"
 leaf fn 5 "vs.analyzer/mx-register!"
 leaf fn 6 "vs.core/rt-drop-own"
 leaf fn 7 "def"
-leaf fn 8 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/reader-symbol"
 leaf fn 9 "fn"
 leaf fn 10 "vs.analyzer/reader-accum-new"
 leaf fn 11 "vs.analyzer/reader-accum-push"
 leaf fn 12 "form-count"
 leaf fn 13 "&form"
-leaf fn 14 "&env"
-leaf fn 15 "vs.analyzer/make-vector"
-leaf fn 16 "vs.analyzer/make-list"
+leaf fn 14 "vs.reader-host/sym"
+leaf fn 15 "&env"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/mx-acc-onto
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

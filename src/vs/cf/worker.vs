@@ -1,5 +1,5 @@
 (ns vs.cf.worker
-  "vs.cf.worker — the Cloudflare Worker adapter for vs.http.server, through the host bridge (L18 C10; vs.host). A Worker
+  "vs.cf.worker — the Cloudflare Worker adapter for vs.http-server, through the host bridge (L18 C10; vs.host). A Worker
    or Durable Object wrapper (vs/hosts/cloudflare/) turns each Request into an `http` event and each `respond` op into
    the Response, so a handler here takes a Ring request map and returns a Ring response map, exactly as on Node:
    `(serve ring-handler)` is the Worker's `export default { fetch }`.
@@ -18,7 +18,7 @@
    No route of this module serves blobs: blobs go direct to object storage, never via a /blob/<sha> endpoint." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as host]
-            [vs.http.server :as server]
+            [vs.base.http-server :as server]
             [vs.cljs.json :as json]))
 
 ;; ── In-language readers (native maps) ───────────────────────────────────
@@ -111,7 +111,7 @@
 
 
 (defn- -plan->ring
-  "The Ring response vs.http.server/respond! takes for a ring->response-plan: a map or vector body is written as JSON,
+  "The Ring response vs.http-server/respond! takes for a ring->response-plan: a map or vector body is written as JSON,
    a string as it is, nothing as an empty body."
   [plan]
   {:status  (:status plan)
@@ -142,7 +142,7 @@
     {:status status :headers {"content-type" "text/plain"} :body msg}))
 
 (defn make-handler
-  "(make-handler ring-handler) — the Ring handler vs.http.server/serve takes: ring-handler's response through
+  "(make-handler ring-handler) — the Ring handler vs.http-server/serve takes: ring-handler's response through
    ring-response; a throw maps to its data :status / 500"
   [ring-handler]
   (fn [req]

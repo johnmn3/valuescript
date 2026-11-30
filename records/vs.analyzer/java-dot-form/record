@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-dot-form
 source src/vs/analyzer.vs
 span sha256:d74c83714526f1a7cc66b7d6cde645fb8691343e1f1621ce6cf9854dddaa2933 750
-module fn fn.wasm sha256:3c5ae37a8214e0c75aeacba2bee92f45f70294e3c77e9a27c9b08aa7b63282d6 4498 kind=1
+module fn fn.wasm sha256:d9f69e24a32c472d9b2c5c8b9c725122bb6a00a93bff94ca19158716501dc217 4642 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -29,4 +29,4 @@ inline vs.analyzer/form-slice
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

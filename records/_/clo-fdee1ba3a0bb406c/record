@@ -1,0 +1,13 @@
+vs-record 1
+name clo-fdee1ba3a0bb406c
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c4c6e376bd909128b9c3310647f4a38dfba3764c58891ea4a21d8266eb92a0fc 890
+module clo-fdee1ba3a0bb406c clo-fdee1ba3a0bb406c.wasm sha256:d390f300e5afd003fb786ab5ef2c633faaaa5223fa6d5a799aa70a8140176bef 554 kind=1 cid=clo-fdee1ba3a0bb406c capc=1 argc=1 arity=66
+leaf clo-fdee1ba3a0bb406c 0 "\x02:door"
+leaf clo-fdee1ba3a0bb406c 1 "assoc"
+leaf clo-fdee1ba3a0bb406c 2 "\x02:pending-notices"
+leaf clo-fdee1ba3a0bb406c 3 "conj"
+leaf clo-fdee1ba3a0bb406c 4 "lookup-value"
+leaf clo-fdee1ba3a0bb406c 5 "update"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

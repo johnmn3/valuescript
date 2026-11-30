@@ -1,8 +1,6 @@
-clojure.core/get
 clojure.core/merge
-clojure.core/seq-to-map-for-destructuring
-clojure.core/seq?
 deref
+eve.atom/jlog?
 eve.atom/mmap-min-safe-epoch
 eve.deftype-proto.alloc/decode-class-idx
 eve.deftype-proto.data/ROOT_EPOCH_OFFSET
@@ -13,15 +11,13 @@ into
 list
 map
 mapv
-nil?
+not
 swap!
-vs.core/num-min
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/and-core
-vs.macros/cond-core
 vs.macros/defn-core
-vs.macros/some-chain
 vs.macros/when-core
+vs.macros/when-not-core

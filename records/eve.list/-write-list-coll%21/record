@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/-write-list-coll!
 source vendor/eve/src/eve/list.cljc
 span sha256:3db75624c4f0326b1e311c465f23f07a63b54f0612b479afa779207bcef4094c 792
-module meta meta.wasm sha256:98fd4ef00c2cdcae0e673cbebf665866ee14621e95e784707357ca7923ef2ea0 921 kind=0
-module fn fn.wasm sha256:38494275d8ae86fb412c75bbe1bc3ae23530ac0752d92380441fc9a71b75c0a0 22957 kind=1 arity=67
+module meta meta.wasm sha256:2a9b482463de90f54b3a73a99329a07144ecada0377cb2043112ae307b5308b6 999 kind=0
+module fn fn.wasm sha256:f9c4b9076eb39c0317f68d828049e0398cf02ed99ec2894cc73ad3945217283a 22370 kind=1 arity=67
 leaf meta 0 "eve.list/-write-list-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,18 +40,18 @@ leaf fn 13 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 14 "eve.list/SabList-type-id"
 leaf fn 15 "vs.core/num-bnot"
 leaf fn 16 "vs.core/num-mul"
-leaf fn 17 "mmap/u8!"
-leaf fn 18 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 19 "eve.list/LIST_CNT_OFFSET"
-leaf fn 20 "mmap/store-i32!"
-leaf fn 21 "mmap/i32!"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 23 "eve.list/LIST_HEAD_OFFSET"
-leaf fn 24 "vs.core/num-uint"
-leaf fn 25 "vs.core/num-dec"
-leaf fn 26 "eve.codec/value+sio->eve-bytes"
-leaf fn 27 "eve.list/alloc-list-node!"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 18 "eve.list/LIST_CNT_OFFSET"
+leaf fn 19 "mmap/store-i32!"
+leaf fn 20 "mmap/i32!"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 22 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 23 "vs.core/num-uint"
+leaf fn 24 "vs.core/num-dec"
+leaf fn 25 "eve.codec/value+sio->eve-bytes"
+leaf fn 26 "eve.list/alloc-list-node!"
+leaf fn 27 "mmap/u8!"
 inline eve.codec/encode-value
 inline eve.list/write-list-header!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

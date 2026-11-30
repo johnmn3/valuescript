@@ -1,62 +1,72 @@
 == fn
 vs-pos 1 relative
-b0+11 2 5 11 5 31
-b0+47 2 5 3 20 65
-b0+53 2 6 11 6 31
-b0+89 2 5 3 20 65
-b0+95 2 7 14 7 60 vs.wasm.backend/d-eq-emit-host-leg
-b0+347 2 5 3 20 65
-b0+349 2 -4 67 -4 83
-b0+359 2 5 3 20 65
-b0+361 2 9 14 9 113
-b0+373 2 5 3 20 65
-b0+375 2 10 14 20 38
-b0+381 2 10 45 10 124
-b0+383 2 10 72 10 97 vs.wasm.backend/d-eq-emit-bad?
-b0+839 2 10 98 10 123 vs.wasm.backend/d-eq-emit-bad?
-b0+1295 2 10 45 10 124
-b0+1299 2 10 14 20 38
-b0+1301 2 12 12 20 37
-b0+1307 2 12 43 12 60
-b0+1319 2 13 18 14 97
-b0+1321 2 13 23 14 96
-b0+1323 2 13 45 13 111
-b0+1325 2 13 74 13 99 vs.wasm.backend/d-host-operand
-b0+1339 2 13 45 13 111
-b0+1349 2 14 29 14 95
-b0+1351 2 14 58 14 83 vs.wasm.backend/d-host-operand
-b0+1365 2 14 29 14 95
-b0+1375 2 13 23 14 96
-b0+1379 2 13 18 14 97
-b0+1381 2 15 18 20 36
-b0+1387 2 15 49 15 67
-b0+1399 2 16 24 16 131
-b0+1401 2 16 41 16 62
-b0+1407 2 16 29 16 130 vs.wasm.backend/call-fi
-b0+1409 2 16 77 16 102 vs.wasm.backend/d-host-operand
-b0+1423 2 16 103 16 128 vs.wasm.backend/d-host-operand
-b0+1437 2 16 63 16 129
-b0+1441 2 16 29 16 130 vs.wasm.backend/call-fi
-b0+1457 2 16 24 16 131
-b0+1459 2 17 24 20 35
-b0+1465 2 17 55 17 137
-b0+1467 2 17 83 17 109
-b0+1477 2 17 110 17 136
-b0+1487 2 17 55 17 137
-b0+1491 2 18 30 19 98
-b0+1493 2 18 35 19 97
-b0+1495 2 18 57 18 112
-b0+1497 2 18 86 18 111 vs.wasm.backend/d-host-operand
-b0+1511 2 18 57 18 112
-b0+1515 2 19 41 19 96
-b0+1517 2 19 70 19 95 vs.wasm.backend/d-host-operand
-b0+1531 2 19 41 19 96
-b0+1535 2 18 35 19 97
-b0+1539 2 18 30 19 98
-b0+1541 2 17 24 20 35
-b0+1547 2 15 18 20 36
-b0+1551 2 12 12 20 37
-b0+1555 2 10 14 20 38
-b0+1559 2 20 39 20 63
-b0+1656 2 10 5 20 64
-b0+1660 0 0 0 0 0
+b0+11 2 5 11 5 31 vs.jit-wasm/call-arg
+b0+56 2 5 3 20 65
+b0+62 2 6 11 6 31 vs.jit-wasm/call-arg
+b0+107 2 5 3 20 65
+b0+113 2 7 14 7 60
+b0+127 2 5 3 20 65
+b0+129 2 8 13 8 57
+b0+139 2 5 3 20 65
+b0+141 2 9 14 9 113
+b0+153 2 5 3 20 65
+b0+155 2 10 72 10 97
+b0+165 2 10 45 10 124 vs.compiler-utils/dsl-list3
+b0+167 2 10 98 10 123
+b0+177 2 10 45 10 124 vs.compiler-utils/dsl-list3
+b0+189 2 10 14 20 38 vs.compiler-utils/dsl-list6
+b0+191 2 12 43 12 60
+b0+203 2 12 12 20 37 vs.compiler-utils/dsl-list6
+b0+205 2 13 18 14 97
+b0+207 2 13 74 13 99 vs.wasm.backend/d-host-operand
+b0+221 2 13 45 13 111 vs.compiler-utils/dsl-list4
+b0+237 2 13 23 14 96 vs.compiler-utils/dsl-list3
+b0+239 2 14 58 14 83 vs.wasm.backend/d-host-operand
+b0+253 2 14 29 14 95 vs.compiler-utils/dsl-list4
+b0+269 2 13 23 14 96 vs.compiler-utils/dsl-list3
+b0+281 2 13 18 14 97
+b0+283 2 12 12 20 37 vs.compiler-utils/dsl-list6
+b0+285 2 15 49 15 67
+b0+297 2 15 18 20 36 vs.compiler-utils/dsl-list6
+b0+299 2 16 24 16 131
+b0+301 2 16 41 16 62
+b0+307 2 16 29 16 130 vs.wasm.backend/call-fi
+b0+309 2 16 77 16 102 vs.wasm.backend/d-host-operand
+b0+323 2 16 63 16 129 vs.compiler-utils/dsl-list2
+b0+325 2 16 103 16 128 vs.wasm.backend/d-host-operand
+b0+339 2 16 63 16 129 vs.compiler-utils/dsl-list2
+b0+349 2 16 29 16 130 vs.wasm.backend/call-fi
+b0+365 2 16 24 16 131
+b0+367 2 15 18 20 36 vs.compiler-utils/dsl-list6
+b0+369 2 17 83 17 109
+b0+379 2 17 55 17 137 vs.compiler-utils/dsl-list3
+b0+381 2 17 110 17 136
+b0+391 2 17 55 17 137 vs.compiler-utils/dsl-list3
+b0+403 2 17 24 20 35 vs.compiler-utils/dsl-list6
+b0+405 2 18 30 19 98
+b0+407 2 18 86 18 111 vs.wasm.backend/d-host-operand
+b0+421 2 18 57 18 112 vs.compiler-utils/dsl-list2
+b0+431 2 18 35 19 97 vs.compiler-utils/dsl-list3
+b0+433 2 19 70 19 95 vs.wasm.backend/d-host-operand
+b0+447 2 19 41 19 96 vs.compiler-utils/dsl-list2
+b0+457 2 18 35 19 97 vs.compiler-utils/dsl-list3
+b0+469 2 18 30 19 98
+b0+471 2 17 24 20 35 vs.compiler-utils/dsl-list6
+b0+489 2 15 18 20 36 vs.compiler-utils/dsl-list6
+b0+507 2 12 12 20 37 vs.compiler-utils/dsl-list6
+b0+525 2 10 14 20 38 vs.compiler-utils/dsl-list6
+b0+543 2 10 5 20 64 vs.compiler-utils/pair
+b0+545 2 20 39 20 63
+b0+642 2 10 5 20 64 vs.compiler-utils/pair
+b0+652 0 0 0 0 0
+== clo-60834d496ee833d2
+vs-pos 1 relative
+b0+11 2 8 21 8 56 vs.wasm.backend/d-eq-emit-finish
+b0+235 0 0 0 0 0
+== clo-b0b421b674d1bbe1
+vs-pos 1 relative
+b0+11 2 9 50 9 80 vs.wasm.backend/d-eq-emit-word-eq
+b0+560 2 9 22 9 112 vs.compiler-utils/dsl-list3
+b0+562 2 9 81 9 111 vs.wasm.backend/d-eq-emit-word-eq
+b0+1111 2 9 22 9 112 vs.compiler-utils/dsl-list3
+b0+1123 0 0 0 0 0

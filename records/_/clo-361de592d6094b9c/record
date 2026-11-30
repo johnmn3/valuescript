@@ -1,0 +1,16 @@
+vs-record 1
+name clo-361de592d6094b9c
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:5d8d607b79b559bfb490c6b5bae978e6780ddc56b605f99b07f147f3d29df35d 1394
+module clo-361de592d6094b9c clo-361de592d6094b9c.wasm sha256:fe50dbdeea9036b5a9e5b0ca58527e2afbaa0d67cdd37ac31e271160de19070f 726 kind=1 cid=clo-361de592d6094b9c capc=1 argc=1 arity=66
+leaf clo-361de592d6094b9c 0 "\x02:name"
+leaf clo-361de592d6094b9c 1 "get"
+leaf clo-361de592d6094b9c 2 "name"
+leaf clo-361de592d6094b9c 3 "contains?"
+leaf clo-361de592d6094b9c 4 "symbol"
+leaf clo-361de592d6094b9c 5 "\x01eve.flat.source\x00-field"
+leaf clo-361de592d6094b9c 6 "\x01src__"
+leaf clo-361de592d6094b9c 7 "keyword"
+leaf clo-361de592d6094b9c 8 "list"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

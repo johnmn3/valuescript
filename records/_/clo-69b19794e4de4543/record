@@ -1,0 +1,15 @@
+vs-record 1
+name clo-69b19794e4de4543
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3cb7053a5cad1f0e8d7d542578a4734e3cf4f00d07828c00baf5d5c892665573 195
+module clo-69b19794e4de4543 clo-69b19794e4de4543.wasm sha256:7c762c2597134056c6ce140825a4b2b93c61b0eaf0e954d578d6d814fe70c2d7 729 kind=1 cid=clo-69b19794e4de4543 capc=0 argc=3 arity=67
+leaf clo-69b19794e4de4543 0 "\x01eve.thread.cell\x00RemoteEntry"
+leaf clo-69b19794e4de4543 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf clo-69b19794e4de4543 2 "lookup-value"
+leaf clo-69b19794e4de4543 3 "vs.core/rt-ptab-call1"
+leaf clo-69b19794e4de4543 4 "\x02:read-fn"
+leaf clo-69b19794e4de4543 5 "\x02:await-fn"
+leaf clo-69b19794e4de4543 6 "\x02:cancel-fn"
+leaf clo-69b19794e4de4543 7 "eve.type-readers/write-tagged!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.type-readers/ITypeFields--vs-fn
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:e1f793347b2aa653cb435eaeffc8b675ea273c8669ea66e48949712790ef2791 95
-order 1007896
-module fn fn.wasm sha256:b62fad5d33bba055f66c0c35fa8955dc9e871d20dc2b5c57bf512017d97b1c15 5403 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:e624946cfa24ac4a3eeeefddcca02f324d955e266ea5feb850f45d3c49865cfb 5528 kind=1 arity=66
 leaf fn 0 "eve.type-readers/ITypeFields"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

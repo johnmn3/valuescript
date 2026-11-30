@@ -1,0 +1,28 @@
+vs-record 1
+name java.io.BufferedReader/-reset
+source src/java/io/BufferedReader.vs
+span sha256:c47437efcd64746a92eedba7331b9b55ac1782c1758a13eddff996c1e2bff386 264
+order 1000000
+module fn fn.wasm sha256:b3e0464670916e149a452bcde74cef044f0b8291db13b1f8f927e0814912c0db 1112 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:closed"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.io.IOException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Stream closed"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:mk"
+leaf fn 12 "values-equal"
+leaf fn 13 "Mark invalid"
+leaf fn 14 "Stream not marked"
+leaf fn 15 "\x02:nx"
+leaf fn 16 "\x02:slf"
+leaf fn 17 "\x02:mslf"
+leaf fn 18 "assoc"
+leaf fn 19 "reset!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

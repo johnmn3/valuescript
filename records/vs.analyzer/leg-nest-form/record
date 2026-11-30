@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/leg-nest-form
 source src/vs/analyzer.vs
 span sha256:85f1e51b4240f2cd373de55568621c2d036c620eb29e181a083c977b6ff4faf2 1469
-module fn fn.wasm sha256:99a64a3a8b68b710b4a0ef8eba81e6db35e5285a9e4e105cd7560efe8bea3549 2901 kind=1
+module fn fn.wasm sha256:e5fcd0dcd812824b9e46953df7534960899f7860ecb507e3aa7e79239577a9f0 2949 kind=1
 leaf fn 0 "assoc"
 leaf fn 1 "values-equal"
 leaf fn 2 "conj"
@@ -26,4 +26,4 @@ leaf fn 19 "vs.analyzer/__vs-jsConcat"
 inline vs.analyzer/leg-assoc-odd?
 inline vs.analyzer/leg-nest-cut
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

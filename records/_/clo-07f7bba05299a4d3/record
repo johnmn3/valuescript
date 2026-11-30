@@ -1,0 +1,16 @@
+vs-record 1
+name clo-07f7bba05299a4d3
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module clo-07f7bba05299a4d3 clo-07f7bba05299a4d3.wasm sha256:2a04d06891facdb3e63af3493e34f616f7db8c3cb5e4b25240cb4be2d41caa8c 986 kind=1 cid=clo-07f7bba05299a4d3 capc=0 argc=3 arity=67
+leaf clo-07f7bba05299a4d3 0 "\x02:length"
+leaf clo-07f7bba05299a4d3 1 "vs.core/prog-h-raw-get"
+leaf clo-07f7bba05299a4d3 2 "vs.core/num-ge"
+leaf clo-07f7bba05299a4d3 3 "vs.core/num-lt"
+leaf clo-07f7bba05299a4d3 4 "eve.obj.impl/ObjArrayRow--vs-shape"
+leaf clo-07f7bba05299a4d3 5 "lookup-value"
+leaf clo-07f7bba05299a4d3 6 "\x02:vs-lay--1333778344"
+leaf clo-07f7bba05299a4d3 7 "vs.core/rt-struct-alloc-t"
+leaf clo-07f7bba05299a4d3 8 "vs.core/rt-struct-set-mut"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

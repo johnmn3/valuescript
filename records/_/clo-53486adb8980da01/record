@@ -1,0 +1,28 @@
+vs-record 1
+name clo-53486adb8980da01
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
+module clo-53486adb8980da01 clo-53486adb8980da01.wasm sha256:60a0c725b29e3acf393b4a685ad7bd282b3756c9d2e0ae67b5fb57d4141d1f73 5339 kind=1 cid=clo-53486adb8980da01 capc=0 argc=1 arity=65
+leaf clo-53486adb8980da01 0 "transient"
+leaf clo-53486adb8980da01 1 "vs.core/prog-h-line-parts"
+leaf clo-53486adb8980da01 2 "nth"
+leaf clo-53486adb8980da01 3 "vs.core/num-long"
+leaf clo-53486adb8980da01 4 "vs.core/rt-addr"
+leaf clo-53486adb8980da01 5 "vs.core/rt-lng-bits"
+leaf clo-53486adb8980da01 6 "vs.core/num-add"
+leaf clo-53486adb8980da01 7 "vs.core/num-inc"
+leaf clo-53486adb8980da01 8 "vs.core/num-dec"
+leaf clo-53486adb8980da01 9 "vs.core/bw-view"
+leaf clo-53486adb8980da01 10 "conj!"
+leaf clo-53486adb8980da01 11 "reduced?"
+leaf clo-53486adb8980da01 12 "unreduced"
+leaf clo-53486adb8980da01 13 "vs.core/rt-indexed?"
+leaf clo-53486adb8980da01 14 "vs.core/char-count"
+leaf clo-53486adb8980da01 15 "vs.core/rt-range-parts"
+leaf clo-53486adb8980da01 16 "vs.core/num-mul"
+leaf clo-53486adb8980da01 17 "seq"
+leaf clo-53486adb8980da01 18 "first"
+leaf clo-53486adb8980da01 19 "next"
+leaf clo-53486adb8980da01 20 "persistent!"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

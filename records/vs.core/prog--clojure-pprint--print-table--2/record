@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog--clojure-pprint--print-table--2
 source src/vs/core.vs
 span sha256:2b39fed39b013f376da0247256c671a07b68862306cff42242de6522161d07e9 1291
-module fn fn.wasm sha256:4f0603e0fa78cb865db8a02fc709ac2c93fd223c633fc3ce44b188bf2a261735 2561 kind=1
+module fn fn.wasm sha256:c4673abb772fdc80ecf14aff0dc5f9cdcc9b79745d996b3894f3b70572a90856 2609 kind=1
 module clo-ea491171ffb27786 clo-ea491171ffb27786.wasm sha256:6988031a0dd3340b07cf766df0c44e67556d4f4183549409f3acf0ca9795208c 487 kind=1 cid=clo-ea491171ffb27786 capc=1 argc=1
 module clo-87196be9c3343c1d clo-87196be9c3343c1d.wasm sha256:cb40c4ea5df7755bdd7f5173e314ae1fa07f9b7cee447426a377f5318bfc8b3a 508 kind=1 cid=clo-87196be9c3343c1d capc=1 argc=2
-module clo-bc3fcc8170d029e0 clo-bc3fcc8170d029e0.wasm sha256:52ec99b918aabe1dc53d049be78d9f89a483bb8fbe9e0f00702ad3367a203ea3 852 kind=1 cid=clo-bc3fcc8170d029e0 capc=2 argc=1
+module clo-bc3fcc8170d029e0 clo-bc3fcc8170d029e0.wasm sha256:4c51ba5ee12888149a54ac5dbbfb5be59ca5b4570c654cc682bc88293204a6fb 900 kind=1 cid=clo-bc3fcc8170d029e0 capc=2 argc=1
 module clo-ccf344ef76ef86d5 clo-ccf344ef76ef86d5.wasm sha256:6a9dfc9ee99d49a2723dc538771b8363c182016c1ae0cf9bd3536f683e3f6049 350 kind=1 cid=clo-ccf344ef76ef86d5 capc=0 argc=1
 module clo-a74b33b67c8f8e19 clo-a74b33b67c8f8e19.wasm sha256:a13e942e970d97959e7c477e7c9aecfdf19fb094d1b2f5d5965a815a03fe31b8 1261 kind=1 cid=clo-a74b33b67c8f8e19 capc=2 argc=1
 module clo-823f31b284ac8205 clo-823f31b284ac8205.wasm sha256:2cb603b7c98a4ebfd0baf709bd84de73b64f925706690e0533da3fb80fc71344 402 kind=1 cid=clo-823f31b284ac8205 capc=1 argc=1
@@ -82,4 +82,4 @@ inline vs.core/prog-h-pp-dashes
 inline vs.core/prog-h-pp-rpad
 inline vs.core/prog-h-pp-w
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

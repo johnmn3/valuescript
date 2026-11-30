@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/extend-protocol-core
 source src/vs/macros.vs
 span sha256:95531cbacee4d37eac70cd727b05d6d5819f75d7e0f822edf3a2e3325e79129c 1235
-module fn fn.wasm sha256:aaf5c966d6501d2200af6c20f8591c561ac05fd8ad3cf14c08cac332d1351085 5134 kind=1
+module fn fn.wasm sha256:0007e7182008c2ee1cc9b4eb8bfc91c33eb366cb02a93b2f7f58dc354992deda 5339 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "extend-protocol requires a protocol name"
 leaf fn 2 "vs.core/prog-h-throwable"
@@ -34,4 +34,4 @@ inline vs.macros/-vec2
 inline vs.macros/-vec3
 inline vs.macros/arr-push
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

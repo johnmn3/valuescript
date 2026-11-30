@@ -1,0 +1,24 @@
+vs-record 1
+name vs.base.region/tier-counts
+source src/vs/base/region.vs
+span sha256:2f44eb2b74683074cb93eda27c8591c79b45a986c10003c131e8d419db717956 420
+order 1000000
+module fn fn.wasm sha256:f0ea1c055dcf8b91443dc531cbb2bb247d6cccae5440ebfbe0c2d89778fce2cb 1229 kind=1 arity=64
+leaf fn 0 "vs.base.region/OP_TIER"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-b0f56352427f9818"
+leaf fn 3 "vs.base.region/request!"
+leaf fn 4 "number?"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.mmap: "
+leaf fn 7 "no disk-tier counts"
+leaf fn 8 ""
+leaf fn 9 ": errno "
+leaf fn 10 "str"
+leaf fn 11 "\x02:errno"
+leaf fn 12 "\x02:path"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

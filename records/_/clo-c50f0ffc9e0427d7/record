@@ -1,0 +1,12 @@
+vs-record 1
+name clo-c50f0ffc9e0427d7
+source src/java/util/UUID.vs
+span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+module clo-c50f0ffc9e0427d7 clo-c50f0ffc9e0427d7.wasm sha256:2abe780fd2cdb18f83c5077e408e2545be30280c383f5c1808960be3374a418a 825 kind=1 cid=clo-c50f0ffc9e0427d7 capc=1 argc=2 arity=67
+leaf clo-c50f0ffc9e0427d7 0 "subs"
+leaf clo-c50f0ffc9e0427d7 1 "java.util.UUID/-hex-digits"
+leaf clo-c50f0ffc9e0427d7 2 "lookup-value"
+leaf clo-c50f0ffc9e0427d7 3 "clojure.string/lower-case"
+leaf clo-c50f0ffc9e0427d7 4 "clojure.string/index-of"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

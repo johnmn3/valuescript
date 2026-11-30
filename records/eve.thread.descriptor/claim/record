@@ -1,0 +1,44 @@
+vs-record 1
+name eve.thread.descriptor/claim
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:5a818fff666a207b8719ec5f97e89869d9b6a7eb549c35a7ab3a2e708e4c9587 689
+module meta meta.wasm sha256:f3cc2d0cfe88eb2d82809e11c5bd489a8b259bb166d8c52cb29feeef041074ef 1203 kind=0
+module fn fn.wasm sha256:06f110514009ff910936266f688fc6ed7ebfc2acc749bd2e26be317bcf505f05 584 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:cc855a70ef0ec8798f86f63cb2ebda5a9fbe309f6abc1b72127e320e5cfd0467 900 kind=1 arity=68
+leaf meta 0 "eve.thread.descriptor/claim"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "d claimed by owner (a thread's address) with claim token \xe2\x80\x94 by default the attempt's number, unique per claim (an\x0a   adopted descriptor's next claim is the next attempt, so a dead owner's late completion never matches): :queued \xe2\x86\x92\x0a   :running, attempts + 1; nil when d is not queued (another thread took it, or it was cancelled)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01d"
+leaf meta 12 "\x01owner"
+leaf meta 13 "\x01now"
+leaf meta 14 "\x01token"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:attempts"
+leaf fn 1 "get"
+leaf fn 2 "vs.core/num-inc"
+leaf fn 3 "eve.thread.descriptor/claim"
+leaf fn.1 0 "\x02:queued"
+leaf fn.1 1 "\x02:state"
+leaf fn.1 2 "get"
+leaf fn.1 3 "vs.core/num-equals"
+leaf fn.1 4 "\x02:running"
+leaf fn.1 5 "\x02:owner"
+leaf fn.1 6 "assoc"
+leaf fn.1 7 "\x02:claim"
+leaf fn.1 8 "\x02:attempts"
+leaf fn.1 9 "vs.core/num-inc"
+leaf fn.1 10 "\x02:claimed"
+leaf fn.1 11 "\x02:ran-on"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

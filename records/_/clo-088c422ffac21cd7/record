@@ -1,0 +1,8 @@
+vs-record 1
+name clo-088c422ffac21cd7
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-088c422ffac21cd7 clo-088c422ffac21cd7.wasm sha256:cd2896bf3c29d04ff0ef7d86c44b473cab92a7f685d285c2ea16433ea361470e 484 kind=1 cid=clo-088c422ffac21cd7 capc=0 argc=2 arity=66
+leaf clo-088c422ffac21cd7 0 "java.lang.String/get-bytes"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

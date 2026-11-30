@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/mx-fold-defn-named
 source src/vs/analyzer.vs
-span sha256:1828856c293f8f6c9f54a527d454f8cddc5da3209b928989e08629401f1889f7 1035
-module fn fn.wasm sha256:fc8865d9da8b4c6ca14baabdcbf0dd83c1ee7018d43808a5d8bff49bc8bc9d41 1416 kind=1
+span sha256:f8499d3a94555474a37867f128f1af9a0578b7f5581d4252be1d10340dd5d2ee 999
+module fn fn.wasm sha256:158802f17199cc4a700cc813cb5ec415a35d673fcb221d4dc8b77bfca6ee7458 1479 kind=1
 leaf fn 0 "vs.analyzer/defn-meta-form"
 leaf fn 1 "merge"
 leaf fn 2 "clojure.core"
@@ -11,14 +11,15 @@ leaf fn 4 "vs.analyzer/reader-accum-new"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "form-count"
 leaf fn 7 "quote"
-leaf fn 8 "js-nth"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "list*"
-leaf fn 11 "with-meta"
+leaf fn 8 "vs.analyzer/reader-symbol"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "list*"
+leaf fn 12 "with-meta"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/mx-list-from
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

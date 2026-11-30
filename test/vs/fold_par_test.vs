@@ -321,3 +321,20 @@
   sites whose combiner is min/max, seeded by f6-combiner-form's 0-arity"
     (is (= 100 (transduce (map identity) min 999999 (range 100 200))))
     (is (= 199 (transduce (map identity) max -999999 (range 100 200))))))
+
+(deftest par-two-arity-reduce-first-element
+  "PAR's first-element site (analyzer.vs par-emit, THE FIRST-ELEMENT SITE): a two-arity reduce over fused steps seeds
+  from its first element, on F1's sequential loop and on the engine alike. Before, par-emit bound f1-reduce2's marker
+  as an ordinary seed and every one of these threw ClassCastException (Object to Number) on CP33's pair. Expected
+  values are JVM Clojure 1.12.0's."
+  (is (= 9 (reduce + (map inc [1 2 3]))))
+  (is (= 500500 (reduce + (map inc (range 1000)))))
+  (is (= 50005000 (reduce + (map inc (range 10000)))))
+  (is (= 249500 (reduce + (filter even? (range 1000)))))
+  (is (= 10000 (reduce max (map inc (range 10000)))))
+  (is (= 500500 (reduce (fn [a x] (+ a x)) (map inc (range 1000)))))
+  (is (= 105 (reduce (fn [a x] (if (> a 100) (reduced a) (+ a x))) (map inc (range 1000)))))
+  (testing "one element: the element, F never called; none: (F)"
+    (is (= 1 (reduce + (map inc [0]))))
+    (is (= 0 (reduce + (map inc []))))
+    (is (= [] (reduce (fn ([] []) ([a x] (conj a x))) (map inc []))))))

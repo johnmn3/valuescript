@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.StrictMath/-split
+source src/java/lang/StrictMath.vs
+span sha256:96cd91a2c44df3c8fe1636ea7c7f33df7dd48cf28c2b096128e1823db84c93d0 179
+order 1000000
+module fn fn.wasm sha256:1a2c9ca52ed538074e184a35ea9f4a1ecbc0a177bcb096a82d41dcb7f2491985 634 kind=1 arity=65
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

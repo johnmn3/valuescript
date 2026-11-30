@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/ed25519-verify
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:4b892e147e18786a68f121ac082d80841e7d99b7f2081bf0c5ebc77dc3b6890c 151
-module meta meta.wasm sha256:7984178ff476ba88d4cabfd625e57cc2ed40183100dad308c001d52848a165a6 852 kind=0
-module fn fn.wasm sha256:7349c11b7249f80f54b928f231ac0f3905498a8acac33783c7e60335184c92b7 357 kind=1 arity=67
+module meta meta.wasm sha256:0b2c82fa7765288ddef4fe402587839e63907411752726091a26ba2b8c6cf2e2 930 kind=0
+module fn fn.wasm sha256:ebe818aed498c801f3e960be667c534d93e3c11590a780cf4cf02fc747545150 517 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/ed25519-verify"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/verify"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.base.region/slab-file-backed?
+source src/vs/base/region.vs
+span sha256:8f9fc43b5948a2e4ce4f7502c768085e44a80936b33c63b8851c6a3a494dd750 223
+order 1000000
+module fn fn.wasm sha256:1ac6533875ec9dd97515f3637b57564eef59390e7261555e6e80e6146b768fff 580 kind=1 arity=64
+leaf fn 0 "VS_EVE_DOORBELL"
+leaf fn 1 "System/getenv"
+leaf fn 2 "some?"
+leaf fn 3 "VS_CACHE_PATH"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

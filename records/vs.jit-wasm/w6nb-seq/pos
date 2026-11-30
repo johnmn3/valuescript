@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+15 2 -30 9 -30 32
-b0+152 2 2 15 2 30 vs.jit-wasm/w8j-number?
+b0+15 2 2 15 2 30 vs.jit-wasm/w8j-number?
 b0+244 2 2 11 2 46
 b0+246 2 2 31 2 43 vs.jit-wasm/ir-count
 b0+881 2 2 11 2 46

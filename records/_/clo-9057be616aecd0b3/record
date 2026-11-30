@@ -1,0 +1,14 @@
+vs-record 1
+name clo-9057be616aecd0b3
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:8b57cf0324164eabc78f670da76048353442a56bc7afbe6b11494cc64fed359e 726
+module clo-9057be616aecd0b3 clo-9057be616aecd0b3.wasm sha256:2c7ed1f6c34f9de7fdbd0e60301c2412603afdf9bb4867bc679f6c036c923d1a 583 kind=1 cid=clo-9057be616aecd0b3 capc=0 argc=1 arity=65
+leaf clo-9057be616aecd0b3 0 "seq"
+leaf clo-9057be616aecd0b3 1 "first"
+leaf clo-9057be616aecd0b3 2 "next"
+leaf clo-9057be616aecd0b3 3 "eve.thread.fold/arg-ref"
+leaf clo-9057be616aecd0b3 4 "make-fn-value"
+leaf clo-9057be616aecd0b3 5 "map"
+leaf clo-9057be616aecd0b3 6 "into"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

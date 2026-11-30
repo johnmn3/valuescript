@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Collections/-extreme
 source src/java/util/Collections.vs
 span sha256:09353131d7893a4418a853262cb521e9838bcec152f06de31e3e718a75da9e73 233
-order 1007366
-module fn fn.wasm sha256:b4b091d6733dc291d6772ace9d6c90fed7169c9dc194000c9685c915bdcb34fd 2596 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:8e1f66f0064906e959d64226bf0c101dc6b4bcca6520df771a4813eb2e528f66 2779 kind=1 arity=67
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -37,5 +37,5 @@ leaf fn 29 "clo-965afc24e6cdf3d5"
 leaf fn 30 "first"
 leaf fn 31 "rest"
 leaf fn 32 "reduce"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

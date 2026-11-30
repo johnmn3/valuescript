@@ -1,0 +1,61 @@
+vs-record 1
+name eve.jlog/force-through!
+source vendor/eve/src/eve/jlog.cljc
+span sha256:eb89536bd2c75b22343ab9ae0a1f27e97a96780acdf88ca46d96ab94b4f86183 686
+module meta meta.wasm sha256:2c5d64687aaff3ac4b20e757fdd72d9a4e5065ecb4cd6e9372fbdc27303156f0 1060 kind=0
+module fn fn.wasm sha256:55186278320e265127cc06fdee2d7326fe13644299b0844fb4eeca7d8ba940c4 2880 kind=1 arity=65
+leaf meta 0 "eve.jlog/force-through!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01force-through!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Advance the prefix watermark: the run of seqs from `durable` whose slots hold valid records is forced (one msync\x0a   per ring run) and `durable` CAS-advanced past it, waking its waiters. A record is checked valid BEFORE the msync\x0a   that makes it durable. Answers the watermark after."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "get"
+leaf fn 2 "eve.jlog/H_DURABLE"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 5 "vs.core/rt-ptab-call2"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "\x02:mask"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "eve.jlog/decode-at"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "vs.core/num-uint"
+leaf fn 12 "vs.core/num-long"
+leaf fn 13 "=="
+leaf fn 14 "\x02:n"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-pos?"
+leaf fn 17 "vs.core/num-min"
+leaf fn 18 "seq?"
+leaf fn 19 "seq-to-map-for-destructuring"
+leaf fn 20 "\x02:data-off"
+leaf fn 21 "eve.jlog/SLOT_BYTES"
+leaf fn 22 "vs.core/num-mul"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "eve.mem/sync-region!"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 27 "vs.core/rt-ptab-fn"
+leaf fn 28 "apply"
+leaf fn 29 "eve.mem/IMemRegion--vs-t--notify-i32!"
+leaf fn 30 "vs.core/rt-ptab-call3"
+inline eve.int32/i32
+inline eve.jlog/read-record
+inline eve.jlog/sync-seqs!
+inline eve.mem/-cas-i32!
+inline eve.mem/-load-i32
+inline eve.mem/-notify-i32!
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,9 +2,8 @@ vs-record 1
 name clo-8202bff254c4ffd9
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:968a838bc46e23ea6cf6671b2fb06b97f3e4f8ea6e88e045699bcad65c530fbd 358
-order 1011069
-module clo-8202bff254c4ffd9 clo-8202bff254c4ffd9.wasm sha256:7163c1f0a4204751e9e17e9c078c7fcb400806c6d3a8a8b42c940ed3258ca5b8 421 kind=1 cid=clo-8202bff254c4ffd9 capc=0 argc=2 arity=66
+module clo-8202bff254c4ffd9 clo-8202bff254c4ffd9.wasm sha256:056f778bd48c501b38cd1c157070d30897e92bc0a3de3d1bc9affe26cdaac8bc 547 kind=1 cid=clo-8202bff254c4ffd9 capc=0 argc=2 arity=66
 leaf clo-8202bff254c4ffd9 0 "nth"
 leaf clo-8202bff254c4ffd9 1 "eve.flat.chunk/assoc-flat"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

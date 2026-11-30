@@ -1,0 +1,14 @@
+vs-record 1
+name clo-7505858d8d79ccb8
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:da4d6a9955ae458b570f7cbe442edaa74bf9dee7e31aa19c15def87aae7ed047 213
+module clo-7505858d8d79ccb8 clo-7505858d8d79ccb8.wasm sha256:4371e9591a633f8f1d962018d15bcbd43d9ba33d0f63ba109779d08fb06fd413 782 kind=1 cid=clo-7505858d8d79ccb8 capc=0 argc=2 arity=66
+leaf clo-7505858d8d79ccb8 0 "nth"
+leaf clo-7505858d8d79ccb8 1 "eve.flat.chunk/flat-handle?"
+leaf clo-7505858d8d79ccb8 2 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf clo-7505858d8d79ccb8 3 "lookup-value"
+leaf clo-7505858d8d79ccb8 4 "vs.core/rt-ptab-call1"
+leaf clo-7505858d8d79ccb8 5 "eve.flat.chunk/to-rep"
+leaf clo-7505858d8d79ccb8 6 "assoc"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

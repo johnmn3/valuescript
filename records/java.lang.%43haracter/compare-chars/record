@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/compare-chars
 source src/java/lang/Character.vs
 span sha256:3c020d3db0790cb2b23a1e83f5f4ccd4c4223cb3da4b5199ff0ba6bd8dc96988 44
-order 1006996
-module fn fn.wasm sha256:98fa3b50ad652560ada79ee54860c44bf6fa0c5e5ce4664bcd5cbe1d98fbaa27 1778 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:9486118570dfd50b33e83329105000b02324894cdc76d9772a7435097c44ce60 1903 kind=1 arity=66
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -20,4 +20,4 @@ leaf fn 12 " cannot be cast to class java.lang.Character"
 leaf fn 13 "str"
 leaf fn 14 "java.lang.ClassCastException"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

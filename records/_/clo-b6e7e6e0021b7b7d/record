@@ -1,0 +1,41 @@
+vs-record 1
+name clo-b6e7e6e0021b7b7d
+source src/java/util/ArrayList.vs
+span sha256:a41ad960ff036eb53ad026fd98f045facc3650a7711a2af38cb14fe3465eaebe 608
+module clo-b6e7e6e0021b7b7d clo-b6e7e6e0021b7b7d.wasm sha256:6e8135ceb1387492919698fe00a5f9beeff536ec260411a39b730c68f38652bd 2984 kind=1 cid=clo-b6e7e6e0021b7b7d capc=0 argc=1 arity=65
+leaf clo-b6e7e6e0021b7b7d 0 "number?"
+leaf clo-b6e7e6e0021b7b7d 1 "Illegal Capacity: "
+leaf clo-b6e7e6e0021b7b7d 2 "str"
+leaf clo-b6e7e6e0021b7b7d 3 "\x02:vs-type"
+leaf clo-b6e7e6e0021b7b7d 4 "java.lang.IllegalArgumentException"
+leaf clo-b6e7e6e0021b7b7d 5 "\x02:message"
+leaf clo-b6e7e6e0021b7b7d 6 "\x02:cause"
+leaf clo-b6e7e6e0021b7b7d 7 "vs.core/rt-kvmap-own"
+leaf clo-b6e7e6e0021b7b7d 8 "throw-error"
+leaf clo-b6e7e6e0021b7b7d 9 "\x02:state"
+leaf clo-b6e7e6e0021b7b7d 10 "vec"
+leaf clo-b6e7e6e0021b7b7d 11 "atom"
+leaf clo-b6e7e6e0021b7b7d 12 "java.util.ArrayList"
+leaf clo-b6e7e6e0021b7b7d 13 "assoc"
+leaf clo-b6e7e6e0021b7b7d 14 "java.lang.NullPointerException"
+leaf clo-b6e7e6e0021b7b7d 15 "map?"
+leaf clo-b6e7e6e0021b7b7d 16 "get"
+leaf clo-b6e7e6e0021b7b7d 17 "string?"
+leaf clo-b6e7e6e0021b7b7d 18 "vs.interop/class-name-of"
+leaf clo-b6e7e6e0021b7b7d 19 "#"
+leaf clo-b6e7e6e0021b7b7d 20 "toArray"
+leaf clo-b6e7e6e0021b7b7d 21 "vs.interop/-methods"
+leaf clo-b6e7e6e0021b7b7d 22 "lookup-value"
+leaf clo-b6e7e6e0021b7b7d 23 "deref"
+leaf clo-b6e7e6e0021b7b7d 24 "contains?"
+leaf clo-b6e7e6e0021b7b7d 25 "vs.interop/find-method*"
+leaf clo-b6e7e6e0021b7b7d 26 "vs.core/rt-win-open"
+leaf clo-b6e7e6e0021b7b7d 27 "vs.core/rt-win-q1"
+leaf clo-b6e7e6e0021b7b7d 28 "vs.core/rt-win-q2"
+leaf clo-b6e7e6e0021b7b7d 29 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-b6e7e6e0021b7b7d 30 "vs.interop/invoke"
+leaf clo-b6e7e6e0021b7b7d 31 "entrySet"
+leaf clo-b6e7e6e0021b7b7d 32 "vector?"
+leaf clo-b6e7e6e0021b7b7d 33 "seq"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

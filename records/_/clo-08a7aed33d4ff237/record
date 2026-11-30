@@ -1,0 +1,15 @@
+vs-record 1
+name clo-08a7aed33d4ff237
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
+module clo-08a7aed33d4ff237 clo-08a7aed33d4ff237.wasm sha256:984ee76c5f3cdd6fec38ccffd2b5eb33b0e841b301e0c793d71871a1a6103d14 660 kind=1 cid=clo-08a7aed33d4ff237 capc=0 argc=1 arity=65
+leaf clo-08a7aed33d4ff237 0 "\x02:running"
+leaf clo-08a7aed33d4ff237 1 "\x02:shutdown"
+leaf clo-08a7aed33d4ff237 2 "set"
+leaf clo-08a7aed33d4ff237 3 "\x02:state"
+leaf clo-08a7aed33d4ff237 4 "get"
+leaf clo-08a7aed33d4ff237 5 "contains?"
+leaf clo-08a7aed33d4ff237 6 "\x02:stopped"
+leaf clo-08a7aed33d4ff237 7 "assoc"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

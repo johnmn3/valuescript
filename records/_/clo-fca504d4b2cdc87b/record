@@ -1,0 +1,36 @@
+vs-record 1
+name clo-fca504d4b2cdc87b
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:e07106e52ca6c77802a75a465ec4be39e925a6da4869dce6455f22703d0cc788 490
+module clo-fca504d4b2cdc87b clo-fca504d4b2cdc87b.wasm sha256:fd20e7fa72c3cb61b6575c0abb3bab18e9b0c4511a9f6408e94f5fd14050e2ae 1681 kind=1 cid=clo-fca504d4b2cdc87b capc=1 argc=0 arity=65
+leaf clo-fca504d4b2cdc87b 0 "\x02:form"
+leaf clo-fca504d4b2cdc87b 1 "get"
+leaf clo-fca504d4b2cdc87b 2 "eve.thread-host: a compiled program carries no evaluator (vs compile --repl does)"
+leaf clo-fca504d4b2cdc87b 3 "\x02:eve.thread/refused"
+leaf clo-fca504d4b2cdc87b 4 "\x02:eval"
+leaf clo-fca504d4b2cdc87b 5 "zipmap"
+leaf clo-fca504d4b2cdc87b 6 "ex-info"
+leaf clo-fca504d4b2cdc87b 7 "throw-error"
+leaf clo-fca504d4b2cdc87b 8 "\x02:fargs"
+leaf clo-fca504d4b2cdc87b 9 "apply"
+leaf clo-fca504d4b2cdc87b 10 "\x02:args"
+leaf clo-fca504d4b2cdc87b 11 "\x02:task"
+leaf clo-fca504d4b2cdc87b 12 "\x02:hash"
+leaf clo-fca504d4b2cdc87b 13 "eve.thread.task/tasks"
+leaf clo-fca504d4b2cdc87b 14 "lookup-value"
+leaf clo-fca504d4b2cdc87b 15 "deref"
+leaf clo-fca504d4b2cdc87b 16 "eve.thread: no task registered as "
+leaf clo-fca504d4b2cdc87b 17 " in this runtime"
+leaf clo-fca504d4b2cdc87b 18 "str"
+leaf clo-fca504d4b2cdc87b 19 "\x02:unknown-task"
+leaf clo-fca504d4b2cdc87b 20 "vs.core/rt-kvmap-own"
+leaf clo-fca504d4b2cdc87b 21 "some?"
+leaf clo-fca504d4b2cdc87b 22 "vs.core/num-not-equals"
+leaf clo-fca504d4b2cdc87b 23 "eve.thread: task "
+leaf clo-fca504d4b2cdc87b 24 " differs here (form hash "
+leaf clo-fca504d4b2cdc87b 25 ", submitted "
+leaf clo-fca504d4b2cdc87b 26 ")"
+leaf clo-fca504d4b2cdc87b 27 "\x02:task-skew"
+leaf clo-fca504d4b2cdc87b 28 "\x02:fn"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

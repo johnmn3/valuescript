@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-definterface!
 source src/vs/analyzer.vs
 span sha256:2090117b1eccca2990a1ac70620f1a349e63635a83d9041abc1cffe9f28a8cbb 254
-module fn fn.wasm sha256:b7426b2a2fb2564b69a5bc244b4f9943f37347fa05970a70d28b4359b572c097 1017 kind=1
+module fn fn.wasm sha256:4b282713ce197f085f195a2daab41d528922d3a0e745e5407e6c5690dbee4458 1041 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "--vs-java"
 leaf fn 2 "vs.analyzer-scope/nsc-add-def!"
@@ -17,4 +17,4 @@ leaf fn 10 "."
 leaf fn 11 "vs.analyzer-scope/nsc-add-import!"
 inline vs.analyzer/dashes-to-underscores
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

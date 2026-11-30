@@ -1,0 +1,11 @@
+vs-record 1
+name clo-495779b3ebfe15f7
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-495779b3ebfe15f7 clo-495779b3ebfe15f7.wasm sha256:92f08529932a5344a0e644da9c034cecac8ab49444089a24b1e42c906760c4cb 638 kind=1 cid=clo-495779b3ebfe15f7 capc=0 argc=1 arity=65
+leaf clo-495779b3ebfe15f7 0 "\x02:vs-lay-955158652"
+leaf clo-495779b3ebfe15f7 1 "vs.core/rt-slot-ref"
+leaf clo-495779b3ebfe15f7 2 "\x02:mta"
+leaf clo-495779b3ebfe15f7 3 "vs.core/rt-field"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

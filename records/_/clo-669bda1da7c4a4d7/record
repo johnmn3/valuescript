@@ -1,0 +1,26 @@
+vs-record 1
+name clo-669bda1da7c4a4d7
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-669bda1da7c4a4d7 clo-669bda1da7c4a4d7.wasm sha256:30e557e92274b50b36b3eafa7d162e11e09162abe6725415c6a261ce10651773 1814 kind=1 cid=clo-669bda1da7c4a4d7 capc=0 argc=2 arity=66
+leaf clo-669bda1da7c4a4d7 0 "map?"
+leaf clo-669bda1da7c4a4d7 1 "\x02:vs-type"
+leaf clo-669bda1da7c4a4d7 2 "get"
+leaf clo-669bda1da7c4a4d7 3 "java.lang.Class"
+leaf clo-669bda1da7c4a4d7 4 "values-equal"
+leaf clo-669bda1da7c4a4d7 5 "\x02:name"
+leaf clo-669bda1da7c4a4d7 6 "vs.interop/class-name-of"
+leaf clo-669bda1da7c4a4d7 7 "vs.interop/linearize"
+leaf clo-669bda1da7c4a4d7 8 "empty?"
+leaf clo-669bda1da7c4a4d7 9 "first"
+leaf clo-669bda1da7c4a4d7 10 "rest"
+leaf clo-669bda1da7c4a4d7 11 "Cannot cast "
+leaf clo-669bda1da7c4a4d7 12 " to "
+leaf clo-669bda1da7c4a4d7 13 "str"
+leaf clo-669bda1da7c4a4d7 14 "java.lang.ClassCastException"
+leaf clo-669bda1da7c4a4d7 15 "\x02:message"
+leaf clo-669bda1da7c4a4d7 16 "\x02:cause"
+leaf clo-669bda1da7c4a4d7 17 "vs.core/rt-kvmap-own"
+leaf clo-669bda1da7c4a4d7 18 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

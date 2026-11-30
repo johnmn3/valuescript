@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/view-read-hook
+source vendor/eve/src/eve/atom.cljc
+span sha256:1cfcc582b3098daa67e91f07307a538dc1d6a6a596daaed3a79094c477250207 286
+module value value.wasm sha256:b46f0222024ee110f6120de7f7db29513e95e46705623c3482f57e5cd29886c8 621 kind=2
+module meta meta.wasm sha256:4774141fa4ad9e173bd64428805e2e6d3bdfc9349fc9f3722c91c8d1edbb733c 694 kind=0
+leaf value 0 "eve.atom/view-read-hook"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-413984bb1c0f2815"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/view-read-hook"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01view-read-hook"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

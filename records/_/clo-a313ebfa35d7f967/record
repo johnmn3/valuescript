@@ -1,0 +1,10 @@
+vs-record 1
+name clo-a313ebfa35d7f967
+source src/java/lang/Double.vs
+span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
+module clo-a313ebfa35d7f967 clo-a313ebfa35d7f967.wasm sha256:e0d3cd83a7e7304cee878ec0371e2221f9739b54808524ae4eb1825863f1471f 612 kind=1 cid=clo-a313ebfa35d7f967 capc=0 argc=2 arity=66
+leaf clo-a313ebfa35d7f967 0 "empty?"
+leaf clo-a313ebfa35d7f967 1 "java.lang.Double/toExponential"
+leaf clo-a313ebfa35d7f967 2 "first"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

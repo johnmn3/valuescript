@@ -1,0 +1,15 @@
+vs-record 1
+name eve.core/-reduce
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:c06c8a41a57ca66554acd211bdb8ed3e9347bf5695e77ddf4d1da3002040c91b 55
+order 1000000
+module fn fn.wasm sha256:b1912164e8a081a9bbab84f7bbb2390b7d613b667e4a25dd1eb8edc36a6f6308 568 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:413330fe081e02c01552527e0f39d18a41f8df036cfbdc3238310409ebd09977 605 kind=1 arity=67
+leaf fn 0 "eve.core/IReduce--vs-t--reduce"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn.1 0 "eve.core/IReduce--vs-t--reduce"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-fn"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

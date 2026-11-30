@@ -2,10 +2,10 @@ vs-record 1
 name eve.deftype-proto.alloc/ISlabRunAlloc
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:d60ec53ab956be741991888801216912bfc3359d65c02e23dfa35b3581a44e91 484
-module value value.wasm sha256:81c96d632c09c2f41673359ca5bdff5e3b863710cda74836e63e4902824fc82d 425 kind=2
-module meta meta.wasm sha256:0ea3a75302a6c07dc25b611d8892f0e820aa1f6882ccbca30985daa12824aef0 424 kind=0
-module meta.1 meta.1.wasm sha256:a1fba2f0f05b70960fb8a2430a52aebbe3c8753ef56efa5805274a2377eefa85 705 kind=0
-module meta.2 meta.2.wasm sha256:06c76a79c30748e11c74a5d8e319a48e6d7305c2be8de1ced6abc5d236c84257 691 kind=0
+module value value.wasm sha256:67c1dda9e58d22b073f3a7c2fae7295a3e887c1caa988b2e4057ee10cd6d2a9d 503 kind=2
+module meta meta.wasm sha256:d4700220362979e1676806531d224204caff525e8eab95f4dac7332b71fe8e40 502 kind=0
+module meta.1 meta.1.wasm sha256:5d052f2aa376fa68b9e0108e97ebafed572f9262a34a1c108975d80f8f9c049f 784 kind=0
+module meta.2 meta.2.wasm sha256:e31f3001a3d87caaedea012f48ff0a73c8ec3baf663cee84e3218b804d932f75 770 kind=0
 leaf value 0 "eve.deftype-proto.alloc/ISlabRunAlloc"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.deftype-proto.alloc/ISlabRunAlloc--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,12 +2,12 @@ vs-record 1
 name eve.flat.chunk/handle-ctx
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:416f681651b8f505ef546fc3d7a4ceff40f855b1ef16c799194091048b11ee33 31
-module meta meta.wasm sha256:2e54df9c902e3c135e31b0967c8d1fb0e971680cdac64bc76c1ef7c1e1714856 646 kind=0
-module value value.wasm sha256:95763953f1d8f46fe45a308f2e12b770f17804f55684a4fea2add389efac5ef3 399 kind=2
-module meta.1 meta.1.wasm sha256:b8b875791de6af68ca9c270a771920bf59a5b3d290c28a8f96219d4980477fe9 624 kind=0
-module value.1 value.1.wasm sha256:95763953f1d8f46fe45a308f2e12b770f17804f55684a4fea2add389efac5ef3 399 kind=2
-module meta.2 meta.2.wasm sha256:b8b875791de6af68ca9c270a771920bf59a5b3d290c28a8f96219d4980477fe9 624 kind=0
-module fn fn.wasm sha256:3f574789328696c1184d94b5d8cecc06fa58d540e8ffeeda415e96639ce70661 419 kind=1 arity=65
+module meta meta.wasm sha256:2c9ca33ff3ce10cdb9d382fe1207e4b6d7e360272b282d1e50725aaed2228928 725 kind=0
+module value value.wasm sha256:84e12597befde7ff6fc48faebd0b9250285a48bc0117f6dda7e4c50f41ee1951 477 kind=2
+module meta.1 meta.1.wasm sha256:601006f5dafe7912890a9e6175b53f0a6b9798eaa78b22b31e480372c3dd319a 702 kind=0
+module value.1 value.1.wasm sha256:84e12597befde7ff6fc48faebd0b9250285a48bc0117f6dda7e4c50f41ee1951 477 kind=2
+module meta.2 meta.2.wasm sha256:601006f5dafe7912890a9e6175b53f0a6b9798eaa78b22b31e480372c3dd319a 702 kind=0
+module fn fn.wasm sha256:eeb80a2adf33b47498d2af67afa5175f22757c83b6d091f82b9f076430cbe6ce 517 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/handle-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,5 +53,5 @@ leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.flat.chunk/-hctx
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

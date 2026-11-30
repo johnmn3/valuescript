@@ -2,20 +2,22 @@ vs-record 1
 name vs.wasm.backend/slab-guard-form
 source src/vs/wasm/backend.vs
 span sha256:01bce081af858c25dc5bdc4caac55344f18574fc582eb2db7c7a2b16266adbd1 286
-module fn fn.wasm sha256:01b07f538ac527735a21e7d4ef8640eb3acfd508ba1f806a16804994cf6c4813 1021 kind=1
-leaf fn 0 "\x01wasm\x00if"
-leaf fn 1 "\x02:-"
-leaf fn 2 "\x02:i32"
-leaf fn 3 "\x01wasm\x00>=u"
-leaf fn 4 "\x01wasm\x00*"
-leaf fn 5 "\x01wasm\x00memory-size"
-leaf fn 6 "vs.compiler-utils/dsl-list1"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "less-than"
-leaf fn 9 "values-equal"
-leaf fn 10 "\x01wasm\x00bit-xor"
-leaf fn 11 "vs.compiler-utils/dsl-list3"
-leaf fn 12 "vs.compiler-utils/dsl-list6"
+module fn fn.wasm sha256:8cbfc735fb8d254196a928d856c96eff00cdd4a21eb7f8b4ffcd774312493c8b 1011 kind=1
+leaf fn 0 "\x01wasm\x00memory-size"
+leaf fn 1 "vs.core/rt-flist1"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-than"
+leaf fn 4 "values-equal"
+leaf fn 5 "\x01wasm\x00bit-xor"
+leaf fn 6 "vs.core/rt-flist3"
+leaf fn 7 "\x01wasm\x00*"
+leaf fn 8 "\x01wasm\x00>=u"
+leaf fn 9 "\x01wasm\x00if"
+leaf fn 10 "\x02:-"
+leaf fn 11 "\x02:i32"
+leaf fn 12 "vs.core/rt-flist6"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/slab-end
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

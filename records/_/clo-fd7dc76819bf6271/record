@@ -1,0 +1,10 @@
+vs-record 1
+name clo-fd7dc76819bf6271
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:561519d51568d9d00aa65311cb8deea912c9576d5dbfaba51ac3c8efbfdc94f7 130
+module clo-fd7dc76819bf6271 clo-fd7dc76819bf6271.wasm sha256:af939094ee4764d856fb298ef1042c35431b0c2736c331d23547005045a8eb6c 539 kind=1 cid=clo-fd7dc76819bf6271 capc=2 argc=1 arity=67
+leaf clo-fd7dc76819bf6271 0 "-kv-reduce"
+leaf clo-fd7dc76819bf6271 1 "get"
+leaf clo-fd7dc76819bf6271 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

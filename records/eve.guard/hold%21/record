@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/hold!
 source vendor/eve/src/eve/guard.clj
 span sha256:e837b9c62f48b175b374a640e6b098f0c7bb8d67356144a9dfe760b1efcc7779 352
-module meta meta.wasm sha256:08e0a5d86cbfda5a215508e0c7b0cc32580eba7fc588cd54f10e59cc155d8ab8 905 kind=0
-module fn fn.wasm sha256:6ac05de66d47de0ed3bc4476ac3de4fa0b54af2698a4d8b3a7216ef8bbeba10b 901 kind=1 arity=67
+module meta meta.wasm sha256:5816e802791fcdef163ea3761a08417e6b88014dd1a2a40cdc5965f20e4b60ae 983 kind=0
+module fn fn.wasm sha256:38dda01ecedbe856efed0625b6325359633d30bff6f9ed25db7dcc6e949c5b8d 1060 kind=1 arity=67
 leaf meta 0 "eve.guard/hold!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,5 @@ leaf fn 6 "\x02:held"
 leaf fn 7 "get"
 leaf fn 8 "conj"
 leaf fn 9 "vs.core/prog-h-state-swap-stmt3"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

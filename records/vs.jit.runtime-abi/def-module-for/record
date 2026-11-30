@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/def-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:8e8b7f151c1a1570df76f65b96bd57f6e6cf691381b9e59bcdef080f37a6a712 6215
-module fn fn.wasm sha256:5ffb0be1671e45d2b57c65cc4b825547aa2654b96d443437e349c229ad76341b 5080 kind=1
+module fn fn.wasm sha256:af72faea572686ffd59b7354943641d7ec6eb0a607b00e32a49973f34a4df407 5072 kind=1
 leaf fn 0 "vs.jit-wasm/def-name-id"
 leaf fn 1 "greater-than"
 leaf fn 2 "_wbSlab"
@@ -56,4 +56,4 @@ inline vs.jit.runtime-abi/def-store-bytes
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,10 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 11 2 37 vs.core/prog-h-defonce-rooted?
-b0+107 2 -5 9 -5 25
-b0+193 2 2 11 2 37 vs.core/prog-h-defonce-rooted?
-b0+381 2 -4 7 -4 23
-b0+403 2 2 11 2 37 vs.core/prog-h-defonce-rooted?
 b0+499 2 2 7 2 69
 b0+501 2 2 47 2 61
 b0+507 2 2 38 2 62
@@ -39,5 +35,5 @@ b0+1090 2 2 3 8 86
 b0+1091 0 0 0 0 0
 == clo-655e675d44420e70
 vs-pos 1 relative
-b0+188 2 -4 7 -4 23
-b0+192 0 0 0 0 0
+b0+11 2 8 40 8 67 vs.core/prog-h-mm-dispatch
+b0+213 0 0 0 0 0

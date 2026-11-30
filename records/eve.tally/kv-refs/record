@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/kv-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:ff3fe093794758bc7dfc58ad6cd9b44a484abb27e39124d4f18ba19c65dc897c 449
-module meta meta.wasm sha256:98c4e4a7cd756dbd184427f27f95c05cf5e785db3d13587eb8ed118d8ea45cef 913 kind=0
-module fn fn.wasm sha256:b52a623b5935c53f74e01d583fa6e5bc364ce4463e583565d8da7bb94177b150 6508 kind=1 arity=69
+module meta meta.wasm sha256:c63ae5e97ee4927635a31157fa8ea2fa2fa907727f856be61039159418d362f3 991 kind=0
+module fn fn.wasm sha256:d0c46617ca028de1c70d0571e4c464f520da1171295112a12206c64187b26b54 6840 kind=1 arity=69
 leaf meta 0 "eve.tally/kv-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,5 +38,5 @@ leaf fn 9 "vs.core/num-inc"
 leaf fn 10 "conj"
 leaf fn 11 "vs.core/num-ge"
 inline eve.slab-io/read-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

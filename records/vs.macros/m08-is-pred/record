@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/m08-is-pred
 source src/vs/macros.vs
 span sha256:f5b0ce4746bafe2e17f8937bc780738841e4b001a96df03e3c9fb3433d9af9c1 1617
-module fn fn.wasm sha256:9b28bb7bedc40a0c4b772775c4dad1bad6bb060215435d6f5b02379d37888e96 5912 kind=1
+module fn fn.wasm sha256:616e2dcc6243aa7163e47e437e593116d8633c1eb7a114ff0bccc1e14c5d1e06 6188 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "val__"
 leaf fn 2 "vs.macros/m-gensym"
@@ -39,4 +39,4 @@ inline vs.macros/-vec2
 inline vs.macros/m08-pr-str
 inline vs.macros/m08-quote
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

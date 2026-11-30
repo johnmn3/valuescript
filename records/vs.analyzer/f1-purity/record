@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-purity
 source src/vs/analyzer.vs
 span sha256:9288432bee0e12df06e38800e5e4d92bdd5749ece984de4bad46797cc2471355 585
-module fn fn.wasm sha256:c5fae93b0bfad27b7d7bd7de2ad0d5ad4f6785d70d2519e785c9e056e2caf159 3478 kind=1
+module fn fn.wasm sha256:4dab1858899c4e84b10ac4fd3596f432e866726467c0c834a9e471bd25f35558 3550 kind=1
 leaf fn 0 "pure"
 leaf fn 1 "form-count"
 leaf fn 2 "values-equal"
@@ -16,4 +16,4 @@ leaf fn 9 "vs.analyzer/form-set?"
 leaf fn 10 "unknown"
 inline vs.analyzer/f1-kids-purity
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

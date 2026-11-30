@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/free-unheld!
 source vendor/eve/src/eve/tally.cljc
-span sha256:ce7c2f4adfdd8102939fef8122fec416b678178c471de303781e90f3b4be85c5 374
-module meta meta.wasm sha256:f0cfb3b01a5b24ffb36efdabbad2ff8b1d81fc4a74f64e506fc142e66e7ee29f 823 kind=0
-module fn fn.wasm sha256:3bc818bcbc6bb61526650fca2bef588f29131ffaab16ee0f638b4b4d564fd702 571 kind=1 arity=66
+span sha256:b5e3fb8f297ffb630aff939c287ffdf39c514f1ddc3f1b887b5063d12db8a7c0 375
+module meta meta.wasm sha256:1905a0c84115983b3575ab14f1c7cf89a6189fb608b259cefb96cc5e74d57982 901 kind=0
+module fn fn.wasm sha256:5ce3842e6768333bfd1ef61b83def699b4c52d9c378a5b82e458842e21b6b018 571 kind=1 arity=66
 leaf meta 0 "eve.tally/free-unheld!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,7 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-1ae1cb0f3efb9250"
+leaf fn 0 "clo-dcb634591d481bc2"
 leaf fn 1 "reduce"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

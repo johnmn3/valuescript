@@ -1,0 +1,10 @@
+vs-record 1
+name clo-725b1a390ff4b661
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module clo-725b1a390ff4b661 clo-725b1a390ff4b661.wasm sha256:2d44479c794cfa54307779b07eea87b3b4b84043556a88eb0776888b9a0e9b9e 544 kind=1 cid=clo-725b1a390ff4b661 capc=2 argc=1 arity=67
+leaf clo-725b1a390ff4b661 0 "-registry-cache"
+leaf clo-725b1a390ff4b661 1 "get"
+leaf clo-725b1a390ff4b661 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

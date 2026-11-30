@@ -1,9 +1,4 @@
 == fn
 vs-pos 1 relative
 b0+11 2 1 32 1 55 vs.core/prog--thread-future
-b0+177 2 -144 40 -144 48
-b0+189 2 1 32 1 55 vs.core/prog--thread-future
-b0+196 2 -173 7 -173 15
-b0+203 2 -144 83 -144 113 vs.core/prog--vector--3
-b0+280 2 1 32 1 55 vs.core/prog--thread-future
 b0+386 0 0 0 0 0

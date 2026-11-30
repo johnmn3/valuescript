@@ -1,0 +1,39 @@
+vs-record 1
+name eve.codec/read-varint
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:afa3fed33fa175fc6895894c07ebfe8388ad1e42aed9ad27b63cd74ee1dcc757 273
+module meta meta.wasm sha256:4ba1a8dc4a467b8eb188b948c08c288830705a8ed2099a01ad7d86028aee986a 1018 kind=0
+module fn fn.wasm sha256:191ba9496a6b364d8ad96f11863fafe063a569510743e77ed3eefeb9d808a87f 2700 kind=1 arity=66
+leaf meta 0 "eve.codec/read-varint"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-varint"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[value next-offset] of the unsigned LEB128 varint at i."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01i"
+leaf meta 17 "\x01long"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "vs.core/num-double"
+inline eve.codec/read-u8
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

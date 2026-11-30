@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.sister/register-sister!
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:06e7b39e48dafb3ab3733dd21131fc3f35d3e126d5f565b19033239cd89a33ec 1291
-module meta meta.wasm sha256:f8b5ecbeb85d766a46bfd7f747e158e2e02e8645504d64a1637b27c5fa75c3be 1692 kind=0
-module fn fn.wasm sha256:ca7ea981b87b302a449ae19756fe5017156a626f66d5b066beafd3d109d6e6c9 385 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:f0ed6310d4a81fe13f3c74a72c17dc9b39ccb4351f66614da15dc53b20fca825 1642 kind=1 arity=68
+module meta meta.wasm sha256:457435dec35c73022ffefb659482c313771ad240c7d0525f460f3d1a0d4e421b 1770 kind=0
+module fn fn.wasm sha256:92a38a3d6b0fd60fc1425c4405bd71b04013c43a7b984b1183e95b7ccf922106 545 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:cc1ed26a1c60cec0ea34fcd69da845ddc8253329a0da9676ed194c9e0281d3f4 2145 kind=1 arity=68
 leaf meta 0 "eve.flat.sister/register-sister!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,16 +43,24 @@ leaf fn.1 12 "\x02:factory"
 leaf fn.1 13 "vs.core/rt-kvmap-own"
 leaf fn.1 14 "seq"
 leaf fn.1 15 "assoc"
-leaf fn.1 16 "vs.core/rt-win-open"
-leaf fn.1 17 "vs.core/rt-win-q1"
-leaf fn.1 18 "vs.core/rt-win-q2"
-leaf fn.1 19 "eve.flat.sister/descriptors"
-leaf fn.1 20 "lookup-value"
-leaf fn.1 21 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 22 "eve.flat.sister/converter-registered"
-leaf fn.1 23 "deref"
-leaf fn.1 24 "\x01register-type!"
-leaf fn.1 25 "eve.flat.sister/chunk-var"
+leaf fn.1 16 "vs.core/rt-setof-own"
+leaf fn.1 17 "\x02:keyword"
+leaf fn.1 18 "map"
+leaf fn.1 19 "into"
+leaf fn.1 20 "\x02:record?"
+leaf fn.1 21 "\x02:record-extmap__"
+leaf fn.1 22 "contains?"
+leaf fn.1 23 "\x02:record-meta__"
+leaf fn.1 24 "vs.core/rt-win-open"
+leaf fn.1 25 "vs.core/rt-win-q1"
+leaf fn.1 26 "vs.core/rt-win-q2"
+leaf fn.1 27 "eve.flat.sister/descriptors"
+leaf fn.1 28 "lookup-value"
+leaf fn.1 29 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 30 "eve.flat.sister/converter-registered"
+leaf fn.1 31 "deref"
+leaf fn.1 32 "\x01register-type!"
+leaf fn.1 33 "eve.flat.sister/chunk-var"
 inline eve.flat.sister/register-descriptor!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

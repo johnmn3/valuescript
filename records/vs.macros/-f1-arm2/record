@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-f1-arm2
 source src/vs/macros.vs
-span sha256:82cd2f574ced652a8286140d23936b488d89f8936d1b35f32d0eb264e64cef48 514
-module fn fn.wasm sha256:41a76983815798eab578a90c0b9c4cfb98d4c3e207f2f1168fa018d9d12789d5 5830 kind=1
+span sha256:8fd1da8f638316a472ce61aa6fccfc9488e816a79c72f29742d7a7a197695230 615
+module fn fn.wasm sha256:40166882fd0e0b33a3ba9f2b757ff85c7d0809c51d9929ffe44bef601017cdbe 5753 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "n"
 leaf fn 2 "__f"
@@ -22,11 +22,14 @@ leaf fn 15 "vs.form-runtime/formCount"
 leaf fn 16 "vs.form-runtime/makeList"
 leaf fn 17 "vs.form-runtime/makeVector"
 leaf fn 18 "loop"
-leaf fn 19 "if"
-leaf fn 20 "<"
-leaf fn 21 "nth"
-leaf fn 22 "inc"
-leaf fn 23 "vs.macros/-f1-body"
+leaf fn 19 "vs.macros/-f1-lb"
+leaf fn 20 "if"
+leaf fn 21 "<"
+leaf fn 22 "nth"
+leaf fn 23 "inc"
+leaf fn 24 "vs.macros/-f1-body"
+leaf fn 25 "vs.macros/-f1-exit"
+leaf fn 26 "vs.macros/-f1-head"
 inline vs.macros/-core-sym
 inline vs.macros/-f1-t
 inline vs.macros/-list2
@@ -34,6 +37,5 @@ inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec2
-inline vs.macros/-vec4
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

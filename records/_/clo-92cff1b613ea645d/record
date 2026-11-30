@@ -1,0 +1,10 @@
+vs-record 1
+name clo-92cff1b613ea645d
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-92cff1b613ea645d clo-92cff1b613ea645d.wasm sha256:42e892eccf5bfe9eda6545de59840780d27add6a48cb357a0cc13b528e94ac9e 537 kind=1 cid=clo-92cff1b613ea645d capc=2 argc=1 arity=67
+leaf clo-92cff1b613ea645d 0 "-unidle!"
+leaf clo-92cff1b613ea645d 1 "get"
+leaf clo-92cff1b613ea645d 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

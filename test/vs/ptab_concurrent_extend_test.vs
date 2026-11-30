@@ -10,7 +10,7 @@
    atom), then every one of the 400 types dispatches to its own impl. 400 types over 173 type-id bytes: byte
    collisions are certain, so both the table's hit path and the miss path (the protocol map) are exercised. On `vs test`
    the futures share one thread; the racing leg is vs/wasm-threads/tests/progs/a8_v15_ptab_contention.vs
-   (`vs mesh <it> --workers 2`). vs-test-timeout: 300"
+   (`vs run --workers 2 <it>`). vs-test-timeout: 300"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 (defprotocol A8P (a8-id [this]))

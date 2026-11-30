@@ -1,0 +1,10 @@
+vs-record 1
+name clo-791e5a617a7de279
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-791e5a617a7de279 clo-791e5a617a7de279.wasm sha256:a6ed28ad05554380131b95eb46c371be7008141c898f743ffcf915d435de5d3f 539 kind=1 cid=clo-791e5a617a7de279 capc=2 argc=1 arity=67
+leaf clo-791e5a617a7de279 0 "-obj-parts"
+leaf clo-791e5a617a7de279 1 "get"
+leaf clo-791e5a617a7de279 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

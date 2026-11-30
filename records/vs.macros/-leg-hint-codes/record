@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-leg-hint-codes
 source src/vs/macros.vs
 span sha256:c98678887f4d15d2602232bd35bac1b23879d40d86f143ed0127b685ff172997 148
-module fn fn.wasm sha256:da1b16b6c38b40d70e886922b1c557f7545e708bd6d74cdd626acc8a0d6029d4 1315 kind=1
+module fn fn.wasm sha256:7be0cf4410a808e819133949f97f6f3902177aec893b7105e67f78e3c03c2db6 1363 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-fnth"
@@ -17,4 +17,4 @@ inline vs.macros/-acc0
 inline vs.macros/-leg-code
 inline vs.macros/-make-vector
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

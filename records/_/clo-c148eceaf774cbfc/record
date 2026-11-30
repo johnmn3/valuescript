@@ -1,0 +1,22 @@
+vs-record 1
+name clo-c148eceaf774cbfc
+source src/java/lang/Character.vs
+span sha256:6ab24f6a233168925ce272c64c7f64a3f128e35d486f06c5a30a4fdd91cbde38 415
+module clo-c148eceaf774cbfc clo-c148eceaf774cbfc.wasm sha256:d4f2333ca8c5ff5408f776af116cc67f7d79b28e509a08456ef7e3c9afa12d28 1253 kind=1 cid=clo-c148eceaf774cbfc capc=0 argc=1 arity=65
+leaf clo-c148eceaf774cbfc 0 "char?"
+leaf clo-c148eceaf774cbfc 1 "int"
+leaf clo-c148eceaf774cbfc 2 "string?"
+leaf clo-c148eceaf774cbfc 3 "number?"
+leaf clo-c148eceaf774cbfc 4 "\x02:vs-type"
+leaf clo-c148eceaf774cbfc 5 "java.lang.NullPointerException"
+leaf clo-c148eceaf774cbfc 6 "\x02:message"
+leaf clo-c148eceaf774cbfc 7 "\x02:cause"
+leaf clo-c148eceaf774cbfc 8 "vs.core/rt-kvmap-own"
+leaf clo-c148eceaf774cbfc 9 "throw-error"
+leaf clo-c148eceaf774cbfc 10 "class "
+leaf clo-c148eceaf774cbfc 11 "vs.interop/class-name-of"
+leaf clo-c148eceaf774cbfc 12 " cannot be cast to class java.lang.Character"
+leaf clo-c148eceaf774cbfc 13 "str"
+leaf clo-c148eceaf774cbfc 14 "java.lang.ClassCastException"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

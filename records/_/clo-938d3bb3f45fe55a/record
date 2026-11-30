@@ -1,0 +1,9 @@
+vs-record 1
+name clo-938d3bb3f45fe55a
+source vendor/eve/src/eve/guard.clj
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
+module clo-938d3bb3f45fe55a clo-938d3bb3f45fe55a.wasm sha256:3fd93b4c07b5f857609398757a06225a361e968d062800d73fa1ef9765faad61 488 kind=1 cid=clo-938d3bb3f45fe55a capc=0 argc=2 arity=66
+leaf clo-938d3bb3f45fe55a 0 "equiv"
+leaf clo-938d3bb3f45fe55a 1 "vs.interop/invoke"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

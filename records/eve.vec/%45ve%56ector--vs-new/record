@@ -1,13 +1,13 @@
 vs-record 1
 name eve.vec/EveVector--vs-new
 source vendor/eve/src/eve/vec.cljc
-span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
-order 1009606
-module fn fn.wasm sha256:3f681ea3975ce82127d95c2495cc4b381c77c89c4af7ed9ad82a2271d7b3aaec 513 kind=1 arity=66
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+order 1000000
+module fn fn.wasm sha256:e4f9bd833c3376e3d2bc2cd01c4ed4c18b228ec84e9506eb574839a6bfed2afb 639 kind=1 arity=66
 leaf fn 0 "eve.vec/EveVector--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--163166450"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

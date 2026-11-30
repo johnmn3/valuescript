@@ -20,7 +20,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
 cat > "$tmp/probe.vs" <<'EOF'
-(ns tl-01a-probe (:require [vs.net.blob-io :as b]))
+(ns tl-01a-probe (:require [vs.net.blobs :as b]))
 (println (some? b/sha256Hex))
 EOF
 

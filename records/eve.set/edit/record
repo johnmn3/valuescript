@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/edit
 source vendor/eve/src/eve/set.cljc
 span sha256:4ab0e2f04f687a55065734fea6a1e6038ae7633277cfd7872712a246f063d458 536
-module meta meta.wasm sha256:6949a3e93f948d035394de38b72c8f0d4f725fe165cf170ddcd3cff3ba738685 1055 kind=0
-module fn fn.wasm sha256:e3d393d2d03de1be92883a32c69daf6e979be9b634c59db430f10c3edd51d709 4168 kind=1 arity=68
+module meta meta.wasm sha256:8ae90f777b74c0e7a0a0ea5c63662f1e1444916a893417beada1e36d0c7116d8 1133 kind=0
+module fn fn.wasm sha256:fb540ec4d3307b00c336cc3fc43b388cfc83f414023bfd32549689ecf577092e 4431 kind=1 arity=68
 leaf meta 0 "eve.set/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ leaf fn 27 "next"
 inline eve.deftype-proto.alloc/free-owned!
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

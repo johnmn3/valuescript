@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w5-idoor-rmt
+source src/vs/jit_wasm.vs
+span sha256:acb2b1f5738b0b16701ee3129fd95b7c3f5dbc4a18307d6026c35f4784a59ed3 206
+module fn fn.wasm sha256:b1a1299fd6fce7fe3b25cae845fa6f8f2d2b5ba5bdc14f3254fe1d25bdbb3c8e 1811 kind=1
+leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 3 "vs.jit-wasm/frame-create"
+leaf fn 4 "vs.jit-wasm/-ACCB-TK"
+leaf fn 5 "vs.jit-wasm/w5-idoor-env"
+leaf fn 6 "body"
+leaf fn 7 "vs.jit-wasm/ir-get"
+leaf fn 8 "vs.jit-wasm/w5-loop-mts"
+leaf fn 9 "vs.jit-wasm/w5-loop-env"
+leaf fn 10 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 11 "deref"
+leaf fn 12 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 13 "reset!"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.jit-wasm/w5-loop-slots"
+leaf fn 16 "vs.jit-wasm/w5-loop-rngs"
+leaf fn 17 "vs.jit-wasm/w5-rngs-env"
+leaf fn 18 "vs.jit-wasm/w5-tail-result-mt"
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/w5-rng-loop-env
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

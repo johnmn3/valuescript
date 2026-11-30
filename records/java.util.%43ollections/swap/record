@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Collections/swap
 source src/java/util/Collections.vs
 span sha256:e3b3cd0e8825a2a50bcb74d360412f77f7038778824b9475166f274b53fb9a4d 107
-order 1007359
-module fn fn.wasm sha256:e1f3abe6122e3ac27d73d6a9008c512f7a290d34cdc9d6c502cf68decce98279 1800 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:e90f89770c431227dd61d1865efb5bc5ce1af3d3ac6446d07e0a423d98cbf9ff 1959 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -29,5 +29,5 @@ leaf fn 21 "assoc"
 leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 23 "java.lang.UnsupportedOperationException"
 leaf fn 24 "vs.interop/invoke"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

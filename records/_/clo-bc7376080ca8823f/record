@@ -1,0 +1,19 @@
+vs-record 1
+name clo-bc7376080ca8823f
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-bc7376080ca8823f clo-bc7376080ca8823f.wasm sha256:3798ce8bce65d33b2451ad4a6299bf0ad6a54610dac5eb719faa028fefa4e213 2419 kind=1 cid=clo-bc7376080ca8823f capc=0 argc=3 arity=67
+leaf clo-bc7376080ca8823f 0 "\x02:vs-lay--163166450"
+leaf clo-bc7376080ca8823f 1 "vs.core/rt-slot-ref"
+leaf clo-bc7376080ca8823f 2 "\x02:sio__"
+leaf clo-bc7376080ca8823f 3 "vs.core/rt-field"
+leaf clo-bc7376080ca8823f 4 "\x02:offset__"
+leaf clo-bc7376080ca8823f 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-bc7376080ca8823f 6 "vs.core/rt-lng-bits"
+leaf clo-bc7376080ca8823f 7 "vs.core/num-ge"
+leaf clo-bc7376080ca8823f 8 "reduced?"
+leaf clo-bc7376080ca8823f 9 "unreduced"
+leaf clo-bc7376080ca8823f 10 "vs.core/num-inc"
+leaf clo-bc7376080ca8823f 11 "eve.vec/nth-impl"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

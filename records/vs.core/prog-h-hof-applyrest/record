@@ -1,0 +1,24 @@
+vs-record 1
+name vs.core/prog-h-hof-applyrest
+source src/vs/core.vs
+span sha256:de9138916bc9e9987dd9e6c1661eac32f3e484b73da1f41d4a491d5d81b01f28 238
+module fn fn.wasm sha256:d2555f7f59f3fe124bd179bbbd26efd14ed9ce104858096239a56326b21fbb1c 1345 kind=1
+leaf fn 0 "binary"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/rt-accvec"
+leaf fn 3 "vs.core/prog--binary--&"
+leaf fn 4 "distinct?"
+leaf fn 5 "vs.core/prog--seq"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/rt-setof"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/prog--first"
+leaf fn 10 "vs.core/prog--contains?--2"
+leaf fn 11 "vs.core/prog--next"
+leaf fn 12 "vs.core/rt-set-assoc"
+leaf fn 13 "format"
+leaf fn 14 "vs.core/prog--format--&"
+leaf fn 15 "vs.core/rt-calln"
+inline vs.core/prog--distinct?--&
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

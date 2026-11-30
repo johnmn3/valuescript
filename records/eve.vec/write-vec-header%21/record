@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/write-vec-header!
 source vendor/eve/src/eve/vec.cljc
 span sha256:c44c5ecf4f04d7a00b25ba8a65852afbe64defb4f79d2fab699a123fd10ee4bc 503
-module meta meta.wasm sha256:7fe06bf9539d3740f622f92cfca560aabb7acaf7e8ac4d239c278af52f89c588 749 kind=0
-module fn fn.wasm sha256:74e195cac555430fe09e94e2b458de2b649958f6d6dc151555eacb449ee270ff 19230 kind=1 arity=70
+module meta meta.wasm sha256:dfb447cfe16240dbd8dbed22f6e132f2f1cc10661c4d88c70c194cbf5a08e32b 827 kind=0
+module fn fn.wasm sha256:d3d1f355ba7c7a599dc9b68a0b6af03f40f90604f4cfb77486f740b5ee74c54d 18846 kind=1 arity=70
 leaf meta 0 "eve.vec/write-vec-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,19 +36,19 @@ leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 11 "eve.vec/SabVecRoot-type-id"
 leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "mmap/u8!"
-leaf fn 15 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 16 "eve.vec/SABVECROOT_CNT_OFFSET"
-leaf fn 17 "mmap/store-i32!"
-leaf fn 18 "mmap/i32!"
-leaf fn 19 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 20 "eve.vec/SABVECROOT_SHIFT_OFFSET"
-leaf fn 21 "eve.vec/SABVECROOT_ROOT_OFFSET"
-leaf fn 22 "eve.vec/SABVECROOT_TAIL_OFFSET"
-leaf fn 23 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 15 "eve.vec/SABVECROOT_CNT_OFFSET"
+leaf fn 16 "mmap/store-i32!"
+leaf fn 17 "mmap/i32!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 19 "eve.vec/SABVECROOT_SHIFT_OFFSET"
+leaf fn 20 "eve.vec/SABVECROOT_ROOT_OFFSET"
+leaf fn 21 "eve.vec/SABVECROOT_TAIL_OFFSET"
+leaf fn 22 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
+leaf fn 23 "mmap/u8!"
 leaf fn 24 "vs.core/num-uint"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

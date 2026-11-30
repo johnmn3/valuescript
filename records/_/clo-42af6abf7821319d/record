@@ -1,0 +1,9 @@
+vs-record 1
+name clo-42af6abf7821319d
+source src/java/nio/charset/Charset.vs
+span sha256:577c76060a13c77bb521376b45c2884b6c81839de88e4c06c08c955832aaf712 652
+module clo-42af6abf7821319d clo-42af6abf7821319d.wasm sha256:d0237063e0e82abc90e2a1d99c441b52cea66ff1c1942fa3d76a1f6a176c26c5 446 kind=1 cid=clo-42af6abf7821319d capc=0 argc=1 arity=65
+leaf clo-42af6abf7821319d 0 "\x02:name"
+leaf clo-42af6abf7821319d 1 "get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

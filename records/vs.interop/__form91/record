@@ -1,0 +1,10 @@
+vs-record 1
+name vs.interop/__form91
+source src/vs/interop.vs
+span sha256:f369cdd06bc233299e3a00b3eb972a89e571de1d9900f7cc0f9ab88c134408dc 68
+module meta meta.wasm sha256:846fbc78f21718870dec30e689d07d6e36a07b3d19c9e79e8e44a0b7fe890025 535 kind=0
+leaf meta 0 " vs-pm-write"
+leaf meta 1 "clo-7863716997b52407"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

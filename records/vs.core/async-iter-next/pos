@@ -4,9 +4,20 @@ b0+11 2 3 53 3 74
 b0+19 2 3 34 3 75 vs.core/prog-h-async-next
 b0+33 2 3 24 3 76
 b0+37 2 4 5 8 61
-b0+43 2 -1 7 -1 33 vs.core/prog-h-async-iterable?
+b0+43 2 3 3 8 62
 b0+47 0 0 0 0 0
 == clo-078a2bcaa0bb9eef
 vs-pos 1 relative
-b0+128 2 -1 7 -1 33 vs.core/prog-h-async-iterable?
-b0+189 0 0 0 0 0
+b0+11 2 5 11 5 25
+b0+97 2 5 7 8 60
+b0+99 2 6 33 6 41
+b0+103 2 6 9 6 42 vs.core/async-iter-result
+b0+127 2 5 7 8 60
+b0+128 2 7 13 7 55
+b0+132 2 7 35 7 54
+b0+146 2 7 13 7 55
+b0+150 2 7 9 8 59
+b0+151 2 8 38 8 57
+b0+165 2 8 13 8 58 vs.core/async-iter-result
+b0+189 2 5 7 8 60
+b0+190 0 0 0 0 0

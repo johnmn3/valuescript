@@ -15,9 +15,6 @@ b0+1391 2 5 50 5 155 vs.analyzer-scope/-nsmod-tail
 b0+2186 2 4 32 5 156 vs.analyzer-scope/-list-append-off
 b0+3053 2 4 5 5 157
 b0+3076 2 2 3 8 9
-b0+3161 2 6 13 6 39 vs.analyzer-scope/nsc-add-alias!
-b0+3414 2 2 3 8 9
-b0+3417 2 7 5 7 37
-b0+3427 2 6 5 6 40 when
-b0+3431 2 2 3 8 9
-b0+3436 0 0 0 0 0
+b0+3412 2 7 5 7 37
+b0+3422 2 2 3 8 9
+b0+3431 0 0 0 0 0

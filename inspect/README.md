@@ -1,49 +1,34 @@
-# vs inspect — the local network and its dashboard
+# vs inspect — the simulator and its dashboard
 
 ```
-vs inspect                 # start the local network, open the dashboard
+vs inspect                 # start the simulator, open the dashboard
 vs inspect --port 9100 --no-open
-python3 vs/inspect/check.py    # the same, end to end in Chromium
 ```
 
-`vs inspect` starts eve's local network on this machine and opens a dashboard that maps it live. VSv1's inspector
-(`vs inspect`, its System Topology Map, retired with the JavaScript host) drew the same picture over its provider
-system and peer server; this build runs eve's network — `bb net:local` from eve's tree, as one child process — and the
-dashboard is a VS program, the dashboard server (launch.py) the Python host that starts them. It needs babashka
-(`bb`) on PATH and eve's tree (`VS_INSPECT_EVE`, default the `eve/` beside `vs/`).
+The end-to-end check is a VS program on the native launcher's host:
 
-| node               | what runs                                                                                                                                                            | where                           |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| browser            | the dashboard, `dashboard.vs`, in dom.js's Web Worker; it reads and writes the atoms itself (the network atom, every block direct from the store by a presigned URL) | the page                        |
-| dashboard server   | `launch.py`: the page, its program, and `/api/topology` · `/api/store` · `/api/broker-log` · `/api/eval` · `/api/job`                                                | this process                    |
-| atom broker        | `eve.net.broker` (passive: deref, cas-root, presign)                                                                                                                 | `bb net:local`                  |
-| blob store         | `eve.net.store`                                                                                                                                                      | `bb net:local`                  |
-| thread servers 0–2 | `eve.thread.server`, each with a `:work` pool; thread server 0 is also the app host (eve's page)                                                                     | one process each                |
-| atoms              | `counter`, `app-state`, made by the page at boot                                                                                                                     | the broker, blocks in the store |
+```
+vs compile vs/inspect/check.vs -o /tmp/inspect-check.wasm
+vs/spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ /tmp/inspect-check.wasm vs
+```
 
-The map polls every 2 s. Each node shows its state (green up, red down) and its latency. Selecting a node shows what
-it holds:
+`vs inspect` is a simulator of the Cloudflare deployment, written in VS and run by the native front (no bb, no Python):
+`launch.vs` starts every node as a child of the native host and serves the dashboard.
 
-- **the store:** its PUT count;
-- **the broker:** the atoms' epochs and roots, and the network's own output (`bb net:local`'s lines);
-- **a thread server:** its rid, pool, threads and the jobs it ran, and a button that submits `eve.thread.probe/who` to
-  the pool by name — the map lights the server that ran it;
-- **an atom:** its value.
+| node                | what runs                                                                                                       |
+| ------------------- | --------------------------------------------------------------------------------------------------------------- |
+| browser             | the dashboard, `dashboard.vs`, in dom.js's Web Worker; it reads and `swap!`s the atoms itself                   |
+| dashboard server    | `launch.vs`: the page, and `/api/topology` · `/api/store` · `/api/broker-log` · `/api/eval` · `/api/job`        |
+| atom broker         | atom.broker's `broker/main.vs` under `cf_sim.vs` (its Worker and a Coordinator per domain, SQLite for storage)  |
+| blob broker         | `blob_broker.vs`: S3 SigV4 presigned routes, the signature checked; it answers `/health` with its counts        |
+| thread runtimes 0–2 | `thread_runtime.vs` under its own `cf_sim.vs`: `eve.thread.server` on the network rung, each with a `:work` pool |
+| atoms               | `counter`, `app-state`, made by the page at boot                                                                |
 
-`swap!` on the counter runs the network atom from the page (presign, PUTs straight to the store, `cas-root`), and the
-store's PUT count moves. The console sends code to the server, which runs a fresh `vs -e` over it.
+The map polls every 2 s; each node shows its state (green up, red down) and its latency. Selecting a node shows what
+it holds: the blob broker's PUT count, the broker's `/health` and the atoms' epochs, a thread runtime's pool and jobs
+(with a button that submits `eve.thread.probe/who` to the pool by name — the map lights the runtime that ran it), an
+atom's value. `swap!` on the counter runs from the page, and the console sends code to the server for a fresh
+`vs -e`. The server answers only its own page. Ctrl+C stops every node.
 
-The server answers only its own page: a request's Host must be its loopback address, and a POST's Origin its own.
-The broker's key is minted by `bb net:local` for the run. Ctrl+C stops every node: the network's process group, its
-thread servers included.
-
-Builds: the dashboard is compiled once per build into `~/.cache/vs-edit/inspect-<key>.wasm`, as `vs edit` compiles
-its editor.
-
-## What it does not show (yet)
-
-- eve's broker has no read-only admin route, so the dashboard cannot list a domain's atoms; it shows the atoms it made.
-- eve's store keeps its objects and request log in its process; the dashboard shows its PUT count (its `/health`).
-- A pool job is submitted by the dashboard server (a `bb` client of the pool), not by the page: the page would need
-  `eve.thread` on VS.
-- The final form runs the broker and the store as VS programs (`vs compile`), so `vs inspect` needs only VS.
+`check.vs` drives the page in Chromium over the DevTools protocol (`vs.browser.cdp`) and prints one line per check,
+then `VS-INSPECT: <passed>/<checks> -> PASS|FAIL`.

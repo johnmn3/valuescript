@@ -1,0 +1,15 @@
+vs-record 1
+name clo-32c2be9ad1d07e4a
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-32c2be9ad1d07e4a clo-32c2be9ad1d07e4a.wasm sha256:16be3c1ac4a0682ae9996bfdd44d4495450e8b42ae60af6d2f6846b5a5756a1b 696 kind=1 cid=clo-32c2be9ad1d07e4a capc=0 argc=1 arity=65
+leaf clo-32c2be9ad1d07e4a 0 "\x02:queue"
+leaf clo-32c2be9ad1d07e4a 1 "get"
+leaf clo-32c2be9ad1d07e4a 2 "deref"
+leaf clo-32c2be9ad1d07e4a 3 "seq?"
+leaf clo-32c2be9ad1d07e4a 4 "seq-to-map-for-destructuring"
+leaf clo-32c2be9ad1d07e4a 5 "\x02:h"
+leaf clo-32c2be9ad1d07e4a 6 "\x02:t"
+leaf clo-32c2be9ad1d07e4a 7 "vs.core/num-lt"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

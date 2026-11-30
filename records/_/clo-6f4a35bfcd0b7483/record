@@ -1,0 +1,15 @@
+vs-record 1
+name clo-6f4a35bfcd0b7483
+source vendor/eve/src/eve/map.cljc
+span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
+module clo-6f4a35bfcd0b7483 clo-6f4a35bfcd0b7483.wasm sha256:15244bdcee7150cd88293b9aac66ae7b9c6b56c329ea1e0bbb2fe8b23ad00c9d 716 kind=1 cid=clo-6f4a35bfcd0b7483 capc=0 argc=3 arity=67
+leaf clo-6f4a35bfcd0b7483 0 "\x01eve.map\x00TransientEveHashMap"
+leaf clo-6f4a35bfcd0b7483 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf clo-6f4a35bfcd0b7483 2 "lookup-value"
+leaf clo-6f4a35bfcd0b7483 3 "vs.core/rt-ptab-call1"
+leaf clo-6f4a35bfcd0b7483 4 "\x02:m"
+leaf clo-6f4a35bfcd0b7483 5 "\x02:sio"
+leaf clo-6f4a35bfcd0b7483 6 "\x02:pending"
+leaf clo-6f4a35bfcd0b7483 7 "eve.type-readers/write-tagged!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name java.util.AbstractCollection/-has-method?
 source src/java/util/AbstractCollection.vs
 span sha256:548f477511c25d8417dcd16ec33604bddf01386c5e32215bb671e2ca65648628 86
-order 1006898
-module fn fn.wasm sha256:1f77796bf7f8f526f5f5953c40b85326b579b4ba9dc3cf6eca24e2db648a97f6 961 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:9c917dadcacf909b45765a11066239d47c9d2a181b25d72518f09e8ddc74262b 1086 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "#"
 leaf fn 2 "str"
@@ -19,4 +19,4 @@ leaf fn 11 "vs.core/rt-win-q2"
 leaf fn 12 "assoc"
 leaf fn 13 "vs.core/prog-h-state-swap-stmt4"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/fneg
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:0dce04109d5b882e3eefa7e36b642c36150723f2de8dacd94373fd11448e9809 34
-module meta meta.wasm sha256:17e4d8cc8dbb1e317ef98f2c3240254930d1ba7de651b7942523e1ac61fc1b8f 630 kind=0
-module fn fn.wasm sha256:e40ad6d98c94f1a3d94181cd81f1dfe3b9db81525d33d779e4e59028e1ea73db 417 kind=1 arity=65
+module meta meta.wasm sha256:66e81653533b58284e9c8eeeec39e81941a246c4c9951e63cf0ec5230e0d29c6 709 kind=0
+module fn fn.wasm sha256:2a03f01c8de7ee16ce09e467e7f6dcf1faf0e6526a4a81d3b57385222f8368ec 515 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/fneg"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "mapv"
 inline eve.net.ed25519/fsub
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

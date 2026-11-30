@@ -1,0 +1,17 @@
+vs-record 1
+name clo-ce3ed67a1a965eb0
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-ce3ed67a1a965eb0 clo-ce3ed67a1a965eb0.wasm sha256:0953e60ed577bde1b3f9bd73742492a542ccdf3fad58a40f496b5daf69e36df1 1062 kind=1 cid=clo-ce3ed67a1a965eb0 capc=0 argc=1 arity=65
+leaf clo-ce3ed67a1a965eb0 0 "\x02:ctx"
+leaf clo-ce3ed67a1a965eb0 1 "vs.core/prog-h-raw-get"
+leaf clo-ce3ed67a1a965eb0 2 "\x02:off"
+leaf clo-ce3ed67a1a965eb0 3 "\x02:_d"
+leaf clo-ce3ed67a1a965eb0 4 "vs.core/prog-h-cell-get"
+leaf clo-ce3ed67a1a965eb0 5 "some?"
+leaf clo-ce3ed67a1a965eb0 6 "\x02:eve.flat.chunk/none"
+leaf clo-ce3ed67a1a965eb0 7 "identical?"
+leaf clo-ce3ed67a1a965eb0 8 "eve.flat.chunk/handle-digest"
+leaf clo-ce3ed67a1a965eb0 9 "vs.core/prog-h-cell-put!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

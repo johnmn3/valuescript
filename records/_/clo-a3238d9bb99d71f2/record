@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a3238d9bb99d71f2
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:d2b75911956f2e90a9e6f529079f6812bcafd644fce628ad502e4bf0a37fdd27 220
+module clo-a3238d9bb99d71f2 clo-a3238d9bb99d71f2.wasm sha256:4af9c9d402c91c889abf36dbb072cde2f3114043ad42f200e467767523686870 512 kind=1 cid=clo-a3238d9bb99d71f2 capc=0 argc=1 arity=65
+leaf clo-a3238d9bb99d71f2 0 "\x02:name"
+leaf clo-a3238d9bb99d71f2 1 "get"
+leaf clo-a3238d9bb99d71f2 2 "\x01equiv"
+leaf clo-a3238d9bb99d71f2 3 "vs.core/num-equals"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

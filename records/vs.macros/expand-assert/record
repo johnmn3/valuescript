@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/expand-assert
 source src/vs/macros.vs
 span sha256:62fcb6c1281c167e75bdbe1bcff47427fe253d5d112f57313e971b76598608fe 603
-module fn fn.wasm sha256:6d5de40a98be48c27a65e430c8efa451ecc6e949d756fbebb281512016e955d3 5369 kind=1
+module fn fn.wasm sha256:af826cb37b59ba9f261911f095985c705374dfa58596affc986b7e74bd2582ea 5611 kind=1
 leaf fn 0 "pr-str"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "quote"
@@ -35,4 +35,4 @@ inline vs.macros/-truthy?
 inline vs.macros/-vec2
 inline vs.macros/-vec3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/isLowerCase
 source src/java/lang/Character.vs
 span sha256:45acc24a6f76f9e5e2bf4f052783bc0cc484ca82f55686df77b321a9ad0d13aa 46
-order 1006991
-module fn fn.wasm sha256:4a682b9f69ec2929f9ec4f68772fabd1d20c9e3cd79e363bb7c4655e33f87cc7 1647 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:44feb186cf7cff12b46835bcbe8f8de5b86413f77cf72bcedb770e24ae0fda14 1745 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -23,4 +23,4 @@ leaf fn 15 "java.lang.Character/upper-cp"
 leaf fn 16 "values-not-equal"
 leaf fn 17 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

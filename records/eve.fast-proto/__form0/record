@@ -1,0 +1,11 @@
+vs-record 1
+name eve.fast-proto/__form0
+source vendor/eve/src/eve/fast_proto.cljc
+span sha256:885d53608523fe1adac820149453a76fb04efe0635813a5310d9c609f118d90f 1907
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:d03bc541857166593164041d6a1be2422404b5a8dcaad2611ec19eeee65ebfbd 466 kind=0
+leaf meta.1 0 "eve.fast-proto"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

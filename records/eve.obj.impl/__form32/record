@@ -2,11 +2,11 @@ vs-record 1
 name eve.obj.impl/__form32
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:49faf66fbab10c67ebec21753584b867d336f795c99ca6d0229f372c60ee7739 102
-module meta meta.wasm sha256:ea7044085044cc58a009bafe4e8f6ccdd541676f43d40710da4251bc1177bcc3 525 kind=0
+module meta meta.wasm sha256:7def705146a6c6fe0a8ebc21b731d888132ec460cd24a863689ec47a287473fa 627 kind=0
 leaf meta 0 "eve.deftype-proto.serialize/EVE_OBJ_SLAB_TYPE_ID"
 leaf meta 1 "lookup-value"
 leaf meta 2 "clo-65be0a687cb85823"
 leaf meta 3 "eve.deftype-proto.serialize/register-header-disposer!"
 inline eve.slab-io/free!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

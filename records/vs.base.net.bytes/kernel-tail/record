@@ -1,0 +1,17 @@
+vs-record 1
+name vs.base.net.bytes/kernel-tail
+source src/vs/base/net/bytes.vs
+span sha256:177369b439a053b2706a37182397cb6e90aab9cee55177efb3358944ad652fdb 817
+order 1000000
+module fn fn.wasm sha256:d06bd9d57ccbfcacae9ce2a9cf083f6c64f1fdfc183b2204b7a48574a56e1ae7 1985 kind=1 arity=65
+leaf fn 0 "vs.base.net.bytes/len"
+leaf fn 1 "number-positive?"
+leaf fn 2 "vs.base.net.bytes/at"
+leaf fn 3 "less-or-equal"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-b64-decode"
+leaf fn 7 "some?"
+leaf fn 8 "quot"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

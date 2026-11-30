@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.sister/chunk-vars
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:1e4380e99ff56780996d537629aac49095311e666a02ac2fa9263843e1d4c96b 2270
+module value value.wasm sha256:985a779834f74e5156bc5787d6f006440d5423e849b3dc1c48a3953bde763d8b 624 kind=2
+module meta meta.wasm sha256:b41268f4fdbbbfad0b8329ae3a9f7a4c9963bdec02f02147a697f1f537921423 700 kind=0
+leaf value 0 "eve.flat.sister/chunk-vars"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.sister/chunk-vars"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01chunk-vars"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

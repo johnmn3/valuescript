@@ -1,0 +1,12 @@
+vs-record 1
+name clo-7af4d46bb4fc2b6c
+source vendor/eve/src/eve/atom.cljc
+span sha256:f79b165505f6ecc71b24b83044356264d0eab9ad05fe7d996150c8e4645e1cb4 12739
+module clo-7af4d46bb4fc2b6c clo-7af4d46bb4fc2b6c.wasm sha256:4b7b98b68eedb1afd4975aa91e8f9eaea554f00b3f278052fc8fc770eebc14ee 754 kind=1 cid=clo-7af4d46bb4fc2b6c capc=3 argc=0 arity=67
+leaf clo-7af4d46bb4fc2b6c 0 "nth"
+leaf clo-7af4d46bb4fc2b6c 1 "\x02:foreign-policy"
+leaf clo-7af4d46bb4fc2b6c 2 "get"
+leaf clo-7af4d46bb4fc2b6c 3 "deref"
+leaf clo-7af4d46bb4fc2b6c 4 "eve.atom/resolve-new-ptr"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

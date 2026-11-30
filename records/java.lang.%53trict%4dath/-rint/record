@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.StrictMath/-rint
+source src/java/lang/StrictMath.vs
+span sha256:ca3b19361a2bf84f74cd28c8650324fd9291e2ec143ea919ae0cedc44110f1ec 356
+order 1000000
+module fn fn.wasm sha256:d9e9b8a8fc2cd2fba60b365c3dff8ae8db8027e8557c26874a24e17496923930 1693 kind=1 arity=65
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+leaf fn 2 "less-than"
+leaf fn 3 "java.lang.StrictMath/-nz"
+leaf fn 4 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

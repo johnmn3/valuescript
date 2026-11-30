@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/sweep-retired-blocks!
 source vendor/eve/src/eve/atom.cljc
 span sha256:66bac4362cd3afb407d9de87566887306e0e9bfab77ad79fc5dfba9f72196b0f 390
-module meta meta.wasm sha256:17cb0b52ce435f6e942112996c0410e7bc446ea710d8bd11f888f950edfc2ba3 658 kind=0
-module fn fn.wasm sha256:64cde35f992c96e8220c34fd307ed456f5b5d132fca19c398c3ddc93aedf6148 3173 kind=1 arity=65
+module meta meta.wasm sha256:c87a763fcb227bbf9761c67cc91db276200d19d0744c514ad5b52ce9a4d281f7 737 kind=0
+module fn fn.wasm sha256:f5ba06daee7ccacbb3a34aeb44635023aeb4610690d07a256a41a29cea33394b 3343 kind=1 arity=65
 leaf meta 0 "eve.atom/sweep-retired-blocks!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ leaf fn 39 "next"
 leaf fn 40 "vs.core/char-count"
 inline eve.atom/get-min-active-epoch
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1170,6 +1170,7 @@
    (runtime_box_i32 over the runtime_deref result). Internal."
   [atm] (js/kr.runtime_box_i32 (js/kr.runtime_deref (-atom-check! atm "_atom-raw-deref"))))
 
+(declare prog-h-mesh-active? prog-h-promise-get prog-h-promise-ms prog-h-eve-deref-impl prog-h-eve-proto-impl prog-h-struct?)
 (defn deref
   "Read the current value of an atom or a volatile — both kernel ATOM
    blocks, read by `runtime_deref` (the seqlocked 64-B slot's
@@ -1197,13 +1198,40 @@
         (if (prog-h-reduced? atm)
           (frame-slot-offset atm 0)                   ;; @(reduced x) is x: the RDCD frame's slot 0 (U2.1 SP)
           (if (prog-h-promise? atm)
-            (prog-h-promise-val atm (rt-nil))         ;; a promise (UP1 C6)
+            ;; a promise (UP1 C6): on the workers @p waits until a thread delivers it, as Clojure's does; on one thread
+            ;; no other thread can, and an undelivered promise reads nil
+            (if (prog-h-mesh-active?) (prog-h-promise-get atm -1 (rt-nil)) (prog-h-promise-val atm (rt-nil)))
             (let [f (if (rt-map? atm) (-c2-get3 atm :vs-deref (rt-nil)) (rt-nil))]
               (if (rt-fn? f)
                 (rt-call0 f)
                 (if (rt-nil? atm)
                   (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))   ;; Clojure's (deref nil) (UP1 D1)
-                  (throw (prog-h-throwable "java.lang.ClassCastException" "deref: not an atom or volatile"))))))))))))
+                  ;; a deftype implementing clojure.lang.IDeref answers through its own deref, as Clojure's deref calls
+                  ;; .deref() on an IDeref (get's ILookup valAt and count's Counted count, the same probe). MEASURED
+                  ;; before on 7c781f158d7e89af and ff5e48959672d77b: (deref (D. 42)) of such a type threw this
+                  ;; ClassCastException, and so did eve.thread's Future (vs.thread/deref of (vs.thread/future 42))
+                  (let [g (prog-h-iface-method atm "clojure.lang.IDeref" "deref")
+                        g (if (rt-nil? g) (prog-h-eve-deref-impl atm) g)]
+                    (if (rt-nil? g)
+                      (throw (prog-h-throwable "java.lang.ClassCastException" "deref: not an atom or volatile"))
+                      (rt-call1 g atm)))))))))))))
+;; an eve type's deref: eve's host-deftype writes clojure.lang.IDeref, which eve's VS types adapter realizes as eve.core's
+;; IDeref protocol (-deref) — eve is part of VS, so core's deref answers it as Clojure's deref answers an IDeref. The
+;; protocol is read by its var (defprotocol's atom of {method {type-key impl}}), so core names no eve namespace and a
+;; program without eve finds no var. MEASURED before (2026-11-27, pair 7f54f567): @(eve.thread.pool/submit p f) of
+;; eve.thread's Future threw "deref: not an atom or volatile"
+;; the impl is the one registered under x's own type (its :vs-type, the key a deftype's inline impl registers — core's
+;; prog-h-proto-key answers "object" for such a typed value; MEASURED: eve.core/IDeref's "-deref" table keys "default",
+;; eve.thread.future/Future, …/Promise, eve.atom/MmapAtom …, and the key computed for a Promise was "object"), never a
+;; supertype's: eve.core extends IDeref to Object as (deref o), which would call this deref again
+(defn prog-h-eve-proto-impl [pvar m x]
+  (let [k (if (if (rt-map? x) true (prog-h-struct? x)) (prog--get--2 x :vs-type) (rt-nil))]
+    (if (rt-str? k)
+      (let [p (rt-var-find pvar)
+            t (if (-atom? p) (prog--get--2 (deref p) m) (rt-nil))]
+        (if (rt-map? t) (prog--get--2 t k) (rt-nil)))
+      (rt-nil))))
+(defn prog-h-eve-deref-impl [x] (prog-h-eve-proto-impl "eve.core/IDeref" "-deref" x))
 
 ;; `@@x` (reader.vs vs-read-deref): x dereferenced, then the answer dereferenced once more when it is itself a derefable
 ;; (L13 C18). `deref` of a number, a string or a collection is Clojure's ClassCastException, so a value that is not a
@@ -1431,7 +1459,7 @@
 ;; The type key read (`ir-type-key`, native in every frame) unboxes an INT32 box before it reads (a large
 ;; boxed int would read past the slab), so the scalar key set (`quote-not-object?`: INT32 · STRING · BOOL, a
 ;; native guarded @+0 test — no allocation on the per-step path) answers "no carrier" first.
-(declare lazy-force lazy-run lazy-cas! lazy-unpin lazy-realized?)
+(declare lazy-force lazy-run lazy-cas! lazy-unpin lazy-realized? lazy-bare?)
 (defn lazy-tag [x]
   (if (quote-not-object? x) 0 (vs.jit-wasm/ir-type-key x)))
 (defn lazy-seq? [x] (= (lazy-tag x) 1364417100))    ;; 'LZSQ'
@@ -1632,11 +1660,34 @@
 ;; vector's for a carrier born with VS_U1_OFF=lazy. The first arm is Unit 1's body as written; the second is the
 ;; pre-Unit-1 body (22f1b1c132^:vs/src/vs/core.vs lazy-force) verbatim, its claim the vector [1 tid f]. One type-key load
 ;; and one compare per loop turn is what the ON path pays for the switch; nothing reads cell 972 here.
+;; THE REALIZED VALUE IN THE ATOM (perf-B 2026-11-26): the realized state is the value itself, not a fresh 'LZST' [v · 2 · 0]
+;; frame — lazy-run publishes r bare unless r is a vector (the pre-Unit-1 carrier's states are vectors, so a vector value
+;; keeps its frame and is never read as one) or an 'LZST' frame. So a peeked state is: nil or a scalar — realized, that
+;; value; an 'LZST' frame — the protocol below (pending, claimed, or a wrapped [v 2 0]); a vector — the pre-Unit-1 body;
+;; any other value — realized, that value. The atom stays the carrier's one write (G1 Y5, D5-62): only the block its value
+;; was wrapped in is gone. MEASURED before (pair 1db1edbe, PB box, memstat live blocks per held element of a realized
+;; (doall …)): map-inc 2.4 · interleave 5.0 · partition 7.3; museum c15 seq_combinators 472 / 1,393 MB max RSS at 100k / 400k
+;; (~3 KB an element: out of the 2 GiB slab at 1M)
+(defn lazy-bare? [s]
+  (cond (nil? s) true
+        (quote-not-object? s) true
+        (rt-lazy? s) true                                       ;; a CONS cell or an LZSQ carrier
+        (= (vs.jit-wasm/ir-type-key s) 1414748748) false        ;; 'LZST': the protocol
+        :else (not (prog--vector?--1 s))))
 (defn lazy-force [a]
   (loop []
     (let [e (rt-epoch-pin)
           s (rt-atom-peek a)]
-      (if (= (vs.jit-wasm/ir-type-key s) 1414748748)
+      ;; one flat cond of raw type-key compares, as this body's own LZST test always was (MEASURED, al.vs over 3,000 primes:
+      ;; a let-bound type key and nested boolean ifs compiled to box-bool + values-equal + box-i32 — class-3 allocations 2.63M
+      ;; → 5.21M; and each `(= (ir-type-key s) K)` here is a box-i32 + values-equal, so the realized arm asks rt-lazy?, a row
+      ;; answering a canonical boolean, first): nil, a scalar, a CONS cell or an LZSQ carrier is realized; an LZST runs the
+      ;; protocol (its one compare, as before); a vector is a pre-Unit-1 state; anything else is realized
+      (cond
+        (nil? s) (do (lazy-unpin e) s)
+        (quote-not-object? s) (do (lazy-unpin e) s)
+        (rt-lazy? s) (do (lazy-unpin e) s)                       ;; a CONS cell or an LZSQ carrier: realized (a row, no box)
+        (= (vs.jit-wasm/ir-type-key s) 1414748748)
         (let [t (frame-slot-int s 1)]
           (if (= t 2)
             (let [v (frame-slot-offset s 0)] (lazy-unpin e) v)
@@ -1652,6 +1703,7 @@
                     (throw (prog-h-throwable "java.lang.IllegalStateException"
                                              "lazy seq: its thunk forced its own seq while realizing it")))
                 (do (lazy-unpin e) (recur))))))
+        (prog--vector?--1 s)
         (let [t (rt-seqat s 1 0)]
           (if (= t 2)
             (let [v (rt-seqat s 1 1)] (lazy-unpin e) v)
@@ -1665,7 +1717,8 @@
                 (do (lazy-unpin e)
                     (throw (prog-h-throwable "java.lang.IllegalStateException"
                                              "lazy seq: its thunk forced its own seq while realizing it")))
-                (do (lazy-unpin e) (recur))))))))))
+                (do (lazy-unpin e) (recur))))))
+        :else (do (lazy-unpin e) s)))))
 
 ;; the claimed carrier's thunk f, run outside any pin (it may run long, allocate, force other carriers): its value r
 ;; published [1 tid f] -> [2 0 r] and answered; a throw puts a fresh [0 0 f] back (Clojure's LazySeq keeps fn when
@@ -1684,8 +1737,10 @@
                            [0 f]))
           (rt-rethrow r))
       (if (lazy-cas! a c (if (= (vs.jit-wasm/ir-type-key c) 1414748748)
-                           (frame-set-slot-offset
-                             (frame-set-slot-int (frame-set-slot-int (frame-create 1414748748 3) 1 2) 2 0) 0 r)
+                           (if (lazy-bare? r)
+                             r                                   ;; THE REALIZED VALUE IN THE ATOM: published bare
+                             (frame-set-slot-offset
+                               (frame-set-slot-int (frame-set-slot-int (frame-create 1414748748 3) 1 2) 2 0) 0 r))
                            [2 r]))
         r
         (lazy-force a)))))
@@ -1707,7 +1762,12 @@
 (defn lazy-realized? [lz]
   (let [e (rt-epoch-pin)
         s (rt-atom-peek (frame-slot-offset lz 2))
-        r (if (= (vs.jit-wasm/ir-type-key s) 1414748748) (= (frame-slot-int s 1) 2) (= (rt-seqat s 1 0) 2))]
+        r (cond (nil? s) true                                    ;; THE REALIZED VALUE IN THE ATOM: lazy-force's cond
+                (quote-not-object? s) true
+                (rt-lazy? s) true
+                (= (vs.jit-wasm/ir-type-key s) 1414748748) (= (frame-slot-int s 1) 2)
+                (prog--vector?--1 s) (= (rt-seqat s 1 0) 2)      ;; a pre-Unit-1 vector state
+                :else true)]
     (lazy-unpin e)
     r))
 
@@ -5243,6 +5303,7 @@
 ;; through to the pair's vs-nth host member and TRIPped on its unserved cons-cell leaf — uncatchable,
 ;; where (get …) at a missing count answered nil by the same fall-through (D70).
 (defn prog--nth--1 [c] (throw (prog-h-throwable "clojure.lang.ArityException" "Wrong number of args (1) passed to: nth")))
+(declare prog-h-iterate-nth? prog-h-iterate-nth)
 (defn prog--nth--2 [c i]
   ;; a kernel VEC at an INT32 index first: vector-nth2 checks the bounds itself (perf-1brc 2026-10-25: the index and
   ;; string tests ahead of the vector arm, MEASURED ~4 % of the vanilla 1BRC fold)
@@ -5272,7 +5333,7 @@
             (if (if (lazy-seq? c) true (lazy-cell? c))
           (if (if (< i 0) true (if (< i 2147483648) false true))
             (coll-nth-oob i)
-            (lazy-nth c (rt-trunc i)))
+            (if (prog-h-iterate-nth? c) (prog-h-iterate-nth c (rt-trunc i)) (lazy-nth c (rt-trunc i))))
           (if (prog-h-tuple? c)
             ;; a tuple's field (TUP-9: nth armed with rt-indexed?), as prog--nth--3's kind arm reads it; past either end
             ;; throws as a vector does. MEASURED 2026-11-09: a promoted PSCR value (a uniform long tuple) answered
@@ -5300,7 +5361,7 @@
         (if (rt-lazy? c)
           (if (if (< i 0) true (if (< i 2147483648) false true))
             d
-            (prog-h-lznth c (rt-idx (rt-trunc i)) d))
+            (if (prog-h-iterate-nth? c) (prog-h-iterate-nth c (rt-idx (rt-trunc i))) (prog-h-lznth c (rt-idx (rt-trunc i)) d)))
           (if (line-view? c)
             (if (rt-nan? i) d (line-view-nth-d c (rt-trunc i) d))
             (let [k (rt-seqkind c)]
@@ -7148,6 +7209,17 @@
         (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ x 1) r))))))
 ;; kind 3, iterate [f x]: x, (f x), (f (f x)) …, Clojure's Iterate.reduce: f is called for the next element only after the
 ;; reducing fn has taken this one, so a reduced answer leaves no call of f past the element it ended on
+;; nth over an `iterate` not yet walked (kind 3, its seq face unrealized): the seed through h, i times — the generator's own
+;; step (prog-h-reduce-iterate's), no cell a step. Clojure's iterate requires f free of side effects, so stepping it here
+;; and again on a later seq walk is the same value; a carrier whose seq face is realized keeps its cells (lazy-nth).
+;; MEASURED before (CP26 pair 7c781f15 + THE LAZY-ARG SCOPE, PB box): (first (nth (iterate (fn [[a b]] [b (mod (+ a b) m)])
+;; [0 1]) 1000000)) held max RSS 1,778 MB — a realized cell and its pair a step, kept from the head nth's caller holds — the
+;; part of museum c15's fib_lazy that took it out of the slab at 1M.
+(defn prog-h-iterate-nth? [c] (if (= (prog-h-gen-kind c) 3) (not (lazy-realized? c)) false))
+(defn prog-h-iterate-nth [c i]
+  (let [h (frame-slot-offset c 5)]
+    (loop [v (frame-slot-offset c 6) k i]
+      (if (< k 1) v (recur (rt-call1 h v) (- k 1))))))
 (defn prog-h-reduce-iterate [f init c seeded]
   (let [h (frame-slot-offset c 5)
         x (frame-slot-offset c 6)]
@@ -7692,7 +7764,8 @@
 ;; THE PULL'S QUOTA (lane D3, TATWD U3's `mapcat` bounded by the quota; docs/transducers-from-the-ground-up.md §5.4): a
 ;; view's run (prog--sequence--2's descriptor arm) gives each mapcat stage a PAUSE CELL in its state slot, a builder
 ;; [quota kind payload index]: the stage stops its inner reduce once the chunk it fills holds the quota — the remainder
-;; parked in the cell (kind 1 a seq left, kind 2 an indexed input and its next index) — and the next pull drains the
+;; parked in the cell (kind 1 a seq left, kind 2 an indexed input and its next index, kind 3 a Long range and its next
+;; index: prog-h-xv-cat-range) — and the next pull drains the
 ;; parked remainders, the latest stage first, before it reads the source again; so the buffer is the chunk plus one
 ;; inner step, never a whole inner input. MEASURED before on CP17 9556c54e: (first (sequence (mapcat (fn [_] (range
 ;; 100000))) [1 2 3])) allocated 59,165,408 B (its bar 1 MB) — the construction's one buffered output reduced the whole
@@ -7727,11 +7800,33 @@
               (do (prog-h-xv-park pc 2 it (+ j 1)) a2)
               (recur (+ j 1) a2))))
         a))))
+;; a Long range's numbers from index k0 through stages i.. from acc, as prog-h-xv-cat-seq — c a kind-1 generator carrier
+;; ([start step count], read as prog-h-reduce-range reads them), parked as kind 3 (the carrier and its next index).
+;; Clojure's cat reduces its input, and a LongRange's reduce walks its numbers: no seq of the range is made. Before, the
+;; input went to (prog--seq y), which forces the carrier, and a range of up to 2^20 numbers forces to ONE builder of all
+;; of them (prog-h-coll-range's eager arm) — the quota stopped the walk only after the whole inner range was made.
+;; MEASURED on CP19 (builder cdacfd502aad9537): the first output of (sequence (mapcat (fn [_] (range n))) [1 2 3])
+;; allocated 47,136 B at n = 1,000, 133,232 B at 10,000 and 4,822,960 B at 100,000 (tatwd_d3_bars' bar 1 MB)
+(defn prog-h-xv-cat-range [r i acc c k0 pc]
+  (let [a0 (num-long (frame-slot-int c 5))
+        s (num-long (frame-slot-int c 6))
+        n (num-long (frame-slot-int c 7))]
+    (loop [k (num-long k0) x (+ a0 (* (num-long k0) s)) a acc]
+      (if (< k n)
+        (let [a2 (prog-h-hof-xfstep r i a (num-long x))]
+          (if (prog-h-reduced? a2)
+            a2
+            (if (prog-h-xv-full? pc a2)
+              (do (prog-h-xv-park pc 3 c (+ k 1)) a2)
+              (recur (inc k) (+ x s) a2))))
+        a))))
 (defn prog-h-hof-xfcat [r i acc y]
   (let [pc (rt-seqat r 3 (+ (* 5 (- i 1)) 2))]
-    (if (not (prog-h-lzchunked? y))
-      (prog-h-xv-cat-seq r i acc (prog--seq y) pc)
-      (prog-h-xv-cat-ix r i acc (rt-lix (rt-items y)) 0 pc))))
+    (if (= 1 (prog-h-gen-kind y))
+      (prog-h-xv-cat-range r i acc y 0 pc)
+      (if (not (prog-h-lzchunked? y))
+        (prog-h-xv-cat-seq r i acc (prog--seq y) pc)
+        (prog-h-xv-cat-ix r i acc (rt-lix (rt-items y)) 0 pc)))))
 ;; the view run's pause cells: one builder [0 0 nil 0] in each mapcat stage's state slot; answers r
 (defn prog-h-xv-cells! [r]
   (let [m (- (rt-hof-len r) 1)]
@@ -7771,7 +7866,9 @@
                 _ (prog-h-xv-park pc 0 (rt-nil) 0)
                 a (if (= kind 1)
                     (prog-h-xv-cat-seq r (+ st 1) items payload pc)
-                    (prog-h-xv-cat-ix r (+ st 1) items payload j pc))]
+                    (if (= kind 2)
+                      (prog-h-xv-cat-ix r (+ st 1) items payload j pc)
+                      (prog-h-xv-cat-range r (+ st 1) items payload j pc)))]
             (if (prog-h-reduced? a)
               (do (prog-h-hof-xfdone r items) true)
               (if (= 0 (rt-hof-at pc 0 1)) (recur (- st 1)) false))))))))
@@ -7951,6 +8048,20 @@
   (if (< n 0)
     (if (prog-h-reduced? (rt-call2 r (rt-nil) v)) (do (rt-call1 r (rt-nil)) true) false)
     (if (prog-h-reduced? (prog-h-hof-xfstep r 0 items v)) (do (prog-h-hof-xfdone r items) true) false)))
+;; THE LINE CURSOR (kind 2: [2 -1 r b], prog-h-lines-view): the source is a reader's lines — each item the next line
+;; prog-h-lines-next reads (r the stream, b its java.io.BufferedReader or nil), the run over at the first nil. Answers
+;; the count of lines read so far (a position, never false while the run goes on), or false once it is over.
+(declare prog-h-lines-next)
+(defn prog-h-xv-pull-lines [r n cur i0 items want]
+  (let [lr (rt-hof-at cur 0 2)
+        lb (rt-hof-at cur 0 3)]
+    (loop [i i0]
+      (if (>= (rt-hof-len items) want)
+        i
+        (let [l (prog-h-lines-next lr lb)]
+          (if (rt-nil? l)
+            (do (if (< n 0) (rt-call1 r (rt-nil)) (prog-h-hof-xfdone r items)) false)
+            (if (prog-h-xv-step1 r n l items) false (recur (+ i 1)))))))))
 ;; the cursor pull: items from index i0 on until items holds want — the next index, or false once the run is over (the
 ;; source's end runs the completion, as the seq pulls do)
 (defn prog-h-xv-pullix [st i0 items want]
@@ -7960,6 +8071,8 @@
         k (rt-hof-at cur 0 0)
         cnt (rt-hof-at cur 0 1)
         src (rt-hof-at cur 0 2)]
+    (if (= k 2)
+    (prog-h-xv-pull-lines r n cur i0 items want)
     (loop [i i0]
       (if (>= (rt-hof-len items) want)
         i
@@ -7970,7 +8083,7 @@
                                      (+ src (* i (rt-hof-at cur 0 3))))
                                items)
             false
-            (recur (+ i 1))))))))
+            (recur (+ i 1)))))))))
 ;; a fn transducer's bottom reducing fn: each output pushed onto the builder cell's slot 0 names (the chunk being pulled)
 (defn prog-h-xv-rb [cell]
   (rt-afn [0 (fn [] (rt-nil)) 1 (fn [a] a) 2 (fn [a x] (rt-accpush (rt-hof-at cell 0 0) x) a)]))
@@ -8480,6 +8593,19 @@
 (defn prog-h-hof-bitfn? [f]
   (let [nm (rt-clo-name f)]
     (if (if (rt-raw? nm) false (rt-str? nm)) (prog-h-hof-bitname? nm) false)))
+;; a core fn value over four or more args whose spread row is its only arm past three (no fold or spread rule): its
+;; spread row `prog--<name>--&` over every arg in one vector, as a direct call reaches it. MEASURED before (2026-11-24,
+;; the :redef dev image of the tree's records, `vs run`): `(let [f binary] (f 1 2 3 4))`, `(apply binary (range 16))`,
+;; `(let [f distinct?] (f 1 2 3 4))`, `(apply distinct? [1 2 3 4 5])` threw "Wrong number of args (n) passed to a fn"
+;; while the direct `(binary 1 2 3 4 5)` answered 5 — rt-calln gates a core fn value out of the packed call
+;; (program_runtime.vs $calln) and nothing named these
+(declare prog--binary--& prog--format--&)
+(defn prog-h-hof-applyrest [f nm o]
+  (if (= nm "binary")
+    (prog--binary--& (rt-accvec o))
+    (if (= nm "distinct?")
+      (prog--distinct?--& (rt-accvec o))
+      (if (= nm "format") (prog--format--& (rt-accvec o)) (rt-calln f o)))))
 ;; f over the four or more args a builder holds: `concat` LAZY (A4: Clojure's apply-concat over them, prog-h-lzapplycat —
 ;; before, every part was copied into one builder at the call), `str` in one pass, `vector` as one, any other fn through
 ;; the runtime's spread (rt-calln: a rest-param or multi-arity fn by its own rule, a closure or program fn of 4-8
@@ -8494,7 +8620,7 @@
           (rt-str-all o (rt-seqkind o) n)
           (if (= nm "vector")
             (prog--vec--1 (rt-seq-from o 3 0))
-            (rt-calln f o))))
+            (prog-h-hof-applyrest f nm o))))
       (rt-calln f o))))
 (defn prog-h-hof-applyn [f pre pre? it n]
   (if pre?
@@ -10862,7 +10988,7 @@
             (if (prog-h-slot-settled? (prog-h-vfuture-slot-await slot (prog-h-await-timeout-ms ms)))
               (prog-h-vfuture-deref-slot vf slot)
               tv)))))
-    (if (prog-h-promise? vf) (prog-h-promise-val vf tv) (prog-h-future-deref vf))))
+    (if (prog-h-promise? vf) (prog-h-promise-get vf (prog-h-promise-ms ms) tv) (prog-h-future-deref vf))))
 
 (defn prog-h-future-done? [vf]
   (if (prog-h-vfuture? vf)
@@ -11813,6 +11939,23 @@
   (if (rt-nil? b)
     (prog-h-read-line r)
     (if (= -1 (rt-stream-ref r 3)) (rt-call3 (rt-var-find " vs-invoke") b "readLine" (rt-vec0)) (prog-h-read-line r))))
+;; THE LINE VIEW (Perf-B, 2026-11-26; U2.2's lazy view — a source cursor, a run, a cache of 32-item chunks): a reader's
+;; lines as a sequence view (prog-h-xv-node, kind 6) over THE LINE CURSOR, the run a fn transducer's bottom push
+;; (prog-h-xv-rb) — no stage, nothing but the line per item. Every face reads it as it reads a view: reduce its chunks by
+;; index (prog-h-reduce-xview), seq / first / rest / count the chunk's cells. Before (vs.interop/line-seq): a Cons and a
+;; LazySeq a line wherever the line seq was not the collection of a reduce (THE LINE SOURCE's one case) — MEASURED,
+;; lc_lseq2 on CP25, (count (line-seq rdr)): 39.5 us a line over 500,000 lines. nil when the reader has no line, as
+;; line-seq answers. The first line is read at construction (the view buffers one output, prog-h-xv-start's rule).
+;; READ-AHEAD: realizing a chunk reads up to 32 lines past the consumer (Clojure's line-seq reads one), so a program
+;; that mixes .read / .readLine on the reader with an unconsumed view sees the reader past the chunk. System/in keeps
+;; the one-line path for that reason (vs.interop/line-seq).
+(defn prog-h-lines-view [r b]
+  (let [cell (rt-accpush (rt-accnew) (rt-nil))
+        cur (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) 2) -1) r) b)
+        st (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) (prog-h-xv-rb cell)) -1) cell) cur)
+        items (rt-accnew)
+        x (prog-h-xv-pull st 0 items 1)]
+    (if (< (rt-hof-len items) 1) (rt-nil) (prog-h-xv-node st x items))))
 (defn prog-h-reduce-lines [f init c seeded]
   (let [r (frame-slot-offset c 5)
         b (frame-slot-offset c 6)
@@ -12152,14 +12295,31 @@
 (defn prog-h-promise-val [p tv]
   (let [s (js/kr.runtime_deref (prog-h-promise-cell p))]
     (if (= (rt-seqat s 1 0) 0) tv (rt-seqat s 1 1))))
+;; THE PROMISE WAIT (perf-B 2026-11-27; every `vs` run is multi-threaded): (deref p ms tv) waits up to ms for a deliver
+;; from any thread, then tv — Clojure's; @p on the workers waits until one (ms < 0). The cell is in the shared memory
+;; every worker reads; a short spin, then 1 ms sleeps (Thread/sleep, WASI poll_oneoff). MEASURED before (2026-11-27):
+;; a timed deref of an undelivered promise answered tv at once, and @p nil, whatever another worker was about to deliver
+;; a timed deref's ms for a promise: a negative time is no wait (Clojure's), never the slot API's -1 (forever)
+(defn prog-h-promise-ms [ms] (let [t (prog-h-await-timeout-ms ms)] (if (< t 0) 0 t)))
+(defn prog-h-promise-ready? [p] (not (= (rt-seqat (js/kr.runtime_deref (prog-h-promise-cell p)) 1 0) 0)))
+(defn prog-h-promise-get [p ms tv]
+  (let [t0 (rt-num (rt-nano-time))]
+    (loop [i 0]
+      (if (prog-h-promise-ready? p)
+        (prog-h-promise-val p tv)
+        (if (if (< ms 0) false (> (- (rt-num (rt-nano-time)) t0) (* ms 1000000.0)))
+          tv
+          (do (if (< i 64) nil (Thread/sleep 1)) (recur (+ i 1))))))))
 (defn prog--deref--3 [x ms tv]
   ;; (deref x ms tv): the ms/tv arms are live — a future's timeout waits up to ms for the value, then tv
   ;; (UP1 D1; a timeout on a value just answers it)
   (if (prog-h-vfuture? x)
     (prog-h-vfuture-deref-timeout x ms tv)
     (if (prog-h-promise? x)
-      (prog-h-promise-val x tv)
-      (deref x))))
+      (prog-h-promise-get x (prog-h-promise-ms ms) tv)
+      ;; an eve future or promise: its own timed deref (eve.thread.future IFuture -deref-within), not a wait past ms
+      (let [w (prog-h-eve-proto-impl "eve.thread.future/IFuture" "-deref-within" x)]
+        (if (rt-nil? w) (deref x) (rt-call3 w x ms tv))))))
 
 ;; swap-vals! / reset-vals! (UP1 C6): [old new], the version swapped out handed out with the new one. swap-vals! is a swap: the
 ;; CAS-retry loop of the unknown-fn protocol (old marked before f sees it; at the win the winner is marked and the
@@ -12523,7 +12683,7 @@
 ;; before any of its own code runs, so only a dynamic require after a configure reaches it; handing the early config over at compose time is
 ;; a new rule (the plan carries none), so the edge is a named limit, not a silent one.
 (defn prog-h-pool-config-place []
-  (let [m (rt-var-find "vs.thread/pool-config")]
+  (let [m (rt-var-find "vs.base.thread/pool-config")]
     (if (rt-nil? m) (prog-h-place " vs-pool-config" (rt-nil)) m)))
 (defn thread-pool-config [] (js/kr.runtime_deref (prog-h-pool-config-place)))
 ;; a pool future's value, or the body's OWN exception (VSv1's Promise.all rejects with it; vs.thread join-settled), not
@@ -18756,30 +18916,53 @@
 ;; RERUN, so the answer is the written form's, exception included. CODE, the combiner family:
 ;;   0 an associative RF (min max bit-and bit-or bit-xor concat merge, merge-with over one): each slice reduced from
 ;;     NONE (its first element is its partial's start — no identity is assumed), the partials combined by RF;
-;;   1 + / 2 * over Longs only: an element or a partial outside (-2^62, 2^62) for + ((-2^31, 2^31) for *), or not a
+;;   1 + / 2 * over Longs only: an element or a partial outside (-2^52, 2^52) for + ((-2^26, 2^26) for *; core's checked
+;;     step, prog-h-c9-small? — the fused slice checks (-2^62, 2^62) / (-2^31, 2^31) in the program's arithmetic), or not a
 ;;     Long, deopts — so no serial prefix sum (product) of the site can overflow and the regrouped answer is the
 ;;     serial one; a Double, a ratio, a bigint, an overflow all rerun the written form;
 ;;   3 / 4 merge-with + / * (RF's own op checked per key as 1 / 2);
 ;;   5 conj / into: each slice's elements in order into [] (by RF), conj'd onto the accumulator in slice order;
 ;;   6 frequencies, 7 group-by (RF the key fn), 8 count — a slice's map (count) merged by key in slice order.
 ;; XF is nil or the site's stateless transducer (map / filter / remove / keep stages), applied inside each slice.
-;; a Long strictly inside (-2^b, 2^b)
+;; a Long strictly inside (-2^b, 2^b). A Long is the tower's kind 0 (rt-nkind, what int? reads), not a block tag: a Long
+;; past i32 lives in a FLOAT64 box (its payload integral), and so does every element the range walk hands a step
+;; (prog-h-fold-reduce's kind-1 arm) — the tag test (rt-float?) read them as Doubles and deopted. MEASURED (CP26 7c781f15
+;; and pair aec70c6f alike, `vs run --workers 4`): (* 3000000 3000) rt-nkind 0, rt-float? true, small? false; range
+;; elements 500… rt-float? true, float? false; so every C9 + / * site over a range, and over any source once an element
+;; or a partial passed 2^31, reran its written form after its slices ran (C9 over (vec (map #(* % 10000000) (range
+;; 2000))) answered its rerun)
+;; THE BOUND AS A LITERAL: core's own bit-shift-left is the corpus's 32-bit shift — (bit-shift-left 1 62) answered 2^30
+;; here and (bit-shift-left 1 31) a negative, so every Long past 2^30 deopted (MEASURED, CP26 and pair 4e2adffe alike:
+;; (prog-h-c9-small? 1500000000 62) false, 1000000000 true; the same body in a program, whose shift is 64-bit, true). The
+;; bounds are chosen exact under either width of core's + and * (prog-h-c9-arith): for + (b 62) every operand and answer
+;; inside 2^52, so a sum stays below 2^53; for * (b 31) inside 2^26, so a product stays below 2^52. Past them the site
+;; deopts and reruns the written form — slower, never wrong. (C9's fused slice, analyzer.vs f6-c9-slice-form, checks in
+;; the program's own 64-bit arithmetic and keeps 2^62 / 2^31.)
+;; THE PROGRAM'S ROWS (perf-B 2026-11-27): the bound is compared, and the checked + / * computed, by the program's own
+;; num-lt / num-add / num-mul — called by name, as core's arity rows do — never by core's own < + *: a Long past i32 is a
+;; FLOAT64 box, and core's < did not order it against the bound (MEASURED, pair 62489c16: the body above answered
+;; (prog-h-c9-small? 1500000000 62) true — an INT32 box — and (prog-h-c9-small? 9000000000 62) false; the same comparison
+;; through num-lt from a program true). The rows are what (< y lim) and (+ a x) mean in a program: exact over Longs
+;; THE BOUND BUILT, NOT WRITTEN: an integer literal past i32 in core does not read as the number written (a program's is an
+;; rt-lng-bits call; core's is not — MEASURED, pair 62489c16 / d04ecdf4: with (num-lt x 4503599627370496), 1500000000 (an INT32
+;; box) passed and the computed 9000000000 (a FLOAT64 box, rt-nkind 0) failed). 2^52 is made once, by the program's own
+;; num-mul over two i32 literals, so it is the exact Long; 2^26 is an i32 literal
+(def prog-h-c9-lim52 (num-mul 67108864 67108864))
+(def prog-h-c9-nlim52 (num-sub 0 prog-h-c9-lim52))
 (defn prog-h-c9-small? [x b]
   (if (rt-num? x)
-    (if (rt-float? x)
-      false
-      (if (rt-xnum? x)
-        false
-        (let [lim (bit-shift-left 1 b)
-              y (rt-num x)]
-          (if (< y lim) (< (- 0 lim) y) false))))
+    (if (= (rt-nkind x) 0)
+      (if (num-lt x (if (= b 31) 67108864 prog-h-c9-lim52))
+        (num-lt (if (= b 31) -67108864 prog-h-c9-nlim52) x)
+        false)
+      false)
     false))
 ;; checked + (b 62) and * (b 31): both operands and the answer inside the bound, else a deopt
 (defn prog-h-c9-arith [code a x]
   (let [b (if (= code 2) 31 62)]
     (if (prog-h-c9-small? x b)
       (if (prog-h-c9-small? a b)
-        (let [r (if (= code 2) (* (rt-num a) (rt-num x)) (+ (rt-num a) (rt-num x)))]
+        (let [r (if (= code 2) (num-mul a x) (num-add a x))]
           (if (prog-h-c9-small? r b) r (prog-h-fold-deopt!)))
         (prog-h-fold-deopt!))
       (prog-h-fold-deopt!))))
@@ -18791,7 +18974,7 @@
 (defn prog-h-c9-arith-c [code a x]
   (let [b (if (= code 2) 31 62)]
     (if (if (prog-h-c9-small? x b) (prog-h-c9-small? a b) false)
-      (let [r (if (= code 2) (* (rt-num a) (rt-num x)) (+ (rt-num a) (rt-num x)))]
+      (let [r (if (= code 2) (num-mul a x) (num-add a x))]
         (if (prog-h-c9-small? r b) r :vs.fold/c9-deopt))
       :vs.fold/c9-deopt)))
 (defn prog-h-c9-merge-c [code a p]
@@ -18865,7 +19048,13 @@
     ;; the partial crosses to the combining thread boxed: [] for a slice that met no element (code 0's NONE, tested
     ;; here on the thread that made it), [r] otherwise
     (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
-(defn prog-h-c9-site [code rf xf init coll rerun]
+;; THE FUSED SLICE (perf-B 2026-11-27; Profile A and the C9 split married at the site): sl, when the analyzer wrote one
+;; (f6-c9-slice-form: codes 1 / 2, 8 and 0 with a symbol rf), is the slice's reduction as SOURCE — (fn [s] (reduce STEP SEED <the stages over
+;; s>)), STEP the checked + / * spelled inline — so F1 fuses it into one loop over the slice (a range slice by
+;; arithmetic, in the rung) instead of the stage closures prog-h-c9-slice composes per element. Its deopt is the same
+;; prog-h-fold-deopt! throw, so the site's protocol (a deopt anywhere reruns the written form) is unchanged. A file slice
+;; keeps prog-h-c9-slice (its fold is the file reader's)
+(defn prog-h-c9-site-s [code rf xf init coll rerun sl]
   (let [slices (prog-h-fold-slices-of (rt-nil) coll)
         acc0 (if (< code 6) init (prog-h-c9-seed code))]
     (if (< (rt-vcount slices) 2)
@@ -18873,9 +19062,28 @@
       (if (if (< code 3) (if (= code 0) false (if (rt-ident? init :vs.fold/none) false (not (prog-h-c9-small? init (if (= code 2) 31 62))))) false)
         (rerun)
         (let [r (prog-h-fold-site (fn [a p] (prog-h-c9-comb code rf a p))
-                                  (fn [s] (prog-h-c9-slice code rf xf s))
+                                  (if (rt-nil? sl)
+                                    (fn [s] (prog-h-c9-slice code rf xf s))
+                                    (fn [s] (if (file-slice-desc? s)
+                                              (prog-h-c9-slice code rf xf s)
+                                              (let [r (rt-call1 sl s)] (if (rt-ident? r :vs.fold/none--empty) (rt-vec0) (prog--vector--1 r))))))
                                   slices acc0 rerun)]
           (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r))))))
+(defn prog-h-c9-site [code rf xf init coll rerun] (prog-h-c9-site-s code rf xf init coll rerun (rt-nil)))
+;; THE SITE WITH NO CLOSURE OVER THE PROGRAM'S LOCALS (perf-B 2026-11-27; analyzer.vs f6-c9-emit): sl is the fused slice
+;; taking the locals its stages read as a vector, (fn [s env] (let [k (nth env 0) …] …)), so nothing the site builds closes
+;; over them; the answer is :vs.fold/rerun when the written form must run, which the caller runs in its own frame. A local
+;; any closure captures is held boxed in its whole frame — MEASURED (pair 5ff228c9, pb/fuse/kl.vs): (->> (range n) (map
+;; #(mod (* % k) 1000003)) (reduce + 0)) with k captured 2,000–2,860 ns and 4.16–4.77 allocations an element, uncaptured
+;; 15.3 / 0 — and the rerun thunk and the slice were such closures
+(defn prog-h-c9-site-e [code rf xf init coll sl env]
+  ;; xf nil (the stages read the program's locals, so the site did not build their transducer): a file source, whose
+  ;; slices core folds through xf, runs the written form
+  (if (if (rt-nil? xf) (file-range? coll) false)
+    :vs.fold/rerun
+    ;; a fused slice that met no element answers :vs.fold/none (code 0's seed): an empty partial, as prog-h-c9-slice's
+    (prog-h-c9-site-s code rf xf init coll (fn [] :vs.fold/rerun)
+                      (fn [s] (let [r (rt-call2 sl s env)] (if (rt-ident? r :vs.fold/none) :vs.fold/none--empty r))))))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract

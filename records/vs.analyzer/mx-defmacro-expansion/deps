@@ -16,6 +16,7 @@ vs.analyzer/mx-defmacro-arity
 vs.analyzer/mx-list-from
 vs.analyzer/mx-string?
 vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

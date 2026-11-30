@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6c8958af04c63109
+source vendor/eve/src/eve/map.cljc
+span sha256:8e11a2cb8e9903bd49e31127ff5bb07c1f971c79ebe139fbb35a6f8160080238 608
+module clo-6c8958af04c63109 clo-6c8958af04c63109.wasm sha256:70995abbdd2f15bc863c0f96938f3e28c7ad3fadf4c419ce73484e75221d5e53 667 kind=1 cid=clo-6c8958af04c63109 capc=2 argc=2 arity=68
+leaf clo-6c8958af04c63109 0 "nth"
+leaf clo-6c8958af04c63109 1 "eve.map/write-kv!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

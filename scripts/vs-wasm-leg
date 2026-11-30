@@ -299,19 +299,10 @@
 #   built · 1 the editor did not compile (its compile output on stderr), or --debug's names did not attach.
 #
 # INSPECT CONTRACT
-#   `vs inspect` starts the local network and opens its dashboard: vs/inspect/launch.py (vs/inspect/README.md) runs
-#   eve's local network as one child process — `bb net:local` from eve's tree (VS_INSPECT_EVE, default the eve/ beside
-#   vs/): an atom broker (eve.net.broker) and a blob store (eve.net.store) in that process, three thread servers
-#   (eve.thread.server; thread server 0 also the app host) — and serves the dashboard, the program
-#   vs/inspect/dashboard.vs on the browser page host (dom.js), compiled once by `vs compile` into
-#   ${XDG_CACHE_HOME:-~/.cache}/vs-edit as inspect-<key>.wasm (the key as THE EDIT CONTRACT's). The page maps the nodes
-#   — this browser, the dashboard server, the broker, the store, the three thread servers, the domain's atoms — live
-#   (each node's latency, a red node when it stops answering), shows what each holds (the store's PUT count, a thread
-#   server's pool and jobs, the network's output, an atom's value), runs `swap!` on an atom from the page by the network
-#   atom, submits a pool job (eve.thread.probe/who) and lights the thread server that ran it, and has a console that
-#   runs `vs -e` on the server. `--port <n>` serves on <n> (default: a free port); `--no-open` does not open the
-#   browser. Ctrl+C stops every node, the thread servers included. Usage errors exit 2; python3 or babashka (bb)
-#   absent 4; no eve tree, the launcher exits 1, named.
+#   `vs inspect` is the simulator (vs/inspect/launch.vs: the blob broker, atom.broker's broker program under
+#   inspect/cf_sim.vs, three thread runtimes, and the dashboard page). It runs on the native launcher's host and is
+#   started by the native front (src/vs/main/run.vs inspect-run); this leg has no such host and exits 4, naming the
+#   native front. Usage errors exit 2.
 
 # SRC CONTRACT
 #   `vs src …` / `vs src! …` are the structural source tool (docs/structural-editing/src-phases-1-4.md; the sixteen
@@ -403,7 +394,7 @@
 #                             forwarded to the artifact with wasmtime's --env (an artifact before the flip ignores it);
 #                             `why`: the backend frames as by default and prints `UNI-GAP <why>` at each of its gaps
 #   VS_F1, VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_F3j, VS_RUNG,
-#   VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES VS_ROW VS_BYTEROW
+#   VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES VS_ROW VS_BYTEROW VS_PAR VS_PAR_TRACE VS_SBV VS_ZH
 #                             THE COMPILER'S SWITCHES (VS_F5_SPLICE=0 turns OFF O6.2's F5-site splice, macros.vs
 #                             f5-splice-on?, on by default since the Landing B flip) (c-speed Unit 1; the second line is U2.2 §1e): `0` turns off F1's fused loop (analyzer.vs f1-on?)
 #                             or that F3 rung rule (jit_wasm.vs w5-f3-read-mask); VS_RUNG=why prints RUNG-OFF / SCOPE-OPEN
@@ -1246,7 +1237,7 @@ alias_libs() {
 # composes that module, as a `(:require [vs.eve-disk])` would — the sources lib_chain answers for it, then its own. The
 # default modules: vs.eve-disk (on-disk atoms) and the vs.mmap it stands on. Nothing resident: the template carries
 # neither (vs/toolchain/core-set.tsv keeps no row of either), and a program that spells neither composes nothing.
-DEFAULT_MODULES="vs.eve-disk vs.mmap"
+DEFAULT_MODULES="vs.atom vs.region"   # the public names (INSPECT-SIMULATOR-PLAN U1 L2/L3; were vs.eve-disk / vs.mmap)
 default_libs() {
   [ -f "$1" ] || return 0
   local ns p f files=()
@@ -2083,7 +2074,7 @@ compose_argv() {
       # core's (link_core_first); over an older link it and the libraries only it requires are not composed, and the
       # REPL names the miss: `Unable to resolve symbol: vs.fetch/fetch in this context` (vs.repl.eval c-js-var) — a
       # `vs.` require is the link's to serve, so embed's require of it raises nothing (analyzer.vs THE TOP-LEVEL NS OPS)
-      local rskip=""; link_core_first || rskip="vs.fetch"
+      local rskip=""; link_core_first || rskip="vs.http"
       while IFS= read -r l; do
         [ -n "$l" ] || continue
         case " ${libs[*]} " in *" $l "*) continue ;; esac
@@ -2786,8 +2777,12 @@ compile_windowed() {
   if [ -n "${VS_EVE_STREAM_USE:-}" ]; then
     # THE SERVED STREAM is run 0 (its modules hard-linked, copied where the cache is another filesystem); the program's
     # runs follow, their forms numbered after the stream's (toolchain/served-stream join)
+    # A hard-link copy refused across filesystems leaves the run's directory standing, and a plain copy into it
+    # NESTS the stream one level down: run 0 then has no p.rec or modules where the link reads them, and the
+    # link dies silent (exit 95; binary-native item 4, 2026-11-26). The fallback clears the directory first;
+    # the library stream's staging below carries the same guard.
     local precs=()
-    cp -al "$VS_EVE_STREAM_USE" "$lk/r0" 2>/dev/null || cp -a "$VS_EVE_STREAM_USE" "$lk/r0" \
+    cp -al "$VS_EVE_STREAM_USE" "$lk/r0" 2>/dev/null || { rm -rf "$lk/r0"; cp -a "$VS_EVE_STREAM_USE" "$lk/r0"; } \
       || die "compile: cannot stage the served stream $VS_EVE_STREAM_USE" 1
     i=1
     for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; precs+=("$lk/r$i/p.rec"); i=$((i + 1)); done
@@ -2798,7 +2793,7 @@ compile_windowed() {
     # THE LIBRARY STREAM's runs r0 … r<k-1> (hard-linked; copied where the cache is another filesystem), the program's after
     local precs=() j
     for ((j = 0; j < LIB_STREAM_RUNS; j++)); do
-      cp -al "$lsd/r$j" "$lk/r$j" 2>/dev/null || cp -a "$lsd/r$j" "$lk/r$j" || die "compile: cannot stage the library stream $lsd" 1
+      cp -al "$lsd/r$j" "$lk/r$j" 2>/dev/null || { rm -rf "$lk/r$j"; cp -a "$lsd/r$j" "$lk/r$j"; } || die "compile: cannot stage the library stream $lsd" 1
     done
     i=$LIB_STREAM_RUNS
     for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; precs+=("$lk/r$i/p.rec"); i=$((i + 1)); done
@@ -3030,7 +3025,8 @@ session_route() {
 # macro_image — the image THE SESSION of a compile runs in: a `:redef` link of the tree's records with its .symtab beside
 # it (docs/procedure.md §1.1, the dev image), found without being named:
 #   VS_CLI_SESSION_IMAGE when set (a lane's own link);
-#   else the one landed beside the pair, <pair dir>/valuescript-dev.wasm, when a landing ships it;
+#   else the one landed beside the pair, <pair dir>/valuescript-dev.wasm, when a landing ships it with its
+#   valuescript-dev.key naming this pair's sha16 and this records tree's id16;
 #   else this box's, <cache>/vs-hosts/dev-image/<the pair's sha16>-<the records tree's git id>/byform.wasm — linked there
 #   ONCE by the tree's own link (toolchain/byform-link, BYFORM_LINK_POLICY=redef: MEASURED 618 s on a 4-core box, said on stderr)
 #   when absent, then found by every later compile on the box.
@@ -3038,10 +3034,13 @@ session_route() {
 macro_image() {
   if [ -n "${VS_CLI_SESSION_IMAGE:-}" ]; then printf '%s\n' "$VS_CLI_SESSION_IMAGE"; return 0; fi
   local d c key rid
-  d="$(dirname "$ARTIFACT")/valuescript-dev.wasm"
-  if [ -f "$d" ] && [ -f "${d%.wasm}.symtab" ]; then printf '%s\n' "$d"; return 0; fi
   key="$(sha256sum < "$ARTIFACT" | cut -c1-16)"
   rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  # the landed image counts only when its sidecar valuescript-dev.key names this pair and records tree (the same key as
+  # the box's cache dir): one a later landing did not refresh would run every session in a stale analyzer
+  d="$(dirname "$ARTIFACT")/valuescript-dev.wasm"
+  if [ -f "$d" ] && [ -f "${d%.wasm}.symtab" ] && [ -f "${d%.wasm}.key" ] \
+     && [ "$(tr -d '[:space:]' < "${d%.wasm}.key")" = "$key-${rid:-norev}" ]; then printf '%s\n' "$d"; return 0; fi
   c="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/dev-image/$key-${rid:-norev}"
   if [ ! -f "$c/byform.wasm" ] || [ ! -f "$c/byform.symtab" ]; then macro_image_link "$c" || return 1; fi
   printf '%s\n' "$c/byform.wasm"
@@ -4247,14 +4246,6 @@ cli_edit() {   # [--debug] [--browser | --dom] [--port <n>] [--no-open] [--] <fi
 }
 
 # ── vs inspect (INSPECT CONTRACT) ────────────────────────────────────────────────────────────────────────────────────
-# inspect_program — the dashboard (vs/inspect/dashboard.vs) linked, once per key, into the edit cache; its path on stdout
-inspect_program() {
-  local src="$VSROOT/inspect/dashboard.vs" libs=() l
-  [ -f "$src" ] || die "inspect: the dashboard's program is absent: $src" 3
-  while IFS= read -r l; do [ -n "$l" ] && libs+=("$l"); done < <(lib_chain "$src")
-  EDIT_COMPILE_SAY="vs inspect: compiling the dashboard" edit_compile "$src" inspect "${libs[@]}"
-}
-
 cli_inspect() {   # [--port <n>] [--no-open]
   local port=0 open=1 a wasm opt=()
   while [ $# -gt 0 ]; do
@@ -4268,12 +4259,10 @@ cli_inspect() {   # [--port <n>] [--no-open]
     esac
   done
   case "$port" in ''|*[!0-9]*) die "inspect: --port takes a number, not '$port'" 2 ;; esac
-  check_env
-  command -v python3 >/dev/null 2>&1 || die "inspect: python3 absent (the hosts are Python: vs/term/hosts)" 4
-  command -v bb >/dev/null 2>&1 || die "inspect: babashka (bb) absent — the local network runs on it (https://babashka.org)" 4
-  [ "$open" = 1 ] && opt+=(--open)
-  wasm="$(inspect_program)" || exit $?
-  VS_BIN="$VSROOT/bin/vs" exec python3 "$VSROOT/inspect/launch.py" "$wasm" "$port" "${opt[@]}"
+  # The simulator (inspect/launch.vs and the nodes it starts) runs on the native launcher's host (`vs-aot --host`: proc,
+  # net, sql, timer); the native front's `vs inspect` compiles and starts it (src/vs/main/run.vs inspect-run). This leg
+  # has no such host, and the Python launcher it ran (inspect/launch.py) is deleted (John: no Python in the pipeline).
+  die "inspect: \`vs inspect\` runs on the native front (spike/chicory-selfhost/aot/out/vs); this tree's is not built" 4
 }
 
 # ── vs src / vs src! (SRC CONTRACT) ──────────────────────────────────────────────────────────────────────────────────

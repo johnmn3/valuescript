@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/read-map-header
 source vendor/eve/src/eve/map.cljc
 span sha256:6f8cb76e4698c4770fda898ef34d59250f1606fe633c97dddbfb47cf9121fdea 242
-module meta meta.wasm sha256:85e09b2b185fdd828a8e52accffac35f5d4c8f1e97177d15e29260ade558f6eb 873 kind=0
-module fn fn.wasm sha256:72e99b89f5c5f15ec95006f9791b6c36c8e4128a86c3c6097c10b4442a157778 5421 kind=1 arity=66
+module meta meta.wasm sha256:c78011f455d7e69ff89b8c8ea1799e0f817bb37ae7a15a6d2d159596a454f6c0 951 kind=0
+module fn fn.wasm sha256:cccad1d169406c3f22604b43be9be11adf3f4ee3972c4a98d766706135b01c4e 5570 kind=1 arity=66
 leaf meta 0 "eve.map/read-map-header"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 11 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
 leaf fn 12 "vs.core/num-long"
 inline eve.slab-io/read-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

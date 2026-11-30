@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-byte-trace
 source src/vs/macros.vs
 span sha256:33a0dabf372e300fe7a201c9aa43f5d5b78be36b9b18ad27ea90c043d9cc522c 150
-module fn fn.wasm sha256:33e1b28147b07a9d9f40f1d9a70e8bf9521cfc03ae2aa7a657f65b4c257a7d03 1924 kind=1
+module fn fn.wasm sha256:74e35b0136a6dd9228d30c5c46293ca09031db0be8a08ddd654cfb364a432fdc 1972 kind=1
 leaf fn 0 "vs.macros/byterow-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -29,4 +29,4 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/byterow-trace?
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

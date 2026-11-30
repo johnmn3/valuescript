@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/cas-ptr!
 source vendor/eve/src/eve/digest.cljc
 span sha256:1db56b2fc3db4c6ce50bcca98c00a35642e093715a85341be242a52c0313aa7f 121
-module meta meta.wasm sha256:fdeaee283571d16cf966efaaa237a6a578bc424a84b980d4918ef72018aabbb2 742 kind=0
-module fn fn.wasm sha256:273e18e0390064d757e020034266b844f5fd6707e2950fc0da6802efff6d5c9f 1024 kind=1 arity=67
+module meta meta.wasm sha256:80fd0c1d62b7937fb13919c715fef4de93146aa27f916944dbb5300f008df6b7 820 kind=0
+module fn fn.wasm sha256:904229d78855961fcdcd6720b9dcc988a029c19e94aecede8a9a485107c64646 1183 kind=1 arity=67
 leaf meta 0 "eve.digest/cas-ptr!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 4 "mmap/cas-i32!"
 leaf fn 5 "eve.mem/-cas-i32!"
 leaf fn 6 "vs.core/num-uint"
 inline eve.slab-io/region-cas-i32!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

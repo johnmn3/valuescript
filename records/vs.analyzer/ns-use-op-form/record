@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-use-op-form
 source src/vs/analyzer.vs
 span sha256:b0df0bde9ee5b81612cd0ca27fb00ab8abdd56c2fea6ad681ca4d96702c53298 750
-module fn fn.wasm sha256:e0be89698bc85cd15477110285db1b9fb8293b6229d8fdc787aae544f300e706 3576 kind=1
+module fn fn.wasm sha256:24a65e0b2bb6126f0ff25d56f2371267a6d614d038f9ccf2681e514721651336 3624 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-qual-name"
 leaf fn 1 "form-count"
 leaf fn 2 "greater-than"
@@ -26,4 +26,4 @@ leaf fn 19 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-5
 inline vs.analyzer/ns-names-text
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

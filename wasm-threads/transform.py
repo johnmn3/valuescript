@@ -83,33 +83,33 @@ HOOKS = {
     'vs.core/prog-h-signal-new': ('$vs_vf_signal_b', 0),
     'vs.core/prog-h-mesh-yield': ('$vs_vf_yield_b', 1),
     # vs.thread's own hooks (vs/src/vs/thread.vs MESH HOOKS: compiled into every program that requires vs.thread)
-    'vs.thread/mesh-active?': ('$vs_mesh_active', 0),
-    'vs.thread/mesh-pool-size': ('$vs_vf_pool_size_b', 0),
-    'vs.thread/mesh-spawn': ('$vs_vf_spawn_b', 1),
-    'vs.thread/mesh-await': ('$vs_vf_await_b', 2),
-    'vs.thread/mesh-result': ('$vs_vf_result', 1),
-    'vs.thread/mesh-claim': ('$vs_vf_claim_b', 2),
-    'vs.thread/mesh-rethrow': ('$vs_vf_rethrow', 1),
-    'vs.thread/worker-id': ('$vs_vf_tid_b', 0),
+    'vs.base.thread/mesh-active?': ('$vs_mesh_active', 0),
+    'vs.base.thread/mesh-pool-size': ('$vs_vf_pool_size_b', 0),
+    'vs.base.thread/mesh-spawn': ('$vs_vf_spawn_b', 1),
+    'vs.base.thread/mesh-await': ('$vs_vf_await_b', 2),
+    'vs.base.thread/mesh-result': ('$vs_vf_result', 1),
+    'vs.base.thread/mesh-claim': ('$vs_vf_claim_b', 2),
+    'vs.base.thread/mesh-rethrow': ('$vs_vf_rethrow', 1),
+    'vs.base.thread/worker-id': ('$vs_vf_tid_b', 0),
     # THE LEAVES (B-11, 2026-10-27): each vs.thread hook above is one call to its `<hook>*` leaf, the literal placeholder,
     # defined after every public hook. THE INLINER copies a public hook's body — that call — into every later root
     # (lifted closures of later units included), where a rewire of the public NAME never reaches; the leaf is what
     # those copies call, so the leaf is what the rewire must reach. The public names stay rewired too (a direct call
     # of the named function takes one hop fewer).
-    'vs.thread/mesh-active?*': ('$vs_mesh_active', 0),
-    'vs.thread/mesh-pool-size*': ('$vs_vf_pool_size_b', 0),
-    'vs.thread/mesh-spawn*': ('$vs_vf_spawn_b', 1),
-    'vs.thread/mesh-await*': ('$vs_vf_await_b', 2),
-    'vs.thread/mesh-result*': ('$vs_vf_result', 1),
-    'vs.thread/mesh-claim*': ('$vs_vf_claim_b', 2),
-    'vs.thread/mesh-rethrow*': ('$vs_vf_rethrow', 1),
-    'vs.thread/worker-id*': ('$vs_vf_tid_b', 0),
+    'vs.base.thread/mesh-active?*': ('$vs_mesh_active', 0),
+    'vs.base.thread/mesh-pool-size*': ('$vs_vf_pool_size_b', 0),
+    'vs.base.thread/mesh-spawn*': ('$vs_vf_spawn_b', 1),
+    'vs.base.thread/mesh-await*': ('$vs_vf_await_b', 2),
+    'vs.base.thread/mesh-result*': ('$vs_vf_result', 1),
+    'vs.base.thread/mesh-claim*': ('$vs_vf_claim_b', 2),
+    'vs.base.thread/mesh-rethrow*': ('$vs_vf_rethrow', 1),
+    'vs.base.thread/worker-id*': ('$vs_vf_tid_b', 0),
 }
 # a public hook -> its leaf: a caller of the public hook is served when its body calls either (THE INLINER copies the
 # public hook's one-call body into it, so a live caller normally calls the leaf)
-LEAF_OF = {h: h + '*' for h in ('vs.thread/mesh-active?', 'vs.thread/mesh-pool-size', 'vs.thread/mesh-spawn',
-                                 'vs.thread/mesh-await', 'vs.thread/mesh-result', 'vs.thread/mesh-claim',
-                                 'vs.thread/mesh-rethrow', 'vs.thread/worker-id')}
+LEAF_OF = {h: h + '*' for h in ('vs.base.thread/mesh-active?', 'vs.base.thread/mesh-pool-size', 'vs.base.thread/mesh-spawn',
+                                 'vs.base.thread/mesh-await', 'vs.base.thread/mesh-result', 'vs.base.thread/mesh-claim',
+                                 'vs.base.thread/mesh-rethrow', 'vs.base.thread/worker-id')}
 # the auto-parallel engine's prims, rewired by shape below (not by the table): hooks all the same
 PRIM_HOOKS = ['vs.core/prog-h-future-spawn', 'vs.core/prog-h-future-join', 'vs.core/prog-h-worker?']
 # a caller each hook must be CALLED from when that caller is in the program (a live body): the evidence that the hook
@@ -138,25 +138,25 @@ HOOK_CALLERS = {
     # thread-warm-pool! read -- listed so check-mesh-hooks and the harness par-hooks check see it inlined (L06, N4)
     'vs.core/prog--available-processors--0': ['vs.core/prog-h-par-slices', 'vs.core/prog--thread-pmap--2',
                                               'vs.core/prog--thread-warm-pool!--0', 'vs.core/prog--thread-warm-pool!--1'],
-    'vs.thread/mesh-active?': ['vs.thread/thread-future'],
-    'vs.thread/mesh-spawn': ['vs.thread/thread-future'],
-    'vs.thread/mesh-await': ['vs.thread/join-slot'],
-    'vs.thread/mesh-result': ['vs.thread/join-slot'],
-    'vs.thread/mesh-claim': ['vs.thread/join-slot'],
-    'vs.thread/mesh-rethrow': ['vs.thread/join-slot'],
-    'vs.thread/mesh-pool-size': ['vs.thread/available-processors'],
-    'vs.thread/worker-id': ['vs.thread/thread-worker?'],
+    'vs.base.thread/mesh-active?': ['vs.base.thread/thread-future'],
+    'vs.base.thread/mesh-spawn': ['vs.base.thread/thread-future'],
+    'vs.base.thread/mesh-await': ['vs.base.thread/join-slot'],
+    'vs.base.thread/mesh-result': ['vs.base.thread/join-slot'],
+    'vs.base.thread/mesh-claim': ['vs.base.thread/join-slot'],
+    'vs.base.thread/mesh-rethrow': ['vs.base.thread/join-slot'],
+    'vs.base.thread/mesh-pool-size': ['vs.base.thread/available-processors'],
+    'vs.base.thread/worker-id': ['vs.base.thread/thread-worker?'],
     # THE LEAVES' one caller each is its public hook: a public hook whose body does not call its leaf is a FOLDED HOOK —
     # the leaf was a template when the hook was compiled (defined before it: the order check-mesh-hooks holds), and
     # every copy of the hook carries the placeholder's constant. Fatal here, never a silent 0 / false.
-    'vs.thread/mesh-active?*': ['vs.thread/mesh-active?'],
-    'vs.thread/mesh-pool-size*': ['vs.thread/mesh-pool-size'],
-    'vs.thread/mesh-spawn*': ['vs.thread/mesh-spawn'],
-    'vs.thread/mesh-await*': ['vs.thread/mesh-await'],
-    'vs.thread/mesh-result*': ['vs.thread/mesh-result'],
-    'vs.thread/mesh-claim*': ['vs.thread/mesh-claim'],
-    'vs.thread/mesh-rethrow*': ['vs.thread/mesh-rethrow'],
-    'vs.thread/worker-id*': ['vs.thread/worker-id'],
+    'vs.base.thread/mesh-active?*': ['vs.base.thread/mesh-active?'],
+    'vs.base.thread/mesh-pool-size*': ['vs.base.thread/mesh-pool-size'],
+    'vs.base.thread/mesh-spawn*': ['vs.base.thread/mesh-spawn'],
+    'vs.base.thread/mesh-await*': ['vs.base.thread/mesh-await'],
+    'vs.base.thread/mesh-result*': ['vs.base.thread/mesh-result'],
+    'vs.base.thread/mesh-claim*': ['vs.base.thread/mesh-claim'],
+    'vs.base.thread/mesh-rethrow*': ['vs.base.thread/mesh-rethrow'],
+    'vs.base.thread/worker-id*': ['vs.base.thread/worker-id'],
 }
 
 
@@ -1442,7 +1442,7 @@ def main():
 
     # --- vs.thread/thread-future: legacy thread.vs (the leg ends with the closure dispatcher's call) spawns a
     # BOXED handle; a thread.vs that delegates to the core row needs no rewire.
-    tf_idxs = find_all_funcs(names_path, 'vs.thread/thread-future')
+    tf_idxs = find_all_funcs(names_path, 'vs.base.thread/thread-future')
     rewired = 0
     for fidx in tf_idxs:
         wat2 = rewire_future_arity(wat, fidx, invoke_idx, '$vs_vf_spawn_b')
@@ -1490,17 +1490,17 @@ def main():
         return idx
 
     # --- vs.thread/thread-join: the identity stub becomes a join
-    tj = find_func(names_path, 'vs.thread/thread-join')
+    tj = find_func(names_path, 'vs.base.thread/thread-join')
     if tj is not None:
         code = code_lines(func_body(wat, tj))
         if code in (['local.get 0)'], ['local.get 0', ')']) or is_stub(wat, tj):
-            rewire('vs.thread/thread-join', ' (param i32) (result i32)', '    local.get 0\n    call $vs_vf_join_b')
+            rewire('vs.base.thread/thread-join', ' (param i32) (result i32)', '    local.get 0\n    call $vs_vf_join_b')
             print('thread-join: legacy identity stub -> $vs_vf_join_b (rethrows a thrown payload)', file=sys.stderr)
         else:
             print('thread-join: not the identity stub; left to the corpus', file=sys.stderr)
 
     # --- the worker loop and worker id
-    rewire('vs.thread/thread-worker-loop', ' (result i32)',
+    rewire('vs.base.thread/thread-worker-loop', ' (result i32)',
            '    (if (i32.eqz (global.get $vs_tid)) (then (return (i32.const 0))))\n'
            '    (drop (call $vs_worker_loop (i32.const 0) (i32.sub (global.get $vs_tid) (i32.const 1))))\n'
            '    i32.const 0')

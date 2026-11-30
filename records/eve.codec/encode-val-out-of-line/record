@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/encode-val-out-of-line
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:41a541aab31dd3dd3aed3647e88fd5ffc1ae657b5dc437f9c364496ea99e11d1 618
-module meta meta.wasm sha256:1aed47cfb971a807b668b59509a843a32da8191e9b11455dbc37f8c09ff55825 1023 kind=0
-module fn fn.wasm sha256:12352b527d90f064de3bad7dde41e1d7fd3a7b317c6de4182ad49733f20022bb 3445 kind=1 arity=66
+module meta meta.wasm sha256:f38633f90dd8fd929220a39c8e41aa636934c4a2bb2b7d450b6f08f559b4746c 1101 kind=0
+module fn fn.wasm sha256:ec939aaed173c5af9bc76efabdb6234cd81d7f14d20fb6056a5be4e9f869b138 3618 kind=1 arity=66
 leaf meta 0 "eve.codec/encode-val-out-of-line"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ inline eve.codec/put-i32-le!
 inline eve.codec/tagged
 inline eve.deftype-proto.serialize/write-value-block!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

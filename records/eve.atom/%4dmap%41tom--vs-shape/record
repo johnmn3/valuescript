@@ -1,20 +1,20 @@
 vs-record 1
 name eve.atom/MmapAtom--vs-shape
 source vendor/eve/src/eve/atom.cljc
-span sha256:9ab831329d98f2db9dfc5c6c5d9eb9874212a62885be0aea78e8d485b13306e6 1803
-order 2
-module value value.wasm sha256:f86ce18a691e69729a9cd752c993ff3328f48cf5f32c0a0715ecd7645fd243eb 505 kind=2
-module meta meta.wasm sha256:555669ac1acc5aa998a7086dbc625cb9e5a5bde6e83b205589be7da5250a51a1 414 kind=0
-module meta.1 meta.1.wasm sha256:d7e56c9105da84e934ea6d5144a09d2c75ffc8694ed90cb270e1959f06afa0ab 685 kind=0
-module meta.2 meta.2.wasm sha256:17231fa90e05af96ea81328e04c2493682ffc96d30f0a27af6133390a199356d 673 kind=0
-module meta.3 meta.3.wasm sha256:e0570bb98f3a4689581e9b67a06659536c7c576e867d7f1fb026c3b4f1662bae 480 kind=0
-module meta.4 meta.4.wasm sha256:a87396065003c2c6a92b0dc7fd2ac418885285c321afa35ef498c5d5e5f7fe36 736 kind=0
-module meta.5 meta.5.wasm sha256:f51d2f85ebdfe6747278672b78c7f078d3fe36bf0060eb024adcf81b915a54fd 482 kind=0
-module meta.6 meta.6.wasm sha256:c6a4415306e7b7c95642791a8418a0e51656ac18f0df32dba71a9970f4c45dc8 745 kind=0
-module meta.7 meta.7.wasm sha256:40dda4283e1b9cdeb91e1dc8d69bf301e9b0dd867df452fd6e77d8999383f793 746 kind=0
-module meta.8 meta.8.wasm sha256:ac12a2feeec8bffacc1c70534cbf94281a886ca3628d438d311c8c0d7596cb4b 490 kind=0
-module meta.9 meta.9.wasm sha256:0348a983dc55e65b969105b713f8c657024d8fb16a205d4501600ea9a8096c82 764 kind=0
-module meta.10 meta.10.wasm sha256:afd4d0761171f7d559d75ca567a972316c80ebf0074bcd87e860e2f8f07b771e 832 kind=0
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
+order 1
+module value value.wasm sha256:cc960dd05546cb009e4b7eae983b20de828fadc2e1bcfc3be59ad2b22e9e37bf 583 kind=2
+module meta meta.wasm sha256:27f848388f3d7bc3ff1a88e76cf23dfcc67389a6c7dede4587c8638044157807 492 kind=0
+module meta.1 meta.1.wasm sha256:e4d944659cc5dc30bf4c96047890aafac2410d8fd2e93a2afbe6c2099d6745d7 764 kind=0
+module meta.2 meta.2.wasm sha256:daa514e420588ea03ef2b2325b3516da1ab3c4b35d9d8796e00ec213af3331f4 752 kind=0
+module meta.3 meta.3.wasm sha256:4f443adab10f6b0c6becc339aa2907d7b29a38503a791a596a407f55a41ef636 558 kind=0
+module meta.4 meta.4.wasm sha256:f6325f63764d8f83775d8c2a1a81bb8ba21b8b6bee78728556dd59fc0016765c 857 kind=0
+module meta.5 meta.5.wasm sha256:630ea1df17368d5cbc404b4a79022a35f146c5eac851a467ede79e8de36ee18e 560 kind=0
+module meta.6 meta.6.wasm sha256:8e986ed0b3ca66fd841572cb82d0e7ff6f1e35859919615db7e12b752cb895ff 866 kind=0
+module meta.7 meta.7.wasm sha256:e8d74d78c6f37cedda8386e48816dfdab97b9df3647d0720dfc1dfce29d9caae 867 kind=0
+module meta.8 meta.8.wasm sha256:a93ca7234571aeb08a4291b85a8e9cdafcdcd00932b1b8ae60eab2a2f884e15f 568 kind=0
+module meta.9 meta.9.wasm sha256:1f6f5ffef2c923f7240c7278ab98ebfcebfa5b221254b14bcf7972ca25c84cb5 885 kind=0
+module meta.10 meta.10.wasm sha256:6802ee78d6561fc2610aa6823c92b2eadaf4f90fb3120b2f92b9882fe9e548e7 1076 kind=0
 leaf value 0 "eve.atom/MmapAtom--vs-shape"
 leaf value 1 "eve.atom/MmapAtom"
 leaf value 2 "domain-state"
@@ -124,18 +124,20 @@ leaf meta.10 1 "\x02:super"
 leaf meta.10 2 "\x02:interfaces"
 leaf meta.10 3 "\x02:methods"
 leaf meta.10 4 "java.lang.Object"
-leaf meta.10 5 "-deref"
-leaf meta.10 6 "clo-bf7f901388acf9b5"
-leaf meta.10 7 "-domain-state"
-leaf meta.10 8 "clo-adb6bbfb3d7e045d"
-leaf meta.10 9 "-atom-slot-idx"
-leaf meta.10 10 "clo-db3511646db994de"
-leaf meta.10 11 "-pr-writer"
-leaf meta.10 12 "clo-7fe463db5f1530dd"
-leaf meta.10 13 "toString"
-leaf meta.10 14 "clo-723e69ab45a3d680"
-leaf meta.10 15 "vs.core/rt-kvmap-own"
-leaf meta.10 16 "zipmap"
-leaf meta.10 17 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf meta.10 5 "clojure.lang.IDeref"
+leaf meta.10 6 "-deref"
+leaf meta.10 7 "clo-bf7f901388acf9b5"
+leaf meta.10 8 "deref"
+leaf meta.10 9 "-domain-state"
+leaf meta.10 10 "clo-adb6bbfb3d7e045d"
+leaf meta.10 11 "-atom-slot-idx"
+leaf meta.10 12 "clo-db3511646db994de"
+leaf meta.10 13 "-pr-writer"
+leaf meta.10 14 "clo-7fe463db5f1530dd"
+leaf meta.10 15 "toString"
+leaf meta.10 16 "clo-723e69ab45a3d680"
+leaf meta.10 17 "vs.core/rt-kvmap-own"
+leaf meta.10 18 "zipmap"
+leaf meta.10 19 "vs.interop/register-class!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

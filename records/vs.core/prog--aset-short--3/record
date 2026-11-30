@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-short--3
 source src/vs/core.vs
 span sha256:1e14d992b262a01fd20f3b3b65965614c562a01bb0dca03cd3dc987b657e4b9c 75
-module fn fn.wasm sha256:4c786fde6bdee4a56bdaf3bf706b6708514b342b33bf9b8f3909d0be5a2d8665 1783 kind=1
+module fn fn.wasm sha256:4b02ea598af115d341aeaaa40b9c0cbb38252cbd880c6e17895fcc77078822a8 1785 kind=1
 leaf fn 0 "vs.core/rt-char?"
 leaf fn 1 "vs.core/rt-ch-code"
 leaf fn 2 "vs.core/rt-num?"
@@ -30,4 +30,4 @@ leaf fn 23 "vs.core/prog--str--2"
 inline vs.core/prog--aset--3
 inline vs.core/prog--short--1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,0 +1,29 @@
+vs-record 1
+name java.lang.Math/scalb
+source src/java/lang/Math.vs
+span sha256:a56df8678a39fc6ffa3fdbffec1f953f15da44bec319222faabe6562d2a88409 33
+order 1000000
+module fn fn.wasm sha256:5cd6cd4e9b50e8cb269e06cc153f58702ff5ca431aeece6dd5fbc5a23dba7177 2919 kind=1 arity=66
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "scalb"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/num-integer?"
+leaf fn 13 "values-equal"
+leaf fn 14 "NaN?"
+leaf fn 15 "rem"
+leaf fn 16 "less-than"
+leaf fn 17 "java.lang.StrictMath/-pow2"
+leaf fn 18 "java.lang.StrictMath/-nz"
+leaf fn 19 "lookup-value"
+leaf fn 20 "vs.core/rt-dbl"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

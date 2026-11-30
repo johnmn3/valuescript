@@ -1,0 +1,35 @@
+vs-record 1
+name clo-dce7f9a4a6a39b76
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:6b9291b1f9cedb814b2fbdbcf65728fcdf907be90178c965444b0b94be223d65 754
+module clo-dce7f9a4a6a39b76 clo-dce7f9a4a6a39b76.wasm sha256:c0c343910188648f397374ab89e92ba79060e589bd8a8e8346f93094b6912f23 1982 kind=1 cid=clo-dce7f9a4a6a39b76 capc=4 argc=1 arity=69
+leaf clo-dce7f9a4a6a39b76 0 "eve.thread-host/window"
+leaf clo-dce7f9a4a6a39b76 1 "lookup-value"
+leaf clo-dce7f9a4a6a39b76 2 "mmap/add-i32!"
+leaf clo-dce7f9a4a6a39b76 3 "vs.core/rt-lng-bits"
+leaf clo-dce7f9a4a6a39b76 4 "vs.core/num-inc"
+leaf clo-dce7f9a4a6a39b76 5 "vs.core/rt-win-open"
+leaf clo-dce7f9a4a6a39b76 6 "vs.core/rt-win-q1"
+leaf clo-dce7f9a4a6a39b76 7 "vs.core/rt-win-q2"
+leaf clo-dce7f9a4a6a39b76 8 "eve.thread-host/registry"
+leaf clo-dce7f9a4a6a39b76 9 "assoc"
+leaf clo-dce7f9a4a6a39b76 10 "\x02:queue"
+leaf clo-dce7f9a4a6a39b76 11 "atom"
+leaf clo-dce7f9a4a6a39b76 12 "\x02:starter"
+leaf clo-dce7f9a4a6a39b76 13 "vs.core/rt-kvmap-own"
+leaf clo-dce7f9a4a6a39b76 14 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-dce7f9a4a6a39b76 15 "vector"
+leaf clo-dce7f9a4a6a39b76 16 "identity"
+leaf clo-dce7f9a4a6a39b76 17 "clo-0957cc5436d872af"
+leaf clo-dce7f9a4a6a39b76 18 "vs.base.thread/mesh-spawn*"
+leaf clo-dce7f9a4a6a39b76 19 "vs.core/num-neg?"
+leaf clo-dce7f9a4a6a39b76 20 "dissoc"
+leaf clo-dce7f9a4a6a39b76 21 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-dce7f9a4a6a39b76 22 "eve.thread-host: the mesh has no free task slot"
+leaf clo-dce7f9a4a6a39b76 23 "\x02:eve.thread/refused"
+leaf clo-dce7f9a4a6a39b76 24 "\x02:no-threads"
+leaf clo-dce7f9a4a6a39b76 25 "zipmap"
+leaf clo-dce7f9a4a6a39b76 26 "ex-info"
+leaf clo-dce7f9a4a6a39b76 27 "throw-error"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,19 @@
+vs-record 1
+name eve.flat.chunk/col-max__line-fold4
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
+order 1000000
+module fn fn.wasm sha256:6d79e529fb3d61dc6b30e9b8c09e4ec6d01432e79ef8cbf5dc0200cdee063153 4454 kind=1 arity=66
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-addr"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-dec"
+leaf fn 7 "vs.core/bw-view"
+leaf fn 8 "conj!"
+leaf fn 9 "reduced?"
+leaf fn 10 "unreduced"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

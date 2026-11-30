@@ -1,0 +1,14 @@
+vs-record 1
+name vaeve.thread/pvalues
+source vendor/eve/src/eve/thread.cljc
+span sha256:8d349ce27f67861b35d1f3a3fb9f984f9ebdd77d013f663fffd6721d38fedd61 200
+order 1
+module fn fn.wasm sha256:0d78e836925bb677f66f23b512d9b509615e423e9ec1620a16e4a3d1d9ebfdbf 660 kind=1 arity=67
+leaf fn 0 "\x01eve.thread\x00pcalls"
+leaf fn 1 "list"
+leaf fn 2 "clo-41f06be549c0de80"
+leaf fn 3 "map"
+leaf fn 4 "concat"
+leaf fn 5 "seq"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

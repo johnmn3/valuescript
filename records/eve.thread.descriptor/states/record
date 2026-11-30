@@ -1,0 +1,20 @@
+vs-record 1
+name eve.thread.descriptor/states
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:c9beda7c80ac14a73953dad52bb2b55443e98152542749aa9d21be266a656d82 66
+module value value.wasm sha256:1feb837803c05c3376d3091dd749650ad0d08ea7a9588581414aabb08f0622a6 588 kind=2
+module meta meta.wasm sha256:b421e64ebe1dd2a1340fbd0247e1809aeb597477dbd2e5f55862143a5417fe65 493 kind=0
+leaf value 0 "eve.thread.descriptor/states"
+leaf value 1 "\x02:queued"
+leaf value 2 "\x02:running"
+leaf value 3 "\x02:blocked"
+leaf value 4 "\x02:done"
+leaf value 5 "\x02:failed"
+leaf value 6 "\x02:cancelled"
+leaf value 7 "set"
+leaf value 8 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.descriptor/states"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

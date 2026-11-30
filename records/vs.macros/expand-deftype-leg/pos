@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
 b0+15 2 1 83 1 90 vs.macros/-vec0
-b0+392 2 1 45 1 91 vs.macros/expand-deftype-leg*
-b0+418 0 0 0 0 0
+b0+416 2 1 45 1 91 vs.macros/expand-deftype-leg*
+b0+442 0 0 0 0 0

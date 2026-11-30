@@ -2,8 +2,7 @@ vs-record 1
 name clo-277ed93db0391a1f
 source vendor/eve/src/eve/atom.cljc
 span sha256:da527c61bed1aea15ed4e48be6a6ebb0a0cb111812502fcde23dfc7e5030cd7b 152
-order 1011277
-module clo-277ed93db0391a1f clo-277ed93db0391a1f.wasm sha256:7831d06444b67a7f2f619c56ebf32f9c3ff2c56e6b98ea6546a1452a3b27abea 840 kind=1 cid=clo-277ed93db0391a1f capc=2 argc=0 arity=66
+module clo-277ed93db0391a1f clo-277ed93db0391a1f.wasm sha256:76c6fa589f1a8739af316507e5a81e378ee9c79c4cd31331e3b7924dd130251a 965 kind=1 cid=clo-277ed93db0391a1f capc=2 argc=0 arity=66
 leaf clo-277ed93db0391a1f 0 "\x02:root-r"
 leaf clo-277ed93db0391a1f 1 "get"
 leaf clo-277ed93db0391a1f 2 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
@@ -15,4 +14,4 @@ leaf clo-277ed93db0391a1f 7 "vs.core/num-add"
 leaf clo-277ed93db0391a1f 8 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf clo-277ed93db0391a1f 9 "vs.core/rt-ptab-call3"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

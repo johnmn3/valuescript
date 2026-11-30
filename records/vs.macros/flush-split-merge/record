@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/flush-split-merge
 source src/vs/macros.vs
 span sha256:457497eb42854d14e4054324bf93ef6c0a29ba6a962a4ea5de5c42681bbcae29 953
-module fn fn.wasm sha256:da073ede3f778b133210f3e49e94b1f30ddc5af4c8d674133d5b7f6920540b9f 7673 kind=1
+module fn fn.wasm sha256:19e63a9c82fd3b9e8c66e5fcb6010ea197941af54e869565c7b32ed3dcb3f570 8005 kind=1
 leaf fn 0 "chunk__sm"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.macros/-step-head-name"
@@ -43,4 +43,4 @@ inline vs.macros/-vec1
 inline vs.macros/arr-push
 inline vs.macros/m-auto-par-chunk-size-get
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

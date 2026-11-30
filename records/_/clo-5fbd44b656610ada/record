@@ -1,0 +1,21 @@
+vs-record 1
+name clo-5fbd44b656610ada
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-5fbd44b656610ada clo-5fbd44b656610ada.wasm sha256:219ec913226d41f95d87b5323625e121027f6dd4e7592cf2ca542a50cab5d7d5 1189 kind=1 cid=clo-5fbd44b656610ada capc=0 argc=1 arity=65
+leaf clo-5fbd44b656610ada 0 "vs.interop/class-for"
+leaf clo-5fbd44b656610ada 1 "make-fn-value"
+leaf clo-5fbd44b656610ada 2 "\x02:name"
+leaf clo-5fbd44b656610ada 3 "get"
+leaf clo-5fbd44b656610ada 4 "vs.interop/-builtin"
+leaf clo-5fbd44b656610ada 5 "lookup-value"
+leaf clo-5fbd44b656610ada 6 "deref"
+leaf clo-5fbd44b656610ada 7 "vs.interop/-read-builtin"
+leaf clo-5fbd44b656610ada 8 "reset!"
+leaf clo-5fbd44b656610ada 9 "vs.interop/registry"
+leaf clo-5fbd44b656610ada 10 "merge"
+leaf clo-5fbd44b656610ada 11 "\x02:interfaces"
+leaf clo-5fbd44b656610ada 12 "vec"
+leaf clo-5fbd44b656610ada 13 "mapv"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

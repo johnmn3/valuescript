@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/shared-atom?
 source vendor/eve/src/eve/atom.cljc
 span sha256:1f60e8a307125f9eaf6c6ef11fdabf8bd5f065d7616e0c5b647344631ed65b39 145
-module meta meta.wasm sha256:61cfbd18f726acd669206fe4220f6fb8c60efbeb113b4705043c55796f21183d 744 kind=0
-module fn fn.wasm sha256:0919087da60ec771c5ee72c376ae0660f45139780ddb59c4ff98de76ccad84e0 622 kind=1 arity=65
+module meta meta.wasm sha256:e217056402efca218cdf9573fa0438bcde9466aa8dd92f58e5b8848668700a95 822 kind=0
+module fn fn.wasm sha256:3f9cfd13106071b2c231f336c439d9e7303cc6bd099c12e99e998e5758226d91 720 kind=1 arity=65
 leaf meta 0 "eve.atom/shared-atom?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "eve.atom/MmapAtomDomain"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

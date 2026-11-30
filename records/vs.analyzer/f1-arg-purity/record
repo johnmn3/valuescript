@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-arg-purity
 source src/vs/analyzer.vs
 span sha256:3b5d32ba6af5c1d2715b3b87887f7f512f852cac8e6bbaeabf0a176161d4a978 671
-module fn fn.wasm sha256:b3a5f827b5ea3e259a89e4418fecfdd7cef5808f7ddaacf0bea34050c2a87320 3401 kind=1
+module fn fn.wasm sha256:fb2adf620a7964e8a3c8db231117bc69455d7bfa80d09f6862d7c0480cf4f3ad 3425 kind=1
 leaf fn 0 "pure"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
@@ -26,4 +26,4 @@ inline vs.analyzer/f1-fn-literal?
 inline vs.analyzer/f1-kids-purity
 inline vs.analyzer/f1-local?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

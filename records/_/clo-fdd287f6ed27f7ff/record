@@ -1,0 +1,17 @@
+vs-record 1
+name clo-fdd287f6ed27f7ff
+source src/vs/base/region.vs
+span sha256:e6cf59041980464d3d681caa2e9a3823579815cfe4f96f1ff917a330a21c650b 750
+module clo-fdd287f6ed27f7ff clo-fdd287f6ed27f7ff.wasm sha256:40a4ad86a543ea5467b7699463846aeb335335b5a1d943ecd98bf20acdc2456d 1142 kind=1 cid=clo-fdd287f6ed27f7ff capc=1 argc=1 arity=66
+leaf clo-fdd287f6ed27f7ff 0 "mmap/i64"
+leaf clo-fdd287f6ed27f7ff 1 "identity"
+leaf clo-fdd287f6ed27f7ff 2 "quot"
+leaf clo-fdd287f6ed27f7ff 3 "transient"
+leaf clo-fdd287f6ed27f7ff 4 "mmap/u8"
+leaf clo-fdd287f6ed27f7ff 5 "conj!"
+leaf clo-fdd287f6ed27f7ff 6 "persistent!"
+leaf clo-fdd287f6ed27f7ff 7 "\x02:count"
+leaf clo-fdd287f6ed27f7ff 8 "\x02:bits"
+leaf clo-fdd287f6ed27f7ff 9 "vs.core/rt-kvmap-own"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

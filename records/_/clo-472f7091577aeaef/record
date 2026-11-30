@@ -1,0 +1,42 @@
+vs-record 1
+name clo-472f7091577aeaef
+source src/java/io/BufferedReader.vs
+span sha256:c63c1b55f2994eec64dcd9d41c4496699953420cd7967815c172ab7839d78fea 768
+module clo-472f7091577aeaef clo-472f7091577aeaef.wasm sha256:4e30945228c252ed3bfc5481c71d866052aed2fea98f480af40bdf42e704dc19 1611 kind=1 cid=clo-472f7091577aeaef capc=0 argc=1 arity=65
+leaf clo-472f7091577aeaef 0 "\x02:st"
+leaf clo-472f7091577aeaef 1 "\x02:vs-type"
+leaf clo-472f7091577aeaef 2 "java.lang.IllegalArgumentException"
+leaf clo-472f7091577aeaef 3 "\x02:message"
+leaf clo-472f7091577aeaef 4 "Buffer size <= 0"
+leaf clo-472f7091577aeaef 5 "\x02:cause"
+leaf clo-472f7091577aeaef 6 "vs.core/rt-kvmap-own"
+leaf clo-472f7091577aeaef 7 "throw-error"
+leaf clo-472f7091577aeaef 8 "\x02:in"
+leaf clo-472f7091577aeaef 9 "\x02:cb"
+leaf clo-472f7091577aeaef 10 "\x02:nc"
+leaf clo-472f7091577aeaef 11 "\x02:nx"
+leaf clo-472f7091577aeaef 12 "\x02:mk"
+leaf clo-472f7091577aeaef 13 "\x02:lim"
+leaf clo-472f7091577aeaef 14 "\x02:slf"
+leaf clo-472f7091577aeaef 15 "\x02:mslf"
+leaf clo-472f7091577aeaef 16 "\x02:cap"
+leaf clo-472f7091577aeaef 17 "\x02:closed"
+leaf clo-472f7091577aeaef 18 "\x02:rt"
+leaf clo-472f7091577aeaef 19 "vs.core/rt-typed-kind"
+leaf clo-472f7091577aeaef 20 "less-than"
+leaf clo-472f7091577aeaef 21 "map?"
+leaf clo-472f7091577aeaef 22 "get"
+leaf clo-472f7091577aeaef 23 "string?"
+leaf clo-472f7091577aeaef 24 "vs.core/prog-h-struct?"
+leaf clo-472f7091577aeaef 25 "vs.interop/class-name-of"
+leaf clo-472f7091577aeaef 26 "-readText"
+leaf clo-472f7091577aeaef 27 "vs.interop/-own-method"
+leaf clo-472f7091577aeaef 28 "\x02:tb"
+leaf clo-472f7091577aeaef 29 "\x02:tp"
+leaf clo-472f7091577aeaef 30 "\x02:cr"
+leaf clo-472f7091577aeaef 31 "\x02:lcr"
+leaf clo-472f7091577aeaef 32 "atom"
+leaf clo-472f7091577aeaef 33 "java.io.BufferedReader"
+leaf clo-472f7091577aeaef 34 "assoc"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

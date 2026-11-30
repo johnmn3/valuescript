@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-ir-ctor
 source src/vs/jit_wasm.vs
 span sha256:48707c76f2f8f6e4b19f896203a88501919f740a4eda372bdc64a7d7a2007500 8556
-module fn fn.wasm sha256:4f84944a95a608b6ca2dc4337bb8086b76ee6067915b6b4c148622c353b5d860 9962 kind=1
+module fn fn.wasm sha256:cfb0c527e7692f7448d52593857b2edfc4e6067bb42ae708cdda3271f8c1082d 9930 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "ir-throw-create"
@@ -41,14 +41,13 @@ leaf fn 34 "vs.jit.wasm-builder/local-get"
 leaf fn 35 "vs.jit.wasm-builder/i32-load"
 leaf fn 36 "vs.jit.wasm-builder/i32-ne"
 leaf fn 37 "vs.jit.wasm-builder/i32-mul"
-leaf fn 38 "\x02:ok"
-leaf fn 39 "vs.jit-wasm/w6-mt-host"
-leaf fn 40 "ir-interop-create"
-leaf fn 41 "vs.jit-wasm/w5-anode-push-i32"
-leaf fn 42 "vs.jit-wasm/w5-anode-push-field"
-leaf fn 43 "vs.jit-wasm/w5-emit-as"
-leaf fn 44 "ir-try-create"
-leaf fn 45 "ir-loop-create"
+leaf fn 38 "vs.jit-wasm/w6-mt-host"
+leaf fn 39 "ir-interop-create"
+leaf fn 40 "vs.jit-wasm/w5-anode-push-i32"
+leaf fn 41 "vs.jit-wasm/w5-anode-push-field"
+leaf fn 42 "vs.jit-wasm/w5-emit-as"
+leaf fn 43 "ir-try-create"
+leaf fn 44 "ir-loop-create"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-anode-push-field
 inline vs.jit-wasm/w5-anode-push-i32
@@ -56,4 +55,4 @@ inline vs.jit-wasm/w5-anode-push-ref-n
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w6-mt-host
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

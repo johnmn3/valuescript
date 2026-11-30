@@ -1,0 +1,44 @@
+vs-record 1
+name eve.mem/__form16
+source vendor/eve/src/eve/mem.cljc
+span sha256:1bc9d17a54ecf1d565cd7a037085d33b11160efac65d130e7135fbb4ace6eb99 642
+module meta meta.wasm sha256:400fabcc80155a952f3fa5571618fbbfd8cb443cd7d9bb2486546560e3f4a0e0 511 kind=0
+module meta.1 meta.1.wasm sha256:998341a64289ad2ee97f4799bb7d506e3701f41fc5a3b55ccaad3c6f6c97a733 828 kind=0
+module meta.2 meta.2.wasm sha256:52265785e5f701c347a26e3cbdcd27097c82cc305011f7b5673fceb91aa443f0 515 kind=0
+module meta.3 meta.3.wasm sha256:b5c56c0adceb1ae0a4d2b99fc64a05c0b17208d3ea45349fd0fc5482d10d3361 832 kind=0
+leaf meta 0 "eve.mem/IFillRegion"
+leaf meta 1 "lookup-value"
+leaf meta 2 "nil"
+leaf meta 3 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "nil"
+leaf meta.1 1 "identity"
+leaf meta.1 2 "clo-c0db09d3793c1d4c"
+leaf meta.1 3 "vs.core/rt-win-open"
+leaf meta.1 4 "vs.core/rt-win-q1"
+leaf meta.1 5 "vs.core/rt-win-q2"
+leaf meta.1 6 "eve.mem/IFillRegion"
+leaf meta.1 7 "lookup-value"
+leaf meta.1 8 "clo-17b7336c580fb305"
+leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 10 "-fill-i32!"
+leaf meta.1 11 "vs.core/prog-h-ptab-put!"
+leaf meta.2 0 "eve.mem/IFillRegion"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "default"
+leaf meta.2 3 "vs.core/prog-h-proto-type!"
+leaf meta.3 0 "default"
+leaf meta.3 1 "identity"
+leaf meta.3 2 "clo-c0db09d3793c1d4c"
+leaf meta.3 3 "vs.core/rt-win-open"
+leaf meta.3 4 "vs.core/rt-win-q1"
+leaf meta.3 5 "vs.core/rt-win-q2"
+leaf meta.3 6 "eve.mem/IFillRegion"
+leaf meta.3 7 "lookup-value"
+leaf meta.3 8 "clo-17b7336c580fb305"
+leaf meta.3 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.3 10 "-fill-i32!"
+leaf meta.3 11 "vs.core/prog-h-ptab-put!"
+inline eve.mem/-write-bytes!
+inline eve.mem/i32-pattern-bytes
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

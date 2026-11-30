@@ -1,0 +1,30 @@
+vs-record 1
+name eve.thread.cell/running-top
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:e7eaeacb84f5bb1dbbdc52a99732c3111cb97f7f824b53b2b4e5a9bdf37c3847 60
+module meta meta.wasm sha256:a0ab4f214f5a5033a10c9644d31c74f2d8bb493c403ab8ac996560d2d12bff4a 772 kind=0
+module fn fn.wasm sha256:b1e71c12c6f965a0dc6bedc434b29e55564532dc39fe4590079c4b5b7e518c9c 634 kind=1 arity=64
+leaf meta 0 "eve.thread.cell/running-top"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01running-top"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/*loop*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:st"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:running"
+leaf fn 6 "peek"
+inline eve.thread.cell/st
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

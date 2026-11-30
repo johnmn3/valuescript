@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/parse-symtab
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1fa8492f953c985fb2b825d10d38bf35e03bd3a10ff65f0c99cc57d966420e43 208
-module meta meta.wasm sha256:b5ceac352284da78b3cea23ea73b2dd4053ad2a31439cceb6ae92ca294338cd3 884 kind=0
-module fn fn.wasm sha256:7423fef14fb7ea035f88dad41e3bc8b1974c4d99cad9dfe1cfecf20ee800a9c6 2581 kind=1 arity=68
+module meta meta.wasm sha256:3d678226b925942b7fd75ed0de24bb39a86dd99b35ce68bed79afa2296fe3f0b 962 kind=0
+module fn fn.wasm sha256:94a70311e8c54aa26573ab2bc1f0c8050428d8d3504833ee00f5a5d78f5936b9 2893 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/parse-symtab"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,5 +35,5 @@ leaf fn 6 "clo-c0721bc140baaabc"
 leaf fn 7 "range"
 leaf fn 8 "mapv"
 leaf fn 9 "vs.core/num-long"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,30 +2,32 @@ vs-record 1
 name vs.wasm.encode/if-type
 source src/vs/wasm/encode.vs
 span sha256:50ae456f93b6262b2982ec3176d96cd6b44032e2d5fc0dae588d6875945b4c04 801
-module fn fn.wasm sha256:a240f5e5623a0a67ba2d586d2b8e1eb9283e59b62f61ee9eb8943b463cbb4f7b 5843 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:59e9f346ce1af27b504df907ec5b19278297359d0ff64b76c72d302a8b80d2cd 6590 kind=1
+leaf fn 0 "vs.form-runtime/formNth"
 leaf fn 1 "symbol?"
-leaf fn 2 "vs.compiler-utils/dsl-form?"
-leaf fn 3 "vs.compiler-utils/vec-form?"
-leaf fn 4 "map?"
-leaf fn 5 "vs.wasm.encode/ftype"
-leaf fn 6 "vs.wasm.encode/no-fall-through?"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.wasm.backend/gap-mode"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "vs.wasm.backend/gap-why?"
-leaf fn 12 "UNI-GAP vs.wasm.encode:"
-leaf fn 13 "wasm/if: arm types disagree"
-leaf fn 14 "println"
-leaf fn 15 "vs.jit-wasm/emit-gap"
-leaf fn 16 "\x02:encode"
-leaf fn 17 "vs.wasm.encode: "
-leaf fn 18 "str"
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
+leaf fn 2 "vs.form-runtime/isList"
+leaf fn 3 "vector?"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "map?"
+leaf fn 6 "vs.wasm.encode/ftype"
+leaf fn 7 "vs.wasm.encode/no-fall-through?"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.wasm.backend/gap-mode"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.wasm.backend/gap-why?"
+leaf fn 13 "UNI-GAP vs.wasm.encode:"
+leaf fn 14 "wasm/if: arm types disagree"
+leaf fn 15 "println"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "\x02:encode"
+leaf fn 18 "vs.wasm.encode: "
+leaf fn 19 "str"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "throw-error"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

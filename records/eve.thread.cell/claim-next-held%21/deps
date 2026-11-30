@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.thread.cell/claim!
+eve.thread.cell/pop-q!
+eve.thread.cell/running-push!
+get
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/expand-by-name
+vs.macros/when-core
+vs.macros/when-let-core

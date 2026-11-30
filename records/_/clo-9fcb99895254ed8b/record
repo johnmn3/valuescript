@@ -1,0 +1,10 @@
+vs-record 1
+name clo-9fcb99895254ed8b
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-9fcb99895254ed8b clo-9fcb99895254ed8b.wasm sha256:71a528c3e77dea367c6deb859ac3f7fac0989f8f484f81c6359db58798e73f73 484 kind=1 cid=clo-9fcb99895254ed8b capc=0 argc=1 arity=65
+leaf clo-9fcb99895254ed8b 0 "\x02:name"
+leaf clo-9fcb99895254ed8b 1 "get"
+leaf clo-9fcb99895254ed8b 2 "vs.interop/array-descriptor?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

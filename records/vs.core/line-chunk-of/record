@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-chunk-of
 source src/vs/core.vs
 span sha256:a0d263e82b01eda01bdb8b0471358ef833e249c9657c6ff5c323c9e66cc89fe2 268
-module fn fn.wasm sha256:7e9b17fc91ba643384b4fc1e0dc436eea31140985b39ac8774fdbfa5580cb1c6 1713 kind=1
+module fn fn.wasm sha256:a4cc26a787a2150b992de48f8ead99c59719f8f71b243f6a8f7ca4be8bd1acab 1737 kind=1
 leaf fn 0 "vs.core/line-range-leaf?"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "less-than"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.core/rt-cs-split"
 inline vs.core/line-range-lim
 inline vs.core/prog--clojure-string--split-lines
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

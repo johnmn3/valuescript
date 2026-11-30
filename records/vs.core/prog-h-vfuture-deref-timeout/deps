@@ -4,7 +4,8 @@
 >
 vs.core/prog-h-await-timeout-ms
 vs.core/prog-h-future-deref
-vs.core/prog-h-promise-val
+vs.core/prog-h-promise-get
+vs.core/prog-h-promise-ms
 vs.core/prog-h-promise?
 vs.core/prog-h-slot-settled?
 vs.core/prog-h-vfuture-deref-slot

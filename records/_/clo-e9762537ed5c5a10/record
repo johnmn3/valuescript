@@ -1,0 +1,28 @@
+vs-record 1
+name clo-e9762537ed5c5a10
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:6ddc98447e99633ace6d3b6e27805af3193f10bc1853e281976959aa687b4b83 129
+module clo-e9762537ed5c5a10 clo-e9762537ed5c5a10.wasm sha256:33a881fc50b3f7d070a6d2cc760b1fd93c063306f60e4b05af5b65b7b190e761 1283 kind=1 cid=clo-e9762537ed5c5a10 capc=1 argc=1 arity=66
+leaf clo-e9762537ed5c5a10 0 "\x02:running"
+leaf clo-e9762537ed5c5a10 1 "\x02:state"
+leaf clo-e9762537ed5c5a10 2 "get"
+leaf clo-e9762537ed5c5a10 3 "vs.core/num-equals"
+leaf clo-e9762537ed5c5a10 4 "\x02:blocked-on"
+leaf clo-e9762537ed5c5a10 5 "vs.core/rt-kvmap-own"
+leaf clo-e9762537ed5c5a10 6 "eve.thread.descriptor/transitions"
+leaf clo-e9762537ed5c5a10 7 "lookup-value"
+leaf clo-e9762537ed5c5a10 8 "\x02:blocked"
+leaf clo-e9762537ed5c5a10 9 "contains?"
+leaf clo-e9762537ed5c5a10 10 "assoc"
+leaf clo-e9762537ed5c5a10 11 "merge"
+leaf clo-e9762537ed5c5a10 12 "eve.thread: illegal descriptor transition "
+leaf clo-e9762537ed5c5a10 13 " -> "
+leaf clo-e9762537ed5c5a10 14 " ("
+leaf clo-e9762537ed5c5a10 15 "\x02:id"
+leaf clo-e9762537ed5c5a10 16 ")"
+leaf clo-e9762537ed5c5a10 17 "str"
+leaf clo-e9762537ed5c5a10 18 "\x02:eve.thread/illegal"
+leaf clo-e9762537ed5c5a10 19 "ex-info"
+leaf clo-e9762537ed5c5a10 20 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

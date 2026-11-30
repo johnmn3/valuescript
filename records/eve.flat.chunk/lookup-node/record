@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/lookup-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:13bbd7f602f0743ea3816b5553875fdc0140bd7005645902d7b85ef442b54633 691
-module meta meta.wasm sha256:709769d75633d6ce62522651175c903a8fa9aca776d78dc4bb24dc4e5650141d 1147 kind=0
-module value value.wasm sha256:d72a3afda4d8c9bcb069e7afef414a46eb3059026e885f230d6e00182d5636a9 400 kind=2
-module meta.1 meta.1.wasm sha256:4e2e557af21ed6dac76faefc3870bc75931c19c3379ce96db5efc2ff80d02626 626 kind=0
-module fn fn.wasm sha256:a6ce9311481fd5d9c95fdb9cdef6c08ed02205959710dbff41e5f2f4d3d6dd10 25964 kind=1 arity=68
+module meta meta.wasm sha256:c5253e67e628d3ac6c042efcf37c3c8a911ddf4c3e7b8cfa1e0d6bb048427b1b 1225 kind=0
+module value value.wasm sha256:ffff6f4be39e527d7030dc5b2d2e2fdf9cd94043027c41de0d223bd78ed82eac 478 kind=2
+module meta.1 meta.1.wasm sha256:c0120fb6e4ee43837eb1d46b3388b530067cea05cdbe5d3978ea4fc6d3d67bd6 704 kind=0
+module fn fn.wasm sha256:03b13ff7ed4a5e6deaf6615b463b2b4e290dab7a9e1cc976168ac812c5f0f1fd 26105 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/lookup-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,13 +49,13 @@ leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
 leaf fn 3 "\x02:b"
 leaf fn 4 "vs.core/rt-field"
-leaf fn 5 "vs.core/num-int"
-leaf fn 6 "aget"
-leaf fn 7 "vs.core/num-long"
-leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "=="
-leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "eve.flat-io/varint"
+leaf fn 5 "binary-ubyte"
+leaf fn 6 "vs.core/num-ulong"
+leaf fn 7 "=="
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "vs.core/num-add"
 leaf fn 12 "nth"
 leaf fn 13 "\x02:shapes"
 leaf fn 14 "\x02:ks"
@@ -63,43 +63,33 @@ leaf fn 15 "get"
 leaf fn 16 "vs.core/char-count"
 leaf fn 17 "eve.flat.chunk/SEARCH-MIN"
 leaf fn 18 "lookup-value"
-leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "string?"
-leaf fn 21 "keyword?"
-leaf fn 22 "symbol?"
-leaf fn 23 "vs.core/num-integer?"
-leaf fn 24 "boolean?"
-leaf fn 25 "char?"
-leaf fn 26 "vs.core/num-equals"
-leaf fn 27 "\x02:codes"
-leaf fn 28 "eve.codec/value->eve-bytes"
-leaf fn 29 "vs.core/num-dec"
-leaf fn 30 "vs.core/num-add"
-leaf fn 31 "vs.core/num-quot"
-leaf fn 32 "eve.flat.chunk/sym-cmp"
-leaf fn 33 "vs.core/num-neg?"
-leaf fn 34 "vs.core/num-pos?"
-leaf fn 35 "\x02:wide?"
-leaf fn 36 "vs.core/num-mul"
-leaf fn 37 "eve.flat-io/u32"
-leaf fn 38 "eve.flat-io/u16"
-leaf fn 39 "eve.flat.chunk/read-value"
-leaf fn 40 "identity"
-leaf fn 41 "eve.flat.chunk/kmap-index"
-leaf fn 42 "eve.flat.chunk/parse-column"
-leaf fn 43 "eve.flat.chunk/col-at"
-leaf fn 44 "flat chunk: not a sequential node"
-leaf fn 45 "\x02:tag"
-leaf fn 46 "\x02:offset"
-leaf fn 47 "vs.core/rt-kvmap-own"
-leaf fn 48 "ex-info"
-leaf fn 49 "throw-error"
-inline eve.flat.chunk/elem-at
-inline eve.flat.chunk/kmap-parts
+leaf fn 19 "string?"
+leaf fn 20 "keyword?"
+leaf fn 21 "symbol?"
+leaf fn 22 "vs.core/num-integer?"
+leaf fn 23 "boolean?"
+leaf fn 24 "char?"
+leaf fn 25 "vs.core/num-equals"
+leaf fn 26 "\x02:codes"
+leaf fn 27 "eve.codec/value->eve-bytes"
+leaf fn 28 "vs.core/num-dec"
+leaf fn 29 "vs.core/num-quot"
+leaf fn 30 "eve.flat.chunk/sym-cmp"
+leaf fn 31 "vs.core/num-neg?"
+leaf fn 32 "vs.core/num-pos?"
+leaf fn 33 "\x02:wide?"
+leaf fn 34 "vs.core/num-mul"
+leaf fn 35 "vs.core/num-long"
+leaf fn 36 "eve.flat.chunk/read-value"
+leaf fn 37 "eve.flat.chunk/kmap-parts"
+leaf fn 38 "eve.flat.chunk/searchable-keys?"
+leaf fn 39 "eve.flat.chunk/elem-at"
+leaf fn 40 "eve.flat.chunk/key-elem-cmp"
+inline eve.flat.chunk/kmap-index
 inline eve.flat.chunk/map-parts
 inline eve.flat.chunk/off-at
 inline eve.flat.chunk/shape-index
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

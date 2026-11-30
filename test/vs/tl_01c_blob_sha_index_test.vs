@@ -3,8 +3,8 @@
    block; distinct blobs to distinct blocks; a lookup by key answers the block; a miss answers nil. VSv1 contract:
    test/vs/net/blob_io_test.vs @ 1b37d45e (its in-program index is gone: the kernel's table is the one form)."
   (:require [clojure.test :refer [deftest testing is]]
-            [vs.net.blob-io :as b]
-            [vs.net.walk :as walk]
+            [vs.net.blobs :as b]
+            [vs.net.blobs :as walk]
             [tl-fixtures :as fx]))
 
 (deftest tl-01c-blob-sha-index-consistency

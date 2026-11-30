@@ -128,7 +128,7 @@ struct ifn {
 };
 
 typedef struct { uint32_t kind; uint64_t v; } cexpr;   /* 0 bits, 1 global.get, 2 ref.null, 3 ref.func */
-typedef struct { int active; cexpr off; const uint8_t *bytes; uint32_t len; } idata;
+typedef struct { int active; uint32_t mem; cexpr off; const uint8_t *bytes; uint32_t len; } idata;
 typedef struct { uint32_t kind, table; cexpr off; uint32_t n; const int32_t *items; } ielem;
 
 struct imod {
@@ -314,6 +314,22 @@ static const vsmod_desc *so_open(imod *M, const char *path) {
  * one: the program's own stderr carries only the program (2026-11-24: the build's lines on it broke `vs run`'s stderr
  * parity with the bash, so the front kept `vs run` on the native engine). A host with its own build (imod.native: the
  * native embedder's resident emitter + cc into its cache) gives the object's path instead. */
+/* copy file `from` to `to`; 1 when every byte arrived */
+static int copy_file(const char *from, const char *to) {
+  FILE *i = fopen(from, "rb");
+  if (!i) return 0;
+  FILE *o = fopen(to, "wb");
+  if (!o) { fclose(i); return 0; }
+  char buf[65536];
+  size_t n;
+  int ok = 1;
+  while ((n = fread(buf, 1, sizeof buf, i)) > 0) if (fwrite(buf, 1, n, o) != n) { ok = 0; break; }
+  if (ferror(i)) ok = 0;
+  fclose(i);
+  if (fclose(o) != 0) ok = 0;
+  return ok;
+}
+
 static int engine_build(imod *M, char *so, size_t cap) {
   int pfd[2];
   char blog[4200];
@@ -322,16 +338,39 @@ static int engine_build(imod *M, char *so, size_t cap) {
     const char *b = strrchr(M->wasm, '/');
     snprintf(blog, sizeof blog, "%s/vs-interp-build.%s.log", td && *td ? td : "/tmp", b ? b + 1 : M->wasm);
   }
-  if (pipe(pfd) != 0) return 0;
+  /* the build's own copy of the module and its <stem>.names (vs-aot keys and names the object by them): the program
+   * may end, and its runner remove the module's directory, while the build still reads them. MEASURED before
+   * (2026-11-26): `vs -e` on the interpreter tier — the run's scratch directory /tmp/vs-run.<…>/ was removed under the
+   * build, ModC threw NoSuchFileException on e.names, and vs-aot kept the module's key as failed, so every later run of
+   * the same program said "failed earlier" */
+  char dir[4200], cw[4400], cn[4400], wn[4400];
+  snprintf(dir, sizeof dir, "%s/vs-interp-build.XXXXXX", td && *td ? td : "/tmp");
+  if (!mkdtemp(dir)) return 0;
+  const char *base = strrchr(M->wasm, '/');
+  base = base ? base + 1 : M->wasm;
+  snprintf(cw, sizeof cw, "%s/%s", dir, base);
+  snprintf(wn, sizeof wn, "%s", M->wasm);
+  size_t wl = strlen(wn);
+  if (wl > 5 && !strcmp(wn + wl - 5, ".wasm")) snprintf(wn + wl - 5, sizeof wn - (wl - 5), ".names");
+  snprintf(cn, sizeof cn, "%s", cw);
+  size_t cl = strlen(cn);
+  if (cl > 5 && !strcmp(cn + cl - 5, ".wasm")) snprintf(cn + cl - 5, sizeof cn - (cl - 5), ".names");
+  if (!copy_file(M->wasm, cw)) { rmdir(dir); return 0; }
+  int has_names = access(wn, R_OK) == 0 && copy_file(wn, cn);
+  if (pipe(pfd) != 0) { unlink(cw); if (has_names) unlink(cn); rmdir(dir); return 0; }
   posix_spawn_file_actions_t fa;
   posix_spawn_file_actions_init(&fa);
   posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
   posix_spawn_file_actions_addclose(&fa, pfd[0]);
   posix_spawn_file_actions_addopen(&fa, 2, blog, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-  char *argv[] = { (char *) M->engine, "--build", (char *) M->wasm, 0 };
+  /* the build removes its own copy when it ends: it outlives a program that ends first (the builder thread's cleanup
+   * below then never runs) */
+  char *argv[] = { "/bin/sh", "-c", "\"$1\" --build \"$2\"; s=$?; rm -rf \"$3\"; exit $s", "vs-interp-build",
+                   (char *) M->engine, cw, dir, 0 };
   pid_t pid;
-  if (posix_spawn(&pid, M->engine, &fa, 0, argv, environ) != 0) {
+  if (posix_spawn(&pid, "/bin/sh", &fa, 0, argv, environ) != 0) {
     fprintf(stderr, "vs-interp: cannot run %s\n", M->engine);
+    unlink(cw); if (has_names) unlink(cn); rmdir(dir);
     return 0;
   }
   close(pfd[1]);
@@ -343,6 +382,9 @@ static int engine_build(imod *M, char *so, size_t cap) {
   while (n && (so[n - 1] == '\n' || so[n - 1] == '\r')) so[--n] = 0;
   int st = 0;
   waitpid(pid, &st, 0);
+  unlink(cw);
+  if (has_names) unlink(cn);
+  rmdir(dir);
   if (!WIFEXITED(st) || WEXITSTATUS(st) != 0 || !n) {
     fprintf(stderr, "vs-interp: background build of %s failed (status %d; log %s); the module stays interpreted\n",
             M->wasm, st, blog);
@@ -875,7 +917,7 @@ static const vs_adapter *adapter_of(uint64_t code) {
 /* the module from its IR's bytes (kept: the code, data and element items are read in place); `path` names it */
 static imod *ir_read(const uint8_t *map, size_t size, const char *path) {
   rd r = { map, map + size, path };
-  if (size < 8 || memcmp(map, "VSI1", 4)) ir_die("%s: not an IR file (VSI1)%s", path, "");
+  if (size < 8 || memcmp(map, "VSI2", 4)) ir_die("%s: not an IR file (VSI2)%s", path, "");
   r.p += 4;
   uint32_t nisa = r32(&r);
   for (uint32_t k = 0; k < nisa; k++) {
@@ -964,15 +1006,28 @@ static imod *ir_read(const uint8_t *map, size_t size, const char *path) {
   uint32_t *tagn = calloc(M->ntag + 1, 4);
   for (uint32_t t = 0; t < M->ntag; t++) { M->tagl[t] = rstr(&r); tagn[t] = (uint32_t) strlen(M->tagl[t]); }
   d->tag_nvals = tagn;
-  d->has_memory = (int) r32(&r);
-  d->memory_imported = (int) r32(&r);
-  d->mem_initial = r32(&r);
-  d->mem_max = r32(&r);
-  d->mem_shared = (int) r32(&r);
+  d->nmemories_imported = r32(&r);
+  d->nmemories = r32(&r);
+  uint32_t *minit = calloc(d->nmemories + 1, 4), *mmax = calloc(d->nmemories + 1, 4);
+  int *msh = calloc(d->nmemories + 1, sizeof *msh);
+  for (uint32_t mm = 0; mm < d->nmemories; mm++) {
+    minit[mm] = r32(&r);
+    mmax[mm] = r32(&r);
+    msh[mm] = (int) r32(&r);
+  }
+  d->mem_initials = minit;
+  d->mem_maxes = mmax;
+  d->mem_shareds = msh;
+  d->has_memory = d->nmemories > 0;
+  d->memory_imported = d->nmemories_imported > 0;
+  d->mem_initial = d->nmemories ? minit[0] : 0;
+  d->mem_max = d->nmemories ? mmax[0] : 65536;
+  d->mem_shared = d->nmemories ? msh[0] : 0;
   M->ndata = d->ndata = r32(&r);
   M->data = calloc(M->ndata + 1, sizeof *M->data);
   for (uint32_t s = 0; s < M->ndata; s++) {
     M->data[s].active = (int) r32(&r);
+    M->data[s].mem = r32(&r);
     M->data[s].off = rcexpr(&r);
     M->data[s].bytes = rbytes(&r, &M->data[s].len);
   }
@@ -1071,6 +1126,10 @@ static module *ir_module(imod *M, const char *compiled_spec) {
   module *mm = &M->mod;
   if (mm->d) return mm;
   vsmod_desc *d = &M->desc;
+  if (d->nmemories > 1 && !M->sod) {
+    char nm[32]; snprintf(nm, sizeof nm, "%u", d->nmemories);
+    ir_die("module uses %s memories and there is no compiled build (--so)%s", nm, "");
+  }
   uint32_t nd = M->nf - M->nfi;
   void **funcs = calloc(nd + 1, sizeof *funcs);
   for (uint32_t i = 0; i < nd; i++) {
@@ -1151,8 +1210,9 @@ static void ir_init(imod *M) {
   for (uint32_t s = 0; s < M->ndata; s++) {
     if (!M->data[s].active) continue;
     uint64_t o = (uint32_t) ceval(M, M->data[s].off);
-    VS_BCHECK(I, o, M->data[s].len);
-    memcpy(I->mem + o, M->data[s].bytes, M->data[s].len);
+    vs_memory *dm = I->memories[M->data[s].mem];
+    VS_BCHECK_M(I, dm, o, M->data[s].len);
+    memcpy(dm->base + o, M->data[s].bytes, M->data[s].len);
     I->dropped[s] = 1;
   }
 }

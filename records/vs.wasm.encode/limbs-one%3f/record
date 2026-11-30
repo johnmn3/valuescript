@@ -2,14 +2,19 @@ vs-record 1
 name vs.wasm.encode/limbs-one?
 source src/vs/wasm/encode.vs
 span sha256:4d9f664d44efce041368fc45072813909b551ab2ba9d8a3346ed926c5f2996c7 155
-module fn fn.wasm sha256:91b94334f4b70c568a9da99405cd7a2536f382f82727e916729e66f988fe23e8 829 kind=1
-module clo-223ebab19fe7fdcd clo-223ebab19fe7fdcd.wasm sha256:a8d8405c797f8156b90a1a220e32d3b863f897e4b1cf5bd4d0b3906499c40c49 366 kind=1 cid=clo-223ebab19fe7fdcd capc=1 argc=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:e306381d9432dd3cfaafbd6214cb507f7eb676ba2921b4833bccdd47d045555f 1090 kind=1
+module clo-223ebab19fe7fdcd clo-223ebab19fe7fdcd.wasm sha256:5742adf50dcf0a275e9b8fbb15ff0349b434060603f2426151ebb8ad1955a045 356 kind=1 cid=clo-223ebab19fe7fdcd capc=1 argc=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.form-runtime/formNth"
 leaf fn 2 "values-equal"
 leaf fn 3 "clo-223ebab19fe7fdcd"
-leaf fn 4 "vs.compiler-utils/form-range"
-leaf fn 5 "vs.wasm.encode/limbs-zero?"
-leaf clo-223ebab19fe7fdcd 0 "vs.compiler-utils/form-nth"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "vs.form-runtime/makeList"
+leaf fn 7 "vs.wasm.encode/limbs-zero?"
+leaf clo-223ebab19fe7fdcd 0 "vs.form-runtime/formNth"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/form-range
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

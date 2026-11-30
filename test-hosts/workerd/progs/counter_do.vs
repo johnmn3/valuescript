@@ -10,7 +10,7 @@
    class (vs.core/get-slab-census, classes 0-15, as a JSON array) — the memory soak's probe (do_test.py DO_MEM_CENSUS=1;
    A1). GET /trap: overflows the stack past the
    handler's catch (a wasm trap) — the host answers 500 and starts a new program."
-  (:require [vs.http.server :as server]
+  (:require [vs.http-server :as server]
             [vs.host :as host]
             [vs.cf.worker :as cf]
             [vs.cljs.json :as json]))

@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/prog-h-pp-dashes
 source src/vs/core.vs
 span sha256:a3c8258593b8c2c46da29c41e1f83cf6018d96b97856c9697a8733e2379609b2 92
-module fn fn.wasm sha256:a6c8884cd660cd7b90a9bbefd5d131642efae9fd25bc3dbd8a749260f9c05242 485 kind=1
+module fn fn.wasm sha256:a4ffb6a9585d6b1e81c34514b9f92aec9a782b8b682307d8dcd5dc8eb4f09cbb 509 kind=1
 leaf fn 0 ""
 leaf fn 1 "-"
 leaf fn 2 "vs.core/rt-scat"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

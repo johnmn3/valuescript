@@ -3,3 +3,10 @@ vs-pos 1 relative
 b0+9 2 1 50 1 94
 b0+15 2 1 36 1 97
 b0+21 0 0 0 0 0
+== clo-090742ece40a819f
+vs-pos 1 relative
+b0+11 2 1 61 1 81 vs.core/prog-h-rand-double
+b0+120 2 1 58 1 93
+b0+167 2 1 82 1 92
+b0+173 2 1 58 1 93
+b0+177 0 0 0 0 0

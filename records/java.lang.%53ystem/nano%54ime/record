@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.System/nanoTime
+source src/java/lang/System.vs
+span sha256:6a050608abda97d19af894752f4576075fbdedb274370dc7b731d4cb0ba3b55c 33
+order 1000000
+module fn fn.wasm sha256:fa5b77caf50db9389a972fe8eabed845dff4225676e09a23cf56145d322a8d61 422 kind=1 arity=64
+leaf fn 0 "System/nanoTime"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

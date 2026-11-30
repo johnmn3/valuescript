@@ -2,33 +2,28 @@ vs-record 1
 name eve.core/conj
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:864715d67cff451af9cd184de2ebc9a2cc31a370212bb965d1f9059650d2c6ae 123
-module meta meta.wasm sha256:9cc5adad264ad763ad65844a0c19029003fd16284282c2ad3969563650f51c80 913 kind=0
-module value value.wasm sha256:9d1edf813c1b5fcb78e25cdb310af39b01b12676b6294be45eec261a067cc7a7 387 kind=2
-module meta.1 meta.1.wasm sha256:27837241a0bda592dcbe142d31cf65673e027efdaec770c2753a6f13ebe8af3c 597 kind=0
+module meta meta.wasm sha256:05a325ba3a2b916c2898938b08bbd65a375106304234c8b4f636f4ab5fee8955 793 kind=0
+module value value.wasm sha256:eb394de5550fb29a8f2a83aa5226a9f9a73b8507ceaa8b772446ef3d6a7c8530 465 kind=2
+module meta.1 meta.1.wasm sha256:cbaf0574c77f18ee67e8e7fe3bcee00eb9770d45270f45de6ce2c2566a2d6c06 675 kind=0
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:e09e92cd865b47b9b5bf31599f7028c0baba521163f8e86ae515bdf3c52092da 541 kind=1 arity=66
 leaf meta 0 "eve.core/conj"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "\x01vaeve.core/conj"
-leaf meta 3 "make-variadic-fn"
-leaf meta 4 "cons"
-leaf meta 5 "make-arity-fn"
-leaf meta 6 "vs.core/rt-var-of-fnv"
-leaf meta 7 "\x02:ns"
-leaf meta 8 "eve.core"
-leaf meta 9 "vs.core/rt-ns-of"
-leaf meta 10 "\x02:name"
-leaf meta 11 "\x01conj"
-leaf meta 12 "vs.core/rt-kvmap-own"
-leaf meta 13 "\x02:arglists"
-leaf meta 14 "\x01coll"
-leaf meta 15 "\x01x"
-leaf meta 16 "\x01&"
-leaf meta 17 "\x01xs"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01xs"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/conj"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/conj"
@@ -48,4 +43,4 @@ leaf fn.2 1 "lookup-value"
 leaf fn.2 2 "vs.core/rt-ptab-call2"
 inline eve.core/-conj
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

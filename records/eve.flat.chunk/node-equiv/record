@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/node-equiv
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:24cc6de0d603ca55ae7b7e54e0c34baf68ca631fcb6d145660e3af2d0a9bb3ed 488
-module meta meta.wasm sha256:c77a8243960259cb0a66665bcff15e8626434c66cea92d8de0443ad42508d95a 1114 kind=0
-module value value.wasm sha256:c9d7f4fc18515189d5419856e06ca8a7ff1a120607ecc8b61936622f466b2515 399 kind=2
-module meta.1 meta.1.wasm sha256:8d9a9b32704664dd45e51a16db695b88ae8c7a87a3877b71b94469edb6b986a7 624 kind=0
-module fn fn.wasm sha256:bce1fcc07f046c19a49c75879ff79ac4961995aac586e9587bc85043ec1b8293 2190 kind=1 arity=67
+module meta meta.wasm sha256:5d65f045c689fafd5152c0ff4fbe642cf4f2c432f304f1829387500cbe911b3b 1192 kind=0
+module value value.wasm sha256:0163e8dc57015c4a9b7244e33d6b283449ec2594011808e95de00138f72d09a5 477 kind=2
+module meta.1 meta.1.wasm sha256:56f73498893b947884f0d9d3ecaf2e2f344a7f5aa6c176cfe9740660a3da85fa 702 kind=0
+module fn fn.wasm sha256:4db5c3ec4f41c07c0b7dff5fd95f514a71482f7b749ee4f735601e43f4c92e5a 2386 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/node-equiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,5 +51,5 @@ leaf fn 4 "eve.flat.chunk/eve-digest"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "eve.flat.chunk/node-equiv-walk"
 leaf fn 7 "vs.core/num-long"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

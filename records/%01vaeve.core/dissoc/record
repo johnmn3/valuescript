@@ -1,8 +1,8 @@
 vs-record 1
 name vaeve.core/dissoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
-span sha256:f1cba6c1bcc643e5e5c61f364bd7c14abba9ff01f66dd73125440c6f5719bccc 374
-order 1004755
+span sha256:9d31d5f419024afc012a1c971c35d8da98ee2d03d7b850595e4f1c4642d72c3b 1413
+order 1000000
 module fn fn.wasm sha256:7d8416b6461240b6acc58b53389a2c7d9f678378398d685cc3c0fd943c194d5c 636 kind=1 arity=67
 leaf fn 0 "eve.core/-dissoc"
 leaf fn 1 "make-fn-value"
@@ -11,4 +11,4 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/rt-ptab-call2"
 leaf fn 5 "reduce"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

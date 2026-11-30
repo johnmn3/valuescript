@@ -1,0 +1,19 @@
+vs-record 1
+name clo-0b9ab432cba5732d
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:85dbef9eef7f0cb777df92ba0c5a0fceac5a92dc78a10c4640b6fde062b792c2 674
+module clo-0b9ab432cba5732d clo-0b9ab432cba5732d.wasm sha256:bfdd40705b29a14fb8151748dad78ccaf50d04021037d2036c0517c86ce8f314 849 kind=1 cid=clo-0b9ab432cba5732d capc=2 argc=1 arity=67
+leaf clo-0b9ab432cba5732d 0 "eve.deftype-proto.serialize/issued"
+leaf clo-0b9ab432cba5732d 1 "\x02:next"
+leaf clo-0b9ab432cba5732d 2 "get"
+leaf clo-0b9ab432cba5732d 3 "vs.core/num-inc"
+leaf clo-0b9ab432cba5732d 4 "assoc"
+leaf clo-0b9ab432cba5732d 5 "\x02:by-handle"
+leaf clo-0b9ab432cba5732d 6 "assoc-in"
+leaf clo-0b9ab432cba5732d 7 "\x02:by-ref"
+leaf clo-0b9ab432cba5732d 8 "conj"
+leaf clo-0b9ab432cba5732d 9 "lookup-value"
+leaf clo-0b9ab432cba5732d 10 "fnil"
+leaf clo-0b9ab432cba5732d 11 "update-in"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/sq-parts
 source src/vs/analyzer.vs
 span sha256:87852e8458b9fddd615889b9b7cc28d50c2a343918e58142ddde804419b3ae14 526
-module fn fn.wasm sha256:6e0afba5e6d4cea8eb359dd84fcac58163ce6262ba3e9a1e78116a2fc6448205 1864 kind=1
+module fn fn.wasm sha256:130cac057978f7b369a31ab0a361502c6bb4407791ee7d5ac68c6ed0a9c1f0d5 1888 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/sq-splice?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

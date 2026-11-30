@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-deftype-form
 source src/vs/analyzer.vs
 span sha256:26a190d14397d2aa22f9f50d135150d45a216501ddb6f486555c2619dfef5950 487
-module fn fn.wasm sha256:e41f88e1967d671bcc9809a077dd57db3c043e127a094bafd2481ed1d1735a26 1728 kind=1
+module fn fn.wasm sha256:1a7a32bfdc0cb8b13793b19ccaa74cd2cc6ccde68af0e7a6884fb1b761df9955 1800 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -19,4 +19,4 @@ inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/form-slice
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

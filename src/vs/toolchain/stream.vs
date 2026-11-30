@@ -7,7 +7,8 @@
      2  a closure table: count; each a cid (length, bytes) and two LEB128s.
    Records are numbered in stream order (k), and record k's module is `m<k>.wasm` beside the stream. Every per-record
    and per-leaf field is an int array: a generation's stream holds thousands of records (vs/toolchain/README.md,
-   \"Memory\")." {:vs/lang true}
+   \"Memory\"). A stream is taken as a binary (the core's value) or a byte string; a binary is read through ONE string
+   view (rt-bin-str, one copy: the core has no binary sub-range row yet), and :bytes is that view." {:vs/lang true}
   (:require [vs.toolchain.wasm :as wasm]))
 
 (defn- skip-leaves [b p n]
@@ -30,11 +31,12 @@
           :else -1)))
 
 (defn read-stream
-  "the bytes of a record stream -> {:bytes :records n :leaves n :form :kind :name-at :name-end :module-len (per record)
+  "the bytes of a record stream (a binary or a byte string) -> {:bytes (the view) :records n :leaves n :form :kind :name-at :name-end :module-len (per record)
    :leaf-from (record k's leaves are [(aget leaf-from k), (aget leaf-from (+ k 1))) :leaf-addr :leaf-at :leaf-end (per
    leaf)}, or {:bad-tag t :at p} at the first entry whose tag is none of 0, 1, 2"
-  [b]
-  (let [n (count b)
+  [x]
+  (let [b (if (binary? x) (vs.core/rt-bin-str x) x)
+        n (count b)
         counts (loop [p 0 nr 0 nl 0]
                  (if (>= p n)
                    [nr nl]
@@ -124,4 +126,4 @@
 (defn file-size
   "the byte count of the file at path, -1 when it cannot be read"
   [path]
-  (try (count (slurp path)) (catch Exception e -1)))
+  (try (count (slurp-bytes path)) (catch Exception e -1)))

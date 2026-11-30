@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/finish-mid
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:ebeb35db2ca764377165a9445ce2dd58724759b5145b6b0a4b58764920940870 166
-module meta meta.wasm sha256:d48a59e378d2d36c7d0bee9c78152c5df7627a6c728eb1e5f28055674c5f7774 819 kind=0
-module fn fn.wasm sha256:86dda78e4a1178d77a2eaa8a9fd4036cf1bb96f6b697e4e75c2dcbd5d8a85afb 1408 kind=1 arity=66
+module meta meta.wasm sha256:060752992f91a9284bd9a1b08698edd008731ee37af1ff2e665d8449cefe3fc1 897 kind=0
+module fn fn.wasm sha256:a2b9b7e08978ff3dbd96c140ac5b5b3842509d311a64797a121aa1442a84979a 1533 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/finish-mid"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 11 "eve.net.xxh3/P64-2"
 inline eve.net.u64/add
 inline eve.net.u64/from-int
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

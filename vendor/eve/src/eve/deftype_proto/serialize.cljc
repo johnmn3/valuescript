@@ -72,6 +72,39 @@
 ;; Typed array tag — stores a JS typed array as a flat byte blob.
 ;; Format: [0xEE][0xDB][0x1B][subtype:u8][byte-length:u32][raw bytes...] = 8 + N bytes
 (def ^:const FAST_TAG_TYPED_ARRAY 0x1B)
+;; Bytes tag — a run of bytes: the one binary scalar (doc/flat/FORMAT-V1.md §3's
+;; bytes node, with the magic in front). The same bytes in a slab block, an
+;; atom's value, a map key, the digest's input, a flat chunk (less the magic) and
+;; a file: a binary value moves between them by copy, never by re-encoding.
+;; Format: [0xEE][0xDB][0x28][len: unsigned LEB128 varint][raw bytes...]
+;; 0x1B subtype 1 (Uint8Array) written before this tag still reads, as bytes.
+(def ^:const FAST_TAG_BYTES 0x28)
+
+;; THE BINARY SLOT (eve.bin, doc/flat/BIN.md): a 0x28 scalar reads back as an eve binary — a view of its run where the
+;; reader holds it, never a copy — and an eve binary writes as the 0x28 scalar. eve.bin owns the type and loads ABOVE the
+;; codec and the flat reader (eve.deftype's macros load them), so they reach it here; eve.bin fills the slot at its load.
+;; {:bin? (fn [x]) :view-bytes (fn [host-bytes off n] → a binary viewing them) :scalar-bytes (fn [b] → [EE DB 28 …])
+;;  :run (fn [b] → [host-bytes off] of its run)}
+(defonce ^:private bin-impl (atom nil))
+
+(defn register-bin! [m] (reset! bin-impl m))
+
+(defn bin?
+  "x is an eve binary (false before eve.bin loads: no value is one then)."
+  [x]
+  (let [m @bin-impl] (and (some? m) (boolean ((:bin? m) x)))))
+
+(defn bin-view
+  "The eve binary of the n bytes at off of host byte array bs: a view, no copy."
+  [bs off n]
+  (let [m @bin-impl]
+    (when (nil? m)
+      (throw (ex-info "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin" {:type :eve/no-bin})))
+    ((:view-bytes m) bs off n)))
+
+(defn bin-scalar-bytes "Binary b's eve bytes [EE DB 28][len varint][run]." [b] ((:scalar-bytes @bin-impl) b))
+
+(defn bin-run "[host-bytes off] of binary b's run." [b] ((:run @bin-impl) b))
 
 ;; EveArray tag — SAB pointer to a live eve-array (zero-copy wrapper).
 ;; Format: [0xEE][0xDB][0x1C][block-offset:i32] = 7 bytes.
@@ -134,6 +167,12 @@
 ;; header type-id byte (0xED map, 0xEE set, 0x12 vec, 0x13 list, …) → (fn [sio header-off])
 ;; Byte 0 of a slab block header; the atom root is read through this registry.
 (defonce header-constructors (atom {}))
+
+;; jolt: header-constructors' entries for type-ids 0-255 mirrored in an array, written by the two registrations
+;; below (the only writers): get-header-constructor is an aget there, where the deref and a map get of an int key
+;; were ~31 ns of every root read (eve.atom/read-root-value, atom-$-get-map-1k, 2026-11-23 ET); the same answer.
+#?(:jolt (defonce header-ctor-array (object-array 256)))
+#?(:jolt (defn- mirror-header-ctor! [id f] (when (and (<= 0 id) (< id 256)) (aset header-ctor-array id f))))
 
 ;; header type-id byte → (fn [sio header-off]) that frees every block the root value owns
 (defonce header-disposers (atom {}))
@@ -302,7 +341,8 @@
    (swap! type-constructors assoc (int tag) ctor-fn))
   ([tag header-type-id ctor-fn]
    (swap! type-constructors assoc (int tag) ctor-fn)
-   (swap! header-constructors assoc (int header-type-id) ctor-fn)))
+   (swap! header-constructors assoc (int header-type-id) ctor-fn)
+   #?(:jolt (mirror-header-ctor! (int header-type-id) ctor-fn))))
 
 ;; eve-deftype type-id → {name-hash (fn [sio header-off])}. Types may share a
 ;; type-id (eve.deftype.registry); the 24-bit name hash in bytes 1-3 of the
@@ -395,12 +435,15 @@
 (defn type-refs
   "The reference fields of the eve-deftype with type-id and name hash, or nil when no such type is loaded here."
   [type-id name-hash]
-  (get-in @type-refs-registry [(int type-id) (int name-hash)]))
+  ;; two gets, not get-in: the tally asks this of every deftype block it holds or frees, and get-in built a key
+  ;; vector and reduced over it each time (3% of a ds build's transact samples, 2026-11-20 ET)
+  (some-> (get @type-refs-registry (int type-id)) (get (int name-hash))))
 
 (defn register-header-constructor!
   "Register a header constructor without touching the pointer-tag entry."
   [header-type-id ctor-fn]
-  (swap! header-constructors assoc (int header-type-id) ctor-fn))
+  (swap! header-constructors assoc (int header-type-id) ctor-fn)
+  #?(:jolt (mirror-header-ctor! (int header-type-id) ctor-fn)))
 
 (defn get-type-constructor
   "The constructor for a pointer tag, or nil."
@@ -410,7 +453,9 @@
 (defn get-header-constructor
   "The constructor for a header type-id byte, or nil."
   [type-id-byte]
-  (get @header-constructors (int type-id-byte)))
+  #?(:jolt (let [id (int type-id-byte)]
+             (if (and (<= 0 id) (< id 256)) (aget header-ctor-array id) (get @header-constructors id)))
+     :default (get @header-constructors (int type-id-byte))))
 
 (defn register-header-disposer!
   "Register (fn [sio header-off]) that frees every slab block a root value of

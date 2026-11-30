@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat-io/key-cmp
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:84f0ea63712177036e2c2127463a2cb5b2b90f46e9377999a24af36f87f9a5a3 689
-module meta meta.wasm sha256:b0d3cc3de0cad21de0b63c8afaff8c1be9b8a8d809f67b69cbaa23db845fb6c1 1065 kind=0
-module fn fn.wasm sha256:05335a76374ca0880fae61f3a51b4f4fe127a6462ef6c5c6ff618b192c09f048 7174 kind=1 arity=68
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:a2863e8bdbe3d501f1ee65f4f4f36771928dd5dd1bb711710633d7c4fdcd075a 524
+module meta meta.wasm sha256:b89e036246e1447e7c0756dff26510db8066facb767a457ced1fd5479e048c28 1039 kind=0
+module fn fn.wasm sha256:a5affef92347be948538f35a26485e32898165f7bd0a221aaefb2be7bf4a36b8 8664 kind=1 arity=68
 leaf meta 0 "eve.flat-io/key-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01key-cmp"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "-1 / 0 / 1: the string key stored as utf-8 at [off, off+n) of chunk c\x0a   against host string k, in eve's key-byte order \xe2\x80\x94 the order of\x0a   eve.codec/encode-key's bytes: a string below 256 utf-8 bytes is\x0a   [0x05][len][bytes], from 256 [0x06][len u32 LE][bytes]; so the length\x0a   class, then the length bytes, then the bytes."
+leaf meta 9 "-1 / 0 / 1: the string key stored as utf-8 at [off, off+n) of chunk c against host string k, in eve's key-byte\x0a   order (eve.codec/encode-key: below 256 utf-8 bytes [0x05][len][bytes], from 256 [0x06][len u32 LE][bytes])."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01c"
 leaf meta 12 "\x01off"
@@ -41,16 +41,19 @@ leaf fn 14 "vs.core/rt-acc-set"
 leaf fn 15 "aset"
 leaf fn 16 "vs.core/num-inc"
 leaf fn 17 "alength"
-leaf fn 18 "vs.core/num-long"
+leaf fn 18 "vs.core/num-gt"
 leaf fn 19 "=="
 leaf fn 20 "vs.core/num-mul"
-leaf fn 21 "vs.core/num-int"
-leaf fn 22 "aget"
-leaf fn 23 "vs.core/num-ulong"
-leaf fn 24 "eve.flat-io/hb"
-leaf fn 25 "vs.core/num-gt"
+leaf fn 21 "vs.core/num-bnot"
+leaf fn 22 "identity"
+leaf fn 23 "vs.core/num-zero?"
+leaf fn 24 "vs.core/rt-scope-open-mark"
+leaf fn 25 "binary-ubyte"
+leaf fn 26 "binary?"
+leaf fn 27 "vs.core/num-double"
+leaf fn 28 "aget"
 inline eve.encoding/utf8-bytes
 inline eve.flat-io/bytes-cmp
 inline eve.flat-io/len-cmp
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,12 +2,7 @@ vs-record 1
 name clo-c93493d1eae1b7b7
 source src/clojure/lang/SeqIterator.vs
 span sha256:aaa4b5e78c192bb18bac9303aee002e10703ef8e26316150fc4536ab4cb709bc 968
-order 1000573
 module clo-c93493d1eae1b7b7 clo-c93493d1eae1b7b7.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
-module clo-c93493d1eae1b7b7.1 clo-c93493d1eae1b7b7.1.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
-module clo-c93493d1eae1b7b7.2 clo-c93493d1eae1b7b7.2.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
-module clo-c93493d1eae1b7b7.3 clo-c93493d1eae1b7b7.3.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
-module clo-c93493d1eae1b7b7.4 clo-c93493d1eae1b7b7.4.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
 leaf clo-c93493d1eae1b7b7 0 "\x02:rest"
 leaf clo-c93493d1eae1b7b7 1 "seq"
 leaf clo-c93493d1eae1b7b7 2 "atom"
@@ -15,33 +10,5 @@ leaf clo-c93493d1eae1b7b7 3 "vs.core/rt-kvmap-own"
 leaf clo-c93493d1eae1b7b7 4 "\x02:vs-type"
 leaf clo-c93493d1eae1b7b7 5 "clojure.lang.SeqIterator"
 leaf clo-c93493d1eae1b7b7 6 "assoc"
-leaf clo-c93493d1eae1b7b7.1 0 "\x02:rest"
-leaf clo-c93493d1eae1b7b7.1 1 "seq"
-leaf clo-c93493d1eae1b7b7.1 2 "atom"
-leaf clo-c93493d1eae1b7b7.1 3 "vs.core/rt-kvmap-own"
-leaf clo-c93493d1eae1b7b7.1 4 "\x02:vs-type"
-leaf clo-c93493d1eae1b7b7.1 5 "clojure.lang.SeqIterator"
-leaf clo-c93493d1eae1b7b7.1 6 "assoc"
-leaf clo-c93493d1eae1b7b7.2 0 "\x02:rest"
-leaf clo-c93493d1eae1b7b7.2 1 "seq"
-leaf clo-c93493d1eae1b7b7.2 2 "atom"
-leaf clo-c93493d1eae1b7b7.2 3 "vs.core/rt-kvmap-own"
-leaf clo-c93493d1eae1b7b7.2 4 "\x02:vs-type"
-leaf clo-c93493d1eae1b7b7.2 5 "clojure.lang.SeqIterator"
-leaf clo-c93493d1eae1b7b7.2 6 "assoc"
-leaf clo-c93493d1eae1b7b7.3 0 "\x02:rest"
-leaf clo-c93493d1eae1b7b7.3 1 "seq"
-leaf clo-c93493d1eae1b7b7.3 2 "atom"
-leaf clo-c93493d1eae1b7b7.3 3 "vs.core/rt-kvmap-own"
-leaf clo-c93493d1eae1b7b7.3 4 "\x02:vs-type"
-leaf clo-c93493d1eae1b7b7.3 5 "clojure.lang.SeqIterator"
-leaf clo-c93493d1eae1b7b7.3 6 "assoc"
-leaf clo-c93493d1eae1b7b7.4 0 "\x02:rest"
-leaf clo-c93493d1eae1b7b7.4 1 "seq"
-leaf clo-c93493d1eae1b7b7.4 2 "atom"
-leaf clo-c93493d1eae1b7b7.4 3 "vs.core/rt-kvmap-own"
-leaf clo-c93493d1eae1b7b7.4 4 "\x02:vs-type"
-leaf clo-c93493d1eae1b7b7.4 5 "clojure.lang.SeqIterator"
-leaf clo-c93493d1eae1b7b7.4 6 "assoc"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

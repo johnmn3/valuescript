@@ -88,7 +88,7 @@ public final class ModC {
     private final List<TableImport> timports = new ArrayList<>();
     private final List<TagImport> tagimports = new ArrayList<>();
     private final List<Import> allImports = new ArrayList<>();
-    private MemoryLimits importedMemory;
+    private final List<MemoryImport> mimports = new ArrayList<>();
 
     // a signature's code: the same function as vsmod.h's vs_sigcode, so call_indirect compares one word
     static long sigcode(String s) {
@@ -151,6 +151,7 @@ public final class ModC {
     }
     int ntags() { return tagimports.size() + (m.tagSection().isPresent() ? m.tagSection().get().tagCount() : 0); }
     int ntables() { return timports.size() + m.tableSection().tableCount(); }
+    int nmemories() { return mimports.size() + (m.memorySection().isPresent() ? m.memorySection().get().memoryCount() : 0); }
 
     ModC(WasmModule m) {
         this.m = m;
@@ -160,7 +161,7 @@ public final class ModC {
             if (im.importType() == ExternalType.FUNCTION) {
                 fimports.add((FunctionImport) im);
             } else if (im.importType() == ExternalType.MEMORY) {
-                importedMemory = ((MemoryImport) im).limits();
+                mimports.add((MemoryImport) im);
             } else if (im.importType() == ExternalType.GLOBAL) {
                 gimports.add((GlobalImport) im);
             } else if (im.importType() == ExternalType.TABLE) {
@@ -638,9 +639,15 @@ public final class ModC {
         for (int s = 0; s < segs.length; s++) {
             if (segs[s] instanceof ActiveDataSegment) {
                 ActiveDataSegment a = (ActiveDataSegment) segs[s];
-                out.append("  { uint64_t o = (uint32_t) ").append(constExpr(a.offsetInstructions(), 'i'))
-                        .append("; VS_BCHECK(I, o, ").append(a.data().length).append("); memcpy(I->mem + o, ")
-                        .append(dname(s)).append(", ").append(a.data().length).append("); I->dropped[").append(s)
+                int mem = (int) a.index();
+                out.append("  { uint64_t o = (uint32_t) ").append(constExpr(a.offsetInstructions(), 'i'));
+                if (mem == 0) {
+                    out.append("; VS_BCHECK(I, o, ").append(a.data().length).append("); memcpy(I->mem + o, ");
+                } else {
+                    out.append("; vs_memory *const m_ = I->memories[").append(mem).append("]; VS_BCHECK_M(I, m_, o, ")
+                            .append(a.data().length).append("); memcpy(m_->base + o, ");
+                }
+                out.append(dname(s)).append(", ").append(a.data().length).append("); I->dropped[").append(s)
                         .append("] = 1; }\n");
             } else if (!(segs[s] instanceof PassiveDataSegment)) {
                 throw new Unsupported("data segment kind " + segs[s].getClass().getSimpleName());
@@ -716,19 +723,23 @@ public final class ModC {
         for (int t = 0; t < ntags(); t++) tagn.append(m.typeSection().getType(tagTypeIdx(t)).params().size()).append("u, ");
         out.append("static const uint32_t TMIN[] = {").append(tmin).append("0}, TMAX[] = {").append(tmax)
                 .append("0}, TAGN[] = {").append(tagn).append("0};\n");
-        int hasMem = 0, memImported = importedMemory != null ? 1 : 0;
+        int nmem = nmemories(), nmi = mimports.size();
+        int hasMem = nmem > 0 ? 1 : 0, memImported = nmi > 0 ? 1 : 0;
         long memInit = 0, memMax = 65536;
         int shared = 0;
-        MemoryLimits lim = importedMemory;
-        if (lim == null && m.memorySection().isPresent() && m.memorySection().get().memoryCount() > 0) {
-            lim = m.memorySection().get().getMemory(0).limits();
+        StringBuilder minit = new StringBuilder(), mmax = new StringBuilder(), mshared = new StringBuilder();
+        for (int k = 0; k < nmem; k++) {
+            MemoryLimits ml = k < nmi ? mimports.get(k).limits() : m.memorySection().get().getMemory(k - nmi).limits();
+            long ini = ml.initialPages();
+            long mx = Math.min(ml.maximumPages(), 65536L);
+            int sh = ml.shared() ? 1 : 0;
+            if (k == 0) { memInit = ini; memMax = mx; shared = sh; }
+            minit.append(ini).append("u, ");
+            mmax.append(mx).append("u, ");
+            mshared.append(sh).append(", ");
         }
-        if (lim != null) {
-            hasMem = 1;
-            memInit = lim.initialPages();
-            memMax = lim.maximumPages();
-            shared = lim.shared() ? 1 : 0;
-        }
+        out.append("static const uint32_t MINIT[] = {").append(minit).append("0}, MMAX[] = {").append(mmax)
+                .append("0};\nstatic const int MSHARED[] = {").append(mshared).append("0};\n");
         out.append("static const vsmod_desc DESC = {VSMOD_ABI, ").append(allImports.size()).append(", IMPORTS, ")
                 .append(nexp).append(", EXPORTS, ").append(nfi).append(", ").append(nfi + nfd).append(", FUNCS, FSIGS, ")
                 .append(ngi()).append(", ").append(ngi() + ng).append(", GSIGS, ").append(timports.size()).append(", ")
@@ -736,7 +747,7 @@ public final class ModC {
                 .append(", TAGN, ").append(hasMem).append(", ").append(memImported).append(", ").append(memInit)
                 .append("u, ").append(memMax).append("u, ").append(shared).append(", ").append(segs.length)
                 .append(", vsmod_init, ").append(start).append(", ").append(m.elementSection().elementCount())
-                .append("u};\n");
+                .append("u, ").append(nmi).append("u, ").append(nmem).append("u, MINIT, MMAX, MSHARED};\n");
         out.append("__attribute__((visibility(\"default\"))) const vsmod_desc *vsmod_describe(void) { return &DESC; }\n");
         return out.toString();
     }
@@ -1296,32 +1307,63 @@ public final class ModC {
                 case I64_CONST: line(push('l') + " = " + lit('l', in.operand(0)) + ";"); return;
                 case F32_CONST: line(push('f') + " = " + lit('f', in.operand(0)) + ";"); return;
                 case F64_CONST: line(push('d') + " = " + lit('d', in.operand(0)) + ";"); return;
-                case MEMORY_SIZE: line(push('i') + " = (int32_t) I->memory->pages;"); return;
-                case MEMORY_GROW: line(top(0) + " = vs_memory_grow(I, (uint32_t) " + top(0) + ");"); return;
+                case MEMORY_SIZE: {
+                    int mem = in.operandCount() > 0 ? (int) in.operand(0) : 0;
+                    line(push('i') + " = (int32_t) " + (mem == 0 ? "I->memory->pages" : "I->memories[" + mem + "]->pages") + ";");
+                    return;
+                }
+                case MEMORY_GROW: {
+                    int mem = in.operandCount() > 0 ? (int) in.operand(0) : 0;
+                    line(top(0) + " = " + (mem == 0 ? "vs_memory_grow(I, (uint32_t) " + top(0) + ")" : "vs_memory_grow_idx(I, " + mem + "u, (uint32_t) " + top(0) + ")") + ";");
+                    return;
+                }
                 case MEMORY_FILL: {
+                    int mem = in.operandCount() > 0 ? (int) in.operand(0) : 0;
                     String n = top(0), v = top(1), d = top(2);
                     pop(); pop(); pop();
-                    line("VS_BCHECK(I, (uint32_t) " + d + ", (uint32_t) " + n + "); memset(I->mem + (uint32_t) " + d
-                            + ", (int) " + v + ", (uint32_t) " + n + ");");
+                    if (mem == 0) {
+                        line("VS_BCHECK(I, (uint32_t) " + d + ", (uint32_t) " + n + "); memset(I->mem + (uint32_t) " + d
+                                + ", (int) " + v + ", (uint32_t) " + n + ");");
+                    } else {
+                        line("{ vs_memory *const m_ = I->memories[" + mem + "]; VS_BCHECK_M(I, m_, (uint32_t) " + d + ", (uint32_t) " + n + "); memset(m_->base + (uint32_t) " + d
+                                + ", (int) " + v + ", (uint32_t) " + n + "); }");
+                    }
                     return;
                 }
                 case MEMORY_COPY: {
+                    int dmem = in.operandCount() > 0 ? (int) in.operand(0) : 0;
+                    int smem = in.operandCount() > 1 ? (int) in.operand(1) : 0;
                     String n = top(0), s = top(1), d = top(2);
                     pop(); pop(); pop();
-                    line("VS_BCHECK(I, (uint32_t) " + s + ", (uint32_t) " + n + "); VS_BCHECK(I, (uint32_t) " + d
-                            + ", (uint32_t) " + n + "); memmove(I->mem + (uint32_t) " + d + ", I->mem + (uint32_t) "
-                            + s + ", (uint32_t) " + n + ");");
+                    if (dmem == 0 && smem == 0) {
+                        line("VS_BCHECK(I, (uint32_t) " + s + ", (uint32_t) " + n + "); VS_BCHECK(I, (uint32_t) " + d
+                                + ", (uint32_t) " + n + "); memmove(I->mem + (uint32_t) " + d + ", I->mem + (uint32_t) "
+                                + s + ", (uint32_t) " + n + ");");
+                    } else {
+                        line("{ vs_memory *const dm_ = I->memories[" + dmem + "], *const sm_ = I->memories[" + smem + "]; "
+                                + "VS_BCHECK_M(I, sm_, (uint32_t) " + s + ", (uint32_t) " + n + "); VS_BCHECK_M(I, dm_, (uint32_t) " + d
+                                + ", (uint32_t) " + n + "); memmove(dm_->base + (uint32_t) " + d + ", sm_->base + (uint32_t) "
+                                + s + ", (uint32_t) " + n + "); }");
+                    }
                     return;
                 }
                 case MEMORY_INIT: {
                     int seg = (int) in.operand(0);
+                    int mem = in.operandCount() > 1 ? (int) in.operand(1) : 0;
                     String n = top(0), s = top(1), d = top(2);
                     pop(); pop(); pop();
                     int len = m.dataSection().getDataSegment(seg).data().length;
-                    line("{ uint32_t sl = I->dropped[" + dropIdx(seg) + "] ? 0u : " + len + "u; if ((uint64_t)(uint32_t) " + s
-                            + " + (uint32_t) " + n + " > sl) vs_trap(I, \"out of bounds memory access\"); VS_BCHECK(I, "
-                            + "(uint32_t) " + d + ", (uint32_t) " + n + "); memcpy(I->mem + (uint32_t) " + d
-                            + ", " + dname(seg) + " + (uint32_t) " + s + ", (uint32_t) " + n + "); }");
+                    if (mem == 0) {
+                        line("{ uint32_t sl = I->dropped[" + dropIdx(seg) + "] ? 0u : " + len + "u; if ((uint64_t)(uint32_t) " + s
+                                + " + (uint32_t) " + n + " > sl) vs_trap(I, \"out of bounds memory access\"); VS_BCHECK(I, "
+                                + "(uint32_t) " + d + ", (uint32_t) " + n + "); memcpy(I->mem + (uint32_t) " + d
+                                + ", " + dname(seg) + " + (uint32_t) " + s + ", (uint32_t) " + n + "); }");
+                    } else {
+                        line("{ vs_memory *const m_ = I->memories[" + mem + "]; uint32_t sl = I->dropped[" + dropIdx(seg) + "] ? 0u : " + len + "u; if ((uint64_t)(uint32_t) " + s
+                                + " + (uint32_t) " + n + " > sl) vs_trap(I, \"out of bounds memory access\"); VS_BCHECK_M(I, m_, "
+                                + "(uint32_t) " + d + ", (uint32_t) " + n + "); memcpy(m_->base + (uint32_t) " + d
+                                + ", " + dname(seg) + " + (uint32_t) " + s + ", (uint32_t) " + n + "); }");
+                    }
                     return;
                 }
                 case DATA_DROP:
@@ -1440,7 +1482,9 @@ public final class ModC {
             }
             String a = top(0);
             pop();
-            line(push(k) + " = " + fn + "(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u);");
+            int mem = in.operandCount() > 2 ? (int) in.operand(2) : 0;
+            if (mem == 0) line(push(k) + " = " + fn + "(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u);");
+            else line(push(k) + " = " + fn.replace("ld_", "ldm_") + "(I, I->memories[" + mem + "], (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u);");
             return true;
         }
 
@@ -1448,23 +1492,25 @@ public final class ModC {
         // consistent __atomic builtins on the guest's memory, aligned or trapping; narrow results zero-extended
         boolean atomic(OpCode op, AnnotatedInstruction in) {
             String n = op.name();
+            int mem = in.operandCount() > 2 ? (int) in.operand(2) : 0;
+            java.util.function.BiFunction<String, String, String> ea = (addr, wid) -> mem == 0
+                    ? "aea(I, (uint32_t) " + addr + ", " + Long.toUnsignedString(in.operand(1)) + "u, " + wid + ")"
+                    : "aeam(I, I->memories[" + mem + "], (uint32_t) " + addr + ", " + Long.toUnsignedString(in.operand(1)) + "u, " + wid + ")";
             if (n.equals("MEM_ATOMIC_WAIT32") || n.equals("MEM_ATOMIC_WAIT64")) {
                 boolean w64 = n.endsWith("64");
                 String to = top(0), exp = top(1), a = top(2);
                 pop();
                 pop();
                 pop();
-                line(push('i') + " = vs_atomic_wait" + (w64 ? "64" : "32") + "(I, aea(I, (uint32_t) " + a + ", "
-                        + Long.toUnsignedString(in.operand(1)) + "u, " + (w64 ? 8 : 4) + "), (" + (w64 ? "uint64_t" : "uint32_t")
-                        + ") " + exp + ", (int64_t) " + to + ");");
+                line(push('i') + " = vs_atomic_wait" + (w64 ? "64" : "32") + "(I, " + ea.apply(a, w64 ? "8" : "4")
+                        + ", (" + (w64 ? "uint64_t" : "uint32_t") + ") " + exp + ", (int64_t) " + to + ");");
                 return true;
             }
             if (n.equals("MEM_ATOMIC_NOTIFY")) {
                 String c = top(0), a = top(1);
                 pop();
                 pop();
-                line(push('i') + " = vs_atomic_notify(I, aea(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1))
-                        + "u, 4), (uint32_t) " + c + ");");
+                line(push('i') + " = vs_atomic_notify(I, " + ea.apply(a, "4") + ", (uint32_t) " + c + ");");
                 return true;
             }
             java.util.regex.Matcher mm = java.util.regex.Pattern
@@ -1475,21 +1521,19 @@ public final class ModC {
             String ut = w == 1 ? "uint8_t" : w == 2 ? "uint16_t" : w == 4 ? "uint32_t" : "uint64_t";
             char rk = wide ? 'l' : 'i';
             String res = wide ? "(int64_t) (uint64_t) " : "(int32_t) (uint32_t) ";
-            String off = Long.toUnsignedString(in.operand(1)) + "u";
+            String ws = Integer.toString(w);
             switch (mm.group(2)) {
                 case "LOAD": {
                     String a = top(0);
                     pop();
-                    line(push(rk) + " = " + res + "__atomic_load_n((" + ut + " *) aea(I, (uint32_t) " + a + ", " + off + ", " + w
-                            + "), __ATOMIC_SEQ_CST);");
+                    line(push(rk) + " = " + res + "__atomic_load_n((" + ut + " *) " + ea.apply(a, ws) + ", __ATOMIC_SEQ_CST);");
                     return true;
                 }
                 case "STORE": {
                     String v = top(0), a = top(1);
                     pop();
                     pop();
-                    line("__atomic_store_n((" + ut + " *) aea(I, (uint32_t) " + a + ", " + off + ", " + w + "), (" + ut + ") " + v
-                            + ", __ATOMIC_SEQ_CST);");
+                    line("__atomic_store_n((" + ut + " *) " + ea.apply(a, ws) + ", (" + ut + ") " + v + ", __ATOMIC_SEQ_CST);");
                     return true;
                 }
                 default: {
@@ -1500,17 +1544,15 @@ public final class ModC {
                         pop();
                         pop();
                         String dst = push(rk);
-                        line("{ " + ut + " ex = (" + ut + ") " + exp + "; __atomic_compare_exchange_n((" + ut + " *) aea(I, (uint32_t) "
-                                + a + ", " + off + ", " + w + "), &ex, (" + ut + ") " + repl
-                                + ", 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); " + dst + " = " + res + "ex; }");
+                        line("{ " + ut + " ex = (" + ut + ") " + exp + "; __atomic_compare_exchange_n((" + ut + " *) " + ea.apply(a, ws)
+                                + ", &ex, (" + ut + ") " + repl + ", 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); " + dst + " = " + res + "ex; }");
                         return true;
                     }
                     String fn = rmw.equals("XCHG") ? "__atomic_exchange_n" : "__atomic_fetch_" + rmw.toLowerCase();
                     String v = top(0), a = top(1);
                     pop();
                     pop();
-                    line(push(rk) + " = " + res + fn + "((" + ut + " *) aea(I, (uint32_t) " + a + ", " + off + ", " + w + "), ("
-                            + ut + ") " + v + ", __ATOMIC_SEQ_CST);");
+                    line(push(rk) + " = " + res + fn + "((" + ut + " *) " + ea.apply(a, ws) + ", (" + ut + ") " + v + ", __ATOMIC_SEQ_CST);");
                     return true;
                 }
             }
@@ -1533,7 +1575,9 @@ public final class ModC {
             String v = top(0), a = top(1);
             pop();
             pop();
-            line(fn + "(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u, " + v + ");");
+            int mem = in.operandCount() > 2 ? (int) in.operand(2) : 0;
+            if (mem == 0) line(fn + "(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u, " + v + ");");
+            else line(fn.replace("st_", "stm_") + "(I, I->memories[" + mem + "], (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u, " + v + ");");
             return true;
         }
 
@@ -1697,6 +1741,8 @@ public final class ModC {
             "#define VS_NOTAIL __asm__ __volatile__(\"\")",
             "static inline void *aea(vs_inst *I, uint32_t a, uint32_t off, uint32_t w) { uint64_t e = (uint64_t) a + off; "
                     + "VS_BCHECK(I, e, w); if (e & (w - 1)) vs_trap(I, \"unaligned atomic\"); return I->mem + e; }",
+            "static inline void *aeam(vs_inst *I, vs_memory *m, uint32_t a, uint32_t off, uint32_t w) { uint64_t e = (uint64_t) a + off; "
+                    + "VS_BCHECK_M(I, m, e, w); if (e & (w - 1)) vs_trap(I, \"unaligned atomic\"); return m->base + e; }",
             "static inline float f32_bits(uint32_t b) { float f; memcpy(&f, &b, 4); return f; }",
             "static inline double f64_bits(uint64_t b) { double d; memcpy(&d, &b, 8); return d; }",
             "static inline uint32_t f32_to_bits(float f) { uint32_t b; memcpy(&b, &f, 4); return b; }",
@@ -1720,11 +1766,26 @@ public final class ModC {
             "LDF(ld_i64_8s, int8_t, uint8_t, 1, int64_t) LDF(ld_i64_8u, uint8_t, uint8_t, 1, int64_t)",
             "LDF(ld_i64_16s, int16_t, uint16_t, 2, int64_t) LDF(ld_i64_16u, uint16_t, uint16_t, 2, int64_t)",
             "LDF(ld_i64_32s, int32_t, uint32_t, 4, int64_t) LDF(ld_i64_32u, uint32_t, uint32_t, 4, int64_t)",
+            "#define LDMF(name, T, U, W, CAST) static inline CAST name(vs_inst *I, vs_memory *m, uint32_t a, uint32_t off) { "
+                    + "uint64_t e = (uint64_t) a + off; VS_CHECK_M(I, m, e, W); U u; memcpy(&u, m->base + e, W); VS_FORCE_READ(u); "
+                    + "T v; memcpy(&v, &u, W); return (CAST) v; }",
+            "LDMF(ldm_i32, int32_t, uint32_t, 4, int32_t) LDMF(ldm_i64, int64_t, uint64_t, 8, int64_t)",
+            "LDMF(ldm_f32, float, uint32_t, 4, float) LDMF(ldm_f64, double, uint64_t, 8, double)",
+            "LDMF(ldm_i32_8s, int8_t, uint8_t, 1, int32_t) LDMF(ldm_i32_8u, uint8_t, uint8_t, 1, int32_t)",
+            "LDMF(ldm_i32_16s, int16_t, uint16_t, 2, int32_t) LDMF(ldm_i32_16u, uint16_t, uint16_t, 2, int32_t)",
+            "LDMF(ldm_i64_8s, int8_t, uint8_t, 1, int64_t) LDMF(ldm_i64_8u, uint8_t, uint8_t, 1, int64_t)",
+            "LDMF(ldm_i64_16s, int16_t, uint16_t, 2, int64_t) LDMF(ldm_i64_16u, uint16_t, uint16_t, 2, int64_t)",
+            "LDMF(ldm_i64_32s, int32_t, uint32_t, 4, int64_t) LDMF(ldm_i64_32u, uint32_t, uint32_t, 4, int64_t)",
             "#define STF(name, T, W, ARG) static inline void name(vs_inst *I, uint32_t a, uint32_t off, ARG x) { "
                     + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); T v = (T) x; memcpy(I->mem + e, &v, W); }",
             "STF(st_i32, int32_t, 4, int32_t) STF(st_i64, int64_t, 8, int64_t) STF(st_f32, float, 4, float)",
             "STF(st_f64, double, 8, double) STF(st_i32_8, uint8_t, 1, int32_t) STF(st_i32_16, uint16_t, 2, int32_t)",
             "STF(st_i64_8, uint8_t, 1, int64_t) STF(st_i64_16, uint16_t, 2, int64_t) STF(st_i64_32, uint32_t, 4, int64_t)",
+            "#define STMF(name, T, W, ARG) static inline void name(vs_inst *I, vs_memory *m, uint32_t a, uint32_t off, ARG x) { "
+                    + "uint64_t e = (uint64_t) a + off; VS_CHECK_M(I, m, e, W); T v = (T) x; memcpy(m->base + e, &v, W); }",
+            "STMF(stm_i32, int32_t, 4, int32_t) STMF(stm_i64, int64_t, 8, int64_t) STMF(stm_f32, float, 4, float)",
+            "STMF(stm_f64, double, 8, double) STMF(stm_i32_8, uint8_t, 1, int32_t) STMF(stm_i32_16, uint16_t, 2, int32_t)",
+            "STMF(stm_i64_8, uint8_t, 1, int64_t) STMF(stm_i64_16, uint16_t, 2, int64_t) STMF(stm_i64_32, uint32_t, 4, int64_t)",
             "static inline int32_t gget_i(const uint64_t *p) { int32_t v; memcpy(&v, p, 4); return v; }",
             "static inline int64_t gget_l(const uint64_t *p) { int64_t v; memcpy(&v, p, 8); return v; }",
             "static inline float gget_f(const uint64_t *p) { float v; memcpy(&v, p, 4); return v; }",

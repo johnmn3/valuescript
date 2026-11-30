@@ -1,0 +1,32 @@
+vs-record 1
+name eve.thread.task/data?
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:58534bc9109495db2335c491b4e3294aa2cd7802fe576bdac112a36eccdc4807 295
+module meta meta.wasm sha256:36384aa09e1dc5411b4c6aa761caa64da59f4f297a8abdf2e329fcc7e0387a2e 945 kind=0
+module fn fn.wasm sha256:56874c8f7a608b5a3c8fe598218cecd0408ad2b133893f90961b5525b5114a32 906 kind=1 arity=65
+leaf meta 0 "eve.thread.task/data?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01data?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "May x cross a heap, by eve.thread's own check: no fn anywhere in it (the adapter refuses any other host object at\x0a   the send)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "fn?"
+leaf fn 1 "map?"
+leaf fn 2 "clo-0abf30bbb4309cd7"
+leaf fn 3 "every?"
+leaf fn 4 "coll?"
+leaf fn 5 "eve.thread.task/data?"
+leaf fn 6 "make-fn-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

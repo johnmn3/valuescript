@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/version
 source vendor/eve/src/eve/atom.cljc
 span sha256:86bfe0bbce1d2784030fa8692ca78791c04f39711d68f781368f938b08ddce85 623
-module meta meta.wasm sha256:7afc77dcd531f11b26bfd532d830d7c5b648ae8f67933bffa7539d9e02c599e1 1085 kind=0
-module fn fn.wasm sha256:cec8610287b34a86f3fe68d268cca22e09f669aa5b16debd8293154e5ab49874 1058 kind=1 arity=65
+module meta meta.wasm sha256:5ab9e299303d672b2eb7f51b4891543fbc66263c03fd53f10a227b90dce00048 1163 kind=0
+module fn fn.wasm sha256:df856e304775cc6e439f69cd6eef599a6a7116313ff95b535cf0246575933662 1156 kind=1 arity=65
 leaf meta 0 "eve.atom/version"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ inline eve.atom/atom-domain-state
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-load-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/seq-of-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6d8c1db9b293823590d772d44172200607b55ef7218e1780aaa661dca630bae5 488
-module meta meta.wasm sha256:da6a5039a18f8c09e774d09619bf4fb9112d31b075f0c707e4ff7c1e904eb137 1251 kind=0
-module fn fn.wasm sha256:f8fbb063ed455cf0b84935a0c02a5c7ea6ae77b294e638672ed7ed72cf80f46b 4033 kind=1 arity=66
+module meta meta.wasm sha256:3486b644265066d3d323bc83a0ba27ae9b0f93383df7f133e354373428cc4b4b 1329 kind=0
+module fn fn.wasm sha256:4c2ab3a260bff83015004a4390bb8d1d40c3eff50fe878a6a65090476a1bd17b 767 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/seq-of-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,42 +28,10 @@ leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "identity"
 leaf fn 1 "vs.core/num-long"
-leaf fn 2 "\x02:vs-lay--1363630886"
-leaf fn 3 "vs.core/rt-slot-ref"
-leaf fn 4 "\x02:b"
-leaf fn 5 "vs.core/rt-field"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-int"
-leaf fn 8 "aget"
-leaf fn 9 "vs.core/num-ulong"
-leaf fn 10 "=="
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "eve.flat-io/varint"
-leaf fn 13 "nth"
-leaf fn 14 "\x02:wide?"
-leaf fn 15 "eve.flat.chunk/parse-column"
-leaf fn 16 "\x02:n"
-leaf fn 17 "get"
-leaf fn 18 "first"
-leaf fn 19 "\x02:plans"
-leaf fn 20 "deref"
-leaf fn 21 "eve.flat.chunk/batch-parts*"
-leaf fn 22 "vs.core/rt-win-open"
-leaf fn 23 "vs.core/rt-win-q1"
-leaf fn 24 "vs.core/rt-win-q2"
-leaf fn 25 "assoc"
-leaf fn 26 "lookup-value"
-leaf fn 27 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 28 "flat chunk: not a sequential node"
-leaf fn 29 "\x02:tag"
-leaf fn 30 "\x02:offset"
-leaf fn 31 "vs.core/rt-kvmap-own"
-leaf fn 32 "ex-info"
-leaf fn 33 "throw-error"
-leaf fn 34 "clo-c0788f9dd00c9da0"
-leaf fn 35 "range"
-leaf fn 36 "map"
-leaf fn 37 "seq"
-inline eve.flat.chunk/elem-count
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 2 "eve.flat.chunk/elem-count"
+leaf fn 3 "clo-c0788f9dd00c9da0"
+leaf fn 4 "range"
+leaf fn 5 "map"
+leaf fn 6 "seq"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

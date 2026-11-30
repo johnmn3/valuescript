@@ -1,0 +1,28 @@
+vs-record 1
+name eve.thread.pool/unchunked-map
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:9659afa4266ebe3bc377fdc39675a6f2e884723624894bb299b835574e0fa0ef 297
+module meta meta.wasm sha256:a354f42ffdf17ce51c3c8242242337e337972933a19aad86da9959ca5c2247a4 1030 kind=0
+module fn fn.wasm sha256:4dc3627c88a6755e861c62b15e9b80572b192da5d3d2de9cab9f8a9390d91193 598 kind=1 arity=66
+leaf meta 0 "eve.thread.pool/unchunked-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unchunked-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "(map f s), realized one element at a time whatever s's chunking (the host's chunk size is 32 on the JVM and 64 on\x0a   the BEAM: a chunked map would submit that many ahead, P\xc2\xa72.1)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01s"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-4b27a30113fd1bce"
+leaf fn 1 "lazy-seq*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

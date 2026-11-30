@@ -1,0 +1,28 @@
+vs-record 1
+name eve.thread.descriptor/legal?
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:5d8ba5b00bbb8fcfed6093db0de334c3b92e3b0fe630ca37f7fa2b6b7329e0b0 116
+module meta meta.wasm sha256:ce2489098baf7d0fadb9902b7fcd5e6a2d81fc614867e08b53784366e45824c0 855 kind=0
+module fn fn.wasm sha256:30de670831831313d8136cf7bc93eaf6568870ed7b95080717adfcc16b78a194 536 kind=1 arity=66
+leaf meta 0 "eve.thread.descriptor/legal?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.descriptor"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01legal?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "May a descriptor move from state from to state to?"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01from"
+leaf meta 12 "\x01to"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.descriptor/transitions"
+leaf fn 1 "lookup-value"
+leaf fn 2 "contains?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

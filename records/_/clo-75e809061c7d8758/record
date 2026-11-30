@@ -1,0 +1,12 @@
+vs-record 1
+name clo-75e809061c7d8758
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:efe784de9a57b823ea27447fb12769f3b2deacb2df5b15983b80bd4a488565f1 797
+module clo-75e809061c7d8758 clo-75e809061c7d8758.wasm sha256:2261d84a4fc484e6af3f49142911d64c985bd0574b3e56772af476417be1708c 673 kind=1 cid=clo-75e809061c7d8758 capc=1 argc=1 arity=66
+leaf clo-75e809061c7d8758 0 "eve.thread.cell/hooks"
+leaf clo-75e809061c7d8758 1 "lookup-value"
+leaf clo-75e809061c7d8758 2 "deref"
+leaf clo-75e809061c7d8758 3 "\x02:bind"
+leaf clo-75e809061c7d8758 4 "get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -109,33 +109,100 @@
   (let [i (loop [k 0] (cond (>= k (count v)) -1 (= (nth v k) s) k :else (recur (inc k))))]
     (if (>= i 0) [i v] [(count v) (conj v s)])))
 
-;; ── the names file, read from its end ───────────────────────────────────────────────────────────────────────────
+;; ── the names file, indexed once without per-line string allocation ────────────────────────────────────────────
 
-(defn- names-cursor
-  "the names file b (`<funcidx>\\t<name>` lines, ascending — THE LINK writes them in index order) read backward on
-   demand: a fn of f, asked for decreasing f, -> f's name (its last line), or nil when no line names it. The program's
-   functions are the module's last (THE LINK appends them after the template's), so the walk reads only the file's tail
-   — the whole file indexed (vs.toolchain.symtab/read-names) cost most of this tool's run"
-  [b]
+(defn- name-eq?
+  "true when b[a..e) equals string lab byte-for-byte"
+  [b a e lab]
+  (let [n (count lab)]
+    (if (= (- e a) n)
+      (loop [i 0]
+        (cond (>= i n) true
+              (not= (.charCodeAt b (+ a i)) (.charCodeAt lab i)) false
+              :else (recur (inc i))))
+      false)))
+
+(defn- name-hash
+  "16-bit hash of b[a..e)"
+  [b a e]
+  (loop [p a h 0]
+    (if (< p e)
+      (recur (inc p) (bit-and (+ (* h 31) (.charCodeAt b p)) 65535))
+      h)))
+
+(defn- build-names-finder
+  "indexes the names file b (`<funcidx>\\t<name>` lines, ascending — THE LINK writes them in index order; last line
+   wins per funcidx) without allocating per-line substrings. Returns a fn [lab max-f] -> the largest g <= max-f whose
+   name equals lab, or -1."
+  [b nf]
   (let [n (count b)
-        st (int-array 4)]   ;; 0 the start of the unread prefix · 1 the current line's index (-1 none) · 2/3 its name
-    (aset st 0 n) (aset st 1 2147483647)
-    (fn [f]
-      ;; asked above the line it stands on (a record whose label no function carried): from the end again
-      (when (< (aget st 1) f) (aset st 0 n) (aset st 1 2147483647))
-      (loop []
-        (if (and (> (aget st 1) f) (> (aget st 0) 0))
-          (let [e0 (aget st 0)
-                e (if (= (.charCodeAt b (dec e0)) 10) (dec e0) e0)
-                a (loop [i e] (if (and (> i 0) (not= (.charCodeAt b (dec i)) 10)) (recur (dec i)) i))
-                t (loop [i a] (if (and (< i e) (not= (.charCodeAt b i) 9)) (recur (inc i)) i))
-                ok (and (> t a) (< t e) (loop [i a] (cond (>= i t) true (and (>= (.charCodeAt b i) 48) (<= (.charCodeAt b i) 57)) (recur (inc i)) :else false)))]
-            (aset st 0 a)
-            (when ok
-              (aset st 1 (loop [i a v 0] (if (< i t) (recur (inc i) (+ (* v 10) (- (.charCodeAt b i) 48))) v)))
-              (aset st 2 (inc t)) (aset st 3 e))
-            (recur))
-          (when (= (aget st 1) f) (subs b (aget st 2) (aget st 3))))))))
+        nm-a (int-array nf)
+        nm-e (int-array nf)
+        prev (int-array nf)
+        head (int-array 65536)]
+    (loop [i 0] (when (< i nf) (aset nm-a i -1) (aset prev i -1) (recur (inc i))))
+    (loop [i 0] (when (< i 65536) (aset head i -1) (recur (inc i))))
+    (loop [p 0]
+      (when (< p n)
+        (let [e (loop [i p] (if (and (< i n) (not= (.charCodeAt b i) 10)) (recur (inc i)) i))
+              t (loop [i p] (if (and (< i e) (not= (.charCodeAt b i) 9)) (recur (inc i)) i))
+              ok (and (> t p) (< t e)
+                      (loop [i p] (cond (>= i t) true
+                                        (and (>= (.charCodeAt b i) 48) (<= (.charCodeAt b i) 57)) (recur (inc i))
+                                        :else false)))]
+          (when ok
+            (let [f (loop [i p v 0] (if (< i t) (recur (inc i) (+ (* v 10) (- (.charCodeAt b i) 48))) v))]
+              (when (and (>= f 0) (< f nf))
+                (aset nm-a f (inc t))
+                (aset nm-e f e))))
+          (recur (inc e)))))
+    (loop [g 0]
+      (when (< g nf)
+        (let [a (aget nm-a g)]
+          (when (>= a 0)
+            (let [h (name-hash b a (aget nm-e g))]
+              (aset prev g (aget head h))
+              (aset head h g))))
+        (recur (inc g))))
+    (fn [lab max-f]
+      (let [h (name-hash lab 0 (count lab))]
+        (loop [g (aget head h)]
+          (cond (< g 0) -1
+                (and (<= g max-f) (name-eq? b (aget nm-a g) (aget nm-e g) lab)) g
+                :else (recur (aget prev g))))))))
+
+(defn- funcs-json
+  "serializes fc function entries [f-idx, f-off, f-lab] as a JSON array into one byte leaf"
+  [fc f-idx f-off f-lab]
+  (let [s-idx (make-array fc)
+        s-off (make-array fc)
+        s-lab (make-array fc)
+        total (loop [i 0 tot 2]
+                (if (>= i fc)
+                  tot
+                  (let [si (str (aget f-idx i))
+                        so (str (aget f-off i))
+                        sl (sm/json-quote (aget f-lab i))]
+                    (aset s-idx i si)
+                    (aset s-off i so)
+                    (aset s-lab i sl)
+                    (recur (inc i) (+ tot (if (> i 0) 1 0) 4 (count si) (count so) (count sl))))))
+        out (b/leaf total)
+        p (b/put8 out 0 91)
+        p (loop [i 0 p p]
+            (if (>= i fc)
+              p
+              (let [p (if (> i 0) (b/put8 out p 44) p)
+                    p (b/put8 out p 91)
+                    p (b/put-str out p (aget s-idx i))
+                    p (b/put8 out p 44)
+                    p (b/put-str out p (aget s-off i))
+                    p (b/put8 out p 44)
+                    p (b/put-str out p (aget s-lab i))
+                    p (b/put8 out p 93)]
+                (recur (inc i) p))))]
+    (b/put8 out p 93)
+    out))
 
 (defn attach [lpath npath source out file content pmap windows wait? fbase]
   (let [_ (b/init-bytes!)
@@ -162,7 +229,8 @@
         _ (when (contains? (:customs L) "sourceMappingURL") (refuse (str lpath " already carries a sourceMappingURL section")))
         nb (try (file/read-file npath) (catch Exception e (refuse (str npath ": no names"))))
         nf (wasm/func-count L)
-        name-of (names-cursor nb)
+        nimp-l (:nimp L)
+        find-name-le (build-names-finder nb nf)
         ;; each record's program functions: the run of its module's ndef functions ending at the last function of the
         ;; program labelled as THE LINK labels it, matched from the program's end backward (the template's functions
         ;; precede every appended one; a module's functions share its label)
@@ -173,28 +241,40 @@
               (let [rec (nth recs r)
                     lab (if (or (= (nth rec 3) 1) (= (nth rec 3) 3) (= (nth rec 3) 4)) (nth rec 4) (str "form" (+ fbase (nth rec 2))))
                     md (aget mods r)
-                    ndef (if (and md (nth md 1)) (:ndef (nth md 1)) 1)
-                    g (loop [g f] (cond (< g 0) -1 (= (name-of g) lab) g :else (recur (dec g))))]
-                (if (< g 0)
+                    ndef (if (and md (nth md 1)) (:ndef (nth md 1)) 1)]
+                (if (<= ndef 0)
                   (do (aset first-f r -1) (recur (dec r) f))
-                  (do (aset first-f r (inc (- g ndef))) (aset nfun r ndef) (recur (dec r) (- g ndef)))))))
+                  (let [g (find-name-le lab f)
+                        f0 (if (>= g 0) (inc (- g ndef)) -1)]
+                    (if (or (< g 0) (< f0 nimp-l) (> (+ f0 ndef) nf))
+                      (do (aset first-f r -1) (recur (dec r) f))
+                      (do (aset first-f r f0) (aset nfun r ndef) (recur (dec r) (- g ndef)))))))))
         ;; every function of record r's module: [funcidx, its code's offset, the record's label]
-        add-funcs (fn [funcs f0 nd lab]
-                    (loop [j 0 funcs funcs]
-                      (if (or (>= j nd) (>= (+ f0 j) nf)) funcs (recur (inc j) (conj funcs [(+ f0 j) (wasm/code-start L (+ f0 j)) lab])))))
+        fcap (max 1 nf)
+        f-idx (int-array fcap)
+        f-off (int-array fcap)
+        f-lab (make-array fcap)
+        add-funcs (fn [fc f0 nd lab]
+                    (loop [j 0 fc fc]
+                      (if (or (>= j nd) (< (+ f0 j) nimp-l) (>= (+ f0 j) nf) (>= fc fcap))
+                        fc
+                        (do (aset f-idx fc (+ f0 j))
+                            (aset f-off fc (wasm/code-start L (+ f0 j)))
+                            (aset f-lab fc lab)
+                            (recur (inc j) (inc fc))))))
         total (loop [r 0 t 0] (if (< r R) (recur (inc r) (let [md (aget mods r) mk (when md (nth md 2))] (+ t (if mk (:n mk) 0) 2)))
                                    t))
         gen (int-array total) src (int-array total) line (int-array total) col (int-array total) nmi (int-array total)
         [firsts plabels] (if pmap (prelude-pieces pmap) [(int-array 0) []])
         ;; the walk, every record with marks: the segments in program order (records ascend in the program)
-        state (loop [r 0 k 0 srcs [source] macros [] funcs []]
+        state (loop [r 0 k 0 srcs [source] macros [] fc 0]
                 (if (>= r R)
-                  [k srcs macros funcs]
+                  [k srcs macros fc]
                   (let [md (aget mods r) f0 (aget first-f r) rec (nth recs r)
                         lab (if (or (= (nth rec 3) 1) (= (nth rec 3) 3) (= (nth rec 3) 4)) (nth rec 4) (str "form" (+ fbase (nth rec 2))))]
-                    (if (or (nil? md) (< f0 0) (nil? (nth md 2)))
+                    (if (or (nil? md) (< f0 nimp-l) (nil? (nth md 2)) (<= (:ndef (nth md 1)) 0) (> (+ f0 (:ndef (nth md 1))) nf))
                       (recur (inc r) k srcs macros
-                             (if (>= f0 0) (add-funcs funcs f0 (aget nfun r) lab) funcs))
+                             (if (>= f0 nimp-l) (add-funcs fc f0 (aget nfun r) lab) fc))
                       (let [[ms M mk] md n (:n mk) off (:off mk) outp (int-array n) nimp (:nimp M) ndef (:ndef M)]
                         ;; each defined function j of the module: its marks walked against the program's f0 + j
                         (loop [j 0 i 0]
@@ -203,7 +283,7 @@
                                   i1 (loop [i1 i] (if (and (< i1 n) (< (aget off i1) e0)) (recur (inc i1)) i1))
                                   lf (+ f0 j)]
                               (when (> i1 i)
-                                (if (< lf nf)
+                                (if (and (>= lf nimp-l) (< lf nf))
                                   (walk-marks ms p0 e0 lm (wasm/code-start L lf) (wasm/body-end L lf) off i (- i1 i) outp)
                                   (loop [x i] (when (< x i1) (aset outp x -1) (recur (inc x))))))
                               (recur (inc j) i1))))
@@ -237,8 +317,8 @@
                                               (recur (inc i) (inc k) srcs macros))))))))]
                             (let [k (if (and (> k 0) (= (aget gen (dec k)) ce)) (dec k) k)]
                               (aset gen k ce) (aset src k -1) (aset nmi k -1)
-                              (recur (inc r) (inc k) srcs macros (add-funcs funcs f0 ndef lab))))))))))
-        [k srcs macros funcs] state
+                              (recur (inc r) (inc k) srcs macros (add-funcs fc f0 ndef lab))))))))))
+        [k srcs macros fc] state
         mappings (sm/mappings-text k gen src line col nmi)
         text (when content (try (file/read-file content) (catch Exception e (refuse (str content ": " (ex-message e))))))
         out (or out lpath)
@@ -249,12 +329,12 @@
                 (str ",\"names\":" (sm/json-array (map sm/json-quote macros)))
                 ",\"mappings\":\"" mappings "\""
                 ",\"x_vs_funcs\":"
-                (sm/json-array (map (fn [e] (str "[" (nth e 0) "," (nth e 1) "," (sm/json-quote (nth e 2)) "]")) funcs))
+                (funcs-json fc f-idx f-off f-lab)
                 "}"])
         sec (sm/url-section json)
         result (b/join-bytes [lm sec])]
     (try (file/write-file out result) (catch Exception e (refuse (ex-message e))))
-    (println (str "ATTACH-SOURCEMAP: " out " (" (count funcs) " functions, " k " mappings, " (count srcs) " sources, "
+    (println (str "ATTACH-SOURCEMAP: " out " (" fc " functions, " k " mappings, " (count srcs) " sources, "
                   (count json) " B map, " (count lm) " -> " (count result) " B)"))))
 
 (let [args (vec *command-line-args*)

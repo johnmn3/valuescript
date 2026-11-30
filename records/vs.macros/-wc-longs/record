@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-wc-longs
 source src/vs/macros.vs
 span sha256:281768203a1755ac63c6e3dae2913a89aa82073475c24d4c80e20175cb7accff 208
-module fn fn.wasm sha256:07d376fea5b3cebe703b37b9bb2401ef51548e9c001a584b9eac2bb468a85f05 1073 kind=1
+module fn fn.wasm sha256:06122f95d730c121351ca32509f45477a366993d91c3db179e56480e9d801d0b 1097 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-fnth"
@@ -14,4 +14,4 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-wc-long
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

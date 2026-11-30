@@ -2,15 +2,15 @@ vs-record 1
 name eve.flat.chunk/RowSource--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
-order 2
-module value value.wasm sha256:c46c15a1b66372f5088d821d6bcaacb59aadbd606ff8e2ed0db8551e873dc077 540 kind=2
-module meta meta.wasm sha256:ceb90b5e7c96295115b4313d939ec5a5022cbcbdfa8cf8af57633c55ac53febb 421 kind=0
-module meta.1 meta.1.wasm sha256:0776930053fd02542365d5d46c086363616d197e75b0c660768d4f5e528879e4 719 kind=0
-module meta.2 meta.2.wasm sha256:b182fa161786c0b4e7f7a977fd6e655ac0f5f2e71bdb1c43c9f27e47bae009ba 707 kind=0
-module meta.3 meta.3.wasm sha256:cccd96a83eafb44e3651437716125620fc9cc0823d21c8b06e7c4a7e67711265 500 kind=0
-module meta.4 meta.4.wasm sha256:b010a2a6d4395a01fbb5b3be5ec3c05117b5d0857200ecb0132852c2d5cd0871 770 kind=0
-module meta.5 meta.5.wasm sha256:c4bdac5e61932fd16021ef435c9b8202531b5e21bd2678f95fe15f9525db129d 760 kind=0
-module meta.6 meta.6.wasm sha256:7a2289bca9379bdd18b963a480002b3c8f1c1b130d2a37f20bb446c90d3a7eb3 763 kind=0
+order 1
+module value value.wasm sha256:459a4165f08ccfa1d682fc25af112b591e0b77e9435d42c793907f5bb6af11eb 618 kind=2
+module meta meta.wasm sha256:55cb556981efaa37537e2db4128b91081593201a5157a4d7d7b54010831765a6 499 kind=0
+module meta.1 meta.1.wasm sha256:991fa50a6907a54c22dff74a2839c3c788fe67f38cca354ab9a502993fd04bce 797 kind=0
+module meta.2 meta.2.wasm sha256:ec2668ecb8f42c2f202c19add9356afeeb2896f664f16fbdde1c09923c8bfdb2 785 kind=0
+module meta.3 meta.3.wasm sha256:456c45899070d7776ea3bc6d2ec1e88608e827cca70d678d3fd9b0fb8e036128 578 kind=0
+module meta.4 meta.4.wasm sha256:f83c8d20458a017fa0a05165203b67a5a8749bdc361a622148381299eb43d998 891 kind=0
+module meta.5 meta.5.wasm sha256:51442b5a3881868cced180f56ca1b1fbdbeb2ac061befb132e0d455b7d4ff4b1 881 kind=0
+module meta.6 meta.6.wasm sha256:5cf21d89ab260f57baba03a89ae19916a64a7304bc8bb13360e548292951f4b0 884 kind=0
 leaf value 0 "eve.flat.chunk/RowSource--vs-shape"
 leaf value 1 "eve.flat.chunk/RowSource"
 leaf value 2 "ctx"
@@ -98,5 +98,5 @@ leaf meta.6 9 "clo-083b9aeb6dcd2f1f"
 leaf meta.6 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.6 11 "-source-bytes"
 leaf meta.6 12 "vs.core/prog-h-ptab-put!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -5,6 +5,7 @@ eve.region/file-backed
 eve.region/sizes
 get
 list
+vs.base.region/map-file!
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt3
 vs.core/prog-h-state-swap-stmt4
@@ -15,4 +16,3 @@ vs.core/rt-win-open
 vs.core/rt-win-q1
 vs.core/rt-win-q2
 vs.macros/defn-core
-vs.mmap/map-file!

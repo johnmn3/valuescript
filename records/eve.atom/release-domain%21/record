@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/release-domain!
 source vendor/eve/src/eve/atom.cljc
-span sha256:6198ded904e22f7616898b8fbf0416831c9ff646820fa7487242e5cb8c85bd97 746
-module meta meta.wasm sha256:4a839ce10032dc31c2a4de6bc90af9bcd2a258354fb06b394a739828385ef741 704 kind=0
-module fn fn.wasm sha256:29a5eefb63e99c50d6ad54a702bcec9b34d1efe5ba6427d2448bab9a0e7f37de 2537 kind=1 arity=65
+span sha256:8aa698322a2f6266ba9e8642f780185965f0b4d690e3e6e70cb5b5f9fa7be686 688
+module meta meta.wasm sha256:9fa38fa56953b44cc68588817d4a7243bffbd5e1897ef4c40577c01aa0bfc232 783 kind=0
+module fn fn.wasm sha256:735cb80780a42b8cddd6725728866d34cad3a5788dd535edf27f44166254f32b 2073 kind=1 arity=65
 leaf meta 0 "eve.atom/release-domain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,33 +29,25 @@ leaf fn 6 "\x02:closed?"
 leaf fn 7 "\x02:base-path"
 leaf fn 8 "deref"
 leaf fn 9 "reset!"
-leaf fn 10 "\x02:journal"
-leaf fn 11 "\x02:pending"
-leaf fn 12 "vs.core/num-pos?"
-leaf fn 13 "eve.atom/journal-flush!"
-leaf fn 14 "eve.atom/sync-domain!"
-leaf fn 15 "eve.atom/journal-anchor!"
-leaf fn 16 "\x02:file"
-leaf fn 17 "vs.core/rt-drop-own"
-leaf fn 18 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
-leaf fn 19 "lookup-value"
-leaf fn 20 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf fn 21 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf fn 22 "vs.core/num-mul"
-leaf fn 23 "vs.core/num-add"
-leaf fn 24 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 25 "vs.core/rt-ptab-call3"
-leaf fn 26 "eve.deftype-proto.data/OFFSET_WS_STATUS"
-leaf fn 27 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
-leaf fn 28 "\x02:sio"
-leaf fn 29 "eve.tally/unregister-parker!"
-leaf fn 30 "some?"
-leaf fn 31 "eve.deftype-proto.alloc/host-slab"
-leaf fn 32 "\x02:release-domain-sio!"
-inline eve.atom/journal-checkpoint!
-inline eve.atom/journal-close!
+leaf fn 10 "eve.atom/journal-checkpoint!"
+leaf fn 11 "vs.core/rt-drop-own"
+leaf fn 12 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 13 "lookup-value"
+leaf fn 14 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 15 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 16 "vs.core/num-mul"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 19 "vs.core/rt-ptab-call3"
+leaf fn 20 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf fn 21 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
+leaf fn 22 "\x02:sio"
+leaf fn 23 "eve.tally/unregister-parker!"
+leaf fn 24 "some?"
+leaf fn 25 "eve.deftype-proto.alloc/host-slab"
+leaf fn 26 "\x02:release-domain-sio!"
 inline eve.atom/mmap-release-slot!
 inline eve.deftype-proto.alloc/release-domain-sio!
 inline eve.process/stop-timer!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

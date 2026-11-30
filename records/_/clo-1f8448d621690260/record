@@ -1,0 +1,9 @@
+vs-record 1
+name clo-1f8448d621690260
+source src/vs/base/region.vs
+span sha256:d6e625847d4bf4d7836604737b656eeb199c191fd6b3f522241d0a8d2bcd2cfa 461
+module clo-1f8448d621690260 clo-1f8448d621690260.wasm sha256:6fb457b8d44ede4133c0a751b00d043c99f87f1ea86a7a688f1fd4d5edf4b08d 646 kind=1 cid=clo-1f8448d621690260 capc=1 argc=1 arity=66
+leaf clo-1f8448d621690260 0 "vs.base.region/REGION"
+leaf clo-1f8448d621690260 1 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

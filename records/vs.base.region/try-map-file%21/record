@@ -1,0 +1,35 @@
+vs-record 1
+name vs.base.region/try-map-file!
+source src/vs/base/region.vs
+span sha256:4762cbd591a8efdd6182cc3b243450a6ffd8106cd80448594861ef1911546203 421
+order 1000000
+module fn fn.wasm sha256:44494f4ba3bcae4b45e93bc87e9d85d897bd6cf2383876e16f39443908ebe2db 2809 kind=1 arity=67
+leaf fn 0 "vs.base.region/WASM_PAGE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "quot"
+leaf fn 3 "mmap/reserve!"
+leaf fn 4 "vs.mmap: no room for a window"
+leaf fn 5 "\x02:bytes"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.base.region/OP_MAP"
+leaf fn 10 "\x02:create?"
+leaf fn 11 "get"
+leaf fn 12 "\x02:min"
+leaf fn 13 "vs.base.region/request!"
+leaf fn 14 "number?"
+leaf fn 15 "less-than"
+leaf fn 16 "\x02:addr"
+leaf fn 17 "\x02:len"
+leaf fn 18 "\x02:path"
+leaf fn 19 "\x02:size"
+leaf fn 20 "vs.base.region/ENOENT"
+leaf fn 21 "values-equal"
+leaf fn 22 "vs.mmap: "
+leaf fn 23 "cannot map "
+leaf fn 24 ": errno "
+leaf fn 25 "str"
+leaf fn 26 "\x02:errno"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

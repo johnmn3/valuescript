@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b2921406ea002f35
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:3a0240eb76979d08da4f3d622ae95073f9224098757973086d5a8a4655d0c03f 10608
+module clo-b2921406ea002f35 clo-b2921406ea002f35.wasm sha256:03ed034c8f4b0e1992895f4154a6ca762a5e806ef8e27f90a9d895da13b85c4c 468 kind=1 cid=clo-b2921406ea002f35 capc=0 argc=1 arity=65
+leaf clo-b2921406ea002f35 0 "\x02:name"
+leaf clo-b2921406ea002f35 1 "get"
+leaf clo-b2921406ea002f35 2 "symbol"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

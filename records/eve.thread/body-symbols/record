@@ -1,0 +1,30 @@
+vs-record 1
+name eve.thread/body-symbols
+source vendor/eve/src/eve/thread.cljc
+span sha256:8670a110fcff85f316dad80db5db9b0b6a3e9f51c79478b2a7ff81a39a6edd27 76
+module meta meta.wasm sha256:661cfbd65921557a31ed7ee17c07cbd48bf78055a8fa7dd3ef14aee5127ece76 783 kind=0
+module fn fn.wasm sha256:e12f1373e9fb014cb3c29dd1e054ccc50eb96d7710c7b07aa61c2a1fc5acc5de 543 kind=1 arity=65
+leaf meta 0 "eve.thread/body-symbols"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01body-symbols"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01body"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "symbol?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "coll?"
+leaf fn 3 "seq"
+leaf fn 4 "tree-seq"
+leaf fn 5 "filter"
+leaf fn 6 "set"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

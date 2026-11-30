@@ -2,10 +2,10 @@ vs-record 1
 name eve.map/batch-map-entry
 source vendor/eve/src/eve/map.cljc
 span sha256:1fea4ce2fc3f67ffd707b1ff5976dcbcf5fd8bf52e47e59fab553b790c5e0381 110
-module meta meta.wasm sha256:77c94d78f2cf18ce79a30d1038ec9f03254ef3a219b74587602f3a1898a8ef16 737 kind=0
-module value value.wasm sha256:683f25d36c89dc70c1a1c34c48d7d964121c64a4e3e422949d76265bf84d7e77 397 kind=2
-module meta.1 meta.1.wasm sha256:7ced552325b70faf91d213a0fe8c0d74ee32aa09f5e395b7d7be333eec41b4c4 620 kind=0
-module fn fn.wasm sha256:47b5a70a8b5850d93ebfb8cead9e3eac774c2945e39a66cc345f53a46e6d0eae 905 kind=1 arity=67
+module meta meta.wasm sha256:9a82c66ddc5d444ac026b863fb15ae619ed2deb1f5b8d1c8078ca765d58132ac 815 kind=0
+module value value.wasm sha256:4cf716523402c0919b41f2e8dff32a884958685dcc87ac19ebd1f761bb54a761 475 kind=2
+module meta.1 meta.1.wasm sha256:e0a13cd69ac41f95da1678a90b38a79348c6908daf977a37722d9e300b59b931 698 kind=0
+module fn fn.wasm sha256:e1e7d2ceb697253ecfcb283ce9cc4bb01c2bbc68eaef7af1e430153a5b195388 1958 kind=1 arity=67
 leaf meta 0 "eve.map/batch-map-entry"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,9 +46,18 @@ leaf fn 5 "eve.codec/value->eve-bytes"
 leaf fn 6 "eve.hamt-util/portable-hash-bytes"
 leaf fn 7 "eve.map/KEY-MEMO-MAX"
 leaf fn 8 "eve.encoding/cache-put!"
-leaf fn 9 "nth"
-leaf fn 10 "eve.codec/value+sio->eve-bytes"
+leaf fn 9 "vs.core/num-integer?"
+leaf fn 10 "number?"
+leaf fn 11 "vs.core/num-neg?"
+leaf fn 12 "eve.map/INT-KEY-MEMO-N"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "eve.map/int-key-memo"
+leaf fn 15 "vs.core/num-int"
+leaf fn 16 "aget"
+leaf fn 17 "aset"
+leaf fn 18 "nth"
+leaf fn 19 "eve.codec/value+sio->eve-bytes"
 inline eve.map/key-bytes+hash
 inline eve.map/serialize-val-bytes
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

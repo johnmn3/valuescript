@@ -1,0 +1,17 @@
+vs-record 1
+name clo-b4c47d7a9fa816ad
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
+module clo-b4c47d7a9fa816ad clo-b4c47d7a9fa816ad.wasm sha256:92a0d264d8fe5cb821b3ba426d9de10411e33c9599a3923329158ec212fd8b96 1044 kind=1 cid=clo-b4c47d7a9fa816ad capc=0 argc=1 arity=65
+leaf clo-b4c47d7a9fa816ad 0 "\x02:host"
+leaf clo-b4c47d7a9fa816ad 1 "\x02:type-class"
+leaf clo-b4c47d7a9fa816ad 2 "get"
+leaf clo-b4c47d7a9fa816ad 3 "vs.core/num-equals"
+leaf clo-b4c47d7a9fa816ad 4 "\x02:immutable"
+leaf clo-b4c47d7a9fa816ad 5 "\x02:mutability"
+leaf clo-b4c47d7a9fa816ad 6 "\x02:eve-type"
+leaf clo-b4c47d7a9fa816ad 7 "vs.core/num-not-equals"
+leaf clo-b4c47d7a9fa816ad 8 "\x01slab-off__"
+leaf clo-b4c47d7a9fa816ad 9 "eve.deftype-proto.sio/jvm-emit-field-read"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

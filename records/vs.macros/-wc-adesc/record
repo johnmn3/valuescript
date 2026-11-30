@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-wc-adesc
 source src/vs/macros.vs
 span sha256:006bffa5996c68bd135598be82a4327410236a7518e6f8b4fc6f25b40d4524ee 523
-module fn fn.wasm sha256:649bcab10597725d7397b76f688a675f9b4a70ed2b08ee04b94bab8913fa6e94 4988 kind=1
+module fn fn.wasm sha256:fc2014908b83c3c342122d7b18b5db90cc2e9d1c14d1f2f383946f0fd9e30122 5132 kind=1
 leaf fn 0 "nil"
 leaf fn 1 "vs.reader-host/keyword"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -26,4 +26,4 @@ inline vs.macros/-vec1
 inline vs.macros/-vec2
 inline vs.macros/-wc-lookup
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

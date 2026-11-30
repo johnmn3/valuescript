@@ -1,0 +1,15 @@
+vs-record 1
+name eve.thread.cell/RemoteEntry
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3cb7053a5cad1f0e8d7d542578a4734e3cf4f00d07828c00baf5d5c892665573 195
+module value value.wasm sha256:154364997acb4597cf22bd0170d0d9dec2fd3afce4af57a4dd62c654eb4f7738 497 kind=2
+module meta meta.wasm sha256:54a8f56870c2a96e7479c10adf1d15b96f9ef126c3bdae2803ac3614879d3d95 492 kind=0
+leaf value 0 "eve.thread.cell/RemoteEntry"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.cell/RemoteEntry"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.thread.cell/RemoteEntry--vs-new
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

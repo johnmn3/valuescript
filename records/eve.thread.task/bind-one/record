@@ -1,0 +1,26 @@
+vs-record 1
+name eve.thread.task/bind-one
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:2ae6bfc563d0b1f793aa92aba2d1754b0affbdd6e2ad5f458b0f072b4c7f6ce0 54
+module meta meta.wasm sha256:e12ee472e002c5963c164ccd4a2fb6466d72ff3548e485b237b47a923233f92c 822 kind=0
+module fn fn.wasm sha256:2d5fcbd42a42fb42d765754bc97ef3eede4830684687dd478fd5759e77cee3b2 602 kind=1 arity=67
+leaf meta 0 "eve.thread.task/bind-one"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bind-one"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bind"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x01thunk"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-2f5af183ff01a7f5"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

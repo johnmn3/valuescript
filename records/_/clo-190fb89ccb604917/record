@@ -1,0 +1,8 @@
+vs-record 1
+name clo-190fb89ccb604917
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-190fb89ccb604917 clo-190fb89ccb604917.wasm sha256:12f4d273077f9365e58946e22173f908db6ff2030f07453926a98b93a9705fbd 445 kind=1 cid=clo-190fb89ccb604917 capc=0 argc=1 arity=65
+leaf clo-190fb89ccb604917 0 "eve.bin/bin-hash"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

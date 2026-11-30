@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/encode-fresh-pointer
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:e8b2abc5257380106ac15bc900ea8fc5e8a5e6b1e5388297237929cfabd89561 272
-module meta meta.wasm sha256:1099ae5cace73dacbae182397155afe4505b0f0334e300254e39e0a5ff366ed2 913 kind=0
-module fn fn.wasm sha256:2bed8e91bc825b8c9c8b4165385afb172a03ad151dcad5bd301b853cb0baf39b 2448 kind=1 arity=65
+module meta meta.wasm sha256:cacd3069b465df1b28023430d987026d06b75bc9c133cda537d62d8a95293345 991 kind=0
+module fn fn.wasm sha256:25310038a1b68bca92d6612e05581bea5886d0d64a391f4a5833b942de2eec1d 2546 kind=1 arity=65
 leaf meta 0 "eve.codec/encode-fresh-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 17 "aset"
 leaf fn 18 "vs.core/rt-lng-bits"
 inline eve.codec/encode-eve-pointer
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

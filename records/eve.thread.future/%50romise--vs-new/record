@@ -1,0 +1,13 @@
+vs-record 1
+name eve.thread.future/Promise--vs-new
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:ebc26f4836aa47d46175528471fd3664591be62c5f89ab262fbf852f9a6791d6 302
+order 1000000
+module fn fn.wasm sha256:cf65a3bddda19703696ca198411d08aca0c8981e30628020b64d420e15f3959f 650 kind=1 arity=66
+leaf fn 0 "eve.thread.future/Promise--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-1179550184"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+15 2 -22 20 -22 46
+b0+15 2 2 7 2 19
 b0+101 2 2 3 4 80
 b0+103 2 3 29 3 40
 b0+189 2 3 25 3 58
@@ -11,9 +11,9 @@ b0+215 2 3 59 3 96
 b0+221 2 3 5 3 97
 b0+225 2 2 3 4 80
 b0+226 2 4 25 4 33
-b0+230 2 -3 11 -3 47 vs.core/prog-h-hof-apply
+b0+230 2 4 5 4 79 vs.core/prog-h-hof-apply
 b0+232 2 4 47 4 67 vs.core/prog-h-hof-cat
 b0+575 2 4 34 4 72
-b0+587 2 -3 11 -3 47 vs.core/prog-h-hof-apply
+b0+587 2 4 5 4 79 vs.core/prog-h-hof-apply
 b0+897 2 2 3 4 80
 b0+898 0 0 0 0 0

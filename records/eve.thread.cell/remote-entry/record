@@ -1,0 +1,32 @@
+vs-record 1
+name eve.thread.cell/remote-entry
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:0a706fb9bf7f3761bcbe2f3a62d263e50d691806d5f25e067f294d3ef3aecb47 184
+module meta meta.wasm sha256:b02acb4d5440729a92789b2381d277a71fa8432a700379e4d5d55b71afe620ba 932 kind=0
+module fn fn.wasm sha256:9f27446e1cbca2db1b9627e3414546ed0cab3643787a123b7356768c12524141 696 kind=1 arity=67
+leaf meta 0 "eve.thread.cell/remote-entry"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01remote-entry"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A remote entry over its cell's three means: (read) the descriptor, (wait ms) as -await-remote, (cancel)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01read"
+leaf meta 12 "\x01wait"
+leaf meta 13 "\x01cancel"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.cell/RemoteEntry--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-1806515015"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+inline eve.thread.cell/->RemoteEntry
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

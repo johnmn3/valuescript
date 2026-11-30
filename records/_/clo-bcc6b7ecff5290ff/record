@@ -1,0 +1,10 @@
+vs-record 1
+name clo-bcc6b7ecff5290ff
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-bcc6b7ecff5290ff clo-bcc6b7ecff5290ff.wasm sha256:07160a7b770383ca04ee69e55e51214fc787e1349a5db0c70633b8c0925cda72 536 kind=1 cid=clo-bcc6b7ecff5290ff capc=2 argc=1 arity=67
+leaf clo-bcc6b7ecff5290ff 0 "-drain!"
+leaf clo-bcc6b7ecff5290ff 1 "get"
+leaf clo-bcc6b7ecff5290ff 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

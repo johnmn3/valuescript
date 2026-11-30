@@ -2,11 +2,11 @@ vs-record 1
 name java.util.Arrays/parallelSort
 source src/java/util/Arrays.vs
 span sha256:9d3103a2b327a9792f96ec13004bf201ef466a9f0c151866ef9319a3497d9782 163
-order 1007105
-module fn fn.wasm sha256:84499a08d4f54760e4e312f920f6081b88e8461353a5635a0ec7f7e8637f7637 1482 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:9f25378f602953739fe3cbfc9082e9401244fb99e560168398b84239906cfed8 1480 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:14602219b6bc95951eb4302bd41919072af49e071f2cf7a1b68733eca06a7881 381 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:b2f29f73c4a967012fbaaca9d07096470069bf2858424b205f12e2c5d0d11549 365 kind=1 arity=68
+order 1000000
+module fn fn.wasm sha256:452593a664707a7da6587cd7be71614fb61b2f1b1ef7adaa0f99de2a511fe28a 1604 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:3574625cb44df7b350b20dc2220a07c6fcb4f275e5966bf2a7345597d09c097b 1629 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:494b1b02bd9561e1efeb172fa1f9650ffa12edb4a20464e22a794b74a85541f4 541 kind=1 arity=67
+module fn.3 fn.3.wasm sha256:a31b2e521699d3100942058d89946e8bb01803552ac93d6578858ef6c85dbbc8 599 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -51,5 +51,5 @@ leaf fn.1 19 "aset"
 leaf fn.1 20 "next"
 leaf fn.2 0 "java.util.Arrays/-sort-array"
 leaf fn.3 0 "java.util.Arrays/-sort-array"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

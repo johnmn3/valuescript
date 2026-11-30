@@ -1,0 +1,23 @@
+vs-record 1
+name eve.thread.fold/probe-ms
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:0adcd4a218c71753dca70625eb1a4006f33ccf4bbfa4f7b33f5e1cf5752c3b89 177
+module value value.wasm sha256:317f355bd6c3a972d7d071a727f29e0d52d22ae366a5e21d12d94f8efc2ba7cf 462 kind=2
+module meta meta.wasm sha256:96f8dce6e66909076a3d79782e733f6654f8cc3953036905d53b3c0fc9873a8c 837 kind=0
+leaf value 0 "eve.thread.fold/probe-ms"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.fold/probe-ms"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01probe-ms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "How long the caller reduces the input's head itself to measure an element's cost (the clock is in ms: over this many\x0a   its resolution is a few per cent)."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

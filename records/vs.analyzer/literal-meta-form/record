@@ -2,19 +2,20 @@ vs-record 1
 name vs.analyzer/literal-meta-form
 source src/vs/analyzer.vs
 span sha256:a92499e24178e07b954221682d9da262b99d306261f8582b750dec9c260e2f49 622
-module fn fn.wasm sha256:e270a10c25295235ed93849f29649cf9ee5642084d688b1fba87c7c70b04a757 1554 kind=1
+module fn fn.wasm sha256:3f2c4e4c91149f5f86dda1c1b6e72ef86286175080595b347907cf0f55e068bf 1614 kind=1
 leaf fn 0 "form-count"
-leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "name"
-leaf fn 5 "tag"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.analyzer/tag-sym-resolves?"
-leaf fn 8 "quote"
-leaf fn 9 "vs.analyzer/reader-symbol"
-leaf fn 10 "vs.analyzer/accumulator-2"
-leaf fn 11 "vs.analyzer/make-list"
-leaf fn 12 "vs.analyzer/reader-map"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "name"
+leaf fn 6 "tag"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.analyzer/tag-sym-resolves?"
+leaf fn 9 "quote"
+leaf fn 10 "vs.analyzer/reader-symbol"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "vs.analyzer/reader-map"
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

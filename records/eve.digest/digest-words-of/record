@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/digest-words-of
 source vendor/eve/src/eve/digest.cljc
 span sha256:a5d9326667f564da4f96171584e9a0d1339b448b0c22b15a6298b2fa1ae92874 390
-module meta meta.wasm sha256:c1af39e870611f7377457fee4678ee5be1b0eecd26687e4da8d9f7ed6dfd203d 1039 kind=0
-module fn fn.wasm sha256:7bf1f8b4928a0f743c067421204815da7fd294168617bd01034c8d648e12e8f3 356 kind=1 arity=65
+module meta meta.wasm sha256:c3692217749131c161d82cc9d3981cf4c14e36117af1eeeeb9a4c7b8f572f4d6 1117 kind=0
+module fn fn.wasm sha256:6e7e3de5c3e83cadb9d9c8e76a4010d9829f9def3f29bdd6ff2deca7a8fecf5c 454 kind=1 arity=65
 leaf meta 0 "eve.digest/digest-words-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,5 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.digest/compute-digest"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
