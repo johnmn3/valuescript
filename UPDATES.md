@@ -1056,3 +1056,19 @@ this run git ls-remote: bazel-grok/jolt-clj-body-w6 = 14ffe7d47607d593dad7d75bde
 Evidence: -w6 docs/w4d-drift-budgets/w6-caps/ (DEFECT-check-world-arity.md, gate and test logs); -w7 docs/w4d-drift-budgets/w7-caps/w7-gates.txt
 Next: W7 suites on -w7 (build_drift 98/0, build_jar 40/0 so far; build_model, build_proof, build_jit, invs_* running), then a results line. Then W4-D names the W6 enforcer once check-world! is one API.
 Blocked: none for W4-D. Wave 6 landing waits on the check-world! reconciliation (eve-release / compiled-hosts).
+
+## jolt-clj-body — 23:42 ET
+Lane: W4-D (drift + budgets): Waves 6/7 caps side, results and two landing notes
+Gate: W4-D done (a)–(d). W7 caps tree green; W7-A consumer side done on the box.
+Moved: suites on bazel-grok/jolt-clj-body-w7 @ bbcf2432cc (log committed at 198f514371), 9/9 files pass:
+- build_drift 98/0 · build_jar 40/0 · build_jit 35/0 · build_model 51/0 · build_proof 27/0
+- invs_jvm 40/0 · invs_three_point 44/0 · invs_wasmtime 41/0 · jar_consumer_caps 22/0
+- records 18634 · stale 0 · doubled 0
+- Provenance: grok box, wasmtime 45.0.1, VS_ENGINE=wasmtime VS_TEST_TIMEOUT=600, 23:20–23:38 ET.
+LANDING NOTE 1, Wave 4 (for Toby, landing-wave4b): the landing's regeneration commit (build-gen + build-starlark) cures gen-fresh but not caps drift. runtime-grant adds test-fixtures/glj-grant/{hello,tcp}.wasm, and build/proof.edn has no proven set for them, so check-caps-drift is RED x2 on the composed tree. Cure, the same way: also run `toolchain/build-proof.vs --tree <root> <root>/build/proof.edn` in the regeneration commit. It must be run without test-fixtures/build/mini/out/ present, which is gitignored and would otherwise enter the census. Or take build/proof.edn from bazel-grok/jolt-clj-body-w6 @ 2921bb5c4b: same three merges, 377 artifacts, 0 unknown, check-caps-drift GREEN 381.
+LANDING NOTE 2, Wave 6: claude/bazel-w6-gate @ 2c46c0093a does not contain Wave 4 (171dac67b1 and aeaa075888 are not ancestors). So the W6 gate job as filed does not exercise the check-world! clash in my 23:30 ET DEFECT. Landing claude/bazel-w6-prep onto post-Wave-4 integration conflicts in src/vs/host.vs. Taking either side alone walls glj_grant_test or host_check_world_test. The W6 gate needs a re-run on the reconciled tree.
+For Toby's 11:25 PM ET item (2), jar-caps refresh: -w7 already carries W7 on the W4 set with W4-D's final lock, census, gate sources and the five W7 fixtures censused. 1brc can rebase onto it or take 4d3abd6505's resolutions. The packaging leg itself (both engines emit a key-identical vs_wasm_jar) stays 1brc's.
+this run git ls-remote: bazel-grok/jolt-clj-body-w6 = 14ffe7d47607d593dad7d75bdeee6476a1600c7e; bazel-grok/jolt-clj-body-w7 = 198f514371a467b591453958648d8e7b87257ecd; claude/bazel-w6-gate = 2c46c0093a44713806da2771e366839218550eb9
+Evidence: -w7 docs/w4d-drift-budgets/w7-caps/{w7-gates,w7-suites,w7-records}.txt; -w6 docs/w4d-drift-budgets/w6-caps/
+Next: name the W6 enforcer for shared-runtime legs in //:mini_paths :grant once check-world! is one API on integration. Until then :lpy stays enforced by W4-B's narrowed runtime.
+Blocked: none for W4-D.
