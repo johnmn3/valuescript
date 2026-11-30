@@ -1,0 +1,91 @@
+# Track B: TeaVM compiled into the wasm, for endive's JIT
+
+Lane `claude/perf-endive-jit-teavm` (cohost; John-directed, 2026-11-30 10:09 AM ET), cut from integration
+`claude/zealous-lamport-t99phl` @ `3bfc095ecd`. Track A (emit wasm directly) is `claude/perf-endive-jit`, a separate worker.
+Status: **draft, written while the proof is in progress**; the verdict and receipts sections are filled in as
+they are measured.
+
+## 0. The question
+
+On the JVM, endive's JIT turns hot wasm functions into JVM bytecode (fib: 339 ms warm against 12,720 ms
+interpreted). Once TeaVM compiles endive to wasm, that JIT has no JVM to hand bytecode to. Track B asks: compile
+TeaVM's own compiler into the same wasm, so the JIT step runs inside the module. John's target: hosts that do not
+allow compiling new wasm at runtime (Cloudflare Workers: no `WebAssembly.compile`/`instantiate` from runtime bytes).
+
+## 1. Where things live (recon at 3bfc095ecd)
+
+| what | where |
+| --- | --- |
+| endive (Chicory under its current name, `run.endive` 1.2.0, Maven Central) | pinned by `spike/chicory-selfhost/pins.sha256`; JVM uses in `hosts/jvm/deps.edn` aliases `:endive-jit`, `:endive-bench`, `:endive-point` (on `claude/bazel-w7-invs-runner`, commit `08d8abb9d3`, `hosts/jvm/src/vs/host/endive_point.clj`) |
+| endive built by TeaVM | `spike/chicory-selfhost/build-runner.sh` over the TeaVM sister fork (atom.broker `multi-bodied/teavm` @ `8023e82ae`), endive patches in `spike/chicory-selfhost/endive-patches*`; `TARGET=c` = TeaVM's C backend; status in `docs/chicory-selfhost/STATUS.md` |
+| TeaVM fork fixes (C backend reflection intrinsics, string pool, SecureRandom, Runtime.exit) | `spike/chicory-selfhost/sister-patches/fork/**` |
+| TeaVM Bazel rule | `bazel/rules_vs/teavm/`, lane notes `lanes/teavm-rule/`, `docs/bazel-plan/w6b-teavm/` |
+| teavm-driver's mailbox | `bazel-grok/teavm-driver` |
+| upstream TeaVM used here | 0.14.1 from Maven Central (`~/.m2/repository/org/teavm/*/0.14.1`) |
+| this lane's sources | `spike/endive-jit-teavm/` |
+
+## 2. Feasibility: TeaVM compiled by TeaVM
+
+Measured on the box (TeaVM 0.14.1, C target, `ejt.Build`):
+
+- The program `ejt.TeaVMInWasm` is TeaVM's whole pipeline as a library call: class parsing (relocated ASM),
+  `ClasspathClassHolderSource` with the classlib mapping, precise dependency analysis, the SSA optimizer at
+  ADVANCED, and the **WasmGC backend** writing a `.wasm`. On the JVM it compiles `ejt.guest.FibMain` (recursive fib)
+  to a 30,326 B WasmGC module, sha256 `743fd230…2367606`, identical across runs (first 1.9 s, warm 0.6–0.8 s).
+- TeaVM compiles that program to C: **2,684 classes**, ~19.5k methods, 0 severe problems after the fixes below,
+  ~20 s on the JVM; wasi-sdk 27 (clang 20) turns the C into an **11.4 MB wasm32-wasip1 module** (`-O2`, 7 min, one
+  translation unit).
+- What stood in the way, and what was done (each a real fix, none a stand-in):
+  1. *Missing classes*: TeaVM's classlib zip support needs jzlib (added, the spike's pinned jar);
+     `java.security.MessageDigest` does not exist in TeaVM's classlib (the probe stopped using it).
+  2. *C backend reflection intrinsics* (`IllegalArgumentException("methodCount")`): the chicory spike's existing
+     sister patches apply to upstream 0.14.1 unchanged (overlay of 7 classes + `core.c`/`core.h`).
+  3. *Class-loader resources*: TeaVM's system `ClassLoader.getResourceAsStream` is JS-only natives. Patch
+     (`teavm-patches/classlib/.../TClassLoader.java`): on C the system loader has no resources; the embedder hands
+     TeaVM a `DirClassLoader` that reads the class path directories.
+  4. *Reflective construction*: TeaVM creates `@PluggableDependency` plugins with `Class.forName` + `newInstance`,
+     which an image cannot do. Patch: `org.teavm.vm.spi.CompileTimeClasses` (name → constructor) consulted first by
+     `DependencyAnalyzer`; `ejt.gen.GenPlugins` (build time, JVM) scans the class path and generates the table
+     (8 plugins). On the JVM the table is empty and TeaVM behaves as released.
+  5. *Plugins by ServiceLoader*: installed by name in TeaVMPluginReader's order (Platform, JCL, JSO). The
+     **metaprogramming plugin cannot run in-module** (it executes compile-time code through a JVM class loader);
+     programs that use it (e.g. `ResourceBundle`) are out of reach for TeaVM-in-wasm.
+  6. *TeaVM's C runtime on wasm32-wasip1* (`spike/endive-jit-teavm/wasi-port/`): `fiber.c` (no signals/POSIX
+     timers: sleep via `nanosleep`), `memory.c` (heap from `malloc`, TeaVM's own Emscripten branch), `file.c`
+     (no `pwd.h`, no `chmod`), and a **TeaVM 32-bit bug**: `arrayclass.c`'s dynamic class pool is not 8-aligned on
+     wasm32 while class pointers are packed `>> 3` (trap "uninitialized element" on the first array clone). Exceptions
+     use setjmp/longjmp lowered to wasm exception handling (`-mllvm -wasm-enable-sjlj`, wasmtime `-W exceptions=y`).
+
+## 3. What the JIT can emit on a host with no runtime compile
+
+A host that refuses `WebAssembly.compile` on runtime bytes leaves exactly these options:
+
+1. **Ahead of time, at bundle time** (fastest, and possible everywhere): the guest jar is known when the bundle is
+   built, so endive's build-time compiler + TeaVM run on the JVM and the guest's code ships inside the one module.
+   This is not a JIT; it is the honest best answer for Cloudflare when the code is known in advance.
+2. **TeaVM-in-wasm as the optimizing tier of an interpreter**: hot wasm function → endive's compiler (ASM, emits
+   class bytes; no class loading needed to *produce* them) → TeaVM parser + SSA optimizer in-module (inlining,
+   GVN, constant folding, loop-invariant motion) → lowered to a compact register bytecode with superinstructions,
+   run by a dispatch loop precompiled into the module. No new module is instantiated. Expected gain over endive's
+   stack interpreter is a constant factor (register form, fewer dispatches), not JIT speed. TeaVM's own
+   `org.teavm.model.Interpreter` is not that engine: it boxes every value and calls methods by reflection.
+3. **Closure compilation**: the optimized IR becomes a tree of precompiled handler functions reached through a
+   `funcref` table (`call_indirect`/`call_ref`), again with no new module.
+4. On hosts that *do* allow compilation (wasmtime, browsers, Node): TeaVM-in-wasm's WasmGC backend writes a module
+   and the host instantiates it. But TeaVM is a whole-program compiler (class ids, vtables and the runtime are laid
+   out per program), so in-module it can only produce self-contained modules; Track A's direct wasm emission is the
+   better JIT there.
+
+## 4. Risks
+
+- Size: 11.4 MB of image plus the class files TeaVM reads (54 MB unpacked for the whole TeaVM class path; the
+  reachable subset is much smaller but must ship). Cloudflare's Worker size limit is far below the unpacked set.
+- Memory: TeaVM's dependency analysis is allocation-heavy; the image is configured with a 1.5 GiB heap. Workers
+  allow 128 MB.
+- Latency: TeaVM is a whole-program AOT compiler; a per-method JIT needs a much smaller slice (parser + SSA +
+  optimizer) driven directly, not `TeaVM.build`.
+- The metaprogramming plugin and anything else that needs class loading cannot run in-module.
+
+## 5. Proof and receipts
+
+(in progress; see the mailbox for the latest)
