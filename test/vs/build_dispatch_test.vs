@@ -325,3 +325,66 @@
                                ch {:label "//mini/py:fetch" :key "k2"})]
       (is (= :host (:route h)))
       (is (= verbatim (:log (first (filter (fn [n] (= :refused (:kind n))) (d/channel-notes ch)))))))))
+
+;; ── build failure can never pass (Toby/landing lane 2026-11-30 4:15 AM ET: J's W6-A (2) BEP said BUILD_FAILURE and the
+;;    gate tool printed :built + installed). Real Bazel 8 BEP JSON omits proto3 defaults: a failed action has no
+;;    "success" key, a failed target's "completed" has none, and buildFinished has no overallSuccess. ───────────────────
+(deftest build-finished-reads-real-streams
+  (is (= {:success false :exit-name "BUILD_FAILURE" :exit-code 1}
+         (d/build-finished (d/parse-bep (slurp-fixture "real-lpy-build-failure.jsonl")))))
+  (is (= {:success false :exit-name "BUILD_FAILURE" :exit-code 1}
+         (d/build-finished (d/parse-bep (slurp-fixture "real-lpy-finished-failure.jsonl")))))
+  (is (= {:success true :exit-name "SUCCESS" :exit-code 0}
+         (d/build-finished (d/parse-bep (slurp-fixture "real-lpy-miss.jsonl")))))
+  (is (nil? (d/build-finished (d/parse-bep "")))))
+
+(deftest real-failed-action-without-success-key-is-failed
+  (let [notes (d/notifications (d/parse-bep (slurp-fixture "real-lpy-build-failure.jsonl")))]
+    (is (= [:failed :failed] (kinds notes)) "the action (no success key) and the target (no success key)")
+    (is (every? (fn [n] (= "//:mini_paths" (:label n))) notes))
+    (is (some (fn [n] (str/includes? (or (:log n) "") "wasm trap")) notes) "the trap in the stderr progress reaches a failed note")))
+
+(deftest dispatch-plan-real-build-failure-installs-nothing
+  (let [inst (d/recording-installer)
+        r (d/dispatch-plan {:targets ["//:mini_paths"] :installer inst
+                            :bep-text (slurp-fixture "real-lpy-build-failure.jsonl")})]
+    (is (false? (:ok r)))
+    (is (nil? (:installed r)))
+    (is (= [] (vec (d/installer-log inst))))
+    (is (= "BUILD_FAILURE" (:exit-name (:build-finished r))))))
+
+(deftest dispatch-plan-finished-failure-alone-fails
+  (testing "buildFinished BUILD_FAILURE fails the dispatch even when every action event says success"
+    (let [inst (d/recording-installer)
+          r (d/dispatch-plan {:targets ["//:mini_paths"] :installer inst
+                              :bep-text (slurp-fixture "real-lpy-finished-failure.jsonl")})]
+      (is (false? (:ok r)))
+      (is (nil? (:installed r)))
+      (is (= [] (vec (d/installer-log inst))))
+      (is (= [:building :failed] (kinds (:notifications r))))
+      (is (= "buildFinished BUILD_FAILURE (exit code 1)" (:log (last (:notifications r))))))))
+
+(deftest host-route-throws-on-build-failure
+  (doseq [f ["real-lpy-build-failure.jsonl" "real-lpy-finished-failure.jsonl"]]
+    (let [routes (d/engine-routes {:bep-for (fn [e] (slurp-fixture f)) :session (d/atom-channel)
+                                   :installer (d/recording-installer)})
+          m (thrown-msg (fn [] ((:execute routes) {:label "//:mini_paths" :key "k"})))
+          data (thrown-data (fn [] ((:execute routes) {:label "//:mini_paths" :key "k"})))]
+      (is (= "host Bazel dispatch failed: //:mini_paths" m) f)
+      (is (= 3 (:tier data)) f))))
+
+(deftest bep-verdict-never-passes-a-failed-build
+  (let [ok (d/parse-bep (slurp-fixture "real-lpy-miss.jsonl"))
+        fail (d/parse-bep (slurp-fixture "real-lpy-build-failure.jsonl"))
+        fin (d/parse-bep (slurp-fixture "real-lpy-finished-failure.jsonl"))
+        legacy (d/parse-bep (slurp-fixture "failure.jsonl"))
+        truncated (vec (butlast ok))]
+    (is (= {:ok true :reason "buildFinished SUCCESS"} (d/bep-verdict ok nil)))
+    (is (= {:ok true :reason "buildFinished SUCCESS, recorded exit 0"} (d/bep-verdict ok 0)))
+    (testing "exit 1 recorded: FAIL even over a successful stream"
+      (is (= {:ok false :reason "recorded Bazel exit 1 (must be 0)"} (d/bep-verdict ok 1))))
+    (is (= {:ok false :reason "buildFinished BUILD_FAILURE (exit code 1)"} (d/bep-verdict fail nil)))
+    (is (= {:ok false :reason "recorded Bazel exit 1 (must be 0)"} (d/bep-verdict fail 1)))
+    (is (= {:ok false :reason "buildFinished BUILD_FAILURE (exit code 1)"} (d/bep-verdict fin nil)))
+    (is (= {:ok false :reason "buildFinished BUILD_FAILURE (exit code 1)"} (d/bep-verdict legacy nil)))
+    (is (= {:ok false :reason "BEP stream has no buildFinished event"} (d/bep-verdict truncated nil)))))

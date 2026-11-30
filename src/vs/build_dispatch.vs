@@ -112,7 +112,7 @@
                 log (let [own (action-log action progress)]
                       (if (pos? (count own)) own plog))
                 kind (cond
-                       (false? success) :failed
+                       (not (true? success)) :failed   ; proto3 JSON omits success=false
                        (cache-strategy? strategy) :cached
                        :else :building)
                 n (note kind ev {:label label
@@ -122,7 +122,7 @@
                                  :success success})]
             (recur (rest evs) "" (conj out n)))
 
-          (and completed (false? (get completed "success")))
+          (and completed (not (true? (get completed "success"))))
           (let [id (ev-get ev :id)
                 label (or (get-in id ["targetCompleted" "label"])
                           (get-in id ["targetCompleted" :label]))
@@ -226,6 +226,32 @@
                                   (= :cached (:kind n))))
                             notes)))))
 
+(defn build-finished
+  "the stream's buildFinished verdict, nil when the stream has none: {:success :exit-name :exit-code}. Bazel prints BEP
+   JSON with proto3 defaults omitted, so a missing overallSuccess is false and a missing exitCode.code is 0; success
+   needs exit code 0 with name SUCCESS (or no name), or overallSuccess true when no exitCode is present."
+  [events]
+  (when-let [f (some (fn [ev] (when (get (ev-get ev :id) "buildFinished") (or (finished-of ev) {}))) events)]
+    (let [ec (get f "exitCode")
+          nm (when ec (get ec "name"))
+          code (if ec (or (get ec "code") 0) (if (true? (get f "overallSuccess")) 0 1))
+          ok (if ec (and (= 0 code) (or (nil? nm) (= "SUCCESS" nm))) (true? (get f "overallSuccess")))]
+      {:success ok :exit-name (or nm (if ok "SUCCESS" "FAILURE")) :exit-code code})))
+
+(defn bep-verdict
+  "the gate verdict over a host-Bazel build: {:ok :reason}. FAIL when the recorded Bazel exit (an integer, nil when not
+   recorded) is nonzero, when the stream has no buildFinished event (truncated or not a build), when buildFinished is
+   not SUCCESS, or when any action or target completion failed. :reason names the first failing condition."
+  [events exit]
+  (let [bf (build-finished events)
+        failed (first (filter (fn [n] (= :failed (:kind n))) (notifications events)))]
+    (cond
+      (and (some? exit) (not= 0 exit)) {:ok false :reason (str "recorded Bazel exit " exit " (must be 0)")}
+      (nil? bf) {:ok false :reason "BEP stream has no buildFinished event"}
+      (not (:success bf)) {:ok false :reason (str "buildFinished " (:exit-name bf) " (exit code " (:exit-code bf) ")")}
+      failed {:ok false :reason (str "failed " (or (:mnemonic failed) "target") " " (:label failed))}
+      :else {:ok true :reason (str "buildFinished " (:exit-name bf) (if (some? exit) (str ", recorded exit " exit) ""))})))
+
 (defn dispatch-plan
   "Pure route: given opts (bazel-command opts + :session, :installer,
    :bep-text or :events), build the CLI, parse BEP, emit notifications
@@ -235,7 +261,13 @@
   [opts]
   (let [cmd (bazel-command opts)
         evs (or (:events opts) (parse-bep (or (:bep-text opts) "")))
-        notes (notifications evs)
+        notes0 (notifications evs)
+        bf (build-finished evs)
+        ;; a stream whose buildFinished is not SUCCESS is a failed build even when no action or target event says so
+        notes (if (and bf (not (:success bf)) (not (some (fn [n] (= :failed (:kind n))) notes0)))
+                (conj notes0 {:kind :failed :label (or (:label (first notes0)) (first (:targets opts)))
+                              :log (str "buildFinished " (:exit-name bf) " (exit code " (:exit-code bf) ")") :success false})
+                notes0)
         ch (or (:session opts) (atom-channel))
         inst (or (:installer opts) (recording-installer))
         failed (seq (filter (fn [n] (= :failed (:kind n))) notes))
@@ -251,6 +283,7 @@
     {:command cmd
      :notifications notes
      :installed installed
+     :build-finished bf
      :ok (not failed)}))
 
 ;; ── the in-guest route (§2.1 'in-guest endive route with tool-world check'; §3.6; W6-C, folded from vs.build-guest) ──

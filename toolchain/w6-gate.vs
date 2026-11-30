@@ -4,14 +4,18 @@
      bin/vs run toolchain/w6-gate.vs w6c            W6-C: in-guest route under grant; the grant-refusal fixture's §3.6
                                                     explanation VERBATIM with the host fallback; the instance-start world
                                                     check; the startup check (check-announced!, no grant) catching a host/program mismatch
-     bin/vs run toolchain/w6-gate.vs w6a <bep.json> W6-A live: a host-Bazel BEP stream of the :lpy leg
+     bin/vs run toolchain/w6-gate.vs w6a <bep.json> [bazel-exit]  W6-A live: a host-Bazel BEP stream of the :lpy leg
                                                     (basilisp_library //:mini_paths, examples/lpy-mini) through engine B's
                                                     dispatch: notifications, install of the .lpy.leg, dependent reload-pending
-     bin/vs run toolchain/w6-gate.vs w6b <bep.json> W6-B: a host-Bazel BEP stream (--build_event_json_file of a
+     bin/vs run toolchain/w6-gate.vs w6b <bep.json> [bazel-exit]  W6-B: a host-Bazel BEP stream (--build_event_json_file of a
                                                     TeaVM build of //:mini_java_teavm) through engine B's dispatch: the
                                                     session notifications, the install through W6-A's reload installer,
                                                     the dependent left reload-pending (:wait-crossing)
-   <bep.json> is relative to the cwd (the guest root). One `W6-x <check> PASS|FAIL …` line per check, then
+   <bep.json> is relative to the cwd (the guest root); [bazel-exit] is the recorded exit of the Bazel command (optional).
+   BUILD VERDICT FIRST (vs.build-dispatch/bep-verdict): a nonzero recorded exit, a missing buildFinished, a
+   buildFinished other than SUCCESS, or any failed action/target makes `W6-x build-succeeded FAIL · <reason>` and
+   every other row of that leg FAIL with the same reason — a failed build is never certified as built.
+   One `W6-x <check> PASS|FAIL …` line per check, then
    `W6-x GATE PASS|FAIL`. Exit 0 PASS · 1 FAIL · 2 usage." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
@@ -70,8 +74,12 @@
 (defn- host-leg
   "one unit built by host Bazel (BEP text), dispatched through engine B into W6-A's reload installer; its dependent
    :app left reload-pending under the default policy (:wait-crossing, DP-3)"
-  [gate bep-path unit label rule suffix]
+  [gate bep-path exit unit label rule suffix]
   (let [text (slurp bep-path)
+        v (d/bep-verdict (d/parse-bep text) exit)
+        built (:ok v)
+        why (fn [detail] (if built detail (str "build failed: " (:reason v) " · " detail)))
+        v0 (line gate "build-succeeded" built (:reason v))
         g (-> (eng/empty-graph) (eng/add-unit unit :ns) (eng/add-unit :app :ns) (eng/add-dep :app unit)
               (assoc-in [:units unit :label] label) (assoc-in [:units :app :label] "//mini:app")
               (eng/set-action unit {:rule rule :tool {:id (name unit) :digest "w6-gate"} :cmd ["bazel"] :env {} :grant nil})
@@ -86,21 +94,22 @@
         kinds (mapv :kind (d/channel-notes ch))
         ins (first (d/reload-installed inst))
         row (last (:log (:g r)))
-        a (line gate "dispatched-via-host" (and (nil? (:err r)) (= 3 (:tier row)) (= :built (:outcome row)) (= label (:label row)))
-                (if (:err r) (str "error " (:err r)) (str "log " (pr-str (select-keys row [:label :tier :outcome])))))
-        b (line gate "bep-notifications" (some (fn [k] (or (= k :building) (= k :cached))) kinds) (pr-str kinds))
-        c (line gate "installed" (some (fn [p] (str/ends-with? (str p) suffix)) (:outputs ins)) (pr-str (:outputs ins)))
-        e (line gate "dependent-reload-pending" (= [:app] (:reload ins)) (str "reload " (pr-str (:reload ins)) " policy " bi/default-policy))
-        ok (and a b c e)]
+        a (line gate "dispatched-via-host" (and built (nil? (:err r)) (= 3 (:tier row)) (= :built (:outcome row)) (= label (:label row)))
+                (why (if (:err r) (str "error " (:err r)) (str "log " (pr-str (select-keys row [:label :tier :outcome]))))))
+        b (line gate "bep-notifications" (and built (some (fn [k] (or (= k :building) (= k :cached))) kinds)) (why (pr-str kinds)))
+        c (line gate "installed" (and built (some (fn [p] (str/ends-with? (str p) suffix)) (:outputs ins))) (why (pr-str (:outputs ins))))
+        e (line gate "dependent-reload-pending" (and built (= [:app] (:reload ins))) (why (str "reload " (pr-str (:reload ins)) " policy " bi/default-policy)))
+        ok (and v0 a b c e)]
     (println (str gate " GATE " (if ok "PASS" "FAIL")))
     ok))
 
-(defn w6b [bep-path] (host-leg "W6-B" bep-path :teavm "//:mini_java_teavm" :vs.build/teavm "classes.wasm"))
-(defn w6a [bep-path] (host-leg "W6-A" bep-path :lpy "//:mini_paths" :vs.build/lpy ".lpy.leg"))
+(defn w6b [bep-path exit] (host-leg "W6-B" bep-path exit :teavm "//:mini_java_teavm" :vs.build/teavm "classes.wasm"))
+(defn w6a [bep-path exit] (host-leg "W6-A" bep-path exit :lpy "//:mini_paths" :vs.build/lpy ".lpy.leg"))
 
-(let [[mode p] (vec *command-line-args*)
+(let [[mode p x] (vec *command-line-args*)
+      exit (when x (if (re-matches #"-?[0-9]+" x) (parse-long x) (do (println (str "usage: bazel-exit must be an integer, got " x)) (System/exit 2))))
       ok (cond (= mode "w6c") (w6c)
-               (and (= mode "w6a") p) (w6a p)
-               (and (= mode "w6b") p) (w6b p)
-               :else (do (println "usage: w6-gate.vs w6c | w6a <bep.json> | w6b <bep.json>") (System/exit 2)))]
+               (and (= mode "w6a") p) (w6a p exit)
+               (and (= mode "w6b") p) (w6b p exit)
+               :else (do (println "usage: w6-gate.vs w6c | w6a <bep.json> [bazel-exit] | w6b <bep.json> [bazel-exit]") (System/exit 2)))]
   (when-not ok (System/exit 1)))
