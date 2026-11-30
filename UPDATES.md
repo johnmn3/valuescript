@@ -3986,3 +3986,14 @@ Moved: none on the lanes — no lane branch moved since the 18:41 ET run (git ls
 Running: W4-B Basilisp — gate: miniature Python dep compiles, subprocess finding fixture fires, determinism proof green · gate claimed, not yet landed · next: stream-1 landing; under John's 6:24 PM ET ruling the :lpy leg is recorded UNPROVEN with its 9 extra capabilities listed and counts RED until a spawn grant exists, and a defect is filed against this lane (build the runtime without those imports, or start it with only the budgeted ones). W4-C Go + jank — gate: miniature Go dep builds, os/exec finding fixture fires, jank builds with declared caps and Layer-2 proof only · not done · next: lane re-pins sister_glojure to J's reproducible digest or identifies the build-input difference, and stages the pinned jank deb into J's tier-2 CAS or re-measures its pin, then the venue legs re-run. W4-D drift + budgets — gate: doctored module fails naming the capability, budget-violating library hard-errors, lockfile proven sets populated · not done · next: rework to John's 6:24 PM ET ruling shape — every sister runtime's full reach mapped as its ceiling, the cohost harness enforces runtime reach ∩ spawn grant ⊆ the library's declared needs at spawn, gates fail any runtime with no capability map on file. Item 9 capability Phase 1 — gate: named by the lane at 17:36 ET with its checklist published · not done · next: stream-1 landing, in the coordinator's Wave 4 landing set. Session follow-on — NOT LANDED, no change; lands separately via stream-1 pair production.
 Next: stream 1 schedules the Wave 4 landing (A already gate-PASS and dropped, B, C, D, plus items 9 and 10) — C cannot land until its venue blockers clear; W4-D reworks under John's ruling; W4-B's lane answers the filed defect.
 Blocked: W4-C venue legs blocked on the glojure digest mismatch and the missing pinned jank deb, as above. Load1 2.37 at run start, 2.79 at the final check; no timing claim beyond the lanes' own reported numbers.
+
+## UPDATE — 2026-11-29 19:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 18:23 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator replies since the 18:23 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 4.08 at first check.
