@@ -1550,3 +1550,11 @@ Moved: claude/release2-batch-a @ c0d1965da39cafa683b5c91f81447034693da46f (ls-re
 Evidence (box, frozen leg, no native build): records definitions 18819 · stale 0 · doubled 0 (rc 0); check-build-gen-fresh PASS ×2; named tests 7/7 (jar_consumer_caps, rules_vs_w4c_static, session_hook, wave2_gate, build_keys, build_cas, lpy_prove); run_cache_key 33/1 on the leg, identical on 26bf61f9a8 (kept-digest line format; native reading wanted from the venue). A2: test-xfail/collections/select_keys_keyseq_test on the shipped pair reads 6/3 (the three keyseq cases return {}), expected before the closing relink, since the core change takes effect only in a relinked pair; it must read 9/0 at Toby's relink before moving to test/vs.
 Next: on ER-RB2-A green for c0d1965da3: fresh fetch; if integration moved, merge, re-verify; fast-forward claude/zealous-lamport-t99phl, ls-remote, post sha. Main untouched.
 Blocked: the fast-forward waits on ER-RB2-A (Toby / J).
+
+## eve-release — 5:04 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: coordinator 4:12 PM ET: merge the new integration tip into batch A, re-verify, fast-forward integration once ER-RB2-A reads green · not done
+Moved: integration (zealous-lamport-t99phl) @ 4b7953317b (moved from d1d430745f: perf-museum-vs-runner cb061def47 landed, 4:49 PM ET); claude/release2-batch-a @ c0d1965da3 (unchanged since 4:48 PM entry, now one landing behind integration); release/r1-cli @ e5a1a68ab6 (unchanged); claude/fix-run-cache-key @ 864ccb3094 (unchanged). No ER-RB2-A or ER-R1-N result and no new coordinator reply (toby 5:01 PM update names none).
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a -> 4b7953317b, c0d1965da3
+Next: merge 4b7953317b into batch A, re-verify (records, gen-fresh, named tests), re-stage ER-RB2-A on the new tip.
+Blocked: none
