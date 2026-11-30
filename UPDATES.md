@@ -69,3 +69,26 @@ Evidence: (1) PAR's emission written by hand, priced by the shipped compiler —
   scratch bash on this box, outside the pipeline; the .vs harness for them (as toolchain/link-latency.vs does it) is owed if they are kept.
 Next: the one probe pair (`bin/vs build --link`, started 2:17 AM ET, alone on the box), then par_seed_in_place_test + the named tests + fuse_rows at 3 processes on it.
 Blocked: none
+
+## Perf-C — 2026-11-30 2:39 AM ET
+Lane: unit 1 — PAR's seed in place (perfc/par-seed)
+Gate: the fused rows within 1.2x of the VS_PAR=0 column with PAR on, 3 processes · done. par_seed_in_place_test on a pair · done (20 passed, 0 failed). Named tests on the pair · running.
+Moved: perfc/par-seed @ 284bfdb077cac6f544a35a550c48adcdc4ca4e58 (ls-remote verified) — receipts of the probe pair added (bench/perfc/runs-2026-11-30/pp1-*.txt)
+Evidence: probe pair by `bin/vs build --link /home/user/pp1` — "RECORDS-CHECK: definitions 18635 · stale 0 · doubled 0", "linked …/byform.wasm 060084b14f60f464",
+  13 m 18 s wall on box `vm` (4 cores). Then `VS_ENGINE=wasmtime VALUESCRIPT_PATH=<byform.wasm> VS_WORKERS=1 bin/vs run bench/perfc/fuse_rows.vs 100000 5`,
+  default switches (PAR on, F6 on), three processes, load 1.0–1.1; ns an element, median of each process (allocs an element) — BEFORE is the shipped
+  pair's one process so far (two more running now):
+    (reduce + 0 (map f (range n)))        before 1,529 (2.69)  after 19.8 · 11.4 · 11.5 (0)
+    map → filter → map → reduce +         before   847 (1.92)  after 20.3 · 12.5 · 11.7 (0)
+    (count (filter even? (map f …)))      before   431 (0.67)  after 19.7 · 11.8 · 13.3 (0)
+    map-indexed                           before   917 (1.67)  after  2.1 ·  1.6 ·  2.9 (0)
+    a stage closing over a let local      before   634 (1.21)  after 10.6 ·  8.5 · 10.3 (0)
+    a stage reading a parameter           before 1,110 (2.69)  after 10.8 ·  8.3 · 10.8 (0)
+    transduce                             before   295 (0.67)  after  1.8 ·  1.4 ·  2.5 (0)
+    (reduce + 0 (sequence xf …))          before   800 (1.21)  after 10.5 · 11.4 · 11.3 (0)
+    (reduce max 0 (map f …))              before   859 (1.34)  after  9.7 · 10.0 · 10.2 (0)
+    take-while                            before   901 (1.69)  after 141.9 · 111.3 · 139.2 (0.34)
+  Not moved by this unit, as the scoreboard said: first of a filter 355–494 (1.34), some 622–802 (2.0), into-xf 917–953 (0.80), mapcat 26,052–27,159 (28.7).
+  With VS_F6=0 on the pair the rows read F1 alone again (sum 1.7, count 10.8, reduce-max 1.4).
+Next: the named tests on the pair (c9_fused_slice, c9_slice_codes, auto_par_fuse, auto_par_scan, fold_par, fuse_profiles, tatwd_d3_bars, tl_04b_fusion_equals_unfused), the two remaining BEFORE processes, then the landing request.
+Blocked: none
