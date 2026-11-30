@@ -213,6 +213,6 @@ The first census test attempts walled on `Unmatched delimiter: )` at col 84 beca
 6. Lower Family B (and A, where a handle names an arm/fd) to existing frames/arms, keeping the in-memory path for `vs test` (no host) (F3, F4) — done; see F3/F4 rows.
 7. G1 — **met** (no new failures vs integration `ae99ee3df7`; both 112/5/2). W3 remains out of scope (core).
 
-The proposed Phase 1 GATE (§11 unchanged-green relative to integration + §11 conformance/error-shape + §2 constructor census) is **met**. The new stream-1 pin is the F3/F4 landing sha on `claude/bazel-cap-p1`, named in the mailbox and in the F3/F4 run section once that commit exists.
+The proposed Phase 1 GATE (§11 unchanged-green relative to integration + §11 conformance/error-shape + §2 constructor census) is **met**. New stream-1 pin: `e19cedd37366940e025154ce5cdb084da073c20b` (the F3/F4 landing on `claude/bazel-cap-p1`). This supersedes the earlier item-9 pin `21d4afd34c7` for the completed Phase 1 follow-on.
 
 Not remaining for this phase: W2 (Phase 3 bake), W3 (core, forbidden), Phase 0 census, ISql.

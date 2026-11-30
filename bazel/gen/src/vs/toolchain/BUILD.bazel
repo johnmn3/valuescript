@@ -374,6 +374,26 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.glj-grant",
+    ns = "vs.toolchain.glj-grant",
+    srcs = ["//:src/vs/toolchain/glj_grant.vs"],
+    deps = [
+        "//bazel/gen/src/vs/host:vs.host.roots",
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.toolchain.build-proof",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.image",
     ns = "vs.toolchain.image",
     srcs = ["//:src/vs/toolchain/image.vs"],
@@ -397,6 +417,30 @@ vs_library(
     ns = "vs.toolchain.link-latency",
     srcs = ["//:src/vs/toolchain/link_latency.vs"],
     deps = [":vs.toolchain.session"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.link-latency-run",
+    ns = "vs.toolchain.link-latency-run",
+    srcs = ["//:src/vs/toolchain/link_latency_run.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.build-engine",
+        "//bazel/gen/src/vs:vs.build-install",
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.link-latency",
+        ":vs.toolchain.repl-build",
+        ":vs.toolchain.session",
+    ],
     sisters = [
         "cloudflare",
         "eve-mmap",
