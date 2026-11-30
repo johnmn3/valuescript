@@ -1,0 +1,16 @@
+ 06:31:01 up 26 min,  0 user,  load average: 0.94, 0.95, 0.92
+ROW range-inplace 5000250000 med 1469.39298 min 1302.54211 max 1513.89639 allocs/el 2.68605
+ROW range-param 5000250000 med 1407.18042 min 1180.71055 max 1674.35274 allocs/el 2.68588
+ROW range-local 5000250000 med 1369.37153 min 1354.46508 max 1377.43743 allocs/el 2.68605
+ROW vec-param 5000250000 med 1740.94934 min 1715.24675 max 2438.88336 allocs/el 3.03047
+ROW vec-local 5000250000 med 1698.64359 min 1437.6619 max 1779.90325 allocs/el 3.03047
+ROW vec-plain-reduce 4999950000 med 1504.21505 min 1499.00221 max 1977.6209 allocs/el 2.34125
+ROW range-plain-reduce 4999950000 med 2186.78765 min 2046.92891 max 2896.23752 allocs/el 3.64519
+ROW vec-count 50000 med 890.19942 min 876.76769 max 918.01732 allocs/el 1.18956
+ROW vec-hand 5000250000 med 1065.53183 min 845.7833 max 1322.87816 allocs/el 1.68577
+DONE
+
+real	0m46.877s
+user	0m48.130s
+sys	0m0.677s
+exit=0

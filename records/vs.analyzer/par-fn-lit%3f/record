@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/par-fn-lit?
+source src/vs/analyzer.vs
+span sha256:93b162ab0a16163d0b66d8bf040a3abc7da02cbc68b0b2469057a6cce5409329 359
+module fn fn.wasm sha256:c5aafb00df1cea3c904fc4b1288873ffaf34f9cd6a0cbb0a9c54b1e06fe203c5 1321 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "values-equal"
+leaf fn 4 "fn*"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

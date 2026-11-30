@@ -1,0 +1,1 @@
+{:leg-sha256 "d6f53ef9b4fbc0ec89225cd86d22789ee3185ba978aa33978b357ffeb170d74c", :label "//src/mini:mini.core", :leg :vs, :imports [["wasi_snapshot_preview1" "fd_write" ["wasi:cli/stderr" "wasi:cli/stdout" "wasi:filesystem/types" "wasi:io/streams"]] ["wasi_snapshot_preview1" "sock_send" ["wasi:sockets/tcp" "wasi:sockets/udp"]]]}

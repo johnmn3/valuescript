@@ -1,0 +1,8 @@
+== test 02:30:36 ET load 1.00 1.26 1.27 builder 060084b14f60f464
+  PASS    vs/par_seed_in_place_test.vs  (20 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+
+real	0m43.960s
+user	0m45.179s
+sys	0m1.115s
+rc=0
