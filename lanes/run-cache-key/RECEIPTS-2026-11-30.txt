@@ -1,0 +1,77 @@
+claude/fix-run-cache-key receipts (box, wasmtime 45.0.1, leg: VS_ENGINE=wasmtime; bigjob.lock held by teavm-driver, run one job at a time)
+
+### run_cache_key-1.log
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  WALLED(run: form 1229 throw #error {  :cause "integer overflow"  :via  [{:type java.lang.ArithmeticException    :message "integer overflow"}]  :trace  []}) vs/run_cache_key_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
+
+real	2m40.611s
+user	9m49.444s
+sys	0m16.858s
+rc=1
+
+### run_cache_key-2.log
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  PASS    vs/run_cache_key_test.vs  (21 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+
+real	2m33.705s
+user	9m49.540s
+sys	0m18.277s
+rc=0
+
+### main_test-1.log
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  FAIL    vs/main_test.vs  (228 passed, 6 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+
+real	1m15.251s
+user	1m24.969s
+sys	0m11.445s
+rc=1
+
+### main_test-base.log
+== main_test on pristine integration aca968c57d 08:06:02 ET  08:06:02 up 2 days,  6:54,  0 users,  load average: 3.79, 3.88, 4.49
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  WALLED(run: form 1233 throw #error {  :cause "integer overflow"  :via  [{:type java.lang.ArithmeticException    :message "integer overflow"}]  :trace  []}) vs/main_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
+rc=1
+
+### gen-fresh-1.log
+== gen-fresh 08:11:45 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/gen.manifest
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/keys.edn
+rc=1
+
+### build-starlark-1.log
+== build-starlark 08:13:38 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+build-starlark: 55 files -> . · tree stamp 65fb83ca2d40dfa954fdacd18424a5c37611bd4e563d9b10dfc3706edca1685a
+rc=0
+
+### gen-fresh-2.log
+== gen-fresh 08:15:22 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+rc=0
+
+### records-1.log
+I 1003 9104 9217 164493
+B 979 1674 66 42098
+L 2935745 1735 5 993
+U 1 0 0 0
+LINK-TEMPLATE valuescript.wasm (the core does not carry 1 name(s) this program names: U 1)
+RECORDS-CHECK-KERNEL: 3731 kernel-port records · layout kernel · minter 6452f0b0b07e20c3 486 7c781f158d7e89af 82 7f54f5677572151f 3105 a1e26109de831770 36 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 18634 · stale 0 · doubled 0 · layout value 13057 collection 2077 none 1846 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 14903 (shown equivalent per file: 772121dabcafbc4d f7a16406d0478f27)
+rc=0
+
+### main_test FAIL lines — this branch (bin/vs run test/vs/main_test.vs) and integration aca968c57d + only the fs.vs fix: identical (diff empty)
+FAIL: (= #{"vs test" "vs edit" "vs src!" "vs compile" "vs src" "vs count" "vs dwarf" "vs " "vs -h" "vs detranspile" "vs -V" "vs -M" "vs <file.vs>" "vs -Sdescribe"} #{"vs test" "vs edit" "vs src!" "vs 
+FAIL: (= ["vs edit" ["  vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>" "                                        edit <file> in Veil, the code editor: on this terminal, or in a 
+FAIL: (= ["/src/vs/cljs/json.vs" "/src/vs/host.vs" "/src/vs/fetch.vs"] ["/src/vs/cljs/json.vs" "/src/vs/cap.vs" "/src/vs/host/err.vs" "/src/vs/host/lower.vs" "/src/vs/host/frame.vs" "/src/vs/host/wasi
+FAIL: (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"] ())
+FAIL: (= "/src/vs/eve_disk.vs" nil)
+FAIL: (= 21 0)
