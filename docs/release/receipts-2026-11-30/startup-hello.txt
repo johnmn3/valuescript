@@ -1,0 +1,13 @@
+SPAWN cwd /workspace/perf-tmp/r4/m
+SPAWN env 
+SPAWN argv /workspace/perf-tmp/r4/m/hello
+REP 0 load1-start 11.19 load1-end 11.19 wall-ms 78.1 exit 0
+  THREADS peak-total 2 peak-by-name {"hello" 2} samples 1
+   hello from valuescript [] 499500
+REP 1 load1-start 11.19 load1-end 11.19 wall-ms 52.9 exit 0
+  THREADS peak-total 2 peak-by-name {"hello" 2} samples 1
+   hello from valuescript [] 499500
+REP 2 load1-start 11.19 load1-end 11.19 wall-ms 57.9 exit 0
+  THREADS peak-total 2 peak-by-name {"hello" 2} samples 1
+   hello from valuescript [] 499500
+SUMMARY wall-ms median 57.9 min 52.9 max 78.1 n 3
