@@ -282,3 +282,34 @@ Provenance: branch `grok/par-fused-reduce-z` merged with `origin/claude/zealous-
    - `VS_F6=0, VS_PAR=0`: `1w fold-ms 3,696 (load1 7.99)` -> `4w fold-ms 3,881 (load1 7.53)`.
    - `VS_F6` unset: `VS_PAR=1 4w fold-ms 2,510 (load1 7.33)`, `VS_PAR=0 4w fold-ms 2,405 (load1 7.30)`.
 4. **Compile wall (`VS_COMPILE_CACHE=0`, `vanilla_stream.vs`):** `VS_PAR=1` 12559 ms vs `VS_PAR=0` 9552 ms.
+
+## Calm-gated and noted-load verification (2026-11-30, box)
+
+Provenance: `grok/par-fused-reduce-z` @ `acc87a7155`; builder = this tree's `src/vs/kernel/wasm/valuescript.wasm` (`f7a16406d0478f27…`). `VALUESCRIPT_PATH` unset. `VS_ENGINE=wasmtime`. `VS_ROW` unset. Hashes are SHA-256 of the `{…}` map line plus the `stations=N` line (no MAIN). cfast on this box's files: v500k `5876a4408aec023a…`, m5 `1574a5dda1af652f…`. Every vanilla row below is IDENTICAL to cfast.
+
+Calm gate used for the short rows was load1 ≤ 4.50 at start, relative to this box's idle band of 3.3–3.8. After 01:19 ET a teavm G01 session 3 held the box at load1 9–17, so the remaining m5 16-chunk rows, default-F6 confirmations, and probes were taken with load noted rather than skipped.
+
+1. **Honest PAR A/B (`vanilla_stream.vs`, `VS_F6=0`, chunk 250000 / 312500):**
+
+   | file  | PAR | w | fold-ms | wall-ms | ns/row | load1 start→end | gate | hash16           |
+   | ----- | --- | - | ------- | ------- | ------ | --------------- | ---- | ---------------- |
+   | v500k | 0   | 1 | 3520    | 3652    | 7304   | 4.38→4.35       | CALM | 5876a4408aec023a |
+   | v500k | 0   | 4 | 3593    | 3688    | 7376   | 4.35→4.80       | CALM | 5876a4408aec023a |
+   | v500k | 1   | 1 | 3594    | 3716    | 7432   | 4.14→4.05       | CALM | 5876a4408aec023a |
+   | v500k | 1   | 4 | 2392    | 2491    | 4982   | 4.05→4.05       | CALM | 5876a4408aec023a |
+   | m5    | 0   | 1 | 38908   | 39078   | 7816   | 4.05→4.82       | CALM | 1574a5dda1af652f |
+   | m5    | 0   | 4 | 51491   | 51959   | 10392  | 13.46→12.34     | noted | 1574a5dda1af652f |
+   | m5    | 1   | 1 | 37617   | 37953   | 7591   | 12.34→9.75      | noted | 1574a5dda1af652f |
+   | m5    | 1   | 4 | 20559   | 20746   | 4149   | 9.75→12.17      | noted | 1574a5dda1af652f |
+
+   v500k (2 units) PAR 1w→4w **1.50x** under the calm gate. m5 16-chunk PAR 1w→4w **1.83x** (37617/20559) with load1 9.75–12.17. VS_PAR=0 4w is sequential (calm v500k 3593 vs 3520; noted m5 51491 is slower than the calm 1w 38908, load 13.46).
+
+2. **Default F6 confirmatory 4w** (F6 DIRECT arm A' is already parallel; PAR is not the firing path). Noted load 11.99–12.56. v500k: PAR=0 fold-ms 2260 / PAR=1 2171. m5: PAR=0 14448 / PAR=1 19237 (PAR=1 slower at this load; not a PAR claim).
+
+3. **Probes** (noted load 11–17; answers exact on every arm):
+   - `par_collatz.vs` (n=200000): `best [156159 382]`, `odd-total 12084762`, `capped 1000162`, `long-ones 324 (26623 34239 35497 35655 37503) 199449`. VS_PAR=0: 1w 27720 / 4w 29351 (no speedup). VS_PAR=1: 1w 34003 / 4w 19058 (**1.78x**).
+   - `par_lines.vs` (this box's v500k.txt): `lines 500000 checksum 33368234 longest-name 26 neg-count 43595` on all four arms (independent check agrees; committed `ref-lines-v500k.txt` is from a different file). Timings at load1 12–17 are noisy and are not a scaling claim: VS_PAR=0 1w 65076 / 4w 43138; VS_PAR=1 1w 67083 / 4w 53459.
+
+4. **Compile wall** (`VS_COMPILE_CACHE=0`, load1 ~5–6): vanilla_stream VS_PAR=0 / VS_F6=0 32320 ms, VS_PAR=1 / VS_F6=0 36157 ms; default-F6 33676 / 39107; par_collatz 39719 / 50848; par_lines 33792 / 40246.
+
+5. **Tests:** `test/vs/fold_par_test.vs` on this tree's builder (`VS_ENGINE=wasmtime`, `VALUESCRIPT_PATH` unset): `VS_PAR=1` 78 passed, 0 failed (`VS-TEST: files=1 pass=1 fail=0 walled=0`, load1 14.01); `VS_PAR=0` 78 passed, 0 failed (load1 12.96).
