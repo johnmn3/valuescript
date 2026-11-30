@@ -269,7 +269,7 @@ the first probe.
 
 Provenance: branch `grok/par-fused-reduce-z` merged with `origin/claude/zealous-lamport-t99phl` (`1d444569dd`); shipped builder (`records.py check`: `definitions 18634 · stale 0 · doubled 0 · untagged 0 · unpriced 0`).
 
-1. **Probes (, , ):**
+1. **Probes (`par_collatz`, `par_lines`, `diag_lines`):**
    - `par_collatz.vs` (`n=200000`): answers exact across all arms; `VS_PAR=1 1w fold-ms 29,347 -> 4w 13,927` (2.10x speedup), `VS_PAR=0 1w 45,436 / 4w 108,221`.
    - `par_lines.vs` (`v500k`): identical output across all arms (`lines 500000 checksum 33368234 longest-name 26 neg-count 43595`).
    - `diag_lines.vs` (`4w`): `VS_PAR=1` spawns `stats2 [16 0]` (`sum-ms 54,738`); `VS_PAR=0` spawns `stats2 [0 0]` (`sum-ms 69,014`).
