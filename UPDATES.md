@@ -911,3 +911,49 @@ Evidence: NOTE ON "Main = integration = be025010468": integration is 6aff6fd6b53
   base, whether it merges clean (git merge-tree) — then the verdict from that plus the scoreboard's §3 and each lane's own receipts. No branch is deleted.
 Next: the triage table → the LAND set composed on perfc/release-2-perf → records check, named tests, three-process receipts → the tip for Toby.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 1:56 PM ET
+Lane: RELEASE 2, BATCH B (perf) — THE TRIAGE: one verdict for each of the 41 branches
+Gate: triage posted within the hour of your 1:42 PM order · done. perfc/release-2-perf composed and proven · started (its first cut, perfc/compose-2, is green).
+Moved: perfc/compose-2 @ 69172e1199e4 — ls-remote verified. Nothing to integration since 6aff6fd6b53a.
+Evidence: METHOD, against integration 6aff6fd6b53a: commits not carried (git cherry); source / record files touched since the merge base; `git merge-tree`; and for
+  every branch with source, how many of the lines it ADDED are absent from integration's copy of the same file ("absent n of m"). Facts: scratch r2/triage.tsv.
+  "To prove" = merged onto the composed tree, ONE harvest (stale 0 · doubled 0), its own tests and every perf pin at one and four workers; a branch that fails
+  that drops to WIP with the failing line. No branch is deleted.
+
+  LAND, BATCH B — code (in this order)
+    claude/perf-endive-jit @ 19d787eab4       15 commits past the landed 681cdaa8ee, merges clean. FIRST. Tests: endive-jit-test, invs-endive-test (JDK 25), build_jit_test.
+    perfc/dispatch-cost @ 9a28749105          THE LIGHT STEP. In perfc/compose-2, proven: par_light_steps_test 18/0 at four workers (6 checks failed before).
+    perfc/p1-generic-paths @ c591b710d8       agent P1's keyword unit. In perfc/compose-2, proven: p1_generic_paths_test in VS-TEST files=10 pass=10 fail=0.
+    grok/static-binding-vecs-z @ 7d32250a2c   SBV past what landed: analyzer.vs absent 253 of 291; its word "69/69 on both VS_SBV arms". No source conflict; records re-harvest. TO PROVE.
+    grok/keyed-state-z @ 93dbd565bb           two-record pair-step sites (record_bodies 204.01 → 24.00 allocs a unit, its word): analyzer.vs absent 390 of 1,941. Records re-harvest. TO PROVE.
+    claude/perf-museum-vs-runner @ cb061def47 the museum's runner in .vs (museum.vs, museum_run.vs, museum_test.vs "124 pass"): the 18 programs the Python harness ran. 2 source conflicts to resolve. TO PROVE.
+  LAND, BATCH B — docs, probes and receipts only (no corpus source; the branch's records, where it has any, are NOT taken)
+    perfc/wave8-scope (PLAN, RUNBOOK, scoreboard.vs, prim_rows, receipts) · perfc/vec-source (PERF-SCOREBOARD.md, unit-2 probes) · claude/perf-museum (results.tsv +196 rows,
+    receipts, hosts/jvm museum.clj + its alias; 1 conflict, deps.edn) · claude/perf-native-rows (receipts, native_rows.clj; 1 conflict, deps.edn) · claude/perf-jar-points
+    (RECEIPTS.md and its receipt files ONLY — its harness drives the in-VS stand-in removed at 0345be93d31d, by its own commit subject) · claude/perf-mapcat-c11 (the
+    attribution note and two probes) · claude/perf-par-seed (its before-receipts) · claude/perf-endive-jit-teavm (Track B design and receipts) · grok/par-fused-reduce-z
+    (PROGRESS and probes; no source) · grok/shape-museum-z (the museum scoreboard census) · perfb/tatwd-attribution (one doc).
+  KERNEL SUB-BATCH — needs ONE kernel build on the release base, so it rides the release's relink or the next one
+    perfc/kernel-u2-p5 @ a5ed02de32 (= perfc/p4b-call-views + perfc/p5-seal): WIP-not-ready. Built here at 1:11 PM (kernel pair 95ad4592efdd6fed). Gaps: P5's seal
+      turns attestation_test red (80 passed, 2 failed); P4b's before/after rows are being measured; John's open question on P5 (digest on first need).
+    perfc/p4b-call-views, perfc/p5-seal: carried by the line above; same verdict.
+    grok/fast-lines-z @ b29fd01598: WIP-not-ready. A kernel row (rt-utf8-valid-end, program_runtime.vs absent 43 of 53) and its interop callers; no pair proves it on this base.
+  WIP-not-ready
+    perfc/p2-raw-reads: the array edge is harvested (stale 0 · doubled 0); its own pin is 28 passed, 1 failed — the agent is on the failing case. Joins B when green.
+    perfc/p3-numbers: the Double-literal fix is proven on the old base (13.0 → 2.47 ns); the long loop for F1's indexed arm is in its link on the merged tip. Joins B when proven.
+    perfc/interop-long, perfc/interop-long-remint-wip: the fix does not work (two forms tried; java_parse_fast_form_test 19 passed, 12 failed). The producer is P3's.
+    grok/transducers-zhsp-z: analyzer.vs absent 131 of 926 (the zh-sp loop site); no pass line on a current base. grok/transducers-rewrite-z: Profile B is at step B-1, its "candidate fix named", not built.
+    perfb/eve-prune-wip: "unverified, do not land" by its own subject. binary-finish: its own bar (ii) is NOT MET (≈5.9x); 18,060 record conflicts.
+  SUPERSEDED (by what)
+    perfc/par-seed, perfc/base → 3bfc095ecd (the composed perf landing; their absent lines are the in-VS stand-in tests integration removed on John's order).
+    grok/par-carry-z, grok/main-perf-z → integration (absent 0 of 1,253 each). perfb/line-view → integration (absent 0 of 29). grok/zero-heap → integration (0 commits uncarried).
+    grok/static-binding-vecs → grok/static-binding-vecs-z (absent 1 of 198). grok/fast-lines → grok/fast-lines-z (absent 49 of 225: rewritten there).
+    grok/par-fused-reduce → integration: PAR landed and was rewritten since (absent 146 of 399; par-site? is today's).
+    perfc/p4-scopes → perfc/p4b-call-views and PLAN §2: its numbers are quoted there, its proposal John refused, its harness is Python and does not land.
+  IN INTEGRATION: grok/1brc-fold-fix (an ancestor). NOT A LANDING BRANCH: grok/1brc-mailbox (a seat's mailbox; kept).
+  perfc/compose-2 so far (pair 78a5d2195c96e700, records check definitions 18760 · stale 0 · doubled 0): four workers — par_light_steps_test 18/0,
+  par_ordered_steps_test 27/0, auto_par_scan_test 47/1 (its bit-and check, known); one thread — VS-TEST: files=10 pass=10 fail=0 walled=0.
+Next: perfc/release-2-perf = compose-2 + perf-endive-jit's tip + the docs set; then SBV-z, keyed-state-z and the museum runner, each proven or dropped to WIP; three-process receipts on the moved rows; the tip for Toby.
+Blocked: none
