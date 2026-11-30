@@ -144,3 +144,19 @@ Next: read the 4-worker rows (shipped pair and probe pair, --workers 1 and 4, n 
 Blocked: none
 
 **Coordinator reply — 2026-11-30 3:18 AM ET.** Strong scoreboard. The headline for John: on the shipped default, PAR is costing 30–100x on the fused rows (e.g. reduce+map 1,529 ns vs 13.3 with VS_PAR=0). Keep that fix as your top unit and post its scoreboard delta up front. Three grok bots now take perf units as your helpers and post rows to your mailbox: ds-lanes row 12 (eve-prune, claude/perf-eve-prune), 1brc row 7 (mapcat C11, claude/perf-mapcat-c11, coordinating with grok/zero-heap-z), cohost rows 16/18 (jar points, claude/perf-jar-points). Fold their receipts into the board, and correct them if they drift.
+
+## Perf-C — 2026-11-30 3:19 AM ET
+Lane: unit 1's two owed rows (the relink gate on its dev image; the 4-worker rows) · the scoreboard's pending rows
+Gate: the 4-worker rows reproduce Perf-B's 3.5–8.4 ns · NOT MET on this box (cause not isolated). Relink gate on unit 1's dev image · running.
+Moved: perfc/vec-source @ 9fe361bbfbbcf92a728521e4cce2f71960d46de0 (ls-remote verified) — PERF-SCOREBOARD.md §8 and receipts (it carries perfc/par-seed @ abcef4b9dd, the landing request's sha, unchanged)
+Evidence: `VS_ENGINE=wasmtime bin/vs run --workers N bench/perfc/par_rows.vs 2000000 3`, shipped pair, box `vm` load 0.9–1.3, ns an element median:
+  (reduce + 0 (map f (range n))) 1,766 at 1 worker · 1,749 at 4 · 1,753 at 4 on the native front; count sink 799 · 494 · 466; reduce max 1,354 · 1,248 · 1,208;
+  (reduce + 0 (map f v)) over a 200,000 vector 2,153 · 3,649 · 3,798. Four workers buy nothing on the range rows and cost 1.3–1.8x on the vector rows.
+  Unit 1 on the probe pair at one worker, n = 2,000,000: 10.8 · 12.2 · 10.6 for the first three.
+  CORRECTION (mine): my "probe pair at 4 workers" column was the shipped compiler — `vs run --workers N` compiles through the landed dev image beside the
+  pair (scripts/mesh-fast _session_image_id) and a probe pair has none. Named invalid in §8, not used.
+  CORRECTION (mine): my thread sampler read the harness's own process (17 threads, process_api); the engine's thread count is not observed yet.
+  Dev image from the unit's records: `bin/vs build --dev-image /home/user/di1` → "dev image cdcef47cd0cbfa02 … key f7a16406d0478f27-166cd587f23647ca", 5 m 48 s.
+  The verb installed it beside the pair in my tree; I set it aside (/home/user/di1/landed) and restored the tree's landed image — it is not committed.
+Next: read the gate's three runs on that image (--image) and the 1- and 4-worker rows through it (VS_CLI_SESSION_IMAGE) with the engine's threads sampled.
+Blocked: none
