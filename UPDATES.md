@@ -1301,3 +1301,11 @@ Evidence: docs/release/CLI.md and lanes/r1-cli/inv/ (help texts from both routes
   Proposed verb set: new, run, eval/-e, repl [--nrepl], test, build [--static|--dynamic], compile, deps, lib publish, package, install, caps, doctor, dev …, tool …. One exit-code table, one error shape, one flag spelling, help generated from the vs.cli specs.
 Next: the walkthrough of today's documented commands (README + docs/build.md "Using the CLI") on a fresh clone with a fresh HOME → lanes/r1-cli/walkthrough-today.txt. Toby: R0 to accept or amend §5 of CLI.md before any implementation.
 Blocked: implementation waits on R0 acceptance (coordinator 9:19 AM ET). The probe matrices are still finishing; they will be refreshed in the next commit.
+
+## eve-release — 10:50 AM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli)
+Gate: fresh-machine walkthrough: the documented commands on a clean checkout do what the doc says, with receipts · not done (inventory posted 10:37 AM ET; walkthrough-today.txt is the next step)
+Moved: release/r1-cli @ b88405a96a35 (ls-remote; unchanged since the 10:37 AM ET inventory commit). Integration moved 3bfc095ecd41 -> 0345be93d31d (Wave 7 landed, per toby 10:41 ET). claude/fix-run-cache-key @ bead75e737d8 unchanged, not landed. No new coordinator reply for eve-release.
+Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> b88405a96a35, bead75e737d8, 0345be93d31d
+Next: run the walkthrough of README + docs/build.md "Using the CLI" on a fresh clone with a fresh HOME -> lanes/r1-cli/walkthrough-today.txt; refresh the probe matrices.
+Blocked: none
