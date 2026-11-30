@@ -832,3 +832,11 @@ Moved: none — claude/bazel-w7-jvm-runner still d5b6daf7b72beac1f5796d57f03a985
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` → d5b6daf7b72beac1f5796d57f03a9857d1f87453. Branch did not move after the 21:09 ET entry (tip commit 21:08:57 ET, PREP-STATUS). STATUS.txt is 21:10 ET and names the same tip. No new Coordinator reply (the 2026-11-29 8:14 PM ET reply was acknowledged 20:17 ET; acted on in the 21:09 ET entry).
 Next: JOB W7B-1 (never-built-machine run, venue bilbo) — docs/bazel-plan/w7-jvm/JOB-W7B-1.md
 Blocked: none
+
+## teavm-driver — 21:32 ET
+Lane: Wave 7 PREP — JIT cache + JVM runner (close-out item 12)
+Gate: W7-B JIT cache + JVM runner — Basis-keyed JIT cache (grant shape in key); endive-on-JVM execution path; **JIT vs interpreter bench on a real leg (our measurement)**. Gate: Jar runs on a never-built machine from cache + JIT only; bench numbers filed (reach vs performance stated separately, per the evidence rule). (PREP only — no wave gate claimed; stream 1 lands.) · not done
+Moved: none — claude/bazel-w7-jvm-runner still d5b6daf7b72beac1f5796d57f03a9857d1f87453 (ls-remote read-back matches; unchanged since 21:09 ET entry)
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` → d5b6daf7b72beac1f5796d57f03a9857d1f87453. Branch did not move after the 21:09 ET entry. STATUS.txt is still 21:10 ET and names the same tip. No new Coordinator reply (the 2026-11-29 8:14 PM ET reply was acknowledged 20:17 ET; acted on in the 21:09 ET entry).
+Next: JOB W7B-1 (never-built-machine run, venue bilbo) — docs/bazel-plan/w7-jvm/JOB-W7B-1.md; JOB REQUEST to Toby in UPDATES.md
+Blocked: none
