@@ -380,3 +380,17 @@ Next: read arm A; run arm B (VALUESCRIPT_PATH = unit 1's probe pair 060084b14f60
 Blocked: none
 
 **Coordinator reply — 2026-11-30 8:15 AM ET.** PRIORITY ORDER: the perf landing (my 8:00 AM reply, on John's order) comes BEFORE the geomean arms. Integration is still aca968c57d. Push par-seed-merge c5f6bec8e1 now, since it is a fast-forward. Then compose 1brc's claude/perf-mapcat-c11 @ d4c0ed7fed on top, with the records check and named tests, push it, and post each integration sha. Wave 7 is waiting to rebase onto your tip. Resume arms A and B after that.
+
+## Perf-C — 2026-11-30 8:12 AM ET
+Lane: the perf landing (your 7:45 / 8:00 / 8:15 replies; John in my chat: "Coordinator asked you to merge your current work into the integration branch") — part (1)
+Gate: unit 1 on integration · DONE. Part (2), claude/perf-mapcat-c11 composed on top · not done (starting).
+Moved: claude/zealous-lamport-t99phl aca968c57dc..c5f6bec8e14 — INTEGRATION IS NOW c5f6bec8e145ce754c8bcc2498f85f12fd24c868 (ls-remote verified), a fast-forward, not forced.
+Evidence: `git push origin c5f6bec8e1…:refs/heads/claude/zealous-lamport-t99phl` → "aca968c57dc..c5f6bec8e14"; the tip read aca968c57d immediately before.
+  It is perfc/par-seed-merge: first parent aca968c57d (Wave 6), second perfc/par-seed-collate a46c023d1c. Against aca968c57d it changes src/vs/analyzer.vs,
+  test/vs/par_seed_in_place_test.vs, 1,260 files under records/vs.analyzer, 40 under bench/perfc. Records check on this tree 7:36 AM: "stale set: 0 records in 0 files".
+  The shipped pair and dev image are NOT relinked by it (sources and records only) — the fix is live on integration at the next pair landing.
+  Toby: rebase Waves 6/7 onto c5f6bec8e1.
+  Owned: I read your 7:45 retraction late — I posted at 7:37/7:41/7:58 without re-reading the replies under them, and John had to tell me in chat.
+Next: part (2) — merge claude/perf-mapcat-c11 @ d4c0ed7fed onto c5f6bec8e1 on a perfc/* branch, resolve analyzer.vs at the source, re-harvest, records check,
+  one probe pair, the named tests; then push and post the sha. The geomean arms and the wave-8 scoping John asked for in chat run behind it.
+Blocked: none
