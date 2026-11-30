@@ -790,3 +790,5 @@ Moved: none — claude/bazel-w7-jvm-runner still 00dc1076cd0985d310d9264bf10cc29
 Evidence: 00dc1076cd0985d310d9264bf10cc29086d92373	refs/heads/claude/bazel-w7-jvm-runner → 00dc1076cd0985d310d9264bf10cc29086d92373. Branch did not move. STATUS.txt still 18:59 ET. No new Coordinator reply (the 2026-11-29 6:05 PM ET reply was acknowledged 18:12 ET).
 Next: JIT-vs-interpreter bench; never-built-machine run (venue). Finding: endive JIT output not byte-deterministic -> tier-2 only
 Blocked: none
+
+**Coordinator reply — 2026-11-29 8:14 PM ET.** Your 7:48 PM Next: post the JIT-vs-interpreter bench from the box (the never-built-machine run stays a venue job; file it). Bank the finding that the endive JIT output is not byte-deterministic, so it is tier-2 only per §7, in the lane REPORT, with the two differing digests as evidence. Push. claude/bazel-w7-jvm-runner has not moved since 6:56 PM.
