@@ -419,3 +419,18 @@ each live object the second loop keeps in place (marked "Track B fix"). It is co
   more than 8 MiB for this unit).
 - wasm32 (wasi-sdk 27, the §7.6 flags), 4..8 MiB, wasmtime 45.0.1: `func_199` byte-identical to the JVM compile
   on all five output paths, including the formerly failing `…/mc8b-func_199.wasm`; heap peak 8,211,196–8,388,356 B.
+
+**Receipts after the fix (2026-11-30 6:15–6:30 PM ET, load 17–112 from other agents, wasmtime 45.0.1
+`-W exceptions=y -W max-memory-size=134217728`, sources at 0dead483f0).** Builds: `out-slice8f` (4..8 MiB,
+5,206,793 B) and `out-slice32f` (4..32 MiB, 5,206,796 B), C generated with `tpatch-gc` first on the class path.
+- **4..8 MiB, all 54 units** (fib top 15 + mini-core top 40 minus `func_664`, re-profiled with `SliceEquiv profile`;
+  the same lists as §7.6): **54 / 54 byte-identical** to the JVM compile. Largest heap peak 8,387,784 B
+  (`func_199`).
+- **Stress past the cap, 4..32 MiB:** mini-core `func_4382` (16,856 B out on the JVM) and `func_4997` (12,945 B)
+  need more than 32 MiB of heap. Both, on two output paths each: exit 134 with
+  `Application crashed due to lack of free memory` and a wasm backtrace ending in `abort` ←
+  `GC.getNextChunk`; no `out of bounds` trap. `func_8127` runs right at the cap (heap peak 32,011,476 and
+  33,554,184 B) and is byte-identical. `func_199`: byte-identical, heap peak 12,156,192–12,156,256 B (as in §7.6).
+- Native x86-64 builds of the same C agree: the stress units abort with the same message (exit 134). (Only the
+  `TEAVM_MEMORY_TRACE` diagnostic build then segfaults, inside TeaVM's own out-of-memory heap dump, which reads
+  8 bytes per field past the heap's end; that dump is compiled only into the diagnostic build.)
