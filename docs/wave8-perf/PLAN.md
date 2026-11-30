@@ -9,6 +9,35 @@ one worker unless said. Receipts: `bench/perfc/runs-2026-11-30/w8-*.txt`; probes
 `loop_floor_rows.vs`, `vec_rows.vs`, `vec_read_rows.vs`. Nothing below is an estimate of time; where a gain is
 stated it is a measured gap between two arms, and where it is not yet measurable it says so.
 
+## 0. The governing design (John, 2026-11-30, verbatim) — read before any P
+
+> "We should strive for zero boxing for any numbers. We're an immutable language and we know all value types up front." (10:40 AM ET)
+
+> "Shouldn't our view deftype variant allow for a no-boxing world for all types? As long as we have the source types and
+> the target types, with our views we should be able to use transducers and cursors to achieve goose-like, allocationless,
+> optimal hydration of values by their target type rather than intermediates and boxes. And because we're immutable we
+> should be able to do that pervasively." (10:50 AM ET)
+
+The mechanism is the design of record, `docs/binary-native.md` §5.2 (THE VIEW: deftype's third construction, schema +
+offset over bytes that already exist, no owned memory; destination-passing; fused transducer runs). §5.2 scoped it to the
+IO and disk tier. These rulings make it the rule for EVERY transfer, in memory too:
+
+- **A value is read from its source bytes straight into the type its consumer wants.** In a frame that is a wasm local
+  (i64, f64, or a handle to a value that already exists). Across a call it is a typed parameter or result. In a
+  structure it is the parent's own bytes, read by a cursor. No number is a block of its own; no aggregate is built
+  between a producer and a consumer the compiler can both see.
+- **A value is BUILT only where it must be stored** (an atom, a collection that escapes), once, into its destination.
+- **Immutability is what makes it pervasive**: bytes that never change cannot be observed changing, so the only condition
+  on a view is lifetime — §5.2's root rule, checked by the analyzer; where it cannot be proven, one copy at the boundary.
+- **Refused**: a per-thread stack that holds values (an arena); a tagged-immediate handle (a third integer
+  representation). A builder's scratch only under rule 12's four conditions.
+
+What it changes below: **P3** is no longer "widen the immediate" — it is (1) a census of where a number becomes a block,
+(2) every producer closed that needs no layout change, (3) the change list for typed slots in stored structures.
+**P4** is the view between calls (agent P4b: aggregates replaced by typed locals in the frame, then destination-passing
+across a call). **P2** is the cursor read by element kind (agent P2: long and double arrays first, then the vector leaf).
+**P1**'s record read is a schema read at a fixed offset. P5 is unchanged.
+
 ## 1. Where we are
 
 | scoreboard                                   | reference            | VS ÷ reference                                         |
@@ -60,7 +89,7 @@ against `kernel.wasm`'s names (`w8-stacks.txt`). Percentages are samples with th
 | - | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | M1 | **The scope close on every call and iteration** (`tally_scope_close` → `tally_scope_toss`, tally.vs:3651) | protocol call 60 % / 49 %; keyword lookup 29 % / 22 %. Each close finds the value's descriptor, takes a hold, tosses the scope's log, keeps into the parent, drops — atomics every time |
 | M2 | **Every new node is sealed with SHA-256 at construction** (`seal_block`, hamt.vs:325, 958, 986; 29 sites in hamt.vs, 25 in eve.vs, 8 in list.vs) | map assoc: `sha256_stream_update` 32 % (named exactly, beside `sha256_stream_final`), and a 123-byte function matching `seal_block` (one of two candidates of that size) 43 %; record construction: the SHA-256 compression 18 %. An empty map's root is a 576-B block |
-| M3 | **Every kernel read runs inside the reader's guard** (`pm_enter` … `try-table` … `pm_leave`, program_runtime.vs `kk_vnth`) | 135–150 ns a read whatever is read: `nth` 148–207, `aget` on a long-array 137, against a 1 ns raw load |
+| M3 | **Every kernel read runs inside the reader's guard** (`pm_enter` … `try-table` … `pm_leave`, program_runtime.vs `kk_vnth`) | 135–150 ns a read whatever is read: `nth` 148–207, `aget` on a long-array 137, against a 1 ns raw load **CORRECTED 2026-11-30 10:45 AM ET (agent P2, `perfc/p2-raw-reads` @ 5bdadf0fa5): the guard is NOT the array-read cost.** `aget` on a long-array is ~930 ns because the emitter's raw-read arm leaves out kind 4 (long) and calls the row (17.9 ns by hand); `aset` with an inline `rem` index is 2,301 ns because the inline arms refuse a computed index (14.4 ns by hand). The rows' loop floor is 12.3 ns, so no bar below it. The direction of my error: I charged a design cost (the guard) for what are two emitter gaps. |
 | M4 | **A number from 65,536 up is an allocated block; so is every double outside a typed loop** (`k7nthv`: "a raw sub-64K scalar", INT32, FLOAT64) | passing a long ≥ 65,536 to a core fn 312 ns and 1 allocation; untyped `(+ acc x)` 615 ns and 0.9 allocations against 0.9 ns typed |
 | M5 | **Generic paths where the JVM has one load or one compare** | `(= k :a)` 83 ns (a call); `(:b m)` → `prog--get--2` → `-c2-get3` → `values-equal` 23 %; a record is a hash map built by `rt-kvmap-own` (58 % of its construction); a protocol call is a table call + a closure invoke (≈ 22 % each) |
 | M6 | **A number from Java interop leaves the fast path** | a loop bound from `Long/parseLong` / `Integer/parseInt` costs 186–194 ns and 0.34 allocations an iteration against 1.4 ns and 0 from `parse-long` — same printed type, `=` true. 58 jolt benches parse their size with `Integer/parseInt` |
