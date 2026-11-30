@@ -8,12 +8,17 @@
    notifications map a --build_event_json_file stream to session
    notifications; dispatch-plan ties the route together and hands
    successful outputs to an Installer (W6-A's interface; reload-installer is W6-A's
-   vs.build-install behind it). engine-routes (W6 convergence, §3.4 step 4) wires this route and
-   vs.build-guest's in-guest route behind vs.build-engine/run-plan."
+   vs.build-install behind it). THE DISPATCH (§2.1, one file): dispatch-action cases on route-of —
+   :host, this route; :guest, the in-guest endive route with the tool-world check (run-action, W6-C,
+   folded in from vs.build-guest) — and engine-routes hands it to vs.build-engine/run-plan (§3.4 step 4).
+   The in-guest route reads vs.host / vs.host.roots (not pure in that sense: it binds vs.cap/*roots*
+   around a tool body and restores it)."
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cljs.json :as json]
-            [vs.build-guest :as bg]
+            [vs.cap :as cap]
+            [vs.host :as host]
+            [vs.host.roots :as roots]
             [vs.build-install :as bi]))
 
 ;; ── BEP JSON stream ─────────────────────────────────────────────────
@@ -236,6 +241,126 @@
      :installed installed
      :ok (not failed)}))
 
+;; ── the in-guest route (§2.1 'in-guest endive route with tool-world check'; §3.6; W6-C, folded from vs.build-guest) ──
+;; ROUTE. An in-guest action is {:label :key :tool {:id :world} :grant :run}: :world the tool's declared world (vs.host
+;; families or registry capability names), :grant the action's own grant (§3.6: compile actions read inputs / write
+;; outputs only, §6.1 grant EDN), :run the tool body (fn [roots inputs] → outputs), executed in-process. CHECKS, in
+;; order, all before the body runs: 1. session — the tool's world against the SESSION grant (vs.host.roots/check-world!
+;; with the session's Roots bound as vs.cap/*roots*); 2. grant — the action's grant may not widen the session's;
+;; 3. instance — check-world! against the tool instance's own Roots (from the action grant) at instance start. A
+;; refusal produces the §3.6 explanation and takes the host route. STAND-IN: no in-guest Basilisp on this box; the
+;; tests use a pure stand-in body under the real route, checks and refusal text.
+
+(def host-route-suffix " — dispatching to host Bazel")
+
+(defn- package-of
+  "the registry package of capability name c (\"wasi:sockets/tcp\" → \"wasi:sockets\"); c itself when unregistered"
+  [c]
+  (or (:package (get cap/capabilities c)) c))
+
+(defn session-roots
+  "the session's Roots, built from its grant (§6.1 EDN) on the WASI carriers"
+  [grant]
+  (roots/roots-from-grant (or grant {}) :wasi))
+
+(defn host-ops
+  "the vs.host families (VS_HOST_OPS names) a Roots record serves: a family is served iff every capability its
+   alias names is granted. Sorted, so the announcement is grant-derived and deterministic (§2.3 convergence)."
+  [r]
+  ;; converged: the one derivation is vs.host/grant-ops (the launch announcement), not a copy here
+  (host/grant-ops r))
+
+(defn- with-roots
+  "(f) with r as the root binding of vs.cap/*roots*, the previous binding restored after"
+  [r f]
+  (let [prev cap/*roots*]
+    (roots/bind-roots! r)
+    (try (f) (finally (roots/bind-roots! prev)))))
+
+(defn refusal-explanation
+  "the §3.6 explanation for a refused in-guest action. who is \"its tool\" or \"its action grant\"; needed is the
+   missing capability name; have is the session's granted set. When the session holds nothing of the capability's
+   package the text is the plan's, verbatim: 'this action can't run in-guest: its tool needs wasi:sockets, session
+   grant has none — dispatching to host Bazel'."
+  [who needed have]
+  (let [pkg  (package-of needed)
+        same (sort (filter (fn [c] (= pkg (package-of c))) have))]
+    (if (empty? same)
+      (str "this action can't run in-guest: " who " needs " pkg ", session grant has none" host-route-suffix)
+      (str "this action can't run in-guest: " who " needs " needed ", session grant has only "
+           (str/join ", " same) host-route-suffix))))
+
+(defn tool-world
+  "the action's tool's declared world as a set"
+  [action]
+  (set (or (get-in action [:tool :world]) #{})))
+
+(defn- world-check
+  "check-world! of required against Roots r. {:ok true :granted set} or, on a missing grant,
+   {:ok false :capability c :check-world msg :granted set}. Any other throw propagates."
+  [r required]
+  (try
+    {:ok true :granted (with-roots r (fn [] (roots/check-world! required (host-ops r))))}
+    (catch :default e
+      (let [d (ex-data e)]
+        (if (= "missing-grant" (:code d))
+          {:ok false :capability (:capability d) :check-world (ex-message e) :granted (:granted d)}
+          (throw e))))))
+
+(defn check-action
+  "the session and grant checks (1 and 2) for action under the session's Roots sroots.
+   {:ok true :granted set} or {:ok false :stage :session|:grant :capability c :explanation s …}"
+  [sroots action]
+  (let [w (world-check sroots (tool-world action))]
+    (if (not (:ok w))
+      (assoc w :stage :session :explanation (refusal-explanation "its tool" (:capability w) (:granted w)))
+      (let [have  (:granted w)
+            asked (roots/granted-caps (session-roots (:grant action)))
+            wide  (into (sorted-set) (remove have asked))]
+        (if (empty? wide)
+          w
+          (let [c (first wide)]
+            {:ok false :stage :grant :capability c :granted have
+             :explanation (refusal-explanation "its action grant" c have)}))))))
+
+(defn- refuse
+  "the host route for a refused action: (host-dispatch action inputs refusal) when given, else an ex-info
+   carrying the explanation and the capability (code \"grant-refusal\")"
+  [action inputs refusal host-dispatch]
+  (if host-dispatch
+    {:route :host :label (:label action) :stage (:stage refusal) :capability (:capability refusal)
+     :explanation (:explanation refusal) :result (host-dispatch action inputs refusal)}
+    (throw (ex-info (:explanation refusal)
+                    {:code "grant-refusal" :label (:label action) :stage (:stage refusal)
+                     :capability (:capability refusal) :explanation (:explanation refusal)}))))
+
+(defn run-action
+  "run action in-guest under session-grant, or take the host route. opts {:host-dispatch (fn [action inputs refusal])}.
+   In-guest: {:route :guest :label :outputs :granted :host-ops :log-row}; :log-row is the §3.4 action-log row
+   {:label :key :tier 1 :outcome :built :ms 0 :route :guest}. Refused: see refuse. A tool whose world its action
+   grant does not cover throws at instance start (code \"world-mismatch\", :stage :instance) — the body never runs."
+  ([session-grant action inputs] (run-action session-grant action inputs {}))
+  ([session-grant action inputs opts]
+   (let [sroots (session-roots session-grant)
+         c      (check-action sroots action)]
+     (if (not (:ok c))
+       (refuse action inputs c (:host-dispatch opts))
+       (let [troots (session-roots (:grant action))
+             inst   (world-check troots (tool-world action))]
+         (when-not (:ok inst)
+           (throw (ex-info (str "tool " (pr-str (get-in action [:tool :id])) " world mismatch at instance start: "
+                                (:check-world inst))
+                           {:code "world-mismatch" :stage :instance :label (:label action)
+                            :capability (:capability inst)})))
+         (let [run (:run action)
+               out (with-roots troots (fn [] (run troots inputs)))]
+           {:route :guest
+            :label (:label action)
+            :outputs out
+            :granted (:granted c)
+            :host-ops (host-ops troots)
+            :log-row {:label (:label action) :key (:key action) :tier 1 :outcome :built :ms 0 :route :guest}}))))))
+
 ;; ── W6 convergence: W6-A behind the Installer, and engine B's routes (§3.4 step 4) ───────────────────────────────
 (deftype ReloadInstaller [handle]
   Installer
@@ -258,9 +383,57 @@
 (defn reload-state [inst] @(:state (.-handle inst)))
 (defn reload-installed [inst] @(:installed (.-handle inst)))
 
+;; ── THE dispatch (§2.1: one file, every route a case of it) ─────────────────────────────────────────────────────
+(def routes
+  "the dispatch's routes (§2.1): :guest — the in-guest endive route with the tool-world check (W6-C); :host — the
+   host-Bazel client, CLI + BEP (W6-B). (The REAPI cache-only route is a later case; engine B's CAS lookup comes first.)"
+  #{:guest :host})
+
+(defn route-of
+  "the route a plan entry takes: :guest when opts' :guest-actions holds an action for its label, else :host"
+  [opts entry]
+  (if (contains? (or (:guest-actions opts) {}) (:label entry)) :guest :host))
+
+(defn- host-route
+  "the host-Bazel case: dispatch-plan on the entry's label; a :failed note throws (engine B renders §3.4's failure
+   shape)"
+  [opts ch entry]
+  (let [r (dispatch-plan (merge (dissoc opts :guest-actions :session-grant :inputs :bep-for :installer)
+                                {:targets [(str (:label entry))] :key (:key entry) :session ch
+                                 :installer (recording-installer)
+                                 :bep-text (if-let [f (:bep-for opts)] (f entry) "")}))]
+    (when-not (:ok r)
+      (throw (ex-info (str "host Bazel dispatch failed: " (:label entry))
+                      {:tier 3 :log-tail (str/join "\n" (keep :log (filter (fn [n] (= :failed (:kind n))) (:notifications r))))})))
+    {:outcome :built :tier 3 :route :host :outputs (:outputs (:installed r)) :command (:command r)}))
+
+(defn- guest-route
+  "the in-guest case: run-action under :session-grant; a refusal emits its §3.6 explanation on the session channel
+   and falls back to the host case"
+  [opts ch entry]
+  (let [a (get (:guest-actions opts) (:label entry))
+        r (run-action (:session-grant opts) (assoc a :key (:key entry))
+                      (when-let [f (:inputs opts)] (f entry))
+                      {:host-dispatch (fn [_ _ refusal]
+                                        (emit-notification! ch {:kind :refused :label (:label entry)
+                                                                :capability (:capability refusal)
+                                                                :log (:explanation refusal)})
+                                        (host-route opts ch entry))})]
+    (if (= :guest (:route r))
+      {:outcome :built :tier 1 :route :guest :outputs (:outputs r)}
+      (:result r))))
+
+(defn dispatch-action
+  "ONE plan entry through the dispatch: its route (route-of) decides the case. ch: the session channel"
+  [opts ch entry]
+  (case (route-of opts entry)
+    :guest (guest-route opts ch entry)
+    :host (host-route opts ch entry)))
+
 (defn engine-routes
-  "the routes vs.build-engine/run-plan takes (§3.4 step 4), wiring the two Wave 6 routes behind engine B. opts:
-     :guest-actions {label action}  in-guest actions (vs.build-guest's shape); an entry whose label is here runs
+  "the routes vs.build-engine/run-plan takes (§3.4 step 4): :execute is dispatch-action, :install! the Installer.
+   opts:
+     :guest-actions {label action}  in-guest actions (the in-guest route's shape); an entry whose label is here runs
                                     in-guest under :session-grant — a refused one takes the host route, its §3.6
                                     explanation emitted on the session channel first
      :session-grant                 the session's grant (§6.1 EDN)
@@ -269,32 +442,10 @@
                                     runs on this box; the session supplies it)
      :session                       SessionChannel (default atom-channel)
      :installer                     Installer (default recording-installer) — install! hands it {:label :unit :key :outputs :tier}
-     plus bazel-command opts (:bazel :output-base …) for the host route.
-   Host route: dispatch-plan on the entry's label; a :failed note throws (the engine renders §3.4's failure shape)."
+     plus bazel-command opts (:bazel :output-base …) for the host route."
   [opts]
   (let [ch (or (:session opts) (atom-channel))
-        inst (or (:installer opts) (recording-installer))
-        host-run (fn [entry]
-                   (let [r (dispatch-plan (merge (dissoc opts :guest-actions :session-grant :inputs :bep-for :installer)
-                                                 {:targets [(str (:label entry))] :key (:key entry) :session ch
-                                                  :installer (recording-installer)
-                                                  :bep-text (if-let [f (:bep-for opts)] (f entry) "")}))]
-                     (when-not (:ok r)
-                       (throw (ex-info (str "host Bazel dispatch failed: " (:label entry))
-                                       {:tier 3 :log-tail (str/join "\n" (keep :log (filter (fn [n] (= :failed (:kind n))) (:notifications r))))})))
-                     {:outcome :built :tier 3 :route :host :outputs (:outputs (:installed r)) :command (:command r)}))]
-    {:execute (fn [entry]
-                (if-let [a (get (:guest-actions opts) (:label entry))]
-                  (let [r (bg/run-action (:session-grant opts) (assoc a :key (:key entry))
-                                         (when-let [f (:inputs opts)] (f entry))
-                                         {:host-dispatch (fn [_ _ refusal]
-                                                           (emit-notification! ch {:kind :refused :label (:label entry)
-                                                                                   :capability (:capability refusal)
-                                                                                   :log (:explanation refusal)})
-                                                           (host-run entry))})]
-                    (if (= :guest (:route r))
-                      {:outcome :built :tier 1 :route :guest :outputs (:outputs r)}
-                      (:result r)))
-                  (host-run entry)))
+        inst (or (:installer opts) (recording-installer))]
+    {:execute (fn [entry] (dispatch-action opts ch entry))
      :install! (fn [entry outputs tier]
                  (install-artifact! inst {:label (:label entry) :unit (:unit entry) :key (:key entry) :outputs outputs :tier tier}))}))

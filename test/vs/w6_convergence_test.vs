@@ -2,7 +2,7 @@
 (ns w6-convergence-test
   "Wave 6 PREP convergence (claude/bazel-w6-prep): the three prep lanes behind engine B.
    - vs.host convergence (Bazel IMPL-PLAN §2.3, capability plan §8.2): VS_HOST_OPS grant-derived at launch, the
-     startup check-world! of a required-families manifest (with Roots and without), build-guest's host-ops converged.
+     startup check-world! of a required-families manifest (with Roots and without), the dispatch's host-ops converged.
    - §3.4 step 4: vs.build-engine/run-plan (lookup → hit: install → miss: route → put + install, action log) over
      vs.build-dispatch/engine-routes: an in-guest action (W6-C), a refused one falling back to host Bazel with the
      §3.6 explanation on the session channel, a host-Bazel action from its BEP stream (W6-B), a host failure in the
@@ -13,7 +13,6 @@
             [vs.host :as host]
             [vs.host.roots :as roots]
             [vs.build-engine :as eng]
-            [vs.build-guest :as guest]
             [vs.build-install :as bi]
             [vs.build-dispatch :as d]
             [vs.toolchain.build-cas :as cas]))
@@ -33,8 +32,8 @@
       (is (= {"VS_HOST_OPS" "fs,timer" "VS_HOST" "wasmtime"} (host/launch-env session-grant :wasi "wasmtime"))))
     (testing "an empty grant announces nothing"
       (is (= "" (host/announce (roots/roots-from-grant {} :wasi)))))
-    (testing "build-guest's host-ops IS vs.host/grant-ops (one derivation)"
-      (is (= (host/grant-ops r) (guest/host-ops r))))))
+    (testing "the in-guest route's host-ops (vs.build-dispatch) IS vs.host/grant-ops (one derivation)"
+      (is (= (host/grant-ops r) (d/host-ops r))))))
 
 (deftest startup-check-world
   (testing "no Roots bound: the manifest against the announcement"

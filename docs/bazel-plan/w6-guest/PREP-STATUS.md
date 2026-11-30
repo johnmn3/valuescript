@@ -34,3 +34,10 @@ is claimed; stream 1 lands.
 - `src/vs/host.vs` convergence (§2.3): required-families manifest + startup `check-world!`,
   `VS_HOST_OPS` grant-derived at launch.
 - Wiring into `vs.build-engine` dispatch (§3.4 step 4) and the W6-B host route.
+
+## Folded (W6 convergence, claude/bazel-w6-prep, 2026-11-29 10:30 PM ET)
+
+The drift above is resolved: per IMPL-PLAN §2.1 the in-guest route now lives in `src/vs/build_dispatch.vs`
+(`vs.build-dispatch`) as the `:guest` case of `dispatch-action` (`route-of` picks the case; `:host` is W6-B's
+host-Bazel route). `vs.build-guest` is deleted (it carried no records); its tests moved, every assertion kept,
+into `test/vs/build_dispatch_test.vs`. The refusal text and the host fallback are unchanged.
