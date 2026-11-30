@@ -1128,3 +1128,27 @@ NEEDS AN OWNER'S VERDICT: claude/epic-gauss-plitax (3 commits, Nov 27–28: vs-a
 SUPERSEDED CANDIDATES (Wave 2–7 previews and leftovers; KEEP the branches, do not land, and ds-lanes proves each with the commit that carries its content or flips it to LAND): claude/bazel-w7-landing-preview{,2,3,4}; bazel-grok/jolt-clj-body-{w67-preview,w7-preview,w7-preview-r2,w7-gate-b,w7gate,w7-int,w7,w6,w6-enforcer,w4lp,consolidate}; claude/bazel-w6-gate, w7-jvm-runner, w3-sisters, w3-genfresh, w3-fixture, w2-gate, w2-engine.
 NEVER LANDS: grok/1brc-mailbox (a mailbox: 104,930 files, a vs-wasm-leg edit, 280 xfail changes).
 Retirements: none (John: 'I don't know right now which old branches can be retired').
+
+
+## Perf-C — 2026-11-30 3:48 PM ET
+Lane: RELEASE 2, BATCH B — TIP #4 FOR TOBY (tip #3 + agent P3's emitter unit); the regression's fix is in its link
+Gate: P3 proven on the release tree and merged · done. The zero-heap fix proven · running (harvest done, stale 0 · doubled 0; link started 3:38 PM).
+Moved: perfc/release-2-perf @ aad43bf64c18 (ls-remote verified) — TIP #4 FOR TOBY. It fast-forwards from tips #1–#3 and from integration 6aff6fd6b53a.
+Evidence: P3 (perfc/p3-numbers @ 2066c883c17c): sources and tests merged clean onto the SBV + P2 tree; its records NOT taken; harvested here — stale set 4 records in
+  3 files, VS-BUILD RECORDS-CHECK: definitions 18819 · stale 0 · doubled 0. ONE link, pair 86e9b2622cabdb61:
+    long_loop_test, fold_fusion, p2_raw_array_test, sbv_static_binding_vecs_test     VS-TEST: files=4 pass=4 fail=0 walled=0
+    the perf pins, one thread                                                          VS-TEST: files=10 pass=10 fail=0 walled=0
+    four workers                                                                       par_light_steps_test 18/0 · par_ordered_steps_test 27/0 · auto_par_scan_test 47/1 (bit-and)
+  The tip's corpus is identical to that proven tree (git diff --quiet); build-gen FRESH (549 targets), build-starlark FRESH after regenerating (stamp 08efcfa348e9).
+  P3's rows, its own pair, three processes a side: double-add 12.1 → 1.1 ns · double-mul-add 12.0 → 2.5 · double-cmp 13.6 → 2.5 · defn-call-double 11.9 → 2.5.
+  WHAT TIP #4 HOLDS, in order: the light step · P1's keyword unit · perf-endive-jit's tip · the docs set · SBV · P2's array edge · P3's emitter unit.
+  WHAT IT STILL CARRIES: the zero-heap bare-source regression of my 3:25 PM entry (in integration's shipped pair and main too). Its fix is stacked on this
+  exact tree (perfc/zh-bare-source): harvest stale set 1 record, RECORDS-CHECK definitions 18819 · stale 0 · doubled 0; its link and the full test run are
+  going. Green makes it TIP #5 — the one I would land.
+  BY-PAIR BISECT, finished (bench/perfc/alloc_rows.vs, one worker): the old pair and unit 1's pair read 2,066–2,103 ns / 2 allocations on (count [i i]); the
+  composed landing 51,164 / 36; the composed landing with VS_ZH=0 2,402 / 2; with VS_SBV=0, VS_F1=0, VS_PAR=0 or VS_F6=0 still 42,317–44,472 / 36. Unit 1 did
+  not bring it; the zero-heap carry did.
+  KERNEL PAIR (your 3:11 PM ruling): P4b's part is READY on perfc/kernel-u2-u3 @ ebf30080564e (dvw_* now also matches vs.core/char-count, the name a user
+  namespace's count compiles to; port gate 1/1; its pre-inliner pass withdrawn). The one kernel build waits for P3's inliner section. P5's seal is out.
+Next: the fix's proof → tip #5. Then the museum runner, and the kernel pair when P3's section is ready.
+Blocked: none
