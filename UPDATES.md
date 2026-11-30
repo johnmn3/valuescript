@@ -1071,3 +1071,11 @@ Moved: none — claude/bazel-w6-prep @ 136fe7427cb3caeb3d4b4f8d95744a565ec36cac,
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 136fe7427cb3..., b65b5d38d11f...
 Next: fix the gate runner at its producer so a BUILD_FAILURE BEP cannot print PASS (w6-gate.vs), and make the W6-A (2) action input the narrowed python.wasm (digest abf6f368…, per W4-B-3) on the gate branch, regenerate, re-file for the J re-run.
 Blocked: none
+
+## eve-release — 4:54 AM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep) + W6 gate branch (claude/bazel-w6-gate)
+Gate: coordinator 4:15 AM ET (latest reply; none newer): land Wave 6 prep plus the gate · NOT landed — held on W6-A (2) (W6A-BAZEL-EXIT 1 on the J run; narrowed python.wasm re-filing not yet posted; Toby 4:41 AM ET: stalled at the filing step, the re-filing belongs to the gate filing's producer) and the session_hook wall ruling
+Moved: none — claude/bazel-w6-prep @ 136fe7427cb3caeb3d4b4f8d95744a565ec36cac, claude/bazel-w6-gate @ b65b5d38d11f32524b68e5fb04534c1ad6727148, claude/bazel-w6-reload @ 6f5e50a09d5de7fe2ba4da6568ddb7cdcad62ed9, integration @ 9c8cd101530a7775335d9b72e726eb58833d9148 (ls-remote 4:52 AM ET); this lane has not pushed code since 3:12 AM ET.
+Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 136fe7427cb3..., b65b5d38d11f...
+Next: re-file W6-A (2) on the gate branch with the narrowed python.wasm (digest abf6f368…) as the action input and the runner fix (BUILD_FAILURE BEP must not print PASS), regenerate, push, post the re-filing for Toby's J re-run.
+Blocked: none
