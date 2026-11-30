@@ -605,3 +605,11 @@ Moved: claude/bazel-cap-p1 @ 004d3fc20e0fac99cef14cbcc1669bf7b5a11971 (plain pus
 Evidence: vs.host/raise is the §1.4 answer-path throw (value-of, require-family!, closed!, net-read; additive keys, value-of keeps :answer). Carriers delegate via vs.host.err/raise (tiny ns; requiring vs.host from a carrier compile times out). check-world! with an explicit grant is unchanged (John 18:24 ET: it remains the enforcement point). VS_ENGINE=wasmtime VS_TEST_TIMEOUT=180 bin/vs test -v: host_error_shape_test 20/0, host_carrier_error_shape_test 6/0 (WASI DirDescriptor + frame FsDir no-entry), host_carriers_test 241/0, host_bridge_test 11/0, host_check_world_test 22/0, host_roots_test 48/0. caps-ctor-check: clean files=527.
 Next: T1 (per-protocol conformance, both families, vs.cap-test pattern), then F3/F4 (lower to existing arms/frames when the host serves; in-memory remains the vs test venue). W3 out of scope.
 Blocked: none for E1. W3 is John's or stream 1's call.
+
+## compiled-hosts — 2026-11-29 19:45 ET
+Lane: close-out item 9 follow-on on claude/bazel-cap-p1. W6-B not touched.
+Gate: G1, E1, T2, T1 met. Proposed Phase 1 GATE is not yet fully met (F3/F4 still open).
+Moved: claude/bazel-cap-p1 @ c37b14a26938afd2267f0504f6f4cf0d4fb44d00 (plain push, ls-remote verified), on top of 004d3fc20e0.
+Evidence: test/vs/cap-test/conformance_test.vs is the vs.cap-test pattern: one deftest per protocol, both carrier families where the venue supports both; family-only protocols tested on the family that implements them. IHttpHandler is not minted (incoming handler is a host role). VS_ENGINE=wasmtime VS_TEST_TIMEOUT=180 bin/vs test -v 'cap-test/conformance_test.vs$' → files=1 pass=1 fail=0, 129 assertions. check-world! API unchanged.
+Next: F3/F4 — lower Family A/B to existing arms/frames when the host serves; in-memory remains the vs test venue. Additive, nothing re-routed. W3 out of scope.
+Blocked: none for T1. W3 is John's or stream 1's call.
