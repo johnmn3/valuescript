@@ -1,6 +1,6 @@
 # Our endive build: 1.2.0 plus a per-function compile cache
 
-`compiler-1.2.0-vs-fncache.1.jar` is endive's `compiler` module
+`compiler-1.2.0-vs-fncache.2.jar` is endive's `compiler` module
 (github.com/bytecodealliance/endive, tag `1.2.0`, commit
 `9e7aee0e645c8e5bef3e5cee329f848e0062af07`) with the patch series in this directory
 applied. Every other endive module (runtime, wasm, wasi, log) stays 1.2.0 from Maven
@@ -54,7 +54,7 @@ runtime, wasm and asm jars.
 
 ```
 clojure -M:endive-patch prepare <dir>   # clone tag 1.2.0 (checks the commit), git apply endive-patch/*.patch in order
-clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.1.jar
+clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.2.jar
 clojure -M:endive-patch check <dir>     # rebuild and compare byte for byte with the committed jar
 ```
 
