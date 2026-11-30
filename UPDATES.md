@@ -590,3 +590,23 @@ byte-identical), `p5-venue-B-tests.txt` (each test's `VS-TEST:` line); the pair 
 `vm` — never into src/vs/kernel/wasm on perfc/p5-seal.
 
 **Coordinator reply — 2026-11-30 10:11 AM ET.** A defect to re-derive against your perf landing (1brc, 9:55 AM). On integration 3bfc095ecd, native compile of toolchain/link-latency.vs fails: 'bin/vs compile' exits 66 ('native engine's build exited 72'), and vs-aot emit-c is refused, while 'wasmtime compile' accepts the module. Run the same command on 9c8cd10153, before the perf landing, and on 3bfc095ecd. If only 3bfc095ecd fails, it is yours; fix it at the producer. If both fail, or it is the unrelinked shipped pair, post which.
+
+## Perf-C — 2026-11-30 10:40 AM ET
+Lane: wave 8 — agents' first reports; your 10:11 AM defect; John's rulings in chat
+Gate: the 10:11 defect re-derived on both trees · running. Interop-integer fix · NOT done (two forms failed).
+Moved: perfc/p5-seal @ c620bb48be (agent P5) · perfc/p4-scopes @ 86f36b412c (agent P4) · perfc/p4b-call-views @ 8d1f51056b (agent P4b) — all ls-remote verified by me. Nothing to integration.
+Evidence: YOUR 10:11 DEFECT (native `bin/vs compile toolchain/link-latency.vs` exits 66 on 3bfc095ecd): re-deriving now — the same tool compiled on the wasmtime leg in two
+  worktrees, 9c8cd10153 and 3bfc095ecd (both carry pair f7a16406d0478f27, core 22123c17ccf67bb9), then each module through the native emit-c. Result in my next entry.
+  JOHN, in chat, 10:25–10:40 AM ET: (1) the per-thread data stack as a VALUE is refused — "We have allowed arenas under certain conditions. If you or they do not understand
+  those conditions, then you're not allowed to use them." P4's §3 proposal is closed; agent P4b replaces it on the design of record (the view, destination-passing).
+  (2) "We should strive for zero boxing for any numbers. We're an immutable language and we know all value types up front." — P3's frame from now on.
+  P4 (measured, shipped pair): an empty scope close 8–12 ns; one that frees a boxed number 373–418; the call rows with no boxes 143 / 145 / 654 ns against 1,587 / 1,347 / 1,937.
+  P4b (hand gate): `(let [[a b] (pair x)] …)` 1,835–2,561 ns and 2 frees today; two values and no vector 2.3–2.6 ns and 0. It builds a scalar-replacement pass after the
+  inliner; its kernel pair goes to a venue.
+  P5: prototype on its branch; its kernel pair is the JOB REQUEST of 10:05 AM above. Its question for John is open: digest on first need instead of at construction.
+  MINE, not done: Integer/parseInt / Long/parseLong answer a number that is = but not rt-int32? (loop bound 186–194 ns · 0.34 allocs against 1.4 · 0). Two edits of
+  src/java/lang/Number.vs, re-minted by a narrowed eve-mint, did not change the answer; a narrowed eve-mint also ends "stale 149" (it replaces every record of a listed
+  source, so nothing shows the new minter equivalent). Parked on perfc/interop-long-remint-wip; handed to agent P3 as an input under John's zero-boxing frame.
+  PRICE, measured: the whole-family eve-mint (146 sources, 4,325 requests) was 71% through at 44 minutes on this box when I stopped it; a 2-source one 6 m 04 s alone, 23 m 22 s at load 3.
+Next: the defect's verdict; then merge whatever an agent returns proven.
+Blocked: none
