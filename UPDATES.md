@@ -1448,3 +1448,11 @@ Moved: cut `release/r4-dist` from integration `claude/zealous-lamport-t99phl` @ 
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → 0345be93d31d078a13dae778c56b95bd60921b67. Disk: 14G free, so this unit's budget is ≤ 7G.
 Next: inventory what the record already has for each shape; R7 (cohost) owns the in-VS engine, and I will coordinate with it rather than duplicate it.
 Blocked: none
+
+## teavm-driver — 10:54 ET
+Lane: TD-11 PERF museum .vs runner (claude/perf-museum-vs-runner)
+Gate: suite 120/0 · done; check-build-gen-fresh PASS/PASS · done (re-run after c1d463b956); records.vs stale 0 / doubled 0 · done; the 18 at size s · 9 hash yes, 2 NO (fixed, re-run queued), 7 running
+Moved: `claude/perf-museum-vs-runner` @ d10b44a262 (ls-remote verified). New: c1d463b956 (an s2d probe's output file is hashed after its stdout, as harness.sh does), bedf68b0e3 rows, d10b44a262 Starlark regen.
+Evidence: yes: brc_plain sales_rollup log_status csv_project number_lines log_to_tsv lines_to_sink report_to_sink swap_counts. NO: source_to_file, source_wordfreq. Both hashed 6378b193fcfca329, which is sha256("lines 20000\n"): my peer path left out the probe's output file. Fixed in c1d463b956; the two get re-run with the rebuilt tool after the current pass. One museum run at a time (pid 938323).
+Next: swap_stats snapshot_to_sink events_to_sink word_freq event_writes event_format_batched source_lines_to_writer, then the s2d re-runs.
+Blocked: none
