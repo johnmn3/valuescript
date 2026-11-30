@@ -1,0 +1,34 @@
+# prim_rows after: kernel probe pair 47f3e3cf84e23964 (perfc/p1-generic-paths @ 719a2263377: the keyword door + the thread xxh3 workspace), run 3, paired, box vm, 2026-11-30T20:30:02Z UTC, load: 3.30 3.50 4.13
+ROW long-add 4999950000 med 1.39534 min 1.39478
+ROW double-add 150000.0 med 14.0743 min 12.2035
+ROW double-mul-add 499.9999999999712 med 12.78007 min 11.19524
+ROW double-cmp 99998 med 16.88168 min 12.95468
+ROW defn-call-long 5000250000 med 1.76198 min 1.73896
+ROW defn-call-double 499.9999999999712 med 14.68491 min 12.5954
+ROW closure-call 5000650000 med 1282.89399 min 1258.36413
+ROW hof-call 5000250000 med 1263.31589 min 1260.436
+ROW protocol-mono 5000250000 med 1843.95427 min 1837.64014
+ROW protocol-bi 4999950000 med 1922.30689 min 1912.56231
+ROW multimethod-call 150000 med 19177.24615 min 18969.22896
+ROW kw-lookup 200000 med 1132.99989 min 1058.6113
+ROW map-get-int 49950000 med 3486.31136 min 3442.07527
+ROW map-assoc 1000 med 2603.18476 min 2580.61188
+ROW vec-nth 49950000 med 990.74593 min 988.78286
+ROW vec-conj 100000 med 1445.25227 min 1418.29859
+ROW vec-assoc 1000 med 34719.70278 min 32441.65821
+ROW record-field 500000 med 1166.18196 min 1153.07264
+ROW record-new 200000 med 24379.6216 min 23663.10591
+ROW str-concat 588890 med 1731.74134 min 1731.44157
+ROW char-scan 14300 med 1679.21323 min 1663.54921
+ROW aget-long 0 med 178.2709 min 172.72541
+ROW aset-long 99999 med 1390.81642 min 1360.73412
+ROW list-walk 49950000 med 7111.02574 min 6995.28945
+ROW vec-seq-walk 49950000 med 5564.42042 min 5244.48212
+ROW vec-reduce 49950000 med 1733.038 min 1663.89401
+ROW lazy-map-reduce 5000250000 med 13.27179 min 13.15833
+ROW atom-swap 4999950000 med 6469.14682 min 6389.26102
+ROW alloc-vec2 200000 med 43667.1788 min 42912.74907
+ROW alloc-map2 200000 med 108875.81555 min 106943.44079
+ROW kw-eq 100000 med 30.85341 min 30.11697
+DONE
+# end load: 2.14 4.25 4.78

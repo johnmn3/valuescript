@@ -1,0 +1,10 @@
+# kwprobe rows on base (base pair 4ce95931), run 2, paired, box vm, 2026-11-30T19:57:01Z UTC, load: 7.30 6.79 6.44
+ROW floor-map? 100000 med 46.89415 min 45.15082
+ROW floor-count 100000 med 35.45263 min 33.35253
+ROW probe-1 100000 med 917.30389 min 854.48822
+ROW probe-16 100000 med 1403.19547 min 869.5127
+ROW probe-64 100000 med 1312.95764 min 1226.67207
+ROW probe-200 100000 med 2123.0403 min 2079.37975
+ROW probe-miss 0 med 1125.26164 min 612.90676
+DONE
+# end load: 5.89 6.44 6.35

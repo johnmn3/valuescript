@@ -1,0 +1,34 @@
+# prim_rows before: base pair 4ce95931, run 1, paired, box vm, 2026-11-30T19:59:15Z UTC, load: 6.36 6.51 6.38
+ROW long-add 4999950000 med 1.39778 min 1.39397
+ROW double-add 150000.0 med 13.46543 min 12.77051
+ROW double-mul-add 499.9999999999712 med 13.70167 min 12.40897
+ROW double-cmp 99998 med 13.32809 min 12.68067
+ROW defn-call-long 5000250000 med 1.7396 min 1.73902
+ROW defn-call-double 499.9999999999712 med 13.34487 min 12.75087
+ROW closure-call 5000650000 med 1306.23151 min 1278.66622
+ROW hof-call 5000250000 med 1420.93022 min 1264.04352
+ROW protocol-mono 5000250000 med 1871.67617 min 1867.01885
+ROW protocol-bi 4999950000 med 1885.45827 min 1880.55885
+ROW multimethod-call 150000 med 22606.38069 min 22286.65613
+ROW kw-lookup 200000 med 2999.23285 min 2822.09408
+ROW map-get-int 49950000 med 3727.71873 min 3687.63654
+ROW map-assoc 1000 med 2770.26014 min 2756.29546
+ROW vec-nth 49950000 med 1001.18738 min 997.6884
+ROW vec-conj 100000 med 1409.77799 min 1404.83794
+ROW vec-assoc 1000 med 34555.72789 min 34132.53236
+ROW record-field 500000 med 4658.33233 min 3742.65089
+ROW record-new 200000 med 30735.67587 min 27483.1388
+ROW str-concat 588890 med 1763.23867 min 1753.2516
+ROW char-scan 14300 med 1648.34759 min 1625.45441
+ROW aget-long 0 med 183.20255 min 181.33252
+ROW aset-long 99999 med 1384.54323 min 1359.41756
+ROW list-walk 49950000 med 8199.99704 min 7132.60911
+ROW vec-seq-walk 49950000 med 5534.44192 min 5223.31019
+ROW vec-reduce 49950000 med 1710.68994 min 1706.26514
+ROW lazy-map-reduce 5000250000 med 13.71504 min 12.39357
+ROW atom-swap 4999950000 med 7307.80257 min 6931.6368
+ROW alloc-vec2 200000 med 47090.0288 min 42448.15949
+ROW alloc-map2 200000 med 112193.62431 min 107044.30772
+ROW kw-eq 100000 med 84.35652 min 83.79802
+DONE
+# end load: 3.34 3.75 4.85

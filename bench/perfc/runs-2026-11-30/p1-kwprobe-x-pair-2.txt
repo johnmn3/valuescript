@@ -1,0 +1,10 @@
+# kwprobe rows on pair (kernel probe pair 47f3e3cf84e23964), run 2, paired, box vm, 2026-11-30T19:57:01Z UTC, load: 7.30 6.79 6.44
+ROW floor-map? 100000 med 50.4432 min 48.85861
+ROW floor-count 100000 med 59.41847 min 34.47767
+ROW probe-1 100000 med 474.65416 min 352.75937
+ROW probe-16 100000 med 616.03288 min 496.55036
+ROW probe-64 100000 med 714.36886 min 702.60751
+ROW probe-200 100000 med 1439.02437 min 1289.12162
+ROW probe-miss 0 med 343.52939 min 275.64488
+DONE
+# end load: 6.36 6.51 6.38
