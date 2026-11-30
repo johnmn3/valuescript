@@ -178,8 +178,11 @@ integration until the unit lands.
 
 Named tests on the probe pair (`pp1-named-tests.txt`): c9_fused_slice, c9_slice_codes, auto_par_scan, fold_par,
 fuse_profiles, tatwd_d3_bars, tl_04b_fusion_equals_unfused — each `VS-TEST: files=1 pass=1 fail=0 walled=0`.
-auto_par_fuse walled at its compile (`macroexpand: the macro eve.host/defcore is not loaded`); re-derived on the
-shipped pair before it is charged to either side (the line below this one, when it reports).
+auto_par_fuse walled at its compile (`macroexpand: the macro eve.host/defcore is not loaded`) — and walls the same
+way on the shipped pair f7a16406d0478f27 without this change (`apf-shipped.txt`: same refusal, `VS-TEST: files=1
+pass=0 fail=0 walled=1`; tree perfc/par-seed, tool `VS_ENGINE=wasmtime bin/vs test`, wasmtime 45.0.1): the tip's
+own on this leg, not this unit's. Not yet re-derived on the native front, whose `vs test` compiles through the
+session.
 
 Not yet measured for this unit: the 4-worker rows (the engine arm and C9's slices are untouched by the edit, the
 sequential arm is the one that changed); the relink bar on a dev image that carries these records.
