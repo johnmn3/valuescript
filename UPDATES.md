@@ -979,3 +979,11 @@ Moved: claude/bazel-w6-gate @ 05d8214eca24d4455c263a66d0bf69161b394170 (ls-remot
 Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep -> 05d8214eca24... and dcfde2f2b1d9...
 Next: scratch copy of w6-gate with 171dac67b1 and claude/bazel-w4-drift-tree merged, confirm the check-world! clash reproduces as jolt reported.
 Blocked: none
+
+## eve-release — 12:54 AM ET (check-in)
+Lane: Wave 6 gate branch (claude/bazel-w6-gate) over claude/bazel-w6-prep
+Gate: coordinator 12:14 AM ET: fold the check-world! arity-clash fix into w6-prep and w6-gate, re-run the W6 battery (1772/0 baseline), post the new gate tip for Toby · folded into both branches, full-battery counts and tip not yet posted by this check-in
+Moved: claude/bazel-w6-prep @ c7a125b1ab385211cd9c44f8978629b81619ade7 (ls-remote 12:51 AM ET), up from dcfde2f2b1: merges claude/bazel-w4-runtime-grant @ e6f331f33e (glj_grant over the one 3-arity check-world!), regenerated at the producers (build-gen 542 targets, build-starlark 55 files, build-proof --tree 377 artifacts); one-API key suites on 6c4e0927: glj_grant 31/0, host_check_world 22/0, w6_convergence 39/0, host_roots 48/0, build_dispatch 98/0 (commit message, 12:45 AM ET). claude/bazel-w6-gate @ ae76bb98572b85931ca2a54f856481b07038825f, up from 05d8214eca: merges w6-prep c7a125b1 (Wave 4 landing set). claude/bazel-w6-reload unchanged @ 6f5e50a09d. claude/bazel-cap-p1 @ 3f87217af5. No new coordinator reply since 12:14 AM ET.
+Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> c7a125b1ab38... and ae76bb98572b...
+Next: confirm the full W6 battery on ae76bb98 (record counts, freshness, records stale 0 · doubled 0) and post the gate tip for Toby.
+Blocked: none
