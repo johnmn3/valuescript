@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/-f1-arm2-loop
+source src/vs/macros.vs
+span sha256:46b19b01e5ec87903935e3316d90cea2d66fa0a527a88448904a4831f60baace 386
+module fn fn.wasm sha256:5ea9d9ac8fb70061939b5ce8324b5d6b2cb15a4435383d61e668471994606af0 4052 kind=1
+leaf fn 0 "loop"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "if"
+leaf fn 3 "<"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.form-runtime/isList"
+leaf fn 8 "vs.form-runtime/formCount"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 11 "let"
+leaf fn 12 "nth"
+leaf fn 13 "clojure.core"
+leaf fn 14 "vs.form-runtime/makeVector"
+leaf fn 15 "inc"
+leaf fn 16 "vs.macros/-f1-body"
+leaf fn 17 "vs.macros/-f1-exit"
+leaf fn 18 "vs.macros/-f1-head"
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+layout value
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

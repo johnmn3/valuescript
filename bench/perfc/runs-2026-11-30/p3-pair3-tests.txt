@@ -1,0 +1,15 @@
+ 18:44:07 up  4:42,  0 user,  load average: 6.13, 5.54, 5.49
+probe pair 3c6bea14930971c9 (tree 3b4b1ddd4c95)
+== vs test -v long_loop fold_fusion
+  PASS    vs/fold_fusion_test.vs  (163 passed, 0 failed)
+  PASS    vs/long_loop_test.vs  (16 passed, 0 failed)
+VS-TEST: files=2 pass=2 fail=0 walled=0
+exit=0
+== vs run --workers 4 test/vs/par_ordered_steps_test.vs
+27 passed, 0 failed
+exit=0
+== vs run --workers 4 test/vs/auto_par_scan_test.vs
+FAIL: (split-as-cores? 0)
+47 passed, 1 failed
+exit=0
+ 18:58:33 up  4:56,  0 user,  load average: 6.45, 5.35, 5.21
