@@ -2,8 +2,7 @@
 
 Lane `claude/perf-endive-jit-teavm` (cohost; John-directed, 2026-11-30 10:09 AM ET), cut from integration
 `claude/zealous-lamport-t99phl` @ `3bfc095ecd`. Track A (emit wasm directly) is `claude/perf-endive-jit`, a separate worker.
-Status: **native proof done; wasm32 blocked on a 32-bit/UB bug (§5)**; the verdict and receipts sections are filled in as
-they are measured.
+Status: **proof done**: TeaVM-compiled-to-wasm compiles fib inside wasmtime, byte-identical to the JVM (§5); verdict in §6.
 
 ## 0. The question
 
@@ -66,6 +65,15 @@ Measured on the box (TeaVM 0.14.1, C target, `ejt.Build`):
      with no output). Patch: such literals become a real, named, instance-less class created once in the dynamic
      class pool (`teavm_unmanagedClassObject`), and `teavm_getClassObject(NULL)` is guarded.
 
+  9. *Zeroed GC memory on WASI* (`wasi-port/memory.c`): TeaVM's GC expects its heap, region table and card table to
+     start zeroed, which anonymous `mmap` guarantees. It clears the region and card tables only on a full GC. The
+     malloc-backed branch (TeaVM's own Emscripten branch, reused for WASI) can return previously freed, dirty memory.
+     A young GC then read stale `Region.start` values and walked the heap from odd addresses: sweep looped forever
+     (wasm `-O2`) or trapped out of bounds (`-O0`). That was the "32-bit/UB" blocker. It looked like it depended on
+     the optimization level, but it depended on memory contents. `GcProbe` (allocation + exceptions) reproduced it
+     in 140 classes. Fix: `calloc`, the mmap contract. Proven by reproduction and not by assumption: opt-bisect at
+     limit 0 still failed, and so did `#pragma clang optimize off` on every function and plain `-O0` on the new probe.
+
 ## 3. What the JIT can emit on a host with no runtime compile
 
 A host that refuses `WebAssembly.compile` on runtime bytes leaves exactly these options:
@@ -98,62 +106,62 @@ A host that refuses `WebAssembly.compile` on runtime bytes leaves exactly these 
 
 ## 5. Proof and receipts
 
-Perf-C, 2026-11-30 ~1:10 PM ET. Machine `grok-bot-vm-524857728` (8 vCPU, 15 GiB). Sources at `902b6ad5e8`
-(spike/endive-jit-teavm). **Load was 77–121 (1-min loadavg) during every run, ~25× the box's normal 3.5**: other
-agents' builds. The times below are therefore upper bounds; spreads are wide for that reason.
+**Proof: TeaVM, compiled by TeaVM to wasm32-wasip1, compiles `fib` inside wasmtime, byte-identical to the JVM.**
+`ejt.TeaVMInWasm` runs TeaVM's whole pipeline inside the module: class-path parsing, dependency analysis, SSA
+optimization, and the WasmGC backend. It reads the class path through WASI preopens and writes
+`fib.wasm` = 30,326 B, sha256 `743fd23071099dda09765a59f7d08b8762d6f0b2b34a0a52cc80841e92367606`. That is the same
+output as the JVM run and the native image.
 
-Task in every row: `ejt.TeaVMInWasm /cp ejt.guest.FibMain <out> 1`. That is TeaVM's whole pipeline: parse the
-class path, dependency analysis, SSA optimization, WasmGC backend. It compiles recursive `fib` to `fib.wasm`.
+Perf-C, 2026-11-30 ~1:52 PM ET. Machine `grok-bot-vm-524857728` (8 vCPU, 15 GiB). Sources at `cdbe602a5d`.
+**Load: 1-min loadavg 15.7–18.1 during every row (other agents' work; the box's quiet norm is ~3.5)**. All rows ran
+back to back at that load. The task is always `ejt.TeaVMInWasm /cp ejt.guest.FibMain <out> 1`. "ms" is the in-module
+compile time the program measures; "wall" is the whole process.
 
-| Engine | Runs (ms) | Median | Spread | Output |
+| Engine | Runs ms (wall s) | Median ms | Spread | Output |
 |---|---|---|---|---|
-| JVM reference (JDK 21.0.13, `-Xmx3g`, cold process) | 7,914 / 51,305 / 7,922 | 7,922 | 7.9–51.3 s (load spike on run 2) | 30,326 B, sha256 `743fd230…2367606` |
-| **TeaVM-compiled native image** (TeaVM C → gcc 14 `-O0`, x86-64) | 5,854 / 6,096 / 6,346 | 6,096 | ±4 % | 30,326 B, sha256 `743fd230…2367606`: **byte-identical** |
-| TeaVM-compiled wasm32-wasip1 image (wasi-sdk 27 `-O2`, 12.7 MB, wasmtime 45 `-W exceptions=y`) | did not complete | – | – | see below |
+| **TeaVM-in-wasm** (12.7 MB, wasi-sdk 27 `-O2`, wasmtime 45.0.1 `-W exceptions=y`), fresh process each | 1,408 (3.63) / 1,016 (2.19) / 983 (2.12) | **1,016** (wall 2.19 s) | 983–1,408; run 1 cold (module load) | identical, `743fd230…` |
+| TeaVM-in-wasm, one process, 3 reps | 1,240 / 1,381 / 1,497 | 1,381 | +21 % over reps (heap grows; each rep builds a new TeaVM) | identical |
+| TeaVM-compiled native image (gcc 14 `-O2`, x86-64) | 1,466 (1.53) / 1,133 (1.15) / 1,070 (1.09) | 1,133 | 1,070–1,466 | identical |
+| JVM reference (JDK 21.0.13, `-Xmx3g`, cold process) | 3,572 (3.80) / 4,086 (4.26) / 4,449 (4.65) | 4,086 | 3,572–4,449 | identical |
 
-At load ~3.5 the earlier JVM figures were 1.5–2.2 s cold and 0.6–0.8 s warm.
+At this load, the wasm image compiles fib **about 4× faster than a cold JVM** and on par with the native image.
+Earlier, quiet-box JVM figures were 1.5–2.2 s cold and 0.6–0.8 s warm; a warm JVM is still the fastest. The earlier
+native `-O0` row (6.1 s median at load ~100) is superseded.
 
-Commands (from `/tmp/ejt-work`; `TCP` is the TeaVM 0.14.1 jars from `~/.m2`, `cproot/` is one directory per jar
-plus `zz-guest/`):
+Commands, from `/tmp/ejt-work`. `TCP` is the TeaVM 0.14.1 jars from `~/.m2`. `cproot/` holds one directory per jar
+plus `zz-guest/`. `overlay/` holds the sister C-backend classes plus `wasi-port/*.c|h`. `tpatch/` holds the compiled
+`teavm-patches`.
 
-- JVM: `java -Xmx3g -cp "tpatch:$TCP:probe" ejt.TeaVMInWasm cproot ejt.guest.FibMain jvm-out 1`
 - C generation: `java -Xmx6g -Dejt.minHeapMiB=64 -Dejt.maxHeapMiB=1536 -cp "overlay:tpatch:$TCP:jzlib-1.1.3.jar:driver:probe" ejt.Build ejt.TeaVMInWasm out-tiw-c c 2`
   This produces 2,685 classes and 19,529 methods, with 0 severe problems.
-- Native: `gcc -O0 -w -o tiw-native all.c -lm -lrt -pthread`; `tiw-native cproot ejt.guest.FibMain nat-out 1`
 - wasm: `clang --target=wasm32-wasip1 -O2 -D_WASI_EMULATED_{MMAN,SIGNAL,PROCESS_CLOCKS} -mllvm -wasm-enable-sjlj
-  -mllvm -wasm-use-legacy-eh=false all.c -lwasi-emulated-{mman,signal,process-clocks} -lsetjmp
-  -Wl,-z,stack-size=33554432 -Wl,--max-memory=4294967296`. This takes 13 min in one translation unit at this load. Per-file
-  compilation fails because the sister `core.c` needs single-unit declaration order.
-  Run: `wasmtime run -W exceptions=y --dir cproot::/cp --dir wasm-out::/out tiw.wasm /cp ejt.guest.FibMain /out 1 progress`
+  -mllvm -wasm-use-legacy-eh=false all.c -lwasi-emulated-{mman,signal,process-clocks} -lsetjmp -Wl,--stack-first
+  -Wl,-z,stack-size=33554432 -Wl,--max-memory=4294967296`. It is one translation unit and builds in 4m50s at load ~13.
+  `--stack-first` makes a stack overflow trap instead of overwriting data.
+- Run: `wasmtime run -W exceptions=y --dir cproot::/cp --dir wasm-out::/out out-tiw-c/tiw.wasm /cp ejt.guest.FibMain /out 1`
+- Native: `gcc -O2 -w -o tiw-native2 all.c -lm -lrt -pthread`; `tiw-native2 cproot ejt.guest.FibMain nat-out 1`
+- JVM: `java -Xmx3g -cp "tpatch:$TCP:probe" ejt.TeaVMInWasm cproot ejt.guest.FibMain jvm-out 1`
+- Reproducer: `ejt.GcProbe 2000 [nothrow]`, generated with a 16–64 MiB heap. JVM = native = wasm:
+  `8434363904016372607`, or `5764664410110850929` with `nothrow`.
 
-### wasm32 status (the open blocker)
-
-- `-O2` image: starts, and the class path, TeaVM, and the Platform/JCL/JSO plugins come up in ~5 s. It then fails on
-  the first class in `DEPENDENCY_ANALYSIS`: `ArrayIndexOutOfBoundsException` in
-  `UnusedVariableElimination.optimize` line 63 (`used[i] = true` for `i <= parameterCount`), via
-  `PreOptimizingClassHolderSource`. The same C, compiled for x86-64, does not fail. The program's variable count
-  comes out smaller than its parameter count only on wasm32.
-- `-O0` image: stalls before `ResourceProvider.ofClassPath` returns (> 6 min, no progress), where `-O2` takes
-  seconds.
-- Behaviour that differs by optimization level and by pointer width points to a 32-bit or undefined-behaviour bug in
-  TeaVM's C backend or runtime. TeaVM's C target has only been exercised on 64-bit, and fix 6 was already one such bug.
-  It is not a design limit. The box has no gcc multilib, so `-m32` native debugging under gdb is not available. Next is
-  wasm-side bisection: `-O1`, or `-O2` with `-fno-strict-aliasing -fwrapv`, then probes in the parser.
+Not measured: the module's peak linear memory. The image reserves a 1.5 GiB maximum heap, with 64 MiB initial.
+`fib.wasm` itself is WasmGC and imports the TeaVM JS runtime, so it is checked by hash against the JVM, not executed.
 
 ## 6. Verdict
 
-- **Feasible: TeaVM compiles TeaVM.** The whole pipeline, including the WasmGC backend, becomes a standalone
-  TeaVM-compiled image. Eight real patches were needed, each listed in §2, and none of them is a stand-in. The image
-  produces output byte-identical to the JVM, and is not slower than the JVM cold under the same load.
-- **wasm32 is not proven yet.** The image builds and starts under wasmtime, but a pointer-width or optimization-level
-  bug stops the compile. Until it is fixed, no in-wasmtime compile time can be claimed.
+- **Proven: TeaVM compiles TeaVM, and the result runs as wasm.**
+  - TeaVM's whole pipeline, including the WasmGC backend, becomes a 12.7 MB wasm32-wasip1 module.
+  - Inside wasmtime it compiles `fib` in a median ~1.0 s at load ~17, byte-identical to the JVM.
+  - It took nine real patches (§2), with no stand-ins. Two of them are general TeaVM C-backend bugs that any
+    32-bit or WASI user would hit: the dynamic class pool alignment and the zeroed-memory contract. One is a bug in
+    any C-target program that uses unmanaged class literals as data.
 - **No-runtime-compile hosts (Cloudflare Workers):**
   - The `.wasm` that in-module TeaVM writes cannot be instantiated there, so TeaVM-in-wasm is *not* a JIT on such a host.
   - What it can be is §3 option 2 or 3: an in-module optimizing front end feeding a register-bytecode interpreter or
     closure dispatch. That gives a constant-factor gain over endive's interpreter, not JIT speed.
-  - Even that is gated by §4. The image is 12.7 MB before class files. TeaVM's analysis wants a heap far above Workers'
-    128 MB. TeaVM is whole-program, where a JIT needs a per-method slice.
-  - The recommended route for Cloudflare is **AOT at bundle time** (§3 option 1).
+  - It remains gated by §4. The module is 12.7 MB before class files. TeaVM's whole-program analysis needs heap far
+    above Workers' 128 MB (unmeasured; see above). TeaVM is whole-program, where a JIT wants a per-method slice.
+  - Recommendation for Cloudflare: **AOT at bundle time** (§3 option 1).
   - On compile-capable hosts, Track A's direct wasm emission is the better JIT.
-  - TeaVM-in-wasm is worth continuing only as a slice: parser + SSA optimizer driven per method, sized and measured
-    against 128 MB.
+  - Worth continuing only as a slice: parser + SSA optimizer driven per method, measured against 128 MB. The pieces
+    proven here (C target → wasm32-wasip1, WASI runtime port, compile-time plugin table) carry over to that slice.
