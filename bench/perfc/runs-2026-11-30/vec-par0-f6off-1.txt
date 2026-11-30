@@ -1,0 +1,22 @@
+ 07:57:04 up  1:52,  0 user,  load average: 0.73, 1.36, 1.30
+ROW nth-only 100000 med 498.70837 min 460.36238 max 620.02344 allocs/el 0.34467
+ROW nth-add 4999950000 med 1184.88786 min 1027.14443 max 2212.78239 allocs/el 1.34105
+ROW nth-add-small 4950000 med 1018.21856 min 945.32624 max 1178.59779 allocs/el 1.33118
+ROW nth-long-add 4999950000 med 393.42138 min 345.12849 max 408.83181 allocs/el 0.34468
+ROW get-add 4999950000 med 2242.63434 min 1859.95293 max 2699.72775 allocs/el 2.34105
+ROW call-add 4999950000 med 2237.36201 min 2219.53489 max 2284.46716 allocs/el 2.34105
+ROW const-add 700000 med 615.1128 min 588.6963 max 658.68157 allocs/el 0.90641
+ROW long-const-add 700000 med 0.92163 min 0.91925 max 1.08602 allocs/el 3.0E-5
+ROW seq-walk 4999950000 med 4959.12482 min 4001.22468 max 5216.82255 allocs/el 4.22774
+ROW seq-walk-only 100000 med 2894.1391 min 2540.91128 max 4197.30348 allocs/el 2.88674
+ROW reduce-plain 4999950000 med 1564.85572 min 1245.33327 max 3210.22174 allocs/el 2.34107
+ROW reduce-fn 4999950000 med 1674.71306 min 1397.93378 max 1891.74723 allocs/el 2.34107
+ROW reduce-long-fn 4999950000 med 1738.80254 min 1555.02225 max 2196.61534 allocs/el 2.68571
+ROW chain-long 5000250000 med 263.3319 min 251.90344 max 444.29917 allocs/el 0.34472
+ROW chain-count 100000 med 383.22783 min 343.20615 max 393.50597 allocs/el 0.34471
+DONE
+
+real	0m25.765s
+user	0m27.398s
+sys	0m0.798s
+exit=0
