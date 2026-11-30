@@ -536,13 +536,13 @@
   (let [secs (sections in)
         sec (fn [id] (some (fn [s] (when (= id (first s)) s)) secs))
         [_ cc csz] (sec 10)
-        ^WasmModule meta (parse in {:validate false :sections [1 2]})   ; endive checks function vs code counts even unvalidated
-        ts (.typeSection meta)
+        ;; the type and import sections (endive checks function vs code counts even unvalidated, so not 3 or 10),
+        ;; parsed on its own thread alongside the code pieces
+        meta-f (future (parse in {:validate false :sections [1 2]}))
         ;; the function section (type index per defined function), read here
         ^ints ftypes (let [[_ c3] (sec 3) [cnt q] (rd-uleb in c3) a (int-array cnt)]
                        (loop [i 0 q q] (when (< i (long cnt)) (let [[v q2] (rd-uleb in q)] (aset a i (int v)) (recur (inc i) q2))))
                        a)
-        nimp (function-imports meta)
         [n p0] (rd-uleb in cc)
         n (long n)
         ;; body i spans [bs[i], bs[i+1]) including its size prefix
@@ -576,8 +576,10 @@
                   (.w o 10) (uleb o (.size co)) (.wa o (.raw co) 0 (.size co))
                   (.functionBodies (.codeSection (parse (.bytes o) {:validate false :sections [1 3 10]})))))
         parts (mapv deref (mapv (fn [[a b]] (future (piece a b))) (partition 2 1 cuts)))
-        bodies (into-array FunctionBody (mapcat seq parts))]
-    {:bodies bodies :nimp nimp
+        bodies (into-array FunctionBody (mapcat seq parts))
+        ^WasmModule meta @meta-f
+        ts (.typeSection meta)]
+    {:bodies bodies :nimp (function-imports meta)
      :nparams (fn [fi] (.size (.params (.getType ts (aget ftypes (int fi))))))}))
 
 (defn- emit-range
@@ -682,6 +684,6 @@
    (no code section, say) falls back to endive's whole, validated parse."
   [^bytes in level]
   (let [t0 (System/nanoTime)
-        m (try (parse-chunked in (.availableProcessors (Runtime/getRuntime)))
+        m (try (parse-chunked in (if-let [k (System/getProperty "vs.endive.parse.pieces")] (parse-long k) (.availableProcessors (Runtime/getRuntime))))
                (catch Exception _ (parse in)))]
     (emit-parsed in m level t0)))
