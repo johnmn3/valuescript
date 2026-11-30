@@ -133,7 +133,10 @@
   (let [tmp (tmp-of aot)
         java (str (System/getProperty "java.home") "/bin/java")
         opts (remove #(or (str/starts-with? % "-XX:AOTCache") (str/starts-with? % "-XX:AOTMode")) (jvm-args))
-        expr (str "(require " (str/join " " (map #(str "'" %) nss)) ")")
+        expr (str "(do (require " (str/join " " (map #(str "'" %) nss)) ")"
+                  ;; a namespace may name a training workload (aot-train) so the cache archives what a run loads
+                  " (doseq [n '[" (str/join " " nss) "]] (when-let [t (ns-resolve n 'aot-train)] (t)))"
+                  " (shutdown-agents))")
         cmd (concat [java] opts [(str "-XX:AOTCacheOutput=" (.getPath tmp)) "-cp" (archived-classpath) "clojure.main" "-e" expr])
         log (io/file (str (.getPath aot) ".train.log"))
         p (-> (ProcessBuilder. ^java.util.List (vec cmd))

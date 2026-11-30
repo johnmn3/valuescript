@@ -239,3 +239,29 @@
       (binding [*out* *err*] (println (pr-str rcpt)))
       (when-let [f (get o "--receipt")] (spit f (str (pr-str rcpt) "\n")))
       (System/exit rc))))
+
+(def ^:private train-module
+  "a minimal WASI command: (func (export \"_start\"))"
+  (byte-array (map unchecked-byte [0x00 0x61 0x73 0x6d 0x01 0x00 0x00 0x00
+                                   0x01 0x04 0x01 0x60 0x00 0x00
+                                   0x03 0x02 0x01 0x00
+                                   0x07 0x0a 0x01 0x06 0x5f 0x73 0x74 0x61 0x72 0x74 0x00 0x00
+                                   0x0a 0x04 0x01 0x02 0x00 0x0b])))
+
+(defn aot-train
+  "vs.host.boot's AOT training workload (run in the training JVM only): -main's path over a minimal module in a
+   private temporary directory, a miss (parse, emit, compile, serialize, index) and then a hit (index, mapped
+   deserialize, run), so the cache archives the classes and profiles a real run loads, not only the namespaces'"
+  []
+  (let [d (Files/createTempDirectory "vs-aot-train" (make-array java.nio.file.attribute.FileAttribute 0))
+        in (str (.resolve d "t.wasm")) cache (str (.resolve d "cache"))]
+    (try
+      (Files/write (.resolve d "t.wasm") ^bytes train-module (make-array java.nio.file.OpenOption 0))
+      (let [ef (future (engine))]
+        (dotimes [_ 2]
+          (let [t0 (System/nanoTime) p (prepare-file! ef in 1 cache) t1 (System/nanoTime)
+                rc (run-module! @ef (:module p) [in] nil)]
+            (pr-str (assoc (dissoc p :module) :in in :level 1 :exit rc
+                           :ms (assoc (:ms p) :prepare (/ (- t1 t0) 1e6) :run (ms-since t1)))))))
+      (finally
+        (doseq [^java.io.File f (reverse (file-seq (.toFile d)))] (.delete f))))))
