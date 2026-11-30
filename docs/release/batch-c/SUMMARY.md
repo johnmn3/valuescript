@@ -36,7 +36,7 @@ TRIAGE lists it LAND-B).
 | R3 | LIBRARIES.md | PASS: new (806 s, includes the front build for a new HOME) · compile 22 s · build BUILT, jar with META-INF/vs/caps.edn · check PASS · publish = git push to a throwaway local bare repo (file://), not the private GitHub demo repo · clojure -Spath fetched the git dep · run prints `Hello, VS!` | r3-lib-walk.txt |
 | R5 | INSTALLERS.md | PASS on the re-run: tool compile 278 s (once) · build ~8 s · check PASS · archive 3.77 MB · install 0.16 s · first run `Hello, VS!` 13.0 s (528 C files) · second and third 0.019 s. The first attempt was refused only because this harness's `env -i` dropped PWD, which vs-install.vs reads (line 33) and every shell exports; the re-run adds PWD | r5-installer-walk.txt |
 
-The harness scripts are under harness/ (scratch drivers, not tooling).
+The scratch drivers that ran these steps are kept off the tree (no bash tooling in the repo): /workspace/bazel-vs-impl/lanes/release-2-dx/harness/ on the box.
 
 ## Named suites (suites.txt; VS_ENGINE=wasmtime VS_TEST_TIMEOUT=300)
 
