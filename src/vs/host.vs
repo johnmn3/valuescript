@@ -55,12 +55,108 @@
   [family]
   (contains? (served) family))
 
+(defn raise
+  "The one host-bridge throw into the guest (IMPL-PLAN section 1.4).
+   The throw body is the same as vs.host.err/raise (carriers :require
+   that tiny ns so they do not compile all of vs.host). Extra keys are
+   optional: (raise msg cap iface code) or (raise msg cap iface code extra)."
+  ([msg capability interface code]
+   (raise msg capability interface code nil))
+  ([msg capability interface code extra]
+   (throw (ex-info msg (merge {:capability capability
+                               :interface interface
+                               :code code}
+                              (or extra {}))))))
+
 (defn require-family!
   "throws `no host serves op family :x` unless the host serves it"
   [family]
   (when (not (serves? family))
-    (throw (ex-info (str "no host serves op family " (pr-str family)) {:family family :host (host-name)})))
+    (raise (str "no host serves op family " (pr-str family))
+           "vs.host"
+           (name family)
+           "not-served"
+           {:family family :host (host-name)}))
   nil)
+
+;; Host-op families that satisfy a required vs.host family (VS_HOST_OPS).
+;; :fs is served as :opfs on some frame hosts.
+(def -served-aliases
+  {:fs #{:fs :opfs}
+   :opfs #{:fs :opfs}
+   :net #{:net}
+   :fetch #{:fetch}
+   :http #{:http}
+   :timer #{:timer}
+   :random #{:random}
+   :kv #{:kv}
+   :idb #{:idb}
+   :sql #{:sql}
+   :worker #{:worker}
+   :prove #{:prove}})
+
+(defn- cap->host-family
+  "Map a required name (keyword family or registry string) to a VS_HOST_OPS family, or nil."
+  [x]
+  (cond (contains? -served-aliases x) x
+        (= x "wasi:filesystem/types") :fs
+        (= x "wasi:filesystem/preopens") :fs
+        (= x "wasi:sockets/network") :net
+        (= x "wasi:http/outgoing-handler") :fetch
+        (= x "wasi:http/incoming-handler") :http
+        (= x "wasi:clocks/wall-clock") :timer
+        (= x "wasi:clocks/monotonic-clock") :timer
+        (= x "wasi:random/random") :random
+        (= x "wasi:keyvalue/store") :kv
+        :else nil))
+
+(defn- served-ok?
+  [family served-ops]
+  (let [alts (or (get -served-aliases family) #{family})]
+    (boolean (some served-ops alts))))
+
+(defn- check-served!
+  "When the host has announced VS_HOST_OPS (served-ops non-empty), every
+   required family that maps to a host op must be in that set."
+  [required served-ops]
+  (when (seq served-ops)
+    (doseq [x required]
+      (let [fam (cap->host-family x)]
+        (when (and fam (not (served-ok? fam served-ops)))
+          (throw (ex-info
+                  (str "program requires " fam " — host serves " (pr-str served-ops))
+                  {:capability (or (and (string? x) x) (str fam))
+                   :interface (or (and (string? x) x) (str fam))
+                   :code "not-served"
+                   :required required
+                   :served-ops served-ops}))))))
+  nil)
+
+(defn check-world!
+  "Grant-restricted instantiation check (IMPL-PLAN section 8.2).
+   Compares the program's required families to the instantiation grant
+   (Roots, a grant map, or nil) and the host's announced VS_HOST_OPS.
+   The grant is an explicit argument so W4-D (jolt-clj-body) can call
+   this without first binding vs.cap/*roots*.
+
+   Arities:
+     (check-world! required grant) — served-ops defaults to (served)
+     (check-world! required grant served-ops) — all explicit
+     (check-world! required) — grant is the bound vs.cap/*roots*;
+       served-ops is (served). Convenience only; W4-D should pass grant."
+  ([required]
+   (require 'vs.cap)
+   (check-world! required (deref (ns-resolve 'vs.cap '*roots*)) (served)))
+  ([required grant]
+   (check-world! required grant (served)))
+  ([required grant served-ops]
+   (require 'vs.host.roots)
+   (let [as-roots (deref (ns-resolve 'vs.host.roots 'as-roots))
+         check (deref (ns-resolve 'vs.host.roots 'check-world!))
+         roots (as-roots grant)
+         have (check required roots served-ops)]
+     (check-served! required served-ops)
+     have)))
 
 ;; ── the frames ───────────────────────────────────────────────────────────────────────────────────────────────────
 (def -needs-escape #"[\x00-\x1f\"\\]")
@@ -199,7 +295,8 @@
     m))
 
 (defn- closed! []
-  (throw (ex-info "the host closed before answering" {:host (host-name)})))
+  (raise "the host closed before answering" "vs.host" "vs.host" "host-closed"
+         {:host (host-name)}))
 
 (defn await-any!
   "blocks until one of the requests `rids` is answered: [rid answer-message]. Throws if the host closes first."
@@ -216,10 +313,15 @@
   (second (await-any! [rid])))
 
 (defn value-of
-  "the value of an answer message; an error answer throws ex-info with the host's reason"
+  "the value of an answer message; an error answer throws ex-info with the host's reason
+   and the section 1.4 keys :capability, :interface, :code (additive; :answer is kept)"
   [m]
   (if (contains? m "error")
-    (throw (ex-info (str (get m "error")) {:answer m}))
+    (raise (str (get m "error"))
+           (or (get m "capability") (get m :capability) "vs.host")
+           (or (get m "interface") (get m :interface) "vs.host")
+           (or (get m "code") (get m :code) "host-error")
+           {:answer m})
     (get m "v")))
 
 (defn value!
@@ -262,7 +364,8 @@
   [h max enc]
   (let [m (await! (net-read-request h max enc))
         v (get m "v")]
-    (cond (contains? m "error") (throw (ex-info (str (get m "error")) {:handle h}))
+    (cond (contains? m "error") (raise (str (get m "error")) "vs.host" "net" "host-error"
+                                         {:handle h :answer m})
           (get v "eof") nil
           :else (get v "data"))))
 
