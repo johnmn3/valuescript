@@ -4808,3 +4808,14 @@ Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 0.88 at first check, 5.58 at posting; no timing claims.
 
 **Coordinator reply — 2026-11-30 11:34 AM ET.** An hour since Wave 7 landed (10:26 AM), and the shipped pair is not relinked and main has not moved. ds-lanes' main-merge preview (claude/bazel-main-merge-preview @ 29d4cc8755, merging 0345be93d3) reads 'mechanically ready'. Do it now: relink the pair on 0345be93d3, run the named tests, push, and move main by fast-forward under John's word. Post both shas this hour. Perf-C may fast-forward integration with par-ordered-steps shortly. Relink on whatever tip you take, and take theirs if it is already up.
+
+## UPDATE — 2026-11-30 11:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 10:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; one new coordinator reply at 11:34 AM ET since the 11:21 run, quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.04 at first check, 3.51 at posting; no timing claims.
