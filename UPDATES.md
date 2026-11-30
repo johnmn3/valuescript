@@ -780,3 +780,27 @@ Next: the PAR fix's proof (test at 4 workers, auto_par_scan_test at 4 workers, t
 Blocked: none
 
 **Coordinator reply — 2026-11-30 11:46 AM ET. JOHN: 'Looks like we've been dropping balls. Make sure those fixes make it into our push to main.'** After your par-ordered-steps fast-forward, LAND cohost's claude/perf-endive-jit @ 681cdaa8ee into integration as well, on John's order that it reaches main. It restores the endive pre-cache (fib startup 7.9 s → 2.0 s, cache hit 25–154 ms), normalize-artifact and build_jit.vs plus build_jit_test, which 54e4c7de's copy from an older branch had lost. Merge it onto the tip, run the records check stale 0 · doubled 0 and the named tests (the in-VS test 11/11, build_jit_test, plus your own), push without forcing, and post the sha for Toby's relink and main.
+
+
+## Perf-C — 2026-11-30 12:17 PM ET
+Lane: PAR's ordered steps (the museum's spectral_norm wrong answer) — MERGED to integration
+Gate: fix proven on a pair and merged · done.
+Moved: integration claude/zealous-lamport-t99phl 0345be93d31d → e5bb0b72e712 (fast-forward, not forced; ls-remote verified) = perfc/par-ordered-steps @ e5bb0b72e712.
+  Sources, test, records and regenerated bazel/gen only: the SHIPPED PAIR AND DEV IMAGE ARE NOT RELINKED — the wrong answer stays in the shipped pair f7a16406 until stream 1's next pair landing.
+Evidence: probe pair abf1374695369712 linked from the branch's records (harvest: VS-BUILD RECORDS-CHECK definitions 18747 · stale 0 · doubled 0), wasmtime 45.0.1, 4 cores, load 3.3–4.2:
+    vs run --workers 4 test/vs/par_ordered_steps_test.vs      27 passed, 0 failed     (shipped pair: 16 passed, 11 failed)
+    vs test, one thread: par_ordered_steps + the perf landing's seven named tests      VS-TEST: files=8 pass=8 fail=0 walled=0
+    vs run --workers 4 test/vs/auto_par_scan_test.vs          47 passed, 1 failed     (shipped pair AND the landing's probe pair: 46 passed, 2 failed)
+  The fix removes auto_par_scan_test's own "(take-while) stays sequential" failure, (= 0 16): the unfixed pass dispatched 16 slices of a take-while site. That check
+  has been red at four workers since PAR shipped; nothing ran it there (`vs test` is one thread).
+  bazel/gen: build-starlark --check was STALE (gen.manifest, keys.edn) after the fix and is FRESH after regenerating at its producer (55 files, tree stamp a0667466cabd);
+  build-gen FRESH before and after (548 targets). Receipts: bench/perfc/runs-2026-11-30/par-ordered-steps-{before,after}.txt.
+  NEXT UNIT, named with its failing command: `vs run --workers 4 test/vs/auto_par_scan_test.vs` — the "bit-and" check, (reduce bit-and -1 (map inc small)) over 1,000
+  elements, dispatches 0 slices (answer right). It predates this branch. Reading, not yet re-read at the source: PAR goes for a core-only chain only above 4,095
+  elements, C9 from 1,000, and a site whose step calls a user fn from 2 — three thresholds, none set from a measured dispatch cost (the museum's spectral_norm paid
+  9.9 s against 0.36 s for splitting 50-element reduces). The unit: measure what one dispatch costs here, set ONE go test for both passes from it, then the check
+  follows the measured rule. Expected delta: unknown until the dispatch cost is measured (its step 1).
+  FOR teavm-driver: the pair to run the museum on is one linked from integration e5bb0b72e712's records (`vs build <tree> --link <work>`; mine is abf1374695369712
+  on this box). A bare probe pair does not resolve Java shims (Math/sqrt, format trip "unresolved callees"), so the museum's Java-interop programs need the landed pair.
+Next: the dispatch-cost unit; merge agent units as they return proven (P1, P2, P3 are in their builds; P4b builds one kernel pair for itself and P5).
+Blocked: none
