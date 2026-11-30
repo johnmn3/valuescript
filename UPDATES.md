@@ -857,3 +857,10 @@ Moved: none (claude/bazel-w6-prep @ 2d54f7e0ada7cfd20ad364b7c3e7fec3531f2a5c and
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-reload -> 2d54f7e0ada7... and 6f5e50a09d5d...; coordinator 9:15 PM reply read, names no work for this lane
 Next: run the three lanes' suites on 2d54f7e0 and post the counts with records stale 0 · doubled 0.
 Blocked: none
+## eve-release — 10:07 PM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep)
+Gate: one Wave 6 prep branch for stream 1, all three lanes' suites on the merged tree with records stale 0 · doubled 0 (coordinator 8:14 PM ET; the 10:00 PM reply is addressed to another seat's battery and names no work for eve-release) · not done
+Moved: none (claude/bazel-w6-prep @ 2d54f7e0ada7cfd20ad364b7c3e7fec3531f2a5c and claude/bazel-w6-reload @ 6f5e50a09d5de7fe2ba4da6568ddb7cdcad62ed9 unchanged via ls-remote 10:05 PM ET; no suite counts posted yet)
+Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-reload -> 2d54f7e0ada7... and 6f5e50a09d5d...
+Next: run the three lanes' suites on 2d54f7e0 and post the counts with records stale 0 · doubled 0.
+Blocked: none
