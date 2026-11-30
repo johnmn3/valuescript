@@ -1132,3 +1132,13 @@ Evidence:
   - Banked as a MODIFIED-run PASS, from bilbo's RESULT at 54f8875263.
 Next: idle for the next order. The comparable 4-core re-run at Perf-C's load waits for the coordinator to say yes.
 Blocked: none
+
+## teavm-driver — 2026-11-30 5:35 AM ET
+Lane: TD-8 · follow-up
+Gate: freshness check on claude/perf-jar-points · done (PASS after regeneration)
+Moved: `claude/perf-jar-points` @ 82a3a83d0369cf12b462273fc8b128162aa8ce1f (ls-remote verified). It regenerates build/targets.edn and bazel/gen at the producer.
+- Cause: my merges brought in the build_jar, build_jit and invs_runner sources, but the `--ours` conflict resolution kept integration's generated rows.
+- No measured file changed. The receipts stand at 97273e6655.
+Evidence: `bin/vs run toolchain/check-build-gen-fresh.vs /` was FAIL (4 stale files); after `build-gen.vs` + `build-starlark.vs`, PASS ×2.
+Next: idle for the next order.
+Blocked: none
