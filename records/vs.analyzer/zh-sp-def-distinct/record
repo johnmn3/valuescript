@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-sp-def-distinct
 source src/vs/analyzer.vs
-span sha256:666df182ee5cb733f9fa1f0523d5f4e9ac863abde73fc434397354ea0c60acee 979
-module fn fn.wasm sha256:9ced8697bec6f5c3087587d9f64f3d7670053702dd65ae41746fa59d8b2b1104 1509 kind=1
+span sha256:3c63f2851092936fab1d3b7f43c6715707991518dc655962083eaea5fc622295 979
+module fn fn.wasm sha256:c540fc6abd6f5040674612709824b572566c6ad6c3024f9f2f6499e5d04873c4 1499 kind=1
 leaf fn 0 "seen"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "s"
@@ -33,9 +33,8 @@ leaf fn 26 "contains?"
 leaf fn 27 "vs.analyzer/accumulator-3"
 leaf fn 28 "recur"
 leaf fn 29 "conj"
-leaf fn 30 "vs.analyzer/zh-sp-l4"
-leaf fn 31 "cons"
-leaf fn 32 "lazy-seq"
+leaf fn 30 "cons"
+leaf fn 31 "lazy-seq"
 inline vs.analyzer/zh-sp-cons
 inline vs.analyzer/zh-sp-first
 inline vs.analyzer/zh-sp-h

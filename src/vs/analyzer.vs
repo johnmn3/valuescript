@@ -10292,7 +10292,7 @@
                                 (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "contains?") seen v)
                                                     (zh-sp-l3 (zh-sp-u "recur") seen t)
-                                                    (zh-sp-cons v (zh-sp-l4 (zh-sp-h "distinct") (zh-sp-l3 (zh-sym "conj") seen v) t)))))
+                                                    (zh-sp-cons v (zh-sp-l3 (zh-sp-h "distinct") (zh-sp-l3 (zh-sym "conj") seen v) t)))))
                       nil)))))))
 (defn zh-sp-def-reduce []
   (let [f (zh-sp-u "f") init (zh-sp-u "init") s (zh-sp-u "s") c (zh-sp-u "c") acc (zh-sp-u "acc")
