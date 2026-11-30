@@ -652,8 +652,12 @@ static int obj_key(const char *src, const char *hhex, const char *rhex, char out
   return 1;
 }
 
-/* objcache (a named build): each file's object is looked up in, and published to, <cache>/.objects/<host>.<recipe8> */
-static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache) {
+/* objcache: each file's object is looked up in, and published to, <cache>/.objects/<host>.<recipe8>. A named build's
+ * files are self-contained, so a file's object is keyed by vsmod.h, the recipe and its text. An unnamed build's files
+ * all include the module's own module.h, so its hash joins the key (`shared`): MEASURED before (2026-11-28, CP33e's
+ * session image valuescript-dev.wasm, 211 MB of C in 11 files, ~6 min of cc on this 4-core box) the unnamed build
+ * compiled into its scratch directory alone, so a build stopped part way kept nothing and every later one began again. */
+static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache, int shared) {
   char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
   char **srcs, **objs, **fin;
   int n, jobs, bad = -1, next = 0, running = 0, hits = 0;
@@ -674,6 +678,13 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
     char h[4500];
     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
     if (!sha_file(h, hhex)) die(73, "compile: the ABI header", h);
+    if (shared) { /* an unnamed build: its files' module.h joins the key */
+      char mh[4500], mhex[65], both[200];
+      snprintf(mh, sizeof mh, "%s/module.h", cdir);
+      if (!sha_file(mh, mhex)) die(73, "compile: the module header", mh);
+      snprintf(both, sizeof both, "vsmod.h:%s\nmodule.h:%s\n", hhex, mhex);
+      sha_str(both, hhex);
+    }
     recipe_hash(rhex);
     mkdirs(objcache);
   }
@@ -865,7 +876,7 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
     char cdir[4300];
     snprintf(cdir, sizeof cdir, "%s/c", keydir);
     snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
-    compile_native(cdir, hostdir, obj, named ? objcache : 0);
+    compile_native(cdir, hostdir, obj, objcache, !named);
   }
   return 1;
 }
