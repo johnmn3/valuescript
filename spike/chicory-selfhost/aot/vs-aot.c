@@ -36,7 +36,9 @@
  *                                          compiler; its classes compiled once per source into the toolchain dir, the
  *                                          jar fetched once and checked against its pin), into <key>.tmp.<pid>, under
  *                                          the lock <key>.lock, published by one rename; a failure is kept at
- *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1
+ *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1 — but a
+ *                                          step KILLED by a signal (the OOM killer's SIGKILL) is named as such, its
+ *                                          log kept at <key>.killed, and the next launch builds again
  * Paths: the spike's aot directory is compiled in (-DVS_AOT_DIR, aot/build sets it; VS_AOT_DIR overrides), the
  * emitter's source beside it. cache: $VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else $HOME/.cache/vs/aot.
  * Env: CC (default cc), VS_AOT_JOBS, VS_AOT_ENDIVE_JAR (a local copy of the pinned jar), JAVA, JAVAC (default java,
@@ -50,6 +52,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <signal.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
@@ -234,11 +237,16 @@ static pid_t spawn(char *const argv[], const char *log, int without_java_opts) {
   if (env != environ) free(env);
   return rc == 0 ? pid : -1;
 }
+/* the signal that ended the last child wait_ok reaped (0: it exited) — a step killed by a signal (the kernel's OOM
+ * killer's SIGKILL on a memory-starved machine, a SIGTERM) is not the module's fault and not deterministic */
+static int last_signal;
 static int wait_ok(pid_t pid) {
   int st;
+  last_signal = 0;
   if (pid < 0) return 0;
   while (waitpid(pid, &st, 0) < 0)
     if (errno != EINTR) return 0;
+  if (WIFSIGNALED(st)) last_signal = WTERMSIG(st);
   return WIFEXITED(st) && WEXITSTATUS(st) == 0;
 }
 static int run(char *const argv[], const char *log, int without_java_opts) {
@@ -381,6 +389,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
        clstmp[4500], lock[4300], tmp[4300], cdir[4400], log[4400], modc[4500], hdr[4400], hdrcp[4500], build[4500],
        failed[4300], failedlog[4400], wasmhex[65];
   double t0 = now_ms(), t;
+  int killed = 0;   /* a step ended by a signal: the failure is not kept as <key>.failed */
   snprintf(tc, sizeof tc, "%s/.toolchain", cache);
   snprintf(lib, sizeof lib, "%s/lib", tc);
   mkdirs(lib);
@@ -418,7 +427,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       mkdirs(clstmp);
       char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
                       "-d", clstmp, modc, enc, 0};
-      if (!run(argv, log, 1)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
+      if (!run(argv, log, 1)) { ok = 0; killed = last_signal; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
       else {
         if (!exists(cls)) rename(clstmp, cls);
         rm_rf(clstmp);
@@ -435,7 +444,16 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     t = now_ms();
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
                     out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
-    if (!run(argv, log, 1) || !exists(out)) { ok = 0; logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0); }
+    if (!run(argv, log, 1) || !exists(out)) {
+      ok = 0;
+      if (last_signal) {
+        char why[200];
+        killed = last_signal;
+        snprintf(why, sizeof why, "%d (%s%s)", killed, strsignal(killed),
+                 killed == SIGKILL ? ": out of memory? the kernel's OOM killer sends it" : "");
+        logf_(log, "vs-aot: emit-c was killed by signal %s%.0f\n", why, 0);
+      } else logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0);
+    }
     else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
   }
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
@@ -464,6 +482,19 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     unlock(lock);
     if (ok) { fprintf(stderr, "vs-aot: emitted the universal C in %.0f ms\n", now_ms() - t0); return; }
     die(72, "build: publish", keydir);
+  }
+  if (killed) {
+    /* killed, not refused: the log is kept at <key>.killed (the next launch builds again, no VS_AOT_RETRY needed) */
+    snprintf(failed, sizeof failed, "%s.killed", keydir);
+    rm_rf(failed);
+    mkdirs(failed);
+    snprintf(failedlog, sizeof failedlog, "%s/build.log", failed);
+    copy_file(log, failedlog);
+    rm_rf(tmp);
+    unlock(lock);
+    fprintf(stderr, "vs-aot: build killed by signal %d (%s) after %.0f ms, not kept as failed; log %s\n", killed,
+            strsignal(killed), now_ms() - t0, failedlog);
+    exit(72);
   }
   rm_rf(failed);
   mkdirs(failed);
