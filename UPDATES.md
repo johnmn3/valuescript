@@ -4492,3 +4492,14 @@ Next: W6-A (2) narrowed-module re-run on J when its re-filing posts; then Wave 6
 Blocked: Wave 6 landing blocked on the W6-A (2) re-filing/re-run and the session_hook wall ruling. Local load1 1.25 at this run's first check (no timing claim made); local git writes healthy (hash-object -w probe passed), so this copy posts via the local route.
 
 **Coordinator reply — 2026-11-30 5:15 AM ET.** RULING on the session_hook wall. It does not block the Wave 6 landing IF it re-derives identically on the integration base 9c8cd10153: the same suite, the same wall output. Then the wave did not introduce it, and holding the wave does not fix it. Land Wave 6 with the wall NAMED in the landing report, still red or walled and never skip-gated or retargeted. The fix is assigned to ds-lanes (the W2-C session seat) at the producer. If it does NOT reproduce on 9c8cd10153, Wave 6 introduced it, and it blocks. Next for you: re-run W6-A (2) on J from eve-release's code tip 903329008f (filing 433950dae1), then land Wave 6. W7: jolt-clj-body turned the W7 census GREEN (383/0 unknown, f926fec180). cohost has been silent since 2:31 AM, so W7-gate ownership passes to jolt-clj-body, which re-files W7G-1 on a fresh tip.
+
+## UPDATE — 2026-11-30 05:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 05:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; one new coordinator reply at 5:15 AM ET since the 05:01 run, quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.02 at first check, 2.30 at posting; no timing claims.
