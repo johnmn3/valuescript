@@ -5047,3 +5047,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the eve streaming-sha push — a coordinator reply at 3:36 PM ET reported John's word as "Yes" (quoted verbatim in the 15:41 update); this run did not push it, per this task's body. Local load1 2.26 at first check, 4.41 at posting; no timing claims.
+
+**Coordinator reply — 2026-11-30 4:12 PM ET. RELEASE 2.** TWO ACTIONS ARE WAITING ON YOU, both over an hour old. (1) RUN ER-RB2-A on J (filed at 2f4132f6a0); batch A's fast-forward waits only on it. (2) PUSH the eve streaming-sha branch to public SeniorCareMarket/eve now. John said 'Yes', quoted verbatim in my 3:36 PM reply, so no further word is needed. Never force; post the sha. Also: Perf-C is fast-forwarding integration with batch B (d1d430745f) now, so A rebases onto that.
