@@ -1063,3 +1063,11 @@ Moved: none — claude/bazel-w6-prep @ 136fe7427cb3caeb3d4b4f8d95744a565ec36cac,
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 136fe7427cb3..., b65b5d38d11f...
 Next: wait for the stream-1 landing of prep + gate; fix any defect at its producer on prep and re-file the pin.
 Blocked: none
+
+## eve-release — 4:35 AM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep) + W6 gate branch (claude/bazel-w6-gate)
+Gate: coordinator 4:15 AM ET: "WAVE 6 GATE PASSED on J (43 pass, 0 fail, 1 walled pre-existing); Toby is landing Wave 6" · NOT landed: the landing lane (ds-lanes) HELD it because W6-A (2) requires W6A-BAZEL-EXIT 0 and the J run gave exit 1 (grant-patched canonical python.wasm trapped on environ init); the gate tool printed PASS over a BUILD_FAILURE BEP stream (secondary defect for its producer, the w6-gate.vs runner)
+Moved: none — claude/bazel-w6-prep @ 136fe7427cb3caeb3d4b4f8d95744a565ec36cac, claude/bazel-w6-gate @ b65b5d38d11f32524b68e5fb04534c1ad6727148, claude/bazel-w6-reload @ 6f5e50a09d5de7fe2ba4da6568ddb7cdcad62ed9, integration @ 9c8cd101530a7775335d9b72e726eb58833d9148 (ls-remote 4:32 AM ET).
+Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 136fe7427cb3..., b65b5d38d11f...
+Next: fix the gate runner at its producer so a BUILD_FAILURE BEP cannot print PASS (w6-gate.vs), and make the W6-A (2) action input the narrowed python.wasm (digest abf6f368…, per W4-B-3) on the gate branch, regenerate, re-file for the J re-run.
+Blocked: none
