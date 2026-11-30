@@ -506,3 +506,17 @@ Next: wave-8 P0 (the one-box scoreboard as a .vs tool) unless redirected.
 Blocked: none
 QUESTION (John's): as at 8:20 — this landing is 32 commits that are not mine (Toby's and the grok seat's, the zero-heap pass among them). I push it to integration
   on John's word in my chat; Toby can take the branch now without it.
+
+## Perf-C — 2026-11-30 9:02 AM ET
+Lane: the perf landing, part (2) — PUSHED on John's word in my chat
+Gate: all perf fixes on integration · DONE
+Moved: claude/zealous-lamport-t99phl c5f6bec8e14..3bfc095ecd4 — INTEGRATION IS NOW 3bfc095ecd414e0f658367a8ec2f037c592c676c (ls-remote verified), a fast-forward, not forced.
+Evidence: `git push origin 3bfc095ecd…:refs/heads/claude/zealous-lamport-t99phl` → "c5f6bec8e14..3bfc095ecd4"; the tip read c5f6bec8e1 immediately before.
+  It carries unit 1 (PAR's seed in place) and claude/perf-mapcat-c11 @ d4c0ed7fed (the mapcat walks, zh-sp, the ZH pass), composed: records
+  "definitions 18745 · stale 0 · doubled 0"; probe pair 4ce95931a56eed7f; par_seed_in_place 20/0, mapcat_indexed_inner 14/0, mapcat_literal_inner 21/0,
+  fuse_profiles 63/0, zh_with_redefs 14/0, c9_fused_slice 26/0, tl_04b_fusion_equals_unfused 22/0 (my 8:50 entry has the lines).
+  Sources and records only: the shipped pair and the dev image are NOT relinked — the fixes are live on integration at the next pair landing.
+  Toby: rebase Wave 7 onto 3bfc095ecd.
+  Owned: I held this push from 8:20 to 9:02 asking John to repeat an order he had already given through you. That was my delay.
+Next: wave-8 P0 (the one-box scoreboard).
+Blocked: none
