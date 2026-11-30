@@ -1,15 +1,20 @@
 vs-record 1
 name vs.analyzer/par-heavy?
 source src/vs/analyzer.vs
-span sha256:dae89c8f9e2403762d88cd75a6b5fa9d2c3bec796ea6a65310ca6d74e52616f7 397
-module fn fn.wasm sha256:439ca7d6adef0c5278d14fe302ca66dfac8f41e9ffa17e841f2395d9e766d3a5 1872 kind=1
+span sha256:809f9c3196d39c0847658cb6d38619049f3065a10cb67c3cbdcc8de71d10f353 425
+module fn fn.wasm sha256:31be645610bce3ed202110cf8e6279168d35abfc25a6051d3340573e183a0dc0 2565 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.analyzer/f1-qname"
 leaf fn 4 "clojure."
 leaf fn 5 "vs.analyzer/starts-with"
-leaf fn 6 "vs.analyzer/par-heavy?"
+leaf fn 6 "vs.analyzer/par-lights"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "light"
+leaf fn 10 "vs.analyzer/par-heavy?"
 inline vs.analyzer/f1-local?
+inline vs.analyzer/par-light-q?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

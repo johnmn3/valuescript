@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-note-def!
 source src/vs/analyzer.vs
-span sha256:72bc360d392b9820b5ca1f0b60c30b2689cd3f3457b4ded0a05b973fbf8b1122 1741
-module fn fn.wasm sha256:6abda4ec33d03715d53d7dc92b9bb47c547e8a29f52e7351778fac3cfd522cee 4666 kind=1
+span sha256:d47c98f741eed86157a44fed4ea2f887762cee6f82cd6e761c0de7f1aa5db464 1871
+module fn fn.wasm sha256:bcf16f99ce32db4834f536f18fd38be8ff170f636f1b22b813fb7bb667174584 4952 kind=1
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -22,18 +22,22 @@ leaf fn 15 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 16 "vs.analyzer/f1-meta-rebind?"
 leaf fn 17 "defn"
 leaf fn 18 "defn-"
-leaf fn 19 "unknown"
+leaf fn 19 "heavy"
 leaf fn 20 "vs.analyzer/reader-accum-new"
 leaf fn 21 "vs.analyzer/make-vector"
-leaf fn 22 "vs.analyzer/f1-fn-purity"
-leaf fn 23 "vs.analyzer/f1-verdict!"
-leaf fn 24 "def"
-leaf fn 25 "fn"
-leaf fn 26 "vs.analyzer/f1-core-head?"
-leaf fn 27 "fn*"
-leaf fn 28 "vs.analyzer/f1-purity"
+leaf fn 22 "vs.analyzer/par-fn-light?"
+leaf fn 23 "light"
+leaf fn 24 "vs.analyzer/par-light!"
+leaf fn 25 "unknown"
+leaf fn 26 "vs.analyzer/f1-fn-purity"
+leaf fn 27 "vs.analyzer/f1-verdict!"
+leaf fn 28 "def"
+leaf fn 29 "fn"
+leaf fn 30 "vs.analyzer/f1-core-head?"
+leaf fn 31 "fn*"
+leaf fn 32 "vs.analyzer/f1-purity"
 inline vs.analyzer/f1-fn-literal?
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f1-on?
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
