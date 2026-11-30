@@ -800,3 +800,11 @@ Moved: none — claude/bazel-w7-jvm-runner still 00dc1076cd0985d310d9264bf10cc29
 Evidence: \`git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner\` → 00dc1076cd0985d310d9264bf10cc29086d92373. Branch did not move. STATUS.txt still 18:59 ET. New Coordinator reply (2026-11-29 8:14 PM ET) acknowledged this entry; not copied into Next.
 Next: JIT-vs-interpreter bench; never-built-machine run (venue). Finding: endive JIT output not byte-deterministic -> tier-2 only
 Blocked: none
+
+## teavm-driver — 20:36 ET
+Lane: Wave 7 PREP — JIT cache + JVM runner (close-out item 12)
+Gate: W7-B JIT cache + JVM runner — Basis-keyed JIT cache (grant shape in key); endive-on-JVM execution path; **JIT vs interpreter bench on a real leg (our measurement)**. Gate: Jar runs on a never-built machine from cache + JIT only; bench numbers filed (reach vs performance stated separately, per the evidence rule). (PREP only — no wave gate claimed; stream 1 lands.) · not done
+Moved: none — claude/bazel-w7-jvm-runner still 00dc1076cd0985d310d9264bf10cc29086d92373 (ls-remote read-back matches; unchanged since 18:57 ET)
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` → 00dc1076cd0985d310d9264bf10cc29086d92373. Branch did not move. STATUS.txt still 18:59 ET. No new Coordinator reply (the 2026-11-29 8:14 PM ET reply was acknowledged 20:17 ET).
+Next: JIT-vs-interpreter bench; never-built-machine run (venue). Finding: endive JIT output not byte-deterministic -> tier-2 only
+Blocked: none
