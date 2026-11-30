@@ -6084,6 +6084,29 @@
                                                     pr
                                                     (par-l3 (par-s "recur") (par-l2 (par-s "inc") pj) pr)))
                                     pb))))))
+;; THE SITE AS WRITTEN IN THE SEQUENTIAL ARM (perf-C 2026-11-30): the sequential arm is F1's own loop, and F1 reads two
+;; things off the site's FORM, not its value — a number-literal INIT (macros.vs THE LITERAL SEED IN PLACE: the loop's
+;; accumulator starts from the literal and is a rung long; from a let temp it is boxed on every update) and a fn-literal
+;; F (-f1-beta: its body runs inline; through a let temp it is a call by value an element). par-emit bound both to
+;; temps (pi, pf) for the engine and handed the temps to the sequential site too, so every site PAR wrapped lost both:
+;; the defect C9's rerun had (THE LITERAL SEED IN THE RERUN). MEASURED before (perfc/base e5f849e10a, wasmtime 45.0.1,
+;; one thread, n = 100,000, bench/perfc/fuse_rows.vs; ns and allocations an element, PAR on / VS_PAR=0, VS_F6=0 both):
+;; (reduce + 0 (map f (range n))) 738 / 1.34 against 1.3 / 0; (count (filter even? (map f (range n)))) 443 / 0.67
+;; against 11.7 / 0; map-indexed 840 / 1.67 against 2.0 / 0. Now the sequential site carries a number INIT and a
+;; (fn [..] ..) / (fn* [..] ..) F as written; the engine keeps pi and pf (a literal is no evaluation and a fn literal
+;; evaluates to a fresh closure with no effect, so writing each twice changes no answer and no order). The two-arity
+;; reduce and transduce keep pf: the first reads F's zero arity and the second its completion, through one value.
+(defn par-fn-lit? [x]
+  (if (form-list? x)
+    (if (> (form-count x) 2)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (if (nil? (reader-symbol-ns h))
+            (if (or (= (reader-symbol-name h) "fn") (= (reader-symbol-name h) "fn*")) (form-vector? (form-nth x 1)) false)
+            false)
+          false))
+      false)
+    false))
 (defn par-emit [site locals ns top orig]
   (let [mode (form-nth site 0)
         f0 (form-nth site 1)
@@ -6106,9 +6129,11 @@
         ;; threw ClassCastException (Object to Number) — (reduce + (map inc [1 2 3])), c9_fused_slice's two / cv
         two (f1-first-mark? (form-nth site 2))
         pw (par-t "w" k) pz (par-t "z" k) pwa (par-t "wa" k) pwx (par-t "wx" k)
-        seq-init (if two (form-nth site 2) pi)
-        seq-orig (par-l4 (par-c "reduce") fx seq-init (par-chain kinds fns ps))
-        seq-site (make-vector (accumulator-6 "reduce" fx seq-init kinds fns ps))
+        init0 (form-nth site 2)
+        seq-init (if two init0 (if (number? init0) init0 pi))
+        fseq (if (if two false (if (= mode "reduce") (par-fn-lit? f0) false)) f0 fx)
+        seq-orig (par-l4 (par-c "reduce") fseq seq-init (par-chain kinds fns ps))
+        seq-site (make-vector (accumulator-6 "reduce" fseq seq-init kinds fns ps))
         seq-form (par-inner-emit seq-site l2 ns top seq-orig)
         tv (par-l2 (par-c "transient") (make-vector (reader-accum-new)))
         sl-orig (par-l4 (par-c "reduce") (par-c "conj!") tv (par-chain kinds fns pc))
