@@ -4769,3 +4769,13 @@ Moved: Wave 7 LANDED to integration this run — integration tip moved, verified
 Running: Pair relink + main move — gate: shipped pair relinked, then main moved, and whether the relink cures the reported native-compile failure of the link-latency tool on the previous integration tip · not done · next: run the J pair-land step staged at 10:36 ET in lanes/landing-wave7/ (no results banked yet); main still at its previous tip by git ls-remote this run; lane active, not stalled. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing after Wave 7 / pair work; no change this run.
 Next: Relink the shipped pair on the landed integration tip, check the link-latency native-compile question, then move main and the R0 release plan per coordinator replies 09:10–09:19 ET and 10:11 ET.
 Blocked: None new. Local load1 3.79 at first check, 5.46 at final check (no timing claim made). Coordinator copy POSTED via local route (read-back tip equals new commit, entry present at tip).
+## UPDATE — 2026-11-30 10:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 10:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator replies since the 10:21 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.72 at first check, 6.44 at posting; no timing claims.
