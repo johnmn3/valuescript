@@ -179,3 +179,8 @@ At b37d78d0d8 (integration be02501046 merged):
   The relinked pair gets its own key: warm entries are @@b4ce95931a56eed7f (were @@bf7a16406d0478f27) — the fix doing its job.
   Warm latency (latency-merge-be02.txt, run 3, interleaved 3×5, load 19–21), median of 15: a trivial 165 ms (was 181), a big 708 ms (was 715);
     a-leg 215 / 967; program alone (vs-embed-native on the entry's prog.threads.wasm) 198 / 900. Runs 1–2 in that file have invalid alone rows (noted there).
+Integration moved again to 6aff6fd6b5 (perf-endive-jit landing): merged → 983c6a59b7; one conflict, bazel/gen/gen.manifest, regenerated with
+  toolchain/build-starlark.vs (stamp e62a9ba9), keys.edn auto-merge byte-identical to the regeneration. At 983c6a59b7: run_cache_key_test 34/0;
+  main_test 228/6, integration 6aff6fd6b5 as is 228/6, FAIL lines identical; gen-fresh PASS both halves; records (compiled) 18747 · stale 0 · doubled 0;
+  warm latency (latency-merge-6aff.txt, load 12–16, median of 15): a trivial 211 / program alone 204 ms; a big 767 / program alone 1064 ms — the
+  warm run costs what the program costs (a big below alone: alone pays its own wasm load, the hand-off shares vs-embed's memo).
