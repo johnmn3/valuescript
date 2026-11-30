@@ -2,7 +2,7 @@
   "The JVM runner on endive's JIT, live (IMPL-PLAN §3.7, W7-B PREP): the miniature jar
    (test-fixtures/build/jit/mini.core.jar, packed by 1brc's toolchain/build-jar.vs) run twice through
    run.endive.compiler over one tier-2 cache: a miss, then a hit with identical output; a grant narrower
-   than the module's imports is refused naming the capability.
+   than the module's imports is refused naming the capability; two fresh builds store byte-identical artifacts.
      cd hosts/jvm && clojure -M:endive-jit-test"
   (:require [clojure.test :refer [deftest is testing run-tests]]
             [vs.host.endive-jit :as ej])
@@ -44,6 +44,24 @@
     (is (= :outside-grant (:code (ex-data e))))
     (is (= "wasi:io/streams" (:capability (ex-data e))))
     (is (re-find #"imports wasi:io/streams" (ex-message e)))))
+
+(def gate-raw-artifact
+  "endive's raw (un-normalized) output for the mini.core :vs leg, stored by the 18:49 ET gate run"
+  "../../test-fixtures/build/jit/endive-gate/cache/cas/e850598fd3a3a4b2697e311deccc71612c255605f5afb60d73fd2ad25defa386")
+
+(deftest build-twice-digests-equal
+  (testing "two fresh caches in different dirs, compiles > 2 s apart (past DOS mtime resolution): same artifact digest"
+    (let [r1 (ej/run-jar jar (fresh-dir) {:input "argv"})
+          _ (Thread/sleep 2100)
+          r2 (ej/run-jar jar (str (fresh-dir) "/nested/cache") {:input "argv"})]
+      (is (= :miss (:cache r1) (:cache r2)))
+      (is (= (:key r1) (:key r2)))
+      (is (= (:artifact-digest r1) (:artifact-digest r2)))
+      (testing "and endive's raw output from an earlier session normalizes to the same bytes; normalizing is idempotent"
+        (let [raw (Files/readAllBytes (Path/of gate-raw-artifact (into-array String [])))
+              n (ej/normalize-artifact raw)]
+          (is (= (:artifact-digest r1) (ej/sha256-bytes n)))
+          (is (= (ej/sha256-bytes n) (ej/sha256-bytes (ej/normalize-artifact n)))))))))
 
 (defn -main [& _]
   (let [{:keys [fail error]} (run-tests 'vs.host.endive-jit-test)]
