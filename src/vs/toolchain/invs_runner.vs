@@ -15,13 +15,18 @@
 
    Nothing executes before both checks pass. A refused instantiation binds no roots.
 
-   TWO EXECUTION POINTS, ONE ADMISSION. `admit` is the grant check both points run (John's shared-runtime
+   THREE EXECUTION POINTS, ONE ADMISSION. `admit` is the grant check every point runs (John's shared-runtime
    ruling, 6279f59c: the leg's full reach is mapped as its ceiling; reach beyond the spawn grant refuses,
    naming every extra capability, each import reaching it, and the leg digest):
      in-VS     instantiate! / run-leg! / run-jar! — in-guest, Roots bound, the stand-in engine below
      wasmtime  wasmtime-plan — the wasmtime 45 CLI argv whose WASI flags grant exactly the caps.edn
                families (wasmtime-flags); a refused leg gets no argv. VS cannot spawn a process, so the
                argv is run by the host and its receipt is checked by test/vs/invs_wasmtime_test.vs.
+     JVM       jvm-plan — the clojure -M:endive-jit argv (hosts/jvm, endive 1.2.0, folded from
+               claude/bazel-w7-jvm-runner @ d5b6daf7b7) that runs the same jar's leg with --run-export
+               so program stdout is the same value the other two points print; a refused leg gets no
+               argv. VS cannot spawn a JVM, so the argv is run by the host and its receipt is checked
+               by test/vs/invs_jvm_test.vs.
 
    ENGINE. §3.7 names endive-in-TeaVM (interpreter-grade) as the in-VS engine; it depends on the W0-C
    TeaVM tree and is not built here. This PREP carries a pure-VS stand-in interpreter (:engine
@@ -148,7 +153,7 @@
           {} rows))
 
 (defn admit
-  "The grant check shared by the in-VS and the wasmtime execution points. -> {:label :leg :bytes
+  "The grant check shared by the in-VS, wasmtime, and JVM+endive execution points. -> {:label :leg :bytes
    :digest :reach (the leg's full mapped reach, its ceiling) :grant (spawn grant = caps.edn ∩ policy)
    :need (reach ∪ requested) :roots (Phase 1 Roots for the grant, masked; NOT bound)}. Refusals, each
    naming the capability (first in registry order) and carrying :extras {cap [imports]} and :digest:
@@ -239,6 +244,30 @@
    (let [a (admit jar-bytes leg opts)]
      (assoc (dissoc a :roots) :leg-path leg-path
             :argv (vec (concat ["wasmtime" "run"] (wasmtime-flags (:grant a) (:preopen opts)) [leg-path]))))))
+
+;; ── execution point 1: JVM + endive JIT ─────────────────────────────────────────────────────────────
+
+(defn jvm-plan
+  "Execution point 1 (JVM+endive JIT, IMPL-PLAN §3.7 / §5 W7-C): the same admission, then the argv
+   that runs the jar's leg with clojure -M:endive-jit (hosts/jvm, endive 1.2.0) under the caps.edn
+   grant. --run-export names the export whose program stdout is compared to the other two points
+   (default \"_start\"). A refused leg gets no argv — the JVM is never started for it. opts :cache
+   (default \"jit-cache\"), :run-export, :platform, :policy (already applied by admit; forwarded so
+   the runner applies the same narrowing). The argv is run from hosts/jvm (the runner's deps.edn)."
+  ([jar-bytes leg jar-path] (jvm-plan jar-bytes leg jar-path {}))
+  ([jar-bytes leg jar-path opts]
+   (let [a (admit jar-bytes leg opts)
+         cache (or (:cache opts) "jit-cache")
+         export (or (:run-export opts) "_start")]
+     (assoc (dissoc a :roots) :jar-path jar-path
+            :argv (vec (concat ["clojure" "-M:endive-jit" jar-path
+                                "--cache" cache
+                                "--leg" (name leg)
+                                "--run-export" export]
+                               (if (:platform opts) ["--platform" (:platform opts)] [])
+                               (if (:policy opts)
+                                 ["--policy" (str/join "," (vec (sort (:grant a))))]
+                                 [])))))))
 
 ;; ── the stand-in engine (pure-VS MVP i32 slice) ──────────────────────────────────────────────────────
 
