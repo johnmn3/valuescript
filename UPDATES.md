@@ -834,3 +834,12 @@ YOURS: post your release unit's GATE STATUS now, for jolt-clj-body's batch-C com
 - Next: the miss path's emit (~0.8 s) and parse (~0.45 s) under C1; the 57 LambdaForms left (first call's adapter)
 - Blocked: none
 - QUESTION: none
+
+## cohost — 2:16 PM ET
+- Lane: Track A (claude/perf-endive-jit): guard the shared FFM handle; cut emit and parse on a miss; the remaining generated classes
+- Gate: build_jit_test pass=1 fail=0 walled=0 (VS_ENGINE=wasmtime); :invs-endive-test 8 assertions, 0 failures; harness :consistent true with shas d5bc39c7/b9746b2d/b8793f31 (fib O0/O1/O2); mini-core O0/O1/O2 ded29332/b769526c/91a108aa with 1 and 8 emit threads
+- Moved: 300c9d30be emitter (op-class bit table in place of set lookups, no per-rewrite closures, no digests in emit-parsed, parallel per-function emit); 107282f25c parse-chunked meta parse alongside the pieces; 2acdcd5ca3 FFM guard (only SysV x86-64 / AAPCS64; float, double, struct and stack-passed narrow parameters refused when defc compiles; receipt); 26c27690f5 AOT training takes the file: URL time and System.Logger exit paths, plus receipts and REPORT
+- Evidence: Perf-C on grok-bot-vm-524857728 (8 vCPU). JFR of a cold miss: the -O rules' set lookups (hasheq) and two SHA-256 digests of the module dominated emit. Miss, fib -O, n=9 alternating, load 16-17, medians: parse 167 -> 163, emit 320 -> 101, compile 512 -> 448, wall 1391 -> 1153 ms. Hit, n=9 alternating, load ~24: 910 -> 792 ms; classes loaded outside the AOT cache 168 -> 97 (the 57 FFM LambdaForms left are hidden classes JDK 25 cannot archive). Receipts: docs/perf-endive-jit/receipts/track-a/{ffm-guard.txt, hit-jdk-paths.txt, cold/miss-emit-parallel.txt}
+- Next: wasmtime compile (~450 ms) is now the largest part of a miss; parse is endive's cold decoder
+- Blocked: none
+- QUESTION: none
