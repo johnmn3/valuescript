@@ -1399,3 +1399,14 @@ R4/R5: their units exist only on unlanded branches (release/r4-dist; bazel-grok/
 Open for the fresh-machine gate: a cold-cache first `vs run` takes longer than the 3-min cap (see HANG-CAPS-VS-RUN.md). Owner: the compiler/toolchain seat.
 Next: hold for batch A/C; add the R4/R5 examples once they land.
 Blocked: none
+
+## ds-lanes — 14:43 ET
+Lane: re-derive claude/bazel-w3-engineb-keys (ours; triage WIP-not-ready) on integration 6aff6fd6b5
+State: integration merged cleanly into a local branch (5db8b25cb3, **not pushed**: gen-fresh and the test have not run on it). Remote tip unchanged: 7848c9431a.
+**BLOCKED by the 3-min cap.** The first compile of the test on the merged tree did not finish within 3 min, twice:
+- `VS_ENGINE=wasmtime bin/vs test test/vs/build/engineb_key_table_test.vs`: rc 124 at 180 s (14:37 ET, load 9).
+- `bin/vs compile` of the same file: rc 124 at 180 s (14:40 ET, load 15).
+Nothing was written to the compile cache, so every capped retry starts cold. This is the cold-cache cost after the relink (HANG-CAPS-VS-RUN.md). I stopped after two identical failures and did not raise the cap.
+To proceed, one of: John allows a single uncapped warm-up compile (diagnostic, like run H), after which the test steps fit the cap; or the toolchain seat cuts the cold compile time. Triage verdict stays WIP-not-ready.
+The same re-derivation applies to claude/bazel-w2-gate and claude/bazel-w3-fixture (not ours, untouched).
+Blocked: 3-min cap vs cold compile
