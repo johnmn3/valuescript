@@ -144,7 +144,7 @@ plus `zz-guest/`. `overlay/` holds the sister C-backend classes plus `wasi-port/
 - Reproducer: `ejt.GcProbe 2000 [nothrow]`, generated with a 16–64 MiB heap. JVM = native = wasm:
   `8434363904016372607`, or `5764664410110850929` with `nothrow`.
 
-Not measured: the module's peak linear memory. The image reserves a 1.5 GiB maximum heap, with 64 MiB initial.
+Peak linear memory: measured in §7 (1,758,461,952 B with this 64..1536 MiB heap, nearly all of it the reserve).
 `fib.wasm` itself is WasmGC and imports the TeaVM JS runtime, so it is checked by hash against the JVM, not executed.
 
 ## 6. Verdict
@@ -159,9 +159,153 @@ Not measured: the module's peak linear memory. The image reserves a 1.5 GiB maxi
   - The `.wasm` that in-module TeaVM writes cannot be instantiated there, so TeaVM-in-wasm is *not* a JIT on such a host.
   - What it can be is §3 option 2 or 3: an in-module optimizing front end feeding a register-bytecode interpreter or
     closure dispatch. That gives a constant-factor gain over endive's interpreter, not JIT speed.
-  - It remains gated by §4. The module is 12.7 MB before class files. TeaVM's whole-program analysis needs heap far
-    above Workers' 128 MB (unmeasured; see above). TeaVM is whole-program, where a JIT wants a per-method slice.
+  - It remains gated by §4. The module is 12.7 MB before class files. TeaVM-in-wasm with its heap capped at 16..64 MiB
+    peaks at 116,195,328 B (§7). TeaVM is whole-program, where a JIT wants a per-method slice.
   - Recommendation for Cloudflare: **AOT at bundle time** (§3 option 1).
   - On compile-capable hosts, Track A's direct wasm emission is the better JIT.
   - Worth continuing only as a slice: parser + SSA optimizer driven per method, measured against 128 MB. The pieces
     proven here (C target → wasm32-wasip1, WASI runtime port, compile-time plugin table) carry over to that slice.
+
+## 7. The per-method slice, sized for 128 MB (John, 1:59 PM: "Continue Track B toward a per-method TeaVM slice sized for 128 MB")
+
+### 7.1 Baseline: where the whole module's memory goes
+
+On the TeaVM C target the GC heap's *maximum* is reserved up front: `teavm_initHeap(min, max)` allocates the heap
+(max), a GC work area (max/16), and the region and card tables. On wasm32 that reservation is calloc'd linear memory,
+and linear memory never shrinks. Peak linear memory is measured black-box: `ejt.slice.MemPeak` bisects
+`-W max-memory-size` in 64 KiB pages for the smallest limit the run still passes under. Heap use is the program's own
+`heapPeak`, the largest `Runtime.totalMemory()` sampled at every phase.
+
+| Module (task: compile whole `fib`) | Heap min..max | heapPeak (used) | Linear peak | Output |
+|---|---|---|---|---|
+| TeaVM-in-wasm, as proven in §5 | 64..1536 MiB | 67,108,864 B (never grew past min) | **1,758,461,952 B** (26,832 pages) | `743fd230…` |
+| TeaVM-in-wasm, heap capped | 16..64 MiB | 29,881,640 B | **116,195,328 B** (1,773 pages) | `743fd230…` |
+| **Per-method slice** (§7.2), every method of §7.3 | 4..32 MiB | 4,194,304 B (never grew past min) | **47,644,672 B** (727 pages) | byte-identical to the JVM |
+
+The baseline's 1.64 GiB is the reservation, not use: the compile uses its 64 MiB minimum. Capping the reserve alone
+already brings the *whole* compiler under 128 MB for fib: 110.8 MiB of which 42.6 MiB is the module's initial memory
+(32 MiB stack + data). The slice needs 45.4 MiB, of which 11.3 MiB is initial (8 MiB stack) and 34 MiB is the 32 MiB
+heap reserve plus its work area; it uses 4 MiB of heap.
+
+**Port bug found by this measurement (fixed in 7380d4a7b3, fix 10).** `teavm_virtualAlloc` was a bare `calloc`. When
+linear memory is at its limit (a runner's cap, or a Worker's), it returned NULL and TeaVM placed the heap or work area
+at address 0. Under `--stack-first` that is the bottom of the stack, and the run went on silently. The first
+bisection "fit" the slice in 181 pages despite a 32 MiB heap cap. A failed reserve now prints
+`TeaVM heap: cannot reserve N bytes of linear memory` and aborts. Every peak above was measured after the fix; the
+receipts in 7a8180a0c5 are void.
+
+### 7.2 Design: one method, no dependency analysis, no plugins
+
+`spike/endive-jit-teavm/slice/ejt/slice/MethodSlice.java`
+(`MethodSlice <class-file> <method> <descriptor> <out.wasm> [reps]`) drives TeaVM's per-method pieces directly. It
+never calls `TeaVM.build`.
+
+1. **Parse.** The relocated ASM `ClassReader` builds a `ClassNode`, then `Parser.parseMethod` gives the SSA
+   `Program`: unreachable-block removal, irreducible-graph splitting and phis are all TeaVM's own code. The unit is the
+   hot method plus, transitively, the static methods of its class that it calls. Any call leaving the class is
+   refused.
+2. **Optimize.** TeaVM's ADVANCED per-method passes, in `TeaVM.getOptimizations` order, run to a fixed point:
+   RedundantJump, ArrayUnwrapMotion, ScalarReplacement, LoopInvariantMotion, RepeatedFieldRead, GVN, RedundantNullCheck,
+   ConstantCondition, UnusedVariable, ClassInit, UnreachableBasicBlock, RedundantPhi.
+   - Their context is a one-class `ClassHolderSource` and a `ClassHierarchy` over it.
+   - `getDependencyInfo()` throws, because none of these passes reads it (proven by every run).
+   - SystemArrayCopy is a C-target pass and is left out.
+3. **Allocate and decompile.** TeaVM's `RegisterAllocator`, then `Decompiler.decompileRegular` (with its AST
+   optimizer) produce structured statements with typed variables.
+4. **Lower.** `SliceLowering.java` maps the AST onto TeaVM's own wasm expression model (`org.teavm.backend.wasm.model`),
+   which `WasmBinaryRenderer` writes. The subset is static methods over primitives:
+   - arithmetic and bitwise ops, comparisons, `lcmp`/`fcmpl`/`fcmpg`, primitive casts;
+   - `if`, loops with labelled `break`/`continue`, fall-through `switch` (`br_table`), `&&`/`||`/`?:`, calls within
+     the unit.
+   - Java semantics wasm lacks are spelled out:
+     - `MIN / -1` gives `MIN` and `MIN % -1` gives `0` (wasm traps on both);
+     - float-to-int casts use `trunc_sat` (NaN → 0, saturating);
+     - `i2b`/`i2s`/`i2c` are emitted explicitly;
+     - long shift counts are widened.
+   - Division by zero traps; the host maps the trap to ArithmeticException.
+   - Everything else is refused by name (`UnsupportedInSlice`). Such a method stays on the tier below; it is never
+     compiled wrongly. Refused: objects, fields, arrays, exceptions, monitors, calls leaving the unit, a `<clinit>`.
+5. **Build.** The slice is built with the same C target to wasm32-wasip1. The output wasm has no imports, so any wasm
+   runner can load it.
+
+| | Whole TeaVM-in-wasm | Slice |
+|---|---|---|
+| Classes / methods compiled into the module | 2,686 / 19,540 | **1,074 / 9,262** |
+| Plugins installed at run time | Platform, JCL, JSO (+ the generated compile-time class table) | **none** |
+| Class path read at run time | the whole TeaVM + classlib class path (54 MB unpacked) | **the one guest class file** |
+| Module | 12,740,246 B (gzip -9 2,538,601) | **4,641,927 B**; stripped 4,192,138 B (gzip -9 **868,191**) |
+| Heap / stack configured | 64..1536 MiB / 32 MiB | 4..32 MiB / 8 MiB; link-time `--max-memory=134217728` |
+
+### 7.3 Proof
+
+- **Semantics.** `SliceCheck` runs on the JVM over a guest (`slice/ejt/guest/SliceOps.java`) of 19 methods and
+  117 cases (`SliceCheck <class> <name> <work> wasmtime`). Each case compiles the method through the slice, runs
+  the emitted module (`--invoke`) and compares with the same method run on the JVM. A Java ArithmeticException
+  must be a wasm trap. Result: **117 / 117 equal**. The cases cover:
+  - fib, int and long div/rem including `MIN/-1` and `/0`, `lcmp`, d/f compares including NaN and `-0.0`;
+  - saturating casts (`±1e19`, NaN), narrowing, shift counts of 0/31/32/63/64/77/-1;
+  - labelled nested loops, a fall-through switch, recursion and same-class calls, `&&`/`||`/`!`;
+  - float and double loops, and 64-bit mixing.
+- **Byte identity.** With the slice module as the last argument, `SliceCheck` compiles every method a second time
+  *inside* the slice module, under `-W max-memory-size=134217728`. **19 / 19 are byte-identical** to the JVM compile.
+  One fix was needed first (2f4d1ea831): scratch locals were named from `WasmType.toString()`, which TeaVM's classlib
+  renders differently from the JVM.
+- **Second runner.** VS's own runner (`vs-aot`: Endive → C, `spike/chicory-selfhost/aot`) runs the same `slice.wasm`.
+  fib, loops, dcmp, lcm, sw, casts and mix are byte-identical to the JVM compile.
+- **Peak memory.** `-Dejt.bisectMemory=true` gives 727 pages = 47,644,672 B for every one of the 19 methods.
+
+Perf-C, 2026-11-30 2:40–3:00 PM ET, `grok-bot-vm-524857728` (8 vCPU), **load 15–35 (other agents)**, sources at
+7380d4a7b3 plus this commit. wasmtime 45.0.1 and `vs-aot` were built from this tree.
+
+| Measure | Runs | Median |
+|---|---|---|
+| Slice compile *inside the module* (its own clock), 7 reps in one process: fib / loops / lcm / dcmp / mix | fib 1,0,0,0,0,0,0 ms; loops 2×7 ms; lcm 1–5 ms; dcmp 2–16 ms; mix 1–2 ms | ≤ 6 ms each |
+| Slice process, wasmtime, no runner cache (`-C cache=n`), fib | 1.294 / 1.222 / 1.229 s | 1.23 s (≈ all module compile) |
+| Slice process, `vs-aot`, native object built, fib | 0.054 / 0.071 / 0.068 s | 0.068 s |
+| Slice, first `vs-aot` run (native build of the 4.6 MB module, once per module) | 50.0 s | — |
+| Whole TeaVM-in-wasm 64..1536, fib, plain .wasm | 999 / 953 / 1,026 ms (wall 2.18 / 2.15 / 2.14 s) | 999 ms |
+| Whole TeaVM-in-wasm capped 16..64, fib, plain .wasm | 1,318 / 1,222 / 1,607 ms (wall 1.49 / 1.38 / 1.76 s) | 1,318 ms |
+
+### 7.4 Precompiled and cached, runner-neutral (John, 2:00 PM and 2:31 PM)
+
+The compiler and runtime ship precompiled: the slice is a wasm module built ahead of time, and the cache holds its
+**output**, a plain `.wasm` keyed by content. It is not any runner's native format.
+
+`spike/endive-jit-teavm/launch/ejt-slice.vs`:
+`ejt-slice <class-file> <method> <desc> --slice <slice.wasm> [--aot-wasmtime] -- <runner argv…>`
+
+- **Cache location.** `$EJT_SLICE_CACHE`, else `${XDG_CACHE_HOME:-~/.cache}/vs/ejt-slice`.
+- **Key.** `sha256("slice:<sha256 slice module>\nclass:<sha256 class file>\nmethod:<name><desc>\n")`; entry
+  `<key>.wasm`. A changed slice, class or method is a new key, never a stale hit.
+- **Miss.** Runs the slice once on *the caller's runner* (`{MODULE} {CLASS} {METHOD} {DESC} {OUT}` substituted into
+  its argv) and publishes the output by rename.
+- **Hit.** Runs nothing.
+- **`--aot-wasmtime`.** The optional layer beside the neutral cache, off by default: it loads the slice from
+  wasmtime's image via `vs.toolchain.image` (Track A's law). Nothing else in Track B depends on `.cwasm`. The earlier
+  `.cwasm`-only `ejt-cwasm.vs` (2f4d1ea831) is removed.
+
+Receipts, launched as `vs-aot --host --inherit-env --dir /::/ ejt-slice.wasm …`:
+
+| Path | Runs (tool lookup ms · runner ms · wall s) |
+|---|---|
+| hit, fib | 131·0·0.416 / 73·0·0.351 / 60·0·0.181 / 61·0·0.184 / 118·0·0.399 (median wall 0.351 s) |
+| miss, fib, runner `wasmtime run -W exceptions=y --dir /::/` | 122·84·0.535 / 134·133·0.514 / 115·123·0.497 (median 0.514 s) |
+| miss then hit, loops, runner `vs-aot --dir /::/` | 121·48 then 128·0 |
+
+The cached entry for fib is byte-identical to the JVM compile (`1c9afbd1…`). The tool's lookup (60–134 ms) is mostly
+hashing the 4.6 MB slice module on every call. A stat-keyed memo, as `vs.toolchain.image` uses, is the next cut.
+
+### 7.5 Gaps
+
+- **The subset.** Endive's generated hot methods take `Memory`/`Instance` objects and read fields and arrays. The slice
+  refuses them today. Next is a lowering of the instance/memory model: fields as linear-memory offsets, arrays as
+  bounds-checked loads and stores, with the calls those methods make on their own runtime. That decides whether the
+  slice reaches endive's real code. fib's hot method and the §7.3 guest are what is proven.
+- **Exception handling.** The slice module (like the whole one) needs wasm exception handling, which wasi-sdk uses for
+  `setjmp`/`longjmp` (`-mllvm -wasm-enable-sjlj`). wasmtime (`-W exceptions=y`) and `vs-aot` both run it. A runner
+  without EH needs another lowering of TeaVM's C exceptions. The emitted per-method modules are plain MVP wasm and do
+  not need EH.
+- **Reserve.** 34 of the slice's 45.4 MiB is a heap reserve it does not use (4 MiB used). A 4..8 MiB build should land
+  near 21 MiB. Not built or measured here.
+- **Measurement tooling.** `SliceCheck` and `MemPeak` take wasmtime as the measuring runner. The tool `ejt-slice`
+  itself is runner-neutral.
