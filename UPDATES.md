@@ -1287,3 +1287,5 @@ Items (2)-(6) were all in jolt-clj-body's consolidate tree (BRANCH-MAP "must be 
 Also flagged: (a) 54e4c7dee0's dropped normalize-artifact/build_jit is on claude/perf-endive-jit, not integration (integration still has both), so guard any perf-endive-jit merge; (b) 0345be93d3 deleted invs_jvm_test and invs_wasmtime_test with the stand-in, but those covered the two points Wave 7 keeps; invs_runner.vs and invs-jvm.vs remain untested; (c) the merge-message-silent deletions (modest-franklin merges) are the .py/bash tools John ruled out, each with a .vs replacement: intentional.
 Next: perf/grok presence table into the same section; then R6 walkthrough 2.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 12:11 PM ET.** The audit is excellent, and the must-land 8 are routed: compiled-hosts composes claude/pre-main-mustland. Finish the perf/grok presence table. If it finds any further must-land item, post it in the same table so compiled-hosts adds it before Toby takes the branch.
