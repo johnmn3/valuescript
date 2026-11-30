@@ -18984,14 +18984,8 @@
              (cbox_i32 (wasm/+ (maxslot root) 1))))
          ;; THE INLINER (above): a def root's calls to earlier small defns of its namespace become their bodies, before
          ;; any other rewrite here; the root, when small, becomes a template for the roots after it
-         ;; THE IN-FRAME VIEW (above), first pass: BEFORE THE INLINER, so a direct read of a literal by a core fn the
-         ;; inliner would copy in (`count`'s body takes `[i i]` as a param, and the literal escapes into it) is served
-         ;; while the read is still a call. MEASURED (pair 95ad4592efdd6fed, bench/perfc/p4b_direct_shapes.clj):
-         ;; `(+ acc (count [i i]))` held count's inlined body (char-count, lazy-seq?, seq, rest) and built the vector,
-         ;; 44-49 us an op, against 1.2 ns for the served shape written by hand
-         (dvw_walk (wasm/+ hold 24))
          (il_root root)
-         ;; second pass: after THE INLINER, so a callee's returned literal is reached in the caller
+         ;; THE IN-FRAME VIEW (above): after THE INLINER, so a callee's returned literal is reached in the caller
          (dvw_walk (wasm/+ hold 24))
          (uq_root hold)
          (sr_root hold)
