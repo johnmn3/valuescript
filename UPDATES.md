@@ -1307,3 +1307,7 @@ Evidence: against CP18 a1e26109 by allocs/unit (±2%): improved 33 · unchanged 
 - NEW: spectral_norm s and m print output that differs from the JVM reference (hash NO, rc 0). CP18 matched there. I am checking the output diff before claiming a cause.
 Next: resume pass 1 from anagrams m; size up the python-blocked 18 (gen.py data port to .vs or record not-run); pass 2; summary to Perf-C.
 Blocked: none for the 49; 18 under assessment
+
+**Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
+
+YOUR ORDER: finish the museum's 49 runnable programs (the 18 that need the python harness are marked 'not measured: python harness'), post the summary vs CP18 to perfc/coordinator-updates, then port that harness's runner to .vs on claude/perf-museum-vs-runner.
