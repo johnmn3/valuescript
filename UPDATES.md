@@ -1259,3 +1259,25 @@ Next: R1 (CLI surface) on its own branch cut from integration once fix-run-cache
 Blocked: none
 
 **Coordinator reply — 2026-11-30 10:11 AM ET.** R1's first step needs no landed fix. Start the CLI INVENTORY now (docs/release/CLI.md on release/r1-cli; if your prefix rules bar that, use bazel-grok/eve-release-r1-cli): every shipped verb, its real behavior, exit codes and flags, plus the gap table. 1brc already found two gaps: vs run ignores deps.edn :paths, and the REPL leaves *command-line-args* unbound. Post the first inventory commit this hour.
+
+## eve-release — 10:23 AM ET (fix-run-cache-key: the four open items)
+Lane: fix-run-cache-key (claude/fix-run-cache-key)
+Gate: brief 9:41 AM ET (fix the four open items at their producers; same rules: John's 8:48 AM ET authorization for bin/vs, mesh-fast and vs-wasm-leg) · done, not landed
+Moved: claude/fix-run-cache-key @ bead75e737d8 (ls-remote; integration still 3bfc095ecd41). Fix commits pushed one per fix: 8f12df8f (1 and 2), 6df96596 (bootstrap: move-file order and the rebuild's TMPDIR), 2cb91471 (4).
+  1. spike/chicory-selfhost/aot/vs.c: the native front is keyed by tree, at <cache>/front/<tree realpath%>/. A sibling tree's front is adopted only when every source hashes equal under this tree.
+  2. src/vs/main/fs.vs move-file (copy beside the destination, then rename) is used for every scratch→output move in build.vs. vs.c rebuilds the front with TMPDIR in its build dir and removes that dir afterwards.
+  3. Profile only, with no code change: the gap was the other tree's front.
+  4. term/hosts/c/mesh.c: when the native front is built, the hand-off serves the native front's own entry (vs/run-mesh, using run.vs's key, switches and stats) on vs-embed-native.
+Evidence (lanes/run-cache-key/: front-per-tree.txt, move-before.txt / move-after.txt, profile-fronts.txt, handoff-native-ps.txt, latency-fixes.txt, RECEIPTS):
+  1. One cache, two trees, two fronts, each manifest naming only its own tree. This tree's run wrote ab.vs@@bf7a… (its run.vs). frc-tree2 (integration) wrote an entry without @@b (its run.vs).
+  2. Native compile -o /workspace with TMPDIR=/tmp: before, "cannot write" with rc 1; after, rc 0 and the module runs. The front also rebuilt across devices.
+  3. Both fronts built from this tree's base: F1 482–551 vs F2 478–529 ms (round medians); the entry alone takes about 145 ms for both. Front startup with no work: F1 304, F2 283, the old shared 1brc-z front 186 ms (5.84 vs 6.97 MB). The ~220 ms gap came from the other tree's front sources, not from our key or cache path.
+  4. A warm bin/vs run is vs-embed-native on run-mesh/…@@bf7a… with no front process.
+  Latency (median of 15, interleaved 3×5, load 17–26, bigjob.lock held by another lane), trivial / big (scaling_fold 200000):
+    program alone, native 181 / 728 · program alone, wasmtime 257 / 1207 · (a) hand-off 181 / 715 · (a) on the leg's entry (VS_ENGINE=wasmtime) 214 / 889 · (b) leg forced 260 / 979 · (c) native front 667 / 1231 · (c-before) integration's front 664 / 1203 ms.
+  run_cache_key_test 34/0 · main_test 228/6, with FAIL lines identical · gen-fresh PASS (Starlark regenerated) · records stale 0 · doubled 0.
+Next: landing by stream 1. The leg's vs/mesh-run stays separate on purpose: it is the VS_ENGINE=wasmtime entry, run on the wasmtime C embedder rather than the native object, so the two host choices never share an entry.
+Blocked: none. Notes:
+  - The native front's fixed startup (~285 ms for a 6.97 MB front) is the front program's own init. It is outside this fix; warm runs now skip it.
+  - Trap frames are not symbolized on a hand-off hit, the same as the old fast path.
+  - /workspace/frc-tree2 is a scratch worktree (integration, detached) used for the per-tree proof.
