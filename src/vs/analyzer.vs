@@ -5662,6 +5662,17 @@
         (vs.reader-host/sym nm "clojure.core")
         F))
     F))
+;; C9'S RERUN IS F1'S LOOP (wave-8 P2 / U5(a), 2026-11-30): true only while f6-c9-emit walks its non-split rerun through F1
+;; (f6-c9-redo-f1). Held, a step-less (reduce F init src) whose F is a numeric reducer is an F1 site (arm 2 over an indexed
+;; source, its run-time rt-indexed? test), and f1-emit offers nothing to F6; par-inner is held beside it (no PAR site).
+(def c9-inner (atom false))
+(defn f1-c9-stepless-f? [F]
+  (if (if (deref c9-inner) (reader-symbol? F) false)
+    (if (= (reader-symbol-ns F) "clojure.core")
+      (let [nm (reader-symbol-name F)]
+        (or (= nm "+") (= nm "*") (= nm "-") (= nm "max") (= nm "min") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor")))
+      false)
+    false))
 (defn f1-site0 [f locals ns]
   (let [n (form-count f)
         h (form-nth f 0)
@@ -5701,7 +5712,12 @@
             gs (form-nth ch 1)
             m (form-nth ch 3)]
         (if (= m 0)
-          nil
+          ;; the step-less reduce: an F1 site only inside C9's rerun (c9-inner), for a numeric reducer F
+          (let [F (f1-nored-f (form-nth f 1) locals ns)]
+            (if (f1-c9-stepless-f? F)
+              (make-vector (accumulator-6 "reduce" F (form-nth f 2) (make-vector (reader-accum-new)) (make-vector (reader-accum-new))
+                                          (form-nth ch 2)))
+              nil))
           (let [bad (loop [i 0]
                       (if (< i m)
                         ;; take / take-nth's slot holds n, a value evaluated once in Clojure's order (the site binds it), not
@@ -6165,6 +6181,7 @@
         n (form-count fns)]
     (if (cap? f) true (loop [i 0] (if (< i n) (if (cap? (form-nth fns i)) true (recur (+ i 1))) false)))))
 (declare f1-first-mark?)
+(declare par-inner)
 (defn f1-emit [site locals ns top orig]
   (let [two (f1-first-mark? (form-nth site 2))   ;; THE FIRST-ELEMENT FLAG (f1-reduce2): mode reduce2, the literal 0 seed
         mode (if two "reduce2" (form-nth site 0))
@@ -6208,7 +6225,11 @@
                  (let [k (form-nth ks i)]
                    (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed") (= k "mapcat")) true (recur (+ i 1))))
                  false)))
-        fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper)))
+        ;; no offer inside PAR's sequential arm (par-inner) or C9's rerun (c9-inner): those arms are F1's own loop. MEASURED
+        ;; (pair 4ce95931, one worker, v a parameter of 1,000 longs): (reduce + 0 (map inc v)) 1,704 ns an element with the
+        ;; offer taken inside PAR's arm, 773 with F6 off (bench/perfc/runs-2026-11-30/p2-par-gap-4ce95931.txt)
+        fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper))
+                       (not (deref par-inner)) (not (deref c9-inner)))
                 (let [u (f6-route-u spec locals ns orig)]
                   (if (nil? u)
                     (vs.macros/f6-produce spec
@@ -9229,6 +9250,31 @@
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
 ;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
 ;; RF in REDO is a plain symbol again (no reader meta: a hint there would offer the rerun to S2)
+;; C9'S RERUN IS F1'S LOOP (wave-8 P2 / U5(a), 2026-11-30): the non-split arm's written form REDO, walked through F1 here with
+;; the frame's locals and namespace under c9-inner and par-inner (set and restored as par-inner-emit does): F1 lowers it as its
+;; own loop — no offer to F6, no PAR site — and a step-less (reduce F init b) of a numeric F is an F1 site there (f1-site0).
+;; F1's own walk of the top form runs after C9's (f1-walk-top, after f6-c9-top) and restarts its site counter at 0, so the
+;; rerun's sites are numbered from an offset of their own (no temp name meets one of that walk's), and a rerun whose lowering
+;; would mint an arm-1 helper (which f1-walk-top would drop) keeps REDO as written. MEASURED before (pair 4ce95931, one
+;; worker, v a parameter of 1,000 longs): (reduce + 0 v) under C9 2,135 ns an element (bench/perfc/runs-2026-11-30/
+;; p2-door-route-base.txt, p2-door-route-names.txt: prog-h-c9-site-e, no F1 loop)
+(def c9-reruns (atom 0))
+(defn f6-c9-redo-f1 [redo cx]
+  (if (not (f1-on?))
+    redo
+    (let [o-c9 (deref c9-inner) o-par (deref par-inner) o-sites (deref f1-sites) o-h (deref f1-helpers)]
+      (reset! c9-reruns (+ (deref c9-reruns) 1))
+      (reset! c9-inner true)
+      (reset! par-inner true)
+      (reset! f1-helpers nil)
+      (reset! f1-sites (+ 50000 (* 64 (deref c9-reruns))))
+      (let [w (f1-walk redo (form-nth cx 0) (form-nth cx 5) "c9")
+            hs (deref f1-helpers)]
+        (reset! c9-inner o-c9)
+        (reset! par-inner o-par)
+        (reset! f1-sites o-sites)
+        (reset! f1-helpers o-h)
+        (if (nil? w) redo (if (nil? hs) w redo))))))
 (defn f6-c9-emit [code site rf init ch cx]
   (let [i (vs.reader-host/sym "i--vs-c9" nil)
         b (vs.reader-host/sym "b--vs-c9" nil)
@@ -9236,7 +9282,7 @@
         head (form-nth site 0)
         rf0 (if (reader-symbol? rf) (vs.reader-host/sym (reader-symbol-name rf) (reader-symbol-ns rf)) rf)
         src (f6-c9-rebuild (form-nth ch 1) b)
-        redo (cond
+        redo0 (cond
                (= code 6) (make-list (accumulator-2 head src))
                (= code 7) (make-list (accumulator-3 head rf0 src))
                (= code 8) (make-list (accumulator-2 head src))
@@ -9246,6 +9292,8 @@
                ;; it boxed. MEASURED before (pair aec70c6f, n = 100,000): (->> … (reduce + 0)) under C9 706 ns / 1.00
                ;; allocations an element; the 2-arity twin, whose REDO has no INIT, 13.8 / 0
                :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
+        ;; C9'S RERUN IS F1'S LOOP: the reduce codes only (0-5); frequencies, group-by and count (6-8) keep REDO as written
+        redo (if (< code 6) (f6-c9-redo-f1 redo0 cx) redo0)
         ;; the chain's locals, then the rf's: code 0's slice calls a symbol rf, which may be a local of the frame
         env (make-vector (f6-c9-locals-of rf0 (form-nth cx 0) (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new))))
         sl (f6-c9-slice-form code ch env rf0 (f6-c9-ident code rf init cx))
