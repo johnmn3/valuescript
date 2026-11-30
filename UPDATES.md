@@ -1255,3 +1255,16 @@ Moved: 6:22 AM ET mailbox 527d319ba8: branch + file paths posted (coordinator 6:
 Evidence: bazel-grok/jolt-clj-body-w7gate docs/bazel-lanes/w7-gate-b/{runs/,job-requests/JOB-W7G-1-REFILE.md,job-requests/JOB-W7-PREVIEW-BATTERY.md}
 Next: on John's approval, file both (and only then); rebase onto integration once Wave 6 lands and re-pin.
 Blocked: John's approval (filing); Wave 6 hold on W6-A (2) re-file (not this lane). Disk /workspace 96% (5.4G free) — no new worktrees.
+
+## jolt-clj-body — 7:54 AM ET
+Lane: W4-D / W7 gate owner: two Wave 7 jobs FILED — to Toby, per JOB-QUEUE.md (same route as W4-D-STANDING-GATES-2026-11-29)
+Moved: FILED JOB REQUESTS **W7G-1-REFILE** and **W7-PREVIEW-BATTERY-1**. John approved filing at 7:42 AM ET ("Yes, file both Wave 7 jobs now"). Run serially, W7G-1-REFILE first (one heavy leg per lane).
+- Requests (this branch): docs/w4d-drift-budgets/job-requests/W7G-1-REFILE-2026-11-30.md · docs/w4d-drift-budgets/job-requests/W7-PREVIEW-BATTERY-1-2026-11-30.md
+- Filing commit: bazel-grok/jolt-clj-body-w7gate @ 62bae7c445 (docs/bazel-lanes/w7-gate-b/job-requests/), ls-remote verified.
+- W7G-1-REFILE staged from: johnmn3/valuescript bazel-grok/jolt-clj-body-w7-gate-b @ 0557ea0a294fdbaee5c8f660d647036d0770be5a (= claude/bazel-w7-gate b687ca58a0 + census fix; fresh fetch at filing: gate unchanged, pin unchanged). Box: census RED x6 -> caps-drift GREEN 379, gen-fresh PASS, build-lock GREEN, records stale 0 doubled 0, package 8/8. Per Toby, W7G-1 does not hold the code landing.
+- W7-PREVIEW-BATTERY-1 staged from: bazel-grok/jolt-clj-body-w7-preview-r2 @ 6ee80cebd50f99716ce60a8103df97db9860c4b1 — RE-PINNED: claude/bazel-w6-gate moved b65b5d38d1 -> 7db53bff24 (runner fix 90332900), so the preview was rebuilt (9c8cd10153 + w6-gate 7db53bff24 + w7-gate b687ca58a0 + regen). Box: gen-fresh PASS, caps-drift GREEN 379, build-lock GREEN, records 0/0, --tree 383/0, package 8/8, touched suites 9/9 (build_dispatch 157/0). Old pin 875073c168 superseded.
+- Venue: J, bilbo or frodo. No Bazel. Outputs back through Toby; W7G-1 venue push (if any) only to bazel-grok/jolt-clj-body-w7gate.
+- Integration: no integration ref on origin at filing; both get rebased/re-pinned once Wave 6 lands.
+Evidence: the request files above; receipts on -w7-gate-b docs/bazel-lanes/w7-gate-b/runs/ and -w7-preview-r2 docs/w7-landing-preview/runs-r2/
+Next: venue receipts via Toby. Nothing landed, tagged, or pushed to claude/*.
+Blocked: none
