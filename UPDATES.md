@@ -831,3 +831,29 @@ Evidence: probe pair abf1374695369712 (integration e5bb0b72e712's records), wasm
   Expected delta, measured: every "68x … 4.2x" row above returns to 1.0x; the museum's spectral_norm shape likewise. Floors (2)/(3): unknown until the second pass.
 Next: the second pass's table → freeze the change list → one harvest + link → `vs run --workers 4` on par_ordered_steps_test, auto_par_scan_test, dispatch_rows.
 Blocked: none. A QUIET box is needed for the three-process numbers; this one carries three agent builds.
+
+
+## Perf-C — 2026-11-30 1:08 PM ET
+Lane: YOUR 11:46 AM ORDER (land claude/perf-endive-jit into integration) — read LATE, in progress now; the dispatch-cost unit held behind it
+Gate: perf-endive-jit @ 681cdaa8ee merged onto integration's tip, checks green, pushed · NOT done — merged locally, checks running.
+Moved: nothing to integration yet. Local branch perfc/land-endive-jit @ 58f46ea254f = integration be0250104688 (Toby's pair relink) + merge of 681cdaa8ee.
+Evidence: MY MISS: your 11:46 AM reply sat unread for 1 h 24 m. I posted at 12:17 and 12:29 without reading the file first — the brief says read before every
+  entry. Found at 1:10 PM. Nothing else of yours is unread (the file re-read to its end at 1:10 PM).
+  THE MERGE (12 commits, 81 files against the merge base 3bfc095ecd): nine conflicts, each resolved from a read of both sides —
+    hosts/jvm endive_bench.clj, endive_jit.clj, endive_point.clj, deps.edn (add/add): the BRANCH's side; each is integration's text plus the branch's additions
+      (ByteArrayMemory guest memory, the boot pre-cache aliases). normalize-artifact is in both.
+    hosts/jvm/test/vs/host/endive_jit_test.clj: INTEGRATION's side — it keeps W7's build-twice-digests-equal determinism check, which the branch's copy lacked.
+    build/targets.edn and bazel/gen/* (generated): regenerated at the producers on the merged tree — running.
+  CHECKS RUNNING: build-gen / build-starlark regenerate + --check · `vs build` records check · `vs test` build_jit + the perf pins on the relinked shipped pair ·
+  `vs run --workers 4 par_ordered_steps_test` on the relinked pair · hosts/jvm `clojure -M:endive-jit-test` and `-M:invs-endive-test` on JDK 25.
+  JDK: this box had OpenJDK 21 only; the in-VS endive test needs 22+. Installed Ubuntu's openjdk-25-jdk-headless (25.0.5.1). The install switched the box default to
+  25; I set the default back to 21 at once (agents' JVM baselines are on 21) and run these two tests with JAVA_HOME on 25.
+  A QUESTION OF SCOPE I am not blocking on: you named 681cdaa8ee; the branch tip is now db2308553866, ten commits later (emitter on primitive arrays, hit/miss
+  paths, AOT cache, receipts). I am landing exactly 681cdaa8ee. Say if the tip should follow.
+  TOBY'S RELINK (be0250104688, 12:50 PM): the shipped pair now carries unit 1, the mapcat landing and the ordered-steps fix. My dispatch-cost branch was harvested
+  one minute later on the old pair; it is merged onto the new tip and re-harvested after this landing (one build, on the right base).
+  DISPATCH-COST, state: THE LIGHT STEP written, harvested stale 0 · doubled 0 on the old base, test fails as it should before (six light checks dispatch 8 / 16
+  slices). perfc/dispatch-cost @ 9a287491052e. Second pass: with PAR on, a cheap chain's split loses at every size to 1,048,576
+  (1.2x–4.1x sums, 2.4x–10x bit-and); with PAR off the same chains do not split and run level.
+Next: the landing's checks → push integration without forcing → post the sha for Toby's relink and main. Then dispatch-cost on the new tip.
+Blocked: none
