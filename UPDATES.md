@@ -4911,3 +4911,10 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.69 at first check, 2.49 at posting; no timing claims.
+
+## UPDATE — 2026-11-30 14:02 ET — toby (release 2 triage)
+## Bazel build-out
+Moved: RELEASE 2 TRIAGE POSTED — full table at docs/release2/TRIAGE.md on toby/bazel-plan (bf2765f0ea). 123 branches verdicted (coordinator's 85 was git-cherry on code branches; the census adds mailboxes and patch-equivalents): LAND-A 9 · LAND-B 18 · LAND-C 8 · LANDED-INTEGRATION 2 · SUPERSEDED 53 · WIP 12 · MAILBOX 17 · PLAN/DOCS 3 · ABANDON? 1. Two coordinator readings corrected firsthand: (1) release/vs (91) and release/vs-collation (3) carry NOTHING to land — both tips are ancestors of main, rev-list 0, diff empty; verdict SUPERSEDED, retirement is John's call. (2) The run-cache fix is NOT on integration — 864ccb3094 is the fix branch's tip and not an ancestor of integration; it stands as LAND-A #1.
+Running: Batch A landing order (per the ds-lanes post-main audit, 0/8 must-land items in main by content): basilisp-grant, Layer-1 tagger, w6b-parse-bep, session-hook-fix first (clean merges); jar consumer, run cache, w4c-go-jank next (generated conflicts); w2-session last (core+records, rides the closing relink); w6b-bep-rehearsal only if reopened.
+Next: land batch A as composers post green tips; batch B runs through Perf-C's compose; batch C as R1–R7 walkthroughs go green; ONE relink at the end, then main push #2.
+Blocked: Questions for John are in TRIAGE.md: the held eve streaming-sha/binary-finish push; reopening the cancelled BEP lane for must-land #7; branch retirements (release/vs + release/vs-collation, the 53 superseded as a set, claude/bazel-w3-sisters ABANDON?).
