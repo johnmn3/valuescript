@@ -181,3 +181,42 @@ Toby folds them into toby/bazel-plan).
 | perfc/wave8-scope | 12 | 347/347 | 14 | partly landed: 14 files absent, landing pending (Perf-C) |
 
 No perf or grok branch is classed must-land by this audit. The perf coordinators own these classes; the table is so that they can confirm each one.
+
+## POST-MAIN AUDIT (main = integration = be02501046, 12:50 PM ET; run by ds-lanes 13:45 ET)
+
+Main moved to **be0250104688** (PAR's ordered steps e5bb0b72e7 + the pair relink). This section asks whether each of the
+audit's 8 must-land fixes is **in main by content**, not by sha. Method per item: `git merge-base --is-ancestor <tip> main`;
+`git merge-tree --write-tree main <tip>`; and a content check — every added code line (≥ 8 chars; docs/receipts/generated
+excluded) of the fix commit grepped in main's copy of the file (removal-only commits: the removed text grepped instead).
+
+**Verdict: 0 of 8 are in main.** None was composed before main moved (no claude/pre-main-mustland on the remote at 13:40 ET).
+For the landing seat (compiled-hosts / stream 1); ds-lanes pushes nothing to main or integration:
+
+| # | item | branch @ tip | ancestor of main | fix content in main | merge-tree vs main |
+|---|---|---|---|---|---|
+| 1 | run-cache key (per-tree front, fs/move-file across devices, hand-off) | claude/fix-run-cache-key @ **e5bbe9ee24** (new tip: "must-land re-merge onto integration be02501046") | no | **NO**: 2cb9147171 7/150, 8f12df8f8f 12/63, 6df96596de 7/35, 1a2c9ba63e 1/21 added lines; bin/vs, src/vs/main/{fs,run}.vs differ | clean |
+| 2 | W7-A jar consumer side | bazel-grok/jolt-clj-body-w7 @ 198f514371 | no | **NO**: bbcf2432cc 1/183; test/vs/jar_consumer_caps_test.vs absent | conflicts in generated files only (bazel/gen/*, build/*, test-fixtures/build/mini/caps.*) |
+| 3 | W3-C VS Layer-1 tagger | bazel-grok/compiled-hosts-rules-vs @ c034a04be0 | no | **NO**: fc0d85ef74 0/1077; bazel/rules_vs/test/{action,deps,determinism}_test.vs absent | clean |
+| 4 | W4-C venue fixes (JankCpp HOME 5339c11556, em-dash 4f254cccd0, lint 7fe98618f7) | claude/bazel-w4c-go-jank @ **7fe98618f7** | no | **NO**: 5339c11556 0/18, 4f254cccd0 0/1 | glojure.edn (stale cas-standin manifest) |
+| 5 | W4-B stray `{:vs/lang true}` | claude/bazel-w4-basilisp-grant @ 5ae0e446e2 | no | **NO**: all 5 test files still carry it in main | clean |
+| 6 | W6-B BEP parser tool | claude/bazel-w6-host-dispatch @ a5b7f23ef3 | no | **NO**: a5b7f23ef3 0/58; toolchain/w6b-parse-bep.vs absent (the earlier W6-B commits are in: 5bfdc33e06 326/337, d86d549002 570/572) | clean |
+| 7 | W6-B Bazel 8 real-BEP parsing 36fa7643b5 | claude/bazel-w6b-bep-rehearsal @ a2a9faf28b | no | **NO**: 36fa7643b5 19/281 | build_dispatch.vs + test (real), gen.manifest; lane cancelled 7:15 — Coordinator's call |
+| 8 | W2-C select-keys over any seqable **6360ca7b32** (+ session follow-on) | claude/bazel-w2-session @ 711234812e | no | **NO**: 6360ca7b32 0/30 (src/vs/core.vs + test-xfail select_keys_keyseq_test.vs) | clean; **core + records: lands only with a second pair relink** |
+
+Item 8 touches src/vs/core.vs, which is in the pair's corpus: landing it after main means relinking the pair again.
+
+## Sha census and source drift at main be02501046
+| file | sha256 (16) | at 0345be93d3 |
+|---|---|---|
+| valuescript.wasm | **4ce95931a56eed7f** | f7a16406d0478f27 |
+| valuescript-core.wasm | **6f92f3d91cf88bc6** | 22123c17ccf67bb9 |
+| kernel.wasm | b131cc7434c28290 | same |
+| runtime.wasm | cba89232d69736b6 | same |
+
+The pair **was relinked**; kernel and runtime are unchanged. Records tree `be0250104688:records` = b244186346.
+valuescript.manifest.json generation: maker BY-FORM (linked from the records tree), corpus **sourceCommit 0345be93d3**,
+13 sources: **12 ok, 1 DRIFT** — src/vs/analyzer.vs manifest bd548d40…, main 4c950432… (PAR 077f531449, the analyzer
+change whose records 41ec8e7b7b harvested). macros.vs is now ok. valuescript-core.manifest.json carries no generation corpus.
+Reading: the pair was linked BY-FORM from the records, so its code follows the records, not the corpus stamp; the corpus
+names the 0345be93d3 sources, which is stale for analyzer.vs by exactly the PAR change. The records check below is the
+authority on whether the records (hence the pair) match the sources.
