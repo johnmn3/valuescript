@@ -3,8 +3,10 @@ package ejt.slice;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.teavm.ast.ArrayFromDataExpr;
 import org.teavm.ast.AssignmentStatement;
 import org.teavm.ast.BinaryExpr;
@@ -76,6 +78,17 @@ import org.teavm.backend.wasm.model.expression.WasmIntBinaryOperation;
 import org.teavm.backend.wasm.model.expression.WasmIntType;
 import org.teavm.backend.wasm.model.expression.WasmIntUnary;
 import org.teavm.backend.wasm.model.expression.WasmIntUnaryOperation;
+import org.teavm.backend.wasm.model.expression.WasmInt64Subtype;
+import org.teavm.backend.wasm.model.expression.WasmInt32Subtype;
+import org.teavm.backend.wasm.model.expression.WasmMemoryGrow;
+import org.teavm.backend.wasm.model.expression.WasmStoreFloat64;
+import org.teavm.backend.wasm.model.expression.WasmStoreFloat32;
+import org.teavm.backend.wasm.model.expression.WasmStoreInt64;
+import org.teavm.backend.wasm.model.expression.WasmStoreInt32;
+import org.teavm.backend.wasm.model.expression.WasmLoadFloat64;
+import org.teavm.backend.wasm.model.expression.WasmLoadFloat32;
+import org.teavm.backend.wasm.model.expression.WasmLoadInt64;
+import org.teavm.backend.wasm.model.expression.WasmLoadInt32;
 import org.teavm.backend.wasm.model.expression.WasmReturn;
 import org.teavm.backend.wasm.model.expression.WasmSetLocal;
 import org.teavm.backend.wasm.model.expression.WasmSwitch;
@@ -85,14 +98,17 @@ import org.teavm.model.ValueType;
 import org.teavm.model.util.VariableType;
 
 /**
- * Lowers the decompiled AST of a slice unit onto TeaVM's wasm expression model, for the primitive subset only.
+ * Lowers the decompiled AST of a slice unit onto TeaVM's wasm expression model: the primitive subset, endive's
+ * generated-code object model ({@link EndiveModel}) and the java.lang statics in {@link JavaLang}.
  * Java semantics that wasm does not give for free are spelled out: MIN / -1 and MIN % -1 (no trap in Java),
  * lcmp/fcmpl/fcmpg, trunc_sat for float-to-int casts, i2b/i2s/i2c, and long shift counts. Everything outside the
  * subset throws {@link UnsupportedInSlice} naming the construct.
  */
 final class SliceLowering implements StatementVisitor, ExprVisitor {
-    private final String className;
-    private final boolean hasStaticInit;
+    private final Set<String> loaded;
+    private final Set<String> withStaticInit;
+    private final Map<String, WasmFunction> imports = new LinkedHashMap<>();
+    private MethodReference hot;
     private final WasmModule module = new WasmModule();
     private final Map<MethodReference, WasmFunction> functions = new HashMap<>();
     private final Map<String, WasmFunctionType> signatures = new HashMap<>();
@@ -100,6 +116,7 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
     // per-function state
     private WasmFunction function;
     private List<WasmLocal> locals;
+    private List<Boolean> erased; // per variable: an erased Memory/Instance parameter (or a copy of one)
     private List<WasmExpression> target;
     private WasmExpression result;
     private WasmType resultType;
@@ -110,28 +127,21 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
     private final Map<WasmType, List<WasmLocal>> temps = new HashMap<>();
     private final Map<WasmType, Integer> tempsInUse = new HashMap<>();
 
-    SliceLowering(String className, boolean hasStaticInit) {
-        this.className = className;
-        this.hasStaticInit = hasStaticInit;
+    SliceLowering(Set<String> loaded, Set<String> withStaticInit) {
+        this.loaded = loaded;
+        this.withStaticInit = withStaticInit;
+    }
+
+    int importCount() {
+        return imports.size();
     }
 
     WasmModule lower(List<RegularMethodNode> methods, MethodReference hot) {
+        this.hot = hot;
         for (RegularMethodNode method : methods) {
             MethodReference ref = method.getReference();
-            List<WasmType> params = new ArrayList<>();
-            for (ValueType p : ref.getParameterTypes()) {
-                params.add(wasmType(p, ref));
-            }
-            WasmType ret = ref.getReturnType() == ValueType.VOID ? null : wasmType(ref.getReturnType(), ref);
-            String key = ret + "" + params;
-            WasmFunctionType type = signatures.get(key);
-            if (type == null) {
-                type = new WasmFunctionType(null, ret, params);
-                signatures.put(key, type);
-                module.types.add(type);
-            }
-            WasmFunction fn = new WasmFunction(type);
-            fn.setName(ref.getDescriptor().toString());
+            WasmFunction fn = new WasmFunction(signature(ref));
+            fn.setName(ref.getClassName() + "." + ref.getDescriptor().toString());
             fn.setJavaMethod(ref);
             if (ref.equals(hot)) {
                 fn.setExportName(ref.getName());
@@ -142,22 +152,99 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
         for (RegularMethodNode method : methods) {
             lowerBody(method);
         }
+        if (!imports.isEmpty()) {
+            // wasm numbers imported functions first; imports were created on first use, after the unit's
+            List<WasmFunction> defined = new ArrayList<>();
+            for (WasmFunction fn : module.functions) {
+                if (fn.getImportName() == null) {
+                    defined.add(fn);
+                }
+            }
+            module.functions.clear();
+            for (WasmFunction fn : imports.values()) {
+                module.functions.add(fn);
+            }
+            for (WasmFunction fn : defined) {
+                module.functions.add(fn);
+            }
+        }
         return module;
+    }
+
+    // the wasm signature of a unit method or generated function: its parameters minus the erased Memory/Instance
+    private WasmFunctionType signature(MethodReference ref) {
+        List<WasmType> params = new ArrayList<>();
+        for (ValueType p : ref.getParameterTypes()) {
+            if (!EndiveModel.erased(p)) {
+                params.add(wasmType(p, ref));
+            }
+        }
+        WasmType ret = ref.getReturnType() == ValueType.VOID ? null : wasmType(ref.getReturnType(), ref);
+        return type(ret, params);
+    }
+
+    private WasmFunctionType type(WasmType ret, List<WasmType> params) {
+        String key = ret + "" + params;
+        WasmFunctionType type = signatures.get(key);
+        if (type == null) {
+            type = new WasmFunctionType(null, ret, params);
+            signatures.put(key, type);
+            module.types.add(type);
+        }
+        return type;
+    }
+
+    // an imported function, created on first use; imports keep first-use order, so the output is deterministic
+    private WasmFunction importFunction(String moduleName, String name, WasmFunctionType type) {
+        String key = moduleName + "." + name;
+        WasmFunction fn = imports.get(key);
+        if (fn == null) {
+            fn = new WasmFunction(type);
+            fn.setName(key);
+            fn.setImportModule(moduleName);
+            fn.setImportName(name);
+            imports.put(key, fn);
+            module.functions.add(fn);
+        }
+        return fn;
+    }
+
+    // endive's generated code serves VS's modules, whose memory is shared (threads): the import says so, which also
+    // makes linking to an unshared memory fail instead of silently changing what an atomic means
+    private void useMemory() {
+        if (module.memoryImportName == null) {
+            module.memoryImportModule = "env";
+            module.memoryImportName = "memory";
+            module.sharedMemory = true;
+            module.setMinMemorySize(0);
+            module.setMaxMemorySize(65536);
+        }
     }
 
     private void lowerBody(RegularMethodNode method) {
         MethodReference ref = method.getReference();
         function = functions.get(ref);
         locals = new ArrayList<>();
+        erased = new ArrayList<>();
         temps.clear();
         tempsInUse.clear();
         List<VariableNode> variables = method.getVariables();
-        // static method: variable 0 is the unused 'this' slot
+        ValueType[] params = ref.getParameterTypes();
+        // static method: variable 0 is the unused 'this' slot, 1..n the parameters
         for (int i = 1; i < variables.size(); i++) {
             VariableNode v = variables.get(i);
+            boolean isErasedParam = i <= params.length && EndiveModel.erased(params[i - 1]);
+            if (isErasedParam || v.getType() == VariableType.OBJECT) {
+                // no wasm local: an erased Memory/Instance parameter, or an object slot that may only be copied
+                // from one (any other use is refused where it happens)
+                locals.add(null);
+                erased.add(isErasedParam);
+                continue;
+            }
             WasmLocal local = new WasmLocal(wasmType(v.getType(), ref), v.getName());
             function.add(local);
             locals.add(local);
+            erased.add(false);
         }
         target = function.getBody();
         method.getBody().acceptVisitor(this);
@@ -309,21 +396,44 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
     public void visit(AssignmentStatement statement) {
         if (statement.getLeftValue() == null) {
             WasmExpression value = lower(statement.getRightValue());
-            target.add(resultType == null ? value : new WasmDrop(value));
+            if (value != null) {
+                target.add(resultType == null ? value : new WasmDrop(value));
+            }
             return;
         }
         if (!(statement.getLeftValue() instanceof VariableExpr)) {
             throw new UnsupportedInSlice("assignment to " + statement.getLeftValue().getClass().getSimpleName());
         }
-        WasmLocal local = local(((VariableExpr) statement.getLeftValue()).getIndex());
+        int index = ((VariableExpr) statement.getLeftValue()).getIndex();
+        if (index > 0 && index <= locals.size() && locals.get(index - 1) == null) {
+            // an object slot: only a copy of an erased Memory/Instance, which itself carries no value
+            if (!isErased(statement.getRightValue())) {
+                throw new UnsupportedInSlice("object value assigned to a variable");
+            }
+            erased.set(index - 1, true);
+            return;
+        }
+        WasmLocal local = local(index);
         target.add(new WasmSetLocal(local, lower(statement.getRightValue())));
+    }
+
+    private boolean isErased(Expr expr) {
+        if (!(expr instanceof VariableExpr)) {
+            return false;
+        }
+        int index = ((VariableExpr) expr).getIndex();
+        return index > 0 && index <= erased.size() && erased.get(index - 1);
     }
 
     private WasmLocal local(int index) {
         if (index <= 0 || index > locals.size()) {
             throw new UnsupportedInSlice("variable " + index + " outside the method's frame");
         }
-        return locals.get(index - 1);
+        WasmLocal local = locals.get(index - 1);
+        if (local == null) {
+            throw new UnsupportedInSlice("object variable " + index + " used as a value");
+        }
+        return local;
     }
 
     @Override
@@ -463,10 +573,12 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
 
     @Override
     public void visit(InitClassStatement statement) {
-        if (!statement.getClassName().equals(className) || hasStaticInit) {
-            throw new UnsupportedInSlice("class initialization of " + statement.getClassName());
+        String cls = statement.getClassName();
+        // a unit class with no <clinit> has nothing to run; Shaded's <clinit> only sets memCopyWorkaround, which the
+        // slice reads as false for the reason given in EndiveModel
+        if (!cls.equals(EndiveModel.SHADED) && (!loaded.contains(cls) || withStaticInit.contains(cls))) {
+            throw new UnsupportedInSlice("class initialization of " + cls);
         }
-        // the unit's own class with no <clinit>: initializing it has no observable effect
     }
 
     @Override
@@ -476,6 +588,26 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
 
     @Override
     public void visit(ThrowStatement statement) {
+        // endive's trap exceptions: nothing in the unit can catch them (try/catch is refused), so they end the wasm
+        // call, which is a trap
+        Expr exception = statement.getException();
+        if (exception instanceof InvocationExpr) {
+            InvocationExpr call = (InvocationExpr) exception;
+            if (EndiveModel.key(call.getMethod()).equals(EndiveModel.THROW_TRAP)) {
+                target.add(new WasmUnreachable());
+                return;
+            }
+            if (call.getType() == InvocationType.CONSTRUCTOR
+                    && EndiveModel.TRAPS.contains(call.getMethod().getClassName())) {
+                for (Expr arg : call.getArguments()) {
+                    if (!(arg instanceof ConstantExpr)) {
+                        throw new UnsupportedInSlice("trap message that is not a constant");
+                    }
+                }
+                target.add(new WasmUnreachable());
+                return;
+            }
+        }
         throw new UnsupportedInSlice("throw");
     }
 
@@ -785,16 +917,283 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
 
     @Override
     public void visit(InvocationExpr expr) {
-        WasmFunction callee = functions.get(expr.getMethod());
+        MethodReference m = expr.getMethod();
+        String key = EndiveModel.key(m);
+        List<Expr> args = expr.getArguments();
+        if (m.getClassName().equals(EndiveModel.MEMORY)) {
+            memoryAccess(expr);
+            return;
+        }
+        if (key.equals(EndiveModel.CHECK_INTERRUPTION)) {
+            set(new WasmCall(importFunction("env", "interrupt", type(null, List.of()))), null);
+            return;
+        }
+        if (key.equals(EndiveModel.READ_GLOBAL)) {
+            WasmCall call = new WasmCall(importFunction("env", "global_get",
+                    type(WasmType.INT64, List.of(WasmType.INT32))));
+            call.getArguments().add(lower(args.get(0)));
+            requireErased(args.get(1));
+            set(call, WasmType.INT64);
+            return;
+        }
+        if (key.equals(EndiveModel.WRITE_GLOBAL)) {
+            WasmCall call = new WasmCall(importFunction("env", "global_set",
+                    type(null, List.of(WasmType.INT64, WasmType.INT32))));
+            call.getArguments().add(lower(args.get(0)));
+            call.getArguments().add(lower(args.get(1)));
+            requireErased(args.get(2));
+            set(call, null);
+            return;
+        }
+        if (JavaLang.handles(key)) {
+            javaLang(key, args);
+            return;
+        }
+        if (key.equals(EndiveModel.THROW_TRAP)) {
+            throw new UnsupportedInSlice("throwTrapException() outside a throw");
+        }
+        WasmFunction callee = functions.get(m);
+        if (callee == null && !m.equals(hot) && EndiveModel.generatedFunction(m)) {
+            callee = importFunction("f", m.getName(), signature(m));
+        }
         if (expr.getType() != InvocationType.STATIC || callee == null) {
-            throw new UnsupportedInSlice(expr.getType() + " call to " + expr.getMethod() + " leaves the unit");
+            throw new UnsupportedInSlice(expr.getType() + " call to " + m + " leaves the unit");
         }
         WasmCall call = new WasmCall(callee);
-        for (Expr arg : expr.getArguments()) {
-            call.getArguments().add(lower(arg));
+        ValueType[] params = m.getParameterTypes();
+        for (int i = 0; i < params.length; i++) {
+            if (EndiveModel.erased(params[i])) {
+                requireErased(args.get(i));
+            } else {
+                call.getArguments().add(lower(args.get(i)));
+            }
         }
-        ValueType ret = expr.getMethod().getReturnType();
-        set(call, ret == ValueType.VOID ? null : wasmType(ret, expr.getMethod()));
+        ValueType ret = m.getReturnType();
+        set(call, ret == ValueType.VOID ? null : wasmType(ret, m));
+    }
+
+    private void requireErased(Expr expr) {
+        if (!isErased(expr)) {
+            throw new UnsupportedInSlice("a Memory/Instance argument that is not the function's own");
+        }
+    }
+
+    private void memoryAccess(InvocationExpr expr) {
+        MethodReference m = expr.getMethod();
+        List<Expr> args = expr.getArguments(); // the receiver first
+        if (expr.getType() == InvocationType.STATIC || args.isEmpty()) {
+            throw new UnsupportedInSlice("static call into Memory");
+        }
+        requireErased(args.get(0));
+        useMemory();
+        String name = m.getName() + m.getDescriptor().signatureToString();
+        switch (name) {
+            case "read(I)B":
+                set(new WasmLoadInt32(1, lower(args.get(1)), WasmInt32Subtype.INT8), WasmType.INT32);
+                break;
+            case "readShort(I)S":
+                set(new WasmLoadInt32(2, lower(args.get(1)), WasmInt32Subtype.INT16), WasmType.INT32);
+                break;
+            case "readInt(I)I":
+                set(new WasmLoadInt32(4, lower(args.get(1)), WasmInt32Subtype.INT32), WasmType.INT32);
+                break;
+            case "readLong(I)J":
+                set(new WasmLoadInt64(8, lower(args.get(1)), WasmInt64Subtype.INT64), WasmType.INT64);
+                break;
+            case "readFloat(I)F":
+                set(new WasmLoadFloat32(4, lower(args.get(1))), WasmType.FLOAT32);
+                break;
+            case "readDouble(I)D":
+                set(new WasmLoadFloat64(8, lower(args.get(1))), WasmType.FLOAT64);
+                break;
+            case "writeByte(IB)V":
+                set(new WasmStoreInt32(1, lower(args.get(1)), lower(args.get(2)), WasmInt32Subtype.INT8), null);
+                break;
+            case "writeShort(IS)V":
+                set(new WasmStoreInt32(2, lower(args.get(1)), lower(args.get(2)), WasmInt32Subtype.INT16), null);
+                break;
+            case "writeI32(II)V":
+                set(new WasmStoreInt32(4, lower(args.get(1)), lower(args.get(2)), WasmInt32Subtype.INT32), null);
+                break;
+            case "writeLong(IJ)V":
+                set(new WasmStoreInt64(8, lower(args.get(1)), lower(args.get(2)), WasmInt64Subtype.INT64), null);
+                break;
+            case "writeF32(IF)V":
+                set(new WasmStoreFloat32(4, lower(args.get(1)), lower(args.get(2))), null);
+                break;
+            case "writeF64(ID)V":
+                set(new WasmStoreFloat64(8, lower(args.get(1)), lower(args.get(2))), null);
+                break;
+            case "pages()I":
+                set(new WasmMemoryGrow(i32(0)), WasmType.INT32); // grow by 0 returns the current size in pages
+                break;
+            default:
+                if (m.getName().startsWith("atomic")) {
+                    // TeaVM 0.14.1's wasm model has no atomic ops: the host does the atomic access on the same
+                    // memory (endive: Memory.atomic*), keeping the order and atomicity a plain access would lose
+                    List<WasmType> params = new ArrayList<>();
+                    for (ValueType p : m.getParameterTypes()) {
+                        params.add(wasmType(p, m));
+                    }
+                    ValueType ret = m.getReturnType();
+                    WasmType wret = ret == ValueType.VOID ? null : wasmType(ret, m);
+                    WasmCall call = new WasmCall(importFunction("env", "atomic." + m.getName(), type(wret, params)));
+                    for (int i = 1; i < args.size(); i++) {
+                        call.getArguments().add(lower(args.get(i)));
+                    }
+                    set(call, wret);
+                    break;
+                }
+                throw new UnsupportedInSlice("Memory." + name);
+        }
+    }
+
+    private void javaLang(String key, List<Expr> args) {
+        WasmIntType i32 = WasmIntType.INT32;
+        WasmIntType i64 = WasmIntType.INT64;
+        switch (key) {
+            case "java.lang.Integer.compareUnsigned(II)I":
+                compareUnsigned(args, WasmType.INT32, i32);
+                return;
+            case "java.lang.Long.compareUnsigned(JJ)I":
+                compareUnsigned(args, WasmType.INT64, i64);
+                return;
+            case "java.lang.Integer.divideUnsigned(II)I":
+                intBinary(args, i32, WasmIntBinaryOperation.DIV_UNSIGNED, WasmType.INT32);
+                return;
+            case "java.lang.Integer.remainderUnsigned(II)I":
+                intBinary(args, i32, WasmIntBinaryOperation.REM_UNSIGNED, WasmType.INT32);
+                return;
+            case "java.lang.Long.divideUnsigned(JJ)J":
+                intBinary(args, i64, WasmIntBinaryOperation.DIV_UNSIGNED, WasmType.INT64);
+                return;
+            case "java.lang.Long.remainderUnsigned(JJ)J":
+                intBinary(args, i64, WasmIntBinaryOperation.REM_UNSIGNED, WasmType.INT64);
+                return;
+            case "java.lang.Integer.rotateLeft(II)I":
+                intBinary(args, i32, WasmIntBinaryOperation.ROTL, WasmType.INT32);
+                return;
+            case "java.lang.Integer.rotateRight(II)I":
+                intBinary(args, i32, WasmIntBinaryOperation.ROTR, WasmType.INT32);
+                return;
+            case "java.lang.Long.rotateLeft(JI)J":
+            case "java.lang.Long.rotateRight(JI)J": {
+                WasmExpression value = lower(args.get(0));
+                WasmExpression distance = new WasmConversion(WasmNumType.INT32, WasmNumType.INT64, true,
+                        lower(args.get(1)));
+                set(new WasmIntBinary(i64, key.contains("Left") ? WasmIntBinaryOperation.ROTL
+                        : WasmIntBinaryOperation.ROTR, value, distance), WasmType.INT64);
+                return;
+            }
+            case "java.lang.Integer.toUnsignedLong(I)J":
+                set(new WasmConversion(WasmNumType.INT32, WasmNumType.INT64, false, lower(args.get(0))),
+                        WasmType.INT64);
+                return;
+            case "java.lang.Integer.numberOfLeadingZeros(I)I":
+                set(new WasmIntUnary(i32, WasmIntUnaryOperation.CLZ, lower(args.get(0))), WasmType.INT32);
+                return;
+            case "java.lang.Integer.numberOfTrailingZeros(I)I":
+                set(new WasmIntUnary(i32, WasmIntUnaryOperation.CTZ, lower(args.get(0))), WasmType.INT32);
+                return;
+            case "java.lang.Integer.bitCount(I)I":
+                set(new WasmIntUnary(i32, WasmIntUnaryOperation.POPCNT, lower(args.get(0))), WasmType.INT32);
+                return;
+            case "java.lang.Long.numberOfLeadingZeros(J)I":
+                wrapped(WasmIntUnaryOperation.CLZ, args);
+                return;
+            case "java.lang.Long.numberOfTrailingZeros(J)I":
+                wrapped(WasmIntUnaryOperation.CTZ, args);
+                return;
+            case "java.lang.Long.bitCount(J)I":
+                wrapped(WasmIntUnaryOperation.POPCNT, args);
+                return;
+            case "java.lang.Float.floatToRawIntBits(F)I":
+                reinterpret(args, WasmNumType.FLOAT32, WasmNumType.INT32, WasmType.INT32);
+                return;
+            case "java.lang.Float.intBitsToFloat(I)F":
+                reinterpret(args, WasmNumType.INT32, WasmNumType.FLOAT32, WasmType.FLOAT32);
+                return;
+            case "java.lang.Double.doubleToRawLongBits(D)J":
+                reinterpret(args, WasmNumType.FLOAT64, WasmNumType.INT64, WasmType.INT64);
+                return;
+            case "java.lang.Double.longBitsToDouble(J)D":
+                reinterpret(args, WasmNumType.INT64, WasmNumType.FLOAT64, WasmType.FLOAT64);
+                return;
+            case "java.lang.Float.isNaN(F)Z":
+                isNaN(args, WasmType.FLOAT32, WasmFloatType.FLOAT32);
+                return;
+            case "java.lang.Double.isNaN(D)Z":
+                isNaN(args, WasmType.FLOAT64, WasmFloatType.FLOAT64);
+                return;
+            case "java.lang.Math.abs(D)D":
+                floatUnary(args, WasmFloatType.FLOAT64, WasmFloatUnaryOperation.ABS, WasmType.FLOAT64);
+                return;
+            case "java.lang.Math.abs(F)F":
+                floatUnary(args, WasmFloatType.FLOAT32, WasmFloatUnaryOperation.ABS, WasmType.FLOAT32);
+                return;
+            case "java.lang.Math.sqrt(D)D":
+                floatUnary(args, WasmFloatType.FLOAT64, WasmFloatUnaryOperation.SQRT, WasmType.FLOAT64);
+                return;
+            case "java.lang.Math.floor(D)D":
+                floatUnary(args, WasmFloatType.FLOAT64, WasmFloatUnaryOperation.FLOOR, WasmType.FLOAT64);
+                return;
+            case "java.lang.Math.ceil(D)D":
+                floatUnary(args, WasmFloatType.FLOAT64, WasmFloatUnaryOperation.CEIL, WasmType.FLOAT64);
+                return;
+            case "java.lang.Math.rint(D)D":
+                floatUnary(args, WasmFloatType.FLOAT64, WasmFloatUnaryOperation.NEAREST, WasmType.FLOAT64);
+                return;
+            default:
+                throw new UnsupportedInSlice("java.lang call " + key);
+        }
+    }
+
+    private void compareUnsigned(List<Expr> args, WasmType type, WasmIntType it) {
+        WasmLocal a = temp(type);
+        WasmLocal b = temp(type);
+        WasmBlock block = new WasmBlock(false);
+        block.setType(WasmType.INT32.asBlock());
+        block.getBody().add(new WasmSetLocal(a, lower(args.get(0))));
+        block.getBody().add(new WasmSetLocal(b, lower(args.get(1))));
+        block.getBody().add(new WasmIntBinary(WasmIntType.INT32, WasmIntBinaryOperation.SUB,
+                new WasmIntBinary(it, WasmIntBinaryOperation.GT_UNSIGNED, new WasmGetLocal(a), new WasmGetLocal(b)),
+                new WasmIntBinary(it, WasmIntBinaryOperation.LT_UNSIGNED, new WasmGetLocal(a),
+                        new WasmGetLocal(b))));
+        release(type);
+        release(type);
+        set(block, WasmType.INT32);
+    }
+
+    private void intBinary(List<Expr> args, WasmIntType it, WasmIntBinaryOperation op, WasmType type) {
+        WasmExpression a = lower(args.get(0));
+        WasmExpression b = lower(args.get(1));
+        set(new WasmIntBinary(it, op, a, b), type);
+    }
+
+    private void wrapped(WasmIntUnaryOperation op, List<Expr> args) {
+        set(new WasmConversion(WasmNumType.INT64, WasmNumType.INT32, false,
+                new WasmIntUnary(WasmIntType.INT64, op, lower(args.get(0)))), WasmType.INT32);
+    }
+
+    private void reinterpret(List<Expr> args, WasmNumType from, WasmNumType to, WasmType type) {
+        WasmConversion conversion = new WasmConversion(from, to, false, lower(args.get(0)));
+        conversion.setReinterpret(true);
+        set(conversion, type);
+    }
+
+    private void isNaN(List<Expr> args, WasmType type, WasmFloatType ft) {
+        WasmLocal x = temp(type);
+        WasmBlock block = new WasmBlock(false);
+        block.setType(WasmType.INT32.asBlock());
+        block.getBody().add(new WasmSetLocal(x, lower(args.get(0))));
+        block.getBody().add(new WasmFloatBinary(ft, WasmFloatBinaryOperation.NE, new WasmGetLocal(x),
+                new WasmGetLocal(x)));
+        release(type);
+        set(block, WasmType.INT32);
+    }
+
+    private void floatUnary(List<Expr> args, WasmFloatType ft, WasmFloatUnaryOperation op, WasmType type) {
+        set(new WasmFloatUnary(ft, op, lower(args.get(0))), type);
     }
 
     @Override
@@ -809,6 +1208,11 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
 
     @Override
     public void visit(QualificationExpr expr) {
+        if (expr.getQualified() == null && expr.getField().getClassName().equals(EndiveModel.SHADED)
+                && expr.getField().getFieldName().equals(EndiveModel.MEM_COPY_WORKAROUND)) {
+            set(i32(0), WasmType.INT32); // see EndiveModel: either value gives the same results
+            return;
+        }
         throw new UnsupportedInSlice("field access " + expr.getField());
     }
 
