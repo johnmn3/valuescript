@@ -907,3 +907,11 @@ Moved: cut claude/bazel-w6b-teavm-rehearsal from claude/bazel-w6-prep @ 5247d77b
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6b-teavm-rehearsal` → 8214ad82cd54d953c16316fa17c062b642c1ed0b. bigjob.lock: this seat's bench holds nothing (the bench never took it). The only holders are the G0.1 pipeline chain under pid 270733, left untouched. G0.1: session 1/3 was CAP-KILLED at 22:36:31 ET (incomplete, not a verdict), and session 2/3 started at 22:57:47 ET.
 Next: fetch cohost's teavm_library output (claude/bazel-w4-teavm-b @ 1128747c21), run it directly, run it through vs.host dispatch in-guest under its grant, assert identical output, add the out-of-grant refusal fixture, then tests and records. Counts this hour.
 Blocked: none
+
+## teavm-driver — 23:13 ET
+Lane: W6-B live-gate rehearsal — TeaVM action through host dispatch (in-guest, under its grant)
+Gate: W6-B Host dispatch — `build_dispatch.vs` Bazel route: session → CLI/BEP → notifications in the session channel (building / cached / failed + log). Gate: A cache-missing TeaVM action dispatched from the REPL completes via host Bazel and installs; BEP events surface as session notifications. (Rehearsal only — no Bazel on the box, no gate claimed; land nothing.) · not done
+Moved: claude/bazel-w6b-teavm-rehearsal 8214ad82cd → 3c1923c1cd06e0c7cdd663776070b8c8795b124c (ls-remote verified). Merge of cohost claude/bazel-w4-teavm-b @ 1128747c21 (W4-A teavm_library output) at 23:08:38 ET; conflicts only in generated bazel/gen/{keys.edn,gen.manifest}, resolved at the producer (build-gen.vs 530 targets, build-starlark.vs 55 files, check-build-gen-fresh.vs PASS/PASS).
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6b-teavm-rehearsal` → 3c1923c1cd06e0c7cdd663776070b8c8795b124c. STATUS.txt is still 23:01 ET and names 8214ad82cd. No new Coordinator reply (the 2026-11-29 10:16 PM and 11:02 PM ET replies were acknowledged 23:04 ET). G0.1: pipeline.log last line still 20:19:33 ET quiet window; sessions.log unchanged since session 2/3 started 22:57:47 ET; g01-formal/results/ absent; pid 270733 still running; no new scored files this run.
+Next: direct run, in-guest dispatch run, identity assert, out-of-grant refusal, tests, records
+Blocked: none
