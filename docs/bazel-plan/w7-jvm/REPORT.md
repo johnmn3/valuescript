@@ -126,3 +126,26 @@ the Coordinator ruled. Scope and limits:
 - Byte-equality under a different JDK is not claimed.
 - Caches written before this fix hold raw artifacts under the same key. They still load (backward compatible),
   but they are not the canonical bytes. Tier-3 must only accept normalized writes: re-derive before publishing.
+
+## 7. W7B-1 separate-machine receipt: bilbo RESULT #19 — a MODIFIED-run PASS; as filed, exit 9
+
+Source: atom.broker `lane-m/bilbo-mailbox`, JOB #19 (filed 4eeb7fc80f, 2026-11-29 23:48 ET), ACK b8ddc30eec, and
+RESULT #19 at commit `54f8875263` (2026-11-29 23:52 ET). Receipts are in `results/w7b1/` on that branch:
+- run.edn, out.txt, err.txt;
+- run1-as-filed.log and run2-modified.log;
+- job-as-filed.sh, job-modified.sh and job.diff.
+
+- **As filed: exit 9.** bilbo exports `JAVA_TOOL_OPTIONS`, for an egress proxy and truststore. The job's
+  `java -version 2>&1 | head -1` therefore read the `Picked up JAVA_TOOL_OPTIONS: …` line, and the Java-21 check
+  failed: `W7B1 NEED java 21 (found other)`. Java there is in fact OpenJDK 21.0.13.1. This is our defect at the
+  producer, and it reproduces on the filing box under any `JAVA_TOOL_OPTIONS`.
+- **Modified run: PASS.** bilbo made two edits: filter the `Picked up` lines out of the version check, and append
+  to `JAVA_TOOL_OPTIONS` instead of overwriting it.
+  - Setup on bilbo (host `vm`, load1 0.11): staged sha `48fc9b474d…` checked, fresh HOME, 13 jars resolved fresh,
+    Clojure CLI 1.12.6.1673 installed privately.
+  - Result: `endive-jit: hit 7b68c41270644c1cfa50371da70beb9352f247665d8eaa72e2308c870d89a1ce` and receipt
+    `:cache :hit`. Served artifact `e850598f…` (18,554 B) is the committed gate artifact; nothing was compiled.
+    Stdout sha256 `0e286124…` is identical to `endive-gate/out1.txt` (CMP=0), and the job exited 0.
+- **What this establishes:** the jar runs from cache + JIT only on a separate, never-built machine, with the
+  runner and cache unchanged. The PASS belongs to the modified command, not to a run of the filed command exactly.
+- **Fix:** the corrected command is in JOB-W7B-1.md ("Correction at the producer"). It is not re-filed.
