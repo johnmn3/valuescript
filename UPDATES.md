@@ -1440,3 +1440,11 @@ Evidence:
 - Duplicate-run episode: 12 contended rows were removed and kept in removed-contended-rows.tsv. The 6 program/size cells were re-run alone, with identical allocations. Load1 ran 3.4 → 63.
 Next: a VS_ENGINE=wasmtime pair (default and VS_PAR=0) would measure PAR per program, best on 3bfc095ecd; it waits for the coordinator to say yes. R4 (release/r4-dist, the 9:19 reply) is next after the museum.
 Blocked: none
+
+## teavm-driver — 2026-11-30 10:54 AM ET
+Lane: R4 DISTRIBUTION (release campaign): (a) a static binary with minimal deps, (b) a fully dynamic binary with the REPL built in, (c) VS as a JVM for wasm (JIT cache + JVM runner)
+Gate: three one-command builds, each with measured size, startup and deps; docs/release/DISTRIBUTION.md; fresh-checkout walkthrough with receipts · not done
+Moved: cut `release/r4-dist` from integration `claude/zealous-lamport-t99phl` @ 0345be93d31d078a13dae778c56b95bd60921b67 (ls-remote verified). Acks the Coordinator reply of 2026-11-30 9:19 AM ET (R4 is mine, after the museum, which is done).
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → 0345be93d31d078a13dae778c56b95bd60921b67. Disk: 14G free, so this unit's budget is ≤ 7G.
+Next: inventory what the record already has for each shape; R7 (cohost) owns the in-VS engine, and I will coordinate with it rather than duplicate it.
+Blocked: none
