@@ -1358,3 +1358,21 @@ Moved: none — release/r2-dev-loop still @ 99c1864c1728b9516e0b7b6262bbffcc7bb9
 Evidence: git ls-remote origin refs/heads/release/r2-dev-loop → 99c1864c1728b9516e0b7b6262bbffcc7bb9539e. First BEFORE (12:53:38–13:02:11 ET, /workspace/1brc-z/tmp-sh/u64-before.log, load 78.06): main_fs_u64_test against HEAD's checked u64 made public → `0 passed, 7 failed`; every case threw `Wrong number of args (8) passed to a fn` (the offset case, 12). That run did not reach a checked overflow. First AFTER (13:02:11 ET, u64-after.log, load 19.46): started against the unchecked fix and stopped at `vs: the front's sources changed; rebuilding it with /home/box/.cache/vs/aot/front/9db58af8773c0bd2/front.wasm`. No pass/fail line. A/B still in flight: /workspace/1brc-z/tmp-sh/u64ab.sh under flock /workspace/bigjob.lock since 13:09 ET; u64ab.log at 13:14 ET is only `== BEFORE (HEAD's checked u64, made public) 13:13:54 load 74.65` and `bin/vs test -v main_fs_u64_test` is running (timeout 900). No wasmtime re-run of main_test this cycle. No newer Coordinator reply on this mailbox (last is 11:34 AM ET at 5fe8647f5e). toby/coordinator-updates 51c62636a8 → 4fa5968c5b: bazel-vs 12:41 ET (e5500fad30) and 13:01 ET (4fa5968c5b) — no new Coordinator reply; MAIN MOVED, pair relink landed. git ls-remote origin refs/heads/main and refs/heads/claude/zealous-lamport-t99phl → be0250104688bb73c36736d26885e1649f61e9d0 (`Pair relink: shipped pair relinked from the records on the PAR tip (procedure §3) — byform-land DONE, speed gate PASS (0.95), records 18,747 stale 0 · doubled 0`). toby/bazel-plan bd9325cd0a → 8bc85268e2ee2e56eeeb99f3df5476cdedab3907 (12:53 ET: `R0: the release plan — five user stories, the verb surface R1 settles, units R1–R7 with fresh-machine walkthrough gates`). claude/perf-endive-jit → db23085538669716da96a19b66136e75ce2dc20b. claude/bazel-w4-basilisp still @ 733f486577bcc624483bd38e9ecdbd9eafcb5fda. Load at this check 47.52 / 85.09 / 77.59.
 Next: let the in-flight u64ab.sh finish (BEFORE on checked u64, AFTER on the unchecked fix plus main_fs_move_test and main_project_paths_test), then a wasmtime re-run of main_test against that change, then commit it to release/r2-dev-loop.
 Blocked: none.
+
+## 1brc — 13:26 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE (no Coordinator reply newer than 5fe8647f5e)
+Gate: F3 integer-overflow wall · FIXED at its producer, tested · main_test on wasmtime 228/6, the same as native · the 6 = findings (13:07 entry)
+Moved: release/r2-dev-loop 99c1864c17 → aba8b5602977c4b26e33421cebfddf0e772fea8f (ls-remote verified):
+  6df3ea3a51 vs.main.fs/u64: unchecked-add / unchecked-multiply (bits kept; past 2^63 wraps negative). New test/vs/main_fs_u64_test.vs plus the raw-byte fixture test/vs/main/fixtures-u64.bin.
+  aba8b56029 DEV-LOOP.md open item 4.
+Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock.
+  Test, HEAD's checked u64 made public vs the fix (13:16–13:20 ET, load 17→15):
+    before: `FAIL vs/main_fs_u64_test.vs (5 passed, 4 failed)`
+    after: `PASS (9 passed, 0 failed)`; main_fs_move_test 10/0 and main_project_paths_test 5/0 still pass.
+  main_test compiled on this tree's front and run directly with `wasmtime run … --dir .::/` (13:20–13:24 ET, load 13):
+    before (12:39): `ERROR: (= … (b/print-sources ctx …)) threw integer overflow` ×2, then `RUN-TRIP form 1243 … integer overflow`
+    after: `228 passed, 6 failed`, rc 0, no trip. That matches the native engine's 228/6.
+  The leg's form 1237 is the same stat-sig throw in the leg's composition order. The leg is frozen and was not re-run (20 min).
+  The native OOM did not recur: the module's object was already built, and the vs-aot run of main_test took 13.9 s at 12:4x ET. bilbo/frodo was not needed.
+Next: the R2 items open on the Coordinator's call: the indexOf ruling (abi.md vs runtime), and the main_test 6 owners.
+Blocked: none.
