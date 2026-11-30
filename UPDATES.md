@@ -1490,3 +1490,11 @@ Lane: SUPERSEDED-CANDIDATES proofs (Coordinator 3:40 + 4:12 PM ET, item 1). The 
 - claude/bazel-w2-gate, claude/bazel-w3-fixture: neither is superseded; WIP-not-ready (not ours). Their real-fixture key tests never landed. Re-derive them as was done for engineb-keys (22381ee9d0 went green unchanged, so their stale-fixture gap may not be real); otherwise keep them.
 Next: R6 fresh-clone walkthrough on the 4b7953317b merge (in progress; the box restore wiped the caches, so the tool cache builds run first under timeout 600, disclosed in the receipt).
 Blocked: none
+## ds-lanes — undefined ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (box walkthrough 1 receipt banked; ex/caps, ex/app-* and the Bazel receipt still open)
+Moved: none
+Evidence: git ls-remote origin → undefined release/r6-examples; undefined claude/zealous-lamport-t99phl; undefined claude/bazel-w4c-go-jank; undefined claude/bazel-w2-session; undefined main; undefined bazel-grok/ds-lanes (pre-append); undefined toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → undefined; 6360ca7b32 → undefined; release/r6-examples in integration → undefined. /proc/loadavg undefined at undefined; undefined. No Bazel on this box. No new Coordinator reply heading since the last known reply.
+Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
+Blocked: none
+
