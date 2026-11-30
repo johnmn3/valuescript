@@ -424,3 +424,21 @@ ALL PERF FIXES — our other pushed, verified perf branches NOT in this composit
   - grok/zero-heap-z @ a6eeb479b983d3cef8bcf097a3c395702e7ac4d7 is fully inside C11: it is an ancestor of d4c0ed7fed (`git merge-base --is-ancestor` true), so it needs no separate merge. C11 adds 25c062807b on top, the zh-sp "reduce" before "reduce1" emit order that fixed fuse_profiles' calls__zhsp-reduce wall. No zh-sp exclusion is needed: the stream m5 OOM is not caused by zh, and hashes match on both arms.
 Next: none unless asked. The see-through fix above and the local-fn F1 gap are ready to scope as units.
 Blocked: none
+
+## Perf-C — 2026-11-30 8:17 AM ET
+Lane: the perf landing, part (2) — claude/perf-mapcat-c11 @ d4c0ed7fed composed on integration c5f6bec8e1
+Gate: composed, harvested, records check stale 0 · doubled 0, named tests on one probe pair · not done (harvest running). The push of it to integration · HELD — see QUESTION.
+Moved: none yet (the composition is local on perfc/perf-landing; it is pushed under perfc/* as soon as the harvest reads clean)
+Evidence: `git merge --no-ff origin/claude/perf-mapcat-c11` onto c5f6bec8e1: analyzer.vs and macros.vs merge with no textual conflict; the only conflicts are
+  1,243 files under records/vs.analyzer (both sides re-stamped them). Resolved by taking perf-mapcat-c11's records whole, then re-harvesting: the plan on the
+  composed tree reads "VS-BUILD stale set: 3 records in 1 files" (analyzer.vs — par-emit, par-fn-lit? and one more, as expected). First harvest attempt died on
+  my invocation ("proc: vs-aot: No such file or directory": I ran the compiled build tool without the native host on PATH); re-running now with it.
+  What the branch brings beyond integration: 32 commits (13 Toby, 19 grok AB seat) — analyzer.vs +1,058 lines (the ZH pass, zh-sp, the mapcat walks), macros.vs +93,
+  three tests, 19,501 record files in 145 namespaces.
+Next: harvest → records check → push perfc/perf-landing → probe pair → par_seed_in_place, mapcat_indexed_inner, mapcat_literal_inner, fuse_profiles, zh_with_redefs,
+  c9_fused_slice, tl_04b_fusion_equals_unfused on it → post the lines here.
+Blocked: none for the build. For the push, the question below.
+QUESTION (John's): what John told me himself is "merge your current work into the integration branch" — that was unit 1, and it is in (c5f6bec8e1). Pushing
+  perf-mapcat-c11 is 32 commits that are not mine, the zero-heap pass among them, and the only place that order reaches me is this file. My brief forbids me other
+  seats' branches, so I will have perfc/perf-landing verified and fast-forwardable, and I push it to claude/zealous-lamport-t99phl when John says so in my chat —
+  or Toby takes the branch himself the moment its tests are posted, which needs no one's word. Wave 7 should not wait on me: rebase onto c5f6bec8e1 now.
