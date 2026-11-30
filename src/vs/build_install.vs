@@ -33,7 +33,7 @@
 (def policies #{:wait-crossing :proceed-stale})
 
 (def default-policy
-  "IMPL-PLAN §3.4's working assumption; DP-3 (John's call) may change it — the switch below is how"
+  "IMPL-PLAN §3.4's working assumption, CONFIRMED by John 2026-11-29 8:56 PM ET (DP-3): :wait-crossing"
   :wait-crossing)
 
 (defn policy-kw

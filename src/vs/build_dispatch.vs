@@ -7,11 +7,14 @@
    this box). bazel-command builds the CLI invocation; parse-bep and
    notifications map a --build_event_json_file stream to session
    notifications; dispatch-plan ties the route together and hands
-   successful outputs to an Installer (W6-A's interface, stubbed here
-   behind a protocol until build_install.vs lands)."
+   successful outputs to an Installer (W6-A's interface; reload-installer is W6-A's
+   vs.build-install behind it). engine-routes (W6 convergence, §3.4 step 4) wires this route and
+   vs.build-guest's in-guest route behind vs.build-engine/run-plan."
   {:vs/lang true}
   (:require [clojure.string :as str]
-            [vs.cljs.json :as json]))
+            [vs.cljs.json :as json]
+            [vs.build-guest :as bg]
+            [vs.build-install :as bi]))
 
 ;; ── BEP JSON stream ─────────────────────────────────────────────────
 
@@ -232,3 +235,66 @@
      :notifications notes
      :installed installed
      :ok (not failed)}))
+
+;; ── W6 convergence: W6-A behind the Installer, and engine B's routes (§3.4 step 4) ───────────────────────────────
+(deftype ReloadInstaller [handle]
+  Installer
+  (install-artifact! [inst spec]
+    ;; W6-A satisfies W6-B's hand-off: the installed unit's dependents become reload-pending (vs.build-install)
+    (let [u (or (:unit spec) (:label spec))
+          {st :state g :graph rl :reload} (bi/install @(:state handle) @(:graph handle) [u] (or (:digests spec) {}))]
+      (reset! (:state handle) st)
+      (reset! (:graph handle) g)
+      (swap! (:installed handle) conj (assoc spec :reload rl))
+      (assoc spec :reload rl))))
+
+(defn reload-installer
+  "an Installer backed by vs.build-install over the engine graph g (W6-A): each install-artifact! of {:unit|:label
+   :outputs :key [:digests]} runs vs.build-install/install, leaving the unit's dependents reload-pending under the
+   :reload policy (DP-3: :wait-crossing default). Read back with reload-state, reload-installed."
+  [g]
+  (ReloadInstaller. {:state (atom (bi/empty-state)) :graph (atom g) :installed (atom [])}))
+
+(defn reload-state [inst] @(:state (.-handle inst)))
+(defn reload-installed [inst] @(:installed (.-handle inst)))
+
+(defn engine-routes
+  "the routes vs.build-engine/run-plan takes (§3.4 step 4), wiring the two Wave 6 routes behind engine B. opts:
+     :guest-actions {label action}  in-guest actions (vs.build-guest's shape); an entry whose label is here runs
+                                    in-guest under :session-grant — a refused one takes the host route, its §3.6
+                                    explanation emitted on the session channel first
+     :session-grant                 the session's grant (§6.1 EDN)
+     :inputs                        (fn [entry] inputs) for an in-guest body (default: nil)
+     :bep-for                       (fn [entry] BEP JSON text) — the host Bazel route's event stream (Bazel never
+                                    runs on this box; the session supplies it)
+     :session                       SessionChannel (default atom-channel)
+     :installer                     Installer (default recording-installer) — install! hands it {:label :unit :key :outputs :tier}
+     plus bazel-command opts (:bazel :output-base …) for the host route.
+   Host route: dispatch-plan on the entry's label; a :failed note throws (the engine renders §3.4's failure shape)."
+  [opts]
+  (let [ch (or (:session opts) (atom-channel))
+        inst (or (:installer opts) (recording-installer))
+        host-run (fn [entry]
+                   (let [r (dispatch-plan (merge (dissoc opts :guest-actions :session-grant :inputs :bep-for :installer)
+                                                 {:targets [(str (:label entry))] :key (:key entry) :session ch
+                                                  :installer (recording-installer)
+                                                  :bep-text (if-let [f (:bep-for opts)] (f entry) "")}))]
+                     (when-not (:ok r)
+                       (throw (ex-info (str "host Bazel dispatch failed: " (:label entry))
+                                       {:tier 3 :log-tail (str/join "\n" (keep :log (filter (fn [n] (= :failed (:kind n))) (:notifications r))))})))
+                     {:outcome :built :tier 3 :route :host :outputs (:outputs (:installed r)) :command (:command r)}))]
+    {:execute (fn [entry]
+                (if-let [a (get (:guest-actions opts) (:label entry))]
+                  (let [r (bg/run-action (:session-grant opts) (assoc a :key (:key entry))
+                                         (when-let [f (:inputs opts)] (f entry))
+                                         {:host-dispatch (fn [_ _ refusal]
+                                                           (emit-notification! ch {:kind :refused :label (:label entry)
+                                                                                   :capability (:capability refusal)
+                                                                                   :log (:explanation refusal)})
+                                                           (host-run entry))})]
+                    (if (= :guest (:route r))
+                      {:outcome :built :tier 1 :route :guest :outputs (:outputs r)}
+                      (:result r)))
+                  (host-run entry)))
+     :install! (fn [entry outputs tier]
+                 (install-artifact! inst {:label (:label entry) :unit (:unit entry) :key (:key entry) :outputs outputs :tier tier}))}))

@@ -26,6 +26,7 @@
    the checks and the refusal text are the real ones."
   (:require [clojure.string :as str]
             [vs.cap :as cap]
+            [vs.host :as host]
             [vs.host.roots :as roots]))
 
 (def host-route-suffix " — dispatching to host Bazel")
@@ -44,9 +45,8 @@
   "the vs.host families (VS_HOST_OPS names) a Roots record serves: a family is served iff every capability its
    alias names is granted. Sorted, so the announcement is grant-derived and deterministic (§2.3 convergence)."
   [r]
-  (let [have (roots/granted-caps r)]
-    (vec (sort (map name (filter (fn [fam] (every? have (get roots/family-aliases fam)))
-                                 (keys roots/family-aliases)))))))
+  ;; converged: the one derivation is vs.host/grant-ops (the launch announcement), not a copy here
+  (host/grant-ops r))
 
 (defn- with-roots
   "(f) with r as the root binding of vs.cap/*roots*, the previous binding restored after"
