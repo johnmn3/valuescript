@@ -432,6 +432,7 @@
         "//src/vs/toolchain:vs.toolchain.facts" "45839937c48e007650ee6abeb018da50f6cf8e82e6fe93fe93d039630c9bc0e6"
         "//src/vs/toolchain:vs.toolchain.glj-grant" "aeb18cad8a3e37ed9996e5febda0b34a64a2707d010f3ea649a84a7f7d46c64e"
         "//src/vs/toolchain:vs.toolchain.image" "b24dadd81188622adf66d78bd505f696660b2815e76e9cda57f51ca2ef0cd600"
+        "//src/vs/toolchain:vs.toolchain.invs-endive" "393418882983c0e082a981622fec9edb370fc2731065f269d513d52962154c73"
         "//src/vs/toolchain:vs.toolchain.invs-engine" "16574da248fe847b13ad1c3533df35ba51735a3d28350cb8845b14d384bba87c"
         "//src/vs/toolchain:vs.toolchain.invs-fixture" "cb6502df420c4a7586f5b0bd67190e66b1204ef58dda5d2adc216eace7f99070"
         "//src/vs/toolchain:vs.toolchain.invs-runner" "003e2e1920d68cd74b47e6fb6ce6a254f6497f3e8f658c4fe8e12d50fa1643e4"
