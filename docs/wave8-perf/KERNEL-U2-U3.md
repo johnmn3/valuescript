@@ -155,3 +155,12 @@ Whichever part is ready first waits for the other. P4b runs the build.
   - probe v0/w0, alloc-vec2, alloc-map2;
   - closure-call, hof-call;
   - kw-lookup, record-field.
+- **Expected rows, stated before the build** (coordinator, 4:1x PM ET):
+  - probe v0/w0: 2.3–3.1 ns, 0 frees;
+  - alloc-vec2 and alloc-map2: below today's 2,123 and 15,856 ns (the direct-read rule now matches
+    `vs.core/char-count`; the served shape measured by hand is 1.2–1.6 ns);
+  - closure-call and hof-call: under 5 ns at 0 allocations (P3);
+  - kw-lookup and record-field: about 1,130 and 1,190 ns (P1).
+- **Caveat on BEFORE:** the tree's shipped pair at this merge is 4ce95931a56eed7f, the perf landing's. If the
+  zero-heap fix lives only in records, that pair does not carry it, and its alloc rows stay at the regressed values.
+  The receipt then says so, and the bar is graded against the 2,123 / 15,856 the coordinator measured.
