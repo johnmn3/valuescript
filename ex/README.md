@@ -1,18 +1,18 @@
 # ex/ — example projects
 
 Each directory is a small project with a README whose commands run as written from a fresh clone. The commands are
-the test: `toolchain/check-examples.vs` reads every ```` ```console ```` block of a README (the reader is
+the test: `toolchain/check-examples.vs` reads every ` ```console ` block of a README (the reader is
 `vs.toolchain.readme-cmds`, its suite `test/vs/readme_cmds_test.vs`), runs each `$ ` line word for word from the
 repository root, and checks its exit code and its stdout against the lines under it.
 
-| project | what it shows | status |
-| --- | --- | --- |
-| [hello](hello/) | the simplest project: `deps.edn`, one namespace, `vs run` | proven on the box |
-| [lib](lib/) | a library with `bazel.vs.edn` and its capability budget: built, consumed, budget checked | proven on the box; the Bazel build is a venue receipt |
-| app-static, app-repl, app-jvm | the three R4 shapes | lands with R4 |
-| installer | R5 | lands with R5 |
-| [caps](caps/) | a capability grant, a refused capability by name, the lockfile and the jar caps.edn | proven on the box |
-| [reagami_counter](reagami_counter/) | cljs-thread's demo in the browser host | its own `check.vs` |
+| project                             | what it shows                                                                            | status                                                |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [hello](hello/)                     | the simplest project: `deps.edn`, one namespace, `vs run`                                | proven on the box                                     |
+| [lib](lib/)                         | a library with `bazel.vs.edn` and its capability budget: built, consumed, budget checked | proven on the box; the Bazel build is a venue receipt |
+| app-static, app-repl, app-jvm       | the three R4 shapes                                                                      | lands with R4                                         |
+| installer                           | R5                                                                                       | lands with R5                                         |
+| [caps](caps/)                       | a capability grant, a refused capability by name, the lockfile and the jar caps.edn      | proven on the box                                     |
+| [reagami_counter](reagami_counter/) | cljs-thread's demo in the browser host                                                   | its own `check.vs`                                    |
 
 ## The README rules
 

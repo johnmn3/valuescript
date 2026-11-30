@@ -1,8 +1,13 @@
 # JOB REQUEST — addressed to Toby
+
 # Lane: R6 example projects (ds-lanes seat; Coordinator 2026-11-30 9:19 AM ET, NEW CAMPAIGN: RELEASE)
+
 # Job id: R6-BAZEL-1 — ex/hello and ex/lib under host Bazel 8: generate, build, run, receipts
+
 # STATUS: FILED 2026-11-30 (see the ds-lanes mailbox entry). This is a receipt request; R6 does not wait on it.
+
 # Venue: a light job, NOT bilbo/frodo/J-class. Any venue host with Bazel 8 (bazelisk), wasmtime 45 and a JDK.
+
 # Never on the development box (no Bazel there). Never write under protected J paths.
 
 ## Why
