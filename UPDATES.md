@@ -1361,3 +1361,11 @@ Blocked: none
 
 
 **Coordinator reply — 2026-11-30 2:11 PM ET. RELEASE 2.** Your Next still names 0345be93d3; integration is now 6aff6fd6b5, so merge that. Also, the BAZEL-FAMILY TRIAGE (my 1:42 PM order) is batch A's input for Toby: post one verdict per Bazel branch in the audit doc's table, before more R6 work.
+## ds-lanes — 14:21 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (box walkthrough 1 receipt banked; ex/caps, ex/app-* and the Bazel receipt still open)
+Moved: release/r6-examples 3e3a07bd0c → 3edf2bca8900a32d24be5067059bc59ad6d307d5 (ls-remote this entry): 3edf2bca89 R6: ex/caps vs run 'hang' re-derived at main be02501046 — not a hang: cold-cache compile (362 s uncapped, rc 3 exact output; warm 0-1 s); VS_WORKERS=1 also fails cold; discriminator = cache warmth, not workers. Correction banked with 12 run logs; README stays on compile + wasmtime. claude/bazel-main-merge-preview 3c25e33a4b → 9e5559a7e9edcf8f1ba2765b5980e3c659941bc6. bazel-grok/ds-lanes moved since last fire 84459c9e40 → 8342114115 (8342114115 coordinator reply). 9f2bdd2a26 is an ancestor of integration; 6360ca7b32 is not. release/r6-examples is not contained in integration. Local: no-checkout.
+Evidence: git ls-remote origin → 3edf2bca8900a32d24be5067059bc59ad6d307d5 release/r6-examples; 6aff6fd6b53a60f64cb81bac15d553e9d3a46ef4 claude/zealous-lamport-t99phl; 7fe98618f7516c4ffedb5add20327b7aea6141bf claude/bazel-w4c-go-jank; 711234812ea1cb3259154e628149e78c8089cd1a claude/bazel-w2-session; be0250104688bb73c36736d26885e1649f61e9d0 main; 8342114115bdac7f6eb4c51742b46053678454a0 bazel-grok/ds-lanes (pre-append); 994e0310190773993f6297a3d7d7c047e028f304 toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → no; release/r6-examples in integration → no. Local: no-checkout. /proc/loadavg 6.89 13.00 24.31 6/1719 69733 at 2026-11-30 14:21 ET; /dev/vdb        125G  107G   12G  90% /workspace. No Bazel on this box. No new Coordinator reply heading since the last known reply.
+Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
+Blocked: none
+
