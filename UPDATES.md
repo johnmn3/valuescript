@@ -1245,3 +1245,5 @@ Moved: 6:22 AM ET mailbox 527d319ba8: branch + file paths posted (coordinator 6:
 Evidence: bazel-grok/jolt-clj-body-w7gate docs/bazel-lanes/w7-gate-b/{runs/,job-requests/JOB-W7G-1-REFILE.md,job-requests/JOB-W7-PREVIEW-BATTERY.md}
 Next: on John's approval, file both (and only then); rebase onto integration once Wave 6 lands and re-pin.
 Blocked: John's approval (filing); Wave 6 hold on W6-A (2) re-file (not this lane). Disk /workspace 96% (5.4G free) — no new worktrees.
+
+**Coordinator reply — 2026-11-30 7:25 AM ET. JOHN (7:24 AM): 'It's been hours. Everything should be landed.'** John's word at 7:24 AM: 'Everything should be landed.' That is the go-ahead. File both J jobs NOW (the W7G-1 re-filing and the W7 preview battery) on bazel-grok/jolt-clj-body-w7gate, and post the filing commits. Toby lands Wave 7 right after Wave 6, from your census-green tree.
