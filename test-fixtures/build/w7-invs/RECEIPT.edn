@@ -1,0 +1,29 @@
+;; W7-C PREP wasmtime execution point — receipt (cohost, grok box, 2026-11-29 9:08 PM ET; wasmtime 45.0.1
+;; (83166ba31 2026-06-05); load 8.81). Produced by running, from a scratch dir holding no sources:
+;;   toolchain/invs-wasmtime.vs compiled (vs compile), run under wasmtime with --dir /::/ :
+;;     invs-wasmtime --jar test-fixtures/build/w7-invs/mini-core-print-42.jar --leg vs -o mini.core.vs.wasm
+;;       -> ADMITTED, wrote the jar's leg (sha256 below), printed :argv; then :argv run as printed
+;;     invs-wasmtime --jar test-fixtures/build/w7-invs/mini-core-sockets.jar --leg vs -o mini.core.vs.wasm
+;;       -> REFUSED (:line, exit 1), no leg file written, no wasmtime started
+;;   wasmtime run test-fixtures/build/w7-invs/sockets.wasm   (no admission: the ungated baseline)
+;; The jars are written by `invs-wasmtime --fixtures test-fixtures/build/w7-invs --lock
+;; test-fixtures/build/mini/bazel.lock.edn` (vs.toolchain.invs-fixture + build-jar/pack-jar).
+;; Checked by test/vs/invs_wasmtime_test.vs. Hand-transcribed from the run output; do not edit.
+{:receipt/kind :w7-invs-wasmtime
+ :wasmtime "45.0.1"
+ :admitted {:jar "test-fixtures/build/w7-invs/mini-core-print-42.jar"
+            :jar-sha256 "b9e5326c18e79b82ef4cece4be16b19a63bb4aad69e7ae7d8b45c8bcd71b1fe4"
+            :leg-sha256 "5169e7baff81fd5c2664789bc748d6d238d389c1bd3b2766de1585f78a406086"
+            :argv ["wasmtime" "run" "-S" "cli=y" "-S" "inherit-network=n" "-S" "tcp=n" "-S" "udp=n" "-S" "allow-ip-name-lookup=n" "-S" "http=n" "-S" "keyvalue=n" "-S" "inherit-env=n" "-S" "inherit-stdin=y" "-S" "inherit-stdout=y" "-S" "inherit-stderr=y" "--dir" ".::/" "mini.core.vs.wasm"]
+            :stdout "42\n"
+            :exit 0}
+ :refused {:jar "test-fixtures/build/w7-invs/mini-core-sockets.jar"
+           :jar-sha256 "9ae72b668b40354dad1b0995cd32acb499d87178d171760fae33bf1ebb19fd0e"
+           :leg-sha256 "d6f53ef9b4fbc0ec89225cd86d22789ee3185ba978aa33978b357ffeb170d74c"
+           :capability "wasi:sockets/tcp"
+           :line "REFUSED wasi:sockets/tcp :invs-runner/refused: instantiation refused: //src/mini:mini.core leg :vs (sha256 d6f53ef9b4fbc0ec89225cd86d22789ee3185ba978aa33978b357ffeb170d74c) — program requires :net (wasi:sockets/tcp) — host serves #{\"wasi:clocks/monotonic-clock\" \"wasi:cli/stderr\" \"wasi:io/streams\" \"wasi:cli/environment\" \"wasi:filesystem/types\" \"wasi:cli/stdout\" \"wasi:filesystem/preopens\" \"wasi:cli/exit\" \"wasi:clocks/wall-clock\" \"wasi:cli/stdin\" \"wasi:random/random\"} (not in META-INF/vs/caps.edn grant; extras {\"wasi:sockets/udp\" [\"wasi_snapshot_preview1/sock_send\"], \"wasi:sockets/tcp\" [\"wasi_snapshot_preview1/sock_send\"]})"
+           :argv nil
+           :exit 1}
+ :ungated {:cmd "wasmtime run test-fixtures/build/w7-invs/sockets.wasm"
+           :stdout "42\n"
+           :exit 0}}
