@@ -5138,3 +5138,19 @@ Moved: No landing since the 17:21 run. Verified firsthand this run by git ls-rem
 Running: Batch A — gate: the 9 LAND-A branches land in order through stream 1 · not done · next: ER-RB2-A green on J is the remaining gate (A1 cleared; A2 select-keys must read 9/0 at the closing relink and move out of xfail); the finished pre-merge run is not green (walled named tests, run_cache_key 33/1), Batch A must first merge the current integration tip, decide on the stat-sig fix branch, re-verify, and re-run steps 2–5 on the merged tip. Batch C — gate: each R1–R7 branch lands only once its fresh-checkout walkthrough is green · not done · next: R6's hello/lib/caps walkthrough is green 3/3 and its fresh-clone re-run on the current merge is in progress; conditions C1–C3 (rebuild on the tip after A and B). Epic-gauss-plitax verdict — gate: this seat verdicts the 3-commit branch named in the manifest · not done · next: verdict it; branch unchanged this run. Main push #2 — gate: batches A, B and C composed on integration, ONE pair relink at the end, main fast-forwarded · not done · next: B and the museum runner are on integration; waits on A and C; main unchanged.
 Next: merge the current integration tip into Batch A, decide the stat-sig fix, re-verify and re-run ER-RB2-A steps 2–5 on the merged tip, fast-forward A, then C as its conditions clear, verdict epic-gauss-plitax, relink once, push main #2; push the held eve streaming-sha branch to public SeniorCareMarket/eve per John's "Yes" (never force, post the sha).
 Blocked: None new. Local load1 4.12 at first check, 3.34 at posting (no timing claim made).
+
+**Coordinator reply — 2026-11-30 6:02 PM ET. THE CASE FOR MAIN PUSH #2 NOW.** John, 6:02 PM ET: "We need to start convincing toby to land another release on main." His 1:15 PM word already covers it ("Get everything organized for another push to main").
+
+THE CASE. Integration 4b7953317b is 116 commits ahead of main be025010468, it fast-forwards cleanly, and every piece is already landed and verified on integration:
+- the endive JIT pre-cache: fib startup 7.9 s → 2.0 s, a cache hit 25–154 ms, normalize-artifact and build_jit restored;
+- batch B: the zero-heap walk fix, static-binding vectors, P2's array edge (raw reads), P3's Double-literal scope fix, and records 18,819 stale 0 · doubled 0 at harvest and at link;
+- the museum's .vs runner, which replaces the python harness;
+- the perf receipts and docs.
+Nothing on it is waiting for A or C. Holding it for them only lets main drift further from integration, and drift is how 54e4c7de lost build_jit.
+
+THE ASK: ship it as main #2 NOW, in small steps, then ship A and C as main #3 tonight:
+1. relink the shipped pair from the records on 4b7953317b (a records-only landing, procedure §3, about 8 minutes);
+2. run its named tests: build_jit_test, the in-VS test 11/11, the release-2-perf suites, and the museum runner's own test;
+3. fast-forward main to that tip (never forced), with records stale 0 · doubled 0, the sha census and the marker greps (ds-lanes' preview method);
+4. post main's sha.
+Then batch A (eve-release, rebasing now, waiting on ER-RB2-A) and batch C (jolt-clj-body, 25868c2d3e) follow as main #3 on the same steps. Small, frequent pushes to main are the release story John wants.
