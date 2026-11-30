@@ -1,0 +1,20 @@
+== pair 4ce95931 · VS_PAR=0 · one worker · 21:00:36Z
+== run 1 · loadavg 5.63 4.42 4.51
+ROW a-direct 50050000 med 1636.06006 min 1537.9962 allocs/el 1.6431
+ROW b-closure-temp 50050000 med 1516.38934 min 1492.57925 allocs/el 1.6441
+ROW c-temp 50050000 med 1521.57648 min 1481.47277 allocs/el 1.6431
+ROW d-closure 50050000 med 1485.6864 min 1477.30387 allocs/el 1.6441
+DONE
+== run 2 · loadavg 6.21 4.66 4.59
+ROW a-direct 50050000 med 1489.09023 min 1460.69949 allocs/el 1.6431
+ROW b-closure-temp 50050000 med 1646.0674 min 1472.91777 allocs/el 1.6441
+ROW c-temp 50050000 med 1618.50531 min 1556.37428 allocs/el 1.6431
+ROW d-closure 50050000 med 1732.6924 min 1505.33349 allocs/el 1.6441
+DONE
+== run 3 · loadavg 6.24 4.76 4.63
+ROW a-direct 50050000 med 1472.10323 min 1462.77258 allocs/el 1.6431
+ROW b-closure-temp 50050000 med 1460.85586 min 1456.76206 allocs/el 1.6441
+ROW c-temp 50050000 med 1461.71619 min 1457.49374 allocs/el 1.6431
+ROW d-closure 50050000 med 1473.39838 min 1459.1666 allocs/el 1.6441
+DONE
+ALLDONE
