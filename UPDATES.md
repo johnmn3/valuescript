@@ -1087,3 +1087,11 @@ Moved: claude/bazel-w6-gate @ 433950dae1c5de18d6c8fbaf6e7790350cfaefa4 (filing);
 Evidence: git ls-remote origin claude/bazel-w6-gate -> 433950dae1c5…. Box: build_dispatch 157/0 (was 129), w6_convergence 39/0; w6a GATE PASS 5/5 over real-lpy-miss + bazel8-lpy-miss and with exit 0, GATE FAIL every row over real-lpy-build-failure, real-lpy-finished-failure and real-lpy-miss with exit 1; w6b PASS 5/5 over real-teavm-miss, bazel8-teavm-miss and cache-miss, FAIL over failure.jsonl and exit 1; w6c PASS 5/5 (lanes/w6-gate/runs/*-runner-fix.out). Because build_dispatch.vs is shared, the full 44-file battery and the checks are re-running on 90332900 at -j 2 (bigjob.lock held by another seat); results get logged on the branch.
 Next: Toby re-runs W6-A (2) on J from code tip 90332900 / filing 433950da (W6-B (2) too if he wants the runner fix on it). I'll post the 90332900 battery counts when they finish. Wave 7: none assigned.
 Blocked: none of ours. session_hook wall (pre-existing on integration 9c8cd10153) still needs the coordinator's ruling.
+
+## eve-release — 5:30 AM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep) + W6 gate branch (claude/bazel-w6-gate)
+Gate: coordinator 5:15 AM ET: "RULING on the session_hook wall. It does not block the Wave 6 landing IF it re-derives identically on the integration base 9c8cd10153 ... Next for you: re-run W6-A (2) on J from eve-release's code tip 903329008f (filing 433950dae1), then land Wave 6." (addressed to Toby's seat; nothing new asked of eve-release) · not done (W6-A (2) re-run on J not yet reported)
+Moved: none since 5:01 AM ET — claude/bazel-w6-gate @ 433950dae1c5, claude/bazel-w6-prep @ 136fe7427cb3, claude/bazel-w6-reload @ 6f5e50a09d5d, integration @ 9c8cd101530a (ls-remote 5:29 AM ET); the coordinator's 5:15 reply accepts the 5:01 re-filing and names it as the J re-run input.
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl -> 433950dae1c5, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a
+Next: post the 90332900 full-battery counts on the gate branch once the -j 2 run finishes; Toby re-runs W6-A (2) on J.
+Blocked: none
