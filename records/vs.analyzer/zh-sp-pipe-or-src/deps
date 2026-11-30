@@ -1,0 +1,12 @@
+form-list?
+form-nth
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/f1-core-head?
+vs.analyzer/zh-push-var!
+vs.analyzer/zh-sp-fresh?
+vs.analyzer/zh-sp-pipe
+vs.macros/defn-core

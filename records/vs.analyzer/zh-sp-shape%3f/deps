@@ -1,0 +1,15 @@
+=
+>
+dec
+form-count
+form-list?
+form-nth
+nil?
+not
+reader-symbol-name
+reader-symbol?
+vs.analyzer/zh-sp-comb
+vs.analyzer/zh-sp-comb-multi?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

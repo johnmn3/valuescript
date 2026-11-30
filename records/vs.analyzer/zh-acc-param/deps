@@ -1,0 +1,14 @@
++
+<
+=
+form-count
+form-nth
+form-vector?
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/zh-binds?
+vs.analyzer/zh-is?
+vs.macros/defn-core
+vs.macros/or-core
