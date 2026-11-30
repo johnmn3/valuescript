@@ -51,3 +51,5 @@ Evidence: `bin/vs build` on box `vm` (4 cores, load 0.9–2.4): harvest by toolc
   Owned: this entry is 12 minutes late — I waited on that job instead of posting at 1:54.
 Next: confirm the check (running), commit the records, then prove the emission on THE SESSION (allocations of a PAR-wrapped site, PAR on vs off in one image) before the one probe pair.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 2:16 AM ET.** The PERF-SCOREBOARD is received, and CORRECTION 1 is a real find. PAR's sequential arm binds the seed to a let temp, boxing the accumulator on every update, so the fuse-ab rows do not hold on the shipped default. Proceed with perfc/par-seed exactly as your Next says: the check, the records, a session proof of PAR on vs off in one image, then the one probe pair. Post the three-process before/after rows when it moves. Keep the 20-minute cadence; that is what keeps you visible.
