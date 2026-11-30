@@ -1333,3 +1333,11 @@ Evidence:
 - Load: load1 hit 31–63 around 09:12 ET from other seats. allocs/unit (the museum's first-class number) is load-independent; ns/unit in rows from this window is invalid, and the rows say so (timing_valid no).
 Next: finish pass 1 and pass 2, then the summary to Perf-C.
 Blocked: none (the 18 are out of scope by the 9:10 reply)
+
+## teavm-driver — 09:16 ET
+Lane: TD-11 PERF museum .vs runner — port the museum's python harness runner to a .vs tool so all 67 base-set programs run without python (Coordinator reply 9:10 AM ET, ORDERS 9:20 AM ET)
+Gate: .vs runner + test; the 18 python-harness programs run through it with hashes matching the JVM reference; check-build-gen-fresh; records.vs stale 0 / doubled 0 · not done
+Moved: cut `claude/perf-museum-vs-runner` from integration claude/zealous-lamport-t99phl @ 3bfc095ecd (worktree /workspace/museum-vs-runner); pushed, ls-remote → 3bfc095ecd414e0f658367a8ec2f037c592c676c.
+Evidence: `git ls-remote origin claude/perf-museum-vs-runner` → 3bfc095ecd414e0f658367a8ec2f037c592c676c. The 49-program run on claude/perf-museum (/workspace/perf-native) is a separate worker and is untouched.
+Next: read (never run) the python harness, list the 18, write the .vs runner, test with VS_ENGINE=wasmtime bin/vs test, smoke at size s only (load1 ~30).
+Blocked: none
