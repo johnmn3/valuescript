@@ -23,7 +23,8 @@
      control  one object array of packed labels: target pc | height << 21 | arity << 41 | kind << 47
               (kind 0 block/if, 1 loop, 2 try_table); a function's own label sits at its control base
      code     executed in place from the module bytes; a function's block ends, elses and try_table catches are
-              found once, on its first call")
+              found once, on its first call"
+  (:require [vs.toolchain.bytes :as b]))
 
 ;; ── numbers ──────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -38,7 +39,7 @@
 (defn- nan? [d] (not (or (< d 1.0) (>= d 1.0))))
 (defn- neg-zero? [d] (and (zero? d) (= "-0.0" (str d))))
 
-(declare rint-d)
+(declare rint-d sget sput! zero-leaf wr8! ld32 st32!)
 
 (defn- pow2-table
   "2^k for k in [-1074, 1023], at index k + 1074 (each exact)"
@@ -427,19 +428,20 @@
           (= op 0x42) (sleb s (inc p))
           (= op 0x44) (bits->f64 (aget E 16) (le64 s (inc p)))
           (= op 0x43) (bits->f32 (aget E 16) (le32 s (inc p)))
-          (= op 0x23) (aget (aget E 3) (uleb s (inc p)))
+          (= op 0x23) (sget (aget E 3) (aget E 25) (uleb s (inc p)))
           (= op 0xd0) nil
           (= op 0xd2) (uleb s (inc p))
           :else (unsupported (str "constant expression " (op-name op))))))
 
-(defn- zero-words! [mem from to] (loop [i from] (when (< i to) (aset mem i 0) (recur (inc i)))))
 
 (defn instantiate
   "parse module bytes s (n bytes long) and build its instance under host -> the engine state E. host:
    {:gate (fn [import-name]) :write (fn [fd byte-vec] errno) :read (fn [fd n] byte-vec) :clock (fn [id] ns)
     :random (fn [n] byte-vec) :args [str ...] :env [\"K=V\" ...]}"
   [s n host]
-  (let [E (make-array 24)
+  (let [E (make-array 27)
+        BS (let [a (make-array 256)] (dotimes [k 256] (aset a k (b/byte-str k))) a)
+        _ (aset E 24 BS)
         secs (sections s n)
         P (pow2-table)
         _ (aset E 16 P)
@@ -488,8 +490,7 @@
         mflag (if mp (.charCodeAt s (leb-end s mp)) 0)
         mmin (if mp (uleb s (inc (leb-end s mp))) 0)
         mmax (if (and mp (= 1 (bit-and mflag 1))) (uleb s (leb-end s (inc (leb-end s mp)))) 65536)
-        mem (make-array (* mmin 16384))
-        _ (zero-words! mem 0 (* mmin 16384))
+        mem (zero-leaf BS (* mmin 65536))
         ;; tags
         gp (get secs 13)
         ntags (if gp (uleb s gp) 0)
@@ -511,19 +512,19 @@
                                 (aset dstart i b) (aset dlen i ln)
                                 (recur (inc i) (+ b ln) (conj out [i p1])))
                               :else (unsupported (str "data segment flag " fl))))))
-        st (make-array 2000000)
-        ctl (make-array 1000000)]
-    (aset E 0 s) (aset E 1 mem) (aset E 2 (* mmin 65536)) (aset E 5 st) (aset E 6 ctl)
+        st (zero-leaf BS (* 9 1000000)) sd (double-array 1000000)
+        ctl (zero-leaf BS (* 7 500000))]
+    (aset E 0 s) (aset E 1 mem) (aset E 2 (* mmin 65536)) (aset E 5 st) (aset E 6 ctl) (aset E 26 sd)
     (aset E 7 (make-array (max 1 nf))) (aset E 8 ftype) (aset E 9 tnp) (aset E 10 tnr) (aset E 11 nimp)
     (aset E 12 host) (aset E 13 imports) (aset E 14 dstart) (aset E 15 dlen) (aset E 17 tsig) (aset E 18 tags)
     (aset E 19 mmax) (aset E 20 bstart) (aset E 21 bend)
     ;; globals (an init may read an earlier global)
-    (let [glp (get secs 6) ng (if glp (uleb s glp) 0) gl (make-array (max 1 ng))]
-      (aset E 3 gl)
+    (let [glp (get secs 6) ng (if glp (uleb s glp) 0) gl (zero-leaf BS (* 9 (max 1 ng))) gd (double-array (max 1 ng))]
+      (aset E 3 gl) (aset E 25 gd)
       (loop [i 0 p (if glp (leb-end s glp) 0)]
         (when (< i ng)
           (let [e (+ p 2)]
-            (aset gl i (const-expr E s e))
+            (sput! BS gl gd i (const-expr E s e))
             (recur (inc i) (loop [q e] (if (= 0x0b (.charCodeAt s q)) (inc q) (recur (imm-end s (.charCodeAt s q) (inc q))))))))))
     ;; table + active element segments
     (let [tbp (get secs 4)
@@ -549,9 +550,7 @@
       (let [off (u32 (const-expr E s p1))]
         (when (> (+ off (aget dlen i)) (aget E 2)) (trap "out of bounds memory access"))
         (dotimes [k (aget dlen i)]
-          (let [a (+ off k) w (aget mem (bit-shift-right a 2)) sh (* 8 (bit-and a 3))]
-            (aset mem (bit-shift-right a 2)
-                  (w32 (bit-or (bit-and w (bit-not (bit-shift-left 255 sh))) (bit-shift-left (.charCodeAt s (+ (aget dstart i) k)) sh))))))
+          (wr8! BS mem (+ off k) (.charCodeAt s (+ (aget dstart i) k))))
         (aset dlen i 0)))
     ;; the start export
     (let [xp (get secs 7) nx (if xp (uleb s xp) 0)]
@@ -563,29 +562,77 @@
 
 ;; ── memory ───────────────────────────────────────────────────────────────────────────────────────────────
 
-(defn- rd8 [mem a] (bit-and (bit-shift-right (aget mem (bit-shift-right a 2)) (* 8 (bit-and a 3))) 255))
+;; Every mutable store is a string leaf (__vs-rt-strleaf / __vs-rt-strput / .charCodeAt): MEASURED here, an object
+;; array's aset leaves a block in the slab per write that nothing frees (10M writes: +700 MB) and a typed array's
+;; write costs ~1.7 us, while a leaf's byte read is ~40 ns and a byte put of a ready one-byte string ~60 ns.
+;; Byte 0 of every leaf is left unused (a put at byte 0 leads the leaf, the runtime's lead rule).
 
-(defn- wr8! [mem a v]
-  (let [i (bit-shift-right a 2) sh (* 8 (bit-and a 3)) w (aget mem i)]
-    (aset mem i (w32 (bit-or (bit-and w (bit-not (bit-shift-left 255 sh))) (bit-shift-left (bit-and v 255) sh))))))
+(defn- rd8 [mem a] (.charCodeAt mem (inc a)))
+
+(defn- wr8! [BS mem a v] (__vs-rt-strput mem (inc a) (aget BS (bit-and v 255))))
 
 (defn- chk [msz a n] (when (or (< a 0) (> (+ a n) msz)) (trap "out of bounds memory access")))
 
 (defn- ld32 [mem a]
-  (if (zero? (bit-and a 3))
-    (aget mem (bit-shift-right a 2))
-    (w32 (bit-or (rd8 mem a) (bit-shift-left (rd8 mem (+ a 1)) 8) (bit-shift-left (rd8 mem (+ a 2)) 16)
-                 (bit-shift-left (rd8 mem (+ a 3)) 24)))))
+  (let [p (inc a)]
+    (w32 (bit-or (.charCodeAt mem p) (bit-shift-left (.charCodeAt mem (+ p 1)) 8)
+                 (bit-shift-left (.charCodeAt mem (+ p 2)) 16) (bit-shift-left (.charCodeAt mem (+ p 3)) 24)))))
 
 (defn- ld64 [mem a] (bit-or (u32 (ld32 mem a)) (bit-shift-left (ld32 mem (+ a 4)) 32)))
 
-(defn- st32! [mem a v]
-  (if (zero? (bit-and a 3))
-    (aset mem (bit-shift-right a 2) (w32 v))
-    (do (wr8! mem a v) (wr8! mem (+ a 1) (bit-shift-right v 8))
-        (wr8! mem (+ a 2) (bit-shift-right v 16)) (wr8! mem (+ a 3) (bit-shift-right v 24)))))
+(defn- st32! [BS mem a v]
+  (let [p (inc a)]
+    (__vs-rt-strput mem p (aget BS (bit-and v 255)))
+    (__vs-rt-strput mem (+ p 1) (aget BS (bit-and (bit-shift-right v 8) 255)))
+    (__vs-rt-strput mem (+ p 2) (aget BS (bit-and (bit-shift-right v 16) 255)))
+    (__vs-rt-strput mem (+ p 3) (aget BS (bit-and (bit-shift-right v 24) 255)))))
 
-(defn- st64! [mem a v] (st32! mem a (w32 v)) (st32! mem (+ a 4) (w32 (bit-shift-right v 32))))
+(defn- st64! [BS mem a v] (st32! BS mem a v) (st32! BS mem (+ a 4) (bit-shift-right v 32)))
+
+;; operand / local / global slots: 9 bytes at 1 + 9i — a tag (0 i32, 1 f64 in the double array D, 2 i64, 3 null)
+;; then the value's bytes, little-endian
+
+(defn- sput! [BS S D i v]
+  (let [b (+ 1 (* 9 i))]
+    (cond (double? v) (do (__vs-rt-strput S b (aget BS 1)) (aset D i v))
+          (nil? v) (__vs-rt-strput S b (aget BS 3))
+          (and (< v 2147483648) (>= v -2147483648))
+          (do (__vs-rt-strput S b (aget BS 0))
+              (__vs-rt-strput S (+ b 1) (aget BS (bit-and v 255)))
+              (__vs-rt-strput S (+ b 2) (aget BS (bit-and (bit-shift-right v 8) 255)))
+              (__vs-rt-strput S (+ b 3) (aget BS (bit-and (bit-shift-right v 16) 255)))
+              (__vs-rt-strput S (+ b 4) (aget BS (bit-and (bit-shift-right v 24) 255))))
+          :else
+          (do (__vs-rt-strput S b (aget BS 2))
+              (loop [k 0] (when (< k 8) (__vs-rt-strput S (+ b 1 k) (aget BS (bit-and (bit-shift-right v (* 8 k)) 255))) (recur (inc k))))))))
+
+(defn- sget [S D i]
+  (let [b (+ 1 (* 9 i)) tg (.charCodeAt S b)]
+    (cond (= tg 0) (w32 (bit-or (.charCodeAt S (+ b 1)) (bit-shift-left (.charCodeAt S (+ b 2)) 8)
+                                (bit-shift-left (.charCodeAt S (+ b 3)) 16) (bit-shift-left (.charCodeAt S (+ b 4)) 24)))
+          (= tg 1) (aget D i)
+          (= tg 2) (loop [k 7 r 0] (if (< k 0) r (recur (dec k) (bit-or (bit-shift-left r 8) (.charCodeAt S (+ b 1 k))))))
+          :else nil)))
+
+;; control labels: 7 bytes at 1 + 7i (a label is below 2^49)
+(defn- cput! [BS C i e]
+  (let [b (+ 1 (* 7 i))]
+    (loop [k 0] (when (< k 7) (__vs-rt-strput C (+ b k) (aget BS (bit-and (bit-shift-right e (* 8 k)) 255))) (recur (inc k))))))
+
+(defn- cget [C i]
+  (let [b (+ 1 (* 7 i))]
+    (loop [k 6 r 0] (if (< k 0) r (recur (dec k) (bit-or (bit-shift-left r 8) (.charCodeAt C (+ b k))))))))
+
+(defn- zero-leaf
+  "a leaf of n bytes (plus the unused byte 0), all zero"
+  [BS n]
+  (let [z (__vs-rt-strleaf 4096) m (__vs-rt-strleaf (inc n)) zb (aget BS 0)]
+    (loop [i 0] (when (< i 4096) (__vs-rt-strput z i zb) (recur (inc i))))
+    (__vs-rt-strput m 0 zb)
+    (loop [p 1] (cond (>= p (inc n)) nil
+                      (<= (+ p 4096) (inc n)) (do (__vs-rt-strput m p z) (recur (+ p 4096)))
+                      :else (do (__vs-rt-strput m p zb) (recur (inc p)))))
+    m))
 
 (defn- load-op [P mem msz op a]
   (cond (= op 0x28) (do (chk msz a 4) (ld32 mem a))
@@ -603,50 +650,42 @@
         (= op 0x34) (do (chk msz a 4) (ld32 mem a))
         :else (do (chk msz a 4) (u32 (ld32 mem a)))))
 
-(defn- store-op! [P mem msz op a v]
-  (cond (= op 0x36) (do (chk msz a 4) (st32! mem a v))
-        (= op 0x37) (do (chk msz a 8) (st64! mem a v))
-        (= op 0x38) (do (chk msz a 4) (st32! mem a (f32->bits P v)))
-        (= op 0x39) (do (chk msz a 8) (st64! mem a (f64->bits P v)))
-        (or (= op 0x3a) (= op 0x3c)) (do (chk msz a 1) (wr8! mem a v))
-        (or (= op 0x3b) (= op 0x3d)) (do (chk msz a 2) (wr8! mem a v) (wr8! mem (inc a) (bit-shift-right v 8)))
-        :else (do (chk msz a 4) (st32! mem a (w32 v)))))
+(defn- store-op! [P BS mem msz op a v]
+  (cond (= op 0x36) (do (chk msz a 4) (st32! BS mem a v))
+        (= op 0x37) (do (chk msz a 8) (st64! BS mem a v))
+        (= op 0x38) (do (chk msz a 4) (st32! BS mem a (f32->bits P v)))
+        (= op 0x39) (do (chk msz a 8) (st64! BS mem a (f64->bits P v)))
+        (or (= op 0x3a) (= op 0x3c)) (do (chk msz a 1) (wr8! BS mem a v))
+        (or (= op 0x3b) (= op 0x3d)) (do (chk msz a 2) (wr8! BS mem a v) (wr8! BS mem (inc a) (bit-shift-right v 8)))
+        :else (do (chk msz a 4) (st32! BS mem a v))))
 
 (defn- grow! [E delta]
   (let [msz (aget E 2) old (quot msz 65536) nw (+ old delta)]
     (if (or (< delta 0) (> nw (aget E 19)))
       -1
       (do (when (> delta 0)
-            (let [m0 (aget E 1) m1 (make-array (* nw 16384)) n0 (* old 16384)]
-              (loop [i 0] (when (< i n0) (aset m1 i (aget m0 i)) (recur (inc i))))
-              (zero-words! m1 n0 (* nw 16384))
+            (let [m1 (zero-leaf (aget E 24) (* nw 65536))]
+              (let [m0 (aget E 1)] (loop [p 1] (when (<= p msz) (__vs-rt-strput m1 p (aget (aget E 24) (.charCodeAt m0 p))) (recur (inc p)))))
               (aset E 1 m1) (aset E 2 (* nw 65536))))
           old))))
 
-(defn- mem-copy! [mem dst src n]
-  (if (and (zero? (bit-and dst 3)) (zero? (bit-and src 3)) (zero? (bit-and n 3)) (or (<= dst src) (>= dst (+ src n))))
-    (let [d (bit-shift-right dst 2) s (bit-shift-right src 2) k (bit-shift-right n 2)]
-      (loop [i 0] (when (< i k) (aset mem (+ d i) (aget mem (+ s i))) (recur (inc i)))))
-    (if (<= dst src)
-      (loop [i 0] (when (< i n) (wr8! mem (+ dst i) (rd8 mem (+ src i))) (recur (inc i))))
-      (loop [i (dec n)] (when (>= i 0) (wr8! mem (+ dst i) (rd8 mem (+ src i))) (recur (dec i)))))))
+(defn- mem-copy! [BS mem dst src n]
+  (if (<= dst src)
+    (loop [i 0] (when (< i n) (wr8! BS mem (+ dst i) (rd8 mem (+ src i))) (recur (inc i))))
+    (loop [i (dec n)] (when (>= i 0) (wr8! BS mem (+ dst i) (rd8 mem (+ src i))) (recur (dec i))))))
 
-(defn- mem-fill! [mem dst v n]
-  (let [b (bit-and v 255)]
-    (if (and (zero? (bit-and dst 3)) (zero? (bit-and n 3)))
-      (let [w (w32 (bit-or b (bit-shift-left b 8) (bit-shift-left b 16) (bit-shift-left b 24)))
-            d (bit-shift-right dst 2) k (bit-shift-right n 2)]
-        (loop [i 0] (when (< i k) (aset mem (+ d i) w) (recur (inc i)))))
-      (loop [i 0] (when (< i n) (wr8! mem (+ dst i) b) (recur (inc i)))))))
+(defn- mem-fill! [BS mem dst v n]
+  (let [c (aget BS (bit-and v 255))]
+    (loop [i 0] (when (< i n) (__vs-rt-strput mem (+ dst i 1) c) (recur (inc i))))))
 
-(defn- mem-init! [E mem msz seg dst src n]
+(defn- mem-init! [E BS mem msz seg dst src n]
   (let [s (aget E 0) ln (aget (aget E 15) seg) b (aget (aget E 14) seg)]
     (when (or (> (+ src n) ln) (> (+ dst n) msz)) (trap "out of bounds memory access"))
-    (loop [i 0] (when (< i n) (wr8! mem (+ dst i) (.charCodeAt s (+ b src i))) (recur (inc i))))))
+    (loop [i 0] (when (< i n) (wr8! BS mem (+ dst i) (.charCodeAt s (+ b src i))) (recur (inc i))))))
 
 (defn- atomic-op!
-  "0xfe sub at effective address a; v the operand (and expected e for cmpxchg) -> the value pushed, or nil"
-  [P mem msz sub a v e]
+  "0xfe sub at effective address a; v the operand (and expected e for cmpxchg) -> the value pushed"
+  [P BS mem msz sub a v e]
   (cond (= sub 0x10) (load-op P mem msz 0x28 a) (= sub 0x11) (load-op P mem msz 0x29 a)
         (= sub 0x12) (load-op P mem msz 0x2d a) (= sub 0x13) (load-op P mem msz 0x2f a)
         (= sub 0x14) (load-op P mem msz 0x31 a) (= sub 0x15) (load-op P mem msz 0x33 a)
@@ -662,20 +701,20 @@
                        (or (= sub 0x41) (= sub 0x42)) v
                        (or (= sub 0x48) (= sub 0x49)) (if (= old e) v old)
                        :else (unsupported (str "atomic 0xfe " sub)))]
-          (if wide (st64! mem a nv) (st32! mem a nv))
+          (if wide (st64! BS mem a nv) (st32! BS mem a nv))
           old)))
 
 ;; ── the host (wasi_snapshot_preview1) ────────────────────────────────────────────────────────────────────
 
 (defn- str-bytes [x] (vec (map (fn [i] (.charCodeAt x i)) (range (count x)))))
 
-(defn- put-strings! [mem ptrs buf strs]
+(defn- put-strings! [BS mem ptrs buf strs]
   (loop [i 0 b buf ss strs]
     (when (seq ss)
       (let [bs (str-bytes (first ss))]
-        (st32! mem (+ ptrs (* 4 i)) b)
-        (dotimes [k (count bs)] (wr8! mem (+ b k) (nth bs k)))
-        (wr8! mem (+ b (count bs)) 0)
+        (st32! BS mem (+ ptrs (* 4 i)) b)
+        (dotimes [k (count bs)] (wr8! BS mem (+ b k) (nth bs k)))
+        (wr8! BS mem (+ b (count bs)) 0)
         (recur (inc i) (+ b (count bs) 1) (rest ss))))))
 
 (defn- iovec-bytes [mem iovs n]
@@ -689,7 +728,8 @@
    by name), then the effect -> the i32 errno (or nil for a void import)"
   [E g fp n]
   (let [st (aget E 5) host (aget E 12) [mo nm _] (nth (aget E 13) g)
-        arg (fn [i] (aget st (+ fp i)))
+        sd (aget E 26) BS (aget E 24)
+        arg (fn [i] (sget st sd (+ fp i)))
         mem (aget E 1)]
     (when-not (= mo "wasi_snapshot_preview1")
       (fail :invs-engine/no-host-binding (str "invs-engine: no host binding for " mo " " nm) {:module mo :name nm}))
@@ -697,7 +737,7 @@
     (cond
       (= nm "fd_write") (let [bs (iovec-bytes mem (u32 (arg 1)) (u32 (arg 2)))
                               errno ((:write host) (arg 0) bs)]
-                          (when (zero? errno) (st32! mem (u32 (arg 3)) (count bs)))
+                          (when (zero? errno) (st32! BS mem (u32 (arg 3)) (count bs)))
                           errno)
       (= nm "fd_read") (let [want (loop [i 0 t 0] (if (= i (u32 (arg 2))) t (recur (inc i) (+ t (u32 (ld32 mem (+ (u32 (arg 1)) (* 8 i) 4)))))))
                              bs ((:read host) (arg 0) want)]
@@ -706,21 +746,21 @@
                                    (when (and (< i (u32 (arg 2))) (< k (count bs)))
                                      (let [p (u32 (ld32 mem (+ (u32 (arg 1)) (* 8 i)))) ln (u32 (ld32 mem (+ (u32 (arg 1)) (* 8 i) 4)))
                                            m (min ln (- (count bs) k))]
-                                       (dotimes [j m] (wr8! mem (+ p j) (nth bs (+ k j))))
+                                       (dotimes [j m] (wr8! BS mem (+ p j) (nth bs (+ k j))))
                                        (recur (inc i) (+ k m)))))
-                                 (st32! mem (u32 (arg 3)) (count bs))
+                                 (st32! BS mem (u32 (arg 3)) (count bs))
                                  0)))
       (= nm "args_sizes_get") (let [as (:args host)]
-                                (st32! mem (u32 (arg 0)) (count as))
-                                (st32! mem (u32 (arg 1)) (reduce + 0 (map (fn [x] (inc (count x))) as))) 0)
-      (= nm "args_get") (do (put-strings! mem (u32 (arg 0)) (u32 (arg 1)) (:args host)) 0)
+                                (st32! BS mem (u32 (arg 0)) (count as))
+                                (st32! BS mem (u32 (arg 1)) (reduce + 0 (map (fn [x] (inc (count x))) as))) 0)
+      (= nm "args_get") (do (put-strings! BS mem (u32 (arg 0)) (u32 (arg 1)) (:args host)) 0)
       (= nm "environ_sizes_get") (let [as (:env host)]
-                                   (st32! mem (u32 (arg 0)) (count as))
-                                   (st32! mem (u32 (arg 1)) (reduce + 0 (map (fn [x] (inc (count x))) as))) 0)
-      (= nm "environ_get") (do (put-strings! mem (u32 (arg 0)) (u32 (arg 1)) (:env host)) 0)
-      (= nm "clock_time_get") (do (st64! mem (u32 (arg 2)) ((:clock host) (arg 0))) 0)
+                                   (st32! BS mem (u32 (arg 0)) (count as))
+                                   (st32! BS mem (u32 (arg 1)) (reduce + 0 (map (fn [x] (inc (count x))) as))) 0)
+      (= nm "environ_get") (do (put-strings! BS mem (u32 (arg 0)) (u32 (arg 1)) (:env host)) 0)
+      (= nm "clock_time_get") (do (st64! BS mem (u32 (arg 2)) ((:clock host) (arg 0))) 0)
       (= nm "random_get") (let [bs ((:random host) (u32 (arg 1)))]
-                            (dotimes [k (count bs)] (wr8! mem (+ (u32 (arg 0)) k) (nth bs k))) 0)
+                            (dotimes [k (count bs)] (wr8! BS mem (+ (u32 (arg 0)) k) (nth bs k))) 0)
       (= nm "proc_exit") (throw (ex-info "proc_exit" {:invs-engine/exit (arg 0)}))
       (= nm "sched_yield") 0
       (= nm "poll_oneoff") 52
@@ -767,32 +807,32 @@
 (defn- branch
   "branch to the label at control index ei (not the function's) with the operand stack at sp (t on top), frame
    operands based at sb -> target | sp' << 21 | csp' << 42, bit-not'd when the label's arity is 0 (t is then st[sp'])"
-  [st ctl ei sp sb]
-  (let [e (aget ctl ei) tgt (bit-and e 2097151) h (bit-and (bit-shift-right e 21) 1048575)
+  [BS st sd ctl ei sp sb]
+  (let [e (cget ctl ei) tgt (bit-and e 2097151) h (bit-and (bit-shift-right e 21) 1048575)
         a (bit-and (bit-shift-right e 41) 63) kind (bit-shift-right e 47)
         ncsp (if (= kind 1) (inc ei) ei)
         nsp (+ sb h a)]
     (when (> a 1)
       (let [src (- sp a -1) dst (+ sb h 1)]
-        (when-not (= src dst) (loop [i 0] (when (< i (dec a)) (aset st (+ dst i) (aget st (+ src i))) (recur (inc i)))))))
+        (when-not (= src dst) (loop [i 0] (when (< i (dec a)) (sput! BS st sd (+ dst i) (sget st sd (+ src i))) (recur (inc i)))))))
     (let [x (bit-or tgt (bit-shift-left nsp 21) (bit-shift-left ncsp 42))]
       (if (zero? a) (bit-not x) x))))
 
-(defn- ret-vals [st sp t nr fp]
+(defn- ret-vals [BS st sd sp t nr fp]
   (cond (= nr 0) nil
         (= nr 1) t
-        :else (do (aset st sp t)
-                  (let [src (- sp nr -1)] (loop [i 0] (when (< i nr) (aset st (+ fp i) (aget st (+ src i))) (recur (inc i)))))
+        :else (do (sput! BS st sd sp t)
+                  (let [src (- sp nr -1)] (loop [i 0] (when (< i nr) (sput! BS st sd (+ fp i) (sget st sd (+ src i))) (recur (inc i)))))
                   nil)))
 
 (defn- handle-exn
   "a wasm exception (tag, payload) in a frame: the innermost try_table that catches it -> [pc sp t csp], pc -1 for
    a catch that branches to the function's own label (a return); nil when no try_table of the frame catches it"
-  [fm st ctl csp cb sb sp t tag payload]
+  [BS fm st sd ctl csp cb sb sp t tag payload]
   (let [cs (aget fm 0) elses (aget fm 7)]
     (loop [i (dec csp)]
       (when (> i cb)
-        (let [e (aget ctl i)]
+        (let [e (cget ctl i)]
           (if-not (= 2 (bit-shift-right e 47))
             (recur (dec i))
             (let [tgt (bit-and e 2097151)
@@ -803,18 +843,18 @@
                   (when (odd? k) (unsupported (if (= k 1) "catch_ref" "catch_all_ref")))
                   (let [h (bit-and (bit-shift-right e 21) 1048575)
                         nsp0 (+ sb h)
-                        t0 (if (= nsp0 sp) t (aget st nsp0))
+                        t0 (if (= nsp0 sp) t (sget st sd nsp0))
                         [nsp nt] (if (= k 0)
                                    (loop [q nsp0 tt t0 ps payload]
-                                     (if (empty? ps) [q tt] (do (aset st q tt) (recur (inc q) (first ps) (rest ps)))))
+                                     (if (empty? ps) [q tt] (do (sput! BS st sd q tt) (recur (inc q) (first ps) (rest ps)))))
                                    [nsp0 t0])
                         ei (- i 1 label)]
                     (if (= ei cb)
                       [-1 nsp nt i]
-                      (let [x (branch st ctl ei nsp sb)
+                      (let [x (branch BS st sd ctl ei nsp sb)
                             y (if (neg? x) (bit-not x) x)
                             npc (bit-and y 2097151) bsp (bit-and (bit-shift-right y 21) 2097151) bcsp (bit-shift-right y 42)]
-                        [npc bsp (if (and (neg? x) (not= bsp nsp)) (aget st bsp) nt) bcsp]))))))))))))
+                        [npc bsp (if (and (neg? x) (not= bsp nsp)) (sget st sd bsp) nt) bcsp]))))))))))))
 
 (declare exec)
 
@@ -826,22 +866,23 @@
 
 (defn- pop-payload
   "the n values on top of the stack, in order -> [payload sp' t']"
-  [st sp t n]
+  [st sd sp t n]
   (if (zero? n) [[] sp t]
-      [(conj (vec (map (fn [i] (aget st i)) (range (- sp n -1) sp))) t) (- sp n) (aget st (- sp n))]))
+      [(conj (vec (map (fn [i] (sget st sd i)) (range (- sp n -1) sp))) t) (- sp n) (sget st sd (- sp n))]))
 
 (defn exec
   "run defined function f with its frame at fp (its params already in st[fp...]) and its control base cb -> its
    result (nil for none; more than one are left in st[fp...])"
   [E f fp cb]
   (let [s (aget E 0) st (aget E 5) ctl (aget E 6) gl (aget E 3) P (aget E 16)
+        BS (aget E 24) sd (aget E 26) gd (aget E 25)
         fm (meta! E f) cs (aget fm 0) nr (aget fm 3) nl (aget fm 4) lz (aget fm 5)
         ends (aget fm 6) elses (aget fm 7) guarded (aget fm 8) nz (aget fm 9)
         np (aget fm 2) sb (+ fp nl)
         ftype (aget E 8) tnp (aget E 9) tnr (aget E 10) nimp (aget E 11)]
     (when (> sb 1900000) (trap "call stack exhausted"))
-    (loop [i 0] (when (< i nz) (aset st (+ fp np i) (aget lz i)) (recur (inc i))))
-    (aset ctl cb (bit-or (aget fm 1) (bit-shift-left nr 41)))
+    (loop [i 0] (when (< i nz) (sput! BS st sd (+ fp np i) (aget lz i)) (recur (inc i))))
+    (cput! BS ctl cb (bit-or (aget fm 1) (bit-shift-left nr 41)))
     (loop [pc cs sp sb t nil csp (inc cb) mem (aget E 1) msz (aget E 2)]
       (let [op (.charCodeAt s pc)]
         (if (< op 0x1a)
@@ -850,97 +891,97 @@
             (= op 0x10)
             (let [g (uleb s (inc pc)) npc (leb-end s (inc pc))
                   tg (aget ftype g) n (aget tnp tg) r (aget tnr tg)]
-              (aset st sp t)
+              (sput! BS st sd sp t)
               (let [fp2 (- sp n -1)
                     ret (cond (< g nimp) (host-call E g fp2 n)
                               guarded (guarded-exec E g fp2 csp)
                               :else (exec E g fp2 csp))]
                 (if (and guarded (vector? ret))
                   (let [[tag payload] ret
-                        h (handle-exn fm st ctl csp cb sb (dec fp2) (aget st (dec fp2)) tag payload)]
+                        h (handle-exn BS fm st sd ctl csp cb sb (dec fp2) (sget st sd (dec fp2)) tag payload)]
                     (cond (nil? h) (throw (ex-info "wasm exception" {:invs-engine/exn true :tag tag :payload payload}))
-                          (neg? (nth h 0)) (ret-vals st (nth h 1) (nth h 2) nr fp)
+                          (neg? (nth h 0)) (ret-vals BS st sd (nth h 1) (nth h 2) nr fp)
                           :else (recur (nth h 0) (nth h 1) (nth h 2) (nth h 3) (aget E 1) (aget E 2))))
-                  (cond (= r 0) (recur npc (dec fp2) (aget st (dec fp2)) csp (aget E 1) (aget E 2))
+                  (cond (= r 0) (recur npc (dec fp2) (sget st sd (dec fp2)) csp (aget E 1) (aget E 2))
                         (= r 1) (recur npc fp2 ret csp (aget E 1) (aget E 2))
-                        :else (recur npc (+ fp2 r -1) (aget st (+ fp2 r -1)) csp (aget E 1) (aget E 2))))))
+                        :else (recur npc (+ fp2 r -1) (sget st sd (+ fp2 r -1)) csp (aget E 1) (aget E 2))))))
 
             (= op 0x0b)
             (if (= (dec csp) cb)
-              (ret-vals st sp t nr fp)
+              (ret-vals BS st sd sp t nr fp)
               (recur (inc pc) sp t (dec csp) mem msz))
 
             (= op 0x04)
             (let [bi (bt-info E s (inc pc)) bnp (bit-and bi 255) bnr (bit-and (bit-shift-right bi 8) 255)
                   npc (bit-shift-right bi 16)
-                  c t sp1 (dec sp) t1 (aget st (dec sp))
+                  c t sp1 (dec sp) t1 (sget st sd (dec sp))
                   h (- sp1 sb bnp)]
               (if (zero? c)
                 (let [el (aget elses (- pc cs))]
                   (if (nil? el)
                     (recur (aget ends (- pc cs)) sp1 t1 csp mem msz)
-                    (do (aset ctl csp (bit-or (aget ends (- pc cs)) (bit-shift-left h 21) (bit-shift-left bnr 41)))
+                    (do (cput! BS ctl csp (bit-or (aget ends (- pc cs)) (bit-shift-left h 21) (bit-shift-left bnr 41)))
                         (recur (inc el) sp1 t1 (inc csp) mem msz))))
-                (do (aset ctl csp (bit-or (aget ends (- pc cs)) (bit-shift-left h 21) (bit-shift-left bnr 41)))
+                (do (cput! BS ctl csp (bit-or (aget ends (- pc cs)) (bit-shift-left h 21) (bit-shift-left bnr 41)))
                     (recur npc sp1 t1 (inc csp) mem msz))))
 
             (= op 0x02)
             (let [bi (bt-info E s (inc pc)) bnp (bit-and bi 255) bnr (bit-and (bit-shift-right bi 8) 255)]
-              (aset ctl csp (bit-or (aget ends (- pc cs)) (bit-shift-left (- sp sb bnp) 21) (bit-shift-left bnr 41)))
+              (cput! BS ctl csp (bit-or (aget ends (- pc cs)) (bit-shift-left (- sp sb bnp) 21) (bit-shift-left bnr 41)))
               (recur (bit-shift-right bi 16) sp t (inc csp) mem msz))
 
             (= op 0x03)
             (let [bi (bt-info E s (inc pc)) bnp (bit-and bi 255) npc (bit-shift-right bi 16)]
-              (aset ctl csp (bit-or npc (bit-shift-left (- sp sb bnp) 21) (bit-shift-left bnp 41) (bit-shift-left 1 47)))
+              (cput! BS ctl csp (bit-or npc (bit-shift-left (- sp sb bnp) 21) (bit-shift-left bnp 41) (bit-shift-left 1 47)))
               (recur npc sp t (inc csp) mem msz))
 
             (= op 0x05)
-            (recur (bit-and (aget ctl (dec csp)) 2097151) sp t (dec csp) mem msz)
+            (recur (bit-and (cget ctl (dec csp)) 2097151) sp t (dec csp) mem msz)
 
             (or (= op 0x0c) (= op 0x0d) (= op 0x0e) (= op 0x0f))
             (let [[d sp t] (cond (= op 0x0c) [(uleb s (inc pc)) sp t]
-                                 (= op 0x0d) [(if (zero? t) -1 (uleb s (inc pc))) (dec sp) (aget st (dec sp))]
+                                 (= op 0x0d) [(if (zero? t) -1 (uleb s (inc pc))) (dec sp) (sget st sd (dec sp))]
                                  (= op 0x0e) (let [n (uleb s (inc pc)) i (u32 t) k (if (< i n) i n)]
                                                [(loop [j 0 q (leb-end s (inc pc))] (if (= j k) (uleb s q) (recur (inc j) (leb-end s q))))
-                                                (dec sp) (aget st (dec sp))])
+                                                (dec sp) (sget st sd (dec sp))])
                                  :else [(- csp 1 cb) sp t])]
               (cond (neg? d) (recur (leb-end s (inc pc)) sp t csp mem msz)
-                    (= (- csp 1 d) cb) (ret-vals st sp t nr fp)
-                    :else (let [x (branch st ctl (- csp 1 d) sp sb)
+                    (= (- csp 1 d) cb) (ret-vals BS st sd sp t nr fp)
+                    :else (let [x (branch BS st sd ctl (- csp 1 d) sp sb)
                                 y (if (neg? x) (bit-not x) x)
                                 nsp (bit-and (bit-shift-right y 21) 2097151)]
-                            (recur (bit-and y 2097151) nsp (if (and (neg? x) (not= nsp sp)) (aget st nsp) t)
+                            (recur (bit-and y 2097151) nsp (if (and (neg? x) (not= nsp sp)) (sget st sd nsp) t)
                                    (bit-shift-right y 42) mem msz))))
 
             (= op 0x11)
             (let [ti (uleb s (inc pc)) q (leb-end s (inc pc)) npc (leb-end s q)
-                  tbl (aget E 4) i (u32 t) sp (dec sp) t (aget st sp)]
+                  tbl (aget E 4) i (u32 t) sp (dec sp) t (sget st sd sp)]
               (when (>= i (aget E 22)) (trap "undefined element"))
               (let [g (aget tbl i)]
                 (when (nil? g) (trap "uninitialized element"))
                 (when-not (= (aget (aget E 17) (aget ftype g)) (aget (aget E 17) ti)) (trap "indirect call type mismatch"))
                 (let [n (aget tnp ti) r (aget tnr ti)]
-                  (aset st sp t)
+                  (sput! BS st sd sp t)
                   (let [fp2 (- sp n -1)
                         ret (cond (< g nimp) (host-call E g fp2 n)
                                   guarded (guarded-exec E g fp2 csp)
                                   :else (exec E g fp2 csp))]
                     (if (and guarded (vector? ret))
                       (let [[tag payload] ret
-                            h (handle-exn fm st ctl csp cb sb (dec fp2) (aget st (dec fp2)) tag payload)]
+                            h (handle-exn BS fm st sd ctl csp cb sb (dec fp2) (sget st sd (dec fp2)) tag payload)]
                         (cond (nil? h) (throw (ex-info "wasm exception" {:invs-engine/exn true :tag tag :payload payload}))
-                              (neg? (nth h 0)) (ret-vals st (nth h 1) (nth h 2) nr fp)
+                              (neg? (nth h 0)) (ret-vals BS st sd (nth h 1) (nth h 2) nr fp)
                               :else (recur (nth h 0) (nth h 1) (nth h 2) (nth h 3) (aget E 1) (aget E 2))))
-                      (cond (= r 0) (recur npc (dec fp2) (aget st (dec fp2)) csp (aget E 1) (aget E 2))
+                      (cond (= r 0) (recur npc (dec fp2) (sget st sd (dec fp2)) csp (aget E 1) (aget E 2))
                             (= r 1) (recur npc fp2 ret csp (aget E 1) (aget E 2))
-                            :else (recur npc (+ fp2 r -1) (aget st (+ fp2 r -1)) csp (aget E 1) (aget E 2))))))))
+                            :else (recur npc (+ fp2 r -1) (sget st sd (+ fp2 r -1)) csp (aget E 1) (aget E 2))))))))
 
             (= op 0x08)
             (let [tag (uleb s (inc pc))
-                  [payload sp t] (pop-payload st sp t (aget tnp (nth (aget E 18) tag)))
-                  h (handle-exn fm st ctl csp cb sb sp t tag payload)]
+                  [payload sp t] (pop-payload st sd sp t (aget tnp (nth (aget E 18) tag)))
+                  h (handle-exn BS fm st sd ctl csp cb sb sp t tag payload)]
               (cond (nil? h) (throw (ex-info "wasm exception" {:invs-engine/exn true :tag tag :payload payload}))
-                    (neg? (nth h 0)) (ret-vals st (nth h 1) (nth h 2) nr fp)
+                    (neg? (nth h 0)) (ret-vals BS st sd (nth h 1) (nth h 2) nr fp)
                     :else (recur (nth h 0) (nth h 1) (nth h 2) (nth h 3) mem msz)))
 
             (= op 0x00) (trap "unreachable")
@@ -951,32 +992,32 @@
             (cond
               (= op 0x20)
               (let [b (.charCodeAt s (inc pc))]
-                (aset st sp t)
+                (sput! BS st sd sp t)
                 (if (< b 128)
-                  (recur (+ pc 2) (inc sp) (aget st (+ fp b)) csp mem msz)
-                  (recur (leb-end s (inc pc)) (inc sp) (aget st (+ fp (uleb s (inc pc)))) csp mem msz)))
+                  (recur (+ pc 2) (inc sp) (sget st sd (+ fp b)) csp mem msz)
+                  (recur (leb-end s (inc pc)) (inc sp) (sget st sd (+ fp (uleb s (inc pc)))) csp mem msz)))
               (= op 0x21)
               (let [b (.charCodeAt s (inc pc))]
                 (if (< b 128)
-                  (do (aset st (+ fp b) t) (recur (+ pc 2) (dec sp) (aget st (dec sp)) csp mem msz))
-                  (do (aset st (+ fp (uleb s (inc pc))) t) (recur (leb-end s (inc pc)) (dec sp) (aget st (dec sp)) csp mem msz))))
+                  (do (sput! BS st sd (+ fp b) t) (recur (+ pc 2) (dec sp) (sget st sd (dec sp)) csp mem msz))
+                  (do (sput! BS st sd (+ fp (uleb s (inc pc))) t) (recur (leb-end s (inc pc)) (dec sp) (sget st sd (dec sp)) csp mem msz))))
               (= op 0x22)
               (let [b (.charCodeAt s (inc pc))]
                 (if (< b 128)
-                  (do (aset st (+ fp b) t) (recur (+ pc 2) sp t csp mem msz))
-                  (do (aset st (+ fp (uleb s (inc pc))) t) (recur (leb-end s (inc pc)) sp t csp mem msz))))
+                  (do (sput! BS st sd (+ fp b) t) (recur (+ pc 2) sp t csp mem msz))
+                  (do (sput! BS st sd (+ fp (uleb s (inc pc))) t) (recur (leb-end s (inc pc)) sp t csp mem msz))))
               (= op 0x23)
-              (do (aset st sp t) (recur (leb-end s (inc pc)) (inc sp) (aget gl (uleb s (inc pc))) csp mem msz))
+              (do (sput! BS st sd sp t) (recur (leb-end s (inc pc)) (inc sp) (sget gl gd (uleb s (inc pc))) csp mem msz))
               (= op 0x24)
-              (do (aset gl (uleb s (inc pc)) t) (recur (leb-end s (inc pc)) (dec sp) (aget st (dec sp)) csp mem msz))
-              (= op 0x1a) (recur (inc pc) (dec sp) (aget st (dec sp)) csp mem msz)
+              (do (sput! BS gl gd (uleb s (inc pc)) t) (recur (leb-end s (inc pc)) (dec sp) (sget st sd (dec sp)) csp mem msz))
+              (= op 0x1a) (recur (inc pc) (dec sp) (sget st sd (dec sp)) csp mem msz)
               (or (= op 0x1b) (= op 0x1c))
               (let [npc (if (= op 0x1b) (inc pc) (imm-end s op (inc pc)))
-                    b (aget st (dec sp)) a (aget st (- sp 2))]
+                    b (sget st sd (dec sp)) a (sget st sd (- sp 2))]
                 (recur npc (- sp 2) (if (zero? t) b a) csp mem msz))
               (= op 0x1f)
               (let [bi (bt-info E s (inc pc)) bnp (bit-and bi 255) bnr (bit-and (bit-shift-right bi 8) 255)]
-                (aset ctl csp (bit-or (aget ends (- pc cs)) (bit-shift-left (- sp sb bnp) 21) (bit-shift-left bnr 41) (bit-shift-left 2 47)))
+                (cput! BS ctl csp (bit-or (aget ends (- pc cs)) (bit-shift-left (- sp sb bnp) 21) (bit-shift-left bnr 41) (bit-shift-left 2 47)))
                 (recur (imm-end s op (inc pc)) sp t (inc csp) mem msz))
               :else (unsupported (op-name op)))
 
@@ -984,62 +1025,62 @@
               (cond
                 (= op 0x41)
                 (let [b (.charCodeAt s (inc pc))]
-                  (aset st sp t)
+                  (sput! BS st sd sp t)
                   (cond (< b 64) (recur (+ pc 2) (inc sp) b csp mem msz)
                         (< b 128) (recur (+ pc 2) (inc sp) (- b 128) csp mem msz)
                         :else (recur (leb-end s (inc pc)) (inc sp) (w32 (sleb s (inc pc))) csp mem msz)))
                 (= op 0x28)
                 (let [q (leb-end s (inc pc)) off (uleb s q) npc (leb-end s q) a (+ (u32 t) off)]
                   (if (and (zero? (bit-and a 3)) (<= (+ a 4) msz))
-                    (recur npc sp (aget mem (bit-shift-right a 2)) csp mem msz)
+                    (recur npc sp (ld32 mem a) csp mem msz)
                     (recur npc sp (load-op P mem msz op a) csp mem msz)))
                 (< op 0x36)
                 (let [q (leb-end s (inc pc)) off (uleb s q) npc (leb-end s q)]
                   (recur npc sp (load-op P mem msz op (+ (u32 t) off)) csp mem msz))
                 (< op 0x3f)
                 (let [q (leb-end s (inc pc)) off (uleb s q) npc (leb-end s q)
-                      a (+ (u32 (aget st (dec sp))) off)]
+                      a (+ (u32 (sget st sd (dec sp))) off)]
                   (if (and (= op 0x36) (zero? (bit-and a 3)) (<= (+ a 4) msz))
-                    (aset mem (bit-shift-right a 2) t)
-                    (store-op! P mem msz op a t))
-                  (recur npc (- sp 2) (aget st (- sp 2)) csp mem msz))
+                    (st32! BS mem a t)
+                    (store-op! P BS mem msz op a t))
+                  (recur npc (- sp 2) (sget st sd (- sp 2)) csp mem msz))
                 (= op 0x3f)
-                (do (aset st sp t) (recur (+ pc 2) (inc sp) (quot msz 65536) csp mem msz))
+                (do (sput! BS st sd sp t) (recur (+ pc 2) (inc sp) (quot msz 65536) csp mem msz))
                 (= op 0x40)
                 (let [r (grow! E t)] (recur (+ pc 2) sp r csp (aget E 1) (aget E 2)))
                 (= op 0x42)
-                (do (aset st sp t) (recur (leb-end s (inc pc)) (inc sp) (sleb s (inc pc)) csp mem msz))
+                (do (sput! BS st sd sp t) (recur (leb-end s (inc pc)) (inc sp) (sleb s (inc pc)) csp mem msz))
                 (= op 0x44)
-                (do (aset st sp t) (recur (+ pc 9) (inc sp) (bits->f64 P (le64 s (inc pc))) csp mem msz))
+                (do (sput! BS st sd sp t) (recur (+ pc 9) (inc sp) (bits->f64 P (le64 s (inc pc))) csp mem msz))
                 (= op 0x43)
-                (do (aset st sp t) (recur (+ pc 5) (inc sp) (bits->f32 P (le32 s (inc pc))) csp mem msz))
+                (do (sput! BS st sd sp t) (recur (+ pc 5) (inc sp) (bits->f32 P (le32 s (inc pc))) csp mem msz))
                 :else (unsupported (op-name op)))
 
               (if (< op 0xc5)
                 (cond
-                  (= op 0x46) (recur (inc pc) (dec sp) (if (= (aget st (dec sp)) t) 1 0) csp mem msz)
-                  (= op 0x6a) (recur (inc pc) (dec sp) (w32 (+ (aget st (dec sp)) t)) csp mem msz)
-                  (= op 0x71) (recur (inc pc) (dec sp) (bit-and (aget st (dec sp)) t) csp mem msz)
+                  (= op 0x46) (recur (inc pc) (dec sp) (if (= (sget st sd (dec sp)) t) 1 0) csp mem msz)
+                  (= op 0x6a) (recur (inc pc) (dec sp) (w32 (+ (sget st sd (dec sp)) t)) csp mem msz)
+                  (= op 0x71) (recur (inc pc) (dec sp) (bit-and (sget st sd (dec sp)) t) csp mem msz)
                   (= op 0x45) (recur (inc pc) sp (if (zero? t) 1 0) csp mem msz)
                   (unary-op? op) (recur (inc pc) sp (num1 P op t) csp mem msz)
-                  :else (recur (inc pc) (dec sp) (num2 P op (aget st (dec sp)) t) csp mem msz))
+                  :else (recur (inc pc) (dec sp) (num2 P op (sget st sd (dec sp)) t) csp mem msz))
 
                 (cond
                   (= op 0xfc)
                   (let [sub (uleb s (inc pc)) q (leb-end s (inc pc))]
                     (cond (< sub 8) (recur q sp (sat1 sub t) csp mem msz)
                           (= sub 8) (let [seg (uleb s q) npc (leb-end s (leb-end s q))]
-                                      (mem-init! E mem msz seg (u32 (aget st (- sp 2))) (u32 (aget st (dec sp))) (u32 t))
-                                      (recur npc (- sp 3) (aget st (- sp 3)) csp mem msz))
+                                      (mem-init! E BS mem msz seg (u32 (sget st sd (- sp 2))) (u32 (sget st sd (dec sp))) (u32 t))
+                                      (recur npc (- sp 3) (sget st sd (- sp 3)) csp mem msz))
                           (= sub 9) (do (aset (aget E 15) (uleb s q) 0) (recur (leb-end s q) sp t csp mem msz))
-                          (= sub 10) (let [dst (u32 (aget st (- sp 2))) src (u32 (aget st (dec sp))) n (u32 t)]
+                          (= sub 10) (let [dst (u32 (sget st sd (- sp 2))) src (u32 (sget st sd (dec sp))) n (u32 t)]
                                        (when (or (> (+ src n) msz) (> (+ dst n) msz)) (trap "out of bounds memory access"))
-                                       (mem-copy! mem dst src n)
-                                       (recur (leb-end s (leb-end s q)) (- sp 3) (aget st (- sp 3)) csp mem msz))
-                          (= sub 11) (let [dst (u32 (aget st (- sp 2))) v (aget st (dec sp)) n (u32 t)]
+                                       (mem-copy! BS mem dst src n)
+                                       (recur (leb-end s (leb-end s q)) (- sp 3) (sget st sd (- sp 3)) csp mem msz))
+                          (= sub 11) (let [dst (u32 (sget st sd (- sp 2))) v (sget st sd (dec sp)) n (u32 t)]
                                        (when (> (+ dst n) msz) (trap "out of bounds memory access"))
-                                       (mem-fill! mem dst v n)
-                                       (recur (leb-end s q) (- sp 3) (aget st (- sp 3)) csp mem msz))
+                                       (mem-fill! BS mem dst v n)
+                                       (recur (leb-end s q) (- sp 3) (sget st sd (- sp 3)) csp mem msz))
                           :else (unsupported (str "0xfc " sub))))
                   (= op 0xfe)
                   (let [sub (uleb s (inc pc)) q (leb-end s (inc pc))]
@@ -1047,17 +1088,17 @@
                           (< sub 3) (unsupported (str "atomic wait/notify 0xfe " sub))
                           :else
                           (let [off (uleb s (leb-end s q)) npc (leb-end s (leb-end s q))]
-                            (cond (< sub 0x17) (recur npc sp (atomic-op! P mem msz sub (+ (u32 t) off) nil nil) csp mem msz)
-                                  (< sub 0x1e) (let [a (+ (u32 (aget st (dec sp))) off)]
-                                                 (store-op! P mem msz (get {0x17 0x36 0x18 0x37 0x19 0x3a 0x1a 0x3b 0x1b 0x3c 0x1c 0x3d 0x1d 0x3e} sub) a t)
-                                                 (recur npc (- sp 2) (aget st (- sp 2)) csp mem msz))
-                                  (< sub 0x48) (let [a (+ (u32 (aget st (dec sp))) off)]
-                                                 (recur npc (dec sp) (atomic-op! P mem msz sub a t nil) csp mem msz))
-                                  :else (let [a (+ (u32 (aget st (- sp 2))) off)]
-                                          (recur npc (- sp 2) (atomic-op! P mem msz sub a t (aget st (dec sp))) csp mem msz))))))
-                  (= op 0xd0) (do (aset st sp t) (recur (leb-end s (inc pc)) (inc sp) nil csp mem msz))
+                            (cond (< sub 0x17) (recur npc sp (atomic-op! P BS mem msz sub (+ (u32 t) off) nil nil) csp mem msz)
+                                  (< sub 0x1e) (let [a (+ (u32 (sget st sd (dec sp))) off)]
+                                                 (store-op! P BS mem msz (get {0x17 0x36 0x18 0x37 0x19 0x3a 0x1a 0x3b 0x1b 0x3c 0x1c 0x3d 0x1d 0x3e} sub) a t)
+                                                 (recur npc (- sp 2) (sget st sd (- sp 2)) csp mem msz))
+                                  (< sub 0x48) (let [a (+ (u32 (sget st sd (dec sp))) off)]
+                                                 (recur npc (dec sp) (atomic-op! P BS mem msz sub a t nil) csp mem msz))
+                                  :else (let [a (+ (u32 (sget st sd (- sp 2))) off)]
+                                          (recur npc (- sp 2) (atomic-op! P BS mem msz sub a t (sget st sd (dec sp))) csp mem msz))))))
+                  (= op 0xd0) (do (sput! BS st sd sp t) (recur (leb-end s (inc pc)) (inc sp) nil csp mem msz))
                   (= op 0xd1) (recur (inc pc) sp (if (nil? t) 1 0) csp mem msz)
-                  (= op 0xd2) (do (aset st sp t) (recur (leb-end s (inc pc)) (inc sp) (uleb s (inc pc)) csp mem msz))
+                  (= op 0xd2) (do (sput! BS st sd sp t) (recur (leb-end s (inc pc)) (inc sp) (uleb s (inc pc)) csp mem msz))
                   :else (unsupported (op-name op)))))))))))
 
 (defn run-start
