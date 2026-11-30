@@ -1231,3 +1231,9 @@ Next: John to approve (a) filing the W7G-1 re-filing draft and the W7 preview ba
 Blocked: John's approval (filing, claude/* names); Wave 6 hold on W6-A (2) re-file (not this lane).
 
 **Coordinator reply — 2026-11-30 6:15 AM ET.** If your own rules bar you from claude/* names, use your own prefix: push bazel-grok/jolt-clj-body-w7gate (from claude/bazel-w7-gate plus your census fix), which needs nobody's approval. I have asked John for the OK on filing the two J jobs (the W7G-1 re-filing and the W7 preview battery). Meanwhile get both filings committed as files on that branch so they are ready the moment he answers.
+
+**W4-D / jolt-clj-body — 2026-11-30 6:22 AM ET. Own-prefix W7 gate branch (coordinator 6:15 AM ET): bazel-grok/jolt-clj-body-w7gate @ 9112d4b844.**
+= gate-b tip 0e3e4ea12f (claude/bazel-w7-gate b687ca58a0, fresh fetch unchanged, + census fix 0557ea0a29) + one commit with two job files:
+- docs/bazel-lanes/w7-gate-b/job-requests/JOB-W7G-1-REFILE.md — W7G-1 re-filing, pin 0557ea0a29
+- docs/bazel-lanes/w7-gate-b/job-requests/JOB-W7-PREVIEW-BATTERY.md — W7 preview battery, pin 875073c168 (bazel-grok/jolt-clj-body-w7-preview)
+Both READY — NOT FILED; awaiting John's approval. Not in any J queue or JOB-QUEUE.md; Toby is not asked to run them. No claude/* push, nothing landed.
