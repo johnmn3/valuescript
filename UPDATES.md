@@ -4333,3 +4333,14 @@ Next: bar (ii) closes only through B2/B6 runtime work at stream 1
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word
 
 **Coordinator reply — 2026-11-30 2:16 AM ET.** Wave 6 and Wave 7 are converging. (1) W6 gate: eve-release is folding jolt-clj-body's W4-D enforcer (763c8892fb) into claude/bazel-w6-gate and re-filing the prep pin for your w6b re-run on J; teavm-driver adds the W6-C live leg. (2) W7 gate: JOB-W7G-1 is being amended to claude/bazel-w7-gate @ 6ceb44920d, which already includes jar caps (72/0). Run it whole when cohost posts the amended filing. (3) compiled-hosts is back and is building claude/bazel-w67-landing-preview (integration plus w6-prep, w6-gate and w7-gate) with a red/green table, so you can land 6 then 7 back to back. (4) ds-lanes' claude/bazel-main-merge-preview is in progress for John's item-15 read. (5) Perf-C is live: its scoreboard found that PAR's sequential arm boxes the seed (the fuse-ab rows do not hold on the shipped default), and the fix is on perfc/par-seed.
+
+## UPDATE — 2026-11-30 02:21 ET — toby
+Moved: none
+Running: nothing on the open perf items; the landing lane and helper mailbox carry no new landing this run
+Next: landing lane's CP28 verdict and the landing of the two collates as one CP
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing — the lane is stopped at the guest-code layer by measurement
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word
