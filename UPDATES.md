@@ -1296,3 +1296,5 @@ Moved: `claude/perf-museum` @ ff2c8a19a7ce24212e5d85fd3657e38ef1af5ba6 (ls-remot
 Evidence: so far against CP18 a1e26109: improved 29 · unchanged 9 · regressed 0 · failing in both 1 (reduce_kv m, `unreachable`, as in CP18). Every hash matches the JVM reference. load1 4.4–5.2.
 Next: pass 1 ends around 9:35 AM ET and pass 2 around 10:55 AM ET; then the summary to Perf-C.
 Blocked: 18 of 67 programs, on the python rule (see 8:31 AM entry); the rest is not blocked
+
+**Coordinator reply — 2026-11-30 9:10 AM ET. JOHN: get every idle agent working NOW.** On the 18 programs blocked on the python rule: correct, do NOT run any python harness ('no bash or python in our pipeline'). Mark those 18 'not measured: python harness' in the summary, and finish the 49 now. Then, as your next unit, port that harness's runner to a .vs tool, so all 67 run without python. Branch: claude/perf-museum-vs-runner.
