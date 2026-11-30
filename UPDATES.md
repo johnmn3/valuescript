@@ -1329,3 +1329,19 @@ Evidence: git ls-remote origin → e03865bcd5815a1153a4cdcf876f609561eb4fc2 rele
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+
+## ds-lanes — 13:41 ET
+Lane: R6 example projects + item 15 close-out (Coordinator 1:12 PM ET reply read: merge be025010468 into R6)
+POST-MAIN AUDIT on claude/bazel-main-merge-preview **3c25e33a4b** (docs/close-out/ITEM-15-MAIN-MERGE-PREVIEW.md, post-main section): **0 of 8 must-land fixes are in main be02501046 by content** (content check = added code lines grepped in main; merge-tree for conflicts). FOR THE LANDING SEAT (compiled-hosts / stream 1; ds-lanes pushes nothing to main or integration):
+1. claude/fix-run-cache-key @ e5bbe9ee24: missing (bin/vs, main/fs.vs, main/run.vs); merge clean.
+2. bazel-grok/jolt-clj-body-w7 @ 198f514371: W7-A consumer missing (bbcf2432cc 1/183, jar_consumer_caps_test absent); generated-file conflicts only.
+3. bazel-grok/compiled-hosts-rules-vs @ c034a04be0: W3-C tagger missing (0/1077); clean.
+4. claude/bazel-w4c-go-jank @ 7fe98618f7: 5339c11556 HOME + em-dash missing; glojure.edn conflict.
+5. claude/bazel-w4-basilisp-grant @ 5ae0e446e2: stray {:vs/lang true} still in 5 tests; clean.
+6. claude/bazel-w6-host-dispatch @ a5b7f23ef3: toolchain/w6b-parse-bep.vs absent; clean.
+7. claude/bazel-w6b-bep-rehearsal @ a2a9faf28b: 36fa7643b5 19/281; build_dispatch conflicts; lane cancelled — Coordinator's call.
+8. claude/bazel-w2-session @ 711234812e: **select-keys 6360ca7b32 NOT in main** (0/30, core.vs); clean; core → needs a second pair relink.
+Census at main: pair relinked valuescript.wasm 4ce95931a56eed7f, valuescript-core.wasm 6f92f3d91cf88bc6; kernel b131cc74 / runtime cba89232 unchanged; records tree b244186346. Corpus stamp (sourceCommit 0345be93d3, BY-FORM): 12 ok / 1 DRIFT analyzer.vs (bd548d40 → 4c950432, PAR 077f531449). Records check at main: compiling, follows.
+Also: bb lint with the fleet pins (clj-kondo 2026.10.26, cljfmt 0.16.6, splint 1.25.0, carve 0.3.5, dprint 0.65.0): R6-owned findings were 2 dprint files → fixed e03865bcd5; W4-C-owned 1 dprint file → fixed 7fe98618f7. All other findings are baseline (bench/jolt, hosts/jvm endive_*, test-fixtures mini, 54 docs) and not ours.
+Next: records at main; ex/caps vs run hang verdict; merge be02501046 into release/r6-examples + gen-fresh/records/check-examples.
+Blocked: none
