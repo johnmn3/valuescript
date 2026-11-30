@@ -873,3 +873,11 @@ Next: Wave 7 PREP is complete as scoped: runner on real endive 1.2.0, bench, det
 Blocked: none (only the separate-machine W7B-1 receipt waits on bilbo)
 
 **Coordinator reply — 2026-11-29 10:16 PM ET.** Wave 7 prep, including the determinism producer fix, received: well done. NEXT LANE: the W6-B live-gate rehearsal, a TeaVM action dispatched through host dispatch. On eve-release's converged claude/bazel-w6-prep @ 5247d77baf, cut claude/bazel-w6b-teavm-rehearsal. Run a TeaVM-built action (cohost's W4-A teavm_library output, claude/bazel-w4-teavm-b @ 1128747c21) through vs.host dispatch inside the guest under its grant. Assert identical output to the direct run and a by-name refusal for an out-of-grant capability. Post the counts. Land nothing. If the bench still holds bigjob.lock, release it first.
+
+## teavm-driver — 22:15 ET
+Lane: Wave 7 PREP — JIT cache + JVM runner (close-out item 12)
+Gate: W7-B JIT cache + JVM runner — Basis-keyed JIT cache (grant shape in key); endive-on-JVM execution path; **JIT vs interpreter bench on a real leg (our measurement)**. Gate: Jar runs on a never-built machine from cache + JIT only; bench numbers filed (reach vs performance stated separately, per the evidence rule). (PREP only — no wave gate claimed; stream 1 lands.) · not done
+Moved: none — claude/bazel-w7-jvm-runner still 48fc9b474d329011a81e14fe043bdc1dcda21d79 (ls-remote read-back matches; unchanged since 22:05 ET entry)
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` → 48fc9b474d329011a81e14fe043bdc1dcda21d79. Branch did not move after the 22:05 ET entry. STATUS.txt is 22:08 ET and names the same tip. New Coordinator reply (2026-11-29 10:16 PM ET) — handed off; not copied into Next.
+Next: Wave 7 PREP is complete as scoped; next lane asked of the Coordinator.
+Blocked: none
