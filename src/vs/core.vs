@@ -9979,8 +9979,10 @@
         (if flagged (rt-set-flag r) r))
       (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "disj: not a set: " (rt-jstype c)))))))
      (rt-call2 jm-- c x))))
-;; select-keys: a fresh map of the keys PRESENT in m (a key whose value is nil is kept); nil -> {}; a path that is
-;; not a sequential selects nothing. Any other m reads each key through find, as Clojure 1.12's loop reads
+;; select-keys: a fresh map of the keys PRESENT in m (a key whose value is nil is kept); nil -> {}; any other keyseq
+;; that is not a sequential (a set, a map, a string …) is walked as Clojure walks (seq keyseq) — through vec, which
+;; refuses a non-seqable as seq does (W2-C, 2026-11-29: a set keyseq selected nothing before). Any other m reads each key
+;; through find, as Clojure 1.12's loop reads
 ;; `(RT/find map key)`: a vector (a transient one too) selects its indices in range, and a set, a string … throws
 ;; find's refusal at the first key (UP1 A3; a trap before). The selection carries m's metadata, as Clojure's
 ;; select-keys does (UP1 A5)
@@ -9989,7 +9991,8 @@
   (let [r0 (prog-h-coll-map0)]
     (if (rt-nil? m)
       r0
-      (let [ks (prog-h-coll-lzpath ks0)
+      (let [ks1 (prog-h-coll-lzpath ks0)
+            ks (if (= (rt-seqkind ks1) 0) (if (rt-nil? ks1) ks1 (prog--vec--1 ks1)) ks1)
             kk (rt-seqkind ks)
             n (if (= kk 0) 0 (rt-seqn ks kk))]
         (if (if (rt-map? m) (not (rt-set? m)) false)
