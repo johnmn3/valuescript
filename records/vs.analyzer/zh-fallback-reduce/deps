@@ -1,0 +1,10 @@
+form-nth
+nil?
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-4
+vs.analyzer/zh-l
+vs.analyzer/zh-sym
+vs.macros/defn-core
+vs.reader-host/sym

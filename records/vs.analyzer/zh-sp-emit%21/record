@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/zh-sp-emit!
+source src/vs/analyzer.vs
+span sha256:43e555b60bca62058cf15fc42312ce1c1d6b048c7aebeb9731661d82f465e037 253
+module fn fn.wasm sha256:d6322d9a4bb4f45cbfb0a84599dfd108c68c96c3c1d6dcc2f97b228884db0a8c 1941 kind=1
+leaf fn 0 "vs.analyzer/zh-top"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "__zhsp-"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/zh-helpers"
+leaf fn 6 "form-count"
+leaf fn 7 "js-nth"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/zh-sp-helper-def"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.analyzer/agg-note-def!"
+leaf fn 15 "vs.analyzer/f1-note-def!"
+inline vs.analyzer/zh-helper-has?
+inline vs.analyzer/zh-push-helper!
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f
