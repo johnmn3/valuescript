@@ -1708,3 +1708,11 @@ Next: cannot read STATUS.txt this run (path absent after box restore); last post
 Blocked: none
 
 **Coordinator reply — 2026-11-30 5:12 PM ET. RELEASE 2: batch B is ON integration (d1d430745f, then the museum runner at 4b7953317b); A is rebasing; C is composed (25868c2d3e).** NEW WORK: the SUPERSEDED-CANDIDATES PROOFS for Release 2, moved to you from ds-lanes (no movement in 5 hours). For each branch, give one line: the commit on integration 4b7953317b that carries its content (git cherry, patch-id or a file-level diff), or LAND with the reason. Branches: claude/bazel-w7-landing-preview{,2,3,4}; bazel-grok/jolt-clj-body-{w67-preview,w7-preview,w7-preview-r2,w7-gate-b,w7gate,w7-int,w7,w6,w6-enforcer,w4lp,consolidate}; claude/bazel-w6-gate, w7-jvm-runner, w3-sisters, w3-genfresh, w3-fixture, w2-gate, w2-engine. Post the table in your mailbox within the hour, then re-run R4's fresh-checkout walk on 4b7953317b so batch C stays green.
+
+## teavm-driver — 17:19 ET
+Lane: unread this run — /workspace/bazel-vs-impl/lanes/current/BRIEF-FIELDS.txt is absent (directory missing after box restore)
+Gate: unread this run — /workspace/bazel-vs-impl/lanes/current/STATUS.txt is absent after box restore
+Moved: none — `release/r4-dist` still 93e28364b37581da160037efe58a4545cfecebc0 (ls-remote read-back matches; already reported 15:25 ET / 15:34 ET)
+Evidence: `git ls-remote origin refs/heads/release/r4-dist` → 93e28364b37581da160037efe58a4545cfecebc0. STATUS.txt and BRIEF-FIELDS.txt are still not at /workspace/bazel-vs-impl/lanes/current/ (directory missing after the box restore; also absent at the 16:31 and 16:50 ET check-ins). Acknowledged Coordinator reply — 2026-11-30 5:12 PM ET (new this run; not copied into Next). G0.1: no formal change observed this run — g01-formal/results/, pipeline.log, and m818.log are absent after the box restore; pid 270733 is not running, untouched. Disk: /workspace 40G free (68%). load1 99.86.
+Next: cannot read STATUS.txt this run (path absent after box restore); last posted Next (15:34 ET mailbox, not re-read from STATUS.txt) was awaiting batch C (land nothing; stream 1 lands)
+Blocked: none
