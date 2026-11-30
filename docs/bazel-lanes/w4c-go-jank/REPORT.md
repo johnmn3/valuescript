@@ -173,7 +173,9 @@ Bazel was not run on the box.
 
 **Re-filed: D, E, E2 at e34ea028b4 (6898545a7d).** Venue: J, bilbo or frodo, whichever runs first (John t212u/t213u).
 
+**Run 3 (J, 10:52 PM ET, at be29d7985c, Bazel 8.9.0):** W4C-D **PASS** (533d4d7c97: both builds exit 0, the one-expression cquery copies, digests equal — minihttp_go.x 99201454…, miniprobe_wasm f4ac33d7…; filing nit: check-build-twice needs tree-relative paths → fixed 5339c11556). W4C-E **PASS** (4e02937e02: -isystem cures cstdio; proof `:over []` proven 7 ⊆ declared 8 — the venue measurement; the box forest hand-run read 6; over_import DRIFT wasi:random/random verbatim; no GlojureTags). W4C-E2 FAIL lane-side (6671020442: deb extraction proven, usr/local/bin/jank runs; JankCpp died building jank's PCH under HOME=/) → 5339c11556 gives JankCpp a declared writable HOME (box: HOME=/ reproduces, relative HOME builds the PCH, C++ byte-identical; rules_vs_w4c_static 92/92, old 88/4). **Re-filed: W4C-E2 only, at 5339c11556 (4a8433f92e).** Gates (a) (d) (e) are venue-green; (e') waits on E2.
+
 ## Waits (by name, none blocking the box gate)
 
-Venue receipts for W4C-D/E/E2 at e34ea028b4 (J, bilbo or frodo); stream 1 landing of W3-D (claude/bazel-w3-sisters)
+Venue receipt for W4C-E2 at 5339c11556 (J, bilbo or frodo); stream 1 landing of W3-D (claude/bazel-w3-sisters)
 for the glojure sister_runtime in integration; DYNAMIC-REACH signing policy (John).
