@@ -29,7 +29,12 @@ EX=<release/r6-examples tip named in the mailbox entry that filed this>
 DX=25868c2d3e8f   # bazel-grok/jolt-clj-body-release-2-dx; resolve the full sha with rev-parse
 git clone -q https://github.com/johnmn3/valuescript.git valuescript && cd valuescript
 git checkout -q -b r6-2-merge "$(git rev-parse "$DX^{commit}")"
-git -c user.name=venue -c user.email=venue@local merge -q --no-edit "$EX"   # STOP and report on a conflict
+git -c user.name=venue -c user.email=venue@local merge -q --no-edit "$EX" || {
+  # Known, expected: bazel/gen/gen.manifest (a generated Bazel file the examples never read) conflicts.
+  # Take -dx's side for this scratch merge; nothing is pushed. Any OTHER conflicted path: STOP and report.
+  test "$(git diff --name-only --diff-filter=U)" = bazel/gen/gen.manifest || { git diff --name-only --diff-filter=U; exit 4; }
+  git checkout --ours bazel/gen/gen.manifest && git add bazel/gen/gen.manifest
+  git -c user.name=venue -c user.email=venue@local commit -q --no-edit; }
 R=$PWD; echo "MERGED $(git rev-parse HEAD) = $DX + $EX"
 echo "TOOLS cc=$(cc --version | head -1) wasmtime=$(wasmtime --version) java=$(java -version 2>&1 | head -1) clj=$(clojure --version)"
 A=$R/spike/chicory-selfhost/aot
@@ -56,7 +61,8 @@ sha256sum ex/app-static/hello ex/app-repl/hello-repl ex/app-jvm/hello.jar ex/ins
 
 ## Expected
 
-- `MERGED` with no conflict (the examples touch only `ex/` and `docs/release/r6/`).
+- `MERGED`; the only conflict is the generated `bazel/gen/gen.manifest` (checked with `git merge-tree` on the box at
+  filing), resolved to -dx's side as above.
 - Step 1 prints `hello from ex/app-static 499500`, `hello from ex/app-repl 499500` / `eval at run time: 3`,
   `hello from ex/app-jvm 499500`, with a TIME line for each cold build.
 - Step 3: check-examples reports every step of the four READMEs passing and exits 0 (each step < 180 s, warm).
