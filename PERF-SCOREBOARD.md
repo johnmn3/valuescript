@@ -217,3 +217,37 @@ So a fused chain over a vector (1,159 ns, 1.69 allocations: §1 FINDING 2) is tw
 - **the read** — 260–500 ns and 0.34 allocations an element against a 1 ns floor. Not yet attributed below `nth`
   (core's dispatch, the kernel row, the iteration scope's close). The cursor over the vector's leaves is its cure
   (TATWD U2: every source reduces itself and offers a cursor); it is the larger half and the next step's subject.
+
+### 7.1 The read, split (3:00 AM ET)
+
+`… bin/vs run bench/perfc/vec_read_rows.vs 5`, same arm and pair, load 0.1; 30,000 reads a row, one process;
+`vread-par0-f6off-1.txt`. ns · allocations a read:
+
+| read                                               | ns · allocs   |
+| -------------------------------------------------- | ------------- |
+| a call of a core fn (`identity`)                   | 17.8 · 0      |
+| the same with a long ≥ 65,536 as the argument      | 312.2 · 1.0   |
+| `(nth v i)`, i < 65,536, v of 100,000              | 206.6 · 0     |
+| `(nth v i)`, i ≥ 70,000                            | 765.5 · 1.0   |
+| the kernel row directly (`vs.core/vector-nth2`), i < 65,536 · i ≥ 70,000 | 156.6 · 0 · 422.1 · 1.0 |
+| `(nth w i)`, w of 32 (one leaf)                    | 147.9 · 0     |
+| `(aget a i)` of a long-array, typed add            | 137.3 · 0     |
+
+Read from the source as well (`program_runtime.vs` `k7nthv`, `kk_vnth`): a number under 65,536 is a raw scalar and
+any other an INT32 block, so an index from 65,536 up is boxed by the caller on every read (the 0.34 allocations an
+element of §7 are exactly the 34,464 such indices of 100,000); and every kernel read runs inside the reader's guard
+(`pm_enter` … `try-table` … `pm_leave`). So:
+
+- **~135–150 ns is the floor of ANY guarded read** — a typed array's `aget` included (137 ns). The trie's depth is
+  ~60 ns of a 100,000-vector's read and core's `nth` dispatch ~50.
+- **the index box is ~300–560 ns** on each read from index 65,536 up.
+
+Unit 2's bar (≤ 12 ns an element) is therefore out of reach of any change that keeps one guarded row call a read.
+It needs the cursor: one guarded call a LEAF answering where its slots lie, then raw loads — the shape F1's arm 1
+already has for text (`prog-h-line-parts` → `[leaf lo hi lim]`, bytes by `mmap/u8`). Unit 2 is two pairs:
+
+- **2a, the long-typed loop** (emitter only, a records-only pair): expected 1,159 → ~263 ns and 1.69 → 0.34
+  allocations (measured with the element typed by hand, §7).
+- **2b, the leaf door** (a kernel row + the emitter's arm; a kernel pair): expected → the range arm's order (≤ 12 ns,
+  0 allocations): 32 raw loads a guarded call. Its change list is written before its one build (rule 22); it is
+  also the read `aget`, `doseq` over a vector and core's `reduce` want, so it lands under them too.
