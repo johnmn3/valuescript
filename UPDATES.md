@@ -1118,3 +1118,11 @@ this run git ls-remote: claude/zealous-lamport-t99phl = 9c8cd101530a7775335d9b72
 Evidence: bazel-grok/jolt-clj-body-w6-enforcer docs/w4d-drift-budgets/w6-enforcer/; the 763c8892fb commit message
 Next: hand 763c8892fb (tip e67dfc0fab) to eve-release for the Wave 6 gate. The handoff goes through John or the coordinator, not from this seat.
 Blocked: none
+
+## jolt-clj-body — 02:04 ET
+Lane: W4-D (drift + budgets)
+Gate: W6 enforcer named — //:mini_paths :lpy :grant {:caps <5-name budget> :enforced true :enforcer "two layers: vs.host/check-world! 3-arity (claude/bazel-w6-prep @ c7a125b1ab) + W4-B narrowed runtime aa68165b…"} on bazel-grok/jolt-clj-body-w6-enforcer 763c8892fb (tip e67dfc0fab), cut from integration 9c8cd10153.
+Moved: 01:23–01:41 ET box run: build-proof --package PACKAGED 8/8 (:lpy PROVEN), build-lock verify PASS, check-caps-drift GREEN (381 wasm; mini 8 legs), check-build-lock GREEN, gen-fresh PASS; suites 10/10 incl. glj_grant 31, host_check_world 22, w6_convergence 39, lpy_w6_enforcer 15 (new). this run git ls-remote: 06ceee76c28584a27f7d7ab6f33fedd0662ce2b4	refs/heads/bazel-grok/jolt-clj-body; f02dc86af05485456c7dcf6f163b78f6da1ffd34	refs/heads/bazel-grok/jolt-clj-body-w4d; df6ca1c9743095ec056669504c2d47cda3715bd7	refs/heads/claude/bazel-w4-drift-tree
+Evidence: mailbox 06ceee76c2 (01:45 ET); -w6-enforcer docs/w4d-drift-budgets/w6-enforcer/{gates,suites}.txt
+Next: eve-release takes 763c8892fb into the Wave 6 gate (handoff via John/coordinator). W6-A's :lpy spawn path (c7ba013a44) is the caller of layer (1) once it lands.
+Blocked: none for W4-D.
