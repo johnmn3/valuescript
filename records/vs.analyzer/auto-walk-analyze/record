@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/auto-walk-analyze
 source src/vs/analyzer.vs
 span sha256:82bac4824e582f1641052859377e67d3f91290bca39a3117f7249675ce9b4f41 1601
-module fn fn.wasm sha256:e86dabae7a21e33641caf6043cdc3f6bf8075b5ce536b0eaf33a2e2e9d0473dd 5856 kind=1
+module fn fn.wasm sha256:31ff7d24a925f5e2e6574caf1e690fb12a403ae49a450f4f70ff67a5ed19c641 5532 kind=1
 leaf fn 0 "vs.analyzer/auto-walk-busy"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -31,30 +31,29 @@ leaf fn 24 "vs.analyzer-scope/nsc-name"
 leaf fn 25 "/"
 leaf fn 26 "str"
 leaf fn 27 "vs.analyzer/agg-walk-top"
-leaf fn 28 "vs.macros/f6-mode"
-leaf fn 29 "VS_F6"
-leaf fn 30 "vs.analyzer/f6-c9-has?"
-leaf fn 31 "vs.analyzer/agg-emit-names-ok?"
-leaf fn 32 "vs.analyzer/f6-direct-top"
-leaf fn 33 "js-nth"
-leaf fn 34 "vs.analyzer/zh-mode"
-leaf fn 35 "VS_ZH"
-leaf fn 36 "vs.analyzer/zh-helpers"
-leaf fn 37 "vs.analyzer/zh-site-vars"
-leaf fn 38 "vs.analyzer/zh-n"
-leaf fn 39 "vs.analyzer/zh-top"
-leaf fn 40 "vs.analyzer/zh-walk"
-leaf fn 41 "vs.analyzer/f1-has?"
-leaf fn 42 "vs.analyzer/f1-walk-top"
-leaf fn 43 "do"
-leaf fn 44 "vs.reader-host/sym"
-leaf fn 45 "vs.analyzer/accumulator-1"
-leaf fn 46 "form-count"
-leaf fn 47 "vs.analyzer/reader-accum-push"
-leaf fn 48 "vs.analyzer/make-list"
-leaf fn 49 "vs.analyzer/auto-walk-has?"
-leaf fn 50 "vs.macros/auto-walk-form"
-leaf fn 51 "vs.analyzer/vs-analyze"
+leaf fn 28 "vs.macros/f6-on?"
+leaf fn 29 "vs.analyzer/f6-c9-has?"
+leaf fn 30 "vs.analyzer/agg-emit-names-ok?"
+leaf fn 31 "vs.analyzer/f6-direct-top"
+leaf fn 32 "js-nth"
+leaf fn 33 "vs.analyzer/zh-mode"
+leaf fn 34 "VS_ZH"
+leaf fn 35 "vs.analyzer/zh-helpers"
+leaf fn 36 "vs.analyzer/zh-site-vars"
+leaf fn 37 "vs.analyzer/zh-n"
+leaf fn 38 "vs.analyzer/zh-top"
+leaf fn 39 "vs.analyzer/zh-walk"
+leaf fn 40 "vs.analyzer/f1-has?"
+leaf fn 41 "vs.analyzer/f1-walk-top"
+leaf fn 42 "do"
+leaf fn 43 "vs.reader-host/sym"
+leaf fn 44 "vs.analyzer/accumulator-1"
+leaf fn 45 "form-count"
+leaf fn 46 "vs.analyzer/reader-accum-push"
+leaf fn 47 "vs.analyzer/make-list"
+leaf fn 48 "vs.analyzer/auto-walk-has?"
+leaf fn 49 "vs.macros/auto-walk-form"
+leaf fn 50 "vs.analyzer/vs-analyze"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 inline vs.analyzer/f6-c9-top
@@ -63,6 +62,5 @@ inline vs.analyzer/ksr-walk-top
 inline vs.analyzer/zh-on?
 inline vs.analyzer/zh-splice
 inline vs.analyzer/zh-walk-top
-inline vs.macros/f6-on?
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f

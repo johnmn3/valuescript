@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-emit
 source src/vs/analyzer.vs
 span sha256:02fa976674d919bb6fb4f55160a6d6b7fc86497c6493009b4bde0498ed86e116 4952
-module fn fn.wasm sha256:cfa4ecbeafb61b7e594473fc22223486d1568d63caf08abea415dd609f3410c7 9053 kind=1
+module fn fn.wasm sha256:fce17b3431e29ee3f1a28ba58a0c8f245f628a2fb42728295c66fb8a443d3b4d 8703 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/f1-first-mark?"
 leaf fn 2 "reduce2"
@@ -28,29 +28,25 @@ leaf fn 21 "__line-fold"
 leaf fn 22 "str"
 leaf fn 23 "vs.reader-host/sym"
 leaf fn 24 "vs.analyzer/accumulator-7"
-leaf fn 25 "vs.macros/f6-mode"
-leaf fn 26 "VS_F6"
-leaf fn 27 "System/getenv"
-leaf fn 28 "0"
-leaf fn 29 "vs.analyzer/f6-route-u"
-leaf fn 30 "vs.analyzer/accumulator-6"
-leaf fn 31 "vs.analyzer/reader-form-meta-form"
-leaf fn 32 "vs.macros/f6-produce"
-leaf fn 33 "vs.macros/f6-hint"
-leaf fn 34 "vs.macros/f6-combiner-op"
-leaf fn 35 "vs.analyzer/f6-pa-cap!"
-leaf fn 36 "vs.macros/auto-walk-fold"
-leaf fn 37 "vs.macros/f6-descriptor"
-leaf fn 38 "vs.macros/f6-descriptor-u"
-leaf fn 39 "vs.macros/f6-identity-wrap"
-leaf fn 40 "vs.analyzer/accumulator-2"
-leaf fn 41 "vs.analyzer/f1-helpers"
-leaf fn 42 "do"
-leaf fn 43 "vs.analyzer/reader-symbol"
-leaf fn 44 "identity"
-leaf fn 45 "vs.analyzer/make-list"
+leaf fn 25 "vs.macros/f6-on?"
+leaf fn 26 "vs.analyzer/f6-route-u"
+leaf fn 27 "vs.analyzer/accumulator-6"
+leaf fn 28 "vs.analyzer/reader-form-meta-form"
+leaf fn 29 "vs.macros/f6-produce"
+leaf fn 30 "vs.macros/f6-hint"
+leaf fn 31 "vs.macros/f6-combiner-op"
+leaf fn 32 "vs.analyzer/f6-pa-cap!"
+leaf fn 33 "vs.macros/auto-walk-fold"
+leaf fn 34 "vs.macros/f6-descriptor"
+leaf fn 35 "vs.macros/f6-descriptor-u"
+leaf fn 36 "vs.macros/f6-identity-wrap"
+leaf fn 37 "vs.analyzer/accumulator-2"
+leaf fn 38 "vs.analyzer/f1-helpers"
+leaf fn 39 "do"
+leaf fn 40 "vs.analyzer/reader-symbol"
+leaf fn 41 "identity"
+leaf fn 42 "vs.analyzer/make-list"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-walk-or
-inline vs.macros/f6-on?
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f

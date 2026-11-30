@@ -1,10 +1,13 @@
 vs-record 1
 name vs.analyzer/zh-sp-use!
 source src/vs/analyzer.vs
-span sha256:87271b2994b641a38a715dcf0674fb75f1dbd264253668db4f5ef3015468611f 76
-module fn fn.wasm sha256:20c108e8448cd3066b2b246d9fbe8772cf788a2007d3829aa2bf24b8027ed61b 403 kind=1
+span sha256:b47b0cc5f0861cb4e4efcdb1c1bfe3df88deb9aaa18e3c4de16b0b2fd3c9d9ea 132
+module fn fn.wasm sha256:a8998fd8e102bd45aae77304f1d8be1b621a06458aee03a2c7e7b66d43fb807c 563 kind=1
 leaf fn 0 "rel"
 leaf fn 1 "vs.analyzer/zh-sp-emit!"
 leaf fn 2 "vs.core/rt-drop-own"
-layout none
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+leaf fn 3 "reduce1"
+leaf fn 4 "values-equal"
+leaf fn 5 "reduce"
+layout value
+minter c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f

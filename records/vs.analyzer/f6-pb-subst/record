@@ -2,25 +2,17 @@ vs-record 1
 name vs.analyzer/f6-pb-subst
 source src/vs/analyzer.vs
 span sha256:ec1994b79629efc9e20dd4830b54222e8fd16873472730768ad8a3ddd523167e 434
-module fn fn.wasm sha256:f008c02e59f88859d0b396df340cc778f4696c084edbcf1c220878e11db57c84 2360 kind=1
-leaf fn 0 "vs.macros/f6-mode"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_F6"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/f6-find-reduce"
-leaf fn 9 "vs.analyzer/f6-find-hinted-reduce"
-leaf fn 10 "vs.analyzer/f6-subst-hinted-all"
-leaf fn 11 "identical?"
-leaf fn 12 "vs.macros/f6-site-rf"
-leaf fn 13 "vs.macros/f6-walk-top"
-leaf fn 14 "atom"
-leaf fn 15 "vs.analyzer/f6-subst-go"
+module fn fn.wasm sha256:61686fbf349b70568bc68664bf39de3ecde64dcf01d60cfec2e8ce767178aeda 1951 kind=1
+leaf fn 0 "vs.macros/f6-on?"
+leaf fn 1 "vs.analyzer/f6-find-reduce"
+leaf fn 2 "vs.analyzer/f6-find-hinted-reduce"
+leaf fn 3 "vs.analyzer/f6-subst-hinted-all"
+leaf fn 4 "identical?"
+leaf fn 5 "vs.macros/f6-site-rf"
+leaf fn 6 "vs.macros/f6-walk-top"
+leaf fn 7 "atom"
+leaf fn 8 "vs.analyzer/f6-subst-go"
 inline vs.analyzer/f6-pb-hinted
 inline vs.analyzer/f6-subst-first
-inline vs.macros/f6-on?
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f

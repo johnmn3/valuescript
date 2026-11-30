@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-sp-site
 source src/vs/analyzer.vs
 span sha256:709a98e4c2de6de1f564d825d4547048de64b033d28bb04da7c414a075c62613 1707
-module fn fn.wasm sha256:5a3aeb027f5fb508521e9ec3e4e391bac47b9d08e9a7461caab7e6712bdeba46 5273 kind=1
+module fn fn.wasm sha256:3fd62778b5c51ff4c89c35daedb94aa5c488db6f77c215b11861424d1068ab9d 5374 kind=1
 leaf fn 0 "vs.analyzer/zh-top"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -40,4 +40,4 @@ inline vs.analyzer/zh-sp-pipe-or-src
 inline vs.analyzer/zh-sp-use!
 inline vs.analyzer/zh-sp-walked
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f
