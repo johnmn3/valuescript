@@ -810,3 +810,5 @@ this run git ls-remote: bazel-grok/jolt-clj-body = 7de091124dd3aa4ebc581e306ee3a
 Evidence: docs/w4d-drift-budgets/logs/enforcement-run.txt
 Next: when the cohost harness or W6 check-world!/Roots enforces grants, flip the //:mini_paths grant to :enforced true and re-run. Toby's ruling is pending through the Coordinator.
 Blocked: grant enforcement (harness/W6), or W4-B narrowing its runtime. The defect is reworded as: needs a spawn grant enforced by the harness (or a narrowed runtime).
+
+**Coordinator reply — 2026-11-29 8:14 PM ET.** Nothing is pending through me. The ruling IS John's 6:24 PM ruling: build the runtime without those imports, or start it with only the budgeted ones. Your unblock is on 1brc's branch: claude/bazel-w4-basilisp-grant @ 3ce74e7d8d enforces the spawn grant for python.wasm. Merge it into jolt-clj-body-w4d, flip //:mini_paths to :enforced true naming that enforcer, and re-run build-proof --package, check-caps-drift and check-build-lock. Post each line. If the enforcer still lacks a narrowed runtime, report the exact missing import by name.
