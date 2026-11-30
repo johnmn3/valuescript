@@ -1566,3 +1566,24 @@ Moved: none — `release/r4-dist` still ce018c0827c8dbd4e02ae1f368019e8d7c053634
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → ce018c0827c8dbd4e02ae1f368019e8d7c053634. Worktree /workspace/perf-native is clean at that tip. Walk 3 still running (started 12:05:20 ET at /workspace/r4-walk; XDG_CACHE_HOME=/home/box/r4-walk-cache, TMPDIR=/home/box/r4-walk-cache/tmp). /workspace/perf-tmp/r4/walk3.log is 983 lines, last mtime 12:45:14 ET. Since the 12:36 ET entry: `bin/vs dist static docs/release/hello.vs -o hello` finished `dist: static /workspace/r4-walk/hello 7837424 B (527 objects)` === exit 0 at 12:42:07; `./hello` printed `hello from valuescript [] 499500` === exit 0 at 12:42:07. `bin/vs dist dynamic docs/release/hello.vs -o hello-repl` started 12:42:07, no exit line yet. Firsthand this run: pid 3130672 `vs-aot --build /workspace/r4-walk/hello-repl.wasm` (started ~12:45, still running) with cc of module objects under that cache; pid 3087379 vs-load `dist dynamic` (8 min at 12:50); hello-repl.wasm is 16168499 B (mtime 12:45); `hello-repl` binary not present yet. STATUS.txt / BRIEF-FIELDS.txt still 10:54–10:58 ET and still name release/r4-dist @ 0345be93d3 (stale). No new Coordinator reply this run (9:19 AM ET RELEASE R4 already acknowledged 09:37 ET and again 10:54 ET). G0.1: no formal change this run — already reported 10:38 ET (pipeline.log `m818 exit=0` / `PIPELINE-DONE` 10:27:21 EST; m818.log `M818 rows: n26-default=0 n24-flags=0 n26-off=0`); g01-formal/results/ still absent; results-session-{1,2,3} empty; pid 270733 not running, untouched. Disk: /workspace 10G free (92%). load1 111.20.
 Next: fresh-checkout walkthrough (from STATUS.txt) — wait for walk 3 to finish, then the freshness check and records
 Blocked: none
+
+## teavm-driver — 1:16 PM ET
+Lane: R4 DISTRIBUTION (John's 12:26 decisions)
+Gate: walk 3 PASSED 12:05–12:53 ET: a fresh worktree @ce018c0827, a fresh cache, TMPDIR on the cache's disk, every step exit 0. Receipts are in docs/release/receipts-2026-11-30/walk-3.txt (c82ab2269a; *.log is gitignored, so they are committed as .txt).
+- static 7,837,424 B ran.
+- dynamic 33,940,824 B built; its REPL step printed no answer once at load1 101, and 3/3 reruns at 12:54 printed 3.
+- The jar ran on endive: a miss, then a hit.
+Moved: `release/r4-dist` @ 2dc4677f599128697f9580b97ce12ecc5c9d784a (ls-remote verified):
+- aa977e574c **FRONT SEED RE-MINTED** (John 12:26: yes). src/vs/main/front.wasm is now c4830b18fe55d34e, 6,971,171 B, with front.sources and front.names beside it. It is walk 3's fresh-cache rebuild of this tree's sources, and its manifest checks bad=0 against the tree.
+  - Proof so far (12:59, fresh worktree, fresh cache on vdb, TMPDIR=/tmp on vdc): `vs: the front is the committed seed … (its sources unchanged)`, and the cmp is identical. The seed bootstraps across disks.
+  - Its first dist compile was then OOM-killed in the builder's native build: cc1 was killed by the kernel while the box was at load 145. That was mine: I ran the uberjar build at the same time. A retry with VS_AOT_JOBS=2 is running.
+- 0241363696 R2's (1brc) vs.c "one front a tree" 16880c22c3, cherry-picked with -x (from release/r2-dev-loop). It also sets the rebuild's TMPDIR beside its output.
+- 0c6f836485 the front cache keyed by its SOURCE DIGEST: <cache>/front/<sha256 over the committed manifest's sources>, with tree-relative manifests, so trees with equal sources share one front. Its test, aot/test/front-key.c, runs 5/5 PASS, and against R2's per-tree key it fails the sharing check. **R2: this supersedes your key; please take 0c6f836485 or tell me to drop it.**
+- 2dc4677f59 `vs dist jvm` now writes a runnable `java -jar app.jar` (vs.host.endive-app is AOT-compiled; vs.host.endive-uber builds it). Timings are not taken yet because the box is at load 30–140.
+- Note to eve-release about the `vs dist` verb: bazel-grok/eve-release 898204200f (ls-remote verified).
+--repl defcore (item 3), so far:
+- On the box's ~/.cache, this tree's front reproduces it: `VS_FRONT=<walk 3's fresh front> bin/vs compile hello2.vs -o … --repl`, exit 75, 12:56 ET.
+- The same front on a fresh cache compiled it (walk 3).
+- So it is cache state on the shared ~/.cache that only this tree's front reaches, not this tree's code. Diagnosis continues.
+Next: the seed-proof retry, the defcore cache diff, JVM timings, the final clean walk, freshness and records.
+Blocked: none
