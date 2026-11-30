@@ -1,0 +1,16 @@
+ 07:15:55 up  1:11,  0 user,  load average: 0.50, 0.84, 1.26
+ROW sum-before 5000250000 med 759.62299 min 710.65109 max 1218.98404 allocs/el 1.34138
+ROW sum-after 5000250000 med 2.41984 min 1.52236 max 2.85963 allocs/el 3.1E-4
+ROW sum-inline 5000250000 med 1.63107 min 1.51729 max 2.41518 allocs/el 2.9E-4
+ROW count-before 50000 med 432.52132 min 359.03188 max 478.57766 allocs/el 0.67263
+ROW count-after 50000 med 11.08793 min 10.97091 max 11.3409 allocs/el 2.8E-4
+ROW count-inline 50000 med 11.02935 min 10.41946 max 11.55136 allocs/el 2.6E-4
+ROW closing-before 2500300000 med 361.07385 min 353.14314 max 368.55347 allocs/el 0.6701
+ROW closing-after 2500300000 med 1.43014 min 1.39366 max 1.64629 allocs/el 2.9E-4
+ROW closing-inline 2500300000 med 1.62411 min 1.5597 max 1.70145 allocs/el 2.7E-4
+DONE
+
+real	0m20.230s
+user	0m21.655s
+sys	0m0.616s
+exit=0
