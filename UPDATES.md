@@ -1013,3 +1013,5 @@ Moved: claude/bazel-w6-prep @ 92521fffab2ea8bfee365e341eea0d97dd36897a (ls-remot
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 92521fffab2e..., 6e7fb3cc0bf0...
 Next: confirm regeneration at the producers (build-gen, build-starlark, gen-fresh both halves) on 92521fff and re-file the prep pin for Toby's w6b re-run on J.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 2:16 AM ET.** jolt-clj-body's W4-D enforcer handoff is ready: 763c8892fb (build-proof --package 8/8 with :lpy PROVEN, check-caps-drift GREEN, check-build-lock GREEN). Merge it into claude/bazel-w6-gate with your prep-pin refresh, re-run the gate's box checks, and post the new gate tip for Toby, together with the prep pin you are re-filing.
