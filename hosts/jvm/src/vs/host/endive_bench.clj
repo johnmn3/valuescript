@@ -13,11 +13,23 @@
   (:import [java.io ByteArrayOutputStream]
            [java.nio.file Files Path]
            [run.endive.compiler MachineFactoryCompiler]
-           [run.endive.runtime ImportValues Instance]
+           [run.endive.runtime ByteArrayMemory ImportValues Instance]
+           [run.endive.wasm.types MemoryLimits]
            [run.endive.wasi WasiExitException WasiOptions WasiPreview1]
            [run.endive.wasm Parser WasmModule]))
 
 (set! *warn-on-reflection* true)
+
+(def ^:dynamic *memory*
+  "the guest memory: \"bytebuffer\" (endive's default, ByteBufferMemory) or \"bytearray\" (ByteArrayMemory)"
+  "bytebuffer")
+
+(defn memory-factory
+  "a Function<MemoryLimits, Memory> for kind, or nil for endive's default"
+  [kind]
+  (when (= kind "bytearray")
+    (reify java.util.function.Function
+      (apply [_ limits] (ByteArrayMemory. ^MemoryLimits limits)))))
 
 (defn- run-once
   "instantiate module (machine factory mf or nil = interpreter) and run _start; [stdout exit-code]"
@@ -28,6 +40,7 @@
         iv (-> (ImportValues/builder) (.addFunction (.toHostFunctions wasi)) (.build))
         b (-> (Instance/builder module) (.withImportValues iv))
         b (if mf (.withMachineFactory b mf) b)
+        b (if-let [f (memory-factory *memory*)] (.withMemoryFactory b f) b)
         code (try (.build b) 0
                   (catch WasiExitException e (.exitCode e)))]
     (.close wasi)
@@ -54,7 +67,7 @@
      :output first-out
      :reach (every? (fn [r] (and (= first-out (:out r)) (= 0 (:exit r)))) runs)
      :jvm (str (System/getProperty "java.vm.name") " " (System/getProperty "java.version"))
-     :cpus (.availableProcessors (Runtime/getRuntime))}))
+     :cpus (.availableProcessors (Runtime/getRuntime)) :memory *memory*}))
 
 (defn- stats [xs]
   (let [v (vec (sort xs)) n (count v)]
@@ -78,7 +91,7 @@
     (let [s (summary (rest args))] (prn s) (shutdown-agents) (System/exit 0)))
   (let [[path & more] args
         o (apply hash-map more)
-        r (bench path (get o "--mode" "jit") (parse-long (get o "--reps" "5")))]
+        r (binding [*memory* (get o "--memory" "bytebuffer")] (bench path (get o "--mode" "jit") (parse-long (get o "--reps" "5"))))]
     (println (pr-str (dissoc r :output)))
     (when-let [f (get o "--out")] (spit f (str (pr-str r) "\n")))
     (shutdown-agents)

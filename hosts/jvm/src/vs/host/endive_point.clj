@@ -20,7 +20,8 @@
             [vs.host.endive-jit :as ej])
   (:import [java.io ByteArrayOutputStream]
            [run.endive.compiler Cache MachineFactoryCompiler]
-           [run.endive.runtime HostFunction ImportValues Instance]
+           [run.endive.runtime ByteArrayMemory HostFunction ImportValues Instance]
+           [run.endive.wasm.types MemoryLimits]
            [run.endive.wasi WasiExitException WasiOptions WasiPreview1]
            [run.endive.wasm Parser WasmModule]))
 
@@ -89,7 +90,9 @@
         host-fns (filterv (fn [^HostFunction h] (wanted [(.module h) (.name h)])) (.toHostFunctions wasi))
         iv (-> (ImportValues/builder) (.withFunctions host-fns) (.build))
         inst (-> (Instance/builder module) (.withImportValues iv)
-                 (.withMachineFactory ^java.util.function.Function factory) (.withStart false) (.build))]
+                 (.withMachineFactory ^java.util.function.Function factory)
+                 (.withMemoryFactory (reify java.util.function.Function (apply [_ l] (ByteArrayMemory. ^MemoryLimits l))))
+                 (.withStart false) (.build))]
     ;; a compiled VS leg ends in proc_exit: endive raises it as WasiExitException(code) — the guest's exit, not a failure
     (let [exit (try (when-let [f (.export ^Instance inst "_start")] (.apply f (long-array 0))) 0
                     (catch WasiExitException e (.exitCode e)))

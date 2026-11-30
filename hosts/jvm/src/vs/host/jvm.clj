@@ -37,14 +37,15 @@
 (defn- fail [what err trap] (die 1 what ": " (emsg err trap)))
 
 (defn- parse-args [args]
-       (loop [[a b & more :as xs] args dirs [] envs [] tmpl nil]
+       (loop [[a b & more :as xs] args dirs [] envs [] tmpl nil serve #{}]
              (cond
-              (= a "--") {:dirs dirs :envs envs :template tmpl :rest (vec (rest xs))}
-              (= a "--dir") (if b (recur more (conj dirs b) envs tmpl) (die 2 "usage: --dir HOST::GUEST"))
-              (= a "--env") (if b (recur more dirs (conj envs b) tmpl) (die 2 "usage: --env NAME=VALUE"))
-              (= a "--template") (if b (recur more dirs envs b) (die 2 "usage: --template <builder.wasm>"))
+              (= a "--") {:dirs dirs :envs envs :template tmpl :serve serve :rest (vec (rest xs))}
+              (= a "--dir") (if b (recur more (conj dirs b) envs tmpl serve) (die 2 "usage: --dir HOST::GUEST"))
+              (= a "--env") (if b (recur more dirs (conj envs b) tmpl serve) (die 2 "usage: --env NAME=VALUE"))
+              (= a "--template") (if b (recur more dirs envs b serve) (die 2 "usage: --template <builder.wasm>"))
+              (= a "--serve") (if (= b "endive") (recur more dirs envs tmpl (conj serve b)) (die 2 "usage: --serve endive"))
               (and a (str/starts-with? a "--")) (die 2 "unknown option " a)
-              :else {:dirs dirs :envs envs :template tmpl :rest (vec xs)})))
+              :else {:dirs dirs :envs envs :template tmpl :serve serve :rest (vec xs)})))
 
 (defn- split-dir [^String d]
        (let [i (.indexOf d "::")] (if (neg? i) [d d] [(subs d 0 i) (subs d (+ i 2))])))
@@ -171,6 +172,45 @@
              v (Integer/toUnsignedLong (.get res ValueLayout/JAVA_INT 8))]
             (str "{\"t\":\"ans\",\"r\":" rid ",\"v\":[" v "," (w/wasmtime_table_size cx tbl*) "]}\n")))
 
+;; ── the plain posture's bridge (--serve FAMILY) ──────────────────────────────────────────────────────────────────
+
+(defn- json-str
+       "s as a JSON string literal"
+       ^String [^String s]
+       (let [sb (StringBuilder. "\"")]
+            (doseq [^Character c s]
+                   (let [ch (int (.charValue c))]
+                        (cond (= ch 34) (.append sb "\\\"")
+                              (= ch 92) (.append sb "\\\\")
+                              (= ch 10) (.append sb "\\n")
+                              (< ch 32) (.append sb (format "\\u%04x" ch))
+                              :else (.append sb c))))
+            (str (.append sb "\""))))
+
+(defn- host-path
+       "a guest path -> the host path its preopen maps it to (the longest guest prefix among --dir HOST::GUEST)"
+       [dirs ^String p]
+       (let [m (->> dirs (map split-dir)
+                    (filter (fn [[_ g]] (or (= g "/") (= p g) (str/starts-with? p (str g "/")))))
+                    (sort-by (fn [[_ g]] (- (count g))))
+                    first)]
+            (when-not m (throw (ex-info (str "no preopen maps " p) {})))
+            (let [[h g] m rel (if (= g "/") (subs p 1) (subs p (min (count p) (inc (count g)))))]
+                 (if (str/blank? rel) h (str h "/" rel)))))
+
+(defn- endive-run
+       "the frame [rid,\"endive\",\"run\",<jar>,<leg>,<capmap>,<cache>]: the jar's leg on endive's JIT (vs.host.endive-point
+   run-point: its grant check against the capability map on file, the tier-2 JIT cache, endive's own WASI) -> the
+   answer {exit, stdout, stderr, cache, machine, module_digest, key}"
+       [{:keys [dirs]} rid [jar leg capmap cache]]
+       (let [run-point (requiring-resolve 'vs.host.endive-point/run-point)
+             hp (fn [p] (host-path dirs p))
+             r (run-point (hp jar) (hp cache) {:leg (keyword leg) :capmap (hp capmap)})]
+            (str "{\"t\":\"ans\",\"r\":" rid ",\"v\":{\"exit\":" (:exit r)
+                 ",\"stdout\":" (json-str (:stdout r)) ",\"stderr\":" (json-str (:stderr r))
+                 ",\"cache\":" (json-str (name (or (:cache r) :none))) ",\"machine\":" (json-str (str (:machine r)))
+                 ",\"module_digest\":" (json-str (str (:module-digest r))) ",\"key\":" (json-str (str (:key r))) "}}\n")))
+
 (defn- frame-op
        "one frame's json [rid family verb arg …] -> the answer line"
        [env cx sess-inst ^String json]
@@ -178,9 +218,10 @@
                          (str/split (subs json 1 (dec (count json))) #","))
              [rid family verb & args] parts]
             (try
-             (if (and (= family "session") (= verb "delta"))
-                 (run-delta env cx sess-inst rid args)
-                 (str "{\"t\":\"ans\",\"r\":" rid ",\"error\":\"no host serves op " family "/" verb "\"}\n"))
+             (cond
+                 (and (= family "session") (= verb "delta")) (run-delta env cx sess-inst rid args)
+                 (and (= family "endive") (= verb "run") (contains? (:serve env) "endive")) (endive-run env rid args)
+                 :else (str "{\"t\":\"ans\",\"r\":" rid ",\"error\":\"no host serves op " family "/" verb "\"}\n"))
              (catch Exception e
                     (str "{\"t\":\"ans\",\"r\":" rid ",\"error\":\"" (str/replace (str (ex-message e)) #"[\"\\\n]" " ") "\"}\n")))))
 
@@ -292,11 +333,175 @@
                  (pump nil)
                  rc)))
 
+(defn- run-bridged
+       "the plain posture with the bridge (--serve FAMILY…): a program that defines its own memory, its fd_write / fd_read /
+   poll_oneoff shadowed by host functions — fd 1 cut into frames (each served by frame-op, its answer queued ahead of
+   stdin) and passed-through bytes, fd 2 straight out, fd 0 the queued answers then stdin, a poll that waits on fd 0
+   ready while answers are queued; every other call WASI's own, bounced through bridge_shim.wat"
+       [{:keys [engine dirs envs rest] :as env} module]
+       (let [store (w/wasmtime_store_new engine w/NULL w/NULL)
+             cx (w/wasmtime_store_context store)
+             err (w/wasmtime_context_set_wasi cx (wasi-config rest envs dirs))
+             _ (when-not (w/null? err) (fail "configuring WASI" err nil))
+             lk (w/wasmtime_linker_new engine)
+             _ (w/wasmtime_linker_allow_shadowing lk true)
+             err (w/wasmtime_linker_define_wasi lk)
+             _ (when-not (w/null? err) (fail "defining WASI" err nil))
+             ;; the bounce shim first, linked to WASI's own functions
+             wat (slurp (clojure.java.io/resource "vs/host/bridge_shim.wat"))
+             ^MemorySegment wb (w/alloc 16)
+             err (w/wasmtime_wat2wasm (w/cstr wat) (long (count (.getBytes ^String wat "UTF-8"))) wb)
+             _ (when-not (w/null? err) (fail "the bridge shim" err nil))
+             [shim serr] (compile-module engine (.toArray (.reinterpret ^MemorySegment (.get wb ValueLayout/ADDRESS 8) (.get wb ValueLayout/JAVA_LONG 0)) ValueLayout/JAVA_BYTE))
+             _ (when serr (die 1 "the bridge shim: " serr))
+             si (w/alloc 16)
+             trap (w/alloc 8)
+             err (w/wasmtime_linker_instantiate lk cx shim si trap)
+             _ (when (or (not (w/null? err)) (not (w/null? (w/deref-ptr trap)))) (fail "instantiating the bridge shim" err (w/deref-ptr trap)))
+             sx (fn [nm] (let [e (w/alloc 32)]
+                              (when-not (w/wasmtime_instance_export_get cx si (w/cstr nm) (long (count nm)) e) (die 1 "the bridge shim exports no " nm))
+                              e))
+             ^MemorySegment smem (.reinterpret ^MemorySegment (w/wasmtime_memory_data cx (.asSlice ^MemorySegment (sx "memory") 8 16)) (* 129 65536))
+             sw (.asSlice ^MemorySegment (sx "w") 8 16) sr (.asSlice ^MemorySegment (sx "r") 8 16) sp (.asSlice ^MemorySegment (sx "p") 8 16)
+             CHUNK 8388608
+             ^MemorySegment sargs (w/alloc (* 32 4)) ^MemorySegment sres (w/alloc 32) strap (w/alloc 8)
+             bounce (fn [caller f a b c d]
+                        (.fill sargs (byte 0))
+                        (doseq [[k v] (map-indexed vector [a b c d])] (.set sargs ValueLayout/JAVA_INT (long (+ 8 (* 32 k))) (int v)))
+                        (let [err (w/wasmtime_func_call (w/wasmtime_caller_context caller) f sargs 4 sres 1 strap)]
+                             (when (or (not (w/null? err)) (not (w/null? (w/deref-ptr strap))))
+                                   (throw (ex-info (str "the bridge shim: " (emsg err (w/deref-ptr strap))) {})))
+                             (long (.get sres ValueLayout/JAVA_INT 8))))
+             gmem (fn ^MemorySegment [caller]
+                      (let [^MemorySegment e (w/alloc 32)]
+                           (when-not (w/wasmtime_caller_export_get caller (w/cstr "memory") 6 e)
+                                     (throw (ex-info "the program exports no memory" {})))
+                           (case (long (.get e ValueLayout/JAVA_BYTE 0))
+                                 4 (.reinterpret ^MemorySegment (w/wasmtime_sharedmemory_data (.get e ValueLayout/ADDRESS 8)) 4294967296)
+                                 3 (.reinterpret ^MemorySegment (w/wasmtime_memory_data (w/wasmtime_caller_context caller) (.asSlice e 8 16)) 4294967296)
+                                 (throw (ex-info "the program's `memory` export is not a memory" {})))))
+             u32 (fn [^MemorySegment m a] (Integer/toUnsignedLong (.get m ValueLayout/JAVA_INT_UNALIGNED (long a))))
+             arg (fn [^MemorySegment a k] (Integer/toUnsignedLong (.get a ValueLayout/JAVA_INT (long (+ 8 (* 32 k))))))
+             iov (fn [mem iovs n] (vec (for [k (range n)] [(u32 mem (+ iovs (* 8 k))) (u32 mem (+ iovs (* 8 k) 4))])))
+             ^FileOutputStream stderr (FileOutputStream. FileDescriptor/err)
+             acc (StringBuilder.)
+             answers (java.util.ArrayDeque.)
+             pump (fn []
+                      (loop []
+                            (let [s (str acc) i (.indexOf s "\u001b")]
+                                 (cond
+                                  (neg? i) (do (.write stdout (bytes-of s)) (.setLength acc 0))
+                                  :else
+                                  (do (when (pos? i) (.write stdout (bytes-of (subs s 0 i))) (.delete acc 0 i))
+                                      (let [s (str acc)]
+                                           (cond
+                                            (and (< (count s) (count PREFIX)) (str/starts-with? PREFIX s)) nil
+                                            (not (str/starts-with? s PREFIX)) (do (.write stdout (bytes-of (subs s 0 1))) (.delete acc 0 1) (recur))
+                                            :else
+                                            (let [e (.indexOf s ^String TERM (count PREFIX))]
+                                                 (when-not (neg? e)
+                                                           (let [json (subs s (count PREFIX) e)]
+                                                                (.delete acc 0 (+ e (count TERM)))
+                                                                (.flush stdout)
+                                                                (doseq [b (bytes-of (frame-op env nil nil json))] (.addLast answers b))
+                                                                (recur))))))))))
+                      (.flush stdout))
+             answer! (fn [results v] (let [^MemorySegment r (.reinterpret ^MemorySegment results 32)]
+                                          (.set r ValueLayout/JAVA_BYTE 0 (byte 0)) (.set r ValueLayout/JAVA_INT 8 (int v))) w/NULL)
+             guarded (fn [f] (fn [env* caller args nargs results nresults]
+                                 (try (f caller (.reinterpret ^MemorySegment args (* 32 4)) results)
+                                      (catch Throwable t
+                                             (let [m (str "vs-jvm-host bridge: " (or (ex-message t) (str t)))
+                                                   b (.getBytes m "UTF-8")]
+                                                  (w/wasmtime_trap_new (w/cstr m) (long (alength b))))))))
+             write-fn (guarded
+                       (fn [caller a results]
+                           (let [^MemorySegment mem (gmem caller) fd (arg a 0) vs (iov mem (arg a 1) (arg a 2)) nw (arg a 3)]
+                                (case (long fd)
+                                      1 (let [tot (reduce (fn [t [p l]] (.append acc (latin1 (.toArray (.asSlice mem (long p) (long l)) ValueLayout/JAVA_BYTE))) (+ t l)) 0 vs)]
+                                             (pump)
+                                             (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nw) (int tot)) (answer! results 0))
+                                      2 (let [tot (reduce (fn [t [p l]] (.write stderr ^bytes (.toArray (.asSlice mem (long p) (long l)) ValueLayout/JAVA_BYTE)) (+ t l)) 0 vs)]
+                                             (.flush stderr)
+                                             (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nw) (int tot)) (answer! results 0))
+                                      (loop [[[p l] & more] vs tot 0]
+                                            (if (nil? p)
+                                                (do (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nw) (int tot)) (answer! results 0))
+                                                (let [n (min l CHUNK)]
+                                                     (MemorySegment/copy mem (long p) smem 65536 (long n))
+                                                     (.set smem ValueLayout/JAVA_INT 0 (int 65536)) (.set smem ValueLayout/JAVA_INT 4 (int n))
+                                                     (let [e (bounce caller sw fd 0 1 8) got (u32 smem 8)]
+                                                          (cond (and (not= e 0) (zero? tot)) (answer! results e)
+                                                                (not= e 0) (do (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nw) (int tot)) (answer! results 0))
+                                                                (< got l) (do (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nw) (int (+ tot got))) (answer! results 0))
+                                                                :else (recur more (+ tot (long got))))))))))))
+             read-fn (guarded
+                      (fn [caller a results]
+                          (let [^MemorySegment mem (gmem caller) fd (arg a 0) vs (iov mem (arg a 1) (arg a 2)) nr (arg a 3)]
+                               (if (= fd 0)
+                                   (let [[p l] (first vs)
+                                         got (cond (or (nil? p) (zero? l)) 0
+                                                   (pos? (.size answers))
+                                                   (loop [k 0] (if (and (< k l) (pos? (.size answers)))
+                                                                   (do (.set mem ValueLayout/JAVA_BYTE (long (+ p k)) (byte (.removeFirst answers))) (recur (inc k)))
+                                                                   k))
+                                                   :else (let [buf (byte-array l) r (.read System/in buf 0 (int l))]
+                                                              (if (pos? r) (do (MemorySegment/copy (MemorySegment/ofArray buf) 0 mem (long p) (long r)) r) 0)))]
+                                        (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nr) (int got)) (answer! results 0))
+                                   (loop [[[p l] & more] vs tot 0]
+                                         (if (nil? p)
+                                             (do (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nr) (int tot)) (answer! results 0))
+                                             (let [n (min l CHUNK)]
+                                                  (.set smem ValueLayout/JAVA_INT 0 (int 65536)) (.set smem ValueLayout/JAVA_INT 4 (int n))
+                                                  (let [e (bounce caller sr fd 0 1 8) got (u32 smem 8)]
+                                                       (MemorySegment/copy smem 65536 mem (long p) (long got))
+                                                       (cond (and (not= e 0) (zero? tot)) (answer! results e)
+                                                             (not= e 0) (do (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nr) (int tot)) (answer! results 0))
+                                                             (< got l) (do (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nr) (int (+ tot got))) (answer! results 0))
+                                                             :else (recur more (+ tot (long got))))))))))))
+             poll-fn (guarded
+                      (fn [caller a results]
+                          (let [^MemorySegment mem (gmem caller) in (arg a 0) out (arg a 1) n (arg a 2) nev (arg a 3)
+                                ready0 (when (pos? (.size answers))
+                                             (first (filter (fn [k] (and (= 1 (.get mem ValueLayout/JAVA_BYTE (long (+ in (* 48 k) 8))))
+                                                                         (= 0 (u32 mem (+ in (* 48 k) 16)))))
+                                                            (range n))))]
+                               (if ready0
+                                   (let [o (long out)]
+                                        (MemorySegment/copy mem (long (+ in (* 48 ready0))) mem o 8)   ; userdata
+                                        (.set mem ValueLayout/JAVA_SHORT_UNALIGNED (+ o 8) (short 0))
+                                        (.set mem ValueLayout/JAVA_BYTE (+ o 10) (byte 1))
+                                        (.set mem ValueLayout/JAVA_LONG_UNALIGNED (+ o 16) (long (.size answers)))
+                                        (.set mem ValueLayout/JAVA_SHORT_UNALIGNED (+ o 24) (short 0))
+                                        (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nev) (int 1))
+                                        (answer! results 0))
+                                   (do (when (> n 600) (throw (ex-info (str "poll_oneoff of " n " subscriptions") {})))
+                                       (MemorySegment/copy mem (long in) smem 0 (long (* 48 n)))
+                                       (let [e (bounce caller sp 0 32768 n 65528) k (u32 smem 65528)]
+                                            (MemorySegment/copy smem 32768 mem (long out) (long (* 32 k)))
+                                            (.set mem ValueLayout/JAVA_INT_UNALIGNED (long nev) (int k))
+                                            (answer! results e)))))))
+             _ (doseq [[nm f] [["fd_write" write-fn] ["fd_read" read-fn] ["poll_oneoff" poll-fn]]]
+                      (let [err (w/wasmtime_linker_define_func lk (w/cstr "wasi_snapshot_preview1") 22 (w/cstr nm) (long (count nm)) (w/functype-i32 4)
+                                                               (w/upcall f) w/NULL w/NULL)]
+                           (when-not (w/null? err) (fail (str "shadowing " nm) err nil))))
+             inst (w/alloc 16)
+             trap (w/alloc 8)
+             err (w/wasmtime_linker_instantiate lk cx module inst trap)
+             _ (when (or (not (w/null? err)) (not (w/null? (w/deref-ptr trap)))) (fail "instantiating the program" err (w/deref-ptr trap)))]
+            (let [rc (call-start cx inst)]
+                 (pump)
+                 rc)))
+
 (defn run
       "runs the program; -> its exit status"
       [args]
-      (let [{:keys [dirs envs rest template]} (parse-args args)
-            _ (when (empty? rest) (die 2 "usage: vs-jvm-host [--dir HOST::GUEST]… [--env NAME=VALUE]… [--template <builder.wasm>] <program.wasm> [args…]"))
+      (let [{:keys [dirs envs rest template serve]} (parse-args args)
+            ;; a host announces what it serves (vs.host/served reads VS_HOST_OPS); an explicit --env wins
+            envs (cond-> envs
+                   (and (seq serve) (not-any? (fn [^String e] (str/starts-with? e "VS_HOST_OPS=")) envs)) (conj (str "VS_HOST_OPS=" (str/join "," (sort serve))))
+                   (and (seq serve) (not-any? (fn [^String e] (str/starts-with? e "VS_HOST=")) envs)) (conj "VS_HOST=jvm"))
+            _ (when (empty? rest) (die 2 "usage: vs-jvm-host [--dir HOST::GUEST]… [--env NAME=VALUE]… [--template <builder.wasm>] [--serve endive] <program.wasm> [args…]"))
             program (first rest)
             cfg (w/wasm_config_new)]
            (w/wasmtime_config_wasm_threads_set cfg true)
@@ -311,9 +516,11 @@
                  _ (when merr (die 1 "compiling the program: " merr))
                  mem (first (filter (fn [{:keys [module name kind]}] (and (= module "env") (= name "memory") (= kind w/kind-memory)))
                                     (w/imports module)))]
-                (if mem
-                    (run-session {:engine engine :dirs dirs :envs envs :template template :rest rest} module
+                (cond
+                    mem (run-session {:engine engine :dirs dirs :envs envs :template template :rest rest} module
                                  (w/wasm_externtype_as_memorytype_const (:type mem)))
+                    (seq serve) (run-bridged {:engine engine :dirs dirs :envs envs :serve serve :rest rest} module)
+                    :else
                     (let [store (w/wasmtime_store_new engine w/NULL w/NULL)
                           cx (w/wasmtime_store_context store)
                           err (w/wasmtime_context_set_wasi cx (wasi-config rest envs dirs))
