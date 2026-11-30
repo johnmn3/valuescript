@@ -3,4 +3,6 @@
  :aliases
  {;; the host: clojure -M:run [--dir HOST::GUEST]… [--env NAME=VALUE]… <program.wasm> [args…]
   :run {:main-opts ["-m" "vs.host.jvm"]
-        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}}}
+        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+  ;; TD-10 PERF harness, scoreboard row 14 (the museum's in-memory probes, no python): clojure -M:museum <tree> …
+  :museum {:main-opts ["-m" "vs.host.museum"]}}}
