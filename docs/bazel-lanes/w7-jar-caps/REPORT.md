@@ -70,6 +70,35 @@ widening diffs in the consumer lockfile). This is the PREP item: the jar
 carries the manifest, from the lockfile, deterministically, and refuses a
 missing or unproven entry.
 
+## Gate (measured on the grok box, wasmtime 45.0.1, nice -n 19, no lock) — after Wave 4 landed
+
+Lock exception: teavm-driver G0.1 session 3 held `/workspace/bigjob.lock`
+from 01:19:47 ET (cap ~03:35 ET). The queue had not moved in ~50 min, and
+venue job W7-JAR-CAPS-2 had no receipt after 35 min. John forbids waits;
+this run was `nice -n 19` with no lock.
+
+Merged integration `9c8cd10153` into `claude/bazel-w7-jar-caps-wip` @
+`1c5a59a515` (assertion `4249fb0f94` kept). The miniature lockfile is
+byte-identical to the landed lock (`79fd73d240e42847a242ccebf7df5138422a87c1`).
+
+`VS_ENGINE=wasmtime bin/vs test -v build_jar_test` → **72/0**
+(`test/vs/build_jar_test.vs`: 72 passed, 0 failed, 0 walled).
+
+Assertion `caps-edn-byte-equal-lockfile-proven`: for every label in the
+landed miniature lock, the jar's `META-INF/vs/caps.edn` `:caps` is
+edn-equal to the lockfile's proven `:caps`, and `build-model/render-edn`
+of both maps is byte-equal.
+
+Two packs of the same inputs are byte-identical (same sha256):
+
+  | Target | sha256 (both packs) | bytes |
+  |---|---|---|
+  | `//src/mini:mini.core` | `5e5617ce28db05700fcf5b067331240d1c4729e7b70402ee5f53a0e207c5e675` | 1188 |
+  | `//src/mini:mini.app` | `fcc95d738cb53d150662d2f3a5363d2fadfa732a306270b008557fb4a5ed7d90` | 1183 |
+  | `//:mini_paths` | `b526720b49fe70c8cd99e589867b1b9178114d835fc1acbdbe1e1d6c02b4ba12` | 754 |
+
+Not landed onto integration, not merged, not tagged.
+
 ## Provenance
 
 Grok box. Tree: `claude/bazel-w7-jar-caps` on integration ae99ee3df7 plus the
