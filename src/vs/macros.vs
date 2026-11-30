@@ -3703,16 +3703,45 @@
             (-val-eq nm "bit-and") (-val-eq nm "bit-or") (-val-eq nm "bit-xor")))
       false)
     false))
+;; the loop bindings of a loop that takes over where another left off: every loop symbol bound to itself (i, acc, the flag,
+;; each counted step's state) — the hand-off of THE LONG LOOP below
+(defn- -f1-lb-self [cx i acc]
+  (let [fl (-f1-flag cx) sts (-f1-sts cx) n (vs.form-runtime/formCount sts)
+        a0 (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) i) i) acc) acc)
+        a1 (if fl (-acc-push (-acc-push a0 fl) fl) a0)]
+    (-make-vector (loop [j 0 x a1] (if (< j n) (recur (+ j 1) (-acc-push (-acc-push x (-fnth sts j)) (-fnth sts j))) x)))))
 ;; ARM 2: a vector, its count hoisted, its items by index
+;; THE LONG LOOP (P3, wave 8, 2026-11-30): where F is a numeric reducer (-f1-nored?: + * - max min bit-and bit-or bit-xor) the
+;; arm runs a loop whose element is a long — (int? x0), the emitter's inline edge test (jit_wasm.vs w5-emit-int-edge-test),
+;; then (long x0) — so the steps' arithmetic and the accumulator join the rung as the hand-typed (long x) chain does; at the
+;; first element that is not an int it hands i, the accumulator, the flag and the counted states to today's loop (bound to
+;; themselves, -f1-lb-self), which finishes the vector exactly as before. Same elements, same order, same F: the answers are
+;; today's. Not for other F: a body that consumes the element boxed reboxes the long (MEASURED, shipped pair f7a16406, n =
+;; 100,000, the two-loop shape of (filter some?) 668 ns and 0.69 allocations an element against 468 / 0.34). MEASURED, the
+;; hand shape on the shipped pair: (reduce + 0 (map (fn [x] (+ x 3)) v)) as today's loop 1,474 ns and 1.69 allocations an
+;; element, as the two loops 539 / 0.34 with the int? call (bench/perfc/runs-2026-11-30/p3-gate-1.txt)
 (defn- -f1-arm2 [cx s init]
-  (let [k (-fnth cx 3) n (-f1-t "n" k) i (-f1-t "i" k) acc (-f1-t "acc" k) x (-f1-t "x" k)]
+  (let [k (-fnth cx 3) n (-f1-t "n" k) i (-f1-t "i" k) acc (-f1-t "acc" k) x (-f1-t "x" k) x0 (-f1-t "x0" k)
+        gen-body (fn [lb]
+                   (-list3 (-sym "loop") lb
+                           (-list4 (-sym "if") (-list3 (-sym "<") i n)
+                                   (-f1-head cx (-list3 (-sym "let") (-vec2 x (-list3 (-core-sym "nth") s i))
+                                                        (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
+                                             (-f1-exit cx acc))
+                                   (-f1-exit cx acc))))
+        long? (-f1-nored? (-fnth (-fnth cx 1) 0))]
     (-list3 (-sym "let") (-vec2 n (-list2 (-core-sym "count") s))
-            (-list3 (-sym "loop") (-f1-lb cx i 0 acc init)
-                    (-list4 (-sym "if") (-list3 (-sym "<") i n)
-                            (-f1-head cx (-list3 (-sym "let") (-vec2 x (-list3 (-core-sym "nth") s i))
-                                                 (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
-                                      (-f1-exit cx acc))
-                            (-f1-exit cx acc))))))
+            (if long?
+              (-list3 (-sym "loop") (-f1-lb cx i 0 acc init)
+                      (-list4 (-sym "if") (-list3 (-sym "<") i n)
+                              (-f1-head cx (-list3 (-sym "let") (-vec2 x0 (-list3 (-core-sym "nth") s i))
+                                                   (-list4 (-sym "if") (-list2 (-core-sym "int?") x0)
+                                                           (-list3 (-sym "let") (-vec2 x (-list2 (-sym "long") x0))
+                                                                   (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
+                                                           (gen-body (-f1-lb-self cx i acc))))
+                                        (-f1-exit cx acc))
+                              (-f1-exit cx acc)))
+              (gen-body (-f1-lb cx i 0 acc init))))))
 ;; ARM 3: the seq walk, Clojure's reduce over seq / first / next
 (defn- -f1-arm3 [cx s init]
   (let [k (-fnth cx 3) c (-f1-t "c" k) acc (-f1-t "acc" k) x (-f1-t "x" k)]

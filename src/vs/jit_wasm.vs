@@ -10879,6 +10879,7 @@
 ;; every number: its value is evaluated, dropped, and the flag is 1. Before, a raw
 ;; int test treated 0 as false (and an f64 one 0.0), diverging from Clojure.
 ;; the test's position marks around its code (THE POSITION MARKS, above w5-emit-typed)
+(declare w5-int-edge-test? w5-emit-int-edge-test w5-emit-test-generic)
 (defn w5-emit-test [mb test env]
   (let [pm (rt-pos-enter mb test)
         r (w5-emit-test-node mb test env)]
@@ -10925,7 +10926,50 @@
                       (= (call-core-name test) "not="))]
       (w5-emit-eq-typekey mb test env negate (w5-eq-test-name-off test negate) true)
       :ok)
+    (w5-int-edge-test? mb test env)
+    (do (w5-emit-int-edge-test mb test env) :ok)
     :else (w5-emit-test-generic mb test env)))
+;; THE INT EDGE IN A TEST (P3, wave 8, 2026-11-30): (int? x) of a boxed local in test position reads the parameter edge's own
+;; predicate inline ($i32p, w5-emit-guard-test-one): nil no · below 65536 a raw scalar, yes · an INT32 box inside the slab,
+;; yes — and only any other value takes today's vs.core/num-int? call (a LONG past i32, a Double, a non-number). F1's indexed
+;; arm tests each element so (macros.vs -f1-arm2, THE LONG LOOP); before, the call was most of the hand shape's element
+;; (MEASURED, shipped pair f7a16406, n = 100,000: the two-loop shape with (int? x) 539 ns an element, the plain loop 1,474).
+;; vs.wasm.backend's d-int-edge-test is the DSL twin
+(defn w5-int-edge-test? [mb test env]
+  (and (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 1)
+       (w5-uni-env? env) (>= (numbox-scratch mb) 0)
+       (let [nm (call-core-name test) a (call-arg test 0)]
+         (and (or (= nm "int?") (= (uni-callee-name test) "vs.core/num-int?"))
+              (= (ir-type-key a) 0x4e4c4f43)
+              (< (w5-rung-mt a env) 0)
+              (= (w5-value-mt a env) (w6-mt-host))))))
+(defn w5-emit-int-edge-test [mb test env]
+  (let [ts (+ (numbox-scratch mb) 1)]
+    (w5-emit-typed mb (call-arg test 0) env)
+    (vs.jit.wasm-builder/local-tee mb ts) (vs.jit.wasm-builder/i32-eqz mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 1)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb ts)
+    (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+    (vs.jit.wasm-builder/i32-ge-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-test-generic mb test env)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-load mb 2 0)
+    (vs.jit.wasm-builder/i32-const mb -791621423) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 1)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-test-generic mb test env)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
 (defn w5-emit-test-generic [mb test env]
   (let [tmt (w5-emit-typed mb test env)]
     (cond
@@ -11283,7 +11327,13 @@
 ;; scope) or one of the band names; it allocates nothing only where it EMITS unboxed: a rung-typed op or a fused test
 ;; (w5-rung-mt / w5-rung-test? — the emitter's own typing, under the env the form runs under). Outside a rung frame the
 ;; same call boxes its result (runtime.box-i32 / the num-* row's call) and is not pure: its form opens a scope.
-(defn w5-sc-numeric-call? [node] (or (w5-rung-num-op? (w5-rung-op node)) (w5-ah-numeric-callee? node)))
+;; P3 (wave 8, 2026-11-30): a user namespace's Double literal reaches the emitter as (vs.core/rt-dbl-bits hi lo) — a Long past
+;; i32 as rt-lng-bits — of two i32 literals, which the rung emits as one f64 / i64 constant (w5-rung-call-mt ops 30 / 31): a
+;; numeric call too. Left out, every loop over a Double literal opened and closed a scope an iteration (VS_RUNG=why:
+;; `SCOPE-OPEN … first-impure=call:vs.core/rt-dbl-bits`; MEASURED, shipped pair f7a16406, (loop [i 0 x 0.25] … (+ (* x 0.999)
+;; 0.5)) 11.2 ns an iteration against 1.5 for the same loop on longs, r.so / r.sc in the loop body)
+(defn w5-sc-lit-call? [node] (let [op (w5-rung-op node)] (and (or (= op 30) (= op 31)) (w5-dbl-lit? node))))
+(defn w5-sc-numeric-call? [node] (or (w5-rung-num-op? (w5-rung-op node)) (w5-ah-numeric-callee? node) (w5-sc-lit-call? node)))
 (defn w5-sc-rung-call? [node env] (or (w5-rung-type? (w5-rung-mt node env)) (w5-rung-test? node env)))
 ;; F3a (c-speed Unit 1): a memory arm allocates nothing and holds nothing where it is the arm's own wasm instruction — a load
 ;; (40-45, one operand; it passes w5-sc-rung-call?, its class is long) or a store (50-55 inline, w5-mmap-store?) whose EVERY operand

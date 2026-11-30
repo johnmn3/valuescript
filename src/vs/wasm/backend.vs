@@ -4246,6 +4246,7 @@
                    (cu/form-conj (cu/form-range argc (fn [i] (d-host-operand cx (jw/call-arg node i) env))) noff)) host-type)))))
 
 ;; jw/w5-emit-test-node — a test's raw 0/1 i32 (the fused arms, else the generic decode)
+(declare d-int-edge-test)
 (defn d-emit-test-node
   [cx test env]
   (let [mb (cx-mb cx)]
@@ -4263,8 +4264,26 @@
       (jw/w5-eq-test-fusible? mb test env)
         (let [negate (and (not (= (jw/-wcnm test) "strict-equal?")) (= (jw/call-core-name test) "not="))]
           (cu/pair-form (d-emit-eq-typekey cx test env negate (jw/w5-eq-test-name-off test negate) true)))
+      (jw/w5-int-edge-test? mb test env)
+        (d-int-edge-test cx test env)
       :else
         (d-emit-test-generic cx test env))))
+
+(defn d-int-edge-test
+  "jw/w5-emit-int-edge-test: (int? x) of a boxed local — nil 0 · a raw scalar 1 · an INT32 box inside the slab 1 · else the call"
+  [cx test env]
+  (let [mb (cx-mb cx) ts (lsym (+ (jw/numbox-scratch mb) 1))
+        a (cu/pair-form (d-emit-typed cx (jw/call-arg test 0) env))]
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list2 'wasm/zero? (cu/dsl-list3 'wasm/local-tee ts a))
+                  0
+                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u ts (int-form 65536))
+                                1
+                                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u ts (slab-end))
+                                              (d-emit-test-generic cx test env)
+                                              (cu/dsl-list6 'wasm/if :- :i32
+                                                            (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load ts) -791621423)
+                                                            1
+                                                            (d-emit-test-generic cx test env)))))))
 
 ;; jw/w5-emit-test — d-emit-test-node's form, carrying the test's source-location record (THE POSITION MARKS, above
 ;; d-emit-typed)
