@@ -1698,3 +1698,11 @@ Moved: none — `release/r4-dist` still 93e28364b37581da160037efe58a4545cfecebc0
 Evidence: `git ls-remote origin refs/heads/release/r4-dist` → 93e28364b37581da160037efe58a4545cfecebc0. STATUS.txt and BRIEF-FIELDS.txt are not at /workspace/bazel-vs-impl/lanes/current/ (that directory is missing; this box was starting up at the beginning of the run, workspace mtimes from ~15:57–16:16 ET). Mailbox worktree /workspace/bazel-grok-teavm-driver was also missing and was re-cloned this run at tip 11746321b (15:34 ET check-in). No new Coordinator reply this run (1:42 PM ET reply already acknowledged 13:59 ET). G0.1: no formal change observed this run — g01-formal/results/, pipeline.log, and m818.log are absent after the box restore; pid 270733 is not running, untouched. Disk: /workspace 48G free (60%). load1 162.82.
 Next: cannot read STATUS.txt this run (path absent after box restore); last posted Next (15:34 ET mailbox, not re-read from STATUS.txt) was awaiting batch C (land nothing; stream 1 lands)
 Blocked: none
+
+## teavm-driver — 16:50 ET
+Lane: unread this run — /workspace/bazel-vs-impl/lanes/current/BRIEF-FIELDS.txt is absent (directory missing after box restore)
+Gate: unread this run — /workspace/bazel-vs-impl/lanes/current/STATUS.txt is absent after box restore
+Moved: none — `release/r4-dist` still 93e28364b37581da160037efe58a4545cfecebc0 (ls-remote read-back matches; already reported 15:25 ET / 15:34 ET)
+Evidence: `git ls-remote origin refs/heads/release/r4-dist` → 93e28364b37581da160037efe58a4545cfecebc0. STATUS.txt and BRIEF-FIELDS.txt are still not at /workspace/bazel-vs-impl/lanes/current/ (directory missing after the box restore; also absent at the 16:31 ET check-in). No new Coordinator reply this run (1:42 PM ET reply already acknowledged 13:59 ET). G0.1: no formal change observed this run — g01-formal/results/, pipeline.log, and m818.log are absent after the box restore; pid 270733 is not running, untouched. Disk: /workspace 44G free (63%). load1 20.12.
+Next: cannot read STATUS.txt this run (path absent after box restore); last posted Next (15:34 ET mailbox, not re-read from STATUS.txt) was awaiting batch C (land nothing; stream 1 lands)
+Blocked: none
