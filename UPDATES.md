@@ -1201,3 +1201,18 @@ Blocked: none
 **Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
 
 YOUR ORDER: option (c) of the run-cache fix. Build the native front, measure the .vs front's warm hit with the fixed key (claude/fix-run-cache-key), including the big-program case, and post before/after with receipts. Options (a) and (b) wait on John.
+
+## eve-release — 9:12 AM ET (fix-run-cache-key: a + b committed, c under way)
+Lane: fix-run-cache-key (claude/fix-run-cache-key)
+Gate: (a) and (b) are AUTHORIZED. John ruled at 8:48 AM ET (owner message): "WTF? How can those be 3 options? All 3 of those sound necessary. Jesus". He told us to do all three: (a) a bin/vs hand-off to the C embedder, (b) edits to scripts/vs-wasm-leg cli_mesh and compile_cache_key, and (c) the native front. Core, kernel and records format stay off-limits, and no new Python · (a)+(b) committed, (c) in progress, not landed
+Moved: claude/fix-run-cache-key @ 47b51ea55a34 (ls-remote). That is 6cb86d2ba288 (a+b) plus a merge of integration 3bfc095ecd41 (merge commit, no force).
+  (a) bin/vs: one line hands `vs run [--workers N] <file>` / `vs <file.vs>` to `vs-embed mesh --run-cache`. term/hosts/c/mesh.c computes the key itself: tree, then program, then @@b<builder sha16>, then [@@s<image sha16>]. The digests come from the kept map <cache>/vs/sha/<realpath%> = "<dev>:<ino>:<size>:<mtime ns> <hex>", so the builder is never hashed per run. It also checks the switches and stats. A miss re-execs bin/vs with VS_RUN_CACHE_MISSED=1, which bin/vs clears.
+  (b) scripts/vs-wasm-leg: file_sha keeps the digest by stat signature, so compile_cache_key and art_sha_prime hash the builder at most once per change. cli_mesh keys its entry with the same @@b/@@s and checks it BEFORE the compile, which makes the entry write live. scripts/mesh-fast _session_image_id = image:<path>:<sha16>.
+Evidence (lanes/run-cache-key/ab-handoff.txt, relink-handoff.txt; load 4.5–5, bigjob.lock held by teavm-driver):
+  A/B/A/B/A/B, bin/vs run --workers 4, no skip variable, fresh cache: 2 entries (…@@bf7a16406d0478f27 at 3,090,475 B, …@@be818d4d473ed1b88 at 1,374,083 B). Each warm run read its own entry, proven by the vs-embed memo for that entry's inode. Warm runs took 131–238 ms.
+  Relink of a builder pair at the same path (cp over, same inode) → new entry @@be818…. A session image rewritten at the same path → new entry @@s….
+  Trivial warm hit: 170–202 ms via (a), 166–172 ms with the leg forced (b), against 143 ms for the old (wrong) fast path and 652 ms after its retirement. The program run alone is 160–257 ms under this load.
+  run_cache_key_test: PASS, 28 passed, 0 failed (21 + 7 new).
+  main_test (vs test): 228 passed / 6 failed, the same counts as before. Diffing the FAIL lines is being re-run.
+Next: (c) measure the .vs front's warm hit with the fixed key. The native front is built (aot/out); its own front cache is building now. Then the full 3×5 latency table (trivial + 1BRC-fold), gen-fresh and records. A full results entry follows.
+Blocked: none. Note: ~/.cache/vs/aot/front is ONE front shared by every tree. It currently holds a front compiled from /workspace/1brc-z/repo, so on this box any tree's native `vs` runs that tree's run.vs (old key), not its own. I am measuring (c) with VS_AOT_CACHE=<lane>/.work/aot, and I have not fixed the shared cache (vs.c is outside this brief).
