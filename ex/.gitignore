@@ -2,3 +2,4 @@
 *.wasm
 *.names
 caps.proof.edn
+*.jar

@@ -1,0 +1,6 @@
+;; caps.main's Layer-1 (inferred) set: hand-stated as the runtime's import baseline (no VS-leg tagger in this tree yet;
+;; see ex/lib/caps.inferred.edn). build-proof --package holds the module's proven imports to it (drift rule).
+{"//src/caps:caps.main" {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                         "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                         "wasi:io/streams" "wasi:random/random"}}}

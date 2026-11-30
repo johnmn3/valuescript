@@ -11,7 +11,7 @@ repository root, and checks its exit code and its stdout against the lines under
 | [lib](lib/) | a library with `bazel.vs.edn` and its capability budget: built, consumed, budget checked | proven on the box; the Bazel build is a venue receipt |
 | app-static, app-repl, app-jvm | the three R4 shapes | lands with R4 |
 | installer | R5 | lands with R5 |
-| caps | a capability grant, a refused capability by name, the lockfile | to come |
+| [caps](caps/) | a capability grant, a refused capability by name, the lockfile and the jar caps.edn | proven on the box |
 | [reagami_counter](reagami_counter/) | cljs-thread's demo in the browser host | its own `check.vs` |
 
 ## The README rules
@@ -34,7 +34,7 @@ cc -O2 -Wall -Ispike/chicory-selfhost/aot -rdynamic -o spike/chicory-selfhost/ao
 cc -O2 -Wall -Ispike/chicory-selfhost/aot -DVS_AOT_DIR="\"$PWD/spike/chicory-selfhost/aot\"" -Wno-format-truncation \
    -o spike/chicory-selfhost/aot/out/vs-aot spike/chicory-selfhost/aot/vs-aot.c -ldl -lpthread -lm -lsqlite3
 VS_ENGINE=wasmtime bin/vs compile toolchain/check-examples.vs -o /tmp/check-examples.wasm
-spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ /tmp/check-examples.wasm "$PWD" ex/hello ex/lib
+spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ /tmp/check-examples.wasm "$PWD" ex/hello ex/lib ex/caps
 ```
 
 (the two `cc` lines are `spike/chicory-selfhost/aot/build.c`'s own steps for those two binaries; its full build
