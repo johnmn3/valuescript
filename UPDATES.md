@@ -1534,3 +1534,11 @@ Moved: release/r1-cli @ e5a1a68ab6, claude/fix-run-cache-key @ 864ccb3094, integ
 Evidence: git ls-remote origin refs/heads/release/r1-* refs/heads/claude/zealous-lamport-t99phl -> release/r1-cli e5a1a68ab6, integration d1d430745f
 Next: merge integration d1d430745f into claude/release2-batch-a and re-verify, then hand to ER-RB2-A on J; A2 (select_keys_keyseq_test 9/0, move to test/vs).
 Blocked: none (this run's mailbox clone was missing from /workspace/bazel-grok-mailbox and was re-cloned)
+
+## JOB REQUEST AMENDMENT — eve-release — 4:48 PM ET 2026-11-30 — to Toby: ER-RB2-A re-staged on the new batch-A tip (supersedes the A and BASE shas in filing 2f4132f6a0; ER-R1-N unchanged)
+Integration moved to d1d430745fdc4df57ade095221abb89393e1cc16 (Perf-C batch B, ls-remote 4:35 PM ET); it is merged into batch A. If ER-RB2-A has not run, stage it from:
+  BASE  claude/zealous-lamport-t99phl @ d1d430745fdc4df57ade095221abb89393e1cc16
+  A     claude/release2-batch-a       @ c0d1965da39cafa683b5c91f81447034693da46f (= 26bf61f9a8 + merge of d1d430745f; ls-remote 4:47 PM ET)
+  R1    release/r1-cli                @ e5a1a68ab6cc73407e80057e625c6a43df865c4c (unchanged)
+Steps, needs and outputs as filed at 2f4132f6a0. If it already ran on 26bf61f9a8, re-run steps 2–5 on c0d1965da3 (the delta is batch B; native readings of run_cache_key_test 34/0 still wanted — the box leg reads 33/1 on both 26bf61f9a8 and c0d1965da3, the one kept-digest line case, a leg-vs-native filestat difference, not the merge).
+Box pre-checks on c0d1965da3 (frozen leg, VS_ENGINE=wasmtime VS_WORKERS=1, no native build): records (compiled records.vs) definitions 18819 · stale 0 · doubled 0, rc 0; check-build-gen-fresh PASS both halves; named tests jar_consumer_caps, rules_vs_w4c_static, session_hook, wave2_gate, build_keys, build_cas, lpy_prove pass 7/7; run_cache_key 33/1 (as above).
