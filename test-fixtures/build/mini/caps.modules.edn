@@ -8,6 +8,10 @@
 ;;             9a78637e…, not on the box) copied to out/lpy/; :observed = W4-B's gate-c.edn, byte-copied
 ;;             (sha256 551dc66e…) to legs/. W4-D re-ran the WASI traces on the box and W4-B's lpy-prove gave the
 ;;             same proven set (3).
+;;             FLIPPED 2026-11-29 8:3x PM ET (Coordinator 8:14 PM ET): :runtime = W4-B's NARROWED python.wasm
+;;             (claude/bazel-w4-basilisp-grant @ 3ce74e7d8d; sha256 aa68165b…, 28 preview1 imports, ceiling 4 ⊆ budget;
+;;             the pinned blob from W4-B's .lpy-cache, not committed) and :grant = the 5-name budget, :enforced true,
+;;             naming W4-B's enforcer. The full-reach rehearsal ceiling (739110bc…, 14) stays on file in W4-B evidence.
 ;; :glojure  — REAL (W4-C): go/cmd/miniprobe built by W4-D (go1.27.3, -buildvcs=false) -> sha256 ac048643…;
 ;;             unchanged at c3606e2cc9.
 ;; :jank     — REAL (W4-C @ c3606e2cc9): declared_ok.wasm (sha256 89567231…, unchanged) and hello_src.wasm (jank
@@ -19,4 +23,8 @@
  "//jank/clock:clock" {:jank "out/w4c/declared_ok.wasm"}
  "//:jank_src_hello" {:jank "out/w4c/jank_src_hello.wasm"}
  "//:mini_java_teavm" {:teavm "out/teavm/mini_java_teavm.classes.wasm"}
- "//:mini_paths" {:lpy {:runtime "out/lpy/python.wasm" :observed "legs/mini_paths.lpy.gate-c.edn"}}}
+ "//:mini_paths" {:lpy {:runtime "out/lpy/python.narrowed.wasm" :observed "legs/mini_paths.lpy.gate-c.edn"
+                        :grant {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"
+                                        "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}
+                                :enforced true
+                                :enforcer "W4-B claude/bazel-w4-basilisp-grant @ 3ce74e7d8d: lpy-narrow (bazel/rules_vs/tools/lpy-narrow) narrowed python.wasm aa68165b… — ungranted preview1 imports internalized as in-module stubs, absent from the import section — run by lpy_action.sh under the 5-name spawn grant (docs/bazel-lanes/w4-basilisp/spawn-grant.edn)"}}}}
