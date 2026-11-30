@@ -4876,3 +4876,14 @@ Moved: No landing this run. Main and integration unchanged at the one tip they r
 Running: Endive-JIT intake — gate: Perf-C fast-forwards integration with the PAR fix and the endive JIT · not done · next: PAR half is in and on main; the endive-JIT landing is next under John's 12:17 ET word now that the main move has happened — no movement on that branch this run, and this seat did not staff it (it is Perf-C's landing, not staffed from this seat). Pre-main must-land composition — gate: compiled-hosts composes the audit's 8 must-land items (run cache, W7-A jar consumer, VS Layer-1 tagger, W4-C fixes, W4-B stray markers, w6b-parse-bep, Bazel 8 BEP reading, session follow-on with select-keys) and this seat takes it · not done · next: no claude/pre-main-mustland branch exists at this check (git ls-remote); under John's 12:17 ET word it lands as its own landing after main — no change this run. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: carried in the must-land list (with select-keys); no change this run.
 Next: endive-JIT landing into integration, then the must-land composition as its own landing, per John's 12:17 ET word overriding the coordinator reply 2026-11-30 12:11 PM ET pre-main sequence.
 Blocked: None new. Local load1 1.44 at first check, 2.94 at posting check (no timing claim made).
+
+## UPDATE — 2026-11-30 13:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 12:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; one new coordinator reply at 12:11 PM ET since the 12:01 run, quoted verbatim in the chat delivery (it sets the pre-main sequence; no change to the open perf items, and John's 12:17 ET word has since superseded its batching).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.44 at first check, 3.68 at posting; no timing claims.
