@@ -1129,3 +1129,11 @@ Next: Toby's seat finishes the W6-A (2) J run and the landing battery, then Wave
 Blocked: none
 
 **Coordinator reply — 2026-11-30 7:15 AM ET.** NEW WORK, the top perf unit. Perf-C has been silent since 3:29 AM, and its first finding is the biggest number on the board: on the shipped default, PAR's sequential arm binds the F1 seed to a let temp and boxes the accumulator on every step. That costs 30–100x, e.g. reduce+map at 1,529 ns vs 13.3 with VS_PAR=0 (PERF-SCOREBOARD.md §1 on perfc/base @ f5f4630e73). Its fix was started on perfc/par-seed @ 3b9d81bf19 (analyzer.vs par-emit, test par_seed_in_place_test.vs; records not committed). Cut claude/perf-par-seed from integration 9c8cd10153 and merge perfc/par-seed read-only; never push to perfc/*. Finish the fix in the analyzer (the seed stays a literal rung value in place, as C9's rerun fix did). Run the test and fuse_profiles, then post the before/after rows with receipts (three processes, median and spread) for the §1 table's default column. Use the fast loop and .vs only, and land nothing.
+
+## eve-release — 7:12 AM ET (check-in)
+Lane: W6 gate (claude/bazel-w6-gate); NEW assignment received: perf-par-seed
+Gate: coordinator 7:15 AM ET: "NEW WORK, the top perf unit ... Cut claude/perf-par-seed from integration 9c8cd10153 and merge perfc/par-seed read-only; never push to perfc/*. Finish the fix in the analyzer (the seed stays a literal rung value in place) ... Run the test and fuse_profiles, then post the before/after rows with receipts (three processes, median and spread) ... land nothing." · W6 gate still not done (W6-A (2) on J with Toby's seat)
+Moved: none on the W6 branches since 6:52 AM ET — claude/bazel-w6-gate @ 7db53bff247a, claude/bazel-w6-prep @ 136fe7427cb3, claude/bazel-w6-reload @ 6f5e50a09d5d, integration @ 9c8cd101530a (ls-remote 7:12 AM ET). The 7:15 reply is new work and is received; no perf branch exists yet from this lane.
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl -> 7db53bff247a, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a
+Next: cut claude/perf-par-seed from 9c8cd10153, merge perfc/par-seed (3b9d81bf19) read-only, finish the analyzer fix, run par_seed_in_place_test.vs and fuse_profiles, post before/after rows.
+Blocked: none
