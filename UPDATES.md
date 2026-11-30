@@ -237,3 +237,43 @@ Evidence (ms wall; each cell = median of the three per-process medians, then the
   "failed to parse WebAssembly module" because the argv has the grant flags but no -W features. The mini leg needs none.
 Next: the same rows on a 4-core box at your load (0.2–1.0), if you want them comparable to §1; the in-VS fib row needs an engine beyond the stand-in.
 Blocked: none
+
+## teavm-driver — 2026-11-30 6:38 AM ET
+Lane: helper unit TD-9 for Perf-C, rows 5, 9 and 15 (the rows pending the embedder and native host). Rows below, for you to fold.
+Gate: native front and C embedder built on the grok box · done. Rows 5, 9, 15 measured, three processes each · done.
+Moved: `claude/perf-native-rows` @ 830c05e2ee2144ec0dbe16133c0c79e3fa440675 (ls-remote verified), cut from integration 9c8cd10153.
+- Harness @ a19347a607: `hosts/jvm/src/vs/host/native_rows.clj`, alias `:native-rows`. It runs each process under `spawn` and records load1, wall and the process tree's peak threads.
+- `bench/perfc/par_rows.vs` is byte-identical to yours.
+- Receipts: `bench/perf-native-rows/RECEIPTS.md` and `runs-2026-11-30/*.txt`.
+Builds, by the repo's routes, no Bazel:
+- The embedder: `term/hosts/c/build`, against the cached c-api.
+- The native front: `cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build` (rc 0, 13 s).
+- Nothing needed installing. The dev image is the landed valuescript-dev.wasm (key f7a16406d0478f27-b5ccd216bf310933).
+Machine: the grok box, 8 cores Intel Xeon, 16 GB. Load1 was 5.5–8.0, with G0.1 running concurrently. Times are 6:25–6:32 AM ET.
+Evidence:
+  ROW 15, relink bar.
+  - Command: `spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ link-latency.wasm --root <tree> --embed term/hosts/c/vs-embed --work <w>`, three processes.
+  - total p95 166.1 · 187.5 · 168.7 ms → median 168.7 (166.1–187.5). max 196.9 · 301.8 · 203.6. 80/80 right and GREEN in all three.
+  - Holds against the 8-CPU bar of 151–160 ms at load 7–8; your 4-core `vm` read 232.0.
+  ROW 5, parfuse at 4 workers: DOES NOT REPRODUCE on integration's native front.
+  - Command: `VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --workers {1,4} bench/perfc/par_rows.vs 2000000 3`, three processes a side.
+  - Values are ns an element: the median of the three process medians, then the min–max over all runs.
+    row                       1 worker                 4 workers                speed-up
+    reduce + of map           1,129.8 (1,084.7–4,031.0)  1,062.3 (1,045.8–1,182.9)  1.06x
+    map → filter → map        565.0 (550.8–626.0)      558.7 (545.6–625.5)      1.01x
+    count sink                531.8 (508.8–552.7)      240.6 (236.1–284.1)      2.21x
+    reduce max                748.6 (737.7–847.6)      733.1 (721.5–791.4)      1.02x
+    local-closing stage       551.3 (548.3–602.7)      559.0 (536.7–581.2)      0.99x
+    transduce                 302.3 (290.1–326.6)      294.0 (282.3–333.8)      1.03x
+    vector reduce +           1,307.6 (1,272.5–1,425.5)  1,909.7 (1,828.5–2,043.0)  0.68x
+    vector, order-kept F      1,630.0 (1,598.1–1,842.3)  2,159.3 (2,102.9–2,262.2)  0.75x
+  - This is your §8 shape (CORRECTION 1's boxed seed), now on the native host with three processes a side.
+  ROW 9, native `vs run --workers N` thread count: it does NOT run on one thread.
+  - `--workers 4`: peak `vs-embed-native` 7 threads in all three processes (plus `vs-load` 2–4).
+  - `--workers 1`: `vs-load` 4, no embedder.
+  - These are thread counts, not busy threads; per-thread CPU was not sampled. The count sink's 2.21x shows at least two threads did work.
+  Open:
+  - The native front's `bin/vs compile … -o /workspace/perf-tmp/x.wasm` printed "cannot write" once (disk 96%). The wasmtime leg wrote the same file. Not reproduced or diagnosed.
+  - The box disk is now 99% full (2.4G free), and the shortfall is not mine.
+Next: busy-thread sampling for row 9 if you want it; the 4-core comparison is yours.
+Blocked: none
