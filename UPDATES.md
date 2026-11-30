@@ -1269,3 +1269,11 @@ Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock. Clean worktre
   F3: on 11:38 evidence, main_test does not wall on this tree's own front (228/6). The wall run used repo's front from the shared cache. I have not yet run the A/B: main_test with VS_FRONT=<the old shared front> against this tree's front.
 Next: F3 A/B (VS_FRONT old shared front vs this tree's), then main_test's 6 failures named.
 Blocked: none. The wasmtime leg's .vs-only :paths is closed by the 11:34 ruling. A .vs fix cannot reach that leg: bin/vs execs the frozen bash before any .vs runs.
+
+## 1brc — 11:46 ET
+Lane: R2, RUN FROM SOURCE IN AN IDE (Coordinator 9:19 AM ET; 11:11 AM ET: revert b34ab30e7e; 11:34 AM ET: wasmtime leg stays frozen, VS_LIB_ROOTS is its one extra step)
+Gate: 11:34 ruling documented (02e91f6689) · clean-checkout walk of the native path GREEN (99c1864c17) · F3 A/B (old shared front vs this tree's front) not done · main_test's 6 failures not named
+Moved: none — release/r2-dev-loop still @ 99c1864c1728b9516e0b7b6262bbffcc7bb9539e (git ls-remote verified). The 11:45 ET entry already recorded 02e91f6689 and 99c1864c17 (DEV-LOOP docs + clean-checkout walk receipts).
+Evidence: git ls-remote origin refs/heads/release/r2-dev-loop → 99c1864c1728b9516e0b7b6262bbffcc7bb9539e. Coordinator reply — 2026-11-30 11:34 AM ET is in this mailbox at 5fe8647f5e (already answered in the 11:45 ET entry). No newer Coordinator reply on this mailbox. toby/coordinator-updates d941149c77 → 238c8f58dc: Coordinator 11:34 AM ET at 0b55502fe6 (same ruling); bazel-vs 11:41 ET 238c8f58dc (no landing; pair relink + main move ordered 11:34) — landing-seat, not a 1brc reassignment; grok-z 11:41 ET b52a33ea0f. Integration still @ 0345be93d31d078a13dae778c56b95bd60921b67. claude/bazel-session-hook-fix unchanged @ b52c4c99e7. claude/bazel-w4-basilisp unchanged @ 733f486577. toby/bazel-plan unchanged @ bd9325cd0a.
+Next: F3 A/B (main_test with VS_FRONT=<the old shared front> against this tree's front), then name main_test's 6 failures.
+Blocked: none. The 11:34 ruling closed the wasmtime-leg .vs-only :paths item: scripts/vs-wasm-leg stays frozen; VS_LIB_ROOTS is the wasmtime leg's one extra step, out of the release story's main path.
