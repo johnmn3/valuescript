@@ -1014,6 +1014,17 @@
                            {:in :inherit :out :inherit :err :inherit
                             :env {"VS_HOST_CMD" (str (b/aot ctx) " --host --inherit-env --dir /::/")}}))))))
 
+(defn dist-run
+  "`vs dist static|dynamic|jvm <app> -o <out>` — THE DISTRIBUTION SHAPES (docs/release/DISTRIBUTION.md, R4):
+   toolchain/dist.vs compiled once (vs-tool), then run on the native launcher with the bridge on and `/` preopened —
+   it spawns the compile, vs-aot and cc through vs.host's proc family, which `vs run` does not serve. Its first word
+   the tree, then the words as written. The tool's exit code."
+  [ctx args]
+  (b/check-env* ctx)
+  (let [tool (or (b/vs-tool ctx "dist") (die "dist: the tool toolchain/dist.vs did not compile" 1))]
+    (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool (:vsroot ctx)] args)
+                       {:in :inherit :out :inherit :err :inherit}))))
+
 (defn- with-max-threads
   "ctx with VS_MAX_THREADS the parsed `--max-threads N` when one was given"
   [ctx m]
@@ -1032,6 +1043,7 @@
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
       :build (build-run ctx (:args p))
+      :dist (dist-run ctx (:args p))
       :eval (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :eval (:args p) false))
       :eval-form (with-scratch ctx "vs-e"
                    (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))

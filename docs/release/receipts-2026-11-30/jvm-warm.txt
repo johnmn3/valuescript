@@ -1,0 +1,4 @@
+Reflection warning, vs/host/endive_jit.clj:272:36 - reference to field typeSection can't be resolved.
+Reflection warning, vs/host/endive_jit.clj:272:26 - call to method getType can't be resolved (target class is unknown).
+hello from valuescript [] 499500
+endive-jit: miss 76c8c24a627fccee5ac5d4c5abb710f843539425600e62003eb8d5bdfcb4957e

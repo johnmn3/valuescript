@@ -605,6 +605,7 @@
                          {:do :build :verb "build" :args args})
       ;; no mesh verb (operator 2026-11-27, 2026-11-30 "fix it"): every run is multi-threaded
       (= verb "mesh") (die "there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)")
+      (= verb "dist") {:do :dist :verb "dist" :args args}
       (contains? #{"src" "src!"} verb) (src-verb ctx verb args)
       (clj-word? verb) (clj ctx argv)
       ;; the front's own children (vs.main.test): a --jobs file, a bounded windowed / core compile — the bash's

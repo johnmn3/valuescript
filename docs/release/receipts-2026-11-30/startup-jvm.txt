@@ -1,0 +1,13 @@
+SPAWN cwd /workspace/perf-native/hosts/jvm
+SPAWN env 
+SPAWN argv clojure -M:endive-jit /workspace/perf-tmp/r4/m/hello.jar --cache /workspace/perf-tmp/r4/m/jit --run-export _start
+REP 0 load1-start 12.53 load1-end 12.49 wall-ms 5318.7 exit 0
+  THREADS peak-total 28 peak-by-name {"java" 28} samples 44
+   hello from valuescript [] 499500
+REP 1 load1-start 12.49 load1-end 13.33 wall-ms 6192.2 exit 0
+  THREADS peak-total 27 peak-by-name {"bash" 2, "cksum" 1, "java" 27} samples 49
+   hello from valuescript [] 499500
+REP 2 load1-start 13.33 load1-end 13.91 wall-ms 6400.6 exit 0
+  THREADS peak-total 28 peak-by-name {"bash" 1, "java" 28} samples 52
+   hello from valuescript [] 499500
+SUMMARY wall-ms median 6192.2 min 5318.7 max 6400.6 n 3

@@ -55,6 +55,14 @@
                                   run.endive/wasm {:mvn/version "1.2.0"}
                                   run.endive/wasi {:mvn/version "1.2.0"}}
                      :main-opts ["-m" "vs.host.invs-endive-test"]}
+  ;; R4 shape (c): the runnable app jar (java -jar app.jar): clojure -M:endive-uber <in.jar> <out.jar>
+  :endive-uber {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                             run.endive/runtime {:mvn/version "1.2.0"}
+                             run.endive/wasm {:mvn/version "1.2.0"}
+                             run.endive/wasi {:mvn/version "1.2.0"}}
+                :main-opts ["-m" "vs.host.endive-uber"]}
+  ;; the receipts harness (TD-9, claude/perf-native-rows a19347a607; R4 DISTRIBUTION.md): clojure -M:native-rows machine|spawn …
+  :native-rows {:main-opts ["-m" "vs.host.native-rows"]}
   ;; its live test: clojure -M:endive-jit-test
   :endive-jit-test {:extra-paths ["test"]
                     :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}

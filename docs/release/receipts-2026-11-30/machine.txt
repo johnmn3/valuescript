@@ -1,0 +1,11 @@
+MACHINE host grok-bot-vm-524857728
+MACHINE cores 8 (/proc/cpuinfo processors)
+MACHINE cpu Intel(R) Xeon(R) Processor
+MACHINE mem 16386416 kB
+MACHINE uptime 11:50:18 up 2 days, 10:38,  0 users,  load average: 10.43, 11.85, 19.89
+MACHINE commit 1371689de2fc652eea7251c29d7b9322461b582b
+MACHINE java 21.0.13.1+2-1-deb13u1-Debian
+MACHINE wasmtime wasmtime 45.0.1 (83166ba31 2026-06-05)
+MACHINE built ../../spike/chicory-selfhost/aot/out/vs true
+MACHINE built ../../spike/chicory-selfhost/aot/out/vs-aot true
+MACHINE built ../../term/hosts/c/vs-embed true
