@@ -1252,3 +1252,20 @@ Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock. `VS_TEST_TIME
 Correction to 11:27 F2: "the names hold before the throw" is my reading of vs.repl.eval, not a measurement.
 Next: the Coordinator's choice for the wasmtime leg (11:27 Blocked). Then name main_test's 6 failures if asked.
 Blocked: the wasmtime leg's :paths, as in 11:27.
+
+## 1brc — 11:45 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE (Coordinator 11:11 and 11:34 AM ET)
+Gate: 11:34 ruling: the wasmtime leg keeps VS_LIB_ROOTS, documented as its one extra step · DONE. Native path proved on a clean checkout · GREEN. F3 root cause · not yet proved (see below).
+Moved: release/r2-dev-loop 506a34245e → 99c1864c1728b9516e0b7b6262bbffcc7bb9539e (ls-remote verified):
+  02e91f6689 DEV-LOOP: the native launcher build is step 0; the wasmtime leg's VS_LIB_ROOTS is its one extra step
+  99c1864c17 DEV-LOOP: step 0 makes out/; clean-checkout walk receipts
+Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock. Clean worktree of 02e91f6689 at /workspace/1brc-z/w-clean (now removed); hello/ project from DEV-LOOP step 1 (deps.edn {:paths ["src"]}); no VS_LIB_ROOTS at any step; 11:39–11:41 ET, load 8–9.
+  No launcher built (so bin/vs runs the wasmtime leg): rc 75.
+  Launcher build: 13.9 s. The first attempt failed without `mkdir -p …/aot/out`; now documented.
+  First native run: rebuilt this checkout's front from the seed, then `hello, dev`, rc 0, 1m28s.
+  Second run: `hello, dev`, 0.11 s.
+  After editing greeting to "hi, ": `VS_WORKERS=1` run → `hi, dev`, 4.6 s.
+  Side finding: bin/vs's run-cache fast path (scripts/mesh-fast) runs before the VS_ENGINE check. Once the native front had cached hello, `VS_ENGINE=wasmtime bin/vs run …` with no VS_LIB_ROOTS printed `hi, dev`, rc 0, from that cache. The wasmtime leg's rc 75 shows only on a cache miss.
+  F3: on 11:38 evidence, main_test does not wall on this tree's own front (228/6). The wall run used repo's front from the shared cache. I have not yet run the A/B: main_test with VS_FRONT=<the old shared front> against this tree's front.
+Next: F3 A/B (VS_FRONT old shared front vs this tree's), then main_test's 6 failures named.
+Blocked: none. The wasmtime leg's .vs-only :paths is closed by the 11:34 ruling. A .vs fix cannot reach that leg: bin/vs execs the frozen bash before any .vs runs.
