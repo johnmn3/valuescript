@@ -56,6 +56,16 @@ Measured on the box (TeaVM 0.14.1, C target, `ejt.Build`):
      wasm32 while class pointers are packed `>> 3` (trap "uninitialized element" on the first array clone). Exceptions
      use setjmp/longjmp lowered to wasm exception handling (`-mllvm -wasm-enable-sjlj`, wasmtime `-W exceptions=y`).
 
+  7. *TeaVM C file system* (`teavm-patches/core/.../CFileSystem.java`): `getByPath` cached entries only through a
+     weak reference and could return an entry the GC had just cleared (NPE in `File.length`). It now keeps a strong
+     reference while the entry is returned.
+  8. *Unmanaged class literals* (`teavm-patches/core/.../CodeGeneratorUtil.java`, `wasi-port/arrayclass.c`,
+     `wasi-port/core.c`): TeaVM's own compiler uses `Address.class` and friends as *data* (e.g.
+     `WasmGCDependencies.contributeBuffers` → `ValueType.parse`), but the C backend emits those literals as
+     `teavm_getClassObject(NULL)`: a segfault natively, and on wasm32 a silent write near address 0 (the run hung
+     with no output). Patch: such literals become a real, named, instance-less class created once in the dynamic
+     class pool (`teavm_unmanagedClassObject`), and `teavm_getClassObject(NULL)` is guarded.
+
 ## 3. What the JIT can emit on a host with no runtime compile
 
 A host that refuses `WebAssembly.compile` on runtime bytes leaves exactly these options:
