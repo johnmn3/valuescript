@@ -469,9 +469,20 @@
 
 (declare emit-parsed)
 
+(def fast-sections
+  "the sections the emitter reads from endive's model: type, import, function, code (every other section is copied
+   from the input bytes)"
+  [1 2 3 10])
+
 (defn parse
-  "module bytes -> endive's model (run.endive.wasm.Parser/parse)"
-  ^WasmModule [^bytes in] (Parser/parse in))
+  "module bytes -> endive's model. opts :validate (default true: endive's own validation; wasmtime validates the
+   emitted module again at compile) and :sections (default all: decode only these section ids)"
+  (^WasmModule [^bytes in] (Parser/parse in))
+  (^WasmModule [^bytes in {:keys [validate sections] :or {validate true}}]
+   (let [b (reduce (fn [^run.endive.wasm.Parser$Builder b id] (.includeSectionId b (int id)))
+                   (.withValidation (Parser/builder) (boolean validate)) sections)]
+     (.parse ^Parser (.build ^run.endive.wasm.Parser$Builder b)
+             ^java.util.function.Supplier (reify java.util.function.Supplier (get [_] (java.io.ByteArrayInputStream. in)))))))
 
 (defn emit
   "module bytes -> {:bytes emitted :functions n :instructions n :code-identical bool :ms {...}}; level 1 (-O) or 2 (-O2) runs the passes
@@ -481,12 +492,81 @@
    (let [t0 (System/nanoTime) m (parse in)]
      (emit-parsed in m level t0))))
 
+(defn- function-imports ^long [^WasmModule m]
+  (long (count (filter (fn [k] (= "FUNCTION" (str (.importType (.getImport (.importSection m) (int k)))))) (range (.importCount (.importSection m)))))))
+
+(defn model
+  "what the emitter reads of a parsed module: {:bodies FunctionBody[] (the code section) :nimp function imports
+   :nparams (fn [code index] parameter count)}; m is a WasmModule or already such a map (parse-chunked)"
+  [m]
+  (if (map? m) m
+      (let [^WasmModule m m]
+        {:bodies (.functionBodies (.codeSection m)) :nimp (function-imports m)
+         :nparams (fn [fi] (.size (.params (.getFunctionType (.functionSection m) (int fi) (.typeSection m)))))})))
+
+(defn parse-chunked
+  "the model (see model) through endive's public parser with the code section decoded in k pieces in parallel: one
+   small parse of the type and import sections (validation off) and the function section read here give the imports
+   and parameter counts;
+   the code section's bodies are split by byte size into k runs, each run framed as a module of its own (the input's
+   header and raw type section (and datacount, when present), a function section naming those bodies' types, a code
+   section of those bodies, byte for byte) and parsed with validation off; the decoded bodies are concatenated in
+   order. Bodies are decoded from the same bytes as in a whole-module parse, so the emitted bytes are the same
+   (the harness checks it)."
+  [^bytes in ^long k]
+  (let [secs (sections in)
+        sec (fn [id] (some (fn [s] (when (= id (first s)) s)) secs))
+        [_ cc csz] (sec 10)
+        ^WasmModule meta (parse in {:validate false :sections [1 2]})   ; endive checks function vs code counts even unvalidated
+        ts (.typeSection meta)
+        ;; the function section (type index per defined function), read here
+        ^ints ftypes (let [[_ c3] (sec 3) [cnt q] (rd-uleb in c3) a (int-array cnt)]
+                       (loop [i 0 q q] (when (< i (long cnt)) (let [[v q2] (rd-uleb in q)] (aset a i (int v)) (recur (inc i) q2))))
+                       a)
+        nimp (function-imports meta)
+        [n p0] (rd-uleb in cc)
+        n (long n)
+        ;; body i spans [bs[i], bs[i+1]) including its size prefix
+        bs (long-array (inc n))
+        _ (loop [i 0 p (long p0)]
+            (aset bs i p)
+            (when (< i n) (let [[sz q] (rd-uleb in p)] (recur (inc i) (+ (long q) (long sz))))))
+        raw (fn [id] (when-let [[_ c sz h] (sec id)] [(long h) (+ (long c) (long sz))]))
+        ^Buf prefix (let [^Buf o (buf 4096)]
+                 (.wa o in 0 8)
+                 (when-let [[a b] (raw 1)] (.wa o in a (- b a)))
+                 o)
+        datacount (raw 12)
+        k (max 1 (min k n))
+        total (- (aget bs n) (aget bs 0))
+        ;; cut points: the first body at or past each k-th of the bytes
+        cuts (vec (distinct (concat [0]
+                                    (for [j (range 1 k)]
+                                      (let [target (+ (aget bs 0) (quot (* j total) k))]
+                                        (loop [i 0] (if (and (< i n) (< (aget bs i) target)) (recur (inc i)) i))))
+                                    [n])))
+        piece (fn [^long a ^long b]
+                (let [^Buf o (buf (+ (.size prefix) (- (aget bs b) (aget bs a)) 64))
+                      ^Buf fo (buf 64) ^Buf co (buf (+ (- (aget bs b) (aget bs a)) 16))]
+                  (.wa o (.raw ^Buf prefix) 0 (.size ^Buf prefix))
+                  (uleb fo (- b a))
+                  (loop [i a] (when (< i b) (uleb fo (aget ftypes i)) (recur (inc i))))
+                  (.w o 3) (uleb o (.size fo)) (.wa o (.raw fo) 0 (.size fo))
+                  (when-let [[x y] datacount] (.wa o in x (- (long y) (long x))))
+                  (uleb co (- b a)) (.wa co in (aget bs a) (- (aget bs b) (aget bs a)))
+                  (.w o 10) (uleb o (.size co)) (.wa o (.raw co) 0 (.size co))
+                  (.functionBodies (.codeSection (parse (.bytes o) {:validate false :sections [1 3 10]})))))
+        parts (mapv deref (mapv (fn [[a b]] (future (piece a b))) (partition 2 1 cuts)))
+        bodies (into-array FunctionBody (mapcat seq parts))]
+    {:bodies bodies :nimp nimp
+     :nparams (fn [fi] (.size (.params (.getType ts (aget ftypes (int fi))))))}))
+
 (defn emit-parsed
-  "emit over an already parsed module m (of the bytes in); t0 the parse's start, or nil"
-  [^bytes in ^WasmModule m level t0]
+  "emit over an already parsed module m (of the bytes in: a WasmModule or a model map); t0 the parse's start, or nil"
+  [^bytes in m level t0]
   (let [t1 (System/nanoTime) t0 (or t0 t1)
-        bodies (.functionBodies (.codeSection m))
-        nimp (long (count (filter (fn [k] (= "FUNCTION" (str (.importType (.getImport (.importSection m) (int k)))))) (range (.importCount (.importSection m))))))
+        {:keys [bodies nimp nparams]} (model m)
+        nimp (long nimp)
         ^booleans sf (when (>= level 2) (sync-free bodies nimp))
         free? (fn [^long f] (and sf (>= f nimp) (aget sf (int (- f nimp)))))
         ^"[Lrun.endive.wasm.types.FunctionBody;" bodies bodies
@@ -501,7 +581,7 @@
           (uleb co (alength bodies))
           (dotimes [fi (alength bodies)]
             (let [^FunctionBody fb (aget bodies fi)
-                  np (.size (.params (.getFunctionType (.functionSection m) (int fi) (.typeSection m))))]
+                  np (nparams fi)]
               (.reset body)
               (aset nout 0 (+ (aget nout 0) (long (emit-body! body fb level np free? s s2 msz))))
               (aset ninstr 0 (+ (aget ninstr 0) (.size ^java.util.List (.instructions fb))))

@@ -25,9 +25,18 @@
 
 (defn- round
   "one round of every phase -> {:ms {phase ms} :sha {level sha} :out stdout}"
-  [^bytes in levels engine run? out-file]
+  [^bytes in levels engine run? out-file rot]
   (let [acc (atom {})
-        m (timed acc :parse (ew/parse in))
+        ;; endive's parse options (the public Parser.builder API), in an order rotated each round so none is always
+        ;; first (a sections-only parse WITH validation fails: endive's validator needs the global section, "unknown global 58" on fib); every variant is checked to emit the same -O bytes as the default parse
+        variants (vec (take 4 (drop (mod rot 4) (cycle [[:parse nil] [:parse-novalidate {:validate false}]
+                                                          [:parse-fast {:validate false :sections ew/fast-sections}]
+                                                          [:parse-chunked :chunked]]))))
+        ms (into {} (for [[k opts] variants] [k (timed acc k (cond (= opts :chunked) (ew/parse-chunked in (.availableProcessors (Runtime/getRuntime)))
+                                                                  opts (ew/parse in opts)
+                                                                  :else (ew/parse in)))]))
+        m (:parse ms)
+        vsha (into {} (for [[k mv] (dissoc ms :parse)] [k (wr/sha256-hex (:bytes (ew/emit-parsed in mv 1 nil)))]))
         emitted (into {} (for [l levels] [l (timed acc (keyword (str "emit-O" l)) (:bytes (ew/emit-parsed in m l nil)))]))
         top (get emitted (apply max levels))
         module (timed acc :compile (wr/compile! engine top))
@@ -37,6 +46,7 @@
     (w/wasmtime_module_delete module) (w/wasmtime_module_delete module2)
     {:ms (update-vals @acc first)
      :sha (update-vals emitted wr/sha256-hex)
+     :variant-sha vsha
      :exit rc
      :out (when run? (slurp out-file))}))
 
@@ -56,10 +66,11 @@
         bytes (Files/readAllBytes (Path/of ^String in (into-array String [])))
         out-file (str (Files/createTempFile "vs-bench" ".out" (into-array java.nio.file.attribute.FileAttribute [])))
         engine (wr/engine)
-        cold (round bytes levels engine run? out-file)
-        _ (dotimes [_ warm] (round bytes levels engine run? out-file))
-        rs (vec (repeatedly n #(round bytes levels engine run? out-file)))
-        ok (every? #(and (= (:sha %) (:sha cold)) (= (:out %) (:out cold)) (= (:exit %) (:exit cold))) rs)
+        rot0 (parse-long (get o "--rotate" "0"))
+        cold (round bytes levels engine run? out-file rot0)
+        _ (dotimes [k warm] (round bytes levels engine run? out-file (+ rot0 1 k)))
+        rs (vec (for [k (range n)] (round bytes levels engine run? out-file (+ rot0 1 warm k))))
+        ok (every? #(and (= (:sha %) (:sha cold)) (every? (fn [[_ s]] (= s (get-in cold [:sha 1]))) (:variant-sha %)) (= (:out %) (:out cold)) (= (:exit %) (:exit cold))) (conj rs cold))
         rc {:in in :in-bytes (alength bytes) :levels levels :n n :warm-rounds warm
             :jvm (System/getProperty "java.vm.version") :backend-version ew/backend-version
             :load (str/trim (Files/readString (Path/of "/proc/loadavg" (into-array String []))))
