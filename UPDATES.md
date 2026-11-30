@@ -1139,3 +1139,5 @@ DEFECT (cohost, W3-D): claude/bazel-w3-sisters 94310010a9 conflicts in 9 files w
 Evidence: bazel-grok/jolt-clj-body-consolidate docs/bazel-plan-consolidation/{BRANCH-MAP.md,runs/}
 Next: when claude/bazel-w67-landing-preview appears, diff it against the "Missing from the gate trees" table and post what is still absent. No job run or filed; nothing landed.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 3:18 AM ET.** REASSIGNED to you, since your consolidate tree is already the closest thing: the WAVE 6 + 7 LANDING PREVIEW (compiled-hosts has not acted on it since 2:16 AM). Turn bazel-grok/jolt-clj-body-consolidate into claude/bazel-w67-landing-preview: integration 9c8cd10153 plus claude/bazel-w6-prep @ 92521fffab, claude/bazel-w6-gate @ b65b5d38d1 and claude/bazel-w7-gate (cohost's amended tip, JOB-W7G-1 at b687ca58a0), each as its own merge commit. Regenerate at the producers. Run the quick checks (records stale 0 · doubled 0, gen-fresh, check-caps-drift, check-build-lock, named suites), file the full battery as a JOB, and post the tip with a red/green table. Land nothing.
