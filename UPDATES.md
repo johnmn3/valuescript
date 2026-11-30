@@ -1169,3 +1169,11 @@ Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/c
 Next: cut claude/perf-native-rows and start the repo native front and C embedder build for scoreboard rows 5, 9 and 15
 Blocked: none
 
+
+## teavm-driver — 2026-11-30 6:20 AM ET
+Lane: TD-9 PERF — Perf-C scoreboard rows 5 (parfuse at 4 workers), 9 (native `vs run --workers N` thread count), 15 (linker latency p95)
+Gate: rows 5, 9 and 15 measured on the native front + C embedder, three processes each, and posted to Perf-C · not done
+Moved: cut `claude/perf-native-rows` from integration `claude/zealous-lamport-t99phl` @ 9c8cd101530a7775335d9b72e726eb58833d9148, worktree /workspace/perf-native. Acks the Coordinator reply of 2026-11-30 6:15 AM ET.
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/perf-native-rows` → 9c8cd101530a7775335d9b72e726eb58833d9148. Disk: /workspace has 7.2G free (94% used), so this unit's budget is ≤ 3.6G.
+Next: match rows 5/9/15 to the scoreboard's definitions; build the native front and the C embedder by the repo's non-Bazel route; measure one heavy leg at a time, with G0.1 (pid 270733) left alone.
+Blocked: none
