@@ -87,6 +87,7 @@ Re-run after the label and wrapper fixes, still green:
 - `test/vs/build_tags_py_test.vs` — 34 passed, 0 failed
 - `test/vs/lpy_determinism_test.vs` — 13 passed, 0 failed (two-dir unit digest `d4283cbc…`)
 - `test/vs/lpy_prove_test.vs` — 36 passed, 0 failed (parser, refined caps, inferred ⊇ proven, ceiling, .vs digest gate)
+- `test/vs/lpy_grant_test.vs` — 122 passed, 0 failed (ceiling = import trace, grant ⊆ budget, check-world!, no-map fails, widened grant refused, stubs unreachable, out-of-grant call / startup trap logs, grant not widened)
 
 CLI: `toolchain/check-lpy-determinism.vs --proof …` exits 0 (`DETERMINISM OK d4283cbc…`).
 
@@ -102,3 +103,38 @@ W4-B-1 (re-file) is closed: Toby's venue receipt at 5:27 PM ET is RAN / PASS on 
 - (d) done on the box (harness digests equal `d4283cbc…`) and PASS on J (same unit digest in both orders).
 
 The W4-B gate is claimed: all four legs are done.
+
+## Spawn grant (W4-B defect, 2026-11-29 6:24 PM ET ruling)
+
+W4-D at `bazel-grok/jolt-clj-body-w4d` @ `da466a6b369a` filed that `//:mini_paths` `:lpy` fails packaging because `python.wasm` (rehearsal sha256 `739110bc…`) has a 14-interface reach against a 5-name budget. John's ruling (Toby, 6:24 PM ET): map the full reach as the ceiling, do not narrow it, and require `runtime reach ∩ spawn grant ⊆` the library's declared needs. Do not widen the budget to 14.
+
+Done on this follow-on branch:
+
+- Ceiling map on file: `docs/bazel-lanes/w4-basilisp/evidence/python.wasm-ceiling.edn` — 42 `wasi_snapshot_preview1` imports, 0 unknown, 14 interfaces, with the import-name trace. Rehearsal digest `739110bcce69…`.
+- Canonical venue digest `9a78637e…` was **not** re-proven: the blob is not on this box. `evidence/python.wasm-ceiling-9a78637e.edn` records the digest and the absence of a proof (gates fail a runtime with no map).
+- Official spawn grant is the 5-name budget (`docs/bazel-lanes/w4-basilisp/spawn-grant.edn`). Not widened.
+- Enforcement at instantiation: `lpy_action.sh` (default on; `LPY_GRANT=off` is diagnostic only) rewrites ungranted-only preview1 imports to `lpy_denied_preview1___` and preloads unreachable stubs (`bazel/rules_vs/tools/lpy-grant/`). Mixed imports `fd_read` / `fd_write` / `poll_oneoff` stay on host WASI because they also implement granted interfaces.
+- `.vs` tools: `src/vs/toolchain/lpy_grant.vs`, `toolchain/lpy-grant.vs` (`check-world!`, Roots, capability map, grant ⊆ budget, stub emission, patches).
+
+### Startup finding — grant not widened
+
+Under the official 5-name grant, `python.wasm` traps at instantiation/startup:
+
+`environ_sizes_get` (`wasi:cli/environment`) is called from `__wasilibc_initialize_environ_eagerly` ← `__wasm_call_ctors` ← `_start`, before any guest Python runs. Evidence: `docs/bazel-lanes/w4-basilisp/evidence/grant/strict-5-grant-startup.log` (box, 2026-11-29 6:46 PM ET, wasmtime 45.0.1, rehearsal `739110bc…`, `PYTHONHASHSEED=0`).
+
+With `PYTHONHASHSEED=0`, `random_get` is **not** called at startup (it was in the earlier baseline trace, which did not pin the hash seed). `proc_exit`, `sched_yield`, and `sock_*` were not required to compile `mini_paths`.
+
+A **diagnostic** run that also allowed `cli/environment` (still trapping random/exit/sockets/poll; **not** the official grant) compiled `mini_paths` and produced the same unit/pyc digests as the unpatched control of the same invocation (`d6841b47…`; `evidence/grant/{control,allow-env}-digests.txt`). The official grant is unchanged. The Bazel-path unit `0b9603ff…` / pyc `116a2be9…`/`d39d5650…` cannot be reproduced under the official 5-name grant, because CPython cannot start.
+
+### W4-D `build-proof --package`
+
+W4-D's tip at this run was `bazel-grok/jolt-clj-body-w4d` @ `dba46001c2` (reworked after `da466a6b369a` to the 6:24 PM ET shape: shipped proven = ceiling ∩ spawn grant ⊆ budget; UNPROVEN / OVER-GRANT / UNMAPPED are red). This lane does not patch W4-D's branch.
+
+Re-ran `toolchain/build-proof.vs --package` on the box against a one-target `//:mini_paths` root whose `:lpy` entry used this branch's grant (`:caps` = the 5-name budget, `:enforced true`, `:enforcer lpy_action.sh`) and the checked-in import-trace fixture `test-fixtures/lpy-grant/python-imports.wasm` (the same 42 preview1 imports / 14-interface reach as rehearsal `python.wasm` 739110bc…; fixture digest `8b99c75d…`).
+
+Result: **PASS** — `PACKAGED 1 legs of 1 targets`; `//:mini_paths :lpy` proven = the 5-name grant, `ceiling 14 caps`, `:enforced true`, observed (3) information only, status **PROVEN**. Evidence: `docs/bazel-lanes/w4-basilisp/evidence/grant/w4d-package-proof.txt` and `w4d-caps.proof.edn`.
+
+## JOB REQUEST
+
+W4-B-2 is a receipt request, not a blocker: confirm the ceiling map, the 5-name grant, the instantiation trap on `environ_sizes_get`, and that the grant was not widened. Script / pin: `docs/bazel-lanes/w4-basilisp/JOB-REQUEST-W4-B-2.md`.
+

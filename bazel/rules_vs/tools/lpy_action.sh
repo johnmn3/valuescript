@@ -56,6 +56,33 @@ if [ -z "$SITE" ] && [ -d "$PREFIX/site" ]; then
   SITE="$PREFIX/site"
 fi
 
+# Spawn grant (official :lpy 5-name grant). Instantiation links only granted
+# preview1 imports; ungranted-only names are renamed to lpy_denied_preview1___
+# and satisfied by unreachable stubs. LPY_GRANT=off skips this (diagnostic
+# only — do not package with it off). The original WASM digest is what --digest
+# checks, above; the patched copy has a different digest and is used only to run.
+GRANT_PRELOAD=""
+if [ "${LPY_GRANT:-on}" != "off" ]; then
+  HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+  GRANT_DIR="${LPY_GRANT_DIR:-$HERE/lpy-grant}"
+  if [ ! -f "$GRANT_DIR/stubs.wasm" ] || [ ! -f "$GRANT_DIR/denied-names.txt" ] || [ ! -f "$GRANT_DIR/patch_imports.py" ]; then
+    echo "lpy_action.sh: missing grant files under $GRANT_DIR" >&2
+    exit 2
+  fi
+  DIGEST_NOW=$(sha256sum "$WASM" | awk '{print $1}')
+  CACHE="${LPY_GRANT_CACHE:-${TMPDIR:-/tmp}/lpy-grant-cache}/$DIGEST_NOW"
+  mkdir -p "$CACHE"
+  PATCHED="$CACHE/python.granted.wasm"
+  STUBS="$CACHE/stubs.wasm"
+  if [ ! -f "$PATCHED" ] || [ ! -f "$STUBS" ]; then
+    cp -f "$GRANT_DIR/stubs.wasm" "$STUBS"
+    cp -f "$WASM" "$PATCHED"
+    python3 "$GRANT_DIR/patch_imports.py" "$PATCHED" "$GRANT_DIR/denied-names.txt"
+  fi
+  WASM="$PATCHED"
+  GRANT_PRELOAD="--preload lpy_denied_preview1___=$STUBS"
+fi
+
 # Guest layout: prefix at /, compile script at /tools/lpy_compile.py, plus any --dir the caller pre-arranged
 # by placing sources under the working directories passed after --.
 WASMTIME="${WASMTIME:-wasmtime}"
@@ -64,6 +91,9 @@ STACK="${LPY_WASM_STACK:-8388608}"
 # Collect guest preopens from env LPY_DIRS="host::guest host2::guest2"
 # Always map prefix to /, and the compile script's directory to /tools.
 CMD="$WASMTIME run --wasm max-wasm-stack=$STACK --wasi preview2"
+if [ -n "$GRANT_PRELOAD" ]; then
+  CMD="$CMD $GRANT_PRELOAD"
+fi
 CMD="$CMD --argv0 cross-build/wasm32-wasip1/python.wasm"
 CMD="$CMD --dir $PREFIX::/"
 

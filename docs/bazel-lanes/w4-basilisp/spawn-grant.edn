@@ -1,0 +1,65 @@
+;; :lpy spawn grant for //:mini_paths (W4-B).
+;; John's ruling 2026-11-29 6:24 PM ET: the runtime's FULL reach is the
+;; ceiling (see evidence/python.wasm-ceiling.edn). What must fit the
+;; library's budget is this grant: runtime reach ∩ spawn grant ⊆ budget.
+;; The grant equals the declared 5-name budget. It is not widened.
+;;
+;; Enforced at instantiation by lpy_action.sh: ungranted-only preview1
+;; imports are renamed to lpy_denied_preview1___ and satisfied by
+;; unreachable stubs (bazel/rules_vs/tools/lpy-grant/stubs.wasm).
+;;
+;; Startup finding (box, 2026-11-29 6:46 PM ET, wasmtime 45.0.1, rehearsal
+;; python.wasm 739110bc…, PYTHONHASHSEED=0): CPython's wasilibc constructors
+;; call environ_sizes_get (wasi:cli/environment) from
+;; __wasilibc_initialize_environ_eagerly ← __wasm_call_ctors ← _start,
+;; before any guest Python runs. The official grant therefore cannot start
+;; this python.wasm. The grant is not silently widened. Evidence:
+;; evidence/grant/strict-5-grant-startup.log.
+;;
+;; With PYTHONHASHSEED=0, random_get is not called at startup. proc_exit,
+;; sched_yield and sock_* were not needed to compile mini_paths (diagnostic
+;; only; not a grant change). Mixed imports fd_read / fd_write / poll_oneoff
+;; remain on the host WASI (they also implement granted interfaces).
+{
+ :leg :lpy
+ :target "//:mini_paths"
+ :enforced-at :instantiation
+ :enforced true
+ :enforcer "lpy_action.sh (W4-B instantiation: ungranted-only preview1 imports rewritten to lpy_denied_preview1___ and satisfied by unreachable stubs)"
+ :caps #{"wasi:filesystem/types"
+         "wasi:filesystem/preopens"
+         "wasi:io/streams"
+         "wasi:clocks/wall-clock"
+         "wasi:clocks/monotonic-clock"}
+ :budget #{"wasi:filesystem/types"
+           "wasi:filesystem/preopens"
+           "wasi:io/streams"
+           "wasi:clocks/wall-clock"
+           "wasi:clocks/monotonic-clock"}
+ :grant #{"wasi:filesystem/types"
+          "wasi:filesystem/preopens"
+          "wasi:io/streams"
+          "wasi:clocks/wall-clock"
+          "wasi:clocks/monotonic-clock"}
+ :denied-interfaces #{"wasi:cli/environment"
+                      "wasi:cli/exit"
+                      "wasi:cli/stderr"
+                      "wasi:cli/stdin"
+                      "wasi:cli/stdout"
+                      "wasi:io/poll"
+                      "wasi:random/random"
+                      "wasi:sockets/tcp"
+                      "wasi:sockets/udp"}
+ :denied-preview1 ["args_get" "args_sizes_get" "environ_get" "environ_sizes_get"
+                   "proc_exit" "random_get" "sched_yield"
+                   "sock_accept" "sock_recv" "sock_send" "sock_shutdown"]
+ :denied-module "lpy_denied_preview1___"
+ :roots {:preopens true :network nil :env nil
+         :wall-clock true :mono-clock true
+         :secure-random nil :insecure-random nil :insecure-seed nil
+         :stdin nil :stdout nil :stderr nil :exit nil
+         :terminal nil :http-client nil}
+ :startup-blocked {:capability "wasi:cli/environment"
+                   :import "wasi_snapshot_preview1/environ_sizes_get"
+                   :why "wasilibc __wasilibc_initialize_environ from __wasm_call_ctors / _start; CPython cannot start without argv/environ. Confirmed with PYTHONHASHSEED=0. Not added to the grant."}
+}
