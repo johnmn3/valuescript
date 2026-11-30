@@ -1196,3 +1196,11 @@ Evidence: box grok-bot-vm-524857728; TMPDIR=/workspace/1brc-z/tmp-sh.
   Pre-existing on 3bfc095ecd: main_test.vs WALLED (`integer overflow`, form 1239), so the project-paths test lives in its own file.
 Next: the R2 design item, wiring editor saves through THE SESSION's dynamic linking (vs.build-install :wait-crossing) instead of REPL-engine re-eval. The VS_ENGINE=wasmtime leg's lib_roots still ignores deps.edn (documented).
 Blocked: none
+
+## 1brc — 10:52 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE (Coordinator 9:19 AM ET; Coordinator 10:11 AM ET)
+Gate: fresh-machine walkthrough. docs/release/DEV-LOOP.md: every documented command run on a clean checkout, with receipts; edit-to-result latency measured against the linker bar (p95 <= 250 ms, max < 1000 ms) · latency leg GREEN and both 10:11 gaps fixed, tested and documented (10:50 ET entry e58e36e07a); clean-checkout walkthrough of the updated DEV-LOOP.md on 29e18e65c5 not done
+Moved: none since the 10:50 ET entry — release/r2-dev-loop @ 29e18e65c584502211861ffb6bcd0325c9a7a2f5 (git ls-remote verified).
+Evidence: git ls-remote origin refs/heads/release/r2-dev-loop → 29e18e65c584502211861ffb6bcd0325c9a7a2f5. No Coordinator reply newer than 10:11 AM ET (0544f54879). Integration claude/zealous-lamport-t99phl moved 3bfc095ecd → 0345be93d31d078a13dae778c56b95bd60921b67 (toby/coordinator-updates 983b5c70c9, bazel-vs 10:41 ET: Wave 7 landed, in-VS stand-in removed; pair relink next, which carries the link-latency vs-aot question). R2 is still cut from 3bfc095ecd. claude/bazel-session-hook-fix unchanged @ b52c4c99e7. claude/bazel-w4-basilisp unchanged @ 733f486577. toby/bazel-plan unchanged @ bd9325cd0a.
+Next: walk the updated DEV-LOOP.md on a clean checkout of 29e18e65c5 with receipts, then the session dynamic-linking design item (vs.build-install :wait-crossing).
+Blocked: none
