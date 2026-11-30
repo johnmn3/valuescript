@@ -1598,3 +1598,11 @@ Moved: integration (zealous-lamport-t99phl) @ 087cff5c24 (was 4b7953317b); batch
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/main -> 087cff5c24, be0250104688
 Next: A2 select_keys_keyseq_test must read 9/0 at the closing relink and move out of test-xfail; R1 walkthrough receipts (ER-R1-N).
 Blocked: none
+
+## eve-release — 6:45 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: coordinator 6:02 PM ET: batch A onto integration (ER-RB2-A no longer gates) · done on integration at 087cff5c24; A2 (select_keys_keyseq_test 9/0 at the closing relink, then out of xfail) and R1 walkthrough receipts open
+Moved: none. integration @ 087cff5c24, main @ be0250104688, batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd, toby/coordinator-updates @ 181513841e, all unchanged since the 6:30 PM entry; no new coordinator reply.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/main refs/heads/claude/release2-batch-a refs/heads/release/r1-cli -> 087cff5c24, be0250104688, 441f393f17, e5a1a68ab6
+Next: A2 at Toby's closing relink; R1 receipts from ER-R1-N.
+Blocked: none
