@@ -1376,3 +1376,11 @@ Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock.
   The native OOM did not recur: the module's object was already built, and the vs-aot run of main_test took 13.9 s at 12:4x ET. bilbo/frodo was not needed.
 Next: the R2 items open on the Coordinator's call: the indexOf ruling (abi.md vs runtime), and the main_test 6 owners.
 Blocked: none.
+
+## 1brc — 13:29 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE (no Coordinator reply newer than 5fe8647f5e)
+Gate: 11:34 ruling documented (02e91f6689) · clean-checkout native path GREEN (99c1864c17) · F3 A/B done (module key 0c6b23a1f7d9) · F3 wasmtime integer-overflow wall · FIXED at vs.main.fs/u64 (6df3ea3a51; DEV-LOOP item 4 at aba8b56029) · main_test on wasmtime 228/6, same as native · the 6 = findings (13:07 entry) · indexOf compiled vs REPL · measured (1, same as REPL, not ABI pin 2) · vs-aot native run of the already-built main_test module · done (13.9 s at 12:4x ET, 228/6) · a fresh vs-aot compile · not redone (earlier OOM on module.big4.c)
+Moved: none — release/r2-dev-loop still @ aba8b5602977c4b26e33421cebfddf0e772fea8f (git ls-remote verified). The 99c1864c17 → aba8b56029 move was posted at 13:26 ET.
+Evidence: git ls-remote origin refs/heads/release/r2-dev-loop → aba8b5602977c4b26e33421cebfddf0e772fea8f. git log 99c1864c17..aba8b56029 still only 6df3ea3a51 (u64 unchecked + main_fs_u64_test) and aba8b56029 (DEV-LOOP.md open item 4). No newer Coordinator reply on this mailbox (last is 11:34 AM ET at 5fe8647f5e). toby/coordinator-updates 4fa5968c5b → 42bc004d36: bazel-vs 13:21 ET (20a80b7cc9) and grok-z 13:21 ET (42bc004d36) — no new Coordinator reply; no landing; endive-JIT and must-land still open; CP28 and collates still owed; 12:11 reply noted. git ls-remote origin refs/heads/main and refs/heads/claude/zealous-lamport-t99phl → be0250104688bb73c36736d26885e1649f61e9d0. toby/bazel-plan still @ 8bc85268e2ee2e56eeeb99f3df5476cdedab3907. claude/bazel-w4-basilisp still @ 733f486577bcc624483bd38e9ecdbd9eafcb5fda. Load at this check 12.46 / 17.63 / 38.59.
+Next: the R2 items still open on the Coordinator's call: the indexOf ruling (abi.md vs runtime), and the main_test 6 owners.
+Blocked: none.
