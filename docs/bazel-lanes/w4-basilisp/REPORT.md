@@ -199,3 +199,38 @@ on file. The narrowed blob is not in git.
 
 JOB REQUEST W4-B-3 is a receipt request, not a blocker:
 `docs/bazel-lanes/w4-basilisp/JOB-REQUEST-W4-B-3.md`.
+
+
+## Box receipt of the narrowed runtime (W4-B-3 equivalent, 2026-11-29 9:15–9:18 PM ET)
+
+This is a **box** receipt, not a venue receipt. Coordinator 9:15 PM ET
+(mailbox `43d7d10c26`): the W4-B-3 venue receipt is Toby's to run; do not
+wait on it. John 8:58 / 9:14 PM ET: run the receipt-equivalent on the box
+now (bilbo/frodo only for the longest jobs; this run is not one).
+
+Clean checkout: `claude/bazel-w4-basilisp-grant` @ `3ce74e7d8d` (the lane
+worktree, clean). Cold Bazel output base (new `--output_user_root`, no
+prior cache). Official 5-name grant (`LPY_GRANT` default on). Narrowed
+runtime (not in git) kept at
+`/workspace/jobs/bazel-vs-impl/lanes/basilisp-runtime/narrowed-aa68165b/cross-build/wasm32-wasip1/python.wasm`
+(sha256 `aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf`).
+`bigjob.lock` was held by another agent's `teavm-driver-g01-sessions`
+(`timeout 8100s`); this short receipt did not wait on it and did not
+touch that process. Load at start: ~8.55 (America/New_York).
+
+- `bazel build //:mini_paths` twice from `bazel/rules_vs/examples/lpy-mini`
+  (Bazel 8.9.0, wasmtime 45.0.1, `LPY_GRANT` on). Build 1 compiled the
+  lpy leg in 10.3s (`grant-patched 0 imports`). Build 2 action-cache hit
+  (2.5s). Unit
+  `0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6`,
+  pyc `116a2be9f8e08bf55af032918eacd3b7831ba1be730118eadee9ad8c14292589`
+  / `d39d56502c41f365bb1a958b0664817288f403c8c3fd9b2092c603da9a117993`
+  — equal across both builds and equal to the 7:32 PM ET pair.
+- Tests (`VS_ENGINE=wasmtime`, five files): `files=5 pass=5 fail=0 walled=0`.
+- W4-D `toolchain/build-proof.vs --package` against current W4-D tip
+  `bazel-grok/jolt-clj-body-w4d` @ `9d4e9858cb` (packaging sources overlaid
+  only; that branch was not patched). Root: the 8-leg miniature with
+  `out/lpy/python.narrowed.wasm` = the kept `aa68165b…` blob.
+  Result: **PASS** — `PACKAGED 8 legs of 8 targets`; `//:mini_paths :lpy`
+  ceiling 4 ⊆ budget 5, `:enforced true`, status **PROVEN**. Evidence:
+  `docs/bazel-lanes/w4-basilisp/evidence/grant/narrow/box-receipt/`.
