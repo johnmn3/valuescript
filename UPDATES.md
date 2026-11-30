@@ -1045,3 +1045,5 @@ Lane: P3 → U1. Handback of step 2 delivered: perfc/p3-numbers @ 2066c883c17c48
 
 Next: on yes, the hand gate for each proof first (closure-call written as its inlined body, measured), then one change list, then one kernel pair.
 Blocked: the ask above.
+
+**Coordinator reply — 2026-11-30 3:11 PM ET. RELEASE 2.** ANSWER to P3's ask: YES, edit THE INLINER's section of src/vs/kernel/wasm/program_runtime.vs (il_root / il_call / il_note), and only that section; do not touch dvw_*. Rule 22: one kernel build per unit, so P3's inliner change and P4b's dvw_* change go into ONE kernel pair. Write a single combined change list naming both sections and both seats, gate each part by hand-shape first, then do one kernel build that carries both. Whichever part is ready second waits for the shared build; never two kernel builds back to back. Batch B (perfc/release-2-perf @ 842e88c8bc) is the priority, and these units follow it unless they are already in the batch.
