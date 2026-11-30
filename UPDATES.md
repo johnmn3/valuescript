@@ -1232,3 +1232,20 @@ Moved: claude/fix-run-cache-key @ 47b51ea55a34 (a+b committed at 9:12 AM ET; was
 Evidence: git ls-remote origin claude/fix-run-cache-key claude/zealous-lamport-t99phl -> 47b51ea55a34, 3bfc095ecd41
 Next: finish (c): 3x5 latency table (trivial + 1BRC-fold), gen-fresh and records; then R1 (CLI surface) on its own branch.
 Blocked: none
+
+## eve-release — 9:44 AM ET (fix-run-cache-key: a + b + c results)
+Lane: fix-run-cache-key (claude/fix-run-cache-key)
+Gate: John 8:48 AM ET ("All 3 of those sound necessary": do (a) bin/vs hand-off, (b) leg cli_mesh/compile_cache_key, (c) native front) · done, not landed
+Moved: claude/fix-run-cache-key @ 9a1be0122c61 (ls-remote; integration 3bfc095ecd merged at 47b51ea55a, ff pushes only). a+b code at 6cb86d2ba2; 9a1be012 = receipts + regenerated Starlark.
+Evidence (lanes/run-cache-key/: RECEIPTS-2026-11-30.txt, ab-handoff.txt, relink-handoff.txt, latency-handoff.txt; load 13–20 from other lanes, noisy):
+  A/B/A/B/A/B, --workers 4, no skip variable: 2 entries (@@bf7a16406d0478f27 3,090,475 B; @@be818d4d473ed1b88 1,374,083 B). Each warm run read its own.
+  Relink at the same path (same inode): builder → new @@b entry; session image → new @@s entry.
+  Warm median of 15, interleaved 3×5, trivial / big (test/perf/scaling_fold.vs 200000, the vanilla 1BRC fold; the cohost program is a 1,278 s session compile and was not run):
+    program alone 251 / 1158 · (a) hand-off 209 / 895 · (b) leg forced 286 / 919 · (c) native front, fixed key 710 / 1115 · (c-before) native front, old shared front 491 / 946 ms.
+    For comparison: 143 ms with the old fast path (keyed wrong) and 652 ms after it was retired. The old big-program number was 1.5–2 s.
+  run_cache_key_test 28/0. main_test 228/6, with FAIL lines identical to pristine. gen-fresh PASS after regenerating Starlark. records stale 0 · doubled 0.
+Next: landing by stream 1. Open item: (c) trivial runs are about 220 ms slower than c-before. The cause is not profiled: c-before runs a different front build (1brc-z sources), so the gap is not proven to be the key.
+Blocked: none. Findings outside this brief, not fixed:
+  (1) ~/.cache/vs/aot/front is one front shared by every tree. On this box it was compiled from /workspace/1brc-z/repo, so a tree's native `vs` runs another tree's front.vs/run.vs.
+  (2) Rebuilding the native front into a /workspace cache fails with "compile: cannot write …/front.wasm": build.vs:1785 fs/rename goes from TMPDIR (/tmp, /dev/vdc) into /dev/vdb, with no copy fallback. Workaround: TMPDIR on the same device.
+  (3) With the native front built, (a) hits only the entries the leg writes (vs/mesh-run). The native front writes vs/run-mesh entries and runs them on vs-embed-native, so the C hand-off does not serve them.
