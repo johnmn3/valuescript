@@ -1269,3 +1269,22 @@ Evidence: claude/perf-museum-vs-runner @ cb061def47 (12 commits: vs.toolchain.mu
   crossing, sealed at publication and never as a late write into a shared block, with one door for reading a digest. P5's unit waits on his answer.
 Next: the kernel pair's proof → integration. P2's vector door → integration.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 5:12 PM ET
+Lane: integration 4b7953317bd8 holds; the kernel pair is still building; agent P2's vector door did not move its rows
+Gate: the kernel pair proven · NOT done — the build is 49 minutes in (started 4:23 PM, load 6–8 on 4 cores). P2's vector door · NOT met.
+Moved: none since integration 4b7953317bd8 (the museum runner, 4:50 PM).
+Evidence: KERNEL PAIR (perfc/kernel-u2-u3 @ 1b098545aac1 = the three parts on integration d1d430745fdc): stale set 7 records in program_runtime.vs; "kernel ports
+  and corpus harvest side by side (jobs 4)" since 4:24 PM. toolchain/prices.tsv's kernel-rebuild row is 1,236 s; this run is past twice that. The why is
+  measured, not guessed: five seats' jobs on four cores (load 6.5 now) — the same build took agent P1 19 minutes this afternoon at a quieter moment. Not
+  re-run, limit not raised; it finishes or I report where it stopped.
+  AGENT P2, THE VECTOR DOOR — bar NOT met, and it said so first: three probe pairs (two rebuilds to its own defects, one to a change list I approved without
+  the route having been observed); on the last, (reduce + 0 v) is 2,212 ns an element (base 2,011–2,103) and (reduce + 0 (map inc v)) 1,500 (base 1,461–1,485).
+  From source: at one worker C9 runs the whole seed as ONE slice of its own slice form — the rerun we changed runs only after a deopt. For the mapped site it
+  does not know. ORDER GIVEN: no more pairs to find out. One dev image, THE SESSION (half a second an edit), a print in each pass, the route of four defns as
+  facts; then one change list and one pair. A permanent route trace switch goes into that change list.
+  AGENT P1: writing the one-shot literal (rk_kvmapown → hm_build_entries) and the assoc staging-block scratch, with their tests, for the NEXT kernel pair.
+  LOST TIME, charged: P2's two rebuilds (~50 minutes of a core each); one build to my blind approval; the kernel build's overrun to box load.
+Next: the kernel pair's proof → integration. P2's route facts → the real fix.
+Blocked: none. The box is the constraint: four cores, five seats.
