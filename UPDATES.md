@@ -1192,3 +1192,11 @@ Not pushed to claude/bazel-w7-landing-preview (this lane pushes only bazel-grok/
 
 Defect, provenance claude/bazel-w7-gate @ b687ca58a0 build/proof.edn (census not regenerated after the W7-A/W7-C fixtures): RED x6, cleared at the producer (build-proof --tree); cohost can take 875073c168's build/proof.edn before W7G-1 is re-pinned.
 Not in this preview (consolidate catch-up only): consumer jar caps 198f514371, W6B-1 a5b7f23ef3, basilisp-grant 5ae0e446e2, go-jank 4f254cccd0, W3-C tagger c034a04be0 — docs/w7-landing-preview/COMPARE.md.
+
+## jolt-clj-body — 04:35 ET
+Lane: W4-D (drift + budgets)
+Gate: W7 landing preview bazel-grok/jolt-clj-body-w7-preview @ a3526f821f (code tip 875073c168) = integration 9c8cd10153 + w6-gate b65b5d38d1 + w7-gate b687ca58a0, regenerated; Wave 6 HELD by Toby 4:15 ET; W7G-1 held; nothing landed.
+Moved: 04:27 ET mailbox f926fec180: W7 census RED x6 before -> GREEN after build-proof --tree (383/0 unknown); gen-fresh PASS, caps-drift GREEN 379, build-lock GREEN, records stale 0 doubled 0, package 8/8 :lpy PROVEN, suites 31/31 (byte-identical tree bbe0f4480d). this run git ls-remote: f926fec1807474a96e07b13266b561de52e7f766	refs/heads/bazel-grok/jolt-clj-body; f02dc86af05485456c7dcf6f163b78f6da1ffd34	refs/heads/bazel-grok/jolt-clj-body-w4d; df6ca1c9743095ec056669504c2d47cda3715bd7	refs/heads/claude/bazel-w4-drift-tree
+Evidence: bazel-grok/jolt-clj-body-w7-preview docs/w7-landing-preview/{runs/,COMPARE.md,job-requests/JOB-DRAFT-W7-PREVIEW-BATTERY.md}; box logs /workspace/bazel-vs-impl/lanes/w67-preview/logs/w7-*
+Next: John to approve filing the DRAFT battery job; retarget to a claude/* name needs someone with that push right; rebase once W6-A (2) re-file passes and Wave 6 lands.
+Blocked: battery filing (John); Wave 6 hold (W6-A (2) re-file with narrowed python.wasm abf6f368…, not this lane).
