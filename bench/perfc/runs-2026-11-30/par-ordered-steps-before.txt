@@ -19,7 +19,7 @@ sys	0m1.998s
 rc=0
 
 # spectral_norm by worker count (tree 3bfc095ecd, same pair): bin/vs run bench/museum/c13-rosetta-numeric/spectral_norm.vs 50
-VS_WORKERS=1 · 
+VS_WORKERS=1 · "1.274193837" #museum units 100000 allocs 513127 ns 383291722
 workers unset (4 cores) · "2.139115328" #museum units 100000 allocs 5864985 ns 9901291383 
 workers 4, VS_PAR=0 · "1.274193837" #museum units 100000 allocs 505127 ns 357542960 
 workers 4, VS_F6=0 · "2.139115328" #museum units 100000 allocs 5864969 ns 9695017816 
