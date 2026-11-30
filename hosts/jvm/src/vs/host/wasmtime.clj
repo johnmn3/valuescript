@@ -169,17 +169,6 @@
 (defc wasm_byte_vec_delete nil ptr)
 (defc wasmtime_module_delete nil ptr)
 (defc wasi_config_set_stdout_file bool* ptr ptr)
-;; compile settings (endive-wasm-run's -Dvs.wasmtime.compile): wasmtime_strategy_t, wasmtime_opt_level_t and wasmtime_regalloc_algorithm_t are uint8_t
-(defc wasmtime_config_strategy_set nil ptr i64)
-(defc wasmtime_config_cranelift_opt_level_set nil ptr i64)
-(defc wasmtime_config_cranelift_regalloc_algorithm_set nil ptr i64)
-(defc wasmtime_config_parallel_compilation_set nil ptr bool*)
-(defc wasmtime_pooling_allocation_config_new ptr)
-(defc wasmtime_pooling_allocation_config_total_memories_set nil ptr i64)
-(defc wasmtime_pooling_allocation_config_total_tables_set nil ptr i64)
-(defc wasmtime_pooling_allocation_config_total_stacks_set nil ptr i64)
-(defc wasmtime_pooling_allocation_config_total_core_instances_set nil ptr i64)
-(defc wasmtime_pooling_allocation_strategy_set nil ptr ptr)
 
 ;; ── memory helpers ──
 (def extern-func 0)

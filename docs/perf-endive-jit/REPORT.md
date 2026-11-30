@@ -409,3 +409,18 @@ receipts/track-a/cold/miss-emit-parallel.txt.
 
   Its only win is the same case the per-function cache covers better (a changed module with a known hot set), so it was
   not prototyped.
+
+## Runner-neutral only: wasmtime-only tuning removed (2026-11-30 ~2:50 PM ET)
+
+John (2:31 and 2:32 PM): wasmtime is one of many runners we target, including our own, so speed work stays runner-neutral.
+This commit removes:
+- the `-Dvs.wasmtime.compile` switch: `compile-settings`, `engine-key`, the strategy, opt, regalloc, parallel and pooling
+  settings, the `cache=<toml>` option and the Winch guard;
+- the wasmtime C bindings that only it used.
+
+The module cache key is the one an unset switch always gave (engine-flags), so existing cache entries stay valid.
+The wasmtime runner path, the shared FFM handle and its guard, and our module cache stay.
+`vs.host.endive-wasm-split` keeps only its runner-neutral analysis (static reach, and bodies shared with another module
+via `--changed-vs`); its wasmtime compile timings are gone. The receipts cold/wasmtime-settings.txt, cold/wasmtime-cache.txt
+and cold/split-probe.txt record what those switches measured, as history.
+The custom libwasmtime build (Cranelift incremental cache) was declined and never started.

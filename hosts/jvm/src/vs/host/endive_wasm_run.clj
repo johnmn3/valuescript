@@ -34,54 +34,16 @@
         (and trap (not (w/null? trap))) (w/message w/wasm_trap_message trap)
         :else ""))
 
-(defn compile-settings
-  "wasmtime's compile settings from -Dvs.wasmtime.compile=k=v,… (strategy=cranelift|winch, opt=none|speed|size,
-   regalloc=backtracking|single-pass, parallel=y|n, pooling=y|n, exceptions=y|n, cache=<wasmtime cache toml>; Winch does not take exceptions=y); unset keys keep wasmtime's defaults -> a sorted map"
-  []
-  (into (sorted-map)
-        (for [kv (.split (System/getProperty "vs.wasmtime.compile" "") ",") :when (seq kv)
-              :let [[k v] (.split ^String kv "=" 2)]]
-          [k v])))
-
-(defn engine-key
-  "the engine part of the cache key: engine-flags, plus the compile settings when any are set (a default run's keys
-   are unchanged)"
-  []
-  (let [s (compile-settings)]
-    (if (empty? s) engine-flags (str engine-flags "," (clojure.string/join "," (for [[k v] s] (str k "=" v)))))))
-
 (defn engine
   "a wasmtime engine configured as `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W
-   max-wasm-stack=67108864` (wasmtime's own compile cache NOT loaded: compile times here are compiles), with the
-   compile settings applied"
+   max-wasm-stack=67108864` (wasmtime's own compile cache NOT loaded: compile times here are compiles)"
   []
-  (let [cfg (w/wasm_config_new)
-        pick (fn [k m] (when-let [v (get (compile-settings) k)]
-                         (if (contains? m v) (get m v) (throw (ex-info (str "vs.wasmtime.compile: " k "=" v " (one of " (keys m) ")") {})))))]
-    ;; wasmtime panics (aborting this JVM) when Winch meets exceptions=y: refuse it here instead
-    (when (and (= "winch" (get (compile-settings) "strategy")) (not= "n" (get (compile-settings) "exceptions")))
-      (throw (ex-info "vs.wasmtime.compile: strategy=winch needs exceptions=n (Winch has no exception handling)" {})))
+  (let [cfg (w/wasm_config_new)]
     (w/wasmtime_config_wasm_threads_set cfg true)
     (w/wasmtime_config_shared_memory_set cfg true)
-    (w/wasmtime_config_wasm_exceptions_set cfg (not= "n" (get (compile-settings) "exceptions")))
+    (w/wasmtime_config_wasm_exceptions_set cfg true)
     (w/wasmtime_config_async_stack_size_set cfg (+ 67108864 2097152))
     (w/wasmtime_config_max_wasm_stack_set cfg 67108864)
-    (when-let [v (pick "strategy" {"auto" 0 "cranelift" 1 "winch" 2})] (w/wasmtime_config_strategy_set cfg v))
-    (when-let [v (pick "opt" {"none" 0 "speed" 1 "size" 2})] (w/wasmtime_config_cranelift_opt_level_set cfg v))
-    (when-let [v (pick "regalloc" {"backtracking" 0 "single-pass" 1})] (w/wasmtime_config_cranelift_regalloc_algorithm_set cfg v))
-    (when-let [v (pick "parallel" {"y" true "n" false})] (w/wasmtime_config_parallel_compilation_set cfg v))
-    ;; wasmtime's own module cache (keyed by the EMITTED bytes, so it sits after parse and emit): cache=<toml file>
-    (when-let [f (get (compile-settings) "cache")]
-      (let [err (w/wasmtime_config_cache_config_load cfg (w/cstr f))]
-        (when-not (w/null? err) (throw (ex-info (str "wasmtime cache config " f ": " (emsg err nil)) {})))))
-    (when (pick "pooling" {"y" true "n" false})
-      ;; one instance per run: a pool of one of each
-      (let [p (w/wasmtime_pooling_allocation_config_new)]
-        (w/wasmtime_pooling_allocation_config_total_memories_set p 4)
-        (w/wasmtime_pooling_allocation_config_total_tables_set p 4)
-        (w/wasmtime_pooling_allocation_config_total_stacks_set p 4)
-        (w/wasmtime_pooling_allocation_config_total_core_instances_set p 4)
-        (w/wasmtime_pooling_allocation_strategy_set cfg p)))
     (w/wasm_engine_new_with_config cfg)))
 
 (defn compile!
@@ -156,7 +118,7 @@
 (defn key-of
   "the cache key: sha256 of input sha256 · backend version · level · wasmtime version · engine flags"
   [in-sha level]
-  (sha256-hex (.getBytes (str "endive-wasm/" ew/backend-version "/O" level "/wasmtime-" wasmtime-version "/" (engine-key) "/" in-sha) "UTF-8")))
+  (sha256-hex (.getBytes (str "endive-wasm/" ew/backend-version "/O" level "/wasmtime-" wasmtime-version "/" engine-flags "/" in-sha) "UTF-8")))
 
 (defn- write-atomic! [^String p ^bytes b]
   (let [tmp (Path/of (str p ".tmp-" (.pid (ProcessHandle/current)) "-" (System/nanoTime)) (into-array String []))]
