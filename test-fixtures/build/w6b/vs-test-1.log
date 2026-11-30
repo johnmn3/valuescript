@@ -1,0 +1,5 @@
+  PASS    vs/build_dispatch_test.vs  (98 passed, 0 failed)
+  WALLED(compile rc 124: timeout 60s) vs/build_tags_java_test.vs
+  PASS    vs/w6_convergence_test.vs  (32 passed, 0 failed)
+  PASS    vs/w6b_teavm_rehearsal_test.vs  (29 passed, 0 failed)
+VS-TEST: files=4 pass=3 fail=0 walled=1

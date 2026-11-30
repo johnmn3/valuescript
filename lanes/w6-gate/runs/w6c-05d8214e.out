@@ -1,0 +1,7 @@
+W6-C in-guest-under-grant PASS · route :guest outputs {"mini_paths.pyc" "compiled:src"}
+W6-C grant-refusal-verbatim PASS · "this action can't run in-guest: its tool needs wasi:sockets, session grant has none — dispatching to host Bazel"
+W6-C host-fallback PASS · route :host capability wasi:sockets/tcp
+W6-C instance-start-world-check PASS · tool :fs-tool world mismatch at instance start: program requires :fs (wasi:filesystem/types) — host serves #{"wasi:cli/stdout" "wasi:cli/exit" "wasi:cli/stdin" "wasi:cli/terminal-input" "wasi:cli/terminal-stdin" "wasi:cli/terminal-stdout" "wasi:cli/terminal-stderr" "wasi:cli/stderr" "wasi:io/streams" "wasi:cli/terminal-output"}
+W6-C startup-check-world PASS · program requires :fetch (wasi:http/types) — host serves #{:fs :timer}
+W6-C GATE PASS
+rc 0

@@ -1,0 +1,18 @@
+== real-teavm-miss
+W6-B dispatched-via-host PASS · log {:label "//:mini_java_teavm", :tier 3, :outcome :built}
+W6-B bep-notifications PASS · [:building :building :building]
+W6-B installed PASS · ["/home/john/.cache/bazel/_bazel_john/3f1c/execroot/_main/bazel-out/k8-fastbuild/bin/java/libmini_time.jar" "/home/john/.cache/bazel/_bazel_john/3f1c/execroot/_main/bazel-out/k8-fastbuild/bin/mini_java_teavm.teavm/classes.wasm" "/home/john/.cache/bazel/_bazel_john/3f1c/execroot/_main/bazel-out/k8-fastbuild/bin/mini_java_teavm.teavm.shim.edn"]
+W6-B dependent-reload-pending PASS · reload [:app] policy :wait-crossing
+W6-B GATE PASS
+== bazel8-teavm-miss
+W6-B dispatched-via-host PASS · log {:label "//:mini_java_teavm", :tier 3, :outcome :built}
+W6-B bep-notifications PASS · [:building :building :building]
+W6-B installed PASS · ["/ob/execroot/_main/bazel-out/k8-fastbuild/bin/java/libmini_time.jar" "/ob/execroot/_main/bazel-out/k8-fastbuild/bin/mini_java_teavm.teavm/classes.wasm" "/ob/execroot/_main/bazel-out/k8-fastbuild/bin/mini_java_teavm.teavm.shim.edn"]
+W6-B dependent-reload-pending PASS · reload [:app] policy :wait-crossing
+W6-B GATE PASS
+== cache-miss
+W6-B dispatched-via-host PASS · log {:label "//:mini_java_teavm", :tier 3, :outcome :built}
+W6-B bep-notifications PASS · [:building]
+W6-B installed PASS · ["bazel-out/wasm-fastbuild/bin/mini_java_teavm.teavm/classes.wasm"]
+W6-B dependent-reload-pending PASS · reload [:app] policy :wait-crossing
+W6-B GATE PASS
