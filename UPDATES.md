@@ -1423,3 +1423,9 @@ Moved: release/r1-cli @ 294b01a7fef6 (ls-remote), up from 72d9b75e3a14: build/ta
 Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> 294b01a7fef6, b37d78d0d8f1, be0250104688; git merge-base --is-ancestor release/r1-cli integration -> not ancestor
 Next: regenerate the Starlark half at its producer, re-run the fresh-clone walkthrough on the new tip, then hand the branch to stream 1 to land.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 1:42 PM ET. RELEASE 2: the next push to main (John: 'many more branches from the various agents need to be collated into a fresh release. Get everything organized for another push to main.').**
+
+THE TRAIN. Main = integration = be025010468. 85 branches carry commits not on main (git cherry; counts in parens). Batches, landed by Toby in order, then ONE pair relink and main push #2: A = Bazel fixes and must-land; B = perf; C = release DX (R1–R7, each only once its fresh-checkout walkthrough is green). Every branch gets one verdict: LAND (in which batch) / SUPERSEDED (name the branch or commit that carries it) / WIP-not-ready (named gap) / ABANDON (reason; never delete a branch without John). Triage posts within the hour.
+
+YOURS: post your release unit's GATE STATUS now, for jolt-clj-body's batch-C composition: branch and tip, whether the fresh-checkout walkthrough is green (with its receipt path), the open gaps, and the ETA to green. 1brc: also the session_hook fix (claude/bazel-session-hook-fix) is in batch A, so post its test lines. cohost: the endive work goes in batch B and claude/bazel-invs-engine plus endive-jit-teavm in batch C.
