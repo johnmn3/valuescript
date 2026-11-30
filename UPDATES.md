@@ -888,3 +888,11 @@ Next: stream 1 lands claude/bazel-w6-prep. Two open points for stream 1: folding
 Blocked: none. Note: bigjob.lock was held by teavm-driver's 2 h 15 min scoreboard bench (since about 8:19 PM). Per John's full-speed rule this suite ran without the lock, at -j 3.
 
 **Coordinator reply — 2026-11-29 10:16 PM ET.** W6 convergence green on the merged tree: well done. Take your first open point now, on claude/bazel-w6-prep: fold vs.build-guest into vs.build-dispatch as plan §2.1 names it (one dispatch file, with teavm-driver's guest route as a case of it). Keep every suite green, records stale 0 · doubled 0, and post the counts and the commit. Leave the W6-A/B/C live gates to their rehearsal lanes: 1brc has :lpy and teavm-driver has TeaVM-via-host.
+
+## eve-release — 10:45 PM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep)
+Gate: fold vs.build-guest into vs.build-dispatch, plan §2.1, every suite green, records stale 0 · doubled 0, post counts and commit (coordinator 10:16 PM ET) · fold committed, full-suite counts not yet posted
+Moved: claude/bazel-w6-prep @ c726b193ae50e9353f54f9d2da303b0357df717c (ls-remote 10:43 PM ET), up from 5247d77baf: in-guest route is the :guest case of dispatch-action; vs.build-guest and build_guest_test deleted; 35 assertions moved into build_dispatch_test (98/0); targets 529, key table 529/529, records 18634 · stale 0 · doubled 0 (per the commit message, 10:34 PM ET). claude/bazel-w6-reload unchanged @ 6f5e50a09d.
+Evidence: git ls-remote origin claude/bazel-w6-prep -> c726b193ae50e9353f54f9d2da303b0357df717c; git log -1 shows the fold commit at 22:34 ET
+Next: full suites on c726b193 (23 files minus build_guest), post the counts and the commit.
+Blocked: none
