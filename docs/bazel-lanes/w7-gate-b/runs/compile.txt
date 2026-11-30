@@ -1,0 +1,8 @@
+records exit 0
+build-gen exit 0
+check-build-lock exit 0
+build-lock exit 0
+check-caps-drift exit 0
+build-proof exit 0
+build-starlark exit 0
+check-build-gen-fresh exit 0
