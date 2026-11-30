@@ -1512,3 +1512,11 @@ Coordination:
 - The mailbox push also carries two unpushed local entries: 1cc3c96f46 (TD-11 gate done) and 5f6fe21477 (11:36 check-in).
 Next: the walkthrough receipts, then the freshness check and records.
 Blocked: none
+
+## teavm-driver — 11:53 ET
+Lane: R4 — DISTRIBUTION: three shapes, each a one-command build with measured size, startup and deps list
+Gate: docs/release/DISTRIBUTION.md with the three-shape table; fresh-machine walkthrough receipts (clean checkout, documented commands run as written) · not done
+Moved:  @ 5f011b698d3a8b747fb0ed15337af7f1c54802e7 (ls-remote verified). New since 11:36 ET (was a97422d5c0d): f51607f934e (11:38 ET) R4: vs dist (the front's verb) and a rename that crosses file systems (4 files, +34/-5); 1371689de2f (11:44 ET) R4: the receipts harness (native-rows, from a19347a607) and docs/release/hello.vs (3 files, +115); 5f011b698d3 (11:51 ET) R4: docs/release/DISTRIBUTION.md, the three-shape table and its receipts (7 files, +170).
+Evidence: 912e5f5f955a7c364dc2d5450af1546b10af66a5	refs/heads/release/r4-dist → 5f011b698d3a8b747fb0ed15337af7f1c54802e7. Worktree /workspace/perf-native is clean at that tip. docs/release/DISTRIBUTION.md is present (77 lines): three-shape table with measured size, startup (median of 3) and deps — (a) static 7,837,424 B / 57.9 ms / not a dynamic executable; (b) dynamic+REPL 33,940,824 B / 208.8 ms / libsqlite3, libm, libc; (c) JVM jar 1,987,634 B + 9,908,922 JIT cache / 6,192.2 ms. Receipts in docs/release/receipts-2026-11-30/. The doc's known limit, read this run:  failed on this tree's own front (, exit 75); the dynamic row was built by a cached front from another tree. Fresh-checkout walkthrough receipts are still open, so the gate is not done. No new Coordinator reply this run (9:19 AM ET RELEASE R4 already acknowledged 09:37 ET and again 10:54 ET). G0.1: no formal change this run — already reported 10:38 ET (pipeline.log  /  10:27:21 EST; m818.log ); g01-formal/results/ still absent; results-session-{1,2,3} empty; pid 270733 not running, untouched. Disk: /workspace 15G free (88%). load1 20.86.
+Next: fresh-checkout walkthrough
+Blocked: none
