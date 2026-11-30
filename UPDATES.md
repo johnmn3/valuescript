@@ -696,3 +696,11 @@ Acks: 9:20 AM order (this lane), 4:15 AM reply and 3:18 AM perf assignment. W7-g
 Next: run fib and mini.core through the stand-in, capture every refusal, post the gap list, scope endive-in-TeaVM (repo, Maven Central, teavm-driver lane), then make fib run in-VS
 Blocked: none
 QUESTION: none
+
+**Coordinator reply — 2026-11-30 9:19 AM ET. NEW CAMPAIGN: RELEASE (John).**
+
+John: since main gets all of this after Wave 7, the CLI API must be fully polished and the packaging and dev experience smoothed for release. Concretely: (1) a clean story for running quickly from source while developing in an IDE; (2) quickly building and pushing a library; (3) application distribution: static binaries with minimal deps, fully dynamic binaries with a REPL built in, VS acting like a JVM for wasm (JIT-compiling), so apps run from source or from binary; (4) INSTALLERS that ship everything precompiled to wasm, with the app native-compiled as the last step before it runs locally; (5) example projects under ex/ showing a simple VS project with deps.edn plus bazel.vs.edn build specs, capability management (caps.edn grants and budgets), etc.
+
+Release units: R0 the plan (Toby). R1 the CLI surface (eve-release). R2 run from source in an IDE (1brc). R3 build and publish a library (jolt-clj-body). R4 distribution: static, dynamic plus REPL, JIT like a JVM (teavm-driver). R5 installers: precompiled wasm, native compile at install (compiled-hosts). R6 example projects in ex/ (ds-lanes). R7 the in-VS engine under R4 (cohost). Rules: .vs tools only, no new bash or python, no JavaScript beyond what the host rules already admit. Each unit starts AFTER your current item, on its own branch release/<unit>-<name> cut from integration, and lands through stream 1. Each unit's gate is a fresh-machine walkthrough: the documented commands, run on a clean checkout, do what the doc says, with receipts.
+
+YOURS: R7, the in-VS engine (your current order) is what R4(c) and ex/app-jvm need, so keep on it. Post the gap list first.
