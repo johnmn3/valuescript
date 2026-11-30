@@ -95,6 +95,12 @@
           (recur (next rs) (fold-event acc ev t) t))))))
 
 ;; ── the gate ─────────────────────────────────────────────────────────────────────────────────────────────────────
+(def bar
+  "THE BAR, accepted by John on 2026-11-29 at 5:32 PM ET (item 10): every answer right, no E / X / ran-trapped row, the
+   p95 of the per-edit total <= 250 ms, every edit < 1000 ms. The gate's defaults; check-link-latency takes both as
+   parameters"
+  {:p95-ms 250 :max-ms 1000 :accepted "John, 2026-11-29 5:32 PM ET"})
+
 (defn verdict
   "the gate over the edits es (maps with :ok :bad :us), expected the count of edits the run asked for: GREEN iff every
    edit ran and answered right, no bad row, the p95 of :us <= p95-ms and every :us < max-ms ->
@@ -108,3 +114,9 @@
     {:green green :right right :n (count es) :bad bad :p95 (:p95 t) :max (:max t)
      :line (str "LINK-LATENCY: " right "/" (count es) " right · " bad " bad rows · total p95 " (ms (:p95 t))
                 " ms (gate <= " p95-ms ") · max " (ms (:max t)) " ms (gate < " max-ms ") -> " (if green "GREEN" "RED"))}))
+
+(defn check-line
+  "the named gate's last line for verdict v under the bar (p95-ms, max-ms)"
+  [v p95-ms max-ms]
+  (str "check-link-latency: " (if (:green v) "PASS" "FAIL") " · bar p95 <= " p95-ms " ms, every edit < " max-ms " ms · "
+       (:right v) "/" (:n v) " right · " (:bad v) " bad rows · p95 " (ms (:p95 v)) " · max " (ms (:max v))))
