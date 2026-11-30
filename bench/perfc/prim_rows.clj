@@ -60,7 +60,7 @@
     (println "ROW" nm (pr-str r) "med" (/ (double (med ts)) n) "min" (/ (double (apply min ts)) n))))
 
 (defn -main [& args]
-  (let [n (Long/parseLong (first args))
+  (let [n (parse-long (first args))   ;; NOT Long/parseLong: on VS its answer takes every (< i n) off the fast path (loop_floor_rows.vs)
         v (vec (range 1000))
         m (zipmap (range 1000) (range 1000))
         l (apply list (range 1000))
