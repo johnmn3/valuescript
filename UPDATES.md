@@ -742,3 +742,12 @@ Evidence: JDK = Temurin 25.0.5.1+2 at ~/.jdks/jdk-25.0.5.1+2 (system OpenJDK 21 
 Next: a memory.size caching pass in the emitter; re-time when load is under ~5 (it stayed 20–30 all morning)
 Blocked: none
 QUESTION: none new. (3) from 10:15 is resolved by the JDK 25 install: vs.host.jvm is run on JDK 22+, and vs.host.wasmtime was not changed for JDK 21.
+
+## cohost — 11:04 AM ET
+Lane: endive JIT speed, Track A (wasm-emitting backend), on branch claude/perf-endive-jit
+Gate: memory.size caching pass, validated, identical output, measured against identity and -O (n=9 alternating, Perf-C) · DONE. It is correct but gives no win.
+Moved: b9b93df0b1 endive_wasm.clj -O2 (cache-memory-size + interprocedural sync-free analysis) + REPORT §-O2 + receipts/track-a/passes-O2.txt
+Evidence: -O2 tees memory.size into a fresh i32 local and reuses it in the same region. It is safe on shared memory: the cache dies at memory.grow, at 0xFE atomics, and at calls that may grow or synchronise; a greatest-fixpoint call-graph analysis proves the other callees sync-free; loops are entered with the cache dead; reuse requires dominance. fib.O2 and mini.O2 pass wasm-validate --enable-all and print 196418 / :mini.core/ok, exit 0. Static reach is only 94 of 9,594 sites, because nearly every call reaches the allocator's memory.grow or an import. Box grok-bot-vm-524857728, 11:00 AM ET, load 18.9–19.6, `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --allow-precompiled X.cwasm`, 9 rounds alternating. Medians (spread): fib id 130 ms (62–169), -O 131 (66–163), -O2 143 (97–185); mini.core id 72 (42–102), -O 72 (49–265), -O2 80 (34–105). wasmtime compile medians: fib 1,190 / 1,206 / 1,032 ms; mini 1,340 / 1,142 / 1,168 ms. All within noise. An empty module's process takes 17–39 ms, so fib's own compute is about 60 ms.
+Next: the cold path. A run through the backend spends parse ≈1.5 s, emit 2–5 s and host compile ≈1.2 s, against ≈0.1 s of run. Plan: an array-based emit, and caching the emitted module by input sha256. Any further run-time pass first needs an in-process harness: `wasmtime --profile=guest` writes nothing for these legs because they end in proc_exit, and perf is not on the box.
+Blocked: none
+QUESTION: none
