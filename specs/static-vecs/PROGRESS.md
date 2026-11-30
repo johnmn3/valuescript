@@ -211,3 +211,18 @@ Provenance: branch `grok/static-binding-vecs-z` merged with `origin/claude/zealo
    - `vanilla_1brc_stream.vs` (`v500k`, `env -u VS_ROW VS_F6=0`): `1w` and `4w`, `VS_SBV=1` and `VS_SBV=0` all match `cfast` (`5876a4408aec023a...`). Note: on `m5.txt`, `vanilla_1brc_stream.vs` (`line-seq *in*`) traps with slab OOM in `prog-h-stream-lines -> lazy-seq*` on this tip regardless of `VS_SBV`/`VS_F6`.
    - `specs/fold-fix/probes/vanilla_stream.vs` (`m5`, `250000` chunk, `VS_ROW` unset): all 8 combinations (`VS_SBV=1/0` x `VS_F6` unset/`VS_F6=0` x `1w/4w`) match `cfast` (`1574a5dda1af652f...`), with `VS_SBV=1`: `def 1w fold-ms 55756 / 4w 20716`; `VS_F6=0 1w 37880 / 4w 30539` (box `load1` ~8-16, non-calm).
 4. **Compile wall (`VS_COMPILE_CACHE=0`, `vanilla_stream.vs`):** `VS_SBV=1` `12,451 ms` vs `VS_SBV=0` `12,661 ms`.
+
+## Finish pass (2026-11-29/30, box, same land)
+
+Assertion counts on the landed pair (`VALUESCRIPT_PATH` = land `f94ff879e19b41ba`, `VS_ENGINE=wasmtime`):
+
+- `VS_SBV=1`: `PASS vs/sbv_static_binding_vecs_test.vs (69 passed, 0 failed)`; `VS-TEST: files=1 pass=1 fail=0 walled=0` (24 s, 23:48 ET).
+- `VS_SBV=0`: the same 69/69 (18 s). The file is 36 let/loop + 11 fn self-recur + 22 reduce-acc assertions.
+
+`.base.out` rechecked from the saved probe outputs on this land: `b_cases` is byte-identical (773 B). `f_fn` and `h_reduce` value lines are byte-identical to their `.base.out` on both arms (only the `CNT-100k` / `REDUCE-1M` alloc/ms trailers differ).
+
+`cfast` was re-run this turn on the same `v500k.txt` / `m5.txt`. File sha256s: v500k `5876a4408aec023a7a488ed982eedba967ede33c72595f4557aa01f1a6bdc9f3`, m5 `1574a5dda1af652f7dba98435f646bb06466565390fffe46ed4e12f71beb65cb`. Every saved vanilla map line from the 11-29 runs matches the corresponding cfast map.
+
+Compile wall remeasured `00:13–00:14` ET with `VS_COMPILE_CACHE=0` `VS_F6=0` `VS_ENGINE=wasmtime`, still non-calm (`load1` 9.4 → 8.5): `VS_SBV=1` `11,355 ms` vs `VS_SBV=0` `10,153 ms`. The two `vanilla_stream.vs` artifacts are byte-identical (`sha256 0f2a9c51748b4c8b…`, 2,084,950 B; compile receipts `E 781 17851 0 0` match). SBV does not rewrite this specimen (the per-row vector escapes into the map).
+
+Calm-gated timings were not retaken. The gate used this turn was `load1 <= 4.5` for three 20 s samples (relative to this box's idle around 3.3–3.8). A 25-minute wait (23:48–00:13 ET) never held that window: `load1` sat at 5–13 from concurrent W6/W7 and sister 1BRC work (low 4.88 once, then rose). The 11-29 fold-ms figures stay informational (`load1` ~8–16). Speed gate unchanged: `0.95` PASS on this land.
