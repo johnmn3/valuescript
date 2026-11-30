@@ -957,3 +957,36 @@ Evidence: METHOD, against integration 6aff6fd6b53a: commits not carried (git che
   par_ordered_steps_test 27/0, auto_par_scan_test 47/1 (its bit-and check, known); one thread — VS-TEST: files=10 pass=10 fail=0 walled=0.
 Next: perfc/release-2-perf = compose-2 + perf-endive-jit's tip + the docs set; then SBV-z, keyed-state-z and the museum runner, each proven or dropped to WIP; three-process receipts on the moved rows; the tip for Toby.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 2:32 PM ET
+Lane: RELEASE 2, BATCH B — perfc/release-2-perf, TIP #1 FOR TOBY
+Gate: the LAND set composed on perfc/release-2-perf with records check and named tests · done for tip #1. Three-process receipts on the moved rows · running. The three TO PROVE branches · one conflicts (WIP), one in its link, one not started.
+Moved: perfc/release-2-perf @ b547f4ad904a (ls-remote verified), from integration 6aff6fd6b53a. Nothing pushed to integration: batch B is Toby's to land.
+  TIP #1 FOR TOBY: b547f4ad904a. It fast-forwards from integration 6aff6fd6b53a.
+Evidence: WHAT IT HOLDS — the light step (perfc/dispatch-cost) + agent P1's keyword unit (perfc/p1-generic-paths), merged clean and proven as perfc/compose-2 ·
+  claude/perf-endive-jit @ 00449b4f01 (its tip when merged; the seat is still committing; hosts/jvm and receipts only, no corpus source, clean) · the docs /
+  receipts set: perfc/wave8-scope, perfc/vec-source, claude/perf-par-seed, claude/perf-mapcat-c11, claude/perf-endive-jit-teavm, grok/par-fused-reduce-z
+  (PROGRESS.md merged three-way, clean), perfb/tatwd-attribution, claude/perf-native-rows (+ its harness and alias), claude/perf-museum (results.tsv +196 rows,
+  museum.clj and alias), claude/perf-jar-points (receipt files only). Only files new to the tree were taken; no branch's records.
+  CHECKS on the release tree (a3fdee23aced, then bazel/gen regenerated → b547f4ad904a):
+    records check                       VS-BUILD RECORDS-CHECK: definitions 18760 · stale 0 · doubled 0 (stale set 0)
+    build-gen / build-starlark --check   FRESH / FRESH (after regenerating bazel/gen at its producer; 55 files, stamp 45bb41bd6347)
+    vs test build_jit                    VS-TEST: files=1 pass=1 fail=0 walled=0
+    hosts/jvm endive-jit-test (JDK 25)   4 tests, 20 assertions, 0 failures · invs-endive-test: 8 assertions, 0 failures, the program's 11 PASS lines
+    the corpus proof (pair 78a5d2195c96e700, linked from these same corpus records): four workers par_light_steps_test 18/0, par_ordered_steps_test 27/0,
+      auto_par_scan_test 47/1 (bit-and, known); one thread VS-TEST: files=10 pass=10 fail=0; P1's interop file on the shipped pair pass=1.
+  ROWS MOVED (receipts in the tree): P1, three paired runs — kw-eq 84 → 32 ns · kw-lookup ~3,000 → ~1,430 · record-field ~3,900 → ~1,550. The light step, one
+    process a side so far — a call of (reduce + 0 (map f v)), f = (+ x 3), four workers ÷ one: 68x / 142x / 77x / 15x / 4.2x at 2 / 8 / 64 / 256 / 1,000 elements
+    → 1.4x / 1.1x / 0.9x / 1.2x / 1.0x (no split below 4,096). Its three-process run is going now.
+  VERDICT CHANGES since the 2:00 PM triage:
+    grok/keyed-state-z → WIP-not-ready. Against the release tree it CONFLICTS in src/vs/analyzer.vs and scripts/mesh-fast (and its PROGRESS.md). Its seat rebases.
+    grok/shape-museum-z → not landed: one hunk of bench/museum/SCOREBOARD.md conflicts with integration's later text; another seat's document, not hand-merged.
+    grok/static-binding-vecs-z → still TO PROVE: sources merged clean on the release tree, harvest stale set 4 records, RECORDS-CHECK definitions 18786 · stale 0 ·
+      doubled 0; its link and tests are running. If green it is tip #2 = tip #1 + SBV.
+    claude/perf-museum-vs-runner → TO PROVE, not started.
+  FOR THE RELINK: the wrong-answer fix (e5bb0b72e712) is in this tip's records; the shipped pair in the tree is still 4ce95931a56eed7f, linked before it. Please
+  run `vs run --workers 4 test/vs/par_ordered_steps_test.vs` and `par_light_steps_test.vs` on the relinked pair: 27/0 and 18/0 are the bars (vs test is one thread).
+  LOST TIME, mine: two background jobs hit the 30-minute limit (the release checks' second half and the two branch proofs); restarted with longer limits. ~25 minutes.
+Next: SBV's proof → tip #2 or WIP; the museum runner; the three-process rows; agents P2 / P3 when they return proven.
+Blocked: none
