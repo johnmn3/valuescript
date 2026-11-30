@@ -3746,7 +3746,9 @@
 ;; (shift 30 down to 5), not an inner loop.
 (defn- -mm [op a] (-list2 (vs.reader-host/sym op "mmap") a))
 (defn- -f1-plus [a b] (-list3 (-sym "+") a b))
-(defn- -f1-and [& xs] (-make-list (loop [i 0 a (-acc1 (-sym "and"))] (if (< i (count xs)) (recur (+ i 1) (-acc-push a (nth xs i))) a))))
+;; (and a b) of two forms — fixed arity: a rest parameter builds a run-time seq at compile (vs.core/cons-cell), which the compiler
+;; image does not serve (MEASURED, probe pair 4f0090ca: every F1 site walled `X 2 0 1617 vs.core/cons-cell`)
+(defn- -f1-and2 [a b] (-list3 (-sym "and") a b))
 (defn- -f1-eqf [a b] (-list3 (-sym "=") a b))
 ;; the block the slot at the form sl names when the local case holds, else 0 (q, qi, qb: the site's own names)
 (defn- -f1-vd-slot [k sl mb]
@@ -3755,12 +3757,7 @@
             (-list3 (-sym "let") (-vec2 qi (-mm "i32" (-f1-plus q 16)))
                     (-list3 (-sym "let") (-vec2 qb (-f1-plus 65536 (-list3 (-sym "bit-and") (-list3 (-sym "-") qi 65536) -1048576)))
                             (-list4 (-sym "if")
-                                    (-f1-and (-list3 (-sym ">=") qi 65536) (-list3 (-sym "<=") qi (-list3 (-sym "-") mb 32))
-                                             (-list3 (-sym "<=") (-mm "load-i32" 176) 1)
-                                             (-f1-eqf (-mm "i32" qb) 1346455365)
-                                             (-f1-eqf (-mm "i64" (-f1-plus qb 4)) (-mm "i64" q))
-                                             (-f1-eqf (-mm "i64" (-f1-plus qb 12)) (-mm "i64" (-f1-plus q 8)))
-                                             (-list2 (-sym "not") (-f1-and (-f1-eqf 0 (-mm "i64" q)) (-f1-eqf 0 (-mm "i64" (-f1-plus q 8))))))
+                                    (-f1-and2 (-list3 (-sym ">=") qi 65536) (-f1-and2 (-list3 (-sym "<=") qi (-list3 (-sym "-") mb 32)) (-f1-and2 (-list3 (-sym "<=") (-mm "load-i32" 176) 1) (-f1-and2 (-f1-eqf (-mm "i32" qb) 1346455365) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus qb 4)) (-mm "i64" q)) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus qb 12)) (-mm "i64" (-f1-plus q 8))) (-list2 (-sym "not") (-f1-and2 (-f1-eqf 0 (-mm "i64" q)) (-f1-eqf 0 (-mm "i64" (-f1-plus q 8)))))))))))
                                     qi 0))))))
 ;; the checked leaf holding index i of the vector root r (t0 its tail start, mb the memory bound), 0 when a slot is refused: the tail's
 ;; slot, or the trie slot then one guarded step per level (STEP 30 .. 5, taken where STEP <= the root's shift)
@@ -3768,7 +3765,7 @@
 ;; closure of five or more captures is packed into a run-time vector the compiler image does not serve — P3's c6b24660 receipt)
 (defn- -f1-vd-step [k nd sh i mb st body]
   (-list3 (-sym "let")
-          (-vec2 nd (-list4 (-sym "if") (-f1-and (-list3 (-sym ">") nd 0) (-list3 (-sym ">=") sh st))
+          (-vec2 nd (-list4 (-sym "if") (-f1-and2 (-list3 (-sym ">") nd 0) (-list3 (-sym ">=") sh st))
                             (-f1-vd-slot k (-f1-plus nd (-f1-plus 265 (-list3 (-sym "*") 64 (-list3 (-sym "bit-and") (-list3 (-sym "bit-shift-right") i st) 31)))) mb)
                             nd))
           body))
@@ -3800,11 +3797,7 @@
         sl (-f1-t "vsl" k) e (-f1-t "ve" k) b (-f1-t "vb" k) ra (-f1-t "vra" k)
         cx (if long? (-f1-vd-cx cx0 lf ls le) cx0)
         fresh (-list3 (-sym "or") (-list3 (-sym "<") i le) (-f1-eqf r 0))
-        elem-ok (-f1-and (-list3 (-sym ">") lf 0) (-list3 (-sym ">=") e 65536) (-list3 (-sym "<=") e (-list3 (-sym "-") mb 32))
-                         (-list3 (-sym "<=") (-mm "load-i32" 176) 1) (-f1-eqf (-mm "i32" b) 1346455365)
-                         (-f1-eqf (-mm "i64" (-f1-plus b 4)) (-mm "i64" sl)) (-f1-eqf (-mm "i64" (-f1-plus b 12)) (-mm "i64" (-f1-plus sl 8)))
-                         (-list2 (-sym "not") (-f1-and (-f1-eqf 0 (-mm "i64" sl)) (-f1-eqf 0 (-mm "i64" (-f1-plus sl 8)))))
-                         (-f1-eqf (-mm "i32" e) -791621423))
+        elem-ok (-f1-and2 (-list3 (-sym ">") lf 0) (-f1-and2 (-list3 (-sym ">=") e 65536) (-f1-and2 (-list3 (-sym "<=") e (-list3 (-sym "-") mb 32)) (-f1-and2 (-list3 (-sym "<=") (-mm "load-i32" 176) 1) (-f1-and2 (-f1-eqf (-mm "i32" b) 1346455365) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus b 4)) (-mm "i64" sl)) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus b 12)) (-mm "i64" (-f1-plus sl 8))) (-f1-and2 (-list2 (-sym "not") (-f1-and2 (-f1-eqf 0 (-mm "i64" sl)) (-f1-eqf 0 (-mm "i64" (-f1-plus sl 8))))) (-f1-eqf (-mm "i32" e) -791621423)))))))))
         body-long (-list3 (-sym "let") (-vec2 x (-mm "i32" (-f1-plus e 16))) (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
         body-nth (-list3 (-sym "let") (-vec2 x0 (-list3 (-core-sym "nth") s i))
                          (-list4 (-sym "if") (-list2 (-core-sym "int?") x0)
@@ -3821,8 +3814,7 @@
                                                              (-list4 (-sym "if") elem-ok body-long body-nth)))))))
         ;; the root, once a loop: the vector's own block when it is a kernel T_VEC, else 0; its tail start; the memory bound
         root (-list3 (-sym "let") (-vec2 ra (-list2 (-sym "long") (-list2 (vs.reader-host/sym "rt-addr" "vs.core") s)))
-                     (-list4 (-sym "if") (-f1-and (-list3 (-sym ">") ra 65535) (-f1-eqf (-mm "i32" ra) 1431655765)
-                                                  (-f1-eqf (-mm "i32" (-f1-plus ra 4)) 1431655765) (-f1-eqf (-mm "u8" (-f1-plus ra 256)) 18))
+                     (-list4 (-sym "if") (-f1-and2 (-list3 (-sym ">") ra 65535) (-f1-and2 (-f1-eqf (-mm "i32" ra) 1431655765) (-f1-and2 (-f1-eqf (-mm "i32" (-f1-plus ra 4)) 1431655765) (-f1-eqf (-mm "u8" (-f1-plus ra 256)) 18))))
                              ra 0))]
     (-list3 (-sym "let") (-vec2 n (-list2 (-core-sym "count") s))
             (if long?

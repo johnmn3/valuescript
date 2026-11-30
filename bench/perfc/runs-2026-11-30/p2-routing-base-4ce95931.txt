@@ -1,0 +1,107 @@
+== side base-4ce95931 · pair 4ce95931a56eed7f · core 6f92f3d91cf88bc6 · 2026-11-30T21:05:10Z
+== fuse_rows 100000 5 (VS_WORKERS=1) run 1 · loadavg 6.41 5.78 5.09
+ROW hand-loop 5000250000 med 1.7926 min 1.74149 max 1.8687 allocs/el 4.0E-5
+ROW sum-map 5000250000 med 13.24754 min 12.51828 max 14.22912 allocs/el 3.1E-4
+ROW map-filter-sum 24935791307 med 14.08103 min 13.52503 max 15.20377 allocs/el 3.1E-4
+ROW count-filter-map 50000 med 14.31249 min 14.06629 max 14.66707 allocs/el 6.8E-4
+ROW count-thread-last 50000 med 14.13617 min 13.41851 max 14.6991 allocs/el 6.8E-4
+ROW first-filter 99999 med 545.04295 min 543.11809 max 782.68276 allocs/el 1.34498
+ROW some 100002 med 961.90031 min 961.16586 max 970.47171 allocs/el 2.00035
+ROW mapcat-map-sum 10000600000 med 8.0179 min 6.8652 max 8.45729 allocs/el 2.9E-4
+ROW mapcat-filter 5000000000 med 7.65852 min 6.53686 max 7.8332 allocs/el 2.9E-4
+ROW take-while 4999949997 med 174.61474 min 172.36346 max 182.61024 allocs/el 0.34495
+ROW take 5000250000 med 2.98582 min 2.82925 max 3.02822 allocs/el 2.8E-4
+ROW map-indexed 9999900000 med 2.6351 min 2.59498 max 2.88305 allocs/el 2.9E-4
+ROW closure-local 2500300000 med 13.62235 min 12.43966 max 14.24266 allocs/el 2.9E-4
+ROW param-read 5000650000 med 13.57039 min 13.04359 max 15.59053 allocs/el 2.9E-4
+ROW transduce 2500150000 med 2.22699 min 2.17916 max 2.35157 allocs/el 3.1E-4
+ROW into-xf 50000 med 1194.93955 min 1118.71782 max 1532.59354 allocs/el 0.80278
+ROW sequence-reduce 2500150000 med 14.65813 min 13.20179 max 14.7626 allocs/el 3.1E-4
+ROW reduce-max 100002 med 12.65435 min 12.08407 max 14.94516 allocs/el 3.0E-4
+DONE
+== dispatch_rows --workers 1 (n 1000 4096) run 1 · loadavg 6.95 6.19 5.31
+workers 1
+ROW core-chain n 1000 reps 200 ns/call-med 1458768.635 ns/call-min 1434801.97 ns/el-med 1458.768635 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1503554.905 ns/call-min 1457036.37 ns/el-med 1503.554905 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1986583.865 ns/call-min 1643926.685 ns/el-med 1986.583865 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 215971.175 ns/call-min 212538.05 ns/el-med 215.971175 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 7445710.645833333 ns/call-min 6912147.145833333 ns/el-med 1817.8004506429036 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 8630438.104166666 ns/call-min 8246831.375 ns/el-med 2107.040552775065 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 7604032.75 ns/call-min 7238406.354166667 ns/el-med 1856.4533081054688 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 918989.6458333334 ns/call-min 902959.6041666666 ns/el-med 224.36270650227866 spawned/call 0.0 answer 0
+DONE
+== p2_route_rows (VS_WORKERS=1) run 1 · loadavg 6.45 6.16 5.34
+ROW plain-reduce 49950000 med 2063.39182 min 2034.61414
+ROW map-inc-reduce 50050000 med 1470.20218 min 1449.94054
+DONE
+== fuse_rows 100000 5 (VS_WORKERS=1) run 2 · loadavg 6.66 6.22 5.38
+ROW hand-loop 5000250000 med 1.74196 min 1.73958 max 1.83625 allocs/el 4.0E-5
+ROW sum-map 5000250000 med 13.26161 min 13.12428 max 13.8587 allocs/el 3.1E-4
+ROW map-filter-sum 24935791307 med 14.11211 min 13.71919 max 14.85157 allocs/el 3.1E-4
+ROW count-filter-map 50000 med 14.33902 min 13.61305 max 14.52582 allocs/el 6.8E-4
+ROW count-thread-last 50000 med 14.41841 min 13.60442 max 15.41689 allocs/el 6.8E-4
+ROW first-filter 99999 med 553.42334 min 546.00716 max 806.35122 allocs/el 1.34498
+ROW some 100002 med 968.07337 min 956.43031 max 1060.25024 allocs/el 2.00035
+ROW mapcat-map-sum 10000600000 med 7.62069 min 7.02192 max 8.02932 allocs/el 2.9E-4
+ROW mapcat-filter 5000000000 med 7.2196 min 6.84625 max 8.22428 allocs/el 2.9E-4
+ROW take-while 4999949997 med 187.51717 min 178.5936 max 188.89078 allocs/el 0.34495
+ROW take 5000250000 med 2.97516 min 2.82163 max 3.19028 allocs/el 2.8E-4
+ROW map-indexed 9999900000 med 2.65304 min 2.5902 max 2.73269 allocs/el 2.9E-4
+ROW closure-local 2500300000 med 13.81557 min 13.71833 max 14.50515 allocs/el 2.9E-4
+ROW param-read 5000650000 med 13.09233 min 12.97532 max 13.93176 allocs/el 2.9E-4
+ROW transduce 2500150000 med 2.31457 min 2.14422 max 2.58151 allocs/el 3.1E-4
+ROW into-xf 50000 med 1200.69192 min 1116.28015 max 1359.56736 allocs/el 0.80278
+ROW sequence-reduce 2500150000 med 14.56012 min 14.15928 max 15.292 allocs/el 3.1E-4
+ROW reduce-max 100002 med 12.54424 min 11.92598 max 13.20932 allocs/el 3.0E-4
+DONE
+== dispatch_rows --workers 1 (n 1000 4096) run 2 · loadavg 6.85 6.45 5.55
+workers 1
+ROW core-chain n 1000 reps 200 ns/call-med 1499841.125 ns/call-min 1467104.54 ns/el-med 1499.841125 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1552284.04 ns/call-min 1489470.39 ns/el-med 1552.28404 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1651472.515 ns/call-min 1587231.835 ns/el-med 1651.472515 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 216132.52 ns/call-min 212113.98 ns/el-med 216.13252 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 7072660.104166667 ns/call-min 6739989.541666667 ns/el-med 1726.7236582438152 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 7690717.916666667 ns/call-min 7068295.583333333 ns/el-med 1877.616678873698 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 7611040.583333333 ns/call-min 7466286.083333333 ns/el-med 1858.1642049153645 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 1043854.75 ns/call-min 910489.8333333334 ns/el-med 254.84735107421875 spawned/call 0.0 answer 0
+DONE
+== p2_route_rows (VS_WORKERS=1) run 2 · loadavg 6.81 6.47 5.60
+ROW plain-reduce 49950000 med 2102.56205 min 2020.45819
+ROW map-inc-reduce 50050000 med 1485.14519 min 1472.79477
+DONE
+== fuse_rows 100000 5 (VS_WORKERS=1) run 3 · loadavg 6.62 6.45 5.60
+ROW hand-loop 5000250000 med 1.84204 min 1.79173 max 2.15495 allocs/el 4.0E-5
+ROW sum-map 5000250000 med 16.61919 min 13.9646 max 23.93386 allocs/el 3.1E-4
+ROW map-filter-sum 24935791307 med 15.54687 min 14.30726 max 21.53655 allocs/el 3.1E-4
+ROW count-filter-map 50000 med 14.88513 min 14.04207 max 15.13642 allocs/el 6.8E-4
+ROW count-thread-last 50000 med 14.48391 min 13.72809 max 16.76915 allocs/el 6.8E-4
+ROW first-filter 99999 med 882.32063 min 744.2604 max 1223.2436 allocs/el 1.34498
+ROW some 100002 med 1030.04334 min 976.85602 max 1148.17808 allocs/el 2.00035
+ROW mapcat-map-sum 10000600000 med 7.64812 min 7.58234 max 8.30367 allocs/el 2.9E-4
+ROW mapcat-filter 5000000000 med 7.09518 min 6.99695 max 7.53566 allocs/el 2.9E-4
+ROW take-while 4999949997 med 182.45926 min 177.25217 max 228.35675 allocs/el 0.34495
+ROW take 5000250000 med 2.9775 min 2.86206 max 3.57058 allocs/el 2.8E-4
+ROW map-indexed 9999900000 med 2.6635 min 2.59572 max 2.73682 allocs/el 2.9E-4
+ROW closure-local 2500300000 med 14.19377 min 13.15362 max 14.89347 allocs/el 2.9E-4
+ROW param-read 5000650000 med 12.77537 min 12.62086 max 13.25672 allocs/el 2.9E-4
+ROW transduce 2500150000 med 2.22289 min 2.14788 max 2.29984 allocs/el 3.1E-4
+ROW into-xf 50000 med 1175.59954 min 1145.37547 max 1312.4111 allocs/el 0.80278
+ROW sequence-reduce 2500150000 med 23.95027 min 22.97579 max 25.61887 allocs/el 3.1E-4
+ROW reduce-max 100002 med 21.31415 min 20.81722 max 25.14155 allocs/el 3.0E-4
+DONE
+== dispatch_rows --workers 1 (n 1000 4096) run 3 · loadavg 7.59 6.78 5.81
+workers 1
+ROW core-chain n 1000 reps 200 ns/call-med 1444262.28 ns/call-min 1441130.975 ns/el-med 1444.26228 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1494120.46 ns/call-min 1456462.78 ns/el-med 1494.12046 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1777918.18 ns/call-min 1703907.48 ns/el-med 1777.91818 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 216098.685 ns/call-min 214487.43 ns/el-med 216.098685 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 6685850.333333333 ns/call-min 6636714.354166667 ns/el-med 1632.2876790364583 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 6993420.541666667 ns/call-min 6740949.625 ns/el-med 1707.3780619303386 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 7416343.5625 ns/call-min 7223948.458333333 ns/el-med 1810.6307525634766 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 914966.3541666666 ns/call-min 910424.9166666666 ns/el-med 223.38045756022134 spawned/call 0.0 answer 0
+DONE
+== p2_route_rows (VS_WORKERS=1) run 3 · loadavg 6.36 6.58 5.78
+ROW plain-reduce 49950000 med 2011.40861 min 1989.45565
+ROW map-inc-reduce 50050000 med 1461.17181 min 1441.80183
+DONE
+SIDE-DONE
