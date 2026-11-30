@@ -25,35 +25,78 @@
 (def ^ValueLayout bool* ValueLayout/JAVA_BOOLEAN)
 
 (defn arg
-  "a downcall argument as the long every binding takes: a pointer's address, a bool as 0/1, an integer as itself (the
-   SysV ABI passes all three in an integer register; the callee reads the width it declares)"
+  "a pointer or integer argument as the long every binding takes: a segment's address, else the integer"
   ^long [x]
-  (cond (instance? MemorySegment x) (.address ^MemorySegment x)
-        (instance? Boolean x) (if x 1 0)
-        :else (long x)))
+  (if (instance? MemorySegment x) (.address ^MemorySegment x) (long x)))
 
 (def ^:private max-args 10)
 
+(def ^:private register-args
+  "integer/pointer parameters passed in registers on the supported conventions (SysV x86-64: 6; AAPCS64 and Apple
+   arm64: 8); a parameter past these goes on the stack"
+  6)
+
+(defn calling-convention
+  "the C calling convention of this JVM's platform when call-handle is sound on it, else nil: :sysv-x86-64 (Linux,
+   macOS, the BSDs on x86-64) or :aapcs64 (Linux and macOS on aarch64). Windows x64 and every other platform: nil"
+  []
+  (let [arch (System/getProperty "os.arch") os (.toLowerCase ^String (System/getProperty "os.name"))]
+    (when (and (== 8 (.byteSize ValueLayout/ADDRESS)) (not (.startsWith os "windows")))
+      (case arch
+        ("amd64" "x86_64") :sysv-x86-64
+        "aarch64" :aapcs64
+        nil))))
+
 (def ^:private call-handle
-  "THE downcall: one handle for every C function the host calls, (fn-address, long x 10) -> long. The SysV x86-64 ABI
-   makes that sound for functions of up to 10 integer/pointer parameters: the callee reads the registers and stack
-   slots it declares and ignores the rest (the caller owns and pops the stack), and a narrower result is the low bits
-   of rax. One shape means one downcall stub and one set of method-handle adapters per JVM start, where a handle per
+  "THE downcall: one handle for every C function the host calls, (fn-address, long x 10) -> long.
+
+   Why one handle is sound, and where: on SysV x86-64 and on AAPCS64 (Apple's arm64 variant included) every integer
+   and pointer parameter travels in its own 64-bit register, or, past the registers, in an 8-byte stack slot the
+   caller owns and pops; a callee reads only the parameters it declares, so the extra zero arguments are ignored; a
+   narrower result is the low bits of the result register (bool* and JAVA_BYTE results are masked to them). It is NOT
+   sound for float or double parameters or results (other registers), for structs by value, for variadic functions,
+   or on Windows x64 or any other convention: defc refuses the first three at compile time and this handle refuses
+   other platforms when it is first made, rather than ever calling wrongly. Narrow parameters (bool*, JAVA_BYTE) are
+   passed zero-extended (0/1, 0-255), which both conventions accept; on Apple arm64 a narrow parameter on the stack
+   would be packed, so defc also refuses a narrow parameter past the register parameters.
+
+   One shape means one downcall stub and one set of method-handle adapters per JVM start, where a handle per
    signature made the JVM generate ~200 classes (receipts/track-a/ffm-classes.txt)."
-  (delay (.downcallHandle linker (FunctionDescriptor/of i64 (into-array MemoryLayout (repeat max-args i64)))
-                          (into-array java.lang.foreign.Linker$Option []))))
+  (delay
+    (when-not (calling-convention)
+      (throw (ex-info (str "vs.host.wasmtime: the shared downcall handle is only sound on SysV x86-64 and AAPCS64 "
+                           "(Linux/macOS on x86-64 or aarch64); this JVM is " (System/getProperty "os.name") " "
+                           (System/getProperty "os.arch") ". Give the bindings a handle per signature for this platform.")
+                      {:os (System/getProperty "os.name") :arch (System/getProperty "os.arch")})))
+    (.downcallHandle linker (FunctionDescriptor/of i64 (into-array MemoryLayout (repeat max-args i64)))
+                     (into-array java.lang.foreign.Linker$Option []))))
 
 (defn- sym ^MemorySegment [nm] (.orElseThrow (.find lookup nm)))
 
+(def ^:private int-params '#{ptr i64 bool* ValueLayout/JAVA_BYTE})
+(def ^:private narrow-params '#{bool* ValueLayout/JAVA_BYTE})
+
 (defmacro ^:private defc
-          "a C function as a Clojure fn of the same name (underscores kept), called through call-handle: ret nil for void,
-   ptr (a zero-length segment, as the ADDRESS layout gives), bool*, i64 or ValueLayout/JAVA_BYTE. Safe to pass
-   addresses as longs here: every segment the host passes is a native pointer or from the global arena, never freed."
+          "a C function as a Clojure fn of the same name (underscores kept), called through call-handle. Parameters: ptr,
+   i64, bool* (passed 0/1) or ValueLayout/JAVA_BYTE (passed 0-255); result nil for void, ptr (a zero-length segment,
+   as the ADDRESS layout gives), bool*, i64 or ValueLayout/JAVA_BYTE. Anything else (float, double, a struct) is
+   refused here: such a function needs its own handle. Passing addresses as longs is safe here: every segment the host
+   passes is a native pointer or from the global arena, never freed."
           [nm ret & args]
           (when (> (count args) max-args) (throw (ex-info (str nm ": more than " max-args " parameters") {})))
+          (when-let [bad (seq (remove int-params args))]
+            (throw (ex-info (str nm ": parameter types " (vec bad) " cannot go through the shared integer handle; give this function its own handle") {})))
+          (when-not (contains? (conj int-params nil) ret)
+            (throw (ex-info (str nm ": result type " ret " cannot come back through the shared integer handle; give this function its own handle") {})))
+          (when (some narrow-params (drop register-args args))
+            (throw (ex-info (str nm ": a bool*/JAVA_BYTE parameter past the first " register-args " would be on the stack, where Apple arm64 packs it; give this function its own handle") {})))
           (let [s (gensym "sym") xs (repeatedly (count args) gensym) r (gensym "r")
+                conv (fn [t x] (case t
+                                 bool* `(if ~x 1 0)
+                                 ValueLayout/JAVA_BYTE `(bit-and (long ~x) 0xff)
+                                 `(arg ~x)))
                 call `(long (.invokeWithArguments ^MethodHandle @call-handle
-                                                  ^java.util.List (list @~s ~@(map (fn [x] `(arg ~x)) xs)
+                                                  ^java.util.List (list @~s ~@(map conv args xs)
                                                                         ~@(repeat (- max-args (count args)) 0))))]
                `(let [~s (delay (sym ~(str nm)))]
                      (defn ~nm [~@xs]
