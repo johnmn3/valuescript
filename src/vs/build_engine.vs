@@ -588,6 +588,50 @@
   [g plan ms]
   (reduce (fn [g e] (settle-action g e ms)) g (or (:actions plan) [])))
 
+
+;; ── dispatch (§3.4 step 4): lookup → hit: install → miss: route → put + install ─────────────────────────────────
+(defn run-entry
+  "graph after ONE plan entry runs through §3.4 steps 3-5 with routes (all functions; the engine decides the order,
+   the routes do the work):
+     :execute  (fn [entry] → {:outcome :built|:diverged :tier t :route kw :outputs o :cas-outputs {name [digest size]}})
+               — the miss path: the in-guest or host-Bazel route (vs.build-dispatch/engine-routes); a failure throws
+     :install! (fn [entry outputs tier]) — install into the live session (W6-A); called on every hit and every build
+   Order: a completed result in :actions → install, log :hit tier 1; else a manifest in g's :cas → install its
+   outputs, log :hit tier 2 (never for a :diverged key); else :execute, then a manifest with the route's
+   :cas-outputs is put to :cas (when present and the key has none), install, log the route's outcome and tier. The
+   :actions entry keeps :outputs and :route. A route's ex-info propagates as the §3.4 failure shape
+   {:label :key :tier :log-tail}."
+  [g entry routes ms]
+  (let [key (:key entry) label (:label entry) prev (get (:actions g) key)
+        install! (or (:install! routes) (fn [_ _ _] nil))]
+    (cond (and prev (completed-action? (:state prev)))
+          (do (install! entry (:outputs prev) 1) (append-log g label key 1 :hit ms))
+          (and (not (= :diverged (:state prev))) (cas-lookup g key))
+          (let [m (cas-lookup g key)]
+            (install! entry (:outputs m) 2)
+            (append-log g label key 2 :hit ms))
+          :else
+          (let [r (try ((:execute routes) entry)
+                       (catch :default e
+                         (let [d (ex-data e)]
+                           (throw (ex-info (str "build-engine: " label " failed: " (ex-message e))
+                                           {:label label :key key :tier (or (:tier d) 2)
+                                            :log-tail (or (:log-tail d) (ex-message e))})))))
+                tier (or (:tier r) 2)
+                outcome (or (:outcome r) :built)
+                t (:cas g)]
+            (when (and t (= outcome :built) (nil? (cas/get-manifest t key)))
+              (cas/put-manifest! t (cas/manifest (:key-inputs entry) 0 nil (or (:cas-outputs r) {}))))
+            (when (= outcome :built) (install! entry (:outputs r) tier))
+            (-> (settle-told g entry tier outcome ms)
+                (update-in [:actions key] assoc :outputs (:outputs r) :route (:route r)))))))
+
+(defn run-plan
+  "graph after every entry of plan runs (run-entry), in plan order — dependency-first, so a dependent installs after
+   what it depends on"
+  [g plan routes ms]
+  (reduce (fn [g e] (run-entry g e routes ms)) g (or (:actions plan) [])))
+
 (defn edit
   "one edit transaction on graph g: apply source-digests ({path → digest}), seed dirty from seeds (unit ids),
    prune with new-digests ({unit-id → digest}), and return {:graph :dirty :plan}. The graph's unit digests are
