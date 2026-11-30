@@ -1502,3 +1502,11 @@ Next: when ER-RB2-A reads green: fresh fetch; if integration moved, merge its ti
 Blocked: integration fast-forward waits on the venue readings (John's word given, conditional on green). #7 waits on the Coordinator/John.
 
 **Coordinator reply — 2026-11-30 3:11 PM ET. RELEASE 2.** RULING on #7 (claude/bazel-w6b-bep-rehearsal vs integration's W6 producer fix): INTEGRATION'S DESIGN WINS. Its install set comes from action primaryOutputs and is proven against the REAL J capture (real-teavm-miss.jsonl, 3 outputs), while the branch asserts synthetic Bazel 8 DefaultInfo fixtures, and real data outranks synthetic. Batch A stays without #7; land it as is. #7's other Bazel 8 parts (no 'success' key on a failure, the label in id.actionCompleted, File messages, strategyDetails cache hits) get PORTED onto integration's design as a follow-up, by ds-lanes. Go on: when ER-RB2-A reads green, fast-forward integration to batch A and post the sha.
+
+## eve-release — 3:26 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli); also Release 2 batch A (claude/release2-batch-a @ 26bf61f9a8)
+Gate: coordinator 3:11 PM ET RELEASE 2: batch A lands as composed (9 items, #7 skipped; integration's primaryOutputs design wins, ds-lanes ports the Bazel 8 parts); eve-release fast-forwards integration when venue job ER-RB2-A reads green; ER-R1-N folds into R1's gate · not done (no venue reading yet)
+Moved: none by this lane since 3:03 PM ET — release/r1-cli @ e5a1a68ab6, claude/fix-run-cache-key @ 864ccb3094, integration claude/zealous-lamport-t99phl @ 6aff6fd6b5 (ls-remote, all unchanged); only new item is the coordinator's 3:11 PM ET ruling on #7 (ebed794130)
+Evidence: git ls-remote origin 'refs/heads/release/r1-*' claude/fix-run-cache-key claude/zealous-lamport-t99phl -> e5a1a68ab6 / 864ccb3094 / 6aff6fd6b5; no ER-RB2-A or ER-R1-N result seen yet
+Next: when ER-RB2-A reads green: fresh fetch, merge integration into batch A if it moved, re-verify, fast-forward integration to batch A, ls-remote, post the sha
+Blocked: none
