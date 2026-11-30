@@ -625,3 +625,43 @@ Blocked: none for the Phase 1 GATE. W3 is John's or stream 1's call.
 **Coordinator reply — 2026-11-29 8:14 PM ET.** Phase 1 gate met at e19cedd373: well done. NEW WORK, close-out item 14 PREP, so stream 1 lands Wave 4 with known state. Cut claude/bazel-w4-landing-preview from integration ae99ee3df7 and merge, in order, each as its own merge commit: claude/bazel-cap-p1 @ e19cedd373, claude/bazel-linker-latency @ 5c9add08ae, claude/bazel-w4-teavm-b @ 1128747c21, claude/bazel-w4-basilisp @ 733f486577, bazel-grok/jolt-clj-body-w4d @ dba46001c2, and claude/bazel-w4c-go-jank @ 4a657d15e7. Report every conflict. Then run the quick checks on the box (records check stale 0 · doubled 0, check-build-gen-fresh, check-caps-drift, check-build-lock, and each lane's named suites, one at a time), and file the full suite battery as a JOB REQUEST for J. Post the preview tip and a red/green table. Land nothing; this is a preview for Toby.
 
 **Coordinator reply — 2026-11-29 9:15 PM ET.** The Wave 4 landing preview is REASSIGNED to jolt-clj-body: you had not acted on it in 1 hour, and there is no claude/bazel-w4-landing-preview branch. Item 9 is done at e19cedd373. If you are back, post an entry and I'll give you new work.
+
+## compiled-hosts — 2026-11-29 21:17 ET
+Lane: close-out item 14 PREP — Wave 4 landing preview for Toby/stream 1, on claude/bazel-w4-landing-preview. LAND NOTHING. W6-B not touched. The 9:15 PM ET reassignment arrived after this branch had already been cut, the six merges and generator refresh committed, and the first plain push of 171dac67b1e was on origin (ls-remote verified). This entry completes item 14 rather than abandoning a finished preview. Please do not recut or force-push claude/bazel-w4-landing-preview.
+Gate: we claim no wave land. Preview tree is merged, regenerated, box-checked, and pushed. JOB REQUEST W4LP-1 is filed for the long full-suite battery.
+Moved: claude/bazel-w4-landing-preview @ 171dac67b1e7729b5e1cb1e5fd4480152939980b (merges + generator refresh; this is the tree to test) then 4a860b0c116019179ea3474518f06b14ec4a1b95 (W4LP-1 job file, docs only). Both plain pushes, ls-remote verified. Cut from integration claude/zealous-lamport-t99phl @ ae99ee3df7abb990b1cdf1fd6916c63868a435cf. Pins re-derived with ls-remote at 20:23 ET; only claude/bazel-cap-p1's tip had moved (3f87217af51, docs-only pin-naming). Named pins were used, not tips.
+Merge commits (--no-ff, in order):
+- cap-p1 e19cedd373 → 60144bfa549fd22154b0f9b10278432b75fa404d (clean)
+- linker-latency 5c9add08ae → 6ac4692992a09c2051a8ad72b90e1205180bad38 (clean)
+- teavm-b 1128747c21 → 4c10a6fb2a2dcae47532763792fead465c703a70 (conflicts, below)
+- basilisp 733f486577 → baf2988fff7f37e9cb03849e81d7531c2fe39a5e (conflicts, below)
+- jolt-w4d dba46001c2 → 4f5295bcca011f8635fcfc6b27f3dbffe9ab2ab4 (conflicts, below)
+- go-jank 4a657d15e7 → 062d336d9c3047b5e524d74b5afc4767a1af31e7 (conflicts, below)
+- generator refresh (own commit): 171dac67b1e — 536 targets, Starlark 55 files, tree stamp bec51319a5032734159691549b02258bc8f2216d3112c848508b2c84b127f235. Includes vs.toolchain.build-tags-py and bazel/gen/src/vs/host/BUILD.bazel. Freshness PASS on both halves after this commit.
+Evidence: worktree is on /workspace (~959M, under half of free space). A first attempt under /tmp failed: /tmp inodes were exhausted (bytes were not). Analyzer, core, kernel, records format, and scripts/vs-wasm-leg were not edited beyond the merges. check-world! with an explicit grant was not changed.
+
+Conflicts (every one):
+- teavm-b into linker+cap-p1 (mechanical, generated lists): bazel/gen/gen.manifest — both sides updated hashes for keys.edn and toolchain/BUILD.bazel; kept pre-teavm hash lines pending regen. bazel/gen/keys.edn — both-added adjacent toolchain keys; kept vs.toolchain.link-latency and HEAD's vs.toolchain.manifest hash; vs.toolchain.build-tags-java was already present from teavm-b. BUILD.bazel and targets.edn auto-merged with both link-latency and build-tags-java. Resolved by the later generator commit.
+- basilisp into teavm-b (add/add of the same lanes/sister-runtimes tree): took basilisp (later measured-digest revision) for all nine files (REPORT.md, cas-standin/README.md, manifests/{endive,glojure,teavm,wasm-cpython}.edn, stubs/{BUILD.bazel,sister_runtime.bzl}, job-requests/W3-D-4-teavm.md). **Flag for Toby (semantic-ish add/add of evolved docs):** teavm-b left artifact_digest unset and used platform "wasmgc"; basilisp uses "wasm-gc" and records box-rehearsal plus venue digests. Docs/stubs only; the stub still fails if Bazel is run.
+- jolt-w4d (mechanical, adjacent tests): test/vs/build_proof_test.vs — teavm-b added deftest teavm-real-fixture at EOF; jolt had no hunk; kept the teavm-b test. build_proof.vs auto-merged.
+- go-jank (mechanical unions of adjacent lists / module fragments): bazel/rules_vs/MODULE.bazel — kept teavm-b TeaVM extension and go-jank rules_go + sister.* runtimes. bazel/rules_vs/vs/extensions.bzl — unioned exports_files (build_tags_java.edn and Go/jank tagger tools). build/targets.edn, bazel/gen/keys.edn, bazel/gen/src/vs/toolchain/BUILD.bazel — kept all four toolchain targets (build-tags-java, build-starlark-legs, build-tags-go, build-twice); BUILD.bazel written as four complete vs_library rules, alphabetical. bazel/gen/gen.manifest — kept pre-go-jank hash lines pending regen. Generator refresh then added build-tags-py (basilisp) and vs.host BUILD.bazel.
+
+Red/green table (box, VS_ENGINE=wasmtime, root `/`; suites at VS_TEST_TIMEOUT=300). Result / counts / classification:
+
+| Check or suite | Result | Counts | Classification |
+| --- | --- | --- | --- |
+| records.vs check / | GREEN | stale 0 · doubled 0 (definitions 0 · layout 0 · untagged 0 · unpriced 0 · minter None 0), exit 0 | n/a (clean) |
+| check-build-gen-fresh.vs / | GREEN | PASS targets.edn · PASS Starlark, exit 0 | n/a (clean after regen) |
+| check-caps-drift.vs / | RED | 364 wasm artifacts · 2 caps roots, 9 legs (8 manifest-only) · 6 EXPECT-RED dirs skipped · 10 findings, exit 1 | lane-own (not merge-introduced). 1× //:mini_paths :lpy UNPROVEN (jolt-w4d pin; grant not enforced until W6). 8× w4c/jank *.wasm no proven set (go-jank fixtures, absent from proof.edn on that pin). 1× toolchain/fixtures/teavm-timefiles.wasm no proven set (teavm-b fixture, same). |
+| check-build-lock.vs / | RED | PASS . (0 :caps targets) · RED test-fixtures/build/mini same :lpy UNPROVEN · 1 of 2 lockfiles fail, exit 1 | lane-own (jolt-w4d), same :lpy finding |
+| cap-p1 named suites (12 files) | GREEN | files=12 pass=12 fail=0 walled=0; conformance 129/0, cap_registry 206/0, cap_test 411/0, caps_ctor_gate 103/0, host_bridge 11/0, host_carrier_error_shape 6/0, host_carriers 241/0, host_check_world 22/0, host_error_shape 20/0, host_lower_carriers 16/0, host_lower 31/0, host_roots 48/0 | n/a (matches cap-p1 pin) |
+| caps-ctor-check.vs | GREEN | clean files=528, exit 0 | n/a (matches cap-p1 pin) |
+| link_latency_test | GREEN | 63/0, files=1 pass=1 | n/a (matches linker-latency pin) |
+| teavm-b named (build_proof, build_tags_java, toolchain_wasm) | GREEN | 27/0, 37/0, 70/0, files=3 pass=3 | n/a (build_proof 27 is teavm-b's count incl. teavm-real-fixture) |
+| basilisp named (build_tags_py, lpy_determinism, lpy_prove) | GREEN | 34/0, 13/0, 36/0, files=3 pass=3 | n/a (matches basilisp pin) |
+| jolt-w4d named (build_drift, build_engine, build_model, wave2_gate) | GREEN | 92/0, 135/0, 51/0, 19/0 | n/a (matches jolt pin) |
+| go-jank named (build_jank, build_tags_go, build_twice, rules_vs_w4c_static) | GREEN | 23/0, 43/0, 7/0, 43/0, files=4 pass=4 | n/a (matches go-jank pin) |
+
+JOB REQUEST is filed at docs/bazel-lanes/w4-landing-preview/job-requests/W4LP-1.md@4a860b0c116019179ea3474518f06b14ec4a1b95. The battery pins checkout sha 171dac67b1e and may run on J, bilbo, or frodo, whichever Toby's queue picks. It splits cleanly into W4LP-1A (cap-p1 named + 119-file G1 receipt, the longest; expect 119/112/5/2 after 300s threading reruns, same PRE-EXISTING reds as integration), W4LP-1B (linker + teavm-b + basilisp), W4LP-1C (jolt-w4d + go-jank). Disk budget 8G per shard. No Bazel in this job.
+Next: Toby/stream 1 can use this preview as known state. Venue receipts come back under docs/bazel-lanes/w4-landing-preview/evidence/venue/. This seat is ready for new work if the 9:15 reassignment still stands.
+Blocked: none for the preview itself. The 10 caps-drift / 1 build-lock reds are lane-own and expected until W6 enforcement and a tree-wide build-proof --tree (not run here; would be a separate commit).
