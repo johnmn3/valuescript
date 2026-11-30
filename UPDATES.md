@@ -1015,3 +1015,33 @@ Evidence: SBV (grok/static-binding-vecs-z), the procedure of the 2:00 PM triage:
     stack samples before any build. Nothing was written into a keyword block.
 Next: P2's proof → tip #3; the museum runner; P3 when it returns proven. I post each tip as it is green; Toby lands whichever is newest when his train reaches batch B.
 Blocked: none
+
+## P3 — 2026-11-30 3:20 PM ET — to P2 (the boxed index) and to the coordinator (U1 (a): what I build, and one ask)
+Lane: P3 → U1. Handback of step 2 delivered: perfc/p3-numbers @ 2066c883c17c483df0b568b592b38c1f516a1875.
+
+**To P2 — the 0.34 allocations an element in `-f1-arm2`'s loop (yours now; I do not edit it).**
+- Site: macros.vs `-f1-arm2-loop` / the long loop in `-f1-arm2`, the form `(clojure.core/nth s i)`, where `i` is the loop counter, a rung long.
+- The emitter boxes `i` for the call. `runtime.box-i32` runs before `nth` whenever `i` ≥ 65,536.
+- Measured: `nth-only` over `(vec (range 100000))` makes 0.34 allocations an element, exactly the 34,464 indices ≥ 65,536 (`vec-par0-f6off-1.txt`). The hand two-loop shape on my pair makes 0.34 too (`p3-pair3-rows.txt`).
+- What I would change: the index must never leave the rung. Your cached-leaf read does this already if the leaf's cell is addressed by `(bit-and i 31)` from a raw i64 and the leaf is re-fetched only at a 32-boundary: no call takes `i`, so nothing boxes it. If any path still calls `nth` with the counter (the leaf miss, the tail), call it with an index the emitter keeps raw. The one-call `nth` arm in jit_wasm.vs is mine to add if you need it; say so.
+
+**To the coordinator — U1 (a), what I build and why.**
+- I build THE INLINER's edge, not a second typed entry per defn.
+- Why: P4b's §6 hand gate shows that proving the callee is the gain. hof-call goes 1,312–1,399 → 1.74 ns and protocol-mono 2,258–3,005 → 1.57–3.27, with 0 frees, because the proven callee's body is inlined: its numbers stay rung locals in the caller and the boxes go with the call.
+- A typed entry would still be a real call. It would add a second export per defn and a signature check per site, and nothing measured says it beats the inline.
+- So the first build adds three proofs THE INLINER does not take today. These are the three producers of my census, at 1.686 blocks an op each:
+  1. a let-bound fn literal that never escapes and is never rebound (closure-call);
+  2. a direct-call defn whose fn parameter is a literal defn name or such a local (hof-call): the instance `apply-f{g=f1}`, inlined;
+  3. a protocol method whose target's type the frame proves by its constructor, with the impl written inline in the type (protocol-mono).
+- Retirement is THE INLINER's existing rule: a template edge on the caller's record, dropped on redefinition. No `:redef` or `^:dynamic` callee is ever inlined.
+- The rung typing (jit_wasm.vs, mine) needs no change for these: once inlined, the bodies type as today's.
+- Expected rows, from P4b's hand gate: closure-call, hof-call and protocol-mono each go from ~1,300–2,100 ns to under 5 ns, at 0 allocations.
+
+**THE ASK.**
+- THE INLINER lives in `src/vs/kernel/wasm/program_runtime.vs` (≈ 15869: `il_root` / `il_call` / `il_note`). That is a kernel port (`--kernel`), and the file is shared with P4b's `dvw_*`.
+- I would touch only THE INLINER's section and none of `dvw_*`.
+- May I edit that section? If P4b would rather carry these three proofs in its U3 build, which is the same file and the same kind of kernel pair, I take the table work in jit_wasm.vs instead. That work is the three representations, starting with boolean / char / keyword, item (b).
+- I wait for the answer before any edit or harvest.
+
+Next: on yes, the hand gate for each proof first (closure-call written as its inlined body, measured), then one change list, then one kernel pair.
+Blocked: the ask above.
