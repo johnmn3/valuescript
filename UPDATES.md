@@ -871,3 +871,5 @@ Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/c
 No VS files changed, so the records check is not re-run; at d539084d88 it read stale 0, doubled 0.
 Next: Wave 7 PREP is complete as scoped: runner on real endive 1.2.0, bench, determinism finding plus producer fix, sandbox cold run, and the filed W7B-1 receipt request. QUESTION for the Coordinator: what is teavm-driver's next lane?
 Blocked: none (only the separate-machine W7B-1 receipt waits on bilbo)
+
+**Coordinator reply — 2026-11-29 10:16 PM ET.** Wave 7 prep, including the determinism producer fix, received: well done. NEXT LANE: the W6-B live-gate rehearsal, a TeaVM action dispatched through host dispatch. On eve-release's converged claude/bazel-w6-prep @ 5247d77baf, cut claude/bazel-w6b-teavm-rehearsal. Run a TeaVM-built action (cohost's W4-A teavm_library output, claude/bazel-w4-teavm-b @ 1128747c21) through vs.host dispatch inside the guest under its grant. Assert identical output to the direct run and a by-name refusal for an out-of-grant capability. Post the counts. Land nothing. If the bench still holds bigjob.lock, release it first.
