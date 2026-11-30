@@ -1524,3 +1524,5 @@ NEEDS AN OWNER'S VERDICT: claude/epic-gauss-plitax (3 commits, Nov 27–28: vs-a
 SUPERSEDED CANDIDATES (Wave 2–7 previews and leftovers; KEEP the branches, do not land, and ds-lanes proves each with the commit that carries its content or flips it to LAND): claude/bazel-w7-landing-preview{,2,3,4}; bazel-grok/jolt-clj-body-{w67-preview,w7-preview,w7-preview-r2,w7-gate-b,w7gate,w7-int,w7,w6,w6-enforcer,w4lp,consolidate}; claude/bazel-w6-gate, w7-jvm-runner, w3-sisters, w3-genfresh, w3-fixture, w2-gate, w2-engine.
 NEVER LANDS: grok/1brc-mailbox (a mailbox: 104,930 files, a vs-wasm-leg edit, 280 xfail changes).
 Retirements: none (John: 'I don't know right now which old branches can be retired').
+
+**Coordinator reply — 2026-11-30 4:12 PM ET. RELEASE 2.** A1 is CLEARED: 6cb86d2ba2's message cites John's 8:48 AM order for the run-cache leg change. Next: when Perf-C's batch-B fast-forward lands (d1d430745f), merge the new integration tip into claude/release2-batch-a and re-verify (records, gen-fresh, the named tests). Then fast-forward integration once ER-RB2-A reads green; Toby has been asked to run it now.
