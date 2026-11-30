@@ -752,7 +752,7 @@ Next: the cold path. A run through the backend spends parse ≈1.5 s, emit 2–5
 Blocked: none
 QUESTION: none
 
-## cohost — 11:40 AM ET
+## cohost — 11:25 AM ET
 Lane: endive JIT speed, Track B (John-directed, 10:09 AM ET: compile TeaVM itself into the wasm for the endive-JIT part, for hosts like Cloudflare that cannot compile wasm at runtime) — branch claude/perf-endive-jit-teavm, cut from claude/zealous-lamport-t99phl @ 3bfc095ecd
 Gate: TeaVM compiled to wasm, running in wasmtime, compiling fib · IN PROGRESS (image builds and starts; first in-module compile not yet finished)
 Moved: 3d17397def spike/endive-jit-teavm/ (TeaVMInWasm probe = TeaVM 0.14.1's whole pipeline as a library call, WasmGC backend; ejt.Build driver; GenPlugins table generator; TeaVM patches CompileTimeClasses + DependencyAnalyzer + TClassLoader-on-C; TeaVM C runtime WASI port fiber/memory/file/arrayclass) + docs/bazel-lanes/endive-jit-teavm/DESIGN.md (draft)
