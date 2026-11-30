@@ -29925,7 +29925,76 @@
      ;; mint freed, an array map while it holds at most 8 entries (a literal's, as $zipmap_o's lim 8), each superseded
      ;; intermediate root freed as $zipmap_o frees it; nil -> {} (the empty literal names no vector). rt-setof-own [v] ->
      ;; #{...}: $setof, then v's nodes; nil -> #{}. A literal holds no duplicate key (the analyzer refused it).
+     ;; THE ONE-SHOT LITERAL (wave 8, P1): a literal of k pairs is ONE kernel/hm_build_entries call over its k key mints —
+     ;; every node built whole and sealed once — where the chain below made k persistent assocs from {}, each
+     ;; intermediate root path-copied, sealed and retired. MEASURED before (release-2-perf @ d1d430745fdc via pair
+     ;; ae0d1731, bench/perfc/runs-2026-11-30/p1-oneshot-gate-*.txt): the intermediates are 40 % of a 2-key literal (29.1k
+     ;; ns, 27.7 allocations, against 17.6k / 13.3 for the one assoc that makes the same map), 54 % of 3 keys, 77 % of 8.
+     ;; BYTE FOR BYTE THE CHAIN'S MAP: hm_build_entries builds the hm_assoc_off chain's map node for node, its root SHA
+     ;; the chain's (hamt.vs THE ONE-PASS BUILD; wasm-threads/tests/kernel_direct_hm_build.py `canonical`); a key given
+     ;; twice keeps its last value, as the chain. The root's ORDER (+325 bit 4, +336 the count, +337 the fingerprints) is
+     ;; replayed as the chain's aord_w leaves it, and the one-shot takes only the literals where that replay is exact: k
+     ;; pairs whose k fingerprints ($kfp) are all distinct — so k distinct keys — ordered over the k when k <= 8 (aord_w
+     ;; adds a key while the map holds fewer than 8), unordered past 8 (the 9th key makes the chain a hash map). Any two
+     ;; equal fingerprints — a key written twice ({k1 1 k2 2} with k1 = k2 at run time) or two keys whose fingerprints
+     ;; collide — and any literal past 256 pairs (the pairwise check's bound) take the chain, unchanged. Still ONE seal of
+     ;; each node at construction: when a value gets its digest is not changed, and no stored byte of any value either.
      (wasm/defn rk_kvmapown {:export "prog:vs.core/rt-kvmap-own"} [kvs]
+       (wasm/let [n 0 k 0 j 0 i 0 x 0 f 0 dup 0 pairs 0 fps 0 root 0]
+         (wasm/when (nilp kvs) (wasm/return (khm0)))
+         (wasm/set! n (fcr kvs))
+         (wasm/set! k (wasm/shr-u n 1))
+         (wasm/when (wasm/bit-or (wasm/zero? k) (wasm/>u k 256)) (wasm/return (rk_kvmap_chain kvs)))
+         (wasm/set! pairs (alloc_sized (wasm/* k 8)))
+         (wasm/set! fps (alloc_sized (wasm/* k 4)))
+         ;; mint the k keys, in Clojure's evaluation order (k0 v0 k1 v1 …: the vector holds them evaluated), and their
+         ;; fingerprints; any fingerprint met twice ends the one-shot
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= j k))
+             (wasm/set! x (k7tokey (fnthr kvs (wasm/shl j 1))))
+             (wasm/when (wasm/< x 0) (oom_map))
+             (wasm/i32-store (wasm/+ pairs (wasm/shl j 3)) x)
+             (wasm/i32-store (wasm/+ pairs (wasm/shl j 3)) (fnthr kvs (wasm/+ (wasm/shl j 1) 1)) :offset 4)
+             (wasm/set! f (kfp x))
+             (wasm/set! i 0)
+             (wasm/block d2
+               (wasm/loop l2
+                 (wasm/br-if d2 (wasm/>= i j))
+                 (wasm/when (wasm/= (wasm/i32-load (wasm/+ fps (wasm/shl i 2))) f) (wasm/set! dup 1))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l2)))
+             (wasm/i32-store (wasm/+ fps (wasm/shl j 2)) f)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br-if d dup)
+             (wasm/br l)))
+         (wasm/when (wasm/zero? dup)
+           (wasm/set! root (pg_hm_build pairs k))
+           (wasm/when (wasm/< root 0) (oom_map))   ;; the slab's sentinel is no map (pscr_promote_core's K3 rule)
+           (wasm/when (wasm/<=u k 8)
+             (aord_on root k)
+             (wasm/set! i 0)
+             (wasm/block d3
+               (wasm/loop l3
+                 (wasm/br-if d3 (wasm/>= i k))
+                 (aord_put root i (wasm/i32-load (wasm/+ fps (wasm/shl i 2))))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l3)))))
+         ;; the mints are dead either way (the build copied their spans; the chain mints its own): j of them were made
+         (wasm/set! i 0)
+         (wasm/block d4
+           (wasm/loop l4
+             (wasm/br-if d4 (wasm/>= i j))
+             (wasm/drop (kernel/free_block_off (wasm/i32-load (wasm/+ pairs (wasm/shl i 3)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l4)))
+         (free_sized pairs (wasm/* k 8))
+         (free_sized fps (wasm/* k 4))
+         (wasm/when dup (wasm/return (rk_kvmap_chain kvs)))
+         (wasm/drop (kernel/retire_drop_nodes kvs))
+         root))
+     ;; the literal as the chain builds it: k persistent assocs from {} (the one-shot's fallback, and its reference)
+     (wasm/defn- rk_kvmap_chain [kvs]
        (wasm/let [n 0 x 0 m 0 i 0 n0 0]
          (wasm/set! m (khm0))
          (wasm/when (nilp kvs) (wasm/return m))
@@ -30975,6 +31044,19 @@
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_assoc_off a0 a1 a2))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     ;; THE ONE-SHOT LITERAL's build (rk_kvmapown), guarded as pg_hm_assoc_off guards one assoc: a fault a tier serves
+     ;; retries the whole build
+     (wasm/defn- pg_hm_build [a0 a1]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/hm_build_entries a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
              (wasm/set! tk (pm_serve_g p tk g))
              (wasm/br again)))
