@@ -1,0 +1,11 @@
+start 2026-11-29 21:59:21 EST
+sha d5b6daf7b72beac1f5796d57f03a9857d1f87453
+host grok-bot-vm-524857728
+HOME=/tmp/w7b1-sandbox/home (empty: 0 entries)
+JAVA_TOOL_OPTIONS=-Duser.home=/tmp/w7b1-sandbox/home -Dmaven.repo.local=/tmp/w7b1-sandbox/home/.m2/repository
+ls: cannot access 'hosts/jvm/.cpcache': No such file or directory
+OUTPUT-IDENTICAL
+elapsed 6s
+m2 jars resolved fresh: 13
+.clojure
+.m2
