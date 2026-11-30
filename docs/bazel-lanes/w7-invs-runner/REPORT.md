@@ -268,3 +268,38 @@ Both CLIs recompiled (`invs-wasmtime --point jvm` writes capability maps byte-id
 to the committed ones; `invs-jvm` ADMITTED print-42). endive-point re-run from a
 cold cache on the merged runner: `42`, miss then hit on adc471f1…, sockets REFUSED
 `wasi:sockets/tcp` exit 3. Claims and non-claims are as in the 10:17 PM section.
+
+## Update — 2026-11-30 ~12:50 AM ET: a COMPILED VS leg at all three points (coordinator 11:02 PM ET, 1131308ed3)
+
+The leg is the miniature's mini.core (`test-fixtures/build/mini/src/mini/core.cljc`, unchanged), compiled by
+`VS_LIB_ROOTS=test-fixtures/build/mini/src bin/vs compile test-fixtures/build/w7-invs/mini_core_leg.vs` — a
+1,842,479-byte core module (sha256 `45d2534d…1eee41`) with a shared memory, exception tags and 22
+`wasi_snapshot_preview1` imports — packed as `//src/mini:mini.core`'s `:vs` leg (jar sha256 `c5a680ca…1e8cae`).
+Under wasmtime it runs ~100–104 M fuel units (≈ wasm instructions) to print `:mini.core/ok`.
+
+| point | how | stdout | exit |
+|---|---|---|---|
+| in-VS | `invs-runner/run-compiled!` on `vs.toolchain.invs-engine` (in-VS wasm interpreter), run inside the test | `:mini.core/ok\n` | 0 |
+| wasmtime | the argv `invs-wasmtime` printed (`-W threads/shared-memory/exceptions` derived from the module), receipt `RECEIPT-COMPILED.edn` | `:mini.core/ok\n` | 0 |
+| JVM + endive | `hosts/jvm :endive-point`, grant from VS's capability map, receipt `RECEIPT-COMPILED-JVM.edn` (miss then hit) | `:mini.core/ok\n` | 0 |
+
+Refusal by name: under a local policy = caps.edn's `:vs` set minus `wasi:random/random` (the leg imports
+`random_get`), all three refuse `wasi:random/random` by name — in-VS at admission (nothing bound, nothing run)
+and again at the engine's per-call gate; wasmtime's planner refuses, no leg written, no wasmtime started (exit 1);
+the JVM planner refuses and the JVM point's own check refuses (exit 3, no output).
+
+Engine fixes needed to finish the leg: every mutable store a string leaf (an object-array `aset` leaked ~64 B per
+write in the slab; the leg OOMed), and `memory.grow` doubling a capacity leaf instead of copying the whole memory
+every page. endive-point now returns the guest's `proc_exit` code.
+
+Gate: `test/vs/invs_compiled_test.vs` **39 passed, 0 failed** (box, wasmtime 45.0.1; the in-VS run of the whole
+leg takes ~16 min on the box, so the file carries `;; vs-test-timeout: 5400`). Regression suites: see the
+mailbox entry.
+
+### Still not claimed
+
+- endive-in-TeaVM as the in-VS engine (out of scope for this ask); the in-VS point is VS's own interpreter.
+- The wasmtime and JVM runs are host steps transcribed into receipts and re-checked in-VS (sha256 of leg and jar,
+  argv, capability map); VS does not spawn them.
+- The in-VS interpreter is slow (~16 min for ~100 M instructions); it is correct on this leg, not fast.
+- Nothing is landed.
