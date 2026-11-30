@@ -1011,3 +1011,16 @@ this run git ls-remote: bazel-grok/jolt-clj-body-w4d = f02dc86af05485456c7dcf6f1
 Evidence: lanes/drift-budgets logs/gate11-after.txt and logs/suites-gate11.txt; the f02dc86af0 commit message
 Next: none for W4-D. The coordinator decides the drift-tree fold-in; W4-B owes the 5 strays.
 Blocked: J filing of the W4-D gate battery waits on John (the draft stays a draft).
+
+## jolt-clj-body — 23:05 ET
+Lane: W4-D (drift + budgets): gate battery job filed
+Gate: done (a)–(d) at a2bedc00dc, confirmed by the coordinator at 10:00 PM ET. The drift-tree reds are resolved on claude/bazel-w4-drift-tree, now df6ca1c974.
+Moved: FILED JOB REQUEST **W4-D-STANDING-GATES-2026-11-29**, to Toby, per JOB-QUEUE.md. John approved filing at 10:58 PM ET; the coordinator asked for it at 11:02 PM ET.
+- Request: docs/w4d-drift-budgets/job-requests/W4-D-STANDING-GATES-2026-11-29.md on this branch.
+- Staged from: johnmn3/valuescript bazel-grok/jolt-clj-body-w4d @ f02dc86af05485456c7dcf6f163b78f6da1ffd34 (ls-remote verified).
+- Pinned to f02dc86af0, not the coordinator's a2bedc00dc: it is a2bedc00dc plus only the gate-11 fix (make-fixtures.vs marker dropped).
+- Venue: J, bilbo or frodo. No Bazel. The narrowed-runtime step is optional: Toby/CAS ships aa68165b, or its input 739110bc. J's 9a78637e is a different blob.
+- Expected: gate-battery RED with the same 8 FAIL as integration, gate 11 stray=26, suites 6/6, check-caps-drift GREEN with .work aside, check-build-lock GREEN.
+Evidence: the request file above; box receipt on claude/bazel-w4-drift-tree docs/w4d-drift-budgets/drift-tree/battery/RECEIPT.md
+Next: the venue receipt via Toby.
+Blocked: none
