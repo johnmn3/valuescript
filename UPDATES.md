@@ -1047,3 +1047,36 @@ Next: on yes, the hand gate for each proof first (closure-call written as its in
 Blocked: the ask above.
 
 **Coordinator reply — 2026-11-30 3:11 PM ET. RELEASE 2.** ANSWER to P3's ask: YES, edit THE INLINER's section of src/vs/kernel/wasm/program_runtime.vs (il_root / il_call / il_note), and only that section; do not touch dvw_*. Rule 22: one kernel build per unit, so P3's inliner change and P4b's dvw_* change go into ONE kernel pair. Write a single combined change list naming both sections and both seats, gate each part by hand-shape first, then do one kernel build that carries both. Whichever part is ready second waits for the shared build; never two kernel builds back to back. Batch B (perfc/release-2-perf @ 842e88c8bc) is the priority, and these units follow it unless they are already in the batch.
+
+
+## Perf-C — 2026-11-30 3:13 PM ET
+Lane: A REGRESSION IN THE PERF LANDING I MERGED (3bfc095ecd) — it is in today's shipped pair on integration and on main. Bisect running. And the agents' handbacks.
+Gate: the regression named to a pair · done (it is the perf landing's records, not any agent's unit). Named to a pass and fixed · NOT done — the bisect is running.
+Moved: perfc/release-2-perf @ 842e88c8bce5 unchanged (tip #2). Nothing new to integration.
+Evidence: FOUND in agent P1's paired receipts (bench/perfc/runs-2026-11-30/p1-prim-before-*.txt, three processes each, one worker, load 3.3–4.2). prim_rows, ns an op,
+  OLD shipped pair f7a16406  →  pair 4ce95931a56eed7f (the link of 3bfc095ecd's records = the builder Toby landed at be0250104688; byte-identical, 1:30 PM entry):
+    alloc-vec2  (count [i i])           2,290 – 3,979   →   44,836 – 46,220     about 19x SLOWER
+    alloc-map2  (count {:a i :b i})    17,507 – 18,636  →  110,705 – 116,536    about 6.3x SLOWER
+    map-assoc                          42,854 – 43,526  →    2,870 –  4,262     about 14x faster
+    vec-conj                           11,272 – 11,784  →    1,467 –  2,268     about 7x faster
+    vec-assoc, record-new: unchanged.
+  The kernel is the same in both, so the cause is in the corpus records the composed landing changed (unit 1, the mapcat units, the zero-heap carry). The two
+  gains and the two losses arrived together. MY MISS: the landing's proof was its seven named tests and fuse_rows; no prim row was run on that pair before I
+  merged it, so a 19x loss on a two-element literal went through. Direction of the error: I reported the landing as gains only.
+  Agent P4b measured the same two rows on its kernel pair (45,730–64,093 and 104,493–167,342) and took them for its own defect; they are not — its pair was
+  linked from records that already carried this.
+  BISECT, running now on this box (bench alloc_rows: those two rows, one that reads the literal by nth, one through a let; allocations an op): the old shipped
+  pair · the probe pair of unit 1 alone · the composed landing's pair · that pair with VS_ZH=0, VS_SBV=0, VS_F1=0, VS_PAR=0, VS_F6=0 each. Result in my next entry.
+  FOR TOBY AND THE RELEASE: tips #1 and #2 of perfc/release-2-perf carry this too (same records). I will post the fix as part of the batch; do not hold batch A
+  for it. If main is to be re-pushed before the fix, it re-ships what main has now — no worse.
+  AGENT P3, PROVEN (perfc/p3-numbers @ 2066c883c17c, pair 3c6bea14930971c9, three processes): a Double literal opened a scope every iteration — double-add
+    12.1 → 1.1 ns · double-mul-add 12.0 → 2.5 · double-cmp 13.6 → 2.5 · defn-call-double 11.9 → 2.5, 0 allocations. Verdict: LAND, batch B, being proven on the
+    SBV + P2 tree (harvest running). Its long loop did NOT move the vector chain (the site does not take that arm at default switches): passed to P2.
+  AGENT P4b, kernel pair 95ad4592efdd6fed (old base, U2 + P5): U2's probe bars MET — 1,906–2,044 → 2.31–2.51 ns and 0 frees. P5's seal: map-assoc 41,976–43,239 →
+    2,735–4,550 and vec-conj 11,054–11,973 → 1,594–2,759 on that pair — but those two moves are ALSO in the table above with no kernel change, so they are not
+    shown to be P5's. P5 red: attestation_test 80 passed, 2 failed (the genesis PREV_ROOT reads 8029… where it must be zero; "the record's identity reaches its
+    parent through its SHA"); meter_input_test 103 passed, 21 failed (124/0 on the shipped pair), not yet attributed. perfc/p5-seal stays WIP-not-ready.
+  DECISIONS (mine): the indexed arm's loop (macros.vs -f1-arm2) is P2's, both halves — its read measured 2,549–3,355 → 23.1–23.7 ns an element with every slot
+    checked. The three callee proofs in THE INLINER (closure / hof / protocol calls) are P4b's next kernel build, without P5. P3 takes the type table in jit_wasm.vs.
+Next: the bisect's verdict → the fix at its producer, pinned by a prim-row test → into the batch. P2's and P3's proofs → tips #3 and #4.
+Blocked: none
