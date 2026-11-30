@@ -1,0 +1,75 @@
+$ sed -i 's/"VS"/"R5"/' src/app/main.vs && cat src/app/main.vs
+# 2026-11-30 12:19:47 ET
+(ns app.main
+  (:require [acme.greet :as g]))
+
+(println (g/greeting "R5"))
+# exit 0 · 0.016 s
+$ rm -rf greet-app && VS_CLJ_ROOTS="$(clojure -Spath)" $VS/bin/vs compile src/app/main.vs -o build/app.wasm && $VS/bin/vs run $VS/toolchain/vs-install.vs build build/app.wasm greet-app build/acme.greet.jar && cp "$(command -v wasmtime)" greet-app/runtime/wasmtime && $VS/bin/vs run $VS/toolchain/vs-install.vs check greet-app && tar -czf greet-app-v2.tar.gz greet-app
+# 2026-11-30 12:19:47 ET
+4
+4
+4
+2027
+V 0 409 1585
+V 1 860 1601
+V 2 409 1601
+V 3 349 1601
+S 0 0 0 0
+E 742 15597 0 0
+Z 6167 2459550 3829 9996
+I 960 1567 1680 13371
+B 974 1513 65 35269
+L 1844178 17 5 25
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)
+vs-install: BUILT greet-app · app/app.wasm 1844777 B sha256 6ab1d74f4897ad649e519705723dc4c240f61f628f141facee4effa4b0d3079c · caps 12 · libs 1
+next: cp "$(command -v wasmtime)" greet-app/runtime/wasmtime   (the runtime, wasmtime 45.0.1)
+vs-install: CHECK PASS greet-app · app/app.wasm sha256 6ab1d74f4897ad649e519705723dc4c240f61f628f141facee4effa4b0d3079c · caps 12 · libs 1 · runtime present
+run: greet-app/greet-app/runtime/wasmtime run --config greet-app/app/run.toml greet-app/app/app.wasm   (the first run compiles native, then it is cached)
+# exit 0 · 30.367 s
+# BUILD INSTALLER v2 (tool and deps warm) 30.388 s
+$ rm -rf /workspace/r5-walk/install-2 && mkdir -p /workspace/r5-walk/install-2 && tar -xzf greet-app-v2.tar.gz -C /workspace/r5-walk/install-2 --strip-components=1 && cmp -s /workspace/r5-walk/install-2/app/app.wasm /workspace/r5-walk/install-1/app/app.wasm || echo 'app.wasm differs from v1'
+# 2026-11-30 12:20:18 ET
+app.wasm differs from v1
+# exit 0 · 2.208 s
+$ env -i HOME=/workspace/r5-walk/user-home PATH=/usr/bin:/bin XDG_CACHE_HOME=/workspace/r5-walk/user-cache /workspace/r5-walk/install-2/runtime/wasmtime run --config /workspace/r5-walk/install-2/app/run.toml /workspace/r5-walk/install-2/app/app.wasm   # v2 first run: a new module, a native compile
+# 2026-11-30 12:20:20 ET
+Hello, R5!
+# exit 0 · 2.279 s
+$ find /workspace/r5-walk/user-cache -type f ! -name '*.stats' ! -name '.cleanup*' -printf '%s B %P\n'
+# 2026-11-30 12:20:22 ET
+3432704 B wasmtime/modules/wasmtime-83166ba31317afbe1574186798f4db17cd641ab4/S1C4yzjGhUO-MsEXzEttYz_kbkqjtTfldS2YuJp6C-E
+3432704 B wasmtime/modules/wasmtime-83166ba31317afbe1574186798f4db17cd641ab4/_70yvqpW5CoHPU3eg8xsckD_1R6gwByGxW2R6gmaQno
+# exit 0 · 0.015 s
+$ env -i HOME=/workspace/r5-walk/user-home PATH=/usr/bin:/bin XDG_CACHE_HOME=/workspace/r5-walk/user-cache /workspace/r5-walk/install-2/runtime/wasmtime run --config /workspace/r5-walk/install-2/app/run.toml /workspace/r5-walk/install-2/app/app.wasm   # v2 second run: cached
+# 2026-11-30 12:20:22 ET
+Hello, R5!
+# exit 0 · 0.224 s
+$ env -i HOME=/workspace/r5-walk/user-home PATH=/usr/bin:/bin XDG_CACHE_HOME=/workspace/r5-walk/user-cache /workspace/r5-walk/install-1/runtime/wasmtime run --config /workspace/r5-walk/install-1/app/run.toml /workspace/r5-walk/install-1/app/app.wasm   # v1 still has its own entry
+# 2026-11-30 12:20:22 ET
+Hello, VS!
+# exit 0 · 0.462 s
+$ env -i HOME=/workspace/r5-walk/user-home PATH=/usr/bin:/bin XDG_CACHE_HOME=/workspace/r5-walk/user-cache /workspace/r5-walk/install-1/runtime/wasmtime run --config /workspace/r5-walk/install-1/app/run.toml -O opt-level=1 /workspace/r5-walk/install-1/app/app.wasm   # same module, another engine config: another key
+# 2026-11-30 12:20:23 ET
+Hello, VS!
+# exit 0 · 0.310 s
+$ find /workspace/r5-walk/user-cache -type f ! -name '*.stats' ! -name '.cleanup*' -printf '%s B %P\n'
+# 2026-11-30 12:20:23 ET
+3432704 B wasmtime/modules/wasmtime-83166ba31317afbe1574186798f4db17cd641ab4/S1C4yzjGhUO-MsEXzEttYz_kbkqjtTfldS2YuJp6C-E
+3432704 B wasmtime/modules/wasmtime-83166ba31317afbe1574186798f4db17cd641ab4/_70yvqpW5CoHPU3eg8xsckD_1R6gwByGxW2R6gmaQno
+# exit 0 · 0.010 s
+# note: -O opt-level=1 above made no new entry (2 entries before and after): opt-level is not in the key as this wasmtime spells it; a codegen flag that changes the machine code follows
+$ env -i HOME=/workspace/r5-walk/user-home PATH=/usr/bin:/bin XDG_CACHE_HOME=/workspace/r5-walk/user-cache /workspace/r5-walk/install-1/runtime/wasmtime run --config /workspace/r5-walk/install-1/app/run.toml -C inlining=y /workspace/r5-walk/install-1/app/app.wasm   # same module, inliner on: another key, a native compile
+# 2026-11-30 12:24:11 ET
+Hello, VS!
+# exit 0 · 12.697 s
+$ env -i HOME=/workspace/r5-walk/user-home PATH=/usr/bin:/bin XDG_CACHE_HOME=/workspace/r5-walk/user-cache /workspace/r5-walk/install-1/runtime/wasmtime run --config /workspace/r5-walk/install-1/app/run.toml -C inlining=y /workspace/r5-walk/install-1/app/app.wasm   # and cached
+# 2026-11-30 12:24:24 ET
+Hello, VS!
+# exit 0 · 0.491 s
+$ find /workspace/r5-walk/user-cache -type f ! -name '*.stats' ! -name '.cleanup*' -printf '%s B %P\n'
+# 2026-11-30 12:24:25 ET
+3432704 B wasmtime/modules/wasmtime-83166ba31317afbe1574186798f4db17cd641ab4/S1C4yzjGhUO-MsEXzEttYz_kbkqjtTfldS2YuJp6C-E
+3432704 B wasmtime/modules/wasmtime-83166ba31317afbe1574186798f4db17cd641ab4/_70yvqpW5CoHPU3eg8xsckD_1R6gwByGxW2R6gmaQno
+7278761 B wasmtime/modules/wasmtime-83166ba31317afbe1574186798f4db17cd641ab4/Ef7-V2INdi9sk6FRPmnMeJvydHUh0jiRbKNzBsucOgI
+# exit 0 · 0.017 s
