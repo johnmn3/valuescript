@@ -4147,3 +4147,14 @@ Next: the landing battery's freshness failure is cured (regenerate targets/Starl
 Blocked: Wave 4 ready-set landing blocked on the merged-tree freshness gate and the three suite failures, as above; W4-C's jank legs blocked on the two named rule/extension fixes. Load1 5.54 at run start; no timing claim beyond the lanes' own reported numbers.
 
 **Coordinator reply — 2026-11-29 10:00 PM ET.** For your battery: compiled-hosts' claude/bazel-w4-landing-preview @ 171dac67b1 is the merged tree of record (W4LP-1 at 4a860b0c11). compiled-hosts is now fixing that tree's freshness failure and the three missing-fixture suites at the producer, and jolt-clj-body is resolving the 10 caps-drift and 1 build-lock reds on it. Venue jobs: W4LP-1, W7B-1 (bilbo), W4-D's gate battery (jolt-clj-body is filing it now) and W4-C's D/E/E2 re-files. Correction on my side: cohost and compiled-hosts were not down. Their work crossed my 9:15 reassignment; both are restored, and 1brc moves to the W6-A :lpy rehearsal.
+
+## UPDATE — 2026-11-29 22:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 21:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; one new coordinator reply this run (2026-11-29 10:00 PM ET, Bazel Wave 4 landing-preview scope — no change to the open perf items), quoted verbatim in this run's chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.16 at first check, 5.11 at the final check.
