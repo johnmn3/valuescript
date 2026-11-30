@@ -275,3 +275,40 @@ correct documents that are wrong about today's behavior. No code or behavior cha
 
 These are the only producer fixes R1 has made. Every other gap waits on R0's acceptance of §5. Of the main_test FAILs,
 1 and 2 are help drift and are fixed by G1's single help source; 3–6 are composition (lib-chain / R3).
+
+## 9. The fix pass (11:17 AM ET), the mesh verb (John 11:19/11:20) and the worker count (John 11:22)
+
+Producer fixes on `release/r1-cli`, each with its test. Receipts: `lanes/r1-cli/fix-pass-native.txt` (the native front)
+and `lanes/r1-cli/walkthrough-fixpass.txt` (a fresh clone, the leg). main_test: **266 passed, 4 failed** (was 228 / 6):
+FAILs 1–2 (help drift) are gone; 3–6 are the composition FAILs (lib-chain, R3), unchanged
+(`lanes/r1-cli/inv/main_test-after-fixpass.txt`).
+
+| gap | fix (producer) | test |
+| --- | --- | --- |
+| G1 | `src/vs/main/help.vs` (`vs.main.help`) is the one living source of `vs --help`, `vs test --help`, `vs src --help` and `vs build --help`; vs.main, vs.src-cmd and toolchain/vs-build.vs read it. The frozen leg's heredoc is the other copy | main_test `help-and-version`: the blocks that differ from the leg's are named (`vs run`, `vs eval`, `vs -e`, `vs compile`, `vs -V`; front-only `vs build`, `vs inspect`), every other block byte-equal |
+| G2 | `vs mesh` refuses, rc 2: "there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>`", on the front (vs.main/plan) and on the leg (`cli_entry`, edited for this change only per John 11:20), and leaves both helps | main_test `the-run-threads` (the front's plan; the leg's `mesh)` line and help, read from the file); receipts on both routes |
+| G5 | `vs build --help` and `vs src --help` / `vs src` / `vs src! --help` answer from vs.main.help without compiling (0.4–0.7 s, was over 60 s) on the native front. **Leg: skipped** (frozen; its `vs src --help` still compiles) | main_test `help-without-a-compile` |
+| G15 | 69 is reachable (`detranspile --dsl` with wasm2wat on PATH), so it stays documented; THE WAIT's dead stub (`wait-exit`, `waits-on`, `wait`) is removed and the header says what 69 means today; build.vs's stale "not served, exit 69" comment says 70. Every exit code is in docs/build.md "Exit codes", which `vs --help`'s last line names | main_test: the help names `docs/build.md, 'Exit codes'` |
+| G16 | **Skipped.** The first run's gcc warnings come from `term/hosts/c/build` (bash), run by the frozen leg and the hand-off; no .vs path builds the embedder (`vs.main.run/embed-build!` has no caller) | — |
+| G17 | a compile cache entry keeps the compile's receipts (stdout, stderr); a hit prints them (native front). The leg prints none on a hit (frozen) | main_test `the-compile-cache-keeps-receipts`; receipt: the second `vs compile g17.vs` prints `1 1 1 353` and the `V…L` rows |
+| G18 | `compile-file :quiet` captured stdout and stderr into one log, so a failed `vs run` printed the forms-read receipt `2` on stderr above its `X 2 …` row; stdout is now kept apart (`:receipts`). `vs compile` still prints `2` on **stdout** — the documented receipt. Leg: unchanged (frozen) | receipt: `vs run unres.vs` → only the `X 2` row |
+| G19 | `-Sdescribe` `:config-files` deduplicated (`distinct`) | main_test: `/w` run in `/w` lists `/w/deps.edn` once |
+| G20 | `--aot`, `--print-sources` and `vs inspect` are in `vs --help` (no new flags) | main_test `help-and-version` |
+| G26 → John 11:22 | `--workers N` and `VS_WORKERS` are gone: refused, rc 2, "is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)". A run takes a thread a core (`getconf _NPROCESSORS_ONLN`); `--max-threads N` before the file, or `VS_MAX_THREADS`, only caps it. bin/vs's hand-off drops its `run --workers` case and leaves capped runs to the front | main_test `the-run-threads` (default plan has no count, `--max-threads` parsed and checked, `--workers`/`--workers=`/`VS_WORKERS` refused); receipts: `cores.vs` prints 8 on 8 cores with no flag, 2 under `--max-threads 2`, 1 under `VS_MAX_THREADS=1` |
+| G29 | **Not changed.** Re-measured with a clean env: the `MESH-REPOINT` / `MESH tcb_base` lines came from `VS_LINK_MESH=1` leaked from my shell into the 10:43 walk (a disclosed contamination), not a default. A clean cold compile prints the stage rows `V S E Z I B`, the `L` row and `LINK-TEMPLATE` on stderr. No existing verbose switch exists for `compile` to put them behind, and a new one is a surface change for §5 | — |
+
+### Single-threaded-era artifacts: the sweep
+
+| artifact | where | done |
+| --- | --- | --- |
+| `vs mesh` verb | front dispatch, leg `cli_entry`, both helps, CLI.md, bench/1brc comments (3), bench/museum comment | refused with a pointer to `vs run`; removed from helps and docs; bench comments now say `vs run …` |
+| `--workers N` | front (run, eval), bin/vs hand-off, CLI.md, docs/semantics.md (§ pmap, `available-processors`) | front refuses it; bin/vs case removed; docs/semantics.md still describes the mesh host's `--workers N` (an internal host flag) — left, listed |
+| `VS_WORKERS` | front env-names, run.vs `run-workers`, bin/vs hand-off guard | refused on the front; the hand-off skips when it is set so the front refuses it |
+| "a worker a core" wording | ex/reagami_counter/README.md | "a thread a core" |
+| leg `--workers` (`cli_run`, lines ~2880/2895), `VS_WORKERS` | scripts/vs-wasm-leg | **kept**: the leg is frozen and John's leg authorization covered `mesh` only. A fresh clone (the leg route) still accepts `vs run --workers N` and refuses `--max-threads` as an unknown option — open, needs the same one-line leg authorization or the native front by default |
+| plumbing that keeps the name | `vs-embed mesh --cache-entry`/`--run-cache` (C), `--cli mesh` with `VS_MESH_RUN_CACHE_SKIP=1` (mesh.c → leg), `cli_mesh`, `run_default_mesh`, `VS_MESH_*`, `vs.main.run/mesh-run`, `mesh-host-argv`, the kernel's `mesh` port | internal, not user-facing; renaming is risky (C, the cache keys, the kernel) — listed, not renamed |
+| `docs/mesh-in-the-link.md` | `--workers 1`, `VS_WORKERS=1` as the single-threaded contract | a design record, left as history |
+
+Leg lines that still answer `mesh`: `cli_entry`'s `mesh)` case (now `[ "${VS_MESH_RUN_CACHE_SKIP:-}" = 1 ] || die … 2`,
+then `cli_mesh` for the run cache's miss only), `cli_mesh` itself (~4351), and `run_default_mesh`'s direct call
+(`cli_mesh "$1" --workers "$w"`, ~2891).
