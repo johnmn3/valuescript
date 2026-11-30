@@ -1,0 +1,36 @@
+P2ROUTE ==== (defn a [v] (reduce + 0 v))
+P2ROUTE ksr :: (defn a [v] (reduce + 0 v))
+P2ROUTE agg-has? :: false
+P2ROUTE c9-has? :: false
+P2ROUTE f6-c9-top :: (defn a [v] (reduce + 0 v))
+P2ROUTE zh-walk-top :: (defn a [v] (reduce + 0 v))
+P2ROUTE f1-has? :: false
+P2ROUTE f1-walk-top :: (defn a [v] (reduce + 0 v))
+P2ROUTE auto-walk-form :: (defn a [v] (reduce + 0 v))
+P2ROUTE ==== (defn b [v] (reduce + 0 (map inc v)))
+P2ROUTE ksr :: (defn b [v] (reduce + 0 (map inc v)))
+P2ROUTE agg-has? :: false
+P2ROUTE c9-has? :: false
+P2ROUTE f6-c9-top :: (defn b [v] (reduce + 0 (map inc v)))
+P2ROUTE zh-walk-top :: (defn b [v] (reduce + 0 (map inc v)))
+P2ROUTE f1-has? :: false
+P2ROUTE f1-walk-top :: (defn b [v] (reduce + 0 (map inc v)))
+P2ROUTE auto-walk-form :: (defn b [v] (reduce + 0 (map inc v)))
+P2ROUTE ==== (defn c [] (let [v (vec (range 1000))] (reduce + 0 v)))
+P2ROUTE ksr :: (defn c [] (let [v (vec (range 1000))] (reduce + 0 v)))
+P2ROUTE agg-has? :: false
+P2ROUTE c9-has? :: false
+P2ROUTE f6-c9-top :: (defn c [] (let [v (vec (range 1000))] (reduce + 0 v)))
+P2ROUTE zh-walk-top :: (defn c [] (let [v (vec (range 1000))] (reduce + 0 v)))
+P2ROUTE f1-has? :: false
+P2ROUTE f1-walk-top :: (defn c [] (let [v (vec (range 1000))] (reduce + 0 v)))
+P2ROUTE auto-walk-form :: (defn c [] (let [v (vec (range 1000))] (reduce + 0 v)))
+P2ROUTE ==== (defn d [] (let [v (vec (range 1000))] (reduce + 0 (map inc v))))
+P2ROUTE ksr :: (defn d [] (let [v (vec (range 1000))] (reduce + 0 (map inc v))))
+P2ROUTE agg-has? :: false
+P2ROUTE c9-has? :: false
+P2ROUTE f6-c9-top :: (defn d [] (let [v (vec (range 1000))] (reduce + 0 (map inc v))))
+P2ROUTE zh-walk-top :: (defn d [] (let [v (vec (range 1000))] (reduce + 0 (map inc v))))
+P2ROUTE f1-has? :: false
+P2ROUTE f1-walk-top :: (defn d [] (let [v (vec (range 1000))] (reduce + 0 (map inc v))))
+P2ROUTE auto-walk-form :: (defn d [] (let [v (vec (range 1000))] (reduce + 0 (map inc v))))
