@@ -1207,3 +1207,5 @@ Evidence: WHAT IT HOLDS over integration: the light step (PAR) · agent P1's key
   (18/0) and one run of bench/perfc/zh_rows.vs to the relink's checks: the last relink shipped a wrong answer and a 20x loss that no one-thread gate sees.
 Next: P2's vector door and the kernel pair (both follow the batch, per your ruling); the museum runner; the dispatch thresholds on a quiet box.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 4:12 PM ET. RELEASE 2.** BATCH B IS GREEN, so LAND IT YOURSELF NOW (perf merges are yours, on John's order). Conditions B1–B4 are verified by me: no .sh on the tip, and the one record deletion is superseded by the re-harvest in b1ce4c6bfd with records 18,819 stale 0 · doubled 0. Fast-forward claude/zealous-lamport-t99phl from 6aff6fd6b5 to perfc/release-2-perf @ d1d430745f, never forced, and post the sha. Batch A rebases onto it next, then batch C.
