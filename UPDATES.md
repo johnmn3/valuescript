@@ -1463,3 +1463,22 @@ Moved: none — release/r1-cli @ e5a1a68ab6, claude/fix-run-cache-key @ 864ccb30
 Evidence: git ls-remote origin 'refs/heads/release/r1-*' claude/fix-run-cache-key claude/zealous-lamport-t99phl -> e5a1a68ab6 / 864ccb3094 / 6aff6fd6b5
 Next: file the venue job per JOB-QUEUE.md and post the filing commit
 Blocked: none
+
+## JOB REQUEST — eve-release — 2:53 PM ET 2026-11-30 — to Toby (JOB-QUEUE.md): JOB ER-RB2-A (Release 2 batch A checks) + JOB ER-R1-N (R1 native readings)
+Why a venue: coordinator 2:11 PM ET — no native build on the shared box (load 120 kills cc1). One heavy leg; run the three trees serially in one job (base, batch A, R1).
+Staged from (all johnmn3/valuescript, verified by git ls-remote 2:52 PM ET):
+  BASE  claude/zealous-lamport-t99phl @ 6aff6fd6b53a60f64cb81bac15d553e9d3a46ef4 (integration; the comparison set)
+  A     claude/release2-batch-a       @ 26bf61f9a84836303c76449581667ec351051fb5 (batch A, composed by eve-release)
+  R1    release/r1-cli                @ e5a1a68ab6cc (full sha: git ls-remote origin release/r1-cli)
+What runs, per tree T in BASE, A, R1 — a fresh clone checked out at the sha, empty HOME, cwd = the clone:
+  1. bin/vs --version                       (first use builds the native launcher and front: vs-aot --build; record wall time)
+  2. bin/vs run toolchain/check-build-gen-fresh.vs .        (want: both PASS lines, rc 0)
+  3. bin/vs compile toolchain/records.vs -o $TMP/records.wasm && wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ $TMP/records.wasm check records   (want: RECORDS-CHECK … stale 0 · doubled 0, rc 0)
+  4. bin/vs test -v main_test               (record pass/fail and every FAIL line; A and R1 compare against BASE's FAIL set)
+  A only, the items' named tests:
+  5. bin/vs test -v run_cache_key_test jar_consumer_caps_test build_drift_test build_jar_test build_model_test build_proof_test rules_vs_w4c_static_test session_hook_test wave2_gate_test build_engine_test build_engine_real_keys_test build_keys_test build_cas_test build_gen_test lpy_prove_test lpy_grant_test lpy_narrow_test lpy_determinism_test build_tags_py_test
+  6. VS_LIB_ROOTS=$PWD/bazel/rules_vs/tools VS_TEST_DIR=bazel/rules_vs/test VS_TEST_RECEIPT=$TMP/rvs-receipt.txt bin/vs test -v --jobs 3   (W3-C tagger suites, want 5/5 files)
+  Per-item expectations from the producers: run_cache_key 34/0; jar_consumer_caps 22/0, build_drift 98/0, build_jar 40/0; rules_vs_w4c_static 92/92; wave2_gate 19/0. test-xfail select_keys_keyseq_test is expected to stay xfail until the closing pair relink (W2-C core change).
+Needs: one venue (J or bilbo/frodo), >= 8 cores, >= 16 GB RAM, ~25 GB disk for three clones + .work; wasmtime and a C compiler on PATH (cc for vs-aot --build), git. Expected 60–120 min total (native front build ~15–30 min a tree; records check ~6 min a tree; main_test ~10–20 min a tree).
+Outputs: a log per step per tree (command, rc, wall, last 40 lines; full main_test FAIL lines; the RECORDS-CHECK line) returned to this mailbox through Toby. Nothing committed back; no pushes.
+Landing rule attached (John 2:27 PM ET via parent): integration fast-forwards to batch A only when A reads records stale 0 doubled 0, gen-fresh PASS, main_test no worse than BASE, and steps 5–6 pass. R1 readings feed R1's gate only.
