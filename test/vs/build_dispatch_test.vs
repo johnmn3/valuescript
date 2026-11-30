@@ -267,3 +267,69 @@
                                ch {:label "//mini/py:fetch" :key "k2"})]
       (is (= :host (:route h)))
       (is (= verbatim (:log (first (filter (fn [n] (= :refused (:kind n))) (d/channel-notes ch)))))))))
+
+;; ── W6B-1 box rehearsal (ds-lanes; Coordinator 11:02 PM ET): BEP in Bazel 8's real JSON shape ───────────────────
+;; Bazel writes --build_event_json_file with proto3 JsonFormat (build_event_stream.proto, release-8.4.0): default values are
+;; OMITTED (a failed action has no "success" key; a failed target has no "success" key), ActionExecuted.label is
+;; deprecated (the label lives in id.actionCompleted), primaryOutput / stderr are File messages ({name uri pathPrefix}),
+;; there is no "strategy" field (strategyDetails is a list of Any/SpawnExec), successful actions are published only with
+;; --build_event_publish_all_actions, and a build whose actions all hit the action cache executes NONE — the stream then
+;; carries only targetCompleted + namedSetOfFiles. The fixtures under bep/bazel8/ are written to that schema.
+(def ^:private teavm-bin "/va/ob1/execroot/_main/bazel-out/k8-fastbuild/bin/")
+(def ^:private teavm-wasm (str teavm-bin "mini_java_teavm.teavm/classes.wasm"))
+;; teavm_library's DefaultInfo: wasm, shim, caps (bazel/rules_vs/teavm/defs.bzl)
+(def ^:private teavm-outs [teavm-wasm (str teavm-bin "mini_java_teavm.teavm.shim.edn") (str teavm-bin "mini_java_teavm.teavm.caps.edn")])
+
+(deftest bazel8-command-publishes-all-actions
+  (is (some (fn [a] (= a "--build_event_publish_all_actions"))
+            (d/bazel-command {:targets ["//:mini_java_teavm"] :bep-file "bep.json"}))))
+
+(deftest bazel8-miss-is-building-with-labels-and-paths
+  (let [notes (d/notifications (d/parse-bep (slurp-fixture "bazel8/miss.jsonl")))
+        b (first (filter (fn [n] (= "TeavmCompile" (:mnemonic n))) notes))]
+    (is (= [:building :building :building] (kinds notes)))
+    (is (every? (fn [n] (= "//:mini_java_teavm" (:label n))) notes))
+    (is (true? (:success b)))
+    (is (= teavm-wasm (:output b)))))
+
+(deftest bazel8-cached-build-executes-nothing-and-is-cached
+  (let [notes (d/notifications (d/parse-bep (slurp-fixture "bazel8/cached.jsonl")))]
+    (is (= [:cached] (kinds notes)))
+    (is (= "//:mini_java_teavm" (:label (first notes))))
+    (is (true? (:success (first notes))))
+    (is (= teavm-outs (:outputs (first notes))))))
+
+(deftest bazel8-strategy-details-cache-hit-is-cached
+  (let [ev {"id" {"actionCompleted" {"primaryOutput" "bazel-out/k8-fastbuild/bin/x.wasm" "label" "//:x"}}
+            "action" {"success" true "type" "TeavmCompile"
+                      "strategyDetails" [{"@type" "type.googleapis.com/tools.protos.SpawnExec"
+                                          "runner" "disk cache hit" "cacheHit" true}]}}]
+    (is (= [:cached] (kinds (d/notifications [ev]))))
+    (is (= "disk cache hit" (:strategy (first (d/notifications [ev])))))))
+
+(deftest bazel8-failure-omitted-success-is-failed
+  (let [notes (d/notifications (d/parse-bep (slurp-fixture "bazel8/failure.jsonl")))
+        f (first notes)]
+    (is (= [:failed :failed] (kinds notes)))
+    (is (every? (fn [n] (= "//:mini_java_teavm" (:label n))) notes))
+    (is (= "TeavmCompile" (:mnemonic f)))
+    (is (false? (:success f)))
+    (is (str/includes? (:log f) "(Exit 1): java failed"))
+    (is (str/includes? (:log f) "/va/ob1/execroot/_main/bazel-out/_tmp/actions/stderr-4711"))))
+
+(deftest bazel8-dispatch-plan-installs-target-outputs
+  (testing "cache miss: installs the target's default outputs"
+    (let [inst (d/recording-installer)
+          r (d/dispatch-plan {:targets ["//:mini_java_teavm"] :bep-text (slurp-fixture "bazel8/miss.jsonl") :installer inst})]
+      (is (true? (:ok r)))
+      (is (= {:label "//:mini_java_teavm" :outputs teavm-outs :key nil} (:installed r)))))
+  (testing "second build, nothing executed: :cached, still installs"
+    (let [r (d/dispatch-plan {:targets ["//:mini_java_teavm"] :bep-text (slurp-fixture "bazel8/cached.jsonl")})]
+      (is (true? (:ok r)))
+      (is (= teavm-outs (:outputs (:installed r))))))
+  (testing "failure: not ok, nothing installed"
+    (let [inst (d/recording-installer)
+          r (d/dispatch-plan {:targets ["//:mini_java_teavm"] :bep-text (slurp-fixture "bazel8/failure.jsonl") :installer inst})]
+      (is (false? (:ok r)))
+      (is (nil? (:installed r)))
+      (is (= 0 (count (d/installer-log inst)))))))

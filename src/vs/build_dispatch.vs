@@ -47,10 +47,41 @@
 (defn- finished-of [ev] (ev-get ev :finished))
 (defn- started-of [ev] (ev-get ev :started))
 
-(defn- action-label [action]
+;; Bazel 8 writes --build_event_json_file with proto3 JsonFormat (build_event_stream.proto, release-8.4.0): default
+;; values are OMITTED — a failed ActionExecuted or TargetComplete carries no "success" key at all; ActionExecuted.label
+;; is deprecated (the owner label is id.actionCompleted.label); primaryOutput / stderr / stdout are File messages
+;; ({name uri pathPrefix …}); there is no "strategy" field (strategyDetails is a list of Any, by default
+;; tools.protos.SpawnExec with runner / cacheHit). Successful actions are published only under
+;; --build_event_publish_all_actions, and a build whose actions all hit the local action cache executes none: its stream
+;; holds only targetCompleted + namedSetOfFiles. W6B-1 box rehearsal (ds-lanes, Coordinator 11:02 PM ET 2026-11-29).
+
+(defn- id-of [ev] (ev-get ev :id))
+
+(defn- action-label [ev action]
   (or (get action "label")
-      (let [id (get action "id")] id)
-      nil))
+      (get-in (id-of ev) ["actionCompleted" "label"])))
+
+(defn- file-path
+  "a BEP File (or a bare path string) → a path: the file:// uri's path, else pathPrefix/name"
+  [x]
+  (cond
+    (nil? x) nil
+    (string? x) x
+    (map? x) (let [uri (get x "uri")]
+               (cond
+                 (and uri (str/starts-with? uri "file://")) (subs uri 7)
+                 uri uri
+                 :else (let [n (get x "name")]
+                         (when n (str/join "/" (concat (get x "pathPrefix") [n]))))))
+    :else (str x)))
+
+(defn- strategy-details [action]
+  (let [sd (get action "strategyDetails")] (if (sequential? sd) sd [])))
+
+(defn- action-strategy [action]
+  (or (get action "strategy")
+      (some (fn [d] (get d "runner")) (strategy-details action))
+      ""))
 
 (defn- cache-strategy?
   "true when the action's strategy is a cache hit (remote or disk/memory)."
@@ -62,89 +93,136 @@
         (str/includes? s "memory-cache")
         (str/includes? s "memory cache"))))
 
+(defn- cache-hit? [action]
+  (or (cache-strategy? (action-strategy action))
+      (boolean (some (fn [d] (true? (get d "cacheHit"))) (strategy-details action)))))
+
 (defn- file-contents [x]
   (cond
     (nil? x) nil
     (string? x) x
-    (map? x) (or (get x "contents") (get x "path") "")
+    (map? x) (or (get x "contents") (get x "path") (file-path x) "")
     :else (str x)))
+
+(defn- failure-message [m] (get-in m ["failureDetail" "message"]))
 
 (defn- action-log [action progress]
   (let [parts (filter (fn [s] (and s (pos? (count s))))
                       [(file-contents (get action "stderr"))
                        (file-contents (get action "stdout"))
+                       (failure-message action)
                        (when progress (get progress "stderr"))
                        (when progress (get progress "stdout"))])]
-    (str/join "" parts)))
+    (str/join "\n" parts)))
 
 (defn- note
   [kind ev extra]
   (merge {:kind kind :event ev} extra))
 
+(defn- named-sets
+  "namedSet id → namedSetOfFiles payload"
+  [events]
+  (reduce (fn [m ev]
+            (let [nid (get-in (id-of ev) ["namedSet" "id"])]
+              (if nid (assoc m nid (get ev "namedSetOfFiles")) m)))
+          {} events))
+
+(defn- set-files
+  "the files of named sets ids, following fileSets, each set once"
+  [sets ids]
+  (loop [todo (vec ids) seen #{} out []]
+    (if (empty? todo)
+      out
+      (let [i (peek todo) todo (pop todo)]
+        (if (contains? seen i)
+          (recur todo seen out)
+          (let [s (get sets i)
+                more (map (fn [fs] (get fs "id")) (get s "fileSets"))]
+            (recur (into todo more) (conj seen i) (into out (keep file-path (get s "files"))))))))))
+
+(defn target-outputs
+  "label → the paths of its successful targetCompleted's default output group (named sets resolved), in stream order"
+  [events]
+  (let [sets (named-sets events)]
+    (reduce (fn [m ev]
+              (let [label (get-in (id-of ev) ["targetCompleted" "label"])
+                    c (get ev "completed")]
+                (if (and label c (true? (get c "success")))
+                  (let [groups (filter (fn [g] (= "default" (get g "name"))) (get c "outputGroup"))
+                        ids (mapcat (fn [g] (map (fn [fs] (get fs "id")) (get g "fileSets"))) groups)]
+                    (assoc m label (vec (distinct (set-files sets ids)))))
+                  m)))
+            {} events)))
+
 (defn notifications
   "Map a parsed BEP event vector to session notifications:
-   {:kind :building|:cached|:failed, :label, :mnemonic, :strategy, :log}.
-   A cache-miss (or locally executed) successful action is :building;
-   a cache-hit strategy is :cached; a failed action or failed target
-   completion is :failed with :log. Progress stderr/stdout is kept as
-   :log on the next action note when the action itself has none, and
-   is also emitted as a :building note when it arrives first."
+   {:kind :building|:cached|:failed, :label, :mnemonic, :strategy, :log, :success, :output|:outputs}.
+   An executed successful action is :building; a cache-hit action (strategy / strategyDetails) is :cached; an action
+   or target without success true (proto3 omits false) is :failed with :log (stderr File path or contents,
+   failureDetail message, pending progress text). A successful target with no action published in the stream — all
+   its actions hit the action cache — is :cached with the target's :outputs."
   [events]
-  (loop [evs events pending-log "" out []]
-    (if (empty? evs)
-      out
-      (let [ev (first evs)
-            action (action-of ev)
-            progress (progress-of ev)
-            completed (completed-of ev)
-            started (started-of ev)
-            plog (if progress
-                   (str pending-log
-                        (or (get progress "stderr") "")
-                        (or (get progress "stdout") ""))
-                   pending-log)]
-        (cond
-          action
-          (let [success (get action "success")
-                strategy (or (get action "strategy") "")
-                label (action-label action)
-                mnemonic (get action "type")
-                log (let [own (action-log action progress)]
-                      (if (pos? (count own)) own plog))
-                kind (cond
-                       (false? success) :failed
-                       (cache-strategy? strategy) :cached
-                       :else :building)
-                n (note kind ev {:label label
-                                 :mnemonic mnemonic
-                                 :strategy strategy
-                                 :log log
-                                 :success success})]
-            (recur (rest evs) "" (conj out n)))
+  (let [touts (target-outputs events)]
+    (loop [evs events pending-log "" out [] seen #{}]
+      (if (empty? evs)
+        out
+        (let [ev (first evs)
+              action (action-of ev)
+              progress (progress-of ev)
+              completed (completed-of ev)
+              plog (if progress
+                     (str pending-log
+                          (or (get progress "stderr") "")
+                          (or (get progress "stdout") ""))
+                     pending-log)]
+          (cond
+            action
+            (let [success (true? (get action "success"))
+                  label (action-label ev action)
+                  own (action-log action progress)
+                  log (if (pos? (count own)) own plog)
+                  kind (cond
+                         (not success) :failed
+                         (cache-hit? action) :cached
+                         :else :building)
+                  n (note kind ev {:label label
+                                   :mnemonic (get action "type")
+                                   :strategy (action-strategy action)
+                                   :log log
+                                   :success success
+                                   :output (file-path (or (get action "primaryOutput")
+                                                          (get-in (id-of ev) ["actionCompleted" "primaryOutput"])))})]
+              (recur (rest evs) "" (conj out n) (conj seen label)))
 
-          (and completed (false? (get completed "success")))
-          (let [id (ev-get ev :id)
-                label (or (get-in id ["targetCompleted" "label"])
-                          (get-in id ["targetCompleted" :label]))
-                n (note :failed ev {:label label
-                                    :log plog
-                                    :success false})]
-            (recur (rest evs) "" (conj out n)))
+            completed
+            (let [label (get-in (id-of ev) ["targetCompleted" "label"])]
+              (cond
+                (not (true? (get completed "success")))
+                (let [log (str/join "\n" (filter (fn [s] (and s (pos? (count s))))
+                                                 [plog (failure-message completed)]))]
+                  (recur (rest evs) "" (conj out (note :failed ev {:label label :log log :success false})) (conj seen label)))
 
-          (and progress (pos? (count plog)))
-          (recur (rest evs) plog out)
+                (contains? seen label)
+                (recur (rest evs) pending-log out seen)
 
-          started
-          (recur (rest evs) pending-log out)
+                :else
+                (recur (rest evs) pending-log
+                       (conj out (note :cached ev {:label label :strategy "action cache (no action executed)"
+                                                   :log "" :success true :outputs (get touts label [])}))
+                       (conj seen label))))
 
-          :else
-          (recur (rest evs) pending-log out))))))
+            (and progress (pos? (count plog)))
+            (recur (rest evs) plog out seen)
+
+            :else
+            (recur (rest evs) pending-log out seen)))))))
 
 ;; ── CLI command builder (pure) ──────────────────────────────────────
 
 (defn bazel-command
   "Build the bazel CLI argv for a host dispatch. Pure. Always includes
-   --build_event_json_file and --color=no. opts keys:
+   --build_event_json_file, --build_event_publish_all_actions (without it Bazel publishes only failed actions, so a
+   cache miss would surface no :building note) and --color=no. opts keys:
    :bazel, :command, :targets (seq of labels), :bep-file,
    :output-base, :startup-args, :extra-args."
   [opts]
@@ -158,7 +236,7 @@
         start (vec (concat [bazel]
                            (if ob [(str "--output_base=" ob)] [])
                            startup
-                           [cmd (str "--build_event_json_file=" bep) "--color=no"]
+                           [cmd (str "--build_event_json_file=" bep) "--build_event_publish_all_actions" "--color=no"]
                            extra
                            targets))]
     start))
@@ -200,19 +278,17 @@
 (defn installer-log [inst] @(:installed (.-handle inst)))
 
 (defn- outputs-of
-  "Collect primaryOutput paths from :building or :cached notifications."
-  [notes]
-  (vec (filter (fn [p] p)
-               (map (fn [n]
-                      (let [ev (:event n)
-                            action (action-of ev)
-                            id (when ev (ev-get ev :id))]
-                        (or (and action (get action "primaryOutput"))
-                            (get-in id ["actionCompleted" "primaryOutput"]))))
-                    (filter (fn [n]
-                              (or (= :building (:kind n))
-                                  (= :cached (:kind n))))
-                            notes)))))
+  "The install set: the dispatched targets' default outputs from targetCompleted (named sets resolved — present on a
+   cache miss and on a build that executed nothing); when the stream names none, the primaryOutput paths of the
+   :building / :cached action notes."
+  [events notes targets]
+  (let [touts (target-outputs events)
+        want (if (seq targets) (filter (fn [t] (contains? touts t)) targets) (keys touts))
+        from-targets (vec (distinct (mapcat (fn [t] (get touts t)) want)))]
+    (if (seq from-targets)
+      from-targets
+      (vec (distinct (keep (fn [n] (or (:output n) (first (:outputs n))))
+                           (filter (fn [n] (or (= :building (:kind n)) (= :cached (:kind n)))) notes)))))))
 
 (defn dispatch-plan
   "Pure route: given opts (bazel-command opts + :session, :installer,
@@ -228,7 +304,7 @@
         inst (or (:installer opts) (recording-installer))
         failed (seq (filter (fn [n] (= :failed (:kind n))) notes))
         _ (doseq [n notes] (emit-notification! ch n))
-        outs (outputs-of notes)
+        outs (outputs-of evs notes (:targets opts))
         installed (when (and (not failed) (seq outs))
                     (let [spec {:label (or (:label (first notes))
                                            (first (:targets opts)))
