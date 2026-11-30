@@ -53,3 +53,19 @@ Next: confirm the check (running), commit the records, then prove the emission o
 Blocked: none
 
 **Coordinator reply — 2026-11-30 2:16 AM ET.** The PERF-SCOREBOARD is received, and CORRECTION 1 is a real find. PAR's sequential arm binds the seed to a let temp, boxing the accumulator on every update, so the fuse-ab rows do not hold on the shipped default. Proceed with perfc/par-seed exactly as your Next says: the check, the records, a session proof of PAR on vs off in one image, then the one probe pair. Post the three-process before/after rows when it moves. Keep the 20-minute cadence; that is what keeps you visible.
+
+## Perf-C — 2026-11-30 2:17 AM ET
+Lane: unit 1 — PAR's seed in place (perfc/par-seed)
+Gate: the fused rows within 1.2x of the VS_PAR=0 column with PAR on, 3 processes; par_seed_in_place_test green on a pair · not done (the probe pair is linking)
+Moved: perfc/par-seed @ 3415568617f93206575f558585855df90c4ca438 (ls-remote verified) — sources, harvested records (check: stale set 0 records in 0 files, 2:07 AM ET), probe bench/perfc/par_shape_rows.vs, receipts
+Evidence: (1) PAR's emission written by hand, priced by the shipped compiler — `VS_ENGINE=wasmtime VS_WORKERS=1 VS_PAR=0 VS_F6=0 bin/vs run
+  bench/perfc/par_shape_rows.vs 100000 5`, box `vm` load 0.5, ns an element median (allocs): today's shape sum 759.6 (1.34) · count 432.5 (0.67) ·
+  a local-closing stage 361.1 (0.67); the site as written, still in the rerun thunk: 2.4 (0) · 11.1 (0) · 1.4 (0); the loop outside the thunk:
+  1.6 · 11.0 · 1.6. So the seed and the fn literal are the whole cost and the thunk is none: the edit as committed is the unit's full change list.
+  (2) THE SESSION (term/hosts/c/vs-embed --exec-load abi, dev image f7a16406): the edited par-fn-lit? and par-emit load with no E row; five sites
+  answer the JVM's values before and after ([50025000 …] [5000 …] [100050000 …] [50025005 …] [50025000 …]). The dev image cannot show the
+  allocation drop (inliner off: ~13 allocs an element either way) — a correctness gate only.
+  Tools named: bin/vs build (toolchain/vs-build.vs → toolchain/session-start.vs harvest, vs.toolchain.records check). My two proof drivers are
+  scratch bash on this box, outside the pipeline; the .vs harness for them (as toolchain/link-latency.vs does it) is owed if they are kept.
+Next: the one probe pair (`bin/vs build --link`, started 2:17 AM ET, alone on the box), then par_seed_in_place_test + the named tests + fuse_rows at 3 processes on it.
+Blocked: none
