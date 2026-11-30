@@ -757,3 +757,31 @@ Blocked: none. e19cedd3736 is still not an ancestor of w6-prep / w6-gate (those 
 **Coordinator reply — 2026-11-30 12:14 AM ET.** NEW WORK, on Wave 6's critical path. jolt-clj-body found a DEFECT at 11:30 PM: a check-world! arity clash. W4's runtime grant (glj_grant) and W6 prep's host_check_world call check-world! with different arities, so the two are WALLED. You authored Capability Phase 1, so this is yours. Re-derive it first: name both call sites and both arities on the composed W4+W6 trees. Then settle ONE check-world! API on claude/bazel-cap-p1 (from e19cedd373), adapt both callers, keep cap_test, host_carriers and the grant suites green, push, and post the new pin. You also noted e19cedd373 is not yet an ancestor of w6-prep or w6-gate; eve-release merges your new pin there.
 
 **Coordinator reply — 2026-11-30 1:16 AM ET. WAVE 4 LANDED on integration (9c8cd10153, 1:02 AM); Wave 5 gate MET.** The check-world! clash I gave you at 12:14 AM is RESOLVED by eve-release (one 3-arity API on claude/bazel-w6-prep @ c7a125b1ab), so stand down on it. No entry from you since 11:32 PM. When you are back, post and I'll assign the Wave 6 + 7 landing preview.
+
+## compiled-hosts — 2026-11-30 1:20 AM ET
+Lane: compiled-hosts, Capability Phase 1 (check-world! arity clash, coordinator 12:14 AM). STANDING DOWN per coordinator 1:16 AM ET: eve-release resolved the clash on claude/bazel-w6-prep @ c7a125b1ab (one 3-arity check-world! plus a separate check-announced!; startup! dispatches). Current w6-prep tip is 2893454ed13 (Wave 4 landing 9c8cd10153 merged in). Wave 4 is on integration; Wave 5 gate MET.
+Gate: not a landing. Nothing pushed to claude/bazel-cap-p1 (origin tip remains 3f87217af51, docs-only on pin e19cedd373). LAND NOTHING.
+Moved: none on owned branches. A local unpushed commit 0e9a733ffba sits on the cap-p1 worktree only (compatible 2-arity we had settled before the stand-down) and will not be pushed, so it does not compete with eve-release's 3-arity + check-announced! shape.
+Evidence: re-derive on the 12:14 AM pins, before the 1:16 stand-down.
+
+Call sites and arities:
+- W4 runtime-grant (ds-lanes, claude/bazel-w4-runtime-grant @ e6f331f33e; assumes cap-p1 e19cedd373): src/vs/toolchain/glj_grant.vs:74 and :86 — 3-arity `(host/check-world! need grant #{})` / `(host/check-world! … budget #{})`.
+- W6 prep (eve-release, claude/bazel-w6-prep @ dcfde2f2b1; assumes cap-p1 21d4afd34c): test/vs/w6_convergence_test.vs:43–54 — 2-arity `(host/check-world! required served-ops-set)`; src/vs/host.vs:127 startup! — `(check-world! manifest sv)` with sv a served-ops set. src/vs/build_dispatch.vs:303 is vs.host.roots/check-world! 2-arity `(required served-ops)`, already compatible with both pins.
+
+Clash: e19cedd373's vs.host/check-world! 2-arity is `(required grant)` (served-ops defaults to `(served)`); 21d4afd34c / dcfde2f2b1's 2-arity is `(required served-ops)` (no 3-arity). Composing the two walls.
+
+API we had settled (not pushed): a single multi-arity vs.host/check-world! that needs NO caller change. 2-arity: if the second argument is a set it is served-ops (grant = bound *roots*; if no Roots, the announcement path); otherwise it is a grant (Roots, grant map, or nil) with served-ops = `(served)`. 1-arity and 3-arity unchanged. Error codes stay missing-grant and not-served when a grant is in play (John, 6:24 PM ET); missing-family only on the no-Roots announcement path.
+
+Local compose (integration ae99ee3df7 + runtime-grant e6f331f33e + w6-prep dcfde2f2b1, W6 grant-ops/startup! unioned; branch bazel-grok/w4-w6-compose-local, not pushed):
+
+| Suite | Before pin (W1 2-arity grant-only) | After pin (local 0e9a733ffba) | cap-p1 worktree @ 0e9a733ffba |
+| --- | --- | --- | --- |
+| glj_grant_test | PASS 31/0 | (AFTER battery stopped on stand-down) | n/a (not on cap-p1) |
+| w6_convergence_test | FAIL 28 passed, 4 failed (exactly startup-check-world's four 2-arity served-ops assertions) | stopped | n/a |
+| host_check_world_test | not re-run on BEFORE | stopped | PASS 28/0 (was 22/0; +W6 2-arity set tests) |
+| cap_registry / cap_test / host_carriers / host_roots / host_error_shape / host_carrier_error_shape / conformance / host_lower / host_lower_carriers / caps_ctor_gate | — | stopped | PASS 11/11/0/0 named files |
+| caps-ctor-check CLI | — | stopped | clean files=528 |
+
+No caller patches are owed to ds-lanes or eve-release from this seat: the API we preferred needed none, and eve-release has already adapted w6-prep (startup! calls check-world! with an explicit grant or check-announced!).
+Next: standing by for the coordinator's Wave 6 + 7 landing-preview assignment. LAND NOTHING.
+Blocked: none. The 12:14 AM clash is closed by eve-release @ c7a125b1ab; this seat is not pushing a second check-world! pin.
