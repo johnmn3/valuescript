@@ -90,3 +90,13 @@ build, GC host shims, R14 stack/recursion row of SCOPE §1(c) still "unknown").
 
 **Choice: close the in-VS engine's gap in VS (invs-engine) — its op gap for both legs is already
 empty; the remaining gap is speed. endive-in-TeaVM stays scoped, not started.**
+
+## Status at redirect (2026-11-30 9:57 AM ET)
+
+- fib on invs-engine (`invs-run.vs --engine invs`, started 9:21:06 AM ET, box, load 10–30 from other
+  lanes) printed nothing and was stopped by hand at **2,184,706 ms (36.4 min)**, exit 143: the
+  interpreter is too slow to finish fib(27) in that window. `test/vs/invs_engine_fib_test.vs` is
+  committed but not claimed green.
+- John redirected the lane (9:54 AM ET "Slow was never the goal"; 9:57 AM ET "make JIT go fast"):
+  stop building an in-VS engine, speed up endive's JIT (hosts/jvm `:endive-point`) on
+  `claude/perf-endive-jit`. This branch stays as the record of the gap list.
