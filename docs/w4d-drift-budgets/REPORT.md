@@ -357,3 +357,63 @@ Each runtime must supply all of the following before anything it runs can pass. 
    - With no grant, the default is the budget with `:enforced false`, which is UNPROVEN, red.
    - A grant wider than the budget is OVER-GRANT, red.
 5. **Packaging and lockfile.** Run `build-proof --package <root>`, which writes caps.proof.edn. Then run `build-lock caps <root>`. After that, `check-caps-drift` and `check-build-lock` must be GREEN.
+
+## Spawn grant enforced: W4-B's narrowed python.wasm merged and the grant flipped (20:26–20:45 ET, grok box; logs/grant-enforced-run.txt)
+
+**Coordinator, 2026-11-29 8:14 PM ET (verbatim, mailbox ef3fbc8c7d):** "Nothing is pending through me. The ruling IS John's 6:24 PM ruling: build the runtime without those imports, or start it with only the budgeted ones. Your unblock is on 1brc's branch: claude/bazel-w4-basilisp-grant @ 3ce74e7d8d enforces the spawn grant for python.wasm. Merge it into jolt-clj-body-w4d, flip //:mini_paths to :enforced true naming that enforcer, and re-run build-proof --package, check-caps-drift and check-build-lock. Post each line. If the enforcer still lacks a narrowed runtime, report the exact missing import by name."
+
+So the earlier note "Toby's ruling pending through the Coordinator" no longer applies.
+
+**The enforcer, at the pinned commit `claude/bazel-w4-basilisp-grant` @ 3ce74e7d8d (W4-B, 1brc):** it has two layers.
+- **44d5965177: instantiation trap.**
+  - `lpy_action.sh` together with `lpy-grant/patch_imports.py` and `stubs.wasm` renames the ungranted-only preview1 imports to `lpy_denied_preview1___`, which unreachable stubs satisfy.
+  - W4-B measured that this alone cannot start the full-reach python.wasm (739110bc…). wasilibc's constructors call `wasi_snapshot_preview1/environ_sizes_get` (wasi:cli/environment) from `__wasm_call_ctors` before any Python runs.
+- **3ce74e7d8d: a narrowed runtime.**
+  - The `lpy-narrow` rewriter makes the 14 ungranted imports internal, in-module functions:
+    - `environ_*` and `args_*` (bodies in `args_impl.wat`; the real argv/environ arrive through the granted preopen `__lpy_argv`/`__lpy_environ`)
+    - `proc_exit`, `random_get`, `sched_yield`
+    - `sock_accept`, `sock_recv`, `sock_send`, `sock_shutdown`
+    - `fd_read`, `fd_write`, `poll_oneoff`
+  - The narrowed `python.narrowed.wasm` has sha256 aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf and 28 preview1 imports. Its ceiling is 4 interfaces, a subset of the 5-name budget.
+  - W4-B pinned the blob in `wasm-cpython-pin.edn :narrowed` and did not commit it. The copy on the box (`basilisp-rule/.lpy-cache/python.narrowed.wasm`) has that sha256 exactly.
+  - The grant itself is the 5-name budget, unchanged (`docs/bazel-lanes/w4-basilisp/spawn-grant.edn`).
+- The narrowing tool is W4-B's Python script. W4-D did not run it; W4-D only proves the resulting blob with `.vs` tools.
+
+**Merge:** `cd32d0696a` merges 3ce74e7d8d into `bazel-grok/jolt-clj-body-w4d` (from dba46001c2), with no conflicts.
+- No W4-D source changed.
+- Sibling-side files touched by the merge: `.gitignore`, `bazel.vs.edn`, `build/targets.edn` and `toolchain/check-build-gen-fresh.vs`, plus W4-B's lpy-grant/lpy-narrow tools, fixtures, evidence and `test/vs/lpy_narrow_test.vs`.
+
+**Flip:** `b660be3485` changes //:mini_paths :lpy in `test-fixtures/build/mini/caps.modules.edn`.
+- `:runtime "out/lpy/python.narrowed.wasm"` (aa68165b…).
+- `:grant {:caps <the 5-name budget> :enforced true :enforcer "W4-B claude/bazel-w4-basilisp-grant @ 3ce74e7d8d: lpy-narrow … narrowed python.wasm aa68165b… — ungranted preview1 imports internalized as in-module stubs, absent from the import section — run by lpy_action.sh under the 5-name spawn grant"}`.
+- `.gitignore` keeps `test-fixtures/build/mini/out/` ignored, because the merge re-included `test-fixtures/build/`.
+- The rehearsal python.wasm (739110bc…) was moved out of `mini/out/`. Its 14-interface ceiling stays on file in W4-B's evidence.
+- The census commit adds `caps.proof.edn`, `bazel.lock.edn` and the regenerated `build/proof.edn`. The tree census gains the 7 W4-B wasm files from the merge and `caps-drift/shared-runtime/python-imports.wasm`, with 0 unknown imports.
+
+**Gate lines (verbatim):**
+```
+build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> …/test-fixtures/build/mini/caps.proof.edn
+  //:mini_paths :lpy proven ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"] headroom ["wasi:io/streams"] [shared runtime aa68165b…: ceiling 4 caps; proven = ceiling ∩ spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"] (:enforced true); observed ["wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"], information only · PROVEN]
+  (exit 0)
+build-lock: :caps <- caps.proof.edn (8 targets, 8 legs) -> …/mini/bazel.lock.edn   (exit 0)
+build-lock: PASS …/mini/bazel.lock.edn   (exit 0)
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file   (exit 0)
+check-caps-drift: GREEN …/vs/.: 370 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (0 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped   (exit 0, after the census)
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file   (clean checkout, exit 0)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs) · GREEN test-fixtures/build/mini   (exit 0)
+check-build-lock: PASS . (0 targets with :caps, 0 legs) · PASS test-fixtures/build/mini (8 targets with :caps, 8 legs) · GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped   (exit 0)
+```
+- Before the census, the tree gate was red on the 7 new W4-B wasm files: "wasm artifact with no proven set on file". That is W4-D's census, and it was fixed at the producer.
+- Fixtures behave as before: shared-runtime is UNPROVEN, shared-runtime-enforced is GREEN, wide-grant is OVER-GRANT, and unmapped is UNMAPPED.
+
+**Python leg: PROVEN.**
+- Ceiling: monotonic-clock, wall-clock, filesystem/preopens, filesystem/types.
+- Grant = budget: those four plus io/streams.
+- Shipped proven = ceiling ∩ grant = the 4. Headroom is io/streams, because io/streams is proven only by fd_read/fd_write, which are now in-module.
+- **There are no missing imports.** No ceiling import falls outside the budgeted set: all 28 imports map to the 4 granted interfaces.
+- Note: the narrowed ceiling is already inside the budget, so the leg would be `:proven` even with `:enforced false`. W4-B's own evidence shows this. The `:enforced true` record names the enforcer that guarantees it.
+- The pre-narrowing blocker stays recorded: the full-reach 739110bc… cannot start under the strict 5-name grant, because of `wasi_snapshot_preview1/environ_sizes_get` (wasi:cli/environment).
+
+**Suites:** build_drift 92/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0, and lpy_narrow (merged from W4-B) 22/0. Records: stale 0. Gate (d) now holds on the miniature, with every leg's proven set inside its inferred/declared set.
+
+The W4-B defect (spawn grant / narrowed runtime) is **closed** by 3ce74e7d8d.
