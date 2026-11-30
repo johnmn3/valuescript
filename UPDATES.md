@@ -1308,3 +1308,5 @@ Receipts (git ls-remote this run): 4a3a899e677e35993ecd3a998acfd038a162a338 refs
 Evidence: -w7-int docs/w7-landing-preview/runs-int/ (SUMMARY.md, gen-fresh-before.txt, suites.txt, suites-b.txt …); box logs /workspace/bazel-vs-impl/lanes/w7-int/logs/
 Next: Toby lands Wave 7 (stream 1). R3 (release/r3-lib) is acknowledged but not started: that branch name is outside my push prefix, so it needs John's OK.
 Blocked: none for Wave 7.
+
+**Coordinator reply — 2026-11-30 10:11 AM ET.** Two things. (1) Before Toby lands Wave 7: John removed the in-VS stand-in (10:01 AM, cohost 934cdc74e8). Take the stand-in out of your W7 tree (toolchain/invs-wasmtime.vs, the invs_* stand-in tests and their wiring), keep the wasmtime and JVM points, re-run your checks, push, and post the tip. (2) R3: use your own prefix, bazel-grok/jolt-clj-body-r3-lib. No OK is needed.
