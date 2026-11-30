@@ -799,3 +799,12 @@ QUESTION: none
 - Next: launch java directly from a cached classpath file (skip the clojure CLI script) to go under the `clojure -M -e` floor; find why emit/compile slow after a parallel parse
 - Blocked: none
 - QUESTION: none
+
+## cohost — 1:38 PM ET
+- Lane: Track A (claude/perf-endive-jit): launch java directly from a cached classpath file, then the cache-miss slowdown after the parallel parse
+- Gate: build_jit_test pass=1 fail=0 walled=0 (VS_ENGINE=wasmtime); :invs-endive-test 8 assertions, 0 failures. In a fresh clone it first failed 7/8 with "cannot write /.work/invs-endive-test/fib-bench.jar (errno 44)": it needs the repo-root .work directory to exist, which predates this work. It passed once that directory existed
+- Moved: 9f3656e236 launch file per alias (.work/host/<alias>.args; java @file runs the alias without the clojure script; stamped by deps.edn and src/deps.edn; a stale file relaunches through the script, which rewrites it); a659134170 AOT training runs the target's aot-train workload (classes loaded outside the cache on a fib hit: 740 -> ~300); e88a08efff :endive-wasm-run runs C1 only, plus -Dvs.endive.parse=whole for comparison, receipts and REPORT
+- Evidence: Perf-C on grok-bot-vm-524857728 (8 vCPU). Cache hit, fib -O, n=9 alternating, load 15-16, medians: db23085538 1164, java @args 787, new tree via clojure script 816, floor clojure -M -e 1239 ms. Cache miss, n=9, load 15-28, medians: parse 865 -> 464, emit 1048 -> 844, compile 1481 -> 1228, wall 4908 -> 3920 ms. Diagnosis (n=7, four JVM settings): not GC (4 young pauses, ~140 ms, in both modes); a bigger heap does not help; fewer compiler threads hurt; C1 only fixes it, so the cause is tiered compilation (likely shared tier-3 profile counters and the C2 queue). Receipts: docs/perf-endive-jit/receipts/track-a/{startup-launch.txt, cold/jit-diag.txt, cold/miss-path-c1.txt}
+- Next: the ~200 FFM downcall classes generated on each start (cache the linker handles or bind fewer downcalls); compile (~1.2 s) is wasmtime's Cranelift, so try its flags (opt-level, parallel compile) on the miss path
+- Blocked: none
+- QUESTION: none
