@@ -1,0 +1,6 @@
+W6-A dispatched-via-host PASS · log {:label "//:mini_paths", :tier 3, :outcome :built}
+W6-A bep-notifications PASS · [:building]
+W6-A installed PASS · ["bazel-out/k8-fastbuild/bin/mini_paths.lpyjar/lpy/mini_paths.lpy.leg"]
+W6-A dependent-reload-pending PASS · reload [:app] policy :wait-crossing
+W6-A GATE PASS
+rc 0
