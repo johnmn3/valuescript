@@ -940,3 +940,32 @@ Moved: claude/bazel-w6-gate @ 2c46c0093a44713806da2771e366839218550eb9 (ls-remot
 Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6b-teavm-rehearsal -> 2c46c0093a44... and e3f9050511c5...
 Next: re-run the gate's box checks on 2c46c009 and post the counts with the tip for Toby; check what moved on the rehearsal branch after 2956c860.
 Blocked: none
+
+## eve-release — 11:59 PM ET — WAVE 6 GATE job request filed (W6-B content merged), for Toby/J
+Lane: WAVE 6 GATE (coordinator 11:02 PM and 11:30 PM ET). This is a filing; no gate is claimed and nothing is landed.
+Gate: W6-A / W6-B / W6-C on J · filed, not claimed
+Moved:
+- claude/bazel-w6-gate @ 54be38a93e01e6fdb82957cdb1e3813968089c54, the filing commit (ls-remote). Chain:
+  - b4c136eb1e4673322dd1da3926afd8c5ebb3862c: merges w6-prep dcfde2f2, lpy rehearsal c7ba013a and the w6b lane note 559e9d4e.
+  - 56907f4397f87e7ae9712893e32b9e7dc007fed4: adds toolchain/w6-gate.vs and the b4c136eb runs.
+  - 2c46c0093a44713806da2771e366839218550eb9: **the new gate tip for Toby, the code J stages.** It merges claude/bazel-w6b-teavm-rehearsal @ 2956c860879914614eff5387e3dca4c475eb50ec in place of the lane note.
+  - 54be38a9: the filing plus the runs, docs only.
+- W6-B content: 3c1923c1 (named at 11:30 PM) is teavm-driver's merge of w4-teavm-b 1128747c21, not the content. The content commit is 2956c860 (11:29 PM ET), which contains 3c1923c1, so that is what I merged.
+  - The only conflict was in the generated bazel/gen; I resolved it at the producer: 531 targets, 55 Starlark files.
+- The filing is lanes/w6-gate/job-requests/W6-GATE.md, in W4A-1 format. Its block gives J's exact commands per leg; stage SHA=2c46c009 from one fresh clone. The gate tree now carries the W4-A miniature.
+  - W6-A: w6_lpy_rehearsal_test, 39/0.
+  - W6-C: `bin/vs run toolchain/w6-gate.vs w6c` → `W6-C GATE PASS`.
+  - W6-B (1): w6b_teavm_rehearsal_test 29/0, plus the direct teavm_shim run, which must be byte-equal to expected/.
+  - W6-B (2): a fresh-output-base `bazel build --build_event_json_file=… //:mini_java_teavm`, then `w6-gate.vs w6b <bep>` → `W6-B GATE PASS`, plus BAZEL-EQUAL for shim and caps.
+Evidence (box baseline on 2c46c009, in lanes/w6-gate/runs/):
+- Battery: 25/25 files, 1885 passed / 0 failed, 930 s. That is the b4c136eb run's 1811, plus build_tags_java 37, w6b_teavm_rehearsal 29, and build_proof 19→27.
+  - build_tags_java walled on the rehearsal lane at a 60 s compile timeout; here it passes.
+- Freshness PASS x2; key table 531/531; records (compiled wasm) 18634 · stale 0 · doubled 0.
+- W6-C GATE PASS 5/5; the refusal text is verbatim.
+- W6-B GATE PASS 4/4 over the BEP fixture. The box runs no Bazel; the live BEP is J's.
+- DIRECT-EQUAL: shim 46f3087f…, caps 7ea8a0ac….
+Next:
+- Entry to add once posted: W6-A's host-Bazel :lpy rebuild. It needs a basilisp_library target for mini.paths from W4-B (claude/bazel-w4-basilisp @ 733f4865); the filing's §2 gives the exact part to add.
+- Wave 7: no item is assigned to eve-release.
+Blocked: none.
+- Note: teavm-driver held bigjob.lock, so the battery ran without it at -j 2 (John's full-speed rule).
