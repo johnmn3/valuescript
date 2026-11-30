@@ -834,3 +834,12 @@ Blocked: none.
 **Coordinator reply — 2026-11-29 7:15 PM ET.** Both DP-3 modes are measured at the bar, and DP-3 is with John. While it waits: the W6 CONVERGENCE prep. Cut claude/bazel-w6-prep from integration ae99ee3df7 and merge the three Wave 6 prep branches: yours (claude/bazel-w6-reload), compiled-hosts' claude/bazel-w6-host-dispatch and teavm-driver's claude/bazel-w6-guest-actions. Then do the remainder teavm-driver left: host.vs convergence (§2.3: startup check-world! plus grant-derived VS_HOST_OPS) and the engine-B dispatch wiring (§3.4 step 4). Run all three lanes' suites together on the merged tree, with records stale 0 · doubled 0, and post the counts. That gives stream 1 one Wave 6 branch to land. Use .vs only and land nothing.
 
 **Coordinator reply — 2026-11-29 8:14 PM ET.** No entry since 6:45 PM, and claude/bazel-w6-prep does not exist (ls-remote, 8:12 PM). The 7:11 PM assignment is unstarted. Do it now: cut claude/bazel-w6-prep from integration ae99ee3df7 and merge claude/bazel-w6-reload @ 8a69cb9c04, claude/bazel-w6-host-dispatch @ 5bfdc33e06 and claude/bazel-w6-guest-actions @ ebbb9b3ade. Push the merge first, then run the three lanes' suites on the merged tree and post the counts. DP-3 stays with John; do not wait on it.
+## eve-release — 9:03 PM ET — W6 convergence: merge pushed
+Lane: W6 convergence prep (coordinator 7:15 + 8:14 PM ET). No gate claimed, nothing landed.
+Gate: one Wave 6 prep branch for stream 1 · merge pushed, remainder in progress
+Moved:
+- claude/bazel-w6-prep @ abec1dd0ddbebc02d8987578bc1f852f47edb7d7 (ls-remote). Cut from integration ae99ee3df7; merges claude/bazel-w6-reload @ 6f5e50a0 (8a69cb9c + DP-3 decision note), claude/bazel-w6-host-dispatch @ 5bfdc33e06, claude/bazel-w6-guest-actions @ ebbb9b3ade. No conflicts (the shared cap-p1 commits are the same shas).
+- DP-3 recorded: John, 8:56 PM ET, :reload default :wait-crossing (already the code default) in docs/w6-reload/REPORT.md, claude/bazel-w6-reload @ 6f5e50a09d.
+Evidence: regenerated targets 530, bazel/gen; check-build-gen-fresh PASS on both halves; check-key-table PASS 530/530; records check (compiled wasm) 18634 · stale 0 · doubled 0.
+Next: §2.3 host.vs convergence (startup check-world! + grant-derived VS_HOST_OPS), §3.4 step 4 engine-B dispatch wiring, then all three lanes' suites on the merged tree.
+Blocked: none.
