@@ -6038,8 +6038,24 @@
     (let [r (f1-emit site locals ns top orig)]
       (reset! par-inner old)
       r)))
+;; THE ORDER-DEPENDENT STEP STOPS PAR (perf-C 2026-11-30): the engine runs the site's whole chain over each SLICE of the
+;; seed and combines the slices' outputs in order (par-emit: sl-site). A step that carries state from one element to the
+;; next — map-indexed's index, take's and take-nth's count, take-while's stop — restarts at every slice, so a split
+;; chain holding one answers wrong. MEASURED before (tree 3bfc095ecd, pair f7a16406d0478f27, wasmtime 45.0.1, 4 cores,
+;; bench/museum/c13-rosetta-numeric/spectral_norm.vs 50, whose inner site is (reduce + (map-indexed (fn [j x] …) v)) over
+;; a 50-element vector — fewer than 65 elements, so one element a slice and every j = 0): "2.139115328" against JVM
+;; Clojure's "1.274193837", 5,864,985 allocations and 9.90 s; with VS_PAR=0 or VS_WORKERS=1 "1.274193837", 505,127
+;; allocations and 0.36 s. Such a site is F1's sequential loop, as C9 already rules (f1-step-kind-x: "an order-dependent
+;; stop is no stage of a split chain"). mapcat reads one element at a time and stays split.
+;; MEASURED wrong before, at four workers (test/vs/par_ordered_steps_test.vs, 16 passed, 11 failed): every map-indexed
+;; case, and take-while over a seed whose elements pass again after one fails ((= 5 30): it answered as filter does).
+;; take and take-nth answered right there, with the count a literal or a local — their sites did not reach the split;
+;; they are refused here as the same class, so no later change to what reaches PAR can split one.
+(defn par-ordered-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")))
+(defn par-kinds-split? [ks]
+  (loop [i 0] (if (< i (form-count ks)) (if (par-ordered-kind? (form-nth ks i)) false (recur (+ i 1))) true)))
 (defn par-site? [site locals ns]
-  (if (if (par-on?) (not (deref par-inner)) false)
+  (if (if (if (par-on?) (not (deref par-inner)) false) (par-kinds-split? (form-nth site 3)) false)
     (let [fns (form-nth site 4)
           m (form-count fns)]
       (if (< m 1)
