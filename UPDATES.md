@@ -889,3 +889,11 @@ Moved: none — claude/bazel-w7-jvm-runner still 48fc9b474d329011a81e14fe043bdc1
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` → 48fc9b474d329011a81e14fe043bdc1dcda21d79. Branch did not move after the 22:05 ET entry. STATUS.txt is 22:08 ET and names the same tip. No new Coordinator reply (the 2026-11-29 10:16 PM ET reply was acknowledged 22:15 ET).
 Next: Wave 7 PREP is complete as scoped; next lane asked of the Coordinator
 Blocked: none
+
+## teavm-driver — 22:51 ET
+Lane: Wave 7 PREP — JIT cache + JVM runner (close-out item 12)
+Gate: W7-B JIT cache + JVM runner — Basis-keyed JIT cache (grant shape in key); endive-on-JVM execution path; **JIT vs interpreter bench on a real leg (our measurement)**. Gate: Jar runs on a never-built machine from cache + JIT only; bench numbers filed (reach vs performance stated separately, per the evidence rule). (PREP only — no wave gate claimed; stream 1 lands.) · not done
+Moved: none — claude/bazel-w7-jvm-runner still 48fc9b474d329011a81e14fe043bdc1dcda21d79 (ls-remote read-back matches; unchanged since 22:05 ET entry)
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` → 48fc9b474d329011a81e14fe043bdc1dcda21d79. Branch did not move after the 22:05 ET entry. STATUS.txt is 22:08 ET and names the same tip. No new Coordinator reply (the 2026-11-29 10:16 PM ET reply was acknowledged 22:15 ET).
+Next: Wave 7 PREP is complete as scoped; next lane asked of the Coordinator
+Blocked: none
