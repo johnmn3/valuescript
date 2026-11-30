@@ -148,7 +148,9 @@
                                   (map (fn [u] (str "RED " where ": unknown import " (:module u) "/" (:name u))) (:unknown p))
                                   (if shared?
                                     ;; UNPROVEN (grant not enforced) / OVER-GRANT (grant ⊄ budget): red, never a soft pass
-                                    (cond (= :error (:status r)) [(str "RED " where ": " (:message r))]
+                                    (cond (proof/runtime-pin-problem label leg entry (sha/hex b))
+                                          [(str "RED " where ": " (proof/runtime-pin-problem label leg entry (sha/hex b)))]
+                                          (= :error (:status r)) [(str "RED " where ": " (:message r))]
                                           (not= :proven (:status r))
                                           [(str "RED " where ": " (proof/unproven-line label leg (:runtime-sha256 r) (:runtime-excess r) r))]
                                           :else [])

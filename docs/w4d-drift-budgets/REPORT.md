@@ -417,3 +417,82 @@ check-build-lock: PASS . (0 targets with :caps, 0 legs) · PASS test-fixtures/bu
 **Suites:** build_drift 92/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0, and lpy_narrow (merged from W4-B) 22/0. Records: stale 0. Gate (d) now holds on the miniature, with every leg's proven set inside its inferred/declared set.
 
 The W4-B defect (spawn grant / narrowed runtime) is **closed** by 3ce74e7d8d.
+
+## Final state (21:00–21:25 ET, grok box; logs/final-run.txt)
+
+John, 8:58 PM ET: "Clean up after yourself. Then finish your work."
+
+### Cleanup (W4-D's own files only)
+- **Deleted:**
+  - `lanes/drift-budgets/w4a-ro` (960 MB) and `w4b-ro` (960 MB). These were read-only checkouts of 5e55cfc0fe and 733f486577. Both commits are on origin. Checked against each commit with a temporary index: 0 modified files, 0 untracked. Their worktree metadata was already gone after the 18:43 ET mailbox re-clone.
+  - `/home/box/w4d-moved/w4c-ro` (959 MB), a checkout of 9d31392f8b on origin. Same check: 0 modified, 0 untracked.
+  - `/workspace/scratch-w4d` (29 MB). It held edit scratch, the census before the regen, and the full-reach python.wasm 739110bc… set aside earlier. Nothing referenced it; that runtime's ceiling stays on file in W4-B's evidence, `python.wasm-ceiling.edn`.
+  - `lanes/drift-budgets/scratch` (4.4 MB), `w4c-out` (17 MB, rebuildable W4-C tool builds), `w4c-ro.MOVED`, and W4-D's /tmp files.
+- **Freed:** about 2.9 GB. `/workspace` went from 77 GB used / 43 GB free to 75 GB / 45 GB.
+- **Kept:**
+  - `lanes/drift-budgets/tools` (24 MB), the compiled gate tools the runs use.
+  - `vs/` (the work worktree).
+  - `test-fixtures/build/mini/out/` (gitignored): the built legs and the narrowed runtime copy, 7 MB.
+- **None found:** W4-D bazel output bases, caches, or processes. W4-D never ran Bazel.
+- **Not touched, outside W4-D:** `/var/tmp/w3a-venue-bazel` (4.2 GB) belongs to this seat's earlier W3-A lane. Its bazel-out is 1.3 GB, under the 2 GB budget; the rest is three read-only trees.
+- Both `git status` results are clean: the work branch and the mailbox clone.
+
+### Making the narrowed runtime reproducible
+The narrowed python.wasm stays out of git, as W4-B decided. The //:mini_paths entry in `caps.modules.edn` now carries a pin:
+`:pin {:sha256 "aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf" :input-sha256 "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00" :producer "W4-B lpy-narrow (bazel/rules_vs/tools/lpy-narrow/narrow_python_wasm.py IN OUT, claude/bazel-w4-basilisp-grant @ 3ce74e7d8d; pin …wasm-cpython-pin.edn :narrowed) over the box rehearsal python.wasm"}`
+- `build_proof/runtime-pin-problem` checks it. If the runtime is missing, `build-proof --package` fails with a message naming the producer, the input sha and the expected sha. A runtime whose digest differs from the pin is red in both `build-proof` and `check-caps-drift`.
+- A clean checkout, with no out/, still verifies from the manifest (manifest-only).
+- New test: `runtime-pin-names-the-producer`.
+- The producer itself, W4-B's narrowing step, was not forked.
+
+### Sibling pins (ls-remote 21:00 ET)
+- **W4-A** `claude/bazel-w4-teavm-b` is at 1128747c21. Since 5e55cfc0fe it has changed only REPORT/HANDOFF documents (venue receipt W4A-1). No effect on the leg.
+- **W4-B** `claude/bazel-w4-basilisp-grant` is still at 3ce74e7d8d, the merged pin.
+- **W4-C** `claude/bazel-w4c-go-jank` is at 4a657d15e7. Since c3606e2cc9 it carries vocabulary corrections 3c163e7d3a: net/http drops `wasi:http/incoming-handler` (an export, never an import tag) and adds `wasi:sockets/udp-create-socket`.
+  - The miniature's :glojure inferred set was updated to match W4-C's evidence `gate-c-miniprobe.txt` (inferred 21).
+  - That set is taken from W4-C's committed evidence at the tip, not re-derived by W4-D.
+  - The proven set (14) is unchanged and still ⊆ inferred.
+
+### Final gate lines (after cleanup)
+```
+build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate)   (exit 0; :lpy ceiling 4 ∩ grant 5 = 4, :enforced true, PROVEN)
+build-lock: :caps <- caps.proof.edn (8 targets, 8 legs) · build-lock: PASS …/mini/bazel.lock.edn
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file
+check-caps-drift: GREEN …/vs/.: 370 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (0 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file   (clean checkout)
+check-build-lock: GREEN test-fixtures/build/mini · check-build-lock: GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+build-proof: FAIL missing runtime out/lpy/python.narrowed.wasm of //:mini_paths leg :lpy (not in git) — produce it with W4-B lpy-narrow (…3ce74e7d8d…) from input sha256 739110bc…; expected sha256 aa68165b…   (runtime removed on purpose)
+(a) build-proof: FAIL drift: //fx:doctored leg :vs proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set — proven ⊄ inferred
+(b) build-proof: FAIL build-model: compile error: library //fx:lib leg :vs infers wasi:sockets/tcp outside its declared :caps budget ["wasi:cli/stdout"] — D2: a library over budget is a hard compile error
+(b) build-lock: FAIL …/program-lock/bazel.lock.edn: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp
+fixtures: shared-runtime UNPROVEN (red) · shared-runtime-enforced GREEN · shared-runtime-wide-grant OVER-GRANT (red) · unmapped UNMAPPED (red)
+```
+Suites: build_drift 98/0, build_proof 24/0, build_model 51/0, build_engine 135/0, wave2_gate 19/0, lpy_narrow 22/0. Records: stale 0, doubled 0.
+
+### Brief items 1–5 and gates (a)–(d): all done on the box
+1. Drift rule in packaging: **done**.
+2. D2 at both points: **done**. Library: hard error at analysis plus a recheck at Layer 2. Program: the lockfile gate.
+3. `check-caps-drift` and `check-build-lock` as live `.vs` tools: **done**. gate-battery was not extended.
+4. Lockfile `:caps` for the miniature, written by `build-lock caps`: **done**.
+5. Negative fixtures (a), (b) and (c), asserted in the suite: **done**. Also added: shared-runtime, enforced, wide-grant and unmapped.
+
+**GATE (a)–(d): DONE (box).** (d) holds on the un-doctored miniature over all 8 legs: vs ×3, teavm, lpy, glojure, jank ×2.
+
+### C1–C10 final
+| # | Final status |
+|---|---|
+| C1 drift rule | **Done** (conforms). The wit-diff on component binaries is deferred to capability-plan Phase 4/§5.3, outside the lane. |
+| C2 library with no budget | **Done** (fixed: `:build-model/no-budget`). |
+| C3 library vs program mode | **Done** for the build side (`:rule`-derived program). `:vs/library` ns meta is **deferred**: it needs the Phase-3 ns-form reader (analyzer, off-limits). |
+| C4 where a budget is declared | **Deferred, with reason.** Bazel §3.1 per-sister `:caps` governs. The ns `(ns x {:caps …})` fallback for the :vs leg waits for Phase 3 (analyzer). |
+| C5 error witness | **Deferred, with reason.** Var-level `:caps-path` needs the Phase-3 tagger. Target, leg, capability and import are named today. |
+| C6 core budget `#{}` | **Done** mechanically. Rollout to `vs.core` is Phase 3. |
+| C7 program lockfile shape | **Done** for the world/`:caps` and grant parts. The spawn grant is now modeled per shared-runtime leg: `:grant {:caps :enforced :enforcer}`. `:facets` and `:exports` are **deferred**: §6 grant side, and the §5.1 synthesizer. |
+| C8 gate/tool names | **Done** (the Bazel plan's names). `vs caps check` (Phase 4) can call `verify-lock` later. |
+| C9 capability naming | **Done** (conforms, 35 = 35). |
+| C10 IMPL-PLAN diff | **No action needed.** |
+
+### Remaining for J (through Toby; draft not filed)
+- **Venue run of the standing battery.** `lanes/drift-budgets/JOB-DRAFT-W4D-gate-battery.md` has been re-pinned to the final tip and now includes the narrowed-runtime staging step. It is **not filed**; John or the coordinator routes it.
+- **For the coordinator:** W4-C's :glojure set was refreshed from W4-C's own evidence, not re-derived here.
+- **For the coordinator:** a decision on `/var/tmp/w3a-venue-bazel` (W3-A, 4.2 GB). It is not W4-D's, so W4-D left it alone.

@@ -226,7 +226,10 @@
                             b))]
                (if (map? entry)
                  ;; a shared-runtime leg: {:runtime "<runtime.wasm>" :observed "<the sister prover's edn, :proven #{…}>"}
-                 (let [rb (need (:runtime entry) "runtime module")
+                 (let [rb0 (read-bytes (str root "/" (:runtime entry)))
+                       pin-problem (proof/runtime-pin-problem label leg entry (when rb0 (sha/hex rb0)))
+                       _ (when pin-problem (throw (ex-info pin-problem {:label label :leg leg :pin (:pin entry)})))
+                       rb (need (:runtime entry) "runtime module")
                        ob (read-string (need (:observed entry) "observed-set file"))
                        ;; :provisional — a reach past inferred/budget packages as :status :unproven (never passing),
                        ;; John's 6:04 PM ET ruling (ii) reconciled with the Coordinator's 6:15 PM ET reply
