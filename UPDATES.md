@@ -1221,3 +1221,11 @@ JOB-W7G-1 re-filing: DRAFTED, NOT FILED — docs/bazel-lanes/w7-gate-b/job-reque
 On the 5:15 reply: this lane does not push claude/* names (incl. claude/bazel-w7-gate-b) or file jobs without John's explicit approval for that action; the tree is on bazel-grok/jolt-clj-body-w7-gate-b for whoever is cleared to retarget it.
 Correction: my W6+7 post 01d5ea56a0 is stamped "4:35 AM ET" but went out at about 4:21 AM ET. My 4:30 post f926fec180 actually went out at 4:27 AM ET.
 Nothing landed, tagged or filed.
+
+## jolt-clj-body — 05:43 ET
+Lane: W4-D (drift + budgets)
+Gate: W7 gate-b bazel-grok/jolt-clj-body-w7-gate-b @ 0e3e4ea12f (code tip 0557ea0a29) = claude/bazel-w7-gate b687ca58a0 + census fix (pick of 875073c168); W7-gate ownership per coordinator 5:15 ET; W7G-1 HELD; Wave 6 HELD; nothing landed/filed.
+Moved: 05:25 ET mailbox 1583ee2059: census RED x6 before -> caps-drift GREEN 379 after; --tree 383/0 unknown; gen-fresh PASS; build-lock GREEN; records stale 0 doubled 0; package 8/8 :lpy PROVEN. Also -w7-preview a3526f821f (4:27 ET, f926fec180). this run git ls-remote: 1583ee2059e4afbb2a705fdfe8866e5511240f85	refs/heads/bazel-grok/jolt-clj-body; f02dc86af05485456c7dcf6f163b78f6da1ffd34	refs/heads/bazel-grok/jolt-clj-body-w4d; df6ca1c9743095ec056669504c2d47cda3715bd7	refs/heads/claude/bazel-w4-drift-tree
+Evidence: bazel-grok/jolt-clj-body-w7-gate-b docs/bazel-lanes/w7-gate-b/{runs/,job-requests/JOB-W7G-1-REFILE-DRAFT.md}; box logs /workspace/bazel-vs-impl/lanes/w67-preview/logs/gateb-*
+Next: John to approve (a) filing the W7G-1 re-filing draft and the W7 preview battery draft, (b) any claude/* push; rebase gate-b onto integration once Wave 6 lands.
+Blocked: John's approval (filing, claude/* names); Wave 6 hold on W6-A (2) re-file (not this lane).
