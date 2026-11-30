@@ -31,8 +31,8 @@ Measured on the box (TeaVM 0.14.1, C target, `ejt.Build`):
   `ClasspathClassHolderSource` with the classlib mapping, precise dependency analysis, the SSA optimizer at
   ADVANCED, and the **WasmGC backend** writing a `.wasm`. On the JVM it compiles `ejt.guest.FibMain` (recursive fib)
   to a 30,326 B WasmGC module, sha256 `743fd230…2367606`, identical across runs (first 1.9 s, warm 0.6–0.8 s).
-- TeaVM compiles that program to C: **2,684 classes**, ~19.5k methods, 0 severe problems after the fixes below,
-  ~20 s on the JVM; wasi-sdk 27 (clang 20) turns the C into an **11.4 MB wasm32-wasip1 module** (`-O2`, 7 min, one
+- TeaVM compiles that program to C: **2,685 classes**, ~19.5k methods, 0 severe problems after the fixes below,
+  ~20 s on the JVM; wasi-sdk 27 (clang 20) turns the C into an **12.7 MB wasm32-wasip1 module** (`-O2`, 5–13 min by load, one
   translation unit).
 - What stood in the way, and what was done (each a real fix, none a stand-in):
   1. *Missing classes*: TeaVM's classlib zip support needs jzlib (added, the spike's pinned jar);
@@ -96,7 +96,7 @@ A host that refuses `WebAssembly.compile` on runtime bytes leaves exactly these 
 
 ## 4. Risks
 
-- Size: 11.4 MB of image plus the class files TeaVM reads (54 MB unpacked for the whole TeaVM class path; the
+- Size: 12.7 MB of image plus the class files TeaVM reads (54 MB unpacked for the whole TeaVM class path; the
   reachable subset is much smaller but must ship). Cloudflare's Worker size limit is far below the unpacked set.
 - Memory: TeaVM's dependency analysis is allocation-heavy; the image is configured with a 1.5 GiB heap. Workers
   allow 128 MB.
