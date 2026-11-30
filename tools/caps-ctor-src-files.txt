@@ -323,7 +323,9 @@ src/vs/flat/transfer.vs
 src/vs/form_runtime.vs
 src/vs/fsync.vs
 src/vs/host.vs
+src/vs/host/err.vs
 src/vs/host/frame.vs
+src/vs/host/lower.vs
 src/vs/host/roots.vs
 src/vs/host/wasi.vs
 src/vs/http.vs

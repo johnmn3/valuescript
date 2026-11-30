@@ -161,6 +161,26 @@
    :random ["wasi:random/random"]
    :kv ["wasi:keyvalue/store"]})
 
+(defn roots-record?
+  "true when g is a Roots record (has the Roots fields), not a grant map."
+  [g]
+  (and (map? g)
+       (contains? g :preopens)
+       (contains? g :wall-clock)
+       (contains? g :http-client)
+       (contains? g :insecure-seed)))
+
+(defn as-roots
+  "Coerce an instantiation grant to a Roots record. A Roots is returned
+   as-is; a grant map is passed through roots-from-grant; nil stays nil.
+   A grant map may carry :family (:wasi default, or :frame)."
+  ([grant] (as-roots grant (or (and (map? grant) (:family grant)) :wasi)))
+  ([grant family]
+   (cond (nil? grant) nil
+         (roots-record? grant) grant
+         :else (roots-from-grant (if (map? grant) (dissoc grant :family) grant)
+                                 family))))
+
 (defn granted-caps
   "Capability names granted by a Roots record (non-nil fields)."
   [roots]
@@ -182,16 +202,22 @@
           required))
 
 (defn check-world!
-  "After roots are built, compare the program's required families or
-   capability names against the bound Roots (and, optionally, the host's
-   announced VS_HOST_OPS set). Mismatch throws one precise error at
-   startup (IMPL-PLAN §8.2). The host layer passes (vs.host/served) as
-   the second argument; this namespace does not call System/getenv.
-   Returns the granted set when the check passes."
-  ([required] (check-world! required #{}))
-  ([required served-ops]
+  "Compare the program's required families or capability names against
+   an instantiation grant (a Roots record or nil) and, optionally, the
+   host's announced VS_HOST_OPS set. Mismatch throws one precise error
+   at startup (IMPL-PLAN section 8.2). This namespace does not call
+   System/getenv. Returns the granted set when the check passes.
+
+   Arities:
+     (check-world! required) — grant is the bound vs.cap/*roots*, served-ops #{}
+     (check-world! required served-ops) — grant is the bound *roots*
+     (check-world! required roots served-ops) — explicit Roots (or nil).
+       vs.host/check-world! is the W4-D entry: it coerces a grant map
+       and defaults served-ops to (vs.host/served)."
+  ([required] (check-world! required cap/*roots* #{}))
+  ([required served-ops] (check-world! required cap/*roots* served-ops))
+  ([required roots served-ops]
    (let [need (expand-required required)
-         roots cap/*roots*
          have (granted-caps roots)
          missing (into (sorted-set) (remove have need))]
      (if (empty? missing)
@@ -211,4 +237,5 @@
                   :code "missing-grant"
                   :required need
                   :granted have
+                  :grant roots
                   :served-ops served-ops})))))))
