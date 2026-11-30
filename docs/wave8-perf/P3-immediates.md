@@ -58,7 +58,7 @@ Interop answer (B10) is not on this table: prim_rows parses its size with `parse
 | ---- | ------- | ------------- |
 | B1, B7, B8 (calls) | **Typed entry points.** Each defn gets a second wasm function whose parameters and result are `i64` / `f64` where its body's rung types them; a call site whose arguments the rung types calls it directly, no box either way. The boxed entry stays for `apply` and unknown callers. Today the only unboxed crossing is the inliner (`defn-call-long` 1.6 ns has no call to `f1` at all in the disasm) | the emitter's frame signature, the link's export of both entries |
 | B7 (closures, fn values) | A let-bound fn literal that never escapes is inlined like an IIFE (`analyzer.vs` `iife-let-form` already does the immediate case). A fn value carries its typed entry's index and signature; the call site compares the signature (one load, one compare) and calls it typed, else the boxed entry. A HOF called with a known defn (`(apply-f f1 n)`) specializes | the closure layout, `call_indirect` by signature |
-| B2, B4, B9 (collections) | **Numeric storage is flat.** A vector whose elements are all longs (or all doubles) stores a leaf of raw `i64` / `f64` and says so once per leaf, not once per element; `nth` into a rung answers the raw number. `(vec (range n))`, `mapv` of a typed fn and `vector-of` build that leaf. Records / struct values get typed fields (the struct value of `lane-m/vs-struct-value`). An atom of a number keeps the raw word | the vector leaf kind (eve's vector builder), the struct field type, the reader's leaf test |
+| B2, B4 (reads); B9 (stores) | **Persistent layouts do not change** (John, 11:42 AM ET). A read hydrates the element straight into its consumer's in-flight type (the edge test + load, no block — what P3's long loop does per element); an index stays an i64 into `nth` (B2 closes with typed entries into core). An intermediate that must exist is FLAT (the flat deftype variant: elements inline and typed), never a persistent collection of boxes. A store into a persistent collection, an atom or a record builds the block there, once (B9 is a legitimate boundary) | typed entries into core's readers; the flat variant for intermediates |
 | B3 | Untyped arithmetic whose operands come from B1–B9 disappears with them: once elements, slots and returns are typed, the operands of `(+ acc x)` are typed | the rows above |
 | B5, B6 | A Double crosses frames by typed entries (B1) and lands in typed slots (B9); a literal is a constant | step 2 below for loops; the rest is B1 / B9 |
 | B10 | `join64` answers the canonical representation: an integer that fits i32 is spelled as the user namespace spells it (one representation per value — `identical?`, seals and `rt-int32?` depend on it) | an edit of `Number.vs` and its re-mint (the perf seat's two attempts did not change the answer; the cause is not established here) |
@@ -105,27 +105,14 @@ wasmtime, one worker, n = 1,000,000, 3 runs, load 1.2–2.7): an untyped `(+ acc
 
 About ×50, and still ×10 the typed loop's 1.5 ns: a typed slot costs nothing, a tag costs tests on every operation.
 
-## 4. Store into a collection — the change list (not built; for John and the landing lane)
+## 4. Store into a collection — WITHDRAWN (John, 11:42 AM ET)
 
-Eve first: every item is a change to eve's builders and readers that every eve user gains, then the VS reader.
-
-1. **Vector leaf of a scalar kind.** eve's vector builder writes a leaf of raw `i64` (or `f64`) when every element it is
-   given is that kind, and marks the KIND once in the leaf's header (FORMAT-V1 §3's typed column is the layout); a mixed
-   leaf stays a leaf of handles. A transient's `conj` keeps the kind until the first element of another kind, then the
-   leaf converts once (copy-on-write, as any edit of an immutable leaf already copies).
-2. **The reader.** `k7nthv` / `kk_vnth` answer from a scalar leaf without a box when the consumer is a rung (the cursor
-   hydrates into `i64` / `f64`); a consumer that wants a value handle is the place a box would remain, and §2's typed
-   entries are what remove those consumers.
-3. **Map values and record / struct fields.** The struct value (`lane-m/vs-struct-value`) gets typed field columns; a
-   HAMT leaf's value slot holds the scalar inline with a kind byte where FORMAT-V1 §5 already allows it. Keys keep their
-   hashing contract: a scalar key hashes its value bytes, as its box hashes today.
-4. **The content address.** A leaf's CID is the seal of its bytes; a scalar leaf's bytes are its numbers and the kind
-   byte, so `=` across representations must compare by value, not by seal, whenever one side is a scalar leaf and the
-   other a handle leaf (or every builder must always pick the scalar kind for an all-scalar leaf, making the
-   representation a function of the value — the simpler rule, and the one that keeps seal equality exact). This is the
-   decision item: **one representation per value**, chosen by the builder, never by the producer.
-5. **Atoms.** An atom whose value is a number stores the scalar in its root slot with a kind; `swap!` with a typed fn
-   stays unboxed.
+John, verbatim: *"No, we're not doing that. But our flat type deftype variant does do that. So over the wire or on disk,
+we'll be dealing with flat values that can have those properties. But not their persistent types. That's the point of the
+3 types. If we need intermediate representations, we can use flat ones."* No persistent layout changes, ever. A number
+stored into a persistent collection, an atom or a record is a boundary where its block is legitimately built (B9). What is
+not legitimate is a block for a number that is only passed, returned, captured, accumulated or held in an intermediate —
+B1–B8 and B10.
 
 ## 5. U1 — THE TYPE TABLE (spec; PLAN §0.1, John ~11:32 AM ET: "full unboxing, like julia does for numbers, but for all types")
 
@@ -159,17 +146,21 @@ used at 134 lines of `jit_wasm.vs` and 59 of `wasm/backend.vs`; F1's kinds; P4b'
 
 ```
 {:id       <small int; 0xF2 long and 0xF3 double keep their codes, so today's rung reads the table unchanged>
+ ;; THREE representations per type (John, 11:42 AM ET): in flight, flat, persistent
  :name     long | double | boolean | char | keyword | nil-or <T> | union [<T> <U>] | tuple [<T>…] | named {<kw> <T>…}
            | struct <ns/Name> | run (string / binary) | any
- :flat     [<wasm valtype>…]          ;; IN FLIGHT: the locals / params / results it occupies, in order
- :at-rest  [[<offset> <width> <kind>]…] ;; AT REST: the bytes in a parent (a struct field, a typed leaf cell, a file window)
- :tag      nil | <i32 local index in :flat> ;; a union's or a nil-or's discriminant
- :box      <how the persistent block is built at an Any boundary, once, into its destination>
- :unbox    <how a value arriving as Any is tested and read into :flat — the edge test, e.g. $i32p for long>
- :eq       <value equality on :flat, so = never needs the box>}
+ :in-flight [<wasm valtype>…]          ;; IN FLIGHT: the locals / params / results it occupies, in order
+ :flat      [[<offset> <width> <kind>]…] ;; FLAT: elements / fields inline and typed — the wire, the disk, and any
+                                        ;; intermediate that must exist (the flat deftype variant; read by a view)
+ :persistent <the block kind as laid out today — untouched; built only where a value is stored>
+ :tag      nil | <i32 local index in :in-flight> ;; a union's or a nil-or's discriminant
+ :box      <in flight -> persistent: built at a store or an Any boundary, once, into its destination>
+ :unbox    <persistent -> in flight: the edge test and read, e.g. $i32p for long>
+ :view     <flat -> in flight: the cursor read at an offset, no block>
+ :eq       <value equality on :in-flight, so = never needs the box>}
 ```
 
-| type | `:flat` | `:at-rest` | `:unbox` test (from Any) |
+| type | in flight | flat | persistent today / `:unbox` test (from Any) |
 | ---- | ------- | ---------- | ----------------------- |
 | long | `[i64]` | 8 B | `$i32p` raw / INT32, else LONG's type key (`w5-emit-guard-test-one` + the LONG arm) |
 | double | `[f64]` | 8 B | FLOAT64 type key |
