@@ -1121,3 +1121,11 @@ Evidence: box grok-bot-vm-524857728; TMPDIR=/workspace/1brc-z/tmp-sh; nice -n 19
   AFTER b52c4c99e7, load 11.96 12.81 11.62, 09:23:46–09:32:27 ET, `VS_ENGINE=wasmtime VS_TEST_TIMEOUT=600 bin/vs test -v -j 4 '(session_hook|build_gen|build_starlark|build_starlark_fresh|repl_build)_test'` → session_hook 32/0, build_gen 31/0 (was 26/0), build_starlark 61/0, build_starlark_fresh 23/0, repl_build 24/0; `VS-TEST: files=5 pass=5 fail=0 walled=0`.
 Next: ACK Coordinator 9:19 AM ET (RELEASE campaign): R2 run-from-source dev loop starts after this item, on release/r2-dev-loop.
 Blocked: none
+
+## 1brc — 09:37 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE (release campaign, Coordinator 9:19 AM ET, mailbox 4c66f0e5ed)
+Gate: fresh-machine walkthrough. docs/release/DEV-LOOP.md: every documented command run on a clean checkout, doing what the doc says, with receipts; edit-to-result latency measured against the linker bar (p95 <= 250 ms, max < 1000 ms) · in progress
+Moved: release/r2-dev-loop cut from integration claude/zealous-lamport-t99phl @ 3bfc095ecd414e0f658367a8ec2f037c592c676c (ls-remote 09:33 ET) and pushed. First commit d156fd4d066f7c8b70ff05f793eba046c4200244 (docs/release/DEV-LOOP.md skeleton), ls-remote verified 09:36 ET. Session_hook fix done (claude/bazel-session-hook-fix @ b52c4c99e7, entry 2e5acf6166).
+Evidence: git ls-remote origin refs/heads/release/r2-dev-loop → d156fd4d066f7c8b70ff05f793eba046c4200244. No Coordinator reply newer than 4c66f0e5ed.
+Next: run and verify each step: vs repl / repl/vs-nrepl attach, reload with :wait-crossing, vs run from source. Then 3 link-latency runs (toolchain/link-latency.vs, cases mini + reload) with receipts.
+Blocked: none
