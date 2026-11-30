@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-guard-try
 source src/vs/jit_wasm.vs
-span sha256:64c864f99063c6a3532a252cbc28a5db92b7637c42c52140a86210000c3f974a 324
-module fn fn.wasm sha256:d3aeff7948b3618fd81cf5cb145114a4f7682451150d6800261653d2c687fb34 1203 kind=1
+span sha256:51a49d2e895d48571c4a496513f68e186466d61651bcb801df9695a6f60bfcde 488
+module fn fn.wasm sha256:19291a8c3bbb0d1ab0d2b047e1659da43c53fd471fb061bbfba101fd6b7f07c5 1383 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-put"
 leaf fn 1 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 2 "lookup-value"
@@ -12,8 +12,10 @@ leaf fn 5 "reset!"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.jit-wasm/w5-guard-try-env"
 inline vs.jit-wasm/w5-f3e?
+inline vs.jit-wasm/w5-guard-amask-key
+inline vs.jit-wasm/w5-guard-dmask-key
 inline vs.jit-wasm/w5-guard-mask-key
 inline vs.jit-wasm/w5-guard-smask-key
 inline vs.jit-wasm/w5-rung-undemote-key
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

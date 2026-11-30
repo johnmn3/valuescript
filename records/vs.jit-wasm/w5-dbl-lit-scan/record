@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-dbl-lit-scan
+source src/vs/jit_wasm.vs
+span sha256:b92cf55af9d565558394f349e42baac9e8e51c72afbc31d0ba5c7ca6095f087e 1000
+module fn fn.wasm sha256:dce75bb5397f88ea5db43e3d3b6bff543b8181f9402fe452f8eb0f00a7c61c81 2614 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-rung-opname"
+leaf fn 3 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 4 "vs.jit-wasm/w7i-node-ref"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.jit-wasm/w5-dbl-lit-scan"
+leaf fn 7 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf fn 10 "identity"
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

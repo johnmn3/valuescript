@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-dmask-key
+source src/vs/jit_wasm.vs
+span sha256:a1eac38719904ef69fd08b100201cf33dd9cd52de6bc405c0134768a651546ef 34
+module fn fn.wasm sha256:e20a9daff4ad1ce3dc4f6fbc53c76b9c60c799b207235e1012354c9edcee74e9 316 kind=1
+layout none
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
