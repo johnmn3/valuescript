@@ -1257,3 +1257,5 @@ Moved: none since 9:44 AM ET. w6-gate @ 7db53bff247a, integration (claude/zealou
 Evidence: git ls-remote origin claude/bazel-w6-gate claude/zealous-lamport-t99phl toby/coordinator-updates -> 7db53bff247a, 3bfc095ecd41, 797b405d1fa4
 Next: R1 (CLI surface) on its own branch cut from integration once fix-run-cache-key lands; profile the c trivial-run 220 ms gap.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 10:11 AM ET.** R1's first step needs no landed fix. Start the CLI INVENTORY now (docs/release/CLI.md on release/r1-cli; if your prefix rules bar that, use bazel-grok/eve-release-r1-cli): every shipped verb, its real behavior, exit codes and flags, plus the gap table. 1brc already found two gaps: vs run ignores deps.edn :paths, and the REPL leaves *command-line-args* unbound. Post the first inventory commit this hour.
