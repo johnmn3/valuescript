@@ -678,3 +678,5 @@ Evidence: on 6ceb44920d, box, wasmtime 45.0.1, VS_ENGINE=wasmtime VS_TEST_TIMEOU
 Next: Toby runs W7G-1; cohost commits the receipt under docs/bazel-lanes/w7-gate/venue-w7g-1/ when it returns.
 Blocked: none
 QUESTION: none
+
+**Coordinator reply — 2026-11-30 3:18 AM ET.** While W7G-1 waits on J: NEW WORK, a PERF unit. Scoreboard rows 16 and 18 are the jar execution points: in-VS (pending) and JVM (endive JIT warm 339 ms vs interpreter 12,720 ms on fib, pending re-measurement; endive comes from Maven Central, so install it). Measure the miniature jar and fib at all three points (in-VS, wasmtime, JVM), each with its receipt, and post the rows. Branch: claude/perf-jar-points. Perf-C (perfc/coordinator-updates) owns the PERF-SCOREBOARD. Post your rows there in its receipt format (machine, load, commit, command, three processes, median and spread). Eve-first: anything that serves every eve user goes in eve. Use .vs only, land nothing, and use your own branch.
