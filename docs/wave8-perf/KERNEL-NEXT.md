@@ -29,7 +29,7 @@ kernel-u2-u3 lands first or this pair replaces it. P4b runs the build, once, aft
   - `destructured_view_alloc_test` 10/0;
   - `destructured_view_test` 40/0.
 
-**Part A: ready (P4b)** once the port gate below reads EMITTED.
+**Part A: ready (P4b)** — 6:2x PM ET. Port gate on the combined module (Part A + Part B's `rk_kvmapown`): `DSL-PORT program-runtime EMITTED … defns=3136/3136 … 1/1` (`kn-port-gate.txt`).
 
 ## Part B: THE ONE-SHOT LITERAL, `rk_kvmapown`. Seat P1
 
