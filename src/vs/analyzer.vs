@@ -10430,9 +10430,29 @@
                       (zh-sp-l3 (zh-sp-h kind) (zh-sp-walked (form-nth x 1) locals ns) src)))))
           :else nil)))
     nil))
+;; THE FUSED SITE FIRST (C11, 2026-11-30): a terminal that F1 takes whole over a source that is no lazy seq — (range …),
+;; (vec …) or a vector literal — builds no spine for the releasing walk to release: F1's loop makes no seq at all. The
+;; spine stays for every other source (a symbol may name a lazy seq, line-seq's included). MEASURED before (pair
+;; 67446ee4, bench/c11/mapcat_rows.vs, n = 20,000): (reduce + 0 (map f (mapcat (fn [x] [x (inc x)]) (range n)))) 129.5
+;; allocations an input element and 93,477 ns with ZH on (the spine took it ahead of F1's inner walk), 26.98 and 24,504 ns
+;; with VS_ZH=0.
+(defn zh-sp-f1-takes? [f locals ns]
+  (if (f1-on?)
+    (let [site (f1-site f locals ns)]
+      (if (if (nil? site) false (if (form-vector? site) (if (>= (form-count site) 6) (or (= (form-nth site 0) "reduce") (= (form-nth site 0) "transduce")) false) false))
+        (if (f1-emit-names-ok? locals ns)
+          (let [x (form-nth site 5)]
+            (cond (form-vector? x) true
+                  (form-list? x) (if (> (form-count x) 0)
+                                   (or (f1-core-head? (form-nth x 0) "range" locals ns) (f1-core-head? (form-nth x 0) "vec" locals ns))
+                                   false)
+                  :else false))
+          false)
+        false))
+    false))
 ;; a terminal walk over a proven pipeline becomes the releasing walk, guarded on every var it substitutes
 (defn zh-sp-site [f locals ns]
-  (if (nil? (deref zh-top))
+  (if (if (nil? (deref zh-top)) true (zh-sp-f1-takes? f locals ns))
     nil
     (let [h (form-nth f 0)
           hn (if (reader-symbol? h) (reader-symbol-name h) nil)
