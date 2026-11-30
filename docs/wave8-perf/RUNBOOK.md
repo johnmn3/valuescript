@@ -63,3 +63,21 @@ Unit · branch @ full sha (ls-remote verified) · bar met / not met · before �
 count · tests with their `VS-TEST:` lines · what is NOT done · the one decision you need, if any.
 Token discipline: read the files and line ranges your brief names; do not survey the repo; do not re-measure what
 the plan already measured unless your change depends on it.
+
+## Very large jobs: the venues (bilbo, frodo)
+John, 2026-11-30: the agents may use bilbo and frodo for very large jobs. There is no ssh; a venue job is FILED and
+Toby's job agent runs it (`git show origin/toby/bazel-plan:docs/bazel-plan/JOB-QUEUE.md` is the whole mechanism).
+Use a venue for a kernel rebuild + link, a full bench sitting, anything this 4-core box would hold its lock over
+for more than ~20 minutes. Keep hand gates, probes and records checks here.
+To file one: commit everything the job needs on your `perfc/<unit>` branch (a script it needs is committed first —
+and it is a `.vs` program or the repo's own tool, not new bash), push, verify by `git ls-remote`, then post ONE
+entry with `/home/user/bin/mbpost <entry-file> "<unit>: JOB REQUEST"`, in exactly this shape:
+
+    ## <unit> (wave-8 agent) — JOB REQUEST for Toby — <time ET>
+    What runs: <the exact command, self-contained>
+    Staged from: johnmn3/valuescript · <branch> · <full sha, ls-remote verified>
+    Needs: <venue class: cores, RAM> · <expected duration and its basis> · <tools on PATH: wasmtime 45.0.1, wabt 1.0.39 …> · <inputs>
+    Outputs: <what it produces and where it lands: files committed back to the branch, a log, a table>
+
+Then carry on with what does not depend on it; the result comes back through the perf seat. One venue job a unit at
+a time. A job that would finish here in a few minutes is never filed.
