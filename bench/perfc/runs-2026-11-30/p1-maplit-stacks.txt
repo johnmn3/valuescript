@@ -1,0 +1,321 @@
+# THE MAP LITERAL - gdb stack samples on the base of origin/perfc/release-2-perf @ 870fb068a4 (its shipped pair 4ce95931a56eed7f + its valuescript-core.wasm), bench/perfc/mapprof.vs compiled against it, box vm, 2026-11-30 20:57Z UTC (3:57 PM ET)
+# sampler: bench/perfc/sample.sh (perfc/wave8-scope) pointed at mapprof.wasm, 20 frame-pointer returns a sample, through /home/user/bin/probe; rows: map-lit ({:a i :b i} through a let, nil?-read) 2,000 samples, record-new ((R. i 2), the same) 2,000, loop-only (the floor) 1,000
+# naming: the pair's byform.names where index and code size agree, then by hand down the call chains from rt-kvmap-own (f3884) and hm_assoc_off in the disassembly: f4020 pg_hm_assoc_off (guard) / f668 hm_assoc_off (3 staging allocs + 3 frees a call: hamt.vs) / f699 hm_assoc / f693 the recursive node assoc / f511 the node writer / f514 the seal (sha256_stream_init 457, update 458, final 460, then free) / f456 the SHA-256 compression (4,499 B) / f328 alloc_block / f387 free_block_off / f3123 khm0 / f2575 k7tokey / f843 retire_tree_diff_free / f844 retire_drop_nodes / f1186, f4096 the scope close
+
+== map-lit
+# load at start: 1.62 3.06 4.20 2026-11-30T20:57:04Z
+samples 2000
+-- self (top 16)
+   16.8%  kernel~func-size4499 [f456]
+    8.6%  [host]
+    7.9%  wasm[0]::function[1026]
+    3.1%  wasm[0]::function[448]
+    3.0%  wasm[0]::function[400]
+    2.9%  wasm[0]::function[342]
+    2.5%  wasm[0]::function[1124]
+    2.1%  wasm[0]::function[363]
+    1.6%  wasm[0]::function[912]
+    1.6%  wasm[0]::function[1032]
+    1.6%  wasm[0]::function[1027]
+    1.5%  kernel/k487 [f615]
+    1.4%  wasm[0]::function[1051]
+    1.4%  wasm[0]::function[449]
+    1.3%  wasm[0]::function[356]
+    1.1%  wasm[0]::function[303]
+-- on the stack, 13 frames (top 24)
+  100.0%  [host]
+   93.8%  wasm[0]::function[20115]
+   93.8%  _start [f20122]
+   93.8%  wasm[0]::array_to_wasm_trampoline[20122]
+   93.7%  wasm[0]::function[20106]
+   70.0%  program/prog:vs.core/rt-kvmap-own [f3884]
+   44.1%  pg_hm_assoc_off(guarded assoc) [f4020]
+   43.9%  kernel/hm_assoc_off [f668]
+   32.8%  wasm[0]::function[511]
+   32.0%  wasm[0]::function[699]
+   31.4%  wasm[0]::function[514]
+   22.6%  kernel/free_block_off [f387]
+   19.6%  kernel~func-size4499 [f456]
+   14.4%  kernel~sha256_stream_final [f460]
+   13.3%  kernel/alloc_block [f328]
+   12.4%  wasm[0]::function[841]
+   12.3%  kernel/k262 [f842]
+   12.3%  kernel~func-size623 [f693]
+   12.2%  kernel/k456 [f691]
+   11.9%  wasm[0]::function[388]
+   10.9%  wasm[0]::function[623]
+   10.2%  wasm[0]::function[534]
+    9.9%  wasm[0]::function[531]
+    9.7%  wasm[0]::function[530]
+-- union shares (any frame of the set on the stack)
+   31.4%  seal (f514: SHA-256 of a node + its free)
+   24.2%  sha256 alone
+   13.3%  alloc_block (any)
+   22.6%  free_block_off (any)
+   70.0%  rt-kvmap-own
+   43.9%  hm_assoc_off
+    6.1%  khm0 empty root
+    4.5%  k7tokey mint
+    5.8%  retire_tree_diff_free
+    6.8%  retire_drop_nodes
+    7.8%  scope close
+    0.0%  type mark rt-typed-t
+    2.7%  box-i32
+samples 2000, with f3884 on the stack 1401 (70.0%)
+-- by the callee of f3884
+   44.1% of all  pg_hm_assoc_off(guarded assoc) [f4020]
+    6.1% of all  khm0(empty map) [f3123]
+    5.8% of all  kernel/retire_tree_diff_free [f843]
+    4.5% of all  k7tokey(key mint) [f2575]
+    2.9% of all  kernel/retire_drop_nodes [f844]
+    2.1% of all  fnthr [f1988]
+    2.1% of all  kernel/free_block_off [f387]
+    1.6% of all  aord_w(array-map order) [f3294]
+    0.2% of all  (self)
+    0.1% of all  fnthr? [f1984]
+-- by leaf
+   16.8% of all  kernel~func-size4499 [f456]
+    4.1% of all   [f1026]
+    3.1% of all   [f448]
+    2.2% of all   [f342]
+    2.2% of all   [f400]
+    2.1% of all   [f1124]
+    1.6% of all   [f363]
+    1.5% of all   [f-2]
+    1.4% of all   [f449]
+    1.2% of all  kernel/k487 [f615]
+samples 2000, with f668 on the stack 878 (43.9%)
+-- by the callee of f668
+   32.0% of all   [f699]
+    4.8% of all  kernel/free_block_off [f387]
+    3.2% of all  kernel/xxh3_128 [f492]
+    2.5% of all  kernel/alloc_block [f328]
+    0.9% of all   [f689]
+    0.2% of all   [f663]
+    0.1% of all   [f511]
+    0.1% of all   [f657]
+    0.1% of all   [f491]
+    0.1% of all   [f1126]
+-- by leaf
+   14.5% of all  kernel~func-size4499 [f456]
+    2.8% of all   [f448]
+    1.9% of all   [f1026]
+    1.4% of all   [f342]
+    1.1% of all   [f449]
+    1.1% of all   [f400]
+    1.1% of all   [f-2]
+    1.0% of all   [f363]
+    0.9% of all   [f356]
+    0.8% of all   [f1124]
+samples 2000, with f699 on the stack 640 (32.0%)
+-- by the callee of f699
+   12.3% of all  kernel~func-size623 [f693]
+    9.0% of all   [f511]
+    8.1% of all   [f678]
+    1.1% of all  kernel/alloc_block [f328]
+    0.8% of all   [f689]
+    0.2% of all   [f654]
+    0.1% of all   [f658]
+    0.1% of all   [f347]
+    0.1% of all   [f674]
+    0.1% of all   [f393]
+-- by leaf
+   14.5% of all  kernel~func-size4499 [f456]
+    2.8% of all   [f448]
+    1.1% of all   [f449]
+    0.9% of all   [f-2]
+    0.6% of all   [f-1]
+    0.6% of all  kernel~sha256_stream_final [f460]
+    0.5% of all   [f1026]
+    0.5% of all   [f363]
+    0.5% of all   [f458]
+    0.5% of all   [f922]
+
+== record-new
+# load at start: 1.62 3.06 4.20 2026-11-30T20:57:04Z
+samples 2000
+-- self (top 16)
+   17.4%  kernel~func-size4499 [f456]
+   11.3%  [host]
+    6.4%  wasm[0]::function[1026]
+    4.5%  wasm[0]::function[448]
+    3.5%  wasm[0]::function[342]
+    2.6%  wasm[0]::function[400]
+    2.1%  wasm[0]::function[1124]
+    1.6%  wasm[0]::function[363]
+    1.4%  wasm[0]::function[449]
+    1.2%  wasm[0]::function[1051]
+    1.2%  wasm[0]::function[1027]
+    1.2%  wasm[0]::function[336]
+    1.2%  wasm[0]::function[1039]
+    1.1%  kernel/k487 [f615]
+    1.1%  wasm[0]::function[356]
+    1.1%  wasm[0]::function[335]
+-- on the stack, 13 frames (top 24)
+  100.0%  [host]
+   91.3%  wasm[0]::array_to_wasm_trampoline[20122]
+   91.3%  _start [f20122]
+   91.3%  wasm[0]::function[20115]
+   91.2%  wasm[0]::function[20109]
+   70.9%  program/prog:vs.core/rt-kvmap-own [f3884]
+   48.7%  pg_hm_assoc_off(guarded assoc) [f4020]
+   48.4%  kernel/hm_assoc_off [f668]
+   34.5%  wasm[0]::function[699]
+   32.2%  wasm[0]::function[511]
+   30.8%  wasm[0]::function[514]
+   21.5%  kernel~func-size4499 [f456]
+   19.5%  kernel/free_block_off [f387]
+   16.9%  kernel~func-size623 [f693]
+   16.8%  kernel/k456 [f691]
+   14.6%  kernel~sha256_stream_final [f460]
+   13.2%  kernel/alloc_block [f328]
+   12.9%  wasm[0]::function[623]
+   12.2%  wasm[0]::function[534]
+   11.7%  wasm[0]::function[531]
+   11.5%  wasm[0]::function[620]
+   11.4%  wasm[0]::function[530]
+   11.4%  wasm[0]::function[458]
+   10.7%  wasm[0]::function[388]
+-- union shares (any frame of the set on the stack)
+   30.8%  seal (f514: SHA-256 of a node + its free)
+   26.2%  sha256 alone
+   13.2%  alloc_block (any)
+   19.5%  free_block_off (any)
+   70.9%  rt-kvmap-own
+   48.4%  hm_assoc_off
+    4.0%  khm0 empty root
+    4.2%  k7tokey mint
+    6.2%  retire_tree_diff_free
+    2.8%  retire_drop_nodes
+    9.0%  scope close
+    1.3%  type mark rt-typed-t
+    1.4%  box-i32
+samples 2000, with f3884 on the stack 1418 (70.9%)
+-- by the callee of f3884
+   48.6% of all  pg_hm_assoc_off(guarded assoc) [f4020]
+    6.2% of all  kernel/retire_tree_diff_free [f843]
+    4.2% of all  k7tokey(key mint) [f2575]
+    4.0% of all  khm0(empty map) [f3123]
+    2.6% of all  kernel/retire_drop_nodes [f844]
+    1.6% of all  fnthr [f1988]
+    1.2% of all  aord_w(array-map order) [f3294]
+    1.2% of all  kernel/free_block_off [f387]
+    0.5% of all  (self)
+    0.1% of all  fnthr? [f1984]
+-- by leaf
+   17.4% of all  kernel~func-size4499 [f456]
+    4.5% of all   [f448]
+    3.7% of all   [f1026]
+    2.7% of all   [f342]
+    2.1% of all   [f400]
+    1.9% of all   [f-2]
+    1.8% of all   [f1124]
+    1.4% of all   [f449]
+    1.2% of all   [f363]
+    1.1% of all   [f336]
+samples 2000, with f668 on the stack 967 (48.4%)
+-- by the callee of f668
+   34.5% of all   [f699]
+    3.8% of all  kernel/xxh3_128 [f492]
+    3.5% of all   [f689]
+    3.2% of all  kernel/free_block_off [f387]
+    2.8% of all  kernel/alloc_block [f328]
+    0.4% of all  (self)
+    0.1% of all   [f663]
+    0.1% of all   [f658]
+    0.1% of all   [f393]
+-- by leaf
+   16.1% of all  kernel~func-size4499 [f456]
+    4.2% of all   [f448]
+    1.9% of all   [f342]
+    1.7% of all   [f-2]
+    1.6% of all   [f1026]
+    1.3% of all   [f449]
+    1.2% of all   [f400]
+    0.8% of all   [f-1]
+    0.8% of all   [f1051]
+    0.7% of all   [f363]
+samples 2000, with f699 on the stack 690 (34.5%)
+-- by the callee of f699
+   16.9% of all  kernel~func-size623 [f693]
+    9.1% of all   [f511]
+    5.2% of all   [f678]
+    1.4% of all   [f689]
+    1.1% of all  kernel/alloc_block [f328]
+    0.2% of all   [f654]
+    0.2% of all   [f658]
+    0.2% of all  (self)
+    0.1% of all   [f657]
+    0.1% of all   [f625]
+-- by leaf
+   14.7% of all  kernel~func-size4499 [f456]
+    4.1% of all   [f448]
+    1.5% of all   [f-2]
+    1.0% of all   [f449]
+    0.7% of all   [f1026]
+    0.6% of all   [f342]
+    0.6% of all   [f400]
+    0.6% of all   [f-1]
+    0.6% of all   [f922]
+    0.5% of all   [f363]
+
+== loop-only
+# load at start: 7.58 6.81 5.83 2026-11-30T21:12:26Z
+samples 1000
+-- self (top 16)
+    9.1%  wasm[0]::function[1026]
+    4.5%  wasm[0]::function[400]
+    4.0%  wasm[0]::function[912]
+    3.5%  wasm[0]::function[996]
+    3.1%  wasm[0]::function[342]
+    3.0%  wasm[0]::function[1128]
+    2.9%  wasm[0]::function[1027]
+    2.5%  wasm[0]::function[363]
+    2.5%  wasm[0]::function[1060]
+    2.2%  wasm[0]::function[1126]
+    2.2%  wasm[0]::function[1040]
+    2.0%  wasm[0]::function[997]
+    2.0%  wasm[0]::function[20112]
+    1.9%  wasm[0]::function[1022]
+    1.9%  wasm[0]::function[1057]
+    1.7%  wasm[0]::function[995]
+-- on the stack, 13 frames (top 24)
+  100.0%  wasm[0]::function[20115]
+  100.0%  [host]
+  100.0%  _start [f20122]
+  100.0%  wasm[0]::array_to_wasm_trampoline[20122]
+   99.5%  wasm[0]::function[20112]
+   53.3%  program/leg:r.sc [f4096]
+   53.1%  kernel~tally_scope_close [f1186]
+   51.4%  kernel/tally_scope_toss [f1183]
+   47.1%  wasm[0]::function[1157]
+   45.5%  wasm[0]::function[1128]
+   31.3%  program/leg:runtime.box-i32 [f3136]
+   27.9%  kernel/k705 [f1127]
+   26.8%  kernel/free_block_off [f387]
+   25.5%  wasm[0]::function[1365]
+   24.7%  kernel/alloc_block [f328]
+   17.1%  wasm[0]::function[388]
+   15.7%  wasm[0]::function[1126]
+   13.9%  wasm[0]::function[401]
+   12.6%  program/prog:vs.core/num-lt/2 [f2205]
+   11.8%  wasm[0]::function[3356]
+    9.6%  wasm[0]::function[1026]
+    8.3%  wasm[0]::function[2108]
+    7.5%  wasm[0]::function[1146]
+    7.3%  wasm[0]::function[326]
+-- union shares (any frame of the set on the stack)
+    0.0%  seal (f514: SHA-256 of a node + its free)
+    0.0%  sha256 alone
+   24.7%  alloc_block (any)
+   26.8%  free_block_off (any)
+    0.0%  rt-kvmap-own
+    0.0%  hm_assoc_off
+    0.0%  khm0 empty root
+    0.0%  k7tokey mint
+    0.0%  retire_tree_diff_free
+    0.0%  retire_drop_nodes
+   53.4%  scope close
+    0.0%  type mark rt-typed-t
+   31.3%  box-i32
+

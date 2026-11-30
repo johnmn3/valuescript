@@ -1,0 +1,11 @@
+# map-literal hand gate, base pair 4ce95931 + release-2-perf core (870fb068a4), box vm, run 1, 2026-11-30T21:20:09Z UTC, load: 2.75 4.42 5.10
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=<base pair> VALUESCRIPT_CORE_PATH=<release core> /home/user/bin/probe bin/vs run bench/perfc/p1_maplit_gate.clj 100000
+SAME [true true true]
+ROW lit2 100000 med 17216.59198 min 16139.63782
+ROW tr2 100000 med 18974.54467 min 18424.32047
+ROW lit3 100000 med 26312.27807 min 24624.57917
+ROW tr3 100000 med 33826.32051 min 31208.72169
+ROW lit8 100000 med 110134.08219 min 78850.20425
+ROW tr8 100000 med 178035.24537 min 102213.51321
+DONE
+# end load: 8.25 6.08 5.49
