@@ -1542,3 +1542,11 @@ Open:
 - `vs dist` needs R1's yes.
 - The freshness check and the records check have not been run yet, because walk 3 is the heavy leg running now.
 Blocked: none
+
+## teavm-driver — 12:22 ET
+Lane: R4 — DISTRIBUTION: three shapes, each a one-command build with measured size, startup and deps list
+Gate: docs/release/DISTRIBUTION.md with the three-shape table; fresh-machine walkthrough receipts (clean checkout, documented commands run as written) · not done
+Moved: none — `release/r4-dist` still ce018c0827c8dbd4e02ae1f368019e8d7c053634 (ls-remote read-back matches; already reported in the 12:19 ET entry: walkthrough 2 receipts, seed cannot bootstrap across file systems).
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → ce018c0827c8dbd4e02ae1f368019e8d7c053634. Worktree /workspace/perf-native is clean at that tip. Walk 3 still running (started 12:05:20 ET at /workspace/r4-walk; XDG_CACHE_HOME=/home/box/r4-walk-cache, TMPDIR=/home/box/r4-walk-cache/tmp). /workspace/perf-tmp/r4/walk3.log (mtime 12:05, 9 lines) last lines: native build exit 0 at 12:05:47; `bin/vs dist static docs/release/hello.vs -o hello` started 12:05:47 (`vs: the front's sources changed; rebuilding it with /workspace/r4-walk/src/vs/main/front.wasm`); no exit line yet. Firsthand this run: pid 2759332 `vs dist static` still running (17 min) and pid 2897457 vs-aot --build …/valuescript-core+rx+lib.wasm with cc of core module objects under that cache, which walk 2 never reached (the TMPDIR-on-cache-disk workaround is past walk 2's `cannot write …/vs-tools/attach-sourcemap-….wasm`; the front rebuild is not finished). STATUS.txt / BRIEF-FIELDS.txt still 10:54–10:58 ET and still name release/r4-dist @ 0345be93d3 (stale). No new Coordinator reply this run (9:19 AM ET RELEASE R4 already acknowledged 09:37 ET and again 10:54 ET). G0.1: no formal change this run — already reported 10:38 ET (pipeline.log `m818 exit=0` / `PIPELINE-DONE` 10:27:21 EST; m818.log `M818 rows: n26-default=0 n24-flags=0 n26-off=0`); g01-formal/results/ still absent; results-session-{1,2,3} empty; pid 270733 not running, untouched. Disk: /workspace 11G free (92%). load1 173.65.
+Next: fresh-checkout walkthrough (from STATUS.txt) — wait for walk 3 to finish, then the freshness check and records
+Blocked: none
