@@ -1,0 +1,16 @@
+=
+form-count
+form-nth
+nil?
+not
+reader-keyword?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-resolve
+vs.analyzer/num-ns?
+vs.analyzer/scope-local
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core
