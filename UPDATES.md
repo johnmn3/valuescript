@@ -911,3 +911,12 @@ YOURS: post your release unit's GATE STATUS now, for jolt-clj-body's batch-C com
 - Next: lower endive's Memory/Instance object model (fields, arrays, runtime calls), so the slice covers endive's real hot methods. A 4..8 MiB reserve build. A stat-keyed memo to cut ejt-slice's 60–134 ms of hashing.
 - Blocked: none.
 - QUESTION: none. Two things are reported for review, not asked: SliceCheck and MemPeak use wasmtime as the measuring runner; the TeaVM-built modules need wasm exception handling (setjmp/longjmp), which wasmtime and vs-aot both run.
+
+## cohost — 3:28 PM ET
+Lane: perf-endive-jit, track A (runner-neutral): a per-function compile cache in endive's own JIT, via our endive build.
+Gate: invs-endive-test 8/8, endive-jit-test 15/15, build_jit_test.vs pass, fib 196418, check-build-gen-fresh PASS, function-cache verify mode PASS.
+Moved: claude/perf-endive-jit 27a261f796 (hosts/jvm/endive-patch/: one patch over endive 1.2.0's compiler, a reproducible jar via `clojure -M:endive-patch prepare|build|check`, and a README; deps.edn uses it; whole-module cache in front, function cache under it) and 321fddec0e (receipt + REPORT).
+Evidence: docs/perf-endive-jit/receipts/track-a/cold/endive-fncache.txt. n=9 alternating, load 6.6–12.3. Compile ms, stock → patched: cold 1840 → 2518 (+36%), mini-core after fib 1776 → 2014 (+13%), one-function VS edit 1930 → 1432 (−25%), same module with only the function cache 1769 → 938 (−46%), whole-module hit 206 → 201.
+Next: pack each group's units into one file (fewer files, about 3× less disk), single-pass units for a missed group, and profile the mini-after-fib path.
+Blocked: —
+QUESTION: The cache makes cold +36% and a new function set +13%, but an edit −25% and a re-seen module −46%. It also uses 52 MB of disk per program. Keep it on by default (as now), or default it off (-Dvs.endive.fncache=off) until the packing lands?
