@@ -257,6 +257,22 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.link-latency",
+    ns = "vs.toolchain.link-latency",
+    srcs = ["//:src/vs/toolchain/link_latency.vs"],
+    deps = [":vs.toolchain.session"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.manifest",
     ns = "vs.toolchain.manifest",
     srcs = ["//:src/vs/toolchain/manifest.vs"],

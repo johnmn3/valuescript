@@ -414,6 +414,7 @@
         "//src/vs/toolchain:vs.toolchain.corpus" "8e873660cfeebfab6451b72f60869dd02206998fbf9d31dcf8fa37701b4873bd"
         "//src/vs/toolchain:vs.toolchain.facts" "73693b775a6671cfff93ec9c0b45c52c3a85ed7f8dd410f351e9bb0be07815c7"
         "//src/vs/toolchain:vs.toolchain.image" "f49bdda32dfb1b688af477608b7655df23a3f08f7b5c3efd24f964de8c74a652"
+        "//src/vs/toolchain:vs.toolchain.link-latency" "44056095609ffb5630892ca4c197934a64a88e8564fa55598613ce61632d78bf"
         "//src/vs/toolchain:vs.toolchain.manifest" "998167956585ed00adca4795cd128cb760a55fe13d2a06255e120ba8c9cb1a15"
         "//src/vs/toolchain:vs.toolchain.mintplan" "18b2e4fc4993e79ac364c382210f1f43effec7389d0bb55454ac5da474cda8a8"
         "//src/vs/toolchain:vs.toolchain.records" "e26bb5ec7e1693aac82e99ca2a178c43d8efa50c0c8d040d2bb7a9d9befc6b3c"
