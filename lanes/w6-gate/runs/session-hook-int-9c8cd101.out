@@ -1,0 +1,2 @@
+  WALLED(run: form 482 throw #error {  :cause "build-gen: override names a target the generator cannot see: //:miniprobe"  :data {:type :build-gen/unknown-override, :label "//:minipro) vs/session_hook_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1

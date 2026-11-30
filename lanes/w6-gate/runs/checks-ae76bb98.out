@@ -1,0 +1,5 @@
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+check-key-table: PASS  generator = engine B 543/543
+check-caps-drift: GREEN /: 373 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (8 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+RECORDS-CHECK: definitions 18634 · stale 0 · doubled 0 · layout value 13057 collection 2077 none 1846 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 14903 (shown equivalent per file: 772121dabcafbc4d f7a16406d0478f27)

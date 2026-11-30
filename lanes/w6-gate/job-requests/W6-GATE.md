@@ -1,8 +1,8 @@
 # JOB REQUEST — addressed to Toby
 # Lane: WAVE 6 GATE (W6-A install+reload, live :lpy · W6-B host dispatch of a TeaVM action · W6-C in-guest actions) — seat eve-release
-# Job id: W6-GATE (coordinator 2026-11-29 11:02 PM ET; W6-B content merged 11:30 PM ET; W4-B merged 11:59 PM ET)
-# STATUS: FILED 2026-11-30 12:29 AM ET (supersedes the 2026-11-29 11:59 PM ET filing at 54be38a9). A receipt request; run it the
-# moment Wave 4 lands. The lane does not wait on it.
+# Job id: W6-GATE (coordinator 2026-11-29 11:02 PM ET; W6-B content 11:30 PM; W4-B 11:59 PM; ONE check-world! on landed Wave 4, 2026-11-30 12:32 AM ET; real-BEP producer pass 1:29 AM; W6 enforcer 1:43 AM)
+# STATUS: FILED 2026-11-30 2:45 AM ET (supersedes the 12:29 AM ET filing at bcf45355). Wave 4 has LANDED (integration 9c8cd10153); run it now.
+# The lane does not wait on it.
 # Format: toby/bazel-plan docs/bazel-plan/JOB-QUEUE.md (modelled on lanes/teavm-rule/job-requests/W4A-1.md).
 # One heavy leg (five parts, one shell). Run on J (not hatch, not the box). Never write under /home/john/j or any
 # protected J path (docker, rescued, atom.broker, tatwd-*, collation-*, job-agent-runs, j-queue, /home/john/.local,
@@ -27,7 +27,7 @@ set -uo pipefail          # not -e: every part runs and reports; PASS is read fr
 VA=${VA:-$HOME/workspace/bazel-vs-impl/lanes/venue-bazel/w6-gate}
 case "$VA" in /home/john/j|/home/john/j/*) echo "VA-REFUSED $VA (protected J path)"; exit 3 ;; esac
 mkdir -p "$VA" && cd "$VA"
-SHA=05d8214eca24d4455c263a66d0bf69161b394170        # johnmn3/valuescript claude/bazel-w6-gate (code tip: W6 + W4-A + W4-B + toolchain/w6-gate.vs)
+SHA=6e7fb3cc0bf01a5269fabcecd66d4950d38f409d        # johnmn3/valuescript claude/bazel-w6-gate (code tip: landed Wave 4 9c8cd101 + w6-prep 92521fff (real-BEP fixes) + W6-B e3f90505 + W6 enforcer 763c8892; ONE check-world!)
 FORK_SHA=0068983caef63043ecf2267944e05a2c00773754   # johnmn3/atom.broker lane-m/teavm-c1-j6-transferto (TeaVM runtime, as W4A-1)
 echo "TOOLS bazel=$(bazel --version 2>/dev/null | head -1) java=$(java -version 2>&1 | head -1) wasmtime=$(wasmtime --version)"
 echo "LOAD-START $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
@@ -37,12 +37,18 @@ git -C gate checkout -q "$SHA" && test "$(git -C gate rev-parse HEAD)" = "$SHA" 
 G=$VA/gate; cd "$G"; export VS_ENGINE=wasmtime VS_TEST_TIMEOUT=600; E=lanes/w6-gate/venue; mkdir -p "$E"
 X=bazel/rules_vs/examples/miniature/expected
 
-# --- 0. battery (receipt of the §5 box baseline) + freshness, key table, records ---
+# --- 0. battery (receipt of the §5 box baseline) + freshness, key table, caps drift, build-proof, build-lock, records ---
 S=$(date +%s)
-bin/vs test -v -j 4 '(lpy_prove|lpy_determinism|build_tags_py|w6b_teavm_rehearsal|build_tags_java|w6_lpy_rehearsal|w6_convergence|build_install|link_latency|build_dispatch|host_dispatch|cap|host_carriers|host_roots|host_bridge|host_feed|build_engine|repl_build|session_hook|build_gen|build_keys|build_cas|build_model|build_proof|build_starlark|build_starlark_fresh|bazel_parse_check|wave2_gate)_test' 2>&1 | tee "$E/battery.log"
+bin/vs test -v -j 4 '(build_drift|build_jank|build_tags_go|build_twice|conformance|caps_ctor_gate|glj_grant|host_carrier_error_shape|host_check_world|host_error_shape|host_lower_carriers|host_lower|lpy_grant|lpy_narrow|lpy_w6_enforcer|rules_vs_w4c_static|lpy_prove|lpy_determinism|build_tags_py|w6b_teavm_rehearsal|build_tags_java|w6_lpy_rehearsal|w6_convergence|build_install|link_latency|build_dispatch|host_dispatch|cap|host_carriers|host_roots|host_bridge|host_feed|build_engine|repl_build|session_hook|build_gen|build_keys|build_cas|build_model|build_proof|build_starlark|build_starlark_fresh|bazel_parse_check|wave2_gate)_test' 2>&1 | tee "$E/battery.log"
 echo "BATTERY-WALL-SEC $(( $(date +%s)-S ))"
 bin/vs run toolchain/check-build-gen-fresh.vs 2>&1 | tail -2 | tee "$E/fresh.log"
 bin/vs run toolchain/check-key-table.vs 2>&1 | tail -1 | tee "$E/keys.log"
+bin/vs run toolchain/check-caps-drift.vs / 2>&1 | tail -1 | tee "$E/caps-drift.log"         # guest root '/' = the gate tree (bin/vs preopens the cwd at /)
+bin/vs run toolchain/check-caps-drift.vs --root /test-fixtures/build/mini 2>&1 | tail -1 | tee "$E/caps-drift-mini.log"   # the miniature's 8 legs incl. //:mini_paths :lpy (enforced)
+bin/vs run toolchain/build-proof.vs --tree / /build/proof.edn 2>&1 | tail -1 | tee "$E/build-proof.log"; git status --short build/proof.edn | tee -a "$E/build-proof.log"   # empty status = regenerates identical
+bin/vs run toolchain/build-lock.vs verify /test-fixtures/build/mini 2>&1 | tail -1 | tee "$E/build-lock.log"
+bin/vs run toolchain/check-build-lock.vs / 2>&1 | tail -3 | tee "$E/check-build-lock.log"
+bin/vs run toolchain/check-build-lock.vs /test-fixtures/build/mini 2>&1 | tail -2 | tee -a "$E/check-build-lock.log"
 bin/vs compile toolchain/records.vs -o "$VA/records.wasm" >/dev/null 2>&1
 wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ "$VA/records.wasm" check records 2>&1 | tail -1 | tee "$E/records.log"
 
@@ -51,6 +57,7 @@ bin/vs run toolchain/w6-gate.vs w6c 2>&1 | tee "$E/w6c.log"
 
 # --- W6-A (1): the miniature's :lpy unit admitted, installed, reloaded under the official 5-name grant, :wait-crossing (DP-3) ---
 bin/vs test -v w6_lpy_rehearsal_test 2>&1 | tee "$E/w6a-rehearsal.log"
+bin/vs test -v lpy_w6_enforcer_test 2>&1 | tee "$E/w6a-enforcer.log"   # jolt-clj-body 763c8892: //:mini_paths :lpy :grant :enforced true (W6 check-world! + narrowed python.wasm aa68165b)
 
 # --- W6-B (1): teavm-driver's rehearsal — TeaVM action 4 direct vs through vs.build-dispatch in-guest; out-of-grant refusals ---
 bin/vs test -v w6b_teavm_rehearsal_test 2>&1 | tee "$E/w6b-rehearsal.log"
@@ -97,30 +104,55 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
 
 ## 2. Staged from
 
-- johnmn3/valuescript `claude/bazel-w6-gate` @ **05d8214eca24d4455c263a66d0bf69161b394170**, the code tip.
-  - Verified 2026-11-30 12:07 AM ET: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6-gate` returned `05d8214eca24d4455c263a66d0bf69161b394170`.
-  - The tip carrying this filing is one docs-only commit above it (named in the mailbox); either one runs the same code.
-- Chain, on top of b4c136eb (w6-prep dcfde2f2 + lpy rehearsal c7ba013a + the w6b lane note):
-  - **56907f43:** adds `toolchain/w6-gate.vs`.
-  - **2c46c009:** merges claude/bazel-w6b-teavm-rehearsal @ 2956c860879914614eff5387e3dca4c475eb50ec, the W6-B content. That brings in W4-A, claude/bazel-w4-teavm-b @ 1128747c215f92268707944b41f88ca2e87f2bfe.
-  - **54be38a9:** the previous filing.
-  - **1b2b329d81d75cc81faaa516ab2f7cc15e73ba8b:** merges claude/bazel-w4-basilisp @ **733f486577bcc624483bd38e9ecdbd9eafcb5fda** (W4-B: `basilisp_library`, `//:mini_paths`).
-    - Integration claude/zealous-lamport-t99phl @ ae99ee3df7abb990b1cdf1fd6916c63868a435cf did not carry W4-B at 11:59 PM ET, so I merged the branch directly.
-    - Conflicts were add/add only, in the lanes/sister-runtimes docs and stubs. I took W4-B's side: its W3-D pin 6d298591c7 is newer than the W4-A side's.
-    - The generated files were regenerated by their generators (534 targets).
-  - **05d8214e:** two things.
-    - `w6-gate.vs w6a <bep>`, the W6-A live check.
-    - `vs.build-dispatch` now reads Bazel's real BEP shape. The id's `actionCompleted.primaryOutput` string is read first, the payload's File `{name uri}` second, and the label comes from the id when the payload has none (build_event_stream.proto ActionExecuted field 6, ActionCompletedId). Before this, an actual Bazel stream would have recorded a File map as the installed output, and the `installed` check would have FAILed on J.
-    - New fixtures `bazel8-{teavm,lpy}-miss.jsonl` and two new dispatch tests.
+- johnmn3/valuescript `claude/bazel-w6-gate` @ **6e7fb3cc0bf01a5269fabcecd66d4950d38f409d**, the code tip.
+  - Verified 2026-11-30 1:50 AM ET: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6-gate` returned `6e7fb3cc0bf01a5269fabcecd66d4950d38f409d`.
+  - It contains integration claude/zealous-lamport-t99phl @ 9c8cd101530a7775335d9b72e726eb58833d9148 (Wave 4 landed), the re-filed prep pin claude/bazel-w6-prep @ **92521fffab2ea8bfee365e341eea0d97dd36897a**, and jolt-clj-body's W6 enforcer bazel-grok/jolt-clj-body-w6-enforcer @ 763c8892fb03c6f5037ab41a86df1f5e3162a05f.
+  - The tip carrying this filing is one docs/logs-only commit above it (named in the mailbox); either one runs the same code.
+- **Toby's 1:24 AM ET W6-B venue FAIL (two real-BEP defects), fixed at the producer on w6-prep 92521fff:**
+  - `vs.build-dispatch/bazel-command` now passes `--build_event_publish_all_actions=true` (successful actions are otherwise absent from the BEP).
+  - `outputs-of` goes through the new public `output-path`: a File `{"uri" "file://…"}` (ActionExecuted.primary_output, field 6; real streams carry uri only) becomes a path string; the action label falls back to `actionCompleted.label`.
+  - Tests with REAL-BEP-shape fixtures `test/vs/fixtures/bep/real-{teavm,lpy}-miss.jsonl` (uri-only Files, namedSetOfFiles, importantOutput): `bazel-command-publishes-all-actions`, `output-path-normalizes-file-uris`, `dispatch-plan-real-bep-teavm`, `dispatch-plan-real-bep-lpy`. The old fixture tests are kept; the gate's two bazel8 BEP-shape tests now expect the normalized uri path (`/ob/execroot/_main/bazel-out/…`). build_dispatch 129/0 on the gate tree.
+  - Consequence for §5: the `installed` lines now print absolute execroot paths; PASS still matches on the `…classes.wasm` / `…mini_paths.lpy.leg` suffix.
+- **W6 enforcer (jolt-clj-body, coordinator 1:43 AM ET).** 763c8892fb is cut from 9c8cd10153 and merges w6-prep c7a125b1. It sets `//:mini_paths :lpy :grant :enforced true`, naming `vs.host/check-world! [required grant served-ops]` beside W4-B's narrowed python.wasm aa68165b, and adds `lpy_w6_enforcer_test` (15/0).
+  - It relies on the check-world! signature as of c7a125b1. The gate's host.vs is still exactly that (prep 92521fff touched only build_dispatch), so its callers and its test pass unchanged; nothing was weakened.
+  - 1brc's lpy rehearsal c7ba013a is in the tree (via b4c136eb), so the real :lpy spawn path runs end to end (w6_lpy_rehearsal 39/0).
+  - Its tip e67dfc0fab adds only receipts and is not merged. Its `build-proof --package test-fixtures/build/mini` line (PACKAGED 8/8) needs the built miniature modules under the gitignored `test-fixtures/build/mini/out/`, which no fresh clone has; it is therefore not a gate row. On a fresh tree it stops at `build-proof: FAIL cannot read module out/w4c/jank_src_hello.wasm`. The committed caps.proof.edn, `build-lock verify`, `check-build-lock` and `check-caps-drift --root` rows cover the enforcer's recorded proof.
+- **ONE `vs.host/check-world!`.** Coordinator 12:32 AM ET; jolt-clj-body DEFECT 2026-11-29 11:30 PM ET.
+  - The clash: W6's 2d54f7e0 had changed `check-world!` to `(required served-ops)`, while compiled-hosts aeaa075888 (Wave 4) takes `(required grant served-ops)`.
+  - Reconciled at the producer on `claude/bazel-w6-prep`. Wave 4's explicit-grant API is canonical: `(check-world! required)`, `(required grant)`, `(required grant served-ops)`.
+  - W6's `grant-ops`, `announce` and `launch-env` (VS_HOST_OPS derived from the grant) are kept.
+  - The no-grant announcement check is now a separately named helper, `check-announced!`, not a second arity.
+  - `startup!` routes Roots to `check-world!` and no Roots to `check-announced!`.
+  - `w6_convergence_test` calls the one API. Its 32 assertions are kept, and 7 new `startup!` assertions make 39.
+  - glj_grant (31/0) and host_check_world (22/0) run unchanged.
+- Chain:
+  - claude/bazel-w6-prep:
+    - **82652ccf** merges claude/bazel-w4-drift-tree @ df6ca1c974. That brings landing-preview 171dac67b1 and aeaa075888, plus the host.vs reconciliation.
+    - **6c4e0927** merges claude/bazel-w4-runtime-grant @ e6f331f33e. Regenerated: build-gen 542, build-starlark 55, build-proof --tree 377 · 0 unknown.
+    - **c7a125b1** adds the key-suite runs.
+    - **2893454ed131243a323ab94dfbdb193f3998e975** merges integration 9c8cd10153. Relative to c7a125b1 it adds only two landing-preview docs, and the generated files regenerate identical.
+    - **92521fffab2ea8bfee365e341eea0d97dd36897a**: the two real-BEP fixes plus the real-BEP-shape fixtures and 4 tests (build_dispatch 119/0 on prep); regenerated 542 targets, gen-fresh PASS.
+  - claude/bazel-w6-gate:
+    - bcf45355, the previous filing, then **ae76bb98** merges w6-prep c7a125b1 (`w6-gate.vs` startup-check-world calls `check-announced!`).
+    - **46d5a9f7** merges w6-prep 2893454e. 543 targets, stamp db19cf0c.
+    - **3678c898** folds teavm-driver's claude/bazel-w6b-teavm-rehearsal @ e3f9050511c584d1d592d524d2c334211ea94b48 (PREP-STATUS result and run logs). It is docs/logs only, so the code tree equals 46d5a9f7 and the box baseline in §5 applies; freshness was re-run on 3678c898 and PASSes both halves.
+    - **5386e832** merges w6-prep 92521fff (takes prep's outputs-of; the bazel8 tests expect the uri path). 543 targets, gen-fresh PASS, build_dispatch 129/0.
+    - **6e7fb3cc** merges jolt-clj-body's W6 enforcer 763c8892fb (caps.modules/caps.proof for //:mini_paths, lpy_w6_enforcer_test). Regenerated: 543 targets, gen-fresh PASS; build-proof --tree identical.
+  - Earlier on the gate:
+    - b4c136eb: w6-prep dcfde2f2, the lpy rehearsal c7ba013a and the w6b lane note.
+    - 2c46c009: W6-B content 2956c860879914614eff5387e3dca4c475eb50ec.
+    - 1b2b329d: W4-B claude/bazel-w4-basilisp @ 733f486577bcc624483bd38e9ecdbd9eafcb5fda.
+    - 05d8214e: `w6-gate.vs w6a`, plus the Bazel 8 BEP shape in vs.build-dispatch.
+- claude/bazel-cap-p1 is at 3f87217af51e07c49065b290b430b9ba38c7e4fa, ls-remote 1:50 AM ET. That is no new pin since the DEFECT; it is already contained via integration and carries aeaa0758's signature.
 - johnmn3/atom.broker `lane-m/teavm-c1-j6-transferto` @ 0068983caef63043ecf2267944e05a2c00773754. Needed only if the W4A-1 runtime dir is absent on J.
 
-The previous filing's "entry to add" (W6-A's host-Bazel `:lpy` rebuild) is now W6-A (2) above. No entries remain to add.
+No entries remain to add.
 
 ## 3. Needs
 
 - Venue J, not hatch. 4 cores, 8 GB.
 - Time:
-  - battery: about 20–30 min at -j 4 (box: 925 s at -j 2, run without bigjob.lock because teavm-driver held it);
+  - battery (44 files): about 30–40 min at -j 4 (box: 1886 s at -j 2, run without bigjob.lock because teavm-driver held it);
   - W6-A (2): seconds once LPY_PREFIX exists (W4-B-1 WALL-SEC 14);
   - W6-B (2): about 5–10 min fresh (the @vs tree glob hashes once per output base);
   - total: about 35–50 min.
@@ -131,24 +163,31 @@ The previous filing's "entry to add" (W6-A's host-Bazel `:lpy` rebuild) is now W
 ## 4. Outputs
 
 - The log `$VA/w6-gate.log`.
-- Under `$VA/gate/lanes/w6-gate/venue/`: battery.log, fresh.log, keys.log, records.log, w6c.log, w6a-rehearsal.log, w6b-rehearsal.log, w6b-direct.log, bep-w6a.json, w6a-bazel.log, w6a-sha256.txt, w6a.log, bep-w6b.json, w6b-bazel.log, w6b-sha256.txt, w6b.log.
+- Under `$VA/gate/lanes/w6-gate/venue/`: battery.log, fresh.log, keys.log, caps-drift.log, caps-drift-mini.log, build-proof.log, build-lock.log, check-build-lock.log, records.log, w6c.log, w6a-rehearsal.log, w6a-enforcer.log, w6b-rehearsal.log, w6b-direct.log, bep-w6a.json, w6a-bazel.log, w6a-sha256.txt, w6a.log, bep-w6b.json, w6b-bazel.log, w6b-sha256.txt, w6b.log.
 - Return them through Toby. If pushed, push only to `claude/bazel-w6-gate`, fast-forward, never force.
 
 ## 5. PASS (what counts) and the box baseline
 
 The gate PASSes on J iff every row's PASS column holds.
 
-| Part | PASS iff | Box baseline (2026-11-30, tree 05d8214e) |
+| Part | PASS iff | Box baseline (2026-11-30, code tree 6e7fb3cc) |
 |---|---|---|
-| battery | `VS-TEST: files=28 pass=28 fail=0 walled=0` | `VS-TEST: files=28 pass=28 fail=0 walled=0`, 1978 passed / 0 failed, 925 s at -j 2 (runs/battery-05d8214e.out) |
-| fresh | both `check-build-gen-fresh: PASS` lines | PASS · PASS |
-| keys | `check-key-table: PASS  generator = engine B 534/534` | 534/534 PASS |
-| records | `RECORDS-CHECK: definitions 18634 · stale 0 · doubled 0` | 18634 · stale 0 · doubled 0 |
-| W6-C | `W6-C GATE PASS`, all 5 lines PASS: in-guest-under-grant, grant-refusal-verbatim, host-fallback, instance-start-world-check, startup-check-world | W6-C GATE PASS, 5/5, rc 0 (runs/w6c-05d8214e.out) |
-| W6-A (1) | `PASS    vs/w6_lpy_rehearsal_test.vs  (39 passed, 0 failed)` | 39 passed, 0 failed |
-| W6-A (2) | `W6A-BAZEL-EXIT 0`; `W6-A GATE PASS` with all 4 lines PASS: dispatched-via-host (`//:mini_paths`, tier 3, built), bep-notifications, installed (`…mini_paths.lpyjar/lpy/mini_paths.lpy.leg`), dependent-reload-pending (`[:app]`, `:wait-crossing`) | box cannot run Bazel: W6-A GATE PASS 4/4, rc 0, over the Bazel 8-shaped fixture test/vs/fixtures/bep/bazel8-lpy-miss.jsonl (runs/w6a-fixture-05d8214e.out); a TeaVM BEP fed to w6a FAILs (negative control) |
-| W6-B (1) | `PASS    vs/w6b_teavm_rehearsal_test.vs  (29 passed, 0 failed)`; `DIRECT-EQUAL shim`, `DIRECT-EQUAL caps` | 29 passed, 0 failed; DIRECT-EQUAL shim + caps (runs/w6b-direct-2c46c009.out; the action is unchanged since) |
-| W6-B (2) | `W6B-BAZEL-EXIT 0`; `BAZEL-EQUAL shim`, `BAZEL-EQUAL caps`; `W6-B GATE PASS` with all 4 lines PASS: dispatched-via-host, bep-notifications, installed (`…classes.wasm`), dependent-reload-pending | box cannot run Bazel: W6-B GATE PASS 4/4, rc 0, over bazel8-teavm-miss.jsonl and cache-miss.jsonl (runs/w6b-fixture-05d8214e.out) |
+| battery | `VS-TEST: files=44 pass=44 fail=0 walled=0`, including glj_grant 31/0, host_check_world 22/0, w6_convergence 39/0 | `VS-TEST: files=44 pass=43 fail=0 walled=1`, 2705 passed / 0 failed; glj_grant 31/0, host_check_world 22/0, w6_convergence 39/0, build_dispatch 129/0, lpy_w6_enforcer 15/0; the one wall is session_hook (known, pre-existing on integration — see below) |
+| fresh | both `check-build-gen-fresh: PASS` lines | PASS ×2 |
+| keys | `check-key-table: PASS  generator = engine B 543/543` | `check-key-table: PASS  generator = engine B 543/543` |
+| caps drift | `check-caps-drift: GREEN /: 373 wasm artifacts, all with a proven set on file …` | GREEN /: 373 wasm artifacts · 2 caps roots, 9 legs (8 manifest-only), drift holds |
+| records | `RECORDS-CHECK: definitions 18634 · stale 0 · doubled 0` | definitions 18634 · stale 0 · doubled 0 |
+| caps drift (mini) | `check-caps-drift: GREEN /test-fixtures/build/mini: 8 legs …, drift holds, every proven set on file` | GREEN /test-fixtures/build/mini: 8 legs (8 manifest-only) |
+| build-proof | `build-proof: 377 artifacts · … · 0 unknown`, and `git status --short build/proof.edn` empty | 377 artifacts · 3906 imports · 0 unknown · 23 refused; regenerates identical |
+| build-lock | `build-lock: PASS /test-fixtures/build/mini/bazel.lock.edn`; `check-build-lock: GREEN /: 2 lockfiles verify`; `check-build-lock: GREEN /test-fixtures/build/mini: 1 lockfiles verify` | build-lock PASS; check-build-lock GREEN / (2 lockfiles) and GREEN mini (1) |
+| W6 enforcer | `PASS    vs/lpy_w6_enforcer_test.vs  (15 passed, 0 failed)` | 15/0 |
+| W6-C | `W6-C GATE PASS`, all 5 lines PASS: in-guest-under-grant, grant-refusal-verbatim, host-fallback, instance-start-world-check, startup-check-world | W6-C GATE PASS, 5/5 |
+| W6-A (1) | `PASS    vs/w6_lpy_rehearsal_test.vs  (39 passed, 0 failed)` | 39/0 |
+| W6-A (2) | `W6A-BAZEL-EXIT 0`; `W6-A GATE PASS` with all 4 lines PASS: dispatched-via-host (`//:mini_paths`, tier 3, built), bep-notifications, installed (`…mini_paths.lpyjar/lpy/mini_paths.lpy.leg`), dependent-reload-pending (`[:app]`, `:wait-crossing`) | (box: no Bazel) `w6-gate.vs w6a` over REAL-shape real-lpy-miss.jsonl and bazel8-lpy-miss.jsonl: GATE PASS 4/4 each (installed = absolute execroot `…mini_paths.lpy.leg`); over the TeaVM-only legacy cache-miss.jsonl it FAILs `installed`, as it must |
+| W6-B (1) | `PASS    vs/w6b_teavm_rehearsal_test.vs  (29 passed, 0 failed)`; `DIRECT-EQUAL shim`, `DIRECT-EQUAL caps` | 29/0; DIRECT-EQUAL shim, DIRECT-EQUAL caps |
+| W6-B (2) | `W6B-BAZEL-EXIT 0`; `BAZEL-EQUAL shim`, `BAZEL-EQUAL caps`; `W6-B GATE PASS` with all 4 lines PASS: dispatched-via-host, bep-notifications, installed (`…classes.wasm`), dependent-reload-pending | (box: no Bazel) `w6-gate.vs w6b` over real-teavm-miss.jsonl, bazel8-teavm-miss.jsonl and cache-miss.jsonl: GATE PASS 4/4 each |
+
+**Known, not ours: `session_hook_test` WALLS on the box** at this tip and, identically, on pristine integration 9c8cd101530a7775335d9b72e726eb58833d9148 (scratch worktree, 2026-11-30 ~2:40 AM ET): `build-gen: override names a target the generator cannot see: //:miniprobe` (`:build-gen/unknown-override`). Its `project-labels "/test-fixtures/build/mini"` runs build-gen over the miniature, whose bazel.vs.edn (Wave 4 landing, W4-C 062d336d/ff6c7ec1) overrides `//:miniprobe` (a `glojure_program` under go/cmd/miniprobe) that the vs generator does not see. It PASSed 32/0 on 05d8214e and earlier, before Wave 4 landed. Neither prep 92521fff nor the enforcer touches that file or session_hook. The battery row's criterion is unchanged (44/44); the coordinator rules on this wall. Repro: `cd <tree> && VS_ENGINE=wasmtime VS_TEST_TIMEOUT=600 bin/vs test -v session_hook_test`.
 
 - The grant-refusal line must carry the §3.6 text verbatim:
   `this action can't run in-guest: its tool needs wasi:sockets, session grant has none — dispatching to host Bazel`
@@ -162,9 +201,9 @@ The gate PASSes on J iff every row's PASS column holds.
 
 - STAGED / LOAD-START / LOAD-END:
 - VS-TEST line / BATTERY-WALL-SEC:
-- fresh ×2 / key table / RECORDS-CHECK:
+- fresh ×2 / key table / caps drift ×2 / build-proof / build-lock + check-build-lock ×2 / RECORDS-CHECK:
 - W6-C lines ×5 + GATE:
-- W6-A (1) PASS line:
+- W6-A (1) PASS line / W6 enforcer PASS line:
 - LPY_WASM_DIGEST / W6A-BAZEL-EXIT / WALL-SEC / W6A-UNIT / w6a-sha256.txt:
 - W6-A lines ×4 + GATE:
 - W6-B (1) PASS line / DIRECT-EQUAL ×2:
