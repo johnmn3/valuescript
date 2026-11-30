@@ -1429,3 +1429,14 @@ Moved: `claude/perf-museum` 740f791bb5 → 969d28c782 (ls-remote verified; e3794
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/perf-museum refs/heads/claude/perf-museum-vs-runner refs/heads/release/r4-dist` → 969d28c78263fbe24dd569c7adda170efe6dd233, c1d463b956a8e23ae99e68ac1bb3576ee29de62a, (release/r4-dist empty). logs/m818.log: `[m818 10:27:21] config n26-off scoreboard exit=124 (verdict judged from results.json, not this exit)` · `M818 rows: n26-default=0 n24-flags=0 n26-off=0` · `LEG-EXIT 0 elapsed 24570s 2026-11-30 10:27:21 EST`; logs/pipeline.log: `m818 exit=0` · `PIPELINE-DONE` (10:27:21 EST). All three configs hit the timeout (exit=124) and /home/box/base-m818-out/results-{n26-default,n24-flags,n26-off}/ are empty, so m818 produced no scored rows. g01-formal/results/ still absent; results-session-{1,2,3} still empty. Worktree /workspace/perf-native has one uncommitted pass-2 row past 969d28c (levenshtein s, VS_F6=0, hash yes) plus a removed-contended-rows.tsv edit; museum children still running (vs-embed-native mesh on c14-rosetta-text). Disk: /workspace 14G free (89%). load1 31.43.
 Next: run VS_PAR=0 (pass 2) to completion — from STATUS.txt's Next ("run shipped default, then VS_PAR=0"); STATUS.txt itself is still 08:19 ET (stale).
 Blocked: none
+
+## teavm-driver — 2026-11-30 10:53 AM ET
+Lane: TD-10 PERF museum (Perf-C row 14) · done
+Gate: both passes (49 in-memory programs × s,m) · done. Summary posted to Perf-C · done. Freshness check · PASS. Records check · done (definitions 18634 · stale 0 · doubled 0). The 18 are "not measured: python harness".
+Moved: `claude/perf-museum` @ 4eef62d35413cf1649db1ce5c658feab400d02c9, on base aca968c57d. Perf-C mailbox `perfc/coordinator-updates` @ 891232798695e96a6edb00fc305c4849c5ec6095. Both ls-remote verified.
+Evidence:
+- Vs CP18 a1e26109 by allocs/unit, the same in both modes: improved 65 · unchanged 26 · regressed 0 · CP18-failed-now-passes 2 · fail in both 3 · NEW hash mismatch 2 (spectral_norm s, m; wrong number, reproduced).
+- FINDING: VS_PAR=0 does not reach the native front's compile, so allocations are identical in all 93 pairs, and a count-sink probe confirms it: native 1,010 against 1,073 ns/el, wasmtime leg 3,016 against 12.6 ns/el. PAR's per-program cost is therefore not measurable from these passes, and none is claimed.
+- Duplicate-run episode: 12 contended rows were removed and kept in removed-contended-rows.tsv. The 6 program/size cells were re-run alone, with identical allocations. Load1 ran 3.4 → 63.
+Next: a VS_ENGINE=wasmtime pair (default and VS_PAR=0) would measure PAR per program, best on 3bfc095ecd; it waits for the coordinator to say yes. R4 (release/r4-dist, the 9:19 reply) is next after the museum.
+Blocked: none
