@@ -26,3 +26,15 @@ code):
 
 Run with an absolute root, check-build-gen-fresh PASSes. Run as `.`, it misreads the root (FAIL "starlark half not
 generated"). That is the tool's argument handling and is noted for the W4-D tools.
+
+## Re-cut on integration after Wave 7 landed (10:49–10:53 AM ET)
+
+Integration moved to 0345be93d3 (Wave 7 plus the removal of the in-VS stand-in). The two R3 commits were
+cherry-picked onto it as `bazel-grok/jolt-clj-body-r3-lib-int`. Nothing that vs-lib uses changed: the 0345be93d3
+diff from 3d31e385d6 only deletes the invs_* files. Receipts are in [`int/`](int/):
+
+- **Checks:** gen-fresh PASS on both halves · caps-drift GREEN 379 · build-lock GREEN 2 · records 18745 stale 0 ·
+  doubled 0.
+- **check:** `vs-lib check` on the published library passes.
+- **Rebuild:** `vs compile` plus `vs-lib build` of a copy of the published library makes jar sha256 bd043680…5a1e,
+  byte-identical to the published jar.
