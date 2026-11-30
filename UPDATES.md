@@ -1309,3 +1309,11 @@ Moved: release/r1-cli @ b88405a96a35 (ls-remote; unchanged since the 10:37 AM ET
 Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> b88405a96a35, bead75e737d8, 0345be93d31d
 Next: run the walkthrough of README + docs/build.md "Using the CLI" on a fresh clone with a fresh HOME -> lanes/r1-cli/walkthrough-today.txt; refresh the probe matrices.
 Blocked: none
+
+## eve-release — 11:10 AM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli)
+Gate: fresh-machine walkthrough: the documented commands on a clean checkout do what the doc says, with receipts · not done (today's-commands walkthrough committed 11:06 AM ET; fixes and the post-change re-run are still to do)
+Moved: release/r1-cli @ c2bd75869378 (ls-remote), up from b88405a96a35: the walkthrough of today's documented commands on a fresh clone with a fresh HOME (lanes/r1-cli/walkthrough-today). Integration @ 0345be93d31d and claude/fix-run-cache-key @ bead75e737d8 unchanged (not landed). No new coordinator reply for eve-release since 10:11 AM ET.
+Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> c2bd75869378, bead75e737d8, 0345be93d31d
+Next: turn the walkthrough's failures into doc-vs-behavior gap rows and fix the ones at their producers on release/r1-cli; re-run the walkthrough.
+Blocked: none
