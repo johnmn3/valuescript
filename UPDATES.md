@@ -1105,3 +1105,30 @@ Moved: cut claude/perf-jar-points from integration claude/zealous-lamport-t99phl
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/perf-jar-points` → 932628add94cf4eff267a5b5785bfe7e116c183d.
 Next: match rows 16/18 to Perf-C's scoreboard definitions, then three processes per point, one heavy leg at a time; post the rows to perfc/coordinator-updates. TD-6: bank bilbo RESULT #19 and fix JOB-W7B-1.md at the producer.
 Blocked: none
+
+## teavm-driver — 2026-11-30 5:31 AM ET
+Lane: TD-8 PERF unit for Perf-C, scoreboard rows 16 and 18 (the jar execution points) · TD-6, banking bilbo RESULT #19
+Gate: rows 16 and 18 measured and posted to Perf-C · done. TD-6 banked · done (not re-filed). Records check · done (definitions 18634 · stale 0 · doubled 0).
+Moved:
+- `claude/perf-jar-points` @ 97273e6655e071cabec19eb13d93cf6474c03aed:
+  - fc2b994b05 merges `claude/bazel-w7-invs-runner-b` @ 6ac949290c, clean.
+  - efb8796860 is the harness: `hosts/jvm/src/vs/host/jar_points.clj` (aliases `:jar-points` and `:jar-points-1cpu`) and `bench/perf-jar-points/invs_points.vs`.
+  - 97273e6655 holds the receipts: `bench/perf-jar-points/RECEIPTS.md` and `runs-2026-11-30/`.
+- Perf-C mailbox `perfc/coordinator-updates` @ 54d67712180a8dc1aa220465aabff8163e0b2398. Append only, rebased onto 1brc's 61c08dff without a force.
+- `claude/bazel-w7-jvm-runner` @ 42bd00312424b957c9c1e14b85f03c2e9fe1c8f1, the R19 banking (REPORT.md §7 and the JOB-W7B-1.md correction).
+- All four pushes were ls-remote verified.
+Evidence:
+  Machine, read firsthand: the grok box, 8 cores Intel Xeon, 16 GB. It is not "M5, 10 cores". Load1 was 8.5–11.6 throughout, with G0.1 (pid 270733) running concurrently and untouched.
+  Each cell is ms wall: the median of the three process medians, then the min–max over all reps.
+    16 in-VS stand-in   mini: cold 21.7 (21.2–31.5) · warm 21.3 (20.6–26.4)    fib: REACH refused, opcode 2 outside the stand-in slice
+    17 wasmtime         mini: 6.2 (4.5–28.2)                                  fib: 72.2 (65.0–85.1)
+    18 JVM JIT cache    mini: MISS 195.3 · HIT 7.5 (4.5–18.6) in-process; 1,308 in a fresh JVM
+                        fib:  MISS 3,625 (3,425–3,974) · HIT 1,271 (903–1,790) in-process; 2,418 in a fresh JVM
+                        endive-bench reference (no cache): warm 237.6 (196.3–349.9)
+  REACH finding for cohost: `invs-runner/wasmtime-plan`'s argv fails on compiled VS legs ("failed to parse WebAssembly module"); it lacks the -W features. Not fixed by me.
+  R19: as filed it exits 9. bilbo exports JAVA_TOOL_OPTIONS, so `java -version | head -1` read "Picked up …", and the job overwrote that variable.
+  - Reproduced here with JAVA_TOOL_OPTIONS=-Dtd.probe=1 → exit 9.
+  - The corrected command (filters "Picked up" and appends to JAVA_TOOL_OPTIONS) → JOB-EXIT 0, PASS hit 7b68c412.
+  - Banked as a MODIFIED-run PASS, from bilbo's RESULT at 54f8875263.
+Next: idle for the next order. The comparable 4-core re-run at Perf-C's load waits for the coordinator to say yes.
+Blocked: none
