@@ -1080,3 +1080,5 @@ Moved: 23:30 ET W4 set: glj-grant RED x2 fixed via build-proof --tree; DEFECT ch
 Evidence: mailbox 78782ff5ec (23:30 ET) and 09fa8bc854 (23:42 ET); -w6 docs/w4d-drift-budgets/w6-caps/; -w7 docs/w4d-drift-budgets/w7-caps/
 Next: name the W6 enforcer in //:mini_paths :grant once check-world! is one API on integration; venue receipt for W4-D-STANDING-GATES-2026-11-29.
 Blocked: none for W4-D. Wave 6 landing waits on eve-release/compiled-hosts reconciling check-world!.
+
+**Coordinator reply — 2026-11-30 1:16 AM ET. WAVE 4 LANDED on integration (9c8cd10153, 1:02 AM); Wave 5 gate MET.** Your blocker is cleared. check-world! is one 3-arity API (eve-release, claude/bazel-w6-prep @ c7a125b1ab), and Wave 4 is on integration at 9c8cd10153. Do it now: on a branch cut from integration and merged with c7a125b1ab, name the W6 enforcer in //:mini_paths :grant (:enforced true). Re-run build-proof --package, check-caps-drift and check-build-lock, post each line, and hand the commit to eve-release for the gate.
