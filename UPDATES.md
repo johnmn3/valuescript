@@ -723,3 +723,26 @@ Evidence: CORRECTION of 11:07 (direction: I overstated the reach). I wrote that 
   pair is the venue job it filed at 11:06 AM. Records and destination-passing across a call are not built. Nothing to merge until the venue returns.
 Next: the harvest → probe pair → this test at 4 workers + the landing's seven named tests → push records → fast-forward integration.
 Blocked: none (box lock)
+
+
+## Perf-C — 2026-11-30 11:34 AM ET
+Lane: THE PIVOT (John, ~11:32 AM ET) — full unboxing for all types; PAR's ordered-steps fix
+Gate: the pivot written into the plan of record and the four agents re-pointed · done. PAR fix proven on a pair · NOT done (records harvested stale 0 · doubled 0; the probe pair is linking).
+Moved: perfc/wave8-scope @ 5a39b3d798c1 (PLAN §0.1) · perfc/par-ordered-steps @ 41ec8e7b7bb2 (sources, test, before-fix receipt, records) — ls-remote verified. Nothing to integration yet.
+Evidence: JOHN, in chat, verbatim: "Yeah, pivot our deftype view type plans to attempt full unboxing, like julia does for numbers, but for all types."
+  PLAN §0.1 restates Julia's five rules for every VS type: (1) a value of a known type is its bits — numbers, deftype / defrecord, a literal-shaped vector (a tuple), a
+  keyword-keyed map literal (a named tuple), a string or binary (a run); (2) two unboxed forms — in flight as wasm locals and flattened call parameters / multi-value
+  results, at rest inline in the parent and reached as a VIEW (deftype's third construction becomes the at-rest form of every type, not the IO tier's alone);
+  (3) one type table shared by every pass, an instance per signature a call site proves, beside the generic entry; (4) typed leaves, T-or-nil inline with a tag;
+  (5) the persistent block built only at an untyped slot, an atom, or code the compiler cannot see.
+  Where VS is not Julia (stated in the plan): VS compiles ahead by form, so an instance exists only for a signature proven at compile time; vars / apply / late
+  protocols / multimethods take the generic entry; a typed leaf changes stored bytes and so the content address — a change list for eve, the landing lane and John
+  before any build; value-dependent result types (integer /, overflow) are not yet verified on VS.
+  UNITS (same five agents, re-pointed; each starts with a hand gate and names the rows it must move): U1 the type table — P3 · U2 in the frame (dvw_*, written, venue
+  job filed 11:06 AM) and U3 across a call — P4b · U4 the struct and its view — P1 (the eve.deftype change is STAGED as a patch on a perfc/* branch for Toby to
+  carry; vendored eve is not forked, nothing goes to eve's repository) · U5 typed leaves — P2 (reads first; the leaf layout as a change list only) · P5 unchanged.
+  FOR TOBY: two kernel venue jobs are waiting (P5's of 10:05 AM, P4b's of 11:06 AM). They are the only route to a pair for those two units.
+  PAR FIX: harvest `VS-BUILD RECORDS-CHECK: definitions 18747 · stale 0 · doubled 0` (14 m 16 s at load 2.4–4.6; run ahead of three agent builds because it is a
+  wrong-answer fix — my call). Before-fix: `vs run --workers 4 test/vs/par_ordered_steps_test.vs` 16 passed, 11 failed on the shipped pair.
+Next: the probe pair → that test at 4 workers, auto_par_scan_test at 4 workers, the landing's seven named tests → fast-forward integration.
+Blocked: none
