@@ -6,11 +6,14 @@
      vs dist dynamic <app.vs|app.wasm> -o <out>      the same, dynamically linked, the REPL compiled in (vs compile
                                                      --repl): VS_REPL_ATTACH=1 <out> opens it after the program's
                                                      forms; eval, load-string, load-file at run time
-     vs dist jvm     <app.vs|app.wasm> -o <out.jar>  a vs_wasm_jar: META-INF/vs/caps.edn (the capabilities the
-                                                     module's imports prove, vs.toolchain.build-proof) and the
-                                                     module as its `vs` leg, for the JVM runner on Endive's JIT
-                                                     (hosts/jvm: clojure -M:endive-jit <out.jar> --cache <dir>
-                                                     --run-export _start)
+     vs dist jvm     <app.vs|app.wasm> -o <out.jar>  a runnable jar, `java -jar <out.jar>`: the vs_wasm_jar
+                                                     (META-INF/vs/caps.edn, the capabilities the module's imports
+                                                     prove by vs.toolchain.build-proof, and the module as its `vs`
+                                                     leg; kept beside it as <stem>.leg.jar for `clojure
+                                                     -M:endive-jit`) with the W7 runner AOT-compiled, Clojure and
+                                                     Endive inside (hosts/jvm: clojure -M:endive-uber). It runs on
+                                                     Endive's JIT with the tier-2 cache at $VS_JIT_CACHE, else
+                                                     ~/.cache/vs/jit
    A .vs source compiles first (`vs compile`, beside <out>: <out>.wasm and its .names; for jvm <stem>.wasm); a
    .wasm is used as given (static and dynamic need its .names beside it: a named build). Run by the front
    (`vs dist …`) on the native launcher, the bridge on and `/` preopened: its first word the tree, then the
@@ -102,8 +105,10 @@
     (let [src (abs-path src)]
       (if (= shape "jvm")
         (let [stem (strip (basename out) ".jar")
-              wasm (module! root src (str (dirname out) "/" stem ".wasm") false)]
-          (pack-jar! wasm out stem))
+              wasm (module! root src (str (dirname out) "/" stem ".wasm") false)
+              leg (str (dirname out) "/" stem ".leg.jar")]
+          (pack-jar! wasm leg stem)
+          (run! "the app jar (clojure -M:endive-uber)" ["clojure" "-M:endive-uber" leg out] {:cwd (str root "/hosts/jvm")}))
         (let [wasm (module! root src (str out ".wasm") (= shape "dynamic"))]
           (link! root wasm out (= shape "static"))))
       0)))
