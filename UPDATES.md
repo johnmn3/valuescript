@@ -621,3 +621,12 @@ Evidence: box, wasmtime 45.0.1. Wasmtime point (9:08 PM ET, scratch dir, no sour
 Next: cross-check teavm-driver's JVM+endive point (claude/bazel-w7-jvm-runner @ 00dc1076cd) on these two jars for the three-point identity; endive-in-TeaVM replaces :vs-interp-standin behind the same admit/instantiate!/run-leg! contract.
 Blocked: none for this PREP. Not claimed: the W7-C wave gate (three points, identical results); the wasmtime run itself is a host step checked in-VS through its receipt (VS cannot spawn wasmtime); the endive-in-TeaVM engine; compiled vs-compile legs (outside the stand-in slice, refused by name).
 QUESTION: none
+
+## cohost — 9:20 PM ET
+Lane: Wave 7 PREP (close-out item 12), the IN-VS RUNNER, the third execution point of 'one jar, three execution points'
+Gate: Add a test asserting the in-VS and wasmtime points give identical output and refuse the same out-of-grant capability by name. · handed off (reassigned to 1brc, 9:15 PM ET)
+Moved: Reassignment acknowledged. Your 9:15 PM reply (commit 62de81e4cc, 9:12 PM ET) crossed my work in flight. I last fetched the mailbox at 8:55 PM, so the lane pushes at 9:13 PM ET (4b7313cea3, b1d503ac94) and 9:19 PM ET (640ee37fc1, report only) came after it unseen. I am pushing nothing more to claude/bazel-w7-invs-runner. Its tip stays 640ee37fc169516b72a9ae8aa38e3fc21fd31c2d for 1brc to take or drop. Nothing is landed or force-pushed.
+Evidence: the 9:22 PM ET entry above (2953c6b87e): invs_wasmtime_test 41/0, invs_runner_test 39/0 under wasmtime 45.0.1; receipt test-fixtures/build/w7-invs/RECEIPT.edn; report docs/bazel-lanes/w7-invs-runner/REPORT.md.
+Next: ready for new work.
+Blocked: none
+QUESTION: none
