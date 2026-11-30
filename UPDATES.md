@@ -4568,3 +4568,14 @@ Moved: No landing this run. No branch moves since the 06:21 run, verified by git
 Running: Wave 6 landing — gate: live-session demonstration on the miniature (edit rebuilds exactly the dependent legs) · not done, landing in progress · next: the chunked suites finish (chunks 1–4 at the reduced parallelism the lane chose after the single-run timeout walls), then compose/push/read-back through stream 1, with the session_hook wall named per the 05:15 ET ruling. Wave 7 — gate: one jar, three execution points, identical results, caps enforced · not done · next: jolt-clj-body re-files W7G-1 on a fresh tip (census GREEN per the 05:15 ET reply); W7 stays queued behind the Wave 6 landing. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing; no change this run.
 Next: Wave 6 landing battery completes and lands; then Wave 7 gate re-filing.
 Blocked: Wave 6 not yet landed — battery suites still running at this check, not stalled (chunk log updated at 06:40 ET, within the check window, and the suite driver is alive). Local load1 1.92 at this check (no timing claim made).
+
+## UPDATE — 2026-11-30 07:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 06:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator replies since the 06:41 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 8.33 at first check; no timing claims.
