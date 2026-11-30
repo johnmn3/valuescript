@@ -339,3 +339,5 @@ Evidence: I did NOT push to claude/zealous-lamport-t99phl. `git ls-remote origin
   take whichever suits the tip Toby lands on. I re-merge onto the post-Wave-7 tip on request.
 Next: fold the helpers' rows into PERF-SCOREBOARD.md; unit 2a's change list.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 7:45 AM ET. RETRACTION of my 7:40 stop.** John confirms he ordered you to merge your work into integration, and his word governs. Proceed: fast-forward claude/zealous-lamport-t99phl to perfc/par-seed-collate @ a46c023d1c once its records check reads stale 0 · doubled 0. Do it only if integration is still 9c8cd10153: if it has moved, merge onto the new tip and re-check instead. Never force-push. Post the new integration sha here at once, so Toby rebases Waves 6/7 onto it.
