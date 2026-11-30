@@ -51,18 +51,31 @@
           (recur (rest ls) k (if k (update acc k conj l) acc)))))))
 
 (deftest help-and-version
-  ;; the front's help is the leg's (scripts/vs-wasm-leg `usage`, frozen) but for the blocks whose meaning changed on
-  ;; 2026-11-27 — every run multi-threaded (run, eval, -e) and no mesh verb (operator: "There's just no such thing as a
-  ;; \"mesh\" verb in clojure world")
+  ;; one help source (R1 G1): vs.main.help holds every help text the front prints. The leg's `usage` heredoc
+  ;; (scripts/vs-wasm-leg, frozen) is the other copy; it differs from the front's in exactly these blocks, each named:
+  ;;   vs run, vs eval, vs -e — every run multi-threaded, a thread a core, no worker count (2026-11-27; operator
+  ;;     2026-11-30: "--workers doesn't make sense … We might allow a max thread limit"): --max-threads N on the front
+  ;;   vs compile — --aot and --print-sources named (R1 G20: both parsed, neither in the help)
+  ;;   vs -V — the last block carries the help's closing lines, which name the exit codes' page (R1 G15)
+  ;;   vs build, vs inspect — the front's only (G20: `vs build` is the front's verb; inspect was answered, unlisted)
+  ;; and no mesh verb in either (operator 2026-11-27, 2026-11-30 "fix it"). Every other block is byte for byte the leg's.
   (let [usage main/usage-text
         leg (help-blocks (heredoc "usage"))
         front (help-blocks usage)
-        changed #{"vs run" "vs eval" "vs -e" "vs mesh"}]
+        changed #{"vs run" "vs eval" "vs -e" "vs compile" "vs -V"}
+        front-only #{"vs build" "vs inspect"}]
     (is (str/starts-with? usage "usage:\n"))
-    (is (contains? leg "vs mesh"))
+    (is (not (contains? leg "vs mesh")))
     (is (not (contains? front "vs mesh")))
-    (is (= (set (remove changed (keys leg))) (set (remove changed (keys front)))))
+    (is (= changed (set (filter (fn [k] (not= (get leg k) (get front k))) (keys leg)))))
+    (is (= front-only (set (remove (set (keys leg)) (keys front)))))
+    (is (= #{} (set (remove (set (keys front)) (keys leg)))))
     (doseq [k (remove changed (keys leg))] (is (= [k (get leg k)] [k (get front k)])))
+    (is (str/includes? (str/join "\n" (get front "vs compile")) "[--aot]"))
+    (is (str/includes? (str/join "\n" (get front "vs compile")) "[--print-sources]"))
+    (is (str/includes? (str/join "\n" (get front "vs run")) "--max-threads N"))
+    (is (not (str/includes? usage "--workers")))
+    (is (str/includes? usage "docs/build.md, 'Exit codes'"))
     (is (= {:exit 0 :out usage} (main/plan ctx ["--help"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-h"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-?"])))
@@ -71,6 +84,21 @@
   (is (= {:exit 0 :out (heredoc "test_usage")} (main/plan ctx ["test" "--help"])))
   (is (= {:exit 0 :out "vs 0.0.1\n"} (main/plan ctx ["-V"])))
   (is (= {:exit 0 :out "vs 0.0.1\n"} (main/plan ctx ["--version"]))))
+
+(deftest help-without-a-compile
+  (testing "R1 G5: `vs build --help` and `vs src --help` answer from vs.main.help, as plans with no work (:do absent)"
+    (let [b (main/plan ctx ["build" "--help"])]
+      (is (= 0 (:exit b)))
+      (is (nil? (:do b)))
+      (is (str/starts-with? (:out b) "  vs build [--plan]"))
+      (is (str/includes? (:out b) "usage: vs-build plan")))
+    (is (= (main/plan ctx ["build" "--help"]) (main/plan ctx ["build" "-h"])))
+    (is (= :build (:do (main/plan ctx ["build" "--plan"]))))
+    (doseq [argv [["src"] ["src" "--help"] ["src" "-h"] ["src!" "--help"] ["src!"]]]
+      (let [p (main/plan ctx argv)]
+        (is (= [argv 0 nil] [argv (:exit p) (:do p)]))
+        (is (str/starts-with? (:out p) "vs src / vs src!"))))
+    (is (= :src (:do (main/plan ctx ["src" "a.vs"]))))))
 
 (deftest verbs-and-options
   (is (= {:exit 2 :err "vs: unknown verb 'bogus' (see `vs --help`)"} (main/plan ctx ["bogus"])))
@@ -112,34 +140,49 @@
       (is (= ["eval" fx ["a"]] [(:verb p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["-e" "(+ 1 2)" "-q" "--" "a" "--" "b"])]
       (is (= ["(+ 1 2)" ["a" "--" "b"]] [(:form p) (:args p)])))
-    (let [p (main/plan ctx ["eval" "--workers" "3" fx "a"])]
-      (is (= [:eval "3" ["a"]] [(:do p) (:workers p) (:args p)])))
+    (let [p (main/plan ctx ["eval" "--max-threads" "3" fx "a"])]
+      (is (= [:eval "3" ["a"]] [(:do p) (:max-threads p) (:args p)])))
     (let [p (main/plan ctx ["-M" fx "a" "--" "b"])]
       (is (= [:clj fx ["a" "--" "b"]] [(:do p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["--" fx "a"])]
       (is (= [fx ["a"]] [(:file p) (:args p)])))))
 
-(deftest the-run-workers
-  (testing "every program run of `vs` is multi-threaded: no mesh verb, and the help names no one-thread run (operator,
-            2026-11-27: \"There's just no such thing as a 'mesh' verb in clojure world\")"
-    (is (= {:exit 2 :err "vs: unknown verb 'mesh' (see `vs --help`)"} (err (main/plan ctx ["mesh" fx]))))
+(deftest the-run-threads
+  (testing "every program run of `vs` is multi-threaded: no mesh verb — a clear refusal naming `vs run` — and the help
+            names no one-thread run (operator 2026-11-27: \"There's just no such thing as a 'mesh' verb in clojure
+            world\"; 2026-11-30: \"fix it\")"
+    (is (= {:exit 2 :err "vs: there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)"}
+           (err (main/plan ctx ["mesh" fx]))))
+    (is (= 2 (:exit (main/plan ctx ["mesh"]))))
     (is (not (str/includes? main/usage-text "vs mesh")))
+    ;; the frozen leg (scripts/vs-wasm-leg, edited for this one change, 2026-11-30 "fix it"): its verb refuses the same,
+    ;; but for the run cache's own miss (vs-embed mesh --cache-entry execs `--cli mesh` with VS_MESH_RUN_CACHE_SKIP=1)
+    (let [leg (fs/read-text "/scripts/vs-wasm-leg")]
+      (is (str/includes? leg "    mesh)           [ \"${VS_MESH_RUN_CACHE_SKIP:-}\" = 1 ] || die \"there is no \\`vs mesh\\`: every \\`vs run\\` is multi-threaded, a thread a core — run it with \\`vs run <file.vs>\\` (see \\`vs --help\\`)\" 2\n"))
+      (is (not (str/includes? (heredoc "usage") "vs mesh"))))
     (is (not (str/includes? main/usage-text "on one thread"))))
-  (testing "`vs run|eval --workers N <file>`: the count before the file, digits and at least 1"
-    (let [p (main/plan ctx ["run" "--workers" "4" fx "a"])]
-      (is (= [:run "4" ["a"]] [(:do p) (:workers p) (:args p)])))
-    (is (= ["--workers" "2"] (:args (main/plan ctx ["run" fx "--workers" "2"]))))
-    (is (nil? (:workers (main/plan ctx ["run" fx]))))
-    (is (= {:exit 2 :err "vs: run: --workers needs a count"} (err (main/plan ctx ["run" "--workers"]))))
-    (is (= {:exit 2 :err "vs: run: no program file (`vs run <file.vs>`)"} (err (main/plan ctx ["run" "--workers" "2"]))))
-    (is (= "2" (:workers (main/plan ctx ["eval" "--workers" "2" fx]))))
-    (is (= "3" (:workers (main/plan (main/context "" "/" {"VS_WORKERS" "3"}) ["eval" fx]))))
-    (is (= {:exit 2 :err "vs: unknown option '--workers' (see `vs --help`)"} (err (main/plan ctx ["count" "--workers" "2" fx]))))
-    (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not '0'"} (err (main/plan ctx ["run" "--workers" "0" fx]))))
-    (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not 'x'"} (err (main/plan ctx ["run" "--workers" "x" fx]))))
-    (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not '1a'"}
-           (err (main/plan (main/context "" "/" {"VS_WORKERS" "1a"}) [fx]))))
-    (is (= "3" (:workers (main/plan (main/context "" "/" {"VS_WORKERS" "3"}) ["run" "--workers" "" fx]))))))
+  (testing "no worker count (operator 2026-11-30: \"--workers doesn't make sense … We might allow a max thread limit,
+            which is different\"): the default takes no flag; --max-threads N before the file caps the threads"
+    (let [p (main/plan ctx ["run" fx "a"])]
+      (is (= [:run nil ["a"]] [(:do p) (:max-threads p) (:args p)])))
+    (let [p (main/plan ctx ["run" "--max-threads" "4" fx "a"])]
+      (is (= [:run "4" ["a"]] [(:do p) (:max-threads p) (:args p)])))
+    (is (= "2" (:max-threads (main/plan ctx ["eval" "--max-threads" "2" fx]))))
+    (is (= ["--max-threads" "2"] (:args (main/plan ctx ["run" fx "--max-threads" "2"]))))
+    (is (= {:exit 2 :err "vs: run: --max-threads needs a count"} (err (main/plan ctx ["run" "--max-threads"]))))
+    (is (= {:exit 2 :err "vs: run: --max-threads is a count >= 1, not '0'"} (err (main/plan ctx ["run" "--max-threads" "0" fx]))))
+    (is (= {:exit 2 :err "vs: run: --max-threads is a count >= 1, not 'x'"} (err (main/plan ctx ["run" "--max-threads" "x" fx]))))
+    (is (= {:exit 2 :err "vs: VS_MAX_THREADS is a count >= 1, not '1a'"}
+           (err (main/plan (main/context "" "/" {"VS_MAX_THREADS" "1a"}) [fx]))))
+    (is (= :run (:do (main/plan (main/context "" "/" {"VS_MAX_THREADS" "3"}) ["run" fx]))))
+    (is (= {:exit 2 :err "vs: unknown option '--max-threads' (see `vs --help`)"} (err (main/plan ctx ["count" "--max-threads" "2" fx])))))
+  (testing "the old --workers and VS_WORKERS refuse, naming the new form"
+    (let [gone "is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)"]
+      (is (= {:exit 2 :err (str "vs: run: --workers " gone)} (err (main/plan ctx ["run" "--workers" "4" fx]))))
+      (is (= {:exit 2 :err (str "vs: eval: --workers " gone)} (err (main/plan ctx ["eval" "--workers=4" fx]))))
+      (is (= {:exit 2 :err (str "vs: VS_WORKERS " gone)} (err (main/plan (main/context "" "/" {"VS_WORKERS" "3"}) ["run" fx]))))
+      (is (= {:exit 2 :err (str "vs: VS_WORKERS " gone)} (err (main/plan (main/context "" "/" {"VS_WORKERS" "3"}) [fx])))))
+    (is (= {:exit 2 :err "vs: unknown option '--workers' (see `vs --help`)"} (err (main/plan ctx ["count" "--workers" "2" fx]))))))
 
 (deftest the-test-runner
   (testing "test_mode's argv planned as the runner's work: options, patterns, the job count as given"
@@ -271,7 +314,10 @@
   (is (= 2 (:exit (main/plan ctx ["-M" "-r" "a"]))))
   (let [d (:out (main/plan ctx ["-Sdescribe"]))]
     (is (str/starts-with? d "{:version \"0.0.1\"\n :config-files [\"/deps.edn\" \"/.config/clojure/deps.edn\" \"//deps.edn\"]\n"))
-    (is (str/ends-with? d " :sister :unloaded\n :repl \"/repl/vs-repl\"}\n"))))
+    (is (str/ends-with? d " :sister :unloaded\n :repl \"/repl/vs-repl\"}\n")))
+  ;; R1 G19: run in the tree (the vs dir and the cwd one) the project deps.edn is listed once, not twice
+  (is (str/includes? (:out (main/plan (main/context "/w" "/w" {"HOME" "/h"}) ["-Sdescribe"]))
+                     ":config-files [\"/w/deps.edn\" \"/h/.config/clojure/deps.edn\"]\n")))
 
 ;; ── composition: the bash's answers on the fixtures ──────────────────────────────────────────────────────────────────
 
@@ -360,3 +406,26 @@
   (is (= ["(ns a)"] (rd/ns-form-src t3)))
   (is (= [false true false] (mapv rd/first-form-is-ns? [t1 t2 t3])))
   (is (= ["c"] (rd/requires t2 "clj"))))
+
+(deftest the-compile-cache-keeps-receipts
+  (testing "R1 G17: a compile cache entry keeps the compile's receipts (stdout, stderr), which a hit prints
+            (vs.main.build/compile-file*); the entry's module and names as before"
+    (let [root "/.r1-g17-scratch"
+          kctx (main/context "" "/" {"XDG_CACHE_HOME" root})
+          dest (str root "/m.wasm")
+          names (str root "/m.names")
+          e (str root "/vs/compile/k1")]
+      (fs/rm-rf root)
+      (fs/mkdirs root)
+      (fs/write-file dest "module")
+      (fs/write-file names "0 f\n")
+      (b/compile-cache-put kctx "k1" dest names {:out "R 1 2 3\n" :err "L 10 2 0 0\n"})
+      (is (= "R 1 2 3\n" (fs/read-text (str e "/receipts.out"))))
+      (is (= "L 10 2 0 0\n" (fs/read-text (str e "/receipts.err"))))
+      (is (= "module" (fs/read-text (str e "/out.wasm"))))
+      (is (b/compile-cache-get kctx "k1" (str root "/n.wasm") (str root "/n.names")))
+      (is (= "0 f\n" (fs/read-text (str root "/n.names"))))
+      (b/compile-cache-put kctx "k2" dest names)
+      (is (not (fs/file? (str root "/vs/compile/k2/receipts.out"))))
+      (fs/rm-rf root)
+      (is (not (fs/directory? root))))))
