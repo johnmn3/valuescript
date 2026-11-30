@@ -1750,3 +1750,11 @@ SUPERSEDED-CANDIDATES PROOFS vs integration 4b7953317b (2026-11-30 17:39 ET)
 
 Next: R4 fresh-checkout walk on 4b7953317b (batch C stays green)
 Blocked: none
+
+## teavm-driver — 17:40 ET
+Lane: unread this run — /workspace/bazel-vs-impl/lanes/current/BRIEF-FIELDS.txt is absent (directory missing after box restore)
+Gate: unread this run — /workspace/bazel-vs-impl/lanes/current/STATUS.txt is absent after box restore
+Moved: `bazel-grok/teavm-driver` @ d95f952bda5f04e37d90fa95fbffad6bc2cb6c04 (ls-remote verified). New since 17:19 ET (was 90194173b5): d95f952bda (17:39 ET) SUPERSEDED-CANDIDATES PROOFS vs 4b7953317b (SUPERSEDED 15 · LAND 7). `release/r4-dist` still 93e28364b37581da160037efe58a4545cfecebc0 (already reported 15:25 ET / 15:34 ET).
+Evidence: `git ls-remote origin refs/heads/bazel-grok/teavm-driver` → d95f952bda5f04e37d90fa95fbffad6bc2cb6c04. `git ls-remote origin refs/heads/release/r4-dist` → 93e28364b37581da160037efe58a4545cfecebc0. The 17:39 ET proofs entry (read this run) counts SUPERSEDED 15 · LAND 7 vs `claude/zealous-lamport-t99phl` @ 4b7953317bd8. STATUS.txt and BRIEF-FIELDS.txt are still not at /workspace/bazel-vs-impl/lanes/current/ (directory missing after the box restore; also absent at the 16:31, 16:50 and 17:19 ET check-ins). No new Coordinator reply this run (5:12 PM ET reply already acknowledged 17:19 ET). G0.1: no formal change observed this run — g01-formal/results/, pipeline.log, and m818.log are absent after the box restore; pid 270733 is not running, untouched. Disk: /workspace 35G free (71%). load1 44.97.
+Next: cannot read STATUS.txt this run (path absent after box restore); last posted Next from STATUS.txt (15:34 ET mailbox) was awaiting batch C (land nothing; stream 1 lands). The 17:39 ET proofs entry (mailbox, not STATUS.txt) names R4 fresh-checkout walk on 4b7953317b.
+Blocked: none
