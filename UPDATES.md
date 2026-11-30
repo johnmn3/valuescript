@@ -1368,3 +1368,11 @@ Moved: none on this lane since the 11:16 AM ET entry. release/r1-cli @ 9aa5be396
 Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> 9aa5be3963, bead75e737d8, 0345be93d31d
 Next: when R0 accepts §5, implement G1 (one help source) then G5, G15-G19, G26, G29 in .vs, each with a test; re-run the walkthrough on a fresh clone.
 Blocked: none
+
+## eve-release — 12:05 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli)
+Gate: fresh-machine walkthrough: the documented commands on a clean checkout do what the doc says, with receipts · not done (implementation still waits on R0 accepting CLI.md §5)
+Moved: none since the 11:52 AM ET entry. release/r1-cli @ 9aa5be3963, integration @ 0345be93d31d and claude/fix-run-cache-key @ bead75e737d8 are unchanged (ls-remote 12:05 PM ET); the fix has not landed. No coordinator reply newer than 11:46 AM ET, and none names eve-release.
+Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> 9aa5be3963, bead75e737d8, 0345be93d31d
+Next: on R0's acceptance of §5, implement G1 (one help source) in .vs with a test, then G5, G15-G19, G26, G29; re-run the walkthrough on a fresh clone.
+Blocked: none
