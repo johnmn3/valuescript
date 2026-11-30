@@ -201,7 +201,7 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | G14 | No `vs caps`. Caps exist only inside the Bazel rules (Wave 7: a `.vsjar`'s `META-INF/vs/caps.edn` equals the lock's proven `:caps`); there is no project-level `caps.edn` and no CLI reads one | missing | `test/vs/build_jar_test.vs`, `bazel/rules_vs` | R1 (verb) over the rules_vs caps model; R6 shows it |
 | G15 | The exit codes are written only in the leg's `--help`; dead code 69 ("THE WAIT") in `vs.main` | exists, undocumented | §2 | R1 |
 | G16 | The first run prints gcc warnings on the user's stderr (the embedder is built on first use) | exists, wrong | `probes-leg.txt` row 2 | R1 (quiet build) / R5 (prebuilt) |
-| G17 | `vs compile` prints nothing on success; the docs say it prints stage receipts | doc or behavior wrong | `probes-*.txt` | R1 |
+| G17 | `vs compile` prints the stage receipts only on a cold compile; a compile served from the cache prints nothing (rc 0), and the docs say every compile prints them | doc or behavior wrong | `walkthrough-today.txt` (cold, then `-o out.wasm` silent), `probes-*.txt` | R1 |
 | G18 | `vs run unres.vs` prints a stray `2` line on stderr before the `X 2 …` row | exists, wrong | `probes-leg.txt` | R1 |
 | G19 | `-Sdescribe` lists `deps.edn` twice in `:config-files` | exists, wrong | `bin_vs_-Sdescribe.txt` | R1 |
 | G20 | `compile --aot`, `--print-sources` and `vs inspect` are in no `vs --help` | undocumented | §2 | R1 |
@@ -212,10 +212,44 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | G25 | The examples tell the user to type `vs-aot --host …` | missing spelling (`vs run`) | `ex/reagami_counter/README.md` | R6 (with R1's `vs run`) |
 | G26 | The `--workers` flag is accepted only before the file and has no short form; `eval --workers` is in the native help only | inconsistent | `src/vs/main.vs` split-file-args | R1 |
 | G27 | The REPL on the leg and the nREPL need Python 3 (the rules: no new Python) | exists | `repl_vs-repl_--help.txt` | R2 / R7 |
+| G28 | `npm install` does not put `vs` in `node_modules/.bin` (docs/build.md says it does) and dirties `package-lock.json` in a fresh clone | doc wrong | `walkthrough-today.txt` | R1 (doc) / R5 (install) |
+| G29 | A cold `vs compile` prints about 20 internal diagnostic lines (`LINK-TEMPLATE`, 15 × `MESH-REPOINT`, `MESH tcb_base=…`) besides the documented receipts | exists, noisy | `walkthrough-today.txt` | R1 |
+| G30 | Stale numbers: the README says the suite is `files=91` (`vs test --list` lists 812); its Eve pin `e6cddc906` (v0.9.3.2) differs from `vendor/eve/PIN` `37213957073f` | doc wrong | `walkthrough-today.txt` | R1 (doc) |
+| G31 | A fresh machine waits minutes for the first run: `vs -e` took 157 s (cold, load 30); the native front's `vs --repl` and `vs build --plan` passed 300 s compiling their engine and tool, with only one line saying so | exists, slow | `walkthrough-today.txt`, `probes-native.txt` | R5 (precompiled) / R2 |
 
 ## 7. The walkthrough (gate)
 
 R1's gate is a fresh-machine walkthrough: the documented commands, run on a clean checkout, do what the doc says.
-The walkthrough of **today's** documented commands (README.md and docs/build.md's "Using the CLI", run on a fresh
-clone with a fresh `HOME`) is in `lanes/r1-cli/walkthrough-today.txt`. The walkthrough of the **proposed** surface
+
+**Today's documented commands.** These are README.md and docs/build.md's "What you need" and "Using the CLI". The
+transcript, with every command, its output, exit code and wall time, is `lanes/r1-cli/walkthrough-today.txt`.
+
+- **Setup:** a fresh `git clone` of `release/r1-cli` @ `b88405a96a` into `/tmp/r1-walk/repo` (58 s, 1.5 GB) and an
+  empty `HOME`, with no XDG or `VS_*` variables set. The time was 10:43–10:49 AM ET, with load average 26–40 (shared
+  box).
+- **Route:** the native front is not built in a fresh clone, so every verb ran on the leg.
+- **npm link stand-in:** `npm link` would write the shared global npm prefix, so `repo/bin` was put first on `PATH`
+  instead.
+
+| step (doc) | result | matches the doc? |
+| --- | --- | --- |
+| prerequisites: wasmtime 45.0.1, node 22+, python3, wat2wasm | all present on the box (wasmtime 45.0.1, node 24, Python 3.13) | yes (a truly bare machine was not available) |
+| `npm install` links `vs` into `node_modules/.bin` | rc 0, postinstall `vendor.py` ran, **no `node_modules/.bin/vs`**, `package-lock.json` modified | **no** (G28) |
+| `vs -e '(println (+ 1 2))'  # 3` | `3`, rc 0, 157 s cold | yes (slow: G31) |
+| `vs compile hello.vs  # hello.wasm` | `hello.wasm` + `hello.names`, rc 0; stage receipts plus about 20 internal lines | yes (noisy: G29) |
+| `vs run hello.vs` | `hello`, rc 0, 54 s; the C embedder built on first use, **gcc warnings on stderr** | yes (noisy: G16) |
+| `vs hello.vs` | `hello`, rc 0, 78 ms (run cache) | yes |
+| `vs count hello.vs` | `1`, rc 0 | yes |
+| `vs compile hello.vs -o out.wasm` | `out.wasm` + `out.names`, rc 0; **no receipts** (served from the compile cache) | partly (G17) |
+| `wasmtime run -W threads=y … --dir .::/ hello.wasm` | `hello`, rc 0 | yes |
+| `vs eval hello.vs` | `hello` then `nil`, rc 0 | yes |
+| `vs test [-v] [pattern…]` | `--list` gives 812 files (README says 91: G30); `vs test -v 'test/vs/cli_test\.vs$'` PASS 131/0, `VS-TEST: files=1 pass=1 fail=0 walled=0` | yes for the pattern; the full suite was not run (812 files at load 26–40) |
+| `vs edit notes.txt` | not run: it needs a terminal | not checked |
+
+**Verdict.** Every documented command a user can type ran and did what it says, except two:
+
+- **`npm install`** did not link `vs` into `node_modules/.bin`, as docs/build.md says it does (G28).
+- **`vs compile`'s receipts** are printed only on a cold compile (G17).
+
+The output was also noisy (G16, G29) and the first run slow (G31). The walkthrough of the **proposed** surface (§5)
 follows its implementation, once Toby's plan accepts it.
