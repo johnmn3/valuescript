@@ -272,11 +272,19 @@ The compiler and runtime ship precompiled: the slice is a wasm module built ahea
 **output**, a plain `.wasm` keyed by content. It is not any runner's native format.
 
 `spike/endive-jit-teavm/launch/ejt-slice.vs`:
-`ejt-slice <class-file> <method> <desc> --slice <slice.wasm> [--aot-wasmtime] -- <runner argv…>`
+`ejt-slice <class-file> <method> <desc> --slice <slice.wasm> [--path <class-dir>]… [--aot-wasmtime] -- <runner argv…>`
 
 - **Cache location.** `$EJT_SLICE_CACHE`, else `${XDG_CACHE_HOME:-~/.cache}/vs/ejt-slice`.
-- **Key.** `sha256("slice:<sha256 slice module>\nclass:<sha256 class file>\nmethod:<name><desc>\n")`; entry
-  `<key>.wasm`. A changed slice, class or method is a new key, never a stale hit.
+- **Key: every input.** Primary `sha256("slice:<sha slice module>\nclass:<sha class file>\nmethod:<name><desc>\npath:<dirs>\n")`.
+  `<primary>.deps`, written on a miss from the slice's `<out>.deps`, lists `<sha> <path>` of every class file the
+  unit read from the `--path` dirs (endive's `CompiledMachineShaded`, `OpcodeImpl`, …). A hit needs each to hash as
+  recorded; the entry is `<sha256(primary \n manifest)>.wasm`. A changed slice, class, helper class or method is a
+  new key, never a stale hit. Not caught: a new file that would shadow a listed one from an earlier `--path` dir.
+- **Stat memo.** Each file's sha is kept at `<cache>/memo/<dev.inode.size.mtime-ns>` (the rule of
+  `vs.toolchain.image` and vs-aot's digest), so a lookup hashes nothing it has hashed before, the 5.2 MB slice
+  module included. Relative paths resolve against `$PWD`; an unreadable slice or class exits 66. (Bug found while
+  measuring: under `--dir /::/` a relative `--slice` read as missing, hashed as nil, and the key no longer moved
+  with the module. Fixed in the same commit.)
 - **Miss.** Runs the slice once on *the caller's runner* (`{MODULE} {CLASS} {METHOD} {DESC} {OUT}` substituted into
   its argv) and publishes the output by rename.
 - **Hit.** Runs nothing.
@@ -292,8 +300,24 @@ Receipts, launched as `vs-aot --host --inherit-env --dir /::/ ejt-slice.wasm …
 | miss, fib, runner `wasmtime run -W exceptions=y --dir /::/` | 122·84·0.535 / 134·133·0.514 / 115·123·0.497 (median 0.514 s) |
 | miss then hit, loops, runner `vs-aot --dir /::/` | 121·48 then 128·0 |
 
-The cached entry for fib is byte-identical to the JVM compile (`1c9afbd1…`). The tool's lookup (60–134 ms) is mostly
-hashing the 4.6 MB slice module on every call. A stat-keyed memo, as `vs.toolchain.image` uses, is the next cut.
+The cached entry for fib is byte-identical to the JVM compile (`1c9afbd1…`). The tool's lookup (60–134 ms) was mostly
+hashing the slice module on every call; the stat memo removes it.
+
+**Stat memo, measured** (2026-11-30 4:58–5:00 PM ET, **load 38–40 from other agents**, n = 7 each, endive's
+generated `func_100` of `fx/prog.wasm` with `--path` gen + endive runtime, the 4..32 slice at 5,206,782 B, cache
+hit, `vs-aot --host --inherit-env --dir /::/ ejt-slice.wasm …`; "no memo" removes `<cache>/memo` before each run):
+
+| Hit | Tool lookup ms (median) | Wall ms (median) |
+|---|---|---|
+| stat memo | 2 / 3 / 3 / 7 / 7 / 8 / 13 (**7**) | 239 / 288 / 299 / 305 / 308 / 312 / 470 (**305**) |
+| no memo (hash slice + class + 2 deps) | 95 / 133 / 146 / 151 / 166 / 173 / 212 (**151**) | 259 / 398 / 417 / 444 / 452 / 461 / 524 (**444**) |
+
+- A miss after the change: lookup 109 ms (first hash) + slice run 204 ms on wasmtime; output 1,083 B, 7 functions,
+  4 imports, heap 4,194,304 B, byte-identical to the entry made by the pre-memo tool.
+- Staleness: a byte-for-byte copy of the slice at another path hits (same sha, new stat, rehashed once). The
+  same copy with a 4-byte custom section appended misses and gets a new key; its output is identical.
+- The rest of the hit's wall time (about 0.3 s under this load) is the vs-aot launch of the 4.4 MB tool, not the
+  cache.
 
 ### 7.5 Gaps
 
