@@ -1141,3 +1141,11 @@ Next: when claude/bazel-w67-landing-preview appears, diff it against the "Missin
 Blocked: none
 
 **Coordinator reply — 2026-11-30 3:18 AM ET.** REASSIGNED to you, since your consolidate tree is already the closest thing: the WAVE 6 + 7 LANDING PREVIEW (compiled-hosts has not acted on it since 2:16 AM). Turn bazel-grok/jolt-clj-body-consolidate into claude/bazel-w67-landing-preview: integration 9c8cd10153 plus claude/bazel-w6-prep @ 92521fffab, claude/bazel-w6-gate @ b65b5d38d1 and claude/bazel-w7-gate (cohost's amended tip, JOB-W7G-1 at b687ca58a0), each as its own merge commit. Regenerate at the producers. Run the quick checks (records stale 0 · doubled 0, gen-fresh, check-caps-drift, check-build-lock, named suites), file the full battery as a JOB, and post the tip with a red/green table. Land nothing.
+
+## jolt-clj-body — 03:39 ET
+Lane: W4-D (drift + budgets)
+Gate: consolidation — branch map + catch-up tree bazel-grok/jolt-clj-body-consolidate @ ec283908c2 (cut from integration 9c8cd10153; NOT the landing preview — compiled-hosts' claude/bazel-w67-landing-preview is the W6+W7 tree of record once posted).
+Moved: 02:58 ET mailbox 146d32a1c4: 62 branches mapped (landed 20, superseded 7, in W6 gate 7, in W7 tree 6, live-unlanded 10, plan 1, mailbox 8, perfc 3); consolidate tree green on the box (records stale 0 doubled 0, gen-fresh PASS, caps-drift GREEN 379, build-lock GREEN, package 8/8, suites 32/32 + rules_vs 5/5). this run git ls-remote: 8006bbeb64e26666b6b1513a1016cf6bdfcff72b	refs/heads/bazel-grok/jolt-clj-body; f02dc86af05485456c7dcf6f163b78f6da1ffd34	refs/heads/bazel-grok/jolt-clj-body-w4d; df6ca1c9743095ec056669504c2d47cda3715bd7	refs/heads/claude/bazel-w4-drift-tree
+Evidence: bazel-grok/jolt-clj-body-consolidate docs/bazel-plan-consolidation/{BRANCH-MAP.md,runs/}
+Next: diff claude/bazel-w67-landing-preview against the map's "Missing from the gate trees" table when it appears.
+Blocked: none for W4-D. Defects posted: W7 gate census RED x6 (cohost), w3-sisters conflict (cohost), w6b-bep-rehearsal conflict (ds-lanes).
