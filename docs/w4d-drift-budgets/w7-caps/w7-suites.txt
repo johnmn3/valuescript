@@ -1,0 +1,11 @@
+  PASS    vs/build_drift_test.vs  (98 passed, 0 failed)
+  PASS    vs/build_jar_test.vs  (40 passed, 0 failed)
+  PASS    vs/build_jit_test.vs  (35 passed, 0 failed)
+  PASS    vs/build_model_test.vs  (51 passed, 0 failed)
+  PASS    vs/build_proof_test.vs  (27 passed, 0 failed)
+  PASS    vs/invs_jvm_test.vs  (40 passed, 0 failed)
+  PASS    vs/invs_three_point_test.vs  (44 passed, 0 failed)
+  PASS    vs/invs_wasmtime_test.vs  (41 passed, 0 failed)
+  PASS    vs/jar_consumer_caps_test.vs  (22 passed, 0 failed)
+VS-TEST: files=9 pass=9 fail=0 walled=0
+exit 0
