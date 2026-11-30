@@ -16,7 +16,7 @@ stated it is a measured gap between two arms, and where it is not yet measurable
 > "Shouldn't our view deftype variant allow for a no-boxing world for all types? As long as we have the source types and
 > the target types, with our views we should be able to use transducers and cursors to achieve goose-like, allocationless,
 > optimal hydration of values by their target type rather than intermediates and boxes. And because we're immutable we
-> should be able to do that pervasively." (10:50 AM ET)
+> should be able to do that pervasively." (~10:45 AM ET)
 
 The mechanism is the design of record, `docs/binary-native.md` §5.2 (THE VIEW: deftype's third construction, schema +
 offset over bytes that already exist, no owned memory; destination-passing; fused transducer runs). §5.2 scoped it to the
