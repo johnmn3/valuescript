@@ -158,7 +158,9 @@
                           src (when (= peer :source) (slurp-or (str data "/" in) ""))
                           pr (peer-loop! ph (:handle l) peer src)
                           wr (host/proc-wait (:id ph))]
-                      {:exit (:exit wr) :stdout (:stdout pr) :out (:peer pr)})
+                      {:exit (:exit wr) :stdout (:stdout pr)
+                       ;; a sink's bytes are what the peer received; a source's probe writes its output file
+                       :out (or (:peer pr) (when (= peer :source) (try (slurp (str data "/" out)) (catch Exception _ nil))))})
                     (let [wr (host/proc-run argv {:cwd data :env env :in :null :out :file :out-file so :err :file :err-file se})]
                       {:exit (:exit wr) :stdout (slurp-or so "")
                        :out (when out (try (slurp (str data "/" out)) (catch Exception _ nil)))}))
