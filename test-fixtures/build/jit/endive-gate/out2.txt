@@ -1,0 +1,10 @@
+module 5491006e2a22ee0354cc0848671790cbb87063e9133f6bfbcd75800008d0bf4f
+endive-key sha-256:VJEAbioi7gNUzAhIZxeQy7hwY+kTP2v7zXWAAAjQv08=
+import wasi:clocks/wall-clock@0.2.0 now -> wasi:clocks/wall-clock granted
+import wasi:filesystem/preopens@0.2.0 get-directories -> wasi:filesystem/preopens granted
+import wasi:filesystem/types@0.2.0 [method]descriptor.open-at -> wasi:filesystem/types granted
+import wasi:io/streams@0.2.0 [method]output-stream.blocking-write-and-flush -> wasi:io/streams granted
+exports none
+machine run.endive.$gen.CompiledMachine
+host-calls 0
+input "argv"

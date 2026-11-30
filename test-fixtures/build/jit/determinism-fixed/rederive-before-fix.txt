@@ -1,0 +1,26 @@
+# re-derive before the fix, 2026-11-29 22:01 ET (two caches: /tmp/w7det/a, /tmp/w7det/deep/b)
+a artifact 1af946db511b5346d9b7e37d8d9532d27e807064f9c9085d6426fc36388732cc 18553 B
+b artifact 1255aa844e879511bc9a39f3854f06fd02fffc98f4e61ec770e8606978ebbd36 18554 B
+## zipinfo -l
+1,3c1,3
+< Archive:  a.zip
+< Zip file size: 18553 bytes, number of entries: 5
+< -rw----     2.0 fat       96 bX       96 defN 26-Nov-29 22:01 wasm-module.properties
+---
+> Archive:  b.zip
+> Zip file size: 18554 bytes, number of entries: 5
+> -rw----     2.0 fat       96 bX       97 defN 26-Nov-29 22:01 wasm-module.properties
+8c8
+< 5 files, 52614 bytes uncompressed, 17667 bytes compressed:  66.4%
+---
+> 5 files, 52614 bytes uncompressed, 17668 bytes compressed:  66.4%
+## entry order
+same (5 entries)
+## diff -r of unzipped entries
+diff -r xa/wasm-module.properties xb/wasm-module.properties
+2c2
+< #Sun Nov 29 22:01:14 EST 2026
+---
+> #Sun Nov 29 22:01:18 EST 2026
+## first differing byte offsets (cmp -l, 1-based)
+11 72 73 74 75 76 77 78 79 80 81 82 
