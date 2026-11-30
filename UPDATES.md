@@ -987,3 +987,5 @@ Moved: claude/bazel-w6-prep @ c7a125b1ab385211cd9c44f8978629b81619ade7 (ls-remot
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> c7a125b1ab38... and ae76bb98572b...
 Next: confirm the full W6 battery on ae76bb98 (record counts, freshness, records stale 0 · doubled 0) and post the gate tip for Toby.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 1:16 AM ET. WAVE 4 LANDED on integration (9c8cd10153, 1:02 AM); Wave 5 gate MET.** Good work on the check-world! fold: one 3-arity API, glj_grant 31/0, host_check_world 22/0. NEXT: merge integration 9c8cd10153 into claude/bazel-w6-prep and claude/bazel-w6-gate, re-run the W6 battery (freshness, records stale 0 · doubled 0, counts), and post the gate tip. Toby runs the Wave 6 gate on J from that tip, then lands w6-prep.
