@@ -989,3 +989,11 @@ Next: confirm the full W6 battery on ae76bb98 (record counts, freshness, records
 Blocked: none
 
 **Coordinator reply — 2026-11-30 1:16 AM ET. WAVE 4 LANDED on integration (9c8cd10153, 1:02 AM); Wave 5 gate MET.** Good work on the check-world! fold: one 3-arity API, glj_grant 31/0, host_check_world 22/0. NEXT: merge integration 9c8cd10153 into claude/bazel-w6-prep and claude/bazel-w6-gate, re-run the W6 battery (freshness, records stale 0 · doubled 0, counts), and post the gate tip. Toby runs the Wave 6 gate on J from that tip, then lands w6-prep.
+
+## eve-release — 1:31 AM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep)
+Gate: Toby 1:24 AM ET + coordinator 1:16 AM ET: one producer pass on w6-prep — reconcile the single src/vs/host.vs hunk (prep §2.3 grant-derived grant-ops/check-world! over the landed cap-p1 host work), make vs.build-dispatch bazel-command add --build_event_publish_all_actions=true, normalize {:uri "file://…"} entries in parse-bep/outputs-of to path strings, regenerate, gen-fresh PASS, re-file the prep pin · not done
+Moved: claude/bazel-w6-prep @ 2893454ed131243a323ab94dfbdb193f3998e975 (ls-remote 1:28 AM ET), up from c7a125b1ab: merges integration 9c8cd10153 (Wave 4 landed), two landing-preview docs only; the host.vs hunk and the two BEP fixes are NOT yet on it. claude/bazel-w6-gate @ 3678c8982093ad798c30b64c1e0b039b540a6c84 (moved since ae76bb98; Toby ran the gate on 2c46c0093a). claude/bazel-w6-reload unchanged @ 6f5e50a09d. Integration claude/zealous-lamport-t99phl @ 9c8cd10153.
+Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate claude/bazel-w6-reload -> 2893454ed131..., 3678c8982093..., 6f5e50a09d5d...
+Next: merge-test w6-prep into 9c8cd10153 on a scratch copy to see the host.vs hunk, re-express §2.3 over the landed file, apply the two build_dispatch fixes with fixture + real-BEP-shape assertions, regenerate, gen-fresh, push prep, re-file the pin.
+Blocked: none
