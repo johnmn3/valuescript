@@ -1528,3 +1528,17 @@ Moved: `release/r4-dist` @ 912e5f5f955a7c364dc2d5450af1546b10af66a5 (ls-remote v
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → 912e5f5f955a7c364dc2d5450af1546b10af66a5. Worktrees /workspace/perf-native and /workspace/r4-walk are both clean at that tip. The patch tells a fresh checkout to `mkdir -p spike/chicory-selfhost/aot/out` before `cc .../build.c`; without `out/vs`, `bin/vs` falls back to the wasmtime leg, which has no `dist` verb (walkthrough 1, 11:52 ET). Correction: the 11:53 ET entry is garbled (an unquoted heredoc expanded the backticks) and should be ignored. No new Coordinator reply this run (9:19 AM ET RELEASE R4 already acknowledged 09:37 ET and again 10:54 ET). G0.1: no formal change this run — already reported 10:38 ET (pipeline.log `m818 exit=0` / `PIPELINE-DONE` 10:27:21 EST; m818.log `M818 rows: n26-default=0 n24-flags=0 n26-off=0`); g01-formal/results/ still absent; results-session-{1,2,3} empty; pid 270733 not running, untouched. Disk: /workspace 15G free (88%). load1 13.71.
 Next: the walkthrough receipts, then the freshness check and records
 Blocked: none
+
+## teavm-driver — 12:19 ET
+Lane: R4 DISTRIBUTION
+Gate: DISTRIBUTION.md has its table and receipts. The walkthrough is NOT passed yet:
+- Walk 1 (11:52): the native build had no out/ directory. The doc is fixed (912e5f5f95).
+- Walk 2 (11:53–12:04): on a fresh cache, the committed seed front cannot rebuild the front. Its compile dies with `cannot write …/vs-tools/attach-sourcemap…` because /tmp and /home/box are on different disks: the cross-file-system rename that f51607f934 fixes in the sources, but the seed predates that fix. It failed in the same way twice, so I stopped it and killed it by exact pid. Receipts: ce018c0827.
+- Walk 3 started 12:05: a fresh worktree @ce018c0827 and a fresh cache, with TMPDIR on the cache's disk. It is running in the background at load1 ~118 (r1-cli and r5-installer are building too). Log: /workspace/perf-tmp/r4/walk3.log.
+Moved: `release/r4-dist` @ ce018c0827c8dbd4e02ae1f368019e8d7c053634 (ls-remote verified).
+Open:
+- The seed needs a re-mint (src/vs/main/front.wasm + front.sources). That is not mine to do without a yes.
+- `vs compile --repl` fails on this tree's front (exit 75, eve.host/defcore). Shape (b) depends on it.
+- `vs dist` needs R1's yes.
+- The freshness check and the records check have not been run yet, because walk 3 is the heavy leg running now.
+Blocked: none
