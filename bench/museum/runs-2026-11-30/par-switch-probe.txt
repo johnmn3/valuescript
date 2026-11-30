@@ -1,4 +1,4 @@
-# Does VS_PAR=0 reach the compile? Perf-C's count sink, n = 100,000. One process per arm, 10:48–10:53 AM ET,
+# Does VS_PAR=0 reach the compile? Perf-C's count sink, n = 100,000. One process per arm, about 10:43–10:48 AM ET,
 # load1 ~25–30. Each arm compiled fresh (~80 s each), so no arm was served from the run cache.
 # command: (cd /workspace/perf-tmp/parprobe && env <arm> VS_F6=0 /workspace/perf-native/bin/vs run cs.vs)
 [native front, default]        CS 50000 ns/el 1010.53998 allocs/el 0.67266
