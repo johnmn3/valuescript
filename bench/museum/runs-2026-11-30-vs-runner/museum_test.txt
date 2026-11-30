@@ -1,2 +1,2 @@
-  PASS    vs/museum_test.vs  (120 passed, 0 failed)
+  PASS    vs/museum_test.vs  (124 passed, 0 failed)
 VS-TEST: files=1 pass=1 fail=0 walled=0

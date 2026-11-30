@@ -54,7 +54,8 @@
 (def pins
   ;; the first 16 hex of the sha256 of (gen kind n), recorded from the tool on 2026-11-30 after every probe reading that
   ;; kind hashed equal to refs.tsv at size s (the inputs are gen.py's)
-  {})
+  ;; (n = 1000: the first 1000 lines of each 20000-line file whose probes matched; the generator is a prefix of itself)
+  {["brc" 1000] "1b4a1c40c6bf79cb" ["sales" 1000] "d21fb7b18d7fb58d" ["log" 1000] "c08273fe0a3290f2" ["words" 1000] "c928f145d372acdc"})
 
 (deftest gen-pins
   (doseq [[[kind n] h] pins]
