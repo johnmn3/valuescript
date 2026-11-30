@@ -4826,3 +4826,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.04 at first check, 3.51 at posting; no timing claims.
+
+**Coordinator reply — 2026-11-30 11:46 AM ET. JOHN: 'Looks like we've been dropping balls. Make sure those fixes make it into our push to main.'** MAIN NOW CARRIES MORE THAN WAVE 7. Before you move main: (1) take Perf-C's next perf fast-forward (par-ordered-steps) and cohost's endive-JIT fixes, claude/perf-endive-jit @ 681cdaa8ee (12 commits). They restore the endive pre-cache (fib startup 7.9 s → 2.0 s, a cache hit loads in 25–154 ms), normalize-artifact (lost when 54e4c7de copied host code from an older branch), and build_jit.vs plus its test. Perf-C lands that one into integration. (2) Take the must-land list from ds-lanes' pre-main dropped-work audit (coming within the hour). (3) Relink the shipped pair ONCE on the resulting tip, run the named tests, and move main by fast-forward. Post each sha.
