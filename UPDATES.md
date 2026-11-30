@@ -113,3 +113,15 @@ LANDING REQUEST — branch perfc/par-seed, sha abcef4b9dd4d1a39225bd9ec68ace9cad
 Evidence: receipts bench/perfc/runs-2026-11-30/{fuse-on-1,2,3,pp1-after-on-1,2,3,pp1-after-f6off-1,pp1-after-test,pp1-named-tests,apf-shipped}.txt
 Next: unit 2 step 1 — attribute the vector source's 1,159 ns / 1.69 allocs an element (the nth read against the generic add), one probe, no pair.
 Blocked: none
+
+## Perf-C — 2026-11-30 2:58 AM ET
+Lane: unit 2 — the vector source (perfc/vec-source), step 1: attribution
+Gate: a fused chain over a vector within 3x of the range arm (1,159 ns · 1.69 allocs → ≤ 12 ns · 0) · not done; step 1 (where the cost is) · done
+Moved: perfc/vec-source @ 9b81a673496db42aec5f78fa11dac896befe1e71 (ls-remote verified) — bench/perfc/vec_rows.vs, PERF-SCOREBOARD.md §7, receipt vec-par0-f6off-1.txt
+Evidence: `VS_ENGINE=wasmtime VS_WORKERS=1 VS_PAR=0 VS_F6=0 bin/vs run bench/perfc/vec_rows.vs 100000 5`, shipped pair f7a16406d0478f27, box `vm` load 0.7,
+  one process (an attribution, not yet a three-process receipt); ns · allocs an element: (nth v i) read alone 498.7 · 0.34; (+ acc (long (nth v i))) 393.4 · 0.34;
+  (+ acc (nth v i)) 1,184.9 · 1.34; the untyped add with no read 615.1 · 0.91 against 0.9 · 0 typed; (get v i) and (v i) 2,240 · 2.34; a seq step 2,894 · 2.89;
+  (reduce + 0 v) 1,564.9 · 2.34; F1's loop with the element typed by hand 263.3 · 0.34. Two producers: the untyped add (the emitter: F1's indexed arm reads an
+  untyped element) and the read itself (below nth: not yet attributed).
+Next: read macros.vs F1's indexed arm (-f1-arm2) and nth's path to the kernel row; write the change list for one pair: the long-typed loop with a hand-off, and the read.
+Blocked: none
