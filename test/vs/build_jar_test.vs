@@ -70,6 +70,23 @@
             caps (jar/jar-caps (jar/pack-jar mini-lock label (label-ns label) legs))]
         (is (= row (:caps caps)))))))
 
+
+(deftest caps-edn-byte-equal-lockfile-proven
+  "META-INF/vs/caps.edn :caps equals the miniature lockfile's proven :caps
+   for every label — edn-equal and byte-equal under build-model/render-edn."
+  (doseq [label (sort (keys (:caps mini-lock)))]
+    (let [proven (get-in mini-lock [:caps label])
+          legs (into {} (map (fn [leg] [leg (str label "/" (name leg))]) (keys proven)))
+          j (jar/pack-jar mini-lock label (label-ns label) legs)
+          raw (get (jar/jar-entries j) "META-INF/vs/caps.edn")
+          caps (read-string raw)
+          proven-bytes (model/render-edn proven)
+          caps-bytes (model/render-edn (:caps caps))]
+      (is (not (nil? raw)))
+      (is (= proven (:caps caps)))
+      (is (= proven-bytes caps-bytes))
+      (is (= proven-bytes (model/render-edn (:caps (jar/jar-caps j))))))))
+
 (deftest jar-byte-deterministic
   (testing "two packs of mini.core are the same bytes and the same sha256"
     (let [a (jar/pack-jar mini-lock "//src/mini:mini.core" "mini.core" mini-core-legs)
