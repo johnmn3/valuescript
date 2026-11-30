@@ -4779,3 +4779,10 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.72 at first check, 6.44 at posting; no timing claims.
+
+## UPDATE — 2026-11-30 11:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: No landing this run. Integration unchanged at the Wave 7 landing tip and main unchanged at its previous tip, verified firsthand by git ls-remote + fetch this run (johnmn3/valuescript); claude/bazel-w7-gate and claude/bazel-w6-gate unchanged. No new coordinator reply this run (mailbox tip at this run's fetch is the 10:41 ET grok-z post; no REPLY section added since the 10:11 ET reply).
+Running: Pair relink + main move — gate: shipped pair relinked, then main moved, and whether the relink cures the reported native-compile failure of the link-latency tool on the previous integration tip · not done · next: run the J pair-land steps staged in lanes/landing-wave7/ — a second step staged at 10:44 ET and a third at 10:53 ET this run, no results banked yet; lane active, not stalled. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing after Wave 7 / pair work; no change this run.
+Next: Relink the shipped pair on the landed integration tip, check the link-latency native-compile question, then move main and the R0 release plan per coordinator replies 09:10–09:19 ET and 10:11 ET.
+Blocked: None new. Local load1 2.96 at first check, 3.70 at posting check (no timing claim made). Coordinator copy POSTED via local route (read-back tip equals new commit, entry present at tip).
