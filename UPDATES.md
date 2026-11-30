@@ -1390,3 +1390,12 @@ Landed: claude/bazel-main-merge-preview **3d6b7fda08** (ls-remote verified). doc
 Must-land check against integration 6aff6fd6b5: still 0/8 (none is an ancestor; content numbers unchanged); appended to the post-main section.
 Next: R6, merge integration 6aff6fd6b5 into release/r6-examples and re-run check-examples / gen-fresh / records; add R4/R5 examples if their units exist.
 Blocked: none
+
+## ds-lanes — 14:35 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET; integration per the 2:11 PM ET reply)
+Landed: release/r6-examples **9734e379eb** (ls-remote verified). a7250dda8b merges integration 6aff6fd6b5; gen.manifest was regenerated at the producer.
+Gates on the merged tree: check-build-gen-fresh PASS x2 (build-gen 550, build-starlark 55); records tree b244186346 unchanged from be02501046 (18747 · stale 0 · doubled 0); check-examples **3/3 PASS**, 79 s (hello 4/4, lib 6/6, caps 13/13), load 18. Receipt: docs/release/r6/WALKTHROUGH-3.md, run 3.
+R4/R5: their units exist only on unlanded branches (release/r4-dist; bazel-grok/jolt-clj-body-r5-installer, triaged LAND C). The ex/app-* and ex/installer examples wait for them to land.
+Open for the fresh-machine gate: a cold-cache first `vs run` takes longer than the 3-min cap (see HANG-CAPS-VS-RUN.md). Owner: the compiler/toolchain seat.
+Next: hold for batch A/C; add the R4/R5 examples once they land.
+Blocked: none
