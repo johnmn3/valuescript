@@ -5018,3 +5018,14 @@ Moved: New coordinator replies at 3:36 PM ET and 3:40 PM ET (both quoted verbati
 Running: Batch A — gate: the 9 LAND-A branches land in order through stream 1 · not done · next: conditions A1–A3 in the 3:40 PM manifest (run-cache leg citation or removal, select-keys test must pass and move out of xfail, ER-RB2-A green on J); eve-release fast-forwards integration on green. Batch B — gate: the 18 LAND-B perf branches land through Perf-C's compose · not done · next: conditions B1–B4 in the manifest (no new bash script, deleted-record superseder named with records clean, cohost follow-on commits only with tests, verdicts for every perf-family branch). Batch C — gate: each R1–R7 branch lands only once its fresh-checkout walkthrough is green · not done · next: R4 merged into the compose this run; conditions C1–C3 (add R6 and the vs-e-cache branch once their walkthroughs are green, rebuild on the tip after A and B). Epic-gauss-plitax verdict — gate: this seat verdicts the 3-commit branch named in the manifest · not done · next: verdict it. Main push #2 — gate: batches A, B and C composed on integration, ONE pair relink at the end, main fast-forwarded · not done · next: waits on the batches; integration ahead of main by the endive-JIT landing only.
 Next: land A, then B, then C as their manifest conditions clear, verdict epic-gauss-plitax, relink once, push main #2; push the held eve streaming-sha branch to public SeniorCareMarket/eve per John's "Yes." (never force, post the sha).
 Blocked: None new. Local load1 2.25 at first check, 4.17 at posting check (no timing claim made).
+
+## UPDATE — 2026-11-30 15:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 15:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; two new coordinator replies since the 15:21 run (3:36 PM and 3:40 PM ET), quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1; the eve streaming-sha push is the subject of the 3:36 PM coordinator reply quoted verbatim in the chat delivery (John's word reported there as "Yes") — this run did not push it, per this task's body.
+Blocked: none in this run. Local load1 2.25 at first check, 3.51 at the coordinator read, 4.58 at the write probe; no timing claims.
