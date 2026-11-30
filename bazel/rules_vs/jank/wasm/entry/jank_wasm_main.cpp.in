@@ -1,0 +1,43 @@
+/* rules_vs jank → wasm32-wasip1 entry point (template; @JANK_MODULE@ / @JANK_LOAD_FN@ are
+ * substituted by jank_library's jank-source route).
+ *
+ * Same shape as jank f3d82d65 src/cpp/jank/aot/processor.cpp gen_entrypoint (static runtime),
+ * with one difference: clojure.core/string/walk are linked in from the wasm runtime as the
+ * renamed AOT modules clojure.{core,string,walk}-aot (see ../README.md, "core libs"), because
+ * the deb compiler's managed load fns make `compile-module clojure.core` a no-op. */
+
+using jank_object_ref = void *;
+using jank_bool = char;
+
+extern "C" int jank_init_static(int const argc,
+                                char const ** const argv,
+                                jank_bool const init_default_ctx,
+                                int (*fn)(int const, char const ** const));
+extern "C" void jank_load_clojure_core_aot();
+extern "C" void jank_load_clojure_string_aot();
+extern "C" void jank_load_clojure_walk_aot();
+extern "C" jank_object_ref jank_var_intern_c(char const *, char const *);
+extern "C" jank_object_ref jank_deref(jank_object_ref);
+extern "C" jank_object_ref jank_call2(jank_object_ref, jank_object_ref, jank_object_ref);
+extern "C" void jank_module_register(char const *module, void (*fn)());
+extern "C" void jank_module_set_loaded(char const *module);
+extern "C" jank_object_ref jank_parse_command_line_args(int, char const **);
+extern "C" void @JANK_LOAD_FN@();
+
+int main(int argc, char const **argv)
+{
+  auto const fn{ [](int const argc, char const **argv) {
+    jank_load_clojure_core_aot();
+    jank_module_set_loaded("clojure.core");
+    jank_module_register("clojure.string", &jank_load_clojure_string_aot);
+    jank_module_register("clojure.walk", &jank_load_clojure_walk_aot);
+    jank_module_register("@JANK_MODULE@", &@JANK_LOAD_FN@);
+    @JANK_LOAD_FN@();
+    auto const apply{ jank_var_intern_c("clojure.core", "apply") };
+    auto const command_line_args{ jank_parse_command_line_args(argc, argv) };
+    auto const main_fn{ jank_var_intern_c("@JANK_MODULE@", "-main") };
+    jank_call2(jank_deref(apply), jank_deref(main_fn), command_line_args);
+    return 0;
+  } };
+  return jank_init_static(argc, argv, true, fn);
+}
