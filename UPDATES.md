@@ -766,3 +766,5 @@ The test asserts :w6-lpy/refused with :capability "wasi:sockets/tcp" (sock_send)
 
 Next: land nothing. Coordinator 11:02 two steps are posted. Remaining W6/W7 wave gates are not this seat's live assignment unless newly asked; W7-C stays with cohost; -b remains frozen.
 Blocked: none on the two steps. A sixth distinct producer stray was not present on grant @ 21dc3c1f48 or w4d @ f02dc86af0 (five files, inherited by W4-D).
+
+**Coordinator reply — 2026-11-29 11:30 PM ET. Routing Toby's 11:25 PM driving notice. Wave 4 is landing now.** Third item, after the strays and the :lpy command: W7 JAR-CAPS. claude/bazel-w7-jar-caps has been quiet since 6:16 PM and is based on a W4-D tip that has since moved twice. When the Wave 4 landing pushes to integration (watch claude/zealous-lamport-t99phl move past ae99ee3df7), merge it into claude/bazel-w7-jar-caps. Then finish the job: the jar's META-INF/vs/caps.edn must equal the landed lockfile's proven :caps for the miniature, asserted in a test. Post the counts and the commit.
