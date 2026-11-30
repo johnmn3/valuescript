@@ -1,0 +1,35 @@
+# prim_rows BEFORE: base pair 4ce95931a56eed7f (/home/user/pp2, linked from this branch's base tree 289bf659b5 = 3bfc095ecd's sources), box vm, run 1, paired with p1-prim-after-1.txt, 2026-11-30T16:58:47Z UTC, load: 2.27 2.46 3.03
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=<base pair> VALUESCRIPT_CORE_PATH=src/vs/kernel/wasm/valuescript-core.wasm /home/user/bin/probe bin/vs run bench/perfc/prim_rows.clj 100000
+ROW long-add 4999950000 med 1.39607 min 1.39465
+ROW double-add 150000.0 med 11.8216 min 10.78674
+ROW double-mul-add 499.9999999999712 med 11.60718 min 11.18458
+ROW double-cmp 99998 med 12.85389 min 12.24392
+ROW defn-call-long 5000250000 med 1.74177 min 1.73914
+ROW defn-call-double 499.9999999999712 med 12.93817 min 11.07835
+ROW closure-call 5000650000 med 1283.2034 min 1270.87941
+ROW hof-call 5000250000 med 1279.53127 min 1271.66334
+ROW protocol-mono 5000250000 med 1911.84749 min 1899.40371
+ROW protocol-bi 4999950000 med 1957.54798 min 1919.71059
+ROW multimethod-call 150000 med 22202.84722 min 21994.33637
+ROW kw-lookup 200000 med 2974.64661 min 2831.09241
+ROW map-get-int 49950000 med 3718.19018 min 3676.85807
+ROW map-assoc 1000 med 3038.09472 min 2923.86154
+ROW vec-nth 49950000 med 1026.45809 min 1016.76838
+ROW vec-conj 100000 med 1651.19148 min 1549.71008
+ROW vec-assoc 1000 med 38240.44112 min 37766.14097
+ROW record-field 500000 med 4165.5218 min 4083.69739
+ROW record-new 200000 med 31104.78317 min 27652.2284
+ROW str-concat 588890 med 1785.69771 min 1753.67862
+ROW char-scan 14300 med 1712.47 min 1669.34484
+ROW aget-long 0 med 191.32122 min 190.1248
+ROW aset-long 99999 med 1438.60131 min 1429.24378
+ROW list-walk 49950000 med 8145.84205 min 7594.32185
+ROW vec-seq-walk 49950000 med 5896.00782 min 5773.25304
+ROW vec-reduce 49950000 med 1692.90323 min 1682.61165
+ROW lazy-map-reduce 5000250000 med 13.34757 min 12.89671
+ROW atom-swap 4999950000 med 7161.55478 min 6940.39389
+ROW alloc-vec2 200000 med 46220.17226 min 45864.20315
+ROW alloc-map2 200000 med 116536.27234 min 112264.16344
+ROW kw-eq 100000 med 84.03445 min 83.67844
+DONE
+# end load: 3.27 3.06 3.10
