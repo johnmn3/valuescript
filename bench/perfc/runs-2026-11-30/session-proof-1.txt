@@ -1,0 +1,40 @@
+load 0.56 0.82 1.31
+== BEFORE (the dev image's own par-emit) 02:13:34 ET
+ns a => -
+f => -
+sum-map => -
+count-sink => -
+fn-lit => -
+seed-local => -
+two-arity => -
+allocs => -
+a (sum-map 10000) => [50025000 135723]
+a (count-sink 10000) => [5000 115108]
+a (fn-lit 10000) => [100050000 144887]
+a (seed-local 10000 5) => [50025005 129885]
+a (two-arity 10000) => [50025000 129693]
+== LOAD the edited forms
+in-ns => -
+declare => -
+par-fn-lit => -
+par-emit => -
+== AFTER 02:14:22 ET
+ns b => -
+f => -
+sum-map => -
+count-sink => -
+fn-lit => -
+seed-local => -
+two-arity => -
+allocs => -
+b (sum-map 10000) => [50025000 129694]
+b (count-sink 10000) => [5000 115107]
+b (fn-lit 10000) => [100050000 139803]
+b (seed-local 10000 5) => [50025005 129694]
+b (two-arity 10000) => [50025000 129694]
+== done 02:15:08 ET
+
+real	1m34.410s
+user	0m0.357s
+sys	0m0.170s
+rc=0
