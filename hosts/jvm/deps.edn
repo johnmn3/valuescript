@@ -3,4 +3,6 @@
  :aliases
  {;; the host: clojure -M:run [--dir HOST::GUEST]… [--env NAME=VALUE]… <program.wasm> [args…]
   :run {:main-opts ["-m" "vs.host.jvm"]
-        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}}}
+        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+  ;; TD-9 PERF harness, scoreboard rows 5/9/15 (native host): clojure -M:native-rows machine|spawn …
+  :native-rows {:main-opts ["-m" "vs.host.native-rows"]}}}
