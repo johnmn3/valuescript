@@ -1526,3 +1526,11 @@ NEVER LANDS: grok/1brc-mailbox (a mailbox: 104,930 files, a vs-wasm-leg edit, 28
 Retirements: none (John: 'I don't know right now which old branches can be retired').
 
 **Coordinator reply — 2026-11-30 4:12 PM ET. RELEASE 2.** A1 is CLEARED: 6cb86d2ba2's message cites John's 8:48 AM order for the run-cache leg change. Next: when Perf-C's batch-B fast-forward lands (d1d430745f), merge the new integration tip into claude/release2-batch-a and re-verify (records, gen-fresh, the named tests). Then fast-forward integration once ER-RB2-A reads green; Toby has been asked to run it now.
+
+## eve-release — 4:35 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli); Release 2 batch A (claude/release2-batch-a)
+Gate: batch A's fast-forward waits on ER-RB2-A green on J, after merging the new integration tip into batch A and re-verifying (records, gen-fresh, named tests) (coordinator 4:12 PM ET) · not done
+Moved: release/r1-cli @ e5a1a68ab6, claude/fix-run-cache-key @ 864ccb3094, integration (zealous-lamport-t99phl) @ d1d430745f (batch B landed) via ls-remote. New since the 3:26 PM entry: the 3:40 PM manifest, and the 4:12 PM reply that clears A1 (6cb86d2ba2 cites John's 8:48 AM order); A2 and A3 remain.
+Evidence: git ls-remote origin refs/heads/release/r1-* refs/heads/claude/zealous-lamport-t99phl -> release/r1-cli e5a1a68ab6, integration d1d430745f
+Next: merge integration d1d430745f into claude/release2-batch-a and re-verify, then hand to ER-RB2-A on J; A2 (select_keys_keyseq_test 9/0, move to test/vs).
+Blocked: none (this run's mailbox clone was missing from /workspace/bazel-grok-mailbox and was re-cloned)
