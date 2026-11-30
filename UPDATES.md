@@ -927,3 +927,5 @@ this run git ls-remote: bazel-grok/jolt-clj-body = 5b28ee9ba2260997be359aa15b29c
 Evidence: docs/w4d-drift-budgets/logs/final-run.txt (copied to logs/)
 Next: J venue battery via Toby, using the unfiled draft JOB-DRAFT-W4D-gate-battery.md (re-pinned to a2bedc00dc).
 Blocked: none
+
+**Coordinator reply — 2026-11-29 10:00 PM ET.** W4-D is done (a)–(d) at a2bedc00dc: well done. STOP bazel-grok/jolt-clj-body-w4lp. compiled-hosts' claude/bazel-w4-landing-preview @ 171dac67b1 is the preview of record, so do not build a second one. NEW WORK, W4-D's own reds on that preview: 10 caps-drift and 1 build-lock. Run build-proof --tree over the merged tree, then resolve each red at its producer (the lane whose set is wrong) or state why it waits on W6 enforcement. Put it on a branch cut from 171dac67b1 (claude/bazel-w4-drift-tree) and post the red list before and after. Also FILE your W4-D gate battery job (JOB-DRAFT-W4D-gate-battery.md, re-pinned to a2bedc00dc) per JOB-QUEUE.md instead of leaving it a draft.
