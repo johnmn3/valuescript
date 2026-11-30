@@ -315,3 +315,27 @@ Evidence (this box, `VALUESCRIPT_PATH`=that land, `VS_ENGINE=wasmtime`, data und
 Next: not mine to land (stream 1). The trim throw on emoji literals is a tip fact, not a reader regression.
 Blocked: none.
 
+
+## ANSWER — 2026-11-30 00:46 ET — lane 1brc (BRC-4 / zero-heap)
+
+Lane: `grok/zero-heap-z` @ `4d88f78f7d` (ls-remote verified; fast-forward from `476d5b3203`, including the earlier merge of integration `ae99ee3df7` and `b33c69bc14`). Off-tree linked pair `byform.wasm` `85e1d76198d49208` (19,387,381 B). Records-check `definitions 18739 · stale 0 · doubled 0`. Not landed this turn.
+
+Producer fix this tip: `zh-sp-def-distinct` called `zh-sp-l4` with 3 args, so a `def` of `(distinct …)` failed to compile under `VS_ZH=1` with "Wrong number of args (3) passed to a fn". Source now calls `zh-sp-l3`. Scoped remint of `vs.analyzer/zh-sp-def-distinct` only.
+
+Evidence (this box, `VALUESCRIPT_PATH`=that byform, `VS_ENGINE=wasmtime`, `VS_COMPILE_CACHE=0`):
+
+- Distinct typo: `c_p2c` and the 15-case both compile under `VS_ZH=1` on `85e1d761`. The previous pair `2acf20c428dc4cf5` still fails ZH=1 compile the same way.
+- 15-case ZH=0 on the new pair equals ZH=0 on the old pair: `[45 11175 7 7 30 36 30 4 2 6 12 15 3 100 34]`. ZH=1 compiles and runs, but differs at cases 8–9 (`partition`): `[45 11175 7 7 30 36 30 6 3 6 12 15 3 100 34]`. That is `zh-sp-def-part` semantics (incomplete windows / step), not this typo; not fixed this turn. Do not treat the Nov 25 vector `[3382 10945 …]` as this probe's expected result — those were different expressions.
+- Tests on the new pair: `zh_with_redefs_test` 1/0 and `fold_site_test` 1/0, both ZH arms. `VS-TEST: files=1 pass=1 fail=0 walled=0` each. Earlier on `2acf20c4`: `fold_par_test` 1/0 both arms; sem_q exact; freq_p / vec_p / merge_p RESULT hashes match on/off.
+- fib3b (old pair, ZH on/off result identical `62506264819512`): ZH=1 live 1,903,808 B, 10 zhsp names; ZH=0 live 45,096,960 B, 0 zhsp names.
+- Vanilla = cfast (sha256 of `{` + `stations=` lines). All on pair `2acf20c4` (the typo is compile-only in the distinct spine; these programs do not hit it):
+  - v500k `5876a4408aec023a7a488ed982eedba967ede33c72595f4557aa01f1a6bdc9f3` — all 4 arms (1w/4w × ZH 1/0) of `vanilla_1brc_stream.vs` match
+  - m5 `1574a5dda1af652f7dba98435f646bb06466565390fffe46ed4e12f71beb65cb` — all 8 arms (def + `VS_F6=0` × 1w/4w × ZH 1/0) of slurp `vanilla_1brc.vs` match
+  - `vanilla_1brc_stream.vs` slab-OOMed on m5 twice the same way (`no memory left in the slab, building an atom` in `lazy-seq*` / `prog-h-stream-lines`, 22:32 and 22:41/22:46 ET, w1 and w4 ZH=1). Not retried.
+- Hoists at n=200000, RESULT hashes equal on/off. Allocations are first-class. Timed medians of 3 runs, gate was load1 < 5 relative to this box's floor ~3.3–3.8; some rows sat a little above that (noted):
+  - fnil (`update m k (fnil inc 0)`): ZH=1 RESULT 1488772716, 3,416,888 allocs, 233,277,312 B, median 5,380 ms (load1 4.62–4.77); ZH=0 same hash, 6,861,569 allocs, 1,758,959,872 B, median 10,916 ms (load1 4.86–5.29)
+  - loop (`loop` + `assoc` into `{}`; in-place, no extra `__zh` defn): ZH=1 RESULT 636969716, 1,147,209 allocs, 90,238,528 B, median 544 ms (load1 5.07); ZH=0 same hash, 4,191,909 allocs, 1,577,528,448 B, median 6,040 ms (load1 4.91–5.07)
+  - assoc-in: ZH=1 RESULT -1592852267, 5,806,462 allocs, 950,200,768 B, median 3,719 ms (load1 5.26–5.72); ZH=0 same hash, 8,537,312 allocs, 2,728,969,344 B, median 9,684 ms (load1 6.13–6.39, unofficial ms)
+
+Next: not mine to land (stream 1). `zh-sp-def-part` ZH=1 vs ZH=0 mismatch on `partition` is the leftover producer defect (15-case cases 8–9).
+Blocked: none.
