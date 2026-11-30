@@ -219,3 +219,26 @@ needs:
 With that, `dvw_agg` gains a third kind (IRNew of a known defrecord). Items are the constructor args, and the keys
 are the table's field keywords. Nothing else in `dvw_*` changes. Not verified here: whether `(R. i 2)` reaches the
 pre-pass as `IRNew` or as a call of `->R`. U1's table must answer both.
+
+## 8. The local kernel pair (coordinator, 11:5x AM ET): ONE build carrying U2 and P5. Change list, frozen before it starts
+
+Branch `perfc/kernel-u2-p5`, cut from integration `0345be93d31d`, merging `perfc/p4b-call-views` @ 19d7284bee9c and
+`perfc/p5-seal` @ c620bb48be82. The merges were clean. The build carries exactly these kernel edits and nothing else:
+- **U2 (P4b):** `src/vs/kernel/wasm/program_runtime.vs`, the `dvw_*` pass and its one call in `clobox`. Port gate:
+  `DSL-PORT program-runtime EMITTED … 1/1` (`p4b-dsl-port-gate.txt`). The file is byte-identical to the gated one,
+  and the base's copy equals the one the gate's branch started from.
+- **P5:** `src/vs/kernel/wasm/{eve,hamt,hmemo,attest}.vs` (P5's seal, `docs/wave8-perf/P5-seal.md`). These are
+  kernel.wasm children assembled by `scripts/kernel-rebuild`, which no DSL port gate covers. The build itself is
+  their assembly check.
+
+The build: `/home/user/bin/vsbuild build <tree> --kernel --link <work>`, once, in the background with a log. Kill
+line: 2 × (kernel-rebuild 1,236 s + link 1,500 s, `toolchain/prices.tsv`) = 5,472 s.
+
+The tests on the pair:
+- mine: `destructured_view_test`, and `destructured_view_alloc_test` under `VS_TALLY_STATS=1`;
+- P5's 17 named tests;
+- `vs run --workers 4 test/vs/auto_par_scan_test.vs`.
+
+The rows, 3 runs a side through `/home/user/bin/probe`:
+- mine: probe v0/w0, alloc-vec2, alloc-map2;
+- P5's: map-assoc, vec-assoc, vec-conj.
