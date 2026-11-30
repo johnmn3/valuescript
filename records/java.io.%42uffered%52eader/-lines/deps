@@ -1,0 +1,6 @@
+cons
+java.io.BufferedReader/read-line*
+lazy-seq*
+nil?
+vs.macros/defn-core
+vs.macros/lazy-seq-core

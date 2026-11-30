@@ -2,9 +2,8 @@ vs-record 1
 name eve.process/random-bytes
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:e56afe71f21f4a7505b1396e2fdce168a632d8b50e51b29f36da555443ff54b6 159
-module meta meta.wasm sha256:2144cfcd272485ec1b852704c2bbaf8828db98ef2ac918004571c46614431e3e 781 kind=0
+module meta meta.wasm sha256:8ae5bcb78091f20aace7fd8dec33c60874c7c32ba41d5c0f071ef7ce7770d624 859 kind=0
 module fn fn.wasm sha256:0e9769ca1f54d9a20eb5f805c31a02c9f607fd637e32e4ba4195e4f2daac3970 541 kind=1 arity=65
-module clo-10c0f24fb8bcc0b9 clo-10c0f24fb8bcc0b9.wasm sha256:c4f6f85780dd383dca5bd9dcd0e7f6d9e6da44a75a06019da39281adc218c658 420 kind=1 cid=clo-10c0f24fb8bcc0b9 capc=0 argc=0 arity=64
 leaf meta 0 "eve.process/random-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,6 +23,5 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-10c0f24fb8bcc0b9"
 leaf fn 1 "repeatedly"
 leaf fn 2 "vec"
-leaf clo-10c0f24fb8bcc0b9 0 "rand-int"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

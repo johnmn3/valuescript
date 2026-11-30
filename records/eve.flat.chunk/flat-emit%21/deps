@@ -1,9 +1,11 @@
 ==
 clojure.core/first
+clojure.core/list
 clojure.core/merge
 clojure.core/next
 clojure.core/nth
 clojure.core/seq
+clojure.core/with-meta
 deref
 eve.deftype-proto.data/compare-bytes
 eve.flat-io/buf
@@ -28,7 +30,6 @@ eve.flat.chunk/set-parts
 eve.flat.chunk/sym-entry-bytes
 eve.flat.chunk/tag-at
 get
-list
 mapv
 nth
 range

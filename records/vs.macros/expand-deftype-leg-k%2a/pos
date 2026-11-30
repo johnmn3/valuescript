@@ -2,9 +2,5 @@
 vs-pos 1 relative
 b0+15 2 2 3 2 70
 b0+27 2 2 62 2 69 vs.macros/-vec0
-b0+223 2 -5 42 -1 71 vs.macros/-make-list
-b0+294 2 -8 18 -8 36 vs.macros/-acc-push
-b0+300 2 -5 42 -1 71 vs.macros/-make-list
-b0+396 2 2 62 2 69 vs.macros/-vec0
-b0+404 2 2 3 2 70
-b0+408 0 0 0 0 0
+b0+428 2 2 3 2 70
+b0+432 0 0 0 0 0

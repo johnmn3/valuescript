@@ -1,0 +1,14 @@
+vs-record 1
+name clo-ceb574d2d94cb221
+source vendor/eve/src/eve/mem.cljc
+span sha256:314ba5876112c3626da98e4effa9d42288bcb499d14d72bf53c1ae5b1e5024b5 1243
+module clo-ceb574d2d94cb221 clo-ceb574d2d94cb221.wasm sha256:e234cb0b334548eeee5839eae5617c8fe50255dfe68e52e6177b92823fd863a5 870 kind=1 cid=clo-ceb574d2d94cb221 capc=0 argc=2 arity=66
+leaf clo-ceb574d2d94cb221 0 "vs.core/rt-scope-open-mark"
+leaf clo-ceb574d2d94cb221 1 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf clo-ceb574d2d94cb221 2 "lookup-value"
+leaf clo-ceb574d2d94cb221 3 "vs.core/rt-ptab-call3"
+leaf clo-ceb574d2d94cb221 4 "aget"
+leaf clo-ceb574d2d94cb221 5 "vs.core/num-bnot"
+leaf clo-ceb574d2d94cb221 6 "vs.core/rt-lng-bits"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -3,6 +3,7 @@
   (:refer-clojure :exclude [defrecord])
   #?(:cljs (:require-macros [eve.record]))
   (:require [eve.host]
+            #?(:clje [eve.host :refer [unchecked-int]])
             [eve.core :as e]
             [eve.deftype]
             [eve.deftype.registry :as registry]
@@ -44,13 +45,13 @@
   "Preflight BEFORE allocation, including nested existing slab values. Unknown
    opaque slab types are refused rather than assuming their host caches are data.
    A future producer may certify an entry :record/portable? true, provided its
-   IPlain exposes every persisted field and it has no host-only data."
+   eve->clj exposes every persisted field and it has no host-only data."
   [sio x path]
   ;; the data scalars every slab domain stores as themselves: nothing to
   ;; check, and no trial encode (the :else arm's codec/encode-key was most of
   ;; a basilisp parse-query, whose records hold keywords and symbols)
   (if (or (nil? x) (keyword? x) (symbol? x) (string? x) (boolean? x)
-          (int? x) (double? x))
+          (int? x) #?(:clje (float? x) :default (double? x)))
     x
     (assert-portable-walk! sio x path)))
 
@@ -81,16 +82,13 @@
             (fail! path "opaque Eve type is not certified portable")))
         ;; Do not trust encode-value here: its pointer fast path bypasses REF
         ;; validation of an already-existing collection in a private domain.
-        ;; A value WITH an IPlain view is walked through it. A certified Eve
-        ;; type with no IPlain view is accepted on its certification: its
-        ;; persisted fields were encoded by the slab codec at its own
-        ;; construction, so no function or host value can be inside an
-        ;; existing block (eve.db.ds's DB/Datom are this shape). Giving every
-        ;; eve-deftype a default IPlain instead would make eve->clj descend
-        ;; into them — the F-BB-DATOM-CMP landmine eve->clj's IsEve arm
-        ;; exists to avoid.
-        (when (satisfies? d/IPlain x)
-          (assert-portable! sio (d/-plain x) path))
+        ;; An Eve collection is walked through its host form (eve->clj). A
+        ;; certified Eve type is accepted on its certification: its persisted
+        ;; fields were encoded by the slab codec at its own construction, so
+        ;; no function or host value can be inside an existing block
+        ;; (eve.db.ds's DB/Datom are this shape).
+        (when (contains? #{0xED 0xEE 0x12 0x13} (slab/read-u8 sio (d/-root-header-off x) 0))
+          (assert-portable! sio (d/eve->clj x) path))
         (when-let [m (e/meta x)] (assert-portable! sio m (conj path :meta))))
 
     (map? x)
@@ -135,9 +133,13 @@
 
 (defn lookup [r k not-found]
   (let [i (first (keep-indexed (fn [i key] (when (= key k) i)) (-declared-keys r)))]
-    (if (nil? i)
-      (binding [context/*slab-values* true] (e/get (-extras r) k not-found))
-      (nth (-record-values r) i))))
+    ;; Declared fields too: *slab-values* was only bound on the extmap path,
+    ;; so a host whose reader-of materializes host collections (glojure)
+    ;; returned a plain vector from (e/get p :y) (record-operations).
+    (binding [context/*slab-values* true]
+      (if (nil? i)
+        (e/get (-extras r) k not-found)
+        (nth (-record-values r) i)))))
 
 (defn contains-key? [r k]
   (or (boolean (some #(= k %) (-declared-keys r))) (e/contains? (-extras r) k)))
@@ -188,10 +190,9 @@
   (cond
     (record? x) [:eve.record/value (type-key x)
                  (mapv canonical (-record-values x)) (canonical (-extras x))]
-    (and (satisfies? d/IEveRoot x) (satisfies? d/IPlain x)) (canonical (d/-plain x))
     (map? x) (into {} (map (fn [[k v]] [(canonical k) (canonical v)])) x)
-    (set? x) (into #{} (map canonical) x)
-    (sequential? x) (mapv canonical x)
+    (or (set? x) (eve.set/eve-hash-set? x)) (into #{} (map canonical) x)
+    (or (sequential? x) (eve.vec/eve-vector? x)) (mapv canonical x)
     :else x))
 
 (defn hash-record [r]

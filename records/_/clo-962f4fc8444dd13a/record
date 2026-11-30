@@ -1,0 +1,11 @@
+vs-record 1
+name clo-962f4fc8444dd13a
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3cb7053a5cad1f0e8d7d542578a4734e3cf4f00d07828c00baf5d5c892665573 195
+module clo-962f4fc8444dd13a clo-962f4fc8444dd13a.wasm sha256:7ce27d87ae051b463cdad51ef698c53fbe7f5a97bbe7c3b93dfbb5aec4cc2758 675 kind=1 cid=clo-962f4fc8444dd13a capc=0 argc=1 arity=65
+leaf clo-962f4fc8444dd13a 0 "\x02:vs-lay-1806515015"
+leaf clo-962f4fc8444dd13a 1 "vs.core/rt-slot-ref"
+leaf clo-962f4fc8444dd13a 2 "\x02:cancel-fn"
+leaf clo-962f4fc8444dd13a 3 "vs.core/rt-field"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

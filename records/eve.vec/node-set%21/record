@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/node-set!
 source vendor/eve/src/eve/vec.cljc
 span sha256:3db24d2037a9a7d9ef71f5582aeda5e5e73efbf735a13123f874c39fb0e25248 94
-module meta meta.wasm sha256:fae170f2f4e4dd9c27eb2a71c3e0103171f02f639db4875e24b70b9b4e09af60 750 kind=0
-module fn fn.wasm sha256:430960845910ac7b82c4bb50328ec56994ed39a422c53867bfb46792d3bf3293 3498 kind=1 arity=68
+module meta meta.wasm sha256:42b723e1925c6e5bada30ee13618156108955f98079b564afbacab84e85c9bc6 828 kind=0
+module fn fn.wasm sha256:cd669fd6e8c0839bc4c470e998d11ffb3573ebeffaab7b1ae1e14478e68cf263 3276 kind=1 arity=68
 leaf meta 0 "eve.vec/node-set!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,12 +26,12 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "number?"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "mmap/store-i32!"
-leaf fn 6 "mmap/i32!"
-leaf fn 7 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 8 "mmap/i32"
-leaf fn 9 "vs.core/num-uint"
+leaf fn 4 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-uint"
+leaf fn 8 "mmap/store-i32!"
+leaf fn 9 "mmap/i32!"
 inline eve.slab-io/write-i32!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

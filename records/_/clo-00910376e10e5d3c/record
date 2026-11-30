@@ -1,0 +1,23 @@
+vs-record 1
+name clo-00910376e10e5d3c
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:4928e7e5f9e3dd47e10910e6ab13d8cdb4dc5e5d63bbe85218153ef2b564087e 544
+module clo-00910376e10e5d3c clo-00910376e10e5d3c.wasm sha256:de85861a0c704c15dd605bc4a196b849338fa9f9927bf7b3a20038aefd6c048e 1439 kind=1 cid=clo-00910376e10e5d3c capc=2 argc=0 arity=66
+leaf clo-00910376e10e5d3c 0 "eve.thread-host/registry"
+leaf clo-00910376e10e5d3c 1 "lookup-value"
+leaf clo-00910376e10e5d3c 2 "deref"
+leaf clo-00910376e10e5d3c 3 "get"
+leaf clo-00910376e10e5d3c 4 "vs.core/rt-win-open"
+leaf clo-00910376e10e5d3c 5 "vs.core/rt-win-q1"
+leaf clo-00910376e10e5d3c 6 "vs.core/rt-win-q2"
+leaf clo-00910376e10e5d3c 7 "\x02:queue"
+leaf clo-00910376e10e5d3c 8 "conj"
+leaf clo-00910376e10e5d3c 9 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-00910376e10e5d3c 10 "eve.thread-host/window"
+leaf clo-00910376e10e5d3c 11 "vs.core/rt-lng-bits"
+leaf clo-00910376e10e5d3c 12 "vs.core/num-mul"
+leaf clo-00910376e10e5d3c 13 "vs.core/num-add"
+leaf clo-00910376e10e5d3c 14 "mmap/add-i32!"
+leaf clo-00910376e10e5d3c 15 "mmap/notify!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

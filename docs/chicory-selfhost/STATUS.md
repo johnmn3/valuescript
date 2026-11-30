@@ -12,6 +12,33 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## Every `vs` run multi-threaded again: no mesh verb, no one-thread fallback, the Java threads real (Perf-B, 2026-11-27)
+
+Operator, verbatim: "There's just no such thing as a \"mesh\" verb in clojure world. Nor a \"make it better than single
+threaded\" verb." · "Unreregress that reregression of the original regression." · on the Java shims: "Those should all
+be multi threaded." The original: `bcb7673fb4a` (2026-11-22), `vs run` / `vs <file>` multi-threaded by default. Undone
+since by three changes, each re-derived from the tree: `b66b0847395` (11-24) made `vs mesh` a front verb again; C7's flip
+(11-26) put every run on the native engine, whose mesh link always died 74 (vs-load had no `fd_pwrite`) — the default mesh
+then ran "on one thread", one stderr line; `218f9271588` THE REFUSAL KEPT (11-25) cached that refusal.
+
+- **The loader:** `fd_pwrite` in vs-load.c (perfb/native-pwrite `6080714d5a`); the native mesh link writes the threads
+  module byte-identical to wasmtime's.
+- **One gate:** vs.main.run/run-program runs every program — `run`, `<file>`, `eval`, `-e`, the clj grammar's runs — on
+  the workers (run-workers: `--workers N`, else VS_WORKERS, else the online CPUs). A build that gives no threads module is
+  an error naming why; THE REFUSAL KEPT is deleted; the run cache's stats name the native loader.
+- **No mesh verb:** gone from vs.main (parser, help, dispatch) and bin/vs; the museum harness runs `vs run --workers N`.
+  scripts/vs-wasm-leg (frozen) still carries cli_mesh on the wasmtime leg.
+- **The Java surface:** java.lang.Runtime's availableProcessors answers the workers (was the constant 1); Thread.start runs
+  its target on a worker and join waits; the executors run tasks on workers (awaitTermination, invokeAll / invokeAny,
+  schedule's delay and the periodic schedules real); FutureTask.get, CountDownLatch.await and CompletableFuture's join /
+  get wait for other threads; supplyAsync / runAsync / delayedExecutor / orTimeout run on workers.
+- **Core:** a timed deref of a promise waits its time; @p on the workers waits for a deliver (core.vs THE PROMISE WAIT).
+- **Measured** (4-core box, `vs run`, default workers): par.vs sum 3.5-4.9 ns an element on vs-embed-native's 7 threads
+  against 11.9-13.0 at `--workers 1`; pb/mt/jmt.vs (executor, threads, latch, CompletableFuture) prints the JVM's lines,
+  four 200 ms tasks in 208 ms (JVM 204), four threads joined in 202 ms (JVM 206); museum par lane 22/22 hashes = refs at
+  1 and 4 workers.
+- **Not multi-threaded, named:** `vs test` runs each test file on one thread (it never called run-program); the REPL.
+
 ## The session image linked natively: change list (rule 22), written before the probe build (11:26 AM ET, 2026-11-24)
 
 Branch `native-seslink` (from `7de190a6ca`). The operator's ruling: the native front links THE SESSION's dev image

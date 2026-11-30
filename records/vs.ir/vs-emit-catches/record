@@ -2,7 +2,7 @@ vs-record 1
 name vs.ir/vs-emit-catches
 source src/vs/ir.vs
 span sha256:9f5e5b1cefb72b7922711a40d11d0aaa0e9135eff83dcbcccd32c3e33efe62f3 215
-module fn fn.wasm sha256:bddf1cb0623e1771723f9b0d468fdb376c1ec1959bf61e5195426fa14d3d4ae8 1186 kind=1
+module fn fn.wasm sha256:ad0fb180d8484425de0c8d1007bf1a2543fae67116bbcbbe24eb9f49f6e95a45 1234 kind=1
 module clo-6f4a52eed405e83c clo-6f4a52eed405e83c.wasm sha256:c4666fe4d43719bca5b8ec81a0c538bebc4f4bce68c40b49a30641c9d277b8b7 467 kind=1 cid=clo-6f4a52eed405e83c capc=0 argc=1
 module clo-f17aabac1e9274bf clo-f17aabac1e9274bf.wasm sha256:01da575fb89fdfd85b2c45e9410ff86a3f9b20f40ec1eaa835e721e71f3123b5 352 kind=1 cid=clo-f17aabac1e9274bf capc=0 argc=1
 leaf fn 0 "clo-6f4a52eed405e83c"
@@ -18,4 +18,4 @@ leaf clo-f17aabac1e9274bf 0 "vs.ir/emit-catch-body"
 inline vs.ir/anode-view-or-self
 inline vs.ir/map-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

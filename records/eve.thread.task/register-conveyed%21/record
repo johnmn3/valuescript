@@ -1,0 +1,37 @@
+vs-record 1
+name eve.thread.task/register-conveyed!
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:43b0275ae315b42e91c3187c57938ff218350a13e77126ec7dc6fcc444f9b453 322
+module meta meta.wasm sha256:3056dea1b4b03cc8cdd61e116bacba3b12af718df80db5fb857901e5062faf99 1035 kind=0
+module fn fn.wasm sha256:6f12813288b96902b916042371925cd880584f26adef6bdf0f41d2a4397179ad 855 kind=1 arity=67
+leaf meta 0 "eve.thread.task/register-conveyed!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.task"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-conveyed!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The var named sym conveyed by value: getter answers its value here, binder runs (binder v thunk) with it bound. Its\x0a   value now \xe2\x80\x94 as defconveyed defines it \xe2\x80\x94 is its declared initial value."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sym"
+leaf meta 12 "\x01getter"
+leaf meta 13 "\x01binder"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "eve.thread.task/conveyed"
+leaf fn 4 "lookup-value"
+leaf fn 5 "assoc"
+leaf fn 6 "\x02:get"
+leaf fn 7 "\x02:bind"
+leaf fn 8 "\x02:init"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "vs.core/prog-h-state-swap-stmt4"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

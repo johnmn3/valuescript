@@ -20,11 +20,14 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
 1. **Start from records.** A worktree off current main; an existing branch merges origin/main first.
    `bash vs/scripts/check-procedure-current` must read CURRENT (the session-start hook prints it). Never compile the
    corpus from source to begin work. Once per box: build the C embedder (`vs/term/hosts/c/build`: wasmtime 45.0.1's
-   prebuilt C API, no Rust build) and take **the dev image** — the `:redef` link of the tree's records
-   (`BYFORM_LINK_POLICY=redef vs/toolchain/byform-link <work> <stream>` over the landing's records — the link builds its own
-   template — its `.symtab`
-   beside it): every cross-form call goes through the callee's Var, so a redefinition reaches every caller. It is made once
-   per landing and shared by every lane on the box, never per change. The shipped pair stays `:direct`.
+   prebuilt C API, no Rust build) and the native launcher (`spike/chicory-selfhost/aot/out/vs-aot`, which `vs build`
+   runs the build's tools under: the `vs.host` proc family). **Every build step is a `vs build` verb**
+   (`toolchain/vs-build.vs`, run by `bin/vs build`); no Python or bash records tool is a step of this procedure. Take
+   **the dev image** — the `:redef` link of the tree's records, its `.symtab` beside it — from the landing:
+   `vs build --land` ships it beside the pair (`valuescript-dev.wasm`, `.symtab`, and `.key` naming the pair and the
+   records tree), and `vs build --dev-image <work>` links it for the installed pair over the committed records. Every
+   cross-form call goes through the callee's Var, so a redefinition reaches every caller. It is made once per landing and
+   shared by every lane on the box, never per change. The shipped pair stays `:direct`.
 2. **Start THE SESSION in the dev image, once:** `vs/term/hosts/c/vs-embed --exec-load abi --dir <w>::/ <dev-image.wasm>
    session exec lazy session.vs` — `exec`: THE INLINER off and every fn definition's module exports `invoke.d0–d3`;
    `lazy`: the loaded-record registry names each definition's record; `--exec-load abi`: each request's records are loaded
@@ -42,23 +45,25 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
    rule: [price:t-dep] on top), a kernel port (`boot.vs`, `slab_io.vs`, `vars.vs`, `program_runtime.vs`, `closures.vs`),
    and a form the session refuses (`E` row) or the loader refuses (`X` row).
 4. **Run the form's named tests** (`vs test <pattern>`), nothing wider.
-5. **Harvest the changed records — through THE SESSION:** `python3 vs/toolchain/session-start.py harvest
-   <path>=<logical>…` writes the records a file mint would (model-migration FAST PATH step 4; MEASURED 2026-11-18,
-   `core.vs` with one form edited: 22.3 s, the edited record and its stamps byte-equal to a file mint's 228.1 s; every
-   caller built against an edited form recompiles with it — its closure over the `built/` stamps). The
-   file mint below is DECOMMISSIONED as a lane's harvest — `mint-records --into-existing <path>=<logical>` prints the
-   notice and exits 4 (`VS_DECOMMISSIONED_FLOW=1` overrides, its reason named in the commit); it stays the landing's
-   re-mint (core / universe / a family). What follows describes that mint [price:mint-file]. The records tree is the
-   shipped pair's own lineage: every record in `vs/records/` names its minter (its `minter` line); the tree's builder of
-   record is the one `records.py check` prints, and the pair in `vs/src/vs/kernel/wasm/` was linked from those records.
-   Every corpus file is mintable this way, the compiler's own files included: `python3 vs/toolchain/mint-records <work>
-   <copy-of-vs/records> --into-existing --serial <path>=<logical>` (the default `--builder` is the shipped pair). Diff the
-   mint against `vs/records/` and copy exactly what changed: the edited def's record, the record of any def that inlines
+5. **Harvest the changed records — through THE SESSION:** `vs build` (no arguments) reads the records check, plans the
+   stale set by file and family (`vs build --plan` prints it and stops), harvests every stale corpus file through
+   `toolchain/session-start.vs` under the native host beside the kernel ports' re-encode, and checks again; it ends
+   `stale 0 · doubled 0` or exits 1. The harvest writes the records a file mint would (model-migration FAST PATH step 4;
+   MEASURED 2026-11-18, `core.vs` with one form edited: 22.3 s, the edited record and its stamps byte-equal to a file
+   mint's 228.1 s; every caller built against an edited form recompiles with it — its closure over the `built/` stamps).
+   The file mint is not a lane's harvest; it is the landing's re-mint (core / universe / a family) [price:mint-file]:
+   `vs build mint <vs-tree> <cwd> <work> <out-root> [--builder <wasm>] [--into-existing] [--serial] core|universe|<path>=<logical>`
+   (the default builder is the shipped pair), and the eve family's is `vs build eve-mint <vs-tree>
+   toolchain/eve-closure.txt <out-root> [<work>]` on the dev image. The records tree is the shipped pair's own lineage:
+   every record in `vs/records/` names its minter (its `minter` line); the tree's builder of record is the one the records
+   check prints, and the pair in `vs/src/vs/kernel/wasm/` was linked from those records. A mint into a copy is diffed
+   against `vs/records/` and exactly what changed is copied: the edited def's record, the record of any def that inlines
    it, the `built/` stamp renames in dependent defs' directories (add new-named stamps, delete old-named ones, replace
    changed payloads), and the records whose only change is a `minter … cutoff=` line (the evidence that the new pair
-   reproduces the tree's output). `records.py check vs/records` must then read `stale 0 · doubled 0`. When the session
-   writes the records, they are committed as written and the mint leaves this step.
-   - **The provenance rule** (`records.py check` enforces it; `vs/toolchain/records.py`, "THE PROVENANCE RULE"): a
+   reproduces the tree's output). The records check must then read `stale 0 · doubled 0`. When the session writes the
+   records, they are committed as written.
+   - **The provenance rule** (the records check enforces it: `vs.toolchain.records`, `src/vs/toolchain/records.vs`,
+     run by `vs build` and by `toolchain/records.vs check <root>`): a
      record is valid while its source span, its var / macro / template dependencies (its `built/` stamps), its layout
      family (its `layout` line, recomputed from its modules) and its minter's identity are unchanged. A record minted
      by a builder other than the tree's builder of record is valid only when the two are shown equivalent FOR ITS
@@ -71,17 +76,17 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
      and moves no dependent's stamp (provenance lines are outside the digest a stamp names). After a landing replaces
      the pair, the next harvest uses the new pair; the tree reads clean without a second mint. A landing whose pair
      changes how code is emitted re-mints the records that pair emits differently — the universe when that is not
-     known, the records of one layout family (`records.py family vs/records <value|collection>`) when the change is
-     that family's.
+     known, the records of one layout family (`toolchain/records.vs family <root> <value|collection>`) when the change
+     is that family's.
    - A builder's records are sound only if the four witnesses read as expected on a pair linked from them
-     (`docs/build-system/09-build-recipes.md`, Recipe B); a clean `records.py check` says the tree is one lineage by
+     (`docs/build-system/09-build-recipes.md`, Recipe B); a clean records check says the tree is one lineage by
      rule, not that the lineage's builder emits sound code — that is the witnesses' question.
 6. **Push small.** The commit is the edited source files + the changed record files. Nothing else.
 7. **A lane does not build a pair.** No cut, no link, no land, no bake, no battery, no whole suite in a lane: a lane's
    full build proves a tree that will never ship. A lane runs the tests its change names (`vs test <pattern>`). A change
    the dev image serves needs no pair at all. A lane whose job is a proof over a pair (a kernel fix shown to work) runs a
-   **probe pair** [price:probe-pair] — linkstream + one `byform-link` (it builds its own template from the records) —
-   never a full link-land.
+   **probe pair** [price:probe-pair] — `vs build --link <work>`: the harvest and check, the linkstream and one link (it
+   builds its own template from the records) — never a full link-land.
 
 ## 2. Collation — merges and hygiene only
 
@@ -100,18 +105,21 @@ tree or generator file.
 
 ## 3. The landing — one pair production, and the validation its change names
 
-A corpus or kernel change reaches the shipped pair at a landing: the by-form build run once over the merged tree. The
-steps, and nothing else:
+A corpus or kernel change reaches the shipped pair at a landing: the by-form build run once over the merged tree, as ONE
+command — `vs build --land <work> <source-commit> [--kernel] [--tests "<the change's own test files>"]` — which runs
+these steps in order, stops at the first red with its log named, and nothing else:
 
-| step                                                                                                                                   | when                                                                       | price                  |
-| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------- |
-| `KERNEL_KEYSTREAM=1 vs/scripts/kernel-rebuild` (the kernel leg; see _The kernel's build mode_)                                         | only when a kernel source changed                                          | [price:kernel-rebuild] |
-| `KERNEL_KEYSTREAM=1 bash vs/scripts/kernel-module-build runtime` (the runtime leg)                                                     | when the kernel was rebuilt, or `runtime_module.vs` / `runtime.vs` changed | —                      |
-| `python3 vs/toolchain/records.py linkstream <root> <stream>`                                                                           | always                                                                     | [price:linkstream]     |
-| `vs/toolchain/byform-link <work> <stream>` — it builds the template it links over from records first (U4.4 (i): no cut step)           | always                                                                     | [price:link]           |
-| `vs/toolchain/byform-land <work> <source-commit>`                                                                                      | always                                                                     | [price:land]           |
-| copy the nine landed files into `vs/src/vs/kernel/wasm/`; settle `vs/.unresolved-callees` (`bash vs/scripts/check-unresolved-callees`) | always                                                                     | —                      |
-| `vs test <the change's own test files>`                                                                                                | always                                                                     | —                      |
+| step `vs build --land` runs                                                                                                  | when                                                                       | price                  |
+| ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------- |
+| the harvest of the stale set and the records check (§1 step 5); it refuses to link past `stale 0 · doubled 0`                 | always                                                                     | —                      |
+| the kernel leg, `KERNEL_KEYSTREAM=1` set on it, in a fresh rebuild dir; the census (see _The kernel's build mode_)            | `--kernel`: only when a kernel source changed                              | [price:kernel-rebuild] |
+| the runtime leg, `KERNEL_KEYSTREAM=1`, and its census                                                                         | with `--kernel`                                                            | —                      |
+| the linkstream of the records (`vs.toolchain.records`)                                                                        | always                                                                     | [price:linkstream]     |
+| THE LINK (`byform-link`; it builds the template it links over from records first: U4.4 (i), no cut step)                     | always                                                                     | [price:link]           |
+| the land (`byform-land`: its checks and THE SPEED GATE)                                                                       | always                                                                     | [price:land]           |
+| the nine landed files installed into `vs/src/vs/kernel/wasm/`; `vs/.unresolved-callees` read                                  | always                                                                     | —                      |
+| the dev image (§1 step 1) linked over the same stream and shipped beside the pair                                             | always (refused while the records tree has uncommitted changes)            | [price:link-redef]     |
+| `vs test <the change's own test files>`                                                                                       | `--tests`                                                                  | —                      |
 
 A landing whose change is records only costs [price:landing-records]; one that changes a kernel input costs
 [price:landing-kernel].
@@ -171,8 +179,8 @@ from source is never a debugging tool: find and fix in the per-form loop.
 
 ## 4. Independent checks of a landing
 
-`records.py check` over the records tree reads `stale 0 · doubled 0` under the provenance rule (§1.3); `records.py
-verify` binds a sealed artifact to the tree's current records; `toolchain/symtab.vs verify <module> <sidecar> <image> <sha256>` verifies both
+The records check over the records tree (`toolchain/records.vs check <root>`) reads `stale 0 · doubled 0` under the
+provenance rule (§1.3); `toolchain/records.vs verify` binds a sealed artifact to the tree's current records; `toolchain/symtab.vs verify <module> <sidecar> <image> <sha256>` verifies both
 sealed sidecars; pair identity is checked against the landed commit's git blobs, never against printed figures. A
 rebuild from the same records tree reproduces the pair byte for byte. **The fixed-point check** (`vs/toolchain/fixed-point
 run <records-root> <builder> <work> [--link <cut-work>]`) reads both at once: the universe minted by the builder into a

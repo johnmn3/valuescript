@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-deftype
 source src/vs/analyzer.vs
 span sha256:2cc3952b7c661eb0b4958712dfce3aaa8f8539b8e9aa11994504a12f2d48790d 3870
-module fn fn.wasm sha256:8500b5f365f382770ff6c00313163b983a2bc4499799dfc8b57c42c254d2c6b5 4548 kind=1
+module fn fn.wasm sha256:404cdcdde1e1e09ebb0217a25b5b95f0d004efba6dc105ca0cf1acf70d044f9d 4596 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "--vs-field/"
@@ -33,4 +33,4 @@ leaf fn 26 "vs.macros/expand-deftype-leg-kh"
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/leg-field-names
 layout value
-minter d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488 cutoff=b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

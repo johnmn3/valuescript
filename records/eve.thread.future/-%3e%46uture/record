@@ -1,0 +1,13 @@
+vs-record 1
+name eve.thread.future/->Future
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
+order 1000000
+module fn fn.wasm sha256:aa2d3ab66375e0447cff2abb5c624e58950c736c8dc9d8b3e6fb5341092b477c 606 kind=1 arity=65
+leaf fn 0 "eve.thread.future/Future--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--1479808203"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

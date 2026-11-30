@@ -1,0 +1,53 @@
+vs-record 1
+name eve.thread.pool/per-task-pool
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:3a0a9c9b1f8be28d9c4835139cb1402d166fef815a3b01269b53b3556d178c50 455
+module meta meta.wasm sha256:a9233fe7e6d44b06a29fc2bc5d6d5264ed88b48ea48f258c780283fd8ff5defb 1026 kind=0
+module fn fn.wasm sha256:8bd979f753029407218640fbc62407ee1e50925f5af272a546c6908270ac000c 484 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:d49fb4d4c9f7c25007fbad611f101471b70cca372ec96ce1aa8763a5c0ec1761 1451 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/per-task-pool"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01per-task-pool"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A thread of its own for each task (virtual threads where the host has them, BEAM processes): a thread ends as soon\x0a   as nothing waits for it, unless threads are expensive to start here (:spawn-ms), where it lives :keep-alive-ms."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01opts"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "eve.thread.pool/per-task-pool"
+leaf fn.1 0 "vs.base.thread/mesh-active?*"
+leaf fn.1 1 "\x02:block"
+leaf fn.1 2 "\x02:thread"
+leaf fn.1 3 "\x02:parallel"
+leaf fn.1 4 "\x02:closures"
+leaf fn.1 5 "\x02:eval"
+leaf fn.1 6 "\x02:wake"
+leaf fn.1 7 "\x02:futex"
+leaf fn.1 8 "\x02:spawn-ms"
+leaf fn.1 9 "\x02:max-threads"
+leaf fn.1 10 "vs.base.thread/mesh-pool-size*"
+leaf fn.1 11 "\x02:runtime"
+leaf fn.1 12 "\x02:vs"
+leaf fn.1 13 "vs.core/rt-kvmap-own"
+leaf fn.1 14 "\x02:poll"
+leaf fn.1 15 "zipmap"
+leaf fn.1 16 "identity"
+leaf fn.1 17 "get"
+leaf fn.1 18 "vs.core/num-gt"
+leaf fn.1 19 "\x02:per-task"
+leaf fn.1 20 "\x02:kind"
+leaf fn.1 21 "\x02:virtual"
+leaf fn.1 22 "\x02:keep-alive-ms"
+leaf fn.1 23 "merge"
+leaf fn.1 24 "eve.thread.pool/growing-pool"
+inline eve.thread-host/driving
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

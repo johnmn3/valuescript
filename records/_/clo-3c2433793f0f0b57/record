@@ -2,8 +2,7 @@ vs-record 1
 name clo-3c2433793f0f0b57
 source vendor/eve/src/eve/digest.cljc
 span sha256:79bc32f7405d54c8d33f17c7886c7dfc51475d8bd9d6a4aef36652e1f4218d42 758
-order 1011117
-module clo-3c2433793f0f0b57 clo-3c2433793f0f0b57.wasm sha256:b00ec5c7d70679824e911dc6810d8a1b6fe22ce7d1547cde55437055d5100163 3303 kind=1 cid=clo-3c2433793f0f0b57 capc=3 argc=0 arity=67
+module clo-3c2433793f0f0b57 clo-3c2433793f0f0b57.wasm sha256:df02daba99bc7dfc80c0d13ee9e57b890c1b1dfcecdf8dc0c8a8f5475d335841 3502 kind=1 cid=clo-3c2433793f0f0b57 capc=3 argc=0 arity=67
 leaf clo-3c2433793f0f0b57 0 "range"
 leaf clo-3c2433793f0f0b57 1 "seq"
 leaf clo-3c2433793f0f0b57 2 "first"
@@ -21,5 +20,5 @@ leaf clo-3c2433793f0f0b57 13 "mmap/store-i32!"
 leaf clo-3c2433793f0f0b57 14 "mmap/i32!"
 leaf clo-3c2433793f0f0b57 15 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf clo-3c2433793f0f0b57 16 "next"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

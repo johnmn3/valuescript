@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/clear-cofactor
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:9e2c20ba8bfd57a3b40c9328c643334d41aa8653b444039ccc54e0293fd8da9e 109
-module meta meta.wasm sha256:dcb687cf42b06fa1c6c5b9638231cdd67e51bc04b2ca723981aab8aa68fb3162 725 kind=0
-module fn fn.wasm sha256:3d0b1d08ef17a2f6e518f7d92772272d92987261387bfdc979c96dc7006b50ea 1538 kind=1 arity=65
+module meta meta.wasm sha256:23d3de4aaae9ad6f2612ae58f8ecadd1d2d479b7dc87b46f10926dac056b8566 803 kind=0
+module fn fn.wasm sha256:89cd3bbe80d94a798aee6ab057938a055a37108edc88369a1d9477018e64493e 1636 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/clear-cofactor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,5 @@ leaf fn 4 "eve.net.ed25519/fmul"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "eve.net.ed25519/D2"
 inline eve.net.ed25519/padd
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

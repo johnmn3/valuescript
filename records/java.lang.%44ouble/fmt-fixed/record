@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/fmt-fixed
 source src/java/lang/Double.vs
 span sha256:facf5080f0cd997fad8ee9c77c0d78e1888fc3f1fdcdb67e63650232d94d875d 344
-order 1007050
-module fn fn.wasm sha256:463101ae506402aeecb52d4b91fb87d5130c6bf4c0e59c0bde72817bf0897d82 977 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:09e89d71ece85137675e6a4fef575b8eef150cb3d159f6bc500759c864038b45 1136 kind=1 arity=67
 leaf fn 0 "-"
 leaf fn 1 ""
 leaf fn 2 "values-equal"
@@ -16,5 +16,5 @@ leaf fn 8 "repeat"
 leaf fn 9 "apply"
 leaf fn 10 "subs"
 leaf fn 11 "."
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

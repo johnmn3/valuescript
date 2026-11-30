@@ -1,42 +1,50 @@
 vs-record 1
 name vs.analyzer/f1-walk
 source src/vs/analyzer.vs
-span sha256:596fafcb2ba39a1031c5d312aca87f08e33f2f1fb72d688c45ce97940a0ba75f 2073
-module fn fn.wasm sha256:e5bf04d6535a3397922c1838225e465f9ecd2a536307a4d821a76ed5f5ca96ed 7258 kind=1
+span sha256:e1eac73d0c077db7b503fa9e3968ff47e1822e4276a1ed1fb7d5c11d3c9ea61b 3032
+module fn fn.wasm sha256:cead5a074be5035b901d61ab06ca5781e90520992d91a2dfd43cdf2b95ab9d7b 9443 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.analyzer/auto-walk-skip-head?"
-leaf fn 4 "comment"
-leaf fn 5 "is"
-leaf fn 6 "are"
-leaf fn 7 "assert"
-leaf fn 8 "vs.analyzer/mx-macro-for-head"
-leaf fn 9 "vs.analyzer/f1-into-form"
-leaf fn 10 "vs.analyzer/f1-site"
-leaf fn 11 "vs.analyzer/f1-emit-names-culprit"
-leaf fn 12 "vs.analyzer/f1-why?"
-leaf fn 13 "vs.analyzer/f1-walk-q"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "F1-OFF"
-leaf fn 17 "?"
-leaf fn 18 "emit-names"
-leaf fn 19 "println"
-leaf fn 20 "vs.analyzer/f1-walk"
-leaf fn 21 "vs.analyzer/f1-form-locals"
-leaf fn 22 "vs.analyzer/reader-accum-new"
-leaf fn 23 "vs.analyzer/reader-accum-push"
-leaf fn 24 "vs.analyzer/make-list"
-leaf fn 25 "greater-than"
-leaf fn 26 "->>"
-leaf fn 27 "vs.analyzer/f1-core-head?"
-leaf fn 28 "vs.analyzer/f1-thread-last-expand"
-leaf fn 29 "vs.analyzer/f1-emit"
-leaf fn 30 "vs.analyzer/make-vector"
+leaf fn 4 "vs.analyzer/f1-xthread-form?"
+leaf fn 5 "comment"
+leaf fn 6 "is"
+leaf fn 7 "are"
+leaf fn 8 "assert"
+leaf fn 9 "vs.analyzer/mx-macro-for-head"
+leaf fn 10 "vs.analyzer/f1-reduce2"
+leaf fn 11 "vs.analyzer/f1-transduce3"
+leaf fn 12 "vs.analyzer/f1-into2"
+leaf fn 13 "vs.analyzer/f1-sink"
+leaf fn 14 "vs.analyzer/f1-walk"
+leaf fn 15 "vs.analyzer/f1-into-form"
+leaf fn 16 "vs.analyzer/f1-site"
+leaf fn 17 "vs.analyzer/f1-emit-names-culprit"
+leaf fn 18 "vs.analyzer/f1-why?"
+leaf fn 19 "vs.analyzer/f1-walk-q"
+leaf fn 20 "lookup-value"
+leaf fn 21 "deref"
+leaf fn 22 "F1-OFF"
+leaf fn 23 "?"
+leaf fn 24 "emit-names"
+leaf fn 25 "println"
+leaf fn 26 "vs.analyzer/f1-form-locals"
+leaf fn 27 "vs.analyzer/reader-accum-new"
+leaf fn 28 "vs.analyzer/reader-accum-push"
+leaf fn 29 "vs.analyzer/make-list"
+leaf fn 30 "greater-than"
+leaf fn 31 "->>"
+leaf fn 32 "vs.analyzer/f1-core-head?"
+leaf fn 33 "vs.analyzer/f1-thread-last-expand"
+leaf fn 34 "vs.analyzer/par-site?"
+leaf fn 35 "vs.analyzer/par-emit"
+leaf fn 36 "vs.analyzer/f1-emit"
+leaf fn 37 "vs.analyzer/make-vector"
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/f1-thread-form?
 inline vs.analyzer/f1-walk-kids
 inline vs.analyzer/f1-why-off!
+inline vs.analyzer/par-or-emit
 layout value
-minter d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488 cutoff=b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

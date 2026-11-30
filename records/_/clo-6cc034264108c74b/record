@@ -1,0 +1,8 @@
+vs-record 1
+name clo-6cc034264108c74b
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:6aad54fdb0cfc7ff678ad5ec1f8f1b82c646776cc7f161e5a1cca7a0c8beb9b3 892
+module clo-6cc034264108c74b clo-6cc034264108c74b.wasm sha256:3baa3250dd9d927749d59e844fc4218911b99f6e2f8eabba8c3ae8bcf5813b0a 484 kind=1 cid=clo-6cc034264108c74b capc=0 argc=2 arity=66
+leaf clo-6cc034264108c74b 0 "eve.types/translate-protos"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

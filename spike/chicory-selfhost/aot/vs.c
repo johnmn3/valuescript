@@ -29,6 +29,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <signal.h>
 #include <spawn.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -151,6 +152,63 @@ static int manifest_write(const char *list, const char *manifest) {
   return ok && n > 0;
 }
 
+/* copy file `src` to `dst` through `dst`.<pid> and a rename (a reader never sees half a file); 1 on success */
+static int copy_file(const char *src, const char *dst) {
+  char tmp[PATH_MAX + 32], buf[65536];
+  snprintf(tmp, sizeof tmp, "%s.%ld", dst, (long) getpid());
+  FILE *in = fopen(src, "rb"), *out = in ? fopen(tmp, "wb") : 0;
+  int ok = in && out;
+  size_t k;
+  while (ok && (k = fread(buf, 1, sizeof buf, in)) > 0)
+    if (fwrite(buf, 1, k, out) != k) ok = 0;
+  if (in && ferror(in)) ok = 0;
+  if (in) fclose(in);
+  if (out && fclose(out) != 0) ok = 0;
+  if (ok && rename(tmp, dst) != 0) ok = 0;
+  if (!ok) remove(tmp);
+  return ok;
+}
+
+/* THE CURRENT SEED IS THE FRONT: a cache with no front adopts the committed seed <tree>/src/vs/main/front.wasm when
+ * its committed manifest <tree>/src/vs/main/front.sources (`<sha256> <path under the tree>` a line, the seed's own
+ * front.sources with the tree's prefix taken off) still holds for every source — the seed, rebuilt, is itself (a
+ * fixed point: the front rebuilt by a current seed is byte-identical to it). MEASURED before (2026-11-25, 4-core box,
+ * fresh VS_AOT_CACHE / XDG_CACHE_HOME at c9b96f20b4): `vs --help` on a fresh cache rebuilt the front from the seed
+ * every time — 584 s with a stale seed, 532 s with a current one whose rebuild came out byte-identical to it. Any source
+ * changed, or no committed manifest: nothing adopted, the rebuild runs as before. 1 when adopted. */
+static int seed_adopt(const char *dir, const char *seed) {
+  char sman[PATH_MAX + 32], path[PATH_MAX * 2], line[PATH_MAX + 80], hex[65], dst[PATH_MAX + 32], tmp[PATH_MAX + 48],
+       snames[PATH_MAX + 32];
+  int n = 0, ok = 1;
+  snprintf(sman, sizeof sman, "%s/src/vs/main/front.sources", ROOT);
+  FILE *f = fopen(sman, "r");
+  if (!f) return 0;
+  snprintf(tmp, sizeof tmp, "%s/front.sources.%ld", dir, (long) getpid());
+  FILE *out = fopen(tmp, "w");
+  if (!out) { fclose(f); return 0; }
+  while (ok && fgets(line, sizeof line, f)) {
+    line[strcspn(line, "\n")] = 0;
+    if (!*line) continue;
+    if (strlen(line) < 66 || line[64] != ' ' || line[65] == '/') { ok = 0; break; }
+    snprintf(path, sizeof path, "%s/%s", ROOT, line + 65);
+    if (!sha_file(path, hex) || strncmp(hex, line, 64)) { ok = 0; break; }
+    fprintf(out, "%.64s %s\n", line, path);
+    n++;
+  }
+  fclose(f);
+  if (fclose(out) != 0) ok = 0;
+  ok = ok && n > 0;
+  snprintf(snames, sizeof snames, "%s/src/vs/main/front.names", ROOT);
+  snprintf(dst, sizeof dst, "%s/front.names", dir);
+  if (ok && exists(snames) && !copy_file(snames, dst)) ok = 0;
+  snprintf(dst, sizeof dst, "%s/front.wasm", dir);
+  if (ok && !copy_file(seed, dst)) ok = 0;
+  snprintf(dst, sizeof dst, "%s/front.sources", dir);   /* the manifest last, as rebuild publishes it */
+  if (ok && rename(tmp, dst) != 0) ok = 0;
+  if (!ok) remove(tmp);
+  return ok;
+}
+
 /* rebuild the front in <dir> with `builder`; 1 on success */
 static int rebuild(const char *dir, const char *builder, const char *entry) {
   char tmp[PATH_MAX], list[PATH_MAX + 32], log[PATH_MAX + 32], wasm[PATH_MAX + 32], names[PATH_MAX + 32],
@@ -208,24 +266,50 @@ int main(int argc, char **argv) {
     snprintf(seed, sizeof seed, "%s/src/vs/main/front.wasm", ROOT);
     mkdirs(dir);
     if (!(exists(cur) && manifest_current(man))) {
-      /* one rebuild at a time: a launch that finds the lock waits for it, then reads the manifest again */
+      /* one rebuild at a time: a launch that finds the lock waits for it, then reads the manifest again. The lock names
+       * its holder (<lock>/pid); a lock whose holder is gone — a rebuild killed, a box restarted — is taken over, not
+       * waited on. MEASURED before (2026-11-26 8:25 AM ET): a rebuild killed at 6:28 AM left <cache>/front/lock, and
+       * a later `vs -e` waited on it silently for its whole 1,200 s bound, the rebuild never started */
+      char lpid[4200];
+      snprintf(lpid, sizeof lpid, "%s/pid", lock);
+      int said = 0;
       for (;;) {
-        if (mkdir(lock, 0755) == 0) break;
+        if (mkdir(lock, 0755) == 0) {
+          FILE *pf = fopen(lpid, "w");
+          if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); }
+          break;
+        }
         if (errno != EEXIST) die(71, lock, strerror(errno));
+        long holder = 0;
+        FILE *pf = fopen(lpid, "r");
+        if (pf) { if (fscanf(pf, "%ld", &holder) != 1) holder = 0; fclose(pf); }
+        struct stat lst;
+        int gone = holder > 0 ? (kill((pid_t) holder, 0) != 0 && errno == ESRCH)
+                              : (stat(lock, &lst) == 0 && time(0) - lst.st_mtime > 30);   /* no holder named for 30 s */
+        if (gone) {
+          fprintf(stderr, "vs: a front rebuild's lock was left by a process that is gone (%ld): taking it over\n", holder);
+          unlink(lpid);
+          rmdir(lock);
+          continue;
+        }
+        if (!said) { fprintf(stderr, "vs: waiting for the front rebuild in process %ld\n", holder); said = 1; }
         struct timespec ts = {0, 100 * 1000 * 1000};
         nanosleep(&ts, 0);
       }
+      if (!exists(cur) && seed_adopt(dir, seed))
+        fprintf(stderr, "vs: the front is the committed seed %s (its sources unchanged)\n", seed);
       if (!(exists(cur) && manifest_current(man))) {
         const char *builder = exists(cur) ? cur : seed;
-        if (!exists(builder)) { rmdir(lock); die(74, "no front to build the front with (the seed)", seed); }
+        if (!exists(builder)) { unlink(lpid); rmdir(lock); die(74, "no front to build the front with (the seed)", seed); }
         fprintf(stderr, "vs: the front's sources changed; rebuilding it with %s\n", builder);
         int ok = rebuild(dir, builder, entry);
         if (!ok && builder == cur && exists(seed)) {
           fprintf(stderr, "vs: rebuilding the front with the seed %s\n", seed);
           ok = rebuild(dir, seed, entry);
         }
-        if (!ok) { rmdir(lock); die(75, "the front was not rebuilt", 0); }
+        if (!ok) { unlink(lpid); rmdir(lock); die(75, "the front was not rebuilt", 0); }
       }
+      unlink(lpid);
       rmdir(lock);
     }
     front = cur;

@@ -1,0 +1,16 @@
+vs-record 1
+name java.lang.StrictMath/-nextDown
+source src/java/lang/StrictMath.vs
+span sha256:2b3f4e76d55876f5b4aa4e3011586e0520023f35b25989f0da6788162ff2b6f4 158
+order 1000000
+module fn fn.wasm sha256:debf61e643d77dfb161307354e8a05aab0e2c444aee233c908fc39bc51338b9a 4188 kind=1 arity=65
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+leaf fn 2 "java.lang.StrictMath/-nz"
+leaf fn 3 "lookup-value"
+leaf fn 4 "java.lang.StrictMath/-bexp"
+leaf fn 5 "nth"
+leaf fn 6 "java.lang.StrictMath/-pow2"
+leaf fn 7 "greater-than"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -3,7 +3,7 @@ name vs.interop/class-name-of
 source src/vs/interop.vs
 span sha256:b51538482d4ac686583976138b38b31174eabd7ebfc6ce4463042ec2e920bc72 4384
 order 1000000
-module fn fn.wasm sha256:836ac6f51efabba0b377eddd7940084b17e7bae5bddd40351c2a340aa0d26129 6734 kind=1 arity=65
+module fn fn.wasm sha256:ce77b318952e24651f619c52cd3f2fc0df49cd564c53b233b776d18a72c9816f 6832 kind=1 arity=65
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
@@ -87,4 +87,4 @@ leaf fn 79 "vs.core/-volatile?"
 leaf fn 80 "clojure.lang.Volatile"
 leaf fn 81 "java.lang.Object"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

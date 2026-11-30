@@ -1,0 +1,14 @@
+vs-record 1
+name java.io.BufferedReader/next-cr
+source src/java/io/BufferedReader.vs
+span sha256:8a6d732480f4b88a0e1fb427810c1eb1aa4615fab36c2c0b046c07bbf5af9567 256
+order 1000000
+module fn fn.wasm sha256:eb0d9a969571e729d412a0ce01bf524f3ac5b8abe4dde5f9dddbae27928d1c4a 782 kind=1 arity=66
+leaf fn 0 "\x02:cr"
+leaf fn 1 "get"
+leaf fn 2 "\x02:tb"
+leaf fn 3 "\x0d"
+leaf fn 4 "vs.core/rt-str-find"
+leaf fn 5 "count"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-862b3a618e08d010
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:9ef01ae109f872f472a6a2b3be227f80051719442a947f45e28c4b15d1a14b86 418
+module clo-862b3a618e08d010 clo-862b3a618e08d010.wasm sha256:0c2ba6b6eb20f83d2dddc30b57855f393e85d83d49c8c8542b0e4f644acd159a 716 kind=1 cid=clo-862b3a618e08d010 capc=2 argc=1 arity=67
+leaf clo-862b3a618e08d010 0 "nth"
+leaf clo-862b3a618e08d010 1 "eve.array/int32-array"
+leaf clo-862b3a618e08d010 2 "\x02:int32"
+leaf clo-862b3a618e08d010 3 "eve.array/eve-array"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

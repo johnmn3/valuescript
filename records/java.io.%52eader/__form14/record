@@ -1,0 +1,40 @@
+vs-record 1
+name java.io.Reader/__form14
+source src/java/io/Reader.vs
+span sha256:af03ebdc433161610638b6591ee305d32eade66c8f9ddc41d8f1dd4cbd630280 767
+module meta meta.wasm sha256:e27ea30ee3b6d52517caf6e9517463f87b5dfcb9540cb1e34e32261aff9b18ee 1366 kind=0
+leaf meta 0 "java.io.Reader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.lang.Readable"
+leaf meta 6 "java.io.Closeable"
+leaf meta 7 "-readChars"
+leaf meta 8 "clo-9e0706b8ee100006"
+leaf meta 9 "-ready"
+leaf meta 10 "clo-e96a4f9622b37fa4"
+leaf meta 11 "read"
+leaf meta 12 "java.io.Reader/-read"
+leaf meta 13 "make-fn-value"
+leaf meta 14 "skip"
+leaf meta 15 "java.io.Reader/-skip"
+leaf meta 16 "ready"
+leaf meta 17 "clo-62365c347a8afbbb"
+leaf meta 18 "markSupported"
+leaf meta 19 "mark"
+leaf meta 20 "clo-af5e2950c18a8e5a"
+leaf meta 21 "reset"
+leaf meta 22 "clo-93f1089818d53c7c"
+leaf meta 23 "transferTo"
+leaf meta 24 "java.io.Reader/-transfer-to"
+leaf meta 25 "close"
+leaf meta 26 "clo-568594e75c3554d3"
+leaf meta 27 "vs.core/rt-kvmap-own"
+leaf meta 28 "zipmap"
+leaf meta 29 "vs.interop/register-class!"
+inline java.io.Reader/-closed!
+inline java.io.Reader/-st
+inline vs.interop/throw!
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

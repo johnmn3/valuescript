@@ -1,0 +1,24 @@
+vs-record 1
+name clo-b6af103bd737f64f
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-b6af103bd737f64f clo-b6af103bd737f64f.wasm sha256:21320eda8f80b870e74153c7e20aa32b9b691c261f1bce295a0da16f2e2c27be 1250 kind=1 cid=clo-b6af103bd737f64f capc=0 argc=1 arity=65
+leaf clo-b6af103bd737f64f 0 "seq?"
+leaf clo-b6af103bd737f64f 1 "seq-to-map-for-destructuring"
+leaf clo-b6af103bd737f64f 2 "\x02:protocol"
+leaf clo-b6af103bd737f64f 3 "get"
+leaf clo-b6af103bd737f64f 4 "\x02:methods"
+leaf clo-b6af103bd737f64f 5 "\x01IPrintWithWriter"
+leaf clo-b6af103bd737f64f 6 "symbol?"
+leaf clo-b6af103bd737f64f 7 "cljs.core"
+leaf clo-b6af103bd737f64f 8 "namespace"
+leaf clo-b6af103bd737f64f 9 "vs.core/num-equals"
+leaf clo-b6af103bd737f64f 10 "name"
+leaf clo-b6af103bd737f64f 11 "symbol"
+leaf clo-b6af103bd737f64f 12 "first"
+leaf clo-b6af103bd737f64f 13 "\x02:args"
+leaf clo-b6af103bd737f64f 14 "\x02:body"
+leaf clo-b6af103bd737f64f 15 "\x01fn"
+leaf clo-b6af103bd737f64f 16 "list*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

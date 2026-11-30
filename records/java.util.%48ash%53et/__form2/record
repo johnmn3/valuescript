@@ -2,7 +2,7 @@ vs-record 1
 name java.util.HashSet/__form2
 source src/java/util/HashSet.vs
 span sha256:dca38713edfdb7d735908101ccbb1f9113fcfac38073c95cc43c39974fed9a9b 233
-module meta meta.wasm sha256:58cf460b0843c47cbd5bed4f2be1a73f3c9533611ea2620f2d611cce827e89b1 679 kind=0
+module meta meta.wasm sha256:d3a9c901b63c5f9058b8ba9f1c903427f43dd214bcd5fc5b2673993db7d763ed 757 kind=0
 leaf meta 0 "java.util.HashSet"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.util.AbstractSet"
@@ -16,5 +16,5 @@ leaf meta 9 "\x02:ctor"
 leaf meta 10 "java.util.HashSet/-ctor"
 leaf meta 11 "vs.core/rt-kvmap-own"
 leaf meta 12 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

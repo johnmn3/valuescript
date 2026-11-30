@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/cljs-local-dotted?
+source src/vs/analyzer.vs
+span sha256:30ed2bf63f7496883347f3cc88d9ae1965f5af14f091a4fd815226c2372e5c6d 344
+module fn fn.wasm sha256:b7c53775a803220bfa7cb41568d6cee3d9f783411a9f5d949be50fe1af85f3cd 2051 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "subs"
+leaf fn 2 "conj"
+leaf fn 3 "."
+leaf fn 4 "count"
+leaf fn 5 "greater-than"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer-scope/sc-lookup"
+leaf fn 8 "vs.analyzer-scope/bind-scope"
+leaf fn 9 "local"
+inline vs.analyzer/cljs-dots
+inline vs.analyzer/scope-local
+layout value
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

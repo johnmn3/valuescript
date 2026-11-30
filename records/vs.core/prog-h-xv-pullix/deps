@@ -6,6 +6,7 @@
 bit-and
 bit-shift-right
 vs.core/prog-h-hof-xfdone
+vs.core/prog-h-xv-pull-lines
 vs.core/prog-h-xv-step1
 vs.core/rt-call1
 vs.core/rt-hof-at

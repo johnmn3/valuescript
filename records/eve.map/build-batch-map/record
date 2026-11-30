@@ -2,9 +2,9 @@ vs-record 1
 name eve.map/build-batch-map
 source vendor/eve/src/eve/map.cljc
 span sha256:25584fca8f9ae76f42ad5e5d3c9474b9f5578fae5208acd5cfa51cdba1accaec 1437
-module meta meta.wasm sha256:aab6d1b8209fb9babc26f31e0c58d3c07458ad91a9bd98a9b3f0fe4fa74d1514 727 kind=0
-module value value.wasm sha256:6bd9ac2381f18299ad3f2964c19aacd5387ebacac62128455180ce99ce745083 397 kind=2
-module meta.1 meta.1.wasm sha256:abb94819784ab42f97ece6e8ad6571c9ff0ac05822da172d7b33b6e273e699d9 620 kind=0
+module meta meta.wasm sha256:7f65c49c6442a9645b3e855f605ad39df05ee654886bf886dd05b1624e55fffd 805 kind=0
+module value value.wasm sha256:5362b6e7e5748c46577fc7ff20fc0b3dc9264421a9b3562124819422641ad7c1 475 kind=2
+module meta.1 meta.1.wasm sha256:35ec7d413d04b902a88a37efc9150c29142088b22b49a7179a8b11be872c68de 698 kind=0
 module fn fn.wasm sha256:fe4cc5a026757933d0815140ab71eb86945268206185743f72d60d737a153684 943 kind=1 arity=66
 leaf meta 0 "eve.map/build-batch-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -47,4 +47,4 @@ leaf fn 7 "vs.core/char-count"
 leaf fn 8 "eve.map/write-map-header!"
 leaf fn 9 "eve.map/hash-map-from-header"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

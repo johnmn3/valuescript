@@ -1,0 +1,46 @@
+vs-record 1
+name eve.jlog/rid-at
+source vendor/eve/src/eve/jlog.cljc
+span sha256:b4c44bf27897cd480e2038c963c7188d934a9b201bc7d51a2b981f2d22b5f6b2 211
+module meta meta.wasm sha256:7d67cc123c7c674ff1a5957e8eca71327d653e9143594e1930b328108eba43d8 946 kind=0
+module fn fn.wasm sha256:6cb49577012c3b1093b97ae4feac0d57ac3e1e279ecdcd0ff2316c1fbc78475e 17223 kind=1 arity=66
+leaf meta 0 "eve.jlog/rid-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rid-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The request id of a trailer at P in B, or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01p"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "eve.jlog/RID_BYTES"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "alength"
+leaf fn 5 "=="
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/num-bor"
+leaf fn 11 "vs.core/num-uint"
+leaf fn 12 "vs.core/num-long"
+leaf fn 13 "eve.jlog/RID_TAG"
+leaf fn 14 "identity"
+inline eve.int32/i32
+inline eve.jlog/get-i32
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

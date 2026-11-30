@@ -2,10 +2,8 @@ vs-record 1
 name eve.tally/varray-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:981404c898bcf5d88ff8c58a5c4312e4b2905ce11a25565196d2c8e37e846fdc 763
-module meta meta.wasm sha256:fb40ef50569e2093d542609aa166d7e9e7c1a299a587ea2d85bb669f325194bf 992 kind=0
-module fn fn.wasm sha256:eec9efbe8b63b81826f019a7c5f9ca1fbaa43b01979c31e264bf870d992f7e42 16378 kind=1 arity=66
-module clo-9d95621956f149e6 clo-9d95621956f149e6.wasm sha256:499fbf4b49dee6ad6c83b1f912ded86e16bc88254aed6c44950214471db19dbe 4479 kind=1 cid=clo-9d95621956f149e6 capc=2 argc=1 arity=67
-module clo-dd54c3fa30826f4a clo-dd54c3fa30826f4a.wasm sha256:beffbeb4ecb6678c0b8932ad60400f078a75aa55b5d87ec84e36904643103204 768 kind=1 cid=clo-dd54c3fa30826f4a capc=2 argc=1 arity=67
+module meta meta.wasm sha256:63024d985c6c6527acf85fdb27ab2be046e94a53af13c6c616c96817377fdeed 1070 kind=0
+module fn fn.wasm sha256:1ef9b38612a040cc39575df23521cdb67c30175758c28e1879ec89e539ce02d0 16275 kind=1 arity=66
 leaf meta 0 "eve.tally/varray-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,10 +26,10 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "mmap/load-i32"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 4 "mmap/load-i32"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "vs.core/num-ge"
 leaf fn 9 "mmap/u8"
 leaf fn 10 "eve.deftype-proto.alloc/-sio-read-u8"
@@ -50,29 +48,13 @@ leaf fn 22 "vs.core/num-inc"
 leaf fn 23 "vs.core/num-long"
 leaf fn 24 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 25 "lookup-value"
-leaf fn 26 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 27 "vs.core/num-lt"
-leaf fn 28 "conj"
-leaf clo-9d95621956f149e6 0 "nth"
-leaf clo-9d95621956f149e6 1 "number?"
-leaf clo-9d95621956f149e6 2 "vs.core/rt-lng-bits"
-leaf clo-9d95621956f149e6 3 "vs.core/num-mul"
-leaf clo-9d95621956f149e6 4 "vs.core/num-add"
-leaf clo-9d95621956f149e6 5 "mmap/i32"
-leaf clo-9d95621956f149e6 6 "vs.core/num-bnot"
-leaf clo-9d95621956f149e6 7 "mmap/load-i32"
-leaf clo-9d95621956f149e6 8 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-9d95621956f149e6 9 "vs.core/num-long"
-leaf clo-9d95621956f149e6 10 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf clo-9d95621956f149e6 11 "lookup-value"
-leaf clo-9d95621956f149e6 12 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf clo-9d95621956f149e6 13 "vs.core/num-lt"
-leaf clo-dd54c3fa30826f4a 0 "nth"
-leaf clo-dd54c3fa30826f4a 1 "identical?"
-leaf clo-dd54c3fa30826f4a 2 "=="
+leaf fn 26 "vs.core/num-ulong"
+leaf fn 27 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 28 "vs.core/num-lt"
+leaf fn 29 "conj"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/live?
 inline eve.tally/tag-kind
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

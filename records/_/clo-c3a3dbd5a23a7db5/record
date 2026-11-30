@@ -1,0 +1,8 @@
+vs-record 1
+name clo-c3a3dbd5a23a7db5
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:7346b37f40acdbf9554ebf38c998bdf83a7e1dd8b86149ff5a6729812ff8df60 110
+module clo-c3a3dbd5a23a7db5 clo-c3a3dbd5a23a7db5.wasm sha256:7d8b2806609bb4fb9b1f9ae50d1681379e5661440291b89dd0d5dde3ffc56ae1 439 kind=1 cid=clo-c3a3dbd5a23a7db5 capc=0 argc=1 arity=65
+leaf clo-c3a3dbd5a23a7db5 0 "chunk-rest"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -5,7 +5,7 @@
    derive / underive (the 2-arity forms) are swaps of it. Dispatch reads deref the atoms (no cache to invalidate).
    (a)-(e) pin today's behaviour (the regression baseline); (f) runs the writes from futures — on `vs test` the futures share
    one thread, so it cannot race here; its racing leg is the replay-safe mesh program
-   vs/wasm-threads/tests/progs/g1_y3_multi_contention.vs (`vs mesh <it> --workers 2`). vs-test-timeout: 300"
+   vs/wasm-threads/tests/progs/g1_y3_multi_contention.vs (`vs run --workers 2 <it>`). vs-test-timeout: 300"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 

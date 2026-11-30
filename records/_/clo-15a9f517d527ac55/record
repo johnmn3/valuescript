@@ -1,0 +1,12 @@
+vs-record 1
+name clo-15a9f517d527ac55
+source vendor/eve/src/eve/atom.cljc
+span sha256:209fad762246ea996616213e5a3a8e7f348461853855cde3a62e35205e1f6025 1151
+module clo-15a9f517d527ac55 clo-15a9f517d527ac55.wasm sha256:8708b03e18fb1097c7ed6c467d42b5ada1c1c627c4a642c30d2238117bdbb4db 637 kind=1 cid=clo-15a9f517d527ac55 capc=2 argc=0 arity=66
+leaf clo-15a9f517d527ac55 0 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf clo-15a9f517d527ac55 1 "lookup-value"
+leaf clo-15a9f517d527ac55 2 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-15a9f517d527ac55 3 "vs.core/rt-ptab-call2"
+leaf clo-15a9f517d527ac55 4 "eve.atom/pin-epoch!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

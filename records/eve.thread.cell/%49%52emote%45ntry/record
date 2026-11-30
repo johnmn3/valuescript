@@ -1,0 +1,45 @@
+vs-record 1
+name eve.thread.cell/IRemoteEntry
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:c292057856fa086fa87550cf6b1b023f9a88bfbd5bed5a4a705f8c45475f0ff4 409
+module value value.wasm sha256:c653fe5b867aba49fc12ffa1f70842ca4a820905cad20e5d1150b228895b097c 494 kind=2
+module meta meta.wasm sha256:d2fa64651e17785402af464898c2eb77c91a65df2ac9f2bee4bd0e0afe18b121 493 kind=0
+module meta.1 meta.1.wasm sha256:daa6dbec1970265dd5ffc5db83483cacb56de8c04153c4edbc3ae8c3f62e924f 766 kind=0
+module meta.2 meta.2.wasm sha256:2c036f86ff970fd21713e5ec8a6700c5a0014c4a46e02444f07d54cd250ff5fb 752 kind=0
+leaf value 0 "eve.thread.cell/IRemoteEntry"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.cell/IRemoteEntry"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.thread.cell/IRemoteEntry--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread.cell"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IRemoteEntry--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.thread.cell/IRemoteEntry--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.thread.cell"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IRemoteEntry--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.thread.cell/IRemoteEntry--vs-fn
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

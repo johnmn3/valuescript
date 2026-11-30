@@ -1,0 +1,10 @@
+vs-record 1
+name clo-eb1803b72dd804f6
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:08bfc8f8d3a92fe87d7642e9940ac4be589eaff1cd6522763768a78f6e3c2375 506
+module clo-eb1803b72dd804f6 clo-eb1803b72dd804f6.wasm sha256:c084cb48d0b3c191340d7fdd08bf43ddf1e6115e602f186ca9f70c7009066419 546 kind=1 cid=clo-eb1803b72dd804f6 capc=1 argc=2 arity=67
+leaf clo-eb1803b72dd804f6 0 "get"
+leaf clo-eb1803b72dd804f6 1 "eve.flat.chunk/to-rep"
+leaf clo-eb1803b72dd804f6 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

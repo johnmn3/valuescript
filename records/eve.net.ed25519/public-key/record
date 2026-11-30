@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/public-key
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:dd4541630b4024bb72dccda03d15c9a7cfe887265131b1aebfe63e2c2ae2f506 144
-module meta meta.wasm sha256:7ef7bfc8ecd08e8ee1f5d20730fff53c001c0f4527a5a3c731c4b0964051c40f 771 kind=0
-module fn fn.wasm sha256:14bfde63ffdf56744f4ccac37f27815ca5db55ede1747bb9c6895c57065b4966 1359 kind=1 arity=65
+module meta meta.wasm sha256:8f4bf59cc1aff1150faba6c845d58ff26fc55d362f1d9428fea44433f4996798 849 kind=0
+module fn fn.wasm sha256:1c0d1716b779a23f6f5b9b5ae67ab64e2adc792664603a8821252bc335443869 1457 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/public-key"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ inline eve.net.ed25519/pack
 inline eve.net.ed25519/scalarbase
 inline eve.net.ed25519/seed-hash
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

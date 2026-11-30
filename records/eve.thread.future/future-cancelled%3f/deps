@@ -1,0 +1,9 @@
+clojure.core/merge
+eve.thread.descriptor/cancelled?
+eve.thread.future/descriptor-of
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of
+vs.macros/defn-core

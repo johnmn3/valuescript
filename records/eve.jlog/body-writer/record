@@ -1,0 +1,30 @@
+vs-record 1
+name eve.jlog/body-writer
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9e580020468d1ea9bc9c9b1b62b32951243962a9985096f86bd62dba706d59fd 307
+module meta meta.wasm sha256:b913793dea829563e462fe33b3080e7325ea98bd2dc5900f40a9d0795197a541 878 kind=0
+module fn fn.wasm sha256:e9a9679ada62c0e8746affa5daf5509226e27420007f824b6d51b386bebb032e 660 kind=1 arity=65
+leaf meta 0 "eve.jlog/body-writer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01body-writer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A byte array of N bytes and a cursor: [b put-i32! put-bytes!]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "byte-array"
+leaf fn 1 "identity"
+leaf fn 2 "volatile!"
+leaf fn 3 "clo-e3882fdaf0eb399c"
+leaf fn 4 "clo-a707eecbcbedddc3"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

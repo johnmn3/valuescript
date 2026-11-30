@@ -1,0 +1,21 @@
+vs-record 1
+name java.lang.StrictMath/divideExact
+source src/java/lang/StrictMath.vs
+span sha256:7c5f4a270036948a00aa5950ab80def965727461a410bd1b6e5996cd7d89289b 180
+order 1000000
+module fn fn.wasm sha256:4a875deb47f0205ad76a7a6e25f860345b4def0bf4956d6a701859faa00e943d 1146 kind=1 arity=66
+leaf fn 0 "divideExact"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArithmeticException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "/ by zero"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "less-or-equal"
+leaf fn 11 "long overflow"
+leaf fn 12 "quot"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

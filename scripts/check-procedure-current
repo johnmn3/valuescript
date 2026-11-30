@@ -12,7 +12,7 @@
 # main that this branch has not merged does. The procedure files: vs/docs/procedure.md (the one copy of the procedure),
 # the price ledger vs/toolchain/prices.tsv, root CLAUDE.md and root AGENTS.md (they point at it and carry the agents'
 # other build rules), vs/docs/build.md, and the build tools under vs/toolchain (bake-cut, byform-*, price-guard,
-# mint-records, records.py, chain, README.md).
+# vs-build.vs, session-start.vs, records.py, chain, README.md).
 #
 # Exit 0 CURRENT · 3 STALE (prints the files and main's commits to merge) · 0 with UNKNOWN when origin/main cannot be
 # read (offline: a warning, never a block). Callers: the session-start hook (prints it at every session start)
@@ -33,7 +33,7 @@ REPO="$(git -C "$VS" rev-parse --show-toplevel 2>/dev/null)"; [ -n "$REPO" ] || 
 quiet=0; [ "${1:-}" = --quiet ] && quiet=1
 FILES=("${P}docs/procedure.md" "${P}toolchain/prices.tsv" CLAUDE.md AGENTS.md "${P}docs/build.md"
        "${P}toolchain/bake-cut" "${P}toolchain/byform-link" "${P}toolchain/byform-land"
-       "${P}toolchain/price-guard" "${P}toolchain/mint-records" "${P}toolchain/records.py" "${P}toolchain/chain" "${P}toolchain/README.md")
+       "${P}toolchain/price-guard" "${P}toolchain/vs-build.vs" "${P}toolchain/session-start.vs" "${P}toolchain/records.py" "${P}toolchain/chain" "${P}toolchain/README.md")
 cd "$REPO" || exit 0
 timeout 30 git fetch -q origin main 2>/dev/null
 if ! git rev-parse -q --verify origin/main > /dev/null; then

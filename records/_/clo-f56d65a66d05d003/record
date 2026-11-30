@@ -1,0 +1,13 @@
+vs-record 1
+name clo-f56d65a66d05d003
+source src/java/util/Arrays.vs
+span sha256:fde10d188873670efbb9bb284b2d917c0f8d8192ce41b0474d0e51c553921e3f 1570
+module clo-f56d65a66d05d003 clo-f56d65a66d05d003.wasm sha256:b63cc548d3fdc7294e6abc9d9efe3911e3048af590a947ad64e1143113842251 600 kind=1 cid=clo-f56d65a66d05d003 capc=0 argc=1 arity=65
+leaf clo-f56d65a66d05d003 0 "\x02:vs-type"
+leaf clo-f56d65a66d05d003 1 "java.lang.UnsupportedOperationException"
+leaf clo-f56d65a66d05d003 2 "\x02:message"
+leaf clo-f56d65a66d05d003 3 "\x02:cause"
+leaf clo-f56d65a66d05d003 4 "vs.core/rt-kvmap-own"
+leaf clo-f56d65a66d05d003 5 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

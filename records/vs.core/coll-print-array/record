@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-print-array
 source src/vs/core.vs
 span sha256:7e1ac950f12aa1b60c0ab3e4823ba64c8d3e6b2693178ba6ad2483a495c4a775 580
-module fn fn.wasm sha256:3f0364b468ab3777778837afe5d5a4056a9b5fcd9df55762ec967484cfc48f99 5444 kind=1
+module fn fn.wasm sha256:54e683020bb1d579f0180400fd5033565b35b03f9ef55f983d0f50cd65b7dc0d 7951 kind=1
 leaf fn 0 "_type"
 leaf fn 1 "aget"
 leaf fn 2 "vector"
@@ -11,25 +11,27 @@ leaf fn 4 "map-entry"
 leaf fn 5 "["
 leaf fn 6 "alength"
 leaf fn 7 ""
-leaf fn 8 "vs.core/vs-pr-str"
-leaf fn 9 " "
-leaf fn 10 "vs.core/__vs-strConcat"
-leaf fn 11 "]"
-leaf fn 12 "list"
-leaf fn 13 "("
-leaf fn 14 ")"
-leaf fn 15 "js-map"
-leaf fn 16 "sorted-map"
-leaf fn 17 "{"
-leaf fn 18 ", "
-leaf fn 19 "}"
-leaf fn 20 "js-set"
-leaf fn 21 "sorted-set"
-leaf fn 22 "set"
-leaf fn 23 "#{"
+leaf fn 8 "vs.core/rt-scope-open-mark"
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "vs.core/vs-pr-str"
+leaf fn 11 " "
+leaf fn 12 "vs.core/__vs-strConcat"
+leaf fn 13 "]"
+leaf fn 14 "list"
+leaf fn 15 "("
+leaf fn 16 ")"
+leaf fn 17 "js-map"
+leaf fn 18 "sorted-map"
+leaf fn 19 "{"
+leaf fn 20 ", "
+leaf fn 21 "}"
+leaf fn 22 "js-set"
+leaf fn 23 "sorted-set"
+leaf fn 24 "set"
+leaf fn 25 "#{"
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 inline vs.core/coll-print-jsmap-pairs
 inline vs.core/print-elems
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

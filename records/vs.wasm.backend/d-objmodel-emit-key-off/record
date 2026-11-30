@@ -2,10 +2,13 @@ vs-record 1
 name vs.wasm.backend/d-objmodel-emit-key-off
 source src/vs/wasm/backend.vs
 span sha256:b6d1d1a2c6c9ef1526495bc52982d0d8eb9de586598a087bd7278c35c3f949b6 178
-module fn fn.wasm sha256:09281adf0a267ce64e334c305f44b57d235c980f0ce106ec4463f61ac1448607 489 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/objmodel-arm-fi"
-leaf fn 2 "vs.wasm.backend/d-w6k-emit-key-off"
+module fn fn.wasm sha256:453a64c101066cf0a3d5389ce6124d677c48de116ef0fdce0963a1a0efdd212b 532 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.compiler-utils/form-nth"
+leaf fn 3 "vs.jit-wasm/objmodel-arm-fi"
+leaf fn 4 "vs.wasm.backend/d-w6k-emit-key-off"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

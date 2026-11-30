@@ -2,56 +2,71 @@ vs-record 1
 name vs.wasm.backend/d-w3-emit-eq
 source src/vs/wasm/backend.vs
 span sha256:6674bf3f85f880b0044945885b2c12e34392c0ed87ea3ffd20bfdce89690f40b 1733
-module fn fn.wasm sha256:c9635504eca1fd453b125d2866e897300c2d5775a3c5ab53d706a09d22f9daff 5748 kind=1
+module fn fn.wasm sha256:175a782f30898634240a543020e83c55d9df6291796960b7fb8c9bb787d5a26e 5507 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/expr-machine-type"
-leaf fn 2 "\x01wasm\x00not="
-leaf fn 3 "\x01wasm\x00="
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit-wasm/uni-flag"
-leaf fn 6 "vs.jit-wasm/w5-value-mt"
-leaf fn 7 "vs.wasm.backend/host-type"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.jit-wasm/host-call-abi"
-leaf fn 10 "vs.wasm.backend/gap-mode"
-leaf fn 11 "deref"
-leaf fn 12 "vs.wasm.backend/gap-why-mode"
-leaf fn 13 "VS_UNI_FRAME"
-leaf fn 14 "System/getenv"
-leaf fn 15 "why"
-leaf fn 16 "reset!"
-leaf fn 17 "UNI-GAP"
-leaf fn 18 "w3-emit-eq: a host-call frame (h.eq; not this frame)"
-leaf fn 19 "println"
-leaf fn 20 "vs.jit-wasm/emit-gap"
-leaf fn 21 "\x02:dsl-gap"
-leaf fn 22 "vs.core/rt-kvmap-own"
-leaf fn 23 "throw-error"
-leaf fn 24 "\x01wasm\x00i32-trunc-f64-s"
-leaf fn 25 "vs.jit-wasm/w5-rung-type?"
-leaf fn 26 "vs.wasm.backend/d-emit-rung"
-leaf fn 27 "vs.compiler-utils/pair"
-leaf fn 28 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 29 "vs.compiler-utils/pair-form"
-leaf fn 30 "vs.compiler-utils/dsl-list2"
-leaf fn 31 "vs.compiler-utils/dsl-list3"
-leaf fn 32 "vs.jit-wasm/uni-neq-off"
-leaf fn 33 "vs.jit-wasm/uni-eq-off"
-leaf fn 34 "vs.jit-wasm/w5-eq-arm-fi"
-leaf fn 35 "greater-or-equal"
-leaf fn 36 "vs.jit-wasm/str-idem-arg?"
-leaf fn 37 "vs.wasm.backend/d-emit-eq-typekey"
-leaf fn 38 "vs.wasm.backend/d-host-operand-c"
-leaf fn 39 "vs.jit-wasm/wu-fi-d2"
-leaf fn 40 "vs.compiler-utils/form-conj"
-leaf fn 41 "vs.wasm.backend/callee"
-leaf fn 42 "vs.compiler-utils/dsl-list*"
-leaf fn 43 "w3-emit-eq: a non-numeric operand outside a host-call frame (the current frame gaps)"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w13-expr-mt"
+leaf fn 4 "\x01wasm\x00not="
+leaf fn 5 "\x01wasm\x00="
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.jit-wasm/uni-flag"
+leaf fn 8 "vs.jit-wasm/w5-value-mt"
+leaf fn 9 "vs.wasm.backend/host-type"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.jit-wasm/host-call-abi"
+leaf fn 12 "vs.wasm.backend/gap-mode"
+leaf fn 13 "deref"
+leaf fn 14 "vs.wasm.backend/gap-why-mode"
+leaf fn 15 "VS_UNI_FRAME"
+leaf fn 16 "System/getenv"
+leaf fn 17 "why"
+leaf fn 18 "reset!"
+leaf fn 19 "UNI-GAP"
+leaf fn 20 "w3-emit-eq: a host-call frame (h.eq; not this frame)"
+leaf fn 21 "println"
+leaf fn 22 "vs.jit-wasm/emit-gap"
+leaf fn 23 "\x02:dsl-gap"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "throw-error"
+leaf fn 26 "kind"
+leaf fn 27 "vs.wasm.backend/d-emit-idx"
+leaf fn 28 "vs.core/rt-flist3"
+leaf fn 29 "vs.core/rt-flist2"
+leaf fn 30 "not="
+leaf fn 31 "vs.jit-wasm/wasm-intern-str"
+leaf fn 32 "="
+leaf fn 33 "vs.jit-wasm/w5-env-get"
+leaf fn 34 "greater-or-equal"
+leaf fn 35 "vs.jit-wasm/str-idem-arg?"
+leaf fn 36 "vs.wasm.backend/d-emit-eq-typekey"
+leaf fn 37 "vs.wasm.backend/d-host-operand-c"
+leaf fn 38 "vs.jit-wasm/wu-fi-d2"
+leaf fn 39 "vs.form-runtime/formCount"
+leaf fn 40 "vs.kernel-collections/reader_accum_new"
+leaf fn 41 "vs.form-runtime/formNth"
+leaf fn 42 "vs.kernel-collections/reader_accum_push"
+leaf fn 43 "vs.form-runtime/makeList"
+leaf fn 44 "vs.wasm.backend/callee"
+leaf fn 45 "vs.compiler-utils/dsl-list*"
+leaf fn 46 "w3-emit-eq: a non-numeric operand outside a host-call frame (the current frame gaps)"
+leaf fn 47 "vs.jit-wasm/w5-rung-type?"
+leaf fn 48 "vs.wasm.backend/d-emit-rung"
+leaf fn 49 "vs.wasm.backend/d-emit-as-boxed"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/expr-machine-type
+inline vs.jit-wasm/ir-lit-kind
+inline vs.jit-wasm/uni-eq-off
+inline vs.jit-wasm/uni-neq-off
+inline vs.jit-wasm/w5-eq-arm-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
-inline vs.wasm.backend/d-emit-idx
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

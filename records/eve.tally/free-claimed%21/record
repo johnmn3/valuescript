@@ -1,10 +1,9 @@
 vs-record 1
 name eve.tally/free-claimed!
 source vendor/eve/src/eve/tally.cljc
-span sha256:54e620a1423dffcf1c913a2f204ad3e94079753d90e5271a6703ec9ceef0ce78 857
-module meta meta.wasm sha256:906b1dc1b03154af5f6bc411d5be5ba0964c2c98d2fa2af3da8797667cbba6fd 1241 kind=0
-module fn fn.wasm sha256:f946c6a2b6fa20568d6b9afd2f60df00e1b038274be6463881faf03194840018 15709 kind=1 arity=70
-module clo-7b70d8106aaa4d4a clo-7b70d8106aaa4d4a.wasm sha256:f1a0abee51bec06458e97a73322bd6195fe1a6a44df7e95f6b1f8f4eb581465c 606 kind=1 cid=clo-7b70d8106aaa4d4a capc=3 argc=0 arity=67
+span sha256:bb07bda4c1fb835d470a28efb26e3316c859fbe7accd980824191ea784219b0f 889
+module meta meta.wasm sha256:7f18a8f59fc68838830f7931a581bd06d7b4fd77b3f62bcdd66dde893c9e1ba1 1319 kind=0
+module fn fn.wasm sha256:0b2f0a99f3025612ef93959790396d8cae3cc1436ea1bd1e1c92ac6beebb8742 16022 kind=1 arity=70
 leaf meta 0 "eve.tally/free-claimed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,7 +42,7 @@ leaf fn 12 "vs.core/num-bor"
 leaf fn 13 "eve.deftype-proto.serialize/type-refs-registry"
 leaf fn 14 "deref"
 leaf fn 15 "vs.core/num-int"
-leaf fn 16 "get-in"
+leaf fn 16 "get"
 leaf fn 17 "some?"
 leaf fn 18 "nth"
 leaf fn 19 "mmap/store-i32!"
@@ -58,9 +57,8 @@ leaf fn 27 "seq"
 leaf fn 28 "first"
 leaf fn 29 "eve.tally/drop-one!"
 leaf fn 30 "next"
-leaf clo-7b70d8106aaa4d4a 0 "clo-f2e056874fd0d071"
 inline eve.slab-io/free!
 inline eve.slab-io/region-store-i32!
 inline eve.tally/readable?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

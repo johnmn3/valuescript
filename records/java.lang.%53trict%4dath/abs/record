@@ -1,0 +1,24 @@
+vs-record 1
+name java.lang.StrictMath/abs
+source src/java/lang/StrictMath.vs
+span sha256:cd316610b853a27fea43f4a77a82daa2cc88dbb123ebf4cf944cbdff25032b5e 365
+order 1000000
+module fn fn.wasm sha256:323c4a2082d192a1c22eb1c00a3b20f7793ab3bc18bcfb9f477e497bfe32a030 1525 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "abs"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.core/num-float?"
+leaf fn 14 "NaN?"
+leaf fn 15 "vs.core/rt-dbl"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

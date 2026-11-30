@@ -2,8 +2,7 @@ vs-record 1
 name clo-5b517240238764dd
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:e7d1b7f6c9dfa7129d8890b3574e49e02efbadaf6435df11a20bd9fb2db602b1 139
-order 1010519
-module clo-5b517240238764dd clo-5b517240238764dd.wasm sha256:5b259d9406674184e69c8cd1d302695f8bd1b06d28a3df8710cbba7a3a9d24c9 6860 kind=1 cid=clo-5b517240238764dd capc=0 argc=2 arity=66
+module clo-5b517240238764dd clo-5b517240238764dd.wasm sha256:710e5f8a8656ca75a08ba0bffaca7ea673b6d002ff3d1fe5dcb63e36b0079c89 7057 kind=1 cid=clo-5b517240238764dd capc=0 argc=2 arity=66
 leaf clo-5b517240238764dd 0 "number?"
 leaf clo-5b517240238764dd 1 "vs.core/rt-lng-bits"
 leaf clo-5b517240238764dd 2 "vs.core/num-mul"
@@ -38,4 +37,4 @@ leaf clo-5b517240238764dd 30 "vs.core/rt-struct-set-mut"
 leaf clo-5b517240238764dd 31 "vs.core/num-bnot"
 leaf clo-5b517240238764dd 32 "mmap/i32"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

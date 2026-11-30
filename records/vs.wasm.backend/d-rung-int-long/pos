@@ -1,70 +1,59 @@
 == fn
 vs-pos 1 relative
-b0+19 2 6 11 6 57
-b0+21 2 6 27 6 47
-b0+57 2 6 11 6 57
-b0+68 2 6 3 24 89
-b0+70 2 8 7 8 16
-b0+160 2 7 5 24 88 cond
-b0+165 2 9 7 9 16
-b0+255 2 12 9 12 69 when
-b0+257 2 9 17 9 90
-b0+259 2 -1 5 -1 35
-b0+267 2 9 17 9 90
-b0+271 2 12 9 12 69 when
-b0+272 2 11 16 11 29 vs.wasm.backend/rung-s
-b0+389 2 11 7 24 87
-b0+391 2 11 33 11 46 vs.wasm.backend/rung-s
-b0+508 2 11 7 24 87
-b0+510 2 11 52 11 68
-b0+516 2 11 7 24 87
-b0+518 2 12 15 12 25
-b0+552 2 11 7 24 87
-b0+758 2 -2 45 -2 65
-b0+778 2 -2 22 -2 77
-b0+868 2 -2 45 -2 65
-b0+877 2 11 7 24 87
-b0+1010 2 13 9 24 86
-b0+1012 2 14 23 14 136
-b0+1014 2 14 65 14 85
-b0+1022 2 14 52 14 86
-b0+1026 2 14 23 14 136
-b0+1028 2 14 89 14 135
-b0+1030 2 14 105 14 125
-b0+1066 2 14 89 14 135
-b0+1077 2 14 23 14 136
-b0+1081 2 15 23 24 85
-b0+1087 2 16 37 18 152
-b0+1089 2 17 51 17 151
-b0+1091 2 17 73 17 147
-b0+1093 2 17 110 17 146
-b0+1101 2 17 73 17 147
-b0+1105 2 17 51 17 151
-b0+1111 2 18 51 18 151
-b0+1113 2 18 73 18 147
-b0+1115 2 18 110 18 146
-b0+1123 2 18 73 18 147
-b0+1127 2 18 51 18 151
-b0+1133 2 16 37 18 152
-b0+1137 2 19 37 20 148
-b0+1139 2 20 51 20 147
-b0+1141 2 20 73 20 109
-b0+1149 2 20 110 20 146
-b0+1157 2 20 51 20 147
-b0+1161 2 19 37 20 148
-b0+1165 2 21 37 24 84
-b0+1167 2 22 51 23 165
-b0+1169 2 23 94 23 118
-b0+1182 2 23 119 23 143
-b0+1195 2 23 80 23 144
-b0+1199 2 23 65 23 164 vs.wasm.backend/dcall-form
-b0+1201 2 23 150 23 163
-b0+1205 2 23 65 23 164 vs.wasm.backend/dcall-form
-b0+1231 2 22 51 23 165
-b0+1235 2 24 51 24 83
-b0+1241 2 21 37 24 84
-b0+1245 2 15 23 24 85
-b0+1249 2 13 9 24 86
-b0+1253 2 12 9 12 69 when
-b0+1254 2 7 5 24 88 cond
-b0+1255 0 0 0 0 0
+b0+27 2 6 11 6 57
+b0+29 2 6 27 6 47 vs.jit-wasm/call-arg
+b0+74 2 6 11 6 57
+b0+85 2 6 3 24 89
+b0+87 2 8 7 8 16
+b0+177 2 7 5 24 88 cond
+b0+182 2 9 7 9 16
+b0+272 2 7 5 24 88 cond
+b0+274 2 9 54 9 89 vs.compiler-utils/dsl-list2
+b0+282 2 9 17 9 90 vs.compiler-utils/dsl-list2
+b0+292 2 7 5 24 88 cond
+b0+293 2 11 16 11 29 vs.wasm.backend/rung-s
+b0+410 2 11 7 24 87
+b0+412 2 11 33 11 46 vs.wasm.backend/rung-s
+b0+529 2 11 7 24 87
+b0+531 2 11 52 11 68
+b0+537 2 11 7 24 87
+b0+539 2 12 15 12 25
+b0+573 2 11 7 24 87
+b0+1031 2 14 65 14 85 vs.compiler-utils/dsl-list2
+b0+1039 2 14 52 14 86 vs.compiler-utils/vec-form
+b0+1254 2 14 23 14 136 vs.compiler-utils/dsl-list4
+b0+1256 2 14 89 14 135
+b0+1258 2 14 105 14 125 vs.jit-wasm/call-arg
+b0+1303 2 14 89 14 135
+b0+1314 2 14 23 14 136 vs.compiler-utils/dsl-list4
+b0+1328 2 13 9 24 86 vs.compiler-utils/dsl-list3
+b0+1330 2 17 110 17 146 vs.compiler-utils/dsl-list2
+b0+1338 2 17 73 17 147 vs.compiler-utils/dsl-list2
+b0+1348 2 17 51 17 151 vs.compiler-utils/dsl-list3
+b0+1360 2 16 37 18 152 vs.compiler-utils/dsl-list3
+b0+1362 2 18 110 18 146 vs.compiler-utils/dsl-list2
+b0+1370 2 18 73 18 147 vs.compiler-utils/dsl-list2
+b0+1380 2 18 51 18 151 vs.compiler-utils/dsl-list3
+b0+1392 2 16 37 18 152 vs.compiler-utils/dsl-list3
+b0+1404 2 15 23 24 85 vs.compiler-utils/dsl-list6
+b0+1406 2 20 73 20 109 vs.compiler-utils/dsl-list2
+b0+1414 2 20 51 20 147 vs.compiler-utils/dsl-list3
+b0+1416 2 20 110 20 146 vs.compiler-utils/dsl-list2
+b0+1424 2 20 51 20 147 vs.compiler-utils/dsl-list3
+b0+1436 2 19 37 20 148 vs.compiler-utils/dsl-list2
+b0+1446 2 15 23 24 85 vs.compiler-utils/dsl-list6
+b0+1448 2 23 94 23 118
+b0+1461 2 23 80 23 144 vs.compiler-utils/dsl-list2
+b0+1463 2 23 119 23 143
+b0+1476 2 23 80 23 144 vs.compiler-utils/dsl-list2
+b0+1486 2 23 65 23 164 vs.wasm.backend/dcall-form
+b0+1488 2 23 150 23 163
+b0+1492 2 23 65 23 164 vs.wasm.backend/dcall-form
+b0+1733 2 22 51 23 165 vs.compiler-utils/dsl-list2
+b0+1743 2 21 37 24 84 vs.compiler-utils/dsl-list3
+b0+1745 2 24 51 24 83 vs.compiler-utils/dsl-list1
+b0+1751 2 21 37 24 84 vs.compiler-utils/dsl-list3
+b0+1763 2 15 23 24 85 vs.compiler-utils/dsl-list6
+b0+1781 2 13 9 24 86 vs.compiler-utils/dsl-list3
+b0+1793 2 7 5 24 88 cond
+b0+1795 0 0 0 0 0

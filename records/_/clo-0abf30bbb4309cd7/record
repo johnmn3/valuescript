@@ -1,0 +1,9 @@
+vs-record 1
+name clo-0abf30bbb4309cd7
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:58534bc9109495db2335c491b4e3294aa2cd7802fe576bdac112a36eccdc4807 295
+module clo-0abf30bbb4309cd7 clo-0abf30bbb4309cd7.wasm sha256:bb327894e00d0acfe36a3fc6cd5d873d9cb81dcef43ab920ed0aebd0881351cf 609 kind=1 cid=clo-0abf30bbb4309cd7 capc=0 argc=1 arity=65
+leaf clo-0abf30bbb4309cd7 0 "nth"
+leaf clo-0abf30bbb4309cd7 1 "eve.thread.task/data?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

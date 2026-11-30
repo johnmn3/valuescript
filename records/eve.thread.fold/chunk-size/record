@@ -1,0 +1,48 @@
+vs-record 1
+name eve.thread.fold/chunk-size
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:3c16f68ba82d3b239cbbc6bd3336c49d08d65efcfd3a67c04e7ae80b68c7cca6 788
+module meta meta.wasm sha256:7a3d213932693b04fa9230a36ce5a30f9b9d73fb242a57df9176f7ea2b4423e5 1411 kind=0
+module fn fn.wasm sha256:70172c844877568eb25b691cc0963cbcf6a4f204f2abc9cca5fd8d86c9b428a7 1311 kind=1 arity=65
+leaf meta 0 "eve.thread.fold/chunk-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.fold"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01chunk-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Elements per descriptor for a plan's measurements: the fewest n whose work \xe2\x80\x94 n \xc3\x97 the probe's cost per element (:us /\x0a   :elements) \xe2\x80\x94 is at least work-to-swaps \xc3\x97 its swaps' cost: :swaps \xc3\x97 :swap-us, and :carries \xc3\x97 :carry-ns per element it\x0a   carries (fold's elements travel once, =>>'s twice: in, and out as the chunk's value); at least 1. nil when no n is:\x0a   an element costs no more than work-to-swaps times its carrying. Integer arithmetic, in ns (every host)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x01swap-us"
+leaf meta 13 "\x01swaps"
+leaf meta 14 "\x01carry-ns"
+leaf meta 15 "\x01carries"
+leaf meta 16 "\x01elements"
+leaf meta 17 "\x01us"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:swap-us"
+leaf fn 3 "get"
+leaf fn 4 "\x02:swaps"
+leaf fn 5 "\x02:carry-ns"
+leaf fn 6 "\x02:carries"
+leaf fn 7 "\x02:elements"
+leaf fn 8 "\x02:us"
+leaf fn 9 "eve.thread.fold/work-to-swaps"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-pos?"
+leaf fn 14 "vs.core/num-dec"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.core/num-quot"
+leaf fn 17 "vs.core/num-max"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

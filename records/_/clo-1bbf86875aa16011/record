@@ -1,0 +1,10 @@
+vs-record 1
+name clo-1bbf86875aa16011
+source src/java/util/Random.vs
+span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
+module clo-1bbf86875aa16011 clo-1bbf86875aa16011.wasm sha256:5206460d651e1ac6b8ec6d8d029b0c72f609508e5d487c432422f57e6cd81312 567 kind=1 cid=clo-1bbf86875aa16011 capc=0 argc=1 arity=65
+leaf clo-1bbf86875aa16011 0 "java.util.Random/-p48"
+leaf clo-1bbf86875aa16011 1 "lookup-value"
+leaf clo-1bbf86875aa16011 2 "mod"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

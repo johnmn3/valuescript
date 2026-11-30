@@ -2,38 +2,36 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-int-off
 source src/vs/wasm/backend.vs
 span sha256:19c5995d04bb8e2e8c45f719f5b3bd82c78538a71f5885da5ea2195c45bef0cc 595
-module fn fn.wasm sha256:205afdfcaa08e66b50047b60d230315c6b672dc9ddd1b9db01439b6ce71407fa 1990 kind=1
+module fn fn.wasm sha256:1b45f665d90bcc2af91729653fd166e9004dd713be410ce4246a4e599517f4e1 1067 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "\x01wasm\x00do"
+leaf fn 5 "vs.wasm.backend/d-host-operand-c"
 leaf fn 6 "\x01wasm\x00set!"
-leaf fn 7 "vs.wasm.backend/d-host-operand-c"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf fn 9 "\x01wasm\x00if"
-leaf fn 10 "\x02:-"
-leaf fn 11 "\x02:i32"
-leaf fn 12 "\x01wasm\x00="
-leaf fn 13 "\x01wasm\x00i32-load"
-leaf fn 14 "vs.compiler-utils/dsl-list2"
-leaf fn 15 "greater-or-equal"
-leaf fn 16 "less-than"
-leaf fn 17 "values-equal"
-leaf fn 18 "\x01wasm\x00bit-xor"
-leaf fn 19 "\x01wasm\x00i32-trunc-sat-f64-s"
-leaf fn 20 "\x01wasm\x00f64-load"
-leaf fn 21 "\x01wasm\x00+"
-leaf fn 22 "vs.compiler-utils/dsl-list1"
-leaf fn 23 "vs.wasm.backend/callee"
-leaf fn 24 "vs.compiler-utils/dsl-list*"
-leaf fn 25 "\x01wasm\x00unreachable"
-leaf fn 26 "vs.compiler-utils/dsl-list6"
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "vs.wasm.backend/d-w6k-emit-lo-eq"
+leaf fn 9 "\x01wasm\x00+"
+leaf fn 10 "\x01wasm\x00f64-load"
+leaf fn 11 "vs.core/rt-flist2"
+leaf fn 12 "\x01wasm\x00i32-trunc-sat-f64-s"
+leaf fn 13 "vs.core/rt-flist1"
+leaf fn 14 "vs.wasm.backend/callee"
+leaf fn 15 "vs.compiler-utils/dsl-list*"
+leaf fn 16 "\x01wasm\x00unreachable"
+leaf fn 17 "\x01wasm\x00if"
+leaf fn 18 "\x02:-"
+leaf fn 19 "\x02:i32"
+leaf fn 20 "vs.core/rt-flist6"
+leaf fn 21 "\x01wasm\x00do"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/call-fi
-inline vs.wasm.backend/d-w6k-emit-lo-eq
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/unbox-f64-inline-form
 inline vs.wasm.backend/w6k-s
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+layout none
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

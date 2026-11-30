@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/register-host-type!
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:b60447428a5a99431ad82e8a4442cb2826983326bc40f43e0d5ba672077219ae 299
-module meta meta.wasm sha256:75775d6e14ddc2008ecb28a588c8bc4dcbb55338a834a55e611568fd020691f5 929 kind=0
-module fn fn.wasm sha256:07d60f16a09128998ef32b2710c22c798f36c2eb5e3553ff2b3a02d0ea3b1be2 427 kind=1 arity=67
+module meta meta.wasm sha256:fc3ef573c2877b95c126bbc45a6ae387e516a487284957538aabf326adba22a8 1007 kind=0
+module fn fn.wasm sha256:e151e24cf6acb948bddb7ce6ccbb44429164a7018d14a01a176dd6ecd382fc7e 587 kind=1 arity=67
 leaf meta 0 "eve.deftype.registry/register-host-type!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 0 "\x02:type-key"
 leaf fn 1 "\x02:host-type"
 leaf fn 2 "assoc"
 leaf fn 3 "eve.deftype.registry/register-type!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

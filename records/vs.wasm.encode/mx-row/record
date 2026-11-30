@@ -2,28 +2,30 @@ vs-record 1
 name vs.wasm.encode/mx-row
 source src/vs/wasm/encode.vs
 span sha256:ab030b19a50da66da67333fe741917dbe784655392c96fe707e869bf4a6a0ee9 377
-module fn fn.wasm sha256:bc2a8cf22953c6a099ef90b9b3dc565786057d2316dd194be551086f4ab0d197 1469 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-list0"
-leaf fn 1 "vs.compiler-utils/dsl-list3"
-leaf fn 2 "vs.compiler-utils/form-nth-or"
-leaf fn 3 "vs.compiler-utils/form-nth"
-leaf fn 4 "vs.compiler-utils/form-count"
-leaf fn 5 "values-equal"
-leaf fn 6 " "
-leaf fn 7 "str"
-leaf fn 8 "vs.wasm.backend/gap-mode"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "vs.wasm.backend/gap-why?"
-leaf fn 12 "UNI-GAP vs.wasm.encode:"
-leaf fn 13 "println"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "\x02:encode"
-leaf fn 16 "vs.wasm.encode: "
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "throw-error"
-leaf fn 19 "vs.compiler-utils/dsl-list2"
+module fn fn.wasm sha256:7a548d51768267888086074166b7ddf02fbbc330fae9ab719d9ea1832be08415 1463 kind=1
+leaf fn 0 "vs.core/rt-flist0"
+leaf fn 1 "vs.core/rt-flist3"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 4 "values-equal"
+leaf fn 5 " "
+leaf fn 6 "str"
+leaf fn 7 "vs.wasm.backend/gap-mode"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "vs.wasm.backend/gap-why?"
+leaf fn 11 "UNI-GAP vs.wasm.encode:"
+leaf fn 12 "println"
+leaf fn 13 "vs.jit-wasm/emit-gap"
+leaf fn 14 "\x02:encode"
+leaf fn 15 "vs.wasm.encode: "
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/rt-flist2"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-mx
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

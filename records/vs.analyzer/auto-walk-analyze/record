@@ -1,58 +1,50 @@
 vs-record 1
 name vs.analyzer/auto-walk-analyze
 source src/vs/analyzer.vs
-span sha256:dced0f26c6ffcc0d00ee6197e613ac2e5aaa35b6b1f771fd2515d33df414fe59 1530
-module fn fn.wasm sha256:fd6b4c5e6ae79affc0826a64c3d768e298392e6f0eacbbc1e12b7bfdfabb613b 4883 kind=1
+span sha256:b0eed4f1e187bae44349a4bd64c6452db114304ba6cd876968493671d08f7782 1286
+module fn fn.wasm sha256:687baa9d25c3e111311ec334dea471508b1102491536ba48bb080624fb224be4 4124 kind=1
 leaf fn 0 "vs.analyzer/auto-walk-busy"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.analyzer/rd-walk-held"
-leaf fn 4 "vs.analyzer/f5-mode"
+leaf fn 4 "vs.analyzer/ksr-mode"
 leaf fn 5 "deref"
 leaf fn 6 "values-equal"
-leaf fn 7 "VS_F5"
+leaf fn 7 "VS_KSR"
 leaf fn 8 "System/getenv"
 leaf fn 9 "0"
-leaf fn 10 "vs.analyzer/agg-has?"
-leaf fn 11 "vs.analyzer/f1-mode"
-leaf fn 12 "VS_F1"
-leaf fn 13 "vs.analyzer/f1-premark-redefs!"
-leaf fn 14 "vs.analyzer/f1-top-name"
-leaf fn 15 "vs.analyzer/f1-walk-q"
-leaf fn 16 "vs.analyzer-scope/nsc-name"
-leaf fn 17 "/"
-leaf fn 18 "str"
-leaf fn 19 "vs.analyzer/agg-walk-top"
-leaf fn 20 "vs.macros/f6-on?"
-leaf fn 21 "vs.analyzer/f6-c9-has?"
-leaf fn 22 "vs.analyzer/reader-accum-new"
-leaf fn 23 "vs.analyzer/make-vector"
-leaf fn 24 "vs.analyzer/agg-emit-names-ok?"
-leaf fn 25 "vs.analyzer/f6-direct-top"
-leaf fn 26 "js-nth"
-leaf fn 27 "vs.analyzer/zh-mode"
-leaf fn 28 "VS_ZH"
-leaf fn 29 "vs.analyzer/zh-helpers"
-leaf fn 30 "vs.analyzer/zh-site-vars"
-leaf fn 31 "vs.analyzer/zh-n"
-leaf fn 32 "vs.analyzer/zh-top"
-leaf fn 33 "vs.analyzer/zh-walk"
-leaf fn 34 "vs.analyzer/f1-has?"
-leaf fn 35 "vs.analyzer/f1-walk-top"
-leaf fn 36 "do"
-leaf fn 37 "vs.reader-host/sym"
-leaf fn 38 "vs.analyzer/accumulator-1"
-leaf fn 39 "form-count"
-leaf fn 40 "vs.analyzer/reader-accum-push"
-leaf fn 41 "vs.analyzer/make-list"
-leaf fn 42 "vs.analyzer/auto-walk-has?"
-leaf fn 43 "vs.macros/auto-walk-form"
-leaf fn 44 "vs.analyzer/vs-analyze"
+leaf fn 10 "vs.analyzer/ksr-has?"
+leaf fn 11 "vs.analyzer/ksr-sites"
+leaf fn 12 "vs.analyzer/ksr-temps"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/ksr-walk"
+leaf fn 16 "vs.analyzer/f5-mode"
+leaf fn 17 "VS_F5"
+leaf fn 18 "vs.analyzer/agg-has?"
+leaf fn 19 "vs.analyzer/f1-mode"
+leaf fn 20 "VS_F1"
+leaf fn 21 "vs.analyzer/f1-premark-redefs!"
+leaf fn 22 "vs.analyzer/f1-top-name"
+leaf fn 23 "vs.analyzer/f1-walk-q"
+leaf fn 24 "vs.analyzer-scope/nsc-name"
+leaf fn 25 "/"
+leaf fn 26 "str"
+leaf fn 27 "vs.analyzer/agg-walk-top"
+leaf fn 28 "vs.macros/f6-on?"
+leaf fn 29 "vs.analyzer/f6-c9-has?"
+leaf fn 30 "vs.analyzer/agg-emit-names-ok?"
+leaf fn 31 "vs.analyzer/f6-direct-top"
+leaf fn 32 "js-nth"
+leaf fn 33 "vs.analyzer/f1-has?"
+leaf fn 34 "vs.analyzer/f1-walk-top"
+leaf fn 35 "vs.analyzer/auto-walk-has?"
+leaf fn 36 "vs.macros/auto-walk-form"
+leaf fn 37 "vs.analyzer/vs-analyze"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 inline vs.analyzer/f6-c9-top
-inline vs.analyzer/zh-on?
-inline vs.analyzer/zh-splice
-inline vs.analyzer/zh-walk-top
+inline vs.analyzer/ksr-on?
+inline vs.analyzer/ksr-walk-top
 layout value
-minter d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488 cutoff=b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/IEditableCollection
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:52e175adc626d680799d2854d8c0e5669e4519844f0465bee6fb8747f886de66 56
-module value value.wasm sha256:f2aa28025390230e98b609f8511e093826c718279ea0c8abacbf6763cf854d4e 416 kind=2
-module meta meta.wasm sha256:e55739d98de512651ce71bc6f13d82b0d2aebddf18c03d4af1b12de69a23515c 415 kind=0
-module meta.1 meta.1.wasm sha256:054ab029e0951b471df9eaf50887e67567ac8f1d8a8eb733d065a01c339fa33e 687 kind=0
-module meta.2 meta.2.wasm sha256:c94348167cad1818ae42d74c92d975fbcb34802605a5f5e548492a44f9434573 673 kind=0
+module value value.wasm sha256:cd96e445361f3b5761ea8e1b62f1928cfbcb7bd280e4a383c2e80dcb0bd16439 494 kind=2
+module meta meta.wasm sha256:17d9d995f30120f4667a3d0e1d028634da0aa37eb14a64e97c42d85306980497 493 kind=0
+module meta.1 meta.1.wasm sha256:4fb83219aad86d7718715fd006d68d36e6039e8aa281bb6b79b0dbf9caf65ed5 766 kind=0
+module meta.2 meta.2.wasm sha256:7c8cff8745fcbae7714dbc99b7cc5ff284b75158659af54d824bb206736e7805 752 kind=0
 leaf value 0 "eve.core/IEditableCollection"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/IEditableCollection--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

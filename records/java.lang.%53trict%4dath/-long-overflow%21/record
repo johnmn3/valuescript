@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.StrictMath/-long-overflow!
+source src/java/lang/StrictMath.vs
+span sha256:2fa659dda88fe41141678f06f4d873d12b0ccb970d22dd3beede767c5ad6aae3 84
+order 1000000
+module fn fn.wasm sha256:5a6aa34ab0afe3c9f48d9898278762ba135d0647f8b4351a87cea660c3eb2807 587 kind=1 arity=64
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.ArithmeticException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "long overflow"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

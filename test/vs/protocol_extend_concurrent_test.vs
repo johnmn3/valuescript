@@ -9,7 +9,7 @@
    types at once (core.vs prog-h-proto-type! + prog-h-extend-methods: before U3 a peek then a blind rt-atom-write! of
    the protocol map, so a concurrent extend lost entries), then every one of the 400 types satisfies the protocol and
    dispatches to its own impl. On `vs test` the futures share one thread; the racing leg is
-   vs/wasm-threads/tests/progs/a8_u3_extend_contention.vs (`vs mesh <it> --workers 2`). vs-test-timeout: 300"
+   vs/wasm-threads/tests/progs/a8_u3_extend_contention.vs (`vs run --workers 2 <it>`). vs-test-timeout: 300"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 (defprotocol A8Q (a8-q [this]))

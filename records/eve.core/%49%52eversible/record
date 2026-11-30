@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/IReversible
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28f375f11a750a15bdf27f8632b3198e354a7d390d35c0ccefa813fe766a5a53 40
-module value value.wasm sha256:e6470f5ffb064e5ce78542fbdb96228d992b4b29e6ba45ca08cfcff4f733a8b4 408 kind=2
-module meta meta.wasm sha256:8e921ccd05a96a70a15bd475395d56d032fab71bbd84e2f1a33a76c893341554 407 kind=0
-module meta.1 meta.1.wasm sha256:8d12fde96cc145921f56958b1e27f06aa676a18848b91da47bf958902e1791cb 671 kind=0
-module meta.2 meta.2.wasm sha256:28507553ae18e8d54d21c22e6d8df947ed0187d2f40e017f8e6dae48336a2f09 657 kind=0
+module value value.wasm sha256:ed44c76d24e11bd102b57429bc03896acbfdc2e88d61bb7de91b0c5d56745e39 486 kind=2
+module meta meta.wasm sha256:18a4780812f8f7575beb27671152b99884d20c7af62c24c1b47ac82804bc35f8 485 kind=0
+module meta.1 meta.1.wasm sha256:0ae96628989f0d100727e1d1384ea3f0b7907e2698d569119d43569ad2175b15 750 kind=0
+module meta.2 meta.2.wasm sha256:d821fb0930a8714a9c744b879898d5f337df54b4c5efce725f07d05f4d22643e 736 kind=0
 leaf value 0 "eve.core/IReversible"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/IReversible--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

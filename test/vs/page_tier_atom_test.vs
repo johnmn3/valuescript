@@ -3,7 +3,7 @@
    PR_PAGE_TIER_OFF, cell 156) is a program atom's value and an install is the atom's counted
    write: rt-page-tier! answers the fn it replaced, nil removes, and two workers installing
    concurrently never answer a fn nobody installed. The serve path (pm_serve_g) reads the same
-   atom through tier_now. Run on the mesh: vs mesh vs/test/vs/page_tier_atom_test.vs --workers 2"
+   atom through tier_now. Run on the mesh: vs run --workers 2 vs/test/vs/page_tier_atom_test.vs"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))
 

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-extract-inis
 source src/vs/macros.vs
 span sha256:12bc46b54a475ec926f7ccb65d5057eb1ef8de20b7d360e2f494dd462cf657e0 216
-module fn fn.wasm sha256:17d559e427be2ba68bf890c42528e4c7092e79c4a3cd5dd53f8f651a490dfc9e 2356 kind=1
+module fn fn.wasm sha256:9644642b5a6ed316de3a88aa57f6b1c23a4e05d1d1a063a6257f5a8c59597dd0 2404 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "__agg_v"
@@ -20,4 +20,4 @@ inline vs.macros/-acc0
 inline vs.macros/-agg-ini-field
 inline vs.macros/-make-vector
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

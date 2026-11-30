@@ -1,0 +1,37 @@
+vs-record 1
+name clo-63c85b56036a41c7
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
+module clo-63c85b56036a41c7 clo-63c85b56036a41c7.wasm sha256:7e1350e0f7802dafb7e2e665b0172940ff100e1d62835f1e389a4d43b735c65d 1938 kind=1 cid=clo-63c85b56036a41c7 capc=0 argc=4 arity=68
+leaf clo-63c85b56036a41c7 0 "\x02:running"
+leaf clo-63c85b56036a41c7 1 "\x02:state"
+leaf clo-63c85b56036a41c7 2 "get"
+leaf clo-63c85b56036a41c7 3 "deref"
+leaf clo-63c85b56036a41c7 4 "vs.core/num-equals"
+leaf clo-63c85b56036a41c7 5 "eve.thread: pool "
+leaf clo-63c85b56036a41c7 6 "\x02:name"
+leaf clo-63c85b56036a41c7 7 " is shut down: submission refused"
+leaf clo-63c85b56036a41c7 8 "str"
+leaf clo-63c85b56036a41c7 9 "\x02:eve.thread/refused"
+leaf clo-63c85b56036a41c7 10 "\x02:shutdown"
+leaf clo-63c85b56036a41c7 11 "\x02:pool"
+leaf clo-63c85b56036a41c7 12 "vs.core/rt-kvmap-own"
+leaf clo-63c85b56036a41c7 13 "ex-info"
+leaf clo-63c85b56036a41c7 14 "throw-error"
+leaf clo-63c85b56036a41c7 15 "eve.thread.pool/work-of"
+leaf clo-63c85b56036a41c7 16 "eve.thread.pool/new-entry"
+leaf clo-63c85b56036a41c7 17 "\x02:routed"
+leaf clo-63c85b56036a41c7 18 "\x02:mode"
+leaf clo-63c85b56036a41c7 19 "eve.thread.pool/route-next!"
+leaf clo-63c85b56036a41c7 20 "\x02:cell"
+leaf clo-63c85b56036a41c7 21 "eve.thread.cell/ICell--vs-t--submit!"
+leaf clo-63c85b56036a41c7 22 "lookup-value"
+leaf clo-63c85b56036a41c7 23 "vs.core/rt-ptab-call2"
+leaf clo-63c85b56036a41c7 24 "\x02:door"
+leaf clo-63c85b56036a41c7 25 "eve.thread.pool/grow!"
+leaf clo-63c85b56036a41c7 26 "eve.thread.future/Future--vs-shape"
+leaf clo-63c85b56036a41c7 27 "\x02:vs-lay--1479808203"
+leaf clo-63c85b56036a41c7 28 "vs.core/rt-struct-alloc-t"
+leaf clo-63c85b56036a41c7 29 "vs.core/rt-struct-set-mut"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

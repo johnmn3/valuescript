@@ -1,0 +1,19 @@
+vs-record 1
+name clo-541cecb741734088
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-541cecb741734088 clo-541cecb741734088.wasm sha256:c8f67d3977ab88a606f4936929ff95d59455bc5b8969c806a9fe8b31db0ef02b 887 kind=1 cid=clo-541cecb741734088 capc=0 argc=1 arity=65
+leaf clo-541cecb741734088 0 "\x02:ctx"
+leaf clo-541cecb741734088 1 "vs.core/prog-h-raw-get"
+leaf clo-541cecb741734088 2 "\x02:off"
+leaf clo-541cecb741734088 3 "\x02:mm"
+leaf clo-541cecb741734088 4 "eve.flat.chunk/vec-rep-of"
+leaf clo-541cecb741734088 5 "some?"
+leaf clo-541cecb741734088 6 "eve.flat.chunk/to-rep"
+leaf clo-541cecb741734088 7 "eve.flat.chunk/MetaVal--vs-shape"
+leaf clo-541cecb741734088 8 "lookup-value"
+leaf clo-541cecb741734088 9 "\x02:vs-lay--249236041"
+leaf clo-541cecb741734088 10 "vs.core/rt-struct-alloc-t"
+leaf clo-541cecb741734088 11 "vs.core/rt-struct-set-mut"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

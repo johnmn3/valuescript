@@ -1,0 +1,13 @@
+vs-record 1
+name clo-868a69f8e8f88773
+source vendor/eve/src/eve/thread/future.cljc
+span sha256:ebc26f4836aa47d46175528471fd3664591be62c5f89ab262fbf852f9a6791d6 302
+module clo-868a69f8e8f88773 clo-868a69f8e8f88773.wasm sha256:678e66c7892a3d3881c6383c64fe0066c802d70fd46be5c3d628d827d28d461a 808 kind=1 cid=clo-868a69f8e8f88773 capc=0 argc=1 arity=65
+leaf clo-868a69f8e8f88773 0 "\x02:vs-lay-1179550184"
+leaf clo-868a69f8e8f88773 1 "vs.core/rt-slot-ref"
+leaf clo-868a69f8e8f88773 2 "\x02:e"
+leaf clo-868a69f8e8f88773 3 "vs.core/rt-field"
+leaf clo-868a69f8e8f88773 4 "\x02:token"
+leaf clo-868a69f8e8f88773 5 "array-map"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

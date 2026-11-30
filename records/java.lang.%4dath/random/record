@@ -1,0 +1,17 @@
+vs-record 1
+name java.lang.Math/random
+source src/java/lang/Math.vs
+span sha256:3a2ffb95a21b173df04dd9ed3a811c04398a066befe44cf2076e20a432d61350 252
+order 1000000
+module fn fn.wasm sha256:588c89c50cc4637473adbe97501f7ad821fe1ad965329a1704c0d82fc2f01054 777 kind=1 arity=64
+leaf fn 0 "java.lang.Math/-rng"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "java.util.Random"
+leaf fn 4 "vs.interop/construct"
+leaf fn 5 "reset!"
+leaf fn 6 "nextDouble"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "vs.core/rt-dbl"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

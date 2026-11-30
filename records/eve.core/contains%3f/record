@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/contains?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:766af0eed6a7bc761085ee5b547d38172f54ab42b7678137e00bc791c7b8d8f2 81
-module meta meta.wasm sha256:92b2ee017784c108b23d7702dbeade89c17b0d1986cdabe851cbf44d91fced24 648 kind=0
-module value value.wasm sha256:fe87ffe6c4183f4209b7ffc673bf64fbed0a31f0e2a5725737f2c1bb5b0d7bdb 392 kind=2
-module meta.1 meta.1.wasm sha256:04860fd9567fffff809e8d5238c3d88ab015aa85f5eaf6dc6ad48bacb8a051c6 607 kind=0
+module meta meta.wasm sha256:e3bcad65568b8917d99856bb6bf5bcde737a8eafaed9ec5c7bd85a57062e1de0 727 kind=0
+module value value.wasm sha256:6a3c01d4a39e354c82b50b1c098cf45aacf10ba4927fcaed4e23b551efe5e6d6 470 kind=2
+module meta.1 meta.1.wasm sha256:2c350a2b682df02e81b4d94653a12cf8c934295ca18298cbba18af3a91fa649b 685 kind=0
 module fn fn.wasm sha256:b983762e625b5b1a2ee07a882f983802a64b9cdad9b34a5419367c9176339aed 617 kind=1 arity=66
 leaf meta 0 "eve.core/contains?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -38,4 +38,4 @@ leaf fn 0 "\x02:eve.core/absent"
 leaf fn 1 "eve.core/-lookup"
 leaf fn 2 "identical?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

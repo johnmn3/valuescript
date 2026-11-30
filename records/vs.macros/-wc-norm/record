@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-wc-norm
 source src/vs/macros.vs
 span sha256:3ea642decf7df44e954a72f45d25be628a8a6cd9ad6f8f5f7c70441d5a11b848 1353
-module fn fn.wasm sha256:9f30c94147086769b4b96edd4e7f574a88644b3b145a2cf69cb71c14aaf3a103 8348 kind=1
+module fn fn.wasm sha256:f852aea66d13dba184b2f3b48306873706184e83afba2ebe73fe1e2de00dbaa7 8444 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.reader-host/isSet"
@@ -37,4 +37,4 @@ inline vs.macros/-vec1
 inline vs.macros/-vec4
 inline vs.macros/-wc-atom?
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

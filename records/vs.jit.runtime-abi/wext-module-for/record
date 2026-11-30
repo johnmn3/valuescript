@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wext-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:207259332d0ce2507bb5e845be2250ead75f542539e7904d5499491859ea3990 4949
-module fn fn.wasm sha256:1a351cbb24578d4ba230adf2b0374e374ffdc3912b3b6c7ec1ceaa1f217e7765 5495 kind=1
+module fn fn.wasm sha256:15293d0e21ad8fb7fc4c9ae2308b1cffabb94ba696df6e3599699f4638c8be12 5491 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -55,4 +55,4 @@ inline vs.jit.runtime-abi/param-count
 inline vs.jit.runtime-abi/wext-arity-typeidx
 inline vs.jit.runtime-abi/wext-hold-fi
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

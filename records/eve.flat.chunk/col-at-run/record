@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/col-at-run
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:283d78227782bb0081081f41b13e6af5de499f3223f976634073443e8e11e62b 817
-module meta meta.wasm sha256:5c34642f938784e013438f56117e7c570bd60002b88492f51ac1e96bb6b9526d 1270 kind=0
-module fn fn.wasm sha256:bd2dd86b0f2599a9abb17ac13ada0ed91e36e5218e55d6f96da1ca9fb8df59fe 4434 kind=1 arity=67
+module meta meta.wasm sha256:d0fa4c84f71d5b066b23389e35c08651138a9a53264c61d19fbc63d237b24b81 1348 kind=0
+module fn fn.wasm sha256:890ee46270ab46e46d034d4c9f08d03675cd17a340a6978c3874fbcb38596630 6629 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/col-at-run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,10 +41,11 @@ leaf fn 10 "=="
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/num-quot"
 leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "eve.flat-io/u32"
-leaf fn 15 "vs.core/num-gt"
+leaf fn 14 "binary-ubyte"
+leaf fn 15 "vs.core/num-bnot"
 leaf fn 16 "vs.core/num-inc"
 leaf fn 17 "\x02:values-col"
 leaf fn 18 "eve.flat.chunk/col-at"
+inline eve.flat-io/u32
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

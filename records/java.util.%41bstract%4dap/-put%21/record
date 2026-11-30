@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-put!
 source src/java/util/AbstractMap.vs
 span sha256:567a07c06f216d7ebd78c4948fb75aa6a8a443b4003a783e35ed21a8a626554b 119
-order 1000187
+order 1000000
 module fn fn.wasm sha256:33527ea8562aaaddeb83e8d3dd7af95d86088763d086cb837436224ce1ebc478 2775 kind=1 arity=67
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
@@ -35,4 +35,4 @@ leaf fn 27 "vs.core/rt-win-q2"
 leaf fn 28 "vs.core/prog-h-state-swap-stmt2"
 leaf fn 29 "vs.core/rt-drop-own"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,9 +2,8 @@ vs-record 1
 name eve.set/collect-retire-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:89dcd93bbae9b7ee6cdb1a0df309ab6602618c3c21f794982a210ab75cf3a5c9 834
-module meta meta.wasm sha256:82812b528640163b5d17b18c891b50f83c89922b3a0d2e6ee4baf78cd5c19b83 881 kind=0
-module fn fn.wasm sha256:95307dd77adccb84a4c621e153ad37aa5535df5dbe06f0d16748a139118015b0 3976 kind=1 arity=66
-module clo-bbb66f902bd1a5ff clo-bbb66f902bd1a5ff.wasm sha256:382e6a7539085cc636a0b9e8d8912ea88b5d382a43614d150c6df15ddadd5511 4830 kind=1 cid=clo-bbb66f902bd1a5ff capc=0 argc=4 arity=68
+module meta meta.wasm sha256:418a3cd9c513035e03c676a9b12f6a365c3476302477c8f6a0f5ae0a38cc0996 959 kind=0
+module fn fn.wasm sha256:3538608fab5a0565a201197d1677e7ad9092c9460603612206cd5c85a63b51ee 4101 kind=1 arity=66
 leaf meta 0 "eve.set/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,35 +45,8 @@ leaf fn 20 "deref"
 leaf fn 21 "conj!"
 leaf fn 22 "vreset!"
 leaf fn 23 "persistent!"
-leaf clo-bbb66f902bd1a5ff 0 "\x02:vs-lay-1936406032"
-leaf clo-bbb66f902bd1a5ff 1 "vs.core/rt-slot-ref"
-leaf clo-bbb66f902bd1a5ff 2 "\x02:sio__"
-leaf clo-bbb66f902bd1a5ff 3 "vs.core/rt-field"
-leaf clo-bbb66f902bd1a5ff 4 "\x02:offset__"
-leaf clo-bbb66f902bd1a5ff 5 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
-leaf clo-bbb66f902bd1a5ff 6 "lookup-value"
-leaf clo-bbb66f902bd1a5ff 7 "number?"
-leaf clo-bbb66f902bd1a5ff 8 "vs.core/num-bnot"
-leaf clo-bbb66f902bd1a5ff 9 "vs.core/rt-lng-bits"
-leaf clo-bbb66f902bd1a5ff 10 "vs.core/num-mul"
-leaf clo-bbb66f902bd1a5ff 11 "vs.core/num-add"
-leaf clo-bbb66f902bd1a5ff 12 "mmap/i32"
-leaf clo-bbb66f902bd1a5ff 13 "mmap/load-i32"
-leaf clo-bbb66f902bd1a5ff 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-bbb66f902bd1a5ff 15 "eve.set/eve-hash-set?"
-leaf clo-bbb66f902bd1a5ff 16 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf clo-bbb66f902bd1a5ff 17 "vs.core/rt-ptab-call1"
-leaf clo-bbb66f902bd1a5ff 18 "eve.set/retire-tree-diff!"
-leaf clo-bbb66f902bd1a5ff 19 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf clo-bbb66f902bd1a5ff 20 "vs.core/num-not-equals"
-leaf clo-bbb66f902bd1a5ff 21 "eve.set/free-hamt-node!"
-leaf clo-bbb66f902bd1a5ff 22 "eve.slab-io/domains"
-leaf clo-bbb66f902bd1a5ff 23 "deref"
-leaf clo-bbb66f902bd1a5ff 24 "nth"
-leaf clo-bbb66f902bd1a5ff 25 "eve.deftype-proto.alloc/ctx-free!"
-leaf clo-bbb66f902bd1a5ff 26 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/read-i32
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

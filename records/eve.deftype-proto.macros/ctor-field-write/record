@@ -2,12 +2,8 @@ vs-record 1
 name eve.deftype-proto.macros/ctor-field-write
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:75ff1bf712b73e996e4f9fdcce288579f5961e8cfd275205402ba8f9d4a651ca 1055
-module meta meta.wasm sha256:502ca9f12dc73f55ba4ce755f7e215a9f2a217cd006e1619f48b267eccaf974e 1258 kind=0
+module meta meta.wasm sha256:d74c360c79e957c3325d51a8933bee1c0915cfa9d96b4b20992e9961759d19d8 1336 kind=0
 module fn fn.wasm sha256:7edf554b6673ecd8e0a29cbc5cad1667061e6b58354b543007e3d6a54c68277a 4432 kind=1 arity=66
-module clo-50fc36ac8043d86b clo-50fc36ac8043d86b.wasm sha256:d799b23b37e2497d74257ab6aab1ff24e18fb6ec0e2f2b9a7917ef5512cbba7c 470 kind=1 cid=clo-50fc36ac8043d86b capc=0 argc=1 arity=65
-module clo-f81e2704d21a2f05 clo-f81e2704d21a2f05.wasm sha256:49492c4e0ae1f724df9e886c836729fb89b31de5beebd9aed8ef5776e6620966 1457 kind=1 cid=clo-f81e2704d21a2f05 capc=0 argc=5 arity=69
-module clo-f947dfcaf1b49c94 clo-f947dfcaf1b49c94.wasm sha256:a20b4e386999a51a4321b3debce00a14128d073b53a8f48dc296357c326c07e7 584 kind=1 cid=clo-f947dfcaf1b49c94 capc=0 argc=4 arity=68
-module clo-6cc034264108c74b clo-6cc034264108c74b.wasm sha256:3baa3250dd9d927749d59e844fc4218911b99f6e2f8eabba8c3ae8bcf5813b0a 484 kind=1 cid=clo-6cc034264108c74b capc=0 argc=2 arity=66
 leaf meta 0 "eve.deftype-proto.macros/ctor-field-write"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,31 +69,6 @@ leaf fn 43 "\x01v__m4"
 leaf fn 44 "\x01if"
 leaf fn 45 "\x01nil?"
 leaf fn 46 "\x01eve.deftype-proto.data\x00-root-header-off"
-leaf clo-50fc36ac8043d86b 0 "\x02:impls"
-leaf clo-50fc36ac8043d86b 1 "vs.core/rt-kvmap-own"
-leaf clo-f81e2704d21a2f05 0 "eve.types/translate-protos"
-leaf clo-f81e2704d21a2f05 1 "\x01deftype"
-leaf clo-f81e2704d21a2f05 2 "list"
-leaf clo-f81e2704d21a2f05 3 "eve.deftype-proto.vocab/impls->forms"
-leaf clo-f81e2704d21a2f05 4 "concat"
-leaf clo-f81e2704d21a2f05 5 "seq"
-leaf clo-f81e2704d21a2f05 6 "eve.types/printed?"
-leaf clo-f81e2704d21a2f05 7 "\x01eve.core\x00-pr-writer"
-leaf clo-f81e2704d21a2f05 8 "x"
-leaf clo-f81e2704d21a2f05 9 "gensym"
-leaf clo-f81e2704d21a2f05 10 "w"
-leaf clo-f81e2704d21a2f05 11 "\x01do"
-leaf clo-f81e2704d21a2f05 12 "\x01clojure.core\x00defmethod"
-leaf clo-f81e2704d21a2f05 13 "\x01eve.deftype-proto.sio\x00print-method"
-leaf clo-f81e2704d21a2f05 14 "vector"
-leaf clo-f81e2704d21a2f05 15 "lookup-value"
-leaf clo-f81e2704d21a2f05 16 "apply"
-leaf clo-f81e2704d21a2f05 17 "\x01print-dup"
-leaf clo-f81e2704d21a2f05 18 "resolve"
-leaf clo-f81e2704d21a2f05 19 "\x01defmethod"
-leaf clo-f947dfcaf1b49c94 0 "\x01new"
-leaf clo-f947dfcaf1b49c94 1 "list*"
-leaf clo-6cc034264108c74b 0 "eve.types/translate-protos"
 inline eve.deftype-proto/jvm-write-fn-for-type
-layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

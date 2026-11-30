@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a7aede65071cfd26
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:661c6c79cbac59aa53753f16e8f9d89b071740b5a09d50c6f613f1f67139a9be 155
+module clo-a7aede65071cfd26 clo-a7aede65071cfd26.wasm sha256:72ffd5b7d9548546c38397c5b8fad18fc9a08445445217f2755a538886cfd7c3 537 kind=1 cid=clo-a7aede65071cfd26 capc=1 argc=1 arity=66
+leaf clo-a7aede65071cfd26 0 "deref"
+leaf clo-a7aede65071cfd26 1 "\x02:owner"
+leaf clo-a7aede65071cfd26 2 "get"
+leaf clo-a7aede65071cfd26 3 "vs.core/num-equals"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

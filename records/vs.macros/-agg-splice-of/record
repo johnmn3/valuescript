@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-of
 source src/vs/macros.vs
 span sha256:bf90d73169c7c3b4ff8e654e33bd1e2c1f534033892c1c525e51408268c8dac4 3064
-module fn fn.wasm sha256:818a64c68bdd40499a818d01002d96958f13cc223248eb601327f213c05726bd 9423 kind=1
+module fn fn.wasm sha256:751b6d91fe937b8192a7b8fb825e39a962f5c3583e88728e96317174baa68928 9553 kind=1
 leaf fn 0 "vs.macros/f5-splice-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -56,4 +56,4 @@ inline vs.macros/-vec4
 inline vs.macros/f5-splice-on?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,13 +1,13 @@
 == fn
 vs-pos 1 relative
-327 2 7 9 7 30 vs.ir/ir-hashbuf-u8
-468 2 6 7 8 40 vs.ir/ir-hashbuf-u8
-470 2 8 9 8 39
-541 2 6 7 8 40 vs.ir/ir-hashbuf-u8
-618 2 5 5 9 39 vs.ir/ir-hashbuf-u8
-620 2 9 7 9 38
-691 2 5 5 9 39 vs.ir/ir-hashbuf-u8
-768 2 4 3 10 37 vs.ir/ir-hashbuf-u8
-770 2 10 5 10 36
-841 2 4 3 10 37 vs.ir/ir-hashbuf-u8
-918 0 0 0 0 0
+b0+11 2 7 9 7 30 vs.ir/ir-hashbuf-u8
+b0+146 2 6 7 8 40 vs.ir/ir-hashbuf-u8
+b0+148 2 8 9 8 39
+b0+219 2 6 7 8 40 vs.ir/ir-hashbuf-u8
+b0+290 2 5 5 9 39 vs.ir/ir-hashbuf-u8
+b0+292 2 9 7 9 38
+b0+363 2 5 5 9 39 vs.ir/ir-hashbuf-u8
+b0+434 2 4 3 10 37 vs.ir/ir-hashbuf-u8
+b0+436 2 10 5 10 36
+b0+507 2 4 3 10 37 vs.ir/ir-hashbuf-u8
+b0+578 0 0 0 0 0

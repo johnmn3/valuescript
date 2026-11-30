@@ -1,0 +1,17 @@
+vs-record 1
+name clo-d8e44aa6d81dc4df
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-d8e44aa6d81dc4df clo-d8e44aa6d81dc4df.wasm sha256:8e00583c62943677cd6025cd631e960416f7f70edab0f21c910815a5807710fb 802 kind=1 cid=clo-d8e44aa6d81dc4df capc=0 argc=2 arity=66
+leaf clo-d8e44aa6d81dc4df 0 "\x02:schema"
+leaf clo-d8e44aa6d81dc4df 1 "vs.core/prog-h-raw-get"
+leaf clo-d8e44aa6d81dc4df 2 "\x02:sio"
+leaf clo-d8e44aa6d81dc4df 3 "\x02:slab-off"
+leaf clo-d8e44aa6d81dc4df 4 "\x02:data-off"
+leaf clo-d8e44aa6d81dc4df 5 "eve.obj.impl/Obj--vs-shape"
+leaf clo-d8e44aa6d81dc4df 6 "lookup-value"
+leaf clo-d8e44aa6d81dc4df 7 "\x02:vs-lay--96311099"
+leaf clo-d8e44aa6d81dc4df 8 "vs.core/rt-struct-alloc-t"
+leaf clo-d8e44aa6d81dc4df 9 "vs.core/rt-struct-set-mut"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

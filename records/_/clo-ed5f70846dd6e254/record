@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ed5f70846dd6e254
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
+module clo-ed5f70846dd6e254 clo-ed5f70846dd6e254.wasm sha256:36dd59ebc324575ff0022ccded8b5308b39c8440a44d7577db71549103ae177e 622 kind=1 cid=clo-ed5f70846dd6e254 capc=1 argc=2 arity=67
+leaf clo-ed5f70846dd6e254 0 "identical?"
+leaf clo-ed5f70846dd6e254 1 "vs.core/num-max"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

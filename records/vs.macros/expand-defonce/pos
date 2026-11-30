@@ -6,11 +6,11 @@ b0+43 2 3 13 3 60
 b0+51 2 3 5 3 122 vs.macros/-list3
 b0+53 2 3 69 3 81 vs.macros/-sym
 b0+63 2 3 61 3 87 vs.macros/-list2
-b0+454 2 3 5 3 122 vs.macros/-list3
-b0+456 2 -8 54 -8 61 vs.macros/-sym
-b0+466 2 3 88 3 121 vs.macros/-list3
-b0+468 2 3 108 3 115 vs.macros/-vec0
-b0+845 2 3 88 3 121 vs.macros/-list3
-b0+1242 2 3 5 3 122 vs.macros/-list3
-b0+1639 2 2 3 3 123 vs.macros/-list3
-b0+2036 0 0 0 0 0
+b0+478 2 3 5 3 122 vs.macros/-list3
+b0+480 2 3 96 3 107 vs.macros/-sym
+b0+490 2 3 88 3 121 vs.macros/-list3
+b0+492 2 3 108 3 115 vs.macros/-vec0
+b0+893 2 3 88 3 121 vs.macros/-list3
+b0+1314 2 3 5 3 122 vs.macros/-list3
+b0+1735 2 2 3 3 123 vs.macros/-list3
+b0+2156 0 0 0 0 0

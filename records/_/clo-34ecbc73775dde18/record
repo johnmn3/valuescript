@@ -1,0 +1,10 @@
+vs-record 1
+name clo-34ecbc73775dde18
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:276d9631413d590d9a9bb0a8856053b24378af1da0749c47bdaff5288463b48e 581
+module clo-34ecbc73775dde18 clo-34ecbc73775dde18.wasm sha256:d46f6116a9eefeaa75eb5db21db564a00c1cb8d1f25567df1c2cef6e5013860c 626 kind=1 cid=clo-34ecbc73775dde18 capc=0 argc=2 arity=66
+leaf clo-34ecbc73775dde18 0 "vs.core/num-int?"
+leaf clo-34ecbc73775dde18 1 "vs.core/num-max"
+leaf clo-34ecbc73775dde18 2 "vs.core/prog-h-fold-deopt!"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/sister-factory
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1874bbd39267ad2b911e16041cd7c86eb112597b95abb5d778ffadaa9859a772 133
-module meta meta.wasm sha256:763569ac245d1bcd46f7bca083d2f5c93d4da2e36edc9c110628baaa0eb57298 828 kind=0
-module fn fn.wasm sha256:8adea93d155add171895e422c4d9af2521933526ff028d99bff25eb6e70ed7c4 446 kind=1 arity=66
+module meta meta.wasm sha256:9e5ce983bf8bd573c8a442baff70c9526878ea0855960bc4698e7a0bc658e58a 906 kind=0
+module fn fn.wasm sha256:a291a6a63676d37d0837e4d8a22d680ed76b332f96d9d59a7dad44b0ab7c66d0 540 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/sister-factory"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/type-registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "eve.flat.chunk/fp-key"
-leaf fn 4 "get"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 3 "get"
+inline eve.flat.chunk/fp-key
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

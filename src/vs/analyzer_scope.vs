@@ -726,7 +726,7 @@
 ;; served when the library defines it.
 ;; BEGIN JS-ALIASES
 (defn js-alias [nm]
-  (cond (= nm "fetch") "vs.fetch/fetch"
+  (cond (= nm "fetch") "vs.http/fetch"
         :else nil))
 ;; END JS-ALIASES
 

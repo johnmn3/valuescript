@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-call-purity
 source src/vs/analyzer.vs
-span sha256:1f9c3fbbdc6448530536b2692861bb2278a433b41cbd18cf73ba03a99810a633 1698
-module fn fn.wasm sha256:9c0ac80421e2bdc116da3164b16ad596edb4c9cd0e2c02b1bad1fa32ba0b4c45 3453 kind=1
+span sha256:13d7e9f725cb74fc23508b43d7b236eefad3b52fd3b566d22f4b4292b209ad60 2336
+module fn fn.wasm sha256:6d716ad521c58777f013c8a39398b8486acac44b8e5e80b28a72c434988d56fe 4478 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -19,13 +19,18 @@ leaf fn 12 "vs.analyzer/f1-tl-purity"
 leaf fn 13 "vs.analyzer/f1-qname"
 leaf fn 14 "vs.analyzer/f1-qverdict"
 leaf fn 15 "pure"
-leaf fn 16 "clojure.core/"
-leaf fn 17 "vs.analyzer/f1-hof?"
-leaf fn 18 "vs.analyzer/f1-arg-purity"
-leaf fn 19 "vs.analyzer/f1-purity"
-leaf fn 20 "vs.macros/purity-join"
-leaf fn 21 "impure"
+leaf fn 16 "vs.analyzer/par-wide"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "clojure.core/"
+leaf fn 20 "vs.analyzer/f1-hof?"
+leaf fn 21 "vs.analyzer/f1-hof-data-from"
+leaf fn 22 "vs.analyzer/f1-arg-purity"
+leaf fn 23 "vs.analyzer/f1-purity"
+leaf fn 24 "vs.macros/purity-join"
+leaf fn 25 "impure"
+inline vs.analyzer/f1-hof-kids-purity
 inline vs.analyzer/f1-kids-purity
 inline vs.analyzer/f1-local?
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

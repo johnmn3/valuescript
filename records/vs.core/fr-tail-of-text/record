@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/fr-tail-of-text
 source src/vs/core.vs
 span sha256:e0f31461a20bb2a3f8f58e72ba4eedf5a34d817bc3b5e89ba8af59cefabfacc7 180
-module fn fn.wasm sha256:3600ac6b7db79585f361fcb139b764ac16ec499f76516d92d4788a484466d409 2239 kind=1
+module fn fn.wasm sha256:fa51b886ce088be440649bae734f4c59e1b0e9e263ea82f54fe638f133f21e61 2263 kind=1
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "vs.core/rt-nan?"
 leaf fn 2 "values-equal"
@@ -20,4 +20,4 @@ inline vs.core/bw-view
 inline vs.core/line-range-lim
 inline vs.core/prog--min--2
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

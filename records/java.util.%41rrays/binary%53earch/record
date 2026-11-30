@@ -2,11 +2,11 @@ vs-record 1
 name java.util.Arrays/binarySearch
 source src/java/util/Arrays.vs
 span sha256:5da395e84d1573f9f14a70fda7657af31af54c0983c132a1d87588987fe54899 593
-order 1007122
-module fn fn.wasm sha256:7efe7e8b0351d5d7c8c383476d1271ffcecacd5682c4340312427fe0e32c0c44 401 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:9f8d0d346f436dda4f7fe13c2e4d0cb21b1523bac3261d01e1c9385593963442 385 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:62c8a630cc1e416f8582d7944020b092e54a5faeef2c2d8bd18eed595ee100b1 384 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:7a8d291791662dcbc93e33cf62bc6031ad578f0e9ee0a361fc7437be8a43ace9 2084 kind=1 arity=69
+order 1000000
+module fn fn.wasm sha256:580b13f035939f72af489de83c821731884544071abd80fbe52be396f877f5e9 526 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:591466c64ffa9d9b9f663fb1b44f66e9cddcacada6178b71a6ac6716c020aafa 545 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:ed937b54389ecead87bfbd7cfcf5ed2c2f5676037a629d861ca7fb1f57b116fc 618 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:0d80faf5967d82fbb72dcc3f8a6234cd76dee0f7ab111aa442c9dc45e55ceb5d 2364 kind=1 arity=69
 leaf fn 0 "count"
 leaf fn 1 "java.util.Arrays/binarySearch"
 leaf fn.1 0 "count"
@@ -33,5 +33,5 @@ leaf fn.3 17 "fn?"
 leaf fn.3 18 "true?"
 leaf fn.3 19 "false?"
 leaf fn.3 20 "vs.interop/invoke"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

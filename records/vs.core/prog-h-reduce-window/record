@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-reduce-window
 source src/vs/core.vs
 span sha256:ff5d046b93f175e1adc762f59a0f3f726b8279109153993c7f638b6da649419e 642
-module fn fn.wasm sha256:debc759f4d5a3df146af1df07c88a6cdebbe69eb0e717855616537e24b2d07fe 2049 kind=1
+module fn fn.wasm sha256:b5d8b986d3edb78b12c1aefb0d097ad25ddc0915dd0d8bc9477ffc4f35df0431 2073 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-call0"
@@ -10,4 +10,4 @@ leaf fn 3 "vs.core/rt-hof-at"
 leaf fn 4 "vs.core/rt-call2"
 leaf fn 5 "vs.core/prog-h-reduced?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

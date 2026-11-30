@@ -2,10 +2,8 @@ vs-record 1
 name clojure.lang.ASeq/nth-seq
 source src/clojure/lang/ASeq.vs
 span sha256:adebe797435d0010278d62c2890b9591387ca5a34ccc0ebabc1dd9d901a8228b 208
-order 1007447
-module fn fn.wasm sha256:2ebc81277e03aaaf243cd8a31dbbbdc32a0da50191dc7bc953646bab478d2905 954 kind=1 arity=66
-module clo-66d4407855536914 clo-66d4407855536914.wasm sha256:81d28f63a80c1dc8e8da625c6cd11e70c66a3a8cf4567675cb2579bd8d210048 329 kind=1 cid=clo-66d4407855536914 capc=0 argc=1 arity=65
-module clo-2c53e37fbad662a2 clo-2c53e37fbad662a2.wasm sha256:dc89b984bc78b4af8596e1d8e525f45c1583fa4476fec0f4b1383b736da9ed40 518 kind=1 cid=clo-2c53e37fbad662a2 capc=0 argc=1 arity=65
+order 1000000
+module fn fn.wasm sha256:c3e3afd7aa136a28badc6b6cc55a688eb3ac529644c1a1ec1686f7db265caf22 1079 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "vs.core/num-integer?"
 leaf fn 2 "greater-or-equal"
@@ -20,12 +18,5 @@ leaf fn 10 "\x02:message"
 leaf fn 11 "\x02:cause"
 leaf fn 12 "vs.core/rt-kvmap-own"
 leaf fn 13 "throw-error"
-leaf clo-2c53e37fbad662a2 0 "\x02:vs-type"
-leaf clo-2c53e37fbad662a2 1 "java.lang.IllegalStateException"
-leaf clo-2c53e37fbad662a2 2 "\x02:message"
-leaf clo-2c53e37fbad662a2 3 "Can't pop empty list"
-leaf clo-2c53e37fbad662a2 4 "\x02:cause"
-leaf clo-2c53e37fbad662a2 5 "vs.core/rt-kvmap-own"
-leaf clo-2c53e37fbad662a2 6 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

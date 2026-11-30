@@ -2,10 +2,10 @@ vs-record 1
 name vs.interop/__form68
 source src/vs/interop.vs
 span sha256:3bd491c14203ab178e8091d2906281902deac0cd99f38e1ba548acfb09263a2d 90
-module meta meta.wasm sha256:848932e476e4f6c16cf222538c7b40b16edbb786b02cc0a39bb719cf4f77a340 436 kind=0
+module meta meta.wasm sha256:1b835a62ebca04242510aed8b65a684b8676dcbe9859603422556c81c93707c6 538 kind=0
 leaf meta 0 " vs-implements?"
 leaf meta 1 "clo-f66aa7bed540713c"
 leaf meta 2 "vs.core/rt-var-set!"
 inline vs.interop/subclass?
-layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

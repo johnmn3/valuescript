@@ -2,8 +2,8 @@ vs-record 1
 name eve.platform/hash-ordered
 source vendor/eve/src/eve/platform.cljc
 span sha256:f99d452f8e184f442d7b7f9e00e91f472a23ee646648f53f0975a206eaed3b67 371
-module meta meta.wasm sha256:c29b0f9added00a1191bbad7c16eb856783bd118dcaad03d777e339cb094f9e5 1006 kind=0
-module fn fn.wasm sha256:07230426b4a2e073dc920413948538c32f584085c9dda99c09ed0a0f161db30d 356 kind=1 arity=65
+module meta meta.wasm sha256:4ed01a68b8d7b650d5fb38fa0be54ff7c608f5c5d9bf91f5e66de5ee650137e3 1084 kind=0
+module fn fn.wasm sha256:225262b60a6a24e6959e12849257a6a95ded208761cca6ba60cbd5562556a4a8 454 kind=1 arity=65
 leaf meta 0 "eve.platform/hash-ordered"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/seq-hash-ordered"
 inline eve.core/hash-ordered-coll
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

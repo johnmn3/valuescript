@@ -1,6 +1,6 @@
 (ns eve-disk-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.eve-disk :as ed]))
+            [vs.atom :as ed]))
 
 ;; vs-test-timeout: 180 — MEASURED 2026-10-16, alone: this file compiles in 9.5 s on main's builder and in 39.5 s on
 ;; `integration-port-gap-2026-10-13`'s (c1cf93d7; 2.36 MB linked against 0.83 MB); under load that compile

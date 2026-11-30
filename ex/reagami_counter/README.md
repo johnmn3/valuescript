@@ -5,11 +5,15 @@ running on VSv2: `core.cljs` is compiled by VS in its ClojureScript dialect to w
 (`vs/term/hosts/browser/dom.js`) in a Web Worker; the page thread applies its DOM ops. A counter, a d3 bar that grows a
 tenth per click, and canvas-confetti at the tenth click.
 
+Both are VS programs on the native launcher's host (compile each once with `vs compile <file> -o <out>.wasm`):
+
 ```
-vs/ex/reagami_counter/run            # compile, serve on :8770, open the browser
-vs/ex/reagami_counter/run 9000 --no-open
-python3 vs/ex/reagami_counter/check.py   # the same page in Chromium, end to end (ten clicks, the bar, the confetti)
+vs-aot --host --inherit-env --dir /::/ run.wasm <vsroot> [port] [--no-open]   # compile, serve on :8770, open the browser
+vs-aot --host --inherit-env --dir /::/ check.wasm <vsroot> [program.wasm]    # the page in Chromium, end to end
 ```
+
+`run.vs` serves the page with the browser host's VS server (`vs/term/hosts/browser/serve.vs`); `check.vs` drives it
+over the DevTools protocol (`vs.browser.cdp`): ten clicks, the bar, the confetti.
 
 ## What it is made of
 
@@ -19,7 +23,7 @@ python3 vs/ex/reagami_counter/check.py   # the same page in Chromium, end to end
 | reagami (borkdude/reagami v0.0.36)                                 | `vs/src/reagami/core.vs` — the renderer ported onto vs.dom; tests `vs/test/vs/reagami_test.vs`                              |
 | cljs-thread's API (`t/atom`, `spawn`, `in`, `future`, `add-watch`) | `vs/src/cljs_thread/core.vs` (the P3 work); battery `vs/test-cljs-thread/run.sh`                                            |
 | d3 and canvas-confetti                                             | the page's libraries (`index.html`, jsdelivr), called through vs.dom's proxy executor (`px-global`, `px-call`; the P1 work) |
-| the page                                                           | `index.html` over the browser page host; `serve.py --page` serves it                                                        |
+| the page                                                           | `index.html` over the browser page host; `serve.vs --page` serves it                                                        |
 
 ## Changes from the original, each forced by the platform
 
@@ -35,5 +39,5 @@ python3 vs/ex/reagami_counter/check.py   # the same page in Chromium, end to end
 
 `spawn` and `future` run on the program's own Web Worker, one after another: the page host runs one program, and
 cljs-thread's threads need the browser mesh (the P2 work, not merged). On the mesh hosts
-the same API has real threads (`vs mesh --host node|wasmtime`), and three of its battery programs are red there on
+the same API has real threads (every `vs run`, a worker a core; the node and wasmtime mesh hosts too), and three of its battery programs are red there on
 today's main.

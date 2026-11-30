@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2101f6fa4a83d820
+source vendor/eve/src/eve/atom.cljc
+span sha256:e89b304f6a3451c9c24c959a76bf4a60a343657e61b00e8fa98bf8fc3b05afd0 829
+module clo-2101f6fa4a83d820 clo-2101f6fa4a83d820.wasm sha256:2ad0b312c52da117f26adbb9e41066b7295731c78c80d8fb517308f093609b10 446 kind=1 cid=clo-2101f6fa4a83d820 capc=0 argc=0 arity=64
+leaf clo-2101f6fa4a83d820 0 "\x01eve.view\x00wrap"
+leaf clo-2101f6fa4a83d820 1 "requiring-resolve"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

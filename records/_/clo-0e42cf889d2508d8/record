@@ -1,0 +1,17 @@
+vs-record 1
+name clo-0e42cf889d2508d8
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-0e42cf889d2508d8 clo-0e42cf889d2508d8.wasm sha256:16fb5356e20132b21780b15e709fa1d31e2748611c242de3dd05bb334dfaf5d1 887 kind=1 cid=clo-0e42cf889d2508d8 capc=0 argc=2 arity=66
+leaf clo-0e42cf889d2508d8 0 "\x02:vs-type"
+leaf clo-0e42cf889d2508d8 1 "java.lang.NullPointerException"
+leaf clo-0e42cf889d2508d8 2 "\x02:message"
+leaf clo-0e42cf889d2508d8 3 "Cannot invoke \"String.length()\" because \"regex\" is null"
+leaf clo-0e42cf889d2508d8 4 "\x02:cause"
+leaf clo-0e42cf889d2508d8 5 "vs.core/rt-kvmap-own"
+leaf clo-0e42cf889d2508d8 6 "throw-error"
+leaf clo-0e42cf889d2508d8 7 "re-pattern"
+leaf clo-0e42cf889d2508d8 8 "clojure.string/split"
+leaf clo-0e42cf889d2508d8 9 "vec"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

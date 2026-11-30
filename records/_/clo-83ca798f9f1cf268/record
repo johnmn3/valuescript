@@ -1,0 +1,10 @@
+vs-record 1
+name clo-83ca798f9f1cf268
+source src/java/lang/Double.vs
+span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
+module clo-83ca798f9f1cf268 clo-83ca798f9f1cf268.wasm sha256:17144e7e09fa1c48c56e42a768e68576bc3d499c626d95256526fafd43814a69 768 kind=1 cid=clo-83ca798f9f1cf268 capc=0 argc=1 arity=65
+leaf clo-83ca798f9f1cf268 0 "number?"
+leaf clo-83ca798f9f1cf268 1 "NaN?"
+leaf clo-83ca798f9f1cf268 2 "quot"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

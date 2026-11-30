@@ -1,0 +1,15 @@
+vs-record 1
+name clo-1623d9c323f1dddc
+source src/vs/interop.vs
+span sha256:41b4cc6e4396499d6ba5fc592e56440d85631bcd81e8b03cbd5dee8ac4b7cdf1 812
+module clo-1623d9c323f1dddc clo-1623d9c323f1dddc.wasm sha256:637d3f63ed3d791d5d93797b33db9b41ef93c25925b2ae9385732723ad6ac715 572 kind=1 cid=clo-1623d9c323f1dddc capc=0 argc=0 arity=64
+leaf clo-1623d9c323f1dddc 0 "\x02:vs-type"
+leaf clo-1623d9c323f1dddc 1 "java.lang.Object"
+leaf clo-1623d9c323f1dddc 2 "\x02:id"
+leaf clo-1623d9c323f1dddc 3 "vs.interop/-object-ids"
+leaf clo-1623d9c323f1dddc 4 "lookup-value"
+leaf clo-1623d9c323f1dddc 5 "inc"
+leaf clo-1623d9c323f1dddc 6 "swap!"
+leaf clo-1623d9c323f1dddc 7 "vs.core/rt-kvmap-own"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

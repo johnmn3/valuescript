@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/fixed-integer?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:df5c01ff2fd2d541eb554cfd8ca9a8d98dbd7e09bc6f09c8ac20b47f80034f2b 34
-module meta meta.wasm sha256:b3befa3fc8fae61a69dd756aff27398cf8475bc51afcb5cd765c8abdd05d2d75 650 kind=0
-module fn fn.wasm sha256:c8f996237687a56e7318ed8a0da42a0835d5bb008f0a7c60a3af3ba68679b4f3 347 kind=1 arity=65
+module meta meta.wasm sha256:bd0704893149994fa6ef5c6984b840fd0f98b9c05cee231f5fdff1e43c2ee28b 729 kind=0
+module fn fn.wasm sha256:659913b3a146ad716f0aa2d54663008178bfd67e69421a755fda35275422b68f 445 kind=1 arity=65
 leaf meta 0 "eve.encoding/fixed-integer?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +18,5 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-int?"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

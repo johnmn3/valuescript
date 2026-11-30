@@ -1,0 +1,24 @@
+vs-record 1
+name clo-d94d17c5d9f973a6
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-d94d17c5d9f973a6 clo-d94d17c5d9f973a6.wasm sha256:c1e5ed6774f88c9b37c0f95cd797e6b90180dd00bd6feb9c81c2c07b5c44a206 1775 kind=1 cid=clo-d94d17c5d9f973a6 capc=0 argc=1 arity=65
+leaf clo-d94d17c5d9f973a6 0 "\x02:ctx"
+leaf clo-d94d17c5d9f973a6 1 "vs.core/prog-h-raw-get"
+leaf clo-d94d17c5d9f973a6 2 "\x02:off"
+leaf clo-d94d17c5d9f973a6 3 "\x02:_h"
+leaf clo-d94d17c5d9f973a6 4 "vs.core/prog-h-cell-get"
+leaf clo-d94d17c5d9f973a6 5 "some?"
+leaf clo-d94d17c5d9f973a6 6 "vs.core/num-long"
+leaf clo-d94d17c5d9f973a6 7 "vs.core/rt-lng-bits"
+leaf clo-d94d17c5d9f973a6 8 "\x02:vs-lay--1363630886"
+leaf clo-d94d17c5d9f973a6 9 "\x02:root"
+leaf clo-d94d17c5d9f973a6 10 "vs.core/rt-field"
+leaf clo-d94d17c5d9f973a6 11 "=="
+leaf clo-d94d17c5d9f973a6 12 "vs.core/rt-slot-ref"
+leaf clo-d94d17c5d9f973a6 13 "\x02:rhq"
+leaf clo-d94d17c5d9f973a6 14 "eve.flat.chunk/node-hasheq*"
+leaf clo-d94d17c5d9f973a6 15 "vs.core/num-ulong"
+leaf clo-d94d17c5d9f973a6 16 "vs.core/prog-h-cell-put!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

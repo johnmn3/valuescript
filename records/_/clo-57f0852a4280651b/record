@@ -1,0 +1,14 @@
+vs-record 1
+name clo-57f0852a4280651b
+source vendor/eve/src/eve/atom.cljc
+span sha256:63bde6f9dfbabc5e59a7b602d8fdfcb415b6ce5a8f560a186f3d6a0aadc62a57 782
+module clo-57f0852a4280651b clo-57f0852a4280651b.wasm sha256:65a90f0b91af160e1cd249c928de487a08e468b70a079a8b811d8b2fec88edba 1071 kind=1 cid=clo-57f0852a4280651b capc=3 argc=1 arity=68
+leaf clo-57f0852a4280651b 0 "vs.core/rt-kvmap-own"
+leaf clo-57f0852a4280651b 1 "eve.core/ILookup--vs-t--lookup"
+leaf clo-57f0852a4280651b 2 "lookup-value"
+leaf clo-57f0852a4280651b 3 "vs.core/rt-ptab-fn"
+leaf clo-57f0852a4280651b 4 "some?"
+leaf clo-57f0852a4280651b 5 "vreset!"
+leaf clo-57f0852a4280651b 6 "eve.core/assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,22 @@
+vs-record 1
+name clo-c5030874f258cca4
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
+module clo-c5030874f258cca4 clo-c5030874f258cca4.wasm sha256:a7fff0d6e6069abbc521add1144932ea2966ca3064063a0b396e3dcedabf7a5d 1139 kind=1 cid=clo-c5030874f258cca4 capc=0 argc=1 arity=65
+leaf clo-c5030874f258cca4 0 "\x02:parent"
+leaf clo-c5030874f258cca4 1 "vs.core/prog-h-raw-get"
+leaf clo-c5030874f258cca4 2 "identity"
+leaf clo-c5030874f258cca4 3 "\x02:idx"
+leaf clo-c5030874f258cca4 4 "clo-1030818b4ea47d94"
+leaf clo-c5030874f258cca4 5 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf clo-c5030874f258cca4 6 "lookup-value"
+leaf clo-c5030874f258cca4 7 "vs.core/rt-ptab-call1"
+leaf clo-c5030874f258cca4 8 "eve.core/ISeqable--vs-t--seq"
+leaf clo-c5030874f258cca4 9 "seq?"
+leaf clo-c5030874f258cca4 10 "eve.core/host-seq"
+leaf clo-c5030874f258cca4 11 "first"
+leaf clo-c5030874f258cca4 12 "\x02:field-keys"
+leaf clo-c5030874f258cca4 13 "get"
+leaf clo-c5030874f258cca4 14 "map"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

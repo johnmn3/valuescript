@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/bytes-length
 source vendor/eve/src/eve/vec.cljc
 span sha256:bc1ce1b6947f7a93ced1ed0907fa4774d5d8d8bcac7d85fe67bcb676a4ef0e67 47
-module meta meta.wasm sha256:d1eb006fbaaab1e3a976388cacd4921e91cfd74cfcb53fe2e32408e7b2c1db8f 776 kind=0
-module fn fn.wasm sha256:76b2c3522cf55ec8cb01ad0a6ef25fcfe0a39ededa63de981595edc1e19aa04a 338 kind=1 arity=65
+module meta meta.wasm sha256:bf44fd8ed730f99b75dc4006609449939c2bb5556677b54524c332558f636f67 854 kind=0
+module fn fn.wasm sha256:c368bef94ef6d2d0ee90d848d2d2857f394fe1b01d0dd5b507da0d0a16df8c16 436 kind=1 arity=65
 leaf meta 0 "eve.vec/bytes-length"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

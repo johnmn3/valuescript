@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog-h-pool-config-place
 source src/vs/core.vs
-span sha256:7ef5b6652f1e4c0e6d1a878465d8f935a9cfc3dbcbcf0d9f6bbb3e197a5aa3ef 149
-module fn fn.wasm sha256:f61636af06251f2a7d5571488fc86061a5f556fcdccf90e1f54ef642db992931 712 kind=1
-leaf fn 0 "vs.thread/pool-config"
+span sha256:7427dead577440e57a2438d2c2f6c0d3001b0123e41bc25369ad8404ac8a0bb4 154
+module fn fn.wasm sha256:f37be5d72febfa997c12873b0fdf0cdbab53424be3923f9f2784c498d951a956 717 kind=1
+leaf fn 0 "vs.base.thread/pool-config"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-nil"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.core/rt-atom-new"
 leaf fn 6 "vs.core/rt-var-put-absent!"
 inline vs.core/prog-h-place
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

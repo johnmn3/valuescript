@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-ref
 source src/vs/analyzer.vs
 span sha256:b68108781c814c68f88cbdc12bfb1fc5e0a520ea0df1dcd9844f928f86c8ad9b 758
-module fn fn.wasm sha256:004e10c42fec64d3262f08c1160b72548da0bf9475f61a3af9f0115cae1d7af8 3007 kind=1
+module fn fn.wasm sha256:6039599c6bcf5ad8f93cfd76032399cde3ec42bd704be7fce39b49675ceaabda 3031 kind=1
 leaf fn 0 "vs.analyzer-scope/nsmod-bound"
 leaf fn 1 "vs.analyzer-scope/nsmod-ns"
 leaf fn 2 "vs.analyzer/vs-mem-accessor"
@@ -30,4 +30,4 @@ inline vs.analyzer/vs-bound-has?
 inline vs.analyzer/vs-bound-text
 inline vs.analyzer/vs-compile-error!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

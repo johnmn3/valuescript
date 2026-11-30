@@ -1,27 +1,31 @@
 vs-record 1
 name vs.wasm.backend/d-emit-bit-operand
 source src/vs/wasm/backend.vs
-span sha256:ba2aaf589e6970f1aeaa415385fae91dcfc10f7756069c934d86c69ce581603f 718
-module fn fn.wasm sha256:81bd79d82d18cd7942367bdbdc43fba7ced8754049500d3cd266f54608b065a3 1698 kind=1
+span sha256:d24621711734fd448f6472aa675c006315d7ff033d53c8c56136b20011ef5652 987
+module fn fn.wasm sha256:418889cad104453ee4806ca1f438d814cb43c9575bc04bb4133c27f79d51ff29 2270 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-value-mt"
 leaf fn 2 "vs.jit-wasm/w5-raw-read?"
-leaf fn 3 "vs.wasm.backend/d-emit-raw-read"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit-wasm/w5-rung-type?"
-leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.compiler-utils/pair"
-leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 9 "vs.compiler-utils/pair-form"
-leaf fn 10 "\x01wasm\x00i32-wrap-i64"
-leaf fn 11 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 12 "vs.compiler-utils/dsl-list2"
-leaf fn 13 "vs.jit-wasm/uni-flag"
-leaf fn 14 "vs.wasm.backend/host-type"
-leaf fn 15 "lookup-value"
-leaf fn 16 "vs.wasm.backend/unbox-int-form"
+leaf fn 3 "vs.jit-wasm/w5-raw-read-var?"
+leaf fn 4 "vs.jit-wasm/w5-charcode-operand?"
+leaf fn 5 "vs.wasm.backend/d-emit-raw-read"
+leaf fn 6 "vs.wasm.backend/d-emit-raw-read-var"
+leaf fn 7 "vs.wasm.backend/d-emit-charcode-operand"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.jit-wasm/w5-rung-type?"
+leaf fn 10 "vs.wasm.backend/d-emit-rung"
+leaf fn 11 "vs.core/rt-flist2"
+leaf fn 12 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 13 "vs.form-runtime/formNth"
+leaf fn 14 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 15 "\x01wasm\x00i32-wrap-i64"
+leaf fn 16 "vs.jit-wasm/uni-flag"
+leaf fn 17 "vs.wasm.backend/host-type"
+leaf fn 18 "lookup-value"
+leaf fn 19 "vs.wasm.backend/unbox-int-form"
+inline vs.compiler-utils/pair-form
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/f64-toint32-form
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

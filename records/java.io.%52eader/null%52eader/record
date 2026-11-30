@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.Reader/nullReader
+source src/java/io/Reader.vs
+span sha256:5f5791b6cb2110e240e3f587f79a45dc91f69e48c0e8b9213e7cd5eda226faa3 83
+order 1000000
+module fn fn.wasm sha256:c07e4a48b1a7213e94ecc95f9aeda1245c2b3dc2509af5a51e725af221b638d2 577 kind=1 arity=64
+leaf fn 0 "\x02:st"
+leaf fn 1 "\x02:closed"
+leaf fn 2 "zipmap"
+leaf fn 3 "atom"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.io.Reader"
+leaf fn 7 "assoc"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

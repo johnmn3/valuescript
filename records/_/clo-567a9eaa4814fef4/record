@@ -1,0 +1,41 @@
+vs-record 1
+name clo-567a9eaa4814fef4
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-567a9eaa4814fef4 clo-567a9eaa4814fef4.wasm sha256:ff008b2668f490c37f84d4a0d2fb70a743c6f43ddb44abb3f6269e3d961ef35c 2887 kind=1 cid=clo-567a9eaa4814fef4 capc=0 argc=3 arity=67
+leaf clo-567a9eaa4814fef4 0 "\x02:v"
+leaf clo-567a9eaa4814fef4 1 "vs.core/prog-h-raw-get"
+leaf clo-567a9eaa4814fef4 2 "\x02:sio"
+leaf clo-567a9eaa4814fef4 3 "vs.core/prog-h-cell-get"
+leaf clo-567a9eaa4814fef4 4 "clo-163032c0373b4337"
+leaf clo-567a9eaa4814fef4 5 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf clo-567a9eaa4814fef4 6 "lookup-value"
+leaf clo-567a9eaa4814fef4 7 "vs.core/rt-ptab-call1"
+leaf clo-567a9eaa4814fef4 8 "=="
+leaf clo-567a9eaa4814fef4 9 "eve.vec/collect-retire-diff-offsets"
+leaf clo-567a9eaa4814fef4 10 "vs.core/prog-h-vs-type"
+leaf clo-567a9eaa4814fef4 11 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf clo-567a9eaa4814fef4 12 "vs.core/prog-h-type-key"
+leaf clo-567a9eaa4814fef4 13 "vs.core/num-equals"
+leaf clo-567a9eaa4814fef4 14 "\x02:vs-lay--1679067756"
+leaf clo-567a9eaa4814fef4 15 "vs.core/rt-slot-ref"
+leaf clo-567a9eaa4814fef4 16 "\x02:keep"
+leaf clo-567a9eaa4814fef4 17 "vs.core/rt-field"
+leaf clo-567a9eaa4814fef4 18 "deref"
+leaf clo-567a9eaa4814fef4 19 "\x02:log"
+leaf clo-567a9eaa4814fef4 20 "seq"
+leaf clo-567a9eaa4814fef4 21 "first"
+leaf clo-567a9eaa4814fef4 22 "vs.core/num-long"
+leaf clo-567a9eaa4814fef4 23 "vs.core/rt-lng-bits"
+leaf clo-567a9eaa4814fef4 24 "contains?"
+leaf clo-567a9eaa4814fef4 25 "number?"
+leaf clo-567a9eaa4814fef4 26 "eve.slab-io/domains"
+leaf clo-567a9eaa4814fef4 27 "vs.core/num-add"
+leaf clo-567a9eaa4814fef4 28 "mmap/i32"
+leaf clo-567a9eaa4814fef4 29 "nth"
+leaf clo-567a9eaa4814fef4 30 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-567a9eaa4814fef4 31 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-567a9eaa4814fef4 32 "next"
+leaf clo-567a9eaa4814fef4 33 "vs.core/prog-h-cell-put!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

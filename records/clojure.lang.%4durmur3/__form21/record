@@ -2,12 +2,12 @@ vs-record 1
 name clojure.lang.Murmur3/__form21
 source src/clojure/lang/Murmur3.vs
 span sha256:e91f4e1d113a3f5e895751216995b3cddd2fc8f6c06b82fa62403e4be92cb074 85
-module meta meta.wasm sha256:081cbdcc3b1d5c55a495bf8662466ef7166c34309fbf3dc2eb881f5520f66518 472 kind=0
+module meta meta.wasm sha256:c5966a1cb585b30f1e2c6e9ae24141d908cf9b41fa71edd48822eb76677d535e 550 kind=0
 leaf meta 0 "clojure.lang.Murmur3"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
 leaf meta 3 "java.lang.Object"
 leaf meta 4 "zipmap"
 leaf meta 5 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

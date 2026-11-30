@@ -1,0 +1,14 @@
+vs-record 1
+name vs.base.thread/join-settled
+source src/vs/base/thread.vs
+span sha256:111e2db3a4ecaf4be83f01f7f55237a11d99fc587f633977f9156454468f67fe 237
+order 1000000
+module fn fn.wasm sha256:c5b1b92461a87ce9f2901503db8ced594ba4f2cf91f4056783a37fd7b445fc4b 805 kind=1 arity=65
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "throw-error"
+leaf fn 3 "java.util.concurrent.CancellationException"
+leaf fn 4 "future was cancelled"
+leaf fn 5 "vs.core/prog-h-throwable"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

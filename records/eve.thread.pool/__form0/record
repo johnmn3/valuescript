@@ -1,0 +1,12 @@
+vs-record 1
+name eve.thread.pool/__form0
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:1bcea19bc42cf94a976222d872c6d7a1d98642503f49424513b265d1fe3cb6e3 2074
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:5eaa4636e03265a906620e2542e26c7e4fe2eba64b8c9b5e11a08b92dc1826c7 575 kind=0
+leaf meta.1 0 "eve.thread.pool"
+leaf meta.1 1 "h eve.thread-host c eve.thread.cell d eve.thread.descriptor fut eve.thread.future task eve.thread.task"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

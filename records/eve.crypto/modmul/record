@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/modmul
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:b6817c4ad29f602132fb015f507eeff7fa9625f4ec1352754d8501025d101a5f 112
-module meta meta.wasm sha256:b1ccabcb5cfbc538d1045ea88cfbd9a4a6bae34a3b87e30a84265148556e2a57 777 kind=0
-module fn fn.wasm sha256:5bad9fe845e6d421c2204a8f10af788daa6f56afac84115bacb7847aa8a5d4a9 720 kind=1 arity=67
+module meta meta.wasm sha256:92336f61c5ae26aca5514fc4becce5fa9741e0c198164d0eda51fab80c58efb2 855 kind=0
+module fn fn.wasm sha256:cc59ca51b37f4d2e351f0e9f310d100098f0bf391de8180519efeffb6c9cee03 879 kind=1 arity=67
 leaf meta 0 "eve.crypto/modmul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,5 +33,5 @@ leaf fn 7 "\x02:mul"
 leaf fn 8 "\x02:mod"
 leaf fn 9 "vs.core/char-count"
 inline eve.net.bigops/modmul-bytes
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

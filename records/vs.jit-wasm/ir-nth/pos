@@ -2,14 +2,6 @@
 vs-pos 1 relative
 b0+11 2 2 7 2 18
 b0+148 2 2 3 2 45
-b0+150 2 -56 34 -56 53
-b0+154 2 2 3 2 45
 b0+155 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-b0+327 2 -49 28 -49 64 vs.jit-wasm/-u37-hash-i32-field
-b0+337 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-b0+574 2 -50 7 -50 24
-b0+833 2 -45 7 -45 24
-b0+1021 2 -50 7 -50 24
-b0+1129 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
 b0+1135 2 2 3 2 45
 b0+1136 0 0 0 0 0

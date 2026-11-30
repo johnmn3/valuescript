@@ -1,0 +1,35 @@
+vs-record 1
+name eve.thread.pool/attempt
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:5e775180730e50e90a881249a7a601e4299928699d9c23e6c486a04b234241c1 188
+module meta meta.wasm sha256:e1e368312bbbfbb259c39a8781647fde8d9a5ed44888f08ac5db3797ab676530 862 kind=0
+module fn fn.wasm sha256:1ba2524fd1dc5ee63aa3d897f76cefdb90ecb226779492c55f5483dbe5a5c419 795 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/attempt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01attempt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[true value] or [false {:class :message :data}]: the catch-all shared code cannot spell."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread-host/attempt"
+leaf fn 1 "nth"
+leaf fn 2 "\x02:class"
+leaf fn 3 "vs.interop/type-of"
+leaf fn 4 "str"
+leaf fn 5 "\x02:message"
+leaf fn 6 "ex-message"
+leaf fn 7 "\x02:data"
+leaf fn 8 "ex-data"
+leaf fn 9 "vs.core/rt-kvmap-own"
+inline eve.thread-host/error-data
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

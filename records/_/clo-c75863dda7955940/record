@@ -1,0 +1,21 @@
+vs-record 1
+name clo-c75863dda7955940
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-c75863dda7955940 clo-c75863dda7955940.wasm sha256:33d835aeefd3667332e61c219023697404e211ac50b8b53e216cd925697b0f23 1275 kind=1 cid=clo-c75863dda7955940 capc=0 argc=1 arity=65
+leaf clo-c75863dda7955940 0 "\x02:queue"
+leaf clo-c75863dda7955940 1 "get"
+leaf clo-c75863dda7955940 2 "deref"
+leaf clo-c75863dda7955940 3 "seq?"
+leaf clo-c75863dda7955940 4 "seq-to-map-for-destructuring"
+leaf clo-c75863dda7955940 5 "\x02:h"
+leaf clo-c75863dda7955940 6 "\x02:t"
+leaf clo-c75863dda7955940 7 "\x02:q"
+leaf clo-c75863dda7955940 8 "vs.core/num-lt"
+leaf clo-c75863dda7955940 9 "vs.core/num-inc"
+leaf clo-c75863dda7955940 10 "dissoc"
+leaf clo-c75863dda7955940 11 "assoc"
+leaf clo-c75863dda7955940 12 "compare-and-set!"
+leaf clo-c75863dda7955940 13 "eve.thread.cell/claim-and-run!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

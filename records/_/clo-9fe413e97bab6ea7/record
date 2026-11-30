@@ -1,0 +1,14 @@
+vs-record 1
+name clo-9fe413e97bab6ea7
+source vendor/eve/src/eve/tally.cljc
+span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
+module clo-9fe413e97bab6ea7 clo-9fe413e97bab6ea7.wasm sha256:cfaf19d9233276b0ddfd27f9cc55745f1e851839976373e653ae3318150b74af 885 kind=1 cid=clo-9fe413e97bab6ea7 capc=2 argc=0 arity=66
+leaf clo-9fe413e97bab6ea7 0 "eve.tally/placed-registrations"
+leaf clo-9fe413e97bab6ea7 1 "lookup-value"
+leaf clo-9fe413e97bab6ea7 2 "deref"
+leaf clo-9fe413e97bab6ea7 3 "clo-dd54c3fa30826f4a"
+leaf clo-9fe413e97bab6ea7 4 "filterv"
+leaf clo-9fe413e97bab6ea7 5 "reset!"
+leaf clo-9fe413e97bab6ea7 6 "vs.core/char-count"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.chunk/pg-reduce
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4c438dcc3d1cedf07ca93ee99037408db22a66deb0dffdc12b3e013947e28c1b 430
-module meta meta.wasm sha256:fe0cb547f49bd053916c78aa301f98b95fd6f5593400d0cee67c05444e68958b 1032 kind=0
-module fn fn.wasm sha256:1dde5185cf13ee36ec2361960d8f45895b1fe2886db8b51ed526e9bca8021361 531 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:04cbc14a76b260b6b7be126af37733643defc8fdb53ccb74fb50eae35a29ad21 636 kind=1 arity=67
+module meta meta.wasm sha256:dbb49fb9da5312584f28f7ef950348d1eb43e67525f321ec4081f168ca8cd7c0 1110 kind=0
+module fn fn.wasm sha256:15fa9331ec980e0527fcddae7a8217710ecd083d5f7fd3ec3d48836ffb92cf36 656 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:d189d04dad9584927768289a3e464e0ea68ef1331a1f50eae76f0e632963f5a6 832 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/pg-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,5 +31,5 @@ leaf fn 3 "eve.flat.chunk/pg-reduce"
 leaf fn.1 0 "seq"
 leaf fn.1 1 "next"
 leaf fn.1 2 "first"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

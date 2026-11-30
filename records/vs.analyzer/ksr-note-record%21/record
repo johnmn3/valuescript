@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/ksr-note-record!
+source src/vs/analyzer.vs
+span sha256:893b596a6b20b1ccb609996660a90fcef2f0a8e3c6c2220ebc9c2be4a785df29 1962
+module fn fn.wasm sha256:f786324087e02ab03ef94dc472d0d2059b91ae0be2fe8679bf4c422c215d5819 3902 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "vs.analyzer-scope/nsc-name"
+leaf fn 6 "/"
+leaf fn 7 "str"
+leaf fn 8 "->"
+leaf fn 9 "vs.analyzer/ksr-recs"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "values-equal"
+leaf fn 13 "identity"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "reset!"
+leaf fn 16 "vs.analyzer/mx="
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/ksr-qname
+inline vs.analyzer/ksr-rec-entry
+layout value
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

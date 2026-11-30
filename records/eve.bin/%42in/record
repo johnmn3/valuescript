@@ -1,0 +1,17 @@
+vs-record 1
+name eve.bin/Bin
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module value value.wasm sha256:e122c5bf48aa5e85c70ec29f8ac417de5ec9faeadf201f398e6f41e629663758 481 kind=2
+module meta meta.wasm sha256:ca91a091909da61a36ef7100a1750c61cdfa47d159a7812a4f1a5912c10b80ff 476 kind=0
+leaf value 0 "eve.bin/Bin"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.bin/Bin"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.bin/Bin--vs-new
+inline eve.core/-hash
+inline eve.encoding/write!
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

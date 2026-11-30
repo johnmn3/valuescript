@@ -2,9 +2,9 @@ vs-record 1
 name eve.set/jvm-eve-hash-set-from-offset
 source vendor/eve/src/eve/set.cljc
 span sha256:16980c63c0d6e2be19acdfa177f7c9dc2e4708b9ae1c31da9a34085aff7ff35c 555
-order 1010116
-module fn fn.wasm sha256:771f2b06329ead660464a3c35e3f39d1d1fb97ffece250163829a8824715bdd0 514 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:db8f58543dedc8c8919f444784090895f1c2619f0590beb079ca1b6797cd4e84 514 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:65843178443b15b31e81a661b9728b9d1cbf90224c59736cd3bc0f2fd7a1b0f9 640 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:2a2ecd5f1f4f8dc53bc41a1b7855fba05cf8321a7d067a7d64d9240f2e4b468b 674 kind=1 arity=67
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1936406032"
@@ -15,5 +15,5 @@ leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "\x02:vs-lay-1936406032"
 leaf fn.1 3 "vs.core/rt-struct-alloc-t"
 leaf fn.1 4 "vs.core/rt-struct-set-mut"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,32 @@
+vs-record 1
+name eve.thread.pool/cached-pool
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:71f8686d26bd838ae09353d4ec68b96c41ddb2c5f2e0626b647b63e44aface28 274
+module meta meta.wasm sha256:a368cab756add88b9d6f038cfacbe2de35637fb5ac8707c718e4004b3e838df7 950 kind=0
+module fn fn.wasm sha256:36e6cee1717fd9323e7dabf6eda3383fc02a1f8373a9015193809e92dbf5991a 482 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:73474417e4386542daf6094d3af47936b9443b7e5ed30ce99bf75883a3ea2156 541 kind=1 arity=65
+leaf meta 0 "eve.thread.pool/cached-pool"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cached-pool"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Grows on demand up to :max (nil: no bound), an idle thread ending after :keep-alive-ms (60,000 by default), the\x0a   warm minimum :core staying (warm-minimum)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01opts"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "eve.thread.pool/cached-pool"
+leaf fn.1 0 "\x02:cached"
+leaf fn.1 1 "\x02:keep-alive-ms"
+leaf fn.1 2 "zipmap"
+leaf fn.1 3 "merge"
+leaf fn.1 4 "eve.thread.pool/growing-pool"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

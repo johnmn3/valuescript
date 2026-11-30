@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/desc-store!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:50d087dd00a50cbf3cb88cbde64c36f0631d7d9541e5dce96ce283e454f93c82 182
-module meta meta.wasm sha256:cb5f7530825117eb234003bf7e0734d66d80db7fd1cd29fe830a7ce01896004d 914 kind=0
-module fn fn.wasm sha256:db2b2fb23e57029f7a6f58c5454b36c39e8ae190ade073c29964defc1ea426aa 4151 kind=1 arity=70
+module meta meta.wasm sha256:3b4b9a7a16dcc878c1a7e792992d477cdb2723d0c591eaea59788aa3b432712c 992 kind=0
+module fn fn.wasm sha256:d095d14979e4b6a8b2bfc9d8fda76d54522353a0f32395b707148a00f84b5bca 4434 kind=1 arity=70
 leaf meta 0 "eve.deftype-proto.coalesc/desc-store!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,5 @@ leaf fn 16 "mmap/store-i32!"
 leaf fn 17 "mmap/i32!"
 inline eve.deftype-proto.coalesc/desc-byte-off
 inline eve.slab-io/region-store-i32!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -2,9 +2,8 @@ vs-record 1
 name java.util.Arrays/mismatch
 source src/java/util/Arrays.vs
 span sha256:76ce0062b3c064ca09c7958d5cb35a15c346ffabd454c933de6176a932ab5c24 342
-order 1000380
-module fn fn.wasm sha256:0c6a423ffe9012459804bba14d9bde86b60c29295c0c0e0ca38d7e6116aedbd2 991 kind=1 arity=66
-module clo-58b42d28a55be0ad clo-58b42d28a55be0ad.wasm sha256:2a7898c848f5f895cec97338024ccd79920979105b4c5ce5b7324ec7b9bed50b 1141 kind=1 cid=clo-58b42d28a55be0ad capc=1 argc=2 arity=67
+order 1000000
+module fn fn.wasm sha256:b78d9d05942fdafa3d4e827b8f7326b352799f79d9daba383b307bca31e8de8e 999 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "min"
 leaf fn 2 "clo-50f7a716f8c53d80"
@@ -12,10 +11,5 @@ leaf fn 3 "range"
 leaf fn 4 "filter"
 leaf fn 5 "first"
 leaf fn 6 "values-equal"
-leaf clo-58b42d28a55be0ad 0 "compare"
-leaf clo-58b42d28a55be0ad 1 "fn?"
-leaf clo-58b42d28a55be0ad 2 "true?"
-leaf clo-58b42d28a55be0ad 3 "false?"
-leaf clo-58b42d28a55be0ad 4 "vs.interop/invoke"
-layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

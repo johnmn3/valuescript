@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Enumeration/__form2
 source src/java/util/Enumeration.vs
 span sha256:5a7a47542cc20146a755544a628bf0470e59b5027477ba539398c50901b71e9e 617
-module meta meta.wasm sha256:a57c77137697c16f5b738651e0413265618de232614eaf4473583ca63599f8ca 737 kind=0
+module meta meta.wasm sha256:2e2b81e9376ebe642fdd3d0b73c6cd3ea681aac9c104076001eeb5ae3bf0481b 877 kind=0
 leaf meta 0 "java.util.Enumeration"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -19,5 +19,5 @@ leaf meta 12 "zipmap"
 leaf meta 13 "vs.interop/register-class!"
 inline java.util.Iterator/-over
 inline vs.interop/throw!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,34 @@
+vs-record 1
+name clo-50471534475a1a0c
+source src/java/lang/Integer.vs
+span sha256:0327776769a771227a1ac679984299a9d08920dfb602cf705edfd14bef11f1aa 175
+module clo-50471534475a1a0c clo-50471534475a1a0c.wasm sha256:db5e6754660a19cac8ba276d221c13fcc52119c034c38d11b09cc980b7559d4e 2072 kind=1 cid=clo-50471534475a1a0c capc=0 argc=1 arity=65
+leaf clo-50471534475a1a0c 0 "string?"
+leaf clo-50471534475a1a0c 1 "java.lang.Integer/pos-lo"
+leaf clo-50471534475a1a0c 2 "lookup-value"
+leaf clo-50471534475a1a0c 3 "java.lang.Integer/neg-lo"
+leaf clo-50471534475a1a0c 4 "\x02:vs-type"
+leaf clo-50471534475a1a0c 5 "java.lang.NumberFormatException"
+leaf clo-50471534475a1a0c 6 "\x02:message"
+leaf clo-50471534475a1a0c 7 "Cannot parse null string: null"
+leaf clo-50471534475a1a0c 8 "\x02:cause"
+leaf clo-50471534475a1a0c 9 "vs.core/rt-kvmap-own"
+leaf clo-50471534475a1a0c 10 "throw-error"
+leaf clo-50471534475a1a0c 11 "class "
+leaf clo-50471534475a1a0c 12 "vs.interop/class-name-of"
+leaf clo-50471534475a1a0c 13 " cannot be cast to class "
+leaf clo-50471534475a1a0c 14 "java.lang.String"
+leaf clo-50471534475a1a0c 15 "str"
+leaf clo-50471534475a1a0c 16 "java.lang.ClassCastException"
+leaf clo-50471534475a1a0c 17 "radix "
+leaf clo-50471534475a1a0c 18 " less than Character.MIN_RADIX"
+leaf clo-50471534475a1a0c 19 " greater than Character.MAX_RADIX"
+leaf clo-50471534475a1a0c 20 "java.lang.Number/parse-integral"
+leaf clo-50471534475a1a0c 21 "values-equal"
+leaf clo-50471534475a1a0c 22 "For input string: \""
+leaf clo-50471534475a1a0c 23 "\""
+leaf clo-50471534475a1a0c 24 "\" under radix "
+leaf clo-50471534475a1a0c 25 "number?"
+leaf clo-50471534475a1a0c 26 "java.lang.Number"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

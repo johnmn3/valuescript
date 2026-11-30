@@ -6,18 +6,18 @@
    is the SHA-256 of its plaintext and is checked on fetch, a second fetch is served from the SHA index, an encrypted
    blob is stored as ciphertext and decrypts on fetch, and bytes that do not hash to the address are refused.
    One line per case; the driver checks the lines and the store's request log."
-  (:require [vs.net.blob-io :as b]
-            [vs.net.blob-crypto :as bc]
-            [vs.net.bytes :as bytes]
-            [vs.net.walk :as walk]
-            [vs.net.coordinator :as coord]))
+  (:require [vs.net.blobs :as b]
+            [vs.net.crypto :as bc]
+            [vs.base.net.bytes :as bytes]
+            [vs.net.blobs :as walk]
+            [vs.net.wire :as coord]))
 
 ;; B-creds (WIRE.md §8): the program holds no key and no secret — its blob URLs come presigned from the broker's
 ;; /presign, which the store stand-in serves at /v1/domains/store/presign
 (def cfg {:presign (coord/presigner {:endpoint (str "http://127.0.0.1:" (System/getenv "STORE_PORT")) :domain-id "store" :api-key ""})})
 
 ;; a blob is a block's wire form (WIRE.md §7): these bytes travel as a string VALUE blob the kernel adopts
-;; (vs.net.walk/string-blob) — 256 bytes, every value 0..255 once (binary: the wire must be lossless), then 44 more
+;; (vs.base.net.walk/string-blob) — 256 bytes, every value 0..255 once (binary: the wire must be lossless), then 44 more
 (def raw (vec (concat (range 256) (map (fn [i] (mod (* i 37) 256)) (range 44)))))
 (def data (walk/string-blob (bytes/of-ints raw)))
 (def sha (b/sha256-hex data))

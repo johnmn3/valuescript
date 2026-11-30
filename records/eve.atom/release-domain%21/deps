@@ -4,7 +4,6 @@ clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 deref
 eve.atom/journal-checkpoint!
-eve.atom/journal-close!
 eve.atom/mmap-release-slot!
 eve.deftype-proto.alloc/release-domain-sio!
 eve.process/stop-timer!

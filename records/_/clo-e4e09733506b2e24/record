@@ -2,8 +2,7 @@ vs-record 1
 name clo-e4e09733506b2e24
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:4d7c7ea0ab167f4f898c29b432494cc986cca82c008132f9bdf402583ea39cec 315
-order 1010947
-module clo-e4e09733506b2e24 clo-e4e09733506b2e24.wasm sha256:702b5296b790da3476b5b301b176ad79ca720e858ea4623260d4e996d0438bab 3811 kind=1 cid=clo-e4e09733506b2e24 capc=3 argc=2 arity=69
+module clo-e4e09733506b2e24 clo-e4e09733506b2e24.wasm sha256:c631f4f5e0c087dc55f971e574820ac4ad751d74dbb9a94597c626f78ffee6b2 4069 kind=1 cid=clo-e4e09733506b2e24 capc=3 argc=2 arity=69
 leaf clo-e4e09733506b2e24 0 "vs.core/rt-lng-bits"
 leaf clo-e4e09733506b2e24 1 "vs.core/num-mul"
 leaf clo-e4e09733506b2e24 2 "vs.core/num-add"
@@ -22,5 +21,5 @@ leaf clo-e4e09733506b2e24 14 "second"
 leaf clo-e4e09733506b2e24 15 "first"
 leaf clo-e4e09733506b2e24 16 "eve.net.u64/mul"
 leaf clo-e4e09733506b2e24 17 "vs.core/rt-drop-own"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

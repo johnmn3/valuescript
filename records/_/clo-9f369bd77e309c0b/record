@@ -1,0 +1,36 @@
+vs-record 1
+name clo-9f369bd77e309c0b
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:6f620a3942e5b54eb878e49f6fdb07607e501eee048f242980801ab87e201cb7 437
+module clo-9f369bd77e309c0b clo-9f369bd77e309c0b.wasm sha256:2c791f42b3bbbe0bd3dcdc3dce5beb63a05537bc67e57b88b2279aa6b32b1f71 1842 kind=1 cid=clo-9f369bd77e309c0b capc=0 argc=1 arity=65
+leaf clo-9f369bd77e309c0b 0 "eve.thread.descriptor/settled-states"
+leaf clo-9f369bd77e309c0b 1 "lookup-value"
+leaf clo-9f369bd77e309c0b 2 "\x02:state"
+leaf clo-9f369bd77e309c0b 3 "get"
+leaf clo-9f369bd77e309c0b 4 "contains?"
+leaf clo-9f369bd77e309c0b 5 "\x02:cancel-requested"
+leaf clo-9f369bd77e309c0b 6 "true?"
+leaf clo-9f369bd77e309c0b 7 "System/currentTimeMillis"
+leaf clo-9f369bd77e309c0b 8 "\x02:queued"
+leaf clo-9f369bd77e309c0b 9 "vs.core/num-equals"
+leaf clo-9f369bd77e309c0b 10 "\x02:done"
+leaf clo-9f369bd77e309c0b 11 "vs.core/rt-kvmap-own"
+leaf clo-9f369bd77e309c0b 12 "eve.thread.descriptor/transitions"
+leaf clo-9f369bd77e309c0b 13 "\x02:cancelled"
+leaf clo-9f369bd77e309c0b 14 "assoc"
+leaf clo-9f369bd77e309c0b 15 "merge"
+leaf clo-9f369bd77e309c0b 16 "eve.thread: illegal descriptor transition "
+leaf clo-9f369bd77e309c0b 17 " -> "
+leaf clo-9f369bd77e309c0b 18 " ("
+leaf clo-9f369bd77e309c0b 19 "\x02:id"
+leaf clo-9f369bd77e309c0b 20 ")"
+leaf clo-9f369bd77e309c0b 21 "str"
+leaf clo-9f369bd77e309c0b 22 "\x02:eve.thread/illegal"
+leaf clo-9f369bd77e309c0b 23 "ex-info"
+leaf clo-9f369bd77e309c0b 24 "throw-error"
+leaf clo-9f369bd77e309c0b 25 "\x02:running"
+leaf clo-9f369bd77e309c0b 26 "\x02:blocked"
+leaf clo-9f369bd77e309c0b 27 "\x02:waiters"
+leaf clo-9f369bd77e309c0b 28 "vs.core/rt-setof-own"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

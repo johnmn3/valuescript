@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/-meta
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28eedc76e08708b758f51964428138ae5eeaa92a7dac0ba3b940b7546a725e45 31
-order 1008067
-module fn fn.wasm sha256:3d148c6c7acc45fa57460968bb2d0429f36956f4a83eb9af4840894a7d1ae019 408 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:2ca65fa57a8e8926709909abfbcb144edd948adac9355fe319ced6b774847649 506 kind=1 arity=65
 leaf fn 0 "eve.core/IMeta--vs-t--meta"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

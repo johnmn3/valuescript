@@ -67,12 +67,16 @@
                       [] (str/split p #"/"))]
     (str (if abs "/" "") (str/join "/" parts))))
 
+(defn- blast "the byte index of the last sub in s, or nil — the index rt-ssub cuts at (str/last-index-of counts UTF-16
+   units here under B1: a non-ASCII path was cut at the wrong byte; U1b-BYTE-STRINGS-INVENTORY.md item 3)"
+  [s sub] (let [i (.lastIndexOf s sub)] (when (>= i 0) i)))
+
 (defn dirname [p]
-  (let [i (str/last-index-of p "/")]
+  (let [i (blast p "/")]
     (cond (nil? i) "" (= i 0) "/" :else (vs.core/rt-ssub p 0 i))))
 
 (defn basename [p]
-  (let [i (str/last-index-of p "/")]
+  (let [i (blast p "/")]
     (if (nil? i) p (vs.core/rt-ssub p (inc i) (.-length p)))))
 
 (defn- join-path [a b] (if (str/ends-with? a "/") (str a b) (str a "/" b)))
@@ -87,27 +91,36 @@
 (defn quote-path
   "urllib.parse.quote(s): every byte but A-Z a-z 0-9 _ . - ~ / as %XX"
   [s]
-  (apply str (map (fn [i]
-                    (let [c (.charCodeAt s i)]
-                      (if (or (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122)) (and (>= c 48) (<= c 57))
-                              (contains? #{95 46 45 126 47} c))
-                        (vs.core/rt-byte c)
-                        (str "%" (.charAt HEX (quot c 16)) (.charAt HEX (mod c 16))))))
-                  (range (.-length s)))))
+  (let [n (.-length s)
+        safe? (fn [c] (or (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122)) (and (>= c 48) (<= c 57))
+                          (contains? #{95 46 45 126 47} c)))]
+    ;; a path with nothing to escape is answered as itself (U1b: each byte was an rt-byte piece, the pieces a join);
+    ;; the escaped form is ASCII, so the one str join below is safe
+    (if (loop [i 0] (cond (>= i n) true (safe? (.charCodeAt s i)) (recur (inc i)) :else false))
+      s
+      (apply str (map (fn [i]
+                        (let [c (.charCodeAt s i)]
+                          (if (safe? c) (vs.core/rt-byte c) (str "%" (.charAt HEX (quot c 16)) (.charAt HEX (mod c 16))))))
+                      (range n))))))
 
 (defn- hexval [c] (cond (and (>= c 48) (<= c 57)) (- c 48) (and (>= c 65) (<= c 70)) (- c 55)
                         (and (>= c 97) (<= c 102)) (- c 87) :else -1))
 (defn unquote-path
-  "%XX sequences as their bytes; anything else as it is"
+  "%XX sequences as their bytes; anything else as it is. A path with no % is answered as itself; otherwise its bytes
+   are gathered as ints and joined once (of-ints) — U1b: each byte was an rt-byte piece and the pieces a join"
   [s]
   (let [n (.-length s)]
-    (loop [i 0 out []]
-      (if (>= i n)
-        (vs.net.bytes/join out)
-        (let [c (.charCodeAt s i)]
-          (if (and (= c 37) (< (+ i 2) n) (>= (hexval (.charCodeAt s (inc i))) 0) (>= (hexval (.charCodeAt s (+ i 2))) 0))
-            (recur (+ i 3) (conj out (vs.core/rt-byte (+ (* 16 (hexval (.charCodeAt s (inc i)))) (hexval (.charCodeAt s (+ i 2)))))))
-            (recur (inc i) (conj out (vs.core/rt-byte c)))))))))
+    (if (nil? (str/index-of s "%"))
+      s
+      (loop [i 0 out (transient [])]
+        (if (>= i n)
+          (vs.base.net.bytes/of-ints (persistent! out))
+          (let [c (.charCodeAt s i)
+                h (when (and (= c 37) (< (+ i 2) n)) (hexval (.charCodeAt s (inc i))))
+                l (when (and h (>= h 0)) (hexval (.charCodeAt s (+ i 2))))]
+            (if (and l (>= l 0))
+              (recur (+ i 3) (conj! out (+ (* 16 h) l)))
+              (recur (inc i) (conj! out c)))))))))
 
 ;; ── answers ──────────────────────────────────────────────────────────────────────────────────────────────────
 (def ISOLATION [["Cross-Origin-Opener-Policy" "same-origin"] ["Cross-Origin-Embedder-Policy" "require-corp"]
@@ -207,7 +220,7 @@
             "svg" "image/svg+xml" "png" "image/png" "py" "text/x-python" "map" "application/json"})
 
 (defn- type-of [p]
-  (let [b (basename p) i (str/last-index-of b ".")]
+  (let [b (basename p) i (blast b ".")]
     (get TYPES (if (and i (pos? i)) (str/lower-case (vs.core/rt-ssub b (inc i) (.-length b))) "") "application/octet-stream")))
 
 (defn- static [root req]
@@ -281,7 +294,7 @@
       (number? raw) (throw (ex-info (os-error raw p) {:errno raw}))
       (not (utf8? raw)) (do (swap! -undecodable conj p) nil)
       :else
-      (let [nl (str/index-of raw "\n")]
+      (let [nl (let [k (.indexOf raw "\n")] (when (>= k 0) k))]   ; a byte index: .charCodeAt reads bytes
         (swap! -undecodable disj p)
         (if (and nl (pos? nl) (= 13 (.charCodeAt raw (dec nl)))) (swap! -crlf conj p) (swap! -crlf disj p))
         (str/replace (str/replace raw "\r\n" "\n") "\r" "\n")))))

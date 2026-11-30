@@ -2,10 +2,10 @@ vs-record 1
 name eve.guard/IGuarded
 source vendor/eve/src/eve/guard.clj
 span sha256:6d9944f137d6b092885247292f1d4b90ab3fb17d318211343d8f5d83aa573a99 92
-module value value.wasm sha256:310707c48274c7ab4979d654effd03585d3584312ef4e6d08ce6ee7b660efbb5 406 kind=2
-module meta meta.wasm sha256:c88744af584d1c2fba3950f79b5af5fd365547de92e26d12e0b45ef5c3c5540c 405 kind=0
-module meta.1 meta.1.wasm sha256:1d23496bdd948a0e052220255a9b34f7f53fcee82a8cafd585f87ebc6228b216 667 kind=0
-module meta.2 meta.2.wasm sha256:9f2800163bd179e71c2213e4224163e7d6b8c2c109a999a7c38acc4c35cc210d 653 kind=0
+module value value.wasm sha256:aba0f95aeedc6ba166fa1d16ebc2f9743d8b8465eaf53db20656ce42ff8ca38b 484 kind=2
+module meta meta.wasm sha256:411252a8b46eaeca4d6a26332191d9793c171cd8e0505deb4e1f46079ac7e746 483 kind=0
+module meta.1 meta.1.wasm sha256:ac1f840e8f5013a3f6bc74522eeb7a98d4faeed83bfff84925a4c1df5e8c6824 746 kind=0
+module meta.2 meta.2.wasm sha256:7acfe20212e7eb1063d4c92e628ae285582912731b40f59d90554e942c4e1219 732 kind=0
 leaf value 0 "eve.guard/IGuarded"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.guard/IGuarded--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

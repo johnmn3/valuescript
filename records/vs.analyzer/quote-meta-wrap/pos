@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 12 2 36 vs.analyzer/quote-meta-coll?
-b0+430 2 -5 13 -5 38
-b0+516 2 -8 19 -8 32 vs.analyzer/user-def-meta?
-b0+791 2 -5 13 -5 38
-b0+877 2 -9 13 -6 123 cond
-b0+883 2 -5 13 -5 38
+b0+430 2 2 7 2 84 and
+b0+516 2 2 37 2 56 vs.analyzer/user-def-meta?
+b0+791 2 2 7 2 84 and
+b0+877 2 2 57 2 83
+b0+883 2 2 7 2 84 and
 b0+971 2 2 3 23 11
 b0+973 2 3 5 3 29
 b0+979 2 2 3 23 11

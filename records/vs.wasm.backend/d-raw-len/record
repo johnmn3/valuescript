@@ -2,9 +2,10 @@ vs-record 1
 name vs.wasm.backend/d-raw-len
 source src/vs/wasm/backend.vs
 span sha256:354d7cd7f139d4a2d3e640df2487f87ca3dfbd8f1f39fc8d0180b351dea0468f 137
-module fn fn.wasm sha256:670dd43bcafca3f78c498d70e98cc7a18f2a1adc08a940d4d92a9603ff571b15 400 kind=1
+module fn fn.wasm sha256:dc27d615c4843840213378dd34af847a4bb1bb1f05694a844df6debbb8489e8b 390 kind=1
 leaf fn 0 "\x01wasm\x00i32-load"
 leaf fn 1 "\x02:offset"
-leaf fn 2 "vs.compiler-utils/dsl-list4"
+leaf fn 2 "vs.core/rt-flist4"
+inline vs.compiler-utils/dsl-list4
 layout none
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

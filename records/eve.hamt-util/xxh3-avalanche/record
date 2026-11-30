@@ -2,9 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-avalanche
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f4c54bb544a26b8c0404c1db17badeebbb56071d4fa0e555ef06732edf895619 130
-module meta meta.wasm sha256:acd8df1133750094c39c6825a4beb389e534a8d758efc0c52e81e8d276a5057b 711 kind=0
+module meta meta.wasm sha256:b2ad2c373bb702358070bb1d00035fc083d114983da6091b4e9f3ffcf64df5c8 790 kind=0
 module fn fn.wasm sha256:437dced697c42e4dbfbdbb7a1db235f6331ace43d704ea1d3e8e94df337b20fb 3047 kind=1 arity=65
-module clo-ef4e80e96d5935fa clo-ef4e80e96d5935fa.wasm sha256:5548add0a5c6dbb74b146746be4091757e5282bb8e05b99c7f3f34e51e954952 634 kind=1 cid=clo-ef4e80e96d5935fa capc=1 argc=2 arity=67
 leaf meta 0 "eve.hamt-util/xxh3-avalanche"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,10 +32,8 @@ leaf fn 9 "identity"
 leaf fn 10 "eve.hamt-util/prime-mx1"
 leaf fn 11 "eve.hamt-util/mul128"
 leaf fn 12 "second"
-leaf clo-ef4e80e96d5935fa 0 "nth"
-leaf clo-ef4e80e96d5935fa 1 "eve.hamt-util/mix32b"
 inline eve.hamt-util/mul64
 inline eve.hamt-util/shr64
 inline eve.hamt-util/xor64
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

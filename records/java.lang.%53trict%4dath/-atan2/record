@@ -1,0 +1,17 @@
+vs-record 1
+name java.lang.StrictMath/-atan2
+source src/java/lang/StrictMath.vs
+span sha256:69b7a565eb54dd372e58f8ecbe6bd61d653e88e7fed5fa2b5ec45c5a900b8b58 1693
+order 1000000
+module fn fn.wasm sha256:0b22d61f70138dbafb74b82e20c802b15edba6c0d4d3a12cd2d3d0d08517e119 8862 kind=1 arity=66
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+leaf fn 2 "less-than"
+leaf fn 3 "quot"
+leaf fn 4 "java.lang.StrictMath/-bexp"
+leaf fn 5 "nth"
+leaf fn 6 "java.lang.StrictMath/-atan"
+leaf fn 7 "java.lang.StrictMath/-nz"
+leaf fn 8 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

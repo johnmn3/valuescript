@@ -2,12 +2,12 @@ vs-record 1
 name eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:9008303b9a64ce61dba41b19e9b8ce9e4aa90a825fc375c22e03ac3c75e757ec 59
-order 4
-module value value.wasm sha256:f959f8551c669f103bda6d85d0073aade3b0531d5bd6f5c337c1287d9a63385b 446 kind=2
-module meta meta.wasm sha256:0e2f2df7bc2b4aa77f5ce171b549d2c1d5b268ab8da1b544cc8af2e3f9d6f0d5 450 kind=0
-module meta.1 meta.1.wasm sha256:35268e4d7d5c1f090cf2db65588e107ab609be54e895a36463f74cb94292222b 523 kind=0
-module meta.2 meta.2.wasm sha256:f97dabbeae3fb38b944a46c3b492e55aa3fa50caf26cdf31dccfc1f8bda5e25a 522 kind=0
-module meta.3 meta.3.wasm sha256:1baac75d5422b72cb541861cd71aa086fb49b4b8a359fea58be1461c0da93789 679 kind=0
+order 1
+module value value.wasm sha256:31a8dfbc123a328d2275fbd6d778669870c9a22dc51fad53403d43d1a8b0b73d 524 kind=2
+module meta meta.wasm sha256:798f939084bd6e2aa85766858d207bada50d8f6135f65324bbe1de8939270b44 528 kind=0
+module meta.1 meta.1.wasm sha256:3a8bd0b64f2d22b540b6c78641eac667bebf62425d53286583c1a159461c2b2f 625 kind=0
+module meta.2 meta.2.wasm sha256:786bffde71e8a679ff470f4e5195bb4ae8095c7ca376f4c700cb0b730707f683 600 kind=0
+module meta.3 meta.3.wasm sha256:9ddc20c8fc3158452fae4957850858fa47b960b1a25eb82eaf1ed705cad32ef7 758 kind=0
 leaf value 0 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

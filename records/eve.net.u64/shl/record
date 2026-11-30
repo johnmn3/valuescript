@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/shl
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:e99e6e22bfa75756ef1fcb3b7e26597007dce01acc4768b3120fae4a60986eca 200
-module meta meta.wasm sha256:92a9fd19fac30f4212f4f73f22f42dc6083f62b830fc726904b7459d29428835 750 kind=0
-module fn fn.wasm sha256:bdf7078dfcc7e247699e976ad168e831afc9db05129b6090870c17957abe8c0f 2072 kind=1 arity=66
+module meta meta.wasm sha256:a9fd6f761cf985cd919d5f7a92b7c4ba4027574ed74e2354931b6795904b6f7e 828 kind=0
+module fn fn.wasm sha256:33c5f005d6f02294cee1a932bd860ed203f0fc35e81327f53c81dd8a8be47b7c 2197 kind=1 arity=66
 leaf meta 0 "eve.net.u64/shl"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 12 "vs.core/num-lt"
 inline eve.net.u64/shl32
 inline eve.net.u64/u32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

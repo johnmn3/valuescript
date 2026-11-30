@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-leg-arms
 source src/vs/macros.vs
 span sha256:f58a3db151423614b4e77206a923cd5bf0f5c0a23f98ba0d379afb221bf9ed10 316
-module fn fn.wasm sha256:5c88d584d57738916f882cd5ce3704bbebe8820cf3b580e8fed24fc971ffe97c 2737 kind=1
+module fn fn.wasm sha256:a953aeeac32cc1dbf346ef5fb9a90c419452b7085318c7254a5bbbe14ad5b457 2905 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -23,4 +23,4 @@ inline vs.macros/-list2
 inline vs.macros/-make-list
 inline vs.macros/-make-vector
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

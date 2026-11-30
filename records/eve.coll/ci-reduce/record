@@ -2,9 +2,9 @@ vs-record 1
 name eve.coll/ci-reduce
 source vendor/eve/src/eve/coll.cljc
 span sha256:821a165df97e205ae0e4ff190e35acce1b6386c660f6252ac44e68a174a7c23c 612
-module meta meta.wasm sha256:26541a22f2e55a18292481fd6cb0152e609f7c4ba82957c8626216969d811b2e 803 kind=0
-module fn fn.wasm sha256:57cd08d216c171e177ea6f80b88e4590cd2af73c481cfd36bd274f1872c4c374 1173 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:76aefaa21978e4485fc8c4c2ee2dbd4cfe7c25889cc035ec1071704951faec5d 1562 kind=1 arity=67
+module meta meta.wasm sha256:557f6c30306db464aca4779b9d6087e7da5782937c9afbbb931baa93efea0667 881 kind=0
+module fn fn.wasm sha256:6cb676af0ec90efb5fd0318bc73ee9fc661228d5bd7c4b84da2b942b5fa3c78f 1322 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:04cab1526fd34112ba3981a764265e18b2ae67625356c53092582106ea160cf0 1769 kind=1 arity=67
 leaf meta 0 "eve.coll/ci-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,5 @@ leaf fn.1 8 "deref"
 leaf fn.1 9 "vs.core/num-inc"
 inline eve.core/count
 inline eve.core/nth
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

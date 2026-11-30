@@ -1,0 +1,42 @@
+vs-record 1
+name java.io.BufferedReader/-mark
+source src/java/io/BufferedReader.vs
+span sha256:76c51b063325e2e61f226bf6b3af1432c54e7414da6f42164cf170664a0b67c6 253
+order 1000000
+module fn fn.wasm sha256:df8434e5031bfe433258003f3b33c88738f161ddf33105b5eabd406b23695646 1900 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Read-ahead limit < 0"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "\x02:st"
+leaf fn 8 "get"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:tb"
+leaf fn 11 "\x02:ts"
+leaf fn 12 "\x02:tp"
+leaf fn 13 "vs.core/prog-h-rd-pos"
+leaf fn 14 "assoc"
+leaf fn 15 "count"
+leaf fn 16 "vs.core/rt-ssub"
+leaf fn 17 "int"
+leaf fn 18 "lookup-value"
+leaf fn 19 "seq"
+leaf fn 20 "mapv"
+leaf fn 21 "\x02:cr"
+leaf fn 22 "\x02:lcr"
+leaf fn 23 "\x02:cb"
+leaf fn 24 "\x02:nx"
+leaf fn 25 "\x02:nc"
+leaf fn 26 "reset!"
+leaf fn 27 "\x02:closed"
+leaf fn 28 "java.io.IOException"
+leaf fn 29 "Stream closed"
+leaf fn 30 "\x02:lim"
+leaf fn 31 "\x02:mk"
+leaf fn 32 "\x02:mslf"
+leaf fn 33 "\x02:slf"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

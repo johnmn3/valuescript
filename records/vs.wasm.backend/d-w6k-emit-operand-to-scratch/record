@@ -2,16 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-operand-to-scratch
 source src/vs/wasm/backend.vs
 span sha256:10d909611c9d161fa0dbe5ce7d9fc3797d1395d3fd7f4fa90f47c78aa167f285 205
-module fn fn.wasm sha256:b0f497f7b44ce10a03258e7cc1d8fa81a20e86f0fade501caf588826d1b75557 582 kind=1
-leaf fn 0 "\x01wasm\x00set!"
-leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.jit-wasm/w6k-scratch"
-leaf fn 3 "l"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "vs.wasm.backend/d-host-operand-c"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:933509d2424d4de1ac60f0cbb065712fd24e2578feac1084df79baf6095dceb1 580 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w6k-scratch"
+leaf fn 2 "l"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.wasm.backend/d-host-operand-c"
+leaf fn 6 "\x01wasm\x00set!"
+leaf fn 7 "vs.core/rt-flist3"
+inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/w6k-s
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

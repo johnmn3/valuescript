@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.ExceptionInfo/__form1
 source src/clojure/lang/ExceptionInfo.vs
 span sha256:4a156c8f8521ae5cd48a81a02c9f8bee60bfe5c08530e6357dd01decf41fb8bb 402
-module meta meta.wasm sha256:6671301a1dc7a7f51e5faf378008fe622a9ca2c9a9b7aa5a753719764ea40e88 851 kind=0
+module meta meta.wasm sha256:2668fdd1d51fc7403fc1015ac283bd4f1932effc017db614f6cbcaa40cbce976 1009 kind=0
 leaf meta 0 "clojure.lang.ExceptionInfo"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.RuntimeException"
@@ -20,5 +20,5 @@ leaf meta 13 "toString"
 leaf meta 14 "clo-8663299245886f6f"
 leaf meta 15 "vs.core/rt-kvmap-own"
 leaf meta 16 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

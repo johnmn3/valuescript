@@ -1,9 +1,9 @@
 vs-record 1
 name eve.map/hamt-get-words
 source vendor/eve/src/eve/map.cljc
-span sha256:cb5828bca4d82264de8b7953847ce6b06da6ee88daece1520f55c0eb2ed0d9c1 3153
-module meta meta.wasm sha256:9be431f4d1c803e01e4640035eb90110adf610fca1c7ba7275f3d27a041cf0a7 1417 kind=0
-module fn fn.wasm sha256:4f2fc5e32a5d435e1f74c7fc0c53bb2589b032d332a0763e2efc461fb4b3ee1d 35801 kind=1 arity=68
+span sha256:0d8adae4313a6ab429e410ff9b9de8cc39d19d76e1a2a2dad7ffdbe937cb614f 3209
+module meta meta.wasm sha256:234bad3fa550d3c2855a27a5ba1db5676de87f0cb42930142547459a6922c511 1495 kind=0
+module fn fn.wasm sha256:9816bba3f0b6a3c55c6515ec2f88e391569cf4ea47b71ec164847d61892643cb 43044 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,38 +48,44 @@ leaf fn 17 "eve.map/SHIFT_STEP"
 leaf fn 18 "eve.map/kv-pos"
 leaf fn 19 "alength"
 leaf fn 20 "eve.deftype-proto.alloc/node-bytes-equal?"
-leaf fn 21 "vs.core/prog-h-vs-type"
-leaf fn 22 "eve.deftype-proto.alloc/JvmSlabCtx"
-leaf fn 23 "vs.core/prog-h-type-key"
-leaf fn 24 "eve.deftype-proto.alloc/LoggingSlabIO"
-leaf fn 25 "\x02:vs-lay--1679067756"
-leaf fn 26 "vs.core/rt-slot-ref"
-leaf fn 27 "\x02:inner"
-leaf fn 28 "vs.core/rt-field"
-leaf fn 29 "identity"
-leaf fn 30 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-bytes"
-leaf fn 31 "vs.core/rt-ptab-fn"
-leaf fn 32 "apply"
-leaf fn 33 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 34 "\x02:vs-lay--1267614709"
-leaf fn 35 "\x02:regions"
-leaf fn 36 "aget"
-leaf fn 37 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 38 "\x02:data-offsets"
-leaf fn 39 "\x02:block-sizes"
-leaf fn 40 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 41 "vs.core/rt-ptab-call3"
-leaf fn 42 "eve.codec/eve-bytes->value"
-leaf fn 43 "eve.map/COLLISION_HEADER_SIZE"
-leaf fn 44 "vs.core/num-ge"
-leaf fn 45 "vs.core/num-inc"
+leaf fn 21 "vs.core/num-ge"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "eve.bin/Bin--vs-shape"
+leaf fn 25 "\x02:vs-lay-1414753326"
+leaf fn 26 "vs.core/rt-struct-alloc-t"
+leaf fn 27 "vs.core/rt-struct-set-mut"
+leaf fn 28 "identity"
+leaf fn 29 "vs.core/prog-h-vs-type"
+leaf fn 30 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf fn 31 "vs.core/prog-h-type-key"
+leaf fn 32 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 33 "\x02:vs-lay--1679067756"
+leaf fn 34 "vs.core/rt-slot-ref"
+leaf fn 35 "\x02:inner"
+leaf fn 36 "vs.core/rt-field"
+leaf fn 37 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-bytes"
+leaf fn 38 "vs.core/rt-ptab-fn"
+leaf fn 39 "apply"
+leaf fn 40 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 41 "\x02:vs-lay--1267614709"
+leaf fn 42 "\x02:regions"
+leaf fn 43 "aget"
+leaf fn 44 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 45 "\x02:data-offsets"
+leaf fn 46 "\x02:block-sizes"
+leaf fn 47 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 48 "vs.core/rt-ptab-call3"
+leaf fn 49 "eve.codec/eve-bytes->value"
+leaf fn 50 "eve.map/COLLISION_HEADER_SIZE"
 inline eve.deftype-proto.alloc/node-bytes
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
 inline eve.hamt-util/node-bit
+inline eve.map/bin-at
 inline eve.map/bytes-length
 inline eve.map/deserialize-value-bytes
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

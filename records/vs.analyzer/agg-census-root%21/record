@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-census-root!
 source src/vs/analyzer.vs
 span sha256:8d373fe0057d20e27eeec8fa2522dac04bf58a47b610b6b4a8a8605853523eae 571
-module fn fn.wasm sha256:805653a89dcc43276a528e053d4010aa4b8311cc96dfaef3604a0c09eb379b62 1694 kind=1
+module fn fn.wasm sha256:75e001fb8b507787c28205b28e2c7c6baa3da48a728550f32d34a3b0590f6146 1742 kind=1
 leaf fn 0 "vs.analyzer/agg-root-count"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 "reset!"
 inline vs.analyzer/agg-vec-append
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

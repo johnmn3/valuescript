@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/prog--trampoline--1
 source src/vs/core.vs
 span sha256:5d3ade825cf0b6792a5e3d84ed18c0d44ebf5703f35001cee9a62ccd025b827a 63
-module fn fn.wasm sha256:ee7bbc0b1ad281b15f1c4269c73b6ff45ec74d6e8ba48cc9589652701340da90 523 kind=1
+module fn fn.wasm sha256:06627f01fe4beba956a0c87434ae85e2fc93d2ab407845445d07de425f8fe6f8 547 kind=1
 leaf fn 0 "vs.core/rt-call0"
 leaf fn 1 "vs.core/rt-fn?"
 inline vs.core/prog-h-trampoline
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

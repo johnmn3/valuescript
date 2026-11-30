@@ -1,0 +1,13 @@
+vs-record 1
+name clo-1495229049feedb4
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-1495229049feedb4 clo-1495229049feedb4.wasm sha256:415467376e239a38f1d3a8813783d6505b9e7011880f0b420ae54b5e1e89c9d7 688 kind=1 cid=clo-1495229049feedb4 capc=0 argc=1 arity=65
+leaf clo-1495229049feedb4 0 "\x02:name"
+leaf clo-1495229049feedb4 1 "get"
+leaf clo-1495229049feedb4 2 "."
+leaf clo-1495229049feedb4 3 "clojure.string/last-index-of"
+leaf clo-1495229049feedb4 4 ""
+leaf clo-1495229049feedb4 5 "subs"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

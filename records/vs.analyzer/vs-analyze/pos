@@ -15,7 +15,7 @@ b0+316 2 8 37 8 63
 b0+326 2 4 5 31 34 cond
 b0+327 2 9 7 9 47
 b0+419 2 4 5 31 34 cond
-b0+421 2 -31 17 -31 25 vs.analyzer/f5-on?
+b0+421 2 9 48 9 86
 b0+433 2 4 5 31 34 cond
 b0+518 2 16 11 16 37 vs.analyzer/vs-with-loc
 b0+1099 2 4 5 31 34 cond
@@ -26,7 +26,7 @@ b0+1245 2 18 9 21 39
 b0+1247 2 19 11 21 38
 b0+1331 2 20 13 20 38 vs.analyzer/vs-with-loc
 b0+1912 2 19 11 21 38
-b0+1913 2 -22 26 -22 57 vs.analyzer/vs-unported-throw
+b0+1913 2 21 13 21 37 vs.analyzer/vs-unported-throw
 b0+2238 2 19 11 21 38
 b0+2239 2 4 5 31 34 cond
 b0+2240 2 22 7 22 24
@@ -36,7 +36,7 @@ b0+2367 2 23 9 23 87 vs.analyzer/vs-with-loc
 b0+2369 2 23 59 23 81
 b0+2375 2 23 9 23 87 vs.analyzer/vs-with-loc
 b0+2954 2 4 5 31 34 cond
-b0+2955 2 -8 5 -8 30
+b0+2955 2 24 7 24 26
 b0+3071 2 4 5 31 34 cond
 b0+3073 2 25 22 25 60
 b0+3085 2 25 9 25 89 vs.analyzer/vs-with-loc

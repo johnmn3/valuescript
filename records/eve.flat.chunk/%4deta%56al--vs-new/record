@@ -1,13 +1,13 @@
 vs-record 1
 name eve.flat.chunk/MetaVal--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:1fa64c862854e582c731cea7f2db7dbecc802b653fd65da916b105a0fcf4aeb5 278
-order 1009105
-module fn fn.wasm sha256:90cde5bafac396798b2e2033034fab4ff7a25fefc5f7d595a374be2872a76c06 518 kind=1 arity=66
+span sha256:b49046a2d28a1b9e2269106b41697f0aa004dfae233c655c25d886468eb1e0f3 1308
+order 1000000
+module fn fn.wasm sha256:f8a9ac31c9e6b63991fce9058e3c58c89360247df44c8d8fb4a4e23c25b616c0 644 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/MetaVal--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--249236041"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

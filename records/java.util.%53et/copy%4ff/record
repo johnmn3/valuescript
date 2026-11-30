@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Set/copyOf
 source src/java/util/Set.vs
 span sha256:90ed44c12e0cc06f3cfcfee679038cdad564f3fd57ac6ddeeb81c88517248346 272
-order 1006922
-module fn fn.wasm sha256:8bf33a196319d0cc04425354a82154587bde69d49a17ff95c25cef9f98121d85 2628 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:422dfd0f36770938cadd1b3a779c69e80041a9459288286009aa41919baae820 2750 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -36,4 +36,4 @@ leaf fn 28 "vector?"
 leaf fn 29 "seq"
 leaf fn 30 "reduce"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

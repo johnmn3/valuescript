@@ -1,0 +1,36 @@
+vs-record 1
+name eve.bin/u8-at
+source vendor/eve/src/eve/bin.cljc
+span sha256:e84c97d900ba20d2a2ef7ad7c23a150ff87169517302869cad73aa159e907ad3 161
+module meta meta.wasm sha256:dc0b800a7a2d914e320b24691fcd780271c6b0b7b6a40e3ef8c746485e6f5502 999 kind=0
+module fn fn.wasm sha256:d222654ddcfc64b5c534528f62555de71ffd96ada24f412e0c6046a39c2bfdaa 1810 kind=1 arity=66
+leaf meta 0 "eve.bin/u8-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01u8-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The unsigned byte at index i of host byte array hb."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01hb"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01i"
+leaf meta 17 "\x01long"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-double"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

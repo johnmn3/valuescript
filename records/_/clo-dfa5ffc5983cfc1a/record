@@ -1,0 +1,9 @@
+vs-record 1
+name clo-dfa5ffc5983cfc1a
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
+module clo-dfa5ffc5983cfc1a clo-dfa5ffc5983cfc1a.wasm sha256:1635c371c87545884e0ff4a4fd45513cd048bfd9a717c7851525c9086f975aaa 554 kind=1 cid=clo-dfa5ffc5983cfc1a capc=1 argc=1 arity=66
+leaf clo-dfa5ffc5983cfc1a 0 "nth"
+leaf clo-dfa5ffc5983cfc1a 1 "clo-6fc45197400e1b5d"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

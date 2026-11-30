@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
-331 2 1 47 1 68 vs.core/flat-map-key
-350 2 -4 42 -4 81
-367 2 1 47 1 68 vs.core/flat-map-key
-1041 2 1 69 1 89
-1052 2 1 33 1 90
-1059 0 0 0 0 0
+b0+15 2 1 47 1 68 vs.core/flat-map-key
+b0+704 2 1 69 1 89
+b0+712 2 1 33 1 90
+b0+716 0 0 0 0 0

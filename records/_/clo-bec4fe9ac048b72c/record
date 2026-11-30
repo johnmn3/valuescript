@@ -1,0 +1,11 @@
+vs-record 1
+name clo-bec4fe9ac048b72c
+source vendor/eve/src/eve/guard.clj
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
+module clo-bec4fe9ac048b72c clo-bec4fe9ac048b72c.wasm sha256:ea73bc6a2d37aaba75ef8f02d759cebc9cb963763f5c774e9702146b62f2e464 519 kind=1 cid=clo-bec4fe9ac048b72c capc=0 argc=1 arity=65
+leaf clo-bec4fe9ac048b72c 0 "clojure.lang.SeqIterator"
+leaf clo-bec4fe9ac048b72c 1 "seq"
+leaf clo-bec4fe9ac048b72c 2 "vs.interop/invoke"
+leaf clo-bec4fe9ac048b72c 3 "vs.interop/construct"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

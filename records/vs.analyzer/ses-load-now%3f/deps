@@ -11,10 +11,12 @@ not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+vs.analyzer/ses-class-decl?
 vs.analyzer/ses-def-cell-head?
 vs.analyzer/ses-file-work?
 vs.analyzer/ses-ns-has-macro?
 vs.analyzer/ses-saw-defmacro
+vs.analyzer/ses-type-decl?
 vs.core/prog-h-load-ns
 vs.macros/and-core
 vs.macros/cond-core

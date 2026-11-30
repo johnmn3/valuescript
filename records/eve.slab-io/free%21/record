@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/free!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:a8acb8d4db6fb2b452e0efc7c14804cd5a7ec9398a10ba86aafa52efc25ae91f 156
-module meta meta.wasm sha256:ed941abdea8e902d8f4d35f257220272101640280d05e69d1c7f5f9b6eadf931 653 kind=0
-module fn fn.wasm sha256:eccfa6fa5cb5e724105283a278e16b5b6c8d0b8aa81eec373f1d5cbc67163841 1206 kind=1 arity=66
+module meta meta.wasm sha256:e3949c1bf58a75be64b0c48997a8f36eb01c290cb1cd1aa3651214df679151a0 732 kind=0
+module fn fn.wasm sha256:3c349792a83d51f8cd6cf8247b040af6e30d06e8290d8a88cf2880c81687d722 1331 kind=1 arity=66
 leaf meta 0 "eve.slab-io/free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 8 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 9 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.slab-io/ctx-of
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

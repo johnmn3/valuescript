@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/local-type
 source src/vs/wasm/encode.vs
 span sha256:281f243aa78e8a4cc43e25c26ac7b43fe7e10df8aa0df4668266c9cde0df7cb5 206
-module fn fn.wasm sha256:4bdf3f5887c2f5e72f588ff3f91395800ec403a4a62a249c6c66b27bfd220dca 1394 kind=1
+module fn fn.wasm sha256:8eea6a9fd7194af1769331779b982191187f6af4dcf7fefad20911663513eede 1423 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/form-index-of"
 leaf fn 2 "local "
@@ -20,10 +20,12 @@ leaf fn 13 "vs.wasm.encode: "
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "throw-error"
 leaf fn 16 "vs.compiler-utils/form-count"
-leaf fn 17 " past the frame's "
-leaf fn 18 " locals"
+leaf fn 17 "vs.form-runtime/formNth"
+leaf fn 18 " past the frame's "
+leaf fn 19 " locals"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/local-index
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-lt
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

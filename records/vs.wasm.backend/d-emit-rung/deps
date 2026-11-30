@@ -10,6 +10,7 @@ vs.jit-wasm/ir-type-key
 vs.jit-wasm/w5-charcode-dispatch-str?
 vs.jit-wasm/w5-rung-local-index
 vs.jit-wasm/w5-rung-mt
+vs.jit-wasm/w5-rung-noret?
 vs.jit-wasm/w6-valtype
 vs.macros/and-core
 vs.macros/cond-core
@@ -21,6 +22,7 @@ vs.wasm.backend/d-rung-boxed-long
 vs.wasm.backend/d-rung-call
 vs.wasm.backend/d-rung-charcode
 vs.wasm.backend/d-rung-let
+vs.wasm.backend/d-rung-noret
 vs.wasm.backend/gap!
 vs.wasm.backend/int-form
 vs.wasm.backend/lsym

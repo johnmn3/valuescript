@@ -1,3 +1,5 @@
+;; vs-test-tier: native
+;; vs-test-timeout: 300
 (ns jit-perf-gate-test
   "L12 C4 (JIT-06): user-namespace arithmetic on proven operands runs within 3x of the unboxed reference.
 

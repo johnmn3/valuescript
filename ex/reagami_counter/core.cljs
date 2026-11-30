@@ -5,8 +5,8 @@
   ;; forced by the platform (docs: vs/ex/reagami_counter/README.md):
   ;;   1. the macros are referred through :require (VS's :require-macros resolves nothing), with add-watch from
   ;;      cljs-thread.core (a named atom's cross-thread watches are that namespace's);
-  ;;   2. d3 and canvas-confetti are the page's libraries, reached through vs.dom's proxy executor (px-global /
-  ;;      px-call) — no npm module crosses into the program;
+  ;;   2. d3 and canvas-confetti are the page's libraries, read as the page's globals (js/d3, js/confetti: vs.dom's
+  ;;      page objects, eve.dom's) — no npm module crosses into the program;
   ;;   3. the program starts itself: (main), then vs.dom's event loop.
     (:require
      [cljs-thread.core :as t :refer [future in spawn add-watch]]
@@ -18,13 +18,13 @@
 (defonce state (t/atom ::state {:counter 0}))
 
 (defn update-bar! [n]
-      (-> (dom/px-call (dom/px-global "d3") "select" "#bar")
-          (dom/px-call "transition")
-          (dom/px-call "duration" 300)
-          (dom/px-call "attr" "width" (str (* n 10) "%"))))
+      (-> (.select js/d3 "#bar")
+          (.transition)
+          (.duration 300)
+          (.attr "width" (str (* n 10) "%"))))
 
 (defn confetti [opts]
-      (dom/px-call (dom/px-global "confetti") nil opts))
+      (js/confetti (clj->js opts)))
 
 (defn my-component []
       [:div

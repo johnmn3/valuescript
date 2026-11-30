@@ -1,0 +1,13 @@
+vs-record 1
+name clo-fa00b90f792454b7
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-fa00b90f792454b7 clo-fa00b90f792454b7.wasm sha256:be22a2ffaa72cbf71bcd265708a922295cb61ac645447f17bcf7cfc3d7a3ccf1 608 kind=1 cid=clo-fa00b90f792454b7 capc=0 argc=1 arity=65
+leaf clo-fa00b90f792454b7 0 "\x02:ci"
+leaf clo-fa00b90f792454b7 1 "vs.core/prog-h-raw-get"
+leaf clo-fa00b90f792454b7 2 "\x02:i"
+leaf clo-fa00b90f792454b7 3 "eve.core/IIndexed--vs-t--nth"
+leaf clo-fa00b90f792454b7 4 "lookup-value"
+leaf clo-fa00b90f792454b7 5 "vs.core/rt-ptab-fn"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

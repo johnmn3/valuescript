@@ -1,0 +1,23 @@
+vs-record 1
+name clo-b79257c2f0adbf50
+source src/java/util/TimeZone.vs
+span sha256:13f1154a5cd518adfa7c8768f71f9147b114c4d89b4dda07b6dd9d7170865f44 2206
+module clo-b79257c2f0adbf50 clo-b79257c2f0adbf50.wasm sha256:0c444999423ae386b9cd9a36158cc1d11502c5bf469d0ce46c7ee3ce16c69559 1301 kind=1 cid=clo-b79257c2f0adbf50 capc=0 argc=2 arity=66
+leaf clo-b79257c2f0adbf50 0 "string?"
+leaf clo-b79257c2f0adbf50 1 "\x02:id"
+leaf clo-b79257c2f0adbf50 2 "get"
+leaf clo-b79257c2f0adbf50 3 "java.util.TimeZone/-zones"
+leaf clo-b79257c2f0adbf50 4 "lookup-value"
+leaf clo-b79257c2f0adbf50 5 "java.util.TimeZone/-fixed"
+leaf clo-b79257c2f0adbf50 6 "java.util.TimeZone/-custom-offset"
+leaf clo-b79257c2f0adbf50 7 "GMT"
+leaf clo-b79257c2f0adbf50 8 "\x02:raw"
+leaf clo-b79257c2f0adbf50 9 "\x02:dst"
+leaf clo-b79257c2f0adbf50 10 "\x02:rule"
+leaf clo-b79257c2f0adbf50 11 "\x02:names"
+leaf clo-b79257c2f0adbf50 12 "vs.core/rt-kvmap-own"
+leaf clo-b79257c2f0adbf50 13 "getTime"
+leaf clo-b79257c2f0adbf50 14 "vs.interop/invoke"
+leaf clo-b79257c2f0adbf50 15 "java.util.TimeZone/-in-dst?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

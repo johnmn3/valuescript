@@ -1,0 +1,31 @@
+vs-record 1
+name clo-5f0a73c69e06e4e1
+source src/java/util/AbstractSet.vs
+span sha256:d675a1221345e88a1398f5bf7774db93f6acd9ac0d1e22051cfcd6b45f0b2414 181
+module clo-5f0a73c69e06e4e1 clo-5f0a73c69e06e4e1.wasm sha256:467c1ebab8a239d66044d9ab394c70c78f710c13f835a86b30c686510488e2ad 2605 kind=1 cid=clo-5f0a73c69e06e4e1 capc=1 argc=1 arity=66
+leaf clo-5f0a73c69e06e4e1 0 "\x02:state"
+leaf clo-5f0a73c69e06e4e1 1 "get"
+leaf clo-5f0a73c69e06e4e1 2 "deref"
+leaf clo-5f0a73c69e06e4e1 3 "\x02:sorted"
+leaf clo-5f0a73c69e06e4e1 4 "true?"
+leaf clo-5f0a73c69e06e4e1 5 "\x02:es"
+leaf clo-5f0a73c69e06e4e1 6 "\x02:cmp"
+leaf clo-5f0a73c69e06e4e1 7 "\x02:vs-type"
+leaf clo-5f0a73c69e06e4e1 8 "java.lang.NullPointerException"
+leaf clo-5f0a73c69e06e4e1 9 "\x02:message"
+leaf clo-5f0a73c69e06e4e1 10 "\x02:cause"
+leaf clo-5f0a73c69e06e4e1 11 "vs.core/rt-kvmap-own"
+leaf clo-5f0a73c69e06e4e1 12 "throw-error"
+leaf clo-5f0a73c69e06e4e1 13 "count"
+leaf clo-5f0a73c69e06e4e1 14 "quot"
+leaf clo-5f0a73c69e06e4e1 15 "nth"
+leaf clo-5f0a73c69e06e4e1 16 "first"
+leaf clo-5f0a73c69e06e4e1 17 "compare"
+leaf clo-5f0a73c69e06e4e1 18 "fn?"
+leaf clo-5f0a73c69e06e4e1 19 "false?"
+leaf clo-5f0a73c69e06e4e1 20 "vs.interop/invoke"
+leaf clo-5f0a73c69e06e4e1 21 "second"
+leaf clo-5f0a73c69e06e4e1 22 "\x02:m"
+leaf clo-5f0a73c69e06e4e1 23 "contains?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

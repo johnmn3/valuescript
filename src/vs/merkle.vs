@@ -41,11 +41,12 @@
    Every child is resolved through the kernel's page table before its bytes are read (slot-child below: a slot's
    INNER_OFFSET is its writer's, so a value whose pages this slab adopted at another base is walked as it is here).
 
-   Reads only (vs.core/rt-addr, rt-block-text, rt-child-image, rt-slot-value; the layout from rt-extcid-*, the kernel's
+   Reads only (vs.core/rt-addr, rt-block-text-bin, rt-child-image, rt-slot-value; every byte run read is a binary,
+   vs.base.bin (U1b); the layout from rt-extcid-*, the kernel's
    one definition):
    no block is written, nothing is freed (rule 12 — the
    retire walk stays positional; a seal prunes a diff, never a reclamation)."
-  (:require [vs.net.bytes :as bytes]))
+  (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 (def ^:private BASE 65536)
 (def ^:private T-MAP 0xED)
@@ -59,7 +60,7 @@
 (def ^:private SHA-SIZE (vs.core/rt-extcid-sha-size))
 
 (defn- rd [off n]
-  (let [s (vs.core/rt-block-text off n)]
+  (let [s (vs.core/rt-block-text-bin off n)]
     (when (nil? s) (throw (ex-info (str "merkle: " n " bytes at " off " are outside the slab") {:vs.merkle/fallback true})))
     s))
 
@@ -94,7 +95,7 @@
 (defn- slot-child
   "the offset in this slab of the block the 64-B slot at slab offset at names; 0 for an empty slot"
   [at]
-  (let [v (vs.core/rt-slot-value (vs.core/rt-b64-encode (rd at CPS)))]
+  (let [v (vs.core/rt-slot-value (rd at CPS))]
     (if (nil? v) 0 (vs.core/rt-addr v))))
 
 ;; ── state: the paths in walk order (a transient vector), the nodes read, the levels compared entry by entry — each in a
@@ -112,12 +113,12 @@
 ;; A 64-B slot's image is the 32-byte SHA it carries (§2.6, invariant E) — what its parent's seal folds. A slot written
 ;; under the defer flag (eve.vs slot_store, L14 C5) holds 32 zero bytes there; its image is computed from the child
 ;; (rt-child-image, the image _slot_image folds), as core.vs child-sha does. A slot with no child (offset 0) and a zero
-;; image is compared as the bytes it is. Images are read as byte strings and compared by `=` (content, whatever the lead
-;; byte — measured); nothing the walk keeps per node is a collection (a vector here is a root block and a tail node,
+;; image is compared as the bytes it is. Images are read as binaries and compared by `=` (a binary = another of the same
+;; bytes, core B1); nothing the walk keeps per node is a collection (a vector here is a root block and a tail node,
 ;; kilobytes, and a compiled program frees only what an atom's write replaces).
 (defn- child-image
   "the 32-byte image of the child at offset c, computed now (vs.core/rt-child-image: the SHA band of its scratch block,
-   read as one byte string — before, eight word reads through a lazy mapcat and 32 one-byte pieces joined: ~40 blocks an
+   read as one binary — before, eight word reads through a lazy mapcat and 32 one-byte pieces joined: ~40 blocks an
    image, measured to exhaust the slab once every slot of a linearly built vector was a deferred slot, eve.vs THE PENDING
    VECTOR SEAL). For a PENDING vector root or node the image computation seals the block itself (eve.vs vec_seal_pending),
    so its SHA reads afterwards."
@@ -146,16 +147,18 @@
 (defn- seal= "do the blocks at x and y carry the same SHA (a pending one sealed first)" [x y] (= (node-sha x) (node-sha y)))
 
 ;; ── keys ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-;; A key's text comes back as a byte string (vs.net.bytes/slice). The kernel's string form types a leaf by its lead
-;; byte — ':' a keyword, 0x01 a symbol (vs.net.bytes/byte-string?) — so a text that leads with one of them cannot come
+;; A key's leaf is read as a binary; its text is cut from the leaf's bytes as a string (rt-ssub over rt-bin-str). The
+;; kernel's string form types a leaf by its lead byte — ':' a keyword, 0x01 a symbol — so a text that leads with one of them cannot come
 ;; back as a STRING this way: those strings ($str_key escapes them, [1][0x03 …]) and chars ([1][0x04 …]) are left to the
-;; fall-back with the other leaves.
+;; fall-back with the other leaves. A text whose first byte is 0x01 (B1 round 3: TXT1 in its index word) keys as
+;; [1][0x03 0x01 …] (program_runtime.vs $txt1_key), never as the symbol's [1][0x01 …]: decode-key leaves it to the fall-back
+;; and plain-string? refuses its lead, so neither arm below reads it as the symbol of its bytes.
 (def ^:private UNDECODED :vs.merkle/undecoded)
 
-(defn- text [leaf from] (bytes/slice leaf from (bytes/len leaf)))
+(defn- text [leaf from] (vs.core/rt-ssub (vs.core/rt-bin-str leaf) from (bytes/len leaf)))
 
 (defn- decode-key
-  "the key the leaf (a byte string) was minted from, or UNDECODED for a leaf not read here (the ns doc)"
+  "the key the leaf (a binary) was minted from, or UNDECODED for a leaf not read here (the ns doc)"
   [leaf]
   (let [t (bytes/at leaf 0) n (bytes/len leaf)]
     (cond
@@ -175,7 +178,7 @@
 (defn- plain-string? [k]
   (and (string? k)
        (or (zero? (count k))
-           (let [c (bytes/at k 0)] (not (or (= c 58) (and (>= c 1) (<= c 7))))))))
+           (let [c (.charCodeAt k 0)] (not (or (= c 58) (and (>= c 1) (<= c 7))))))))
 
 (defn- exotic-key?
   "a key whose leaf decode-key does not read: every key but nil, a boolean, a keyword, a symbol, a string that does not
@@ -313,7 +316,7 @@
     (when (and (number? off) (>= off BASE))
       ;; tag @OWN, count @257, the child's slot @261 (resolved: slot-child), the flag byte right past the slot
       ;; (hamt.vs ROOT_FLAGS_OFF, 261 + 64)
-      (let [h (vs.core/rt-block-text (+ off OWN) (+ 6 CPS))]
+      (let [h (vs.core/rt-block-text-bin (+ off OWN) (+ 6 CPS))]
         (when (and (some? h) (= T-MAP (bytes/at h 0)) (zero? (bit-and (bytes/at h (+ 5 CPS)) 1)))
           (let [c (slot-child (+ off 261))]
             (cond (>= c BASE) c
@@ -322,7 +325,7 @@
 
 (defn- vec-block? [v]
   (let [off (vs.core/rt-addr v)]
-    (and (number? off) (>= off BASE) (let [h (vs.core/rt-block-text (+ off OWN) 1)] (and (some? h) (= T-VEC (bytes/at h 0)))))))
+    (and (number? off) (>= off BASE) (let [h (vs.core/rt-block-text-bin (+ off OWN) 1)] (and (some? h) (= T-VEC (bytes/at h 0)))))))
 
 (defn- unchanged?
   "do the values x and y at one place need no descent: two maps or two vectors whose roots seal alike, other values `=`
@@ -376,7 +379,7 @@
 (defn- vec-root [v]
   (let [off (vs.core/rt-addr v)]
     (when (and (number? off) (>= off BASE))
-      (let [h (vs.core/rt-block-text off (+ VEC-TAIL CPS CPS))]
+      (let [h (vs.core/rt-block-text-bin off (+ VEC-TAIL CPS CPS))]
         (when (and (some? h) (= T-VEC (bytes/at h OWN)))
           (let [cnt (u32 h 257) tl (u32 h 265) tail (slot-child (+ off VEC-TAIL)) trie (slot-child (+ off VEC-TAIL CPS))]
             {:off off :cnt cnt :shift (u32 h 261) :tailoff (- cnt tl)
@@ -552,7 +555,7 @@
 
 (defn- pages-slot! "a value's slot at `at` (an entry's, an element's): counted, and the value it names walked" [px at]
   (when (page! px at)
-    (let [v (vs.core/rt-slot-value (vs.core/rt-b64-encode (rd at CPS)))]
+    (let [v (vs.core/rt-slot-value (rd at CPS))]
       (when (some? v) (pages-value! px v)))))
 
 (defn- pages-hamt! "the HAMT or collision node at off: its child nodes, then its entries' value slots" [px off]
@@ -623,7 +626,7 @@
   (let [px [held? (volatile! []) (volatile! #{}) (volatile! #{})]
         t (vs.core/rt-slot-text v)
         cid (when (string? t)
-              (let [c (bytes/slice (bytes/from-b64 t) 0 16)] (when-not (bytes/zero-at? c 0 16) (bytes/hex c))))]
+              (let [c (bytes/from-b64 t)] (when-not (bytes/zero-at? c 0 16) (bytes/hex-at c 0 16))))]
     (when (and (some? cid) (not (held? cid)))
       (vswap! (nth px 1) conj cid)
       (vswap! (nth px 2) conj cid)
@@ -638,7 +641,7 @@
 ;; its slot's address band). The layouts are the ones the walks above read; each child is resolved through the kernel
 ;; (slot-child, rt-slot-value: M1) before a byte of it is read. A slot whose page in? does not answer true for — a block
 ;; the receiver holds, named by its own page or by its digest (CID zero) — is neither marked nor entered. A relaxed
-;; vector node or a list root is marked and not entered: no writer posts one (vs.tier/write-pages refuses both), so what
+;; vector node or a list root is marked and not entered: no writer posts one (vs.base.net.pages/write-pages refuses both), so what
 ;; it names in the set stays unmarked. A read, not a collector — nothing is written or freed (rule 12); the mark set is a
 ;; volatile local to one call.
 (defn- in-slot? "does the 64-B slot at slab offset at name a page of the set" [in? at]
@@ -651,7 +654,7 @@
 
 (defn- reach-slot! "the value slot at `at`: the block it names marked, and walked, when its page is in the set" [in? mk at]
   (when (in-slot? in? at)
-    (let [v (vs.core/rt-slot-value (vs.core/rt-b64-encode (rd at CPS)))
+    (let [v (vs.core/rt-slot-value (rd at CPS))
           off (vs.core/rt-addr v)]
       (when (and (number? off) (>= off BASE)) (reach-value! in? mk v off)))))
 
@@ -711,7 +714,7 @@
         mk (volatile! #{})
         t (vs.core/rt-slot-text v)
         cid (when (string? t)
-              (let [c (bytes/slice (bytes/from-b64 t) 0 16)] (when-not (bytes/zero-at? c 0 16) (bytes/hex c))))
+              (let [c (bytes/from-b64 t)] (when-not (bytes/zero-at? c 0 16) (bytes/hex-at c 0 16))))
         off (vs.core/rt-addr v)]
     (when (and (some? cid) (in? cid) (number? off) (>= off BASE))
       (reach-value! in? mk v off))

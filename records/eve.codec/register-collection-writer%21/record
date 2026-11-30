@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/register-collection-writer!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:0fb73492d47bac5f3d3c2a983b60c47c0277d03f92be0732f26849b0920998a1 258
-module meta meta.wasm sha256:63330a507d8ad6dc401707cb1844e0b7f978fb2699e5b853aec05458e9842e68 912 kind=0
-module fn fn.wasm sha256:9fd32bce6206046b782ba6f693932758bcc3e2db71b4e02b1d2fde0951449b26 425 kind=1 arity=66
+module meta meta.wasm sha256:df6654ed78f23d325f3ae738634814809f78d3bd74c993ee14049899758a1f59 990 kind=0
+module fn fn.wasm sha256:84fec39ae554c63583676e2bf33d42ef4aee17c7ff56b5db81773b106f0202fe 550 kind=1 arity=66
 leaf meta 0 "eve.codec/register-collection-writer!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "assoc"
 leaf fn 3 "swap!"
 inline eve.deftype-proto.serialize/register-coll-writer!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

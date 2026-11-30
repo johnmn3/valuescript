@@ -1,0 +1,21 @@
+vs-record 1
+name java.lang.StrictMath/-hypot
+source src/java/lang/StrictMath.vs
+span sha256:db2d044bf25731424e6a8ef447a94b9b5d7c90d844c7747519f3c956c86f7315 2067
+order 1000000
+module fn fn.wasm sha256:7be8743ae03016fac0b0f58e7a65ffd753e7757babed67df90ccd97d7fc7354c 13515 kind=1 arity=66
+leaf fn 0 "values-equal"
+leaf fn 1 "NaN?"
+leaf fn 2 "greater-than"
+leaf fn 3 "less-than"
+leaf fn 4 "quot"
+leaf fn 5 "java.lang.StrictMath/-bexp"
+leaf fn 6 "nth"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "java.lang.StrictMath/-pow2"
+leaf fn 9 "java.lang.StrictMath/-nz"
+leaf fn 10 "lookup-value"
+leaf fn 11 "java.lang.StrictMath/-sqrt"
+leaf fn 12 "values-not-equal"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

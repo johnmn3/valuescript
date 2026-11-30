@@ -1,0 +1,16 @@
+clojure.core/merge
+clojure.core/nth
+eve.thread-host/attempt
+eve.thread-host/error-data
+eve.thread.pool/tell-home!
+eve.thread.task/run-work
+get
+list
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

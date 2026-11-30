@@ -1,14 +1,21 @@
 (ns js.Array
-  "js.Array — JavaScript's Array and Array.prototype (CLJSJ; docs/cljs-compat/design.md §5). An array is the core's
-   fixed-size, in-place-mutable make-array vector, so every method that keeps the length works in place (sort,
-   reverse, fill, copyWithin, element writes) and every method that answers a new array answers a fresh one. The
-   length-changing methods — push, pop, shift, unshift, a growing or shrinking splice — have no in-place form on this
-   runtime: they throw a TypeError naming themselves (vs.cljs's growth refusal). A callback is called with the element,
-   its index and the array, as JavaScript calls it; its answer is read with JavaScript's truthiness." {:vs/lang true}
+  "js.Array — JavaScript's Array and Array.prototype (CLJSJ; docs/cljs-compat/design.md §5). An array is growable,
+   backed by a VS vector (vs.cljs's THE GROWABLE ARRAY: {:vs-type \"js.Array\" :vs-items (atom <vector>)}): every
+   method reads its vector; the in-place ones (sort, reverse, fill, an equal splice) and the length-changing ones
+   (push, pop, shift, unshift, splice) replace it, so every alias sees the change, as in JavaScript; every method that
+   answers a new array answers a fresh one. The core's own fixed arrays (make-array, int-array …) answer the same reads
+   and their in-place writes; growing one is still the TypeError naming the method. A callback is called with the
+   element, its index and the array, as JavaScript calls it; its answer is read with JavaScript's truthiness." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))
-(defn- len [a] (count a))
+(defn- items [a] (j/arr-items a))
+(defn- len [a] (count (items a)))
+(defn- grows? [a] (j/-js-arr-box? a))
+(defn- put-all!
+  "array a holds the elements of vector v in place (the same length, for a fixed array); a"
+  [a v]
+  (if (grows? a) (j/arr-reset! a v) (do (doseq [i (range (count v))] (aset a i (nth v i))) a)))
 
 (defn- rel [v n dflt]
   (let [k (cond (nil? v) dflt (j/nan? (j/to-number v)) 0 :else (int (j/to-number v)))
@@ -33,58 +40,63 @@
   (clojure.string/join (if (nil? sep) "," (j/to-str sep)) (map (fn [x] (if (nil? x) "" (j/to-str x))) a)))
 
 (defn- sort-in-place! [a cmp]
-  (let [v (vec a)
+  (let [v (vec (items a))
         sorted (if (nil? cmp)
                  (sort-by (fn [x] (if (nil? x) "￿" (j/to-str x))) v)
                  (sort (fn [x y] (let [r (j/to-number (j/call cmp x y))] (cond (j/nan? r) 0 (< r 0) -1 (> r 0) 1 :else 0))) v))]
-    (loop [i 0 xs (seq sorted)] (when xs (aset a i (first xs)) (recur (inc i) (next xs))))
-    a))
+    (put-all! a (vec sorted))))
 
 (def proto-methods
   {"indexOf" (fn [a & r] (let [x (arg r 0) from (rel (arg r 1) (len a) 0)]
-                           (loop [i from] (cond (>= i (len a)) -1 (= (nth a i) x) i :else (recur (inc i))))))
+                           (loop [i from] (cond (>= i (len a)) -1 (= (nth (items a) i) x) i :else (recur (inc i))))))
    "lastIndexOf" (fn [a & r] (let [x (arg r 0) from (if (nil? (arg r 1)) (dec (len a)) (min (dec (len a)) (rel (arg r 1) (len a) 0)))]
-                               (loop [i from] (cond (< i 0) -1 (= (nth a i) x) i :else (recur (dec i))))))
-   "includes" (fn [a & r] (let [x (arg r 0)] (boolean (some (fn [y] (or (= x y) (and (j/nan? x) (j/nan? y)))) a))))
-   "join" (fn [a & r] (join-array a (arg r 0)))
-   "toString" (fn [a] (join-array a ","))
+                               (loop [i from] (cond (< i 0) -1 (= (nth (items a) i) x) i :else (recur (dec i))))))
+   "includes" (fn [a & r] (let [x (arg r 0)] (boolean (some (fn [y] (or (= x y) (and (j/nan? x) (j/nan? y)))) (items a)))))
+   "join" (fn [a & r] (join-array (items a) (arg r 0)))
+   "toString" (fn [a] (join-array (items a) ","))
    "slice" (fn [a & r] (let [n (len a) b (rel (arg r 0) n 0) e (rel (arg r 1) n n)]
-                         (j/array-of (if (< b e) (subvec (vec a) b e) []))))
-   "concat" (fn [a & r] (j/array-of (reduce (fn [acc x] (if (vector? x) (into acc x) (conj acc x))) (vec a) r)))
-   "map" (fn [a f & _] (let [c (cbf f)] (j/array-of (mapi (fn [i x] (c x i a)) a))))
-   "forEach" (fn [a f & _] (let [c (cbf f)] (doseq [i (range (len a))] (c (nth a i) i a)) nil))
-   "filter" (fn [a f & _] (let [c (cbf f)] (j/array-of (loop [i 0 out []] (if (< i (len a)) (recur (inc i) (if (j/js-truthy? (c (nth a i) i a)) (conj out (nth a i)) out)) out)))))
-   "some" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i 0] (cond (>= i (len a)) false (j/js-truthy? (cb f (nth a i) i a)) true :else (recur (inc i))))))
-   "every" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i 0] (cond (>= i (len a)) true (j/js-truthy? (cb f (nth a i) i a)) (recur (inc i)) :else false))))
-   "find" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i 0] (cond (>= i (len a)) nil (j/js-truthy? (cb f (nth a i) i a)) (nth a i) :else (recur (inc i))))))
-   "findIndex" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i 0] (cond (>= i (len a)) -1 (j/js-truthy? (cb f (nth a i) i a)) i :else (recur (inc i))))))
-   "findLast" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i (dec (len a))] (cond (< i 0) nil (j/js-truthy? (cb f (nth a i) i a)) (nth a i) :else (recur (dec i))))))
+                         (j/array-of (if (< b e) (subvec (vec (items a)) b e) []))))
+   "concat" (fn [a & r] (j/array-of (reduce (fn [acc x] (if (j/js-array? x) (into acc (items x)) (conj acc x))) (vec (items a)) r)))
+   "map" (fn [a f & _] (let [c (cbf f)] (j/array-of (mapi (fn [i x] (c x i a)) (items a)))))
+   "forEach" (fn [a f & _] (let [c (cbf f)] (doseq [i (range (len a))] (c (nth (items a) i) i a)) nil))
+   "filter" (fn [a f & _] (let [c (cbf f)] (j/array-of (loop [i 0 out []] (if (< i (len a)) (recur (inc i) (if (j/js-truthy? (c (nth (items a) i) i a)) (conj out (nth (items a) i)) out)) out)))))
+   "some" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i 0] (cond (>= i (len a)) false (j/js-truthy? (cb f (nth (items a) i) i a)) true :else (recur (inc i))))))
+   "every" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i 0] (cond (>= i (len a)) true (j/js-truthy? (cb f (nth (items a) i) i a)) (recur (inc i)) :else false))))
+   "find" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i 0] (cond (>= i (len a)) nil (j/js-truthy? (cb f (nth (items a) i) i a)) (nth (items a) i) :else (recur (inc i))))))
+   "findIndex" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i 0] (cond (>= i (len a)) -1 (j/js-truthy? (cb f (nth (items a) i) i a)) i :else (recur (inc i))))))
+   "findLast" (fn [a f & _] (let [cb (let [c (cbf f)] (fn [f x i a] (c x i a)))] (loop [i (dec (len a))] (cond (< i 0) nil (j/js-truthy? (cb f (nth (items a) i) i a)) (nth (items a) i) :else (recur (dec i))))))
    "reduce" (fn [a f & r] (let [has-init (> (count r) 0)
                                 start (if has-init 0 1)
-                                acc0 (if has-init (arg r 0) (if (= (len a) 0) (j/throw-type-error! "Reduce of empty array with no initial value") (nth a 0)))]
+                                acc0 (if has-init (arg r 0) (if (= (len a) 0) (j/throw-type-error! "Reduce of empty array with no initial value") (nth (items a) 0)))]
                             (let [rc (j/flex-caller f)] (loop [i start acc acc0]
                               (if (>= i (len a)) acc
-                                  (recur (inc i) (rc [acc (nth a i) i a])))))))
-   "flat" (fn [a & _] (j/array-of (mapcat (fn [x] (if (vector? x) x [x])) a)))
-   "flatMap" (fn [a f & _] (j/array-of (mapcat (fn [x] (if (vector? x) x [x])) (let [c (cbf f)] (mapi (fn [i x] (c x i a)) a)))))
-   "reverse" (fn [a] (let [v (vec a) n (len a)] (doseq [i (range n)] (aset a i (nth v (- n 1 i)))) a))
+                                  (recur (inc i) (rc [acc (nth (items a) i) i a])))))))
+   "flat" (fn [a & _] (j/array-of (mapcat (fn [x] (if (j/js-array? x) (items x) [x])) (items a))))
+   "flatMap" (fn [a f & _] (j/array-of (mapcat (fn [x] (if (j/js-array? x) (items x) [x])) (let [c (cbf f)] (mapi (fn [i x] (c x i a)) (items a))))))
+   "reverse" (fn [a] (put-all! a (vec (reverse (items a)))))
    "sort" (fn [a & r] (sort-in-place! a (arg r 0)))
-   "fill" (fn [a x & r] (let [n (len a) b (rel (arg r 0) n 0) e (rel (arg r 1) n n)] (doseq [i (range b e)] (aset a i x)) a))
-   "at" (fn [a & r] (let [n (len a) k (int (j/to-number (arg r 0))) k (if (< k 0) (+ n k) k)] (if (and (>= k 0) (< k n)) (nth a k) nil)))
+   "fill" (fn [a x & r] (let [n (len a) b (rel (arg r 0) n 0) e (rel (arg r 1) n n) v (items a)]
+                          (put-all! a (vec (concat (subvec (vec v) 0 b) (repeat (- e b) x) (subvec (vec v) e n))))))
+   "at" (fn [a & r] (let [n (len a) k (int (j/to-number (arg r 0))) k (if (< k 0) (+ n k) k)] (if (and (>= k 0) (< k n)) (nth (items a) k) nil)))
    "keys" (fn [a] (j/array-of (range (len a))))
-   "entries" (fn [a] (j/array-of (mapi (fn [i x] (j/array-of [i x])) a)))
-   "push" (fn [a & _] (growth! "push"))
-   "pop" (fn [a & _] (growth! "pop"))
-   "shift" (fn [a & _] (growth! "shift"))
-   "unshift" (fn [a & _] (growth! "unshift"))
+   "entries" (fn [a] (j/array-of (mapi (fn [i x] (j/array-of [i x])) (items a))))
+   ;; the length-changing methods: a growable array's vector replaced (each answers as JavaScript's does)
+   "push" (fn [a & xs] (if (grows? a) (do (swap! (get a :vs-items) into xs) (len a)) (growth! "push")))
+   "pop" (fn [a & _] (if (grows? a)
+                       (let [v (items a)] (if (= 0 (count v)) nil (do (j/arr-reset! a (pop (vec v))) (peek (vec v)))))
+                       (growth! "pop")))
+   "shift" (fn [a & _] (if (grows? a)
+                         (let [v (vec (items a))] (if (= 0 (count v)) nil (do (j/arr-reset! a (subvec v 1)) (nth v 0))))
+                         (growth! "shift")))
+   "unshift" (fn [a & xs] (if (grows? a) (do (j/arr-reset! a (into (vec xs) (items a))) (len a)) (growth! "unshift")))
    "splice" (fn [a & r] (let [n (len a) b (rel (arg r 0) n 0)
                               del (if (< (count r) 2) (- n b) (max 0 (min (- n b) (int (j/to-number (arg r 1))))))
-                              items (drop 2 r)]
-                          (if (= del (count items))
-                            (let [removed (j/array-of (subvec (vec a) b (+ b del)))]
-                              (doseq [i (range del)] (aset a (+ b i) (nth (vec items) i)))
-                              removed)
-                            (growth! "splice"))))})
+                              ins (vec (drop 2 r))
+                              v (vec (items a))
+                              removed (j/array-of (subvec v b (+ b del)))]
+                          (cond (grows? a) (do (j/arr-reset! a (into (into (subvec v 0 b) ins) (subvec v (+ b del) n))) removed)
+                                (= del (count ins)) (do (doseq [i (range del)] (aset a (+ b i) (nth ins i))) removed)
+                                :else (growth! "splice"))))})
 
 (j/register-class! "js.Array"
   {:super "js.Object"
@@ -94,10 +106,10 @@
 (def ctor
   (j/register-global! "Array"
     (let [mk (fn [& a] (if (and (= 1 (count a)) (number? (first a)))
-                         (vs.core/rt-arr-kind! (make-array (int (first a))) 0)   ;; an Array's block, kind 0 (vs.cljs/js-array-block)
+                         (j/js-array-block (int (first a)))   ;; new Array(n): n undefined (nil) elements, growable
                          (j/array-of a)))]
       (j/make-ctor "js.Array" mk mk
-                   [["isArray" (fn [& a] (vector? (arg a 0)))]
+                   [["isArray" (fn [& a] (j/js-array? (arg a 0)))]
                     ["of" (fn [& a] (j/array-of a))]
                     ["from" (fn [& a] (let [src (arg a 0) f (arg a 1)
                                             xs (cond (nil? src) []

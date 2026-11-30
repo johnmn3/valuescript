@@ -2,8 +2,8 @@ vs-record 1
 name java.nio.charset.Charset/-decode
 source src/java/nio/charset/Charset.vs
 span sha256:c94c1b08acbb86d00c42580692b66e859fb26ca915f8acf0162cbb27cb6b4d98 177
-order 1007480
-module fn fn.wasm sha256:86551546a019f898e2bf390088e2b96e440d76bbafcd05b060fc4229a4370857 912 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:7383ed62991c61abf86c48cde1987cda37b7bde61d774a4b568bd7d62b13f652 1045 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -20,4 +20,4 @@ leaf fn 12 "apply"
 leaf fn 13 "java.nio.charset.Charset/-decode-part"
 leaf fn 14 "first"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2be9fd76d4daa4a6
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-2be9fd76d4daa4a6 clo-2be9fd76d4daa4a6.wasm sha256:e39df24d68a728b20016e0f27a0c3ec2104e54d095abddceec4c7720cc93e4d2 637 kind=1 cid=clo-2be9fd76d4daa4a6 capc=0 argc=1 arity=65
+leaf clo-2be9fd76d4daa4a6 0 "\x02:vs-lay-1414753326"
+leaf clo-2be9fd76d4daa4a6 1 "vs.core/rt-slot-ref"
+leaf clo-2be9fd76d4daa4a6 2 "\x02:n"
+leaf clo-2be9fd76d4daa4a6 3 "vs.core/rt-field"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

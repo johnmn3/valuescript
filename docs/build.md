@@ -519,3 +519,43 @@ VS_TEST_TIMEOUT=20 vs/bin/vs test -v 'vs/wasm/'           # PASS vs/wasm/phase_w
                                                           # 0 failed); VS-TEST: files=16 pass=16 fail=0 walled=0
                                                           # — 121 s
 ```
+
+## Appendix: the build-step census (Bazel build-out, Wave 0 lane A)
+
+The census of every current build step in this tree and its two sister trees lives at
+`build/census.edn`: one row a would-be target, in the schema `{:step :file :kind :does
+:inputs :outputs :tool}`, plus an `:out-of-scope` list naming every build-shaped file that
+is not a step, with its reason. It was taken at the integration base
+`f739af1e27b7b3ad110ad3982c21c9c5dd690ef9` (2026-11-28). The valuescript section is the
+output of a tool in the tree, `toolchain/build-census.vs`, which enumerates the tree from
+itself — the walked directories, each file's own head (a `.vs` file's ns docstring, a
+script's first comment, its shebang), `package.json`'s scripts, `bb.edn`'s tasks, and the
+landing steps in `docs/procedure.md` §3's table. The cohost and eve sections are hand rows
+in the same schema. Re-running the tool at a later base is the refresh.
+
+The counts: 202 rows — 191 in this tree (105 scripts, 74 `.vs` tools, 9 landing steps read
+out of the procedure, 3 host builds), 6 in cohost (`src/cohost/build.clj`,
+`build_jank.clj`, the launcher, and the three bb tasks that produce artifacts), 5 in eve
+(three npm scripts and two scripts under `scripts/`). 47 out-of-scope entries. The gate
+that closes the census is an independent sweep (build-shaped files across the three trees:
+`*.sh`, `Makefile`, `bb.edn`, `build.*`, `*-cut`, `*-link`, `*-land`, `package.json`
+scripts, `*.py` under `toolchain/`): 385 files swept, 14 of them census rows, every other
+one covered by an out-of-scope entry — the bulk being spec, bench and test harness scripts
+(338 in this tree), which run experiments and suites rather than build the tree.
+
+What the census shows, beyond the count:
+
+- There is no single build driver. The build is ~200 steps across bash, Python, `.vs`
+  tools and bb tasks; the only composed entry is the landing, `vs build --land`, whose
+  nine steps the census rows as `:land-*`.
+- Eleven steps exist twice under one base name — a Python or shell original beside its
+  `.vs` port (`records.py`/`records.vs`, `kernel-records`, `eve-kernel`, `served-stream`,
+  `serving-table`, `wat-port-gen`, `wat-roundtrip`, `gen-net-fixtures`, and the
+  `cljs-ns`/`core-modules` awk twins). The census disambiguates them by extension suffix;
+  which twin is live is a Wave 1 question, not a census one.
+- `toolchain/README.md` is partly stale at this base: it documents `mint-records`,
+  `pmint.py` and `session-start.py`, none of which exist here — their roles are carried by
+  `toolchain/vs-build.vs` and `toolchain/session-start.vs`.
+- `hosts/teavm-sister/` exists at this base (a Python/wasmtime embedder for a TeaVM wasm-gc
+  image). It is a host runtime, so it is out-of-scope as a build step; the sister's own
+  build story belongs to the TeaVM reconciliation lane.

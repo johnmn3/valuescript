@@ -1,10 +1,9 @@
 (ns vs.inspect.dashboard
-  "`vs inspect`'s page: the local network (vs/inspect/launch.py) as a live map, on the browser page host (dom.js) in
+  "`vs inspect`'s page: the simulator (vs/inspect/launch.vs) as a live map, on the browser page host (dom.js) in
    its Web Worker, rendered with reagami (vs/src/reagami/core.vs).
 
-   The nodes: this browser (the page itself), the dashboard server (launch.py), eve's local network (bb net:local):
-   the atom broker and the blob store, three thread servers (thread server 0 also the app host), and the domain's
-   atoms under the broker. Every 2 s the page asks the server for the processes it started (/api/topology), the broker
+   The nodes: this browser (the page itself), the dashboard server (launch.vs), the simulator's atom broker and blob
+   broker, three thread runtimes, and the domain's atoms under the broker. Every 2 s the page asks the server for the processes it started (/api/topology), the broker
    for /health, and the broker for each atom's root and epoch (a deref, its lease released); each answer's time is the
    node's latency, each failure a red node. Selecting a node shows what it holds: the store's PUT count, a thread
    server's pool and jobs, the network's own output, an atom's value. The atoms are real: `swap!` runs the network atom
@@ -20,8 +19,8 @@
             [vs.cljs.json :as json]
             [vs.dom :as dom]
             [vs.host :as host]
-            [vs.net.coordinator :as coord]
-            [vs.net.remote-atom :as ra]))
+            [vs.base.net.wire :as coord]
+            [vs.atom :as va]))
 
 (def POLL-MS 2000)
 (def ATOMS ["counter" "app-state"])
@@ -33,7 +32,7 @@
                 :broker-log [] :code "(map inc [1 2 3])" :eval nil :started 0 :agent nil :ready false :job nil :jobs 0}))
 
 (defn- read-config! []
-  (let [c (or (dom/query "prop" [2 "__INSPECT__"]) {})]
+  (let [c (or (j/to-clj (j/global "__INSPECT__")) {})]
     (reset! -cfg {:broker (get c "broker") :store (get c "store") :api-key (get c "apiKey")
                   :domain (get c "domain") :server (get c "server") :threads (or (get c "threads") [])})))
 
@@ -88,9 +87,14 @@
     (note! (str "deref " id) (nil? (:error dr)) ms (:error dr))
     (swap! -st assoc-in [:atoms id :meta] {:epoch (:epoch dr) :root-key (:root-key dr) :ms ms :error (:error dr)})))
 
+(defn- atom-at
+  "the broker's atom a cfg names, as an ordinary atom (vs.atom/at: the core's deref / swap! / reset! on it)"
+  [c]
+  (va/at {:rung :net :endpoint (:endpoint c) :domain-id (:domain-id c) :name (:atom-id c) :api-key (:api-key c)}))
+
 (defn- atom-value! [id]
-  (let [a (ra/remote-atom (atom-cfg id))
-        v (timed (str "value " id) (fn [] (try (ra/deref a) (finally (ra/release! a)))))]
+  (let [a (atom-at (atom-cfg id))
+        v (timed (str "value " id) (fn [] (try (deref a) (finally (va/release! a)))))]
     (swap! -st assoc-in [:atoms id :value] v)))
 
 (defn- details! []
@@ -115,19 +119,19 @@
 ;; ── the actions ───────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- ensure-atoms! []
   (doseq [id ATOMS] (timed (str "create " id) (fn [] (coord/create-atom (atom-cfg id)))))
-  (let [a (ra/remote-atom (atom-cfg "counter"))]
-    (timed "init counter" (fn [] (try (when (empty? (ra/deref a)) (ra/reset! a {:n 0})) (finally (ra/release! a))))))
-  (let [a (ra/remote-atom (atom-cfg "app-state"))]
+  (let [a (atom-at (atom-cfg "counter"))]
+    (timed "init counter" (fn [] (try (when (empty? (deref a)) (reset! a {:n 0})) (finally (va/release! a))))))
+  (let [a (atom-at (atom-cfg "app-state"))]
     (timed "swap! app-state"
-           (fn [] (try (ra/swap! a (fn [v] (-> v
+           (fn [] (try (swap! a (fn [v] (-> v
                                                (assoc :boots (inc (get v :boots 0)))
                                                (assoc :last-boot (now))
                                                (assoc :page "vs inspect"))))
-                       (finally (ra/release! a)))))))
+                       (finally (va/release! a)))))))
 
 (defn- swap-counter! []
-  (let [a (ra/remote-atom (atom-cfg "counter"))]
-    (timed "swap! counter" (fn [] (try (ra/swap! a (fn [v] (assoc v :n (inc (get v :n 0))))) (finally (ra/release! a))))))
+  (let [a (atom-at (atom-cfg "counter"))]
+    (timed "swap! counter" (fn [] (try (swap! a (fn [v] (assoc v :n (inc (get v :n 0))))) (finally (va/release! a))))))
   (refresh!))
 
 (defn- run-job! []
@@ -311,7 +315,7 @@
 (defn- console [s]
   (let [e (:eval s)]
     [:div [:h2 "console — vs -e on the server"]
-     [:textarea {:rows 3 :on-input (fn [ev] (swap! -st assoc :code (dom/prop-get (j/get-prop ev "target") "value")))}
+     [:textarea {:rows 3 :on-input (fn [ev] (swap! -st assoc :code (j/get-prop (j/get-prop ev "target") "value")))}
       "(map inc [1 2 3])"]
      [:button {:on-click (fn [_] (eval!))} "run"]
      (when e
@@ -328,7 +332,8 @@
 (defn- app []
   (let [s (deref -st)
         t (:topology s)]
-    [:div {:style "display:contents"}
+    ;; data-ready: the dashboard booted (its atoms made and read) — what inspect/check.vs waits for in the DOM
+    [:div {:style "display:contents" :data-ready (if (:ready s) "1" "0")}
      [:header [:h1 "VS Inspector"]
       [:span {:class "sub"} (str "the local network · domain " (:domain (deref -cfg)))]
       [:span {:class "pill"} (if t (str "up " (long (/ (- (now) (* 1000 (get t "started" 0))) 1000)) " s") "connecting…")]]
@@ -336,17 +341,17 @@
      [:aside (details s) (console s)]
      (footer s)]))
 
-(defn- render! [] (r/render (dom/handle 6) [app]))
+(defn- render! [] (r/render (j/invoke (j/global "document") "querySelector" "#app") [app]))
 
 (defn boot! []
   (read-config!)
   (swap! -st assoc :started (now)
-         :agent (try (dom/px-get (dom/px-global "navigator") "userAgent") (catch :default _ nil)))
+         :agent (try (j/get-prop (j/global "navigator") "userAgent") (catch :default _ nil)))
   (render!)
   (ensure-atoms!)
   (refresh!)
   (swap! -st assoc :ready true)
-  (dom/prop-set! (dom/handle 2) "__INSPECT_READY__" true)
+  (dom/page-set! (j/global "window") "__INSPECT_READY__" true)
   (j/set-timer! (fn [] (refresh!)) POLL-MS true))
 
 (boot!)

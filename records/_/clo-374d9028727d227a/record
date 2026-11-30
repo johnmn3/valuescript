@@ -1,0 +1,21 @@
+vs-record 1
+name clo-374d9028727d227a
+source vendor/eve/src/eve/jlog.cljc
+span sha256:0bb753dfb94079379c9e347dfeca1e42fdf58c219d9fc9aa76cfc799c7465e5e 1350
+module clo-374d9028727d227a clo-374d9028727d227a.wasm sha256:8aad1b8a9b2ccda5de14d618b98bedc7891b684b6644061fe740fad6bcfffea2 2473 kind=1 cid=clo-374d9028727d227a capc=3 argc=1 arity=68
+leaf clo-374d9028727d227a 0 "nth"
+leaf clo-374d9028727d227a 1 "\x02:part"
+leaf clo-374d9028727d227a 2 "get"
+leaf clo-374d9028727d227a 3 "vs.core/rt-lng-bits"
+leaf clo-374d9028727d227a 4 "=="
+leaf clo-374d9028727d227a 5 "\x02:seq"
+leaf clo-374d9028727d227a 6 "vs.core/num-add"
+leaf clo-374d9028727d227a 7 "vs.core/num-uint"
+leaf clo-374d9028727d227a 8 "vs.core/num-long"
+leaf clo-374d9028727d227a 9 "\x02:writer"
+leaf clo-374d9028727d227a 10 "\x02:kind"
+leaf clo-374d9028727d227a 11 "\x02:label"
+leaf clo-374d9028727d227a 12 "vs.core/num-le"
+leaf clo-374d9028727d227a 13 "vs.core/num-bnot"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

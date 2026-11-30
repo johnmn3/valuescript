@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/batch-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:66004701e6c0fa82e3c8ffedf5624e8a842933e7cd7a3c28f98b001ca8547213 376
-module meta meta.wasm sha256:c17559ee5f254fb29334c5413714fcacb053d1c9b5e4f4e43bf84c073dd32dae 1104 kind=0
-module fn fn.wasm sha256:e8aaf2bf30531fc1660e745a95156d59ca88432fbcf2eed66c45e37e49221ed9 2185 kind=1 arity=66
+module meta meta.wasm sha256:2f14ade7a22c83fc39dd15148351c41edceb80d48b2f80a69f85eb14e5a0fcf8 1182 kind=0
+module fn fn.wasm sha256:67b229005e08c46a86f62015da5779219def34acb0e1e6a7f302311e2e978f6b 2334 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/batch-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 12 "lookup-value"
 leaf fn 13 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 14 "vs.core/num-long"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

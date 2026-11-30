@@ -2,10 +2,10 @@ vs-record 1
 name clojure.lang.PersistentHashSet/__form4
 source src/clojure/lang/PersistentHashSet.vs
 span sha256:ee041cd4dfe99789b5d3a3da655f3a87c8f65e4967090d0c3d79f468a09d1d58 107
-module meta meta.wasm sha256:e52ad615d9f9fd40e518e7d1ab8b77ed606f24beb162f85702166ede93576dee 480 kind=0
+module meta meta.wasm sha256:b5958963abb1b8a1383c51921fe7717ce342c7af5894763e0a4fcc577194b139 558 kind=0
 leaf meta 0 "clojure.lang.IPersistentSet"
 leaf meta 1 "clojure.lang.IPersistentCollection"
 leaf meta 2 "clojure.lang.Counted"
 leaf meta 3 "clojure.lang.PersistentVector/interface!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

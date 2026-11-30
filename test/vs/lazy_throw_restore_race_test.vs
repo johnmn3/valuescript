@@ -12,7 +12,7 @@
 ;;
 ;; THREADS. On `vs test` the futures run in turn on one thread: the race does not happen, and the file checks the
 ;; protocol's answers and that the one-thread throw-restore path leaks nothing. The race runs on the mesh:
-;;   vs mesh vs/test/vs/lazy_throw_restore_race_test.vs --workers 2
+;;   vs run --workers 2 vs/test/vs/lazy_throw_restore_race_test.vs
 ;; (g1_y5_lazy_contention_direct.vs's shape: both workers force the same K carriers in order, lined up by a start gate).
 (ns lazy-throw-restore-race-test
   (:require [clojure.test :refer [deftest is testing]]

@@ -1,0 +1,53 @@
+vs-record 1
+name eve.bin/compare
+source vendor/eve/src/eve/bin.cljc
+span sha256:5ca82941ed71b76277248e39750f2e35e11998b9119dce8c92b3b9e6aac74e01 600
+module meta meta.wasm sha256:06a2cf92727889df3f3340ee25d3c193f82ff53f77f47350f870b83e92ff2422 990 kind=0
+module fn fn.wasm sha256:7f2a74c3fdcda8404f13bab3a32e7eefba1f41a0b18f420ce81dec3baad01b8d 5521 kind=1 arity=66
+leaf meta 0 "eve.bin/compare"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "-1 / 0 / 1: binary a against binary b, unsigned lexicographic, a shorter run first on a common prefix."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01b"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay-1414753326"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:n"
+leaf fn 3 "vs.core/rt-field"
+leaf fn 4 "\x02:c"
+leaf fn 5 "some?"
+leaf fn 6 "\x02:off"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/rt-scope-open-mark"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "binary-ubyte"
+leaf fn 12 "binary?"
+leaf fn 13 "vs.core/num-double"
+leaf fn 14 "aget"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "vs.core/num-min"
+leaf fn 19 "\x02:sio"
+leaf fn 20 "\x02:blk"
+leaf fn 21 "eve.deftype-proto.alloc/node-u8"
+inline eve.bin/run-u8
+inline eve.flat-io/bytes-cmp
+inline eve.flat-io/chunk-bytes
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

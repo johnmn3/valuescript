@@ -1,0 +1,15 @@
+vs-record 1
+name vs.base.thread/thread-configure-pool
+source src/vs/base/thread.vs
+span sha256:9a59d60e094e0f3f677ae84fc67e93446fedfaec75895a8cc5b100b88fc0098e 73
+order 1000000
+module fn fn.wasm sha256:5b096abe2b852cc18fbd516ef23abe7c7f0957905a09a98774d7a0fc7494b410 707 kind=1 arity=65
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "vs.base.thread/pool-config"
+leaf fn 4 "lookup-value"
+leaf fn 5 "clo-f43a097262076f24"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

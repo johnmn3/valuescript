@@ -1,0 +1,15 @@
+clojure.core/merge
+cons
+first
+lazy-seq*
+list
+rest
+seq
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/lazy-seq-core
+vs.macros/when-core
+vs.macros/when-let-core

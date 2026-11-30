@@ -1,0 +1,28 @@
+vs-record 1
+name eve.thread.pool/pcalls*
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:4d3663bd69074a14b34827b25f288c0780fda01e3fdb58626d72149eb9fa6c74 156
+module meta meta.wasm sha256:73a82b210118849d0f2ed9491461d1fa630b2bf1a82d95659b5902adba23b88c 867 kind=0
+module fn fn.wasm sha256:343d0f515677cc303b5ccf9be74240e55ca709c3dc8569db159ce9816fbb784d 612 kind=1 arity=66
+leaf meta 0 "eve.thread.pool/pcalls*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pcalls*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Each fn (a fn, a tfn or a task name) on pool p; their values, semi-lazily."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01fns"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-2f26bbca491e007b"
+leaf fn 1 "eve.thread.pool/unchunked-map"
+leaf fn 2 "eve.thread.pool/pmap-calls"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

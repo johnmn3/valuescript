@@ -1,0 +1,23 @@
+vs-record 1
+name eve.thread.pool/routed-entry-name
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:a654b5be60cb73864c6d0ef55ef61c57291b1b5e5e71f2651c9ca015a4c0dd4f 63
+module value value.wasm sha256:dd3ea51ff1b98ee718533fdd8fcb9013affbf19bf3dab728d4da3f8f18b52515 504 kind=2
+module meta meta.wasm sha256:16f3048c04d9761321b866121b88cc936eb55f324fee0cd37f75185a6c8bf26a 714 kind=0
+leaf value 0 "eve.thread.pool/routed-entry-name"
+leaf value 1 "\x01eve.thread.pool\x00routed-entry"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.thread.pool/routed-entry-name"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01routed-entry-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-dc8d30bc9d016ca5
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:0d977d241b6a24936279a6301b5663c0bb278b361c93cff81855e449305c14fd 3659
+module clo-dc8d30bc9d016ca5 clo-dc8d30bc9d016ca5.wasm sha256:6f62edb6b724b9c96cc75f0cb93b52272240fb90cd92b51db9f2e2da02d91366 620 kind=1 cid=clo-dc8d30bc9d016ca5 capc=0 argc=1 arity=65
+leaf clo-dc8d30bc9d016ca5 0 "java.lang.Throwable"
+leaf clo-dc8d30bc9d016ca5 1 "vs.core/prog-h-catch?"
+leaf clo-dc8d30bc9d016ca5 2 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

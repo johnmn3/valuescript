@@ -1,0 +1,39 @@
+vs-record 1
+name eve.thread.pool/schedule-with-fixed-delay!
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:24312136c0ac5a4ac06ff2ba4f706ab7d6fa58f03405be05e7b6f459522295a2 296
+module meta meta.wasm sha256:e03cf6f348e78a95dd43d3e4bdcf5f2271dc25f4465a4df0154da133260e084e 1011 kind=0
+module fn fn.wasm sha256:9105987ab1957548c37b0354131c81a9c78cf29a79416372715b8438f4ffd595 615 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:7ae8432802ecac498d820eb81a0f1488dc59992b0f22e459be4b9ad59075011d 943 kind=1 arity=69
+leaf meta 0 "eve.thread.pool/schedule-with-fixed-delay!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.pool"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01schedule-with-fixed-delay!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "(apply f args) run first after initial-ms, then delay-ms after each run ends."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01initial-ms"
+leaf meta 14 "\x01delay-ms"
+leaf meta 15 "\x01args"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread.pool/schedule-with-fixed-delay!"
+leaf fn.1 0 "System/currentTimeMillis"
+leaf fn.1 1 "vs.core/num-add"
+leaf fn.1 2 "eve.thread.pool/IScheduled--vs-t--schedule"
+leaf fn.1 3 "lookup-value"
+leaf fn.1 4 "vs.core/rt-ptab-fn"
+leaf fn.1 5 "\x02:delay"
+leaf fn.1 6 "apply"
+inline eve.thread.cell/now
+inline eve.thread.pool/-schedule
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

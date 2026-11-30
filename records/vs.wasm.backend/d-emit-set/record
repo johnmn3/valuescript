@@ -2,24 +2,32 @@ vs-record 1
 name vs.wasm.backend/d-emit-set
 source src/vs/wasm/backend.vs
 span sha256:c3ce3f70cbe04ece7f02c97fd5c8582d186034061489dc0c1f7fcc7fcc66a913 326
-module fn fn.wasm sha256:280b7169637d9999a2310c48215fb507450515dae5e137eb203399362abdd753 1096 kind=1
-module clo-cac1d3445723e04a clo-cac1d3445723e04a.wasm sha256:404c217876642a38aa445001b802a6ca1ecb3cf89863247e009d8a57f25c7ca1 353 kind=1 cid=clo-cac1d3445723e04a capc=1 argc=1
+module fn fn.wasm sha256:a2fa3db30985eec2b7f55860cf447e6db3eb7244c0aca678aa874f10f34b81b0 1144 kind=1
+module clo-cac1d3445723e04a clo-cac1d3445723e04a.wasm sha256:42db24604da0676b8b676a5ebe6aa211c956c9ac3d6acf44011c08823d0f06d4 463 kind=1 cid=clo-cac1d3445723e04a capc=1 argc=1
 leaf fn 0 "vs.jit-wasm/wu-fi-d1"
-leaf fn 1 "vs.jit-wasm/ir-set-count"
-leaf fn 2 "clo-cac1d3445723e04a"
-leaf fn 3 "vs.jit-wasm/wu-fi-vc"
-leaf fn 4 "vs.compiler-utils/dsl-list0"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.jit-wasm/wu-fi-vj"
-leaf fn 8 "vs.wasm.backend/d-host-operand-c"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf fn 10 "vs.jit-wasm/uni-set-off"
-leaf fn 11 "vs.wasm.backend/host-type"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.compiler-utils/pair"
-leaf clo-cac1d3445723e04a 0 "vs.jit-wasm/set-item"
+leaf fn 1 "items"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "clo-cac1d3445723e04a"
+leaf fn 5 "vs.jit-wasm/wu-fi-vc"
+leaf fn 6 "vs.core/rt-flist0"
+leaf fn 7 "vs.wasm.backend/callee"
+leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 9 "vs.jit-wasm/wu-fi-vj"
+leaf fn 10 "vs.wasm.backend/d-host-operand-c"
+leaf fn 11 "vs.core/rt-flist2"
+leaf fn 12 "set"
+leaf fn 13 "vs.jit-wasm/wasm-intern-str"
+leaf fn 14 "vs.wasm.backend/host-type"
+leaf fn 15 "lookup-value"
+leaf clo-cac1d3445723e04a 0 "items"
+leaf clo-cac1d3445723e04a 1 "vs.jit-wasm/ir-get"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/ir-set-count
+inline vs.jit-wasm/set-item
+inline vs.jit-wasm/uni-set-off
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

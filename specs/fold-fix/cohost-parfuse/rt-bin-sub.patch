@@ -1,0 +1,26 @@
+diff --git a/src/vs/kernel/wasm/program_runtime.vs b/src/vs/kernel/wasm/program_runtime.vs
+index 5480cf5a72..b9ba145d66 100644
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -92651,6 +92651,21 @@
+          (wasm/set! k (uzp i))
+          (wasm/when (wasm/bit-or (wasm/< k 0) (wasm/>= k (wasm/i32-load x :offset 16))) (wasm/unreachable))
+          (cbox_i32 (wasm/i32-load8-u (wasm/+ x (wasm/+ 24 k))))))
++     ;; (vs.core/rt-bin-sub x from to) — a new binary of bytes [from, to) of binary x, ONE copy of those bytes (U1b:
++     ;; without it a cut copied the whole binary to a string and cut that — vs.base.bin/slice). from and to clamped to
++     ;; [0, count]; to <= from answers the empty binary
++     (wasm/defn f1401f {:export "prog:vs.core/rt-bin-sub"} [x from to]
++       (wasm/let [n 0 a 0 z 0 r 0]
++         (wasm/when (wasm/zero? (binp x)) (pthrow_cast x) (wasm/unreachable))
++         (wasm/set! n (wasm/i32-load x :offset 16))
++         (wasm/set! a (uzp from))
++         (wasm/set! z (uzp to))
++         (wasm/when (wasm/< a 0) (wasm/set! a 0))
++         (wasm/when (wasm/> z n) (wasm/set! z n))
++         (wasm/when (wasm/<= z a) (wasm/return (bin_new 0)))
++         (wasm/set! r (bin_new (wasm/- z a)))
++         (wasm/memory-copy (wasm/+ r 24) (wasm/+ x (wasm/+ 24 a)) (wasm/- z a))
++         r))
+      ;; 1 when string s (l bytes) may begin with a lone low surrogate: at least 3 bytes, the first 0xED
+      (wasm/defn- ed_lead [s l]
+        (wasm/when (wasm/<u l 3) (wasm/return 0))

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-selfs
 source src/vs/macros.vs
 span sha256:002c31f9ad3d3de4681e1d93810d93a7dcf732dbff399d9bedd6b61d7ce9af47 362
-module fn fn.wasm sha256:6f4d8a3b0e93eb0a2d865e1108f7e5cef161ca40d0493d2c218e526cea80eb0c 2884 kind=1
+module fn fn.wasm sha256:14e39b22f7992fbebe8e361d641e1735999a6222a8585c692354459c96aa4009 2932 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 ""
 leaf fn 2 "vs.form-runtime/isList"
@@ -18,4 +18,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec1
 inline vs.macros/-vec2
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

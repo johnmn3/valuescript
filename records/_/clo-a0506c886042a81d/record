@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a0506c886042a81d
+source src/java/util/Random.vs
+span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
+module clo-a0506c886042a81d clo-a0506c886042a81d.wasm sha256:608d2f75a9766ce232aa93348ef14fbb13e0f2f7742d92e5c43a4eee59801a63 661 kind=1 cid=clo-a0506c886042a81d capc=0 argc=2 arity=66
+leaf clo-a0506c886042a81d 0 "java.util.Random/-next!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

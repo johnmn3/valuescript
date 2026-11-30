@@ -2,17 +2,17 @@ vs-record 1
 name eve.flat.chunk/IAttachMeta--vs-t--attach-meta
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
-order 4
-module value value.wasm sha256:87778b1b1e742116766fabfdbbffa8cd53c6879d0fe6310ed524f37e528300bc 428 kind=2
-module meta meta.wasm sha256:771cd559820811a1656b4ea22322dd111491cce81dfefcf7f96f74b25f473d52 432 kind=0
-module meta.1 meta.1.wasm sha256:5e09cc217b8ec332b956a02db9b1588880885bad144075ec3e5a0bcb17a583f2 505 kind=0
-module meta.2 meta.2.wasm sha256:8ac319dbf2cd2e709cc79465dff00c7e9637f4c434c7ceec5e0dbd8684c4ab49 486 kind=0
-module meta.3 meta.3.wasm sha256:6adce2d172d98d144372ae2b811faaa55b9e6f1e6e64ebf879f8840ea3a8fd07 672 kind=0
-module value.1 value.1.wasm sha256:ad1f4cb8f0e87ecc2db7798712fa037f65dcf83e2675d32d3292f439f38ae0d3 422 kind=2 fname=eve.flat.chunk%2f%49%41ttach%4deta--vs-t--hmeta
-module meta.4 meta.4.wasm sha256:a9be16a45270731ae6da1480e2c49317e942ba08f46d75c465842a25b3d03300 426 kind=0
-module meta.5 meta.5.wasm sha256:b553f6444a5c298f8db2bf89bf79a4be6e887608fd124070414b2bcdec23cebd 499 kind=0
-module meta.6 meta.6.wasm sha256:e1677d4860328d2df96a862181fffbfd1c48ad195942075155cd54d91e200215 474 kind=0
-module meta.7 meta.7.wasm sha256:cd8de4ffd80e91c3256787266e61e28ee62985a9e0d0313f73ee921dbc35036f 641 kind=0
+order 1
+module value value.wasm sha256:8348abf33b57f90624bb44040873cd0f5c210946c26e98cce646cd034eb3b656 506 kind=2
+module meta meta.wasm sha256:349ed5a512f68e29d4935e84d2e4140697177f849bfbce111a226b80b8bc8b2c 510 kind=0
+module meta.1 meta.1.wasm sha256:403290c307984fe265197a5c08ee6f02186a48d7f03a33f0e6287694d6999cf4 607 kind=0
+module meta.2 meta.2.wasm sha256:5966c5bc1a1eefa627c7f62a9aa3bc25aeb02a06250e99f6bc83a71cefedf519 564 kind=0
+module meta.3 meta.3.wasm sha256:f7b878b42a3db92efcfbb3a56db8ef14a800725adc5578064394776dcf78fa34 751 kind=0
+module value.1 value.1.wasm sha256:02d797c990d817da3e30a1384248f2da152aeab3f15eee5640e4962d3e8ea81b 500 kind=2 fname=eve.flat.chunk%2f%49%41ttach%4deta--vs-t--hmeta
+module meta.4 meta.4.wasm sha256:9f9b90b9fb0de47fc91e3d0a0e4a7dabea273c080961663d6a26ac86aa991ca4 504 kind=0
+module meta.5 meta.5.wasm sha256:7c668e66705cbe9a12be15ded061e010ccc8f62248299834a8c224691f71fc58 601 kind=0
+module meta.6 meta.6.wasm sha256:68c7817ab29244a52ba0f5a325d1f5123baf3d84ac7aa946455c1397dda1ac46 552 kind=0
+module meta.7 meta.7.wasm sha256:3a8536c44122249ec2f0715ded8e1df6bbab3706c17e340b14971f40a0e5f7c3 720 kind=0
 leaf value 0 "eve.flat.chunk/IAttachMeta--vs-t--attach-meta"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -70,5 +70,5 @@ leaf meta.7 9 "\x01this"
 leaf meta.7 10 "list"
 leaf meta.7 11 "merge"
 leaf meta.7 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -34,10 +34,25 @@
 (defn- open-state [this]
   (let [s @(r/-st this)] (if (get s :closed) (r/-closed!) s)))
 
+(defn -read-text
+  "`-readText` (fast-lines; BufferedReader's text buffer reads it): the text from the cursor, at most `n` bytes and
+   never cutting a UTF-8 sequence, one slice (vs.core/rt-ssub, bytes); nil at the end. MEASURED (fast-lines lalloc,
+   -z worktree, 2026-11-24): a file reader over CRLF text — lane D2's -of-text hands a text with a \\r to a
+   BufferedReader over this class — allocated 227,332 B a readLine through -readChars' code points"
+  [this n]
+  (let [s (open-state this) st (get s :s) len (count st) k (get s :pos)]
+    (if (>= k len)
+      nil
+      (let [e (min len (+ k (max n 4)))
+            e (loop [e e] (if (and (< e len) (> e k) (= 128 (bit-and (vs.core/rt-str-byte-at st e) 192))) (recur (dec e)) e))]
+        (swap! (r/-st this) assoc :pos e)
+        (vs.core/rt-ssub st k e)))))
+
 (defn -methods
   "the methods of a reader whose state is {:s :pos :mark :closed} (StringReader, CharArrayReader)"
   [ready-fn]
-  {"-readChars"    (fn [this n]
+  {"-readText"     -read-text
+   "-readChars"    (fn [this n]
                      (let [s (open-state this)
                            got (-read-from (get s :s) (get s :pos) n)]
                        (if (nil? got)

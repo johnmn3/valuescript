@@ -2,17 +2,22 @@ vs-record 1
 name vs.wasm.backend/d-emit-conjslab-hostleg
 source src/vs/wasm/backend.vs
 span sha256:e904b9f44697626aca7e421c68e817a572e4967498244f175e853adbee858871 214
-module fn fn.wasm sha256:236a8d46ddc06a70d20c64957fa5c66dff7967e7f78df8490209cada0601fd6b 628 kind=1
+module fn fn.wasm sha256:a60fca496648e325482416d74c095843a8509058f41923dc734fd504e407aa66 993 kind=1
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
+leaf fn 3 "vs.core/rt-flist2"
 leaf fn 4 "vs.jit-wasm/-wcoff"
 leaf fn 5 "vs.jit-wasm/wu-fi-d2"
-leaf fn 6 "vs.compiler-utils/form-conj"
-leaf fn 7 "vs.wasm.backend/callee"
-leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.form-runtime/formNth"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 11 "vs.wasm.backend/callee"
+leaf fn 12 "vs.compiler-utils/dsl-list*"
+inline vs.compiler-utils/dsl-list2
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+layout value
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

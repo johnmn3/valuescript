@@ -1,0 +1,22 @@
+DIFF          cljs/cljs_struct_fields_test.cljs
+    wasmtime: WALLED(compile rc 124: timeout 60s)
+    native:   PASS
+DIFF          cljs/core_async_test.cljs
+    wasmtime: WALLED(compile rc 124: timeout 60s)
+    native:   PASS
+DIFF          cljs/fin_u7_cljs_arrays_test.cljs
+    wasmtime: WALLED(compile rc 124: timeout 60s)
+    native:   PASS
+DIFF          veil/text_render_test.vs
+    wasmtime: WALLED(compile rc 124: timeout 60s)
+    native:   PASS
+DIFF          vs/wasm/parse_dead_type_elim_test.vs
+    wasmtime: PASS
+    native:   WALLED(compile rc 124: timeout 60s)
+DIFF          vs/wasm/parse_l3c_rename_test.vs
+    wasmtime: WALLED(compile rc 124: timeout 60s)
+    native:   PASS
+DIFF          vs/wasm/phase_w3_simd_test.vs
+    wasmtime: WALLED(compile rc 124: timeout 60s)
+    native:   PASS
+VERDICT-DIFF: files=210 same=203 differ=7 only-native=0 only-wasmtime=0 | wasmtime {'PASS': 172, 'FAIL': 9, 'WALLED': 29} | native {'PASS': 177, 'FAIL': 9, 'WALLED': 24}

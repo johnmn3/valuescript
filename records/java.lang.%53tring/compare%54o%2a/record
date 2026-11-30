@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.String/compareTo*
 source src/java/lang/String.vs
 span sha256:f56cb9bc024754467ce73cd6a2e3d5fa7624bf1141931a02b7a112735f6eed68 68
-order 1007523
-module fn fn.wasm sha256:bd09130f223f3ef8355660b965149b81a13f1e646e46b78066ad89b29e714b59 1831 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:f444ea45fa5a4d52fcaa955f99b27f10b57d0f06b6fa1f2f0f3dd445f8f1251b 1980 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -23,4 +23,4 @@ leaf fn 15 "count"
 leaf fn 16 "values-equal"
 leaf fn 17 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

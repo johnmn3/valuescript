@@ -1,32 +1,40 @@
 == fn
 vs-pos 1 relative
-b0+19 2 -6 3 -2 9
-b0+25 2 2 3 10 18
-b0+27 2 4 7 4 15
-b0+164 2 3 5 10 17 cond
-b0+166 2 4 26 4 39 vs.analyzer/mx-lookup
-b0+693 2 4 20 4 40
-b0+828 2 4 16 4 77
-b0+835 2 4 56 4 75 vs.analyzer/accumulator-2
-b0+851 2 4 45 4 76
-b0+855 2 4 16 4 77
-b0+856 2 3 5 10 17 cond
-b0+857 2 5 7 5 30 vs.analyzer/mx-var-flag?
-b0+1045 2 3 5 10 17 cond
-b0+1047 2 -4 61 -4 84 vs.analyzer/mx-var-flag?
-b0+1155 2 6 13 7 90 and
-b0+1241 2 7 26 7 55
-b0+1247 2 7 36 7 54 vs.analyzer/str-last-slash
-b0+1499 2 7 26 7 55
-b0+1550 2 7 56 7 87
-b0+1556 2 7 23 7 88
-b0+1560 2 7 18 7 89
-b0+1641 2 6 13 7 90 and
-b0+1727 2 8 30 8 64
-b0+1737 2 8 11 8 65 vs.analyzer/vs-compile-error!
-b0+1749 2 6 13 7 90 and
-b0+1750 2 9 22 9 41 vs.analyzer/accumulator-2
-b0+1766 2 9 11 9 42
-b0+1770 2 6 13 7 90 and
-b0+1771 2 3 5 10 17 cond
-b0+1778 0 0 0 0 0
+b0+23 2 2 11 2 24
+b0+29 2 2 3 16 18
+b0+31 2 4 7 4 15
+b0+168 2 3 5 16 17 cond
+b0+170 2 4 26 4 39 vs.analyzer/mx-lookup
+b0+697 2 4 20 4 40
+b0+832 2 4 16 4 77
+b0+839 2 4 56 4 75 vs.analyzer/accumulator-2
+b0+855 2 4 45 4 76
+b0+859 2 4 16 4 77
+b0+860 2 3 5 16 17 cond
+b0+861 2 5 7 5 30 vs.analyzer/mx-var-flag?
+b0+1049 2 3 5 16 17 cond
+b0+1051 2 6 18 6 43 vs.analyzer/mx-var-flag?
+b0+1159 2 6 13 7 90 and
+b0+1245 2 7 26 7 55
+b0+1251 2 7 36 7 54 vs.analyzer/str-last-slash
+b0+1503 2 7 26 7 55
+b0+1554 2 7 56 7 87
+b0+1560 2 7 23 7 88
+b0+1564 2 7 18 7 89
+b0+1645 2 6 13 7 90 and
+b0+1729 2 6 9 9 43
+b0+1731 2 8 30 8 64
+b0+1741 2 8 11 8 65 vs.analyzer/vs-compile-error!
+b0+1753 2 6 9 9 43
+b0+1754 2 9 22 9 41 vs.analyzer/accumulator-2
+b0+1770 2 9 11 9 42
+b0+1774 2 6 9 9 43
+b0+1775 2 3 5 16 17 cond
+b0+1776 2 15 18 15 31 vs.analyzer/mx-lookup
+b0+2303 2 15 12 15 32
+b0+2358 2 15 7 15 33
+b0+2519 2 3 5 16 17 cond
+b0+2521 2 15 45 15 64 vs.analyzer/accumulator-2
+b0+2537 2 15 34 15 65
+b0+2541 2 3 5 16 17 cond
+b0+2549 0 0 0 0 0

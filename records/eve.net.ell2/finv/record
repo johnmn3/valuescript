@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/finv
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:959a2ef00452c3625e8cadbbcce6ff906c2acb4c489d0c51972c27ea9aaf5231 104
-module meta meta.wasm sha256:4bcb48a3f7cb95e4a9596f8cdab94261dc887b8a21e77ef9a7a25318096f6a35 762 kind=0
-module fn fn.wasm sha256:8466a72c16fdaed3c8e7f1439da8f2751d50c650fbbbaf354d713c106846201c 552 kind=1 arity=66
+module meta meta.wasm sha256:09111efac3066592f43f243c161d44c7615a9a42180ed4eabe77d5efc0d78d5f 840 kind=0
+module fn fn.wasm sha256:0bcd7865e50c8558361fa47bb87ff59364935ef88e5ee01c2e326cc6e4ebe2b6 678 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/finv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 4 "vec"
 leaf fn 5 "eve.net.ell2/P-BE"
 leaf fn 6 "eve.net.ed25519/unpack25519"
 inline eve.net.ell2/fpow
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

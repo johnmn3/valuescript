@@ -3,12 +3,12 @@ name vs.interop/throwable
 source src/vs/interop.vs
 span sha256:16d62e1b906a948a75e9e9d2bdbdae0489e60b6a84c80a3014bd704c699fe6e8 217
 order 1000000
-module fn fn.wasm sha256:64c59b3c6690a6d6fe06b7c912ac2083c54086e86ea2bf1863e6cd2b93671c7f 371 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:3c0347365cafb7d345fa065c31db3a247b6bb3b4fd8dd1ceeb0579f60deb349c 418 kind=1 arity=67
+module fn fn.wasm sha256:f9654532591d02d4873e4df11520207e79c2f4aacc86da18f69023ff22e8acf1 496 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:1b0ea3331deac9fd33257f6a491a0c6aef57e35cbd82ad393f283938f82c8bbe 578 kind=1 arity=67
 leaf fn 0 "vs.interop/throwable"
 leaf fn.1 0 "\x02:vs-type"
 leaf fn.1 1 "\x02:message"
 leaf fn.1 2 "\x02:cause"
 leaf fn.1 3 "vs.core/rt-kvmap-own"
-layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

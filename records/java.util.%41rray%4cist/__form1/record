@@ -2,7 +2,7 @@ vs-record 1
 name java.util.ArrayList/__form1
 source src/java/util/ArrayList.vs
 span sha256:a41ad960ff036eb53ad026fd98f045facc3650a7711a2af38cb14fe3465eaebe 608
-module meta meta.wasm sha256:7588c7f394be75c0cc87d6e1a2e9f41fc766e4e4ed6c35782dfa16f8e4a2bc6e 889 kind=0
+module meta meta.wasm sha256:ed7c9f9e9e200dc5c1fd8d1e0e4142ff261cacd89a412d811e1769f69355b1d1 1011 kind=0
 leaf meta 0 "java.util.ArrayList"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.util.AbstractList"
@@ -24,5 +24,5 @@ leaf meta 17 "vs.interop/register-class!"
 inline java.util.AbstractList/-from
 inline java.util.AbstractList/-new
 inline vs.interop/throw!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,46 @@
+vs-record 1
+name eve.bin/pinned
+source vendor/eve/src/eve/bin.cljc
+span sha256:755e320094b6fbf65ac9b31437bf255de2ffe5db02728d250ca60f8a4edffa87 240
+module meta meta.wasm sha256:ad100fb3be70a6645e544b3ea1a4d317d7620783f2f6a3c1ffb5332d4c4d772b 964 kind=0
+module fn fn.wasm sha256:476dc60e76cc38f201a3d4aa04a13924495918b7ea3802654c1344908d36488b 1816 kind=1 arity=66
+leaf meta 0 "eve.bin/pinned"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pinned"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "b holding the read's cell (eve.view), so the block it views is reclaimed after no reader; a chunk view as it is."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01cell"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.bin/Bin"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:vs-lay-1414753326"
+leaf fn 6 "vs.core/rt-slot-ref"
+leaf fn 7 "\x02:c"
+leaf fn 8 "vs.core/rt-field"
+leaf fn 9 "\x02:sio"
+leaf fn 10 "\x02:blk"
+leaf fn 11 "\x02:off"
+leaf fn 12 "\x02:n"
+leaf fn 13 "eve.bin/Bin--vs-shape"
+leaf fn 14 "vs.core/rt-struct-alloc-t"
+leaf fn 15 "vs.core/rt-struct-set-mut"
+inline eve.bin/Bin--vs-new
+inline eve.bin/slab-view?
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

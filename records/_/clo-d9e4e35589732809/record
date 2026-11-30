@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d9e4e35589732809
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-d9e4e35589732809 clo-d9e4e35589732809.wasm sha256:2157288f1a52ed0b3a5097f71de3c777fb4b9c98967f5389386405a9c2f0bf82 535 kind=1 cid=clo-d9e4e35589732809 capc=2 argc=1 arity=67
+leaf clo-d9e4e35589732809 0 "-idle!"
+leaf clo-d9e4e35589732809 1 "get"
+leaf clo-d9e4e35589732809 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

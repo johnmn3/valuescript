@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.alloc/__form129
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:83aad234393abce56e8e52d433525855eeef8e5d541f394eaab51eb1f7c42230 40
+module meta meta.wasm sha256:ed8d5db209f9e48f6fffb818e993019bf9b4d0f3c34cd4bff0b0cb4789384ee8 523 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/plumbing-sio"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "eve.deftype-proto.serialize/register-default-sio!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

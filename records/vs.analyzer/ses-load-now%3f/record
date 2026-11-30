@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:e8ee8154d38a1dcd871547f47da78a445df6ea02404c164013ad8d5af9ec0b5e 4254
-module fn fn.wasm sha256:a7fbbe3c8fbd1e1361a8833f81c7f52eb3556e4263b2b3d4407b63fe9c197ee2 5568 kind=1
+span sha256:378db7d64ff17694f1ffd8fe44a7428b7521f092967958167a4095643c77791d 5153
+module fn fn.wasm sha256:4daab72577420836f624b2bd4f8fd0781f5182d915488a0cf818dacd4aedf173 7715 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,27 +12,42 @@ leaf fn 5 "js-nth"
 leaf fn 6 "clojure.core"
 leaf fn 7 "values-equal"
 leaf fn 8 "cljs.core"
-leaf fn 9 "defmacro"
-leaf fn 10 "def"
-leaf fn 11 "fn"
-leaf fn 12 "fn*"
-leaf fn 13 "vs.analyzer/ses-def-cell-head?"
-leaf fn 14 "vs.core/prog-h-load-ns"
-leaf fn 15 "vs.analyzer/mx-table"
-leaf fn 16 "/"
-leaf fn 17 "str"
-leaf fn 18 "vs.analyzer/ses-file-defs"
-leaf fn 19 "count"
-leaf fn 20 "vs.analyzer/ses-io-form?"
-leaf fn 21 "nth"
-leaf fn 22 "vs.analyzer/rd-reads?"
-leaf fn 23 "identity"
-leaf fn 24 "conj"
-leaf fn 25 "reset!"
-leaf fn 26 "defonce"
-leaf fn 27 "ns"
-leaf fn 28 "in-ns"
+leaf fn 9 "register-class!"
+leaf fn 10 "vs.interop"
+leaf fn 11 "vs.cljs"
+leaf fn 12 "vs.core/prog-h-load-ns"
+leaf fn 13 "vs.analyzer-scope/nsc-registered"
+leaf fn 14 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 15 "defmacro"
+leaf fn 16 "def"
+leaf fn 17 "fn"
+leaf fn 18 "fn*"
+leaf fn 19 "vs.analyzer/ses-def-cell-head?"
+leaf fn 20 "vs.analyzer/mx-table"
+leaf fn 21 "/"
+leaf fn 22 "str"
+leaf fn 23 "vs.analyzer/ses-file-defs"
+leaf fn 24 "count"
+leaf fn 25 "vs.analyzer/ses-io-form?"
+leaf fn 26 "nth"
+leaf fn 27 "vs.analyzer/rd-reads?"
+leaf fn 28 "identity"
+leaf fn 29 "conj"
+leaf fn 30 "reset!"
+leaf fn 31 "defonce"
+leaf fn 32 "ns"
+leaf fn 33 "in-ns"
+leaf fn 34 "deftype"
+leaf fn 35 "vs.analyzer/cljs-dialect"
+leaf fn 36 "vs.analyzer-scope/nsc-name"
+leaf fn 37 "vs."
+leaf fn 38 "vs.analyzer/cljs-mutable-fields"
+leaf fn 39 "vs.analyzer/cljs-type-part"
+leaf fn 40 "vs.analyzer/java-type-part"
+leaf fn 41 "defprotocol"
+inline vs.analyzer/ses-class-decl?
 inline vs.analyzer/ses-file-work?
 inline vs.analyzer/ses-ns-has-macro?
+inline vs.analyzer/ses-type-decl?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

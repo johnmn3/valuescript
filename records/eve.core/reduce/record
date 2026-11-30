@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/reduce
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:6e62d20f0af14489947ff29552edfc1438df2d4def10082d2cdc315f7d2235de 79
-module meta meta.wasm sha256:1acb051f948131a04ce81cc884f12cf7158ef524c499f50a05053f2360febb1d 685 kind=0
-module value value.wasm sha256:5ed241343b683bec887079e90641bec7c213e21d9e02465b1e0921711f184d4a 389 kind=2
-module meta.1 meta.1.wasm sha256:2e0037fbd76d2c7c7ecaeb5a8e3872e2a923a6e9240a12782634e41f8aa67047 601 kind=0
+module meta meta.wasm sha256:c22bcafd4f73aefa7ac02189f9f5b3c70392dc07b8a302570c967f8a586534bd 763 kind=0
+module value value.wasm sha256:378626313b057c4ca647774d5061f705be506e7c2a5c6d5ba91c3f9d4c9794f7 467 kind=2
+module meta.1 meta.1.wasm sha256:74546a9cd81e2405b0033f51274f5c14ad42aade2bd502654106e476975ee970 679 kind=0
 module fn fn.wasm sha256:d38b07b430e10acdfb60c720dc5293c0f64a80bfbfae37073384afcd5a52ccae 568 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:b464b43ff8ca5c51de7623bf56c708844d4dca7c68356317d9c206ef2a17dcb4 511 kind=1 arity=67
 leaf meta 0 "eve.core/reduce"
@@ -42,4 +42,4 @@ leaf fn 2 "vs.core/rt-ptab-fn"
 leaf fn.1 0 "eve.core/-reduce"
 inline eve.core/-reduce
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

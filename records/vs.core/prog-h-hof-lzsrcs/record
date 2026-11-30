@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-lzsrcs
 source src/vs/core.vs
 span sha256:5fdb64b29a2a28cef37e9497cfb9b1338dee58c66755518fc2b36f14abcd57dd 228
-module fn fn.wasm sha256:560192c538bc906baafc9c9cf190911c88c4221d975e67f8d76500855e701fc6 1180 kind=1
+module fn fn.wasm sha256:1a3630f65546296c8f3d60393a1fe64c6fe93328421d07af3773744df3398cc5 1204 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-hof-at"
 leaf fn 2 "vs.core/rt-lazy?"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.core/rt-vconj"
 inline vs.core/prog-h-hof-cat
 inline vs.core/prog-h-hof-nth
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

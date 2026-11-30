@@ -1,0 +1,10 @@
+vs-record 1
+name clo-dbd15d7a6f8ff789
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c10f07543a5151b2ba4f95adf58651d11f4b7db6a5563bd6fa88da162d31d531 87
+module clo-dbd15d7a6f8ff789 clo-dbd15d7a6f8ff789.wasm sha256:490b4f170ece23fe0158435aa0e41b9711fe98f2e7838fbdb421d32960d035eb 545 kind=1 cid=clo-dbd15d7a6f8ff789 capc=2 argc=1 arity=67
+leaf clo-dbd15d7a6f8ff789 0 "-pool-descriptor"
+leaf clo-dbd15d7a6f8ff789 1 "get"
+leaf clo-dbd15d7a6f8ff789 2 "assoc"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

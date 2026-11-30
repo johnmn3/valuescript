@@ -1,0 +1,8 @@
+vs-record 1
+name clo-beb580e9483f2a37
+source vendor/eve/src/eve/jlog.cljc
+span sha256:0f7c23310f20423c4f8e6dafd49b18db4ec31fccd51e2adef7d6248f6ebaffbc 328
+module clo-beb580e9483f2a37 clo-beb580e9483f2a37.wasm sha256:c368bef94ef6d2d0ee90d848d2d2857f394fe1b01d0dd5b507da0d0a16df8c16 436 kind=1 cid=clo-beb580e9483f2a37 capc=0 argc=1 arity=65
+leaf clo-beb580e9483f2a37 0 "alength"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

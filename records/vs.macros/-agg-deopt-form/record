@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-deopt-form
 source src/vs/macros.vs
 span sha256:ad178176cc0ffc82696057d5f7d8d2717f00f5d8a8ddf70d35c13246a83a3838 677
-module fn fn.wasm sha256:c9b47e79831d243323ecd730d39de6adf35c6c2d967d7496d279fea378e53e03 4912 kind=1
+module fn fn.wasm sha256:b60da5a1ce6e85ec58e4ef95b5875738f61afc5768fc698e3ff5347f6c1294bf 5158 kind=1
 leaf fn 0 "p__agg"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "let"
@@ -28,4 +28,4 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec2
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

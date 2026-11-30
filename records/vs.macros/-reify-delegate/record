@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-reify-delegate
 source src/vs/macros.vs
 span sha256:fb2900238dd8056f77445ae6e06a0eff2364ca3673ea16bbeff7f8e4af28252f 234
-module fn fn.wasm sha256:4ba38863ab4ba06b815937d174725c9547f37f1bfca6fd613f2af123fab307b4 2829 kind=1
+module fn fn.wasm sha256:5a40148c88158b5165df58f6215bda150722675c2b4b864d5bd4f7dcc409cc71 2949 kind=1
 leaf fn 0 "this"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "a__"
@@ -27,4 +27,4 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

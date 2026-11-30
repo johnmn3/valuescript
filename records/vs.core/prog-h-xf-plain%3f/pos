@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 18
-430 2 2 3 4 11
-432 2 3 14 3 36 vs.core/prog-h-hof-stages
-681 2 3 5 3 89
-683 2 3 70 3 84
-696 2 3 41 3 85 vs.core/prog-h-xf-fnstage-before
-958 2 -6 41 -6 58
-1016 2 2 3 4 11
-1022 0 0 0 0 0
+b0+11 2 2 7 2 18
+b0+97 2 2 3 4 11
+b0+99 2 3 14 3 36 vs.core/prog-h-hof-stages
+b0+321 2 3 5 3 89
+b0+323 2 3 70 3 84
+b0+333 2 3 41 3 85 vs.core/prog-h-xf-fnstage-before
+b0+586 2 3 38 3 88
+b0+641 2 2 3 4 11
+b0+647 0 0 0 0 0

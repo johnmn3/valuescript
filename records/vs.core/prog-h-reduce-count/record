@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/prog-h-reduce-count
 source src/vs/core.vs
 span sha256:f6c0854b13643e9c1c105b3bd3c7fc31f89850b133fcd2d89a467ef328d967de 284
-module fn fn.wasm sha256:eb839e5ec657179e158d95b6176e770617cd7e8e69b9a61702a5c225e137afae 1050 kind=1
+module fn fn.wasm sha256:865f3524ec0dfd40856413bf426e9b0a610bdd70a24adfbbe098a0fd866f62d5 1087 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-call2"
 leaf fn 2 "vs.core/prog-h-reduced?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

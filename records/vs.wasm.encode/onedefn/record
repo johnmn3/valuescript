@@ -2,10 +2,10 @@ vs-record 1
 name vs.wasm.encode/onedefn
 source src/vs/wasm/encode.vs
 span sha256:a17c522f0f44366dc2adf6706c7866c483f38eff693950b41ea1876ca5aacc60 2345
-module fn fn.wasm sha256:87f14f0484224ed9b7697f6421b064803246b3b69d5e166a23ef42d6091c4a7c 7871 kind=1
+module fn fn.wasm sha256:2e63ddfc23d59297f81902a0c578151923dd0ef90c518c92dc398ff6ace5875b 8488 kind=1
 leaf fn 0 "nth"
-leaf fn 1 "vs.compiler-utils/dsl-form?"
-leaf fn 2 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vs.form-runtime/formCount"
 leaf fn 3 "vs.form-runtime/formNth"
 leaf fn 4 "\x01wasm\x00defn"
 leaf fn 5 "values-equal"
@@ -24,9 +24,9 @@ leaf fn 17 "vs.wasm.encode/defn-sig"
 leaf fn 18 "vs.wasm.encode/decls"
 leaf fn 19 "vs.wasm.encode/tag-sigs"
 leaf fn 20 "vs.wasm.encode/type-list"
-leaf fn 21 "vs.compiler-utils/acc"
-leaf fn 22 "vs.compiler-utils/acc+"
-leaf fn 23 "vs.compiler-utils/acc-list"
+leaf fn 21 "vs.kernel-collections/reader_accum_new"
+leaf fn 22 "vs.kernel-collections/reader_accum_push"
+leaf fn 23 "vs.form-runtime/makeList"
 leaf fn 24 "identity"
 leaf fn 25 "vs.wasm.encode/fn-rows"
 leaf fn 26 "vs.wasm.encode/module-cx"
@@ -61,4 +61,4 @@ inline vs.wasm.encode/shim-names
 inline vs.wasm.encode/shim-sigs
 inline vs.wasm.encode/strv
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.System/currentTimeMillis
+source src/java/lang/System.vs
+span sha256:2f26dd02056571944bbdcfef0426670cb722373fb5c9f0ee77a1f740bef9d259 51
+order 1000000
+module fn fn.wasm sha256:ae326aa592a55fe929aa82b4474dcbaf7236e8180f5354da82e022c9fd1df2fc 431 kind=1 arity=64
+leaf fn 0 "System/currentTimeMillis"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

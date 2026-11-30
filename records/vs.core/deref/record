@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/deref
 source src/vs/core.vs
-span sha256:22d0033174396ecebd703cab7e3b897992209ffffce0c91e2900b6618b2efa65 1924
-module fn fn.wasm sha256:7d71f343dc32221c2270b94922ef485ace428b7f43628e6d98b96e14c90bad75 2062 kind=1
+span sha256:48286e57380070a01bbf13a85ff6f3394308dadbd3395bb201a9388c22402ec8 2852
+module fn fn.wasm sha256:698c25cb783008e23049dd812b2557cc0953460cd54675a239d04e5d06a2c45d 2565 kind=1
 leaf fn 0 "vs.core/prog-h-vfuture?"
 leaf fn 1 "vs.core/prog-h-future-deref"
 leaf fn 2 "vs.core/-atom-or-volatile?"
@@ -16,17 +16,24 @@ leaf fn 9 "vs.core/prog-h-delay?"
 leaf fn 10 "vs.core/prog-h-delay-force"
 leaf fn 11 "vs.core/prog-h-reduced?"
 leaf fn 12 "vs.core/prog-h-promise?"
-leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "vs.core/prog-h-promise-val"
-leaf fn 15 "vs.core/rt-map?"
-leaf fn 16 "\x02:vs-deref"
-leaf fn 17 "vs.core/-c2-get3"
-leaf fn 18 "vs.core/rt-fn?"
-leaf fn 19 "vs.core/rt-call0"
-leaf fn 20 "java.lang.NullPointerException"
-leaf fn 21 "vs.core/prog-h-throwable"
-leaf fn 22 "throw-error"
-leaf fn 23 "java.lang.ClassCastException"
-leaf fn 24 "deref: not an atom or volatile"
+leaf fn 13 "vs.core/prog-h-mesh-active?"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/prog-h-promise-get"
+leaf fn 16 "vs.core/prog-h-promise-val"
+leaf fn 17 "vs.core/rt-map?"
+leaf fn 18 "\x02:vs-deref"
+leaf fn 19 "vs.core/-c2-get3"
+leaf fn 20 "vs.core/rt-fn?"
+leaf fn 21 "vs.core/rt-call0"
+leaf fn 22 "java.lang.NullPointerException"
+leaf fn 23 "vs.core/prog-h-throwable"
+leaf fn 24 "throw-error"
+leaf fn 25 "clojure.lang.IDeref"
+leaf fn 26 "deref"
+leaf fn 27 "vs.core/prog-h-iface-method"
+leaf fn 28 "vs.core/prog-h-eve-deref-impl"
+leaf fn 29 "java.lang.ClassCastException"
+leaf fn 30 "deref: not an atom or volatile"
+leaf fn 31 "vs.core/rt-call1"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/with-read-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:da527c61bed1aea15ed4e48be6a6ebb0a0cb111812502fcde23dfc7e5030cd7b 152
-module meta meta.wasm sha256:da3408a55f69ddac255943e482f3d930a18b751c3e67e642bd7d1c448bb65820 685 kind=0
-module fn fn.wasm sha256:68475acd592894f0ff2e44dee30c8c870af1140a6ade86d7bb81f418e667048e 1223 kind=1 arity=67
+module meta meta.wasm sha256:2e1d115b6394056f4041382fa711a1b92caea10d7806b6ea0343ba7607944821 764 kind=0
+module fn fn.wasm sha256:dd4d7609a3c1e48ad167f8762180e6e6f3225b67685eaa962d8052c1d41513d7 1460 kind=1 arity=67
 leaf meta 0 "eve.atom/with-read-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,5 @@ leaf fn 14 "clo-a701a136886ab523"
 leaf fn 15 "clo-277ed93db0391a1f"
 leaf fn 16 "try-runtime"
 inline eve.atom/begin-read!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

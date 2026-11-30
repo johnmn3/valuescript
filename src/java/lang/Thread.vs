@@ -1,14 +1,17 @@
 (ns java.lang.Thread
-  "java.lang.Thread — the JDK surface Clojure programs call, single-threaded as clinj's (UP1 A6a; contract
-   test/up1-conformance/A6-CONTRACT.md): (Thread. f) then .start runs f at once — with no thread bindings, as a new
-   JVM thread sees none — .join returns at once, the current thread is the one \"main\" thread. Thread/sleep is the
-   program-runtime arm prog:Thread/sleep." {:vs/lang true}
+  "java.lang.Thread — the JDK surface Clojure programs call (UP1 A6a; contract test/up1-conformance/A6-CONTRACT.md).
+   Multi-threaded, as every `vs` run is (2026-11-27; before, clinj's model: .start ran f at once on the caller and .join
+   returned at once): .start runs the target on a worker (a core future) with no thread bindings, as a new JVM thread
+   sees none; .join waits for it (or for ms); .isAlive is true from start until the target returns; a target's throw
+   is printed as the JVM's default handler prints it and ends that thread only. The current thread is the one
+   \"main\" thread object. Thread/sleep is the program-runtime arm prog:Thread/sleep." {:vs/lang true}
   (:require [vs.interop :as i]
-            [Thread :as arm]))
+            [Thread :as arm]
+            [java.util.concurrent.FutureTask :as ft]))
 
 (def ids (atom 1))
 
-(def main-thread {:vs-type "java.lang.Thread" :id 1 :name "main" :target nil})
+(def main-thread {:vs-type "java.lang.Thread" :id 1 :name "main" :target nil :run nil})
 
 (defn currentThread [] main-thread)
 
@@ -27,13 +30,14 @@
 (defn interrupted [] false)
 (defn yield [] nil)
 (defn onSpinWait [] nil)
-(defn activeCount [] 1)
+(defn activeCount [] (available-processors))
 (defn getAllStackTraces [] {main-thread []})
 
 (defn new-thread
   [target name]
   (let [id (swap! ids inc)]
-    (i/new-object "java.lang.Thread" {:id id :target target :name (if (nil? name) (str "Thread-" (- id 2)) name)})))
+    (i/new-object "java.lang.Thread" {:id id :target target :name (if (nil? name) (str "Thread-" (- id 2)) name)
+                                      :run (atom nil)})))
 
 (defn run!*
   "Thread.run: the target's run (a Clojure fn is a Runnable)"
@@ -76,6 +80,38 @@
       (do (push-thread-bindings roots)
           (try (thunk) (finally (pop-thread-bindings)))))))
 
+(defn -start!
+  "Thread.start: the target on a worker, with no thread bindings; IllegalThreadStateException for a second start"
+  [t]
+  (let [a (get t :run)]
+    (when (or (nil? a) (not (compare-and-set! a nil :starting)))
+      (i/throw! "java.lang.IllegalThreadStateException" nil))
+    (reset! a (future (-isolated (fn [] (try (run!* t)
+                                             (catch :default e
+                                               (binding [*out* *err*]
+                                                 (println (str "Exception in thread \"" (get t :name) "\" "
+                                                               (ft/-throwable-text e))))))))))
+    nil))
+
+(defn -run-future [t] (let [a (get t :run)] (if (nil? a) nil (let [f (deref a)] (if (future? f) f nil)))))
+
+(defn -join!
+  "Thread.join: waits for the started target to return (ms: at most that long); at once for a thread never started"
+  [t ms]
+  (let [a (get t :run)]
+    (when (and (not (nil? a)) (= (deref a) :starting)) (ft/-wait-until (fn [] (not (= (deref a) :starting))) nil))
+    (when-let [f (-run-future t)]
+      (if (nil? ms) (deref f) (deref f ms nil)))
+    nil))
+
+(defn -alive? [t]
+  (if (= (get t :id) 1)
+    true
+    (let [a (get t :run)]
+      (cond (nil? a) false
+            (= (deref a) :starting) true
+            :else (let [f (-run-future t)] (if (nil? f) false (not (future-done? f))))))))
+
 (i/register-class! "java.lang.Thread"
   {:super "java.lang.Object"
    :interfaces ["java.lang.Runnable"]
@@ -83,16 +119,16 @@
              ([a] (if (string? a) (new-thread nil a) (new-thread a nil)))
              ([a b] (if (string? b) (new-thread a b) (new-thread b nil)))
              ([g target name] (new-thread target name)))
-   :methods {"start"         (fn [this] (-isolated (fn [] (run!* this))))
+   :methods {"start"         (fn [this] (-start! this))
              "run"           (fn [this] (run!* this))
-             "join"          (fn ([this] nil) ([this ms] nil))
+             "join"          (fn ([this] (-join! this nil)) ([this ms] (-join! this ms)))
              "getName"       (fn [this] (get this :name))
              "setName"       (fn [this n] nil)
              "getId"         (fn [this] (get this :id))
              "threadId"      (fn [this] (get this :id))
              "isInterrupted" (fn [this] false)
              "interrupt"     (fn [this] nil)
-             "isAlive"       (fn [this] (= (get this :id) 1))
+             "isAlive"       (fn [this] (-alive? this))
              "isDaemon"      (fn [this] false)
              "setDaemon"     (fn [this on] nil)
              "getPriority"   (fn [this] 5)

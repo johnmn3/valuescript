@@ -1,0 +1,66 @@
+From d016d870e71ac75bd3b85682787719ebe9d5c1f4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 27 Nov 2026 03:36:09 +0000
+Subject: [PATCH 07/11] U1b step 7 (toolchain): vs.toolchain.image hashes a
+ module and its .cwasm as binaries
+
+make!, check and lookup read the module and the image with slurp-bytes and hash them in place (session/sha,
+the commit before): no byte-string copy of an 80 MB image to hash it.
+
+Byte-equality: the three sites are (s/sha (slurp-bytes x)) where they were (s/sha (slurp x)); the sha probe
+covered both forms over 273 files, an 83 MB .cwasm from ~/.cache/vs-session/images among them (its digest
+1437e59fa08530974eb63eafe07b6c5ff4e536a9f8858d11213dfd1d6b554937 by both, = sha256sum's):
+  old 1329fa86f396a198e86876ca0bbf1d13b0bcebe23854fa0805229675ca402ddf
+  new 1329fa86f396a198e86876ca0bbf1d13b0bcebe23854fa0805229675ca402ddf
+No toolchain test requires vs.toolchain.image (its procs need `vs-aot --host`); the probe is its proof.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018km5WuEFEJLfce8ejgR1wK
+---
+ src/vs/toolchain/image.vs | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/src/vs/toolchain/image.vs b/src/vs/toolchain/image.vs
+index d1f131dee2..d6d4f0bb4b 100644
+--- a/src/vs/toolchain/image.vs
++++ b/src/vs/toolchain/image.vs
+@@ -13,7 +13,8 @@
+    \"no func export named\"); the pass is remembered in <image>.ok as the image's stat.
+ 
+    Processes (wasmtime, uname) are spawned through vs.host's proc family: run under a host that serves it
+-   (`vs-aot --host`). VS_IMAGE=0 turns the lookup off; WASMTIME names the wasmtime to use." {:vs/lang true}
++   (`vs-aot --host`). VS_IMAGE=0 turns the lookup off; WASMTIME names the wasmtime to use. A module and an image are
++   read as binaries (`slurp-bytes`) and hashed in place (s/sha, the kernel's digest row)." {:vs/lang true}
+   (:require [clojure.string :as str]
+             [vs.toolchain.session :as s]
+             [vs.host :as host]))
+@@ -94,7 +95,7 @@
+             r (host/proc-run (vec (concat [(wt-name) "compile"] flags [m "-o" tmp])) {:in :null :out :capture :err :capture})]
+         (if (not= (:exit r) 0)
+           (do (when (s/exists? tmp) (wasi/path-unlink-file tmp)) {:error (str (:out r) (:err r))})
+-          (let [k (str "module " sha "\nhost " hk "\nimage " (s/sha (slurp tmp)) "\nflags " (apply str (interpose " " flags)) "\n")
++          (let [k (str "module " sha "\nhost " hk "\nimage " (s/sha (slurp-bytes tmp)) "\nflags " (apply str (interpose " " flags)) "\n")
+                 kt (str out ".key." (now))]
+             (spit kt k)
+             (s/rename! tmp out)
+@@ -118,7 +119,7 @@
+     (cond
+       (nil? k) (str "IMAGE-REFUSED " i ": no key file")
+       (not= (key-field k "host") hk) (str "IMAGE-REFUSED " i ": key names another host")
+-      (not= (key-field k "image") (s/sha (slurp i))) (str "IMAGE-REFUSED " i ": bytes do not hash to the key's image sha (corrupt)")
++      (not= (key-field k "image") (s/sha (slurp-bytes i))) (str "IMAGE-REFUSED " i ": bytes do not hash to the key's image sha (corrupt)")
+       :else
+       (let [r (host/proc-run (vec (concat [(wt-name) "run" "--allow-precompiled"] flags ["--invoke" "__vs_image_check_no_such_export" i]))
+                              {:in :null :out :capture :err :capture})
+@@ -139,7 +140,7 @@
+       (let [memo (s/join c (str "memo/" ms "@" ws))
+             [sha hk] (if (s/exists? memo)
+                        (let [w (s/split-on (first (lines-of (slurp memo))) 32)] [(first w) (second w)])
+-                       [(s/sha (slurp m)) (host-key)])
++                       [(s/sha (slurp-bytes m)) (host-key)])
+             i (when hk (s/join c (str sha "-" hk ".cwasm")))]
+         (cond
+           (or (nil? i) (not (s/exists? i))) {:rc 1}
+-- 
+2.43.0
+

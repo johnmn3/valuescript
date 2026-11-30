@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.Reader/-read-chars
+source src/java/io/Reader.vs
+span sha256:f6258a1c748c154017ba1e5101dda340132fd170dcbf51b7dd77f0c182aa3dc9 130
+order 1000000
+module fn fn.wasm sha256:90cce843c1ad051902b657d8cfa33baef7aca590be089c72f6b1bbc9374b9fc4 493 kind=1 arity=66
+leaf fn 0 "-readChars"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

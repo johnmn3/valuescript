@@ -1,148 +1,46 @@
 (ns vs.net.snapshot
-  "vs.net.snapshot — the atom's root blob (P5, eve's doc/network-atoms/WIRE.md §7): `VSNP` — magic u32 LE 0x56534E50,
-   entry count u32 LE, then per top-level entry [klen u32 LE][key][vlen u32 LE][value], each key and value in the
-   kernel's serial form (vs/src/vs/kernel/wasm/eve.vs serialize_value_write): nil is empty; false / true / an int32 /
-   a float64 / a string-shaped value are [0xEE 0xDB][tag][payload] (tags 1 2 3 4, 5 short string ≤ 255 bytes with a
-   u8 length, 6 long with a u32 LE length; a keyword's bytes carry its ':' lead byte, a symbol's a 0x01 — string.vs);
-   a collection is its 64-byte slot, the ExtCID core (vs.core/rt-slot-text) with
-   the page CID and inner offset zeroed — the \"reference by content\" form (CID 0, VERSION 3 @22, FLAGS active @24,
-   SHA-256 @32) the kernel's eve_slot_resolve reads as not resident, so a reader faults it in by SHA (P8). The slot's
-   widths and offsets are the program runtime's (vs.core/rt-extcid-*), the kernel's one definition.
-   The root key is the SHA-256 hex of the whole blob.
+  "vs.net.snapshot — the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1 L8): eve.net.snapshot's every public name
+   (eve's implementation, eve.net's byte vectors), and the names the old VS namespace (vs.base.net.snapshot, base) offered that eve's do not
+   take. A name both define is eve's here; a caller of the old meaning (a byte string) stays on the base until U1b moves it
+   onto the binary. A program names this namespace."
+  (:refer-clojure :exclude [MAGIC REF-VERSION arr->vec vec->arr trunk-bytes trunk-value ref-slot slot-key slot-version serialize-scalar frame unframe unserialize ref? snapshot entries ref-keys value-of TAG-FALSE TAG-TRUE TAG-INT32 TAG-FLOAT64 TAG-STR-SHORT TAG-STR-LONG SLOT-SIZE masked collection? masked-slot slot-sha serialize-value deserialize-value snapshot-serialize snapshot-deserialize root-key])
+  (:require [eve.net.snapshot :as e]
+            [vs.base.net.snapshot :as b0]))
 
-   Written in-language over vs.net.bytes (byte strings; IMPL-PLAN.md §9 A2): the kernel's serializer is not a program
-   row, and the forms are a dozen lines. A value the kernel refuses to serialize (a char, a long outside int32, a
-   number outside the int32 / float64 kinds) throws here as there (its -2). The lead-byte rule means a string that
-   starts with ':' or 0x01 reads back as a keyword or symbol — the kernel form's own ambiguity (A8)." {:vs/lang true}
-  (:require [vs.net.bytes :as bytes]
-            [vs.net.s3-sign :as s3]))
+;; eve.net.snapshot
+(def MAGIC e/MAGIC)
+(def REF-VERSION e/REF-VERSION)
+(def arr->vec e/arr->vec)
+(def vec->arr e/vec->arr)
+(def trunk-bytes e/trunk-bytes)
+(def trunk-value e/trunk-value)
+(def ref-slot e/ref-slot)
+(def slot-key e/slot-key)
+(def slot-version e/slot-version)
+(def serialize-scalar e/serialize-scalar)
+(def frame e/frame)
+(def unframe e/unframe)
+(def unserialize e/unserialize)
+(def ref? e/ref?)
+(def snapshot e/snapshot)
+(def entries e/entries)
+(def ref-keys e/ref-keys)
+(def value-of e/value-of)
 
-(def MAGIC 0x56534E50)   ;; the bytes 50 4E 53 56, little-endian
-(def TAG-FALSE 1)
-(def TAG-TRUE 2)
-(def TAG-INT32 3)
-(def TAG-FLOAT64 4)
-(def TAG-STR-SHORT 5)
-(def TAG-STR-LONG 6)
-(def SLOT-SIZE (vs.core/rt-extcid-core))
-(def masked (vs.core/rt-extcid-version-off))   ;; the bytes before VERSION are zero on the wire: the page CID and the inner offset
-(def -FLAGS-OFF (vs.core/rt-extcid-flags-off))
-(def -SHA-OFF (vs.core/rt-extcid-sha-off))
-(def -SHA-SIZE (vs.core/rt-extcid-sha-size))
-
-(defn- tagged [tag payload]
-  (bytes/join [(bytes/of-ints [0xEE 0xDB tag]) payload]))
-
-(defn- string-form
-  "payload (a byte string: the value's bytes, lead byte included) as the short or long string form"
-  [payload]
-  (let [n (bytes/len payload)]
-    (if (<= n 255)
-      (tagged TAG-STR-SHORT (bytes/join [(bytes/u8 n) payload]))
-      (tagged TAG-STR-LONG (bytes/join [(bytes/u32le n) payload])))))
-
-(defn collection? [v]
-  (or (map? v) (vector? v) (set? v) (list? v) (seq? v)))
-
-(defn masked-slot
-  "v's 64-byte slot with its page CID and inner offset zeroed: the reference by content"
-  [v]
-  (let [b (bytes/from-b64 (vs.core/rt-slot-text v))]
-    (bytes/join [(bytes/of-ints (repeat masked 0)) (bytes/slice b masked SLOT-SIZE)])))
-
-(defn ref-slot
-  "the 64-byte slot that names a block by its key alone — CID 0, inner offset 0, VERSION 3 @22, FLAGS ACTIVE @24, the
-   key @32 (64 hex digits), the rest zero: the reference by content a snapshot carries, which eve_slot_resolve answers
-   through the kernel's SHA table or as the by-key fault (P8)"
-  [key-hex]
-  (bytes/join [(bytes/of-ints (repeat masked 0)) (bytes/u8 (vs.core/rt-extcid-version))
-               (bytes/of-ints (repeat (- -FLAGS-OFF masked 1) 0)) (bytes/u32le (vs.core/rt-extcid-f-active))
-               (bytes/of-ints (repeat (- -SHA-OFF -FLAGS-OFF 4) 0)) (bytes/unhex key-hex)
-               (bytes/of-ints (repeat (- SLOT-SIZE -SHA-OFF -SHA-SIZE) 0))]))
-
-(defn slot-sha
-  "the SHA-256 hex a slot (a 64-byte string) carries at its SHA offset (32)"
-  [slot]
-  (bytes/hex (bytes/slice slot -SHA-OFF (+ -SHA-OFF -SHA-SIZE))))
-
-(defn serialize-value
-  "the kernel serial form of v, a byte string; throws for a kind the kernel does not serialize"
-  [v]
-  (cond
-    (nil? v) ""
-    (false? v) (tagged TAG-FALSE "")
-    (true? v) (tagged TAG-TRUE "")
-    (collection? v) (masked-slot v)
-    (keyword? v) (string-form (str v))                                     ;; ":name" / ":ns/name" — the lead byte is the ':'
-    (symbol? v) (string-form (bytes/join [(bytes/u8 1) (str v)]))         ;; 0x01 then the name
-    (string? v) (string-form v)
-    ;; the box KIND decides, as the kernel's serializer does (eve.vs: the FLOAT64 / INT32 / LONG CIDs): in a lang
-    ;; namespace integer? answers true for a whole-valued double and float? true for a long outside int32 (measured
-    ;; 2026-10-16: (integer? 1e300), (float? 2147483648)); vs.core/num-float? reads the box
-    (vs.core/num-float? v) (tagged TAG-FLOAT64 (bytes/join [(bytes/u32le (vs.core/rt-litbits-lo v)) (bytes/u32le (vs.core/rt-litbits-hi v))]))
-    (integer? v) (if (and (>= v -2147483648) (<= v 2147483647))
-                   (tagged TAG-INT32 (bytes/u32le v))
-                   (throw (ex-info (str "snapshot: a long outside int32 is not serializable: " v) {:value v})))
-    :else (throw (ex-info (str "snapshot: not serializable: " (pr-str v)) {:value v}))))
-
-(defn- string-value
-  "the value of a string-shaped payload: a keyword for a ':' lead byte, a symbol for 0x01, else the string"
-  [payload]
-  (let [n (bytes/len payload)]
-    (cond (zero? n) ""
-          (= 58 (bytes/at payload 0)) (keyword (bytes/slice payload 1 n))
-          (= 1 (bytes/at payload 0)) (symbol (bytes/slice payload 1 n))
-          :else payload)))
-
-(defn deserialize-value
-  "the value of a serial form (a byte string); a 64-byte slot resolves through vs.core/rt-slot-value — this slab's
-   page, an adopted one, or a fault served by the installed tier"
-  [s]
-  (let [n (bytes/len s)]
-    (cond
-      (zero? n) nil
-      (and (= n SLOT-SIZE) (not (and (= 0xEE (bytes/at s 0)) (= 0xDB (bytes/at s 1)))))
-      (vs.core/rt-slot-value (bytes/to-b64 s))
-      (or (< n 3) (not= 0xEE (bytes/at s 0)) (not= 0xDB (bytes/at s 1)))
-      (throw (ex-info (str "snapshot: not a serial form (" n " bytes)") {:len n}))
-      :else
-      (let [tag (bytes/at s 2)]
-        (cond
-          (= tag TAG-FALSE) false
-          (= tag TAG-TRUE) true
-          (= tag TAG-INT32) (bytes/read-i32le s 3)
-          (= tag TAG-FLOAT64) (vs.core/rt-dbl-bits (bytes/read-i32le s 7) (bytes/read-i32le s 3))
-          (= tag TAG-STR-SHORT) (string-value (bytes/slice s 4 (+ 4 (bytes/at s 3))))
-          (= tag TAG-STR-LONG) (string-value (bytes/slice s 7 (+ 7 (bytes/read-u32le s 3))))
-          :else (throw (ex-info (str "snapshot: unknown tag " tag) {:tag tag})))))))
-
-(defn snapshot-serialize
-  "the VSNP blob of a map m (the atom's value), a byte string"
-  [m]
-  (when (not (map? m))
-    (throw (ex-info (str "snapshot: the atom's value must be a map, not " (pr-str (type m))) {:value m})))
-  (let [entries (reduce (fn [acc [k v]]
-                          (let [kb (serialize-value k) vb (serialize-value v)]
-                            (conj acc (bytes/u32le (bytes/len kb)) kb (bytes/u32le (bytes/len vb)) vb)))
-                        [] m)]
-    (bytes/join (into [(bytes/u32le MAGIC) (bytes/u32le (count m))] entries))))
-
-(defn snapshot-deserialize
-  "the map a VSNP blob names; {} for an empty, short or foreign blob (VSv1's reading)"
-  [b]
-  (if (or (nil? b) (< (bytes/len b) 8) (not= MAGIC (bytes/read-u32le b 0)))
-    {}
-    (let [n (bytes/read-u32le b 4)]
-      (loop [i 0 off 8 m {}]
-        (if (>= i n)
-          m
-          (let [klen (bytes/read-u32le b off)
-                kb (bytes/slice b (+ off 4) (+ off 4 klen))
-                vlen (bytes/read-u32le b (+ off 4 klen))
-                vb (bytes/slice b (+ off 8 klen) (+ off 8 klen vlen))]
-            (recur (inc i) (+ off 8 klen vlen) (assoc m (deserialize-value kb) (deserialize-value vb)))))))))
-
-(defn root-key
-  "the atom's root key: the SHA-256 hex of its blob"
-  [blob]
-  (bytes/hex (vs.core/rt-crypto-sha256 blob)))   ;; the kernel's digest: no slab (§9 A2)
+;; what the old net.snapshot offered (its names that eve's do not take), through vs.base.net.snapshot
+(def TAG-FALSE b0/TAG-FALSE)
+(def TAG-TRUE b0/TAG-TRUE)
+(def TAG-INT32 b0/TAG-INT32)
+(def TAG-FLOAT64 b0/TAG-FLOAT64)
+(def TAG-STR-SHORT b0/TAG-STR-SHORT)
+(def TAG-STR-LONG b0/TAG-STR-LONG)
+(def SLOT-SIZE b0/SLOT-SIZE)
+(def masked b0/masked)
+(def collection? b0/collection?)
+(def masked-slot b0/masked-slot)
+(def slot-sha b0/slot-sha)
+(def serialize-value b0/serialize-value)
+(def deserialize-value b0/deserialize-value)
+(def snapshot-serialize b0/snapshot-serialize)
+(def snapshot-deserialize b0/snapshot-deserialize)
+(def root-key b0/root-key)

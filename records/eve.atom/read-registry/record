@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/read-registry
 source vendor/eve/src/eve/atom.cljc
 span sha256:4b562a57c37a83ed50fb8c8d244b8ceeb87863b44a8cd6d26ebcb2de5b4259ae 47
-module meta meta.wasm sha256:767e01206e6a19ee0e8180f99bca380dd39b556bdfbf90d24193097c775d4b1f 700 kind=0
-module fn fn.wasm sha256:afd53d10c5985e1fedce163cb0b25e82fa53693b03fd7fd19f1f7c2e57338d4e 355 kind=1 arity=65
+module meta meta.wasm sha256:a0a1b0282c683f282ee1ca387895136b110985b8d3a3b5354840178f6901f542 779 kind=0
+module fn fn.wasm sha256:926b83ff9892b1369b2e347de2a914ac9cdca442fe68794ccaa5b276211358b5 453 kind=1 arity=65
 leaf meta 0 "eve.atom/read-registry"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,5 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/plain-deref"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

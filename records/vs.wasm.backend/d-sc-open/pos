@@ -1,26 +1,26 @@
 == fn
 vs-pos 1 relative
-b0+11 2 5 3 8 71
-b0+13 2 5 28 5 37 vs.wasm.backend/lsym
-b0+29 2 6 47 6 57 vs.wasm.backend/cx-mb
-b0+39 2 6 26 6 67
-b0+47 2 6 21 6 115 and
-b0+133 2 6 93 6 103 vs.wasm.backend/cx-mb
-b0+143 2 6 73 6 113
-b0+151 2 6 68 6 114
-b0+232 2 6 21 6 115 and
-b0+316 2 6 17 8 70
-b0+318 2 7 34 7 48
-b0+322 2 7 19 7 81 vs.wasm.backend/dcall-form
-b0+324 2 7 49 7 66
-b0+328 2 7 19 7 81 vs.wasm.backend/dcall-form
-b0+330 2 7 67 7 80
-b0+334 2 7 19 7 81 vs.wasm.backend/dcall-form
-b0+360 2 6 17 8 70
-b0+361 2 8 31 8 53
-b0+367 2 8 19 8 69 vs.wasm.backend/call-fi
-b0+369 2 8 54 8 68
-b0+373 2 8 19 8 69 vs.wasm.backend/call-fi
-b0+389 2 6 17 8 70
-b0+390 2 5 3 8 71
-b0+394 0 0 0 0 0
+b0+15 2 5 28 5 37 vs.wasm.backend/lsym
+b0+31 2 5 3 8 71 vs.compiler-utils/dsl-list3
+b0+33 2 6 47 6 57 vs.wasm.backend/cx-mb
+b0+43 2 6 26 6 67
+b0+51 2 6 21 6 115 and
+b0+137 2 6 93 6 103 vs.wasm.backend/cx-mb
+b0+147 2 6 73 6 113
+b0+155 2 6 68 6 114
+b0+236 2 6 21 6 115 and
+b0+320 2 6 17 8 70
+b0+322 2 7 34 7 48 vs.compiler-utils/dsl-list0
+b0+326 2 7 19 7 81 vs.wasm.backend/dcall-form
+b0+328 2 7 49 7 66
+b0+332 2 7 19 7 81 vs.wasm.backend/dcall-form
+b0+334 2 7 67 7 80
+b0+338 2 7 19 7 81 vs.wasm.backend/dcall-form
+b0+579 2 6 17 8 70
+b0+580 2 8 31 8 53
+b0+586 2 8 19 8 69 vs.wasm.backend/call-fi
+b0+588 2 8 54 8 68 vs.compiler-utils/dsl-list0
+b0+592 2 8 19 8 69 vs.wasm.backend/call-fi
+b0+608 2 6 17 8 70
+b0+609 2 5 3 8 71 vs.compiler-utils/dsl-list3
+b0+621 0 0 0 0 0

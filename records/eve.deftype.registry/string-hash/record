@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/string-hash
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:2770e4203e67eb2dcaca2bbc4bb79635c091f43fe4d856f152b47acea7e688e7 407
-module meta meta.wasm sha256:48c706e4f35e229648054dbae5b34e719d06346d879b0eaaad620e4115a2fc3e 1031 kind=0
-module fn fn.wasm sha256:10154f66e2d3b277991a7c8258da7b7d80415a5ec6b42fd76dfd49f7f5a27443 648 kind=1 arity=65
+module meta meta.wasm sha256:4bfa8776c2e793beb132c9c51973a0e7a3148a79e2e90110255d3b54c9dd53be 1109 kind=0
+module fn fn.wasm sha256:40ca315e15a383f230a2670a59c00bf639429a11b0a8b6a4010da6fe2c3fd5e4 746 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/string-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 5 "eve.hamt-util/fold-hash-int"
 inline eve.codec/encode-key
 inline eve.hamt-util/xxh3-128-bytes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

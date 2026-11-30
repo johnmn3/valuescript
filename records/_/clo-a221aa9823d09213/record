@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a221aa9823d09213
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:d145b4a56823a80c338212cb2c8df105bf8095eda43a3caaf8f57eacf58f53dd 330
+module clo-a221aa9823d09213 clo-a221aa9823d09213.wasm sha256:335c68114aee4ada813b4108b64031016d74582fd576df5a2c7ed2ce37c1ce84 505 kind=1 cid=clo-a221aa9823d09213 capc=0 argc=2 arity=66
+leaf clo-a221aa9823d09213 0 "vs.core/num-mulp"
+leaf clo-a221aa9823d09213 1 "vs.core/num-addp"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

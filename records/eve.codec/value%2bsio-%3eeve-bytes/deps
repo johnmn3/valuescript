@@ -2,6 +2,7 @@ boolean?
 clojure.core/merge
 deref
 eve.codec/encode-sab-pointer
+eve.codec/host-bytes?
 eve.codec/ref->eve-bytes
 eve.codec/shared-guarded
 eve.codec/value->eve-bytes
@@ -11,6 +12,7 @@ eve.deftype-proto.data/-eve-sio
 eve.deftype-proto.data/-root-header-off
 eve.deftype-proto.data/IBackingArray
 eve.deftype-proto.data/IEveRoot
+eve.deftype-proto.serialize/bin?
 eve.deftype-proto.serialize/coll-writers
 eve.deftype-proto.serialize/flat-embed-fn
 eve.deftype-proto.serialize/presented-backing
@@ -24,6 +26,8 @@ eve.encoding/date?
 eve.encoding/host-array?
 eve.encoding/host-char?
 eve.encoding/ratio?
+eve.fast-proto/fast-satisfies?
+eve.fast-proto/fast-satisfies?-impl
 ex-info
 get
 keyword?

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.pool/-shutdown!
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:5e395f027d6ac94b293de58a122353c3ee437c7fc78e67fd2c782f47f4e0dc6a 449
+order 1000000
+module fn fn.wasm sha256:646d7b4bf7186e5b51b28841a71b3ddc1ee70bf11937e412d2e79baae62306ed 522 kind=1 arity=65
+leaf fn 0 "eve.thread.pool/IExecutor--vs-t--shutdown!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

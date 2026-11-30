@@ -3,7 +3,7 @@ name vs.interop/find-method
 source src/vs/interop.vs
 span sha256:584b9e87a4734c1b06cef6f3a06de7a7b1cc5b8d521b643ce75ccddb25118ffe 172
 order 1000000
-module fn fn.wasm sha256:652c248a45fbcabad3aa77f0bff88c49a7d08096e1b916b7770db6472e2ba072 773 kind=1 arity=66
+module fn fn.wasm sha256:95469375f679ab85303a8549ba879295caa6c55bced6ebb0926d0f7becf5b9f9 898 kind=1 arity=66
 leaf fn 0 "#"
 leaf fn 1 "str"
 leaf fn 2 "vs.interop/-methods"
@@ -18,4 +18,4 @@ leaf fn 10 "vs.core/rt-win-q2"
 leaf fn 11 "assoc"
 leaf fn 12 "vs.core/prog-h-state-swap-stmt4"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

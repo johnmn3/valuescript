@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/lazy-bare?
+source src/vs/core.vs
+span sha256:d7658d678e3c15616fa6b8128caaefb598b463757e5035cc2abfce3163ecff49 306
+module fn fn.wasm sha256:c0cee1acd74995acdf037df2502cd61495730c3dc466d7467080252cd2fbaed3 1041 kind=1
+leaf fn 0 "vs.core/rt-lazy?"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/prog--vector?--1"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

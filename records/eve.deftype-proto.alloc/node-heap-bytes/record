@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/node-heap-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:dbfb34214a45426ac8542517830431ddc48a0d8ff9f130838014f529a713a3f0 289
-module meta meta.wasm sha256:523c5d3112b907cc57b4a7e8eeeafb1d922f4d070cc8a9a1e97ab3e3647a5165 1009 kind=0
-module fn fn.wasm sha256:6fed05da1fd7addff81d0602d97957d3d13b30ec7b1c7a9575d694e622c3d81d 1848 kind=1 arity=66
+module meta meta.wasm sha256:603272253557f7739196e7e398cd71ee83d52662384239e75ded1e6a10bb2a50 1087 kind=0
+module fn fn.wasm sha256:4999349d9bb9dcba0f5cf90a4d85fbe4f915e30bc5390d785a7acb9edee796e8 1997 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/node-heap-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 11 "vs.core/rt-ptab-call1"
 leaf fn 12 "vs.core/num-long"
 inline eve.mem/-heap-bytes
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

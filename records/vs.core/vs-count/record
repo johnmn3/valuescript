@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-count
 source src/vs/core.vs
 span sha256:83003206d8451a229116bcb9c25cc7228ed899659fa818952e7dc7c9fc2a3310 1588
-module fn fn.wasm sha256:67468121ff17eb8c66dc83f90a84da2e1da9721e5a9b55bb2b1a0573bc9e5b77 2822 kind=1
+module fn fn.wasm sha256:27c6d05f774ba915974f29df92bcfe7122794d11b53438ddd8ad2b5a8dfe2f45 2870 kind=1
 leaf fn 0 "vs.core/prog-h-tuple?"
 leaf fn 1 "vs.core/rt-seqn"
 leaf fn 2 "values-equal"
@@ -20,4 +20,4 @@ leaf fn 13 "vs.core/line-view?"
 leaf fn 14 "vs.core/line-view-count"
 leaf fn 15 "vs.core/count-nonslab"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

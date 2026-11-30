@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a69b00d403c66553
+source vendor/eve/src/eve/deftype_proto.cljc
+span sha256:0b8f33e9e965aaf70c45b155de5da9c34f3fb8ac7a424daa4fd52c9d5b1efb71 2445
+module clo-a69b00d403c66553 clo-a69b00d403c66553.wasm sha256:ef468e0d9bf0820963ef6b45ab1e47173306149c1cb43e068ff358bc898bab5e 541 kind=1 cid=clo-a69b00d403c66553 capc=2 argc=1 arity=67
+leaf clo-a69b00d403c66553 0 "eve.deftype-proto/jvm-rewrite-set!-forms"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

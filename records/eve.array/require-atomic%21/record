@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/require-atomic!
 source vendor/eve/src/eve/array.cljc
 span sha256:85d7025a8fc17096f931767e341c6d2021291316a6016248b1e864c3571266ab 207
-module meta meta.wasm sha256:89ea51aaab732391a32c2a4e1fa46ba15ed49b97be4862031e9d7e125c85edfa 726 kind=0
-module fn fn.wasm sha256:825a0d95f2fc770ec1a55f486c620ef524444f2747518eec6c00e7e2f7991232 988 kind=1 arity=66
+module meta meta.wasm sha256:7f6433d343eaac303858ea87915de5052122f47242fcf14eebbe20c0cef23c5e 804 kind=0
+module fn fn.wasm sha256:66f0c1e3db47f80233155bac35bcffb1f48f1f3bdab21c75340aae4e959c05d6 1113 kind=1 arity=66
 leaf meta 0 "eve.array/require-atomic!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ inline eve.array/-subtype
 inline eve.array/subtype->atomic?
 inline eve.encoding/illegal-argument
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

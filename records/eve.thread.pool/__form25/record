@@ -1,0 +1,27 @@
+vs-record 1
+name eve.thread.pool/__form25
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:c10f07543a5151b2ba4f95adf58651d11f4b7db6a5563bd6fa88da162d31d531 87
+module meta meta.wasm sha256:8403dcff88662418acd6b1849c26f18d33c57df6303196d4d437f2248c9bba6c 577 kind=0
+module meta.1 meta.1.wasm sha256:8204a7610718626b0009a247e92594d2b4bf6321e75bb0aa322766c19730c6e6 886 kind=0
+leaf meta 0 "eve.thread.pool/IPoolDescriptor"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.thread.pool/Pool"
+leaf meta 3 "vs.core/prog-h-type-key"
+leaf meta 4 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "eve.thread.pool/Pool"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "vs.core/prog-h-type-key"
+leaf meta.1 3 "identity"
+leaf meta.1 4 "clo-190d04744425aeb3"
+leaf meta.1 5 "vs.core/rt-win-open"
+leaf meta.1 6 "vs.core/rt-win-q1"
+leaf meta.1 7 "vs.core/rt-win-q2"
+leaf meta.1 8 "eve.thread.pool/IPoolDescriptor"
+leaf meta.1 9 "clo-dbd15d7a6f8ff789"
+leaf meta.1 10 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 11 "-pool-descriptor"
+leaf meta.1 12 "vs.core/prog-h-ptab-put!"
+inline eve.thread.pool/local-pool-descriptor
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

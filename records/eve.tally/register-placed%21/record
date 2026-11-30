@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/register-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:7862d9109b10ec0d722a91a75b891dff908bd0056a9dc341f43df645a23a6166 1183
-module meta meta.wasm sha256:2a00a08d219335e0b65f918249c9c83106a7c83e602b11f5a77110de273de82b 1586 kind=0
-module fn fn.wasm sha256:1784e7972379586bf8fb1ba240da990bd3fb3c9c830f99389b74661f02b2beb4 3650 kind=1 arity=68
+module meta meta.wasm sha256:47fefe00fd4fa3a33f46a2f7406cdcfbef960d44bc2660e7092994cb656a7d93 1664 kind=0
+module fn fn.wasm sha256:3e8b5b339e856774b3554e1411caeb186be5ead0195f1f9bab530ca0cf3c3402 3955 kind=1 arity=68
 leaf meta 0 "eve.tally/register-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,5 +75,5 @@ leaf fn 48 "eve.tally/placed-registrations"
 leaf fn 49 "clo-f71affa6c6a6e7c2"
 leaf fn 50 "vs.core/prog-h-state-swap-stmt2"
 inline eve.deftype-proto.alloc/domain-root
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

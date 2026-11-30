@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-wit-parse
 source src/vs/analyzer.vs
 span sha256:2c083fdb4f8809db08a987d4f8a80731aae03da20bc0d0e3c66fa90cddf7967b 1358
-module fn fn.wasm sha256:09bf5bf3ccd0ae8f6b8bbaf57eca1c800a5ce8536b38eaf0f6bad4b3a5cf3f95 7445 kind=1
+module fn fn.wasm sha256:c77186cc51709e6716360389eeed3e87a1ac10e81cbb74514d35dfb6c6bc51f8 7482 kind=1
 leaf fn 0 "<wit>"
 leaf fn 1 "vs.analyzer/vs-wit-tokenize"
 leaf fn 2 "js-nth"
@@ -41,4 +41,4 @@ inline vs.analyzer/wit-parse-result
 inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-text
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

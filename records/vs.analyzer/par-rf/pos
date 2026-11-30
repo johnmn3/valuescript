@@ -1,0 +1,63 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 12 2 25 vs.analyzer/par-t
+b0+33 2 2 3 12 44
+b0+35 2 2 29 2 42 vs.analyzer/par-t
+b0+57 2 2 3 12 44
+b0+59 2 2 46 2 59 vs.analyzer/par-t
+b0+81 2 2 3 12 44
+b0+83 2 2 63 2 76 vs.analyzer/par-t
+b0+105 2 2 3 12 44
+b0+107 2 2 80 2 93 vs.analyzer/par-t
+b0+129 2 2 3 12 44
+b0+131 2 2 97 2 110 vs.analyzer/par-t
+b0+153 2 2 3 12 44
+b0+155 2 3 13 3 25 vs.analyzer/par-s
+b0+165 2 3 5 12 43 vs.analyzer/par-l3
+b0+167 2 3 39 3 60
+b0+175 2 3 26 3 61
+b0+179 2 3 5 12 43 vs.analyzer/par-l3
+b0+181 2 4 21 4 34 vs.analyzer/par-s
+b0+191 2 4 13 12 42 vs.analyzer/par-l3
+b0+193 2 4 48 4 94
+b0+195 2 4 74 4 89 vs.analyzer/par-c
+b0+203 2 4 66 4 93 vs.analyzer/par-l2
+b0+217 2 4 48 4 94
+b0+221 2 4 35 4 95
+b0+225 2 4 13 12 42 vs.analyzer/par-l3
+b0+227 2 5 29 5 43 vs.analyzer/par-s
+b0+237 2 5 21 12 41 vs.analyzer/par-l3
+b0+239 2 5 57 5 83
+b0+253 2 5 44 5 84
+b0+257 2 5 21 12 41 vs.analyzer/par-l3
+b0+259 2 6 37 6 49 vs.analyzer/par-s
+b0+269 2 6 29 12 40 vs.analyzer/par-l4
+b0+271 2 6 58 6 69 vs.analyzer/par-s
+b0+281 2 6 50 6 76 vs.analyzer/par-l3
+b0+297 2 6 29 12 40 vs.analyzer/par-l4
+b0+299 2 7 45 7 58 vs.analyzer/par-s
+b0+309 2 7 37 11 108 vs.analyzer/par-l3
+b0+311 2 8 58 8 120
+b0+313 2 8 98 8 111 vs.analyzer/par-c
+b0+321 2 8 90 8 118 vs.analyzer/par-l3
+b0+337 2 8 76 8 119 vs.analyzer/par-l3
+b0+353 2 8 58 8 120
+b0+357 2 8 45 8 121
+b0+361 2 7 37 11 108 vs.analyzer/par-l3
+b0+363 2 9 53 9 65 vs.analyzer/par-s
+b0+373 2 9 45 11 107 vs.analyzer/par-l4
+b0+375 2 9 74 9 92 vs.analyzer/par-c
+b0+383 2 9 66 9 96 vs.analyzer/par-l2
+b0+397 2 9 45 11 107 vs.analyzer/par-l4
+b0+399 2 11 61 11 76 vs.analyzer/par-s
+b0+409 2 11 53 11 106 vs.analyzer/par-l3
+b0+411 2 11 85 11 98 vs.analyzer/par-s
+b0+421 2 11 77 11 102 vs.analyzer/par-l2
+b0+435 2 11 53 11 106 vs.analyzer/par-l3
+b0+451 2 9 45 11 107 vs.analyzer/par-l4
+b0+469 2 7 37 11 108 vs.analyzer/par-l3
+b0+485 2 6 29 12 40 vs.analyzer/par-l4
+b0+503 2 5 21 12 41 vs.analyzer/par-l3
+b0+519 2 4 13 12 42 vs.analyzer/par-l3
+b0+535 2 3 5 12 43 vs.analyzer/par-l3
+b0+551 0 0 0 0 0

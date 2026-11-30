@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
-341 2 1 44 1 71 vs.core/prog-h-hof-some
-784 2 -23 14 -23 32
-873 2 1 44 1 71 vs.core/prog-h-hof-some
-1177 2 1 32 1 72
-1264 2 1 28 1 84
-1276 0 0 0 0 0
+b0+11 2 1 44 1 71 vs.core/prog-h-hof-some
+b0+835 2 1 32 1 72
+b0+919 2 1 28 1 84
+b0+931 0 0 0 0 0

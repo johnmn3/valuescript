@@ -10,5 +10,6 @@ vs.analyzer/defn-meta-form
 vs.analyzer/make-list
 vs.analyzer/mx-list-from
 vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
 vs.macros/defn-core
 vs.reader-host/sym

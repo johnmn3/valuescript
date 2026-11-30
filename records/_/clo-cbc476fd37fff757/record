@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cbc476fd37fff757
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:90320fd0b0354381a4bb83adb3f2475caed4e91aa6a6a066e1bf5747956b1c37 401
+module clo-cbc476fd37fff757 clo-cbc476fd37fff757.wasm sha256:15e518ccffd4b16d5a31cae76f2745abd6366437a6f3a013a31dfee6c6bc5f2d 544 kind=1 cid=clo-cbc476fd37fff757 capc=0 argc=0 arity=64
+leaf clo-cbc476fd37fff757 0 "clo-960d1a7559a744a8"
+leaf clo-cbc476fd37fff757 1 "delay*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

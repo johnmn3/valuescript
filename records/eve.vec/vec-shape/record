@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/vec-shape
 source vendor/eve/src/eve/vec.cljc
 span sha256:6db8d24425e420d9eb89aed6201ec431d6ee82a8fcade1c57f99930dc10384aa 495
-module meta meta.wasm sha256:529f6f75523fd21d3800e6d6fddf5ad27ca62e02b9e9debe63da4cc68a8e3efe 867 kind=0
-module fn fn.wasm sha256:9fb4d44d54757882663183af81e77c124742b2a4bdb30676daf1e317f8b37bf1 14411 kind=1 arity=66
+module meta meta.wasm sha256:3813dced9d3cd64c13c539f7faa9d554bf5ab9ced3a90e0f50c0b991724d14d5 945 kind=0
+module fn fn.wasm sha256:6627f59825191dc90f40328dd66ce21814d9a22a91c22f331248a710b2e06aaa 14536 kind=1 arity=66
 leaf meta 0 "eve.vec/vec-shape"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 18 "eve.vec/SHIFT_STEP"
 inline eve.slab-io/read-i32
 inline eve.vec/tail-offset-calc
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

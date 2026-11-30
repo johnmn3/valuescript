@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-foreign-safe-name
 source src/vs/analyzer.vs
 span sha256:a2a03a5633e86a47d571c3244ce10e139e543a204a7c34f126976f75fb465180 467
-module fn fn.wasm sha256:faf8c6b2cc2b48d75fc24fc6dbf07611749bfc5321a3e7b44604bc54e53afda5 2380 kind=1
+module fn fn.wasm sha256:4e6f2551c9f446f0c265fdad79141d698053238ba7fbcceff823d2faa97c6039 2404 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 ""
 leaf fn 2 "vs.reader/cursor-peek-byte"
@@ -14,4 +14,4 @@ leaf fn 7 "_"
 leaf fn 8 "str"
 inline vs.analyzer/wm-cursor
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

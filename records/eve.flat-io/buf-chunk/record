@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat-io/buf-chunk
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:bdbd4dc34203b3af39f937b4df063793a68d933e4f86c392b13d9cbf397f5202 188
-module meta meta.wasm sha256:f65f39909dabd51590e243467ab33322b1d62f1ceda0083c4c637309d18df20b 770 kind=0
-module fn fn.wasm sha256:b65148e3b4e3a36f9f6ec40c96ad683fae6830cbbcaea825695a33263bbf8363 394 kind=1 arity=66
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:5f4c07608d16d5a96360dfd6655323952c73a75dd20864c247e27a9e5652d701 192
+module meta meta.wasm sha256:76a6fcda8a651ef73259dec750015652374aded9ce32ea53a6b3f2d4aa56cf10 862 kind=0
+module fn fn.wasm sha256:a80003d9694d31e7092459dff72f351e179013371d232aab345ac6d2f76d936a 2314 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01buf-chunk"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "The chunk of the writer's first n bytes: a copy of exactly n."
+leaf meta 9 "The chunk of the writer's first n bytes: a binary of exactly those n bytes."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01w"
 leaf meta 12 "\x01n"
@@ -21,9 +21,20 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "wRaw"
-leaf fn 1 "vs.interop/invoke"
-leaf fn 2 "eve.flat-io/ba-copy-of"
-inline eve.flat-io/buf-raw
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 0 "\x02:b"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "byte-array"
+leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-double"
+leaf fn 8 "aget"
+leaf fn 9 "aset"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "vs.core/rt-drop-own"
+leaf fn 12 "binary"
+leaf fn 13 "vs.core/num-lt"
+inline eve.encoding/arraycopy
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

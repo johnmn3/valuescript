@@ -1,33 +1,33 @@
 vs-record 1
 name vs.analyzer/cljs-set-form
 source src/vs/analyzer.vs
-span sha256:967dc1e7d73353c862bd3afc09e6e110a34e01fd16c94cc8dafa3d45960daa05 2380
-module fn fn.wasm sha256:1c579717fd7df52d0b13b95a2d1bd1d62afe979aa768778a769bcfb51c69e52f 9226 kind=1
+span sha256:dd033eed6f46f9fb76f005685bccbac1be1c6f464bd7ca20b9a036f03f881dfa 2920
+module fn fn.wasm sha256:c7e99aa3648cc6a117829b32724007b220d0f2b5607625aa065d85bcaf60baa5 10136 kind=1
 leaf fn 0 "js-nth"
-leaf fn 1 "vs.analyzer/cljs-cell-local"
-leaf fn 2 "cell-set!"
-leaf fn 3 "vs.cljs"
-leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "--vs-cell"
-leaf fn 6 "str"
-leaf fn 7 "vs.analyzer/reader-symbol"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/make-list"
-leaf fn 11 "js"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.analyzer-scope/sc-lookup"
-leaf fn 14 "vs.analyzer-scope/bind-scope"
-leaf fn 15 "local"
-leaf fn 16 "set-var!"
-leaf fn 17 "vs.analyzer/cljs-var-name"
-leaf fn 18 ".-"
-leaf fn 19 "set-prop!"
-leaf fn 20 "substring-from"
-leaf fn 21 "form-count"
-leaf fn 22 "greater-than"
-leaf fn 23 ".."
-leaf fn 24 "-"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "-"
+leaf fn 4 "greater-than"
+leaf fn 5 "set-prop!"
+leaf fn 6 "vs.cljs"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "substring-from"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "vs.analyzer/cljs-cell-local"
+leaf fn 13 "cell-set!"
+leaf fn 14 "--vs-cell"
+leaf fn 15 "str"
+leaf fn 16 "vs.analyzer/reader-symbol"
+leaf fn 17 "js"
+leaf fn 18 "vs.analyzer-scope/sc-lookup"
+leaf fn 19 "vs.analyzer-scope/bind-scope"
+leaf fn 20 "local"
+leaf fn 21 "set-var!"
+leaf fn 22 "vs.analyzer/cljs-var-name"
+leaf fn 23 ".-"
+leaf fn 24 ".."
 leaf fn 25 "aget"
 leaf fn 26 "js-aset"
 leaf fn 27 "subs"
@@ -45,4 +45,4 @@ inline vs.analyzer/cljs-path-form
 inline vs.analyzer/cljs-sym
 inline vs.analyzer/scope-local
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

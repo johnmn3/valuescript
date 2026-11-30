@@ -1,0 +1,10 @@
+vs-record 1
+name clo-2dcb5499d10e13df
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-2dcb5499d10e13df clo-2dcb5499d10e13df.wasm sha256:c349d75a7d319b2163a4e11b8fabd06c06588ebba81b4c7b84575ddba5b49de0 554 kind=1 cid=clo-2dcb5499d10e13df capc=0 argc=2 arity=66
+leaf clo-2dcb5499d10e13df 0 "eve.flat.chunk/IMapSource--vs-t--dissoc-entry"
+leaf clo-2dcb5499d10e13df 1 "lookup-value"
+leaf clo-2dcb5499d10e13df 2 "vs.core/rt-ptab-call2"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

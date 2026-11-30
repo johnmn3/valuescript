@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread.descriptor/__form0
+source vendor/eve/src/eve/thread/descriptor.cljc
+span sha256:946d97c0ceef22e4de0cc4931f3316effcd49306cb9b316bb82497c748b9202a 1833
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:5825a2f904889630f3ac290015747c292892045984d61c1dd9024a780d5e61ce 473 kind=0
+leaf meta.1 0 "eve.thread.descriptor"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

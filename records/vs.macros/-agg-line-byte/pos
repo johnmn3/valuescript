@@ -4,17 +4,5 @@ b0+19 2 2 11 2 43
 b0+27 2 2 3 2 73 vs.macros/-list2
 b0+29 2 2 52 2 62 vs.macros/-sym
 b0+39 2 2 44 2 72 vs.macros/-list3
-b0+87 2 -29 85 -29 109 vs.macros/-list3
-b0+94 2 2 44 2 72 vs.macros/-list3
-b0+285 2 -36 72 -36 85 vs.macros/-sym
-b0+287 2 -24 65 -24 77
-b0+289 2 -36 72 -36 85 vs.macros/-sym
-b0+428 2 2 44 2 72 vs.macros/-list3
-b0+436 2 2 3 2 73 vs.macros/-list2
-b0+492 2 -28 113 -28 123 vs.macros/-sym
-b0+517 2 2 3 2 73 vs.macros/-list2
-b0+684 2 -29 65 -27 79 vs.macros/-list4
-b0+696 2 2 3 2 73 vs.macros/-list2
-b0+725 2 -19 3 -17 10
-b0+780 2 2 3 2 73 vs.macros/-list2
-b0+827 0 0 0 0 0
+b0+460 2 2 3 2 73 vs.macros/-list2
+b0+875 0 0 0 0 0

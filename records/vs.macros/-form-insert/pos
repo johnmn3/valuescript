@@ -1,17 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+19 2 -22 7 -14 80
+b0+19 2 2 62 2 102
 b0+23 2 2 45 2 111 vs.macros/-acc-onto-range
-b0+25 2 -28 7 -28 76 and
-b0+69 2 -106 43 -106 64 vs.macros/-val-eq
-b0+77 2 -28 7 -28 76 and
-b0+190 2 2 34 2 114 vs.macros/-acc-push
-b0+200 2 2 17 3 70 vs.macros/-acc-onto-range
-b0+202 2 3 40 3 69
-b0+208 2 2 17 3 70 vs.macros/-acc-onto-range
-b0+214 2 -106 43 -106 64 vs.macros/-val-eq
+b0+214 2 2 34 2 114 vs.macros/-acc-push
 b0+224 2 2 17 3 70 vs.macros/-acc-onto-range
-b0+404 2 2 3 3 71 vs.macros/-make-vector
-b0+596 2 -26 9 -26 76 and
-b0+769 2 2 3 3 71 vs.macros/-make-vector
-b0+777 0 0 0 0 0
+b0+226 2 3 40 3 69
+b0+232 2 2 17 3 70 vs.macros/-acc-onto-range
+b0+465 2 2 3 3 71 vs.macros/-make-vector
+b0+862 0 0 0 0 0

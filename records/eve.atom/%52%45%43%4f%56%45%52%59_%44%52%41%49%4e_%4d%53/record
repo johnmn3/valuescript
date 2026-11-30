@@ -1,0 +1,24 @@
+vs-record 1
+name eve.atom/RECOVERY_DRAIN_MS
+source vendor/eve/src/eve/atom.cljc
+span sha256:9780dfc4bc45eb1d8c27d0587b02f86189207dfd705278deaa48e99456481e00 347
+module value value.wasm sha256:a00ca72e117a73e0a5f1373dbabf1faa53ee1d846647072a81a00b31d885fe60 465 kind=2
+module meta meta.wasm sha256:131117da87ccaa7db450b9453350565354e9ad56c4233cfb7329c62d66c07991 1036 kind=0
+leaf value 0 "eve.atom/RECOVERY_DRAIN_MS"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/RECOVERY_DRAIN_MS"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01RECOVERY_DRAIN_MS"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "How long a recoverer waits, holding the domain, for writes already in flight to finish before it judges the\x0a   domain's liveness: a write in flight finishes in microseconds; a count still set after this is a live writer\x0a   (its slot is live) or one a killed process leaked (H5), which recovery repairs."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

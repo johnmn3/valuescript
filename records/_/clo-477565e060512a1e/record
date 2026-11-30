@@ -1,0 +1,12 @@
+vs-record 1
+name clo-477565e060512a1e
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-477565e060512a1e clo-477565e060512a1e.wasm sha256:3e545d57a5a902129042f8697afc605691e855c68f45765eb4046f37396cf688 589 kind=1 cid=clo-477565e060512a1e capc=0 argc=1 arity=65
+leaf clo-477565e060512a1e 0 "\x02:sio__"
+leaf clo-477565e060512a1e 1 "vs.core/prog-h-raw-get"
+leaf clo-477565e060512a1e 2 "\x02:offset__"
+leaf clo-477565e060512a1e 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-477565e060512a1e 4 "vs.core/num-int"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

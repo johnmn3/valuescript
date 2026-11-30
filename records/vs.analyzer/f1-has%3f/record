@@ -1,19 +1,23 @@
 vs-record 1
 name vs.analyzer/f1-has?
 source src/vs/analyzer.vs
-span sha256:8a0567d36d81724b7d7c517e02e0811bad34b4fe6534d364f9cc1c180f5db0fe 829
-module fn fn.wasm sha256:84d06ea6e64d32095f88486f3c9d2b4d64d4fce93457929bfb6a229e42f83a9d 2965 kind=1
+span sha256:d5b9daf5b963769cc0cfcc242ef34f52798bd2ee0fa12ec31b205d4542c0f5f5 1221
+module fn fn.wasm sha256:5d1b6e53fabdce7cb2d5eea2f1a43b7ff2898e14e476c3fdc965b951a5905f7a 3992 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "->>"
 leaf fn 3 "values-equal"
-leaf fn 4 "greater-than"
-leaf fn 5 "vs.analyzer/f1-thread-last-expand"
-leaf fn 6 "vs.analyzer/f1-has?"
-leaf fn 7 "reduce"
-leaf fn 8 "transduce"
-leaf fn 9 "into"
-leaf fn 10 "vs.analyzer/auto-walk-skip-head?"
-leaf fn 11 "comment"
+leaf fn 4 "x>>"
+leaf fn 5 "greater-than"
+leaf fn 6 "vs.analyzer/f1-thread-last-expand"
+leaf fn 7 "vs.analyzer/f1-has?"
+leaf fn 8 "reduce"
+leaf fn 9 "transduce"
+leaf fn 10 "into"
+leaf fn 11 "some"
+leaf fn 12 "count"
+leaf fn 13 "first"
+leaf fn 14 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 15 "comment"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

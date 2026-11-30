@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/region-load-i64
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:37e5e2ecb0a8d57e006b734b799cacdcd0fd84d185270b09c6df9d5ec83d9556 161
-module meta meta.wasm sha256:166bbdaa7acfde12737aa16c5e79828cf7065c6989b8a4f01b85a9c75bd44ac4 668 kind=0
-module fn fn.wasm sha256:9da34377607400596fba5c0f1f74d79120162e4548e105c07af8ecf769ae5f97 1246 kind=1 arity=66
+module meta meta.wasm sha256:b8e34d0c7b28001a2f644bf92eada287bdb8b3452f202a5d4c43f8cf3a9593a9 747 kind=0
+module fn fn.wasm sha256:9de0cd6abcf56d56a1d27b5ec3432ca7874621b255cafcd92823823c6bfe3da2 1371 kind=1 arity=66
 leaf meta 0 "eve.slab-io/region-load-i64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 4 "mmap/i64"
 leaf fn 5 "eve.mem/-load-i64"
 leaf fn 6 "vs.core/num-bnot"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

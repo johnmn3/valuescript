@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/modinv-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a6547f01f2e140243a4837ddc388efa040ed4fd8b381c844ff678dbdb5d27542 471
-module meta meta.wasm sha256:a30e41a45d82375da15ffcdf395c9ea21cffbdb56f670962ae568087b96c8e75 795 kind=0
-module fn fn.wasm sha256:2c7c6d0e73b9875f76f08dcfb48f20fba8e7e080da019ccc542f229bdf677acb 6503 kind=1 arity=66
+module meta meta.wasm sha256:758d3468b00b4682331a4775d50ac1ab876600b1911ebe6714b76feb9f3cb287 873 kind=0
+module fn fn.wasm sha256:f2a6a64a542709705e9fc2a64e655e03e0cffff799cdf0b3d779e31095529ac9 6731 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/modinv-limbs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,4 +63,4 @@ inline eve.net.bignum/mul
 inline eve.net.bignum/odd?*
 inline eve.net.bignum/sub
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

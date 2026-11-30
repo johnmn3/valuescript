@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-agent-run
 source src/vs/core.vs
 span sha256:f4f7236250884983cfcea996e340e0e3ccf8fa982b3c0c6aa85ddedc0e659be9 727
-module fn fn.wasm sha256:5f3f48a250d3ccc4f95f87346f30fb24952b389f290ac07f7f11d6f2f2ebb677 1454 kind=1
-module clo-61b6b1ea0e245446 clo-61b6b1ea0e245446.wasm sha256:9d6de60994798f606487c927680d1c85771f6f9b0ae8d332d9448802a9c85896 1246 kind=1 cid=clo-61b6b1ea0e245446 capc=4 argc=0
+module fn fn.wasm sha256:28568d15d9c76eb552f301aa53f68ede57ecc513b45dce9c7a4ff172d3006e56 1450 kind=1
+module clo-61b6b1ea0e245446 clo-61b6b1ea0e245446.wasm sha256:d0d97f1ba788cf43d725c322e71eedddde75ec145ba158eefc99e2dd65e21038 1248 kind=1 cid=clo-61b6b1ea0e245446 capc=4 argc=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 " vs-agent-held"
 leaf fn 2 "vs.core/rt-var-find"
@@ -53,4 +53,4 @@ inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-ref-validate
 inline vs.core/prog-h-state-notify
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

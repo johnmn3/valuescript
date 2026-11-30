@@ -2,29 +2,33 @@ vs-record 1
 name vs.wasm.backend/d-raw-idx
 source src/vs/wasm/backend.vs
 span sha256:1bc99a9aaf2e92ae7cb1bf7ef63769efcf1ce4c3de09b2f8e09457609c4beee3 452
-module fn fn.wasm sha256:40a3ec3406d73cdd57af8d95cec9d8f5d0c9ff2169967a056df054b4d05ca670 2169 kind=1
+module fn fn.wasm sha256:ac995dc69c528099c79b513033861da56213744de5258e55b7bfb1105f8f0a0d 2306 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "greater-or-equal"
-leaf fn 2 "less-than"
-leaf fn 3 "\x01wasm\x00bit-xor"
-leaf fn 4 "vs.compiler-utils/dsl-list3"
-leaf fn 5 "l"
-leaf fn 6 "str"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "\x01wasm\x00i32-trunc-sat-f64-s"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf fn 10 "\x01wasm\x00if"
-leaf fn 11 "\x02:-"
-leaf fn 12 "\x02:i32"
-leaf fn 13 "\x01wasm\x00<u"
-leaf fn 14 "\x01wasm\x00i32-load"
-leaf fn 15 "\x02:offset"
-leaf fn 16 "vs.compiler-utils/dsl-list4"
-leaf fn 17 "vs.compiler-utils/dsl-list6"
-leaf fn 18 "\x01wasm\x00i32-wrap-i64"
-leaf fn 19 "vs.wasm.backend/d-emit-rung"
+leaf fn 1 "value"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "\x01wasm\x00bit-xor"
+leaf fn 6 "vs.core/rt-flist3"
+leaf fn 7 "l"
+leaf fn 8 "str"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "\x01wasm\x00i32-trunc-sat-f64-s"
+leaf fn 11 "vs.core/rt-flist2"
+leaf fn 12 "\x01wasm\x00<u"
+leaf fn 13 "\x01wasm\x00i32-load"
+leaf fn 14 "\x02:offset"
+leaf fn 15 "vs.core/rt-flist4"
+leaf fn 16 "\x01wasm\x00if"
+leaf fn 17 "\x02:-"
+leaf fn 18 "\x02:i32"
+leaf fn 19 "vs.core/rt-flist6"
+leaf fn 20 "\x01wasm\x00i32-wrap-i64"
+leaf fn 21 "vs.wasm.backend/d-emit-rung"
+inline vs.compiler-utils/dsl-list2
+inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/d-aidx
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

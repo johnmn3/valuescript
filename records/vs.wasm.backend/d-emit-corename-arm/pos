@@ -8,9 +8,9 @@ b0+197 2 4 24 4 97
 b0+199 2 4 77 4 89
 b0+233 2 4 24 4 97
 b0+284 2 4 12 5 73 vs.wasm.backend/call-fi
-b0+286 2 5 46 5 66
-b0+322 2 5 27 5 71 vs.wasm.backend/d-host-operand
-b0+338 2 5 13 5 72
-b0+342 2 4 12 5 73 vs.wasm.backend/call-fi
-b0+358 2 4 3 5 84
-b0+368 0 0 0 0 0
+b0+286 2 5 46 5 66 vs.jit-wasm/call-arg
+b0+331 2 5 27 5 71 vs.wasm.backend/d-host-operand
+b0+347 2 5 13 5 72 vs.compiler-utils/dsl-list1
+b0+355 2 4 12 5 73 vs.wasm.backend/call-fi
+b0+371 2 4 3 5 84 vs.compiler-utils/pair
+b0+389 0 0 0 0 0

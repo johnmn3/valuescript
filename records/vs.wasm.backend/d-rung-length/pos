@@ -1,29 +1,26 @@
 == fn
 vs-pos 1 relative
-b0+11 2 5 37 5 47 vs.wasm.backend/cx-mb
-b0+21 2 5 17 5 48
-b0+25 2 5 11 5 49 vs.wasm.backend/lsym
-b0+43 2 5 3 13 36
-b0+45 2 6 14 6 30
-b0+51 2 5 3 13 36
-b0+53 2 7 9 7 19
-b0+87 2 7 5 13 35
-b0+89 2 8 7 8 52 vs.wasm.backend/gap!
-b0+189 2 -27 62 -27 140
-b0+504 2 8 7 8 52 vs.wasm.backend/gap!
-b0+541 2 7 5 13 35
-b0+542 2 9 7 13 34
-b0+544 2 10 21 12 67
-b0+548 2 11 78 11 133
-b0+550 2 11 98 11 118
-b0+586 2 11 78 11 133
-b0+598 2 11 64 11 134
-b0+602 2 11 50 11 135
-b0+606 2 11 35 12 66 vs.wasm.backend/dcall-form
-b0+608 2 12 52 12 65
-b0+612 2 11 35 12 66 vs.wasm.backend/dcall-form
-b0+638 2 10 21 12 67
-b0+642 2 13 21 13 33
-b0+648 2 9 7 13 34
-b0+652 2 7 5 13 35
-b0+653 0 0 0 0 0
+b0+15 2 5 37 5 47 vs.wasm.backend/cx-mb
+b0+25 2 5 17 5 48
+b0+29 2 5 11 5 49 vs.wasm.backend/lsym
+b0+47 2 5 3 13 36
+b0+49 2 6 14 6 30
+b0+55 2 5 3 13 36
+b0+57 2 7 9 7 19
+b0+91 2 7 5 13 35
+b0+93 2 8 7 8 52 vs.wasm.backend/gap!
+b0+545 2 7 5 13 35
+b0+546 2 11 78 11 133
+b0+548 2 11 98 11 118 vs.jit-wasm/call-arg
+b0+593 2 11 78 11 133
+b0+605 2 11 64 11 134 vs.compiler-utils/pair-form
+b0+617 2 11 50 11 135 vs.compiler-utils/dsl-list1
+b0+625 2 11 35 12 66 vs.wasm.backend/dcall-form
+b0+627 2 12 52 12 65
+b0+631 2 11 35 12 66 vs.wasm.backend/dcall-form
+b0+872 2 10 21 12 67 vs.compiler-utils/dsl-list3
+b0+884 2 9 7 13 34 vs.compiler-utils/dsl-list3
+b0+886 2 13 21 13 33
+b0+892 2 9 7 13 34 vs.compiler-utils/dsl-list3
+b0+904 2 7 5 13 35
+b0+905 0 0 0 0 0

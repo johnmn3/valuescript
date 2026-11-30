@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/rotl32
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:bcde839dac367e8f6c919982be76fa099d587819b743694caf37691c1fc6d352 82
-module meta meta.wasm sha256:483826ca8fa58327ab7e1604c7c6a29c8bb17b6c8481f7f71de3c596cbac2f52 713 kind=0
-module fn fn.wasm sha256:b78b88825217a927d889f420952aae43a9c0f5d132f8b50ccceaeb5147ce3f6b 884 kind=1 arity=66
+module meta meta.wasm sha256:451e937f56075b3d5ef42d3d6300e96241953f190d860191dd75327569fbba6c 791 kind=0
+module fn fn.wasm sha256:c73a485d636acd89848340a82c9c78e23ed9b1ca6b12c2dd820c3be7fbf4e491 1009 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/rotl32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 8 "vs.core/num-quot"
 leaf fn 9 "vs.core/num-add"
 inline eve.hamt-util/pow2
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-61a424cabb3fed7c
+source vendor/eve/src/eve/map.cljc
+span sha256:25584fca8f9ae76f42ad5e5d3c9474b9f5578fae5208acd5cfa51cdba1accaec 1437
+module clo-61a424cabb3fed7c clo-61a424cabb3fed7c.wasm sha256:5b3e059a426a32f8454efa49e402b4222a5968573c84619edcfd52f793cbb996 504 kind=1 cid=clo-61a424cabb3fed7c capc=1 argc=1 arity=66
+leaf clo-61a424cabb3fed7c 0 "ffirst"
+leaf clo-61a424cabb3fed7c 1 "eve.map/make-collision-node!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

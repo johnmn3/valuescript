@@ -1,0 +1,9 @@
+vs-record 1
+name clo-e66188112ca180fb
+source src/java/util/UUID.vs
+span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+module clo-e66188112ca180fb clo-e66188112ca180fb.wasm sha256:04062a05ca17a196c3c2b242442fb815edc500ddc2d3e8ec0a7869cc509f9438 774 kind=1 cid=clo-e66188112ca180fb capc=0 argc=1 arity=65
+leaf clo-e66188112ca180fb 0 "java.util.UUID/-words"
+leaf clo-e66188112ca180fb 1 "nth"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

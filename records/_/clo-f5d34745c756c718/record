@@ -1,0 +1,8 @@
+vs-record 1
+name clo-f5d34745c756c718
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:404b7703f5fe9369a20c3da6c04e35e730689d5bbf608377f7ba6891a6da9ee8 84
+module clo-f5d34745c756c718 clo-f5d34745c756c718.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f5d34745c756c718 capc=0 argc=2 arity=66
+leaf clo-f5d34745c756c718 0 "with-meta"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

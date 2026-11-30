@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+15 2 2 11 2 19 vs.analyzer-scope/-nx
 b0+77 2 2 3 8 9
-b0+79 2 -7 50 -7 73 vs.analyzer-scope/-truthy-str?
+b0+79 2 3 15 3 35 vs.analyzer-scope/-truthy-str?
 b0+393 2 3 11 3 46
 b0+403 2 2 3 8 9
 b0+405 2 4 5 5 116
@@ -13,10 +13,6 @@ b0+951 2 5 50 5 114 vs.analyzer-scope/-nsmod-tail
 b0+1818 2 4 32 5 115 vs.analyzer-scope/-list-append-off
 b0+2685 2 4 5 5 116
 b0+2708 2 2 3 8 9
-b0+2793 2 6 13 6 41 vs.analyzer-scope/nsc-add-alias!
-b0+3046 2 2 3 8 9
-b0+3049 2 7 5 7 39
-b0+3059 2 6 5 6 42 when
-b0+3063 2 2 3 8 9
-b0+3064 2 -9 3 -3 9
-b0+3068 0 0 0 0 0
+b0+3044 2 7 5 7 39
+b0+3054 2 2 3 8 9
+b0+3063 0 0 0 0 0

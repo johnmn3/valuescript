@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-long
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:2aa5d8b16aa6ee471cf1eb3f59b68b62faeb6aa50b014c04cc3580c65abc60c7 862
-module meta meta.wasm sha256:ffba3b1accbfaf2922520658702d1544b9c6cf4d0010e272085c2e74d4132a22 723 kind=0
-module fn fn.wasm sha256:6b87ee8266482ab6a29bc0b6ae838796319974e9ea329a6f5c4566429cc728db 3876 kind=1 arity=66
+module meta meta.wasm sha256:704744ff2836a03d0d49123fb1c337c98f711c6bb9e90dda4586caeb381539b7 801 kind=0
+module fn fn.wasm sha256:f224b3a60069178808f04cfacb851e505d73c1140d5f15f0b1f3405ea38a9166 4073 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ inline eve.hamt-util/accumulate-stripes
 inline eve.hamt-util/mul64
 inline eve.hamt-util/xor64
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

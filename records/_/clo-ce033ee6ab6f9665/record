@@ -1,0 +1,14 @@
+vs-record 1
+name clo-ce033ee6ab6f9665
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-ce033ee6ab6f9665 clo-ce033ee6ab6f9665.wasm sha256:0abeb4da744e25fed70d2a72f2cd656f2dfff23aa57a563adf64477e061069b9 845 kind=1 cid=clo-ce033ee6ab6f9665 capc=0 argc=1 arity=65
+leaf clo-ce033ee6ab6f9665 0 "vs.core/rt-map?"
+leaf clo-ce033ee6ab6f9665 1 "\x02:vs-type"
+leaf clo-ce033ee6ab6f9665 2 "get"
+leaf clo-ce033ee6ab6f9665 3 "count"
+leaf clo-ce033ee6ab6f9665 4 "vs.interop/invoke"
+leaf clo-ce033ee6ab6f9665 5 "coll?"
+leaf clo-ce033ee6ab6f9665 6 "vs.core/char-count"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

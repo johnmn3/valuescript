@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xf-recipe
 source src/vs/core.vs
 span sha256:a7281259b0e1e1bd06ee1fa6b146a980a68682fce208b418f0a3d53c093e497c 890
-module fn fn.wasm sha256:c43546322aff6a60eb55e1db23e771673ea9bde41fb959596e13a6382f8c66cc 1882 kind=1
+module fn fn.wasm sha256:704e3de29049dc0b5bfa55dd7365c67aff5ab7840fb76e913b3a3a0a39b10b98 1906 kind=1
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/rt-xf-kind"
 leaf fn 2 "values-equal"
@@ -18,4 +18,4 @@ leaf fn 11 "\x02:sequential"
 inline vs.core/prog-h-hof-stages
 inline vs.core/prog-h-xf-kind-recipe
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

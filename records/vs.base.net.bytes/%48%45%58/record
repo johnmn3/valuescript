@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.net.bytes/HEX
+source src/vs/base/net/bytes.vs
+span sha256:20ee2866fbd1a1b686859bbc99d6642988e49d95e1cd7d16d3b3364a2522e570 38
+module value value.wasm sha256:9a2067c400e1628f209e19c25a4754e20daec18affd09a72e17d57a5534f59bc 479 kind=2
+leaf value 0 "vs.base.net.bytes/HEX"
+leaf value 1 "0123456789abcdef"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

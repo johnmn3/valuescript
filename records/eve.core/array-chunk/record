@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/array-chunk
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:a8d51e2d058d425fae3368d6c476b7a2fb95679e0ab400caab6d55a1a6849226 114
-module meta meta.wasm sha256:300c3bc3c0a8a74e91478f3347575bc05873f6228f3b2c3038e5c66f9559dc4d 778 kind=0
-module fn fn.wasm sha256:b00cdb3d6b64376070fa956402e157729a44ccedb165d45ec45a50c7b376772e 334 kind=1 arity=66
+module meta meta.wasm sha256:998a51f22c7200790845742380498bd4a088b32ceca90bb53d27ae9cbc9d4c7e 856 kind=0
+module fn fn.wasm sha256:c7b5e966273c1703f1e92a7e17bc587d46f83ff1efeb5d71b5261f446c02f89a 459 kind=1 arity=66
 leaf meta 0 "eve.core/array-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

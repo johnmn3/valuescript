@@ -2,9 +2,10 @@ vs-record 1
 name vs.ir/vs-emit-set-bang
 source src/vs/ir.vs
 span sha256:98ee5bde920eb543b1ddb8963bd4f4a740e8b7fec8dc8d542816fcd7031b959b 156
-module fn fn.wasm sha256:611e813e092aeecf175223b3ebf50cf191159e40b08b07cf6801818881e1788c 475 kind=1
-leaf fn 0 "target"
-leaf fn 1 "vs.ir/vs-emit-ir-inner"
-leaf fn 2 "val"
+module fn fn.wasm sha256:3e980aada864f0df642959430d14413a2dcafd517e0c958d76488efbb4c12ede 509 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "target"
+leaf fn 2 "vs.ir/vs-emit-ir-inner"
+leaf fn 3 "val"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

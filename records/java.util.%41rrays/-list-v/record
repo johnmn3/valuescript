@@ -2,10 +2,10 @@ vs-record 1
 name java.util.Arrays/-list-v
 source src/java/util/Arrays.vs
 span sha256:1e7b02fd3ff3ef686cec0c04d556679062e43b44a9eb0d2665f64762215172e9 45
-order 1007127
-module fn fn.wasm sha256:d4d5d73d554a28460fdfa4d1b747beb73188ecab6b49d00b3c2eb3f693a1bf54 362 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:9742f0d916ed6af4f3fe33ac3c5808bcf5c1cf980fb594a521a2029b3c9cb10e 460 kind=1 arity=65
 leaf fn 0 "\x02:array"
 leaf fn 1 "get"
 leaf fn 2 "vec"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

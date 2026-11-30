@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b0432fe83929b852
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:571c732c5b736caa538debf68a1a6722b543d2d8f2d3217f2af0be7359b4bd7d 236
+module clo-b0432fe83929b852 clo-b0432fe83929b852.wasm sha256:052117437f081ebfb1376e87dc05e4e1b62447fbf86d8eb0f8c2917ce6083acb 656 kind=1 cid=clo-b0432fe83929b852 capc=2 argc=0 arity=66
+leaf clo-b0432fe83929b852 0 "seq"
+leaf clo-b0432fe83929b852 1 "eve.thread.fold/slice-seq"
+leaf clo-b0432fe83929b852 2 "cons"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

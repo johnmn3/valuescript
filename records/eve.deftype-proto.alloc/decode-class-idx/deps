@@ -1,10 +1,12 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/BLOCK_IDX_BITS
 eve.host/long
 eve.host/unsigned-bit-shift-right
-list
 vs.core/num-band
 vs.core/num-long
+vs.core/num-ulong
 vs.core/num-ushr
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

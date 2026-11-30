@@ -13,7 +13,8 @@
    \"no func export named\"); the pass is remembered in <image>.ok as the image's stat.
 
    Processes (wasmtime, uname) are spawned through vs.host's proc family: run under a host that serves it
-   (`vs-aot --host`). VS_IMAGE=0 turns the lookup off; WASMTIME names the wasmtime to use." {:vs/lang true}
+   (`vs-aot --host`). VS_IMAGE=0 turns the lookup off; WASMTIME names the wasmtime to use. A module and an image are
+   read as binaries (`slurp-bytes`) and hashed in place (s/sha, the kernel's digest row)." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.session :as s]
             [vs.host :as host]))
@@ -94,7 +95,7 @@
             r (host/proc-run (vec (concat [(wt-name) "compile"] flags [m "-o" tmp])) {:in :null :out :capture :err :capture})]
         (if (not= (:exit r) 0)
           (do (when (s/exists? tmp) (wasi/path-unlink-file tmp)) {:error (str (:out r) (:err r))})
-          (let [k (str "module " sha "\nhost " hk "\nimage " (s/sha (slurp tmp)) "\nflags " (apply str (interpose " " flags)) "\n")
+          (let [k (str "module " sha "\nhost " hk "\nimage " (s/sha (slurp-bytes tmp)) "\nflags " (apply str (interpose " " flags)) "\n")
                 kt (str out ".key." (now))]
             (spit kt k)
             (s/rename! tmp out)
@@ -118,7 +119,7 @@
     (cond
       (nil? k) (str "IMAGE-REFUSED " i ": no key file")
       (not= (key-field k "host") hk) (str "IMAGE-REFUSED " i ": key names another host")
-      (not= (key-field k "image") (s/sha (slurp i))) (str "IMAGE-REFUSED " i ": bytes do not hash to the key's image sha (corrupt)")
+      (not= (key-field k "image") (s/sha (slurp-bytes i))) (str "IMAGE-REFUSED " i ": bytes do not hash to the key's image sha (corrupt)")
       :else
       (let [r (host/proc-run (vec (concat [(wt-name) "run" "--allow-precompiled"] flags ["--invoke" "__vs_image_check_no_such_export" i]))
                              {:in :null :out :capture :err :capture})
@@ -139,7 +140,7 @@
       (let [memo (s/join c (str "memo/" ms "@" ws))
             [sha hk] (if (s/exists? memo)
                        (let [w (s/split-on (first (lines-of (slurp memo))) 32)] [(first w) (second w)])
-                       [(s/sha (slurp m)) (host-key)])
+                       [(s/sha (slurp-bytes m)) (host-key)])
             i (when hk (s/join c (str sha "-" hk ".cwasm")))]
         (cond
           (or (nil? i) (not (s/exists? i))) {:rc 1}

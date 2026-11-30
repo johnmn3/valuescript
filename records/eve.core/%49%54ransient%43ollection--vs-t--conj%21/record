@@ -2,17 +2,17 @@ vs-record 1
 name eve.core/ITransientCollection--vs-t--conj!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e0eb77f22c22375d9ef19df5be3ba5613cf83c2e5d01b20623b769a792848a0c 78
-order 4
-module value value.wasm sha256:78ceeb5bcc4e29bb45caa841aacdd107bf53c6a71b465ce78b1275512e101e1c 425 kind=2
-module meta meta.wasm sha256:d29fbfaa0b74a112468362470863d912a0bec03df49b42fd12693b73f4b908ad 429 kind=0
-module meta.1 meta.1.wasm sha256:e1b9c667fe4eb59bf10961484c06d7a6ee98464c88c8f9a6307cbe21391338f2 502 kind=0
-module meta.2 meta.2.wasm sha256:f53535873f2b2c01251e83bbef23e6376d673308e6177fdca67062dcfa44d910 480 kind=0
-module meta.3 meta.3.wasm sha256:c4607a3776ff136e61a50891b9a935eb049af539ea552e229f7440a4896023c0 648 kind=0
-module value.1 value.1.wasm sha256:84f4aaba3bd82df9ca8448531e1d7268224717ee1aa92cfa35223e254e4893e7 431 kind=2 fname=eve.core%2f%49%54ransient%43ollection--vs-t--persistent%21
-module meta.4 meta.4.wasm sha256:74157a8382d93766b73bd703bad2ecebaa361cb8d580224212a305453c5cb224 435 kind=0
-module meta.5 meta.5.wasm sha256:95bad24c49ecde8b9511b3db5a92d46a07645b431197f8ecc03b1aafd2ad9eed 508 kind=0
-module meta.6 meta.6.wasm sha256:66d8b60c3675ce09fdb2a32a7c6a44c8a3c3953e83d86650dfd8d5f8b8d1ffd0 492 kind=0
-module meta.7 meta.7.wasm sha256:46e7be9405a81f3a0ad9809467d23a348468b5f32349ba31a9e07c57e7cfcd56 641 kind=0
+order 1
+module value value.wasm sha256:cfc717461009d620ca7438d818175f55d686b4682a717ec5a8729babef707be6 503 kind=2
+module meta meta.wasm sha256:9326cf0fb4b25dca4194a2d53e00bd4c45af44b7919289070c046f41d50c0b71 507 kind=0
+module meta.1 meta.1.wasm sha256:bd5eaa0931b178ff9d6f17c4f30608b4590fe02a61d44bd797c694cee51bd147 604 kind=0
+module meta.2 meta.2.wasm sha256:999141dfc154248c6caf5d2ea233cc8e223c8540d1bf3322e4500b02ee5d571a 558 kind=0
+module meta.3 meta.3.wasm sha256:7f1d0e801f7997a2eb5729784d9c402307766d83c9a96c191ad3f47b8351ec54 727 kind=0
+module value.1 value.1.wasm sha256:5fe1e4a3f89bdab66d2ea2b81dfaff87e023ac1459f52c60c2c038c4fea7d4d9 509 kind=2 fname=eve.core%2f%49%54ransient%43ollection--vs-t--persistent%21
+module meta.4 meta.4.wasm sha256:b0216cbc3ca3637e1bab6758bdffaa1d8959bc208f82d0f443fbba61e7daf78e 513 kind=0
+module meta.5 meta.5.wasm sha256:2ce2ebd4240aa504a403b0836521775fe958e402f1f6bf6d2c9b9b4f1a5d73bf 610 kind=0
+module meta.6 meta.6.wasm sha256:4ed870b37e8f7ace7ead823eebb15820fff258de406c1755c919451b7d0d7f36 570 kind=0
+module meta.7 meta.7.wasm sha256:e31599eed12d9d336860c1b177ef53b219ebaeb162e36dd4d2bfb020985b7572 720 kind=0
 leaf value 0 "eve.core/ITransientCollection--vs-t--conj!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -70,5 +70,5 @@ leaf meta.7 9 "\x01this"
 leaf meta.7 10 "list"
 leaf meta.7 11 "merge"
 leaf meta.7 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

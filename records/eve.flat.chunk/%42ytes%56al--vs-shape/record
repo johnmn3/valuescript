@@ -2,11 +2,11 @@ vs-record 1
 name eve.flat.chunk/BytesVal--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0d8639af3242fd3dae83d3cd68a466cd97954c4a64ba62310285a9977225417d 30
-order 2
-module value value.wasm sha256:75b64b3252d15197f52bae15c34b74bc81b5ed15dd8480eb24b23e6e18d9b0e2 478 kind=2
-module meta meta.wasm sha256:04e385260947615cf05409fe9f3edc3de2274085be7c33c74315babaef286904 420 kind=0
-module meta.1 meta.1.wasm sha256:7a286e0ef4c3f2d3c157eda323484ec9360c208a41db9c7aa547091ee59ac3af 659 kind=0
-module meta.2 meta.2.wasm sha256:f73f3d08ebf60122be1849a6b9a6a922b8bd7b3454dffde8d997c3e3f68dad3e 647 kind=0
+order 1
+module value value.wasm sha256:c6e0f022f151dcbcea018cbd5c875ded23a7ac48d9b6a527ce61d85dac623aa7 556 kind=2
+module meta meta.wasm sha256:524bbd7c2c1ffec483ce2312760784f1e116266265caa84894e6e3ebc60e699c 498 kind=0
+module meta.1 meta.1.wasm sha256:f91eb1bddc3ccba72afc3c342c1e69b746683d2cd4763537cdb1c70ec2fe637b 738 kind=0
+module meta.2 meta.2.wasm sha256:cf1a31a8bc78ea88628631be6763e5914604a121585cfc9d974cac725468aa18 726 kind=0
 leaf value 0 "eve.flat.chunk/BytesVal--vs-shape"
 leaf value 1 "eve.flat.chunk/BytesVal"
 leaf value 2 "bs"
@@ -41,5 +41,5 @@ leaf meta.2 9 "\x01bs"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

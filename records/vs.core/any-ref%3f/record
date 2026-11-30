@@ -2,9 +2,11 @@ vs-record 1
 name vs.core/any-ref?
 source src/vs/core.vs
 span sha256:432d995d3da32c4070408b3609412cd8659ef763478d23e019f95bb4c13de9eb 138
-module fn fn.wasm sha256:d5b949923fa4203cf9a6d3ee4a2e035be4d6a11c7fd5b7aacddca565e2d17718 916 kind=1
-leaf fn 0 "alength"
-leaf fn 1 "aget"
-leaf fn 2 "vs.core/any-ref?"
+module fn fn.wasm sha256:403fadcd0283fdbe51c1743facf73411e66015df55631fa9aad68cc72d68f5e8 1260 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "alength"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "aget"
+leaf fn 4 "vs.core/any-ref?"
 layout value collection
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

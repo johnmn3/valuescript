@@ -1,0 +1,58 @@
+vs-record 1
+name eve.thread/api-defs
+source vendor/eve/src/eve/thread.cljc
+span sha256:43c101e44132e0b46d664a57808c750e4d674ac7fa093d353e004f28a87b01c5 711
+module meta meta.wasm sha256:1cc8ef92c9b897c01bf22899a738aa85c4db58b0b5300c2d97b07f48020bddb4 447 kind=0
+module meta.1 meta.1.wasm sha256:6415ab4f2cd12fe3765d28e9549a87607e0ffc4a8b72cbad3f80400f77c87e8e 918 kind=0
+module meta.2 meta.2.wasm sha256:1cc8ef92c9b897c01bf22899a738aa85c4db58b0b5300c2d97b07f48020bddb4 447 kind=0
+module meta.3 meta.3.wasm sha256:f4d9555fd8ad212079a91a09675b92c86631b3b8702d7f34f2174157f2a175ed 454 kind=0
+module fn fn.wasm sha256:652f2ecc0aaa33e1dbbc051a8bc9e6efb31d4a2e4c43ebabafe92cc761ef1f3a 1265 kind=1 arity=66
+leaf meta 0 "eve.thread/api-defs"
+leaf meta 1 "make-fn-value"
+leaf meta.1 0 "eve.thread/api-defs"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01api-defs"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "list"
+leaf meta.1 10 "\x02:doc"
+leaf meta.1 11 "The API's defs, and *pool* \xe2\x80\x94 the dynamic var with-pool binds, which eve.thread's engine reads and binds through\x0a   the two fns installed here."
+leaf meta.1 12 "zipmap"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "\x02:macro"
+leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.thread/api-defs"
+leaf meta.2 1 "make-fn-value"
+leaf meta.3 0 "eve.thread/api-defs"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf fn 0 "\x01do"
+leaf fn 1 "clo-0da6ec70afd3819a"
+leaf fn 2 "eve.thread/api"
+leaf fn 3 "lookup-value"
+leaf fn 4 "map"
+leaf fn 5 "\x01def"
+leaf fn 6 "\x01*pool*"
+leaf fn 7 "\x02:dynamic"
+leaf fn 8 "zipmap"
+leaf fn 9 "with-meta"
+leaf fn 10 "list"
+leaf fn 11 "\x01defn"
+leaf fn 12 "\x01deref"
+leaf fn 13 "@f, or (deref f ms timeout-val): the value, or timeout-val when ms pass first (on every host: ClojureScript\x0a        has no three-argument deref)."
+leaf fn 14 "\x01f"
+leaf fn 15 "\x01clojure.core\x00deref"
+leaf fn 16 "\x01ms"
+leaf fn 17 "\x01timeout-val"
+leaf fn 18 "\x01eve.thread.future\x00deref-within"
+leaf fn 19 "\x01bind-pool*"
+leaf fn 20 "\x01p"
+leaf fn 21 "\x01binding"
+leaf fn 22 "\x01current-pool*"
+leaf fn 23 "\x01eve.thread.cell\x00install-pool-var!"
+leaf fn 24 "concat"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -1,0 +1,25 @@
+(ns vs.sorted
+  "vs.sorted — eve's eve.sorted, the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1): eve's own implementation, every public name of eve.sorted under a vs.* name (its macros expand into eve's own). A program names this namespace, never eve.sorted."
+  (:refer-clojure :exclude [ISortedNode ISortedEntry ISortedColl ISortedTransient retire-diff collect-retire-diff-offsets sorted-map sorted-map-by sorted-set sorted-set-by find dissoc! disj! subseq rsubseq rank nth-entry shape sorted-coll?])
+  (:require [eve.sorted :as e]))
+
+(def ISortedNode e/ISortedNode)
+(def ISortedEntry e/ISortedEntry)
+(def ISortedColl e/ISortedColl)
+(def ISortedTransient e/ISortedTransient)
+(def retire-diff e/retire-diff)
+(def collect-retire-diff-offsets e/collect-retire-diff-offsets)
+(def sorted-map e/sorted-map)
+(def sorted-map-by e/sorted-map-by)
+(def sorted-set e/sorted-set)
+(def sorted-set-by e/sorted-set-by)
+(def find e/find)
+(def dissoc! e/dissoc!)
+(def disj! e/disj!)
+(def subseq e/subseq)
+(def rsubseq e/rsubseq)
+(def rank e/rank)
+(def nth-entry e/nth-entry)
+(def shape e/shape)
+(def sorted-coll? e/sorted-coll?)
+

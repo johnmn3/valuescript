@@ -1,0 +1,26 @@
+vs-record 1
+name eve.jlog/read-slot
+source vendor/eve/src/eve/jlog.cljc
+span sha256:736e26801805c8d926b0bb6d93a502412c962a19b8271b2335a556ed35e55a41 108
+module meta meta.wasm sha256:6e1f41a08de444e25757d58e6507034b3b13bc1a445a24e03963e42a60049c84 836 kind=0
+module fn fn.wasm sha256:d7b8eea4e80ef0f0a2c8afbdf798d1f137232f89bb7a6d95a8556cd01d79ff78 494 kind=1 arity=66
+leaf meta 0 "eve.jlog/read-slot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-slot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The valid record in slot I, whatever its seq, or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01i"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.jlog/decode-at"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

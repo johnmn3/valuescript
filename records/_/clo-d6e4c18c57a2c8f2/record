@@ -1,0 +1,9 @@
+vs-record 1
+name clo-d6e4c18c57a2c8f2
+source src/clojure/lang/ExceptionInfo.vs
+span sha256:4a156c8f8521ae5cd48a81a02c9f8bee60bfe5c08530e6357dd01decf41fb8bb 402
+module clo-d6e4c18c57a2c8f2 clo-d6e4c18c57a2c8f2.wasm sha256:ac536d9ebb852284deac8ffb9f53c4be32a13e3ff2e5bba2c716aa663724fa4d 446 kind=1 cid=clo-d6e4c18c57a2c8f2 capc=0 argc=1 arity=65
+leaf clo-d6e4c18c57a2c8f2 0 "\x02:data"
+leaf clo-d6e4c18c57a2c8f2 1 "get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

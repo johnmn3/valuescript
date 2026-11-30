@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-spec-names
 source src/vs/analyzer.vs
 span sha256:fcbcd094c4d93f66f8bfeab93ba4f28157bae753a6345a98cc14237361ea58ab 872
-module fn fn.wasm sha256:f35d999341954eabbf1e14a039552ca83b18bc40a8cc82bf04a816fa92129215 2911 kind=1
+module fn fn.wasm sha256:6192f76445b793df2d6c7eb0e4a8065ae166b98593441cd9aa5361403fb8ec9e 2935 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-qual-name"
 leaf fn 1 "form-count"
 leaf fn 2 "greater-than"
@@ -11,4 +11,4 @@ leaf fn 4 "."
 leaf fn 5 "str"
 leaf fn 6 "conj"
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

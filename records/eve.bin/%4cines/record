@@ -1,0 +1,21 @@
+vs-record 1
+name eve.bin/Lines
+source vendor/eve/src/eve/bin.cljc
+span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
+module value value.wasm sha256:3b862dfc19727109c4eddd0350b1b54706b333c22ed622067bee954c2e525ad4 483 kind=2
+module meta meta.wasm sha256:af15f5ac37ee52316b2bffcac25bfcb678aab2803fc76d1944a9176c90d3172a 478 kind=0
+leaf value 0 "eve.bin/Lines"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.bin/Lines"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.bin/Lines--vs-new
+inline eve.bin/line-at
+inline eve.bin/line-end
+inline eve.bin/line-next
+inline eve.bin/run
+inline eve.core/nth
+inline eve.core/seq
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

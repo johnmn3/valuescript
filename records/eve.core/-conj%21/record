@@ -1,11 +1,11 @@
 vs-record 1
 name eve.core/-conj!
-source vendor/eve/src/eve/net/bytes.cljc
-span sha256:3f29a0d3dc6a0c8d5a989b35a2d56f9cd1d0f2ab02dafd96932a46477d1ddfa6 114
-order 8
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:e0eb77f22c22375d9ef19df5be3ba5613cf83c2e5d01b20623b769a792848a0c 78
+order 1000000
 module fn fn.wasm sha256:9a266a3719bdaac5b4b7d6fd74120ddcd82427f12d11e9435162a044ae553f3b 551 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientCollection--vs-t--conj!"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call2"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

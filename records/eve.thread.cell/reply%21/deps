@@ -1,0 +1,16 @@
+assoc
+clojure.core/merge
+clojure.core/nth
+dissoc
+eve.thread-host/attempt
+eve.thread-host/send!
+get
+list
+not
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.interop/java-str
+vs.macros/defn-core
+vs.macros/when-not-core

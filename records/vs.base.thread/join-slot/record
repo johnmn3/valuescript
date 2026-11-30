@@ -1,0 +1,24 @@
+vs-record 1
+name vs.base.thread/join-slot
+source src/vs/base/thread.vs
+span sha256:6fb1c5ac265f52b66deb265f3a25828ee9485a054bb710e437f9d7354a358dc7 669
+order 1000000
+module fn fn.wasm sha256:1d855213112890f97f57833da4d1db17bcf1a2ad88526107384fc0270c0c5880 2099 kind=1 arity=66
+leaf fn 0 "vs.core/prog-h-vfuture-cell"
+leaf fn 1 "deref"
+leaf fn 2 "nth"
+leaf fn 3 "number-positive?"
+leaf fn 4 "values-equal"
+leaf fn 5 "throw-error"
+leaf fn 6 "java.util.concurrent.CancellationException"
+leaf fn 7 "future was cancelled"
+leaf fn 8 "vs.core/prog-h-throwable"
+leaf fn 9 "vs.base.thread/mesh-await"
+leaf fn 10 "vs.base.thread/mesh-result"
+leaf fn 11 "vs.base.thread/mesh-claim"
+leaf fn 12 "vs.core/rt-thrown?"
+leaf fn 13 "vs.core/rt-thrown-value"
+leaf fn 14 "vreset!"
+leaf fn 15 "vs.base.thread/mesh-rethrow"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

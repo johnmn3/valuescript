@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-bit-let?
+source src/vs/jit_wasm.vs
+span sha256:80035369b9b93e749fbecefb852d5d3f407f65edf1fd3dba5c1f09408c766e2b 352
+module fn fn.wasm sha256:959443f517a0463fa152354f30b3d521cd70ffbfb74d088bae6023cfa1053b3c 1470 kind=1
+leaf fn 0 "bindings"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "slot"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/w5-raw-read?"
+leaf fn 5 "vs.jit-wasm/w5-raw-read-var?"
+leaf fn 6 "vs.jit-wasm/w5-bit-uses-only?"
+leaf fn 7 "body"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/ir-bind-slot
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/nbinds
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

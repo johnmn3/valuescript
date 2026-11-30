@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-form-insert
 source src/vs/macros.vs
 span sha256:cf4b207854c435ceb8461738b758707a205424e5af01baa5a5c88e75db02edf4 215
-module fn fn.wasm sha256:7430df79df596d6d5d90bfafb0ae7885a40b1b05d4dd5b354aaf9cce3e6c941b 1334 kind=1
+module fn fn.wasm sha256:6546aca292820283a1c3bb527650fe118f22ef9b3d9564ab946631cf502391ea 1419 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.kernel-collections/reader_accum_push"
@@ -14,4 +14,4 @@ inline vs.macros/-acc-onto-range
 inline vs.macros/-acc-push
 inline vs.macros/-make-vector
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

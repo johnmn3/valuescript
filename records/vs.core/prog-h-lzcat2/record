@@ -3,7 +3,7 @@ name vs.core/prog-h-lzcat2
 source src/vs/core.vs
 span sha256:3122192a35656febd093925baacbdff774c8bc89bc93123dad8171fce2d02000 552
 module fn fn.wasm sha256:ece26e532ec405a6483df4e419c92ffdea02d0b1bcc4712c89c567ea975a8ec0 429 kind=1
-module clo-256ba50da72f6acc clo-256ba50da72f6acc.wasm sha256:356b473f70b83c8e6f231280c087fe3a2bdb109c1f56eeb5b4eec69f60eac52a 3169 kind=1 cid=clo-256ba50da72f6acc capc=2 argc=0
+module clo-256ba50da72f6acc clo-256ba50da72f6acc.wasm sha256:c4e706b267e4ba3ec3a54cac7cfd24c3bdfc3eed80547f9effb0da6b596f367d 3217 kind=1 cid=clo-256ba50da72f6acc capc=2 argc=0
 leaf fn 0 "clo-256ba50da72f6acc"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-256ba50da72f6acc 0 "vs.core/rt-lzv"
@@ -39,4 +39,4 @@ inline vs.core/prog-h-lzcopy
 inline vs.core/prog-h-lzk
 inline vs.core/prog-h-lzstep
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

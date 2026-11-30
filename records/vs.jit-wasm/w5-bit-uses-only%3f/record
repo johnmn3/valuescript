@@ -1,0 +1,33 @@
+vs-record 1
+name vs.jit-wasm/w5-bit-uses-only?
+source src/vs/jit_wasm.vs
+span sha256:a5d71bf19d797937c1016f522ac398c7b85760c0c5048cb018d76486072a11bb 751
+module fn fn.wasm sha256:2be9211048b51262fa1dc644182631d5e07728ade6a5f715a00c698a6c4989da 3907 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "bindings"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "vs.jit-wasm/w5-bit-uses-only?"
+leaf fn 6 "body"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/-u5-core-name"
+leaf fn 9 "bit-and"
+leaf fn 10 "bit-or"
+leaf fn 11 "bit-xor"
+leaf fn 12 "bit-shift-left"
+leaf fn 13 "bit-shift-right"
+leaf fn 14 "unsigned-bit-shift-right"
+leaf fn 15 "shift-left-i32"
+leaf fn 16 "vs.jit-wasm/w5-bit-uses-kids?"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/w5-bit-operand-use?
+inline vs.jit-wasm/w5-bitwise?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

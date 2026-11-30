@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.System/identityHashCode
+source src/java/lang/System.vs
+span sha256:b3adc831dd4520ab8c4fe695a2c4ff6cbfebb12b467dc1bb093264df83adc90a 144
+order 1000000
+module fn fn.wasm sha256:f5664e212979c730998fb692b1ff153b2db60fcad1667381f56b203accc746df 623 kind=1 arity=65
+leaf fn 0 "hashCode"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

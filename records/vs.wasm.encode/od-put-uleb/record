@@ -2,13 +2,14 @@ vs-record 1
 name vs.wasm.encode/od-put-uleb
 source src/vs/wasm/encode.vs
 span sha256:5ae41ead6624fdcad1aa29c71d0694c45d137909551e174f57f89fe20800f27d 158
-module fn fn.wasm sha256:e95a97a0314b9a6b9803bac84d8332eb3299428f6056bcfd5a63b8f2a3ac812e 828 kind=1
-leaf fn 0 "vs.wasm.encode/od-byte-state"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "second"
-leaf fn 4 "aget"
-leaf fn 5 "vs.wasm.encode/__vs-rt-strput"
+module fn fn.wasm sha256:29a0bb425d3b0b442a7b0274faf060fc6a7a29e1f867414a407b80efbaf881bf 901 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.wasm.encode/od-byte-state"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "second"
+leaf fn 5 "aget"
+leaf fn 6 "vs.wasm.encode/__vs-rt-strput"
 inline vs.wasm.encode/od-put8
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

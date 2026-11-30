@@ -1,0 +1,25 @@
+DIFF          vs/read_string_errors_test.vs
+    wasmtime: WALLED(compile rc 124: timeout 60s)
+    native:   PASS
+DIFF          vs/retire_oracle_pins_test.vs
+    wasmtime: FAIL
+    native:   WALLED(compile rc 124: timeout 60s)
+DIFF          vs/toolchain_wasm_test.vs
+    wasmtime: PASS
+    native:   WALLED(compile rc 124: timeout 60s)
+DIFF          vs/up1_value_model_test.vs
+    wasmtime: WALLED(run trap: <unknown>!vs.core/num-range)
+    native:   FAIL(timeout 60s)
+DIFF          vs/wasm_interop_i64_test.vs
+    wasmtime: PASS
+    native:   FAIL(rc 70)
+DIFF          vs/wasm_polyglot_raw_test.vs
+    wasmtime: PASS
+    native:   FAIL(rc 70)
+DIFF          vs/wasm_polyglot_wide_test.vs
+    wasmtime: WALLED(compile rc 124: timeout 60s)
+    native:   FAIL(rc 70)
+DIFF          vs/wide_literal_test.vs
+    wasmtime: PASS
+    native:   WALLED(compile rc 124: timeout 60s)
+VERDICT-DIFF: files=185 same=177 differ=8 only-native=0 only-wasmtime=0 | wasmtime {'PASS': 129, 'FAIL': 19, 'WALLED': 37} | native {'PASS': 126, 'FAIL': 22, 'WALLED': 37}

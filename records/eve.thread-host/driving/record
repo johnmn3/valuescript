@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/driving
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:de950f2c29b0c48f3cfaaa7f55d5de78de0459b817c72eb3f0a6db209d96c88e 292
-module meta meta.wasm sha256:3864124b6eac5b07d954ad2207916a07d16dc83e427c62f282a79641b9eb85b5 626 kind=0
-module fn fn.wasm sha256:f09195dd164fa92e2f7e0027f0bf4961ab2626940677113808565b5b6a367642 961 kind=1 arity=64
+module meta meta.wasm sha256:a234c364631fbac954cd02b04a1844d240b1f6c8f235803d2c7f9006259edea9 704 kind=0
+module fn fn.wasm sha256:dbb45d39100d4e534dccb5651d82703e3984496e1b7ed3eae782b790e1242e9d 1049 kind=1 arity=64
 leaf meta 0 "eve.thread-host/driving"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,7 +16,7 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "list"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.thread/mesh-active?*"
+leaf fn 0 "vs.base.thread/mesh-active?*"
 leaf fn 1 "\x02:block"
 leaf fn 2 "\x02:thread"
 leaf fn 3 "\x02:parallel"
@@ -26,7 +26,7 @@ leaf fn 6 "\x02:wake"
 leaf fn 7 "\x02:futex"
 leaf fn 8 "\x02:spawn-ms"
 leaf fn 9 "\x02:max-threads"
-leaf fn 10 "vs.thread/mesh-pool-size*"
+leaf fn 10 "vs.base.thread/mesh-pool-size*"
 leaf fn 11 "\x02:runtime"
 leaf fn 12 "\x02:vs"
 leaf fn 13 "vs.core/rt-kvmap-own"
@@ -34,6 +34,6 @@ leaf fn 14 "\x02:poll"
 leaf fn 15 "zipmap"
 leaf fn 16 "identity"
 inline eve.thread-host/mesh?
-inline vs.thread/mesh-pool-size
+inline vs.base.thread/mesh-pool-size
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

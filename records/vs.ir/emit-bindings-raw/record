@@ -2,13 +2,14 @@ vs-record 1
 name vs.ir/emit-bindings-raw
 source src/vs/ir.vs
 span sha256:1e2bfe14df52237b08e5463891f3be208e72b0a20d3d89b188a11c40213079f0 348
-module fn fn.wasm sha256:b8227c0457f519814296a2fb51e8d1b574bdbfa77f5269ad13c61c4f6368ecaf 954 kind=1
-leaf fn 0 "vs.ir/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "slot"
-leaf fn 4 "vs.ir/reader-accum-push"
-leaf fn 5 "vs.reader/form-list-of"
+module fn fn.wasm sha256:4c029aef61607d7b6f84a2dd4c8e5a59426773c277f4d30f15a5cf8db65ba360 1014 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.ir/reader-accum-new"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "slot"
+leaf fn 5 "vs.ir/reader-accum-push"
+leaf fn 6 "vs.reader/form-list-of"
 inline vs.ir/ir-refs-vec
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

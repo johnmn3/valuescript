@@ -1,0 +1,12 @@
+vs-record 1
+name clo-07d6de94d3365c00
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-07d6de94d3365c00 clo-07d6de94d3365c00.wasm sha256:15b801af1d54b96ef7444c8f2eb11a98af1b4e67f79ba8bb03915c4ed2a33bd6 562 kind=1 cid=clo-07d6de94d3365c00 capc=0 argc=1 arity=65
+leaf clo-07d6de94d3365c00 0 "\x02:schema"
+leaf clo-07d6de94d3365c00 1 "vs.core/prog-h-raw-get"
+leaf clo-07d6de94d3365c00 2 "\x02:sio"
+leaf clo-07d6de94d3365c00 3 "\x02:slab-off"
+leaf clo-07d6de94d3365c00 4 "\x02:data-off"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

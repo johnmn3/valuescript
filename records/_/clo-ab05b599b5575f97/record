@@ -1,0 +1,8 @@
+vs-record 1
+name clo-ab05b599b5575f97
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:1c588a34f2234056490242d1f6afd7626da4b71c3b1c7f976f02bb71f7ac29a3 49
+module clo-ab05b599b5575f97 clo-ab05b599b5575f97.wasm sha256:70d38de701ea887d40f0669593ea3d067471b36838d717f8d42952ea65c0f9b1 485 kind=1 cid=clo-ab05b599b5575f97 capc=1 argc=1 arity=66
+leaf clo-ab05b599b5575f97 0 "eve.thread.pool/route-next!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

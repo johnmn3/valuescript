@@ -1,0 +1,47 @@
+vs-record 1
+name eve.thread.cell/claim-next-held!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:8f7ad6df1c2b84b41676f268e15ecb8239d74be24e32ee4351e8a4572a842731 383
+module meta meta.wasm sha256:cb6e379bdf5ed52b3200b79428b4757f73eb0e16e3e466d33a7114103d15fad9 1002 kind=0
+module fn fn.wasm sha256:2d61b5bced93b7e23bc04bca3f102ca92ed860b089e388758ebda4ec23ee6f20 1508 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/claim-next-held!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-next-held!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Claim the next queued entry of local cell c for this thread and hold it (on this thread's running stack) without\x0a   running it: the entry, or nil. What a thread that is about to die holds (the adoption tests)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01c"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:queue"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "seq?"
+leaf fn 4 "seq-to-map-for-destructuring"
+leaf fn 5 "\x02:h"
+leaf fn 6 "\x02:t"
+leaf fn 7 "\x02:q"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "dissoc"
+leaf fn 11 "assoc"
+leaf fn 12 "compare-and-set!"
+leaf fn 13 "eve.thread.cell/claim!"
+leaf fn 14 "eve.thread.cell/*loop*"
+leaf fn 15 "lookup-value"
+leaf fn 16 "\x02:st"
+leaf fn 17 "update"
+leaf fn 18 "\x02:running"
+leaf fn 19 "conj"
+leaf fn 20 "swap!"
+inline eve.thread.cell/pop-q!
+inline eve.thread.cell/running-push!
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

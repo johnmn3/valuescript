@@ -3,11 +3,11 @@ vs-pos 1 relative
 b0+19 2 2 16 2 49
 b0+25 2 2 7 2 52 vs.macros/-val-eq
 b0+409 2 2 3 4 56
-b0+411 2 -25 9 -25 22 vs.macros/arr-push
+b0+411 2 3 5 3 20
 b0+421 2 2 3 4 56
 b0+422 2 4 35 4 46 vs.macros/-sym
 b0+432 2 4 28 4 47 vs.macros/-acc1
 b0+444 2 4 17 4 54 vs.macros/-acc-into
-b0+619 2 4 5 4 55 vs.macros/-make-list
-b0+992 2 2 3 4 56
-b0+993 0 0 0 0 0
+b0+643 2 4 5 4 55 vs.macros/-make-list
+b0+1040 2 2 3 4 56
+b0+1041 0 0 0 0 0

@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.StrictMath/multiplyExact
+source src/java/lang/StrictMath.vs
+span sha256:508329d6cd7ef7f379684e7d1fd706543a02d83c0c63821275bf8725da4dfa60 79
+order 1000000
+module fn fn.wasm sha256:a132d4cada752e0dac8aa26a57d135f0f4957aa4e96a6c3828a31c73720eab39 538 kind=1 arity=66
+leaf fn 0 "multiplyExact"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "vs.core/num-mulx"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

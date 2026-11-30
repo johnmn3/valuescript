@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.region/-doorbell
+source src/vs/base/region.vs
+span sha256:bfa71ed79cfa27444eae52c8b98e29c32bba6c303a7d00356e72ffef1f876b72 36
+module value value.wasm sha256:8099fe3548ae398842c1cfbbc63bd1889681bd9bff5bd27e0c975e9fa8687c77 490 kind=2
+leaf value 0 "vs.base.region/-doorbell"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

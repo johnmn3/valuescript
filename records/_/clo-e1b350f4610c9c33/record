@@ -1,0 +1,9 @@
+vs-record 1
+name clo-e1b350f4610c9c33
+source src/java/util/Map$Entry.vs
+span sha256:66cf04758cea49bd093403da017fae643853a7648e448e9dbac0b684264effd5 229
+module clo-e1b350f4610c9c33 clo-e1b350f4610c9c33.wasm sha256:070d375a80e77f056716ab0cf7ebf9c20b1c854f37e7fb7610fe53a993268cf9 485 kind=1 cid=clo-e1b350f4610c9c33 capc=0 argc=2 arity=66
+leaf clo-e1b350f4610c9c33 0 "second"
+leaf clo-e1b350f4610c9c33 1 "compare"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

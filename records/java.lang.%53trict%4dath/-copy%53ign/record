@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.StrictMath/-copySign
+source src/java/lang/StrictMath.vs
+span sha256:f8adf0a807ca2c7cb5843587c6651a6c31fe14de183bc232f16dcd72b9fdc4d1 253
+order 1000000
+module fn fn.wasm sha256:b8f25a3b8ef7ffea8e9ff345b0473d0596691f2d01a340870e753772111dba75 1931 kind=1 arity=66
+leaf fn 0 "NaN?"
+leaf fn 1 "less-than"
+leaf fn 2 "values-equal"
+leaf fn 3 "java.lang.StrictMath/-nz"
+leaf fn 4 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

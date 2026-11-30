@@ -6,7 +6,7 @@
    .alterRoot is the var's swap (Y1's); a read of a var keeps what it hands out in the reader's scope (kderef's protocol),
    so a value read and kept outlives the var's next root.
    (e) races only on the mesh, whose worker init replays a program's top-level forms, so its mesh leg is the replay-safe
-   vs/wasm-threads/tests/progs/g1_y7_var_meta_contention_direct.vs (`vs mesh <it> --workers 2`:
+   vs/wasm-threads/tests/progs/g1_y7_var_meta_contention_direct.vs (`vs run --workers 2 <it>`:
    `meta-final= 4000 atom-final= 4000 expected= 4000`); on `vs test` the futures share one thread. vs-test-timeout: 300"
   (:require [clojure.test :refer [deftest testing is]]
             [vs.thread :refer [thread-future thread-join]]))

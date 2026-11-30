@@ -2,9 +2,9 @@ vs-record 1
 name clojure.lang.Keyword/keyword-of
 source src/clojure/lang/Keyword.vs
 span sha256:7bcf354586e0cf20ed4c680961c9754eb509ceacf89f0141e2cc745151e5a0f1 262
-order 1007399
-module fn fn.wasm sha256:257adbb30424c84c510b8726193c944c6a59c5a6ca2fe08a0f89c0c4f45a4109 1075 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:29c1d271c0e8a877d3677b05ed4b37cda74c59df9e0ad49c81b14694440da718 340 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:18d68e491374c7d4a91134ebd87ba67420875582379cae7f414c27a9e1a1c7b4 1173 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:f2efa934adc9ebf7bfacc28713ddf78a43aab403d975a51ced11895b1446f50a 465 kind=1 arity=66
 leaf fn 0 "symbol?"
 leaf fn 1 "namespace"
 leaf fn 2 "name"
@@ -16,4 +16,4 @@ leaf fn 7 "subs"
 leaf fn 8 "nth"
 leaf fn.1 0 "keyword"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

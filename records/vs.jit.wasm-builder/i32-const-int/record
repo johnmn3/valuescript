@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/i32-const-int
 source src/vs/jit/wasm_builder.vs
 span sha256:01a16c68396683b2b291212aa854089fc62a7991626c998b154dab0e0ee5276d 182
-module fn fn.wasm sha256:0779c02a8f320ad3357f187cec069810225a0488a98fc65ec83707ccc0df6556 1098 kind=1
+module fn fn.wasm sha256:628aa4eeb275a5fc491b751c544e7105924dc0dae97bd9e9a16040857ff80c00 1095 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
@@ -13,4 +13,4 @@ leaf fn 6 "\x02:ok"
 inline vs.jit.wasm-builder/i32-const
 inline vs.jit.wasm-builder/i32-xor
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

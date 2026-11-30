@@ -1,0 +1,8 @@
+vs-record 1
+name clo-ecad3d64d9981f81
+source vendor/eve/src/eve/tally.cljc
+span sha256:920918cd3f28f4d128559696e7b4d9b5c1abc2d41942caa4d35a5cb6a039a7fb 2436
+module clo-ecad3d64d9981f81 clo-ecad3d64d9981f81.wasm sha256:e710747abfe1365ee7148539538a37c7e6c3bdc52d78ad1d1ed0e842179427bb 423 kind=1 cid=clo-ecad3d64d9981f81 capc=0 argc=1 arity=65
+leaf clo-ecad3d64d9981f81 0 "\x02:vval"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

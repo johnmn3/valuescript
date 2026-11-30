@@ -1,0 +1,44 @@
+vs-record 1
+name eve.bin/line-at
+source vendor/eve/src/eve/bin.cljc
+span sha256:22b5a8b5cbc3ff36b4412f4330fad47ae189ade5a167574c73f46405676cb98a 210
+module meta meta.wasm sha256:a6b54980188f75f905c47b5a75e1d6ebca2bd6d3999a2aa36d5f8fbef05444f0 996 kind=0
+module fn fn.wasm sha256:74758a02e663227216163510f3c28d297bb04fb51eb6673fd04103b863523a55 2350 kind=1 arity=67
+leaf meta 0 "eve.bin/line-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The line of b spanning absolute offsets [s, e): a view sharing b's window and pin."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01s"
+leaf meta 17 "\x01e"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay-1414753326"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:c"
+leaf fn 3 "vs.core/rt-field"
+leaf fn 4 "\x02:sio"
+leaf fn 5 "\x02:blk"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "\x02:pin"
+leaf fn 9 "eve.bin/Bin--vs-shape"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/rt-struct-alloc-t"
+leaf fn 12 "vs.core/rt-struct-set-mut"
+inline eve.bin/Bin--vs-new
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

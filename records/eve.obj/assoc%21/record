@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/assoc!
 source vendor/eve/src/eve/obj.cljc
 span sha256:3b86743ef1e274d18569949c6521dcd438a9acc05d73be8dca8ba99b41d2eafe 237
-module meta meta.wasm sha256:b526c89a3b3974911d7b6b09e6144374db765c4ea9802839775dc92e851cc4ed 745 kind=0
-module fn fn.wasm sha256:5d4d8574d47a3c21b439a1150f93559156df740ef9edd586eb6e998e2ab74138 921 kind=1 arity=67
+module meta meta.wasm sha256:a86de06121803f8e81df9e48854866ddef41d48c3e29c0bc325a7ca38ce4babc 823 kind=0
+module fn fn.wasm sha256:6d798ec56474277fe36a9ee2f12e36e15782a56784557d9216c367b7a5aab4ea 1080 kind=1 arity=67
 leaf meta 0 "eve.obj/assoc!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -41,5 +41,5 @@ leaf fn 15 "\x02:type"
 leaf fn 16 "eve.obj.impl/write-field!"
 inline eve.obj.impl/-obj-parts
 inline eve.obj/field-info
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

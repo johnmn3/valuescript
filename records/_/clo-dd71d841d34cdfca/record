@@ -2,12 +2,11 @@ vs-record 1
 name clo-dd71d841d34cdfca
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8cea453c144ba2a96c91384dcac04f908f2e8198b1f25af606888c16f11a49a0 570
-order 1010997
-module clo-dd71d841d34cdfca clo-dd71d841d34cdfca.wasm sha256:19c67068f8c38984d66184199949fe95cf3e956b6c0b0a7ec0d9f2ed441580d2 491 kind=1 cid=clo-dd71d841d34cdfca capc=0 argc=1 arity=65
+module clo-dd71d841d34cdfca clo-dd71d841d34cdfca.wasm sha256:4b01ea82ada93554f6f9033f06a1e03bcdce5a13984efcedbc864b5e969171b9 589 kind=1 cid=clo-dd71d841d34cdfca capc=0 argc=1 arity=65
 leaf clo-dd71d841d34cdfca 0 "vs.core/prog-h-vs-type"
 leaf clo-dd71d841d34cdfca 1 "eve.flat.chunk/TypedVal"
 leaf clo-dd71d841d34cdfca 2 "lookup-value"
 leaf clo-dd71d841d34cdfca 3 "vs.core/prog-h-type-key"
 leaf clo-dd71d841d34cdfca 4 "vs.core/num-equals"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

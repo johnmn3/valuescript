@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-form-use-ops
 source src/vs/analyzer.vs
 span sha256:3aeaac4adddce3dcd790ad3851a4073bf2b1bfcd4e49db8246404e34aad83093 1426
-module fn fn.wasm sha256:b151ed0f6e212a1e808de9654b2d3c3b58849b961106ab49b0aceab4681a174b 2639 kind=1
+module fn fn.wasm sha256:b4b6854032e73590c6870a830b56949c7f4da1fe4631320b1043c925cb77e61a 2711 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "js-nth"
@@ -17,4 +17,4 @@ leaf fn 10 "refer"
 leaf fn 11 "vs.analyzer-scope/spec-opt"
 leaf fn 12 "all"
 layout value
-minter d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488 cutoff=b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057

@@ -1,12 +1,12 @@
 == fn
 vs-pos 1 relative
-341 2 2 25 2 34
-348 2 2 14 2 63
-366 2 -1 36 -1 62 vs.core/prog-h-stream-takers
-372 2 3 52 3 61
-379 2 3 25 3 72 vs.core/prog-h-stream-state
-381 2 3 62 3 71
-388 2 3 25 3 72 vs.core/prog-h-stream-state
-444 2 3 12 3 73
-451 2 -1 36 -1 62 vs.core/prog-h-stream-takers
-458 0 0 0 0 0
+b0+11 2 2 25 2 34
+b0+15 2 2 14 2 63
+b0+23 2 2 3 3 74
+b0+25 2 3 52 3 61
+b0+29 2 3 25 3 72 vs.core/prog-h-stream-state
+b0+31 2 3 62 3 71
+b0+35 2 3 25 3 72 vs.core/prog-h-stream-state
+b0+67 2 3 12 3 73
+b0+71 2 2 3 3 74
+b0+75 0 0 0 0 0

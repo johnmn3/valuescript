@@ -1,0 +1,81 @@
+vs-record 1
+name eve.thread.cell/handle!
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:faf45bc121f0fa86df8c60986f07a6904810f96074acb98bc24e6844c84fd78d 633
+module meta meta.wasm sha256:cb86cb268075f198d77e7e1621b446a19c56b70c3beeb836aa407df43c17d002 879 kind=0
+module value value.wasm sha256:dd4c0cafadb8e3d30bc019092c152c66cd7f327ac30e6de237c453ef674c5991 475 kind=2
+module meta.1 meta.1.wasm sha256:8d6967caa8566bce1fdee3744e276380b0ab774a7dcb253e3455e1468419cb2e 698 kind=0
+module fn fn.wasm sha256:043a777021e12235f3ee564813cf2b0c69604432ba6d606434ec2417a768fe03 2823 kind=1 arity=65
+leaf meta 0 "eve.thread.cell/handle!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread.cell"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01handle!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "One message received inside an eve.thread loop: eve.thread's own acted on, any other kept for the thread."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.thread.cell/handle!"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.thread.cell/handle!"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.thread.cell"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01handle!"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:eve.thread/op"
+leaf fn 2 "contains?"
+leaf fn 3 "get"
+leaf fn 4 "\x02:wake"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "eve.thread.cell/*loop*"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:st"
+leaf fn 9 "update"
+leaf fn 10 "\x02:woken"
+leaf fn 11 "conj"
+leaf fn 12 "\x02:id"
+leaf fn 13 "swap!"
+leaf fn 14 "\x02:work"
+leaf fn 15 "\x02:unschedule"
+leaf fn 16 "\x02:task"
+leaf fn 17 "eve.thread.cell/run-routed-task!"
+leaf fn 18 "\x02:result"
+leaf fn 19 "eve.thread.cell/accept-result!"
+leaf fn 20 "\x02:pool"
+leaf fn 21 "\x02:dead"
+leaf fn 22 "\x02:name"
+leaf fn 23 "eve.thread.cell/pools"
+leaf fn 24 "deref"
+leaf fn 25 "eve.thread.cell/IPoolEngine--vs-t--on-member-update!"
+leaf fn 26 "vs.core/rt-ptab-call2"
+leaf fn 27 "\x02:foreign"
+leaf fn 28 "\x02:eve.thread/exit"
+leaf fn 29 "eve.thread.cell/thread-pools"
+leaf fn 30 "eve.thread.cell/IPoolEngine--vs-t--on-exit!"
+leaf fn 31 "\x02:eve.thread/stop"
+leaf fn 32 "\x02:member"
+leaf fn 33 "assoc"
+leaf fn 34 "\x02:stop"
+inline eve.thread.cell/-on-member-update!
+inline eve.thread.cell/exit-notice!
+inline eve.thread.cell/find-pool
+inline eve.thread.cell/foreign!
+inline eve.thread.cell/member-pool
+inline eve.thread.cell/st
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

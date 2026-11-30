@@ -3,7 +3,7 @@ name vs.interop/-str1
 source src/vs/interop.vs
 span sha256:64b5330d0d9b24b3fff935da17ab54d4dacebf0fd03f0d6e90ca9dfa15bf1803 445
 order 1000000
-module fn fn.wasm sha256:6db183f71e4595ca71e4f6de6349612f51473aa3f356a2fddd74a0acf59f1a66 1780 kind=1 arity=65
+module fn fn.wasm sha256:5ac9e0efd3b500cd8826b7269bf004743b831a54165810b5c633a91b03060229 1902 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "less-than"
 leaf fn 2 "map?"
@@ -22,4 +22,4 @@ leaf fn 14 "first"
 leaf fn 15 "rest"
 leaf fn 16 "vs.interop/-java-to-string"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

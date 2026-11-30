@@ -1,0 +1,11 @@
+vs-record 1
+name clo-b8832708544f753f
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:8b57cf0324164eabc78f670da76048353442a56bc7afbe6b11494cc64fed359e 726
+module clo-b8832708544f753f clo-b8832708544f753f.wasm sha256:16bb5f1af8200ef173c15540ae2b5536d2194d439e48ecdd3f010e2157680ac6 484 kind=1 cid=clo-b8832708544f753f capc=0 argc=1 arity=65
+leaf clo-b8832708544f753f 0 "some?"
+leaf clo-b8832708544f753f 1 "lookup-value"
+leaf clo-b8832708544f753f 2 "rest"
+leaf clo-b8832708544f753f 3 "every?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
