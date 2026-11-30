@@ -610,10 +610,8 @@
 (defn embed-build!
   "term/hosts/c/build --if-stale: true when vs-embed exists and no source beside it (a .c file, `build`) is newer, else
    when it is built now — cc against the wasmtime C API (WASMTIME_C_API, else ~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-
-   linux-c-api), written beside and renamed into place, `built …` on stderr as the bash's build says it. The compiler's
-   own output (its warnings) goes to vs-embed.build.log beside it, never the user's stderr (R1 G16: a first run printed
-   gcc's warnings); the `built` line names the log when it holds any. false, the reason on stderr naming the log, when
-   it cannot be."
+   linux-c-api), written beside and renamed into place, `built …` on stderr as the bash's build says it. false, the
+   reason on stderr, when it cannot be."
   [ctx]
   (let [d (embed-dir ctx) e (str d "/vs-embed")
         et (fs/mtime e)
@@ -629,16 +627,11 @@
           (let [tmp (str e "." (fs/unique))
                 r (h/proc-run ["cc" "-O2" "-Wall" "-Wextra" "-Wno-unused-parameter" (str "-I" api "/include") "-o" tmp
                                (str d "/vs-embed.c") (str d "/bench.c") (str d "/mesh.c") lib "-lpthread" "-ldl" "-lm"]
-                              {:in :null :out :capture :err :capture})
-                log (str e ".build.log")
-                said (str (:out r) (:err r))
-                _ (fs/write-file log said)
-                note (if (= "" (str/trim said)) "" (str "; the compiler's output: " log))]
+                              {:in :null :out :capture :err :capture})]
+            (b/err! ctx (str (:out r) (:err r)))
             (if (and (= 0 (:exit r)) (fs/rename tmp e))
-              (do (b/errln! ctx (str "built " e " against " api " (" (.slice (b/file-sha ctx lib) 0 16) " libwasmtime.a)" note)) true)
-              (do (fs/unlink tmp)
-                  (b/errln! ctx (str "vs: the C embedder " e " did not build (cc exited " (:exit r) "); the compiler's output: " log))
-                  false))))))))
+              (do (b/errln! ctx (str "built " e " against " api " (" (.slice (b/file-sha ctx lib) 0 16) " libwasmtime.a)")) true)
+              (do (fs/unlink tmp) false))))))))
 
 (defn trap-frames
   "trap_frames: when the stderr text `err` holds a wasm backtrace and the module `m` its map, the frames read through
