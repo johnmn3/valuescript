@@ -18,6 +18,20 @@
                               run.endive/wasi {:mvn/version "1.2.0"}}
                  :jvm-opts ["-XX:ActiveProcessorCount=1" "-XX:+UseSerialGC" "-Xss64m"]
                  :main-opts ["-m" "vs.host.endive-bench"]}
+  ;; TD-8 PERF harness, scoreboard rows 16–18: clojure -M:jar-points machine|pack|spawn|jvm … (no CPU pin:
+  ;; `machine` reads the box firsthand; the jvm point keeps the endive-bench posture below)
+  :jar-points {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                            run.endive/runtime {:mvn/version "1.2.0"}
+                            run.endive/wasm {:mvn/version "1.2.0"}
+                            run.endive/wasi {:mvn/version "1.2.0"}}
+               :jvm-opts ["-Xss64m"]
+               :main-opts ["-m" "vs.host.jar-points"]}
+  :jar-points-1cpu {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                                 run.endive/runtime {:mvn/version "1.2.0"}
+                                 run.endive/wasm {:mvn/version "1.2.0"}
+                                 run.endive/wasi {:mvn/version "1.2.0"}}
+                    :jvm-opts ["-XX:ActiveProcessorCount=1" "-XX:+UseSerialGC" "-Xss64m"]
+                    :main-opts ["-m" "vs.host.jar-points"]}
   ;; its live test: clojure -M:endive-jit-test
   :endive-jit-test {:extra-paths ["test"]
                     :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
