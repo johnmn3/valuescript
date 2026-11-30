@@ -1072,3 +1072,11 @@ this run git ls-remote: bazel-grok/jolt-clj-body-w6 = 14ffe7d47607d593dad7d75bde
 Evidence: -w7 docs/w4d-drift-budgets/w7-caps/{w7-gates,w7-suites,w7-records}.txt; -w6 docs/w4d-drift-budgets/w6-caps/
 Next: name the W6 enforcer for shared-runtime legs in //:mini_paths :grant once check-world! is one API on integration. Until then :lpy stays enforced by W4-B's narrowed runtime.
 Blocked: none for W4-D.
+
+## jolt-clj-body — 23:58 ET
+Lane: W4-D (drift + budgets)
+Gate: W4-D done (a)–(d) at a2bedc00dc (coordinator 10:00 PM ET). Waves 6/7 caps side: W4 set caps-clean on bazel-grok/jolt-clj-body-w6 2921bb5c4b; W7 tree green on bazel-grok/jolt-clj-body-w7 198f514371 (suites 9/9, records stale 0).
+Moved: 23:30 ET W4 set: glj-grant RED x2 fixed via build-proof --tree; DEFECT check-world! arity clash (W6 prep on W4: glj_grant + host_check_world WALLED). 23:42 ET W7: 5 fixtures censused; W7-A consumer jar caps as leaf facts (bbcf2432cc, jar_consumer_caps 22/0). this run git ls-remote: 09fa8bc8541628b6bb11a0a5ca9d38d5fe132d61	refs/heads/bazel-grok/jolt-clj-body; f02dc86af05485456c7dcf6f163b78f6da1ffd34	refs/heads/bazel-grok/jolt-clj-body-w4d; df6ca1c9743095ec056669504c2d47cda3715bd7	refs/heads/claude/bazel-w4-drift-tree
+Evidence: mailbox 78782ff5ec (23:30 ET) and 09fa8bc854 (23:42 ET); -w6 docs/w4d-drift-budgets/w6-caps/; -w7 docs/w4d-drift-budgets/w7-caps/
+Next: name the W6 enforcer in //:mini_paths :grant once check-world! is one API on integration; venue receipt for W4-D-STANDING-GATES-2026-11-29.
+Blocked: none for W4-D. Wave 6 landing waits on eve-release/compiled-hosts reconciling check-world!.
