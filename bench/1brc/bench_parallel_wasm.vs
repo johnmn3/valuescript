@@ -13,7 +13,7 @@
 ;;           (thread-future runs inline)
 ;; Parallel: transform with vs/wasm-threads/transform.py, then run under a
 ;;           mesh host (term/hosts/wasmtime/vs-mesh or wasm-threads/mesh.mjs) with --workers 4 -- or
-;;           `vs mesh bench_parallel_wasm.vs --workers 4 -- <file> 4` in one step.
+;;           `vs run bench_parallel_wasm.vs <file> 4` in one step.
 (ns brc-wasm
   (:require [vs.thread :refer [thread-future thread-join thread-worker-loop]]))
 

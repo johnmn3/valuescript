@@ -713,15 +713,21 @@
           (finally (fs/unlink ef)))))))
 
 (defn run-workers
-  "The run's worker count: VS_WORKERS (`--workers N` sets it), else the online CPUs (`getconf _NPROCESSORS_ONLN`), else 1.
-   A count of 1 is a one-core run (`--workers 1`, or a one-CPU machine) — never a fallback."
+  "The run's thread count: a thread a core — the online CPUs (`getconf _NPROCESSORS_ONLN`), else 1 — capped by
+   VS_MAX_THREADS (`--max-threads N` sets it). A count of 1 is a one-core run (a cap of 1, or a one-CPU machine) — never
+   a fallback. There is no worker count to give (operator 2026-11-30: \"In Clojure/Java we don't specify thread count;
+   it's implied\"): VS_WORKERS is refused, naming the cap."
   [ctx]
-  (let [w (or (env ctx "VS_WORKERS")
-              (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})]
+  (when-let [w (env ctx "VS_WORKERS")]
+    (die (str "VS_WORKERS (" w ") is gone: a run takes a thread a core; cap the threads with VS_MAX_THREADS=N (or --max-threads N)") 2))
+  (let [c (or (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})]
                 (when (= 0 (:exit r)) (str/trim (or (:out r) ""))))
-              "1")]
-    (when-not (and (re-matches #"[0-9]+" w) (pos? (parse-long w))) (die (str "run: --workers is a count >= 1, not '" w "'") 2))
-    (parse-long w)))
+              "1")
+        c (if (and (re-matches #"[0-9]+" c) (pos? (parse-long c))) (parse-long c) 1)
+        m (env ctx "VS_MAX_THREADS")]
+    (when (and m (not (and (re-matches #"[0-9]+" m) (pos? (parse-long m)))))
+      (die (str "VS_MAX_THREADS is a count >= 1, not '" m "'") 2))
+    (if m (min c (parse-long m)) c)))
 
 ;; EVERY RUN IS MULTI-THREADED (operator, 2026-11-22: "Nobody wants a single threaded thing that for multi threaded
 ;; requires `clj mesh`"; 2026-11-27: "There's just no such thing as a \"mesh\" verb in clojure world. Nor a \"make it
@@ -1008,10 +1014,10 @@
                            {:in :inherit :out :inherit :err :inherit
                             :env {"VS_HOST_CMD" (str (b/aot ctx) " --host --inherit-env --dir /::/")}}))))))
 
-(defn- with-workers
-  "ctx with VS_WORKERS the parsed `--workers N` when one was given"
-  [ctx w]
-  (if w (assoc-in ctx [:env "VS_WORKERS"] w) ctx))
+(defn- with-max-threads
+  "ctx with VS_MAX_THREADS the parsed `--max-threads N` when one was given"
+  [ctx m]
+  (if m (assoc-in ctx [:env "VS_MAX_THREADS"] m) ctx))
 
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
@@ -1021,12 +1027,12 @@
     (case (:do p)
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
       :compile (:exit (b/compile-file ctx (:file p) (assoc (:options p) :out (:out (:options p)))))
-      :run (:exit (run-program (with-workers ctx (:workers p)) (:file p) :run (:args p) false))
+      :run (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :run (:args p) false))
       :repl (repl-run ctx)
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
       :build (build-run ctx (:args p))
-      :eval (:exit (run-program (with-workers ctx (:workers p)) (:file p) :eval (:args p) false))
+      :eval (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :eval (:args p) false))
       :eval-form (with-scratch ctx "vs-e"
                    (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
                      (run-eval-file-bb ctx (str t "/e.vs") (:args p))))

@@ -23,8 +23,8 @@
 #   spells a shell flag reaches the program after it. `vs count` runs no program and still refuses them.
 #
 # THE CLI (bin/vs, a bash launcher, execs `vs-wasm-leg --cli "$@"`; its exit code is this script's):
-#   vs run [--workers N] <file.vs>        compile, link and run the program, multi-threaded (a worker a core; 1 = one
-#                                         thread; VS_WORKERS too) — THE DEFAULT MESH; program output only — RUN CONTRACT
+#   vs run [--max-threads N] <file.vs>    compile, link and run the program, multi-threaded (a thread a core; at most
+#                                         N, or VS_MAX_THREADS; 1 = one thread) — THE DEFAULT MESH; program output only — RUN CONTRACT
 #   vs <file.vs>                          the same
 #   vs eval <file.vs>                     run the program as `run` does, then print its LAST value (nil included) as the
 #                                         boot interpreter printed it — EVAL CONTRACT below
@@ -445,7 +445,7 @@ set -uo pipefail
 # prelude edit with no builder or launcher change is served the old module — VS_MESH_RUN_CACHE=0 turns the cache off.
 case "$0" in */*) _vsfast="${0%/*}" ;; *) _vsfast="$(dirname "$(command -v "$0")")" ;; esac
 . "$_vsfast/mesh-fast"
-if [ "${1:-}" = --cli ] && [ "${2:-}" = mesh ]; then _mesh_fast "$_vsfast/.." "$0" "${@:3}"; fi
+# (no `--cli mesh` fast path: there is no mesh verb, John 2026-11-30 "fix it"; bin/vs serves `vs run` from the cache)
 VSROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # LIBS_DIR — the libraries beside vs/ in the repository vs/ is nested in (<repo>/libs, each laid out as the
 # repository it will be extracted to: libs/README.md): every libs/<lib>/src is a library root after <vsroot>/src, so
@@ -575,12 +575,12 @@ version() { sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$VSROOT/package.json" |
 usage() {
   cat <<'EOF'
 usage:
-  vs run [--workers N] <file.vs> [args…]
-                                        compile and link the program through valuescript.wasm, then run it on
-                                        N workers (default: one a core; --workers 1 or VS_WORKERS=1 runs it on one
-                                        thread; a program the mesh cannot take runs on one thread, said on stderr);
-                                        the working directory preopened at /; the args are the program's own,
-                                        bound to *command-line-args*
+  vs run [--max-threads N] <file.vs> [args…]
+                                        compile and link the program through valuescript.wasm, then run it
+                                        multi-threaded over one shared memory, a thread a core (--max-threads N
+                                        or VS_MAX_THREADS caps the threads; 1 runs it on one core); the working
+                                        directory preopened at /; the args are the program's own, bound to
+                                        *command-line-args*
   vs <file.vs>                          the same
   vs eval <file.vs>                     run the program (as vs run), then print its last value
   vs -e | --eval '<form>' [-q]          eval an inline form
@@ -606,16 +606,6 @@ usage:
                                         the .vs suite under test/, one artifact run per file; --jobs N files at
                                         a time; no pattern = the suite plus two legs (up1-smoke, eval-parity);
                                         --rebank rewrites the receipt from a full green run (vs test --help)
-  vs mesh <file.vs> [--host embed | wasmtime | node] [--workers N] [-- args…]
-                                        run the program on the worker mesh: compiled (as vs compile), rewired
-                                        for threads by wasm-threads/transform.py, run on N worker threads over one
-                                        shared memory by a mesh host -- embed (default): the C embedder,
-                                        term/hosts/c/vs-embed mesh (built on first use); wasmtime: term/hosts/
-                                        wasmtime/vs-mesh (python3 + the published `wasmtime` package); node:
-                                        wasm-threads/mesh.mjs. A repeat run of an unchanged program on embed is
-                                        served from THE MESH RUN CACHE (no compile, no transform; VS_MESH_RUN_CACHE=0
-                                        off). N defaults to the online CPU count. Exits with the program's code
-                                        (134 a trap, 1 a host failure)
   vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>
                                         edit <file> in Veil, the code editor: on this terminal, or in a browser
                                         (xterm.js); every edit is saved as it is made · C-q quit · C-z undo;
@@ -2872,12 +2862,14 @@ split_file_args() {
     case "$a" in
       --)         dd=1 ;;
       -q|--quiet) ;;                          # preamble flag: nothing to suppress here
-      --workers)  [ "$mode" = run ] || unknown_option "$a"; wnext=1 ;;   # THE DEFAULT MESH (below): before the file
+      --max-threads) [ "$mode" = run ] || unknown_option "$a"; wnext=1 ;;   # THE DEFAULT MESH (below): the cap, before the file
+      --workers|--workers=*) [ "$mode" = run ] || unknown_option "$a"   # gone (John 2026-11-30 1:15 PM ET), as on the front
+                  die "run: --workers is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)" 2 ;;
       -*)         unknown_option "$a" ;;
       *)          FILE="$a" ;;
     esac
   done
-  [ "$wnext" = 0 ] || die "run: --workers needs a count" 2
+  [ "$wnext" = 0 ] || die "run: --max-threads needs a count" 2
   if [ "$mode" = count ] && [ ${#PROG_ARGS[@]} -gt 0 ]; then
     die "\`vs count\` takes one program file and no program arguments" 2
   fi
@@ -2890,9 +2882,11 @@ split_file_args() {
 # file, else VS_WORKERS, else the online CPUs; 1 is the single-threaded run as before. A program the mesh cannot take
 # (no embedder and none builds here, or the thread transform refuses it) runs single-threaded, said on stderr once.
 run_default_mesh() {   # <file> — never returns when it runs the program; returns to run it single-threaded
-  local w="${RUN_WORKERS:-${VS_WORKERS:-}}"
-  [ -n "$w" ] || w="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 1)"
-  case "$w" in ''|*[!0-9]*|0) die "run: --workers is a count >= 1, not '$w'" 2 ;; esac
+  [ -z "${VS_WORKERS:-}" ] || die "VS_WORKERS is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)" 2
+  local m="${RUN_WORKERS:-${VS_MAX_THREADS:-}}" w   # RUN_WORKERS: --max-threads N, a cap (John 2026-11-30 1:15 PM ET)
+  case "$m" in '') ;; *[!0-9]*|0) die "run: --max-threads is a count >= 1, not '$m'" 2 ;; esac
+  w="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 1)"
+  [ -z "$m" ] || [ "$w" -le "$m" ] || w="$m"
   [ "$w" -gt 1 ] || return 0
   # the run contracts the embedder does not take keep the one-thread run: THE INLINER's run row (VS_INLINING=1: wasmtime's
   # -C inlining=y) and a named wasmtime binary (WASMTIME_BIN: the run is that binary's, and its absence exits 4)
@@ -4680,7 +4674,8 @@ cli_entry() {
     detranspile)    shift; cli_detranspile "$@" ;;
     dwarf)          shift; cli_dwarf "$@" ;;
     test)           shift; test_mode "$@" ;;
-    mesh)           shift; cli_mesh "$@"   # returns only on THE DEFAULT MESH's fallback: the program runs on one thread
+    mesh)           [ "${VS_MESH_RUN_CACHE_SKIP:-}" = 1 ] || die "there is no \`vs mesh\`: every \`vs run\` is multi-threaded, a thread a core — run it with \`vs run <file.vs>\` (see \`vs --help\`)" 2
+                    shift; cli_mesh "$@"   # internal only (the run cache's miss: vs-embed mesh --cache-entry); returns only on THE DEFAULT MESH's fallback
                     [ "${VS_MESH_FALLBACK:-0}" = 1 ] && [ -n "${FILE:-}" ] && run_program "$FILE"; exit 1 ;;
     edit)           shift; cli_edit "$@" ;;
     inspect)        shift; cli_inspect "$@" ;;

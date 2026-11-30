@@ -33,7 +33,8 @@
 (ns vs.src-cmd {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cst :as cst]
-            [vs.src-api :as api]))
+            [vs.src-api :as api]
+            [vs.main.help :as help]))
 
 (def read-subs ["find" "refs" "callers" "overview" "history" "status"])
 (def write-subs ["rename!" "insert!" "undo!"])
@@ -42,52 +43,8 @@
 
 (defn -in? [xs x] (some (fn [y] (= y x)) xs))
 
-(def help-lines
-  ["vs src / vs src! — structural reads and edits of Clojure-family source (.vs .clj .cljc .cljs .edn)."
-   ""
-   "  vs src  <file>                                  list all defs"
-   "  vs src  <file> <name> [path...]                 print a def, or the node at a path inside it"
-   "  vs src  <file> [<name> [path...]] --json        the same as JSON: [{name, kind}...] / {name, source}"
-   "  vs src  find <pattern> [paths...]               symbols and keywords whose text holds <pattern>"
-   "  vs src  refs <ns/name> [paths...]               references (aliases, :refer, same-namespace names)"
-   "  vs src  callers <ns/name> [paths...]            call sites"
-   "  vs src  overview [paths...]                     each namespace's defs: type, arity, line, docstring"
-   "  vs src  history <ns|file> [name]                the version history of a file (or of one def)"
-   ""
-   "  vs src! <file> <name> [path...] -- <src>        replace a def or the node at a path"
-   "  vs src! <file> <name> [path...] --remove        remove a def or the node at a path"
-   "  vs src! <file> assoc-in <name> [path...] -- <src>"
-   "  vs src! <file> dissoc <name> [path...]"
-   "  vs src! <file> update-in <name> [path...] -- <fn>   (fn <the node, read>), printed back"
-   "  vs src! <file> --eval '<expr>'                  evaluate with src, src!, src-defs, src-raw in scope"
-   "  vs src! rename! <ns/old-name> <new-name> [paths...]"
-   "  vs src! insert! <ns/anchor> <position> -- <src>  position: before | after | body-start | body-end"
-   "  vs src! undo! <file>                            restore the version before the last write"
-   "  vs src! <file> save [--force]                   write the file's buffer to the file (--force: over a file"
-   "                                                  changed on disk since it was read)"
-   "  vs src! <file> revert                           discard the buffer: the file's bytes again"
-   "  vs src! <file> eval [<name> [path...]]          evaluate a def of the buffer (after its ns form), or all of it"
-   "  vs src  status                                  the files whose buffers hold unsaved edits"
-   ""
-   "A write reaches the file's buffer, not the file: the registry keeps it (a version, at once), reads see it, and"
-   "save writes it (--save on any write saves what it changed). VS_SRC_EVAL_ON_SAVE=1: save evaluates the file too."
-   ""
-   "Also accepted: find <file> <pattern> · refs|callers <file> <name> · history <file> [name] ·"
-   "  src! <file> <name> [path...] assoc-in|dissoc|update-in ... · src! <file> <old> rename! <new> ·"
-   "  src! <file> insert! [<anchor> [path...] <position>] -- <src> (no anchor: at the end of the file; a path: before/after the node there) · src! <file> undo! ·"
-   "  src! save|revert <file> · src! eval <file> [<name> [path...]]"
-   ""
-   "A path segment is a form index (0 = the head) or a map key (:host). [paths...] default to the working directory."
-   "Every file read is kept in the registry (VS_SRC_CACHE, default ${XDG_CACHE_HOME:-~/.cache}/vs-src/registry): a later"
-   "command reads it from there while the file is unchanged; every write is a version (vs src history), undone by"
-   "vs src! undo!."
-   ""
-   "Examples:"
-   "  vs src  app.vs                               # list all defs"
-   "  vs src  app.vs create-user                   # print the def"
-   "  vs src  app.vs config 2 :host                # :host value in config map"
-   "  vs src! app.vs create-user 3 -- '[name contact]'"
-   "  vs src! app.vs old-fn --remove"])
+;; the help lives in vs.main.help (one source with `vs src --help`, which the front answers without compiling this)
+(def help-lines help/src-help-lines)
 
 (defn -help! [ctx] (doseq [l help-lines] ((:out ctx) l)) 0)
 

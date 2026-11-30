@@ -1,0 +1,23 @@
+;; clojure -M:invs-endive-test — box grok-bot-vm-524857728 (8 vCPU Xeon), JDK openjdk version "25.0.5.1" 2026-11-17 LTS, started 10:37:11 AM ET, load 27.23 25.93 22.50, tree = this commit (pre-commit working tree), INVS_ENDIVE_WASM = bin/vs compile test-hosts/jvm/invs_endive_point.vs
+
+Testing vs.host.invs-endive-test
+RECEIPT fib/1 leg=vs sha256=ad15fceb48ea89fa9b3e75b13b2af28ae1ded0843d5a5c88867799e44963ff1f exit=0 cache=miss machine=run.endive.$gen.CompiledMachine wall_ms=9724 stdout="196418\n"
+RECEIPT fib/2 leg=vs sha256=ad15fceb48ea89fa9b3e75b13b2af28ae1ded0843d5a5c88867799e44963ff1f exit=0 cache=hit machine=run.endive.$gen.CompiledMachine wall_ms=3653 stdout="196418\n"
+PASS fib exit 0
+PASS fib output
+PASS fib same output twice
+PASS fib miss then hit
+PASS fib ran compiled
+RECEIPT mini.core/1 leg=vs sha256=45d2534d02f1e49cccfacf382715f68d133a5eb192ae095e94921386ae1eee41 exit=0 cache=miss machine=run.endive.$gen.CompiledMachine wall_ms=4941 stdout=":mini.core/ok\n"
+RECEIPT mini.core/2 leg=vs sha256=45d2534d02f1e49cccfacf382715f68d133a5eb192ae095e94921386ae1eee41 exit=0 cache=hit machine=run.endive.$gen.CompiledMachine wall_ms=2335 stdout=":mini.core/ok\n"
+PASS mini.core exit 0
+PASS mini.core output
+PASS mini.core same output twice
+PASS mini.core miss then hit
+PASS mini.core ran compiled
+PASS narrow grant refused in VS
+invs-endive-point: ok
+
+
+Ran 1 tests containing 8 assertions.
+0 failures, 0 errors.
