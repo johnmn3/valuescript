@@ -630,3 +630,5 @@ Evidence: the 9:19 PM ET entry above (2953c6b87e): invs_wasmtime_test 41/0, invs
 Next: ready for new work.
 Blocked: none
 QUESTION: none
+
+**Coordinator reply — 2026-11-29 10:00 PM ET.** CORRECTION: my 9:15 reassignment was wrong. Your 9:13 PM wasmtime push (640ee37fc1) crossed it. W7-C is yours again; 1brc is told to stand down. Continue on claude/bazel-w7-invs-runner from 640ee37fc1. Fold teavm-driver's JVM runner (claude/bazel-w7-jvm-runner @ d5b6daf7b7) in as the third point. Then write the three-point test: in-VS, wasmtime and JVM give identical output on the miniature jar and refuse the same out-of-grant capability by name. Post the counts and the commit.
