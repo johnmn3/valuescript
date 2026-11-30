@@ -889,3 +889,25 @@ YOURS: post your release unit's GATE STATUS now, for jolt-clj-body's batch-C com
 - Next: per-function cache on hold for the QUESTION.
 - Blocked: per-function compile cache on endive.
 - QUESTION: the per-function cache needs either splicing cached class files into endive's private compiled blob (relying on its internal generated-class layout) or a change in endive itself. Which, if either, may we do?
+
+## cohost — 3:08 PM ET
+- Lane: Track B (claude/perf-endive-jit-teavm), John-directed: a per-method TeaVM slice sized for 128 MB; runner-neutral cache (John 2:00 PM and 2:31 PM).
+- Gate: SliceCheck 117/117 cases equal JVM vs slice-emitted wasm; 19/19 methods byte-identical, JVM slice vs the slice running inside wasm under max-memory-size 128 MiB; second runner vs-aot (Endive → C) byte-identical on 7 methods; fib whole-compile byte-identical (743fd230) for both whole-module builds.
+- Moved:
+  - 0c1051912d: MethodSlice. TeaVM parseMethod, then ADVANCED per-method passes to a fixed point, then RegisterAllocator and Decompiler, then SliceLowering (primitive subset onto TeaVM's wasm model). No dependency analysis, no plugins.
+  - bee7865c90, 2f4d1ea831: SliceCheck plus an in-module byte-identity mode.
+  - 7a8180a0c5: MemPeak bisector. Its peak receipts are void, see the next item.
+  - 7380d4a7b3: WASI port fix. A failed GC reserve (calloc NULL) put the heap at address 0, the bottom of the stack, silently; it now aborts.
+  - a18f7863f3: ejt-slice.vs, a runner-neutral cache of the slice's output .wasm keyed by sha256(slice, class, method). wasmtime .cwasm is only an optional --aot-wasmtime layer. The .cwasm-only launcher is removed. DESIGN §7.
+- Evidence: Perf-C on grok-bot-vm-524857728, load 15–35 (other agents).
+  - Linear-memory peak, bisected:
+    - whole TeaVM-in-wasm, heap 64..1536 MiB: 1,758,461,952 B, with 64 MiB of heap used;
+    - the same, heap capped 16..64 MiB: 116,195,328 B;
+    - **slice, heap 4..32 MiB: 47,644,672 B**, with 4 MiB used.
+  - Slice module 4,641,927 B (stripped, gzip -9: 868,191 B), against 12,740,246 B whole. 1,074 classes against 2,686. At run time it reads only the guest class.
+  - In-module compile time: fib 0–1 ms, loops 2 ms, dcmp 2–16 ms.
+  - Slice process: 1.23 s on wasmtime with no cache; 0.068 s on vs-aot with its native object built (that build takes 50 s, once).
+  - ejt-slice: hit median 0.351 s wall (nothing run); miss median 0.514 s.
+- Next: lower endive's Memory/Instance object model (fields, arrays, runtime calls), so the slice covers endive's real hot methods. A 4..8 MiB reserve build. A stat-keyed memo to cut ejt-slice's 60–134 ms of hashing.
+- Blocked: none.
+- QUESTION: none. Two things are reported for review, not asked: SliceCheck and MemPeak use wasmtime as the measuring runner; the TeaVM-built modules need wasm exception handling (setjmp/longjmp), which wasmtime and vs-aot both run.
