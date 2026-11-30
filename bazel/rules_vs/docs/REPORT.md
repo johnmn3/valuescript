@@ -1,5 +1,45 @@
 # W3-C PREP — rules_vs core — REPORT
 
+## Update 2026-11-29 ~14:00 ET — miniature convergence (close-out item 3): W3-B's generator output used unedited
+
+**W3C-2 passed on J** at d8df138f (Toby's commit: worker reuse across builds, build2 0 actions, three-way PROVEN
+across 5 sources). This change sits on top of it and doesn't touch rules_vs or the worker.
+- **Re-copied:** `examples/miniature/bazel/gen/` is now `claude/bazel-w3-starlark @65f0138a` `test-fixtures/build/mini/bazel/gen/`
+  verbatim, including `keys.edn` (the key table that was missing before). The diff against the generator's tree is 0 bytes,
+  and gen.manifest checks 3 × OK (`evidence/w3-miniature-shape/gen-diff.txt`). The only content change from our old copy
+  is the load line: `@rules_vs//vs:defs.bzl` became `//bazel/rules_vs/vs:defs.bzl`.
+- **Shape: the workspace root is the MINIATURE PROJECT ROOT** (`examples/miniature`, its own module). It is not the
+  valuescript checkout root. `//bazel/rules_vs` resolves inside that module.
+  - **Why not the checkout root:** the generated BUILD names its sources `//:src/mini/{app.vs,core.cljc,unused.vs}`,
+    and the generator's labels (keys.edn, the harness) are `//src/mini:*`. Both mean that `//:` is the generator's
+    project root, test-fixtures/build/mini. At the valuescript root, `//:src/mini/*` doesn't exist (the files are at
+    `test-fixtures/build/mini/src/mini/`), and the package would be `//test-fixtures/build/mini/bazel/gen/src/mini`.
+    Making that work means editing generator output, which the freshness gate forbids. It would also need a root
+    MODULE.bazel; integration (9f2bdd2a) has none, and adding one makes the whole repo a Bazel workspace, which is a
+    cross-lane decision this item doesn't need.
+  - So the coordinator's "the gate workspace is the checkout root" holds when read as the miniature checkout's root
+    (the generator's `//:`). In that sense no label move was needed.
+  - **How //bazel/rules_vs resolves:** a two-file re-export package, `examples/miniature/bazel/rules_vs/vs/`
+    (BUILD.bazel with `exports_files(["defs.bzl"])`, plus defs.bzl). defs.bzl loads `@rules_vs//vs:defs.bzl` and
+    `providers.bzl` and re-exports `vs_library` and `VsInfo`. Because the real defs.bzl is still loaded inside
+    @rules_vs, its `Label("//tools:worker.vs")`, `Label("//tools:worker_srcs")` and `Label("@vs//…")` defaults keep
+    resolving in rules_vs. So the //tools labels need no change.
+  - Rejected alternatives:
+    - A symlink `bazel/rules_vs -> ../../..` would create a cycle: the @vs tree glob and `//...` would hit infinite
+      symlink expansion.
+    - Loading rules_vs's defs.bzl as a main-repo file would turn `//tools` into the miniature's own //tools, which
+      doesn't exist.
+- **Box proofs (no Bazel):**
+  - buildifier `-mode=check -lint=warn` is clean on every non-generated .bzl/BUILD/MODULE file under bazel/rules_vs,
+    shim included.
+  - Static label check: every file the generated load and srcs name exists from the miniature root.
+  - The emulated persistent worker handled 6 requests in one pid with the same keys.
+  - The harness had 6 sources (spec, engine-a, engine-b = ds-lanes 7848c9431a, engine-b-own, generator, and the new
+    generator-table = the committed keys.edn). Result: "equal 3 · differ 0 · three-way PROVEN", exit 0
+    (`evidence/w3-miniature-shape/`).
+- **Job:** W3C-3 re-runs the gate in this shape. The old session draft is renumbered W3C-4.
+
+
 ## Update 2026-11-29 ~13:10 ET — the J build-step failure "src/mini/core.cljc (No such file or directory)": FIXED
 
 **Root cause (re-derived on the box, discriminator below):** a WASI preopen *symlink escape*, not the /vs1-cwd

@@ -1,0 +1,13 @@
+# Naming-only stubs for the W3-D sister_runtime targets.
+# Do not run Bazel on hatch or this box (README / JOB-QUEUE / coordinator holds).
+# digests are left empty until a venue build measures them.
+
+load(":sister_runtime.bzl", "sister_runtime")
+
+sister_runtime(name = "endive", sister = "endive")
+
+sister_runtime(name = "wasm_cpython", sister = "wasm_cpython", version = "3.13.18", platform = "wasm32-wasip1")
+
+sister_runtime(name = "glojure", sister = "glojure", version = "0.7.22")
+
+sister_runtime(name = "teavm", sister = "teavm", version = "0.14.1-c1", platform = "wasmgc")

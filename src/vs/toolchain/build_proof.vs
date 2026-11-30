@@ -19,6 +19,7 @@
      name their extensions.
    · a component-model import names its interface directly: module \"wasi:io/streams\" (an @version suffix
      is stripped) proves that interface when the registry carries it.
+   · teavm-caps — the TeaVM sister's host import groups (teavmDate, teavmConsole, teavmJso, …) → interfaces (W4-A).
    · link-modules — THE LINK's own module universe (the kernel modules of src/vs/kernel/wasm and the
      linktools corpus): an import of a sibling module, satisfied by another module at link time. It proves
      no host capability and is reported as :link, in the open — the set is enumerated here, never a
@@ -99,6 +100,27 @@
    "eval"    #{"vsx:eval"}
    "threads" #{"vsx:threads"}})
 
+(def teavm-caps
+  "the TeaVM sister's host import groups (TeaVM 0.14 wasm-gc runtime; served by hosts/teavm-sister/sister.py) → the
+   interfaces each call reaches, keyed [module name] with \"*\" for a whole group. MEASURED 2026-11-29 (W4-A): a
+   wasm-gc module of the fork at atom.broker lane-m/teavm-c1-j6 @ 8023e82a imports from teavmDate, wasm:js-string,
+   teavmJso, teavm, teavmConsole (and env.memory, a :link). java.nio.file does NOT cross: TeaVM's classlib serves it
+   from an in-memory file system, so no filesystem import appears. teavmJso is the runtime's JavaScript interop door:
+   it can reach any host function, so it proves the host extension, never nothing. Names not listed are UNKNOWN."
+  {["teavmDate" "*"]                  #{"wasi:clocks/wall-clock"}
+   ["teavmConsole" "putcharStdout"]   #{"wasi:cli/stdout"}
+   ["teavmConsole" "putcharStderr"]   #{"wasi:cli/stderr"}
+   ["teavmMath" "random"]             #{"wasi:random/insecure"}
+   ["teavmMath" "*"]                  #{}
+   ["wasm:js-string" "*"]             #{}
+   ["teavm" "takeStackTrace"]         #{}
+   ["teavm" "decorateException"]      #{}
+   ["teavm" "createWeakRef"]          #{}
+   ["teavm" "deref"]                  #{}
+   ["teavmJso" "*"]                   #{"vsx:host"}
+   ["teavmAsync" "*"]                 #{}
+   ["teavmMemory" "*"]                #{}})
+
 (def link-modules
   "THE LINK's own module universe: imports of these are satisfied by sibling modules at link time and
    prove no host capability. Enumerated from the shipped corpus (the kernel modules of
@@ -130,6 +152,9 @@
         {:caps (get frame-caps family) :class :capability}
         {:caps #{} :class :unknown}))
 
+    (or (contains? teavm-caps [module name]) (contains? teavm-caps [module "*"]))
+    {:caps (get teavm-caps [module name] (get teavm-caps [module "*"])) :class :capability}
+
     (contains? cap/capabilities (strip-version module))
     {:caps #{(strip-version module)} :class :capability}
 
@@ -152,7 +177,7 @@
    order · :proven #{registry names} · :unknown [the :unknown rows]}. Refuses (the reader's ex-info) what
    is not a module."
   [b]
-  (let [m (wasm/parse b)
+  (let [m (wasm/parse-imports b)
         rows (mapv (fn [imp] (import-row (:bytes m) imp)) (:imports m))]
     {:imports rows
      :proven (into #{} (mapcat (fn [r] (:caps r)) rows))

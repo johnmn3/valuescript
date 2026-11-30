@@ -152,6 +152,26 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-tags-java",
+    ns = "vs.toolchain.build-tags-java",
+    srcs = ["//:src/vs/toolchain/build_tags_java.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.cap",
+        ":vs.toolchain.build-keys",
+        ":vs.toolchain.wasm",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.bytes",
     ns = "vs.toolchain.bytes",
     srcs = ["//:src/vs/toolchain/bytes.vs"],
