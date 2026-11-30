@@ -1,0 +1,3 @@
+=== check-caps-drift /workspace/bazel-vs-impl/lanes/w7-int/vs @ 3d31e385d6 09:15:08 ET (no staged out/)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/w7-int/vs: 379 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (8 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+exit 0

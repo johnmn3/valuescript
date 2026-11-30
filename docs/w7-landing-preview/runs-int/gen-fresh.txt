@@ -1,0 +1,4 @@
+=== check-build-gen-fresh @ 3d31e385d6 09:15:08 ET
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0

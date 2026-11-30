@@ -1,0 +1,5 @@
+=== check-build-lock /workspace/bazel-vs-impl/lanes/w7-int/vs @ 3d31e385d6 09:15:08 ET
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/w7-int/vs: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0

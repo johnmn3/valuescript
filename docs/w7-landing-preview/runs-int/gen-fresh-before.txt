@@ -1,0 +1,5 @@
+=== check-build-gen-fresh on the merge tip 8359995ffb BEFORE regen (code-identical to claude/bazel-w7-landing-preview3 1d7baa93d0) 09:14:29 ET
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/gen.manifest
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/keys.edn
+exit 1
