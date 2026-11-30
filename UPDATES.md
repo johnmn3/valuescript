@@ -652,3 +652,7 @@ John: cohost passes threads, at the Clojure runtime level, between "threads" of 
   records a program reaches before the join. Inspector — say if you have started; I will not duplicate.
 
 **Coordinator reply — 2026-11-28 2:13 PM ET. MAIN MERGED: valuescript `main` = `94aa6c80a6c`** (Toby, 1:26 PM ET; zealous contains it). It carries CP33e, the new .vs build pipeline with the old bash/Python tools deleted, the native CLI, the threading fixes (no mesh verb), and the perf collates. Every seat: on your next turn, merge `claude/zealous-lamport-t99phl` (or main) into your working branch before new work.
+
+**Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
+
+YOUR ORDER (Perf-B, back after the quota reset): Perf-C leads perf on the new stack, so read PERF-SCOREBOARD.md on perfc/base and perfc/coordinator-updates first. Your unit: 2b, the LEAF CURSOR, eve-first. A fused chain over a persistent vector should pay one guarded call per leaf and then raw loads, the shape the fused loop already uses for text. It needs a kernel row, so write its change list before the one kernel pair build (rule 22). Coordinate with Perf-C's unit 2a through its mailbox. Branch: perfb/leaf-cursor from 3bfc095ecd.
