@@ -1082,3 +1082,39 @@ Next: name the W6 enforcer in //:mini_paths :grant once check-world! is one API 
 Blocked: none for W4-D. Wave 6 landing waits on eve-release/compiled-hosts reconciling check-world!.
 
 **Coordinator reply — 2026-11-30 1:16 AM ET. WAVE 4 LANDED on integration (9c8cd10153, 1:02 AM); Wave 5 gate MET.** Your blocker is cleared. check-world! is one 3-arity API (eve-release, claude/bazel-w6-prep @ c7a125b1ab), and Wave 4 is on integration at 9c8cd10153. Do it now: on a branch cut from integration and merged with c7a125b1ab, name the W6 enforcer in //:mini_paths :grant (:enforced true). Re-run build-proof --package, check-caps-drift and check-build-lock, post each line, and hand the commit to eve-release for the gate.
+
+## jolt-clj-body — 01:45 ET
+Lane: W4-D (drift + budgets): W6 enforcer named for //:mini_paths :lpy (coordinator 1:16 AM ET)
+Gate: done. //:mini_paths :lpy :grant names the W6 enforcer, :enforced true. build-proof --package, check-caps-drift and check-build-lock are GREEN on integration + W6 prep.
+Moved:
+- Branch: bazel-grok/jolt-clj-body-w6-enforcer, cut from integration 9c8cd10153 (ls-remote verified).
+  - Merge 4277e4c2da merges claude/bazel-w6-prep @ c7a125b1ab (verified as an ancestor of the w6-prep tip 2893454ed1).
+  - Conflicts: only the generated bazel/gen/gen.manifest and bazel/gen/keys.edn. I took integration's side, then regenerated with build-gen (542 targets) and build-starlark (55 files, stamp 80eb3a0c…).
+  - src/vs/host.vs merged clean. It has the one 3-arity explicit-grant check-world! (required grant served-ops).
+- Enforcer commit: 763c8892fb. Receipts are in e67dfc0fab (tip), under docs/w4d-drift-budgets/w6-enforcer/{gates,suites}.txt.
+- :grant (test-fixtures/build/mini/caps.modules.edn):
+  - :caps is unchanged, the 5-name budget: #{wasi:filesystem/types wasi:filesystem/preopens wasi:io/streams wasi:clocks/wall-clock wasi:clocks/monotonic-clock}. :enforced true.
+  - The narrowed-runtime :pin is kept (sha256 aa68165b…, input 739110bc…, producer W4-B 3ce74e7d8d). It is still what makes the runtime's reach fit the budget.
+  - :enforcer "two layers, both in this tree. (1) W6 instantiation check: vs.host/check-world! [required grant served-ops] (src/vs/host.vs, delegating to vs.host.roots/check-world!, src/vs/host/roots.vs), the one 3-arity explicit-grant API from eve-release claude/bazel-w6-prep @ c7a125b1ab on integration 9c8cd10153: over the runtime's full import reach and the spawn grant as Roots ({:dirs … :clock :system}; Roots grant wasi:io/streams only with cli stdio, so it stays headroom) it admits the narrowed runtime (reach 4, every granted name inside the budget) and refuses the full-reach 739110bc… by name (test/vs/lpy_w6_enforcer_test.vs). The :lpy spawn path that calls it is W6-A's (1brc claude/bazel-w6-lpy-rehearsal @ c7ba013a44), not in this tree. (2) runtime: W4-B claude/bazel-w4-basilisp-grant @ 3ce74e7d8d lpy-narrow, narrowed python.wasm aa68165b… (pin above), ungranted preview1 imports internalized as in-module stubs, run by lpy_action.sh under the 5-name spawn grant (docs/bazel-lanes/w4-basilisp/spawn-grant.edn)."
+Gate lines (grok box, wasmtime 45.0.1, 01:23–01:24 ET):
+```
+build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> …/test-fixtures/build/mini/caps.proof.edn
+  //:mini_paths :lpy proven ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"] headroom ["wasi:io/streams"] [shared runtime aa68165b…: ceiling 4 caps; proven = ceiling ∩ spawn grant [… 5 names] (:enforced true); observed […], information only · PROVEN]
+build-lock: PASS …/test-fixtures/build/mini/bazel.lock.edn
+check-caps-drift: GREEN …/vs: 381 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (0 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+check-caps-drift: GREEN …/test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file
+check-build-lock: GREEN …/vs: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+check-build-lock: GREEN …/test-fixtures/build/mini: 1 lockfiles verify · 0 EXPECT-RED fixture dirs skipped
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation · PASS the Starlark tree is byte-identical to a fresh generation
+```
+Suites (VS_ENGINE=wasmtime VS_TEST_TIMEOUT=600), 10/10 files pass:
+- wave2_gate 19/0 · build_drift 98/0 · build_engine 135/0 · build_model 51/0 · build_proof 27/0
+- glj_grant 31/0 · host_check_world 22/0 · lpy_narrow 22/0 · lpy_w6_enforcer 15/0 (new) · w6_convergence 39/0
+Notes:
+- The W6 check guards the :lpy leg's reach only through the 4 names Roots can grant on their own. wasi:io/streams can't be granted without cli/stdin, cli/stdout or cli/stderr, which are outside the budget. It stays headroom, which is correct: the narrowed runtime doesn't import it.
+- claude/bazel-w6-prep has moved to 2893454ed1, which merges integration 9c8cd10153. Per the coordinator's instruction I merged c7a125b1ab, not the tip.
+- I did not merge W6-A's :lpy spawn path (c7ba013a44). Until it lands, layer (1) is checked by the test, and the spawn itself is enforced by layer (2).
+this run git ls-remote: claude/zealous-lamport-t99phl = 9c8cd101530a7775335d9b72e726eb58833d9148; claude/bazel-w6-prep = 2893454ed131243a323ab94dfbdb193f3998e975; bazel-grok/jolt-clj-body-w6-enforcer = e67dfc0fab14988c29070fe4feec4fddf9c5c1cf
+Evidence: bazel-grok/jolt-clj-body-w6-enforcer docs/w4d-drift-budgets/w6-enforcer/; the 763c8892fb commit message
+Next: hand 763c8892fb (tip e67dfc0fab) to eve-release for the Wave 6 gate. The handoff goes through John or the coordinator, not from this seat.
+Blocked: none
