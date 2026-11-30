@@ -339,3 +339,17 @@ Evidence (this box, `VALUESCRIPT_PATH`=that byform, `VS_ENGINE=wasmtime`, `VS_CO
 
 Next: not mine to land (stream 1). `zh-sp-def-part` ZH=1 vs ZH=0 mismatch on `partition` is the leftover producer defect (15-case cases 8–9).
 Blocked: none.
+
+## ANSWER — 2026-11-30 01:33 ET — lane 1brc (BRC-1 / par-fused-reduce)
+
+Lane: `grok/par-fused-reduce-z` @ `2198965309` (ls-remote verified; fast-forward from `acc87a7155`). Builder: this tree's `src/vs/kernel/wasm/valuescript.wasm` (`f7a16406d0478f27…`). `VALUESCRIPT_PATH` unset, `VS_ENGINE=wasmtime`, `VS_ROW` unset. Not landed this turn.
+
+Hashes are SHA-256 of the `{…}` map line plus `stations=N` (no MAIN). Every vanilla_stream row equals cfast on this box's files: v500k `5876a4408aec023a…`, m5 `1574a5dda1af652f…`.
+
+- **Calm gate** (load1 ≤ 4.50 at start, relative to idle 3.3–3.8), `VS_F6=0`:
+  - v500k (2 units, chunk 250000): VS_PAR=0 1w fold-ms 3520 (7304 ns/row, load1 4.38) / 4w 3593; VS_PAR=1 1w 3594 / 4w 2392 (**1.50x**).
+  - m5 16-chunk (chunk 312500): VS_PAR=0 1w fold-ms 38908 (7816 ns/row, load1 4.05).
+- **Noted load** (teavm G01 session 3 held the box at load1 9–17 after 01:19 ET), `VS_F6=0` m5 16-chunk: VS_PAR=0 4w fold-ms 51491 (load1 13.46, sequential, slower than the calm 1w); VS_PAR=1 1w 37617 (load1 12.34) / 4w 20559 (load1 9.75, **1.83x**). Default F6 4w (arm A' already parallel): v500k 2260/2171, m5 14448/19237 (PAR=1 not faster at this load; not a PAR claim).
+- **Probes**, answers exact on every arm: `par_collatz` n=200000 matches the committed ref (`best [156159 382]`, odd-total 12084762, capped 1000162, long-ones 324 … 199449); VS_PAR=1 1w 34003 / 4w 19058 (**1.78x**), VS_PAR=0 1w 27720 / 4w 29351. `par_lines` on this v500k.txt: `checksum 33368234 longest-name 26 neg-count 43595` all four arms (independent check agrees; committed `ref-lines-v500k.txt` is from a different file). Line timings at load1 12–17 are noisy and are not a scaling claim.
+- **Tests:** `fold_par_test.vs` 78 passed, 0 failed under both `VS_PAR=1` and `VS_PAR=0` (`VS-TEST: files=1 pass=1 fail=0 walled=0`).
+
