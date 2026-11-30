@@ -138,3 +138,64 @@ Result: **PASS** — `PACKAGED 1 legs of 1 targets`; `//:mini_paths :lpy` proven
 
 W4-B-2 is a receipt request, not a blocker: confirm the ceiling map, the 5-name grant, the instantiation trap on `environ_sizes_get`, and that the grant was not widened. Script / pin: `docs/bazel-lanes/w4-basilisp/JOB-REQUEST-W4-B-2.md`.
 
+
+
+## Narrowed python.wasm (in-module environ/args, 2026-11-29 7:32 PM ET)
+
+Coordinator 7:15 PM ET (mailbox `2a4301f501`): the 5-name grant must not add
+`cli/environment`. Deliver a `python.wasm` whose environ/args are satisfied
+inside the module, so it imports none of `environ_*` or `args_*`.
+
+The follow-on tool `bazel/rules_vs/tools/lpy-narrow/narrow_python_wasm.py`
+internalizes those imports (and the other ungranted extras: `proc_exit`,
+`random_get`, `sched_yield`, `sock_*`, and the mixed `fd_read` / `fd_write` /
+`poll_oneoff`, which otherwise prove cli stdio / `io/poll` from the import
+section). The full-reach rehearsal ceiling (14 interfaces, `739110bc…`) stays
+on file. The narrowed blob is not in git.
+
+- Narrowed sha256 `aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf`
+  (size 7087551). Two tool runs, equal sha. Input: rehearsal `739110bc…`.
+- Import list: 28 `wasi_snapshot_preview1` names, **no** `environ_*` or
+  `args_*` (and none of the other extras). Ceiling, re-derived from that
+  import section: the 4 names `filesystem/types`, `filesystem/preopens`,
+  `clocks/wall-clock`, `clocks/monotonic-clock` — a subset of the 5-name
+  budget (`io/streams` is only proven by `fd_read`/`fd_write` in
+  preview1-caps). File: `evidence/python.wasm-narrowed-ceiling.edn`.
+- In-module defaults (no host `cli/environment`): `PYTHONHASHSEED=0`,
+  `SOURCE_DATE_EPOCH=0`, `PYTHONDONTWRITEBYTECODE=1`, argv0
+  `cross-build/wasm32-wasip1/python.wasm`. Truly empty environ calls
+  `random_get` from `_Py_HashRandomization_Init`; truly empty argv leaves
+  the stdlib unresolved (`encodings`). `lpy_action.sh` feeds the compile
+  argv/environ through a preopen (`__lpy_argv` / `__lpy_environ`), which
+  is granted filesystem, not a grant widening.
+- `bazel build //:mini_paths` twice from `bazel/rules_vs/examples/lpy-mini`
+  under the official 5-name grant (`LPY_GRANT=on`) on this narrowed
+  runtime: **PASS**. Unit
+  `0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6`,
+  pyc `116a2be9…` / `d39d5650…` — equal to the full-reach rehearsal Bazel
+  pair (env-from-file vs the old host `--env` did not change the pycs).
+  Build 2 was an action-cache hit. Exact run line:
+  `evidence/grant/narrow/run-line.txt`. The first prefix attempt used
+  a `Lib` symlink pointing outside the WASI preopen and failed to find
+  encodings; the working prefix hardlinks `Lib/` inside the tree.
+- Tests (`VS_ENGINE=wasmtime`, `bin/vs test` of the five files):
+  `files=5 pass=5 fail=0 walled=0`. Expected greens unchanged:
+  `build_tags_py_test` 34/0, `lpy_determinism_test` 13/0,
+  `lpy_prove_test` 36/0, `lpy_grant_test` 122/0; new
+  `lpy_narrow_test` 1/0 (import section ⊆ grant and no environ_*/args_*,
+  two-build sha evidence, unit `0b9603ff…` / pyc `116a2be9…` /
+  `d39d5650…`). Additive; `:startup-blocked` and the official-grant
+  trap tests on the unrehearsed blob stay.
+- W4-D `build-proof --package` against the narrowed runtime (W4-D tip
+  `dba46001c2`, packaging sources overlaid only; that branch was not
+  patched). No spawn-grant record (default grant = the 5-name budget,
+  `:enforced false`). Result: **PASS** — `PACKAGED 1 legs of 1 targets`;
+  ceiling 4 ⊆ budget 5; proven the 4 names; headroom `io/streams`;
+  `:enforced false`; status **PROVEN** without relying on the grant.
+  Runtime digest `aa68165b…`, 28 imports. The same result on the
+  checked-in import-section fixture `2ad616d3…`. Evidence:
+  `docs/bazel-lanes/w4-basilisp/evidence/grant/narrow/w4d-package-proof.txt`
+  and `w4d-caps.proof.edn`.
+
+JOB REQUEST W4-B-3 is a receipt request, not a blocker:
+`docs/bazel-lanes/w4-basilisp/JOB-REQUEST-W4-B-3.md`.

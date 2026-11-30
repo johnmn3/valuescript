@@ -62,4 +62,8 @@
  :startup-blocked {:capability "wasi:cli/environment"
                    :import "wasi_snapshot_preview1/environ_sizes_get"
                    :why "wasilibc __wasilibc_initialize_environ from __wasm_call_ctors / _start; CPython cannot start without argv/environ. Confirmed with PYTHONHASHSEED=0. Not added to the grant."}
+ :narrowed-runtime {:sha256 "aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf"
+                     :import-count 28
+                     :ceiling "docs/bazel-lanes/w4-basilisp/evidence/python.wasm-narrowed-ceiling.edn"
+                     :unit-digest "0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6"}
 }

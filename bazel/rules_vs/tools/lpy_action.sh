@@ -160,5 +160,28 @@ while [ "$i" -le "$n" ]; do
   i=$((i + 1))
 done
 
+# The narrowed python.wasm has no cli/environment imports, so wasmtime
+# --env / argv do not reach the guest. The runtime reads NUL-separated
+# __lpy_argv and __lpy_environ from a preopen instead (defaults baked
+# in if the files are missing: argv0 + PYTHONHASHSEED=0 etc.).
+HARNESS="${LPY_HARNESS:-${TMPDIR:-/tmp}/lpy-harness-$$}"
+mkdir -p "$HARNESS"
+{
+  printf '%s\0' "cross-build/wasm32-wasip1/python.wasm"
+  printf '%s\0' "/tools/$COMPILE_BASE"
+  for a in "$@"; do
+    printf '%s\0' "$a"
+  done
+} > "$HARNESS/__lpy_argv"
+{
+  printf 'PYTHONHASHSEED=%s\0' "${PYTHONHASHSEED:-0}"
+  printf 'SOURCE_DATE_EPOCH=%s\0' "${SOURCE_DATE_EPOCH:-0}"
+  printf 'PYTHONDONTWRITEBYTECODE=1\0'
+  if [ -n "$SITE" ]; then
+    printf 'PYTHONPATH=/site\0'
+  fi
+} > "$HARNESS/__lpy_environ"
+CMD="$CMD --dir $HARNESS::/lpy-harness"
+
 # shellcheck disable=SC2086
 exec $CMD $ENV_ARGS "$WASM" /tools/"$COMPILE_BASE" "$@"
