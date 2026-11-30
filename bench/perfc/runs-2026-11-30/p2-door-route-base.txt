@@ -1,0 +1,18 @@
+== base pair 4ce95931 (release-2-perf b547f4ad) · 20:00:56Z
+== default · loadavg 5.02 6.05 6.23
+ROW plain-reduce 49950000 med 2135.25269 min 2011.30497
+ROW map-inc-reduce 50050000 med 1703.71587 min 1508.60693
+DONE
+== VS_F6=0 · loadavg 4.59 4.02 4.89
+ROW plain-reduce 49950000 med 2010.16737 min 1982.11795
+ROW map-inc-reduce 50050000 med 773.23188 min 771.18651
+DONE
+== VS_PAR=0 · loadavg 4.54 4.30 4.34
+ROW plain-reduce 49950000 med 1999.08648 min 1982.82244
+ROW map-inc-reduce 50050000 med 1447.59856 min 1435.95979
+DONE
+== VS_F1=0 · loadavg 2.14 4.02 4.68
+ROW plain-reduce 49950000 med 1981.53974 min 1972.8659
+ROW map-inc-reduce 50050000 med 3331.78675 min 3204.37761
+DONE
+ALLDONE

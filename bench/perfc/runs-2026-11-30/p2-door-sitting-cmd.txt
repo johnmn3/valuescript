@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# session helper: one side of the vector door's sitting. usage: doorside.sh <label> <valuescript.wasm> <valuescript-core.wasm> <out>
+T=/home/user/valuescript/.claude/worktrees/agent-acc532f649e8a5f26
+cd "$T" || exit 2
+LBL=$1; P=$2; C=$3; O=$4
+export VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH="$P" VALUESCRIPT_CORE_PATH="$C"
+echo "== side $LBL · pair $(sha256sum "$P" | cut -c1-16) · core $(sha256sum "$C" | cut -c1-16) · $(date -u +%FT%TZ)" > "$O"
+for k in 1 2 3; do
+  echo "== dispatch_rows --workers 1 (n 1000 4096) run $k · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+  /home/user/bin/probe bin/vs run --workers 1 bench/perfc/dispatch_rows.vs 1000 4096 >> "$O" 2>&1
+done
+for k in 1 2 3; do
+  echo "== p2_flat_rows (vec-reduce, vec-nth) run $k · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+  VS_WORKERS=1 /home/user/bin/probe bin/vs run bench/perfc/p2_flat_rows.clj 100000 >> "$O" 2>&1
+done
+echo SIDE-DONE >> "$O"

@@ -1,0 +1,62 @@
+== side base-4ce95931 · pair 4ce95931a56eed7f · core 6f92f3d91cf88bc6 · 2026-11-30T19:55:07Z
+== dispatch_rows --workers 1 (n 1000 4096) run 1 · loadavg 5.71 6.63 6.36
+workers 1
+ROW core-chain n 1000 reps 200 ns/call-med 1955318.955 ns/call-min 1539911.745 ns/el-med 1955.318955 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1852459.035 ns/call-min 1743188.305 ns/el-med 1852.459035 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1866968.33 ns/call-min 1685061.975 ns/el-med 1866.96833 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 289502.3 ns/call-min 278494.16 ns/el-med 289.5023 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 8630973.5 ns/call-min 8392178.583333334 ns/el-med 2107.1712646484375 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 8184299.895833333 ns/call-min 6842841.729166667 ns/el-med 1998.1200917561848 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 1.0707329020833334E7 ns/call-min 8225827.5 ns/el-med 2614.093999226888 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 1767002.2291666667 ns/call-min 1040737.8125 ns/el-med 431.39702860514325 spawned/call 0.0 answer 0
+DONE
+== dispatch_rows --workers 1 (n 1000 4096) run 2 · loadavg 6.24 6.58 6.36
+workers 1
+ROW core-chain n 1000 reps 200 ns/call-med 1468148.265 ns/call-min 1444333.615 ns/el-med 1468.148265 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1475047.635 ns/call-min 1469824.505 ns/el-med 1475.047635 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1934637.45 ns/call-min 1646093.885 ns/el-med 1934.63745 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 216816.16 ns/call-min 213246.485 ns/el-med 216.81616 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 7055376.520833333 ns/call-min 6766885.4375 ns/el-med 1722.5040334065754 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 7181903.125 ns/call-min 7057465.104166667 ns/el-med 1753.3943176269531 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 8400798.104166666 ns/call-min 7698883.270833333 ns/el-med 2050.976099650065 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 980935.5208333334 ns/call-min 947326.2708333334 ns/el-med 239.48621114095053 spawned/call 0.0 answer 0
+DONE
+== dispatch_rows --workers 1 (n 1000 4096) run 3 · loadavg 5.49 6.41 6.35
+workers 1
+ROW core-chain n 1000 reps 200 ns/call-med 1633273.665 ns/call-min 1451978.81 ns/el-med 1633.273665 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1540789.785 ns/call-min 1489176.16 ns/el-med 1540.789785 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1660112.565 ns/call-min 1634248.635 ns/el-med 1660.112565 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 218761.245 ns/call-min 217107.43 ns/el-med 218.761245 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 7758482.354166667 ns/call-min 6910463.375 ns/el-med 1894.1607309977214 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 8399042.645833334 ns/call-min 6919608.0625 ns/el-med 2050.547520955404 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 9933743.583333334 ns/call-min 8852761.166666666 ns/el-med 2425.2303670247397 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 1076681.0625 ns/call-min 971882.1458333334 ns/el-med 262.86158752441406 spawned/call 0.0 answer 0
+DONE
+== p2_flat_rows (vec-reduce, vec-nth) run 1 · loadavg 5.90 6.37 6.34
+ROW vec-conj 100000 med 1561.37579 min 1542.81112
+ROW flat-fill 100000 med 15.73281 min 15.59341
+ROW mapv-reduce 50250000 med 3568.32206 min 3485.55121
+ROW flat-map-reduce 50250000 med 1828.97019 min 1810.36997
+ROW vec-nth 49950000 med 1214.22903 min 988.91852
+ROW vec-reduce 49950000 med 1937.71603 min 1834.48063
+ROW flat-sum 49950000 med 715.38463 min 705.23042
+DONE
+== p2_flat_rows (vec-reduce, vec-nth) run 2 · loadavg 4.16 3.91 4.87
+ROW vec-conj 100000 med 1557.83444 min 1428.64582
+ROW flat-fill 100000 med 18.41761 min 14.86399
+ROW mapv-reduce 50250000 med 3753.46001 min 3466.88768
+ROW flat-map-reduce 50250000 med 1837.99157 min 1814.2977
+ROW vec-nth 49950000 med 1093.26392 min 1023.98743
+ROW vec-reduce 49950000 med 1796.34377 min 1749.79986
+ROW flat-sum 49950000 med 694.24437 min 684.40576
+DONE
+== p2_flat_rows (vec-reduce, vec-nth) run 3 · loadavg 4.39 4.26 4.33
+ROW vec-conj 100000 med 1438.68579 min 1413.28655
+ROW flat-fill 100000 med 15.86118 min 15.05746
+ROW mapv-reduce 50250000 med 3493.6893 min 3348.05356
+ROW flat-map-reduce 50250000 med 1785.89455 min 1784.32236
+ROW vec-nth 49950000 med 986.89676 min 982.17488
+ROW vec-reduce 49950000 med 2168.11582 min 1823.67468
+ROW flat-sum 49950000 med 697.45908 min 696.25774
+DONE
+SIDE-DONE
