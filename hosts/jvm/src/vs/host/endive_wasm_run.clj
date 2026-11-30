@@ -34,16 +34,47 @@
         (and trap (not (w/null? trap))) (w/message w/wasm_trap_message trap)
         :else ""))
 
+(defn compile-settings
+  "wasmtime's compile settings from -Dvs.wasmtime.compile=k=v,… (strategy=cranelift|winch, opt=none|speed|size,
+   regalloc=backtracking|single-pass, parallel=y|n, pooling=y|n, exceptions=y|n; Winch does not take exceptions=y); unset keys keep wasmtime's defaults -> a sorted map"
+  []
+  (into (sorted-map)
+        (for [kv (.split (System/getProperty "vs.wasmtime.compile" "") ",") :when (seq kv)
+              :let [[k v] (.split ^String kv "=" 2)]]
+          [k v])))
+
+(defn engine-key
+  "the engine part of the cache key: engine-flags, plus the compile settings when any are set (a default run's keys
+   are unchanged)"
+  []
+  (let [s (compile-settings)]
+    (if (empty? s) engine-flags (str engine-flags "," (clojure.string/join "," (for [[k v] s] (str k "=" v)))))))
+
 (defn engine
   "a wasmtime engine configured as `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W
-   max-wasm-stack=67108864` (wasmtime's own compile cache NOT loaded: compile times here are compiles)"
+   max-wasm-stack=67108864` (wasmtime's own compile cache NOT loaded: compile times here are compiles), with the
+   compile settings applied"
   []
-  (let [cfg (w/wasm_config_new)]
+  (let [cfg (w/wasm_config_new)
+        pick (fn [k m] (when-let [v (get (compile-settings) k)]
+                         (if (contains? m v) (get m v) (throw (ex-info (str "vs.wasmtime.compile: " k "=" v " (one of " (keys m) ")") {})))))]
     (w/wasmtime_config_wasm_threads_set cfg true)
     (w/wasmtime_config_shared_memory_set cfg true)
-    (w/wasmtime_config_wasm_exceptions_set cfg true)
+    (w/wasmtime_config_wasm_exceptions_set cfg (not= "n" (get (compile-settings) "exceptions")))
     (w/wasmtime_config_async_stack_size_set cfg (+ 67108864 2097152))
     (w/wasmtime_config_max_wasm_stack_set cfg 67108864)
+    (when-let [v (pick "strategy" {"auto" 0 "cranelift" 1 "winch" 2})] (w/wasmtime_config_strategy_set cfg v))
+    (when-let [v (pick "opt" {"none" 0 "speed" 1 "size" 2})] (w/wasmtime_config_cranelift_opt_level_set cfg v))
+    (when-let [v (pick "regalloc" {"backtracking" 0 "single-pass" 1})] (w/wasmtime_config_cranelift_regalloc_algorithm_set cfg v))
+    (when-let [v (pick "parallel" {"y" true "n" false})] (w/wasmtime_config_parallel_compilation_set cfg v))
+    (when (pick "pooling" {"y" true "n" false})
+      ;; one instance per run: a pool of one of each
+      (let [p (w/wasmtime_pooling_allocation_config_new)]
+        (w/wasmtime_pooling_allocation_config_total_memories_set p 4)
+        (w/wasmtime_pooling_allocation_config_total_tables_set p 4)
+        (w/wasmtime_pooling_allocation_config_total_stacks_set p 4)
+        (w/wasmtime_pooling_allocation_config_total_core_instances_set p 4)
+        (w/wasmtime_pooling_allocation_strategy_set cfg p)))
     (w/wasm_engine_new_with_config cfg)))
 
 (defn compile!
@@ -118,7 +149,7 @@
 (defn key-of
   "the cache key: sha256 of input sha256 · backend version · level · wasmtime version · engine flags"
   [in-sha level]
-  (sha256-hex (.getBytes (str "endive-wasm/" ew/backend-version "/O" level "/wasmtime-" wasmtime-version "/" engine-flags "/" in-sha) "UTF-8")))
+  (sha256-hex (.getBytes (str "endive-wasm/" ew/backend-version "/O" level "/wasmtime-" wasmtime-version "/" (engine-key) "/" in-sha) "UTF-8")))
 
 (defn- write-atomic! [^String p ^bytes b]
   (let [tmp (Path/of (str p ".tmp-" (.pid (ProcessHandle/current)) "-" (System/nanoTime)) (into-array String []))]
@@ -257,7 +288,7 @@
   (let [d (Files/createTempDirectory "vs-aot-train" (make-array java.nio.file.attribute.FileAttribute 0))
         in (str (.resolve d "t.wasm")) cache (str (.resolve d "cache"))]
     (try
-      (Files/write (.resolve d "t.wasm") ^bytes train-module (make-array java.nio.file.OpenOption 0))
+      (Files/write (.resolve d "t.wasm") ^bytes train-module ^"[Ljava.nio.file.OpenOption;" (make-array java.nio.file.OpenOption 0))
       (let [ef (future (engine))]
         (dotimes [_ 2]
           (let [t0 (System/nanoTime) p (prepare-file! ef in 1 cache) t1 (System/nanoTime)
