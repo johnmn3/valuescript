@@ -114,6 +114,27 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-jit",
+    ns = "vs.toolchain.build-jit",
+    srcs = ["//:src/vs/toolchain/build_jit.vs"],
+    deps = [
+        ":vs.toolchain.build-cas",
+        ":vs.toolchain.build-jar",
+        ":vs.toolchain.build-keys",
+        ":vs.toolchain.build-proof",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-keys",
     ns = "vs.toolchain.build-keys",
     srcs = ["//:src/vs/toolchain/build_keys.vs"],
