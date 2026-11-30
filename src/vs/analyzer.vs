@@ -10948,7 +10948,19 @@
         nil
         (let [prev-vars (deref zh-site-vars)
               _ (reset! zh-site-vars nil)
-              c2 (zh-sp-pipe-or-src (form-nth f (dec n)) locals ns)
+              ;; THE BARE SOURCE IS NO COUNT / LAST SITE (perf-C 2026-11-30): a count or a last written directly over a
+              ;; fresh source with no combinator between them has nothing to release, and the releasing walk plus its
+              ;; guard cost far more than the terminal as written. MEASURED (the pair landed at be0250104688, builder
+              ;; 4ce95931a56eed7f, against the old shipped pair f7a16406 — and against the same pair with VS_ZH=0,
+              ;; which reads as the old one; one worker, n = 20,000, ns and allocations an op, bench/perfc/zh_rows.vs):
+              ;; (count [i i]) 2,165 / 2 -> 44,551 / 36 · (count {:a i :b i}) 16,393 / 27 -> 109,796 / 117 ·
+              ;; (count #{i (inc i)}) 15,822 / 27 -> 81,591 / 78 · (last [i i]) 3,592 / 3 -> 45,251 / 37 ·
+              ;; (count (range 8)) 26,445 / 25 -> 98,087 / 88 · (count (vec (list i i))) 18,304 / 17 -> 60,458 / 51.
+              ;; A reduce over a bare source is level (27,632 -> 30,029, 24 allocations both) and keeps the walk.
+              ;; So count and last need a pipeline stage (zh-sp-pipe); a bare source leaves the form as written.
+              c2 (if (or (= term "count") (= term "last"))
+                   (zh-sp-pipe (form-nth f (dec n)) locals ns)
+                   (zh-sp-pipe-or-src (form-nth f (dec n)) locals ns))
               fast (if (nil? c2)
                      nil
                      (do (zh-push-var! h)
