@@ -38,3 +38,87 @@ first (populating) runs, 11:11-11:13 AM ET, load ~19.8: module miss 13628 ms (pa
 endive JIT path (clojure -M:endive-jit test-fixtures/build/jit/mini.core.jar --cache), 11:17 AM ET load ~15: before boot (HEAD b9b93df0b1, 11:10 AM ET load 13.5) hits 1556/1780 ms; after: pre-cache event 2972 ms (miss+boot), hits 957/1230/1435 ms
 sizes: hosts/jvm/.work/classes 1.2 MB; fib module cache 9.1 MB .cwasm + 1.8 MB .wasm
 not taken: dynamic AppCDS (-XX:+AutoCreateSharedArchive) refuses the classpath: 'Error: non-empty directory src / .work/classes … Cannot have non-empty directory in paths' (JDK 25.0.5); needs the host classes in a jar
+
+N = floor: clojure -M -e '(print 196418)' (JVM + Clojure runtime, nothing of ours)
+== round 2 (after the boot per-namespace staleness fix) ==
+rerun after the boot staleness fix (per-namespace outdated check), 2026-11-30 11:23 EST
+load before: 17.20 15.68 16.58
+B run1 11069 ms out=196418 load=19.73
+C run1 4628 ms out=196418 load=19.73
+A run1 3503 ms out=196418 load=20.39
+N run1 1550 ms out=196418 load=20.39
+B run2 8329 ms out=196418 load=20.48
+C run2 3768 ms out=196418 load=20.68
+A run2 2908 ms out=196418 load=20.68
+N run2 1149 ms out=196418 load=20.55
+B run3 9796 ms out=196418 load=21.57
+C run3 5729 ms out=196418 load=22.49
+A run3 3508 ms out=196418 load=22.93
+N run3 1757 ms out=196418 load=22.93
+B run4 13775 ms out=196418 load=24.33
+C run4 5176 ms out=196418 load=24.87
+A run4 3673 ms out=196418 load=24.87
+N run4 1868 ms out=196418 load=25.04
+B run5 12015 ms out=196418 load=25.26
+C run5 4481 ms out=196418 load=25.32
+A run5 3575 ms out=196418 load=25.38
+N run5 2354 ms out=196418 load=25.38
+B run6 11249 ms out=196418 load=24.94
+C run6 2809 ms out=196418 load=24.94
+A run6 2578 ms out=196418 load=24.22
+N run6 1217 ms out=196418 load=24.22
+B run7 8434 ms out=196418 load=23.11
+C run7 3960 ms out=196418 load=23.11
+A run7 2600 ms out=196418 load=23.18
+N run7 1103 ms out=196418 load=23.18
+B run8 7822 ms out=196418 load=23.32
+C run8 4320 ms out=196418 load=23.32
+A run8 2924 ms out=196418 load=23.22
+N run8 1449 ms out=196418 load=23.22
+B run9 9508 ms out=196418 load=22.81
+C run9 3963 ms out=196418 load=22.66
+A run9 2628 ms out=196418 load=22.05
+N run9 980 ms out=196418 load=22.05
+load after: 22.05 19.39 17.92
+medians round 2: B 9796, C 4320, A 2924, N 1449 ms (box busier: concurrent cc1 builds)
+== round 3 (final: vs.host.boot pre-caches itself too) ==
+final (boot pre-caches itself too), 2026-11-30 11:27 EST
+load before: 21.28 19.46 18.00
+B run1 11527 ms out=196418 load=22.22
+C run1 4498 ms out=196418 load=22.68
+A run1 2752 ms out=196418 load=22.87
+N run1 1676 ms out=196418 load=22.87
+B run2 11595 ms out=196418 load=23.28
+C run2 4780 ms out=196418 load=23.17
+A run2 2838 ms out=196418 load=23.32
+N run2 1890 ms out=196418 load=23.32
+B run3 10393 ms out=196418 load=23.59
+C run3 4970 ms out=196418 load=23.54
+A run3 2333 ms out=196418 load=23.82
+N run3 1652 ms out=196418 load=23.82
+B run4 123904 ms out=196418 load=106.64
+C run4 3676 ms out=196418 load=99.54
+A run4 2035 ms out=196418 load=99.54
+N run4 1104 ms out=196418 load=99.54
+B run5 7752 ms out=196418 load=86.85
+C run5 3595 ms out=196418 load=81.57
+A run5 2135 ms out=196418 load=81.57
+N run5 1238 ms out=196418 load=81.57
+B run6 7856 ms out=196418 load=71.71
+C run6 3251 ms out=196418 load=67.00
+A run6 1960 ms out=196418 load=67.00
+N run6 1070 ms out=196418 load=67.00
+B run7 6036 ms out=196418 load=62.84
+C run7 2515 ms out=196418 load=59.41
+A run7 1296 ms out=196418 load=59.41
+N run7 797 ms out=196418 load=59.41
+B run8 5708 ms out=196418 load=55.77
+C run8 2227 ms out=196418 load=52.43
+A run8 921 ms out=196418 load=52.43
+N run8 584 ms out=196418 load=52.43
+B run9 4087 ms out=196418 load=49.19
+C run9 1991 ms out=196418 load=49.19
+A run9 1835 ms out=196418 load=46.77
+N run9 1044 ms out=196418 load=46.77
+load after: 46.77 45.46 29.37
+medians round 3: B 7856 (one 123904 ms stall kept), C 3595, A 2035, N 1104 ms

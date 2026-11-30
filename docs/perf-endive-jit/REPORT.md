@@ -205,10 +205,13 @@ What regressed on this branch, with evidence:
 - **a94585e6ba** (Track A backend): introduced the wasm path with no cache at all — every run re-parsed, re-emitted and re-compiled (~4-14 s). Restored in 95e3ae11ac: vs.host.endive-wasm-run keys `<sha256>.wasm`/`.cwasm` by input sha256 + backend-version + level + wasmtime version/flags, default-on ($VS_ENDIVE_WASM_CACHE, else XDG cache); the first run populates, later runs deserialize.
 - Every host alias also compiled its Clojure namespaces from source at every start (2.1-3.1 s for the Track A runner). Now each launches through vs.host.boot: the first run compiles them into hosts/jvm/.work/classes (the pre-cache event), later runs load the class files.
 
-| fib -O, wall per run, n=9 alternating, load 13.7-15.7 | median | spread |
-|---|---|---|
-| before (source + no module cache) | 4101 ms | 3701-5568 |
-| module cache hit, source ns | 1799 ms | 1496-2311 |
-| after (class pre-cache + module cache hit) | 1275 ms | 1144-1611 |
+| fib -O, wall median per run, n=9 alternating | round 1 (load 13.7-15.7) | round 2 (load ~15-17) | round 3, final code |
+|---|---|---|---|
+| before (source + no module cache) | 4101 ms | 9796 ms | 7856 ms |
+| module cache hit, source ns | 1799 ms | 4320 ms | 3595 ms |
+| after (class pre-cache + module cache hit) | 1275 ms | 2924 ms | 2035 ms |
+| floor: `clojure -M -e` (nothing of ours) | — | 1449 ms | 1104 ms |
+
+The box got busier between rounds (concurrent cc1 builds), so compare within a column; after is 3.2-3.9x faster than before and ~0.6-1.5 s above the bare JVM+Clojure floor.
 
 Receipts: receipts/track-a/startup-precache.txt. The remaining ~1.1 s is JVM + Clojure runtime start (`clojure -M -e nil` 0.55 s) plus the 0.2 s run; AppCDS needs the host classes in a jar (it refuses non-empty classpath directories) — the next startup target.
