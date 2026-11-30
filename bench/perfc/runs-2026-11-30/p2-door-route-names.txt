@@ -1,0 +1,30 @@
+== wave-8 P2 / U5(a): which code each bar site runs at one worker, read from its compiled module
+== tree: perfc/p2-vector-door with origin/perfc/release-2-perf 870fb068a42 merged; this tree's shipped pair
+== command: VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 probe bin/vs compile <site>.vs -o <site>.wasm ; strings -n 8 <site>.wasm | grep vs.core names
+== plain.vs:   (defn plain [v] (reduce + 0 v))              (println (plain (vec (range 10))))
+== mapped.vs:  (defn mapped [v] (reduce + 0 (map inc v)))    (println (mapped (vec (range 10))))
+== plain
+      1 vs.core/prog-h-c9-lim52
+      1 vs.core/prog-h-c9-nlim52
+      1 vs.core/prog-h-c9-site-e
+      1 vs.core/prog-h-fold-cache
+      1 vs.core/prog-h-fold-deopt
+      1 vs.core/prog-h-fold-deopt-mark
+      1 vs.core/prog-h-fold-floor
+== mapped
+      1 vs.core/prog-h-c9-lim52
+      1 vs.core/prog-h-c9-nlim52
+      1 vs.core/prog-h-fold-cache
+      1 vs.core/prog-h-fold-counted
+      1 vs.core/prog-h-fold-deopt-mark
+      1 vs.core/prog-h-fold-floor
+      1 vs.core/prog-h-fold-site
+      1 vs.core/rt-indexed?
+== reading
+- (reduce + 0 v): C9 (prog-h-c9-site-e); no rt-indexed?, so no F1 arm runs: the non-split arm is the written redo.
+  Source agrees: f6-c9-chain answers a zero-stage chain [v [] nil] for a bare source, and f6-c9-site's reduce branch emits
+  for any non-nil chain.
+- (reduce + 0 (map inc v)): PAR (par-emit: prog-h-fold-site, its go test prog-h-fold-counted); rt-indexed? is F1's arm-2
+  test inside PAR's sequential arm. No prog-h-c9-site, no rt-reduce: neither C9 nor f6-produce's canonical route.
+- Caveat: the names are those the linked module carries; a name the core library itself references could appear too.
+  The two programs differ exactly in the names above.
