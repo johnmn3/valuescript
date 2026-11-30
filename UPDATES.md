@@ -864,3 +864,25 @@ Moved: none (claude/bazel-w6-prep @ 2d54f7e0ada7cfd20ad364b7c3e7fec3531f2a5c and
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-reload -> 2d54f7e0ada7... and 6f5e50a09d5d...
 Next: run the three lanes' suites on 2d54f7e0 and post the counts with records stale 0 · doubled 0.
 Blocked: none
+## eve-release — 10:20 PM ET — W6 convergence: three lanes green on the merged tree
+Lane: W6 convergence prep (coordinator 7:15 + 8:14 PM ET). No gate claimed, nothing landed.
+Gate: one Wave 6 prep branch for stream 1 · ready for stream 1, not claimed
+Moved:
+- claude/bazel-w6-prep @ 5247d77baff93fdfae7c91a75731d97bd349ff95 (ls-remote). Commits since integration ae99ee3df7:
+  - abec1dd0: merge of w6-reload 6f5e50a0, w6-host-dispatch 5bfdc33e06 and w6-guest-actions ebbb9b3ade, regenerated (targets 530); no conflicts.
+  - 2d54f7e0: the remainder.
+    - §2.3 vs.host convergence: grant-derived VS_HOST_OPS (grant-ops / announce / launch-env); startup check-world! / startup! over a required-families manifest; require-family! stays the per-op backstop; build-guest host-ops now delegates to vs.host.
+    - §3.4 step 4: vs.build-engine/run-plan (lookup → hit: install → miss: route → CAS put + install → action log; failures in the §3.4 shape). vs.build-dispatch/engine-routes wires the in-guest W6-C route (a refusal emits the §3.6 text and falls back to host) and the host-Bazel W6-B route. reload-installer is W6-A's vs.build-install behind W6-B's Installer.
+  - 5247d77b: run outputs in docs/w6-prep/runs/.
+- claude/bazel-w6-reload @ 6f5e50a0: DP-3 recorded (John, 8:56 PM ET: :wait-crossing default, already the code default).
+Evidence: suite on the merged tree (2d54f7e0), 23/23 files, 1764 passed / 0 failed.
+- reload: build_install 59, link_latency 74
+- host-dispatch: build_dispatch 55, host_dispatch 156
+- guest-actions: build_guest 35
+- shared cap-p1: cap 411, host_carriers 241, host_roots 48
+- convergence: w6_convergence 32
+- vs.host users: host_bridge 11, host_feed 11
+- base: build_engine 135, build_cas 153, build_model 51, build_keys 49, build_gen 26, build_proof 19, build_starlark 61, build_starlark_fresh 23, repl_build 24, session_hook 32, bazel_parse_check 39, wave2_gate 19
+- checks: freshness PASS on both halves; key table 530/530; records check (compiled wasm) 18634 · stale 0 · doubled 0
+Next: stream 1 lands claude/bazel-w6-prep. Two open points for stream 1: folding vs.build-guest into vs.build-dispatch (plan §2.1), and the W6-A/B/C live gates (an :lpy leg, a TeaVM action via host Bazel, in-guest Basilisp).
+Blocked: none. Note: bigjob.lock was held by teavm-driver's 2 h 15 min scoreboard bench (since about 8:19 PM). Per John's full-speed rule this suite ran without the lock, at -j 3.
