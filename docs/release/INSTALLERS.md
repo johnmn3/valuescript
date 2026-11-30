@@ -120,3 +120,7 @@ reproduce on this tree (0345be93d3 + R3): `vs compile toolchain/link-latency.vs`
 4. **One target per archive.** The shipped runtime is linux-x86_64. Other targets need their own wasmtime binary in
    the archive (the wasm and caps are the same).
 5. **Caps are the 12-capability VS runtime baseline** for every module until the W3-C tagger lands (as in R3).
+
+## Quick checks (r5-runs/checks.txt, tools compiled from this tree @ 7358ae8da4, wasmtime 45.0.1)
+
+check-build-gen-fresh PASS (absolute root) · check-caps-drift GREEN 379 · check-build-lock GREEN 2 lockfiles · records definitions 18745 stale 0 · doubled 0. Commits after 7358ae8da4 are docs only.
