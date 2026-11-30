@@ -3,6 +3,7 @@
 #include "definitions.h"
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #if TEAVM_UNIX
     #include <unistd.h>
@@ -40,9 +41,17 @@ static int64_t teavm_gc_pageSize;
        pages do on the native branch. TeaVM only clears the region and card tables on a full GC, so a young GC over a
        malloc block that reuses freed memory read stale Region.start values and walked the heap from bogus (odd)
        addresses: sweep looped forever or trapped out of bounds (GcProbe; the in-module compile died the same way).
-       calloc gives the mmap contract. */
+       calloc gives the mmap contract.
+       The reserve must exist: a calloc that fails (linear memory at its limit, e.g. wasmtime -W max-memory-size)
+       returned NULL and TeaVM placed the heap at address 0 -- under --stack-first, the bottom of the stack -- and ran
+       on, silently. A failed reserve now aborts with the size it wanted. */
     static void* teavm_virtualAlloc(int64_t size) {
-        return calloc(1, (size_t) size);
+        void* p = calloc(1, (size_t) size);
+        if (p == NULL) {
+            fprintf(stderr, "TeaVM heap: cannot reserve %lld bytes of linear memory\n", (long long) size);
+            abort();
+        }
+        return p;
     }
     static void teavm_virtualCommit(void* address, int64_t size) {
     }
