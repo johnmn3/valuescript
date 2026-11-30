@@ -1,0 +1,4 @@
+=== main_test alone @ 25868c2d3e 17:40:05 ET on the native front, load 44.97 83.62 73.10: VS_TEST_TIMEOUT=2400 bin/vs test -v -j 1 'main_test' (the named run walled it at 600 s, load 133)
+  FAIL    vs/main_test.vs  (275 passed, 4 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+exit 1 17:56:41 ET, load 23.78 76.34 85.68
