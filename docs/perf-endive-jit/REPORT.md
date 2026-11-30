@@ -346,3 +346,39 @@ Winch can't run these legs: wasmtime refuses it with exceptions on, and the emit
 The pooling allocator refuses their shared memory. The defaults stay. The cheaper Cranelift settings save 120-230 ms
 of compile, but the code runs 1.5-3x slower, and a cached run runs that code every time. Receipts:
 receipts/track-a/cold/wasmtime-settings.txt.
+
+## Emit and parse on a miss; FFM guard; JDK paths in training (2026-11-30 ~2:35 PM ET)
+
+Emit. A JFR profile of a cold miss put most of the emitter's time in the -O rules: a Clojure set lookup per
+instruction (hasheq of the OpCode enum), closures allocated on every rewrite call, and boxing. emit-parsed also
+took two SHA-256 digests of the 1.8 MB module per miss (~35 of 434 samples). Fixes:
+- an op-class bit table by ordinal, with an early exit when no rule can end on the op
+- macros instead of the closures
+- no digests in emit-parsed (the endive-wasm CLI receipt keeps them)
+- function bodies emitted in parallel runs balanced by instruction count, each with its own scratch streams, then
+  concatenated (vs.endive.emit.threads, default the processor count; fewer than 256 functions stay on one thread)
+
+Bytes are identical at O0/O1/O2 on fib and mini-core with 1 and 8 threads.
+
+Parse. The type/import parse now runs alongside the code pieces. Piece counts from 4 to 32 measure the same under C1.
+What remains is endive's decoder running cold, which JDK 25's AOT cache does not precompile.
+
+| fib -O cache miss via the launch file, n=9 alternating, load 16-17, medians | parse | emit | compile | wall |
+|---|---|---|---|---|
+| B 55433d5422 | 167 | 320 | 512 | 1391 ms |
+| A | 163 | 101 | 448 | 1153 ms |
+
+FFM guard. The shared downcall handle refuses at first use any platform other than SysV x86-64 or AAPCS64
+(Linux/macOS on x86-64 or aarch64). defc refuses at compile time:
+- float, double or struct parameters and results
+- narrow parameters that would be passed on the stack (Apple arm64 packs them)
+
+bool and byte parameters are passed zero-extended. Checked with -Dos.arch=riscv64, -Dos.name=Windows and four defc
+forms (receipts/track-a/ffm-guard.txt).
+
+JDK paths in training. Two things every run does were missing from the AOT training: Clojure's load reads a
+source's time through a file: URL connection (MIME table and date formats, ~50 classes), and System/exit logs
+through System.Logger (~20). Training now takes both paths. Classes loaded outside the cache on a hit drop from 168
+to 97; the 57 FFM LambdaForms left are hidden classes JDK 25 cannot archive. fib hit via the launch file, n=9
+alternating, load ~24: 910 -> 792 ms median (receipts/track-a/hit-jdk-paths.txt). Receipts:
+receipts/track-a/cold/miss-emit-parallel.txt.

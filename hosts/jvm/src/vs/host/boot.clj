@@ -136,6 +136,11 @@
         expr (str "(do (require " (str/join " " (map #(str "'" %) nss)) ")"
                   ;; a namespace may name a training workload (aot-train) so the cache archives what a run loads
                   " (doseq [n '[" (str/join " " nss) "]] (when-let [t (ns-resolve n 'aot-train)] (t)))"
+                  ;; two JDK paths every run takes that the training would miss: Clojure's load reads a source file's time
+                  ;; through a file: URL connection (MIME table, date formats: ~50 classes), and System/exit logs the exit
+                  ;; through System.Logger (~20 classes)
+                  " (.getLastModified (.openConnection (.toURL (java.io.File. \"deps.edn\"))))"
+                  " (.isLoggable (System/getLogger \"java.lang.Runtime\") java.lang.System$Logger$Level/DEBUG)"
                   " (shutdown-agents))")
         cmd (concat [java] opts [(str "-XX:AOTCacheOutput=" (.getPath tmp)) "-cp" (archived-classpath) "clojure.main" "-e" expr])
         log (io/file (str (.getPath aot) ".train.log"))
