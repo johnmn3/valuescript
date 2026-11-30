@@ -1,0 +1,14 @@
+LOAD-START 3.52 2.89 2.49 13/1713 3581471 2026-11-29 17:19:30 EST
+FETCH-EXIT 0
+⚡ Done in 7ms
+  build/generated/js/org/teavm/backend/wasm/wasm-gc-module-runtime.js  33.7kb
+⚡ Done in 4ms
+GRADLE-EXIT 0
+WALL-SEC 23
+LOAD-END 6.67 3.68 2.77 2/1685 3582112 2026-11-29 17:19:53 EST
+1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63  core/build/libs/core-0.14.1-c1.jar
+93024ff1b39d474efaddaab127ed49a83fbd0d9d3daab28aafa6c443ffa1b0cc  classlib/build/libs/classlib-0.14.1-c1.jar
+b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e  tools/core/build/libs/core-0.14.1-c1.jar
+SIZE-BYTES 3006675 core/build/libs/core-0.14.1-c1.jar
+SIZE-BYTES 17731535 classlib/build/libs/classlib-0.14.1-c1.jar
+SIZE-BYTES 68350 tools/core/build/libs/core-0.14.1-c1.jar

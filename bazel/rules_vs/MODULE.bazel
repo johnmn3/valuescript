@@ -12,3 +12,7 @@ bazel_dep(name = "rules_java", version = "8.6.1")
 
 vs = use_extension("//vs:extensions.bzl", "vs")
 use_repo(vs, "vs")
+
+# W4-A: the TeaVM leg's runtime (the W3-D sister_runtime jars, staged on the venue; digests pinned in the extension).
+teavm = use_extension("//teavm:extensions.bzl", "teavm")
+use_repo(teavm, "teavm_runtime")
