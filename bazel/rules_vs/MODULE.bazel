@@ -26,16 +26,22 @@ go_sdk.download(version = "1.27.3")
 sister = use_extension("//sister:extensions.bzl", "sister")
 
 # glojure v0.7.22 (glojurelang/glojure @ 28890e905f38cb8f136e681b920b09abbc5ba1f2, W3-D's pin). DIGEST: the
-# REPRODUCIBLE build `GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj` with go1.27.3 linux/amd64 —
-# measured equal from two checkout dirs on the box (2026-11-29 14:14 ET): c1ba8325…. W3-D's rehearsal digest
-# 12bf3f5c… (manifests/glojure.edn) is a plain `go build` without -trimpath, and plain builds measured path-dependent
-# (c578b33e… vs ec160c91… from two dirs), so it cannot serve as a cross-machine CAS digest. No upstream URL serves
-# this blob: the venue stages it into $VS_CAS_ROOT/cas/<sha256> (JOB W4C-A step 1).
+# REPRODUCIBLE linux/amd64 build `GOOS=linux GOARCH=amd64 GOAMD64=v1 CGO_ENABLED=0 GOFLAGS=-buildvcs=false go build
+# -trimpath -o glj ./cmd/glj` with go1.27.3 — a static ELF; re-derived on the box 2026-11-29 21:10 ET, equal from two checkout
+# dirs and a fresh GOCACHE: 3150d5b9…. RE-PIN (W4C-A/D venue FAIL, J d0233950…): the earlier pin c1ba8325… was a
+# wasip1/wasm module — the 14:14 ET box shell carried GOOS=wasip1 GOARCH=wasm from the Go-leg work, so the filed
+# command (no GOOS/GOARCH) built a different platform on J. Box linux/amd64 with cgo on (Go's default when gcc is
+# on PATH) = 7e89bf5e…, dynamically linked through the host gcc/glibc, so it is host-dependent
+# (J's d0233950… is consistent with that build on J's toolchain; not measured here). CGO_ENABLED=0 removes the
+# host linker from the digest. platform below = GOOS-GOARCH of the pinned command.
+# W3-D's rehearsal digest 12bf3f5c… (manifests/glojure.edn) is a plain `go build` without -trimpath (path-dependent).
+# No upstream URL serves this blob: the venue builds and stages it into
+# $VS_CAS_ROOT/cas/<sha256> (JOB W4C-A step 1).
 sister.runtime(
     name = "sister_glojure",
     entry = "glj",
     platform = "linux-amd64",
-    sha256 = "c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd",
+    sha256 = "3150d5b90430aef5387bddeb43abf9cd2932698eb3e4fa99ca82319803640c1e",
     sister = "glojure",
     version = "0.7.22",
 )
@@ -59,8 +65,12 @@ sister.runtime(
 # the jank compiler (host code generator), jank's AOT runtime built for wasm32-wasip1, and binaryen's wasm-opt.
 #
 # jank 0.1-alpha official deb jank_0.1-noble_amd64.deb (binary version x86_64-unknown-linux-gnu-cf627abb…; tree =
-# jank-lang/jank f3d82d65). sha256 measured on the box 2026-11-29 (the deb staged 2026-11-28). No URL pinned: the
-# venue stages the deb into $VS_CAS_ROOT/cas/<sha256> (JOB W4C-E). Its resource dir is relative to the binary, so the
+# jank-lang/jank f3d82d65). sha256 measured on the box 2026-11-29 (the deb staged 2026-11-28). No URL pinned:
+# the PPA URL is mutable — measured 2026-11-29 21:15 ET it serves 8cfa7d99… (Last-Modified 2026-11-27 18:35 GMT), a
+# different jank tree (26 files differ, the jank binary and headers among them), so re-pinning is not a drop-in.
+# The blob is COMMITTED in the CAS stand-in lanes/sister-runtimes/cas-standin/cas/<sha256> (manifests/jank.edn);
+# the venue copies it into
+# $VS_CAS_ROOT/cas/<sha256> (JOB W4C-E step 1, W4C-E2). Its resource dir is relative to the binary, so the
 # extracted deb runs in place; it needs host libstdc++ dev headers (box: libstdc++-14-dev) for its bundled clang.
 sister.runtime(
     name = "sister_jank",

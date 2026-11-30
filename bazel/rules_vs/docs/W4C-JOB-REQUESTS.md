@@ -8,7 +8,7 @@ W4C-A, W4C-D, W4C-E, W4C-E2. Venue: W3-A's (Bazelisk + Bazel 8.x, output base on
 
 Common needs: Bazel 8.x via Bazelisk; network at fetch (BCR: rules_go 0.65.0, rules_java 8.6.1; go.dev: the
 go1.27.3 SDK for rules_go; github.com: wasi-sdk-24 tarball, sha256-pinned); on PATH: **go 1.27.3** (the glojure
-runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on PATH works — the job pins GOTOOLCHAIN=go1.27.3, which fetches that toolchain; J has Go 1.27.4 per the W3-D-3 receipt), wasmtime 45.0.1, gcc, git, sha256sum. 2+ cores, 4 GB.
+runtime digest 3150d5b9… is go1.27.3's reproducible linux/amd64 static build, GOOS/GOARCH/CGO_ENABLED pinned in the command; any go ≥ 1.21 on PATH works — the job pins GOTOOLCHAIN=go1.27.3, which fetches that toolchain; J has Go 1.27.4 per the W3-D-3 receipt), wasmtime 45.0.1, gcc, git, sha256sum. 2+ cores, 4 GB.
 
 ---
 
@@ -21,8 +21,9 @@ runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on 
    # stage the glojure sister runtime into the tier-2 CAS by digest (W3-D pin, reproducible build)
    rm -rf /tmp/w4c-glj && git clone -q --depth 1 --branch v0.7.22 https://github.com/glojurelang/glojure.git /tmp/w4c-glj
    test "$(git -C /tmp/w4c-glj rev-parse HEAD)" = 28890e905f38cb8f136e681b920b09abbc5ba1f2
-   (cd /tmp/w4c-glj && GOTOOLCHAIN=go1.27.3 GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj)   # pin the toolchain: the digest is go-version dependent
-   D=$(sha256sum /tmp/w4c-glj/glj | cut -d' ' -f1); echo "$D" > $E/glj.sha256; GOTOOLCHAIN=go1.27.3 go version >> $E/glj.sha256
+   (cd /tmp/w4c-glj && env GOOS=linux GOARCH=amd64 GOAMD64=v1 CGO_ENABLED=0 GOEXPERIMENT= GOTOOLCHAIN=go1.27.3 GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj)   # pin toolchain, platform and cgo off: the digest depends on each
+   file /tmp/w4c-glj/glj >> $E/glj.file   # expect: ELF 64-bit LSB executable, x86-64, statically linked
+   D=$(sha256sum /tmp/w4c-glj/glj | cut -d' ' -f1); echo "$D" > $E/glj.sha256; GOTOOLCHAIN=go1.27.3 go version >> $E/glj.sha256; GOTOOLCHAIN=go1.27.3 go env GOOS GOARCH GOAMD64 CGO_ENABLED GOFLAGS >> $E/glj.sha256
    cp /tmp/w4c-glj/glj $CAS/cas/$D
    bin/vs run bazel/rules_vs/tools/key_harness.vs --check      # warm-up: builds term/hosts/c/vs-embed BEFORE Bazel hashes the tree
    cd bazel/rules_vs/examples/w4c
@@ -34,7 +35,8 @@ runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on 
 2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
 3. **Needs**: the common needs above; ~10–20 min first build (rules_go SDK fetch, @vs tree hash, VS tool compiles ~30 s each).
 4. **Outputs** (committed back to `claude/bazel-w4c-go-jank` under `bazel/rules_vs/docs/evidence/venue-w4c/`):
-   glj.sha256 (expect c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd; a different value means the
+   glj.sha256 + glj.file (expect 3150d5b90430aef5387bddeb43abf9cd2932698eb3e4fa99ca82319803640c1e, a static x86-64 ELF — re-pinned
+   2026-11-29 21:10 ET from c1ba8325…, which was a wasip1/wasm build, see MODULE.bazel; a different value means the
    venue's Go differs and the sister fetch fails by digest — report it, that is the measurement), build-a.log, exec-a.json,
    the caps/proof EDN files. Expected (box, off-Bazel): miniprobe.proof.edn `:over []`, proven 14 ⊆ inferred 21;
    execer.caps.edn one finding `{:finding :process-spawn :package "os/exec" :site {… :line 8}}` and no exec-derived cap.
@@ -72,6 +74,9 @@ runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on 
    ```
    cd <R> && export VS_ENGINE=wasmtime && E=$PWD/bazel/rules_vs/docs/evidence/venue-w4c && mkdir -p $E
    CAS=$HOME/.cache/vs-build
+   # stage the jank deb from the CAS stand-in committed at <R> (W4C-E receipt: absent on J; the PPA URL now serves other bytes)
+   J=lanes/sister-runtimes/cas-standin/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
+   test "$(sha256sum $J | cut -d' ' -f1)" = ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df && mkdir -p $CAS/cas && cp $J $CAS/cas/
    cd bazel/rules_vs/examples/w4c
    F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=+caps,+modules"
    bazel build $F //:jank_declared_ok 2>&1 | tee $E/build-e-ok.log
@@ -106,9 +111,9 @@ sha256 61a367e9127021db8561ef214b8bb1ee70b2d5db42fadd4917b2f976d1bfe890, `wasmti
    B=bazel/rules_vs/jank/wasm/blobs/jank-wasm-runtime-0.1-f3d82d65-wasm32-wasip1.tar.gz
    test "$(sha256sum $B | cut -d' ' -f1)" = 0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725
    cp $B $CAS/cas/0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725
-   # the jank 0.1-alpha deb (jank_0.1-noble_amd64.deb) — sha256 must be ca6bf453…a0df
-   test "$(sha256sum <jank.deb> | cut -d' ' -f1)" = ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
-   cp <jank.deb> $CAS/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
+   # the jank 0.1-alpha deb (jank_0.1-noble_amd64.deb), committed in the CAS stand-in at <R> — sha256 must be ca6bf453…a0df
+   J=lanes/sister-runtimes/cas-standin/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
+   test "$(sha256sum $J | cut -d' ' -f1)" = ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df && cp $J $CAS/cas/
    cd bazel/rules_vs/examples/w4c
    F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=+caps,+modules"
    bazel build $F --execution_log_json_file=$E/exec-e2.json //:jank_src_hello 2>&1 | tee $E/build-e2-ok.log
@@ -120,7 +125,7 @@ sha256 61a367e9127021db8561ef214b8bb1ee70b2d5db42fadd4917b2f976d1bfe890, `wasmti
    ```
 2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
 3. **Needs**: the common needs + binaryen version_120 tarball (fetched by sha256 ddb097af…, ~96 MB) + the jank deb
-   (72.6 MB, CAS-staged) + host libstdc++ dev headers for jank's bundled clang (Ubuntu: libstdc++-14-dev); ~10 min.
+   (72.6 MB, committed at lanes/sister-runtimes/cas-standin/cas/, CAS-staged) + host libstdc++ dev headers for jank's bundled clang (Ubuntu: libstdc++-14-dev); ~10 min.
 4. **Outputs** under `bazel/rules_vs/docs/evidence/venue-w4c/jank-src-venue/`. Expected: run-hello.log "jank on wasm: 42"
    exit 0; proof `:over []` proven 12 ⊆ declared 12 `:tagger :none`; build-e2-over FAILS (exit 1) with
    `build-proof-leg: DRIFT //:jank_src_over_import jank wasi:sockets/tcp not declared — proved by

@@ -5,7 +5,9 @@
      fx → test-fixtures/build/w4c); the glojure targets equal vs.toolchain.build-starlark-legs' rendering of their
      bazel.vs.edn override form, byte for byte.
    · rules_vs MODULE.bazel: every sister.runtime pin is a 64-hex sha256; the glojure pin is the measured
-     reproducible digest (c1ba8325…), not W3-D's path-dependent rehearsal digest (12bf3f5c…).
+     reproducible linux/amd64 static digest (3150d5b9…; re-pinned from c1ba8325…, a wasip1/wasm build), not W3-D's
+     path-dependent rehearsal digest (12bf3f5c…); the W4C-A command pins GOOS/GOARCH/CGO_ENABLED; the jank deb pin is
+     committed in the CAS stand-in with its manifest and staged from there by W4C-E/E2.
    · jank/defs.bzl never reaches the Go tagger (no Layer-1 tagger for jank) and runs the declared proof;
      go/defs.bzl runs both the tagger and the inferred proof.
    · rendering refuses an unregistered capability and an undeclared jank target."
@@ -19,6 +21,11 @@
 (def module (slurp (str R "MODULE.bazel")))
 (def go-defs (slurp (str R "go/defs.bzl")))
 (def jank-defs (slurp (str R "jank/defs.bzl")))
+;; W4C-A/D/E venue receipts (J 6:24–6:26 PM ET): the re-derived glojure pin, the jank deb in the CAS stand-in.
+(def glj-pin "3150d5b90430aef5387bddeb43abf9cd2932698eb3e4fa99ca82319803640c1e")
+(def jank-deb-pin "ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df")
+(def jobs (slurp (str R "docs/W4C-JOB-REQUESTS.md")))
+(def standin "lanes/sister-runtimes/cas-standin/")
 
 (defn- quoted-strings [s]
   (loop [i 0 acc []]
@@ -68,8 +75,36 @@
   (let [pins (filterv (fn [s] (= 64 (count s))) (quoted-strings module))]
     (is (= 5 (count pins)))  ; glojure, wasi_sdk, jank, jank_wasm, binaryen
     (is (every? (fn [p] (every? (fn [c] (str/includes? "0123456789abcdef" (str c))) p)) pins))
-    (is (str/includes? module "c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd"))
+    (is (str/includes? module (str "sha256 = \"" glj-pin "\"")))
+    (is (not (str/includes? module "sha256 = \"c1ba8325")))   ; the wasip1/wasm build (W4C-A venue FAIL)
     (is (not (str/includes? module "sha256 = \"12bf3f5c")))))
+
+;; ── W4C-A/D/E venue receipts (RAN / FAIL on J, 6:24–6:26 PM ET): fixed at their producers.
+
+(deftest glojure-pin-names-its-platform
+  (testing "the filed glj build pins toolchain, platform and cgo, so J reproduces the box digest"
+    (is (str/includes? jobs "env GOOS=linux GOARCH=amd64 GOAMD64=v1 CGO_ENABLED=0 GOEXPERIMENT= GOTOOLCHAIN=go1.27.3 GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj"))
+    (is (str/includes? jobs (str "expect " glj-pin)))
+    (is (not (str/includes? jobs "expect c1ba8325"))))
+  (testing "MODULE.bazel's platform for the pin is the command's GOOS-GOARCH"
+    (is (str/includes? module "platform = \"linux-amd64\",\n    sha256 = \"3150d5b9")))
+  (testing "the CAS stand-in manifest records the pin and the digests it is not"
+    (let [m (read-string (slurp (str standin "manifests/glojure.edn")))]
+      (is (= glj-pin (get-in m [:w4c-pin :sha256])))
+      (is (contains? (get-in m [:w4c-pin :superseded]) "c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd"))
+      (is (contains? (get-in m [:w4c-pin :not-pinned]) "d02339501428938dc1ae3d1327adbed8615b6705342a421d29a2c8a7c848b312")))))
+
+(deftest jank-deb-is-in-the-cas-stand-in
+  (let [m (read-string (slurp (str standin "manifests/jank.edn")))
+        blob (str standin "cas/" jank-deb-pin)]
+    (testing "manifest = MODULE.bazel sister_jank pin; the blob is committed at its digest path"
+      (is (= jank-deb-pin (get-in m [:artifact :sha256])))
+      (is (= (str "cas/" jank-deb-pin) (get-in m [:cas :blob])))
+      (is (str/includes? module (str "sha256 = \"" jank-deb-pin "\"")))
+      (is (str/includes? (slurp (str standin "cas/.gitignore")) "*")))  ; the blob is force-added, the one exception
+    (testing "W4C-E and W4C-E2 stage the deb from that committed path, never from a laptop path"
+      (is (= 2 (count (re-seq (re-pattern (str "J=" blob)) jobs))))
+      (is (not (str/includes? jobs "<jank.deb>"))))))
 
 (deftest leg-rules-wire-the-right-layers
   (testing "jank: declared proof, never the Go tagger"

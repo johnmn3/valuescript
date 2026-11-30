@@ -1,0 +1,28 @@
+;; W4-C: the jank compiler deb pinned by MODULE.bazel sister_jank — COMMITTED here so the venue can stage it.
+;; Coordinator 7:15 PM / 8:14 PM ET 2026-11-29: "Put the jank deb in the CAS stand-in with its pin."
+;; This blob is the one exception to cas/.gitignore: the upstream URL is mutable and no longer serves these bytes, so
+;; a pushed sha is the only route to the venue (RUNBOOK: the venue stages from a pushed sha).
+{:sister    :jank
+ :pin       {:repo "jank-lang/jank"
+             :tree "f3d82d65"
+             :binary-version "x86_64-unknown-linux-gnu-cf627abb"
+             :package "jank 0.1-noble amd64 (Maintainer Jeaye Wilkerson)"}
+ :build     {:command "curl -fL https://ppa.jank-lang.org/pool/main/j/jank/jank_0.1-noble_amd64.deb -o jank.deb"
+             :kind "upstream binary (official deb), not built here"
+             :fetched "2026-11-28 00:16 ET on the box (/workspace/jobs/jank/jank.deb)"
+             :url-now {:measured "2026-11-29 21:15 ET"
+                       :sha256 "8cfa7d9901ad8f025a462319c31bf9538cbd1f12251b4805cf86206f23176ecb"
+                       :size-bytes 72660730
+                       :last-modified "Fri, 27 Nov 2026 18:35:19 GMT"
+                       :differs "26 paths differ from the pinned deb (usr/local/bin/jank, jank headers, libjank-*-runtime.a)"}}
+ :artifact  {:path "cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df"
+             :size-bytes 72573534
+             :sha256 "ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df"}
+ :smoke     {:command "dpkg-deb -f <deb> Package Version Architecture"
+             :result "jank 0.1-noble amd64"}
+ :consumers ["bazel/rules_vs/MODULE.bazel sister_jank (type deb, entry usr/local/bin/jank)"
+             "JOB W4C-E step 1 and W4C-E2 (bazel/rules_vs/docs/W4C-JOB-REQUESTS.md)"]
+ :cas       {:blob "cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df"
+             :stage "cp <R>/lanes/sister-runtimes/cas-standin/cas/<sha256> $VS_CAS_ROOT/cas/<sha256>"
+             :action-key nil :ac-path nil}
+ :trust-tier :team/local}
