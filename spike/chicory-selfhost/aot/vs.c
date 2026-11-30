@@ -26,6 +26,7 @@
  * $HOME/.cache/vs/aot).
  */
 #define _GNU_SOURCE
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
@@ -169,6 +170,45 @@ static int copy_file(const char *src, const char *dst) {
   return ok;
 }
 
+/* ADOPTION: a front whose manifest still holds for THIS tree's sources is this tree's front, without a rebuild.
+ * `man_src` lists `<sha256> <path>`; with `strip` empty each path is relative to the tree it came from (the committed
+ * seed's manifest), else each path must start with `strip`/ (another tree's front, THE FRONT IS THE TREE'S below) and
+ * the rest is taken under ROOT. Every file is hashed here: the same relative sources with the same bytes, or nothing is
+ * adopted. 1 when adopted (front.wasm, front.names and the manifest, rewritten to ROOT's paths, last, into `dir`). */
+static int adopt(const char *dir, const char *man_src, const char *strip, const char *wasm_src, const char *names_src) {
+  char path[PATH_MAX * 2], line[PATH_MAX + 80], hex[65], dst[PATH_MAX + 32], tmp[PATH_MAX + 48];
+  size_t sl = strlen(strip);
+  int n = 0, ok = 1;
+  FILE *f = fopen(man_src, "r");
+  if (!f) return 0;
+  snprintf(tmp, sizeof tmp, "%s/front.sources.%ld", dir, (long) getpid());
+  FILE *out = fopen(tmp, "w");
+  if (!out) { fclose(f); return 0; }
+  while (ok && fgets(line, sizeof line, f)) {
+    line[strcspn(line, "\n")] = 0;
+    if (!*line) continue;
+    if (strlen(line) < 66 || line[64] != ' ') { ok = 0; break; }
+    const char *p = line + 65;
+    if (sl) { if (strncmp(p, strip, sl) || p[sl] != '/') { ok = 0; break; } p += sl + 1; }
+    else if (*p == '/') { ok = 0; break; }
+    snprintf(path, sizeof path, "%s/%s", ROOT, p);
+    if (!sha_file(path, hex) || strncmp(hex, line, 64)) { ok = 0; break; }
+    fprintf(out, "%.64s %s\n", line, path);
+    n++;
+  }
+  fclose(f);
+  if (fclose(out) != 0) ok = 0;
+  ok = ok && n > 0;
+  snprintf(dst, sizeof dst, "%s/front.names", dir);
+  if (ok && names_src && exists(names_src) && !copy_file(names_src, dst)) ok = 0;
+  snprintf(dst, sizeof dst, "%s/front.wasm", dir);
+  if (ok && !copy_file(wasm_src, dst)) ok = 0;
+  snprintf(dst, sizeof dst, "%s/front.sources", dir);   /* the manifest last, as rebuild publishes it */
+  if (ok && rename(tmp, dst) != 0) ok = 0;
+  if (!ok) remove(tmp);
+  return ok;
+}
+
 /* THE CURRENT SEED IS THE FRONT: a cache with no front adopts the committed seed <tree>/src/vs/main/front.wasm when
  * its committed manifest <tree>/src/vs/main/front.sources (`<sha256> <path under the tree>` a line, the seed's own
  * front.sources with the tree's prefix taken off) still holds for every source — the seed, rebuilt, is itself (a
@@ -177,35 +217,38 @@ static int copy_file(const char *src, const char *dst) {
  * every time — 584 s with a stale seed, 532 s with a current one whose rebuild came out byte-identical to it. Any source
  * changed, or no committed manifest: nothing adopted, the rebuild runs as before. 1 when adopted. */
 static int seed_adopt(const char *dir, const char *seed) {
-  char sman[PATH_MAX + 32], path[PATH_MAX * 2], line[PATH_MAX + 80], hex[65], dst[PATH_MAX + 32], tmp[PATH_MAX + 48],
-       snames[PATH_MAX + 32];
-  int n = 0, ok = 1;
+  char sman[PATH_MAX + 32], snames[PATH_MAX + 32];
   snprintf(sman, sizeof sman, "%s/src/vs/main/front.sources", ROOT);
-  FILE *f = fopen(sman, "r");
-  if (!f) return 0;
-  snprintf(tmp, sizeof tmp, "%s/front.sources.%ld", dir, (long) getpid());
-  FILE *out = fopen(tmp, "w");
-  if (!out) { fclose(f); return 0; }
-  while (ok && fgets(line, sizeof line, f)) {
-    line[strcspn(line, "\n")] = 0;
-    if (!*line) continue;
-    if (strlen(line) < 66 || line[64] != ' ' || line[65] == '/') { ok = 0; break; }
-    snprintf(path, sizeof path, "%s/%s", ROOT, line + 65);
-    if (!sha_file(path, hex) || strncmp(hex, line, 64)) { ok = 0; break; }
-    fprintf(out, "%.64s %s\n", line, path);
-    n++;
-  }
-  fclose(f);
-  if (fclose(out) != 0) ok = 0;
-  ok = ok && n > 0;
   snprintf(snames, sizeof snames, "%s/src/vs/main/front.names", ROOT);
-  snprintf(dst, sizeof dst, "%s/front.names", dir);
-  if (ok && exists(snames) && !copy_file(snames, dst)) ok = 0;
-  snprintf(dst, sizeof dst, "%s/front.wasm", dir);
-  if (ok && !copy_file(seed, dst)) ok = 0;
-  snprintf(dst, sizeof dst, "%s/front.sources", dir);   /* the manifest last, as rebuild publishes it */
-  if (ok && rename(tmp, dst) != 0) ok = 0;
-  if (!ok) remove(tmp);
+  return adopt(dir, sman, "", seed, snames);
+}
+
+/* THE FRONT IS THE TREE'S (2026-11-30): <cache>/front/<the tree's realpath, each / as %>/ holds one tree's front and
+ * its manifest. MEASURED before (2026-11-30 9:08 AM ET, this box): <cache>/front was ONE front for every tree, its
+ * manifest naming the absolute sources of the tree that last built it (/workspace/1brc-z/repo) — those unchanged, it
+ * ran for every other tree too, so /workspace/fix-run-cache-key's `vs run` ran 1brc-z's src/vs/main/run.vs (its run
+ * cache entry keyed without the builder) and never its own. A tree with no front first adopts another tree's whose
+ * sources, taken under this tree, are byte-identical (adopt: every file hashed) — a new worktree of the same commit
+ * builds nothing — else the committed seed, else it rebuilds. 1 when a sibling's front was adopted. */
+static int sibling_adopt(const char *fronts, const char *mine, const char *dir) {
+  DIR *d = opendir(fronts);
+  struct dirent *e;
+  int ok = 0;
+  if (!d) return 0;
+  while (!ok && (e = readdir(d))) {
+    if (e->d_name[0] != '%' || !strcmp(e->d_name, mine)) continue;
+    char strip[PATH_MAX], man[PATH_MAX * 2], wasm[PATH_MAX * 2], names[PATH_MAX * 2];
+    snprintf(strip, sizeof strip, "%s", e->d_name);
+    for (char *c = strip; *c; c++) if (*c == '%') *c = '/';
+    snprintf(man, sizeof man, "%s/%s/front.sources", fronts, e->d_name);
+    snprintf(wasm, sizeof wasm, "%s/%s/front.wasm", fronts, e->d_name);
+    snprintf(names, sizeof names, "%s/%s/front.names", fronts, e->d_name);
+    if (exists(wasm) && manifest_current(man) && adopt(dir, man, strip, wasm, names)) {
+      fprintf(stderr, "vs: the front is %s's (its sources and this tree's are byte-identical)\n", strip);
+      ok = 1;
+    }
+  }
+  closedir(d);
   return ok;
 }
 
@@ -246,7 +289,7 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
 
 int main(int argc, char **argv) {
   const char *root = getenv("VSROOT"), *front = getenv("VS_FRONT"), *aotdir = getenv("VS_AOT_DIR");
-  char cache[PATH_MAX], dir[PATH_MAX + 16], cur[PATH_MAX + 32], man[PATH_MAX + 32], lock[PATH_MAX + 32],
+  char cache[PATH_MAX], dir[PATH_MAX * 2 + 32], cur[PATH_MAX * 2 + 64], man[PATH_MAX * 2 + 64], lock[PATH_MAX * 2 + 64],
        entry[PATH_MAX + 32], seed[PATH_MAX + 32];
   if (!root || !*root) root = VS_ROOT;
   if (!aotdir || !*aotdir) aotdir = VS_AOT_DIR;
@@ -257,8 +300,13 @@ int main(int argc, char **argv) {
   snprintf(ENVROOT, sizeof ENVROOT, "VSROOT=%s", ROOT);
   snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", CWD);
   if (!front || !*front) {
+    char real[PATH_MAX], mine[PATH_MAX], fronts[PATH_MAX + 16];
     cache_root(cache, sizeof cache);
-    snprintf(dir, sizeof dir, "%s/front", cache);
+    if (!realpath(ROOT, real)) die(64, "the tree", strerror(errno));
+    snprintf(mine, sizeof mine, "%s", real);
+    for (char *c = mine; *c; c++) if (*c == '/') *c = '%';
+    snprintf(fronts, sizeof fronts, "%s/front", cache);
+    snprintf(dir, sizeof dir, "%s/%s", fronts, mine);   /* THE FRONT IS THE TREE'S */
     snprintf(cur, sizeof cur, "%s/front.wasm", dir);
     snprintf(man, sizeof man, "%s/front.sources", dir);
     snprintf(lock, sizeof lock, "%s/lock", dir);
@@ -296,7 +344,8 @@ int main(int argc, char **argv) {
         struct timespec ts = {0, 100 * 1000 * 1000};
         nanosleep(&ts, 0);
       }
-      if (!exists(cur) && seed_adopt(dir, seed))
+      if (!exists(cur) && sibling_adopt(fronts, mine, dir)) {}
+      else if (!exists(cur) && seed_adopt(dir, seed))
         fprintf(stderr, "vs: the front is the committed seed %s (its sources unchanged)\n", seed);
       if (!(exists(cur) && manifest_current(man))) {
         const char *builder = exists(cur) ? cur : seed;
