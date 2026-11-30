@@ -23,6 +23,8 @@ Two routes, both ending in one wasm32-wasip1 module <name>.wasm (§3.3 native re
     Run: wasmtime run -W exceptions=y <name>.wasm. The runtime alone proves 12 capabilities (jank/wasm/README.md
     "Caps"), so a jank-source target declares at least those.
   cc_srcs (C++ → wasm, the rules_cc half; the C++ proof fixtures use it): one clang++ action, -fno-exceptions.
+    Only llvm (wasi-sdk 24) is fetched: the jank_library macro sets the source route's three runtimes only when srcs
+    are given (W4C-E venue receipt).
 """
 
 load("//caps:actions.bzl", "CAPS_TOOL_ATTRS", "caps_edn", "proof_action")
@@ -92,8 +94,9 @@ def _jank_source_module(ctx, label_text, llvm):
     name = ctx.label.name
     if not ctx.attr.ns:
         fail("jank_library %s has jank srcs but no ns" % label_text)
-    if not ctx.attr.jank_runtime:
-        fail("jank_library %s has jank srcs but no jank_runtime (the jank compiler sister_runtime)" % label_text)
+    for attr_name in ["jank_runtime", "wasm_runtime", "wasm_opt"]:
+        if not getattr(ctx.attr, attr_name):
+            fail("jank_library %s has jank srcs but no %s (a source-route sister_runtime)" % (label_text, attr_name))
     jrt = ctx.attr.jank_runtime[SisterRuntimeInfo]
     wrt = ctx.attr.wasm_runtime[SisterRuntimeInfo]
     wopt = ctx.attr.wasm_opt[SisterRuntimeInfo]
@@ -241,7 +244,7 @@ def _jank_library_impl(ctx):
         OutputGroupInfo(caps = depset([declared, proof]), modules = depset([module])),
     ]
 
-jank_library = rule(
+_jank_library = rule(
     implementation = _jank_library_impl,
     doc = "A jank target: declared caps, Layer-2 proof only (no tagger exists for the leg). srcs = jank source → wasm.",
     attrs = dict({
@@ -252,22 +255,47 @@ jank_library = rule(
         "caps": attr.string_list_dict(mandatory = True, doc = "§3.1 per-sister budget; the \"jank\" entry is the declared set"),
         "unit": attr.string(default = "ns", values = ["ns", "record", "lib"]),
         "jank_runtime": attr.label(
-            default = Label("@sister_jank//:runtime"),
             providers = [SisterRuntimeInfo],
             cfg = "exec",
             doc = "the jank compiler (0.1-alpha deb) — host code generator for the srcs route",
         ),
         "wasm_runtime": attr.label(
-            default = Label("@sister_jank_wasm//:runtime"),
             providers = [SisterRuntimeInfo],
             cfg = "exec",
             doc = "jank's AOT runtime built for wasm32-wasip1 (lib + headers + overlay sysroot + entry template)",
         ),
         "wasm_opt": attr.label(
-            default = Label("@sister_binaryen//:runtime"),
             providers = [SisterRuntimeInfo],
             cfg = "exec",
+            doc = "binaryen wasm-opt (sister_binaryen) — the srcs route's post-link pass",
         ),
         "llvm": attr.label(default = Label("@sister_wasi_sdk//:runtime"), providers = [SisterRuntimeInfo], cfg = "exec"),
     }, **CAPS_TOOL_ATTRS),
 )
+
+# The source route's three runtimes. They are set ONLY when srcs are given (W4C-E venue receipt, J 6:26 PM ET:
+# with these as attr defaults every jank_library, the cc route too, made Bazel fetch the jank deb, the jank wasm
+# runtime and binaryen, and the cc-route target jank_declared_ok failed at the sister_jank fetch).
+_SOURCE_ROUTE_RUNTIMES = {
+    "jank_runtime": Label("@sister_jank//:runtime"),
+    "wasm_runtime": Label("@sister_jank_wasm//:runtime"),
+    "wasm_opt": Label("@sister_binaryen//:runtime"),
+}
+
+def jank_library(name, srcs = [], cc_srcs = [], **kwargs):
+    """A jank target: declared caps, Layer-2 proof only (no Layer-1 tagger exists for the leg).
+
+    srcs = jank source → wasm (fetches the jank compiler, the jank wasm runtime and binaryen by digest);
+    cc_srcs = C++ → wasm (fetches only llvm = wasi-sdk 24). Explicit runtime attributes win over the defaults.
+
+    Args:
+      name: the target name.
+      srcs: jank sources (.jank/.cljc); the source route.
+      cc_srcs: C++ sources; the cc route.
+      **kwargs: the remaining _jank_library attributes (caps, ns, copts, unit, llvm, jank_runtime, …).
+    """
+    if srcs:
+        for attr_name, default in _SOURCE_ROUTE_RUNTIMES.items():
+            if kwargs.get(attr_name) == None:
+                kwargs[attr_name] = default
+    _jank_library(name = name, srcs = srcs, cc_srcs = cc_srcs, **kwargs)

@@ -74,7 +74,9 @@ runtime digest 3150d5b9… is go1.27.3's reproducible linux/amd64 static build, 
    ```
    cd <R> && export VS_ENGINE=wasmtime && E=$PWD/bazel/rules_vs/docs/evidence/venue-w4c && mkdir -p $E
    CAS=$HOME/.cache/vs-build
-   # stage the jank deb from the CAS stand-in committed at <R> (W4C-E receipt: absent on J; the PPA URL now serves other bytes)
+   # W4C-E receipt fixes: (1) jank_declared_ok is a cc_srcs target and, since jank_library became a macro, fetches only
+   # llvm (wasi-sdk 24) — no jank deb, jank wasm runtime or binaryen; (2) the jank deb is committed in the CAS stand-in
+   # (absent on J; the PPA URL now serves other bytes) — staged here too so E and E2 run in either order
    J=lanes/sister-runtimes/cas-standin/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
    test "$(sha256sum $J | cut -d' ' -f1)" = ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df && mkdir -p $CAS/cas && cp $J $CAS/cas/
    cd bazel/rules_vs/examples/w4c

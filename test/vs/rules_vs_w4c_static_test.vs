@@ -148,3 +148,19 @@
   (testing "the measured archive digest (evidence SHA256SUMS, sha256sum of the committed blob) is the MODULE.bazel pin"
     (is (str/includes? (slurp (str R "docs/evidence/venue-w4c/jank-src/SHA256SUMS"))
                        (str jank-wasm-pin "  jank-wasm-runtime-0.1-f3d82d65-wasm32-wasip1.tar.gz")))))
+
+(deftest cc-route-fetches-only-llvm
+  ;; W4C-E venue receipt (J 6:26 PM ET): jank_declared_ok, a cc_srcs target, failed at the sister_jank fetch because the
+  ;; source route's runtimes were attr defaults, so analysis of every jank_library fetched all of them.
+  (testing "no source-route runtime is an attr default of the rule"
+    (doseq [r ["@sister_jank//:runtime" "@sister_jank_wasm//:runtime" "@sister_binaryen//:runtime"]]
+      (is (not (str/includes? jank-defs (str "default = Label(\"" r "\")"))) r)
+      (is (str/includes? jank-defs (str "Label(\"" r "\"),")) r)))
+  (testing "the jank_library macro sets them only when srcs are given; llvm stays the only cc-route default"
+    (is (str/includes? jank-defs "def jank_library(name, srcs = [], cc_srcs = [], **kwargs):"))
+    (is (str/includes? jank-defs "    if srcs:\n        for attr_name, default in _SOURCE_ROUTE_RUNTIMES.items():"))
+    (is (str/includes? jank-defs "_jank_library = rule("))
+    (is (= 1 (count (re-seq #"default = Label\(" jank-defs))))
+    (is (str/includes? jank-defs "\"llvm\": attr.label(default = Label(\"@sister_wasi_sdk//:runtime\")")))
+  (testing "the source route refuses a missing runtime by name"
+    (is (str/includes? jank-defs "for attr_name in [\"jank_runtime\", \"wasm_runtime\", \"wasm_opt\"]:"))))
