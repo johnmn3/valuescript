@@ -1,0 +1,8 @@
+== harvest on the composed tree 08:17:01 ET load 2.04 1.50 0.96
+VS-BUILD stale set: 3 records in 1 files (08:18:57 AM ET)
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (08:18:58 AM ET)
+HARVEST: src/vs/analyzer.vs · minter f7a16406d0478f27 · stale 0
+VS-BUILD RECORDS-CHECK: definitions 18745 · stale 0 · doubled 0 · layout value 13130 c (08:31:20 AM ET)
+real	14m18.906s
+build rc=0
+== end 08:31:20 ET

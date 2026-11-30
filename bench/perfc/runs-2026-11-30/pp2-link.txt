@@ -1,0 +1,8 @@
+== probe pair on the composed tree 289bf659b5 08:31:40 ET load 0.99 1.80 1.63
+VS-BUILD stale set: 0 records in 0 files (08:33:41 AM ET)
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (08:33:42 AM ET)
+VS-BUILD RECORDS-CHECK: definitions 18745 · stale 0 · doubled 0 · layout value 13130 c (08:35:09 AM ET)
+VS-BUILD linked /home/user/pp2/link/byform.wasm 4ce95931a56eed7f (08:42:39 AM ET)
+real	10m58.969s
+link rc=0
+== end 08:42:39 ET
