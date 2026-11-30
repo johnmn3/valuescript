@@ -1,13 +1,14 @@
 # JOB REQUEST — addressed to Toby
 # Lane: compiled-hosts — close-out item 14, the full gate battery on the integration tip
 # Job id: ITEM14-GATE-BATTERY
-# STATUS: FILED 2026-11-30 9:16 AM ET. This is a receipt request; the lane does not wait on it.
+# STATUS: RE-PINNED 2026-11-30 12:03 PM ET (Wave 7 landed). First filed 2026-11-30 9:16 AM ET
+#         on 3bfc095ecd. This pin supersedes 3bfc095ecd414e0f658367a8ec2f037c592c676c.
+#         This is a receipt request; the lane does not wait on it.
 # Format: toby/bazel-plan docs/bazel-plan/JOB-QUEUE.md. One heavy leg.
 # Venue: J, or bilbo/frodo if Toby routes it there (longest job of the lane). Not hatch, not the box. No Bazel.
-# Coordinator 2026-11-30 9:20 AM ET: write ONE JOB REQUEST for J on 3bfc095ecd (records check, every
+# Coordinator 2026-11-30 9:20 AM ET: write ONE JOB REQUEST for J (records check, every
 #         suite, build-lock verify, check-caps-drift, check-build-lock), exact commands and the full sha.
-#         RE-PIN this job to Toby's integration tip after Wave 7 lands (Wave 7 has not landed at filing;
-#         landing previews are in flight on claude/bazel-w7-landing-preview3).
+# Coordinator 2026-11-30 11:34 AM ET: re-pin to integration 0345be93d3 now (Wave 7 landed).
 # Never write under /home/john/j or any protected J path (docker, rescued, atom.broker, tatwd-*, collation-*,
 #         job-agent-runs, j-queue, /home/john/.local, ~/bn). Every clone is FRESH, in the venue area.
 # Nothing is pushed or landed by this job.
@@ -21,8 +22,8 @@ set -uo pipefail
 VA=${VA:-$HOME/workspace/bazel-vs-impl/lanes/venue-bazel/item14-battery}
 case "$VA" in /home/john/j|/home/john/j/*) echo "VA-REFUSED $VA (protected J path)"; exit 3 ;; esac
 mkdir -p "$VA" && cd "$VA"
-# claude/zealous-lamport-t99phl @ 3bfc095ecd — Waves 0–6 plus the perf landing. Re-pin after Wave 7 lands.
-SHA=3bfc095ecd414e0f658367a8ec2f037c592c676c
+# claude/zealous-lamport-t99phl @ 0345be93d31 — Waves 0–7 plus the perf landing. Re-pin 12:03 PM ET.
+SHA=0345be93d31d078a13dae778c56b95bd60921b67
 echo "TOOLS wasmtime=$(wasmtime --version) java=$(java -version 2>&1 | head -1) node=$(node --version 2>/dev/null)"
 echo "LOAD-START $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
 
@@ -95,21 +96,21 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
    - BATTERY-EXIT 0 (`RESULT: GREEN`)
 
    Known wall, pre-existing on integration 9c8cd10153 / 3bfc095ecd (w6-prep 136fe7427c, W6 landing signal):
-   `session_hook_test` (build-gen unknown-override //:miniprobe) — expect WALLED, not a regression of this tip.
-   If that is the only suite wall, say so on the SUITES line and do not treat it as a new defect.
+   `session_hook_test` (build-gen unknown-override //:miniprobe) — expect WALLED if it is still present
+   on 0345be93d31, not a regression of this tip. If that is the only suite wall, say so on the SUITES
+   line and do not treat it as a new defect. Re-derive on this pin.
 
 2. Staged from:
    - johnmn3/valuescript, branch `claude/zealous-lamport-t99phl`, sha
-     `3bfc095ecd414e0f658367a8ec2f037c592c676c`.
-     Verified 2026-11-30 9:14 AM ET:
+     `0345be93d31d078a13dae778c56b95bd60921b67`.
+     Re-derived 2026-11-30 12:02 PM ET:
      `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/zealous-lamport-t99phl`
-     → `3bfc095ecd414e0f658367a8ec2f037c592c676c`.
-     (Waves 0–6 plus the perf landing: par-seed and mapcat C11.)
-   - The filing commit that adds this file lives on `claude/bazel-item14-battery`, a descendant of that sha
-     (docs only). The venue stages the integration sha above, not the filing commit, unless Toby prefers the
-     filing tip (same tree for these checks).
-   - After Wave 7 lands on integration, RE-PIN: replace SHA with Toby's new integration tip (ls-remote again)
-     and re-file. Do not run this pin in place of that re-file once Wave 7 is on integration.
+     → `0345be93d31d078a13dae778c56b95bd60921b67`.
+     (Waves 0–7 plus the perf landing. This pin supersedes 3bfc095ecd414e0f658367a8ec2f037c592c676c,
+     the 9:16 AM ET filing, because Wave 7 landed.)
+   - `claude/bazel-item14-battery` is a merge of that integration tip plus the job docs (merge, no
+     rebase of the 9:16 AM filing at c493cf562a7). The venue stages the integration sha above, not
+     the filing commit, unless Toby prefers the filing tip (same tree for these checks).
 
 3. Needs: venue J, or bilbo/frodo; not hatch; not a seat's box. 4 cores, ~8 GB, about 1–2 core-hours
    (full `bin/vs test` plus five compiled tools). On PATH: git, wasmtime 45.0.1, gcc (vs-embed if bin/vs
@@ -121,6 +122,5 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
    VS-TEST / RECORDS-CHECK / RESULT summaries to the compiled-hosts mailbox through Toby. Nothing is
    committed back from the venue.
 
-This filing is close-out item 14 on the current integration tip. It is not a Wave 6+7 landing preview
-(that preview was reassigned to jolt-clj-body at 3:18 AM ET and run on bazel-grok/jolt-clj-body-w67-preview).
-Land nothing from this job.
+This filing is close-out item 14 on the current integration tip (Wave 7 landed). It is not a Wave 6+7
+landing preview (that preview was reassigned to jolt-clj-body at 3:18 AM ET). Land nothing from this job.
