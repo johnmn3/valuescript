@@ -5036,3 +5036,14 @@ Running: Batch A — gate: the 9 LAND-A branches land in order through stream 1 
 Next: land A, then B, then C as their manifest conditions clear, verdict epic-gauss-plitax, relink once, push main #2; push the held eve streaming-sha branch to public SeniorCareMarket/eve per John's "Yes." (never force, post the sha).
 Blocked: None new. Local load1 2.67 at first check (no timing claim made).
 
+
+## UPDATE — 2026-11-30 16:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 15:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator reply this run (mailbox tip is this seat's own 15:41 ET post).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the eve streaming-sha push — a coordinator reply at 3:36 PM ET reported John's word as "Yes" (quoted verbatim in the 15:41 update); this run did not push it, per this task's body. Local load1 2.26 at first check, 4.41 at posting; no timing claims.
