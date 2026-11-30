@@ -945,3 +945,12 @@ Evidence: docs/bazel-lanes/endive-jit-teavm/DESIGN.md §7.4, §7.6. JVM equivale
 Next: find the GC fault at the heap cap (TeaVM C GC or our WASI port), since the same path would hit 4..32 on a unit that needs > 32 MiB; then Memory.copy/fill with endive's edge semantics, so func_664-style methods compile.
 Blocked: —
 QUESTION: none. Found while measuring and fixed in 171820c1: under --dir /::/ a relative --slice path hashed as nil, so the cache key ignored the slice module.
+
+## cohost — 6:04 PM ET
+Lane: perf-endive-jit, track A (runner-neutral): endive's JIT compile time, our patched endive 1.2.0 build with a per-function compile cache.
+Gate: patched <= stock on cold and new-program, better on edit and seen-before; invs-endive-test, endive-jit-test, build_jit_test.vs and -Dendive.functionCache.verify=true passing; fib prints 196418; default flips on only when this holds · in progress (n=9 alternating bench running).
+Moved: claude/perf-endive-jit a4d3f476a7: endive build 1.2.0-vs-fncache.4 (patch 0004). FuncGroups emitted in parallel (2048 functions per class by default, so fib has 5 classes instead of 1). MachineCall and the main class emitted on a second thread, used only if the layout did not change. call_indirect targets computed once per type. Whole-module blob deflated at BEST_SPEED. -Dendive.compile.trace phase timings. Alternating bench driver vs.host.endive-fncache-rounds. The function cache is still off by default.
+Evidence: profile of a cold fib compile (JDK 21, trace): FuncGroup emit 1.7-2.6 s, main class emit 0.6-1.1 s (mostly call_indirect dispatch), blob jar 0.27-0.49 s (deflate; 0.06-0.11 s at BEST_SPEED, 1.86 MB either way), class define 0.34-0.45 s. Classes are byte-identical, parallel vs serial at 2048 per class. vs stock only Shaded differs, as before. endive-patch check PASS on a fresh prepare (sha256 ed0d5aa6…). Tests (JDK 25.0.5.1): endive-jit-test 15/15 with the cache off and on. invs-endive-test 8/8 with the cache off, and 8/8 with it on (empty dir and warm dir). One cache-on run at load 88-150 had 5 failures, which did not reproduce at load 16. build_jit_test.vs pass, cache off and on. Verify mode passed on fib cold, fib cached, fib_edit after fib and mini after fib.
+Next: n=9 alternating receipt (cold, cold with the cache off, mini, edit, seen, blob), then flip the default if the gate holds; class define (~0.4 s) is the next body-less cost.
+Blocked: box load 16-150 from other lanes' C builds; numbers will carry it.
+QUESTION: none.
