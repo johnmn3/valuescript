@@ -220,3 +220,43 @@ read from source, a fill pays a call per byte.
 So a non-escaping `mapv` built flat into its destination and read through the edge is ×137 faster than the persistent
 build on this pair; the persistent build stays ×161 off the JVM. Building the flat form for a non-escaping `mapv` is the
 next change (a rewrite whose destination is a raw array), not written here.
+
+## THE VECTOR DOOR, step 1 (agent P2b, 2026-11-30 ~5:45 PM ET): the route as facts — no pair, no harvest
+
+The route instrument (P2's `p2r-route`, the analyzer's own pass order — `auto-walk-analyze`, analyzer.vs 13345-13370) rerun
+in THE SESSION on dev image `4b9f043e5a488b08` with each defn read by the reader (`vs.reader/read-string src nil`). Core's
+`read-string` had answered a persistent list, which no pass reads (`form-list?` false) — the reason the first run showed
+every pass answering its form unchanged. Receipts: `bench/perfc/runs-2026-11-30/p2b-route-facts.txt` (every pass's form in
+full, default switches and `VS_F6=0`), `p2b-route-session-cmd.txt` (the command). The dev image's records are P2's tree with
+the door in `-f1-arm2`, before e0eb26b1d74 (C9's rerun through F1) — so the REDO below is the form as written.
+
+| defn (v a parameter / let-bound) | passes that change it | form that executes at one worker | door? |
+| --- | --- | --- | --- |
+| `a` `(reduce + 0 v)` | `agg-walk-top` (F5's walk → `f6-direct-top` → C9, code 1); F1, ZH, auto-walk leave it | C9's SLICE FORM: `(fn [s env] (clojure.core/reduce (fn [a x] (if (int? x) …±2^62 checks… (+ a x) … deopt)) 0 s))` called by `prog-h-c9-site-e`; REDO `(reduce + 0 b--vs-c9)` only on `:vs.fold/rerun` | no: a core `reduce` with a closure step, a call and a boxed number an element |
+| `c` the same, v let-bound | identical | identical | no |
+| `b` `(reduce + 0 (map inc v))` | `agg-walk-top` RE-SPELLS it via `f6-c9-eduction-form` to `(reduce + 0 (clojure.core/eduction (clojure.core/map inc) v))`; then `f1-walk-top` (site through `f1-view-site`) → `par-emit` | PAR's sequential arm `(par__q1)` (go test fails: one core, or count ≤ 4095), whose body is F1's arm 2: `(loop [i 0 acc 0] … (clojure.core/nth s i) … (+ acc y) (if (reduced? a) …))` | NO — F is the unqualified `+` |
+| `d` the same, v let-bound | identical | identical | NO |
+| `b` with `VS_F6=0` | no C9 (no re-spell); `f1-walk-top` (site through `f1-site0`, F qualified by `f1-nored-f`) → `par-emit` | PAR's `(par__q1)`: F1's arm 2 WITH the door (`vr__f1 … vlf/vls/vle`, `clojure.core/+`, no `reduced?` test) | yes |
+
+**Why the mapped site never got the door:** `f1-view-site` (analyzer.vs, the `(reduce F INIT (eduction XF… X))` reader)
+builds its site with `(form-nth f 1)` — F as written — where `f1-site0`'s two reduce arms pass F through `f1-nored-f`. So
+`-f1-arm2`'s `long?` (`-f1-nored?`, which needs `clojure.core/+`) is false on every eduction-spelled site, and under F6 C9
+re-spells every mapped reduce into exactly that shape. Verified in the session: `f1-view-site` redefined with
+`(f1-nored-f (form-nth f 1) locals ns)` and `b` rerouted — F1's arm 2 then carries the door (9 `vr__f1`), `clojure.core/+`
+and no `reduced?` test (receipt, last block). This is P2's "unchecked lead", confirmed, and it explains the F6-on / F6-off
+gap (1,450–1,700 against 773 ns) without the F6 offer: there is no F6 product inside PAR's arm in either walk.
+
+**Why the step-less site never got the door:** the code that runs is C9's slice form for code 1 (`+`, the `:else` step of
+`f6-c9-slice-form`) — a `clojure.core/reduce` over the slice with a checked closure step. F1 does not lower that reduce
+(its step is a fn literal, not a core reducer symbol), and the REDO F1 was taught to walk (e0eb26b1d74) runs only after a
+deopt. So P2's three routing edits could not move the bar: none of them touches the form that executes.
+
+**Step 2 — stopped, per the brief.** Both executing forms sit outside the fence as written:
+1. Mapped site: the fix is ONE argument in `f1-view-site` (F through `f1-nored-f`, as `f1-site0` does) — not in the fence.
+   (`-f1-arm2`, which is, cannot qualify F itself: it cannot see whether `+` is shadowed.)
+2. Step-less site: the form is `f6-c9-slice-form`'s code-1 step (the fence names code 0). Making it the door needs the
+   slice body to be F1's loop over the slice: e.g. under `c9-inner`, the slice body spelled `(reduce clojure.core/+ 0 s)` and
+   walked through F1 (the step-less F1 site already exists under `c9-inner`), keeping C9's deopt contract — a non-long
+   element or an accumulator past ±2^62 must still answer `:vs.fold/rerun`'s path, which F1's long loop does not do today
+   (its `+` throws on i64 overflow and hands a non-int to the boxed loop). How a slice reaches the fn (`prog-h-c9-site-s`'s
+   slice plan: a subvector, or an index range of the seed) decides whether the door reads `[lo, hi)` of the parent vector.

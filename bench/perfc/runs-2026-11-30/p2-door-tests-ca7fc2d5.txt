@@ -1,0 +1,48 @@
+== tests on pair ca7fc2d56efa5fab · 2026-11-30T22:06:33Z
+== vs test -v vector_door · loadavg 5.25 5.33 5.82
+  FAIL    vs/vector_door_test.vs  (15 passed, 4 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+== vs test -v long_loop · loadavg 5.82 5.45 5.84
+  PASS    vs/long_loop_test.vs  (16 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== vs test -v par_seed_in_place · loadavg 6.44 5.98 5.99
+  PASS    vs/par_seed_in_place_test.vs  (20 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== vs test -v fuse_profiles · loadavg 6.47 6.14 6.04
+  PASS    vs/fuse_profiles_test.vs  (63 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== vs test -v tl_04b_fusion_equals_unfused · loadavg 6.42 6.28 6.12
+  PASS    vs/tl_04b_fusion_equals_unfused_test.vs  (22 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== vs test -v c9_fused_slice · loadavg 6.63 6.33 6.14
+  PASS    vs/c9_fused_slice_test.vs  (26 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== vs test -v mapcat_indexed_inner · loadavg 6.95 6.47 6.20
+  PASS    vs/mapcat_indexed_inner_test.vs  (14 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== vs test -v mapcat_literal_inner · loadavg 6.88 6.47 6.20
+  PASS    vs/mapcat_literal_inner_test.vs  (21 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== vs test -v zh_with_redefs · loadavg 6.87 6.49 6.22
+  PASS    vs/zh_with_redefs_test.vs  (14 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== vs test -v zh_bare_source · loadavg 7.05 6.55 6.24
+VS-TEST: files=0 pass=0 fail=0 walled=0 (no .vs test file matched under /home/user/valuescript/.claude/worktrees/agent-acc532f649e8a5f26/test)
+== vs test -v p2_raw_array · loadavg 7.05 6.55 6.24
+  PASS    vs/p2_raw_array_test.vs  (29 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== vs run --workers 4 test/vs/auto_par_scan_test.vs · loadavg 6.69 6.50 6.23
+FAIL: (split-as-cores? 0)
+FAIL: (split-as-cores? 0)
+46 passed, 2 failed
+== vs run --workers 4 test/vs/par_ordered_steps_test.vs · loadavg 7.55 6.79 6.35
+27 passed, 0 failed
+== vs run --workers 4 test/vs/par_light_steps_test.vs · loadavg 6.51 6.22 6.24
+18 passed, 0 failed
+== VS_F6=0 vs test -v vector_door · loadavg 5.60 6.03 6.17
+  FAIL    vs/vector_door_test.vs  (16 passed, 3 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+== VS_PAR=0 vs test -v vector_door · loadavg 3.72 5.26 5.88
+  FAIL    vs/vector_door_test.vs  (15 passed, 4 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+TESTS-DONE

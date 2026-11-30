@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# session helper: THE SESSION on a dev image, one eval that runs the analyzer's walk passes on four defns and prints each
+# pass's answer (route only; the dev image runs with the inliner off — nothing here is timed). usage: route.sh <dev.wasm> <out>
+set -uo pipefail
+VS=/home/user/valuescript/.claude/worktrees/agent-acc532f649e8a5f26
+IMG=$1; O=$2; W=$(dirname "$O")/ses; rm -rf "$W"; mkdir -p "$W"
+EMBED=$VS/term/hosts/c/vs-embed
+coproc EMB { exec "$EMBED" --exec-load abi --cwasm "$W/dev.cwasm" --dir "$W::/" "$IMG" session exec lazy session.vs 2>>"$O.err"; }
+send() { local n; n=$(printf '%s' "$3" | wc -c); printf '%s %d %d\n%s' "$1" "$2" "$n" "$3" >&"${EMB[1]}"; }
+i=1
+req() { local id=$i l; send eval $id "$1"; send stat $((id + 1)) ''
+  while IFS= read -r l <&"${EMB[0]}"; do echo "$l" >> "$O"
+    case "$l" in "S $((id + 1)) "*) break;; esac
+  done; i=$((id + 2)); }
+: > "$O"
+req "(in-ns 'vs.analyzer)"
+req "(declare ksr-on? ksr-has? ksr-walk-top f5-on? agg-has? f6-c9-has? f1-top-name f1-walk-q agg-walk-top f6-c9-top zh-on? zh-walk-top zh-helpers f1-on? f1-has? f1-walk-top zh-splice auto-walk-has?)"
+P='(defn p2r-show [tag x] (println (str "P2ROUTE " tag " :: " (pr-str x))) x)
+(defn p2r-route [src]
+  (let [ns (vs.analyzer-scope/parse-ns-form (vs.reader/read-string "(ns p2r.user)" nil))
+        form (vs.reader/read-string src nil)
+        _ (println (str "P2ROUTE ==== " src))
+        k0 (p2r-show "ksr" (if (if (ksr-on?) (ksr-has? form) false) (ksr-walk-top form ns) form))
+        f5w (p2r-show "agg-has?" (if (f5-on?) (agg-has? k0) false))
+        _ (p2r-show "c9-has?" (f6-c9-has? form)) _ (p2r-show "f5-on f6-on f1-on zh-on" [(f5-on?) (vs.macros/f6-on?) (f1-on?) (zh-on?)])
+        tn (f1-top-name form)
+        _ (reset! f1-walk-q (if (nil? tn) nil (str (vs.analyzer-scope/nsc-name ns) "/" tn)))
+        f5 (p2r-show (if f5w "agg-walk-top" "f6-c9-top") (if f5w (agg-walk-top k0 ns) (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top k0 ns) k0) k0)))
+        zh (p2r-show "zh-walk-top" (if (zh-on?) (zh-walk-top f5 ns) f5))
+        zhh (deref zh-helpers)
+        _ (reset! zh-helpers nil)
+        _ (p2r-show "f1-has?" (if (f1-on?) (f1-has? zh) false))
+        f1z (p2r-show "f1-walk-top" (if (if (f1-on?) (f1-has? zh) false) (f1-walk-top zh ns) zh))
+        f1 (zh-splice zhh f1z)]
+    (p2r-show "auto-walk-form" (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1))
+    nil))'
+req "$P"
+for src in '(defn a [v] (reduce + 0 v))' '(defn b [v] (reduce + 0 (map inc v)))' \
+           '(defn c [] (let [v (vec (range 1000))] (reduce + 0 v)))' '(defn d [] (let [v (vec (range 1000))] (reduce + 0 (map inc v))))'; do
+  q=$(printf '%s' "$src" | sed 's/\\/\\\\/g; s/"/\\"/g')
+  req "(p2r-route \"$q\")"
+done
+send quit $i ''
+exec {EMB[1]}>&-
+wait
+echo ROUTE-DONE >> "$O"
