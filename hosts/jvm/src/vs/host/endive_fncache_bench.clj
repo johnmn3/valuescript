@@ -10,7 +10,8 @@
    --fn <dir>       our build only: the per-function cache over <dir> (read and filled)
    --save-blob <f>  write the whole-module blob endive's Cache was given (a miss)
    --per-class <n>  endive's functions per FuncGroup class (withMaxFunctionsPerClass)
-   Prints {:compile-ms :run-ms :stdout :exit :fn {:hits :misses :puts} :jar <which compiler>}."
+   Prints {:compile-ms :compile-cpu-ms (process CPU, all threads, over the compile) :cpu-ms (process CPU from
+   the compile start through run and flush) :run-ms :stdout :exit :fn {:hits :misses :puts} :jar <which compiler>}."
   (:import [java.io ByteArrayOutputStream]
            [java.nio.file Files Path]
            [run.endive.compiler Cache MachineFactoryCompiler MachineFactoryCompiler$Builder]
@@ -23,6 +24,9 @@
 
 (defn- p ^Path [^String s] (Path/of s (into-array String [])))
 
+(defn- cpu-ns ^long []
+  (.getProcessCpuTime ^com.sun.management.OperatingSystemMXBean (java.lang.management.ManagementFactory/getOperatingSystemMXBean)))
+
 (defn -main [& args]
   (let [[leg & more] args
         flags (set (filter #(= "--no-run" %) more))
@@ -32,12 +36,14 @@
         module (Parser/parse (Files/readAllBytes (p leg)))
         cache (reify Cache (get [_ _] blob) (putIfAbsent [_ _ b] (reset! saved b)))
         fnc (when-let [d (get o "--fn")] ((requiring-resolve (quote vs.host.endive-fncache/dir-cache)) d))
+        c0 (cpu-ns)
         t0 (System/nanoTime)
         ^MachineFactoryCompiler$Builder b (.withCache (MachineFactoryCompiler/builder module) cache)
         ^MachineFactoryCompiler$Builder b (if-let [n (get o "--per-class")] (.withMaxFunctionsPerClass b (int (parse-long n))) b)
         ^MachineFactoryCompiler$Builder b (if fnc (clojure.lang.Reflector/invokeInstanceMethod b "withFunctionCache" (object-array [(:cache fnc)])) b)
         factory (.compile b)
         compile-ms (/ (- (System/nanoTime) t0) 1e6)
+        compile-cpu-ms (/ (- (cpu-ns) c0) 1e6)
         _ (when-let [f (get o "--save-blob")] (when @saved (Files/write (p f) ^bytes @saved ^"[Ljava.nio.file.OpenOption;" (make-array java.nio.file.OpenOption 0))))
         out (ByteArrayOutputStream.)
         [run-ms exit] (if (flags "--no-run") [nil nil]
@@ -59,8 +65,10 @@
                             [(/ (- (System/nanoTime) t1) 1e6) exit]))
         t2 (System/nanoTime)
         _ (when fnc ((requiring-resolve (quote vs.host.endive-fncache/flush!)) fnc))
-        flush-ms (/ (- (System/nanoTime) t2) 1e6)]
-    (println (pr-str {:leg leg :compile-ms (Math/round (double compile-ms)) :run-ms (when run-ms (Math/round (double run-ms)))
+        flush-ms (/ (- (System/nanoTime) t2) 1e6)
+        cpu-ms (/ (- (cpu-ns) c0) 1e6)]
+    (println (pr-str {:leg leg :compile-ms (Math/round (double compile-ms)) :compile-cpu-ms (Math/round (double compile-cpu-ms))
+                      :cpu-ms (Math/round (double cpu-ms)) :run-ms (when run-ms (Math/round (double run-ms)))
                       :flush-ms (Math/round (double flush-ms)) :exit exit :stdout (.toString out "UTF-8") :blob (some? blob)
                       :fn (when fnc @(:stats fnc))
                       :jar (-> (Class/forName "run.endive.compiler.MachineFactoryCompiler") .getProtectionDomain .getCodeSource .getLocation str)}))

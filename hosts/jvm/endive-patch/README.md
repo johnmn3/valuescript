@@ -1,6 +1,6 @@
 # Our endive build: 1.2.0 plus a per-function compile cache
 
-`compiler-1.2.0-vs-fncache.3.jar` is endive's `compiler` module
+`compiler-1.2.0-vs-fncache.4.jar` is endive's `compiler` module
 (github.com/bytecodealliance/endive, tag `1.2.0`, commit
 `9e7aee0e645c8e5bef3e5cee329f848e0062af07`) with the patch series in this directory
 applied. Every other endive module (runtime, wasm, wasi, log) stays 1.2.0 from Maven
@@ -42,6 +42,23 @@ any other runner.
      fails if a cached record or a lineage edit differs from that compile (both re-encoded with
      a fresh constant pool), or if a stored bundle differs.
 
+4. `0004`: compile speed, cache or not (at the same functions per class, the classes are byte-identical to one-thread emission):
+   - **Parallel FuncGroups.** The FuncGroup classes are emitted on up to `availableProcessors`
+     threads, each into its own collector, and put into the class collector in chunk order. With
+     this on, the default is 2048 functions per FuncGroup class instead of 12k (fib: 5 classes
+     instead of 1), so there is work to share; an explicit `withMaxFunctionsPerClass` is kept.
+   - **Body-less classes on a second thread.** MachineCall and the main class (with their
+     dispatch chunks) are emitted while the FuncGroups are. They depend only on the layout, so the
+     result is used when the layout after the FuncGroups is the one the thread started with;
+     otherwise they are emitted again, serially.
+   - **call_indirect targets once.** The functions a `call_indirect` of each type may reach are
+     computed once per type, testing each function type index once. Stock tested every function
+     for every type, again for every dispatch chunk.
+   - **Blob deflate.** The whole-module blob is deflated at `BEST_SPEED`: about 4x faster, and
+     no bigger on class files.
+   - `-Dendive.compiler.parallel=false` turns the parallel emission off (and the 12k default
+     back on). `-Dendive.compile.trace=true` prints one line of compile phase timings per compile.
+
 endive's whole-module `Cache` stays in front: a hit loads its classes and never consults the
 function cache.
 
@@ -58,14 +75,14 @@ build is javac in process over the module's sources, against the Maven Central
 runtime, wasm and asm jars.
 
 ```
-clojure -M:endive-patch prepare <dir>   # clone tag 1.2.0 (checks the commit), git apply endive-patch/*.patch in order (0001, 0002, 0003)
-clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.3.jar
+clojure -M:endive-patch prepare <dir>   # clone tag 1.2.0 (checks the commit), git apply endive-patch/*.patch in order (0001-0004)
+clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.4.jar
 clojure -M:endive-patch check <dir>     # rebuild and compare byte for byte with the committed jar
 ```
 
 The jar is reproducible: sorted entries, fixed timestamps and a fixed manifest.
 `check` passes on a fresh `prepare`. Its sha256 is
-`25104ba8a5f4cc965245539f273bacbc8f04bc1d0ec36d80b9626a08213ceae3` (1.2.0-vs-fncache.3).
+`ed0d5aa68984337b5506a7d9888f3bd8a207e94092d2d126a36a3b17a950c6d1` (1.2.0-vs-fncache.4).
 
 To change the patch:
 
