@@ -50,6 +50,12 @@
                     :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm-run"]
                     :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"
                                "-XX:AOTCache=.work/host/endive-wasm-run.aot" "-Xlog:aot*=off,cds*=off"]}
+  ;; Track A's in-process phase harness: clojure -M:endive-wasm-bench <in.wasm> [--levels 0,1,2] [--n 9] [--warm 2]
+  :endive-wasm-bench {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
+                      :extra-paths [".work/host/host.jar"]
+                      :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm-bench"]
+                      :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"
+                                 "-XX:AOTCache=.work/host/endive-wasm-bench.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; Track A: endive's frontend -> a wasm module (the wasm-emitting backend): clojure -M:endive-wasm <in.wasm> -o <out.wasm>
   :endive-wasm {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
                 :extra-paths [".work/host/host.jar"]

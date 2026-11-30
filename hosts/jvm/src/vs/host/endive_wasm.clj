@@ -320,14 +320,24 @@
 (defn- sha256 [^bytes b]
   (apply str (map (fn [x] (format "%02x" (bit-and (int x) 255))) (.digest (MessageDigest/getInstance "SHA-256") b))))
 
+(declare emit-parsed)
+
+(defn parse
+  "module bytes -> endive's model (run.endive.wasm.Parser/parse)"
+  ^WasmModule [^bytes in] (Parser/parse in))
+
 (defn emit
   "module bytes -> {:bytes emitted :functions n :instructions n :code-identical bool :ms {...}}; level 1 (-O) or 2 (-O2) runs the passes
    (:instructions-out and :rewrites then count them)"
   ([in] (emit in 0))
   ([^bytes in level]
-  (let [t0 (System/nanoTime)
-        ^WasmModule m (Parser/parse in)
-        t1 (System/nanoTime)
+   (let [t0 (System/nanoTime) m (parse in)]
+     (emit-parsed in m level t0))))
+
+(defn emit-parsed
+  "emit over an already parsed module m (of the bytes in); t0 the parse's start, or nil"
+  [^bytes in ^WasmModule m level t0]
+  (let [t1 (System/nanoTime) t0 (or t0 t1)
         bodies (.functionBodies (.codeSection m))
         nimp (long (count (filter (fn [k] (= "FUNCTION" (str (.importType (.getImport (.importSection m) (int k)))))) (range (.importCount (.importSection m))))))
         ^booleans sf (when (>= level 2) (sync-free bodies nimp))
@@ -354,7 +364,7 @@
        :rewrites (into (sorted-map) @rw)
        :code-identical (java.util.Arrays/equals ^bytes code-in ^bytes code-out)
        :in-sha256 (sha256 in) :out-sha256 (sha256 out) :in-bytes (alength in) :out-bytes (alength out)
-       :ms {:parse (/ (- t1 t0) 1e6) :emit (/ (- t2 t1) 1e6)}}))))
+       :ms {:parse (/ (- t1 t0) 1e6) :emit (/ (- t2 t1) 1e6)}})))
 
 (defn -main [& args]
   (let [level (cond (some #{"-O2"} args) 2 (some #{"-O"} args) 1 :else 0)
