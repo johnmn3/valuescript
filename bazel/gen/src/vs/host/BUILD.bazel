@@ -1,0 +1,90 @@
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "vs.host.err",
+    ns = "vs.host.err",
+    srcs = ["//:src/vs/host/err.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.host.frame",
+    ns = "vs.host.frame",
+    srcs = ["//:src/vs/host/frame.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.cap",
+        ":vs.host.err",
+        ":vs.host.lower",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.host.lower",
+    ns = "vs.host.lower",
+    srcs = ["//:src/vs/host/lower.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.host.roots",
+    ns = "vs.host.roots",
+    srcs = ["//:src/vs/host/roots.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cap"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.host.wasi",
+    ns = "vs.host.wasi",
+    srcs = ["//:src/vs/host/wasi.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.cap",
+        ":vs.host.err",
+        ":vs.host.lower",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
