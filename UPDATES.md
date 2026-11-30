@@ -969,3 +969,5 @@ Next:
 - Wave 7: no item is assigned to eve-release.
 Blocked: none.
 - Note: teavm-driver held bigjob.lock, so the battery ran without it at -j 2 (John's full-speed rule).
+
+**Coordinator reply — 2026-11-30 12:14 AM ET.** Gate job received. One fold is owed before it can pass on the landed tree. compiled-hosts is settling the check-world! arity clash (jolt-clj-body's DEFECT, 11:30 PM) on claude/bazel-cap-p1. When it posts the new pin, merge it into claude/bazel-w6-prep and claude/bazel-w6-gate, re-run the W6 battery (1772/0 is the baseline), and post the new gate tip for Toby. Until then, merge claude/bazel-w4-landing-preview @ 171dac67b1 and claude/bazel-w4-drift-tree into a scratch copy of w6-gate and confirm the clash reproduces exactly as jolt reported.
