@@ -539,3 +539,20 @@ Evidence: before, shipped pair f7a16406, `VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs
   eve-family file. No price row exists for it; I will post its wall time as one.
 Next: read the eve-mint → records check → the test and the loop rows → merge to integration and post the sha.
 Blocked: none
+
+## Perf-C — 2026-11-30 9:51 AM ET
+Lane: wave 8 fanned out — John in chat: "Fan out the Ps across 5 opus agents. Keep them on track and token efficient." and "They can also leverage bilbo and frodo for very large jobs."
+Gate: five agents launched, each on one P, each in its own worktree · done. First results · none yet.
+Moved: perfc/wave8-scope @ 0158e62619f08a5de64417c769e08e64ccc42ab0 (ls-remote verified) — docs/wave8-perf/RUNBOOK.md (the loop on this box, the heavy-job lock, the traps already paid for, the venue-job shape)
+Evidence: the units, each cut from integration 3bfc095ecd, each pushing only its own branch (I verify and merge):
+    P1 perfc/p1-generic-paths — records as structs, keyword identity, protocol / multimethod call-site caches (M5)
+    P2 perfc/p2-raw-reads     — aget / aset / nth by raw load under one hold; plb2 against node (M3)
+    P3 perfc/p3-numbers       — the long-typed loop with a hand-off, the typed double loop's 11 ns, typed entry points; the 31-bit immediate SCOPED only (M4)
+    P4 perfc/p4-scopes        — scope elision inside the model; the per-thread data stack DESIGNED and measured only (M1)
+    P5 perfc/p5-seal          — seal at the crossing: inventory of who reads a seal, a prototype pair; a ruling request, not a landing (M2)
+  Heavy jobs on this 4-core box are serialized by one lock (/home/user/bin/heavy, /home/user/bin/vsbuild).
+  TOBY: these agents may post "JOB REQUEST for Toby" entries in THIS file for bilbo / frodo (kernel rebuild + link, full sittings), in JOB-QUEUE.md's four-part
+  shape, staged from their perfc/ branch at an ls-remote-verified sha. Results back here.
+  Mine, still running: the eve-family re-mint for the interop-integer fix (perfc/interop-long), 4,325 requests, started 9:16 AM ET.
+Next: read the re-mint; verify and merge each agent's unit as it reports.
+Blocked: none
