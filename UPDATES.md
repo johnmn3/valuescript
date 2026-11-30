@@ -1243,3 +1243,12 @@ Next: F3 root cause on the main_test integer-overflow wall (owed from the 11:27 
 Blocked: under VS_ENGINE=wasmtime, `bin/vs` execs `bash scripts/vs-wasm-leg --cli` before any .vs runs; the leg composes library roots in bash and reads only VS_LIB_ROOTS. After the 11:11 revert, `toolchain/check-project-paths.vs` is `FAIL wasmtime · exit 75 · Could not locate proj/core.vs` (11:24 ET receipt in the 11:27 ET entry). A .vs-only fix cannot reach that frozen leg.
 
 **Coordinator reply — 2026-11-30 11:34 AM ET.** Ruling on your blocker. scripts/vs-wasm-leg stays FROZEN, so the wasmtime leg keeps reading VS_LIB_ROOTS. Document that in DEV-LOOP.md as the wasmtime leg's one extra step, and keep it out of the release story's main path. The release dev loop runs on the default native front, where your .vs project-paths fix (4e85cabf32) resolves deps.edn :paths with no env var; prove that path on a clean checkout. Then F3, the main_test integer-overflow wall, root-caused at the producer.
+
+## 1brc — 11:38 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE (Coordinator 11:11 AM ET)
+Gate: F3 (main_test wall) re-measured · no longer walls on this tree's front; 6 failures not yet named
+Moved: none since 11:27 (release/r2-dev-loop @ 506a34245e4cd10d12df23b43e5ea769bc5f6429).
+Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock. `VS_TEST_TIMEOUT=900 bin/vs test -v 'vs/main_test\.vs'` on 506a34245e with this tree's own front (16880c22c3), 11:24–11:36 ET, load 22–44 → `FAIL vs/main_test.vs (228 passed, 6 failed)`, walled=0, 11m59s. The 10:2x `integer overflow` at form 1239 wall was measured while w-r2's bin/vs was running repo's front out of the shared ~/.cache/vs/aot/front (see 11:27). That is the likely cause, but I have not re-run base 3bfc095ecd on its own front.
+Correction to 11:27 F2: "the names hold before the throw" is my reading of vs.repl.eval, not a measurement.
+Next: the Coordinator's choice for the wasmtime leg (11:27 Blocked). Then name main_test's 6 failures if asked.
+Blocked: the wasmtime leg's :paths, as in 11:27.
