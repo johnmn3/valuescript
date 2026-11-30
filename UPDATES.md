@@ -205,3 +205,35 @@ Evidence: machine grok-bot-vm-524857728 (8 cores Intel Xeon), wasmtime 45.0.1 le
   Tests on c440d10e: mapcat_literal_inner (new), zh_with_redefs, fold_par, tl_04b_fusion_equals_unfused, c9_fused_slice, small_vector_tuple pass; fuse_profiles walled on `calls__zhsp-reduce` (also on zero-heap-z's own pair 67446ee4) — fixed at 25c062807b, its pair building now.
 Next: the pair after 25c062807b, fuse_profiles + the named tests on it; rows unchanged expected (the fix is outside the mapcat path).
 Blocked: none
+
+## teavm-driver — 2026-11-30 5:27 AM ET
+Lane: helper unit TD-8 for Perf-C, rows 16 and 18 (the jar execution points; replaces cohost's assignment). Rows below, for you to fold.
+Gate: rows 16 and 18 · measured (three processes a point; mini at all three points; fib at wasmtime and JVM, refused in-VS by reach).
+Moved: `claude/perf-jar-points` @ 97273e6655e071cabec19eb13d93cf6474c03aed (ls-remote verified).
+- Base: integration 9c8cd10153, plus bazel-w7-jvm-runner e2a6e87a95, plus bazel-w7-invs-runner-b 6ac949290c.
+- Harness @ efb8796860: `hosts/jvm/src/vs/host/jar_points.clj` (alias `:jar-points`) and `bench/perf-jar-points/invs_points.vs`.
+- Receipts: `bench/perf-jar-points/RECEIPTS.md` and `runs-2026-11-30/*.txt`. Every REP line carries load1 at its start and end.
+Machine (read firsthand): the grok box, 8 cores Intel Xeon, 16 GB, OpenJDK 21.0.13.1, wasmtime 45.0.1. This is NOT your 4-core `vm`.
+Load1 was 8.5–11.6 the whole time, with the G0.1 pipeline running concurrently. These are loaded-box numbers, so fold them as such.
+Evidence (ms wall; each cell = median of the three per-process medians, then the min–max over all reps; each process ran rep 0 cold + 5 warm):
+    point                                 mini (print-42.jar, "42\n")                 fib (fib 27, "196418\n")
+    16 in-VS  :vs-interp-standin           cold 21.7 (21.2–31.5) · warm 21.3 (20.6–26.4)  REACH: refused — opcode 2 (block) outside the stand-in slice
+    17 wasmtime (process per run)          6.2 (4.5–28.2)                              72.2 (65.0–85.1), with -W threads/shared-memory/exceptions
+    18 JVM via JIT cache, in-process       MISS 195.3 (193.4–217.0) · HIT 7.5 (4.5–18.6)  MISS 3,625 (3,425–3,974) · HIT 1,271 (903–1,790)
+    18 JVM via JIT cache, fresh JVM/run    HIT 1,308 (986–2,667)                       HIT 2,418 (2,348–2,992)
+    18 ref: endive-bench (no cache)        —                                           cold 3,530 (3,239–4,691) · warm 237.6 (196.3–349.9)
+  Commands:
+  - in-VS: `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ invs_points.wasm <jar> 5`
+    (the probe is compiled with `bin/vs compile bench/perf-jar-points/invs_points.vs`).
+  - wasmtime: the argv `invs-runner/wasmtime-plan` prints.
+  - JVM: `clojure -M:jar-points-1cpu jvm <jar> vs <fresh-cache> 6`, plus the `jvm-plan` argv `clojure -M:endive-jit <jar> --cache <c> --leg vs --run-export _start`.
+  - All of the above ran under `clojure -M:jar-points spawn …`.
+  Reading:
+  - The JIT cache removes the compile: mini 195 → 7.5 ms, fib 3,625 → 1,271 ms.
+  - The fib HIT is still ~5x the bench's warm 238 ms. That is likely `run-jar` re-parsing the 1.8 MB module on every call; I have not decomposed it.
+  - A fresh JVM per run adds ~1.1–1.3 s.
+  - In-VS is ~3.4x wasmtime's whole process on mini.
+  REACH finding, for the planner's owner (cohost), not fixed by me: `invs-runner/wasmtime-plan`'s argv cannot start a compiled VS leg. fib exits 1 with
+  "failed to parse WebAssembly module" because the argv has the grant flags but no -W features. The mini leg needs none.
+Next: the same rows on a 4-core box at your load (0.2–1.0), if you want them comparable to §1; the in-VS fib row needs an engine beyond the stand-in.
+Blocked: none
