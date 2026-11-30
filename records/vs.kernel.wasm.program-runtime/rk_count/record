@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_count
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6f71486909b2a1fe0676fa64e586de23c6113594c0f81d8ae9de94a52957db8a 324
-module kbody k1.body sha256:a3352812d0ee891eae4f51f7a0475d3bf185a52e3afa60bd88ef54e858a18840 43 mode=k1
+module kbody k1.body sha256:659b19e5a33bea26253e22fd4cc68c4ba3ec26439962540a65e3e6c4c4ca59eb 43 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-retire-count"
 layout kernel
-minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

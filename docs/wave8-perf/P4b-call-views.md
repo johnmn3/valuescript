@@ -242,3 +242,49 @@ The tests on the pair:
 The rows, 3 runs a side through `/home/user/bin/probe`:
 - mine: probe v0/w0, alloc-vec2, alloc-map2;
 - P5's: map-assoc, vec-assoc, vec-conj.
+
+### 8.1 What the build did, and the rows (receipts `kernel-u2-p5-build.txt`, `p4b-{before,after}-run{1,2,3}.txt`, `kernel-u2-p5-tests.txt`)
+
+**The build.** `vsbuild build <tree> --kernel --link <work>`. Queued behind other agents' builds from 11:38 to 12:04 PM
+ET; ran 12:04 to 1:12 PM ET (68 min, under the 91-min kill line).
+- Harvest: `KERNEL-ENCODE-PARITY: 3122/3122 equal`, `RECORDS-CHECK … stale 0 · doubled 0`. It took 54 min against
+  the RUNBOOK's ~14. Cause measured: another agent's 4-worker mesh probe ran beside it, at load 6–7.
+- Kernel: K1 431b9d7cf5b57313. Pair: `byform.wasm` 95ad4592efdd6fed.
+
+**The confound.** BEFORE is the shipped pair f7a16406, snapshotted from this tree. AFTER is linked from the records at
+`0345be93`. The two differ by every landing between them, not only by U2 and P5. A base link of `0345be93`'s own
+records is the clean BEFORE, and it was not run.
+
+**Rows.** 3 sittings a side, one process each, `/home/user/bin/probe`, loads 3.0–6.2:
+
+| row | before (shipped) | after (composed) | stated in advance |
+| --- | --- | --- | --- |
+| probe v0 | 1,906 · 2,044 · 1,994 ns, 2 frees/op | 2.31 · 2.36 · 2.51 ns, 0 | ~2.4 ns, 0 frees: **met** |
+| probe w0 | 2,218 · 1,923 · 1,864, 2 | 2.99 · 3.05 · 3.09, 0 | **met** |
+| alloc-vec2 (med) | 2,685 · 2,327 · 2,572 | 64,093 · 46,819 · 45,730 | ~150 ns: **missed, ~20× slower** |
+| alloc-map2 (med) | 17,203 · 16,283 · 15,951 | 167,342 · 112,584 · 104,493 | ~150 ns: **missed, ~7× slower** |
+| record-new (med) | 31,147 · 28,421 · 29,182 | 33,462 · 21,334 · 20,049 | no move (not in U2) |
+| map-assoc (med, P5) | 41,976 · 43,239 · 43,013 | 4,550 · 2,948 · 2,735 | P5's |
+| vec-assoc (med, P5) | 37,624 · 36,812 · 36,276 | 25,300 · 15,120 · 14,839 | P5's |
+| vec-conj (med, P5) | 11,054 · 11,969 · 11,973 | 1,927 · 2,759 · 1,594 | P5's |
+
+**Why alloc-vec2 and alloc-map2 missed: a measured producer defect, mine.** `bin/vs compile --debug` of
+`bench/perfc/p4b_direct_shapes.clj` on the composed pair: `today`, which is `(+ acc (count [i i]))`, holds core
+`count`'s body (`char-count`, `lazy-seq?`, `seq`, `rest`, `deref`) and builds the vector (`k.vc`/`k.vp`). So THE
+INLINER copied `count` in. The literal became a let-bound param of that body and escaped into it, all before
+`dvw_walk`. So the DIRECT rule never saw `(count [i i])`.
+- On the same pair that shape costs 44–49 µs an op. The hand-written served shape `(let [e0 i e1 i] 2)` costs
+  1.2–1.6 ns.
+- Not measured: why `count`'s inlined body costs 20× the shipped pair's call. That is not U2's code. It is the
+  inliner/core drift the confound above names.
+- The fix is a second `dvw_walk` BEFORE `il_root`, so a direct read is served while it is still a call. It is
+  written as one 8-line edit to `clobox` and is NOT built: it goes in the next kernel build's change list
+  (branch `perfc/p4b-dvw-preinline`).
+
+**Tests on the composed pair:**
+- `destructured_view_test`: PASS 40/40.
+- `destructured_view_alloc_test`: FAIL 8/2. The two `count` pins fail, by the defect above. kv, km and the escape
+  pin pass.
+- `inline_test`: PASS 42/42. `aget_inline_test`: PASS 22/22.
+- P5's tests and `auto_par_scan_test` are in `kernel-u2-p5-tests.txt`, attributed against the shipped pair in
+  `kernel-u2-p5-tests-shipped.txt`.

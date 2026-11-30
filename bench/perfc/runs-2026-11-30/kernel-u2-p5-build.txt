@@ -1,0 +1,12 @@
+START Mon Nov 30 11:38:10 EST 2026
+VS-BUILD stale set: 2 records in 1 files (12:03:58 PM ET)
+  kernel src/vs/kernel/wasm/program_runtime.vs 2
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (12:03:58 PM ET)
+kernel program_runtime: defns 3122 · written 3122 · refused 0 · failed 0 · KERNEL-ENCODE-PARITY: 3122/3122 equal · 0 refused · 0 differ (wabt code entries 3123)
+VS-BUILD RECORDS-CHECK: definitions 18763 · stale 0 · doubled 0 · layout value 13130 c (12:58:09 PM ET)
+VS-BUILD kernel K1 431b9d7cf5b57313 404703 B · runtime K1 cba89232d69736b6 (census ks_lowered: both) (01:04:41 PM ET)
+VS-BUILD linked /tmp/claude-0/-home-user/247a7f97-8247-50b2-ae9d-560ceaf9eb14/scratchpad/kw/link/byform.wasm 95ad4592efdd6fed (01:11:48 PM ET)
+real	93m38.395s
+user	144m49.324s
+sys	3m11.836s
+EXIT 0 Mon Nov 30 13:11:48 EST 2026
