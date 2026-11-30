@@ -1,0 +1,3 @@
+;; a project for vs.main.compose/project-paths: its deps.edn names src and extra (and an alias keyword)
+{:paths ["src" "extra" :more]
+ :deps {}}
