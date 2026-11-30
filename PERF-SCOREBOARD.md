@@ -186,3 +186,34 @@ session.
 
 Not yet measured for this unit: the 4-worker rows (the engine arm and C9's slices are untouched by the edit, the
 sequential arm is the one that changed); the relink bar on a dev image that carries these records.
+
+## 7. Unit 2 step 1 — the vector source, attributed (2026-11-30, 2:57 AM ET)
+
+`VS_ENGINE=wasmtime VS_WORKERS=1 VS_PAR=0 VS_F6=0 bin/vs run bench/perfc/vec_rows.vs 100000 5` on the shipped pair
+f7a16406d0478f27 (F1 alone), box `vm` load 0.7; one process, 5 timed runs a row; `vec-par0-f6off-1.txt`. v is
+`(vec (range n))`; ns and allocations an element, median.
+
+| what                                              | ns      | allocs | reads as                                              |
+| ------------------------------------------------- | ------: | -----: | ----------------------------------------------------- |
+| typed add of a long local, no read                |     0.9 |   0    | the floor                                             |
+| `(nth v i)` read, answer only tested for nil      |   498.7 |   0.34 | **the read: ~260–500 ns, 0.34 allocations**           |
+| `(+ acc (long (nth v i)))`                        |   393.4 |   0.34 | the read alone again                                  |
+| `(+ acc (nth v i))`                               | 1,184.9 |   1.34 | **the untyped add: +790 ns, +1.0 allocation**         |
+| the same, values 0–99 (sum 4,950,000)             | 1,018.2 |   1.33 | the value's size is not the discriminator             |
+| `(+ acc x)`, x one untyped element, no read       |   615.1 |   0.91 | the untyped add alone: ~600 ns, 0.9 allocations       |
+| `(+ acc (get v i))` · `(+ acc (v i))`             | 2,242.6 · 2,237.4 | 2.34 | get and the call: +1,050 ns, +1.0 over nth |
+| `(seq v)` walked by `next`, nothing read          | 2,894.1 |   2.89 | a seq step                                            |
+| the same adding `(first s)`                       | 4,959.1 |   4.23 |                                                       |
+| `(reduce + 0 v)` · with a fn literal              | 1,564.9 · 1,674.7 | 2.34 | core's reduce of a vector               |
+| fused `(reduce + 0 (map (fn [x] (+ (long x) 3)) v))` |  263.3 |   0.34 | F1's loop with the element typed by hand: the read |
+| fused `(count (filter some? v))`                  |   383.2 |   0.34 | the read                                              |
+
+So a fused chain over a vector (1,159 ns, 1.69 allocations: §1 FINDING 2) is two costs, each at its own producer:
+
+- **the untyped add** — the element F1's loop reads is untyped, so every stage's arithmetic and the accumulator
+  take the generic path: ~600–800 ns and one allocation an element. Hand-typing the element (`(long x)`) removes it
+  whole: 1,159 → 263 ns, 1.69 → 0.34. The producer is the emitter (macros.vs F1's indexed arm): a loop that runs on
+  longs while the elements are longs and hands (i, acc) to today's loop at the first that is not. Compiler only.
+- **the read** — 260–500 ns and 0.34 allocations an element against a 1 ns floor. Not yet attributed below `nth`
+  (core's dispatch, the kernel row, the iteration scope's close). The cursor over the vector's leaves is its cure
+  (TATWD U2: every source reduces itself and offers a cursor); it is the larger half and the next step's subject.
