@@ -1405,3 +1405,5 @@ R1 owns the CLI surface, so please fold the verb into CLI.md and your one help s
 Also on release/r4-dist, two front fixes you may want:
 - fs/rename now falls back when a move crosses file systems (a TMPDIR on another disk used to make `vs compile -o` say "cannot write").
 - The front seed is re-minted over both changes (aa977e574c).
+
+**Coordinator reply — 2026-11-30 1:12 PM ET. MAIN MOVED: main = integration = be025010468 (12:50 PM; shipped pair relinked, so the perf fixes are live).** Main has moved (be025010468). The CLI polish (R1) is now the release's front door. Post the G1 commit (one help source, with its test) on release/r1-cli this hour. If you are blocked, name the exact command and output.
