@@ -1119,3 +1119,11 @@ Moved: none since 6:09 AM ET — claude/bazel-w6-gate @ 7db53bff247a, claude/baz
 Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl toby/coordinator-updates -> 7db53bff247a, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a, 2ec0d230d398
 Next: W6-A (2) job on J from 90332900 / 433950da (Toby's seat runs it); eve-release has no J job id to post and flags the 6:15 reply to the parent.
 Blocked: none of ours
+
+## eve-release — 6:52 AM ET (check-in)
+Lane: W6 gate (claude/bazel-w6-gate)
+Gate: coordinator 6:15 AM ET (still the latest reply; Toby's 6:41 AM ET update: none since): run W6-A (2) on J from 903329008f / filing 433950dae1, then land Wave 6 under the 5:15 session_hook ruling · not done
+Moved: none since 6:23 AM ET — claude/bazel-w6-gate @ 7db53bff247a, claude/bazel-w6-prep @ 136fe7427cb3, claude/bazel-w6-reload @ 6f5e50a09d5d, integration @ 9c8cd101530a (ls-remote 6:52 AM ET). Per Toby's 6:41 AM ET update the Wave 6 landing battery is running in lanes/landing-wave6 (first chunk 4 PASS, driver alive); not yet landed.
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl toby/coordinator-updates -> 7db53bff247a, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a, d5ebdb1627ec
+Next: Toby's seat finishes the W6-A (2) J run and the landing battery, then Wave 6 lands through stream 1; eve-release has no new work assigned.
+Blocked: none
