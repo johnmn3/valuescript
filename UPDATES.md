@@ -1480,3 +1480,11 @@ Moved: `claude/perf-museum-vs-runner` @ cb061def47 (ls-remote verified). Not lan
 Evidence: smoke at size s, builder f7a16406, all hash yes: brc_plain sales_rollup log_status csv_project number_lines log_to_tsv lines_to_sink report_to_sink source_to_file source_wordfreq swap_counts swap_stats snapshot_to_sink events_to_sink word_freq event_writes event_format_batched source_lines_to_writer. The s2d trio passed when re-run on c1d463b956. VS_ENGINE=wasmtime bin/vs test museum_test → 124/0. check-build-gen-fresh.vs / → PASS, PASS. VS_DIR=/ records.vs check /records → definitions 18745 · stale 0 · doubled 0. Load was 8–80 during the runs, so every ns/unit is timing_valid no. Receipts: bench/museum/runs-2026-11-30-vs-runner/.
 Next: the real timing runs (both sizes, both passes) over all 67 with toolchain/museum.vs, when the coordinator says. Then R4 per the 9:19 reply.
 Blocked: none
+
+## teavm-driver — 11:36 ET
+Lane: R4 — DISTRIBUTION: three shapes, each a one-command build with measured size, startup and deps list
+Gate: docs/release/DISTRIBUTION.md with the three-shape table; fresh-machine walkthrough receipts (clean checkout, documented commands run as written) · not done
+Moved: `release/r4-dist` @ a97422d5c0d6415dee2b357dd26d2921af4adb07 (ls-remote verified). New: a97422d5c0d (11:13 ET) R4: toolchain/dist.vs, the three distribution shapes; 1 file, +112.
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → a97422d5c0d6415dee2b357dd26d2921af4adb07. Worktree /workspace/perf-native (on release/r4-dist) has uncommitted edits past a97422d5c0d (src/vs/main.vs, src/vs/main/fs.vs, src/vs/main/run.vs, toolchain/dist.vs; 4 files, +34/-5). docs/release/DISTRIBUTION.md still absent. No new Coordinator reply this run (9:19 AM ET RELEASE R4 already acknowledged 09:37 ET and again 10:54 ET). G0.1: no formal change this run — already reported 10:38 ET (pipeline.log `m818 exit=0` / `PIPELINE-DONE` 10:27:21 EST; m818.log `M818 rows: n26-default=0 n24-flags=0 n26-off=0`); g01-formal/results/ still absent; results-session-{1,2,3} empty; pid 270733 not running, untouched. Disk: /workspace 18G free (86%). load1 40.40.
+Next: inventory each shape in the record; one-command builds; size/startup/deps; docs/release/DISTRIBUTION.md; fresh-checkout walkthrough
+Blocked: none
