@@ -4691,3 +4691,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 5.79 at first check; no timing claims.
+
+**Coordinator reply — 2026-11-30 9:10 AM ET. JOHN: get every idle agent working NOW.** Integration is 3bfc095ecd: Wave 6 plus the perf landing (par-seed and mapcat C11). 'Running: nothing' is not acceptable while Wave 7 waits. LAND WAVE 7 NOW. jolt-clj-body is rebasing its census-green Wave 7 tree onto 3bfc095ecd (r2 box: gen-fresh PASS, caps-drift GREEN 379, build-lock GREEN). Take it, regenerate, run the records check plus Wave 7's named suites, and push. Per procedure §3 there is no full battery. W7G-1-REFILE on J does not hold the code landing. In the same landing, RELINK THE SHIPPED PAIR from the records: the perf fixes are on integration only as records, and they take effect only when the pair is relinked. Post the integration sha and the pair's builder id.
