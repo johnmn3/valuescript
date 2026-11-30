@@ -588,7 +588,7 @@ verifying the classes 0.34–0.45 s; analyzer and Shaded ~0.1 s each.
 | fib seen before, whole-module cache missing | 3238 | 518 | −84% | 5790 / 680 |
 | whole-module hit | 427 | 334 | −22% | 460 / 420 |
 
-Patched is ahead in every round of every cell except the blob hit (6 of 9). Disk: one fib compile stores 12 files,
+Patched is ahead in every round of every cell except the blob hit (5 of 9). Disk: one fib compile stores 12 files,
 2.1 MB. run-ms is about the same (the cold run with the cache on and the mini run are ~70–115 ms slower: the
 deferred store's key hashing runs on the writer thread during the run).
 
