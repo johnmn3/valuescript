@@ -6047,6 +6047,10 @@
 ;; Clojure's "1.274193837", 5,864,985 allocations and 9.90 s; with VS_PAR=0 or VS_WORKERS=1 "1.274193837", 505,127
 ;; allocations and 0.36 s. Such a site is F1's sequential loop, as C9 already rules (f1-step-kind-x: "an order-dependent
 ;; stop is no stage of a split chain"). mapcat reads one element at a time and stays split.
+;; MEASURED wrong before, at four workers (test/vs/par_ordered_steps_test.vs, 16 passed, 11 failed): every map-indexed
+;; case, and take-while over a seed whose elements pass again after one fails ((= 5 30): it answered as filter does).
+;; take and take-nth answered right there, with the count a literal or a local — their sites did not reach the split;
+;; they are refused here as the same class, so no later change to what reaches PAR can split one.
 (defn par-ordered-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")))
 (defn par-kinds-split? [ks]
   (loop [i 0] (if (< i (form-count ks)) (if (par-ordered-kind? (form-nth ks i)) false (recur (+ i 1))) true)))

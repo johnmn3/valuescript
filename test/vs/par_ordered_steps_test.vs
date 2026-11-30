@@ -7,6 +7,9 @@
 ;; (a counted source: core.vs prog-h-fold-counted?). The split happens only with more than one worker, and `vs test` runs
 ;; one thread (auto_par_scan_test.vs), where this file passes before the fix too. The run that shows the defect:
 ;;   vs run --workers 4 test/vs/par_ordered_steps_test.vs
+;; BEFORE the fix, that run on the shipped pair: 16 passed, 11 failed — every map-indexed case ((= 316 36): each index
+;; read as 0), take-while over a seed whose elements pass again after one fails ((= 5 30)), and both spectral cases.
+;; take and take-nth passed before too (their sites did not reach the split); they stay here as the class's pins.
 ;; Every answer is JVM Clojure 1.12's. No Java interop below, so the file also runs on a probe pair.
 ;; The sites sit in top-level defns: F1 walks a defn's body, never a deftest's or an is's.
 (ns par-ordered-steps-test
