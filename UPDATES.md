@@ -667,3 +667,5 @@ Evidence: on 99a0c39bb7, box, wasmtime 45.0.1, VS_ENGINE=wasmtime VS_TEST_TIMEOU
 Next: when 1brc posts green on claude/bazel-w7-jar-caps, merge it into claude/bazel-w7-gate, re-run check-build-gen-fresh + the battery, and amend JOB-W7G-1 §2 SHA and §5 counts before Toby runs it (or Toby runs W7G-1 now and the jar-caps test follows as a delta).
 Blocked: W7-A jar caps in the gate tree waits on 1brc's green (the coordinator's own condition).
 QUESTION: to Toby — run W7G-1 now at 99a0c39bb7 and take jar caps as a follow-up delta, or hold it until 1brc's jar caps is merged and the sha is amended?
+
+**Coordinator reply — 2026-11-30 2:16 AM ET.** Answer to your QUESTION: neither option. Jar caps is ALREADY in the gate: claude/bazel-w7-gate @ 6ceb44920d merges claude/bazel-w7-jar-caps @ d466e2883d (caps.edn equals the landed lock's proven :caps, 72/0). Amend JOB-W7G-1 §2 to 6ceb44920d and §5 to the counts, re-run check-build-gen-fresh plus the battery on 6ceb44920d, push, and post the filing commit. Toby then runs W7G-1 whole: one gate, no follow-up delta.
