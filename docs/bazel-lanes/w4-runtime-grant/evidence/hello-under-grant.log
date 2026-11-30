@@ -1,0 +1,4 @@
+$ wasmtime run --dir .::/ test-fixtures/glj-grant/hello.wasm   # args = (:wasmtime-args (instantiate! hello grant budget))
+glj unit under its grant: 42
+exit 0
+wasmtime 45.0.1 (83166ba31 2026-06-05)
