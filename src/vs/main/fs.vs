@@ -39,8 +39,14 @@
   (let [r (wasi/path-read p)]
     (when-not (number? r) r)))
 
-(defn- u64 [s k]
-  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+(defn u64
+  "The little-endian u64 at byte `k` of `s`, as a long: a value past 2^63 wraps to a negative long (its bits kept),
+   never Clojure's checked `integer overflow`. MEASURED before (2026-11-30, 12:39 PM ET): under wasmtime a filestat's
+   ino is a 64-bit hash (`1:4774661066326802372:246:…` from stat-sig, native `65040:3345058:246:…`); one with its top
+   bit set threw `integer overflow` out of the checked (* v 256), and main_test.vs walled at b/print-sources (RUN-TRIP
+   form 1243; the leg's run, form 1237), where the native engine's small inos passed."
+  [s k]
+  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (unchecked-add (unchecked-multiply v 256) (.charCodeAt s (+ k j)))))))
 
 (defn- dirents
   "[names last-cookie] of one fd_readdir buffer (24-byte header: d_next u64 · d_ino u64 · d_namlen u32 · d_type u8,
