@@ -1,0 +1,7 @@
+(ns w4c.over-import
+  (:include "sys/socket.h"))
+
+; jank-source over-import fixture: one C++ interop call to accept(2), which wasi-libc lowers to the
+; wasi_snapshot_preview1 sock_accept import — wasi:sockets/*, outside the jank leg's declared caps.
+(defn -main [& args]
+  (println "accept:" (cpp/accept (cpp/int. 3) cpp/nullptr cpp/nullptr)))

@@ -16,3 +16,94 @@ use_repo(vs, "vs")
 # W4-A: the TeaVM leg's runtime (the W3-D sister_runtime jars, staged on the venue; digests pinned in the extension).
 teavm = use_extension("//teavm:extensions.bzl", "teavm")
 use_repo(teavm, "teavm_runtime")
+
+# ── W4-C (Go + jank rules) ────────────────────────────────────────────────────────────────────────────────────────
+# rules_go for glojure_library / glojure_program (BCR latest 0.65.0, read 2026-11-29 from bazel-central-registry
+# modules/rules_go/metadata.json — not yet resolved on a venue; W4-C's venue job pins it). The Go SDK is the box's
+# measured toolchain: go1.27.3 (every W4-C local measurement used it).
+bazel_dep(name = "rules_go", version = "0.65.0")
+
+go_sdk = use_extension("@rules_go//go:extensions.bzl", "go_sdk")
+go_sdk.download(version = "1.27.3")
+
+# Sister runtimes, fetched by digest (//sister:extensions.bzl; tier-2 CAS first via --repo_env=VS_CAS_ROOT).
+sister = use_extension("//sister:extensions.bzl", "sister")
+
+# glojure v0.7.22 (glojurelang/glojure @ 28890e905f38cb8f136e681b920b09abbc5ba1f2, W3-D's pin). DIGEST: the
+# REPRODUCIBLE build `GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj` with go1.27.3 linux/amd64 —
+# measured equal from two checkout dirs on the box (2026-11-29 14:14 ET): c1ba8325…. W3-D's rehearsal digest
+# 12bf3f5c… (manifests/glojure.edn) is a plain `go build` without -trimpath, and plain builds measured path-dependent
+# (c578b33e… vs ec160c91… from two dirs), so it cannot serve as a cross-machine CAS digest. No upstream URL serves
+# this blob: the venue stages it into $VS_CAS_ROOT/cas/<sha256> (JOB W4C-A step 1).
+sister.runtime(
+    name = "sister_glojure",
+    entry = "glj",
+    platform = "linux-amd64",
+    sha256 = "c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd",
+    sister = "glojure",
+    version = "0.7.22",
+)
+
+# LLVM as a cached toolchain target for jank_library: wasi-sdk 24 (clang 18.1.2, wasm32-wasip1 sysroot). sha256
+# re-derived on the box 2026-11-29 = specs/sister/lpy/SOURCES line 3.
+sister.runtime(
+    name = "sister_wasi_sdk",
+    archive = True,
+    entry = "bin/clang++",
+    platform = "linux-amd64/wasm32-wasip1",
+    sha256 = "c6c38aab56e5de88adf6c1ebc9c3ae8da72f88ec2b656fb024eda8d4167a0bc5",
+    sister = "wasi_sdk",
+    strip_prefix = "wasi-sdk-24.0-x86_64-linux",
+    type = "tar.gz",
+    urls = ["https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-24/wasi-sdk-24.0-x86_64-linux.tar.gz"],
+    version = "24.0",
+)
+
+# jank SOURCE → wasm (W4-C, John t206u 2026-11-29 15:06 ET). Three more cached toolchain/runtime targets by digest:
+# the jank compiler (host code generator), jank's AOT runtime built for wasm32-wasip1, and binaryen's wasm-opt.
+#
+# jank 0.1-alpha official deb jank_0.1-noble_amd64.deb (binary version x86_64-unknown-linux-gnu-cf627abb…; tree =
+# jank-lang/jank f3d82d65). sha256 measured on the box 2026-11-29 (the deb staged 2026-11-28). No URL pinned: the
+# venue stages the deb into $VS_CAS_ROOT/cas/<sha256> (JOB W4C-E). Its resource dir is relative to the binary, so the
+# extracted deb runs in place; it needs host libstdc++ dev headers (box: libstdc++-14-dev) for its bundled clang.
+sister.runtime(
+    name = "sister_jank",
+    archive = True,
+    entry = "usr/local/bin/jank",
+    platform = "linux-amd64",
+    sha256 = "ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df",
+    sister = "jank",
+    type = "deb",
+    version = "0.1-alpha",
+)
+
+# jank's AOT runtime for wasm32-wasip1, built from source by the recipe in jank/wasm/README.md (jank f3d82d65 +
+# patches, bdwgc WASI port, wasi-sdk 24 + overlay sysroot). The archive (reproducible tar: sorted, mtime 0, uid 0,
+# gzip -n) is committed at jank/wasm/blobs/ and staged into the CAS by digest; the core-lib C++ embeds its generation
+# path, so a rebuild elsewhere is a different digest — this pin is the bytes measured on the box 2026-11-29 15:40 ET.
+sister.runtime(
+    name = "sister_jank_wasm",
+    archive = True,
+    entry = "MANIFEST.edn",
+    platform = "wasm32-wasip1",
+    sha256 = "0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725",
+    sister = "jank_wasm",
+    strip_prefix = "jank-wasm-runtime",
+    type = "tar.gz",
+    version = "0.1-alpha+f3d82d65",
+)
+
+# binaryen version_120 (static wasm-opt; output measured byte-equal to the box's apt binaryen 120 on hello.wasm).
+sister.runtime(
+    name = "sister_binaryen",
+    archive = True,
+    entry = "bin/wasm-opt",
+    platform = "linux-amd64",
+    sha256 = "ddb097af51d1bdb17300d986b0de7d97422f1933dedb4c9eda3510e0bf4076cc",
+    sister = "binaryen",
+    strip_prefix = "binaryen-version_120",
+    type = "tar.gz",
+    urls = ["https://github.com/WebAssembly/binaryen/releases/download/version_120/binaryen-version_120-x86_64-linux.tar.gz"],
+    version = "120",
+)
+use_repo(sister, "sister_binaryen", "sister_glojure", "sister_jank", "sister_jank_wasm", "sister_wasi_sdk")

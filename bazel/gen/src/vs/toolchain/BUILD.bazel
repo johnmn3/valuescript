@@ -75,6 +75,25 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-jank",
+    ns = "vs.toolchain.build-jank",
+    srcs = ["//:src/vs/toolchain/build_jank.vs"],
+    deps = [
+        ":vs.toolchain.build-model",
+        ":vs.toolchain.build-proof",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-keys",
     ns = "vs.toolchain.build-keys",
     srcs = ["//:src/vs/toolchain/build_keys.vs"],
@@ -152,6 +171,38 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-starlark-legs",
+    ns = "vs.toolchain.build-starlark-legs",
+    srcs = ["//:src/vs/toolchain/build_starlark_legs.vs"],
+    deps = [":vs.toolchain.build-model"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.build-tags-go",
+    ns = "vs.toolchain.build-tags-go",
+    srcs = ["//:src/vs/toolchain/build_tags_go.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cap"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-tags-java",
     ns = "vs.toolchain.build-tags-java",
     srcs = ["//:src/vs/toolchain/build_tags_java.vs"],
@@ -170,6 +221,23 @@ vs_library(
     ],
     unit = "ns",
 )
+
+vs_library(
+    name = "vs.toolchain.build-twice",
+    ns = "vs.toolchain.build-twice",
+    srcs = ["//:src/vs/toolchain/build_twice.vs"],
+    deps = [":vs.toolchain.sha256"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
 
 vs_library(
     name = "vs.toolchain.bytes",
