@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/f1-door-trace!
+source src/vs/macros.vs
+span sha256:df9b314dfba79f28801342c66b11b2fda2d9b3682d50c331e6e3c561c8a53a20 84
+module fn fn.wasm sha256:8343ea9f9e45702e1b1d394a4b65bfe9d3e713395f53b53cec3eaee9d27ce38a 846 kind=1
+leaf fn 0 "vs.macros/f1-door-trace-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_DOOR_TRACE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+leaf fn 8 "VS_DOOR "
+leaf fn 9 "str"
+leaf fn 10 "println"
+inline vs.macros/f1-door-trace?
+layout value
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

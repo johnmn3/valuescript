@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/f6-c9-vec-test
+source src/vs/analyzer.vs
+span sha256:e204fc344c17aaa6b9a6aba661cbcff01353f308822d769177787b5b30a57afa 1403
+module fn fn.wasm sha256:5bd3e42f22fac24fd0556cb6ad59fc9d63bfa7432dd85157ec0fb55d569bc6bc 979 kind=1
+leaf fn 0 "ra--vs-c9s"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "="
+leaf fn 3 "clojure.core"
+leaf fn 4 "let"
+leaf fn 5 "vs.analyzer/reader-symbol"
+leaf fn 6 "long"
+leaf fn 7 "rt-addr"
+leaf fn 8 "vs.core"
+leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "if"
+leaf fn 13 ">"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "i32"
+leaf fn 16 "mmap"
+leaf fn 17 "+"
+leaf fn 18 "u8"
+leaf fn 19 "vs.analyzer/accumulator-4"
+layout none
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

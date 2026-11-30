@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# session helper (P2b): the proof's tests on a pair — one thread (vs test), then four workers (vs run --workers 4), then the
+# switches. usage: tests.sh <valuescript.wasm> <core.wasm> <out>
+T=/home/user/valuescript/.claude/worktrees/agent-a0172879f62108ef3
+cd "$T" || exit 2
+P=$1; C=$2; O=$3
+export VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 VS_TEST_TIMEOUT=600 VALUESCRIPT_PATH="$P" VALUESCRIPT_CORE_PATH="$C"
+echo "== tests on pair $(sha256sum "$P" | cut -c1-16) · tree $(git rev-parse --short=12 HEAD) · $(date -u +%FT%TZ)" > "$O"
+for t in vector_door long_loop zh_bare_source zh_with_redefs par_seed_in_place par_light_steps par_ordered_steps \
+         mapcat_indexed_inner mapcat_literal_inner fuse_profiles c9_fused_slice tl_04b_fusion_equals_unfused p2_raw_array \
+         sbv_static_binding_vecs p1_generic_paths_test fold_fusion; do
+  echo "== vs test -v $t · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+  /home/user/bin/probe bin/vs test -v "$t" >> "$O" 2>&1
+done
+for t in par_ordered_steps_test par_light_steps_test auto_par_scan_test; do
+  echo "== vs run --workers 4 test/vs/$t.vs · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+  /home/user/bin/heavy bin/vs run --workers 4 "test/vs/$t.vs" >> "$O" 2>&1
+done
+for sw in VS_F6=0 VS_PAR=0; do
+  for t in vector_door long_loop c9_fused_slice; do
+    echo "== $sw vs test -v $t · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+    env $sw /home/user/bin/probe bin/vs test -v "$t" >> "$O" 2>&1
+  done
+done
+echo TESTS-DONE >> "$O"

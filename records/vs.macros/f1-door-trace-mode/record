@@ -1,7 +1,7 @@
 vs-record 1
-name vs.analyzer/c9-reruns
-source src/vs/analyzer.vs
-span sha256:e6ff7edaf49c6bc6f6e645025e7f19f580e99d923c552c0190684497df608bec 24
+name vs.macros/f1-door-trace-mode
+source src/vs/macros.vs
+span sha256:de3ba798718a936703085d170a13a35e75f27bd25f3431848f21e8d84bca0cbb 33
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
 leaf value 0 "atom"
 layout none

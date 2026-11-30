@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-slice-form
 source src/vs/analyzer.vs
-span sha256:345185d402ef4a7608ff61ffaac418c66e772902335107998a029952c69c05b5 4584
-module fn fn.wasm sha256:33f1e90c58b62286deabf66083366b876b9b31ccbb50f8f4fd04cd7f1e0f97c0 3986 kind=1
+span sha256:40de07570412095ad477349ad73daa2f3079eeb792075d0ea88da63101f3098b 5606
+module fn fn.wasm sha256:68c14531ef5658c924a37e9e67c472cd7d708a2e4c09f1ecd7da29d9ada12d58 5468 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "s--vs-c9s"
 leaf fn 2 "vs.reader-host/sym"
@@ -40,7 +40,24 @@ leaf fn 33 "<"
 leaf fn 34 "vs.analyzer/f6-c9-hi"
 leaf fn 35 "vs.analyzer/f6-c9-lo"
 leaf fn 36 "reduce"
+leaf fn 37 "vs.analyzer/f6-c9-walk-f1"
+leaf fn 38 "C9 slice, code "
+leaf fn 39 ": "
+leaf fn 40 "step"
+leaf fn 41 "door"
+leaf fn 42 "str"
+leaf fn 43 "vs.macros/f1-door-trace-mode"
+leaf fn 44 "lookup-value"
+leaf fn 45 "deref"
+leaf fn 46 "VS_DOOR_TRACE"
+leaf fn 47 "System/getenv"
+leaf fn 48 "1"
+leaf fn 49 "reset!"
+leaf fn 50 "VS_DOOR "
+leaf fn 51 "println"
+leaf fn 52 "vs.analyzer/f6-c9-vec-test"
 inline vs.analyzer/f6-c9-inb
 inline vs.analyzer/f6-c9-rebuild
+inline vs.macros/f1-door-trace!
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

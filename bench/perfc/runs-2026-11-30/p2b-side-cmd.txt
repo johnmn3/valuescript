@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# session helper (P2b): one side of the proof's first line and the bars — fuse_rows (every row) and dispatch_rows' four sites,
+# one worker, then the two bars (p2b_bar_rows), three processes each. usage: side.sh <label> <valuescript.wasm> <core.wasm> <out>
+T=/home/user/valuescript/.claude/worktrees/agent-a0172879f62108ef3
+cd "$T" || exit 2
+LBL=$1; P=$2; C=$3; O=$4
+export VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH="$P" VALUESCRIPT_CORE_PATH="$C"
+echo "== side $LBL · pair $(sha256sum "$P" | cut -c1-16) · core $(sha256sum "$C" | cut -c1-16) · tree $(git rev-parse --short=12 HEAD) · $(date -u +%FT%TZ)" > "$O"
+for k in 1 2 3; do
+  echo "== fuse_rows 100000 5 (VS_WORKERS=1) run $k · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+  VS_WORKERS=1 /home/user/bin/probe bin/vs run bench/perfc/fuse_rows.vs 100000 5 >> "$O" 2>&1
+  echo "== dispatch_rows --workers 1 (n 1000 4096) run $k · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+  /home/user/bin/probe bin/vs run --workers 1 bench/perfc/dispatch_rows.vs 1000 4096 >> "$O" 2>&1
+  echo "== p2b_bar_rows (VS_WORKERS=1) run $k · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+  VS_WORKERS=1 /home/user/bin/probe bin/vs run bench/perfc/p2b_bar_rows.vs >> "$O" 2>&1
+done
+echo SIDE-DONE >> "$O"

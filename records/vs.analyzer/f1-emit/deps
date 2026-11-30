@@ -28,7 +28,6 @@ vs.analyzer/f6-pa-cap!
 vs.analyzer/f6-route-u
 vs.analyzer/make-list
 vs.analyzer/make-vector
-vs.analyzer/par-inner
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-form-meta-form

@@ -1,0 +1,7 @@
+VS-BUILD stale set: 8 records in 2 files (05:51:20 PM ET)
+  corpus src/vs/analyzer.vs 7
+  corpus src/vs/macros.vs 1
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (05:51:21 PM ET)
+HARVEST: src/vs/macros.vs src/vs/analyzer.vs · minter 4ce95931a56eed7f · stale 0
+VS-BUILD RECORDS-CHECK: definitions 18836 · stale 0 · doubled 0 · layout value 13215 c (06:11:16 PM ET)
+rc=0

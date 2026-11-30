@@ -9,6 +9,7 @@ number?
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+str
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-4
@@ -16,8 +17,8 @@ vs.analyzer/accumulator-6
 vs.analyzer/f6-c9-ident
 vs.analyzer/f6-c9-locals-of
 vs.analyzer/f6-c9-rebuild
-vs.analyzer/f6-c9-redo-f1
 vs.analyzer/f6-c9-slice-form
+vs.analyzer/f6-c9-walk-f1
 vs.analyzer/f6-c9-walked
 vs.analyzer/make-list
 vs.analyzer/make-vector
@@ -26,5 +27,6 @@ vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol
 vs.macros/cond-core
 vs.macros/defn-core
+vs.macros/f1-door-trace!
 vs.reader-host/keyword
 vs.reader-host/sym

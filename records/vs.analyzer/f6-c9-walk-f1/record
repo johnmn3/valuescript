@@ -1,8 +1,8 @@
 vs-record 1
-name vs.analyzer/f6-c9-redo-f1
+name vs.analyzer/f6-c9-walk-f1
 source src/vs/analyzer.vs
-span sha256:340a856494b684fde9159481092236f9977e72291f178334aad53970090c6bbd 645
-module fn fn.wasm sha256:ffd754ea3a8e2bd87ead39a043265735bd03fe2eca862f514022d92e94b62f7f 1857 kind=1
+span sha256:44925fbbe07559979f2c986992d180389d532d1b40fb9ffdc8bcb1c0caf8205a 701
+module fn fn.wasm sha256:7315a5326c2457f5ef8c9e291d7a488f64c9e389191c8b5b90ab14308b8d6cbb 1701 kind=1
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -15,10 +15,9 @@ leaf fn 8 "vs.analyzer/c9-inner"
 leaf fn 9 "vs.analyzer/par-inner"
 leaf fn 10 "vs.analyzer/f1-sites"
 leaf fn 11 "vs.analyzer/f1-helpers"
-leaf fn 12 "vs.analyzer/c9-reruns"
+leaf fn 12 "vs.macros/f1-c9-deopt"
 leaf fn 13 "js-nth"
-leaf fn 14 "c9"
-leaf fn 15 "vs.analyzer/f1-walk"
+leaf fn 14 "vs.analyzer/f1-walk"
 inline vs.analyzer/f1-on?
 layout value
 minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
