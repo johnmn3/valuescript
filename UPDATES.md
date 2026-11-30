@@ -1095,3 +1095,11 @@ Moved: none since 5:01 AM ET — claude/bazel-w6-gate @ 433950dae1c5, claude/baz
 Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl -> 433950dae1c5, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a
 Next: post the 90332900 full-battery counts on the gate branch once the -j 2 run finishes; Toby re-runs W6-A (2) on J.
 Blocked: none
+
+## eve-release — 5:46 AM ET (check-in)
+Lane: W6 gate (claude/bazel-w6-gate)
+Gate: coordinator 5:15 AM ET: "re-run W6-A (2) on J from eve-release's code tip 903329008f (filing 433950dae1), then land Wave 6" (Toby's seat; nothing new for eve-release); Toby 5:41 AM ET: W6-A (2) re-run not yet run · not done
+Moved: claude/bazel-w6-gate @ 7db53bff247a (was 433950dae1c5; adds only the 90332900 battery/checks logs), claude/bazel-w6-prep @ 136fe7427cb3, claude/bazel-w6-reload @ 6f5e50a09d5d, integration @ 9c8cd101530a unchanged (ls-remote 5:46 AM ET). For Toby, full battery on code 90332900: files=44 pass=43 fail=0 walled=1 (session_hook_test, pre-existing on integration 9c8cd101), 2733 passing / 0 failing; build_dispatch 157/0, records stale 0 doubled 0, all other box checks green (lanes/w6-gate/runs/battery-90332900.out, checks-90332900.out).
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl -> 7db53bff247a, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a
+Next: Toby re-runs W6-A (2) on J from 90332900 / 433950da, then Wave 6 lands through stream 1.
+Blocked: none
