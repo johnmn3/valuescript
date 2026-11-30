@@ -13,7 +13,7 @@
  * the file system at `/`, runs other programs through the bridge's proc family (aot/vs-bridge.h), and its exit code
  * is this command's.
  *
- * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/<tree key>/ holds the
+ * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/<source key>/ (main: front_key) holds the
  * current one (front.wasm, its front.names) and its manifest (front.sources: `<sha256> <path>` for every source its
  * compile composed — `vs compile <entry> --print-sources`, the front's own answer). A launch hashes those files; all
  * equal, the cached front runs. Any differing (or no cached front), the front is rebuilt by the cached front — or, the
@@ -125,19 +125,50 @@ static int run_front(const char *front, char *const args[], const char *out, con
  * src/vs/main/fs.vs never rebuilt it, and `vs compile` answered with the other tree's code. */
 static int manifest_current(const char *manifest) {
   FILE *f = fopen(manifest, "r");
-  char line[PATH_MAX + 80], hex[65];
+  char line[PATH_MAX + 80], hex[65], path[PATH_MAX * 2];
   int n = 0, ok = 1;
   size_t rl = strlen(ROOT);
   if (!f) return 0;
   while (ok && fgets(line, sizeof line, f)) {
     line[strcspn(line, "\n")] = 0;
     if (strlen(line) < 66 || line[64] != ' ') { ok = 0; break; }
-    if (strncmp(line + 65, ROOT, rl) || line[65 + rl] != '/') { ok = 0; break; }
-    if (!sha_file(line + 65, hex) || strncmp(hex, line, 64)) ok = 0;
+    /* a path under the tree is written relative (manifest_write), so trees with the same sources share one front;
+     * an absolute one must still be this tree's */
+    if (line[65] != '/') snprintf(path, sizeof path, "%s/%s", ROOT, line + 65);
+    else if (strncmp(line + 65, ROOT, rl) || line[65 + rl] != '/') { ok = 0; break; }
+    else snprintf(path, sizeof path, "%s", line + 65);
+    if (!sha_file(path, hex) || strncmp(hex, line, 64)) ok = 0;
     n++;
   }
   fclose(f);
   return ok && n > 0;
+}
+
+/* <cache>/front/<key>: the front's directory for this tree's front sources (see main) */
+static void front_key(char *dir, size_t n, const char *cache) {
+  char sman[PATH_MAX + 32], line[PATH_MAX + 80], path[PATH_MAX * 2], hex[65];
+  sha256 s;
+  int k = 0;
+  snprintf(sman, sizeof sman, "%s/src/vs/main/front.sources", ROOT);
+  FILE *f = fopen(sman, "r");
+  sha_init(&s);
+  sha_update(&s, "vs-front-key-v1\n", 16);
+  while (f && fgets(line, sizeof line, f)) {
+    line[strcspn(line, "\n")] = 0;
+    if (strlen(line) < 66 || line[64] != ' ' || line[65] == '/') continue;
+    snprintf(path, sizeof path, "%s/%s", ROOT, line + 65);
+    if (!sha_file(path, hex)) snprintf(hex, sizeof hex, "-");
+    sha_update(&s, hex, strlen(hex));
+    sha_update(&s, " ", 1);
+    sha_update(&s, line + 65, strlen(line + 65));
+    sha_update(&s, "\n", 1);
+    k++;
+  }
+  if (f) fclose(f);
+  if (k) { sha_hex(&s, hex); snprintf(dir, n, "%s/front/%.16s", cache, hex); return; }
+  unsigned long long h = 1469598103934665603ULL;
+  for (const char *c = ROOT; *c; c++) { h ^= (unsigned char) *c; h *= 1099511628211ULL; }
+  snprintf(dir, n, "%s/front/%016llx", cache, h);
 }
 
 /* the manifest of the sources listed one per line in `list` (the front's --print-sources answer) */
@@ -149,7 +180,10 @@ static int manifest_write(const char *list, const char *manifest) {
     line[strcspn(line, "\n")] = 0;
     if (!*line) continue;
     if (line[0] != '/' || !sha_file(line, hex)) { fprintf(stderr, "vs: the front's source %s cannot be read\n", line); ok = 0; break; }
-    fprintf(out, "%s %s\n", hex, line);
+    {
+      size_t rl = strlen(ROOT);   /* under the tree: relative, as the committed seed manifest is */
+      fprintf(out, "%s %s\n", hex, (!strncmp(line, ROOT, rl) && line[rl] == '/') ? line + rl + 1 : line);
+    }
     n++;
   }
   if (in) fclose(in);
@@ -197,7 +231,7 @@ static int seed_adopt(const char *dir, const char *seed) {
     if (strlen(line) < 66 || line[64] != ' ' || line[65] == '/') { ok = 0; break; }
     snprintf(path, sizeof path, "%s/%s", ROOT, line + 65);
     if (!sha_file(path, hex) || strncmp(hex, line, 64)) { ok = 0; break; }
-    fprintf(out, "%.64s %s\n", line, path);
+    fprintf(out, "%.64s %s\n", line, line + 65);
     n++;
   }
   fclose(f);
@@ -271,12 +305,14 @@ int main(int argc, char **argv) {
   snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", CWD);
   if (!front || !*front) {
     cache_root(cache, sizeof cache);
-    /* one front a tree: <cache>/front/<fnv-1a 64 of the tree's path>. Two trees sharing one <cache>/front would each
-     * rebuild it whenever the other last did (~10-16 min a rebuild at load), or — before the manifest's tree check —
-     * one would run the other's front */
-    unsigned long long h = 1469598103934665603ULL;
-    for (const char *c = ROOT; *c; c++) { h ^= (unsigned char) *c; h *= 1099511628211ULL; }
-    snprintf(dir, sizeof dir, "%s/front/%016llx", cache, h);
+    /* one front a source digest: <cache>/front/<the first 16 hex of sha256 over `<sha256> <path>` a line, for each
+     * front source the committed manifest (src/vs/main/front.sources) lists, hashed as this tree holds it now>. Trees
+     * whose front sources are equal share one front (their manifests are tree-relative); trees whose sources differ
+     * never meet, so neither rebuilds the other's front nor runs it. A source the committed list lacks still rebuilds
+     * the front in its directory (that directory's own manifest names it). No committed manifest: the tree's path
+     * keys it (fnv-1a 64). MEASURED before (2026-11-30 11:31 AM ET, /workspace/perf-native and /workspace/1brc-z/repo
+     * on one ~/.cache): perf-native's `vs` ran 1brc-z's front and answered `unknown verb 'dist'` to its own edit */
+    front_key(dir, sizeof dir, cache);
     snprintf(cur, sizeof cur, "%s/front.wasm", dir);
     snprintf(man, sizeof man, "%s/front.sources", dir);
     snprintf(lock, sizeof lock, "%s/lock", dir);
