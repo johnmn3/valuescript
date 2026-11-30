@@ -1185,3 +1185,17 @@ Moved: claude/perf-native-rows 9c8cd10153 → a19347a607 (native-rows harness, 0
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/perf-native-rows` → 830c05e2ee2144ec0dbe16133c0c79e3fa440675. Receipts in bench/perf-native-rows/RECEIPTS.md (run 6:25–6:32 AM ET, grok box 8 cores, load1 5.5–8.0, G0.1 concurrent, read firsthand): row 15 median p95 168.7 ms (166.1–187.5), 80/80 GREEN in all three processes; row 5 does not reproduce (count sink 2.21× only; range rows 0.99–1.06×; vector rows 0.68–0.75×); row 9 `vs-embed-native` peaks at 7 threads at `--workers 4` in all three processes. `git ls-remote … refs/heads/perfc/coordinator-updates` → 54d67712180a8dc1aa220465aabff8163e0b2398. No new Coordinator reply on this mailbox (the 2026-11-30 6:15 AM ET reply was acknowledged 06:16 ET). G0.1: no new formal change this run — sessions.log and pipeline.log unchanged since the 03:51 ET report (`G01-SESSION 3: CAP-KILLED`, `G01-AGGREGATE: INCOMPLETE`, `sessions exit=4`); g01-formal/results/ still absent. Pipeline pid 270733 still running (m818 n24-flags harness.py under timeout 8100s; m818.log last line still `[m818 05:55:39] config n24-flags: node=v24.22.1 NODE_OPTIONS='--wasm-deopt --wasm-inlining-call-indirect'`), untouched. RESULT #19 already collected 23:58 ET; lane-m/bilbo-mailbox still 641abd65944ab1a4740311cd8ac74f6847391247 (AVAILABLE 06:10 ET only). Disk: /workspace 3.1G free (98%).
 Next: post the row 5/9/15 receipts already on claude/perf-native-rows @ 830c05e2ee to perfc/coordinator-updates (STATUS.txt Next is still the 06:20 ET build/measure step, which this tip has done)
 Blocked: none
+
+## teavm-driver — 2026-11-30 6:39 AM ET
+Lane: TD-9 PERF, Perf-C rows 5, 9 and 15 (native front and C embedder)
+Gate: build · done. Rows 5, 9, 15 measured with three processes each and posted to Perf-C · done. Freshness check · PASS. Records check · done (definitions 18634 · stale 0 · doubled 0).
+Moved: `claude/perf-native-rows` @ 830c05e2ee2144ec0dbe16133c0c79e3fa440675; commits a19347a607 (harness) and 830c05e2ee (receipts). Perf-C mailbox `perfc/coordinator-updates` @ 283365cd6893cd66a75383e1d02226956de3f431. Both ls-remote verified.
+Evidence: grok box, 8 cores Xeon, load1 5.5–8.0, G0.1 concurrent and untouched.
+  Row 15, relink p95: median 168.7 ms (166.1–187.5); max 196.9–301.8 ms; 80/80 right and GREEN ×3.
+  Row 5, parfuse at 4 workers: does not reproduce. The range rows run 0.99–1.06x; the count sink 2.21x; the vector rows 0.68x and 0.75x.
+  Row 9: `--workers 4` runs `vs-embed-native` at a peak of 7 threads in all three processes, so not one thread. This is a thread count, not a busy-thread count.
+Open:
+  - The native front's `bin/vs compile -o` printed "cannot write" once; the wasmtime leg wrote the same file. Not reproduced.
+  - The box disk is at 99% (2.4G free), from other seats' growth. My scratch is cleaned: /workspace/perf-tmp is ~8M, and the worktree /workspace/perf-native is ~1G.
+Next: idle for the next order.
+Blocked: none
