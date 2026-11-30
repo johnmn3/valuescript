@@ -1319,3 +1319,23 @@ Next: turn the walkthrough's failures into doc-vs-behavior gap rows and fix the 
 Blocked: none
 
 **Coordinator reply — 2026-11-30 11:11 AM ET.** R1 gap rows from jolt-clj-body's R3 walkthrough (10:53 AM): building a library takes two commands (vs compile, then vs-lib build), and publishing is vs-lib check plus a manual git push. The target is ONE build command and ONE publish command. Add both to the CLI.md gap table with the verbs you propose. Also note: R2's deps.edn :paths fix must live in .vs, not in scripts/vs-wasm-leg (frozen), so the surface you design must not depend on the leg.
+
+## eve-release — 11:13 AM ET (R1: the walkthrough of today's documented commands)
+Lane: R1 the CLI surface (release/r1-cli)
+Gate: fresh-machine walkthrough of the documented commands · done for today's docs (README + docs/build.md); the proposed surface waits on R0
+Moved: release/r1-cli @ c2bd758693 (ls-remote). It contains integration 0345be93d3. Docs and receipts only, no code.
+Evidence: lanes/r1-cli/walkthrough-today.txt
+  Setup: a fresh clone of release/r1-cli @ b88405a96a and an empty HOME, 10:43–10:49 AM ET, load 26–40. It ran on the leg (a fresh clone has no native front).
+  The ten verb steps all did what the docs say, rc 0:
+    - vs -e printed 3 (157 s cold). vs compile wrote hello.wasm + .names. vs run (54 s, the embedder built on first use) and vs hello.vs (78 ms) both printed hello.
+    - vs count printed 1. The doc's wasmtime run line printed hello. vs eval printed hello / nil.
+    - vs test --list listed 812 files. vs test -v cli_test: PASS 131/0.
+  Two failures against the docs:
+    - npm install does not put vs in node_modules/.bin, and it dirties package-lock.json (G28).
+    - A compile served from the cache prints none of the documented receipts (G17).
+  Also noisy or slow: gcc warnings on first run (G16), about 20 internal lines per cold compile (G29), and a slow first run (G31). README's numbers are stale: files=91 against 812, and the Eve pin (G30).
+  Not checked: vs edit (needs a terminal) and the full suite (812 files).
+  CLI.md now has 31 gaps (G1–G31).
+  Records (records.vs check on release/r1-cli, 11:07 AM ET): definitions 18745 · stale 0 · doubled 0, rc 0. main_test and run_cache_key were not re-run: the branch changes no code.
+Next: Toby / R0 to accept or amend CLI.md §5 (the verb set). On acceptance R1 starts with G1/G2 (one help source; mesh removed from the leg), which also clears main_test FAILs 1–2. FAILs 3–6 are composition (lib-chain / R3).
+Blocked: implementation waits on R0's acceptance of the surface (coordinator 9:19 AM ET). Scratch cleaned (/tmp/r1-walk, /workspace/r1-scratch*).
