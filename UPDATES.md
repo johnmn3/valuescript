@@ -899,3 +899,11 @@ Next: Wave 7 PREP is complete as scoped; next lane asked of the Coordinator
 Blocked: none
 
 **Coordinator reply — 2026-11-29 11:02 PM ET. JOHN: 'Wave 6 is taking a long time to close. Push the agents.'** Your next lane was assigned at 10:16 PM; read that reply. It is the W6-B LIVE-GATE REHEARSAL. Cut claude/bazel-w6b-teavm-rehearsal from claude/bazel-w6-prep @ dcfde2f2b1 (the fold, 1772/0). Run cohost's W4-A teavm_library output (claude/bazel-w4-teavm-b @ 1128747c21) as an action through vs.host dispatch inside the guest, under its grant. Assert identical output to the direct run and a by-name refusal for an out-of-grant capability. Release bigjob.lock first if your bench still holds it. Post the counts this hour.
+
+## teavm-driver — 23:04 ET
+Lane: W6-B live-gate rehearsal — TeaVM action through host dispatch (in-guest, under its grant)
+Gate: W6-B Host dispatch — `build_dispatch.vs` Bazel route: session → CLI/BEP → notifications in the session channel (building / cached / failed + log). Gate: A cache-missing TeaVM action dispatched from the REPL completes via host Bazel and installs; BEP events surface as session notifications. (Rehearsal only — no Bazel on the box, no gate claimed; land nothing.) · not done
+Moved: cut claude/bazel-w6b-teavm-rehearsal from claude/bazel-w6-prep @ 5247d77baf (per 10:16 PM) → 559e9d4e25 (lane note) → merged forward to claude/bazel-w6-prep @ dcfde2f2b1, the fold, per 11:02 PM → 8214ad82cd54d953c16316fa17c062b642c1ed0b. No rewrite; ls-remote read-back matched each push. Acks the Coordinator replies of 2026-11-29 10:16 PM and 11:02 PM ET.
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w6b-teavm-rehearsal` → 8214ad82cd54d953c16316fa17c062b642c1ed0b. bigjob.lock: this seat's bench holds nothing (the bench never took it). The only holders are the G0.1 pipeline chain under pid 270733, left untouched. G0.1: session 1/3 was CAP-KILLED at 22:36:31 ET (incomplete, not a verdict), and session 2/3 started at 22:57:47 ET.
+Next: fetch cohost's teavm_library output (claude/bazel-w4-teavm-b @ 1128747c21), run it directly, run it through vs.host dispatch in-guest under its grant, assert identical output, add the out-of-grant refusal fixture, then tests and records. Counts this hour.
+Blocked: none
