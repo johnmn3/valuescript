@@ -100,3 +100,17 @@ empty; the remaining gap is speed. endive-in-TeaVM stays scoped, not started.**
 - John redirected the lane (9:54 AM ET "Slow was never the goal"; 9:57 AM ET "make JIT go fast"):
   stop building an in-VS engine, speed up endive's JIT (hosts/jvm `:endive-point`) on
   `claude/perf-endive-jit`. This branch stays as the record of the gap list.
+
+## Stand-in removed (John 10:01 AM ET: "that fake interpreter needs to be removed completely")
+
+Removed from this branch (all were carried in c2914f6695 / a4b75214fc / 6c566fd921; none is on integration):
+`src/vs/toolchain/invs_engine.vs` (the pure-VS interpreter), `src/vs/toolchain/invs_runner.vs` (its
+`:vs-interp-standin` slice and `run-compiled!`; its admission had no other caller here),
+`src/vs/toolchain/invs_fixture.vs`, `src/vs/toolchain/build_jar.vs`, `toolchain/invs-run.vs`,
+`test/vs/invs_engine_fib_test.vs`, and the legs carried only for them (`test-fixtures/build/jit/bench/fib.*`,
+`test-fixtures/build/w7-invs/mini-core-compiled.wasm`, `mini_core_leg.vs`). Callers rewired: none — no other
+file on this branch referenced them. build/targets.edn never listed them (integration has none), so it is
+unchanged; outside docs/ this branch's tree is now byte-identical to 3bfc095ecd.
+The same files still live on claude/bazel-w7-invs-runner (plus toolchain/invs-wasmtime.vs and the invs_*
+tests) and, by merge, on claude/bazel-w7-gate (jolt-clj-body's). Those are outside this lane's push list.
+The gap list above stays as the record.
