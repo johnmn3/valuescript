@@ -94,6 +94,47 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-jar",
+    ns = "vs.toolchain.build-jar",
+    srcs = ["//:src/vs/toolchain/build_jar.vs"],
+    deps = [
+        ":vs.toolchain.build-model",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.build-jit",
+    ns = "vs.toolchain.build-jit",
+    srcs = ["//:src/vs/toolchain/build_jit.vs"],
+    deps = [
+        ":vs.toolchain.build-cas",
+        ":vs.toolchain.build-jar",
+        ":vs.toolchain.build-keys",
+        ":vs.toolchain.build-proof",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-keys",
     ns = "vs.toolchain.build-keys",
     srcs = ["//:src/vs/toolchain/build_keys.vs"],
@@ -400,6 +441,49 @@ vs_library(
     deps = [
         "//bazel/gen/src/vs:vs.host",
         ":vs.toolchain.session",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.invs-fixture",
+    ns = "vs.toolchain.invs-fixture",
+    srcs = ["//:src/vs/toolchain/invs_fixture.vs"],
+    deps = [
+        ":vs.toolchain.build-jar",
+        ":vs.toolchain.bytes",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.invs-runner",
+    ns = "vs.toolchain.invs-runner",
+    srcs = ["//:src/vs/toolchain/invs_runner.vs"],
+    deps = [
+        "//bazel/gen/src/vs/host:vs.host.roots",
+        "//bazel/gen/src/vs:vs.cap",
+        ":vs.toolchain.build-jar",
+        ":vs.toolchain.build-proof",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.sha256",
+        ":vs.toolchain.wasm",
     ],
     sisters = [
         "cloudflare",
