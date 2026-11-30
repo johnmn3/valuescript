@@ -8,17 +8,24 @@ bridge, so it can spawn the compile, `vs-aot` and `cc`.
 |---|---|---|---|---|
 | **(a) static**: one executable, minimal deps | `bin/vs dist static docs/release/hello.vs -o hello` | 7,837,424 | **57.9 ms** (52.9–78.1), load1 11.2 | none: `ldd` says "not a dynamic executable". libc, pthreads, libm and sqlite are linked in |
 | **(b) dynamic + REPL**: the REPL compiled in | `bin/vs dist dynamic docs/release/hello.vs -o hello-repl` | 33,940,824 | **208.8 ms** (173.3–406.4), load1 11.2 | `libsqlite3.so.0`, `libm.so.6`, `libc.so.6`, `ld-linux-x86-64.so.2` (and `libcurl.so.4` through dlopen, only on the first fetch) |
-| **(c) JVM for wasm**: a jar run on Endive's JIT, with the tier-2 JIT cache | `bin/vs dist jvm docs/release/hello.vs -o hello.jar`, then from `hosts/jvm`: `clojure -M:endive-jit <abs>/hello.jar --cache <dir> --run-export _start` | 1,987,634 (jar), plus 9,908,922 of JIT cache | **6,192.2 ms** (5,318.7–6,400.6), load1 13.3–13.9, with the cache warm (`endive-jit: hit`) | JDK 21 and the Clojure CLI. From Maven Central: `run.endive/{compiler,runtime,wasm,wasi,log} 1.2.0`, `org.ow2.asm/asm* 9.11.1`, `org.clojure/clojure 1.12.0` (`clojure -Stree -M:endive-jit`) |
+| **(c) JVM for wasm**: one runnable jar, Endive's JIT and the W7 runner inside, with the tier-2 JIT cache | `bin/vs dist jvm docs/release/hello.vs -o hello.jar`, then `java -jar hello.jar` | 6,473,178 (jar), plus 9.5 MB of JIT cache after the first run | cache hit **5,066 ms** (4,620–5,276); cache miss **5,591 ms** (4,912–5,851); load1 13.2–14.4. The Clojure runtime's own start in that jar (`clojure.main -e 1`) took 2,790 ms at the same load | a JDK 21 (`java`) at run time, nothing else. To build it, the Clojure CLI, which fetches `run.endive/{compiler,runtime,wasm,wasi,log} 1.2.0`, `org.ow2.asm/asm* 9.11.1` and `org.clojure/clojure 1.12.0` from Maven Central into the jar |
 
 Receipts are in [`receipts-2026-11-30/`](receipts-2026-11-30/):
 
 - `machine.txt`: the machine (8 cores).
-- `startup-*.txt`: `clojure -M:native-rows spawn 3 …`, with each rep's load1 at start and end, wall ms, exit code,
-  thread peak and the program's line.
+- `startup-hello*.txt`: `clojure -M:native-rows spawn 3 …`, with each rep's load1 at start and end, wall ms, exit
+  code, thread peak and the program's line.
+- `startup-app-direct.txt`: the JVM row. Three `java -jar hello.jar` misses, each on a new empty cache, then three
+  hits, timed by the shell's `time`, with `VS_JIT_TRACE=1` printing `endive-app: miss|hit <key>`.
+- `startup-app-miss.txt` and `startup-app-hit.txt`: the same through the spawn harness at load1 16.6–22.0. These
+  were slower (miss median 16,639 ms, hit median 6,710 ms).
+- `startup-jvm.txt`: the earlier JVM shape, a bare leg jar run by `clojure -M:endive-jit`, hit median 6,192 ms.
+  The runnable jar replaced it.
 - `deps.txt`: `ldd`, `file`, `clojure -Stree`, the JDK and the CLI.
 - `jvm-warm.txt`: the first JVM run, a JIT-cache miss.
 
 Startup is the whole process, from spawn to exit. Every run printed `hello from valuescript [] 499500` and exited 0.
+The box was shared with other builds, so load1 is given with each figure.
 
 ## What each command does
 
@@ -40,26 +47,42 @@ Startup is the whole process, from spawn to exit. Every run printed `hello from 
   1. `vs compile` builds the program.
   2. `vs.toolchain.build-proof/prove-module!` works out the capabilities the module's imports prove. For hello.vs
      that is 12 `wasi:*` capabilities.
-  3. `vs.toolchain.build-jar` packs a deterministic STORE zip: `META-INF/vs/caps.edn` plus the module as the `vs` leg.
-  4. The W7 runner (`vs.host.endive-jit`) grants world ∩ policy and JIT-compiles the module through Endive. It keeps
-     the artifact in the tier-2 cache under `--cache`: the first run is a `miss`, later runs are a `hit`.
-  5. `--run-export _start` runs the program under Endive's WASI preview1. The runner passes the program no arguments
-     and no environment.
+  3. `vs.toolchain.build-jar` packs a deterministic STORE zip, `META-INF/vs/caps.edn` plus the module as the `vs`
+     leg. It is kept beside the output as `<stem>.leg.jar`.
+  4. `clojure -M:endive-uber <stem>.leg.jar <out.jar>` (in `hosts/jvm`) writes the runnable jar: the leg jar's
+     entries, `vs.host.endive-app` and the W7 runner AOT-compiled with direct linking, and every jar on the runner's
+     classpath. The manifest's `Main-Class` is `vs.host.endive_app`.
+  5. `java -jar <out.jar>` runs the jar's own leg through `vs.host.endive-jit/run-jar`. It grants world ∩ policy,
+     JIT-compiles the module through Endive, and runs `_start` under Endive's WASI preview1. The artifact is kept
+     in the tier-2 cache at `$VS_JIT_CACHE`, else `$XDG_CACHE_HOME/vs/jit`, else `~/.cache/vs/jit`: the first
+     run is a miss, later runs are a hit. `VS_JIT_TRACE=1` prints which.
 
-  The input can also be `app.wasm` instead of a `.vs` source.
+  The input can also be `app.wasm` instead of a `.vs` source. The leg jar still runs the old way:
+  `clojure -M:endive-jit <abs>/hello.leg.jar --cache <dir> --run-export _start` from `hosts/jvm`.
 
 ## Requirements (fresh machine)
 
 1. A C compiler with static libc and sqlite. On Debian, `libc6-dev` and `libsqlite3-dev`.
 2. A JDK 21 or later, `javac` included, for the module compiler. Linux x86_64 or aarch64.
-3. For the JVM shape, the Clojure CLI.
+3. For building the JVM shape, the Clojure CLI. Running the jar needs only `java`.
 4. Build the native front and its tools. A fresh checkout has no `out/` directory, so make it first: `mkdir -p spike/chicory-selfhost/aot/out && cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build`.
    This takes about 13 s. The Endive jar is fetched once and checked against its pin.
 
 Without `out/vs`, `bin/vs` falls back to the wasmtime leg, which has no `dist` verb. Walkthrough 1 (11:52 ET, `walk-1-failed.txt`) found this: the `cc` step had no `out/`, and every `vs dist` then said `unknown verb 'dist'`.
 
-The first `vs` builds its front from the committed seed, and the first compile builds the builder's native object.
-Both are cache hits afterwards.
+The first `vs` adopts the committed seed front (`src/vs/main/front.wasm`, re-minted at aa977e574c) when the tree's
+front sources match its `front.sources`. The first compile builds the builder's native object. Both are cache hits
+afterwards. On a loaded machine the first `vs dist static` takes a long time (36 min at load1 16–20 in walk 3),
+because it compiles the whole toolchain's native objects once.
+
+## The front cache
+
+The launcher keeps the front at `<cache>/front/<16 hex>/`, keyed by the sha256 of the committed `front.sources`
+digests (`vs-front-key-v1`). Two trees with the same front sources share one front, and a tree with other sources
+gets its own (0c6f836485, on R2's per-tree fix 16880c22c3). `front.sources` is written relative to the tree. The
+test is `spike/chicory-selfhost/aot/test/front-key.c`:
+`cc -Wno-format-truncation -o out/front-key-test test/front-key.c && out/front-key-test` in `spike/chicory-selfhost/aot`
+(5/5 pass).
 
 ## Known limits (measured, not fixed here)
 
@@ -67,16 +90,18 @@ Both are cache hits afterwards.
   * The bridge's `fetch` dlopens `libcurl.so.4`, and its net calls use `getaddrinfo`. In a static glibc both need
     the build machine's shared glibc at run time. The link warns about this; the warning goes to /dev/null.
   * Programs that don't fetch or resolve names don't need either.
-* **The JVM shape passes no argv and no environment to the program.** That is what `endive-jit --run-export` does
-  (W7-B). The clojure CLI's JVM start dominates the JVM startup figure.
-* **`vs compile --repl` failed with this tree's own front.** On release/r4-dist (f51607f934, base 0345be93d3), at
-  11:46 and 11:48 ET, the compile died with `X … macroexpand: the macro eve.host/defcore is not loaded`, exit 75.
-  The same compile, run by the front cached on this box (built from /workspace/1brc-z at ae99ee3df7a), wrote
-  15,841,357 B. The dynamic row above was built at 11:13 ET by that cached front. See the walkthrough for its state
-  on a fresh cache.
-* **A front cache shared between two trees runs the other tree's front.** `<cache>/front/front.sources` names
-  another tree's paths, the launcher hashes those files, and they match. The fix for the walkthrough is a fresh
-  cache, which is what a fresh machine has.
+* **The JVM shape passes no argv and no environment to the program.** `run-jar` runs `_start` with neither (W7-B).
+  The JVM and Clojure runtime start is most of the JVM startup figure; a hit and a miss differ by about 0.5 s.
+* **`vs compile --repl` once failed with `macro eve.host/defcore is not loaded`.** On this box's shared cache, at
+  11:46 and 11:48 ET (front built from f51607f934) and 12:56 ET (walk 3's front, the bytes now committed as the
+  seed), `bin/vs compile hello2.vs -o … --repl` with `VS_FRONT=<that front>` died with
+  `X … macroexpand: the macro eve.host/defcore is not loaded`, exit 75. On a fresh cache (walk 3) it passed. At 13:33 and
+  13:36 ET the same command with the same front and the same shared cache passed, the second with
+  `VS_COMPILE_CACHE=0`, which minted the lib stream fresh (`repl-defcore-recheck.txt`). It hasn't reproduced since.
+  The likely cause is a stale or half-written shared stream cache (`~/.cache/vs-hosts/{eve-stream,lib-stream}`)
+  written by another tree's build. That isn't proven, and the owner is unknown.
+* **The REPL answer missed once under load.** At load1 101 (walk 3, 12:53 ET) `printf "(+ 1 2)\n" | VS_REPL_ATTACH=1 ./hello-repl`
+  printed no `3`. Three reruns printed `3`.
 
 ## Walkthrough
 
@@ -87,8 +112,11 @@ Both are cache hits afterwards.
   * `vs dist static` exited 75. The first `vs` rebuilds the front from the committed seed, and the seed's compile
     died with `cannot write …/vs-tools/attach-sourcemap-….wasm`.
   * The cause is the cross-file-system rename that f51607f934 fixes. On this box `/tmp` is on one disk and `/home/box`
-    (the cache) is on another. The fix lives in the front's sources, but the seed `src/vs/main/front.wasm` predates
-    it, so the seed cannot bootstrap the fixed front there.
-  * The dynamic step's front rebuild was about to fail the same way, so it was stopped (two failures the same way).
-  * **Open: either re-mint the seed (front.wasm and front.sources), or, until then, set TMPDIR on the cache's file
-    system for the first `vs`.**
+    (the cache) is on another. The fix lives in the front's sources, but the seed predated it.
+  * Stopped after that failure (two failures the same way). Fixed by re-minting the seed (aa977e574c).
+* **Walkthrough 3** (12:05–12:54 ET, @912e5f5f95 plus the rebuild fix, `walk-3.txt`): fresh worktree, fresh cache,
+  TMPDIR on the cache's disk. **Passed**: the native build (27 s), `dist static` (exit 0 at 12:42), `./hello`,
+  `dist dynamic` (exit 0 at 12:53), the REPL step (see the known limit above), `dist jvm`, and the JIT miss then hit.
+* **Seed proof** (12:59–13:26 ET, @aa977e574c, `seed-proof.txt`): fresh cache on `/home/box`, TMPDIR=`/tmp` on the
+  other disk. The launcher adopted the committed seed (`cmp` equal) and `dist static` built `./hello`, which ran.
+  The first try was killed by the kernel's OOM killer (cc1, load1 145). It passed on retry with `VS_AOT_JOBS=2`.
