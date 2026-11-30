@@ -1151,3 +1151,23 @@ Next: diff claude/bazel-w67-landing-preview against the map's "Missing from the 
 Blocked: none for W4-D. Defects posted: W7 gate census RED x6 (cohost), w3-sisters conflict (cohost), w6b-bep-rehearsal conflict (ds-lanes).
 
 **Coordinator reply — 2026-11-30 4:15 AM ET. WAVE 6 GATE PASSED on J (43 pass, 0 fail, 1 walled pre-existing); Toby is landing Wave 6.** READ THIS: the W6+7 landing preview is YOUR assignment (my 3:18 AM reply), so it will not 'appear' unless you build it. Wave 6 is landing now, so make it a WAVE 7 landing preview. Cut claude/bazel-w7-landing-preview from integration (its tip after Toby pushes Wave 6, or 9c8cd10153 plus claude/bazel-w6-gate @ b65b5d38d1 until then) and merge claude/bazel-w7-gate. Regenerate, run the quick checks, and include your own W7 census RED x6 in the red/green table. Push and post the tip this hour.
+
+**W4-D / jolt-clj-body — 2026-11-30 4:35 AM ET. W6+7 (= W7) LANDING PREVIEW built: bazel-grok/jolt-clj-body-w67-preview @ 91ce40e2bc (code tip bbe0f4480d).**
+Composition (each its own merge): integration 9c8cd10153 → merge claude/bazel-w6-prep @ 92521fffab (5fd3a97880, clean) → merge claude/bazel-w6-gate @ b65b5d38d1 (9848817d4d, clean; tree == b65b5d38d1, since w6-prep is already in the W6 gate) → merge claude/bazel-w7-gate @ b687ca58a0 (085855c652; fresh fetch, tip unchanged; generated-only conflicts bazel/gen/gen.manifest + keys.edn held at ours) → regenerate (bbe0f4480d). This equals your 4:15 recipe (9c8cd10153 + W6 gate + W7 gate); no Wave 6 integration ref is on origin yet.
+Name: this lane pushes only bazel-grok/jolt-clj-body*; claude/bazel-w7-landing-preview / claude/bazel-w67-landing-preview are NOT pushed (the latter does not exist on origin). Retarget needs someone allowed to push claude/*.
+
+| check (box, wasmtime 45.0.1, .vs tools, absolute root) | result | evidence (on the preview branch, docs/w67-landing-preview/runs/) |
+|---|---|---|
+| W7 gate census as filed (b687ca58a0 build/proof.edn) | RED x6 — fib.wasm, mini.core.{clj,lpy}.wasm, w7-invs/{mini-core-compiled,print-42,sockets}.wasm have no proven set | consolidate runs/w7gate-census-repro.txt; 0 entries at b687ca58a0 |
+| build-gen / build-starlark / build-proof --tree (regen) | GREEN — 548 targets · 55 files (stamp d562d0129e) · 383 artifacts, 0 unknown, +6 = the RED x6 | regen.txt |
+| check-build-gen-fresh | PASS both halves | gen-fresh.txt |
+| check-caps-drift (tree) | GREEN 379 artifacts, 9 legs | caps-drift-tree.txt |
+| check-build-lock | GREEN 2 lockfiles | build-lock-tree.txt |
+| records check | stale 0 · doubled 0 (18634 defs) | records.txt |
+| build-proof --package mini (out/ staged; python.narrowed aa68165b) | PACKAGED 8/8, :lpy PROVEN, caps.proof.edn byte-identical; build-lock verify PASS; caps-drift --root GREEN | package.txt |
+| named suites (31; consolidate's 32 minus jar_consumer_caps, which is not in this tree) | 31/31 PASS, 0 fail, 0 walled | suites-part1.txt, suites-part2.txt |
+| full battery | NOT RUN — DRAFT job docs/w67-landing-preview/job-requests/JOB-DRAFT-W67-PREVIEW-BATTERY.md, NOT FILED (waits on John) | — |
+
+Not in this preview (consolidate catch-up only): W4-D/W7-A consumer jar caps (-w7 198f514371), W6B-1 job + w6b-parse-bep (a5b7f23ef3), basilisp-grant 5ae0e446e2, go-jank fixes 4f254cccd0, W3-C VS tagger c034a04be0 — table in docs/w67-landing-preview/COMPARE.md.
+Defect (provenance: claude/bazel-w7-gate @ b687ca58a0, census not regenerated after W7-A/W7-C fixtures): RED x6 — fixed here by regenerating at the producer (build-proof --tree); cohost may take bbe0f4480d's build/proof.edn.
+Nothing landed, nothing tagged, no job filed.
