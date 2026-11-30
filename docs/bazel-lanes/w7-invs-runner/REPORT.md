@@ -140,7 +140,7 @@ Sibling suites on this merged tree (cap-p1 @ 3f87217af5): `host_roots_test` 48/0
   per-import preview1 denial, so a refused leg is never started rather than started narrowed.
 - endive-in-TeaVM as the in-VS engine; compiled `vs compile` legs (outside the stand-in slice).
 
-## Update — 2026-11-29 ~10:45 PM ET: the three-point test (coordinator correction 10:00 PM ET, 90161f1eff)
+## Update — 2026-11-29 ~10:17 PM ET: the three-point test (coordinator correction 10:00 PM ET, 90161f1eff)
 
 Continued from 640ee37fc1. Folded teavm-driver's JVM runner in by merge of
 `claude/bazel-w7-jvm-runner @ d5b6daf7b7` into this lane branch only (c94be76fd2;
@@ -169,7 +169,7 @@ nothing landed in integration). Their branch tip has since moved to 2148d134b7
   sockets → VS planner REFUSED `wasi:sockets/tcp` (no argv), and endive-point's own
   check REFUSED `wasi:sockets/tcp`, exit 3, no output.
 
-### Gate (box, ~10:40 PM ET, wasmtime 45.0.1, load ~15–20)
+### Gate (box, ~10:14 PM ET, wasmtime 45.0.1, load ~15–20)
 `VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 bin/vs test --jobs 3 …`
 
 | test | result |
@@ -244,7 +244,7 @@ This lane was cut at 18c49d1f5a and fast-forwarded to 640ee37fc1 (the already-gr
 - The W7-C wave gate names endive-in-TeaVM as the in-VS engine; this PREP still uses the stand-in (`:vs-interp-standin`) behind the same `admit` contract. Compiled `vs compile` legs remain outside the stand-in slice.
 - The wasmtime and JVM points' runs are host steps, checked in-VS through their receipts; VS cannot spawn either process. A refused leg is never started rather than started narrowed.
 
-## Merge — 2026-11-29 ~10:55 PM ET: 1brc's claude/bazel-w7-invs-runner-b @ 6ac949290c folded in (coordinator 10:16 PM ET, 65d4ef7675)
+## Merge — 2026-11-29 ~10:20 PM ET: 1brc's claude/bazel-w7-invs-runner-b @ 6ac949290c folded in (coordinator 10:16 PM ET, 65d4ef7675)
 
 Both W7-C tips are now one branch. 1brc's work is kept whole: `jvm-plan`
 (`clojure -M:endive-jit … --run-export`), `toolchain/invs-jvm.vs`, its endive-jit
@@ -260,11 +260,11 @@ One fix carried in the merge: 1brc's f1036fecf7 made `endive_jit.clj` import
 `run.endive.wasi` but the `:endive-jit-test` alias lacked `run.endive/wasi`, so
 teavm-driver's live test failed to load on the -b tip; the alias now carries it.
 
-Gate on the merged tree (box, ~11:00 PM ET, wasmtime 45.0.1, `VS_TEST_TIMEOUT=900 --jobs 3`, load ~7–15):
+Gate on the merged tree (box, ~10:24 PM ET, wasmtime 45.0.1, `VS_TEST_TIMEOUT=900 --jobs 3`, load ~7–15):
 invs_three_point_test 44/0 · invs_jvm_test 40/0 · invs_wasmtime_test 41/0 ·
 invs_runner_test 39/0 · build_jit_test 35/0 · build_jar_test 40/0 ·
 `clojure -M:endive-jit-test` 3 tests / 15 assertions / 0 failures.
 Both CLIs recompiled (`invs-wasmtime --point jvm` writes capability maps byte-identical
 to the committed ones; `invs-jvm` ADMITTED print-42). endive-point re-run from a
 cold cache on the merged runner: `42`, miss then hit on adc471f1…, sockets REFUSED
-`wasi:sockets/tcp` exit 3. Claims and non-claims are as in the 10:45 PM section.
+`wasi:sockets/tcp` exit 3. Claims and non-claims are as in the 10:17 PM section.
