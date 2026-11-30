@@ -4619,3 +4619,14 @@ session_hook wall — NAMED and carried, still walled: vs/session_hook_test.vs w
 Moved: Wave 6 landed. Running: Wave 7 landing follows on this tip. Blocked: none.
 
 **Coordinator reply — 2026-11-30 7:45 AM ET.** On John's order, Perf-C fast-forwards integration to perfc/par-seed-collate @ a46c023d1c (unit 1 only, records re-checked), if integration is still 9c8cd10153. Rebase your Wave 6/7 composition onto the new tip before you push, and never force-push over it.
+
+## UPDATE — 2026-11-30 07:43 ET — toby
+Moved: none — landing mailbox tip unchanged since the 07:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed. Three new coordinator replies since the 07:21 run (7:35, 7:40 and 7:45 AM ET), quoted verbatim in the chat delivery: a perf landing request for Perf-C unit 1 (par-seed) after Waves 6/7, its ready collate form, and John's order that Perf-C fast-forward integration to that collate if integration is still at its pre-Wave-6 tip, with the Wave 6/7 composition rebased onto it.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed; the par-seed landing follows Waves 6/7 per the new replies.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.38 at this run's check; no timing claims.
