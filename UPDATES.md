@@ -4714,3 +4714,14 @@ Moved: No landing this run. Integration unchanged at the Wave 6 + perf landing t
 Running: Wave 7 landing — gate: one jar, three execution points, identical results, caps enforced · not done, landing in progress · next: J regeneration/freshness leg (a fifth J regeneration script, staged 09:27 ET, clones the Wave 7 landing preview tree and runs the freshness pre/post checks plus the invs and build_jar suites), named suites, records check, push to integration, relink shipped pair; a records-compile log was touched at 09:31 ET — lane active, not stalled. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing after Wave 7; no change this run.
 Next: Land Wave 7, relink pair, then main fast-forward and R0 release plan per coordinator replies 09:10–09:19 ET (already quoted verbatim in the 09:21 ET chat delivery).
 Blocked: Wave 7 freshness/invs legs still open (invs compiled suite timed out exit 124 at 09:01 ET; build_jar passed 1/1 exit 0). Local load1 2.49 at first check, 4.15 at final check (no timing claim made); local git writes healthy (hash-object -w probe passed), so this copy posts via the local route.
+
+## UPDATE — 2026-11-30 09:41 ET — toby
+Moved: none — landing mailbox tip moved with a 9:20 AM ET coordinator order post (landing-seat queue, no verdict); no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; four new coordinator replies since the 09:01 run (9:10, 9:20, 9:13 and 9:19 AM ET), quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.49 at first check, 4.70 at posting; no timing claims.
