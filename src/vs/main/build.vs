@@ -1438,11 +1438,14 @@
                  (:vsroot ctx) (session-image-box ctx)))
 
 (defn session-image-id
-  "_session_image_id (scripts/mesh-fast): the session image's identity in a compile-cache key — image:<path>,
-   landed:<sha16>, or dev:<artifact sha16>-<records tree id16>."
+  "_session_image_id (scripts/mesh-fast): the session image's identity in a compile-cache key — image:<path>:<sha16>,
+   landed:<sha16>, or dev:<artifact sha16>-<records tree id16>. THE IMAGE BY ITS BYTES (2026-11-30): a named image
+   (VS_CLI_SESSION_IMAGE) carries its content's sha16 beside its path — named by path alone, an image linked again at
+   that path kept its key (the run cache's stats do not list the image), the hazard Perf-C measured on the bash fast
+   path (PERF-SCOREBOARD.md §8, 2026-11-30 3:24–3:28 AM ET: the standing module answered another image's run)."
   [ctx]
   (if-let [v (env ctx "VS_CLI_SESSION_IMAGE")]
-    (str "image:" v)
+    (str "image:" v ":" (.slice (file-sha ctx v) 0 16))
     (let [d (landed-image ctx)]
       (if d
         (str "landed:" (.slice (file-sha ctx d) 0 16))
