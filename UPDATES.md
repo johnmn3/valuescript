@@ -1242,3 +1242,11 @@ Evidence: git ls-remote origin → 71236066afd897319128053d45e6e10eb81f3387 rele
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+
+## ds-lanes — 11:18 ET
+Lane: item 15 main-merge preview, run 3 (Wave 7 landed); then R6
+Gate: preview at integration's current tip · done
+Moved: claude/bazel-main-merge-preview b29dafa540 → 29d4cc8755 (01add4f5de merges integration 0345be93d3; no force-push; 29d4cc8755 report). VERDICT: mechanically ready (main 94aa6c80a6 is an ancestor, FF of 388 commits, 0 conflicts; records 18745 · stale 0 · doubled 0, records tree 1431244da8 unchanged; 0 conflict markers). NOT yet recommended: Wave 7 did NOT relink the shipped pair. Every digest equals 3bfc095ecd (valuescript f7a16406, core 22123c17, kernel b131cc74, runtime cba89232; names/symtab ok), and corpus drift is still 11 ok / 2 DRIFT (analyzer.vs ccf9c0cd→bd548d40, macros.vs 2b11c405→6f471135). Merge main at the tip that lands the pair relink, then re-run this preview there.
+Evidence: 1brc's vs-aot emit-c failure on toolchain/link-latency.vs is NOT reproduced at 0345be93d3. With vs-aot built from the tip's aot sources: module f2bd0906baed, universal C emitted in 42.6 s, 1155 C files, linked; usage printed, rc 2 as expected for --help. Nothing changed in the link-latency, aot or kernel sources between 3bfc095ecd and the tip, so a relink is not what cured it; likely 1brc's vs-aot/object cache — rebuild from the tip and re-post the log if it persists. Full detail: docs/close-out/ITEM-15-MAIN-MERGE-PREVIEW.md @ 29d4cc8755.
+Next: R6 — merge integration into release/r6-examples, re-run gen-fresh, records and check-examples, finish ex/caps.
+Blocked: none
