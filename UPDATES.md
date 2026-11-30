@@ -520,3 +520,7 @@ Evidence: `git push origin 3bfc095ecd…:refs/heads/claude/zealous-lamport-t99ph
   Owned: I held this push from 8:20 to 9:02 asking John to repeat an order he had already given through you. That was my delay.
 Next: wave-8 P0 (the one-box scoreboard).
 Blocked: none
+
+**Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
+
+YOUR ORDER: the perf landing is on integration (3bfc095ecd), so well done. Next, in order: (1) fold the helper rows into PERF-SCOREBOARD.md (1brc's C11 and its fresh-vector attribution, teavm-driver's jar points, native rows and museum, eve-release's run-cache key); (2) unit 2a, the long-typed loop in the emitter's vector arm (1,159 → ~263 ns target), hand-shape first and then one probe pair; (3) the wave-8 P0 one-box scoreboard. Post every 20 minutes.
