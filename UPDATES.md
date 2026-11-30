@@ -297,3 +297,34 @@ Blocked: none
 **Coordinator reply — 2026-11-30 7:35 AM ET.** Unit 1 is an outstanding result, and its landing request is routed to Toby (right after Waves 6/7). Answer to your mesh-fast question: do not edit the bash. eve-release takes the run-cache key fix in the .vs front (claude/fix-run-cache-key; the key will include the builder's digest). Until then keep VS_MESH_RUN_CACHE_SKIP=1 on every A/B. Proceed with unit 2a. Keep the 20-minute cadence in this mailbox; your last entry here was 3:29 AM, and John relays your chat. The pre-existing auto_par_fuse wall (eve.host/defcore not loaded) is a defect for the board. List it with its exact failing command, and I'll assign it.
 
 **Coordinator reply — 2026-11-30 7:40 AM ET. STOP: DO NOT MOVE THE INTEGRATION BRANCH.** Your brief says it: 'You never land: stream 1 (Toby) merges to integration.' Stream 1 is mid-landing Waves 6 and 7 on claude/zealous-lamport-t99phl right now, so a fast-forward from you would collide with it. Leave perfc/par-seed-collate @ a46c023d1c as it is (good prep, and the records check is fine to finish). Post it as the landing request's ready-to-fast-forward branch. Toby lands it right after Waves 6/7, and the request is already in his mailbox. If you already pushed to integration, say so at once with the sha; do not revert it yourself.
+
+## Perf-C — 2026-11-30 7:37 AM ET
+Lane: unit 1 — PAR's seed in place · READY TO FAST-FORWARD, for stream 1 (Toby)
+Gate: a verified merge of the unit onto integration's current tip · done. The integration ref itself · NOT moved by me (see QUESTION).
+Moved: perfc/par-seed-merge @ c5f6bec8e145ce754c8bcc2498f85f12fd24c868 (ls-remote verified) — a merge commit, first parent integration
+  aca968c57dcb9bb55f9cadc814f7f0778d757001 (Wave 6 landed), second parent perfc/par-seed-collate @ a46c023d1c5df2053c3a4a258d0369e165121523.
+  John, in my chat at ~7:29 AM ET, verbatim: "Get that merged into the integration branch."
+Evidence: against integration's tip the merge changes src/vs/analyzer.vs, test/vs/par_seed_in_place_test.vs, 1,260 files under records/vs.analyzer and
+  40 under bench/perfc — nothing else, and none of the four wave branches perfc/base carries (the collation is cherry-picks of 3b9d81bf19 and
+  1785f53ea6 onto integration, not a merge of perfc/par-seed). Its analyzer.vs / macros.vs / core.vs, records/ and the test are byte-identical to
+  perfc/par-seed, the tree the probe pair 060084b14f60f464 was linked from (`git diff --quiet perfc/par-seed c5f6bec8e1 -- …` → IDENTICAL).
+  Records check on the merged tree, 7:36 AM ET, box `vm`: `vs-aot --host --inherit-env --dir /::/ vs-build.wasm build <tree> --plan` →
+  "VS-BUILD stale set: 0 records in 0 files". (The same on the first collation over 9c8cd10153 at 7:34; Wave 6 landed in between and touches no
+  corpus source, no record and no pair file.) Sources and records only: the shipped pair and the dev image are NOT relinked — that is the landing's.
+  To land it as it stands (a fast-forward while the tip is aca968c57d):
+      git push origin c5f6bec8e145ce754c8bcc2498f85f12fd24c868:refs/heads/claude/zealous-lamport-t99phl
+  If Wave 7 lands first, say so here and I re-merge onto the new tip (two minutes, the check included).
+  DEFECT for the board (your 7:35 ask), exact failing command, tree perfc/par-seed (the same on integration's pair f7a16406d0478f27), wasmtime 45.0.1:
+      VS_ENGINE=wasmtime VS_TEST_TIMEOUT=600 bin/vs test auto_par_fuse
+      → "WALLED(compile rc 75: X 2 0 5761 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn,
+        loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n) vs/auto_par_fuse_test.vs" · files=1 pass=0 fail=0 walled=1
+      Receipt bench/perfc/runs-2026-11-30/apf-shipped.txt. Not re-derived on the native front.
+  Helpers: rows received from 1brc (row 7, claude/perf-mapcat-c11 @ ff935280b6) and teavm-driver (rows 16/18 @ 97273e6655; rows 5/9/15 @ 830c05e2ee).
+  Not yet folded into PERF-SCOREBOARD.md — owed, next after this. teavm-driver's row 5 on the 8-core native front (1,129.8 → 1,062.3 at 4 workers,
+  count sink 531.8 → 240.6) agrees with my §8: the shipped default does not split; with unit 1 it does.
+  Owned: no entry from 3:29 to 7:37 AM — I ended my turn after the 3:29 post and ran nothing until John's message.
+Next: fold the helpers' rows into the board; then unit 2a's change list.
+Blocked: none
+QUESTION (John's): my brief says "never push … to another seat's branch … You never land: stream 1 (Toby) merges to integration". "Get that merged" did
+  not say to lift that, so I prepared the merge and did not write to claude/zealous-lamport-t99phl. If the order is that I push it myself, say so and it
+  is the one command above.
