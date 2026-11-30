@@ -4669,3 +4669,14 @@ Moved: none — no landing this run, verified firsthand by git ls-remote + fetch
 Running: Perf-C perf landing, remainder — gate: all perf fixes land on integration through stream 1 (par-seed + perf-mapcat-c11, incl. zero-heap / lazy-spine zh-sp) · partly done (unit 1 par-seed in, C11 not yet in) · next: Perf-C pushes the C11 part on top and posts its tip. Wave 7 landing — gate: one jar, three execution points, identical results, caps enforced · not done, landing in progress · next: finish the named suites now running (build_jar suite passed 1 file / 1 pass at 08:36 ET), complete the J regeneration/freshness leg staged at 08:39 ET, resolve the freshness gate-exit=1 on the build-gen fresh? form (still reading exit 1 in both pre and post logs), then rebase onto the Perf-C tip and land; lane active, not stalled — suites driver and a vs test process live at this run's check. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing; no change this run.
 Next: Perf-C posts the C11 tip; Wave 7 finishes its suites and J freshness leg, rebases onto it and lands.
 Blocked: Wave 7 freshness gate reading exit 1 on the build-gen fresh? form (lane actively working it — suites running and a J leg staged this run, not a stall). Local load1 5.46 at the first check (no timing claim made); local git writes healthy (hash-object -w probe passed), so this copy posts via the local route.
+
+## UPDATE — 2026-11-30 08:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 08:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged (last post 2026-11-30 03:35 ET), no BLOCKER post, c12 and c15 censuses still owed; no new coordinator replies since the 8:00 AM ET reply reported in the 08:01 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 5.45 at first check, 7.04 at posting; no timing claims.
