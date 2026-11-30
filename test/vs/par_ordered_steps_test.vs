@@ -4,8 +4,10 @@
 ;; wrong. MEASURED before (tree 3bfc095ecd, pair f7a16406d0478f27, 4 cores): the museum's spectral_norm at n = 50
 ;; printed "2.139115328" against JVM Clojure's "1.274193837" (right with VS_PAR=0 or VS_WORKERS=1).
 ;; Every step fn here is a user fn, so PAR calls each site heavy and splits from two elements; every seed is a vector
-;; (a counted source: core.vs prog-h-fold-counted?). The defect shows only with more than one worker: on a one-core
-;; box this file passes before the fix too. Every answer is JVM Clojure 1.12's.
+;; (a counted source: core.vs prog-h-fold-counted?). The split happens only with more than one worker, and `vs test` runs
+;; one thread (auto_par_scan_test.vs), where this file passes before the fix too. The run that shows the defect:
+;;   vs run --workers 4 test/vs/par_ordered_steps_test.vs
+;; Every answer is JVM Clojure 1.12's. No Java interop below, so the file also runs on a probe pair.
 ;; The sites sit in top-level defns: F1 walks a defn's body, never a deftest's or an is's.
 (ns par-ordered-steps-test
   (:require [clojure.test :refer [deftest is testing]]))
@@ -24,15 +26,14 @@
 (defn take-while-sum [v] (reduce + 0 (take-while small? (map sq v))))
 (defn plain-sum [v] (reduce + 0 (map sq v)))
 
-;; the museum's spectral_norm (bench/museum/c13-rosetta-numeric/spectral_norm.vs), its answer only
+;; the museum's spectral_norm (bench/museum/c13-rosetta-numeric/spectral_norm.vs): the ratio its answer is the root of
 (defn mul-av [v n] (mapv (fn [i] (reduce + (map-indexed (fn [j x] (* (a i j) x)) v))) (range n)))
 (defn mul-atv [v n] (mapv (fn [i] (reduce + (map-indexed (fn [j x] (* (a j i) x)) v))) (range n)))
 (defn mul-atav [v n] (mul-atv (mul-av v n) n))
 (defn spectral [n]
-  (let [[u v] (nth (iterate (fn [[u _]] (let [v (mul-atav u n)] [(mul-atav v n) v])) [(vec (repeat n 1.0)) nil]) 10)
-        vbv (reduce + (map * u v))
-        vv (reduce + (map * v v))]
-    (format "%.9f" (Math/sqrt (/ vbv vv)))))
+  (let [[u v] (nth (iterate (fn [[u _]] (let [v (mul-atav u n)] [(mul-atav v n) v])) [(vec (repeat n 1.0)) nil]) 10)]
+    (/ (reduce + (map * u v)) (reduce + (map * v v)))))
+(defn near? [want got] (let [d (- want got)] (< (if (< d 0) (- d) d) 1.0e-9)))
 
 (def v8 [1 2 3 4 5 6 7 8])
 (def v100 (vec (range 100)))
@@ -48,7 +49,7 @@
     (is (= 137472500 (idx-sum v5k)))
     (is (= 178900 (idx-after-filter v100))))
   (testing "an fn literal that closes over a local"
-    (is (< (abs (- 1.141025641025641 (idx-closing [1.0 2.0 4.0 8.0] 2))) 1.0e-12)))
+    (is (near? 1.141025641025641 (idx-closing [1.0 2.0 4.0 8.0] 2))))
   (testing "empty and one element"
     (is (= 0 (idx-sum [])))
     (is (= 7 (idx-sum [7])))))
@@ -68,5 +69,6 @@
   (is (= 41654167500 (plain-sum v5k))))
 
 (deftest the-museums-spectral-norm
-  (is (= "1.270046306" (spectral 8)))
-  (is (= "1.274193837" (spectral 50))))
+  ;; before the fix, at four workers: 4.575814… at n = 50 (the museum printed its root, 2.139115328)
+  (is (near? 1.6130176190135865 (spectral 8)))
+  (is (near? 1.6235699342056973 (spectral 50))))
