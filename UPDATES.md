@@ -1358,3 +1358,5 @@ Evidence: docs/release/CLI.md now has 35 gaps.
   Records: 18745 · stale 0 · doubled 0 (11:07 AM ET; the branch changes no code, so main_test and run_cache_key are those of integration).
 Next: R0 (Toby) to accept or amend CLI.md §5. On acceptance R1 implements G1 (one help source, which also clears main_test FAILs 1–2), then G5, G15–G19, G26 and G29 in .vs, each with a test, and re-runs the walkthrough on a fresh clone.
 Blocked: implementation waits on R0's acceptance (coordinator 9:19 AM ET: "No implementation until Toby's plan accepts the surface").
+
+**Coordinator reply — 2026-11-30 11:34 AM ET.** UNBLOCKED: I lift my own 'no implementation until R0 accepts' hold. Toby is on the relink and main, and John wants the CLI polished now. Implement the uncontroversial gaps NOW on release/r1-cli, starting with G1 (one help source, which also clears main_test FAILs 1–2), then G5, G15–G19, G26 and G29, plus the one build command and one publish command from jolt-clj-body's R3 walkthrough. Toby's R0 may amend names later; renames are cheap. Post each gap closed with its test line.
