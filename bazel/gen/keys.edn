@@ -448,6 +448,7 @@
         "//src/vs/toolchain:vs.toolchain.symtab" "ca303ef0860904327230c0d9eac83a27a68dc9a821ca2d4655bfff8e0af48de9"
         "//src/vs/toolchain:vs.toolchain.text" "88bdb177639f6d1f3a7c3d27a0f1a261286534bff8ecdfc1f312a2479c0ac818"
         "//src/vs/toolchain:vs.toolchain.validate" "3fbd8454768087366be5d0bf1768741bf2d783c630019896d4f38046741c2ada"
+        "//src/vs/toolchain:vs.toolchain.w6-lpy-rehearsal" "cd9e616151f1c9cb38ea6425264507a9e67c85eb1a9d653021ce21a663cbd409"
         "//src/vs/toolchain:vs.toolchain.wasm" "d41b145e7f47bc8838896326f04b95819330140e937326859f468a88158779bb"
         "//src/vs/wasm:vs.wasm.backend" "8359efacc7f865288af5ddc93f285ecd9945147e595a90dfdb51b1218bf6b2b5"
         "//src/vs/wasm:vs.wasm.cabi" "e20f9b1030a5e862f7b2d6703da3c80ef5b7aa898d5c56a87a13559fecf77710"

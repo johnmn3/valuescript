@@ -129,6 +129,24 @@
     (let [f (first (filter (fn [n] (= :failed (:kind n))) (:notifications r)))]
       (is (pos? (count (:log f)))))))
 
+(deftest dispatch-plan-bazel8-bep-shape
+  ;; the stream Bazel 8 writes with --build_event_publish_all_actions: the id's actionCompleted carries the
+  ;; primaryOutput STRING and the label; the payload's primaryOutput is a File {"name" "uri"}; no payload label
+  (let [r (d/dispatch-plan {:targets ["//:mini_java_teavm"] :bep-text (slurp-fixture "bazel8-teavm-miss.jsonl")})
+        outs (:outputs (:installed r))]
+    (is (true? (:ok r)))
+    (is (= [:building :building :building] (kinds (:notifications r))))
+    (is (= ["//java:mini_time" "//:mini_java_teavm" "//:mini_java_teavm"] (mapv :label (:notifications r))))
+    (is (= ["Javac" "TeavmCompile" "TeavmShimIndex"] (mapv :mnemonic (:notifications r))))
+    (is (every? string? outs))
+    (is (some (fn [o] (= o "/ob/execroot/_main/bazel-out/k8-fastbuild/bin/mini_java_teavm.teavm/classes.wasm")) outs) "the File's uri, normalized to its path")))
+
+(deftest dispatch-plan-bazel8-bep-lpy
+  (let [r (d/dispatch-plan {:targets ["//:mini_paths"] :bep-text (slurp-fixture "bazel8-lpy-miss.jsonl")})]
+    (is (true? (:ok r)))
+    (is (= [:building] (kinds (:notifications r))))
+    (is (= "//:mini_paths" (:label (:installed r))))
+    (is (= ["/ob/execroot/_main/bazel-out/k8-fastbuild/bin/mini_paths.lpyjar/lpy/mini_paths.lpy.leg"] (:outputs (:installed r))))))
 ;; ── the real Bazel BEP shape (Toby's 1:24 AM ET venue run: two defects; these keep the fixture tests above) ──────────
 (def real-root "/home/john/.cache/bazel/_bazel_john/3f1c/execroot/_main")
 
