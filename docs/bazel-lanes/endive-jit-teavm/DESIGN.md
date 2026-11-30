@@ -305,7 +305,71 @@ hashing the 4.6 MB slice module on every call. A stat-keyed memo, as `vs.toolcha
   `setjmp`/`longjmp` (`-mllvm -wasm-enable-sjlj`). wasmtime (`-W exceptions=y`) and `vs-aot` both run it. A runner
   without EH needs another lowering of TeaVM's C exceptions. The emitted per-method modules are plain MVP wasm and do
   not need EH.
-- **Reserve.** 34 of the slice's 45.4 MiB is a heap reserve it does not use (4 MiB used). A 4..8 MiB build should land
-  near 21 MiB. Not built or measured here.
+- **Reserve.** The 4..8 MiB build is measured in §7.6: about 20.4 MiB of linear memory. It is **not safe as built**:
+  at its heap cap, one unit (mini-core `func_199`) faults instead of failing cleanly. Keep 4..32 until the GC's
+  behaviour at the cap is fixed.
 - **Measurement tooling.** `SliceCheck` and `MemPeak` take wasmtime as the measuring runner. The tool `ejt-slice`
   itself is runner-neutral.
+
+### 7.6 Endive's object model through the slice (John, 3:02 PM round)
+
+Endive 1.2.0 (`MachineFactoryCompiler`, one function per class) emits each wasm function as
+`static <ret> func_N(<wasm params>, Memory, Instance)`, calling helpers in `CompiledMachineShaded` and
+`run.endive.runtime.OpcodeImpl`. `EndiveModel.java` documents the whole ABI. The slice lowers it to a
+**runner-neutral** module:
+
+- **Memory.** An imported shared `env.memory`, limits [0, 65536 pages]. `Memory.read*`/`write*` become wasm loads and
+  stores; `pages()` becomes `memory.grow 0`. TeaVM renders a shared import with max = min, so `MethodSlice`
+  re-encodes the limits.
+- **Atomics** go through `env.atomic.<method>` host imports, because TeaVM's wasm model has no atomic ops.
+- **Instance.** `env.global_get(i32)->i64` and `env.global_set(i64, i32)` for globals, `env.interrupt()` for
+  `checkInterruption`.
+- **Calls.** Other generated functions are imports `f.func_M` (wasm params only). `OpcodeImpl` and the other helpers
+  are compiled into the unit.
+- **Erasure.** The `Memory`/`Instance` parameters are erased. The `memCopyWorkaround` flag folds to `false`
+  (its lambdas end at `OpcodeImpl.I32_GE_U/LT_U`). Throwing a trap exception becomes `unreachable`.
+
+**JVM equivalence.** `SliceEquiv` runs each method on two forked endive instances, the JVM's generated method against
+the slice's module bound in endive. The forks get copied memory, globals and dropped segments, and WASI with a fixed
+clock, `Random(0)` and captured output. Each hot function is checked at calls 1, 2, 4, … of a real run.
+
+| Program | Hot functions compiled | Checks | Notes |
+|---|---|---|---|
+| fib (`fx/fib.wasm`) top 15 | 15 / 15 (247–2,720 B, 1–15 functions, 2–20 imports) | **90 / 90 equal** | |
+| mini-core top 40 | 39 / 40 | **234 / 234 equal** | `func_664` refused (`Memory.copy`) |
+| negative control (`-Dejt.control`) | | **4 / 4 DIFF** | the harness catches a wrong slice |
+
+`SliceOps` still passes 117 / 117. Over every generated function, `SliceCoverage` compiles **97.2%** of fib's and
+mini-core's. Most refusals are copy/fill, tables and exceptions; there is one TeaVM failure.
+
+**In-wasm byte identity, under 128 MB.** The slice was built to wasm with the `.deps` change (3:30–3:50 PM ET, load
+12–75 from other agents):
+- **C generation.** TeaVM 0.14.1 C target, `ejt.Build ejt.slice.MethodSlice out c 2`: 1,111 classes, 9,407 methods,
+  0 severe, 18–24 s.
+- **Compile.** wasi-sdk 27 (clang 20.1.8) with the §5 flags plus `-Wl,-z,stack-size=8388608
+  -Wl,--max-memory=134217728`: 85–149 s.
+- **Run.** `wasmtime run -W exceptions=y -W max-memory-size=134217728 --dir /::/ slice.wasm <class> <func> <desc>
+  <out> 1 <gen-classes> <endive-runtime-classes>`. Each output is compared byte for byte (`cmp`) with the JVM
+  compile of the same method.
+
+| Build | slice.wasm | fib (15) | mini-core (39) | Heap peak |
+|---|---|---|---|---|
+| heap 4..32 MiB | 4,387,143 B | **15 / 15 byte-identical** | **39 / 39 byte-identical** | 4,194,304 B for every fib unit; 12,156,416 B for the largest, mini-core `func_199` (5,232 B out) |
+| heap 4..8 MiB | 4,387,141 B | **15 / 15 byte-identical** | 38 / 39, see below | 8,388,544 B on `func_199` (GC running at the cap) |
+
+- **Speed in wasm (4..32).** Compile time 0–36 ms on fib units, by the module's own clock. A process takes 65–129 ms
+  wall once wasmtime's own cache holds the module (the first run was 1,447 ms).
+- **`func_199` speed.** 166–171 ms at 4..32; 191–199 ms at 4..8, where the GC is pinned at the cap.
+- **Memory.** Every run used at most 128 MiB (`max-memory-size` cap). The 4..8 build's linear memory at the fault was
+  0x1470000 = 21,430,272 B (20.4 MiB), as §7.5 predicted (about 21 MiB).
+
+**The 4..8 MiB fault.** With the heap at its 8 MiB cap, `func_199` either finishes byte-identical or traps with
+`out of bounds memory access` at wasm address 0x91b5ae80 (exit 134). Which one depends only on the output-path
+string:
+- `…/mc8b-func_199.wasm`: fails 3 / 3.
+- `…/y199-8-1.wasm`: passes 5 / 5.
+- 4..32: passes on both paths.
+
+So a few bytes of allocation decide whether the GC, at its cap, hands out a wild pointer instead of failing cleanly.
+This is a defect in TeaVM's C GC at heap exhaustion, or in our WASI port's reserve-growth path. Until it is found, the
+4..8 variant is not shippable. 4..32 stays the build, under 128 MiB and identical on all 54 units.

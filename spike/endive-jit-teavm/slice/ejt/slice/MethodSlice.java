@@ -83,6 +83,9 @@ import org.teavm.parsing.Parser;
  * Integer.MIN_VALUE / -1 follows Java.
  *
  *   MethodSlice <class-file> <method-name> <descriptor> <out.wasm> [reps [class-dir...]]
+ *
+ * Beside <out.wasm> it writes <out.wasm>.deps: the class files the unit was read from on the class path, one path
+ * per line, so a cache keyed by content can key on every input (ejt-slice.vs), not only the hot class.
  */
 public final class MethodSlice {
     static long heapPeak;
@@ -100,10 +103,12 @@ public final class MethodSlice {
         for (int i = 5; i < args.length; i++) {
             path.add(new File(args[i]));
         }
+        Set<String> deps = new java.util.TreeSet<>();
         ClassPath classPath = internalName -> {
             for (File dir : path) {
                 File f = new File(dir, internalName + ".class");
                 if (f.isFile()) {
+                    deps.add(f.getPath());
                     return readAll(f);
                 }
             }
@@ -121,6 +126,13 @@ public final class MethodSlice {
             long ms = (System.nanoTime() - t0) / 1_000_000;
             try (OutputStream os = new FileOutputStream(out)) {
                 os.write(result.wasm);
+            }
+            try (OutputStream os = new FileOutputStream(new File(out.getPath() + ".deps"))) {
+                StringBuilder sb = new StringBuilder();
+                for (String d : deps) {
+                    sb.append(d).append('\n');
+                }
+                os.write(sb.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
             }
             sampleHeap();
             say("MethodSlice rep=" + rep + " ms=" + ms + " out=" + result.wasm.length + "B functions="
