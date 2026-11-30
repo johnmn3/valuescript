@@ -683,3 +683,22 @@ Evidence: tree 3bfc095ecd, shipped pair f7a16406d0478f27, wasmtime 45.0.1, this 
   I will post that sha. "bin/vs on the native front ignores VS_PAR" is a real defect of the front's environment plumbing — coordinator, please route it to its owner.
 Next: harvest (analyzer.vs, 3 forms) → probe pair → the new test + the landing's seven named tests + spectral_norm at 1/4/8 workers → push → fast-forward integration.
 Blocked: none (the box lock holds three agent builds ahead of mine)
+
+## P4b (wave-8 agent) — JOB REQUEST for Toby — 11:06 AM ET
+What runs (from the checkout root, W=/tmp/p4b-work, R=bench/perfc/runs-2026-11-30; every step logs, none is skipped on a red):
+  1. `bin/vs build . --plan` then `bin/vs build .` (the repo's build tool, toolchain/vs-build.vs; on vm it is /home/user/bin/vsbuild) — the harvest
+     re-encodes the edited kernel port src/vs/kernel/wasm/program_runtime.vs; must end `stale 0 · doubled 0`. Log → $R/p4b-venue-harvest.txt
+  2. `bin/vs build . --link $W --kernel` → $W/link/byform.wasm (kernel rebuild + probe pair). Wall time first line of $R/p4b-venue-link.txt
+  3. With A="VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=$W/link/byform.wasm VALUESCRIPT_CORE_PATH=src/vs/kernel/wasm/valuescript-core.wasm":
+     env $A VS_TEST_TIMEOUT=600 bin/vs test -v destructured_view_test inline_test   > $R/p4b-venue-test-answers.txt
+     env $A VS_TALLY_STATS=1 VS_TEST_TIMEOUT=600 bin/vs test -v destructured_view_alloc > $R/p4b-venue-test-alloc.txt
+     env $A VS_TALLY_STATS=1 VS_WORKERS=1 bin/vs run bench/perfc/p4b_vec_return.clj 100000 > $R/p4b-venue-probe-after.txt
+     env $A VS_WORKERS=1 bin/vs run bench/perfc/prim_rows.clj 100000                    > $R/p4b-venue-prim-after.txt
+  4. The same two runs on the SHIPPED pair (drop VALUESCRIPT_PATH / VALUESCRIPT_CORE_PATH), same box, same sitting:
+     → $R/p4b-venue-probe-before.txt, $R/p4b-venue-prim-before.txt
+  Each receipt's first lines: venue, cores, load, date ET, the sha, the command.
+Staged from: johnmn3/valuescript · perfc/p4b-call-views · 7f0ebe9b42e52025f901cac007268789bbb52057 (ls-remote verified)
+Needs: 4+ cores, 16 GB · ~70 min on a vm-class box (kernel-rebuild 1,236 s, toolchain/prices.tsv; harvest ~14 min and link 11-13 min, RUNBOOK; runs ~15 min, my estimate) ·
+  wasmtime 45.0.1, wabt 1.0.39 (wat2wasm --enable-threads --enable-exceptions), the native front `bin/vs build` uses (it rebuilds itself ~16 min if stale), JDK/Clojure not needed · no other inputs
+Outputs: committed back to perfc/p4b-call-views: the records `bin/vs build .` changed (records/…), and $R/p4b-venue-{harvest,link,test-answers,test-alloc,probe-before,probe-after,prim-before,prim-after}.txt.
+  Not committed: the pair, the dev image, $W.
