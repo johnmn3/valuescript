@@ -75,8 +75,13 @@ unknown callee: about 3,300 → 140–190 ns. All answers agree (1024; 3424).
 **The finding that sets where the slice goes.** v0 costs what v1 costs, and both free their two blocks by the
 caller's own scope toss (lost-attempt), not by a kept-into-parent flush as u0 does. So `pair` never runs as a call:
 THE INLINER copies its body into the caller (`src/vs/kernel/wasm/program_runtime.vs` 15869–15890, run as the
-pre-pass's first rewrite, 18601–18603). (Inferred from the counters; not read from an IR dump.) The returned vector
-is therefore an IN-FRAME literal by the time anything could rewrite it. The rewrite has to see it there:
+pre-pass's first rewrite, 18601–18603). **Verified in the module**, not only from the counters
+(`bench/perfc/runs-2026-11-30/p4b-inline-evidence.txt`). `bin/vs compile --debug` of the probe, then
+`wasm-objdump -d`: neither of v0's two functions (func 10055/10056) calls `pair` (func 10041). Their calls are the
+vector build (`k.vc`, `k.vp`), `num-inc` and the destructure's `nth/3`, which is `pair`'s body. v1 is the same size
+to within 2 bytes. The only `call 10041` sites in the module are the by-value dispatcher `invoke/d1` (u0's `(g x)`)
+and the thunk that passes `pair` as a value. The returned vector is therefore an IN-FRAME literal by the time
+anything could rewrite it. The rewrite has to see it there:
 
 - **The analyzer cannot.** It runs before the inliner. SBV (grok/static-binding-vecs-z, a source rewrite in
   `vs-let-core`) sees `(pair x)`, not a literal, and keeps the vector. Making the analyzer see through the call means
@@ -97,22 +102,46 @@ is therefore an IN-FRAME literal by the time anything could rewrite it. The rewr
   port (`program_runtime.vs`): kernel-rebuild 1,236 s + link (`toolchain/prices.tsv`), over the RUNBOOK's 20-minute
   line, so it is a venue job.
 
-## 4. Rows expected to move (stated before any compiler change)
-
-A post-inliner scalar replacement, as specified in §3:
+## 4. Rows expected to move (stated before the venue measures them)
 
 - **v0, w0** (the probe's crossing-a-known-call arms): ~2,000 → ~2.4 ns, 2 → 0 frees an op. This is the bar.
-- **prim_rows `alloc-vec2`** `(count [i i])`: 2,900 → the loop floor. Its i is boxed past 65,535 (P3's), so expect
-  ~150 ns at n = 100,000, the floor P4 measured for the unboxed loops.
-- **No other prim_rows row.** No row returns a vector through a call. The map, record and mapcat rows (§2) need the
-  same pass widened to IRMap, IRNew and the fused mapcat step. They are not in this slice.
-- **Unknown callees (u0)** do not move. A multi-value entry needs a known direct callee too large to inline. That
-  case is not measured here.
+- **`alloc-vec2`** `(count [i i])` and **`alloc-map2`** `(count {:a i :b i})` (DIRECT reads): 2,900 and 17,628 ns →
+  the loop floor. Their i is boxed past 65,535 (P3's), so expect ~150 ns at n = 100,000 (P4's unboxed-loop floor).
+- **`record-new`** `(:b (R. i 2))`: no move. Records are not in this pass (§5).
+- **Unknown callees (u0):** no move. This needs destination-passing (§5).
 
-## 5. Status
+## 5. Status, and the 10:50 AM ET extension to every aggregate
 
-Done: the design (§0–§2), the hand gate and its receipts (§3), the expected rows (§4). Not done: the pass itself, its
-deftest (answers = Clojure 1.12's, with the escape cases: stored, captured, returned further, passed to an unknown
-fn, a non-literal index, 2-arg nth out of range), and the probe pair. The brief named the analyzer or the emitter
-as the place to implement. §3 shows the analyzer cannot see the case and puts the work in a kernel port. That needs
-the perf seat's decision (§3, last bullet) before any code is written.
+The perf seat ruled (10:40 AM ET): build the pass in the pre-pass, after the inliner. John (10:50 AM ET) widened it
+to every type. Written, on this branch:
+
+- **The pass.** THE IN-FRAME VIEW, `dvw_*` in `src/vs/kernel/wasm/program_runtime.vs`, is called from `clobox`
+  right after `il_root`. Its aggregates are a vector literal and a map literal whose keys are distinct keyword
+  literals.
+  - LET-BOUND form: L bound to an init that ends in the aggregate.
+  - DIRECT form: the literal is itself the collection argument of the read.
+  - The reads it serves: `(nth L i [d])`, `(count L)`, `(get L :k [d])`, `(:k L [d])`.
+  - Each item becomes an ordinary let in a fresh slot. Items are evaluated in order, once. An absent key answers the
+    default or nil. Every item, a boxed number included, stays the value it is: the emitter types it like any let
+    (representation is P3's).
+  - Escape rule: any other reference escapes, and so does any reference inside a nested `IRFn` (a capture) or under
+    a boxed slot. The aggregate is then built exactly as before, once, where it was.
+- **The tests.** `test/vs/destructured_view_test.vs` holds answers: 40 assertions, identical under JVM Clojure 1.12
+  and on the shipped pair. `test/vs/destructured_view_alloc_test.vs` holds the allocation pin: n = 2,000 served reads
+  free fewer than n/20 blocks, and the escaping vector still frees more than n. On the shipped pair its served
+  shapes free 2 an op, so it fails there by design (`p4b-test-shipped.txt`). The known-callee map shape already frees
+  0 on the shipped pair, so it pins answers only.
+- **Records, not done.** `(:b (R. i 2))` needs R's field order at the pre-pass. The IR's `IRNew` carries only
+  `classId` and `args`, and the deftype's field table is not an input of `clobox`. A record view is this pass plus
+  that table: deftype's third construction (§1 (i)) should publish it beside the type. That is the next unit.
+- **Destination-passing across a call (unknown callee, or a callee too big for the inliner), designed, not built.**
+  The calling convention needs four pieces:
+  - a second entry per eligible fn, `f$mv<k>`, whose wasm type returns k words (multi-value). Eligible means every
+    exit is a width-k aggregate literal, through `if`/`let`/`do`.
+  - the entry published beside the fn's Var. THE LINK binds a direct call to it the way it binds `u.d<n>` today.
+  - a call-site rule: the callee is known and direct, and the result's only uses are served reads. Otherwise the
+    ordinary entry is called and the vector is built.
+  - for a by-value call (u0), nothing: the callee is unknown when the code compiles, so the vector is built.
+
+Not done here: the kernel rebuild, the link and the measurement. They are a venue job (RUNBOOK), whose outputs are
+`bench/perfc/runs-2026-11-30/p4b-venue-*.txt`.
