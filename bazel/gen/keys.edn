@@ -441,6 +441,8 @@
         "//src/vs/toolchain:vs.toolchain.lpy-prove" "8ebd33e68553f28371c1af2f65deece5d559883219d163093df434d95402b065"
         "//src/vs/toolchain:vs.toolchain.manifest" "0984f5a15ee8b772509c03027e98312b46a3ce21d3a5d3a5b1069783648b35c8"
         "//src/vs/toolchain:vs.toolchain.mintplan" "18b2e4fc4993e79ac364c382210f1f43effec7389d0bb55454ac5da474cda8a8"
+        "//src/vs/toolchain:vs.toolchain.museum" "69965707cd80f55ec8283b1e3e320abaaadc5b96d66046c28a3c35321340471f"
+        "//src/vs/toolchain:vs.toolchain.museum-run" "9f6ed2ae1b966891872838a5cff0aaacb95b2d52689e06cea8bb9fa10aa0e0c4"
         "//src/vs/toolchain:vs.toolchain.records" "30f66cb3bdf426eb1a752202e63b789ea381b606284284a1280a01abd8cf8f78"
         "//src/vs/toolchain:vs.toolchain.repl-build" "93001c016ff4a66e4ad8ad99a5dc9fcb24f777ff87e1f01f75edc2879a159b5f"
         "//src/vs/toolchain:vs.toolchain.seal" "12906f8adc461890539be9290c3c210a273647d31ea55784575d38df7ec1492c"
