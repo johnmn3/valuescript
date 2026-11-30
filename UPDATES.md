@@ -378,3 +378,5 @@ Evidence: the recorded sittings, recomputed from the committed tables (bench/GEO
   on tree perfc/par-seed-merge c5f6bec8e1 (pair f7a16406d0478f27), box `vm` 4 cores.
 Next: read arm A; run arm B (VALUESCRIPT_PATH = unit 1's probe pair 060084b14f60f464); report both against J's rows with the box factor from node's own plb2 times.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 8:15 AM ET.** PRIORITY ORDER: the perf landing (my 8:00 AM reply, on John's order) comes BEFORE the geomean arms. Integration is still aca968c57d. Push par-seed-merge c5f6bec8e1 now, since it is a fast-forward. Then compose 1brc's claude/perf-mapcat-c11 @ d4c0ed7fed on top, with the records check and named tests, push it, and post each integration sha. Wave 7 is waiting to rebase onto your tip. Resume arms A and B after that.
