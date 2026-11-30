@@ -1,0 +1,37 @@
+SPAWN cwd /workspace/perf-native
+SPAWN env VS_MESH_RUN_CACHE_SKIP=1
+SPAWN argv bin/vs run --workers 4 bench/perfc/par_rows.vs 2000000 3
+REP 0 load1-start 5.70 load1-end 6.58 wall-ms 106888.7 exit 0
+  THREADS peak-total 31 peak-by-name {"as" 1, "cc" 8, "cc1" 8, "collect2" 1, "java" 27, "ld" 1, "vs-aot" 1, "vs-embed-native" 7, "vs-load" 4} samples 985
+   ROW sum-map 2000005000000 med 1057.746731 min 1054.297736 max 1182.9228235
+   ROW map-filter-sum 499897499632 med 558.7430075 min 545.6302855 max 572.0141785
+   ROW count-sink 1000000 med 238.8506525 min 236.3414215 max 275.234712
+   ROW max-map 2000002 med 733.1447375 min 721.504618 max 791.4036405
+   ROW closing 1000006000000 med 559.0086235 min 557.2867555 max 566.577895
+   ROW transduce 1000003000000 med 294.0151015 min 289.3479905 max 300.6406675
+   ROW vec-sum 20000500000 med 1847.50132 min 1828.501 max 1906.657655
+   ROW vec-ordered 10000200000 med 2161.668595 min 2131.62065 max 2262.186885
+   DONE
+REP 1 load1-start 6.58 load1-end 6.52 wall-ms 31451.2 exit 0
+  THREADS peak-total 9 peak-by-name {"vs" 1, "vs-aot" 1, "vs-embed-native" 7, "vs-load" 2} samples 295
+   ROW sum-map 2000005000000 med 1062.7308995 min 1045.7625705 max 1063.86468
+   ROW map-filter-sum 499897499632 med 553.632085 min 549.9424675 max 584.7857655
+   ROW count-sink 1000000 med 244.4400535 min 236.091995 max 284.076566
+   ROW max-map 2000002 med 738.897167 min 735.9865165 max 744.743762
+   ROW closing 1000006000000 med 565.7489805 min 539.2195035 max 574.4082745
+   ROW transduce 1000003000000 med 301.810105 min 282.2919745 max 333.8057975
+   ROW vec-sum 20000500000 med 1921.76884 min 1836.964995 max 1955.57146
+   ROW vec-ordered 10000200000 med 2152.42492 min 2102.882155 max 2213.28393
+   DONE
+REP 2 load1-start 6.52 load1-end 6.27 wall-ms 31479.6 exit 0
+  THREADS peak-total 9 peak-by-name {"vs" 1, "vs-embed-native" 7, "vs-load" 2} samples 296
+   ROW sum-map 2000005000000 med 1062.3067695 min 1054.748252 max 1100.044887
+   ROW map-filter-sum 499897499632 med 577.365406 min 572.046182 max 625.462813
+   ROW count-sink 1000000 med 240.5907995 min 240.369491 max 247.179605
+   ROW max-map 2000002 med 724.697377 min 722.4261795 max 726.9918965
+   ROW closing 1000006000000 med 550.011619 min 536.670216 max 581.221064
+   ROW transduce 1000003000000 med 286.646378 min 282.95419 max 293.406239
+   ROW vec-sum 20000500000 med 1909.67796 min 1889.808685 max 2043.025395
+   ROW vec-ordered 10000200000 med 2159.26883 min 2132.56445 max 2236.660095
+   DONE
+SUMMARY wall-ms median 31479.6 min 31451.2 max 106888.7 n 3

@@ -1,0 +1,29 @@
+# perfc/zh-bare-source — the proof, on pair ae0d1731ee8d6a6f linked from the SBV + P2 + P3 + fix tree; one worker unless said; box Intel Xeon @ 2.10GHz 4 cores, load 4-7
+== harvest 03:24 PM ET tree c500788437e5
+VS-BUILD stale set: 1 records in 1 files (03:26:40 PM ET)
+HARVEST: src/vs/analyzer.vs · minter 4ce95931a56eed7f · stale 0
+VS-BUILD RECORDS-CHECK: definitions 18819 · stale 0 · doubled 0 · layout value 13202 c (03:38:44 PM ET)
+real	13m58.035s
+== link 03:38 PM ET
+VS-BUILD RECORDS-CHECK: definitions 18819 · stale 0 · doubled 0 · layout value 13202 c (03:42:02 PM ET)
+VS-BUILD linked /home/user/pp-zh/link/byform.wasm ae0d1731ee8d6a6f (03:49:41 PM ET)
+real	10m56.178s
+== zh_rows AFTER (pair ae0d1731ee8d6a6f), one worker
+ROW count-vec-lit ns/op-med 2123.352 allocs/op 2.00005 answer 40000
+ROW count-map-lit ns/op-med 15856.0093 allocs/op 27.00005 answer 40000
+ROW count-set-lit ns/op-med 14787.26575 allocs/op 27.06035 answer 40000
+ROW last-vec-lit ns/op-med 2850.62105 allocs/op 2.982 answer 199990000
+ROW reduce-vec-lit ns/op-med 29679.0741 allocs/op 23.9873 answer 399980000
+ROW count-range ns/op-med 25166.07275 allocs/op 25.0001 answer 160000
+ROW count-vec-call ns/op-med 17813.5161 allocs/op 17.00005 answer 40000
+ROW count-let ns/op-med 2654.4628 allocs/op 3.0001 answer 40000
+== vs test (one thread): the fix's pin, the zero-heap tests, every unit's pin, the perf landing's seven
+VS-TEST: files=15 pass=15 fail=0 walled=0
+== vs run --workers 4 test/vs/par_light_steps_test.vs
+18 passed, 0 failed
+== vs run --workers 4 test/vs/par_ordered_steps_test.vs
+27 passed, 0 failed
+== vs run --workers 4 test/vs/auto_par_scan_test.vs
+FAIL: (split-as-cores? 0)
+47 passed, 1 failed
+DONE 04:04 PM ET load 6.88 5.77 5.04

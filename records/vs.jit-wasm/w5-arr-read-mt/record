@@ -1,0 +1,26 @@
+vs-record 1
+name vs.jit-wasm/w5-arr-read-mt
+source src/vs/jit_wasm.vs
+span sha256:8f187d90e405d50cb4ca35072947d23b75a57910a384908e0851f647605bb28e 307
+module fn fn.wasm sha256:aa3a231208a1b4813d094f31ff8b99ac984543916fb2154253b40765e302a350 2158 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "greater-than"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/uni-callee-name"
+leaf fn 7 "vs.jit-wasm/w5-aget-name?"
+leaf fn 8 "vs.jit-wasm/-wcoff"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "vs.jit-wasm/w5-rung-mt"
+leaf fn 11 "slot"
+leaf fn 12 "vs.jit-wasm/w5-guard-arr-param?"
+leaf fn 13 "vs.jit-wasm/w5-guard-darr-param?"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-arr-param-mt
+inline vs.jit-wasm/w5-guard-amask
+inline vs.jit-wasm/w5-guard-dmask
+layout value
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

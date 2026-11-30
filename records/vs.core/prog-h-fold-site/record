@@ -6,7 +6,7 @@ module fn fn.wasm sha256:3dfa5e398cbb34d81b923ee464a8849b99ef365e96dc63efd39e86c
 module clo-28c8901af02825a9 clo-28c8901af02825a9.wasm sha256:0df7693a0a588f54ac3c700ef4714a021a75e0441ced57acca0d0b7e0f8b30e7 485 kind=1 cid=clo-28c8901af02825a9 capc=1 argc=1
 module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f41edb2100fb296e132871e001468ed9de5b60033f1f0c 363 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0
 module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:b3552e30ba037d397b4e648a2e123711ce456e1b94960a4d48a45fd465a3ab45 730 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
-module clo-1c15f8f47b70d389 clo-1c15f8f47b70d389.wasm sha256:01cf520a97d4ae1a0fd749db63d2a357e6e98bfd1e8201379a4be51d49dba4aa 2345 kind=1 cid=clo-1c15f8f47b70d389 capc=2 argc=1
+module clo-1c15f8f47b70d389 clo-1c15f8f47b70d389.wasm sha256:3d513c436ae79f5a53656b2b820f370c5fe0a4b80097131da0386bae8444512c 2750 kind=1 cid=clo-1c15f8f47b70d389 capc=2 argc=1
 module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:145d95b1d3dc34ea06632640484b44b8d4cd821f679ea7e6d885e2633e04ea53 1270 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
 leaf fn 0 "clo-28c8901af02825a9"
 leaf fn 1 "identity"
@@ -49,18 +49,23 @@ leaf clo-1c15f8f47b70d389 11 "vs.core/rt-nil?"
 leaf clo-1c15f8f47b70d389 12 "vs.core/prog-h-fold-cache"
 leaf clo-1c15f8f47b70d389 13 "lookup-value"
 leaf clo-1c15f8f47b70d389 14 "vs.core/deref"
-leaf clo-1c15f8f47b70d389 15 "vs.core/rt-text?"
-leaf clo-1c15f8f47b70d389 16 "vs.core/rt-str-char-at"
-leaf clo-1c15f8f47b70d389 17 "clojure.lang.ILookup"
-leaf clo-1c15f8f47b70d389 18 "valAt"
-leaf clo-1c15f8f47b70d389 19 "vs.core/prog-h-iface-method"
-leaf clo-1c15f8f47b70d389 20 "vs.core/-c2-get3"
-leaf clo-1c15f8f47b70d389 21 "vs.core/rt-call2"
-leaf clo-1c15f8f47b70d389 22 "vs.core/prog--nth--2"
-leaf clo-1c15f8f47b70d389 23 "clo-68b3ee99eca64bd8"
-leaf clo-1c15f8f47b70d389 24 "vs.core/rt-known-swap-fn?"
-leaf clo-1c15f8f47b70d389 25 "vs.core/prog-h-state-commit-loop!"
-leaf clo-1c15f8f47b70d389 26 "vs.core/prog-h-state-swap-loop!"
+leaf clo-1c15f8f47b70d389 15 "vs.core/rt-kw?"
+leaf clo-1c15f8f47b70d389 16 "vs.core/rt-map?"
+leaf clo-1c15f8f47b70d389 17 "vs.core/rt-typed-kind"
+leaf clo-1c15f8f47b70d389 18 "less-than"
+leaf clo-1c15f8f47b70d389 19 "vs.core/rt-hm-get3"
+leaf clo-1c15f8f47b70d389 20 "vs.core/rt-text?"
+leaf clo-1c15f8f47b70d389 21 "vs.core/rt-str-char-at"
+leaf clo-1c15f8f47b70d389 22 "clojure.lang.ILookup"
+leaf clo-1c15f8f47b70d389 23 "valAt"
+leaf clo-1c15f8f47b70d389 24 "vs.core/prog-h-iface-method"
+leaf clo-1c15f8f47b70d389 25 "vs.core/-c2-get3"
+leaf clo-1c15f8f47b70d389 26 "vs.core/rt-call2"
+leaf clo-1c15f8f47b70d389 27 "vs.core/prog--nth--2"
+leaf clo-1c15f8f47b70d389 28 "clo-68b3ee99eca64bd8"
+leaf clo-1c15f8f47b70d389 29 "vs.core/rt-known-swap-fn?"
+leaf clo-1c15f8f47b70d389 30 "vs.core/prog-h-state-commit-loop!"
+leaf clo-1c15f8f47b70d389 31 "vs.core/prog-h-state-swap-loop!"
 leaf clo-68b3ee99eca64bd8 0 "vs.core/prog--nth--2"
 leaf clo-68b3ee99eca64bd8 1 "clojure.lang.Associative"
 leaf clo-68b3ee99eca64bd8 2 "assoc"
@@ -86,4 +91,4 @@ inline vs.core/prog--swap!--2
 inline vs.core/prog-h-fold-slice-key
 inline vs.core/prog-h-reduced?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

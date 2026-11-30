@@ -1,0 +1,35 @@
+# prim_rows BEFORE: shipped pair f7a16406 (tree 3bfc095ecd), box vm, run 1, paired with p1-prim-after-1.txt, 2026-11-30T16:29:51Z UTC, load: 3.26 2.63 2.88
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 /home/user/bin/probe bin/vs run bench/perfc/prim_rows.clj 100000
+ROW long-add 4999950000 med 2.09428 min 1.4027
+ROW double-add 150000.0 med 16.90097 min 14.48106
+ROW double-mul-add 499.9999999999712 med 16.4646 min 14.07373
+ROW double-cmp 99998 med 14.32406 min 12.08664
+ROW defn-call-long 5000250000 med 1.63526 min 1.56865
+ROW defn-call-double 499.9999999999712 med 11.74993 min 10.99744
+ROW closure-call 5000650000 med 1339.3877 min 1280.08168
+ROW hof-call 5000250000 med 1275.61566 min 1252.53455
+ROW protocol-mono 5000250000 med 2419.63843 min 1879.80901
+ROW protocol-bi 4999950000 med 1895.50294 min 1890.94181
+ROW multimethod-call 150000 med 24596.22848 min 23065.85312
+ROW kw-lookup 200000 med 3285.38806 min 3115.85601
+ROW map-get-int 49950000 med 4554.47891 min 4048.42802
+ROW map-assoc 1000 med 43155.00661 min 41234.2866
+ROW vec-nth 49950000 med 999.40818 min 996.61998
+ROW vec-conj 100000 med 11271.64317 min 10805.29829
+ROW vec-assoc 1000 med 37894.70137 min 37292.26338
+ROW record-field 500000 med 4437.54014 min 3764.76677
+ROW record-new 200000 med 32138.04749 min 29738.79202
+ROW str-concat 588890 med 1878.34534 min 1793.92035
+ROW char-scan 14300 med 1820.47588 min 1766.54669
+ROW aget-long 0 med 339.56142 min 256.74283
+ROW aset-long 99999 med 1984.05364 min 1442.98793
+ROW list-walk 49950000 med 7535.99515 min 7379.74588
+ROW vec-seq-walk 49950000 med 8682.17804 min 5988.61637
+ROW vec-reduce 49950000 med 2327.65151 min 1857.95433
+ROW lazy-map-reduce 5000250000 med 2243.80747 min 1818.7678
+ROW atom-swap 4999950000 med 7861.05504 min 7496.93121
+ROW alloc-vec2 200000 med 2399.62399 min 2355.22434
+ROW alloc-map2 200000 med 18356.76003 min 16856.3407
+ROW kw-eq 100000 med 84.36273 min 80.97616
+DONE
+# end load: 4.20 3.74 3.32

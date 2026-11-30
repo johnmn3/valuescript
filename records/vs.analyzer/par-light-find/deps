@@ -1,0 +1,9 @@
+-
+<
+=
+deref
+form-count
+form-nth
+nil?
+vs.analyzer/par-lights
+vs.macros/defn-core

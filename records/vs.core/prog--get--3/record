@@ -1,15 +1,21 @@
 vs-record 1
 name vs.core/prog--get--3
 source src/vs/core.vs
-span sha256:2be130f52c776992b0ebccd374ff6c43f3a6c59a81e2119ffde7b35479645e91 202
-module fn fn.wasm sha256:a72f638c221f66459db85f6ed9ca5dc75cb1bddb310242553fa470759e0de313 732 kind=1
-leaf fn 0 "vs.core/rt-text?"
-leaf fn 1 "vs.core/rt-str-char-at"
-leaf fn 2 "clojure.lang.ILookup"
-leaf fn 3 "valAt"
-leaf fn 4 "vs.core/prog-h-iface-method"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "vs.core/-c2-get3"
-leaf fn 7 "vs.core/rt-call3"
+span sha256:dba893765cd6aadb91cad093c904719a0b3d6407413dfe27556e31f9f6c20093 254
+module fn fn.wasm sha256:92f4ee10517f63a9d42f871a2ef940f30f94c5753fc82fe95594bfe686b53718 1149 kind=1
+leaf fn 0 "vs.core/rt-kw?"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "vs.core/rt-typed-kind"
+leaf fn 3 "less-than"
+leaf fn 4 "vs.core/rt-hm-get3"
+leaf fn 5 "vs.core/rt-text?"
+leaf fn 6 "vs.core/rt-str-char-at"
+leaf fn 7 "clojure.lang.ILookup"
+leaf fn 8 "valAt"
+leaf fn 9 "vs.core/prog-h-iface-method"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "vs.core/rt-call3"
+inline vs.core/prog-h-kw-door?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
