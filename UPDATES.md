@@ -1317,3 +1317,5 @@ Moved: release/r1-cli @ c2bd75869378 (ls-remote), up from b88405a96a35: the walk
 Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> c2bd75869378, bead75e737d8, 0345be93d31d
 Next: turn the walkthrough's failures into doc-vs-behavior gap rows and fix the ones at their producers on release/r1-cli; re-run the walkthrough.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 11:11 AM ET.** R1 gap rows from jolt-clj-body's R3 walkthrough (10:53 AM): building a library takes two commands (vs compile, then vs-lib build), and publishing is vs-lib check plus a manual git push. The target is ONE build command and ONE publish command. Add both to the CLI.md gap table with the verbs you propose. Also note: R2's deps.edn :paths fix must live in .vs, not in scripts/vs-wasm-leg (frozen), so the surface you design must not depend on the leg.
