@@ -1,7 +1,8 @@
 # kernel-next: the NEXT shared kernel pair. The combined change list, frozen before the build (NOT started)
 
 Branch `perfc/kernel-next`, cut from `perfc/kernel-u2-u3` @ 87b1f62cb61a (pair d58d46948b66abf1's tree) and merged with
-`origin/perfc/p1-oneshot` (the merge was clean). The coordinator decides when it builds: John decides whether
+`origin/perfc/p1-oneshot` (the merge was clean). Then integration @ 4b7953317bd8 was merged too; it touched no kernel or
+corpus file. The coordinator decides when it builds: John decides whether
 kernel-u2-u3 lands first or this pair replaces it. P4b runs the build, once, after every part reads "ready".
 
 ## Part A: THE IN-FRAME VIEW serves the lowered map literal. Seat P4b. Section: `dvw_*` of `program_runtime.vs`
@@ -17,8 +18,17 @@ kernel-u2-u3 lands first or this pair replaces it. P4b runs the build, once, aft
     keyword-literal keys.
   - `dvw_k`, `dvw_item` and `dvw_key` read the field count, the items and the keys of all three aggregate shapes;
     `dvw_items` is gone.
-  - `dvw_core` also matches `vs.core/nth` and `vs.core/get`. In `km`, the keyword reads of the inlined `pt` map reach
-    the module as `vs.core/prog--get--2`. Which name the IR call carries is not yet read from the IR.
+  - `dvw_core` also matches `vs.core/nth` and `vs.core/get`.
+  - **Closed before the build (7:0x PM ET):** a keyword read `(:k m)` reaches the pre-pass as
+    `(get m :k [d])`, an IRCall whose callee is an IRSymRef with the bare name `get`.
+    - Source: analyzer.vs:4003 `(make-call-node (make-var-node (__vs-internId "get") "get") …)`; ir.vs:447 makes
+      op "var" an IRSymRef.
+    - `dvw_core` already matches `get` (n = 3). The `vs.core/prog--get--2` in `km`'s module is THE LINK's member
+      for `get`/2, not the IR name.
+    - So no other name is needed. The `vs.core/nth|get` arms stay as a guard; they cost nothing when unused.
+    - `km` was built on pair d58d4694 only because its map came through `rt-kvmap-own`, which Part A now serves.
+    - The analyzer path that turned `(:k m)` into a callee whose head is a keyword literal is never taken, so
+      `dvw_site`'s keyword-invoke arm is dead code.
   - Nothing else changes: the escape rule, the let-bound and direct rules, and the call site in `clobox`.
 - **How it meets Part B:** Part B changes what `rk_kvmapown` builds, not the IR call. `dvw_*` runs in the pre-pass
   before emission, so a served literal is never handed to `rk_kvmapown`. An escaping literal is built by Part B's
