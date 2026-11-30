@@ -1,0 +1,9 @@
+dsl-port-gate: driver compiled in 2 s (3867501 B)
+dsl-emit: KERNEL_KEYSTREAM=1 (K1: driver runs with --keystream)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs plan 35s (total 35s) (03:37:14 PM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs windows (93 emitted, 3123 of 3123 defns, 0 resumed) 614s (total 649s) (03:47:28 PM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs preamble 4s (total 653s) (03:47:32 PM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs exports 5s (total 658s) (03:47:37 PM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs stitch 4s (total 662s) (03:47:41 PM ET)
+DSL-PORT program-runtime EMITTED 1316268 B sha256=4c1cda770f18218d6e773e94bb50cb6a0cdf1fc75bb56b440de3d614b02a9d97 exports=1315 declared=858 port=6734226B windows=93 defns=3123/3123 ops=0 generated=CURRENT secs=662
+DSL-PORT: 1/1 emitted

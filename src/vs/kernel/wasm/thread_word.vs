@@ -125,6 +125,7 @@
      (wasm/global ThreadUnsafe_THW_PIN_TOP {:mut :i32} 0)        ;; THE PIN STACK's depth on this thread, 0 = no protocol pin held
      (wasm/global ThreadUnsafe_THW_ATOM_SCRATCH {:mut :i32} 0)   ;; atom.vs atom_cas_x's two prepared copies (128 B), 0 = not made yet
      (wasm/global ThreadUnsafe_THW_HM_SCRATCH {:mut :i32} 0)     ;; hamt.vs hm_get_or_off's cookie and key hash (64 B), 0 = not made yet
+     (wasm/global ThreadUnsafe_THW_XXH_WS {:mut :i32} 0)         ;; xxhash.vs xxh3_128's workspace (128 B), 0 = not made yet — appended last
 
      (wasm/defn thw_pscr_head {:export true} []
        (wasm/global-get ThreadUnsafe_THW_PSCR_HEAD))
@@ -188,5 +189,18 @@
            (wasm/drop (tally_quiet_end))
            (wasm/when (wasm/< b 0) (wasm/return -1))
            (wasm/global-set ThreadUnsafe_THW_HM_SCRATCH b))
+         b))
+     ;; THE HASH WORKSPACE (xxhash.vs xxh3_128, wave 8): this thread's 128-B block of the hash's multiply high half, its
+     ;; mix returns and its eight accumulators, made as THE ATOM SCRATCH is; -1 when the allocator refused (xxh3_128 then
+     ;; returns without writing, as its own allocation's refusal did)
+     (wasm/defn thw_xxh_ws {:export true} []
+       (wasm/let [b :- :i32 0]
+         (wasm/set! b (wasm/global-get ThreadUnsafe_THW_XXH_WS))
+         (wasm/when (wasm/zero? b)
+           (wasm/drop (tally_quiet_begin))
+           (wasm/set! b (alloc_block 5))   ;; class 5, 128 B: MUL_HI @0, MIX32_LO @8, MIX32_HI @16, ACC @24..87
+           (wasm/drop (tally_quiet_end))
+           (wasm/when (wasm/< b 0) (wasm/return -1))
+           (wasm/global-set ThreadUnsafe_THW_XXH_WS b))
          b))
    ])

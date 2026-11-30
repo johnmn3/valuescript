@@ -47,13 +47,19 @@
 
 ;; The standalone module's own allocator stand-ins (never spliced into the kernel, whose alloc.vs
 ;; supplies the real pair): xxh3_128's one 128-byte class-5 workspace claim, served from a fixed band.
+;; Since wave 8 xxh3_128 takes its workspace from thread_word.vs thw_xxh_ws (the kernel's per-thread
+;; block) rather than claiming one per call; this module has no thread_word.vs, so thw_xxh_ws is a
+;; stand-in too, answering the same fixed band (one thread, no re-entry: the contract above holds).
+;; alloc_block / free_block_off stay for any body that still claims.
 (def alloc-glue
   '[(wasm/global XXH_WS_BASE 2048)
     (wasm/defn alloc_block [class_idx]
       (wasm/global-get XXH_WS_BASE))
     (wasm/defn free_block_off [off]
       (wasm/let [rc :- :i32 1]
-        rc))])
+        rc))
+    (wasm/defn thw_xxh_ws []
+      (wasm/global-get XXH_WS_BASE))])
 
 (def module-form
   (apply list
