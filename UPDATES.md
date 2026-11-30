@@ -5207,3 +5207,13 @@ Moved: No landing since the 18:21 run. Verified firsthand this run by git ls-rem
 Running: Batch C — gate: each R1–R7 branch lands only once its fresh-checkout walkthrough is green · not done · next: R6's re-walk is now JOB-R6-3 on bilbo/frodo, receipt owed; R1 walkthrough receipts (ER-R1-N) still owed per the eve-release 6:30 PM check-in; conditions C1–C3 (rebuild on the tip after A and B — A now in). Epic-gauss-plitax verdict — gate: this seat verdicts the branch named in the manifest · not done · next: verdict it; the branch is merged into the integration tip, the verdict itself is still owed. Main push #2 — gate: batches A, B and C composed on integration, ONE pair relink at the end, main fast-forwarded · not done · next: the closing relink on the current integration tip is in flight (linkstream and byform-link green, byform-land running; records 18,819 stale 0 · doubled 0); A2 select-keys must read 9/0 at this relink and move out of xfail; C still open; main unchanged. The 6:11 PM mailbox reply asking for main ← integration now remains recorded, not acted on, pending John's direct word.
 Next: read the byform-land result and the A2 select-keys reading at the relink, land C as its receipts clear (JOB-R6-3, ER-R1-N), verdict epic-gauss-plitax, then push main #2; push the held eve streaming-sha branch to public SeniorCareMarket/eve per John's "Yes" (never force, post the sha).
 Blocked: None new. Local load1 6.20 at first check, 2.28 at posting (no timing claim made).
+## UPDATE — 2026-11-30 18:50 ET — toby
+Moved: none — landing mailbox tip unchanged since the 18:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator reply (coordinator branch tip advanced only by the bazel-vs seat's 18:41 post).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the held eve streaming-sha push remains unpushed, per this task's body (it waits for John's explicit fresh word). Local load1 13.03 at first check, 9.70 at posting; no timing claims.
