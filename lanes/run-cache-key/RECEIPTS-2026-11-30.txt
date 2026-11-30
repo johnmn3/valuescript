@@ -113,3 +113,20 @@ rc=0
 
 ### main_test: this branch (VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run test/vs/main_test.vs): 228 passed, 6 failed; integration c5f6bec8e1 as is: RUN-TRIP form 1239 throw #error {  :cause "integer overflow"  :via  [{:type java.lang.ArithmeticException    :message "i; c5f6bec8e1 + the fs.vs fix only: 228 passed, 6 failed — FAIL lines identical (diff empty)
 A/B and latency: ab-before.txt, ab-after.txt, latency-before.txt, latency-after.txt beside this file
+
+### parts a + b + c (John 8:48 AM ET: "All 3 of those sound necessary"), 9:40 AM ET, branch tip before this commit 47b51ea55a (integration 3bfc095ecd merged)
+(a) bin/vs → vs-embed mesh --run-cache (term/hosts/c/mesh.c): key = tree@@program@@b<builder sha16>[@@s<image sha16>], digests from the kept map
+    <cache>/vs/sha (dev:ino:size:mtime-ns → hex), then switches + stats; a miss re-execs bin/vs (VS_RUN_CACHE_MISSED=1, cleared there).
+(b) scripts/vs-wasm-leg: file_sha (kept by stat signature) for compile_cache_key / art_sha_prime; cli_mesh keys @@b/@@s and hits BEFORE the compile.
+(c) native front built (spike/chicory-selfhost/aot/out, 13 s; front rebuilt from this tree in its own VS_AOT_CACHE=.work/aot, TMPDIR=.work/tmp).
+A/B/A/B/A/B (ab-handoff.txt): two entries @@bf7a16406d0478f27 (3,090,475 B) / @@be818d4d473ed1b88 (1,374,083 B), each warm run read its own (vs-embed memo per entry inode).
+Relink (relink-handoff.txt): a builder pair copied over the same path (same inode) → new entry @@be818…; an image rewritten in place → new @@s… entry.
+Latency (latency-handoff.txt: interleaved, 3 rounds × 5 each path, load 13–20 from other lanes — noisy), median of 15 ms (range):
+  trivial .work/ab.vs     program alone 251 (192–334) · (a) 209 (172–315) · (b) 286 (207–360) · (c) 710 (537–931) · (c-before) 491 (377–799)
+  big scaling_fold 200000 program alone 1158 (1028–1652) · (a) 895 (708–1216) · (b) 919 (811–1317) · (c) 1115 (907–1686) · (c-before) 946 (848–1279)
+  (a) = VS_ENGINE=wasmtime bin/vs run (hit served by vs-embed); (b) = leg forced; (c) = native front, this tree's front (@@b key); (c-before) = native front
+  over the shared ~/.cache/vs/aot front compiled from /workspace/1brc-z/repo (old key). Reference: 143 ms old fast path (keyed wrong), 652 ms retired.
+run_cache_key_test: PASS 28 passed, 0 failed (logs/run_cache_key-5.log)
+main_test: 228 passed, 6 failed; the 6 FAIL lines identical to pristine integration + fs.vs fix (logs/main_test-run-handoff.log)
+gen-fresh: Starlark regenerated (build-starlark stamp 70a77b09), then PASS both halves (logs/gen-fresh-6.log)
+records (compiled wasm): definitions 18745 · stale 0 · doubled 0 (logs/records-3.log)
