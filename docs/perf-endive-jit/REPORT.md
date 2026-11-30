@@ -215,3 +215,22 @@ What regressed on this branch, with evidence:
 The box got busier between rounds (concurrent cc1 builds), so compare within a column; after is 3.2-3.9x faster than before and ~0.6-1.5 s above the bare JVM+Clojure floor.
 
 Receipts: receipts/track-a/startup-precache.txt. The remaining ~1.1 s is JVM + Clojure runtime start (`clojure -M -e nil` 0.55 s) plus the 0.2 s run; AppCDS needs the host classes in a jar (it refuses non-empty classpath directories) — the next startup target.
+
+## Host jar + JDK 25 AOT cache (2026-11-30 ~11:55 AM ET)
+
+vs.host.boot now fills three caches, each on the first run that finds it missing or stale: classes (.work/classes),
+the host jar (.work/host/host.jar, first on the classpath) and a JDK AOT cache per alias (.work/host/<alias>.aot,
+trained by a child JVM with -XX:AOTCacheOutput over the classpath's leading run of jars, stamped with the JVM
+version, classpath, jar size/time and options). The JVM refuses a non-empty directory inside the archived classpath,
+so src/ became the local dep vs/host-src (src/deps.edn), which tools.deps places after the Maven jars; spec.alpha,
+core.specs.alpha and run.endive/log are named so they land inside the archived run.
+
+| wall median, n=9 alternating, load 9-34 | before (a80e7d2254, class dir) | after (25830c70fe, jar + AOT) |
+|---|---|---|
+| fib -O via endive-wasm-run (module cache hit) | 813 ms | 591 ms |
+| mini.core via endive-jit (JIT cache hit) | 702 ms | 405 ms |
+| floor: `clojure -M -e` (no AOT) | 508 ms | 508 ms |
+
+A cached run is now at or below the bare JVM + Clojure floor (the AOT cache also covers clojure.core's own loading).
+Cost: first-run training 1.8-2.2 s; 25-27 MB per alias cache. Repacking host.jar (any alias compiling a namespace)
+makes the other aliases retrain once on their next run. Receipts: receipts/track-a/startup-aot.txt.
