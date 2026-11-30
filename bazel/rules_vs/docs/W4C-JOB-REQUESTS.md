@@ -52,9 +52,11 @@ runtime digest 3150d5b9… is go1.27.3's reproducible linux/amd64 static build, 
    rm -rf /tmp/w4c-twice-b && git worktree add --detach /tmp/w4c-twice-b 21476d9450938481e6c09e30237663652e575231
    F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=native_records,modules"
    (cd bazel/rules_vs/examples/w4c && bazel --output_base=$HOME/.cache/w4c-ob-a build $F //:minihttp //:miniprobe 2>&1 | tee $E/a/build.log \
-     && cp -L $(bazel --output_base=$HOME/.cache/w4c-ob-a cquery $F --output=files //:minihttp //:miniprobe 2>/dev/null) $E/a/)
+     && L=$(bazel --output_base=$HOME/.cache/w4c-ob-a cquery $F --output=files '//:minihttp + //:miniprobe' 2>$E/cquery-a.log) \
+     && test -n "$L" && cp -L $L $E/a/)
    (cd /tmp/w4c-twice-b/bazel/rules_vs/examples/w4c && bazel --output_base=$HOME/.cache/w4c-ob-b build $F //:miniprobe //:minihttp 2>&1 | tee $E/b/build.log \
-     && cp -L $(bazel --output_base=$HOME/.cache/w4c-ob-b cquery $F --output=files //:miniprobe //:minihttp 2>/dev/null) $E/b/)
+     && L=$(bazel --output_base=$HOME/.cache/w4c-ob-b cquery $F --output=files '//:miniprobe + //:minihttp' 2>$E/cquery-b.log) \
+     && test -n "$L" && cp -L $L $E/b/)
    ls -la $E/a $E/b > $E/files.txt
    bin/vs run toolchain/check-build-twice.vs $(for f in $(ls $E/a | grep -v build.log); do echo $E/a/$f $E/b/$f; done) 2>&1 | tee $E/check-build-twice.log
    git worktree remove --force /tmp/w4c-twice-b

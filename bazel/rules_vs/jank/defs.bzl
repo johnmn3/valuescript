@@ -171,8 +171,18 @@ def _cc_module(ctx, llvm):
     cpp = list(ctx.files.cc_srcs)
     module = ctx.actions.declare_file("%s.wasm" % name)
     sysroot = llvm.entry.dirname + "/../share/wasi-sysroot"
+
+    # libc++ by explicit -isystem (W4C-E venue receipt, J 9:29 PM ET: "'cstdio' file not found"). clang 18's wasm
+    # toolchain adds <sysroot>/include/wasm32-wasip1/c++/v1 only after detecting the libc++ version from the EMPTY
+    # directory <sysroot>/include/c++/v1 — and a Bazel sandbox has no empty directories (inputs are files), so the
+    # path was never searched although every header is an input (llvm.files = the whole fetched tree). Reproduced on
+    # the box in a file-symlink forest of the pinned tarball; with the -isystem below it compiles.
+    libcxx = [f for f in llvm.files.to_list() if f.path.endswith("/share/wasi-sysroot/include/wasm32-wasip1/c++/v1/cstdio")]
+    if not libcxx:
+        fail("jank_library %s: the llvm sister_runtime %s ships no wasm32-wasip1 libc++ headers" % (_gen_label(ctx.label), llvm.digest))
     args = ctx.actions.args()
     args.add_all(["--target=wasm32-wasip1", "--sysroot=" + sysroot, "-O2", "-fno-exceptions", "-s"])
+    args.add_all(["-isystem", libcxx[0].dirname])
     args.add_all(ctx.attr.copts)
     args.add("-o", module)
     args.add_all(cpp)

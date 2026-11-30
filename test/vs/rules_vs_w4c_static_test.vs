@@ -164,3 +164,30 @@
     (is (str/includes? jank-defs "\"llvm\": attr.label(default = Label(\"@sister_wasi_sdk//:runtime\")")))
   (testing "the source route refuses a missing runtime by name"
     (is (str/includes? jank-defs "for attr_name in [\"jank_runtime\", \"wasm_runtime\", \"wasm_opt\"]:"))))
+
+(def sister-ext (slurp (str R "sister/extensions.bzl")))
+
+(deftest venue-receipts-d-e-e2
+  ;; W4C-D/E/E2 venue re-run receipts (J 9:27/9:29/9:34 PM ET, at 21476d9450): each fails on the code before the fix.
+  (testing "W4C-D: the filed cquery is ONE expression (two positionals → 'unexpected token'), its stderr is logged"
+    (is (not (str/includes? jobs "--output=files //:minihttp //:miniprobe")))
+    (is (not (str/includes? jobs "--output=files //:miniprobe //:minihttp")))
+    (is (str/includes? jobs "--output=files '//:minihttp + //:miniprobe' 2>$E/cquery-a.log"))
+    (is (str/includes? jobs "--output=files '//:miniprobe + //:minihttp' 2>$E/cquery-b.log"))
+    (is (not (re-find #"cquery[^\n]*2>/dev/null" jobs)))
+    (is (= 2 (count (re-seq #"test -n \"\$L\" && cp -L \$L \$E/[ab]/" jobs)))))
+  (testing "W4C-E: _cc_module puts the wasm32-wasip1 libc++ dir on -isystem (the sandbox drops the empty include/c++/v1
+            clang 18 detects the libc++ version from) and refuses an llvm tree without it"
+    (is (str/includes? jank-defs "endswith(\"/share/wasi-sysroot/include/wasm32-wasip1/c++/v1/cstdio\")"))
+    (is (str/includes? jank-defs "args.add_all([\"-isystem\", libcxx[0].dirname])"))
+    (is (str/includes? jank-defs "ships no wasm32-wasip1 libc++ headers")))
+  (testing "W4C-E2: a deb fetch extracts data.tar.* after the ar layer, strip_prefix applied to it, members removed"
+    (is (str/includes? sister-ext "DEB_DATA_MEMBERS = [\"data.tar.zst\", \"data.tar.xz\", \"data.tar.gz\", \"data.tar.bz2\", \"data.tar\"]"))
+    (is (str/includes? sister-ext "        if deb:\n            _extract_deb_data(rctx)"))
+    (is (str/includes? sister-ext "strip_prefix = \"\" if deb else rctx.attr.strip_prefix,"))
+    (is (str/includes? sister-ext "rctx.extract(archive = data[0], strip_prefix = rctx.attr.strip_prefix)"))
+    (is (str/includes? sister-ext "rctx.delete(m)"))
+    (is (str/includes? sister-ext "has no data.tar.* member"))
+    (is (str/includes? sister-ext "is not in the fetched tree of")))
+  (testing "the jank deb's data.tar carries the sister_jank entry (manifest names usr/local/bin/jank)"
+    (is (str/includes? module "entry = \"usr/local/bin/jank\""))))
