@@ -583,8 +583,8 @@ static void usage(void) {
   exit(2);
 }
 
-/* ── THE MESH RUN CACHE's hit test, here (race-nk 2026-11-16): `vs mesh` sources scripts/mesh-fast, which execs
- * `vs-embed mesh --cache-entry <dir> --leg <vs-wasm-leg> --file <prog.vs> [--workers N] [-- args]` once the entry's
+/* ── THE MESH RUN CACHE's hit test, here (race-nk 2026-11-16): scripts/vs-wasm-leg cli_mesh (and --run-cache
+ * below) execs `vs-embed mesh --cache-entry <dir> --leg <vs-wasm-leg> --file <prog.vs> [--workers N] [-- args]` once the entry's
  * switches match. The entry stands when `stat -c '%n %d %i %s %y'` over its `paths` would print its `stats` byte for
  * byte (the leg's rule, vs-wasm-leg THE MESH RUN CACHE): computed here with stat(2) — no `stat` process, no second bash
  * (MEASURED: bin/vs mesh hello 11.93-12.07 ms against vs-embed direct 5.84; the leg's bash and its `stat` fork were most
@@ -631,11 +631,170 @@ static int run_cache_hit(const char *dir) {
   return ok;
 }
 
+/* ── THE RUN CACHE's hand-off (John, 2026-11-30 8:48 AM ET): `vs-embed mesh --run-cache <bin/vs> <its arguments…>`,
+ * bin/vs's one line for `vs run [--workers N] <file> [args]` and `vs <file.vs> [args]`. The key is computed here —
+ * <cache>/vs/mesh-run/<the tree>@@<the program>@@b<the builder's sha16>[@@s<the named session image's sha16>], the name
+ * scripts/vs-wasm-leg cli_mesh writes — so a run naming another builder (VALUESCRIPT_PATH) or session image
+ * (VS_CLI_SESSION_IMAGE) is another entry. MEASURED before (lanes/run-cache-key/ab-before.txt): keyed by tree and
+ * program, builder B was served A's module. A digest is never computed here: <cache>/vs/sha/<realpath, / as %> holds
+ * `<dev>:<ino>:<size>:<mtime ns> <hex>` (the leg's file_sha, the .vs front's THE DIGEST KEPT), read when the file's
+ * stat signature is the line's; a file with no line, or a changed one, is a miss. Then the entry's switches (the
+ * GUEST_SWITCHES scripts/mesh-fast names, the mesh-link word) and its stat signatures (run_cache_hit). Any miss — or a
+ * spelling, switch or host this does not take — execs `bash <bin/vs> <its arguments…>` with VS_RUN_CACHE_MISSED=1,
+ * the front's run as if the hand-off were not there (bin/vs clears the variable). MEASURED (2026-11-30, the leg's own hit, every run compiled): 594-766
+ * ms warm for a trivial program. */
+static int rc_digest16(const char *path, char out[17]) {   /* the kept digest's first 16 hex, or 0 */
+  char real[4096], key[4400], *b;
+  struct stat st;
+  size_t n;
+  if (!realpath(path, real) || stat(real, &st)) return 0;
+  const char *base = getenv("XDG_CACHE_HOME");
+  char home[4096];
+  if (!base || !*base) { const char *h = getenv("HOME"); if (!h) return 0; snprintf(home, sizeof home, "%s/.cache", h); base = home; }
+  int k = snprintf(key, sizeof key, "%s/vs/sha/", base);
+  for (const char *p = real; *p && k < (int)sizeof key - 1; p++) key[k++] = *p == '/' ? '%' : *p;
+  key[k] = 0;
+  if (!(b = slurp_file(key, &n))) return 0;
+  char sig[128];
+  snprintf(sig, sizeof sig, "%llu:%llu:%lld:%lld%09ld ", (unsigned long long)st.st_dev, (unsigned long long)st.st_ino,
+           (long long)st.st_size, (long long)st.st_mtim.tv_sec, st.st_mtim.tv_nsec);
+  size_t ns = strlen(sig);
+  int ok = n >= ns + 64 && !memcmp(b, sig, ns);
+  for (size_t i = 0; ok && i < 64; i++) ok = (b[ns + i] >= '0' && b[ns + i] <= '9') || (b[ns + i] >= 'a' && b[ns + i] <= 'f');
+  if (ok) { memcpy(out, b + ns, 16); out[16] = 0; }
+  free(b);
+  return ok;
+}
+static int rc_switches(const char *vsroot, char *out, size_t cap) {   /* " NAME=value…" over mesh-fast's GUEST_SWITCHES */
+  char p[4400];
+  size_t n, k = 0;
+  snprintf(p, sizeof p, "%s/scripts/mesh-fast", vsroot);
+  char *src = slurp_file(p, &n), *s, *e;
+  if (!src || !(s = strstr(src, "\nGUEST_SWITCHES=(")) || !(e = strchr(s += 17, ')'))) { free(src); return 0; }
+  *e = 0;
+  out[0] = 0;
+  for (char *sv = NULL, *w = strtok_r(s, " \t\n", &sv); w; w = strtok_r(NULL, " \t\n", &sv)) {
+    const char *v = getenv(w);
+    int m = snprintf(out + k, cap - k, " %s=%s", w, v ? v : "");
+    if (m < 0 || (size_t)m >= cap - k) { free(src); return 0; }
+    k += (size_t)m;
+  }
+  free(src);
+  return k > 0;
+}
+static int rc_env_is(const char *name, const char *v) { const char *g = getenv(name); return g && !strcmp(g, v); }
+static void rc_miss(int argc, char **argv) {   /* argv: "mesh" "--run-cache" <bin/vs> <args…> */
+  char **sv = malloc(sizeof(char *) * (size_t)(argc + 2));
+  int k = 0;
+  sv[k++] = "bash";
+  for (int i = 2; i < argc; i++) sv[k++] = argv[i];
+  sv[k] = NULL;
+  setenv("VS_RUN_CACHE_MISSED", "1", 1);   /* bin/vs clears it and takes the front's run */
+  execvp("bash", sv);
+  perror("vs-embed mesh --run-cache: exec bin/vs");
+  _exit(127);
+}
+/* a hit: argv rewritten to `mesh <entry>/prog.threads.wasm --workers N [-- args]`, the environment the leg's run sets
+ * (run_default_mesh: VS_MESH_FALLBACK=1, VS_MESH_PREOPEN=$PWD); a miss does not return */
+static int rc_route(int argc, char **argv, char ***out) {
+  static char vsroot[4096], dir[8192], ent[8300], wbuf[16], sw[4096], want[8192];
+  char tmp[4096], d16[17], *file = NULL;
+  int i = 3, workers = 0;
+  if (argc < 4) rc_miss(argc, argv);
+  if (rc_env_is("VS_WORKERS", "1") || rc_env_is("VS_INLINING", "1") || (getenv("WASMTIME_BIN") && *getenv("WASMTIME_BIN"))
+      || rc_env_is("VS_MESH_RUN_CACHE", "0") || rc_env_is("VS_MESH_RUN_CACHE_SKIP", "1")) rc_miss(argc, argv);
+  if (!strcmp(argv[i], "run")) {
+    i++;
+    if (i < argc && !strcmp(argv[i], "--workers")) {
+      if (i + 1 >= argc || !*argv[i + 1] || strspn(argv[i + 1], "0123456789") != strlen(argv[i + 1])) rc_miss(argc, argv);
+      workers = atoi(argv[i + 1]);
+      if (workers < 2) rc_miss(argc, argv);
+      i += 2;
+    }
+    if (i >= argc || argv[i][0] == '-' || !argv[i][0]) rc_miss(argc, argv);
+  } else {
+    size_t l = strlen(argv[i]);
+    if (l < 4 || strcmp(argv[i] + l - 3, ".vs")) rc_miss(argc, argv);
+  }
+  file = argv[i++];
+  if (!workers) {
+    const char *w = getenv("VS_WORKERS");
+    if (w && *w) { if (strspn(w, "0123456789") != strlen(w) || (workers = atoi(w)) < 2) rc_miss(argc, argv); }
+    else { long c = sysconf(_SC_NPROCESSORS_ONLN); workers = c > 1 ? (int)c : 1; }
+    if (workers < 2) rc_miss(argc, argv);
+  }
+  if (workers > MAXW) rc_miss(argc, argv);
+  struct stat st;
+  if (stat(file, &st) || !S_ISREG(st.st_mode)) rc_miss(argc, argv);
+  /* the tree: realpath(dirname(bin/vs)/..) — the leg's `cd "$VSROOT" && pwd -P` */
+  snprintf(tmp, sizeof tmp, "%s", argv[2]);
+  char *slash = strrchr(tmp, '/');
+  if (slash) { *slash = 0; strncat(tmp, "/..", sizeof tmp - strlen(tmp) - 1); } else snprintf(tmp, sizeof tmp, "..");
+  if (!realpath(tmp, vsroot)) rc_miss(argc, argv);
+  /* the builder: VALUESCRIPT_PATH, else the tree's kernel pair (the leg's ARTIFACT) */
+  const char *vp = getenv("VALUESCRIPT_PATH");
+  char builder[4400];
+  if (vp && *vp) snprintf(builder, sizeof builder, "%s", vp);
+  else snprintf(builder, sizeof builder, "%s/src/vs/kernel/wasm/valuescript.wasm", vsroot);
+  const char *base = getenv("XDG_CACHE_HOME");
+  char home[4096];
+  if (!base || !*base) { const char *h = getenv("HOME"); if (!h) rc_miss(argc, argv); snprintf(home, sizeof home, "%s/.cache", h); base = home; }
+  int k = snprintf(dir, sizeof dir, "%s/vs/mesh-run/", base);
+  for (const char *p = vsroot; *p && k < (int)sizeof dir - 1; p++) dir[k++] = *p == '/' ? '%' : *p;
+  k += snprintf(dir + k, sizeof dir - (size_t)k, "@@");
+  char cwd[4096];
+  if (file[0] != '/' && !getcwd(cwd, sizeof cwd)) rc_miss(argc, argv);
+  const char *pe = getenv("PWD");   /* the leg's $PWD (logical), when it names this directory */
+  struct stat a, b;
+  if (file[0] != '/' && pe && *pe == '/' && !stat(pe, &a) && !stat(".", &b) && a.st_dev == b.st_dev && a.st_ino == b.st_ino)
+    snprintf(cwd, sizeof cwd, "%s", pe);
+  char full[8400];
+  if (snprintf(full, sizeof full, "%s%s%s", file[0] == '/' ? "" : cwd, file[0] == '/' ? "" : "/", file) >= (int)sizeof full)
+    rc_miss(argc, argv);
+  for (const char *p = full; *p && k < (int)sizeof dir - 1; p++) dir[k++] = *p == '/' ? '%' : *p;
+  dir[k] = 0;
+  if (!rc_digest16(builder, d16)) rc_miss(argc, argv);
+  k += snprintf(dir + k, sizeof dir - (size_t)k, "@@b%s", d16);
+  const char *im = getenv("VS_CLI_SESSION_IMAGE");
+  char imd[17] = {0};
+  if (im && *im) {
+    if (!rc_digest16(im, imd)) rc_miss(argc, argv);
+    k += snprintf(dir + k, sizeof dir - (size_t)k, "@@s%s", imd);
+  }
+  if (k >= (int)sizeof dir - 1) rc_miss(argc, argv);
+  /* the entry's switches: the guest switches, the mesh-link word, and a session word only for a named image */
+  if (!rc_switches(vsroot, sw, sizeof sw)) rc_miss(argc, argv);
+  int ml = !(rc_env_is("VS_MESH_LINK", "0") || rc_env_is("VS_MESH_TRANSFORM", "1"));
+  size_t sl = strlen(sw);
+  snprintf(sw + sl, sizeof sw - sl, " mesh-link=%d", ml);
+  size_t n;
+  snprintf(ent, sizeof ent, "%s/switches", dir);
+  char *have = slurp_file(ent, &n);
+  if (!have) rc_miss(argc, argv);
+  if (im && *im) snprintf(want, sizeof want, "%s session-image=image:%s:%s", sw, im, imd);
+  int ok = !strcmp(have, sw) || (im && *im && !strcmp(have, want));
+  free(have);
+  if (!ok || !run_cache_hit(dir)) rc_miss(argc, argv);
+  setenv("VS_MESH_FALLBACK", "1", 1);
+  if (!getcwd(cwd, sizeof cwd)) rc_miss(argc, argv);
+  setenv("VS_MESH_PREOPEN", pe && *pe == '/' && !stat(pe, &a) && !stat(".", &b) && a.st_dev == b.st_dev && a.st_ino == b.st_ino ? pe : cwd, 1);
+  snprintf(ent, sizeof ent, "%s/prog.threads.wasm", dir);
+  snprintf(wbuf, sizeof wbuf, "%d", workers);
+  char **nv = malloc(sizeof(char *) * (size_t)(argc + 6));
+  int m = 0;
+  nv[m++] = "mesh"; nv[m++] = ent; nv[m++] = "--workers"; nv[m++] = wbuf;
+  if (i < argc) { nv[m++] = "--"; for (; i < argc; i++) nv[m++] = argv[i]; }
+  nv[m] = NULL;
+  *out = nv;
+  return m;
+}
+
 /* argv[0] is "mesh"; the engine is vs-embed's own */
 int mesh_main_with(wasm_engine_t *eng, int argc, char **argv) {
   t_start = now_ns();
   engine = eng;
   static char cpath[4400];
+  if (argc >= 2 && !strcmp(argv[1], "--run-cache")) argc = rc_route(argc, argv, &argv);
   if (argc >= 7 && !strcmp(argv[1], "--cache-entry") && !strcmp(argv[3], "--leg") && !strcmp(argv[5], "--file")) {
     const char *dir = argv[2], *leg = argv[4], *file = argv[6];
     int given = 0;

@@ -93,3 +93,32 @@
       (is (= 2 (count (remove (fn [n] (str/starts-with? n ".")) (fs/list-names root)))))
       (is (= "module of builder one" (fs/read-text (:tw (run/run-mesh-hit (ctx-of {"VALUESCRIPT_PATH" b1}) prog "1" "embed")))))
       (is (= "module of builder two" (fs/read-text (:tw (run/run-mesh-hit (ctx-of {"VALUESCRIPT_PATH" b2}) prog "1" "embed"))))))))
+
+;; THE KEPT DIGEST, SHARED (2026-11-30, John 8:48 AM ET): <cache>/vs/sha/<path, each / as %> holds one line
+;; `<dev>:<ino>:<size>:<mtime ns> <hex>` — written here (b/file-sha), by scripts/vs-wasm-leg's file_sha, and read by
+;; term/hosts/c/mesh.c (`vs-embed mesh --run-cache`, bin/vs's hand-off) for the builder's and the image's part of the key.
+;; A line is believed only for the signature it names: a relinked builder is hashed again, never answered by the old line.
+(defn- kept-file [p] (str scratch "/cache/vs/sha/" (str/replace p #"/" "%")))
+
+(deftest the-kept-line-is-one-signature-and-one-digest
+  (let [p (put! (str scratch "/kept/valuescript.wasm") "builder kept")
+        _ (key-of {"VALUESCRIPT_PATH" p})
+        line (fs/read-text (kept-file p))]
+    (is (some? line))
+    (is (re-matches #"[0-9]+:[0-9]+:[0-9]+:[0-9]+ [0-9a-f]{64}" (or line "")))
+    (is (str/ends-with? (or line "") (b/sha256-hex "builder kept")))))
+
+(deftest a-kept-line-of-another-signature-is-not-believed
+  (let [p (put! (str scratch "/forged/valuescript.wasm") "builder true")]
+    (put! (kept-file p) (str "1:2:3:4 " (b/sha256-hex "builder forged")))
+    (is (str/ends-with? (key-of {"VALUESCRIPT_PATH" p}) (str "@@b" (sha16 "builder true"))))
+    (testing "and the line is rewritten for the file's own signature"
+      (is (str/ends-with? (fs/read-text (kept-file p)) (b/sha256-hex "builder true"))))))
+
+(deftest a-session-image-relinked-at-its-path-is-a-new-key
+  (let [p (put! (str scratch "/img/relink.wasm") "image before")
+        k1 (key-of {"VALUESCRIPT_PATH" b1 "VS_CLI_SESSION_IMAGE" p})
+        _ (put! p "image after, relinked")
+        k2 (key-of {"VALUESCRIPT_PATH" b1 "VS_CLI_SESSION_IMAGE" p})]
+    (is (not= k1 k2))
+    (is (str/ends-with? k2 (str "@@s" (sha16 "image after, relinked"))))))
