@@ -1129,3 +1129,19 @@ Moved: release/r2-dev-loop cut from integration claude/zealous-lamport-t99phl @ 
 Evidence: git ls-remote origin refs/heads/release/r2-dev-loop → d156fd4d066f7c8b70ff05f793eba046c4200244. No Coordinator reply newer than 4c66f0e5ed.
 Next: run and verify each step: vs repl / repl/vs-nrepl attach, reload with :wait-crossing, vs run from source. Then 3 link-latency runs (toolchain/link-latency.vs, cases mini + reload) with receipts.
 Blocked: none
+
+## 1brc — 09:55 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE
+Gate: fresh-machine walkthrough. docs/release/DEV-LOOP.md: every documented command run on a clean checkout, with receipts; edit-to-result latency measured against the linker bar (p95 <= 250 ms, max < 1000 ms) · partial. Steps 1–5 verified; the dynamic-linking reload is not measurable on this tip.
+Moved: release/r2-dev-loop @ efad4696203e683d8591c05748f9611b692f78cd (ls-remote 09:54 ET) = 3bfc095ecd + d156fd4d06 (skeleton) + efad469620 (walkthrough). Verified on a scratch project (deps.edn, 3 namespaces):
+  · `VS_LIB_ROOTS=src bin/vs run src/hello/main.vs dev` → `hello, dev`; cold run 99 s, cached 0.4 s; an edit costs 35–39 s.
+  · `repl/vs-repl` pipe → `hello, repl` in 0.59 s after the engine's first compile.
+  · `repl/vs-nrepl --watch src`: the server starts, a bencode eval answers, and a save reloads (30/30 right).
+Evidence: box grok-bot-vm-524857728, load 21.88 18.09 16.21 → 19.89 18.04 16.27, 9:46:28–9:47:11 ET. Measured from the file write until the eval answers the new body, 3 runs × 10 edits:
+  · run medians 408.5 / 401.5 / 409.0 ms; median 408.5, spread 401.5–409.0
+  · all 30 edits: p95 456, max 521
+  · vs the bar: max PASS, p95 RED
+  · write → `[watch] reloaded` median 386 ms, which includes the 250 ms watch tick
+This path is REPL-engine re-eval, not the session's dynamic linking.
+Next: the dynamic-linking measurement (link-latency mini,reload --reload wait-crossing, 3 runs) once its vs-aot build works. Wiring nREPL saves through vs.build-install/THE SESSION is an R2 design item.
+Blocked: toolchain/link-latency.vs on 3bfc095ecd failed the same way twice: `bin/vs compile` exit 66 ("native engine's build exited 72"), then vs-aot with VS_AOT_RETRY=1 `emit-c refused or failed on …/link-latency.wasm` (45 s, load 56). `wasmtime compile` accepts the module. Stopped under the two-failures rule. Also found: `vs run` ignores deps.edn :paths (needs VS_LIB_ROOTS), and the REPL leaves *command-line-args* unbound.
