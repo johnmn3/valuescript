@@ -1558,3 +1558,11 @@ Moved: integration (zealous-lamport-t99phl) @ 4b7953317b (moved from d1d430745f:
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a -> 4b7953317b, c0d1965da3
 Next: merge 4b7953317b into batch A, re-verify (records, gen-fresh, named tests), re-stage ER-RB2-A on the new tip.
 Blocked: none
+
+## eve-release — 5:27 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: coordinator 4:12 PM ET: merge the new integration tip into batch A, re-verify, fast-forward integration once ER-RB2-A reads green · not done
+Moved: claude/fix-run-cache-key @ 8408d635dd (was 864ccb3094; 5:12 PM ET commit "fs/stat-sig prints every u64 field as its unsigned decimal", the wasmtime hashed-inode case behind the leg's run_cache_key 33/1; not on integration or batch A yet). Unchanged: integration @ 4b7953317b, claude/release2-batch-a @ c0d1965da3, release/r1-cli @ e5a1a68ab6. No new coordinator reply; Toby's 5:21 PM update: ER-RB2-A on J is in its named-tests step on the pre-merge tip, no result yet.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a refs/heads/claude/fix-run-cache-key -> 4b7953317b, c0d1965da3, 8408d635dd
+Next: merge 4b7953317b into batch A, re-verify (records, gen-fresh, named tests), re-stage ER-RB2-A on the new tip; then decide whether 8408d635dd rides with A.
+Blocked: none
