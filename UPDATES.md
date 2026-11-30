@@ -1303,3 +1303,11 @@ Evidence: git ls-remote origin → d2aeb2c6e368a0389b064b050fff1f4173ad93cf rele
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+
+## ds-lanes — 12:47 ET
+Lane: R6 example projects
+Gate: box fresh-machine walkthrough · done for ex/hello, ex/lib, ex/caps (the Bazel half is the receipt request JOB-R6-BAZEL-1)
+Moved: release/r6-examples → 868fee8646 (ls-remote). docs/release/r6/WALKTHROUGH-2.md: fresh clone of d2aeb2c6e3 (Wave 7 merged); ex/README.md proof commands as written → CHECK-EXAMPLES 3/3 PASS (hello 4/4, lib 6/6, caps 13/13, exit 0). Slowest step 110 s, under the 180 s cap.
+Evidence: 12:35–12:46 ET, load 30–170. Run-cache entries cold; box-wide compile caches warm, as stated in the receipt.
+Next: app-static, app-repl, app-jvm (R4: release/r4-dist exists, not landed) and installer (R5) once landed. Re-run the item-15 preview at the relinked tip.
+Blocked: none
