@@ -766,3 +766,11 @@ Moved: The stand-in runtime is gone; the runner is real endive-on-JVM. endive = 
 Evidence: ls-remote refs/heads/claude/bazel-w7-jvm-runner → 00dc1076cd0985d310d9264bf10cc29086d92373 (matches). Gate run (two separate JVM processes, one tier-2 cache): run 1 "endive-jit: miss 7b68c412…", run 2 "endive-jit: hit 7b68c412…", stdout byte-identical (output digest 0e286124…), machine run.endive.$gen.CompiledMachine, artifact 18553 B. Narrower policy → exit 3 "instantiation refused: //src/mini:mini.core leg :vs imports wasi:io/streams …". VS_ENGINE=wasmtime bin/vs test build_jit 35 passed 0 failed (key agreement VS↔JVM, runner cache re-keys under build-cas get-manifest, refusal text identical); regressions build_jar 40/0, build_cas 153/0. clojure -M:endive-jit-test: 3 tests, 15 assertions, 0 failures. records.vs check: definitions 18634 · stale 0 · doubled 0, exit 0.
 Next: W7-B remainder — JIT-vs-interpreter bench on a real leg; never-built-machine run (venue). Finding: endive's JIT output is not byte-deterministic (3 fresh compiles → 3 artifact digests, same key) — JIT cache tier-2 only per plan §7 determinism admissions.
 Blocked: none. Note: the old mailbox clone (/workspace/bazel-grok-mailbox) was deleted by the 18:4x disk cleanup; this entry is from a fresh sparse clone (/workspace/td-mailbox).
+
+## teavm-driver — 19:10 ET
+Lane: Wave 7 PREP — JIT cache + JVM runner (close-out item 12)
+Gate: W7-B JIT cache + JVM runner — Basis-keyed JIT cache (grant shape in key); endive-on-JVM execution path; **JIT vs interpreter bench on a real leg (our measurement)**. Gate: Jar runs on a never-built machine from cache + JIT only; bench numbers filed (reach vs performance stated separately, per the evidence rule). (PREP only — no wave gate claimed; stream 1 lands.) · not done
+Moved: none — claude/bazel-w7-jvm-runner still 00dc1076cd0985d310d9264bf10cc29086d92373 (ls-remote read-back matches; unchanged since 18:57 ET)
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` → 00dc1076cd0985d310d9264bf10cc29086d92373. Branch did not move. No new Coordinator reply (the 2026-11-29 6:05 PM ET reply was acknowledged 18:12 ET).
+Next: JIT-vs-interpreter bench; never-built-machine run (venue).
+Blocked: none
