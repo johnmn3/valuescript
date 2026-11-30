@@ -264,3 +264,21 @@ injest parfusables (PAR across workers for the stateless part), **c08** folds (P
 Next gap claim: **c20 lazy-chain fusion**. Analysis: deforestation over infinite sources (iterate / range / cycle as
 generators, take as a counter), so F1 sees a finite fused loop and PAR can split it by index; c20's iterate_chain is
 the first probe.
+
+## Integration-tip verification on shipped pair (2026-11-29, box)
+
+Provenance: branch `grok/par-fused-reduce-z` merged with `origin/claude/zealous-lamport-t99phl` (`1d444569dd`); shipped builder (`records.py check`: `definitions 18634 · stale 0 · doubled 0 · untagged 0 · unpriced 0`).
+
+1. **Probes (, , ):**
+   - `par_collatz.vs` (`n=200000`): answers exact across all arms; `VS_PAR=1 1w fold-ms 29,347 -> 4w 13,927` (2.10x speedup), `VS_PAR=0 1w 45,436 / 4w 108,221`.
+   - `par_lines.vs` (`v500k`): identical output across all arms (`lines 500000 checksum 33368234 longest-name 26 neg-count 43595`).
+   - `diag_lines.vs` (`4w`): `VS_PAR=1` spawns `stats2 [16 0]` (`sum-ms 54,738`); `VS_PAR=0` spawns `stats2 [0 0]` (`sum-ms 69,014`).
+2. **16-chunk scaling on `specs/fold-fix/probes/vanilla_stream.vs` (`m5`, chunk `312500`, `VS_ROW` unset, `cfast` `1574a5dda1af652f...`):**
+   - `VS_F6=0, VS_PAR=1`: `1w fold-ms 53,196 (load1 23.80)` -> `4w fold-ms 19,187 (load1 16.96)` (**2.77x** speedup), both match `cfast`.
+   - `VS_F6=0, VS_PAR=0`: `1w fold-ms 52,237 (load1 14.28)` -> `4w fold-ms 55,148 (load1 13.53)` (**0.95x**, sequential), both match `cfast`.
+   - `VS_F6` unset (default F6 arm A'): `VS_PAR=1 4w fold-ms 13,568 (load1 12.37)`, `VS_PAR=0 4w fold-ms 13,886 (load1 10.42)`, both match `cfast`.
+3. **`v500k` (`250000` chunk, `cfast` `5876a4408aec023a...`):**
+   - `VS_F6=0, VS_PAR=1`: `1w fold-ms 3,930 (load1 8.21)` -> `4w fold-ms 2,331 (load1 7.99)` (**1.69x** over 2 chunks).
+   - `VS_F6=0, VS_PAR=0`: `1w fold-ms 3,696 (load1 7.99)` -> `4w fold-ms 3,881 (load1 7.53)`.
+   - `VS_F6` unset: `VS_PAR=1 4w fold-ms 2,510 (load1 7.33)`, `VS_PAR=0 4w fold-ms 2,405 (load1 7.30)`.
+4. **Compile wall (`VS_COMPILE_CACHE=0`, `vanilla_stream.vs`):** `VS_PAR=1` 12559 ms vs `VS_PAR=0` 9552 ms.
