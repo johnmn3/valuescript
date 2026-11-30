@@ -65,3 +65,73 @@ at 3d31e385d6. 0345be93d3 deletes tool and test files only (toolchain/invs-wasmt
   kernel. The relink therefore cannot be what cured it. The cause is more likely 1brc's environment: a vs-aot built from an older
   tree, or its object cache. 1brc should rebuild vs-aot from the tip's aot sources and retry, and post the failing command and
   its log if it still fails.
+
+## PRE-MAIN DROPPED-WORK AUDIT (Coordinator 11:46 AM ET; John: "Make sure those fixes make it into our push to main")
+
+Run by ds-lanes, 12:11 ET, against integration **0345be93d3**.
+
+Method: for each of the 138 branches matching bazel-grok/*, claude/bazel-*, claude/perf-*, perfc/*, perfb/*, release/*, grok/*
+and binary-finish, plus claude/fix-run-cache-key:
+- `git cherry 0345be93d3 <branch>` lists the unmatched commits. Patch-id matching was used for the Bazel branches; the
+  perf/grok branches got a plain rev-list, because patch-ids would have meant fetching every blob in the partial clone.
+- A **content check** on each code commit: how many of its added lines are in integration's copy of the file, and which of
+  its files are absent from integration.
+- `git merge-tree --write-tree 0345be93d3 <tip>` gives the conflict status.
+
+Starting point: jolt-clj-body's BRANCH-MAP.md (bazel-grok/jolt-clj-body-consolidate ec283908c2).
+
+**Overall:** 91 branches have commits outside integration, and 47 are fully in. Of the 91, the 9 mailbox and feed branches
+(bazel-grok/{1brc,cohost,compiled-hosts,ds-lanes,eve-release,jolt-clj-body,teavm-driver}, grok/1brc-mailbox,
+perf{b,c}/coordinator-updates) touch only UPDATES.md and never land.
+
+### MUST LAND BEFORE MAIN (proven fixes or features absent from 0345be93d3)
+
+| # | What | Branch @ tip | Commits | Content on integration | Tests / receipts | merge-tree vs 0345be93d3 |
+|---|---|---|---|---|---|---|
+| 1 | Run cache keyed by the builder; per-tree native front; fs/move-file across devices; u64 filestat; hand-off on the native entry | claude/fix-run-cache-key @ bead75e737 (eve-release; newest tip, no integration merge pushed yet) | 6984a2a568, 962097f384, 1a2c9ba63e, 8f12df8f8f, 6df96596de, 2cb9147171, bead75e737 (+ regen/receipt commits) | absent | run_cache_key_test 34/0 (mailbox 1455f18f3c); main_test 228/6, the same six as integration | **1 conflict: bazel/gen/gen.manifest**, generated, so it resolves by regenerating |
+| 2 | W7-A **jar consumer side**: a dependency jar's META-INF/vs/caps.edn read as leaf facts, the lockfile pin, the over-budget failure | bazel-grok/jolt-clj-body-w7 @ 198f514371 (also in -consolidate) | bbcf2432cc, c7b913eb56, 198f514371 | **1/96 added lines; jar_consumer_caps_test.vs absent**. Wave 7 landed the producer side only | jar_consumer_caps 22/0; build_drift 98/0, build_jar 40/0 (198f514371) | patch applies clean |
+| 3 | W3-C **VS Layer-1 tagger**: rvs.tagger, rvs.tags-vs, the worker split, tools/determinism.vs, 5 rules_vs suites | bazel-grok/compiled-hosts-rules-vs @ c034a04be0 (also in -consolidate) | fc0d85ef74, 0b503db396, c034a04be0 | **0/52 lines, 19 code files absent** | WAVE 3 GATE (W3-C) declared GREEN; JOB W3C-3 PASS | patch applies clean. Owner (compiled-hosts) to confirm it is still wanted. It is also why the VS leg's inferred caps are still hand-stated |
+| 4 | W4-C venue fixes: sister_glojure re-derive, the jank cc route, D/E/E2 fixes, the **JankCpp writable HOME**, check-build-twice made tree-relative, the over_import.jank **em-dash** | claude/bazel-w4c-go-jank @ 4f254cccd0 (ds-lanes; also in -consolidate) | 2caee1d22d, 21476d9450, e34ea028b4, 5339c11556, 4f254cccd0 (+ re-files and REPORTs) | 0/52, 2/45, 0/54, 0/18, 0/1 added lines | rules_vs_w4c_static 92/92; venue W4C-A PASS 8faabaeaae, D PASS 533d4d7c97, E PASS 4e02937e02, E2 PASS at 4f254cccd0 | **1 conflict: lanes/sister-runtimes/cas-standin/manifests/glojure.edn**, a stale W3-D copy. Resolve as integration's body (bb5a2fe8d1) plus W4-C's :w4c-pin block (BRANCH-MAP §115) |
+| 5 | W4-B: drop the stray {:vs/lang true} from five test namespaces; narrowed-runtime receipt | claude/bazel-w4-basilisp-grant @ 5ae0e446e2 (1brc; in -consolidate) | 5ae0e446e2, 21dc3c1f48 | the patch applies clean, so the fix is absent | W4-B lane | clean |
+| 6 | W6-B: toolchain/w6b-parse-bep.vs + JOB W6B-1 | claude/bazel-w6-host-dispatch @ a5b7f23ef3 (compiled-hosts) | a5b7f23ef3 | the tool file is absent | — | clean |
+| 7 | W6-B: **Bazel 8 real-BEP JSON reading** (no "success" key on a failure, the label in id.actionCompleted, File messages, strategyDetails cache hits) + bazel8 fixtures + w6b-bep-notify | claude/bazel-w6b-bep-rehearsal @ a2a9faf28b (ds-lanes; the Coordinator cancelled the lane at 7:15 AM) | 36fa7643b5 | 8/137 and 4/59 lines; fixtures and the tool absent | build_dispatch 122/0 (old code 104/18 on the real fixtures) | **conflicts: src/vs/build_dispatch.vs, test/vs/build_dispatch_test.vs** (w6-prep 92521fffab) + bazel/gen. Not mechanical. Lands only if the Coordinator reopens it; otherwise the real Bazel 8 BEP stays unparsed by integration |
+| 8 | W2-C session follow-on: the live-session hook labels a :built action tier 2 + the tier-contract test; the overhead fix; **core select-keys over any seqable keyseq** (John 10:08 AM ET, 11-29) | claude/bazel-w2-session @ 711234812e (ds-lanes) | c00ef31304, 64eac9dc6a, 52d121f2e4, **6360ca7b32** (records + src/vs/core.vs + test-xfail select_keys_keyseq_test) | absent (0/6 core.vs lines; test absent) | session_hook tier contract; wave2_gate 19/0; select-keys probe {:a 1} | **clean** (merge-tree rc 0). Core records: these take effect only with a pair relink, so they should ride the pending relink |
+
+### LANDING PENDING (owned by a live stream; not dropped)
+- **release/r1-cli, r2-dev-loop, r4-dist, r6-examples**: the R campaign (Coordinator 9:19 AM ET). Each lands through stream 1.
+- **claude/bazel-session-hook-fix** @ (2 commits, 1 code): reassigned to 1brc at 9:10 AM ET.
+- **claude/bazel-invs-engine** (7, 4 code): the in-VS engine (R7 cohost); the stand-in was removed on purpose.
+- **Perf streams** (claude/perf-*, perfc/*, perfb/*, grok/*-z): perf-coordinator work that lands through perf CPs. Per-branch
+  content presence is in the table below. Perf-C may fast-forward integration with par-ordered-steps (Coordinator 11:34).
+  **Watch item:** cohost's finding that 54e4c7dee0 drops normalize-artifact and build_jit.vs + its test applies to
+  **claude/perf-endive-jit** (54e4c7de is on that branch). Integration 0345be93d3 still has src/vs/toolchain/build_jit.vs,
+  test/vs/build_jit_test.vs and normalize-artifact (hosts/jvm endive_jit.clj), so any merge of perf-endive-jit must keep them.
+
+### SUPERSEDED (BRANCH-MAP + content check)
+claude/bazel-w2-engine, claude/bazel-w2-gate (real-fixture keys reworked onto integration as 03e7d13d69 / 4595bf99f2;
+build_engine_real_keys_test.vs never landed, by design) · claude/bazel-w3-engineb-keys · claude/bazel-w3-genfresh · claude/bazel-w3-fixture ·
+bazel-grok/jolt-clj-body-{w4lp,w6,w6-enforcer,w67-preview,w7-preview,w7-preview-r2,w7gate,w7-gate-b,w7-int} (receipt and preview commits
+for trees now on integration; 0 code) · claude/bazel-w7-landing-preview{,2,3,4} · claude/bazel-w7-jvm-runner · claude/bazel-w6-gate ·
+claude/bazel-item14-battery · claude/bazel-main-merge-preview (this report) · claude/bazel-plan-w0a-corrections (plan docs:
+Toby folds them into toby/bazel-plan).
+
+### LEFT OUT EARLIER, STILL NOT LANDED (owner decision)
+- **claude/bazel-w3-sisters** @ 94310010a9 (cohost): the W3-D-5 fetch-by-digest job and receipt, plus the lane gate claim. 0 code
+  files outside docs/lanes. It conflicts in 9 files with integration's newer W3-D shape (bb5a2fe8d1). It is a receipts trail, so
+  probably abandoned; the owner confirms.
+- **bazel-grok/jolt-clj-body-r3-lib / -r3-lib-int / -r5-installer**: R3/R5 release work in progress (1 code commit each), landing pending.
+- **binary-finish** (11, 5 code; last commit 11-27): the binary-native finish. Its push to the public eve repo waits for John's word.
+
+### Integration's own history since Wave 0: files deleted by merges or copies
+`git log --since=2026-11-28 --diff-filter=D -m --first-parent 0345be93d3` (records/ excluded):
+- 9e9c6809c7 and 0ac6ace49c, merges of claude/modest-franklin-h788yi whose merge message does not say so: toolchain/{eve-mint,
+  eve-mint-par, mint-records, pmint.py, pmint2.py, session-start.py, vs-build}, ex/reagami_counter/{check.py, run}, inspect/{check,
+  launch}.py and term/hosts/browser/serve.py. These are the Python and bash tools John ruled out. Each has a .vs replacement on
+  integration (toolchain/{vs-build,mint-records,session-start}.vs, ex/reagami_counter/{check,run}.vs, inspect/{check,launch}.vs,
+  term/hosts/browser/serve.vs). **Intentional.**
+- 0345be93d3 (the message names it): toolchain/invs-wasmtime.vs and test/vs/invs_{compiled,jvm,runner,three_point,wasmtime}_test.vs.
+  **Flag for cohost and 1brc:** invs_jvm_test.vs and invs_wasmtime_test.vs covered the two execution points Wave 7 keeps
+  (wasmtime and JVM), not only the in-VS stand-in. src/vs/toolchain/invs_runner.vs and toolchain/invs-jvm.vs remain on integration
+  with no test. Re-adding stand-in-free versions of those two suites belongs with the landing.
+- 64807d4dbd "D11 (John's Option B ruling)" and 3df02c6487 "records" delete only records/ entries. The ruling and records churn
+  explain them; records 18745 · stale 0 · doubled 0 at the tip.
