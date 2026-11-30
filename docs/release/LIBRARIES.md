@@ -47,8 +47,8 @@ VS_CLJ_ROOTS="$(clojure -Spath)" $VS/bin/vs run src/app/main.vs   # 7. run again
 ```
 
 `vs-lib.vs` runs under `vs run`, which makes the working directory the program's `/`. Run every `vs-lib` verb from
-the library's own directory. The first `vs run` of the tool compiles it, which took 2–4 minutes on a loaded box; after
-that, runs come from the run cache in under a second.
+the library's own directory. The first `vs run` of the tool compiles it: 378 s on the fresh-checkout walkthrough (a loaded box, and that run also
+built `vs-embed` into an empty cache). After that, runs come from the run cache in about a second.
 
 ## What each step does
 
