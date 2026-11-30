@@ -1,176 +1,216 @@
 (ns vs.tool.vs-install
-  "vs-install — build an installer that ships an app precompiled to wasm (Release R5; docs/release/INSTALLERS.md).
-   Run with `vs run` from the app's directory (the working directory is the program's `/`; every path below is
-   relative to it):
+  "vs-install — build an installer that ships an app precompiled (wasm and its universal C) with the universal C
+   launcher (Release R5; docs/release/INSTALLERS.md). Run on the universal launcher with the bridge on and `/`
+   preopened, as `vs build` runs toolchain/vs-build.vs and R4's `vs dist` runs toolchain/dist.vs — the build spawns
+   `vs compile`, `vs-aot --build`, `cp` and `tar` through vs.host's proc family:
 
-     vs run <vs>/toolchain/vs-install.vs build <app.wasm> <out-dir> [<lib.jar> …]
-         stage the installer in <out-dir> (absent or empty): app/app.wasm (and app/app.names when it stands beside
-         the module), app/run.toml (the engine flags every `vs compile` module needs, read by `wasmtime run --config`),
-         app/META-INF/vs/caps.edn (the capabilities the module's imports prove, vs.toolchain.build-proof/prove-module!;
-         an unknown import refuses the build), lib/<jar> for each library jar (its META-INF/vs/caps.edn must be within
-         the app's proven set), and INSTALL.edn (the module's sha256, the engine pin, the run argv, the native cache
-         law). The runtime is copied in by the caller (`cp \"$(command -v wasmtime)\" <out-dir>/runtime/`): a WASI tool
-         reads only below its working directory.
-     vs run <vs>/toolchain/vs-install.vs check <dir>
-         THE SHIP GATE, before the archive is made and after it is unpacked: INSTALL.edn reads; app/app.wasm's sha256 is
-         the recorded one; its proven caps are app/META-INF/vs/caps.edn's; every lib jar's sha256 is the recorded one;
-         runtime/wasmtime is present. Exit 0 PASS · 1 FAIL.
+     <vs>/spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ <vs-install.wasm> \\
+         build <vs> <app.vs> <out-dir> [--lib <lib.jar>]…
+         the app's directory is the working directory (its deps.edn, when present, resolved by `clojure -Spath` into
+         VS_CLJ_ROOTS); <out-dir> absent or empty. Writes <out-dir>/app/<name>.wasm and .names (vs compile), the
+         module's universal C <out-dir>/cache/<key>/c (vs-aot --build: emitted once on this machine, where the JVM
+         toolchain is), the launcher <out-dir>/bin/<name> (vs-aot, its INSTALLED APP mode) and bin/vs-load, the
+         toolchain id's inputs <out-dir>/toolchain/ (vsmod.h, ModC.java, the Endive patch, pins.sha256),
+         app/META-INF/vs/caps.edn (build-proof/prove-module!), lib/<jar>, INSTALL.edn, then <out-dir>.tar.gz.
+         <name> is <out-dir>'s last component.
+     … check <vs> <dir>
+         THE SHIP GATE (after build, and on an unpacked copy): INSTALL.edn reads; the module's sha256 is recorded;
+         its proven caps are caps.edn's; the toolchain inputs give INSTALL.edn's toolchain id (vs-aot --toolchain-id
+         with VS_AOT_DIR=<dir>/toolchain/aot); the key recomputed here from it, the module and its names is the
+         shipped cache/<key>/c; bin/<name> and bin/vs-load are present; every lib jar's sha256 is recorded.
 
-   The native compile is not this tool's: it is the engine's, on the user's machine, at the first run (wasmtime's
-   code cache, keyed by the module bytes, the engine's commit and its configuration). A WASI tool starts no process
-   (the R3 limit), so this tool writes files only. Provenance: the proof is vs.toolchain.build-proof/prove-module!, the
-   jar reader vs.toolchain.build-jar/jar-caps, the digests vs.toolchain.sha256/hex, unchanged; the file helpers are
-   toolchain/vs-lib.vs's. Exit 0 · 1 refused/failed · 2 usage."
+   On the user's machine `<I>/bin/<name> [args]` is the whole run: the first compiles cache/<key>/c with the host's cc
+   (vs-aot tier 2, no JVM) into cache/<key>/<host>.<recipe8>/module.so, every later run execs it (tier 1).
+   Provenance: the steps are vs-aot's (spike/chicory-selfhost/aot/vs-aot.c, its cache law), vs compile, build-proof/
+   prove-module!, build-jar/jar-caps, sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
   {:vs/lang true}
   (:require [clojure.string :as str]
+            [vs.host :as h]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.sha256 :as sha]))
 
-(def ^:private engine {:runtime :wasmtime :version "45.0.1" :binary "runtime/wasmtime"})
+(def ^:private pwd (or (System/getenv "PWD") "/"))
 
-;; the flags the leg's `wasmtime run` gives every compiled program (scripts/vs-wasm-leg THE INVOCATION, aot_compile)
-(def ^:private run-toml
-  (str "# run.toml — the engine flags a `vs compile` module needs (scripts/vs-wasm-leg: -W threads=y -W shared-memory=y\n"
-       "# -W exceptions=y -W max-wasm-stack=67108864). wasmtime's code cache keys on these too: a changed flag is a new\n"
-       "# native compile, never a stale hit.\n"
-       "[wasm]\nthreads = true\nshared-memory = true\nexceptions = true\nmax-wasm-stack = 67108864\n"))
+(defn- abs-path [p] (if (str/starts-with? p "/") p (str pwd "/" p)))
 
-(def ^:private run-argv ["runtime/wasmtime" "run" "--config" "app/run.toml" "app/app.wasm"])
+(defn- parent [p] (let [i (str/last-index-of p "/")] (if (or (nil? i) (= i 0)) "/" (subs p 0 i))))
 
-;; `vs run` preopens the working directory as `/`
-(defn- p [rel] (str "/" rel))
+(defn- base [p] (let [i (str/last-index-of p "/")] (if (nil? i) p (subs p (inc i)))))
 
-(defn- read-bytes [rel] (let [r (wasi/path-read (p rel))] (if (number? r) nil r)))
+(defn- fail! [msg] (throw (ex-info msg {})))
 
-(defn- stat-type [rel] (let [r (wasi/path-filestat (p rel))] (if (number? r) nil (.charCodeAt r 16))))
+(defn- read-bytes [p] (let [r (wasi/path-read p)] (if (number? r) nil r)))
 
-(defn- dir? [rel] (= 3 (stat-type rel)))
+(defn- exists? [p] (not (number? (wasi/path-filestat p))))
 
-(defn- parent [rel]
-  (let [i (loop [i (dec (count rel))] (cond (< i 0) -1 (= (.charCodeAt rel i) 47) i :else (recur (dec i))))]
-    (if (> i 0) (subs rel 0 i) "")))
+(defn- write! [p s]
+  (let [e (wasi/path-write p s 0)] (when-not (= e 0) (fail! (str "cannot write " p " (errno " e ")")))))
 
-(defn- base [rel] (let [i (str/last-index-of rel "/")] (if (nil? i) rel (subs rel (inc i)))))
+(defn- now [] (System/currentTimeMillis))
 
-(defn- mkdirs! [rel]
-  (when (and (> (count rel) 0) (not (dir? rel)))
-    (let [q (parent rel)]
-      (when (> (count q) 0) (mkdirs! q))
-      (wasi/path-create-directory (p rel)))))
+(defn- secs [t0] (let [ms (- (now) t0)] (str (quot ms 1000) "." (let [r (str (rem ms 1000))] (str (subs "000" (count r)) r)) " s")))
 
-(defn- write! [rel s]
-  (mkdirs! (parent rel))
-  (let [e (wasi/path-write (p rel) s 0)]
-    (when-not (= e 0) (throw (ex-info (str "cannot write " rel " (errno " e ")") {:path rel})))))
+(defn- run! [what argv opts]
+  (let [t0 (now)
+        r (h/proc-run argv (merge {:in :null :out :inherit :err :inherit} opts))]
+    (when-not (= 0 (:exit r))
+      (fail! (str what " failed (exit " (:exit r) "): " (str/join " " (take 8 argv)) (when (> (count argv) 8) " …"))))
+    (println (str "vs-install: " what " " (secs t0)))
+    r))
 
-(defn- need [rel what]
-  (let [b (read-bytes rel)]
-    (when (nil? b) (throw (ex-info (str "no " what " (" rel ")") {:path rel})))
-    b))
+(defn- aot-dir [vs] (str vs "/spike/chicory-selfhost/aot"))
 
-(defn- strip-wasm [rel] (if (str/ends-with? rel ".wasm") (subs rel 0 (- (count rel) 5)) rel))
+;; the toolchain id's inputs (vs-aot.c toolchain_id, pin_of, encoding_patch), relative to the spike directory: the
+;; installer keeps the same layout under toolchain/, so VS_AOT_DIR=<I>/toolchain/aot gives the same id
+(def ^:private tc-inputs
+  ["aot/vsmod.h" "emit-c/spike/modc/ModC.java" "endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java"
+   "pins.sha256"])
 
 (defn- edn-set [s] (str "#{" (str/join " " (map pr-str (sort s))) "}"))
 
-(defn- caps-edn [proven]
-  (str ";; META-INF/vs/caps.edn — the capabilities app/app.wasm's imports prove (vs.toolchain.build-proof)\n"
-       "{:caps " (edn-set proven) "}\n"))
+(defn- key-of
+  "vs-aot.c native_object's key: sha256(\"toolchain:<id>\\nmodule:<sha>\\n[names:<sha>\\n]\")"
+  [tid wasm-bytes names-bytes]
+  (sha/hex (str "toolchain:" tid "\nmodule:" (sha/hex wasm-bytes) "\n"
+                (when names-bytes (str "names:" (sha/hex names-bytes) "\n")))))
+
+(defn- toolchain-id [vs aotdir]
+  (str/trim (:out (run! "toolchain id" [(str (aot-dir vs) "/out/vs-aot") "--toolchain-id"]
+                        {:out :capture :env {"VS_AOT_DIR" aotdir}}))))
 
 ;; ── build ────────────────────────────────────────────────────────────────────────────────────────
 
-(defn- build! [wasm out jars]
-  (when (some? (read-bytes (str out "/INSTALL.edn")))
-    (throw (ex-info (str out "/INSTALL.edn already exists — build into an absent or empty directory") {})))
-  (let [bytes (need wasm "app module (vs compile <app.vs> -o <app.wasm> first)")
-        names (read-bytes (str (strip-wasm wasm) ".names"))
-        pr (proof/prove-module! bytes)
-        proven (set (:proven pr))
-        libs (mapv (fn [j]
-                     (let [jb (need j "library jar")
-                           jc (:caps (jar/jar-caps jb))
-                           ;; a jar's caps.edn is {:caps {<leg> #{…}}} (build-jar/caps-manifest): the union of its legs
-                           caps (if (map? jc) (into #{} (mapcat identity (vals jc))) (set jc))
-                           over (remove proven caps)]
-                       (when (seq over)
-                         (throw (ex-info (str j " declares " (str/join ", " (sort over))
-                                              " beyond the app module's proven caps") {:capability (first (sort over))})))
-                       {:jar (str "lib/" (base j)) :sha256 (sha/hex jb) :caps caps :bytes jb}))
-                   jars)
-        digest (sha/hex bytes)]
-    (write! (str out "/app/app.wasm") bytes)
-    (when names (write! (str out "/app/app.names") names))
-    (write! (str out "/app/run.toml") run-toml)
-    (mkdirs! (str out "/runtime"))
-    (write! (str out "/app/META-INF/vs/caps.edn") (caps-edn proven))
-    (doseq [l libs] (write! (str out "/" (:jar l)) (:bytes l)))
-    (write! (str out "/INSTALL.edn")
-            (str ";; INSTALL.edn — the installer's manifest (toolchain/vs-install.vs build; docs/release/INSTALLERS.md)\n"
-                 "{:installer/version 1\n"
-                 " :module \"app/app.wasm\"\n"
-                 " :module-sha256 " (pr-str digest) "\n"
-                 " :module-bytes " (count bytes) "\n"
-                 " :caps " (edn-set proven) "\n"
-                 " :libs [" (str/join "\n        " (map (fn [l] (str "{:jar " (pr-str (:jar l)) " :sha256 " (pr-str (:sha256 l))
-                                                                   " :caps " (edn-set (:caps l)) "}")) libs)) "]\n"
-                 " :engine " (pr-str engine) "\n"
-                 " :run " (pr-str run-argv) "\n"
-                 " :native {:compiled-by :wasmtime-code-cache :when :first-run\n"
-                 "          :cache \"$XDG_CACHE_HOME/wasmtime/modules/wasmtime-<engine commit>/<hash of module bytes + engine config>\"}}\n"))
-    (println (str "vs-install: BUILT " out " · app/app.wasm " (count bytes) " B sha256 " digest
-                  " · caps " (count proven) " · libs " (count libs)))
-    (println (str "next: cp \"$(command -v wasmtime)\" " out "/runtime/wasmtime   (the runtime, wasmtime " (:version engine) ")"))
-    0))
+(defn- build! [vs src out libs]
+  (let [t-all (now)
+        vs (abs-path vs) src (abs-path src) out (abs-path out) libs (mapv abs-path libs)
+        name (base out)
+        aot (aot-dir vs)
+        wasm (str out "/app/" name ".wasm")
+        names (str out "/app/" name ".names")]
+    (when (exists? (str out "/INSTALL.edn")) (fail! (str out "/INSTALL.edn already exists — build into an absent or empty directory")))
+    (when-not (exists? (str aot "/out/vs-aot")) (fail! (str "no launcher " aot "/out/vs-aot — build it: cc -o " aot "/out/build " aot "/build.c && " aot "/out/build")))
+    (run! "mkdir" ["mkdir" "-p" (str out "/app/META-INF/vs") (str out "/bin") (str out "/lib") (str out "/cache")] {})
+    ;; 1. the wasm: vs compile, on the leg (VS_ENGINE=wasmtime), against the deps.edn roots when the app has one
+    (let [roots (when (exists? (str pwd "/deps.edn"))
+                  (str/trim (:out (run! "clojure -Spath" ["clojure" "-Spath"] {:out :capture :cwd pwd}))))]
+      (run! "vs compile" [(str vs "/bin/vs") "compile" src "-o" wasm]
+            {:cwd pwd :env (merge {"VS_ENGINE" "wasmtime"} (when roots {"VS_CLJ_ROOTS" roots}))}))
+    ;; 2. the universal C: vs-aot --build (tier 3 here, once per module and toolchain), then the key's c/ shipped
+    (let [obj (str/trim (:out (run! "vs-aot --build" [(str aot "/out/vs-aot") "--build" wasm] {:out :capture})))
+          keydir (parent (parent obj))
+          key (base keydir)
+          wb (read-bytes wasm)
+          nb (read-bytes names)
+          tid (toolchain-id vs (str aot))
+          _ (when-not (= key (key-of tid wb nb)) (fail! (str "vs-aot's key " key " is not the one recomputed from its law")))
+          _ (run! "mkdir" ["mkdir" "-p" (str out "/cache/" key)] {})
+          _ (run! "copy universal C" ["cp" "-r" (str keydir "/c") (str out "/cache/" key "/c")] {})
+          ;; 3. the launcher and the toolchain id's inputs
+          _ (run! "copy launcher" ["cp" "-p" (str aot "/out/vs-aot") (str out "/bin/" name)] {})
+          _ (run! "copy loader" ["cp" "-p" (str aot "/out/vs-load") (str out "/bin/vs-load")] {})
+          _ (doseq [f tc-inputs]
+              (run! "mkdir" ["mkdir" "-p" (parent (str out "/toolchain/" f))] {})
+              (run! (str "copy " f) ["cp" (str vs "/spike/chicory-selfhost/" f) (str out "/toolchain/" f)] {}))
+          _ (when-not (= tid (toolchain-id vs (str out "/toolchain/aot"))) (fail! "the shipped toolchain inputs give another toolchain id"))
+          ;; 4. caps and libraries
+          pr (proof/prove-module! wb)
+          proven (set (:proven pr))
+          lrows (mapv (fn [j]
+                        (let [jb (or (read-bytes j) (fail! (str "no library jar " j)))
+                              jc (:caps (jar/jar-caps jb))
+                              ;; a jar's caps.edn is {:caps {<leg> #{…}}} (build-jar/caps-manifest): the union of its legs
+                              caps (if (map? jc) (into #{} (mapcat identity (vals jc))) (set jc))
+                              over (remove proven caps)]
+                          (when (seq over) (fail! (str j " declares " (str/join ", " (sort over)) " beyond the app module's proven caps")))
+                          (write! (str out "/lib/" (base j)) jb)
+                          {:jar (str "lib/" (base j)) :sha256 (sha/hex jb) :caps caps}))
+                      libs)]
+      (write! (str out "/app/META-INF/vs/caps.edn")
+              (str ";; META-INF/vs/caps.edn — the capabilities app/" name ".wasm's imports prove (vs.toolchain.build-proof)\n"
+                   "{:caps " (edn-set proven) "}\n"))
+      (write! (str out "/INSTALL.edn")
+              (str ";; INSTALL.edn — the installer's manifest (toolchain/vs-install.vs build; docs/release/INSTALLERS.md)\n"
+                   "{:installer/version 2\n"
+                   " :name " (pr-str name) "\n"
+                   " :run [" (pr-str (str "bin/" name)) "]\n"
+                   " :module " (pr-str (str "app/" name ".wasm")) "\n"
+                   " :module-sha256 " (pr-str (sha/hex wb)) "\n"
+                   " :names-sha256 " (pr-str (when nb (sha/hex nb))) "\n"
+                   " :caps " (edn-set proven) "\n"
+                   " :libs [" (str/join "\n        " (map (fn [l] (str "{:jar " (pr-str (:jar l)) " :sha256 " (pr-str (:sha256 l))
+                                                                     " :caps " (edn-set (:caps l)) "}")) lrows)) "]\n"
+                   " :launcher {:program \"vs-aot\" :source \"spike/chicory-selfhost/aot/vs-aot.c\" :mode :installed-app\n"
+                   "            :loader \"bin/vs-load\" :sources \"toolchain/aot\" :cache \"cache\"}\n"
+                   " :toolchain-id " (pr-str tid) "\n"
+                   " :key " (pr-str key) "\n"
+                   " :native {:shipped \"cache/<key>/c (the universal C)\" :first-run \"tier 2: the host's cc\"\n"
+                   "          :later-runs \"tier 1: cache/<key>/<host>.<recipe8>/module.so\"}}\n"))
+      (run! "tar" ["tar" "-czf" (str out ".tar.gz") "-C" (parent out) name] {})
+      (println (str "vs-install: BUILT " out " · app/" name ".wasm " (count wb) " B sha256 " (sha/hex wb)
+                    " · key " (subs key 0 12) " · caps " (count proven) " · libs " (count lrows) " · " out ".tar.gz · " (secs t-all)))
+      0)))
 
 ;; ── check (the ship gate) ────────────────────────────────────────────────────────────────────────
 
-(defn- check! [dir]
-  (let [m (read-string (need (str dir "/INSTALL.edn") "INSTALL.edn (vs-install build)"))
+(defn- check! [vs dir]
+  (let [vs (abs-path vs) dir (abs-path dir)
+        m (read-string (or (read-bytes (str dir "/INSTALL.edn")) (fail! (str "no " dir "/INSTALL.edn"))))
         wb (read-bytes (str dir "/" (:module m)))
+        nb (read-bytes (str dir "/app/" (:name m) ".names"))
         cb (read-bytes (str dir "/app/META-INF/vs/caps.edn"))
-        problems (vec (concat
-                       (cond (nil? wb) [(str (:module m) " is absent")]
-                             (not= (sha/hex wb) (:module-sha256 m))
-                             [(str (:module m) " sha256 " (sha/hex wb) " is not INSTALL.edn's " (:module-sha256 m))]
-                             :else
-                             (let [proven (set (:proven (proof/prove-module! wb)))]
-                               (concat
-                                (when-not (= proven (set (:caps m))) [(str (:module m) " proves caps other than INSTALL.edn's :caps")])
-                                (cond (nil? cb) ["app/META-INF/vs/caps.edn is absent"]
-                                      (not= proven (set (:caps (read-string cb)))) ["app/META-INF/vs/caps.edn is not the module's proven caps"]
-                                      :else nil))))
-                       (mapcat (fn [l] (let [jb (read-bytes (str dir "/" (:jar l)))]
-                                         (cond (nil? jb) [(str (:jar l) " is absent")]
-                                               (not= (sha/hex jb) (:sha256 l)) [(str (:jar l) " sha256 " (sha/hex jb) " is not INSTALL.edn's")]
-                                               :else nil)))
-                               (:libs m))
-                       (when (nil? (stat-type (str dir "/" (:binary (:engine m)))))
-                         [(str (:binary (:engine m)) " is absent (cp \"$(command -v wasmtime)\" " dir "/runtime/wasmtime)")])
-                       (when (nil? (read-bytes (str dir "/app/run.toml"))) ["app/run.toml is absent"])))]
+        tid (toolchain-id vs (str dir "/toolchain/aot"))
+        problems
+        (vec (concat
+              (cond (nil? wb) [(str (:module m) " is absent")]
+                    (not= (sha/hex wb) (:module-sha256 m)) [(str (:module m) " sha256 is not INSTALL.edn's")]
+                    :else
+                    (let [proven (set (:proven (proof/prove-module! wb)))
+                          k (key-of tid wb nb)]
+                      (concat
+                       (when-not (= proven (set (:caps m))) [(str (:module m) " proves caps other than INSTALL.edn's")])
+                       (when-not (and cb (= proven (set (:caps (read-string cb))))) ["app/META-INF/vs/caps.edn is not the module's proven caps"]
+                         )
+                       (when-not (= k (:key m)) [(str "the key recomputed (" k ") is not INSTALL.edn's " (:key m))])
+                       (when-not (exists? (str dir "/cache/" k "/c/BUILD")) [(str "cache/" k "/c (the universal C) is absent")]))))
+              (when-not (= tid (:toolchain-id m)) [(str "toolchain/ gives id " tid ", not INSTALL.edn's")])
+              (when-not (exists? (str dir "/bin/" (:name m))) [(str "bin/" (:name m) " (the launcher) is absent")])
+              (when-not (exists? (str dir "/bin/vs-load")) ["bin/vs-load is absent"])
+              (mapcat (fn [l] (let [jb (read-bytes (str dir "/" (:jar l)))]
+                                (cond (nil? jb) [(str (:jar l) " is absent")]
+                                      (not= (sha/hex jb) (:sha256 l)) [(str (:jar l) " sha256 is not INSTALL.edn's")]
+                                      :else nil)))
+                      (:libs m))))]
     (if (empty? problems)
-      (do (println (str "vs-install: CHECK PASS " dir " · " (:module m) " sha256 " (:module-sha256 m) " · caps "
-                        (count (:caps m)) " · libs " (count (:libs m)) " · runtime present"))
-          (println (str "run: " dir "/" (str/join " " (map (fn [w] (if (str/includes? w "/") (str dir "/" w) w)) (:run m))) "   (the first run compiles native, then it is cached)"))
+      (do (println (str "vs-install: CHECK PASS " dir " · " (:module m) " sha256 " (:module-sha256 m) " · key "
+                        (subs (:key m) 0 12) " recomputed · toolchain id " (subs tid 0 12) " · caps " (count (:caps m))
+                        " · libs " (count (:libs m)) " · launcher present"))
+          (println (str "run: " dir "/bin/" (:name m) "   (the first run compiles the universal C natively, then it is cached)"))
           0)
       (do (doseq [x problems] (println (str "vs-install: CHECK FAIL " x))) 1))))
 
 ;; ── main ─────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- usage []
-  (println "usage: vs run <vs>/toolchain/vs-install.vs build <app.wasm> <out-dir> [<lib.jar> …] | check <dir>   (from the app's directory)")
+  (println "usage: vs-aot --host --inherit-env --dir /::/ <vs-install.wasm> build <vs> <app.vs> <out-dir> [--lib <jar>]… | check <vs> <dir>")
   2)
+
+(defn- lib-args [xs]
+  (loop [xs xs acc []]
+    (cond (empty? xs) acc
+          (and (= (first xs) "--lib") (second xs)) (recur (drop 2 xs) (conj acc (second xs)))
+          :else nil)))
 
 (defn- run [a]
   (cond
-    (and (>= (count a) 3) (= (get a 0) "build")) (build! (get a 1) (get a 2) (vec (drop 3 a)))
-    (and (= (count a) 2) (= (get a 0) "check")) (check! (get a 1))
+    (and (>= (count a) 4) (= (get a 0) "build") (some? (lib-args (drop 4 a))))
+    (build! (get a 1) (get a 2) (get a 3) (lib-args (drop 4 a)))
+    (and (= (count a) 3) (= (get a 0) "check")) (check! (get a 1) (get a 2))
     :else (usage)))
 
 (System/exit
  (try
    (run (vec *command-line-args*))
    (catch Exception e
-     (let [d (ex-data e)]
-       (println (str "vs-install: REFUSED " (ex-message e)
-                     (when (:capability d) (str " [capability " (:capability d) "]")))))
+     (println (str "vs-install: REFUSED " (ex-message e)))
      1)))
