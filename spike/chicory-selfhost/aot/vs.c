@@ -13,7 +13,7 @@
  * the file system at `/`, runs other programs through the bridge's proc family (aot/vs-bridge.h), and its exit code
  * is this command's.
  *
- * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/ holds the
+ * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/<tree key>/ holds the
  * current one (front.wasm, its front.names) and its manifest (front.sources: `<sha256> <path>` for every source its
  * compile composed — `vs compile <entry> --print-sources`, the front's own answer). A launch hashes those files; all
  * equal, the cached front runs. Any differing (or no cached front), the front is rebuilt by the cached front — or, the
@@ -119,15 +119,20 @@ static int run_front(const char *front, char *const args[], const char *out, con
   return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
 }
 
-/* is the manifest's every file present with its recorded sha256? (no manifest: no) */
+/* is the manifest's every file present with its recorded sha256? (no manifest: no) A manifest naming a source
+ * outside THIS tree is not current: it is another tree's front. MEASURED before (2026-11-30 11:07 AM ET, worktree w-r2 and the clone repo on one box, one ~/.cache/vs/aot): the cache's front.sources
+ * listed /workspace/1brc-z/repo/src/vs/…, every hash held, and w-r2's `vs` ran repo's front — an edit to w-r2's
+ * src/vs/main/fs.vs never rebuilt it, and `vs compile` answered with the other tree's code. */
 static int manifest_current(const char *manifest) {
   FILE *f = fopen(manifest, "r");
   char line[PATH_MAX + 80], hex[65];
   int n = 0, ok = 1;
+  size_t rl = strlen(ROOT);
   if (!f) return 0;
   while (ok && fgets(line, sizeof line, f)) {
     line[strcspn(line, "\n")] = 0;
     if (strlen(line) < 66 || line[64] != ' ') { ok = 0; break; }
+    if (strncmp(line + 65, ROOT, rl) || line[65 + rl] != '/') { ok = 0; break; }
     if (!sha_file(line + 65, hex) || strncmp(hex, line, 64)) ok = 0;
     n++;
   }
@@ -226,8 +231,16 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
     if (rc != 0) { fprintf(stderr, "vs: the front's sources: exit %d (log %s)\n", rc, log); return 0; }
   }
   {
+    /* the compile's scratch in the build directory, beside its output: the builder (the seed, a cached front) may
+     * publish its module with one rename, which fails across file systems. MEASURED before (2026-11-30 11:13 AM ET,
+     * TMPDIR=/workspace/…, the cache in ~/.cache, two mounts): the seed's `compile … -o <build>/front.wasm` ended
+     * `compile: cannot write …/front.wasm` after 4.5 min and the front was not rebuilt (exit 75) */
+    const char *t0 = getenv("TMPDIR");
+    char *saved = t0 ? strdup(t0) : 0;
+    setenv("TMPDIR", tmp, 1);
     char *a[] = {"compile", (char *) entry, "-o", wasm, 0};
     int rc = run_front(builder, a, log, log);
+    if (saved) { setenv("TMPDIR", saved, 1); free(saved); } else unsetenv("TMPDIR");
     if (rc != 0 || !exists(wasm)) { fprintf(stderr, "vs: the front's compile: exit %d (log %s)\n", rc, log); return 0; }
   }
   if (!manifest_write(list, man)) { fprintf(stderr, "vs: the front's manifest (log %s)\n", log); return 0; }
@@ -258,7 +271,12 @@ int main(int argc, char **argv) {
   snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", CWD);
   if (!front || !*front) {
     cache_root(cache, sizeof cache);
-    snprintf(dir, sizeof dir, "%s/front", cache);
+    /* one front a tree: <cache>/front/<fnv-1a 64 of the tree's path>. Two trees sharing one <cache>/front would each
+     * rebuild it whenever the other last did (~10-16 min a rebuild at load), or — before the manifest's tree check —
+     * one would run the other's front */
+    unsigned long long h = 1469598103934665603ULL;
+    for (const char *c = ROOT; *c; c++) { h ^= (unsigned char) *c; h *= 1099511628211ULL; }
+    snprintf(dir, sizeof dir, "%s/front/%016llx", cache, h);
     snprintf(cur, sizeof cur, "%s/front.wasm", dir);
     snprintf(man, sizeof man, "%s/front.sources", dir);
     snprintf(lock, sizeof lock, "%s/lock", dir);
