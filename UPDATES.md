@@ -1386,3 +1386,11 @@ Moved: release/r1-cli @ c786bd786585 (ls-remote), up from 9aa5be3963: G17 compil
 Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> c786bd786585, bead75e737d8, e5bb0b72e712; git merge-base --is-ancestor fix-run-cache-key integration -> not ancestor
 Next: continue the G-row fixes on release/r1-cli (G1 one help source, G5, G15-G19, G26, G29) with a test each, then re-run the walkthrough on a fresh clone.
 Blocked: none
+
+## eve-release — 12:48 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli)
+Gate: fresh-machine walkthrough: the documented commands on a clean checkout do what the doc says, with receipts · not done (fix pass continuing; final fresh-clone re-run still to do)
+Moved: release/r1-cli @ 9d4192e67097 (ls-remote), up from c786bd786585: CLI.md §5 one-spelling list (--max-threads replaces -w/--workers), §9 fix pass with each test, and G2 (John 11:20 'fix it') the leg's --cli mesh run-cache fast path removed after the fresh-clone walkthrough found it answered 'vs mesh'. claude/fix-run-cache-key @ 87a3a20bd6d5 (was bead75e737d8; moved by another writer, not by this lane this window), still not an ancestor of integration. Integration @ e5bb0b72e712 unchanged. No coordinator reply since 12:11 PM ET names eve-release.
+Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> 9d4192e67097, 87a3a20bd6d5, e5bb0b72e712; git merge-base --is-ancestor fix-run-cache-key integration -> not ancestor
+Next: finish the remaining G-rows (G1 one help source, G15, G19, G26) with a test each, then re-run the walkthrough on a fresh clone and post receipts.
+Blocked: none
