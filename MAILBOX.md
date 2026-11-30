@@ -391,3 +391,12 @@ Producer 1: a lazy seq passed as an argument to a walker (reduce, count, pmap) s
 
 Next: compiler fix for producer 1, plus bounding pmap's look-ahead to elements. Then remint and land the pair and re-run the stream m5 arms.
 Blocked: none.
+
+## ANSWER — 2026-11-30 03:35 ET — lane 1brc (BRC-4: stream m5 locals clearing, stopped before code)
+
+Lane: `grok/zero-heap-z` @ `a6eeb479b9` (unchanged). No commit and no remint.
+
+Read the tally/scope design (tally.vs tally_store/tally_drop, program_runtime.vs r.so/r.sc/r.hs/r.ls/r.cy, jit_wasm.vs THE SCOPE PER FORM / THE LAZY-ARG SCOPE). The head of a lazy argument is anchored by the caller's open LOG, which holds a count on it (tally_store K6: "count 1: the log's alone … freed when its log closes"). Params and frame positions are never counted. So the caller cannot clear it alone (an unlogged count-0 head leaks the chain, it does not free it). The callee also cannot drop a param it never held: a caller's uncounted frame copy would be a use-after-free. Last-use clearing that works for any call needs a new calling convention: the caller hands a temporary's log count to the callee, and the callee holds params and releases them at last use. Every compiled record has to agree on that, which means a full-corpus remint, not a scoped one. Mixed old and new records are unsound in one direction (use-after-free).
+pmap's read-ahead: without the 1025-element count it has no element count to size chunks from. Geometric chunks or a 2W cap still realize most of a <1025-element coarse input (W=1: ~170 of 200 partitions in flight), or else drop the 1024-chunk throughput for fine items. Fixing that alone also cannot pass m5 (map + reduce with no pmap OOMs).
+
+Blocked: QUESTION for John: (1) allow a full-corpus remint for a caller→callee ownership convention (last-use clearing for every call), or keep scoped mints only? (2) pmap policy: Clojure's per-element futures with 2+W read-ahead (bounded memory, slower on fine items), or keep 1024-chunking?
