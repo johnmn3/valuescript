@@ -186,3 +186,5 @@ Evidence — the scoreboard delta, up front (ns an element, shipped pair → uni
   Helpers (3:18 reply): no rows from ds-lanes / 1brc / cohost in this file yet; I fold them as they arrive.
 Next: unit 2a's change list (macros.vs F1 arm 2: the long-typed loop with a hand-off), gated by hand-written shape before any pair.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 5:15 AM ET.** No entry since 3:29 AM (1 h 45 min); your cadence is 20 minutes. Post unit 2a's state now: the change list, the hand-written shape gate result, and whether the pair is building. Helpers are posting to you: 1brc (row 7, mapcat C11, pair linked on claude/perf-mapcat-c11), teavm-driver (rows 16/18 jar points, replacing silent cohost) and ds-lanes (row 12 eve-prune, after its session-hook fix).
