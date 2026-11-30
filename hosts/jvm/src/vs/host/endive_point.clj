@@ -21,7 +21,7 @@
   (:import [java.io ByteArrayOutputStream]
            [run.endive.compiler Cache MachineFactoryCompiler]
            [run.endive.runtime HostFunction ImportValues Instance]
-           [run.endive.wasi WasiOptions WasiPreview1]
+           [run.endive.wasi WasiExitException WasiOptions WasiPreview1]
            [run.endive.wasm Parser WasmModule]))
 
 (set! *warn-on-reflection* true)
@@ -90,14 +90,16 @@
         iv (-> (ImportValues/builder) (.withFunctions host-fns) (.build))
         inst (-> (Instance/builder module) (.withImportValues iv)
                  (.withMachineFactory ^java.util.function.Function factory) (.withStart false) (.build))]
-    (when-let [f (.export ^Instance inst "_start")] (.apply f (long-array 0)))
-    (let [stdout (.toString out "UTF-8")
+    ;; a compiled VS leg ends in proc_exit: endive raises it as WasiExitException(code) — the guest's exit, not a failure
+    (let [exit (try (when-let [f (.export ^Instance inst "_start")] (.apply f (long-array 0))) 0
+                    (catch WasiExitException e (.exitCode e)))
+          stdout (.toString out "UTF-8")
           ^bytes art (:artifact @state)]
       {:label (:label l) :leg (:leg l) :key k :module-digest md :grant grant
        :bound (vec (sort (map (fn [^HostFunction h] (str (.module h) "/" (.name h))) host-fns)))
        :cache (:cache @state) :artifact-size (when art (alength art))
        :machine (.getName (class (.getMachine ^Instance inst)))
-       :stdout stdout :stderr (.toString err "UTF-8")})))
+       :stdout stdout :stderr (.toString err "UTF-8") :exit exit})))
 
 (defn- usage []
   (binding [*out* *err*]
@@ -122,7 +124,7 @@
                    (print (:stdout r)) (flush)
                    (when (:receipt opts) (spit (:receipt opts) (str (pr-str r) "\n")))
                    (binding [*out* *err*] (println (str "endive-point: " (name (:cache r)) " " (:key r))))
-                   0)
+                   (:exit r))
                  (catch clojure.lang.ExceptionInfo e
                    (let [d (ex-data e)]
                      (binding [*out* *err*]
