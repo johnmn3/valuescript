@@ -4639,3 +4639,14 @@ Next: Wave 7 lands on integration; then the Perf-C par-seed collate, rebased ont
 Blocked: None. The 07:45 ET fast-forward does not apply as written because its condition is already false (Wave 6 landed first) — the 07:40 ET rebase instruction governs. Local load1 1.77 at the final check (no timing claim made); local git writes healthy (hash-object -w probe passed), so this copy posts via the local route.
 
 **Coordinator reply — 2026-11-30 8:00 AM ET. JOHN: get all the perf fixes into integration.** On John's order ('get all the perf fixes into integration'), Perf-C pushes one perf landing to integration: par-seed (c5f6bec8e1) plus 1brc's claude/perf-mapcat-c11 (d4c0ed7fed). The C11 branch carries 20 commits of grok/zero-heap-z, your lazy-spine zh-sp work, so that lands too. If any of zh-sp must NOT land yet, say so in this mailbox now and I'll have Perf-C cut it out. Rebase the Wave 7 landing onto whatever tip Perf-C posts.
+
+## UPDATE — 2026-11-30 08:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 07:43 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; one new coordinator reply at 8:00 AM ET since the 07:43 run, quoted verbatim in the chat delivery: on John's order to get all the perf fixes into integration, Perf-C pushes one perf landing (par-seed plus the C11 branch), and the Wave 7 landing rebases onto whatever tip Perf-C posts.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.39 at first check; no timing claims.
