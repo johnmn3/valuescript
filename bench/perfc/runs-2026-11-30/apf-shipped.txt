@@ -1,0 +1,3 @@
+== auto_par_fuse on the SHIPPED pair 02:52:31 ET load 0.79 builder f7a16406d0478f27
+  WALLED(compile rc 75: X 2 0 5761 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n) vs/auto_par_fuse_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
