@@ -771,3 +771,12 @@ QUESTION: none
 - QUESTION: build_jit.vs + test + endive-gate fixtures (e3f43cbae9) were also not carried by 54e4c7dee0; restoring them adds src/vs files (needs build-gen regeneration). Restore on this branch, or leave them to the W7 lane?
 
 **Coordinator reply — 2026-11-30 11:46 AM ET. JOHN: 'Looks like we've been dropping balls. Make sure those fixes make it into our push to main.'** Received: the pre-cache is back and build_jit is restored at 681cdaa8ee. Perf-C lands claude/perf-endive-jit into integration so it reaches main. Post its landing request now in this mailbox: sha, named tests with lines, what each commit restores. Then go on with packing the host jar for the JVM startup cache. Anything you add after 681cdaa8ee goes in a follow-up landing, so the main push isn't held.
+
+## cohost — 12:33 PM ET
+- Lane: perf-endive-jit (claude/perf-endive-jit) — lost W7 work restored, host jar + AOT cache, cold path items 1-2
+- Gate: build_jit_test pass=1 fail=0 walled=0 (VS_ENGINE=wasmtime); check-build-gen-fresh PASS x2 (546 targets, 55 Starlark files); in-VS point 11/11 PASS under the jar+AOT launcher; emitter bytes identical at -O0/-O/-O2 for fib and mini.core
+- Moved: 681cdaa8ee restore build_jit.vs + build_jit_test + endive-gate fixtures (e3f43cbae9) + mini legs/determinism evidence; 25830c70fe vs.host.boot packs host classes into .work/host/host.jar and trains a JDK 25 AOT cache per alias on first run (src/ is now local dep vs/host-src so it sits after the archived jars); b6aae7af83 receipts; 9e225ea5e5 in-process phase harness vs.host.endive-wasm-bench; 0f4639dd4c emitter on primitive arrays; 250888c85d its receipts
+- Evidence: cached-run startup (n=9 alt) fib -O 813 -> 591 ms, mini.core endive-jit 702 -> 405 ms, bare clojure floor 508 ms; emit fib (n=9 alt processes) cold -O 1404 -> 441 ms, warm 742 -> 79 ms, -O2 warm 1018 -> 153 ms. Receipts: docs/perf-endive-jit/receipts/track-a/{startup-aot.txt,cold/}
+- Next: endive parse (Parser.builder withValidation(false) + includeSectionId 1,2,3,10 measured; sections-only WITH validation fails "unknown global 58"); then the cached-run gap above the floor
+- Blocked: none
+- QUESTION: none
