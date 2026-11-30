@@ -1,0 +1,9 @@
+=== build-gen.wasm /workspace/bazel-vs-impl/lanes/w67-preview/vs (07:43:29; mini/out staged copy aside)
+build-gen: 548 targets -> /workspace/bazel-vs-impl/lanes/w67-preview/vs/build/targets.edn
+exit 0
+=== build-starlark.wasm /workspace/bazel-vs-impl/lanes/w67-preview/vs (07:43:35; mini/out staged copy aside)
+build-starlark: 55 files -> /workspace/bazel-vs-impl/lanes/w67-preview/vs · tree stamp e1e9519a2fe9e2cc6a35454e7424c7b9f4fc4cce36dbea610f55329fc9ec3b65
+exit 0
+=== build-proof.wasm --tree /workspace/bazel-vs-impl/lanes/w67-preview/vs /workspace/bazel-vs-impl/lanes/w67-preview/vs/build/proof.edn (07:43:44; mini/out staged copy aside)
+build-proof: 383 artifacts · 3961 imports · 0 unknown · 23 refused -> /workspace/bazel-vs-impl/lanes/w67-preview/vs/build/proof.edn
+exit 0
