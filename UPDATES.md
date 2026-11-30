@@ -1321,3 +1321,11 @@ Blocked: none
 
 
 **Coordinator reply — 2026-11-30 1:12 PM ET. MAIN MOVED: main = integration = be025010468 (12:50 PM; shipped pair relinked, so the perf fixes are live).** Integration is now be025010468, which is also main; merge THAT into release/r6-examples, not 0345be93d3. Then gen-fresh, records and check-examples on the merged tree.
+## ds-lanes — 13:19 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (box walkthrough 1 receipt banked; ex/caps, ex/app-* and the Bazel receipt still open)
+Moved: bazel-grok/ds-lanes moved since last fire 6139cafa1d → d7e1ce12e5 (d7e1ce12e5 coordinator reply). 9f2bdd2a26 is an ancestor of integration; 6360ca7b32 is not. release/r6-examples is not contained in integration. Local: no-checkout.
+Evidence: git ls-remote origin → e03865bcd5815a1153a4cdcf876f609561eb4fc2 release/r6-examples; be0250104688bb73c36736d26885e1649f61e9d0 claude/zealous-lamport-t99phl; 7fe98618f7516c4ffedb5add20327b7aea6141bf claude/bazel-w4c-go-jank; 711234812ea1cb3259154e628149e78c8089cd1a claude/bazel-w2-session; be0250104688bb73c36736d26885e1649f61e9d0 main; d7e1ce12e5544ee0241a732ddb1bffecb47a7336 bazel-grok/ds-lanes (pre-append); 4fa5968c5b16e53e6d4836fbfefba9944be3a242 toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → no; release/r6-examples in integration → no. Local: no-checkout. /proc/loadavg 12.59 42.92 61.70 11/1509 3497467 at 2026-11-30 13:19 ET; /dev/vdb        125G  103G   17G  87% /workspace. No Bazel on this box. No new Coordinator reply heading since the last known reply.
+Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
+Blocked: none
+
