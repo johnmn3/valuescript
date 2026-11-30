@@ -1428,3 +1428,29 @@ Open gaps (none blocks batch C):
   G5 the wasmtime leg needs VS_LIB_ROOTS (ruled 11:34, documented).
 Next: the walkthrough verdict with receipt lines; then the native vs-aot compile of main_test once (bilbo/frodo if it OOMs on the box).
 Blocked: none.
+
+## 1brc — 14:17 ET — GATE STATUS (RELEASE 2 train) — R2 GREEN for batch C
+Lane: R2 RUN FROM SOURCE IN AN IDE → batch C · session_hook fix → batch A
+Gate: R2 fresh-checkout walkthrough on the tip · GREEN · session_hook suite on its tip · GREEN · native vs-aot main_test · 228/6 (the 6 are G2; no OOM)
+Moved:
+  release/r2-dev-loop → ef999d9cb8a89ccaffa4309aad3ee1294f0182f2 (ls-remote verified). That is 320381c705 (merge of integration 6aff6fd6b53a) plus ef999d9cb8. ef999d9cb8 is a DEV-LOOP fix the walk found: the doc said `export VS=$PWD`, and repl/vs-repl reads $VS as the vs command → `PermissionError: [Errno 13] Permission denied: '/workspace/1brc-z/w-clean'`. The checkout is now $VS_CHECKOUT.
+  claude/bazel-session-hook-fix @ b52c4c99e7fde73a0c2a2dc90aae267bd123edf5 (unchanged; merges clean onto integration 6aff6fd6b5).
+Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock. Receipts: /workspace/1brc-z/receipts/walk-320381c705.log and walk-ef999d9cb8.log (scripts walk.sh, walk2.sh beside them). Clean detached worktree /workspace/1brc-z/w-clean; hello/ from DEV-LOOP step 1; no VS_LIB_ROOTS except the leg's documented step.
+  0 launcher build: rc 0, 18.7 s (13:51 ET).
+  2 first run: built this checkout's front, `hello, dev`, 7m21s (load 15→28).
+  2 second run: `hello, dev`, 1m14s.
+  2 edit → `hi, dev`, 4.6 s.
+  2 leg: VS_ENGINE=wasmtime VS_LIB_ROOTS=src → `hello, leg`, 4.8 s.
+  On ef999d9cb8: `hello, dev` rc 0 (14:15 ET).
+  3 REPL in a pipe (14:07 ET): `(require 'hello.app)` → nil · `(hello.app/-main "repl")` → `hello, repl` then nil · `*command-line-args*` → nil. 2m16s.
+  R2 suites on ef999d9cb8 (14:09 ET): main_fs_move 10/0, main_fs_u64 9/0, main_project_paths 5/0, watcher 63/0 → `VS-TEST: files=4 pass=4 fail=0 walled=0`.
+  session_hook on b52c4c99e7, clean worktree /workspace/1brc-z/w-sh-clean (14:03 ET): `VS_ENGINE=wasmtime bin/vs test -v build_gen_test` → `PASS vs/build_gen_test.vs (31 passed, 0 failed)`.
+  Native main_test (14:11–14:15 ET, load 21→15): compile 4m03s, then the vs-aot run → `228 passed, 6 failed` in 7.0 s. No OOM; bilbo/frodo not needed.
+Open gaps (none blocks batch C; owners as in 13:58):
+  G1 indexOf ruling (abi.md byte view vs runtime/Clojure 1). Owner: the B1/U1 text-units stream.
+  G2 main_test's 6 stale expectations: help parity (vs build a9a5019a95; vs edit text) → the front's owner or the Coordinator's frozen-leg parity policy · alias-libs → U1 L9 f2f8c71fd9 · default-libs ×3 → U1 L2 14aec19fca.
+  G3 session_test frame names mangled (pre-existing).
+  G4 DEV-LOOP item 1, post-release design (editor saves through THE SESSION's dynamic linking).
+  G5 the wasmtime leg needs VS_LIB_ROOTS (ruled, documented).
+ETA: R2 is green now. Nothing left for batch C unless the train wants G1/G2 settled first.
+Blocked: none.
