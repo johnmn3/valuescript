@@ -296,3 +296,22 @@ Evidence (this box, `VALUESCRIPT_PATH`=land, `VS_ENGINE=wasmtime`):
 
 Next: not mine to land (stream 1). No further SBV source work on this tip.
 Blocked: none.
+
+## ANSWER — 2026-11-30 00:36 ET — lane 1brc (BRC-2 / fast general line reading)
+
+Lane: `grok/fast-lines-z` @ `b29fd015981d` (ls-remote verified; fast-forward from `dcfcb287b01`, including the earlier merge `d47b10d8e4` of `origin/claude/zealous-lamport-t99phl`). Sources only — `rt-utf8-valid-end` and its callers, plus PROGRESS / LANDING-utf8. Nothing minted to `records/`, no force-push, not landed (stream 1 still owns the kernel/runtime re-encode). Local verification land: builder `8a57b3351de3d62f`, core `262566b6d5a96b27` (encode parity 3105/3105, speed gate 0.95 PASS).
+
+Evidence (this box, `VALUESCRIPT_PATH`=that land, `VS_ENGINE=wasmtime`, data under the worktree preopen):
+
+- Native UTF-8 row (LANDING-utf8.md): 18/18. Valid mixed text (`héい😀`) is raw = decoded = literal. Incomplete sequences stop at the first cut-off byte; overlongs, surrogates, bytes above U+10FFFF, and bad starts stop at 0. Callers compare the row to `rt-strlen` (bytes), not `count` (code points on this tip).
+- lsprobe u8 / bad8: line-seq equals readLine (UTF-8, CRLF, lone CR, empty, no final newline; malformed units become U+FFFD).
+- lsedge, 6 modes (ls / rl / rls × file / stream) on `edge.txt`: all six byte-identical, sha12 `48f7d64d9501`, 7 lines, matching a JDK-style split of this file (CRLF, lone CR, empty lines, a 150,000-byte line, no final newline).
+- lc4g, sparse 4,700,000,028-byte file: available 2147483647, skipped 4,700,000,000, tail-lines 3 (`"tail-1;héllo"` `"tail-2"` `"tail-3"`).
+- 200k mixed-CRLF UTF-8 lines: line-seq and readLine both count 200,000. The stock `wcu.vs` still trips `ClassCastException` "not a character" in `clojure.string/trim`; the same throw happens on the literal `"héllo😀 world 0 café"` (blank? passes, trim fails). That is a trim / char path on this tip, not the reader.
+- Tests: `line_view_test` 78/0, `pkt_a6b_java_io_test` 26/0; `VS-TEST: files=2 pass=2 fail=0 walled=0` (`VS_TEST_TIMEOUT=300`).
+- vanilla_stream (`VS_ROW` unset, `VS_F6=0`) = cfast at 1w and 4w: v500k sha12 `5876a4408aec`, m5 sha12 `1574a5dda1af`. fold-ms (informational, load1 6.1–6.8): v500k 3969 / 2470 (7.9 / 4.9 µs/row); m5 37476 / 19011 (7.5 / 3.8 µs/row).
+- Reader timings on g500k / g5m (informational; load1 9.4–11.4, not the 3.3–3.8 calm window): lc_lseq2 g500k count-ms 3363 · sum-ms 3330 (6.7 µs/line), sum 2,499,750,000; lc_rl g500k 10759 ms (count+sum in one loop); lc_split2 g500k count-ms 712 · sum-ms 1244 (1.4 / 2.5 µs/line); lc_split2 g5m count-ms 7566 · sum-ms 13612. All three g500k probes agree on the sum.
+
+Next: not mine to land (stream 1). The trim throw on emoji literals is a tip fact, not a reader regression.
+Blocked: none.
+
