@@ -44,7 +44,7 @@ Limits: one entry per (tree, cwd, form) — flipping a switch back and forth rec
 
 ## Checks (checks.txt, checks-base.txt, regen.txt)
 
-check-build-gen-fresh PASS (after the regenerate), check-caps-drift GREEN (379 artifacts), check-build-lock GREEN, records stale 0 · doubled 0. eval-parity: see eval-parity-*.txt.
+check-build-gen-fresh PASS (after the regenerate), check-caps-drift GREEN (379 artifacts), check-build-lock GREEN, records stale 0 · doubled 0. Suites: see 07-suites.md (main_test and eval-parity are still owed on a box with the native toolchain).
 
 ## Box note
 
