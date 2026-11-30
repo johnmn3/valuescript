@@ -2,8 +2,8 @@
     "The wasmtime C API (45.0.1) over Java's FFM API (java.lang.foreign, final in JDK 22): the calls the JVM host makes,
    each through one shared downcall handle (call-handle), nothing else. Layouts are the C compiler's (sizeof / offsetof on the release's headers):
    wasmtime_extern_t 32 B with its union at +8 (kind u8 at +0), wasmtime_func_t 16 B, wasmtime_instance_t 16 B,
-   wasm_byte_vec_t {size_t size; char *data} 16 B. The library is VS_WASMTIME_LIB, else the release `fetch` unpacked
-   under vs/.work/jvm-host/."
+   wasm_byte_vec_t {size_t size; char *data} 16 B. The library is found by lib-path (VS_WASMTIME_LIB, WASMTIME_C_API,
+   ~/.cache/vs-hosts, vs/.work/jvm-host); the first run on a machine with none pre-caches the release."
     (:import [java.lang.foreign Arena FunctionDescriptor Linker MemoryLayout MemorySegment SymbolLookup ValueLayout]
              [java.lang.invoke MethodHandle]
              [java.nio.file Path]))
@@ -13,9 +13,61 @@
 (def ^:private ^Arena arena (Arena/global))
 (def ^:private ^Linker linker (Linker/nativeLinker))
 
-(defn- lib-path []
-       (or (System/getenv "VS_WASMTIME_LIB")
-           (str (System/getProperty "user.dir") "/../../.work/jvm-host/wasmtime-v45.0.1-x86_64-linux-c-api/lib/libwasmtime.so")))
+(def ^:private c-api-version "45.0.1")
+(def ^:private c-api-name (str "wasmtime-v" c-api-version "-x86_64-linux-c-api"))
+(def ^:private c-api-sha256 "641417c7b86324e3dd986cebd33da68e88963f2b7707a86551c366f178086d79") ;; term/hosts/c/build's
+(def ^:private c-api-url
+  (str "https://github.com/bytecodealliance/wasmtime/releases/download/v" c-api-version "/" c-api-name ".tar.xz"))
+
+(defn- home [] (or (System/getenv "HOME") (System/getProperty "user.home")))
+
+(defn- file? [^String p] (and p (.isFile (java.io.File. p))))
+
+(defn- hex [^bytes b] (apply str (map #(format "%02x" (bit-and (int %) 0xff)) b)))
+
+(defn- fetch-c-api!
+  "pre-caches the wasmtime C API release once into <dir> (~/.cache/vs-hosts/<release>, the directory term/hosts/c/build
+   fills too): download, check its sha256, unpack beside, rename into place. A concurrent first run that wins the rename
+   is fine: the loser drops its copy."
+  [^String dir]
+  (let [parent (java.io.File. (.getParent (java.io.File. dir)))
+        _ (.mkdirs parent)
+        tmp (.toFile (java.nio.file.Files/createTempDirectory (.toPath parent) ".c-api-fetch"
+                                                               (make-array java.nio.file.attribute.FileAttribute 0)))
+        tarf (java.io.File. tmp "c-api.tar.xz")
+        rm-tree! (fn [^java.io.File f] (doseq [^java.io.File x (reverse (file-seq f))] (.delete x)))]
+    (binding [*out* *err*] (println (str "vs.host.wasmtime: pre-caching the wasmtime " c-api-version " C API into " dir)))
+    (try
+      (let [client (-> (java.net.http.HttpClient/newBuilder)
+                       (.followRedirects java.net.http.HttpClient$Redirect/NORMAL) (.build))
+            resp (.send client (.build (java.net.http.HttpRequest/newBuilder (java.net.URI. c-api-url)))
+                        (java.net.http.HttpResponse$BodyHandlers/ofFile (.toPath tarf)))]
+        (when-not (= 200 (.statusCode resp))
+          (throw (ex-info (str "fetch " c-api-url ": HTTP " (.statusCode resp)) {})))
+        (let [sha (hex (.digest (java.security.MessageDigest/getInstance "SHA-256")
+                                (java.nio.file.Files/readAllBytes (.toPath tarf))))]
+          (when-not (= sha c-api-sha256)
+            (throw (ex-info (str "fetch " c-api-url ": sha256 " sha ", expected " c-api-sha256) {}))))
+        (let [p (-> (ProcessBuilder. ^java.util.List (vector "tar" "-C" (.getPath tmp) "-xf" (.getPath tarf)))
+                    (.inheritIO) (.start))]
+          (when-not (zero? (.waitFor p)) (throw (ex-info "tar -xf of the C API release failed" {}))))
+        (let [from (java.io.File. ^java.io.File tmp ^String c-api-name)]
+          (when-not (or (.renameTo from (java.io.File. dir)) (file? (str dir "/lib/libwasmtime.so")))
+            (throw (ex-info (str "could not move the C API into " dir) {})))))
+      (finally (rm-tree! tmp)))))
+
+(defn- lib-path
+  "libwasmtime.so: VS_WASMTIME_LIB, else $WASMTIME_C_API/lib, else ~/.cache/vs-hosts/<release>/lib (shared with
+   term/hosts/c/build), else the older vs/.work/jvm-host copy; when none is there, the first run pre-caches the release
+   into ~/.cache/vs-hosts (sha256-checked) and uses it from then on."
+  []
+  (let [cache-dir (str (home) "/.cache/vs-hosts/" c-api-name)
+        candidates [(System/getenv "VS_WASMTIME_LIB")
+                    (some-> (System/getenv "WASMTIME_C_API") (str "/lib/libwasmtime.so"))
+                    (str cache-dir "/lib/libwasmtime.so")
+                    (str (System/getProperty "user.dir") "/../../.work/jvm-host/" c-api-name "/lib/libwasmtime.so")]]
+    (or (first (filter file? candidates))
+        (do (fetch-c-api! cache-dir) (str cache-dir "/lib/libwasmtime.so")))))
 
 (def ^:private ^SymbolLookup lookup
      (SymbolLookup/libraryLookup (Path/of ^String (lib-path) (into-array String [])) arena))
