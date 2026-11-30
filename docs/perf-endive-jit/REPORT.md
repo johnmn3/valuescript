@@ -382,3 +382,30 @@ through System.Logger (~20). Training now takes both paths. Classes loaded outsi
 to 97; the 57 FFM LambdaForms left are hidden classes JDK 25 cannot archive. fib hit via the launch file, n=9
 alternating, load ~24: 910 -> 792 ms median (receipts/track-a/hit-jdk-paths.txt). Receipts:
 receipts/track-a/cold/miss-emit-parallel.txt.
+
+## wasmtime compile on a miss: incremental cache, wasmtime's module cache, splitting (2026-11-30 ~2:25 PM ET)
+
+- **Cranelift incremental cache (per function):** in wasmtime 45 it is `Config::enable_incremental_compilation(CacheStore)`,
+  Rust only. The C API has only `wasmtime_config_cache_config_load` (whole-module), and the CLI has no switch for it.
+  Using it needs our own libwasmtime build with a small Rust shim exporting a file-backed CacheStore. That is a QUESTION, not done.
+  The payoff, measured with `vs.host.endive-wasm-split` (receipts/track-a/cold/split-probe.txt):
+  - fib and mini-core emit 9994/9996 bodies, and 9971 are byte-identical at the same index. The toolchain keeps a fixed
+    function index space and stubs unused functions.
+  - A per-function cache would recompile 23-25 bodies (2.5% of the bytes): 236-261 ms vs 593-670 ms whole, at load 26-30.
+    That is about 2.5x on a different program and about 2.7-2.9x on a one-function edit.
+  - Floor: 67-133 ms of per-module cost.
+- **wasmtime's module cache vs ours** (new opt-in `-Dvs.wasmtime.compile=cache=<toml>`; receipts/track-a/cold/wasmtime-cache.txt):
+  - Its key is the emitted bytes, so its hit still reads, parses and emits the leg: 1348 ms median vs our hit 638 ms.
+  - On a miss it only writes a second, 3.3 MB zstd copy (2638 vs 2240 ms, within noise at load 9-21).
+  - It stays off. Ours covers it, with no double work.
+- **Splitting cold bulk out:** static reach (exports, start, direct calls, ref.func, element functions once call_indirect is
+  reached) covers 4083 of 9994 functions but 98.5% of the code bytes. The unreached functions are 4-byte stubs.
+  `:reached-only` compiles in 90-100% of the whole module's time, so a static hot/cold split buys nothing.
+  A dynamic (profiled) split would need:
+  - a prior run's profile;
+  - a cross-module call scheme (cold functions behind patched table slots, plus shared memory, globals, tags and tables
+    imported);
+  - a backend-version bump.
+
+  Its only win is the same case the per-function cache covers better (a changed module with a known hot set), so it was
+  not prototyped.

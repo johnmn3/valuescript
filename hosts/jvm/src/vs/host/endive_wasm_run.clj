@@ -36,7 +36,7 @@
 
 (defn compile-settings
   "wasmtime's compile settings from -Dvs.wasmtime.compile=k=v,… (strategy=cranelift|winch, opt=none|speed|size,
-   regalloc=backtracking|single-pass, parallel=y|n, pooling=y|n, exceptions=y|n; Winch does not take exceptions=y); unset keys keep wasmtime's defaults -> a sorted map"
+   regalloc=backtracking|single-pass, parallel=y|n, pooling=y|n, exceptions=y|n, cache=<wasmtime cache toml>; Winch does not take exceptions=y); unset keys keep wasmtime's defaults -> a sorted map"
   []
   (into (sorted-map)
         (for [kv (.split (System/getProperty "vs.wasmtime.compile" "") ",") :when (seq kv)
@@ -70,6 +70,10 @@
     (when-let [v (pick "opt" {"none" 0 "speed" 1 "size" 2})] (w/wasmtime_config_cranelift_opt_level_set cfg v))
     (when-let [v (pick "regalloc" {"backtracking" 0 "single-pass" 1})] (w/wasmtime_config_cranelift_regalloc_algorithm_set cfg v))
     (when-let [v (pick "parallel" {"y" true "n" false})] (w/wasmtime_config_parallel_compilation_set cfg v))
+    ;; wasmtime's own module cache (keyed by the EMITTED bytes, so it sits after parse and emit): cache=<toml file>
+    (when-let [f (get (compile-settings) "cache")]
+      (let [err (w/wasmtime_config_cache_config_load cfg (w/cstr f))]
+        (when-not (w/null? err) (throw (ex-info (str "wasmtime cache config " f ": " (emsg err nil)) {})))))
     (when (pick "pooling" {"y" true "n" false})
       ;; one instance per run: a pool of one of each
       (let [p (w/wasmtime_pooling_allocation_config_new)]
