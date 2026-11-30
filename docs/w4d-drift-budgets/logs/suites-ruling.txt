@@ -1,0 +1,10 @@
+  PASS    vs/build_drift_test.vs  (68 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+  PASS    vs/build_model_test.vs  (51 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+  PASS    vs/build_proof_test.vs  (24 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+  PASS    vs/build_engine_test.vs  (135 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+  PASS    vs/build/wave2_gate_test.vs  (19 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0

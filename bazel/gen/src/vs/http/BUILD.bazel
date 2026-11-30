@@ -1,0 +1,53 @@
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "vs.http.net",
+    ns = "vs.http.net",
+    srcs = ["//:src/vs/http/net.vs"],
+    deps = [
+        "//bazel/gen/src/vs/base/net:vs.base.net.bytes",
+        "//bazel/gen/src/vs:vs.host",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.http.router",
+    ns = "vs.http.router",
+    srcs = ["//:src/vs/http/router.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.http.url",
+    ns = "vs.http.url",
+    srcs = ["//:src/vs/http/url.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)

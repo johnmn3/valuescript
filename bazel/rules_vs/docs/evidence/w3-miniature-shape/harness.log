@@ -1,0 +1,11 @@
+# 2026-11-29 13:52:32 EST · engine-a = box emulation above (NOT Bazel) · engine-b = ds-lanes 7848c9431a table (sha256 15825d86) · generator-table = W3-B's committed keys.edn @65f0138a, copied verbatim into examples/miniature/bazel/gen/
+15825d868e5aae9b883d79b3a188858082b67005dc8cd9095205d647bfd7fd1b  bazel/rules_vs/docs/evidence/w3/ds-lanes-ENGINE-B-key-table.edn
+$ bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/examples/miniature/build/targets.edn test-fixtures/build/mini bazel/rules_vs/tools/worker.vs engine-a=bazel/rules_vs/docs/evidence/w3-miniature-shape/engine-a-bin engine-b=bazel/rules_vs/docs/evidence/w3/ds-lanes-ENGINE-B-key-table.edn engine-b-own=bazel/rules_vs/docs/evidence/w3/engine-b.edn generator=bazel/rules_vs/docs/evidence/w3/generator.edn generator-table=bazel/rules_vs/examples/miniature/bazel/gen/keys.edn
+key-harness: tool bazel/rules_vs/tools/worker.vs sha256 8f40698b89e56c5ea54311a2149c5ce2a2585177b8513731e6928a0deb323b6a
+key-harness: spec determinism (two insertion orders) equal 3/3
+key-harness: sources spec engine-a engine-b engine-b-own generator generator-table
+  //src/mini:mini.app | 4df24fa7c05c | 4df24fa7c05c | 4df24fa7c05c | 4df24fa7c05c | 4df24fa7c05c | 4df24fa7c05c | equal
+  //src/mini:mini.core | 685f3ee93e39 | 685f3ee93e39 | 685f3ee93e39 | 685f3ee93e39 | 685f3ee93e39 | 685f3ee93e39 | equal
+  //src/mini:mini.unused | afce5592e847 | afce5592e847 | afce5592e847 | afce5592e847 | afce5592e847 | afce5592e847 | equal
+key-harness: targets 3 · present [spec engine-a engine-b engine-b-own generator generator-table] · absent [] · equal 3 · partial 0 · differ 0 · missing 0 · three-way PROVEN
+exit=0

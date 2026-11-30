@@ -1,0 +1,3 @@
+=== check-caps-drift /workspace/bazel-vs-impl/lanes/drift-budgets/battery with .work (gate-battery scratch, gitignored) moved outside the tree (22:36 EST)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/drift-budgets/battery: 362 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (8 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+exit 0

@@ -1,0 +1,3 @@
+teavm-shim: //:mini_java_teavm crossing 24 unattributed 0 inferred 3 findings 0
+DIRECT-EQUAL shim
+DIRECT-EQUAL caps

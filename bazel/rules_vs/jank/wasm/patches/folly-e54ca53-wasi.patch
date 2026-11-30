@@ -1,0 +1,65 @@
+folly e54ca53 (jank f3d82d65's submodule pin) → wasm32-wasip1: = h0rv/jank-wasm d6daae39 folly-wasi.patch
+(SharedMutex, ThreadId, CacheLocality, AtFork). Apply: git -C <jank>/compiler+runtime/third-party/folly apply this file.
+
+diff --git a/folly/SharedMutex.cpp b/folly/SharedMutex.cpp
+index 43b8151..298ced0 100644
+--- a/folly/SharedMutex.cpp
++++ b/folly/SharedMutex.cpp
+@@ -20,7 +20,9 @@
+ 
+ #include <folly/Indestructible.h>
+ #include <folly/lang/Exception.h>
++#if !defined(__wasi__)
+ #include <folly/portability/SysResource.h>
++#endif
+ 
+ namespace folly {
+ // Explicitly instantiate SharedMutex here:
+@@ -55,7 +57,7 @@ uint32_t getMaxDeferredReadersSlow(relaxed_atomic<uint32_t>& cache) {
+ }
+ 
+ long getCurrentThreadInvoluntaryContextSwitchCount() {
+-#ifdef RUSAGE_THREAD
++#if defined(RUSAGE_THREAD) && !defined(__wasi__)
+   struct rusage usage;
+   if (getrusage(RUSAGE_THREAD, &usage)) {
+     return 0;
+diff --git a/folly/concurrency/CacheLocality.cpp b/folly/concurrency/CacheLocality.cpp
+index 30c7205..75bdf18 100644
+--- a/folly/concurrency/CacheLocality.cpp
++++ b/folly/concurrency/CacheLocality.cpp
+@@ -322,7 +322,7 @@ CacheLocality CacheLocality::uniform(size_t numCpus) {
+ ////////////// Getcpu
+ 
+ Getcpu::Func Getcpu::resolveVdsoFunc() {
+-#if !defined(FOLLY_HAVE_LINUX_VDSO) || defined(FOLLY_SANITIZE_MEMORY)
++#if !defined(FOLLY_HAVE_LINUX_VDSO) || defined(FOLLY_SANITIZE_MEMORY) || defined(__wasi__)
+   return nullptr;
+ #else
+   void* h = dlopen("linux-vdso.so.1", RTLD_LAZY | RTLD_LOCAL | RTLD_NOLOAD);
+diff --git a/folly/system/AtFork.cpp b/folly/system/AtFork.cpp
+index 27f37e7..8fcb6c5 100644
+--- a/folly/system/AtFork.cpp
++++ b/folly/system/AtFork.cpp
+@@ -122,7 +122,7 @@ thread_local bool SkipAtForkHandlers::value;
+ void invoke_pthread_atfork(
+     void (*prepare)(), void (*parent)(), void (*child)()) {
+   int ret = 0;
+-#if FOLLY_HAVE_PTHREAD_ATFORK // if no pthread_atfork, probably no fork either
++#if FOLLY_HAVE_PTHREAD_ATFORK && !defined(__wasi__) // if no pthread_atfork, probably no fork either
+   ret = pthread_atfork(prepare, parent, child);
+ #endif
+   if (ret != 0) {
+diff --git a/folly/system/ThreadId.cpp b/folly/system/ThreadId.cpp
+index 2531c38..60a9ce4 100644
+--- a/folly/system/ThreadId.cpp
++++ b/folly/system/ThreadId.cpp
+@@ -51,6 +51,8 @@ uint64_t getOSThreadIDSlow() {
+   return uint64_t(tid);
+ #elif defined(__EMSCRIPTEN__)
+   return 0;
++#elif defined(__wasi__)
++  return getCurrentThreadID();
+ #else
+   return uint64_t(syscall(FOLLY_SYS_gettid));
+ #endif

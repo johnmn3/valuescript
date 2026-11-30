@@ -1,0 +1,18 @@
+== real-lpy-miss
+W6-A dispatched-via-host PASS · log {:label "//:mini_paths", :tier 3, :outcome :built}
+W6-A bep-notifications PASS · [:building]
+W6-A installed PASS · ["/home/john/.cache/bazel/_bazel_john/3f1c/execroot/_main/bazel-out/k8-fastbuild/bin/mini_paths.lpyjar/lpy/mini_paths.lpy.leg"]
+W6-A dependent-reload-pending PASS · reload [:app] policy :wait-crossing
+W6-A GATE PASS
+== bazel8-lpy-miss
+W6-A dispatched-via-host PASS · log {:label "//:mini_paths", :tier 3, :outcome :built}
+W6-A bep-notifications PASS · [:building]
+W6-A installed PASS · ["/ob/execroot/_main/bazel-out/k8-fastbuild/bin/mini_paths.lpyjar/lpy/mini_paths.lpy.leg"]
+W6-A dependent-reload-pending PASS · reload [:app] policy :wait-crossing
+W6-A GATE PASS
+== cache-miss
+W6-A dispatched-via-host PASS · log {:label "//:mini_paths", :tier 3, :outcome :built}
+W6-A bep-notifications PASS · [:building]
+W6-A installed FAIL · ["bazel-out/wasm-fastbuild/bin/mini_java_teavm.teavm/classes.wasm"]
+W6-A dependent-reload-pending PASS · reload [:app] policy :wait-crossing
+W6-A GATE FAIL

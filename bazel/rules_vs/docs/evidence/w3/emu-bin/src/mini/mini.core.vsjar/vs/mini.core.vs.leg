@@ -1,0 +1,1 @@
+{:label "//src/mini:mini.core" :ns mini.core :records [] :srcs [["test-fixtures/build/mini/src/mini/core.cljc" "13b749829f6ddb3b99cd914b595be968a51f317c3741c55e8794fd8673923d6f"]] :unit :ns :unit-digest "448f3ed00c665b1f6b640eefb2c8dd4239444f0defbea0e7fc3e4571dc50935b" :vs/leg-artifact :stub}

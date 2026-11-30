@@ -1,0 +1,26 @@
+# Official 5-name grant, narrowed python.wasm (no environ_*/args_* imports).
+# Box, 2026-11-29 7:32 PM ET, Bazel 8.9.0, wasmtime 45.0.1.
+# LPY_PREFIX is a prefix whose cross-build/wasm32-wasip1/python.wasm is the
+# narrowed blob (sha256 aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf).
+# lpy_action.sh (LPY_GRANT=on, default) writes __lpy_argv / __lpy_environ into
+# a preopen; the 5-name grant is not widened (no cli/environment).
+
+export LPY_PREFIX=/path/to/narrow-prefix
+export LPY_WASM=$LPY_PREFIX/cross-build/wasm32-wasip1/python.wasm
+export LPY_WASM_DIGEST=aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf
+export SOURCE_DATE_EPOCH=0
+export PYTHONHASHSEED=0
+cd bazel/rules_vs/examples/lpy-mini
+bazel --output_user_root=/var/tmp/w4b-bazel-out-narrow build \
+  --action_env=HOME --action_env=PATH \
+  --action_env=LPY_PREFIX --action_env=LPY_WASM --action_env=LPY_WASM_DIGEST \
+  --action_env=SOURCE_DATE_EPOCH=0 --action_env=PYTHONHASHSEED=0 \
+  --strategy=BasilispLibrary=standalone \
+  --output_groups=+lpy_keys,+lpy_units \
+  //:mini_paths
+
+# Result (build 1 compiled the lpy leg; build 2 action-cache hit), unit and pyc
+# digests equal the full-reach rehearsal Bazel pair:
+#   UNIT 0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6
+#   FILE py/mini_paths.py 116a2be9f8e08bf55af032918eacd3b7831ba1be730118eadee9ad8c14292589 658
+#   FILE py/mini_util.py  d39d56502c41f365bb1a958b0664817288f403c8c3fd9b2092c603da9a117993 427

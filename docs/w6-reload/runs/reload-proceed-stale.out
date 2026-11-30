@@ -1,0 +1,177 @@
+ 18:38:58 up 1 day, 17:30,  0 users,  load average: 8.90, 10.63, 11.35
+LL-MACHINE host grok-bot-vm-524857728 · cpus 8 · Intel(R) Xeon(R) Processor · mem 16386416 kB · load 8.90 10.63 11.35 · dev image /workspace/bazel-vs-impl/lanes/w6-reload/work/src/vs/kernel/wasm/valuescript-dev.wasm key f7a16406d0478f27-b5ccd216bf310933
+LL-CMD link-latency --root /workspace/bazel-vs-impl/lanes/w6-reload/work --embed /workspace/bazel-vs-impl/lanes/w6-reload/tools/vs-embed --work /tmp/w6/rw --cwasm /workspace/bazel-vs-impl/lanes/w6-reload/cache/dev.cwasm --n 40 --cases mini,pathlast,reload --reload proceed-stale --tsv /tmp/w6/m-stale.tsv
+LL-SESSION /workspace/bazel-vs-impl/lanes/w6-reload/tools/vs-embed --exec-load abi --cwasm /workspace/bazel-vs-impl/lanes/w6-reload/cache/dev.cwasm --dir /tmp/w6/rw/ses::/ /workspace/bazel-vs-impl/lanes/w6-reload/work/src/vs/kernel/wasm/valuescript-dev.wasm session exec lazy session.vs
+LL-WARM mini total 130.1 compile 95.0 load 10.4 answer :mini.core/w want :mini.core/w OK
+LL-EDIT mini 1 total 107.0 answered 106.9 compiled-row 94.2 compile 92.9 load 3.5 answer :mini.core/e1 want :mini.core/e1 OK
+LL-EDIT mini 2 total 111.6 answered 111.5 compiled-row 94.2 compile 92.6 load 5.1 answer :mini.core/e2 want :mini.core/e2 OK
+LL-EDIT mini 3 total 107.8 answered 107.7 compiled-row 94.3 compile 92.8 load 4.7 answer :mini.core/e3 want :mini.core/e3 OK
+LL-EDIT mini 4 total 107.6 answered 107.5 compiled-row 94.7 compile 93.1 load 3.7 answer :mini.core/e4 want :mini.core/e4 OK
+LL-EDIT mini 5 total 106.2 answered 106.0 compiled-row 93.7 compile 92.1 load 3.5 answer :mini.core/e5 want :mini.core/e5 OK
+LL-EDIT mini 6 total 182.1 answered 182.0 compiled-row 156.2 compile 153.4 load 8.6 answer :mini.core/e6 want :mini.core/e6 OK
+LL-EDIT mini 7 total 108.7 answered 108.6 compiled-row 95.7 compile 94.0 load 3.7 answer :mini.core/e7 want :mini.core/e7 OK
+LL-EDIT mini 8 total 108.7 answered 108.6 compiled-row 96.2 compile 94.8 load 3.5 answer :mini.core/e8 want :mini.core/e8 OK
+LL-EDIT mini 9 total 106.3 answered 106.2 compiled-row 94.6 compile 93.0 load 3.3 answer :mini.core/e9 want :mini.core/e9 OK
+LL-EDIT mini 10 total 107.5 answered 107.4 compiled-row 94.8 compile 93.2 load 4.3 answer :mini.core/e10 want :mini.core/e10 OK
+LL-EDIT mini 11 total 106.3 answered 106.2 compiled-row 94.1 compile 92.8 load 3.4 answer :mini.core/e11 want :mini.core/e11 OK
+LL-EDIT mini 12 total 107.3 answered 107.1 compiled-row 94.8 compile 93.2 load 3.5 answer :mini.core/e12 want :mini.core/e12 OK
+LL-EDIT mini 13 total 110.4 answered 110.2 compiled-row 97.8 compile 96.3 load 3.5 answer :mini.core/e13 want :mini.core/e13 OK
+LL-EDIT mini 14 total 138.2 answered 137.9 compiled-row 108.5 compile 104.9 load 10.7 answer :mini.core/e14 want :mini.core/e14 OK
+LL-EDIT mini 15 total 132.0 answered 131.8 compiled-row 116.2 compile 114.4 load 5.2 answer :mini.core/e15 want :mini.core/e15 OK
+LL-EDIT mini 16 total 107.2 answered 107.0 compiled-row 94.4 compile 92.7 load 4.3 answer :mini.core/e16 want :mini.core/e16 OK
+LL-EDIT mini 17 total 111.0 answered 110.9 compiled-row 97.7 compile 96.7 load 4.1 answer :mini.core/e17 want :mini.core/e17 OK
+LL-EDIT mini 18 total 105.9 answered 105.8 compiled-row 93.8 compile 92.2 load 3.6 answer :mini.core/e18 want :mini.core/e18 OK
+LL-EDIT mini 19 total 106.6 answered 106.5 compiled-row 94.5 compile 92.7 load 3.7 answer :mini.core/e19 want :mini.core/e19 OK
+LL-EDIT mini 20 total 108.6 answered 108.4 compiled-row 95.1 compile 94.0 load 4.4 answer :mini.core/e20 want :mini.core/e20 OK
+LL-EDIT mini 21 total 107.6 answered 107.5 compiled-row 95.1 compile 93.5 load 4.0 answer :mini.core/e21 want :mini.core/e21 OK
+LL-EDIT mini 22 total 110.3 answered 110.2 compiled-row 97.9 compile 96.1 load 3.8 answer :mini.core/e22 want :mini.core/e22 OK
+LL-EDIT mini 23 total 111.9 answered 110.8 compiled-row 95.1 compile 93.6 load 7.6 answer :mini.core/e23 want :mini.core/e23 OK
+LL-EDIT mini 24 total 115.9 answered 115.8 compiled-row 102.0 compile 99.9 load 5.5 answer :mini.core/e24 want :mini.core/e24 OK
+LL-EDIT mini 25 total 109.2 answered 108.3 compiled-row 95.1 compile 93.1 load 4.1 answer :mini.core/e25 want :mini.core/e25 OK
+LL-EDIT mini 26 total 109.3 answered 109.2 compiled-row 95.9 compile 94.8 load 3.9 answer :mini.core/e26 want :mini.core/e26 OK
+LL-EDIT mini 27 total 107.0 answered 106.3 compiled-row 92.0 compile 90.6 load 4.4 answer :mini.core/e27 want :mini.core/e27 OK
+LL-EDIT mini 28 total 114.5 answered 114.4 compiled-row 99.7 compile 95.3 load 8.4 answer :mini.core/e28 want :mini.core/e28 OK
+LL-EDIT mini 29 total 105.9 answered 105.3 compiled-row 92.7 compile 91.1 load 3.7 answer :mini.core/e29 want :mini.core/e29 OK
+LL-EDIT mini 30 total 118.8 answered 118.7 compiled-row 105.4 compile 104.0 load 4.1 answer :mini.core/e30 want :mini.core/e30 OK
+LL-EDIT mini 31 total 110.7 answered 110.6 compiled-row 94.0 compile 92.6 load 4.5 answer :mini.core/e31 want :mini.core/e31 OK
+LL-EDIT mini 32 total 113.0 answered 112.9 compiled-row 99.3 compile 97.6 load 4.3 answer :mini.core/e32 want :mini.core/e32 OK
+LL-EDIT mini 33 total 110.2 answered 109.6 compiled-row 96.3 compile 94.6 load 4.8 answer :mini.core/e33 want :mini.core/e33 OK
+LL-EDIT mini 34 total 106.2 answered 106.1 compiled-row 94.0 compile 92.5 load 3.2 answer :mini.core/e34 want :mini.core/e34 OK
+LL-EDIT mini 35 total 106.4 answered 106.3 compiled-row 93.6 compile 92.2 load 3.9 answer :mini.core/e35 want :mini.core/e35 OK
+LL-EDIT mini 36 total 106.5 answered 106.4 compiled-row 94.8 compile 93.2 load 3.3 answer :mini.core/e36 want :mini.core/e36 OK
+LL-EDIT mini 37 total 105.7 answered 105.6 compiled-row 91.9 compile 90.3 load 3.8 answer :mini.core/e37 want :mini.core/e37 OK
+LL-EDIT mini 38 total 106.3 answered 105.7 compiled-row 92.3 compile 90.8 load 4.9 answer :mini.core/e38 want :mini.core/e38 OK
+LL-EDIT mini 39 total 104.8 answered 104.7 compiled-row 91.7 compile 90.6 load 3.9 answer :mini.core/e39 want :mini.core/e39 OK
+LL-EDIT mini 40 total 105.8 answered 105.7 compiled-row 93.2 compile 91.6 load 3.9 answer :mini.core/e40 want :mini.core/e40 OK
+LL-WARM pathlast total 168.4 compile 113.6 load 4.8 answer false want false OK
+LL-EDIT pathlast 1 total 145.9 answered 145.8 compiled-row 92.7 compile 91.0 load 5.1 answer true want true OK
+LL-EDIT pathlast 2 total 150.6 answered 150.5 compiled-row 94.4 compile 92.6 load 7.0 answer false want false OK
+LL-EDIT pathlast 3 total 145.2 answered 145.1 compiled-row 93.0 compile 91.4 load 4.1 answer true want true OK
+LL-EDIT pathlast 4 total 146.4 answered 146.3 compiled-row 94.2 compile 92.6 load 4.1 answer false want false OK
+LL-EDIT pathlast 5 total 146.4 answered 146.2 compiled-row 93.8 compile 92.2 load 4.7 answer true want true OK
+LL-EDIT pathlast 6 total 146.5 answered 146.4 compiled-row 93.3 compile 91.7 load 4.7 answer false want false OK
+LL-EDIT pathlast 7 total 165.7 answered 165.6 compiled-row 112.7 compile 111.1 load 4.5 answer true want true OK
+LL-EDIT pathlast 8 total 147.3 answered 147.2 compiled-row 93.4 compile 91.8 load 4.8 answer false want false OK
+LL-EDIT pathlast 9 total 147.3 answered 147.2 compiled-row 95.1 compile 93.5 load 4.0 answer true want true OK
+LL-EDIT pathlast 10 total 162.3 answered 162.2 compiled-row 97.4 compile 95.9 load 5.2 answer false want false OK
+LL-EDIT pathlast 11 total 145.7 answered 145.5 compiled-row 92.9 compile 91.3 load 4.2 answer true want true OK
+LL-EDIT pathlast 12 total 145.0 answered 144.9 compiled-row 93.5 compile 91.8 load 3.9 answer false want false OK
+LL-EDIT pathlast 13 total 148.3 answered 148.2 compiled-row 94.0 compile 92.5 load 5.3 answer true want true OK
+LL-EDIT pathlast 14 total 147.8 answered 147.2 compiled-row 93.1 compile 91.6 load 5.6 answer false want false OK
+LL-EDIT pathlast 15 total 148.2 answered 148.1 compiled-row 95.0 compile 93.6 load 4.1 answer true want true OK
+LL-EDIT pathlast 16 total 165.9 answered 165.8 compiled-row 113.0 compile 111.3 load 4.3 answer false want false OK
+LL-EDIT pathlast 17 total 146.0 answered 145.9 compiled-row 93.6 compile 92.3 load 4.2 answer true want true OK
+LL-EDIT pathlast 18 total 146.1 answered 146.0 compiled-row 92.8 compile 91.6 load 4.0 answer false want false OK
+LL-EDIT pathlast 19 total 147.7 answered 147.6 compiled-row 95.0 compile 93.4 load 4.7 answer true want true OK
+LL-EDIT pathlast 20 total 145.8 answered 145.7 compiled-row 93.3 compile 91.9 load 4.1 answer false want false OK
+LL-EDIT pathlast 21 total 147.4 answered 147.3 compiled-row 94.6 compile 93.0 load 4.8 answer true want true OK
+LL-EDIT pathlast 22 total 147.0 answered 146.4 compiled-row 94.1 compile 92.6 load 4.1 answer false want false OK
+LL-EDIT pathlast 23 total 147.2 answered 147.1 compiled-row 93.7 compile 92.3 load 4.8 answer true want true OK
+LL-EDIT pathlast 24 total 145.4 answered 145.3 compiled-row 92.8 compile 91.2 load 4.4 answer false want false OK
+LL-EDIT pathlast 25 total 150.1 answered 150.0 compiled-row 95.0 compile 93.5 load 5.8 answer true want true OK
+LL-EDIT pathlast 26 total 148.3 answered 148.2 compiled-row 93.6 compile 92.1 load 4.8 answer false want false OK
+LL-EDIT pathlast 27 total 146.3 answered 146.2 compiled-row 93.8 compile 92.5 load 3.9 answer true want true OK
+LL-EDIT pathlast 28 total 147.2 answered 146.6 compiled-row 93.5 compile 92.0 load 4.8 answer false want false OK
+LL-EDIT pathlast 29 total 145.8 answered 145.7 compiled-row 93.1 compile 91.3 load 5.1 answer true want true OK
+LL-EDIT pathlast 30 total 149.9 answered 146.6 compiled-row 93.1 compile 91.6 load 5.2 answer false want false OK
+LL-EDIT pathlast 31 total 144.8 answered 144.7 compiled-row 92.7 compile 91.1 load 4.1 answer true want true OK
+LL-EDIT pathlast 32 total 147.7 answered 147.6 compiled-row 93.7 compile 92.5 load 4.9 answer false want false OK
+LL-EDIT pathlast 33 total 146.9 answered 146.8 compiled-row 93.1 compile 91.9 load 5.5 answer true want true OK
+LL-EDIT pathlast 34 total 144.8 answered 144.7 compiled-row 92.8 compile 91.4 load 4.0 answer false want false OK
+LL-EDIT pathlast 35 total 148.5 answered 148.4 compiled-row 94.0 compile 92.8 load 5.5 answer true want true OK
+LL-EDIT pathlast 36 total 150.3 answered 150.1 compiled-row 96.8 compile 95.1 load 4.7 answer false want false OK
+LL-EDIT pathlast 37 total 146.0 answered 145.8 compiled-row 93.6 compile 92.2 load 4.3 answer true want true OK
+LL-EDIT pathlast 38 total 145.0 answered 144.9 compiled-row 92.8 compile 91.2 load 4.6 answer false want false OK
+LL-EDIT pathlast 39 total 148.5 answered 148.4 compiled-row 93.5 compile 91.7 load 6.5 answer true want true OK
+LL-EDIT pathlast 40 total 148.3 answered 148.1 compiled-row 94.5 compile 92.7 load 5.2 answer false want false OK
+LL-RELOAD reload-stale policy :proceed-stale scope :captures (switch source switch) · units rl.other rl.base rl.app · deps {rl.app #{rl.base}}
+LL-WARM reload-stale total 39.0 answer 0 want 0 OK
+LL-EDIT reload-stale 1 total 99.7 answered 99.1 compiled-row 90.9 compile 89.8 load 6.6 answer 0 want 0 OK · pending-reload: rl.app (stale since edit 1, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 1 total 113.1 answered 113.0 compiled-row 103.7 compile 102.7 load 6.8 answer 10 want 10 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 2 total 102.0 answered 101.9 compiled-row 92.5 compile 91.0 load 8.5 answer 10 want 10 OK · pending-reload: rl.app (stale since edit 2, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 2 total 114.8 answered 114.6 compiled-row 103.6 compile 102.1 load 7.9 answer 20 want 20 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 3 total 118.2 answered 118.1 compiled-row 103.1 compile 101.8 load 12.6 answer 20 want 20 OK · pending-reload: rl.app (stale since edit 3, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 3 total 115.0 answered 114.8 compiled-row 105.1 compile 103.5 load 7.0 answer 30 want 30 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 4 total 102.5 answered 102.4 compiled-row 93.5 compile 91.5 load 6.8 answer 30 want 30 OK · pending-reload: rl.app (stale since edit 4, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 4 total 118.1 answered 118.0 compiled-row 105.7 compile 103.9 load 9.1 answer 40 want 40 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 5 total 101.7 answered 101.6 compiled-row 92.0 compile 90.3 load 6.7 answer 40 want 40 OK · pending-reload: rl.app (stale since edit 5, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 5 total 113.2 answered 113.0 compiled-row 103.7 compile 102.5 load 6.4 answer 50 want 50 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 6 total 99.1 answered 99.0 compiled-row 91.5 compile 89.8 load 6.5 answer 50 want 50 OK · pending-reload: rl.app (stale since edit 6, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 6 total 115.4 answered 115.3 compiled-row 106.5 compile 104.9 load 7.1 answer 60 want 60 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 7 total 101.0 answered 100.8 compiled-row 91.0 compile 89.4 load 8.1 answer 60 want 60 OK · pending-reload: rl.app (stale since edit 7, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 7 total 113.7 answered 113.6 compiled-row 103.8 compile 102.4 load 7.8 answer 70 want 70 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 8 total 103.0 answered 102.4 compiled-row 91.7 compile 90.5 load 8.8 answer 70 want 70 OK · pending-reload: rl.app (stale since edit 8, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 8 total 111.6 answered 111.0 compiled-row 102.4 compile 101.0 load 6.8 answer 80 want 80 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 9 total 103.1 answered 103.0 compiled-row 92.6 compile 90.7 load 9.3 answer 80 want 80 OK · pending-reload: rl.app (stale since edit 9, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 9 total 109.8 answered 109.7 compiled-row 103.0 compile 100.5 load 6.2 answer 90 want 90 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 10 total 101.2 answered 101.1 compiled-row 90.5 compile 89.0 load 8.8 answer 90 want 90 OK · pending-reload: rl.app (stale since edit 10, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 10 total 112.2 answered 111.6 compiled-row 102.9 compile 101.3 load 7.3 answer 100 want 100 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 11 total 105.0 answered 104.9 compiled-row 94.9 compile 92.9 load 6.9 answer 100 want 100 OK · pending-reload: rl.app (stale since edit 11, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 11 total 117.5 answered 117.4 compiled-row 104.0 compile 102.5 load 10.4 answer 110 want 110 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 12 total 106.1 answered 105.5 compiled-row 95.6 compile 94.1 load 8.1 answer 110 want 110 OK · pending-reload: rl.app (stale since edit 12, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 12 total 115.1 answered 115.0 compiled-row 104.2 compile 102.7 load 8.1 answer 120 want 120 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 13 total 102.6 answered 102.4 compiled-row 92.5 compile 91.0 load 7.3 answer 120 want 120 OK · pending-reload: rl.app (stale since edit 13, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 13 total 111.6 answered 111.5 compiled-row 103.6 compile 101.7 load 6.5 answer 130 want 130 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 14 total 104.9 answered 104.3 compiled-row 93.0 compile 91.8 load 7.3 answer 130 want 130 OK · pending-reload: rl.app (stale since edit 14, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 14 total 111.7 answered 111.6 compiled-row 103.3 compile 101.8 load 6.9 answer 140 want 140 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 15 total 101.6 answered 101.5 compiled-row 92.3 compile 91.1 load 7.1 answer 140 want 140 OK · pending-reload: rl.app (stale since edit 15, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 15 total 114.7 answered 114.5 compiled-row 103.7 compile 102.1 load 8.2 answer 150 want 150 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 16 total 104.0 answered 103.4 compiled-row 92.6 compile 91.0 load 7.2 answer 150 want 150 OK · pending-reload: rl.app (stale since edit 16, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 16 total 117.4 answered 116.8 compiled-row 105.1 compile 103.8 load 8.2 answer 160 want 160 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 17 total 103.4 answered 103.3 compiled-row 93.4 compile 91.8 load 7.8 answer 160 want 160 OK · pending-reload: rl.app (stale since edit 17, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 17 total 115.0 answered 114.2 compiled-row 103.0 compile 101.4 load 9.2 answer 170 want 170 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 18 total 107.1 answered 106.5 compiled-row 95.5 compile 93.4 load 8.4 answer 170 want 170 OK · pending-reload: rl.app (stale since edit 18, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 18 total 118.7 answered 118.5 compiled-row 108.5 compile 107.6 load 8.0 answer 180 want 180 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 19 total 110.7 answered 110.5 compiled-row 92.6 compile 90.7 load 12.1 answer 180 want 180 OK · pending-reload: rl.app (stale since edit 19, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 19 total 113.6 answered 113.0 compiled-row 105.2 compile 103.8 load 6.3 answer 190 want 190 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 20 total 104.6 answered 104.5 compiled-row 94.1 compile 92.5 load 8.0 answer 190 want 190 OK · pending-reload: rl.app (stale since edit 20, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 20 total 114.7 answered 114.1 compiled-row 104.3 compile 102.4 load 8.3 answer 200 want 200 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 21 total 111.5 answered 110.9 compiled-row 103.5 compile 101.5 load 6.7 answer 200 want 200 OK · pending-reload: rl.app (stale since edit 21, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 21 total 130.4 answered 130.3 compiled-row 120.3 compile 118.9 load 7.9 answer 210 want 210 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 22 total 105.5 answered 105.4 compiled-row 96.4 compile 94.0 load 7.8 answer 210 want 210 OK · pending-reload: rl.app (stale since edit 22, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 22 total 123.3 answered 123.2 compiled-row 104.9 compile 103.7 load 15.1 answer 220 want 220 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 23 total 103.5 answered 103.4 compiled-row 93.8 compile 92.4 load 7.2 answer 220 want 220 OK · pending-reload: rl.app (stale since edit 23, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 23 total 117.0 answered 116.9 compiled-row 107.7 compile 106.1 load 7.8 answer 230 want 230 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 24 total 102.2 answered 101.6 compiled-row 92.8 compile 91.3 load 6.3 answer 230 want 230 OK · pending-reload: rl.app (stale since edit 24, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 24 total 117.6 answered 117.4 compiled-row 104.0 compile 102.7 load 9.0 answer 240 want 240 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 25 total 104.4 answered 100.4 compiled-row 92.3 compile 90.3 load 6.8 answer 240 want 240 OK · pending-reload: rl.app (stale since edit 25, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 25 total 112.2 answered 112.1 compiled-row 102.7 compile 101.1 load 7.6 answer 250 want 250 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 26 total 99.0 answered 98.9 compiled-row 91.3 compile 89.9 load 6.3 answer 250 want 250 OK · pending-reload: rl.app (stale since edit 26, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 26 total 119.2 answered 118.3 compiled-row 106.8 compile 105.1 load 8.7 answer 260 want 260 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 27 total 101.1 answered 101.0 compiled-row 92.8 compile 91.5 load 6.1 answer 260 want 260 OK · pending-reload: rl.app (stale since edit 27, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 27 total 116.6 answered 115.3 compiled-row 105.4 compile 104.3 load 6.8 answer 270 want 270 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 28 total 103.9 answered 103.8 compiled-row 95.6 compile 93.9 load 6.9 answer 270 want 270 OK · pending-reload: rl.app (stale since edit 28, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 28 total 112.9 answered 112.8 compiled-row 105.2 compile 103.5 load 6.5 answer 280 want 280 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 29 total 102.6 answered 102.5 compiled-row 92.1 compile 90.2 load 8.6 answer 280 want 280 OK · pending-reload: rl.app (stale since edit 29, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 29 total 118.1 answered 116.9 compiled-row 106.2 compile 104.8 load 7.1 answer 290 want 290 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 30 total 102.3 answered 101.7 compiled-row 93.5 compile 91.2 load 7.0 answer 290 want 290 OK · pending-reload: rl.app (stale since edit 30, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 30 total 123.6 answered 123.4 compiled-row 112.2 compile 110.6 load 8.9 answer 300 want 300 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 31 total 104.8 answered 104.7 compiled-row 95.9 compile 94.2 load 7.9 answer 300 want 300 OK · pending-reload: rl.app (stale since edit 31, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 31 total 116.3 answered 115.7 compiled-row 105.1 compile 103.9 load 8.8 answer 310 want 310 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 32 total 105.5 answered 105.4 compiled-row 96.9 compile 94.9 load 8.1 answer 310 want 310 OK · pending-reload: rl.app (stale since edit 32, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 32 total 117.2 answered 117.0 compiled-row 109.0 compile 106.3 load 7.9 answer 320 want 320 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 33 total 104.0 answered 103.2 compiled-row 93.2 compile 91.8 load 8.5 answer 320 want 320 OK · pending-reload: rl.app (stale since edit 33, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 33 total 115.7 answered 115.6 compiled-row 107.6 compile 106.2 load 6.1 answer 330 want 330 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 34 total 102.9 answered 102.8 compiled-row 92.7 compile 91.4 load 7.8 answer 330 want 330 OK · pending-reload: rl.app (stale since edit 34, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 34 total 124.0 answered 123.8 compiled-row 113.3 compile 111.9 load 7.8 answer 340 want 340 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 35 total 135.6 answered 133.8 compiled-row 117.2 compile 114.3 load 11.8 answer 340 want 340 OK · pending-reload: rl.app (stale since edit 35, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 35 total 116.7 answered 116.6 compiled-row 107.1 compile 104.5 load 9.4 answer 350 want 350 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 36 total 110.5 answered 110.3 compiled-row 99.6 compile 96.7 load 9.8 answer 350 want 350 OK · pending-reload: rl.app (stale since edit 36, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 36 total 122.4 answered 121.8 compiled-row 109.0 compile 107.5 load 10.0 answer 360 want 360 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 37 total 111.3 answered 110.8 compiled-row 98.0 compile 96.2 load 10.2 answer 360 want 360 OK · pending-reload: rl.app (stale since edit 37, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 37 total 126.1 answered 125.9 compiled-row 114.5 compile 111.6 load 11.4 answer 370 want 370 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 38 total 111.4 answered 111.2 compiled-row 101.3 compile 98.7 load 9.7 answer 370 want 370 OK · pending-reload: rl.app (stale since edit 38, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 38 total 119.6 answered 118.2 compiled-row 107.7 compile 106.5 load 7.9 answer 380 want 380 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 39 total 114.2 answered 113.6 compiled-row 99.1 compile 97.5 load 8.8 answer 380 want 380 OK · pending-reload: rl.app (stale since edit 39, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 39 total 128.3 answered 127.8 compiled-row 112.7 compile 110.6 load 9.6 answer 390 want 390 OK · reloaded rl.app · touched rl.app rl.base
+LL-EDIT reload-stale 40 total 112.8 answered 112.1 compiled-row 97.1 compile 95.8 load 12.2 answer 390 want 390 OK · pending-reload: rl.app (stale since edit 40, after rl.base; policy :proceed-stale)
+LL-EDIT reload-drain 40 total 123.3 answered 123.2 compiled-row 111.9 compile 110.7 load 9.1 answer 400 want 400 OK · reloaded rl.app · touched rl.app rl.base
+LL-STAT mini n 40 total min 104.8 med 107.6 p95 132.0 max 182.1 mean 111.8 · answered min 104.7 med 107.5 p95 131.8 max 182.0 · compile med 93.1 p95 104.9 · load med 3.9 p95 8.4 ms
+LL-STAT pathlast n 40 total min 144.8 med 147.2 p95 162.3 max 165.9 mean 148.4 · answered min 144.7 med 146.6 p95 162.2 max 165.8 · compile med 92.2 p95 95.9 · load med 4.7 p95 5.8 ms
+LL-STAT reload-stale n 40 total min 99.0 med 103.9 p95 114.2 max 135.6 mean 105.8 · answered min 98.9 med 103.3 p95 113.6 max 133.8 · compile med 91.5 p95 101.5 · load med 7.8 p95 12.1 ms
+LL-STAT reload-drain n 40 total min 109.8 med 116.3 p95 126.1 max 130.4 mean 117.2 · answered min 109.7 med 115.6 p95 125.9 max 130.3 · compile med 103.8 p95 111.6 · load med 7.9 p95 10.4 ms
+LL-STAT all n 160 total min 99.0 med 113.2 p95 148.5 max 182.1 mean 120.8 · answered min 98.9 med 113.0 p95 148.4 max 182.0 · compile med 93.2 p95 110.7 · load med 6.3 p95 10.2 ms
+LL-RUN session exit 0 · wall 21227.4 ms (embedder start, image compile or cwasm load, every request)
+LINK-LATENCY: 160/160 right · 0 bad rows · total p95 148.5 ms (gate <= 250) · max 182.1 ms (gate < 1000) -> GREEN
+rc 0
+ 18:39:19 up 1 day, 17:30,  0 users,  load average: 7.95, 10.29, 11.23

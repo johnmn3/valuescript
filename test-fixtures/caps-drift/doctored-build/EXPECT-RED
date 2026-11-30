@@ -1,0 +1,8 @@
+Negative gate (a), W4-D (IMPL-PLAN §4.1): the doctored-module fixture.
+doctored.wasm = toolchain/fixtures/hello.wasm + ONE extra import (wasi:http/outgoing-handler@0.2.0 · handle),
+written by test-fixtures/caps-drift/make-fixtures.vs. Its inferred set is hello's proven set (hand-stated).
+Expected:
+  build-proof --package test-fixtures/caps-drift/doctored-build  -> exit 1,
+    build-proof: FAIL drift: //fx:doctored leg :vs proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set — proven ⊄ inferred
+  check-caps-drift --root test-fixtures/caps-drift/doctored-build -> exit 1, RED naming the same capability and import
+The tree gates skip this dir (it is red on purpose).

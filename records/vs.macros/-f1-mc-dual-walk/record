@@ -1,0 +1,47 @@
+vs-record 1
+name vs.macros/-f1-mc-dual-walk
+source src/vs/macros.vs
+span sha256:b5148b44cf486c26d5e066d9900ca0ebd1c2648cd9416c62ae98a6ce668bea99 1408
+module fn fn.wasm sha256:628f971fb61c05ba8c902eaa821eceb7ec51abffa250b48cbebb5d257709478a 12450 kind=1
+leaf fn 0 "mc"
+leaf fn 1 "__f"
+leaf fn 2 "_"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "mn"
+leaf fn 6 "mi"
+leaf fn 7 "ys"
+leaf fn 8 "ac"
+leaf fn 9 "y"
+leaf fn 10 "let"
+leaf fn 11 "count"
+leaf fn 12 "clojure.core"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "vs.form-runtime/isVector"
+leaf fn 16 "vs.form-runtime/isList"
+leaf fn 17 "vs.form-runtime/formCount"
+leaf fn 18 "vs.macros/-fnth"
+leaf fn 19 "vs.form-runtime/makeList"
+leaf fn 20 "vs.form-runtime/makeVector"
+leaf fn 21 "loop"
+leaf fn 22 "if"
+leaf fn 23 "<"
+leaf fn 24 "nth"
+leaf fn 25 "inc"
+leaf fn 26 "vs.macros/-f1-body"
+leaf fn 27 "vs.macros/-f1-recur"
+leaf fn 28 "seq"
+leaf fn 29 "first"
+leaf fn 30 "next"
+leaf fn 31 "vector?"
+inline vs.macros/-core-sym
+inline vs.macros/-f1-tj
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+inline vs.macros/-vec4
+layout value
+minter 564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089

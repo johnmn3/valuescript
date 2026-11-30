@@ -1,0 +1,4 @@
+gen diff bytes=0
+bazel/gen/deps.MODULE.bazel: OK
+bazel/gen/keys.edn: OK
+bazel/gen/src/mini/BUILD.bazel: OK

@@ -1,0 +1,18 @@
+$ build-proof-leg --label //:jank_declared_ok --leg jank --module test-fixtures/build/w4c/jank/declared_ok.wasm --against jank-declared-cc.edn --kind declared
+build-proof-leg: PASS //:jank_declared_ok jank proven 7 ⊆ declared 8 over 0
+exit 0
+$ build-proof-leg --label //:jank_over_import --leg jank --module test-fixtures/build/w4c/jank/over_import.wasm --against jank-declared-cc.edn --kind declared
+build-proof-leg: DRIFT //:jank_over_import jank wasi:random/random not declared — proved by wasi_snapshot_preview1/random_get
+build-proof-leg: FAIL //:jank_over_import jank proven 8 ⊆ declared 8 over 1
+exit 1
+$ build-proof-leg --label //:jank_src_hello --leg jank --module test-fixtures/build/w4c/jank/hello_src.wasm --against jank-declared-src.edn --kind declared
+build-proof-leg: PASS //:jank_src_hello jank proven 12 ⊆ declared 12 over 0
+exit 0
+$ build-proof-leg --label //:jank_src_over_import --leg jank --module test-fixtures/build/w4c/jank/over_import_src.wasm --against jank-declared-src.edn --kind declared
+build-proof-leg: DRIFT //:jank_src_over_import jank wasi:sockets/tcp not declared — proved by wasi_snapshot_preview1/sock_accept
+build-proof-leg: DRIFT //:jank_src_over_import jank wasi:sockets/udp not declared — proved by wasi_snapshot_preview1/sock_accept
+build-proof-leg: FAIL //:jank_src_over_import jank proven 14 ⊆ declared 12 over 2
+exit 1
+$ wasmtime run -W exceptions=y test-fixtures/build/w4c/jank/hello_src.wasm
+jank on wasm: 42
+exit 0

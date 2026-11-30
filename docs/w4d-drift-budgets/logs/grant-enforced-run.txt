@@ -1,0 +1,70 @@
+Sun Nov 29 20:30:10 EST 2026
+tree: bazel-grok/jolt-clj-body-w4d @ b660be3485 (merge cd32d0696a of claude/bazel-w4-basilisp-grant @ 3ce74e7d8d + :enforced true flip); runtime out/lpy/python.narrowed.wasm sha256 aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf; wasmtime 45.0.1 (83166ba31 2026-06-05)
+== build-proof --package (miniature)
+build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/caps.proof.edn
+  //:jank_src_hello :jank proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //:mini_java_teavm :teavm proven ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"]
+  //:mini_paths :lpy proven ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"] headroom ["wasi:io/streams"] [shared runtime aa68165b…: ceiling 4 caps; proven = ceiling ∩ spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"] (:enforced true); observed ["wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"], information only · PROVEN]
+  //:miniprobe :glojure proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"] headroom ["wasi:http/incoming-handler" "wasi:http/outgoing-handler" "wasi:http/types" "wasi:sockets/instance-network" "wasi:sockets/ip-name-lookup" "wasi:sockets/network" "wasi:sockets/tcp-create-socket"]
+  //jank/clock:clock :jank proven ["wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] headroom ["wasi:cli/environment"]
+  //src/mini:mini.app :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.core :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.unused :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+exit 0
+== build-lock caps
+build-lock: :caps <- caps.proof.edn (8 targets, 8 legs) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== build-lock verify
+build-lock: PASS /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== check-caps-drift --root mini
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file
+exit 0
+== check-caps-drift tree
+check-caps-drift: RED bazel/rules_vs/tools/lpy-grant/stubs.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED bazel/rules_vs/tools/lpy-narrow/args_impl.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/lpy-grant/call-environ-sizes-get.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/lpy-grant/call-sock-accept.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/lpy-grant/python-imports.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/lpy-narrow/python-imports.narrowed.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED test-fixtures/lpy-narrow/python-imports.skel.wasm: wasm artifact with no proven set on file (build/proof.edn or a caps.proof.edn)
+check-caps-drift: RED /workspace/bazel-vs-impl/lanes/drift-budgets/vs/.: 370 wasm artifacts · 2 caps roots, 9 legs (0 manifest-only) · 6 EXPECT-RED fixture dirs skipped (7 finding(s))
+exit 1
+== check-build-lock --root mini
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN test-fixtures/build/mini
+exit 0
+== check-build-lock tree
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0
+== check-caps-drift --root mini, clean checkout (out/ absent: manifest-only)
+check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file
+exit 0
+
+-- 20:31 ET: tree census build/proof.edn regenerated (build-proof --tree . build/proof.edn, mini/out moved out of the tree): +8 artifacts — the 7 W4-B wasm files the merge brought (lpy-grant/stubs.wasm, lpy-narrow/args_impl.wasm, lpy-grant/{call-environ-sizes-get,call-sock-accept,python-imports}.wasm, lpy-narrow/python-imports.{narrowed,skel}.wasm) + caps-drift/shared-runtime/python-imports.wasm; 0 unknown
+== check-caps-drift tree (after census)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/drift-budgets/vs/.: 370 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (0 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+exit 0
+== check-build-lock tree (after census)
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0
+== shared-runtime fixture: check-caps-drift --root
+check-caps-drift: RED . //:mini_paths :lpy: UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 a372cabcef7fa355f451e9032f3b5eac5f585f62280927096cb55e968b0a5d7c: its ceiling (full import reach) exceeds its budget by 9 capabilities: wasi:cli/environment (import wasi_snapshot_preview1/args_get, wasi_snapshot_preview1/args_sizes_get, wasi_snapshot_preview1/environ_get, wasi_snapshot_preview1/environ_sizes_get); wasi:cli/exit (import wasi_snapshot_preview1/proc_exit); wasi:cli/stderr (import wasi_snapshot_preview1/fd_write); wasi:cli/stdin (import wasi_snapshot_preview1/fd_read); wasi:cli/stdout (import wasi_snapshot_preview1/fd_write); wasi:io/poll (import wasi_snapshot_preview1/poll_oneoff, wasi_snapshot_preview1/sched_yield); wasi:random/random (import wasi_snapshot_preview1/random_get); wasi:sockets/tcp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown); wasi:sockets/udp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown) — spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"] not enforced (:enforced false): not a passing leg until the cohost harness (or W6 check-world!/Roots) enforces ceiling ∩ grant ⊆ budget (John 6:04/6:24 PM ET + Coordinator 6:15 PM ET)
+check-caps-drift: RED test-fixtures/caps-drift/shared-runtime: 1 legs (0 manifest-only) (1 finding(s))
+exit 1
+== shared-runtime-enforced fixture: check-caps-drift --root
+check-caps-drift: GREEN test-fixtures/caps-drift/shared-runtime-enforced: 1 legs (0 manifest-only), drift holds, every proven set on file
+exit 0
+== shared-runtime-wide-grant fixture: check-caps-drift --root
+check-caps-drift: RED . //:mini_paths :lpy: OVER-GRANT //:mini_paths leg :lpy on shared runtime sha256 a372cabcef7fa355f451e9032f3b5eac5f585f62280927096cb55e968b0a5d7c: its spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams" "wasi:sockets/tcp"] is wider than its budget by ["wasi:sockets/tcp"] — red: the harness may only grant a lib its declared needs (John 6:24 PM ET)
+check-caps-drift: RED test-fixtures/caps-drift/shared-runtime-wide-grant: 1 legs (0 manifest-only) (1 finding(s))
+exit 1
+== unmapped fixture: check-caps-drift --root
+check-caps-drift: RED . //:unmapped_lib: UNMAPPED — no module or runtime for its full-reach proof in caps.modules.edn (nothing runs in VS without its capabilities mapped)
+check-caps-drift: RED . //:mini_paths :lpy: no proven set on file (no caps.proof.edn; run build-proof --package)
+check-caps-drift: RED test-fixtures/caps-drift/unmapped: 1 legs (0 manifest-only) (2 finding(s))
+exit 1

@@ -4,6 +4,7 @@ deref
 form-count
 form-nth
 not
+number?
 reader-symbol-name
 reader-symbol?
 str
@@ -18,6 +19,7 @@ vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/par-c
 vs.analyzer/par-chain
+vs.analyzer/par-fn-lit?
 vs.analyzer/par-go
 vs.analyzer/par-heavy?
 vs.analyzer/par-inner-emit

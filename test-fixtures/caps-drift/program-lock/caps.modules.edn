@@ -1,0 +1,2 @@
+;; W4-D negative fixture (b2/c): the program module (make-fixtures.vs stand-in).
+{"//fx:prog" {:vs "prog.wasm"}}

@@ -1,0 +1,4 @@
+LL-MACHINE host grok-bot-vm-524857728 · cpus 8 · Intel(R) Xeon(R) Processor · mem 16386416 kB · load 4.44 4.75 4.48 · dev image - key -
+LL-CMD link-latency time --runs 1 --label static-link-r3 --cwd /workspace/bazel-vs-impl/lanes/linker-latency/work --log /workspace/bazel-vs-impl/lanes/linker-latency/logs/static-link-r3 -- /workspace/bazel-vs-impl/lanes/linker-latency/work/spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ /workspace/bazel-vs-impl/lanes/linker-latency/tools/vs-build.wasm build /workspace/bazel-vs-impl/lanes/linker-latency/work --link /workspace/bazel-vs-impl/lanes/linker-latency/cache/link
+LL-TIME static-link-r3 run 1 372487.9 ms exit 0 (/workspace/bazel-vs-impl/lanes/linker-latency/logs/static-link-r3.1.out)
+LL-TIME-STAT static-link-r3 n 1 min 372487.9 med 372487.9 max 372487.9 ms

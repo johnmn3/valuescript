@@ -1,0 +1,18 @@
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "goog.net.XhrIo",
+    ns = "goog.net.XhrIo",
+    srcs = ["//:src/goog/net/XhrIo.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)

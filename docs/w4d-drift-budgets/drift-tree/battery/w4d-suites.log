@@ -1,0 +1,7 @@
+  PASS    vs/build/wave2_gate_test.vs  (19 passed, 0 failed)
+  PASS    vs/build_drift_test.vs  (98 passed, 0 failed)
+  PASS    vs/build_engine_test.vs  (135 passed, 0 failed)
+  PASS    vs/build_model_test.vs  (51 passed, 0 failed)
+  PASS    vs/build_proof_test.vs  (24 passed, 0 failed)
+  PASS    vs/lpy_narrow_test.vs  (22 passed, 0 failed)
+VS-TEST: files=6 pass=6 fail=0 walled=0

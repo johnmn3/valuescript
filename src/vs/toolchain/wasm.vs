@@ -225,6 +225,12 @@
 (defn- read-name [s p]
   (let [l (uleb s p) q (leb-end s p)] [q (+ q l)]))
 
+;; GC proposal: a (ref null? ht) value/table type is 0x63/0x64 followed by an s33 heap type, not one byte.
+;; MEASURED 2026-11-29 (W4-A): TeaVM 0.14 wasm-gc modules carry them; the one-byte read put the cursor inside the
+;; heap type. Every pre-GC type byte is one byte, so an MVP module reads exactly as before.
+(defn- ref-type-end [s q]
+  (let [t (.charCodeAt s q)] (if (or (= t 0x63) (= t 0x64)) (leb-end s (+ q 1)) (+ q 1))))
+
 (defn- read-imports [s sec]
   (if sec
     (let [n (uleb s (first sec))]
@@ -233,9 +239,11 @@
           (let [mn (read-name s p) nm (read-name s (second mn)) k (.charCodeAt s (second nm)) q (+ (second nm) 1)
                 [desc e] (condp = k             ; condp, not case: `case` never matches 0 (the status file)
                            0 [{:type (uleb s q)} (leb-end s q)]
-                           1 [(assoc (limits s (+ q 1)) :reftype (.charCodeAt s q)) (limits-end s (+ q 1))]
+                           1 (let [lq (ref-type-end s q)]
+                               [(assoc (limits s lq) :reftype (.charCodeAt s q)) (limits-end s lq)])
                            2 [(limits s q) (limits-end s q)]
-                           3 [{:valtype (.charCodeAt s q) :mut (.charCodeAt s (+ q 1))} (+ q 2)]
+                           3 (let [vq (ref-type-end s q)]
+                               [{:valtype (.charCodeAt s q) :mut (.charCodeAt s vq)} (+ vq 1)])
                            4 [{:attribute (.charCodeAt s q) :type (uleb s (+ q 1))} (leb-end s (+ q 1))]
                            (refuse (str "import kind " k " not handled") {:import i :at p}))]
             (recur (+ i 1) e (conj out (assoc desc :module mn :name nm :kind k))))
@@ -356,6 +364,18 @@
              :nglobals nglobals :globals globals
              :elem-funcs (read-elem-funcs s (section m 9))
              :global-funcs global-funcs))))
+
+(defn parse-imports
+  "the module in the bytes b -> {:bytes :sections :imports} and nothing more: the section walk and the import
+   section (entries as `parse` gives them). A reader of imports alone — the Layer-2 proof — must not refuse a module
+   for a section it never reads: MEASURED 2026-11-29 (W4-A), `parse` refuses a TeaVM 0.14 wasm-gc module
+   (\"const-expr opcode 0 not handled\", in its globals) whose import section reads clean. Refuses (ex-info) bytes
+   that are not a module, and section sizes that overrun it"
+  [b]
+  (let [s (view b)]
+    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
+    (let [m {:bytes s :sections (read-sections s)}]
+      (assoc m :imports (read-imports s (section m 2))))))
 
 (defn- func-import-count
   "the function imports of import section sec, counted by reading its entries in place — no map, vector or string an

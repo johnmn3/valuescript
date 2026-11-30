@@ -1,0 +1,46 @@
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "vs.browser.cdp",
+    ns = "vs.browser.cdp",
+    srcs = ["//:src/vs/browser/cdp.vs"],
+    deps = [
+        "//bazel/gen/src/java/io:java.io.File",
+        "//bazel/gen/src/java/lang:java.lang.System",
+        "//bazel/gen/src/vs/base:vs.base.bin",
+        "//bazel/gen/src/vs/cljs:vs.cljs.json",
+        "//bazel/gen/src/vs:vs.host",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.browser.serve",
+    ns = "vs.browser.serve",
+    srcs = ["//:src/vs/browser/serve.vs"],
+    deps = [
+        "//bazel/gen/src/java/io:java.io.File",
+        "//bazel/gen/src/java/lang:java.lang.System",
+        "//bazel/gen/src/vs/cljs:vs.cljs.json",
+        "//bazel/gen/src/vs/http:vs.http.net",
+        "//bazel/gen/src/vs:vs.host",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)

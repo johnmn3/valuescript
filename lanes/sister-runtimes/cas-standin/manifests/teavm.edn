@@ -1,0 +1,61 @@
+;; TeaVM — complete manifest. Primary CAS blob is core-0.14.1-c1.jar; classlib
+;; and tools/core jars are related blobs. Jars on disk, not in git. CLAUDE.md
+;; was not opened.
+{:sister    :teavm
+ :pin       {:repo "johnmn3/atom.broker"
+             :ref  "lane-m/teavm-c1-j6"
+             :sha  "8023e82aecacd98294399a468c15c6644a58dce9"}
+ :build     {:command "bash multi-bodied/teavm/fetch-fork-upstream.sh && bash multi-bodied/teavm/test/fork-hello.sh"}
+ :rehearsal {:kind "rehearsal"
+             :venue "box (REHEARSAL — not venue proof)"
+             :when-et "2026-11-29 12:36 PM ET"
+             :prerequisite "fetch-fork-upstream.sh exit 0 at 12:34:12 PM ET (gradle-wrapper.jar not in tree)"
+             :wall-s 106
+             :loadavg {:start "4.18 3.89 2.88"
+                       :start-et "2026-11-29 12:34:21 PM ET"
+                       :end "5.81 4.64 3.27"
+                       :end-et "2026-11-29 12:36:07 PM ET"}
+             :tools "OpenJDK 21.0.13.1; javac 21.0.13.1; Node v24.22.1; Gradle 9.3.1; UnZip 6.00"
+             :build-exit 0
+             :artifact {:path "multi-bodied/teavm/fork/core/build/libs/core-0.14.1-c1.jar"
+                        :size-bytes 3006675
+                        :sha256 "1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63"}
+             :related [{:path "multi-bodied/teavm/fork/classlib/build/libs/classlib-0.14.1-c1.jar"
+                        :size-bytes 17731323
+                        :sha256 "b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62"}
+                       {:path "multi-bodied/teavm/fork/tools/core/build/libs/core-0.14.1-c1.jar"
+                        :size-bytes 68350
+                        :sha256 "b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e"}]
+             :smoke {:command "bash multi-bodied/teavm/test/fork-hello.sh (TeaVMRunner -t wasm-gc + node run-gc.js)"
+                     :exit 0
+                     :result "c1-fork-ok 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+                     :note "fork-hello OK (27171 bytes)"}
+             :cas {:blob "1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63"
+                   :blob-path "cas-standin/cas/1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63"
+                   :blob-on-disk true
+                   :related-blobs ["b37b3ba57685cfd0a77e705f46c2dc8a04052f4b689dc0ace9ac82f92d53ae62"
+                                   "b3453446c1de2a63d73bc463b824d7a672947a1f363c6f8bc74ed111b82d045e"]
+                   :action-key "eb5b5ebfd07d132b0cc01757d1bbc43fa49158cbb1d8f080d42be7594438f680"
+                   :ac-path "cas-standin/ac/eb5b5ebfd07d132b0cc01757d1bbc43fa49158cbb1d8f080d42be7594438f680"
+                   :action-key-kind "stand-in (not a §3.3 build_keys key)"}}
+ :venue     {:kind "venue"
+             :venue "J"
+             :source "Coordinator reply — 2026-11-29 2:05 PM ET on toby/coordinator-updates @ 19b54eeea207b6875cc71a5a3db156717b53c777"
+             :status "NOT RUN"
+             :failure "the detailed request file failed a runtime safety check when read from Toby's seat; no step sourced from it was executed and nothing was staged"
+             :note "Needs a re-file that passes the check, or John's go-ahead naming the step. No artifact."}
+ :fetch-proof {:kind "rehearsal"
+               :when-et "2026-11-29 2:04:54 PM ET"
+               :wall-s 1
+               :loadavg {:start "5.70 5.20 3.60"
+                         :start-et "2026-11-29 2:04:54 PM ET"
+                         :end "5.70 5.20 3.60"
+                         :end-et "2026-11-29 2:04:55 PM ET"}
+               :proof-dir "/tmp/tmp.DjVilzLf1X"
+               :digest-match true
+               :unzip-test-exit 0
+               :c1-fork-ok-rerun false
+               :note "c1-fork-ok needs the fork tree; unzip -t was clean and TeaVM.class is present"
+               :no-rebuild true}
+ :trust-tier :team/local
+ :note "jars on disk only, not committed; CLAUDE.md was not opened"}

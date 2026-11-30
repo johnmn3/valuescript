@@ -1,0 +1,4 @@
+;; W4-D negative fixture (b1): a LIBRARY whose inferred set exceeds its declared budget.
+{:bazel/version 1 :module {:name "fx-budget-lib" :version "0.0.1"}
+ :sisters {:vs {:runtime :wasmtime}}
+ :targets [{:label "//fx:lib" :caps {:vs #{"wasi:cli/stdout"}}}]}

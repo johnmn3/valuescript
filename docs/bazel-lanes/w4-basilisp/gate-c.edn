@@ -1,0 +1,30 @@
+;; W4-B gate (c) measured comparison for test-fixtures/build/mini/py/mini_paths.py
+;; Reading of IMPL-PLAN §3.6 (proposal for W4-D): for an lpy leg the "built module" is
+;; not a per-target wasm (the compile product is a hash-based .pyc running on the
+;; shared python.wasm). Layer-2 proof is what the built unit can actually reach on
+;; that runtime:
+;;   * ceiling = prove-module over python.wasm (import section, preview1-caps)
+;;   * unit proven = WASI calls observed under wasmtime (WASMTIME_LOG=wasi=trace)
+;;     while executing the unit, minus the interpreter-startup baseline
+;;     (`python.wasm -c pass`), with clock-id and fd-class refinement
+;;     (Realtime→wall-clock only; file fd≥3 does not prove cli stdio).
+;; Drift: proven ⊆ inferred. inferred ⊋ proven is budget headroom, not an error.
+{:inferred #{"wasi:filesystem/types"
+             "wasi:filesystem/preopens"
+             "wasi:io/streams"
+             "wasi:clocks/wall-clock"
+             "wasi:clocks/monotonic-clock"}
+ :proven #{"wasi:filesystem/types"
+           "wasi:io/streams"
+           "wasi:clocks/wall-clock"}
+ :headroom #{"wasi:filesystem/preopens"
+             "wasi:clocks/monotonic-clock"}
+ :extra #{}
+ :superset? true
+ :ceiling-count 14
+ :inferred-count 5
+ :proven-count 3
+ :headroom-count 2
+ :baseline-log "docs/bazel-lanes/w4-basilisp/evidence/wasi-trace/baseline.log"
+ :unit-log "docs/bazel-lanes/w4-basilisp/evidence/wasi-trace/unit.log"
+ :driver "test-fixtures/build/mini/py/run_stamp.py"}

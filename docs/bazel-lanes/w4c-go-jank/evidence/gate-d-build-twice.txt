@@ -1,0 +1,3 @@
+check-build-twice: DIGEST build/w4c-local/miniprobe-a.wasm ~ build/w4c-local/miniprobe-b.wasm a ac048643cc0b5c0beba8e7ba4c0bc2cf76d43c68eee120feba68a541a1646442 b ac048643cc0b5c0beba8e7ba4c0bc2cf76d43c68eee120feba68a541a1646442 equal
+check-build-twice: DIGEST build/w4c-local/minihttp-a.a ~ build/w4c-local/minihttp-b.a a eb541b98349de07b942bd56d1fc54e9a9670b5f999b16d5684ffcb1ecfea5d67 b eb541b98349de07b942bd56d1fc54e9a9670b5f999b16d5684ffcb1ecfea5d67 equal
+check-build-twice: PASS 2/2 equal · tier 3 admitted

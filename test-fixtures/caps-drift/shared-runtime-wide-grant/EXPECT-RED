@@ -1,0 +1,1 @@
+W4-D negative fixture: a spawn grant wider than the budget (adds wasi:sockets/tcp) is OVER-GRANT, red, even when enforced (John 6:24 PM ET).

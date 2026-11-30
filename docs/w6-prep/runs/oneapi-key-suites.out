@@ -1,0 +1,6 @@
+  PASS    vs/build_dispatch_test.vs  (98 passed, 0 failed)
+  PASS    vs/glj_grant_test.vs  (31 passed, 0 failed)
+  PASS    vs/host_check_world_test.vs  (22 passed, 0 failed)
+  PASS    vs/host_roots_test.vs  (48 passed, 0 failed)
+  PASS    vs/w6_convergence_test.vs  (39 passed, 0 failed)
+VS-TEST: files=5 pass=5 fail=0 walled=0

@@ -1,0 +1,11 @@
+args_get
+args_sizes_get
+environ_get
+environ_sizes_get
+proc_exit
+random_get
+sched_yield
+sock_accept
+sock_recv
+sock_send
+sock_shutdown

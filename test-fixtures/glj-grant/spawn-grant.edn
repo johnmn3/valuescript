@@ -1,0 +1,15 @@
+;; glj runtime-grant fixtures (W4 runtime-grant, glj only; John 6:24 PM ET ruling).
+;; Grants are vs.host §6.1 grant maps; vs.host/check-world! coerces them to Roots.
+;; Modules: GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 GOTOOLCHAIN=go1.27.3 GOFLAGS=-buildvcs=false
+;;          go build -trimpath -ldflags=-s -o ../<unit>.wasm ./<unit>   (in src/)
+{:units
+ {:hello {:module "test-fixtures/glj-grant/hello.wasm"
+          :sha256 "808fb46a46bc5c13f10fd015ca9d5c5ef96765682abbc4d6ed0e3348dde5da12"
+          :budget {:dirs {"." {:guest "/"}} :env {} :stdio :inherit :clock :system :random :system}
+          :grant  {:dirs {"." {:guest "/"}} :env {} :stdio :inherit :clock :system :random :system}
+          :expect :runs}
+  :tcp   {:module "test-fixtures/glj-grant/tcp.wasm"
+          :sha256 "b3d784119c647384d74c62bad91bbad212f9f1f08ef5a3c772de82f91c6daa9c"
+          :budget {:dirs {"." {:guest "/"}} :env {} :stdio :inherit :clock :system :random :system}
+          :grant  {:dirs {"." {:guest "/"}} :env {} :stdio :inherit :clock :system :random :system}
+          :expect {:refused "wasi:sockets/tcp" :import "wasi_snapshot_preview1/sock_accept"}}}}

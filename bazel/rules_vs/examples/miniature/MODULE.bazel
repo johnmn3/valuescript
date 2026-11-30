@@ -1,0 +1,22 @@
+# The Wave-3 gate workspace: the MINIATURE (IMPL-PLAN §4.2, test-fixtures/build/mini) under host Bazel through rules_vs.
+# Layout: src -> ../../../../test-fixtures/build/mini/src (the fixture's sources, one copy in the tree); bazel/gen/ is
+# W3-B's build-starlark output for that project (claude/bazel-w3-starlark @65f0138a test-fixtures/build/mini/bazel/gen,
+# verbatim, incl. keys.edn; gen.manifest sha256-checks); its load("//bazel/rules_vs/vs:defs.bzl") resolves to the re-export
+# package bazel/rules_vs/vs/ here (shape: docs/REPORT.md 2026-11-29 ~14:00 ET);
+# build/targets.edn is W1-C build-gen's model of it (rvs gen_keys.vs). Venue only — never on the prep box.
+module(
+    name = "miniature",
+    version = "0.0.0",
+)
+
+bazel_dep(name = "rules_vs", version = "0.0.1-prep")
+local_path_override(
+    module_name = "rules_vs",
+    path = "../..",
+)
+
+# rules_java: placeholder pin — no pin exists on integration @9f2bdd2a or any W3 branch; W3-A's venue pin replaces it.
+bazel_dep(name = "rules_java", version = "8.6.1")
+
+vs = use_extension("@rules_vs//vs:extensions.bzl", "vs")
+vs.tree(path = "../../../..")  # the valuescript checkout this workspace sits in

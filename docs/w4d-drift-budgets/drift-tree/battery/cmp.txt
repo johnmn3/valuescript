@@ -1,0 +1,34 @@
+## w4d-gate-battery.log
+CORE-MINIMAL: /src/vs/kernel/wasm core 3,418,708 B · 7,607 functions · hello 1,823,945 B -> FAILED (LI
+IMPORT-DAG: boot.wat (layer 5, the driver) imports 0
+IMPORT-DAG: closures.wat (layer 3, the kernel WATs) 
+IMPORT-DAG: kernel.wasm (layer 1) imports 1: ↓ 1
+IMPORT-DAG: mesh.wat (layer 3, the kernel WATs) impo
+IMPORT-DAG: program-runtime.wat (layer 3, the kernel
+IMPORT-DAG: runtime.wasm (layer 2) imports 56: ↓ 53 
+IMPORT-DAG: slab-io.wat (layer 3, the kernel WATs) i
+IMPORT-DAG: the memory ← kernel.wasm ← runtime.wasm 
+IMPORT-DAG: vars.wat (layer 3, the kernel WATs) impo
+IMPORTS: valuescript-core.wasm -> FAILED
+IMPORTS: valuescript.wasm -> FAILED
+MESH-HOOKS: src/vs/base/thread.vs hooks=16 callers=16 values=0 -> OK
+MESH-HOOKS: src/vs/core.vs hooks=15 callers=20 values=17 -> FAILED
+RESULT: FAIL unmarked=162 stray=27 files=735
+SYMBOL-FENCE: 3 files use a reader of the export / name / custom sections · allowlisted 0 · outside the list 3 · listed but gone 21 -> FAILED
+## integration-ae99ee3df7-gate-battery.log
+CORE-MINIMAL: /src/vs/kernel/wasm core 3,418,708 B · 7,607 functions · hello 1,823,945 B -> FAILED
+IMPORT-DAG: boot.wat (layer 5, the driver) imports 0
+IMPORT-DAG: closures.wat (layer 3, the kernel WATs) 
+IMPORT-DAG: kernel.wasm (layer 1) imports 1: ↓ 1
+IMPORT-DAG: mesh.wat (layer 3, the kernel WATs) impo
+IMPORT-DAG: program-runtime.wat (layer 3, the kernel
+IMPORT-DAG: runtime.wasm (layer 2) imports 56: ↓ 53 
+IMPORT-DAG: slab-io.wat (layer 3, the kernel WATs) i
+IMPORT-DAG: the memory ← kernel.wasm ← runtime.wasm 
+IMPORT-DAG: vars.wat (layer 3, the kernel WATs) impo
+IMPORTS: valuescript-core.wasm -> FAILED
+IMPORTS: valuescript.wasm -> FAILED
+MESH-HOOKS: src/vs/base/thread.vs hooks=16 callers=16 values=0 -> OK
+MESH-HOOKS: src/vs/core.vs hooks=15 callers=20 values=17 -> FAILED
+RESULT: FAIL unmarked=162 stray=21 files=726
+SYMBOL-FENCE: 3 files use a reader of the export / name / custom sections · allowlisted 0 · outside the list 3 · listed but gone 21 -> FAILED

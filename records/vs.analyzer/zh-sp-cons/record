@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/zh-sp-cons
+source src/vs/analyzer.vs
+span sha256:68791ae30a2d4b640e89e5374c3e839dd3042f11f0953f1de9085fc118f7327a 54
+module fn fn.wasm sha256:e605de8b9f5cfb4daa6a9721e3ffe472883124e84aca86a00ba20085c7710e80 459 kind=1
+leaf fn 0 "cons"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.analyzer/accumulator-3"
+leaf fn 4 "vs.analyzer/make-list"
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sym
+layout none
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f

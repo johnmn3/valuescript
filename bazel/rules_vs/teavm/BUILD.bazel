@@ -1,0 +1,9 @@
+# The TeaVM leg (W4-A): teavm_runtime, teavm_library, the generated-entry template.
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "defs.bzl",
+    "providers.bzl",
+    "extensions.bzl",
+    "entry.java.tpl",
+])

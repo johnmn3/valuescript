@@ -1,0 +1,15 @@
+;; Stand-in action-cache entry. NOT a §3.3 build_keys action key.
+{:standin-action-key "d8f582af6223fd94c8799237b9541a8383104f026aeec35e01acc841d012713a"
+ :sister    :wasm-cpython
+ :kind      :venue
+ :pin       "9f2bdd2a267590bb09e562c0b310baa91ca47ce8"
+ :command   "bash specs/sister/lpy/rebuild.sh /tmp/w3d-lpy"
+ :output    {:sha256 "9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7"
+              :cas-path "cas-standin/cas/9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7"
+              :blob-on-disk false}
+ :wall-s    221
+ :smoke-exit 0
+ :trust-tier :team/local
+ :source "Coordinator reply — 2026-11-29 2:05 PM ET @ 19b54eeea207b6875cc71a5a3db156717b53c777"
+ :key-material "standin-v1\ncommand=bash specs/sister/lpy/rebuild.sh /tmp/w3d-lpy\nkind=venue\noutput=9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7\npin=9f2bdd2a267590bb09e562c0b310baa91ca47ce8\nsister=wasm-cpython\nsmoke_exit=0\nwall=221\n"
+}

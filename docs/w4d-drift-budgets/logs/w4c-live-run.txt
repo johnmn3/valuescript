@@ -1,0 +1,31 @@
+Sun Nov 29 15:30:12 EST 2026
+tree: bazel-grok/jolt-clj-body-w4d working tree (build-lock caps re-stamp fix); W4-C input claude/bazel-w4c-go-jank @ 9d31392f8b7e021ecf976284385c32305c37c685; wasmtime 45.0.1 (83166ba31 2026-06-05); go version go1.27.3 linux/amd64
+== package the miniature (W4-C :glojure + :jank live)
+build-proof: PACKAGED 7 legs of 5 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> test-fixtures/build/mini/caps.proof.edn
+exit 0
+== build-lock caps + verify
+build-lock: :caps <- caps.proof.edn (5 targets, 7 legs) -> test-fixtures/build/mini/bazel.lock.edn
+exit 0
+build-lock: PASS test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== caps-diff vs the fixture-stated lock (HEAD before this change)
+build-lock: caps-diff 21 added · 4 removed
+build-lock: PASS test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== check-caps-drift --root mini
+check-caps-drift: GREEN test-fixtures/build/mini: 7 legs (0 manifest-only), drift holds, every proven set on file
+exit 0
+== check-caps-drift tree
+check-caps-drift: GREEN .: 361 wasm artifacts, all with a proven set on file · 1 caps roots, 7 legs (0 manifest-only), drift holds · 3 EXPECT-RED fixture dirs skipped
+exit 0
+== check-build-lock tree
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (5 targets with :caps, 7 legs)
+check-build-lock: GREEN .: 2 lockfiles verify · 3 EXPECT-RED fixture dirs skipped
+exit 0
+== fixtures still red
+check-caps-drift: RED test-fixtures/caps-drift/doctored-build: 1 legs (0 manifest-only) (2 finding(s))
+check-build-lock: RED test-fixtures/caps-drift/program-lock
+== cross-check: W4-C's over_import.wasm (jank) through W4-D's packaging step
+build-proof: FAIL drift: //jank/clock:clock leg :jank proves wasi:random/random (import wasi_snapshot_preview1/random_get) outside its inferred set — proven ⊄ inferred
+exit 1

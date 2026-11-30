@@ -1,0 +1,23 @@
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/bazel-vs-impl/lanes/drift-tree/vs --dir /::/ ../tools/check-caps-drift.wasm /workspace/bazel-vs-impl/lanes/drift-tree/vs (22:15:01 EST)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/drift-tree/vs: 371 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (8 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/bazel-vs-impl/lanes/drift-tree/vs --dir /::/ ../tools/check-caps-drift.wasm --root /workspace/bazel-vs-impl/lanes/drift-tree/vs/test-fixtures/build/mini (22:15:02 EST)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/drift-tree/vs/test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file
+exit 0
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/bazel-vs-impl/lanes/drift-tree/vs --dir /::/ ../tools/check-build-lock.wasm /workspace/bazel-vs-impl/lanes/drift-tree/vs (22:15:02 EST)
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/drift-tree/vs: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/bazel-vs-impl/lanes/drift-tree/vs --dir /::/ ../tools/check-build-lock.wasm /workspace/bazel-vs-impl/lanes/drift-tree/vs/test-fixtures/build/mini (22:15:02 EST)
+check-build-lock: PASS . (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/drift-tree/vs/test-fixtures/build/mini: 1 lockfiles verify · 0 EXPECT-RED fixture dirs skipped
+exit 0
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/bazel-vs-impl/lanes/drift-tree/vs --dir /::/ ../tools/check-build-gen-fresh.wasm /workspace/bazel-vs-impl/lanes/drift-tree/vs (22:15:03 EST)
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/bazel-vs-impl/lanes/drift-tree/vs --dir /::/ ../tools/records.wasm check records (22:15:15 EST)
+RECORDS-CHECK-KERNEL: 3731 kernel-port records · layout kernel · minter 6452f0b0b07e20c3 486 7c781f158d7e89af 82 7f54f5677572151f 3105 a1e26109de831770 36 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 18634 · stale 0 · doubled 0 · layout value 13057 collection 2077 none 1846 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 14903 (shown equivalent per file: 772121dabcafbc4d f7a16406d0478f27)
+exit 0

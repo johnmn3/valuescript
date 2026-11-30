@@ -1,0 +1,22 @@
+== named tests on probe pair 4ce95931a56eed7f (tree 289bf659b5) · box vm
+== par_seed_in_place 08:43:01 ET load 0.93
+  PASS    vs/par_seed_in_place_test.vs  (20 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== mapcat_indexed_inner 08:43:58 ET load 1.28
+  PASS    vs/mapcat_indexed_inner_test.vs  (14 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== mapcat_literal_inner 08:44:08 ET load 1.24
+  PASS    vs/mapcat_literal_inner_test.vs  (21 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== fuse_profiles 08:44:20 ET load 1.20
+  PASS    vs/fuse_profiles_test.vs  (63 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== zh_with_redefs 08:46:11 ET load 1.03
+  PASS    vs/zh_with_redefs_test.vs  (14 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== c9_fused_slice 08:46:22 ET load 1.02
+  PASS    vs/c9_fused_slice_test.vs  (26 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+== tl_04b_fusion_equals_unfused 08:47:36 ET load 1.00
+  PASS    vs/tl_04b_fusion_equals_unfused_test.vs  (22 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0

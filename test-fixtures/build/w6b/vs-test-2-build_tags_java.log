@@ -1,0 +1,2 @@
+  WALLED(compile rc 124: timeout 60s) vs/build_tags_java_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1

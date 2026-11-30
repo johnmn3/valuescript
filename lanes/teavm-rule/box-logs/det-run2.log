@@ -1,0 +1,12 @@
+JAVAC-ORDER rev <tmpdir>/run2-rev-1252/gen/mini/TimeFiles__TeavmEntry.java /workspace/w4a-cohost/test-fixtures/build/mini/java/mini/TimeFiles.java
+INFO: Output file successfully built
+INFO: Classes compiled: 244
+INFO: Methods compiled: 2823
+Build complete for 1.738 seconds
+EXIT 0
+da4e62f8de42aca49fd49aec2aa7e484f3e1e979ba196dbbac082f9a9270f822  <tmpdir>/run2-rev-1252/wasm/classes.wasm
+SIZE-BYTES 122848
+
+real	0m2.188s
+user	0m7.991s
+sys	0m0.328s

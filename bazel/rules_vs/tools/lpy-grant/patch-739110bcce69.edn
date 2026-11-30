@@ -1,0 +1,14 @@
+{:digest "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+ :denied-module "lpy_denied_preview1___"
+ :patches [
+  {:name "args_get" :mod-off 757}
+  {:name "args_sizes_get" :mod-off 791}
+  {:name "environ_get" :mod-off 831}
+  {:name "environ_sizes_get" :mod-off 868}
+  {:name "proc_exit" :mod-off 2119}
+  {:name "random_get" :mod-off 2191}
+  {:name "sched_yield" :mod-off 2154}
+  {:name "sock_accept" :mod-off 2227}
+  {:name "sock_recv" :mod-off 2264}
+  {:name "sock_send" :mod-off 2299}
+  {:name "sock_shutdown" :mod-off 2334}]}

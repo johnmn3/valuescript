@@ -1,0 +1,17 @@
+MACHINE grok-bot-vm-524857728 8 cores  Intel(R) Xeon(R) Processor
+LOAD-BEFORE 7.14 6.46 6.76 at 5:18:24 AM ET
+TREE 25c062807b4b2cac4d7c7fd4d4d40547908e8e17 PAIR /workspace/1brc-z/work-c11/pair-f7a1/valuescript.wasm
+CMD env VS_PAR=0 VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=/workspace/1brc-z/work-c11/pair-f7a1/valuescript.wasm bin/vs run bench/c11/mapcat_rows.vs 100000 5 <row>
+ROW mapcat-map-sum 10000600000 med 26737.47908 min 24448.54184 max 28609.06098 allocs/el 28.71848
+  CLS 3 32 12.3737
+  CLS 4 64 8.00005
+  CLS 5 128 6.34471
+  CLS 7 576 2.00002
+DONE
+ROW mapcat-filter 5000000000 med 23819.96166 min 23323.76762 max 26405.51608 allocs/el 27.03057
+  CLS 3 32 10.68579
+  CLS 4 64 8.00005
+  CLS 5 128 6.34471
+  CLS 7 576 2.00002
+DONE
+LOAD-AFTER 8.27 6.90 6.89 at 5:19:26 AM ET

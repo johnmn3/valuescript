@@ -1,0 +1,116 @@
+LL-MACHINE host grok-bot-vm-524857728 · cpus 8 · Intel(R) Xeon(R) Processor · mem 16386416 kB · load 2.21 3.20 3.89 · dev image /workspace/bazel-vs-impl/lanes/linker-latency/work2/src/vs/kernel/wasm/valuescript-dev.wasm key f7a16406d0478f27-b5ccd216bf310933
+LL-CMD link-latency --root /workspace/bazel-vs-impl/lanes/linker-latency/work2 --embed /workspace/bazel-vs-impl/lanes/linker-latency/work/term/hosts/c/vs-embed --work /workspace/bazel-vs-impl/lanes/linker-latency/cache/ll3 --cwasm /workspace/bazel-vs-impl/lanes/linker-latency/cache/ll/dev.cwasm --n 20 --cases pathlast,pathlast-nocall,core-fresh,user-fresh,mini
+LL-SESSION /workspace/bazel-vs-impl/lanes/linker-latency/work/term/hosts/c/vs-embed --exec-load abi --cwasm /workspace/bazel-vs-impl/lanes/linker-latency/cache/ll/dev.cwasm --dir /workspace/bazel-vs-impl/lanes/linker-latency/cache/ll3/ses::/ /workspace/bazel-vs-impl/lanes/linker-latency/work2/src/vs/kernel/wasm/valuescript-dev.wasm session exec lazy session.vs
+LL-WARM pathlast total 170.6 compile 112.5 load 4.5 answer false want false OK
+LL-EDIT pathlast 1 total 151.2 answered 151.1 compiled-row 95.2 compile 93.7 load 5.1 answer true want true OK
+LL-EDIT pathlast 2 total 153.0 answered 152.9 compiled-row 97.4 compile 95.9 load 4.5 answer false want false OK
+LL-EDIT pathlast 3 total 148.3 answered 148.2 compiled-row 95.1 compile 93.4 load 4.6 answer true want true OK
+LL-EDIT pathlast 4 total 146.7 answered 146.6 compiled-row 94.3 compile 92.8 load 3.5 answer false want false OK
+LL-EDIT pathlast 5 total 147.7 answered 147.6 compiled-row 95.2 compile 93.7 load 3.5 answer true want true OK
+LL-EDIT pathlast 6 total 148.3 answered 148.2 compiled-row 95.3 compile 93.7 load 3.6 answer false want false OK
+LL-EDIT pathlast 7 total 148.9 answered 148.8 compiled-row 94.5 compile 92.8 load 4.1 answer true want true OK
+LL-EDIT pathlast 8 total 149.8 answered 149.7 compiled-row 94.5 compile 92.9 load 3.6 answer false want false OK
+LL-EDIT pathlast 9 total 147.3 answered 147.1 compiled-row 95.0 compile 93.1 load 3.6 answer true want true OK
+LL-EDIT pathlast 10 total 148.4 answered 148.3 compiled-row 95.2 compile 93.8 load 3.8 answer false want false OK
+LL-EDIT pathlast 11 total 148.9 answered 148.7 compiled-row 95.2 compile 93.6 load 3.9 answer true want true OK
+LL-EDIT pathlast 12 total 149.6 answered 149.5 compiled-row 95.6 compile 94.0 load 3.6 answer false want false OK
+LL-EDIT pathlast 13 total 152.5 answered 152.4 compiled-row 98.8 compile 97.4 load 4.0 answer true want true OK
+LL-EDIT pathlast 14 total 148.4 answered 148.2 compiled-row 95.3 compile 93.6 load 3.5 answer false want false OK
+LL-EDIT pathlast 15 total 153.3 answered 153.1 compiled-row 98.4 compile 97.2 load 3.7 answer true want true OK
+LL-EDIT pathlast 16 total 158.3 answered 158.2 compiled-row 102.3 compile 100.9 load 4.0 answer false want false OK
+LL-EDIT pathlast 17 total 160.2 answered 160.1 compiled-row 102.5 compile 100.7 load 3.7 answer true want true OK
+LL-EDIT pathlast 18 total 157.0 answered 156.3 compiled-row 98.1 compile 96.7 load 5.0 answer false want false OK
+LL-EDIT pathlast 19 total 150.0 answered 149.9 compiled-row 95.6 compile 94.1 load 3.7 answer true want true OK
+LL-EDIT pathlast 20 total 164.0 answered 163.9 compiled-row 104.5 compile 102.9 load 4.2 answer false want false OK
+LL-WARM pathlast-nocall total 150.2 compile 93.8 load 4.0 answer 1 want 1 OK
+LL-EDIT pathlast-nocall 1 total 151.1 answered 151.0 compiled-row 94.3 compile 92.7 load 4.4 answer 1 want 1 OK
+LL-EDIT pathlast-nocall 2 total 141.3 answered 141.2 compiled-row 87.8 compile 86.3 load 4.3 answer 2 want 2 OK
+LL-EDIT pathlast-nocall 3 total 149.8 answered 149.7 compiled-row 96.6 compile 94.8 load 3.8 answer 3 want 3 OK
+LL-EDIT pathlast-nocall 4 total 144.2 answered 143.6 compiled-row 90.8 compile 89.3 load 3.8 answer 4 want 4 OK
+LL-EDIT pathlast-nocall 5 total 180.8 answered 180.2 compiled-row 126.8 compile 125.6 load 4.5 answer 5 want 5 OK
+LL-EDIT pathlast-nocall 6 total 142.0 answered 141.9 compiled-row 89.8 compile 88.2 load 4.0 answer 6 want 6 OK
+LL-EDIT pathlast-nocall 7 total 149.4 answered 149.2 compiled-row 87.7 compile 86.2 load 3.8 answer 7 want 7 OK
+LL-EDIT pathlast-nocall 8 total 142.5 answered 141.7 compiled-row 89.7 compile 87.3 load 3.9 answer 8 want 8 OK
+LL-EDIT pathlast-nocall 9 total 140.1 answered 139.5 compiled-row 88.6 compile 87.2 load 3.3 answer 9 want 9 OK
+LL-EDIT pathlast-nocall 10 total 137.8 answered 137.7 compiled-row 86.6 compile 85.1 load 3.5 answer 10 want 10 OK
+LL-EDIT pathlast-nocall 11 total 138.9 answered 138.8 compiled-row 88.6 compile 86.5 load 3.2 answer 11 want 11 OK
+LL-EDIT pathlast-nocall 12 total 176.7 answered 176.5 compiled-row 118.4 compile 117.1 load 3.5 answer 12 want 12 OK
+LL-EDIT pathlast-nocall 13 total 140.3 answered 140.2 compiled-row 87.5 compile 86.0 load 3.8 answer 13 want 13 OK
+LL-EDIT pathlast-nocall 14 total 139.8 answered 139.6 compiled-row 87.2 compile 85.7 load 3.5 answer 14 want 14 OK
+LL-EDIT pathlast-nocall 15 total 143.6 answered 143.0 compiled-row 87.3 compile 86.1 load 4.1 answer 15 want 15 OK
+LL-EDIT pathlast-nocall 16 total 140.7 answered 140.5 compiled-row 88.7 compile 86.9 load 4.0 answer 16 want 16 OK
+LL-EDIT pathlast-nocall 17 total 138.8 answered 138.7 compiled-row 87.7 compile 86.2 load 3.9 answer 17 want 17 OK
+LL-EDIT pathlast-nocall 18 total 137.4 answered 137.3 compiled-row 86.3 compile 85.2 load 3.3 answer 18 want 18 OK
+LL-EDIT pathlast-nocall 19 total 139.9 answered 139.8 compiled-row 88.7 compile 86.8 load 3.8 answer 19 want 19 OK
+LL-EDIT pathlast-nocall 20 total 139.1 answered 139.0 compiled-row 87.5 compile 86.2 load 3.6 answer 20 want 20 OK
+LL-WARM core-fresh total 94.2 compile 81.1 load 3.1 answer -1 want -1 OK
+LL-EDIT core-fresh 1 total 94.9 answered 94.8 compiled-row 82.1 compile 80.8 load 3.1 answer 1 want 1 OK
+LL-EDIT core-fresh 2 total 94.9 answered 94.8 compiled-row 82.4 compile 81.3 load 3.7 answer 2 want 2 OK
+LL-EDIT core-fresh 3 total 97.1 answered 96.9 compiled-row 83.4 compile 82.0 load 4.1 answer 3 want 3 OK
+LL-EDIT core-fresh 4 total 95.5 answered 94.9 compiled-row 83.3 compile 81.8 load 3.7 answer 4 want 4 OK
+LL-EDIT core-fresh 5 total 95.6 answered 95.4 compiled-row 83.0 compile 82.0 load 3.0 answer 5 want 5 OK
+LL-EDIT core-fresh 6 total 95.2 answered 95.1 compiled-row 83.2 compile 82.1 load 3.1 answer 6 want 6 OK
+LL-EDIT core-fresh 7 total 97.7 answered 97.6 compiled-row 85.9 compile 84.4 load 3.4 answer 7 want 7 OK
+LL-EDIT core-fresh 8 total 98.0 answered 97.9 compiled-row 86.0 compile 84.6 load 3.0 answer 8 want 8 OK
+LL-EDIT core-fresh 9 total 101.0 answered 100.9 compiled-row 89.7 compile 88.0 load 3.2 answer 9 want 9 OK
+LL-EDIT core-fresh 10 total 97.5 answered 97.4 compiled-row 84.3 compile 82.9 load 4.3 answer 10 want 10 OK
+LL-EDIT core-fresh 11 total 97.8 answered 97.2 compiled-row 84.7 compile 83.3 load 2.8 answer 11 want 11 OK
+LL-EDIT core-fresh 12 total 96.9 answered 96.8 compiled-row 84.8 compile 83.3 load 3.2 answer 12 want 12 OK
+LL-EDIT core-fresh 13 total 103.9 answered 103.8 compiled-row 91.4 compile 89.7 load 4.0 answer 13 want 13 OK
+LL-EDIT core-fresh 14 total 94.4 answered 94.3 compiled-row 83.2 compile 81.8 load 3.0 answer 14 want 14 OK
+LL-EDIT core-fresh 15 total 96.0 answered 95.9 compiled-row 83.4 compile 82.1 load 3.4 answer 15 want 15 OK
+LL-EDIT core-fresh 16 total 96.1 answered 96.0 compiled-row 84.0 compile 81.9 load 3.1 answer 16 want 16 OK
+LL-EDIT core-fresh 17 total 96.5 answered 95.5 compiled-row 84.3 compile 82.4 load 3.1 answer 17 want 17 OK
+LL-EDIT core-fresh 18 total 94.7 answered 94.5 compiled-row 83.0 compile 81.3 load 3.2 answer 18 want 18 OK
+LL-EDIT core-fresh 19 total 96.4 answered 96.3 compiled-row 84.1 compile 82.8 load 3.6 answer 19 want 19 OK
+LL-EDIT core-fresh 20 total 99.6 answered 99.5 compiled-row 86.7 compile 85.5 load 3.5 answer 20 want 20 OK
+LL-WARM user-fresh total 117.1 compile 103.0 load 4.2 answer -1 want -1 OK
+LL-EDIT user-fresh 1 total 117.1 answered 117.0 compiled-row 104.7 compile 103.3 load 3.8 answer 1 want 1 OK
+LL-EDIT user-fresh 2 total 125.0 answered 124.9 compiled-row 112.0 compile 110.9 load 3.7 answer 2 want 2 OK
+LL-EDIT user-fresh 3 total 118.6 answered 118.4 compiled-row 105.8 compile 103.8 load 3.6 answer 3 want 3 OK
+LL-EDIT user-fresh 4 total 119.7 answered 119.6 compiled-row 106.8 compile 105.2 load 3.9 answer 4 want 4 OK
+LL-EDIT user-fresh 5 total 120.3 answered 120.1 compiled-row 107.1 compile 105.6 load 4.1 answer 5 want 5 OK
+LL-EDIT user-fresh 6 total 118.4 answered 118.3 compiled-row 105.7 compile 104.3 load 3.6 answer 6 want 6 OK
+LL-EDIT user-fresh 7 total 119.4 answered 119.3 compiled-row 107.1 compile 105.5 load 3.1 answer 7 want 7 OK
+LL-EDIT user-fresh 8 total 120.0 answered 119.9 compiled-row 107.2 compile 105.7 load 3.5 answer 8 want 8 OK
+LL-EDIT user-fresh 9 total 162.4 answered 162.3 compiled-row 145.6 compile 144.5 load 3.6 answer 9 want 9 OK
+LL-EDIT user-fresh 10 total 117.2 answered 117.1 compiled-row 104.0 compile 102.7 load 4.0 answer 10 want 10 OK
+LL-EDIT user-fresh 11 total 121.8 answered 121.7 compiled-row 109.1 compile 107.7 load 3.7 answer 11 want 11 OK
+LL-EDIT user-fresh 12 total 116.7 answered 116.6 compiled-row 104.3 compile 102.9 load 3.8 answer 12 want 12 OK
+LL-EDIT user-fresh 13 total 117.2 answered 117.1 compiled-row 105.3 compile 104.0 load 3.0 answer 13 want 13 OK
+LL-EDIT user-fresh 14 total 115.4 answered 115.2 compiled-row 102.9 compile 101.7 load 3.1 answer 14 want 14 OK
+LL-EDIT user-fresh 15 total 117.6 answered 117.5 compiled-row 103.5 compile 102.4 load 3.3 answer 15 want 15 OK
+LL-EDIT user-fresh 16 total 115.2 answered 115.1 compiled-row 103.4 compile 101.9 load 3.3 answer 16 want 16 OK
+LL-EDIT user-fresh 17 total 117.3 answered 117.2 compiled-row 104.9 compile 103.6 load 3.4 answer 17 want 17 OK
+LL-EDIT user-fresh 18 total 134.0 answered 133.8 compiled-row 120.6 compile 119.2 load 3.9 answer 18 want 18 OK
+LL-EDIT user-fresh 19 total 119.8 answered 119.7 compiled-row 107.2 compile 105.4 load 3.6 answer 19 want 19 OK
+LL-EDIT user-fresh 20 total 116.8 answered 116.7 compiled-row 104.2 compile 102.6 load 3.8 answer 20 want 20 OK
+LL-WARM mini total 136.4 compile 109.9 load 4.4 answer :mini.core/w want :mini.core/w OK
+LL-EDIT mini 1 total 120.2 answered 120.1 compiled-row 107.4 compile 105.9 load 3.7 answer :mini.core/e1 want :mini.core/e1 OK
+LL-EDIT mini 2 total 121.0 answered 120.9 compiled-row 108.9 compile 107.8 load 2.9 answer :mini.core/e2 want :mini.core/e2 OK
+LL-EDIT mini 3 total 115.2 answered 115.1 compiled-row 103.3 compile 102.1 load 3.2 answer :mini.core/e3 want :mini.core/e3 OK
+LL-EDIT mini 4 total 118.9 answered 118.8 compiled-row 103.0 compile 101.7 load 3.1 answer :mini.core/e4 want :mini.core/e4 OK
+LL-EDIT mini 5 total 120.3 answered 120.2 compiled-row 108.3 compile 106.9 load 3.5 answer :mini.core/e5 want :mini.core/e5 OK
+LL-EDIT mini 6 total 115.5 answered 115.4 compiled-row 103.9 compile 102.7 load 2.9 answer :mini.core/e6 want :mini.core/e6 OK
+LL-EDIT mini 7 total 118.7 answered 118.6 compiled-row 105.6 compile 104.1 load 3.7 answer :mini.core/e7 want :mini.core/e7 OK
+LL-EDIT mini 8 total 115.9 answered 115.7 compiled-row 103.5 compile 102.2 load 3.1 answer :mini.core/e8 want :mini.core/e8 OK
+LL-EDIT mini 9 total 114.9 answered 114.8 compiled-row 103.2 compile 101.4 load 3.0 answer :mini.core/e9 want :mini.core/e9 OK
+LL-EDIT mini 10 total 118.1 answered 118.0 compiled-row 105.2 compile 104.2 load 3.1 answer :mini.core/e10 want :mini.core/e10 OK
+LL-EDIT mini 11 total 117.8 answered 117.6 compiled-row 103.7 compile 102.4 load 4.2 answer :mini.core/e11 want :mini.core/e11 OK
+LL-EDIT mini 12 total 116.5 answered 116.4 compiled-row 104.0 compile 102.5 load 3.3 answer :mini.core/e12 want :mini.core/e12 OK
+LL-EDIT mini 13 total 115.8 answered 115.6 compiled-row 103.1 compile 101.9 load 3.0 answer :mini.core/e13 want :mini.core/e13 OK
+LL-EDIT mini 14 total 116.3 answered 116.2 compiled-row 103.8 compile 102.4 load 3.4 answer :mini.core/e14 want :mini.core/e14 OK
+LL-EDIT mini 15 total 116.8 answered 116.7 compiled-row 103.9 compile 102.4 load 3.5 answer :mini.core/e15 want :mini.core/e15 OK
+LL-EDIT mini 16 total 116.2 answered 116.0 compiled-row 103.1 compile 101.6 load 3.6 answer :mini.core/e16 want :mini.core/e16 OK
+LL-EDIT mini 17 total 121.8 answered 121.7 compiled-row 110.1 compile 108.3 load 3.3 answer :mini.core/e17 want :mini.core/e17 OK
+LL-EDIT mini 18 total 118.3 answered 118.2 compiled-row 104.8 compile 103.6 load 3.9 answer :mini.core/e18 want :mini.core/e18 OK
+LL-EDIT mini 19 total 117.2 answered 117.1 compiled-row 105.6 compile 103.8 load 3.3 answer :mini.core/e19 want :mini.core/e19 OK
+LL-EDIT mini 20 total 120.9 answered 120.8 compiled-row 108.3 compile 107.1 load 3.4 answer :mini.core/e20 want :mini.core/e20 OK
+LL-STAT pathlast n 20 total min 146.7 med 149.6 p95 160.2 max 164.0 mean 151.6 · answered min 146.6 med 149.5 p95 160.1 max 163.9 · compile med 93.7 p95 100.9 · load med 3.7 p95 5.0 ms
+LL-STAT pathlast-nocall n 20 total min 137.4 med 140.7 p95 176.7 max 180.8 mean 145.7 · answered min 137.3 med 140.5 p95 176.5 max 180.2 · compile med 86.5 p95 117.1 · load med 3.8 p95 4.4 ms
+LL-STAT core-fresh n 20 total min 94.4 med 96.4 p95 101.0 max 103.9 mean 97.0 · answered min 94.3 med 96.0 p95 100.9 max 103.8 · compile med 82.1 p95 88.0 · load med 3.2 p95 4.1 ms
+LL-STAT user-fresh n 20 total min 115.2 med 118.4 p95 134.0 max 162.4 mean 121.5 · answered min 115.1 med 118.3 p95 133.8 max 162.3 · compile med 104.0 p95 119.2 · load med 3.6 p95 4.0 ms
+LL-STAT mini n 20 total min 114.9 med 117.2 p95 121.0 max 121.8 mean 117.8 · answered min 114.8 med 117.1 p95 120.9 max 121.7 · compile med 102.5 p95 107.8 · load med 3.3 p95 3.9 ms
+LL-STAT all n 100 total min 94.4 med 120.0 p95 158.3 max 180.8 mean 126.7 · answered min 94.3 med 119.9 p95 158.2 max 180.2 · compile med 94.1 p95 108.3 · load med 3.6 p95 4.4 ms
+LL-RUN session exit 0 · wall 14279.8 ms (embedder start, image compile or cwasm load, every request)
+LINK-LATENCY: 100/100 right · 0 bad rows · total p95 158.3 ms (gate <= 250) · max 180.8 ms (gate < 1000) -> GREEN

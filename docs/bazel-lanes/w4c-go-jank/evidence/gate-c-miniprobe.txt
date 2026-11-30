@@ -1,0 +1,6 @@
+check-go-caps: //test-fixtures/build/mini/go/cmd/miniprobe:miniprobe leg :glojure imports 28 deps example.com/mini/minihttp
+check-go-caps: inferred 21 #{wasi:cli/environment wasi:cli/exit wasi:cli/stderr wasi:cli/stdin wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:filesystem/preopens wasi:filesystem/types wasi:http/outgoing-handler wasi:http/types wasi:io/poll wasi:io/streams wasi:random/random wasi:sockets/instance-network wasi:sockets/ip-name-lookup wasi:sockets/network wasi:sockets/tcp wasi:sockets/tcp-create-socket wasi:sockets/udp wasi:sockets/udp-create-socket}
+check-go-caps: proven 14 #{wasi:cli/environment wasi:cli/exit wasi:cli/stderr wasi:cli/stdin wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:filesystem/preopens wasi:filesystem/types wasi:io/poll wasi:io/streams wasi:random/random wasi:sockets/tcp wasi:sockets/udp}
+check-go-caps: headroom #{wasi:http/outgoing-handler wasi:http/types wasi:sockets/instance-network wasi:sockets/ip-name-lookup wasi:sockets/network wasi:sockets/tcp-create-socket wasi:sockets/udp-create-socket}
+check-go-caps: PASS proven ⊆ inferred 14/14 · findings 0
+exit 0

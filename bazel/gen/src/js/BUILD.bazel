@@ -1,0 +1,299 @@
+# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "js.Array",
+    ns = "js.Array",
+    srcs = ["//:src/js/Array.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Date",
+    ns = "js.Date",
+    srcs = ["//:src/js/Date.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Error",
+    ns = "js.Error",
+    srcs = ["//:src/js/Error.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Function",
+    ns = "js.Function",
+    srcs = ["//:src/js/Function.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.JSON",
+    ns = "js.JSON",
+    srcs = ["//:src/js/JSON.vs"],
+    deps = [
+        "//bazel/gen/src/vs/cljs:vs.cljs.json",
+        "//bazel/gen/src/vs:vs.cljs",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Map",
+    ns = "js.Map",
+    srcs = ["//:src/js/Map.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Math",
+    ns = "js.Math",
+    srcs = ["//:src/js/Math.vs"],
+    deps = [
+        "//bazel/gen/src/java/lang:java.lang.StrictMath",
+        "//bazel/gen/src/vs:vs.cljs",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Number",
+    ns = "js.Number",
+    srcs = ["//:src/js/Number.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Object",
+    ns = "js.Object",
+    srcs = ["//:src/js/Object.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Promise",
+    ns = "js.Promise",
+    srcs = ["//:src/js/Promise.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.RegExp",
+    ns = "js.RegExp",
+    srcs = ["//:src/js/RegExp.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Set",
+    ns = "js.Set",
+    srcs = ["//:src/js/Set.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.String",
+    ns = "js.String",
+    srcs = ["//:src/js/String.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.cljs",
+        ":js.RegExp",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.Symbol",
+    ns = "js.Symbol",
+    srcs = ["//:src/js/Symbol.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.WeakMap",
+    ns = "js.WeakMap",
+    srcs = ["//:src/js/WeakMap.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.console",
+    ns = "js.console",
+    srcs = ["//:src/js/console.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.globals",
+    ns = "js.globals",
+    srcs = ["//:src/js/globals.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "js.performance",
+    ns = "js.performance",
+    srcs = ["//:src/js/performance.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cljs"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)

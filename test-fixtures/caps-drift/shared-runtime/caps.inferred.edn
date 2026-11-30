@@ -1,0 +1,3 @@
+;; W4-B's Layer-1 tagger output for py/mini_paths.py (claude/bazel-w4-basilisp @ 733f486577, gate-c.edn :inferred)
+{"//:mini_paths" {:lpy #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"
+                         "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}}}

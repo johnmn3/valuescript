@@ -1,0 +1,9 @@
+Error: failed to run main module `/tmp/lpy-grant-exp/call-sock-accept.granted.wasm`
+
+Caused by:
+    0: failed to invoke command default
+    1: error while executing at wasm backtrace:
+    0:    0x101 - <unknown>!<wasm function 7>
+    1:     0x58 - <unknown>!<wasm function 1>
+    2: wasm trap: wasm `unreachable` instruction executed
+

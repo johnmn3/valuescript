@@ -1,0 +1,4 @@
+# Blobs are rehearsal/venue artifacts and must not be committed.
+*
+!.keep
+!.gitignore

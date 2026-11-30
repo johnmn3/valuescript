@@ -1,0 +1,46 @@
+Sun Nov 29 14:29:25 EST 2026
+tree: bazel-grok/jolt-clj-body-w4d working tree on base 9f2bdd2a267590bb09e562c0b310baa91ca47ce8; wasmtime 45.0.1 (83166ba31 2026-06-05)
+== (d) package the miniature
+build-proof: PACKAGED 7 legs of 3 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/caps.proof.edn
+  //src/mini:mini.app :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.core :clj proven ["wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"] headroom ["wasi:clocks/monotonic-clock"]
+  //src/mini:mini.core :glj proven ["wasi:http/types" "wasi:io/streams"] headroom ["wasi:http/incoming-handler"]
+  //src/mini:mini.core :jank proven ["wasi:cli/stdout" "wasi:io/streams"]
+  //src/mini:mini.core :lpy proven ["wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"]
+  //src/mini:mini.core :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+  //src/mini:mini.unused :vs proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"]
+exit 0
+== (d) build-lock caps (own write path) + verify
+build-lock: :caps <- caps.proof.edn (3 targets, 7 legs) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
+build-lock: PASS /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== (a)
+build-proof: FAIL drift: //fx:doctored leg :vs proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set — proven ⊄ inferred
+exit 1
+== (b1)
+build-proof: FAIL build-model: compile error: library //fx:lib leg :vs infers wasi:sockets/tcp outside its declared :caps budget ["wasi:cli/stdout"] — D2: a library over budget is a hard compile error
+exit 1
+== (b2)
+build-proof: PACKAGED 1 legs of 1 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/caps-drift/program-lock/caps.proof.edn
+  //fx:prog :vs proven ["wasi:cli/stdout" "wasi:sockets/tcp"]
+exit 0
+build-lock: :caps <- caps.proof.edn (1 targets, 1 legs) -> /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/caps-drift/program-lock/bazel.lock.edn
+exit 0
+build-lock: FAIL /workspace/bazel-vs-impl/lanes/drift-budgets/vs/test-fixtures/caps-drift/program-lock/bazel.lock.edn: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp
+exit 1
+== (c) green over the tree
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/drift-budgets/vs/.: 361 wasm artifacts, all with a proven set on file · 1 caps roots, 7 legs, drift holds · 3 EXPECT-RED fixture dirs skipped
+exit 0
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (3 targets with :caps, 7 legs)
+check-build-lock: GREEN .: 2 lockfiles verify · 3 EXPECT-RED fixture dirs skipped
+exit 0
+== (c) red on fixtures
+check-caps-drift: RED . //fx:doctored :vs: drift — proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set
+check-caps-drift: RED . //fx:doctored :vs: no proven set on file (no caps.proof.edn; run build-proof --package)
+check-caps-drift: RED test-fixtures/caps-drift/doctored-build: 1 legs (2 finding(s))
+exit 1
+check-build-lock: RED test-fixtures/caps-drift/program-lock: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp
+check-build-lock: RED test-fixtures/caps-drift/program-lock
+exit 1

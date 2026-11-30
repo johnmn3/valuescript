@@ -1,0 +1,5 @@
+(ns mini.lib)
+
+(defn greet
+  [name]
+  (str "hi " name))

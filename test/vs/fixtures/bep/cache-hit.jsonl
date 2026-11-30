@@ -1,0 +1,5 @@
+{"id":{"started":{}},"started":{"uuid":"bep-cache-hit-1","command":"build","startTimeMillis":"1730000001000"}}
+{"id":{"progress":{"opaqueCount":1}},"progress":{"stdout":"INFO: 1 process: 1 remote cache hit.\n"}}
+{"id":{"actionCompleted":{"primaryOutput":"bazel-out/wasm-fastbuild/bin/mini_java_teavm.teavm/classes.wasm","label":"//:mini_java_teavm"}},"action":{"label":"//:mini_java_teavm","type":"TeavmCompile","success":true,"exitCode":0,"strategy":"remote cache hit"}}
+{"id":{"targetCompleted":{"label":"//:mini_java_teavm"}},"completed":{"success":true}}
+{"id":{"buildFinished":{}},"finished":{"overallSuccess":true,"exitCode":{"code":0,"name":"SUCCESS"}}}

@@ -1,0 +1,50 @@
+LL-MACHINE host grok-bot-vm-524857728 · cpus 8 · Intel(R) Xeon(R) Processor · mem 16386416 kB · load 2.71 3.09 3.79 · dev image /workspace/bazel-vs-impl/lanes/linker-latency/work2/src/vs/kernel/wasm/valuescript-dev.wasm key f7a16406d0478f27-b5ccd216bf310933
+LL-CMD link-latency --root /workspace/bazel-vs-impl/lanes/linker-latency/work2 --embed /workspace/bazel-vs-impl/lanes/linker-latency/work/term/hosts/c/vs-embed --work /workspace/bazel-vs-impl/lanes/linker-latency/cache/ll4 --cwasm /workspace/bazel-vs-impl/lanes/linker-latency/cache/ll/dev.cwasm --n 20 --cases core-fresh2,pathlast
+LL-SESSION /workspace/bazel-vs-impl/lanes/linker-latency/work/term/hosts/c/vs-embed --exec-load abi --cwasm /workspace/bazel-vs-impl/lanes/linker-latency/cache/ll/dev.cwasm --dir /workspace/bazel-vs-impl/lanes/linker-latency/cache/ll4/ses::/ /workspace/bazel-vs-impl/lanes/linker-latency/work2/src/vs/kernel/wasm/valuescript-dev.wasm session exec lazy session.vs
+LL-WARM core-fresh2 total 117.6 compile 90.2 load 3.9 answer false want false OK
+LL-EDIT core-fresh2 1 total 147.9 answered 147.8 compiled-row 94.1 compile 92.8 load 4.1 answer true want true OK
+LL-EDIT core-fresh2 2 total 146.9 answered 146.8 compiled-row 94.1 compile 92.3 load 3.8 answer false want false OK
+LL-EDIT core-fresh2 3 total 146.3 answered 146.2 compiled-row 94.1 compile 92.6 load 3.5 answer true want true OK
+LL-EDIT core-fresh2 4 total 148.1 answered 148.0 compiled-row 94.1 compile 92.9 load 3.4 answer false want false OK
+LL-EDIT core-fresh2 5 total 146.8 answered 146.7 compiled-row 94.3 compile 92.8 load 3.4 answer true want true OK
+LL-EDIT core-fresh2 6 total 148.6 answered 148.5 compiled-row 95.0 compile 93.6 load 4.0 answer false want false OK
+LL-EDIT core-fresh2 7 total 147.5 answered 147.4 compiled-row 94.2 compile 93.1 load 3.9 answer true want true OK
+LL-EDIT core-fresh2 8 total 146.3 answered 145.7 compiled-row 93.6 compile 92.5 load 3.4 answer false want false OK
+LL-EDIT core-fresh2 9 total 148.5 answered 147.9 compiled-row 95.1 compile 93.8 load 3.2 answer true want true OK
+LL-EDIT core-fresh2 10 total 149.2 answered 149.1 compiled-row 95.8 compile 94.5 load 3.4 answer false want false OK
+LL-EDIT core-fresh2 11 total 146.5 answered 146.4 compiled-row 94.1 compile 92.7 load 3.7 answer true want true OK
+LL-EDIT core-fresh2 12 total 154.4 answered 154.3 compiled-row 101.5 compile 100.4 load 3.5 answer false want false OK
+LL-EDIT core-fresh2 13 total 146.2 answered 146.0 compiled-row 93.2 compile 92.1 load 3.8 answer true want true OK
+LL-EDIT core-fresh2 14 total 145.9 answered 145.8 compiled-row 92.8 compile 91.7 load 4.0 answer false want false OK
+LL-EDIT core-fresh2 15 total 147.4 answered 147.3 compiled-row 95.2 compile 93.9 load 3.8 answer true want true OK
+LL-EDIT core-fresh2 16 total 147.4 answered 146.8 compiled-row 94.2 compile 92.7 load 3.7 answer false want false OK
+LL-EDIT core-fresh2 17 total 146.5 answered 146.4 compiled-row 93.7 compile 92.4 load 3.8 answer true want true OK
+LL-EDIT core-fresh2 18 total 148.2 answered 148.1 compiled-row 95.1 compile 93.8 load 3.5 answer false want false OK
+LL-EDIT core-fresh2 19 total 145.6 answered 145.5 compiled-row 93.4 compile 92.0 load 3.3 answer true want true OK
+LL-EDIT core-fresh2 20 total 147.9 answered 147.7 compiled-row 95.1 compile 93.6 load 3.5 answer false want false OK
+LL-WARM pathlast total 147.9 compile 93.6 load 3.8 answer false want false OK
+LL-EDIT pathlast 1 total 142.9 answered 142.8 compiled-row 92.1 compile 90.8 load 3.4 answer true want true OK
+LL-EDIT pathlast 2 total 143.1 answered 142.9 compiled-row 92.0 compile 90.4 load 3.6 answer false want false OK
+LL-EDIT pathlast 3 total 143.9 answered 143.8 compiled-row 92.8 compile 91.2 load 3.6 answer true want true OK
+LL-EDIT pathlast 4 total 143.6 answered 142.9 compiled-row 92.3 compile 91.0 load 3.4 answer false want false OK
+LL-EDIT pathlast 5 total 143.4 answered 143.3 compiled-row 92.9 compile 91.3 load 3.1 answer true want true OK
+LL-EDIT pathlast 6 total 145.5 answered 145.4 compiled-row 93.5 compile 92.3 load 3.3 answer false want false OK
+LL-EDIT pathlast 7 total 141.8 answered 141.7 compiled-row 91.2 compile 89.8 load 3.2 answer true want true OK
+LL-EDIT pathlast 8 total 141.7 answered 141.6 compiled-row 91.4 compile 89.9 load 3.3 answer false want false OK
+LL-EDIT pathlast 9 total 143.7 answered 143.6 compiled-row 92.1 compile 90.7 load 3.7 answer true want true OK
+LL-EDIT pathlast 10 total 145.4 answered 145.3 compiled-row 92.9 compile 91.8 load 3.7 answer false want false OK
+LL-EDIT pathlast 11 total 143.8 answered 143.7 compiled-row 92.2 compile 91.0 load 3.7 answer true want true OK
+LL-EDIT pathlast 12 total 142.2 answered 142.1 compiled-row 92.0 compile 90.4 load 3.4 answer false want false OK
+LL-EDIT pathlast 13 total 176.4 answered 175.8 compiled-row 92.2 compile 91.0 load 4.1 answer true want true OK
+LL-EDIT pathlast 14 total 145.8 answered 145.6 compiled-row 92.6 compile 91.0 load 3.5 answer false want false OK
+LL-EDIT pathlast 15 total 142.3 answered 142.2 compiled-row 91.9 compile 90.0 load 3.2 answer true want true OK
+LL-EDIT pathlast 16 total 159.3 answered 158.7 compiled-row 107.2 compile 106.1 load 3.9 answer false want false OK
+LL-EDIT pathlast 17 total 142.3 answered 142.2 compiled-row 91.6 compile 90.2 load 3.2 answer true want true OK
+LL-EDIT pathlast 18 total 142.0 answered 141.9 compiled-row 91.3 compile 89.7 load 3.5 answer false want false OK
+LL-EDIT pathlast 19 total 142.4 answered 141.7 compiled-row 91.5 compile 90.0 load 3.3 answer true want true OK
+LL-EDIT pathlast 20 total 142.9 answered 142.8 compiled-row 91.5 compile 90.3 load 3.8 answer false want false OK
+LL-STAT core-fresh2 n 20 total min 145.6 med 147.4 p95 149.2 max 154.4 mean 147.6 · answered min 145.5 med 146.8 p95 149.1 max 154.3 · compile med 92.8 p95 94.5 · load med 3.5 p95 4.0 ms
+LL-STAT pathlast n 20 total min 141.7 med 143.1 p95 159.3 max 176.4 mean 145.7 · answered min 141.6 med 142.9 p95 158.7 max 175.8 · compile med 90.7 p95 92.3 · load med 3.4 p95 3.9 ms
+LL-STAT all n 40 total min 141.7 med 145.9 p95 154.4 max 176.4 mean 146.7 · answered min 141.6 med 145.7 p95 154.3 max 175.8 · compile med 92.0 p95 94.5 · load med 3.5 p95 4.0 ms
+LL-RUN session exit 0 · wall 6599.6 ms (embedder start, image compile or cwasm load, every request)
+LINK-LATENCY: 40/40 right · 0 bad rows · total p95 154.4 ms (gate <= 250) · max 176.4 ms (gate < 1000) -> GREEN

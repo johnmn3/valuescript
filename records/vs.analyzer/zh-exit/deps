@@ -1,0 +1,11 @@
+not
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-3
+vs.analyzer/make-vector
+vs.analyzer/zh-is?
+vs.analyzer/zh-l
+vs.analyzer/zh-mentions?
+vs.analyzer/zh-sym
+vs.macros/cond-core
+vs.macros/defn-core
+vs.reader-host/sym

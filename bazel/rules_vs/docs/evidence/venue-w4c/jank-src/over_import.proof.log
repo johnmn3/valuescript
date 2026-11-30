@@ -1,0 +1,4 @@
+build-proof-leg: DRIFT //:jank_src_over_import jank wasi:sockets/tcp not declared — proved by wasi_snapshot_preview1/sock_accept
+build-proof-leg: DRIFT //:jank_src_over_import jank wasi:sockets/udp not declared — proved by wasi_snapshot_preview1/sock_accept
+build-proof-leg: FAIL //:jank_src_over_import jank proven 14 ⊆ declared 12 over 2
+exit 1

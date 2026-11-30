@@ -1,0 +1,11 @@
+;; Per-artifact manifest (§3.3 result manifest + the W3-D inventory fields).
+;; Fill after a venue build. Do not invent digests.
+{:sister    :endive|:wasm-cpython|:glojure|:teavm
+ :pin       {:repo "" :ref "" :sha ""}
+ :build     {:command "" :venue "" :wall-s nil :loadavg nil}
+ :artifact  {:path "" :size-bytes nil :sha256 nil}
+ :smoke     {:command "" :result nil}
+ ;; CAS addresses, once put:
+ :cas       {:blob nil :action-key nil :ac-path nil}
+ :trust-tier :team/local  ;; stand-in; promotion is a later-wave fact
+ }

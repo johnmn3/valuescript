@@ -1,0 +1,16 @@
+;; Fixture: each entry must fail loudly when dispatched (Wave 6 PREP,
+;; coordinator 5:45 PM ET: "a fixture where an unknown host op fails loudly").
+;; :reason :unknown-op  — pair is not in vs.host.dispatch/ops
+;; :reason :unserved    — pair is known, but the backend does not announce the family
+[{:family :not-a-family :verb :anything :reason :unknown-op}
+ {:family :timer :verb :not-a-verb :reason :unknown-op}
+ {:family :random :verb :shuffle :reason :unknown-op}
+ {:family :kv :verb :drop-namespace :reason :unknown-op}
+ {:family :fetch :verb :trace :reason :unknown-op}
+ {:family :sql :verb :drop-db :reason :unknown-op}
+ {:family :proc :verb :ptrace :reason :unknown-op}
+ {:family :timer :verb :wait :reason :unserved :served #{}}
+ {:family :fetch :verb :send :reason :unserved :served #{:timer :random}}
+ {:family :kv :verb :get :reason :unserved :served #{:net}}
+ {:family :opfs :verb :read :reason :unserved :served #{}}
+ {:family :http :verb :handle :reason :unserved :served #{:fetch}}]

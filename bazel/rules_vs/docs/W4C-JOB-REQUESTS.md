@@ -1,0 +1,129 @@
+# W4-C (Go + jank rules) — JOB REQUESTs (format: toby/bazel-plan docs/bazel-plan/JOB-QUEUE.md)
+
+Receipt requests only: every gate below already runs on the box off-Bazel (see the lane's REPORT.md); the venue
+numbers fold in when they come back. Staged from johnmn3/valuescript branch `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`
+(FOLLOW-UP FILING 18:04 ET at c037da7de03c0f4915e92bb60dfc946c4fb30c46 — the lane tip after the vocabulary corrections 3c163e7d3a and the lane REPORT c037da7de0; first re-filing 2026-11-29 17:41 ET at c3606e2cc949bee280d2b2fc834f7134f7b22b37 (e787705b35) after the integration merge ae99ee3df7. ls-remote verified; supersedes the 2c8fa5d1a3 staging — receipt requests, Toby runs them per the Coordinator's 5:45 PM ET reply)
+(ls-remote verified at filing). `<R>` = the venue checkout of that sha. One heavy leg at a time, in the order
+W4C-A, W4C-D, W4C-E, W4C-E2. Venue: W3-A's (Bazelisk + Bazel 8.x, output base on the big disk), the W3C-2 precedent.
+
+Common needs: Bazel 8.x via Bazelisk; network at fetch (BCR: rules_go 0.65.0, rules_java 8.6.1; go.dev: the
+go1.27.3 SDK for rules_go; github.com: wasi-sdk-24 tarball, sha256-pinned); on PATH: **go 1.27.3** (the glojure
+runtime digest c1ba8325… is go1.27.3's reproducible build; any go ≥ 1.21 on PATH works — the job pins GOTOOLCHAIN=go1.27.3, which fetches that toolchain; J has Go 1.27.4 per the W3-D-3 receipt), wasmtime 45.0.1, gcc, git, sha256sum. 2+ cores, 4 GB.
+
+---
+
+## JOB REQUEST W4C-A — gates (a) (b) (c): the miniature's Go dep builds under host Bazel; os/exec finding fires; proven ⊆ inferred
+
+1. **What runs**
+   ```
+   cd <R> && export VS_ENGINE=wasmtime && E=$PWD/bazel/rules_vs/docs/evidence/venue-w4c && mkdir -p $E
+   CAS=$HOME/.cache/vs-build && mkdir -p $CAS/cas
+   # stage the glojure sister runtime into the tier-2 CAS by digest (W3-D pin, reproducible build)
+   rm -rf /tmp/w4c-glj && git clone -q --depth 1 --branch v0.7.22 https://github.com/glojurelang/glojure.git /tmp/w4c-glj
+   test "$(git -C /tmp/w4c-glj rev-parse HEAD)" = 28890e905f38cb8f136e681b920b09abbc5ba1f2
+   (cd /tmp/w4c-glj && GOTOOLCHAIN=go1.27.3 GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj)   # pin the toolchain: the digest is go-version dependent
+   D=$(sha256sum /tmp/w4c-glj/glj | cut -d' ' -f1); echo "$D" > $E/glj.sha256; GOTOOLCHAIN=go1.27.3 go version >> $E/glj.sha256
+   cp /tmp/w4c-glj/glj $CAS/cas/$D
+   bin/vs run bazel/rules_vs/tools/key_harness.vs --check      # warm-up: builds term/hosts/c/vs-embed BEFORE Bazel hashes the tree
+   cd bazel/rules_vs/examples/w4c
+   F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=+caps,+native_records,+modules"
+   bazel build $F --execution_log_json_file=$E/exec-a.json //:minihttp //:miniprobe //:execer 2>&1 | tee $E/build-a.log
+   cp -L bazel-bin/minihttp.caps.edn bazel-bin/miniprobe.caps.edn bazel-bin/miniprobe.proof.edn bazel-bin/execer.caps.edn $E/
+   cp -rL bazel-bin/minihttp.legjar bazel-bin/miniprobe.legjar $E/
+   ```
+2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
+3. **Needs**: the common needs above; ~10–20 min first build (rules_go SDK fetch, @vs tree hash, VS tool compiles ~30 s each).
+4. **Outputs** (committed back to `claude/bazel-w4c-go-jank` under `bazel/rules_vs/docs/evidence/venue-w4c/`):
+   glj.sha256 (expect c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd; a different value means the
+   venue's Go differs and the sister fetch fails by digest — report it, that is the measurement), build-a.log, exec-a.json,
+   the caps/proof EDN files. Expected (box, off-Bazel): miniprobe.proof.edn `:over []`, proven 14 ⊆ inferred 21;
+   execer.caps.edn one finding `{:finding :process-spawn :package "os/exec" :site {… :line 8}}` and no exec-derived cap.
+
+---
+
+## JOB REQUEST W4C-D — gate (d): Go build-twice — two checkouts, two output bases, reversed target order, digests equal
+
+1. **What runs** (after W4C-A, which stages the glojure blob into the CAS)
+   ```
+   cd <R> && export VS_ENGINE=wasmtime && E=$PWD/bazel/rules_vs/docs/evidence/venue-w4c/twice && mkdir -p $E/a $E/b
+   CAS=$HOME/.cache/vs-build
+   rm -rf /tmp/w4c-twice-b && git worktree add --detach /tmp/w4c-twice-b c037da7de03c0f4915e92bb60dfc946c4fb30c46
+   F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=native_records,modules"
+   (cd bazel/rules_vs/examples/w4c && bazel --output_base=$HOME/.cache/w4c-ob-a build $F //:minihttp //:miniprobe 2>&1 | tee $E/a/build.log \
+     && cp -L $(bazel --output_base=$HOME/.cache/w4c-ob-a cquery $F --output=files //:minihttp //:miniprobe 2>/dev/null) $E/a/)
+   (cd /tmp/w4c-twice-b/bazel/rules_vs/examples/w4c && bazel --output_base=$HOME/.cache/w4c-ob-b build $F //:miniprobe //:minihttp 2>&1 | tee $E/b/build.log \
+     && cp -L $(bazel --output_base=$HOME/.cache/w4c-ob-b cquery $F --output=files //:miniprobe //:minihttp 2>/dev/null) $E/b/)
+   ls -la $E/a $E/b > $E/files.txt
+   bin/vs run toolchain/check-build-twice.vs $(for f in $(ls $E/a | grep -v build.log); do echo $E/a/$f $E/b/$f; done) 2>&1 | tee $E/check-build-twice.log
+   git worktree remove --force /tmp/w4c-twice-b
+   ```
+2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
+3. **Needs**: the common needs; two output bases (~2× W4C-A's disk); ~20–30 min (two cold builds).
+4. **Outputs** under `bazel/rules_vs/docs/evidence/venue-w4c/twice/`: a/ and b/ (the export data + wasip1 module of each
+   build), build logs, files.txt, check-build-twice.log. Expected: `check-build-twice: PASS 2/2 equal · tier 3 admitted`
+   (box, off-Bazel, go1.27.3: module ac048643…, export data eb541b98…). A FAIL is the §7 answer: tier-2-only for the
+   Go sister until fixed — report the differing pair.
+
+---
+
+## JOB REQUEST W4C-E — gate (e): jank target with declared caps + Layer-2 proof only; over-declared-import fixture fails naming the capability
+
+1. **What runs**
+   ```
+   cd <R> && export VS_ENGINE=wasmtime && E=$PWD/bazel/rules_vs/docs/evidence/venue-w4c && mkdir -p $E
+   CAS=$HOME/.cache/vs-build
+   cd bazel/rules_vs/examples/w4c
+   F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=+caps,+modules"
+   bazel build $F //:jank_declared_ok 2>&1 | tee $E/build-e-ok.log
+   cp -L bazel-bin/jank_declared_ok.wasm bazel-bin/jank_declared_ok.declared.edn bazel-bin/jank_declared_ok.proof.edn $E/
+   cp -rL bazel-bin/jank_declared_ok.legjar $E/
+   bazel build $F //:jank_over_import > $E/build-e-over.log 2>&1; echo "exit $?" >> $E/build-e-over.log
+   bazel query 'kind(".*_leg|GlojureTags", deps(//:jank_declared_ok))' > $E/jank-no-tagger.txt 2>&1 || true
+   bazel aquery 'mnemonic("GlojureTags", deps(//:jank_declared_ok))' >> $E/jank-no-tagger.txt 2>&1 || true
+   ```
+2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
+3. **Needs**: the common needs (the wasi-sdk-24 tarball is fetched by sha256 c6c38aab…, ~119 MB); ~10 min.
+4. **Outputs** under `bazel/rules_vs/docs/evidence/venue-w4c/`: build-e-ok.log, the module + declared + proof EDN,
+   build-e-over.log, jank-no-tagger.txt. Expected (box, off-Bazel, same clang): declared_ok proof `:over []`, proven 7 ⊆
+   declared 8, `:tagger :none`; over_import build FAILS (exit 1) with `build-proof-leg: DRIFT //:jank_over_import jank
+   wasi:random/random not declared — proved by wasi_snapshot_preview1/random_get`; jank-no-tagger.txt shows no
+   GlojureTags action in the jank target's graph.
+
+---
+
+## JOB REQUEST W4C-E2 — gate (e'): jank SOURCE → wasm32-wasip1 under host Bazel (jank_library srcs route)
+
+Box measurement first (2026-11-29 15:33 ET, off-Bazel, the exact actions the rule runs): w4c.hello → hello.wasm
+sha256 61a367e9127021db8561ef214b8bb1ee70b2d5db42fadd4917b2f976d1bfe890, `wasmtime run -W exceptions=y` →
+"jank on wasm: 42"; build-proof-leg PASS 12 ⊆ 12; w4c.over-import FAIL naming wasi:sockets/tcp + udp
+(evidence: `bazel/rules_vs/docs/evidence/venue-w4c/jank-src/`; recipe: `bazel/rules_vs/jank/wasm/README.md`).
+
+1. **What runs**
+   ```
+   cd <R> && export VS_ENGINE=wasmtime && E=$PWD/bazel/rules_vs/docs/evidence/venue-w4c/jank-src-venue && mkdir -p $E
+   CAS=$HOME/.cache/vs-build && mkdir -p $CAS/cas
+   # stage the two CAS-only sister runtimes by digest (binaryen + wasi-sdk come from their upstream URLs)
+   B=bazel/rules_vs/jank/wasm/blobs/jank-wasm-runtime-0.1-f3d82d65-wasm32-wasip1.tar.gz
+   test "$(sha256sum $B | cut -d' ' -f1)" = 0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725
+   cp $B $CAS/cas/0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725
+   # the jank 0.1-alpha deb (jank_0.1-noble_amd64.deb) — sha256 must be ca6bf453…a0df
+   test "$(sha256sum <jank.deb> | cut -d' ' -f1)" = ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
+   cp <jank.deb> $CAS/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
+   cd bazel/rules_vs/examples/w4c
+   F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=+caps,+modules"
+   bazel build $F --execution_log_json_file=$E/exec-e2.json //:jank_src_hello 2>&1 | tee $E/build-e2-ok.log
+   cp -L bazel-bin/jank_src_hello.wasm bazel-bin/jank_src_hello.declared.edn bazel-bin/jank_src_hello.proof.edn $E/
+   cp -rL bazel-bin/jank_src_hello.legjar $E/
+   sha256sum $E/jank_src_hello.wasm > $E/SHA256SUMS
+   wasmtime run -W exceptions=y $E/jank_src_hello.wasm > $E/run-hello.log 2>&1; echo "exit $?" >> $E/run-hello.log
+   bazel build $F //:jank_src_over_import > $E/build-e2-over.log 2>&1; echo "exit $?" >> $E/build-e2-over.log
+   ```
+2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `c037da7de03c0f4915e92bb60dfc946c4fb30c46`.
+3. **Needs**: the common needs + binaryen version_120 tarball (fetched by sha256 ddb097af…, ~96 MB) + the jank deb
+   (72.6 MB, CAS-staged) + host libstdc++ dev headers for jank's bundled clang (Ubuntu: libstdc++-14-dev); ~10 min.
+4. **Outputs** under `bazel/rules_vs/docs/evidence/venue-w4c/jank-src-venue/`. Expected: run-hello.log "jank on wasm: 42"
+   exit 0; proof `:over []` proven 12 ⊆ declared 12 `:tagger :none`; build-e2-over FAILS (exit 1) with
+   `build-proof-leg: DRIFT //:jank_src_over_import jank wasi:sockets/tcp not declared — proved by
+   wasi_snapshot_preview1/sock_accept` (and the same for wasi:sockets/udp). The module digest may differ from the box's
+   61a367e9… only if the venue's jank emits different C++ for the same source (the C++ embeds no paths for user
+   namespaces' code; the runtime archive is fixed by digest) — report it either way.

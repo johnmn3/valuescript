@@ -1,0 +1,25 @@
+ 13:47:44 up 51 min,  0 user,  load average: 1.32, 1.24, 1.44
+ROW hand-loop 5000250000 med 1.74122 min 1.7399 max 1.93611 allocs/el 4.0E-5
+ROW sum-map 5000250000 med 14.02039 min 13.36376 max 18.23959 allocs/el 3.1E-4
+ROW map-filter-sum 24935791307 med 14.85254 min 14.32714 max 15.05015 allocs/el 3.1E-4
+ROW count-filter-map 50000 med 14.48931 min 14.06961 max 16.24831 allocs/el 6.8E-4
+ROW count-thread-last 50000 med 14.47094 min 14.28565 max 15.03748 allocs/el 6.8E-4
+ROW first-filter 99999 med 826.60334 min 564.34131 max 1022.78921 allocs/el 1.34498
+ROW some 100002 med 971.83553 min 961.92038 max 1104.23809 allocs/el 2.00035
+ROW mapcat-map-sum 10000600000 med 7.80979 min 7.13064 max 8.15339 allocs/el 2.9E-4
+ROW mapcat-filter 5000000000 med 7.34021 min 7.17227 max 7.78383 allocs/el 2.9E-4
+ROW take-while 4999949997 med 177.55863 min 170.70094 max 198.68055 allocs/el 0.34495
+ROW take 5000250000 med 3.02633 min 2.85237 max 3.12328 allocs/el 2.8E-4
+ROW map-indexed 9999900000 med 2.66723 min 2.58934 max 2.78274 allocs/el 2.9E-4
+ROW closure-local 2500300000 med 13.14222 min 12.54524 max 13.66126 allocs/el 2.9E-4
+ROW param-read 5000650000 med 12.84207 min 12.65453 max 18.2287 allocs/el 2.9E-4
+ROW transduce 2500150000 med 2.43387 min 2.19978 max 2.64439 allocs/el 3.1E-4
+ROW into-xf 50000 med 1265.38791 min 1171.57212 max 1383.80438 allocs/el 0.80278
+ROW sequence-reduce 2500150000 med 14.36298 min 13.58115 max 15.0679 allocs/el 3.1E-4
+ROW reduce-max 100002 med 13.0263 min 12.74182 max 14.03558 allocs/el 3.0E-4
+DONE
+
+real	1m46.575s
+user	1m48.064s
+sys	0m0.709s
+exit=0

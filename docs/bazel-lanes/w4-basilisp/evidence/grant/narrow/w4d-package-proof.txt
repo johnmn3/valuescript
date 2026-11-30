@@ -1,0 +1,16 @@
+# W4-D toolchain/build-proof.vs --package against the narrowed python.wasm.
+# W4-D tip bazel-grok/jolt-clj-body-w4d @ dba46001c2 (overlay of packaging
+# sources only; that branch was not patched). Box, 2026-11-29 7:45 PM ET.
+# Root: one-target //:mini_paths, official 5-name budget, NO spawn-grant
+# record (W4-D defaults the grant to the budget with :enforced false).
+# Runtime: python.narrowed.wasm sha256 aa68165b… (28 imports, ceiling 4).
+# Invocation:
+#   wasmtime run -W threads=y -W shared-memory=y -W exceptions=y \
+#     -W max-wasm-stack=67108864 --env PWD=<root> --dir /::/ \
+#     build-proof.wasm --package <root>
+# The same --package on the checked-in import-section fixture
+# test-fixtures/lpy-narrow/python-imports.narrowed.wasm (sha256 2ad616d3…)
+# is also PACKAGED / PROVEN, ceiling 4, :enforced false, 28 imports.
+
+build-proof: PACKAGED 1 legs of 1 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> /tmp/w4d-narrow-pkg-blob/caps.proof.edn
+  //:mini_paths :lpy proven ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"] headroom ["wasi:io/streams"] [shared runtime aa68165b…: ceiling 4 caps; proven = ceiling ∩ spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"] (:enforced false); observed ["wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"], information only · PROVEN]

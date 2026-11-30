@@ -1,0 +1,62 @@
+;; bazel.vs.edn for the plan §4.2 miniature (test-fixtures/build/mini).
+;; Base: the W3 fixture's file (claude/bazel-w3-fixture @ 737114bf78, not yet on
+;; integration at this lane's base 9f2bdd2a26) plus W4-D's additions:
+;;   · per-sister :caps budgets (§3.1) on every target — D2 is enforced on them;
+;;   · :kind :program on mini.app, and //:miniprobe a program by its :rule :glojure_program (D2 lockfile shape);
+;;   · every sister leg is LIVE, in its lane's own names (W4-D 17:33 ET swap):
+;;       :teavm   W4-A (claude/bazel-w4-teavm-b @ 5e55cfc0fe, gate-claimed pin per Coordinator 5:45 PM ET) //:mini_java_teavm, teavm_library over java/mini/TimeFiles
+;;       :lpy     W4-B (claude/bazel-w4-basilisp @ 733f486577, gate-claimed) //:mini_paths, basilisp_library over py/mini_paths.py
+;;       :glojure W4-C (claude/bazel-w4c-go-jank @ c3606e2cc9) //:miniprobe, glojure_program (go/cmd/miniprobe)
+;;       :jank    W4-C //jank/clock:clock (declared_ok, C++) and //:jank_src_hello (jank SOURCE → wasm32-wasip1)
+;;     The fixture-stated :clj / :lpy legs of mini.core are gone (W4-A's leg is :teavm, not :clj).
+;; The jank leg has no tagger by design: its :caps entry IS its declared set (§3.6).
+;; :paths is the VS/Clojure-like source tree (mini.core, mini.app, mini.unused).
+{:bazel/version 1
+ :module {:name "mini" :version "0.0.1"}
+ :paths ["src"]
+ :sisters {:vs {:runtime :wasmtime :version "45.0.1"}
+           :teavm {:runtime :teavm :version "fork 0068983c (TeaVM 0.14 wasm-gc)"}
+           :lpy {:runtime :wasm-cpython :version "3.13.18 / wasi-sdk 24 (box python.wasm 739110bc; venue 9a78637e)"}
+           :glojure {:runtime :glojure :version "go1.27.3"}
+           :jank {:runtime :jank :version "wasi-sdk 24"}}
+ :targets [{:label "//src/mini:mini.core" :sisters [:vs]
+                   :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                                "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                                "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                                "wasi:io/streams" "wasi:random/random"}}}
+                  {:label "//src/mini:mini.app" :sisters [:vs] :kind :program
+            :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                         "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                         "wasi:io/streams" "wasi:random/random"}}}
+           {:label "//src/mini:mini.unused" :sisters [:vs]
+            :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                         "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                         "wasi:io/streams" "wasi:random/random"}}}
+           ;; W4-C's Go program. Budget = W4-C's Layer-1 tagger output for it (21 names) — W4-D's choice;
+           ;; narrowing it tightens the D2 program (lockfile) gate.
+           {:label "//:miniprobe" :rule :glojure_program
+            :caps {:glojure #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                              "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                              "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:http/incoming-handler"
+                              "wasi:http/outgoing-handler" "wasi:http/types" "wasi:io/poll" "wasi:io/streams"
+                              "wasi:random/random" "wasi:sockets/instance-network" "wasi:sockets/ip-name-lookup"
+                              "wasi:sockets/network" "wasi:sockets/tcp" "wasi:sockets/tcp-create-socket"
+                              "wasi:sockets/udp"}}}
+           ;; W4-C's jank target: the DECLARED set from W4-C's build_jank_test (jank has no tagger).
+           {:label "//jank/clock:clock" :rule :jank_library
+            :caps {:jank #{"wasi:cli/stdout" "wasi:cli/stderr" "wasi:cli/exit" "wasi:io/streams"
+                           "wasi:filesystem/types" "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"
+                           "wasi:cli/environment"}}}
+                  {:label "//:mini_java_teavm" :rule :teavm_library
+                   :caps {:teavm #{"vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"}}}
+                  {:label "//:mini_paths" :rule :basilisp_library
+                   :caps {:lpy #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"
+                                 "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}}}
+                  {:label "//:jank_src_hello" :rule :jank_library
+                   :caps {:jank #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                                  "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                                  "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                                  "wasi:io/streams" "wasi:random/random"}}}]
+ :cache {:instance "team/local"}}

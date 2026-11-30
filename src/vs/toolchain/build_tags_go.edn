@@ -1,0 +1,78 @@
+;; build_tags_go.edn — the Go package-import table (Bazel build-out IMPL-PLAN §3.6, Layer 1; W4-C).
+;; Read AS DATA by vs.toolchain.build-tags-go; versioned with the rules. Every capability name below is a key of
+;; the frozen registry vs.cap/capabilities (src/vs/cap.vs, W0-B) — the loader refuses any other name.
+;;
+;; Shape:
+;;   :table/version   1
+;;   :leg             the sister leg the table tags (:glojure — W3-D's sister_runtime keyword)
+;;   :measured        where the cap sets come from (provenance)
+;;   :runtime         caps EVERY Go target carries: what the Go runtime itself imports on GOOS=wasip1
+;;   :packages        import path -> {:caps #{registry names}}        a capability row (may be #{})
+;;                                  | {:finding <kw> :reason "…"}   a FINDING: a surface no registry capability
+;;                                                                  covers; never a tag (fixture law, §3.6)
+;;   :findings        finding kw -> one-line meaning
+;;
+;; Cap sets are CLOSED over each package's transitive stdlib reach (net/http carries what os, net and syscall
+;; link in), because Layer 1 must over-approximate Layer 2: inferred ⊇ proven (the drift rule).
+;; A package absent from :packages is a TABLE GAP: the tagger reports it as a finding naming the package and
+;; the import site — it is never silently tagged with nothing.
+{:table/version 1
+ :leg :glojure
+ :measured "go1.27.3 linux/amd64, GOOS=wasip1 GOARCH=wasm go build -trimpath, imports read by build_proof's preview1 table (2026-11-29 13:55 ET, box): empty main = :runtime; fmt-only, os-only, os/exec+fmt and the miniature Go leg program test-fixtures/build/mini/go/cmd/miniprobe (net/http via minihttp; sha256 ac048643…, 28 imports) give the per-package rows below"
+ :runtime #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stdout" "wasi:cli/stderr"
+            "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"
+            "wasi:io/streams" "wasi:io/poll" "wasi:filesystem/types" "wasi:random/random"}
+ :packages
+ {;; pure computation: no host surface beyond the runtime's
+  "errors" {:caps #{}} "strings" {:caps #{}} "bytes" {:caps #{}} "strconv" {:caps #{}} "sort" {:caps #{}}
+  "math" {:caps #{}} "sync" {:caps #{}} "sync/atomic" {:caps #{}} "unicode" {:caps #{}} "unicode/utf8" {:caps #{}}
+  "context" {:caps #{}} "io" {:caps #{}} "encoding/json" {:caps #{}} "encoding/binary" {:caps #{}}
+  "time" {:caps #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}}
+  ;; wasi-capability-mapping-IMPL-PLAN §1.3: random is three protocols — ISecureRandom (wasi:random/random),
+  ;; IInsecureRandom (wasi:random/insecure), IInsecureSeed (wasi:random/insecure-seed). math/rand is the
+  ;; non-cryptographic PRNG, auto-seeded at start: the insecure pair, never the secure grant (W4-C correction
+  ;; 2026-11-29; was #{"wasi:random/random"}). On wasip1 the runtime's random_get still proves wasi:random/random,
+  ;; which :runtime carries, so inferred ⊇ proven holds unchanged.
+  "math/rand" {:caps #{"wasi:random/insecure" "wasi:random/insecure-seed"}}
+  "math/rand/v2" {:caps #{"wasi:random/insecure" "wasi:random/insecure-seed"}}
+  "crypto/rand" {:caps #{"wasi:random/random"}}
+  ;; measured: fmt-only adds fd_close, fd_fdstat_get/set_flags, fd_prestat_get/dir_name over the runtime
+  "fmt" {:caps #{"wasi:io/streams" "wasi:cli/stdout" "wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  ;; measured: os-only adds fd_read, fd_filestat_get, path_open, path_filestat_get
+  "os" {:caps #{"wasi:io/streams" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:cli/stderr" "wasi:cli/environment"
+                "wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "io/fs" {:caps #{"wasi:filesystem/types"}}
+  "path/filepath" {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "net" {:caps #{"wasi:sockets/network" "wasi:sockets/instance-network" "wasi:sockets/tcp"
+                 "wasi:sockets/tcp-create-socket" "wasi:sockets/udp" "wasi:sockets/udp-create-socket"
+                 "wasi:sockets/ip-name-lookup" "wasi:io/streams" "wasi:cli/stdin"
+                 "wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  ;; measured: the miniature program miniprobe (net/http) adds sock_accept, sock_shutdown (build_proof: tcp + udp),
+  ;; fd_readdir, path_readlink, path_remove_directory, path_unlink_file, fd_read over the runtime; the
+  ;; http interfaces are the package's intent on a component leg (headroom on wasip1, reported, not an error).
+  ;; IMPL-PLAN §1.1/§5.1/§8.1: wasi:http/incoming-handler is :direction :export (IHttpHandler — the world DECLARES
+  ;; it from a reachable handler impl, it is never an import tag) and is refused in any :caps row; the client side
+  ;; (IHttpClient) is wasi:http/outgoing-handler. Closed over net: + wasi:sockets/udp-create-socket (INetwork's
+  ;; udp-create, §1.3). W4-C correction 2026-11-29 (was: incoming-handler in, udp-create-socket missing).
+  "net/http" {:caps #{"wasi:http/types" "wasi:http/outgoing-handler"
+                      "wasi:sockets/network" "wasi:sockets/instance-network" "wasi:sockets/tcp"
+                      "wasi:sockets/tcp-create-socket" "wasi:sockets/udp" "wasi:sockets/udp-create-socket"
+                      "wasi:sockets/ip-name-lookup"
+                      "wasi:io/streams" "wasi:cli/stdin" "wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  ;; FINDINGS — never tags
+  "os/exec" {:finding :process-spawn
+             :reason "process spawn: no vs.cap registry capability covers it; on wasip1 the import set equals os's (measured) and exec fails at run time, so a tag would mint a grant the runtime cannot honor"}
+  "syscall" {:finding :raw-syscall
+             :reason "raw syscall surface: bypasses the package rows; name the higher-level package instead"}
+  "plugin" {:finding :dynamic-load
+            :reason "dynamic loading: a dynamic-reach dep (§7) — declared-caps artifact with a signed manifest, signing policy is John's call; not admitted by the tagger"}
+  "C" {:finding :cgo
+       :reason "cgo: foreign code outside the Go package table; its surface is not inferable from imports"}
+  "unsafe" {:finding :unsafe
+            :reason "unsafe: memory-model escape; no capability, reported so it is never silent"}}
+ :findings {:process-spawn "process spawn is not a capability the graph grants"
+            :raw-syscall "raw syscall surface is not tagged"
+            :dynamic-load "dynamic loading needs a declared-caps artifact with a signed manifest (§7)"
+            :cgo "cgo surface is not inferable from Go imports"
+            :unsafe "unsafe is reported, never tagged"
+            :table-gap "the package is absent from build_tags_go.edn — extend the table; never tagged nothing"}}

@@ -1,0 +1,12 @@
+GATE-B module-func-imports 24 index-crossing 23 missing 1 ["teavmConsole/putcharStdout"] extra 0 [] unattributed 0 FAIL
+GATE-C imports 25 unknown 0 proven ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"] inferred ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"] proven-not-inferred [] PASS
+GATE FAIL
+exit=1
+GATE-B module-func-imports 24 index-crossing 25 missing 0 [] extra 1 ["teavmDate/getYear"] unattributed 0 FAIL
+GATE-C imports 25 unknown 0 proven ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"] inferred ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"] proven-not-inferred [] PASS
+GATE FAIL
+exit=1
+GATE-B module-func-imports 24 index-crossing 24 missing 0 [] extra 0 [] unattributed 0 PASS
+GATE-C imports 25 unknown 0 proven ["vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"] inferred ["vsx:host" "wasi:cli/stdout"] proven-not-inferred ["wasi:clocks/wall-clock"] FAIL
+GATE FAIL
+exit=1

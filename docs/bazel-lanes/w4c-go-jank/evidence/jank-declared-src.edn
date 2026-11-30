@@ -1,0 +1,1 @@
+{:caps {:jank #{"wasi:cli/stdout" "wasi:cli/stderr" "wasi:cli/exit" "wasi:io/streams" "wasi:filesystem/types" "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock" "wasi:cli/environment" "wasi:io/poll" "wasi:random/random" "wasi:cli/stdin" "wasi:filesystem/preopens"}}}
