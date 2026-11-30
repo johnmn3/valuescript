@@ -140,3 +140,49 @@ Each delta is the measured gap between two arms above, not a hope.
 
 Behind them, each waiting on its number: the 4-worker rows (5, 8, 9), the relink bar (15) and its cut below 160 ms
 (the session's compile is 92 of its ~106–146 ms), the museum on this tip (14), eve-prune (12), binary bar (ii) (13).
+
+## 6. Unit 1 — PAR's seed in place: measured (2026-11-30, 2:30–2:52 AM ET)
+
+Branch `perfc/par-seed`: `analyzer.vs` `par-emit` hands the sequential site a number-literal INIT and a fn-literal F
+as written (`par-fn-lit?`); the engine keeps its temps. Records harvested by `bin/vs build` (session-start.vs;
+`RECORDS-CHECK: definitions 18635 · stale 0 · doubled 0`). Probe pair by `bin/vs build --link`: builder
+`060084b14f60f464`, 13 m 18 s wall on this box. Pin: `test/vs/par_seed_in_place_test.vs`, 20 passed, 0 failed on the
+pair.
+
+Shipped default switches (PAR on, F6 on), `VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/fuse_rows.vs
+100000 5`, three processes a side, load 0.75–1.1. ns an element: the median of the three process medians (their
+min–max); allocations an element, the same in every process. BEFORE: the shipped pair of `perfc/base`
+(`fuse-on-{1,2,3}.txt`); AFTER: the probe pair (`pp1-after-on-{1,2,3}.txt`).
+
+| row                                        | before                       | after                    | ratio |
+| ------------------------------------------ | ---------------------------- | ------------------------ | ----: |
+| `(reduce + 0 (map f (range n)))`           | 1,528.9 (1,076–1,560) · 2.69 | 11.5 (11.4–19.8) · 0     |  133× |
+| map → filter → map → `reduce +`            | 847.2 (725–1,193) · 1.92     | 12.5 (11.7–20.3) · 0     |   68× |
+| `(count (filter even? (map f (range n))))` | 436.0 (431–593) · 0.67       | 13.3 (11.8–19.7) · 0     |   33× |
+| map-indexed                                | 880.0 (652–918) · 1.67       | 2.1 (1.6–2.9) · 0        |  419× |
+| a stage closing over a let local           | 710.6 (634–1,180) · 1.21     | 10.3 (8.5–10.6) · 0      |   69× |
+| a stage reading a parameter                | 1,224.2 (1,110–1,508) · 2.69 | 10.8 (8.3–10.8) · 0      |  113× |
+| `(transduce xf + 0 (range n))`             | 294.9 (292–435) · 0.67       | 1.8 (1.4–2.5) · 0        |  164× |
+| `(reduce + 0 (sequence xf (range n)))`     | 790.6 (533–800) · 1.21       | 11.3 (10.5–11.4) · 0     |   70× |
+| `(reduce max 0 (map f (range n)))`         | 1,010.6 (859–1,027) · 1.34   | 10.0 (9.7–10.2) · 0      |  101× |
+| take-while                                 | 854.5 (729–901) · 1.69       | 139.2 (111–142) · 0.34   |  6.1× |
+| `(some p (map f …))`                       | 1,280.9 (1,051–1,650) · 3.35 | 798.1 (622–802) · 2.00   |  1.6× |
+| `(first (filter p (map f …)))`             | 463.4 (443–640) · 1.34       | 454.2 (355–494) · 1.34   |    1× |
+
+Every after-row sits at or under its `VS_PAR=0` column of §1 (the unit's bar: within 1.2×). Not this unit's:
+first, some, into-xf (917–953 · 0.80), mapcat (26,052–27,159 · 28.7) — units 2 and 3.
+
+Verdicts moved in §2: rows 2 (count), 3 (map-indexed, take-while), 4 (closures over locals) and 6 (the parameter
+read) read **holds on perfc/par-seed** — at the hand loop with PAR and F6 both on. They stay **regressed** on
+integration until the unit lands.
+
+Named tests on the probe pair (`pp1-named-tests.txt`): c9_fused_slice, c9_slice_codes, auto_par_scan, fold_par,
+fuse_profiles, tatwd_d3_bars, tl_04b_fusion_equals_unfused — each `VS-TEST: files=1 pass=1 fail=0 walled=0`.
+auto_par_fuse walled at its compile (`macroexpand: the macro eve.host/defcore is not loaded`) — and walls the same
+way on the shipped pair f7a16406d0478f27 without this change (`apf-shipped.txt`: same refusal, `VS-TEST: files=1
+pass=0 fail=0 walled=1`; tree perfc/par-seed, tool `VS_ENGINE=wasmtime bin/vs test`, wasmtime 45.0.1): the tip's
+own on this leg, not this unit's. Not yet re-derived on the native front, whose `vs test` compiles through the
+session.
+
+Not yet measured for this unit: the 4-worker rows (the engine arm and C9's slices are untouched by the edit, the
+sequential arm is the one that changed); the relink bar on a dev image that carries these records.
