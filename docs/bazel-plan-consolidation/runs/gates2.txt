@@ -1,0 +1,18 @@
+=== build-proof.wasm --tree /workspace/bazel-vs-impl/lanes/consolidate/vs /workspace/bazel-vs-impl/lanes/consolidate/vs/build/proof.edn
+build-proof: 383 artifacts · 3961 imports · 0 unknown · 23 refused -> /workspace/bazel-vs-impl/lanes/consolidate/vs/build/proof.edn
+exit 0
+=== check-build-gen-fresh.wasm /workspace/bazel-vs-impl/lanes/consolidate/vs
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0
+=== check-caps-drift.wasm /workspace/bazel-vs-impl/lanes/consolidate/vs
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/consolidate/vs: 379 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (8 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== check-caps-drift.wasm --root /workspace/bazel-vs-impl/lanes/consolidate/vs/test-fixtures/build/mini
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/consolidate/vs/test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file
+exit 0
+=== check-build-lock.wasm /workspace/bazel-vs-impl/lanes/consolidate/vs
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/consolidate/vs: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0

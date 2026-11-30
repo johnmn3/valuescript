@@ -1,0 +1,39 @@
+=== build-gen.wasm /workspace/bazel-vs-impl/lanes/consolidate/vs (02:10:00)
+build-gen: 548 targets -> /workspace/bazel-vs-impl/lanes/consolidate/vs/build/targets.edn
+exit 0
+=== build-starlark.wasm /workspace/bazel-vs-impl/lanes/consolidate/vs (02:10:13)
+build-starlark: 55 files -> /workspace/bazel-vs-impl/lanes/consolidate/vs · tree stamp 0856236583d7d731339bc9465a042472e705c3bc08830e62ad0d9ba1f35a80de
+exit 0
+=== build-proof.wasm --package /workspace/bazel-vs-impl/lanes/consolidate/vs/test-fixtures/build/mini (02:10:31)
+build-proof: FAIL cannot read module out/w4c/jank_src_hello.wasm of //:jank_src_hello leg :jank
+exit 1
+=== build-lock.wasm verify /workspace/bazel-vs-impl/lanes/consolidate/vs/test-fixtures/build/mini (02:10:33)
+build-lock: PASS /workspace/bazel-vs-impl/lanes/consolidate/vs/test-fixtures/build/mini/bazel.lock.edn
+exit 0
+=== build-proof.wasm --tree /workspace/bazel-vs-impl/lanes/consolidate/vs /workspace/bazel-vs-impl/lanes/consolidate/vs/build/proof.edn (02:10:35)
+build-proof: 384 artifacts · 3989 imports · 0 unknown · 23 refused -> /workspace/bazel-vs-impl/lanes/consolidate/vs/build/proof.edn
+exit 0
+=== check-build-gen-fresh.wasm /workspace/bazel-vs-impl/lanes/consolidate/vs (02:10:56)
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0
+=== check-caps-drift.wasm /workspace/bazel-vs-impl/lanes/consolidate/vs (02:11:18)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/consolidate/vs: 380 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (7 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== check-caps-drift.wasm --root /workspace/bazel-vs-impl/lanes/consolidate/vs/test-fixtures/build/mini (02:11:21)
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/consolidate/vs/test-fixtures/build/mini: 8 legs (7 manifest-only), drift holds, every proven set on file
+exit 0
+=== check-build-lock.wasm /workspace/bazel-vs-impl/lanes/consolidate/vs (02:11:22)
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/consolidate/vs: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== check-build-lock.wasm /workspace/bazel-vs-impl/lanes/consolidate/vs/test-fixtures/build/mini (02:11:26)
+check-build-lock: PASS . (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/consolidate/vs/test-fixtures/build/mini: 1 lockfiles verify · 0 EXPECT-RED fixture dirs skipped
+exit 0
+=== git status
+ M bazel/gen/gen.manifest
+ M bazel/gen/keys.edn
+ M build/proof.edn
+gates done 02:11:28
