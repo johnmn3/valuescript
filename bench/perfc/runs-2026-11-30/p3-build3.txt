@@ -1,0 +1,25 @@
+Mon Nov 30 18:15:31 UTC 2026
+ 18:15:31 up  4:13,  0 user,  load average: 6.09, 4.62, 4.15
+tree 3b4b1ddd4c951927ee4adfa30232f37123188911
+VS-BUILD stale set: 0 records in 0 files (01:18:01 PM ET)
+
+real	2m30.110s
+user	1m50.217s
+sys	0m1.967s
+VS-BUILD stale set: 0 records in 0 files (01:21:01 PM ET)
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (01:21:01 PM ET)
+VS-BUILD RECORDS-CHECK: definitions 18753 · stale 0 · doubled 0 · layout value 13143 c (01:22:58 PM ET)
+
+real	4m56.464s
+user	3m14.230s
+sys	0m2.567s
+harvest-exit=0
+VS-BUILD stale set: 0 records in 0 files (01:25:35 PM ET)
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (01:25:35 PM ET)
+VS-BUILD RECORDS-CHECK: definitions 18753 · stale 0 · doubled 0 · layout value 13143 c (01:27:56 PM ET)
+VS-BUILD linked /home/user/valuescript/.claude/worktrees/agent-a1db45b3b75e9626b/.work/pair3/link/byform.wasm 3c6bea14930971c9 (01:43:46 PM ET)
+
+real	20m48.230s
+user	17m58.267s
+sys	0m19.940s
+exit=0

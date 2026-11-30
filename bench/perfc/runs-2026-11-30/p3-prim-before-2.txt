@@ -1,0 +1,36 @@
+ 18:33:48 up  4:32,  0 user,  load average: 5.26, 6.40, 5.91
+BEFORE: shipped pair of integration be0250104688 (tree 3b4b1ddd4c95), wasmtime, VS_WORKERS=1, n=100000, run 2
+ROW long-add 4999950000 med 1.39866 min 1.39502
+ROW double-add 150000.0 med 12.66747 min 11.5546
+ROW double-mul-add 499.9999999999712 med 11.565 min 10.90753
+ROW double-cmp 99998 med 19.05208 min 15.52535
+ROW defn-call-long 5000250000 med 1.82524 min 1.74037
+ROW defn-call-double 499.9999999999712 med 11.58856 min 11.16602
+ROW closure-call 5000650000 med 1311.14025 min 1256.82181
+ROW hof-call 5000250000 med 1755.74196 min 1322.08052
+ROW protocol-mono 5000250000 med 2193.5558 min 1899.3312
+ROW protocol-bi 4999950000 med 2058.69812 min 1879.3245
+ROW multimethod-call 150000 med 25644.52807 min 23752.57801
+ROW kw-lookup 200000 med 3056.42382 min 2879.32543
+ROW map-get-int 49950000 med 3700.46818 min 3642.74817
+ROW map-assoc 1000 med 2779.41314 min 2761.92632
+ROW vec-nth 49950000 med 1005.93733 min 986.27397
+ROW vec-conj 100000 med 1657.35815 min 1507.03269
+ROW vec-assoc 1000 med 35994.1802 min 35348.76115
+ROW record-field 500000 med 4137.00592 min 3776.82405
+ROW record-new 200000 med 30911.60015 min 29000.49513
+ROW str-concat 588890 med 1788.85538 min 1761.36029
+ROW char-scan 14300 med 2370.03593 min 1672.73115
+ROW aget-long 0 med 193.68433 min 178.70035
+ROW aset-long 99999 med 1446.00061 min 1393.62958
+ROW list-walk 49950000 med 7341.70131 min 7296.35576
+ROW vec-seq-walk 49950000 med 5592.06068 min 5149.96552
+ROW vec-reduce 49950000 med 1764.93072 min 1713.08207
+ROW lazy-map-reduce 5000250000 med 13.6221 min 12.73578
+ROW atom-swap 4999950000 med 8311.31323 min 7276.56716
+ROW alloc-vec2 200000 med 52007.34104 min 46166.0089
+ROW alloc-map2 200000 med 141652.57879 min 124533.35709
+ROW kw-eq 100000 med 82.73208 min 82.2453
+DONE
+exit=0
+ 18:45:31 up  4:43,  0 user,  load average: 6.83, 5.88, 5.62

@@ -133,7 +133,16 @@ what the JVM answers on 29 of 30 rows.
 | `parse-long`, `first`, `get`, `nth` with default, `some`, … | the value or nil | T-or-nil: a tag beside the payload (Julia's small union) |
 | long `+ - * inc dec`, unary `-` | Long, or THROWS on overflow (both sides) | type-stable: a long stays a long; the overflow path is a throw, not a widening |
 | `quot`, `rem`, `mod` | Long of longs, Double if either operand is a Double | determined by types |
-| **`(/ 1.0 0)`** | **JVM throws ArithmeticException (a Long 0 divisor); VS answers `##Inf`** | a VS divergence, not a value-dependence — a defect for the numeric tower, not fixed here |
+| `(/ 1.0 0)` — see item (b) below | the JVM depends on the FORM: literal or local operands `##Inf` (the primitive `divide(double,long)`), boxed operands throw (`divide(Object,Object)`'s zero check — even `1.0 / 0.0`); VS answers `##Inf` in all seven forms | VS matches the JVM's primitive path; it differs only where the JVM's operands are boxed |
+
+**Item (b), pinned** (`bench/perfc/p3_div.clj`; receipts `p3-div-jvm.txt`, `p3-div-vs.txt` on integration's shipped pair
+be0250104688): `(/ 1.0 0)`, `(let [a 1.0 b 0] (/ a b))`, `(/ 1.0 0.0)`, `(/ 1 0.0)` — JVM `##Inf` · VS `##Inf`; the same
+three divisions over operands read from a vector — JVM `THROWS ArithmeticException` · VS `##Inf`. Not called a defect
+here: which answer VS owes for a boxed double divided by zero is a decision for the numeric tower, not P3.
+**Correction (re-derived):** the probe also tripped on P3's probe pair 3c6bea14 (`RUN-TRIP … vs.interop/type-of`). It is
+not P3's change: `(type "a")` and `(type :k)` trip the same way on that pair and answer on the shipped pair — the bare probe
+pair does not resolve `type`'s host callee (`TRIP!vs.core/host-type-of` where the shipped pair links `vs.core/vs-type-of`).
+Discriminator: a form with no number in it.
 
 One more, VS's own: an integer has more than one REPRESENTATION by value (raw below 65,536, INT32, LONG past i32 — and the
 Java shims' sum, B10). Same type, so it does not break specialization; it breaks `identical?` and the seal, and the table
@@ -183,6 +192,21 @@ Item order for the build (each a hand gate first): (a) long and double complete 
 layout change closed: typed defn instances `[flat params] → [flat results]` beside the generic entry, called where the
 site proves the signature; a non-escaping let-bound fn literal inlined; the fn value's typed entry for closures and HOFs;
 `join64`'s answer canonical (B10). (b) boolean / char / keyword. (c) tuple, named tuple. (d) struct schemas (with P1).
+
+## Item (a): who owns the vector chain's remaining cost
+
+Measured on P3's probe pair 3c6bea14 (`p3-pair3-rows.txt`, n = 100,000, 5 runs, load 6–7):
+
+- The hand two-loop shape is 538 ns, 0.34 allocations an element. That is the same as on the shipped pair (539), so the
+  inline int edge test removed nothing measurable: the `int?` call was not the cost.
+- The remaining ~500 ns is the guarded `nth` read (PLAN M3; `nth-only` 498 ns in `vec-par0-f6off-1.txt`). That read
+  belongs to **P2's typed read**, which now also owns `-f1-arm2`.
+- The 0.34 allocations are the index ≥ 65,536 boxed into `nth` (B2). That is **P3's**: a typed entry into core's readers
+  (U1 (a)).
+- The unhinted `(reduce + 0 (map (fn [x] (+ x 3)) v))` stays at 2,795 ns and 3.03 allocations an element on the default
+  switches. That is more than the plain loop's 1.69, so on the default switches this site does not take F1's indexed
+  arm; the long loop never runs there. Which lowering takes it (PAR's or another) is not traced here. That belongs to the
+  loop's owner, P2, at composition.
 
 ## What P3 built (the typed half; branch `perfc/p3-numbers`)
 

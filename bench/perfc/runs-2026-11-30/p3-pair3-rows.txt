@@ -1,0 +1,40 @@
+ 19:44:23 up  5:42,  0 user,  load average: 6.91, 6.20, 5.67
+probe pair 3c6bea14930971c9, wasmtime, VS_WORKERS=1
+== bench/perfc/p3_gate.vs 100000 5
+ROW chain 5000250000 med 2795.38369 min 2329.17776 max 3684.92933 allocs/el 3.03047
+ROW chain-long 5000250000 med 652.62179 min 601.77801 max 4587.08052 allocs/el 0.34473
+ROW today 5000250000 med 1440.18488 min 1382.91493 max 2077.86814 allocs/el 1.68577
+ROW two 5000250000 med 537.78833 min 514.9468 max 571.71224 allocs/el 0.3447
+ROW two-mixed 2.500250008833333E9 med 1022.02035 min 925.26664 max 1046.67096 allocs/el 0.84512
+ROW today-mixed 2.500250008833333E9 med 1534.45767 min 1267.61625 max 2042.982 allocs/el 1.34151
+ROW two-dbl 5.00025E9 med 2289.78323 min 1903.91007 max 3576.26203 allocs/el 2.3447
+ROW today-dbl 5.00025E9 med 2039.44799 min 1740.75794 max 3139.4662 allocs/el 2.34469
+ROW cnt-today 100000 med 634.7876 min 563.6169 max 2035.62233 allocs/el 0.34469
+ROW cnt-two 100000 med 1744.46898 min 596.53682 max 2374.28764 allocs/el 0.68933
+DONE
+exit=0
+== bench/perfc/p3_census.vs 100000
+ROW long-add 4999950000 ns 1.53019 allocs/op 8.0E-5 by-size [[32 4.0E-5] [64 2.0E-5] [128 2.0E-5]]
+ROW double-add 150000.0 ns 0.71476 allocs/op 8.0E-5 by-size [[32 4.0E-5] [64 2.0E-5] [128 2.0E-5]]
+ROW double-mul-add 499.9999999999712 ns 2.59412 allocs/op 8.0E-5 by-size [[32 4.0E-5] [64 2.0E-5] [128 2.0E-5]]
+ROW double-cmp 99998 ns 2.50535 allocs/op 7.0E-5 by-size [[32 3.0E-5] [64 2.0E-5] [128 2.0E-5]]
+ROW defn-call-long 5000250000 ns 1.57856 allocs/op 8.0E-5 by-size [[32 4.0E-5] [64 2.0E-5] [128 2.0E-5]]
+ROW defn-call-double 499.9999999999712 ns 2.43949 allocs/op 8.0E-5 by-size [[32 4.0E-5] [64 2.0E-5] [128 2.0E-5]]
+ROW closure-call 5000650000 ns 1456.58447 allocs/op 1.68588 by-size [[32 1.68582] [64 3.0E-5] [128 3.0E-5]]
+ROW hof-call 5000250000 ns 2669.41078 allocs/op 1.68587 by-size [[32 1.68578] [64 2.0E-5] [128 7.0E-5]]
+ROW protocol-mono 5000250000 ns 2126.64017 allocs/op 2.03049 by-size [[32 1.68575] [64 2.0E-5] [128 0.34471] [576 1.0E-5]]
+ROW kw-lookup 200000 ns 3765.72792 allocs/op 1.67279 by-size [[32 0.67244] [64 1.1E-4] [128 1.00013] [576 1.1E-4]]
+ROW vec-nth 49950000 ns 1225.27491 allocs/op 0.99645 by-size [[32 0.9964] [64 2.0E-5] [128 3.0E-5]]
+ROW record-field 500000 ns 5815.39526 allocs/op 2.86942 by-size [[32 0.86904] [64 1.4E-4] [128 2.00013] [576 1.0E-4] [832 1.0E-5]]
+ROW aget-long 0 ns 202.04481 allocs/op 6.0E-5 by-size [[32 2.0E-5] [64 2.0E-5] [128 2.0E-5]]
+ROW aset-long 99999 ns 1719.81824 allocs/op 0.68935 by-size [[32 0.68931] [64 2.0E-5] [128 2.0E-5]]
+ROW list-walk 49950000 ns 8469.70099 allocs/op 2.99545 by-size [[32 0.9964] [64 2.0E-5] [128 1.00003] [576 0.999]]
+ROW vec-reduce 49950000 ns 2156.30093 allocs/op 2.01045 by-size [[32 1.9964] [64 0.00402] [128 0.00603] [576 0.004]]
+ROW lazy-map-reduce 5000250000 ns 18.3646 allocs/op 3.5E-4 by-size [[32 1.8E-4] [64 8.0E-5] [128 7.0E-5] [576 2.0E-5]]
+ROW atom-swap 4999950000 ns 9766.29405 allocs/op 2.34111 by-size [[32 1.34104] [64 3.0E-5] [128 1.00004]]
+DONE
+exit=0
+== bench/perfc/p3_div.clj
+RUN-TRIP form 7 vs.interop/type-of
+exit=1
+ 19:46:04 up  5:44,  0 user,  load average: 7.10, 6.58, 5.88

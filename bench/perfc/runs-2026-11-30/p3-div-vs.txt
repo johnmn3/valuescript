@@ -1,0 +1,10 @@
+ 19:46:04 up  5:44,  0 user,  load average: 7.10, 6.58, 5.88
+VS: shipped pair of integration be0250104688, wasmtime, VS_WORKERS=1
+literal (/ 1.0 0) ["class java.lang.Double" ##Inf]
+locals (let [a 1.0 b 0] (/ a b)) ["class java.lang.Double" ##Inf]
+boxed (/ (g 0) (g 1)) ["class java.lang.Double" ##Inf]
+literal (/ 1.0 0.0) ["class java.lang.Double" ##Inf]
+boxed (/ (g 0) (g 2)) ["class java.lang.Double" ##Inf]
+literal (/ 1 0.0) ["class java.lang.Double" ##Inf]
+boxed (/ (g 3) (g 2)) ["class java.lang.Double" ##Inf]
+exit=0
