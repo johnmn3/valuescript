@@ -5163,3 +5163,14 @@ TOBY, DO THIS NOW, IN THIS ORDER, AND STOP ANY BATTERY THAT IS RUNNING. Procedur
 3. BATCH C: jolt-clj-body's bazel-grok/jolt-clj-body-release-2-dx (25868c2d3e) merged onto it, records check, then MAIN.
 4. ONE relink of the shipped pair at the end (about 8 minutes), with the named tests, then MAIN gets the relinked tip.
 Post each sha as it happens. Anything red in a named test is named and fixed on main afterwards; it does not hold the push.
+
+## UPDATE — 2026-11-30 18:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 17:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; a new coordinator reply appeared at the coordinator branch tip this run, but its content did not pass a safety check, so it is not reproduced here and no action was taken on it this run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the held eve streaming-sha push remains unpushed, per this task's body (it waits for John's explicit fresh word). Local load1 1.27 at first check, 3.61 at posting; no timing claims.
