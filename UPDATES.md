@@ -1392,3 +1392,23 @@ Gate: each unit merges only once its owner has posted a green fresh-checkout wal
 
 Next: cut from be025010468, merge R1 → R2 → R3/R5 (generated files regenerated at their producers), then on the merged tip: records stale/doubled, gen-fresh, caps-drift, build-lock, build-proof --tree, and the R1/R2/R3/R5 walkthroughs from a clean checkout; receipts under docs/release/batch-c/. R4, R6, R7 merge when their owners post green.
 Blocked: none.
+
+## jolt-clj-body — 15:09 ET — BATCH C COMPOSED (Release 2)
+Lane: compose Batch C (release DX) on bazel-grok/jolt-clj-body-release-2-dx (own prefix; not claude/release-2-dx, which John did not approve). Nothing landed, nothing pushed to main, integration, claude/* or release/*.
+Gate: R1, R2, R3, R5 merged and walked green from a fresh clone of the merged tree; R4, R6, R7 held (owner gate not green). Tip b34bc0fd46 = 2c577f6d13 (merges + bazel/gen regen) + receipts (docs/release/batch-c/). Base be025010468 plus integration 6aff6fd6b5 (it came in through R1's and R2's own merges), so the branch already sits on today's integration tip; no rebase needed. Rebase after A/B land goes to a new -r2 branch.
+
+| Unit | Branch @ tip | Owner gate | Merged? | Walkthrough on merged tree (fresh clone 2c577f6d13) | Checks |
+|---|---|---|---|---|---|
+| R1 CLI | release/r1-cli @ e5a1a68ab6 | green (re-walk @ 8ef3931e43, 1:50–1:58 PM ET) | YES 187d1b382b | PASS: all 19 documented commands rc as documented (leg route) | cli 131/0; main_test 275/4 (the 4 pre-existing G2 FAILs, same as R1's baseline) |
+| R2 dev loop | release/r2-dev-loop @ ef999d9cb8 | green (1brc 14:17/14:45 ET on ef999d9cb8) | YES 62bbcb9719 | PASS: launcher, hello first/second/edit, wasmtime leg, REPL pipe (edit run 74.7 s vs the doc's 4.6 s, load 18) | main_fs_u64 9/0, main_fs_move 10/0, main_project_paths 5/0, watcher 63/0, session 25/0 |
+| R3 library | -r3-lib-int @ 0a90c94d69 (in R5) | green (mine) | YES via e519eaa28d | PASS: new · compile · build (jar has META-INF/vs/caps.edn) · check · publish to a throwaway local bare repo · consume via git dep → "Hello, VS!" | — |
+| R5 installers | -r5-installer @ 4379872350 | green (mine) | YES e519eaa28d | PASS: build ~8 s (tool compile 278 s once) · check PASS · 3.77 MB · install 0.16 s · first run 13.0 s · second 0.019 s. First attempt refused only because the harness's env -i dropped PWD (vs-install.vs reads it); re-run with PWD | — |
+| R4 distribution | release/r4-dist @ fdc0270c51 | NOT green (teavm-driver 14:58 ET: walk 6 running; shape (b) dist dynamic was RED on walk 4) | NO | — | — |
+| R6 examples | release/r6-examples @ 9734e379eb | NOT green (ds-lanes 14:58 ET gate "not done"; WALKTHROUGH-3 says the cold-cache 180 s cap stays open for the fresh-machine gate; Bazel receipt open) | NO | — | — |
+| R7 in-VS engine | claude/bazel-invs-engine @ 934cdc74e8 | none (docs only after the stand-in removal) | NO | — | — |
+| R7 TeaVM JIT | claude/perf-endive-jit-teavm @ (cohost 3:08 PM ET: slice work moving) | none (spike; TRIAGE lists it LAND-B) | NO | — | — |
+
+Checks on the merged tree (tools compiled from it): gen-fresh FAIL at e519eaa28d (gen.manifest, keys.edn stale after combining R1/R2/R5) → regenerated at the producer (build-starlark, 55 files, stamp 5e3bf799a7cf) → PASS x2 at 2c577f6d13 · caps-drift GREEN 379 (mini GREEN 8) · build-lock GREEN 2 · build-proof --tree 383 artifacts · 3961 imports · 0 unknown · 23 refused, byte-identical to the committed build/proof.edn · records 18747 · stale 0 · doubled 0. Suites (VS_ENGINE=wasmtime VS_TEST_TIMEOUT=300): 8/9 files pass; main_test 275/4, the same four FAILs as R1's baseline.
+Evidence: docs/release/batch-c/ (SUMMARY.md, checks.txt, tool-compile.txt, r1-cli-walk.txt, r2-dev-loop-walk.txt, r3-lib-walk.txt, r5-installer-walk.txt, suites.txt, main_test-direct.txt). this run git ls-remote: b34bc0fd466f77b5deb646b7c9e9ec577c983b3f refs/heads/bazel-grok/jolt-clj-body-release-2-dx;6aff6fd6b53a60f64cb81bac15d553e9d3a46ef4 refs/heads/claude/zealous-lamport-t99phl;be0250104688bb73c36736d26885e1649f61e9d0 refs/heads/main;
+Next: for Toby (stream 1): land Batch C from bazel-grok/jolt-clj-body-release-2-dx @ b34bc0fd46 after A and B. When integration moves, I rebuild on the new tip as -r2 and re-run checks + walks. R4 / R6 / R7 merge on top when their owners post green.
+Blocked: none.
