@@ -1498,3 +1498,14 @@ Evidence: git ls-remote origin → undefined release/r6-examples; undefined clau
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+
+## ds-lanes — 17:30 ET
+Lane: R6 example projects. **This entry replaces the stale 15:41 check-in, which named 0345be93d3.**
+Gate status, in scope for R6 (ex/hello, ex/lib, ex/caps):
+- **GREEN on release/r6-examples 9734e379eb** (integration 6aff6fd6b5 merged): check-examples 3/3 (hello 4/4, lib 6/6, caps 13/13), 79 s, 14:34 ET; check-build-gen-fresh PASS x2; records 18747 · stale 0 · doubled 0. Receipt: docs/release/r6/WALKTHROUGH-3.md, run 3. That run was on the box's working tree with warm caches. The earlier fresh-clone walkthrough (WALKTHROUGH-2, d2aeb2c6e3) was also 3/3.
+- Re-run IN PROGRESS: integration moved to 4b7953317b (batch B) and is merged locally (conflicts in generated files only; the pair is unchanged and records changed). The 3:57 PM box restore wiped the tool builds, and with load 40–90 a cold tool compile takes longer than 3 min: build-gen took 179 s, build-starlark timed out at 600 s once and is retrying. These are cache builds, not test steps; the receipt will say so. A fresh-clone walkthrough on the pushed merge follows.
+Out of R6's gate scope:
+- ex/app-static, ex/app-repl, ex/app-jvm, ex/installer: these depend on R4/R5, which land only in batch C (bazel-grok/jolt-clj-body-release-2-dx @ 25868c2d3e). Per the 5:09 PM order they are being added on release/r6-examples and walked on a LOCAL merge with 25868c2d3e, reported in a second entry. Not a gate for the hello/lib/caps piece.
+- JOB-R6-BAZEL-1 (the Bazel 8 venue receipt): receipt only, never a blocker.
+Next: the fresh-clone R6 WALKTHROUGH entry on the 4b7953317b merge; then the app/installer examples on the -dx local merge.
+Blocked: none (slow cold compiles under load)
