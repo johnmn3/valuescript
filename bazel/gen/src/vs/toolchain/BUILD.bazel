@@ -477,6 +477,66 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.invs-engine",
+    ns = "vs.toolchain.invs-engine",
+    srcs = ["//:src/vs/toolchain/invs_engine.vs"],
+    deps = [":vs.toolchain.bytes"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.invs-fixture",
+    ns = "vs.toolchain.invs-fixture",
+    srcs = ["//:src/vs/toolchain/invs_fixture.vs"],
+    deps = [
+        ":vs.toolchain.build-jar",
+        ":vs.toolchain.bytes",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.invs-runner",
+    ns = "vs.toolchain.invs-runner",
+    srcs = ["//:src/vs/toolchain/invs_runner.vs"],
+    deps = [
+        "//bazel/gen/src/vs/host:vs.host.roots",
+        "//bazel/gen/src/vs:vs.cap",
+        ":vs.toolchain.build-jar",
+        ":vs.toolchain.build-proof",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.invs-engine",
+        ":vs.toolchain.sha256",
+        ":vs.toolchain.wasm",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.link-latency",
     ns = "vs.toolchain.link-latency",
     srcs = ["//:src/vs/toolchain/link_latency.vs"],
