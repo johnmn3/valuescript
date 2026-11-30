@@ -4235,3 +4235,13 @@ Moved: Wave 4 landing battery advanced on the composed tree (lanes/landing-wave4
 Running: W4-B Basilisp — gate: miniature Python dep compiles, subprocess finding fixture fires, determinism proof green · venue PASS via W4-B-3 · next: in the Wave 4 landing battery still running. W4-C Go + jank — gate: miniature Go dep builds, os/exec finding fixture fires, jank builds with declared caps and Layer-2 proof only · gates (d) and (e) green on the venue, branch unchanged this run · next: one lane fix remains — give the JankCpp action a writable HOME / cache dir (W4C-E2), then re-file E2. W4-D drift + budgets — gate: doctored module fails naming the capability, budget-violating library hard-errors, lockfile proven sets populated · next: its drift-tree is merged into the composed landing tree; verdict follows the battery. Item 9 capability Phase 1 — gate MET, in the landing battery. Wave 5 — gate: records in git are the store, tier 3 stays a local-directory stub until a dedicated artifact repo exists · declared met when Wave 4 lands, per the coordinator replies. W6 gate + prep — gate: the Wave 6 live-session demonstration on the miniature · no landing this run · next: the single Wave 6 gate job runs on J the moment Wave 4 is on integration, then the prep branch lands. Session follow-on — NOT LANDED, no change.
 Next: battery completes the remaining 13 suites plus the caps-drift and build-lock gates on the composed tree; on green, push integration and post the tip, state the Wave 5 gate met, and run the Wave 6 gate job; W4-C lane files the JankCpp HOME fix and re-files E2.
 Blocked: Wave 4 push waits only on the running battery; W4C-E2 blocked on the JankCpp HOME/cache fix. Load1 5.65 at run start, 6.96 during the battery; no timing claim beyond the lanes' own reported numbers.
+## UPDATE — 2026-11-30 00:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 23:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; no new coordinator replies since the 23:41 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 5.27 at first check, 6.99 at the final check.
