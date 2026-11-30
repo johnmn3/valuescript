@@ -9,7 +9,8 @@
    Writes go to one background thread so a cold compile does not wait on the disk; a JVM shutdown hook (and flush!)
    waits for them.
 
-   The root is -Dvs.endive.fncache=<dir>, else ~/.cache/vs-hosts/endive-fn. -Dvs.endive.fncache=off turns it off."
+   Off by default (default-on?). -Dvs.endive.fncache=on uses ~/.cache/vs-hosts/endive-fn, -Dvs.endive.fncache=<dir> that
+   directory, -Dvs.endive.fncache=off turns it off."
   (:import [java.nio.file Files Path StandardCopyOption]
            [java.nio.file.attribute FileAttribute]
            [java.util.concurrent ExecutorService Executors ThreadFactory TimeUnit]
@@ -17,11 +18,19 @@
 
 (set! *warn-on-reflection* true)
 
+(def default-on?
+  "whether the cache is on when -Dvs.endive.fncache is unset: off until it is a win on every case (cold, a new
+   program, an edit, a module seen before) against stock endive 1.2.0"
+  false)
+
 (defn root []
-  (let [p (System/getProperty "vs.endive.fncache")]
+  (let [p (System/getProperty "vs.endive.fncache")
+        dflt (str (System/getProperty "user.home") "/.cache/vs-hosts/endive-fn")]
     (cond (= p "off") nil
+          (= p "on") dflt
           (seq p) p
-          :else (str (System/getProperty "user.home") "/.cache/vs-hosts/endive-fn"))))
+          default-on? dflt
+          :else nil)))
 
 (defn- path ^Path [^String root ^String key]
   (Path/of root (into-array String [(subs key 0 2) key])))

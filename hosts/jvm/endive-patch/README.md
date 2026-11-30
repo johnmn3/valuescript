@@ -40,7 +40,8 @@ any other runner.
   difference from a cached unit, group or layout bundle.
 
 The host side is `vs.host.endive-fncache`. It is a directory cache at
-`-Dvs.endive.fncache=<dir>`, or `~/.cache/vs-hosts/endive-fn` by default; `off`
+`-Dvs.endive.fncache=<dir>` (or `=on` for `~/.cache/vs-hosts/endive-fn`); it is off by default until it beats stock
+on every case. `off`
 disables it. Writes happen on a background thread. `vs.host.endive-jit/compile-factory`
 wires it under the whole-module cache for `:endive-jit`, `:endive-point` and
 `:run-endive`.

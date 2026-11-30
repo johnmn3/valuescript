@@ -509,3 +509,8 @@ Tests:
 - Pack a group's units into one file. That cuts the file count and the disk size about 3×.
 - Build units for a fully missed group in one pass instead of one class writer per function.
 - Profile the mini-after-fib path.
+
+**Default off (2026-11-30 3:30 PM ET).** The function cache is now opt-in: `-Dvs.endive.fncache=on` (for
+`~/.cache/vs-hosts/endive-fn`) or `=<dir>`. It stays off until it is at most stock on cold and on a new program, and
+better on an edit and on a module seen before. The patched compiler jar stays wired; with no function cache it runs
+endive's stock compile path.
