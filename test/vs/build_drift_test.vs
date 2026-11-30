@@ -326,3 +326,17 @@
           lock (model/lock-with-caps {:caps {} :generated-digest "00" :resolved {} :targets {}} manifest)]
       (is (some (fn [p] (str/starts-with? p "OVER-GRANT //:mini_paths"))
                 (model/verify-lock {:lock-text (model/lock->text lock) :manifest-text (pr-str manifest)}))))))
+
+;; ── a shared runtime kept out of git carries a :pin; absent or mismatched, the gate names its producer ──────────
+
+(deftest runtime-pin-names-the-producer
+  (let [e {:runtime "out/lpy/python.narrowed.wasm"
+           :pin {:sha256 "aa68" :input-sha256 "7391" :producer "W4-B lpy-narrow @ 3ce74e7d8d"}}]
+    (is (nil? (proof/runtime-pin-problem "//:mini_paths" :lpy e "aa68")))
+    (is (nil? (proof/runtime-pin-problem "//:mini_paths" :lpy {:runtime "x.wasm"} nil)))
+    (let [m (proof/runtime-pin-problem "//:mini_paths" :lpy e nil)]
+      (is (str/starts-with? m "missing runtime out/lpy/python.narrowed.wasm of //:mini_paths leg :lpy"))
+      (is (str/includes? m "W4-B lpy-narrow @ 3ce74e7d8d"))
+      (is (str/includes? m "from input sha256 7391; expected sha256 aa68")))
+    (is (str/includes? (proof/runtime-pin-problem "//:mini_paths" :lpy e "bbbb") "has sha256 bbbb, not its pin aa68"))))
+

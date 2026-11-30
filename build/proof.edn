@@ -4,6 +4,8 @@
 ;; reader's refusal of bytes that are not a module (the reader fixtures carry such bytes
 ;; on purpose). Regenerate: build-proof --tree <tree-root> build/proof.edn
 {
+"bazel/rules_vs/tools/lpy-grant/stubs.wasm" {:proven [] :imports 0}
+"bazel/rules_vs/tools/lpy-narrow/args_impl.wasm" {:proven ["wasi:filesystem/types"] :imports 3}
 "bench/runs-2026-11-06/u0/door_bench.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"] :imports 21}
 "bench/runs-2026-11-06/u1/reds/gap_value_def/s1.probe.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"] :imports 21}
 "bench/runs-2026-11-06/u1/reds/gap_value_def/s1.shipped.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"] :imports 21}
@@ -93,6 +95,12 @@
 "test-fixtures/caps-drift/budget-lib/lib.wasm" {:proven ["wasi:cli/stdout" "wasi:sockets/tcp"] :imports 2}
 "test-fixtures/caps-drift/doctored-build/doctored.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:http/outgoing-handler" "wasi:io/poll" "wasi:io/streams"] :imports 14}
 "test-fixtures/caps-drift/program-lock/prog.wasm" {:proven ["wasi:cli/stdout" "wasi:sockets/tcp"] :imports 2}
+"test-fixtures/caps-drift/shared-runtime/python-imports.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"] :imports 42}
+"test-fixtures/lpy-grant/call-environ-sizes-get.wasm" {:proven ["wasi:cli/environment"] :imports 1}
+"test-fixtures/lpy-grant/call-sock-accept.wasm" {:proven ["wasi:sockets/tcp" "wasi:sockets/udp"] :imports 1}
+"test-fixtures/lpy-grant/python-imports.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"] :imports 42}
+"test-fixtures/lpy-narrow/python-imports.narrowed.wasm" {:proven ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"] :imports 28}
+"test-fixtures/lpy-narrow/python-imports.skel.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/tcp" "wasi:sockets/udp"] :imports 42}
 "test/vs/wasm/foreign/fib.wasm" {:proven [] :imports 0}
 "test/vs/wasm/polyglot/c/shapes-c.wasm" {:proven [] :imports 0}
 "test/vs/wasm/polyglot/go/shapes-go.wasm" {:proven [] :imports 0}

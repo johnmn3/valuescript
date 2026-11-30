@@ -58,3 +58,6 @@ __pycache__/
 # W4-B measured WASI traces (*.log is ignored globally)
 !/docs/bazel-lanes/w4-basilisp/evidence/
 !/docs/bazel-lanes/w4-basilisp/evidence/**/*.log
+
+# W4-D miniature build outputs (python.wasm copies, wasm legs) — never committed; digests live in caps.proof.edn
+/test-fixtures/build/mini/out/
