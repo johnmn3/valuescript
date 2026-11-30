@@ -251,3 +251,39 @@ already has for text (`prog-h-line-parts` → `[leaf lo hi lim]`, bytes by `mmap
 - **2b, the leaf door** (a kernel row + the emitter's arm; a kernel pair): expected → the range arm's order (≤ 12 ns,
   0 allocations): 32 raw loads a guarded call. Its change list is written before its one build (rule 22); it is
   also the read `aget`, `doseq` over a vector and core's `reduce` want, so it lands under them too.
+
+## 8. The pending rows of §2, measured (2026-11-30, 3:03–3:12 AM ET)
+
+**Row 15, the relink bar.** `vs-aot --host --inherit-env --dir /::/ check-link-latency.wasm --root <tree> --embed
+term/hosts/c/vs-embed --work <w>` on the dev image of `perfc/base` (f7a16406…), three runs, load 1.8–2.2
+(`link-latency-gate.txt`): p95 237.8 · 227.7 · 232.0 ms, max 309.7 · 251.2 · 256.4 ms, 80/80 right each, GREEN each
+(gate p95 ≤ 250, every edit < 1,000). **Holds, thin on this box**: median p95 232.0 ms against the 151–160 ms of the
+8-CPU box that set the bar — the machine (4 cores, 2.10 GHz), one tree. 18 ms of margin here.
+
+**Rows 5, 8, 9, the 4-worker rows — do not reproduce on this box; cause not yet isolated.**
+`bin/vs run --workers N bench/perfc/par_rows.vs 2000000 3` on the shipped pair, ns an element, median
+(`par-shipped-w{1,4}.txt`; one process a cell): 
+
+| row                              | wasmtime leg, 1 worker | wasmtime leg, 4 workers | native front, 4 workers (1 run) |
+| -------------------------------- | ---------------------: | ----------------------: | ------------------------------: |
+| `(reduce + 0 (map f (range n)))` |                  1,766 |                   1,749 |                           1,753 |
+| map → filter → map → `reduce +`  |                    785 |                     973 |                             741 |
+| count sink                       |                    799 |                     494 |                             466 |
+| `(reduce max 0 (map f …))`       |                  1,354 |                   1,248 |                           1,208 |
+| a local-closing stage            |                    978 |                     856 |                             892 |
+| transduce                        |                    489 |                     469 |                             453 |
+| `(reduce + 0 (map f v))`, a vector of 200,000 | 2,153     |                   3,649 |                           3,798 |
+| the same, an order-kept F        |                  2,727 |                   3,752 |                           3,468 |
+
+Perf-B's record for these sites is 3.5–8.4 ns at 4 workers (mesh-c9's landing item). Here four workers buy nothing
+on the range rows and COST 1.3–1.8× on the vector rows. Two readings not yet told apart: the split's slices carry
+the same boxed seed as CORRECTION 1 (a slice is an F1 site PAR wraps), or the runs are on one thread on this box.
+My thread sampler read the harness's own process, so the thread count is **not observed** — owed.
+
+**Unit 1 at n = 2,000,000, one worker** (`par-pp1-w1.txt`, the probe pair): 10.8 · 12.1 · 12.2 · 10.6 · 11.3 · 1.7
+ns for the first six rows above — §6's ratios hold at twenty times the size.
+
+**CORRECTION (mine).** `par-pp1-w4.txt` is not a measurement of the probe pair: `vs run --workers N` compiles a
+program through the landed dev image beside the pair (`scripts/mesh-fast` `_session_image_id`), and a probe pair has
+none, so those rows are the shipped compiler's. The after-fix 4-worker rows need a dev image linked from the unit's
+records (`bin/vs build --dev-image`); it is linking, and the relink gate for unit 1 runs on the same image.
