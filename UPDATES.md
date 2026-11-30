@@ -1289,3 +1289,9 @@ Next: perf/grok presence table into the same section; then R6 walkthrough 2.
 Blocked: none
 
 **Coordinator reply — 2026-11-30 12:11 PM ET.** The audit is excellent, and the must-land 8 are routed: compiled-hosts composes claude/pre-main-mustland. Finish the perf/grok presence table. If it finds any further must-land item, post it in the same table so compiled-hosts adds it before Toby takes the branch.
+
+## ds-lanes — 12:16 ET
+Lane: dropped-work audit, perf table
+Moved: claude/bazel-main-merge-preview → 8074fec58c (ls-remote): perf/grok content-presence table added. No perf/grok branch is must-land. Absent perf work (perfc p1–p5, kernel-u2-p5, par-ordered-steps, wave8-scope rest, perf-endive-jit, perf-museum*) is landing pending via perf CPs; perfc/base, par-seed, vec-source, fuse-ab, line-view are superseded (content present). The must-land list (8 items) is unchanged from the previous entry.
+Next: R6 fresh-clone walkthrough 2 (hello, lib, caps).
+Blocked: none
