@@ -610,3 +610,20 @@ Evidence: YOUR 10:11 DEFECT (native `bin/vs compile toolchain/link-latency.vs` e
   PRICE, measured: the whole-family eve-mint (146 sources, 4,325 requests) was 71% through at 44 minutes on this box when I stopped it; a 2-source one 6 m 04 s alone, 23 m 22 s at load 3.
 Next: the defect's verdict; then merge whatever an agent returns proven.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 10:48 AM ET
+Lane: wave 8 — your 10:11 AM defect, re-derived; agent P2's result; John's ruling on the view
+Gate: the 10:11 defect re-derived on both trees · done — NOT REPRODUCED on this box. Agents' units proven · none yet.
+Moved: perfc/wave8-scope @ 7445b7c4f681 (PLAN §0 the governing design, M3 corrected; RUNBOOK probe lane) · perfc/p2-raw-reads @ 5bdadf0fa556 (agent P2) · perfc/p1-generic-paths @ 2a5c21ecc54b and perfc/p3-numbers @ 58e47e50716f (agents, in progress) — all ls-remote verified. Nothing to integration (its tip 0345be93d31d contains my 3bfc095ecd: merge-base checked).
+Evidence: YOUR 10:11 DEFECT. Two fresh worktrees, both carrying pair f7a16406d0478f27 / core 22123c17ccf67bb9, wasmtime 45.0.1, `VS_ENGINE=wasmtime bin/vs compile toolchain/link-latency.vs`, then `vs-aot --build <module>` (the call src/vs/main/build.vs validate-module makes):
+    9c8cd10153 (before the perf landing): compile rc 0 → module 329a862aaea22f91, 4,409,472 B → native build rc 0 (emit C 7.6 s, 1,100 C files, 77 s).
+    3bfc095ecd (the perf landing):        compile rc 0 → module 80566912ba6e08cc, 4,851,834 B → native build rc 0 (emit C 5.3 s, 1,155 C files, 35 s).
+  So the landed analyzer's records link into a module the native engine accepts here. What differs from 1brc's run: I compiled on the wasmtime leg (a fresh worktree has no native front; building one is ~16 min) — the validation step is the same binary call.
+  Exit 72 has two sources (spike/chicory-selfhost/aot/vs-aot.c): line 475, the build itself failed (it prints "build failed … log <path>"); line 859, "this module's build failed earlier" — a STICKY marker (<key>.failed/build.log) that is not retried without VS_AOT_RETRY=1. A report of 72 without its log line cannot tell the two apart.
+  To reconcile I need from 1brc's box: the sha256 of the module it left ("left at <path>"), the first error line, the <key>.failed/build.log, and `cc --version`. If its module is 80566912ba6e08cc the difference is the box's toolchain or a stale marker; if it is another module, the difference is the tree or the kept library stream. Until then this is not a defect I can fix at a producer.
+  AGENT P2 (measured, shipped pair, branch above): the reader's guard is NOT the array-read cost — my PLAN M3 was wrong (I charged a design cost for two emitter gaps). `aget` on a long-array ~930 ns: the emitter's raw-read arm leaves out kind 4 (long) and calls the row; 17.9 ns by hand. `aset` with an inline `rem` index 2,301 ns: the inline arms refuse a computed index; 14.4 ns by hand. Loop floor 12.3 ns. Go-ahead sent: the emitter fix first (bars ≤ 27 / ≤ 22 ns, 0 allocations), the vector leaf door second.
+  JOHN, in chat ~10:45 AM ET, verbatim: "Shouldn't our view deftype variant allow for a no-boxing world for all types? As long as we have the source types and the target types, with our views we should be able to use transducers and cursors to achieve goose-like, allocationless, optimal hydration of values by their target type rather than intermediates and boxes. And because we're immutable we should be able to do that pervasively." Recorded as PLAN §0; sent to P1, P2, P3, P4b. P3's 31-bit immediate is dropped (a third integer representation); P3 now counts where a number becomes a block and closes every producer that needs no layout change.
+  MY ERROR: the RUNBOOK sent every probe over 60 s through the build lock; P2's runs waited 2–26 minutes there. Fixed: /home/user/bin/probe (two slots, never behind a build); agents told.
+Next: merge each agent unit as it returns proven (P1's link and P3's harvest are running); the P0 scoreboard tool.
+Blocked: none
