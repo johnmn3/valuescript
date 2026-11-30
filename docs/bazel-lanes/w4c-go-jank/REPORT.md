@@ -136,11 +136,46 @@ CAS host if repo size matters more; the MODULE pin and JOB W4C-E2 staging step s
 
 ## Venue receipts
 
-W4C-A / W4C-D / W4C-E / W4C-E2 re-filed at c3606e2cc9 (e787705b35) and re-pointed to the final tip in the follow-up
-filing. Receipts found as of 18:03: **none** (toby/coordinator-updates @ fc007cc9a7 — newest receipt there is W4A-1, not ours — and bazel-grok/ds-lanes searched;
-the 5:45 PM reply says Toby is told to run them).
+All on toby/coordinator-updates (Toby, J). Folded 22:20 ET (John t214u 21:59 ET).
+
+**Run 1 (J, 6:24–6:26 PM ET, at the c037da7de0 filing): A, D, E, E2 FAIL.** A/D: the glojure pin c1ba8325… was a
+wasip1/wasm build (GOOS/GOARCH leaked into the box shell) → re-pinned to the reproducible linux/amd64 static build
+3150d5b9… (2caee1d22d). E/E2: the jank deb was absent on J (the PPA URL serves other bytes) → committed to the CAS
+stand-in (2caee1d22d); the cc route fetched sister_jank through attr defaults → jank_library became a macro (21476d9450).
+Re-filed at 21476d9450 (3a4359d416).
+
+**Run 2 (J, re-filed pin 21476d9450, venue checkout /home/john/j/w4c-venue2):**
+
+| Job | Receipt (ET) | Result | Measured |
+|---|---|---|---|
+| W4C-A gates a/b/c | 8faabaeaae 21:23 | **PASS** | GLJ-DIGEST 3150d5b90430aef5387bddeb43abf9cd2932698eb3e4fa99ca82319803640c1e exactly (static x86-64 ELF); build exit 0, 31 actions, 175.5 s; miniprobe.proof.edn `:over []` proven 14 ⊆ inferred 21 (the box numbers); execer.caps.edn one `:process-spawn` finding `os/exec` line 8, no exec-derived cap |
+| W4C-D gate d | 6c89d30326 21:27 | FAIL (filed command) | both builds green (14 actions each, reversed order, two output bases); the filed `cquery … //:minihttp //:miniprobe` got two positionals (`unexpected token`), stderr was swallowed, nothing was copied. Hashed read-only by the venue: all nine outputs byte-identical across bases (miniprobe_wasm f4ac33d74a31d38c…, minihttp_go.a 093cbc57…, miniprobe_wasm.a 8f4d7157…) — the determinism substance holds |
+| W4C-E gate e | a675c911b4 21:29 | FAIL (JankWasm action) | deb blocker gone, cc route fetches only wasi-sdk; `'cstdio' file not found` in the compile; header present in the pinned tarball; no GlojureTags in the jank graph |
+| W4C-E2 gate e' | a256135440 21:34 | FAIL (repo rule) | both CAS inputs staged by digest; sister_jank held only debian-binary, control.tar.zst, data.tar.zst → `missing input …usr/local/bin/jank`; identical under Bazel 9.3.3 and 8.9.0 |
+
+**Fixes, e34ea028b4 (each with a static test that fails on the old code: rules_vs_w4c_static 86/86 now, 70 pass / 16
+fail on 21476d9450):**
+- D: one cquery expression `'//:minihttp + //:miniprobe'` (b side reversed), stderr to cquery-a/b.log, an empty result refused.
+- E: root cause — clang 18 adds `<sysroot>/include/wasm32-wasip1/c++/v1` only after reading the libc++ version from
+  `<sysroot>/include/c++/v1`, which is EMPTY in wasi-sdk 24; a Bazel sandbox has no empty directories, so libc++ was never
+  on the path although every header was an input. `_cc_module` now passes `-isystem` to that directory (found among
+  llvm.files, refused by name if absent). Box, 22:03 ET, in a file-symlink forest of the pinned tarball with the rule's
+  flags: without it the venue's error reproduces; with it, declared_ok PASS proven 6 ⊆ declared 8 and over_import DRIFT
+  wasi:random/random (proven 8 ⊆ 8 over 1). The filed "7 ⊆ 8" came from the fixture build without the rule's -O2 -s.
+- E2: Bazel's `download_and_extract(type = "deb")` unpacks only the ar layer. The sister extension now extracts
+  data.tar.{zst,xz,gz,bz2} or data.tar with strip_prefix, deletes the ar members, and fails by name if the entry is missing.
+  Box, 22:14 ET: ar → data.tar.zst gives usr/local/bin/jank (entries carry `./`); all four source-route actions run by
+  hand in a forest → "jank on wasm: 42", PASS 12 ⊆ 12, module 393ff4f7… (the 15:33 run's 61a367e9… used other paths).
+
+Box verification at e34ea028b4: buildifier --lint=warn clean (jank/defs.bzl, sister/extensions.bzl); bazel_parse_check,
+build_jank, build_starlark, build_starlark_fresh, cap_registry, rules_vs_w4c_static all PASS; check-build-gen-fresh PASS.
+Bazel was not run on the box.
+
+**Re-filed: D, E, E2 at e34ea028b4 (6898545a7d).** Venue: J, bilbo or frodo, whichever runs first (John t212u/t213u).
+
+**Run 3 (J, 10:52 PM ET, at be29d7985c, Bazel 8.9.0):** W4C-D **PASS** (533d4d7c97: both builds exit 0, the one-expression cquery copies, digests equal — minihttp_go.x 99201454…, miniprobe_wasm f4ac33d7…; filing nit: check-build-twice needs tree-relative paths → fixed 5339c11556). W4C-E **PASS** (4e02937e02: -isystem cures cstdio; proof `:over []` proven 7 ⊆ declared 8 — the venue measurement; the box forest hand-run read 6; over_import DRIFT wasi:random/random verbatim; no GlojureTags). W4C-E2 FAIL lane-side (6671020442: deb extraction proven, usr/local/bin/jank runs; JankCpp died building jank's PCH under HOME=/) → 5339c11556 gives JankCpp a declared writable HOME (box: HOME=/ reproduces, relative HOME builds the PCH, C++ byte-identical; rules_vs_w4c_static 92/92, old 88/4). **Re-filed: W4C-E2 only, at 5339c11556 (4a8433f92e).** Gates (a) (d) (e) are venue-green; (e') waits on E2.
 
 ## Waits (by name, none blocking the box gate)
 
-Venue receipts (Toby); stream 1 landing of W3-D (claude/bazel-w3-sisters) for the glojure sister_runtime in
-integration; DYNAMIC-REACH signing policy (John).
+Venue receipt for W4C-E2 at 5339c11556 (J, bilbo or frodo); stream 1 landing of W3-D (claude/bazel-w3-sisters)
+for the glojure sister_runtime in integration; DYNAMIC-REACH signing policy (John).

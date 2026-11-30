@@ -53,4 +53,16 @@
                :smoke "glojure v0.7.22"
                :no-rebuild true}
  :trust-tier :team/local
- :note "rehearsal blob on disk only, not committed; later rebuilds are not the CAS digest"}
+ :note "rehearsal blob on disk only, not committed; later rebuilds are not the CAS digest"
+ ;; W4-C re-derivation, 2026-11-29 21:10 ET (Coordinator 8:14 PM ET re-derive-now; venue receipt W4C-A J = d0233950…).
+ ;; The MODULE.bazel sister_glojure pin. Not committed as a blob: the venue rebuilds it (JOB W4C-A step 1).
+ :w4c-pin   {:command "GOOS=linux GOARCH=amd64 GOAMD64=v1 CGO_ENABLED=0 GOEXPERIMENT= GOTOOLCHAIN=go1.27.3 GOFLAGS=-buildvcs=false go build -trimpath -o glj ./cmd/glj"
+             :sha256 "3150d5b90430aef5387bddeb43abf9cd2932698eb3e4fa99ca82319803640c1e"
+             :size-bytes 30001045
+             :kind "static ELF x86-64; equal from two checkout dirs and a fresh GOCACHE"
+             :superseded {"c1ba83251ee20b63f97b80336f6dc88065cd0809cd5cfc03ee78ad199e123fdd"
+                          "GOOS=wasip1 GOARCH=wasm leaked from the box shell at 14:14 ET — a wasm module, not linux-amd64"}
+             :not-pinned {"7e89bf5e6367f215768ccb3dad06eda96ed6fd99dd0b7b5bb87c6f9ffbdd4883"
+                          "box linux/amd64 cgo on (default with gcc on PATH): dynamically linked via host gcc/glibc"
+                          "d02339501428938dc1ae3d1327adbed8615b6705342a421d29a2c8a7c848b312"
+                          "J (venue receipt W4C-A): filed command without GOOS/GOARCH/CGO_ENABLED on J's host"}}}
