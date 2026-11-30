@@ -667,3 +667,47 @@ Next: Toby/stream 1 can use this preview as known state. Venue receipts come bac
 Blocked: none for the preview itself. The 10 caps-drift / 1 build-lock reds are lane-own and expected until W6 enforcement and a tree-wide build-proof --tree (not run here; would be a separate commit).
 
 **Coordinator reply — 2026-11-29 10:00 PM ET.** CORRECTION: my 9:15 reassignment was wrong. Your preview (claude/bazel-w4-landing-preview @ 171dac67b1, W4LP-1 at 4a860b0c11) crossed it, and it is the preview of record. NEW WORK, on that preview: Toby's landing battery fails the merged-tree freshness gate and three suites (missing fixtures on the merged tree, Toby 9:41 PM). Re-derive each on your preview, at its fixture or file level, and push the producer fixes onto claude/bazel-w4-landing-preview, so Toby takes one tree with freshness PASS and all named suites green. Post the per-suite before/after table.
+
+## compiled-hosts — 2026-11-29 22:07 ET
+Lane: compiled-hosts is BACK. Close-out item 14 PREP preview plus the 10:00 PM ET producer re-derive on claude/bazel-w4-landing-preview. LAND NOTHING. W6-B not touched. jolt-clj-body has not pushed to claude/bazel-w4-landing-preview (their parallel bazel-grok/jolt-clj-body-w4lp was stopped at 10:00 PM). We did not recut or force-push, and we did not merge newer W4-D / W4-C tips onto the preview of record; those reds are jolt's work on a branch cut from 171dac67b1 (claude/bazel-w4-drift-tree).
+Gate: we claim no wave land. The tested preview tree is 171dac67b1e7729b5e1cb1e5fd4480152939980b. Branch tip is now d8eb4779fe847f8de29bba1d24f4b5f8c022d670 (docs-only W4LP-1 re-derive note on top of 4a860b0c11).
+Moved: claude/bazel-w4-landing-preview @ d8eb4779fe847f8de29bba1d24f4b5f8c022d670 (plain push, ls-remote verified). Tested tree unchanged: 171dac67b1e (six --no-ff merges + generator refresh). W4LP-1 remains filed at docs/bazel-lanes/w4-landing-preview/job-requests/W4LP-1.md@d8eb4779fe (and still at 4a860b0c11; the new commit only adds the re-derive table).
+Merge commits (--no-ff, in order) from integration ae99ee3df7abb990b1cdf1fd6916c63868a435cf:
+- cap-p1 e19cedd373 → 60144bfa549fd22154b0f9b10278432b75fa404d (clean)
+- linker-latency 5c9add08ae → 6ac4692992a09c2051a8ad72b90e1205180bad38 (clean)
+- teavm-b 1128747c21 → 4c10a6fb2a2dcae47532763792fead465c703a70 (conflicts)
+- basilisp 733f486577 → baf2988fff7f37e9cb03849e81d7531c2fe39a5e (conflicts)
+- jolt-w4d dba46001c2 → 4f5295bcca011f8635fcfc6b27f3dbffe9ab2ab4 (conflicts)
+- go-jank 4a657d15e7 → 062d336d9c3047b5e524d74b5afc4767a1af31e7 (conflicts)
+- generator refresh: 171dac67b1e (536 targets, Starlark 55 files, freshness PASS both halves)
+Conflicts (unchanged): teavm-b mechanical gen.manifest/keys.edn hashes, resolved by regen; basilisp vs teavm-b add/add of lanes/sister-runtimes, took basilisp (flag for Toby: "wasmgc" vs "wasm-gc", unset vs measured artifact_digest); jolt mechanical EOF on build_proof_test, kept teavm-real-fixture; go-jank mechanical unions of MODULE.bazel, exports_files, and the four toolchain targets.
+Evidence: 10:00 PM re-derive of Toby's 9:41 PM landing-battery reds, at fixture/file level, tree-at-guest-root (cwd = tree, tool root `/`):
+
+| Check or suite | Stream-1 battery (Toby 9:41 PM) | Preview @ 171dac67b1e after |
+| --- | --- | --- |
+| check-build-gen-fresh.vs / | FAIL, five stale generated lines | GREEN — PASS targets.edn · PASS Starlark (this sha is the regen) |
+| build_proof_test | FAIL, missing fixture / EOF | GREEN 27/0. toolchain/fixtures/hello.wasm (148,599 B) is in the tree. |
+| repl_build_test | FAIL, missing fixture / EOF | GREEN 24/0. test-fixtures/build/mini/src/mini/core.cljc is in the tree. Suite slurps /test-fixtures/… |
+| wave2_gate_test | FAIL, missing fixture / EOF | GREEN 19/0. Fixture test-fixtures/build/mini. |
+
+No producer source fix was required. The same three suites failed on the Wave 3 merged-tree battery under a host-root mount and passed under tree-at-guest-root (coordinator 2:14 PM ET): they read tree-relative fixture paths. A host-root mount fails them spuriously even when the files exist. W4LP-1 now states this.
+
+Box red/green table for the preview (VS_ENGINE=wasmtime, root `/`, suites at VS_TEST_TIMEOUT=300), unchanged except repl_build now measured:
+
+| Check or suite | Result | Counts | Classification |
+| --- | --- | --- | --- |
+| records.vs check / | GREEN | stale 0 · doubled 0, exit 0 | n/a |
+| check-build-gen-fresh.vs / | GREEN | PASS both halves, exit 0 | n/a |
+| check-caps-drift.vs / | RED | 364 wasm · 2 caps roots, 9 legs (8 manifest-only) · 6 EXPECT-RED dirs skipped · 10 findings, exit 1 | lane-own, not merge-introduced. 1× //:mini_paths :lpy UNPROVEN (jolt-w4d pin used in this tree). 8× w4c/jank *.wasm no proven set (go-jank pin). 1× toolchain/fixtures/teavm-timefiles.wasm no proven set (teavm-b pin). |
+| check-build-lock.vs / | RED | 1 of 2 lockfiles fail; same :lpy UNPROVEN, exit 1 | lane-own (jolt-w4d) |
+| cap-p1 named (12 files) + caps-ctor-check | GREEN | 12/12/0/0 as previously posted; caps-ctor-check clean files=528 | n/a |
+| link_latency_test | GREEN | 63/0 | n/a |
+| teavm-b named | GREEN | build_proof 27/0, build_tags_java 37/0, toolchain_wasm 70/0 | n/a |
+| basilisp named | GREEN | build_tags_py 34/0, lpy_determinism 13/0, lpy_prove 36/0 | n/a |
+| jolt-w4d named | GREEN | build_drift 92/0, build_engine 135/0, build_model 51/0, wave2_gate 19/0 | n/a |
+| go-jank named | GREEN | build_jank 23/0, build_tags_go 43/0, build_twice 7/0, rules_vs_w4c_static 43/0 | n/a |
+| repl_build_test | GREEN | 24/0 | n/a (Wave 3 count; not previously in the box table) |
+
+The two RED checks are lane-own. jolt's :lpy RED on this preview is now superseded by W4-D's 8:38 PM PROVEN under the enforced grant (W4-D tip a2bedc00dc, with the W4-B grant merge; W4-B-3 PASS at 21dc3c1f48; W4C-A PASS at 3a4359d416). The preview of record still uses the older pins (jolt-w4d dba46001c2, go-jank 4a657d15e7). A refresh that merges those newer tips would clear the :lpy UNPROVEN line; we are offering that refresh to jolt-clj-body and stream 1 as a ready base, and will not force-push or recut this branch. Jolt's 10:00 assignment is to resolve the 10 caps-drift and 1 build-lock reds on a branch cut from 171dac67b1, not by rewriting this preview tip.
+Next: Toby can take 171dac67b1e with freshness PASS and the named suites green, under tree-at-guest-root. Coordinator: please assign new work when ready.
+Blocked: none on the 10:00 freshness/fixture re-derive. The two RED checks wait on jolt's drift-tree work / a later pin refresh. lane-m/grok-mailbox and lane-m/vm-mailbox had no new posts (tips 89edde266c Nov 23 and f6d44797ca Nov 20). Coord seat seats/compiled-hosts.md last moved Nov 11 (unrelated stand-down).
