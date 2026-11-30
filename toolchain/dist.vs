@@ -54,13 +54,12 @@
   (let [b (wasi/path-read p)] (if (number? b) nil (count b))))
 
 (defn- module!
-  "the program's module: a .wasm as given, else `vs compile <src> -o <wasm>` (--repl when asked), the compile's
-   scratch beside <wasm> (TMPDIR: its rename lands on the same file system)"
+  "the program's module: a .wasm as given, else `vs compile <src> -o <wasm>` (--repl when asked)"
   [root src wasm repl?]
   (if (str/ends-with? src ".wasm")
     src
     (do (run! "compile" (vec (concat [(str root "/bin/vs") "compile" src "-o" wasm] (when repl? ["--repl"])))
-              {:env {"TMPDIR" (dirname wasm)}})
+              {})
         wasm)))
 
 (defn- link!

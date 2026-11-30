@@ -202,10 +202,23 @@
           (mkdir p)
           (directory? p))))
 
+(declare unique)
+
 (defn rename
-  "Moves `from` to `to` (one rename: same file system); true when it moved."
+  "Moves `from` to `to`; true when it moved. One rename when both are on one file system; a file across file systems
+   (a scratch under TMPDIR on another, e.g. a tmpfs /tmp — the host's EXDEV, which WASI does not name apart) is copied
+   beside `to`, renamed onto it (so `to` still appears whole, at once) and `from` removed. MEASURED before (2026-11-30
+   11:01 AM ET, R4, release/r4-dist @ 0345be93d3; /tmp and /workspace on two disks): `vs compile hello.vs -o
+   /workspace/…/hello.wasm` died `compile: cannot write …` at its publish; with TMPDIR on /workspace it wrote."
   [from to]
-  (= 0 (wasi/path-rename from to)))
+  (or (= 0 (wasi/path-rename from to))
+      (let [b (wasi/path-read from)
+            side (str to ".mv." (unique))]
+        (and (not (number? b))
+             (= 0 (wasi/path-write side b 0))
+             (if (= 0 (wasi/path-rename side to))
+               (do (wasi/path-unlink-file from) true)
+               (do (wasi/path-unlink-file side) false))))))
 
 (defn unlink [p] (= 0 (wasi/path-unlink-file p)))
 

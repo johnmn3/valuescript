@@ -135,6 +135,10 @@
                                         THE BUILD (toolchain/vs-build.vs, on the native launcher): the records'
                                         stale set re-minted (kernel ports, the corpus harvest), the check, the
                                         link and the land; `vs build mint|eve-mint …` its other verbs
+  vs dist static|dynamic|jvm <app.vs|app.wasm> -o <out>
+                                        a distribution of one program (toolchain/dist.vs,
+                                        docs/release/DISTRIBUTION.md): a static executable, a dynamic one
+                                        with the REPL compiled in, or a jar for the JVM runner on Endive's JIT
   vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>
                                         (xterm.js); every edit is saved as it is made · C-q quit · C-z undo;
                                         --debug runs the editor with its names attached (named backtraces);
@@ -668,6 +672,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (= verb "edit") (edit-verb ctx args)
       (= verb "inspect") (inspect-verb ctx args)
       (= verb "build") {:do :build :verb "build" :args args}
+      (= verb "dist") {:do :dist :verb "dist" :args args}
       (contains? #{"src" "src!"} verb) (src-verb ctx verb args)
       (clj-word? verb) (clj ctx argv)
       ;; the front's own children (vs.main.test): a --jobs file, a bounded windowed / core compile — the bash's
