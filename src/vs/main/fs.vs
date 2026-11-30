@@ -46,6 +46,22 @@
 (defn- u64 [s k]
   (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (bit-or (bit-shift-left v 8) (.charCodeAt s (+ k j)))))))
 
+;; The same u64 field as its unsigned decimal, the digits `stat -c %i` and mesh.c's %llu print: a stat signature is a key
+;; string, so the negative twin above must not reach it. MEASURED before (2026-11-30 4:55 PM ET, wasmtime 45.0.1, the leg's
+;; `vs run` of fs/stat-sig): wasmtime's WASI answers dev 1 and a hashed 64-bit inode (README.md 1:-4182734679104603569:7877:…,
+;; bin/vs 1:-8794490173042528422:…), so the kept line read `1:-4182…` and run_cache_key_test's line-format case failed on the
+;; leg (33/1) while the native front, whose inodes are the host's and small, passed. Split at 2^32 so no step leaves the
+;; i64: hi = bytes 4–7, lo = bytes 0–3, u = hi·2^32 + lo; u/10 = (hi quot 10)·2^32 + ((hi rem 10)·2^32 + lo) quot 10.
+(defn- u32-at [s k]
+  (loop [j 3 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+
+(defn- u64-dec [s k]
+  (let [hi (u32-at s (+ k 4)) lo (u32-at s k)]
+    (if (< hi 2147483648)
+      (str (+ (* hi 4294967296) lo))
+      (let [t (+ (* (rem hi 10) 4294967296) lo)]
+        (str (+ (* (quot hi 10) 4294967296) (quot t 10)) (rem t 10))))))
+
 (defn- dirents
   "[names last-cookie] of one fd_readdir buffer (24-byte header: d_next u64 · d_ino u64 · d_namlen u32 · d_type u8,
    then the name)."
@@ -169,7 +185,7 @@
   [p]
   (let [r (wasi/path-filestat p)]
     (when-not (number? r)
-      (str (u64 r 0) ":" (u64 r 8) ":" (u64 r 32) ":" (u64 r 48)))))
+      (str (u64-dec r 0) ":" (u64-dec r 8) ":" (u64-dec r 32) ":" (u64-dec r 48)))))
 
 (defn mtime
   "The modification time of the file at `p` in nanoseconds, or nil."

@@ -108,6 +108,15 @@
     (is (re-matches #"[0-9]+:[0-9]+:[0-9]+:[0-9]+ [0-9a-f]{64}" (or line "")))
     (is (str/ends-with? (or line "") (b/sha256-hex "builder kept")))))
 
+;; EVERY FIELD UNSIGNED (2026-11-30 4:55 PM ET): wasmtime's WASI answers a hashed 64-bit inode, half of them >= 2^63; the
+;; signature prints each u64 as its unsigned decimal (stat -c and mesh.c's %llu), never the negative twin. 32 files: on the
+;; leg the chance none of them reaches the top bit is 2^-32, so the >= 2^63 arm is exercised every run there.
+(deftest every-stat-sig-field-is-an-unsigned-decimal
+  (doseq [i (range 32)]
+    (let [p (put! (str scratch "/sig/f" i ".bin") (str "file " i))
+          s (fs/stat-sig p)]
+      (is (re-matches #"[0-9]+:[0-9]+:[0-9]+:[0-9]+" (or s "")) (str p " " s)))))
+
 (deftest a-kept-line-of-another-signature-is-not-believed
   (let [p (put! (str scratch "/forged/valuescript.wasm") "builder true")]
     (put! (kept-file p) (str "1:2:3:4 " (b/sha256-hex "builder forged")))
