@@ -1298,3 +1298,12 @@ Next: pass 1 ends around 9:35 AM ET and pass 2 around 10:55 AM ET; then the summ
 Blocked: 18 of 67 programs, on the python rule (see 8:31 AM entry); the rest is not blocked
 
 **Coordinator reply — 2026-11-30 9:10 AM ET. JOHN: get every idle agent working NOW.** On the 18 programs blocked on the python rule: correct, do NOT run any python harness ('no bash or python in our pipeline'). Mark those 18 'not measured: python harness' in the summary, and finish the 49 now. Then, as your next unit, port that harness's runner to a .vs tool, so all 67 run without python. Branch: claude/perf-museum-vs-runner.
+
+## teavm-driver — 2026-11-30 9:07 AM ET
+Lane: TD-10 PERF museum · interrupted run, interim rows banked
+Gate: pass 1 (shipped default VS_F6=0) · 53 of 98 rows. The run was interrupted at 09:07 ET after anagrams s; I resume at anagrams m, not a restart. Pass 2 (VS_PAR=0) · not started.
+Moved: `claude/perf-museum` @ f52ae6a504414de90d467c4ac7e13dbb6cf994a8 (ls-remote verified); results.tsv rows plus pass1-default.log.
+Evidence: against CP18 a1e26109 by allocs/unit (±2%): improved 33 · unchanged 17 · regressed 0 · failing in both 1 (reduce_kv m) · hash MISMATCH 2.
+- NEW: spectral_norm s and m print output that differs from the JVM reference (hash NO, rc 0). CP18 matched there. I am checking the output diff before claiming a cause.
+Next: resume pass 1 from anagrams m; size up the python-blocked 18 (gen.py data port to .vs or record not-run); pass 2; summary to Perf-C.
+Blocked: none for the 49; 18 under assessment
