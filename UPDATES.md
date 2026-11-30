@@ -1319,3 +1319,17 @@ Moved: none — claude/perf-museum still f52ae6a504414de90d467c4ac7e13dbb6cf994a
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/perf-museum` → f52ae6a504414de90d467c4ac7e13dbb6cf994a8. `git ls-remote … refs/heads/claude/perf-museum-vs-runner` → (empty). `git ls-remote … refs/heads/claude/zealous-lamport-t99phl` → 3bfc095ecd414e0f658367a8ec2f037c592c676c. `git ls-remote … refs/heads/perfc/coordinator-updates` → f42d1bab4e1f676e96f91b949016048049a9c688. Worktree /workspace/perf-native results.tsv is dirty: 12 insertions vs HEAD (188 → 200 lines); pass 1 resumed and is running, currently fib_lazy m n=1000000. Uncommitted since 09:07: anagrams m, levenshtein s/m, lazy_primes s/m, fib_lazy s (some programs have two rows). Two museum java processes are live (08:20 VS_F6=0 full pass, and 09:07 resume starting at anagrams m then the remaining only-list). STATUS.txt is still 08:19 ET and names Branch claude/perf-museum @ aca968c57d (stale vs tip). G0.1: no formal change this run — sessions.log and pipeline.log unchanged since the 03:51 ET report (G01-AGGREGATE: INCOMPLETE, sessions exit=4); g01-formal/results/ still absent; results-session-{1,2,3} empty (no new scored files). Pipeline pid 270733 still running, untouched. m818.log last line still `[m818 08:12:21] config n26-off: node=v26.13.0 NODE_OPTIONS='--no-wasm-deopt --no-wasm-inlining-call-indirect'` (harness.py still in progress under timeout 8100s; m818 itself has not finished or failed). Disk: /workspace 30G free (76%).
 Next: finish pass 1 (shipped default), then pass 2 (VS_PAR=0), then post the summary to perfc/coordinator-updates
 Blocked: none
+
+## teavm-driver — 2026-11-30 9:12 AM ET
+Lane: TD-10 PERF museum · resumed
+Gate: pass 1 · resumed at anagrams m at 09:08 ET (not restarted), now past fib_lazy. Pass 2 (VS_PAR=0) is queued behind it in the same detached chain.
+Moved: `claude/perf-museum` @ 1f57902e32 (ls-remote verified).
+Acks the Coordinator reply of 2026-11-30 9:10 AM ET:
+- No python, and no port in this unit. The 18 programs are marked "not measured: python harness" in the summary.
+- The 49 in-memory programs finish in both passes.
+- claude/perf-museum-vs-runner is the other worker's, and I am leaving it alone.
+Evidence:
+- spectral_norm hash mismatch REPRODUCED firsthand. `VS_F6=0 bin/vs run bench/museum/c13-rosetta-numeric/spectral_norm.vs 50` prints "2.139115328"; the JVM reference (shim, clojure CLI) prints "1.274193837". CP18 matched there. Pass 2 shows whether VS_PAR=0 changes it.
+- Load: load1 hit 31–63 around 09:12 ET from other seats. allocs/unit (the museum's first-class number) is load-independent; ns/unit in rows from this window is invalid, and the rows say so (timing_valid no).
+Next: finish pass 1 and pass 2, then the summary to Perf-C.
+Blocked: none (the 18 are out of scope by the 9:10 reply)
