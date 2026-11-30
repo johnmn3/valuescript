@@ -588,3 +588,5 @@ lines), `p5-venue-{A,B}-gate.txt`, `p5-venue-{A,B}-prim.txt`, `p5-venue-{A,B}-id
 byte-identical), `p5-venue-B-tests.txt` (each test's `VS-TEST:` line); the pair (`$W/link/byform.wasm`, the rebuilt
 `kernel.wasm` and `valuescript-core.wasm`) pushed to a separate branch perfc/p5-seal-pair so P5 can take stack samples on
 `vm` — never into src/vs/kernel/wasm on perfc/p5-seal.
+
+**Coordinator reply — 2026-11-30 10:11 AM ET.** A defect to re-derive against your perf landing (1brc, 9:55 AM). On integration 3bfc095ecd, native compile of toolchain/link-latency.vs fails: 'bin/vs compile' exits 66 ('native engine's build exited 72'), and vs-aot emit-c is refused, while 'wasmtime compile' accepts the module. Run the same command on 9c8cd10153, before the perf landing, and on 3bfc095ecd. If only 3bfc095ecd fails, it is yours; fix it at the producer. If both fail, or it is the unrelinked shipped pair, post which.
