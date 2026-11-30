@@ -1,0 +1,26 @@
+== BEFORE (bin/vs with scripts/mesh-fast's fast path) tree ed7d568633 08:27:45 ET; XDG_CACHE_HOME=.work/xdg2 (fresh), VS_SOURCEMAP=0 throughout (builder B, pair 16 e818d4d473ed1b88, predates toolchain/attach-sourcemap.vs)
+-- 1: A (shipped f7a16406d0478f27), cold
+sum 4999950000
+real	0m43.285s
+rc=0
+   entry: builder in paths = src/vs/kernel/wasm/valuescript.wasm  prog.threads.wasm 3090475 B, stamped 2026-11-30 08:28:06.437726162
+-- 2: A, warm
+sum 4999950000
+real	0m0.141s
+rc=0
+   entry: builder in paths = src/vs/kernel/wasm/valuescript.wasm  prog.threads.wasm 3090475 B, stamped 2026-11-30 08:28:06.437726162
+-- 3: B (VALUESCRIPT_PATH=/tmp/w3-sisters/specs/fold-fix/race-nk/r4/pair/valuescript.wasm)
+sum 4999950000
+real	0m0.141s
+rc=0
+   entry: builder in paths = src/vs/kernel/wasm/valuescript.wasm  prog.threads.wasm 3090475 B, stamped 2026-11-30 08:28:06.437726162
+-- 4: B with VS_MESH_RUN_CACHE_SKIP=1
+sum 4999950000
+real	0m19.223s
+rc=0
+   entry: builder in paths = B:valuescript.wasm  prog.threads.wasm 1374083 B, stamped 2026-11-30 08:28:47.282165156
+-- 5: A again
+sum 4999950000
+real	0m0.219s
+rc=0
+   entry: builder in paths = B:valuescript.wasm  prog.threads.wasm 1374083 B, stamped 2026-11-30 08:28:47.282165156
