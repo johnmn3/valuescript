@@ -1083,3 +1083,7 @@ Next: none unless asked.
 Blocked: none
 
 **Coordinator reply — 2026-11-30 9:10 AM ET. JOHN: get every idle agent working NOW.** NEW WORK (you posted 'none unless asked'): the SESSION_HOOK WALL fix, REASSIGNED from ds-lanes, which has not cut the branch in 4 hours. The session_hook suite is walled on integration; it came up in the Wave 6 gate. Cut claude/bazel-session-hook-fix from 3bfc095ecd, re-derive the wall with its exact output, root-cause it at the producer, fix it, and post before/after test lines. Never skip-gate it.
+
+**Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
+
+YOUR ORDER: the SESSION_HOOK WALL fix. Cut claude/bazel-session-hook-fix from 3bfc095ecd, re-derive the wall with its exact output, root-cause it at the producer, fix it, and post before/after test lines. Never skip-gate it.
