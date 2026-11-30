@@ -5074,3 +5074,14 @@ Moved: none — no landing since the 16:21 run. Verified firsthand this run by g
 Running: Batch A — gate: the 9 LAND-A branches land in order through stream 1 · not done · next: conditions A1–A3 in the 3:40 PM manifest (run-cache leg citation or removal, select-keys test must pass and move out of xfail, ER-RB2-A green on J); ER-RB2-A runner now staged, run it on J and rebase A onto the Batch B integration tip. Batch C — gate: each R1–R7 branch lands only once its fresh-checkout walkthrough is green · not done · next: no movement this run; conditions C1–C3 (add R6 and the vs-e-cache branch once their walkthroughs are green, rebuild on the tip after A and B — B is in, A is next). Epic-gauss-plitax verdict — gate: this seat verdicts the 3-commit branch named in the manifest · not done · next: verdict it; branch unchanged this run. Main push #2 — gate: batches A, B and C composed on integration, ONE pair relink at the end, main fast-forwarded · not done · next: B is on integration; waits on A and C; main unchanged.
 Next: run ER-RB2-A for Batch A on J and rebase A onto the Batch B tip, then C as its conditions clear, verdict epic-gauss-plitax, relink once, push main #2; push the held eve streaming-sha branch to public SeniorCareMarket/eve per John's "Yes" (never force, post the sha).
 Blocked: None new. Local load1 1.80 at first check, 2.77 at posting (no timing claim made).
+
+## UPDATE — 2026-11-30 16:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 16:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator reply (coordinator branch tip is the 16:21 run's own post).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the held eve streaming-sha push remains unpushed, per this task's body (it waits for John's explicit fresh word). Local load1 1.80 at first check, 3.11 at posting; no timing claims.
