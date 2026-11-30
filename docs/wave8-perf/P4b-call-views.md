@@ -145,3 +145,77 @@ to every type. Written, on this branch:
 
 Not done here: the kernel rebuild, the link and the measurement. They are a venue job (RUNBOOK), whose outputs are
 `bench/perfc/runs-2026-11-30/p4b-venue-*.txt`.
+
+## 6. U3, across a call (PLAN §0.1, the ~11:32 AM ET pivot): spec and hand gate. No kernel build yet.
+
+**(d) The hand gate** (`bench/perfc/p4b_u3_hand.clj`, receipt `p4b-u3-hand-1.txt`; shipped pair, n = 100,000, 3
+passes, box load 3.3–4.2). "Instance" is the call that the instance would compile to: the callee proven, so THE
+INLINER takes it.
+
+| row | today ns/op · frees/op | instance by hand ns/op · frees/op | all numbers < 65,536: today → instance |
+| --- | --- | --- | --- |
+| hof-call `(apply-f f1 n)` | 1,312–1,399 · 1.68 | 1.74–1.76 · 0 | 141–243 → 1.8–3.5 |
+| protocol-mono `(pm t i)`, t a known `(T1. 3)` | 2,258–3,005 · 1.68 | 1.57–3.27 · 0 (field k flattened to an arg); 1.56–3.86 inlined | 639–983 → 1.8 |
+| vec-return, unknown callee (u0, §3) | 3,312–3,626 · 2.0 | 140–192 · 0 (a real call, scalar answer) | — |
+
+So proving the callee is worth more than flattening its result. A proven callee is inlined or called directly: its
+numbers stay typed in the caller's frame, and the boxes P4 found (1.68 frees an op) disappear with the call.
+
+**(a) Which call sites can prove the callee and its signature when they compile:**
+- **Yes, a direct call of a top-level defn**, not `^:dynamic`/`^:redef` (THE INLINER's rule `defvarp`, D9-41). The
+  signature is the arg types the caller's frame already holds (U1's table).
+- **Yes, a local fn** bound by `let`/`letfn` and never rebound (closure-call's `g`). Its captures become flattened
+  params.
+- **Yes, a fn passed as an argument to a direct-call defn**, when the argument is a literal defn name or a local fn
+  (hof-call). The instance is `apply-f{g=f1}`: the callee's body with `g` fixed. That is the hof-inst row.
+- **Yes, a protocol method on a type the frame proves**, with the impl written inline in the type (a constructor
+  in the frame, or a `^T` hint the analyzer trusts). An inline impl cannot be replaced by a later `extend`. The
+  instance is the impl's body with the fields flattened.
+- **No:** a var called by value, `apply`, a multimethod, a protocol method on a value whose type the frame does
+  not prove, a fn read out of a collection. These take the generic entry and build at the boundary.
+
+**(b) What names an instance in the records tree, and what retires it.** Callee signatures are known only at their
+callers, and the build works by form, so an instance is owned by its CALLER's record, the way an inlined body is:
+- It is compiled into the caller's module as a private function named `<callee>{<sig>}`, where `<sig>` is the
+  table's layout ids in parameter order.
+- The record carries the same edge an inlined template does (THE TEMPLATE EDGE: `il_note` → the record's `inline`
+  lines).
+- Retirement is the existing rule. When the callee's form is redefined, the by-form build recompiles every caller
+  built against it (`docs/procedure.md` §1 step 5), and its instances go with it.
+- A `:redef`/`^:dynamic` callee never gets an instance. THE SESSION's redefinition of a defn drops its template
+  (`il_root`'s first rule), and the same key retires instance eligibility.
+- No instance is shared across records, so there is no instance cache to invalidate.
+
+**(c) By destination, for a value too large for locals** (binary-native §5.2 item 2: "built directly in its
+receiving storage, including through calls"):
+- When the caller STORES the result (an atom's new block, a parent struct's field, a flat builder's buffer), the
+  instance takes one extra parameter, the destination's base address. It writes each field there with the
+  destination's own builder, which initialises every field (rule 12 (c)). The value is built once, in the place it
+  lives.
+- When the caller only READS the result, the value never needs storage. Up to the wasm multi-value limit (8 words is
+  the ceiling I would set; unmeasured), the fields come back as results. Above that, the instance is inlined, or the
+  value is built as today.
+- What the destination never is: a scratch region holding a value (§0). It is always the value's final storage,
+  which the tally knows from its builder exactly as today.
+
+**The calling convention it needs.** For a flattened parameter or result: one wasm param or result per field, in the
+table's layout order, of the field's own valtype (i64, f64, or i32 for a handle to an existing value). The
+destination variant adds a trailing i32 base. THE LINK's `u.d<n>` direct-call members are untouched. An instance is a
+private function of the caller's module and needs no link-level import.
+
+## 7. U2's records: what `dvw_*` needs from U1's type table (sent to P3)
+
+For a record or deftype construction to be served like a map literal, the pre-pass (`clobox`, before emission)
+needs:
+1. **A lookup by the constructor as the IR names it:** `IRNew` classId, and `->R` / `R.` resolved to it.
+   `map->R` excluded.
+2. **Per layout:** the field count; the fields in order, each as the interned keyword leaf a `(:f r)` /
+   `(get r :f)` literal carries (`name_eq`-comparable); and whether it is a defrecord (keyword reads) or a bare
+   deftype (field access only).
+3. **Whether the type overrides lookup** (`ILookup` / `valAt` written by hand). Then the record is never served.
+4. **Form order and retirement, as THE INLINER's templates:** the entry is visible to forms after its own, dropped
+   when the type is redefined, and noted on the reading record (the J/`inline` edge).
+
+With that, `dvw_agg` gains a third kind (IRNew of a known defrecord). Items are the constructor args, and the keys
+are the table's field keywords. Nothing else in `dvw_*` changes. Not verified here: whether `(R. i 2)` reaches the
+pre-pass as `IRNew` or as a call of `->R`. U1's table must answer both.
