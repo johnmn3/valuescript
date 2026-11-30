@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# session helper: one side of the P2 sitting. usage: p2side.sh <label> <valuescript.wasm> <valuescript-core.wasm> <out>
+T=/home/user/valuescript/.claude/worktrees/agent-acc532f649e8a5f26
+cd "$T" || exit 2
+LBL=$1; P=$2; C=$3; O=$4
+export VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH="$P" VALUESCRIPT_CORE_PATH="$C"
+echo "== side $LBL · pair $(sha256sum "$P" | cut -c1-16) · core $(sha256sum "$C" | cut -c1-16) · $(date -u +%FT%TZ)" > "$O"
+for k in 1 2 3; do
+  echo "== p2_rows run $k · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+  /home/user/bin/probe bin/vs run bench/perfc/p2_rows.clj 100000 >> "$O" 2>&1
+done
+for k in 1 2 3; do
+  for n in 50 300; do
+    echo "== matmul $n run $k · loadavg $(cut -d' ' -f1-3 /proc/loadavg)" >> "$O"
+    s=$(date +%s%N); /home/user/bin/probe bin/vs run bench/plb2/matmul.vs $n >> "$O" 2>&1
+    echo "wall_ms $(( ($(date +%s%N) - s) / 1000000 ))" >> "$O"
+  done
+done
+for k in 1 2 3; do
+  for n in 50 300; do
+    s=$(date +%s%N); node bench/plb2/matmul.js $n > /dev/null
+    echo "== node matmul $n run $k wall_ms $(( ($(date +%s%N) - s) / 1000000 ))" >> "$O"
+  done
+done
+echo SIDE-DONE >> "$O"

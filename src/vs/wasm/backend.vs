@@ -1399,48 +1399,49 @@
    word (1) and the bounds, else the row by name over the array and the boxed index held to a Long (rt-long-of) and read as the long"
   [cx node env]
   (let [mb (cx-mb cx) lw (lsym (jw/local-windex mb (jw/call-arg node 0))) s0 (rung-s cx 0)
-        t (lsym (jw/w5-mmap-scratch mb)) noff (jw/wasm-intern-str "vs.core/rt-long-of")]
+        t (lsym (jw/w5-mmap-scratch mb)) dbl (= (jw/w5-arr-param-mt (jw/call-arg node 0) env) 0xF3)
+        noff (jw/wasm-intern-str (if dbl "vs.core/num-double" "vs.core/rt-long-of"))
+        slow (dcall-form cx (cu/dsl-list1 (dcall-form cx (cu/dsl-list2 lw (d-box-local cx s0 0xF2)) (jw/-wcoff node) (jw/wu-fi-d2)))
+                         noff (jw/wu-fi-d1))]
     (if (< noff 0)
-      (gap! "w5-emit-rung-arr-aget: the rt-long-of leaf")
+      (gap! "w5-emit-rung-arr-aget: the rt-long-of / num-double leaf")
       (cu/dsl-list3 'wasm/do
                     (cu/dsl-list3 'wasm/set! s0 (d-emit-rung cx (jw/call-arg node 1) env 0xF2))
-                    (cu/dsl-list6 'wasm/if :- :i64
-                                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 4) 1)
+                    (cu/dsl-list6 'wasm/if :- (if dbl :f64 :i64)
+                                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 4) (if dbl 2 1))
                                                 (cu/dsl-list3 'wasm/<u s0 (cu/dsl-list2 'wasm/i64-extend-i32-u (cu/dsl-list4 'wasm/i32-load lw :offset 8)))
                                                 0)
-                                  (cu/dsl-list4 'wasm/i64-load
+                                  (cu/dsl-list4 (if dbl 'wasm/f64-load 'wasm/i64-load)
                                                 (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
                                                               (cu/dsl-list3 'wasm/shl (cu/dsl-list2 'wasm/i32-wrap-i64 s0) 3))
                                                 :offset 24)
-                                  (cu/dsl-list3 'wasm/do
-                                                (cu/dsl-list3 'wasm/set! t
-                                                              (dcall-form cx (cu/dsl-list1 (dcall-form cx (cu/dsl-list2 lw (d-box-local cx s0 0xF2))
-                                                                                                        (jw/-wcoff node) (jw/wu-fi-d2)))
-                                                                          noff (jw/wu-fi-d1)))
-                                                (d-lng-of t)))))))
+                                  (if dbl
+                                    (unbox-f64-form cx slow)
+                                    (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t slow) (d-lng-of t))))))))
 (defn d-arr-aset-stmt
   "w5-emit-arr-aset-stmt: THE ARRAY EDGE's store statement -> a statement form — the computed operand once into s0 (the index before the
    value), one i64.store under the class word (1), the kind (4) and the bounds, else both boxed and the row by name"
   [cx node env]
   (let [mb (cx-mb cx) lw (lsym (jw/local-windex mb (jw/call-arg node 0))) ix (jw/call-arg node 1) v (jw/call-arg node 2)
-        s0 (rung-s cx 0) t (lsym (jw/w5-mmap-scratch mb)) six (jw/w5-rung-simple? ix env)
-        first-form (d-emit-rung cx (if six v ix) env 0xF2)
-        ixf (if six (d-emit-rung cx ix env 0xF2) s0)
-        vf (if six s0 (d-emit-rung cx v env 0xF2))]
+        et (jw/w5-arr-param-mt (jw/call-arg node 0) env) dbl (= et 0xF3)
+        t (lsym (jw/w5-mmap-scratch mb)) six (jw/w5-rung-simple? ix env) sv (lsym (jw/w5-arr-sv mb six et))
+        first-form (d-emit-rung cx (if six v ix) env (if six et 0xF2))
+        ixf (if six (d-emit-rung cx ix env 0xF2) sv)
+        vf (if six sv (d-emit-rung cx v env et))]
     (cu/dsl-list3 'wasm/do
-                  (cu/dsl-list3 'wasm/set! s0 first-form)
+                  (cu/dsl-list3 'wasm/set! sv first-form)
                   (cu/dsl-list6 'wasm/if :- :none
                                 (cu/dsl-list6 'wasm/if :- :i32
-                                              (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 4) 1)
-                                                            (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 12) 4))
+                                              (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 4) (if dbl 2 1))
+                                                            (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 12) (if dbl 6 4)))
                                               (cu/dsl-list3 'wasm/<u ixf (cu/dsl-list2 'wasm/i64-extend-i32-u (cu/dsl-list4 'wasm/i32-load lw :offset 8)))
                                               0)
-                                (cu/dsl-list5 'wasm/i64-store
+                                (cu/dsl-list5 (if dbl 'wasm/f64-store 'wasm/i64-store)
                                               (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
                                                             (cu/dsl-list3 'wasm/shl (cu/dsl-list2 'wasm/i32-wrap-i64 ixf) 3))
                                               vf :offset 24)
                                 (cu/dsl-list3 'wasm/do
-                                              (cu/dsl-list3 'wasm/set! t (d-box-local cx s0 0xF2))
+                                              (cu/dsl-list3 'wasm/set! t (d-box-local cx sv (if six et 0xF2)))
                                               (cu/dsl-list2 'wasm/drop
                                                             (dcall-form cx (cu/dsl-list3 lw
                                                                                          (if six (cu/pair-form (d-emit-as-boxed cx ix env host-type)) t)
@@ -1957,21 +1958,22 @@
                                 (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load lp) -1684234958)))))
 
 (defn d-guard-test-arr
-  "w5-emit-guard-test-arr: THE ARRAY EDGE's test of parameter p — a builder (d-acc-test) whose class word @+4 is 1, a raw i64 array"
-  [p]
+  "w5-emit-guard-test-arr: THE ARRAY EDGE's test of parameter p — a builder (d-acc-test) whose class word @+4 is cls (1 i64, 2 f64)"
+  [p cls]
   (let [lp (lsym p)]
-    (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lp) (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lp :offset 4) 1) 0)))
+    (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lp) (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lp :offset 4) cls) 0)))
 
 (defn d-guard-test
-  "w5-emit-guard-test: the AND of the tests of every guarded parameter, in parameter order — a long (mask), a string (smask) or an
-   i64 array (amask)"
-  [mask smask amask]
+  "w5-emit-guard-test: the AND of the tests of every guarded parameter, in parameter order — a long (mask), a string (smask), an
+   i64 array (amask) or an f64 array (dmask)"
+  [mask smask amask dmask]
   (loop [p 0 t nil]
     (if (< p 8)
-      (recur (inc p) (if (or (jw/w5-guard-has? mask p) (jw/w5-guard-has? smask p) (jw/w5-guard-has? amask p))
+      (recur (inc p) (if (or (jw/w5-guard-has? mask p) (jw/w5-guard-has? smask p) (jw/w5-guard-has? amask p) (jw/w5-guard-has? dmask p))
                        (let [g (cond (jw/w5-guard-has? mask p) (d-guard-test-one p)
                                      (jw/w5-guard-has? smask p) (d-guard-test-str p)
-                                     :else (d-guard-test-arr p))]
+                                     (jw/w5-guard-has? amask p) (d-guard-test-arr p 1)
+                                     :else (d-guard-test-arr p 2))]
                          (if (nil? t) g (cu/dsl-list3 'wasm/bit-and t g)))
                        t))
       t)))
@@ -2000,7 +2002,7 @@
                  (cu/pair-form (d-emit-as cx (jw/ir-body irfn) (jw/w5-guard-on env) host-type)))
         boxed (do (jw/w5-guard-remap-off mb)
                   (cu/pair-form (d-emit-as cx (jw/ir-body irfn) env host-type)))]
-    (cu/dsl-list6 'wasm/if :- :i32 (d-guard-test mask (jw/w5-guard-smask env) (jw/w5-guard-amask env))
+    (cu/dsl-list6 'wasm/if :- :i32 (d-guard-test mask (jw/w5-guard-smask env) (jw/w5-guard-amask env) (jw/w5-guard-dmask env))
                   (cu/dsl-list* 'wasm/do (cu/form-conj (cu/acc-list sets) rung))
                   boxed)))
 

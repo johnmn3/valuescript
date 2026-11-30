@@ -3467,8 +3467,9 @@
 (defn w5-guard-smask-key [] -7044)
 (defn w5-guard-smask [env]
   (let [v (w5-env-get env (w5-guard-smask-key))] (if (< v 0) (- -2 v) 0)))
-(declare w5-guard-amask)
-(defn w5-guarded? [env] (or (> (w5-guard-mask env) 0) (> (w5-guard-smask env) 0) (> (w5-guard-amask env) 0)))
+(declare w5-guard-amask w5-guard-dmask)
+(defn w5-guarded? [env]
+  (or (> (w5-guard-mask env) 0) (> (w5-guard-smask env) 0) (> (w5-guard-amask env) 0) (> (w5-guard-dmask env) 0)))
 (defn w5-guard-str-param? [env slot] (and (w5-guard-on? env) (w5-guard-has? (w5-guard-smask env) slot)))
 (defn w5-guard-alias [mb env slot] (+ (+ (numbox-scratch mb) 5) (w5-guard-rank (w5-guard-mask env) slot)))
 ;; THE ARRAY EDGE (wave-8 P2, 2026-11-30; docs/wave8-perf/P2-reads.md): beside the long and string parameters, a bit mask of the
@@ -3486,13 +3487,24 @@
 (defn w5-guard-amask [env]
   (let [v (w5-env-get env (w5-guard-amask-key))] (if (< v 0) (- -2 v) 0)))
 (defn w5-guard-arr-param? [env slot] (and (w5-guard-on? env) (w5-guard-has? (w5-guard-amask env) slot)))
-(defn w5-arr-param-node? [node env]
-  (and (= (ir-type-key node) 0x4e4c4f43) (w5-guard-arr-param? env (ir-local-slot node))))
-;; (aget P i): P an array-edge parameter, i a long — a rung long (w5-rung-call-mt)
-(defn w5-arr-read? [node env]
-  (and (> (w5-guard-amask env) 0) (= (ir-call-argc node) 2) (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
-       (w5-arr-param-node? (call-arg node 0) env)
-       (= (w5-rung-mt (call-arg node 1) env) 0xF2)))
+;; the double half (dmask, -7047): a parameter tested at entry as a raw f64 array (class word 2); its element is a rung Double
+(defn w5-guard-dmask-key [] -7047)
+(defn w5-guard-dmask [env]
+  (let [v (w5-env-get env (w5-guard-dmask-key))] (if (< v 0) (- -2 v) 0)))
+(defn w5-guard-darr-param? [env slot] (and (w5-guard-on? env) (w5-guard-has? (w5-guard-dmask env) slot)))
+;; the element class of an array-edge parameter node: 0xF2 an i64 array, 0xF3 an f64 array, -1 none
+(defn w5-arr-param-mt [node env]
+  (if (= (ir-type-key node) 0x4e4c4f43)
+    (let [s (ir-local-slot node)]
+      (cond (w5-guard-arr-param? env s) 0xF2 (w5-guard-darr-param? env s) 0xF3 :else -1))
+    -1))
+;; (aget P i): P an array-edge parameter, i a long — a rung value of P's element class (w5-rung-call-mt), else -1
+(defn w5-arr-read-mt [node env]
+  (if (and (or (> (w5-guard-amask env) 0) (> (w5-guard-dmask env) 0))
+           (= (ir-call-argc node) 2) (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+           (= (w5-rung-mt (call-arg node 1) env) 0xF2))
+    (w5-arr-param-mt (call-arg node 0) env)
+    -1))
 ;; the wasm local an IRLocal reads at a rung target: a guarded parameter's i64 alias, else the local (remapped) itself
 (defn w5-rung-local-index [mb node env]
   (let [slot (ir-local-slot node)]
@@ -3592,7 +3604,7 @@
 (defn w5-rung-call-mt [node env]
   (let [op (w5-rung-op node) argc (ir-call-argc node)]
     (cond
-      (= op 0) (if (w5-arr-read? node env) 0xF2 -1)   ;; THE ARRAY EDGE: (aget P i) of an i64-array parameter, a long index
+      (= op 0) (w5-arr-read-mt node env)   ;; THE ARRAY EDGE: (aget P i) of an i64 / f64 array parameter, a long index
       (= op 30) (if (w5-dbl-lit? node) 0xF3 -1)
       (= op 31) (if (w5-dbl-lit? node) 0xF2 -1)           ;; (vs.core/rt-lng-bits hi lo) of two i32 literals: a Long constant past i32
       (and (>= op 1) (<= op 3)) (if (>= argc 1) (w5-rung-fold-mt node argc env) -1)
@@ -4122,6 +4134,34 @@
                                  mm
                                  (let [k (ir-count c)]
                                    (loop [j 0 m2 mm] (if (>= j k) m2 (recur (inc j) (w5-arr-scan (ir-nth c j) n m2)))))))))))))))
+;; does the body (outside a nested fn) hold a Double literal (op 30, vs.core/rt-dbl-bits) — the frame's evidence that its arrays of
+;; numbers are f64 arrays (THE ARRAY EDGE's double half). A wrong guess costs the boxed body, never an answer
+(defn w5-dbl-lit-scan [node]
+  (if (nil? node)
+    false
+    (let [tk (ir-type-key node)]
+      (cond
+        (= tk 0) false
+        (= tk 0x4e464e20) false
+        (and (= tk 0x4e43414c) (= (w5-rung-op node) 30)) true
+        :else
+        (let [nn (w7i-node-ref-count tk)
+              hit (loop [i 0]
+                    (if (>= i nn)
+                      false
+                      (let [c (ir-get node (w7i-node-ref tk i))] (if (and (not (nil? c)) (w5-dbl-lit-scan c)) true (recur (inc i))))))
+              sn (w7i-seq-ref-count tk)]
+          (if hit
+            true
+            (loop [i 0]
+              (if (>= i sn)
+                false
+                (let [c (ir-get node (w7i-seq-ref tk i))
+                      h (if (nil? c)
+                          false
+                          (let [k (ir-count c)]
+                            (loop [j 0] (if (>= j k) false (if (w5-dbl-lit-scan (ir-nth c j)) true (recur (inc j)))))))]
+                  (if h true (recur (inc i))))))))))))
 ;; the array parameters not already guarded as a long or a string (one parameter, one test)
 (defn w5-guard-aparams [fn mask smask]
   (let [n (param-count fn)]
@@ -4146,23 +4186,26 @@
     (if (= (-vcount (w5-demote-slots-of rp)) 0)
       (w5-env-put e1 (w5-guard-k-key) (- -2 (w5-guard-k-of body (param-count fn))))
       nil)))
-(defn w5-guard-try [fn e mask smask amask]
-  (let [e1 (w5-env-put (w5-env-put (w5-env-put e (w5-guard-mask-key) (- -2 mask)) (w5-guard-smask-key) (- -2 smask))
-                       (w5-guard-amask-key) (- -2 amask))
+(defn w5-guard-try [fn e mask smask amask dmask]
+  (let [e1 (w5-env-put (w5-env-put (w5-env-put (w5-env-put e (w5-guard-mask-key) (- -2 mask)) (w5-guard-smask-key) (- -2 smask))
+                                   (w5-guard-amask-key) (- -2 amask))
+                       (w5-guard-dmask-key) (- -2 dmask))
         g (if (w5-f3e?) (w5-guard-try-env fn (w5-env-put e1 (w5-rung-undemote-key) 1)) nil)]   ;; F3e: the rung body's own typing first
     (if (nil? g) (w5-guard-try-env fn e1) g)))
 ;; both masks; when the string bits' typing collides (a char code long in one let, a box in a sibling that reuses its slot — MEASURED,
 ;; .work/l24/loopx/e3.vs: the frame fell to unguarded, 6,334 -> 9,971 ms), the long parameters alone, as before the string edge
 (defn w5-guard-install [fn e]
-  (let [mask (w5-guard-params fn) smask (w5-guard-sparams fn) amask (w5-guard-aparams fn mask smask)]
+  (let [mask (w5-guard-params fn) smask (w5-guard-sparams fn) arrs (w5-guard-aparams fn mask smask)
+        dbl (if (> arrs 0) (w5-dbl-lit-scan (ir-body fn)) false)
+        amask (if dbl 0 arrs) dmask (if dbl arrs 0)]
     (when (and (w5-rung-why?) (= mask 0) (= smask 0) (contains-recur fn))   ;; VS_RUNG=why: no parameter is guarded under a fn-level recur
       (w5-why-line "RUNG-OFF" (w5-why-frame fn) "fn-recur"))
-    (if (and (= mask 0) (= smask 0) (= amask 0))
+    (if (and (= mask 0) (= smask 0) (= arrs 0))
       e
-      ;; THE ARRAY EDGE first, with every mask; when its typing collides, the masks as before it (amask 0)
-      (let [ga (if (> amask 0) (w5-guard-try fn e mask smask amask) nil)
-            g (if (nil? ga) (if (and (= mask 0) (= smask 0)) nil (w5-guard-try fn e mask smask 0)) ga)
-            g2 (if (and (nil? g) (> smask 0) (> mask 0)) (w5-guard-try fn e mask 0 0) nil)]
+      ;; THE ARRAY EDGE first, with every mask; when its typing collides, the masks as before it (no array bits)
+      (let [ga (if (> arrs 0) (w5-guard-try fn e mask smask amask dmask) nil)
+            g (if (nil? ga) (if (and (= mask 0) (= smask 0)) nil (w5-guard-try fn e mask smask 0 0)) ga)
+            g2 (if (and (nil? g) (> smask 0) (> mask 0)) (w5-guard-try fn e mask 0 0 0) nil)]
         (when (and (w5-rung-why?) (nil? g))                ;; the rung body's typing needs a demotion of its own: unguarded (or longs only)
           (w5-why-line "RUNG-OFF" (w5-why-frame fn) (if (nil? g2) "demote-collision" "demote-collision string-edge-dropped")))
         (cond
@@ -6510,15 +6553,18 @@
 ;; element's i64 from data + 24 + 8i under the class word (1) and the bounds — a short / int / long array's element is that long. Any
 ;; other case (the class word changed under the frame, an index out of bounds) is the row by name over P and the boxed index, its answer
 ;; held to a Long (vs.core/rt-long-of, THE FIELD READ IN THE RUNG's slow arm) and read as the long.
+;; An f64 array parameter (dmask) reads the same way at class word 2: one f64.load, its slow arm the row's answer through
+;; vs.core/num-double (which refuses nil, as the tower does) read as the f64.
 (defn w5-emit-rung-arr-aget [mb node env]
   (let [lw (local-windex mb (call-arg node 0)) ix (call-arg node 1) s0 (w5-rung-s mb 0) t (w5-mmap-scratch mb)
-        noff (wasm-intern-str "vs.core/rt-long-of")]
+        dbl (= (w5-arr-param-mt (call-arg node 0) env) 0xF3)
+        noff (wasm-intern-str (if dbl "vs.core/num-double" "vs.core/rt-long-of"))]
     (if (< noff 0)
       (emit-gap)
       (do
         (w5-emit-rung mb ix env 0xF2) (vs.jit.wasm-builder/local-set mb s0)
         (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 4)
-        (vs.jit.wasm-builder/i32-const mb 1) (vs.jit.wasm-builder/i32-eq mb)
+        (vs.jit.wasm-builder/i32-const mb (if dbl 2 1)) (vs.jit.wasm-builder/i32-eq mb)
         (vs.jit.wasm-builder/if-result-i32 mb)
         (vs.jit.wasm-builder/local-get mb s0)
         (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 8) (w5-op mb 0xad)
@@ -6526,44 +6572,51 @@
         (vs.jit.wasm-builder/wasm-buffer-else mb)
         (vs.jit.wasm-builder/i32-const mb 0)
         (vs.jit.wasm-builder/wasm-buffer-end mb)
-        (vs.jit.wasm-builder/if-result mb 0x7e)
+        (vs.jit.wasm-builder/if-result mb (if dbl 0x7c 0x7e))
         (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 24)
         (vs.jit.wasm-builder/local-get mb s0) (w5-op mb 0xa7)
         (vs.jit.wasm-builder/i32-const mb 3) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb)
-        (w5-raw-mem mb 0x29 24)
+        (w5-raw-mem mb (if dbl 0x2b 0x29) 24)
         (vs.jit.wasm-builder/wasm-buffer-else mb)
         (vs.jit.wasm-builder/local-get mb lw)
         (w5-emit-box-local mb s0 0xF2)
         (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))
         (w5-emit-dcall mb noff (wu-fi-d1))
-        (vs.jit.wasm-builder/local-set mb t)
-        (w5-emit-lng-of mb t)
+        (if dbl
+          (w5-uni-unbox-f64 mb)
+          (do (vs.jit.wasm-builder/local-set mb t) (w5-emit-lng-of mb t)))
         (vs.jit.wasm-builder/wasm-buffer-end mb)))))
 ;; (aset P i v) as a statement — P an array-edge parameter, i and v longs, one of them a long local or literal (read again freely): the
 ;; other once into s0 (the index before the value, the program's order), then one i64.store under the class word (1), the element kind
 ;; (4, a long array: an int / short array keeps the row, whose cast is the language's) and the bounds; anything else boxes both and calls
 ;; the row by name, as the program did before
+;; An f64 array parameter takes a Double v the same way: class word 2, kind 6, one f64.store; the Double waits in the numbox (the
+;; long index in s0), so one computed operand is still the rule.
 (defn w5-arr-aset? [mb node env]
-  (and (> (w5-guard-amask env) 0) (= (ir-type-key node) 0x4e43414c) (= (ir-call-argc node) 3)
+  (and (or (> (w5-guard-amask env) 0) (> (w5-guard-dmask env) 0)) (= (ir-type-key node) 0x4e43414c) (= (ir-call-argc node) 3)
        (w5-aset-name? (uni-callee-name node)) (>= (-wcoff node) 0)
-       (w5-arr-param-node? (call-arg node 0) env)
-       (= (w5-rung-mt (call-arg node 1) env) 0xF2) (= (w5-rung-mt (call-arg node 2) env) 0xF2)
-       (or (w5-rung-simple? (call-arg node 1) env) (w5-rung-simple? (call-arg node 2) env))
+       (let [et (w5-arr-param-mt (call-arg node 0) env)]
+         (and (w5-rung-type? et)
+              (= (w5-rung-mt (call-arg node 1) env) 0xF2) (= (w5-rung-mt (call-arg node 2) env) et)
+              (or (w5-rung-simple? (call-arg node 1) env) (w5-rung-simple? (call-arg node 2) env))))
        (= (-vcount (w5-ah-locals mb node env)) 0)))
-(defn w5-emit-arr-ix [mb ix env six s0] (if six (w5-emit-rung mb ix env 0xF2) (vs.jit.wasm-builder/local-get mb s0)))
-(defn w5-emit-arr-v [mb v env six s0] (if six (vs.jit.wasm-builder/local-get mb s0) (w5-emit-rung mb v env 0xF2)))
+;; the scratch the computed operand waits in: the index (a long) in s0; a Double value in the numbox, a long value in s0
+(defn w5-arr-sv [mb six et] (if (and six (= et 0xF3)) (numbox-scratch mb) (w5-rung-s mb 0)))
+(defn w5-emit-arr-ix [mb ix env six sv] (if six (w5-emit-rung mb ix env 0xF2) (vs.jit.wasm-builder/local-get mb sv)))
+(defn w5-emit-arr-v [mb v env six sv et] (if six (vs.jit.wasm-builder/local-get mb sv) (w5-emit-rung mb v env et)))
 (defn w5-emit-arr-aset-stmt [mb node env]
   (let [lw (local-windex mb (call-arg node 0)) ix (call-arg node 1) v (call-arg node 2)
-        s0 (w5-rung-s mb 0) t (w5-mmap-scratch mb) six (w5-rung-simple? ix env)]
-    (w5-emit-rung mb (if six v ix) env 0xF2) (vs.jit.wasm-builder/local-set mb s0)
-    ;; class word 1, kind 4, index in bounds
+        et (w5-arr-param-mt (call-arg node 0) env) dbl (= et 0xF3)
+        t (w5-mmap-scratch mb) six (w5-rung-simple? ix env) sv (w5-arr-sv mb six et)]
+    (w5-emit-rung mb (if six v ix) env (if six et 0xF2)) (vs.jit.wasm-builder/local-set mb sv)
+    ;; class word 1 / 2, kind 4 / 6, index in bounds
     (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 4)
-    (vs.jit.wasm-builder/i32-const mb 1) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/i32-const mb (if dbl 2 1)) (vs.jit.wasm-builder/i32-eq mb)
     (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 12)
-    (vs.jit.wasm-builder/i32-const mb 4) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/i32-const mb (if dbl 6 4)) (vs.jit.wasm-builder/i32-eq mb)
     (vs.jit.wasm-builder/i32-and mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
-    (w5-emit-arr-ix mb ix env six s0)
+    (w5-emit-arr-ix mb ix env six sv)
     (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 8) (w5-op mb 0xad)
     (w5-op mb 0x54)
     (vs.jit.wasm-builder/wasm-buffer-else mb)
@@ -6571,13 +6624,13 @@
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (w5-op mb 0x04) (w5-op mb 0x40)
     (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 24)
-    (w5-emit-arr-ix mb ix env six s0) (w5-op mb 0xa7)
+    (w5-emit-arr-ix mb ix env six sv) (w5-op mb 0xa7)
     (vs.jit.wasm-builder/i32-const mb 3) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb)
-    (w5-emit-arr-v mb v env six s0)
-    (w5-raw-mem mb 0x37 24)
+    (w5-emit-arr-v mb v env six sv et)
+    (w5-raw-mem mb (if dbl 0x39 0x37) 24)
     (vs.jit.wasm-builder/wasm-buffer-else mb)
-    ;; the row by name: the scratch's long boxed into t first (boxing the other operand reads no s0 it needs)
-    (w5-emit-box-local mb s0 0xF2) (vs.jit.wasm-builder/local-set mb t)
+    ;; the row by name: the scratch's number boxed into t first (boxing the other operand reads no scratch it needs)
+    (w5-emit-box-local mb sv (if six et 0xF2)) (vs.jit.wasm-builder/local-set mb t)
     (vs.jit.wasm-builder/local-get mb lw)
     (if six (w5-emit-as-boxed mb ix env (w6-mt-host)) (vs.jit.wasm-builder/local-get mb t))
     (if six (vs.jit.wasm-builder/local-get mb t) (w5-emit-as-boxed mb v env (w6-mt-host)))
@@ -7028,23 +7081,26 @@
   (vs.jit.wasm-builder/i32-const mb -1684234958) (vs.jit.wasm-builder/i32-eq mb)
   (vs.jit.wasm-builder/wasm-buffer-end mb)
   (vs.jit.wasm-builder/wasm-buffer-end mb))
-;; THE ARRAY EDGE's test of parameter p: a RAW i64 array — a builder ('ACCB' @+0, w5-emit-acc-test) whose class word @+4 is 1
-(defn w5-emit-guard-test-arr [mb p]
+;; THE ARRAY EDGE's test of parameter p: a RAW array — a builder ('ACCB' @+0, w5-emit-acc-test) whose class word @+4 is cls (1 i64
+;; elements, 2 f64)
+(defn w5-emit-guard-test-arr [mb p cls]
   (w5-emit-acc-test mb p)
   (vs.jit.wasm-builder/if-result-i32 mb)
   (vs.jit.wasm-builder/local-get mb p) (vs.jit.wasm-builder/i32-load mb 2 4)
-  (vs.jit.wasm-builder/i32-const mb 1) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/i32-const mb cls) (vs.jit.wasm-builder/i32-eq mb)
   (vs.jit.wasm-builder/wasm-buffer-else mb)
   (vs.jit.wasm-builder/i32-const mb 0)
   (vs.jit.wasm-builder/wasm-buffer-end mb))
-;; the AND of every guarded parameter's test, in parameter order: a long (mask), a string (smask) or an i64 array (amask)
-(defn w5-emit-guard-test [mb mask smask amask]
+;; the AND of every guarded parameter's test, in parameter order: a long (mask), a string (smask), an i64 array (amask) or an f64
+;; array (dmask)
+(defn w5-emit-guard-test [mb mask smask amask dmask]
   (loop [p 0 first? true]
     (when (< p 8)
-      (if (or (w5-guard-has? mask p) (w5-guard-has? smask p) (w5-guard-has? amask p))
+      (if (or (w5-guard-has? mask p) (w5-guard-has? smask p) (w5-guard-has? amask p) (w5-guard-has? dmask p))
         (do (cond (w5-guard-has? mask p) (w5-emit-guard-test-one mb p)
                   (w5-guard-has? smask p) (w5-emit-guard-test-str mb p)
-                  :else (w5-emit-guard-test-arr mb p))
+                  (w5-guard-has? amask p) (w5-emit-guard-test-arr mb p 1)
+                  :else (w5-emit-guard-test-arr mb p 2))
             (when (not first?) (vs.jit.wasm-builder/i32-and mb))
             (recur (inc p) false))
         (recur (inc p) first?)))))
@@ -7085,7 +7141,7 @@
 ;; the guarded frame's body: the test, then the rung body (aliases set, the local range remapped) or the boxed body — each a host offset
 (defn w5-emit-guarded [mb fn env]
   (let [body (ir-body fn) mask (w5-guard-mask env)]
-    (w5-emit-guard-test mb mask (w5-guard-smask env) (w5-guard-amask env))
+    (w5-emit-guard-test mb mask (w5-guard-smask env) (w5-guard-amask env) (w5-guard-dmask env))
     (vs.jit.wasm-builder/if-result-i32 mb)
     (w5-emit-guard-unbox mb mask)
     (w5-guard-remap-on mb (param-count fn) (w5-guard-k env))
