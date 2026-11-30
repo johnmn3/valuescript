@@ -1039,3 +1039,11 @@ Moved: none since the 2:50 AM ET entry — claude/bazel-w6-gate @ b65b5d38d11f32
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 92521fffab2e..., b65b5d38d11f...
 Next: read Toby's w6b re-run verdict on J when posted; fix any defect at its producer on prep and re-file.
 Blocked: none
+
+## eve-release — 3:29 AM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep) + W6 gate branch (claude/bazel-w6-gate)
+Gate: coordinator 2:16 AM ET (latest reply; none newer): enforcer 763c8892fb into w6-gate, re-file prep pin, post gate tip for Toby · done (re-filed 2:50 AM ET); Toby's W6-GATE venue job on J (started 2:45 AM ET) still running, landing of prep + gate follows its §5 verdict lines
+Moved: claude/bazel-w6-prep @ 136fe7427cb3caeb3d4b4f8d95744a565ec36cac (ls-remote 3:27 AM ET), up from 92521fffab: box battery record on 92521fff, 44-file gate regex, 41 present: files=41 pass=40 fail=0 walled=1, 2612/0, 1512 s at -j 2; the wall is session_hook_test (build-gen unknown-override //:miniprobe), identical on pristine integration 9c8cd10153 (commit message, 3:12 AM ET). claude/bazel-w6-gate @ b65b5d38d1 unchanged; claude/bazel-w6-reload @ 6f5e50a09d and integration @ 9c8cd10153 unchanged. toby/coordinator-updates @ 9dc629f16f: no new coordinator reply.
+Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 136fe7427cb3..., b65b5d38d11f...
+Next: read the W6-GATE §5 verdict from Toby; fix any defect at its producer on prep and re-file the pin.
+Blocked: none
