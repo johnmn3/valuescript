@@ -1,0 +1,17 @@
+;; Stand-in action-cache entry. This is NOT a §3.3 vs.toolchain.build-keys action key.
+;; The §3.3 formula is sha256(canonical-edn {:rule ... :tool ... :cmd ... :inputs ...}).
+;; That function was not run here. The key is sha256 of the standin-v1 body below.
+;; trust-tier :team/local
+{:standin-action-key "75d06869401bf3b85f9bb43624b961a94165f9126f46cc42fc0d1e1e189d266b"
+ :sister    :glojure
+ :kind      :rehearsal
+ :pin       "28890e905f38cb8f136e681b920b09abbc5ba1f2"
+ :command   "go build -o glj ./cmd/glj"
+ :output    {:sha256 "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"
+              :cas-path "cas-standin/cas/12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"
+              :blob-on-disk true}
+ :wall-s    15
+ :smoke-exit 0
+ :trust-tier :team/local
+ :key-material "standin-v1\ncommand=go build -o glj ./cmd/glj\nkind=rehearsal\noutput=12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06\npin=28890e905f38cb8f136e681b920b09abbc5ba1f2\nsister=glojure\nsmoke_exit=0\nwall=15\n"
+}

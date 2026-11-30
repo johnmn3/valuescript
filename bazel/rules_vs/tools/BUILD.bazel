@@ -10,3 +10,8 @@ filegroup(
     name = "worker_srcs",
     srcs = ["worker.vs"] + glob(["rvs/*.vs"]),
 )
+
+exports_files([
+    "lpy_compile.py",
+    "lpy_action.sh",
+])

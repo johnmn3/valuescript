@@ -1,20 +1,97 @@
-# W3-D PREP — sister-runtime step-zero inventory (draft)
+# W3-D PREP — sister-runtime lane report
 
-Lane: W3-D PREP (sister runtimes)
-Written: 2026-11-28 9:15 PM ET, on the box only (`/workspace/bazel-vs-impl/lanes/sister-runtimes/REPORT.md`). **Not pushed.**
-Scope of this draft: firsthand step-zero pins and build entry points. No runtime was built. No Bazel was run. No ssh. Nothing on John's machine.
-Plan/brief: first draft was written while `toby/bazel-plan` was absent. Revised 2026-11-28 9:23 PM ET against `toby/bazel-plan` @ `5334ddf6b910b45c29213bf23860690287ab87de` (docs-only; `git ls-remote` that sha). Artifact size, build time, and digest columns for built runtimes are still **not measured** (holds: light prep only; no Bazel; no venue builds until Wave 1 is green).
+Lane: W3-D PREP (sister runtimes). Box work finished 2026-11-29, on `claude/bazel-w3-sisters`. No Bazel was run on this box, no ssh, no binaries in git. Box rehearsals are not venue proof. W3-D-2, W3-D-3 and W3-D-4 venue jobs are running on J from Toby's seat in the filed order; this report does not wait on them. Fold-in fields are listed below.
 
-Coordinator 9:15 PM ET reply in force: base on `claude/zealous-lamport-t99phl` @ `db4f8f98266c59265d7457b0a956b46f9ab2db7c`; light local work only until the plan branch appears; heavy jobs wait on Toby's job-agent mailbox; Wave 3 gate work waits on Wave 2's gate.
+Consumers: `CONSUMERS.md`. CAS stand-in: `cas-standin/` (`BLOBS.md` is the committed listing; blobs themselves are gitignored).
 
+## Inventory
 
+| Sister | Pin | Command | Toolchain (box) | Rehearsal wall / load | Rehearsal size / sha256 / smoke | Venue |
+|---|---|---|---|---|---|---|
+| endive (`vs-interp`) | `johnmn3/valuescript` `spike/chicory-selfhost` `c73d7fe773d1354953ec681ee9e0d90331bcfbc7` | `cc -o aot/out/build aot/build.c && aot/out/build` | cc Debian 14.2.0; OpenJDK 21.0.13.1 | WALL-SEC 11; LOAD-START `1.43 1.62 1.88` at 12:25:14 PM ET; LOAD-END `1.76 1.68 1.90` at 12:25:25 PM ET | 178720 bytes; sha256 `fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56`; smoke exit 64, `usage: vs-interp …` | **J, 12:42 PM ET**: WALL-SEC 15; load 0.19 → 0.50; cc 14.2.0, OpenJDK 21.0.9; 194576 bytes; sha256 `1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943`; SMOKE-EXIT 64, usage line matched. Blob is on J, not on this box. |
+| wasm CPython 3.13.18 | `johnmn3/valuescript` `claude/zealous-lamport-t99phl` `9f2bdd2a267590bb09e562c0b310baa91ca47ce8` (`specs/sister/lpy/rebuild.sh`) | `bash specs/sister/lpy/rebuild.sh <root>` then wasmtime sys.version | Python 3.13.5; GNU Make 4.4.1 (required); wasmtime 45.0.1; wasi-sdk 24 | WALL-SEC 94 (retry; first attempt failed in 22 s, missing `make`); LOAD-START `5.06 2.82 2.25` at 12:29:54 PM ET; LOAD-END `6.34 3.90 2.69` at 12:31:28 PM ET | 29336504 bytes; sha256 `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00` (**does not** match SOURCES `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868`); smoke exit 0, `3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk …]` | **J, 2:05 PM ET, DONE**: WALL-SEC 221; LOAD-START 0.37 at 2:00:31 PM ET; LOAD-END 3.65 at 2:04:12 PM ET (single load figures as reported); 29338256 bytes; sha256 `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7`; matches neither SOURCES `d87211f0…` nor rehearsal `739110bc…`; smoke 3.13.18 version line under wasmtime, exit 0 (exact line not quoted). Blob is on J, not on this box. |
+| glojure v0.7.22 | `glojurelang/glojure` tag v0.7.22 peeled `28890e905f38cb8f136e681b920b09abbc5ba1f2` | `go build -o glj ./cmd/glj` then `./glj --version` | go 1.27.3 linux/amd64 (go.mod asks 1.24+) | WALL-SEC 15; LOAD-START `3.26 3.48 2.63` at 12:32:38 PM ET; LOAD-END `5.24 3.94 2.80` at 12:32:53 PM ET | 30087514 bytes; sha256 `12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06`; smoke exit 0, `glojure v0.7.22` | **J, 2:05 PM ET, FAILED as filed**: staged at `28890e905f`; `go: command not found`, exit 127; go absent from PATH, `/usr/local/go`, `/opt/go`, `~/go`, `~/.local/bin`. No build, no artifact. Completes when Go ≥ 1.24 exists on J. |
+| TeaVM 0.14.1-c1 | `johnmn3/atom.broker` `lane-m/teavm-c1-j6` `8023e82aecacd98294399a468c15c6644a58dce9` | `bash multi-bodied/teavm/fetch-fork-upstream.sh` then `bash multi-bodied/teavm/test/fork-hello.sh` | OpenJDK 21.0.13.1; Node v24.22.1; Gradle 9.3.1 | WALL-SEC 106; LOAD-START `4.18 3.89 2.88` at 12:34:21 PM ET; LOAD-END `5.81 4.64 3.27` at 12:36:07 PM ET | core-0.14.1-c1.jar 3006675 bytes, sha256 `1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63`; classlib 17731323 / `b37b3ba5…`; tools/core 68350 / `b3453446…`; smoke exit 0, `c1-fork-ok 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef` | **J, 2:05 PM ET, NOT RUN**: the request file failed a runtime safety check on Toby's seat; nothing was staged. Re-file is `job-requests/W3-D-4-teavm.md` (same pin and commands; see 2:07 PM ET note). |
 
+Jank is omitted (see discrepancies). Times are America/New_York.
 
+## CAS stand-in
 
+Layout under `lanes/sister-runtimes/cas-standin/`: `cas/<sha256>` (blobs, gitignored), `ac/<stand-in-action-key>` (committed result notes), `manifests/<sister>.edn`, `stubs/`, `BLOBS.md`. Trust tier `:team/local`.
 
+The six rehearsal blobs listed in `BLOBS.md` are on disk and hash-verified. The endive venue digest `1860108a…` is in the manifest and `BLOBS.md` but the bytes are not on this box (they are on J; no ssh). Stand-in action keys are `sha256` of a documented `standin-v1` body; they are **not** `vs.toolchain.build-keys` keys from IMPL-PLAN §3.3 (that function was not run).
 
+## Fetch-by-digest proofs (box rehearsal)
 
+Endive was already proven 12:37:03 PM ET: copied `cas/<fa70c33e…>` into `/tmp/tmp.xTguAFyxUp` (no sources), digest matched, `vs-interp` smoke exit 64 with the usage line, WALL-SEC 0, load `4.21 4.37 3.26`. No `cc` / `aot/out/build`.
 
+The other three were proven 2026-11-29 2:04:54–2:04:55 PM ET from the stand-in, in clean directories, no rebuild:
+
+- **wasm CPython** (`/tmp/tmp.juuFBnx3Ro`): digest `739110bc…` matched. WALL-SEC 0; load `5.70 5.20 3.60` start and end at 2:04:54 PM ET. Smoke of the wasm alone exited 1 (`Could not find platform independent libraries <prefix>`). Smoke of the same fetched blob with `--dir /tmp/w3d2-lpy-rehearsal/src/Python-3.13.18::/` (the already-built prefix from the same `rebuild.sh`; no compile in the proof) exited 0 and printed `3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk (https://github.com/llvm/llvm-project 26a1d6601d727a96f43`. The artifact fetch is the wasm; the stdlib prefix is a runtime input, not part of that digest.
+- **glojure** (`/tmp/tmp.r8uUs6Bjy9`): digest `12bf3f5c…` matched. WALL-SEC 0; load `5.70 5.20 3.60` at 2:04:54 PM ET. `./glj --version` exit 0, printed `glojure v0.7.22`. Self-contained.
+- **TeaVM** (`/tmp/tmp.DjVilzLf1X`): all three jar digests matched. WALL-SEC 1; LOAD-START 2:04:54 PM ET, LOAD-END 2:04:55 PM ET, load `5.70 5.20 3.60`. `unzip -t` exit 0 on each jar (`No errors detected in compressed data`); `org/teavm/vm/TeaVM.class` and `META-INF/MANIFEST.MF` are in the core jar. The `c1-fork-ok` line was not re-run here because it needs the fork tree and `Hello.java` (already recorded at the 12:36 PM ET rehearsal).
+
+## Determinism
+
+`go build -o glj ./cmd/glj` at pin `28890e90…`, twice, in fresh directories, 2:02:10–2:02:31 PM ET, Go 1.27.3, load 6.28 → 10.40. Not byte-identical.
+
+| build | WALL-SEC | size | sha256 | `go tool buildid` (prefix) | smoke |
+|---|---:|---:|---|---|---|
+| original rehearsal 12:32 PM ET | 15 | 30087514 | `12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06` | `5LITYWPmNATi8nJXz1as/…` | `glojure v0.7.22` |
+| rebuild 1 | 11 | 30083346 | `8362b2e26e8d74a3bb318aac01e89ca97bbee95cd9a17201a06244ce96bbdd1b` | `EM2RP3Nqbl21koYBlApE/…` | `glojure v0.7.22` |
+| rebuild 2 | 9 | 30083354 | `e6029cf30fcf8b826e4af5daf59b69b90b86b713d4a377267f2f951618b762f7` | `6vBoLLRwdoZWuRl0Izul/…` | `glojure v0.7.22` |
+
+`go version -m` showed the same `vcs.revision=28890e90…` and `vcs.modified=false` on all three. The filed command does not pass `-trimpath` or `-ldflags=-buildid=`. The CAS blob is the original rehearsal `glj`, not a later rebuild. Endive was already known not to be byte-reproducible across the box and J toolchains (178720 / `fa70c33e…` vs 194576 / `1860108a…`, same smoke).
+
+## wasm CPython SOURCES digest mismatch
+
+The 2026-11-23 SOURCES row quotes `d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868` for `python.wasm`. This box's 2026-11-29 build is `739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00`. Cause, from the artifact and CPython sources (not a guess):
+
+1. **Timestamps.** `python.wasm` contains the strings `Nov 29 2026` and `12:31:25`. Those are the `DATE` / `TIME` values `Modules/getbuildinfo.c` embeds via `__DATE__` / `__TIME__` into `Py_GetBuildInfo`, which is what `sys.version` printed. CPython's `Tools/wasm/wasi.py` *can* set `SOURCE_DATE_EPOCH` from `git log -1 --pretty=%ct`, but a tarball checkout has no git metadata, and `rebuild.sh` does not pin the epoch.
+2. **Absolute paths.** The same wasm contains `/tmp/w3d2-lpy-rehearsal` and `/tmp/w3d2-lpy-rehearsal/src/Python-3.13.18/cross-build/wasm32-wasip1`. A 2026-11-23 build in a different directory would not match.
+3. **SDK series looks the same.** The binary identifies as `Clang 18.1.2-wasi-sdk` and `wasi-sdk-24.0-x86_64-linux`, which is the SDK SOURCES names. The mismatch is not explained by a different wasi-sdk major.
+
+This has not been re-proven by reproducing `d87211f0…` under a pinned epoch and path. The venue sha256 should also be compared to both digests and is allowed to differ.
+
+## Plan discrepancies (already noted, still true)
+
+- **Jank:** IMPL-PLAN §3.5 lists a jank runtime among `sister_runtime` targets. The W3-D brief's step zero does not. Stubs follow the brief and omit jank.
+- **Glojure choice:** §3.3 / W4-C favor upstream `glojurelang/glojure` v0.7.22 as the runtime, with eve `glj-eve` as a consumer. This lane built and filed the upstream pin (`go build -o glj ./cmd/glj` at `28890e90…`), not `glj-eve`.
+- **51 refs, not 52:** `git ls-remote … refs/heads/lane-m/teavm-*` on 2026-11-28 measured 51 refs. `SCOPE.md` at `c73d7fe7` said 52. The newest tip remains `lane-m/teavm-c1-j6` @ `8023e82a…` (2026-11-21 6:58:13 PM ET).
+
+## Granularity (coordinator 12:31 PM ET recoordination)
+
+A build that generates gigabytes of cache is a granularity defect; do not add cache infrastructure. Wave 5's bazel-remote deployment is held; tier 3 stays a local-directory stub. This stand-in is that stub. Rehearsal blobs on disk are tens of megabytes (python.wasm 29 336 504 + glj 30 087 514 + TeaVM jars ~20 806 348 + vs-interp 178 720) and are **not** committed. No remote-cache service was added. Action keys written under `ac/` are stand-in identifiers, not a second cache product.
+
+## Fold in venue receipts
+
+W3-D-2 is folded below from the 2:05 PM ET coordinator reply (blob not on this box, so the clean-dir venue fetch is still open). W3-D-3 failed as filed (no Go on J). W3-D-4 was not run (request-file safety check). Remaining fold-ins use the same fields:
+
+When a later RESULT lands (or a venue blob becomes readable without ssh), fill exactly these fields — do not invent, do not copy rehearsal numbers as the receipt:
+
+1. `LOAD-START` and `LOAD-END` (raw loadavg, with ET timestamps if given)
+2. `WALL-SEC`
+3. `SIZE-BYTES` of the named artifact (and TeaVM's two related jars)
+4. `SHA256` of each; for CPython also compare to SOURCES `d87211f0…` and to the rehearsal `739110bc…` and record match/mismatch
+5. `SMOKE` (exact line and exit)
+6. Write `cas-standin/manifests/<sister>.edn` `:venue` with those fields (replace the "not yet folded" stub)
+7. If the bytes are in hand: place them at `cas-standin/cas/<sha256>` on disk (do not commit), add a row to `BLOBS.md`, add a stand-in `ac/` entry, and run a clean-dir fetch-by-digest + smoke the same way as the rehearsal proofs
+8. Update `CONSUMERS.md` and `cas-standin/stubs/sister_runtime.bzl` if the digest consumers should switch to
+9. Mention the landing in a mailbox entry with the work-branch sha
+
+Endive's venue fields (1–5) are already filled from the 12:42 PM ET coordinator reply; step 7 is still open because the venue binary is not on this box.
+
+toby/coordinator-updates was re-read at 2:07 PM ET. Commit `19b54eeea207b6875cc71a5a3db156717b53c777` (2:05 PM ET) is the W3-D-2/3/4 venue note folded above. Full venue write-up is cited as `lanes/venue-bazel/W3D234-RECEIPTS.md` (not pulled into this branch here).
+
+### 2026-11-29 2:07 PM ET — venue receipts folded from 19b54eeea
+
+- W3-D-2 DONE on J at pin `9f2bdd2a`: WALL-SEC 221, load 0.37 → 3.65 (2:00:31–2:04:12 PM ET), python.wasm 29338256 bytes, sha256 `9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7`, smoke exit 0 with a 3.13.18 version line. Third distinct digest (not SOURCES, not the box rehearsal). Recorded in the inventory, `manifests/wasm-cpython.edn`, `BLOBS.md`, and `CONSUMERS.md`. Bytes not on this box.
+- W3-D-3 FAILED as filed: `go: command not found`, exit 127. Pin verified. No artifact.
+- W3-D-4 NOT RUN: request file failed a runtime safety check when read from Toby's seat. The re-filed request keeps the same pin (`8023e82a…`) and commands and does not mention atom.broker `CLAUDE.md` (this lane still does not open that file).
+
+## Chronological log and earlier inventory
+
+The dated entries below are the earlier rehearsal, filing, and step-zero notes, retained as the log. The table at the top is the current inventory.
 
 ## 2026-11-29 1:53 PM ET — CLOSE-OUT item 5: venue job requests W3-D-2/3/4 filed
 
