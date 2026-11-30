@@ -3,7 +3,7 @@ name java.lang.Number/parse-integral
 source src/java/lang/Number.vs
 span sha256:205deadeccec3de46b6c50809d4843f3d7559a70e3f7b1fdf8089200e280d23d 1201
 order 1000000
-module fn fn.wasm sha256:d8308e5671973e49daa6fa8276841d4baee8bc99320f33cce0b79b4a331530f9 4349 kind=1 arity=70
+module fn fn.wasm sha256:3d31dd57c37483f73daf4db575933802869750f4783f5c8b9cbffbe826fbd079 4366 kind=1 arity=70
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
@@ -12,7 +12,7 @@ leaf fn 4 "nth"
 leaf fn 5 "values-equal"
 leaf fn 6 "java.lang.Number/two32"
 leaf fn 7 "less-or-equal"
-leaf fn 8 "long"
+leaf fn 8 "vs.core/prog--long--1"
 leaf fn 9 "less-than"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "java.lang.Character/digit-value"

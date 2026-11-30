@@ -3,7 +3,7 @@ name java.lang.Number/decode-integral!
 source src/java/lang/Number.vs
 span sha256:d5bf47aeb0349491b6c4a561b534995e457c767087dad19dc67277a95e39fda5 1630
 order 1000000
-module fn fn.wasm sha256:73a0e108fc9a7d789f905af1cbef356b1f5354aca165a1280c4778ad34e595cf 6966 kind=1 arity=69
+module fn fn.wasm sha256:ba0ee9e16b6470287e17a35223ca5ae74f6db9186a438ad7758fca2b77dd6830 6983 kind=1 arity=69
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -38,7 +38,7 @@ leaf fn 30 "lookup-value"
 leaf fn 31 "mapv"
 leaf fn 32 "java.lang.Number/two32"
 leaf fn 33 "less-or-equal"
-leaf fn 34 "long"
+leaf fn 34 "vs.core/prog--long--1"
 leaf fn 35 "less-than"
 leaf fn 36 "vs.core/rt-lng-bits"
 leaf fn 37 "java.lang.Character/digit-value"

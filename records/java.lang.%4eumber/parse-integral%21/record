@@ -3,7 +3,7 @@ name java.lang.Number/parse-integral!
 source src/java/lang/Number.vs
 span sha256:9a665e265b9528fa27fb90df69ac7583a66d118bfb35016e18e708c543b4e98e 313
 order 1000000
-module fn fn.wasm sha256:6e93c0c33febd9281aeb86efd02beeda00015f11346adfaa2f61fca3668b13a0 5571 kind=1 arity=70
+module fn fn.wasm sha256:c8daa9d7ebae54e804f0b1752f8aece337a5cc5dba5c16b2074d70206fd3dad6 5588 kind=1 arity=70
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NumberFormatException"
 leaf fn 2 "\x02:message"
@@ -29,7 +29,7 @@ leaf fn 21 "nth"
 leaf fn 22 "values-equal"
 leaf fn 23 "java.lang.Number/two32"
 leaf fn 24 "less-or-equal"
-leaf fn 25 "long"
+leaf fn 25 "vs.core/prog--long--1"
 leaf fn 26 "less-than"
 leaf fn 27 "vs.core/rt-lng-bits"
 leaf fn 28 "java.lang.Character/digit-value"

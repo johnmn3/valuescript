@@ -3,12 +3,12 @@ name java.lang.Number/join64
 source src/java/lang/Number.vs
 span sha256:2049e0804a1cb6f828936024ba795077cbdf2f0a20527d7ee1562878ada496e4 386
 order 1000000
-module fn fn.wasm sha256:c2b09b5589a9099deaea9779756d77a3c213f6fe28f734c65fb8acc84788e2f7 1463 kind=1 arity=66
+module fn fn.wasm sha256:fa5cde518ef710150e8493fac46aff96a19292b23a94473de02c94f6c7345852 1480 kind=1 arity=66
 leaf fn 0 "java.lang.Number/two32"
 leaf fn 1 "lookup-value"
 leaf fn 2 "less-than"
 leaf fn 3 "less-or-equal"
-leaf fn 4 "long"
+leaf fn 4 "vs.core/prog--long--1"
 leaf fn 5 "vs.core/rt-lng-bits"
 layout value
 minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

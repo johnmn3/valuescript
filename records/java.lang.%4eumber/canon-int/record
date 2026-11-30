@@ -1,10 +1,10 @@
 vs-record 1
 name java.lang.Number/canon-int
 source src/java/lang/Number.vs
-span sha256:bdb928a21a9b3961f5fb75c30bb9e230368e5dcd4ddadeb92a1264a06bc145e7 192
+span sha256:c7c708f1eba7aec6e9ca79a7d0457d66acce866b2303d18c4dabc7be3ce08794 485
 order 1000000
-module fn fn.wasm sha256:fc9c579df2bf630dda88aff8c4425443be67c0cd6633152a245a3d4b3881b56d 660 kind=1 arity=65
+module fn fn.wasm sha256:04b4f8b79702fcd8c0f732300b368a823d4ca07b7d387d13c3bef2ec6c0c875c 677 kind=1 arity=65
 leaf fn 0 "less-or-equal"
-leaf fn 1 "long"
+leaf fn 1 "vs.core/prog--long--1"
 layout value
 minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
