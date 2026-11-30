@@ -21,6 +21,8 @@ import java.util.List;
  * With a slice module (MethodSlice built to wasm by TeaVM, a .wasm or its .cwasm image), every method is compiled a
  * second time by that module inside wasmtime, under -W max-memory-size (-Dejt.maxMemory, default 128 MiB), and its
  * output must be byte-identical to the JVM compile.
+ * With -Dejt.bisectMemory=true, each method's smallest passing max-memory-size is found by bisection over 64 KiB
+ * pages (the module's linear-memory peak for that compile: wasm memory never shrinks, and a grow past the limit fails).
  */
 public final class SliceCheck {
     private SliceCheck() {
@@ -34,6 +36,8 @@ public final class SliceCheck {
         String sliceModule = args.length > 4 ? args[4] : null;
         long maxMemory = Long.getLong("ejt.maxMemory", 134217728L);
         int identical = 0;
+        boolean bisect = Boolean.getBoolean("ejt.bisectMemory");
+        long peakPages = 0;
         long I = Integer.MIN_VALUE;
         long L = Long.MIN_VALUE;
         Object[][] cases = {
@@ -80,6 +84,21 @@ public final class SliceCheck {
                 }
                 System.out.println((same ? "same " : "DIFF ") + name + desc + " jvm=" + result.wasm.length + "B in-wasm="
                         + (r != null ? r : inWasm.length() + "B"));
+                if (bisect && same) {
+                    long lo = 1;
+                    long hi = maxMemory / 65536;
+                    while (lo < hi) {
+                        long mid = (lo + hi) / 2;
+                        if (runSlice(wasmtime, sliceModule, mid * 65536, new File(args[0]), work, name, desc, inWasm)
+                                == null) {
+                            hi = mid;
+                        } else {
+                            lo = mid + 1;
+                        }
+                    }
+                    peakPages = Math.max(peakPages, lo);
+                    System.out.println("peak " + name + desc + " " + lo + " pages = " + lo * 65536 + " B");
+                }
             }
             for (int i = 2; i + arity <= c.length; i += arity) {
                 Object[] a = new Object[arity];
@@ -104,6 +123,10 @@ public final class SliceCheck {
             }
         }
         if (sliceModule != null) {
+            if (bisect) {
+                System.out.println("SliceCheck: linear-memory peak over all methods " + peakPages + " pages = "
+                        + peakPages * 65536 + " B");
+            }
             System.out.println("SliceCheck: " + identical + "/" + cases.length + " methods byte-identical, JVM slice vs "
                     + sliceModule + " in wasmtime (max-memory-size " + maxMemory + ")");
         }
