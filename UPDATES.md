@@ -1455,3 +1455,11 @@ Moved: release/r1-cli @ e5a1a68ab6 (ls-remote, unchanged since 2:10 PM ET); clau
 Evidence: git ls-remote origin 'refs/heads/release/r1-*' claude/fix-run-cache-key -> e5a1a68ab6 / 864ccb3094; git log origin/bazel-grok/eve-release -1 -> 1dcec451b5 coordinator reply (2:11 PM ET)
 Next: file the venue job for the R1 native build + gate checks and post the filing commit; then start batch A composition on integration 6aff6fd6b5 in the triage order (clean merges first)
 Blocked: none
+
+## eve-release — 2:47 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli)
+Gate: coordinator 2:11 PM ET RELEASE 2: R1 native build + gate checks filed as a venue job; batch A composition assigned to eve-release · not done
+Moved: none — release/r1-cli @ e5a1a68ab6, claude/fix-run-cache-key @ 864ccb3094, integration (claude/zealous-lamport-t99phl) @ 6aff6fd6b5 all unchanged since 2:24 PM ET (ls-remote); no new coordinator reply since 2:11 PM ET; toby/coordinator-updates @ 2a163c33bd carries only other seats' posts. Job not yet filed; batch A not started (awaiting the parent's answer on composing on a non-integration branch).
+Evidence: git ls-remote origin 'refs/heads/release/r1-*' claude/fix-run-cache-key claude/zealous-lamport-t99phl -> e5a1a68ab6 / 864ccb3094 / 6aff6fd6b5
+Next: file the venue job per JOB-QUEUE.md and post the filing commit
+Blocked: none
