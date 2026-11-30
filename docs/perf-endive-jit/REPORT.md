@@ -195,3 +195,20 @@ emit (one pass over primitive arrays instead of persistent vectors of [op operan
 by input sha256 (as the JIT's tier-2 cache does) can. The guest profiler (`wasmtime run --profile=guest`) writes no
 profile for these legs: they end in proc_exit before it is written, and `perf` is not on the box. So any later
 run-time pass needs an in-process harness first.
+
+## Startup pre-cache (regression found and restored, 2026-11-30 ~11:20 AM ET)
+
+John, 11:04 AM ET: "We're supposed to be precompiling and pre caching endive for super fast start up … Running should always cause a pre-cache event too."
+
+What regressed on this branch, with evidence:
+- **54e4c7dee0** (the carry of the endive point from claude/bazel-w7-invs-runner @ a6b4f236b5): a6b4f236b5 predates **f619db71d9** (normalize-artifact: the endive JIT artifact made byte-deterministic before it is stored), so the carry dropped it; `git merge-base --is-ancestor f619db71d9 b9b93df0b1` is false and `normalize-artifact` is absent at b9b93df0b1. The tier-2 cache itself (miss compiles + records, hit loads) was intact: W7 42bd003124 hits 2109/1658 ms, b9b93df0b1 hits 1556/1780 ms (mini.core, same box, 11:10 AM ET). Restored in 538b6f8efe: two misses into separate caches give cas digest 1be9ca46…, the digest f619db71d9 recorded.
+- **a94585e6ba** (Track A backend): introduced the wasm path with no cache at all — every run re-parsed, re-emitted and re-compiled (~4-14 s). Restored in 95e3ae11ac: vs.host.endive-wasm-run keys `<sha256>.wasm`/`.cwasm` by input sha256 + backend-version + level + wasmtime version/flags, default-on ($VS_ENDIVE_WASM_CACHE, else XDG cache); the first run populates, later runs deserialize.
+- Every host alias also compiled its Clojure namespaces from source at every start (2.1-3.1 s for the Track A runner). Now each launches through vs.host.boot: the first run compiles them into hosts/jvm/.work/classes (the pre-cache event), later runs load the class files.
+
+| fib -O, wall per run, n=9 alternating, load 13.7-15.7 | median | spread |
+|---|---|---|
+| before (source + no module cache) | 4101 ms | 3701-5568 |
+| module cache hit, source ns | 1799 ms | 1496-2311 |
+| after (class pre-cache + module cache hit) | 1275 ms | 1144-1611 |
+
+Receipts: receipts/track-a/startup-precache.txt. The remaining ~1.1 s is JVM + Clojure runtime start (`clojure -M -e nil` 0.55 s) plus the 0.2 s run; AppCDS needs the host classes in a jar (it refuses non-empty classpath directories) — the next startup target.

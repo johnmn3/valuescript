@@ -1,0 +1,40 @@
+Perf-C: endive startup pre-cache (John 11:04 AM ET: 'precompiling and pre caching endive for super fast start up … Running should always cause a pre-cache event')
+command: cd hosts/jvm && clojure <cfg> ../../test-fixtures/build/jit/bench/fib.wasm -O ; n=9 alternating B,C,A; wall ms per process (clojure CLI launch to exit)
+  B = before (a94585e6ba state): host ns compiled from source, no module cache (--no-cache): parse+emit+wasmtime compile every run
+  C = module cache hit only (.cwasm deserialize), host ns still compiled from source
+  A = after: vs.host.boot class pre-cache hit + module cache hit
+machine: grok-bot-vm-524857728, 8 vCPU; JDK 25.0.5.1+2; commit base b9b93df0b1 + this change; 2026-11-30 11:14 EST
+load before: 15.59 15.65 17.51
+B run1 5568 ms out=196418 load=15.71
+C run1 1722 ms out=196418 load=15.71
+A run1 1167 ms out=196418 load=15.33
+B run2 3701 ms out=196418 load=15.33
+C run2 1743 ms out=196418 load=15.30
+A run2 1275 ms out=196418 load=15.30
+B run3 3987 ms out=196418 load=14.96
+C run3 1799 ms out=196418 load=14.96
+A run3 1253 ms out=196418 load=14.96
+B run4 3715 ms out=196418 load=15.12
+C run4 1943 ms out=196418 load=15.12
+A run4 1412 ms out=196418 load=15.27
+B run5 4101 ms out=196418 load=14.85
+C run5 1697 ms out=196418 load=14.85
+A run5 1181 ms out=196418 load=14.85
+B run6 4086 ms out=196418 load=14.70
+C run6 1496 ms out=196418 load=14.70
+A run6 1144 ms out=196418 load=14.70
+B run7 4338 ms out=196418 load=14.32
+C run7 2073 ms out=196418 load=14.30
+A run7 1611 ms out=196418 load=14.30
+B run8 4649 ms out=196418 load=13.87
+C run8 2311 ms out=196418 load=13.87
+A run8 1391 ms out=196418 load=13.56
+B run9 4478 ms out=196418 load=13.68
+C run9 2077 ms out=196418 load=13.68
+A run9 1430 ms out=196418 load=13.68
+load after: 13.68 15.12 17.20
+medians: B 4101 ms (spread 3701-5568), C 1799 ms (1496-2311), A 1275 ms (1144-1611); stdout 196418 every run
+first (populating) runs, 11:11-11:13 AM ET, load ~19.8: module miss 13628 ms (parse 2868, emit 3911, compile 1039, run 240), class pre-cache event 2316 ms (266 class files, 702 ms); in-process hit: read 12-51 ms, deserialize 25-154 ms
+endive JIT path (clojure -M:endive-jit test-fixtures/build/jit/mini.core.jar --cache), 11:17 AM ET load ~15: before boot (HEAD b9b93df0b1, 11:10 AM ET load 13.5) hits 1556/1780 ms; after: pre-cache event 2972 ms (miss+boot), hits 957/1230/1435 ms
+sizes: hosts/jvm/.work/classes 1.2 MB; fib module cache 9.1 MB .cwasm + 1.8 MB .wasm
+not taken: dynamic AppCDS (-XX:+AutoCreateSharedArchive) refuses the classpath: 'Error: non-empty directory src / .work/classes … Cannot have non-empty directory in paths' (JDK 25.0.5); needs the host classes in a jar
