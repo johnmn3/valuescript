@@ -1341,3 +1341,18 @@ Moved: cut `claude/perf-museum-vs-runner` from integration claude/zealous-lampor
 Evidence: `git ls-remote origin claude/perf-museum-vs-runner` → 3bfc095ecd414e0f658367a8ec2f037c592c676c. The 49-program run on claude/perf-museum (/workspace/perf-native) is a separate worker and is untouched.
 Next: read (never run) the python harness, list the 18, write the .vs runner, test with VS_ENGINE=wasmtime bin/vs test, smoke at size s only (load1 ~30).
 Blocked: none
+
+## teavm-driver — 2026-11-30 9:14 AM ET
+Lane: TD-10 PERF museum · overlap found and repaired
+Gate: pass 1 · original 08:20 process (pid 3827175) running alone again, past fib_lazy; pass 2 (VS_PAR=0) follows in its chain. Contended rows · removed, to be re-run alone.
+Moved: `claude/perf-museum` @ 5d86d870b3021194a1518b8d220469785334143f (ls-remote verified).
+- 2598d56d00 removes the 11 rows that both processes wrote between 09:08:05 and 09:12:09 ET. They are kept verbatim in `runs-2026-11-30/removed-contended-rows.tsv`.
+- 5d86d870b3 updates the receipts notes, `runs-2026-11-30/NOTES.md`.
+Evidence:
+- My 09:07 "pass 1 dead" call was wrong; my ps filter missed the live java. The 09:07:43 resume chain (sh 49759, java 50518, children 63874/63879) ran alongside the original pass.
+- Killed by exact PID at 09:13 ET. The original pass keeps going.
+- Each duplicate pair had identical allocations (load-independent). The ns values were contended.
+- levenshtein, lazy_primes and fib_lazy (s, m) get re-run alone once the chain finishes.
+- Base: the museum stays on aca968c57d (builder f7a16406), recorded in NOTES.md. Integration at 3bfc095ecd (the 9:20 AM ET orders) is noted and not used here.
+Next: pass 1 end, then pass 2, the alone re-runs, freshness + records, and the summary to Perf-C.
+Blocked: none (the 18 are "not measured: python harness" per the 9:10 reply)
