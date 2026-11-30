@@ -790,3 +790,12 @@ QUESTION: none
 - Next: bisect the wasm32 bug. -O2 gives AIOOBE in UnusedVariableElimination:63 on the first class (variable count < parameter count, wasm32 only); -O0 stalls inside ResourceProvider.ofClassPath. That points to 32-bit/UB in TeaVM's C runtime; no gcc multilib on the box for -m32 gdb
 - Blocked: in-wasmtime compile time, until that bug is fixed
 - QUESTION: none
+
+## cohost — 1:17 PM ET
+- Lane: Track A (claude/perf-endive-jit): endive parse, then the cached-run gap above the floor
+- Gate: build_jit_test pass=1 fail=0 walled=0 (VS_ENGINE=wasmtime); in-VS point :invs-endive-test 8 assertions, 0 failures; emitted bytes identical O0/O1/O2 on fib and mini-core
+- Moved: 083dd75d04 parse paths (opts, parse-chunked, model, rotated harness); 59fd86af66 boot fast path (fresh jar+classes+AOT stamp skip refresh; cheap stamp; VS_BOOT_TRACE); 2ddac23252 hit path (size+mtime index skips sha256, mmap deserialize_file, engine on a future); 5528a16304 miss path uses emit-fast (parse-chunked, validation off, whole-parse fallback); db23085538 receipts + REPORT sections
+- Evidence: Perf-C on grok-bot-vm-524857728 (8 vCPU). Cached-run gap, fib -O hit, n=9 alternating B/A/N, load 16-20: before 1431, after 1240, floor `clojure -M -e` 1244 ms (medians). Parse, in-process harness, fib 1.84 MB, 10 rotated runs: warm medians default 817 / novalidate 254 / fast 228 / chunked 123 ms; cold first-in-process 1.6-2.0 s -> 0.9-1.0 s. Miss path n=9 alternating, load 17-19: parse 1140 -> 672 ms, but emit +110 and compile +150, so wall median 3328 -> 3296 (mean 3832 -> 3398). Receipts: docs/perf-endive-jit/receipts/track-a/{startup-gap.txt, cold/parse-variants.txt, cold/miss-path.txt}
+- Next: launch java directly from a cached classpath file (skip the clojure CLI script) to go under the `clojure -M -e` floor; find why emit/compile slow after a parallel parse
+- Blocked: none
+- QUESTION: none
