@@ -42,8 +42,8 @@ each verb does on each route and the proposed release surface.
 `vs run` compiles and links the program exactly as `vs compile` does, in a scratch directory of its own, and runs the
 linked module with the working directory preopened at `/`: the output and the exit code are the program's, and a
 compile that links nothing reports as `vs compile` does. Every run is multi-threaded over one shared memory, a thread a core:
-there is no thread count to give; `--max-threads N` (before the file) or `VS_MAX_THREADS=N` only caps it (the native front;
-the frozen leg takes neither). `vs eval` and `vs -e` do the same with the program's last
+there is no thread count to give; `--max-threads N` (before the file) or `VS_MAX_THREADS=N` only caps it (`vs eval` takes
+`--max-threads` on the native front only). `vs eval` and `vs -e` do the same with the program's last
 top-level form wrapped to print its value as the builder's boot interpreter printed it (`scripts/eval-render.vs`:
 strings raw, floats to six decimals, `{:a 1 :b 2}`); `-e` drops a final `nil`.
 

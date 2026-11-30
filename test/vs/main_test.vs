@@ -53,7 +53,7 @@
 (deftest help-and-version
   ;; one help source (R1 G1): vs.main.help holds every help text the front prints. The leg's `usage` heredoc
   ;; (scripts/vs-wasm-leg, frozen) is the other copy; it differs from the front's in exactly these blocks, each named:
-  ;;   vs run, vs eval, vs -e — every run multi-threaded, a thread a core, no worker count (2026-11-27; operator
+  ;;   vs eval, vs -e — every run multi-threaded, a thread a core, no worker count (2026-11-27; operator
   ;;     2026-11-30: "--workers doesn't make sense … We might allow a max thread limit"): --max-threads N on the front
   ;;   vs compile — --aot and --print-sources named (R1 G20: both parsed, neither in the help)
   ;;   vs -V — the last block carries the help's closing lines, which name the exit codes' page (R1 G15)
@@ -62,7 +62,7 @@
   (let [usage main/usage-text
         leg (help-blocks (heredoc "usage"))
         front (help-blocks usage)
-        changed #{"vs run" "vs eval" "vs -e" "vs compile" "vs -V"}
+        changed #{"vs eval" "vs -e" "vs compile" "vs -V"}
         front-only #{"vs build" "vs inspect"}]
     (is (str/starts-with? usage "usage:\n"))
     (is (not (contains? leg "vs mesh")))
@@ -179,6 +179,18 @@
            (err (main/plan (main/context "" "/" {"VS_MAX_THREADS" "1a"}) [fx]))))
     (is (= :run (:do (main/plan (main/context "" "/" {"VS_MAX_THREADS" "3"}) ["run" fx]))))
     (is (= {:exit 2 :err "vs: unknown option '--max-threads' (see `vs --help`)"} (err (main/plan ctx ["count" "--max-threads" "2" fx])))))
+  (testing "the leg route (scripts/vs-wasm-leg, a fresh clone's default; John 2026-11-30 1:15 PM ET: --workers out of the
+            leg too): `vs run --max-threads N` is the cap, `--workers` / `--workers=` / VS_WORKERS refuse with the front's words,
+            and the leg's `vs run` help block is the front's"
+    (let [leg (fs/read-text "/scripts/vs-wasm-leg")
+          gone "is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)"]
+      (is (str/includes? leg "      --max-threads) [ \"$mode\" = run ] || unknown_option \"$a\"; wnext=1 ;;"))
+      (is (str/includes? leg "      --workers|--workers=*) [ \"$mode\" = run ] || unknown_option \"$a\""))
+      (is (str/includes? leg (str "die \"run: --workers " gone "\" 2 ;;")))
+      (is (str/includes? leg (str "[ -z \"${VS_WORKERS:-}\" ] || die \"VS_WORKERS " gone "\" 2")))
+      (is (str/includes? leg "  w=\"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 1)\"\n  [ -z \"$m\" ] || [ \"$w\" -le \"$m\" ] || w=\"$m\"\n"))
+      (is (not (str/includes? (heredoc "usage") "--workers")))
+      (is (= (get (help-blocks (heredoc "usage")) "vs run") (get (help-blocks main/usage-text) "vs run")))))
   (testing "the old --workers and VS_WORKERS refuse, naming the new form"
     (let [gone "is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)"]
       (is (= {:exit 2 :err (str "vs: run: --workers " gone)} (err (main/plan ctx ["run" "--workers" "4" fx]))))

@@ -110,3 +110,14 @@ $ env VS_MAX_THREADS=8 ../../bin/vs run hello.vs   → rc=0 (1959 ms)
   out| hello nil
 -rwxr-xr-x 1 box box 32225360 Nov 30 10:29 ../../term/hosts/c/vs-embed
 -rw-r--r-- 1 box box    98702 Nov 30 10:24 ../../term/hosts/c/vs-embed.c
+# the leg route (scripts/vs-wasm-leg --cli, a fresh clone's default), after John's 1:15 PM ET authorization, 01:18:18 PM EST, nproc 8
+$ vs-wasm-leg --cli run --workers 4 cores.vs   → rc=2
+  err| vs: run: --workers is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ vs-wasm-leg --cli run --workers=4 cores.vs   → rc=2 (the same line)
+$ VS_WORKERS=2 vs-wasm-leg --cli run cores.vs   → rc=2
+  err| vs: VS_WORKERS is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ vs-wasm-leg --cli run --max-threads 0 cores.vs   → rc=2   err| vs: run: --max-threads is a count >= 1, not '0'
+$ vs-wasm-leg --cli run --max-threads   → rc=2   err| vs: run: --max-threads needs a count
+$ vs-wasm-leg --cli run cores.vs   → rc=0 (52 s cold)   out| 8
+$ vs-wasm-leg --cli run --max-threads 2 cores.vs   → rc=0 (1 s)   out| 2
+$ VS_MAX_THREADS=1 vs-wasm-leg --cli run cores.vs   → rc=0   out| 1
