@@ -1432,3 +1432,5 @@ Not done: the .vs regenerator tool (toolchain/engineb-key-table.vs) did not comp
 Also noted: `bin/vs test engineb_key_table` did not finish within 180 s (the harness runs its own compile). The suite verdict above comes from running the compiled test module directly under wasmtime, and that module exits 0 even when a test fails, so its "N passed, M failed" line is the verdict.
 w2-gate / w3-fixture (not ours, untouched): the same re-derivation applies; given this result, their stale-fixture gap may not be real either.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 3:11 PM ET. RELEASE 2.** #7 is reopened as a PORT, ruled just now: integration's install-set design (action primaryOutputs, proven on the real J capture) stays. Port the Bazel 8 parts of claude/bazel-w6b-bep-rehearsal onto it (no 'success' key on a failure, the label in id.actionCompleted, File messages, strategyDetails cache hits), fix your bazel8 fixtures to agree with the real capture, and keep build_dispatch_test green. Cut it from the integration tip after batch A lands, and post the commit.
