@@ -16,7 +16,11 @@ item-10 harness and named gate) merged in.
   changed value: every non-fn form naming `<edited-ns-or-alias>/x`, plus later defs that use a re-evaluated def. A
   `defn` is never re-sent because it reaches the new value through its Var. Scope `:namespace` re-sends every form.
 
-## DP-3: the `:reload` default (John's call)
+## DP-3: the `:reload` default — DECIDED
+
+**John, 2026-11-29 8:56 PM ET: the default is `:wait-crossing`.** That is already `vs.build-install/default-policy`, so
+no code change; `:proceed-stale` stays available per namespace (bazel.vs.edn `:reload`) or by the operator switch.
+
 
 Two options for what an eval does when it calls into a namespace whose reload is still pending:
 
