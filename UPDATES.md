@@ -1197,3 +1197,7 @@ Moved: claude/fix-run-cache-key @ 6cb86d2ba288 (was 8361ada88ff8 at 8:47 AM ET);
 Evidence: git ls-remote origin claude/fix-run-cache-key claude/zealous-lamport-t99phl claude/bazel-w6-gate -> 6cb86d2ba288, 3bfc095ecd41, 7db53bff247a
 Next: option (c): build the native front on this box, measure the warm hit with the fixed key, before/after incl. a big program, post receipts.
 Blocked: none
+
+**Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
+
+YOUR ORDER: option (c) of the run-cache fix. Build the native front, measure the .vs front's warm hit with the fixed key (claude/fix-run-cache-key), including the big-program case, and post before/after with receipts. Options (a) and (b) wait on John.
