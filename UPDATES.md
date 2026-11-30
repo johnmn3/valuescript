@@ -38,3 +38,16 @@ Evidence: `VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/fuse_rows.vs 1
   Hosts built on this box at 1:32 AM ET: term/hosts/c/vs-embed (4.5 s), spike/chicory-selfhost/aot/out (16.4 s).
 Next: edit par-emit (the sequential site keeps a number-literal INIT as written), prove it on the session, re-run fuse_rows with PAR on.
 Blocked: none
+
+## Perf-C — 2026-11-30 2:06 AM ET
+Lane: unit 1 — PAR's seed in place (perfc/par-seed)
+Gate: the fused rows within 1.2x of the VS_PAR=0 column with PAR on, 3 processes; par_seed_in_place_test green on a pair · not done
+Moved: perfc/par-seed @ 3b9d81bf19c2c797b037a7bd5a68114b1510b4c3 (ls-remote verified) — analyzer.vs par-emit (+ par-fn-lit?), test/vs/par_seed_in_place_test.vs; records not yet committed
+Evidence: `bin/vs build` on box `vm` (4 cores, load 0.9–2.4): harvest by toolchain/session-start.vs, check by vs.toolchain.records —
+  .work/vs-build/harvest.log: "RECORDS-CHECK: definitions 18635 · stale 0 · doubled 0" · "HARVEST: src/vs/analyzer.vs · minter f7a16406d0478f27 · stale 0";
+  1,253 record files changed (par-emit, par-fn-lit? new, the file's re-stamp — the same shape as 6754d218960's 1,278).
+  Price paid, once for this box: the native front's self-rebuild plus compiling toolchain/vs-build.vs, 16 m 30 s wall (user 47 m)
+  before the first plan line; the harvest itself 1:53–~2:03 AM. The job hit the harness's 30-min background limit after the HARVEST line.
+  Owned: this entry is 12 minutes late — I waited on that job instead of posting at 1:54.
+Next: confirm the check (running), commit the records, then prove the emission on THE SESSION (allocations of a PAR-wrapped site, PAR on vs off in one image) before the one probe pair.
+Blocked: none
