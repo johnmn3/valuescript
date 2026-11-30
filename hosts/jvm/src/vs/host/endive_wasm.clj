@@ -232,11 +232,30 @@
 (def ^:private ^java.util.Set pure-push
   (set [OpCode/LOCAL_GET OpCode/GLOBAL_GET OpCode/I32_CONST OpCode/I64_CONST OpCode/F32_CONST OpCode/F64_CONST]))
 
+;; the rules' op classes as bits per OpCode ordinal (a set lookup hashed the enum on every instruction)
+(def ^:private f-pure-push 1) (def ^:private f-i32-fold 2) (def ^:private f-i64-fold 4)
+(def ^:private f-zero-i32 8) (def ^:private f-zero-i64 16) (def ^:private f-head 32)
+(def ^:private ^"[J" op-flags
+  (let [a (long-array (alength all-ops))
+        mark (fn [bit ops] (doseq [^OpCode op ops] (aset a (.ordinal op) (bit-or (aget a (.ordinal op)) (long bit)))))]
+    (mark f-pure-push pure-push) (mark f-i32-fold i32-fold-ops) (mark f-i64-fold i64-fold-ops)
+    (mark f-zero-i32 zero-i32) (mark f-zero-i64 zero-i64)
+    ;; every op a rule can end on (the last slot it inspects first)
+    (mark f-head (concat i32-fold-ops i64-fold-ops zero-i32 zero-i64
+                         [OpCode/NOP OpCode/DROP OpCode/LOCAL_GET OpCode/I32_MUL OpCode/I64_MUL OpCode/I32_EQ OpCode/I64_EQ
+                          OpCode/I32_EQZ OpCode/I64_EXTEND_I32_S OpCode/I64_EXTEND_I32_U OpCode/BR_IF OpCode/IF OpCode/I32_ADD]))
+    a))
+(defmacro ^:private op? [op bit] `(let [o# ~op] (and o# (not (zero? (bit-and (aget op-flags (.ordinal ^OpCode o#)) (long ~bit)))))))
+
 (deftype Stream [^"[Lrun.endive.wasm.types.OpCode;" oo ^"[Ljava.lang.Object;" aa ^longs stats])
 
 (defn- stream ^Stream [^long cap] (Stream. (make-array OpCode (max 8 cap)) (object-array (max 8 cap)) (long-array (count rule-names))))
 
 (defmacro ^:private arg0 [aa i] `(aget ~(with-meta `(aget ~aa (int ~i)) {:tag (quote longs)}) 0))
+
+;; rewrite's helpers over its locals st, oo and aa (closures here were allocated on every call)
+(defmacro ^:private hit [rule fill] `(let [r# (int ~rule)] (aset ~(quote st) r# (inc (aget ~(quote st) r#))) (long ~fill)))
+(defmacro ^:private put [i op ops] `(let [i# (int ~i)] (aset ~(quote oo) i# ~op) (aset ~(quote aa) i# ~ops)))
 
 (defn- rewrite
   "rewrite the tail of the n slots of s once -> the new fill, or -1 when no rule matches"
@@ -246,20 +265,20 @@
         oa (aget oo ia)
         ob (when (>= n 2) (aget oo ib))
         oc (when (>= n 3) (aget oo ic))
-        od (when (>= n 4) (aget oo id))
-        hit (fn ^long [^long rule ^long fill] (aset st rule (inc (aget st rule))) fill)
-        put (fn [^long i ^OpCode op ops] (aset oo i op) (aset aa i ops))]
+        od (when (>= n 4) (aget oo id))]
     (cond
+      ;; most instructions end no rule: one table read
+      (not (op? oa f-head)) -1
       (op= oa OpCode/NOP) (hit 0 (- n 1))
-      (and (op= oa OpCode/DROP) ob (.contains pure-push ob)) (hit 1 (- n 2))
+      (and (op= oa OpCode/DROP) ob (op? ob f-pure-push)) (hit 1 (- n 2))
       (and (op= oa OpCode/DROP) (op= ob OpCode/LOCAL_TEE)) (do (put ib OpCode/LOCAL_SET (aget aa ib)) (hit 2 (- n 1)))
       (and (op= oa OpCode/LOCAL_GET) (op= ob OpCode/LOCAL_SET) (== (arg0 aa ia) (arg0 aa ib)))
       (do (put ib OpCode/LOCAL_TEE (aget aa ib)) (hit 3 (- n 1)))
-      (and (.contains i32-fold-ops oa) (op= ob OpCode/I32_CONST) (op= oc OpCode/I32_CONST))
+      (and (op? oa f-i32-fold) (op= ob OpCode/I32_CONST) (op= oc OpCode/I32_CONST))
       (do (put ic OpCode/I32_CONST (long-array [(long (unchecked-int (long (fold-i32 oa (arg0 aa ic) (arg0 aa ib)))))])) (hit 4 (- n 2)))
-      (and (.contains i64-fold-ops oa) (op= ob OpCode/I64_CONST) (op= oc OpCode/I64_CONST))
+      (and (op? oa f-i64-fold) (op= ob OpCode/I64_CONST) (op= oc OpCode/I64_CONST))
       (do (put ic OpCode/I64_CONST (long-array [(long (fold-i64 oa (arg0 aa ic) (arg0 aa ib)))])) (hit 5 (- n 2)))
-      (and (or (and (.contains zero-i32 oa) (op= ob OpCode/I32_CONST)) (and (.contains zero-i64 oa) (op= ob OpCode/I64_CONST)))
+      (and (or (and (op? oa f-zero-i32) (op= ob OpCode/I32_CONST)) (and (op? oa f-zero-i64) (op= ob OpCode/I64_CONST)))
            (zero? (arg0 aa ib)))
       (hit 6 (- n 2))
       (and (or (and (op= oa OpCode/I32_MUL) (op= ob OpCode/I32_CONST)) (and (op= oa OpCode/I64_MUL) (op= ob OpCode/I64_CONST)))
@@ -561,8 +580,39 @@
     {:bodies bodies :nimp nimp
      :nparams (fn [fi] (.size (.params (.getType ts (aget ftypes (int fi))))))}))
 
+(defn- emit-range
+  "the bodies [a, b) emitted in order into one buffer (each with its size prefix) with this range's own scratch
+   streams -> [buf instructions-out instructions-in stats msz]"
+  [^"[Lrun.endive.wasm.types.FunctionBody;" bodies a b level nparams free? maxlen size-hint]
+  (let [a (long a) b (long b) maxlen (long maxlen) size-hint (long size-hint)
+        ^Stream s (stream (inc maxlen)) ^Stream s2 (stream (inc (* 2 maxlen))) msz (long-array 4)
+        ^Buf co (buf (+ size-hint 1024)) ^Buf body (buf 65536)]
+    (loop [fi a nout 0 nin 0]
+      (if (== fi b)
+        [co nout nin (.stats s) msz]
+        (let [^FunctionBody fb (aget bodies fi)]
+          (.reset body)
+          (let [k (long (emit-body! body fb level (nparams fi) free? s s2 msz))]
+            (uleb co (.size body)) (.wa co (.raw body) 0 (.size body))
+            (recur (inc fi) (+ nout k) (+ nin (.size ^java.util.List (.instructions fb))))))))))
+
+(defn- cuts
+  "k runs of [0, n) balanced by instruction count -> the boundaries [0 … n]"
+  [^"[Lrun.endive.wasm.types.FunctionBody;" bodies ^long k]
+  (let [n (alength bodies)
+        w (long-array (inc n))]
+    (dotimes [i n] (aset w (inc i) (+ (aget w i) (.size ^java.util.List (.instructions ^FunctionBody (aget bodies i))))))
+    (vec (distinct (concat [0]
+                           (for [j (range 1 k)]
+                             (let [t (quot (* j (aget w n)) k)]
+                               (loop [i 0] (if (and (< i n) (< (aget w i) t)) (recur (inc i)) i))))
+                           [n])))))
+
 (defn emit-parsed
-  "emit over an already parsed module m (of the bytes in: a WasmModule or a model map); t0 the parse's start, or nil"
+  "emit over an already parsed module m (of the bytes in: a WasmModule or a model map); t0 the parse's start, or nil.
+   The function bodies are emitted in k runs in parallel (k: vs.endive.emit.threads, else the processors; runs of a
+   few hundred functions or fewer stay on this thread), each with its own scratch streams, and concatenated in order:
+   the bytes do not depend on k (the rules and -O2's analysis are per function; sync-free is computed first)."
   [^bytes in m level t0]
   (let [t1 (System/nanoTime) t0 (or t0 t1)
         {:keys [bodies nimp nparams]} (model m)
@@ -570,32 +620,41 @@
         ^booleans sf (when (>= level 2) (sync-free bodies nimp))
         free? (fn [^long f] (and sf (>= f nimp) (aget sf (int (- f nimp)))))
         ^"[Lrun.endive.wasm.types.FunctionBody;" bodies bodies
+        n (alength bodies)
         maxlen (long (reduce max 0 (map (fn [^FunctionBody fb] (.size ^java.util.List (.instructions fb))) bodies)))
-        ^Stream s (stream (inc maxlen)) ^Stream s2 (stream (inc (* 2 maxlen))) msz (long-array 4)
-        ^Buf o (buf (+ (alength in) 1024)) ^Buf body (buf 65536)
-        ninstr (long-array 1) nout (long-array 1)]
+        ^Buf o (buf (+ (alength in) 1024))
+        k (long (if-let [t (System/getProperty "vs.endive.emit.threads")] (parse-long t)
+                  (if (< n 256) 1 (.availableProcessors (Runtime/getRuntime)))))
+        secs (sections in)
+        code-size (long (or (some (fn [[id _ sz]] (when (= id 10) sz)) secs) 0))
+        runs (let [cs (cuts bodies (max 1 k))
+                   job (fn [[a b]] (emit-range bodies a b level nparams free? maxlen (quot (* code-size (- (long b) (long a))) (max 1 n))))]
+               (if (<= (count cs) 2)
+                 [(job [0 n])]
+                 (mapv deref (mapv (fn [r] (future (job r))) (partition 2 1 cs)))))
+        st (long-array (count rule-names)) msz (long-array 4)
+        nout (reduce + (map #(nth % 1) runs)) ninstr (reduce + (map #(nth % 2) runs))]
+    (doseq [[_ _ _ ^longs s ^longs z] runs]
+      (dotimes [i (alength st)] (aset st i (+ (aget st i) (aget s i))))
+      (dotimes [i 4] (aset msz i (+ (aget msz i) (aget z i)))))
     (.wa o in 0 8)
-    (doseq [[id c sz h] (sections in)]
+    (doseq [[id c sz h] secs]
       (if (= id 10)
-        (let [^Buf co (buf (+ (long sz) 1024))]
-          (uleb co (alength bodies))
-          (dotimes [fi (alength bodies)]
-            (let [^FunctionBody fb (aget bodies fi)
-                  np (nparams fi)]
-              (.reset body)
-              (aset nout 0 (+ (aget nout 0) (long (emit-body! body fb level np free? s s2 msz))))
-              (aset ninstr 0 (+ (aget ninstr 0) (.size ^java.util.List (.instructions fb))))
-              (uleb co (.size body)) (.wa co (.raw body) 0 (.size body))))
-          (.w o 10) (uleb o (.size co)) (.wa o (.raw co) 0 (.size co)))
+        (let [^Buf head (buf 16)]
+          (uleb head n)
+          (.w o 10)
+          (uleb o (+ (.size head) (long (reduce + (map (fn [[^Buf co]] (.size co)) runs)))))
+          (.wa o (.raw head) 0 (.size head))
+          (doseq [[^Buf co] runs] (.wa o (.raw co) 0 (.size co))))
         (.wa o in (long h) (- (+ (long c) (long sz)) (long h)))))
     (let [^bytes out (.bytes o) t2 (System/nanoTime)
-          rw (merge (stats-map (.stats s)) (when (pos? (aget msz 3)) {:msize-def (aget msz 2) :msize-reuse (aget msz 3)}))
-          code-in (some (fn [[id c sz]] (when (= id 10) (java.util.Arrays/copyOfRange in (int c) (int (+ c sz))))) (sections in))
+          rw (merge (stats-map st) (when (pos? (aget msz 3)) {:msize-def (aget msz 2) :msize-reuse (aget msz 3)}))
+          code-in (some (fn [[id c sz]] (when (= id 10) (java.util.Arrays/copyOfRange in (int c) (int (+ c sz))))) secs)
           code-out (some (fn [[id c sz]] (when (= id 10) (java.util.Arrays/copyOfRange out (int c) (int (+ c sz))))) (sections out))]
-      {:bytes out :functions (alength bodies) :instructions (aget ninstr 0) :instructions-out (aget nout 0) :level level
+      {:bytes out :functions n :instructions ninstr :instructions-out nout :level level :emit-threads (count runs)
        :rewrites (into (sorted-map) rw)
        :code-identical (java.util.Arrays/equals ^bytes code-in ^bytes code-out)
-       :in-sha256 (sha256 in) :out-sha256 (sha256 out) :in-bytes (alength in) :out-bytes (alength out)
+       :in-bytes (alength in) :out-bytes (alength out)
        :ms {:parse (/ (- t1 t0) 1e6) :emit (/ (- t2 t1) 1e6)}})))
 
 (defn -main [& args]
@@ -607,7 +666,9 @@
       (let [r (emit (Files/readAllBytes (Path/of ^String in (into-array String []))) level)]
         (Files/write (Path/of ^String (get o "-o") (into-array String [])) ^bytes (:bytes r)
                      ^"[Ljava.nio.file.OpenOption;" (into-array java.nio.file.OpenOption []))
-        (let [rc (assoc (dissoc r :bytes) :in in :out (get o "-o"))]
+        (let [rc (assoc (dissoc r :bytes) :in in :out (get o "-o")
+                      ;; the digests cost ~70 ms of a cold miss: the CLI's receipt has them, emit-parsed does not
+                      :in-sha256 (sha256 (Files/readAllBytes (Path/of ^String in (into-array String [])))) :out-sha256 (sha256 (:bytes r)))]
           (println (pr-str rc))
           (when-let [f (get o "--receipt")] (spit f (str (pr-str rc) "\n"))))
         (System/exit 0))
