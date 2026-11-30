@@ -1,0 +1,3 @@
+# Bazel output symlinks and the Bzlmod lock from a local rehearsal.
+/bazel-*
+/MODULE.bazel.lock

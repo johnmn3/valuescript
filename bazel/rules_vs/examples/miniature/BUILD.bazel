@@ -1,3 +1,6 @@
+# W4-A: the miniature's Java dep (java/ -> the fixture) on the TeaVM leg.
+load("@rules_vs//teavm:defs.bzl", "teavm_library")
+
 # Root package of the miniature workspace: the project's sources sit here (src/ -> the fixture), and W3-B's generated
 # packages under bazel/gen/ name them as //:src/<path> (build-starlark src-label) — so the root exports them.
 exports_files(
@@ -7,4 +10,12 @@ exports_files(
         "src/mini/unused.vs",
     ],
     visibility = ["//bazel/gen:__subpackages__"],
+)
+
+teavm_library(
+    name = "mini_java_teavm",
+    srcs = ["java/mini/TimeFiles.java"],
+    entry = "System.out.println(TimeFiles.stamp(java.nio.file.Path.of(args.length > 0 ? args[0] : \"stamp.txt\")));",
+    main_class = "mini.TimeFiles",
+    runtime = "@rules_vs//teavm/runtime:teavm",
 )

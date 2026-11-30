@@ -1,9 +1,17 @@
 # The vs_library worker (a .vs program run by the VS launcher) and its library namespaces.
 package(default_visibility = ["//visibility:public"])
 
-exports_files(["worker.vs"])
+exports_files([
+    "worker.vs",
+    "teavm_shim.vs",
+])
 
 filegroup(
     name = "worker_srcs",
     srcs = ["worker.vs"] + glob(["rvs/*.vs"]),
 )
+
+exports_files([
+    "lpy_compile.py",
+    "lpy_action.sh",
+])

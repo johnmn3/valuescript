@@ -1,0 +1,12 @@
+JAVAC-ORDER fwd /workspace/w4a-cohost/test-fixtures/build/mini/java/mini/TimeFiles.java /workspace/w4a-cohost-work/det/run1-fwd-31085/gen/mini/TimeFiles__TeavmEntry.java
+INFO: Output file successfully built
+INFO: Classes compiled: 244
+INFO: Methods compiled: 2823
+Build complete for 1.941 seconds
+EXIT 0
+da4e62f8de42aca49fd49aec2aa7e484f3e1e979ba196dbbac082f9a9270f822  /workspace/w4a-cohost-work/det/run1-fwd-31085/wasm/classes.wasm
+SIZE-BYTES 122848
+
+real	0m2.608s
+user	0m8.859s
+sys	0m0.458s

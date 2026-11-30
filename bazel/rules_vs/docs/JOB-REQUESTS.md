@@ -86,7 +86,58 @@ To: Toby. Lane: W3-C (rules_vs core). One heavy leg. Needs W3-A's venue Bazel in
 
 ---
 
-## JOB REQUEST W3C-3 (draft, unfiled) — THE SESSION as the worker backend
+## JOB REQUEST W3C-3 — RE-RUN THE W3-C GATE in the converged miniature shape: W3-B's generator output (65f0138a, `load("//bazel/rules_vs/vs:defs.bzl")`) used unedited, plus its keys.edn as a sixth key source
+
+To: Toby (from the venue seat). Lane: W3-C (rules_vs core). One heavy leg. W3C-2 passed on J at d8df138f in the old
+shape (`@rules_vs//vs:defs.bzl` hand-carried). W3C-3 is the same gate with the generator's own output.
+**Shape:** the workspace is still `bazel/rules_vs/examples/miniature`, its own module (bazel_dep rules_vs,
+local_path_override ../..). `//bazel/rules_vs/vs:defs.bzl` resolves inside that module, to the re-export package
+`examples/miniature/bazel/rules_vs/vs/`, which loads `@rules_vs//vs:defs.bzl`. Why it isn't the checkout root:
+docs/REPORT.md, 2026-11-29 ~14:00 ET.
+
+1. **What runs** (`<R>` = the venue checkout of the staged sha; all paths are inside `<R>`):
+   ```
+   cd <R> && export VS_ENGINE=wasmtime && E=bazel/rules_vs/docs/evidence/venue-w3c3 && mkdir -p $E
+   bin/vs run bazel/rules_vs/tools/key_harness.vs --check            # warm-up: builds term/hosts/c/vs-embed BEFORE Bazel hashes the tree
+   cd bazel/rules_vs/examples/miniature
+   (tail -n +2 bazel/gen/gen.manifest | sha256sum -c -) 2>&1 | tee ../../docs/evidence/venue-w3c3/gen-manifest.txt   # generator output unedited
+   bazel query --output=label_kind //bazel/gen/... 2>&1 | tee ../../docs/evidence/venue-w3c3/query.txt              # the generated load resolves
+   F="--action_env=HOME --action_env=PATH --strategy=VsLibrary=worker --output_groups=+vs_keys,+vs_units"
+   bazel build $F --worker_verbose --worker_max_instances=VsLibrary=1 --worker_max_multiplex_instances=VsLibrary=1 \
+     --execution_log_json_file=../../docs/evidence/venue-w3c3/exec1a.json //bazel/gen/src/mini:mini.core 2>&1 | tee ../../docs/evidence/venue-w3c3/build1a.log
+   bazel build $F --worker_verbose --worker_max_instances=VsLibrary=1 --worker_max_multiplex_instances=VsLibrary=1 \
+     --execution_log_json_file=../../docs/evidence/venue-w3c3/exec1b.json //bazel/gen/... 2>&1 | tee ../../docs/evidence/venue-w3c3/build1b.log
+   bazel build $F --execution_log_json_file=../../docs/evidence/venue-w3c3/exec2.json //bazel/gen/... 2>&1 | tee ../../docs/evidence/venue-w3c3/build2.log
+   ls -la "$(bazel info output_base)/bazel-workers/" > ../../docs/evidence/venue-w3c3/workers.txt
+   cp -rL bazel-bin/bazel/gen ../../docs/evidence/venue-w3c3/bin
+   cd <R>
+   bin/vs run bazel/rules_vs/tools/engine_b_keys.vs test-fixtures/build/mini w3c-cas $E/engine-b.edn 2>&1 | tee $E/engine-b.log
+   mkdir -p bazel/rules_vs/examples/miniature/build   # targets.edn's home is gitignored (build/), so it is absent in a clean checkout (Toby's W3C-2 fix)
+   bin/vs run bazel/rules_vs/tools/gen_keys.vs test-fixtures/build/mini $E/generator.edn \
+     bazel/rules_vs/examples/miniature/build/targets.edn 2>&1 | tee $E/generator.log   # 3rd arg: build-gen's targets model, read by the harness below
+   D=bazel/rules_vs/docs/evidence/w3/ds-lanes-ENGINE-B-key-table.edn   # ds-lanes claude/bazel-w3-engineb-keys @ 7848c9431a : test/vs/build/ENGINE-B-key-table.edn
+   echo "15825d868e5aae9b883d79b3a188858082b67005dc8cd9095205d647bfd7fd1b  $D" | sha256sum -c - 2>&1 | tee $E/ds-table-sha.txt
+   bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/examples/miniature/build/targets.edn test-fixtures/build/mini \
+     bazel/rules_vs/tools/worker.vs engine-a=$E/bin engine-b=$D engine-b-own=$E/engine-b.edn generator=$E/generator.edn \
+     generator-table=bazel/rules_vs/examples/miniature/bazel/gen/keys.edn 2>&1 | tee $E/harness.log
+   ```
+   (`w3c-cas/` is engine B's scratch tier-2 CAS: do not commit it.)
+2. **Staged from**: johnmn3/valuescript, branch `bazel-grok/compiled-hosts-rules-vs`, at the full sha in the mailbox
+   filing (ls-remote verified at filing).
+3. **Needs**: the same as W3C-2: J's Bazel 8.x, wasmtime 45.0.1, gcc, node, git; network at fetch. About 10–20 min.
+4. **Outputs** go back to the lane branch under `bazel/rules_vs/docs/evidence/venue-w3c3/`. It passes when:
+   - gen-manifest.txt shows 3 × `OK`, and query.txt lists 3 `vs_library rule //bazel/gen/src/mini:mini.{app,core,unused}`.
+   - build1a.log shows 1 `VsLibrary` action, `vs-worker@<stamp> req#1`. build1b.log shows 2 actions answered by the SAME
+     `vs-worker@<stamp>` as req#2 and req#3, so the worker was reused across builds (workers.txt: one VsLibrary worker log).
+   - build2.log and exec2.json show 0 actions executed: the second build is all hits.
+   - ds-table-sha.txt shows `OK`. harness.log reads `three-way PROVEN`, exit 0, with **6 sources equal**: spec, engine A
+     (Bazel's `.vs.key.edn`), engine B (ds-lanes' table and engine_b_keys.vs on the venue), the generator (gen_keys.vs
+     on the venue) and the generator's committed table (keys.edn). The values are mini.app 4df24fa7…, mini.core
+     685f3ee9… and mini.unused afce5592…, as on the box (docs/evidence/w3-miniature-shape/harness.log) and J's W3C-2.
+
+---
+
+## JOB REQUEST W3C-4 (draft, unfiled; was "W3C-3 draft" until 13:55 ET) — THE SESSION as the worker backend
 
 Purpose: host worker.vs's action in `session-start.vs serve` (IMPL-PLAN §3.5 "the fast-loop session is the
 worker"). Needs the dev image: `vs build --dev-image <work>` (a `:redef` link; the tree's own price line says
