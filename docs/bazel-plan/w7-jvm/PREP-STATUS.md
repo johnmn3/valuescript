@@ -52,4 +52,4 @@ Plan: docs/bazel-plan/IMPL-PLAN.md on toby/bazel-plan @ bd9325cd0a — §5 Wave 
 
 ## Not done here (W7-B remainder)
 
-- "Jar runs on a never-built machine from cache + JIT only" — filed as venue job W7B-1 (bilbo), see JOB-W7B-1.md.
+- "Jar runs on a never-built machine from cache + JIT only" — clean-sandbox reproduction on the same host passed 2026-11-29 21:59 ET (hit `7b68c412…`, stdout identical to `endive-gate/out1.txt`; REPORT.md §5, `test-fixtures/build/jit/sandbox-repro/`). It does not replace a separate-machine receipt: venue job W7B-1 (bilbo, JOB-W7B-1.md) stays filed as the receipt request.

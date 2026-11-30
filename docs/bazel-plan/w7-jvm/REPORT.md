@@ -64,3 +64,21 @@ cost included). Reference, same box: `wasmtime run` of the same wasm 79–99 ms 
 
 `never-built-machine` run: JOB W7B-1 — `docs/bazel-plan/w7-jvm/JOB-W7B-1.md` on this branch, JOB REQUEST
 posted in bazel-grok/teavm-driver UPDATES.md. Venue: bilbo.
+
+## 5. W7B-1 clean-sandbox reproduction (same host — NOT the separate-machine receipt)
+
+2026-11-29 21:59 ET, on the box. Fresh shallow clone of `claude/bazel-w7-jvm-runner` @
+`d5b6daf7b72beac1f5796d57f03a9857d1f87453` into `/tmp/w7b1-sandbox/repo`; fresh empty `HOME`
+(`/tmp/w7b1-sandbox/home`: no `~/.m2`, `~/.gitlibs` or `~/.clojure`); `JAVA_TOOL_OPTIONS=-Duser.home=<sandbox home>
+-Dmaven.repo.local=<sandbox home>/.m2/repository`, so all 13 jars (endive 1.2.0 compiler/runtime/wasm/wasi/log,
+ASM 9.11.1, Clojure) were downloaded fresh from Maven Central; no `.cpcache` existed. Then the exact JOB-W7B-1 §1
+command against a fresh copy of `endive-gate/cache`.
+
+Result: exit 0; `endive-jit: hit 7b68c41270644c1cfa50371da70beb9352f247665d8eaa72e2308c870d89a1ce` (served artifact
+`e850598f…`, the committed gate artifact; endive compiled nothing); stdout sha256 `0e286124…` — `cmp` with
+`endive-gate/out1.txt` → `OUTPUT-IDENTICAL`. Elapsed 6 s including resolution. Receipt:
+`test-fixtures/build/jit/sandbox-repro/` (run.edn, out.txt, err.txt, run.log).
+
+Scope, stated plainly: this shows the jar runs from cache + JIT with nothing previously built or resolved **in the
+sandbox**. It is the same host, the same JDK install and the same Clojure CLI install, so it does not replace a
+separate-machine receipt. JOB W7B-1 (bilbo) stays filed as that receipt request.
