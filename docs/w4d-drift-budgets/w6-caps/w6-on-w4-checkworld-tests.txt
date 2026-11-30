@@ -1,0 +1,5 @@
+  WALLED(run: form 371 throw #error {  :cause "glj-grant: ceiling ∩ spawn grant is not ⊆ budget — Wrong number of args (3) passed to a fn"  :data {:type :glj-grant/over-budget} ) vs/glj_grant_test.vs
+  WALLED(run: form 278 throw #error {  :cause "Wrong number of args (3) passed to a fn"  :via  [{:type clojure.lang.ArityException    :message "Wrong number of args (3) passed to a fn) vs/host_check_world_test.vs
+  PASS    vs/w6_convergence_test.vs  (32 passed, 0 failed)
+VS-TEST: files=3 pass=1 fail=0 walled=2
+exit 1
