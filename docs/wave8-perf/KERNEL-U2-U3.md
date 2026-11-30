@@ -208,3 +208,7 @@ neither is `cm` in the allocation test. The let-bound map read by a known callee
 re-derived. My hypothesis, unverified: the map literal's keys/vals slots reach the pre-pass in a form `dvw_agg`
 does not take, such as an INT32 box around the list, which `il_copy` already handles. The next kernel build carries
 the fix after an IR check. The rule allows no rebuild for it in this unit.
+
+**Note on kw-lookup (coordinator, 6 PM ET).** The pair's 1.22 ns kw-lookup is THE IN-FRAME VIEW serving `(:b m)` from
+the frame's own literal `{:a 1 :b 2 :c 3}`. It is not a faster keyword lookup. P1's row for a real map is
+record-field's 1,190–1,222 ns.
