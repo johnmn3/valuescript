@@ -1,0 +1,17 @@
+;; Stand-in action-cache entry. This is NOT a §3.3 vs.toolchain.build-keys action key.
+;; The §3.3 formula is sha256(canonical-edn {:rule ... :tool ... :cmd ... :inputs ...}).
+;; That function was not run here. The key is sha256 of the standin-v1 body below.
+;; trust-tier :team/local
+{:standin-action-key "055499467911f3b42bfaa1ea03a77015375af58a7c10470947610ed89c96bd25"
+ :sister    :wasm-cpython
+ :kind      :rehearsal
+ :pin       "9f2bdd2a267590bb09e562c0b310baa91ca47ce8"
+ :command   "bash specs/sister/lpy/rebuild.sh /tmp/w3d2-lpy-rehearsal"
+ :output    {:sha256 "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+              :cas-path "cas-standin/cas/739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+              :blob-on-disk true}
+ :wall-s    94
+ :smoke-exit 0
+ :trust-tier :team/local
+ :key-material "standin-v1\ncommand=bash specs/sister/lpy/rebuild.sh /tmp/w3d2-lpy-rehearsal\nkind=rehearsal\noutput=739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00\npin=9f2bdd2a267590bb09e562c0b310baa91ca47ce8\nsister=wasm-cpython\nsmoke_exit=0\nwall=94\n"
+}

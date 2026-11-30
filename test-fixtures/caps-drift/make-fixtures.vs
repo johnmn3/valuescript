@@ -9,7 +9,6 @@
      leg's crossing surface as stated in the fixture (no sister compiler output is in the base). Their
      proof runs on the real Layer-2 reader; their sets are FIXTURE-STATED, named so in every report.
    Output is byte-deterministic: running it twice writes identical files."
-  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 
@@ -55,19 +54,54 @@
 
 (def stand-ins
   "rel path -> the stand-in leg's imports (FIXTURE-STATED crossing surfaces)"
-  {;; the miniature's sister legs (test-fixtures/build/mini): java/mini/TimeFiles.java (java.time +
-   ;; java.nio.file) and py/mini_paths.py (pathlib + time). The Go (:glojure) and jank legs are LIVE from
-   ;; W4-C (9d31392f8b) since 15:29 ET, so their stand-ins were removed.
-   "test-fixtures/build/mini/legs/mini.core.clj.wasm"
-   [["wasi:clocks/wall-clock@0.2.0" "now"]
-    ["wasi:filesystem/preopens@0.2.0" "get-directories"]
-    ["wasi:filesystem/types@0.2.0" "[method]descriptor.open-at"]
-    ["wasi:io/streams@0.2.0" "[method]output-stream.blocking-write-and-flush"]]
-   "test-fixtures/build/mini/legs/mini.core.lpy.wasm"
-   [["wasi:clocks/wall-clock@0.2.0" "now"]
-    ["wasi:filesystem/preopens@0.2.0" "get-directories"]
-    ["wasi:filesystem/types@0.2.0" "[method]descriptor.open-at"]
-    ["wasi:io/streams@0.2.0" "[method]input-stream.blocking-read"]]
+  {;; the miniature's sister legs are all LIVE since 17:33 ET (W4-A :teavm, W4-B :lpy, W4-C :glojure/:jank), so the
+   ;; :clj/:lpy stand-ins were removed; only the negative fixtures' modules are written here.
+   ;; the shared-runtime negative fixture (John's ruling 2026-11-29 6:04 PM ET): python.wasm's import section, extracted —
+   ;; the 42 wasi_snapshot_preview1 functions of the box rehearsal python.wasm (sha256 739110bc…, W4-B), in section
+   ;; order (`build-proof --imports`), as a small module; its proof equals python.wasm's (14 interfaces)
+   "test-fixtures/caps-drift/shared-runtime/python-imports.wasm"
+   [["wasi_snapshot_preview1" "args_get"]
+    ["wasi_snapshot_preview1" "args_sizes_get"]
+    ["wasi_snapshot_preview1" "environ_get"]
+    ["wasi_snapshot_preview1" "environ_sizes_get"]
+    ["wasi_snapshot_preview1" "clock_res_get"]
+    ["wasi_snapshot_preview1" "clock_time_get"]
+    ["wasi_snapshot_preview1" "fd_advise"]
+    ["wasi_snapshot_preview1" "fd_close"]
+    ["wasi_snapshot_preview1" "fd_datasync"]
+    ["wasi_snapshot_preview1" "fd_fdstat_get"]
+    ["wasi_snapshot_preview1" "fd_fdstat_set_flags"]
+    ["wasi_snapshot_preview1" "fd_filestat_get"]
+    ["wasi_snapshot_preview1" "fd_filestat_set_size"]
+    ["wasi_snapshot_preview1" "fd_filestat_set_times"]
+    ["wasi_snapshot_preview1" "fd_pread"]
+    ["wasi_snapshot_preview1" "fd_prestat_get"]
+    ["wasi_snapshot_preview1" "fd_prestat_dir_name"]
+    ["wasi_snapshot_preview1" "fd_pwrite"]
+    ["wasi_snapshot_preview1" "fd_read"]
+    ["wasi_snapshot_preview1" "fd_readdir"]
+    ["wasi_snapshot_preview1" "fd_seek"]
+    ["wasi_snapshot_preview1" "fd_sync"]
+    ["wasi_snapshot_preview1" "fd_tell"]
+    ["wasi_snapshot_preview1" "fd_write"]
+    ["wasi_snapshot_preview1" "path_create_directory"]
+    ["wasi_snapshot_preview1" "path_filestat_get"]
+    ["wasi_snapshot_preview1" "path_filestat_set_times"]
+    ["wasi_snapshot_preview1" "path_link"]
+    ["wasi_snapshot_preview1" "path_open"]
+    ["wasi_snapshot_preview1" "path_readlink"]
+    ["wasi_snapshot_preview1" "path_remove_directory"]
+    ["wasi_snapshot_preview1" "path_rename"]
+    ["wasi_snapshot_preview1" "path_symlink"]
+    ["wasi_snapshot_preview1" "path_unlink_file"]
+    ["wasi_snapshot_preview1" "poll_oneoff"]
+    ["wasi_snapshot_preview1" "proc_exit"]
+    ["wasi_snapshot_preview1" "sched_yield"]
+    ["wasi_snapshot_preview1" "random_get"]
+    ["wasi_snapshot_preview1" "sock_accept"]
+    ["wasi_snapshot_preview1" "sock_recv"]
+    ["wasi_snapshot_preview1" "sock_send"]
+    ["wasi_snapshot_preview1" "sock_shutdown"]]
    ;; negative gate (c): a program whose proven set widens past its declared budget
    "test-fixtures/caps-drift/program-lock/prog.wasm"
    [["wasi:cli/stdout@0.2.0" "get-stdout"]

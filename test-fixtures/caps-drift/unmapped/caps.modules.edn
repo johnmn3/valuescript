@@ -1,0 +1,4 @@
+;; the shared-runtime leg + the cohost harness spawn grant (the harness contract; :enforced true here is the
+;; fixture standing for enforcement that does not exist yet — the live miniature stays :enforced false)
+{"//:mini_paths" {:lpy {:runtime "../shared-runtime/python-imports.wasm" :observed "../../build/mini/legs/mini_paths.lpy.gate-c.edn"
+                        :grant {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams" "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"} :enforced true :enforcer "cohost-harness"}}}}

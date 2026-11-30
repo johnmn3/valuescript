@@ -172,7 +172,10 @@
 ;; <root>/bazel.vs.edn       the project's build description: per-target :caps budgets and :kind
 ;; <root>/caps.inferred.edn  Layer-1 inferred sets, {label {sister #{name …}}} — the taggers' output
 ;;                           (the jank leg carries none: its inferred slot is its DECLARED budget)
-;; <root>/caps.modules.edn   the built leg modules, {label {sister "path/relative/to/root.wasm"}}
+;; <root>/caps.modules.edn   the built leg modules, {label {sister "path/relative/to/root.wasm"}}; a
+;;                           shared-runtime leg (lpy) names {:runtime "<runtime.wasm>" :observed "<edn>"}
+;;                           instead (build_proof/package-unit-leg!: proven = the runtime's full import reach,
+;;                           John's ruling 2026-11-29 6:04 PM ET; the observed set is information only)
 ;; -> <root>/caps.proof.edn  {label {sister {:proven #{…} :inferred #{…} :headroom #{…} :budget #{…}|nil
 ;;                           :kind … :module "…" :digest "<sha256>" :imports n}}}, canonical EDN. Written
 ;;                           only when every leg passed; this is the manifest build-lock caps reads.
@@ -202,36 +205,84 @@
     (model/check-analysis-budgets! config inferred)
     (doseq [[label legs] inferred leg (keys legs)]
       (when (nil? (get-in modules [label leg]))
-        (throw (ex-info (str "no built module for " label " leg " leg " in caps.modules.edn") {:label label :leg leg}))))
+        (throw (ex-info (str "UNMAPPED " label " leg " leg ": no module or runtime for its full-reach proof in caps.modules.edn"
+                             " (nothing runs in VS without its capabilities mapped)") {:label label :leg leg}))))
+    ;; every declared target is mapped (John 6:22 PM ET): no target ships without a full-reach proof of its legs
+    (doseq [t (:targets config)]
+      (when (nil? (get modules (:label t)))
+        (throw (ex-info (str "UNMAPPED " (:label t) ": no module or runtime for its full-reach proof in caps.modules.edn"
+                             " (nothing runs in VS without its capabilities mapped)") {:label (:label t)}))))
     (let [manifest
           (reduce
            (fn [m [label leg]]
-             (let [rel (get-in modules [label leg])
-                   bytes (read-bytes (str root "/" rel))
-                   _ (when (nil? bytes) (throw (ex-info (str "cannot read module " rel " of " label " leg " leg) {:label label :leg leg})))
+             (let [entry (get-in modules [label leg])
                    inf (leg-inferred config inferred label leg)
                    _ (when (nil? inf) (throw (ex-info (str "no inferred set for " label " leg " leg " in caps.inferred.edn") {:label label :leg leg})))
                    budget (model/leg-budget config label leg)
                    kind (model/target-kind config label)
-                   r (proof/package-leg! {:label label :leg leg :bytes bytes :inferred inf :budget budget :kind kind})]
-               (assoc-in m [label leg]
-                         {:proven (set (:proven r)) :inferred (set inf) :headroom (set (:headroom r))
-                          :budget (when (some? budget) (set budget)) :kind kind :module rel
-                          :digest (sha/hex bytes) :imports (:imports r)})))
+                   need (fn [rel what]
+                          (let [b (read-bytes (str root "/" rel))]
+                            (when (nil? b) (throw (ex-info (str "cannot read " what " " rel " of " label " leg " leg) {:label label :leg leg})))
+                            b))]
+               (if (map? entry)
+                 ;; a shared-runtime leg: {:runtime "<runtime.wasm>" :observed "<the sister prover's edn, :proven #{…}>"}
+                 (let [rb0 (read-bytes (str root "/" (:runtime entry)))
+                       pin-problem (proof/runtime-pin-problem label leg entry (when rb0 (sha/hex rb0)))
+                       _ (when pin-problem (throw (ex-info pin-problem {:label label :leg leg :pin (:pin entry)})))
+                       rb (need (:runtime entry) "runtime module")
+                       ob (read-string (need (:observed entry) "observed-set file"))
+                       ;; :provisional — a reach past inferred/budget packages as :status :unproven (never passing),
+                       ;; John's 6:04 PM ET ruling (ii) reconciled with the Coordinator's 6:15 PM ET reply
+                       r (proof/package-unit-leg! {:label label :leg leg :runtime-bytes rb :runtime-digest (sha/hex rb)
+                                                   :observed (:proven ob) :inferred inf :budget budget :kind kind
+                                                   :provisional true :grant (:grant entry)})]
+                   (assoc-in m [label leg]
+                             (merge
+                              {:proven (set (:proven r)) :inferred (set inf) :headroom (set (:headroom r))
+                               :budget (when (some? budget) (set budget)) :kind kind :proof :runtime-reach
+                               :status (:status r) :ceiling (set (:ceiling r)) :grant (:grant r)
+                               :runtime (:runtime entry) :digest (sha/hex rb)
+                               :runtime-sha256 (:runtime-sha256 r) :imports (:imports r)
+                               :observed-from (:observed entry) :observed (set (:observed r))}
+                              (when (seq (:runtime-excess r)) {:runtime-excess (:runtime-excess r)})
+                              (when (seq (:grant-excess r)) {:grant-excess (:grant-excess r)}))))
+                 (let [bytes (need entry "module")
+                       r (proof/package-leg! {:label label :leg leg :bytes bytes :inferred inf :budget budget :kind kind})]
+                   (assoc-in m [label leg]
+                             {:proven (set (:proven r)) :inferred (set inf) :headroom (set (:headroom r))
+                              :budget (when (some? budget) (set budget)) :kind kind :module entry
+                              :digest (sha/hex bytes) :imports (:imports r)})))))
            {}
            (for [label (sort (keys modules)) leg (sort-by str (keys (get modules label)))] [label leg]))
           out (str root "/caps.proof.edn")]
       (write-bytes! out (str ";; caps.proof.edn — generated by toolchain/build-proof.vs --package (W4-D packaging path):\n"
                              ";; per target per leg, the Layer-2 proven set (what ships), the Layer-1 inferred set it was\n"
                              ";; held to (drift rule: proven ⊆ inferred), the headroom (inferred − proven), the D2 budget\n"
-                             ";; and the module digest. Do not edit; regenerate: build-proof --package <root>\n"
+                             ";; and the module digest. A shared-runtime leg: :ceiling (the runtime's full reach), :grant (the\n"
+                             ";; cohost harness's spawn grant, default the budget, :enforced false until enforcement exists),\n"
+                             ";; proven = ceiling ∩ grant, :status — anything but :proven is red, never a passing leg. Do not edit; regenerate: build-proof --package <root>\n"
                              (model/render-edn manifest) "\n"))
-      (println (str "build-proof: PACKAGED " (reduce + 0 (map count (vals manifest))) " legs of "
-                    (count manifest) " targets · drift holds on every leg · library budgets hold (program legs: lockfile gate) -> " out))
+      (let [unproven (for [[label legs] (sort-by key manifest) [leg row] (sort-by (fn [e] (str (key e))) legs)
+                           :when (and (some? (:status row)) (not= :proven (:status row)))] [label leg row])]
+        (println (str "build-proof: " (if (seq unproven) "PACKAGED PROVISIONALLY " "PACKAGED ")
+                      (reduce + 0 (map count (vals manifest))) " legs of " (count manifest) " targets · "
+                      (if (seq unproven)
+                        (str (count unproven) " leg(s) UNPROVEN/OVER-GRANT (red, not passing) · every other leg: drift holds, library budgets hold")
+                        "drift holds on every leg · library budgets hold (program legs: lockfile gate)")
+                      " -> " out))
+        (doseq [[label leg row] unproven]
+          (println (str "build-proof: " (proof/unproven-line label leg (:runtime-sha256 row) (:runtime-excess row) row)))))
       (doseq [[label legs] (sort-by key manifest) [leg row] (sort-by (fn [e] (str (key e))) legs)]
         (println (str "  " label " " leg " proven " (pr-str (vec (sort (:proven row))))
-                      (when (seq (:headroom row)) (str " headroom " (pr-str (vec (sort (:headroom row)))))))))
-      0)))
+                      (when (seq (:headroom row)) (str " headroom " (pr-str (vec (sort (:headroom row))))))
+                      (when (= :runtime-reach (:proof row))
+                        (str " [shared runtime " (subs (:digest row) 0 8) "…: ceiling " (count (:ceiling row))
+                             " caps; proven = ceiling ∩ spawn grant " (pr-str (vec (sort (:caps (:grant row)))))
+                             " (:enforced " (:enforced (:grant row)) "); observed "
+                             (pr-str (vec (sort (:observed row)))) ", information only · "
+                             (str/upper-case (name (:status row))) "]")))))
+      ;; non-zero overall while any leg is UNPROVEN: the manifest is written (provisional), the build does not pass
+      (if (some (fn [[_ legs]] (some (fn [[_ row]] (and (some? (:status row)) (not= :proven (:status row)))) legs)) manifest) 1 0))))
 
 (defn- package! [root]
   (try (package-root root)

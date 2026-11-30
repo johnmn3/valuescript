@@ -50,7 +50,7 @@
   [root]
   (let [manifest-text (read-or-nil (str root "/caps.proof.edn"))
         manifest (when manifest-text (read-string manifest-text))
-        mods (distinct (for [[_ legs] manifest [_ row] legs] (:module row)))]
+        mods (distinct (for [[_ legs] manifest [_ row] legs] (or (:module row) (:runtime row))))]
     {:lock-text (read-or-nil (str root "/bazel.lock.edn"))
      :config-text (read-or-nil (str root "/bazel.vs.edn"))
      :census-text (read-or-nil (str root "/build/census.edn"))
