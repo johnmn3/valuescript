@@ -39,8 +39,14 @@
   (let [r (wasi/path-read p)]
     (when-not (number? r) r)))
 
-(defn- u64 [s k]
-  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+(defn u64
+  "The little-endian u64 at byte `k` of `s`, as a long: a value past 2^63 wraps to a negative long (its bits kept),
+   never Clojure's checked `integer overflow`. MEASURED before (2026-11-30, 12:39 PM ET): under wasmtime a filestat's
+   ino is a 64-bit hash (`1:4774661066326802372:246:…` from stat-sig, native `65040:3345058:246:…`); one with its top
+   bit set threw `integer overflow` out of the checked (* v 256), and main_test.vs walled at b/print-sources (RUN-TRIP
+   form 1243; the leg's run, form 1237), where the native engine's small inos passed."
+  [s k]
+  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (unchecked-add (unchecked-multiply v 256) (.charCodeAt s (+ k j)))))))
 
 (defn- dirents
   "[names last-cookie] of one fd_readdir buffer (24-byte header: d_next u64 · d_ino u64 · d_namlen u32 · d_type u8,
@@ -222,6 +228,20 @@
   "`cp from to`: the bytes of `from` written to `to`; true when copied."
   [from to]
   (if-let [b (read-text from)] (write-file to b) false))
+
+(defn move-file-with
+  "move-file over `rename-fn` (the seam its test drives): `rename-fn` first, else the bytes copied and `from` unlinked."
+  [rename-fn from to]
+  (or (rename-fn from to)
+      (and (file? from) (copy-file from to) (do (unlink from) true))))
+
+(defn move-file
+  "`mv from to` for one file: a rename, else — another file system, EXDEV — a copy and an unlink, as mv(1) does; true
+   when it moved. MEASURED (2026-11-30, 11:05 AM ET): with TMPDIR on /workspace and the REPL engine's cache in
+   ~/.cache/vs-term (another mount), the native front's `vs compile … -o ~/.cache/vs-term/repl-….wasm` ended
+   `compile: cannot write …` — a bare rename across mounts is EXDEV — where the bash leg's mv copied."
+  [from to]
+  (move-file-with rename from to))
 
 (defn last-byte
   "The byte index of the last byte `b` in `s`, or -1."

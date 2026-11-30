@@ -2058,9 +2058,9 @@
           (not (fs/file? produced))
           (do (fs/rm-rf tmp) (die (str "compile: the artifact completed (rc 0) but wrote no " stem ".wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact") 65))
           :else
-          (do (when-not (fs/rename produced dest) (fs/rm-rf tmp) (die (str "compile: cannot write " dest) 1))
+          (do (when-not (fs/move-file produced dest) (fs/rm-rf tmp) (die (str "compile: cannot write " dest) 1))
               (when (fs/file? (str tmp "/" stem ".names"))
-                (when-not (fs/rename (str tmp "/" stem ".names") names) (fs/rm-rf tmp) (die (str "compile: cannot write " names) 1)))
+                (when-not (fs/move-file (str tmp "/" stem ".names") names) (fs/rm-rf tmp) (die (str "compile: cannot write " names) 1)))
               (mesh-move produced dest)   ; THE MESH LINK's outputs (VS_LINK_MESH=1), when the link wrote them
               (fs/rm-rf tmp)
               (cond
