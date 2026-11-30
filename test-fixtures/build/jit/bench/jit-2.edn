@@ -1,0 +1,1 @@
+{:compile-ms 2325.522755, :parse-ms 900.272293, :exit [0 0 0 0 0 0], :reps 6, :cold-ms 3878.966284, :reach true, :mode "jit", :output "196418\n", :jvm "OpenJDK 64-Bit Server VM 21.0.13.1", :wasm-bytes 1840167, :wasm "../../test-fixtures/build/jit/bench/fib.wasm", :run-ms [653.171236 480.691478 369.628789 358.156798 285.538081 328.70556], :cpus 1}

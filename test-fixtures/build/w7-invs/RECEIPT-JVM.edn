@@ -1,0 +1,26 @@
+;; W7-C JVM execution point — receipt (cohost, grok box, 2026-11-29 10:08 PM ET; OpenJDK 21.0.13.1, Clojure CLI,
+;; run.endive 1.2.0 from Maven Central; load ~18-20). From hosts/jvm:
+;;   invs-wasmtime --point jvm --jar …/mini-core-print-42.jar --leg vs --cache /tmp/mbchk/jvm-cache
+;;                 --capmap …/print-42.capmap.edn          -> ADMITTED, wrote the capability map, printed :argv
+;;   :argv run twice with --receipt (fresh cache)           -> :run1 (:miss), :run2 (:hit)
+;;   invs-wasmtime --point jvm --jar …/mini-core-sockets.jar … --capmap …/sockets.capmap.edn -> REFUSED (no argv)
+;;   clojure -M:endive-point …/mini-core-sockets.jar --cache … --leg vs --capmap …/sockets.capmap.edn
+;;                                                         -> the JVM point's OWN refusal (:refused, exit 3)
+;; Checked by test/vs/invs_three_point_test.vs. Transcribed from the run output; do not edit.
+{:receipt/kind :w7-invs-jvm
+ :runtime {:id "endive" :version "1.2.0"} :jvm "21.0.13.1" :platform "jvm-21"
+ :admitted {:jar "test-fixtures/build/w7-invs/mini-core-print-42.jar"
+            :argv ["clojure" "-M:endive-point" "../../test-fixtures/build/w7-invs/mini-core-print-42.jar" "--cache" "/tmp/mbchk/jvm-cache" "--leg" "vs" "--capmap" "../../test-fixtures/build/w7-invs/print-42.capmap.edn"]
+            :run1 {:key "adc471f16739d1b3c1a580652fe74e7e078f3e57fee432d623cbe476145d1a89", :leg :vs, :artifact-size 18918, :cache :miss, :bound ["wasi_snapshot_preview1/fd_write"], :module-digest "5169e7baff81fd5c2664789bc748d6d238d389c1bd3b2766de1585f78a406086", :label "//src/mini:mini.core", :machine "run.endive.$gen.CompiledMachine", :stderr "", :grant ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"], :stdout "42\n"}
+            :exit1 0
+            :stdout1 "42\n"
+            :run2 {:key "adc471f16739d1b3c1a580652fe74e7e078f3e57fee432d623cbe476145d1a89", :leg :vs, :artifact-size 18918, :cache :hit, :bound ["wasi_snapshot_preview1/fd_write"], :module-digest "5169e7baff81fd5c2664789bc748d6d238d389c1bd3b2766de1585f78a406086", :label "//src/mini:mini.core", :machine "run.endive.$gen.CompiledMachine", :stderr "", :grant ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"], :stdout "42\n"}
+            :exit2 0
+            :stdout2 "42\n"}
+ :refused {:jar "test-fixtures/build/w7-invs/mini-core-sockets.jar"
+           :plan-line "REFUSED wasi:sockets/tcp :invs-runner/refused: instantiation refused: //src/mini:mini.core leg :vs (sha256 d6f53ef9b4fbc0ec89225cd86d22789ee3185ba978aa33978b357ffeb170d74c) — program requires :net (wasi:sockets/tcp) — host serves #{\"wasi:clocks/monotonic-clock\" \"wasi:cli/stderr\" \"wasi:io/streams\" \"wasi:cli/environment\" \"wasi:filesystem/types\" \"wasi:cli/stdout\" \"wasi:filesystem/preopens\" \"wasi:cli/exit\" \"wasi:clocks/wall-clock\" \"wasi:cli/stdin\" \"wasi:random/random\"} (not in META-INF/vs/caps.edn grant; extras {\"wasi:sockets/udp\" [\"wasi_snapshot_preview1/sock_send\"], \"wasi:sockets/tcp\" [\"wasi_snapshot_preview1/sock_send\"]})"
+           :plan-argv nil
+           :capability "wasi:sockets/tcp"
+           :jvm-line "endive-point: REFUSED wasi:sockets/tcp instantiation refused: //src/mini:mini.core leg :vs (sha256 d6f53ef9b4fbc0ec89225cd86d22789ee3185ba978aa33978b357ffeb170d74c) needs wasi:sockets/tcp — not in META-INF/vs/caps.edn grant (extras {\"wasi:sockets/tcp\" [\"wasi_snapshot_preview1/sock_send\"], \"wasi:sockets/udp\" [\"wasi_snapshot_preview1/sock_send\"]})"
+           :jvm-exit 3
+           :jvm-stdout ""}}
