@@ -1,9 +1,13 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-arr-v
 source src/vs/jit_wasm.vs
-span sha256:b74c06dbd3afbf4908671135d1bd27866e96196a43428a7937361acbf525fb98 115
-module fn fn.wasm sha256:e6b3dd40975f8ee6155d6ac7ff9ab367025749321684c4aa839e17a5f05f5298 490 kind=1
-leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "vs.jit-wasm/w5-emit-rung"
+span sha256:975957a52034a918794da07bd03322ade4ace978c520143f4440dd2339e33a73 146
+module fn fn.wasm sha256:41489a7d801649fe9de44d1a1930e3bdc6fabe1d4ebb5f4b7a7ac1ed05b2fce5 835 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "vs.jit.wasm-builder/local-get"
+leaf fn 3 "vs.jit-wasm/w5-emit-rung"
+inline vs.jit-wasm/w5-arr-vheld?
+inline vs.jit-wasm/w5-arr-vs
 layout value
 minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

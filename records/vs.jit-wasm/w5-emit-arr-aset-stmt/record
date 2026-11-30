@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-arr-aset-stmt
 source src/vs/jit_wasm.vs
-span sha256:db3483f79c326943b986c887e85b46b65b6005215706e43384abf5adbe8203e4 2097
-module fn fn.wasm sha256:a40494418b81030fcba86f8b86906d402be88ced411e9cd9f7baa4bbe90a55ab 4029 kind=1
+span sha256:2d8e3f2104511be5e28c7e7b23211ec733f8dbaedc8a150622f1c73c5ba851cd 2406
+module fn fn.wasm sha256:78d61157963990fd73b701cdcd57bf6758ad844197be3840b1ac2282022c8876 4897 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/local-windex"
@@ -34,12 +34,14 @@ leaf fn 27 "vs.jit-wasm/w5-emit-dcall"
 leaf fn 28 "vs.jit.wasm-builder/wasm-buffer-drop"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-arr-param-mt
-inline vs.jit-wasm/w5-arr-sv
+inline vs.jit-wasm/w5-arr-vheld?
+inline vs.jit-wasm/w5-arr-vs
 inline vs.jit-wasm/w5-emit-arr-ix
 inline vs.jit-wasm/w5-emit-arr-v
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-raw-mem
+inline vs.jit-wasm/w5-rung-s
 inline vs.jit-wasm/w5-rung-simple?
 layout value
 minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

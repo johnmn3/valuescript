@@ -1,9 +1,11 @@
 =
+not
 vs.jit-wasm/-wcoff
 vs.jit-wasm/call-arg
 vs.jit-wasm/local-windex
 vs.jit-wasm/w5-arr-param-mt
-vs.jit-wasm/w5-arr-sv
+vs.jit-wasm/w5-arr-vheld?
+vs.jit-wasm/w5-arr-vs
 vs.jit-wasm/w5-emit-arr-ix
 vs.jit-wasm/w5-emit-arr-v
 vs.jit-wasm/w5-emit-as-boxed
@@ -13,6 +15,7 @@ vs.jit-wasm/w5-emit-rung
 vs.jit-wasm/w5-mmap-scratch
 vs.jit-wasm/w5-op
 vs.jit-wasm/w5-raw-mem
+vs.jit-wasm/w5-rung-s
 vs.jit-wasm/w5-rung-simple?
 vs.jit-wasm/w6-mt-host
 vs.jit-wasm/wu-fi-d3
@@ -29,3 +32,4 @@ vs.jit.wasm-builder/wasm-buffer-drop
 vs.jit.wasm-builder/wasm-buffer-else
 vs.jit.wasm-builder/wasm-buffer-end
 vs.macros/defn-core
+vs.macros/when-core

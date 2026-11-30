@@ -8,6 +8,7 @@ vs.jit-wasm/ir-call-argc
 vs.jit-wasm/ir-type-key
 vs.jit-wasm/uni-callee-name
 vs.jit-wasm/w5-ah-locals
+vs.jit-wasm/w5-arr-dbl-pure?
 vs.jit-wasm/w5-arr-param-mt
 vs.jit-wasm/w5-aset-name?
 vs.jit-wasm/w5-guard-amask
