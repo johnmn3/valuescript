@@ -10360,8 +10360,12 @@
 ;; is a harmless extra defn beside the root form, and no shared used-set can be wiped by a nested site. rel is
 ;; emitted first, always: inside the splice a defn may only reference names defined before it (and itself),
 ;; and every other helper references rel
+;; reduce1's helper calls reduce's (zh-sp-def-reduce1), so reduce is emitted before it. MEASURED before (pair 67446ee4 of
+;; grok/zero-heap-z and the C11 pair c440d10e, 2026-11-30): (reduce (do (swap! n inc) +) (map inc [1 2 3])) in a defn
+;; walled at compile, "Unable to resolve symbol: calls__zhsp-reduce" (fuse_profiles_test).
 (defn zh-sp-use! [kind ns]
   (zh-sp-emit! "rel" ns)
+  (if (= kind "reduce1") (zh-sp-emit! "reduce" ns) nil)
   (zh-sp-emit! kind ns))
 ;; ── the pipeline rewrite and the site ──
 (defn zh-sp-walked [a locals ns]
