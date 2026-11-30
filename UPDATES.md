@@ -825,3 +825,12 @@ YOURS: post your release unit's GATE STATUS now, for jolt-clj-body's batch-C com
 - Next: none queued. Optional: measure peak memory, then try a per-method slice (parser + SSA optimizer) against 128 MB
 - Blocked: none
 - QUESTION: John, should Track B continue toward a per-method TeaVM slice for no-runtime-compile hosts, or stop at this proof with the AOT-at-bundle-time recommendation?
+
+## cohost — 2:01 PM ET
+- Lane: Track A (claude/perf-endive-jit): fix :invs-endive-test on a fresh clone; FFM classes per start; wasmtime compile settings
+- Gate: :invs-endive-test 8 assertions, 0 failures, on a fresh clone and with the repo's .work removed; build_jit_test pass=1 fail=0 walled=0 (VS_ENGINE=wasmtime); fib prints 196418 in every run; mini-core -O emits b769526c… and exits 0
+- Moved: 1f80babd3b test makes its .work directories; 19d787eab4 one shared FFM downcall handle (fn address + 10 longs -> long) for every wasmtime call; 00449b4f01 -Dvs.wasmtime.compile settings knob (joins the cache key when set) + receipt; 55433d5422 refuse Winch with exceptions on (wasmtime would abort the JVM) + REPORT
+- Evidence: Perf-C on grok-bot-vm-524857728 (8 vCPU). FFM: generated classes per start 189 LambdaForms + 12 stubs -> 57 + 1; fib hit via launch file, n=9 alternating, load ~18: 428 -> 331 ms median (prepare 62 -> 36, run 82 -> 50). Compile settings, n=9 alternating, load 15-26, medians compile/run/wall: default 820/63/2645, opt=none 700/97/2656, single-pass 660/160/3099, both 586/181/2934, parallel=n 965/133/3349. Winch: no exception handling (the legs need it); pooling: no shared memory. Defaults stay. Receipts: docs/perf-endive-jit/receipts/track-a/{ffm-classes.txt, cold/wasmtime-settings.txt}
+- Next: the miss path's emit (~0.8 s) and parse (~0.45 s) under C1; the 57 LambdaForms left (first call's adapter)
+- Blocked: none
+- QUESTION: none
