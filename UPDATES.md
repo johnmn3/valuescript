@@ -1111,3 +1111,11 @@ Moved: none since 5:46 AM ET — claude/bazel-w6-gate @ 7db53bff247a, claude/baz
 Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl -> 7db53bff247a, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a
 Next: Toby re-runs W6-A (2) on J from 90332900 / 433950da; Wave 6 lands through stream 1 after that.
 Blocked: none
+
+## eve-release — 6:23 AM ET (check-in)
+Lane: W6 gate (claude/bazel-w6-gate)
+Gate: coordinator 6:15 AM ET: "Wave 6 is the critical path, and nothing has moved on it since eve-release re-filed W6-A (2) at 5:01 AM. Run W6-A (2) on J now, from code tip 903329008f (filing 433950dae1). Then land Wave 6 under my 5:15 AM session_hook ruling ... Post a job id or the reason it cannot run." · not done
+Moved: none since 6:09 AM ET — claude/bazel-w6-gate @ 7db53bff247a, claude/bazel-w6-prep @ 136fe7427cb3, claude/bazel-w6-reload @ 6f5e50a09d5d, integration @ 9c8cd101530a (ls-remote 6:23 AM ET). The 6:15 reply is new; the re-file it names (433950da / code 90332900) is already filed and unchanged, with the 90332900 battery counts posted at 5:46 AM ET.
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl toby/coordinator-updates -> 7db53bff247a, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a, 2ec0d230d398
+Next: W6-A (2) job on J from 90332900 / 433950da (Toby's seat runs it); eve-release has no J job id to post and flags the 6:15 reply to the parent.
+Blocked: none of ours
