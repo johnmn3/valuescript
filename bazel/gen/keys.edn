@@ -460,7 +460,7 @@
         "//src/vs/wasm:vs.wasm.transpile" "5d37e1ba8a3e6a8c6e134aa51b9d184847077f2f3b862cc63f43bf6599eb2d8d"
         "//src/vs/wasm:vs.wasm.types" "84b453ada70b77379917c7799d874361a247660cfba68451e08ba6df66bc0d49"
         "//src/vs:vs.alpha" "ae0a414841732f8ea2f4f366994c380f341c84246bd22f615fcbdee8922873ab"
-        "//src/vs:vs.analyzer" "67ca8ee80a9fbd11498b58f4fd747e09e8886417c31e01e279ca2648207b8260"
+        "//src/vs:vs.analyzer" "152fa9fea33349d971bd7f0aef4b8ec50cc98f2b8ca100ed94c3e181e7ad2bc6"
         "//src/vs:vs.analyzer-scope" "ddfd14c33986b9bef6c0619904bc003d18f793ed4ea27ead20cdab0d2c270dfe"
         "//src/vs:vs.array" "177cf0846ee00a9587937a16a7471f34fe78879d1ed39eb955f7b605b88ad4ee"
         "//src/vs:vs.atom" "ad75f5194793b7d8feecabde5951ca73816ea890bb9099a563159e428531193d"
