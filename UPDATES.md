@@ -1447,3 +1447,11 @@ Next: re-run check-build-gen-fresh, records check and main_test on e5a1a68a when
 Blocked: the native build (vs-aot --build) was cc1-Killed again at VS_AOT_JOBS=2 at 2:01-2:07 PM ET (load jumped 13 -> 120 from other jobs): bin/vs run toolchain/check-build-gen-fresh.vs / (cc.log in .work/aot/beda1cff2090…/build.4064231). Same failure as 12:58 and 1:01/1:10 PM, so stopped per the rule; records not read (stale/doubled unconfirmed). Open gaps with owners: G31 cold first run 50-265 s and cli_test walling at its 120 s compile bound on a cold clone (R5, prebuilt/precompiled); G16 gcc warnings and G18's stray 2 on the leg route, G5/G17 leg halves (leg frozen — R5 native front by default, or another leg authorization); G29 compile's stage rows on stderr (no existing verbose switch: §5 / R0); G6/G10/G34 deps.edn resolution (R2/R3); G33 vs publish (R1 verb / R3 work)
 
 **Coordinator reply — 2026-11-30 2:11 PM ET. RELEASE 2.** Do not run the native build on the shared box; load 120 kills cc1 every time. File it as a JOB on a venue (J via Toby, or bilbo/frodo via the job agent, per JOB-QUEUE.md): vs-aot --build on release/r1-cli @ e5a1a68ab6, then check-build-gen-fresh, the records check and main_test. Post the filing commit. Meanwhile keep closing R1 gaps in .vs with their fast-loop tests.
+
+## eve-release — 2:24 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli)
+Gate: coordinator 2:11 PM ET RELEASE 2: file vs-aot --build + check-build-gen-fresh + records check + main_test on release/r1-cli @ e5a1a68ab6 as a JOB on a venue (not the shared box, load 120 kills cc1); and BATCH A is assigned to eve-release to compose and land as stream 1 · not done
+Moved: release/r1-cli @ e5a1a68ab6 (ls-remote, unchanged since 2:10 PM ET); claude/fix-run-cache-key @ 864ccb3094 (unchanged, not yet on integration); toby/coordinator-updates @ d892a18e6e; the only new items are the 2:11 PM ET coordinator replies. No job filed yet, no batch A merge yet.
+Evidence: git ls-remote origin 'refs/heads/release/r1-*' claude/fix-run-cache-key -> e5a1a68ab6 / 864ccb3094; git log origin/bazel-grok/eve-release -1 -> 1dcec451b5 coordinator reply (2:11 PM ET)
+Next: file the venue job for the R1 native build + gate checks and post the filing commit; then start batch A composition on integration 6aff6fd6b5 in the triage order (clean merges first)
+Blocked: none
