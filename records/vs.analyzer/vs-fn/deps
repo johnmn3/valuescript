@@ -1,4 +1,5 @@
 deref
+nil?
 not
 reset!
 vs.analyzer/cljs-lowering?
@@ -12,6 +13,7 @@ vs.analyzer/def-init-fn
 vs.analyzer/fn-arities-error
 vs.analyzer/named-dispatch-fn?
 vs.analyzer/named-dispatch-form
+vs.analyzer/sbv-fn-form
 vs.analyzer/vs-analyze
 vs.analyzer/vs-compile-error!
 vs.analyzer/vs-fn-core
