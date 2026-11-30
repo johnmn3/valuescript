@@ -94,6 +94,26 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-jar",
+    ns = "vs.toolchain.build-jar",
+    srcs = ["//:src/vs/toolchain/build_jar.vs"],
+    deps = [
+        ":vs.toolchain.build-model",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-keys",
     ns = "vs.toolchain.build-keys",
     srcs = ["//:src/vs/toolchain/build_keys.vs"],
@@ -400,6 +420,29 @@ vs_library(
     deps = [
         "//bazel/gen/src/vs:vs.host",
         ":vs.toolchain.session",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.invs-endive",
+    ns = "vs.toolchain.invs-endive",
+    srcs = ["//:src/vs/toolchain/invs_endive.vs"],
+    deps = [
+        "//bazel/gen/src/java/io:java.io.File",
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.toolchain.build-jar",
+        ":vs.toolchain.build-model",
+        ":vs.toolchain.build-proof",
+        ":vs.toolchain.sha256",
     ],
     sisters = [
         "cloudflare",

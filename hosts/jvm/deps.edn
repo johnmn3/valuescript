@@ -4,6 +4,14 @@
  {;; the host: clojure -M:run [--dir HOST::GUEST]… [--env NAME=VALUE]… <program.wasm> [args…]
   :run {:main-opts ["-m" "vs.host.jvm"]
         :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+  ;; the host serving the endive family (--serve endive): the in-VS point's [endive run <jar> <leg> <capmap> <cache>]
+  ;; frame runs the jar's leg on vs.host.endive-point (endive 1.2.0's JIT): clojure -M:run-endive --serve endive …
+  :run-endive {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                            run.endive/runtime {:mvn/version "1.2.0"}
+                            run.endive/wasm {:mvn/version "1.2.0"}
+                            run.endive/wasi {:mvn/version "1.2.0"}}
+               :main-opts ["-m" "vs.host.jvm"]
+               :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
   ;; the JVM runner on endive's JIT (IMPL-PLAN §3.7, W7-B): clojure -M:endive-jit <jar> --cache <dir> …
   ;; endive consumed from Maven Central as published (run.endive 1.2.0, the pin spike/chicory-selfhost/pins.sha256 names)
   :endive-jit {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
@@ -27,6 +35,13 @@
                               run.endive/wasm {:mvn/version "1.2.0"}
                               run.endive/wasi {:mvn/version "1.2.0"}}
                  :main-opts ["-m" "vs.host.endive-point"]}
+  ;; the in-VS point on endive, live: clojure -M:invs-endive-test (JDK 22+)
+  :invs-endive-test {:extra-paths ["test"]
+                     :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                                  run.endive/runtime {:mvn/version "1.2.0"}
+                                  run.endive/wasm {:mvn/version "1.2.0"}
+                                  run.endive/wasi {:mvn/version "1.2.0"}}
+                     :main-opts ["-m" "vs.host.invs-endive-test"]}
   ;; its live test: clojure -M:endive-jit-test
   :endive-jit-test {:extra-paths ["test"]
                     :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}

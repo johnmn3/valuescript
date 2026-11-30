@@ -87,6 +87,10 @@
 (defc wasmtime_table_size i64 ptr ptr)
 (defc wasmtime_table_grow ptr ptr ptr i64 ptr ptr)
 (defc wasmtime_store_delete nil ptr)
+;; the bridge in the plain posture (vs.host.jvm --serve): the program's own memory, a host func's trap
+(defc wasmtime_caller_export_get bool* ptr ptr i64 ptr)
+(defc wasmtime_memory_data ptr ptr ptr)
+(defc wasmtime_trap_new ptr ptr i64)
 
 ;; ── memory helpers ──
 (def extern-func 0)
