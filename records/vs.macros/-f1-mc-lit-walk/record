@@ -1,0 +1,43 @@
+vs-record 1
+name vs.macros/-f1-mc-lit-walk
+source src/vs/macros.vs
+span sha256:c4701bd6d29372a45fdec373ea5aab705752ae7e7ec2f316bdde5aa8156f8634 1236
+module fn fn.wasm sha256:c766652e6e57c2ebd508eaf3fb8760ec5231aacd48550f314c556541f776b9e4 8738 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.kernel-collections/reader_accum_new"
+leaf fn 2 "vs.kernel-collections/reader_accum_push"
+leaf fn 3 "vs.form-runtime/isVector"
+leaf fn 4 "vs.form-runtime/isList"
+leaf fn 5 "vs.form-runtime/formCount"
+leaf fn 6 "vs.form-runtime/makeVector"
+leaf fn 7 "vs.macros/-f1-pairs"
+leaf fn 8 "me"
+leaf fn 9 "str"
+leaf fn 10 "__f"
+leaf fn 11 "_"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "let"
+leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 15 "mi"
+leaf fn 16 "ac"
+leaf fn 17 "y"
+leaf fn 18 "if"
+leaf fn 19 "="
+leaf fn 20 "loop"
+leaf fn 21 "<"
+leaf fn 22 "inc"
+leaf fn 23 "vs.macros/-f1-body"
+leaf fn 24 "vs.macros/-f1-recur"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-f1-tj
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-vec1
+inline vs.macros/-vec2
+inline vs.macros/-vec4
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

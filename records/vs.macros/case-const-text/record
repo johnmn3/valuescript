@@ -2,15 +2,13 @@ vs-record 1
 name vs.macros/case-const-text
 source src/vs/macros.vs
 span sha256:4dcda08e51393bd772733a5c3447ba49d383f44876e9ce4fb0c7f7490a895d44 292
-module fn fn.wasm sha256:6f4f2195900a4a4f5500eea96407ba948d37dbc44d6542c61847e874dcd78ee1 1391 kind=1
+module fn fn.wasm sha256:169988769238472d221afd9590bac84191c45df823e3b83c74526e4569906bec 1111 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 ":"
-leaf fn 2 "vs.core/rt-kw-text"
-leaf fn 3 "vs.core/prog--namespace--1"
-leaf fn 4 ""
-leaf fn 5 "/"
-leaf fn 6 "str"
-leaf fn 7 "name"
-inline vs.reader/keyword-ns
+leaf fn 2 "vs.reader/keyword-ns"
+leaf fn 3 ""
+leaf fn 4 "/"
+leaf fn 5 "str"
+leaf fn 6 "name"
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

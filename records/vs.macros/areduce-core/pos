@@ -8,8 +8,7 @@ b0+96 2 3 13 3 24
 b0+106 2 2 3 8 18
 b0+108 2 3 29 3 40
 b0+118 2 2 3 8 18
-b0+120 2 4 13 4 25 vs.macros/-sym
-b0+130 2 4 5 8 17 vs.macros/-list3
+b0+120 2 4 5 8 17 vs.macros/-list3
 b0+133 2 4 37 4 48
 b0+143 2 4 26 4 86 vs.macros/-vec4
 b0+145 2 4 59 4 80 vs.macros/-core-sym

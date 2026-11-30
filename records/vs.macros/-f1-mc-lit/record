@@ -1,0 +1,14 @@
+vs-record 1
+name vs.macros/-f1-mc-lit
+source src/vs/macros.vs
+span sha256:3bf9634b7b53605465b4a4490c0a08fb920c09ac7a0c7466f19729f82eb9f6d3 321
+module fn fn.wasm sha256:b9588f7241b6e527c5f5c8956ad68c0c8859e49eaec6abb3c527534ede65c1bf 1161 kind=1
+leaf fn 0 "vs.macros/-f1-beta"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "greater-than"
+leaf fn 6 "less-or-equal"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

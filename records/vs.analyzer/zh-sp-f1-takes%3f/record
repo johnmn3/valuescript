@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/zh-sp-f1-takes?
+source src/vs/analyzer.vs
+span sha256:231bc0508151f4f0fcab36de2339351b642600b83fa6d7fbb4fa1fff5231b9d2 690
+module fn fn.wasm sha256:0c0eab6a2d0378f6c826390d6abaff5e72801a4cfa5b1630e37d4ed19516249e 2366 kind=1
+leaf fn 0 "vs.analyzer/f1-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F1"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/f1-site"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "reduce"
+leaf fn 12 "transduce"
+leaf fn 13 "vs.analyzer/f1-emit-names-culprit"
+leaf fn 14 "range"
+leaf fn 15 "vs.analyzer/f1-core-head?"
+leaf fn 16 "vec"
+inline vs.analyzer/f1-emit-names-ok?
+inline vs.analyzer/f1-on?
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

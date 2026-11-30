@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-f1-body
 source src/vs/macros.vs
-span sha256:bca4eead8aa231c58140caceda8dcfc712ba4f579021b7b1afb03121ab823e67 4083
-module fn fn.wasm sha256:d1ade4cb5d1f1b6c0e4839e810e070cf16363299411c41ffaf36cbd551b6baae 21268 kind=1
+span sha256:86982971e881f83450e32e226e8f814e72fcfecc8e1e3aa67174c926b0e4996f 4255
+module fn fn.wasm sha256:227d3e17b4d3bd307c6f95f63e12c24431e660674c652e3ec1ddc35c1dc17e27 22563 kind=1
 module clo-41bc68605228fc2b clo-41bc68605228fc2b.wasm sha256:06ead97899f5a41008d537787275b5097eced0801f147818593af7d7293652d7 462 kind=1 cid=clo-41bc68605228fc2b capc=3 argc=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -43,23 +43,30 @@ leaf fn 35 "clojure.core"
 leaf fn 36 "mapcat"
 leaf fn 37 "ys"
 leaf fn 38 "ac"
-leaf fn 39 "loop"
-leaf fn 40 "seq"
-leaf fn 41 "first"
-leaf fn 42 "next"
-leaf fn 43 "map-indexed"
-leaf fn 44 "nil?"
-leaf fn 45 "a"
-leaf fn 46 "clo-41bc68605228fc2b"
-leaf fn 47 "vs.macros/-f1-nored?"
-leaf fn 48 "reduced?"
-leaf fn 49 "unreduced"
-leaf fn 50 "vs.macros/-list2"
-leaf fn 51 "vs.macros/-list4"
-leaf fn 52 "vs.macros/-list3"
-leaf fn 53 "vs.macros/-sym"
+leaf fn 39 "vs.macros/-f1-beta"
+leaf fn 40 "values-equal"
+leaf fn 41 "greater-than"
+leaf fn 42 "less-or-equal"
+leaf fn 43 "vs.macros/-f1-mc-lit-walk"
+leaf fn 44 "loop"
+leaf fn 45 "seq"
+leaf fn 46 "first"
+leaf fn 47 "next"
+leaf fn 48 "map-indexed"
+leaf fn 49 "nil?"
+leaf fn 50 "a"
+leaf fn 51 "clo-41bc68605228fc2b"
+leaf fn 52 "vs.macros/-f1-nored?"
+leaf fn 53 "reduced?"
+leaf fn 54 "unreduced"
+leaf fn 55 "vs.macros/-core-sym"
+leaf fn 56 "vs.macros/-list2"
+leaf fn 57 "vs.macros/-list4"
+leaf fn 58 "vs.macros/-list3"
+leaf fn 59 "vs.macros/-sym"
 leaf clo-41bc68605228fc2b 0 "vs.macros/-f1-recur"
 inline vs.macros/-core-sym
+inline vs.macros/-f1-mc-lit
 inline vs.macros/-f1-t
 inline vs.macros/-f1-tj
 inline vs.macros/-list2
@@ -71,4 +78,4 @@ inline vs.macros/-vec1
 inline vs.macros/-vec2
 inline vs.macros/-vec4
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

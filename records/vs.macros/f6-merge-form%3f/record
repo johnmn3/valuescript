@@ -6,4 +6,4 @@ module fn fn.wasm sha256:2d2b2e619559276358ab5e5baaf791d2d8ceb7ee8ddc0b4c3078d5c
 leaf fn 0 "vs.macros/-agg-defn-parts"
 leaf fn 1 "vs.macros/-agg-merge-extract"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
