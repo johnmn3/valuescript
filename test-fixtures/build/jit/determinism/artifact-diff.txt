@@ -1,0 +1,8 @@
+diff -r x1/wasm-module.properties x2/wasm-module.properties
+2c2
+< #Sun Nov 29 21:02:32 EST 2026
+---
+> #Sun Nov 29 21:02:33 EST 2026
+
+
+cmp -l differing bytes: 97
