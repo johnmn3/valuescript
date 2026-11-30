@@ -13,12 +13,14 @@ Commands are run from the repository root; paths in the prose are relative to `v
 | tool            | version                                                                | used for                                                                               |
 | --------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `wasmtime`      | 45.0.1                                                                 | running everything: the CLI, compiled programs, the build                              |
-| Node            | 22 or later                                                            | `bin/vs` only: it spawns the launcher (`scripts/vs-wasm-leg`) and relays its exit code |
+| Node            | 22 or later                                                            | `npm install` (its postinstall runs `scripts/vendor.py`) and Veil's browser host; `bin/vs` itself is bash and starts no Node |
 | bash, coreutils | —                                                                      | the launcher, the build and the gates                                                  |
 | wabt            | 1.0.39 (`npm install wabt@1.0.39`, its `bin/` on `PATH` as `wat2wasm`) | the template cut assembles the kernel's WAT                                            |
-| python3         | 3.x                                                                    | the static gates and the independent checkers in `scripts/the-link/`                   |
+| python3         | 3.x                                                                    | the REPL and nREPL hosts (`repl/vs-repl`, `repl/vs-nrepl`: bare `vs` on the leg), `npm install`'s postinstall, the static gates and `scripts/the-link/` |
+| a C compiler    | `cc` (gcc or clang)                                                    | the C embedder `term/hosts/c/vs-embed`, built on the first `vs run`; the native front (`cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build`) |
+| Java            | 21 (`javac`)                                                           | the native front's build only (its module compiler)                                    |
 
-`npm install` in `vs/` (or the parent workspace) links `vs` into `node_modules/.bin`; `npm link` puts it on `PATH`.
+`npm install` installs the dependencies; it does not put `vs` on `PATH` or in `node_modules/.bin` (measured 2026-11-30, `lanes/r1-cli/walkthrough-today.txt`). Put `bin/` on `PATH`, or `npm link` (which writes the global npm prefix).
 
 ## Using the CLI
 
@@ -32,6 +34,10 @@ vs compile hello.vs [-o hello.wasm]  # compile and link a program into a standal
 vs test [-v] [pattern…]              # the .vs suite (docs/testing.md)
 vs edit [--browser] notes.txt        # edit a file in Veil, the code editor, on this terminal or in a browser (veil/README.md)
 ```
+
+The full verb list is `vs --help` (and `scripts/vs-wasm-leg --help` for the contracts and exit codes); `eval`, `detranspile`,
+`dwarf`, `src`, `src!`, `-M` and the REPL (bare `vs`) are there (`vs inspect` is in the contract only). `docs/release/CLI.md` is the inventory of what
+each verb does on each route and the proposed release surface.
 
 `vs run` compiles and links the program exactly as `vs compile` does, in a scratch directory of its own, and runs the
 linked module with the working directory preopened at `/`: the output and the exit code are the program's, and a
@@ -52,7 +58,7 @@ The output is an ordinary WASI module:
 wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ hello.wasm
 ```
 
-The compile prints one receipt per stage on stdout (forms read, analyzed, lowered to IR, bytes emitted) and the link's
+A compile that runs (not one served from the compile cache, which prints nothing) prints one receipt per stage on stdout (forms read, analyzed, lowered to IR, bytes emitted) and the link's
 `L <bytes> <functions> <legs> <leaves>` row on stderr. A form the emitter cannot lower stops the compile at that form
 (`V <form> 0 <pages> <name>`, exit 77, followed by `G <form> <kind> <def>`: the form's IR node kind and the first def under it, so a gap names its form); a malformed source stops at its read, `X 1 0 <pages> <message> (line L, col C)`,
 and an unresolved name in analysis or IR is named as `X <stage> …` — both exit 75. A symbol that no def of the file

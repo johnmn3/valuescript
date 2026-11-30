@@ -155,6 +155,7 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | 75 / 77 | compile errors, kept as today |
 | program's code | for `run` |
 
+- **The surface does not depend on the leg** (coordinator, 11:11 AM ET). `scripts/vs-wasm-leg` is frozen: every new verb and every fix (R2's `deps.edn :paths` included) lives in `.vs`, in `vs.main` and the programs it runs. On a tree without the native front the leg keeps today's verbs only, and a new verb answers `vs <verb>: needs the native front (vs doctor)`, rc 3. G2 (`mesh`) and G1 (help drift) are fixed on the `.vs` side: the leg's help stops being the source the front is tested against.
 - **Errors have one shape:** `vs <verb>: <what>` plus one hint line, `(see \`vs <verb> --help\`)`.
 - **One spelling per flag across verbs:** `-o/--out`, `-j/--jobs`, `-w/--workers`, `-v/--verbose`, `-q/--quiet`,
   `--port`, `--no-open`, `--json` (machine output, for `deps`, `caps`, `test`, `-Sdescribe`).
@@ -169,14 +170,14 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | `vs build [--static \| --dynamic] [-o dir]` | build the project: modules to `target/`; `--static` a minimal-deps binary; `--dynamic` a binary with the REPL in it | the name is taken by the compiler's self-build | R4 (static / dynamic); R1 (verb, flags) |
 | `vs compile <file.vs>` | one file to one module (kept; the low-level verb) | exists | R1 |
 | `vs deps [tree \| path \| fetch]` | resolve, list and fetch `deps.edn` deps (also answers `-Spath` and `-Sdeps`, which are refused today) | missing (refused by name) | R3 |
-| `vs lib publish [--dry-run]` | build and push a library (content-addressed jar or wasm bundle per BUILD-CUTOVER's packaging ruling) | missing | R3 |
+| `vs publish [--dry-run] [--remote <url>] [--tag vX.Y.Z]` | check, tag and push a library, then print its `deps.edn` git coordinate (G33); git is the package store per R3; build and push a library (content-addressed jar or wasm bundle per BUILD-CUTOVER's packaging ruling) | missing | R3 |
 | `vs package [--installer]` | a distributable: the app plus precompiled wasm; the installer natively compiles on the target | missing | R5 |
 | `vs install <pkg \| path>` | install a package and native-compile it as the last step | missing | R5 |
 | `vs caps [show \| check \| grant <cap>]` | read and check `caps.edn` grants and budgets for the project | missing (only `caps.inferred.edn` in fixtures and Bazel rules) | R1 (verb); owner of caps TBD (R6 shows it) |
 | `vs inspect`, `vs edit`, `vs src`, `vs src!` | developer tools, kept | exist | R1 (help only) |
 | `vs dwarf`, `vs detranspile` | module tools; move under `vs tool …`, keeping the old spellings with a one-line deprecation note | exist | R1 |
 | `vs dev build`, `vs dev test`, `vs dev mint`, … | the compiler's own build and suite (today's `vs build` and `vs test`) | `vs build` and `vs test` | R1 (rename); stream 1 (callers in scripts, CI and docs) |
-| `vs mesh` | removed on every route (operator 2026-11-27) | the leg still has it | R1 |
+| `vs mesh` | gone from the front (operator 2026-11-27); the frozen leg keeps it until it retires | the leg still has it | R1 (doc) |
 | `vs -M`, `vs -Sdescribe` | the clj grammar, kept; the resolver spellings answered by `vs deps` once R3 lands | exist | R1 / R3 |
 | `vs --help`, `vs <verb> --help`, `vs --version` | generated from the specs; instant | the help has two copies; `src` and `build` compile before helping | R1 |
 | `vs doctor` | check the toolchain (wasmtime, cc, java, the native front built or not, the cache dirs) and print what is missing | missing (`-Sdescribe` is part of it) | R1 |
@@ -186,7 +187,7 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | # | gap | kind | evidence | owner |
 | --- | --- | --- | --- | --- |
 | G1 | The help has two copies (the leg's heredoc and `vs.main/usage-text`) and they drift: main_test FAILs 1–2; `mesh` vs `build` | exists, inconsistent | §4, `diff help.txt native_help.txt` | R1 |
-| G2 | `vs mesh` is still a verb on the leg | exists → remove | `probes-leg.txt` (rc 0) vs native rc 2 | R1 |
+| G2 | `vs mesh` is still a verb on the leg. The leg is frozen (11:11 AM ET), so it stays until the leg retires; the native front already refuses it | exists (frozen) | `probes-leg.txt` (rc 0) vs native rc 2 | R1 |
 | G3 | `vs build` is the compiler's self-build, and the leg refuses it | renamed → `vs dev build` | `probes-leg.txt`, `native_build_help.txt` | R1 + stream 1 |
 | G4 | `vs test` runs only the compiler's suite | renamed → `vs dev test`; new project `vs test` | `bin_vs_test_--help.txt` | R1 + R3 |
 | G5 | `vs build --help` and `vs src --help` compile a program before helping (>60 s) | exists, wrong | `native_build_help.txt`, `bin_vs_src_--help.txt` (rc 124) | R1 |
@@ -206,16 +207,20 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | G19 | `-Sdescribe` lists `deps.edn` twice in `:config-files` | exists, wrong | `bin_vs_-Sdescribe.txt` | R1 |
 | G20 | `compile --aot`, `--print-sources` and `vs inspect` are in no `vs --help` | undocumented | §2 | R1 |
 | G21 | The native front (the fast route) is not installed by any documented step; the only build line is in STATUS docs | missing | §1 | R5 (installers); R1 (`vs doctor` names it) |
-| G22 | docs/build.md's requirements are wrong: it says Node is needed for `bin/vs` and omits Python 3, cc and Java | doc wrong | §3 | R1 |
-| G23 | README Layout says `bin/vs` spawns vs-wasm-leg | doc wrong | §3 | R1 |
+| G22 | docs/build.md's requirements are wrong: it says Node is needed for `bin/vs` and omits Python 3, cc and Java | doc wrong — **doc repaired on release/r1-cli** (§8) | §3 | R1 |
+| G23 | README Layout says `bin/vs` spawns vs-wasm-leg | doc wrong — **doc repaired on release/r1-cli** (§8) | §3 | R1 |
 | G24 | 86 environment names, with no documented user set | undocumented | §2 | R1 |
 | G25 | The examples tell the user to type `vs-aot --host …` | missing spelling (`vs run`) | `ex/reagami_counter/README.md` | R6 (with R1's `vs run`) |
 | G26 | The `--workers` flag is accepted only before the file and has no short form; `eval --workers` is in the native help only | inconsistent | `src/vs/main.vs` split-file-args | R1 |
 | G27 | The REPL on the leg and the nREPL need Python 3 (the rules: no new Python) | exists | `repl_vs-repl_--help.txt` | R2 / R7 |
-| G28 | `npm install` does not put `vs` in `node_modules/.bin` (docs/build.md says it does) and dirties `package-lock.json` in a fresh clone | doc wrong | `walkthrough-today.txt` | R1 (doc) / R5 (install) |
+| G28 | `npm install` does not put `vs` in `node_modules/.bin` (docs/build.md says it does) and dirties `package-lock.json` in a fresh clone | doc wrong — **doc repaired on release/r1-cli** (§8) | `walkthrough-today.txt` | R1 (doc) / R5 (install) |
 | G29 | A cold `vs compile` prints about 20 internal diagnostic lines (`LINK-TEMPLATE`, 15 × `MESH-REPOINT`, `MESH tcb_base=…`) besides the documented receipts | exists, noisy | `walkthrough-today.txt` | R1 |
-| G30 | Stale numbers: the README says the suite is `files=91` (`vs test --list` lists 812); its Eve pin `e6cddc906` (v0.9.3.2) differs from `vendor/eve/PIN` `37213957073f` | doc wrong | `walkthrough-today.txt` | R1 (doc) |
+| G30 | Stale numbers: the README says the suite is `files=91` (`vs test --list` lists 812); its Eve pin `e6cddc906` (v0.9.3.2) differs from `vendor/eve/PIN` `37213957073f` | doc wrong — **doc repaired on release/r1-cli** (§8) | `walkthrough-today.txt` | R1 (doc) |
 | G31 | A fresh machine waits minutes for the first run: `vs -e` took 157 s (cold, load 30); the native front's `vs --repl` and `vs build --plan` passed 300 s compiling their engine and tool, with only one line saying so | exists, slow | `walkthrough-today.txt`, `probes-native.txt` | R5 (precompiled) / R2 |
+| G32 | Building a library takes two commands: `vs compile src/<ns>.vs -o out/vs/<ns>.wasm`, then `vs run $VS/toolchain/vs-lib.vs build` (R3 walkthrough, coordinator 11:11 AM ET). The target is ONE command: **`vs build`** in a library project (its `bazel.vs.edn` `:library` targets) compiles every namespace, proves and enforces the caps budgets, locks and writes the jar | missing (one verb) | `bazel-grok/jolt-clj-body-r3-lib` `docs/release/LIBRARIES.md` | R1 (verb) / R3 (work: `toolchain/vs-lib.vs`) |
+| G33 | Publishing takes `vs run $VS/toolchain/vs-lib.vs check` and then a manual `git init / commit / tag / push` and `git rev-parse` for the sha. The target is ONE command: **`vs publish [--remote <url>] [--tag vX.Y.Z]`**, which runs the check, tags, pushes and prints the git coordinate a consumer pastes into `deps.edn` (`vs lib publish` in §5 becomes `vs publish`) | missing (one verb) | the same | R1 (verb) / R3 (work) |
+| G34 | A consumer runs `clojure -Spath` and then `VS_CLJ_ROOTS="$(clojure -Spath)" vs run …`: `vs` has no resolver, and `vs run` ignores `deps.edn` (G6, G10). The target is `vs run` resolving `deps.edn` itself, with `vs deps` to fetch | missing | the same | R2 (`:paths`) / R3 (git deps) |
+| G35 | The library tool is typed as a program path (`vs run $VS/toolchain/vs-lib.vs new …`); its first run compiles it (378 s in R3's walkthrough) | missing spelling | the same | R1 (`vs new`, `vs build`, `vs publish` dispatch to it) / R5 (precompiled) |
 
 ## 7. The walkthrough (gate)
 
@@ -253,3 +258,20 @@ transcript, with every command, its output, exit code and wall time, is `lanes/r
 
 The output was also noisy (G16, G29) and the first run slow (G31). The walkthrough of the **proposed** surface (§5)
 follows its implementation, once Toby's plan accepts it.
+
+## 8. Repaired on this branch: documentation only
+
+The coordinator's 9:19 AM ET order stands: **no implementation until Toby's plan accepts the surface.** These edits
+correct documents that are wrong about today's behavior. No code or behavior changed.
+
+| gap | file | the repair |
+| --- | --- | --- |
+| G23 | README.md, Layout | `bin/vs`: the run cache's hand-off, else the native front when built, else the leg |
+| G30 | README.md | the suite row: 812 files (`vs test --list`) plus the banked receipt's real numbers (files=117, 2026-10-04); the Eve pin and the cohost pin taken from `deps.edn` (`37213957073f`, `f0961074bd61`) |
+| G22 | docs/build.md, What you need | Node is for `npm install` and Veil, not `bin/vs`; added python3's real uses (REPL / nREPL / postinstall), `cc` (the embedder, the native front, with its build line) and Java 21 (the native front) |
+| G28 | docs/build.md | `npm install` does not link `vs`; put `bin/` on `PATH` or `npm link` |
+| G17 (doc half) | docs/build.md | the stage receipts print on a compile that runs; a cache hit prints nothing |
+| G20 (doc half) | docs/build.md | points to `vs --help`, `scripts/vs-wasm-leg --help` and this file for the verbs the section omits |
+
+These are the only producer fixes R1 has made. Every other gap waits on R0's acceptance of §5. Of the main_test FAILs,
+1 and 2 are help drift and are fixed by G1's single help source; 3–6 are composition (lib-chain / R3).
