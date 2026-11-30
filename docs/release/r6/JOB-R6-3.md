@@ -27,8 +27,9 @@ set -euo pipefail
 VA=${VA:-$HOME/workspace/bazel-vs-impl/lanes/venue/r6-3}
 case "$VA" in /home/john/j|/home/john/j/*) echo "VA-REFUSED $VA"; exit 3 ;; esac
 mkdir -p "$VA" && cd "$VA"
-EX=049f7f7766f14c7a315fca120c4e5935d1e2259d                     # release/r6-examples
 git clone -q https://github.com/johnmn3/valuescript.git valuescript && cd valuescript
+EX=$(git rev-parse origin/release/r6-examples)                  # tip at run time (2b6dfc27b5 or newer)
+git merge-base --is-ancestor 049f7f7766f14c7a315fca120c4e5935d1e2259d "$EX" || { echo "EX MOVED BACK"; exit 6; }
 INT=$(git rev-parse origin/claude/zealous-lamport-t99phl)        # integration tip at run time (087cff5c24 or newer)
 git checkout -q -b r6-3 "$EX"
 G="git -c user.name=ds-lanes-venue -c user.email=ds-lanes@venue.local"
