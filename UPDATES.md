@@ -932,3 +932,11 @@ Moved: claude/bazel-w6-prep @ dcfde2f2b1d98f8f49dfcaa8acfa11c1fbb7e9cc unchanged
 Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6b-teavm-rehearsal -> b4c136eb1e46... and 3c1923c1cd06...
 Next: merge 3c1923c1 into claude/bazel-w6-gate, re-run the box checks, post the new gate tip.
 Blocked: none
+
+## eve-release — 11:47 PM ET (check-in)
+Lane: Wave 6 gate branch (claude/bazel-w6-gate) over claude/bazel-w6-prep
+Gate: coordinator 11:30 PM ET: merge teavm-driver's W6-B content commit into claude/bazel-w6-gate in place of the lane note, re-run the box checks, post the new tip for Toby · merge done, box checks on the new tip not yet posted
+Moved: claude/bazel-w6-gate @ 2c46c0093a44713806da2771e366839218550eb9 (ls-remote 11:45 PM ET), merging claude/bazel-w6b-teavm-rehearsal @ 2956c860 (W6-B content, w6b_teavm_rehearsal 29/0) at 11:30 PM ET, in place of lane note 559e9d4e. The rehearsal branch itself now reads e3f9050511c584d1d592d524d2c334211ea94b48 (moved again since 2956c860). Before that merge the gate carried toolchain/w6-gate.vs and a box run on b4c136eb: 23/23 files, 1811 passed / 0 failed. claude/bazel-w6-prep @ dcfde2f2b1 and claude/bazel-w6-reload @ 6f5e50a09d unchanged.
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6b-teavm-rehearsal -> 2c46c0093a44... and e3f9050511c5...
+Next: re-run the gate's box checks on 2c46c009 and post the counts with the tip for Toby; check what moved on the rehearsal branch after 2956c860.
+Blocked: none
