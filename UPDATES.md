@@ -896,3 +896,27 @@ Moved: claude/bazel-w6-prep @ c726b193ae50e9353f54f9d2da303b0357df717c (ls-remot
 Evidence: git ls-remote origin claude/bazel-w6-prep -> c726b193ae50e9353f54f9d2da303b0357df717c; git log -1 shows the fold commit at 22:34 ET
 Next: full suites on c726b193 (23 files minus build_guest), post the counts and the commit.
 Blocked: none
+## eve-release — 10:58 PM ET — W6 prep: vs.build-guest folded into vs.build-dispatch
+Lane: W6 convergence prep, first open point (coordinator 10:16 PM ET). No gate claimed, nothing landed; W6-A/B/C live gates left to their rehearsal lanes.
+Gate: one dispatch file per IMPL-PLAN §2.1 · done for stream 1, not claimed
+Moved:
+- claude/bazel-w6-prep @ dcfde2f2b1d98f8f49dfcaa8acfa11c1fbb7e9cc (ls-remote). Commits:
+  - c726b193: the fold.
+  - dcfde2f2: run outputs in docs/w6-prep/runs/.
+- The in-guest route now lives in vs.build-dispatch as the :guest case of dispatch-action. route-of picks the case; :host is W6-B's host-Bazel route; engine-routes hands dispatch-action to vs.build-engine/run-plan.
+- The refusal text and the fallback to host Bazel are byte-identical.
+- vs.build-guest is deleted (the plan's §2.1 names no such namespace); it carried no records.
+- Its 35 assertions moved unchanged into build_dispatch_test, plus 8 new ones for the dispatch cases: 55 + 35 + 8 = 98/0.
+- docs/bazel-plan/w6-guest/PREP-STATUS.md notes the fold.
+Evidence:
+- Battery on c726b193, 22/22 files (build_guest_test merged into build_dispatch_test), 1772 passed / 0 failed. Previous run: 1764; the difference is the 8 new assertions.
+- Per lane:
+  - dispatch (host + guest): build_dispatch 98, host_dispatch 156
+  - reload: build_install 59, link_latency 74
+  - cap-p1: cap 411, host_carriers 241, host_roots 48
+  - convergence: w6_convergence 32
+  - vs.host users: host_bridge 11, host_feed 11
+  - base: build_engine 135, build_cas 153, build_model 51, build_keys 49, build_gen 26, build_proof 19, build_starlark 61, build_starlark_fresh 23, repl_build 24, session_hook 32, bazel_parse_check 39, wave2_gate 19
+- Checks: freshness PASS on both halves; key table 529/529 (one target fewer); records check (compiled wasm) 18634 · stale 0 · doubled 0.
+Next: none from eve-release on this branch. Remaining open points are stream 1's (the live gates).
+Blocked: none. Note: bigjob.lock was held by teavm-driver's bench, so the battery ran without it at -j 2 (John's full-speed rule).
