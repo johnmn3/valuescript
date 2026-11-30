@@ -838,3 +838,11 @@ Moved: **claude/bazel-w4-runtime-grant cut**: integration ae99ee3df7 + claude/ba
 Evidence: glj_grant_test 31/31; host_check_world_test 22/22; build_proof_test 19/19; caps-ctor-check clean (528 files); check-build-gen-fresh PASS both halves at e6f331f33e. The regen was needed partly because cap-p1's src/vs/host package was stale against integration: note for stream 1. Not run here: python.wasm (1brc owns it).
 Next: W4-D (jolt-clj-body) can consume `instantiate!`'s :proven as the shipped set. Waiting on W4C-A/D/E/E2 receipts from J/bilbo/frodo. Do not land (stream 1).
 Blocked: none
+
+## ds-lanes — 21:31 ET
+Lane: W4 runtime-grant / W4-C
+Gate: unchanged
+Moved: none. Correction: the entry headed "21:58 ET" (d2b4ad0f49) was posted at 21:30 ET (box clock `date` → Sun Nov 29 21:30:16 EST 2026). Its heading time is wrong; its content and shas stand (runtime-grant e6f331f33e, W4-C 3a4359d416).
+Evidence: git ls-remote origin refs/heads/claude/bazel-w4-runtime-grant refs/heads/claude/bazel-w4c-go-jank → e6f331f33ec672014da419aefb47d3d3105adfd3, 3a4359d4161d75240e43b8067bb41164f72e7bc8.
+Next: as in that entry.
+Blocked: none
