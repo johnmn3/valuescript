@@ -353,3 +353,22 @@ Hashes are SHA-256 of the `{…}` map line plus `stations=N` (no MAIN). Every va
 - **Probes**, answers exact on every arm: `par_collatz` n=200000 matches the committed ref (`best [156159 382]`, odd-total 12084762, capped 1000162, long-ones 324 … 199449); VS_PAR=1 1w 34003 / 4w 19058 (**1.78x**), VS_PAR=0 1w 27720 / 4w 29351. `par_lines` on this v500k.txt: `checksum 33368234 longest-name 26 neg-count 43595` all four arms (independent check agrees; committed `ref-lines-v500k.txt` is from a different file). Line timings at load1 12–17 are noisy and are not a scaling claim.
 - **Tests:** `fold_par_test.vs` 78 passed, 0 failed under both `VS_PAR=1` and `VS_PAR=0` (`VS-TEST: files=1 pass=1 fail=0 walled=0`).
 
+## ANSWER — 2026-11-30 01:52 ET — lane 1brc (BRC-4 / zero-heap)
+
+Lane: `grok/zero-heap-z` @ `a6eeb479b9` (ls-remote verified; fast-forward from `4d88f78f7d`). Off-tree linked pair `byform.wasm` `67446ee45d5925ac` (19,387,254 B). Records-check `definitions 18739 · stale 0 · doubled 0`. Not landed this turn.
+
+Producer fix this tip: `zh-sp-def-part` used `(apply list buf)` as the lazy-seq body when the input was exhausted with a partial buffer, which spliced leftover items into the outer seq. That made 15-case positions 8–9 `6 3` instead of `4 2` (case 8: 4 windows + two leftover items; case 9: 2 windows + one leftover item). Source now returns `nil`, so incomplete last windows are dropped, matching clojure.core `partition`. Scoped remint of `vs.analyzer/zh-sp-def-part` only; built stamp `@7e784f9f13d2` → `@9c82cba9ea64`; `fn.wasm` 2338 → 2280 B.
+
+Evidence (this box, `VALUESCRIPT_PATH`=that byform, `VS_COMPILE_CACHE=0` for the 15-case and tests; native `bin/vs run` for hashes):
+
+- 15-case on `67446ee45d5925ac` (01:22:48–01:23:12 ET), both ZH arms, on/off IDENTICAL: `[45 11175 7 7 30 36 30 4 2 6 12 15 3 100 34]`. Do not treat the Nov 25 vector `[3382 10945 …]` as this probe's expected result.
+- Tests on the new pair, both ZH arms, all `VS-TEST: files=1 pass=1 fail=0 walled=0`: `test/vs/zh_with_redefs_test.vs`, `test/vs/fold_site_test.vs`, `test/vs/fold_par_test.vs`.
+- Vanilla = cfast (sha256 of `{` + `stations=` lines) via file-arg `specs/fold-fix/probes/vanilla_stream.vs`, cwd `/workspace/1brc-z`, `VS_WORKERS=1`, chunk-lines `250000` (required; omitting it throws `"Expected string, got nil"` from `parse-long`):
+  - v500k `5876a4408aec023a7a488ed982eedba967ede33c72595f4557aa01f1a6bdc9f3` — 1w × ZH 1/0 × (`VS_F6=0` and def): all 4 arms MATCH
+  - m5 `1574a5dda1af652f7dba98435f646bb06466565390fffe46ed4e12f71beb65cb` — 1w × ZH 1/0 × (`VS_F6=0` and def): all 4 arms MATCH (m5 ZH=1 F6=0 wall 41 s earlier; remaining 1w arms 01:49:26–01:51:02 ET, 28–31 s)
+  - 4w not obtained on this pair. `--workers 4` and `VS_WORKERS=4` both fail rc=70: “cannot run … multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode”. Stopped after the same failure twice. 1w hashes still stand; earlier 4w matches were on pair `2acf20c4`.
+  - `vanilla_1brc_stream.vs` slab-OOMed on m5 twice the same way (`no memory left in the slab, building an atom` in `vs.core/lazy-seq*` / `prog-h-stream-lines`, 22:32 and 22:41/22:46 ET, w1 and w4 ZH=1). Not retried.
+- Hoists remain those already banked on pair `2acf20c4` (RESULT hashes equal on/off; medians of 3): fnil ZH=1 3,416,888 allocs / 233,277,312 B / 5,380 ms vs ZH=0 6,861,569 / 1,758,959,872 B / 10,916 ms; loop ZH=1 1,147,209 / 90,238,528 B / 544 ms vs ZH=0 4,191,909 / 1,577,528,448 B / 6,040 ms; assoc-in ZH=1 5,806,462 / 950,200,768 B / 3,719 ms vs ZH=0 8,537,312 / 2,728,969,344 B / 9,684 ms. fib3b result `62506264819512`; ZH=1 live 1,903,808 B / 10 zhsp names; ZH=0 live 45,096,960 B / 0 zhsp names.
+
+Next: not mine to land (stream 1). 4w on this off-tree pair is blocked by the mesh link writing no threads module.
+Blocked: 4w mesh-threads module missing on pair `67446ee45d5925ac` (`vs run` rc=70). Stream m5 slab-OOM on `vanilla_1brc_stream.vs` (not retried).
