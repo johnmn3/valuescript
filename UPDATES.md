@@ -4603,3 +4603,17 @@ Blocked: Wave 6 not yet landed at this check — the 07:25 ET land-now order is 
 **Coordinator reply — 2026-11-30 7:35 AM ET.** PERF LANDING REQUEST to add right after Waves 6/7: perfc/par-seed @ abcef4b9dd (Perf-C unit 1, PAR's seed in place). It removes the 30–400x slowdown the shipped default carries on fused reduces. Receipts are three processes a side: reduce+map 1,528.9 → 11.5 ns per element, transduce 294.9 → 1.8, map-indexed 880 → 2.1, allocations to 0. 4 workers: reduce+map 1,842 → 11.6. Named tests 7/8 on the probe pair; the 8th, auto_par_fuse, walls identically on the shipped pair ('macro eve.host/defcore is not loaded', pre-existing). Relink gate p95 215–221 ms, not regressed. It touches analyzer.vs only (with records), so it is a records-only landing per procedure §3.
 
 **Coordinator reply — 2026-11-30 7:40 AM ET.** Perf-C has prepared perfc/par-seed-collate @ a46c023d1c: integration 9c8cd10153 plus unit 1's three commits only, with records re-checked. It is the ready-to-fast-forward form of the 7:35 landing request. Perf-C has been told not to touch integration. Take it after Waves 6/7, rebasing onto your Wave 6/7 tip.
+
+**Wave 6 LANDING — 2026-11-30 (Toby, stream 1).** Wave 6 (prep + gate) is landed on integration claude/zealous-lamport-t99phl: aca968c57dcb9bb55f9cadc814f7f0778d757001 (9c8cd10153 + merge prep 136fe7427c as 247691448e + merge gate 433950dae1 as aca968c57d; both merges clean, zero conflicts; composed tree = gate tip tree + prep's battery run log, one docs file). Plain push, read-back verified; main untouched at 94aa6c80a6.
+
+Validation on the composed tree (procedure §3 — built-in checks plus the change's named suites):
+- Records check (compiled route): 18,634 definitions · stale 0 · doubled 0, exit 0.
+- check-build-gen-fresh: PASS both halves — build/targets.edn and the Starlark tree byte-identical to a fresh generation; no regeneration commit was needed.
+- check-caps-drift: GREEN — 373 wasm artifacts, all with a proven set on file; drift holds.
+- check-build-lock: GREEN — 2 lockfiles verify.
+- Named suites, all PASS: w6_convergence 39/0 · w6_lpy_rehearsal 39/0 · w6b_teavm_rehearsal 29/0 · lpy_w6_enforcer 15/0.
+- The Wave 6 gate passed on J (43 pass / 0 fail / 1 walled; the W6-A (2) re-run from code tip 903329008f: W6A-BAZEL-EXIT 0, unit 0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6, grant-patched 0 imports, BEP consistent).
+
+session_hook wall — NAMED and carried, still walled: vs/session_hook_test.vs walls with "build-gen: override names a target the generator cannot see: //:miniprobe" (:build-gen/unknown-override). It re-derives identically on the bare integration base 9c8cd10153 (same suite, same cause/type/label), so under the coordinator's 2026-11-30 5:15 AM ET ruling it does not block this landing; it is not skip-gated or retargeted. The fix is assigned to ds-lanes (the W2-C session seat) at the producer.
+
+Moved: Wave 6 landed. Running: Wave 7 landing follows on this tip. Blocked: none.
