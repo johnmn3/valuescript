@@ -1,0 +1,38 @@
+;; wasm CPython 3.13.18 digest status (W4-B, 2026-11-29).
+;; Canonical artifact for sister_runtime is the venue (J) measurement from
+;; W3-D-2, folded from claude/bazel-w3-sisters @ 6d298591c7. The binary is
+;; not in git. The three digests are a measured discrepancy: rebuild.sh does
+;; not pin SOURCE_DATE_EPOCH or the build path, and python.wasm embeds
+;; __DATE__/__TIME__ and absolute paths, so the same sources do not reproduce
+;; a byte-identical wasm. A box rebuild was not started; it would not be
+;; expected to match 9a78637e… without a pinned epoch and the venue's path.
+{
+ :canonical {:kind :venue
+             :venue "J"
+             :when-et "2026-11-29 02:00:31–02:04:12 PM ET"
+             :wall-s 221
+             :source "W3-D-2 venue receipt, Coordinator 2:05 PM ET, folded at 6d298591c7"
+             :artifact "cross-build/wasm32-wasip1/python.wasm"
+             :size 29338256
+             :sha256 "9a78637ec7cc6b83d362c071b68c9b6dc3ffcded0886a4d591909c2f9b7752e7"
+             :smoke "3.13.18 under wasmtime"
+             :blob-on-box false}
+ :rehearsal {:kind :rehearsal
+             :venue "box"
+             :when-et "2026-11-29 12:31 PM ET"
+             :artifact "cross-build/wasm32-wasip1/python.wasm"
+             :size 29336504
+             :sha256 "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00"
+             :smoke "3.13.18 (main, Nov 29 2026, 12:31:25) [Clang 18.1.2-wasi-sdk …]"
+             :wasmtime "45.0.1"
+             :slim-prefix "/workspace/jobs/bazel-vs-impl/lanes/basilisp-runtime/lpy-prefix"
+             :note "Used for box compiles and the WASI traces / determinism proof. Not the canonical sister_runtime digest."}
+ :sources-quoted {:kind :quoted
+                  :file "specs/sister/lpy/SOURCES"
+                  :sha256 "d87211f0d557c02247eb6c1ebefa45d1e8c0d1e13c35914a754446d9eadd0868"
+                  :note "A previously built python.wasm quoted in SOURCES; not reproduced on this box or on J."}
+ :tarball {:name "CPython-3.13.18" :sha256 "99dbc847fb6a3fb26358370fb4c591215864116ebb584f2b89ab0b74c51dfa2a"}
+ :matches {:canonical-vs-rehearsal false
+           :canonical-vs-sources false
+           :rehearsal-vs-sources false}
+}

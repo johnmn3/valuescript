@@ -1,0 +1,17 @@
+;; Stand-in action-cache entry. This is NOT a §3.3 vs.toolchain.build-keys action key.
+;; The §3.3 formula is sha256(canonical-edn {:rule ... :tool ... :cmd ... :inputs ...}).
+;; That function was not run here. The key is sha256 of the standin-v1 body below.
+;; trust-tier :team/local
+{:standin-action-key "eb5b5ebfd07d132b0cc01757d1bbc43fa49158cbb1d8f080d42be7594438f680"
+ :sister    :teavm
+ :kind      :rehearsal
+ :pin       "8023e82aecacd98294399a468c15c6644a58dce9"
+ :command   "bash multi-bodied/teavm/fetch-fork-upstream.sh && bash multi-bodied/teavm/test/fork-hello.sh"
+ :output    {:sha256 "1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63"
+              :cas-path "cas-standin/cas/1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63"
+              :blob-on-disk true}
+ :wall-s    106
+ :smoke-exit 0
+ :trust-tier :team/local
+ :key-material "standin-v1\ncommand=bash multi-bodied/teavm/fetch-fork-upstream.sh && bash multi-bodied/teavm/test/fork-hello.sh\nkind=rehearsal\noutput=1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63\npin=8023e82aecacd98294399a468c15c6644a58dce9\nsister=teavm\nsmoke_exit=0\nwall=106\n"
+}

@@ -5,4 +5,7 @@ exports_files([
     "providers.bzl",
     "deps.bzl",
     "extensions.bzl",
+    "basilisp.bzl",
+    "sister_runtime.bzl",
+    "lpy_repo.bzl",
 ])

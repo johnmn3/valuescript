@@ -1,32 +1,50 @@
-;; W3-D-1 REHEARSAL on the box, 2026-11-29 12:25 PM ET.
-;; These numbers are a box rehearsal, NOT venue proof and not a gate claim.
-;; The venue W3-D-1 job stays filed with Toby (edff1dcd). The vs-interp binary is not in git.
+;; endive — complete manifest. Box rehearsal + venue receipt (numbers from
+;; coordinator 12:42 PM ET). Venue blob is not on this box. Rehearsal blob
+;; is on disk, not in git.
 {:sister    :endive
  :pin       {:repo "johnmn3/valuescript"
              :ref  "spike/chicory-selfhost"
              :sha  "c73d7fe773d1354953ec681ee9e0d90331bcfbc7"}
- :build     {:command "cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build"
-             :kind "rehearsal"
+ :build     {:command "cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build"}
+ :rehearsal {:kind "rehearsal"
              :venue "box (REHEARSAL — not venue proof)"
+             :when-et "2026-11-29 12:25 PM ET"
              :wall-s 11
              :loadavg {:start "1.43 1.62 1.88"
                        :start-et "2026-11-29 12:25:14 PM ET"
                        :end "1.76 1.68 1.90"
                        :end-et "2026-11-29 12:25:25 PM ET"}
              :tools "cc (Debian 14.2.0-19) 14.2.0; OpenJDK 21.0.13.1; javac 21.0.13.1"
-             :cc-exit 0
              :build-exit 0
-             :job "W3-D-1 rehearsal / box"}
- :artifact  {:path "spike/chicory-selfhost/aot/out/vs-interp"
-             :size-bytes 178720
-             :sha256 "fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"}
- :smoke     {:command "vs-interp   # no module; expect usage: vs-interp on stderr"
-             :exit 64
-             :result "usage: vs-interp [--so m.so] [--compiled spec] [--promote N] [--wasm m.wasm] [--engine path] [--link name=<m.vsi|m.so>]... [--stats] [--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]"}
- :cas       {:blob "fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"
-             :action-key nil
-             :ac-path nil
-             :standin "cas-standin/cas/fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56 (on disk, not in git)"}
+             :artifact {:path "spike/chicory-selfhost/aot/out/vs-interp"
+                        :size-bytes 178720
+                        :sha256 "fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"}
+             :smoke {:command "vs-interp   # no module; expect usage: vs-interp on stderr"
+                     :exit 64
+                     :result "usage: vs-interp [--so m.so] [--compiled spec] [--promote N] [--wasm m.wasm] [--engine path] [--link name=<m.vsi|m.so>]... [--stats] [--dir <host>[::<guest>]]... <module.vsi> <argv0> [args...]"}
+             :cas {:blob "fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"
+                   :blob-path "cas-standin/cas/fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56"
+                   :blob-on-disk true
+                   :action-key "f028a1a161d17ef29c150e6b154174ec73adce4ab34ed8b31a69a04a9d5bd526"
+                   :ac-path "cas-standin/ac/f028a1a161d17ef29c150e6b154174ec73adce4ab34ed8b31a69a04a9d5bd526"
+                   :action-key-kind "stand-in (not a §3.3 build_keys key)"}}
+ :venue     {:kind "venue"
+             :venue "J"
+             :source "Coordinator reply — 2026-11-29 12:42 PM ET on toby/coordinator-updates @ ed8467656a90e6788415e75da68e289a618db75d"
+             :wall-s 15
+             :loadavg {:start "0.19" :end "0.50"}
+             :tools "cc 14.2.0; java/javac OpenJDK 21.0.9"
+             :artifact {:path "spike/chicory-selfhost/aot/out/vs-interp"
+                        :size-bytes 194576
+                        :sha256 "1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943"}
+             :smoke {:exit 64 :result "usage: vs-interp line matched"}
+             :cas {:blob "1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943"
+                   :blob-path "cas-standin/cas/1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943"
+                   :blob-on-disk false
+                   :action-key "6934717898891baa287f6d9a615155b1b3bb8b7788548ab96c30ba77b9bf14cd"
+                   :ac-path "cas-standin/ac/6934717898891baa287f6d9a615155b1b3bb8b7788548ab96c30ba77b9bf14cd"
+                   :action-key-kind "stand-in (not a §3.3 build_keys key)"}
+             :note "venue digest differs from box rehearsal; not byte-reproducible across toolchains; binary not retrievable without ssh and is not in git"}
  :fetch-proof {:kind "rehearsal"
                :venue "box (REHEARSAL — not venue proof)"
                :when-et "2026-11-29 12:37:03 PM ET"
@@ -40,17 +58,5 @@
                :smoke-exit 64
                :no-sources-in-proof true
                :no-cc-or-aot-build true}
- :venue-receipt {:kind "venue"
-                 :venue "J"
-                 :source "Coordinator reply — 2026-11-29 12:42 PM ET on toby/coordinator-updates @ ed8467656a90e6788415e75da68e289a618db75d"
-                 :pin "spike/chicory-selfhost c73d7fe773d1354953ec681ee9e0d90331bcfbc7"
-                 :wall-s 15
-                 :loadavg {:start "0.19" :end "0.50"}
-                 :tools "cc 14.2.0; java/javac OpenJDK 21.0.9"
-                 :artifact {:path "spike/chicory-selfhost/aot/out/vs-interp"
-                            :size-bytes 194576
-                            :sha256 "1860108acd4ec70f21bcf744e3b2086e6b4c6a1d9143c36b3ef249f64f9a0943"}
-                 :smoke {:exit 64 :result "usage: vs-interp line matched"}
-                 :note "venue digest differs from box rehearsal fa70c33e…573f56 (178720 bytes); not byte-reproducible across toolchains; binary not in git"}
  :trust-tier :team/local
- :note "box rehearsal sha256 is not the venue digest; venue receipt is in :venue-receipt; rehearsal blob not committed"}
+ :note "rehearsal blob on disk only; venue blob not on this box; neither committed"}

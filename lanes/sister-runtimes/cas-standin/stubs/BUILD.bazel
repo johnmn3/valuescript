@@ -1,13 +1,38 @@
 # Naming-only stubs for the W3-D sister_runtime targets.
-# Do not run Bazel on hatch or this box (README / JOB-QUEUE / coordinator holds).
-# digests are left empty until a venue build measures them.
+# Do not run Bazel on this box. Digests are box-rehearsal CAS stand-in
+# blobs (endive also has a venue digest in sister_runtime.bzl).
 
 load(":sister_runtime.bzl", "sister_runtime")
 
-sister_runtime(name = "endive", sister = "endive")
+sister_runtime(
+    name = "endive",
+    sister = "endive",
+    digest = "fa70c33ea714e51f0d2daacfed90047a00ba1b25ba8a9dc1ffa12d63dd573f56",
+    smoke_command = "vs-interp",
+)
 
-sister_runtime(name = "wasm_cpython", sister = "wasm_cpython", version = "3.13.18", platform = "wasm32-wasip1")
+sister_runtime(
+    name = "wasm_cpython",
+    sister = "wasm_cpython",
+    version = "3.13.18",
+    platform = "wasm32-wasip1",
+    digest = "739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00",
+    smoke_command = "wasmtime run --wasm max-wasm-stack=8388608 --wasi preview2 --dir <Python-3.13.18 prefix>::/ <python.wasm> -c 'import sys; print(sys.version)'",
+)
 
-sister_runtime(name = "glojure", sister = "glojure", version = "0.7.22")
+sister_runtime(
+    name = "glojure",
+    sister = "glojure",
+    version = "0.7.22",
+    digest = "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06",
+    smoke_command = "./glj --version",
+)
 
-sister_runtime(name = "teavm", sister = "teavm", version = "0.14.1-c1", platform = "wasmgc")
+sister_runtime(
+    name = "teavm",
+    sister = "teavm",
+    version = "0.14.1-c1",
+    platform = "wasm-gc",
+    digest = "1a7dff0dbd2efccfe38f98e3639fdba6fc4820a9f54f7e1953fa7311779ead63",
+    smoke_command = "bash multi-bodied/teavm/test/fork-hello.sh",
+)

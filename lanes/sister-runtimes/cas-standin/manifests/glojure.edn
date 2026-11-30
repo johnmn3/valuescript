@@ -1,13 +1,13 @@
-;; W3-D-3 REHEARSAL on the box, 2026-11-29 12:32 PM ET.
-;; These numbers are a box rehearsal, NOT venue proof and not a gate claim.
-;; The glj binary is not in git.
+;; glojure — complete manifest. Box rehearsal artifact is the CAS blob.
+;; A later same-box rebuild at the same pin was not byte-identical (see REPORT).
 {:sister    :glojure
  :pin       {:repo "glojurelang/glojure"
              :ref  "v0.7.22"
              :sha  "28890e905f38cb8f136e681b920b09abbc5ba1f2"}
- :build     {:command "go build -o glj ./cmd/glj"
-             :kind "rehearsal"
+ :build     {:command "go build -o glj ./cmd/glj"}
+ :rehearsal {:kind "rehearsal"
              :venue "box (REHEARSAL — not venue proof)"
+             :when-et "2026-11-29 12:32 PM ET"
              :wall-s 15
              :loadavg {:start "3.26 3.48 2.63"
                        :start-et "2026-11-29 12:32:38 PM ET"
@@ -15,13 +15,42 @@
                        :end-et "2026-11-29 12:32:53 PM ET"}
              :tools "go version go1.27.3 linux/amd64"
              :build-exit 0
-             :job "W3-D-3 rehearsal / box"}
- :artifact  {:path "glj"
-             :size-bytes 30087514
-             :sha256 "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"}
- :smoke     {:command "./glj --version"
-             :exit 0
-             :result "glojure v0.7.22"}
- :cas       {:blob nil :action-key nil :ac-path nil}
+             :artifact {:path "glj"
+                        :size-bytes 30087514
+                        :sha256 "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"}
+             :smoke {:command "./glj --version"
+                     :exit 0
+                     :result "glojure v0.7.22"}
+             :cas {:blob "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"
+                   :blob-path "cas-standin/cas/12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06"
+                   :blob-on-disk true
+                   :action-key "75d06869401bf3b85f9bb43624b961a94165f9126f46cc42fc0d1e1e189d266b"
+                   :ac-path "cas-standin/ac/75d06869401bf3b85f9bb43624b961a94165f9126f46cc42fc0d1e1e189d266b"
+                   :action-key-kind "stand-in (not a §3.3 build_keys key)"}}
+ :venue     {:kind "venue"
+             :venue "J"
+             :source "Coordinator reply — 2026-11-29 2:05 PM ET on toby/coordinator-updates @ 19b54eeea207b6875cc71a5a3db156717b53c777"
+             :status "FAILED as filed"
+             :pin-verified "28890e905f38cb8f136e681b920b09abbc5ba1f2"
+             :failure "go: command not found, script exit 127; go absent from PATH, /usr/local/go, /opt/go, ~/go, ~/.local/bin"
+             :note "No build attempted, no fix improvised. The receipt completes the moment Go >= 1.24 exists on J. No artifact, no sha256."}
+ :determinism {:command "go build -o glj ./cmd/glj"
+               :pin "28890e905f38cb8f136e681b920b09abbc5ba1f2"
+               :when-et "2026-11-29 2:02 PM ET"
+               :byte-identical false
+               :rehearsal {:sha256 "12bf3f5cdd16899329efceec292a074a7b033e8c8e606abacd56f37fe9bd7f06" :size-bytes 30087514}
+               :rebuild-1 {:sha256 "8362b2e26e8d74a3bb318aac01e89ca97bbee95cd9a17201a06244ce96bbdd1b" :size-bytes 30083346 :wall-s 11}
+               :rebuild-2 {:sha256 "e6029cf30fcf8b826e4af5daf59b69b90b86b713d4a377267f2f951618b762f7" :size-bytes 30083354 :wall-s 9}
+               :smoke "all three printed glojure v0.7.22, exit 0"
+               :note "Go buildids differed; the filed command does not pass -trimpath or -ldflags=-buildid="}
+ :fetch-proof {:kind "rehearsal"
+               :when-et "2026-11-29 2:04:54 PM ET"
+               :wall-s 0
+               :loadavg {:start "5.70 5.20 3.60" :end "5.70 5.20 3.60"}
+               :proof-dir "/tmp/tmp.r8uUs6Bjy9"
+               :digest-match true
+               :smoke-exit 0
+               :smoke "glojure v0.7.22"
+               :no-rebuild true}
  :trust-tier :team/local
- :note "rehearsal / box only; do not treat as a venue CAS digest"}
+ :note "rehearsal blob on disk only, not committed; later rebuilds are not the CAS digest"}
