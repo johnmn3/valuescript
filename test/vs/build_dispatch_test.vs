@@ -129,6 +129,46 @@
     (let [f (first (filter (fn [n] (= :failed (:kind n))) (:notifications r)))]
       (is (pos? (count (:log f)))))))
 
+;; ── the real Bazel BEP shape (Toby's 1:24 AM ET venue run: two defects; these keep the fixture tests above) ──────────
+(def real-root "/home/john/.cache/bazel/_bazel_john/3f1c/execroot/_main")
+
+(deftest bazel-command-publishes-all-actions
+  (testing "without --build_event_publish_all_actions Bazel's BEP has no event for a successful action"
+    (let [cmd (d/bazel-command {:targets ["//:mini_java_teavm"] :bep-file "bep.json"})]
+      (is (some (fn [a] (= a "--build_event_publish_all_actions=true")) cmd))
+      (let [at (fn [x] (first (keep-indexed (fn [i a] (when (= a x) i)) cmd)))]
+        (is (< (at "build") (at "--build_event_publish_all_actions=true")) "a build option, after the subcommand"))
+      (is (= "//:mini_java_teavm" (last cmd))))))
+
+(deftest output-path-normalizes-file-uris
+  (is (= "/x/bazel-out/k8-fastbuild/bin/a.wasm" (d/output-path {"uri" "file:///x/bazel-out/k8-fastbuild/bin/a.wasm"})))
+  (is (= "/x/a.wasm" (d/output-path {:uri "file:///x/a.wasm"})))
+  (is (= "/x/a.wasm" (d/output-path "file:///x/a.wasm")))
+  (is (= "bazel-out/k8-fastbuild/bin/a.wasm" (d/output-path "bazel-out/k8-fastbuild/bin/a.wasm")))
+  (is (= "a.wasm" (d/output-path {"name" "a.wasm"})))
+  (is (nil? (d/output-path nil))))
+
+(deftest dispatch-plan-real-bep-teavm
+  (let [inst (d/recording-installer)
+        r (d/dispatch-plan {:targets ["//:mini_java_teavm"] :bep-text (slurp-fixture "real-teavm-miss.jsonl")
+                            :installer inst :key "k-real"})
+        outs (:outputs (:installed r))]
+    (is (true? (:ok r)))
+    (is (= [:building :building :building] (kinds (:notifications r))))
+    (is (= ["Javac" "TeavmCompile" "TeavmShimIndex"] (mapv :mnemonic (:notifications r))))
+    (is (= 3 (count outs)))
+    (is (every? string? outs) "no {:uri …} map reaches the installer")
+    (is (not-any? (fn [o] (str/starts-with? o "file://")) outs))
+    (is (some (fn [o] (= o (str real-root "/bazel-out/k8-fastbuild/bin/mini_java_teavm.teavm/classes.wasm"))) outs))
+    (is (= 1 (count (d/installer-log inst))))))
+
+(deftest dispatch-plan-real-bep-lpy
+  (let [r (d/dispatch-plan {:targets ["//:mini_paths"] :bep-text (slurp-fixture "real-lpy-miss.jsonl")})]
+    (is (true? (:ok r)))
+    (is (= [:building] (kinds (:notifications r))))
+    (is (= "//:mini_paths" (:label (:installed r))))
+    (is (= [(str real-root "/bazel-out/k8-fastbuild/bin/mini_paths.lpyjar/lpy/mini_paths.lpy.leg")] (:outputs (:installed r))))))
+
 ;; ── the in-guest route (folded from build_guest_test.vs with vs.build-guest; every assertion kept) ─────────────
 (defn- thrown-data [f]
   (try (f) :no-throw (catch :default e (ex-data e))))

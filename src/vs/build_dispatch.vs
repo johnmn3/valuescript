@@ -107,7 +107,7 @@
           action
           (let [success (get action "success")
                 strategy (or (get action "strategy") "")
-                label (action-label action)
+                label (or (action-label action) (get-in (ev-get ev :id) ["actionCompleted" "label"]))
                 mnemonic (get action "type")
                 log (let [own (action-log action progress)]
                       (if (pos? (count own)) own plog))
@@ -144,7 +144,8 @@
 
 (defn bazel-command
   "Build the bazel CLI argv for a host dispatch. Pure. Always includes
-   --build_event_json_file and --color=no. opts keys:
+   --build_event_json_file, --build_event_publish_all_actions=true (without it Bazel's BEP carries no event for a
+   successful action, so a cache miss would install nothing) and --color=no. opts keys:
    :bazel, :command, :targets (seq of labels), :bep-file,
    :output-base, :startup-args, :extra-args."
   [opts]
@@ -158,7 +159,7 @@
         start (vec (concat [bazel]
                            (if ob [(str "--output_base=" ob)] [])
                            startup
-                           [cmd (str "--build_event_json_file=" bep) "--color=no"]
+                           [cmd (str "--build_event_json_file=" bep) "--build_event_publish_all_actions=true" "--color=no"]
                            extra
                            targets))]
     start))
@@ -199,6 +200,17 @@
 (defn channel-notes [ch] @(:notes (.-handle ch)))
 (defn installer-log [inst] @(:installed (.-handle inst)))
 
+(defn output-path
+  "a BEP output entry as a path string. Bazel's real stream carries a File {\"name\" \"uri\"} (build_event_stream.proto
+   ActionExecuted.primary_output, field 6) whose uri is file://<abs path>; the id's actionCompleted.primaryOutput is a
+   plain exec-root path. A file:// uri becomes its path; a File map gives its uri's path, else its name; nil stays nil."
+  [x]
+  (let [strip (fn [s] (if (and (string? s) (str/starts-with? s "file://")) (subs s (count "file://")) s))]
+    (cond (nil? x) nil
+          (string? x) (strip x)
+          (map? x) (strip (or (get x "uri") (get x :uri) (get x "name") (get x :name)))
+          :else (str x))))
+
 (defn- outputs-of
   "Collect primaryOutput paths from :building or :cached notifications."
   [notes]
@@ -207,8 +219,8 @@
                       (let [ev (:event n)
                             action (action-of ev)
                             id (when ev (ev-get ev :id))]
-                        (or (and action (get action "primaryOutput"))
-                            (get-in id ["actionCompleted" "primaryOutput"]))))
+                        (output-path (or (and action (get action "primaryOutput"))
+                                         (get-in id ["actionCompleted" "primaryOutput"])))))
                     (filter (fn [n]
                               (or (= :building (:kind n))
                                   (= :cached (:kind n))))
