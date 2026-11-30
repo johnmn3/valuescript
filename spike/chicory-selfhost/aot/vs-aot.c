@@ -654,13 +654,30 @@ static int obj_key(const char *src, const char *hhex, const char *rhex, char out
   return 1;
 }
 
+/* how many compiles the kernel killed so far, by the log: cc's driver reports a killed cc1 (the OOM killer's
+ * SIGKILL) as "Killed signal terminated program" and exits 1, so the exit status alone cannot tell it from an error */
+static int log_kills(const char *log) {
+  static const char pat[] = "Killed signal terminated program";
+  FILE *f = fopen(log, "rb");
+  int n = 0, c;
+  size_t m = 0;
+  if (!f) return 0;
+  while ((c = getc(f)) != EOF) {
+    if (c == pat[m]) { if (++m == sizeof pat - 1) { n++; m = 0; } }
+    else m = c == pat[0];
+  }
+  fclose(f);
+  return n;
+}
+
 /* objcache (a named build): each file's object is looked up in, and published to, <cache>/.objects/<host>.<recipe8> */
 static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache) {
   char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
   char **srcs, **objs, **fin;
-  int n, jobs, bad = -1, next = 0, running = 0, hits = 0;
+  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0;
   double t0 = now_ms(), t1;
   pid_t *pid;
+  char *retried; /* 1: killed, to compile again alone; 2: compiled again */
   srcs = list_c(cdir, &n);
   if (n == 0) die(73, "compile: no C files in", cdir);
   mkdirs(hostdir);
@@ -671,7 +688,8 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   objs = calloc(n, sizeof *objs);
   fin = calloc(n, sizeof *fin);
   pid = calloc(n, sizeof *pid);
-  if (!objs || !fin || !pid) die(71, "memory", "out of memory");
+  retried = calloc(n, 1);
+  if (!objs || !fin || !pid || !retried) die(71, "memory", "out of memory");
   if (objcache) {
     char h[4500];
     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
@@ -699,7 +717,21 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
    * first so the longest compile is not the last to begin */
   for (;;) {
-    while (bad < 0 && next < n && running < jobs) {
+    if (again > 0 && running == 0 && bad < 0) { /* a compile the kernel killed: alone, once */
+      char src[4600], inc[4500];
+      int k = 0;
+      while (retried[k] != 1) k++;
+      retried[k] = 2;
+      again--;
+      snprintf(src, sizeof src, "%s/%s", cdir, srcs[k]);
+      snprintf(inc, sizeof inc, "-I%s", cdir);
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], 0};
+      fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
+      pid[k] = spawn(argv, log, 0);
+      if (pid[k] < 0) { bad = k; break; }
+      running++;
+    }
+    while (bad < 0 && again == 0 && next < n && running < jobs) {
       char src[4600], inc[4500];
       size_t len = strlen(srcs[next]) - 2;
       size_t m = (fin[next] ? strlen(fin[next]) : strlen(tmpdir) + len) + 32;
@@ -724,7 +756,10 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       if (pid[k] == p) {
         pid[k] = 0;
         running--;
-        if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
+        int killed = WIFSIGNALED(st);
+        if (!killed && !(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { int k2 = log_kills(log); killed = k2 > kills; kills = k2; }
+        if (killed && !retried[k] && bad < 0) { retried[k] = 1; again++; jobs = jobs > 2 ? jobs / 2 : 1; }
+        else if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
         else if (fin[k]) { /* publish into the object cache, then link from it */
           if (rename(objs[k], fin[k]) != 0 && !exists(fin[k]) && bad < 0) bad = k;
           free(objs[k]);
@@ -758,7 +793,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
   remove(log);
   rmdir(tmpdir);
-  free(srcs); free(objs); free(fin); free(pid);
+  free(srcs); free(objs); free(fin); free(pid); free(retried);
   fprintf(stderr, "vs-aot: compiled in %.0f ms, linked in %.0f ms\n", t1 - t0, now_ms() - t1);
 }
 
