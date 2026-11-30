@@ -162,3 +162,61 @@ of work: (1) the emitter's long-array arms (above: analyzer hint + rung arm + in
 expected `aget-long` ~930 → ~18 ns and `aset-long` ~2,300 → ~15 ns on this box against a 12 ns row floor), and (2) a
 vector leaf door that needs a change to the frame's fixed local layout. Which of these wave 8 wants, and whether the
 prim_rows bar should be restated against the rows' own 12 ns `rem` floor, is the perf seat's call.
+
+## Built: THE ARRAY EDGE (2026-11-30, after the perf seat's go-ahead)
+
+The emitter change (`jit_wasm.vs` THE ARRAY EDGE, `vs.wasm.backend` twins `d-guard-test-arr`, `d-rung-arr-aget`,
+`d-arr-aset-stmt`); no kernel change. A parameter the body uses as an array of numbers — `(aget P i)` as an operand of a
+numeric op, `(aset P i v)` of a numeric v — is tested ONCE at entry beside the long and string edges: a raw i64 array
+(amask, env key -7046) or, when the frame holds a Double literal, a raw f64 array (dmask, -7047). In the rung body
+`(aget P i)` with a long index is a rung long / Double: the index once into s0, one `i64.load` / `f64.load` under the
+class word and the bounds; its slow arm the row through `rt-long-of` / `num-double`. `(aset P i v)` is one
+`i64.store` / `f64.store` under class, kind and bounds; a computed index goes into s0 before the value, a held value
+into its scratch. Any other argument kind fails the entry test and runs the boxed body (answers unchanged).
+
+Probe pair `02ff96748fb8c8ef` (records of `1c8faa43d74`; harvest stale 0 · doubled 0, 18,772 definitions). Three
+processes a side, through `/home/user/bin/probe`, one worker, n = 100,000 (`p2-sitting-shipped.txt`,
+`p2-sitting-probe-02ff9674.txt`):
+
+| row (prim_rows' shape)              | shipped f7a16406 (3 runs, median) | probe 02ff9674 (3 runs, median) | bar    |
+| ----------------------------------- | --------------------------------: | ------------------------------: | ------ |
+| `aget-rem` (= prim_rows `aget-long`) | 958 / 1,021 / 1,150 ns            | 14.8 / 14.9 / 15.4 ns           | ≤ 27 ✓ |
+| `aset-rem` (= prim_rows `aset-long`) | 1,400 / 1,403 / 1,437 ns          | 13.9 / 14.1 / 14.2 ns           | ≤ 22 ✓ |
+| loop floor `rem-only`                | 12.2 / 12.7 / 24.3 ns             | 12.4 / 12.5 / 12.9 ns           |        |
+
+Allocations: the pin (`test/vs/p2_raw_array_test.vs`) holds each long / double row under 50 for 1,000-10,000 elements
+(measured 1-5); every answer equals JVM Clojure 1.12's. `VS-TEST: files=1 pass=1 fail=0 walled=0`.
+
+plb2 matmul (n = 300 − n = 50, compile and start subtracted): shipped 64-71 ns an inner iteration, probe ~63 (runs
+674 / 1,700 / 2,005 ms over 26.9 M iterations; the first is noise) — UNCHANGED, as stated before the build: matmul's
+arrays are let-bound rows of an object array, not parameters read as numbers. node: ~1.6 ns an iteration (35-63 ms).
+
+NOT covered: an array bound by `let` (matmul's `ci`, `bk`) — the edge is a parameter test; a long value AND a computed
+index in one store (one must be a local or literal); int / short arrays' stores (kind 4 only; reads cover kinds 2-4).
+Unexplained, not pinned: an ad-hoc program (`pin_diag`) measured 5,906 allocations for `set-rem` after other rows ran;
+in the pin and in isolation it is 1-5. Recorded, not chased.
+
+## U5 (PLAN §0.1 @ 24ed98513008) — hand gates, no build
+
+(a) A persistent vector read where the consumer wants a long (`p2-u5a-*`): a single-loop hand shape (the leaf found by
+raw loads once per 32 elements, the INT32 element's payload read in place) runs `vec-reduce` at **5.7 ns** an element
+against the row's 2,624 (same answer). A first hand shape with helper defns ran 452-527 ns: the cost was its own calls.
+Omitted from the shape and owed by any door: the per-slot residency check (the slot's page-CID against the region at
+INNER_OFFSET — measured: a LOCAL vector's slots carry their page-CID) and every element type but INT32.
+
+(b) A non-escaping intermediate built flat (`p2-u5b-*`, n = 100,000; JVM n = 1,000,000): see the receipts. eve.flat-io's
+VS `buf` (specs/eve-patches/flat_io.vs:149-199) is an atom-held byte buffer written one `buf-u8` call a byte, and
+`tuple` / `col` are views over a chunk — not measured here (the namespace is not on a program's load path at this pin);
+read from source, a fill pays a call per byte.
+
+| U5(b) row, ns an element                | shipped f7a16406 | probe 02ff9674 | JVM 1.12 |
+| --------------------------------------- | ---------------: | -------------: | -------: |
+| `vec-conj` (persistent build)           | 11,933           | 1,506 (unattributed: the edge does not touch it) | 101 |
+| flat fill of a long-array               | 15.1             | 12.0           | 0.89     |
+| `(reduce + (mapv f xs))`                | 3,593            | 3,677          | 22.8     |
+| the same into a flat long-array, summed | 1,863            | **26.9**       | 5.4      |
+| flat sum                                | 728              | 16.1           | 0.94     |
+
+So a non-escaping `mapv` built flat into its destination and read through the edge is ×137 faster than the persistent
+build on this pair; the persistent build stays ×161 off the JVM. Building the flat form for a non-escaping `mapv` is the
+next change (a rewrite whose destination is a raw array), not written here.
