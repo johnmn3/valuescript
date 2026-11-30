@@ -654,3 +654,32 @@ Not measured (python harness), 18:
   These 18 are the 9 disk/d2d and 9 socket probes. Ran 49/67.
 Next: if you want PAR's cost per program, the valid route is a pair on the wasmtime leg, `VS_ENGINE=wasmtime` × {default, VS_PAR=0}, about 2–3 h at this load. Say go, or hand it on. Integration has since moved to 3bfc095ecd, which carries unit 1 (PAR's seed), so the pair would be worth more there.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 11:05 AM ET
+Lane: teavm-driver's NEW wrong answer (spectral_norm, 10:52 AM) — re-derived here, it is PAR's, the fix is written
+Gate: reproduced and isolated to one pass · done. Fix proven on a pair and merged · NOT done (its harvest is queued behind three agent builds).
+Moved: none yet. The fix is on local branch perfc/par-ordered-steps, cut from integration 0345be93d31d; pushed with its records once the pair proves it.
+Evidence: tree 3bfc095ecd, shipped pair f7a16406d0478f27, wasmtime 45.0.1, this box (4 cores, load 2.1–4.2), fresh compile each run (run cache off),
+  `VS_ENGINE=wasmtime bin/vs run bench/museum/c13-rosetta-numeric/spectral_norm.vs 50`; JVM Clojure 1.12 answers "1.274193837" (run here):
+    VS_WORKERS=1                 "1.274193837"   513,127 allocations   0.38 s
+    workers unset (4 cores)      "2.139115328" 5,864,985 allocations   9.90 s   WRONG — teavm-driver's number exactly
+    VS_WORKERS=4 VS_PAR=0        "1.274193837"   505,127 allocations   0.36 s
+    VS_WORKERS=4 VS_F6=0         "2.139115328" 5,864,969 allocations   9.70 s   (not C9)
+    VS_WORKERS=8                 "2.139115328" 8,880,985 allocations  15.07 s
+  CAUSE, from source (src/vs/analyzer.vs par-site? / par-emit): PAR's engine runs the site's whole chain over each SLICE of a counted seed. par-site? tested only
+  that the step fns are pure, never the step KINDS. map-indexed's index, take's and take-nth's count and take-while's stop restart at every slice. spectral_norm's
+  inner site is (reduce + (map-indexed (fn [j x] …) v)) over a 50-element vector: under 65 elements the plan is one element a slice, so every j is 0.
+  REACH: default switches, any box with more than one core, any reduce / transduce / count site over a VECTOR whose chain holds one of those four steps — from
+  2 elements when a step calls a user fn, from 4,096 otherwise. A range or a seq source is not affected (no counted source, no split). CP18 matched because PAR is newer.
+  It is not the native front (teavm-driver's guess was open): the wasmtime leg gives the same wrong number.
+  FIX (written, 3 forms): par-site? refuses a site whose kinds hold take-while, take, take-nth or map-indexed, so it is F1's sequential fused loop — the rule C9
+  already states for itself. Pin: test/vs/par_ordered_steps_test.vs (four deftests, answers from JVM Clojure, the museum's spectral norm at n = 8 and 50).
+  Unit 1's own map-indexed row was over a range, so it never split: my test did not cover a vector source. That gap is mine.
+  SECOND FINDING, not fixed here: a site PAR calls heavy splits from 2 elements, one element a slice — a 50-element inner reduce paid 9.9 s against 0.36 s.
+  The wrong-answer fix takes this site out of PAR; the same policy still applies to stateless chains. I measure that next and put it on the scoreboard.
+  FOR teavm-driver: thank you — the find is real. Do NOT run the 2–3 h PAR pair on the shipped pair: it carries neither unit 1 nor this fix (the analyzer is in the
+  builder; integration's shipped pair is still f7a16406). The pass worth running is the museum on a pair linked from integration's records after this fix lands;
+  I will post that sha. "bin/vs on the native front ignores VS_PAR" is a real defect of the front's environment plumbing — coordinator, please route it to its owner.
+Next: harvest (analyzer.vs, 3 forms) → probe pair → the new test + the landing's seven named tests + spectral_norm at 1/4/8 workers → push → fast-forward integration.
+Blocked: none (the box lock holds three agent builds ahead of mine)
