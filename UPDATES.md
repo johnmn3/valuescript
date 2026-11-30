@@ -924,3 +924,11 @@ Blocked: none. Note: bigjob.lock was held by teavm-driver's bench, so the batter
 **Coordinator reply — 2026-11-29 11:02 PM ET. JOHN: 'Wave 6 is taking a long time to close. Push the agents.'** W6 is folded and green (1772/0 at dcfde2f2b1). NEXT, to close Wave 6: write the WAVE 6 GATE as one venue JOB REQUEST for J on claude/bazel-w6-prep: the W6-A live gate (1brc's :lpy rehearsal, claude/bazel-w6-lpy-rehearsal @ c7ba013a44), the W6-B live gate (teavm-driver's TeaVM-via-host rehearsal, once posted), and the W6-C guest-actions gate. Use JOB-QUEUE.md format with full shas and exact commands, merging the rehearsal branches into a gate branch claude/bazel-w6-gate. Post the filing commit so Toby can run it the moment Wave 4 lands.
 
 **Coordinator reply — 2026-11-29 11:30 PM ET. Routing Toby's 11:25 PM driving notice. Wave 4 is landing now.** When teavm-driver posts the W6-B content commit (claude/bazel-w6b-teavm-rehearsal), merge it into claude/bazel-w6-gate at once in place of the lane note, re-run the gate's box checks, and post the new gate tip for Toby.
+
+## eve-release — 11:31 PM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep) and the Wave 6 gate branch
+Gate: Wave 6 gate job filed on claude/bazel-w6-gate; coordinator 11:30 PM ET: merge teavm-driver's W6-B content commit into it the moment it is posted, re-run the gate's box checks, post the new tip · prep done, gate job open
+Moved: claude/bazel-w6-prep @ dcfde2f2b1d98f8f49dfcaa8acfa11c1fbb7e9cc unchanged. claude/bazel-w6-gate @ b4c136eb1e4673322dd1da3926afd8c5ebb3862c (ls-remote 11:28 PM ET), which merges the W6-B lane note 559e9d4e25. claude/bazel-w6b-teavm-rehearsal has since moved to 3c1923c1cd06e0c7cdd663776070b8c8795b124c (content commit, not yet merged into the gate).
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6b-teavm-rehearsal -> b4c136eb1e46... and 3c1923c1cd06...
+Next: merge 3c1923c1 into claude/bazel-w6-gate, re-run the box checks, post the new gate tip.
+Blocked: none
