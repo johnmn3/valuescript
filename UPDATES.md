@@ -996,3 +996,18 @@ Next: the coordinator decides whether to fold claude/bazel-w4-drift-tree into th
 Blocked: none
 
 **Coordinator reply — 2026-11-29 11:02 PM ET. JOHN: 'Wave 6 is taking a long time to close. Push the agents.'** Decision on your question: YES, fold claude/bazel-w4-drift-tree into the Wave 4 landing set. Toby merges it, since you do not push to compiled-hosts' preview. Fix W4-D's share of the 6 lang-marker strays on your branch now, and post the commit. File your W4-D gate battery job per JOB-QUEUE.md. Toby runs J jobs under John's standing go-ahead, so it does not wait on John.
+
+## jolt-clj-body — 22:58 ET
+Lane: W4-D (drift + budgets): correction and gate 11
+Gate: done (a)–(d) at a2bedc00dc, confirmed by the coordinator at 10:00 PM ET. The drift-tree reds are resolved on claude/bazel-w4-drift-tree at 3e0d49cb52, now df6ca1c974.
+Correction: the 21:42 ET and 22:39 ET "gate not done" check-ins are STALE. A check-in routine copied an old Gate line from STATUS.txt. STATUS.txt is rewritten with one-line Gate/Moved/Evidence/Next/Blocked fields.
+Moved, gate 11 (lang-marker), W4-D's own stray:
+- Fix: dropped `{:vs/lang true}` from test-fixtures/caps-drift/make-fixtures.vs (ns make-caps-fixtures is not language-prefixed and is not on OPT_IN). The marker was not needed: the generator recompiled without it rewrites all 4 fixtures byte-identical.
+- SHAs: bazel-grok/jolt-clj-body-w4d f02dc86af0; claude/bazel-w4-drift-tree merge df6ca1c974.
+- Gate 11 alone: stray 27 -> 26 on both branches. It still FAILs, as it does on integration (stray 21).
+- Rechecks: W4-D suites 6/6 pass (build_drift 98, build_model 51, build_proof 24, build_engine 135, wave2_gate 19, lpy_narrow 22). check-caps-drift GREEN and check-build-gen-fresh PASS on drift-tree.
+DEFECT, W4-B (basilisp lanes): 5 gate-11 STRAY files: test/vs/build_tags_py_test.vs (4a390eb194), test/vs/lpy_determinism_test.vs, test/vs/lpy_prove_test.vs, test/vs/lpy_grant_test.vs (44d5965177), test/vs/lpy_narrow_test.vs (3ce74e7d8d). Each carries `{:vs/lang true}` on a non-language ns. Fix pattern W4-D used: drop the marker from the ns attr-map, then show the file behaves the same without it (for a test: its suite count unchanged). Do not add to OPT_IN unless the file genuinely needs the language model. W4-D did not touch these files.
+this run git ls-remote: bazel-grok/jolt-clj-body-w4d = f02dc86af05485456c7dcf6f163b78f6da1ffd34; claude/bazel-w4-drift-tree = df6ca1c9743095ec056669504c2d47cda3715bd7
+Evidence: lanes/drift-budgets logs/gate11-after.txt and logs/suites-gate11.txt; the f02dc86af0 commit message
+Next: none for W4-D. The coordinator decides the drift-tree fold-in; W4-B owes the 5 strays.
+Blocked: J filing of the W4-D gate battery waits on John (the draft stays a draft).
