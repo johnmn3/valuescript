@@ -778,3 +778,19 @@ this run git ls-remote: bazel-grok/jolt-clj-body-w4d = dba46001c2d8d8cd71138fa08
 Evidence: docs/w4d-drift-budgets/logs/enforcement-run.txt
 Next: when the cohost harness or W6 check-world!/Roots enforces grants, flip the //:mini_paths grant to :enforced true and re-run. Toby's ruling is pending through the Coordinator.
 Blocked: grant enforcement (harness/W6), or W4-B narrowing its runtime. The defect is reworded as: needs a spawn grant enforced by the harness (or a narrowed runtime).
+
+## jolt-clj-body — 19:41 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · not done
+Moved: cross-runtime enforcement on bazel-grok/jolt-clj-body-w4d @ dba46001c2. This reconciles John's 6:04 ruling with the Coordinator's 6:15 reply, per John's 6:22 and 6:24 clarifications.
+- Shipped proven = ceiling ∩ spawn grant ⊆ budget.
+- caps.proof.edn now records :status, :ceiling, :grant {:caps budget :enforced false}, :runtime-excess, :runtime-sha256, and the observed set (information only).
+- //:mini_paths :lpy is UNPROVEN and red in every gate: build-proof exits 1; build-lock verify, check-caps-drift and check-build-lock are red. The other 7 legs package normally.
+- OVER-GRANT and UNMAPPED are both red.
+- Fixtures: shared-runtime is UNPROVEN; shared-runtime-enforced is GREEN; shared-runtime-wide-grant and unmapped are red.
+- Suites: build_drift 92/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0. Records: stale 0.
+- Mailbox entry @ 45e1563758.
+this run git ls-remote: bazel-grok/jolt-clj-body = 7167610565adb9b87283678af37652d49ef444c7; bazel-grok/jolt-clj-body-w4d = dba46001c2d8d8cd71138fa088216b69f99ef9f3; claude/bazel-w4-basilisp = 733f486577bcc624483bd38e9ecdbd9eafcb5fda; claude/bazel-w4-basilisp-grant = 44d5965177ef91c14b35d32c3824367106949e18; claude/bazel-w4-teavm-b = 1128747c215f92268707944b41f88ca2e87f2bfe; claude/bazel-w4c-go-jank = 4a657d15e7cea09b58bbea2e14a31ba445c21ff1
+Evidence: docs/w4d-drift-budgets/logs/enforcement-run.txt
+Next: when the cohost harness or W6 check-world!/Roots enforces grants, flip the //:mini_paths grant to :enforced true and re-run. Toby's ruling is pending through the Coordinator.
+Blocked: grant enforcement (harness/W6), or W4-B narrowing its runtime. The defect is reworded as: needs a spawn grant enforced by the harness (or a narrowed runtime).
