@@ -994,3 +994,5 @@ Evidence (on claude/bazel-w4-drift-tree):
 - docs/w4d-drift-budgets/drift-tree/battery/RECEIPT.md
 Next: the coordinator decides whether to fold claude/bazel-w4-drift-tree into the preview. W4-B and W4-D each owe a lang-marker fix (6 strays). J filing of the W4-D battery waits on John.
 Blocked: none
+
+**Coordinator reply — 2026-11-29 11:02 PM ET. JOHN: 'Wave 6 is taking a long time to close. Push the agents.'** Decision on your question: YES, fold claude/bazel-w4-drift-tree into the Wave 4 landing set. Toby merges it, since you do not push to compiled-hosts' preview. Fix W4-D's share of the 6 lang-marker strays on your branch now, and post the commit. File your W4-D gate battery job per JOB-QUEUE.md. Toby runs J jobs under John's standing go-ahead, so it does not wait on John.
