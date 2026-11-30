@@ -4,6 +4,9 @@
      bin/vs run toolchain/w6-gate.vs w6c            W6-C: in-guest route under grant; the grant-refusal fixture's §3.6
                                                     explanation VERBATIM with the host fallback; the instance-start world
                                                     check; the startup check-world! catching a host/program mismatch
+     bin/vs run toolchain/w6-gate.vs w6a <bep.json> W6-A live: a host-Bazel BEP stream of the :lpy leg
+                                                    (basilisp_library //:mini_paths, examples/lpy-mini) through engine B's
+                                                    dispatch: notifications, install of the .lpy.leg, dependent reload-pending
      bin/vs run toolchain/w6-gate.vs w6b <bep.json> W6-B: a host-Bazel BEP stream (--build_event_json_file of a
                                                     TeaVM build of //:mini_java_teavm) through engine B's dispatch: the
                                                     session notifications, the install through W6-A's reload installer,
@@ -64,34 +67,40 @@
     (println (str "W6-C GATE " (if ok "PASS" "FAIL")))
     ok))
 
-(defn w6b [bep-path]
+(defn- host-leg
+  "one unit built by host Bazel (BEP text), dispatched through engine B into W6-A's reload installer; its dependent
+   :app left reload-pending under the default policy (:wait-crossing, DP-3)"
+  [gate bep-path unit label rule suffix]
   (let [text (slurp bep-path)
-        g (-> (eng/empty-graph) (eng/add-unit :teavm :ns) (eng/add-unit :app :ns) (eng/add-dep :app :teavm)
-              (assoc-in [:units :teavm :label] "//:mini_java_teavm") (assoc-in [:units :app :label] "//mini:app")
-              (eng/set-action :teavm {:rule :vs.build/teavm :tool {:id "teavm" :digest "w6-gate"} :cmd ["bazel"] :env {} :grant nil})
+        g (-> (eng/empty-graph) (eng/add-unit unit :ns) (eng/add-unit :app :ns) (eng/add-dep :app unit)
+              (assoc-in [:units unit :label] label) (assoc-in [:units :app :label] "//mini:app")
+              (eng/set-action unit {:rule rule :tool {:id (name unit) :digest "w6-gate"} :cmd ["bazel"] :env {} :grant nil})
               (eng/set-action :app {:rule :vs.build/vs-leg :tool {:id "vs" :digest "w6-gate"} :cmd ["vs"] :env {} :grant nil})
-              (eng/set-digest :teavm "t0") (eng/set-digest :app "a0"))
-        {g1 :graph pl :plan} (eng/edit g #{:teavm} {} {:teavm "t1"})
+              (eng/set-digest unit "u0") (eng/set-digest :app "a0"))
+        {g1 :graph pl :plan} (eng/edit g #{unit} {} {unit "u1"})
         ch (d/atom-channel)
         inst (d/reload-installer g1)
-        pl1 {:units [:teavm] :actions (filterv (fn [e] (= :teavm (:unit e))) (:actions pl))}
+        pl1 {:units [unit] :actions (filterv (fn [e] (= unit (:unit e))) (:actions pl))}
         r (try {:g (eng/run-plan g1 pl1 (d/engine-routes {:bep-for (fn [e] text) :session ch :installer inst}) 0)}
                (catch :default e {:err (ex-message e) :data (ex-data e)}))
-        notes (d/channel-notes ch)
-        kinds (mapv :kind notes)
+        kinds (mapv :kind (d/channel-notes ch))
         ins (first (d/reload-installed inst))
         row (last (:log (:g r)))
-        a (line "W6-B" "dispatched-via-host" (and (nil? (:err r)) (= 3 (:tier row)) (= :built (:outcome row)))
+        a (line gate "dispatched-via-host" (and (nil? (:err r)) (= 3 (:tier row)) (= :built (:outcome row)) (= label (:label row)))
                 (if (:err r) (str "error " (:err r)) (str "log " (pr-str (select-keys row [:label :tier :outcome])))))
-        b (line "W6-B" "bep-notifications" (some (fn [k] (or (= k :building) (= k :cached))) kinds) (pr-str kinds))
-        c (line "W6-B" "installed" (some (fn [p] (str/ends-with? (str p) "classes.wasm")) (:outputs ins)) (pr-str (:outputs ins)))
-        e (line "W6-B" "dependent-reload-pending" (= [:app] (:reload ins)) (str "reload " (pr-str (:reload ins)) " policy " bi/default-policy))
+        b (line gate "bep-notifications" (some (fn [k] (or (= k :building) (= k :cached))) kinds) (pr-str kinds))
+        c (line gate "installed" (some (fn [p] (str/ends-with? (str p) suffix)) (:outputs ins)) (pr-str (:outputs ins)))
+        e (line gate "dependent-reload-pending" (= [:app] (:reload ins)) (str "reload " (pr-str (:reload ins)) " policy " bi/default-policy))
         ok (and a b c e)]
-    (println (str "W6-B GATE " (if ok "PASS" "FAIL")))
+    (println (str gate " GATE " (if ok "PASS" "FAIL")))
     ok))
+
+(defn w6b [bep-path] (host-leg "W6-B" bep-path :teavm "//:mini_java_teavm" :vs.build/teavm "classes.wasm"))
+(defn w6a [bep-path] (host-leg "W6-A" bep-path :lpy "//:mini_paths" :vs.build/lpy ".lpy.leg"))
 
 (let [[mode p] (vec *command-line-args*)
       ok (cond (= mode "w6c") (w6c)
+               (and (= mode "w6a") p) (w6a p)
                (and (= mode "w6b") p) (w6b p)
-               :else (do (println "usage: w6-gate.vs w6c | w6b <bep.json>") (System/exit 2)))]
+               :else (do (println "usage: w6-gate.vs w6c | w6a <bep.json> | w6b <bep.json>") (System/exit 2)))]
   (when-not ok (System/exit 1)))

@@ -107,7 +107,7 @@
           action
           (let [success (get action "success")
                 strategy (or (get action "strategy") "")
-                label (action-label action)
+                label (or (action-label action) (get-in (ev-get ev :id) ["actionCompleted" "label"]))
                 mnemonic (get action "type")
                 log (let [own (action-log action progress)]
                       (if (pos? (count own)) own plog))
@@ -207,8 +207,11 @@
                       (let [ev (:event n)
                             action (action-of ev)
                             id (when ev (ev-get ev :id))]
-                        (or (and action (get action "primaryOutput"))
-                            (get-in id ["actionCompleted" "primaryOutput"]))))
+                        ;; Bazel's BEP: the id's actionCompleted.primaryOutput is the exec-root path STRING; the payload's
+                        ;; action.primaryOutput is a File {"name" "uri"} (build_event_stream.proto ActionExecuted field 6)
+                        (or (get-in id ["actionCompleted" "primaryOutput"])
+                            (let [po (and action (get action "primaryOutput"))]
+                              (if (map? po) (or (get po "name") (get po "uri")) po)))))
                     (filter (fn [n]
                               (or (= :building (:kind n))
                                   (= :cached (:kind n))))
