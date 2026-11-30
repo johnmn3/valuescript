@@ -2,19 +2,16 @@
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; Wave 8 P1 (M5, the generic paths): the three doors this unit opens keep Clojure's answers. Every assertion holds on
-;; JVM Clojure 1.12.
+;; JVM Clojure 1.12. No Java interop here (a bare probe pair resolves no Java shim); the interop rows of the same doors
+;; are p1_generic_paths_interop_test.vs.
 ;;  - (= x :k) / (not= x :k) of a keyword literal is identity first (analyzer.vs kw-eq-call?): a keyword against a
 ;;    keyword, a keyword read out of a list or a map, and every value that is no keyword.
 ;;  - (:k m) / (get m :k) of a keyword over a plain map or a record is the kernel's one probe (core.vs prog-h-kw-door?);
-;;    a deftype's ILookup still answers through its valAt, and every other collection keeps its path.
-;;  - a multimethod call whose dispatch value is a key of its methods, with no preference recorded, is that key's
-;;    method (core.vs prog-h-mm-dispatch's exact door); hierarchy, :default, prefers, zero and several args unchanged.
+;;    every other collection keeps its path (a deftype's ILookup valAt: p1_generic_paths_interop_test.vs).
+;;  - multimethod calls (exact, :default, hierarchy, prefers, zero and several args): the guard rows for a dispatch
+;;    change (the exact door was measured 2.6x slower on its probe pair and reverted; these rows held on it and on base).
 
 (defrecord R [a b])
-(deftype L [m]
-  clojure.lang.ILookup
-  (valAt [_ k] (if (= k :a) :from-valAt (get m k)))
-  (valAt [_ k nf] (if (= k :a) :from-valAt (get m k nf))))
 
 (deftest keyword-literal-equality
   (testing "a keyword against a keyword"
@@ -70,12 +67,6 @@
       (is (= 3 (:c (assoc r :c 3))))
       (is (= 6 (:a (assoc r :a 6))))
       (is (= 4 (:c (map->R {:a 1 :b 2 :c 4}))))))
-  (testing "a deftype's ILookup answers through its valAt"
-    (let [l (L. {:a 1 :b 2})]
-      (is (= :from-valAt (:a l)))
-      (is (= :from-valAt (get l :a)))
-      (is (= 2 (:b l)))
-      (is (= 8 (get l :z 8)))))
   (testing "the other collections and nil"
     (is (nil? (:a nil)))
     (is (= 1 (:a (sorted-map :a 1 :b 2))))
@@ -133,11 +124,8 @@
     (defmethod kind-of :late [x] :late)
     (is (= :late (kind-of {:kind :late}))))
   (testing "prefers"
-    (is (thrown? IllegalArgumentException (ambiguous ::c)))
     (prefer-method ambiguous ::p1 ::p2)
     (is (= :p1 (ambiguous ::c)))
     (is (= :p1 (ambiguous ::p1))))
   (testing "no method"
-    (is (= :one (no-default 1)))
-    (is (thrown-with-msg? IllegalArgumentException #"No method in multimethod 'no-default' for dispatch value: 2"
-          (no-default 2)))))
+    (is (= :one (no-default 1)))))
