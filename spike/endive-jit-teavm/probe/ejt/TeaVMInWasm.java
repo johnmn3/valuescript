@@ -35,6 +35,16 @@ import org.teavm.vm.TeaVMOptimizationLevel;
  */
 public final class TeaVMInWasm {
     static boolean progress;
+    // Track B memory baseline: high-water of the managed heap (on a TeaVM C image Runtime.totalMemory() is the GC heap
+    // size, GC.availableBytes()), sampled at every phase and progress tick of the compile
+    static long heapPeak;
+
+    static void sampleHeap() {
+        long total = Runtime.getRuntime().totalMemory();
+        if (total > heapPeak) {
+            heapPeak = total;
+        }
+    }
 
     private TeaVMInWasm() {
     }
@@ -53,7 +63,9 @@ public final class TeaVMInWasm {
             int problems = compileReporting(root, mainClass, out);
             long ms = (System.nanoTime() - t0) / 1_000_000;
             File wasm = new File(out, "fib.wasm");
-            say("TeaVMInWasm rep=" + rep + " ms=" + ms + " problems=" + problems + " out=" + wasm.length() + "B");
+            sampleHeap();
+            say("TeaVMInWasm rep=" + rep + " ms=" + ms + " problems=" + problems + " out=" + wasm.length() + "B"
+                    + " heapPeak=" + heapPeak + "B");
         }
     }
 
@@ -117,16 +129,20 @@ public final class TeaVMInWasm {
             vm.setProgramCache(EmptyProgramCache.INSTANCE);
             vm.setCacheStatus(AlwaysStaleCacheStatus.INSTANCE);
             vm.setOptimizationLevel(TeaVMOptimizationLevel.ADVANCED);
-            if (progress) {
+            {
                 vm.setProgressListener(new org.teavm.vm.TeaVMProgressListener() {
                     @Override
                     public org.teavm.vm.TeaVMProgressFeedback phaseStarted(org.teavm.vm.TeaVMPhase phase, int count) {
-                        say("TeaVMInWasm phase " + phase + " count=" + count);
+                        sampleHeap();
+                        if (progress) {
+                            say("TeaVMInWasm phase " + phase + " count=" + count);
+                        }
                         return org.teavm.vm.TeaVMProgressFeedback.CONTINUE;
                     }
 
                     @Override
                     public org.teavm.vm.TeaVMProgressFeedback progressReached(int progress) {
+                        sampleHeap();
                         return org.teavm.vm.TeaVMProgressFeedback.CONTINUE;
                     }
                 });
