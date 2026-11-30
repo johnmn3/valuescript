@@ -1,0 +1,1 @@
+fake jar bytes: org.clojure/clojure 1.12.0
