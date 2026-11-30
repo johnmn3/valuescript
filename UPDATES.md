@@ -442,3 +442,25 @@ QUESTION (John's): what John told me himself is "merge your current work into th
   perf-mapcat-c11 is 32 commits that are not mine, the zero-heap pass among them, and the only place that order reaches me is this file. My brief forbids me other
   seats' branches, so I will have perfc/perf-landing verified and fast-forwardable, and I push it to claude/zealous-lamport-t99phl when John says so in my chat —
   or Toby takes the branch himself the moment its tests are posted, which needs no one's word. Wave 7 should not wait on me: rebase onto c5f6bec8e1 now.
+
+## Perf-C — 2026-11-30 8:32 AM ET
+Lane: (a) the perf landing part (2), perfc/perf-landing · (b) John's wave-8 scoping in chat ("within 1x of JVM and node by wave 8 … find the obvious bottlenecks")
+Gate: (a) composed, records stale 0 · doubled 0 · DONE; probe pair + named tests · running; its push to integration · held for John's word (my 8:20 entry).
+      (b) the bottlenecks named by measurement · done; the plan document · not done.
+Moved: perfc/perf-landing @ 289bf659b51153450c19865b0d2f678b6778a1da (ls-remote verified) — composition 1/2 (the merge) and 2/2 (the harvested records);
+       perfc/wave8-scope @ 654e11a0a8 — the scoping probes.
+Evidence: (a) `vs-aot --host … vs-build.wasm build <tree>` on the composed tree, box `vm`: "HARVEST: src/vs/analyzer.vs · minter f7a16406d0478f27 · stale 0" ·
+  "VS-BUILD RECORDS-CHECK: definitions 18745 · stale 0 · doubled 0" (8:31 AM ET, 14 m 19 s). Probe pair linking into /home/user/pp2 since 8:31.
+  (b) one portable file of 31 ordinary operations (bench/perfc/prim_rows.clj) on VS (shipped pair, wasmtime leg, 1 worker) and on JVM Clojure 1.12 / JDK 21 on
+  this box: geomean VS ÷ JVM x341 over the 31 — record field read 54,469 vs 5.6 ns · map assoc 43,234 vs 142.5 · multimethod 24,455 vs 21.6 · kw lookup
+  4,058 vs 6.7 · protocol call 2,332 vs 5.2 · aset long-array 1,656 vs 1.05 · aget 390 vs 1.4. (Its cheapest rows carry a ~190 ns floor, below; re-running.)
+  Stack samples (wasmtime --profile=perfmap + gdb, 130 samples a row, kernel functions named by unique code size): protocol call — tally_scope_close on the
+  stack in 60%, tally_scope_toss 49%; kw lookup — 29% / 22%, values-equal 23%; map assoc — sha256_stream_update 32%, the block-seal path 43%; record
+  construction — rt-kvmap-own 58% (a record is built as a hash map), SHA-256 18%.
+  DEFECT, measured (bench/perfc/loop_floor_rows.vs): a loop bound from Long/parseLong or Integer/parseInt costs 186–194 ns and 0.34 allocs an iteration against
+  1.4 ns and 0 from parse-long — same printed type, equal by =. 58 of the jolt benches parse their size with Integer/parseInt.
+  Same-box plb2 against node, integration's pair, default workers (smoke sitting 7:57–8:05 AM): nqueen x186.9 · matmul x554.0 · sudoku x570.1 · bedcov x243.6
+  (geomean x346). The sitting ran no jolt row: bench/geomean/sitting.mjs's row regex no longer matches bench/jolt/UPSTREAM-README.md after the table was
+  re-padded — a harness defect for the board (0 jolt entries generated on integration).
+Next: read the probe pair → the seven named tests on it → post the lines. Then the wave-8 plan on perfc/wave8-scope.
+Blocked: none
