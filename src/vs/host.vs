@@ -16,7 +16,9 @@
    THE ANNOUNCEMENT. A host sets WASI env VS_HOST=<name> and VS_HOST_OPS=<family,family…> (net, http, fetch, kv, sql,
    timer, opfs, idb, worker, prove, random). With no host (the stock `wasmtime` CLI, `vs test`) nothing is served and every request fails loudly:
    `no host serves op family :fetch`. op! is the raw writer — it checks nothing — so a host's own tests and a program
-   that fires and forgets can write a frame anywhere.
+   that fires and forgets can write a frame anywhere. CONVERGENCE (Bazel IMPL-PLAN §2.3, capability plan §8.2): the
+   VS_HOST_OPS value is grant-derived at launch (launch-env, announce), and a program checks its required-families
+   manifest once at startup (check-world!, startup!) — require-family! stays the per-op backstop.
 
    THE FAMILIES. net (listen, accept, connect, read, write, close; bytes cross as base64 text or as UTF-8 text), http
    (the next request a host took; respond), fetch, kv (get, put, delete, list), sql (exec), timer (wait, count), opfs (write, read,
@@ -26,7 +28,9 @@
    compile-noir, execute, prove, verify, vk, chonk — L18-ops); random (bytes of the host's CSPRNG); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
    decides nothing: each op is one platform call, each answer its result; what a request MEANS is the program's —
    including the order of a listing and the page a limit cuts (vs.cf.kv)." {:vs/lang true}
-  (:require [vs.cljs.json :as json]))
+  (:require [vs.cljs.json :as json]
+            [vs.cap :as cap]
+            [vs.host.roots :as roots]))
 
 ;; ── the announcement ─────────────────────────────────────────────────────────────────────────────────────────────
 (defn host-name
@@ -78,6 +82,33 @@
            "not-served"
            {:family family :host (host-name)}))
   nil)
+
+;; ── convergence (Bazel IMPL-PLAN §2.3; capability plan §6.2, §8.2) ────────────────────────────────────────────────
+;; The announcement keeps its wire format (VS_HOST_OPS=<family,family…>) but its VALUE is derived from the grant at
+;; launch (grant-ops / launch-env), and a program checks its required families once at startup (check-world!) instead
+;; of discovering a missing family per op. require-family! above stays the backstop.
+
+(defn grant-ops
+  "the vs.host families a Roots record r serves, as VS_HOST_OPS names, sorted: a family is served iff every capability
+   vs.host.roots/family-aliases names for it is granted (vs.host.roots/granted-caps)"
+  [r]
+  (let [have (roots/granted-caps r)]
+    (vec (sort (map name (filter (fn [fam] (every? (fn [c] (contains? have c)) (get roots/family-aliases fam)))
+                                 (keys roots/family-aliases)))))))
+
+(defn announce
+  "the VS_HOST_OPS value a host launched under Roots r announces: grant-ops joined by commas (the wire format)"
+  [r]
+  (clojure.string/join "," (grant-ops r)))
+
+(defn launch-env
+  "the env a launcher hands a program it starts under grant (the §6.1 grant EDN), carrier :wasi or :frame: VS_HOST_OPS
+   grant-derived; VS_HOST as given (nil: absent)"
+  ([grant] (launch-env grant :wasi nil))
+  ([grant carrier host]
+   (let [r (roots/roots-from-grant (or grant {}) carrier)]
+     (cond-> {"VS_HOST_OPS" (announce r)}
+       (some? host) (assoc "VS_HOST" host)))))
 
 ;; Host-op families that satisfy a required vs.host family (VS_HOST_OPS).
 ;; :fs is served as :opfs on some frame hosts.
@@ -157,6 +188,40 @@
          have (check required roots served-ops)]
      (check-served! required served-ops)
      have)))
+
+(defn check-announced!
+  "the startup check with NO grant (no Roots: the host's own world), capability plan §8.2: the program's
+   required-families manifest (vs.host family keywords such as :fs :fetch :timer) against the announcement served-ops
+   (VS_HOST_OPS). Every required family must be announced; a mismatch throws ONE precise error, e.g.
+   `program requires :fetch (wasi:http/types) — host serves #{:timer :random}` (:code \"missing-family\"). Returns
+   served-ops. With a grant, check-world! (required grant served-ops) is the check — this helper is not a second
+   check-world! arity."
+  ([required] (check-announced! required (served)))
+  ([required served-ops]
+   (let [req (set required)
+         fams (filter keyword? req)
+         missing (sort (map name (remove (fn [f] (contains? served-ops f)) fams)))]
+     (if (empty? missing)
+       served-ops
+       (let [f (keyword (first missing))
+             c (first (get roots/family-aliases f))]
+         (throw (ex-info (str "program requires " f (if c (str " (" c ")") "") " — host serves " (pr-str served-ops))
+                         {:code "missing-family" :family f :capability c :required req :served-ops served-ops
+                          :host (host-name)})))))))
+
+(defn startup!
+  "instance start for a program under grant (nil: the host's own): when a grant is given, its Roots are built and bound
+   as vs.cap/*roots* (host layer, capability plan §6.3). Then ONE check of the manifest: with Roots (the grant's, or the
+   bound vs.cap/*roots*) check-world! (required grant served-ops) against them and the announcement; with none,
+   check-announced! against the announcement. Returns {:roots r-or-nil :served set :granted set}"
+  ([manifest] (startup! manifest nil :wasi))
+  ([manifest grant carrier]
+   (let [r (when (some? grant) (roots/roots-from-grant grant carrier))
+         _ (when r (roots/bind-roots! r))
+         sv (served)
+         rr (or r cap/*roots*)
+         g (if (some? rr) (check-world! manifest rr sv) (check-announced! manifest sv))]
+     {:roots r :served sv :granted g})))
 
 ;; ── the frames ───────────────────────────────────────────────────────────────────────────────────────────────────
 (def -needs-escape #"[\x00-\x1f\"\\]")

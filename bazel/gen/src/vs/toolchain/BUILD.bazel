@@ -429,6 +429,30 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.link-latency-run",
+    ns = "vs.toolchain.link-latency-run",
+    srcs = ["//:src/vs/toolchain/link_latency_run.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.build-engine",
+        "//bazel/gen/src/vs:vs.build-install",
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.link-latency",
+        ":vs.toolchain.repl-build",
+        ":vs.toolchain.session",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.lpy-grant",
     ns = "vs.toolchain.lpy-grant",
     srcs = ["//:src/vs/toolchain/lpy_grant.vs"],
@@ -736,6 +760,29 @@ vs_library(
     ns = "vs.toolchain.validate",
     srcs = ["//:src/vs/toolchain/validate.vs"],
     deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.w6-lpy-rehearsal",
+    ns = "vs.toolchain.w6-lpy-rehearsal",
+    srcs = ["//:src/vs/toolchain/w6_lpy_rehearsal.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.build-engine",
+        "//bazel/gen/src/vs:vs.build-install",
+        ":vs.toolchain.build-proof",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.link-latency",
+        ":vs.toolchain.sha256",
+    ],
     sisters = [
         "cloudflare",
         "eve-mmap",

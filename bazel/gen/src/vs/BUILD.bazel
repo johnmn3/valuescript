@@ -114,6 +114,28 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.build-dispatch",
+    ns = "vs.build-dispatch",
+    srcs = ["//:src/vs/build_dispatch.vs"],
+    deps = [
+        "//bazel/gen/src/vs/cljs:vs.cljs.json",
+        "//bazel/gen/src/vs/host:vs.host.roots",
+        ":vs.build-install",
+        ":vs.cap",
+        ":vs.host",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.build-engine",
     ns = "vs.build-engine",
     srcs = ["//:src/vs/build_engine.vs"],
@@ -122,6 +144,22 @@ vs_library(
         "//bazel/gen/src/vs/toolchain:vs.toolchain.build-keys",
         "//bazel/gen/src/vs/toolchain:vs.toolchain.build-model",
     ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.build-install",
+    ns = "vs.build-install",
+    srcs = ["//:src/vs/build_install.vs"],
+    deps = [":vs.build-engine"],
     sisters = [
         "cloudflare",
         "eve-mmap",
@@ -524,7 +562,11 @@ vs_library(
     name = "vs.host",
     ns = "vs.host",
     srcs = ["//:src/vs/host.vs"],
-    deps = ["//bazel/gen/src/vs/cljs:vs.cljs.json"],
+    deps = [
+        "//bazel/gen/src/vs/cljs:vs.cljs.json",
+        "//bazel/gen/src/vs/host:vs.host.roots",
+        ":vs.cap",
+    ],
     sisters = [
         "cloudflare",
         "eve-mmap",

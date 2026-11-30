@@ -1,0 +1,5 @@
+W6-B dispatched-via-host PASS · log {:label "//:mini_java_teavm", :tier 3, :outcome :built}
+W6-B bep-notifications PASS · [:building]
+W6-B installed PASS · ["bazel-out/wasm-fastbuild/bin/mini_java_teavm.teavm/classes.wasm"]
+W6-B dependent-reload-pending PASS · reload [:app] policy :wait-crossing
+W6-B GATE PASS

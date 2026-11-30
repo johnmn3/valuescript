@@ -2,6 +2,25 @@
 load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
 
 vs_library(
+    name = "vs.host.dispatch",
+    ns = "vs.host.dispatch",
+    srcs = ["//:src/vs/host/dispatch.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.cap",
+        "//bazel/gen/src/vs:vs.host",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.host.err",
     ns = "vs.host.err",
     srcs = ["//:src/vs/host/err.vs"],

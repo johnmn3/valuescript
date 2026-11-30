@@ -113,3 +113,25 @@
   (is (= (str "LL-STAT x n 2 total min 1.0 med 1.0 p95 2.0 max 2.0 mean 1.5 · answered min 0.5 med 0.5 p95 1.5 max 1.5"
               " · compile med 0.3 p95 0.4 · load med 0.1 p95 0.2 ms")
          (ll/stat-line "x" [{:us 1000 :ur 500 :dus 300 :qus 100} {:us 2000 :ur 1500 :dus 400 :qus 200}]))))
+
+(deftest johns-bar
+  (testing "the bar John accepted (2026-11-29 5:32 PM ET) is the gate's default"
+    (is (= 250 (:p95-ms ll/bar)))
+    (is (= 1000 (:max-ms ll/bar))))
+  (let [{p :p95-ms m :max-ms} ll/bar
+        ;; 80 edits: 79 at 100 ms, the p95 rank (76th) and above set by hand
+        at (fn [p95-us max-us] (vec (concat (repeat 75 (edit 100000 true)) (repeat 4 (edit p95-us true)) [(edit max-us true)])))]
+    (testing "p95 exactly 250 ms passes; 250.1 ms fails"
+      (is (= 250000 (:p95 (ll/verdict (at 250000 260000) 80 p m))))
+      (is (true? (:green (ll/verdict (at 250000 260000) 80 p m))))
+      (is (= 250100 (:p95 (ll/verdict (at 250100 260000) 80 p m))))
+      (is (false? (:green (ll/verdict (at 250100 260000) 80 p m)))))
+    (testing "every edit under 1000 ms: 999.999 ms passes, exactly 1000 ms fails"
+      (is (true? (:green (ll/verdict (at 200000 999999) 80 p m))))
+      (is (false? (:green (ll/verdict (at 200000 1000000) 80 p m))))
+      (is (false? (:green (ll/verdict (at 200000 1000100) 80 p m)))))
+    (testing "the named gate's last line"
+      (is (= "check-link-latency: PASS · bar p95 <= 250 ms, every edit < 1000 ms · 80/80 right · 0 bad rows · p95 250.0 · max 260.0"
+             (ll/check-line (ll/verdict (at 250000 260000) 80 p m) p m)))
+      (is (= "check-link-latency: FAIL · bar p95 <= 250 ms, every edit < 1000 ms · 80/80 right · 0 bad rows · p95 250.1 · max 260.0"
+             (ll/check-line (ll/verdict (at 250100 260000) 80 p m) p m))))))

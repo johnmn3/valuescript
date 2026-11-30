@@ -1,0 +1,5 @@
+{"id":{"started":{}},"started":{"uuid":"bep-cache-miss-1","command":"build","startTimeMillis":"1730000000000"}}
+{"id":{"progress":{"opaqueCount":1}},"progress":{"stdout":"INFO: Analyzed target //:mini_java_teavm (3 packages loaded).\n"}}
+{"id":{"actionCompleted":{"primaryOutput":"bazel-out/wasm-fastbuild/bin/mini_java_teavm.teavm/classes.wasm","label":"//:mini_java_teavm"}},"action":{"label":"//:mini_java_teavm","type":"TeavmCompile","success":true,"exitCode":0,"strategy":"local","commandLine":["teavm","compile"]}}
+{"id":{"targetCompleted":{"label":"//:mini_java_teavm"}},"completed":{"success":true}}
+{"id":{"buildFinished":{}},"finished":{"overallSuccess":true,"exitCode":{"code":0,"name":"SUCCESS"}}}
