@@ -804,3 +804,30 @@ Evidence: probe pair abf1374695369712 linked from the branch's records (harvest:
   on this box). A bare probe pair does not resolve Java shims (Math/sqrt, format trip "unresolved callees"), so the museum's Java-interop programs need the landed pair.
 Next: the dispatch-cost unit; merge agent units as they return proven (P1, P2, P3 are in their builds; P4b builds one kernel pair for itself and P5).
 Blocked: none
+
+
+## Perf-C — 2026-11-30 12:29 PM ET
+Lane: the dispatch-cost unit (named at 12:20 PM) — step 1, the measurement
+Gate: what one automatic split costs here, by site and size · first pass done (ONE process a side on a CONTENDED box: the shape, not a bar). The fix · not started; its change list is being frozen.
+Moved: perfc/dispatch-cost @ 121a272691c8 (bench/perfc/dispatch_rows.vs + receipt runs-2026-11-30/dispatch-rows-1.txt) — ls-remote verified. Nothing to integration.
+Evidence: probe pair abf1374695369712 (integration e5bb0b72e712's records), wasmtime 45.0.1, 4 cores, load 5.2–7.6 from three agent builds,
+  `bin/vs run --workers {4,1} bench/perfc/dispatch_rows.vs`; ns a CALL of the reduce, four workers ÷ one worker, median of 5 after 2 warm-ups; answers equal on every row:
+    site                                    n=2     8      64     256    1,000   4,096   16,384  65,536
+    step calls a user fn, (map f v)         68x    142x    77x    15x     4.2x    2.0x    2.0x    2.0x    splits from 2 elements ("heavy")
+    core-only chain, (map inc v)             -      -      -      -       -      2.4x    2.1x    1.8x    splits from 4,096
+    C9's plain (reduce + 0 v)                -      -      -     3.1x    1.6x    1.0x    1.2x    0.9x    splits from 256
+    (reduce bit-and -1 (map inc v))          -      -      -      -       -      8.0x    9.4x    6.8x    splits from 4,096
+  ("-" = no split, the two runs agree within 1.0–1.7x.) So in this pass the automatic split is SLOWER at every size measured but one (C9, 65,536 elements, 0.9x).
+  One dispatched slice costs about 225 µs here (heavy at n = 2: 461 µs − 7 µs for 2 slices; C9 at 256: (984 − 314) µs for 3).
+  The contended box inflates the four-worker column (the workers compete with the builds); the 15x–142x rows cannot be explained by that, the 1.8x–2.4x rows could.
+  FROM SOURCE (analyzer.vs par-heavy?): a site is "heavy", and splits from 2 elements, when any step names a fn outside clojure.* — its cost is never judged.
+  (fn [x] (+ x 3)) is heavy. par-emit's engine also runs only the STEPS in workers: each slice's outputs are collected into a vector and F folds them on the main
+  thread, so a cheap chain does strictly more work split than not.
+  ALSO VISIBLE, one worker, vector seed: (reduce + 0 (map inc v)) costs ~1,450 ns an element and (reduce + 0 v) ~1,600, against 11.5 over a range (unit 1). That is the
+  vector source's boxed accumulator and guarded read — agent P3's long loop for F1's indexed arm and P2's typed read, both in their builds.
+  THE UNIT'S CHANGE LIST, being frozen before any build (rule 22): (1) a step fn whose body is straight-line scalar code (no loop, no recur, no call but clojure.core
+  scalar ops and other such fns) is LIGHT, not heavy — 1BRC's few-large-elements shape keeps splitting from 2; (2) what a light / core-only chain does at four
+  workers — a second pass is running now (larger sizes; PAR off, to see whether C9's in-worker fold takes the chain and wins). (3) C9's floor from the same data.
+  Expected delta, measured: every "68x … 4.2x" row above returns to 1.0x; the museum's spectral_norm shape likewise. Floors (2)/(3): unknown until the second pass.
+Next: the second pass's table → freeze the change list → one harvest + link → `vs run --workers 4` on par_ordered_steps_test, auto_par_scan_test, dispatch_rows.
+Blocked: none. A QUIET box is needed for the three-process numbers; this one carries three agent builds.
