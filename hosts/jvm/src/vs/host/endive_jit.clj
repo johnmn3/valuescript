@@ -4,7 +4,7 @@
    (run.endive.compiler.MachineFactoryCompiler), with the JIT's output cached in the build-cas tier-2 layout.
 
      clojure -M:endive-jit <jar> --cache <dir> [--leg <sister>] [--policy cap,cap,…] [--platform <p>] [--input <s>]
-                                 [--receipt <out.edn>]
+                                 [--receipt <out.edn>] [--run-export <name>]
 
    THE JIT CACHE. endive's compiler takes a run.endive.compiler.Cache (get / putIfAbsent of the compiled machine's
    class bytes). This runner's Cache stores those bytes under the §3.7 key — (module digest, runtime+version,
@@ -15,9 +15,11 @@
    normalize-artifact of endive's bytes (see there), so build-twice digests are equal (IMPL-PLAN §7).
 
    THE GRANT. The leg's world is its META-INF/vs/caps.edn :caps set (1brc's manifest, consumed as packed);
-   the grant is world ∩ --policy. Every import's capability (its module name without @version) must be in the
-   grant, else instantiation is refused naming the capability (exit 3) — no host function is bound for an
-   ungranted import.
+   the grant is world ∩ --policy. Every import's Layer-2 capability must be in the grant (wasi_snapshot_preview1
+   names are mapped with the same preview1-caps table as vs.toolchain.build-proof; component modules strip
+   @version), else instantiation is refused naming the capability (exit 3) — no host function is bound for an
+   ungranted import. --run-export <name> calls that export after admission under endive's WasiPreview1
+   (stdout captured); a refused leg never starts.
 
    OUTPUT. A deterministic transcript (module digest, endive key, each import bound, the exports and what each
    nullary export returned) on stdout, and an EDN receipt (--receipt): {:label :leg :key :endive-key
@@ -25,13 +27,14 @@
    Exit 0 · 2 usage · 3 refused (outside grant) · 1 any other failure."
   (:require [clojure.edn :as edn]
             [clojure.string :as str])
-  (:import [java.io File]
+  (:import [java.io ByteArrayOutputStream File]
            [java.nio.charset StandardCharsets]
            [java.nio.file Files Path StandardCopyOption]
            [java.security MessageDigest]
            [java.util.zip ZipFile]
            [run.endive.compiler Cache MachineFactoryCompiler]
-           [run.endive.runtime HostFunction ImportValues Instance WasmFunctionHandle]
+           [run.endive.runtime HostFunction ImportFunction ImportValues Instance WasmFunctionHandle]
+           [run.endive.wasi WasiExitException WasiOptions WasiPreview1]
            [run.endive.wasm Parser]))
 
 (set! *warn-on-reflection* true)
@@ -204,10 +207,84 @@
   [^String module]
   (let [i (.indexOf module "@")] (if (neg? i) module (subs module 0 i))))
 
+(def preview1-caps
+  "wasi_snapshot_preview1 function name -> the set of WASI 0.2 registry names the call lowers to
+   (byte-for-byte the table in vs.toolchain.build-proof/preview1-caps)."
+  {"args_get"            #{"wasi:cli/environment"}
+   "args_sizes_get"      #{"wasi:cli/environment"}
+   "environ_get"         #{"wasi:cli/environment"}
+   "environ_sizes_get"   #{"wasi:cli/environment"}
+   "clock_res_get"       #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}
+   "clock_time_get"      #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}
+   "random_get"          #{"wasi:random/random"}
+   "proc_exit"           #{"wasi:cli/exit"}
+   "poll_oneoff"         #{"wasi:io/poll" "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}
+   "sched_yield"         #{"wasi:io/poll"}
+   "fd_prestat_get"      #{"wasi:filesystem/preopens"}
+   "fd_prestat_dir_name" #{"wasi:filesystem/preopens"}
+   "fd_read"             #{"wasi:io/streams" "wasi:filesystem/types" "wasi:cli/stdin"}
+   "fd_write"            #{"wasi:io/streams" "wasi:filesystem/types" "wasi:cli/stdout" "wasi:cli/stderr"}
+   "fd_close"            #{}
+   "fd_renumber"         #{}
+   "fd_advise"           #{"wasi:filesystem/types"}
+   "fd_allocate"         #{"wasi:filesystem/types"}
+   "fd_datasync"         #{"wasi:filesystem/types"}
+   "fd_fdstat_get"       #{"wasi:filesystem/types"}
+   "fd_fdstat_set_flags" #{"wasi:filesystem/types"}
+   "fd_filestat_get"     #{"wasi:filesystem/types"}
+   "fd_filestat_set_size"  #{"wasi:filesystem/types"}
+   "fd_filestat_set_times" #{"wasi:filesystem/types"}
+   "fd_pread"            #{"wasi:filesystem/types"}
+   "fd_pwrite"           #{"wasi:filesystem/types"}
+   "fd_readdir"          #{"wasi:filesystem/types"}
+   "fd_seek"             #{"wasi:filesystem/types"}
+   "fd_sync"             #{"wasi:filesystem/types"}
+   "fd_tell"             #{"wasi:filesystem/types"}
+   "path_create_directory"   #{"wasi:filesystem/types"}
+   "path_filestat_get"       #{"wasi:filesystem/types"}
+   "path_filestat_set_times" #{"wasi:filesystem/types"}
+   "path_link"           #{"wasi:filesystem/types"}
+   "path_open"           #{"wasi:filesystem/types"}
+   "path_readlink"       #{"wasi:filesystem/types"}
+   "path_remove_directory" #{"wasi:filesystem/types"}
+   "path_rename"         #{"wasi:filesystem/types"}
+   "path_symlink"        #{"wasi:filesystem/types"}
+   "path_unlink_file"    #{"wasi:filesystem/types"}
+   "sock_accept"         #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_recv"           #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_recv_from"      #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_send"           #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_send_to"        #{"wasi:sockets/tcp" "wasi:sockets/udp"}
+   "sock_shutdown"       #{"wasi:sockets/tcp" "wasi:sockets/udp"}})
+
+(defn import-caps
+  "the Layer-2 registry set one import reaches. :unknown if a preview1 name is not on the map."
+  [module name]
+  (if (= module "wasi_snapshot_preview1")
+    (if (contains? preview1-caps name) (get preview1-caps name) :unknown)
+    #{(import-capability module)}))
+
 ;; ── the run ──────────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn- host-fns-stub [module imports calls]
+  (mapv (fn [im]
+          (HostFunction. ^String (:module im) ^String (:name im)
+                         (.getType (.typeSection module) (int (:type-idx im)))
+                         (reify WasmFunctionHandle
+                           (apply [_ _ args] (swap! calls conj [(:module im) (:name im)]) nil))))
+        imports))
+
+(defn- host-fns-wasi [imports ^WasiPreview1 wasi]
+  (let [provided (into {} (map (fn [^ImportFunction hf] [[(.module hf) (.name hf)] hf])
+                               (.toHostFunctions wasi)))]
+    (mapv (fn [im]
+            (or (get provided [(:module im) (:name im)])
+                (throw (ex-info (str "no WASI binding for " (:module im) "/" (:name im)) {}))))
+          imports)))
+
 (defn run-jar
-  "one run of jar's leg on endive through the JIT cache at cache-root. opts {:leg :policy :platform :input}"
+  "one run of jar's leg on endive through the JIT cache at cache-root.
+   opts {:leg :policy :platform :input :run-export}"
   [jar cache-root opts]
   (let [root (open-store! cache-root)
         pf (or (:platform opts) "jvm-21")
@@ -220,16 +297,23 @@
         module (Parser/parse mod-bytes)
         isec (.importSection module)
         imports (mapv (fn [i] (let [imp (.getImport isec (int i))]
-                                {:module (.module imp) :name (.name imp) :cap (import-capability (.module imp))
+                                {:module (.module imp) :name (.name imp)
+                                 :cap (import-capability (.module imp))
+                                 :caps (import-caps (.module imp) (.name imp))
                                  :type-idx (when (instance? run.endive.wasm.types.FunctionImport imp)
                                              (.typeIndex ^run.endive.wasm.types.FunctionImport imp))}))
                       (range (.importCount isec)))
-        gs (set g)
-        over (first (remove gs (map :cap imports)))]
-    (when over
-      (throw (ex-info (str "instantiation refused: " (:label l) " leg " (:leg l) " imports " over
-                           ", grant has " (pr-str g))
-                      {:code :outside-grant :capability over :grant g})))
+        gs (set g)]
+    (doseq [im imports]
+      (when (= :unknown (:caps im))
+        (throw (ex-info (str "instantiation refused: " (:label l) " leg " (:leg l)
+                             " unmapped import " (:module im) "/" (:name im))
+                        {:code :unmapped-import :module (:module im) :name (:name im)}))))
+    (let [over (first (mapcat (fn [im] (sort (remove gs (:caps im)))) imports))]
+      (when over
+        (throw (ex-info (str "instantiation refused: " (:label l) " leg " (:leg l) " imports " over
+                             ", grant has " (pr-str g))
+                        {:code :outside-grant :capability over :grant g}))))
     (let [state (atom {:cache nil :endive-key nil :artifact nil})
           cache (reify Cache
                   (get [_ ekey]
@@ -242,29 +326,46 @@
                       (record! root action nb))))
           factory (-> (MachineFactoryCompiler/builder module) (.withCache cache) (.compile))
           calls (atom [])
-          host-fns (mapv (fn [im]
-                           (HostFunction. ^String (:module im) ^String (:name im)
-                                          (.getType (.typeSection module) (int (:type-idx im)))
-                                          (reify WasmFunctionHandle
-                                            (apply [_ _ args] (swap! calls conj [(:module im) (:name im)]) nil))))
-                         imports)
-          iv (-> (ImportValues/builder) (.withFunctions host-fns) (.build))
-          inst (-> (Instance/builder module) (.withImportValues iv) (.withMachineFactory factory) (.build))
-          esec (.exportSection module)
-          exports (sort (map (fn [i] (.name (.getExport esec (int i)))) (range (.exportCount esec))))
-          out (str "module " md "\n"
-                   "endive-key " (:endive-key @state) "\n"
-                   (apply str (map (fn [im] (str "import " (:module im) " " (:name im) " -> " (:cap im) " granted\n")) imports))
-                   "exports " (if (empty? exports) "none" (str/join " " exports)) "\n"
-                   "machine " (.getName (class (.getMachine inst))) "\n"
-                   "host-calls " (count @calls) "\n"
-                   "input " (pr-str (:input opts)) "\n")
-          ^bytes art (:artifact @state)]
-      {:label (:label l) :leg (:leg l) :key k :endive-key (:endive-key @state) :module-digest md :grant g
-       :cache (:cache @state) :artifact-digest (when art (sha256-bytes art)) :artifact-size (when art (alength art))
-       :machine (.getName (class (.getMachine inst))) :output out :output-digest (sha256-str out)})))
+          stdout (ByteArrayOutputStream.)
+          stderr (ByteArrayOutputStream.)
+          wasi (when (:run-export opts)
+                 (-> (WasiPreview1/builder)
+                     (.withOptions (-> (WasiOptions/builder)
+                                       (.withStdout stdout)
+                                       (.withStderr stderr)
+                                       .build))
+                     .build))
+          host-fns (if wasi (host-fns-wasi imports wasi) (host-fns-stub module imports calls))]
+      (try
+        (let [iv (-> (ImportValues/builder) (.withFunctions host-fns) (.build))
+              inst (-> (Instance/builder module) (.withImportValues iv) (.withMachineFactory factory) (.withStart (nil? (:run-export opts))) (.build))
+              esec (.exportSection module)
+              exports (sort (map (fn [i] (.name (.getExport esec (int i)))) (range (.exportCount esec))))
+              exit (atom 0)
+              stdout-text (atom nil)]
+          (when-let [export-name (:run-export opts)]
+            (try
+              (.apply (.export inst export-name) (long-array 0))
+              (catch WasiExitException e
+                (reset! exit (.exitCode e))))
+            (reset! stdout-text (String. (.toByteArray stdout) StandardCharsets/UTF_8)))
+          (let [out (str "module " md "\n"
+                         "endive-key " (:endive-key @state) "\n"
+                         (apply str (map (fn [im] (str "import " (:module im) " " (:name im) " -> " (:cap im) " granted\n")) imports))
+                         "exports " (if (empty? exports) "none" (str/join " " exports)) "\n"
+                         "machine " (.getName (class (.getMachine inst))) "\n"
+                         "host-calls " (count @calls) "\n"
+                         "input " (pr-str (:input opts)) "\n")
+                ^bytes art (:artifact @state)]
+            (cond-> {:label (:label l) :leg (:leg l) :key k :endive-key (:endive-key @state) :module-digest md :grant g
+                     :cache (:cache @state) :artifact-digest (when art (sha256-bytes art)) :artifact-size (when art (alength art))
+                     :machine (.getName (class (.getMachine inst))) :output out :output-digest (sha256-str out)}
+              (:run-export opts) (assoc :stdout @stdout-text :exit @exit
+                                        :stderr (String. (.toByteArray stderr) StandardCharsets/UTF_8)))))
+        (finally
+          (when wasi (.close ^WasiPreview1 wasi)))))))
 
-(defn- usage [] (binding [*out* *err*] (println "usage: endive-jit <jar> --cache <dir> [--leg s] [--policy a,b] [--platform p] [--input s] [--receipt f]")) (System/exit 2))
+(defn- usage [] (binding [*out* *err*] (println "usage: endive-jit <jar> --cache <dir> [--leg s] [--policy a,b] [--platform p] [--input s] [--receipt f] [--run-export name]")) (System/exit 2))
 
 (defn -main [& args]
   (let [[jar & more] args
@@ -277,14 +378,20 @@
                      (= a "--platform") (recur r (assoc m :platform b))
                      (= a "--input") (recur r (assoc m :input b))
                      (= a "--receipt") (recur r (assoc m :receipt b))
+                     (= a "--run-export") (recur r (assoc m :run-export b))
                      :else (usage)))]
     (when (or (nil? jar) (nil? (:cache opts))) (usage))
     (let [code (try
                  (let [r (run-jar jar (:cache opts) opts)]
-                   (print (:output r)) (flush)
+                   (if (:run-export opts)
+                     (do (print (or (:stdout r) "")) (flush)
+                         (when (and (:exit r) (not (zero? (:exit r))))
+                           (binding [*out* *err*] (println (str "endive-jit: exit " (:exit r))))))
+                     (print (:output r)))
+                   (flush)
                    (when (:receipt opts) (spit (:receipt opts) (str (pr-str (dissoc r :output)) "\n")))
                    (binding [*out* *err*] (println (str "endive-jit: " (name (:cache r)) " " (:key r))))
-                   0)
+                   (if (and (:run-export opts) (:exit r) (not (zero? (:exit r)))) (:exit r) 0))
                  (catch clojure.lang.ExceptionInfo e
                    (binding [*out* *err*] (println (str "endive-jit: " (ex-message e))))
                    (if (= :outside-grant (:code (ex-data e))) 3 1)))]

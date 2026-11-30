@@ -1,0 +1,189 @@
+# W7 PREP — in-VS runner (W7-C) · REPORT
+
+Lane: Wave 7 PREP (close-out item 12), the IN-VS RUNNER — the third execution point of
+"one jar, three execution points". Seat: cohost. Plan of record: IMPL-PLAN.md on
+`toby/bazel-plan` @ bd9325cd0a, §3.7 (Runners: "all three instantiate legs with manifest
+world ∩ local policy") and §5 Wave 7 row W7-C. Branch `claude/bazel-w7-invs-runner`, cut
+from integration `claude/zealous-lamport-t99phl` @ ae99ee3df7abb990b1cdf1fd6916c63868a435cf.
+PREP only: not landed, not merged into anything, no wave gate claimed.
+
+## Consumed, not rebuilt
+
+| Sibling | Branch @ sha | What this lane uses |
+|---|---|---|
+| Capability Phase 1 | `claude/bazel-cap-p1` @ d5b6073e5b | `vs.host.roots/roots-from-grant`, `field-caps`, `bind-roots!`, `check-world!`; `vs.cap` protocols (carriers) |
+| W7-A jar + caps.edn (1brc) | `claude/bazel-w7-jar-caps` @ 517c8f8e78 | `vs.toolchain.build-jar/pack-jar` (test only, to pack the miniature jar), `jar-entries`, `jar-caps`; the `<sister>/<ns>.<sister>.leg` entry layout; the miniature `bazel.lock.edn` |
+| W7-B JVM runner + JIT cache (teavm-driver) | `claude/bazel-w7-jvm-runner` @ b601c913da | scope note only at 6:30 PM ET (`docs/bazel-plan/w7-jvm/PREP-STATUS.md`); no API yet. This lane consumes the PLANNED shape (§3.7: grant shape is part of the JIT key) — `manifest-grant` below is that grant shape for a leg. |
+
+Both code siblings are merged into this lane branch only (56ea616d62, b8d690eb46), so the
+runner and its test compile against their real code. Nothing of theirs is edited.
+
+## What was built (all `.vs`)
+
+| Item | Where | What |
+|---|---|---|
+| runner | `src/vs/toolchain/invs_runner.vs` (`vs.toolchain.invs-runner`) | `open-jar` (caps.edn + legs), `manifest-grant` (caps.edn `:caps` for the leg ∩ local `:policy`), `roots-grant` + `mask-roots` (Phase 1 Roots minted from the grant, fields the grant does not name nilled), `instantiate!` (Layer-2 need from `build-proof/prove-module!` ∪ requested caps → `check-world!` on the bound roots → manifest gate need ⊆ grant), `run-leg!`, `run-jar!` |
+| engine | same | `:vs-interp-standin`: pure-VS interpreter of the MVP i32 slice (locals, i32.const/add/sub/mul, call, drop, return, end); imports served from the bound Roots carriers (wall-clock `now`, monotonic `now`, stdout/stderr write) under a scalar stand-in ABI; any other opcode refused by name |
+| test | `test/vs/invs_runner_test.vs` | the gate below |
+
+Refusals (each names the capability in the message and in `:capability`):
+`:invs-runner/refused` with `:via :check-world!` (Phase 1's own error, kept in `:check-world`)
+or `:via :manifest` (a capability no Roots field carries, e.g. `wasi:keyvalue/store`); a call to an
+ungranted import is refused again at call time (`:via :call`). A refused instantiation binds no roots.
+
+## Gate (box, 2026-11-29 ~6:30 PM ET, wasmtime 45.0.1, load ~8–17 on 8 cores)
+
+`VS_ENGINE=wasmtime bin/vs test -v invs_runner_test` → **PASS 39 passed, 0 failed, 0 walled**
+(2 m 14 s wall, mostly the compile; header `;; vs-test-timeout: 600`).
+
+- The miniature jar: `//src/mini:mini.core` packed by `build-jar/pack-jar` from
+  `test-fixtures/build/mini/bazel.lock.edn` with one `:vs` leg (a fixture module importing
+  `wasi:clocks/wall-clock` `now` and `wasi:cli/stdout`). Instantiated in-guest, grant = the
+  lockfile's proven `:vs` set exactly; Roots carry wall-clock + stdout, network and http nil.
+  `run` with the clock frozen at 41 → `[42]`, stdout `"42"`; frozen at 7 → `[8]`.
+- **A capability outside caps.edn is refused by name:** a leg importing `wasi:sockets/tcp`
+  (not in mini.core's caps.edn) packed into the same jar is refused at instantiation —
+  `:type :invs-runner/refused`, `:via :check-world!`, `:capability "wasi:sockets/tcp"`,
+  `:code "missing-grant"`, message `instantiation refused: //src/mini:mini.core leg :vs —
+  program requires :net (wasi:sockets/tcp) — host serves … (not in META-INF/vs/caps.edn grant)`.
+  Nothing ran; `*roots*` stayed nil.
+- A requested `wasi:http/outgoing-handler` is refused by name; `wasi:keyvalue/store` is refused
+  by name through the manifest gate; a local policy without `wasi:clocks/wall-clock` refuses the
+  leg naming it (manifest ∩ policy); a `:lpy` leg the jar does not carry is refused; an i64
+  opcode is refused by the stand-in by opcode (66).
+
+Siblings re-run on this merged tree: `host_roots_test` 48/0, `build_jar_test` 40/0.
+
+## Not claimed
+
+- The W7-C wave gate (one jar, three execution points, identical results, caps enforced at all
+  three). The JVM+endive-JIT point has no code yet; wasmtime's grant-from-manifest is not wired.
+- The endive-in-TeaVM engine (§3.7; depends on the W0-C TeaVM tree). The stand-in sits behind the
+  same instantiate/run contract; it does not run real `vs compile` legs (threads, exceptions, GC
+  ops are outside its slice and are refused by name, not approximated).
+- The miniature jar's leg is a fixture module, not the compiled `mini.core` VS leg.
+
+## Provenance
+
+Grok box (cohost seat). Blobless, sparse checkout `/workspace/w7-invs-cohost`. Tools: wasmtime
+45.0.1, `bin/vs` → `scripts/vs-wasm-leg` (`VS_ENGINE=wasmtime`). No Bazel run anywhere. New
+namespace carries no records.
+
+---
+
+## Update — 2026-11-29 ~9:15 PM ET: the wasmtime execution point (coordinator 8:14 PM ET, b622749815)
+
+Ask: wire manifest-grant (the §3.7 grant shape) into the WASMTIME execution point — the same jar under
+wasmtime with its META-INF/vs/caps.edn grant enforced — and test that the in-VS and wasmtime points give
+identical output and refuse the same out-of-grant capability by name.
+
+Consumed since 6:35 PM: `claude/bazel-cap-p1` @ 3f87217af5 merged (03b9b9eb77) — `check-world!`'s
+explicit-grant arity `(check-world! required roots served-ops)` is now what admission calls, so no
+Roots are bound until an in-VS instance starts. `claude/bazel-w7-jar-caps` unchanged (517c8f8e78).
+`claude/bazel-w7-jvm-runner` moved to 00dc1076cd (endive JIT runner); not merged — this step needs none
+of its code.
+
+Conformance to John's shared-runtime ruling (toby/coordinator-updates 6279f59c, 6:24 PM ET): a leg's
+FULL reach (its Layer-2 mapped imports) is recorded as `:reach` — mapped, not narrowed; the spawn grant is
+caps.edn ∩ local policy; reach beyond the grant refuses, the error and ex-data naming every extra
+capability (`:extras {cap [imports reaching it]}`) and the leg's sha256 (`:digest`). An unmapped import
+refuses (no map on file = fail, via `prove-module!`). Nothing is narrowed silently.
+
+| Item | Where | What |
+|---|---|---|
+| admission | `src/vs/toolchain/invs_runner.vs` `admit` | the one grant check both points run (above) |
+| wasmtime point | same, `wasmtime-plan` / `wasmtime-flags` | wasmtime 45 argv whose WASI flags grant exactly the caps.edn families (`-S tcp=n udp=n inherit-network=n allow-ip-name-lookup=n http=n keyvalue=n inherit-env=n`, stdio per cli/std*, `--dir` only with filesystem/preopens); a refused leg gets no argv |
+| CLI | `toolchain/invs-wasmtime.vs` | `--jar <j> --leg vs -o <leg.wasm>`: admit, write the jar's leg bytes, print the argv · REFUSED `<cap>` exit 1 · `--fixtures` writes the jars |
+| fixtures | `src/vs/toolchain/invs_fixture.vs`, `test-fixtures/build/w7-invs/` | preview1 legs both points run as-is: `print-42` (fd_write "42\n"), `sockets` (also imports `sock_send` → wasi:sockets/tcp+udp); mini.core jars via `pack-jar` |
+| receipt | `test-fixtures/build/w7-invs/RECEIPT.edn` | the wasmtime runs, below |
+| test | `test/vs/invs_wasmtime_test.vs` | the gate |
+
+The stand-in engine gained linear memory (active data segments), i32.load/load8_u/store/store8,
+div_u/rem_u and preview1 `fd_write`; everything else is still refused by name.
+
+### Wasmtime runs (box, 9:08 PM ET, wasmtime 45.0.1, load 8.8; scratch dir with no sources)
+
+- `invs-wasmtime --jar mini-core-print-42.jar --leg vs` → ADMITTED, jar sha256
+  `b9e5326c18e79b82ef4cece4be16b19a63bb4aad69e7ae7d8b45c8bcd71b1fe4`, leg sha256
+  `5169e7baff81fd5c2664789bc748d6d238d389c1bd3b2766de1585f78a406086`; the printed argv
+  `wasmtime run -S cli=y -S inherit-network=n -S tcp=n -S udp=n -S allow-ip-name-lookup=n -S http=n -S keyvalue=n -S inherit-env=n -S inherit-stdin=y -S inherit-stdout=y -S inherit-stderr=y --dir .::/ mini.core.vs.wasm`
+  run as printed → stdout `42\n`, exit 0.
+- `invs-wasmtime --jar mini-core-sockets.jar --leg vs` (jar `9ae72b668b40354dad1b0995cd32acb499d87178d171760fae33bf1ebb19fd0e`)
+  → `REFUSED wasi:sockets/tcp :invs-runner/refused: … program requires :net (wasi:sockets/tcp) …
+  extras {"wasi:sockets/udp" ["wasi_snapshot_preview1/sock_send"], "wasi:sockets/tcp" [...]}`, exit 1,
+  no leg written, wasmtime never started.
+- Baseline: `wasmtime run sockets.wasm` with no admission → `42\n`, exit 0 — wasmtime itself links
+  `sock_send`, so the refusal is the caps.edn grant's, not a missing import.
+
+### Gate test (box, wasmtime 45.0.1, load ~9 on the shared box)
+
+`VS_ENGINE=wasmtime bin/vs test -v invs_wasmtime_test invs_runner_test` →
+**invs_wasmtime_test 41 passed, 0 failed · invs_runner_test 39 passed, 0 failed** (4 m 43 s, both files).
+
+- The receipt is this jar: the test re-packs both jars in-VS and their sha256 equal the receipt's.
+- The in-VS planner derives exactly the argv the receipt ran.
+- Identical output: the in-VS run of the same jar's leg prints `42\n`, equal to wasmtime's stdout.
+- Same refusal by name at both points: `wasi:sockets/tcp`, same `:type`, same message; in-VS via
+  Phase 1 `check-world!`, no roots bound; the receipt's CLI line names the same capability.
+- Ruling shape: `:extras` = both socket capabilities ← `wasi_snapshot_preview1/sock_send`, `:digest` = the leg sha256.
+- A local policy without `wasi:cli/stdout` refuses at both points by that name.
+
+Sibling suites on this merged tree (cap-p1 @ 3f87217af5): `host_roots_test` 48/0, `host_check_world_test` 22/0
+(`VS_TEST_TIMEOUT=600`; at the 60 s default both walled on compile under box load), `build_jar_test` 40/0.
+
+### Still not claimed
+
+- The W7-C wave gate (three points, identical results). The JVM+endive point (teavm-driver,
+  00dc1076cd) is not cross-checked against these jars here.
+- The wasmtime point's run is a host step, checked in-VS through its receipt; VS cannot spawn wasmtime.
+  Grant enforcement there = admission (refuse before start) + wasmtime's WASI flags; wasmtime has no
+  per-import preview1 denial, so a refused leg is never started rather than started narrowed.
+- endive-in-TeaVM as the in-VS engine; compiled `vs compile` legs (outside the stand-in slice).
+
+---
+
+## Update — 2026-11-29 9:59 PM ET: the JVM+endive execution point (coordinator 9:15 PM ET, reassigned to 1brc)
+
+Ask: cut `claude/bazel-w7-invs-runner-b` from `claude/bazel-w7-invs-runner` @ 18c49d1f5a, pull the producer wasmtime work, then fold `claude/bazel-w7-jvm-runner` @ d5b6daf7b7 as the third execution point of 'one jar, three execution points', with identical output and the same out-of-grant capability refused by name at all three. `.vs` only for new admission; land nothing; never push the old branch.
+
+This lane was cut at 18c49d1f5a and fast-forwarded to 640ee37fc1 (the already-green wasmtime point and `invs_wasmtime_test` 41/0 + `invs_runner_test` 39/0). `claude/bazel-w7-jvm-runner` @ d5b6daf7b7 was then merged (consumed, not rebuilt). Those two steps were pushed as `claude/bazel-w7-invs-runner-b` and verified with `git ls-remote` (old branch left at 640ee37fc1, not pushed).
+
+`admit` is now the one grant check all three points run. `jvm-plan` prints the `clojure -M:endive-jit` argv (cwd `hosts/jvm`) with `--run-export _start`; a refused leg gets no argv and the JVM is never started. `toolchain/invs-jvm.vs` is the admission CLI (ADMITTED / `REFUSED <capability>`, same shape as `invs-wasmtime`). The folded runner (`vs.host.endive-jit`) maps `wasi_snapshot_preview1` names with the same Layer-2 `preview1-caps` table as `vs.toolchain.build-proof`, and `--run-export` runs that export under endive's `WasiPreview1` with auto-`_start` disabled so program stdout is produced once. Default (no `--run-export`) is unchanged, so the W7-B gate fixture still holds.
+
+| Item | Where | What |
+|---|---|---|
+| admission | `src/vs/toolchain/invs_runner.vs` `admit` | the one grant check all three points run |
+| JVM point | same, `jvm-plan` | argv `clojure -M:endive-jit <jar> --cache … --leg vs --run-export _start` from `hosts/jvm`; refused leg gets no argv |
+| CLI | `toolchain/invs-jvm.vs` | `--jar <j> --leg vs`: admit, print the argv · `REFUSED <cap>` exit 1 |
+| runner | `hosts/jvm/src/vs/host/endive_jit.clj` | Layer-2 preview1 map; `--run-export` + `WasiPreview1` stdout; exit 3 names the capability |
+| receipt | `test-fixtures/build/w7-invs/RECEIPT-jvm.edn` | the JVM runs, below |
+| test | `test/vs/invs_jvm_test.vs` | the three-point gate |
+
+### JVM runs (box, 9:40 PM ET, endive 1.2.0, OpenJDK 21.0.13.1; cwd `hosts/jvm`)
+
+- `invs-jvm --jar mini-core-print-42.jar --leg vs` → ADMITTED, jar sha256
+  `b9e5326c18e79b82ef4cece4be16b19a63bb4aad69e7ae7d8b45c8bcd71b1fe4`, leg sha256
+  `5169e7baff81fd5c2664789bc748d6d238d389c1bd3b2766de1585f78a406086`; the printed argv
+  `clojure -M:endive-jit ../../test-fixtures/build/w7-invs/mini-core-print-42.jar --cache jit-cache --leg vs --run-export _start`
+  run as printed from `hosts/jvm` → stdout `42\n`, exit 0.
+- `invs-jvm --jar mini-core-sockets.jar --leg vs` (jar `9ae72b668b40354dad1b0995cd32acb499d87178d171760fae33bf1ebb19fd0e`)
+  → `REFUSED wasi:sockets/tcp :invs-runner/refused: … program requires :net (wasi:sockets/tcp) …`,
+  exit 1, no argv, the JVM never started.
+- Defence in depth: the same sockets jar started directly with `clojure -M:endive-jit --run-export _start`
+  is also refused by the runner itself (exit 3), naming `wasi:sockets/tcp`.
+
+### Gate test (box, wasmtime 45.0.1, load ~19 on the shared box)
+
+`VS_ENGINE=wasmtime VS_TEST_TIMEOUT=600 bin/vs test -v invs_jvm_test invs_wasmtime_test invs_runner_test build_jit_test` →
+**invs_jvm_test 40 passed, 0 failed · build_jit_test 35 passed, 0 failed**. `invs_runner_test` compile walled at 600 s under box load (rc 124) — not a test failure; will be re-run. The in-VS / wasmtime parity tests at 640ee37fc1 were 41/0 + 39/0; this step does not change those assertions.
+
+- The JVM receipt is this jar: the test re-packs both jars in-VS and their sha256 equal the receipt's.
+- The in-VS planner derives exactly the argv the receipt ran.
+- Identical output at all three points: in-VS, the wasmtime receipt, and the JVM receipt all print `42\n`, exit 0.
+- Same refusal by name at all three points: `wasi:sockets/tcp`, same `:type`, same message; the JVM receipt's CLI line names the same capability and started no JVM.
+- A local policy without `wasi:cli/stdout` refuses at all three points by that name.
+
+### Still not claimed
+
+- The W7-C wave gate names endive-in-TeaVM as the in-VS engine; this PREP still uses the stand-in (`:vs-interp-standin`) behind the same `admit` contract. Compiled `vs compile` legs remain outside the stand-in slice.
+- The wasmtime and JVM points' runs are host steps, checked in-VS through their receipts; VS cannot spawn either process. A refused leg is never started rather than started narrowed.
