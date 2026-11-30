@@ -21,3 +21,20 @@ Evidence: `git ls-remote origin refs/heads/claude/zealous-lamport-t99phl` → 9c
   built here (`bin/vs` falls to the wasmtime leg: `vs -e` 71 s cold, 6.7 s warm).
 Next: write PERF-SCOREBOARD.md on perfc/base — re-measure the fuse-ab rows (count / first / some / mapcat) first.
 Blocked: none
+
+## Perf-C — 2026-11-30 1:33 AM ET
+Lane: step zero → unit 1 (PAR's seed in place, analyzer.vs par-emit)
+Gate: PERF-SCOREBOARD.md on perfc/base · done. Unit 1's bar (the fused rows within 1.2x of the VS_PAR=0 column with PAR on) · not done.
+Moved: perfc/base @ e5f849e10ae6aaad39d55c4759ad28dd5471d03b (ls-remote verified) — PERF-SCOREBOARD.md, probes bench/perfc/{fuse_rows,source_rows}.vs, receipts bench/perfc/runs-2026-11-30/
+Evidence: `VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/fuse_rows.vs 100000 5`, five arms, box `vm` (4 cores, load 0.2–1.0),
+  ns an element median (allocs): (reduce + 0 (map f (range n))) default 1,529 (2.69) · VS_PAR=0 13.3 (0) · VS_PAR=0 VS_F6=0 1.3 (0);
+  (count (filter even? (map f (range n)))) default 431 (0.67) · VS_PAR=0 14.5 (0). Perf-B's 14–18 ns rows reproduce only with VS_PAR=0.
+  CORRECTION banked (scoreboard §1): the fuse-ab rows were measured on trees without PAR; PAR came in with collation 13d3e4e7b19
+  (CP33) and its sequential arm binds INIT to a let temp (par-emit seq-init = pi), which boxes the accumulator on every update —
+  the defect Perf-B fixed in C9's rerun (THE LITERAL SEED IN THE RERUN) and par-emit never got. The "parameter gap" (2,494 vs 15)
+  is a phantom as framed: a parameter and a let local price the same in every arm.
+  FINDING 2: a fused chain over a VECTOR parameter is 1,159 ns and 1.69 allocs an element against 3.3 / 0 over a range (F1 alone);
+  a hand loop over (nth v i) 960 / 1.69. Unit 2.
+  Hosts built on this box at 1:32 AM ET: term/hosts/c/vs-embed (4.5 s), spike/chicory-selfhost/aot/out (16.4 s).
+Next: edit par-emit (the sequential site keeps a number-literal INIT as written), prove it on the session, re-run fuse_rows with PAR on.
+Blocked: none
