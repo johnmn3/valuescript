@@ -65,6 +65,12 @@ public final class TeaVMInWasm {
         System.out.flush();
     }
 
+    static void step(String what) {
+        if (progress) {
+            say("TeaVMInWasm step: " + what);
+        }
+    }
+
     static int compileReporting(File root, String mainClass, File out) {
         try {
             return compile(root, mainClass, out);
@@ -72,6 +78,7 @@ public final class TeaVMInWasm {
             for (Throwable c = t; c != null; c = c.getCause()) {
                 say("TeaVMInWasm FAILED: " + c.getClass().getName());
                 say("TeaVMInWasm message: " + c.getMessage());
+                c.printStackTrace();
             }
             return -1;
         }
@@ -92,6 +99,7 @@ public final class TeaVMInWasm {
             say("TeaVMInWasm class path: " + cp.size() + " entries");
         }
         try (ResourceProvider rp = ResourceProvider.ofClassPath(cp)) {
+            step("resource provider open");
             WasmGCTarget target = new WasmGCTarget();
             target.setObfuscated(false);
             target.setStrict(true);
@@ -104,6 +112,7 @@ public final class TeaVMInWasm {
                     .setObfuscated(false)
                     .setStrict(true)
                     .build();
+            step("TeaVM built");
             vm.setProperties(new Properties());
             vm.setProgramCache(EmptyProgramCache.INSTANCE);
             vm.setCacheStatus(AlwaysStaleCacheStatus.INSTANCE);
@@ -123,11 +132,15 @@ public final class TeaVMInWasm {
                 });
             }
             new PlatformPlugin().install(vm);
+            step("PlatformPlugin installed");
             new JCLPlugin().install(vm);
+            step("JCLPlugin installed");
             new JSOPlugin().install(vm);
+            step("JSOPlugin installed");
             vm.setEntryPoint(mainClass);
             vm.setEntryPointName("main");
             vm.build(new DirectoryBuildTarget(out), "fib.wasm");
+            step("build returned");
             List<Problem> severe = vm.getProblemProvider().getSevereProblems();
             for (Problem p : severe) {
                 System.out.println("TeaVMInWasm problem: " + p.getText() + " " + java.util.Arrays.toString(p.getParams()));
