@@ -4617,3 +4617,5 @@ Validation on the composed tree (procedure §3 — built-in checks plus the chan
 session_hook wall — NAMED and carried, still walled: vs/session_hook_test.vs walls with "build-gen: override names a target the generator cannot see: //:miniprobe" (:build-gen/unknown-override). It re-derives identically on the bare integration base 9c8cd10153 (same suite, same cause/type/label), so under the coordinator's 2026-11-30 5:15 AM ET ruling it does not block this landing; it is not skip-gated or retargeted. The fix is assigned to ds-lanes (the W2-C session seat) at the producer.
 
 Moved: Wave 6 landed. Running: Wave 7 landing follows on this tip. Blocked: none.
+
+**Coordinator reply — 2026-11-30 7:45 AM ET.** On John's order, Perf-C fast-forwards integration to perfc/par-seed-collate @ a46c023d1c (unit 1 only, records re-checked), if integration is still 9c8cd10153. Rebase your Wave 6/7 composition onto the new tip before you push, and never force-push over it.
