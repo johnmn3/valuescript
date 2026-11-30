@@ -3,4 +3,24 @@
  :aliases
  {;; the host: clojure -M:run [--dir HOST::GUEST]… [--env NAME=VALUE]… <program.wasm> [args…]
   :run {:main-opts ["-m" "vs.host.jvm"]
-        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}}}
+        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+  ;; the JVM runner on endive's JIT (IMPL-PLAN §3.7, W7-B): clojure -M:endive-jit <jar> --cache <dir> …
+  ;; endive consumed from Maven Central as published (run.endive 1.2.0, the pin spike/chicory-selfhost/pins.sha256 names)
+  :endive-jit {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                            run.endive/runtime {:mvn/version "1.2.0"}
+                            run.endive/wasm {:mvn/version "1.2.0"}
+                            run.endive/wasi {:mvn/version "1.2.0"}}
+               :main-opts ["-m" "vs.host.endive-jit"]}
+  ;; JIT-vs-interpreter bench, single-threaded posture: clojure -M:endive-bench <wasm> --mode jit|interp --reps N
+  :endive-bench {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                              run.endive/runtime {:mvn/version "1.2.0"}
+                              run.endive/wasm {:mvn/version "1.2.0"}
+                              run.endive/wasi {:mvn/version "1.2.0"}}
+                 :jvm-opts ["-XX:ActiveProcessorCount=1" "-XX:+UseSerialGC" "-Xss64m"]
+                 :main-opts ["-m" "vs.host.endive-bench"]}
+  ;; its live test: clojure -M:endive-jit-test
+  :endive-jit-test {:extra-paths ["test"]
+                    :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                                 run.endive/runtime {:mvn/version "1.2.0"}
+                                 run.endive/wasm {:mvn/version "1.2.0"}}
+                    :main-opts ["-m" "vs.host.endive-jit-test"]}}}
