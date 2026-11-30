@@ -58,7 +58,7 @@ follow-up commits land on this branch.
 
 | # | Item | Plan | at 21d4afd3 | now |
 |---|---|---|---|---|
-| T1 | Per-protocol conformance tests against *both* carrier families, `vs test vs.cap-test` pattern per protocol | §11 | **partial.** One combined file `test/vs/host_carriers_test.vs` (241/0) covers both families for fs, clocks, streams, http, and net; some protocols (cli, pollable, preopens, kv, seed) are only on one family. Not split as a vs.cap-test pattern per protocol. | |
+| T1 | Per-protocol conformance tests against *both* carrier families, `vs test vs.cap-test` pattern per protocol | §11 | **partial.** One combined file `test/vs/host_carriers_test.vs` (241/0) covers both families for fs, clocks, streams, http, and net; some protocols (cli, pollable, preopens, kv, seed) are only on one family. Not split as a vs.cap-test pattern per protocol. | **done.** `test/vs/cap-test/conformance_test.vs` has one `deftest` per protocol, run against both families where the venue supports both; family-only protocols are tested on the family that implements them. `IHttpHandler` is not minted (incoming handler is a host role). `VS_ENGINE=wasmtime VS_TEST_TIMEOUT=180 bin/vs test -v 'cap-test/conformance_test\.vs$'` → files=1 pass=1 fail=0, 129 assertions. Combined `host_carriers_test` remains 241/0. |
 | T2 | Error-shape test (§1.4), a single conformance test per carrier | §11, §1.4 | **partial.** Filesystem `no-entry` is tested on both families. There is not yet a conformance test *per carrier*, and the shape is implemented in each carrier ns's local `fail`, not once in the `vs.host` answer path. | **done** with E1. `test/vs/host_error_shape_test.vs` covers the `vs.host` answer path (20/0). `test/vs/host_carrier_error_shape_test.vs` is the per-family conformance test (WASI DirDescriptor + frame FsDir `no-entry`, 6/0). `host_carriers_test` still asserts the same shape on both families (241/0). |
 | G1 | Existing suites unchanged-green (carriers additive; nothing re-routed) | §11 Gate | **not run** at 21d4afd3 against the integration receipt. Nothing in `src/` outside the new cap/host files was re-routed. | **met** (2026-11-29 19:05 ET). Same 119-file receipt suite on integration `ae99ee3df7` (no cap-p1 changes) and cap-p1 `aeaa0758`: both **pass=112 fail=5 walled=2** after timeout reruns. cap-p1 introduced **no** new failures or walls. See the classification table below. |
 
@@ -179,6 +179,12 @@ The first census test attempts walled on `Unmatched delimiter: )` at col 84 beca
 
 `check-world!` with an explicit grant is unchanged (John's 18:24 ET ruling: it remains the enforcement point).
 
+## T1 run (2026-11-29 19:44 ET, America/New_York)
+
+`VS_ENGINE=wasmtime VS_TEST_TIMEOUT=180 bin/vs test -v 'cap-test/conformance_test\.vs$'`
+
+`VS-TEST: files=1 pass=1 fail=0 walled=0` (129 assertions). One deftest per protocol in `test/vs/cap-test/conformance_test.vs`.
+
 ## Remaining work (from this checklist)
 
 
@@ -186,7 +192,7 @@ The first census test attempts walled on `Unmatched delimiter: )` at col 84 beca
 2. Constructor-grep gate over `src/` outside `vs.host.*` (M2) — done; see M2 row.
 3. Implement the §1.4 shape once on the `vs.host` answer path; one error-shape conformance test per carrier (E1, T2) — done; see E1/T2 rows.
 4. Wire `vs.host/check-world!` to `vs.host/served` (W1) — done; grant is an explicit argument for W4-D.
-5. Per-protocol conformance tests, both families, `vs.cap-test` pattern (T1).
+5. Per-protocol conformance tests, both families, `vs.cap-test` pattern (T1) — done; see T1 row.
 6. Lower Family B (and A, where a handle names an arm/fd) to existing frames/arms, keeping the in-memory path for `vs test` (no host) (F3, F4).
 7. G1 — **met** (no new failures vs integration `ae99ee3df7`; both 112/5/2). W3 remains out of scope (core).
 
