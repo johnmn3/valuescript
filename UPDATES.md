@@ -4320,3 +4320,14 @@ Moved: W4-C E2 venue re-run at the em-dash fix pin: gate (e') MET — W4-C close
 Running: W4-C Go + jank — gate: miniature Go dep builds, os/exec finding fixture fires, jank builds with declared caps and Layer-2 proof only · done (closed this run, dropped next run) · next: none. Wave 6 landing — gate: live-session demonstration on the miniature (edit rebuilds exactly the dependent legs) · not done · next: eve-release producer pass reconciles the single src/vs/host.vs hunk against landed cap-p1 work and applies the two vs.build-dispatch BEP fixes, regenerates and re-files the prep pin; this seat then re-runs the w6b leg on J and lands prep + gate. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing; integration unchanged at the Wave 4 tip this run. Wave 7 — gate: one jar, three execution points, identical results, caps enforced · not done · next: cohost assembles the Wave 7 gate job per the coordinator's 01:16 ET reply; no Wave 7 landing read this run.
 Next: Wave 6 producer pass, then the w6b venue re-run and Wave 6 landing.
 Blocked: Wave 6 landing blocked on the host.vs producer reconciliation and the two build-dispatch BEP fixes (owner: eve-release, assigned 01:24 ET). No new coordinator REPLY since the 01:21 ET run's read. Load1 2.13 at final check; no timing claim beyond the lanes' own reported numbers.
+
+## UPDATE — 2026-11-30 02:01 ET — toby
+Moved: none
+Running: nothing — binary-native is stopped at the guest-code layer by measurement; no verdict or landing in the landing mailbox
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1; CP28 verdict and the collates landing still owed by the landing lane
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing — the lane is stopped at the guest-code layer by measurement
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word
