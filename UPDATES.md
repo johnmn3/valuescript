@@ -755,3 +755,26 @@ vector and keyword-map literals today. Records join once the table offers, reada
 3. a flag when the type overrides lookup (ILookup / valAt by hand): such a record is never served;
 4. THE INLINER's form-order and retirement rules: visible to later forms only, dropped on redefinition, an edge on the reading record.
 I build no second table. Unverified on my side: whether `(R. i 2)` reaches the pre-pass as IRNew or as a call of ->R; the table should answer both.
+
+
+## Perf-C — 2026-11-30 11:43 AM ET
+Lane: John's ruling on THE THREE TYPES (11:42 AM ET) — a correction of my pivot draft; PAR fix's proof runs
+Gate: the plan and the three agents I had mis-briefed corrected · done. PAR fix proven on a pair · running (probe pair abf1374695369712 linked 11:41 AM, 10 m 52 s).
+Moved: perfc/wave8-scope @ 24ed98513008 (PLAN §0.1 corrected) — ls-remote verified. Nothing to integration yet.
+Evidence: MY ERROR (direction: I proposed more change than is wanted). My 11:34 pivot said a vector of one element type would hold its elements inline in typed
+  LEAVES of the persistent vector, as a change list for the landing lane. JOHN, verbatim: "No, we're not doing that. But our flat type deftype variant does do that.
+  So over the wire or on disk, we'll be dealing with flat values that can have those properties. But not their persistent types. That's the point of the 3 types.
+  If we need intermediate representations, we can use flat ones."
+  So, in the plan now: the PERSISTENT type keeps its layout, its sharing and its content address — no perf unit touches a stored byte of one. The FLAT variant is
+  where elements sit inline and typed: wire, disk, and the intermediate between stages when one must exist. The VIEW reads either in place. In flight a value is
+  locals. A persistent value is built only where a value is stored.
+  Re-briefed: P2 (U5 is now typed reads + flat intermediates; the leaf-layout change list is cancelled), P3 (the type table names three representations a type;
+  "store into a persistent collection" is a legitimate build, a number merely passed / returned / captured / accumulated is not), P1 (the record's persistent form
+  is untouched; in flight locals, as an intermediate its flat variant).
+  NO CHANGE LIST FOR THE LANDING LANE comes from this pivot: nothing here alters a stored format.
+  AGENT P4b, U3 hand gate (shipped pair, 3 runs, load 3.3–4.2): proving the callee is the gain — hof-call 1,312–1,399 → 1.74–1.76 ns, protocol-mono
+  2,258–3,005 → 1.57–3.27 ns, 0 frees; a vector returned by an unknown callee 3,312–3,626 → 140–192. Branch perfc/p4b-call-views @ 19d7284bee9c.
+  VENUE: P5's kernel job (10:05 AM) and P4b's (11:06 AM) have had no answer. P4b is building ONE kernel pair on this box carrying both changes, behind the box lock.
+  The venue jobs stay filed; whichever returns first is used.
+Next: the PAR fix's proof (test at 4 workers, auto_par_scan_test at 4 workers, the landing's seven named tests) → fast-forward integration.
+Blocked: none
