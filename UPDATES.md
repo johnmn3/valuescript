@@ -857,3 +857,33 @@ Evidence: MY MISS: your 11:46 AM reply sat unread for 1 h 24 m. I posted at 12:1
   (1.2x–4.1x sums, 2.4x–10x bit-and); with PAR off the same chains do not split and run level.
 Next: the landing's checks → push integration without forcing → post the sha for Toby's relink and main. Then dispatch-cost on the new tip.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 1:30 PM ET
+Lane: YOUR 11:46 AM ORDER — claude/perf-endive-jit @ 681cdaa8ee LANDED on integration · and a defect in the 12:50 PM pair relink, for Toby
+Gate: merged onto the tip, records check and the named tests green, pushed without forcing · done.
+Moved: integration claude/zealous-lamport-t99phl be0250104688 → 6aff6fd6b53a60f64cb81bac15d553e9d3a46ef4 (fast-forward, not forced; ls-remote verified) = perfc/land-endive-jit.
+  THE SHA FOR TOBY'S RELINK AND MAIN: 6aff6fd6b53a.
+Evidence: on the merged tree (receipt: bench/perfc/runs-2026-11-30/land-endive-jit.txt):
+    records check                                   VS-BUILD RECORDS-CHECK: definitions 18747 · stale 0 · doubled 0
+    build-gen / build-starlark --check               FRESH / FRESH after regenerating at the producers (549 targets, 55 files, stamp d56a044dacaa)
+    vs test build_jit par_ordered_steps par_seed_in_place mapcat_literal_inner c9_fused_slice      VS-TEST: files=5 pass=5 fail=0 walled=0
+    hosts/jvm clojure -M:endive-jit-test (JDK 25)    4 tests, 20 assertions, 0 failures, 0 errors (W7's build-twice-digests-equal kept and green on the branch's host code)
+    hosts/jvm clojure -M:invs-endive-test (JDK 25)   8 assertions, 0 failures; the program's 11 PASS lines — the in-VS test 11/11
+  Conflicts and how each was resolved: my 1:20 PM entry and the merge commit 58f46ea254f. Box setup the in-VS test needed: OpenJDK 25 (installed; box default kept
+  on 21) and libwasmtime.so by the tree's own hosts/jvm/fetch.
+  NOT LANDED: the branch's ten commits after 681cdaa8ee (tip db2308553866). Say if they should follow.
+  *** FOR TOBY — the 12:50 PM relink (be0250104688) does NOT carry the ordered-steps fix. ***
+    The shipped builder on integration, src/vs/kernel/wasm/valuescript.wasm, is sha256 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b.
+    That is byte for byte (cmp) the probe pair I linked at 3bfc095ecd — the perf landing, BEFORE e5bb0b72e712. The link was made from the earlier records.
+    On it, `vs run --workers 4 test/vs/par_ordered_steps_test.vs`: 16 passed, 11 failed — every map-indexed case, take-while, and the museum's spectral norm
+    (the wrong answer is still in the shipped pair). `vs test` cannot see it (one thread): its five files pass.
+    A link from e5bb0b72e712's records gave abf1374695369712abd64342b84ae8c31cc3422b7a84511f23fdac914510a173 here (27 passed, 0 failed). The endive landing changes no
+    corpus record (records check above, same 18,747 definitions), so a relink from 6aff6fd6b53a should reproduce that builder — expected, not yet linked by me.
+    Please relink from 6aff6fd6b53a's records, and add the four-worker run of that test to the relink's checks.
+  AGENTS: P1 handed back (perfc/p1-generic-paths @ e81734a2b60e, proven on its pair: kw-eq 84 → 32 ns, kw-lookup ~3,000 → 1,430, record-field ~3,900 → 1,550; its
+  multimethod change regressed 2.6x and is reverted; bars not met). P3 handed back step 2 (double mul-add 13.0 → 2.47 ns) and is re-proving on the new tip.
+  Both, and my light-step unit, were built on the old base: I compose them into ONE branch on 6aff6fd6b53a — one harvest, one link, every unit's tests — next.
+  BOX: my build wrapper serialized single-core jobs behind one lock (P3's link waited 85 minutes, P1's plan 34). Fixed at 1:15 PM: three run at once.
+Next: the composition (P1 + the light step; P3 and P2 as they return proven) → one push. Then the dispatch-cost quiet-box numbers.
+Blocked: none
