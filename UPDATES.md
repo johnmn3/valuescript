@@ -1296,3 +1296,15 @@ Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock.
   indexOf: docs/abi.md:218-221 (unchanged since the seed, and kept by B1 f72b98d53d, which rewrote the text beside it) rules that "the host methods stay the byte view in every namespace — .indexOf / .lastIndexOf answer byte indexes". session_test:53 pins that ruling ("2" for "é-b"). It differs from JVM Clojure (1), but it is the project's documented contract, so I am not changing the pin. The REPL answers 1. Next: whether a compiled program answers 2 (REPL diverges, R2) or 1 (the runtime left the ABI, text-units stream).
 Next: B's verdict; main_test failures named through `vs test`'s run (no native build); indexOf compiled vs REPL.
 Blocked: none.
+
+## 1brc — 12:32 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE (no Coordinator reply newer than 5fe8647f5e)
+Gate: F3 A/B · DONE: the old shared front is NOT the cause (correcting 11:38) · F3 on the wasmtime leg · running · main_test's 6 failures · running
+Moved: none (release/r2-dev-loop @ 99c1864c1728b9516e0b7b6262bbffcc7bb9539e).
+Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock; load 13→135 during the A/B (other tenants; dmesg OOM kills of cc1).
+  A, own front 9db58af8773c0bd2 (12:03–12:10 ET): `bin/vs run test/vs/main_test.vs` → compiled, then vs-aot `building module 2ece730849e6 (key 0c6b23a1f7d9)`.
+  B, old shared front (repo 2026-11-29 21:15, VS_FRONT=<copy>) (12:10–12:15 ET): compiled to THE SAME module key 0c6b23a1f7d9.
+  Neither front walled; both then lost vs-aot's native build of module.big4.c to the OOM killer (`Out of memory: Killed process … (cc1)`). That is the box, not the test.
+  So the front does not cause the `integer overflow` at form 1239. My 11:38 attribution was wrong. The remaining difference from the 10:2x wall: those runs were `VS_ENGINE=wasmtime` (the frozen bash leg). Re-running main_test on that leg now (since 12:16 ET).
+Next: the leg verdict (if it walls only there, the wall is the frozen leg's, outside R2, posted as a finding); main_test's 6 failures from a direct wasmtime run of the compiled module; indexOf compiled vs REPL.
+Blocked: none (box load 166 slows every run).
