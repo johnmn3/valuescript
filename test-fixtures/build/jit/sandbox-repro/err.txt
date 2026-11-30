@@ -1,0 +1,34 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/tmp/w7b1-sandbox/home -Dmaven.repo.local=/tmp/w7b1-sandbox/home/.m2/repository
+Downloading: run/endive/wasm/1.2.0/wasm-1.2.0.pom from central
+Downloading: run/endive/compiler/1.2.0/compiler-1.2.0.pom from central
+Downloading: run/endive/runtime/1.2.0/runtime-1.2.0.pom from central
+Downloading: run/endive/wasi/1.2.0/wasi-1.2.0.pom from central
+Downloading: org/clojure/clojure/1.12.0/clojure-1.12.0.pom from central
+Downloading: run/endive/endive/1.2.0/endive-1.2.0.pom from central
+Downloading: org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.pom from central
+Downloading: org/clojure/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.pom from central
+Downloading: org/ow2/asm/asm-bom/9.11.1/asm-bom-9.11.1.pom from central
+Downloading: org/clojure/pom.contrib/1.2.0/pom.contrib-1.2.0.pom from central
+Downloading: org/ow2/ow2/1.5.1/ow2-1.5.1.pom from central
+Downloading: org/ow2/asm/asm-util/9.11.1/asm-util-9.11.1.pom from central
+Downloading: run/endive/log/1.2.0/log-1.2.0.pom from central
+Downloading: org/ow2/asm/asm-commons/9.11.1/asm-commons-9.11.1.pom from central
+Downloading: org/ow2/asm/asm/9.11.1/asm-9.11.1.pom from central
+Downloading: org/ow2/asm/asm-analysis/9.11.1/asm-analysis-9.11.1.pom from central
+Downloading: org/ow2/asm/asm-tree/9.11.1/asm-tree-9.11.1.pom from central
+Downloading: org/clojure/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar from central
+Downloading: org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.jar from central
+Downloading: run/endive/log/1.2.0/log-1.2.0.jar from central
+Downloading: run/endive/wasi/1.2.0/wasi-1.2.0.jar from central
+Downloading: org/clojure/clojure/1.12.0/clojure-1.12.0.jar from central
+Downloading: run/endive/wasm/1.2.0/wasm-1.2.0.jar from central
+Downloading: org/ow2/asm/asm/9.11.1/asm-9.11.1.jar from central
+Downloading: org/ow2/asm/asm-commons/9.11.1/asm-commons-9.11.1.jar from central
+Downloading: org/ow2/asm/asm-util/9.11.1/asm-util-9.11.1.jar from central
+Downloading: run/endive/runtime/1.2.0/runtime-1.2.0.jar from central
+Downloading: org/ow2/asm/asm-analysis/9.11.1/asm-analysis-9.11.1.jar from central
+Downloading: run/endive/compiler/1.2.0/compiler-1.2.0.jar from central
+Downloading: org/ow2/asm/asm-tree/9.11.1/asm-tree-9.11.1.jar from central
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/tmp/w7b1-sandbox/home -Dmaven.repo.local=/tmp/w7b1-sandbox/home/.m2/repository
+endive-jit: hit 7b68c41270644c1cfa50371da70beb9352f247665d8eaa72e2308c870d89a1ce
+exit 0
