@@ -1,0 +1,1 @@
+{:label "//src/mini:mini.app" :ns mini.app :records [] :srcs [["test-fixtures/build/mini/src/mini/app.vs" "e422ddec39494b0b48e94c6ecc516e6e6f2d59a9e61c5be0f06a5605f798c91a"]] :unit :ns :unit-digest "82b63ef7e9838152996f0728eaa8396f0eb9b63ff4c0d2ce2b492d26570bb8bc" :vs/leg-artifact :stub}

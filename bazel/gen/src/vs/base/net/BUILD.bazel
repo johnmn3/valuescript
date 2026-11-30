@@ -1,0 +1,147 @@
+# generated from bazel.vs.edn 7f1489976964723e8074b8645e715df33ab56fd8ef7384c5de9eb1568d0bce8f — do not edit
+load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
+
+vs_library(
+    name = "vs.base.net.blobs",
+    ns = "vs.base.net.blobs",
+    srcs = ["//:src/vs/base/net/blobs.vs"],
+    deps = [
+        "//bazel/gen/src/vs/base:vs.base.bin",
+        "//bazel/gen/src/vs/net:vs.net.s3-sign",
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.base.net.crypto",
+        ":vs.base.net.wire",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.base.net.bytes",
+    ns = "vs.base.net.bytes",
+    srcs = ["//:src/vs/base/net/bytes.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.base.net.crypto",
+    ns = "vs.base.net.crypto",
+    srcs = ["//:src/vs/base/net/crypto.vs"],
+    deps = [
+        "//bazel/gen/src/vs/base:vs.base.bin",
+        "//bazel/gen/src/vs/net:vs.net.s3-sign",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.base.net.graft",
+    ns = "vs.base.net.graft",
+    srcs = ["//:src/vs/base/net/graft.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.base.net.pages",
+    ns = "vs.base.net.pages",
+    srcs = ["//:src/vs/base/net/pages.vs"],
+    deps = [
+        "//bazel/gen/src/vs/base:vs.base.bin",
+        "//bazel/gen/src/vs/base:vs.base.crypto",
+        "//bazel/gen/src/vs/base:vs.base.region",
+        "//bazel/gen/src/vs:vs.host",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.base.net.snapshot",
+    ns = "vs.base.net.snapshot",
+    srcs = ["//:src/vs/base/net/snapshot.vs"],
+    deps = [
+        "//bazel/gen/src/vs/base:vs.base.bin",
+        "//bazel/gen/src/vs/net:vs.net.s3-sign",
+        ":vs.base.net.bytes",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.base.net.walk",
+    ns = "vs.base.net.walk",
+    srcs = ["//:src/vs/base/net/walk.vs"],
+    deps = [
+        "//bazel/gen/src/vs/base:vs.base.bin",
+        ":vs.base.net.blobs",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.base.net.wire",
+    ns = "vs.base.net.wire",
+    srcs = ["//:src/vs/base/net/wire.vs"],
+    deps = [
+        "//bazel/gen/src/vs/base:vs.base.bin",
+        "//bazel/gen/src/vs/cljs:vs.cljs.json",
+        "//bazel/gen/src/vs:vs.host",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+    ],
+    unit = "ns",
+)
