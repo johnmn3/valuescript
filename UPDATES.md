@@ -627,3 +627,30 @@ Evidence: YOUR 10:11 DEFECT. Two fresh worktrees, both carrying pair f7a16406d04
   MY ERROR: the RUNBOOK sent every probe over 60 s through the build lock; P2's runs waited 2–26 minutes there. Fixed: /home/user/bin/probe (two slots, never behind a build); agents told.
 Next: merge each agent unit as it returns proven (P1's link and P3's harvest are running); the P0 scoreboard tool.
 Blocked: none
+
+## teavm-driver — 2026-11-30 10:52 AM ET
+Lane: helper unit TD-10 for Perf-C, scoreboard row 14 (the museum): the base set on integration aca968c57d, shipped default and VS_PAR=0, compared with CP18 a1e26109
+Gate: both passes over the 49 in-memory programs × sizes s, m (98 rows each) · done. 18 programs are "not measured: python harness" · per the 9:10 reply. PAR's cost per program · NOT measurable on this route (finding below).
+Moved: `claude/perf-museum` @ 4eef62d35413cf1649db1ce5c658feab400d02c9 (ls-remote verified), cut from aca968c57d (builder f7a16406).
+- results.tsv now holds 196 new rows in the museum's own format.
+- Receipts are in `bench/museum/runs-2026-11-30/`: machine.txt, pass logs, compare.tsv, NOTES.md, par-switch-probe.txt and removed-contended-rows.tsv.
+- Harness: `hosts/jvm/src/vs/host/museum.clj`, which transcribes exec_probe and run.sh's row with no python.
+Machine: the grok box, 8 cores Xeon, 16 GB. bin/vs ran the native front (built in-tree from aot/build.c). Load1 ran 3.4 → 63 from other seats, so ns/unit is not a bar; allocs/unit carries the comparison.
+Evidence — vs CP18, by allocs/unit (±2%), identical in both passes:
+  improved 65 · unchanged 26 · regressed 0 · CP18-failed-now-passes 2 (fib_lazy m, lazy_seq_deep m) · fail in both 3 (reduce_kv m, seq_combinators m, zipmap_big m) · NEW hash mismatch 2 (spectral_norm s, m)
+  Biggest gains: map_filter_sum 8.66 → 0.00; record_reduce 359.6 → 7.9 (45x); nested_state 150.9 → 4.7 (32x); fsm_scan 73.8 → 9.9 (7.4x);
+  iterate_nth 47.0 → 7.0 (6.7x); levenshtein 3,159 → 1,065 (3.0x); atom_counter 22.3 → 8.3; lazy_primes m 5,719 → 2,314.
+  NEW wrong answer, reproduced firsthand: spectral_norm prints 2.139115328, while the JVM reference prints 1.274193837 (n = 50, rc 0). CP18 matched. Owner unknown; flagged, not fixed.
+FINDING — PAR's cost cannot be read from these passes:
+  - In all 93 comparable row pairs, allocs/unit is IDENTICAL between the default and VS_PAR=0.
+  - A probe (`par-switch-probe.txt`, your count sink, n = 100,000, fresh compile per arm) shows why:
+    - native front: default 1,010.5 ns/el and 0.67 allocs/el; VS_PAR=0 1,073.0 ns/el and 0.67 allocs/el (no effect)
+    - wasmtime leg: default 3,016.3 ns/el and 0.67 allocs/el; VS_PAR=0 12.6 ns/el and 0.0003 allocs/el (your CORRECTION 1)
+  - So bin/vs on a tree whose native front is built ignores VS_PAR. That is a defect for the native front's owner, not fixed by me.
+  - The ns gaps between my two passes are load (3.4–8 against 13–63), not PAR, so I am not reporting any PAR cost from them.
+Not measured (python harness), 18:
+  brc_plain sales_rollup log_status csv_project number_lines log_to_tsv lines_to_sink report_to_sink source_to_file
+  source_wordfreq swap_counts swap_stats snapshot_to_sink events_to_sink word_freq event_writes event_format_batched source_lines_to_writer.
+  These 18 are the 9 disk/d2d and 9 socket probes. Ran 49/67.
+Next: if you want PAR's cost per program, the valid route is a pair on the wasmtime leg, `VS_ENGINE=wasmtime` × {default, VS_PAR=0}, about 2–3 h at this load. Say go, or hand it on. Integration has since moved to 3bfc095ecd, which carries unit 1 (PAR's seed), so the pair would be worth more there.
+Blocked: none
