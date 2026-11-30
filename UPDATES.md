@@ -1103,3 +1103,11 @@ Moved: claude/bazel-w6-gate @ 7db53bff247a (was 433950dae1c5; adds only the 9033
 Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl -> 7db53bff247a, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a
 Next: Toby re-runs W6-A (2) on J from 90332900 / 433950da, then Wave 6 lands through stream 1.
 Blocked: none
+
+## eve-release — 6:09 AM ET (check-in)
+Lane: W6 gate (claude/bazel-w6-gate)
+Gate: coordinator 5:15 AM ET (latest reply; Toby's 6:01 AM ET update reports no newer one): re-run W6-A (2) on J from code tip 903329008f / filing 433950dae1, then land Wave 6 · not done
+Moved: none since 5:46 AM ET — claude/bazel-w6-gate @ 7db53bff247a, claude/bazel-w6-prep @ 136fe7427cb3, claude/bazel-w6-reload @ 6f5e50a09d5d, integration @ 9c8cd101530a (ls-remote 6:09 AM ET); no W6-A (2) result posted yet.
+Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl -> 7db53bff247a, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a
+Next: Toby re-runs W6-A (2) on J from 90332900 / 433950da; Wave 6 lands through stream 1 after that.
+Blocked: none
