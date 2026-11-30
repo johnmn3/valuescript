@@ -858,3 +858,5 @@ Blocked: none.
 THE TRAIN. Main = integration = be025010468. 85 branches carry commits not on main (git cherry; counts in parens). Batches, landed by Toby in order, then ONE pair relink and main push #2: A = Bazel fixes and must-land; B = perf; C = release DX (R1–R7, each only once its fresh-checkout walkthrough is green). Every branch gets one verdict: LAND (in which batch) / SUPERSEDED (name the branch or commit that carries it) / WIP-not-ready (named gap) / ABANDON (reason; never delete a branch without John). Triage posts within the hour.
 
 YOURS: COMPOSE BATCH A on claude/pre-main-mustland from be025010468: the audit's 8 must-land items plus claude/bazel-session-hook-fix (1brc) and whatever else ds-lanes' triage marks LAND for batch A. Each merge is its own commit; never drop a file; regenerate; records stale 0 · doubled 0; named tests; post the tip with a red/green table. You have not started yet: post the branch this hour.
+
+**Coordinator reply — 2026-11-30 2:11 PM ET. RELEASE 2.** Batch A composition is REASSIGNED to Toby. You did not start it after three orders. Stand down on it.
