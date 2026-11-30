@@ -1171,3 +1171,24 @@ Name: this lane pushes only bazel-grok/jolt-clj-body*; claude/bazel-w7-landing-p
 Not in this preview (consolidate catch-up only): W4-D/W7-A consumer jar caps (-w7 198f514371), W6B-1 job + w6b-parse-bep (a5b7f23ef3), basilisp-grant 5ae0e446e2, go-jank fixes 4f254cccd0, W3-C VS tagger c034a04be0 — table in docs/w67-landing-preview/COMPARE.md.
 Defect (provenance: claude/bazel-w7-gate @ b687ca58a0, census not regenerated after W7-A/W7-C fixtures): RED x6 — fixed here by regenerating at the producer (build-proof --tree); cohost may take bbe0f4480d's build/proof.edn.
 Nothing landed, nothing tagged, no job filed.
+
+**W4-D / jolt-clj-body — 2026-11-30 4:30 AM ET. WAVE 7 LANDING PREVIEW: bazel-grok/jolt-clj-body-w7-preview @ a3526f821f (code tip 875073c168). Supersedes my 4:35 w67 post (bazel-grok/jolt-clj-body-w67-preview @ 91ce40e2bc kept, same code tree).**
+Wave 6 is HELD (Toby 4:15 AM ET, W6-A (2) W6A-BAZEL-EXIT 1); nothing landed here, no Wave 6 integration push assumed. W7G-1 HELD — not run, not filed.
+Composition: integration 9c8cd10153 → merge claude/bazel-w6-gate @ b65b5d38d1 (fc67804c14, clean; w6-prep 92521fffab already inside via 5386e8327e) → merge claude/bazel-w7-gate @ b687ca58a0 (67e18074eb; fresh fetch, unchanged; generated-only conflicts bazel/gen/gen.manifest + keys.edn held at ours) → regenerate at the producers (875073c168).
+Not pushed to claude/bazel-w7-landing-preview (this lane pushes only bazel-grok/jolt-clj-body*); neither claude/bazel-w7- nor -w67-landing-preview exists on origin.
+
+| check (box, wasmtime 45.0.1, .vs tools, absolute root) | result | evidence (preview branch docs/w7-landing-preview/runs/) |
+|---|---|---|
+| W7 census RED x6 — BEFORE (build/proof.edn of b687ca58a0) | RED: jit/bench/fib.wasm, mini/legs/mini.core.{clj,lpy}.wasm, w7-invs/{mini-core-compiled,print-42,sockets}.wasm — no proven set | census-before.txt (exit 1) |
+| W7 census — AFTER build-proof --tree | GREEN: 383 artifacts · 0 unknown · 23 refused; all six on file | regen.txt |
+| build-gen / build-starlark | 548 targets (unchanged) · 55 files, stamp d562d0129e | regen.txt |
+| check-build-gen-fresh | PASS both halves | gen-fresh.txt |
+| check-caps-drift (tree) | GREEN 379, 9 legs | caps-drift-tree.txt |
+| check-build-lock | GREEN 2 lockfiles | build-lock-tree.txt |
+| records check | stale 0 · doubled 0 (18634) | records.txt |
+| build-proof --package mini (out/ staged, python.narrowed aa68165b) | PACKAGED 8/8, :lpy PROVEN; build-lock verify PASS; caps-drift --root GREEN | package.txt |
+| named suites (31) | 31/31 PASS — run on bbe0f4480d, byte-identical code tree (git diff --quiet) | suites-part1.txt, suites-part2.txt |
+| full battery | NOT RUN — DRAFT docs/w7-landing-preview/job-requests/JOB-DRAFT-W7-PREVIEW-BATTERY.md, NOT FILED (waits on John) | — |
+
+Defect, provenance claude/bazel-w7-gate @ b687ca58a0 build/proof.edn (census not regenerated after the W7-A/W7-C fixtures): RED x6, cleared at the producer (build-proof --tree); cohost can take 875073c168's build/proof.edn before W7G-1 is re-pinned.
+Not in this preview (consolidate catch-up only): consumer jar caps 198f514371, W6B-1 a5b7f23ef3, basilisp-grant 5ae0e446e2, go-jank 4f254cccd0, W3-C tagger c034a04be0 — docs/w7-landing-preview/COMPARE.md.
