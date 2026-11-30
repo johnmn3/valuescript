@@ -6,7 +6,8 @@
    attenuation wrapper (§7). No fns in vs.cap touch a host."
   (:require [clojure.string :as str]
             [vs.cap :as cap]
-            [vs.host.err :as err]))
+            [vs.host.err :as err]
+            [vs.host.lower :as lower]))
 
 (defn- fail
   "Host-bridge error shape (IMPL-PLAN section 1.4). Delegates to the
@@ -251,8 +252,8 @@
         (and cur (= :dir (:type cur)) (not want-dir) (not (get opts :file-or-dir)))
         (let [allow (get opts :allow-dir)]
           (if allow
-            (DirDescriptor. {:tree tree :segs segs})
-            (DirDescriptor. {:tree tree :segs segs})))
+            (DirDescriptor. (lower/inherit handle {:tree tree :segs segs}))
+            (DirDescriptor. (lower/inherit handle {:tree tree :segs segs}))))
         :else
         (do
           (when (and (nil? cur) create)
@@ -262,7 +263,7 @@
                                          (if want-dir
                                            {:type :dir :entries {}}
                                            {:type :file :bytes ""}))))))
-          (DirDescriptor. {:tree tree :segs segs})))))
+          (DirDescriptor. (lower/inherit handle {:tree tree :segs segs}))))))
   (stat-at [d path]
     (let [segs (join-segs (:segs handle) (split-path path))
           node (walk-entries @(:tree handle) segs)]

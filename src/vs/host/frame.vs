@@ -6,7 +6,8 @@
    is the random family; KvStore is provisional wasi:keyvalue/store."
   (:require [clojure.string :as str]
             [vs.cap :as cap]
-            [vs.host.err :as err]))
+            [vs.host.err :as err]
+            [vs.host.lower :as lower]))
 
 (defn- fail
   "Host-bridge error shape (IMPL-PLAN section 1.4). Delegates to the
@@ -22,6 +23,22 @@
 
 (defn- join-segs [prefix segs]
   (vec (concat prefix segs)))
+
+(defn- inherit [handle more]
+  (lower/inherit handle more))
+
+(defn- fs-name [handle path]
+  (str/join "/" (join-segs (or (:segs handle) []) (split-path (or path "")))))
+
+(defn- hex-bytes [hex]
+  (let [digits {\0 0 \1 1 \2 2 \3 3 \4 4 \5 5 \6 6 \7 7
+                \8 8 \9 9 \a 10 \b 11 \c 12 \d 13 \e 14 \f 15
+                \A 10 \B 11 \C 12 \D 13 \E 14 \F 15}
+        s (or hex "")]
+    (vec (map (fn [i]
+                (+ (* 16 (get digits (nth s i) 0))
+                   (get digits (nth s (inc i)) 0)))
+              (range 0 (count s) 2)))))
 
 (defn- walk-entries [tree segs]
   (loop [node tree i 0]
@@ -138,22 +155,32 @@
 (deftype FrameRandom [handle]
   cap/ISecureRandom
   (get-random-bytes [r len]
-    (let [src (or (:counter handle) (atom 0))]
-      (vec (repeatedly len (fn [] (mod (swap! src inc) 256))))))
+    (if (lower/lower? handle :random)
+      (vec (take len (hex-bytes (lower/call handle :random-hex [len]))))
+      (let [src (or (:counter handle) (atom 0))]
+        (vec (repeatedly len (fn [] (mod (swap! src inc) 256)))))))
   (get-random-u64 [r]
     (let [bs (cap/get-random-bytes r 8)]
       (reduce (fn [a b] (+ (* a 256) b)) 0 bs))))
 
 (deftype KvStore [handle]
   cap/IKvStore
-  (kv-get [s key] (get @(:store handle) key))
+  (kv-get [s key]
+    (if (lower/lower? handle :kv)
+      (lower/call handle :kv-get [key])
+      (get @(:store handle) key)))
   (kv-set [s key value]
-    (swap! (:store handle) assoc key value)
-    s)
+    (if (lower/lower? handle :kv)
+      (do (lower/call handle :kv-put [key value]) s)
+      (do (swap! (:store handle) assoc key value) s)))
   (kv-delete [s key]
-    (swap! (:store handle) dissoc key)
-    s)
-  (kv-exists [s key] (contains? @(:store handle) key)))
+    (if (lower/lower? handle :kv)
+      (do (lower/call handle :kv-delete [key]) s)
+      (do (swap! (:store handle) dissoc key) s)))
+  (kv-exists [s key]
+    (if (lower/lower? handle :kv)
+      (some? (lower/call handle :kv-get [key]))
+      (contains? @(:store handle) key))))
 
 (deftype HttpReq [handle]
   cap/IHttpRequest
@@ -171,47 +198,74 @@
 (deftype HttpClient [handle]
   cap/IHttpClient
   (send-request [c request]
-    (let [f (or (:send handle)
-                (fn [r] (HttpResp. {:status 200 :body (str "echo:" (cap/request-path r))})))]
-      (f request))))
+    (if (lower/lower? handle :fetch)
+      (let [url (or (cap/request-path request) "/")
+            init {:method (or (cap/request-method request) "GET")
+                  :headers (or (cap/request-headers request) {})
+                  :body (or (cap/request-body request) "")}
+            resp (lower/call handle :fetch [url init])]
+        (HttpResp. (inherit handle (if (map? resp) resp {:status 200 :body (str resp)}))))
+      (let [f (or (:send handle)
+                  (fn [r] (HttpResp. {:status 200 :body (str "echo:" (cap/request-path r))})))]
+        (f request)))))
 
 (deftype FsDir [handle]
   cap/IDescriptor
   (open-at [d path opts]
-    (let [tree (:tree handle)
-          here (:segs handle)
-          segs (join-segs here (split-path path))
-          create (boolean (get opts :create))
-          want-dir (boolean (get opts :dir))
-          cur (walk-entries @tree segs)]
-      (cond
-        (and (nil? cur) (not create))
-        (fail (fs-cap) (fs-cap) "no-entry" (str "no such path: " path))
-        (and cur (not= :dir (:type cur)) want-dir)
-        (fail (fs-cap) (fs-cap) "not-directory" (str "not a directory: " path))
-        :else
-        (do
-          (when (and (nil? cur) create)
-            (swap! tree (fn [t]
-                          (update-tree t segs
-                                       (fn [_]
-                                         (if want-dir
-                                           {:type :dir :entries {}}
-                                           {:type :file :bytes ""}))))))
-          (FsDir. {:tree tree :segs segs :family :fs})))))
+    (if (lower/lower-fs? handle)
+      (let [name (fs-name handle path)
+            create (boolean (get opts :create))
+            cur (lower/call handle :opfs-read [name])]
+        (cond
+          (and (nil? cur) (not create))
+          (fail (fs-cap) (fs-cap) "no-entry" (str "no such path: " path))
+          :else
+          (do
+            (when (and (nil? cur) create)
+              (lower/call handle :opfs-write [name ""]))
+            (FsDir. (inherit handle {:segs (join-segs (or (:segs handle) []) (split-path path))
+                                    :family :fs})))))
+      (let [tree (:tree handle)
+            here (:segs handle)
+            segs (join-segs here (split-path path))
+            create (boolean (get opts :create))
+            want-dir (boolean (get opts :dir))
+            cur (walk-entries @tree segs)]
+        (cond
+          (and (nil? cur) (not create))
+          (fail (fs-cap) (fs-cap) "no-entry" (str "no such path: " path))
+          (and cur (not= :dir (:type cur)) want-dir)
+          (fail (fs-cap) (fs-cap) "not-directory" (str "not a directory: " path))
+          :else
+          (do
+            (when (and (nil? cur) create)
+              (swap! tree (fn [t]
+                            (update-tree t segs
+                                         (fn [_]
+                                           (if want-dir
+                                             {:type :dir :entries {}}
+                                             {:type :file :bytes ""}))))))
+            (FsDir. (inherit handle {:tree tree :segs segs :family :fs})))))))
   (stat-at [d path]
-    (let [segs (join-segs (:segs handle) (split-path path))
-          node (walk-entries @(:tree handle) segs)]
-      (if (nil? node)
-        (fail (fs-cap) (fs-cap) "no-entry" (str "no such path: " path))
-        {:type (:type node)
-         :size (if (= :file (:type node)) (count (or (:bytes node) "")) 0)
-         :path path})))
+    (if (lower/lower-fs? handle)
+      (let [text (lower/call handle :opfs-read [(fs-name handle path)])]
+        (if (nil? text)
+          (fail (fs-cap) (fs-cap) "no-entry" (str "no such path: " path))
+          {:type :file :size (count text) :path path}))
+      (let [segs (join-segs (:segs handle) (split-path path))
+            node (walk-entries @(:tree handle) segs)]
+        (if (nil? node)
+          (fail (fs-cap) (fs-cap) "no-entry" (str "no such path: " path))
+          {:type (:type node)
+           :size (if (= :file (:type node)) (count (or (:bytes node) "")) 0)
+           :path path}))))
   (read-dir [d]
-    (let [node (walk-entries @(:tree handle) (:segs handle))]
-      (if (or (nil? node) (not= :dir (:type node)))
-        (fail (fs-cap) (fs-cap) "not-directory" "read-dir: not a directory")
-        (vec (sort (keys (or (:entries node) {})))))))
+    (if (lower/lower-fs? handle)
+      (vec (sort (or (lower/call handle :opfs-list []) [])))
+      (let [node (walk-entries @(:tree handle) (:segs handle))]
+        (if (or (nil? node) (not= :dir (:type node)))
+          (fail (fs-cap) (fs-cap) "not-directory" "read-dir: not a directory")
+          (vec (sort (keys (or (:entries node) {}))))))))
   (create-dir-at [d path]
     (let [tree (:tree handle)
           segs (join-segs (:segs handle) (split-path path))
@@ -221,18 +275,23 @@
         (do (swap! tree (fn [t] (update-tree t segs (fn [_] {:type :dir :entries {}}))))
             path))))
   (unlink-at [d path]
-    (let [tree (:tree handle)
-          segs (join-segs (:segs handle) (split-path path))
-          node (walk-entries @tree segs)]
-      (if (nil? node)
-        (fail (fs-cap) (fs-cap) "no-entry" (str "unlink-at: no such path: " path))
-        (do (swap! tree (fn [t]
-                          (if (empty? segs)
-                            t
-                            (let [p (vec (butlast segs)) k (last segs)]
-                              (update-tree t p (fn [n]
-                                                 (assoc n :entries (dissoc (or (:entries n) {}) k))))))))
-            path))))
+    (if (lower/lower-fs? handle)
+      (let [name (fs-name handle path)]
+        (if (nil? (lower/call handle :opfs-read [name]))
+          (fail (fs-cap) (fs-cap) "no-entry" (str "unlink-at: no such path: " path))
+          (do (lower/call handle :opfs-delete [name]) path)))
+      (let [tree (:tree handle)
+            segs (join-segs (:segs handle) (split-path path))
+            node (walk-entries @tree segs)]
+        (if (nil? node)
+          (fail (fs-cap) (fs-cap) "no-entry" (str "unlink-at: no such path: " path))
+          (do (swap! tree (fn [t]
+                            (if (empty? segs)
+                              t
+                              (let [p (vec (butlast segs)) k (last segs)]
+                                (update-tree t p (fn [n]
+                                                   (assoc n :entries (dissoc (or (:entries n) {}) k))))))))
+              path)))))
   (rename-at [d path to-d to]
     (let [src-segs (join-segs (:segs handle) (split-path path))
           node (walk-entries @(:tree handle) src-segs)
@@ -283,25 +342,38 @@
         (do (swap! (:tree handle) (fn [t] (update-tree t segs (fn [n] (assoc n :times times)))))
             times))))
   (read-via-stream [d path]
-    (let [segs (join-segs (:segs handle) (split-path path))
-          node (walk-entries @(:tree handle) segs)]
-      (if (or (nil? node) (not= :file (:type node)))
-        (fail (fs-cap) (fs-cap) "no-entry" (str "read-via-stream: no such file: " path))
-        (FrameStreamIn. {:buf (atom (or (:bytes node) ""))}))))
+    (if (lower/lower-fs? handle)
+      (let [text (lower/call handle :opfs-read [(fs-name handle path)])]
+        (if (nil? text)
+          (fail (fs-cap) (fs-cap) "no-entry" (str "read-via-stream: no such file: " path))
+          (FrameStreamIn. (inherit handle {:buf (atom text)}))))
+      (let [segs (join-segs (:segs handle) (split-path path))
+            node (walk-entries @(:tree handle) segs)]
+        (if (or (nil? node) (not= :file (:type node)))
+          (fail (fs-cap) (fs-cap) "no-entry" (str "read-via-stream: no such file: " path))
+          (FrameStreamIn. {:buf (atom (or (:bytes node) ""))})))))
   (write-via-stream [d path]
-    (let [tree (:tree handle)
-          segs (join-segs (:segs handle) (split-path path))
-          node (walk-entries @tree segs)]
-      (when (nil? node)
-        (swap! tree (fn [t] (update-tree t segs (fn [_] {:type :file :bytes ""})))))
-      (let [node2 (walk-entries @tree segs)]
-        (if (not= :file (:type node2))
-          (fail (fs-cap) (fs-cap) "is-directory" (str "write-via-stream: is a directory: " path))
-          (let [buf (atom (or (:bytes node2) ""))]
-            (FrameStreamOut. {:buf buf
-                              :commit (fn []
-                                        (swap! tree (fn [t]
-                                                      (update-tree t segs (fn [n] (assoc n :bytes @buf))))))}))))))
+    (if (lower/lower-fs? handle)
+      (let [name (fs-name handle path)
+            existing (or (lower/call handle :opfs-read [name]) "")
+            buf (atom existing)
+            h handle]
+        (FrameStreamOut. (inherit h {:buf buf
+                                     :commit (fn []
+                                               (lower/call h :opfs-write [name @buf]))})))
+      (let [tree (:tree handle)
+            segs (join-segs (:segs handle) (split-path path))
+            node (walk-entries @tree segs)]
+        (when (nil? node)
+          (swap! tree (fn [t] (update-tree t segs (fn [_] {:type :file :bytes ""})))))
+        (let [node2 (walk-entries @tree segs)]
+          (if (not= :file (:type node2))
+            (fail (fs-cap) (fs-cap) "is-directory" (str "write-via-stream: is a directory: " path))
+            (let [buf (atom (or (:bytes node2) ""))]
+              (FrameStreamOut. {:buf buf
+                                :commit (fn []
+                                          (swap! tree (fn [t]
+                                                        (update-tree t segs (fn [n] (assoc n :bytes @buf))))))})))))))
   cap/IReadableDescriptor
   (readable-descriptor [d] d)
   cap/IWritableDescriptor

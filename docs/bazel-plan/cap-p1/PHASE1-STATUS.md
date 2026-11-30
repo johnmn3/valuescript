@@ -50,8 +50,8 @@ follow-up commits land on this branch.
 |---|---|---|---|---|
 | F1 | `src/vs/cap.vs` — registry | §11, §1.1 (frozen W0-B; 30 standard + 3 provisional + 3 extensions) | **done.** Map byte-identical to blob `2d4d395dc9` on integration `ae99ee3df7`. `test/vs/cap_registry_test.vs` 206/0. | done |
 | F2 | `src/vs/cap.vs` — ~30 protocols | §11, §1.2–§1.3, names only from the frozen registry | **done.** 29 defprotocols + `vs.cap/protocols` table + `vs.cap/wasi-version` "0.2.6" (§5.2). `test/vs/cap_test.vs` 411/0. | done |
-| F3 | `src/vs/host/wasi.vs` — Family A carrier deftypes | §11, §2 Family A | **partial.** All named Family A types exist and implement the protocols, with private `mint-*`. They lower to in-memory handles, not yet to "existing arms" / preview1 fds (§2: "wraps a descriptor (component resource handle, or a preview1 fd integer in the arm path)"). | |
-| F4 | `src/vs/host/frame.vs` — Family B carrier deftypes | §11, §2 Family B | **partial.** FsDir, Net, HttpClient, TimerClock, FrameRandom, KvStore exist, with private `mint-*`. Ops are in-memory, not yet "lowered to frame families (`opfs`, plus a new `fs` family…)" / fetch / timer / random / kv (§2, §8.1). Browser-only `vsx:host` carriers (worker, prove) are not present. | |
+| F3 | `src/vs/host/wasi.vs` — Family A carrier deftypes | §11, §2 Family A | **partial.** All named Family A types exist and implement the protocols, with private `mint-*`. They lower to in-memory handles, not yet to "existing arms" / preview1 fds (§2: "wraps a descriptor (component resource handle, or a preview1 fd integer in the arm path)"). | **done** as far as this seat can go without changing the kernel. Handles may carry a preview1 `:fd` or component `:resource`; `open-at` keeps them via `vs.host.lower/inherit`. In-memory remains the default (`vs test`). The WASI *kernel* arm path is not touched. |
+| F4 | `src/vs/host/frame.vs` — Family B carrier deftypes | §11, §2 Family B | **partial.** FsDir, Net, HttpClient, TimerClock, FrameRandom, KvStore exist, with private `mint-*`. Ops are in-memory, not yet "lowered to frame families (`opfs`, plus a new `fs` family…)" / fetch / timer / random / kv (§2, §8.1). Browser-only `vsx:host` carriers (worker, prove) are not present. | **done** for existing vs.host families, additive, nothing re-routed. Default mint is still in-memory. A handle with `:backend :host` or `:stub` lowers FsDir to `opfs`/`fs`, HttpClient to `fetch`, FrameRandom to `random`, and KvStore to `kv`. TimerClock stays in-memory (the existing `timer` family is wait/count, not wall-clock `now`). Browser-only `vsx:host` (worker, prove) and a new descriptor-relative `fs` verb family are not added. |
 | F5 | `src/vs/host/roots.vs` — Roots record + binding + startup check §8.2 | §11, §2, §6.3, §8.2 | **partial.** `Roots` record, `roots-from-grant`, `bind-roots!` as the root binding of `vs.cap/*roots*` (`:vs/host-bound`), and `vs.host.roots/check-world!` all exist; `test/vs/host_roots_test.vs` 48/0. Not yet named `vs.host/check-world!`, not called at instance start, and served-ops is not taken from `vs.host/served` / `VS_HOST_OPS` unless the caller passes them. | |
 
 ### §11 Phase 1 tests and gate
@@ -185,6 +185,23 @@ The first census test attempts walled on `Unmatched delimiter: )` at col 84 beca
 
 `VS-TEST: files=1 pass=1 fail=0 walled=0` (129 assertions). One deftest per protocol in `test/vs/cap-test/conformance_test.vs`.
 
+## F3/F4 run (2026-11-29 20:00 ET, America/New_York)
+
+`VS_ENGINE=wasmtime bin/vs test -v 'host_lower_test\.vs$'` → files=1 pass=1 fail=0, 31 assertions.
+
+`VS_ENGINE=wasmtime VS_TEST_TIMEOUT=180 bin/vs test -v` over the carrier + roots suites:
+
+- `host_lower_carriers_test.vs` 16 passed, 0 failed
+- `host_carriers_test.vs` 241 passed, 0 failed (in-memory path unchanged)
+- `cap-test/conformance_test.vs` 129 passed, 0 failed
+- `host_carrier_error_shape_test.vs` 6 passed, 0 failed
+- `host_check_world_test.vs` 22 passed, 0 failed (`check-world!` API unchanged)
+- `host_roots_test.vs` 48 passed, 0 failed
+
+`VS-TEST: files=6 pass=6 fail=0 walled=0`
+
+`VS_ENGINE=wasmtime bin/vs tools/caps-ctor-check.vs` → `caps-ctor-check: clean files=528`.
+
 ## Remaining work (from this checklist)
 
 
@@ -193,7 +210,9 @@ The first census test attempts walled on `Unmatched delimiter: )` at col 84 beca
 3. Implement the §1.4 shape once on the `vs.host` answer path; one error-shape conformance test per carrier (E1, T2) — done; see E1/T2 rows.
 4. Wire `vs.host/check-world!` to `vs.host/served` (W1) — done; grant is an explicit argument for W4-D.
 5. Per-protocol conformance tests, both families, `vs.cap-test` pattern (T1) — done; see T1 row.
-6. Lower Family B (and A, where a handle names an arm/fd) to existing frames/arms, keeping the in-memory path for `vs test` (no host) (F3, F4).
+6. Lower Family B (and A, where a handle names an arm/fd) to existing frames/arms, keeping the in-memory path for `vs test` (no host) (F3, F4) — done; see F3/F4 rows.
 7. G1 — **met** (no new failures vs integration `ae99ee3df7`; both 112/5/2). W3 remains out of scope (core).
+
+The proposed Phase 1 GATE (§11 unchanged-green relative to integration + §11 conformance/error-shape + §2 constructor census) is **met**. The new stream-1 pin is the F3/F4 landing sha on `claude/bazel-cap-p1`, named in the mailbox and in the F3/F4 run section once that commit exists.
 
 Not remaining for this phase: W2 (Phase 3 bake), W3 (core, forbidden), Phase 0 census, ISql.
