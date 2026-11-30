@@ -875,3 +875,17 @@ YOURS: post your release unit's GATE STATUS now, for jolt-clj-body's batch-C com
 - Next: runner-neutral items only.
 - Blocked: none.
 - QUESTION: none.
+
+## cohost — 2:50 PM ET
+- Lane: track A (claude/perf-endive-jit), runner-neutral only.
+- Gate: invs-endive-test passes (8 assertions, 0 failures); build_jit_test passes (VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900); fib prints 196418 on the tip.
+- Moved:
+  - 113425137e removes the wasmtime-only `-Dvs.wasmtime.compile` switch: its settings, `cache=<toml>`, the Winch guard and the bindings only it used. The module cache key is unchanged, the runner path, FFM handle and guard, and module cache stay, and endive-wasm-split keeps only its runner-neutral analysis.
+  - 7a56960d89 adds `vs.host.endive-jit-reuse`, a probe of what endive's public API lets a per-function cache reuse, with receipt cold/endive-jit-reuse.txt and a REPORT section.
+- Evidence (endive 1.2.0, n=9 medians, load 15-17): fib cold 1898 / hit 288 ms; mini-core cold 2066 / hit 257 ms.
+  - fib and mini-core share 9971 of 9996 bodies, and 10058 of 10109 generated classes (one function per class).
+  - endive's Cache is whole-module, keyed by the module digest.
+  - Its only partial-compile knob (withInterpretedFunctions) fails on the 9971 shared functions: CompiledMachine.<init> exceeds the 64 KB method limit.
+- Next: per-function cache on hold for the QUESTION.
+- Blocked: per-function compile cache on endive.
+- QUESTION: the per-function cache needs either splicing cached class files into endive's private compiled blob (relying on its internal generated-class layout) or a change in endive itself. Which, if either, may we do?
