@@ -37,3 +37,14 @@ its first byte, so the caller can keep it as `:pending`.
 ## Measured now (no row), box, allocation per line (vs.memstat, 2,000-line run less 1,000-line run)
 
 See PROGRESS.md, "-z status": lalloc rows U8-LF against LF.
+
+## Implemented on grok/fast-lines-z (2026-11-29/30 ET)
+
+The row is in `src/vs/kernel/wasm/program_runtime.vs` as
+`prog:vs.core/rt-utf8-valid-end`. Callers (`Charset/-utf8-decode-part`,
+`InputStreamReader/-read-text`, `clojure.java.io` file-reader) compare it to
+`vs.core/rt-strlen` (the byte length). On this tip `count` of a UTF-8 string is
+code points, so a `count` comparison would miss the fast path on every non-ASCII
+input. Stream 1 still has to land the kernel/runtime re-encode; the local land
+used for verification is builder `8a57b3351de3d62f`.
+

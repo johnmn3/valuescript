@@ -48,14 +48,6 @@
           (reset! st (assoc s :buf (subvec buf k)))
           (subvec buf 0 k))))))
 
-(defn- ascii-bytes?
-  "are all the bytes of `bs` below 0x80 — answered from the leaf's index word, which only a leaf past 10,216 bytes
-   carries (a smaller one answers false: the decoder reads it)"
-  [bs]
-  (if (> (count bs) 10216)
-    (do (vs.core/char-count bs) (not= 0 (vs.core/rt-text-ascii-base bs)))
-    false))
-
 (defn -read-text
   "`-readText`: the next decoded text, a string (at most `n` bytes are read for it), nil at end of input"
   [this n]
@@ -73,8 +65,13 @@
                 (do (reset! st (assoc s :eof true)) nil)
                 (do (reset! st (assoc s :eof true :pending ""))
                     (first (cs/-decode-part (get s :cs) (get s :pending) true))))
-            (and (= "" (get s :pending)) (= "UTF-8" (get s :cs)) (ascii-bytes? bs))
-              bs
+            (and (= "" (get s :pending)) (= "UTF-8" (get s :cs)))
+              (let [v (vs.core/rt-utf8-valid-end bs 0)]
+                (if (= v (vs.core/rt-strlen bs))
+                  bs
+                  (let [[txt k] (cs/-utf8-decode-at bs 0 v false)]
+                    (reset! st (assoc s :pending (subs bs k)))
+                    txt)))
             :else
               (let [all (bytes (get s :pending) bs)
                     [txt k] (cs/-decode-part (get s :cs) all false)]

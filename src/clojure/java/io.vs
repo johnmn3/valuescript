@@ -161,7 +161,8 @@
       (let [p (java.io.File/-stream-path fl)
             r (java.io.File/-hread p)]
         (if (number? r) (java.io.File/-fnf p r))
-        (java.io.BufferedReader/-of-text (java.nio.charset.Charset/-decode "UTF-8" r) 8192)))))
+        (let [txt (if (= (vs.core/rt-utf8-valid-end r 0) (vs.core/rt-strlen r)) r (java.nio.charset.Charset/-decode "UTF-8" r))]
+          (java.io.BufferedReader/-of-text txt 8192))))))
 
 (defn- file-writer [x opts]
   (let [fl (if (utf8? opts) (file-of x) nil)]

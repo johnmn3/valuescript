@@ -169,20 +169,28 @@
               4)))
       :else -1)))
 
+(defn -utf8-decode-at
+  "decodes UTF-8 `bs` starting from valid prefix end `v` with initial run start `k`"
+  [bs k v eof?]
+  (let [n (vs.core/rt-strlen bs)]
+    (if (= v n)
+      [(if (= k 0) bs (subs bs k n)) n]
+      (loop [j v run k out []]
+        (if (>= j n)
+          [(apply str (if (< run j) (conj out (subs bs run j)) out)) n]
+          (let [u (utf8-unit bs j n eof?)]
+            (cond
+              (> u 0) (recur (vs.core/rt-utf8-valid-end bs (+ j u)) run out)
+              (= u 0) [(apply str (if (< run j) (conj out (subs bs run j)) out)) j]
+              :else (let [j2 (- j u)]
+                      (recur (vs.core/rt-utf8-valid-end bs j2) j2 (conj (if (< run j) (conj out (subs bs run j)) out) "�"))))))))))
+
 (defn -utf8-decode-part
   "decodes the UTF-8 byte string `bs` from byte `k` with REPLACE: [text next] — `text` the characters, valid runs
    copied and each malformed unit one U+FFFD; `next` the byte where decoding stopped: (count bs), or, unless `eof?`,
    the start of an incomplete character at the end that the next bytes may finish"
   [bs k eof?]
-  (let [n (count bs)]
-    (loop [j k run k out []]
-      (if (>= j n)
-        [(apply str (if (< run j) (conj out (subs bs run j)) out)) n]
-        (let [u (utf8-unit bs j n eof?)]
-          (cond
-            (> u 0) (recur (+ j u) run out)
-            (= u 0) [(apply str (if (< run j) (conj out (subs bs run j)) out)) j]
-            :else (recur (- j u) (- j u) (conj (if (< run j) (conj out (subs bs run j)) out) "�"))))))))
+  (-utf8-decode-at bs k (vs.core/rt-utf8-valid-end bs k) eof?))
 
 ;; ── UTF-16 / UTF-32 ──────────────────────────────────────────────────────────────────────────────────────
 (defn- u16-bytes [u be?]

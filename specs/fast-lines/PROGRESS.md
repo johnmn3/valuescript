@@ -193,3 +193,46 @@ probes only.
 Next gap claim: **c21 throwaway per-event lines**. Analysis: write-through string building, a linear string builder
 whose single-use result is appended straight into the writer / socket buffer, so no line object exists; the read
 side's batched buffer is the mirror of it.
+
+## Native UTF-8 row on grok/fast-lines-z (2026-11-29/30 ET)
+
+`vs.core/rt-utf8-valid-end` is now a program-runtime row (landed locally as builder
+`8a57b3351de3d62f`, core `262566b6d5a96b27`, off-tree at
+`/workspace/1brc-z/work-brc2/link/land`; kernel encode parity 3105/3105, speed gate
+0.95 PASS). Callers compare the row to `vs.core/rt-strlen` (byte length), not
+`count` (code points on this tip). Valid UTF-8 is the string; incomplete / overlong /
+surrogate / >U+10FFFF units fall through to the existing REPLACE decoder.
+
+Verification (this box, `VALUESCRIPT_PATH`=that land, `VS_ENGINE=wasmtime`, data under
+the worktree preopen). Merge of `origin/claude/zealous-lamport-t99phl` is under the
+lane tip as `d47b10d8e4` (sources only afterwards):
+
+- Native row check: 18/18 (valid mixed text equals the literal; incomplete sequences
+  stop at the first cut-off byte; overlongs, surrogates, bytes above U+10FFFF, and
+  bad starts stop at 0).
+- lsprobe u8 / bad8: line-seq equals readLine (u8: "héllo wörld", "日本語 😀", CRLF / lone
+  CR / empty / no final newline; bad8: malformed units become U+FFFD).
+- lsedge, 6 modes (ls / rl / rls × file / stream) on `edge.txt` (CRLF, lone CR, empty
+  lines, a 150,000-byte line, no final newline): all six byte-identical, sha12
+  `48f7d64d9501`, 7 lines, matching a JDK-style split of this file.
+- lc4g over the sparse 4,700,000,028-byte file: available 2147483647, skipped
+  4,700,000,000, tail-lines 3 ("tail-1;héllo" "tail-2" "tail-3").
+- wcu-plain (line-seq vs readLine, no `str/trim`) over 200k mixed-CRLF UTF-8 lines:
+  200,000 = 200,000. The stock `wcu.vs` still trips `ClassCastException` "not a
+  character" inside `clojure.string/trim`; the same throw happens on the literal
+  `"héllo😀 world 0 café"` (blank? passes, trim fails). That is a trim / char path
+  on this tip, not the reader — line-seq and readLine already agree.
+- Tests: `line_view_test` 78/0, `pkt_a6b_java_io_test` 26/0; `VS-TEST: files=2 pass=2
+  fail=0 walled=0`.
+- vanilla_stream, `VS_ROW` unset, `VS_F6=0`, equals cfast at 1w and 4w:
+  v500k sha12 `5876a4408aec`, m5 sha12 `1574a5dda1af`. fold-ms (informational,
+  load1 6.1–6.8): v500k 3969 / 2470; m5 37476 / 19011.
+- Reader timings on g500k / g5m (informational; load1 9.4–11.4, not the 3.3–3.8 calm
+  window): lc_lseq2 g500k count-ms 3363 · sum-ms 3330 (6.7 µs/line), sum 2,499,750,000;
+  lc_rl g500k 10759 ms (count+sum in one loop); lc_split2 g500k count-ms 712 · sum-ms
+  1244; lc_split2 g5m count-ms 7566 · sum-ms 13612, 5,000,000 lines, sum 24,997,500,000.
+  All three g500k probes agree on the sum.
+
+Nothing here is landed on stream 1. The row needs that kernel/runtime re-encode to
+be in the published builder.
+
