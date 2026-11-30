@@ -147,6 +147,13 @@
                     acc (:caps r)))
           {} rows))
 
+(defn capability-map
+  "the leg's capability map on file (the ruling's \"no map on file = fail\"): one row an import, in section
+   order, [module name [capability …sorted]] — exactly the Layer-2 rows build-proof maps. The JVM point
+   enforces from this map, so all three points decide from one table."
+  [rows]
+  (mapv (fn [r] [(:module r) (:name r) (vec (sort (:caps r)))]) rows))
+
 (defn admit
   "The grant check shared by the in-VS and the wasmtime execution points. -> {:label :leg :bytes
    :digest :reach (the leg's full mapped reach, its ceiling) :grant (spawn grant = caps.edn ∩ policy)
@@ -170,9 +177,10 @@
            need (into reach (or (:request opts) #{}))
            outside (into (sorted-set) (remove grant need))
            extras (extras-by-import (:imports pm) outside)
+           capmap (capability-map (:imports pm))
            r (mask-roots (roots/roots-from-grant (roots-grant grant opts) :wasi) grant)
            base {:label label :leg leg :digest digest :outside outside :extras extras
-                 :grant grant :reach reach}
+                 :grant grant :reach reach :capmap capmap}
            cw (try (roots/check-world! (into #{} (filter roots-representable need)) r #{}) nil
                    (catch :default e e))]
        (cond
@@ -463,3 +471,21 @@
   ([jar-bytes leg nam] (run-jar! jar-bytes leg nam {}))
   ([jar-bytes leg nam opts]
    (run-leg! (instantiate! jar-bytes leg opts) nam (or (:call-args opts) []))))
+
+;; ── execution point 1: JVM + endive JIT (teavm-driver's runner, claude/bazel-w7-jvm-runner) ──────────
+
+(defn capmap-edn
+  "the capability-map file the JVM point reads: the leg's sha256 and its rows (canonical, one line)"
+  [a]
+  (str (pr-str {:leg-sha256 (:digest a) :label (:label a) :leg (:leg a) :imports (:capmap a)}) "\n"))
+
+(defn jvm-plan
+  "Execution point 1: the same admission, then the JVM argv (hosts/jvm alias :endive-point, which runs the
+   leg on endive's JIT through teavm-driver's tier-2 JIT cache and enforces the grant itself from the
+   capability map). opts :jar-path :cache :capmap-path (strings) plus admit's. A refused leg gets no argv."
+  [jar-bytes leg opts]
+  (let [a (admit jar-bytes leg opts)]
+    (assoc (dissoc a :roots :bytes)
+           :argv (vec (concat ["clojure" "-M:endive-point" (:jar-path opts)
+                               "--cache" (:cache opts) "--leg" (name leg) "--capmap" (:capmap-path opts)]
+                              (if (:policy opts) ["--policy" (str/join "," (sort (:policy opts)))] []))))))

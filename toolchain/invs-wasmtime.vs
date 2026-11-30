@@ -5,6 +5,9 @@
    caps.edn grant (one line, space-separated: no element carries a space). A refused leg is NOT written
    and gets no argv.
      invs-wasmtime --jar <x.jar> --leg <sister> -o <leg.wasm> [--preopen <dir>]
+     invs-wasmtime --point jvm --jar <x.jar> --leg <sister> --cache <dir> --capmap <leg.capmap.edn>
+       (the JVM point: same admission, prints the endive-point argv; --capmap writes the leg's capability
+        map, admitted or refused — the file the JVM point enforces from)
      invs-wasmtime --fixtures <dir> --lock <bazel.lock.edn>   (write the W7-C fixture legs + jars)
    Paths are read against $PWD. Run compiled, `/` preopened as `/` (as build-jar). Exit 0 admitted (or
    fixtures written) · 1 refused (prints `REFUSED <capability> <type>: <message>`) · 2 usage."
@@ -37,7 +40,8 @@
       m
       (let [f (first a) r (rest a)
             k (get {"--jar" :jar "--leg" :leg "-o" :out "--out" :out "--preopen" :preopen
-                    "--fixtures" :fixtures "--lock" :lock} f)]
+                    "--fixtures" :fixtures "--lock" :lock
+                    "--capmap" :capmap "--point" :point "--cache" :cache} f)]
         (if (or (nil? k) (empty? r)) (usage!) (recur (rest r) (assoc m k (first r))))))))
 
 (defn- sister-kw [s]
@@ -54,18 +58,28 @@
                       " leg sha256 " (sha/hex leg)))))
     0))
 
+(defn- write-capmap! [m a]
+  (when (:capmap m) (write-bytes! (abs-path (:capmap m)) (run/capmap-edn a))))
+
 (defn- plan! [m]
-  (let [j (read-bytes (abs-path (:jar m)))]
+  (let [j (read-bytes (abs-path (:jar m)))
+        leg (sister-kw (:leg m))
+        jvm? (= "jvm" (:point m))]
     (when (nil? j) (throw (ex-info (str "cannot read jar " (:jar m)) {:type :invs-wasmtime/missing-jar})))
     (try
-      (let [p (run/wasmtime-plan j (sister-kw (:leg m)) (:out m) {:preopen (:preopen m)})]
-        (write-bytes! (abs-path (:out m)) (:bytes p))
+      (let [p (if jvm?
+                (run/jvm-plan j leg {:jar-path (:jar m) :cache (or (:cache m) "jit-cache")
+                                     :capmap-path (or (:capmap m) "leg.capmap.edn")})
+                (run/wasmtime-plan j leg (:out m) {:preopen (:preopen m)}))]
+        (write-capmap! m p)
+        (when-not jvm? (write-bytes! (abs-path (:out m)) (:bytes p)))
         (println (str "ADMITTED " (:label p) " leg " (:leg p) " jar sha256 " (sha/hex j)
                       " leg sha256 " (:digest p)))
         (println (str/join " " (:argv p)))
         0)
       (catch Exception e
         (let [d (ex-data e)]
+          (when (:capmap d) (write-capmap! m d))
           (println (str "REFUSED " (:capability d) " " (:type d) ": " (ex-message e)))
           1)))))
 
@@ -73,7 +87,7 @@
   (let [m (parse-args args)]
     (cond
       (:fixtures m) (if (:lock m) (fixtures! (:fixtures m) (:lock m)) (usage!))
-      (and (:jar m) (:leg m) (:out m)) (plan! m)
+      (and (:jar m) (:leg m) (or (:out m) (= "jvm" (:point m)))) (plan! m)
       :else (usage!))))
 
 (System/exit (main (vec *command-line-args*)))
