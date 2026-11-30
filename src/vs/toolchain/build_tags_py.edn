@@ -1,0 +1,175 @@
+;; Python stdlib import/call analysis table (IMPL-PLAN §3.6 Layer-1 tagger, W4-B).
+;; Capability names are only keys of vs.cap/capabilities (W0-B freeze). There is
+;; no second list.
+;;
+;; Families → protocols were derived from vs.cap and from
+;; vs.toolchain.build-proof/frame-caps (the capability plan's §8.1 convergence
+;; table as landed in W1-D). The wasi-capability-mapping IMPL-PLAN (§1.3 / §8.1)
+;; is not reachable on this box (no local tree; github.com/johnmn3/wasi-capability-mapping
+;; is not found). Family landings used here:
+;;   :fs      wasi:filesystem/types, wasi:filesystem/preopens  (plus wasi:io/streams when the surface reads/writes)
+;;   :timer   wasi:clocks/wall-clock, wasi:clocks/monotonic-clock
+;;   :random  wasi:random/random
+;;   :net     wasi:sockets/network, tcp, tcp-create-socket, udp, udp-create-socket, ip-name-lookup
+;;   :http    wasi:http/types + outgoing-handler (client) or incoming-handler (server)
+;;   :env     wasi:cli/environment
+;;   :stdio   wasi:cli/stdin, wasi:cli/stdout, wasi:cli/stderr, wasi:io/streams
+;;   :exit    wasi:cli/exit
+;;
+;; :modules  stdlib module (or package root) → {:caps #{registry names}}
+;;           An empty set means a known pure/compute surface: no host capability, and
+;;           not a table gap.
+;; :calls    "module.qualname" → {:caps #{…}}  (refines or replaces the module default
+;;           when that exact call is seen; unioned with other surfaces).
+;; :ungrantable  surfaces that must be findings, never tags. process-spawn
+;;           (subprocess, os.system, …) has no registry capability that covers it.
+;; A stdlib (or other) import/call in neither :modules, :calls, nor :ungrantable
+;; is a table-gap finding naming the module or call — never silently tagged nothing.
+{:version 1
+ :modules
+ {"pathlib"        {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"}}
+  "os.path"        {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "os"             {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:cli/environment"}}
+  "shutil"         {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"}}
+  "tempfile"       {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"}}
+  "glob"           {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "fnmatch"        {:caps #{}}
+  "fileinput"      {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"}}
+  "io"             {:caps #{"wasi:io/streams"}}
+  "pathlib.Path"   {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"}}
+  "time"           {:caps #{"wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}}
+  "datetime"       {:caps #{"wasi:clocks/wall-clock"}}
+  "calendar"       {:caps #{}}
+  "random"         {:caps #{"wasi:random/random"}}
+  "secrets"        {:caps #{"wasi:random/random"}}
+  "socket"         {:caps #{"wasi:sockets/network" "wasi:sockets/instance-network"
+                            "wasi:sockets/tcp" "wasi:sockets/tcp-create-socket"
+                            "wasi:sockets/udp" "wasi:sockets/udp-create-socket"
+                            "wasi:sockets/ip-name-lookup"}}
+  "ssl"            {:caps #{"wasi:sockets/network" "wasi:sockets/tcp" "wasi:sockets/tcp-create-socket"}}
+  "select"         {:caps #{"wasi:io/poll" "wasi:sockets/network"}}
+  "selectors"      {:caps #{"wasi:io/poll"}}
+  "urllib"         {:caps #{"wasi:http/types" "wasi:http/outgoing-handler"}}
+  "urllib.request" {:caps #{"wasi:http/types" "wasi:http/outgoing-handler"}}
+  "urllib.parse"   {:caps #{}}
+  "urllib.error"   {:caps #{}}
+  "http"           {:caps #{"wasi:http/types"}}
+  "http.client"    {:caps #{"wasi:http/types" "wasi:http/outgoing-handler"}}
+  "http.server"    {:caps #{"wasi:http/types" "wasi:http/incoming-handler"}}
+  "sys"            {:caps #{"wasi:cli/environment" "wasi:cli/exit"
+                            "wasi:cli/stdin" "wasi:cli/stdout" "wasi:cli/stderr"
+                            "wasi:io/streams"}}
+  "argparse"       {:caps #{"wasi:cli/environment"}}
+  "getopt"         {:caps #{"wasi:cli/environment"}}
+  "logging"        {:caps #{"wasi:cli/stderr" "wasi:io/streams"}}
+  "json"           {:caps #{}}
+  "re"             {:caps #{}}
+  "math"           {:caps #{}}
+  "cmath"          {:caps #{}}
+  "decimal"        {:caps #{}}
+  "fractions"      {:caps #{}}
+  "statistics"     {:caps #{}}
+  "collections"    {:caps #{}}
+  "itertools"      {:caps #{}}
+  "functools"      {:caps #{}}
+  "operator"       {:caps #{}}
+  "copy"           {:caps #{}}
+  "pprint"         {:caps #{}}
+  "textwrap"       {:caps #{}}
+  "string"         {:caps #{}}
+  "struct"         {:caps #{}}
+  "array"          {:caps #{}}
+  "enum"           {:caps #{}}
+  "typing"         {:caps #{}}
+  "dataclasses"    {:caps #{}}
+  "abc"            {:caps #{}}
+  "contextlib"     {:caps #{}}
+  "warnings"       {:caps #{}}
+  "types"          {:caps #{}}
+  "keyword"        {:caps #{}}
+  "heapq"          {:caps #{}}
+  "bisect"         {:caps #{}}
+  "weakref"        {:caps #{}}
+  "copyreg"        {:caps #{}}
+  "reprlib"        {:caps #{}}
+  "numbers"        {:caps #{}}
+  "base64"         {:caps #{}}
+  "binascii"       {:caps #{}}
+  "hashlib"        {:caps #{}}
+  "hmac"           {:caps #{}}
+  "html"           {:caps #{}}
+  "xml"            {:caps #{}}
+  "csv"            {:caps #{}}
+  "unicodedata"    {:caps #{}}
+  "codecs"         {:caps #{}}
+  "locale"         {:caps #{"wasi:cli/environment"}}
+  "gettext"        {:caps #{"wasi:filesystem/types"}}
+  "platform"       {:caps #{"wasi:cli/environment"}}
+  "errno"          {:caps #{}}
+  "gc"             {:caps #{}}
+  "atexit"         {:caps #{}}
+  "traceback"      {:caps #{}}
+  "linecache"      {:caps #{"wasi:filesystem/types"}}
+  "inspect"        {:caps #{}}
+  "dis"            {:caps #{}}
+  "ast"            {:caps #{}}
+  "token"          {:caps #{}}
+  "tokenize"       {:caps #{"wasi:io/streams"}}
+  "builtins"       {:caps #{}}
+  "__future__"     {:caps #{}}}
+ :calls
+ {"time.time"          {:caps #{"wasi:clocks/wall-clock"}}
+  "time.time_ns"       {:caps #{"wasi:clocks/wall-clock"}}
+  "time.gmtime"        {:caps #{"wasi:clocks/wall-clock"}}
+  "time.localtime"     {:caps #{"wasi:clocks/wall-clock"}}
+  "time.ctime"         {:caps #{"wasi:clocks/wall-clock"}}
+  "time.strftime"      {:caps #{"wasi:clocks/wall-clock"}}
+  "time.strptime"      {:caps #{"wasi:clocks/wall-clock"}}
+  "time.monotonic"     {:caps #{"wasi:clocks/monotonic-clock"}}
+  "time.monotonic_ns"  {:caps #{"wasi:clocks/monotonic-clock"}}
+  "time.perf_counter"  {:caps #{"wasi:clocks/monotonic-clock"}}
+  "time.perf_counter_ns" {:caps #{"wasi:clocks/monotonic-clock"}}
+  "os.environ"         {:caps #{"wasi:cli/environment"}}
+  "os.getenv"          {:caps #{"wasi:cli/environment"}}
+  "os.putenv"          {:caps #{"wasi:cli/environment"}}
+  "os.getcwd"          {:caps #{"wasi:filesystem/preopens" "wasi:filesystem/types"}}
+  "os.listdir"         {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "os.mkdir"           {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "os.remove"          {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "os.unlink"          {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "os.rename"          {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "os.stat"            {:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}}
+  "sys.argv"           {:caps #{"wasi:cli/environment"}}
+  "sys.exit"           {:caps #{"wasi:cli/exit"}}
+  "sys.stdin"          {:caps #{"wasi:cli/stdin" "wasi:io/streams"}}
+  "sys.stdout"         {:caps #{"wasi:cli/stdout" "wasi:io/streams"}}
+  "sys.stderr"         {:caps #{"wasi:cli/stderr" "wasi:io/streams"}}}
+ :ungrantable
+ {"subprocess"         {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "subprocess.run"     {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "subprocess.call"    {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "subprocess.check_call" {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "subprocess.check_output" {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "subprocess.Popen"   {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.system"          {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.popen"           {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.spawnl"          {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.spawnle"         {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.spawnlp"         {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.spawnlpe"        {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.spawnv"          {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.spawnve"         {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.spawnvp"         {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.spawnvpe"        {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.execl"           {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.execle"          {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.execlp"          {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.execlpe"         {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.execv"           {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.execve"          {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.execvp"          {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.execvpe"         {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.fork"            {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.forkpty"         {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.posix_spawn"     {:kind :process-spawn :reason "no registry capability covers process-spawn"}
+  "os.posix_spawnp"    {:kind :process-spawn :reason "no registry capability covers process-spawn"}}}

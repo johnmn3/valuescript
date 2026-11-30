@@ -10,6 +10,8 @@ build/
 !/src/vs/build/
 # Re-include the Wave-2 gate harness (plan §4.1: new suites land in test/vs/build/).
 !/test/vs/build/
+# Re-include the miniature / finding fixtures (the `build/` rule would mask test-fixtures/build/).
+!/test-fixtures/build/
 # … and a record directory named `build` (a definition named build: eve.hamt-batch/build) — records/ is a tree of
 # definitions, never build output. MEASURED: release/vs checked out fresh read 2 stale records against its missing dir
 !/records/**/build/
@@ -50,3 +52,9 @@ __pycache__/
 
 # Clojure CLI classpath cache (the Carve / Splint runs make it)
 .cpcache/
+
+# local wasm CPython prefix / python.wasm copies (not in git)
+.lpy-cache/
+# W4-B measured WASI traces (*.log is ignored globally)
+!/docs/bazel-lanes/w4-basilisp/evidence/
+!/docs/bazel-lanes/w4-basilisp/evidence/**/*.log
