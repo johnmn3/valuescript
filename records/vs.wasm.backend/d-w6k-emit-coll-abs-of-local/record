@@ -15,4 +15,4 @@ leaf fn 8 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/w6k-s
 layout none
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

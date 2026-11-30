@@ -1,0 +1,8 @@
+JVM: Clojure 1.12.0 / JDK 21
+literal (/ 1.0 0) ["class java.lang.Double" ##Inf]
+locals (let [a 1.0 b 0] (/ a b)) ["class java.lang.Double" ##Inf]
+boxed (/ (g 0) (g 1)) THROWS class java.lang.ArithmeticException
+literal (/ 1.0 0.0) ["class java.lang.Double" ##Inf]
+boxed (/ (g 0) (g 2)) THROWS class java.lang.ArithmeticException
+literal (/ 1 0.0) ["class java.lang.Double" ##Inf]
+boxed (/ (g 3) (g 2)) THROWS class java.lang.ArithmeticException

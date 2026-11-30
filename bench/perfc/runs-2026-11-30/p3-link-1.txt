@@ -1,0 +1,10 @@
+Mon Nov 30 15:58:38 UTC 2026
+VS-BUILD stale set: 0 records in 0 files (11:09:32 AM ET)
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (11:09:32 AM ET)
+VS-BUILD RECORDS-CHECK: definitions 18750 · stale 0 · doubled 0 · layout value 13140 c (11:10:59 AM ET)
+VS-BUILD linked /home/user/valuescript/.claude/worktrees/agent-a1db45b3b75e9626b/.work/pair/link/byform.wasm c6b24660499cb327 (11:18:21 AM ET)
+
+real	19m43.463s
+user	11m26.023s
+sys	0m8.249s
+exit=0
