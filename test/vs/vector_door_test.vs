@@ -40,3 +40,21 @@
   (testing "a non-number in the middle is the language's error"
     (is (thrown? Exception (sum (vec (concat (range 5) [:a] (range 5 10))))))
     (is (thrown? Exception (sum-inc (vec (concat (range 5) [nil] (range 5 10))))))))
+
+;; P2b (2026-11-30): the two bar sites as C9 and PAR emit them — v a parameter (above) and v built by a let in the defn; C9's
+;; rerun (the code a one-worker C9 site runs: one slice plan, so prog-h-c9-site-s reruns the written form) is F1's door, and
+;; the mapped site, re-spelled by C9 as a reduce of an eduction, reaches the door through f1-view-site. An overflow is
+;; Clojure's exception through the rerun, a Double the serial rounding.
+(defn sum-let [n] (let [v (vec (range n))] (reduce + 0 v)))
+(defn sum-inc-let [n] (let [v (vec (range n))] (reduce + 0 (map inc v))))
+(defn sum-of [v] (reduce + 0 v))
+
+(deftest the-bar-sites-let-bound-and-the-rerun-contract
+  (let [[r n] (allocs (fn [] (sum-let 1000)))] (is (= 499500 r)) (is (< n 50)))
+  (let [[r n] (allocs (fn [] (sum-inc-let 1000)))] (is (= 500500 r)) (is (< n 50)))
+  (testing "a sum past Long/MAX_VALUE throws as the serial reduce"
+    (is (thrown? Exception (sum-of (assoc (vec (repeat 1000 0)) 500 9223372036854775807 501 1)))))
+  (testing "a sum whose partial passes 2^62 answers the serial value"
+    (is (= 9223372036854775800 (sum-of (assoc (vec (repeat 1000 0)) 10 -10 600 9223372036854775800 900 10)))))
+  (testing "Doubles: the serial rounding"
+    (is (= 4.25 (sum-of [0.5 1.5 2.25])))))

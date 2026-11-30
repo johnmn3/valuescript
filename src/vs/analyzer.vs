@@ -5573,6 +5573,7 @@
 ;; Before: both ran the stage runner a call per stage and element under a 2-3x slower reduce than the transduce row the
 ;; U3 bar compares it with (MEASURED on CP17 9556c54e, lane D3: sequence 14,026 ms, eduction 15,366 ms against transduce's
 ;; 5,667 at 10^6)
+(declare f1-nored-f)
 (defn f1-view-site [f locals ns]
   (let [c (form-nth f 3)
         nc (form-count c)
@@ -5596,7 +5597,9 @@
         (if (= m 0)
           nil
           (if (nil? bad)
-            (make-vector (accumulator-6 "reduce" (form-nth f 1) (form-nth f 2) (form-nth parts 0) gs (form-nth c (- nc 1))))
+            ;; F through f1-nored-f, as f1-site0's reduce arms (P2b, 2026-11-30): C9 re-spells every mapped reduce into this
+            ;; eduction shape, and an unqualified + kept F1's door off it (bench/perfc/runs-2026-11-30/p2b-route-facts.txt)
+            (make-vector (accumulator-6 "reduce" (f1-nored-f (form-nth f 1) locals ns) (form-nth f 2) (form-nth parts 0) gs (form-nth c (- nc 1))))
             (do (f1-why-off! "purity" (f1-fn-name (form-nth gs bad))) nil)))))))
 ;; (into [] XF X) as Clojure 1.12's into/3 defines it for an IEditableCollection target — (persistent! (transduce XF
 ;; conj! (transient []) X)), the empty literal carrying no metadata (into keeps a target's, the rewrite would not) — when XF is a step or a comp of steps (f1-xf-steps), else
@@ -5662,6 +5665,17 @@
         (vs.reader-host/sym nm "clojure.core")
         F))
     F))
+;; C9'S RERUN AND SLICE ARE F1'S DOOR (wave-8 P2b / U5(a), 2026-11-30): true only while f6-c9-walk-f1 lowers C9's rerun or its
+;; code-1 slice. Held, a step-less (reduce F init src) whose F is a numeric reducer is an F1 site (arm 2 over an indexed
+;; source, its run-time rt-indexed? test), and f1-emit offers it nothing to F6.
+(def c9-inner (atom false))
+(defn f1-c9-stepless-f? [F]
+  (if (if (deref c9-inner) (reader-symbol? F) false)
+    (if (= (reader-symbol-ns F) "clojure.core")
+      (let [nm (reader-symbol-name F)]
+        (or (= nm "+") (= nm "*") (= nm "-") (= nm "max") (= nm "min") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor")))
+      false)
+    false))
 (defn f1-site0 [f locals ns]
   (let [n (form-count f)
         h (form-nth f 0)
@@ -5701,7 +5715,12 @@
             gs (form-nth ch 1)
             m (form-nth ch 3)]
         (if (= m 0)
-          nil
+          ;; the step-less reduce: an F1 site only under c9-inner (C9's rerun or slice), for a numeric reducer F
+          (let [F (f1-nored-f (form-nth f 1) locals ns)]
+            (if (f1-c9-stepless-f? F)
+              (make-vector (accumulator-6 "reduce" F (form-nth f 2) (make-vector (reader-accum-new)) (make-vector (reader-accum-new))
+                                          (form-nth ch 2)))
+              nil))
           (let [bad (loop [i 0]
                       (if (< i m)
                         ;; take / take-nth's slot holds n, a value evaluated once in Clojure's order (the site binds it), not
@@ -6208,7 +6227,8 @@
                  (let [k (form-nth ks i)]
                    (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed") (= k "mapcat")) true (recur (+ i 1))))
                  false)))
-        fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper)))
+        ;; no offer under c9-inner: C9's rerun and slice are F1's own loop (the door), step-less
+        fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper)) (not (deref c9-inner)))
                 (let [u (f6-route-u spec locals ns orig)]
                   (if (nil? u)
                     (vs.macros/f6-produce spec
@@ -9173,7 +9193,47 @@
       (f6-c9-core? rf "bit-xor" cx) [(vs.reader-host/sym "bit-xor" "clojure.core") 0]
       :else nil)
     nil))
-(defn f6-c9-slice-form [code ch env rf ident]
+;; C9'S RERUN AND SLICE ARE F1'S DOOR (wave-8 P2b / U5(a), 2026-11-30). At one worker the slice plan is ONE slice and
+;; prog-h-c9-site-s reruns the written form (REDO) — verified in the session on dev image 4b9f043e: (count
+;; (prog-h-fold-slices-of nil (vec (range 100000)))) is 1 at one worker — so REDO is the code a one-worker site runs; at W
+;; workers each slice is (split coll k)'s subvec. form walked through F1 with the frame's locals and namespace under
+;; c9-inner (a step-less numeric reduce is an F1 site, no F6 offer) and par-inner (no PAR site), with top nil (no arm-1 helper:
+;; the helper would be dropped, and REDO kept as written — why P2's first version moved nothing), its sites numbered from
+;; 50000 (no temp of the top form's own F1 walk, numbered from 1, meets one); deopt? holds macros.vs f1-c9-deopt (the
+;; slice's contract). nil when F1 takes no site or would mint a helper.
+(defn f6-c9-walk-f1 [form cx deopt?]
+  (if (not (f1-on?))
+    nil
+    (let [o-c9 (deref c9-inner) o-par (deref par-inner) o-sites (deref f1-sites) o-h (deref f1-helpers)
+          o-d (deref vs.macros/f1-c9-deopt)]
+      (reset! c9-inner true)
+      (reset! par-inner true)
+      (reset! vs.macros/f1-c9-deopt deopt?)
+      (reset! f1-helpers nil)
+      (reset! f1-sites 50000)
+      (let [w (f1-walk form (form-nth cx 0) (form-nth cx 5) nil)
+            hs (deref f1-helpers)]
+        (reset! c9-inner o-c9)
+        (reset! par-inner o-par)
+        (reset! vs.macros/f1-c9-deopt o-d)
+        (reset! f1-sites o-sites)
+        (reset! f1-helpers o-h)
+        (if (nil? w) nil (if (nil? hs) w nil))))))
+;; is s a kernel vector (T_VEC: root CID 0x5555… @+0 and @+4, tag 18 @+256 — the door's own root test, macros.vs -f1-arm2)
+(defn f6-c9-vec-test [s]
+  (let [ra (vs.reader-host/sym "ra--vs-c9s" nil)
+        eq (vs.reader-host/sym "=" "clojure.core")]
+    (make-list (accumulator-3 (reader-symbol "let")
+                              (make-vector (accumulator-2 ra (make-list (accumulator-2 (vs.reader-host/sym "long" "clojure.core")
+                                                                                       (make-list (accumulator-2 (vs.reader-host/sym "rt-addr" "vs.core") s))))))
+                              (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 (vs.reader-host/sym ">" "clojure.core") ra 65535))
+                                (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 eq (make-list (accumulator-2 (vs.reader-host/sym "i32" "mmap") ra)) 1431655765))
+                                  (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 eq (make-list (accumulator-2 (vs.reader-host/sym "i32" "mmap") (make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") ra 4)))) 1431655765))
+                                    (make-list (accumulator-3 eq (make-list (accumulator-2 (vs.reader-host/sym "u8" "mmap") (make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") ra 256)))) 18))
+                                    false))
+                                  false))
+                                false))))))
+(defn f6-c9-slice-form [code ch env rf ident cx]
   (if (or (= code 1) (= code 2) (= code 8) (if (= code 0) (reader-symbol? rf) false))
     (let [s (vs.reader-host/sym "s--vs-c9s" nil)
           ev (vs.reader-host/sym "env--vs-c9s" nil)
@@ -9220,11 +9280,23 @@
                                                                                            (f6-c9-inb r b deopt r))))
                                                           deopt)))))]
       ;; (fn [s env] (let [k (nth env 0) …] (reduce STEP SEED chain))): the locals arrive as values, never captured
-      (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 s ev))
-                                (make-list (accumulator-3 (reader-symbol "let") (make-vector binds)
-                                                          (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
-                                                                                    (cond (= code 2) 1 (= code 0) (if (nil? ident) none (nth ident 1)) :else 0)
-                                                                                    (f6-c9-rebuild (form-nth ch 1) s))))))))
+      (let [today (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
+                                            (cond (= code 2) 1 (= code 0) (if (nil? ident) none (nth ident 1)) :else 0)
+                                            (f6-c9-rebuild (form-nth ch 1) s)))
+            ;; THE DOOR IN THE SLICE (P2b): code 1 (+ over Longs) with no stages — a slice that is itself a kernel vector runs
+            ;; F1's door in its deopt mode (macros.vs f1-c9-deopt: the same deopt as STEP for a non-INT32 element or a sum past
+            ;; ±2^62); any other slice (a subvec the kernel answers as another kind, a view) runs STEP as today
+            door (if (if (= code 1) (if (nil? cx) false (= (form-count (form-nth ch 1)) 0)) false)
+                   (f6-c9-walk-f1 (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core")
+                                                            (vs.reader-host/sym "+" "clojure.core") 0 s))
+                                  cx true)
+                   nil)]
+        (vs.macros/f1-door-trace! (str "C9 slice, code " code ": " (if (nil? door) "step" "door")))
+        (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 s ev))
+                                  (make-list (accumulator-3 (reader-symbol "let") (make-vector binds)
+                                                            (if (nil? door)
+                                                              today
+                                                              (make-list (accumulator-4 (reader-symbol "if") (f6-c9-vec-test s) door today)))))))))
     nil))
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
 ;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
@@ -9236,7 +9308,7 @@
         head (form-nth site 0)
         rf0 (if (reader-symbol? rf) (vs.reader-host/sym (reader-symbol-name rf) (reader-symbol-ns rf)) rf)
         src (f6-c9-rebuild (form-nth ch 1) b)
-        redo (cond
+        redo0 (cond
                (= code 6) (make-list (accumulator-2 head src))
                (= code 7) (make-list (accumulator-3 head rf0 src))
                (= code 8) (make-list (accumulator-2 head src))
@@ -9246,9 +9318,14 @@
                ;; it boxed. MEASURED before (pair aec70c6f, n = 100,000): (->> … (reduce + 0)) under C9 706 ns / 1.00
                ;; allocations an element; the 2-arity twin, whose REDO has no INIT, 13.8 / 0
                :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
+        ;; C9'S RERUN IS F1'S DOOR (f6-c9-walk-f1): the reduce codes 0-5 of a stage-less chain; frequencies, group-by, count
+        ;; and a chain with stages (F1's own walk of the top form takes those) keep REDO as written
+        redo1 (if (if (< code 6) (= (form-count (form-nth ch 1)) 0) false) (f6-c9-walk-f1 redo0 cx false) nil)
+        redo (if (nil? redo1) redo0 redo1)
+        _ (vs.macros/f1-door-trace! (str "C9 site, code " code ": rerun " (if (nil? redo1) "as written" "F1")))
         ;; the chain's locals, then the rf's: code 0's slice calls a symbol rf, which may be a local of the frame
         env (make-vector (f6-c9-locals-of rf0 (form-nth cx 0) (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new))))
-        sl (f6-c9-slice-form code ch env rf0 (f6-c9-ident code rf init cx))
+        sl (f6-c9-slice-form code ch env rf0 (f6-c9-ident code rf init cx) cx)
         rv (vs.reader-host/sym "r--vs-c9" nil)
         rk (vs.reader-host/keyword "rerun" "vs.fold")
         call (if (nil? sl)

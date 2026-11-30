@@ -1,5 +1,34 @@
 # P2 — reads without a guard a read: step 1 (no build)
 
+> **P2b — THE VECTOR DOOR, the build's change list (frozen before the harvest; 2026-11-30 ~6:30 PM ET).** One harvest, one
+> link. Expected rows, one worker, v a parameter of 1,000 longs: `(reduce + 0 v)` ~2,200 → **≤ 30 ns** and 0 allocations an
+> element; `(reduce + 0 (map inc v))` ~1,500 → **≤ 30 ns** and 0 (P2's checked hand shape: 23.1–23.7). No fuse_rows or
+> dispatch_rows row slower.
+>
+> **CORRECTION (leads, measured in the session):** at ONE worker C9's slice plan is ONE slice (`(count
+> (prog-h-fold-slices-of nil (vec (range 100000))))` = 1 on dev image 4b9f043e, available processors 1), and
+> `prog-h-c9-site-s` answers `(rerun)` for fewer than two slices — so a one-worker C9 site runs its REDO, the written
+> `(reduce + 0 b--vs-c9)`, never its slice form. My step-1 table said the slice form runs at one worker; that was wrong, and
+> so was the reading that P2's REDO-through-F1 edit aimed at code that does not run. It aimed at the right code and moved
+> nothing for a reason now read from source: it walked REDO with top "c9", so F1 minted an arm-1 helper for the symbol source
+> and `f6-c9-redo-f1` then kept REDO as written. At W workers each slice is `(split coll k)`'s subvec (`rt-vslice`).
+>
+> 1. macros.vs `-f1-arm2`: the door (P2, kept) + THE DOOR'S DEOPT MODE under a new compile-time flag `f1-c9-deopt` — a
+>    step-less, flag-less `clojure.core/+` site whose element is not a door INT32 or whose sum leaves ±2^62 answers
+>    `(vs.core/prog-h-fold-deopt!)`, C9's own deopt. `-f1-arm2-loop` unchanged. Mapcat exclusion (7ca872c41d0) kept.
+> 2. analyzer.vs `f1-view-site`: F through `f1-nored-f` (+ a `(declare f1-nored-f)`).
+> 3. analyzer.vs C9: REDO of a stage-less reduce code (0-5) walked through F1 by `f6-c9-walk-f1` (top nil — no helper; sites
+>    from 50000; `c9-inner` and `par-inner` held), with `c9-inner`, `f1-c9-stepless-f?` and `f1-site0`'s step-less arm
+>    (P2's, re-applied); `f1-emit`'s `fused`: no F6 offer under `c9-inner` only (P2's `par-inner` gate dropped).
+>    `f6-c9-slice-form` (now taking cx) code 1 (+) with no stages: `(if <s is a kernel vector> <F1's door in deopt mode>
+>    <today's step>)` (`f6-c9-vec-test`). Codes 0 and 2-8 untouched. C9's go test, slice plan, engine call: untouched.
+> 4. The trace switch: `VS_DOOR_TRACE=1` (macros.vs `f1-door-trace!`): one line per C9 site (code, rerun F1 / as written),
+>    per C9 slice (code, door / step), per F1 indexed arm (door+deopt / door / long / plain).
+> 5. test/vs/vector_door_test.vs: the let-bound bar sites (allocations < 50) and the rerun contract at one worker
+>    (overflow throws, a 2^62-passing partial answers serially, Doubles round serially). long_loop_test unchanged.
+>
+> Dropped from P2's list: the `par-inner` half of the F6-offer gate (F6 is not inside PAR's closure).
+
 Wave 8, unit P2 (`docs/wave8-perf/PLAN.md` on `perfc/wave8-scope`, mechanism M3). Branch `perfc/p2-raw-reads`, cut from
 `3bfc095ecd414e0f658367a8ec2f037c592c676c`. Every line cite below is at that commit.
 

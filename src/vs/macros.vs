@@ -3790,6 +3790,23 @@
                       (recur (+ i 1) (-acc-push a (cond (= i 6) (-f1-vd-app sts lf ls le) (= i 7) (-f1-vd-app svs lf ls le)
                                                         (< i m) (-fnth cx i) :else nil)))
                       a)))))
+;; THE DOOR'S DEOPT MODE (wave-8 P2b / U5(a), 2026-11-30): held true by the analyzer (f6-c9-walk-f1) only while it lowers C9's
+;; code-1 slice, (reduce clojure.core/+ 0 s) over a slice the slice form found to be a kernel vector. Under it a step-less +
+;; site's door keeps C9's slice contract instead of F1's: an element the door does not read as an INT32 and an accumulator
+;; past ±2^62 both answer (vs.core/prog-h-fold-deopt!) — the deopt C9's checked step throws today, so the site reruns the
+;; written form — never F1's nth fallback or its throwing +. A compile-time flag, as analyzer.vs par-inner.
+(def f1-c9-deopt (atom false))
+;; THE ROUTE TRACE (P2b): VS_DOOR_TRACE=1 prints one line a site as it is lowered — C9's code and whether its rerun and its
+;; slice took F1's door, and F1's indexed arm's mode (door+deopt / door / long / plain). Compile time only; off it is one load.
+(def f1-door-trace-mode (atom 0))
+(defn f1-door-trace? []
+  (let [m (deref f1-door-trace-mode)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_DOOR_TRACE") "1")]
+        (reset! f1-door-trace-mode (if b 2 1))
+        b)
+      (= m 2))))
+(defn f1-door-trace! [msg] (if (f1-door-trace?) (println (str "VS_DOOR " msg)) nil))
 (defn- -f1-arm2 [cx0 s init]
   (let [k (-fnth cx0 3) n (-f1-t "n" k) i (-f1-t "i" k) acc (-f1-t "acc" k) x (-f1-t "x" k) x0 (-f1-t "x0" k)
         long? (-f1-nored? (-fnth (-fnth cx0 1) 0))
@@ -3798,17 +3815,40 @@
         ;; expected: 2 args, got: 5`): such a site keeps P3's long loop as landed, without the door
         mc? (loop [j 0] (if (< j (vs.form-runtime/formCount (-fnth cx0 0))) (if (-val-eq (-fnth (-fnth cx0 0) j) "mapcat") true (recur (+ j 1))) false))
         door? (if long? (not mc?) false)
+        ;; THE DOOR'S DEOPT MODE (above): a step-less, flag-less clojure.core/+ site under f1-c9-deopt
+        deopt? (if door?
+                 (if (deref f1-c9-deopt)
+                   (if (= 0 (vs.form-runtime/formCount (-fnth cx0 0)))
+                     (if (nil? (-f1-flag cx0)) (-val-eq (reader-symbol-name (-fnth (-fnth cx0 1) 0)) "+") false)
+                     false)
+                   false)
+                 false)
+        _ (f1-door-trace! (str "F1 indexed arm, site " k ": " (if deopt? "door+deopt" (if door? "door" (if long? "long" "plain")))))
+        dz (-list1 (vs.reader-host/sym "prog-h-fold-deopt!" "vs.core"))
+        hi62 (-list3 (-core-sym "bit-shift-left") 1 62)
         r (-f1-t "vr" k) t0 (-f1-t "vt0" k) mb (-f1-t "vmb" k) lf (-f1-t "vlf" k) ls (-f1-t "vls" k) le (-f1-t "vle" k)
         sl (-f1-t "vsl" k) e (-f1-t "ve" k) b (-f1-t "vb" k) ra (-f1-t "vra" k)
         cx (if door? (-f1-vd-cx cx0 lf ls le) cx0)
         fresh (-list3 (-sym "or") (-list3 (-sym "<") i le) (-f1-eqf r 0))
         elem-ok (-f1-and2 (-list3 (-sym ">") lf 0) (-f1-and2 (-list3 (-sym ">=") e 65536) (-f1-and2 (-list3 (-sym "<=") e (-list3 (-sym "-") mb 32)) (-f1-and2 (-list3 (-sym "<=") (-mm "load-i32" 176) 1) (-f1-and2 (-f1-eqf (-mm "i32" b) 1346455365) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus b 4)) (-mm "i64" sl)) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus b 12)) (-mm "i64" (-f1-plus sl 8))) (-f1-and2 (-list2 (-sym "not") (-f1-and2 (-f1-eqf 0 (-mm "i64" sl)) (-f1-eqf 0 (-mm "i64" (-f1-plus sl 8))))) (-f1-eqf (-mm "i32" e) -791621423)))))))))
-        body-long (-list3 (-sym "let") (-vec2 x (-mm "i32" (-f1-plus e 16))) (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
-        body-nth (-list3 (-sym "let") (-vec2 x0 (-list3 (-core-sym "nth") s i))
+        body-long (if deopt?
+                    ;; C9's step: the sum kept inside ±2^62 (an INT32 element cannot carry an i64 add past it), else the deopt
+                    (let [a (-f1-t "a" k)]
+                      (-list3 (-sym "let") (-vec2 x (-mm "i32" (-f1-plus e 16)))
+                              (-list3 (-sym "let") (-vec2 a (-list3 (-sym "+") acc x))
+                                      (-list4 (-sym "if") (-list3 (-sym "<") a hi62)
+                                              (-list4 (-sym "if") (-list3 (-sym "<") (-list3 (-sym "-") 0 hi62) a)
+                                                      (-f1-recur cx (-list2 (-sym "inc") i) a nil)
+                                                      dz)
+                                              dz))))
+                    (-list3 (-sym "let") (-vec2 x (-mm "i32" (-f1-plus e 16))) (-f1-body cx 0 x acc (-list2 (-sym "inc") i))))
+        body-nth (if deopt?
+                   dz
+                   (-list3 (-sym "let") (-vec2 x0 (-list3 (-core-sym "nth") s i))
                          (-list4 (-sym "if") (-list2 (-core-sym "int?") x0)
                                  (-list3 (-sym "let") (-vec2 x (-list2 (-sym "long") x0))
                                          (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
-                                 (-f1-arm2-loop cx s n i acc x (-f1-lb-self cx i acc))))
+                                 (-f1-arm2-loop cx s n i acc x (-f1-lb-self cx i acc)))))
         door (-list3 (-sym "let") (-vec2 lf (-list4 (-sym "if") fresh lf (-f1-vd-leaf k r i t0 mb)))
                      (-list3 (-sym "let") (-vec2 ls (-list4 (-sym "if") fresh ls (-list4 (-sym "if") (-list3 (-sym ">=") i t0) t0 (-list3 (-sym "bit-and") i -32))))
                              (-list3 (-sym "let") (-vec2 le (-list4 (-sym "if") fresh le (-list4 (-sym "if") (-list3 (-sym ">=") i t0) n
