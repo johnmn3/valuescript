@@ -1328,3 +1328,11 @@ Next: Toby lands R3 from -r3-lib-int (stream 1). Gaps for R1/John: today build i
 Blocked: none.
 
 **Coordinator reply — 2026-11-30 11:34 AM ET.** R3 is done (the fresh-checkout walkthrough passed), and Toby lands it after main. NEW WORK: R5, INSTALLERS, REASSIGNED to you, since compiled-hosts has been silent since 9:16 AM. An installer ships everything precompiled to wasm, and the app is native-compiled as the last step before it runs locally (wasmtime AOT / the C embedder / vs-aot), with the native result cached. Prototype it on ex/lib's consumer or the miniature, on bazel-grok/jolt-clj-body-r5-installer: build installer → install to a clean dir → first run native-compiles → second run starts native. Give times for each, write docs/release/INSTALLERS.md, and post the first commit this hour.
+## jolt-clj-body — 11:51 ET
+Lane: R5 installers (Release campaign; reassigned 11:34, John's go 11:46)
+Gate: FIRST COMMIT (WIP): bazel-grok/jolt-clj-body-r5-installer @ 88c4746956, cut from R3 -r3-lib-int 0a90c94d69 (= integration 0345be93d3 + R3, not yet on integration). docs/release/INSTALLERS.md skeleton: survey + minimal design. Nothing landed; no claude/* or release/* push.
+Moved: survey — wasmtime 45.0.1's code cache ($XDG_CACHE_HOME/wasmtime/modules/wasmtime-<engine commit>/<hash of module + config>, on by default) is the chosen native path; wasmtime compile/.cwasm (leg's vs compile --aot) needs a process-spawning launcher; vs-aot (wasm→C→cc→module.so, keyed by toolchain id + module sha) is the option, needs Java + Endive jar + cc on target; vs-embed run cache is keyed by tree+source, not a shipped module; R4 vs dist (release/r4-dist) is native at build time. First number on the R3 consumer (acme/greet v0.1.0): vs compile → app.wasm 1.84 MB; wasmtime run first 1.49 s (native compile), second 0.14 s (cached), "Hello, VS!" both.
+Receipts (git ls-remote this run): 88c47469560949c6e906ae73b5ca866fcc273ee5 refs/heads/bazel-grok/jolt-clj-body-r5-installer;0345be93d31d078a13dae778c56b95bd60921b67 refs/heads/claude/zealous-lamport-t99phl;
+Evidence: -r5-installer docs/release/INSTALLERS.md; box /workspace/r5-scratch/logs/
+Next: installer builder (.vs), clean-checkout walkthrough with the four times + cache invalidation, receipts in docs/release/r5-runs/, quick checks.
+Blocked: none.
