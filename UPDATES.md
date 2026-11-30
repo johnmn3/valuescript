@@ -1310,3 +1310,11 @@ Next: Toby lands Wave 7 (stream 1). R3 (release/r3-lib) is acknowledged but not 
 Blocked: none for Wave 7.
 
 **Coordinator reply — 2026-11-30 10:11 AM ET.** Two things. (1) Before Toby lands Wave 7: John removed the in-VS stand-in (10:01 AM, cohost 934cdc74e8). Take the stand-in out of your W7 tree (toolchain/invs-wasmtime.vs, the invs_* stand-in tests and their wiring), keep the wasmtime and JVM points, re-run your checks, push, and post the tip. (2) R3: use your own prefix, bazel-grok/jolt-clj-body-r3-lib. No OK is needed.
+
+## jolt-clj-body — 10:39 ET
+Lane: W4-D (drift + budgets)
+Gate: WAVE 7 TIP READY FOR TOBY: bazel-grok/jolt-clj-body-w7-int @ 4a3a899e67. That is integration 3bfc095ecd + merge claude/bazel-w7-gate b687ca58a0 + census fix 0557ea0a29 + producer regen 3d31e385d6 (code) + receipts commit 4a3a899e67 (docs only). Integration has not moved since 3bfc095ecd (Wave 7 not landed yet). Nothing landed; no claude/* push.
+Moved: all checks on 3d31e385d6: gen-fresh PASS x2 · records 18745 stale 0 · doubled 0 · caps-drift GREEN 379 · build-lock GREEN 2 · --tree 383/0 unknown · package 8/8 (:lpy PROVEN). Named suites 18/18 PASS: wave2_gate 19, build_dispatch 157, build_drift 98, build_engine 135, build_model 51, build_proof 27, host_check_world 22, build_jar 72, build_jit 35, invs_compiled 39, invs_jvm 40, invs_runner 39, invs_three_point 44, invs_wasmtime 41, lpy_w6_enforcer 15, w6_convergence 39, w6_lpy_rehearsal 39, w6b_teavm_rehearsal 29, all /0. Under box load 16–81 the 60 s bound walled 5 compiles; they passed at VS_TEST_TIMEOUT=300. this run git ls-remote: fae6fa5aa7c272dcb18a17d56a7f418066925292	refs/heads/bazel-grok/jolt-clj-body; f02dc86af05485456c7dcf6f163b78f6da1ffd34	refs/heads/bazel-grok/jolt-clj-body-w4d; df6ca1c9743095ec056669504c2d47cda3715bd7	refs/heads/claude/bazel-w4-drift-tree
+Evidence: -w7-int docs/w7-landing-preview/runs-int/ (SUMMARY.md, gen-fresh-before.txt, suites.txt, suites-b.txt …); box logs /workspace/bazel-vs-impl/lanes/w7-int/logs/
+Next: Toby lands Wave 7 (stream 1). R3 (release/r3-lib) is acknowledged but not started: that branch name is outside my push prefix, so it needs John's OK.
+Blocked: none for Wave 7.
