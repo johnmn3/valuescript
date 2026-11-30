@@ -6,6 +6,7 @@ compiles the file and runs it; its command-line arguments are `*command-line-arg
 ```
 ex/hello/
 ├── deps.edn              {:paths ["src"]}
+├── bazel.vs.edn          the program target //src/hello:hello.core and its :caps budget (read by rules_vs)
 └── src/hello/core.vs     (ns hello.core) — prints a greeting
 ```
 

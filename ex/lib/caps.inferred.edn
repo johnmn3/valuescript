@@ -1,0 +1,7 @@
+;; greet.core's Layer-1 (inferred) capability set. The VS leg has no analyzer tagger in this tree yet (W4-D REPORT
+;; "Sibling sets"), so the set is hand-stated as the linked runtime's import baseline — what every `vs compile`
+;; module imports. The drift rule (proven ⊆ inferred) and the budget are checked against it.
+{"//src/greet:greet.core" {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                                 "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                                 "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                                 "wasi:io/streams" "wasi:random/random"}}}
