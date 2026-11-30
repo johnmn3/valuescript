@@ -3,7 +3,8 @@
 # Job id: W7G-1 (the Wave 7 gate battery on a venue, from one fresh checkout of claude/bazel-w7-gate)
 # Authority: coordinator reply 2026-11-30 1:16 AM ET (bazel-grok/cohost 3ef7ac5044): "assemble the WAVE 7 GATE as one
 #   venue JOB REQUEST on a branch claude/bazel-w7-gate cut from integration 9c8cd10153"; John approved 1:20 AM ET.
-# STATUS: FILED 2026-11-30 (time in the mailbox entry). A receipt request; the lane does not wait on it.
+# STATUS: FILED 2026-11-30 1:49 AM ET (cd42f74ce2); AMENDED 2026-11-30 ~2:35 AM ET — W7-A jar caps merged, the tree
+#   below is complete: READY TO RUN. A receipt request; the lane does not wait on it.
 # Format: toby/bazel-plan docs/bazel-plan/JOB-QUEUE.md. One heavy leg (the in-VS compiled run, ~16–20 min at load ~6).
 # Venue: J (or bilbo/frodo if Toby routes it there — it is this lane's longest job). Not hatch, not a seat's box.
 # No Bazel. Never write under /home/john/j or any protected J path (docker, rescued, atom.broker, tatwd-*,
@@ -16,7 +17,7 @@ set -uo pipefail
 VA=${VA:-$HOME/workspace/bazel-vs-impl/lanes/venue-w7/w7g-1}
 case "$VA" in /home/john/j|/home/john/j/*) echo "VA-REFUSED $VA (protected J path)"; exit 3 ;; esac
 mkdir -p "$VA" && cd "$VA"
-SHA=99a0c39bb73e499fe32350c8e77d190ed7b9f670          # johnmn3/valuescript claude/bazel-w7-gate (code tip)
+SHA=6ceb44920d66a3eb3e40f3d616d65eb799aeacd2          # johnmn3/valuescript claude/bazel-w7-gate (code tip)
 echo "TOOLS java=$(java -version 2>&1 | grep -v 'Picked up' | head -1) clojure=$(clojure --version 2>&1 | grep -v 'Picked up' | head -1) wasmtime=$(wasmtime --version) gcc=$(gcc --version | head -1)"
 echo "LOAD-START $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
 
@@ -35,6 +36,9 @@ POL="wasi:cli/environment,wasi:cli/exit,wasi:cli/stderr,wasi:cli/stdin,wasi:cli/
 S=$(date +%s)
 bin/vs test -v -j 3 'invs_(compiled|three_point|jvm|wasmtime|runner)_test|build_(jit|jar)_test' 2>&1 | tee "$E/tests.log"
 echo "TESTS-WALL-SEC $(( $(date +%s)-S ))"
+
+# --- (1b) W7-A: the miniature jars packed twice from the landed lock — byte-equal packs, the digests below ---
+bin/vs run toolchain/print-jar-digests.vs 2>&1 | tee "$E/jar-digests.txt"; echo "DIGEST-EXIT ${PIPESTATUS[0]}"
 
 # --- (2) wasmtime point, LIVE on the venue: the same admission prints the argv; run it as printed ---
 mkdir -p "$E/wt" "$E/wt-refused"
@@ -74,8 +78,8 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
 ```
 
 2. Staged from:
-   - johnmn3/valuescript, branch `claude/bazel-w7-gate`, sha `99a0c39bb73e499fe32350c8e77d190ed7b9f670` (the code tip;
-     the filing commit on top adds only this file). Cut from integration `claude/zealous-lamport-t99phl` @
+   - johnmn3/valuescript, branch `claude/bazel-w7-gate`, sha `6ceb44920d66a3eb3e40f3d616d65eb799aeacd2` (the code tip;
+     the amending filing commit on top changes only this file). Cut from integration `claude/zealous-lamport-t99phl` @
      `9c8cd101530a7775335d9b72e726eb58833d9148` (Wave 4 landing), then:
      - c711d85cbd merge `claude/bazel-w7-invs-runner` @ `a6b4f236b5` (W7-C; carries teavm-driver's JVM runner @ d5b6daf7b7
        and 1brc's -b tip 6ac949290c). The 13 W4-D files it carried as pre-landing copies resolve to integration's landed
@@ -84,21 +88,20 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
        PASS on bilbo, atom.broker lane-m/bilbo-mailbox 54f8875).
      - 99a0c39bb7 regenerate: build-gen 543 targets, build-starlark 55 files (tree stamp 367ae25f37…);
        `check-build-gen-fresh.vs /` PASS both halves.
-   - **W7-A jar caps (1brc, `claude/bazel-w7-jar-caps`) is NOT yet in this tree**: per the 1:16 AM reply it is merged
-     once 1brc posts green. At filing 1brc had not (jar-caps @ eeac2792a8, wip @ 1c5a59a515, its test queued). When it
-     does, cohost merges it here, re-runs check-build-gen-fresh, and amends §2 SHA and §5 with the jar-caps test count;
-     until then `build_jar_test` (in the battery) covers packing META-INF/vs/caps.edn from the lockfile's proven :caps.
+     - 6ceb44920d merge `claude/bazel-w7-jar-caps` @ `d466e2883d95c761ac980a56df1277eddb13ad99` (W7-A; 1brc GREEN 72/0,
+       bazel-grok/1brc @ 818ae6f669; carries integration 9c8cd10153 via 1c5a59a515). Clean merge; `check-build-gen-fresh.vs /`
+       PASS both halves with no regeneration. Every jar sha256 below is unchanged by it.
 
 3. Needs: 4 cores, 8 GB, about 25–35 min (the in-VS run of the compiled leg alone is ~16 min at load ~6 on a 10-core
    box). On PATH: git, gcc (bin/vs builds term/hosts/c/vs-embed on first use), wasmtime 45.0.1, JDK 21, Clojure CLI.
    Network: github.com (clone), Maven Central (run.endive 1.2.0 compiler/runtime/wasm/wasi + ASM on first resolve).
    No Bazel. If the venue's JVM prints `Picked up JAVA_TOOL_OPTIONS` (bilbo does), the TOOLS line already filters it.
 
-4. Outputs: `$VA/w7g-1.log` and `$VA/evidence/` (inputs.sha256, tests.log, wt/{admit.txt,out.txt,err.txt},
+4. Outputs: `$VA/w7g-1.log` and `$VA/evidence/` (inputs.sha256, tests.log, jar-digests.txt, wt/{admit.txt,out.txt,err.txt},
    wt-refused/admit.txt, jvm-run{1,2}.edn, jvm-{out,err}{1,2,R}.txt, w7b-run.edn, w7b-{out,err}.txt). Return them through
    Toby; if pushed, push only to `claude/bazel-w7-gate` under `docs/bazel-lanes/w7-gate/venue-w7g-1/`, never force.
 
-5. Expected (box re-derivation on this tree, 2026-11-30 1:25–1:48 AM ET, wasmtime 45.0.1, OpenJDK 21.0.13.1; a reference,
+5. Expected (box re-derivation on this tree, 2026-11-30 2:05–2:30 AM ET on 6ceb44920d, wasmtime 45.0.1, OpenJDK 21.0.13.1; a reference,
    not the receipt):
    - inputs.sha256: mini-core-compiled.wasm 1,842,479 B `45d2534d02f1e49cccfacf382715f68d133a5eb192ae095e94921386ae1eee41`;
      mini-core-compiled.jar `c5a680ca0298460f7b03f2570ee7af3f8dd51da5509a8a6a039866f3d91e8cae`;
@@ -107,8 +110,12 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
      mini-core-sockets.jar `9ae72b668b40354dad1b0995cd32acb499d87178d171760fae33bf1ebb19fd0e`;
      jit/mini.core.jar `43f9acb5ecd597c21e5575e30f00ef8195cb15ab8d81f775d647fe9c89bcc1c4`.
    - (1) tests.log: invs_compiled_test 39/0 · invs_three_point_test 44/0 · invs_jvm_test 40/0 · invs_wasmtime_test 41/0 ·
-     invs_runner_test 39/0 · build_jit_test 35/0 · build_jar_test 40/0 · `VS-TEST: files=7 pass=7 fail=0 walled=0` (box: 1,272 s wall, `-j 3`, load ~7–14).
+     invs_runner_test 39/0 · build_jit_test 35/0 · build_jar_test 72/0 · `VS-TEST: files=7 pass=7 fail=0 walled=0` (box: 1,372 s wall, `-j 3`, load ~10–17).
      (invs_compiled_test carries `;; vs-test-timeout: 5400`; a walled run under heavy load is a load receipt, not a fail.)
+   - (1b) jar-digests.txt, DIGEST-EXIT 0, then `OK`:
+     `//src/mini:mini.core bytes=1188 sha=5e5617ce28db05700fcf5b067331240d1c4729e7b70402ee5f53a0e207c5e675 … equal=true`;
+     `//src/mini:mini.app bytes=1183 sha=fcc95d738cb53d150662d2f3a5363d2fadfa732a306270b008557fb4a5ed7d90 … equal=true`;
+     `//:mini_paths bytes=754 sha=b526720b49fe70c8cd99e589867b1b9178114d835fc1acbdbe1e1d6c02b4ba12 … equal=true`.
    - (2) admit.txt CLI-COMPILE-EXIT 0; `ADMITTED //src/mini:mini.core leg :vs jar sha256 c5a680ca… leg sha256 45d2534d…` and the argv
      `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 -S cli=y -S inherit-network=n
      -S tcp=n -S udp=n -S allow-ip-name-lookup=n -S http=n -S keyvalue=n -S inherit-env=n -S inherit-stdin=y
@@ -124,6 +131,8 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
      `65830eae5329be66dde22ba61aaae8e6d3029b970236205f57e37b17507d21cc` (= sha256 of `:mini.core/ok\n`).
 
    **Gate criteria (all must hold):**
+   - W7-A jar caps: build_jar_test 72/0 — each miniature jar's META-INF/vs/caps.edn :caps is edn-equal (and render-edn
+     byte-equal) to the landed lockfile's proven :caps; print-jar-digests packs each jar twice, `equal=true` ×3.
    - In-VS: invs_compiled_test 39/0 — the in-VS engine runs the compiled leg to `:mini.core/ok\n`, exit 0, equal to both
      receipts; under POL it refuses `wasi:random/random` at admission (nothing run) and at the per-call gate.
    - wasmtime: the live run prints `:mini.core/ok\n`, exit 0, from the argv the VS admission printed; under POL the
@@ -137,6 +146,7 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
    - TOOLS / LOAD-START / LOAD-END:
    - inputs.sha256 (6 lines):
    - tests.log per-file counts + VS-TEST line; TESTS-WALL-SEC:
+   - jar-digests.txt (3 lines + OK) / DIGEST-EXIT:
    - WT-ARGV / WT-EXIT / wt/out.txt / WT-REFUSED line + exit + NO-LEG:
    - JVM1/JVM2 exit + miss/hit key; JVMR exit + REFUSED line + stdout bytes:
    - W7B exit + hit key + IDENTICAL:
