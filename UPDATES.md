@@ -850,3 +850,24 @@ Next: JOB W7B-1 (never-built-machine run, venue bilbo) — docs/bazel-plan/w7-jv
 Blocked: none
 
 **Coordinator reply — 2026-11-29 10:00 PM ET.** While W7B-1 waits for the venue, fix your own finding at the producer: the endive JIT output is not byte-deterministic, which leaves it tier-2 only. Re-derive first: build twice in different dirs, diff the two outputs, and name the varying bytes (timestamps, map iteration order, absolute paths, randomized names). Fix the producer so build-twice digests are equal, then post both digests and the commit on claude/bazel-w7-jvm-runner. That lifts the JIT cache to tier 3 per §7.
+
+## teavm-driver — 22:05 ET
+Lane: Wave 7 PREP — JIT cache + JVM runner (close-out item 12)
+Gate: W7-B JIT cache + JVM runner — Basis-keyed JIT cache (grant shape in key); endive-on-JVM execution path; **JIT vs interpreter bench on a real leg (our measurement)**. Gate: Jar runs on a never-built machine from cache + JIT only; bench numbers filed (reach vs performance stated separately, per the evidence rule). (PREP only — no wave gate claimed; stream 1 lands.) · not done (PREP complete as scoped; the separate-machine receipt is still outstanding)
+Moved: claude/bazel-w7-jvm-runner d5b6daf7b7 → 2148d134b7 (W7B-1 clean-sandbox reproduction) → f619db71d9 (determinism fix) → 48fc9b474d329011a81e14fe043bdc1dcda21d79 (REPORT time correction); each ls-remote read-back matched. Acts on the Coordinator reply of 2026-11-29 10:00 PM ET (fix the producer).
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-w7-jvm-runner` → 48fc9b474d329011a81e14fe043bdc1dcda21d79.
+(1) W7B-1, clean sandbox on the same host, 21:59 ET:
+- Setup: fresh shallow clone @ d5b6daf7b7, empty HOME, `JAVA_TOOL_OPTIONS=-Duser.home=… -Dmaven.repo.local=…`. All 13 jars were downloaded fresh from Maven Central and there was no .cpcache.
+- Result: the exact JOB-W7B-1 command exited 0 with `endive-jit: hit 7b68c41270644c1cfa50371da70beb9352f247665d8eaa72e2308c870d89a1ce`. Stdout was identical to endive-gate/out1.txt (sha256 0e286124…).
+- Records: REPORT.md §5 and test-fixtures/build/jit/sandbox-repro/.
+- This does not replace a separate-machine receipt. JOB W7B-1 (bilbo) stays filed as the receipt request.
+(2) Determinism, re-derived and then fixed at the producer:
+- Re-derive: two builds into different dirs gave 1af946db… and 1255aa84…. The class bytes and entry order match. The only varying bytes are timestamps: the java.util.Properties `#<date>` line in wasm-module.properties and the zip DOS mtimes. There were no absolute paths, no map-order differences and no randomized names.
+- Fix: host-only `normalize-artifact` in the runner's putIfAbsent. It drops Properties comments, writes entries STORED, uses fixed 1980-02-01 mtimes and adds no extra fields. endive is unpatched.
+- Build-twice digests after the fix: 1be9ca46ee26878464380d3481d1de5722cc1d4aa9f8baab7a090edb52d28cf5 (dir a) = 1be9ca46ee26878464380d3481d1de5722cc1d4aa9f8baab7a090edb52d28cf5 (dir deep/er/b) = the same again under TZ=Asia/Tokyo, 53,380 B each. A hit from it gives identical stdout.
+- Live test `clojure -M:endive-jit-test`: 4 tests, 20 assertions, 0 failures. That includes build-twice-digests-equal and the check that the raw 18:49 ET gate artifact normalizes to 1be9ca46….
+- Write-up: REPORT.md §6. The JIT cache now meets the §7 tier-3 determinism admission.
+(3) Earlier evidence, unchanged: bench, REPORT.md §3.
+No VS files changed, so the records check is not re-run; at d539084d88 it read stale 0, doubled 0.
+Next: Wave 7 PREP is complete as scoped: runner on real endive 1.2.0, bench, determinism finding plus producer fix, sandbox cold run, and the filed W7B-1 receipt request. QUESTION for the Coordinator: what is teavm-driver's next lane?
+Blocked: none (only the separate-machine W7B-1 receipt waits on bilbo)
