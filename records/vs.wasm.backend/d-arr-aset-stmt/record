@@ -1,0 +1,57 @@
+vs-record 1
+name vs.wasm.backend/d-arr-aset-stmt
+source src/vs/wasm/backend.vs
+span sha256:1a2c5a77aed9ec15126fb25291bdce0ff11bc883549e5f2d8f10fc592e4f3fb2 2596
+module fn fn.wasm sha256:745d1c5b48e5bc21c7ee8c3eb8d5c11b198c6b140b3d32ef59d6db1dc289031a 2942 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/local-windex"
+leaf fn 4 "l"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.jit-wasm/w5-arr-param-mt"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.jit-wasm/w5-mmap-scratch"
+leaf fn 10 "vs.jit-wasm/w5-rung-simple?"
+leaf fn 11 "vs.jit-wasm/w5-arr-sv"
+leaf fn 12 "vs.wasm.backend/d-emit-rung"
+leaf fn 13 "\x01wasm\x00do"
+leaf fn 14 "\x01wasm\x00set!"
+leaf fn 15 "vs.compiler-utils/dsl-list3"
+leaf fn 16 "\x01wasm\x00if"
+leaf fn 17 "\x02:-"
+leaf fn 18 "\x02:none"
+leaf fn 19 "\x02:i32"
+leaf fn 20 "\x01wasm\x00bit-and"
+leaf fn 21 "\x01wasm\x00="
+leaf fn 22 "\x01wasm\x00i32-load"
+leaf fn 23 "\x02:offset"
+leaf fn 24 "vs.compiler-utils/dsl-list4"
+leaf fn 25 "\x01wasm\x00<u"
+leaf fn 26 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 27 "vs.compiler-utils/dsl-list2"
+leaf fn 28 "vs.compiler-utils/dsl-list6"
+leaf fn 29 "\x01wasm\x00f64-store"
+leaf fn 30 "\x01wasm\x00i64-store"
+leaf fn 31 "\x01wasm\x00+"
+leaf fn 32 "\x01wasm\x00shl"
+leaf fn 33 "\x01wasm\x00i32-wrap-i64"
+leaf fn 34 "vs.compiler-utils/dsl-list5"
+leaf fn 35 "vs.wasm.backend/d-box-local"
+leaf fn 36 "\x01wasm\x00drop"
+leaf fn 37 "vs.wasm.backend/host-type"
+leaf fn 38 "lookup-value"
+leaf fn 39 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 40 "vs.compiler-utils/pair-form"
+leaf fn 41 "vs.jit-wasm/-wcoff"
+leaf fn 42 "vs.jit-wasm/wu-fi-d3"
+leaf fn 43 "vs.compiler-utils/form-conj"
+leaf fn 44 "vs.wasm.backend/callee"
+leaf fn 45 "vs.compiler-utils/dsl-list*"
+inline vs.jit-wasm/call-arg
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/lsym
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

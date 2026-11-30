@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-arr-ix
+source src/vs/jit_wasm.vs
+span sha256:0b35696ecb77f837a3bf5a6f233adea1e00a85efd17ccbb21a556ea3a8781f5d 117
+module fn fn.wasm sha256:ee27ea6bc93cf75c75b659e67107e28b259029fc4c7d8afc2128a2edd1a3ddd7 493 kind=1
+leaf fn 0 "vs.jit-wasm/w5-emit-rung"
+leaf fn 1 "vs.jit.wasm-builder/local-get"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

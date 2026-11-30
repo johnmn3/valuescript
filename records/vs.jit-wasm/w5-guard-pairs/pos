@@ -1,29 +1,29 @@
 == fn
 vs-pos 1 relative
-b0+21 2 2 7 2 24 vs.jit-wasm/w5-guarded?
-b0+477 2 2 3 10 11
-b0+479 2 3 13 3 29 vs.jit-wasm/w5-guard-k
-b0+567 2 3 5 9 15
-b0+569 2 4 32 4 44 vs.jit-wasm/ir-body
-b0+577 2 4 45 4 62 vs.jit-wasm/w5-guard-on
-b0+592 2 4 63 4 72 vs.jit-wasm/-vempty
-b0+1055 2 4 14 4 73
-b0+1059 2 3 5 9 15
-b0+1061 2 5 14 5 26 vs.jit-wasm/-vcount
-b0+1552 2 3 5 9 15
-b0+1554 2 6 7 9 14
-b0+1606 2 7 13 7 21
-b0+1639 2 7 9 9 13
-b0+1641 2 8 18 8 25
-b0+1653 2 8 51 8 63 vs.jit-wasm/-vnth
-b0+2580 2 8 44 8 66 vs.jit-wasm/-vnth
-b0+3419 2 8 41 8 69
-b0+3452 2 8 36 8 93
-b0+3499 2 8 77 8 89 vs.jit-wasm/-vnth
-b0+4426 2 8 70 8 92 vs.jit-wasm/-vnth
-b0+5265 2 8 36 8 93
-b0+5269 2 8 26 8 94 vs.jit-wasm/-vconj
-b0+6183 2 7 9 9 13
-b0+6217 2 6 7 9 14
-b0+6218 2 2 3 10 11
-b0+6222 0 0 0 0 0
+b0+21 2 2 7 2 24
+b0+107 2 2 3 10 11
+b0+109 2 3 13 3 29 vs.jit-wasm/w5-guard-k
+b0+197 2 3 5 9 15
+b0+199 2 4 32 4 44 vs.jit-wasm/ir-body
+b0+207 2 4 45 4 62 vs.jit-wasm/w5-guard-on
+b0+222 2 4 63 4 72 vs.jit-wasm/-vempty
+b0+685 2 4 14 4 73
+b0+689 2 3 5 9 15
+b0+691 2 5 14 5 26 vs.jit-wasm/-vcount
+b0+1182 2 3 5 9 15
+b0+1184 2 6 7 9 14
+b0+1236 2 7 13 7 21
+b0+1269 2 7 9 9 13
+b0+1271 2 8 18 8 25
+b0+1283 2 8 51 8 63 vs.jit-wasm/-vnth
+b0+2210 2 8 44 8 66 vs.jit-wasm/-vnth
+b0+3049 2 8 41 8 69
+b0+3082 2 8 36 8 93
+b0+3129 2 8 77 8 89 vs.jit-wasm/-vnth
+b0+4056 2 8 70 8 92 vs.jit-wasm/-vnth
+b0+4895 2 8 36 8 93
+b0+4899 2 8 26 8 94 vs.jit-wasm/-vconj
+b0+5813 2 7 9 9 13
+b0+5847 2 6 7 9 14
+b0+5848 2 2 3 10 11
+b0+5852 0 0 0 0 0

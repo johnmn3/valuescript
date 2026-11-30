@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-arr-get-param
+source src/vs/jit_wasm.vs
+span sha256:1e2ab71c499666b250e9029202153baa4f1c013b7240462653f30143dab6e982 277
+module fn fn.wasm sha256:bc4a665a7311122b4c4880f29389a9f1b8d9c1d1fc3a2363e35ee4e35f3a1fe5 1444 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "vs.jit-wasm/w5-aget-name?"
+leaf fn 6 "slot"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "less-than"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-guard-param-local?
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

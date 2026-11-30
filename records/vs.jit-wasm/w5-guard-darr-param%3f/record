@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-darr-param?
+source src/vs/jit_wasm.vs
+span sha256:00d1e82773a015e474aa0abc458e44b6b4bddb530406ee1cc96f5a0a3bc5f9fe 105
+module fn fn.wasm sha256:4da0084f45ee04af027dce628499424d5b123faf7eaa8d862eb5e1e73c4d4c25 1021 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-than"
+inline vs.jit-wasm/w5-guard-dmask
+inline vs.jit-wasm/w5-guard-has?
+inline vs.jit-wasm/w5-guard-on?
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

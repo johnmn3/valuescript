@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-amask
+source src/vs/jit_wasm.vs
+span sha256:eda340d226b25188e785e23499b6fca040fd7cee6f774cc6dbb0bd3561f81f87 101
+module fn fn.wasm sha256:5039a684b7f1ae879c3c0198b60a98b4f33ab89d7f9e4462db643fde3a4fe04d 500 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+inline vs.jit-wasm/w5-guard-amask-key
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

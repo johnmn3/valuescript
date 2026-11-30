@@ -53,9 +53,12 @@ A frame that holds a value may read that value's bytes by raw load with no guard
   region's reuse for the binding's life — the mechanism every let binding already uses. The one known gap is the
   documented window between `pm_leave` and the binding's `r.h` on another thread (30246-30249, "one thread: none"); a
   door adds no new window, it is that window.
-- (c) **The raw load never follows a slot.** A slot is resolved by `eve_slot_resolve` (page CID, foreign run, adopted
-  page, by-content SHA: 3753-3790); a raw read may take a slot's bytes only on its proven-local fast case (CID zero,
-  INNER_OFFSET set, not inside an adopted page) and must fall back to the guarded door on anything else.
+- (c) **The raw load never follows a slot unresolved.** A slot is resolved by `eve_slot_resolve` (page CID, foreign
+  run, adopted page, by-content SHA: 3753-3790); a raw read may take a slot's INNER_OFFSET only where that resolution's
+  local case holds — the region at INNER_OFFSET carries the slot's page-CID — and must fall back to the guarded door on
+  anything else. CORRECTION (measured, `bench/perfc/p2_vec_layout.vs`, 2026-11-30): a LOCAL vector's slots carry their
+  page-CID too (the words at slot +0..15 are nonzero), so the "CID zero" branch is not the local case; the per-slot
+  check a leaf door must keep is the page-CID compare against the region, not a zero test.
 
 **A raw primitive array (program_runtime.vs THE RAW ARRAY, 19715-19737) needs no guard at all**: its data block holds
 i64 / f64 elements and no reference ("a data block that is no FORM and holds no reference"), it is made by this slab's
