@@ -103,6 +103,12 @@ def _jank_source_module(ctx, label_text, llvm):
 
     # 1. jank → C++
     outdir = ctx.actions.declare_directory("%s.jank_cpp" % name)
+
+    # jank builds its precompiled header under $HOME/.cache/jank on first run (jank::util::build_pch). A Bazel action
+    # has no HOME (W4C-E2 venue receipt 6671020442, J 10:52 PM ET: "cannot create directories: Permission denied
+    # [/.cache/jank/…]"), so the action gets its own writable HOME: a declared directory, cwd-relative (box hand-run
+    # 2026-11-29: HOME=/ reproduces the error; HOME=<relative dir> builds the PCH and emits byte-identical C++).
+    home = ctx.actions.declare_directory("%s.jank_home" % name)
     ctx.actions.run(
         executable = jrt.entry,
         arguments = [
@@ -118,7 +124,8 @@ def _jank_source_module(ctx, label_text, llvm):
             ctx.attr.ns,
         ],
         inputs = depset(ctx.files.srcs, transitive = [jrt.files]),
-        outputs = [outdir],
+        outputs = [outdir, home],
+        env = {"HOME": home.path},
         mnemonic = "JankCpp",
         progress_message = "jank → C++ %{label}",
     )

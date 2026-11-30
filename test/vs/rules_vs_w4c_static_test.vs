@@ -191,3 +191,15 @@
     (is (str/includes? sister-ext "is not in the fetched tree of")))
   (testing "the jank deb's data.tar carries the sister_jank entry (manifest names usr/local/bin/jank)"
     (is (str/includes? module "entry = \"usr/local/bin/jank\""))))
+
+(deftest venue-receipts-rerun2
+  ;; W4C-D/E2 venue receipts (J 10:52 PM ET, at be29d7985c): each assertion fails on the code before its fix.
+  (testing "W4C-E2 (6671020442): JankCpp runs with its own writable HOME (jank builds its PCH under $HOME/.cache/jank)"
+    (is (str/includes? jank-defs "home = ctx.actions.declare_directory(\"%s.jank_home\" % name)"))
+    (is (str/includes? jank-defs "        outputs = [outdir, home],\n        env = {\"HOME\": home.path},\n        mnemonic = \"JankCpp\","))
+    (testing "the PCH home is not an input of the wasm compile (only outdir's C++ is)"
+      (is (str/includes? jank-defs "inputs = depset([entry, outdir], transitive = [llvm.files, wrt.files]),"))
+      (is (not (re-find #"inputs = depset\(\[[^\]]*home" jank-defs)))))
+  (testing "W4C-D (533d4d7c97): check-build-twice gets tree-relative paths (the vs-run guest mounts the tree root)"
+    (is (str/includes? jobs "echo $ER/a/$f $ER/b/$f"))
+    (is (not (str/includes? jobs "echo $E/a/$f $E/b/$f")))))

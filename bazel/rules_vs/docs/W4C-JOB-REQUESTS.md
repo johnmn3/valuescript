@@ -58,7 +58,8 @@ runtime digest 3150d5b9… is go1.27.3's reproducible linux/amd64 static build, 
      && L=$(bazel --output_base=$HOME/.cache/w4c-ob-b cquery $F --output=files '//:miniprobe + //:minihttp' 2>$E/cquery-b.log) \
      && test -n "$L" && cp -L $L $E/b/)
    ls -la $E/a $E/b > $E/files.txt
-   bin/vs run toolchain/check-build-twice.vs $(for f in $(ls $E/a | grep -v build.log); do echo $E/a/$f $E/b/$f; done) 2>&1 | tee $E/check-build-twice.log
+   ER=bazel/rules_vs/docs/evidence/venue-w4c/twice   # tree-relative: the vs-run guest mounts the tree root (W4C-D receipt 533d4d7c97)
+   bin/vs run toolchain/check-build-twice.vs $(for f in $(ls $E/a | grep -v build.log); do echo $ER/a/$f $ER/b/$f; done) 2>&1 | tee $E/check-build-twice.log
    git worktree remove --force /tmp/w4c-twice-b
    ```
 2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `e34ea028b4fec9a8e9c6b4d3e9bd9eb8a2fa6700`.
