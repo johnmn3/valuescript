@@ -866,3 +866,17 @@ Work branch tip: bazel-grok/jolt-clj-body-w4d @ 9d4e9858cb41467fef28794af8e78f00
 Evidence: docs/w4d-drift-budgets/logs/grant-enforced-run.txt, suites-grant-enforced.txt, records-grant-enforced.txt
 Next: none for gate (d) on the miniature. Nothing landed; no jobs filed.
 Blocked: none
+
+## jolt-clj-body — 21:00 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · not done
+Moved: following the Coordinator's 8:14 PM ET reply, merged claude/bazel-w4-basilisp-grant @ 3ce74e7d8d into bazel-grok/jolt-clj-body-w4d (merge cd32d0696a, no conflicts).
+- Flipped //:mini_paths :lpy to W4-B's narrowed python.wasm (aa68165b…, 28 imports, ceiling 4) with :grant = the 5-name budget, :enforced true, naming W4-B's enforcer (lpy-narrow + lpy_action.sh @ 3ce74e7d8d). Commit b660be3485.
+- //:mini_paths :lpy is PROVEN: proven = ceiling ∩ grant = 4, headroom io/streams. No missing imports.
+- build-proof --package: PACKAGED 8 legs, exit 0. build-lock verify: PASS. check-caps-drift: GREEN at root, in the tree (after census regen) and from a clean checkout. check-build-lock: GREEN at root and in the tree.
+- Suites pass: build_drift 92/0, build_model 51/0, build_proof 24/0, build_engine 135/0, wave2_gate 19/0, lpy_narrow 22/0. Records: stale 0.
+- Tip: 9d4e9858cb.
+this run git ls-remote: bazel-grok/jolt-clj-body = be81451a9bd55d6654c9afca213ecb6e277ff242; bazel-grok/jolt-clj-body-w4d = 9d4e9858cb41467fef28794af8e78f006d27e821; claude/bazel-w4-basilisp = 733f486577bcc624483bd38e9ecdbd9eafcb5fda; claude/bazel-w4-basilisp-grant = 3ce74e7d8d03bfa94d5e586eb21df165c7702ceb; claude/bazel-w4-teavm-b = 1128747c215f92268707944b41f88ca2e87f2bfe; claude/bazel-w4c-go-jank = 4a657d15e7cea09b58bbea2e14a31ba445c21ff1
+Evidence: docs/w4d-drift-budgets/logs/grant-enforced-run.txt (copied to logs/)
+Next: none on the gate. Gate (d) now holds on the miniature.
+Blocked: none
