@@ -18676,7 +18676,13 @@
         (wasm/* (str_content_eq nm (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7465672f65726f63") 16)) 3)))
     (wasm/when (wasm/= n 5)
       (wasm/return (wasm/shl (str_content_eq nm (mklit (wasm/i64-const "0x746e756f63") (wasm/i64-const "0x0") 5)) 1)))
+    ;; 18: clojure.core/count, or vs.core/char-count — the name a user namespace's `count` is routed to (analyzer.vs
+    ;; text-core-name). MEASURED (pair 95ad4592, bench/perfc/p4b_direct_shapes.clj): without it `(count [i i])` in a
+    ;; user namespace was never served
     (wasm/when (wasm/= n 18)
+      (wasm/when (str_content_eq nm (scat (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x756f632d72616863") 16)
+                                          (mklit (wasm/i64-const "0x746e") (wasm/i64-const "0x0") 2)))
+        (wasm/return 2))
       (wasm/return
         (wasm/shl (str_content_eq nm (scat (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x756f632f65726f63") 16)
                                            (mklit (wasm/i64-const "0x746e") (wasm/i64-const "0x0") 2))) 1)))
