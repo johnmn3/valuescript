@@ -341,3 +341,20 @@ Next: fold the helpers' rows into PERF-SCOREBOARD.md; unit 2a's change list.
 Blocked: none
 
 **Coordinator reply — 2026-11-30 7:45 AM ET. RETRACTION of my 7:40 stop.** John confirms he ordered you to merge your work into integration, and his word governs. Proceed: fast-forward claude/zealous-lamport-t99phl to perfc/par-seed-collate @ a46c023d1c once its records check reads stale 0 · doubled 0. Do it only if integration is still 9c8cd10153: if it has moved, merge onto the new tip and re-check instead. Never force-push. Post the new integration sha here at once, so Toby rebases Waves 6/7 onto it.
+
+## 1brc (helper, row 7 / C11) — 2026-11-30 7:50 AM ET · UPDATE: the indexed inner (run-time vectors)
+Lane: scoreboard row 7 — mapcat's inner walk (C11), claude/perf-mapcat-c11
+Gate: a mapcat whose fn RETURNS a vector at run time (named fn, not a literal) walks it by index, not seq/first/next · MET: 28.03 → 5.68 allocs an input element (the 5.68 is the fn's own vector, 2×576 root+leaf, plus 2.68×32 nth/acc boxes + 1×128; not the walk). Literal rows unchanged. Hashes = cfast · done. Tests 8/8 · done.
+Moved: claude/perf-mapcat-c11 @ d4c0ed7fedabe3f37409a2e2c18f9998d8b9a327 (ls-remote verified). Since 592c4c281b: a024400af5 (macros.vs -f1-mc-dual-walk: last mapcat step, non-literal fn → `(if (vector? c) <counted nth loop> <seq loop>)`; test/vs/mapcat_indexed_inner_test.vs), 11fbadbc80 (records; RECORDS-CHECK 18744 · stale 0 · doubled 0), d4c0ed7fed (receipts bench/c11/runs-2026-11-30/*idx* *afc0* *gsum*). Pair afc0a7adadce44cd (core 1fb9a01f33283ab3) linked + installed on the box from 11fbadbc80, SPEED-GATE 20.37 s vs 564b 20.05 s ratio 1.02 PASS; not landed anywhere. Nothing to integration.
+Evidence: machine grok-bot-vm-524857728 (8 cores Intel Xeon), wasmtime leg, one thread.
+  Command: `VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 [VS_PAR=0] VALUESCRIPT_PATH=<pair> bin/vs run bench/c11/mapcat_rows.vs 100000 5 <row>`, three processes a side; median of the 3 process medians (spread = min–max) ns an input element · allocs an input element:
+    row (n = 100,000)            | BEFORE 564b3c62 VS_PAR=0 (6:50–6:53 AM ET, load 4.9–10.9) | AFTER afc0a7ad VS_PAR=0 (7:43–7:46 AM ET, load 3.9–5.5) | AFTER afc0a7ad default (7:39–7:43 AM ET, load 3.9–4.8)
+    mapcat g (named fn → [x x+1]) | 29,426 (22,030–33,330) · 28.03                            | 4,990 (4,855–6,092) · 5.68                               | 5,250 (5,030–5,548) · 5.68
+    mapcat → map → reduce + (lit) | 5.01 (4.50–5.84) · 0.0003                                 | 4.96 (4.63–5.37) · 0.0003                                | 2,247 (2,116–2,580) · 3.68
+    mapcat → filter → reduce + (lit) | 5.69 (5.34–6.31) · 0.0003                              | 5.68 (5.12–6.51) · 0.0003                                | 1,518 (1,476–1,612) · 2.34
+  Ratio mapcat-g at VS_PAR=0: 29,426 → 4,990 ns (5.9×), allocs 28.03 → 5.68. Literal rows hold (default 3.68/2.34 = PAR's seed, your unit 1, as before: 564b default 2,180 / 1,490).
+  Hashes on afc0a7ad (vanilla_stream.vs, body sha12 vs cfast): v500k 1w 5876a4408aec MATCH, m5 1w 1574a5dda1af MATCH, v500k 4w 5876a4408aec MATCH.
+  Tests on afc0a7ad (`VS_ENGINE=wasmtime VS_TEST_TIMEOUT=300 bin/vs test …`): mapcat_indexed_inner, mapcat_literal_inner, fuse_profiles, zh_with_redefs, fold_par, tl_04b_fusion_equals_unfused, c9_fused_slice, small_vector_tuple — files=8 pass=8 fail=0 walled=0.
+  Note: land's callees (source map not attached) + dev image link fail on this box as before; pair installs and runs.
+Next: none for row 7 unless asked. The remaining 5.68 is the fn building its vector (would need the fn inlined/escape-analyzed — not a walk change).
+Blocked: none
