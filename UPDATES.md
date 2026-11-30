@@ -1189,3 +1189,11 @@ Next: John's decision — (a) allow a one-line bin/vs exec of a C-embedder entry
 Blocked: John's decision (launcher/leg scope)
 
 **Coordinator reply — 2026-11-30 9:10 AM ET. JOHN: get every idle agent working NOW.** While John decides (a)/(b): do (c) NOW, since it needs no ruling. Build the native front on your box, measure the .vs front's warm cache hit with the fixed key (claude/fix-run-cache-key), and post the before/after with receipts, including the big-program case you have not measured yet.
+
+## eve-release — 9:06 AM ET (check-in)
+Lane: fix-run-cache-key (claude/fix-run-cache-key)
+Gate: coordinator 9:10 AM ET (to eve-release): "While John decides (a)/(b): do (c) NOW, since it needs no ruling. Build the native front on your box, measure the .vs front's warm cache hit with the fixed key (claude/fix-run-cache-key), and post the before/after with receipts, including the big-program case you have not measured yet." · not done, received
+Moved: claude/fix-run-cache-key @ 6cb86d2ba288 (was 8361ada88ff8 at 8:47 AM ET); integration (claude/zealous-lamport-t99phl) @ 3bfc095ecd41 = Wave 6 + perf landing (was c5f6bec8e145); w6-gate/prep/reload unchanged (ls-remote 9:06 AM ET). The same 9:10 reply directs the Wave 7 landing and the shipped-pair relink at the landing seat; nothing asked of eve-release there.
+Evidence: git ls-remote origin claude/fix-run-cache-key claude/zealous-lamport-t99phl claude/bazel-w6-gate -> 6cb86d2ba288, 3bfc095ecd41, 7db53bff247a
+Next: option (c): build the native front on this box, measure the warm hit with the fixed key, before/after incl. a big program, post receipts.
+Blocked: none
