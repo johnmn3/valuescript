@@ -122,3 +122,47 @@ Not done / found:
   `Long.MIN_VALUE` for the empty type and `2^62 | valtype byte` otherwise; MEMARG operands are
   [align offset memidx]; VEC_CATCH is flat [count, kind, (tag), label …]; the parse of a 1.8 MB VS leg costs
   ~1.5 s on the JVM, so an in-module JIT pays it too unless the parsed model is cached.
+
+## Track A — first JIT passes (-O), 10:52 AM ET
+
+`clojure -M:endive-wasm <leg> -o <out> -O` runs `optimize` over each function's instruction stream before encoding:
+tail-rewriting peephole rules (a rewrite that exposes another is taken at once), every rule stack-neutral and free of
+side effects — constant folding (i32/i64 add sub mul and or xor shl shr; eqz; extend), `x op 0` / `x * 1` identities,
+`(x + a) + b` reassociation, `local.set x; local.get x` → `local.tee x`, `local.tee; drop` → `local.set`, a pure push
+then `drop` removed, `c 0; eq` → `eqz`, a condition's `eqz eqz` / `!= 0` before `br_if`/`if` removed, `br_if` on 0
+removed, `nop` removed. Never folded: div/rem, loads, calls, anything that traps.
+
+Receipts (receipts/track-a/passes-O.txt; box grok-bot-vm-524857728, load 20.8–22.1, 10:52 AM ET, interleaved):
+
+| leg | instructions in → out | bytes in → out | wasmtime compile (3) median, spread | precompiled run (9) median, spread |
+|---|---|---|---|---|
+| fib identity | 738,519 | 1,840,167 | 1,188 ms, 1,151–1,398 | 120 ms, 68–169 |
+| fib -O | 709,368 (−3.9 %) | 1,791,911 (−2.6 %) | 1,218 ms, 1,176–1,277 | 117 ms, 105–164 |
+| mini.core identity | 739,258 | 1,842,479 | 1,230 ms, 1,009–1,233 | 71 ms, 59–164 |
+| mini.core -O | 710,087 (−3.9 %) | 1,794,188 (−2.6 %) | 1,220 ms, 1,107–1,342 | 73 ms, 64–141 |
+
+Both -O modules validate (`wasm-validate --enable-all`) and give the same output (196418 / :mini.core/ok, exit 0).
+Honest result: **no runtime change within noise.** Cranelift already performs these rewrites, so the machine code is the
+same (cwasm sizes differ by 88 B). The passes shrink what the host has to compile, not what it runs. What the data
+points at for the next pass, which Cranelift cannot do: fib carries 9,594 `memory.size` sites (VS's explicit bounds
+checks; on a shared memory wasmtime reloads the size from the shared definition at each one) against only 22 `call_indirect` (9 with a
+constant index; the module never mutates its table), so caching the memory size per function/loop is the candidate
+with leverage; devirtualising call_indirect is not.
+
+## The in-VS point on endive (John 10:18 AM ET: "Yes, add the hosts/jvm endive op"), commit 46cdb8745d
+
+- JDK: Temurin 25.0.5.1+2 at `~/.jdks/jdk-25.0.5.1+2` (user-writable; the system OpenJDK 21.0.13.1 is untouched).
+  Only these runs use it: `export JAVA_HOME=~/.jdks/jdk-25.0.5.1+2 PATH=~/.jdks/jdk-25.0.5.1+2/bin:$PATH`.
+  `clojure -M:run test-fixtures/build/jit/bench/fib.wasm` → `196418`, exit 0 (it failed on JDK 21: `Arena.allocateFrom`).
+- Host op: `clojure -M:run-endive --serve endive --dir <root>::/ <program.wasm>`. vs.host.jvm's plain posture gains the
+  vs.host bridge (fd_write / fd_read / poll_oneoff shadowed by host functions: fd 1 cut into frames, fd 0 answers ahead of
+  stdin, every other descriptor WASI's own through `bridge_shim.wat`) and serves
+  `[endive run <jar> <leg> <capmap> <cache>]` with `vs.host.endive-point/run-point` (endive 1.2.0 JIT, endive's WASI,
+  the tier-2 JIT cache, its grant check against the map). VS_HOST_OPS=endive is announced.
+- In-VS point: `src/vs/toolchain/invs_endive.vs` (`run-jar!`): the jar is read and admitted in VS (build-jar's reader;
+  build-proof's reach must sit inside the caps.edn grant, else refused naming the capability; the capability map is
+  written to the cache) and the leg is handed to endive over the bridge. No wasm executes in-guest.
+- Test: `cd hosts/jvm && clojure -M:invs-endive-test` (compiles `test-hosts/jvm/invs_endive_point.vs` with `bin/vs
+  compile`, or takes INVS_ENDIVE_WASM). 10:37 AM ET, load 27: 1 test, 8 assertions, 0 failures; fib `196418\n` exit 0
+  (miss 9,724 ms, hit 3,653 ms), mini.core `:mini.core/ok\n` exit 0 (miss 4,941 ms, hit 2,335 ms), both
+  `run.endive.$gen.CompiledMachine`; a narrow grant refused in VS. Receipt: receipts/invs-endive/invs-endive-test.txt.

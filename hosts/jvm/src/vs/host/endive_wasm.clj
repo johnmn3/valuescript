@@ -5,7 +5,7 @@
    model instead of JVM bytecode, and the host (wasmtime: `vs.host.jvm` in this JVM through FFM, or the
    wasmtime CLI) compiles and instantiates the emitted module.
 
-     clojure -M:endive-wasm <in.wasm> -o <out.wasm> [--receipt <r.edn>]
+     clojure -M:endive-wasm <in.wasm> -o <out.wasm> [-O] [--receipt <r.edn>]
 
    WHAT IS EMITTED. Every non-code section passes through byte for byte (the module's structure: types, imports,
    memory, globals, tables, tags, data, elements, exports). The CODE section is re-emitted function by function
@@ -18,6 +18,7 @@
    elision) are added to.
 
    Exit 0 emitted · 1 an instruction outside the encoder · 2 usage."
+  (:require [clojure.string :as str])
   (:import [java.io ByteArrayOutputStream]
            [java.nio.file Files Path]
            [java.security MessageDigest]
@@ -77,9 +78,9 @@
       (.write o (int c)))))
 
 (defn- encode!
-  "encode instruction ins (opcode + operands, per OpCode/signature) onto o"
-  [^ByteArrayOutputStream o ^Instruction ins]
-  (let [op (.opcode ins) sig (vec (OpCode/signature op)) ops (.operands ins)]
+  "encode the instruction op + operands (per OpCode/signature) onto o"
+  [^ByteArrayOutputStream o ^OpCode op ^longs ops]
+  (let [sig (vec (OpCode/signature op))]
     (opcode! o op)
     (loop [i 0 k 0]
       (when (< i (count sig))
@@ -118,6 +119,79 @@
             (throw (ex-info (str "endive-wasm: " op " carries a " e " immediate this backend does not encode")
                             {:type :endive-wasm/unsupported :op (str op)}))))))))
 
+;; ── the first JIT passes (-O): peephole rewrites over endive's instruction stream ──────────────────────────────
+;; Each rule rewrites the TAIL of the instructions emitted so far, so a rewrite that exposes another (a fold whose
+;; result folds again) is taken at once. Every rule is stack-neutral and touches no control instruction except as
+;; the consumer it keeps (br_if / if), so block structure, branch targets and types are unchanged. No rule removes a
+;; side effect or a trap: div / rem / loads / calls are never folded.
+
+(def ^:private i32-fold
+  {OpCode/I32_ADD + OpCode/I32_SUB - OpCode/I32_MUL * OpCode/I32_AND bit-and OpCode/I32_OR bit-or OpCode/I32_XOR bit-xor
+   OpCode/I32_SHL (fn [a b] (bit-shift-left a (bit-and b 31)))
+   OpCode/I32_SHR_S (fn [a b] (bit-shift-right (long (unchecked-int a)) (bit-and b 31)))
+   OpCode/I32_SHR_U (fn [a b] (unsigned-bit-shift-right (bit-and a 0xffffffff) (bit-and b 31)))})
+
+(def ^:private i64-fold
+  {OpCode/I64_ADD unchecked-add OpCode/I64_SUB unchecked-subtract OpCode/I64_MUL unchecked-multiply
+   OpCode/I64_AND bit-and OpCode/I64_OR bit-or OpCode/I64_XOR bit-xor
+   OpCode/I64_SHL (fn [a b] (bit-shift-left a (bit-and b 63)))
+   OpCode/I64_SHR_S (fn [a b] (bit-shift-right a (bit-and b 63)))
+   OpCode/I64_SHR_U (fn [a b] (unsigned-bit-shift-right a (bit-and b 63)))})
+
+;; x op 0 = x
+(def ^:private zero-identity #{OpCode/I32_ADD OpCode/I32_SUB OpCode/I32_OR OpCode/I32_XOR OpCode/I32_SHL OpCode/I32_SHR_S OpCode/I32_SHR_U
+                               OpCode/I64_ADD OpCode/I64_SUB OpCode/I64_OR OpCode/I64_XOR OpCode/I64_SHL OpCode/I64_SHR_S OpCode/I64_SHR_U})
+(def ^:private pure-push #{OpCode/LOCAL_GET OpCode/GLOBAL_GET OpCode/I32_CONST OpCode/I64_CONST OpCode/F32_CONST OpCode/F64_CONST})
+
+(defn- i32c [v] [OpCode/I32_CONST (long-array [(long (unchecked-int v))])])
+(defn- i64c [v] [OpCode/I64_CONST (long-array [(long v)])])
+(defn- op-of [x] (first x))
+(defn- arg0 ^long [x] (aget ^longs (second x) 0))
+
+(defn- rewrite
+  "the rewritten tail [k replacement rule] for out (a vector of [op operands]) or nil"
+  [out]
+  (let [n (count out) at (fn [i] (nth out (- n i))) a (at 1)
+        b (when (>= n 2) (at 2)) c (when (>= n 3) (at 3)) d (when (>= n 4) (at 4))
+        oa (op-of a) ob (some-> b op-of) oc (some-> c op-of)]
+    (cond
+      (= oa OpCode/NOP) [1 [] :nop]
+      (and (= oa OpCode/DROP) (pure-push ob)) [2 [] :pure-drop]
+      (and (= oa OpCode/DROP) (= ob OpCode/LOCAL_TEE)) [2 [[OpCode/LOCAL_SET (second b)]] :tee-drop]
+      (and (= oa OpCode/LOCAL_GET) (= ob OpCode/LOCAL_SET) (= (arg0 a) (arg0 b))) [2 [[OpCode/LOCAL_TEE (second b)]] :set-get]
+      (and (i32-fold oa) (= ob OpCode/I32_CONST) (= oc OpCode/I32_CONST)) [3 [(i32c ((i32-fold oa) (arg0 c) (arg0 b)))] :fold-i32]
+      (and (i64-fold oa) (= ob OpCode/I64_CONST) (= oc OpCode/I64_CONST)) [3 [(i64c ((i64-fold oa) (arg0 c) (arg0 b)))] :fold-i64]
+      (and (zero-identity oa) (#{OpCode/I32_CONST OpCode/I64_CONST} ob) (zero? (arg0 b))
+           (= (str ob) (str/replace (str oa) #"_.*" "_CONST"))) [2 [] :identity-0]
+      (and (#{OpCode/I32_MUL OpCode/I64_MUL} oa) (#{OpCode/I32_CONST OpCode/I64_CONST} ob) (= 1 (arg0 b))
+           (= (str ob) (str/replace (str oa) #"_.*" "_CONST"))) [2 [] :identity-1]
+      (and (= oa OpCode/I32_EQ) (= ob OpCode/I32_CONST) (zero? (arg0 b))) [2 [[OpCode/I32_EQZ (long-array 0)]] :eq0]
+      (and (= oa OpCode/I64_EQ) (= ob OpCode/I64_CONST) (zero? (arg0 b))) [2 [[OpCode/I64_EQZ (long-array 0)]] :eq0]
+      (and (= oa OpCode/I32_EQZ) (= ob OpCode/I32_CONST)) [2 [(i32c (if (zero? (arg0 b)) 1 0))] :fold-eqz]
+      (and (= oa OpCode/I64_EXTEND_I32_S) (= ob OpCode/I32_CONST)) [2 [(i64c (arg0 b))] :fold-extend]
+      (and (= oa OpCode/I64_EXTEND_I32_U) (= ob OpCode/I32_CONST)) [2 [(i64c (bit-and (arg0 b) 0xffffffff))] :fold-extend]
+      ;; a condition's double negation / != 0 before its consumer
+      (and (#{OpCode/BR_IF OpCode/IF} oa) (= ob OpCode/I32_EQZ) (= oc OpCode/I32_EQZ)) [3 [a] :cond-eqz-eqz]
+      (and (#{OpCode/BR_IF OpCode/IF} oa) (= ob OpCode/I32_NE) (= oc OpCode/I32_CONST) (zero? (arg0 c))) [3 [a] :cond-ne0]
+      ;; a br_if on constant 0 is never taken
+      (and (= oa OpCode/BR_IF) (= ob OpCode/I32_CONST) (zero? (arg0 b))) [2 [] :br-if-0]
+      ;; (x + a) + b = x + (a + b), wrapping
+      (and (= oa OpCode/I32_ADD) (= ob OpCode/I32_CONST) (= oc OpCode/I32_ADD) d (= (op-of d) OpCode/I32_CONST))
+      [4 [(i32c (+ (arg0 d) (arg0 b))) [OpCode/I32_ADD (long-array 0)]] :reassoc-add]
+      :else nil)))
+
+(defn optimize
+  "[op operands] vector -> [optimized vector, {rule count}]"
+  [instrs]
+  (loop [[x & more :as xs] instrs out [] stats {}]
+    (if (empty? xs)
+      [out stats]
+      (let [[out stats] (loop [out (conj out x) stats stats]
+                          (if-let [[k rep rule] (rewrite out)]
+                            (recur (into (subvec out 0 (- (count out) k)) rep) (update stats rule (fnil inc 0)))
+                            [out stats]))]
+        (recur more out stats)))))
+
 (defn- locals! [^ByteArrayOutputStream o ^FunctionBody fb]
   (let [runs (reduce (fn [acc t] (if (and (seq acc) (= t (first (peek acc))))
                                    (conj (pop acc) [t (inc (second (peek acc)))])
@@ -126,11 +200,15 @@
     (uleb! o (count runs))
     (doseq [[t n] runs] (uleb! o n) (.write o (int (vt-byte t))))))
 
-(defn- emit-body ^bytes [^FunctionBody fb]
-  (let [o (ByteArrayOutputStream.)]
+(defn- emit-body
+  "a function body -> [its bytes, instructions emitted, {rule count}] (-O: through optimize)"
+  [^FunctionBody fb opt?]
+  (let [o (ByteArrayOutputStream.)
+        xs (mapv (fn [^Instruction i] [(.opcode i) (.operands i)]) (.instructions fb))
+        [xs stats] (if opt? (optimize xs) [xs {}])]
     (locals! o fb)
-    (doseq [ins (.instructions fb)] (encode! o ins))
-    (.toByteArray o)))
+    (doseq [[op ops] xs] (encode! o op ops))
+    [(.toByteArray o) (count xs) stats]))
 
 ;; ── the module ─────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -146,22 +224,24 @@
   (apply str (map (fn [x] (format "%02x" (bit-and (int x) 255))) (.digest (MessageDigest/getInstance "SHA-256") b))))
 
 (defn emit
-  "module bytes -> {:bytes emitted :functions n :instructions n :code-identical bool :ms {...}}"
-  [^bytes in]
+  "module bytes -> {:bytes emitted :functions n :instructions n :code-identical bool :ms {...}}; opt? runs the passes
+   (:instructions-out and :rewrites then count them)"
+  ([in] (emit in false))
+  ([^bytes in opt?]
   (let [t0 (System/nanoTime)
         ^WasmModule m (Parser/parse in)
         t1 (System/nanoTime)
         bodies (.functionBodies (.codeSection m))
         o (ByteArrayOutputStream.)
-        ninstr (atom 0)]
+        ninstr (atom 0) nout (atom 0) rw (atom {})]
     (.write o in 0 8)
     (doseq [[id c sz h] (sections in)]
       (if (= id 10)
         (let [co (ByteArrayOutputStream.)]
           (uleb! co (alength bodies))
           (doseq [^FunctionBody fb bodies]
-            (let [bb (emit-body fb)]
-              (swap! ninstr + (count (.instructions fb)))
+            (let [[^bytes bb k stats] (emit-body fb opt?)]
+              (swap! ninstr + (count (.instructions fb))) (swap! nout + k) (swap! rw (fn [m] (merge-with + m stats)))
               (uleb! co (alength bb)) (.write co bb 0 (alength bb))))
           (let [cb (.toByteArray co)]
             (.write o 10) (uleb! o (alength cb)) (.write o cb 0 (alength cb))))
@@ -169,17 +249,18 @@
     (let [out (.toByteArray o) t2 (System/nanoTime)
           code-in (some (fn [[id c sz]] (when (= id 10) (java.util.Arrays/copyOfRange in (int c) (int (+ c sz))))) (sections in))
           code-out (some (fn [[id c sz]] (when (= id 10) (java.util.Arrays/copyOfRange out (int c) (int (+ c sz))))) (sections out))]
-      {:bytes out :functions (alength bodies) :instructions @ninstr
+      {:bytes out :functions (alength bodies) :instructions @ninstr :instructions-out @nout :optimized opt?
+       :rewrites (into (sorted-map) @rw)
        :code-identical (java.util.Arrays/equals ^bytes code-in ^bytes code-out)
        :in-sha256 (sha256 in) :out-sha256 (sha256 out) :in-bytes (alength in) :out-bytes (alength out)
-       :ms {:parse (/ (- t1 t0) 1e6) :emit (/ (- t2 t1) 1e6)}})))
+       :ms {:parse (/ (- t1 t0) 1e6) :emit (/ (- t2 t1) 1e6)}}))))
 
 (defn -main [& args]
-  (let [[in & more] args o (apply hash-map more)]
+  (let [opt? (some #{"-O"} args) [in & more] (remove #{"-O"} args) o (apply hash-map more)]
     (when (or (nil? in) (nil? (get o "-o")))
-      (println "usage: endive-wasm <in.wasm> -o <out.wasm> [--receipt <r.edn>]") (System/exit 2))
+      (println "usage: endive-wasm <in.wasm> -o <out.wasm> [-O] [--receipt <r.edn>]") (System/exit 2))
     (try
-      (let [r (emit (Files/readAllBytes (Path/of ^String in (into-array String []))))]
+      (let [r (emit (Files/readAllBytes (Path/of ^String in (into-array String []))) (boolean opt?))]
         (Files/write (Path/of ^String (get o "-o") (into-array String [])) ^bytes (:bytes r)
                      ^"[Ljava.nio.file.OpenOption;" (into-array java.nio.file.OpenOption []))
         (let [rc (assoc (dissoc r :bytes) :in in :out (get o "-o"))]
