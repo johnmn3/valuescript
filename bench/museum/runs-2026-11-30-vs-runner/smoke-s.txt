@@ -11,3 +11,7 @@
 [2026-11-30 10:40:37 AM ET] source_wordfreq s n=20000 [VS_F6=0] w=1: hash NO (6378b193fcfca329) allocs 7018415 (350.92/unit) ns/unit 3019802 load1 8.75 rc 0
 [2026-11-30 10:52:43 AM ET] swap_counts s n=20000 [VS_F6=0] w=1: hash yes (73b54549b9d7c86b) allocs 8195310 (409.77/unit) ns/unit 4517278 load1 29.95 rc 0
 [2026-11-30 10:58:08 AM ET] swap_stats s n=20000 [VS_F6=0] w=1: hash yes (512b97c2a5a3029c) allocs 2604512 (130.23/unit) ns/unit 122062 load1 21.53 rc 0
+[2026-11-30 11:02:52 AM ET] snapshot_to_sink s n=20000 [VS_F6=0] w=1: hash yes (79a6d5fbe970b27d) allocs 1201951 (60.10/unit) ns/unit 63552 load1 13.56 rc 0
+[2026-11-30 11:04:56 AM ET] events_to_sink s n=20000 [VS_F6=0] w=1: hash yes (ea1b333b5b97cac9) allocs 1586366 (79.32/unit) ns/unit 85900 load1 11.76 rc 0
+[2026-11-30 11:06:19 AM ET] word_freq s n=20000 [VS_F6=0] w=1: hash yes (c5da4bd6b676693f) allocs 9321573 (466.08/unit) ns/unit 417073 load1 8.37 rc 0
+[2026-11-30 11:08:42 AM ET] event_writes s n=2000 [VS_F6=0] w=1: hash yes (c04a8fc9f93773d3) allocs 944102 (472.05/unit) ns/unit 592109 load1 8.48 rc 0
