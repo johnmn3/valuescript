@@ -4732,3 +4732,14 @@ Moved: No landing this run. Integration unchanged at the Wave 6 + perf landing t
 Running: Wave 7 landing — gate: one jar, three execution points, identical results, caps enforced · not done, landing in progress · next: run the two J invs comparison legs staged at 09:46 and 09:51 ET (invs_compiled on the Wave 7 gate tree vs on the integration base, to adjudicate the exit 124 timeout), then named suites, records check, push to integration, relink shipped pair; lane active, not stalled — newest staging 09:51 ET. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing after Wave 7; no change this run.
 Next: Land Wave 7, relink pair, then main fast-forward and R0 release plan per coordinator replies 09:10–09:19 ET.
 Blocked: Wave 7 invs leg still open (invs_compiled timed out exit 124 at 09:01 ET; build_jar passed 1/1 exit 0; the gate-vs-base comparison legs are staged but no results are banked yet). Coordinator copy POSTED via local route (read-back tip equals new commit, entry present at tip). Local load1 3.05 first, 4.94 final (no timing claim).
+
+## UPDATE — 2026-11-30 10:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 09:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator replies since the 9:10–9:20 AM ET replies reported in the 09:41 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.37 at first check, 5.12 at posting; no timing claims.
