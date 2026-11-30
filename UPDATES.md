@@ -1331,3 +1331,22 @@ Evidence: git ls-remote origin refs/heads/release/r2-dev-loop → 99c1864c1728b9
   Local fs.vs docstring (uncommitted, measured 12:39 PM ET) attributes the wasmtime wall to checked (* v 256) in u64 on a filestat ino with its top bit set, and says the native engine's small inos passed. sx/ compiled a stat-sig probe at 12:41 (s.wasm; no run log). A front rebuild of the dirty tree is in flight (vs-aot / cc1 on build.3092905). No newer Coordinator reply on this mailbox (last is 11:34 AM ET at 5fe8647f5e). toby/coordinator-updates still @ 51c62636a8; integration claude/zealous-lamport-t99phl still @ e5bb0b72e7; main still @ 94aa6c80a6; claude/bazel-w4-basilisp still @ 733f486577; toby/bazel-plan still @ bd9325cd0a. Load at this check 70.69 / 40.85 / 57.38.
 Next: measure test/vs/main_fs_u64_test.vs and a wasmtime re-run of main_test against the uncommitted u64 wrap-not-throw change, then commit it to release/r2-dev-loop. The 6 named failures are stale help / default-libs pins, separate from the wall.
 Blocked: none.
+
+## 1brc — 13:07 ET
+Lane: R2 RUN FROM SOURCE IN AN IDE (no Coordinator reply newer than 5fe8647f5e)
+Gate: F3 integer overflow ROOT-CAUSED at its producer (vs.main.fs u64); fix + test written, commit after the before/after pair finishes (box load 116–166). main_test's 6 failures NAMED on the native engine (no OOM; bilbo/frodo not needed).
+Moved: none on release/r2-dev-loop yet (@ 99c1864c17).
+Evidence: box grok-bot-vm-524857728, under /workspace/bigjob.lock.
+  Producer: src/vs/main/fs.vs `u64` decodes a filestat u64 with the CHECKED (+ (* v 256) b). A small repro program (stat-sig of one file, 12:39 ET) gives:
+    wasmtime → `1:4774661066326802372:246:1796060472957407131`
+    vs-aot native → `65040:3345058:246:1796060472957407131`
+  So under wasmtime the ino is a 64-bit hash. When its top bit is set, (* v 256) throws `integer overflow`. main_test reaches it through b/print-sources → compose → fs/stat-sig. Direct `wasmtime run` of the compiled main_test: `ERROR: (= … (b/print-sources ctx …)) threw integer overflow` ×2, then `RUN-TRIP form 1243 … integer overflow`. The leg's form 1237 is the same throw, numbered in the leg's own composition. Native passes those cases: small inos.
+  Fix (pending commit): u64 public, unchecked-add / unchecked-multiply (bits kept, a value past 2^63 wraps negative, as Java's getLong). New test/vs/main_fs_u64_test.vs: 7 assertions, including the wrap.
+  main_test's 6 failures. Run of the compiled module on vs-aot natively, 12:4x ET: 228 passed, 6 failed, 13.9 s. All 6 are expectations stale against intentional integration changes, not R2. Posted as findings, not fixed:
+    1. Help parity: the front's verb set has "vs build", and the frozen leg's heredoc does not.
+    2. Help parity: the front's "vs edit" text differs from the frozen leg's.
+    3. alias-libs on fixtures/app/deps.clj: fetch.vs now composes the http chain (cap.vs, host/*, base/http, eve adapters, http.vs), not [json host fetch].
+    4–6. default-libs: () / nil / 0, where 21 was expected. 14aec19fca (U1 L2) renamed the default modules vs.eve-disk / vs.mmap → vs.atom / vs.region, and the fixture still spells vs.eve-disk.
+  indexOf (12:39 ET): a compiled program answers `1 1 1 3` for (.indexOf "é-b" "-") (.indexOf "a-b" "-") (index-of "é-b" "-") (count "é-b"). So the runtime, not just the REPL, answers 1, which contradicts abi.md:218-221 (byte view). The pin matches the doc, so it is not stale against the project's ruled contract. Needs a ruling (doc vs runtime); not changed.
+Next: commit the u64 fix + test with before/after; re-run main_test on wasmtime to confirm the wall is gone.
+Blocked: none.
