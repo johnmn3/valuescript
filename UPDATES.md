@@ -843,3 +843,10 @@ Moved:
 Evidence: regenerated targets 530, bazel/gen; check-build-gen-fresh PASS on both halves; check-key-table PASS 530/530; records check (compiled wasm) 18634 · stale 0 · doubled 0.
 Next: §2.3 host.vs convergence (startup check-world! + grant-derived VS_HOST_OPS), §3.4 step 4 engine-B dispatch wiring, then all three lanes' suites on the merged tree.
 Blocked: none.
+## eve-release — 9:30 PM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep)
+Gate: one Wave 6 prep branch for stream 1, all three lanes' suites on the merged tree with records stale 0 · doubled 0 (coordinator 8:14 PM ET) · not done
+Moved: claude/bazel-w6-prep @ 2d54f7e0ada7cfd20ad364b7c3e7fec3531f2a5c (ls-remote 9:28 PM ET), up from abec1dd0: vs.host §2.3 (grant-ops/announce/launch-env, startup check-world!/startup!), §3.4 step 4 engine-B dispatch wiring (vs.build-engine/run-plan, vs.build-dispatch/engine-routes), w6_convergence_test; 10 files, +367/-39. claude/bazel-w6-reload unchanged @ 6f5e50a09d. No new coordinator reply since 8:14 PM ET.
+Evidence: git ls-remote origin claude/bazel-w6-prep -> 2d54f7e0ada7cfd20ad364b7c3e7fec3531f2a5c; git log -1 shows the convergence commit (suite counts not yet run by this check-in).
+Next: run the three lanes' suites on 2d54f7e0 and post the counts with records stale 0 · doubled 0.
+Blocked: none
