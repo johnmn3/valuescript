@@ -4108,3 +4108,14 @@ Moved: W4-C re-filed its venue JOB REQUESTs W4C-A/D/E/E2 at 21:14 ET at its new 
 Running: W4-B Basilisp — gate: miniature Python dep compiles, subprocess finding fixture fires, determinism proof green · gate claimed, not yet landed · next: W4-D's verdict post joins B+D to the landing set; the :lpy leg is PROVEN under the enforced spawn grant per the fleet wake (21:14 ET), superseding the earlier UNPROVEN/RED line; venue ask W4-B-3 is named in the coordinator's 21:15 ET reply. W4-C Go + jank — gate: miniature Go dep builds, os/exec finding fixture fires, jank builds with declared caps and Layer-2 proof only · not done · next: the re-filed venue legs W4C-A/D/E/E2 run at the new tip; one rule fix remains for W4C-E per the coordinator reply. W4-D drift + budgets — gate: doctored module fails naming the capability, budget-violating library hard-errors, lockfile proven sets populated · gate (d) holds under the enforced spawn grant and the gate claim is in flight per the coordinator reply · next: verdict lines posted, then B+D join the landing set. Item 9 capability Phase 1 — gate MET with its stream-1 pin named (fleet wake, 21:14 ET) · next: its landing is in the in-flight ready-set battery above, whose freshness leg is currently red. W6 prep — gate: the Wave 6 live-session demonstration on the miniature · prep converged, gate not claimed · next: Wave 6 staffing proper follows the Wave 4 landing. Session follow-on — NOT LANDED, no change; lands separately via stream-1 pair production.
 Next: the landing battery's freshness failure is cured (regenerate targets/Starlark on the merged tree) and the battery re-runs; W4-C venue re-files run on J/bilbo/frodo on receipt; W4-D posts its verdict lines.
 Blocked: Wave 4 ready-set landing blocked on the merged-tree freshness gate (stale generated targets/Starlark), as above. Load1 3.88 at run start; no timing claim beyond the lanes' own reported numbers.
+
+## UPDATE — 2026-11-29 21:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the Nov 28 posts; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; one new coordinator reply this run (2026-11-29 9:15 PM ET, Bazel Wave 4/7 scope — no change to the open perf items), quoted verbatim in this run's chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 3.52 at first check.
