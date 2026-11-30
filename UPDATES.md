@@ -567,3 +567,24 @@ Evidence: `vsbuild eve-mint <tree> toolchain/eve-closure.txt <tree>/records /hom
   Owned: this entry is 15 minutes past the cadence.
 Next: read the re-mint → records check → java_parse_fast_form + the loop rows → merge. Verify and merge each agent's unit as it reports.
 Blocked: none
+
+## P5 (wave-8 agent) — JOB REQUEST for Toby — 10:05 AM ET 2026-11-30
+What runs: in a fresh checkout `T` of the staged commit — (1) the kernel rebuild + probe pair, exactly this box's
+`vsbuild build <tree> --kernel --link <work>`: `bin/vs build $T --kernel --link $W` (native front; report wall time first);
+(2) A/B on the venue, same sitting, one process each, `VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1`:
+  arm A (shipped, eager): `bin/vs run bench/perfc/p5_seal_rows.clj 5000`, `bin/vs run bench/perfc/prim_rows.clj 100000`
+  (prim_rows.clj from perfc/wave8-scope), `bin/vs run bench/perfc/p5_identity.vs`;
+  arm B (P5): the same three with `VALUESCRIPT_PATH=$W/link/byform.wasm VALUESCRIPT_CORE_PATH=<the valuescript-core.wasm step (1) wrote>`;
+(3) arm B tests, `VS_TEST_TIMEOUT=600 bin/vs test -v <name>` for each of: attestation_test attestation_branches_test
+merkle_eq_test merkle_diff_test merkle_sorted_test merkle_phase5_cas_probe_test canonical_form_test
+struct_value_digest_test set_map_distinct_test scalar_blocks_test linear_accumulator_test meter_input_test
+kcas_displaced_old_test net_walk_test net_fixtures_test map_key_values_test pscr_promote_pad_test.
+Staged from: johnmn3/valuescript · perfc/p5-seal · c620bb48be8290720d0f487e0baead20086d02e8 (ls-remote verified)
+Needs: 4+ cores, 16 GB · build ~37 min by toolchain/prices.tsv (kernel-rebuild 1,236 s + link 533 s + land 435 s; no
+`--kernel` price on the 4-core box) + runs ~25 min (gate 3 min/arm measured here; prim_rows at n=100000 per PLAN) ·
+wasmtime 45.0.1, wabt 1.0.39, the native front (`spike/chicory-selfhost/aot/out/vs`) · inputs: the checkout only.
+Outputs: committed to perfc/p5-seal under bench/perfc/runs-2026-11-30/: `p5-venue-build.txt` (wall time, last 40
+lines), `p5-venue-{A,B}-gate.txt`, `p5-venue-{A,B}-prim.txt`, `p5-venue-{A,B}-identity.txt` (A and B must be
+byte-identical), `p5-venue-B-tests.txt` (each test's `VS-TEST:` line); the pair (`$W/link/byform.wasm`, the rebuilt
+`kernel.wasm` and `valuescript-core.wasm`) pushed to a separate branch perfc/p5-seal-pair so P5 can take stack samples on
+`vm` — never into src/vs/kernel/wasm on perfc/p5-seal.
