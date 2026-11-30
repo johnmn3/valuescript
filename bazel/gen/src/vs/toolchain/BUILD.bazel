@@ -580,6 +580,29 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.w6-lpy-rehearsal",
+    ns = "vs.toolchain.w6-lpy-rehearsal",
+    srcs = ["//:src/vs/toolchain/w6_lpy_rehearsal.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.build-engine",
+        "//bazel/gen/src/vs:vs.build-install",
+        ":vs.toolchain.build-proof",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.link-latency",
+        ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.wasm",
     ns = "vs.toolchain.wasm",
     srcs = ["//:src/vs/toolchain/wasm.vs"],

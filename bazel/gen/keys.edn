@@ -435,6 +435,7 @@
         "//src/vs/toolchain:vs.toolchain.symtab" "ca303ef0860904327230c0d9eac83a27a68dc9a821ca2d4655bfff8e0af48de9"
         "//src/vs/toolchain:vs.toolchain.text" "88bdb177639f6d1f3a7c3d27a0f1a261286534bff8ecdfc1f312a2479c0ac818"
         "//src/vs/toolchain:vs.toolchain.validate" "3fbd8454768087366be5d0bf1768741bf2d783c630019896d4f38046741c2ada"
+        "//src/vs/toolchain:vs.toolchain.w6-lpy-rehearsal" "1f8d10893feab5999f41afb50ac3c58eb57a5dbb3beef1a6872d36d32a39a118"
         "//src/vs/toolchain:vs.toolchain.wasm" "b246228d0bffa655c52d9baf640b7cb1dab1c837f253db82364cb7aaa71030e9"
         "//src/vs/wasm:vs.wasm.backend" "8359efacc7f865288af5ddc93f285ecd9945147e595a90dfdb51b1218bf6b2b5"
         "//src/vs/wasm:vs.wasm.cabi" "e20f9b1030a5e862f7b2d6703da3c80ef5b7aa898d5c56a87a13559fecf77710"
