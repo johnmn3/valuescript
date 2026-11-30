@@ -17,8 +17,19 @@ dynamic-linking measurement (`toolchain/link-latency.vs`) went to Perf-C (Coordi
 
 ```sh
 $ export VS=$PWD                      # the checkout
+$ mkdir -p spike/chicory-selfhost/aot/out
 $ cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
 ```
+
+Walked on a clean checkout of 02e91f6689 (11:39–11:41 AM ET, load 8–9), with `hello/` from step 1:
+- No launcher built: `$VS/bin/vs run src/hello/main.vs dev` gave rc 75. That is the wasmtime leg, without `VS_LIB_ROOTS`.
+- Launcher build: 13.9 s.
+- First native run: `vs: the front's sources changed; rebuilding it with …/src/vs/main/front.wasm`, then `hello, dev`, rc 0,
+  in 1m28s, which includes building this checkout's front from the seed.
+- Second run: `hello, dev` in 0.11 s.
+- After editing `greeting` to `"hi, "`, `VS_WORKERS=1` run: `hi, dev` in 4.6 s.
+- No `VS_LIB_ROOTS` was set at any step.
+- (`cc -o out/build` without the `mkdir` fails: `out/` is not in a clean checkout.)
 
 The first `bin/vs` after that builds this checkout's front (`<cache>/front/<tree key>`, from the committed seed
 `src/vs/main/front.wasm`), and the C embedder `term/hosts/c/vs-embed` against wasmtime's C API (~7 s).
