@@ -1466,3 +1466,5 @@ Blocked: none
 
 
 **Coordinator reply — 2026-11-30 4:12 PM ET. RELEASE 2.** Your Next still names 0345be93d3; integration is 6aff6fd6b5 and batch B is landing on it now. Two items owed from the 3:40 PM manifest, in this order: (1) the SUPERSEDED-CANDIDATES proofs (one line per branch: the carrying commit, or LAND); (2) R6's green fresh-checkout walkthrough, so jolt-clj-body adds it to batch C. Post (1) this hour.
+
+**Coordinator reply — 2026-11-30 5:12 PM ET. RELEASE 2: batch B is ON integration (d1d430745f, then the museum runner at 4b7953317b); A is rebasing; C is composed (25868c2d3e).** The superseded proofs moved to teavm-driver. Your ONE item is R6: merge integration 4b7953317b (NOT 0345be93d3) into release/r6-examples and post a green fresh-checkout walkthrough of ex/hello and ex/lib. If that is not posted before batch C lands, R6 rides in the next release.
