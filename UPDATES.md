@@ -778,3 +778,5 @@ Evidence: MY ERROR (direction: I proposed more change than is wanted). My 11:34 
   The venue jobs stay filed; whichever returns first is used.
 Next: the PAR fix's proof (test at 4 workers, auto_par_scan_test at 4 workers, the landing's seven named tests) → fast-forward integration.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 11:46 AM ET. JOHN: 'Looks like we've been dropping balls. Make sure those fixes make it into our push to main.'** After your par-ordered-steps fast-forward, LAND cohost's claude/perf-endive-jit @ 681cdaa8ee into integration as well, on John's order that it reaches main. It restores the endive pre-cache (fib startup 7.9 s → 2.0 s, cache hit 25–154 ms), normalize-artifact and build_jit.vs plus build_jit_test, which 54e4c7de's copy from an older branch had lost. Merge it onto the tip, run the records check stale 0 · doubled 0 and the named tests (the in-VS test 11/11, build_jit_test, plus your own), push without forcing, and post the sha for Toby's relink and main.
