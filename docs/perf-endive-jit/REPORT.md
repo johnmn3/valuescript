@@ -82,3 +82,43 @@ Checks: `clojure -M:endive-jit-test` 3 tests / 15 assertions / 0 failures; endiv
   instance by table growth + export imports. So the backend needs: (1) an emitter IR→wasm in endive,
   (2) one host capability "instantiate these bytes linked to me" in every VS host (wasmtime CLI leg,
   vs-embed, vs.host.jvm, browser `WebAssembly.instantiate`), (3) a cache keyed like today's JIT cache.
+
+## Track A — first working wasm-emitting backend (John 10:09 AM ET)
+
+`hosts/jvm/src/vs/host/endive_wasm.clj` (alias `:endive-wasm`): endive's frontend (`run.endive.wasm.Parser`)
+parses the leg; the backend emits a wasm module from endive's model — non-code sections pass through, the CODE
+section is re-encoded function by function from `FunctionBody.localTypes` and each instruction's `OpCode` +
+operands (per `OpCode/signature`: VARUINT, VARSINT32/64, FLOAT32/64, BYTE, BLOCK_TYPE, MEMARG, VEC_VARUINT,
+VEC_CATCH; 0xFC/0xFE prefixes). An immediate it cannot encode fails by name; nothing is copied from the input's
+code bytes. The host (wasmtime) compiles and instantiates the emitted module.
+
+Correctness: fib 9,994 functions / 738,519 instructions and mini.core 9,996 / 739,258 emitted;
+`wasm-validate --enable-all` OK; `wasm2wat` of emitted vs input is **byte-identical** for both legs (the binary
+is 1,008 B smaller: the VS legs carry non-minimal LEBs, the backend writes minimal ones); emitted fib prints
+`196418` exit 0, emitted mini.core `:mini.core/ok` exit 0.
+
+Receipts (receipts/track-a/, box grok-bot-vm-524857728, load 25–26, 10:14 AM ET, commit below), fib:
+
+| stage | command | 3 processes | median | spread |
+|---|---|---|---|---|
+| endive parse | `clojure -M:endive-wasm fib.wasm -o fib.emitted.wasm` | 1,516 / 1,474 / 1,565 ms | 1,516 ms | 1,474–1,565 |
+| backend emit | same | 1,156 / 716 / 731 ms | 731 ms | 716–1,156 |
+| host compile | `wasmtime compile -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 fib.emitted.wasm` | 1,247 / 1,061 / 1,066 ms | 1,066 ms | 1,061–1,247 |
+| RUN (warm: precompiled, whole process) | `wasmtime run … --allow-precompiled fib.emitted.cwasm` x3 per process | 122 119 106 · 125 116 112 · 112 108 129 ms | **116 ms** | 106–129 |
+| control: input module, same way | | 115 156 133 ms | 133 ms | |
+
+Next to endive's JVM JIT on the same leg: warm **116 ms** (wasm backend, incl. process start) vs **197 ms**
+(JIT + ByteArrayMemory) vs 379 ms (JIT, endive default) vs W7-B's 339 ms / interpreter 12,720 ms. Cold
+(parse + emit + host compile + run ≈ 3.4 s) vs JIT cold median 5.3 s. The backend is the IDENTITY today: the
+speed is the host's compiler (Cranelift) running wasm instead of HotSpot running endive's bytecode; the
+JIT passes (global caching, bounds-check elision, devirtualised call_indirect, specialisation) go into
+`encode!`'s stream next.
+
+Not done / found:
+- Instantiation inside the JVM (`clojure -M:run`, vs.host.jvm → wasmtime C API via FFM) fails on this box's
+  JDK 21: `vs.host.wasmtime/cstr` calls `Arena.allocateFrom` (JDK 22+) — "No matching method allocateFrom".
+  Pre-existing on integration, not this lane's file; receipts above use the wasmtime CLI as the host.
+- Shared with Track B (claude/perf-endive-jit-teavm, not touched): endive's BLOCK_TYPE operand is
+  `Long.MIN_VALUE` for the empty type and `2^62 | valtype byte` otherwise; MEMARG operands are
+  [align offset memidx]; VEC_CATCH is flat [count, kind, (tag), label …]; the parse of a 1.8 MB VS leg costs
+  ~1.5 s on the JVM, so an in-module JIT pays it too unless the parsed model is cached.
