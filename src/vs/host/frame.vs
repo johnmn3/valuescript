@@ -5,14 +5,14 @@
    attenuation). TimerClock implements both clock protocols; FrameRandom
    is the random family; KvStore is provisional wasi:keyvalue/store."
   (:require [clojure.string :as str]
-            [vs.cap :as cap]))
+            [vs.cap :as cap]
+            [vs.host.err :as err]))
 
 (defn- fail
-  "Host-bridge error shape (IMPL-PLAN §1.4)."
+  "Host-bridge error shape (IMPL-PLAN section 1.4). Delegates to the
+   single vs.host.err/raise (the vs.host answer path uses the same fn)."
   [capability interface code msg]
-  (throw (ex-info msg {:capability capability
-                       :interface interface
-                       :code code})))
+  (err/raise msg capability interface code nil))
 
 (defn- fs-cap [] "wasi:filesystem/types")
 

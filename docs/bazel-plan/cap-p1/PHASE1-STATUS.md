@@ -59,7 +59,7 @@ follow-up commits land on this branch.
 | # | Item | Plan | at 21d4afd3 | now |
 |---|---|---|---|---|
 | T1 | Per-protocol conformance tests against *both* carrier families, `vs test vs.cap-test` pattern per protocol | §11 | **partial.** One combined file `test/vs/host_carriers_test.vs` (241/0) covers both families for fs, clocks, streams, http, and net; some protocols (cli, pollable, preopens, kv, seed) are only on one family. Not split as a vs.cap-test pattern per protocol. | |
-| T2 | Error-shape test (§1.4), a single conformance test per carrier | §11, §1.4 | **partial.** Filesystem `no-entry` is tested on both families. There is not yet a conformance test *per carrier*, and the shape is implemented in each carrier ns's local `fail`, not once in the `vs.host` answer path. | |
+| T2 | Error-shape test (§1.4), a single conformance test per carrier | §11, §1.4 | **partial.** Filesystem `no-entry` is tested on both families. There is not yet a conformance test *per carrier*, and the shape is implemented in each carrier ns's local `fail`, not once in the `vs.host` answer path. | **done** with E1. `test/vs/host_error_shape_test.vs` covers the `vs.host` answer path (20/0). `test/vs/host_carrier_error_shape_test.vs` is the per-family conformance test (WASI DirDescriptor + frame FsDir `no-entry`, 6/0). `host_carriers_test` still asserts the same shape on both families (241/0). |
 | G1 | Existing suites unchanged-green (carriers additive; nothing re-routed) | §11 Gate | **not run** at 21d4afd3 against the integration receipt. Nothing in `src/` outside the new cap/host files was re-routed. | **met** (2026-11-29 19:05 ET). Same 119-file receipt suite on integration `ae99ee3df7` (no cap-p1 changes) and cap-p1 `aeaa0758`: both **pass=112 fail=5 walled=2** after timeout reruns. cap-p1 introduced **no** new failures or walls. See the classification table below. |
 
 ### §2 minting rule
@@ -73,7 +73,7 @@ follow-up commits land on this branch.
 
 | # | Item | Plan | at 21d4afd3 | now |
 |---|---|---|---|---|
-| E1 | Error shape implemented once in the host-bridge layer (`vs.host` answer path and the WASI arm path) | §1.4 | **not done** for the `vs.host` answer path (`value-of` still throws `ex-info` with only `{:answer m}`). The WASI *kernel* arm path is not touched (standing rule: do not change the kernel). WASI *carriers* already throw the §1.4 shape via a local `fail`. | |
+| E1 | Error shape implemented once in the host-bridge layer (`vs.host` answer path and the WASI arm path) | §1.4 | **not done** for the `vs.host` answer path (`value-of` still throws `ex-info` with only `{:answer m}`). The WASI *kernel* arm path is not touched (standing rule: do not change the kernel). WASI *carriers* already throw the §1.4 shape via a local `fail`. | **done.** `vs.host/raise` is the answer-path throw: `value-of`, `require-family!`, `closed!`, and `net-read` use it (additive §1.4 keys; `value-of` keeps `:answer`). The WASI *kernel* arm path is still not touched. Carriers delegate to `vs.host.err/raise` (same keys, tiny ns) so carrier compiles do not pull all of `vs.host`. `check-world!` is unchanged. |
 | W1 | `vs.host/check-world!` at instance start, comparing required families to `VS_HOST_OPS` + preopens / Roots | §8.2 | **not done.** The check lives at `vs.host.roots/check-world!` and must be passed a served-ops set by the caller. | **done.** `vs.host/check-world!` takes the instantiation grant as an explicit argument (Roots, a grant map, or nil) so W4-D can call it without binding `vs.cap/*roots*`. Served-ops defaults to `(served)` (`VS_HOST_OPS`). Non-empty served-ops is a runtime ceiling (`:opfs` satisfies `:fs`). `vs.host.roots/check-world!` gained a 3-arity `[required roots served-ops]`; 1- and 2-arity still use bound `*roots*`. `VS_ENGINE=wasmtime VS_TEST_TIMEOUT=180 bin/vs test -v 'host_check_world_test\.vs$\|host_roots_test\.vs$'` → files=2 pass=2 fail=0, 22+48 assertions. |
 | W2 | Required-families manifest baked into the program as a data literal at build time | §8.2 | **not done.** Tags/budgets are Phase 3. `check-world!` already accepts a set (keywords or registry names) so a later bake can pass it. | |
 | W3 | `vs.core/eval` containment (eval takes an env whose capability content is the roots the caller passes) | §8.2 | **not in Phase 1, and blocked from this seat.** It would change the core, which this lane must not touch. It is recorded here so it is not silently dropped; it is not a Phase 1 file (§11). | |
@@ -164,12 +164,27 @@ The first census test attempts walled on `Unmatched delimiter: )` at col 84 beca
 - `VS_ENGINE=wasmtime bin/vs test -v 'caps_ctor_gate_test\.vs$'` → `VS-TEST: files=1 pass=1 fail=0 walled=0` (103 assertions)
 - `VS_ENGINE=wasmtime bin/vs tools/caps-ctor-check.vs` → `caps-ctor-check: clean files=526` (exit 0)
 
+## E1 run (2026-11-29 19:39 ET, America/New_York)
+
+`VS_ENGINE=wasmtime VS_TEST_TIMEOUT=180 bin/vs test -v` over the host suites:
+
+- `host_error_shape_test.vs` 20 passed, 0 failed
+- `host_carrier_error_shape_test.vs` 6 passed, 0 failed
+- `host_carriers_test.vs` 241 passed, 0 failed
+- `host_bridge_test.vs` 11 passed, 0 failed
+- `host_check_world_test.vs` 22 passed, 0 failed
+- `host_roots_test.vs` 48 passed, 0 failed
+
+`VS_ENGINE=wasmtime bin/vs tools/caps-ctor-check.vs` → `caps-ctor-check: clean files=527` (path list gained `src/vs/host/err.vs`).
+
+`check-world!` with an explicit grant is unchanged (John's 18:24 ET ruling: it remains the enforcement point).
+
 ## Remaining work (from this checklist)
 
 
 1. Name the Phase 1 GATE (this document) — done at `0efe6d33131`.
 2. Constructor-grep gate over `src/` outside `vs.host.*` (M2) — done; see M2 row.
-3. Implement the §1.4 shape once on the `vs.host` answer path; one error-shape conformance test per carrier (E1, T2).
+3. Implement the §1.4 shape once on the `vs.host` answer path; one error-shape conformance test per carrier (E1, T2) — done; see E1/T2 rows.
 4. Wire `vs.host/check-world!` to `vs.host/served` (W1) — done; grant is an explicit argument for W4-D.
 5. Per-protocol conformance tests, both families, `vs.cap-test` pattern (T1).
 6. Lower Family B (and A, where a handle names an arm/fd) to existing frames/arms, keeping the in-memory path for `vs test` (no host) (F3, F4).

@@ -55,11 +55,28 @@
   [family]
   (contains? (served) family))
 
+(defn raise
+  "The one host-bridge throw into the guest (IMPL-PLAN section 1.4).
+   The throw body is the same as vs.host.err/raise (carriers :require
+   that tiny ns so they do not compile all of vs.host). Extra keys are
+   optional: (raise msg cap iface code) or (raise msg cap iface code extra)."
+  ([msg capability interface code]
+   (raise msg capability interface code nil))
+  ([msg capability interface code extra]
+   (throw (ex-info msg (merge {:capability capability
+                               :interface interface
+                               :code code}
+                              (or extra {}))))))
+
 (defn require-family!
   "throws `no host serves op family :x` unless the host serves it"
   [family]
   (when (not (serves? family))
-    (throw (ex-info (str "no host serves op family " (pr-str family)) {:family family :host (host-name)})))
+    (raise (str "no host serves op family " (pr-str family))
+           "vs.host"
+           (name family)
+           "not-served"
+           {:family family :host (host-name)}))
   nil)
 
 ;; Host-op families that satisfy a required vs.host family (VS_HOST_OPS).
@@ -278,7 +295,8 @@
     m))
 
 (defn- closed! []
-  (throw (ex-info "the host closed before answering" {:host (host-name)})))
+  (raise "the host closed before answering" "vs.host" "vs.host" "host-closed"
+         {:host (host-name)}))
 
 (defn await-any!
   "blocks until one of the requests `rids` is answered: [rid answer-message]. Throws if the host closes first."
@@ -295,10 +313,15 @@
   (second (await-any! [rid])))
 
 (defn value-of
-  "the value of an answer message; an error answer throws ex-info with the host's reason"
+  "the value of an answer message; an error answer throws ex-info with the host's reason
+   and the section 1.4 keys :capability, :interface, :code (additive; :answer is kept)"
   [m]
   (if (contains? m "error")
-    (throw (ex-info (str (get m "error")) {:answer m}))
+    (raise (str (get m "error"))
+           (or (get m "capability") (get m :capability) "vs.host")
+           (or (get m "interface") (get m :interface) "vs.host")
+           (or (get m "code") (get m :code) "host-error")
+           {:answer m})
     (get m "v")))
 
 (defn value!
@@ -341,7 +364,8 @@
   [h max enc]
   (let [m (await! (net-read-request h max enc))
         v (get m "v")]
-    (cond (contains? m "error") (throw (ex-info (str (get m "error")) {:handle h}))
+    (cond (contains? m "error") (raise (str (get m "error")) "vs.host" "net" "host-error"
+                                         {:handle h :answer m})
           (get v "eof") nil
           :else (get v "data"))))
 
