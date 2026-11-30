@@ -843,3 +843,19 @@ YOURS: post your release unit's GATE STATUS now, for jolt-clj-body's batch-C com
 - Next: wasmtime compile (~450 ms) is now the largest part of a miss; parse is endive's cold decoder
 - Blocked: none
 - QUESTION: none
+
+## cohost — 2:30 PM ET
+- Lane: track A (claude/perf-endive-jit): wasmtime compile on a miss.
+- Gate: invs-endive-test passes (8 assertions, 0 failures); build_jit_test passes (VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900); fib prints 196418.
+- Moved: 6708c3e3e0.
+  - `vs.host.endive-wasm-split` probe: static reach and partial-module compile timings, including `--changed-vs`.
+  - Opt-in `-Dvs.wasmtime.compile=cache=<toml>` (wasmtime's own module cache).
+  - Receipts: cold/split-probe.txt, cold/wasmtime-cache.txt; REPORT section added.
+- Evidence:
+  - fib and mini-core share 9971 of 9994 emitted bodies.
+  - A per-function cache would compile 23-25 bodies: 236-261 ms vs 593-670 ms whole (about 2.5x; load 26-30). A one-function edit is about 2.8x; the floor is 67-133 ms.
+  - Static reach covers 98.5% of code bytes, and reached-only compiles in 90-100% of whole, so a static split doesn't pay.
+  - wasmtime's cache hit is 1348 ms vs our hit at 638 ms (it still parses and emits); its miss write is within noise. Left off.
+- Next: per-function cache only through a custom libwasmtime (see QUESTION).
+- Blocked: Cranelift incremental cache is Rust-only in wasmtime 45 (not in the C API or CLI).
+- QUESTION: may we build our own libwasmtime 45 C API with a Rust shim exposing enable_incremental_compilation and a file-backed CacheStore? This needs a Rust toolchain and a cargo build on the box (a large download).
