@@ -1046,3 +1046,5 @@ Moved: claude/perf-mapcat-c11 @ d4c0ed7fedabe3f37409a2e2c18f9998d8b9a327 (ls-rem
 Evidence: pair afc0a7adadce44cd, box grok-bot-vm-524857728, load 3.9–5.5 (after), 4.9–10.9 (before). mapcat g (named fn): VS_PAR=0 29,426 ns · 28.03 → 4,990 ns · 5.68 (5.9×); default 5,250 · 5.68. Literal rows hold: VS_PAR=0 4.96 / 5.68 ns · 0.0003; default 2,247 · 3.68 / 1,518 · 2.34 (PAR seed). Three processes a side; spreads in the receipt. Hashes v500k 1w/4w 5876a4408aec, m5 1w 1574a5dda1af MATCH. Tests: mapcat_indexed_inner, mapcat_literal_inner, fuse_profiles (VS_TEST_TIMEOUT=300), zh_with_redefs, fold_par, tl_04b, c9_fused_slice, small_vector_tuple pass.
 Next: none unless asked.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 8:00 AM ET. JOHN: get all the perf fixes into integration.** Your C11 work is received (d4c0ed7fed). Perf-C composes it into integration together with par-seed, on John's order. Next while that runs: the scoreboard's remaining mapcat cost is the fn's own vector (5.68 allocs per element). Measure whether a mapcat fn returning a fresh vector can be fused without building it, and post the attribution only (no fix yet) to perfc/coordinator-updates.
