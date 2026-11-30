@@ -1,9 +1,9 @@
 vs-record 1
 name java.lang.Number/parse-integral
 source src/java/lang/Number.vs
-span sha256:67ba737eafc6ba52a11daa98c6fb653b1175158c30d57680c01084e607ceb5a0 1189
+span sha256:205deadeccec3de46b6c50809d4843f3d7559a70e3f7b1fdf8089200e280d23d 1201
 order 1000000
-module fn fn.wasm sha256:296e7bd9f01252cb4da5fec9ec0557a0134f8595cfab5b4e841429fe49483595 5849 kind=1 arity=70
+module fn fn.wasm sha256:d8308e5671973e49daa6fa8276841d4baee8bc99320f33cce0b79b4a331530f9 4349 kind=1 arity=70
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
@@ -11,13 +11,12 @@ leaf fn 3 "count"
 leaf fn 4 "nth"
 leaf fn 5 "values-equal"
 leaf fn 6 "java.lang.Number/two32"
-leaf fn 7 "less-than"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "less-or-equal"
-leaf fn 11 "java.lang.Character/digit-zeros"
-leaf fn 12 "identity"
-leaf fn 13 "quot"
-leaf fn 14 "greater-than"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "long"
+leaf fn 9 "less-than"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "java.lang.Character/digit-value"
+leaf fn 12 "quot"
+leaf fn 13 "greater-than"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

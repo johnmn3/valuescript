@@ -1,12 +1,14 @@
 vs-record 1
 name java.lang.Number/join64
 source src/java/lang/Number.vs
-span sha256:47df047eaf71202289693ad65e9a799eebe4ba6fb8bd10836622abcde67846be 374
+span sha256:2049e0804a1cb6f828936024ba795077cbdf2f0a20527d7ee1562878ada496e4 386
 order 1000000
-module fn fn.wasm sha256:20d4ad6de14f2f62b1b68e9ca367298067b948f16527197bc6aa32440f8f7921 1085 kind=1 arity=66
+module fn fn.wasm sha256:c2b09b5589a9099deaea9779756d77a3c213f6fe28f734c65fb8acc84788e2f7 1463 kind=1 arity=66
 leaf fn 0 "java.lang.Number/two32"
 leaf fn 1 "lookup-value"
 leaf fn 2 "less-than"
-leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 3 "less-or-equal"
+leaf fn 4 "long"
+leaf fn 5 "vs.core/rt-lng-bits"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

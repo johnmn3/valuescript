@@ -3,7 +3,7 @@ name java.lang.Number/parse-integral!
 source src/java/lang/Number.vs
 span sha256:9a665e265b9528fa27fb90df69ac7583a66d118bfb35016e18e708c543b4e98e 313
 order 1000000
-module fn fn.wasm sha256:0438e2814ee377292583bc3779a8869f0f0c0283df6a7db0c3e7054fce516fe1 1940 kind=1 arity=70
+module fn fn.wasm sha256:6e93c0c33febd9281aeb86efd02beeda00015f11346adfaa2f61fca3668b13a0 5571 kind=1 arity=70
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NumberFormatException"
 leaf fn 2 "\x02:message"
@@ -21,10 +21,23 @@ leaf fn 13 "java.lang.ClassCastException"
 leaf fn 14 "radix "
 leaf fn 15 " less than Character.MIN_RADIX"
 leaf fn 16 " greater than Character.MAX_RADIX"
-leaf fn 17 "java.lang.Number/parse-integral"
-leaf fn 18 "values-equal"
-leaf fn 19 "For input string: \""
-leaf fn 20 "\""
-leaf fn 21 "\" under radix "
+leaf fn 17 "int"
+leaf fn 18 "lookup-value"
+leaf fn 19 "mapv"
+leaf fn 20 "count"
+leaf fn 21 "nth"
+leaf fn 22 "values-equal"
+leaf fn 23 "java.lang.Number/two32"
+leaf fn 24 "less-or-equal"
+leaf fn 25 "long"
+leaf fn 26 "less-than"
+leaf fn 27 "vs.core/rt-lng-bits"
+leaf fn 28 "java.lang.Character/digit-value"
+leaf fn 29 "quot"
+leaf fn 30 "greater-than"
+leaf fn 31 "identity"
+leaf fn 32 "For input string: \""
+leaf fn 33 "\""
+leaf fn 34 "\" under radix "
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

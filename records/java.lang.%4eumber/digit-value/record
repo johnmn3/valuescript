@@ -3,15 +3,7 @@ name java.lang.Number/digit-value
 source src/java/lang/Number.vs
 span sha256:47934cc31c1d01518c01da62d8d6eb69aef3d91704aa71e6ac4ee7b5dd6af4a4 54
 order 1000000
-module fn fn.wasm sha256:7aca760b4aa7864f94337b670a7c3b33f26f04d9acd7cb6570fa79a4e6952d05 2911 kind=1 arity=66
-leaf fn 0 "greater-or-equal"
-leaf fn 1 "less-or-equal"
-leaf fn 2 "java.lang.Character/digit-zeros"
-leaf fn 3 "lookup-value"
-leaf fn 4 "count"
-leaf fn 5 "values-equal"
-leaf fn 6 "nth"
-leaf fn 7 "identity"
-leaf fn 8 "less-than"
+module fn fn.wasm sha256:01fa3eb63908308393a3b801bb8ac9116fc0bd5d9b4597c396513f97d1f22f76 489 kind=1 arity=66
+leaf fn 0 "java.lang.Character/digit-value"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

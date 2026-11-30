@@ -3,7 +3,7 @@ name java.lang.Number/decode-integral!
 source src/java/lang/Number.vs
 span sha256:d5bf47aeb0349491b6c4a561b534995e457c767087dad19dc67277a95e39fda5 1630
 order 1000000
-module fn fn.wasm sha256:e0979d045baa15339bb3200e1935769702aeacda48d4871de406e4e40b071f0e 4314 kind=1 arity=69
+module fn fn.wasm sha256:73a0e108fc9a7d789f905af1cbef356b1f5354aca165a1280c4778ad34e595cf 6966 kind=1 arity=69
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -33,13 +33,17 @@ leaf fn 25 "0"
 leaf fn 26 "greater-than"
 leaf fn 27 "nth"
 leaf fn 28 "Sign character in wrong position"
-leaf fn 29 "java.lang.Number/parse-integral"
-leaf fn 30 "Cannot parse null string: null"
-leaf fn 31 "radix "
-leaf fn 32 " less than Character.MIN_RADIX"
-leaf fn 33 " greater than Character.MAX_RADIX"
-leaf fn 34 "For input string: \""
-leaf fn 35 "\""
-leaf fn 36 "\" under radix "
+leaf fn 29 "int"
+leaf fn 30 "lookup-value"
+leaf fn 31 "mapv"
+leaf fn 32 "java.lang.Number/two32"
+leaf fn 33 "less-or-equal"
+leaf fn 34 "long"
+leaf fn 35 "less-than"
+leaf fn 36 "vs.core/rt-lng-bits"
+leaf fn 37 "java.lang.Character/digit-value"
+leaf fn 38 "quot"
+leaf fn 39 "identity"
+leaf fn 40 "java.lang.Number/parse-integral!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

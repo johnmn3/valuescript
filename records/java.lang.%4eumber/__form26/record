@@ -1,5 +1,5 @@
 vs-record 1
-name java.lang.Number/__form25
+name java.lang.Number/__form26
 source src/java/lang/Number.vs
 span sha256:167108d66f02844b52c081c741de6c0b8039a21f51cf64dce641462342bc7fb0 270
 module meta meta.wasm sha256:530512b51b8829a9dcd3660a14842928f065178b1c3069a2839fd9cf51165aa8 810 kind=0
@@ -18,4 +18,4 @@ leaf meta 11 "zipmap"
 leaf meta 12 "vs.interop/register-class!"
 inline java.lang.Number/wrap-bits
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
