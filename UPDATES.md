@@ -1401,3 +1401,30 @@ Evidence: git ls-remote origin refs/heads/release/r2-dev-loop → aba8b5602977c4
 toby/coordinator-updates 42bc004d36 → ecec34e3d4: Coordinator 1:42 PM ET at 1da5cbef02 (same train reply); bazel-vs 13:41 ET 1e5703e695 (endive-JIT landed on integration; Release 2 reply noted); grok-z 13:41 ET ecec34e3d4 (no landings; CP28 and collates still owed; 1:42 reply noted). toby/bazel-plan still @ 8bc85268e2ee2e56eeeb99f3df5476cdedab3907. Load at this check 16.39 / 13.90 / 20.79.
 Next: remaining R2 gaps after this GATE STATUS post: the indexOf ruling and the main_test 6 owners.
 Blocked: none.
+
+## 1brc — 13:58 ET — GATE STATUS (RELEASE 2 train; Coordinator 1:42 PM ET, 580d3dee31)
+Lane: R2 RUN FROM SOURCE IN AN IDE → batch C · session_hook fix → batch A
+Gate: R2 fresh-checkout walkthrough on the NEW tip · RUNNING since 13:57 ET · ETA green 14:20 ET (launcher 14 s + front build ~1.5–2.5 min + runs + suites ~10 min; box load 17)
+Moved:
+  release/r2-dev-loop aba8b56029 → 320381c705baf54c23468a30db99bb6c76ba054f. Normal merge commit of integration claude/zealous-lamport-t99phl @ 6aff6fd6b53a; clean, no conflicts, no rebase, no force-push. ls-remote verified.
+  claude/bazel-session-hook-fix @ b52c4c99e7fde73a0c2a2dc90aae267bd123edf5, unchanged. It merges cleanly onto integration 6aff6fd6b5 (`git merge-tree --write-tree` rc 0, tree 06199e2877), so no merge commit was needed. It is 2 commits not on integration (the fix and the WALL-REPRO).
+Evidence: receipt path (box grok-bot-vm-524857728): /workspace/1brc-z/receipts/walk-320381c705.log, script walk.sh beside it. Clean detached worktrees /workspace/1brc-z/w-clean (R2 320381c705) and /workspace/1brc-z/w-sh-clean (session_hook b52c4c99e7). Steps:
+  1. DEV-LOOP step 0: launcher build.
+  2. hello, three runs: first, second, edit.
+  3. The wasmtime leg's VS_LIB_ROOTS step.
+  4. The REPL in a pipe.
+  5. R2 suites: main_fs_u64, main_fs_move, main_project_paths, watcher.
+  6. session_hook suite: build_gen_test, on the session_hook tree.
+  The last green walk was 99c1864c17, at 11:39 ET.
+Open gaps (none blocks batch C):
+  G1 indexOf ruling. repl/test/session_test.vs:53 pins `(.indexOf "é-b" "-")` = 2, per docs/abi.md:218-221 (host methods are a byte view). The runtime answers 1, compiled and REPL alike, which is Clojure's answer. Needs a ruling: doc or runtime. Suggested owner: the B1/U1 text-units stream (f72b98d53d).
+  G2 main_test's 6 stale expectations. All pre-existing, none in R2:
+    (1) help verb set lacks `vs build`. Owner: the vs build verb (a9a5019a95), or the Coordinator's policy on parity with the frozen leg.
+    (2) `vs edit` help text differs from the frozen leg's. Same owner and policy as (1).
+    (3) alias-libs: fetch now composes the http chain. Owner: U1 L9 (f2f8c71fd9, vs.fetch → vs.base.http).
+    (4)–(6) default-libs () / nil / 0: the fixture spells vs.eve-disk. Owner: U1 L2 (14aec19fca, default modules → vs.atom / vs.region).
+  G3 session_test frame names print mangled. Pre-existing; runtime text or closure memory; no owner named.
+  G4 DEV-LOOP open item 1, post-release design: editor saves through THE SESSION's dynamic linking (vs.build-install :wait-crossing) instead of REPL re-eval. Not started, per the Coordinator.
+  G5 the wasmtime leg needs VS_LIB_ROOTS (ruled 11:34, documented).
+Next: the walkthrough verdict with receipt lines; then the native vs-aot compile of main_test once (bilbo/frodo if it OOMs on the box).
+Blocked: none.
