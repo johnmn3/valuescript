@@ -26,13 +26,14 @@
    :module-digest :grant :cache :artifact-digest :artifact-size :output :output-digest :machine}.
    Exit 0 · 2 usage · 3 refused (outside grant) · 1 any other failure."
   (:require [clojure.edn :as edn]
-            [clojure.string :as str])
+            [clojure.string :as str]
+            [vs.host.endive-fncache :as fnc])
   (:import [java.io ByteArrayOutputStream File]
            [java.nio.charset StandardCharsets]
            [java.nio.file Files Path StandardCopyOption]
            [java.security MessageDigest]
            [java.util.zip ZipFile]
-           [run.endive.compiler Cache MachineFactoryCompiler]
+           [run.endive.compiler Cache FunctionCache MachineFactoryCompiler]
            [run.endive.runtime ByteArrayMemory HostFunction ImportFunction ImportValues Instance WasmFunctionHandle]
            [run.endive.wasm.types MemoryLimits]
            [run.endive.wasi WasiExitException WasiOptions WasiPreview1]
@@ -124,6 +125,15 @@
 (defn- put-entry! [root dir nm ^bytes b]
   (publish! root (path root dir nm) b)
   (publish! root (path root dir (str nm ".ok")) (marker (sha256-bytes b) (alength b))))
+
+(defn compile-factory
+  "endive's JIT over module: the whole-module cache in front (a hit loads its classes), and on a miss our endive
+   build's per-function cache (vs.host.endive-fncache, -Dvs.endive.fncache) under it: functions whose key it holds are
+   reused, the others compiled and stored"
+  [module ^Cache cache]
+  (let [f (fnc/dir-cache (fnc/root))
+        b (.withCache (MachineFactoryCompiler/builder ^run.endive.wasm.WasmModule module) cache)]
+    (.compile (if f (.withFunctionCache b ^FunctionCache (:cache f)) b))))
 
 (defn lookup
   "the cached artifact for key k (its action a), or nil on a miss. The manifest must be under k, carry k as its :key
@@ -325,7 +335,7 @@
                     (let [nb (normalize-artifact b)]
                       (swap! state assoc :endive-key ekey :artifact nb)
                       (record! root action nb))))
-          factory (-> (MachineFactoryCompiler/builder module) (.withCache cache) (.compile))
+          factory (compile-factory module cache)
           calls (atom [])
           stdout (ByteArrayOutputStream.)
           stderr (ByteArrayOutputStream.)

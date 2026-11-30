@@ -18,7 +18,10 @@
                    "-XX:AOTCache=.work/host/run.aot" "-Dvs.host.aot=.work/host/run.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; the host serving the endive family (--serve endive): the in-VS point's [endive run <jar> <leg> <capmap> <cache>]
   ;; frame runs the jar's leg on vs.host.endive-point (endive 1.2.0's JIT): clojure -M:run-endive --serve endive …
-  :run-endive {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+  :run-endive {:extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.1.jar"}
+                            org.ow2.asm/asm {:mvn/version "9.11.1"}
+                            org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                            org.ow2.asm/asm-util {:mvn/version "9.11.1"}
                             run.endive/runtime {:mvn/version "1.2.0"}
                             run.endive/wasm {:mvn/version "1.2.0"}
                             run.endive/wasi {:mvn/version "1.2.0"}
@@ -28,8 +31,12 @@
                :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"
                           "-XX:AOTCache=.work/host/run-endive.aot" "-Dvs.host.aot=.work/host/run-endive.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; the JVM runner on endive's JIT (IMPL-PLAN §3.7, W7-B): clojure -M:endive-jit <jar> --cache <dir> …
-  ;; endive consumed from Maven Central as published (run.endive 1.2.0, the pin spike/chicory-selfhost/pins.sha256 names)
-  :endive-jit {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+  ;; endive 1.2.0 from Maven Central as published (the pin spike/chicory-selfhost/pins.sha256 names), except run.endive/compiler:
+  ;; our build of it, 1.2.0 plus endive-patch/ (a per-function compile cache; endive-patch/README.md says how to rebuild)
+  :endive-jit {:extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.1.jar"}
+                            org.ow2.asm/asm {:mvn/version "9.11.1"}
+                            org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                            org.ow2.asm/asm-util {:mvn/version "9.11.1"}
                             run.endive/runtime {:mvn/version "1.2.0"}
                             run.endive/wasm {:mvn/version "1.2.0"}
                             run.endive/wasi {:mvn/version "1.2.0"}
@@ -38,7 +45,10 @@
                :main-opts ["-m" "vs.host.boot" "vs.host.endive-jit"]
                :jvm-opts ["-XX:AOTCache=.work/host/endive-jit.aot" "-Dvs.host.aot=.work/host/endive-jit.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; JIT-vs-interpreter bench, single-threaded posture: clojure -M:endive-bench <wasm> --mode jit|interp --reps N
-  :endive-bench {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+  :endive-bench {:extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.1.jar"}
+                              org.ow2.asm/asm {:mvn/version "9.11.1"}
+                              org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                              org.ow2.asm/asm-util {:mvn/version "9.11.1"}
                               run.endive/runtime {:mvn/version "1.2.0"}
                               run.endive/wasm {:mvn/version "1.2.0"}
                               run.endive/wasi {:mvn/version "1.2.0"}}
@@ -66,7 +76,10 @@
                 :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm"]
                 :jvm-opts ["-XX:AOTCache=.work/host/endive-wasm.aot" "-Dvs.host.aot=.work/host/endive-wasm.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; W7-C: the JVM execution point (endive JIT + WASI preview1, grant from the capability map): clojure -M:endive-point …
-  :endive-point {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+  :endive-point {:extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.1.jar"}
+                              org.ow2.asm/asm {:mvn/version "9.11.1"}
+                              org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                              org.ow2.asm/asm-util {:mvn/version "9.11.1"}
                               run.endive/runtime {:mvn/version "1.2.0"}
                               run.endive/wasm {:mvn/version "1.2.0"}
                               run.endive/wasi {:mvn/version "1.2.0"}
@@ -76,14 +89,27 @@
                  :jvm-opts ["-XX:AOTCache=.work/host/endive-point.aot" "-Dvs.host.aot=.work/host/endive-point.aot" "-Xlog:aot*=off,cds*=off"]}
   ;; the in-VS point on endive, live: clojure -M:invs-endive-test (JDK 22+)
   :invs-endive-test {:extra-paths ["test"]
-                     :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                     :extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.1.jar"}
+                                  org.ow2.asm/asm {:mvn/version "9.11.1"}
+                                  org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                                  org.ow2.asm/asm-util {:mvn/version "9.11.1"}
                                   run.endive/runtime {:mvn/version "1.2.0"}
                                   run.endive/wasm {:mvn/version "1.2.0"}
                                   run.endive/wasi {:mvn/version "1.2.0"}}
                      :main-opts ["-m" "vs.host.invs-endive-test"]}
+  ;; our endive build (run.endive/compiler 1.2.0 plus endive-patch/): clojure -M:endive-patch prepare|build|check <dir> [<jar>]
+  :endive-patch {:extra-deps {run.endive/runtime {:mvn/version "1.2.0"}
+                              run.endive/wasm {:mvn/version "1.2.0"}
+                              org.ow2.asm/asm {:mvn/version "9.11.1"}
+                              org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                              org.ow2.asm/asm-util {:mvn/version "9.11.1"}}
+                 :main-opts ["-m" "vs.host.endive-patch"]}
   ;; its live test: clojure -M:endive-jit-test
   :endive-jit-test {:extra-paths ["test"]
-                    :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                    :extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.1.jar"}
+                                 org.ow2.asm/asm {:mvn/version "9.11.1"}
+                                 org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                                 org.ow2.asm/asm-util {:mvn/version "9.11.1"}
                                  run.endive/runtime {:mvn/version "1.2.0"}
                                  run.endive/wasm {:mvn/version "1.2.0"}
                                  run.endive/wasi {:mvn/version "1.2.0"}}
