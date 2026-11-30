@@ -24,6 +24,10 @@ Receipts are in [`receipts-2026-11-30/`](receipts-2026-11-30/):
 - `deps.txt`: `ldd`, `file`, `clojure -Stree`, the JDK and the CLI.
 - `jvm-warm.txt`: the first JVM run, a JIT-cache miss.
 
+**The gate: walkthrough 6 passed** (14:46–15:08 ET, @fdc0270c51, fresh worktree and fresh cache, every command
+below run as written, `walk-6.txt`). All three shapes built and ran, both tests passed, the freshness check said
+PASS/PASS, and the records check said `definitions 18745 · stale 0 · doubled 0` (`records-walk-6.txt`).
+
 Startup is the whole process, from spawn to exit. Every run printed `hello from valuescript [] 499500` and exited 0.
 The box was shared with other builds, so load1 is given with each figure.
 
@@ -84,6 +88,31 @@ test is `spike/chicory-selfhost/aot/test/front-key.c`:
 `cc -Wno-format-truncation -o out/front-key-test test/front-key.c && out/front-key-test` in `spike/chicory-selfhost/aot`
 (5/5 pass).
 
+## Memory: a build the kernel kills
+
+A cold first `vs dist` compiles about 1,300 C files, 8 at a time. Some of them take about 1.4 GB in `cc1`, and
+ModC's `java` takes up to about 2.9 GB. On a machine whose memory is shared with other builds, the kernel's OOM
+killer can take one (walks 4 and 5). Since fdc0270c51, `vs-aot` handles this:
+
+* A `cc` that died, or whose `cc1` died (gcc's driver reports that as exit 1 with `Killed signal terminated
+  program`), is compiled again alone, once, and the rest go on at half the parallelism.
+* A `javac` or ModC step that was killed runs again once. A build killed twice exits 72 and is not kept as
+  `<key>.failed`, so the next `vs` builds it again.
+* An error, or a second kill of the same file, still fails.
+* `VS_AOT_JOBS=2` lowers the parallelism up front.
+
+The test is `spike/chicory-selfhost/aot/test/aot-retry.c`:
+`cc -Wno-format-truncation -o out/aot-retry-test test/aot-retry.c && out/aot-retry-test` (9/9 pass).
+
+## The records check
+
+`toolchain/records.vs` reads absolute paths and needs `/` preopened as `/`. `bin/vs run` preopens the working
+directory as `/` (the run contract), so under `bin/vs run` the tool sees no records and prints
+`definitions 0 · stale 0 · doubled 0`, which proves nothing. `vs-run-preopen-probe.vs` shows this. Run it as a
+static binary instead; its grant is `/` as `/`:
+
+    bin/vs dist static toolchain/records.vs -o records-bin && ./records-bin check records
+
 ## Known limits (measured, not fixed here)
 
 * **The static binary has two runtime catches:**
@@ -114,9 +143,30 @@ test is `spike/chicory-selfhost/aot/test/front-key.c`:
   * The cause is the cross-file-system rename that f51607f934 fixes. On this box `/tmp` is on one disk and `/home/box`
     (the cache) is on another. The fix lives in the front's sources, but the seed predated it.
   * Stopped after that failure (two failures the same way). Fixed by re-minting the seed (aa977e574c).
-* **Walkthrough 3** (12:05–12:54 ET, @912e5f5f95 plus the rebuild fix, `walk-3.txt`): fresh worktree, fresh cache,
+* **Walkthrough 3** (12:05–12:54 ET, @ce018c0827, `walk-3.txt`): fresh worktree, fresh cache,
   TMPDIR on the cache's disk. **Passed**: the native build (27 s), `dist static` (exit 0 at 12:42), `./hello`,
   `dist dynamic` (exit 0 at 12:53), the REPL step (see the known limit above), `dist jvm`, and the JIT miss then hit.
 * **Seed proof** (12:59–13:26 ET, @aa977e574c, `seed-proof.txt`): fresh cache on `/home/box`, TMPDIR=`/tmp` on the
   other disk. The launcher adopted the committed seed (`cmp` equal) and `dist static` built `./hello`, which ran.
   The first try was killed by the kernel's OOM killer (cc1, load1 145). It passed on retry with `VS_AOT_JOBS=2`.
+* **Walkthrough 4** (13:42–14:07 ET, @44b56be30d, fresh worktree and cache, TMPDIR unset, so `/tmp` was on the other
+  disk; `walk-4.txt`):
+  * Passed: the native build, `dist static`, `./hello`, `dist jvm`, the miss then the hit, and the front-key test.
+  * `dist dynamic` failed at 13:57 ET (load1 143) with `the linked module does not validate: … the native engine's
+    build exited 73`. Its `cc.log` said `cc: fatal error: Killed signal terminated program cc1`, and dmesg showed
+    the OOM killer took that cc1 (1.45 GB RSS). So `./hello-repl` was missing (127).
+  * The freshness check failed on `bazel/gen/{gen.manifest,keys.edn}`, which were stale after the vs.main edits.
+    They were regenerated at d3bf20afd6 (`bin/vs run toolchain/build-starlark.vs .`).
+  * The records check read 0 definitions (see the records check above).
+* **Walkthrough 5** (14:21–14:24 ET, @d3bf20afd6, fresh; `walk-5.txt`): `dist static` exited 1. ModC's `java` for the
+  kernel module died with no output (`emit-c refused or failed`, vs-aot exit 72), and the OOM killer killed a java
+  of 2.9 GB RSS then. Neither the bazel/gen regeneration nor 677ca941e1 runs before emit-c, so neither is the
+  cause. The cause is memory, and the fix is fdc0270c51 (see above).
+* **Walkthrough 6** (14:46–15:08 ET, @fdc0270c51, fresh worktree and cache, TMPDIR unset; `walk-6.txt`): **passed.**
+  * `dist static`: 7,837,424 B, `ldd`: not a dynamic executable. `./hello` printed its line.
+  * `dist dynamic`: 33,940,824 B. `printf "(+ 1 2)\n" | VS_REPL_ATTACH=1 ./hello-repl` printed `3`.
+  * `dist jvm`: `hello.jar` 6,473,156 B. `VS_JIT_TRACE=1 java -jar hello.jar` was a miss (15:01:40–46), then a hit
+    (15:01:46–51).
+  * front-key 5/5 and aot-retry 9/9.
+  * `check-build-gen-fresh`: PASS and PASS.
+  * Records (`records-walk-6.txt`, built from the same tree and cache): `definitions 18745 · stale 0 · doubled 0`.
