@@ -223,6 +223,20 @@
   [from to]
   (if-let [b (read-text from)] (write-file to b) false))
 
+(defn move-file-with
+  "move-file over `rename-fn` (the seam its test drives): `rename-fn` first, else the bytes copied and `from` unlinked."
+  [rename-fn from to]
+  (or (rename-fn from to)
+      (and (file? from) (copy-file from to) (do (unlink from) true))))
+
+(defn move-file
+  "`mv from to` for one file: a rename, else — another file system, EXDEV — a copy and an unlink, as mv(1) does; true
+   when it moved. MEASURED (2026-11-30, 11:05 AM ET): with TMPDIR on /workspace and the REPL engine's cache in
+   ~/.cache/vs-term (another mount), the native front's `vs compile … -o ~/.cache/vs-term/repl-….wasm` ended
+   `compile: cannot write …` — a bare rename across mounts is EXDEV — where the bash leg's mv copied."
+  [from to]
+  (move-file-with rename from to))
+
 (defn last-byte
   "The byte index of the last byte `b` in `s`, or -1."
   [s b]
