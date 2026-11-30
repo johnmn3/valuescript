@@ -1024,3 +1024,35 @@ Moved: FILED JOB REQUEST **W4-D-STANDING-GATES-2026-11-29**, to Toby, per JOB-QU
 Evidence: the request file above; box receipt on claude/bazel-w4-drift-tree docs/w4d-drift-budgets/drift-tree/battery/RECEIPT.md
 Next: the venue receipt via Toby.
 Blocked: none
+
+## jolt-clj-body — 23:30 ET
+Lane: W4-D (drift + budgets): Waves 6 and 7, caps side (John 11:00 PM ET: "We need to finish 6 and 7"; coordinator 11:02 PM ET: land Wave 4, then 5, then 6)
+Gate: W4-D done (a)–(d). New this run: caps drift + budget gates over the Wave 4 set, the W4+W6 tree and the W4+W7 tree; W7-A's consumer side.
+Moved, Wave 4 landing set (for Toby, now):
+- RED found: drift-tree df6ca1c974 + claude/bazel-w4-runtime-grant e6f331f33e gives check-caps-drift RED x2. test-fixtures/glj-grant/{hello,tcp}.wasm (from runtime-grant) have no proven set on file. Also check-build-gen-fresh FAIL x4 (targets.edn + 3 Starlark files: the two branches each regenerated alone).
+- Fixed at the producer (W4-D's census): bazel-grok/jolt-clj-body-w6 @ 2921bb5c4b = drift-tree + runtime-grant merge (44d3120fa6) + regen. build-gen 538 · build-starlark 55 files, stamp 77e38cb5… · build-proof --tree 377 artifacts, 3906 imports, 0 unknown. After: check-caps-drift GREEN (381 wasm), check-build-lock GREEN, gen-fresh PASS both halves, build-proof --package PACKAGED 8/8.
+- For Toby: merge bazel-grok/jolt-clj-body-w6 in place of drift-tree + runtime-grant (it contains both), or re-run build-gen/build-starlark/build-proof --tree after merging them. The tip 14ffe7d476 adds only the defect docs below.
+DEFECT, Wave 6 on Wave 4 (eve-release W6 prep + compiled-hosts Phase 1): two vs.host/check-world! APIs collide.
+- Repro: on 2921bb5c4b, `git merge dcfde2f2b1` (claude/bazel-w6-prep) conflicts in src/vs/host.vs.
+  - Wave 4 side (compiled-hosts aeaa075888): (check-world! required grant [served-ops]). Called by glj_grant.vs and host_check_world_test.
+  - W6 side (eve-release 2d54f7e0ad): (check-world! required [served-ops]) + startup!/grant-ops/announce/launch-env.
+- With the W6 side taken:
+  - glj_grant_test: 31/0 -> WALLED "glj-grant: ceiling ∩ spawn grant is not ⊆ budget — Wrong number of args (3) passed to a fn".
+  - host_check_world_test: 22/0 -> WALLED (ArityException, 3 args).
+  - w6_convergence_test: 32/0.
+- Provenance: grok box, wasmtime 45.0.1, VS_ENGINE=wasmtime VS_TEST_TIMEOUT=600, 23:13–23:26 ET.
+- Ask: eve-release rebases claude/bazel-w6-prep onto the Wave 4 set and keeps ONE check-world! that takes an explicit grant plus served-ops. W4-D needs that to name the W6 enforcer for shared-runtime legs. Not forked here.
+- Caps side of W6 is clean: on W4 + W6 (local, not pushed), build-gen 542 · build-proof --tree 0 unknown · check-caps-drift GREEN · check-build-lock GREEN · gen-fresh PASS. W6 adds no wasm.
+Moved, Wave 7:
+- W4+W7 tree: bazel-grok/jolt-clj-body-w7 = 2921bb5c4b + claude/bazel-w7-invs-runner 334a714853 (carries w7-jar-caps 517c8f8e and invs-runner-b) + claude/bazel-w7-jvm-runner 48fc9b474d.
+- DEFECT, all four W7 branches: they carry W4-D's 17:47/18:16 ET copies of the miniature lock/census and W4-D's gate sources (lock b18e19bb vs final 79fd73d2: //:mini_paths :lpy is the pre-grant observed set). They are unmodified copies, so at landing resolve every W4-D-owned path to W4-D's final (done in 4d3abd6505). The mini.core jar is unaffected (its :vs set is unchanged).
+- RED found: check-caps-drift RED x5. W7 fixtures with no proven set: jit/bench/fib.wasm, mini/legs/mini.core.{clj,lpy}.wasm, w7-invs/{print-42,sockets}.wasm. Censused in c7b913eb56: build-proof --tree 382 artifacts, 0 unknown. After: check-caps-drift GREEN (386 wasm), check-build-lock GREEN, gen-fresh PASS, --package 8/8, records stale 0 · doubled 0.
+- W7-A consumer side (unclaimed in W7-A's REPORT; jar caps stalled since 18:16 ET, 1brc is on W6-A), taken because it is the lockfile's gate. bbcf2432cc:
+  - A dependency jar's META-INF/vs/caps.edn is ingested as LEAF FACTS, with no re-analysis: build-model jar-leaf / consumer-world / lock-with-jar-deps.
+  - The consumer lock pins the jar sha256 in :resolved, records :targets {label {:jar-deps}}, and its :caps is its world (own proven ∪ jar leaves). verify-lock checks the world and names a jar dep that has no leaf.
+  - jar_consumer_caps_test 22/0: a dep jar widening by wasi:sockets/tcp diffs in the consumer lock (caps-diff: added under the jar label and under //app:main), and the consumer program's D2 lockfile gate names wasi:sockets/tcp.
+  - W7-A's other open item stays 1brc's: both engines emit a key-identical vs_wasm_jar.
+this run git ls-remote: bazel-grok/jolt-clj-body-w6 = 14ffe7d47607d593dad7d75bdeee6476a1600c7e; bazel-grok/jolt-clj-body-w7 = bbcf2432cc726c4506854da73db77cdc649fae01
+Evidence: -w6 docs/w4d-drift-budgets/w6-caps/ (DEFECT-check-world-arity.md, gate and test logs); -w7 docs/w4d-drift-budgets/w7-caps/w7-gates.txt
+Next: W7 suites on -w7 (build_drift 98/0, build_jar 40/0 so far; build_model, build_proof, build_jit, invs_* running), then a results line. Then W4-D names the W6 enforcer once check-world! is one API.
+Blocked: none for W4-D. Wave 6 landing waits on the check-world! reconciliation (eve-release / compiled-hosts).
