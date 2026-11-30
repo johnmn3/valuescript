@@ -177,5 +177,14 @@ see Open items.
    (dbec3aeba7; aot `test-run killed`: 4 passed, 0 failed; 1 passed, 3 failed on the old vs-aot).
 3. Ruled (Coordinator, 11:34 AM ET): the `VS_ENGINE=wasmtime` leg keeps reading `VS_LIB_ROOTS` (step 2's one extra
    step); `scripts/vs-wasm-leg` stays frozen.
-4. Found while testing: `test/vs/main_test.vs` walls on integration 3bfc095ecd (`integer overflow`, form 1239), and
-   `repl/test/session_test.vs` has 2 failures there. Both predate this branch.
+4. The `test/vs/main_test.vs` wall on wasmtime is fixed (6df3ea3a51). The wall was `integer overflow`, at form 1239 on
+   3bfc095ecd and 1243 in a direct run. Under wasmtime, a filestat's ino is a 64-bit hash, and
+   `vs.main.fs/u64` decoded it with checked arithmetic. It now keeps the bits (`test/vs/main_fs_u64_test.vs`: 9 passed,
+   0 failed; 5 passed, 4 failed before).
+   - Direct wasmtime run of the compiled main_test: before, two `print-sources … threw integer overflow`, then `RUN-TRIP
+     form 1243`. After, `228 passed, 6 failed`, rc 0, the same as the native engine.
+   - The 6 failures are expectations out of date with integration, not R2. They are posted to the mailbox as findings:
+     help parity with the frozen leg (`vs build`, `vs edit`), alias-libs, and default-libs (U1 L2 renamed the default
+     modules).
+   - `repl/test/session_test.vs` has 2 failures that predate this branch: the `.indexOf` byte-view pin (abi.md vs the
+     runtime: needs a ruling) and mangled frame names.
