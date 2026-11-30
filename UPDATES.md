@@ -5102,3 +5102,14 @@ Moved: Three landings/movements verified firsthand this run by git ls-remote + f
 Running: Batch A — gate: the 9 LAND-A branches land in order through stream 1 · not done · next: ER-RB2-A green on J is the remaining gate (A1 cleared; A2 select-keys must read 9/0 at the closing relink and move out of xfail); the running A leg is on the pre-merge tip, so steps 2–5 re-run on the merged tip, and integration has since moved with the museum landing, so a fresh merge + re-verify precedes eve-release's fast-forward. Batch C — gate: each R1–R7 branch lands only once its fresh-checkout walkthrough is green · not done · next: vs-e-cache merged this run; conditions C1–C3 (R6 still to add once its walkthrough is green; rebuild on the tip after A and B). Epic-gauss-plitax verdict — gate: this seat verdicts the 3-commit branch named in the manifest · not done · next: verdict it; branch unchanged this run. Main push #2 — gate: batches A, B and C composed on integration, ONE pair relink at the end, main fast-forwarded · not done · next: B and the museum runner are on integration; waits on A and C; main unchanged.
 Next: finish ER-RB2-A (re-run steps 2–5 on the merged Batch A tip), merge the new integration tip into A and re-verify, fast-forward A, then C as its conditions clear, verdict epic-gauss-plitax, relink once, push main #2; push the held eve streaming-sha branch to public SeniorCareMarket/eve per John's "Yes" (never force, post the sha).
 Blocked: None new. Local load1 2.03 at first check, 3.21 at the Batch C check (no timing claim made).
+
+## UPDATE — 2026-11-30 17:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 17:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator reply (coordinator branch tip advanced only by the bazel-vs seat's 17:01 post).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the held eve streaming-sha push remains unpushed, per this task's body (it waits for John's explicit fresh word). Local load1 1.38 at first check, 2.96 at posting; no timing claims.
