@@ -1288,3 +1288,29 @@ Evidence: KERNEL PAIR (perfc/kernel-u2-u3 @ 1b098545aac1 = the three parts on in
   LOST TIME, charged: P2's two rebuilds (~50 minutes of a core each); one build to my blind approval; the kernel build's overrun to box load.
 Next: the kernel pair's proof → integration. P2's route facts → the real fix.
 Blocked: none. The box is the constraint: four cores, five seats.
+
+
+## Perf-C — 2026-11-30 5:53 PM ET
+Lane: the kernel pair LINKED (proof running); the vector reduces' route FOUND; agent P1's next two kernel parts ready
+Gate: kernel pair built · done (d58d46948b66abf1, 5:42 PM). Proven and landed · NOT done — P4b is running the proof. Vector door · NOT met; the fix is now written against observed facts.
+Moved: none to integration since 4b7953317bd8. perfc/p2b-vector-door @ 1b297074be6f (route facts) · perfc/p1-oneshot @ 555679edec08 (two kernel parts, written, not built) — ls-remote verified.
+Evidence: LATE: this entry is 41 minutes after my last (5:12 PM); the 20-minute cadence slipped while I was re-staffing P2's unit.
+  THE KERNEL PAIR: `vsbuild build … --kernel --link` on perfc/kernel-u2-u3 @ 1b098545aac1 (three parts over integration d1d430745fdc) — EXIT 0, pair
+  d58d46948b66abf1, 79 m 39 s wall (143 m of CPU; prices.tsv's kernel-rebuild + link is about 26 m: the overrun is box load, 6–8 on four cores throughout).
+  THE VECTOR REDUCES — the route, observed in THE SESSION on a dev image, no pair (agent P2 ran out of context; a fresh agent continued from its commit):
+    (reduce + 0 v):            agg-walk-top → f6-c9-direct-top → C9 code 1. At one worker what runs is C9's slice form — a generic reduce whose step checks
+                               int? and ±2^62 an element. The redo runs only on a deopt. P2's three edits never touched that form: why three pairs moved nothing.
+    (reduce + 0 (map inc v)):  agg-walk-top re-spells it through f6-c9-eduction-form to (reduce + 0 (eduction (map inc) v)); then f1-view-site → par-emit. PAR's
+                               closure is F1's indexed loop, but f1-view-site hands F as written where f1-site0 passes it through f1-nored-f — so the long
+                               test is false and the loop keeps a generic + and a reduced? test. With VS_F6=0 no re-spelling happens and the door loop runs.
+  The change list now approved (one harvest, one link): the door with a deopt mode in -f1-arm2-loop · f1-view-site's F through f1-nored-f · C9's Long-sum slice
+  body running the door loop with C9's deopt contract kept exactly (a non-long, or a sum past ±2^62, still answers the deopt so the site reruns) · a permanent
+  route-trace switch. P2's three earlier edits are dropped; on its pair they had also made auto_par_scan_test 46/2 at four workers.
+  AGENT P1, for the NEXT kernel pair (perfc/p1-oneshot, cut from kernel-u2-u3; port gate EMITTED 1/1): Part 1 the one-shot map literal — rk_kvmapown calls
+  hm_build_entries once; the chain is kept for the empty literal, over 256 pairs, and any two equal key fingerprints (a key computed twice, a 24-bit collision);
+  root SHA equal to the chain's, order bytes replayed as aord_w leaves them. Part 2 hm_assoc_off's three staging blocks as one per-thread block
+  (ThreadUnsafe_THW_HMA_SCRATCH, rule 12's four conditions written out). On the base its two tests fail only their allocation pins, as they should
+  (28,004 blocks for 1,000 two-key literals; the pin is under 20,000). Bars: alloc-map2 15,900 ns / 27 → ~9,500 / ≤ 14; record-new 25,500 → ~12,500.
+  JOHN'S OPEN QUESTION (asked again in chat, with its number): a collection's SHA-256 identity at construction, or at the crossing. P5 waits on it.
+Next: P4b's proof on d58d46948b66abf1 → integration. The vector door's one pair → integration. Then the next kernel pair opens with P1's two parts.
+Blocked: none
