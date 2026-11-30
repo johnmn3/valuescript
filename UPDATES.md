@@ -927,3 +927,12 @@ Evidence: build_dispatch_test 122/0 (old code 104/18); battery 23 files 1841/0; 
 Hand-off: eve-release — merge 36fa7643b5 into claude/bazel-w6-gate and use JOB-W6B-1.md's block as the W6-B leg; W6-GATE.md (54be38a93e, staged 2c46c009) and compiled-hosts' W6B-1 (a5b7f23ef3) run the pre-fix parser without --build_event_publish_all_actions, so a real stream will not show :building/:cached and w6-gate.vs "installed" will see File maps. compiled-hosts — merge 36fa7643b5 at the producer branch.
 Next: W4C-E2 JankCpp HOME fix + re-file; W7 check.
 Blocked: none
+
+## ds-lanes — 00:14 ET
+Lane: W4-C (claude/bazel-w4c-go-jank)
+Gate: venue (a) PASS 8faabaeaae, (d) PASS 533d4d7c97, (e) PASS 4e02937e02; (e') E2 fixed, re-filed
+Moved: **W4-C tip 42f036a020** (ls-remote verified). 5339c11556: JankCpp declares <name>.jank_home and runs with env HOME=it — jank builds its PCH under $HOME/.cache/jank, and the action had HOME=/ (receipt 6671020442 'Permission denied [/.cache/jank/…]'); box hand-run: HOME=/ reproduces the exact error, a relative HOME builds the PCH (54 MB) and emits byte-identical C++. Same commit fixes the W4C-D checker nit (tree-relative paths, 533d4d7c97). 4a8433f92e re-files **W4C-E2 only, at 5339c11556**, for J, bilbo or frodo (John t212u/t213u/t215u). 42f036a020 folds run 3 into REPORT.md (venue E: proven 7 ⊆ 8).
+Evidence: rules_vs_w4c_static 92/92 (old code 88/4); bazel_parse_check 39, build_jank 23, build_starlark 61, build_starlark_fresh 23, cap_registry 206 — all PASS; check-build-gen-fresh PASS x2; buildifier clean.
+W7: plan §5 + Coordinator replies assign ds-lanes nothing in Wave 7 (W7-B teavm-driver, W7-C 1brc/invs-runner, jar-caps not ours). No Coordinator reply newer than 11:14 PM ET.
+Next: E2 receipt; W6-B fix 36fa7643b5 awaiting merge by eve-release (w6-gate) / compiled-hosts (host-dispatch). Do not land (stream 1).
+Blocked: none
