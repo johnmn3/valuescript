@@ -760,3 +760,12 @@ Evidence: box grok-bot-vm-524857728, load 18–28. On the JVM the probe compiles
 Next: get the in-module compile to finish, compare its output sha256 with the JVM's, three timed runs (Perf-C); then the DESIGN verdict
 Blocked: none
 QUESTION: none
+
+## cohost — 11:47 AM ET
+- Lane: perf-endive-jit (claude/perf-endive-jit), steering P1: endive startup pre-cache regression (John 11:04 AM ET)
+- Gate: in-VS point live test under the boot launcher: 11/11 PASS (fib + mini.core miss then hit, narrow grant refused); Track A runner miss then hit, stdout 196418
+- Moved: 538b6f8efe restore normalize-artifact (f619db71d9) → cas digest 1be9ca46 again; 95e3ae11ac vs.host.endive-wasm-run, a default-on content-addressed .wasm/.cwasm cache (first run populates, later runs deserialize); 9255315b61 + a80e7d2254 vs.host.boot: every host alias pre-caches its Clojure namespaces as classes on the first run (.work/classes, 1.2 MB), later runs load them
+- Evidence: regressions = 54e4c7dee0 (carry from a6b4f236b5, which predates f619db71d9: normalize-artifact and build_jit.vs not carried) and a94585e6ba (Track A path introduced with no cache). The endive JIT tier-2 cache itself was intact (W7 42bd003124 hits 2109/1658 ms vs b9b93df0b1 1556/1780 ms). fib -O startup medians, n=9 alternating, 3 rounds: before 4101/9796/7856 ms, after 1275/2924/2035 ms, bare clojure floor —/1449/1104 ms. Receipts: docs/perf-endive-jit/receipts/track-a/startup-precache.txt
+- Next: AppCDS/AOTCache for the remaining JVM+Clojure floor (it refuses non-empty classpath dirs, so the host classes need to go in a jar); then cold-path items 1/2/4 (in-process phase harness, array emitter, parse options)
+- Blocked: none
+- QUESTION: build_jit.vs + test + endive-gate fixtures (e3f43cbae9) were also not carried by 54e4c7dee0; restoring them adds src/vs files (needs build-gen regeneration). Restore on this branch, or leave them to the W7 lane?
