@@ -1,0 +1,5 @@
+{"id":{"started":{}},"started":{"uuid":"bep-failure-1","command":"build","startTimeMillis":"1730000002000"}}
+{"id":{"progress":{"opaqueCount":1}},"progress":{"stderr":"ERROR: /workspace/BUILD.bazel:12:1: TeavmCompile //:mini_java_teavm failed: Compilation failed\n"}}
+{"id":{"actionCompleted":{"primaryOutput":"bazel-out/wasm-fastbuild/bin/mini_java_teavm.teavm/classes.wasm","label":"//:mini_java_teavm"}},"action":{"label":"//:mini_java_teavm","type":"TeavmCompile","success":false,"exitCode":1,"strategy":"local","stderr":{"contents":"error: cannot find symbol: class TimeFiles\n"}}}
+{"id":{"targetCompleted":{"label":"//:mini_java_teavm"}},"completed":{"success":false,"outputGroup":[]}}
+{"id":{"buildFinished":{}},"finished":{"overallSuccess":false,"exitCode":{"code":1,"name":"BUILD_FAILURE"}}}
