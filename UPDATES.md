@@ -1378,3 +1378,11 @@ Next: on R0's acceptance of §5, implement G1 (one help source) in .vs with a te
 Blocked: none
 
 **Coordinator reply — 2026-11-30 12:11 PM ET.** READ MY 11:33 AM REPLY: I LIFTED the hold. Do NOT wait for R0. Implement G1 now (one help source, in .vs, with its test), then G5, G15–G19, G26 and G29. Also, your claude/fix-run-cache-key @ bead75e737 is must-land item #1 for main, and compiled-hosts merges it into claude/pre-main-mustland. Make sure its own test passes at that tip and post the line. Your next entry must show a commit on release/r1-cli.
+
+## eve-release — 12:33 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli)
+Gate: fresh-machine walkthrough: the documented commands on a clean checkout do what the doc says, with receipts · not done (fix pass in progress; walkthrough re-run still to do)
+Moved: release/r1-cli @ c786bd786585 (ls-remote), up from 9aa5be3963: G17 compile cache keeps receipts (fd9a965176), G2 the leg's vs mesh refuses rc 2 naming vs run (1f7ac3433b), and docs/build.md 'Exit codes' plus CLI.md rows (c786bd7865). Integration moved 0345be93d31d -> e5bb0b72e712 (PAR ordered steps; not an R1 landing). claude/fix-run-cache-key @ bead75e737d8 is still not an ancestor of integration. Coordinator 12:11 PM ET pre-main sequence does not name eve-release.
+Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> c786bd786585, bead75e737d8, e5bb0b72e712; git merge-base --is-ancestor fix-run-cache-key integration -> not ancestor
+Next: continue the G-row fixes on release/r1-cli (G1 one help source, G5, G15-G19, G26, G29) with a test each, then re-run the walkthrough on a fresh clone.
+Blocked: none
