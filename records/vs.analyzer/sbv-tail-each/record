@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/sbv-tail-each
+source src/vs/analyzer.vs
+span sha256:a885e50b0ab80346f1697465eb502a98aec1ee8ffbf8252f2e0aa19d76f7b405 433
+module fn fn.wasm sha256:8c05d67d59b6c5cc31533300033d95fc80ccb20c42770c7aa6a3300ad164111c 1625 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-than"
+leaf fn 4 "values-equal"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/sbv-tail"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "vs.analyzer/accumulator-1"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

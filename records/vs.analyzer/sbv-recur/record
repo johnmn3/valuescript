@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/sbv-recur
+source src/vs/analyzer.vs
+span sha256:dc63e5e8a463f56fbdd40179fb8ff09aad59bdbca3304a885bff0ed4aa58f62b 569
+module fn fn.wasm sha256:8c4533596959fbd9c82882fc243256eebbea0fef000f48734363e9614cf2e5e7 1902 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/accumulator-1"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "less-or-equal"
+leaf fn 6 "vs.analyzer/make-list"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

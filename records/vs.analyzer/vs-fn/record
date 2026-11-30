@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/vs-fn
 source src/vs/analyzer.vs
-span sha256:77e74f21a4c2e7fcb0c03c74382d4f8cf48dfc1cb29590bc7976cfaf2c075ff0 1575
-module fn fn.wasm sha256:448a8ab124f1f51684913e89a736dfa5fa2aa7430e74799d89e881facf22413b 2003 kind=1
+span sha256:9eaf2b6a0834ceaebc5038b1ee5a0a2303ca5239d0efaecfe7bb083574381a35 1711
+module fn fn.wasm sha256:af3bd20f0cc25a4015dfafe929c2073a534c9f2584970fdb6241631c6c5149ed 2603 kind=1
 leaf fn 0 "vs.analyzer/def-init-fn"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -19,6 +19,13 @@ leaf fn 12 "vs.analyzer/cljs-self-cell-fn?"
 leaf fn 13 "vs.analyzer/cljs-self-cell-form"
 leaf fn 14 "vs.analyzer/named-dispatch-fn?"
 leaf fn 15 "vs.analyzer/named-dispatch-form"
-leaf fn 16 "vs.analyzer/vs-fn-core"
+leaf fn 16 "vs.analyzer/sbv-mode"
+leaf fn 17 "values-equal"
+leaf fn 18 "VS_SBV"
+leaf fn 19 "System/getenv"
+leaf fn 20 "0"
+leaf fn 21 "vs.analyzer/sbv-fn-form0"
+leaf fn 22 "vs.analyzer/vs-fn-core"
+inline vs.analyzer/sbv-fn-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

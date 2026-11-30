@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/sbv-cond-total?
+source src/vs/analyzer.vs
+span sha256:ed7f5c7e6d380bf5e18d82f36bc6cd2ae192dd36f8b2030c8f5186262970f9ef 167
+module fn fn.wasm sha256:bbdece8c18e6c83586dfce47409a9dc76b3a1ca5a0bada48585583a825266e2e 923 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "values-equal"
+leaf fn 3 "js-nth"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

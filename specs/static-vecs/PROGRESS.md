@@ -192,3 +192,22 @@ iterate). Switch: VS_SBV.
 Next gap claim: **c17 maps / records as loop state**. Analysis: scalar replacement of keyed state, SBV generalized
 from vectors to maps and records (fields as slots when every use is a literal-key get / assoc / update and the map
 does not escape), on LIN's proof that the state is single-use.
+
+## Probe-pair verification on integration tip (2026-11-29, box)
+
+Provenance: branch `grok/static-binding-vecs-z` merged with `origin/claude/zealous-lamport-t99phl` (`4298018f46`); probe pair built and landed (`valuescript.wasm` `f94ff879e19b41ba`, `valuescript-core.wasm` `76cae31273a470f8`, speed gate `48.23 s` vs `50.91 s`, ratio `0.95 <= 1.036`, PASS); `records.py check` `definitions 18660 · stale 0 · doubled 0 · untagged 0 · unpriced 0`.
+
+1. **Tests & exact output parity:**
+   - `sbv_static_binding_vecs_test.vs`: `files=1 pass=1 fail=0 walled=0` in both `VS_SBV=1` and `VS_SBV=0`.
+   - `b_cases.vs` vs `b_cases.base.out`: byte-identical.
+   - `f_fn.vs` values vs `f_fn.base.out`: exact match; `CNT-100k`: `VS_SBV=1` `164,281` allocs (`180 ms`) vs `VS_SBV=0` `433,211` allocs (`369 ms`).
+   - `h_reduce.vs` values vs `h_reduce.base.out`: exact match; `REDUCE-1M`: `VS_SBV=1` `935,621` allocs (`842 ms`) vs `VS_SBV=0` `4,001,157` allocs (`4,499 ms`).
+2. **Allocation A/B (`VS_SBV=1` vs `VS_SBV=0`, same probe pair):**
+   - `a_loop.vs`: `loop-vec 793 / let-vec 791` allocs/100k (`2 ms / 2 ms` at 1M) vs `534,199 / 569,301` (`6,647 ms / 4,758 ms`).
+   - `g1_particles.vs`: `1,159` allocs (`9 ms`) vs `21,640,078` (`11,504 ms`).
+   - `g2_welford.vs`: `:loop 2,179,400 / :fn 1,534,480` allocs (`1,334 ms / 786 ms`) vs `2,579,403 / 2,468,937` (`3,081 ms / 1,914 ms`).
+   - `d_rowstats.vs` (`v500k`): `4,319,947` allocs (`3,781 ms`) vs `5,754,414` (`9,507 ms`).
+3. **Vanilla (`cfast` hashes: `m5` `1574a5dda1af652f...`, `v500k` `5876a4408aec023a...`):**
+   - `vanilla_1brc_stream.vs` (`v500k`, `env -u VS_ROW VS_F6=0`): `1w` and `4w`, `VS_SBV=1` and `VS_SBV=0` all match `cfast` (`5876a4408aec023a...`). Note: on `m5.txt`, `vanilla_1brc_stream.vs` (`line-seq *in*`) traps with slab OOM in `prog-h-stream-lines -> lazy-seq*` on this tip regardless of `VS_SBV`/`VS_F6`.
+   - `specs/fold-fix/probes/vanilla_stream.vs` (`m5`, `250000` chunk, `VS_ROW` unset): all 8 combinations (`VS_SBV=1/0` x `VS_F6` unset/`VS_F6=0` x `1w/4w`) match `cfast` (`1574a5dda1af652f...`), with `VS_SBV=1`: `def 1w fold-ms 55756 / 4w 20716`; `VS_F6=0 1w 37880 / 4w 30539` (box `load1` ~8-16, non-calm).
+4. **Compile wall (`VS_COMPILE_CACHE=0`, `vanilla_stream.vs`):** `VS_SBV=1` `12,451 ms` vs `VS_SBV=0` `12,661 ms`.

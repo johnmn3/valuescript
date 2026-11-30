@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/sbv-arity-ok?
+source src/vs/analyzer.vs
+span sha256:bd0b276311663256ad569767b22f66107abd5387dc4a2865ade21615e8746024 385
+module fn fn.wasm sha256:29c8d8762c9ee6cde15e9f23b180138d038a8e083fd3aabc8c2b25c07b9583ed 1575 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_meta"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "&"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/reader-symbol-meta"
+leaf fn 7 "vs.analyzer/sbv-pat?"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

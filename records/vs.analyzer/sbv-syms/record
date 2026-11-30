@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/sbv-syms
+source src/vs/analyzer.vs
+span sha256:fcd7dedcf6b955d5b8299a7cc557f14f113d9d76d47278891f45d8d40e0a957d 134
+module fn fn.wasm sha256:6d7a2c0f510c5fd2bed94dfafb0d93a8e66b023552a9f63a2c8c12ff362dbf17 673 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "str"
+leaf fn 2 "sbvr__"
+leaf fn 3 "_"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/sbv-sym
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

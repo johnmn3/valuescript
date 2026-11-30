@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/sbv-fn-form0
+source src/vs/analyzer.vs
+span sha256:fa8addc3027b7e7c3b49e8adf989ed838e43505e73eadbc0ca9e3a4803f18394 944
+module fn fn.wasm sha256:5df810972e89853cb12f66510e011d0a992bc322f85ae3c9e411b9d15fc27d56 2947 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/sbv-arity"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/mx-acc-onto"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-list"
+leaf fn 8 "vs.analyzer/accumulator-2"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

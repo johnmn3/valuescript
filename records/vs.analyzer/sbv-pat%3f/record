@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/sbv-pat?
+source src/vs/analyzer.vs
+span sha256:b4f26fc14103136966725b0b7f903f6bd5bfce4d8398f808e928038e19242f49 404
+module fn fn.wasm sha256:b58f0a1c3fbe5944588088789673e82501881b2f5795c2b1ec07d76f14fd1a70 1546 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "&"
+leaf fn 3 "values-equal"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

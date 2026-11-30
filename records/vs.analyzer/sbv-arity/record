@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/sbv-arity
+source src/vs/analyzer.vs
+span sha256:67abfc8da40314aaad782c72662973e2809da4edbb6aff3bbf536ca85d98256a 1631
+module fn fn.wasm sha256:3fc35997a157283911688303349e322e9e7bf654184bbfcca56495d8077107c2 3359 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/sbv-arity-ok?"
+leaf fn 2 "greater-than"
+leaf fn 3 "js-nth"
+leaf fn 4 "recur"
+leaf fn 5 "vs.analyzer/iife-sym-in?"
+leaf fn 6 "vs.analyzer/mx-next-n"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "sbvp__"
+leaf fn 10 "_"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "loop"
+leaf fn 16 "vs.analyzer/accumulator-2"
+leaf fn 17 "vs.analyzer/mx-acc-onto"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "vs.analyzer/sbv-loop-form"
+leaf fn 20 "let"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

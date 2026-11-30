@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/sbv-core-fn-head?
+source src/vs/analyzer.vs
+span sha256:ae229516ae44721569e2cd9335ca358c7fce9550d51371e2e8d59571e33dae2b 382
+module fn fn.wasm sha256:74c7dc5a0bd51ce01233b5c23ac37664ca08be1f66397dd0ce8b49d240d6aaf6 1718 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.analyzer/local-head?"
+leaf fn 3 "vs.analyzer/mx-macro-for-head"
+leaf fn 4 "vs.analyzer-scope/nsc-excluded?"
+leaf fn 5 "--vs-redef/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

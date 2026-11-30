@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/sbv-fn-form
+source src/vs/analyzer.vs
+span sha256:719f7ea3192d99b00b33da41cf1fd186fdf779a593f5cef727103346e058b09d 86
+module fn fn.wasm sha256:7af6c509b4c8c83d4d7e8895b90c9e549cb7dd6359e93030ae192a268c99c72c 833 kind=1
+leaf fn 0 "vs.analyzer/sbv-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_SBV"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/sbv-fn-form0"
+inline vs.analyzer/sbv-on?
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

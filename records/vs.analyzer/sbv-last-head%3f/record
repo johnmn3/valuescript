@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/sbv-last-head?
+source src/vs/analyzer.vs
+span sha256:7b6f45879e72b29c9b819cd30593c7342aef662301f2f3da11063620b2e79921 167
+module fn fn.wasm sha256:4119ce0fb0bf840c06641a8bbdb905c58f81789f1224238963296fc695c50f75 1131 kind=1
+leaf fn 0 "do"
+leaf fn 1 "values-equal"
+leaf fn 2 "let"
+leaf fn 3 "let*"
+leaf fn 4 "when"
+leaf fn 5 "when-not"
+leaf fn 6 "when-let"
+leaf fn 7 "when-some"
+leaf fn 8 "when-first"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

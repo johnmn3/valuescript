@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/sbv-let-hit?
+source src/vs/analyzer.vs
+span sha256:fc44566256c5757130a12276d1e589ea9722e8f391dffdfc18a00ef6c0d69d2f 225
+module fn fn.wasm sha256:d7cd8311c294722cbdcfd17d302ed993078dda969b05bc67de818e1df6db39ea 1456 kind=1
+leaf fn 0 "vs.analyzer/sbv-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_SBV"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/sbv-pat?"
+inline vs.analyzer/sbv-on?
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

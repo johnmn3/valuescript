@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/sbv-loop-form
+source src/vs/analyzer.vs
+span sha256:49d87d2d39d70bb6bd2042bab9bb4b10ab527365139f2b9994236cfaf82a6f90 2297
+module fn fn.wasm sha256:a9c2a1c247b1f7c5070bd3a8326a9b3ea3df73f7c89c1613431d7fc0d24ef350 3969 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/sbv-mode"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "values-equal"
+leaf fn 5 "VS_SBV"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/sbv-loop-plan0"
+leaf fn 10 "form-count"
+leaf fn 11 "less-than"
+leaf fn 12 "vs.analyzer/sbv-tail"
+leaf fn 13 "vs.analyzer/mx-next-n"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "sbv__"
+leaf fn 16 "_"
+leaf fn 17 "str"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "vs.analyzer/accumulator-3"
+leaf fn 21 "let"
+leaf fn 22 "vs.analyzer/make-vector"
+leaf fn 23 "loop*"
+leaf fn 24 "vs.analyzer/accumulator-2"
+leaf fn 25 "vs.analyzer/mx-acc-onto"
+leaf fn 26 "vs.analyzer/make-list"
+inline vs.analyzer/sbv-loop-plan
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

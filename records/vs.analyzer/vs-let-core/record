@@ -1,26 +1,28 @@
 vs-record 1
 name vs.analyzer/vs-let-core
 source src/vs/analyzer.vs
-span sha256:206a3b63b27c3560ead4f9323fb295e80874fc479dcf0b5db6a9972f4019ee5a 971
-module fn fn.wasm sha256:e45c265719e727fe2e2065389f8215bf083dc816954306905ab7eac6ea854b07 2284 kind=1
+span sha256:3adf967d9fc2734030a11fc4d1d689e085a93b06d3d076d548c5a6a6406cfa25 1263
+module fn fn.wasm sha256:5ce8232d71ee76259efe1d8fe6305e83ec82227e4f256633ab099b5e0dece3aa 3139 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "js-length"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer/lu-let-form"
-leaf fn 4 "vs.analyzer/vs-let-core"
-leaf fn 5 "vs.analyzer/scope-child"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/rtail"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "reset!"
-leaf fn 11 "let"
-leaf fn 12 "vs.analyzer/vs-let-bind0!"
-leaf fn 13 "vs.analyzer/make-form-vector"
-leaf fn 14 "vs.analyzer/vs-child-opts"
-leaf fn 15 "vs.analyzer/vs-analyze"
-leaf fn 16 "vs.analyzer/vs-analyze-stmts"
+leaf fn 3 "vs.analyzer/sbv-let-hit?"
+leaf fn 4 "vs.analyzer/sbv-let-form"
+leaf fn 5 "vs.analyzer/lu-let-form"
+leaf fn 6 "vs.analyzer/vs-let-core"
+leaf fn 7 "vs.analyzer/scope-child"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.analyzer/rtail"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "reset!"
+leaf fn 13 "let"
+leaf fn 14 "vs.analyzer/vs-let-bind0!"
+leaf fn 15 "vs.analyzer/make-form-vector"
+leaf fn 16 "vs.analyzer/vs-child-opts"
+leaf fn 17 "vs.analyzer/vs-analyze"
+leaf fn 18 "vs.analyzer/vs-analyze-stmts"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

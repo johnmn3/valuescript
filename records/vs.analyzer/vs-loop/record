@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/vs-loop
 source src/vs/analyzer.vs
-span sha256:b5deea683e9b8e6ebf800cab363ee6b54d987d01290b5558980a7c42794fc4e0 1367
-module fn fn.wasm sha256:d44c463223f0a70a07f1c348b014f015bb7de54dbafac5e752a67d9c15234f25 2703 kind=1
+span sha256:bccbb013df2c9951e12d01bed7e56ac215f1ce45421c6d1e36cb406a535c58d8 1529
+module fn fn.wasm sha256:b24ad434468794b6a83cf0f854f99bbe3f257ddc82f75d58624efcc095ccb470 2889 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/simple-bindings"
 leaf fn 2 "vs.analyzer/scope-loop-child"
@@ -23,8 +23,9 @@ leaf fn 16 "vs.analyzer/vs-child-opts"
 leaf fn 17 "vs.analyzer/vs-analyze"
 leaf fn 18 "vs.analyzer/vs-analyze-stmts"
 leaf fn 19 "vs.analyzer/loop-budget"
-leaf fn 20 "vs.analyzer/loop-destructure-form"
+leaf fn 20 "vs.analyzer/sbv-loop-form"
+leaf fn 21 "vs.analyzer/loop-destructure-form"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

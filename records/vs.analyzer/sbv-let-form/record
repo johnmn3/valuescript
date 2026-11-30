@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/sbv-let-form
+source src/vs/analyzer.vs
+span sha256:22f1918f47dadd8023cb47321315da7b9c9a77e560a2d15c1beab874dc4f3fd8 739
+module fn fn.wasm sha256:877a3939dc697709825a6506e44420bd1b9b835f23d682b8f186a19b7359a4b3 1824 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/sbv-let-hit?"
+leaf fn 3 "vs.analyzer/mx-next-n"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/sbv-pat?"
+leaf fn 6 "sbv__"
+leaf fn 7 "_"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer/sbv-flat"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.analyzer/mx-acc-onto"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/make-list"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

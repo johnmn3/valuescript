@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/sbv-mode
+source src/vs/analyzer.vs
+span sha256:f6903c06ec02806e34576cb50503f71e38bb348e554c06dca729d64d3811b7ef 24
+module value value.wasm sha256:e5db33cf09d8ab08e70b783a571fa8b0f424fcdef425bef6749673cf2382fb70 337 kind=2
+leaf value 0 "atom"
+layout none
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

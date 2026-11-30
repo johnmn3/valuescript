@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/sbv-wrap
+source src/vs/analyzer.vs
+span sha256:2e1f95da7e61cbd15a2e0e271e54185da7c638c8019b8693c1fa5c991bf7ec12 1424
+module fn fn.wasm sha256:7a29c86e2781ea7e190156ae406af187d6b3b1aa0819f395e526d827364a8448 4718 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "recur"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "inc"
+leaf fn 5 "clojure.core"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf fn 7 "vs.analyzer/make-list"
+leaf fn 8 "vs.analyzer/accumulator-3"
+leaf fn 9 "vs.analyzer/accumulator-1"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.analyzer/local-head?"
+leaf fn 12 "vs.analyzer/mx-macro-for-head"
+leaf fn 13 "do"
+leaf fn 14 "vs.analyzer/sbv-wrap-each"
+leaf fn 15 "let"
+leaf fn 16 "let*"
+leaf fn 17 "if"
+leaf fn 18 "if-not"
+leaf fn 19 "if-let"
+leaf fn 20 "if-some"
+leaf fn 21 "cond"
+leaf fn 22 "greater-than"
+leaf fn 23 "case"
+inline vs.analyzer/sbv-cond-total?
+inline vs.analyzer/sbv-if-head?
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

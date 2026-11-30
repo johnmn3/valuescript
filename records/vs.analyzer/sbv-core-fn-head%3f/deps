@@ -1,0 +1,14 @@
+=
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+str
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-excluded?
+vs.analyzer/local-head?
+vs.analyzer/mx-macro-for-head
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

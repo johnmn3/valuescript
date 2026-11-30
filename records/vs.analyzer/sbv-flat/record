@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/sbv-flat
+source src/vs/analyzer.vs
+span sha256:32882c37c9f077076ff06b718c627834a8d91e3d6553b03c893918ba29aa9bb6 736
+module fn fn.wasm sha256:94d64700203a097e316c96246f5b664a814884f942c19096782c8a164ba4f378 1883 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "_"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.analyzer/sbv-pat?"
+leaf fn 7 "vs.analyzer/sbv-flat"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/accumulator-2"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
