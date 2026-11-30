@@ -4454,3 +4454,14 @@ Moved: Wave 6 landing HELD, not landed (lanes/landing-wave6/REPORT.md, banked th
 Running: Wave 6 landing — gate: live-session demonstration on the miniature (edit rebuilds exactly the dependent legs) · not done, HELD · next: re-file W6-A (2) only with the narrowed python.wasm as the action input and re-run it on J; coordinator ruling on the session_hook battery wall also owed. Wave 7 — gate: one jar, three execution points, identical results, caps enforced · not done · next: hold JOB-W7G-1 until cohost posts green census counts (per the 04:15 ET reply); W7 also stays queued behind the Wave 6 landing. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing; no change this run.
 Next: W6-A (2) narrowed-module re-run on J; then Wave 6 landing re-runs as briefed.
 Blocked: Wave 6 landing blocked on the W6-A (2) re-run and the session_hook wall ruling. Local load1 1.20 at this run's check (no timing claim made); local git writes healthy (hash-object -w probe passed), so this copy posts via the local route.
+
+## UPDATE — 2026-11-30 04:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 04:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; one new coordinator reply at 04:15 ET since the 04:01 run, quoted verbatim in the chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 1.03 at first check, 1.68 at posting; no timing claims.
