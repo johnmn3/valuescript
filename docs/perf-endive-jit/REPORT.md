@@ -440,3 +440,72 @@ The custom libwasmtime build (Cranelift incremental cache) was declined and neve
   internal generated-class layout, or a change in endive. Both are outside the public API, so this is a QUESTION and
   nothing was built. The real one-function VS edit measurement waits on the answer: with no per-function cache an
   edit is a full miss (the cold numbers above).
+
+## Our endive build: a per-function compile cache in endive's JIT (2026-11-30 ~3:25 PM ET)
+
+This answers the QUESTION above. John (2:52 PM): "Patch endive in our own build".
+
+**The build.** `hosts/jvm/endive-patch/` holds a one-patch series over endive's `compiler` module at tag 1.2.0
+(9e7aee0e). It also holds the built `compiler-1.2.0-vs-fncache.1.jar` and a README on how to rebuild it.
+
+- `clojure -M:endive-patch prepare|build|check <dir>` (`vs.host.endive-patch`) does the build. It uses git, plus javac
+  in process against the Maven Central runtime, wasm and asm jars. No Maven and no new toolchain.
+- The jar is reproducible: `check` on a fresh `prepare` is byte-identical.
+- runtime, wasm, wasi and log stay 1.2.0 from Maven Central.
+- The §3.7 runtime identity (`{:id "endive" :version "1.2.0"}`) is unchanged.
+- It is endive's own JIT and runner-neutral.
+
+**The patch.** It adds `FunctionCache` and `Builder.withFunctionCache`. With a function cache, each FuncGroup class is
+assembled from per-function units (one function's methods as a class file). Cached units are copied as they are;
+the other functions are compiled and stored.
+
+- A unit's key is a SHA-256 over:
+  - the patch version;
+  - the module context (types, imports, tables, tags, tail-call and object-ref facts);
+  - the class layout;
+  - the function's index, signature and method name;
+  - its body;
+  - the signatures of the functions it calls or references, and the types of the globals it touches.
+- On top of the units:
+  - A FuncGroup class is cached under its units' keys.
+  - The body-free classes (main, MachineCall, dispatch, bridges, Shaded) are one layout bundle keyed by every
+    function's signature. An edit that keeps every signature reuses it.
+- `-Dendive.functionCache.verify=true` rebuilds everything and fails on any byte difference. It passed on fib, on
+  fib's one-function edit and on mini-core after fib.
+
+**Wiring.** `hosts/jvm/deps.edn` uses the patched jar for every endive alias. `vs.host.endive-jit/compile-factory`
+keeps endive's whole-module Cache in front and puts the function cache (`vs.host.endive-fncache`) under it. That
+cache is `~/.cache/vs-hosts/endive-fn` by default, `-Dvs.endive.fncache=<dir>|off` to change it, and writes on a
+background thread. `:endive-jit`, `:endive-point` and `:run-endive` all use `compile-factory`.
+
+Tests:
+- invs-endive-test: 8/8.
+- endive-jit-test: 15/15.
+- build_jit_test.vs: pass.
+- fib prints 196418.
+
+**Numbers.** Compile ms, n=9 per cell, fresh JVM each run, stock and patched alternating. Load 6.6–12.3. Receipt:
+[endive-fncache.txt](receipts/track-a/cold/endive-fncache.txt).
+
+| cell | stock 1.2.0 | patched | delta |
+|---|---|---|---|
+| cold fib (nothing cached) | 1840 | 2518 | +36% |
+| mini-core after fib (9971/9996 bodies shared) | 1776 | 2014 | +13% |
+| fib after a one-function VS edit | 1930 | 1432 | −25% |
+| fib again, whole-module cache missing, function cache full | 1769 | 938 | −46% |
+| whole-module hit | 206 | 201 | same |
+
+**What this says.**
+- Emitting function bodies is not most of endive's compile time. The rest is:
+  - building the body-free classes, about 350–800 ms for the main class;
+  - defining and verifying about 10k methods' classes.
+- So the function cache wins when the layout bundle is reused: an edit that keeps signatures (−25%), or a module seen
+  before whose blob is gone (−46%).
+- It loses on a new function set: cold (+36%) and mini after fib (+13%). Those runs pay the unit-per-function path
+  (per-function class writers, keys, reads and copies) and still rebuild the layout classes.
+- Disk: one fib fills 9996 files, 18.5 MB of bytes and 52 MB on disk.
+
+**Next.**
+- Pack a group's units into one file. That cuts the file count and the disk size about 3×.
+- Build units for a fully missed group in one pass instead of one class writer per function.
+- Profile the mini-after-fib path.
