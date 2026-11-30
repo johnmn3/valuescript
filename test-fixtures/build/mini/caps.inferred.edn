@@ -1,0 +1,31 @@
+;; caps.inferred.edn — Layer-1 inferred sets for the miniature, {label {sister #{…}}} (IMPL-PLAN §3.6).
+;;   :vs       — VS analyzer tagging (capability plan Phase 3) is not in the base; HAND-STATED as the linked VS
+;;               runtime's import baseline (every `vs compile` module imports the same 22 preview1 functions).
+;;   :teavm    — LIVE, W4-A (claude/bazel-w4-teavm-b @ 5e55cfc0fe): TeavmInfo.caps of //:mini_java_teavm,
+;;               bazel/rules_vs/examples/miniature/expected/mini_java_teavm.teavm.caps.edn (sha256 7ea8a0ac…) :caps :teavm.
+;;               Re-derived by W4-D: W4-A's teavm_gate.vs over the module -> GATE-B exact (24/24) + GATE-C PASS.
+;;   :lpy      — LIVE, W4-B (claude/bazel-w4-basilisp @ 733f486577): W4-B's Python tagger over py/mini_paths.py.
+;;               Re-derived by W4-D: W4-B's lpy-prove --mini (tag-file live) -> the same 5 names.
+;;   :glojure  — LIVE, W4-C (claude/bazel-w4c-go-jank @ 4a657d15e7, refreshed 2026-11-29 ~21:10 ET): build-tags-go after
+;;               W4-C's vocabulary corrections 3c163e7d3a (net/http: − wasi:http/incoming-handler, an export; +
+;;               wasi:sockets/udp-create-socket) = W4-C's evidence gate-c-miniprobe.txt (inferred 21; was 21 at c3606e2cc9).
+;;   :jank     — none by design: the jank leg's inferred slot is its DECLARED :caps in bazel.vs.edn.
+{"//src/mini:mini.core" {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+        "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens"
+        "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}}
+ "//src/mini:mini.app" {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+        "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens"
+        "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}}
+ "//src/mini:mini.unused" {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+        "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens"
+        "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}}
+ "//:miniprobe"
+ {:glojure #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
+             "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens"
+             "wasi:filesystem/types" "wasi:http/outgoing-handler" "wasi:http/types"
+             "wasi:io/poll" "wasi:io/streams" "wasi:random/random" "wasi:sockets/instance-network"
+             "wasi:sockets/ip-name-lookup" "wasi:sockets/network" "wasi:sockets/tcp"
+             "wasi:sockets/tcp-create-socket" "wasi:sockets/udp" "wasi:sockets/udp-create-socket"}}
+ "//:mini_java_teavm" {:teavm #{"vsx:host" "wasi:cli/stdout" "wasi:clocks/wall-clock"}}
+ "//:mini_paths" {:lpy #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"
+                         "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}}}

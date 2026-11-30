@@ -17,7 +17,16 @@ artifact manifest's :sister :version.
 _BUILD = '''
 package(default_visibility = ["//visibility:public"])
 
-exports_files(["tree/bin/vs", "tree_sha.txt", "tree/src/vs/toolchain/build_tags_java.edn"])
+exports_files([
+    "tree/bin/vs",
+    "tree_sha.txt",
+    # W4-A: TeaVM tagger table
+    "tree/src/vs/toolchain/build_tags_java.edn",
+    # W4-C: the capability-leg tools the glojure_library / jank_library actions run, and the Go tagger table
+    "tree/toolchain/build-tags-go.vs",
+    "tree/toolchain/build-proof-leg.vs",
+    "tree/src/vs/toolchain/build_tags_go.edn",
+])
 
 # What the launcher reads: bin/vs -> scripts/vs-wasm-leg -> the pair under src/vs/kernel/wasm, the C embedder,
 # the sources a worker program requires (vs.toolchain.build-keys from src/). records/ is excluded (the VS leg's

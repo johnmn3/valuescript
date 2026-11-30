@@ -1,0 +1,10 @@
+;; W4-D UNMAPPED negative fixture (John 6:22 PM ET: nothing runs in VS without its capabilities mapped): //:unmapped_lib
+;; is declared with a budget but has no module or runtime for its full-reach proof -> red at packaging and at the gate.
+;; (Otherwise the GREEN enforced fixture): ceiling 14 > budget 5, spawn grant = budget, ENFORCED -> proven = ceiling ∩ grant = the 5; a ceiling past the budget is not by itself a failure.
+;; Runtime: ../shared-runtime/python-imports.wasm (python.wasm import section); budget/inferred: W4-B 733f486577.
+{:bazel/version 1 :module {:name "fx-unmapped" :version "0.0.1"}
+ :sisters {:lpy {:runtime :wasm-cpython}}
+ :targets [{:label "//:mini_paths" :rule :basilisp_library
+            :caps {:lpy #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"
+                          "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"}}}
+           {:label "//:unmapped_lib" :rule :basilisp_library :caps {:lpy #{"wasi:io/streams"}}}]}

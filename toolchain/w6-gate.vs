@@ -3,7 +3,7 @@
    converged dispatch (vs.build-dispatch), engine B (vs.build-engine) and install/reload (vs.build-install):
      bin/vs run toolchain/w6-gate.vs w6c            W6-C: in-guest route under grant; the grant-refusal fixture's §3.6
                                                     explanation VERBATIM with the host fallback; the instance-start world
-                                                    check; the startup check-world! catching a host/program mismatch
+                                                    check; the startup check (check-announced!, no grant) catching a host/program mismatch
      bin/vs run toolchain/w6-gate.vs w6a <bep.json> W6-A live: a host-Bazel BEP stream of the :lpy leg
                                                     (basilisp_library //:mini_paths, examples/lpy-mini) through engine B's
                                                     dispatch: notifications, install of the .lpy.leg, dependent reload-pending
@@ -58,7 +58,7 @@
         e (line "W6-C" "instance-start-world-check" (= "world-mismatch" (:code (:data mm))) (or (:msg mm) "no throw"))
         prev cap/*roots*
         sw (do (roots/bind-roots! nil)
-               (try (thrown (fn [] (host/check-world! #{:fs :fetch} #{:fs :timer})))
+               (try (thrown (fn [] (host/check-announced! #{:fs :fetch} #{:fs :timer})))
                     (finally (roots/bind-roots! prev))))
         f (line "W6-C" "startup-check-world" (and (= "missing-family" (:code (:data sw)))
                                                   (str/starts-with? (or (:msg sw) "") "program requires :fetch"))

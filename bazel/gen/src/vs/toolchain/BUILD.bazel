@@ -75,6 +75,25 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-jank",
+    ns = "vs.toolchain.build-jank",
+    srcs = ["//:src/vs/toolchain/build_jank.vs"],
+    deps = [
+        ":vs.toolchain.build-model",
+        ":vs.toolchain.build-proof",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-keys",
     ns = "vs.toolchain.build-keys",
     srcs = ["//:src/vs/toolchain/build_keys.vs"],
@@ -96,6 +115,7 @@ vs_library(
     srcs = ["//:src/vs/toolchain/build_model.vs"],
     deps = [
         "//bazel/gen/src/vs:vs.cap",
+        ":vs.toolchain.build-proof",
         ":vs.toolchain.sha256",
     ],
     sisters = [
@@ -152,6 +172,38 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-starlark-legs",
+    ns = "vs.toolchain.build-starlark-legs",
+    srcs = ["//:src/vs/toolchain/build_starlark_legs.vs"],
+    deps = [":vs.toolchain.build-model"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.build-tags-go",
+    ns = "vs.toolchain.build-tags-go",
+    srcs = ["//:src/vs/toolchain/build_tags_go.vs"],
+    deps = ["//bazel/gen/src/vs:vs.cap"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.build-tags-java",
     ns = "vs.toolchain.build-tags-java",
     srcs = ["//:src/vs/toolchain/build_tags_java.vs"],
@@ -188,6 +240,22 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.build-twice",
+    ns = "vs.toolchain.build-twice",
+    srcs = ["//:src/vs/toolchain/build_twice.vs"],
+    deps = [":vs.toolchain.sha256"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.bytes",
     ns = "vs.toolchain.bytes",
     srcs = ["//:src/vs/toolchain/bytes.vs"],
@@ -208,6 +276,22 @@ vs_library(
     ns = "vs.toolchain.callgraph",
     srcs = ["//:src/vs/toolchain/callgraph.vs"],
     deps = [":vs.toolchain.wasm"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.caps-ctor-check",
+    ns = "vs.toolchain.caps-ctor-check",
+    srcs = ["//:src/vs/toolchain/caps_ctor_check.vs"],
+    deps = ["//bazel/gen/src/vs:vs.file"],
     sisters = [
         "cloudflare",
         "eve-mmap",
@@ -290,6 +374,26 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.glj-grant",
+    ns = "vs.toolchain.glj-grant",
+    srcs = ["//:src/vs/toolchain/glj_grant.vs"],
+    deps = [
+        "//bazel/gen/src/vs/host:vs.host.roots",
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.toolchain.build-proof",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.image",
     ns = "vs.toolchain.image",
     srcs = ["//:src/vs/toolchain/image.vs"],
@@ -336,6 +440,26 @@ vs_library(
         ":vs.toolchain.link-latency",
         ":vs.toolchain.repl-build",
         ":vs.toolchain.session",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.lpy-grant",
+    ns = "vs.toolchain.lpy-grant",
+    srcs = ["//:src/vs/toolchain/lpy_grant.vs"],
+    deps = [
+        ":vs.toolchain.build-proof",
+        ":vs.toolchain.bytes",
+        ":vs.toolchain.wasm",
     ],
     sisters = [
         "cloudflare",

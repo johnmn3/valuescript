@@ -1,0 +1,37 @@
+== (c) check-build-lock tree
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (3 targets with :caps, 7 legs)
+check-build-lock: GREEN .: 2 lockfiles verify · 3 EXPECT-RED fixture dirs skipped
+
+real	0m1.039s
+user	0m0.474s
+sys	0m0.069s
+exit 0
+== (c) check-caps-drift tree
+check-caps-drift: GREEN .: 361 wasm artifacts, all with a proven set on file · 1 caps roots, 7 legs, drift holds · 3 EXPECT-RED fixture dirs skipped
+exit 0
+== (d) build-lock verify mini
+build-lock: PASS test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== (d) check-caps-drift --root mini
+check-caps-drift: GREEN test-fixtures/build/mini: 7 legs, drift holds, every proven set on file
+exit 0
+== item 4: write refuses an existing lock
+build-lock: REFUSED ./bazel.lock.edn already exists — the tool never clobbers a lockfile
+exit 1
+== item 4: caps refuses a hand-edited lock (scratch copy)
+build-lock: REFUSED ../scratch/handedit/bazel.lock.edn is not the canonical text of its data — the tool never clobbers a lockfile it did not write
+exit 1
+check-build-lock: RED ../scratch/handedit: bazel.lock.edn is not the canonical text of its data (hand-edited?)
+check-build-lock: RED ../scratch/handedit
+exit 1
+== item 4/D2: caps-diff of the mini lock against its skeleton
+build-lock: caps + //src/mini:mini.unused :vs wasi:random/random
+build-lock: caps-diff 48 added · 0 removed
+build-lock: PASS test-fixtures/build/mini/bazel.lock.edn
+exit 0
+== caps-diff program-lock (widening) against its budget-only lock
+build-lock: caps + //fx:prog :vs wasi:sockets/tcp
+build-lock: caps-diff 1 added · 0 removed
+build-lock: FAIL test-fixtures/caps-drift/program-lock/bazel.lock.edn: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp
+exit 1

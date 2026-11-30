@@ -1,0 +1,6 @@
+=== check-build-gen-fresh after merge b1ea52a50d (22:13 EST)
+check-build-gen-fresh: FAIL build/targets.edn differs from a fresh generation (or is missing)
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/gen.manifest
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/keys.edn
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/src/vs/toolchain/BUILD.bazel
+exit 1

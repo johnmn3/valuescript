@@ -36,24 +36,41 @@
       (is (= (host/grant-ops r) (d/host-ops r))))))
 
 (deftest startup-check-world
-  (testing "no Roots bound: the manifest against the announcement"
+  (testing "no Roots bound: the manifest against the announcement (check-announced!, no grant)"
     (let [prev cap/*roots*]
       (roots/bind-roots! nil)
       (try
-        (is (= #{:timer :random} (host/check-world! #{:timer} #{:timer :random})))
-        (let [t (thrown (fn [] (host/check-world! #{:fetch :timer} #{:timer :random})))]
+        (is (= #{:timer :random} (host/check-announced! #{:timer} #{:timer :random})))
+        (let [t (thrown (fn [] (host/check-announced! #{:fetch :timer} #{:timer :random})))]
           (is (= "missing-family" (:code (:data t))))
           (is (= :fetch (:family (:data t))))
           (is (str/starts-with? (:msg t) "program requires :fetch (wasi:http/types) — host serves")))
         (finally (roots/bind-roots! prev)))))
-  (testing "Roots bound: the capability check, one precise error at startup"
+  (testing "Roots: check-world! (required grant served-ops), the one API — the capability check, one precise error at startup"
     (let [prev cap/*roots*]
       (roots/bind-roots! (roots/roots-from-grant session-grant :wasi))
       (try
-        (is (contains? (host/check-world! #{:fs} #{:fs :timer :random}) "wasi:filesystem/types"))
-        (let [t (thrown (fn [] (host/check-world! #{:net} #{:fs :timer :random})))]
+        (is (contains? (host/check-world! #{:fs} cap/*roots* #{:fs :timer :random}) "wasi:filesystem/types"))
+        (let [t (thrown (fn [] (host/check-world! #{:net} cap/*roots* #{:fs :timer :random})))]
           (is (= "missing-grant" (:code (:data t))))
           (is (str/starts-with? (:msg t) "program requires :net (wasi:sockets/network) — host serves")))
+        (finally (roots/bind-roots! prev))))))
+
+
+(deftest startup-one-check-world-api
+  (testing "startup! with a grant goes through check-world! (required grant served-ops); without, check-announced!"
+    (let [prev cap/*roots*]
+      (try
+        (let [s (host/startup! #{:fs} session-grant :wasi)]
+          (is (some? (:roots s)))
+          (is (contains? (:granted s) "wasi:filesystem/types")))
+        (is (= "missing-grant" (:code (:data (thrown (fn [] (host/startup! #{:net} session-grant :wasi)))))))
+        (roots/bind-roots! nil)
+        (is (= #{} (host/served)) "under vs test the announcement is empty")
+        (is (= #{} (:granted (host/startup! #{}))))
+        (let [t (thrown (fn [] (host/startup! #{:timer})))]
+          (is (= "missing-family" (:code (:data t))))
+          (is (str/starts-with? (:msg t) "program requires :timer (wasi:clocks/wall-clock) — host serves")))
         (finally (roots/bind-roots! prev))))))
 
 ;; ── §3.4 step 4: engine B dispatch over the Wave 6 routes ─────────────────────────────────────────────────────────
