@@ -51,7 +51,18 @@ directory, as the REPL does. Clojure's default `["src"]` applies when the file n
 answer, exit 0.
 
 - This is the front's path (`spike/chicory-selfhost/aot/out/vs`, built by `cc -o …/out/build …/build.c && …/out/build`).
-  The `VS_ENGINE=wasmtime` leg (`scripts/vs-wasm-leg` `lib_roots`) still needs `VS_LIB_ROOTS`.
+  `toolchain/check-project-paths.vs` checks it from `test/vs/main/fixtures-proj`, whose `app/main.vs` reaches `src`
+  and `extra` only through the `deps.edn`: `PASS native · exit 0 · out "project-paths 42 1"` (11:24 AM ET, load 18).
+  The `VS_ENGINE=wasmtime` leg (`scripts/vs-wasm-leg` `lib_roots`, frozen) still needs `VS_LIB_ROOTS`; the same check's
+  `wasmtime` leg reads `FAIL wasmtime · exit 75 · … Could not locate proj/core.vs`.
+- The front is cached per tree (`<cache>/front/<tree key>`, 16880c22c3). Before, one `~/.cache/vs/aot/front` served
+  every tree on a box, and a tree whose sources the cached manifest did not name ran another tree's front unchanged.
+- `vs compile -o` moves its module out of the scratch directory with a copy when a rename crosses file systems
+  (`vs.main.fs/move-file`, c488e3f4bc; `test/vs/main_fs_move_test.vs` 10 passed, 0 failed). Before, with `TMPDIR` and
+  `~/.cache` on different mounts, the REPL's and nREPL's engine compile ended `compile: cannot write
+  ~/.cache/vs-term/repl-….wasm` (rc 1) on the native front. After, on this tree's front, `repl/vs-repl` started and
+  answered (11:18 AM ET). The front's own rebuild compiles with its scratch in its build directory for the same reason:
+  the committed seed predates move-file.
 - The first `vs` after a front-source change rebuilds the front: 984 s at load 9–37 here. The committed seed
   `src/vs/main/front.wasm` is already stale on integration 3bfc095ecd (10 of its 21 sources changed since 2026-11-26), so
   a fresh machine pays this rebuild once in any case. Refreshing the seed is the landing's step.
@@ -138,6 +149,8 @@ see Open items.
    kernel OOM killer (dmesg: `Out of memory: Killed process … (java)` at 09:50:28 and 09:51:28 ET, load 56–76). By hand at
    load 15, ModC emitted the same module, RC 0. vs-aot now names a signal kill and does not cache it as `.failed`
    (dbec3aeba7; aot `test-run killed`: 4 passed, 0 failed; 1 passed, 3 failed on the old vs-aot).
-3. The `VS_ENGINE=wasmtime` leg still ignores `deps.edn` `:paths` (step 2).
+3. The `VS_ENGINE=wasmtime` leg still ignores `deps.edn` `:paths` (step 2). `scripts/vs-wasm-leg` is frozen and its
+   library roots are composed in bash, so no `.vs` code runs before them; reaching this leg needs the leg itself or
+   `bin/vs` changed (Coordinator's call).
 4. Found while testing: `test/vs/main_test.vs` walls on integration 3bfc095ecd (`integer overflow`, form 1239), and
    `repl/test/session_test.vs` has 2 failures there. Both predate this branch.
