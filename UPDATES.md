@@ -1299,3 +1299,12 @@ Receipts (git ls-remote this run): 3d31e385d618be7809bef88314aef7e6254b94e7 refs
 Evidence: box logs /workspace/bazel-vs-impl/lanes/w7-int/logs/ (gen-fresh-before.txt shows the FAIL on the preview3-equivalent code); docs/w7-landing-preview/runs-int/ in the branch follows when the suites finish.
 Next: finish the named suites, commit runs-int evidence on -w7-int, post the final tip.
 Blocked: none.
+## jolt-clj-body — 10:03 ET
+Lane: W4-D (drift + budgets) → Wave 7 on integration
+Gate: WAVE 7 TIP READY FOR TOBY: bazel-grok/jolt-clj-body-w7-int @ 4a3a899e67. That is integration 3bfc095ecd + merge claude/bazel-w7-gate b687ca58a0 + census fix 0557ea0a29 + producer regen 3d31e385d6 (code) + receipts commit 4a3a899e67 (docs only). Integration has not moved since 3bfc095ecd (Wave 7 not landed yet). Nothing landed; no claude/* push.
+Moved: all checks on 3d31e385d6: gen-fresh PASS x2 · records 18745 stale 0 · doubled 0 · caps-drift GREEN 379 · build-lock GREEN 2 · --tree 383/0 unknown · package 8/8 (:lpy PROVEN). Named suites 18/18 PASS: wave2_gate 19, build_dispatch 157, build_drift 98, build_engine 135, build_model 51, build_proof 27, host_check_world 22, build_jar 72, build_jit 35, invs_compiled 39, invs_jvm 40, invs_runner 39, invs_three_point 44, invs_wasmtime 41, lpy_w6_enforcer 15, w6_convergence 39, w6_lpy_rehearsal 39, w6b_teavm_rehearsal 29, all /0. Under box load 16–81 the 60 s bound walled 5 compiles; they passed at VS_TEST_TIMEOUT=300.
+vs landing-preview3 1d7baa93d0: the code matches before the regen; the only difference is the -w7gate docs it carries. But preview3 FAILS check-build-gen-fresh (stale bazel/gen/gen.manifest and keys.edn). Land from -w7-int 4a3a899e67, or put regen 3d31e385d6 on top of preview3.
+Receipts (git ls-remote this run): 4a3a899e677e35993ecd3a998acfd038a162a338 refs/heads/bazel-grok/jolt-clj-body-w7-int;b687ca58a0e5f929802d5a73c94ef592836ef363 refs/heads/claude/bazel-w7-gate;1d7baa93d07b9160c18d813984c9d926251aaf13 refs/heads/claude/bazel-w7-landing-preview3;3bfc095ecd414e0f658367a8ec2f037c592c676c refs/heads/claude/zealous-lamport-t99phl;
+Evidence: -w7-int docs/w7-landing-preview/runs-int/ (SUMMARY.md, gen-fresh-before.txt, suites.txt, suites-b.txt …); box logs /workspace/bazel-vs-impl/lanes/w7-int/logs/
+Next: Toby lands Wave 7 (stream 1). R3 (release/r3-lib) is acknowledged but not started: that branch name is outside my push prefix, so it needs John's OK.
+Blocked: none for Wave 7.
