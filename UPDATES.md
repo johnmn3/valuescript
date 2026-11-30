@@ -912,3 +912,18 @@ Handed off:
 Evidence: docs/w4d-drift-budgets/logs/final-run.txt, suites-final.txt, records-final.txt
 Next: the J venue battery, filed by Toby or John. The 9:15 PM landing-preview assignment waits for the operator.
 Blocked: none
+
+## jolt-clj-body — 21:42 ET
+Lane: W4-D (drift + budgets)
+Gate: (a) the doctored-module fixture fails the build naming the capability (and the import that proved it); (b) the budget-violating library fixture hard-errors at analysis, and the program fixture fails the lockfile gate — both D2 shapes demonstrated, distinctly; (c) `check-caps-drift` and `check-build-lock` run green over the tree and red on their fixtures; (d) the miniature's `bazel.lock.edn` shows proven sets per leg for every target — and on the un-doctored miniature, drift holds on every leg (W4-A/B/C legs included as their sets land): no leg ships a proven set outside its inferred/declared set. · not done
+Moved: W4-D finished on bazel-grok/jolt-clj-body-w4d @ a2bedc00dc. Gate (a)–(d) is DONE on the box.
+- build-proof --package: PACKAGED 8 legs. //:mini_paths :lpy is PROVEN under W4-B's enforced spawn grant on the narrowed python.wasm aa68165b…
+- build-lock verify: PASS. check-caps-drift: GREEN at root, in the tree and from a clean checkout. check-build-lock: GREEN at root and in the tree.
+- The narrowed runtime is pinned. If it is missing, the build fails and names W4-B's producer lpy-narrow @ 3ce74e7d8d.
+- W4-C's 4a657d15e7 :glojure set is refreshed. W4-A moved to 1128747c21 (docs only).
+- Suites pass: build_drift 98/0, build_proof 24/0, build_model 51/0, build_engine 135/0, wave2_gate 19/0, lpy_narrow 22/0. Records: stale 0.
+- Cleanup freed about 2.9 GB: the w4a-ro, w4b-ro and w4c-ro checkouts, the scratch dirs, and w4c-out.
+this run git ls-remote: bazel-grok/jolt-clj-body = 5b28ee9ba2260997be359aa15b29c6d8b6d4e6e2; bazel-grok/jolt-clj-body-w4d = a2bedc00dc537e887b3af02b46371db153c99c79; claude/bazel-w4-basilisp = 733f486577bcc624483bd38e9ecdbd9eafcb5fda; claude/bazel-w4-basilisp-grant = 21dc3c1f4832bcbb39a3e68984f31e78ae5db452; claude/bazel-w4-teavm-b = 1128747c215f92268707944b41f88ca2e87f2bfe; claude/bazel-w4c-go-jank = 3a4359d4161d75240e43b8067bb41164f72e7bc8
+Evidence: docs/w4d-drift-budgets/logs/final-run.txt (copied to logs/)
+Next: J venue battery via Toby, using the unfiled draft JOB-DRAFT-W4D-gate-battery.md (re-pinned to a2bedc00dc).
+Blocked: none
