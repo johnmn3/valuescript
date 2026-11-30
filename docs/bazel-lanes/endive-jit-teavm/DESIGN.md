@@ -329,9 +329,8 @@ hit, `vs-aot --host --inherit-env --dir /::/ ejt-slice.wasm …`; "no memo" remo
   `setjmp`/`longjmp` (`-mllvm -wasm-enable-sjlj`). wasmtime (`-W exceptions=y`) and `vs-aot` both run it. A runner
   without EH needs another lowering of TeaVM's C exceptions. The emitted per-method modules are plain MVP wasm and do
   not need EH.
-- **Reserve.** The 4..8 MiB build is measured in §7.6: about 20.4 MiB of linear memory. It is **not safe as built**:
-  at its heap cap, one unit (mini-core `func_199`) faults instead of failing cleanly. Keep 4..32 until the GC's
-  behaviour at the cap is fixed.
+- **Reserve.** The 4..8 MiB build is about 20.4 MiB of linear memory (§7.6). Its fault at the heap cap was a TeaVM GC
+  bug, found and fixed in §7.7; at the cap the slice now either finishes or aborts with TeaVM's out-of-memory message.
 - **Measurement tooling.** `SliceCheck` and `MemPeak` take wasmtime as the measuring runner. The tool `ejt-slice`
   itself is runner-neutral.
 
@@ -394,6 +393,29 @@ string:
 - `…/y199-8-1.wasm`: passes 5 / 5.
 - 4..32: passes on both paths.
 
-So a few bytes of allocation decide whether the GC, at its cap, hands out a wild pointer instead of failing cleanly.
-This is a defect in TeaVM's C GC at heap exhaustion, or in our WASI port's reserve-growth path. Until it is found, the
-4..8 variant is not shippable. 4..32 stays the build, under 128 MiB and identical on all 54 units.
+So a few bytes of allocation decided whether the GC, near its cap, handed out a wild pointer. Root cause and fix: §7.7.
+
+### 7.7 The heap-cap fault: root cause and fix (TeaVM 0.14.1 GC)
+
+**Root cause.** A bug in TeaVM's own `org.teavm.runtime.GC`, not in our WASI port. During defragmentation,
+`calculateRelocationTargets` walks the heap and records where the heap's last chunk is (`lastChunk`). When the
+relocation records run out (free space is scarce, which is exactly the regime near the cap), it finishes the walk in
+a second loop that leaves the remaining live objects in place, but that loop never updates `lastChunk`. So
+`lastChunk` still points at an earlier free chunk or object. The next heap growth (`resizeHeapConsistent`) then
+extends that earlier free chunk by the growth size, or writes a new free-chunk header after that earlier object:
+either way it declares **live objects free**. The allocator later hands them out again and the program reads a wild
+pointer (the wasm trap at 0x91b5ae80). Whether it hits depends on the exact allocation pattern, hence the
+output-path dependence.
+
+**Fix.** `teavm-patches/core/org/teavm/runtime/GC.java`: upstream 0.14.1 plus one line, `lastChunk = object` for
+each live object the second loop keeps in place (marked "Track B fix"). It is compiled into `tpatch-gc/` ahead of
+`tpatch/` on the C generation class path.
+
+**Evidence (first pass, 2026-11-30 ~6:00–6:20 PM ET, load 40–125 from other agents).**
+- Native x86-64 diagnostic build (`gcc -O1 -DTEAVM_MEMORY_TRACE=1`, TeaVM's heap map that checks every allocation
+  lands on memory the GC said was free), 4..8 MiB, `func_199`, five output paths: **before** the fix every run
+  reports `[GC] memory supposed to be free at: …` and then crashes (SIGSEGV); **after** it, zero reports on all
+  five, and the run ends in TeaVM's clean `Application crashed due to lack of free memory` (64-bit objects need
+  more than 8 MiB for this unit).
+- wasm32 (wasi-sdk 27, the §7.6 flags), 4..8 MiB, wasmtime 45.0.1: `func_199` byte-identical to the JVM compile
+  on all five output paths, including the formerly failing `…/mc8b-func_199.wasm`; heap peak 8,211,196–8,388,356 B.
