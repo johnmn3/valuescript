@@ -3546,6 +3546,38 @@
                                                (-f1-body cx (+ j 1) yy a2 (-list2 (-sym "inc") ii)))
                                        a2))
                        fl))))
+;; THE INDEXED INNER (C11, 2026-11-30): a mapcat step whose fn is not a vector-literal literal hands the inner walk
+;; whatever (f v) answers at run time. A vector is walked by index — (count c) once, (nth c i) per element — and anything
+;; else by the seq walk as before, so the rest of the steps is emitted twice: only for the site's last mapcat step
+;; (-f1-mc-last?), which bounds the growth to one copy. MEASURED before (pair 564b3c62, VS_PAR=0, n = 100,000, a named
+;; fn (defn g [x] [x (inc x)])): the seq walk 28.72 allocations an input element, the same walk by index by hand 7.37
+;; (the vector g builds, 2 x 576 B, stays: g's own, not the walk's).
+;; -f1-mc-last?: no mapcat step after step j
+(defn- -f1-mc-last? [kinds j]
+  (let [n (vs.form-runtime/formCount kinds)]
+    (loop [i (+ j 1)] (if (< i n) (if (-val-eq (-fnth kinds i) "mapcat") false (recur (+ i 1))) true))))
+;; (let [c CALL] (if (vector? c) (let [n (count c)] (recur NXT (loop [i 0 a ACC] (if (< i n) (let [y (nth c i)] REST…(inc i)) a)) …))
+;;                 (recur NXT (loop [ys (seq c) a ACC] (if ys (let [y (first ys)] REST…(next ys)) a)) …)))
+(defn- -f1-mc-dual-walk [cx j k acc nxt fl call]
+  (let [c (-f1-tj "mc" k j) n (-f1-tj "mn" k j) ii (-f1-tj "mi" k j)
+        ys (-f1-tj "ys" k j) a2 (-f1-tj "ac" k j) yy (-f1-tj "y" k j)
+        by-index (-list3 (-sym "let") (-vec2 n (-list2 (-core-sym "count") c))
+                         (-f1-recur cx nxt
+                                    (-list3 (-sym "loop") (-vec4 ii 0 a2 acc)
+                                            (-list4 (-sym "if") (-list3 (-sym "<") ii n)
+                                                    (-list3 (-sym "let") (-vec2 yy (-list3 (-core-sym "nth") c ii))
+                                                            (-f1-body cx (+ j 1) yy a2 (-list2 (-sym "inc") ii)))
+                                                    a2))
+                                    fl))
+        by-seq (-f1-recur cx nxt
+                          (-list3 (-sym "loop") (-vec4 ys (-list2 (-core-sym "seq") c) a2 acc)
+                                  (-list4 (-sym "if") ys
+                                          (-list3 (-sym "let") (-vec2 yy (-list2 (-core-sym "first") ys))
+                                                  (-f1-body cx (+ j 1) yy a2 (-list2 (-core-sym "next") ys)))
+                                          a2))
+                          fl)]
+    (-list3 (-sym "let") (-vec2 c call)
+            (-list4 (-sym "if") (-list2 (-core-sym "vector?") c) by-index by-seq))))
 (defn- -f1-body [cx j v acc nxt]
   (let [kinds (-fnth cx 0)
         callees (-fnth cx 1)
@@ -3589,13 +3621,15 @@
                   lit (if exp nil (-f1-mc-lit (-fnth callees (+ j 1)) (-fnth betas (+ j 1))))]
              (if lit
               (-f1-mc-lit-walk cx j k v acc nxt fl lit)
-              (-f1-recur cx nxt
-                         (-list3 (-sym "loop") (-vec4 ys (-list2 (-core-sym "seq") call) a2 acc)
-                                 (-list4 (-sym "if") ys
-                                         (-list3 (-sym "let") (-vec2 yy (-list2 (-core-sym "first") ys))
-                                                 (-f1-body cx (+ j 1) yy a2 (-list2 (-core-sym "next") ys)))
-                                         a2))
-                         fl)))
+              (if (-f1-mc-last? kinds j)
+                (-f1-mc-dual-walk cx j k acc nxt fl call)
+                (-f1-recur cx nxt
+                           (-list3 (-sym "loop") (-vec4 ys (-list2 (-core-sym "seq") call) a2 acc)
+                                   (-list4 (-sym "if") ys
+                                           (-list3 (-sym "let") (-vec2 yy (-list2 (-core-sym "first") ys))
+                                                   (-f1-body cx (+ j 1) yy a2 (-list2 (-core-sym "next") ys)))
+                                           a2))
+                           fl))))
           (-val-eq kind "map-indexed")
             (-list3 (-sym "let") (-vec2 y (-f1-apply (-fnth callees (+ j 1)) (-fnth betas (+ j 1)) (-vec2 cs v)))
                     (-f1-body cxn (+ j 1) y acc nxt))
