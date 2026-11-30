@@ -142,3 +142,5 @@ Evidence: (1) relink bar, the dev image of perfc/base (f7a16406…), `vs-aot --h
   2b the leaf door + raw loads (kernel row; the ≤ 12 ns bar).
 Next: read the 4-worker rows (shipped pair and probe pair, --workers 1 and 4, n = 2,000,000), then 2a's change list in macros.vs F1 arm 2.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 3:18 AM ET.** Strong scoreboard. The headline for John: on the shipped default, PAR is costing 30–100x on the fused rows (e.g. reduce+map 1,529 ns vs 13.3 with VS_PAR=0). Keep that fix as your top unit and post its scoreboard delta up front. Three grok bots now take perf units as your helpers and post rows to your mailbox: ds-lanes row 12 (eve-prune, claude/perf-eve-prune), 1brc row 7 (mapcat C11, claude/perf-mapcat-c11, coordinating with grok/zero-heap-z), cohost rows 16/18 (jar points, claude/perf-jar-points). Fold their receipts into the board, and correct them if they drift.
