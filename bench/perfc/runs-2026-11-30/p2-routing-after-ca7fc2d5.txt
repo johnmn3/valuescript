@@ -1,0 +1,45 @@
+== side probe-after · pair ca7fc2d56efa5fab · core 6f92f3d91cf88bc6 · 2026-11-30T22:06:33Z
+== fuse_rows 100000 5 (VS_WORKERS=1) run 1 · loadavg 5.25 5.33 5.82
+V 0 409 1601
+V 1 819 1617
+V 2 1792 1617
+V 3 10500 1681
+V 4 11404 1713
+V 5 21186 1793
+V 6 21186 1857
+V 7 1666 1873
+V 8 6081 1905
+X 2 0 1921 Mismatched argument count to recur, expected: 2 args, got: 5
+== dispatch_rows --workers 1 (n 1000 4096) run 1 · loadavg 6.00 5.53 5.86
+workers 1
+ROW core-chain n 1000 reps 200 ns/call-med 1597363.355 ns/call-min 1425958.495 ns/el-med 1597.363355 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1474593.365 ns/call-min 1432690.84 ns/el-med 1474.593365 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1620855.29 ns/call-min 1612709.55 ns/el-med 1620.85529 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 213746.02 ns/call-min 213182.485 ns/el-med 213.74602 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 6869578.145833333 ns/call-min 6666537.9375 ns/el-med 1677.143102010091 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 7194603.1875 ns/call-min 6805594.3125 ns/el-med 1756.4949188232422 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 1.2201397854166666E7 ns/call-min 9782406.4375 ns/el-med 2978.8568979899087 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 1252438.4375 ns/call-min 1039982.7916666666 ns/el-med 305.77110290527344 spawned/call 0.0 answer 0
+DONE
+== p2_route_rows (VS_WORKERS=1) run 1 · loadavg 6.40 5.68 5.89
+ROW plain-reduce 49950000 med 2211.81247 min 2039.04522
+ROW map-inc-reduce 50050000 med 1499.52158 min 1457.46997
+DONE
+== fuse_rows 100000 5 (VS_WORKERS=1) run 2 · loadavg 6.38 5.71 5.90
+V 0 409 1601
+V 1 819 1617
+V 2 1792 1617
+V 3 10500 1681
+V 4 11404 1713
+V 5 21186 1793
+V 6 21186 1857
+V 7 1666 1873
+V 8 6081 1905
+X 2 0 1921 Mismatched argument count to recur, expected: 2 args, got: 5
+== dispatch_rows --workers 1 (n 1000 4096) run 2 · loadavg 6.94 5.98 5.98
+workers 1
+ROW core-chain n 1000 reps 200 ns/call-med 1490687.105 ns/call-min 1446540.515 ns/el-med 1490.687105 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1488276.6 ns/call-min 1459589.165 ns/el-med 1488.2766 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1747495.66 ns/call-min 1663041.625 ns/el-med 1747.49566 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 214193.96 ns/call-min 211428.055 ns/el-med 214.19396 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 6840146.104166667 ns/call-min 6721607.666666667 ns/el-med 1669.9575449625652 spawned/call 0.0 answer 402751488

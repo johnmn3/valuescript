@@ -3793,9 +3793,14 @@
 (defn- -f1-arm2 [cx0 s init]
   (let [k (-fnth cx0 3) n (-f1-t "n" k) i (-f1-t "i" k) acc (-f1-t "acc" k) x (-f1-t "x" k) x0 (-f1-t "x0" k)
         long? (-f1-nored? (-fnth (-fnth cx0 1) 0))
+        ;; a mapcat step's inner walk recurs through -f1-recur with the site's states, so the leaf's three states would reach
+        ;; its two-binding inner loop (MEASURED, probe pair ca7fc2d5: fuse_rows walled `Mismatched argument count to recur,
+        ;; expected: 2 args, got: 5`): such a site keeps P3's long loop as landed, without the door
+        mc? (loop [j 0] (if (< j (vs.form-runtime/formCount (-fnth cx0 0))) (if (-val-eq (-fnth (-fnth cx0 0) j) "mapcat") true (recur (+ j 1))) false))
+        door? (if long? (not mc?) false)
         r (-f1-t "vr" k) t0 (-f1-t "vt0" k) mb (-f1-t "vmb" k) lf (-f1-t "vlf" k) ls (-f1-t "vls" k) le (-f1-t "vle" k)
         sl (-f1-t "vsl" k) e (-f1-t "ve" k) b (-f1-t "vb" k) ra (-f1-t "vra" k)
-        cx (if long? (-f1-vd-cx cx0 lf ls le) cx0)
+        cx (if door? (-f1-vd-cx cx0 lf ls le) cx0)
         fresh (-list3 (-sym "or") (-list3 (-sym "<") i le) (-f1-eqf r 0))
         elem-ok (-f1-and2 (-list3 (-sym ">") lf 0) (-f1-and2 (-list3 (-sym ">=") e 65536) (-f1-and2 (-list3 (-sym "<=") e (-list3 (-sym "-") mb 32)) (-f1-and2 (-list3 (-sym "<=") (-mm "load-i32" 176) 1) (-f1-and2 (-f1-eqf (-mm "i32" b) 1346455365) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus b 4)) (-mm "i64" sl)) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus b 12)) (-mm "i64" (-f1-plus sl 8))) (-f1-and2 (-list2 (-sym "not") (-f1-and2 (-f1-eqf 0 (-mm "i64" sl)) (-f1-eqf 0 (-mm "i64" (-f1-plus sl 8))))) (-f1-eqf (-mm "i32" e) -791621423)))))))))
         body-long (-list3 (-sym "let") (-vec2 x (-mm "i32" (-f1-plus e 16))) (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
@@ -3817,7 +3822,7 @@
                      (-list4 (-sym "if") (-f1-and2 (-list3 (-sym ">") ra 65535) (-f1-and2 (-f1-eqf (-mm "i32" ra) 1431655765) (-f1-and2 (-f1-eqf (-mm "i32" (-f1-plus ra 4)) 1431655765) (-f1-eqf (-mm "u8" (-f1-plus ra 256)) 18))))
                              ra 0))]
     (-list3 (-sym "let") (-vec2 n (-list2 (-core-sym "count") s))
-            (if long?
+            (if door?
               (-list3 (-sym "let") (-vec2 r root)
                       (-list3 (-sym "let") (-vec2 t0 (-list4 (-sym "if") (-list3 (-sym ">") r 0) (-list3 (-sym "-") n (-mm "i32" (-f1-plus r 265))) 0))
                               (-list3 (-sym "let") (-vec2 mb (-list3 (-sym "*") 65536 (-list2 (-sym "long") (-list1 (vs.reader-host/sym "rt-memory-pages" "vs.core")))))
@@ -3825,7 +3830,18 @@
                                               (-list4 (-sym "if") (-list3 (-sym "<") i n)
                                                       (-f1-head cx door (-f1-exit cx acc))
                                                       (-f1-exit cx acc))))))
-              (-f1-arm2-loop cx s n i acc x (-f1-lb cx i 0 acc init))))))
+              (if long?
+                ;; P3's long loop as landed (a mapcat site): (int? x0) then (long x0), the boxed loop at the first non-int
+                (-list3 (-sym "loop") (-f1-lb cx0 i 0 acc init)
+                        (-list4 (-sym "if") (-list3 (-sym "<") i n)
+                                (-f1-head cx0 (-list3 (-sym "let") (-vec2 x0 (-list3 (-core-sym "nth") s i))
+                                                      (-list4 (-sym "if") (-list2 (-core-sym "int?") x0)
+                                                              (-list3 (-sym "let") (-vec2 x (-list2 (-sym "long") x0))
+                                                                      (-f1-body cx0 0 x acc (-list2 (-sym "inc") i)))
+                                                              (-f1-arm2-loop cx0 s n i acc x (-f1-lb-self cx0 i acc))))
+                                          (-f1-exit cx0 acc))
+                                (-f1-exit cx0 acc)))
+                (-f1-arm2-loop cx0 s n i acc x (-f1-lb cx0 i 0 acc init)))))))
 ;; ARM 3: the seq walk, Clojure's reduce over seq / first / next
 (defn- -f1-arm3 [cx s init]
   (let [k (-fnth cx 3) c (-f1-t "c" k) acc (-f1-t "acc" k) x (-f1-t "x" k)]
