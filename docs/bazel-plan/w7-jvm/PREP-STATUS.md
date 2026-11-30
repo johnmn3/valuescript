@@ -40,13 +40,16 @@ Plan: docs/bazel-plan/IMPL-PLAN.md on toby/bazel-plan @ bd9325cd0a — §5 Wave 
 
 ## Findings
 
-- endive's JIT output is **not byte-deterministic**: three fresh compiles of the same module gave three artifact
-  digests (same key, same machine class). Per plan §7 "Determinism admissions", the JIT cache is tier-2 only
-  until this is understood; tier-3 writes of JIT artifacts are not admissible as-is.
+- endive's JIT output is **not byte-deterministic**: three fresh compiles of the same module, same §3.7 key
+  `7b68c412…`, gave artifact digests `1d6d4444…`, `684bcf4f…`, `02ea4c1c…` (18,553 B each). Class bytes are
+  identical (same CRC-32); the zip entry mtimes and the `java.util.Properties` date line in
+  `wasm-module.properties` differ. Per plan §7 the JIT cache is **tier-2 only**. Full write-up: REPORT.md §2;
+  evidence `test-fixtures/build/jit/determinism/`.
 - The miniature `:vs` leg has imports and no exports or function bodies, so the "output" is the instantiation
   transcript (imports bound under the grant, machine class); a leg with an exported entry point would be called.
+- Bench (REPORT.md §3, real VS leg `fib 27`): reach — both endive modes exit 0 with `196418` in all reps;
+  performance — warm JIT median 339 ms vs interpreter 12,720 ms; cold 4,180 vs 13,817 ms (box, loaded).
 
 ## Not done here (W7-B remainder)
 
-- The JIT-vs-interpreter bench on a real leg (no performance claim made).
-- "Jar runs on a never-built machine from cache + JIT only" — needs a second machine / venue.
+- "Jar runs on a never-built machine from cache + JIT only" — filed as venue job W7B-1 (bilbo), see JOB-W7B-1.md.
