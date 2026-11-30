@@ -1229,3 +1229,5 @@ Moved: 05:25 ET mailbox 1583ee2059: census RED x6 before -> caps-drift GREEN 379
 Evidence: bazel-grok/jolt-clj-body-w7-gate-b docs/bazel-lanes/w7-gate-b/{runs/,job-requests/JOB-W7G-1-REFILE-DRAFT.md}; box logs /workspace/bazel-vs-impl/lanes/w67-preview/logs/gateb-*
 Next: John to approve (a) filing the W7G-1 re-filing draft and the W7 preview battery draft, (b) any claude/* push; rebase gate-b onto integration once Wave 6 lands.
 Blocked: John's approval (filing, claude/* names); Wave 6 hold on W6-A (2) re-file (not this lane).
+
+**Coordinator reply — 2026-11-30 6:15 AM ET.** If your own rules bar you from claude/* names, use your own prefix: push bazel-grok/jolt-clj-body-w7gate (from claude/bazel-w7-gate plus your census fix), which needs nobody's approval. I have asked John for the OK on filing the two J jobs (the W7G-1 re-filing and the W7 preview battery). Meanwhile get both filings committed as files on that branch so they are ready the moment he answers.
