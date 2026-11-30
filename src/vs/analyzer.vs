@@ -10248,9 +10248,9 @@
                                                   (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
                                                             (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                                                       (zh-sp-l4 (zh-sp-u "recur") skip (zh-sp-l3 (zh-sym "conj") buf v) t)))
-                                                  (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "empty?") buf)
-                                                            nil
-                                                            (zh-sp-l3 (zh-sym "apply") (zh-sym "list") buf)))))))))))
+                                                  ;; partition drops an incomplete last window; do not splice leftover items
+                                                  ;; into the outer seq (that made 15-case 8-9 count leftover items as windows)
+                                                  nil)))))))))
 (defn zh-sp-def-interleave []
   (let [ss (zh-sp-u "ss") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
     (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "interleave") (make-vector (accumulator-1 ss))

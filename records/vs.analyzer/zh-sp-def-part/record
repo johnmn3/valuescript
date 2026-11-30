@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-sp-def-part
 source src/vs/analyzer.vs
-span sha256:6beb147ef49f41610457d1747df2cad3ce3d828567c8352cbd362a0431095423 2454
-module fn fn.wasm sha256:e1fd5bb5901fd401a6a331bb8612bd26adeb41a405fd5f2e7e542f69761cc14d 2338 kind=1
+span sha256:864fa1e115dca7db6462366e1b101ce6019861968b02720da35bb34380ba0e1d 2480
+module fn fn.wasm sha256:7197cafc2f8fb7936d1e527b10749c70ee6be2dbc457cc314d9827a3e7f40ab6 2280 kind=1
 leaf fn 0 "n"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "st"
@@ -47,12 +47,9 @@ leaf fn 40 "min"
 leaf fn 41 "cons"
 leaf fn 42 "first"
 leaf fn 43 "conj"
-leaf fn 44 "empty?"
-leaf fn 45 "vs.analyzer/zh-sp-l2"
-leaf fn 46 "vs.analyzer/zh-sym"
-leaf fn 47 "vs.analyzer/zh-sp-l3"
-leaf fn 48 "vs.analyzer/zh-sp-l4"
-leaf fn 49 "vs.analyzer/zh-sp-lazy"
+leaf fn 44 "vs.analyzer/zh-sp-l4"
+leaf fn 45 "vs.analyzer/zh-sp-l3"
+leaf fn 46 "vs.analyzer/zh-sp-lazy"
 inline vs.analyzer/zh-sp-cons
 inline vs.analyzer/zh-sp-first
 inline vs.analyzer/zh-sp-h

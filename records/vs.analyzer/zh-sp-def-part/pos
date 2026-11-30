@@ -1,21 +1,21 @@
 == fn
 vs-pos 1 relative
 b0+13 2 2 11 2 24 vs.analyzer/zh-sp-u
-b0+23 2 2 3 29 117
+b0+23 2 2 3 29 62
 b0+25 2 2 28 2 42 vs.analyzer/zh-sp-u
-b0+35 2 2 3 29 117
+b0+35 2 2 3 29 62
 b0+37 2 2 48 2 64 vs.analyzer/zh-sp-u
-b0+47 2 2 3 29 117
+b0+47 2 2 3 29 62
 b0+49 2 2 69 2 84 vs.analyzer/zh-sp-u
-b0+59 2 2 3 29 117
+b0+59 2 2 3 29 62
 b0+61 2 2 87 2 100 vs.analyzer/zh-sp-u
-b0+71 2 2 3 29 117
+b0+71 2 2 3 29 62
 b0+73 2 3 11 3 24 vs.analyzer/zh-sp-u
-b0+83 2 2 3 29 117
+b0+83 2 2 3 29 62
 b0+85 2 3 27 3 40 vs.analyzer/zh-sp-u
-b0+95 2 2 3 29 117
+b0+95 2 2 3 29 62
 b0+97 2 3 43 3 56 vs.analyzer/zh-sp-u
-b0+107 2 2 3 29 117
+b0+107 2 2 3 29 62
 b0+109 2 4 15 4 31 vs.analyzer/zh-sp-u
 b0+119 2 4 32 4 48 vs.analyzer/zh-sp-h
 b0+145 2 5 47 5 76
@@ -85,45 +85,39 @@ b0+789 2 20 53 20 116 vs.analyzer/zh-sp-l3
 b0+809 2 18 43 21 55 vs.analyzer/zh-sp-l6
 b0+843 2 17 31 21 56 vs.analyzer/zh-sp-cons
 b0+873 2 22 41 22 56 vs.analyzer/zh-sp-u
-b0+883 2 22 70 22 101
-b0+885 2 22 87 22 100 vs.analyzer/zh-sp-seq
-b0+911 2 22 70 22 101
-b0+915 2 22 57 22 102
-b0+919 2 23 51 23 65 vs.analyzer/zh-sp-u
-b0+929 2 23 41 29 110
-b0+931 2 24 61 24 76 vs.analyzer/zh-sp-u
-b0+941 2 24 51 26 141 vs.analyzer/zh-sp-l3
-b0+944 2 24 90 24 140
-b0+946 2 24 107 24 122 vs.analyzer/zh-sp-first
-b0+976 2 24 90 24 140
-b0+978 2 24 125 24 139 vs.analyzer/zh-sp-rest
-b0+1008 2 24 90 24 140
-b0+1012 2 24 77 24 141
-b0+1016 2 24 51 26 141 vs.analyzer/zh-sp-l3
-b0+1019 2 25 71 25 85 vs.analyzer/zh-sp-u
-b0+1029 2 25 61 26 140 vs.analyzer/zh-sp-l3
-b0+1032 2 25 86 25 100 vs.analyzer/zh-sp-relc
-b0+1080 2 25 61 26 140 vs.analyzer/zh-sp-l3
-b0+1083 2 26 81 26 98 vs.analyzer/zh-sp-u
-b0+1093 2 26 71 26 139 vs.analyzer/zh-sp-l4
-b0+1096 2 26 114 26 129 vs.analyzer/zh-sym
-b0+1104 2 26 104 26 136 vs.analyzer/zh-sp-l3
-b0+1128 2 26 71 26 139 vs.analyzer/zh-sp-l4
-b0+1155 2 25 61 26 140 vs.analyzer/zh-sp-l3
-b0+1181 2 24 51 26 141 vs.analyzer/zh-sp-l3
-b0+1207 2 27 61 27 75 vs.analyzer/zh-sp-u
-b0+1217 2 27 86 27 103 vs.analyzer/zh-sym
-b0+1225 2 27 76 27 108
-b0+1231 2 27 51 29 109
-b0+1235 2 29 71 29 87
-b0+1241 2 29 88 29 103
-b0+1247 2 29 61 29 108
-b0+1253 2 27 51 29 109
-b0+1257 2 23 41 29 110
-b0+1261 2 22 31 29 111
-b0+1265 2 16 21 29 112
-b0+1269 2 9 11 29 113
-b0+1273 2 7 9 29 114
-b0+1277 2 6 7 29 115
-b0+1281 2 4 5 29 116
-b0+1285 0 0 0 0 0
+b0+883 2 22 31 29 56 vs.analyzer/zh-sp-l3
+b0+886 2 22 70 22 101
+b0+888 2 22 87 22 100 vs.analyzer/zh-sp-seq
+b0+914 2 22 70 22 101
+b0+918 2 22 57 22 102
+b0+922 2 22 31 29 56 vs.analyzer/zh-sp-l3
+b0+925 2 23 51 23 65 vs.analyzer/zh-sp-u
+b0+935 2 23 41 29 55 vs.analyzer/zh-sp-l4
+b0+938 2 24 61 24 76 vs.analyzer/zh-sp-u
+b0+948 2 24 51 26 141 vs.analyzer/zh-sp-l3
+b0+951 2 24 90 24 140
+b0+953 2 24 107 24 122 vs.analyzer/zh-sp-first
+b0+983 2 24 90 24 140
+b0+985 2 24 125 24 139 vs.analyzer/zh-sp-rest
+b0+1015 2 24 90 24 140
+b0+1019 2 24 77 24 141
+b0+1023 2 24 51 26 141 vs.analyzer/zh-sp-l3
+b0+1026 2 25 71 25 85 vs.analyzer/zh-sp-u
+b0+1036 2 25 61 26 140 vs.analyzer/zh-sp-l3
+b0+1039 2 25 86 25 100 vs.analyzer/zh-sp-relc
+b0+1087 2 25 61 26 140 vs.analyzer/zh-sp-l3
+b0+1090 2 26 81 26 98 vs.analyzer/zh-sp-u
+b0+1100 2 26 71 26 139 vs.analyzer/zh-sp-l4
+b0+1103 2 26 114 26 129 vs.analyzer/zh-sym
+b0+1111 2 26 104 26 136 vs.analyzer/zh-sp-l3
+b0+1135 2 26 71 26 139 vs.analyzer/zh-sp-l4
+b0+1162 2 25 61 26 140 vs.analyzer/zh-sp-l3
+b0+1188 2 24 51 26 141 vs.analyzer/zh-sp-l3
+b0+1214 2 23 41 29 55 vs.analyzer/zh-sp-l4
+b0+1243 2 22 31 29 56 vs.analyzer/zh-sp-l3
+b0+1269 2 16 21 29 57
+b0+1273 2 9 11 29 58
+b0+1277 2 7 9 29 59
+b0+1281 2 6 7 29 60
+b0+1285 2 4 5 29 61
+b0+1289 0 0 0 0 0
