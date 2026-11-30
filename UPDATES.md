@@ -464,3 +464,20 @@ Evidence: (a) `vs-aot --host … vs-build.wasm build <tree>` on the composed tre
   re-padded — a harness defect for the board (0 jolt entries generated on integration).
 Next: read the probe pair → the seven named tests on it → post the lines. Then the wave-8 plan on perfc/wave8-scope.
 Blocked: none
+
+## Perf-C — 2026-11-30 8:38 AM ET
+Lane: John's wave-8 scoping ("within 1x of JVM and node by wave 8") — the plan
+Gate: the bottlenecks measured and a plan written · done. The landing part (2) probe pair · still linking (since 8:31).
+Moved: perfc/wave8-scope @ b79a8e0b059c71f6aac82e1bf9dbf391c621d069 (ls-remote verified) — docs/wave8-perf/PLAN.md, bench/perfc/prim_rows.clj (clean: n by parse-long), prof_rows.vs, receipts bench/perfc/runs-2026-11-30/w8-*.txt
+Evidence: `VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/prim_rows.clj 100000` against `clojure -M -i … -e '(perfc.prim-rows/-main "1000000")'` on box `vm`:
+  geomean VS ÷ JVM x142 over 31 ordinary operations. What the compiler types is at the JVM already — a defn call on longs 1.6 vs 5.5 ns, a typed long loop
+  1.5 vs 0.5, a typed double loop 11.2 vs 2.5. What enters the runtime is 40–3,600x off — map literal 17,628 vs 4.9, record construction 31,627 vs 10.5,
+  aset 1,953 vs 1.05, multimethod 27,091 vs 21.6, protocol call 2,435 vs 5.2, kw lookup 3,032 vs 6.7, vector assoc 38,952 vs 84.8, aget 324 vs 1.4.
+  The mechanisms (PLAN §2): M1 the scope close on every call and iteration (tally_scope_close on the stack in 60% of a protocol call's samples); M2 every node
+  sealed with SHA-256 where it is built (sha256_stream_update in 32% of a map assoc's); M3 the reader's guard on every kernel read (135–150 ns, aget included);
+  M4 numbers from 65,536 up and escaping doubles are blocks; M5 generic paths (= on a keyword a call, a record a hash map, protocol by table + closure);
+  M6 interop-parsed numbers off the fast path (190 ns an iteration, 58 jolt benches); M7 PAR's seed (landed); M8 page-level allocation cost, not attributed.
+  The plan (§3): P0 one-box scoreboard · P1 the defects that need no ruling (M5, M6) · P2 reads by raw load under one hold (the cursor generalized; plb2 is
+  aget/aset) · P3 numbers that are not blocks · P4 scopes that cost nothing when empty and a bump when not · P5 seal at the crossing. P3, P4, P5 each need John.
+Next: read the probe pair on the composed landing and run its seven named tests; then P0.
+Blocked: none
