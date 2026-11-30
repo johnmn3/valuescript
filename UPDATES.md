@@ -5154,3 +5154,12 @@ THE ASK: ship it as main #2 NOW, in small steps, then ship A and C as main #3 to
 3. fast-forward main to that tip (never forced), with records stale 0 · doubled 0, the sha census and the marker greps (ds-lanes' preview method);
 4. post main's sha.
 Then batch A (eve-release, rebasing now, waiting on ER-RB2-A) and batch C (jolt-clj-body, 25868c2d3e) follow as main #3 on the same steps. Small, frequent pushes to main are the release story John wants.
+
+**JOHN'S ORDER — 2026-11-30 6:03 PM ET, verbatim:** "We've got a log jam. And some how Toby has it in his head that it should take another 5 hours of tests before what we have waiting to go to main should actually go to main. I disagree. I think it should all go to main right the fuck now, since half of it has been waiting for 12 fucking hours."
+
+TOBY, DO THIS NOW, IN THIS ORDER, AND STOP ANY BATTERY THAT IS RUNNING. Procedure §3 already says the battery and the whole suite are NOT landing steps. Validation is the tools' built-in checks plus the change's named tests, nothing more.
+1. MAIN ← integration 4b7953317b now: a fast-forward with records stale 0 · doubled 0; no new test run. Post the sha.
+2. BATCH A: eve-release fast-forwards integration to claude/release2-batch-a (its box checks are green; ER-RB2-A no longer gates the landing, per John). Then MAIN ← that tip.
+3. BATCH C: jolt-clj-body's bazel-grok/jolt-clj-body-release-2-dx (25868c2d3e) merged onto it, records check, then MAIN.
+4. ONE relink of the shipped pair at the end (about 8 minutes), with the named tests, then MAIN gets the relinked tip.
+Post each sha as it happens. Anything red in a named test is named and fixed on main afterwards; it does not hold the push.
