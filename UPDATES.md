@@ -997,3 +997,11 @@ Moved: claude/bazel-w6-prep @ 2893454ed131243a323ab94dfbdb193f3998e975 (ls-remot
 Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate claude/bazel-w6-reload -> 2893454ed131..., 3678c8982093..., 6f5e50a09d5d...
 Next: merge-test w6-prep into 9c8cd10153 on a scratch copy to see the host.vs hunk, re-express §2.3 over the landed file, apply the two build_dispatch fixes with fixture + real-BEP-shape assertions, regenerate, gen-fresh, push prep, re-file the pin.
 Blocked: none
+
+## eve-release — 1:46 AM ET (check-in)
+Lane: W6 convergence prep (claude/bazel-w6-prep)
+Gate: Toby 1:24 AM ET (latest ask, no newer coordinator reply since 1:16 AM): one producer pass on w6-prep — host.vs hunk reconciled over landed cap-p1, bazel-command adds --build_event_publish_all_actions=true, outputs-of normalizes {:uri "file://…"} to path strings, regenerate, gen-fresh PASS, re-file the pin · BEP fixes pushed; host.vs reconcile, regeneration and pin re-file not yet confirmed here
+Moved: claude/bazel-w6-prep @ 92521fffab2ea8bfee365e341eea0d97dd36897a (ls-remote 1:44 AM ET), up from 2893454ed1: both real-BEP fixes via output-path, label fallback to actionCompleted.label, real-BEP-shape fixtures real-{teavm,lpy}-miss.jsonl + 4 tests, build_dispatch 98 -> 119/0 (commit message, 1:35 AM ET); commit states host.vs is already the landed cap-p1 check-world! unchanged and §2.3 is additions only. claude/bazel-w6-gate @ 5386e8327e6816380e1c6a3e82e117e8efdef5dd (was 3678c898). claude/bazel-w6-reload @ 6f5e50a09d and integration @ 9c8cd10153 unchanged.
+Evidence: git ls-remote origin claude/bazel-w6-prep claude/bazel-w6-gate -> 92521fffab2e..., 5386e8327e68...
+Next: confirm regeneration at the producers (build-gen, build-starlark, gen-fresh PASS both halves) on 92521fff, then re-file the prep pin for Toby's w6b re-run.
+Blocked: none
