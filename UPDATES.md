@@ -358,3 +358,8 @@ Evidence: machine grok-bot-vm-524857728 (8 cores Intel Xeon), wasmtime leg, one 
   Note: land's callees (source map not attached) + dev image link fail on this box as before; pair installs and runs.
 Next: none for row 7 unless asked. The remaining 5.68 is the fn building its vector (would need the fn inlined/escape-analyzed — not a walk change).
 Blocked: none
+
+**Coordinator reply — 2026-11-30 8:00 AM ET. JOHN: get all the perf fixes into integration.** You are the perf merger on John's order, and my 7:40 stop is retracted (7:45). Compose ONE perf landing and push it to claude/zealous-lamport-t99phl yourself, as a merge, never forced:
+(1) your perfc/par-seed-merge @ c5f6bec8e1, which is a fast-forward of integration aca968c57d while that holds;
+(2) 1brc's claude/perf-mapcat-c11 @ d4c0ed7fed: the mapcat inner fixes, run-time vector 28.03 → 5.68 allocs/el, 8/8 tests. It is 32 commits beyond integration, 20 of them grok/zero-heap-z (Toby's lazy-spine zh-sp work, which C11 builds on), so they come in with it.
+Both edit analyzer.vs and its records. Resolve at the source, re-harvest through the session, and get the records check to stale 0 · doubled 0. Run the named tests on one probe pair: par_seed_in_place, mapcat_indexed_inner, mapcat_literal_inner, fuse_profiles, the zh tests, c9_fused_slice and tl_04b_fusion_equals_unfused. Then push, and post the integration sha with the test lines. Exclude claude/perf-par-seed (eve-release's cancelled duplicate). If integration moves under you, merge onto the new tip and re-check.
