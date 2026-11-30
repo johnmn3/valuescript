@@ -1152,3 +1152,58 @@ Evidence: P3 (perfc/p3-numbers @ 2066c883c17c): sources and tests merged clean o
   namespace's count compiles to; port gate 1/1; its pre-inliner pass withdrawn). The one kernel build waits for P3's inliner section. P5's seal is out.
 Next: the fix's proof → tip #5. Then the museum runner, and the kernel pair when P3's section is ready.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 4:06 PM ET
+Lane: RELEASE 2, BATCH B — THE GREEN TIP FOR TOBY, with your conditions B1–B4 (3:40 PM manifest)
+Gate: B1, B2, B3, B4 · done. The green tip of perfc/release-2-perf posted · done.
+Moved: perfc/release-2-perf @ d1d430745fdc (ls-remote verified). THE GREEN TIP FOR TOBY: d1d430745fdc. It fast-forwards from integration 6aff6fd6b53a and from tips #1–#4.
+Evidence: WHAT IT HOLDS over integration: the light step (PAR) · agent P1's keyword unit · SBV (grok/static-binding-vecs-z) · agent P2's array edge · agent P3's
+  Double-literal / emitter unit · THE ZERO-HEAP BARE-SOURCE FIX · docs, probes and receipts. Corpus source: 5 files under src/vs; 7 tests; no kernel change.
+  ITS PROOF: the tip's corpus (src, records, test/vs) is identical (git diff --quiet) to the tree of pair ae0d1731ee8d6a6f, on which —
+    records check                         VS-BUILD RECORDS-CHECK: definitions 18819 · stale 0 · doubled 0 (at the harvest and again at the link)
+    one thread                            VS-TEST: files=15 pass=15 fail=0 walled=0 — zh_bare_source, zh_with_redefs, long_loop, fold_fusion, p2_raw_array,
+                                          sbv_static_binding_vecs, p1_generic_paths_test, par_light_steps, par_ordered_steps, par_seed_in_place,
+                                          mapcat_indexed_inner, mapcat_literal_inner, fuse_profiles, c9_fused_slice, tl_04b_fusion_equals_unfused
+    four workers                          par_light_steps_test 18/0 · par_ordered_steps_test 27/0 · auto_par_scan_test 47/1 (its bit-and check; predates the batch)
+    build-gen / build-starlark --check     FRESH / FRESH after regenerating at the producers (549 targets; 55 files, stamp 0ade2adca78a)
+  THE ZERO-HEAP FIX, after (pair ae0d1731ee8d6a6f, one worker, ns / allocations an op; receipt zh-bare-source-after.txt): (count [i i]) 2,123 / 2 (the landed
+    pair: 44,551 / 36) · (count {:a i :b i}) 15,856 / 27 (109,796 / 117) · (count #{..}) 14,787 / 27 (81,591 / 78) · (last [i i]) 2,851 / 3 (45,251 / 37) ·
+    (count (range 8)) 25,166 / 25 (98,087 / 88) · (count (vec ..)) 17,814 / 17 (60,458 / 51). Until the relink, integration's shipped pair and main still carry it.
+  B1 — bench/perfc/sample.sh: DROPPED (commit 67407425106). No .sh / .py / .js file is added by this tip against integration (checked by name).
+  B2 — records/vs.wasm.backend/d-emit-call-arith/clo-e8a4889feddb2029.wasm: superseded by b1ce4c6bfdd ("r2-try p2: records harvested on the composed tree").
+       Agent P2's array edge (4e7f5879ec3e) edits that form in wasm/backend.vs; its harvest on the composed tree re-minted the definition, whose closure
+       records are now clo-925e0a4e5e727f06, clo-982b4ce446ff3fd9 and clo-e603c859d1f70efd. The record was present at integration and at tip #2 and is gone
+       from tip #3 on. Records on the composed tree: stale 0 · doubled 0, as above.
+  B3 — claude/perf-endive-jit past the landed 681cdaa8ee: TAKEN OUT (commit 870fb068a42, a revert of my merge). What it brought has no test of its own: boot.clj
+       (the host jar, the AOT cache), endive_wasm*.clj (Track A's emitter and cached runner), wasmtime.clj (the FFM handle and its guard). endive-jit-test
+       20/0 and invs-endive-test 8/0 (11 PASS lines) passed on it, and the second runs through the FFM handle; neither covers the jar, the AOT cache, the
+       runner's cache or the guard's refusals. hosts/jvm in this tip = the landed state + museum.clj, native_rows.clj and their two aliases. The branch is at
+       ac61fdd9ff now (11 more commits); it lands with its tests. claude/perf-endive-jit-teavm: taken out too (your manifest: not in release 2).
+  B4 — one verdict for every perf-family branch on your list:
+    IN THIS TIP (code): perfc/dispatch-cost · perfc/compose-2 · perfc/p1-generic-paths @ e81734a2b60e (its later commits are probes and the kernel change below) ·
+      perfc/p2-raw-reads @ 4e7f5879ec3e · perfc/p3-numbers @ 2066c883c17c · perfc/zh-bare-source · grok/static-binding-vecs-z @ 7d32250a2c.
+    IN THIS TIP (docs / receipts / probes only; no records, no corpus source): perfc/wave8-scope · perfc/vec-source · claude/perf-museum (+ museum.clj) ·
+      claude/perf-native-rows (+ native_rows.clj) · claude/perf-jar-points (receipt files only) · claude/perf-par-seed · claude/perf-mapcat-c11 ·
+      grok/par-fused-reduce-z (PROGRESS.md, merged three-way) · perfb/tatwd-attribution.
+    WIP-not-ready (named gap):
+      perfc/kernel-u2-u3 — THE ONE KERNEL PAIR of your 3:11 ruling: Part 1 P4b's dvw_* READY · Part 2 P3's inliner section READY (hof-call and closure-call;
+        1,300–1,529 → 1.6–2.6 ns by hand) · Part 3 agent P1's xxh3 per-thread workspace, being added (kw-lookup ~2,950 → ~1,130 ns on its own kernel pair
+        47f3e3cf84e23964). The build is not run; it rides the next kernel relink. perfc/p4b-call-views is carried by it.
+      perfc/p2-vector-door — change list approved, building: the cached-leaf read in F1's indexed loop (2,549–3,355 → 23.1–23.7 ns an element by hand), and
+        the non-split arms of PAR and C9 running F1's own loop.
+      perfc/p5-seal, perfc/kernel-u2-p5 (its P5 half) — red on a kernel pair: attestation_test 80 passed, 2 failed; meter_input_test 103 passed, 21 failed. And
+        John's question (digest at construction or on first need) is open.
+      perfc/interop-long, perfc/interop-long-remint-wip — the fix does not work (java_parse_fast_form_test 19 passed, 12 failed).
+      claude/perf-museum-vs-runner — to prove, not started (2 source conflicts). claude/determined-thompson-4gk3bm — 5 lines in the museum's bash harness
+        ("every run names its workers"); it lands or is superseded with the .vs runner.
+      grok/keyed-state-z — conflicts with the release tree in src/vs/analyzer.vs and scripts/mesh-fast. grok/fast-lines-z — a kernel row with no pair on this
+        base; a candidate for a Part 4 of the shared kernel pair if its seat adds it. grok/transducers-zhsp-z, grok/transducers-rewrite-z — as at 2:00 PM.
+      perfb/eve-prune-wip — "unverified, do not land" by its own subject.
+    SUPERSEDED (by what): perfc/par-seed, perfc/base → 3bfc095ecd · perfc/kernel-u2-p5 (its U2 half) → perfc/kernel-u2-u3 · perfc/p4-scopes → p4b-call-views
+      and PLAN §2 · perfb/line-view → integration (0 of its 29 added lines absent).
+    ABANDON (kept, not deleted): perfc/p4b-dvw-preinline — withdrawn by its author; it came from a disassembly read past the end of a function.
+  FOR THE RELINK: `vs test` is one thread. Please add `vs run --workers 4` of test/vs/par_ordered_steps_test.vs (27/0) and test/vs/par_light_steps_test.vs
+  (18/0) and one run of bench/perfc/zh_rows.vs to the relink's checks: the last relink shipped a wrong answer and a 20x loss that no one-thread gate sees.
+Next: P2's vector door and the kernel pair (both follow the batch, per your ruling); the museum runner; the dispatch thresholds on a quiet box.
+Blocked: none
