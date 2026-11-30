@@ -1,4 +1,84 @@
-# W3-C PREP — rules_vs core — REPORT
+# W3-C — rules_vs core — GATE REPORT
+
+**Gate (IMPL-PLAN §5, Wave 3, W3-C):** the miniature's VS leg builds under Bazel; worker reuse is proven (the second
+build is a worker hit, with no session restart); and the key-equality proof holds: engine A, engine B and the
+generator's key table give identical action keys for every miniature target.
+
+**Status: GREEN.** Formal declaration: the WAVE 3 GATE (W3-C leg) IS GREEN. Nothing is missing for W3-C.
+The box clauses below were re-proven on the box at fc0d85ef. The venue clauses from W3C-2 on J (Toby, d8df138f;
+Coordinator 1:24/1:33 PM ET) remain, cited under docs/evidence/venue-w3/. W3C-3 re-ran the venue half in the
+converged miniature shape and PASSed clean on J (Coordinator 3:52 PM ET) at pin
+bazel-grok/compiled-hosts-rules-vs `93460877b572e5cef03ea510b9ca0911010050b8`.
+
+| Clause | Box evidence (no Bazel) | Venue evidence (J, W3C-2 @ d8df138f) |
+|---|---|---|
+| VS leg builds | rvs.rule (defs.bzl's arguments) → worker.vs → 5 outputs per target, 3 targets; action_test 39/39 | exec1a.json: 1 `VsLibrary` spawn (`"runner": "worker"`); exec1b.json: 2 `VsLibrary` spawns (worker); bin/ holds all 15 outputs |
+| worker reuse, no restart | evidence/w3c-gate-box/worker-run.log: 7 requests (one of them bad JSON) in 1 pid, start time constant, `vs-worker@216320075 req#1…#7` | W3C-2: workers.txt ONE `multiplex-worker-1-VsLibrary.log`; build1a req#1, build1b req#2 and #3, same stamp (Coordinator 1:24). Confirmed on W3C-3: `vs-worker@140811034` req#1/#2/#3, same stamp, workers.txt one multiplex-worker-1-VsLibrary.log (Coordinator 3:52 PM ET) |
+| second build all hits | (Bazel-only clause) | W3C-2: exec2.json 0 bytes, 0 actions. Confirmed on W3C-3: build2 0 actions executed (exec2.json 0 bytes; the single logged action is Bazel-internal) — second build all hits (Coordinator 3:52 PM ET) |
+| three-way key equality | evidence/w3c-gate-box/harness.log: 7 sources (spec, engine-a box, engine-b = ds-lanes 7848c9431a, engine-b-own, generator, generator-table = W3-B keys.edn @65f0138a, venue-j) → "equal 3 · differ 0 · three-way PROVEN", exit 0 | W3C-2: bin/*.vs.key.edn as the venue-j column, equal; ds-table-sha.txt OK. Confirmed on W3C-3: harness three-way PROVEN, exit 0, 6 sources equal (spec, engine-a, engine-b, engine-b-own, generator, generator-table) on all three keys; ds-table-sha.txt OK (Coordinator 3:52 PM ET) |
+
+Keys: mini.core `685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379` · mini.app
+`4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970` · mini.unused
+`afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b`.
+
+### The deliverables
+
+| Deliverable | Where | Proof |
+|---|---|---|
+| The rule | vs/defs.bzl `vs_library`, vs/providers.bzl `VsInfo`. Guest copies (the J /vs1-cwd fix), --src-path, no-sandbox, and now --dep-caps (dep caps.edn as leaf facts) with output group `vs_caps` | buildifier check/lint clean; venue W3C-2; rvs.rule mirrors its argument construction (action_test `the-rule-args`) |
+| The worker | tools/worker.vs (process + protocol loop) over tools/rvs/action.vs (run-action, handle-line) | action_test: protocol step, singleplex/multiplex ids, sandboxDir; negatives: bad JSON, non-object, missing flags, no --src, a --src-path count mismatch, a missing input naming the symlink-escape cause, a bad dep caps manifest |
+| The tagger (VS Layer 1, §3.6) | tools/rvs/tagger.vs + table tools/rvs/tags_vs.vs | tagger_test 209/209: every table value is a vs.cap registry name or a build-proof frame family; requires/aliases/refers/imports; Java statics and JS interop; every reader-conditional branch; the manifest shape; negatives: a doctored table, unreadable source, bad leaf facts |
+| caps.edn (§3.7) | written by every action: `:caps/status :layer1`, per-ns `{:vs {:inferred :proven #{} :evidence}}`, `:leaf-facts` {dep-label aggregate-world}, `:aggregate-world`, `:analyzers {:layer1 {:id "rvs.tagger" :table-digest …} :layer2 nil}` | action_test `leaf-facts-flow`: a dep's stdout capability reaches the consumer's aggregate world, and the consumer's key is unchanged |
+| @deps bridge | tools/deps_render.vs over tools/rvs/deps.vs; vs/deps.bzl | deps_test 20/20: Maven-only, sorted, the dependents edge, byte-stable under reordering, nothing machine-local; negatives: a missing jar fails at once (a laziness defect found and fixed here), an empty basis |
+| Key-equality harness | tools/key_harness.vs over tools/rvs/harness.vs | harness_test 21/21: the converged spec keys, verdicts, the PROVEN rule; negatives: a doctored key (differ, exit 1), an absent engine (OWED), a partial engine |
+| Determinism harness (§4.1/§4.3) | tools/determinism.vs over tools/rvs/determinism.vs | below |
+| Fixtures | test/fixtures/ (the miniature's targets.edn, a pinned tree_sha.txt, a cut-down tools.deps basis with 3 fake jars); examples/miniature (W3-B's output, verbatim @65f0138a) | used by every suite |
+| Tests | test/*.vs: 5 files | `VS-TEST: files=5 pass=5 fail=0 walled=0`, 297 assertions (evidence/w3c-gate-box/test.log) |
+
+**Determinism (evidence/w3c-gate-box/determinism.log):** each process runs every target's action in each of the 3
+valid topological orders, plus one pass through the worker protocol, each into its own output base, and records the
+sha256 of all 15 outputs by relative path plus the 3 keys.
+- Within one process, all 4 passes are byte-identical.
+- Across 3 separate processes on 3 different output bases, the tables are byte-identical: table-sha256
+  `6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74` × 3, and a fourth process ran the check:
+  "PASS 3 tables from separate processes byte-identical".
+- W1-B's `check-action-key-determinism` needs vs.host's :proc family, which `bin/vs run` doesn't serve ("no host
+  serves op family :proc", measured). The cross-process half is therefore run as separate `determinism.vs run`
+  processes and one `determinism.vs check`, the same emit-then-diff shape.
+
+**Run the suite:** `VS_ENGINE=wasmtime VS_LIB_ROOTS=$PWD/bazel/rules_vs/tools VS_TEST_DIR=bazel/rules_vs/test bin/vs test -v --jobs 3`
+from the valuescript root, about 95 s on this box. Tests write only under `scratch-w3c/rvs-test/`.
+
+**W3C-3 venue numbers** (JOB W3C-3 PASS, clean as filed — Coordinator reply 2026-11-29 3:52 PM ET), run on J under
+John's 3:45 PM ET go-ahead, staged at bazel-grok/compiled-hosts-rules-vs `93460877b572e5cef03ea510b9ca0911010050b8`
+(ls-remote verified; HEAD re-verified at launch). Every filed step exit 0.
+- WALL-SEC 34. LOAD-START 0.64 0.31 0.17 → LOAD-END 1.22 0.50 0.24.
+- gen-manifest 3 × OK (generator output unedited); query lists the 3 vs_library rules `//bazel/gen/src/mini:mini.{app,core,unused}`.
+- build1a: 1 VsLibrary action, `vs-worker@140811034` req#1 mini.core `685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379`.
+- build1b: req#2 mini.app `4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970` and req#3 mini.unused `afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b`, same worker stamp (reuse across builds; workers.txt: one `multiplex-worker-1-VsLibrary.log`).
+- build2: 0 actions executed (exec2.json 0 bytes; the single logged action is Bazel-internal) — second build all hits.
+- ds-table-sha.txt: OK. harness.log: three-way PROVEN, exit 0, 6 sources equal (spec, engine-a, engine-b, engine-b-own, generator, generator-table) on all three keys.
+- The converged miniature shape therefore passes the full W3-C gate on the venue. Evidence on J at `/home/john/j/w3c3-gate/bazel/rules_vs/docs/evidence/venue-w3c3/` (checkout left in place, nothing committed back from the venue tree).
+
+**Records:** new namespaces only (rvs.*, test namespaces), so there are no records. Nothing in src/, core, the
+analyzer, the kernel, scripts/vs-wasm-leg or the records format was touched.
+
+**Known limits, stated plainly:**
+- The Layer-1 tagger is name-based. A local that shadows a tagged clojure.core name is over-tagged, never under-tagged.
+- `:proven` stays #{}, because the VS leg artifact is still the stub. Layer 2 (build-proof over a real wasm leg) and
+  the drift check are W4-D's.
+- The executor digest in artifact.edn hashes worker.vs only, not the rvs/*.vs libraries. It is not a key input.
+
+---
+
+# History (earlier updates, newest first)
+
+## Update 2026-11-29 16:52 ET — W3C-3 PASS numbers folded in (close-out follow-up)
+
+JOB W3C-3 PASSed clean on J (Coordinator 3:52 PM ET) at pin 93460877b572e5cef03ea510b9ca0911010050b8. WALL-SEC 34.
+build1a was 1 action (`vs-worker@140811034` req#1 mini.core 685f3ee9…); build1b ran req#2 (mini.app 4df24fa7…) and
+req#3 (mini.unused afce5592…) on the same worker stamp; build2 was 0 actions; three-way PROVEN across 6 sources.
+The front of this report now carries those numbers. Formal declaration: the WAVE 3 GATE (W3-C leg) IS GREEN.
 
 ## Update 2026-11-29 ~14:00 ET — miniature convergence (close-out item 3): W3-B's generator output used unedited
 

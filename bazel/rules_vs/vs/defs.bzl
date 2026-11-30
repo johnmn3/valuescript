@@ -87,6 +87,9 @@ def _vs_library_impl(ctx):
     # the LOGICAL source paths (project-relative, what engine B keys as :cmd ["vs-leg" <path>]), in --src order
     args.add_all([f.short_path for f in ctx.files.srcs], before_each = "--src-path")
     args.add_all([d.unit_digest for d in vs_deps], before_each = "--dep-unit")
+
+    # each direct dep's caps.edn: its aggregate world enters this target's caps.edn as a declared LEAF FACT (§3.7)
+    args.add_all([d.caps_manifest for d in vs_deps], before_each = "--dep-caps")
     args.add("--tool-src", tool_copy)
     args.add("--sister-version-file", pin_copy)
     args.add("--out-artifact", artifact)
@@ -102,7 +105,7 @@ def _vs_library_impl(ctx):
         # startup args (the worker key): the launcher's verb and the worker program; the @flagfile is the request
         arguments = ["run", worker_src.path, args],
         inputs = depset(
-            src_copies + [d.unit_digest for d in vs_deps] + [worker_src, tool_copy, pin_copy] + ctx.files._worker_lib,
+            src_copies + [d.unit_digest for d in vs_deps] + [d.caps_manifest for d in vs_deps] + [worker_src, tool_copy, pin_copy] + ctx.files._worker_lib,
         ),
         tools = ctx.files._vs_tree,
         outputs = [artifact, artifact_manifest, caps_manifest, unit_digest, action_key],
@@ -135,6 +138,7 @@ def _vs_library_impl(ctx):
         OutputGroupInfo(
             vs_keys = depset([action_key]),
             vs_units = depset([unit_digest]),
+            vs_caps = depset([caps_manifest]),
         ),
     ]
 

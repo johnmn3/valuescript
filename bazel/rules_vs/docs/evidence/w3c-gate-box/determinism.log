@@ -1,0 +1,25 @@
+# determinism.vs — three separate processes, each on its own output base (scratch-w3c/det/p1, …/second-process, …/third-process), tree fc0d85ef code; 2026-11-29 ET. Each process: 3 topological orders + 1 worker-protocol pass.
+## process 2 (run)
+determinism: pass order-1 order [//src/mini:mini.core //src/mini:mini.unused //src/mini:mini.app] outputs 15 table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+determinism: pass order-2 order [//src/mini:mini.core //src/mini:mini.app //src/mini:mini.unused] outputs 15 table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+determinism: pass order-3 order [//src/mini:mini.unused //src/mini:mini.core //src/mini:mini.app] outputs 15 table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+determinism: pass protocol order [//src/mini:mini.core //src/mini:mini.unused //src/mini:mini.app] outputs 15 table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+  //src/mini:mini.app key=4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970
+  //src/mini:mini.core key=685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379
+  //src/mini:mini.unused key=afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b
+determinism: 4 passes in one process · PASS all tables byte-identical
+## process 3 (run)
+determinism: pass order-1 order [//src/mini:mini.core //src/mini:mini.unused //src/mini:mini.app] outputs 15 table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+determinism: pass order-2 order [//src/mini:mini.core //src/mini:mini.app //src/mini:mini.unused] outputs 15 table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+determinism: pass order-3 order [//src/mini:mini.unused //src/mini:mini.core //src/mini:mini.app] outputs 15 table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+determinism: pass protocol order [//src/mini:mini.core //src/mini:mini.unused //src/mini:mini.app] outputs 15 table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+  //src/mini:mini.app key=4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970
+  //src/mini:mini.core key=685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379
+  //src/mini:mini.unused key=afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b
+determinism: 4 passes in one process · PASS all tables byte-identical
+## process 1's table: determinism-process1.edn (its run's stdout was not kept; its table digest is checked below)
+## check (a fourth process)
+determinism: scratch-w3c/det/p1.edn table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+determinism: scratch-w3c/det/p2.edn table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+determinism: scratch-w3c/det/p3.edn table-sha256 6f3d7444c01b4f56d63e3e5cc571764dab456d2707177c729ad527fe18182a74
+determinism: PASS 3 tables from separate processes byte-identical
