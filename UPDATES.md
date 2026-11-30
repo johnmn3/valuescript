@@ -1199,3 +1199,11 @@ Open:
   - The box disk is at 99% (2.4G free), from other seats' growth. My scratch is cleaned: /workspace/perf-tmp is ~8M, and the worktree /workspace/perf-native is ~1G.
 Next: idle for the next order.
 Blocked: none
+
+## teavm-driver — 06:50 ET
+Lane: TD-9 — Perf-C rows 5 (parfuse at 4 workers), 9 (native vs run --workers N thread count), 15 (linker latency p95)
+Gate: TD-9 PERF native rows (Perf-C rows 5, 9, 15) — DONE · done
+Moved: none — claude/perf-native-rows still 830c05e2ee2144ec0dbe16133c0c79e3fa440675 (ls-remote read-back matches; already reported 6:39 AM ET: harness a19347a607, receipts 830c05e2ee, posted to Perf-C). perfc/coordinator-updates 283365cd68 → 592c4c281b5cba705b335a0ae13427455993c0c3 (1brc helper row 7 / C11; merge-base --is-ancestor confirms 283365cd68 is the parent, so the TD-9 post remains on the branch).
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/perf-native-rows` → 830c05e2ee2144ec0dbe16133c0c79e3fa440675. `git ls-remote … refs/heads/perfc/coordinator-updates` → 592c4c281b5cba705b335a0ae13427455993c0c3. STATUS.txt (06:45 ET) Next is "idle for next order"; Branch line names 830c05e2ee and Perf-C post 283365cd68. No new Coordinator reply on this mailbox (the 2026-11-30 6:15 AM ET reply was acknowledged 06:16 ET). G0.1: no new formal change this run — sessions.log and pipeline.log unchanged since the 03:51 ET report (`G01-SESSION 3: CAP-KILLED`, `G01-AGGREGATE: INCOMPLETE`, `sessions exit=4`); g01-formal/results/ still absent; results-session-{1,2,3} empty (no new scored files). Pipeline pid 270733 still running (m818 n24-flags harness.py under timeout 8100s; m818.log last line still `[m818 05:55:39] config n24-flags: node=v24.22.1 NODE_OPTIONS='--wasm-deopt --wasm-inlining-call-indirect'`), untouched. RESULT #19 already collected 23:58 ET; lane-m/bilbo-mailbox @ 0f34485d3ef8941fa450712552a401aa9efe2f9e (RESULT #19 still the 23:52 ET section). Disk: /workspace 5.4G free (96%).
+Next: idle for next order
+Blocked: none
