@@ -127,6 +127,72 @@ Eve first: every item is a change to eve's builders and readers that every eve u
 5. **Atoms.** An atom whose value is a number stores the scalar in its root slot with a kind; `swap!` with a typed fn
    stays unboxed.
 
+## 5. U1 — THE TYPE TABLE (spec; PLAN §0.1, John ~11:32 AM ET: "full unboxing, like julia does for numbers, but for all types")
+
+Not built past this page. Every later unit (P4b's frame pass, the call instances, P1's struct read, P2's typed leaves)
+consumes it, so its shape comes first.
+
+### 5.1 Item 1 — operations whose result TYPE depends on VALUES (measured)
+
+`bench/perfc/p3_valdep.clj`, operands read from a vector by index so nothing folds at compile time; receipts
+`runs-2026-11-30/p3-valdep-jvm.txt` (Clojure 1.12.0 / JDK 21) and `p3-valdep-vs.txt` (shipped pair f7a16406). VS answers
+what the JVM answers on 29 of 30 rows.
+
+| operation | answers | consequence for a specialized instance |
+| --------- | ------- | -------------------------------------- |
+| `/` of two integers | Long when it divides (`(/ 4 2)` 2), else Ratio (`1/2`, `3/2`) | the result is `Long ∪ Ratio`: a two-member union with a tag, or Any |
+| Ratio `+ - *` | BigInt when the result is whole (`(+ 1/2 1/2)` `1N`, `(* 1/2 2)` `1N`), else Ratio | Any (both members are blocks) |
+| `max` / `min` of a long and a double | the winning operand, its own type (`(max 1 2.0)` 2.0, `(max 7 2.0)` 7, `(min 1 2.0)` 1) | `Long ∪ Double` with a tag; of two longs or two doubles, the type |
+| `parse-long`, `first`, `get`, `nth` with default, `some`, … | the value or nil | T-or-nil: a tag beside the payload (Julia's small union) |
+| long `+ - * inc dec`, unary `-` | Long, or THROWS on overflow (both sides) | type-stable: a long stays a long; the overflow path is a throw, not a widening |
+| `quot`, `rem`, `mod` | Long of longs, Double if either operand is a Double | determined by types |
+| **`(/ 1.0 0)`** | **JVM throws ArithmeticException (a Long 0 divisor); VS answers `##Inf`** | a VS divergence, not a value-dependence — a defect for the numeric tower, not fixed here |
+
+One more, VS's own: an integer has more than one REPRESENTATION by value (raw below 65,536, INT32, LONG past i32 — and the
+Java shims' sum, B10). Same type, so it does not break specialization; it breaks `identical?` and the seal, and the table
+must name ONE at-rest form per value.
+
+### 5.2 The table
+
+One entry per concrete type; every pass reads it instead of its own notion (the rung's two class codes `0xF2` / `0xF3`,
+used at 134 lines of `jit_wasm.vs` and 59 of `wasm/backend.vs`; F1's kinds; P4b's `dvw_*` shapes).
+
+```
+{:id       <small int; 0xF2 long and 0xF3 double keep their codes, so today's rung reads the table unchanged>
+ :name     long | double | boolean | char | keyword | nil-or <T> | union [<T> <U>] | tuple [<T>…] | named {<kw> <T>…}
+           | struct <ns/Name> | run (string / binary) | any
+ :flat     [<wasm valtype>…]          ;; IN FLIGHT: the locals / params / results it occupies, in order
+ :at-rest  [[<offset> <width> <kind>]…] ;; AT REST: the bytes in a parent (a struct field, a typed leaf cell, a file window)
+ :tag      nil | <i32 local index in :flat> ;; a union's or a nil-or's discriminant
+ :box      <how the persistent block is built at an Any boundary, once, into its destination>
+ :unbox    <how a value arriving as Any is tested and read into :flat — the edge test, e.g. $i32p for long>
+ :eq       <value equality on :flat, so = never needs the box>}
+```
+
+| type | `:flat` | `:at-rest` | `:unbox` test (from Any) |
+| ---- | ------- | ---------- | ----------------------- |
+| long | `[i64]` | 8 B | `$i32p` raw / INT32, else LONG's type key (`w5-emit-guard-test-one` + the LONG arm) |
+| double | `[f64]` | 8 B | FLOAT64 type key |
+| boolean | `[i32]` 0/1 | 1 B | the BOOL blocks' CID words (`w5-emit-test-generic`'s decode) |
+| char | `[i32]` code point | 4 B | the char block's type key |
+| keyword | `[i32]` interned leaf | 4 B (the leaf's offset; interned, so identity is equality) | the keyword type key |
+| nil-or T | `[i32 tag] ++ T.flat` | 1 B tag + T | `0` → nil, else T's test |
+| union [T U] | `[i32 tag] ++ T.flat ++ U.flat` (shared where valtypes agree) | tag + max | T's test, then U's |
+| tuple [T…] (a literal-shaped vector) | concat of each `T.flat` | each `T.at-rest` packed | count + each element's test |
+| named {:k T…} (a keyword-keyed map literal) | concat in key order as written | packed in that order | the key set + each value's test |
+| struct (deftype / defrecord) | concat of field types in declaration order; a record's extension map is one `any` | the field offsets of the struct value | the type id |
+| run (string / binary) | `[i32 addr, i32 len]` | the bytes where they lie (a view; lifetime by §5.2 of binary-native) | STRING_LEAF type key |
+| any | `[i32]` handle | 4 B handle | — |
+
+Joins (an `if`, a loop's recur feeds, a call's arguments at one parameter): equal types join to themselves; long ⊔ double
+is double only where the rung already folds it (arithmetic, `w5-rung-fold-mt`), elsewhere `union [long double]`; nil ⊔ T is
+nil-or T; anything else is any. A loop variable takes the join of its init and every feed (`w5-loop-mts` today).
+
+Item order for the build (each a hand gate first): (a) long and double complete — every B-row producer of §1 that needs no
+layout change closed: typed defn instances `[flat params] → [flat results]` beside the generic entry, called where the
+site proves the signature; a non-escaping let-bound fn literal inlined; the fn value's typed entry for closures and HOFs;
+`join64`'s answer canonical (B10). (b) boolean / char / keyword. (c) tuple, named tuple. (d) struct schemas (with P1).
+
 ## What P3 built (the typed half; branch `perfc/p3-numbers`)
 
 1. **The long loop of F1's indexed arm** (`macros.vs` `-f1-arm2`, `-f1-lb-self`): where F is a numeric reducer, the site
