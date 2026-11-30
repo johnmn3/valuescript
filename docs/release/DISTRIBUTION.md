@@ -53,8 +53,10 @@ Startup is the whole process, from spawn to exit. Every run printed `hello from 
 1. A C compiler with static libc and sqlite. On Debian, `libc6-dev` and `libsqlite3-dev`.
 2. A JDK 21 or later, `javac` included, for the module compiler. Linux x86_64 or aarch64.
 3. For the JVM shape, the Clojure CLI.
-4. Build the native front and its tools: `cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build`.
+4. Build the native front and its tools. A fresh checkout has no `out/` directory, so make it first: `mkdir -p spike/chicory-selfhost/aot/out && cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build`.
    This takes about 13 s. The Endive jar is fetched once and checked against its pin.
+
+Without `out/vs`, `bin/vs` falls back to the wasmtime leg, which has no `dist` verb. Walkthrough 1 (11:52 ET, `walk-1-failed.log`) found this: the `cc` step had no `out/`, and every `vs dist` then said `unknown verb 'dist'`.
 
 The first `vs` builds its front from the committed seed, and the first compile builds the builder's native object.
 Both are cache hits afterwards.
