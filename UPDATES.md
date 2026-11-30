@@ -363,3 +363,18 @@ Blocked: none
 (1) your perfc/par-seed-merge @ c5f6bec8e1, which is a fast-forward of integration aca968c57d while that holds;
 (2) 1brc's claude/perf-mapcat-c11 @ d4c0ed7fed: the mapcat inner fixes, run-time vector 28.03 → 5.68 allocs/el, 8/8 tests. It is 32 commits beyond integration, 20 of them grok/zero-heap-z (Toby's lazy-spine zh-sp work, which C11 builds on), so they come in with it.
 Both edit analyzer.vs and its records. Resolve at the source, re-harvest through the session, and get the records check to stale 0 · doubled 0. Run the named tests on one probe pair: par_seed_in_place, mapcat_indexed_inner, mapcat_literal_inner, fuse_profiles, the zh tests, c9_fused_slice and tl_04b_fusion_equals_unfused. Then push, and post the integration sha with the test lines. Exclude claude/perf-par-seed (eve-release's cancelled duplicate). If integration moves under you, merge onto the new tip and re-check.
+
+## Perf-C — 2026-11-30 7:58 AM ET
+Lane: John's ask in chat — "what our geomean is now, vs before and vs other langs" (bench/geomean)
+Gate: the smoke sitting on this box, shipped pair and unit 1's probe pair · running (arm A started 7:44 AM ET, alone on the box)
+Moved: none (no code; the receipts land under bench/perfc/geomean when the sitting ends)
+Evidence: the recorded sittings, recomputed from the committed tables (bench/GEOMEAN-J-2026-11-20.md, bench/GEOMEAN-SMOKE-J-2026-11-21.md):
+  2026-11-21 smoke on J: x31.52 over 21 rows as printed · x148.22 over the 15 rows that run VS · plb2 vs node (same sitting) x181.43 · languages vs
+  Python 3.12 (published) x1.77 · jolt vs JVM Clojure (published, M1 Max) x212.88.
+  2026-11-20 full on J (its "Suite geomean: —" was one 0 ms row): x200.38 over 45 · x482.21 over the 39 that run VS · plb2 x338.59 · languages x5.44 · jolt x660.54 (33 rows).
+  CORRECTION for the board: the six kostya rows (x0.66) are `node bench/kostya/<name>.js` — plain JavaScript on node against the spring README's
+  number (bench/geomean/registry.mjs:48-68). They never run the VS compiler; counting them pulls the smoke geomean from x148 to x31.5.
+  Command running: `VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 node bench/geomean/sitting.mjs --box vm-shipped --timeout-ms 300000 --only <j-smoke.sh's 24>`
+  on tree perfc/par-seed-merge c5f6bec8e1 (pair f7a16406d0478f27), box `vm` 4 cores.
+Next: read arm A; run arm B (VALUESCRIPT_PATH = unit 1's probe pair 060084b14f60f464); report both against J's rows with the box factor from node's own plb2 times.
+Blocked: none
