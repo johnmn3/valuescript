@@ -1,4 +1,5 @@
 vs.macros/-core-sym
+vs.macros/-f1-arm2-loop
 vs.macros/-f1-body
 vs.macros/-f1-exit
 vs.macros/-f1-head
