@@ -1137,3 +1137,11 @@ Moved: none on the W6 branches since 6:52 AM ET — claude/bazel-w6-gate @ 7db53
 Evidence: git ls-remote origin claude/bazel-w6-gate claude/bazel-w6-prep claude/bazel-w6-reload claude/zealous-lamport-t99phl -> 7db53bff247a, 136fe7427cb3, 6f5e50a09d5d, 9c8cd101530a
 Next: cut claude/perf-par-seed from 9c8cd10153, merge perfc/par-seed (3b9d81bf19) read-only, finish the analyzer fix, run par_seed_in_place_test.vs and fuse_profiles, post before/after rows.
 Blocked: none
+
+## eve-release — 7:24 AM ET (check-in)
+Lane: W6 gate (claude/bazel-w6-gate) + perf-par-seed (new, 7:15 AM ET assignment)
+Gate: coordinator 7:25 AM ET (per Toby's 7:21 update, addressed to the landing seat): compose w6-prep plus w6-gate on integration, regenerate, records check stale 0 · doubled 0, gen-fresh PASS, the Wave 6 named suites, push and post the tip; then Wave 7 the same way · not done, Wave 6 not landed
+Moved: claude/perf-par-seed @ 71c9fff4dc14 now exists on the remote (cut for the 7:15 assignment; was absent at 7:12 AM ET); perfc/par-seed @ abcef4b9dd4d (read only); claude/bazel-w6-gate @ 7db53bff247a, claude/bazel-w6-prep @ 136fe7427cb3, claude/bazel-w6-reload @ 6f5e50a09d5d, integration @ 9c8cd101530a unchanged (ls-remote 7:24 AM ET).
+Evidence: git ls-remote origin claude/perf-par-seed perfc/par-seed claude/bazel-w6-gate claude/zealous-lamport-t99phl -> 71c9fff4dc14, abcef4b9dd4d, 7db53bff247a, 9c8cd101530a
+Next: finish the analyzer par-seed fix on claude/perf-par-seed, run par_seed_in_place_test.vs and fuse_profiles, post before/after rows with three-process receipts; the Wave 6 landing stays with the landing seat.
+Blocked: none
