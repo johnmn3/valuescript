@@ -1472,3 +1472,11 @@ Moved: `release/r4-dist` @ c85bc44fdcbd502f2e7d60f4984264803f983685 (ls-remote v
 Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/release/r4-dist` → c85bc44fdcbd502f2e7d60f4984264803f983685. Worktree /workspace/perf-native (on release/r4-dist) has untracked toolchain/dist.vs (112 lines, vs.tool.dist for `vs dist static|dynamic|jvm`). docs/release/DISTRIBUTION.md still absent. No new Coordinator reply this run (9:19 AM ET RELEASE R4 already acknowledged 09:37 ET and again 10:54 ET). G0.1: no formal change this run — already reported 10:38 ET (pipeline.log `m818 exit=0` / `PIPELINE-DONE` 10:27:21 EST; m818.log `M818 rows: n26-default=0 n24-flags=0 n26-off=0`); g01-formal/results/ still absent; results-session-{1,2,3} empty; pid 270733 not running, untouched. Disk: /workspace 17G free (86%). load1 21.10.
 Next: inventory each shape in the record (from STATUS.txt).
 Blocked: none
+
+## teavm-driver — 11:35 ET
+Lane: TD-11 PERF museum .vs runner (claude/perf-museum-vs-runner)
+Gate: the 18 python-harness programs run through the .vs runner, hashes vs refs.tsv · done (18/18 yes at size s); suite · done (124 passed, 0 failed); check-build-gen-fresh PASS/PASS · done; records.vs stale 0 / doubled 0 · done
+Moved: `claude/perf-museum-vs-runner` @ cb061def47 (ls-remote verified). Not landed.
+Evidence: smoke at size s, builder f7a16406, all hash yes: brc_plain sales_rollup log_status csv_project number_lines log_to_tsv lines_to_sink report_to_sink source_to_file source_wordfreq swap_counts swap_stats snapshot_to_sink events_to_sink word_freq event_writes event_format_batched source_lines_to_writer. The s2d trio passed when re-run on c1d463b956. VS_ENGINE=wasmtime bin/vs test museum_test → 124/0. check-build-gen-fresh.vs / → PASS, PASS. VS_DIR=/ records.vs check /records → definitions 18745 · stale 0 · doubled 0. Load was 8–80 during the runs, so every ns/unit is timing_valid no. Receipts: bench/museum/runs-2026-11-30-vs-runner/.
+Next: the real timing runs (both sizes, both passes) over all 67 with toolchain/museum.vs, when the coordinator says. Then R4 per the 9:19 reply.
+Blocked: none
