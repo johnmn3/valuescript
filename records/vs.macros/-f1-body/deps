@@ -7,6 +7,8 @@ vs.macros/-f1-apply
 vs.macros/-f1-exit
 vs.macros/-f1-expand
 vs.macros/-f1-flag
+vs.macros/-f1-mc-dual-walk
+vs.macros/-f1-mc-last?
 vs.macros/-f1-mc-lit
 vs.macros/-f1-mc-lit-walk
 vs.macros/-f1-nored?

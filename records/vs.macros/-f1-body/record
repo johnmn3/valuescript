@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-f1-body
 source src/vs/macros.vs
-span sha256:86982971e881f83450e32e226e8f814e72fcfecc8e1e3aa67174c926b0e4996f 4255
-module fn fn.wasm sha256:227d3e17b4d3bd307c6f95f63e12c24431e660674c652e3ec1ddc35c1dc17e27 22563 kind=1
+span sha256:7c3c1539e355d90223e47c31af86a741bd37c85581e8faf29bd254153dbd3fc1 4369
+module fn fn.wasm sha256:01a5a3aa3524b9cc4d8b3dde120c20c31462947949e22d6012be2bb0ff91b71c 22843 kind=1
 module clo-41bc68605228fc2b clo-41bc68605228fc2b.wasm sha256:06ead97899f5a41008d537787275b5097eced0801f147818593af7d7293652d7 462 kind=1 cid=clo-41bc68605228fc2b capc=3 argc=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -48,24 +48,26 @@ leaf fn 40 "values-equal"
 leaf fn 41 "greater-than"
 leaf fn 42 "less-or-equal"
 leaf fn 43 "vs.macros/-f1-mc-lit-walk"
-leaf fn 44 "loop"
-leaf fn 45 "seq"
-leaf fn 46 "first"
-leaf fn 47 "next"
-leaf fn 48 "map-indexed"
-leaf fn 49 "nil?"
-leaf fn 50 "a"
-leaf fn 51 "clo-41bc68605228fc2b"
-leaf fn 52 "vs.macros/-f1-nored?"
-leaf fn 53 "reduced?"
-leaf fn 54 "unreduced"
-leaf fn 55 "vs.macros/-core-sym"
-leaf fn 56 "vs.macros/-list2"
-leaf fn 57 "vs.macros/-list4"
-leaf fn 58 "vs.macros/-list3"
-leaf fn 59 "vs.macros/-sym"
+leaf fn 44 "vs.macros/-f1-mc-dual-walk"
+leaf fn 45 "loop"
+leaf fn 46 "seq"
+leaf fn 47 "first"
+leaf fn 48 "next"
+leaf fn 49 "map-indexed"
+leaf fn 50 "nil?"
+leaf fn 51 "a"
+leaf fn 52 "clo-41bc68605228fc2b"
+leaf fn 53 "vs.macros/-f1-nored?"
+leaf fn 54 "reduced?"
+leaf fn 55 "vs.macros/-list2"
+leaf fn 56 "unreduced"
+leaf fn 57 "vs.macros/-core-sym"
+leaf fn 58 "vs.macros/-list4"
+leaf fn 59 "vs.macros/-list3"
+leaf fn 60 "vs.macros/-sym"
 leaf clo-41bc68605228fc2b 0 "vs.macros/-f1-recur"
 inline vs.macros/-core-sym
+inline vs.macros/-f1-mc-last?
 inline vs.macros/-f1-mc-lit
 inline vs.macros/-f1-t
 inline vs.macros/-f1-tj
@@ -78,4 +80,4 @@ inline vs.macros/-vec1
 inline vs.macros/-vec2
 inline vs.macros/-vec4
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089
