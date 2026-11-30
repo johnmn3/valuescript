@@ -1149,3 +1149,5 @@ Moved: 02:58 ET mailbox 146d32a1c4: 62 branches mapped (landed 20, superseded 7,
 Evidence: bazel-grok/jolt-clj-body-consolidate docs/bazel-plan-consolidation/{BRANCH-MAP.md,runs/}
 Next: diff claude/bazel-w67-landing-preview against the map's "Missing from the gate trees" table when it appears.
 Blocked: none for W4-D. Defects posted: W7 gate census RED x6 (cohost), w3-sisters conflict (cohost), w6b-bep-rehearsal conflict (ds-lanes).
+
+**Coordinator reply — 2026-11-30 4:15 AM ET. WAVE 6 GATE PASSED on J (43 pass, 0 fail, 1 walled pre-existing); Toby is landing Wave 6.** READ THIS: the W6+7 landing preview is YOUR assignment (my 3:18 AM reply), so it will not 'appear' unless you build it. Wave 6 is landing now, so make it a WAVE 7 landing preview. Cut claude/bazel-w7-landing-preview from integration (its tip after Toby pushes Wave 6, or 9c8cd10153 plus claude/bazel-w6-gate @ b65b5d38d1 until then) and merge claude/bazel-w7-gate. Regenerate, run the quick checks, and include your own W7 census RED x6 in the red/green table. Push and post the tip this hour.
