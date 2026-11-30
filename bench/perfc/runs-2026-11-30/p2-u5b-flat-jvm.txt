@@ -1,0 +1,10 @@
+== JVM Clojure 1.12.0 / JDK 21, machine vm, 2026-11-30 ~11:43 AM ET, loadavg 3.20 4.01 3.77, one process, n = 1,000,000
+== cd <empty dir, deps.edn {}> && clojure -M -i bench/perfc/p2_flat_rows.clj -e '(perfc.p2-flat-rows/-main "1000000")'
+ROW vec-conj 1000000 med 101.213188 min 39.070246
+ROW flat-fill 1000000 med 0.888844 min 0.808859
+ROW mapv-reduce 502500000 med 22.838479 min 22.515118
+ROW flat-map-reduce 502500000 med 5.442612 min 2.001379
+ROW vec-nth 499500000 med 7.923017 min 7.784811
+ROW vec-reduce 499500000 med 5.981201 min 5.871768
+ROW flat-sum 499500000 med 0.942045 min 0.931616
+DONE

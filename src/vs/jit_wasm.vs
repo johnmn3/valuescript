@@ -6586,29 +6586,57 @@
           (w5-uni-unbox-f64 mb)
           (do (vs.jit.wasm-builder/local-set mb t) (w5-emit-lng-of mb t)))
         (vs.jit.wasm-builder/wasm-buffer-end mb)))))
-;; (aset P i v) as a statement — P an array-edge parameter, i and v longs, one of them a long local or literal (read again freely): the
-;; other once into s0 (the index before the value, the program's order), then one i64.store under the class word (1), the element kind
-;; (4, a long array: an int / short array keeps the row, whose cast is the language's) and the bounds; anything else boxes both and calls
-;; the row by name, as the program did before
-;; An f64 array parameter takes a Double v the same way: class word 2, kind 6, one f64.store; the Double waits in the numbox (the
-;; long index in s0), so one computed operand is still the rule.
+;; (aset P i v) as a statement — P an array-edge parameter, i a long, v of P's element class. The index is read once: a long local or
+;; literal is read again freely; any other index is evaluated once into s0 before the value (the program's order). The value: when the
+;; index is simple, evaluated once into its scratch (s0 for a long, the numbox for a Double); when the index is not, a long value must be
+;; a local or literal (read again), a Double value is evaluated into the numbox if its emission takes no i64 scratch (w5-arr-dbl-pure?).
+;; Then one i64.store / f64.store under the class word (1 / 2), the element kind (4 / 6: an int / short array keeps the row, whose cast
+;; is the language's) and the bounds; anything else boxes both and calls the row by name, as the program did before.
+;; MEASURED (probe pair 1109423c, the pin's first run): (aset a (rem i 1000) (* 0.5 i)) on an f64 array took the row — 15,907
+;; allocations for 10,000 stores — under the first rule of one computed operand; the second rule is the producer fix.
+;; a Double value whose emission takes no i64 scratch: a local, a literal, a Double literal (op 30), or + - * of two or more of them
+;; whose first step does not combine two longs (that step is the tower's checked long op, which uses s0 .. s2: w5-emit-fold-step)
+(defn w5-arr-dbl-pure? [node env]
+  (let [tn (ir-type-key node)]
+    (cond
+      (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) true
+      (= tn 0x4e43414c)
+      (let [op (w5-rung-op node) n (ir-call-argc node)]
+        (cond
+          (= op 30) true
+          (and (>= op 1) (<= op 3) (>= n 2) (= (w5-rung-mt node env) 0xF3)
+               (not (and (= (w5-rung-mt (call-arg node 0) env) 0xF2) (= (w5-rung-mt (call-arg node 1) env) 0xF2))))
+          (loop [i 0]
+            (if (< i n)
+              (let [a (call-arg node i) c (w5-rung-mt a env)]
+                (if (or (and (= c 0xF2) (w5-rung-simple? a env)) (and (= c 0xF3) (w5-arr-dbl-pure? a env)))
+                  (recur (inc i))
+                  false))
+              true))
+          :else false))
+      :else false)))
 (defn w5-arr-aset? [mb node env]
   (and (or (> (w5-guard-amask env) 0) (> (w5-guard-dmask env) 0)) (= (ir-type-key node) 0x4e43414c) (= (ir-call-argc node) 3)
        (w5-aset-name? (uni-callee-name node)) (>= (-wcoff node) 0)
-       (let [et (w5-arr-param-mt (call-arg node 0) env)]
+       (let [et (w5-arr-param-mt (call-arg node 0) env) ix (call-arg node 1) v (call-arg node 2)]
          (and (w5-rung-type? et)
-              (= (w5-rung-mt (call-arg node 1) env) 0xF2) (= (w5-rung-mt (call-arg node 2) env) et)
-              (or (w5-rung-simple? (call-arg node 1) env) (w5-rung-simple? (call-arg node 2) env))))
+              (= (w5-rung-mt ix env) 0xF2) (= (w5-rung-mt v env) et)
+              (or (w5-rung-simple? ix env)
+                  (if (= et 0xF3) (w5-arr-dbl-pure? v env) (w5-rung-simple? v env)))))
        (= (-vcount (w5-ah-locals mb node env)) 0)))
-;; the scratch the computed operand waits in: the index (a long) in s0; a Double value in the numbox, a long value in s0
-(defn w5-arr-sv [mb six et] (if (and six (= et 0xF3)) (numbox-scratch mb) (w5-rung-s mb 0)))
-(defn w5-emit-arr-ix [mb ix env six sv] (if six (w5-emit-rung mb ix env 0xF2) (vs.jit.wasm-builder/local-get mb sv)))
-(defn w5-emit-arr-v [mb v env six sv et] (if six (vs.jit.wasm-builder/local-get mb sv) (w5-emit-rung mb v env et)))
+;; the scratch the value waits in when it is evaluated once: a Double the numbox, a long s0 (only with a simple index)
+(defn w5-arr-vs [mb et] (if (= et 0xF3) (numbox-scratch mb) (w5-rung-s mb 0)))
+;; does the value wait in a scratch: a simple index (the value is the one computed operand), or a Double value
+(defn w5-arr-vheld? [six et] (or six (= et 0xF3)))
+(defn w5-emit-arr-ix [mb ix env six] (if six (w5-emit-rung mb ix env 0xF2) (vs.jit.wasm-builder/local-get mb (w5-rung-s mb 0))))
+(defn w5-emit-arr-v [mb v env six et] (if (w5-arr-vheld? six et) (vs.jit.wasm-builder/local-get mb (w5-arr-vs mb et)) (w5-emit-rung mb v env et)))
 (defn w5-emit-arr-aset-stmt [mb node env]
   (let [lw (local-windex mb (call-arg node 0)) ix (call-arg node 1) v (call-arg node 2)
         et (w5-arr-param-mt (call-arg node 0) env) dbl (= et 0xF3)
-        t (w5-mmap-scratch mb) six (w5-rung-simple? ix env) sv (w5-arr-sv mb six et)]
-    (w5-emit-rung mb (if six v ix) env (if six et 0xF2)) (vs.jit.wasm-builder/local-set mb sv)
+        t (w5-mmap-scratch mb) six (w5-rung-simple? ix env) s0 (w5-rung-s mb 0) vsc (w5-arr-vs mb et)]
+    ;; the index (when computed) first, then the value (when held)
+    (when (not six) (w5-emit-rung mb ix env 0xF2) (vs.jit.wasm-builder/local-set mb s0))
+    (when (w5-arr-vheld? six et) (w5-emit-rung mb v env et) (vs.jit.wasm-builder/local-set mb vsc))
     ;; class word 1 / 2, kind 4 / 6, index in bounds
     (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 4)
     (vs.jit.wasm-builder/i32-const mb (if dbl 2 1)) (vs.jit.wasm-builder/i32-eq mb)
@@ -6616,7 +6644,7 @@
     (vs.jit.wasm-builder/i32-const mb (if dbl 6 4)) (vs.jit.wasm-builder/i32-eq mb)
     (vs.jit.wasm-builder/i32-and mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
-    (w5-emit-arr-ix mb ix env six sv)
+    (w5-emit-arr-ix mb ix env six)
     (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 8) (w5-op mb 0xad)
     (w5-op mb 0x54)
     (vs.jit.wasm-builder/wasm-buffer-else mb)
@@ -6624,16 +6652,17 @@
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (w5-op mb 0x04) (w5-op mb 0x40)
     (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 24)
-    (w5-emit-arr-ix mb ix env six sv) (w5-op mb 0xa7)
+    (w5-emit-arr-ix mb ix env six) (w5-op mb 0xa7)
     (vs.jit.wasm-builder/i32-const mb 3) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb)
-    (w5-emit-arr-v mb v env six sv et)
+    (w5-emit-arr-v mb v env six et)
     (w5-raw-mem mb (if dbl 0x39 0x37) 24)
     (vs.jit.wasm-builder/wasm-buffer-else mb)
-    ;; the row by name: the scratch's number boxed into t first (boxing the other operand reads no scratch it needs)
-    (w5-emit-box-local mb sv (if six et 0xF2)) (vs.jit.wasm-builder/local-set mb t)
+    ;; the row by name over the array, the boxed index and the boxed value: a computed index is boxed into t first (boxing reads no
+    ;; scratch another operand still needs); a simple index and a value not held are boxed where they stand
+    (when (not six) (w5-emit-box-local mb s0 0xF2) (vs.jit.wasm-builder/local-set mb t))
     (vs.jit.wasm-builder/local-get mb lw)
     (if six (w5-emit-as-boxed mb ix env (w6-mt-host)) (vs.jit.wasm-builder/local-get mb t))
-    (if six (vs.jit.wasm-builder/local-get mb t) (w5-emit-as-boxed mb v env (w6-mt-host)))
+    (if (w5-arr-vheld? six et) (w5-emit-box-local mb vsc et) (w5-emit-as-boxed mb v env (w6-mt-host)))
     (w5-emit-dcall mb (-wcoff node) (wu-fi-d3))
     (vs.jit.wasm-builder/wasm-buffer-drop mb)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))

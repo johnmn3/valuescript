@@ -1419,34 +1419,38 @@
                                     (unbox-f64-form cx slow)
                                     (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t slow) (d-lng-of t))))))))
 (defn d-arr-aset-stmt
-  "w5-emit-arr-aset-stmt: THE ARRAY EDGE's store statement -> a statement form — the computed operand once into s0 (the index before the
-   value), one i64.store under the class word (1), the kind (4) and the bounds, else both boxed and the row by name"
+  "w5-emit-arr-aset-stmt: THE ARRAY EDGE's store statement -> a statement form — a computed index once into s0, then a held value once
+   into its scratch (the numbox for a Double, s0 for a long with a simple index), one i64.store / f64.store under the class word, the
+   kind and the bounds, else the index and the value boxed and the row by name"
   [cx node env]
   (let [mb (cx-mb cx) lw (lsym (jw/local-windex mb (jw/call-arg node 0))) ix (jw/call-arg node 1) v (jw/call-arg node 2)
         et (jw/w5-arr-param-mt (jw/call-arg node 0) env) dbl (= et 0xF3)
-        t (lsym (jw/w5-mmap-scratch mb)) six (jw/w5-rung-simple? ix env) sv (lsym (jw/w5-arr-sv mb six et))
-        first-form (d-emit-rung cx (if six v ix) env (if six et 0xF2))
-        ixf (if six (d-emit-rung cx ix env 0xF2) sv)
-        vf (if six sv (d-emit-rung cx v env et))]
-    (cu/dsl-list3 'wasm/do
-                  (cu/dsl-list3 'wasm/set! sv first-form)
-                  (cu/dsl-list6 'wasm/if :- :none
-                                (cu/dsl-list6 'wasm/if :- :i32
-                                              (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 4) (if dbl 2 1))
-                                                            (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 12) (if dbl 6 4)))
-                                              (cu/dsl-list3 'wasm/<u ixf (cu/dsl-list2 'wasm/i64-extend-i32-u (cu/dsl-list4 'wasm/i32-load lw :offset 8)))
-                                              0)
-                                (cu/dsl-list5 (if dbl 'wasm/f64-store 'wasm/i64-store)
-                                              (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
-                                                            (cu/dsl-list3 'wasm/shl (cu/dsl-list2 'wasm/i32-wrap-i64 ixf) 3))
-                                              vf :offset 24)
-                                (cu/dsl-list3 'wasm/do
-                                              (cu/dsl-list3 'wasm/set! t (d-box-local cx sv (if six et 0xF2)))
-                                              (cu/dsl-list2 'wasm/drop
-                                                            (dcall-form cx (cu/dsl-list3 lw
-                                                                                         (if six (cu/pair-form (d-emit-as-boxed cx ix env host-type)) t)
-                                                                                         (if six t (cu/pair-form (d-emit-as-boxed cx v env host-type))))
-                                                                        (jw/-wcoff node) (jw/wu-fi-d3))))))))
+        t (lsym (jw/w5-mmap-scratch mb)) six (jw/w5-rung-simple? ix env) s0 (rung-s cx 0)
+        held (jw/w5-arr-vheld? six et) vsc (lsym (jw/w5-arr-vs mb et))
+        sets (cu/acc)
+        sets (if six sets (cu/acc+ sets (cu/dsl-list3 'wasm/set! s0 (d-emit-rung cx ix env 0xF2))))
+        sets (if held (cu/acc+ sets (cu/dsl-list3 'wasm/set! vsc (d-emit-rung cx v env et))) sets)
+        ixf (if six (d-emit-rung cx ix env 0xF2) s0)
+        vf (if held vsc (d-emit-rung cx v env et))
+        st (cu/dsl-list6 'wasm/if :- :none
+                         (cu/dsl-list6 'wasm/if :- :i32
+                                       (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 4) (if dbl 2 1))
+                                                     (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 12) (if dbl 6 4)))
+                                       (cu/dsl-list3 'wasm/<u ixf (cu/dsl-list2 'wasm/i64-extend-i32-u (cu/dsl-list4 'wasm/i32-load lw :offset 8)))
+                                       0)
+                         (cu/dsl-list5 (if dbl 'wasm/f64-store 'wasm/i64-store)
+                                       (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
+                                                     (cu/dsl-list3 'wasm/shl (cu/dsl-list2 'wasm/i32-wrap-i64 ixf) 3))
+                                       vf :offset 24)
+                         (let [call (cu/dsl-list2 'wasm/drop
+                                                  (dcall-form cx (cu/dsl-list3 lw
+                                                                               (if six (cu/pair-form (d-emit-as-boxed cx ix env host-type)) t)
+                                                                               (if held (d-box-local cx vsc et) (cu/pair-form (d-emit-as-boxed cx v env host-type))))
+                                                              (jw/-wcoff node) (jw/wu-fi-d3)))]
+                           (if six
+                             call
+                             (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t (d-box-local cx s0 0xF2)) call))))]
+    (cu/dsl-list* 'wasm/do (cu/form-conj (cu/acc-list sets) st))))
 (defn d-emit-aget-tail
   "w5-emit-aget-tail: THE ARRAY READ INLINE's read with the boxed index already in local ti -> a host form"
   [cx node lw ti]
