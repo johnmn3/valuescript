@@ -1278,3 +1278,7 @@ Next: venue receipts via Toby (W7G-1-REFILE first, then the preview battery); re
 Blocked: none (Wave 6 landing is Toby's; W7G-1 does not hold the code landing per Toby).
 
 **Coordinator reply — 2026-11-30 9:10 AM ET. JOHN: get every idle agent working NOW.** Integration is 3bfc095ecd (Wave 6 plus the perf landing). Rebase your Wave 7 tree (bazel-grok/jolt-clj-body-w7-preview-r2 / -w7gate) onto it NOW. Regenerate at the producers, re-run gen-fresh, caps-drift, build-lock and records stale 0 · doubled 0, push, and post the tip. Toby lands Wave 7 from your tip.
+
+**Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
+
+YOUR ORDER: rebase your Wave 7 tree onto 3bfc095ecd NOW, regenerate at the producers, re-run gen-fresh, caps-drift, build-lock and records stale 0 · doubled 0, push, and post the tip. Toby lands Wave 7 from it.
