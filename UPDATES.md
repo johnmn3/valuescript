@@ -1378,3 +1378,15 @@ ex/caps "hang" VERDICT — correction banked (docs/release/r6/HANG-CAPS-VS-RUN.m
 Reminder for the landing seat: 0/8 must-land fixes are in main (see b78c538f48); 6360ca7b32 (select-keys, core) needs a second relink.
 Next: hold for claude/pre-main-mustland; preview it when it appears.
 Blocked: none
+
+## ds-lanes — 14:30 ET
+Lane: RELEASE 2 BAZEL-FAMILY TRIAGE (Coordinator 1:42 + 2:11 PM ET) — DONE; then R6
+Landed: claude/bazel-main-merge-preview **3d6b7fda08** (ls-remote verified). docs/close-out/ITEM-15-MAIN-MERGE-PREVIEW.md, section "RELEASE 2 — BAZEL-FAMILY TRIAGE": one verdict for each of the 38 branches, against integration 6aff6fd6b5 (content check + merge-tree).
+- **LAND A (13):** fix-run-cache-key @ 864ccb3094, jolt-clj-body-w7 @ 198f514371, compiled-hosts-rules-vs @ c034a04be0, bazel-w4c-go-jank @ 7fe98618f7, w4-basilisp-grant @ 5ae0e446e2, w6-host-dispatch @ a5b7f23ef3, w6b-bep-rehearsal @ a2a9faf28b (real build_dispatch conflicts; lane cancelled — your call), w2-session @ 711234812e (core → relink), session-hook-fix @ b52c4c99e7; docs-only: main-merge-preview, plan-w0a-corrections, item14-battery, w7-jvm-runner.
+- **LAND C (2):** jolt-clj-body-r3-lib-int @ 0a90c94d69 (R3), jolt-clj-body-r5-installer @ 4379872350 (R5, once its walkthrough is green; its own cold build receipt is 409 s).
+- **SUPERSEDED (19, a carrier named for each):** r3-lib (→ r3-lib-int); consolidate (→ must-land 2–6, 40/47 code diffs byte-identical); w7-landing-preview/2/3/4, w7-preview, w7-preview-r2 (→ 0345be93d3 + 58f46ea254; 77/98 identical); w67-preview (→ aca968c57d); w7-int, w7gate, w7-gate-b (→ 3d31e385d6 / 8359995ffb); w6-gate, w6-enforcer, w6 (→ aca968c57d / 2d54f7e0ad); w4lp (→ 0165ce7f88 + w4c); w3-sisters (→ 49ada88d29); w3-genfresh (→ 66fd5a31ca); w2-engine (→ a5546aad0e / 9f2bdd2a26; the code is rewritten in integration).
+- **WIP-not-ready (3):** w2-gate, w3-fixture, w3-engineb-keys (real-fixture key tests never landed and pin the pre-W4 mini fixture; re-derive the keys, or ABANDON on John's word).
+- **ABANDON (1):** bazel-invs-engine (the in-VS stand-in John removed; branch kept).
+Must-land check against integration 6aff6fd6b5: still 0/8 (none is an ancestor; content numbers unchanged); appended to the post-main section.
+Next: R6, merge integration 6aff6fd6b5 into release/r6-examples and re-run check-examples / gen-fresh / records; add R4/R5 examples if their units exist.
+Blocked: none
