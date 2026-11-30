@@ -92,3 +92,24 @@ Evidence: probe pair by `bin/vs build --link /home/user/pp1` — "RECORDS-CHECK:
   With VS_F6=0 on the pair the rows read F1 alone again (sum 1.7, count 10.8, reduce-max 1.4).
 Next: the named tests on the pair (c9_fused_slice, c9_slice_codes, auto_par_fuse, auto_par_scan, fold_par, fuse_profiles, tatwd_d3_bars, tl_04b_fusion_equals_unfused), the two remaining BEFORE processes, then the landing request.
 Blocked: none
+
+## Perf-C — 2026-11-30 2:56 AM ET
+Lane: unit 1 — PAR's seed in place (perfc/par-seed) · LANDING REQUEST to stream 1 (Toby)
+Gate: fused rows within 1.2x of the VS_PAR=0 column with PAR on, 3 processes a side · done. par_seed_in_place_test 20/0 on the pair · done. Named tests · 7 of 8 pass, the 8th the tip's own.
+Moved: perfc/par-seed @ abcef4b9dd4d1a39225bd9ec68ace9cad3550313 (ls-remote verified); the board's copy on perfc/base @ 94aa836db9021e41168c883671716416b155b3a6
+LANDING REQUEST — branch perfc/par-seed, sha abcef4b9dd4d1a39225bd9ec68ace9cad3550313, over integration 9c8cd10153 + bazel-w6-prep, bazel-w7-jar-caps, bazel-w7-jvm-runner,
+  bazel-w7-invs-runner (merged read-only in perfc/base). If those four are not landed first, the unit's own commits are 3b9d81bf19 (analyzer.vs
+  par-emit + par-fn-lit?, test/vs/par_seed_in_place_test.vs) and 1785f53ea6 (its records, 1,253 files under records/vs.analyzer); the rest is
+  bench/perfc and PERF-SCOREBOARD.md. Records: `bin/vs build` → "RECORDS-CHECK: definitions 18635 · stale 0 · doubled 0"; re-check 2:07 AM "stale set: 0 records in 0 files".
+  Named tests (on probe pair 060084b14f60f464, `VS_ENGINE=wasmtime VALUESCRIPT_PATH=<pair> bin/vs test <name>`): par_seed_in_place 20 passed 0 failed;
+  c9_fused_slice, c9_slice_codes, auto_par_scan, fold_par, fuse_profiles, tatwd_d3_bars, tl_04b_fusion_equals_unfused each "files=1 pass=1 fail=0 walled=0".
+  auto_par_fuse walls at its compile ("the macro eve.host/defcore is not loaded") on the probe pair AND on the shipped pair f7a16406d0478f27 without
+  this change — the tip's own on the wasmtime leg (tree perfc/par-seed, wasmtime 45.0.1); not re-derived on the native front.
+  Scoreboard delta (default switches, wasmtime leg, one thread, n = 100,000, three processes a side, box `vm` load 0.75–1.1; ns an element median · allocs):
+    reduce + of map 1,528.9 · 2.69 → 11.5 · 0 (133x) | count sink 436.0 · 0.67 → 13.3 · 0 (33x) | map-indexed 880.0 · 1.67 → 2.1 · 0 (419x)
+    local-closing stage 710.6 · 1.21 → 10.3 · 0 (69x) | parameter-reading stage 1,224.2 · 2.69 → 10.8 · 0 (113x) | transduce 294.9 · 0.67 → 1.8 · 0 (164x)
+    reduce + of sequence 790.6 → 11.3 (70x) | reduce max 1,010.6 → 10.0 (101x) | take-while 854.5 · 1.69 → 139.2 · 0.34 (6.1x). Full table: PERF-SCOREBOARD.md §6.
+  Not measured, said plainly: the 4-worker rows on the mesh; the relink bar on a dev image carrying these records (the landing makes that image).
+Evidence: receipts bench/perfc/runs-2026-11-30/{fuse-on-1,2,3,pp1-after-on-1,2,3,pp1-after-f6off-1,pp1-after-test,pp1-named-tests,apf-shipped}.txt
+Next: unit 2 step 1 — attribute the vector source's 1,159 ns / 1.69 allocs an element (the nth read against the generic add), one probe, no pair.
+Blocked: none
