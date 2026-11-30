@@ -373,7 +373,7 @@
         "//src/vs/main:vs.main.fs" "3ee8dd6c8ba91a7591cba859c44bf396031bcf19a9b010e0cfe9478a38345a11"
         "//src/vs/main:vs.main.java" "b802a77a1189be906618626e891bb7d4aca106b95e76eddb9fbf3de46a22a0d6"
         "//src/vs/main:vs.main.read" "6b1aa8d814542db0542aad112dd4804fbd503e2c817786054537373f2cae7849"
-        "//src/vs/main:vs.main.run" "4a4461af4733d2b0c41dfc10b003daac0d044fc5c28aab080f4718f4ad9600f6"
+        "//src/vs/main:vs.main.run" "22a422772b0b9f788b52ba0207ffbf74a1c6c7801f35bd9892b85645949bb091"
         "//src/vs/main:vs.main.seslink" "28ee0e36dd27829418888b38c7cb59a6e8f4b0593a7339c4ae380901a96918a7"
         "//src/vs/main:vs.main.test" "cf9abfaf4957748bba8fe05965ce4a4f234e3deb05829d42ce8bde41e38a5c99"
         "//src/vs/main:vs.sysprobe" "f7c04cfdbcbebd5fd26431a56be71815734edb5ea61504287919f3bf592971f0"

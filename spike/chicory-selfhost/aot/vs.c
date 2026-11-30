@@ -244,6 +244,174 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   return 1;
 }
 
+/* THE -e ENTRY (John 1:58 PM ET, 2026-11-30: "We're doing something wrong there. That should be ms. We're not caching our
+ * compilation correctly"): `vs -e '<form>' [-q] [-- args…]` whose entry stands is run here, before the front boots —
+ * the front (vs.main.run, eval-form-run) keeps the entry after a compile, in <cache home>/vs/run-e/<key>, the key the
+ * SHA-256 of `vs-e-v1\n<tree>\n<cwd>\n<form>`; it stands while its `env` (NAME=VALUE a line: every switch the compile
+ * reads) is this process's, every file of its `paths` has the stat signature (dev:ino:size:mtime-ns) of its `stats`,
+ * and its threads module is there. A hit runs the module on its `embedder` (`mesh <module> --workers N [-- args…]`, the
+ * working directory preopened, VS_MESH_PREOPEN) with stdout read and printed as the front's run_eval_file_bb prints it
+ * (trailing newlines dropped, a final `nil` line dropped); anything else — a miss, VS_WORKERS=1, a cache turned off, an
+ * option this does not know — is the front's, unchanged. Returns the run's exit code, or -1 (not run here).
+ * MEASURED before (2026-11-30 2:08 PM ET, 6aff6fd6b5, load 50-61 on 8 cores): a warm `vs -e '(+ 1 2 3)'` took 615-743 ms —
+ * the front's boot (~150 ms), its compose and compile key, the compile cache's copy and a run-mesh entry no run read. */
+static char *slurp(const char *p, size_t *len) {
+  FILE *f = fopen(p, "rb");
+  if (!f) return 0;
+  size_t cap = 4096, n = 0, k;
+  char *b = malloc(cap + 1);
+  while (b && (k = fread(b + n, 1, cap - n, f)) > 0) {
+    n += k;
+    if (n == cap) { char *nb = realloc(b, cap * 2 + 1); if (!nb) { free(b); b = 0; break; } b = nb; cap *= 2; }
+  }
+  fclose(f);
+  if (b) { b[n] = 0; if (len) *len = n; }
+  return b;
+}
+static int env_holds(const char *text) {   /* every NAME=VALUE line is this process's (unset: empty) */
+  for (const char *l = text; *l;) {
+    const char *e = strchr(l, '\n'), *eq = memchr(l, '=', e ? (size_t) (e - l) : strlen(l));
+    if (!e || !eq) return 0;
+    char name[256];
+    size_t nl = (size_t) (eq - l), vl = (size_t) (e - eq - 1);
+    if (nl == 0 || nl >= sizeof name) return 0;
+    memcpy(name, l, nl);
+    name[nl] = 0;
+    const char *v = getenv(name);
+    if (!v) v = "";
+    if (strlen(v) != vl || memcmp(v, eq + 1, vl)) return 0;
+    l = e + 1;
+  }
+  return 1;
+}
+static int stats_hold(const char *paths, const char *stats) {   /* the run cache's rule (vs.main.run run-stats-hit?) */
+  const char *p = paths, *s = stats;
+  int n = 0;
+  while (*p && *s) {
+    const char *pe = strchr(p, '\n'), *se = strchr(s, '\n');
+    if (!pe || !se) return 0;
+    char path[PATH_MAX], sig[128];
+    struct stat st;
+    if ((size_t) (pe - p) >= sizeof path) return 0;
+    memcpy(path, p, (size_t) (pe - p));
+    path[pe - p] = 0;
+    if (stat(path, &st) != 0) snprintf(sig, sizeof sig, "-");
+    else snprintf(sig, sizeof sig, "%llu:%llu:%lld:%lld", (unsigned long long) st.st_dev, (unsigned long long) st.st_ino,
+                  (long long) st.st_size, (long long) st.st_mtim.tv_sec * 1000000000LL + st.st_mtim.tv_nsec);
+    if (strlen(sig) != (size_t) (se - s) || memcmp(sig, s, (size_t) (se - s))) return 0;
+    p = pe + 1;
+    s = se + 1;
+    n++;
+  }
+  return n > 0 && !*p && !*s;
+}
+static int eval_fast(const char *front, int argc, char **argv) {
+  const char *w = getenv("VS_WORKERS"), *x;
+  if (argc < 3 || (strcmp(argv[1], "-e") && strcmp(argv[1], "--eval"))) return -1;
+  if (((x = getenv("VS_RUN_CACHE")) && !strcmp(x, "0")) || ((x = getenv("VS_COMPILE_CACHE")) && !strcmp(x, "0")) ||
+      ((x = getenv("VS_MESH_RUN_CACHE")) && !strcmp(x, "0")))
+    return -1;
+  int i = 3, dd = argc;
+  for (; i < argc; i++) {
+    if (!strcmp(argv[i], "--")) { dd = i; break; }
+    if (strcmp(argv[i], "-q") && strcmp(argv[i], "--quiet")) return -1;
+  }
+  long workers;
+  if (w && *w) {
+    char *end;
+    workers = strtol(w, &end, 10);
+    if (*end || workers < 1) return -1;
+  } else workers = sysconf(_SC_NPROCESSORS_ONLN);
+  if (workers <= 1) return -1;
+  char home[PATH_MAX], dir[PATH_MAX + 128], f[PATH_MAX + 192], hex[65];
+  const char *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
+  else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
+  sha256 s;
+  sha_init(&s);
+  sha_update(&s, "vs-e-v1\n", 8);
+  sha_update(&s, ROOT, strlen(ROOT));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, CWD, strlen(CWD));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, argv[2], strlen(argv[2]));
+  sha_hex(&s, hex);
+  snprintf(dir, sizeof dir, "%s/vs/run-e/%s", home, hex);
+  /* the front's environment, as front_argv gives it, before the entry's switches are read */
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  setenv("VS_FRONT", front, 1);
+  char *envt, *paths, *stats, *emb;
+  snprintf(f, sizeof f, "%s/env", dir);
+  if (!(envt = slurp(f, 0))) return -1;
+  snprintf(f, sizeof f, "%s/paths", dir);
+  paths = slurp(f, 0);
+  snprintf(f, sizeof f, "%s/stats", dir);
+  stats = slurp(f, 0);
+  snprintf(f, sizeof f, "%s/embedder", dir);
+  emb = slurp(f, 0);
+  char tw[PATH_MAX + 192], tcb[PATH_MAX + 224];
+  snprintf(tw, sizeof tw, "%s/prog.threads.wasm", dir);
+  snprintf(tcb, sizeof tcb, "%s.tcb.json", tw);
+  int ok = paths && stats && emb && *emb == '/' && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
+           exists(tcb) && access(emb, X_OK) == 0;
+  free(envt);
+  free(paths);
+  free(stats);
+  if (!ok) { free(emb); return -1; }
+  char wn[32];
+  snprintf(wn, sizeof wn, "%ld", workers);
+  char **av = calloc((size_t) argc + 8, sizeof *av);
+  int n = 0;
+  av[n++] = emb;
+  av[n++] = "mesh";
+  av[n++] = tw;
+  av[n++] = "--workers";
+  av[n++] = wn;
+  if (dd < argc && dd + 1 < argc) { av[n++] = "--"; for (i = dd + 1; i < argc; i++) av[n++] = argv[i]; }
+  av[n] = 0;
+  setenv("VS_MESH_PREOPEN", CWD, 1);
+  int pfd[2];
+  if (pipe(pfd)) return -1;
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
+  posix_spawn_file_actions_addclose(&fa, pfd[0]);
+  posix_spawn_file_actions_addclose(&fa, pfd[1]);
+  pid_t pid;
+  int r = posix_spawn(&pid, emb, &fa, 0, av, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  close(pfd[1]);
+  if (r != 0) die(74, emb, strerror(r));
+  size_t cap = 65536, len = 0;
+  char *out = malloc(cap);
+  ssize_t k;
+  for (;;) {
+    if (len == cap) { char *nb = realloc(out, cap * 2); if (!nb) die(71, "the run's output", "out of memory"); out = nb; cap *= 2; }
+    k = read(pfd[0], out + len, cap - len);
+    if (k < 0 && errno == EINTR) continue;
+    if (k <= 0) break;
+    len += (size_t) k;
+  }
+  close(pfd[0]);
+  int st;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  int rc = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+  while (len && out[len - 1] == '\n') len--;
+  if (rc == 0) {
+    if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
+      if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
+      fwrite(out, 1, len, stdout);
+      fputc('\n', stdout);
+    }
+  } else if (len) {
+    fwrite(out, 1, len, stdout);
+    fputc('\n', stdout);
+  }
+  fflush(stdout);
+  return rc;
+}
+
 int main(int argc, char **argv) {
   const char *root = getenv("VSROOT"), *front = getenv("VS_FRONT"), *aotdir = getenv("VS_AOT_DIR");
   char cache[PATH_MAX], dir[PATH_MAX + 16], cur[PATH_MAX + 32], man[PATH_MAX + 32], lock[PATH_MAX + 32],
@@ -315,6 +483,7 @@ int main(int argc, char **argv) {
     front = cur;
   }
   if (!exists(front)) die(74, "no front", front);
+  { int rc = eval_fast(front, argc, argv); if (rc >= 0) return rc; }   /* THE -e ENTRY: a standing one runs here */
   char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);
