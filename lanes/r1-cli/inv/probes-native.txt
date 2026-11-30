@@ -1,0 +1,9 @@
+$ vs --version   → rc=0 (647 ms)
+  out| vs 0.0.1
+$ vs run hello.vs a -x   → rc=0 (142662 ms)
+  out| hello (a -x)
+$ vs hello.vs b   → rc=0 (233 ms)
+  out| hello (b)
+$ vs run --workers 1 hello.vs   → rc=0 (10185 ms)
+  out| hello nil
+$ vs run exit3.vs   → rc=3 (142960 ms)

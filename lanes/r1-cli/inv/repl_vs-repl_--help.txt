@@ -1,0 +1,18 @@
+vs-repl — the VS REPL on a terminal: the engine (vs/repl/repl.vs) under wasmtime, kept alive across C-c.
+
+    vs-repl [--wasmtime PATH] [--env NAME=VALUE]... [--engine repl.wasm|repl.vs]
+    printf '(def x 1)\n(inc x)\n' | vs-repl        # a pipe: plain wasmtime, results on stdout
+
+On a terminal it keeps the terminal layer's host contract (raw input mode, the byte pump, resize and C-c in-band —
+vs/term/hosts/wasmtime/vs-term, loaded as a module) and adds the REPL's one host duty (vs/repl/REPL-DECISIONS.md
+ruling 2): it relays the engine's stdout, reading the engine's marks (vs/repl/engine.py), and
+
+  * C-c while the engine is BUSY (an evaluation is running) kills the engine and rebuilds the session: a fresh
+    engine replays the journal of completed inputs, output suppressed, and the host reports the inputs and the time;
+  * C-c while the engine is idle goes to the line editor (it clears the line), as vs-term delivers it;
+  * an engine that dies on its own (a wasm trap: nothing inside wasm can catch it) is rebuilt the same way;
+  * the engine exiting 0 (C-d, :quit) ends vs-repl.
+
+The engine is announced VS_TERM=raw-relay (the host relays stdout to the terminal), VS_REPL_HOST=1 (write the
+marks), VS_REPL_JOURNAL, VS_REPL_HISTORY (default ~/.vs_repl_history), PWD (deps.edn) and VS_REPL_PATH (extra
+source roots, ':'-separated). Python 3 standard library only; POSIX.
