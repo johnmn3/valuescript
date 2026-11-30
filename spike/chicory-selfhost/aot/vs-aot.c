@@ -39,6 +39,7 @@
  *                                          jar fetched once and checked against its pin), into <key>.tmp.<pid>, under
  *                                          the lock <key>.lock, published by one rename; a failure is kept at
  *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1
+ *                                          (a step the kernel killed is run again once; killed twice, no .failed)
  * Paths: the spike's aot directory is compiled in (-DVS_AOT_DIR, aot/build sets it; VS_AOT_DIR overrides), the
  * emitter's source beside it. cache: $VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else $HOME/.cache/vs/aot.
  * Env: CC (default cc), VS_AOT_JOBS, VS_AOT_ENDIVE_JAR (a local copy of the pinned jar), JAVA, JAVAC (default java,
@@ -252,6 +253,20 @@ static void logf_(const char *log, const char *fmt, const char *a, double ms) {
   fprintf(f, fmt, a, ms);
   fclose(f);
 }
+/* run, without the java options, once more when the kernel killed it (the OOM killer's SIGKILL under memory pressure);
+ * *killed is set when the last try died by a signal: no fault of the module, so its build is not kept as failed */
+static int run_kill_retry(char *const argv[], const char *log, int *killed) {
+  for (int t = 0;; t++) {
+    int st;
+    pid_t pid = spawn(argv, log, 1);
+    if (pid < 0) return 0;
+    while (waitpid(pid, &st, 0) < 0)
+      if (errno != EINTR) return 0;
+    if (!WIFSIGNALED(st)) return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+    if (t == 1) { *killed = 1; return 0; }
+    logf_(log, "vs-aot: %s was killed by a signal; running it again%.0f\n", argv[0], 0);
+  }
+}
 
 /* ---- the toolchain id: every input of a module's C except the module ---- */
 static void pin_of(char out[65]) { /* the jar's pin, from the spike's pins.sha256 */
@@ -397,7 +412,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   rm_rf(tmp);
   mkdirs(cdir);
   snprintf(log, sizeof log, "%s/build.log", cdir);
-  int ok = 1;
+  int ok = 1, killed = 0;
   if (!ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
   /* the emitter's classes, compiled once per source into the toolchain, published by rename */
   snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
@@ -420,7 +435,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       mkdirs(clstmp);
       char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
                       "-d", clstmp, modc, enc, 0};
-      if (!run(argv, log, 1)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
+      if (!run_kill_retry(argv, log, &killed)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
       else {
         if (!exists(cls)) rename(clstmp, cls);
         rm_rf(clstmp);
@@ -437,7 +452,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     t = now_ms();
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
                     out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
-    if (!run(argv, log, 1) || !exists(out)) { ok = 0; logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0); }
+    if (!run_kill_retry(argv, log, &killed) || !exists(out)) { ok = 0; logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0); }
     else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
   }
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
@@ -466,6 +481,12 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     unlock(lock);
     if (ok) { fprintf(stderr, "vs-aot: emitted the universal C in %.0f ms\n", now_ms() - t0); return; }
     die(72, "build: publish", keydir);
+  }
+  if (killed) { /* a kill twice, not the module: no .failed, so the next build tries again */
+    fprintf(stderr, "vs-aot: build killed by a signal twice after %.0f ms (memory?); not kept as failed\n", now_ms() - t0);
+    rm_rf(tmp);
+    unlock(lock);
+    exit(72);
   }
   rm_rf(failed);
   mkdirs(failed);
@@ -757,7 +778,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
         pid[k] = 0;
         running--;
         int killed = WIFSIGNALED(st);
-        if (!killed && !(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { int k2 = log_kills(log); killed = k2 > kills; kills = k2; }
+        if (!killed && !(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { killed = log_kills(log) > kills; kills += killed; } /* each kill line credits one failure */
         if (killed && !retried[k] && bad < 0) { retried[k] = 1; again++; jobs = jobs > 2 ? jobs / 2 : 1; }
         else if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
         else if (fin[k]) { /* publish into the object cache, then link from it */

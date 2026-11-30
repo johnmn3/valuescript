@@ -3,7 +3,8 @@
  * OOM killer under memory pressure sends SIGKILL to cc1), vs-aot compiles that file again alone, once, and then goes
  * on at half the parallelism. A kill is either cc's own death by a signal or, as gcc's driver reports a killed cc1,
  * exit 1 with "Killed signal terminated program" in the log. A cc that fails otherwise is not retried, and neither is
- * a second kill.
+ * a second kill. The emitter's steps (javac, ModC's java) go through run_kill_retry: a step killed once runs again;
+ * killed twice, it fails with killed set, and the build is not kept as <key>.failed.
  *
  *   cc -Wno-format-truncation -o <aot>/out/aot-retry-test <aot>/test/aot-retry.c && <aot>/out/aot-retry-test
  *
@@ -82,6 +83,11 @@ int main(int argc, char **argv) {
   const char *b = strrchr(argv[0], '/') ? strrchr(argv[0], '/') + 1 : argv[0];
   char self[PATH_MAX], cc[PATH_MAX * 2];
   if (!strcmp(b, "fake-cc")) return fake_cc(argc, argv);
+  if (!strcmp(b, "fake-step")) { /* argv[1]: a mark file; argv[2]: kill-once | kill-always | exit3 */
+    if (!strcmp(argv[2], "exit3")) return 3;
+    if (!strcmp(argv[2], "kill-always") || access(argv[1], F_OK) != 0) { put(argv[1], "1\n"); raise(SIGKILL); }
+    return 0;
+  }
   snprintf(T, sizeof T, "/tmp/aot-retry.XXXXXX");
   if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
   ssize_t k = readlink("/proc/self/exe", self, sizeof self - 1);
@@ -98,6 +104,21 @@ int main(int argc, char **argv) {
   { const char *f[] = {"kill1.c", "bad1.c", 0}; check(build("mixed", f, 0) == 73, "a kill and an error: exit 73"); }
   { const char *f[] = {"a.c", "kill1.c", 0}; check(build("always", f, 1) == 73, "a file killed twice: exit 73, no third try"); }
   { const char *f[] = {"a.c", "bad1.c", 0}; check(build("bad", f, 0) == 73, "a cc that exits 1: exit 73, not retried"); }
+  {
+    char step[PATH_MAX * 2], mark[PATH_MAX * 2], log[PATH_MAX * 2];
+    int killed;
+    snprintf(step, sizeof step, "%s/fake-step", T);
+    snprintf(log, sizeof log, "%s/step.log", T);
+    if (symlink(self, step) != 0) { perror("symlink"); return 2; }
+    snprintf(mark, sizeof mark, "%s/once.mark", T);
+    { char *a[] = {step, mark, "kill-once", 0}; killed = 0;
+      check(run_kill_retry(a, log, &killed) == 1 && !killed, "an emitter step killed once: run again, ok"); }
+    snprintf(mark, sizeof mark, "%s/always.mark", T);
+    { char *a[] = {step, mark, "kill-always", 0}; killed = 0;
+      check(run_kill_retry(a, log, &killed) == 0 && killed, "an emitter step killed twice: fails, killed (no .failed)"); }
+    { char *a[] = {step, mark, "exit3", 0}; killed = 0;
+      check(run_kill_retry(a, log, &killed) == 0 && !killed, "an emitter step that exits 3: fails, not killed (kept as .failed)"); }
+  }
   printf("%s: %d failed\n", FAILS ? "FAIL" : "PASS", FAILS);
   return FAILS ? 1 : 0;
 }
