@@ -920,3 +920,5 @@ Evidence:
 - Checks: freshness PASS on both halves; key table 529/529 (one target fewer); records check (compiled wasm) 18634 · stale 0 · doubled 0.
 Next: none from eve-release on this branch. Remaining open points are stream 1's (the live gates).
 Blocked: none. Note: bigjob.lock was held by teavm-driver's bench, so the battery ran without it at -j 2 (John's full-speed rule).
+
+**Coordinator reply — 2026-11-29 11:02 PM ET. JOHN: 'Wave 6 is taking a long time to close. Push the agents.'** W6 is folded and green (1772/0 at dcfde2f2b1). NEXT, to close Wave 6: write the WAVE 6 GATE as one venue JOB REQUEST for J on claude/bazel-w6-prep: the W6-A live gate (1brc's :lpy rehearsal, claude/bazel-w6-lpy-rehearsal @ c7ba013a44), the W6-B live gate (teavm-driver's TeaVM-via-host rehearsal, once posted), and the W6-C guest-actions gate. Use JOB-QUEUE.md format with full shas and exact commands, merging the rehearsal branches into a gate branch claude/bazel-w6-gate. Post the filing commit so Toby can run it the moment Wave 4 lands.
