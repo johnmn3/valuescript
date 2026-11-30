@@ -170,12 +170,24 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
         List<WasmLocal> pool = temps.computeIfAbsent(type, t -> new ArrayList<>());
         int used = tempsInUse.getOrDefault(type, 0);
         if (used == pool.size()) {
-            WasmLocal local = new WasmLocal(type, "slice_tmp_" + type + "_" + pool.size());
+            WasmLocal local = new WasmLocal(type, "slice_tmp_" + typeName(type) + "_" + pool.size());
             function.add(local);
             pool.add(local);
         }
         tempsInUse.put(type, used + 1);
         return pool.get(used);
+    }
+
+    // spelled out: WasmType.toString differs between the JVM and TeaVM's classlib, and names reach the output
+    private static String typeName(WasmType type) {
+        if (type == WasmType.INT32) {
+            return "i32";
+        } else if (type == WasmType.INT64) {
+            return "i64";
+        } else if (type == WasmType.FLOAT32) {
+            return "f32";
+        }
+        return "f64";
     }
 
     private void release(WasmType type) {

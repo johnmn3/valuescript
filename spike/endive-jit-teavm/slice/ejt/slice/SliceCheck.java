@@ -16,7 +16,11 @@ import java.util.List;
  * {@link MethodSlice#compile}, runs the emitted module in wasmtime ({@code --invoke}), and compares the value with
  * the same method run on this JVM. A Java ArithmeticException must be a wasm trap.
  *
- *   SliceCheck <guest-class-file> <guest-class-name> <work-dir> [wasmtime]
+ *   SliceCheck <guest-class-file> <guest-class-name> <work-dir> [wasmtime [slice-module]]
+ *
+ * With a slice module (MethodSlice built to wasm by TeaVM, a .wasm or its .cwasm image), every method is compiled a
+ * second time by that module inside wasmtime, under -W max-memory-size (-Dejt.maxMemory, default 128 MiB), and its
+ * output must be byte-identical to the JVM compile.
  */
 public final class SliceCheck {
     private SliceCheck() {
@@ -27,6 +31,9 @@ public final class SliceCheck {
         Class<?> guest = Class.forName(args[1]);
         File work = new File(args[2]);
         String wasmtime = args.length > 3 ? args[3] : "wasmtime";
+        String sliceModule = args.length > 4 ? args[4] : null;
+        long maxMemory = Long.getLong("ejt.maxMemory", 134217728L);
+        int identical = 0;
         long I = Integer.MIN_VALUE;
         long L = Long.MIN_VALUE;
         Object[][] cases = {
@@ -62,6 +69,18 @@ public final class SliceCheck {
             try (OutputStream os = new FileOutputStream(wasm)) {
                 os.write(result.wasm);
             }
+            if (sliceModule != null) {
+                File inWasm = new File(work, name + ".inwasm.wasm");
+                String r = runSlice(wasmtime, sliceModule, maxMemory, new File(args[0]), work, name, desc, inWasm);
+                boolean same = r == null && java.util.Arrays.equals(result.wasm, MethodSlice.readAll(inWasm));
+                if (same) {
+                    identical++;
+                } else {
+                    failed++;
+                }
+                System.out.println((same ? "same " : "DIFF ") + name + desc + " jvm=" + result.wasm.length + "B in-wasm="
+                        + (r != null ? r : inWasm.length() + "B"));
+            }
             for (int i = 2; i + arity <= c.length; i += arity) {
                 Object[] a = new Object[arity];
                 System.arraycopy(c, i, a, 0, arity);
@@ -83,6 +102,10 @@ public final class SliceCheck {
                 System.out.println((ok ? "ok   " : "FAIL ") + name + argsText(a) + " jvm=" + expected
                         + " wasm=" + actual);
             }
+        }
+        if (sliceModule != null) {
+            System.out.println("SliceCheck: " + identical + "/" + cases.length + " methods byte-identical, JVM slice vs "
+                    + sliceModule + " in wasmtime (max-memory-size " + maxMemory + ")");
         }
         System.out.println("SliceCheck: " + checked + " cases, " + failed + " failed");
         System.exit(failed == 0 ? 0 : 1);
@@ -128,5 +151,34 @@ public final class SliceCheck {
             return err.contains("wasm trap") ? "TRAP" : "ERROR(" + code + "): " + err.trim();
         }
         return out;
+    }
+
+    private static String runSlice(String wasmtime, String module, long maxMemory, File classFile, File work, String name,
+            String desc, File out) throws IOException, InterruptedException {
+        List<String> cmd = new ArrayList<>();
+        cmd.add(wasmtime);
+        cmd.add("run");
+        if (module.endsWith(".cwasm")) {
+            cmd.add("--allow-precompiled");
+        }
+        cmd.add("-W");
+        cmd.add("exceptions=y");
+        cmd.add("-W");
+        cmd.add("max-memory-size=" + maxMemory);
+        cmd.add("--dir");
+        cmd.add(classFile.getAbsoluteFile().getParent() + "::/cls");
+        cmd.add("--dir");
+        cmd.add(work.getAbsolutePath() + "::/out");
+        cmd.add(module);
+        cmd.add("/cls/" + classFile.getName());
+        cmd.add(name);
+        cmd.add(desc);
+        cmd.add("/out/" + out.getName());
+        Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+        String text;
+        try (InputStream in = p.getInputStream()) {
+            text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        return p.waitFor() == 0 ? null : "ERROR: " + text.trim();
     }
 }

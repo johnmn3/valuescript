@@ -96,8 +96,7 @@ public final class MethodSlice {
                 result = compile(classFile, name, desc);
             } catch (UnsupportedInSlice e) {
                 say("MethodSlice REFUSED: " + e.getMessage());
-                System.exit(2);
-                return;
+                throw e; // non-zero exit; TeaVM's C classlib has no System.exit
             }
             long ms = (System.nanoTime() - t0) / 1_000_000;
             try (OutputStream os = new FileOutputStream(out)) {
