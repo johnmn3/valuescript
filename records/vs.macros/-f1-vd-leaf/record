@@ -1,0 +1,34 @@
+vs-record 1
+name vs.macros/-f1-vd-leaf
+source src/vs/macros.vs
+span sha256:4396eda80980d61541b6acb9a20897dec01e3cb0ac52cd383050074ae14bdedf 583
+module fn fn.wasm sha256:17c7ffc25e7c3adfdbfccf6594f190becafe40f4ff94188284d03a8d98c1b579 4272 kind=1
+leaf fn 0 "vnd"
+leaf fn 1 "__f"
+leaf fn 2 "str"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "vsh"
+leaf fn 5 "if"
+leaf fn 6 ">="
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.macros/-fnth"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "vs.macros/-f1-plus"
+leaf fn 15 "vs.macros/-f1-vd-slot"
+leaf fn 16 "let"
+leaf fn 17 "i32"
+leaf fn 18 "mmap"
+leaf fn 19 "vs.form-runtime/makeVector"
+leaf fn 20 "vs.macros/-f1-vd-step"
+inline vs.macros/-f1-t
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-mm
+inline vs.macros/-sym
+inline vs.macros/-vec2
+layout value
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

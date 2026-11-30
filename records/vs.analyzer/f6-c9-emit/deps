@@ -16,6 +16,7 @@ vs.analyzer/accumulator-6
 vs.analyzer/f6-c9-ident
 vs.analyzer/f6-c9-locals-of
 vs.analyzer/f6-c9-rebuild
+vs.analyzer/f6-c9-redo-f1
 vs.analyzer/f6-c9-slice-form
 vs.analyzer/f6-c9-walked
 vs.analyzer/make-list

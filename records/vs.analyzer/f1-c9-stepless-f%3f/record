@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/f1-c9-stepless-f?
+source src/vs/analyzer.vs
+span sha256:c0943c4e989bbfc62b77b66e99da8303cb4651a455d983af021f7b226a839b10 315
+module fn fn.wasm sha256:8ea13fc661157b84c09f576713d28e3e31fb78dc9cc0d873a5518a81f314ccf0 1606 kind=1
+leaf fn 0 "vs.analyzer/c9-inner"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "clojure.core"
+leaf fn 4 "values-equal"
+leaf fn 5 "+"
+leaf fn 6 "*"
+leaf fn 7 "-"
+leaf fn 8 "max"
+leaf fn 9 "min"
+leaf fn 10 "bit-and"
+leaf fn 11 "bit-or"
+leaf fn 12 "bit-xor"
+layout value
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

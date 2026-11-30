@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-site0
 source src/vs/analyzer.vs
-span sha256:16d6cb0aa1644fa303ea0e79b9d25491c932f360a326418dc182fae8dbd8b1e8 4497
-module fn fn.wasm sha256:50626f8002bbeb4e356f177959537bbe01e2c48d6d314de3170a65949555ef51 10082 kind=1
+span sha256:d2acfff16fa5f8b6559143746317d0b777441d32bd84b642f94a3535aa0ca9e2 4897
+module fn fn.wasm sha256:001bab2d210c0c40267132405c3ed46af557698c4be5c7704b52382ee4f40b08 10341 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 ""
@@ -34,22 +34,23 @@ leaf fn 27 "vs.analyzer/f1-step-kind-x"
 leaf fn 28 "vs.analyzer/make-vector"
 leaf fn 29 "vs.analyzer/accumulator-4"
 leaf fn 30 "vs.analyzer/reader-accum-push"
-leaf fn 31 "take"
-leaf fn 32 "take-nth"
-leaf fn 33 "fn"
-leaf fn 34 "fn*"
-leaf fn 35 "vs.analyzer/f1-purity"
-leaf fn 36 "pure"
-leaf fn 37 "vs.analyzer/f1-arg-purity"
-leaf fn 38 "vs.analyzer/f1-nored-f"
-leaf fn 39 "vs.analyzer/accumulator-6"
-leaf fn 40 "purity"
-leaf fn 41 "comp"
-leaf fn 42 "vs.analyzer/f1-why-step-off!"
-leaf fn 43 "vs.analyzer/accumulator-2"
-leaf fn 44 "identity"
-leaf fn 45 "vs.analyzer/accumulator-1"
-leaf fn 46 "vs.analyzer/f1-why-off!"
+leaf fn 31 "vs.analyzer/f1-nored-f"
+leaf fn 32 "vs.analyzer/f1-c9-stepless-f?"
+leaf fn 33 "vs.analyzer/accumulator-6"
+leaf fn 34 "take"
+leaf fn 35 "take-nth"
+leaf fn 36 "fn"
+leaf fn 37 "fn*"
+leaf fn 38 "vs.analyzer/f1-purity"
+leaf fn 39 "pure"
+leaf fn 40 "vs.analyzer/f1-arg-purity"
+leaf fn 41 "purity"
+leaf fn 42 "comp"
+leaf fn 43 "vs.analyzer/f1-why-step-off!"
+leaf fn 44 "vs.analyzer/accumulator-2"
+leaf fn 45 "identity"
+leaf fn 46 "vs.analyzer/accumulator-1"
+leaf fn 47 "vs.analyzer/f1-why-off!"
 inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-rev
@@ -58,4 +59,4 @@ inline vs.analyzer/f1-why-off!
 inline vs.analyzer/f1-why-xs-off!
 inline vs.analyzer/f1-why?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
