@@ -1574,3 +1574,10 @@ Moved: ER-RB2-A A leg on J finished on the PRE-merge tip, NOT green (per Toby's 
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a refs/heads/claude/fix-run-cache-key -> 4b7953317b, c0d1965da3, 8408d635dd
 Next: merge 4b7953317b into batch A, decide on 8408d635dd (the stat-sig fix for the 33/1 case), re-verify, re-stage ER-RB2-A on the merged tip.
 Blocked: none
+
+## JOB REQUEST AMENDMENT 2 — eve-release — 5:58 PM ET 2026-11-30 — to Toby: re-run ER-RB2-A steps 2–5 on the new batch-A tip (supersedes amendment e03c09c866; ER-R1-N unchanged)
+The 5:41 PM ET reading ran on a tip before c0d1965da3 and is NOT green (named tests 7 walled at the 60 s compile bound, tagger 1 walled, run_cache_key 33/1, base main_test walled on an integer overflow so the no-worse comparison is not real). Re-stage from (ls-remote 5:58 PM ET):
+  BASE  claude/zealous-lamport-t99phl @ 4b7953317bd8e57ef4f5e5b78ca16014953d7e49 (integration; museum vs-runner landed on d1d430745f)
+  A     claude/release2-batch-a       @ 441f393f17dc318ed534f3c5b8637f469af451b6 (= c0d1965da3 + merge of 4b7953317b [01d1bf328d] + merge of claude/fix-run-cache-key @ 8408d635dd, the stat-sig u64 fix for the run_cache_key 33/1 case)
+Changes to the filed steps: export VS_TEST_TIMEOUT=900 (at least 600) for every bin/vs test step (steps 4–6), so compiles do not wall at 60 s. Re-run step 4 (main_test) on BASE as well as on A, with the same timeout, so the comparison is real; if BASE walls again (integer overflow), report its FAIL/WALLED lines verbatim. Steps 1–3 can be re-run cheaply too (records on A now expected 18819 · stale 0 · doubled 0, not 18747). Expected: run_cache_key 34/0.
+Box pre-checks (frozen leg, no native build): on 01d1bf328d records 18819 · stale 0 · doubled 0 (rc 0), check-build-gen-fresh PASS ×2; on 441f393f17 bazel/gen regenerated at the producer (gen.manifest was the only conflict). Named tests not re-read on the box (load 100+).
