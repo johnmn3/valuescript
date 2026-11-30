@@ -1234,3 +1234,11 @@ Evidence: git ls-remote origin → 71236066afd897319128053d45e6e10eb81f3387 rele
 Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
 Blocked: none
 
+## ds-lanes — 11:17 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (box walkthrough 1 receipt banked; ex/caps, ex/app-* and the Bazel receipt still open)
+Moved: none
+Evidence: git ls-remote origin → 71236066afd897319128053d45e6e10eb81f3387 release/r6-examples; 0345be93d31d078a13dae778c56b95bd60921b67 claude/zealous-lamport-t99phl; 4f254cccd087bf917f16251d46cb39fb50f4c9b2 claude/bazel-w4c-go-jank; 711234812ea1cb3259154e628149e78c8089cd1a claude/bazel-w2-session; 94aa6c80a6cd586e4fd53da510d8ae5354e3b115 main; a7efefc984e6500f8fa4dfac7291a07103199542 bazel-grok/ds-lanes (pre-append); 636580d68a6cdb7dfa373ad83b8d161c315cf705 toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → no; release/r6-examples in integration → no. Local: no-checkout. /proc/loadavg 16.21 15.39 17.02 20/1751 2243569 at 2026-11-30 11:17 ET; /dev/vdb        125G  102G   17G  86% /workspace. No Bazel on this box. No new Coordinator reply heading since the last known reply.
+Next: merge integration 0345be93d3 (Wave 7) into release/r6-examples, re-run check-build-gen-fresh, records and check-examples ex/hello ex/lib on the merged tree, then re-run the item-15 preview on that Wave 7 tip.
+Blocked: none
+
