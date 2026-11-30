@@ -58,6 +58,9 @@
   (let [cfg (w/wasm_config_new)
         pick (fn [k m] (when-let [v (get (compile-settings) k)]
                          (if (contains? m v) (get m v) (throw (ex-info (str "vs.wasmtime.compile: " k "=" v " (one of " (keys m) ")") {})))))]
+    ;; wasmtime panics (aborting this JVM) when Winch meets exceptions=y: refuse it here instead
+    (when (and (= "winch" (get (compile-settings) "strategy")) (not= "n" (get (compile-settings) "exceptions")))
+      (throw (ex-info "vs.wasmtime.compile: strategy=winch needs exceptions=n (Winch has no exception handling)" {})))
     (w/wasmtime_config_wasm_threads_set cfg true)
     (w/wasmtime_config_shared_memory_set cfg true)
     (w/wasmtime_config_wasm_exceptions_set cfg (not= "n" (get (compile-settings) "exceptions")))

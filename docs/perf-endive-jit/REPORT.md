@@ -314,3 +314,35 @@ while emit and compile run. Not isolated further.
 | C: clojure script, C1 only | 447 | 787 | 1276 | 3810 ms |
 
 The cache-miss wall drops by about 1 s (20%). Receipts: receipts/track-a/cold/miss-path-c1.txt.
+
+## FFM classes per start, wasmtime compile settings (2026-11-30 ~2:10 PM ET)
+
+Each C signature had its own FFM downcall handle, and invokeWithArguments built an adapter for each. Together they
+made the JVM generate ~200 classes per start (189 LambdaForms and 12 downcall stubs) that the AOT cache does not
+hold, even after training on a real run. Every binding now goes through one handle, (fn address, long x 10) -> long.
+That is sound on the SysV x86-64 ABI (and AAPCS64): the callee reads only the registers and stack slots it declares,
+and the caller pops the stack. Generated classes drop to 57 LambdaForms and 1 stub.
+
+| fib -O cache hit via the launch file, n=9 alternating, load ~18, medians | B 1f80babd3b | A 19d787eab4 |
+|---|---|---|
+| wall | 428 ms | 331 ms |
+| prepare (key, engine, deserialize) | 62 | 36 |
+| run (instantiate + fib) | 82 | 50 |
+
+Receipts: receipts/track-a/ffm-classes.txt.
+
+wasmtime compile on a miss (fib -O, --no-cache, n=9 alternating over five settings, load 15-26). The settings come
+from -Dvs.wasmtime.compile and join the cache key when set:
+
+| setting | compile | run | wall |
+|---|---|---|---|
+| default (Cranelift, opt speed, parallel) | 820 | 63 | 2645 |
+| opt=none | 700 | 97 | 2656 |
+| regalloc=single-pass | 660 | 160 | 3099 |
+| opt=none + single-pass | 586 | 181 | 2934 |
+| parallel=n | 965 | 133 | 3349 |
+
+Winch can't run these legs: wasmtime refuses it with exceptions on, and the emitted modules use exception handling.
+The pooling allocator refuses their shared memory. The defaults stay. The cheaper Cranelift settings save 120-230 ms
+of compile, but the code runs 1.5-3x slower, and a cached run runs that code every time. Receipts:
+receipts/track-a/cold/wasmtime-settings.txt.
