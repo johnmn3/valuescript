@@ -372,6 +372,7 @@
   {:label "//src/vs/main:vs.main.build", :ns vs.main.build, :srcs ["src/vs/main/build.vs"], :deps [], :requires [], :sisters [:cloudflare :eve-mmap :jvm :lpy :teavm-sister :vs], :features [], :unit :ns}
   {:label "//src/vs/main:vs.main.compose", :ns vs.main.compose, :srcs ["src/vs/main/compose.vs"], :deps [], :requires [], :sisters [:cloudflare :eve-mmap :jvm :lpy :teavm-sister :vs], :features [], :unit :ns}
   {:label "//src/vs/main:vs.main.fs", :ns vs.main.fs, :srcs ["src/vs/main/fs.vs"], :deps [], :requires [], :sisters [:cloudflare :eve-mmap :jvm :lpy :teavm-sister :vs], :features [], :unit :ns}
+  {:label "//src/vs/main:vs.main.help", :ns vs.main.help, :srcs ["src/vs/main/help.vs"], :deps [], :requires [], :sisters [:cloudflare :eve-mmap :jvm :lpy :teavm-sister :vs], :features [], :unit :ns}
   {:label "//src/vs/main:vs.main.java", :ns vs.main.java, :srcs ["src/vs/main/java.vs"], :deps [], :requires [], :sisters [:cloudflare :eve-mmap :jvm :lpy :teavm-sister :vs], :features [], :unit :ns}
   {:label "//src/vs/main:vs.main.read", :ns vs.main.read, :srcs ["src/vs/main/read.vs"], :deps [], :requires [], :sisters [:cloudflare :eve-mmap :jvm :lpy :teavm-sister :vs], :features [], :unit :ns}
   {:label "//src/vs/main:vs.main.run", :ns vs.main.run, :srcs ["src/vs/main/run.vs"], :deps [], :requires [], :sisters [:cloudflare :eve-mmap :jvm :lpy :teavm-sister :vs], :features [], :unit :ns}
