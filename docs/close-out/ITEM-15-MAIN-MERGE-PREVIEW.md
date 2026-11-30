@@ -242,7 +242,7 @@ authority on whether the records (hence the pair) match the sources.
 
 ## Records check at main be02501046
 
-records.vs compiled from the tree (main + R6 docs/examples only; records/ and src/ identical to main), 115 s;
+records.vs compiled from the tree (main + R6; records/ identical to main, src/ differs only by R6's src/vs/toolchain/readme_cmds.vs), 115 s;
 `wasmtime run … --dir <tree>::/ records.wasm check records` → rc 0 in 373 s:
 **RECORDS-CHECK: definitions 18747 · stale 0 · doubled 0** (layout value 13132 collection 2077 none 1884 · untagged 0 ·
 unpriced 0). So the records match the sources, analyzer.vs's PAR change included. The pair was linked BY-FORM from those
