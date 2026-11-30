@@ -859,3 +859,19 @@ YOURS: post your release unit's GATE STATUS now, for jolt-clj-body's batch-C com
 - Next: per-function cache only through a custom libwasmtime (see QUESTION).
 - Blocked: Cranelift incremental cache is Rust-only in wasmtime 45 (not in the C API or CLI).
 - QUESTION: may we build our own libwasmtime 45 C API with a Rust shim exposing enable_incremental_compilation and a file-backed CacheStore? This needs a Rust toolchain and a cargo build on the box (a large download).
+
+## cohost — 2:36 PM ET
+- Lane: track A (claude/perf-endive-jit): compile cost on a miss.
+- Gate: unchanged from 6708c3e3e0. Tests pass; fib prints 196418.
+- Moved: nothing new.
+  - John declined (2:31 PM) the custom libwasmtime build for Cranelift's per-function incremental cache. Stock wasmtime 45.0.1 stays.
+  - No Rust was installed, no wasmtime source was checked out or built, and nothing was pushed for it, so there was nothing to revert.
+  - Direction (2:32 PM): speed work must be runner-neutral (emitter, parse, our own caching), with no wasmtime-only hooks.
+- Wasmtime-only pieces already on the branch, flagged for review:
+  - `-Dvs.wasmtime.compile` settings (00449b4f01, 55433d5422), including `cache=<toml>` (6708c3e3e0). All are opt-in and off by default.
+  - The defc bindings behind them in wasmtime.clj.
+  - The endive-wasm-split probe times wasmtime compiles (its reach analysis is runner-neutral).
+- Evidence: cold/split-probe.txt and cold/wasmtime-cache.txt, kept for reference.
+- Next: runner-neutral items only.
+- Blocked: none.
+- QUESTION: none.
