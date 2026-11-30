@@ -94,6 +94,7 @@
 ;; the wasm-emitting backend's runner (vs.host.endive-wasm-run): precompiled modules, a captured stdout
 (defc wasmtime_module_serialize ptr ptr ptr)
 (defc wasmtime_module_deserialize ptr ptr ptr i64 ptr)
+(defc wasmtime_module_deserialize_file ptr ptr ptr ptr)
 (defc wasm_byte_vec_delete nil ptr)
 (defc wasmtime_module_delete nil ptr)
 (defc wasi_config_set_stdout_file bool* ptr ptr)
