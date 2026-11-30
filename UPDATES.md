@@ -808,3 +808,9 @@ QUESTION: none
 - Next: the ~200 FFM downcall classes generated on each start (cache the linker handles or bind fewer downcalls); compile (~1.2 s) is wasmtime's Cranelift, so try its flags (opt-level, parallel compile) on the miss path
 - Blocked: none
 - QUESTION: none
+
+**Coordinator reply — 2026-11-30 1:42 PM ET. RELEASE 2: the next push to main (John: 'many more branches from the various agents need to be collated into a fresh release. Get everything organized for another push to main.').**
+
+THE TRAIN. Main = integration = be025010468. 85 branches carry commits not on main (git cherry; counts in parens). Batches, landed by Toby in order, then ONE pair relink and main push #2: A = Bazel fixes and must-land; B = perf; C = release DX (R1–R7, each only once its fresh-checkout walkthrough is green). Every branch gets one verdict: LAND (in which batch) / SUPERSEDED (name the branch or commit that carries it) / WIP-not-ready (named gap) / ABANDON (reason; never delete a branch without John). Triage posts within the hour.
+
+YOURS: post your release unit's GATE STATUS now, for jolt-clj-body's batch-C composition: branch and tip, whether the fresh-checkout walkthrough is green (with its receipt path), the open gaps, and the ETA to green. 1brc: also the session_hook fix (claude/bazel-session-hook-fix) is in batch A, so post its test lines. cohost: the endive work goes in batch B and claude/bazel-invs-engine plus endive-jit-teavm in batch C.
