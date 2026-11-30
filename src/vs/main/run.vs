@@ -358,18 +358,23 @@
                     (run-cache-emit-unres! ctx n)
                     (run-module-exec ctx file module args capture))))))
           (finally (fs/rm-rf tmp))))))))
-(defn run-eval-file-bb
-  "run_eval_file_bb: `-e`'s run of an already-written file — run_program's eval with its output read as the bash's
-   $(…) reads it (trailing newlines dropped) and a final `nil` line dropped (bb-style); the run's exit code."
-  [ctx file args]
-  (let [r (run-program ctx file :eval args true)
-        out (loop [o (:out r)] (if (str/ends-with? o "\n") (recur (.slice o 0 (dec (.-length o)))) o))]
+(defn- eval-bb-out!
+  "`-e`'s printing of a captured run `r` ({:exit :out}) as the bash's $(…) reads it (trailing newlines dropped) and a
+   final `nil` line dropped (bb-style); the run's exit code. aot/vs.c's THE -e ENTRY prints a hit's run the same way."
+  [ctx r]
+  (let [out (loop [o (:out r)] (if (str/ends-with? o "\n") (recur (.slice o 0 (dec (.-length o)))) o))]
     (if (= 0 (:exit r))
       (cond (or (= out "nil") (= out "")) nil
             (str/ends-with? out "\nnil") (b/out! ctx (str (.slice out 0 (- (.-length out) 4)) "\n"))
             :else (b/out! ctx (str out "\n")))
       (when (not= out "") (b/out! ctx (str out "\n"))))
     (:exit r)))
+
+(defn run-eval-file-bb
+  "run_eval_file_bb: `-e`'s run of an already-written file — run_program's eval with its output read as the bash's
+   $(…) reads it (trailing newlines dropped) and a final `nil` line dropped (bb-style); the run's exit code."
+  [ctx file args]
+  (eval-bb-out! ctx (run-program ctx file :eval args true)))
 
 (defn- with-scratch
   "Runs (f dir) with a new scratch directory under TMPDIR (`prefix`), removed after."
@@ -694,6 +699,73 @@
         (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
         (trim-cache-dir! root)))))
 
+;; THE -e ENTRY (John 1:58 PM ET, 2026-11-30: "We're doing something wrong there. That should be ms. We're not caching our
+;; compilation correctly"): `vs -e '<form>'` is cached by what it compiles — the form, the tree, the working directory —
+;; in <cache>/vs/run-e/<key>, key the SHA-256 of `vs-e-v1\n<vsroot>\n<pwd>\n<form>`. The entry holds the threads module
+;; (prog.threads.wasm, its .tcb.json, its .names), `paths` and `stats` (the builder, the core and its index, the loader,
+;; this front, the form's library chain, scripts/eval-render.vs: each file's stat signature, the run cache's rule),
+;; `env` (every switch the compile reads, NAME=VALUE a line) and `embedder` (the native embedder it runs on). It stands
+;; while all of those do; aot/vs.c reads the same entry and runs a hit before this front boots. MEASURED before
+;; (2026-11-30 2:08 PM ET, 6aff6fd6b5, load 50-61 on 8 cores): every warm `vs -e '(+ 1 2 3)'` took 615-743 ms, its run
+;; cache never hit — run-mesh's key was the scratch copy's path (/tmp/vs-eval.<unique>/e.vs) and its switches named the
+;; scratch VS_SOURCE_DIR — so each run composed and keyed the compile (the compile cache hit), copied the 3 MB threads
+;; module out of it and wrote another run-mesh entry that no run would read.
+(def ^:private run-e-env-keys
+  (vec (distinct (concat b/guest-switches run-cache-env-keys
+                         ["VS_CLJ_ROOTS" "VS_GIT_ROOTS" "VS_CLJS_ROOTS" "VS_EVE_ROOT" "VS_EVE_STREAM_SESSION"
+                          "VS_CLI_COMPILE" "VS_CLI_HOST" "VS_AOT" "VS_LINK_MESH" "VS_COMPILE_VALIDATE"]))))
+
+(defn- run-e-env-text
+  "THE -e ENTRY's `env`: NAME=VALUE a line for every switch its compile reads (an unset one empty); nil when a value
+   holds a newline (that entry is not kept)."
+  [ctx]
+  (let [vs (map (fn [n] [n (or (env ctx n) "")]) run-e-env-keys)]
+    (when-not (some (fn [[_ v]] (str/includes? v "\n")) vs)
+      (str/join (map (fn [[n v]] (str n "=" v "\n")) vs)))))
+
+(defn- run-e-slot
+  "THE -e ENTRY's place for `form` under ctx: {:dir :env}, or nil when the run cache is off or the switches cannot be kept."
+  [ctx form]
+  (when (run-mesh-cache-on? ctx)
+    (when-let [et (run-e-env-text ctx)]
+      {:dir (str (b/cache-home ctx) "/vs/run-e/"
+                 (b/sha256-hex (str "vs-e-v1\n" (:vsroot ctx) "\n" (:pwd ctx) "\n" form)))
+       :env et})))
+
+(defn- run-e-hit [ctx slot]
+  (let [d (:dir slot) tw (str d "/prog.threads.wasm")]
+    (when (and (fs/file? tw)
+               (fs/file? (str tw ".tcb.json"))
+               (= (fs/read-text (str d "/embedder")) (native-embedder ctx))
+               (= (fs/read-text (str d "/env")) (:env slot))
+               (run-stats-hit? d))
+      {:tw tw :tn (str d "/prog.threads.names")})))
+
+(defn- run-e-put!
+  "THE -e ENTRY kept: the threads module `tw` (`tn` its names) of the scratch program `abs` — its paths the run cache's
+   for it with `abs` itself left out (the key names the form) and scripts/eval-render.vs put in (it wraps the form).
+   Not kept for a program THE SESSION compiles (its image is no file a stat can follow)."
+  [ctx slot abs tw tn]
+  (when (and slot (fs/file? tw) (fs/file? (str tw ".tcb.json")) (not (b/session-route? ctx abs)))
+    (let [root (str (b/cache-home ctx) "/vs/run-e")
+          dst (:dir slot)
+          tmp (str dst ".tmp." (fs/unique))
+          [ps ss] (run-paths-stats ctx abs)
+          er (str (:vsroot ctx) "/scripts/eval-render.vs")
+          kept (concat (remove (fn [[p _]] (= p abs)) (map vector ps ss)) [[er (or (fs/stat-sig er) "-")]])]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/copy-file tw (str tmp "/prog.threads.wasm"))
+                 (fs/copy-file (str tw ".tcb.json") (str tmp "/prog.threads.wasm.tcb.json"))
+                 (or (not (fs/file? tn)) (fs/copy-file tn (str tmp "/prog.threads.names")))
+                 (fs/write-file (str tmp "/paths") (str (str/join "\n" (map first kept)) "\n"))
+                 (fs/write-file (str tmp "/stats") (str (str/join "\n" (map second kept)) "\n"))
+                 (fs/write-file (str tmp "/embedder") (native-embedder ctx))
+                 (fs/write-file (str tmp "/env") (:env slot)))
+        (fs/rm-rf dst)
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
 (defn- mesh-exec
   "The threads module `tw` run by the native embedder on `workers` workers over one shared memory, the working directory
    preopened at / (the run contract every `vs` run keeps). With `capture` its stdout is read ({:exit :out}, `-e`'s
@@ -747,7 +819,8 @@
     (let [abs (fs/abs-file (:pwd ctx) file)
           base (fs/basename file)
           stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
-      (if-let [hit (run-mesh-hit ctx abs "1" "embed")]
+      ;; THE -e ENTRY (:run-e, eval-form-run): a scratch program has no standing run-mesh entry (its path is new each run)
+      (if-let [hit (when-not (:run-e ctx) (run-mesh-hit ctx abs "1" "embed"))]
         (mesh-exec ctx (:tw hit) (:tn hit) workers args capture)
         (with-scratch ctx "vs-run"
           (fn [t]
@@ -761,7 +834,7 @@
                 (do (b/err! ctx (:log c))
                     (no-mt "the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode"))
                 :else
-                (do (run-mesh-put! ctx abs "1" "embed" tw tn)
+                (do (if (:run-e ctx) (run-e-put! ctx (:run-e ctx) abs tw tn) (run-mesh-put! ctx abs "1" "embed" tw tn))
                     (mesh-exec ctx tw tn workers args capture))))))))))
 
 ;; ── vs edit / vs inspect / hosts (cli_edit, edit_program, edit_page, serve_program, inspect_program, cli_inspect) ────
@@ -1030,6 +1103,22 @@
   [ctx m]
   (if m (assoc-in ctx [:env "VS_MAX_THREADS"] m) ctx))
 
+(defn- eval-form-run
+  "cli_eval_form's run: `vs -e '<form>'` — THE -e ENTRY's threads module run when it stands (no compose, no compile
+   key, no copy), else the form written to a scratch e.vs and run as run_eval_file_bb runs it, the entry kept after its
+   compile (mesh-run). On a one-core run (`VS_MAX_THREADS=1`, or one CPU) the form runs as before, unkept here. The run's exit code."
+  [ctx p]
+  (let [tctx (b/table-ctx ctx)
+        _ (b/check-env* tctx)
+        workers (run-workers tctx)
+        slot (when (> workers 1) (run-e-slot tctx (:form p)))
+        hit (when slot (run-e-hit tctx slot))]
+    (if hit
+      (eval-bb-out! ctx (mesh-exec tctx (:tw hit) (:tn hit) workers (:args p) true))
+      (with-scratch ctx "vs-e"
+        (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
+          (run-eval-file-bb (cond-> ctx slot (assoc :run-e slot)) (str t "/e.vs") (:args p)))))))
+
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
    detranspile, dwarf, src; the exit code. A die anywhere below ends it with its message on stderr."
@@ -1045,9 +1134,7 @@
       :build (build-run ctx (:args p))
       :dist (dist-run ctx (:args p))
       :eval (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :eval (:args p) false))
-      :eval-form (with-scratch ctx "vs-e"
-                   (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
-                     (run-eval-file-bb ctx (str t "/e.vs") (:args p))))
+      :eval-form (eval-form-run ctx p)
       :count (count-forms ctx (:file p))
       :clj (clj-run ctx p)
       :detranspile (detranspile ctx p)

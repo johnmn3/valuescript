@@ -1,0 +1,12 @@
+100 ms out=6 :: /workspace/vs-e-cache/bin/vs -e (+ 1 2 3)
+touched eval-render.vs
+847 ms out=6 :: /workspace/vs-e-cache/bin/vs -e (+ 1 2 3)
+40 ms out=6 :: /workspace/vs-e-cache/bin/vs -e (+ 1 2 3)
+56091 ms out=6 :: env VS_SOURCEMAP=0 /workspace/vs-e-cache/bin/vs -e (+ 1 2 3)
+40 ms out=6 :: env VS_SOURCEMAP=0 /workspace/vs-e-cache/bin/vs -e (+ 1 2 3)
+775 ms out=6 :: /workspace/vs-e-cache/bin/vs -e (+ 1 2 3)
+cwd /workspace
+729 ms out=6 :: /workspace/vs-e-cache/bin/vs -e (+ 1 2 3)
+40 ms out=6 :: /workspace/vs-e-cache/bin/vs -e (+ 1 2 3)
+5743 ms out=6 :: env VS_WORKERS=1 /workspace/vs-e-cache/bin/vs -e (+ 1 2 3)
+run-mesh vs-eval entries before 25 after 25
