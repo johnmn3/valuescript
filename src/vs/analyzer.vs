@@ -12731,7 +12731,6 @@
             (agg-shift-root! form ns)
             (agg-census-root! form ns)
             (f6-fwd-note-form! form ns)
-            (zh-note-def! form ns)
             (ksr-note-def! form ns)
             (if @auto-walk-busy
               false

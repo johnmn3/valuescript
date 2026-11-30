@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-sp-emit!
 source src/vs/analyzer.vs
 span sha256:43e555b60bca62058cf15fc42312ce1c1d6b048c7aebeb9731661d82f465e037 253
-module fn fn.wasm sha256:652f63def3e8aff8569fde0ed5cdcb6e6a5ae17dfc433535f4b3f76ba0427336 1917 kind=1
+module fn fn.wasm sha256:d6322d9a4bb4f45cbfb0a84599dfd108c68c96c3c1d6dcc2f97b228884db0a8c 1941 kind=1
 leaf fn 0 "vs.analyzer/zh-top"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -22,4 +22,4 @@ leaf fn 15 "vs.analyzer/f1-note-def!"
 inline vs.analyzer/zh-helper-has?
 inline vs.analyzer/zh-push-helper!
 layout value
-minter b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f cutoff=66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

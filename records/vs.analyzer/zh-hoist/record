@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-hoist
 source src/vs/analyzer.vs
 span sha256:f33341463ddcfc6b08767aa280d2bcfb41eac23ecf3aaf612835a6d5ffc28b6d 1374
-module fn fn.wasm sha256:bc844e10b081787296241e78f6cfca4795a6d9ee55946663aa400c8d063af9b3 3875 kind=1
+module fn fn.wasm sha256:7cb3e330ff283df45568a1ecc5d99ca9b49504b8d974ada7e554c3e44a222b81 3899 kind=1
 leaf fn 0 "vs.analyzer/zh-top"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -36,4 +36,4 @@ leaf fn 29 "vs.analyzer/make-vector"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-push-helper!
 layout value
-minter d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488 cutoff=b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

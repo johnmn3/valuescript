@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -7 25 -7 47 vs.analyzer/zh-sp-comb-multi?
-b0+17 2 -16 22 -16 40
+b0+11 2 1 26 1 43
+b0+17 2 1 20 1 44 vs.analyzer/zh-l
 b0+25 0 0 0 0 0

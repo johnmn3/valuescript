@@ -2,13 +2,13 @@
 vs-pos 1 relative
 b0+11 2 2 12 2 26 vs.analyzer/zh-sp-u
 b0+21 2 2 3 15 110
-b0+23 2 -7 21 0 105 vs.analyzer/zh-sp-u
+b0+23 2 2 29 2 42 vs.analyzer/zh-sp-u
 b0+33 2 2 3 15 110
 b0+35 2 2 45 2 58 vs.analyzer/zh-sp-u
 b0+45 2 2 3 15 110
 b0+47 2 2 61 2 74 vs.analyzer/zh-sp-u
 b0+57 2 2 3 15 110
-b0+59 2 -38 7 -15 115 vs.analyzer/zh-sp-u
+b0+59 2 2 77 2 90 vs.analyzer/zh-sp-u
 b0+69 2 2 3 15 110
 b0+71 2 3 15 3 31 vs.analyzer/zh-sp-u
 b0+81 2 3 5 15 109 vs.analyzer/zh-sp-l4
@@ -33,7 +33,7 @@ b0+201 2 9 44 9 108
 b0+203 2 9 71 9 85 vs.analyzer/zh-sym
 b0+211 2 9 61 9 91 vs.analyzer/zh-sp-l3
 b0+233 2 9 44 9 108
-b0+235 2 -4 80 -4 130
+b0+235 2 9 94 9 107 vs.analyzer/zh-sp-seq
 b0+261 2 9 44 9 108
 b0+265 2 9 31 9 109
 b0+269 2 8 21 15 105 vs.analyzer/zh-sp-l3

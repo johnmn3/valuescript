@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-body-lit-wrap
 source src/vs/analyzer.vs
 span sha256:2ed7a7c45299d8e8787fdd968e89431f15301451de84f96e34a7997e9549632e 1011
-module fn fn.wasm sha256:aa3cbd073ee617e43d6e4f0d450a6b4325523815b86eb9089fba9ade97e81ffc 3004 kind=1
+module fn fn.wasm sha256:4bbdfe2ac181c38474682d80a7ad53a54299ddf85be48b48b9c5e975baff0165 3054 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.analyzer/accumulator-2"
 leaf fn 11 "vs.analyzer/make-list"
 inline vs.analyzer/zh-l
 layout value
-minter 4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

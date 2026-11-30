@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-walk
 source src/vs/analyzer.vs
 span sha256:4ad02d305ac019a810a297d967320f425dc50340f655da4e9c8d7e3f21f9de2d 977
-module fn fn.wasm sha256:fdc82fc29880c75a66ace2fea485398cf54d64598b318d0e1c6e3b9e15f8de18 5992 kind=1
+module fn fn.wasm sha256:90dc8854dc6fd2b36233feb75315a68d75fea4fe52c41ebe6dab950350159d8f 6066 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -32,4 +32,4 @@ inline vs.analyzer/f1-local?
 inline vs.analyzer/zh-site-or-spine
 inline vs.analyzer/zh-walk-kids
 layout value
-minter 4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

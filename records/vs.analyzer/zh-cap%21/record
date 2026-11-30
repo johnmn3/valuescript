@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-cap!
 source src/vs/analyzer.vs
 span sha256:6ca0ab561ef60ab9690dd8e53bc9e2c0bbf0ccd03066d7a92f4885647d54add4 898
-module fn fn.wasm sha256:2c0bc638e8e5e099497ca181f6404bba77bdaaa52734e0d1c531b8f549b6b290 2568 kind=1
+module fn fn.wasm sha256:a6b463398c0be6af0f52e5984e47faa6c698e8c820f5f4b0c660accf480495df 2616 kind=1
 leaf fn 0 "__zhcap"
 leaf fn 1 "str"
 leaf fn 2 "zhcap_c_"
@@ -33,4 +33,4 @@ inline vs.analyzer/zh-l
 inline vs.analyzer/zh-push-helper!
 inline vs.analyzer/zh-sym
 layout value
-minter d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488 cutoff=b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
