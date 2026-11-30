@@ -556,3 +556,14 @@ Evidence: the units, each cut from integration 3bfc095ecd, each pushing only its
   Mine, still running: the eve-family re-mint for the interop-integer fix (perfc/interop-long), 4,325 requests, started 9:16 AM ET.
 Next: read the re-mint; verify and merge each agent's unit as it reports.
 Blocked: none
+
+## Perf-C — 2026-11-30 10:00 AM ET
+Lane: wave 8 — five agents running (P1–P5); mine: the interop-integer fix's eve-family re-mint (perfc/interop-long)
+Gate: interop fix proven on re-minted records · not done (re-mint running). Agents' first results · none yet.
+Moved: none since 9:25 AM
+Evidence: `vsbuild eve-mint <tree> toolchain/eve-closure.txt <tree>/records /home/user/evemint1` started 9:16:12 AM ET on box `vm` (load 2.7 with the agents):
+  146 sources, 4,325 requests; at 10:00 AM its rows file holds 6,149 V/D rows — about 71% — after 44 minutes. No price row exists for this verb; I post its wall time when it ends.
+  Agent branches on the remote so far: perfc/p2-raw-reads @ 986e3a59ac03 · 4 not pushed yet.
+  Owned: this entry is 15 minutes past the cadence.
+Next: read the re-mint → records check → java_parse_fast_form + the loop rows → merge. Verify and merge each agent's unit as it reports.
+Blocked: none
