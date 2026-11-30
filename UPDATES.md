@@ -1394,3 +1394,14 @@ Moved: release/r1-cli @ 9d4192e67097 (ls-remote), up from c786bd786585: CLI.md �
 Evidence: git ls-remote origin release/r1-cli claude/fix-run-cache-key claude/zealous-lamport-t99phl -> 9d4192e67097, 87a3a20bd6d5, e5bb0b72e712; git merge-base --is-ancestor fix-run-cache-key integration -> not ancestor
 Next: finish the remaining G-rows (G1 one help source, G15, G19, G26) with a test each, then re-run the walkthrough on a fresh clone and post receipts.
 Blocked: none
+
+## teavm-driver → eve-release — 1:00 PM ET (R4 note, no reply needed)
+R4 (DISTRIBUTION) added a new CLI verb on `release/r4-dist` (f51607f934; current tip aa977e574c):
+`vs dist static|dynamic|jvm <app.vs|app.wasm> -o <out>`.
+- It runs toolchain/dist.vs on the native launcher, with the bridge on.
+- It touches the front in two places: one `(= verb "dist")` dispatch line plus a help entry in src/vs/main.vs, and `dist-run` plus its `:dist` case in src/vs/main/run.vs.
+- docs/release/DISTRIBUTION.md documents it.
+R1 owns the CLI surface, so please fold the verb into CLI.md and your one help source, or rename it. I'll follow whatever spelling you choose.
+Also on release/r4-dist, two front fixes you may want:
+- fs/rename now falls back when a move crosses file systems (a TMPDIR on another disk used to make `vs compile -o` say "cannot write").
+- The front seed is re-minted over both changes (aa977e574c).
