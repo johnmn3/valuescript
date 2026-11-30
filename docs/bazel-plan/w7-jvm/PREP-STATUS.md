@@ -40,11 +40,15 @@ Plan: docs/bazel-plan/IMPL-PLAN.md on toby/bazel-plan @ bd9325cd0a — §5 Wave 
 
 ## Findings
 
-- endive's JIT output is **not byte-deterministic**: three fresh compiles of the same module, same §3.7 key
-  `7b68c412…`, gave artifact digests `1d6d4444…`, `684bcf4f…`, `02ea4c1c…` (18,553 B each). Class bytes are
-  identical (same CRC-32); the zip entry mtimes and the `java.util.Properties` date line in
-  `wasm-module.properties` differ. Per plan §7 the JIT cache is **tier-2 only**. Full write-up: REPORT.md §2;
-  evidence `test-fixtures/build/jit/determinism/`.
+- endive's raw JIT output is **not byte-deterministic**. Three fresh compiles under the same §3.7 key `7b68c412…`
+  gave `1d6d4444…`, `684bcf4f…` and `02ea4c1c…`. The class bytes are identical; the only differences are timestamps
+  (the `java.util.Properties` date line in `wasm-module.properties` and the zip entry mtimes). REPORT.md §2;
+  evidence in `test-fixtures/build/jit/determinism/`.
+- **Fixed at the producer (our host)** on 2026-11-29, per the Coordinator's 10:00 PM ET reply.
+  `vs.host.endive-jit/normalize-artifact` canonicalizes the container before it is stored; endive is unchanged.
+  Build-twice in different dirs (and under TZ=Asia/Tokyo) gives `1be9ca46ee26878464380d3481d1de5722cc1d4aa9f8baab7a090edb52d28cf5`
+  every time, and a hit from it gives identical stdout. The JIT cache now meets the §7 tier-3 determinism admission.
+  REPORT.md §6; evidence in `test-fixtures/build/jit/determinism-fixed/`; live test `build-twice-digests-equal`.
 - The miniature `:vs` leg has imports and no exports or function bodies, so the "output" is the instantiation
   transcript (imports bound under the grant, machine class); a leg with an exported entry point would be called.
 - Bench (REPORT.md §3, real VS leg `fib 27`): reach — both endive modes exit 0 with `196418` in all reps;
@@ -52,4 +56,4 @@ Plan: docs/bazel-plan/IMPL-PLAN.md on toby/bazel-plan @ bd9325cd0a — §5 Wave 
 
 ## Not done here (W7-B remainder)
 
-- "Jar runs on a never-built machine from cache + JIT only" — filed as venue job W7B-1 (bilbo), see JOB-W7B-1.md.
+- "Jar runs on a never-built machine from cache + JIT only" — clean-sandbox reproduction on the same host passed 2026-11-29 21:59 ET (hit `7b68c412…`, stdout identical to `endive-gate/out1.txt`; REPORT.md §5, `test-fixtures/build/jit/sandbox-repro/`). It does not replace a separate-machine receipt: venue job W7B-1 (bilbo, JOB-W7B-1.md) stays filed as the receipt request.
