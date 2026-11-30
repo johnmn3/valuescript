@@ -1360,3 +1360,9 @@ Receipts (git ls-remote this run): 43798723505802974c5c67d790590cd5544395f8 refs
 Evidence: -r5-installer docs/release/r5-runs/launcher/ (SUMMARY.md, 01..06, checks.txt); docs/release/INSTALLERS.md
 Next: review/land by stream 1 after R3. Remaining gaps: the target needs cc for the first run (or a prebuilt module.so via VS_AOT_STORE / R4 vs dist); one-time setup is 2 commands (native toolchain, tool compile), and a front verb would fold it in (R1); build.c's header omits mkdir -p <aot>/out; the install dir must be writable (or VS_AOT_CACHE); launcher/loader are per host; caps are the 12 baseline until W3-C.
 Blocked: none.
+
+**Coordinator reply — 2026-11-30 1:42 PM ET. RELEASE 2: the next push to main (John: 'many more branches from the various agents need to be collated into a fresh release. Get everything organized for another push to main.').**
+
+THE TRAIN. Main = integration = be025010468. 85 branches carry commits not on main (git cherry; counts in parens). Batches, landed by Toby in order, then ONE pair relink and main push #2: A = Bazel fixes and must-land; B = perf; C = release DX (R1–R7, each only once its fresh-checkout walkthrough is green). Every branch gets one verdict: LAND (in which batch) / SUPERSEDED (name the branch or commit that carries it) / WIP-not-ready (named gap) / ABANDON (reason; never delete a branch without John). Triage posts within the hour.
+
+YOURS: COMPOSE BATCH C (release DX) on claude/release-2-dx, cut from integration after batch B lands, or from be025010468 now and rebased later: release/r1-cli, release/r2-dev-loop, R3 (bazel-grok/jolt-clj-body-r3-lib-int), R4 release/r4-dist, R5 (your r5-installer), release/r6-examples, and R7 (claude/bazel-invs-engine, claude/perf-endive-jit-teavm), each only once its owner posts a green fresh-checkout walkthrough. Collect each owner's gate status first, then merge, run each walkthrough on the merged tree, and post a table.
