@@ -4898,6 +4898,94 @@
           hn (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) "") "")]
       (if (or (= hn "defn") (= hn "defn-") (= hn "def")) (reader-symbol-name (form-nth form 1)) nil))
     nil))
+;; THE LIGHT STEP (perf-C 2026-11-30): what PAR's "heavy" means. par-heavy? called a site heavy — split from 2 elements,
+;; one element a slice — when any step named a fn outside clojure.*, never judging what the fn costs: (fn [x] (+ x 3))
+;; was heavy. MEASURED (integration e5bb0b72e712's records, pair abf1374695369712, wasmtime 45.0.1, 4 cores at load 5-7,
+;; bench/perfc/dispatch_rows.vs; ns a call of (reduce + 0 (map f v)), f = (+ x 3), four workers / one): n = 2 461,354 /
+;; 6,827 (68x); 8 142x; 64 77x; 256 15x; 1,000 4.2x — about 225 us a dispatched slice against a step of nanoseconds. The
+;; museum's spectral_norm is the same shape (its step calls a one-line fn): 9.90 s against 0.36 s.
+;; A fn is LIGHT when its body is straight-line scalar code: literals, name reads, if / do / when / cond / and / or /
+;; let, calls of the clojure.core scalar ops of par-light-core?, and calls of fns already noted light — no loop, no
+;; recur, no fn literal, no collection literal, no other call. A light fn costs what a core op costs, so a site whose
+;; only user fns are light is no longer heavy. Everything else stays heavy as before: a step that may loop (1BRC's few
+;; large elements) still splits from 2. Light changes WHEN a site splits, never what it answers.
+;; Noted with the defn's purity verdict (f1-note-def!), in f1-verdicts' idiom: the newest note wins; a name noted again
+;; with another verdict is a redefinition and is heavy from then on. A self-call reads no note yet, so a recursive fn
+;; is heavy.
+(def par-lights (atom nil))
+(defn par-light-find [q]   ;; the newest note for q: "light" | "heavy", nil when none
+  (let [cur (deref par-lights)]
+    (if (nil? cur)
+      nil
+      (loop [i (- (form-count cur) 1)]
+        (if (< i 0)
+          nil
+          (let [e (form-nth cur i)] (if (= (form-nth e 0) q) (form-nth e 1) (recur (- i 1)))))))))
+(defn par-light-q? [q] (= (par-light-find q) "light"))
+(defn par-light! [ns nm v]
+  (let [q (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+        old (par-light-find q)]
+    (if (if (nil? old) false (or (= old v) (= old "heavy")))
+      nil
+      (let [cur (deref par-lights)
+            a (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur)))]
+        (reset! par-lights (make-list (reader-accum-push a (make-vector (accumulator-2 q (if (nil? old) v "heavy"))))))
+        nil))))
+(defn par-light-core? [nm]
+  (or (= nm "+") (= nm "-") (= nm "*") (= nm "/") (= nm "quot") (= nm "rem") (= nm "mod") (= nm "inc") (= nm "dec")
+      (= nm "<") (= nm ">") (= nm "<=") (= nm ">=") (= nm "=") (= nm "==") (= nm "not=") (= nm "zero?") (= nm "pos?")
+      (= nm "neg?") (= nm "even?") (= nm "odd?") (= nm "min") (= nm "max") (= nm "abs") (= nm "not") (= nm "nil?")
+      (= nm "some?") (= nm "true?") (= nm "false?") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor") (= nm "bit-not")
+      (= nm "bit-shift-left") (= nm "bit-shift-right") (= nm "unsigned-bit-shift-right") (= nm "double") (= nm "long")
+      (= nm "int") (= nm "identity") (= nm "nth") (= nm "get") (= nm "count") (= nm "first") (= nm "second")))
+(defn par-light-struct? [nm]
+  (or (= nm "if") (= nm "do") (= nm "when") (= nm "when-not") (= nm "if-not") (= nm "cond") (= nm "and") (= nm "or")))
+(declare par-light-form?)
+(defn par-light-kids? [f from locals ns]
+  (let [n (form-count f)]
+    (loop [i from] (if (< i n) (if (par-light-form? (form-nth f i) locals ns) (recur (+ i 1)) false) true))))
+(defn par-light-let? [f locals ns]
+  (let [b (if (> (form-count f) 1) (form-nth f 1) nil)]
+    (if (if (nil? b) false (form-vector? b))
+      (let [nb (form-count b)]
+        (loop [i 0 l locals]
+          (if (< (+ i 1) nb)
+            (if (par-light-form? (form-nth b (+ i 1)) l ns)
+              (recur (+ i 2) (vs.macros/add-binding-locals (form-nth b i) l))
+              false)
+            (par-light-kids? f 2 l ns))))
+      false)))
+(defn par-light-form? [x locals ns]
+  (cond
+    (reader-symbol? x) true
+    (or (form-vector? x) (form-map? x) (form-set? x)) false
+    (form-list? x)
+      (if (= (form-count x) 0)
+        true
+        (let [h (form-nth x 0)]
+          (if (reader-symbol? h)
+            (let [nm (reader-symbol-name h)]
+              (cond
+                (if (nil? (reader-symbol-ns h)) (f1-local? locals nm) false) false
+                (if (or (= nm "let") (= nm "let*")) (f1-core-head? h nm locals ns) false) (par-light-let? x locals ns)
+                (if (par-light-struct? nm) (f1-core-head? h nm locals ns) false) (par-light-kids? x 1 locals ns)
+                (if (par-light-core? nm) (f1-core-head? h nm locals ns) false) (par-light-kids? x 1 locals ns)
+                :else (if (par-light-q? (f1-qname h ns)) (par-light-kids? x 1 locals ns) false)))
+            false)))
+    :else true))
+;; a defn's arities: (defn name doc? attr? [params] body…) | (defn name doc? attr? ([params] body…) …) — light when
+;; every arity's body is; no arity read is not light
+(defn par-fn-light? [f from locals ns]
+  (let [n (form-count f)]
+    (loop [i from seen false]
+      (if (< i n)
+        (let [x (form-nth f i)]
+          (cond
+            (form-vector? x) (par-light-kids? f (+ i 1) (vs.macros/add-binding-locals x locals) ns)
+            (if (form-list? x) (if (> (form-count x) 0) (form-vector? (form-nth x 0)) false) false)
+              (if (par-light-kids? x 1 (vs.macros/add-binding-locals (form-nth x 0) locals) ns) (recur (+ i 1) true) false)
+            :else (recur (+ i 1) seen)))
+        seen))))
 ;; note a root-scope (defn name …) / (def name (fn …)) of a program namespace: its verdict, for the gate's var lookups.
 ;; A self-call reads no verdict yet, so a recursive fn is unknown (conservative). A name carrying :dynamic or :redef
 ;; (on the name, or in a defn's attr map) is unknown; a name noted again with another verdict is unknown (f1-verdict!).
@@ -4924,7 +5012,8 @@
                                  (if (or (= hn "defn") (= hn "defn-")) (f1-meta-rebind? attr) false))]
                   (cond
                     (or (= hn "defn") (= hn "defn-"))
-                      (f1-verdict! ns nm (if rebind "unknown" (f1-fn-purity form 2 (f1-locals0) ns)))
+                      (do (par-light! ns nm (if rebind "heavy" (if (par-fn-light? form 2 (f1-locals0) ns) "light" "heavy")))
+                          (f1-verdict! ns nm (if rebind "unknown" (f1-fn-purity form 2 (f1-locals0) ns))))
                     (= hn "def")
                       (let [init (form-nth form (- n 1))]
                         (f1-verdict! ns nm
@@ -6001,7 +6090,7 @@
     (reader-symbol? x)
       (if (f1-local? locals (reader-symbol-name x))
         false
-        (let [q (f1-qname x ns)] (if (nil? q) false (not (starts-with q "clojure.")))))
+        (let [q (f1-qname x ns)] (if (nil? q) false (if (starts-with q "clojure.") false (not (par-light-q? q))))))
     (or (form-list? x) (form-vector? x))
       (loop [i 0]
         (if (< i (form-count x)) (if (par-heavy? (form-nth x i) locals ns) true (recur (+ i 1))) false))
