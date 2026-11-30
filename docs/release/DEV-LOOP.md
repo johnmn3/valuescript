@@ -2,7 +2,7 @@
 
 Branch `release/r2-dev-loop`, cut from integration `claude/zealous-lamport-t99phl` @ 3bfc095ecd. Every command below was
 run on the box (`grok-bot-vm-524857728`, 8 CPUs, 16 GB RAM) on 2026-11-30, between 9:38 and 9:58 AM ET, from a clean
-checkout of this branch. The output shown is what the commands printed. `$VS` is the checkout (here
+checkout of this branch. The output shown is what the commands printed. `$VS_CHECKOUT` is the checkout (here
 `/workspace/1brc-z/w-r2`). Load average was 16–35 the whole time, because other lanes were working on the box.
 
 Status, updated 10:47 AM ET, branch tip after the fixes below: steps 1–5 are verified. Two gaps found while verifying
@@ -16,13 +16,13 @@ dynamic-linking measurement (`toolchain/link-latency.vs`) went to Perf-C (Coordi
 `bin/vs` runs the `VS_ENGINE=wasmtime` fallback leg (step 2's extra step):
 
 ```sh
-$ export VS=$PWD                      # the checkout
+$ export VS_CHECKOUT=$PWD             # the checkout (not `VS`: repl/vs-repl and vs-nrepl read $VS as the vs command)
 $ mkdir -p spike/chicory-selfhost/aot/out
 $ cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
 ```
 
 Walked on a clean checkout of 02e91f6689 (11:39–11:41 AM ET, load 8–9), with `hello/` from step 1:
-- No launcher built: `$VS/bin/vs run src/hello/main.vs dev` gave rc 75. That is the wasmtime leg, without `VS_LIB_ROOTS`.
+- No launcher built: `$VS_CHECKOUT/bin/vs run src/hello/main.vs dev` gave rc 75. That is the wasmtime leg, without `VS_LIB_ROOTS`.
 - Launcher build: 13.9 s.
 - First native run: `vs: the front's sources changed; rebuilding it with …/src/vs/main/front.wasm`, then `hello, dev`, rc 0,
   in 1m28s, which includes building this checkout's front from the seed.
@@ -56,9 +56,9 @@ prints `hello, world` and `*command-line-args*` answers `nil`. session_test: 182
 
 ```
 $ cd hello
-$ $VS/bin/vs run src/hello/main.vs dev       # 3bfc095ecd needed VS_LIB_ROOTS=src (gap 1, fixed)
+$ $VS_CHECKOUT/bin/vs run src/hello/main.vs dev       # 3bfc095ecd needed VS_LIB_ROOTS=src (gap 1, fixed)
 hello, dev                         # first run: compile + link, 99 s at load 27 (31 s at load 25 for 2 namespaces)
-$ $VS/bin/vs run src/hello/main.vs dev       # 3bfc095ecd needed VS_LIB_ROOTS=src (gap 1, fixed)
+$ $VS_CHECKOUT/bin/vs run src/hello/main.vs dev       # 3bfc095ecd needed VS_LIB_ROOTS=src (gap 1, fixed)
 hello, dev                         # unchanged sources: served from cache, 0.4 s
 ```
 
@@ -76,7 +76,7 @@ answer, exit 0.
   frozen). It does not read `deps.edn`, so name the project's paths yourself, colon-separated:
 
   ```sh
-  VS_ENGINE=wasmtime VS_LIB_ROOTS=src $VS/bin/vs run src/hello/main.vs dev
+  VS_ENGINE=wasmtime VS_LIB_ROOTS=src $VS_CHECKOUT/bin/vs run src/hello/main.vs dev
   ```
 
   Without it, the check's `wasmtime` leg reads `FAIL wasmtime · exit 75 · … Could not locate proj/core.vs`. The release
@@ -102,7 +102,7 @@ answer, exit 0.
 
 ```
 $ cd hello
-$ printf "(require 'hello.app)\n(hello.app/-main \"repl\")\n" | $VS/repl/vs-repl
+$ printf "(require 'hello.app)\n(hello.app/-main \"repl\")\n" | $VS_CHECKOUT/repl/vs-repl
 nil
 hello, repl
 nil
@@ -110,7 +110,7 @@ nil
 
 The project root is the classpath root (`deps.edn` `:paths`). The first run compiles the engine into `~/.cache/vs-term`
 (121 s at load ~20 here; repl/README.md quotes ~8 s on an idle machine). After that, the pipe above took 0.59 s end to end.
-In a terminal, run `$VS/repl/vs-repl` with no input to get the prompt.
+In a terminal, run `$VS_CHECKOUT/repl/vs-repl` with no input to get the prompt.
 
 ## 4. The IDE: nREPL with reload on save
 
@@ -118,14 +118,14 @@ Start the server in the project root, watching the sources:
 
 ```
 $ cd hello
-$ $VS/repl/vs-nrepl --watch src
+$ $VS_CHECKOUT/repl/vs-nrepl --watch src
 nREPL server started on port 7991 on host 127.0.0.1 - nrepl://127.0.0.1:7991
 [watch] watching /…/hello/src
 ```
 
 The first start compiles `repl/nrepl.vs` (about 4.5 min at load ~16–19; cached after that). The server writes
 `.nrepl-port`. Editor setup for VS Code + Calva (`.vscode/settings.json`, the jack-in command line pointing at
-`$VS/repl/vs-nrepl`) is in [`repl/CALVA.md`](../../repl/CALVA.md). VS Code itself does not run on the box, so the
+`$VS_CHECKOUT/repl/vs-nrepl`) is in [`repl/CALVA.md`](../../repl/CALVA.md). VS Code itself does not run on the box, so the
 client here was raw bencode over TCP, carrying the same `eval` op Calva sends:
 
 ```
