@@ -1,30 +1,31 @@
-# READY — NOT FILED; awaiting John's approval. Not in any J queue or JOB-QUEUE.md; Toby has not been asked to run it.
-# Copied 6:22 AM ET from bazel-grok/jolt-clj-body-w7-preview docs/w7-landing-preview/job-requests/JOB-DRAFT-W7-PREVIEW-BATTERY.md; pinned to that preview's code tip 875073c168 (the tree runs from that branch, not this one).
-# JOB REQUEST (ready, not filed) — the full gate battery on the WAVE 7 LANDING PREVIEW (Wave 6 HELD by Toby 4:15 AM ET; W7G-1 HELD)
-# Lane: jolt-clj-body (W4-D). W7 landing preview per John 4:23 AM ET (Wave 6 HELD by Toby 4:15 AM ET on W6-A (2); W7G-1 HELD).
-#   (mailbox bazel-grok/jolt-clj-body 8006bbeb64: "file the full battery as a JOB"). The coordinator's word is not
-#   John's approval; this stays unfiled until John says to file it.
-# Job id (proposed): W7-PREVIEW-BATTERY-1
-# Venue: J, or bilbo/frodo if Toby routes it there (longest job of the lane). Not hatch, not a seat's box. No Bazel.
+# FILED 2026-11-30 7:54 AM ET — John approved 7:42 AM ET ("Yes, file both Wave 7 jobs now"). To Toby, per toby/bazel-plan docs/bazel-plan/JOB-QUEUE.md @ bd9325cd0a (same route as W4-D-STANDING-GATES-2026-11-29).
+# JOB REQUEST W7-PREVIEW-BATTERY-1 — the full gate battery on the WAVE 7 LANDING PREVIEW (r2). Run serially after W7G-1-REFILE (one heavy leg per lane).
+# RE-PINNED at filing: claude/bazel-w6-gate moved b65b5d38d1 -> 7db53bff24 (runner fix 90332900, src/vs/build_dispatch.vs + tests;
+#   W6-GATE re-filed 5:01 AM ET), so the preview was rebuilt as bazel-grok/jolt-clj-body-w7-preview-r2 and this job is pinned to its code tip.
+#   The earlier pin 875073c168 (bazel-grok/jolt-clj-body-w7-preview, W6 gate b65b5d38d1) is superseded.
+# Lane: jolt-clj-body (W4-D). Wave 6 not landed (no integration ref on origin at filing); validation per Toby = tools' built-in checks + named tests.
+# Venue: J, or bilbo/frodo if Toby routes it there. Not hatch, not a seat's box. No Bazel.
 # Never write under /home/john/j or any protected J path (docker, rescued, load-bb, cohost-jank-aot, atom.broker,
 # tatwd-*, d15/d23/d24, collation-*, clje-tally-verify, job-agent-runs, j-queue, /home/john/.local, ~/bn).
 # Nothing is pushed by the job.
 
-Tree: johnmn3/valuescript bazel-grok/jolt-clj-body-w7-preview, code tip 875073c1681700123c62e09be1e2d3b149c4b219 (below) =
+Tree (Staged from): johnmn3/valuescript bazel-grok/jolt-clj-body-w7-preview-r2, code tip 6ee80cebd50f99716ce60a8103df97db9860c4b1 =
   integration 9c8cd10153
-  + merge claude/bazel-w6-gate @ b65b5d38d1 (carries w6-prep 92521fffab)
-  + merge claude/bazel-w7-gate @ b687ca58a0 (cohost amended JOB-W7G-1 tip)
-  + regenerate at the producers (build-gen / build-starlark / build-proof --tree)
-Later commits on the branch are docs only (receipts, the job file).
+  + 64a30f9331 merge claude/bazel-w6-gate @ 7db53bff24 (W6 gate re-filed tip: runner fix 90332900)
+  + 92dc8c7d10 merge claude/bazel-w7-gate @ b687ca58a0 (generated-only conflicts held at ours)
+  + 6ee80cebd5 regenerate (build-gen 548 · build-starlark 55 stamp e1e9519a2f · build-proof --tree 383 / 0 unknown)
+Later commits on the branch are docs only (receipts in docs/w7-landing-preview/runs-r2/).
+Box on 6ee80cebd50f99716ce60a8103df97db9860c4b1 (7:43–7:53 AM ET): gen-fresh PASS ×2 · caps-drift GREEN 379 · build-lock GREEN · records stale 0 doubled 0 ·
+  package 8/8 (:lpy PROVEN) · suites touched by the W6 move 9/9 (build_dispatch 157/0, w6_* , lpy_w6_enforcer, host_check_world …).
 
 1. What runs — one bash shell, stdout+stderr to `$VA/w7p-battery.log`:
 
 ```
 set -uo pipefail
-VA=${VA:-$HOME/workspace/bazel-vs-impl/lanes/venue-w7p/battery-1}
+VA=${VA:-$HOME/workspace/bazel-vs-impl/lanes/venue-w7p/battery-r2}
 case "$VA" in /home/john/j|/home/john/j/*) echo "VA-REFUSED $VA (protected J path)"; exit 3 ;; esac
 mkdir -p "$VA" && cd "$VA"
-SHA=875073c1681700123c62e09be1e2d3b149c4b219
+SHA=6ee80cebd50f99716ce60a8103df97db9860c4b1          # bazel-grok/jolt-clj-body-w7-preview-r2 code tip (filed pin)
 rm -rf valuescript && git clone -q --filter=blob:none https://github.com/johnmn3/valuescript.git valuescript
 git -C valuescript checkout -q "$SHA" && test "$(git -C valuescript rev-parse HEAD)" = "$SHA" || { echo "STAGE-FAIL"; exit 8; }
 cd valuescript; E=$VA/evidence; rm -rf "$E"; mkdir -p "$E"
@@ -56,4 +57,4 @@ Why: the §4.1 standing gate for the W6+7 landing — the box ran only the quick
 Known wall (pre-existing on integration 9c8cd10153, per w6-prep 136fe7427c): session_hook_test (build-gen
   unknown-override //:miniprobe) — expect WALLED, not a regression of this tree.
 
-READY — NOT FILED; awaiting John's approval.
+FILED 7:54 AM ET — John approved 7:42 AM ET.

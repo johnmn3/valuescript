@@ -1,5 +1,5 @@
-# READY — NOT FILED; awaiting John's approval. Not in any J queue or JOB-QUEUE.md; Toby has not been asked to run it.
-# Promoted 6:22 AM ET from the gate-b draft (JOB-W7G-1-REFILE-DRAFT.md, kept for history); pin unchanged: 0557ea0a29 (gate-b code tip). Rebase onto integration when Wave 6 lands, then re-pin.
+# FILED 2026-11-30 7:54 AM ET — John approved 7:42 AM ET ("Yes, file both Wave 7 jobs now"). To Toby, per toby/bazel-plan docs/bazel-plan/JOB-QUEUE.md @ bd9325cd0a (same route as W4-D-STANDING-GATES-2026-11-29). Run this one first; W7-PREVIEW-BATTERY-1 after (one heavy leg per lane).
+# Pin re-checked at filing (fresh fetch 7:54 AM ET): claude/bazel-w7-gate still b687ca58a0, no integration move -> pin unchanged 0557ea0a29 (gate-b code tip). Per Toby, W7G-1 does not hold the code landing. Rebase onto integration when Wave 6 lands, then re-pin.
 # Re-filing of JOB-W7G-1 for the W7 gate, owned by jolt-clj-body since the coordinator's 5:15 AM ET reply (cohost silent).
 # REBASE PENDING: Wave 6 is HELD (Toby 4:15 AM ET, W6-A (2)). Once Wave 6 lands on integration, this branch is rebased
 # onto it (new merge, fresh checks) and the pin below is replaced. Until then the pin is the gate-b code tip.
@@ -39,7 +39,7 @@ set -uo pipefail
 VA=${VA:-$HOME/workspace/bazel-vs-impl/lanes/venue-w7/w7g-1}
 case "$VA" in /home/john/j|/home/john/j/*) echo "VA-REFUSED $VA (protected J path)"; exit 3 ;; esac
 mkdir -p "$VA" && cd "$VA"
-SHA=0557ea0a294fdbaee5c8f660d647036d0770be5a          # johnmn3/valuescript bazel-grok/jolt-clj-body-w7-gate-b (code tip; DRAFT pin)
+SHA=0557ea0a294fdbaee5c8f660d647036d0770be5a          # johnmn3/valuescript bazel-grok/jolt-clj-body-w7-gate-b (code tip; filed pin)
 echo "TOOLS java=$(java -version 2>&1 | grep -v 'Picked up' | head -1) clojure=$(clojure --version 2>&1 | grep -v 'Picked up' | head -1) wasmtime=$(wasmtime --version) gcc=$(gcc --version | head -1)"
 echo "LOAD-START $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET')"
 
@@ -121,7 +121,7 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
 
 4. Outputs: `$VA/w7g-1.log` and `$VA/evidence/` (inputs.sha256, tests.log, jar-digests.txt, wt/{admit.txt,out.txt,err.txt},
    wt-refused/admit.txt, jvm-run{1,2}.edn, jvm-{out,err}{1,2,R}.txt, w7b-run.edn, w7b-{out,err}.txt). Return them through
-   Toby; if pushed, push only to `claude/bazel-w7-gate` under `docs/bazel-lanes/w7-gate/venue-w7g-1/`, never force.
+   Toby; if pushed, push only to `bazel-grok/jolt-clj-body-w7gate` under `docs/bazel-lanes/w7-gate-b/venue-w7g-1/`, never force (re-filing: this lane owns the W7 gate and does not push claude/*).
 
 5. Expected (box re-derivation on this tree, 2026-11-30 2:05–2:30 AM ET on 6ceb44920d, wasmtime 45.0.1, OpenJDK 21.0.13.1; a reference,
    not the receipt):
@@ -173,4 +173,4 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
    - JVM1/JVM2 exit + miss/hit key; JVMR exit + REFUSED line + stdout bytes:
    - W7B exit + hit key + IDENTICAL:
    - SAME|DIFF ×3 and the sha256 lines:
-READY — NOT FILED; awaiting John's approval.
+FILED 7:54 AM ET — John approved 7:42 AM ET.
