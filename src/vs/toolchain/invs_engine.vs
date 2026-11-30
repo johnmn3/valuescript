@@ -439,7 +439,7 @@
    {:gate (fn [import-name]) :write (fn [fd byte-vec] errno) :read (fn [fd n] byte-vec) :clock (fn [id] ns)
     :random (fn [n] byte-vec) :args [str ...] :env [\"K=V\" ...]}"
   [s n host]
-  (let [E (make-array 27)
+  (let [E (make-array 28)
         BS (let [a (make-array 256)] (dotimes [k 256] (aset a k (b/byte-str k))) a)
         _ (aset E 24 BS)
         secs (sections s n)
@@ -514,7 +514,7 @@
                               :else (unsupported (str "data segment flag " fl))))))
         st (zero-leaf BS (* 9 1000000)) sd (double-array 1000000)
         ctl (zero-leaf BS (* 7 500000))]
-    (aset E 0 s) (aset E 1 mem) (aset E 2 (* mmin 65536)) (aset E 5 st) (aset E 6 ctl) (aset E 26 sd)
+    (aset E 0 s) (aset E 1 mem) (aset E 2 (* mmin 65536)) (aset E 5 st) (aset E 6 ctl) (aset E 26 sd) (aset E 27 (* mmin 65536))
     (aset E 7 (make-array (max 1 nf))) (aset E 8 ftype) (aset E 9 tnp) (aset E 10 tnr) (aset E 11 nimp)
     (aset E 12 host) (aset E 13 imports) (aset E 14 dstart) (aset E 15 dlen) (aset E 17 tsig) (aset E 18 tags)
     (aset E 19 mmax) (aset E 20 bstart) (aset E 21 bend)
@@ -659,14 +659,22 @@
         (or (= op 0x3b) (= op 0x3d)) (do (chk msz a 2) (wr8! BS mem a v) (wr8! BS mem (inc a) (bit-shift-right v 8)))
         :else (do (chk msz a 4) (st32! BS mem a v))))
 
-(defn- grow! [E delta]
+(defn- grow!
+  "memory.grow: within the leaf's capacity (slot 27, bytes) only the size moves — the bytes past it are zero; past it a
+   new leaf of twice the need (capped at the max) takes the old bytes. A replaced leaf is never freed (the slab frees
+   only what an atom's write replaces), so capacity doubles: the compiled leg's runtime grows a page at a time."
+  [E delta]
   (let [msz (aget E 2) old (quot msz 65536) nw (+ old delta)]
     (if (or (< delta 0) (> nw (aget E 19)))
       -1
       (do (when (> delta 0)
-            (let [m1 (zero-leaf (aget E 24) (* nw 65536))]
-              (let [m0 (aget E 1)] (loop [p 1] (when (<= p msz) (__vs-rt-strput m1 p (aget (aget E 24) (.charCodeAt m0 p))) (recur (inc p)))))
-              (aset E 1 m1) (aset E 2 (* nw 65536))))
+            (when (> (* nw 65536) (aget E 27))
+              (let [cap (* 65536 (min (aget E 19) (max nw (* 2 old) 16)))
+                    m1 (zero-leaf (aget E 24) cap)
+                    m0 (aget E 1) BS (aget E 24)]
+                (loop [p 1] (when (<= p msz) (__vs-rt-strput m1 p (aget BS (.charCodeAt m0 p))) (recur (inc p))))
+                (aset E 1 m1) (aset E 27 cap)))
+            (aset E 2 (* nw 65536)))
           old))))
 
 (defn- mem-copy! [BS mem dst src n]
