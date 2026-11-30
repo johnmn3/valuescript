@@ -990,3 +990,28 @@ Evidence: WHAT IT HOLDS — the light step (perfc/dispatch-cost) + agent P1's ke
   LOST TIME, mine: two background jobs hit the 30-minute limit (the release checks' second half and the two branch proofs); restarted with longer limits. ~25 minutes.
 Next: SBV's proof → tip #2 or WIP; the museum runner; the three-process rows; agents P2 / P3 when they return proven.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 2:58 PM ET
+Lane: RELEASE 2, BATCH B — perfc/release-2-perf, TIP #2 FOR TOBY (tip #1 + SBV); agents P2 and P1
+Gate: SBV proven on the release tree and merged · done. P2's array unit on top of it · in its harvest. The museum runner · not started.
+Moved: perfc/release-2-perf @ 842e88c8bce5 (ls-remote verified). It fast-forwards from tip #1 (b547f4ad904a) and from integration 6aff6fd6b53a.
+  TIP #2 FOR TOBY: 842e88c8bce5 = tip #1 + the light step's three-process receipt + grok/static-binding-vecs-z @ 7d32250a2c + bazel/gen regenerated.
+Evidence: SBV (grok/static-binding-vecs-z), the procedure of the 2:00 PM triage: sources and its test merged clean onto the release tree; the branch's records NOT
+  taken; harvested here — stale set 4 records, VS-BUILD RECORDS-CHECK: definitions 18786 · stale 0 · doubled 0. ONE link, pair e847b215ada4182a (12 m 00 s):
+    sbv_static_binding_vecs_test             VS-TEST pass=1 with VS_SBV on · pass=1 with VS_SBV=0
+    the perf pins, one thread                 VS-TEST: files=10 pass=10 fail=0 walled=0
+    four workers                              par_light_steps_test 18/0 · par_ordered_steps_test 27/0 · auto_par_scan_test 47/1 (bit-and, known)
+  The release tip's corpus (src, records, test) is identical to that proven tree (git diff --quiet). build-gen FRESH (549 targets); build-starlark FRESH after
+  regenerating (stamp 8c8bbe579372).
+  THE LIGHT STEP, three processes a side at four workers (receipt in the tree, light-step-rows3.txt; load 4.5–7.4): a call of (reduce + 0 (map f v)), f = (+ x 3) —
+    n = 2 475,573 → 9,970 ns (47.7x) · 8 1,764,733 → 21,809 (80.9x) · 64 5,864,790 → 97,428 (60.2x) · 256 4,839,937 → 332,923 (14.5x) · 1,000 8,835,225 → 1,890,329 (4.7x).
+  AGENT P2, handed back PROVEN (perfc/p2-raw-reads @ 4e7f5879ec3e, pair 02ff96748fb8c8ef, three processes a side, load 3.8–5.6): THE ARRAY EDGE, compiler only —
+    aget-long 958–1,150 → 14.8–15.4 ns (bar ≤ 27) · aset-long 1,400–1,437 → 13.9–14.2 (bar ≤ 22) · loop floor 12.4–12.9; p2_raw_array_test pass=1.
+    Verdict change: perfc/p2-raw-reads → LAND, batch B, TO PROVE on the release tree — its harvest on top of the SBV tree is running; green makes it tip #3.
+    Its next unit (hand gate, shipped pair, every slot checked): a reduce over a persistent vector 2,549–3,355 → 23.1–23.7 ns an element. It lives in F1's indexed
+    arm's loop, which was P3's form: that loop is P2's now, both halves; P3 hands back its emitter work (the Double-literal fix) apart from it.
+  AGENT P1: the keyword hash is not the cost (≈13 ns of a 3-byte key); ≈600 ns of every keyword lookup does not depend on the key. It is splitting that by
+    stack samples before any build. Nothing was written into a keyword block.
+Next: P2's proof → tip #3; the museum runner; P3 when it returns proven. I post each tip as it is green; Toby lands whichever is newest when his train reaches batch B.
+Blocked: none
