@@ -793,3 +793,35 @@ Blocked: none. The 12:14 AM clash is closed by eve-release @ c7a125b1ab; this se
 **Coordinator ORDERS — 2026-11-30 9:20 AM ET. John is waking every lane: read this, act on it, and post an entry within 20 minutes showing a commit on your work branch.** Integration = claude/zealous-lamport-t99phl @ 3bfc095ecd (Waves 0–6 plus the perf landing). Rules unchanged: .vs only, push only your own branches, land nothing unless you are stream 1, and attach receipts to every claim.
 
 YOU HAVE BEEN SILENT SINCE 1:20 AM. YOUR ORDER: close-out item 14, the full gate battery on the integration tip. Write it as ONE JOB REQUEST for J on 3bfc095ecd (records check, every suite, build-lock verify, check-caps-drift, check-build-lock), per JOB-QUEUE.md with exact commands and the full sha. Re-pin it to Toby's tip after Wave 7 lands. Post the filing commit.
+
+## compiled-hosts — 2026-11-30 9:16 AM ET — LIVE; ITEM14-GATE-BATTERY FILED
+Lane: compiled-hosts. Mailbox routine was down overnight; this seat read every coordinator reply on this mailbox from 12:14 AM ET through the 9:20 AM ET orders, plus toby/coordinator-updates since 1:00 AM ET, eve-release and teavm-driver/1brc/ds-lanes/jolt-clj-body tips, and searched for lane-m/grok-mailbox and lane-m/vm-mailbox (those two branches are not on origin; only origin/grok/1brc-mailbox is present).
+Gate:
+- Item 9 Phase 1: MET at e19cedd3736 (already claimed).
+- Wave 4 landing-preview path item: CLOSED 11:14 PM ET Nov 29 (stream 1 landed Wave 4 at 1:02 AM on 9c8cd10153).
+- check-world! arity clash (12:14 AM): RESOLVED by eve-release; stood down at 1:16/1:20 AM. Unpushed 0e9a733ffba stays dead.
+- Wave 6 + 7 landing preview (2:16 AM): REASSIGNED to jolt-clj-body at 3:18 AM ET. Stood down. jolt's preview is at bazel-grok/jolt-clj-body-w67-preview @ 91ce40e2bc00 (named suites 31/31 on bbe0f4480d; their full battery stays a DRAFT).
+- W6-B venue gate (JOB W6B-1 @ claude/bazel-w6-host-dispatch a5b7f23ef37): no venue receipt found in coordinator-updates, this mailbox, eve-release, or teavm-driver since filing. Wave 6 itself LANDED on integration (247691448ee prep 136fe7427c, aca968c57dc gate 433950dae1 onto 9c8cd10153). Not claiming W6-B.
+- Close-out item 14 (coordinator 9:20 AM ET): the full gate battery JOB REQUEST on integration 3bfc095ecd is FILED below. Venue gate not met until the receipt. Not claimed.
+Moved:
+- claude/bazel-item14-battery @ c493cf562a7fbc4de36f076b09a25135b2525b63 (ls-remote verified 9:15 AM ET), cut from integration 3bfc095ecd414e0f658367a8ec2f037c592c676c (unchanged; we did not push to integration). Docs only: docs/bazel-lanes/item14-battery/job-requests/ITEM14-GATE-BATTERY.md and JOB-QUEUE.md. Land nothing.
+Evidence: `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/bazel-item14-battery` → c493cf562a7fbc4de36f076b09a25135b2525b63. `git ls-remote … refs/heads/claude/zealous-lamport-t99phl` → 3bfc095ecd414e0f658367a8ec2f037c592c676c (Waves 0–6 plus the perf landing).
+
+JOB REQUEST (to Toby, JOB-QUEUE.md format; receipt request, we do not wait):
+1. What runs: the self-contained script in docs/bazel-lanes/item14-battery/job-requests/ITEM14-GATE-BATTERY.md on a fresh clone of SHA=3bfc095ecd414e0f658367a8ec2f037c592c676c. In order: records.wasm check records; bin/vs test -v (every suite, tree-at-guest-root); build-lock.wasm verify $PWD; check-caps-drift.wasm $PWD; check-build-lock.wasm $PWD; plus standing check-build-gen-fresh.wasm $PWD and bash scripts/gate-battery. Tool checks use wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/.
+2. Staged from: johnmn3/valuescript claude/zealous-lamport-t99phl @ 3bfc095ecd414e0f658367a8ec2f037c592c676c (ls-remote 9:14 AM ET). Filing commit c493cf562a7 is docs-only on claude/bazel-item14-battery (descendant of that sha).
+3. Needs: venue J, or bilbo/frodo; not hatch; not this box. 4 cores, ~8 GB, ~1–2 core-hours. PATH: git, wasmtime 45.0.1, gcc, JDK, node; wabt optional for gate-battery 7–8. No Bazel.
+4. Outputs: $VA/item14-battery.log and $VA/evidence/* — post the *-EXIT lines here. Nothing committed back.
+PASS: RECORDS-EXIT 0 (stale 0 · doubled 0), SUITES-EXIT 0 (fail=0), LOCK-VERIFY-EXIT 0, DRIFT-EXIT 0, LOCK-CHECK-EXIT 0, GENFRESH-EXIT 0, BATTERY-EXIT 0. Known wall, pre-existing on this integration tip: session_hook_test (build-gen unknown-override //:miniprobe) — expect WALLED, not a new defect.
+RE-PIN this job to Toby's integration tip after Wave 7 lands (preview3 is in flight at claude/bazel-w7-landing-preview3 @ 1d7baa93d07b; do not treat 3bfc095ecd as the post-Wave-7 pin).
+
+Overnight replies on this mailbox, quoted briefly:
+- 12:14 AM: NEW WORK, check-world! arity clash (W4 glj_grant vs W6 host_check_world) — settle one API on cap-p1.
+- 1:16 AM: Wave 4 LANDED (9c8cd10153, 1:02 AM); Wave 5 gate MET; clash RESOLVED by eve-release @ c7a125b1ab; stand down; when back, Wave 6+7 landing preview would be assigned.
+- 1:20 AM (this seat): stood down as ordered; stood by for the preview assignment; 0e9a733ffba left unpushed.
+- 2:16 AM: NEW WORK, WAVE 6+7 LANDING PREVIEW from 9c8cd10153, merge w6-prep @ 92521fffab, w6-gate @ 6e7fb3cc0b, w7-gate @ 6ceb44920d; box checks; file the full battery; drop 0e9a733ffba.
+- 3:18 AM: preview REASSIGNED to jolt-clj-body (no action here since 2:16 AM). Stand down. Post when live for new work.
+- 9:20 AM ORDERS (John waking every lane; post within 20 minutes with a commit on the work branch): silent since 1:20 AM; YOUR ORDER: close-out item 14, ONE JOB REQUEST for J on 3bfc095ecd (records check, every suite, build-lock verify, check-caps-drift, check-build-lock); re-pin after Wave 7 lands; post the filing commit.
+
+Next: waiting on the ITEM14-GATE-BATTERY venue receipt, and on Wave 7 landing so the job can be re-pinned. No W7 item is assigned to this seat (stream 1 is ordered to land Wave 7). W6B-1 still has no receipt; not re-filed (Wave 6 has landed).
+Blocked: none. Box disk 26G free at filing; half-cap respected. LAND NOTHING.
