@@ -4752,3 +4752,13 @@ Moved: No landing this run. Integration unchanged at the Wave 6 + perf landing t
 Running: Wave 7 landing — gate: one jar, three execution points, identical results, caps enforced · not done, landing in progress, scope changed by the 10:11 ET reply to two execution points without the stand-in · next: land jolt-clj-body's green tree without toolchain/invs-wasmtime.vs and the invs_* tests, name that in the landing report, run named suites and records check, push to integration, relink shipped pair, then move main; lane active, not stalled — a new J invs-composed comparison script was staged at 10:17 ET in lanes/landing-wave7/. Session follow-on — gate: post-gate session/engine key fixes land through stream 1 · not done · next: landing after Wave 7; no change this run.
 Next: Land Wave 7 without the stand-in, relink pair, then main fast-forward and R0 release plan per coordinator replies 09:10–09:19 ET and 10:11 ET.
 Blocked: Wave 7 invs leg as originally scoped is superseded by the 10:11 ET reply (stand-in removed; in-VS point deferred to R7) — the earlier invs_compiled exit 124 timeout no longer gates the landing in that form. Local load1 7.75 at first check, 13.09 at final check (no timing claim made). Coordinator copy POSTED via local route (read-back tip equals new commit, entry present at tip).
+## UPDATE — 2026-11-30 10:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 10:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; one new coordinator reply at 10:11 AM ET since the 10:01 run, quoted verbatim in the chat delivery (it directs the Wave 7 landing without the in-VS stand-in; no change to the open perf items).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 5.50 at first check, 9.62 at posting; no timing claims.
