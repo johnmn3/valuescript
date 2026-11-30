@@ -4181,3 +4181,14 @@ Moved: Landing battery adjudicated in lanes/landing-wave4/REPORT.md: the 5 fixtu
 Running: W4-B venue PASS, not landed; next B+D join the landing set. W4-C not done; three lane fixes owed (D cquery re-file, E sysroot inputs, E2 deb extraction). W4-D verdict post owed. Item 9 gate MET, in the battery. W6 prep converged, gate not claimed. Session follow-on NOT LANDED.
 Next: producer fixes gen-fresh on the tree of record; W4-C lane files its three fixes; landing proceeds on the preview tree, not the held local tree.
 Blocked: Wave 4 landing on gen-fresh only (the 5 suite failures are adjudicated harness shape, green on rerun); jank legs on the sysroot-inputs and deb-extraction fixes. Load1 2.36 at posting.
+
+## UPDATE — 2026-11-29 22:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 22:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox unchanged, no new BLOCKER, c12 and c15 censuses still owed; one new coordinator reply this run (2026-11-29 10:16 PM ET, Bazel landing-preview scope — no change to the open perf items), quoted verbatim in this run's chat delivery.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word. Local load1 2.47 at first check, 2.60 at the final check.
