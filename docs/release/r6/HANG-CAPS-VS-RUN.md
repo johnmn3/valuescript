@@ -2,6 +2,10 @@
 
 ds-lanes, 2026-11-30, 12:59–14:10 ET. Box clock ET. Logs: [hang-caps/](hang-caps/).
 
+**Names (2026-11-30 evening):** `VS_WORKERS` and `--workers` are gone. Integration a454d2f2ae and main refuse them (rc 2) and
+name the replacements: `VS_MAX_THREADS=N` and `--max-threads N`. The runs below were measured with the old spelling, so
+the log keeps it. To repeat run C, F or J today, use `VS_MAX_THREADS=1`.
+
 ## Verdict: not a hang. Banked as a correction.
 
 My earlier note (R6 walkthrough 2) said the default multi-worker `vs run src/caps/main.vs` "did not finish in 10 min;

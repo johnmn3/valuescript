@@ -1060,6 +1060,9 @@ static void on_host_signal(int s) {
  * memories, tables, exceptions, wait/notify, WASI, instantiation — and brings its own main */
 #ifndef VSRT_NO_MAIN
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
+#endif
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
   int a = 1;
 #ifdef VS_LOAD_LINKED

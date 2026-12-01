@@ -467,6 +467,49 @@ static void c_text_store(const char *cache, const char *cdir) {
   closedir(d);
 }
 
+/* ---- the module compiler without a JVM (no-java-newprog, docs/bazel-lanes/no-java-newprog/DESIGN.md) ----
+ * The same ModC, translated ahead of time by TeaVM's C target (Track B's driver ejt.Build + its teavm-patches,
+ * spike/no-java-modc/build-modc-native.vs) into one native executable, `modc`, whose module.c is byte-identical to the
+ * JVM ModC's. It is keyed by the toolchain id it translates for (ModC.java, vsmod.h, the Endive patch, the jar pin,
+ * the split: toolchain_id), so a ModC change is a new key and an old translator is never used for it. Used only when
+ * no JVM is reachable (JAVA unset and no `java` on PATH) — with a JVM the emit is unchanged — or when VS_AOT_MODC
+ * names one explicitly. Looked up at <cache>/.toolchain/modc-native-<tid16>/HOST/modc, else fetched from the store
+ * (VS_AOT_STORE, <aot>/prebuilt) at <store>/modc-native/<tid>/HOST/modc. */
+static int fetch_from_store_rel(const char *rel, const char *dir, const char *dst);
+static int jvm_reachable(void) {
+  const char *j = getenv("JAVA");
+  if (j && *j) return 1;
+  const char *path = getenv("PATH");
+  if (!path) return 0;
+  for (const char *p = path; *p;) {
+    const char *q = strchr(p, ':');
+    size_t L = q ? (size_t) (q - p) : strlen(p);
+    char c[4200];
+    if (L && L < 4096) {
+      snprintf(c, sizeof c, "%.*s/java", (int) L, p);
+      if (access(c, X_OK) == 0) return 1;
+    }
+    if (!q) break;
+    p = q + 1;
+  }
+  return 0;
+}
+static int native_translator(const char *cache, const char *tid, char *out, size_t n) {
+  const char *given = getenv("VS_AOT_MODC");
+  if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
+  if (jvm_reachable()) return 0;
+  char dir[4300], rel[200];
+  snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
+  snprintf(out, n, "%s/modc", dir);
+  if (access(out, X_OK) == 0) return 1;
+  snprintf(rel, sizeof rel, "modc-native/%s/" HOST "/modc", tid);
+  if (fetch_from_store_rel(rel, dir, out)) {
+    fprintf(stderr, "vs-aot: fetched the native module compiler (toolchain %.12s) from store\n", tid);
+    return 1;
+  }
+  return 0;
+}
+
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
   char tc[4200], lib[4300], jar[4400], src[4300], srchex[65], cls[4400], clsclass[4500],
@@ -489,7 +532,9 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   mkdirs(cdir);
   snprintf(log, sizeof log, "%s/build.log", cdir);
   int ok = 1;
-  if (!ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
+  char nat[4400];
+  int native = native_translator(cache, tid, nat, sizeof nat);   /* no JVM: ModC as a native executable */
+  if (!native && !ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
   /* the emitter's classes, compiled once per source into the toolchain, published by rename */
   snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
   snprintf(modc, sizeof modc, "%s/ModC.java", src);
@@ -500,7 +545,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     if (!sha_file(modc, a) || !sha_file(enc, e)) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
     else { snprintf(both, sizeof both, "%s\n%s\n", a, e); sha_str(both, srchex); }
   }
-  if (ok) {
+  if (ok && !native) {
     snprintf(cls, sizeof cls, "%s/emit-c-%.16s", tc, srchex);
     snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
     if (!exists(clsclass)) {
@@ -530,7 +575,9 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     t = now_ms();
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", xmx, EMIT_JVM_FLAGS, "-cp", cp, "spike.modc.ModC", (char *) wasm,
                     out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
-    if (!run_kill_retry(argv, log, &killed) || !exists(out)) {
+    char *nargv[] = {nat, (char *) wasm, out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
+    if (native) fprintf(stderr, "vs-aot: no JVM: emitting with the native module compiler %s\n", nat);
+    if (!run_kill_retry(native ? nargv : argv, log, &killed) || !exists(out)) {
       ok = 0;
       if (killed) {
         char why[200];
@@ -539,7 +586,8 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
         logf_(log, "vs-aot: emit-c was killed by signal %s%.0f\n", why, 0);
       } else logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0);
     }
-    else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+    else logf_(log, native ? "vs-aot: emit-c with the native module compiler (%s), %.0f ms\n"
+                           : "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
   }
   if (!ok && log_has(log, "OutOfMemoryError")) { /* the emitter's heap, not the module: said, and no .failed */
     char oomlog[4500];
@@ -965,13 +1013,12 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
  * the answer is whether tier 1 stands (1) or not (0) — `--built`, the run engine's question (vs.main.build) ---- */
 /* ---- content-keyed prebuilt object store (VS_AOT_STORE: comma/semicolon-separated dirs or http(s):// URLs, plus
  * <aot>/prebuilt if present): fetches <store>/<key>/<HOST>.<recipe8>/module.so into `obj` before building ---- */
-static int fetch_one_store(const char *store, const char *key, const char *rhex, const char *hostdir, const char *obj) {
-  char base[4096], rel[160], part[4600];
+static int fetch_one_store(const char *store, const char *rel, const char *hostdir, const char *obj) {
+  char base[4096], part[4600];
   size_t len = strlen(store);
   if (!len || len >= sizeof base) return 0;
   memcpy(base, store, len + 1);
   while (len > 1 && base[len - 1] == '/') base[--len] = 0;
-  snprintf(rel, sizeof rel, "%s/" HOST ".%.8s/module.so", key, rhex);
   snprintf(part, sizeof part, "%s.part.%ld", obj, (long) getpid());
   if (!strncmp(base, "http://", 7) || !strncmp(base, "https://", 8)) {
     char url[4600], log[4600];
@@ -999,6 +1046,12 @@ static int fetch_one_store(const char *store, const char *key, const char *rhex,
   }
 }
 static int fetch_from_store(const char *key, const char *rhex, const char *hostdir, const char *obj) {
+  char rel[200];
+  snprintf(rel, sizeof rel, "%s/" HOST ".%.8s/module.so", key, rhex);
+  return fetch_from_store_rel(rel, hostdir, obj);
+}
+/* <store>/<rel> into dst (its directory dir), from each VS_AOT_STORE item, then <aot>/prebuilt */
+static int fetch_from_store_rel(const char *rel, const char *hostdir, const char *obj) {
   const char *env = getenv("VS_AOT_STORE");
   char prebuilt[4300];
   if (env && *env) {
@@ -1015,13 +1068,13 @@ static int fetch_from_store(const char *key, const char *rhex, const char *hostd
         char item[4096];
         memcpy(item, p, (size_t) (q - p));
         item[q - p] = 0;
-        if (fetch_one_store(item, key, rhex, hostdir, obj)) return 1;
+        if (fetch_one_store(item, rel, hostdir, obj)) return 1;
       }
       p = (*q == ':' || *q == ',' || *q == ';' || *q == ' ' || *q == '\t') ? q + 1 : q;
     }
   }
   snprintf(prebuilt, sizeof prebuilt, "%s/prebuilt", aot_dir());
-  if (exists(prebuilt) && fetch_one_store(prebuilt, key, rhex, hostdir, obj)) return 1;
+  if (exists(prebuilt) && fetch_one_store(prebuilt, rel, hostdir, obj)) return 1;
   return 0;
 }
 static int native_object(const char *wasm, char *obj, size_t objn, int build) {
@@ -1072,6 +1125,9 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
 }
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
+#endif
   char selfdir[4096], loader[4200], obj[4600], tid[65];
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
