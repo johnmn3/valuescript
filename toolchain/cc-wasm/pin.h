@@ -3,14 +3,19 @@
  * content-addressed twice: the commit, then each file's sha256. One native backend per module, picked by the CPU this
  * launcher was compiled for: X86;WebAssembly (x86_64 hosts) or AArch64;WebAssembly (arm64 hosts). */
 #define CC_WASM_PIN_REPO "johnmn3/valuescript"
-#define CC_WASM_PIN_COMMIT "cbeebf3982673b36d64c771124dcd7ffe6ea8777"
-#define CC_WASM_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/cbeebf3982673b36d64c771124dcd7ffe6ea8777"
-#if defined(__x86_64__) || defined(_M_X64)
+#define CC_WASM_PIN_COMMIT "616a8892a154dc043543b28c6489a818cb42a791"
+#define CC_WASM_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/616a8892a154dc043543b28c6489a818cb42a791"
+#if defined(__aarch64__) || defined(_M_ARM64)
+#define CC_WASM_PIN_MOD "llvm-aarch64.wasm"
+#define CC_WASM_PIN_ZST "llvm-aarch64.wasm.zst"
+#define CC_WASM_PIN_ZST_SHA256 "07fa084f687be10adc6cd3bbd0b5643452e2f3a211bd02132b4a39a5753e6eaa"
+#define CC_WASM_PIN_SHA256 "3d268142eb913b937a0cd378106ff62991433ac70f8dc7051f1352ebf7377b7f" /* 87,087,847 B */
+#elif defined(__x86_64__) || defined(_M_X64)
 #define CC_WASM_PIN_MOD "llvm-x86_64.wasm"
 #define CC_WASM_PIN_ZST "llvm-x86_64.wasm.zst"
 #define CC_WASM_PIN_ZST_SHA256 "15403f99903ff71e6732e047649f283921377f418ebf309cd6fd7c2845e9081d"
 #define CC_WASM_PIN_SHA256 "7050f451a3b634a85cecea22d2e37de7b45d998d1805b65886206d9a20089791" /* 85,981,730 B */
-#else /* arm64 (until its slim module is pinned) and any other CPU: the three-backend module (X86;AArch64;WebAssembly) */
+#else /* any other CPU: the three-backend module (X86;AArch64;WebAssembly) */
 #define CC_WASM_PIN_MOD "llvm.wasm"
 #define CC_WASM_PIN_ZST "llvm.wasm.zst"
 #define CC_WASM_PIN_ZST_SHA256 "46196935c4526e44d4b27b2bfce259703fd6858fa80bb91d016e5dd988133e63"
