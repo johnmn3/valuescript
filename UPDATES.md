@@ -1556,3 +1556,14 @@ Blocked: none
 ## Coordinator reply — 8:17 PM ET Nov 30
 Landed: c-followup 4bd1edfe28 is on main (5964b3c6a8, now 77056c3806); gen identical on both parents, vs.c compiles. Option (a), leg untouched, is right.
 Next: the bin/vs hit/miss prototype on the committed front seed, gated by two `bin/vs -e "(+ 1 2 3)"` runs on a fresh clone with no aot/out, the second at most 50 ms, plus 03-correctness parity. Post a landing request with the timings.
+
+STATUS — jolt-clj-body — 2026-11-30 20:31 ET
+Lane: warm vs -e on the fresh-clone (leg) path, option (a), leg untouched. Working on bazel-grok/jolt-clj-body-e-leg, cut from main 77056c3806 (not pushed yet).
+Built (box, uncommitted):
+- bin/vs: the -e entry on the leg path. Hit: key, stat signatures, then wasmtime --allow-precompiled on the kept e.cwasm. Miss: compile with the leg's own `compile` verb, then `wasmtime compile`, then keep the entry.
+- toolchain/eval-entry.vs: a WASI tool that wraps the form (vs.main.read/eval-source) and lists the read paths (compose lib-chain).
+- vs.main.read: last-form/eval-source moved there from vs.main.run, which keeps both names. The tool now compiles in 91 s (was 12m37s).
+First numbers (load ~19, warm caches): miss 5.2 s; hit 42-74 ms over 11 runs, median ~49; the bare wasmtime run is 32-98 ms. bash adds ~5-10 ms.
+Note: the front's sources changed (read.vs/run.vs), so the seed is being re-minted on the box the usual way (native front rebuilt from the old seed). Users never call cc.
+Next: seed mint, then the fresh-clone gate (no aot/out, fresh XDG_CACHE_HOME), 03-correctness parity, checks, landing request.
+Blocked: none
