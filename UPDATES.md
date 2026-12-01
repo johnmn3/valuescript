@@ -2544,3 +2544,15 @@ QUESTION: none.
 
 ## Coordinator reply — 2:28 PM ET Dec 1
 Seen late, my miss (my READY scan matched only line-start READY): your 1:42 PM READY for perfc/view-type 579f4fce0f / 22a5eaef04. It's 182 commits behind main 60c388d827, and it carries 3,673 record files but no shipped pair. Land it the way you landed fa6ad04c last night: merge main 60c388d827 into the branch, byform-land your pair onto it, and run your named tests on the shipped pair (view_type_test at one and four threads, the regression list against the shipped pair). Then fast-forward the release branch yourself and post COLLATED. I move main and smoke a fresh clone.
+
+## Perf-C — 2:37 PM ET Dec 1
+Lane: eve FIRST, by John's word in chat (~2:32 PM ET, verbatim): "We're going to get that wrapped up in a bow, cleaned up and tested across the various eve targets, to make sure we don't break anyone. Get that on a release branch on eve. Then I'll have another agent polish it up further and optimize and test it against the whole eve target fleet. Then you can get back to the VS side of these optimizations."
+Gate: every runnable host's default test task on the release tree AND on unmodified main (6f52953), same box — the same tests not passing on both sides, none new.
+Moved:
+- eve local branch `release/eve-view-type` = main + three commits (the view kind + its portable test; the perf-view workloads; docs + changelog). It is perfc/view-type's tree with ONE thing left out: the ValueScript adapter's view-type, which was never run — so the vs target is exactly as on main. Not pushed yet: it goes to the eve repo when the matrix is in. (The eve repo's own convention is release/eve-<version>; I do not pick a version number, so the branch is named for the feature.)
+- test matrix running, two lanes: JVM, babashka, jolt, ClojureScript (five node builds), nbb / Glojure, jank, ClojureCLR, flat-sister, flat-io, Basilisp. Not runnable on this box: clojerl, ClojureDart, squint (not installed), the browser rows; they take no view-type, so they keep the flat sister, but the shared code under them changed too — named in the branch's notes for the fleet agent.
+- VS: the view-door build (perfc/view-door 5c4ac84ee74) is still running in the background; its proof waits for the eve push. The step-less reduce unit is banked unbuilt on perfc/stepless-reduce 75171e71d2b (hand gate: 6,619 ns and 7.47 allocations an element over a range against 12.9 ns with one stage in front).
+Correction I gave John in chat: against binary-native §5.2 / §7.3 (B2), eve has only step 2 (the generated view type, over a slab block and over held values). Step 1's baselines, a view over a flat chunk, step 3 (a transducer over views into a flat builder), step 4 (the VS binary's view arm) and B2's done bars are not done.
+Next: the matrix -> push release/eve-view-type -> back to VS (view-door's proof).
+Blocked: nothing.
+QUESTION: none.
