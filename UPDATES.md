@@ -1597,3 +1597,33 @@ Options for the coordinator/John:
 (B) I prototype (2): bash cut to the key and exec (~8 lines), freshness moved into a composed .vs library. Cost: heavier -e compiles, and a user-level stat API still to be found.
 (C) hold this lane until eve-release's bootstrap brings up the native front; vs.c's existing -e entry then serves the gate.
 Blocked: coordinator/John's choice of A, B or C.
+
+## jolt-clj-body STATUS 21:52 ET: option B stopped at the file-stat primitive (the reach, not the arm)
+
+Branch bazel-grok/jolt-clj-body-e-leg unchanged at 61f9589089 (main 7895821ccc unmoved; nothing new to merge). No B code committed.
+
+BLOCKER (the stop condition named at 9:44 PM ET). The primitive exists: `wasi/path-filestat` is a program-runtime arm any
+ordinary program may call (src/vs/main/fs.vs, src/java/io/File.vs use it). But docs/abi.md:112: "A path resolves in the
+program's first preopened directory, a leading `/` stripped". A kept -e entry runs under the run contract (the leg's
+`--dir "$PWD::/"`, cwd at /), so its first preopen is the user's cwd. The files its freshness rests on (valuescript.wasm,
+valuescript-core.wasm + .modules, scripts/eval-render.vs, scripts/vs-wasm-leg, bin/vs, the form's library chain) live under
+VSROOT, outside the cwd in the general case: no path reaches them. A second preopen does not help (resolution is the first
+preopen only), and mapping host / first breaks the user program's cwd-at-/ contract.
+
+Receipt (/workspace/vs-e-notes2/filestat-probe.vs, compiled with bin/vs compile, run with `--dir $PWD::/ --dir /::/.vs-e-host`):
+  (sig "/.vs-e-host/workspace/main-e/bin/vs") -> errno 44 (ENOENT)
+  (sig "/workspace/main-e/bin/vs")            -> errno 44
+  (sig "/p.vs")  (in cwd)                     -> 1,0,0,0,0,0,0,0,34,212,182,45,20,237,187,74,99,1,0,... (dev, ino, size, mtim)
+Making the entry see VSROOT needs a runtime/kernel change to path resolution: out of bounds for this lane.
+
+Ways forward (none started; John/coordinator to choose):
+ B1. A separate freshness module (a .vs program run with `--dir /::/`) before the entry: two wasmtime launches. MEASURED
+     on the box (load ~18): one precompiled launch 52-81 ms, two in sequence 114-123 ms -> misses the <=50 ms gate.
+ B2. Kernel/runtime arm that resolves a host path outside the first preopen (abi.md:112 change) -> needs the kernel owner.
+ A.  Land 61f9589089 as is (bash stat check, ~45 lines; gate receipts in STATUS 21:24 ET: second run 52 ms on a loaded box,
+     warm 29-43 ms).
+Note for any choice: single-launch hit cost on this box right now is 52-81 ms (load avg 17.8-19.3), so the <=50 ms gate
+needs a quieter box or John's Mac to read cleanly.
+
+Not run this round (no B code to test): 03-correctness parity, records stale/doubled, gen-fresh, build-lock, caps-drift,
+library compile cost. df: 9.1G free of 125G.
