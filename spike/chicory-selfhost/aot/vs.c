@@ -1239,6 +1239,57 @@ static int snap_run(int argc, char **argv, const char *head) {
   free(err);
   return 0;
 }
+/* A PREBUILT EVALUATOR for a first -e (John 2026-12-01: first -e in seconds, no clang.wasm).
+ * toolchain/eval-any.vs packed at <aot>/prebuilt/eval-any/eval-any.wasm, with its names and its native object
+ * under prebuilt/<key>/<HOST>/. Same module snap_kick compiles; run with VS_E_FORM, no per-form e.vs / e.threads
+ * compile and no attach-sourcemap. ~180 ms load/init, then the form. Exit 75 (a raise, no form) falls through to
+ * the compiled route, as snap_run does. Standing run-e entries and a finished snap still win (called first). */
+static int eval_any_run(int argc, char **argv, const char *self_aot) {
+  char wasm[PATH_MAX + 200], slot[PATH_MAX + 128], aotbin[PATH_MAX + 16];
+  int dd;
+  long workers;
+  const char *x;
+  if (!self_aot || !*self_aot || argc != 3 || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0) return -1;
+  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return -1;
+  snprintf(wasm, sizeof wasm, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
+  if (!exists(wasm)) return -1;
+  snprintf(aotbin, sizeof aotbin, "%s/out/vs-aot", self_aot);
+  if (!exists(aotbin)) return -1;
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  setenv("VS_E_FORM", argv[2], 1);
+  char *av[16];
+  int n = 0;
+  av[n++] = aotbin;
+  av[n++] = "--host";
+  av[n++] = "--inherit-env";
+  av[n++] = "--env";
+  av[n++] = ENVROOT;
+  av[n++] = "--env";
+  av[n++] = ENVPWD;
+  av[n++] = "--dir";
+  av[n++] = "/::/";
+  av[n++] = wasm;
+  av[n] = 0;
+  char *out = 0, *err = 0;
+  size_t len = 0, elen = 0;
+  int rc = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
+  unsetenv("VS_E_FORM");
+  if (rc != 0) { free(out); free(err); return -1; }
+  if (elen) fwrite(err, 1, elen, stderr);
+  while (len && out[len - 1] == '\n') len--;
+  if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
+    if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
+    fwrite(out, 1, len, stdout);
+    fputc('\n', stdout);
+  }
+  fflush(stdout);
+  fflush(stderr);
+  free(out);
+  free(err);
+  return 0;
+}
+
 /* a step of the build, logged; 1 when it exited 0 */
 static int snap_step(int log, const char *outp, char **av) {
   dprintf(log, "+");
@@ -1315,10 +1366,30 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   unsetenv("VS_FRONT");
   unsetenv("VS_MESH_PREOPEN");
   int ok = env != 0;
-  /* 1. the evaluator and the wizer, compiled by this tree's front (the old build builds the new) */
-  { char *av[] = {vs, "compile", ea, "-o", eaw, 0}; ok = ok && snap_step(log, 0, av); }
-  { char *av[] = {vs, "compile", tool, "-o", ew, 0}; ok = ok && snap_step(log, 0, av); }
-  ok = ok && exists(ean);
+  /* 1. the evaluator and the wizer: the packed copies when present (no compile), else this tree's front */
+  { char pre[PATH_MAX + 220], pren[PATH_MAX + 220];
+    snprintf(pre, sizeof pre, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
+    snprintf(pren, sizeof pren, "%s/prebuilt/eval-any/eval-any.names", self_aot);
+    if (exists(pre) && exists(pren) && copy_file(pre, eaw) && copy_file(pren, ean))
+      dprintf(log, "eval-any: prebuilt %s\n", pre);
+    else {
+      char *av[] = {vs, "compile", ea, "-o", eaw, 0};
+      ok = ok && snap_step(log, 0, av);
+    }
+  }
+  { char pre[PATH_MAX + 220], pren[PATH_MAX + 220], destn[PATH_MAX + 220];
+    snprintf(pre, sizeof pre, "%s/prebuilt/eval-any/eval-snap.wasm", self_aot);
+    snprintf(pren, sizeof pren, "%s/prebuilt/eval-any/eval-snap.names", self_aot);
+    snprintf(destn, sizeof destn, "%s/eval-snap.names", dir);
+    if (exists(pre) && copy_file(pre, ew)) {
+      if (exists(pren)) copy_file(pren, destn);
+      dprintf(log, "eval-snap: prebuilt %s\n", pre);
+    } else {
+      char *av[] = {vs, "compile", tool, "-o", ew, 0};
+      ok = ok && snap_step(log, 0, av);
+    }
+  }
+  ok = ok && exists(ean) && exists(eaw) && exists(ew);
   /* 2. instrumented at the snap point, run to it (the image's own fd_write dumps memory and globals), baked, compiled */
 #define WRUN(...) {w, "run", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W", \
                    "max-wasm-stack=67108864", __VA_ARGS__, 0}
@@ -1416,6 +1487,24 @@ int main(int argc, char **argv) {
   int clean = 0;
   if (!git_head(ROOT, head)) head[0] = 0;
   char real[PATH_MAX], mine[PATH_MAX], fronts[PATH_MAX + 16];
+#ifndef _WIN32
+  /* a standing -e entry, this commit's snap, or the packed eval-any: all before any front work, so a fresh
+   * clone's first -e does not compile attach-sourcemap or the form's e / e.threads (MEASURED 114 s before) */
+  {
+    int erc;
+    char seed0[PATH_MAX + 32];
+    snprintf(seed0, sizeof seed0, "%s/src/vs/main/front.wasm", ROOT);
+    if (exists(seed0) && (erc = eval_fast(seed0, argc, argv, head, 0)) >= 0) {
+      if (*head) snap_kick(argc, argv, head, self_aot);
+      return erc;
+    }
+    if ((erc = snap_run(argc, argv, head)) >= 0) return erc;
+    if ((erc = eval_any_run(argc, argv, self_aot)) >= 0) {
+      if (*head) snap_kick(argc, argv, head, self_aot);
+      return erc;
+    }
+  }
+#endif
   if (!front || !*front) {
     cache_root(cache, sizeof cache);
     if (!realpath(ROOT, real)) die(64, "the tree", strerror(errno));

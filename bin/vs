@@ -73,6 +73,19 @@ if [ "${VS_ENGINE:-}" != wasmtime ] && [ "${VS_BOOT:-1}" != 0 ] && [ ! -x "$n" ]
   rm -rf "$o/.boot"
 fi
 }
+# THE FIRST RUN FETCHES A PINNED ENGINE when one exists for this host (John 2026-12-01 2:48 PM ET): no compile.
+# Digest-pinned on r8-artifacts/engine-native (toolchain/engine-prebuilt/pin.h, the same shape as cc-wasm/pin.h).
+# A host without a pin, a digest mismatch, VS_PREBUILT=0 or VS_ENGINE=wasmtime falls through to vs_boot (clang.wasm).
+vs_prebuilt() {
+  [ "${VS_ENGINE:-}" = wasmtime ] && return 0
+  [ "${VS_PREBUILT:-1}" = 0 ] && return 0
+  [ -x "$n" ] && return 0
+  local r
+  case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; esac
+  [ -f "$r/toolchain/engine-prebuilt/fetch.sh" ] || return 0
+  bash "$r/toolchain/engine-prebuilt/fetch.sh" "$(cd "$r" && pwd)" || return 0
+}
+vs_prebuilt
 vs_boot
 # A `-e <form>` is THE -e ENTRY below even when the native engine is built (coordinator 10:56 AM ET 2026-12-01: an unseen
 # form on the native route waited 196 s for its program's native object, the leg route 2.8 s): its compiled-form entry,
