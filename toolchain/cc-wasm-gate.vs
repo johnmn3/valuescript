@@ -116,8 +116,9 @@
   (try
     (case step
       "linux" (linux t w)
+      "host" (linux t w)   ;; the same step on any host: the driver's default target is the host's (a Mac: Mach-O)
       "windows" (windows t w)
-      (do (println "usage: cc-wasm-gate linux|windows <tree> <work> (Mach-O builds run only on a Mac)") 2))
+      (do (println "usage: cc-wasm-gate linux|host|windows <tree> <work> (Mach-O builds run only on a Mac)") 2))
     (catch Exception e (println (str "GATE " step ": FAIL " (ex-message e))) 1)))
 
 (System/exit (run (vec *command-line-args*)))
