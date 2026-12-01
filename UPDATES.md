@@ -1535,3 +1535,42 @@ Next: the door's tests and its base/probe rows at one thread AND at four (main r
   Then the unit that closes that gap: C9 splits any vector of 118+ elements (prog-h-fold-floor 117) once there are two processors, and its slices are
   sub-vectors the door refuses — the go test and the slice's read are that unit, observed in THE SESSION before any pair.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 9:09 PM ET
+Lane: THE VECTOR DOOR — NOT requested for landing: its change list makes the compiler ~11x slower on programs with vector-reduce sites. Root cause found.
+Gate: door proven · NOT done, and it does not go to a landing request as built. Kernel pair · on integration since 8:54 PM (7895821ccc81).
+Moved: none since 7895821ccc81. perfc/p2b-vector-door @ d773bc0c7836 (unchanged; the pair below is linked from it).
+Evidence: on pair feb5d396ab26796d (the door's change list on a454d2f2ae8e; this box 4 cores; wasmtime leg, run cache off):
+  RUN TIME, one thread, bench/perfc/p2b_bar_rows.vs, v a 1,000-long vector, ns an element (main's shipped pair 9294ea75bffbbb6e → the door pair; ONE
+    process a side so far, load 2.7–4.2 — not yet a three-process claim):
+    (reduce + 0 (map inc v))   1,237 / 1,353 → 26.3      allocations an element 1.644 → 0.006      bar <= 30: under it
+    (reduce + 0 v)             1,332 / 1,492 → 34.5      allocations an element 1.653 → 0.015      bar <= 30: +4.5
+  TESTS on the pair (one file a run): par_light_steps 18/0 · par_ordered_steps 27/0 · mapcat_literal_inner 21/0 · mapcat_indexed_inner 14/0 ·
+    long_loop 16/0 · vector_door_test 22 passed, 4 failed — the same 22/4 under `vs test`, under VS_MAX_THREADS=1 and as
+    `vs run --max-threads 1` ("FAIL: (< n 50)" three times, "FAIL: (< (- n b) 50)" once). So the agent's line "the pins are one worker's" does
+    NOT hold on main's flag: at one thread four allocation pins are still red. Which four and why: not yet known.
+  THE DEFECT — COMPILE TIME (`vs compile bench/perfc/p2b_bar_rows.vs`, a 30-line program, one run each):
+    shipped pair 9294ea75bffbbb6e 22 s (load 1.4) · kernel pair fa6ad04c38609363, a bare probe pair with no door, 31 s (load 4.4) ·
+    door pair feb5d396ab26796d 356 s (load 4.4 → 1.6).
+    The test files show the same shape: files with vector-reduce sites took 5–7 minutes each on the door pair, files without took under a minute.
+    Compiled size of the same forms (the compile's own V rows, kernel pair → door pair): (defn sum [v] (reduce + 0 v)) 1,069 → 20,233 B ·
+    the same site inside a loop 1,919 → 40,367 B · the mapped sites 10,477 → 10,252 B (level) · the module 50,459 → 126,413 B.
+  WHERE THE TIME GOES (wasmtime --profile=perfmap, 100 gdb samples of the door pair's compile, names through the pair's .names): 84% of samples
+    are under vs.jit-wasm/w5-sc-elide? and 83% under w5-sc-pure? (jit_wasm.vs 11621–11655), with w5-rung-mt / w5-rung-let-mt / w5-rung-call-mt
+    beneath them. Read from the source: w5-rung-let-mt asks w5-sc-elide? of a let (a walk of its whole subtree) and then types the body, where every
+    nested let asks again; w5-sc-elide? itself types each init (w5-init-mt) after judging it pure, and w5-sc-pure? types a call before judging its
+    arguments — two descents a level. The door's leaf walk is seven guarded steps of nested lets in init position under six more lets and a loop,
+    so the cost multiplies by level. That analysis is on main today; the door's emitted shape is what reaches it.
+  THE FIX, at both producers, ONE change list and ONE link (not started; the route and the timings get observed in THE SESSION first):
+    (1) jit_wasm.vs: no re-proof inside a node already proven pure — the purity walk and the type walk stop re-descending each other
+        (answers unchanged; a compile-time bar joins the unit: the bar program within 1.2x of the kernel pair's 31 s).
+    (2) macros.vs: the door's leaf walk becomes one call a leaf (once per 32 elements) instead of seven inlined guarded steps a site, and the
+        step body is emitted once, not three times — the 20 KB a site comes down with it.
+  NOT in this unit, named so it is not lost: C9 splits any vector of 118+ elements (prog-h-fold-floor 117) once two processors are seen, into
+    slices that are re-packed copies (vec.vs vec_slice, Case P). test/vs/auto_par_scan_test.vs PINS that a plain sum over 1,000 elements splits, so
+    changing that rule needs measured thresholds and a ruling on those pins — it comes as its own unit with numbers.
+  AGENTS: all five are gone (two container restarts). I am carrying the door myself; P3's type table has only a census probe (two untracked files
+    in its worktree, no source edits) and is not being worked.
+Next: the rung fix + the door's smaller emission, observed in THE SESSION → one harvest, one link → proof with compile time as a named bar.
+Blocked: none
