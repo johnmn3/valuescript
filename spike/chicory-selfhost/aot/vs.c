@@ -546,6 +546,79 @@ static int stats_hold(const char *paths, const char *stats) {   /* the run cache
   }
   return n > 0 && !*p && !*s;
 }
+#ifdef _WIN32
+/* THE WARM -e IN-PROCESS (win32/vs_inproc_mesh.c): the mesh's stdout (fd 1) read through a pipe by a thread while it
+ * runs; its every exit is vs_inproc_exit, which prints that output as the spawned path below prints it */
+#include <ctype.h>
+#include <io.h>
+#include <pthread.h>
+int vs_inproc_mesh(int argc, char **argv);
+static int ip_rfd = -1, ip_out = -1;
+static char *ip_buf;
+static size_t ip_len, ip_cap;
+static pthread_t ip_reader;
+static void *ip_read(void *arg) {
+  (void) arg;
+  for (;;) {
+    if (ip_len == ip_cap) {
+      size_t nc = ip_cap ? ip_cap * 2 : 65536;
+      char *nb = realloc(ip_buf, nc);
+      if (!nb) break;
+      ip_buf = nb;
+      ip_cap = nc;
+    }
+    int k = _read(ip_rfd, ip_buf + ip_len, (unsigned) (ip_cap - ip_len));
+    if (k <= 0) break;
+    ip_len += (size_t) k;
+  }
+  return 0;
+}
+__attribute__((noreturn)) void vs_inproc_exit(int rc) {
+  static volatile long once;
+  if (__atomic_exchange_n(&once, 1, __ATOMIC_SEQ_CST)) for (;;) Sleep(1000);   /* the first exit prints; others wait */
+  fflush(stdout);
+  _dup2(ip_out, 1);   /* the pipe's last write end closed: the reader sees its end */
+  pthread_join(ip_reader, 0);
+  size_t len = ip_len;
+  char *out = ip_buf ? ip_buf : "";
+  while (len && out[len - 1] == '\n') len--;
+  if (rc == 0) {
+    if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
+      if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
+      fwrite(out, 1, len, stdout);
+      fputc('\n', stdout);
+    }
+  } else if (len) {
+    fwrite(out, 1, len, stdout);
+    fputc('\n', stdout);
+  }
+  fflush(stdout);
+  fflush(stderr);
+  ExitProcess((UINT) rc);
+}
+static int inproc_ok(const char *emb) {   /* the entry's embedder is this engine's own (AOT is <aot>/out/vs-aot) */
+  char mine[PATH_MAX + 32];
+  size_t l = strlen(AOT);
+  if (l < 6 || l + 20 >= sizeof mine) return 0;
+  snprintf(mine, sizeof mine, "%.*svs-embed-native.exe", (int) (l - 6), AOT);
+  for (const char *a = emb, *b = mine;; a++, b++) {
+    char x = *a == '\\' ? '/' : (char) tolower((unsigned char) *a), y = *b == '\\' ? '/' : (char) tolower((unsigned char) *b);
+    if (x != y) return 0;
+    if (!x) return 1;
+  }
+}
+static int inproc_run(int n, char **av) {
+  int pfd[2];
+  fflush(stdout);
+  if (_pipe(pfd, 65536, _O_BINARY | _O_NOINHERIT)) return -1;
+  ip_rfd = pfd[0];
+  if ((ip_out = _dup(1)) < 0) { _close(pfd[0]); _close(pfd[1]); return -1; }
+  if (pthread_create(&ip_reader, 0, ip_read, 0)) { _close(pfd[0]); _close(pfd[1]); _close(ip_out); return -1; }
+  if (_dup2(pfd[1], 1)) { _close(pfd[1]); _close(pfd[0]); pthread_join(ip_reader, 0); _close(ip_out); return -1; }
+  _close(pfd[1]);
+  vs_inproc_exit(vs_inproc_mesh(n - 1, av + 1));   /* av[0] the embedder, av[1] "mesh" */
+}
+#endif
 static int eval_fast(const char *front, int argc, char **argv) {
   const char *w = getenv("VS_WORKERS"), *x;
   if (argc < 3 || (strcmp(argv[1], "-e") && strcmp(argv[1], "--eval"))) return -1;
@@ -629,6 +702,9 @@ static int eval_fast(const char *front, int argc, char **argv) {
   if (dd < argc && dd + 1 < argc) { av[n++] = "--"; for (i = dd + 1; i < argc; i++) av[n++] = argv[i]; }
   av[n] = 0;
   setenv("VS_MESH_PREOPEN", CWD, 1);
+#ifdef _WIN32
+  if (inproc_ok(emb) && !getenv("VS_INPROC_MESH_OFF")) inproc_run(n, av);   /* runs and exits; -1: spawn below */
+#endif
   int pfd[2];
   if (pipe(pfd)) return -1;
   posix_spawn_file_actions_t fa;
