@@ -260,3 +260,251 @@
         [r n] (allocs (fn [] (td xf v)))]
     (is (= 800140000 r))
     (is (< n 150))))
+
+;; ── THE COMPILED SITE (analyzer.vs f6-c9-xsum-form): a + site whose stages are the kernel's ops asks core first, with the
+;; ops written at compile time; anything core does not serve runs the site as it was. Every expected value is JVM Clojure
+;; 1.12's (sites.clj on this box, 2026-12-01): 16 sites over 10 sources — a 100,000-long vector, which the fold splits into
+;; ranges where it has a second processor; a 70,000-long one holding a Long past the INT32 box, which a slice refuses.
+(defn s-map-inc [v] (reduce + 0 (map inc v)))
+(defn s-map-dec-noinit [v] (reduce + (map dec v)))
+(defn s-filter-odd [v] (reduce + 0 (filter odd? v)))
+(defn s-remove-even-map-inc [v] (reduce + 5 (remove even? (map inc v))))
+(defn s-threaded [v] (->> v (map inc) (filter even?) (reduce +)))
+(defn s-pos-nonzero-dec [v] (reduce + 0 (remove zero? (filter pos? (map dec v)))))
+(defn s-neg-seed-sym [v] (let [k 7] (reduce + k (filter neg? v))))
+(defn s-shadowed-inc [v] (let [inc dec] (reduce + 0 (map inc v))))
+(defn s-seven-maps [v] (reduce + 0 (map inc (map inc (map inc (map inc (map inc (map inc (map inc v)))))))))
+(defn s-eight-maps [v] (reduce + 0 (map inc (map inc (map inc (map inc (map inc (map inc (map inc (map inc v))))))))))
+(defn s-remove-pos [v] (reduce + 0 (remove pos? v)))
+(defn s-remove-neg [v] (reduce + 0 (remove neg? v)))
+(defn s-zero-after-dec [v] (reduce + 100 (filter zero? (map dec v))))
+(defn s-remove-odd [v] (reduce + 0 (remove odd? v)))
+(defn s-even-after-dec [v] (reduce + 0 (filter even? (map dec v))))
+(defn s-double-seed [v] (reduce + 0.5 (map inc v)))
+
+(def sites
+  {"map-inc" s-map-inc "map-dec-noinit" s-map-dec-noinit "filter-odd" s-filter-odd
+   "remove-even-map-inc" s-remove-even-map-inc "threaded" s-threaded "pos-nonzero-dec" s-pos-nonzero-dec
+   "neg-seed-sym" s-neg-seed-sym "shadowed-inc" s-shadowed-inc "seven-maps" s-seven-maps "eight-maps" s-eight-maps
+   "remove-pos" s-remove-pos "remove-neg" s-remove-neg "zero-after-dec" s-zero-after-dec "remove-odd" s-remove-odd
+   "even-after-dec" s-even-after-dec "double-seed" s-double-seed})
+
+(def site-srcs
+  {"v1000" (vec (range 1000))
+   "neg" (vec (map (fn [i] (- i 500)) (range 1000)))
+   "v100000" (vec (range 100000))
+   "empty" []
+   "one" [7]
+   "dbl" (assoc (vec (range 1000)) 500 500.5)
+   "big" (assoc (vec (range 1000)) 300 3000000000)
+   "big70k" (assoc (vec (range 70000)) 40000 3000000000)
+   "lst" (apply list (range 100))
+   "rng" (range 100)})
+
+;; [site source Clojure's answer]
+(def site-expected
+  [["map-inc" "v1000" 500500]
+   ["map-inc" "neg" 500]
+   ["map-inc" "v100000" 5000050000]
+   ["map-inc" "empty" 0]
+   ["map-inc" "one" 8]
+   ["map-inc" "dbl" 500500.5]
+   ["map-inc" "big" 3000500200]
+   ["map-inc" "big70k" 5449995000]
+   ["map-inc" "lst" 5050]
+   ["map-inc" "rng" 5050]
+   ["map-dec-noinit" "v1000" 498500]
+   ["map-dec-noinit" "neg" -1500]
+   ["map-dec-noinit" "v100000" 4999850000]
+   ["map-dec-noinit" "empty" 0]
+   ["map-dec-noinit" "one" 6]
+   ["map-dec-noinit" "dbl" 498500.5]
+   ["map-dec-noinit" "big" 3000498200]
+   ["map-dec-noinit" "big70k" 5449855000]
+   ["map-dec-noinit" "lst" 4850]
+   ["map-dec-noinit" "rng" 4850]
+   ["filter-odd" "v1000" 250000]
+   ["filter-odd" "neg" 0]
+   ["filter-odd" "v100000" 2500000000]
+   ["filter-odd" "empty" 0]
+   ["filter-odd" "one" 7]
+   ["filter-odd" "dbl" :throws]
+   ["filter-odd" "big" 250000]
+   ["filter-odd" "big70k" 1225000000]
+   ["filter-odd" "lst" 2500]
+   ["filter-odd" "rng" 2500]
+   ["remove-even-map-inc" "v1000" 250005]
+   ["remove-even-map-inc" "neg" 5]
+   ["remove-even-map-inc" "v100000" 2500000005]
+   ["remove-even-map-inc" "empty" 5]
+   ["remove-even-map-inc" "one" 5]
+   ["remove-even-map-inc" "dbl" :throws]
+   ["remove-even-map-inc" "big" 3000249705]
+   ["remove-even-map-inc" "big70k" 4224960005]
+   ["remove-even-map-inc" "lst" 2505]
+   ["remove-even-map-inc" "rng" 2505]
+   ["threaded" "v1000" 250500]
+   ["threaded" "neg" 500]
+   ["threaded" "v100000" 2500050000]
+   ["threaded" "empty" 0]
+   ["threaded" "one" 8]
+   ["threaded" "dbl" :throws]
+   ["threaded" "big" 250500]
+   ["threaded" "big70k" 1225035000]
+   ["threaded" "lst" 2550]
+   ["threaded" "rng" 2550]
+   ["pos-nonzero-dec" "v1000" 498501]
+   ["pos-nonzero-dec" "neg" 124251]
+   ["pos-nonzero-dec" "v100000" 4999850001]
+   ["pos-nonzero-dec" "empty" 0]
+   ["pos-nonzero-dec" "one" 6]
+   ["pos-nonzero-dec" "dbl" 498501.5]
+   ["pos-nonzero-dec" "big" 3000498201]
+   ["pos-nonzero-dec" "big70k" 5449855001]
+   ["pos-nonzero-dec" "lst" 4851]
+   ["pos-nonzero-dec" "rng" 4851]
+   ["neg-seed-sym" "v1000" 7]
+   ["neg-seed-sym" "neg" -125243]
+   ["neg-seed-sym" "v100000" 7]
+   ["neg-seed-sym" "empty" 7]
+   ["neg-seed-sym" "one" 7]
+   ["neg-seed-sym" "dbl" 7]
+   ["neg-seed-sym" "big" 7]
+   ["neg-seed-sym" "big70k" 7]
+   ["neg-seed-sym" "lst" 7]
+   ["neg-seed-sym" "rng" 7]
+   ["shadowed-inc" "v1000" 498500]
+   ["shadowed-inc" "neg" -1500]
+   ["shadowed-inc" "v100000" 4999850000]
+   ["shadowed-inc" "empty" 0]
+   ["shadowed-inc" "one" 6]
+   ["shadowed-inc" "dbl" 498500.5]
+   ["shadowed-inc" "big" 3000498200]
+   ["shadowed-inc" "big70k" 5449855000]
+   ["shadowed-inc" "lst" 4850]
+   ["shadowed-inc" "rng" 4850]
+   ["seven-maps" "v1000" 506500]
+   ["seven-maps" "neg" 6500]
+   ["seven-maps" "v100000" 5000650000]
+   ["seven-maps" "empty" 0]
+   ["seven-maps" "one" 14]
+   ["seven-maps" "dbl" 506500.5]
+   ["seven-maps" "big" 3000506200]
+   ["seven-maps" "big70k" 5450415000]
+   ["seven-maps" "lst" 5650]
+   ["seven-maps" "rng" 5650]
+   ["eight-maps" "v1000" 507500]
+   ["eight-maps" "neg" 7500]
+   ["eight-maps" "v100000" 5000750000]
+   ["eight-maps" "empty" 0]
+   ["eight-maps" "one" 15]
+   ["eight-maps" "dbl" 507500.5]
+   ["eight-maps" "big" 3000507200]
+   ["eight-maps" "big70k" 5450485000]
+   ["eight-maps" "lst" 5750]
+   ["eight-maps" "rng" 5750]
+   ["remove-pos" "v1000" 0]
+   ["remove-pos" "neg" -125250]
+   ["remove-pos" "v100000" 0]
+   ["remove-pos" "empty" 0]
+   ["remove-pos" "one" 0]
+   ["remove-pos" "dbl" 0]
+   ["remove-pos" "big" 0]
+   ["remove-pos" "big70k" 0]
+   ["remove-pos" "lst" 0]
+   ["remove-pos" "rng" 0]
+   ["remove-neg" "v1000" 499500]
+   ["remove-neg" "neg" 124750]
+   ["remove-neg" "v100000" 4999950000]
+   ["remove-neg" "empty" 0]
+   ["remove-neg" "one" 7]
+   ["remove-neg" "dbl" 499500.5]
+   ["remove-neg" "big" 3000499200]
+   ["remove-neg" "big70k" 5449925000]
+   ["remove-neg" "lst" 4950]
+   ["remove-neg" "rng" 4950]
+   ["zero-after-dec" "v1000" 100]
+   ["zero-after-dec" "neg" 100]
+   ["zero-after-dec" "v100000" 100]
+   ["zero-after-dec" "empty" 100]
+   ["zero-after-dec" "one" 100]
+   ["zero-after-dec" "dbl" 100]
+   ["zero-after-dec" "big" 100]
+   ["zero-after-dec" "big70k" 100]
+   ["zero-after-dec" "lst" 100]
+   ["zero-after-dec" "rng" 100]
+   ["remove-odd" "v1000" 249500]
+   ["remove-odd" "neg" -500]
+   ["remove-odd" "v100000" 2499950000]
+   ["remove-odd" "empty" 0]
+   ["remove-odd" "one" 0]
+   ["remove-odd" "dbl" :throws]
+   ["remove-odd" "big" 3000249200]
+   ["remove-odd" "big70k" 4224925000]
+   ["remove-odd" "lst" 2450]
+   ["remove-odd" "rng" 2450]
+   ["even-after-dec" "v1000" 249500]
+   ["even-after-dec" "neg" -500]
+   ["even-after-dec" "v100000" 2499950000]
+   ["even-after-dec" "empty" 0]
+   ["even-after-dec" "one" 6]
+   ["even-after-dec" "dbl" :throws]
+   ["even-after-dec" "big" 249500]
+   ["even-after-dec" "big70k" 1224965000]
+   ["even-after-dec" "lst" 2450]
+   ["even-after-dec" "rng" 2450]
+   ["double-seed" "v1000" 500500.5]
+   ["double-seed" "neg" 500.5]
+   ["double-seed" "v100000" 5.0000500005E9]
+   ["double-seed" "empty" 0.5]
+   ["double-seed" "one" 8.5]
+   ["double-seed" "dbl" 500501.0]
+   ["double-seed" "big" 3.0005002005E9]
+   ["double-seed" "big70k" 5.4499950005E9]
+   ["double-seed" "lst" 5050.5]
+   ["double-seed" "rng" 5050.5]])
+
+(deftest every-compiled-site-answers-clojures
+  (doseq [[sn vn want] site-expected]
+    (let [f (get sites sn) v (get site-srcs vn)]
+      (testing (str sn " over " vn)
+        (if (= want :throws)
+          (is (thrown? Exception (f v)))
+          (is (= want (f v))))))))
+
+(deftest a-held-run-over-a-long-vector-answers-the-same
+  (let [v (get site-srcs "v100000")]
+    (is (= 5000050000 (td (map inc) v)))
+    (is (= 2500000000 (td (comp (map inc) (filter odd?)) v)))
+    (is (= 12 (td (comp (filter odd?) (map inc) (take 3)) v)))
+    (is (= (s-map-inc (get site-srcs "big70k")) (td (map inc) (get site-srcs "big70k"))))))
+
+(deftest a-compiled-site-of-numeric-ops-builds-nothing-an-element
+  (let [v (vec (range 1000))
+        [r n] (allocs (fn [] (s-map-inc v)))]
+    (is (= 500500 r))
+    (is (< n 150)))
+  (let [v (vec (range 1000))
+        [r n] (allocs (fn [] (s-pos-nonzero-dec v)))]
+    (is (= 498501 r))
+    (is (< n 150))))
+
+;; A RANGE SLICE IS NEVER ANSWERED FROM THE CONTENT CACHE (core.vs prog-h-vd-los): with the fold's cache armed, two vectors
+;; of one length through one site answer their own sums — a slice is named by the Long it starts at, which has no content
+;; key. (Where the run has one processor nothing is split and the rows hold as plain sums.)
+(defn s-sum [v] (reduce + 0 v))
+(deftest range-slices-are-never-answered-from-the-content-cache
+  (let [a (vec (range 100000))
+        b (vec (map (fn [i] (* 2 i)) (range 100000)))]
+    (vs.core/fold-cache-arm!)
+    (try
+      (is (= 5000050000 (s-map-inc a)))
+      (is (= 10000000000 (s-map-inc b)))
+      (is (= 5000050000 (s-map-inc a)))
+      (is (= 4999950000 (s-sum a)))
+      (is (= 9999900000 (s-sum b)))
+      (is (= 5000050000 (td (map inc) a)))
+      (is (= 10000000000 (td (map inc) b)))
+      ;; the disarm is the atom itself: (vs.core/fold-cache-arm! false) trips on the shipped pair fa6ad04c (RUN-TRIP
+      ;; vs.core/fold-cache-arm!, measured 2026-12-01 — the 1-arity is not linked; reported, not this unit's)
+      (finally (reset! vs.core/prog-h-fold-cache nil)))))

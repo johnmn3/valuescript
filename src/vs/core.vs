@@ -19265,11 +19265,11 @@
             (if (if (rt-num? n) (= (rt-nkind n) 0) false) (if (< n 0) 0 n) -2))
           (recur (+ k 1)))
         -1))))
-;; init plus what the run of ops makes of v's elements, or :vs.fold/rerun (above). ONE loop, every variable a long: i the
-;; element's index, k the stage it stands at (-1 the next element is to be read, -2 this one ended), x its value, acc the
+;; init plus what the run of ops makes of v's elements [lo, hi), or :vs.fold/rerun (above). ONE loop, every variable a long: i
+;; the element's index, k the stage it stands at (-1 the next element is to be read, -2 this one ended), x its value, acc the
 ;; sum, lf / le the leaf in hand and its end, sv the served run's end, tk the take's count left (-1 none).
 ;; ITS ARITHMETIC IS THE TOWER'S ROWS BY NAME, as prog-h-vd-run's.
-(defn prog-h-xfc-sum [v init ops0 ns0 tk0]
+(defn prog-h-xfc-sum [v lo0 hi0 init ops0 ns0 tk0]
   (let [a (num-long (rt-addr v))]
     (if (if (num-gt a 65535)
           (if (num-equals (mmap/i32 a) 1431655765)
@@ -19282,13 +19282,14 @@
             ops (num-long ops0)
             ns (num-long ns0)
             n (mmap/i32 (num-add r 257))
+            hi (num-long hi0)
             t0 (num-sub n (mmap/i32 (num-add r 265)))
             sh (mmap/i32 (num-add r 261))
             hi62 (num-shl 1 62)
             lo62 (num-sub 0 hi62)
-            s (loop [i 0 k -1 x 0 acc (num-long init) lf 0 le 0 sv 0 tk (num-long tk0)]
+            s (loop [i (num-long lo0) k -1 x 0 acc (num-long init) lf 0 le 0 sv 0 tk (num-long tk0)]
                 (if (num-equals k -1)
-                  (if (num-lt i n)
+                  (if (num-lt i hi)
                     (if (num-lt i le)
                       (recur i 0 (mmap/i32 (num-add (mmap/i32 (num-add lf (num-add 281 (num-mul 64 (num-band i 31))))) 16)) acc lf le sv tk)
                       (let [sv2 (if (num-lt i sv) sv (num-add (num-band i -32) (num-mul 32 (num-long (prog-h-vd-run v (num-shr i 5))))))]
@@ -19326,6 +19327,7 @@
         (if (num-equals s hi62) :vs.fold/rerun s))
       :vs.fold/rerun)))
 ;; the run r over c from init by the chunk-level step, or :vs.fold/rerun
+(declare prog-h-xfc-run)
 (defn prog-h-xfc-try [r init c]
   (if (rt-vec? c)
     (let [ops (prog-h-xfc-ops r)]
@@ -19336,12 +19338,12 @@
             :vs.fold/rerun
             (if (= tk 0)
               (if (prog-h-c9-small? init 62) init :vs.fold/rerun)
-              (prog-h-xfc-sum c init ops (prog--quot--2 (- (rt-hof-len r) 1) 5) tk))))))
+              (prog-h-xfc-run c init ops (prog--quot--2 (- (rt-hof-len r) 1) 5) tk))))))
     :vs.fold/rerun))
 ;; THE STAGE-LESS + SITE OVER A VECTOR (perf-C 2026-12-01; analyzer.vs f6-c9-emit asks this first): the sum, or
 ;; :vs.fold/rerun for anything prog-h-vd-sum-range does not serve — then the site runs as it did. On one processor, or
 ;; under two slices of prog-h-vsum-floor elements, it is the range kernel over the whole vector on the calling thread. More
-;; is the fold: the slices are RANGES OF THE PARENT — [lo hi], cut at leaves (K rounded up to 32) — each summed from 0 by
+;; is the fold: the slices are RANGES OF THE PARENT — [lo, lo + K), cut at leaves (K rounded up to 32) — each summed from 0 by
 ;; the range kernel where it lies, the partials joined in order by C9's checked + (prog-h-c9-comb); a slice the kernel
 ;; refuses throws the fold's deopt, a partial past ±2^62 answers it, and either is :vs.fold/rerun here.
 ;; THE FLOOR IS THIS KERNEL'S, MEASURED (the hand shape over the shipped pair's own fold engine, 4 cores,
@@ -19349,26 +19351,58 @@
 ;; slices ~0.7 ms and ~625 allocations whatever the slices hold — a 1,000-long vector 736 ns an element split against 27
 ;; whole, 65,536 39 against 24, 1,048,576 17 against 46. So a slice is at least 32,768 elements, about a millisecond.
 (def prog-h-vsum-floor 32768)
+;; n elements cut for w workers as RANGES OF THE PARENT. prog-h-vd-k: the slice size, a multiple of 32 (a leaf) no smaller
+;; than the floor. prog-h-vd-los: the slices, EACH NAMED BY THE LONG IT STARTS AT (its end is min(n, lo + k), worked out by
+;; the slice fn) and never by a [lo hi] vector: the engine's content cache (prog-h-fold-slice-key, armed by
+;; fold-cache-arm!) keys a vector slice by its own address as the content it holds, and a pair of bounds holds nothing of
+;; the parent — two vectors of one length would answer each other's partials. A Long has no key and is never cached.
+(defn prog-h-vd-k [n w]
+  (* 32 (prog--quot--2 (+ (prog--max--2 prog-h-vsum-floor (prog--quot--2 (+ n (dec w)) w)) 31) 32)))
+(defn prog-h-vd-los [n k]
+  (loop [i 0 acc (rt-vec0)]
+    (if (< i n) (recur (+ i k) (rt-vconj acc i)) acc)))
 (defn prog-h-c9-vsum [init v]
   (if (rt-vec? v)
     (let [n (rt-vcount v)
-          w (prog--available-processors--0)]
-      (if (if (< w 2) true (< n (* 2 prog-h-vsum-floor)))
+          w (if (< n (* 2 prog-h-vsum-floor)) 1 (prog--available-processors--0))]
+      (if (< w 2)
         (prog-h-vd-sum-range v 0 n init)
         (if (prog-h-c9-small? init 62)
-          (let [k (* 32 (prog--quot--2 (+ (prog--max--2 prog-h-vsum-floor (prog--quot--2 (+ n (dec w)) w)) 31) 32))
-                slices (loop [i 0 acc (rt-vec0)]
-                         (if (< i n)
-                           (recur (+ i k) (rt-vconj acc (prog--vector--2 i (prog--min--2 n (+ i k)))))
-                           acc))
+          (let [k (prog-h-vd-k n w)
                 r (prog-h-fold-site (fn [a p] (prog-h-c9-comb 1 (rt-nil) a p))
-                                    (fn [s]
-                                      (let [p (prog-h-vd-sum-range v (prog--nth--2 s 0) (prog--nth--2 s 1) 0)]
+                                    (fn [lo]
+                                      (let [p (prog-h-vd-sum-range v lo (prog--min--2 n (+ lo k)) 0)]
                                         (if (rt-ident? p :vs.fold/rerun) (prog-h-fold-deopt!) (prog--vector--1 p))))
-                                    slices init (fn [] :vs.fold/rerun))]
+                                    (prog-h-vd-los n k) init (fn [] :vs.fold/rerun))]
             (if (rt-ident? r :vs.fold/c9-deopt) :vs.fold/rerun r))
           :vs.fold/rerun)))
     :vs.fold/rerun))
+;; THE CHUNK KERNEL'S RUN (perf-C 2026-12-01): ops over the whole of v on the calling thread, or — a run with no take, over
+;; at least two slices of the floor, with a second processor — the fold over RANGES OF THE PARENT as prog-h-c9-vsum's: each
+;; slice the same kernel from 0 where it lies, the partials joined in order by C9's checked +. A take is stateful across
+;; the run and is never split. MEASURED before (pair a03316e9f0e62b8e, four threads, a 65,536-long vector,
+;; bench/perfc/runs-2026-12-01/vec-cursor-proof-a03316e9f0e62b8e.txt): (reduce + 0 (map inc v)) 2,029-2,164 ns and 2.03
+;; allocations an element — its split copied the vector into slices and ran a boxed step — against 200-216 on one thread.
+(defn prog-h-xfc-run [v init ops ns tk]
+  (let [n (rt-vcount v)
+        w (if (if (< n (* 2 prog-h-vsum-floor)) true (not (= tk -1))) 1 (prog--available-processors--0))]
+    (if (< w 2)
+      (prog-h-xfc-sum v 0 n init ops ns tk)
+      (if (prog-h-c9-small? init 62)
+        (let [k (prog-h-vd-k n w)
+              r (prog-h-fold-site (fn [a p] (prog-h-c9-comb 1 (rt-nil) a p))
+                                  (fn [lo]
+                                    (let [p (prog-h-xfc-sum v lo (prog--min--2 n (+ lo k)) 0 ops ns -1)]
+                                      (if (rt-ident? p :vs.fold/rerun) (prog-h-fold-deopt!) (prog--vector--1 p))))
+                                  (prog-h-vd-los n k) init (fn [] :vs.fold/rerun))]
+          (if (rt-ident? r :vs.fold/c9-deopt) :vs.fold/rerun r))
+        :vs.fold/rerun))))
+;; THE MAPPED + SITE OVER A VECTOR (analyzer.vs f6-c9-xsum-form asks this first): a compiled (reduce + INIT (map inc v)) /
+;; (filter odd? …) / (remove zero? …) chain whose every stage is one of the kernel's ops arrives with OPS written at compile
+;; time (a stage in each four bits, the stage an element meets first lowest) and NS their count — no transducer is built and
+;; nothing closes over the frame. The sum, or :vs.fold/rerun and the site runs as written.
+(defn prog-h-c9-xsum [init v ops ns]
+  (if (rt-vec? v) (prog-h-xfc-run v init ops ns -1) :vs.fold/rerun))
 ;; ONE SLICE NEEDS NO PLAN (perf-C 2026-11-30): a kernel vector whose count is at most the chunk size K is one slice, and one
 ;; slice reruns the written form — so the test is made on the count, before prog-h-fold-slices-of builds the plan (a split,
 ;; a subvec of the whole vector, the slices vector). MEASURED before (P2b, pair 243b587546a53af5, one worker): ~10 us and 15

@@ -9395,6 +9395,52 @@
               (f6-c9-core? h "partition-by" cx) (f6-c9-core? h "partition-all" cx)))
         false))
     false))
+;; THE MAPPED + SITE ASKS CORE FIRST (perf-C 2026-12-01). A + site whose chain is re-spelled for THE FOLD ROUTE, whose
+;; base is a symbol (a range call or any other source F1 reads in place is left to F1) and whose every stage is map inc /
+;; dec or filter / remove of odd? even? pos? neg? zero? — clojure.core's, not a local's and not redefined — is one call
+;; first: (vs.core/prog-h-c9-xsum INIT b OPS NS), the stages written as the chunk kernel's ops (core.vs prog-h-xfc-sum: a
+;; stage in each four bits, the one an element meets first lowest; at most seven, so OPS is under 2^28). Core answers the
+;; sum of a kernel vector of longs — one loop over its leaves, split across the workers as ranges of the vector — or
+;; :vs.fold/rerun for anything else, and then ED, the site as it was emitted before, runs. INIT is a number or a symbol
+;; (read twice at most, never evaluated twice). MEASURED before (pair a03316e9f0e62b8e, a 65,536-long vector,
+;; bench/perfc/runs-2026-12-01/vec-cursor-proof-a03316e9f0e62b8e.txt): (reduce + 0 (map inc v)) 200-216 ns an element on
+;; one thread and 2,029-2,164 on four, where its split copied the vector and ran a boxed step.
+(defn f6-c9-xsum-op [st cx]
+  (let [hn (reader-symbol-name (form-nth st 0))
+        g (form-nth st 1)]
+    (cond
+      (= hn "map") (cond (f6-c9-core? g "inc" cx) 1 (f6-c9-core? g "dec" cx) 2 :else 0)
+      (= hn "filter") (cond (f6-c9-core? g "odd?" cx) 3 (f6-c9-core? g "even?" cx) 4 (f6-c9-core? g "pos?" cx) 5
+                            (f6-c9-core? g "neg?" cx) 6 (f6-c9-core? g "zero?" cx) 7 :else 0)
+      (= hn "remove") (cond (f6-c9-core? g "odd?" cx) 4 (f6-c9-core? g "even?" cx) 3 (f6-c9-core? g "pos?" cx) 11
+                            (f6-c9-core? g "neg?" cx) 12 (f6-c9-core? g "zero?" cx) 13 :else 0)
+      :else 0)))
+(defn f6-c9-xsum-form [code init ch ed cx]
+  (let [stages (form-nth ch 1)
+        n (form-count stages)
+        b (form-nth ch 0)]
+    (if (if (= code 1)
+          (if (< n 8)
+            (if (reader-symbol? b) (if (nil? init) true (if (number? init) true (reader-symbol? init))) false)
+            false)
+          false)
+      ;; the stages are outermost first; the kernel's stage 0 is the innermost
+      (let [ops (loop [j (- n 1) mul 1 ops 0]
+                  (if (< j 0)
+                    ops
+                    (let [op (f6-c9-xsum-op (form-nth stages j) cx)]
+                      (if (= op 0) nil (recur (- j 1) (* mul 16) (+ ops (* op mul)))))))]
+        (if (nil? ops)
+          ed
+          (let [rs (vs.reader-host/sym "rs--vs-c9" nil)]
+            (make-list (accumulator-3 (reader-symbol "let")
+                                      (make-vector (accumulator-2 rs (make-list (accumulator-5 (vs.reader-host/sym "prog-h-c9-xsum" "vs.core")
+                                                                                               (if (nil? init) 0 init) b ops n))))
+                                      (make-list (accumulator-4 (reader-symbol "if")
+                                                                (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rs
+                                                                                          (vs.reader-host/keyword "rerun" "vs.fold")))
+                                                                ed rs)))))))
+      ed)))
 ;; the site's emission, or nil (the form stays as written and the walk goes on into it)
 (defn f6-c9-site [x cx]
   (if (if (form-list? x) (if (> (form-count x) 1) (not (f1-local? (form-nth cx 0) " c9-off")) false) false)
@@ -9412,7 +9458,7 @@
                         ed (f6-c9-eduction-form code x rf init ch)]
                     (if (nil? ed)
                       (if (f6-c9-refused-stage? ch cx) nil (f6-c9-emit code x rf init ch cx))
-                      ed))))
+                      (f6-c9-xsum-form code init ch ed cx)))))
         (if (f6-c9-core? h "frequencies" cx) (= n 2) false)
         (let [ch (f6-c9-chain (form-nth x 1) cx)]
           (if (nil? ch) nil (f6-c9-emit 6 x nil nil ch cx)))
