@@ -8,6 +8,11 @@ on:
   push:
     branches: [release/r4-windows]
   workflow_dispatch:
+    inputs:
+      fresh:
+        description: 'no actions/cache restore: the first run builds the front and the program from nothing (the receipt run)'
+        type: boolean
+        default: false
 jobs:
   gate:
     runs-on: windows-latest
@@ -54,8 +59,19 @@ jobs:
           W=wabt-1.0.39-windows-x64.tar.gz; U=https://github.com/WebAssembly/wabt/releases/download/1.0.39
           curl -fsSLo $A/out/$W $U/$W && curl -fsSLo $A/out/$W.sha256 $U/$W.sha256
           (cd $A/out && sha256sum -c $W.sha256 && mkdir -p wabt && tar -xzf $W -C wabt --strip-components=1)
+          printf 'int main(void) { return 0; }\n' > $A/out/noop.c && gcc -O2 -static -o $A/out/noop.exe $A/out/noop.c   # the spawn floor
           ls -la $A/out $A/out/wabt/bin
           echo "$(cygpath -w /mingw64/bin)" >> "$GITHUB_PATH"   # gcc for the run-time module builds (self-nativizing)
+      # ITERATION SPEED, not a gate change: the run-time cache (~/.cache/vs: the front's and the programs' module objects,
+      # content-keyed) restored by the sources' digest; a fresh run (workflow_dispatch fresh=true) restores nothing
+      - name: the run-time cache (restore)
+        id: vscache
+        if: ${{ !inputs.fresh }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/vs
+          key: vs-cache-${{ runner.os }}-${{ hashFiles('src/**', 'toolchain/**', 'bin/**', 'spike/chicory-selfhost/aot/**') }}
+          restore-keys: vs-cache-${{ runner.os }}-
       - name: the gate
         shell: pwsh
         run: |
@@ -63,6 +79,7 @@ jobs:
           $r = "windows-gate-actions.txt"
           "run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID  commit $env:GITHUB_SHA" | Tee-Object $r
           "gcc: $((Get-Command gcc).Source)  java: $((Get-Command java).Source)" | Tee-Object -Append $r
+          "cache: $(if ('${{ inputs.fresh }}' -eq 'true') { 'FRESH (none restored)' } elseif ('${{ steps.vscache.outputs.cache-matched-key }}') { 'restored ${{ steps.vscache.outputs.cache-matched-key }} (exact: ${{ steps.vscache.outputs.cache-hit }})' } else { 'none (a miss: fresh)' })" | Tee-Object -Append $r
           # the stack-overflow trap first (minutes, not the self-build's tens): Linux "vs-load: trap: call stack exhausted (or a native fault)", exit 134
           & "$out\wabt\bin\wat2wasm.exe" --enable-threads --enable-exceptions spike/chicory-selfhost/aot/test/traps.wat -o traps.wasm
           $tp = & "$out\vs-aot.exe" traps.wasm p 2>&1 | Out-String; $cp = $LASTEXITCODE
@@ -86,9 +103,23 @@ jobs:
           $t3 = Measure-Command { $o3 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c3 = $LASTEXITCODE
           "second run (vs.exe): [$($o2.Trim())] exit $c2 in $([int]$t2.TotalMilliseconds) ms" | Tee-Object -Append $r
           "third run (vs.exe): [$($o3.Trim())] exit $c3 in $([int]$t3.TotalMilliseconds) ms" | Tee-Object -Append $r
+          # the warm run's story (diagnostic only): the spawn floor, five more runs, the mesh's own phases
+          $tn = Measure-Command { & "$out\noop.exe" | Out-String }
+          "spawn floor (noop.exe under Measure-Command): $([int]$tn.TotalMilliseconds) ms" | Tee-Object -Append $r
+          $ts = 1..5 | ForEach-Object { [int](Measure-Command { & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }).TotalMilliseconds }
+          "five more warm runs (vs.exe): $($ts -join ' ') ms" | Tee-Object -Append $r
+          $env:VS_MESH_STATS = '1'; $sx = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; Remove-Item Env:VS_MESH_STATS
+          "VS_MESH_STATS=1 run: [$($sx.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
+          "cores: $([Environment]::ProcessorCount)" | Tee-Object -Append $r
           $pass = ($c1 -eq 0 -and $c2 -eq 0 -and $s1.Trim() -eq "6" -and $o2.Trim() -eq "6" -and $t2.TotalMilliseconds -le 50)
           "GATE: $(if ($pass) { 'PASS' } else { 'FAIL' })" | Tee-Object -Append $r
           if (-not $pass) { exit 1 }
+      - name: the run-time cache (save)
+        if: ${{ always() && !inputs.fresh && steps.vscache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/vs
+          key: vs-cache-${{ runner.os }}-${{ hashFiles('src/**', 'toolchain/**', 'bin/**', 'spike/chicory-selfhost/aot/**') }}
       - name: the build logs (on failure)
         if: failure() || cancelled()
         shell: pwsh
