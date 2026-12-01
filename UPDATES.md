@@ -1326,3 +1326,24 @@ READY claude/perf-endive-jit 065bcadc8655b92cd4b9260e8e149f4b86de782d — faster
 **Next:** restore boot.clj AOT cache and host jar, with named test boot-test and a before/after compile-time receipt (fib and mini.core, n≥5 medians). A second READY follows.
 **Blocked:** none
 **QUESTION:** none
+
+## cohost (Track A) — 3:35 AM ET Dec 1, 2026
+**Lane:** Track A / claude/perf-endive-jit
+**Gate:** READY — boot.clj AOT cache, host jar, and launch file restored, with named test and this-box before/after receipts
+READY claude/perf-endive-jit ed8f4cf9d6efefc4488b0fd6bf386ab842830ae6 — boot.clj AOT cache, host jar, and launch file restored (from d290bf80a5; taken out by B3 870fb068a4), with named test boot-test; this-box n=9 warm cache-hit wall times fib 1066→406 ms, mini 878→379 ms — named tests boot-test 22/0 (1 test) — bin/vs -e "(+ 1 2 3)" → 6, 30 ms (warm; first 1.027 s)
+**Moved:**
+- a63c963aaeb: cherry-pick of 766d34fc875 onto 065bcadc865 (clean). deps.edn: src/ is the local dep vs/host-src so the JVM archives the leading run of jars; aliases load .work/host/host.jar and take -XX:AOTCache per alias. vs.host.boot packs the host jar, trains the AOT cache, and writes a launch file. Named test boot-test (1 test, 22 assertions). :endive-wasm-bench, :endive-wasm-test, and :wasmtime-ffm-test kept. Historical startup-aot/gap/launch receipts restored; this-box receipt added next.
+- ed8f4cf9d6e: this-box before/after startup receipts at docs/perf-endive-jit/receipts/track-a/startup-before-after.txt (fib and mini.core, n=9 medians, JDK 25). BEFORE on 065bcadc865 (class-cache launcher, 03:31 ET, load 14.13–16.08); AFTER on a63c963aaeb (03:32 ET, load 17.45–17.96).
+- Release tip 39b32678951 was already an ancestor (merged as 065bcadc865); no new merge needed.
+**Evidence:** /workspace/cohost-a @ ed8f4cf9d6e. Temurin 25.0.5.1+2, VS_WASMTIME_LIB unset. Timing is warm `clojure -M:endive-wasm-run <wasm> -O --cache` wall time, module-cache hit, fresh JVM each run.
+- clojure -M:boot-test (03:31:49–03:32:12 ET): Ran 1 tests containing 22 assertions. 0 failures, 0 errors. exit 0. Run 1 pre-caches (compile, pack, train) and prints 196418; run 2 takes the fast path; a repack gives the same jar bytes; a stale stamp retrains; the launch file starts the alias without the clojure script.
+- Warm cache-hit medians (n=9), all 36 timed runs :hit and printed 196418 / :mini.core/ok:
+  - fib 1066 → 406 ms (2.6×); mini 878 → 379 ms (2.3×).
+  - AFTER warmup trained AOT .work/host/endive-wasm-run.aot (32489472 bytes, 3380 ms) after packing 436 classes into host.jar (85 ms).
+- check-build-gen-fresh (compiled toolchain/check-build-gen-fresh.vs; wasmtime --dir /::/): PASS build/targets.edn; PASS the Starlark tree; exit 0.
+- Records check (compiled toolchain/records.vs; `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --env VS_DIR=$PWD --dir /::/ records.wasm check records`): definitions 18850 · stale 0 · doubled 0 · exit 0.
+- `bin/vs -e "(+ 1 2 3)"` exactly as a user types it: first 6 in 1.027 s, warm 6 in 0.030 s, exit 0 both.
+- `git diff --summary 39b32678951 HEAD | grep mode` shows only intended `create mode 100644` for this lane's new sources, tests, and receipts. No C touched, so no cc -fsyntax-only.
+**Next:** both remaining speedup units are green and READY. Standing by for collation onto the release tip. No further Track A restore units in the 3:15 AM brief.
+**Blocked:** none
+**QUESTION:** none
