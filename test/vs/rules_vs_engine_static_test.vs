@@ -112,6 +112,11 @@
         (is (str/includes? p (str "\"@platforms//os:" os "\"")))
         (is (str/includes? p (str "\"@platforms//cpu:" cpu "\"")))))))
 
+(defn- code-of
+  "text without its # comment lines: what Bazel reads (the comments say \"no MSVC\")."
+  [text]
+  (str/join "\n" (remove #(str/starts-with? (str/trim %) "#") (str/split-lines text))))
+
 (def mingw-config (slurp (str R "engine/llvm_mingw/config.bzl")))
 
 (deftest llvm-is-the-toolchain-for-all-three
@@ -128,7 +133,7 @@
     (is (str/includes? mingw-config "_TRIPLE = \"x86_64-w64-mingw32\""))
     (is (str/includes? mingw-config "(\"ld\", \"bin/ld.lld\")"))
     (is (str/includes? mingw-config "\"-fuse-ld=lld\""))
-    (is (not (str/includes? (str/lower-case (str module engine-ext mingw-config build-code)) "msvc"))))
+    (is (not (str/includes? (str/lower-case (code-of (str module "\n" engine-ext "\n" mingw-config "\n" build-code))) "msvc"))))
   (testing "no host toolchain module"
     (is (not (str/includes? module "apple_support"))))
   (testing "sqlite3 from source, not the host's library"
