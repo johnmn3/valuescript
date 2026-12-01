@@ -1,0 +1,19 @@
+vs-aot: building module 3a885683daee (key 1199008fbb49) ahead of time
+vs-aot: emitted the universal C in 41617 ms
+vs-aot: 750 C files for linux-x86_64: 351 from the object cache, 399 to compile, 8 at a time
+vs-aot: compiled in 87367 ms, linked in 1570 ms
+EXAMPLE ex/app-static — 4 step(s) from ex/app-static/README.md
+  PASS  README:22  $ export PATH=$PWD/bin:$PATH
+  PASS  README:23  $ cd ex/app-static  (cwd /workspace/bazel-vs-impl/lanes/go-jank-rules/main/ex/app-static)
+  FAIL  README:24  $ vs dist static src/app/main.vs -o hello  (0 s, exit 2)
+        expected exit 0
+        stdout: 
+        stderr: vs: unknown verb 'dist' (see `vs --help`)
+
+  FAIL  README:25  $ ./hello  (0 s, exit 127)
+        expected exit 0
+        stdout: 
+        stderr: timeout: failed to run command ‘./hello’: No such file or directory
+
+EXAMPLE ex/app-static: 2/4 -> FAIL
+CHECK-EXAMPLES: 0/1 -> FAIL

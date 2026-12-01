@@ -28,6 +28,7 @@
    Exit 0 · 2 usage · 3 refused (outside grant) · 1 any other failure."
   (:require [clojure.edn :as edn]
             [clojure.string :as str]
+            [clojure.java.io :as io]
             [vs.host.endive-fncache :as fnc])
   (:import [java.io ByteArrayOutputStream File]
            [java.nio.charset StandardCharsets]
@@ -43,21 +44,29 @@
 (set! *warn-on-reflection* true)
 
 (defn compiler-version
-  "the version of the run.endive/compiler jar this JVM loaded: our build's manifest Implementation-Version (stamped
-   from endive-patch/VERSION by vs.host.endive-patch), else Maven's pom.properties version (a stock jar). Read from
-   the jar itself, so the key names the compiler that made the bytes — never a typed-in copy."
+  "the version of the run.endive/compiler this JVM loaded: our build's manifest Implementation-Version (stamped
+   from endive-patch/VERSION by vs.host.endive-patch), else Maven's pom.properties version (a stock jar), else the
+   resource vs.host.endive-uber embeds at META-INF/vs/endive-compiler-version when the compiler's classes live in an
+   app jar that dropped the compiler manifest. Always the same string the key already names — never a different
+   fallback such as stock 1.2.0."
   ^String []
   (let [src (.getCodeSource (.getProtectionDomain MachineFactoryCompiler))
-        f (some-> src .getLocation .toURI File.)]
-    (when-not (and f (.isFile f)) (throw (ex-info "run.endive/compiler is not loaded from a jar" {:location (some-> src .getLocation str)})))
-    (with-open [z (ZipFile. f)]
-      (let [entry (fn [nm] (when-let [e (.getEntry z nm)] (with-open [in (.getInputStream z e)] (String. (.readAllBytes in) StandardCharsets/UTF_8))))
-            attr (fn [text k] (some (fn [l] (when (str/starts-with? l (str k ": ")) (str/trim (subs l (+ 2 (count k))))))
-                                    (some-> text str/split-lines)))]
-        (or (attr (entry "META-INF/MANIFEST.MF") "Implementation-Version")
-            (some (fn [l] (when (str/starts-with? l "version=") (str/trim (subs l 8))))
-                  (some-> (entry "META-INF/maven/run.endive/compiler/pom.properties") str/split-lines))
-            (throw (ex-info (str f " names no version (no Implementation-Version, no pom.properties)") {:jar (str f)})))))))
+        f (some-> src .getLocation .toURI File.)
+        from-jar (when (and f (.isFile f))
+                   (with-open [z (ZipFile. f)]
+                     (let [entry (fn [nm] (when-let [e (.getEntry z nm)] (with-open [in (.getInputStream z e)] (String. (.readAllBytes in) StandardCharsets/UTF_8))))
+                           attr (fn [text k] (some (fn [l] (when (str/starts-with? l (str k ": ")) (str/trim (subs l (+ 2 (count k))))))
+                                                   (some-> text str/split-lines)))]
+                       (or (attr (entry "META-INF/MANIFEST.MF") "Implementation-Version")
+                           (some (fn [l] (when (str/starts-with? l "version=") (str/trim (subs l 8))))
+                                 (some-> (entry "META-INF/maven/run.endive/compiler/pom.properties") str/split-lines))))))
+        from-res (when-let [url (io/resource "META-INF/vs/endive-compiler-version")]
+                   (let [s (str/trim (slurp url))] (when (seq s) s)))]
+    (or from-jar
+        from-res
+        (throw (ex-info (str (if (and f (.isFile f)) f "run.endive/compiler")
+                            " names no version (no Implementation-Version, no pom.properties, no META-INF/vs/endive-compiler-version)")
+                        {:jar (some-> f str) :location (some-> src .getLocation str)})))))
 
 (def runtime
   "the runtime the §3.7 key names: endive at the loaded compiler's version (our build: 1.2.0-vs-fncache.N; its

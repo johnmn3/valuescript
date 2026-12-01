@@ -1,0 +1,11 @@
+EXAMPLE ex/installer — 8 step(s) from ex/installer/README.md
+  PASS  README:26  $ export PATH=$PWD/bin:$PATH
+  PASS  README:27  $ cd ex/installer  (cwd /home/box/dsl/r6/ex/installer)
+  PASS  README:28  $ mkdir -p build inst  (0 s, exit 0)
+  PASS  README:29  $ VS_ENGINE=wasmtime vs compile ../../toolchain/vs-install.vs -o build/vs-install.wasm  (6 s, exit 0)
+  PASS  README:30  $ ../../spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm build $PWD/../.. src/app/main.vs $PWD/hello-app  (1 s, exit 0)
+  PASS  README:31  $ ../../spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm check $PWD/../.. hello-app  (0 s, exit 0)
+  PASS  README:32  $ tar -xzf hello-app.tar.gz -C inst --strip-components=1  (0 s, exit 0)
+  PASS  README:33  $ inst/bin/hello-app  (15 s, exit 0)
+EXAMPLE ex/installer: 8/8 -> PASS
+CHECK-EXAMPLES: 1/1 -> PASS

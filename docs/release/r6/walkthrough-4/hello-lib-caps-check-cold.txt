@@ -1,0 +1,56 @@
+EXAMPLE ex/hello — 4 step(s) from ex/hello/README.md
+  PASS  README:18  $ export PATH=$PWD/bin:$PATH
+  PASS  README:19  $ cd ex/hello  (cwd /home/box/dsl/r6/ex/hello)
+  PASS  README:20  $ vs run src/hello/core.vs  (76 s, exit 0)
+  PASS  README:22  $ vs run src/hello/core.vs Ada  (0 s, exit 0)
+EXAMPLE ex/hello: 4/4 -> PASS
+EXAMPLE ex/lib — 6 step(s) from ex/lib/README.md
+  PASS  README:22  $ export PATH=$PWD/bin:$PATH
+  PASS  README:23  $ cd ex/lib  (cwd /home/box/dsl/r6/ex/lib)
+  PASS  README:24  $ vs compile src/greet/core.vs -o greet.wasm  (99 s, exit 0)
+  PASS  README:25  $ VS_CLJ_ROOTS=src vs run app/main.vs Ada  (135 s, exit 0)
+  PASS  README:29  $ vs compile ../../toolchain/build-proof.vs -o build-proof.wasm  (93 s, exit 0)
+  PASS  README:30  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-proof.wasm --package .  (1 s, exit 0)
+EXAMPLE ex/lib: 6/6 -> PASS
+EXAMPLE ex/caps — 13 step(s) from ex/caps/README.md
+  PASS  README:30  $ export PATH=$PWD/bin:$PATH
+  PASS  README:31  $ cd ex/caps  (cwd /home/box/dsl/r6/ex/caps)
+  FAIL  README:32  $ vs compile src/caps/main.vs -o caps.wasm  (180 s, exit 124)
+        over the 180 s cap (timeout 124)
+        stdout: 
+        stderr: 
+  FAIL  README:33  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 caps.wasm   # exit 3  (0 s, exit 1)
+        expected exit 3
+        stdout: 
+        stderr: Error: failed to open wasm module "caps.wasm"
+
+Caused by:
+    No such file or directory (os error 2)
+
+
+  PASS  README:45  $ vs compile ../../toolchain/build-proof.vs -o build-proof.wasm  (24 s, exit 0)
+  FAIL  README:46  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-proof.wasm --package .  (0 s, exit 1)
+        expected exit 0
+        stdout: build-proof: FAIL cannot read module caps.wasm of //src/caps:caps.main leg :vs
+
+        stderr: 
+  PASS  README:49  $ vs compile ../../toolchain/build-lock.vs -o build-lock.wasm  (149 s, exit 0)
+  FAIL  README:50  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-lock.wasm caps .  (1 s, exit 1)
+        expected exit 0
+        stdout: build-lock: ERROR no packaging manifest at /home/box/dsl/r6/ex/caps/./caps.proof.edn — run build-proof --package /home/box/dsl/r6/ex/caps/. first
+
+        stderr: 
+  PASS  README:51  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-lock.wasm verify .  (0 s, exit 0)
+  PASS  README:52  $ git diff --exit-code bazel.lock.edn  (0 s, exit 0)
+  PASS  README:53  $ vs compile ../../toolchain/build-jar.vs -o build-jar.wasm  (158 s, exit 0)
+  FAIL  README:54  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-jar.wasm --lock bazel.lock.edn --label //src/caps:caps.main --ns caps.main -o caps.jar --leg vs caps.wasm  (3 s, exit 1)
+        expected exit 0
+        stdout: build-jar: FAIL :build-jar/missing-leg: cannot read leg file /home/box/dsl/r6/ex/caps/caps.wasm
+
+        stderr: 
+  FAIL  README:55  $ unzip -p caps.jar META-INF/vs/caps.edn  (0 s, exit 9)
+        expected exit 0
+        stdout: 
+        stderr: 
+EXAMPLE ex/caps: 7/13 -> FAIL
+CHECK-EXAMPLES: 2/3 -> FAIL
