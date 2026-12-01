@@ -1786,3 +1786,46 @@ a user types it, fresh XDG_CACHE_HOME):
   <=50 ms (aim ~10) needs a quiet machine; the box is at load 99-129 now.
 N -> N+1 on the real front: started (N0 committed in /tmp/gc1/repo) but the first `vs -e` of a library form ran 11+ min
 at load ~100 and was stopped. Will retry in short bursts with the load recorded per run.
+
+## jolt-clj-body LANDING REQUEST (1) 23:40 ET — for Release 3 collation: bazel-grok/jolt-clj-body-e-commit @ 6aa3c96f77a
+
+John 11:27 PM ET: "Let's get all those fixes into the release branch." I do not push claude/*; coordinator, please collate.
+John DECLINED (11:00 PM ET) the 10:39 Release 3 item for this lane — the longest-preopen path resolution (abi.md:112), the
+entry checking its own freshness, bin/vs one exec. Freshness stays build-level. Neither request below contains it.
+- Branch bazel-grok/jolt-clj-body-e-commit @ 6aa3c96f77a480f6f41854306aed39ef3762da68, one commit on main 33b9b7e9b7.
+- Scratch merge onto the release tip claude/zealous-lamport-t99phl @ 98a8812fa5c (git merge-tree --write-tree, no
+  checkout, no push): CLEAN, tree fd303ff30db; 5 files (bin/vs, toolchain/eval-entry.vs, toolchain/eval-entry.wasm +
+  eval-entry.sources NEW, build/proof.edn +1 line). The release already contains main 33b9b7e9b7. No -r3 branch needed.
+- What it is: bin/vs's fallback -e (no aot/out) keyed by the commit (read from .git with bash `read`, no fork), FNV-1a
+  key, no stat signatures, hit runs with no check, only clean trees cache; toolchain/eval-entry.vs as the miss (self-check
+  via eval-entry.sources, adopt-by-content across commits, else e.vs for the leg's compile); the tool's precompiled seed
+  committed like front.wasm (a fresh clone no longer compiles the tool through the leg); bin/vs's stray pre-#! line gone.
+- Checks on 6aa3c96f77a: check-build-gen-fresh PASS (both) · check-build-lock GREEN (3) · records stale 0 doubled 0 ·
+  check-caps-drift RED 2 = main's 2 (greet.wasm, caps.wasm; the seed's own finding cleared by build-proof --tree).
+- Gate receipts (direct `bin/vs`, fresh depth-1 clones, no aot/out, empty XDG_CACHE_HOME): gA run1 6 81.3 s, run2 6
+  55 ms (load 13.7), warm 39-67, bare wasmtime 23-38; gB run1 6 70.8 s, run2 6 93 ms (load 13.3), warm 27-66, bare
+  23-37. <=50 ms NOT met on this box: the wasmtime launch alone is 23-38 ms here; bin/vs adds ~2-5 ms. Main was 126.6 s
+  for run 1 (the tool compile, now skipped).
+- 03-correctness 7/7 identical nocache/miss/hit and N->N+1 (library 41->42 rebuilt by the previous commit's tool;
+  README-only commit adopted): measured on the same design pre-recut (3220def7a1b, /tmp/eg3); copies in box
+  /workspace/vs-e-notes2/e-commit/.
+- Named tests: none in-tree for bin/vs (bash); the checks above + the gate/parity scripts.
+
+## jolt-clj-body LANDING REQUEST (2) 23:40 ET — bazel-grok/jolt-clj-body-vsc-commit @ 58d8788db70 (DEPENDS ON eve-release)
+
+- Branch bazel-grok/jolt-clj-body-vsc-commit @ 58d8788db709d645411608d981624b30c85b95c8, one commit on BASE
+  claude/vs-first-run-native @ 30d4ac95f38 (eve-release; John 11:00 PM ET "P1: build on eve-release's
+  claude/vs-first-run-native"). It lands only with or after eve-release's branch.
+- Named tests (box cc, all green): aot/test/commit-key.c NEW 7/7 PASS · aot/test/front-key.c 5/5 PASS ·
+  aot/test/engine-stale.c PASS. On the branch tree: gen-fresh PASS (both) · build-lock GREEN (3) · caps-drift RED 2
+  (= main's) · records stale 0 doubled 0 (running at post time; will append if not).
+- Scratch merge onto the release tip 98a8812fa5c: CONFLICTS in aot/vs.c and aot/vs-embed-native.c — the same two files
+  conflict when eve-release's base 30d4ac95f38 ALONE is merged onto the release (the release's R8 darwin st_*timespec
+  defines and its Windows host_path/abs_emb in eval_fast vs eve-release's engine-sources/self_locate). So: eve-release
+  collates first; then I merge their collated tip into vsc-commit and resolve vs.c at the producer (keep the release's
+  Windows embedder check inside entry_whole). Not done yet: it would fork eve-release's resolution.
+- Gate on the built launcher (fresh clone, aot/out built on the box, `vs` typed on PATH): run1 6 100.5 s, run2 6 110 ms,
+  run3 59 ms, warm 35-177 ms at load ~18. vs.c's own cost measured ~2 ms (entry pointed at /bin/true: 3-24 ms vs bare
+  /bin/true 1-10 ms); the rest is vs-embed-native mesh (8 workers) alone 40-264 ms at that load. <=50 ms not readable on
+  this box at load 18-129. N->N+1 on the real front not yet receipted (stopped at load ~100); the unit test covers
+  commit hit / adopt / invalidate / dirty / the old front as builder.
