@@ -1,0 +1,23 @@
+# P4b hand gate, run 1. Box vm (4 cores), load 1.14 at start, 10:30 AM ET. Shipped pair f7a16406d0478f27 (sha256
+# prefix of src/vs/kernel/wasm/valuescript.wasm); tree 3bfc095ecd414e0f658367a8ec2f037c592c676c.
+# command: VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VS_TALLY_STATS=1 bin/vs run bench/perfc/p4b_vec_return.clj 100000
+# The probe at its first revision (arms v0-v4, w0; the column after "claims" is THE TALLY's flush-freed counter). 3 passes.
+ROW v0-today ns/op 1856.84 claims 0.0 freed 0.0 = 1024
+ROW v1-literal-at-site ns/op 1829.98 claims 0.0 freed 0.0 = 1024
+ROW v2-one-call-two-values ns/op 2.49 claims 0.0 freed 0.0 = 1024
+ROW v3-two-calls ns/op 2.31 claims 0.0 freed 0.0 = 1024
+ROW v4-escapes ns/op 3091.41 claims 0.0 freed 1.98 = [1024 [671 672]]
+ROW w0-today-2arg ns/op 1864.02 claims 0.0 freed 0.0 = 3424
+ROW v0-today ns/op 1834.99 claims 0.0 freed 0.0 = 1024
+ROW v1-literal-at-site ns/op 2367.53 claims 0.0 freed 0.0 = 1024
+ROW v2-one-call-two-values ns/op 2.5 claims 0.0 freed 0.0 = 1024
+ROW v3-two-calls ns/op 2.31 claims 0.0 freed 0.0 = 1024
+ROW v4-escapes ns/op 3075.4 claims 0.0 freed 1.98 = [1024 [671 672]]
+ROW w0-today-2arg ns/op 2256.72 claims 0.0 freed 0.0 = 3424
+ROW v0-today ns/op 1987.01 claims 0.0 freed 0.0 = 1024
+ROW v1-literal-at-site ns/op 1841.09 claims 0.0 freed 0.0 = 1024
+ROW v2-one-call-two-values ns/op 2.31 claims 0.0 freed 0.0 = 1024
+ROW v3-two-calls ns/op 2.46 claims 0.0 freed 0.0 = 1024
+ROW v4-escapes ns/op 3366.97 claims 0.0 freed 2.0 = [1024 [671 672]]
+ROW w0-today-2arg ns/op 1918.2 claims 0.0 freed 0.0 = 3424
+exit 0
