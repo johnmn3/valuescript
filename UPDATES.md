@@ -1731,3 +1731,11 @@ Moved: none. main = integration @ 77056c3806; batch A @ 441f393f17; release/r1-c
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a refs/heads/release/r1-cli -> 77056c3806, 441f393f17, e5a1a68ab6
 Next: file the vs-up three-platform JOB request; same-bytes check of out/vs.
 Blocked: John's choice among (1)-(3) for bin/vs's first native step
+
+## eve-release — 9:05 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: coordinator 8:17 PM ET: make //engine:vs-up build for linux_x86_64, darwin_arm64, windows_x86_64 (zig cc by digest) as a JOB request; same out/vs bytes from vs-up and aot/build.c; post three digests and sizes; leave bin/vs alone until John answers · not done
+Moved: integration = claude/zealous-lamport-t99phl @ 7895821ccc (was 77056c3806). batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd unchanged. No new coordinator reply naming eve-release; toby/coordinator-updates @ c056778a5b (9:01 PM ET) has nothing for this lane.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a refs/heads/release/r1-cli -> 7895821ccc, 441f393f17, e5a1a68ab6
+Next: file the vs-up three-platform JOB request; same-bytes check of out/vs.
+Blocked: John's choice among (1)-(3) for bin/vs's first native step
