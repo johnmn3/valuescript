@@ -51,7 +51,17 @@ macos-14 runner is no longer available; the architecture and first-run artifact 
 Each host's pin in `pin.h` has its own `ENGINE_PREBUILT_PIN_COMMIT` — the artifacts commit that actually contains
 that host's tarball — plus the file's sha256. A shared COMMIT with another host's leftover tarball is how
 `linux-x86_64` broke on main `d5f8e41de51` (COMMIT `4cab56a`, pinned zst `954b5ff4`, file at that commit `ce9fb7d1`):
-a fresh linux clone failed with "no pinned linux-x86_64 prebuilt engine". Pin and merge a host only after
-`toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the just-built tarball into a clean tree,
-then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six `-e` forms). A pin-only commit does not
-change `engine.sources`, so a binary built at the previous source commit stays current.
+a fresh linux clone exited 69 with a digest mismatch (MEASURED 2026-12-01 6:41 PM ET, zstd and gzip paths both).
+A pin must also be current for the tree's engine sources: the tarball those linux digests did name (artifacts
+`15019bdac6`, source `db2ecbc251`) is stale for `d5f8e41de51` (`vs-bridge.h` changed in `1d015e06cf`), so the pin
+is the tarball `engine-prebuilt` built from `1d015e06cf` (artifacts `0525b5b6b5`, raw `8e173cd9`, 175,861,760 B).
+A pin-only commit does not change `engine.sources`, so a binary built at the previous source commit stays current.
+
+`fetch.sh` reads `pin.h` itself, in plain shell, and must run on bash 3.2 (the `/bin/bash` of macOS): no python3,
+no here-document inside a command substitution (`engine-prebuilt` run 46760326361, job `darwin-aarch64`:
+"fetch.sh: line 115: unexpected EOF"). It needs `curl`, `tar`, `zstd` or `gzip`, `sha256sum` or `shasum`, and read
+access to this private repository: `GH_TOKEN` / `GITHUB_TOKEN`, or a signed-in `gh`.
+
+Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the
+just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
+`-e` forms).

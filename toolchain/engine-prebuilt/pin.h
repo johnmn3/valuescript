@@ -3,7 +3,9 @@
  * Each host has its own PIN_COMMIT (the artifacts commit that actually contains that host's tarball) and the
  * file's sha256. A shared COMMIT with another host's leftover tarball is how linux-x86_64 broke on main d5f8e41de51
  * (COMMIT 4cab56a, linux zst digest 954b5ff4, file at that commit ce9fb7d1). Keep PIN.md in step. A host with no
- * pin, or VS_PREBUILT=0, falls back to building with clang.wasm (bin/vs vs_boot). */
+ * pin exits 69 with a message; VS_PREBUILT=0 is the developer self-build with clang.wasm (bin/vs vs_boot).
+ * fetch.sh reads this file itself, line by line: one `#define NAME "value"` per line, the common defines before the
+ * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
 #define ENGINE_PREBUILT_PIN_COMMIT "4cab56a9dd148f87f6e1c8cc53ada729379460d3"
@@ -42,16 +44,18 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* Intentionally unpinned until a gate-passing pack is published. The previous shared COMMIT (4cab56a)
- * did not contain the tarball the linux digests named (954b5ff4); a fresh linux clone failed fetch. */
-#define ENGINE_PREBUILT_PIN_COMMIT ""
-#define ENGINE_PREBUILT_PIN_BASE ""
+/* Built by engine-prebuilt from source 1d015e06cf (the engine sources of main d5f8e41de5), published at 0525b5b6b5.
+ * The shared COMMIT (4cab56a) held a different linux tarball (zst ce9fb7d1) than the digests named: a fresh linux
+ * clone failed its fetch. The tarball those digests did name (15019bdac6, source db2ecbc251) is stale for this tree:
+ * 1d015e06cf changed vs-bridge.h after it was packed. */
+#define ENGINE_PREBUILT_PIN_COMMIT "0525b5b6b5f88c96400bb0327f12fa3412ba7b33"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/0525b5b6b5f88c96400bb0327f12fa3412ba7b33"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 ""
+#define ENGINE_PREBUILT_ZST_SHA256 "eb96e0d394d8d277dbf4eaeba75365345995b5bf5c5054a0abac5e00ce5509a3"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 ""
-#define ENGINE_PREBUILT_SHA256 ""
+#define ENGINE_PREBUILT_GZ_SHA256 "3552d6d966bd0fd971965ddbd58323917cfb59d56306b4ee2b16f477845de6b5"
+#define ENGINE_PREBUILT_SHA256 "8e173cd9c13de6248268b958cf5d2c7b18cf991900c929d92e3c296418f30246" /* raw tar 175,861,760 B; fetched as .zst/.gz */
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
