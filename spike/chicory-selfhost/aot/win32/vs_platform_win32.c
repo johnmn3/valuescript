@@ -919,7 +919,8 @@ void *mmap(void *addr, size_t len, int prot, int flags, int fd, int64_t off) {
     if (flags & MAP_FIXED) {   /* inside a reservation of ours: commit (and zero) it */
       if (!each_alloc((char *) addr, len, piece_fresh, prot)) { fail_last(); return MAP_FAILED; }
       return addr;
-    } else if (prot == PROT_NONE) p = VirtualAlloc(addr, len, MEM_RESERVE, PAGE_NOACCESS);
+    } else if (prot == PROT_NONE)   /* a Wasm memory's window (4 GiB and more): its writes watched (vs_written_pages) */
+      p = VirtualAlloc(addr, len, MEM_RESERVE | (len >= ((size_t) 1 << 32) ? MEM_WRITE_WATCH : 0), PAGE_NOACCESS);
     else p = VirtualAlloc(addr, len, MEM_RESERVE | MEM_COMMIT, page_prot(prot));
     if (!p) { fail_last(); return MAP_FAILED; }
     return p;
@@ -988,6 +989,15 @@ int mprotect(void *addr, size_t len, int prot) {
   if (prot == PROT_NONE) return each_alloc((char *) addr, len, piece_protect, prot) ? 0 : fail_last();
   /* the loader's memory.grow: commit reserved pages (idempotent on committed ones) with the protection */
   return each_alloc((char *) addr, len, piece_commit, prot) ? 0 : fail_last();
+}
+
+/* the pages of [base, base+len) written since their window was reserved (MEM_WRITE_WATCH: a Wasm memory's), up to cap
+ * of them into out; -1 when the range is not watched */
+long vs_written_pages(void *base, size_t len, void **out, size_t cap) {
+  ULONG_PTR n = cap;
+  ULONG gran = 0;
+  if (GetWriteWatch(0, base, len, out, &n, &gran) != 0 || gran != 4096 || n >= cap) return -1;
+  return (long) n;
 }
 
 /* ---- THE MAPPED SNAPSHOT (vs_platform.h) ---- */

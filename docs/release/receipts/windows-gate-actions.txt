@@ -235,3 +235,10 @@ runs 46626507300 (ffb62ed679e; pushed before main a9c8461242d was merged — sup
             wanted ".exe", so every warm run spawned vs-embed-native.exe. Selftests ok (15569 pages, file unchanged).
             Next (fix): inproc_ok takes the name with or without ".exe" (VS_MESH_TIME names the route); the packed
             restore clears only the gaps between its runs (each run's pages are overwritten whole by its read).
+run 46627787924 (ed33d9987f0): FAIL, t2 2107 ms. In-process now ("vs: -e: the mesh in this process"; output printed
+            at 9 ms past the snapshot), but the gap-by-gap clear took 1.5-2.1 s: a decommit or commit over the 2 GiB-
+            committed window costs ~2.5 ms a call whatever its size (296 gaps x 2 calls). Read 4.2-4.3 ms on 2 threads.
+            First run 6 in 5865 ms. traps unchanged.
+            Next (fix): the window is reserved MEM_WRITE_WATCH (Wasm memories, 4 GiB and more), and the packed restore
+            zeroes only the pages between runs that were written since the reservation (GetWriteWatch, one call); not
+            watched: the whole range cleared in one decommit/commit, as before.

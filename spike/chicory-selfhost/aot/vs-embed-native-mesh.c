@@ -464,15 +464,28 @@ static int msnap_map_packed(const char *path) {
     if ((uint64_t) rs[2 * r] * 4096 + (uint64_t) rs[2 * r + 1] * 4096 > len) { free(rs); close(fd); return 0; }
   uint8_t *base = mbase();
   long long t0 = now_ns();
-  /* only the gaps between the runs made fresh zeros (decommit and commit); a run's pages are overwritten whole by its
-   * read, so the pages the instances' start touched there stay resident (run 46626661731: the whole [0, len) cleared
-   * took 5.8-6.9 ms) */
-  for (size_t r = 0, at = 0; r <= nr; r++) {
-    size_t to = r < nr ? (size_t) rs[2 * r] * 4096 : (size_t) len;
-    if (to > at && mmap(base + at, to - at, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED)
+  /* [0, len) must read as the snapshot: a run's pages are overwritten whole by its read; a page between runs is zero
+   * unless something wrote it since the window was reserved (the instances' start) — those pages, and only those,
+   * are zeroed (the window's write watch: vs_written_pages). MEASURED: a decommit or commit over this 2 GiB-committed
+   * window costs ~2.5 ms a call whatever its size (run 46626661731: the whole [0, len) cleared, 2 calls, 5.8-6.9 ms;
+   * run 46627787924: the 296 gaps cleared one by one, 1.5-2.1 s). Not watched: the whole range cleared, as before. */
+  size_t wcap = (size_t) len / 4096 + 1, nw = 0;
+  void **wp = malloc(wcap * sizeof *wp);
+  long wn = wp && len ? vs_written_pages(base, (size_t) len, wp, wcap) : -1;
+  if (wn < 0) {
+    if (len && mmap(base, (size_t) len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED)
       mdie(1, "snapshot: the memory could not be made fresh", NULL);
-    if (r < nr) at = to + (size_t) rs[2 * r + 1] * 4096;
+  } else {
+    size_t r = 0;
+    for (long k = 0; k < wn; k++) {   /* the watch lists pages in address order, as the runs are */
+      size_t pg = (size_t) ((uint8_t *) wp[k] - base) / 4096;
+      while (r < nr && (size_t) rs[2 * r] + rs[2 * r + 1] <= pg) r++;
+      if (r < nr && rs[2 * r] <= pg) continue;   /* inside a run: its read overwrites it */
+      memset(base + pg * 4096, 0, 4096);
+      nw++;
+    }
   }
+  free(wp);
   long long t1 = now_ns();
   /* the runs read by two threads (each its own handle; the split at half the bytes): the pages' first touch — a fault
    * and the kernel's zeroing each — and the copy from the file cache are per page, and the runners have 2 cores.
@@ -496,8 +509,9 @@ static int msnap_map_packed(const char *path) {
   if (h2) { WaitForSingleObject(h2, INFINITE); CloseHandle(h2); }
   if (jb[0].bad || jb[1].bad) mdie(1, "snapshot: a short read after the memory was cleared", path);
   if (getenv("VS_MESH_TIME"))
-    fprintf(stderr, "vs-embed-native mesh: snapshot packed: %zu runs, %llu bytes, clear %.2f ms, read %.2f ms (%s)\n", nr,
-            (unsigned long long) len, (t1 - t0) / 1e6, (now_ns() - t1) / 1e6, h2 ? "2 threads" : "1 thread");
+    fprintf(stderr, "vs-embed-native mesh: snapshot packed: %zu runs, %llu bytes, clear %.2f ms (%s %zu pages zeroed), read %.2f ms (%s)\n", nr,
+            (unsigned long long) len, (t1 - t0) / 1e6, wn < 0 ? "whole range: not watched;" : "write watch:", nw,
+            (now_ns() - t1) / 1e6, h2 ? "2 threads" : "1 thread");
   free(rs);
   close(fd);
   return 1;
