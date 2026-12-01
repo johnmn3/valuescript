@@ -117,6 +117,57 @@ one compiler, every CPU target and the GPU backends.
 
 None of this is claimed by the receipts on this branch; the gate below is about the first-run engine, not ISA reach.
 
+## Decision (John, 2026-12-01 12:07 AM ET): ship vs.c prebuilt per platform, pinned by digest — design
+
+The ruling: the `vs` launcher (aot/vs.c) ships prebuilt for linux_x86_64, darwin_arm64 and windows_x86_64. Venue Bazel
+builds it (`//engine:vs`, `--platforms=//engine/platforms:<p>`) with the pinned LLVM toolchain. It is
+path-independent (no checkout path compiled in; build.c and //engine pass `-ffile-prefix-map` and `-g0`) and pinned by
+sha256. The prebuilt `vs` then drives the first run through `toolchain/cc-wasm.vs` with R8's clang/lld wasm. Users are
+never told to run cc.
+
+What the tree says this design must deal with (re-derived on bfb0021880):
+
+1. **vs alone does not run anything.** vs.c execs `<aot>/out/vs-aot --host …` on the front (vs.c: `AOT = <aotdir>/out/vs-aot`).
+   cc-wasm.vs also needs a native host, because it runs clang/lld through `vs.host` proc-run, and
+   `toolchain/cc-wasm/cc-wasm.c` execs `vs-aot --host`. vs-aot's host runtime is vs-load's (`-rdynamic` exports).
+   So a prebuilt `vs` by itself still needs a native `vs-aot` + `vs-load` before clang.wasm can build anything. The smallest
+   set that closes the loop with no user cc is **vs + vs-aot + vs-load per platform**. This needs John's word: the 12:07
+   ruling names vs.c only. The venue job below builds all three so the digests are in hand either way.
+2. **Where the prebuilt sits.** vs.c's `self_locate` takes `<aot>` = the executable's directory's parent, and checks
+   `<aot>/out/engine.sources`. A prebuilt that bin/vs reaches must therefore land as `<aot>/out/{vs,vs-aot,vs-load}` with
+   an `engine.sources` naming the sources it was built from. Otherwise the staleness check (strict: missing or
+   mismatched → exit 78) stops it.
+3. **Staleness of a prebuilt.** A pull that changes an engine source makes the pinned prebuilt stale. Today's
+   message tells the user to run cc. Under this ruling that path must instead be the cc-wasm rebuild: the stale prebuilt
+   vs-aot hosts cc-wasm.vs, which rebuilds out/ with clang.wasm. Not built yet.
+4. **How the clone gets it, and how it is verified.** Two ways:
+   - (a) **Committed.** `spike/chicory-selfhost/aot/prebuilt/<platform>/{vs,vs-aot,vs-load}` (+x in git), with
+     `prebuilt/PINS.sha256` (`<sha256>  <platform>/<file>`). A `.vs` check (to be `toolchain/check-prebuilt-pins.vs`,
+     run beside check-build-gen-fresh and the records check) recomputes every digest and fails on any mismatch. The
+     first run copies `prebuilt/<platform>/*` to `out/` (copy keeps +x) after re-checking the digests. No network, no
+     chmod, no fetch. Cost: about 85 KB to 400 KB per platform per rebuild in history.
+   - (b) **Fetched.** A release asset per platform, fetched by digest. A fresh clone has nothing that can fetch or set +x
+     except bash bin/vs (the leg's WASI cannot do either), so (b) needs new fetch and chmod lines in bin/vs.
+   SETTLED (coordinator 12:07 AM ET, under John's 2026-11-25 "no published store": objects stay per box, content-keyed):
+   (a), committed, not fetched. It needs at most one bin/vs line (when `out/vs` is absent and `prebuilt/<platform>/vs` exists,
+   exec the prebuilt one-shot installer). The digests are checked by a .vs tool, and git delivers the execute bit.
+   Not built: no prebuilt binaries exist until the venue job below posts them. No pins file and no check tool have
+   been written: there are no digests yet.
+
+R8 gaps that stay open for 1brc (named exactly; status per 1brc, 2026-12-01 12:12 AM ET, via the coordinator):
+- **llvm.wasm, with the X86 and AArch64 backends.** Pinned in `toolchain/cc-wasm/PIN.md` and fetched by digest to
+  `$XDG_CACHE_HOME/vs/cc-wasm/llvm.wasm`. It is a pinned toolchain artifact, not a store. Its sha256 and size go on
+  release/r8-clang-wasm when their Linux gate passes. Pending: PIN.md on the release tip has neither yet.
+- **The execute bit.** cc-wasm.vs sets the mode host-side after lld returns. Pending their gate receipt.
+- **Linux and Windows sysroots.** Pinned fetches in PIN.md. Pending.
+- **Darwin sysroot.** `toolchain/cc-wasm/darwin-sysroot.cmake` (R8 6b4d37fc1b) builds a macOS sysroot with no Apple SDK
+  file. 1brc cites a John ruling of 10:38 PM ET Nov 30 for it, which I could not re-derive: it is not in the
+  eve-release mailbox or the release tree. The file's own header cites John 7:49 PM ET ("prefer the Mac's own SDK at
+  run time, ship no Apple file publicly"). It also gets its headers and libSystem.tbd from another C compiler's release tarball (the file's own
+  "Pins" line), which conflicts with John's 9:51 PM toolchain ruling. Both points go to the
+  coordinator and John. Until they settle it, the darwin first run may use either the shipped sysroot or the Mac's SDK
+  (`xcrun --show-sdk-path`).
+
 ## Gate (open)
 
 Fresh clone, no `aot/out`, no user cc: `vs -e "(+ 1 2 3)"` twice → 6, the second ≤ 50 ms. Linux receipts by venue job
