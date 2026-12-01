@@ -434,3 +434,23 @@ each live object the second loop keeps in place (marked "Track B fix"). It is co
 - Native x86-64 builds of the same C agree: the stress units abort with the same message (exit 134). (Only the
   `TEAVM_MEMORY_TRACE` diagnostic build then segfaults, inside TeaVM's own out-of-memory heap dump, which reads
   8 bytes per field past the heap's end; that dump is compiled only into the diagnostic build.)
+
+### 7.8 Bulk memory: `Memory.copy` and `Memory.fill` (d8bef05bcd)
+
+`SliceLowering` now lowers `Memory.copy(dest, src, n)` to wasm `memory.copy` and `Memory.fill(value, from, to)`
+(reached through `Shaded.memoryFill`, `to = from + n`) to `memory.fill from, value, to - from`, both on the
+imported `env.memory`. Equal by construction at the edges, for memories under 2 GiB (endive's limit, as for plain
+loads): endive's `checkBounds(off, n, size)` throws for `off < 0`, `n < 0`, `off > size` or `off + n > size`
+(computed in long), before writing a byte, which is wasm's trap rule on the unsigned operands; `to - from == n` in
+two's complement; overlap is memmove on both sides. `memory.init` stays refused: its segments belong to the
+program's instance, and the one mini-core unit that uses it (`func_10017`) is refused anyway (virtual call on
+`WasmException`), so no lowering of it could be proven yet.
+
+Receipts (2026-11-30 6:50–7:13 PM ET, load 66–135 from other agents):
+- **Coverage.** Of mini-core's 13 generated functions that use bulk memory ops, 12 now compile (8 with
+  `memory.copy`, 4 with `memory.fill`, `func_677` both); all 12 pass `wasm-validate --enable-threads`.
+  `func_664` (hot, top 40): 1,182 B, 6 functions, 6 imports.
+- **JVM equivalence** (`SliceEquiv check`, mini-core, those 12 functions): only `func_664` (copy) and `func_665`
+  (fill) run in the program; **16 / 16 equal** (8 each, calls 1–128). An earlier run over the top 40 with 6 checks
+  each gave `func_664` 6 / 6 equal before the box's OOM killer ended it.
+- Not yet measured: the in-wasm byte identity of `func_664` (needs a slice.wasm rebuilt from these sources).
