@@ -1,5 +1,5 @@
 (ns vs.test.vs-e-new
-  "new-expr <vsroot> <scratch-dir> — THE HONEST -e BENCHMARK (John 3:0x AM ET 2026-12-01, pt108u: replaying a cached answer
+  "new-expr <vsroot> <absolute scratch-dir> — THE HONEST -e BENCHMARK (John 3:0x AM ET 2026-12-01, pt108u: replaying a cached answer
    by the expression's text is cheating). After one warm-up `bin/vs -e`, five expressions never seen before (their numbers
    drawn from the clock, so no entry keyed by text can serve them) are run as a user types them: `(+ 1 2 N)` twice, a defn
    and a call, a string op, a float op. Each is timed (wall ms, through vs.host proc-run) and its output checked twice:
@@ -31,8 +31,8 @@
     {:ms dt :exit (:exit r) :out (out-of log)}))
 
 (defn run [[vsroot scratch]]
-  (if (or (nil? vsroot) (nil? scratch))
-    (do (println "usage: new-expr <vsroot> <scratch-dir>") 2)
+  (if (or (nil? vsroot) (nil? scratch) (not (str/starts-with? scratch "/")))   ; relative: bin/vs writes it from the cwd, the guest reads it from / (MEASURED: every output read back empty)
+    (do (println "usage: new-expr <vsroot> <absolute scratch-dir>") 2)
     (let [n (mod (System/currentTimeMillis) 1000000007)
           a (+ 1000 (mod n 90001))
           b (+ 1000 (mod (quot n 7) 90001))

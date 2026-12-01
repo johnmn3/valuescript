@@ -1,0 +1,56 @@
+# fast-e — a NEW `vs -e` expression (lane-m/fast-e), receipts
+
+John 3:0x AM ET 2026-12-01 (pt107u/pt108u): `(+ 1 2 4)` after `(+ 1 2 3)` took 3.4 s on his Mac (4.7 s user); serving a
+repeat by its text is cheating. Measured on the box (8 cores, load 8-14 throughout), a fresh clone — no aot/out, so
+bin/vs's leg path, John's Mac's shape.
+
+## Where a new expression's time went (before, main 1d47c441c3f; `(+ 1 2 4)`: user 9.78 s, wall 8.27 s, load ~8)
+| step | wall |
+|---|---|
+| eval-entry tool (wasmtime run toolchain/eval-entry.wasm) | 0.8 s |
+| leg `compile` of e.vs, of which: | 6.3 s |
+| · builder `compile pair` of the form + the spliced printer | 3.4-3.9 s (the bare form: 0.31 s, 0.30 s of it the builder's boot) |
+| · pairlink over valuescript-core+lib (a 1.9 MB module) + source map | ~0.7 s |
+| · the leg's opt-0 validation compile | 0.35-0.5 s |
+| · bash bookkeeping (sha256sum, greps, mktemp) | ~1 s spread |
+| `wasmtime compile` of the 1.9 MB module (the whole core to machine code again) | 0.6-0.7 s (2.2 s user) |
+| run | 0.03 s |
+
+~3.0 s of the builder's 3.4 s was emitting scripts/eval-render.vs — constant code, compiled again for every expression.
+Bisect (builder alone): the float arm's two loops inline in the printer's cond cost ~2.7 s. wasmtime's machine code for
+the builder IS cached (a precompiled builder.cwasm: 3.40 s vs 3.45 s).
+
+## Changes
+- 3efa1a30736 scripts/eval-render.vs: the two loops are fns bound around the printer — still one expression, spliced
+  the same. Builder compile of a spliced form 4.19 s -> ~2.0 s. Output identical old vs new on a 32-value probe
+  (nil, bools, keywords, symbols, strings, ints, floats incl. -0.0 / 1e20 / 2^53+1 / NaN / ±Inf / rounding edges, maps,
+  sets, seqs, ranges, a fn).
+- 767fc0ead1d bin/vs: the miss's leg compile under VS_COMPILE_VALIDATE=0 — bin/vs's own `wasmtime compile` validates the
+  same module with the same features; a refusal keeps nothing and the leg's -e runs (it validates and names the fn).
+- test/vs-e-new/new-expr.vs: THE HONEST BENCHMARK — a warm-up, then five never-seen expressions (numbers drawn from the
+  clock): `(+ 1 2 a)`, `(+ 1 2 b)`, `(do (defn sqc [x] (* x x)) (sqc k))`, `(str "ab" a "-" b)`, `(+ 0.5 c)`; each
+  checked against its computed value AND the VS_RUN_CACHE=0 slow path's output. Run: `vs-aot --host --inherit-env
+  --dir /::/ new-expr.wasm <vsroot> <scratch>` (its wasm from `scripts/vs-wasm-leg --cli compile`).
+
+## Numbers (new-expr.vs, wall ms; box load in the row)
+| tree | add-a | add-b | defn-call | str-op | float-op | median | load | verdict |
+|---|---|---|---|---|---|---|---|---|
+| main 1d47c441c3f (worktree) | 6779 | 7003 | 7161 | 7056 | 6819 | 7003 | 10.6-11.4 | 5/5 ok |
+| lane 767fc0ead1d | 5446 | 5651 | 5594 | 6054 | 5919 | 5651 | 12.7-13.9 | 5/5 ok |
+| lane 767fc0ead1d, again | 4798 | 5463 | 5438 | 5441 | 6025 | 5441 | 8.2-12.1 | 5/5 ok |
+
+`time bin/vs -e "(+ 1 2 N)"`, a new N each: before user 9.78 s / wall 8.27 s (load 8); after user 6.0-6.2 s / wall
+5.0-6.1 s (load 10). The warm repeat of identical text (the entry) stays 0.04 s and is NOT what this measures.
+
+## The gap to ~50 ms, and the next step
+Every new expression is still a WHOLE PROGRAM: the builder boots (0.3 s), compiles the form AND the printer, pairlink
+copies the core into a 1.9 MB module, and wasmtime turns the whole core into machine code again (0.6 s wall, 2.2 s
+user). winch (wasmtime's baseline compiler) refuses wasm exceptions, so it is no way out.
+MEASURED next step (box, not landed): the printer compiled ONCE as its own window (`compile pair w0:1`, keyed by the
+builder's and the printer's content), only the form's window per expression (`compile pair w1:1`: 0.54 s vs 3.5 s),
+the p.rec runs concatenated as the leg's plain windowed link does, pairlink over core+lib 0.30 s, wasmtime compile
+0.56 s, run 0.03 s: ~1.4 s wall a new expression, value right. Its blocker: the printer as top-level form 0 moves
+RUN-TRIP's form number (`(throw "boom")` reads `form 1`, the slow path `form 0`) — the form's records need their form
+number rebased (a .vs reader of the p.rec stream) or a builder switch. Below ~1 s needs what this lane may not touch:
+a form module that IMPORTS a core precompiled once by content (pairlink is the kernel's), and a resident builder (a
+booted image or a long-lived vs-embed-native mesh) — a coordinator / John call.
