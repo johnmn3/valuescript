@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rfield
 source src/vs/jit_wasm.vs
-span sha256:81931002ff6bf2fc227a430b3a78a7cad601b09fd8a6cf1abd0d3c2e8c366677 3713
-module fn fn.wasm sha256:5c1b27fddf40b10b65784ed4f7ad2602801e259a05d6351207607f1fa2cb3942 4446 kind=1
+span sha256:2d75ee4c989570cd97b9112ae9c3680a7d46af6c6999d4faa40f7329b9a72a5e 4129
+module fn fn.wasm sha256:a7b9e4c663a6e662a905d8da9b21a2f3c74557eadd378750906829e31e351947 4663 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -19,14 +19,14 @@ leaf fn 12 "vs.jit.wasm-builder/i32-sub"
 leaf fn 13 "vs.jit.wasm-builder/i32-and"
 leaf fn 14 "vs.jit.wasm-builder/if-result-i32"
 leaf fn 15 "vs.jit.wasm-builder/i32-load"
-leaf fn 16 "vs.jit.wasm-builder/i32-eqz"
+leaf fn 16 "vs.jit.wasm-builder/i32-eq"
 leaf fn 17 "vs.jit.wasm-builder/i32-load8-u"
-leaf fn 18 "vs.jit.wasm-builder/i32-eq"
-leaf fn 19 "vs.jit.wasm-builder/i32-add"
-leaf fn 20 "vs.jit-wasm/wu-fi-d1"
-leaf fn 21 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 22 "vs.jit.wasm-builder/local-set"
-leaf fn 23 "vs.jit.wasm-builder/local-get"
+leaf fn 18 "vs.jit.wasm-builder/i32-add"
+leaf fn 19 "vs.jit-wasm/wu-fi-d1"
+leaf fn 20 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 21 "vs.jit.wasm-builder/local-set"
+leaf fn 22 "vs.jit.wasm-builder/local-get"
+leaf fn 23 "vs.jit.wasm-builder/i32-eqz"
 leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 25 "vs.jit-wasm/-wcoff"
 leaf fn 26 "vs.jit-wasm/wu-fi-d5"
