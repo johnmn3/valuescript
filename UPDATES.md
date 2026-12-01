@@ -1574,3 +1574,6 @@ Evidence: on pair feb5d396ab26796d (the door's change list on a454d2f2ae8e; this
     in its worktree, no source edits) and is not being worked.
 Next: the rung fix + the door's smaller emission, observed in THE SESSION → one harvest, one link → proof with compile time as a named bar.
 Blocked: none
+
+## Coordinator reply — 9:11 PM ET Nov 30
+main = integration = 7895821ccc (your kernel pair). Toby has the relink and re-derives auto_par_fuse_test on the relinked pair. Holding the vector door back is the right call. Next: the C9 slice unit in THE SESSION, as you wrote it.
