@@ -19,4 +19,17 @@ __attribute__((noreturn)) void vs_inproc_exit(int code);
 /* the system timer at 1 ms while the mesh runs (Windows' default tick is 15.6 ms: every timed wait, Sleep and
  * condition-variable timeout in the runtime rounds up to it; the timer is restored at process exit) */
 #include <mmsystem.h>
-int vs_inproc_mesh(int argc, char **argv) { timeBeginPeriod(1); return mesh_main(argc, argv); }
+/* VS_MESH_TIME: when the mesh is entered, from the process's creation (vs.c's marks end at "entry held"; run 46629813872's
+ * fresh-cache second run printed its output 14 ms past entry held + the mesh's own main_end, the restored cache's 1 ms) */
+static double inproc_ms(void) {
+  FILETIME c, e, k, u, now;
+  if (!GetProcessTimes(GetCurrentProcess(), &c, &e, &k, &u)) return -1;
+  GetSystemTimePreciseAsFileTime(&now);
+  ULARGE_INTEGER a = {.LowPart = c.dwLowDateTime, .HighPart = c.dwHighDateTime}, b = {.LowPart = now.dwLowDateTime, .HighPart = now.dwHighDateTime};
+  return (double) (b.QuadPart - a.QuadPart) / 1e4;
+}
+int vs_inproc_mesh(int argc, char **argv) {
+  timeBeginPeriod(1);
+  if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: time mesh entered %.1f ms\n", inproc_ms());
+  return mesh_main(argc, argv);
+}

@@ -242,3 +242,16 @@ run 46627787924 (ed33d9987f0): FAIL, t2 2107 ms. In-process now ("vs: -e: the me
             Next (fix): the window is reserved MEM_WRITE_WATCH (Wasm memories, 4 GiB and more), and the packed restore
             zeroes only the pages between runs that were written since the reservation (GetWriteWatch, one call); not
             watched: the whole range cleared in one decommit/commit, as before.
+run 46623754254 (workflow_dispatch fresh=true, f9232e3675e; before the in-process name fix): FAIL, t1 1910074 ms,
+            t2 66, third 74.
+run 46628937535 (97966cc07bb, push, cache restored): PASS, t1 5342 ms, t2 35, third 32; five more 30 43 31 46 49.
+            Packed restore: clear 0.10-0.14 ms (write watch: 17 pages zeroed), read 5.6 ms (2 threads); in-process;
+            output printed 19.4-22.1 ms from vs.exe's creation. Selftest ok (15569 pages, file unchanged).
+run 46629813872 (workflow_dispatch fresh=true, 97966cc07bb): FAIL, t1 2040316 ms (the front's 1336 C files compiled,
+            and the program's object: the priming spawn's module phase 238.6 s), t2 69, third 40; five more 39 44 48 57 39;
+            spawn floor 11. Second run: entry held 14.3 ms (restored cache: 7.0), mesh main_end +20.0, output printed
+            48.4 — ~14 ms between them unaccounted (restored cache: ~1 ms), and 21 ms outside the process (restored: 13).
+            Prime ok (spawn 0, status 0), memo 1, snapshot read 6.6 ms. Fresh-cache-only red.
+            Next (diagnostic, no engine change): vs.exe prints when the mesh is entered (VS_MESH_TIME, win32 only), and
+            the gate lists what is still running after the first run (vs*/gcc/cc1/ld, Defender) with the CPU load,
+            before the second run and after the third.
