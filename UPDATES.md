@@ -2198,3 +2198,14 @@ Moved: integration claude/zealous-lamport-t99phl @ c8fcf56084, release/r1-cli @ 
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a -> c8fcf56084, 441f393f17
 Next: gen-fresh, records check records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice, on the integration tip.
 Blocked: none
+
+## 12:56 PM ET, 2026-12-01 — eve-release / vs first-run native — engine static test green
+- Lane: eve-release, unit "vs first-run native" (claude/vs-first-run-native).
+- Gate: rules_vs_engine_static_test 147 passed, 0 failed. That is 141 checks plus 6 new ones: the 3 new sources each get exists and exported. rules_vs_w4c_static_test 92 passed, 0 failed. Both were run on the merged tip ed74bdf584. gen-fresh was not run because nothing generated reads the changed files. Records were not run because the only .vs file changed is the test.
+- Moved: at the producer, bazel/rules_vs/engine/BUILD.bazel gets cc_binary cc-wasm (toolchain/cc-wasm/cc-wasm.c, -DCC_WASM_SELF_RELATIVE) and cc_binary cc-wasm-boot (cc-wasm-boot.c). Both use COPTS and LINKOPTS, :aot_headers (for sha256.h) and SQLITE as the existing ten do, plus a new :cc_wasm_headers library (pin.h, and cc-wasm.c as cc-wasm-boot.c's whole #include). Both are incompatible with windows, matching build.c's #ifndef _WIN32. bazel/rules_vs/vs/extensions.bzl exports tree/toolchain/cc-wasm/*.c and *.h. In the test, the expected list goes from 10 names to 12 and the rule is unchanged. Commit a6afc61325, then main 317d611a20 merged (merge ed74bdf584; it brings in vs-aot stall reporting and cc-wasm-boot .cwasm keying, and build.c is unchanged).
+- Evidence: ls-remote claude/vs-first-run-native = ed74bdf584df8bdbbfa3a94eea392c1bb2187b11. bin/vs -e "(+ 1 2 3)": 6 in 5,651 ms, then 6 in 31 ms (load 6.7).
+- JOB request (for lane-m/grok-mailbox MAILBOX.md; that branch does not exist on origin, see Blocked): `bazel build //engine:cc-wasm //engine:cc-wasm-boot --repo_env=VS_TREE=<checkout> --platforms=//engine/platforms:linux_x86_64` in bazel/rules_vs at ed74bdf584df8bdbbfa3a94eea392c1bb2187b11. Receipt: the exit code and the byte size of each output.
+- Next: the venue runs the JOB above.
+- Blocked: the JOB could not be filed with a number because origin has no lane-m/grok-mailbox branch (ls-remote shows only lane-m/fast-e, mac-warm-fix, vendoring-auto, vs-flat-*, vs-session-macros, vs-struct-value, vs-vendor-eve). It awaits the coordinator naming the right mailbox.
+
+READY claude/vs-first-run-native ed74bdf584df8bdbbfa3a94eea392c1bb2187b11 — engine static test green: cc_binary for R8's cc-wasm and cc-wasm-boot + doc — named tests rules_vs_engine_static 147/0, rules_vs_w4c_static 92/0 — bin/vs -e 6, 5651 ms then 6, 31 ms
