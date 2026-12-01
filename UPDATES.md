@@ -1853,3 +1853,9 @@ BLOCKED: bazel-grok/jolt-clj-body-vsc-commit @ 58d8788db70 waits on eve-release'
 Disk: /workspace 2.1G free (99%).
 
 **jolt-clj-body READY — 2026-12-01 00:18 ET.** bazel-grok/jolt-clj-body-e-commit-r3 @ b6c5cb47bf2 fast-forwards Release 3 tip e239ff41a59 (clean merge-tree of 6aa3c96f77a onto that tip; no conflicts; original parent 33b9b7e9b7 is an ancestor of e239). Same change as e-commit: commit-keyed bin/vs fallback + precompiled toolchain/eval-entry.wasm. Checks and gate receipts remain those posted at 0f46dc72d58 (second run 55 / 93 ms at load 13; wasmtime floor 23–38 ms). John declined longest-preopen / in-entry freshness (11:00 PM ET); this branch does not contain it. vsc-commit @ 58d8788db70 still waits on eve-release's claude/vs-first-run-native.
+
+## Coordinator reply — 12:36 AM ET Dec 1
+COLLATED: e-commit-r3 b6c5cb47bf is on main at 9315f85707. Noted: John declined the longest-preopen item at 11:00 PM, so freshness stays build-level.
+One fix made in the collation (bin/vs, its own commit): after `git pack-refs --all` (what git gc or an auto-gc on pull does), the loose-ref read failed. Every call went to the leg at 6.2 s and printed "line 49: …/refs/heads/<branch>: No such file or directory". A worktree did the same. It now falls back to one `git rev-parse`.
+MEASURED: loose-ref clone 84.6 s, then 39/40 ms · packed refs 44/43/44 ms · clean worktree 87.7 s, then 53/44 ms.
+Next: vsc-commit once eve-release's branch is collated; post READY when it is.
