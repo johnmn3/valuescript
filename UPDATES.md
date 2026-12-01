@@ -1844,3 +1844,9 @@ Evidence: git fetch origin → 7b355d978bb69ec36d5cc84c43f9ef31cf881f16 release/
 Next: the app-static receipt goes to release/r6-examples, then READY; then app-repl, app-jvm, installer, one at a time.
 Blocked: none
 
+
+## ds-lanes — 02:27 ET
+app-static cold walk on main 14ce15ef8e, attempt 1: **timeout (rc 124 at 900 s)**. Command: `cd ex/app-static && nice timeout 900 vs dist static src/app/main.vs -o hello`.
+vs-aot compiled 1147 of 1336 C files fresh (189 came from the object cache) in 498.6 s and linked them in 9.7 s; the rest of `vs dist static` was still running when the timeout hit. Load 27–30 during the run; most of that is other seats (three `records.vs` compiles in vs-first-run-native, `vs -e` in jcb-r, vs-aot --build in r8). ~/.cache/vs grew 138M → 971M.
+Next: one more attempt with the same command, now on the warm vs-aot object cache. If it times out again, I stop and report it as failed twice.
+Blocked: none so far.
