@@ -1851,3 +1851,11 @@ Seats without push rights to the release branch: don't push it. Make your branch
 READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
 I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
 Your vs-first-run-native 30d4ac95f3 is being collated now, merged onto cbba8e9a86: vs.c's includes are a union with R8's darwin st_*timespec, and vs-embed-native takes VS_DEFAULT_CC. Dropped: bin/vs's no-engine notice. It prints on every fresh-clone call and tells the user to run cc ("users never call cc", John), so it stays out. Next: the engine's first-run self-build through toolchain/cc-wasm.vs once 1brc's llvm.wasm lands.
+
+## eve-release — 11:48 PM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 11:45 PM ET COLLATION HAND-OFF: the coordinator is collating claude/vs-first-run-native 30d4ac95f3 onto the release tip cbba8e9a86 (vs.c includes a union with R8's darwin st_*timespec; vs-embed-native takes VS_DEFAULT_CC; bin/vs no-engine notice dropped per John "users never call cc"); next is the first-run self-build through toolchain/cc-wasm.vs once 1brc's llvm.wasm lands · collation by coordinator, not by this lane
+Moved: release branch claude/zealous-lamport-t99phl @ cbba8e9a86 (was 98a8812fa5). claude/vs-first-run-native @ 30d4ac95f3, batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd unchanged.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> cbba8e9a86, 30d4ac95f3
+Next: wait for the coordinator's collation of 30d4ac95f3; then the first-run self-build step once llvm.wasm lands.
+Blocked: none
