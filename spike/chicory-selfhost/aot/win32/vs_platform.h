@@ -357,6 +357,13 @@ void *mmap(void *addr, size_t len, int prot, int flags, int fd, int64_t off);
 int munmap(void *addr, size_t len);
 int mprotect(void *addr, size_t len, int prot);
 #define madvise(a, l, f) 0
+/* THE MAPPED SNAPSHOT (Windows 10 1803+: VirtualAlloc2 placeholders and MapViewOfFile3, looked up at run time):
+ * vs_window_split makes a memory window two reservations, [0, first) and the rest, so the first can be remade alone
+ * (0: not split, one reservation as before; -1: the window lost). vs_map_snapshot maps a snapshot file copy-on-write
+ * over [0, flen) of the first reservation (1), or leaves [0, committed) committed for the read-in path (0), or -1 (the
+ * window lost: the caller stops). */
+int vs_window_split(void *base, size_t total, size_t first, size_t committed);
+int vs_map_snapshot(void *base, int fd, size_t flen, size_t committed);
 
 /* ---- sysconf, rlimit ---- */
 #define _SC_NPROCESSORS_ONLN 84

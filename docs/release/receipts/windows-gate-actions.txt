@@ -180,3 +180,12 @@ run 46618530650 attempt 2 (13768f793b6, no change): FAIL, t2 57 ms, third 54 ms 
             The one-time cost is gone; what remains is this runner class's steady state (~54-57 ms best). Next lever
             (not done): map the snapshot as a copy-on-write file view (VirtualAlloc2 placeholders + MapViewOfFile3)
             instead of committing ~64 MB and reading it in (15-17 ms here), and the process's teardown of that memory.
+Next (fix, John 4:49 AM ET): THE MAPPED SNAPSHOT. The mesh's memory window is split at 1 GiB after memory_new
+            (VirtualAlloc2 placeholders: [0, 1 GiB) and the rest, the doorbell page in the second); the snapshot is mapped
+            copy-on-write over the first (MapViewOfFile3 MEM_REPLACE_PLACEHOLDER, PAGE_WRITECOPY; the tail past the last
+            64 KiB boundary read in; the pages after it fresh zeros) instead of committed and read in. Any refusal (no
+            VirtualAlloc2/MapViewOfFile3, alignment, a size past the first reservation, VS_MESH_SNAP_VIEW=0) keeps the
+            read-in path; a window that cannot be taken back stops the run (never a wrong heap). The platform's mmap,
+            mprotect and munmap work per allocation (a split window is two or three). The gate's new test: with
+            VS_MESH_SNAP_SELFTEST=1 every restored page is written and the file's byte read back (must be unchanged),
+            and the snapshot file's sha256 is the same before and after; the pass needs it (view 1, changed at 0).

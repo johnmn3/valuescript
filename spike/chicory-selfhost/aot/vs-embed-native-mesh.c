@@ -350,12 +350,55 @@ static void mboot_env_key(char out[17]) {
   memcpy(out, hex, 16); out[16] = 0;
   free(v); free(buf);
 }
+#ifdef _WIN32
+/* THE MAPPED SNAPSHOT (Windows): the window split at 1 GiB after memory_new (vs_window_split: the doorbell page, at
+ * 2 GiB - 64 KiB, in the second reservation, untouched by the remap), and the snapshot mapped copy-on-write over the
+ * first (vs_map_snapshot) instead of committed and read in (15-17 ms of a 57 ms warm run: Actions run 46618530650).
+ * Not mapped (older Windows, a size or alignment it cannot take, VS_MESH_SNAP_VIEW=0): the read-in path below, as
+ * before. The pages after the snapshot are fresh zeros: what ran before the restore wrote below the snapshot's end
+ * (the instances' data and the thread blocks: msnap_write keeps through the TCB) and the doorbell page. */
+static int m_split, m_snap_view;
+#define MESH_SPLIT ((size_t) 1 << 30)
+static int msnap_view_on(void) { return !(getenv("VS_MESH_SNAP_VIEW") && !strcmp(getenv("VS_MESH_SNAP_VIEW"), "0")); }
+/* VS_MESH_SNAP_SELFTEST=1: every restored page written (its first byte flipped and put back: a view's page copied),
+ * and the file's byte read back after each write: the snapshot file must not change (MAP_PRIVATE's promise) */
+static void msnap_selftest(int fd, size_t flen) {
+  uint8_t *b = mbase();
+  size_t pages = 0, same = 0, changed = 0;
+  for (size_t off = 0; off < flen; off += 4096) {
+    uint8_t orig = b[off], c = 0;
+    b[off] = (uint8_t) (orig ^ 0xFF);
+    if (pread(fd, &c, 1, (off_t) off) == 1 && c == orig) same++;
+    else changed++;
+    b[off] = orig;
+    pages++;
+  }
+  fprintf(stderr, "vs-embed-native mesh: snapshot selftest: view %d, %zu pages written, the file unchanged at %zu, changed at %zu\n",
+          m_snap_view, pages, same, changed);
+  if (changed) mdie(1, "snapshot selftest: a write to the restored heap reached the snapshot file", NULL);
+}
+#endif
 static int msnap_map(const char *path) {
   int fd = open(path, O_RDONLY);
   if (fd < 0) return 0;
   struct stat st;
   if (fstat(fd, &st) || st.st_size <= 0 || (size_t) st.st_size > msize()) { close(fd); return 0; }
+#ifdef _WIN32
+  if (m_split == 1 && msnap_view_on()) {
+    int v = vs_map_snapshot(mbase(), fd, (size_t) st.st_size, msize());
+    if (v < 0) mdie(1, "snapshot map: the memory window was lost (nothing ran on it)", NULL);
+    if (v > 0) {
+      m_snap_view = 1;
+      if (getenv("VS_MESH_SNAP_SELFTEST") && !strcmp(getenv("VS_MESH_SNAP_SELFTEST"), "1")) msnap_selftest(fd, (size_t) st.st_size);
+      close(fd);
+      return 1;
+    }
+  }
+#endif
   void *r = mmap(mbase(), (size_t) st.st_size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED, fd, 0);
+#ifdef _WIN32
+  if (r != MAP_FAILED && getenv("VS_MESH_SNAP_SELFTEST") && !strcmp(getenv("VS_MESH_SNAP_SELFTEST"), "1")) msnap_selftest(fd, (size_t) st.st_size);
+#endif
   close(fd);
   if (r == MAP_FAILED) { fprintf(stderr, "vs-embed mesh: snapshot map failed: errno %d\n", errno); _exit(1); }
   return 1;
@@ -562,9 +605,9 @@ static void *mrun_main(void *arg) {
                  * thread's teardown (a 1 GB stack: 12.8 ms between main_end and exit in Actions run 46609241988) */
   if (!(getenv("VS_MESH_GRACE") && !strcmp(getenv("VS_MESH_GRACE"), "1"))) {
     if (getenv("VS_MESH_STATS"))
-      fprintf(stderr, "vs-embed-native mesh: stats module %.1f setup %.1f threads %.1f inst+ready %.1f thread_init %.1f main_end %.1f ms workers=%d snap-map %.2f ms memo %d (exit now)\n",
+      fprintf(stderr, "vs-embed-native mesh: stats module %.1f setup %.1f threads %.1f inst+ready %.1f thread_init %.1f main_end %.1f ms workers=%d snap-map %.2f ms view %d split %d memo %d (exit now)\n",
               (m_t_mod - m_t_start) / 1e6, (m_t_prespawn - m_t_start) / 1e6, (m_t_threads - m_t_start) / 1e6, (m_t_inst - m_t_start) / 1e6,
-              (m_t_init - m_t_start) / 1e6, (m_t_main_end - m_t_start) / 1e6, m_nworkers, m_t_snap_ms, m_obj_memo);
+              (m_t_init - m_t_start) / 1e6, (m_t_main_end - m_t_start) / 1e6, m_nworkers, m_t_snap_ms, m_snap_view, m_split, m_obj_memo);
     fflush(stdout);
     fflush(stderr);
     _exit(m_main_rc);
@@ -678,6 +721,10 @@ static int mesh_main(int argc, char **argv) {
 #endif
   if (!(mshm = memory_new((uint32_t) m_mem_initial, (uint32_t) m_mem_maximum, 1))) mdie(1, "shared memory", NULL);
   img_mem = mshm;   /* an uncaught exception's word is read in this memory (exn_text) */
+#ifdef _WIN32
+  if (msnap_view_on() && (m_split = vs_window_split(mbase(), (size_t) VSMOD_WINDOW, MESH_SPLIT, msize())) < 0)
+    mdie(1, "the memory window was lost splitting it (nothing ran on it)", NULL);
+#endif
   if (!mgrow_to((uint64_t) (m_tcb_base + m_tcb_size))) mdie(1, "grow", NULL);
   if (getenv("VS_MESH_THP") && !strcmp(getenv("VS_MESH_THP"), "1")) {
     size_t len = (size_t) m_mem_maximum * 65536;

@@ -869,13 +869,56 @@ static DWORD page_prot(int prot) {
   if (prot & PROT_READ) return PAGE_READONLY;
   return PAGE_NOACCESS;
 }
+/* ---- a range over our reservations, cut where one allocation ends (a split window: vs_window_split; a snapshot view:
+ * vs_map_snapshot): VirtualAlloc, VirtualFree and VirtualProtect each take one allocation's pages at a time ---- */
+typedef int (*piece_fn)(char *a, size_t n, DWORD type, int prot);
+static int each_alloc(char *a, size_t len, piece_fn fn, int prot) {
+  char *e = a + len;
+  while (a < e) {
+    MEMORY_BASIC_INFORMATION mi, m2;
+    if (!VirtualQuery(a, &mi, sizeof mi) || mi.State == MEM_FREE) { SetLastError(ERROR_INVALID_ADDRESS); return 0; }
+    char *end = (char *) mi.BaseAddress + mi.RegionSize;
+    while (end < e && VirtualQuery(end, &m2, sizeof m2) && m2.State != MEM_FREE && m2.AllocationBase == mi.AllocationBase)
+      end = (char *) m2.BaseAddress + m2.RegionSize;
+    if (end > e) end = e;
+    if (!fn(a, (size_t) (end - a), mi.Type, prot)) return 0;
+    a = end;
+  }
+  return 1;
+}
+/* a view's pages are copy-on-write: "read-write" there is PAGE_WRITECOPY */
+static DWORD view_prot(int prot) {
+  if (prot & PROT_EXEC) return (prot & PROT_WRITE) ? PAGE_EXECUTE_WRITECOPY : PAGE_EXECUTE_READ;
+  return page_prot(prot) == PAGE_READWRITE ? PAGE_WRITECOPY : page_prot(prot);
+}
+static int piece_commit(char *a, size_t n, DWORD type, int prot) {   /* mprotect's commit (idempotent) */
+  DWORD old;
+  if (type == MEM_MAPPED) return VirtualProtect(a, n, view_prot(prot), &old) != 0;
+  return VirtualAlloc(a, n, MEM_COMMIT, page_prot(prot)) != 0;
+}
+static int piece_protect(char *a, size_t n, DWORD type, int prot) {
+  DWORD old;
+  return VirtualProtect(a, n, type == MEM_MAPPED ? view_prot(prot) : page_prot(prot), &old) != 0;
+}
+static int piece_fresh(char *a, size_t n, DWORD type, int prot) {   /* fresh zero pages (a MAP_FIXED anonymous map) */
+  DWORD old;
+  if (type == MEM_MAPPED) {   /* a snapshot view: its pages made private zeros (a view cannot be decommitted) */
+    if (!VirtualProtect(a, n, PAGE_WRITECOPY, &old)) return 0;
+    memset(a, 0, n);
+    if (prot == PROT_NONE) return VirtualProtect(a, n, PAGE_NOACCESS, &old) != 0;
+    return 1;
+  }
+  VirtualFree(a, n, MEM_DECOMMIT);
+  if (prot == PROT_NONE) return 1;
+  return VirtualAlloc(a, n, MEM_COMMIT, page_prot(prot)) != 0;
+}
+
 void *mmap(void *addr, size_t len, int prot, int flags, int fd, int64_t off) {
   if (flags & MAP_ANONYMOUS) {
     void *p;
     if (flags & MAP_FIXED) {   /* inside a reservation of ours: commit (and zero) it */
-      if (prot == PROT_NONE) { VirtualFree(addr, len, MEM_DECOMMIT); return addr; }
-      VirtualFree(addr, len, MEM_DECOMMIT);
-      p = VirtualAlloc(addr, len, MEM_COMMIT, page_prot(prot));
+      if (!each_alloc((char *) addr, len, piece_fresh, prot)) { fail_last(); return MAP_FAILED; }
+      return addr;
     } else if (prot == PROT_NONE) p = VirtualAlloc(addr, len, MEM_RESERVE, PAGE_NOACCESS);
     else p = VirtualAlloc(addr, len, MEM_RESERVE | MEM_COMMIT, page_prot(prot));
     if (!p) { fail_last(); return MAP_FAILED; }
@@ -885,8 +928,7 @@ void *mmap(void *addr, size_t len, int prot, int flags, int fd, int64_t off) {
     /* a private file map over our own reservation (vs-embed-native-mesh's memory images): Windows cannot map a view
      * into a VirtualAlloc reservation, so the range is committed and the file read in — a private map's contents */
     if (!(flags & MAP_PRIVATE)) { errno = ENOSYS; return MAP_FAILED; }
-    VirtualFree(addr, len, MEM_DECOMMIT);
-    if (!VirtualAlloc(addr, len, MEM_COMMIT, PAGE_READWRITE)) { fail_last(); return MAP_FAILED; }
+    if (!each_alloc((char *) addr, len, piece_fresh, PROT_READ | PROT_WRITE)) { fail_last(); return MAP_FAILED; }
     /* only the file's allocated ranges are read: a sparse file's holes (vs_set_sparse: the mesh's snapshot skips its
      * zero pages) are the fresh commit's zeros already. A file that is not sparse is one range, the whole file. */
     FILE_ALLOCATED_RANGE_BUFFER q = {.FileOffset.QuadPart = off, .Length.QuadPart = (LONGLONG) len}, rg[64];
@@ -908,7 +950,7 @@ void *mmap(void *addr, size_t len, int prot, int flags, int fd, int64_t off) {
         at += r;
       }
     }
-    if (prot != (PROT_READ | PROT_WRITE)) { DWORD old; VirtualProtect(addr, len, page_prot(prot), &old); }
+    if (prot != (PROT_READ | PROT_WRITE)) each_alloc((char *) addr, len, piece_protect, prot);
     return addr;
   }
   HANDLE fh = (HANDLE) _get_osfhandle(fd);
@@ -922,20 +964,112 @@ void *mmap(void *addr, size_t len, int prot, int flags, int fd, int64_t off) {
   if (!p) { fail_last(); return MAP_FAILED; }
   return p;
 }
+static size_t alloc_extent(char *a) {   /* the bytes of the allocation that starts at a */
+  MEMORY_BASIC_INFORMATION mi;
+  char *end = a;
+  while (VirtualQuery(end, &mi, sizeof mi) && mi.State != MEM_FREE && mi.AllocationBase == a) end = (char *) mi.BaseAddress + mi.RegionSize;
+  return (size_t) (end - a);
+}
 int munmap(void *addr, size_t len) {
   MEMORY_BASIC_INFORMATION mi;
   if (!VirtualQuery(addr, &mi, sizeof mi)) return fail_last();
-  if (mi.Type == MEM_MAPPED) return UnmapViewOfFile(mi.AllocationBase) ? 0 : fail_last();
-  if (mi.AllocationBase == addr) return VirtualFree(addr, 0, MEM_RELEASE) ? 0 : fail_last();
-  return VirtualFree(addr, len, MEM_DECOMMIT) ? 0 : fail_last();
+  if (mi.AllocationBase != addr) return VirtualFree(addr, len, MEM_DECOMMIT) ? 0 : fail_last();
+  /* whole allocations from addr on (a split window is two or three: vs_window_split, vs_map_snapshot) */
+  for (char *a = (char *) addr, *e = a + len; a < e;) {
+    if (!VirtualQuery(a, &mi, sizeof mi) || mi.State == MEM_FREE || mi.AllocationBase != a) break;
+    size_t n = alloc_extent(a);
+    if (!(mi.Type == MEM_MAPPED ? UnmapViewOfFile(a) : VirtualFree(a, 0, MEM_RELEASE))) return fail_last();
+    a += n;
+  }
+  return 0;
 }
 int mprotect(void *addr, size_t len, int prot) {
-  DWORD old;
   if (!len) return 0;
-  if (prot == PROT_NONE) return VirtualProtect(addr, len, PAGE_NOACCESS, &old) ? 0 : fail_last();
+  if (prot == PROT_NONE) return each_alloc((char *) addr, len, piece_protect, prot) ? 0 : fail_last();
   /* the loader's memory.grow: commit reserved pages (idempotent on committed ones) with the protection */
-  if (!VirtualAlloc(addr, len, MEM_COMMIT, page_prot(prot))) return fail_last();
-  return 0;
+  return each_alloc((char *) addr, len, piece_commit, prot) ? 0 : fail_last();
+}
+
+/* ---- THE MAPPED SNAPSHOT (vs_platform.h) ---- */
+#ifndef MEM_RESERVE_PLACEHOLDER
+#define MEM_RESERVE_PLACEHOLDER 0x00040000
+#endif
+#ifndef MEM_REPLACE_PLACEHOLDER
+#define MEM_REPLACE_PLACEHOLDER 0x00004000
+#endif
+#ifndef MEM_PRESERVE_PLACEHOLDER
+#define MEM_PRESERVE_PLACEHOLDER 0x00000002
+#endif
+typedef PVOID(WINAPI *va2_fn)(HANDLE, PVOID, SIZE_T, ULONG, ULONG, void *, ULONG);
+typedef PVOID(WINAPI *mv3_fn)(HANDLE, HANDLE, PVOID, ULONG64, SIZE_T, ULONG, ULONG, void *, ULONG);
+static va2_fn p_va2;
+static mv3_fn p_mv3;
+static int ph_load(void) {   /* Windows 10 1803+; older: 0, and every caller keeps the one-reservation, read-in path */
+  static int tried;
+  if (!tried) {
+    HMODULE k = GetModuleHandleA("kernelbase.dll");
+    if (k) {
+      p_va2 = (va2_fn) (void (*)(void)) GetProcAddress(k, "VirtualAlloc2");
+      p_mv3 = (mv3_fn) (void (*)(void)) GetProcAddress(k, "MapViewOfFile3");
+    }
+    tried = 1;
+  }
+  return p_va2 && p_mv3;
+}
+/* a placeholder [a, a+n) made a normal reservation, its first `commit` bytes committed read-write */
+static int ph_normal(char *a, size_t n, size_t commit) {
+  if (!p_va2(0, a, n, MEM_RESERVE | MEM_REPLACE_PLACEHOLDER, PAGE_NOACCESS, 0, 0)) return 0;
+  if (commit > n) commit = n;
+  return !commit || VirtualAlloc(a, commit, MEM_COMMIT, PAGE_READWRITE) != 0;
+}
+/* the reservation at base (total bytes; nothing in it yet but `committed` zero bytes) remade as [0, first) + the rest */
+int vs_window_split(void *base, size_t total, size_t first, size_t committed) {
+  char *b = (char *) base;
+  if (!ph_load() || first >= total || (first & 0xFFFF) || ((uintptr_t) b & 0xFFFF) || alloc_extent(b) != total) return 0;
+  if (!VirtualFree(b, 0, MEM_RELEASE)) return 0;
+  if (!p_va2(0, b, total, MEM_RESERVE | MEM_RESERVE_PLACEHOLDER, PAGE_NOACCESS, 0, 0)) {
+    /* the address taken back as one reservation (another thread's allocation in between: the window is lost) */
+    if (!VirtualAlloc(b, total, MEM_RESERVE, PAGE_NOACCESS)) return -1;
+    return committed && !VirtualAlloc(b, committed, MEM_COMMIT, PAGE_READWRITE) ? -1 : 0;
+  }
+  if (!VirtualFree(b, first, MEM_RELEASE | MEM_PRESERVE_PLACEHOLDER)) return ph_normal(b, total, committed) ? 0 : -1;
+  if (!ph_normal(b, first, committed)) return -1;
+  if (!ph_normal(b + first, total - first, committed > first ? committed - first : 0)) return -1;
+  return 1;
+}
+int vs_map_snapshot(void *base, int fd, size_t flen, size_t committed) {
+  char *b = (char *) base;
+  MEMORY_BASIC_INFORMATION mi;
+  if (!ph_load() || ((uintptr_t) b & 0xFFFF) || (flen & 4095) || flen < 65536) return 0;
+  if (!VirtualQuery(b, &mi, sizeof mi) || mi.AllocationBase != b || mi.Type != MEM_PRIVATE) return 0;
+  size_t A = alloc_extent(b), lv = flen & ~(size_t) 0xFFFF, keep = committed < A ? committed : A;
+  if (flen > A || committed < flen) return 0;
+  HANDLE fh = (HANDLE) _get_osfhandle(fd);
+  if (fh == INVALID_HANDLE_VALUE) return 0;
+  HANDLE mh = CreateFileMappingA(fh, 0, PAGE_WRITECOPY, 0, 0, 0);
+  if (!mh) return 0;
+  /* nothing of [0, A) is kept: the snapshot is [0, flen) and the pages after it are zeros (a fresh commit) */
+  if (!VirtualFree(b, 0, MEM_RELEASE)) { CloseHandle(mh); return 0; }
+  if (!p_va2(0, b, A, MEM_RESERVE | MEM_RESERVE_PLACEHOLDER, PAGE_NOACCESS, 0, 0)) {
+    CloseHandle(mh);
+    if (!VirtualAlloc(b, A, MEM_RESERVE, PAGE_NOACCESS)) return -1;
+    return VirtualAlloc(b, keep, MEM_COMMIT, PAGE_READWRITE) ? 0 : -1;
+  }
+  if (lv < A && !VirtualFree(b, lv, MEM_RELEASE | MEM_PRESERVE_PLACEHOLDER)) { CloseHandle(mh); return ph_normal(b, A, keep) ? 0 : -1; }
+  void *v = p_mv3(mh, GetCurrentProcess(), b, 0, lv, MEM_REPLACE_PLACEHOLDER, PAGE_WRITECOPY, 0, 0);
+  CloseHandle(mh);
+  if (v != b) {   /* not mapped: both placeholders normal again, committed, for the read-in path */
+    if (!ph_normal(b, lv, keep)) return -1;
+    if (lv < A && !ph_normal(b + lv, A - lv, keep > lv ? keep - lv : 0)) return -1;
+    return 0;
+  }
+  if (lv < A && !ph_normal(b + lv, A - lv, keep - lv)) return -1;
+  for (int64_t at = (int64_t) lv; at < (int64_t) flen;) {   /* the file's tail past the last 64 KiB boundary, read in */
+    ssize_t r = vs_pread(fd, b + at, (size_t) ((int64_t) flen - at), at);
+    if (r <= 0) return -1;
+    at += r;
+  }
+  return 1;
 }
 
 /* ---- poll: pipes by PeekNamedPipe, files always ready, the console by its input handle ---- */
