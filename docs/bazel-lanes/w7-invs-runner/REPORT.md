@@ -212,7 +212,7 @@ This lane was cut at 18c49d1f5a and fast-forwarded to 640ee37fc1 (the already-gr
 | JVM point | same, `jvm-plan` | argv `clojure -M:endive-jit <jar> --cache … --leg vs --run-export _start` from `hosts/jvm`; refused leg gets no argv |
 | CLI | `toolchain/invs-jvm.vs` | `--jar <j> --leg vs`: admit, print the argv · `REFUSED <cap>` exit 1 |
 | runner | `hosts/jvm/src/vs/host/endive_jit.clj` | Layer-2 preview1 map; `--run-export` + `WasiPreview1` stdout; exit 3 names the capability |
-| receipt | `test-fixtures/build/w7-invs/RECEIPT-jvm.edn` | the JVM runs, below |
+| receipt | `test-fixtures/build/w7-invs/RECEIPT-invs-jvm.edn` | the JVM runs, below |
 | test | `test/vs/invs_jvm_test.vs` | the three-point gate |
 
 ### JVM runs (box, 9:40 PM ET, endive 1.2.0, OpenJDK 21.0.13.1; cwd `hosts/jvm`)
@@ -248,7 +248,7 @@ This lane was cut at 18c49d1f5a and fast-forwarded to 640ee37fc1 (the already-gr
 
 Both W7-C tips are now one branch. 1brc's work is kept whole: `jvm-plan`
 (`clojure -M:endive-jit … --run-export`), `toolchain/invs-jvm.vs`, its endive-jit
-Layer-2 preview1 map and `--run-export`, `RECEIPT-jvm.edn`, and `invs_jvm_test`.
+Layer-2 preview1 map and `--run-export`, `RECEIPT-invs-jvm.edn`, and `invs_jvm_test`.
 The one collision — both tips defined `invs-runner/jvm-plan` with different
 arities — is resolved by keeping 1brc's name and renaming this lane's strict form
 (capability map on file, `:endive-point`) to `endive-point-plan`; callers updated.

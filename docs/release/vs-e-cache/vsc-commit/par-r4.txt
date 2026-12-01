@@ -1,0 +1,23 @@
+commit 9117a8f804a49157851401cc2fec54f935dff9db dirty lines 0
+[nocache] 1107 ms rc=0 form=(println "a") out=a err= load 6.91
+[miss] 1041 ms rc=0 form=(println "a") out=a err=
+[hit] 40 ms rc=0 form=(println "a") out=a err=
+[nocache] 754 ms rc=0 form=nil out='' err= load 7.64
+[miss] 943 ms rc=0 form=nil out='' err=
+[hit] 39 ms rc=0 form=nil out='' err=
+[nocache] 769 ms rc=0 form=(def x 41) out=41 err= load 7.64
+[miss] 997 ms rc=0 form=(def x 41) out=41 err=
+[hit] 42 ms rc=0 form=(def x 41) out=41 err=
+[nocache] 801 ms rc=0 form=(do (println "hi") (+ 1 1)) out=$'hi\n2' err= load 7.64
+[miss] 979 ms rc=0 form=(do (println "hi") (+ 1 1)) out=$'hi\n2' err=
+[hit] 40 ms rc=0 form=(do (println "hi") (+ 1 1)) out=$'hi\n2' err=
+[nocache] 744 ms rc=0 form=(str "x\n\n") out=x err= load 7.35
+[miss] 929 ms rc=0 form=(str "x\n\n") out=x err=
+[hit] 40 ms rc=0 form=(str "x\n\n") out=x err=
+[nocache] 736 ms rc=1 form=(throw (ex-info "boom" {})) out='' err=RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}| load 7.35
+[miss] 980 ms rc=1 form=(throw (ex-info "boom" {})) out='' err=RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}|
+[hit] 50 ms rc=1 form=(throw (ex-info "boom" {})) out='' err=RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}|
+[nocache] 875 ms rc=0 form=(prn *command-line-args*) out=\(\"a\"\ \"b\"\) err= load 7.35
+[miss] 936 ms rc=0 form=(prn *command-line-args*) out=\(\"a\"\ \"b\"\) err=
+[hit] 39 ms rc=0 form=(prn *command-line-args*) out=\(\"a\"\ \"b\"\) err=
+DONE differences 0

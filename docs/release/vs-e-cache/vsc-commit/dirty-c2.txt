@@ -1,0 +1,16 @@
+clean commit b647a58e97e (vs.c ed597bf64c1 built)
+  vs -e (+ 1 2 3) -> '6' rc=0 537 ms load 13.78
+    stderr: vs: -e: the entry of commit 214950e7db36 adopted for b647a58e97e7 (its sources unchanged)
+  vs -e (+ 1 2 3) -> '6' rc=0 22 ms load 13.78
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 367 ms load 13.78
+    stderr: vs: -e: the entry of commit 214950e7db36 adopted for b647a58e97e7 (its sources unchanged)
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 24 ms load 13.48
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 11 ms load 13.48
+uncommitted edit: answer 43
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '43' rc=0 1637 ms load 13.48
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '43' rc=0 44 ms load 13.48
+  entry commit file: b647a58e97e70719c02025985cd9aedbb8fe7476 dirty
+reverted (git checkout): answer 42
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 1715 ms load 13.48
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 57 ms load 13.48
+  entry commit file: b647a58e97e70719c02025985cd9aedbb8fe7476

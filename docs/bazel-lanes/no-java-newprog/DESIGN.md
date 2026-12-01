@@ -124,10 +124,147 @@ run's time is the native object's cc of the module C (as with java), not the tra
 **Not covered.**
 - Other hosts: `modc` is built per host by the tool (darwin needs a Mac, as FS-1; windows waits on teavm-driver's port,
   as FS-2). TeaVM's C is host-neutral, so the same tool should serve them; not run.
-- The interpreter tier's translator (ModI, `vs-aot --ir`, vs-aot.c:653–690) is still JVM-only; this run did not need it.
+- The interpreter tier's translator (ModI, `vs-aot --ir`) was JVM-only here; §6 closes it.
 - The engine's own build (`aot/build.c`) still needs javac (modc/ classes, vs-embed-native's jni.h): the gate, like
   front-store's, used an engine built with a JDK.
 - The translator is not committed (a 6.2 MB binary; John: no prebuilt bootstrap binary) — it sits in the box store
   `/workspace/ch-nojava-work/store-tool`; where it is published is John's call, as for the front-store objects.
 - main moved to 33b9b7e9b7 after the cut (it re-mints `src/vs/main/front.wasm`); not merged: it touches no input of
   this change.
+
+## 6. ModI, and the other hosts (2026-12-01, 12:00 AM ET on, box + GitHub Actions)
+
+**ModI the way ModC went.** `build-modc-native.vs` now builds both translators with the same driver and patches:
+`spike.modc.ModI` (javac'd with every source of `emit-c/spike/modc` plus the Endive patch, as `vs-aot.c ir_object`
+does) through `ejt.Build … c 2` (693 classes, severe 0) and cc into `modi`, and gates it next to modc: JVM
+`spike.modc.ModI <wasm> <out.vsi>` against the native one on Track B's prog fixture and the tree's front. It publishes
+to `<store>/modi-native/<translator id>/<HOST>/modi` (+ `modi.inputs`).
+
+TeaVM refused nothing new (ModI's `%5d`/`%-12s` go through the patched TFormatter). One defect, ModI's own: every
+function body's `Out` started with a 64 KiB buffer, so the front (~25k bodies) held ~2 GB live. The JVM ModI needed
+more than `-Xmx2g` with G1 (OOM at 512m, 1g and 2g; ok at 3g), and TeaVM's C heap cannot be made big enough —
+ejt.Build takes the heap as int MiB×2^20 (2047 MiB at most), and writing a 64-bit heap into the generated
+`teavm_initHeap` call does not help: TeaVM 0.14.1's GC keeps free-chunk sizes in `int` (`GC.java` `FreeChunk.size`,
+`freeMemory`, `resizeHeap`), and modi built at 3072 and 4096 MiB segfaulted (rc 139) on the front. So
+`ModI.Out` now starts at 256 B (`emit-c/spike/modc/ModI.java`, one line). The output is unchanged — old and new JVM
+ModI give the same bytes on the front (`0d556289…7559`, 26,554,344 B) and on `prog.threads.wasm` (`6497c349…f421`) —
+and the JVM ModI of the front now runs in `-Xmx512m`. That edit changes the **translator id**
+(`c4985953…b423` → `038537a0…b6dc`: it hashes every emit-c source), so every cached `.vsi` re-translates once to the
+same bytes. The **toolchain id is unchanged** (`83cce688…ccd2e`), and modc is the same binary
+(`e32a085c…dde8`, 6,206,656 B).
+
+The gate (box, 12:16–12:19 AM ET, load ~15), `MODC-NATIVE ok`:
+
+| gate | files | JVM | native |
+| --- | --- | --- | --- |
+| modc prog | 10 byte-identical | 3,490 ms | 3,935 ms |
+| modi prog | 1 byte-identical (`6f42952d…8038`) | 2,404 ms | 2,526 ms |
+| modc front (+ names) | 1,336 byte-identical | 9,125 ms | 22,361 ms |
+| modi front | 1 byte-identical (`0d556289…7559`) | 4,427 ms | 9,999 ms |
+
+`modi` linux-x86_64: 5,690,744 B, sha256 `15d87939…2551`.
+
+**The hook.** `vs-aot.c` `native_modi()` mirrors `native_translator()`: `VS_AOT_MODI`, else (only when no JVM is
+reachable) `<cache>/.toolchain/modi-native-<trid16>/HOST/modi`, else the store's `modi-native/<trid>/HOST/modi`.
+`ir_object` then skips the jar, javac and java and runs `modi <wasm> <tmp>` (stderr: `vs-aot: no JVM: translating with
+the native ModI …`). `vs-aot --translator-id` prints the id the tool publishes under. On Windows both translators are
+`<name>.exe` (`EXE_SUFFIX`).
+
+**Windows and macOS.** `.github/workflows/no-java-newprog.yml` (push to this branch, or workflow_dispatch — wired as
+release/r4-windows' `windows-gate.yml`) runs the tool's steps inline on windows-latest (MSYS2 mingw-w64 gcc) and
+macos-latest (arm64, clang): vs-aot with the runner's cc, Track B's pins from Maven Central (sha-checked), the same
+javac groups, `ejt.Build` for ModC and ModI, cc; the same byte-identical gate against that runner's JVM ModC/ModI;
+then java off PATH (and JAVA/JAVA_HOME* unset), a fresh VS_AOT_CACHE holding the two translators, and `vs-aot --build`
++ `vs-aot --ir` of the prog fixture, whose C and IR must equal the JVM's. Results: §7.
+
+## 7. Windows and macOS on Actions (2026-12-01, 12:27–2:40 AM ET)
+
+Run on bazel-grok/compiled-hosts-modi and then on this branch. "ok" means byte-identical to that runner's JVM ModC/ModI.
+
+| run | sha | macOS arm64 (Apple clang 21) | Windows x64 |
+| --- | --- | --- | --- |
+| [46583047827](https://github.com/johnmn3/valuescript/actions/runs/46583047827) | d8c3606484 | cc: `'uchar.h' file not found` | `ejt.Build` not found (the env file wrote `S=;`) |
+| [46583348696](https://github.com/johnmn3/valuescript/actions/runs/46583348696) | 52b4907138 | cc: fiber.c `timer_t`/`SIGRTMIN` (no POSIX timers) | same |
+| [46584046335](https://github.com/johnmn3/valuescript/actions/runs/46584046335) | e054c1926d | **gate 4/4 ok**: modc prog 10, modi prog (`6f42952d…`), modc front 1,336, modi front (`0d556289…`); modc 4,496,168 B `449aa9d2…`, modi 4,089,112 B `7a112c28…`; no-JDK step exit 127 | MSVC cl built both (modc 3,163,136 B `0e37afe9…`, modi 2,831,872 B `4a3e0c08…`); gate: modc.exe wrote no files |
+| [46596305144](https://github.com/johnmn3/valuescript/actions/runs/46596305144) | 7f33d2c44c (main 14ce15ef merged) | **gate ok again**; no-JDK step exit 127 | — |
+
+The fixes so far:
+- **macOS, no `<uchar.h>`.** `spike/no-java-modc/darwin/uchar.h` (UTF-8 `c16rtomb`/`mbrtoc16`) goes on the include path.
+- **macOS, no POSIX timers.** `darwin/fiber.c` (TeaVM's file, with the event-queue wait on a condition variable)
+  replaces the generated fiber.c on darwin.
+- **Windows compiler.** TeaVM's C takes its `TEAVM_WINDOWS` branches only under `_MSC_VER`; mingw gcc gets
+  `TEAVM_UNIX` (mmap, timer_create). So the translators are built with MSVC `cl -O2 -std:c11`. Module objects still
+  build with mingw gcc.
+
+The two failures still open:
+- **Windows: modc.exe wrote no files.** `CVirtualFile.createFile` threw "Could not create file" for `D:/…/module.c`.
+  TeaVM 0.14.1's Windows path model (`TDefaultPath.isAbsolute`: `X:\` only) reads `D:/…` as a relative path. The
+  JVM's WindowsPathParser takes both separators. Two fixes:
+  - at the producer, `teavm-patches/classlib/…/nio/file/impl/TDefaultFileSystem.java` takes `/` as a separator on
+    Windows;
+  - in `vs-aot.c` `native_path`, the native translators get backslashed paths on win32.
+- **macOS: the no-JDK step exited 127.** The step dropped every PATH entry that holds a `java`, and `/usr/bin` holds
+  Apple's java stub, so the basic tools went with it. That stub also defeats `jvm_reachable()`, because it is there
+  whether or not a JDK is installed. `vs-aot.c` `darwin_stub_without_jdk` now counts `/usr/bin/java` only when
+  JAVA_HOME is set or /Library/Java/JavaVirtualMachines holds a JDK. The workflow keeps `/usr/bin` and moves that
+  directory away.
+
+**Blocked: the workflow edit cannot be pushed from the restored box.** The push was refused with:
+
+    refusing to allow an OAuth App to create or update workflow `.github/workflows/no-java-newprog.yml` without `workflow` scope
+
+The gh token here has the scopes 'gist', 'read:org' and 'repo'. The edited workflow is committed beside this file as
+`no-java-newprog.yml.next`. It needs `gh auth refresh -h github.com -s workflow`, which John has to approve in a
+browser, then a copy over `.github/workflows/`.
+
+### 7a. After the box reset (2:10–2:50 AM ET; fresh clone at main 14ce15ef8e, merged; JDK reinstalled for the build only)
+
+**Rebuilt on the box.** `build-modc-native.vs` was run with the classes from before the Windows path patch:
+- `modc` came out at `e32a085c171f…dde8` (6,206,656 B), the same sha as before the reset;
+- `modi` came out at `15d87939…2551` (5,690,744 B), also the same;
+- gate: modc prog 10, modi prog, modc front 1,336 and modi front were all byte-identical (`MODC-NATIVE ok`, run 198 s).
+
+**The ModI heap is fixed at the producer, in ModI.** `ModI.Out` now starts at 256 B. ModI fits the 2047 MiB TeaVM heap
+on the front, so it needs no heap setting and no post-patch of the generated C (§6).
+
+**The no-JDK interpreter tier, on the box (2:37–2:45 AM ET, load 15–33).** The setup:
+- PATH = a link farm of /usr/local/bin, /usr/bin and /bin minus everything in /usr/lib/jvm (`command -v java javac` →
+  none);
+- `env -i`, with fresh HOME, XDG_CACHE_HOME, TMPDIR and VS_AOT_CACHE under /home/box/ch-irgate;
+- `VS_AOT_STORE` = the tool's store;
+- `VS_RUN_ENGINE=interp`.
+
+The runs (newprog5 is never-seen: Σ i³, i = 1..14):
+
+| run | output | rc | time |
+| --- | --- | --- | --- |
+| first `bin/vs run --max-threads 1 newprog5.vs` (builds the front natively with the fetched modc) | `ir:11025` | 0 | 472,971 ms |
+| second | `ir:11025` | 0 | 950 ms |
+
+What the cache showed afterwards:
+- the IR went through `--ir`: `ir/bdbab246…c6d6c0.vsi`, 7,498,160 B;
+- `.toolchain` holds `modc-native-83cce688…` and `modi-native-038537a0…` (fetched from the store);
+- there is no `modi-<trid>` classes directory, and `.toolchain/lib` is empty (the jar was never fetched);
+- the `.vsi` is byte-identical to the JVM ModI's on the same module (`78c41a58…92bb`).
+
+**Actions [46599257167](https://github.com/johnmn3/valuescript/actions/runs/46599257167) (26b6b53d10, with the
+TDefaultFileSystem patch).**
+
+Windows x64, **all green** (modc.exe 3,163,648 B `c94d44c6…41de` and modi.exe 2,832,384 B `6fa7eac5…9a5d`, MSVC):
+- gate: modc prog 10, modi prog, modc front 1,336 and modi front were all byte-identical;
+- then **no JDK**: `vs-aot --build` rc 0 in 126 s ("emitting with the native module compiler …\modc.exe"), and
+  `vs-aot --ir` in 2 s;
+- the IR equals the JVM ModI's, the module C equals the JVM ModC's (10 files): `NO-JDK: PASS`.
+
+macOS arm64 (modc 4,496,216 B `25d48a83…a713`, modi 4,089,176 B `11c702b8…995f`):
+- gate 4/4 byte-identical;
+- the no-JDK step is still the old one, which drops /usr/bin, so it exits 127. Its fix is in `no-java-newprog.yml.next`
+  and waits on the `workflow` scope (§7).
+
+**Merged-tree checks at 23de738f5a (2:49–3:06 AM ET):**
+- `bin/vs toolchain/check-build-gen-fresh.vs .`: PASS/PASS.
+- Compiled records with `/` preopened: definitions 18,850 · stale 0 · doubled 0.
+- `cc -fsyntax-only -Wall` on vs-aot.c, vs.c, vs-load.c and build.c: clean.
+- `bin/vs -e "(+ 1 2 3)"`: 6, both times (1,348 ms, then 92 ms).
+- The tool re-run with the TDefaultFileSystem patch: gate 4/4 byte-identical, 136 s. Linux modc is now
+  `a0155a7a…38b1` and modi `024dc773…5fb4`. The patch changes the TeaVM C, though not its output; the ids do not move.

@@ -1,0 +1,5 @@
+build: /workspace/jcb-r/vs/spike/chicory-selfhost/aot/out: vs-load 108384 B, vs-aot 53136 B, vs-interp 184424 B, vs-embed-native 264896 B, test-run, embed-ab, modc/ (Endive /home/box/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar)
+
+real	0m37.999s
+user	0m17.398s
+sys	0m0.939s
