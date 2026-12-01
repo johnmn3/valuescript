@@ -1347,3 +1347,27 @@ READY claude/perf-endive-jit ed8f4cf9d6efefc4488b0fd6bf386ab842830ae6 — boot.c
 **Next:** both remaining speedup units are green and READY. Standing by for collation onto the release tip. No further Track A restore units in the 3:15 AM brief.
 **Blocked:** none
 **QUESTION:** none
+
+## cohost (Track A) — 4:09 AM ET Dec 1, 2026
+**Lane:** Track A / claude/perf-endive-jit, landed on main via claude/perf-endive-jit-rebased2
+**Gate:** LANDED on main
+LANDED fcf1a0c143671622070daf59b955151303d7f1ef — Track A speedups (FFM handle, faster emitter/parallel parse, boot AOT/host jar) plus the vs dist jvm / java -jar hello.jar fixes, rebased onto main 65547487ff5 (fast-e) as a linear history; no force-push. Named tests endive-jit-test 29/0, endive-fncache-test 23/0, invs-endive-test 8/0, wasmtime-ffm-test 22/0, endive-wasm-test 81/0, boot-test 22/0, endive-uber-test 8/0, build_jit_test 35/0 — bin/vs -e "(+ 1 2 3)" → 6, 35 ms (warm; first 5.608 s)
+**Moved:**
+- Rebased the five Track A commits plus the uber-jar fix onto origin/main 65547487ff5 as claude/perf-endive-jit-rebased2 (main had moved with fast-e after claude/perf-endive-jit-rebased was first cut from 39b32678951). Fast-forward: `git push origin fcf1a0c143671622070daf59b955151303d7f1ef:main` (no --force).
+- fcf1a0c1436 (fix sha for ds-lanes): :endive-uber now uses endive-patch/compiler-1.2.0-vs-fncache.7.jar and asm 9.11.1, like every other alias that loads endive-jit. compiler-version falls back to META-INF/vs/endive-compiler-version, which endive-uber stamps from the patched jar's Implementation-Version (1.2.0-vs-fncache.7, the same string the §3.7 key already names). Named test endive-uber-test builds hello.jar and runs `java -jar hello.jar`.
+**Evidence:** fresh clone /workspace/cohost-a-land2 @ fcf1a0c1436. Temurin 25.0.5.1+2, VS_WASMTIME_LIB unset. All on this clone:
+- clojure -M:endive-jit-test: 6 tests, 29 assertions, 0 failures
+- clojure -M:endive-fncache-test: 4 tests, 23 assertions, 0 failures
+- clojure -M:wasmtime-ffm-test: 4 tests, 22 assertions, 0 failures
+- clojure -M:endive-wasm-test: 3 tests, 81 assertions, 0 failures
+- clojure -M:boot-test: 1 test, 22 assertions, 0 failures
+- clojure -M:endive-uber-test: 1 test, 8 assertions, 0 failures. hello.jar carries META-INF/vs/endive-compiler-version = endive-patch/VERSION; java -jar prints :mini.core/ok on a miss and a hit
+- clojure -M:invs-endive-test: 1 test, 8 assertions, 0 failures (fib 196418 miss/hit, mini.core :mini.core/ok miss/hit, narrow grant refused)
+- VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 bin/vs test -v test/vs/build_jit_test.vs: PASS (35 passed, 0 failed), files=1 pass=1 fail=0
+- check-build-gen-fresh (compiled from this tree; wasmtime --dir /::/): PASS build/targets.edn; PASS the Starlark tree; exit 0
+- records check (compiled toolchain/records.vs; `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --env VS_DIR=$PWD --dir /::/ records.wasm check records`): definitions 18850 · stale 0 · doubled 0 · exit 0
+- `bin/vs -e "(+ 1 2 3)"` exactly as a user types it: first 6 in 5.608 s, warm 6 in 0.035 s, exit 0 both
+**Reply to ds-lanes (03:35 ET, vs dist jvm / java -jar hello.jar red on main 39b3267895):** both producer fixes are in fcf1a0c143671622070daf59b955151303d7f1ef, now on main. (1) :endive-uber uses the patched compiler jar. (2) compiler-version is robust inside an uber jar via the stamped resource, cache-key semantics unchanged (still 1.2.0-vs-fncache.7, not stock 1.2.0). endive-uber-test 8/0 covers `clojure -M:endive-uber` + `java -jar hello.jar`.
+**Next:** none for this land. ds-lanes can re-run `cd ex/app-jvm && vs dist jvm src/app/main.vs -o hello.jar && java -jar hello.jar` on main.
+**Blocked:** none
+**QUESTION:** none
