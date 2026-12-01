@@ -3,15 +3,15 @@
  * at a commit id, so the URL is content-addressed twice: the commit, then each file's sha256. A host with no pin, or
  * VS_PREBUILT=0, falls back to building with clang.wasm (bin/vs vs_boot). Keep PIN.md in step. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
-#define ENGINE_PREBUILT_PIN_COMMIT "e85802e24761c2261d1dea0bec3af9b20cf2428d"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/e85802e24761c2261d1dea0bec3af9b20cf2428d"
+#define ENGINE_PREBUILT_PIN_COMMIT "4cab56a9dd148f87f6e1c8cc53ada729379460d3"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/4cab56a9dd148f87f6e1c8cc53ada729379460d3"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "0cb1312a9f0fb2357d4e2b2db6d48b99360c5418199c62f7135095c0d9b0c45c"
+#define ENGINE_PREBUILT_ZST_SHA256 "c284dcc79c6701208923398f5bc3aa64bce21ca3a486e6b57bd8e993159dd31e"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "596016f42f7bbd4319f03b5266652dfce69908ece5b36e96244946623995d749"
-#define ENGINE_PREBUILT_SHA256 "77d910054bc9086eb48c03b36f7c6ff7f6254c081f3c54edc67049953243b27b" /* raw tar 82,448,384 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_GZ_SHA256 "9814dbdfca877fe57d926718770f76c59f0629479012aa20431f7043f7cddebd"
+#define ENGINE_PREBUILT_SHA256 "b6731ab218a27f0b626a6c4e6a71f6b87cf8bc31e24c9306a0b2785caadc5bf8" /* raw tar 161,797,632 B; fetched as .zst/.gz */
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_HOST "darwin-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-x86_64.tar.zst"
