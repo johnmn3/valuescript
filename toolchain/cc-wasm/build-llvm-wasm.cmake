@@ -8,7 +8,8 @@
 # Pins (PIN.md): llvm-project = github llvm/llvm-project fc4aad7b5d + YoWASP patch a8982d303c (sha256 33703def…)
 # (commit id and patch sha256 = content pins); wasi-sdk 32 tarball sha256 55fc523e….
 # Needs on PATH: cmake >= 3.20, ninja, git, a host C/C++ compiler (for the native tblgens). ~40 GB scratch with LTO=OFF.
-# Output: ${WORK}/out/llvm.wasm, ${WORK}/out/resource/ (clang resource headers), ${WORK}/out/RECEIPT.txt.
+# Output: ${WORK}/out/llvm.wasm (+ .zst, .gz), ${WORK}/out/resource/ (clang resource headers), ${WORK}/out/RECEIPT.txt;
+# the build scratch is removed after (-DKEEP_SCRATCH=ON keeps it).
 cmake_minimum_required(VERSION 3.20)
 if(NOT WORK)
   message(FATAL_ERROR "pass -DWORK=<scratch dir>")
@@ -19,10 +20,40 @@ endif()
 if(NOT DEFINED LTO)
   set(LTO ON)
 endif()
-set(WASI_URL https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-32/wasi-sdk-32.0-x86_64-linux.tar.gz)
-set(WASI_SHA256 55fc523ebfbc98f69d1034fcfcb83d1ff5610cd9ab7eceef6cd097a30ba4ef93)
+# wasi-sdk 32, one pin per build host (PIN.md), chosen by CMAKE_HOST_SYSTEM_NAME + CMAKE_HOST_SYSTEM_PROCESSOR (in -P
+# script mode the processor is unset, so it falls back to cmake_host_system_information OS_PLATFORM).
+set(host_os "${CMAKE_HOST_SYSTEM_NAME}")
+set(host_cpu "${CMAKE_HOST_SYSTEM_PROCESSOR}")
+if(NOT host_os)
+  cmake_host_system_information(RESULT host_os QUERY OS_NAME)
+endif()
+if(NOT host_cpu)
+  cmake_host_system_information(RESULT host_cpu QUERY OS_PLATFORM)
+endif()
+if(host_os STREQUAL "Linux" AND host_cpu MATCHES "^(x86_64|AMD64|amd64)$")
+  set(WASI_HOST x86_64-linux)
+  set(WASI_SHA256 55fc523ebfbc98f69d1034fcfcb83d1ff5610cd9ab7eceef6cd097a30ba4ef93)
+elseif(host_os MATCHES "^(Darwin|macOS)$" AND host_cpu MATCHES "^(arm64|aarch64)$")
+  set(WASI_HOST arm64-macos)
+  set(WASI_SHA256 383be7fe00ae04691e1859164fd99970a528c55d624b886ed59f7933898b933d)
+else()
+  message(FATAL_ERROR "no wasi-sdk 32 pin for build host ${host_os}/${host_cpu} (PIN.md: x86_64-linux, arm64-macos)")
+endif()
+set(WASI_URL https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-32/wasi-sdk-32.0-${WASI_HOST}.tar.gz)
 set(TARGETS "X86;AArch64;WebAssembly")
 file(MAKE_DIRECTORY ${WORK} ${WORK}/out)
+
+# Writes <path> only when its content changes: a rewrite on every run bumps the mtime of a file the configure reads
+# (toolchain file, -C initial caches), which re-ran cmake and rebuilt the whole tree (MEASURED 2026-11-30, box).
+function(write_if_changed path content)
+  if(EXISTS ${path})
+    file(READ ${path} old)
+    if(old STREQUAL content)
+      return()
+    endif()
+  endif()
+  file(WRITE ${path} "${content}")
+endfunction()
 
 function(run)
   string(TIMESTAMP t "%Y-%m-%dT%H:%M:%S")
@@ -34,7 +65,7 @@ function(run)
 endfunction()
 
 # 1. wasi-sdk 32, sha256-checked
-set(WASI ${WORK}/wasi-sdk-32.0-x86_64-linux)
+set(WASI ${WORK}/wasi-sdk-32.0-${WASI_HOST})
 if(NOT EXISTS ${WASI}/bin/clang)
   file(DOWNLOAD ${WASI_URL} ${WORK}/wasi-sdk-32.tgz EXPECTED_HASH SHA256=${WASI_SHA256} SHOW_PROGRESS)
   file(ARCHIVE_EXTRACT INPUT ${WORK}/wasi-sdk-32.tgz DESTINATION ${WORK})
@@ -87,7 +118,7 @@ if(LTO)
 else()
   string(APPEND LF " -Wl,--strip-all")
 endif()
-file(WRITE ${WORK}/Toolchain-WASI-LLVM.cmake
+write_if_changed(${WORK}/Toolchain-WASI-LLVM.cmake
 "include(${WASI}/share/cmake/wasi-sdk-p1.cmake)
 set(CMAKE_C_FLAGS \"${CF}\")
 set(CMAKE_CXX_FLAGS \"${CF}\")
@@ -95,7 +126,7 @@ set(CMAKE_EXE_LINKER_FLAGS \"${LF}\")
 ")
 
 # 4. native tblgens
-file(WRITE ${WORK}/tblgen-init.cmake [=[
+write_if_changed(${WORK}/tblgen-init.cmake [=[
 set(LLVM_TARGETS_TO_BUILD "X86;AArch64;WebAssembly" CACHE STRING "")
 ]=])
 if(NOT EXISTS ${WORK}/tblgen/bin/clang-tblgen)
@@ -119,7 +150,7 @@ endif()
 # The options go in as an initial cache (-C), never as -D arguments: a ';' list (the targets, the projects) passed
 # through execute_process is split into separate arguments (MEASURED 2026-11-30 21:08 ET: the box configure's
 # CMakeCache read LLVM_TARGETS_TO_BUILD=X86, LLVM_ENABLE_PROJECTS=clang, LLVM_TOOL_LLD_BUILD=FALSE).
-file(WRITE ${WORK}/llvm-wasm-init.cmake [=[
+write_if_changed(${WORK}/llvm-wasm-init.cmake [=[
 set(CMAKE_BUILD_TYPE "MinSizeRel" CACHE STRING "")
 set(LLVM_ENABLE_ASSERTIONS "ON" CACHE STRING "")
 set(LLVM_BUILD_SHARED_LIBS "OFF" CACHE STRING "")
@@ -261,14 +292,54 @@ run(cmake --build ${WORK}/build -j ${JOBS} --target clang-resource-headers)
 
 # 6. outputs + receipt
 file(COPY_FILE ${WORK}/build/bin/llvm ${WORK}/out/llvm.wasm)
+# clang-resource-headers lands under <build>/<CLANG_RESOURCE_DIR relative to lib/..>: with CLANG_RESOURCE_DIR=/usr that
+# is build/usr/include (MEASURED 2026-12-01: build/lib/clang does not exist). out/resource/include either way.
 file(REMOVE_RECURSE ${WORK}/out/resource)
-file(COPY ${WORK}/build/lib/clang DESTINATION ${WORK}/out/resource-tmp)
-file(GLOB rdir ${WORK}/out/resource-tmp/clang/*)
-file(RENAME ${rdir} ${WORK}/out/resource)
-file(REMOVE_RECURSE ${WORK}/out/resource-tmp)
+if(EXISTS ${WORK}/build/usr/include/stddef.h)
+  file(MAKE_DIRECTORY ${WORK}/out/resource)
+  file(COPY ${WORK}/build/usr/include DESTINATION ${WORK}/out/resource)
+else()
+  file(GLOB rdir ${WORK}/build/lib/clang/*)
+  if(NOT rdir OR NOT EXISTS ${rdir}/include/stddef.h)
+    message(FATAL_ERROR "clang resource headers not found under build/usr/include or build/lib/clang/*")
+  endif()
+  file(COPY ${rdir}/ DESTINATION ${WORK}/out/resource)
+endif()
+# compressed copies at once (zstd -19, gzip -9), to move the module off the box: llvm.wasm.zst, llvm.wasm.gz
+find_program(ZSTD zstd)
+find_program(GZIP gzip)
+if(ZSTD)
+  run(${ZSTD} -19 -T2 -q -f -k ${WORK}/out/llvm.wasm -o ${WORK}/out/llvm.wasm.zst)
+else()
+  message(WARNING "zstd not on PATH: no llvm.wasm.zst")
+endif()
+if(GZIP)
+  execute_process(COMMAND ${GZIP} -9 -c ${WORK}/out/llvm.wasm OUTPUT_FILE ${WORK}/out/llvm.wasm.gz RESULT_VARIABLE grc)
+  if(NOT grc EQUAL 0)
+    message(FATAL_ERROR "gzip -9 failed (${grc})")
+  endif()
+endif()
 file(SHA256 ${WORK}/out/llvm.wasm sha)
 file(SIZE ${WORK}/out/llvm.wasm sz)
 string(TIMESTAMP t "%Y-%m-%dT%H:%M:%S")
 cmake_host_system_information(RESULT host QUERY HOSTNAME)
-file(WRITE ${WORK}/out/RECEIPT.txt "llvm.wasm sha256 ${sha} size ${sz}\nllvm ${LLVM_BASE_REPO} ${LLVM_BASE} + YoWASP a8982d303c patch ${PATCH_SHA256}\nwasi-sdk 32 ${WASI_SHA256}\ntargets ${TARGETS} lto ${LTO} jobs ${JOBS}\nbuilt ${t} on ${host}\n")
+file(WRITE ${WORK}/out/RECEIPT.txt "llvm.wasm sha256 ${sha} size ${sz}\nllvm ${LLVM_BASE_REPO} ${LLVM_BASE} + YoWASP a8982d303c patch ${PATCH_SHA256}\nwasi-sdk 32 ${WASI_HOST} ${WASI_SHA256}\ntargets ${TARGETS} lto ${LTO} jobs ${JOBS}\nbuilt ${t} on ${host}\n")
+set(zline "")
+foreach(c zst gz)
+  if(EXISTS ${WORK}/out/llvm.wasm.${c})
+    file(SIZE ${WORK}/out/llvm.wasm.${c} csz)
+    file(SHA256 ${WORK}/out/llvm.wasm.${c} csha)
+    string(APPEND zline "llvm.wasm.${c} sha256 ${csha} size ${csz}\n")
+  endif()
+endforeach()
+file(APPEND ${WORK}/out/RECEIPT.txt "${zline}")
 message(STATUS "llvm.wasm sha256 ${sha} size ${sz}")
+message(STATUS "${zline}")
+
+# 7. the build scratch goes once out/ is written (~40 GB): -DKEEP_SCRATCH=ON keeps it for an incremental rebuild
+if(NOT KEEP_SCRATCH)
+  foreach(d build tblgen llvm-src prefix)
+    message(STATUS "removing scratch ${WORK}/${d}")
+    file(REMOVE_RECURSE ${WORK}/${d})
+  endforeach()
+endif()

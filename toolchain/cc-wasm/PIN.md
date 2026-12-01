@@ -24,6 +24,16 @@ No reputable public wasm-hosted clang+lld carries the X86 and AArch64 backends, 
   `wasi-sdk-32.0-x86_64-linux.tar.gz` sha256 `55fc523ebfbc98f69d1034fcfcb83d1ff5610cd9ab7eceef6cd097a30ba4ef93` (143,157,058 B),
   https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-32/wasi-sdk-32.0-x86_64-linux.tar.gz.
   (The repo's other wasi-sdk pin, 24 / clang 18.1.2 in bazel/rules_vs/MODULE.bazel, is too old for LLVM 22's wasm build; it stays for jank.)
+- wasi-sdk 32 per build host — build-llvm-wasm.cmake picks the tarball by CMAKE_HOST_SYSTEM_NAME + CMAKE_HOST_SYSTEM_PROCESSOR
+  (in `cmake -P` the processor is unset; it falls back to cmake_host_system_information OS_PLATFORM) and fails on any other host.
+  sha256 = the digest GitHub publishes for the release asset (WebAssembly/wasi-sdk, tag wasi-sdk-32; read 2026-12-01 02:12 ET):
+
+  | Host (NAME / PROCESSOR) | Tarball | Bytes | sha256 |
+  |---|---|---|---|
+  | x86_64-linux (Linux / x86_64) | `wasi-sdk-32.0-x86_64-linux.tar.gz` | 143,157,058 | `55fc523ebfbc98f69d1034fcfcb83d1ff5610cd9ab7eceef6cd097a30ba4ef93` |
+  | arm64-macos (Darwin / arm64) | `wasi-sdk-32.0-arm64-macos.tar.gz` | 131,307,682 | `383be7fe00ae04691e1859164fd99970a528c55d624b886ed59f7933898b933d` |
+
+  URL: https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-32/<tarball>.
 - Output: one multicall module `llvm.wasm` (clang, clang++, ld.lld, lld-link, ld64.lld, wasm-ld) + clang resource headers.
   Size, sha256 and build receipt are recorded here when the job lands.
 
