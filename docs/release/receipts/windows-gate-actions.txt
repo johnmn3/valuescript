@@ -74,3 +74,9 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             with git each launch, it seems). traps p 134 · g 134 · a 134 · q 1 · s 3.
             Next (diagnostic, Windows only): VS_TIME names the entry's commit/held/clean and a certify that cannot hash;
             the gate prints the run-e entry's commit, paths and stats, `git status --short` and git diff's time.
+46607509539 e155d664a0  https://github.com/johnmn3/valuescript/actions/runs/46607509539 — GATE FAIL on time, the cause named: first
+            run 6 in 7730 ms; warm 1579 1806, then 1444 1327 1243 1224 1228 ms; mesh 35.5 ms. VS_TIME: "vs: -e: entry
+            commit [] had 0 held 1 … clean 1" then "vs: -e: certify: cannot hash D:/…/aot/out/vs-load" — the entry's
+            paths name the loader as POSIX names it; sha256.h's sha_file opened only that name (vs_stat finds
+            vs-load.exe), so no certificate was ever written and every launch ran git diff (1230 ms, tree clean).
+            Fix (Windows only): sha_file falls back to <path>.exe, as vs_stat does.
