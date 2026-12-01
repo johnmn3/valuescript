@@ -3,3 +3,12 @@
 *.names
 caps.proof.edn
 *.jar
+# the R4/R5 examples' outputs
+app-static/hello
+app-repl/hello-repl
+app-jvm/hello.jar
+*.leg.jar
+installer/build/
+installer/hello-app/
+installer/hello-app.tar.gz
+installer/inst/

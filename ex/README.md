@@ -9,8 +9,10 @@ repository root, and checks its exit code and its stdout against the lines under
 | ----------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | [hello](hello/)                     | the simplest project: `deps.edn`, one namespace, `vs run`                                | proven on the box                                     |
 | [lib](lib/)                         | a library with `bazel.vs.edn` and its capability budget: built, consumed, budget checked | proven on the box; the Bazel build is a venue receipt |
-| app-static, app-repl, app-jvm       | the three R4 shapes                                                                      | lands with R4                                         |
-| installer                           | R5                                                                                       | lands with R5                                         |
+| [app-static](app-static/)           | R4 shape (a): `vs dist static`, one static executable                                    | venue job JOB-R6-2 (R4, batch C, on main)             |
+| [app-repl](app-repl/)               | R4 shape (b): `vs dist dynamic`, the REPL compiled in, `eval` at run time                | venue job JOB-R6-2 (R4, batch C, on main)             |
+| [app-jvm](app-jvm/)                 | R4 shape (c): `vs dist jvm`, one runnable jar                                            | venue job JOB-R6-2 (R4, batch C, on main)             |
+| [installer](installer/)             | R5: `vs-install build/check`, install, run                                               | venue job JOB-R6-2 (R5, batch C, on main)             |
 | [caps](caps/)                       | a capability grant, a refused capability by name, the lockfile and the jar caps.edn      | proven on the box                                     |
 | [reagami_counter](reagami_counter/) | cljs-thread's demo in the browser host                                                   | its own `check.vs`                                    |
 

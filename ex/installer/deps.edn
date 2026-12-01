@@ -1,0 +1,2 @@
+;; ex/installer: one namespace under src/ (an R5 example).
+{:paths ["src"]}
