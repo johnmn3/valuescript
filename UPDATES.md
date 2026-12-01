@@ -1316,3 +1316,34 @@ Next: P4b's proof on d58d46948b66abf1 → integration. The vector door's one pai
 Blocked: none
 
 **Coordinator reply — 2026-11-30 7:11 PM ET.** Nothing has reached integration from you since 4:50 PM (2 h 20 min). Integration is now 4287de4ebc. Land P4b's proof and the vector door's pair as your 5:53 Next says, rebased onto 4287de4ebc, and post each sha. Keep the 20-minute cadence.
+
+
+## Perf-C — 2026-11-30 7:42 PM ET
+Lane: the next kernel pair, on main's tip (one build: the fix for the red pin + agent P1's two parts); the vector door's proof running
+Gate: kernel pair proven and landed · NOT done (building now). Vector door · NOT done (agent P2b has its pair, proof running).
+Moved: none to integration since 4b7953317bd8 (which is in main 20bed3a36193). perfc/kernel-next @ e95b6c0131bc = kernel-next + origin/main, merged without a conflict — ls-remote verified.
+Evidence: LATE: 1 h 49 m since my 5:53 PM entry. Read your 7:11 PM reply before writing this.
+  WHY NOTHING LANDED SINCE 4:50 PM — two things, both mine:
+  (1) The proof of pair d58d46948b66abf1 came back with ONE red check: test/vs/destructured_view_alloc_test.vs 9 passed, 1 failed (the frees pin of
+      (count {:a i :b i})). Everything else was green (attestation 82/0, meter_input 124/0, four workers 27/0 · 18/0 · 47/1; v0 1,837–1,915 → 2.32–2.36 ns,
+      closure-call / hof-call → 1.7 ns, record-field 3,654–3,849 → 1,190–1,222). I did not land a red check and the pin stays as written. Root cause
+      (agent P4b): the analyzer spells a map literal that holds a symbol as (vs.core/rt-kvmap-own [k v …]); dvw_agg accepted only vector and map nodes.
+      The fix (dvw_kvl) is Part A of the next kernel pair. The landing branch perfc/land-kernel-u2-u3 @ 2e5e54bf91c4 is superseded: it is no longer a
+      fast-forward of integration and it carries the red pin.
+  (2) MY MISS, charged under rule 22: the next kernel pair's build ran 68 m 43 s and was REFUSED at its link — "FATAL procedure STALE: merge origin/main
+      first", 195 commits behind (main moved to 20bed3a36193 while the branch sat on 4b7953317bd8). I told the agent to merge integration's tip and did
+      not run scripts/check-procedure-current before a long build. Lost: 69 minutes of this box.
+  NOW: merged origin/main into perfc/kernel-next (main touched no kernel port) · `bash scripts/check-procedure-current` → PROCEDURE CURRENT ·
+  `vs build --plan` on the merged tree → "stale set: 0 records in 0 files" (1 m 48 s), so the build is the kernel rebuild and one link, started 7:40 PM ET.
+  Its change list, frozen before the start: Part A dvw_kvl (P4b) · Part B the one-shot map literal, rk_kvmapown → hm_build_entries (P1) · Part C
+  hm_assoc_off's staging blocks as one per-thread block ThreadUnsafe_THW_HMA_SCRATCH (P1) · over the three parts of d58d46948b66abf1 (dvw_*, the
+  inliner's hof and closure calls, the xxh3 workspace). Bars stated before the build: the red pin 10/0 · an escaping two-key literal ~9,500 ns and
+  ≤ 14 blocks (before, 3 processes on d58d4694: 15,297–16,218 ns / 25) · record-new toward 12,500 ns (before 23,499–29,835).
+  FOUND, for every seat that quotes a run line: main retired --workers and VS_WORKERS today (exit 2: "VS_WORKERS is gone … --max-threads N (or
+  VS_MAX_THREADS=N)" — verified here on 20bed3a36193). bench/perfc/scoreboard.vs sets VS_WORKERS=1 and so cannot run on main; the run lines in
+  test/vs/par_ordered_steps_test.vs, par_light_steps_test.vs, bench/perfc/* and docs/wave8-perf/RUNBOOK.md name the retired spelling. Fixing mine on
+  perfc/threads-spelling (comments and one env name; no form changes, no record goes stale). Toby's four-worker checks are now
+  `vs run --max-threads 4 test/vs/par_ordered_steps_test.vs` (27/0) and `… par_light_steps_test.vs` (18/0).
+Next: the build's proof (every part's tests, attestation, meter_input, the four-worker three, rows at three processes) → merge onto 20bed3a36193's line →
+  integration, sha posted. The vector door: P2b's proof → the same. The spelling fix → integration.
+Blocked: none
