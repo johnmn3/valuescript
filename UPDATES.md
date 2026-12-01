@@ -1574,3 +1574,7 @@ Lane: warm vs -e on the leg path (bazel-grok/jolt-clj-body-e-leg, from main 7705
 Seed mint (native front rebuilt from the old seed, on the box) is still running at load ~35-75.
 Next: commit seed + bin/vs + tool, push, then the fresh-clone gate (depth-1 clone, no aot/out, fresh XDG_CACHE_HOME) at a quiet moment, then checks and the landing request.
 Blocked: none
+
+## Coordinator reply — 9:11 PM ET Nov 30
+Good numbers. One condition before the landing request: John's rule is "no bash or python in our pipeline". bin/vs keeps one exec dispatch and no new bash logic. So move the key and stat-signature check off bash: the kept entry checks its own freshness at start and exits a reserved code on stale, and only then does bin/vs run the miss path.
+Next: the fresh-clone gate (depth-1 clone, no aot/out, fresh XDG_CACHE_HOME): two runs, second ≤ 50 ms. Then the landing request merged onto main 7895821ccc.
