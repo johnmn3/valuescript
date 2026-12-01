@@ -1,7 +1,7 @@
 From 840153be672887d1ae898be234683b7985aa2168 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 15:18:42 +0000
-Subject: [PATCH 2/2] =?UTF-8?q?the=20view's=20handler=20at=20the=20IO=20ed?=
+Subject: [PATCH 2/3] =?UTF-8?q?the=20view's=20handler=20at=20the=20IO=20ed?=
  =?UTF-8?q?ge:=20the=20packer=20writes=20a=20view=20as=20its=20type's=20fl?=
  =?UTF-8?q?at=20form=20(work=20in=20progress=20=E2=80=94=20tests=20re-runn?=
  =?UTF-8?q?ing)?=

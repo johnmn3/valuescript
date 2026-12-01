@@ -1,0 +1,34 @@
+From 4fb6a2770dd77e1aab461078f4e48873605b8750 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:19:44 +0000
+Subject: [PATCH 3/3] the packer's type handler claims a view at the top level
+ too (eve.flat.sister-test + proto-types-test on the JVM: see the staged
+ receipt)
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ src/eve/flat/sister.cljc | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/eve/flat/sister.cljc b/src/eve/flat/sister.cljc
+index b098e8e..23f93b7 100644
+--- a/src/eve/flat/sister.cljc
++++ b/src/eve/flat/sister.cljc
+@@ -491,6 +491,14 @@
+            (typed-rep-of tkey (:fingerprint desc)
+                          (source/-field-map (source/-sister-source v)))))
+ 
++       ;; a view (John, 2026-12-01): the in-flight kind reaching the
++       ;; IO edge packs as its type, its fields read through its source
++       (satisfies? source/IView v)
++       (let [tkey (source/-view-type-key v)]
++         (when-let [desc (descriptor tkey)]
++           (typed-rep-of tkey (:fingerprint desc)
++                         (source/-field-map (source/-view-source v)))))
++
+        (and (satisfies? d/ISabpType v)
+             (satisfies? d/IEveSio v)
+             (satisfies? d/IEveRoot v))
+-- 
+2.43.0
+

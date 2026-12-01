@@ -1,0 +1,24 @@
+eve-deftype's third kind, the VIEW — staged for eve, three patches over eve 6f52953 (local branch perfc/view-type, NOT pushed to the eve repo)
+perf-C, 2026-12-01 10:20 AM ET · this box, JVM (clojure 1.12.0)
+
+John's rule (2026-12-01): inside a swap! a type is persistent; at an IO / disk edge it is flat (the flat kind answers as the
+handler there); between the two it is the view, which owns no Eve memory. The constructor makes the same check it always
+made (*domain-sio*) and outside a transaction answers the view.
+
+DONE in these patches (JVM): the constructor outside a swap! answers Type__View (no bytes, nothing packed); methods, nested
+fields, equality and printing through it; inside a swap! it is the persistent kind as before; -own builds the persistent
+kind in the swap's domain; the packer (the IO edge) writes a view as its type's flat form, top level and nested.
+A host with no view class keeps the flat path, so no other target changes yet.
+
+NOT DONE: the store door (a view returned from a swap fn must be built persistent at the store — today it comes back
+from deref as the view class and what lies in the atom's memory is unverified); the deref door (deref outside a swap
+still answers the flat kind, not a view over the atom's block); every target but the JVM (bb, CLR, Glojure, jank,
+Basilisp and VS's adapter take one adapter function each; ClojureScript and nbb have their own emitter).
+
+smoke (scratch ev/smoke.clj, one run): outside a swap class Widget__View, view? true, sister? false; describe "one#1",
+total 2.5; nested Gadget__View; equal by fields; source bytes nil; inside a swap class Gadget; -own in a swap class Gadget.
+tests AS WRITTEN (no test edited): clojure -M:jvm-test -n eve.flat.sister-test -n eve.flat.proto-types-test
+  first run     108 assertions · 0 failures · 4 errors  (the packer did not know a view)
+  + the handler 122 assertions · 0 failures · 2 errors  (a single view at the top level)
+  + top level   128 assertions · 0 failures · 0 errors
+the whole JVM suite: not run yet.
