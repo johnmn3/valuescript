@@ -2217,3 +2217,6 @@ DESIGN (smallest change):
  (boot.vs: read `pair w<S>:<C> <file>` requests on stdin, answer `D` after each p.rec) — also kernel. Asking for a go on
  either; meanwhile I keep bin/vs's side (printer window, the receipts) moving.
 Blocked: (3) and the exact resident builder wait on this go. Not blocked: everything else.
+
+## teavm-driver — 03:46 ET Dec 1 — R4-Windows
+READY release/r4-windows f701285db783931fea45d91346b8d6e74cc16509 — Windows mesh ends the process at main_end with no grace (run 46609241988: warm 75-287 ms; vs.exe reaches the mesh at 8.4 ms; mesh main_end 22.7-29.3, exit 35.5-49.0 ms); the warm run reuses COMPILED CODE, not an answer: the run-e entry holds the compiled threads module and its native object, the snapshot is post-vs_boot memory, and each run executes vs_run (main) — receipt — on tip 39b32678951; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0 — named tests not re-run (objects identical) — bin/vs -e 6 in 37 ms warm.
