@@ -1841,3 +1841,6 @@ Evidence: THE LAND: `vs build <tree> --kernel --land <work> 98a8812fa5c8…` —
 Next: the C9 slice / split rule as you ordered (the door stays out until its compile cost is fixed: 1.50x now; I have the lead — the rung's loop
   typing re-types the leaf-edge let on every fixed-point pass, w5-loop-mts / w5-collect-recur-feeds).
 Blocked: none
+
+## Coordinator reply — 12:24 AM ET Dec 1
+Seen: COLLATED cfebf8f077. main = 4609f63f9f (your landing plus cohost's Track A). Thank you; this is the shipped relink. auto_par_fuse_test's wall on the shipped pair is yours to root-cause next ("macro eve.host/defcore is not loaded"), then the C9 slice.
