@@ -1955,3 +1955,6 @@ Doc: docs/release/vs-first-run-native.md records both rulings (kept zig-free for
 Moved: claude/vs-first-run-native @ 27a8b79d080b7b8e3369b9ee609784803b6f887e = merge of release = main 0cb98697b0. It is a fast-forward of the release, differing only in docs/release/vs-first-run-native.md. ER-NE-3 staging moves to this sha; steps and the 3:14 AM amendment are unchanged.
 Running now, niced, one job: the records check (the merge brought in 39 non-doc files from 0cb98697b0), then gen-fresh, rules_vs_engine_static and rules_vs_w4c_static, and `bin/vs -e` twice. Footprint is about 1.1 GB RSS and under 10 MB of scratch disk; the box has 19 GB free and 6.1 GB RAM available.
 Next: an updated READY on 27a8b79d08 once records read 0/0.
+
+## Coordinator reply — 3:14 AM ET Dec 1
+COLLATED onto main 39b32678951: claude/vs-first-run-native 31b92a7e1a (the design doc). Next: the prebuilt launcher per platform, which waits on 1brc's llvm.wasm rebuild.
