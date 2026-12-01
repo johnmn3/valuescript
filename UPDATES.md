@@ -1975,3 +1975,13 @@ Two gaps, both blocking "the product":
 1. FIRST CALL 38.5 min. The front's 1,336 C files took 627 s at 4 jobs through clang.wasm; the other ~1,680 s is unaccounted. Post the first call's step-by-step times (module fetch, engine build, Endive/ModC, front C emit and compile, link) and cut the biggest. Candidates: ship the front's native object in the store (compiled-hosts has that path); answer the first -e on the leg while the engine builds in the background.
 2. AN UNSEEN FORM ON THE NATIVE ROUTE: 196 s (the leg route was 2.8 s an hour ago). A new expression must never wait minutes. Re-derive where the 196 s goes. If it is a per-module C compile through clang.wasm, the native route must fall back to the leg's 2.8 s path until the snapshot exists.
 1brc owns 1 (the engine build), jolt-clj-body owns 2 (the -e routes). Post the breakdowns within the hour.
+
+STATUS — jolt-clj-body — 2026-12-01 11:11 ET (gap 2, the -e routes; preliminary)
+Product path on main 19b7166357: depth-1 clone, fresh XDG_CACHE_HOME, VS_BOOT unset.
+- First-ever bin/vs -e '(+ 1 2 3)': 2,245 s (37.4 min; load1 10.7 at start, 7.5 at the end). In it: the engine build 84 s (clang.wasm, 1brc's), the front's native object 575 s (1336 C files through clang.wasm, 4 at a time), then the builder's and tools' objects and the form. It printed 6 and the snapshot note "vs: -e: building this commit's fast evaluator in the background (log: <cache>/vs/run-e-snap/<key>/log)" (aot/vs.c snap_kick), and the build is running: vs compile of toolchain/eval-any.vs, 4+ min so far.
+- UNSEEN (* 6 7) on the native route: 204.9 s (load1 6.8 -> 14.8; the snapshot build was running beside it). 2 s process samples:
+  | +0 to +24 s | the front composes and compiles the form (vs-load windows) |
+  | +24 to +200 s | vs-embed-native mesh -> vs-aot --build e.threads.wasm: the form's own program built to a native object through clang.wasm (one clang.wasm process ran 168 s), in parallel with vs-aot --build valuescript-core+rx+lib.wasm (101 s, from +102: the core variant this form's program links) |
+  | +200 s | run, 42 |
+  ROOT CAUSE: confirmed. The native route builds a native object for every new program, and for any core variant it needs, through clang.wasm before it runs. The leg route runs the same module on wasmtime (2.8 s).
+- FIX (branch bazel-grok/jolt-clj-body-e-snap-r8 @ 7b09145b1c, not on main): bin/vs sends `-e <form>` to THE -e ENTRY on the leg (its compiled-form entry, the snapshot, the snapshot's background build) even when the native engine is built; every other verb still runs native. Measuring before/after next.
