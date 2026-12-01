@@ -268,3 +268,16 @@ macOS arm64 (modc 4,496,216 B `25d48a83…a713`, modi 4,089,176 B `11c702b8…99
 - `bin/vs -e "(+ 1 2 3)"`: 6, both times (1,348 ms, then 92 ms).
 - The tool re-run with the TDefaultFileSystem patch: gate 4/4 byte-identical, 136 s. Linux modc is now
   `a0155a7a…38b1` and modi `024dc773…5fb4`. The patch changes the TeaVM C, though not its output; the ids do not move.
+
+**All three hosts green: Actions [46603635937](https://github.com/johnmn3/valuescript/actions/runs/46603635937) on
+3253cae003, with the workflow from `no-java-newprog.yml.next`** (pushed 3:05 AM ET once the token had the `workflow`
+scope). The first macOS attempt hit Maven Central `429`; the failed job was re-run.
+
+| | macOS arm64 | Windows x64 |
+| --- | --- | --- |
+| modc / modi | 4,496,216 B `25d48a83…` / 4,089,176 B `11c702b8…` | 3,163,648 B `df7f63fa…` / 2,832,384 B `0020a6a9…` |
+| gate (all byte-identical) | modc prog 10 · modi prog · modc front 1,336 · modi front | the same |
+| no-JDK | `vs-aot --build` rc 0 in 21 s · `--ir` 1 s · IR = JVM ModI's · C = JVM ModC's (10 files) · `NO-JDK: PASS` | `--build` rc 0 in 113 s · `--ir` 4 s · the same equalities · `NO-JDK: PASS` |
+
+The Windows sha differs between builds, though the sizes match: c94d44c6 in run 46599257167, df7f63fa here. The likely
+cause is the timestamp MSVC puts in the PE header. The macOS and Linux shas reproduce from build to build.
