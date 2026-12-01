@@ -16,14 +16,164 @@
  *                         with a native CC: `CC=cc vs-aot --build cc-wasm.wasm` (cc-wasm-gate does).
  *   VS_CC_WASM_ACTIVE     set by this launcher for everything under it; a launch that finds it set exits 125 at once,
  *                         so a CC that leads back here fails instead of recursing (test/cc-wasm-reentry.c)
+ *   VS_CC_WASM            the module (the driver's default: $XDG_CACHE_HOME/vs/cc-wasm/llvm.wasm). FIRST RUN: when it is
+ *                         unset and that file is absent, the launcher fetches the pinned module BY DIGEST (pin.h =
+ *                         PIN.md): llvm.wasm.zst and resource.tar.zst (curl from $VS_CC_WASM_URL, else GitHub's API with
+ *                         $GH_TOKEN/$GITHUB_TOKEN or `gh api` — the repository is private), each sha256-checked, unpacked with
+ *                         zstd (and tar), llvm.wasm's own sha256 checked, then bin/{ld.lld,ld64.lld,lld-link,wasm-ld};
+ *                         one fetch at a time (<dir>/.fetch, its pid). VS_CC_WASM_NO_FETCH=1: no fetch, fail instead.
  */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
+#include <signal.h>
+#include <spawn.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
+#include <stdint.h>
+#include "../../spike/chicory-selfhost/aot/sha256.h"
+#include "pin.h"
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
 #ifndef CC_WASM_DRIVER
 #define CC_WASM_DRIVER "cc-wasm.wasm"
 #endif
+#ifndef CC_WASM_HOST_DEFAULT
+#define CC_WASM_HOST_DEFAULT "vs-aot"
+#endif
+extern char **environ;
+
+static int spawn_wait(char *const argv[]) {
+  pid_t pid;
+  int st = 0;
+  if (posix_spawnp(&pid, argv[0], 0, 0, argv, environ) != 0) {
+    fprintf(stderr, "cc-wasm: fetch: cannot run %s (install it: curl, zstd, tar)\n", argv[0]);
+    return 0;
+  }
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+}
+
+/* argv, its stdout into `out` */
+static int spawn_to(char *const argv[], const char *out) {
+  posix_spawn_file_actions_t fa;
+  pid_t pid;
+  int st = 0, r;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_addopen(&fa, 1, out, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  r = posix_spawnp(&pid, argv[0], &fa, 0, argv, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  if (r != 0) return 0;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+}
+
+/* one pinned file into `out`: $VS_CC_WASM_URL/<name> when set; else, the repository being private, GitHub's contents
+ * API with $GH_TOKEN / $GITHUB_TOKEN, else through `gh api` (its own login); else the raw URL. sha256-checked after */
+static int get_file(const char *name, const char *out) {
+  char url[PATH_MAX + 256], hdr[512], api[PATH_MAX];
+  const char *base = getenv("VS_CC_WASM_URL"), *tok = getenv("GH_TOKEN");
+  if (!tok || !*tok) tok = getenv("GITHUB_TOKEN");
+  snprintf(api, sizeof api, "/repos/" CC_WASM_PIN_REPO "/contents/%s?ref=" CC_WASM_PIN_COMMIT, name);
+  if (base && *base) {
+    snprintf(url, sizeof url, "%s/%s", base, name);
+    char *a[] = {"curl", "-fsSL", "--retry", "3", "-o", (char *) out, url, 0};
+    return spawn_wait(a);
+  }
+  if (tok && *tok) {
+    snprintf(url, sizeof url, "https://api.github.com%s", api);
+    snprintf(hdr, sizeof hdr, "Authorization: Bearer %s", tok);
+    char *a[] = {"curl", "-fsSL", "--retry", "3", "-H", hdr, "-H", "Accept: application/vnd.github.raw", "-o", (char *) out, url, 0};
+    if (spawn_wait(a)) return 1;
+  }
+  {
+    char *a[] = {"gh", "api", "-H", "Accept: application/vnd.github.raw", api, 0};
+    if (spawn_to(a, out)) return 1;
+  }
+  snprintf(url, sizeof url, "%s/%s", CC_WASM_PIN_BASE, name);
+  {
+    char *a[] = {"curl", "-fsSL", "--retry", "3", "-o", (char *) out, url, 0};
+    return spawn_wait(a);
+  }
+}
+
+static int sha_is(const char *path, const char *want) {
+  char hex[65];
+  if (!sha_file(path, hex)) return 0;
+  if (strcmp(hex, want)) { fprintf(stderr, "cc-wasm: fetch: %s sha256 %s, pinned %s\n", path, hex, want); return 0; }
+  return 1;
+}
+
+static int mkdirs(const char *d) {
+  char p[PATH_MAX];
+  snprintf(p, sizeof p, "%s", d);
+  for (char *q = p + 1; *q; q++)
+    if (*q == '/') { *q = 0; mkdir(p, 0777); *q = '/'; }
+  return mkdir(p, 0777) == 0 || errno == EEXIST;
+}
+
+/* the pinned module into dir (llvm.wasm, resource/, bin/): 1 when it is there */
+static int fetch_module(const char *dir) {
+  char mod[PATH_MAX + 64], lock[PATH_MAX + 64], pidf[PATH_MAX + 64], zst[PATH_MAX + 64], part[PATH_MAX + 64],
+      res[PATH_MAX + 64], tar[PATH_MAX + 64], b[PATH_MAX + 64], t[PATH_MAX + 128];
+  int ok = 0;
+  snprintf(mod, sizeof mod, "%s/llvm.wasm", dir);
+  snprintf(lock, sizeof lock, "%s/.fetch", dir);
+  snprintf(pidf, sizeof pidf, "%s/.fetch/pid", dir);
+  if (!mkdirs(dir)) { perror(dir); return 0; }
+  for (int waited = 0; mkdir(lock, 0777) != 0; waited++) {   /* one fetch at a time; a dead holder's lock is taken */
+    FILE *f = fopen(pidf, "r");
+    long hp = 0;
+    if (access(mod, F_OK) == 0) return 1;
+    if (f) { if (fscanf(f, "%ld", &hp) != 1) hp = 0; fclose(f); }
+    if (hp > 0 && kill((pid_t) hp, 0) != 0 && errno == ESRCH) { unlink(pidf); rmdir(lock); continue; }
+    if (waited == 0) fprintf(stderr, "cc-wasm: waiting for the module fetch (%s)\n", lock);
+    if (waited > 1800) { fprintf(stderr, "cc-wasm: fetch lock %s held 30 min\n", lock); return 0; }
+    sleep(1);
+  }
+  { FILE *f = fopen(pidf, "w"); if (f) { fprintf(f, "%ld\n", (long) getpid()); fclose(f); } }
+  if (access(mod, F_OK) == 0) { ok = 1; goto out; }
+  fprintf(stderr, "cc-wasm: first run: fetching clang+lld (llvm.wasm %.12s…) into %s\n", CC_WASM_PIN_SHA256, dir);
+  snprintf(zst, sizeof zst, "%s/" CC_WASM_PIN_ZST, dir);
+  snprintf(part, sizeof part, "%s/llvm.wasm.part", dir);
+  snprintf(res, sizeof res, "%s/" CC_WASM_PIN_RES, dir);
+  snprintf(tar, sizeof tar, "%s/resource.tar", dir);
+  if (!get_file(CC_WASM_PIN_ZST, zst) || !sha_is(zst, CC_WASM_PIN_ZST_SHA256)) goto out;
+  if (!get_file(CC_WASM_PIN_RES, res) || !sha_is(res, CC_WASM_PIN_RES_SHA256)) goto out;
+  { char *a[] = {"zstd", "-d", "-q", "-f", zst, "-o", part, 0}; if (!spawn_wait(a) || !sha_is(part, CC_WASM_PIN_SHA256)) goto out; }
+  { char *a[] = {"zstd", "-d", "-q", "-f", res, "-o", tar, 0}; if (!spawn_wait(a)) goto out; }
+  { char *a[] = {"tar", "-xf", tar, "-C", (char *) dir, 0}; if (!spawn_wait(a)) goto out; }
+  snprintf(b, sizeof b, "%s/bin", dir);
+  mkdir(b, 0777);
+  {
+    const char *ls[] = {"ld.lld", "ld64.lld", "lld-link", "wasm-ld"};
+    for (int i = 0; i < 4; i++) { snprintf(t, sizeof t, "%s/%s", b, ls[i]); unlink(t); if (symlink("../llvm.wasm", t) != 0) { perror(t); goto out; } }
+  }
+  {
+    /* warm wasmtime's code cache once, under the lock, with the driver's flags: a cold cache makes every parallel
+     * compile JIT the ~100 MB module at once (~3 GB each; MEASURED 2026-12-01: 4 at a time ran the box out of memory) */
+    const char *wt = getenv("WASMTIME"), *eng = getenv("VS_CC_WASM_ENGINE");
+    if (!eng || strcmp(eng, "native")) {
+      char *a[] = {(char *) (wt && *wt ? wt : "wasmtime"), "run", "-C", "cache=y", "-W", "max-wasm-stack=8388608",
+                   "--argv0", "clang", part, "--version", 0};
+      fprintf(stderr, "cc-wasm: compiling the module for wasmtime's cache (once)\n");
+      if (!spawn_to(a, "/dev/null")) fprintf(stderr, "cc-wasm: wasmtime warm-up failed (each run compiles instead)\n");
+    }
+  }
+  if (rename(part, mod) != 0) { perror(mod); goto out; }
+  ok = 1;
+  fprintf(stderr, "cc-wasm: llvm.wasm %s in %s\n", CC_WASM_PIN_SHA256, dir);
+out:
+  unlink(zst); unlink(res); unlink(tar); unlink(part);
+  unlink(pidf);
+  rmdir(lock);
+  return ok;
+}
 
 int main(int argc, char **argv) {
   const char *host = getenv("VS_CC_WASM_HOST"), *drv = getenv("VS_CC_WASM_DRIVER"), *hc = getenv("VS_CC_WASM_HOST_CACHE");
@@ -38,11 +188,48 @@ int main(int argc, char **argv) {
   }
   if (!a) return 70;
   if (setenv("VS_CC_WASM_ACTIVE", "1", 1) != 0) return 70;
+  {
+    const char *m = getenv("VS_CC_WASM"), *x = getenv("XDG_CACHE_HOME"), *hm = getenv("HOME");
+    char dir[PATH_MAX - 128], mod[PATH_MAX];
+    if (!m || !*m) {
+      snprintf(dir, sizeof dir, "%s/vs/cc-wasm", x && *x ? x : "");
+      if (!(x && *x)) snprintf(dir, sizeof dir, "%s/.cache/vs/cc-wasm", hm && *hm ? hm : "/");
+      snprintf(mod, sizeof mod, "%s/llvm.wasm", dir);
+      if (access(mod, F_OK) != 0) {
+        const char *nf = getenv("VS_CC_WASM_NO_FETCH");
+        if (nf && *nf && strcmp(nf, "0")) { fprintf(stderr, "cc-wasm: no module at %s (VS_CC_WASM_NO_FETCH)\n", mod); return 69; }
+        if (!fetch_module(dir)) { fprintf(stderr, "cc-wasm: the module fetch failed\n"); return 69; }
+      }
+    }
+  }
   if (ncc && *ncc) {
     if (setenv("CC", ncc, 1) != 0) return 70;
   } else
     unsetenv("CC");
-  if (!host || !*host) host = "vs-aot";
+#ifdef CC_WASM_SELF_RELATIVE
+  /* built by aot/build.c as <tree>/spike/chicory-selfhost/aot/out/cc-wasm: the host is vs-aot beside it, the driver
+   * <tree>/toolchain/cc-wasm.wasm (no path compiled in) */
+  static char sh[PATH_MAX + 16], sd[PATH_MAX + 64];
+  {
+    char me[PATH_MAX], *sl;
+#if defined(__APPLE__)
+    char q[PATH_MAX];
+    uint32_t qn = sizeof q;
+    if (_NSGetExecutablePath(q, &qn) != 0 || !realpath(q, me)) me[0] = 0;
+#else
+    ssize_t r = readlink("/proc/self/exe", me, sizeof me - 1);
+    me[r > 0 ? r : 0] = 0;
+#endif
+    if ((sl = strrchr(me, '/')) != 0) {
+      *sl = 0;
+      snprintf(sh, sizeof sh, "%s/vs-aot", me);
+      snprintf(sd, sizeof sd, "%s/../../../../toolchain/cc-wasm.wasm", me);
+      if (!host || !*host) host = sh;
+      if (!drv || !*drv) drv = sd;
+    }
+  }
+#endif
+  if (!host || !*host) host = CC_WASM_HOST_DEFAULT;
   if (!drv || !*drv) drv = CC_WASM_DRIVER;
   if (hc && *hc) setenv("VS_AOT_CACHE", hc, 1);
   a[n++] = (char *) host;
