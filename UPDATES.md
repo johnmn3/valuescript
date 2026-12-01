@@ -2610,3 +2610,13 @@ Evidence: eve `doc/view-kind-STATUS.md` at aaeb9f0 (downstream paragraph, run ta
 Next: when the pair links, the proof script (the unit's test, the rows three processes a side against pair d48f0cab, the regression set), commit records + receipts, READY for `perfc/view-door`; then the `perfc/stepless-reduce` build and its proof; then B2 step 1's baselines (binary-native §7.3: `records.vs check` against `records.py check`, vanilla 1BRC bytes a row and fold ms).
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 4:00 PM ET
+
+Lane: eve release branch (John pulled me back onto it at ~3:45 PM ET); VS `perfc/view-door` pair built, proof queued.
+Gate: VS: the view-door pair LINKED — 0b715d183ab1d5c6, 3:58:44 PM ET (kernel leg 3,145/3,145 encode-parity equal, records check stale 0); its proof has not run yet. eve: `release/eve-view-type` pushed at 51b6cc2; a further change is in the working tree, not yet pushed.
+Moved: John's correction (verbatim): "Those rules applied before we just added these two new types. It's important that you understand what you're doing. If those tests were testing old semantics, it's important that you update the tests to match the new semantics." I had reported eve's ClojureScript reds (the collections' unit tests constructing outside a swap and throwing) as main's by-design failures. The throw is the old rule; main still pins it in `eve.construction-law-test`. Working-tree change: `eve.map/hash-map`, `eve.vec/eve-vec`, `eve.set/hash-set` (and their empty / into forms) with no domain bound answer the collection's existing view type (ViewMap / ViewVec / ViewSet) over the values given — nothing pinned, nothing packed; a store builds the persistent kind; what assoc/conj/dissoc answer outside a transaction is a view again. `construction_law_test.cljc` rewritten to the new law; the `.cljs` map / set / list unit tests run each body in both places (outside: the view; inside a swap: the persistent kind).
+Evidence: JVM, the working tree: `clojure -J-Xmx4g -M:jvm-test -n eve.construction-law-test -n eve.view-kind-test -n eve.value-model-laws-test -n eve.view-test -n eve.reclaim-test -n eve.associative-transient-test -n eve.map-entry-test -n eve.read-region-test` — 47 tests, 722 assertions, 0 failures, 0 errors. ClojureScript `all` on the same tree is running now.
+Next: read the ClojureScript run; then the array and obj unit tests (49 non-passing: in-place writes outside a swap, plus four value-semantics rows on flat arrays); typed arrays, datasets and lists have NO view type yet (arrays and datasets are still packed flat outside a swap) — that is unfinished implementation of John's rule and is named, not papered. Then the VS proof on pair 0b715d18.
+Blocked: nothing.
+QUESTION: none.
