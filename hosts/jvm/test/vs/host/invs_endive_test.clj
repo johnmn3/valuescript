@@ -28,6 +28,7 @@
   (let [w (program)
         cache "/.work/invs-endive-test"
         _ (doseq [^java.io.File f (reverse (file-seq (io/file (str root cache))))] (.delete f))
+        _ (.mkdirs (io/file (str root cache)))
         java (str (System/getProperty "java.home") "/bin/java")
         {:keys [exit out]} (sh (str root "/hosts/jvm") java "--enable-native-access=ALL-UNNAMED" "-Xss64m"
                                "-cp" (System/getProperty "java.class.path") "clojure.main" "-m" "vs.host.jvm"
