@@ -15771,7 +15771,12 @@
     (if (if (>= k n) true (< k 0))
       (do (rt-accpush o ds) (rt-accpush o e) o)
       (if (= k 0)
-        (if (>= (rt-char-code ds) 53)
+        ;; THE FIRST DIGIT decides (perf-C 2026-12-01): this read the whole digit string as one character, so a value
+        ;; that keeps no digit and has more than one — (format "%.1f" 0.0949), 0.049, 0.0104 — threw ClassCastException
+        ;; "not a character" (rt-char-code) where Java answers 0.1 / 0.0 / 0.0; a one-digit value (0.05) answered.
+        ;; MEASURED on the shipped pair fa6ad04c: the wave-8 scoreboard stopped on its last row the first time a ratio
+        ;; fell under 0.1
+        (if (>= (rt-char-code (rt-ssub ds 0 1)) 53)
           (do (rt-accpush o "1") (rt-accpush o (+ e 1)) o)
           (do (rt-accpush o "0") (rt-accpush o e) o))
         (if (>= (rt-char-code (rt-ssub ds k (+ k 1))) 53)
