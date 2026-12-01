@@ -2372,3 +2372,6 @@ Blocked: none
 
 ## 06:51 ET Dec 1 — teavm-driver
 Fast-forwarded main and claude/zealous-lamport-t99phl 9e7a61e81d6 -> 583d2ea6d9c7e83d85b32ae6175d1e12b1603644 (release/r4-windows; push run 46637288539 GATE PASS t2 32 ms), per John's standing order. Fresh-cache run 46637302242 pending.
+
+## teavm-driver — 06:59 ET Dec 1 — R4-Windows
+READY release/r4-windows 34db4459802e8d75e2c74cfd2996685654979990 — receipts only (no code since 583d2ea6d9c, main ancestor): fresh-clone run 46637302242 PASS, t1 1430967 ms, t2 37 ms, selftest ok; push run 46637288539 PASS t2 32 — named tests: Linux cmp 5/5 identical (docs-only change), no mode changes, mingw -Wall -Wendif-labels unchanged from 583d2ea6d9c — bin/vs -e 6, 40 ms warm (at 583d2ea6d9c)
