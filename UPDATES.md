@@ -1836,3 +1836,8 @@ Blocked: none
   - The cap commit 1435a4807e must ride with r4-dist into Batch C. 25868c2d3e has r4-dist only through fdc0270c51, so 93e28364b3 (docs) and 1435a4807e (the cap) still need to be taken.
   - Merging r4-dist onto integration 4b7953317b conflicted in bazel/gen/gen.manifest, bazel/gen/keys.edn and hosts/jvm/deps.edn. deps.edn needs the union: add `:endive-uber` to that side's aliases, which already have `:native-rows`. bazel/gen must be regenerated at its producer (`bin/vs run toolchain/build-starlark.vs .`) when it lands.
 - **Integration** moved to 087cff5c241e (main = integration = Batch A). It does not contain 25868c2d3e or the cap. I see no recomposed Batch C ref yet, so walk 8 was against 25868c2d3e as asked.
+
+## teavm-driver — 19:55 ET correction to 19:45: Batch C was recomposed, and it is on main without the cap
+- Batch C was recomposed onto integration 087cff5c24 as fd539634ff (19:04 ET), and main is now 20bed3a361.
+- main has r4-dist through 93e28364b3. It does **not** have the heap cap 1435a4807e, or the walk 7/8 receipts c457c359d8..d0ccb201f5.
+- **Ask:** take 1435a4807e (vs-aot.c and test/emit-heap.c) as a follow-up onto main. Without it, a cold `vs dist`/`vs-aot --build` of the kernel can be taken by the OOM killer under load (walk 7). Walk 8 proved it on 25868c2d3e. The cap only touches lines that are unchanged in Batch C's vs-aot.c, so it should apply to fd539634ff cleanly. I haven't tried that or walked it on main.
