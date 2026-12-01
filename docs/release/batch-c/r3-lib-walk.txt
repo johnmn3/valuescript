@@ -1,0 +1,56 @@
+# R3 walk (LIBRARIES.md) on the Batch C merged tree @ 2c577f6d13, clean clone /var/tmp/batch-c/repo (VS=/var/tmp/batch-c/repo), empty HOME /var/tmp/batch-c/h3, env -i; publish = git push to a throwaway local bare repo /var/tmp/batch-c/pub/greet.git (file://), not the private GitHub demo repo; 2026-11-30 14:39:29 ET
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid /var/tmp/batch-c/repo/bin/vs run /var/tmp/batch-c/repo/toolchain/vs-lib.vs new acme/greet acme.greet   → rc=0 (805730 ms, 14:39:29 ET, load 12.29)
+  out| vs-lib: new library acme/greet (namespace acme.greet, target //src/acme:acme.greet)
+  out|   wrote deps.edn
+  out|   wrote bazel.vs.edn
+  out|   wrote caps.inferred.edn
+  out|   wrote caps.modules.edn
+  out|   wrote src/acme/greet.vs
+  out|   wrote .gitignore
+  out| next: vs compile src/acme/greet.vs -o out/vs/acme.greet.wasm   then: vs-lib build
+  err| vs: the front's sources changed; rebuilding it with /var/tmp/batch-c/repo/src/vs/main/front.wasm
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid /var/tmp/batch-c/repo/bin/vs compile src/acme/greet.vs -o out/vs/acme.greet.wasm   → rc=0 (22402 ms, 14:52:54 ET, load 13.78)
+  out| 2
+  out| 2
+  out| 2
+  out| 1269
+  err| V 0 409 1585
+  err| V 1 860 1601
+  err| S 0 0 0 0
+  err| E 739 15444 0 0
+  err| Z 6170 2460424 3829 9999
+  err| I 966 1573 1692 13371
+  err| B 974 1513 65 35269
+  err| L 1843599 14 5 21
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid /var/tmp/batch-c/repo/bin/vs run /var/tmp/batch-c/repo/toolchain/vs-lib.vs build   → rc=0 (5994 ms, 14:53:17 ET, load 15.20)
+  out| vs-lib: BUILT acme/greet 0.1.0 · 1 target(s) · budgets hold · drift holds
+  out|   //src/acme:acme.greet -> jar/acme.greet.jar sha256 88817157bb5c99f1a3025f3aaefd501c3cdb46d9ab97124bb4fd28249cf256da (1845114 bytes)
+  out|   jar/acme.greet.jar!META-INF/vs/caps.edn:
+  out|     {:aggregate-world #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"} :analyzers {:layer1 nil :layer2 nil} :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}} :label "//src/acme:acme.greet" :namespaces {"acme.greet" {:vs {:proven #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}}}} :vs/manifest 1}
+  out|   wrote caps.proof.edn bazel.lock.edn lib.edn
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid sh -c unzip -l out/jar/*.jar 2>/dev/null || ls -R out | head -30   → rc=0 (21 ms, 14:53:23 ET, load 15.41)
+  out| out:
+  out| vs
+  out| 
+  out| out/vs:
+  out| acme.greet.names
+  out| acme.greet.wasm
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid sh -c for j in $(find . -name "*.jar"); do echo $j; unzip -p $j META-INF/vs/caps.edn; done   → rc=0 (13 ms, 14:53:23 ET, load 15.41)
+  out| ./jar/acme.greet.jar
+  out| {:aggregate-world #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"} :analyzers {:layer1 nil :layer2 nil} :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}} :label "//src/acme:acme.greet" :namespaces {"acme.greet" {:vs {:proven #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}}}} :vs/manifest 1}
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid /var/tmp/batch-c/repo/bin/vs run /var/tmp/batch-c/repo/toolchain/vs-lib.vs check   → rc=0 (892 ms, 14:53:23 ET, load 15.41)
+  out| vs-lib: CHECK PASS acme/greet 0.1.0 · lock verifies · 1 jar(s) match lib.edn and the lock's :caps · sources unchanged since the build
+  out| publish: commit and push these files (the git repository is the store), then depend on the commit:
+  out|   {acme/greet {:git/url "<repo url>" :git/sha "<commit sha>"}}
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid sh -c git init -q -b main && git add -A && git commit -q -m "acme/greet 0.1.0" && git tag v0.1.0   → rc=0 (76 ms, 14:53:24 ET, load 15.41)
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid git remote add origin file:///var/tmp/batch-c/pub/greet.git   → rc=0 (10 ms, 14:53:24 ET, load 15.41)
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid git push -q -u origin main v0.1.0   → rc=0 (238 ms, 14:53:24 ET, load 15.41)
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid git rev-parse v0.1.0^{commit}   → rc=0 (8 ms, 14:53:24 ET, load 15.41)
+  out| afa798257025722e9099f7aba57b6f7055686edb
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid clojure -Spath   → rc=0 (2549 ms, 14:53:24 ET, load 15.41)
+  out| src:/home/box/.gitlibs/libs/acme/greet/afa798257025722e9099f7aba57b6f7055686edb/src:/home/box/.m2/repository/org/clojure/clojure/1.12.6/clojure-1.12.6.jar:/home/box/.m2/repository/org/clojure/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar:/home/box/.m2/repository/org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.jar
+  err| Cloning: file:///var/tmp/batch-c/pub/greet.git
+  err| Checking out: file:///var/tmp/batch-c/pub/greet.git at afa798257025722e9099f7aba57b6f7055686edb
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb GIT_AUTHOR_NAME=walk GIT_AUTHOR_EMAIL=walk@example.invalid GIT_COMMITTER_NAME=walk GIT_COMMITTER_EMAIL=walk@example.invalid sh -c VS_CLJ_ROOTS="$(clojure -Spath)" /var/tmp/batch-c/repo/bin/vs run src/app/main.vs   → rc=0 (160104 ms, 14:53:27 ET, load 15.41)
+  out| Hello, VS!
+# end 14:56:07 ET

@@ -1,0 +1,9 @@
+SPAWN cwd /workspace/w6b/test-fixtures/build/jit/bench
+SPAWN argv wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 -S cli=y -S inherit-network=n -S tcp=n -S udp=n -S allow-ip-name-lookup=n -S http=n -S keyvalue=n -S inherit-env=n -S inherit-stdin=y -S inherit-stdout=y -S inherit-stderr=y --dir .::/ fib.wasm
+REP 0 load1-start 11.41 load1-end 11.41 wall-ms 70.2 exit 0 stdout-sha256 b8726240f6df9471dd03b4e7e352ab482e45c7009f05949fa3aab09beb4b662a first-line "196418"
+REP 1 load1-start 11.41 load1-end 11.41 wall-ms 67.9 exit 0 stdout-sha256 b8726240f6df9471dd03b4e7e352ab482e45c7009f05949fa3aab09beb4b662a first-line "196418"
+REP 2 load1-start 11.41 load1-end 11.41 wall-ms 66.7 exit 0 stdout-sha256 b8726240f6df9471dd03b4e7e352ab482e45c7009f05949fa3aab09beb4b662a first-line "196418"
+REP 3 load1-start 11.41 load1-end 11.41 wall-ms 66.8 exit 0 stdout-sha256 b8726240f6df9471dd03b4e7e352ab482e45c7009f05949fa3aab09beb4b662a first-line "196418"
+REP 4 load1-start 11.41 load1-end 11.41 wall-ms 68.8 exit 0 stdout-sha256 b8726240f6df9471dd03b4e7e352ab482e45c7009f05949fa3aab09beb4b662a first-line "196418"
+REP 5 load1-start 11.41 load1-end 11.41 wall-ms 67.6 exit 0 stdout-sha256 b8726240f6df9471dd03b4e7e352ab482e45c7009f05949fa3aab09beb4b662a first-line "196418"
+SUMMARY wall-ms median 67.7 min 66.7 max 70.2 n 6

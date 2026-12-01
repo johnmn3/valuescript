@@ -1,0 +1,48 @@
+== warm latency, 3 rounds x 5, 09:19:45 ET, tree 47b51ea55a,  09:19:45 up 2 days,  8:07,  0 users,  load average: 13.38, 15.33, 11.91
+   trivial = .work/ab.vs (sum of range 100000); big = test/perf/scaling_fold.vs 200000 (the vanilla 1BRC fold, rows generated; the cohost program's session compile is 1,278 s and is not runnable on this tree — LOG 2026-11-20)
+   (a) bin/vs run (hand-off: vs-embed mesh --run-cache)
+  a trivial round 1: 402 398 372 368 397 ms  (median 397)
+  a trivial round 2: 392 373 405 351 388 ms  (median 388)
+  a trivial round 3: 387 375 413 372 365 ms  (median 375)
+  a trivial ALL 15: median 387 ms, range 351–413 ms
+  a big round 1: 719 782 738 845 917 ms  (median 782)
+  a big round 2: 780 1012 1085 840 955 ms  (median 955)
+  a big round 3: 815 761 822 757 754 ms  (median 761)
+  a big ALL 15: median 815 ms, range 719–1085 ms
+   (b) the leg forced: VS_ENGINE=wasmtime VS_RUN_CACHE_MISSED=1 bin/vs run (cli_mesh's own hit)
+  b trivial round 1: 197 171 196 186 201 ms  (median 196)
+  b trivial round 2: 195 183 205 176 167 ms  (median 183)
+  b trivial round 3: 200 180 185 193 193 ms  (median 193)
+  b trivial ALL 15: median 193 ms, range 167–205 ms
+  b big round 1: 676 618 824 851 844 ms  (median 824)
+  b big round 2: 755 700 644 655 689 ms  (median 689)
+  b big round 3: 696 624 637 630 650 ms  (median 637)
+  b big ALL 15: median 676 ms, range 618–851 ms
+   (c) the native front, this tree's front (run.vs run-cache-key: @@b): VS_AOT_CACHE=.work/aot TMPDIR=.work/tmp aot/out/vs run
+  c trivial round 1: 501 473 483 476 455 ms  (median 476)
+  c trivial round 2: 454 471 485 452 499 ms  (median 471)
+  c trivial round 3: 474 451 449 487 590 ms  (median 474)
+  c trivial ALL 15: median 474 ms, range 449–590 ms
+  c big round 1: 1096 872 1491 1668 1804 ms  (median 1491)
+  c big round 2: 1839 1618 1339 1544 1580 ms  (median 1580)
+  c big round 3: 1815 1228 1224 1002 986 ms  (median 1224)
+  c big ALL 15: median 1491 ms, range 872–1839 ms
+   (c-before) the native front over ~/.cache/vs/aot's shared front (compiled from /workspace/1brc-z/repo: key by tree+program only)
+  c-before trivial round 1: 378 401 385 461 393 ms  (median 393)
+  c-before trivial round 2: 426 553 446 465 504 ms  (median 465)
+  c-before trivial round 3: 474 438 505 422 465 ms  (median 465)
+  c-before trivial ALL 15: median 446 ms, range 378–553 ms
+  c-before big round 1: 988 1006 860 854 845 ms  (median 860)
+  c-before big round 2: 867 818 851 848 909 ms  (median 851)
+  c-before big round 3: 858 1008 876 785 880 ms  (median 876)
+  c-before big ALL 15: median 860 ms, range 785–1008 ms
+   the program alone: vs-embed mesh on the cached module (no launcher)
+  embed-only trivial round 1: 211 229 243 197 239 ms  (median 229)
+  embed-only trivial round 2: 291 198 217 224 287 ms  (median 224)
+  embed-only trivial round 3: 229 215 186 269 152 ms  (median 215)
+  embed-only trivial ALL 15: median 224 ms, range 152–291 ms
+  embed-only big round 1: 1012 1029 959 1201 1211 ms  (median 1029)
+  embed-only big round 2: 1461 1580 1631 1009 1064 ms  (median 1461)
+  embed-only big round 3: 1112 983 1082 1366 1284 ms  (median 1112)
+  embed-only big ALL 15: median 1112 ms, range 959–1631 ms
+== end 09:24:22 ET  09:24:22 up 2 days,  8:12,  0 users,  load average: 13.66, 13.14, 11.78

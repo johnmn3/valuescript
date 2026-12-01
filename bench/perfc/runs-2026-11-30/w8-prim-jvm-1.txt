@@ -1,0 +1,40 @@
+== JVM Clojure · 08:13:32 ET · load 1.57 1.28 0.79
+WARNING: aset-long already refers to: #'clojure.core/aset-long in namespace: perfc.prim-rows, being replaced by: #'perfc.prim-rows/aset-long
+1.12.0 21.0.13.1
+ROW long-add 499999500000 med 0.519486 min 0.511
+ROW double-add 1500000.0 med 0.705459 min 0.693576
+ROW double-mul-add 499.9999999999712 med 2.501754 min 2.459077
+ROW double-cmp 999998 med 2.511858 min 2.485557
+ROW defn-call-long 500002500000 med 5.509 min 5.008627
+ROW defn-call-double 499.9999999999712 med 12.948071 min 5.351852
+ROW closure-call 500006500000 med 18.895658 min 15.509511
+ROW hof-call 500002500000 med 17.243933 min 16.761607
+ROW protocol-mono 500002500000 med 5.210055 min 4.981241
+ROW protocol-bi 499999500000 med 12.967897 min 10.190807
+ROW multimethod-call 1500000 med 21.590294 min 19.463137
+ROW kw-lookup 2000000 med 6.649435 min 6.466332
+ROW map-get-int 499500000 med 28.978638 min 27.389769
+ROW map-assoc 1000 med 142.536205 min 116.804486
+ROW vec-nth 499500000 med 8.911337 min 7.973045
+ROW vec-conj 1000000 med 32.900301 min 29.706608
+ROW vec-assoc 1000 med 84.79586 min 81.960464
+ROW record-field 5000000 med 5.630801 min 5.448846
+ROW record-new 2000000 med 10.513656 min 9.387052
+ROW str-concat 6888890 med 76.151474 min 65.739029
+ROW char-scan 143000 med 1.505588 min 1.467552
+ROW aget-long 0 med 1.416711 min 1.37007
+ROW aset-long 999999 med 1.051285 min 1.023078
+ROW list-walk 499500000 med 13.279949 min 9.101304
+ROW vec-seq-walk 499500000 med 17.893223 min 15.539685
+ROW vec-reduce 499500000 med 6.302494 min 5.654749
+ROW lazy-map-reduce 500002500000 med 22.713729 min 21.960322
+ROW atom-swap 499999500000 med 24.15061 min 23.177264
+ROW alloc-vec2 2000000 med 4.596738 min 4.432897
+ROW alloc-map2 2000000 med 4.874097 min 4.576803
+ROW kw-eq 1000000 med 0.307231 min 0.243351
+DONE
+
+real	0m14.118s
+user	0m15.924s
+sys	0m1.098s
+jvm rc=0

@@ -1,0 +1,10 @@
+# 2026-11-29 14:34:48 EST · engine-a = box emulation (worker-run.log here; NOT Bazel) · venue-j = Toby's W3C-2 Bazel outputs on J (d8df138f) · engine-b = ds-lanes 7848c9431a table
+$ bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/test/fixtures/miniature-targets.edn test-fixtures/build/mini bazel/rules_vs/tools/worker.vs engine-a=bazel/rules_vs/docs/evidence/w3c-gate-box/engine-a-bin engine-b=bazel/rules_vs/docs/evidence/w3/ds-lanes-ENGINE-B-key-table.edn engine-b-own=bazel/rules_vs/docs/evidence/w3/engine-b.edn generator=bazel/rules_vs/docs/evidence/w3/generator.edn generator-table=bazel/rules_vs/examples/miniature/bazel/gen/keys.edn venue-j=bazel/rules_vs/docs/evidence/venue-w3/bin
+key-harness: tool bazel/rules_vs/tools/worker.vs sha256 f3d148bec6279776304eba82bccdf21ccccf82f25cbc8b65a922e4c5991d49aa
+key-harness: spec determinism (two insertion orders) equal 3/3
+key-harness: sources spec engine-a engine-b engine-b-own generator generator-table venue-j
+  //src/mini:mini.app | 4df24fa7c05c | 4df24fa7c05c | 4df24fa7c05c | 4df24fa7c05c | 4df24fa7c05c | 4df24fa7c05c | 4df24fa7c05c | equal
+  //src/mini:mini.core | 685f3ee93e39 | 685f3ee93e39 | 685f3ee93e39 | 685f3ee93e39 | 685f3ee93e39 | 685f3ee93e39 | 685f3ee93e39 | equal
+  //src/mini:mini.unused | afce5592e847 | afce5592e847 | afce5592e847 | afce5592e847 | afce5592e847 | afce5592e847 | afce5592e847 | equal
+key-harness: targets 3 · present [spec engine-a engine-b engine-b-own generator generator-table venue-j] · absent [] · equal 3 · partial 0 · differ 0 · missing 0 · three-way PROVEN
+exit=0

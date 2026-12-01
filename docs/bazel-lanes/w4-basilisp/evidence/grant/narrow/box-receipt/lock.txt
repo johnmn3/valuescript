@@ -1,0 +1,2 @@
+NO-LOCK-WAIT Sun Nov 29 21:15:07 EST 2026 loadavg=8.55 8.91 7.70 11/1605 3454643
+reason: /workspace/1brc-z/bigjob.lock held by teavm-driver-g01-sessions (timeout 8100s); W4-B-3 is a short receipt, not a venue-length job

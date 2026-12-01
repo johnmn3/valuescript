@@ -1,0 +1,17 @@
+# p1 hand gate, shipped pair (tree 3bfc095ecd), box vm, 2026-11-30T14:51:16Z UTC, load: 2.01 1.45 1.16
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p1_gate_rows.clj 100000
+ROW record-new 200000 med 32047.94907 min 30139.12754
+ROW hand-struct-new 200000 med 3242.93016 min 2963.62315
+ROW record-field 500000 med 4294.62054 min 3890.9469
+ROW record-field-dot 500000 med 2932.99269 min 2898.85966
+ROW hand-struct-field 500000 med 755.74497 min 750.97966
+ROW kw-eq 100000 med 81.22338 min 79.88201
+ROW hand-kw-identical 100000 med 31.16677 min 30.31752
+ROW kw-lookup 200000 med 3155.22514 min 3024.50488
+ROW kw-get 200000 med 3141.96424 min 3058.86879
+ROW kw-mapcall 200000 med 3968.78581 min 3116.72267
+ROW protocol-mono 5000250000 med 2229.71252 min 2033.18716
+ROW hand-direct-method 5000250000 med 4725.17847 min 4443.11779
+ROW multimethod-call 150000 med 25293.21185 min 22414.05076
+ROW hand-mm-cached 150000 med 3651.31921 min 2405.95314
+DONE

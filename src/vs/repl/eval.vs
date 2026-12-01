@@ -130,9 +130,11 @@
     x
     (throw (ex-info (str nm " must be nil or a non-negative integer, not " (pr-str x)) {:vs.repl/knob nm}))))
 
+;; *command-line-args* (clojure.core): what clojure.main binds — nil at a REPL with no script args; a session's
+;; :command-line-args when a host sets one. A namespace that reads it at load time is then requirable at the REPL.
 ;; *repl* (UP1 A5: clojure.core/*repl*, Clojure 1.12) is true here, as clojure.main's REPL binds it; false in a program
 (def own-names ["*1" "*2" "*3" "*e" "*ns*" "in-ns" "load-file" "var-get" "*print-length*" "*print-level*"
-                "*output-limit*" "*repl*" "refer" "use" "alias"])
+                "*output-limit*" "*repl*" "refer" "use" "alias" "*command-line-args*"])
 
 (def host-names
   "names a host installs over the REPL (vs.src-eval: src src! src-defs src-raw): like own-names, every namespace's
@@ -158,6 +160,7 @@
         (= nm "*e") [true (:*e @ctx)]
         (= nm "*ns*") [true (symbol (current-ns))]
         (= nm "*repl*") [true true]
+        (= nm "*command-line-args*") [true (:command-line-args @ctx)]
         (contains? knobs nm) [true (knob (get knobs nm))]
         :else nil))
 

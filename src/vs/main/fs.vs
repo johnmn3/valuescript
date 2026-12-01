@@ -39,8 +39,28 @@
   (let [r (wasi/path-read p)]
     (when-not (number? r) r)))
 
+;; A u64 field as the i64 of its bits, built by shift (no overflow check): below 2^63 the same number the sum read, at or
+;; above it the negative twin. MEASURED before (2026-11-30, wasmtime 45.0.1, the leg's `vs run` and `vs test`):
+;; wasmtime's WASI answers a hashed inode (bytes 8–15 of README.md's filestat: 103 229 187 202 105 35 254 153, the
+;; top byte 153 >= 128), and (+ (* v 256) b) threw `integer overflow` in stat-sig, so b/file-sha threw on that leg.
 (defn- u64 [s k]
-  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (bit-or (bit-shift-left v 8) (.charCodeAt s (+ k j)))))))
+
+;; The same u64 field as its unsigned decimal, the digits `stat -c %i` and mesh.c's %llu print: a stat signature is a key
+;; string, so the negative twin above must not reach it. MEASURED before (2026-11-30 4:55 PM ET, wasmtime 45.0.1, the leg's
+;; `vs run` of fs/stat-sig): wasmtime's WASI answers dev 1 and a hashed 64-bit inode (README.md 1:-4182734679104603569:7877:…,
+;; bin/vs 1:-8794490173042528422:…), so the kept line read `1:-4182…` and run_cache_key_test's line-format case failed on the
+;; leg (33/1) while the native front, whose inodes are the host's and small, passed. Split at 2^32 so no step leaves the
+;; i64: hi = bytes 4–7, lo = bytes 0–3, u = hi·2^32 + lo; u/10 = (hi quot 10)·2^32 + ((hi rem 10)·2^32 + lo) quot 10.
+(defn- u32-at [s k]
+  (loop [j 3 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+
+(defn- u64-dec [s k]
+  (let [hi (u32-at s (+ k 4)) lo (u32-at s k)]
+    (if (< hi 2147483648)
+      (str (+ (* hi 4294967296) lo))
+      (let [t (+ (* (rem hi 10) 4294967296) lo)]
+        (str (+ (* (quot hi 10) 4294967296) (quot t 10)) (rem t 10))))))
 
 (defn- dirents
   "[names last-cookie] of one fd_readdir buffer (24-byte header: d_next u64 · d_ino u64 · d_namlen u32 · d_type u8,
@@ -165,7 +185,7 @@
   [p]
   (let [r (wasi/path-filestat p)]
     (when-not (number? r)
-      (str (u64 r 0) ":" (u64 r 8) ":" (u64 r 32) ":" (u64 r 48)))))
+      (str (u64-dec r 0) ":" (u64-dec r 8) ":" (u64-dec r 32) ":" (u64-dec r 48)))))
 
 (defn mtime
   "The modification time of the file at `p` in nanoseconds, or nil."
@@ -202,10 +222,26 @@
           (mkdir p)
           (directory? p))))
 
-(defn rename
-  "Moves `from` to `to` (one rename: same file system); true when it moved."
+(declare copy-file rm-rf)
+
+(defn- copy-into
+  "`cp -a from to` of a file, or of a directory and everything under it; true when all of it was copied."
   [from to]
-  (= 0 (wasi/path-rename from to)))
+  (if (directory? from)
+    (and (or (directory? to) (= 0 (wasi/path-create-directory to)))
+         (every? (fn [nm] (copy-into (str from "/" nm) (str to "/" nm))) (or (list-names from) [])))
+    (copy-file from to)))
+
+(defn rename
+  "Moves `from` to `to`; true when it moved. Across file systems (WASI's xdev, 75) the move is a copy, then the
+   source removed, as mv does it. REPORTED (Toby, 2026-11-27, box J): /tmp a tmpfs, ~/.cache and the tree on other
+   devices — the compile's last step renamed its module out of a scratch directory under /tmp and failed, so the
+   front could not build its tools there at all."
+  [from to]
+  (let [rc (wasi/path-rename from to)]
+    (cond (= 0 rc) true
+          (and (= 75 rc) (copy-into from to)) (do (rm-rf from) true)
+          :else false)))
 
 (defn unlink [p] (= 0 (wasi/path-unlink-file p)))
 
@@ -222,6 +258,20 @@
   "`cp from to`: the bytes of `from` written to `to`; true when copied."
   [from to]
   (if-let [b (read-text from)] (write-file to b) false))
+
+(defn move-file-with
+  "move-file over `rename-fn` (the seam its test drives): `rename-fn` first, else the bytes copied and `from` unlinked."
+  [rename-fn from to]
+  (or (rename-fn from to)
+      (and (file? from) (copy-file from to) (do (unlink from) true))))
+
+(defn move-file
+  "`mv from to` for one file: a rename, else — another file system, EXDEV — a copy and an unlink, as mv(1) does; true
+   when it moved. MEASURED (2026-11-30, 11:05 AM ET): with TMPDIR on /workspace and the REPL engine's cache in
+   ~/.cache/vs-term (another mount), the native front's `vs compile … -o ~/.cache/vs-term/repl-….wasm` ended
+   `compile: cannot write …` — a bare rename across mounts is EXDEV — where the bash leg's mv copied."
+  [from to]
+  (move-file-with rename from to))
 
 (defn last-byte
   "The byte index of the last byte `b` in `s`, or -1."
@@ -269,6 +319,20 @@
   "A name part no other call of this process makes: the seed and a counter."
   []
   (str @temp-seed "-" (swap! temp-counter inc)))
+
+;; THE MOVE ACROSS DEVICES (2026-11-30): a compile's scratch is under TMPDIR, its output wherever -o names, and rename(2)
+;; does not cross file systems. MEASURED before (2026-11-30 9:11–9:16 AM ET, this box: /tmp on /dev/vdc, /workspace on
+;; /dev/vdb): the native front's rebuild into VS_AOT_CACHE=/workspace/…/.work/aot died "compile: cannot write
+;; …/front.wasm" twice, after a whole compile (2m19s, 3m58s).
+(defn move-file
+  "Moves the file `from` to `to`: one rename when both are on one file system, else the bytes copied to a temporary
+   beside `to` and renamed into place (a reader of `to` never sees a part), then `from` unlinked. true when it moved."
+  [from to]
+  (or (rename from to)
+      (let [tmp (str to ".move." (unique))]
+        (if (and (file? from) (copy-file from tmp) (= (size from) (size tmp)) (rename tmp to))
+          (do (unlink from) true)
+          (do (unlink tmp) false)))))
 
 (defn temp-dir
   "`mktemp -d <parent>/<prefix>.XXXXXX`: a new directory under `parent`, its name the prefix and a suffix no other

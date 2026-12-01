@@ -1,0 +1,59 @@
+usage:
+  vs run [--workers N] <file.vs> [args…]
+                                        compile and link the program through valuescript.wasm, then run it
+                                        multi-threaded: N workers over one shared memory (default: one a core;
+                                        --workers N or VS_WORKERS sets the count); the working directory
+                                        preopened at /; the args are the program's own, bound to
+                                        *command-line-args*
+  vs <file.vs>                          the same
+  vs eval [--workers N] <file.vs>       run the program (as vs run), then print its last value
+  vs -e | --eval '<form>' [-q]          eval an inline form (as vs run: multi-threaded)
+  vs count <file.vs>                    print the number of top-level forms
+  vs compile <file.vs> [-o | --out <out.wasm>] [--sourcemap] [--debug] [--validate] [--repl | --no-repl]
+                                        the artifact's compile verb (contract: scripts/vs-wasm-leg --help);
+                                        the module carries its source map; --sourcemap embeds the source's text;
+                                        --debug attaches the program's <stem>.names as a name section;
+                                        every compile has wasmtime validate the linked module (the default,
+                                        since 2026-10-14; --validate is accepted) and names a refused
+                                        function (exit 66; VS_COMPILE_VALIDATE=0 turns the check off); --repl (or VS_REPL=1, or
+                                        ^{:vs/repl true} on the ns name) carries the REPL: eval, load-string,
+                                        load-file, macroexpand at run time, and a REPL on stdin after the
+                                        program's forms when run with VS_REPL_ATTACH=1; --no-repl (VS_REPL=0)
+                                        compiles the same source static
+  vs detranspile <module.wasm> [-o <out>] [--map | --mappings | --dsl]
+                                        a compiled module read back through its source map: the source's text
+                                        (a --sourcemap compile), the map's JSON, or its mappings one a line;
+                                        a module that embeds no text (any wasm) as wasm DSL (wasm2wat on PATH)
+  vs dwarf <module.wasm> [-o <out.wasm>] [--comp-dir <dir>]
+                                        DWARF line tables derived from the module's source map
+  vs test [-v] [--jobs N] [--rebank] [--list] [pattern…]
+                                        the .vs suite under test/, one artifact run per file; --jobs N files at
+                                        a time; no pattern = the suite plus two legs (up1-smoke, eval-parity);
+                                        --rebank rewrites the receipt from a full green run (vs test --help)
+  vs build [--plan] [--jobs N] [--link <work>] [--land <work> <commit>] [--kernel] [--tests <names>]
+                                        THE BUILD (toolchain/vs-build.vs, on the native launcher): the records'
+                                        stale set re-minted (kernel ports, the corpus harvest), the check, the
+                                        link and the land; `vs build mint|eve-mint …` its other verbs
+  vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>
+                                        (xterm.js); every edit is saved as it is made · C-q quit · C-z undo;
+                                        --debug runs the editor with its names attached (named backtraces);
+                                        --dom: Veil's own page instead (Ctrl+S saves) — it runs out of memory
+                                        within a few dozen keystrokes
+  vs src <file> [<name> [path…]]        list a file's defs, print one (or the node at a path in it);
+  vs src find|refs|callers|overview|history …   search, references, call sites, namespaces, versions
+  vs src! <file> <name> [path…] -- <src> | --remove   replace or remove; also assoc-in, dissoc, update-in,
+                                        --eval, rename!, insert!, undo! (vs src --help: all sixteen)
+  vs                                    start the REPL (the engine under vs/repl/); so do `vs -M -r` and `vs --repl`
+  vs -Sdescribe                         print the shell's describe EDN — versions, config files, cache dirs,
+                                        the artifact, the sister's load state — without booting anything
+  vs -M [-e '<form>' | -i <file.vs>]… [<file.vs> | -] [args…]
+                                        the clj grammar over the same machinery: the init forms and files
+                                        run in order (an -e form's last value prints, as `vs -e` prints),
+                                        then the script — or a script read from stdin for `-` — with its
+                                        args bound to *command-line-args*. With no script, -e forms run
+                                        and the shell exits; with neither, the REPL starts. Spellings the
+                                        deps resolver or the TeaVM sister own (-Sdeps, -Spath, -X, -T, -m,
+                                        --report, -J…) are refused by name, never silently swallowed
+  vs -h | --help | -?                   this text
+  vs -V | --version                     the version
+Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb or option exits 2.

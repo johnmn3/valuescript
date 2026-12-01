@@ -1,0 +1,1 @@
+{:aggregate-world #{} :analyzers {:layer1 {:id "rvs.tagger" :table-digest "61122fef427a820aa4d51690180f2b0a08d73d18ac2bbcf0ca6e00aaa00aff1c"} :layer2 nil} :caps/status :layer1 :label "//src/mini:mini.unused" :leaf-facts {} :namespaces {"mini.unused" {:vs {:evidence {} :inferred #{} :proven #{}}}} :vs/manifest 1}

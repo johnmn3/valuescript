@@ -137,7 +137,7 @@
     (reduce (fn [g d] (eng/add-dep g :P d)) g dep-order)))
 
 (deftest key-inputs-shape-and-key-stability
-  (testing ":inputs is a vector of unit-digest strings in unit-id sort order, not digest-string order, then the unit's own"
+  (testing ":inputs is dep digests in unit-id sort order, then the unit's own digest"
     (let [g  (fan-in [:C :A :B])
           ki (eng/key-inputs g :P)]
       (is (= ["z-A" "m-B" "a-C" "dig-P"] (:inputs ki)))
@@ -156,9 +156,13 @@
       (is (= 64 (count (first keys)))))))
 
 (defn miniature-graph
-  "the miniature's VS-leg unit graph (plan §4.2): mini.app (VS-only) depends on mini.core (the .cljc library).
-   mini.unused is an unrelated VS unit in the same fixture. Java/Python/Go legs are present in the fixture
-   tree and are not units of this VS-leg plan."
+  "SYNTHETIC unit graph shaped like the miniature's VS leg (plan §4.2): mini.app (VS-only) depends on
+   mini.core (the .cljc library). mini.unused is an unrelated VS unit in the same fixture.
+   Java/Python/Go legs are present in the fixture tree and are not units of this VS-leg plan.
+   Unit digests here are the placeholder strings \"core-0\" / \"app-0\" / \"unused-0\", not
+   unit-digest of the real file bytes. Tests that use \"core-1\" / \"app-1\" with nil
+   :rule/:tool/:cmd produce keys 54dd4395… / 82f95ed6… — those are not the real-fixture keys
+   (mini.core 685f3ee9…, mini.app 4df24fa7…, which also require the VS-leg set-action fields)."
   []
   (-> (eng/empty-graph)
       (eng/add-unit 'mini.core :ns)
@@ -278,6 +282,25 @@
       (is (= k1 (:key (nth log2 1))))
       (is (not (some (fn [e] (= 'mini.unused (:label e))) log2)))
       (rm-rf! cas-root))))
+
+(deftest leaf-edit-rekeys-self-and-dependents
+  (testing "SYNTHETIC placeholders core-1/app-1 (nil :rule/:tool/:cmd), not the real-fixture keys: two different leaf digests give different keys for the leaf and for each dependent"
+    (let [plan-keys (fn [core-d app-d]
+                      (let [r (eng/edit (miniature-graph) #{'mini.core}
+                                        {"test-fixtures/build/mini/src/mini/core.cljc" "core-src"}
+                                        {'mini.core core-d 'mini.app app-d})]
+                        (mapv (fn [a] [(:label a) (:key a)]) (get-in r [:plan :actions]))))
+          k1 (plan-keys "core-1" "app-1")
+          k2 (plan-keys "core-2" "app-1")
+          k3 (plan-keys "core-1" "app-2")]
+      (is (= ['mini.core 'mini.app] (mapv first k1)))
+      (is (= ['mini.core 'mini.app] (mapv first k2)))
+      (is (not= (second (nth k1 0)) (second (nth k2 0))))
+      (is (not= (second (nth k1 1)) (second (nth k2 1))))
+      (is (not= (second (nth k1 1)) (second (nth k3 1))))
+      (is (= 64 (count (second (nth k1 0)))))
+      (is (= "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb" (second (nth k1 0))))
+      (is (= "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0" (second (nth k1 1)))))))
 
 (defn- next-vg
   "var-graph vg with put applied: nil values remove the var, others replace its dep set"

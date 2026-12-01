@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-aparams
+source src/vs/jit_wasm.vs
+span sha256:0c4089819252e440b7f2c5f2de34bb126f016601ce46fb508df7398aa3f39687 209
+module fn fn.wasm sha256:ba7eb83a3b73c4670f9cab32c8843abc3faf1398b2a2358730f8378f66d4b380 1276 kind=1
+leaf fn 0 "params"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "greater-than"
+leaf fn 4 "less-or-equal"
+leaf fn 5 "vs.jit-wasm/contains-recur"
+leaf fn 6 "body"
+leaf fn 7 "vs.jit-wasm/w5-arr-scan"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/param-count
+layout value
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

@@ -1,6 +1,6 @@
 (ns perfc.vec-rows)
 ;; Perf-C probe, unit 2 step 1: where a vector source's cost is — the read, or the arithmetic on what it answers.
-;; args: <n> <runs>.   VS_WORKERS=1 VS_PAR=0 VS_F6=0 vs run bench/perfc/vec_rows.vs 100000 5
+;; args: <n> <runs>.   VS_MAX_THREADS=1 VS_PAR=0 VS_F6=0 vs run bench/perfc/vec_rows.vs 100000 5
 
 (defn nth-only [v n] (loop [i 0 c 0] (if (< i n) (recur (inc i) (if (nil? (nth v i)) c (inc c))) c)))
 (defn nth-add [v n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v i))) acc)))

@@ -1,0 +1,35 @@
+# prim_rows BEFORE: base pair 4ce95931a56eed7f (/home/user/pp2, linked from this branch's base tree 289bf659b5 = 3bfc095ecd's sources), box vm, run 2, paired with p1-prim-after-2.txt, 2026-11-30T17:10:06Z UTC, load: 5.02 4.19 3.56
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=<base pair> VALUESCRIPT_CORE_PATH=src/vs/kernel/wasm/valuescript-core.wasm /home/user/bin/probe bin/vs run bench/perfc/prim_rows.clj 100000
+ROW long-add 4999950000 med 1.41395 min 1.39566
+ROW double-add 150000.0 med 12.13007 min 11.81863
+ROW double-mul-add 499.9999999999712 med 13.24276 min 13.09801
+ROW double-cmp 99998 med 13.71944 min 13.21604
+ROW defn-call-long 5000250000 med 1.79575 min 1.74191
+ROW defn-call-double 499.9999999999712 med 12.16523 min 11.39897
+ROW closure-call 5000650000 med 1918.25019 min 1913.24774
+ROW hof-call 5000250000 med 2070.31789 min 1871.98656
+ROW protocol-mono 5000250000 med 3127.05891 min 2993.52754
+ROW protocol-bi 4999950000 med 3118.52416 min 3002.11481
+ROW multimethod-call 150000 med 29941.49221 min 27097.42051
+ROW kw-lookup 200000 med 4355.14859 min 3481.00732
+ROW map-get-int 49950000 med 4529.34746 min 4209.83008
+ROW map-assoc 1000 med 4261.69502 min 3811.93953
+ROW vec-nth 49950000 med 1061.59919 min 1021.15974
+ROW vec-conj 100000 med 2268.37793 min 1581.1905
+ROW vec-assoc 1000 med 39213.18611 min 34862.05694
+ROW record-field 500000 med 3854.1428 min 3812.67777
+ROW record-new 200000 med 28930.01231 min 28564.14367
+ROW str-concat 588890 med 1854.13369 min 1769.78399
+ROW char-scan 14300 med 1985.21096 min 1928.76756
+ROW aget-long 0 med 214.52951 min 202.49617
+ROW aset-long 99999 med 1527.61764 min 1361.45535
+ROW list-walk 49950000 med 7804.57387 min 7267.48246
+ROW vec-seq-walk 49950000 med 5189.06137 min 5092.80461
+ROW vec-reduce 49950000 med 1706.60725 min 1692.70312
+ROW lazy-map-reduce 5000250000 med 13.62499 min 12.78817
+ROW atom-swap 4999950000 med 7078.64622 min 6806.84455
+ROW alloc-vec2 200000 med 44836.27976 min 44379.4887
+ROW alloc-map2 200000 med 112354.74436 min 110700.12192
+ROW kw-eq 100000 med 83.59827 min 83.52238
+DONE
+# end load: 5.90 6.08 5.16

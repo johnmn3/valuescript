@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/par-fn-light?
+source src/vs/analyzer.vs
+span sha256:2c0343d35e2b7600460a18ba4941906a0ed6785d6d0a6e1d38f2c4a9a98d5e83 542
+module fn fn.wasm sha256:39b6ffb65730d4c60f0be7e17b16fe10c400b34e2c2cde74ff57ec045bdf435b 2116 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.macros/add-binding-locals"
+leaf fn 3 "vs.analyzer/par-light-form?"
+inline vs.analyzer/par-light-kids?
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

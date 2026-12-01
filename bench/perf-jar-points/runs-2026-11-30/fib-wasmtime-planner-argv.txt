@@ -1,0 +1,4 @@
+SPAWN cwd /workspace/w6b/test-fixtures/build/jit/bench
+SPAWN argv wasmtime run -S cli=y -S inherit-network=n -S tcp=n -S udp=n -S allow-ip-name-lookup=n -S http=n -S keyvalue=n -S inherit-env=n -S inherit-stdin=y -S inherit-stdout=y -S inherit-stderr=y --dir .::/ fib.wasm
+REP 0 load1-start 9.70 load1-end 9.70 wall-ms 17.4 exit 1 stdout-sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 first-line ""
+SUMMARY wall-ms median 17.4 min 17.4 max 17.4 n 1

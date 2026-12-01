@@ -1,0 +1,13 @@
+SPAWN cwd /workspace/perf-tmp/r4/m
+SPAWN env VS_JIT_CACHE=/workspace/perf-tmp/r4/m/jitapp VS_JIT_TRACE=1
+SPAWN argv java -jar hello-app.jar
+REP 0 load1-start 20.91 load1-end 21.09 wall-ms 7512.4 exit 0
+  THREADS peak-total 28 peak-by-name {"java" 28} samples 61
+   hello from valuescript [] 499500
+REP 1 load1-start 21.09 load1-end 20.44 wall-ms 5801.3 exit 0
+  THREADS peak-total 28 peak-by-name {"java" 28} samples 48
+   hello from valuescript [] 499500
+REP 2 load1-start 20.44 load1-end 20.00 wall-ms 6710.1 exit 0
+  THREADS peak-total 28 peak-by-name {"java" 28} samples 55
+   hello from valuescript [] 499500
+SUMMARY wall-ms median 6710.1 min 5801.3 max 7512.4 n 3

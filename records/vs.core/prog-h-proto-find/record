@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-proto-find
 source src/vs/core.vs
 span sha256:982b3ee6e89e4b1e84a35cb08fb7f9b55e138684da81164ca27c240812fc144f 333
-module fn fn.wasm sha256:a9613e4fbf07b217009dc2ea6cea4a66b09fce4c9976af68c4338da3fef124cd 1414 kind=1
+module fn fn.wasm sha256:f87bb65cc3877b9f51cceed862c77e1293893f4104ed33576e143aa55e41e0ca 1833 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-proto-supers"
@@ -11,14 +11,19 @@ leaf fn 4 "vs.core/prog--first"
 leaf fn 5 "vs.core/prog-h-proto-class-key"
 leaf fn 6 "default"
 leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/rt-text?"
-leaf fn 9 "vs.core/rt-str-char-at"
-leaf fn 10 "clojure.lang.ILookup"
-leaf fn 11 "valAt"
-leaf fn 12 "vs.core/prog-h-iface-method"
-leaf fn 13 "vs.core/-c2-get3"
-leaf fn 14 "vs.core/rt-call2"
-leaf fn 15 "vs.core/prog--next"
+leaf fn 8 "vs.core/rt-kw?"
+leaf fn 9 "vs.core/rt-map?"
+leaf fn 10 "vs.core/rt-typed-kind"
+leaf fn 11 "less-than"
+leaf fn 12 "vs.core/rt-hm-get3"
+leaf fn 13 "vs.core/rt-text?"
+leaf fn 14 "vs.core/rt-str-char-at"
+leaf fn 15 "clojure.lang.ILookup"
+leaf fn 16 "valAt"
+leaf fn 17 "vs.core/prog-h-iface-method"
+leaf fn 18 "vs.core/-c2-get3"
+leaf fn 19 "vs.core/rt-call2"
+leaf fn 20 "vs.core/prog--next"
 inline vs.core/prog--get--2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

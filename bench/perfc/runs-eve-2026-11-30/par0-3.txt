@@ -1,0 +1,26 @@
+== VS_PAR=0 reference (shipped pair) process 3 07:38:58 ET  07:38:58 up 2 days,  6:27,  0 users,  load average: 4.90, 4.99, 5.17
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+ROW hand-loop 5000250000 med 1.37738 min 1.24377 max 1.45594 allocs/el 4.0E-5
+ROW sum-map 5000250000 med 9.8492 min 9.11163 max 11.0232 allocs/el 2.9E-4
+ROW map-filter-sum 24935791307 med 11.52687 min 10.46227 max 12.73062 allocs/el 2.9E-4
+ROW count-filter-map 50000 med 11.24167 min 9.79201 max 13.38685 allocs/el 6.6E-4
+ROW count-thread-last 50000 med 11.45656 min 11.08279 max 12.94871 allocs/el 6.6E-4
+ROW first-filter 99999 med 406.66862 min 399.78673 max 586.11903 allocs/el 1.34495
+ROW some 100002 med 719.54753 min 702.98742 max 726.38452 allocs/el 2.00032
+ROW mapcat-map-sum 10000600000 med 23702.99195 min 22509.40657 max 23986.5901 allocs/el 28.71848
+ROW mapcat-filter 5000000000 med 22839.91309 min 21859.28654 max 23690.84458 allocs/el 27.03057
+ROW take-while 4999949997 med 120.44199 min 115.94395 max 123.75108 allocs/el 0.34493
+ROW take 5000250000 med 2.17671 min 2.0353 max 2.36273 allocs/el 2.8E-4
+ROW map-indexed 9999900000 med 1.86367 min 1.86181 max 1.88258 allocs/el 2.7E-4
+ROW closure-local 2500300000 med 10.64068 min 9.9838 max 11.50678 allocs/el 2.7E-4
+ROW param-read 5000650000 med 10.18655 min 9.15426 max 11.71782 allocs/el 2.7E-4
+ROW transduce 2500150000 med 1.75273 min 1.75153 max 1.78927 allocs/el 2.9E-4
+ROW into-xf 50000 med 796.7757 min 794.32974 max 840.01246 allocs/el 0.80276
+ROW sequence-reduce 2500150000 med 10.91725 min 10.79167 max 11.6818 allocs/el 2.9E-4
+ROW reduce-max 100002 med 9.99926 min 8.69336 max 10.79158 allocs/el 2.8E-4
+DONE
+
+real	1m10.953s
+user	1m10.688s
+sys	0m0.735s
+exit=0

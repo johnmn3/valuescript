@@ -5387,16 +5387,29 @@
 (defn prog--get--1 [c] (throw (prog-h-throwable "clojure.lang.ArityException" "Wrong number of args (1) passed to: get")))
 ;; an ILookup deftype answers get through its own valAt (RT.get: `coll instanceof ILookup` -> .valAt(key[, notFound])); its
 ;; method bodies' own field reads are -c2-get3's, never this row's, so a valAt that reads its fields does not recur here
+;; THE KEYWORD DOOR (wave 8 P1, M5): a keyword key over a kernel hash map is the kernel's one probe (rt-hm-get3's
+;; keyword arm, its key bytes in the thread's key scratch) — the answer -c2-get3 reaches for it after a text test, an
+;; ILookup lookup, a LineView test, a tuple test, the type byte and the five identity-key tests. A plain map (kind 0)
+;; and a record (kind 1) take it: a record's class implements ILookup itself, and Clojure refuses a defrecord a second
+;; valAt (JVM Clojure 1.12: "Duplicate method name&signature"), so a record has no valAt of its own to consult. A
+;; deftype's map (kind 2) may implement ILookup and keeps the long path. MEASURED before (shipped pair f7a16406, box vm,
+;; bench/perfc/runs-2026-11-30/p1-split-1.txt): (:b m) of a 3-key map 2,502 ns, (:a r) of a record 3,476 ns
+(defn prog-h-kw-door? [c k]
+  (if (rt-kw? k) (if (rt-map? c) (< (rt-typed-kind c) 2) false) false))
 (defn prog--get--2 [c k]
+  (if (prog-h-kw-door? c k)
+    (rt-hm-get3 c k (rt-nil))
   (if (rt-text? c)
     (rt-str-char-at c k (rt-nil))
     (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))
+      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k))))))
 (defn prog--get--3 [c k d]
+  (if (prog-h-kw-door? c k)
+    (rt-hm-get3 c k d)
   (if (rt-text? c)
     (rt-str-char-at c k d)
     (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))
+      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d))))))
 (defn prog--last--1 [c]
   (if (rt-nil? c)
     (rt-nil)
@@ -9979,8 +9992,10 @@
         (if flagged (rt-set-flag r) r))
       (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "disj: not a set: " (rt-jstype c)))))))
      (rt-call2 jm-- c x))))
-;; select-keys: a fresh map of the keys PRESENT in m (a key whose value is nil is kept); nil -> {}; a path that is
-;; not a sequential selects nothing. Any other m reads each key through find, as Clojure 1.12's loop reads
+;; select-keys: a fresh map of the keys PRESENT in m (a key whose value is nil is kept); nil -> {}; any other keyseq
+;; that is not a sequential (a set, a map, a string …) is walked as Clojure walks (seq keyseq) — through vec, which
+;; refuses a non-seqable as seq does (W2-C, 2026-11-29: a set keyseq selected nothing before). Any other m reads each key
+;; through find, as Clojure 1.12's loop reads
 ;; `(RT/find map key)`: a vector (a transient one too) selects its indices in range, and a set, a string … throws
 ;; find's refusal at the first key (UP1 A3; a trap before). The selection carries m's metadata, as Clojure's
 ;; select-keys does (UP1 A5)
@@ -9989,7 +10004,8 @@
   (let [r0 (prog-h-coll-map0)]
     (if (rt-nil? m)
       r0
-      (let [ks (prog-h-coll-lzpath ks0)
+      (let [ks1 (prog-h-coll-lzpath ks0)
+            ks (if (= (rt-seqkind ks1) 0) (if (rt-nil? ks1) ks1 (prog--vec--1 ks1)) ks1)
             kk (rt-seqkind ks)
             n (if (= kk 0) 0 (rt-seqn ks kk))]
         (if (if (rt-map? m) (not (rt-set? m)) false)

@@ -657,6 +657,44 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.museum",
+    ns = "vs.toolchain.museum",
+    srcs = ["//:src/vs/toolchain/museum.vs"],
+    deps = [":vs.toolchain.sha256"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.toolchain.museum-run",
+    ns = "vs.toolchain.museum-run",
+    srcs = ["//:src/vs/toolchain/museum_run.vs"],
+    deps = [
+        "//bazel/gen/src/vs:vs.host",
+        ":vs.toolchain.mintplan",
+        ":vs.toolchain.museum",
+        ":vs.toolchain.session",
+        ":vs.toolchain.sha256",
+    ],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.readme-cmds",
     ns = "vs.toolchain.readme-cmds",
     srcs = ["//:src/vs/toolchain/readme_cmds.vs"],

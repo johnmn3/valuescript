@@ -1,0 +1,9 @@
+# p1 hand gate 2, shipped pair (tree 3bfc095ecd), box vm, 2026-11-30T14:56:12Z UTC, load: 3.00 2.96 1.93
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p1_gate2_rows.clj 100000
+ROW hand-hm-get3 100000 med 697.46381 min 663.67802
+ROW hand-hm-get3-rec 100000 med 692.19758 min 680.17425
+ROW hand-kw-guard 100000 med 126.79954 min 123.33959
+ROW mm-dispatch-only 100000 med 2488.65254 min 2469.98855
+ROW mm-get-method 100000 med 13605.70245 min 12587.55957
+ROW mm-nil 100000 med 22715.12354 min 22067.22776
+DONE

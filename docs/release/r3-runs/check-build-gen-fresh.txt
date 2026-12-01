@@ -1,0 +1,4 @@
+=== check-build-gen-fresh /workspace/bazel-vs-impl/lanes/r3-lib/vs @ 59ca23beb4 10:37:55 ET
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0

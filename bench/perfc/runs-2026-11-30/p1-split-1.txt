@@ -1,0 +1,12 @@
+# p1 split rows, shipped pair (tree 3bfc095ecd), box vm, 2026-11-30T14:53:35Z UTC, load: 3.80 2.35 1.54
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p1_split_rows.clj 100000
+ROW loop-only 100000 med 11.94975 min 11.62663
+ROW boxed-add 500000 med 701.50744 min 694.91428
+ROW record-new-nil 100000 med 27904.2206 min 26893.22875
+ROW struct-new-nil 100000 med 2706.18767 min 2561.22432
+ROW record-field-nil 100000 med 3475.76969 min 3237.98382
+ROW struct-field-nil 100000 med 47.25152 min 42.72658
+ROW kw-lookup-nil 100000 med 2502.50259 min 2335.02933
+ROW protocol-nil 100000 med 521.29843 min 487.93778
+ROW multimethod-nil 100000 med 24614.45471 min 23337.79652
+DONE

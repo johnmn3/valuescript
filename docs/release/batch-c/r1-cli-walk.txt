@@ -1,0 +1,78 @@
+# R1 walk on the Batch C merged tree: fresh clone of bazel-grok/jolt-clj-body-release-2-dx @ 2c577f6d13 in /var/tmp/batch-c/repo, empty HOME /var/tmp/batch-c/h1, env -i (PATH with repo/bin first), cwd /var/tmp/batch-c/w1, no native front (the leg route, as the owner's re-walk), 2026-11-30 14:20:50 ET, nproc 8
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs --version   → rc=0 (28 ms, 14:20:50 ET, load 7.62)
+  out| vs 0.0.1
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs --help   → rc=0 (25 ms, 14:20:50 ET, load 7.62)
+  out| usage:
+  out|   vs run [--max-threads N] <file.vs> [args…]
+  out|                                         compile and link the program through valuescript.wasm, then run it
+  out|                                         multi-threaded over one shared memory, a thread a core (--max-threads N
+  out|                                         or VS_MAX_THREADS caps the threads; 1 runs it on one core); the working
+  out|                                         directory preopened at /; the args are the program's own, bound to
+  out|                                         *command-line-args*
+  out|   vs <file.vs>                          the same
+  out|   vs eval <file.vs>                     run the program (as vs run), then print its last value
+  out|   vs -e | --eval '<form>' [-q]          eval an inline form
+  out|   vs count <file.vs>                    print the number of top-level forms
+  out|   vs compile <file.vs> [-o | --out <out.wasm>] [--sourcemap] [--debug] [--validate] [--repl | --no-repl]
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs -e (println (+ 1 2))   → rc=0 (80158 ms, 14:20:50 ET, load 7.62)
+  out| 3
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs compile hello.vs   → rc=0 (7888 ms, 14:22:11 ET, load 14.42)
+  out| 1
+  out| 1
+  out| 1
+  out| 354
+  err| V 0 354 1585
+  err| S 0 0 0 0
+  err| E 729 14934 0 0
+  err| Z 6209 2471461 3787 9996
+  err| I 961 1573 1692 13418
+  err| B 974 1513 65 35269
+  err| L 1831257 11 5 4
+  err| LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:println)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs compile hello.vs -o out.wasm   → rc=0 (1487 ms, 14:22:19 ET, load 16.86)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs run hello.vs a   → rc=0 (70033 ms, 14:22:20 ET, load 16.86)
+  out| hello (a)
+  err| /var/tmp/batch-c/repo/term/hosts/c/mesh.c: In function 'mesh_main_with':
+  err| /var/tmp/batch-c/repo/term/hosts/c/mesh.c:699:13: warning: variable 'dbt' set but not used [-Wunused-but-set-variable]
+  err|   699 |   pthread_t dbt;
+  err|       |             ^~~
+  err| built /var/tmp/batch-c/repo/term/hosts/c/vs-embed against /var/tmp/batch-c/h1/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api (7a4f3bfb53620dea libwasmtime.a)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs hello.vs b   → rc=0 (56 ms, 14:23:30 ET, load 23.20)
+  out| hello (b)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs count hello.vs   → rc=0 (767 ms, 14:23:30 ET, load 23.20)
+  out| 1
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs eval hello.vs   → rc=0 (17974 ms, 14:23:31 ET, load 23.20)
+  out| hello nil
+  out| nil
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs run --max-threads 2 hello.vs c   → rc=0 (1131 ms, 14:23:49 ET, load 31.18)
+  out| hello (c)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb VS_MAX_THREADS=1 vs run hello.vs d   → rc=0 (4118 ms, 14:23:50 ET, load 31.18)
+  out| hello (d)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs mesh hello.vs   → rc=2 (20 ms, 14:23:54 ET, load 30.28)
+  err| vs: there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs run --workers 4 hello.vs   → rc=2 (19 ms, 14:23:54 ET, load 30.28)
+  err| vs: run: --workers is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs run --workers=4 hello.vs   → rc=2 (20 ms, 14:23:54 ET, load 30.28)
+  err| vs: run: --workers is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb VS_WORKERS=2 vs run hello.vs   → rc=2 (25 ms, 14:23:54 ET, load 30.28)
+  err| vs: VS_WORKERS is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs run unres.vs   → rc=75 (2211 ms, 14:23:54 ET, load 30.28)
+  err| 2
+  err| V 0 341 1585
+  err| X 2 0 1585 Unable to resolve symbol: undefined-thing in this context
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb vs -Sdescribe   → rc=0 (73 ms, 14:23:56 ET, load 29.06)
+  out| {:version "0.0.1"
+  out|  :config-files ["/var/tmp/batch-c/repo/deps.edn" "/var/tmp/batch-c/h1/.config/clojure/deps.edn" "/var/tmp/batch-c/w1/deps.edn"]
+  out|  :config-user "/var/tmp/batch-c/h1/.config/clojure/deps.edn"
+  out|  :config-project "/var/tmp/batch-c/w1/deps.edn"
+  out|  :install-dir "/var/tmp/batch-c/repo"
+  out|  :cache-dir "/var/tmp/batch-c/h1/.cache/vs/compile"
+  out|  :artifact "/var/tmp/batch-c/repo/src/vs/kernel/wasm/valuescript.wasm"
+  out|  :artifact-present true
+  out|  :core "/var/tmp/batch-c/repo/src/vs/kernel/wasm/valuescript-core.wasm"
+  out|  :wasmtime "/home/box/.local/bin/wasmtime"
+  out|  :sister :unloaded
+  out|  :repl "/var/tmp/batch-c/repo/repl/vs-repl"}
+$ env -i PATH=/var/tmp/batch-c/repo/bin:/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h1 TERM=dumb wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ hello.wasm   → rc=0 (74 ms, 14:23:57 ET, load 29.06)
+  out| hello nil
+# end 14:23:57 ET

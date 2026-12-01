@@ -346,6 +346,16 @@
     (is (= "\"user\"" (run1 "(str (ns-name *ns*))")))
     (is (= "true" (run1 "*repl*")) "clojure.main's REPL binds *repl* true")))
 
+;; *command-line-args*: MEASURED before (3bfc095ecd) "Unable to resolve symbol: hello.app/*command-line-args*" when a
+;; required namespace read it at load time; clojure.main's REPL binds it nil
+(deftest command-line-args-at-the-repl
+  (testing "bound, nil, in user and in another namespace"
+    (is (= "nil" (run1 "*command-line-args*")))
+    (is (= "true" (run1 "(nil? (first *command-line-args*))")))
+    (run1 "(ns cla-test-ns)")
+    (is (= "\"world\"" (run1 "(or (first *command-line-args*) \"world\")")))
+    (run1 "(in-ns 'user)")))
+
 ;; ── UP1 D1's def rows in the REPL: the analyzer wraps a def with no metadata as (do <def> (vs.core/prog-h-def-var! (var
 ;; name))), gives a def with no init the init (vs.core/prog-h-def-unbound (var name)), and defonce is a def whose init is
 ;; (vs.core/prog-h-defonce (var name) (fn [] expr)); vs.repl.eval compiles each over the REPL's own vars. MEASURED before
