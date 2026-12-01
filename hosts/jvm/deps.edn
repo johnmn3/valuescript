@@ -88,6 +88,10 @@
                                      run.endive/wasm {:mvn/version "1.2.0"}
                                      run.endive/wasi {:mvn/version "1.2.0"}}
                         :main-opts ["-m" "vs.host.endive-fncache-test"]}
+  ;; vs.host.wasmtime's shared downcall handle and its guard, live: clojure -M:wasmtime-ffm-test (JDK 22+)
+  :wasmtime-ffm-test {:extra-paths ["test"]
+                      :jvm-opts ["--enable-native-access=ALL-UNNAMED"]
+                      :main-opts ["-m" "vs.host.wasmtime-ffm-test"]}
   ;; R4 shape (c): the runnable app jar (java -jar app.jar): clojure -M:endive-uber <in.jar> <out.jar>
   :endive-uber {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
                              run.endive/runtime {:mvn/version "1.2.0"}
