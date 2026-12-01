@@ -1,43 +1,80 @@
-# DRAFT — not enabled. To enable (John's decision): copy to .github/workflows/windows-gate.yml.
-# The R4-Windows gate (docs/release/WINDOWS-GATE.md) on GitHub's windows-latest: fresh clone, build the engine with
-# MSYS2's mingw-w64 gcc (or fetch eve-release's / R8's binaries instead of the build step), then `vs -e "(+ 1 2 3)"`
-# twice: 6 both times, the second in 50 ms or less.
+# STAGED — the enabled form of the Windows gate. Enabling = `git mv` this file to .github/workflows/windows-gate.yml;
+# that push needs a token with the `workflow` scope (8:2x PM ET: the box's gh token lacks it, GitHub refused the push).
+# The R4-Windows gate (docs/release/WINDOWS-GATE.md), enabled on release/r4-windows only (John, 2026-11-30 8:21 PM ET:
+# "Sure, try it on GH actions."). windows-latest: a fresh checkout with core.autocrlf=false; the engine's executables
+# built on the runner with MSYS2's mingw-w64 gcc (the flags of WINDOWS-GATE.md; eve-release's first-run self-build is
+# not there yet); then `vs -e "(+ 1 2 3)"` twice — 6 both times, the second (vs.exe timed directly) in 50 ms or less —
+# and the stack-overflow trap (test/traps.wat p) on real Windows, its exit code recorded against Linux's 134.
 name: windows-gate
 on:
+  push:
+    branches: [release/r4-windows]
   workflow_dispatch:
 jobs:
   gate:
     runs-on: windows-latest
+    timeout-minutes: 150
     steps:
-      - run: git config --global core.autocrlf false
+      - name: core.autocrlf false (the toolchain id hashes sources byte for byte)
         shell: pwsh
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
-      - uses: msys2/setup-msys2@v2
-        with:
-          msystem: UCRT64
-          install: mingw-w64-ucrt-x86_64-gcc
-          path-type: inherit
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - name: build the engine (mingw-w64; flags from WINDOWS-GATE.md)
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-wabt
+          path-type: inherit
+      - name: build the engine (mingw-w64 gcc; WINDOWS-GATE.md's flags)
         shell: msys2 {0}
         run: |
+          set -eux
           A=spike/chicory-selfhost/aot
-          WA=$(cygpath -m "$PWD/$A"); WR=$(cygpath -m "$PWD")
+          WA=$(cygpath -m "$PWD/$A"); WR=$(cygpath -m "$PWD"); JH=$(cygpath -u "$JAVA_HOME")
           mkdir -p $A/out
           C="-O2 -I$A -I$A/win32 -include vs_platform.h"
           L="$A/win32/vs_platform_win32.c -Wl,--export-all-symbols -static -lws2_32 -lbcrypt -lm"
+          gcc --version | head -1
           gcc $C -o $A/out/vs-load.exe $A/vs-load.c $L
           gcc $C -DVS_AOT_DIR="\"$WA\"" -o $A/out/vs-aot.exe $A/vs-aot.c $L
           gcc $C -DVS_AOT_DIR="\"$WA\"" -DVS_ROOT="\"$WR\"" -o $A/out/vs.exe $A/vs.c $L
+          # the pinned Endive jar, the module compiler's classes and the interpreter's adapters (aot/build.c's steps)
+          $A/out/vs-aot.exe --jar > $A/out/jar.path
+          JAR=$(head -1 $A/out/jar.path | tr -d '\r'); echo "jar: $JAR"
+          javac -nowarn -encoding UTF-8 -cp "$JAR" -d $A/out/modc $A/../emit-c/spike/modc/*.java \
+            $A/../endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java
+          java -cp "$(cygpath -m $A/out/modc);$JAR" spike.modc.Adapters emit $A/vs-interp.sigs $A/out/vs-interp-adapters.h
+          gcc $C -I$A/out -I"$JH/include" -I"$JH/include/win32" -DVSEN_AOT_DIR="\"$WA\"" -Wno-unused-function \
+            -o $A/out/vs-embed-native.exe $A/vs-embed-native.c $L
+          ls -la $A/out
+          echo "$(cygpath -w /mingw64/bin)" >> "$GITHUB_PATH"   # gcc for the run-time module builds (self-nativizing)
       - name: the gate
         shell: pwsh
         run: |
-          $o1 = & .\bin\vs.cmd -e "(+ 1 2 3)"; $c1 = $LASTEXITCODE
-          $t  = Measure-Command { $o2 = & .\spike\chicory-selfhost\aot\out\vs.exe -e "(+ 1 2 3)" }; $c2 = $LASTEXITCODE
-          "first: [$o1] exit $c1"
-          "second: [$o2] exit $c2 in $([int]$t.TotalMilliseconds) ms"
-          if ($c1 -ne 0 -or $c2 -ne 0 -or "$o1".Trim() -ne "6" -or "$o2".Trim() -ne "6") { exit 1 }
-          if ($t.TotalMilliseconds -gt 50) { exit 2 }
+          $out = "spike\chicory-selfhost\aot\out"
+          $r = "windows-gate-actions.txt"
+          "run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID  commit $env:GITHUB_SHA" | Tee-Object $r
+          "gcc: $((Get-Command gcc).Source)  java: $((Get-Command java).Source)" | Tee-Object -Append $r
+          $t1 = Measure-Command { $o1 = & .\bin\vs.cmd -e "(+ 1 2 3)" 2>&1 | Out-String }; $c1 = $LASTEXITCODE
+          "first run (vs.cmd, fresh cache: the front and the program built): exit $c1 in $([int]$t1.TotalMilliseconds) ms" | Tee-Object -Append $r
+          "first output: [$($o1.Trim())]" | Tee-Object -Append $r
+          $t2 = Measure-Command { $o2 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c2 = $LASTEXITCODE
+          $t3 = Measure-Command { $o3 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c3 = $LASTEXITCODE
+          "second run (vs.exe): [$($o2.Trim())] exit $c2 in $([int]$t2.TotalMilliseconds) ms" | Tee-Object -Append $r
+          "third run (vs.exe): [$($o3.Trim())] exit $c3 in $([int]$t3.TotalMilliseconds) ms" | Tee-Object -Append $r
+          $pass = ($c1 -eq 0 -and $c2 -eq 0 -and $o1.Trim() -eq "6" -and $o2.Trim() -eq "6" -and $t2.TotalMilliseconds -le 50)
+          "GATE: $(if ($pass) { 'PASS' } else { 'FAIL' })" | Tee-Object -Append $r
+          # the stack-overflow trap (Linux: "vs-load: trap: call stack exhausted (or a native fault)", exit 134)
+          wat2wasm --enable-all spike/chicory-selfhost/aot/test/traps.wat -o traps.wasm
+          $tp = & "$out\vs-aot.exe" traps.wasm p 2>&1 | Out-String; $cp = $LASTEXITCODE
+          "trap p: exit $cp (Linux 134): [$($tp.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
+          foreach ($m in 'g','a','q','s') { $x = & "$out\vs-aot.exe" traps.wasm $m 2>&1 | Out-String; "trap ${m}: exit $LASTEXITCODE [$($x.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r }
+          if (-not $pass) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-gate-receipts
+          path: windows-gate-actions.txt
