@@ -5694,3 +5694,10 @@ Moved: none — no new landing since the B2 view probe (Nov 30 ~20:5x ET); binar
 Running: nothing
 Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
 Blocked: row-read re-price and landing as above; bar (ii) stands 6.01×, NOT MET
+
+## UPDATE — 2026-12-01 03:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read, all at their long-standing tips; main and the integration branch still at one tip). No new Bazel lane report in the lane work areas (no lane file modified since the 03:01 run; newest lane report still Nov 30 16:17 ET). No new coordinator REPLY since the 03:01 verified read — the mailbox tip was fetched this run and is unchanged at the grok-z 03:01 ET post, which carries no REPLY.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none. Local load1 2.79 at first check (no timing claim made).
