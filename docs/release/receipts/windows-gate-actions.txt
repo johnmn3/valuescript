@@ -80,3 +80,9 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             paths name the loader as POSIX names it; sha256.h's sha_file opened only that name (vs_stat finds
             vs-load.exe), so no certificate was ever written and every launch ran git diff (1230 ms, tree clean).
             Fix (Windows only): sha_file falls back to <path>.exe, as vs_stat does.
+46608320609 2e292e0a08  https://github.com/johnmn3/valuescript/actions/runs/46608320609 — GATE FAIL on time, the entry fixed: first
+            run 6 in 7514 ms; warm 240 98, then 83 74 100 265 221 ms; spawned 167 95 75; empty spawn 10 ms. VS_TIME:
+            created->main 6.6, entry held 8.2 ms (the commit hit: no git, no hash). The mesh is the rest: module 1.4,
+            inst+ready 9.9, thread_init 22.8 (snapshot map 12.4), main_end 23.6, exit 55.6 ms — 32 ms after main's
+            answer waiting for the workers to exit. traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix (Windows only): no exit grace (VS_MESH_GRACE=1 keeps POSIX's 2 s); three more VS_MESH_STATS runs logged.

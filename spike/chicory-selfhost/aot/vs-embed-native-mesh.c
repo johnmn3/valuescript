@@ -651,7 +651,13 @@ static int mesh_main(int argc, char **argv) {
   for (int w = 0; w < m_nworkers; w++) spawn_big(mworker, (void *) (intptr_t) w);
   pthread_t mt = spawn_big(mrun_main, NULL);
   pthread_join(mt, NULL);
+#ifdef _WIN32   /* no grace on Windows: main's answer is out and flushed, and the process ends as wasmtime's does when main
+                 * returns (the workers' own exit — shutdown's wake, page release, thread teardown — was 32 ms of a 55.6 ms
+                 * warm mesh: Actions run 46608320609, main_end 23.6, exit 55.6). VS_MESH_GRACE=1 waits as POSIX does. */
+  long long deadline = now_ns() + (getenv("VS_MESH_GRACE") && !strcmp(getenv("VS_MESH_GRACE"), "1") ? MESH_GRACE_NS : 0);
+#else
   long long deadline = now_ns() + MESH_GRACE_NS;
+#endif
   pthread_mutex_lock(&m_done_mu);
   while (m_done < m_nworkers) {
     long long r = deadline - now_ns();

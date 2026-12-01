@@ -108,6 +108,7 @@ jobs:
           # the warm run's story (diagnostic only): the spawn floor, five more runs, the mesh's own phases
           $tn = Measure-Command { & "$out\noop.exe" | Out-String }
           "spawn floor (noop.exe under Measure-Command): $([int]$tn.TotalMilliseconds) ms" | Tee-Object -Append $r
+          $env:VS_MESH_STATS = '1'; 1..3 | ForEach-Object { $q = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; "  stats: [$($q.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r }; Remove-Item Env:VS_MESH_STATS
           $ts = 1..5 | ForEach-Object { [int](Measure-Command { & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }).TotalMilliseconds }
           "five more warm runs (vs.exe): $($ts -join ' ') ms" | Tee-Object -Append $r
           $env:VS_MESH_STATS = '1'; $sx = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; Remove-Item Env:VS_MESH_STATS
@@ -118,7 +119,7 @@ jobs:
           $tg = Measure-Command { git diff --quiet HEAD -- }; "git diff --quiet HEAD: exit $LASTEXITCODE in $([int]$tg.TotalMilliseconds) ms" | Tee-Object -Append $r
           $env:VS_TIME = '1'; $env:VS_MESH_STATS = '1'; $sy = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; Remove-Item Env:VS_TIME, Env:VS_MESH_STATS
           "VS_TIME=1 VS_MESH_STATS=1 run: [$($sy.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
-          Get-ChildItem -Recurse -Include *.snap,*.dll,prog.threads.wasm "$env:USERPROFILE\.cache\vs" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'mesh|run-e|snap' } | ForEach-Object { "  $($_.Length) B $($_.FullName)" } | Tee-Object -Append $r
+          Get-ChildItem -Recurse -Include *.snap,*.dll,prog.threads.wasm "$env:USERPROFILE\.cache\vs","$env:USERPROFILE\.cache\vs-hosts" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'mesh|run-e|snap' } | ForEach-Object { "  $($_.Length) B $($_.FullName)" } | Tee-Object -Append $r
           $env:VS_INPROC_MESH_OFF = '1'; $tf = 1..3 | ForEach-Object { [int](Measure-Command { & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }).TotalMilliseconds }; Remove-Item Env:VS_INPROC_MESH_OFF
           "three warm runs, the mesh spawned (VS_INPROC_MESH_OFF=1): $($tf -join ' ') ms" | Tee-Object -Append $r
           $pass = ($c1 -eq 0 -and $c2 -eq 0 -and $s1.Trim() -eq "6" -and $o2.Trim() -eq "6" -and $t2.TotalMilliseconds -le 50)
