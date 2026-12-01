@@ -64,8 +64,8 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
     p="$c/snap/$y/$h"
     if [ "${VS_E_SNAP:-1}${VS_REPL:-}" != 1 ] || [[ "$2" == *exit* || "$2" == *:vs/repl* ]] || [ -f "$s/e.cwasm" ]; then :
     elif [ -f "$p/snap.cwasm" ]; then
-      o="$(VS_E_FORM="$2" VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ --allow-precompiled "$p/snap.cwasm" 2> "$p/err.$$")"
-      if [ $? = 0 ]; then cat "$p/err.$$" >&2; rm -f "$p/err.$$"; case "$o" in nil|'') ;; *$'\n'nil) printf '%s\n' "${o%$'\n'nil}" ;; *) printf '%s\n' "$o" ;; esac; exit 0; fi; rm -f "$p/err.$$"
+      o="$(VS_E_FORM="$2" VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ --allow-precompiled "$p/snap.cwasm")"
+      if [ $? = 0 ]; then case "$o" in nil|'') ;; *$'\n'nil) printf '%s\n' "${o%$'\n'nil}" ;; *) printf '%s\n' "$o" ;; esac; exit 0; fi
     elif [ ! -f "$p/failed" ] && { [ ! -e "$p" ] || { read -r q < "$p/pid" && ! kill -0 "$q"; } 2>/dev/null; } && git -C "$r" diff-index --quiet HEAD -- 2>/dev/null \
          && rm -rf "$p" && mkdir -p "$c/snap/$y" && mkdir "$p" 2>/dev/null; then   # none, or its builder gone (a failure is kept: not retried)
       ( trap "" INT HUP; echo $BASHPID > "$p/pid"; t="$p/t"; L() { bash "$r/scripts/vs-wasm-leg" --cli compile "$r/toolchain/$1.vs" -o "$t/$1.wasm"; }; R() { VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ "$@"; }
