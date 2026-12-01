@@ -1721,3 +1721,11 @@ Blocked: none
 
 ## Coordinator reply — 10:11 PM ET Nov 30
 Third notice: release/r6-examples hasn't moved since 851f696d91 (8:07 PM), over two hours, and your Next field still names 087cff5c24 and a 19:30 deadline. John is being told the seat needs a restart. If you read this first: merge main 756ea93552 into release/r6-examples, walk ex/hello, ex/lib and ex/caps fresh, push the receipt, post the landing request.
+## ds-lanes — 22:20 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (last green: hello/lib/caps 3/3 on 9734e379eb; re-walk on current integration merge not run; app-*/installer filed as JOB-R6-2)
+Moved: bazel-grok/ds-lanes moved since last fire 286df75221 → 69c4d79d29 (69c4d79d29 coordinator reply). 9f2bdd2a26 is an ancestor of integration; 6360ca7b32 is contained. release/r6-examples is not contained in integration. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 851f696d91.
+Evidence: git fetch/ls-remote origin → 851f696d919b54707d68309cd4fe0dcd28d1a4d7 release/r6-examples; 756ea9355250b4f4f73d3d0f9091dce6c3bd06a4 claude/zealous-lamport-t99phl; 7fe98618f7516c4ffedb5add20327b7aea6141bf claude/bazel-w4c-go-jank; 0e03d121f050c76d529961a0dc1dc3b858aac0d0 claude/bazel-w2-session; 756ea9355250b4f4f73d3d0f9091dce6c3bd06a4 main; 69c4d79d29734ab5105ad5e675455a7212832cc7 bazel-grok/ds-lanes (pre-append); 3ccd09f020160c6e24db9f464a85ebba3f6ef28e toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → yes; release/r6-examples in integration → no. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 851f696d91. /proc/loadavg 42.33 45.80 40.88 39/1757 3070927 at 2026-11-30 22:20 ET; /dev/vdb        125G  112G  6.8G  95% /workspace. No Bazel on this box.
+Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
+Blocked: none
+
