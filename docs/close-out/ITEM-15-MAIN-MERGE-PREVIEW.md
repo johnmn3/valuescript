@@ -352,3 +352,32 @@ The jolt-clj-body-w7 misses are John's ordered Wave 7 stand-in removal, and the 
 
 **Open on must-land 8:** select-keys is in the source and records, but not in the shipped pair. The pair needs a relink
 (`vs build --link --land`) before select_keys_keyseq_test is green on a stock tree; JOB-W2C-1 measures it.
+
+## RELEASE 3 PREVIEW at integration e239ff41a5 (main cda7489ea8; ds-lanes 00:12 ET, Dec 1)
+
+- **FF:** main cda7489ea8 is an ancestor of integration e239ff41a5, 4 commits ahead (release/r4-windows: win32 engine.sources, the
+  module DLL exports, two merges of integration). So it is a plain fast-forward with no conflicts.
+- **Sha census** (src/vs/kernel/wasm): valuescript.wasm **9294ea75bffbbb6e**, valuescript-core.wasm **794c33e35ef0b98f**,
+  kernel.wasm b131cc7434c28290 (unchanged), runtime.wasm cba89232d69736b6 (unchanged). The pair was last relinked at
+  **20bed3a361**, "shipped pair relinked from the records on the merged tip", after batch A, so it is linked from records
+  that carry 6360ca7b32's select-keys.
+- **Pair drift:** valuescript.manifest.json says maker BY-FORM, corpus sourceCommit 087cff5c24, 13 sources: **13 ok, 0 DRIFT**
+  against e239ff41a5.
+- **Records:** RECORDS-CHECK **definitions 18850 · stale 0 · doubled 0** (layout value 13202 collection 2077 none 1886;
+  untagged 0, unpriced 0), rc 0 in 132 s. That run was on a fresh checkout of 7b355d978b, whose records/ tree
+  (0ff2260d0b) and src/ are identical to e239ff41a5's. The tool was records.vs compiled from that tree and run through the
+  native launcher (vs-aot) with `--dir /::/`. Conflict markers over e239ff41a5 (records excluded): 0 files.
+- **Not landed** (git cherry, files against e239ff41a5, `merge-tree` conflicts):
+
+| branch @ tip | ancestor | cherry + | files: absent / differ | conflicts | state |
+| --- | --- | --- | --- | --- | --- |
+| claude/bazel-w6b-bep-rehearsal @ a2a9faf28b (#7) | no | 2 | 101: 6 / 21 | 4 | superseded by the port below; do not land |
+| claude/bazel-w6b-bep-port @ 2357354fd4 (#7 port) | no | 3 | 6: 2 / 4 | 0 | ours; tests JOB-W6BP-1, to run on the box |
+| claude/bazel-w3-engineb-keys @ 22381ee9d0 | no | 3 | 5: 2 / 3 | 2 (generated) | LAND A, not collated; needs a merge + regeneration |
+| claude/bazel-main-merge-preview (this branch) | no | 11 | 1: 1 / 0 | 0 | docs-only |
+| claude/bazel-plan-w0a-corrections @ 3e20562427 | no | 4 | 22: 22 / 0 | 0 | docs-only |
+| claude/bazel-item14-battery @ 5c83f22d5e | no | 2 | 2: 2 / 0 | 0 | docs-only |
+| claude/bazel-w7-jvm-runner @ 42bd003124 | no | 1 | 2: 0 / 2 | 0 | docs-only (RESULT #19) |
+| claude/bazel-w2-session @ 0e03d121f0 (after-landing) | no | 2 | 3: 2 / 1 | 0 | ours; select_keys test move + revert, now testable on the stock pair |
+
+Must-land 1–6 and 8 and session-hook-fix stay landed: they are ancestors of e239ff41a5 since batch A.
