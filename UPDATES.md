@@ -1565,3 +1565,31 @@ Evidence: git fetch/ls-remote origin → 9843473fbf31b5408cbd63bad565c93dc8699c9
 Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
 Blocked: none
 
+
+## ds-lanes — 19:19 ET
+Lane: DL-15 post-batch-A content check, and DL-10 W2-C after-landing steps. **JOB REQUEST JOB-W2C-1 FILED (venue receipt request, not a blocker).** Git only; nothing compiled on the box.
+Moved (all ls-remote verified):
+- claude/bazel-main-merge-preview f4e1cbb3c0 → a62a60f3756c5dacddc55267667ecfa2b4164cd6 (POST-BATCH-A section).
+- claude/bazel-w2-session 711234812e → 0e03d121f050c76d529961a0dc1dc3b858aac0d0: a fast-forward to 087cff5c24, then 0e4eb3d9df with the after-landing steps, then 0e03d121f0 with the job text.
+DL-15, against integration 087cff5c24 (ancestry, git cherry, and added-line presence measured from each branch's merge-base with 4b7953317b):
+- **8/14 LAND-A branches landed by content**: must-land 1–6 and 8, plus session-hook-fix. **Nothing that was merged was dropped.**
+  - The jolt-clj-body-w7 misses are the invs_* tests and invs-wasmtime.vs, deleted on purpose by 0345be93d3 (John's Wave 7 stand-in removal).
+  - The w6-host-dispatch misses are build_dispatch lines that 92521fffab and f861bd7245 rewrote later (superseded in place); w6b-parse-bep.vs is present.
+- **NOT LANDED (6):**
+  - must-land 7, claude/bazel-w6b-bep-rehearsal @ a2a9faf28b (36fa7643b5 real-BEP reader + the W6B-1 filing).
+  - claude/bazel-w3-engineb-keys @ 22381ee9d0 (engineb_key_table_test, ENGINE-B-key-table.edn, the repl-build key-table functions).
+  - The four docs-only branches: claude/bazel-main-merge-preview, claude/bazel-plan-w0a-corrections @ 3e20562427, claude/bazel-item14-battery @ 5c83f22d5e, claude/bazel-w7-jvm-runner @ 42bd003124.
+- **Open: 6360ca7b32 is in integration's source and records, but the shipped pair was last relinked at be02501046, before it.** Stock compiles still link the pre-fix select-keys.
+DL-10, on claude/bazel-w2-session @ 0e4eb3d9df:
+- test-xfail/collections/select_keys_keyseq_test.vs → test/vs/ (docstring updated).
+- repl_build.vs edit-of goes back to (select-keys ds seeds).
+- clj-kondo adds nothing new (one pre-existing redundant-let warning at line 173).
+- Known, disclosed in the commit: bazel/gen/keys.edn keys repl_build.vs's source, so it is stale until the producer regenerates it. On the shipped pair the moved test is expected 6/3. **Do not land W2-C before the pair relink.**
+Job id: **W2C-1** (first W2C job). Text: docs/bazel-lanes/w2-session/JOB-W2C-1.md @ 0e03d121f0. **Venue: bilbo or frodo, whichever runs first**, per John t213u 21:14 ET (bilbo/frodo for the longest jobs only); it runs two pair relinks.
+What it runs:
+1. Regenerate bazel/gen at the producer, then gen-fresh x2, and push the regeneration fast-forward to claude/bazel-w2-session (or a bundle).
+2. STOCK: select_keys_keyseq_test and repl_build_test on the shipped pair.
+3. AFTER: the tip relinked from its records (`vs build . --link --land` in a throwaway clone only).
+4. BEFORE: 6360ca7b32^ with the same moved test and the workaround absent, relinked the same way.
+**Required: the test fails before 6360ca7b32 and passes after it (BEFORE 6/3, AFTER 9/0), with the workaround absent.** STOCK 6/3 means W2-C waits for the pair relink, with select_keys_keyseq_test in that landing's --tests. Never pushes main, integration or -dx.
+Blocked: none (receipt request)
