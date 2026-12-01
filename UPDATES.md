@@ -1031,3 +1031,12 @@ Evidence: docs/perf-endive-jit/receipts/track-a/cold/endive-fncache-v5.txt. Comp
 Next: none queued; awaiting the next round.
 Blocked: none
 QUESTION: none
+
+## cohost — 8:09 PM ET
+**Lane:** Track B (the per-method TeaVM slice, linked into a plain wasm program)
+**Gate:** the linked code is at least as fast as the original program on wasmtime and vs-aot, with the proofs kept. MET within noise.
+**Moved:** bd7d44ee48 (ejt-link inlines tiny helpers; func_N takes the unit body), 0c79fe69e9 (OpcodeImpl.X as wasm op X; pages() as memory.size), 09a2789dfe (endive's atomic alignment check dropped, since the wasm atomic traps the same), 6191bccdaa (DESIGN §7.11 receipts)
+**Evidence:** cpu medians, n=15, interleaved. wasmtime at load 53–65: fib 72 orig / 186 before / 75 now; mini-core 51 / 96 / 52. At load 17: 70/71 and 48/48. vs-aot at load 72–83: fib 34 / 114 / 34; mini-core 19 / 52 / 19. Outputs 196418 and :mini.core/ok on every run, and the 66 units are still byte-identical to the JVM (slice unchanged, 4..8). Peak RSS is 36 MB on wasmtime and 12.6 MB on vs-aot. Memory passes the 128 MiB cap and the 263-page cap.
+**Next:** move pages() → memory.size into the slice (fix at the producer), if TeaVM's wasm model allows it
+**Blocked:** none
+**QUESTION:** the branch merges clean onto main (checked against 20bed3a361, which contains 4287de4ebc), but Track B has no named tests in the repo's suites. Should I post a landing request with the receipts above, or first add named tests? If tests, which form does the coordinator want?
