@@ -215,3 +215,11 @@ jolt
    :deftype-field-of-reference-read           base 103759 106201            view 1605 1607
    :deftype-store-and-read                    base 1854000000 1487000000    view 1548000000 1345000000
   read: on all three, construction outside a swap is two orders of magnitude faster and cached-field reads are unchanged; reference-field reads are 30-75x faster where the view is on reads (Glojure, jank). jank's store costs about 1.5 s an operation on both sides.
+
+== 01:36 PM ET — THE FINAL CHECK, eve 87d0071 over 6f52953 (22 patches)
+  a gap found by Basilisp (a read there is flat, a constructed value a view): a view and the flat kind of the SAME value did not compare equal. Now equal both ways, by the type key and fields — on every host this is what makes a value read back from an IO edge equal the one written. Added to the three-kinds test.
+  eve.view-kind-test (with eve.flat.sister-test where it loads), at this commit:
+    JVM (with the 7 view and flat namespaces) 41 tests, 462 assertions, 0 failures, 0 errors
+    babashka 11 tests, 73 passes, 0 failures · jolt 73, 0 · ClojureScript under Node 28 + 30 assertions, 0 failures · Basilisp (with eve.thread-test) 19 tests, 179 passes, 0 failures, 0 errors
+    at the commit before (no source change for these hosts since): nbb 26, Glojure 23, jank 24, ClojureCLR 26 — 0 failures each
+    ClojureCLR's eve.flat.sister-test: 29 passes, 1 failure (sister-fingerprint-mismatch, chunk/generic-record?) — the same on unmodified eve.

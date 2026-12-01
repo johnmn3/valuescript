@@ -1,7 +1,7 @@
 From 341e56f7e834754b1eb21d7ac79fb0bb81a8ff88 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 16:46:13 +0000
-Subject: [PATCH 18/21] jank: its own codec owns a view nested in a value being
+Subject: [PATCH 18/22] jank: its own codec owns a view nested in a value being
  stored (found by the three-kinds test there: 23 of 26); the test does not ask
  jank's own = of an eve type, as it does not ask Glojure's
 

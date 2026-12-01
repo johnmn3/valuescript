@@ -1,7 +1,7 @@
 From 6c0a446e8381ba7db5e45155b734fca808771cf8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 16:28:31 +0000
-Subject: [PATCH 17/21] =?UTF-8?q?Basilisp:=20a=20read=20out=20of=20an=20at?=
+Subject: [PATCH 17/22] =?UTF-8?q?Basilisp:=20a=20read=20out=20of=20an=20at?=
  =?UTF-8?q?om=20loads=20the=20view=20layer=20as=20on=20every=20other=20hos?=
  =?UTF-8?q?t=20(it=20was=20switched=20off=20there:=20'no=20flat=20layer=20?=
  =?UTF-8?q?yet',=20out=20of=20date)=20=E2=80=94=20work=20in=20progress,=20?=

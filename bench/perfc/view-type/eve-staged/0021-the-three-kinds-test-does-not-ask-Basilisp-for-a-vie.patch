@@ -1,7 +1,7 @@
 From fe220127423161c682232885e5ab579ecf9663fa Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 18:14:58 +0000
-Subject: [PATCH 21/21] the three-kinds test does not ask Basilisp for a view
+Subject: [PATCH 21/22] the three-kinds test does not ask Basilisp for a view
  on a read (its read door is off again)
 
 Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds

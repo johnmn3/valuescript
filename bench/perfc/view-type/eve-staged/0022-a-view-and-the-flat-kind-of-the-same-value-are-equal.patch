@@ -1,0 +1,109 @@
+From 87d00712295640bf121b3b7f7948e7aaa909b416 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 18:36:47 +0000
+Subject: [PATCH 22/22] =?UTF-8?q?a=20view=20and=20the=20flat=20kind=20of?=
+ =?UTF-8?q?=20the=20same=20value=20are=20equal,=20both=20ways=20(by=20the?=
+ =?UTF-8?q?=20type=20key=20and=20fields)=20=E2=80=94=20found=20on=20Basili?=
+ =?UTF-8?q?sp,=20where=20a=20read=20is=20flat=20and=20a=20constructed=20va?=
+ =?UTF-8?q?lue=20a=20view;=20true=20at=20the=20IO=20edge=20on=20every=20ho?=
+ =?UTF-8?q?st?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ adapters/types/js/src/eve/types_js.cljc |  9 ++++++---
+ src/eve/deftype_proto/sio.cljc          | 10 +++++++---
+ src/eve/flat/source.cljc                | 12 ++++++++++++
+ test/eve/view_kind_test.cljc            |  7 ++++++-
+ 4 files changed, 31 insertions(+), 7 deletions(-)
+
+diff --git a/adapters/types/js/src/eve/types_js.cljc b/adapters/types/js/src/eve/types_js.cljc
+index de7cb1a..3385015 100644
+--- a/adapters/types/js/src/eve/types_js.cljc
++++ b/adapters/types/js/src/eve/types_js.cljc
+@@ -668,11 +668,14 @@
+          (when-not (provides? parsed-protos 'IEquiv)
+            ['IEquiv
+             (list '-equiv ['_ 'other]
+-                  (list 'and
+-                        (list 'instance? flat-name 'other)
++                  ;; its own kind by the class; the type's other kind outside a
++                  ;; swap! (a view against a flat sister) by the type key
++                  (list 'if (list 'instance? flat-name 'other)
+                         (list '= field-map-expr
+                               (list 'eve.flat.source/-field-map
+-                                    (list (if view 'eve.flat.source/-view-source 'eve.flat.source/-sister-source) 'other)))))])
++                                    (list (if view 'eve.flat.source/-view-source 'eve.flat.source/-sister-source) 'other)))
++                        (list 'let ['m__ (list 'eve.flat.source/twin-field-map type-key 'other)]
++                              (list 'if (list 'nil? 'm__) false (list '= field-map-expr 'm__)))))])
+          (when-not (provides? parsed-protos 'IPrintWithWriter)
+            ['IPrintWithWriter
+             (list '-pr-writer ['_ 'writer '_opts]
+diff --git a/src/eve/deftype_proto/sio.cljc b/src/eve/deftype_proto/sio.cljc
+index 625da93..307c5a4 100644
+--- a/src/eve/deftype_proto/sio.cljc
++++ b/src/eve/deftype_proto/sio.cljc
+@@ -449,13 +449,17 @@
+            (into ['java.lang.Object]
+                  (concat
+                   (when-not (contains? obj-have 'equals)
++                    ;; its own kind by the class; the type's OTHER kind outside a
++                    ;; swap! (a view against a flat sister, John 2026-12-01) by
++                    ;; the type key — the same value in two kinds is equal
+                     [(list 'equals ['this 'other]
+-                           (list 'and
+-                                 (list 'instance? flat-name 'other)
++                           (list 'if (list 'instance? flat-name 'other)
+                                  (list '= field-map-expr
+                                        (list 'eve.flat.source/-field-map
+                                              (list (if view 'eve.flat.source/-view-source 'eve.flat.source/-sister-source)
+-                                                   (with-meta 'other {:tag flat-name}))))))])
++                                                   (with-meta 'other {:tag flat-name}))))
++                                 (list 'let ['m__ (list 'eve.flat.source/twin-field-map type-key 'other)]
++                                       (list 'if (list 'nil? 'm__) false (list '= field-map-expr 'm__)))))])
+                   (when-not (contains? obj-have 'hashCode)
+                     [(list 'hashCode ['this] (list '.hasheq 'this))])
+                   (when-not (contains? obj-have 'toString)
+diff --git a/src/eve/flat/source.cljc b/src/eve/flat/source.cljc
+index e0a88bb..2d8a373 100644
+--- a/src/eve/flat/source.cljc
++++ b/src/eve/flat/source.cljc
+@@ -37,6 +37,18 @@
+     "The type's persistent instance of this view's fields, built in the
+      Eve domain bound at the call (inside a swap!)."))
+ 
++(defn twin-field-map
++  "other's fields when it is a view or a flat sister of type-key, else nil.
++   Outside a swap! a value of a type is its view, and at an IO edge its flat
++   kind: the same value in two kinds, equal field for field (a value read
++   back from the edge equals the one that was written)."
++  [type-key other]
++  (cond (satisfies? IView other)
++        (when (= type-key (-view-type-key other)) (-field-map (-view-source other)))
++        (satisfies? ISister other)
++        (when (= type-key (-sister-type-key other)) (-field-map (-sister-source other)))
++        :else nil))
++
+ (defn own-field
+   "A field value on its way into the persistent kind: a view is owned
+    (its persistent kind, built in the bound domain); anything else as is."
+diff --git a/test/eve/view_kind_test.cljc b/test/eve/view_kind_test.cljc
+index 376d0f2..08df528 100644
+--- a/test/eve/view_kind_test.cljc
++++ b/test/eve/view_kind_test.cljc
+@@ -103,4 +103,9 @@
+     (is (= 10 (vk-n (vk-part h))))
+     (when (view-host?)
+       (is (satisfies? src/ISister h) "what the packer wrote reads back as the flat kind")
+-      (is (not (view? h))))))
++      (is (not (view? h)))
++      ;; the same value in two kinds is equal, both ways (by the host's own =, where it reaches an eve type)
++      #?(:glj nil
++         :jank nil
++         :default (do (is (= w h) "a view equals the flat kind read back from the edge")
++                      (is (= h w) "and the flat kind equals the view"))))))
+-- 
+2.43.0
+
