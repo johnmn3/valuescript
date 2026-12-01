@@ -1,0 +1,322 @@
+From 1dd1cbfd9abf841c80a41a7633631513b1bc6e46 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:16:44 +0000
+Subject: [PATCH] =?UTF-8?q?eve-deftype's=20third=20kind,=20the=20VIEW:=20w?=
+ =?UTF-8?q?hat=20a=20constructor=20answers=20outside=20a=20swap!=20(work?=
+ =?UTF-8?q?=20in=20progress=20=E2=80=94=20JVM=20smoke=20running;=20the=20s?=
+ =?UTF-8?q?tore=20path=20and=20deref=20are=20not=20done)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Outside a transaction the generated constructor makes the same check (*domain-sio*) and answers the type's view over
+the values it was given: nothing packed, no Eve memory claimed. The flat kind stays as the registered sister for the IO
+edge. sio/view-type generates Type__View beside Type__Flat (no IFlatHandle, no chunk; -own builds the persistent kind in
+the bound domain); eve.flat.source gains IView and a values source; eve.flat.sister gains register-view! and
+construct-view (a host with no view class keeps construct-flat); the JVM adapter realizes the class.
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ adapters/types/jvm/src/eve/types.clj |  8 +++
+ src/eve/deftype/macros.cljc          | 18 +++++-
+ src/eve/deftype_proto/emission.cljc  |  9 +++
+ src/eve/deftype_proto/sio.cljc       | 88 ++++++++++++++++++++--------
+ src/eve/flat/sister.cljc             | 29 +++++++++
+ src/eve/flat/source.cljc             | 24 ++++++++
+ 6 files changed, 150 insertions(+), 26 deletions(-)
+
+diff --git a/adapters/types/jvm/src/eve/types.clj b/adapters/types/jvm/src/eve/types.clj
+index 07b65a2..9f8d97e 100644
+--- a/adapters/types/jvm/src/eve/types.clj
++++ b/adapters/types/jvm/src/eve/types.clj
+@@ -85,6 +85,14 @@
+   [ctx]
+   (if (cljs? (:env ctx)) (js/flat-type ctx) (sio/flat-type ctx (hooks))))
+ 
++(defn view-type
++  "An eve-deftype's generated view (eve.deftype.macros/eve-deftype*; John,
++   2026-12-01): the JVM's from the shared eve.deftype-proto.sio/view-type.
++   A ClojureScript compile realizes none yet (nil: its constructor outside a
++   swap! keeps the flat path)."
++  [ctx]
++  (when-not (cljs? (:env ctx)) (sio/view-type ctx (hooks))))
++
+ (defn extend-eve-type
+   "eve-extend-type."
+   [ctx]
+diff --git a/src/eve/deftype/macros.cljc b/src/eve/deftype/macros.cljc
+index 517f7ae..5abc48b 100644
+--- a/src/eve/deftype/macros.cljc
++++ b/src/eve/deftype/macros.cljc
+@@ -148,6 +148,18 @@
+                       :field-map field-map :parsed-protos parsed-protos
+                       :type-key type-key :provides? provides?
+                       :flat-name flat-name :sister-name sister-name})
++        ;; the VIEW (John, 2026-12-01): the third kind, what the
++        ;; constructor answers outside a swap! — its generation, where
++        ;; the host realizes one (its eve.types has view-type)
++        view-name (symbol (str (name type-name) "__View"))
++        view-factory-name (symbol (str (name type-name) "__view"))
++        view-forms (emission/view-forms
++                     {:env env :type-name type-name :inst-fields inst-fields
++                      :live-fields live-fields :slab-fields slab-fields
++                      :field-map field-map :parsed-protos parsed-protos
++                      :type-key type-key :provides? provides?
++                      :view-name view-name :view-factory-name view-factory-name
++                      :ctor-name ctor-name :ctor-args ctor-args})
+         ;; the generated predicate: both forms answer to the type's
+         ;; name. Library authors wrap it under their own predicate
+         ;; name as they choose (eve.dataset/dataset? wraps Dataset?).
+@@ -155,7 +167,7 @@
+         ;; ClojureScript compile, whose macros run here too): each form one instance? test
+         pred-form (emission/pred-form type-name type-key "eve-deftype"
+                                       (when #?(:bb false :jank false :glj false :clj true :default false)
+-                                        (cond-> [type-name] flat-forms (conj flat-name))))]
++                                        (cond-> [type-name] flat-forms (conj flat-name) view-forms (conj view-name))))]
+ 
+     (apply list 'do
+           (t/eve-type {:env env :type-name type-name :inst-fields inst-fields :live-fields live-fields
+@@ -201,6 +213,10 @@
+           (concat (when flat-forms [flat-forms])
+                   [(emission/register-sister-form type-key sister-fields
+                          (when flat-forms sister-name))]
++                  ;; the view's factory, where the host realized the class
++                  (when view-forms
++                    [view-forms
++                     (list 'eve.flat.sister/register-view! type-key view-factory-name)])
+                   ;; the generated freeze/thaw methods
+                   ;; (eve.flat.sister/IFreezeThaw): the pair is
+                   ;; TOTAL on both kinds — -freeze on the
+diff --git a/src/eve/deftype_proto/emission.cljc b/src/eve/deftype_proto/emission.cljc
+index 2cf577d..da8d603 100644
+--- a/src/eve/deftype_proto/emission.cljc
++++ b/src/eve/deftype_proto/emission.cljc
+@@ -164,3 +164,12 @@
+   [ctx]
+   (when-let [st (resolve 'eve.types/flat-type)]
+     (st ctx)))
++
++(defn view-forms
++  "The view class generation, where the host realizes one (its
++   eve.types has view-type): the shared generator called with the
++   macro's ctx. nil on a host that has none — there the constructor
++   outside a swap! answers the flat kind as before."
++  [ctx]
++  (when-let [st (resolve 'eve.types/view-type)]
++    (st ctx)))
+diff --git a/src/eve/deftype_proto/sio.cljc b/src/eve/deftype_proto/sio.cljc
+index 2030c72..15b1be8 100644
+--- a/src/eve/deftype_proto/sio.cljc
++++ b/src/eve/deftype_proto/sio.cljc
+@@ -270,18 +270,20 @@
+ 
+        ;; Constructor — the same fields as on CLJS. Inside a swap!
+        ;; (a domain bound) it allocates in that domain. With NO
+-       ;; domain bound it takes the flat path: the type's generated
+-       ;; flat sister is constructed from the slab-field values
+-       ;; instead (John, Nov 14 2026 — instantiating an eve type
+-       ;; outside a transaction produces its flat variant; the
+-       ;; no-domain throw survives only for direct current-sio
+-       ;; callers with no flat form). The arity with a leading sio
+-       ;; allocates in that one.
++       ;; domain bound it answers the type's VIEW over the values
++       ;; it was given — nothing packed, no Eve memory claimed
++       ;; (John, 2026-12-01: the same check, and outside a
++       ;; transaction always the view; the flat kind is the IO
++       ;; edge's. Before: Nov 11 2026 it threw; Nov 14 2026 it
++       ;; built the flat sister). A host that realizes no view
++       ;; class keeps the flat path (construct-view's own
++       ;; fallback). The arity with a leading sio allocates in
++       ;; that one.
+        (~'defn ~ctor-name
+                ([~@ctor-args]
+                 (if eve.deftype-proto.data/*domain-sio*
+                   (~ctor-name eve.deftype-proto.data/*domain-sio* ~@ctor-args)
+-                  (eve.flat.sister/construct-flat
++                  (eve.flat.sister/construct-view
+                    ~type-key
+                    [~@(map (fn [f] (symbol (:name f))) slab-fields)])))
+                ([~'sio__ ~@ctor-args]
+@@ -339,9 +341,11 @@
+    bodies are expanded against it, their live fields read from the
+    source. Its factory, Type__sister, is (fn [field-source] → sister):
+    the packed reader calls it for the type's records and batch rows."
+-  [{:keys [type-name inst-fields live-fields field-map parsed-protos type-key
++  ([ctx hooks] (flat-type ctx hooks nil))
++  ([{:keys [type-name inst-fields live-fields field-map parsed-protos type-key
+            provides? flat-name sister-name]}
+-   {:keys [normalize define build]}]
++   {:keys [normalize define build]}
++   view]
+   (let [inst-syms (mapv #(v/instance-field-sym % {:unsynchronized-mutable true}) inst-fields)
+         {:keys [impls]} (normalize parsed-protos)
+ 
+@@ -396,18 +400,34 @@
+            ['eve.deftype-proto.data/ISabpType
+             (list 'eve.deftype-proto.data/-sabp-type-key ['_] type-key)])
+ 
+-         ;; ISister — what the packed machinery knows a sister by
+-         ['eve.flat.source/ISister
+-          (list 'eve.flat.source/-sister-source ['_] 'src__)
+-          (list 'eve.flat.source/-sister-type-key ['_] type-key)]
+-
+-         ;; IFlatHandle — a sister is a flat handle: it stands on
+-         ;; the chunk's bytes, and re-packs as its type's typed rep
+-         ['eve.flat.chunk/IFlatHandle
+-          (list 'eve.flat.chunk/-rep ['this]
+-                (list 'eve.flat.sister/instance->typed-rep 'this))
+-          (list 'eve.flat.chunk/-chunk-bytes ['_]
+-                (list 'eve.flat.source/-source-bytes 'src__))]
++         (if view
++           ;; IView — the view kind (view-type): no flat handle, no
++           ;; chunk, never packed or stored by reference. -own builds
++           ;; the persistent kind from its fields in the domain bound
++           ;; at the call: the constructor's own arguments, a slab
++           ;; field read from the source, a host-local one nil
++           ['eve.flat.source/IView
++            (list 'eve.flat.source/-view-source ['_] 'src__)
++            (list 'eve.flat.source/-view-type-key ['_] type-key)
++            (list 'eve.flat.source/-own ['_]
++                  (list* (:ctor-name view)
++                         (map (fn [a]
++                                (when (some #(= (name a) (name (:name %))) (:slab-fields view))
++                                  (list 'eve.flat.source/-field 'src__ (keyword (name a)))))
++                              (:ctor-args view))))]
++           (concat
++            ;; ISister — what the packed machinery knows a sister by
++            ['eve.flat.source/ISister
++             (list 'eve.flat.source/-sister-source ['_] 'src__)
++             (list 'eve.flat.source/-sister-type-key ['_] type-key)]
++
++            ;; IFlatHandle — a sister is a flat handle: it stands on
++            ;; the chunk's bytes, and re-packs as its type's typed rep
++            ['eve.flat.chunk/IFlatHandle
++             (list 'eve.flat.chunk/-rep ['this]
++                   (list 'eve.flat.sister/instance->typed-rep 'this))
++             (list 'eve.flat.chunk/-chunk-bytes ['_]
++                   (list 'eve.flat.source/-source-bytes 'src__))]))
+ 
+          ;; IHashEq — by type key and fields (the flat side of fork
+          ;; F2's (a): a flat copy is = its twin; the slab kind's
+@@ -433,13 +453,13 @@
+                                  (list 'instance? flat-name 'other)
+                                  (list '= field-map-expr
+                                        (list 'eve.flat.source/-field-map
+-                                             (list 'eve.flat.source/-sister-source
++                                             (list (if view 'eve.flat.source/-view-source 'eve.flat.source/-sister-source)
+                                                    (with-meta 'other {:tag flat-name}))))))])
+                   (when-not (contains? obj-have 'hashCode)
+                     [(list 'hashCode ['this] (list '.hasheq 'this))])
+                   (when-not (contains? obj-have 'toString)
+                     [(list 'toString ['this]
+-                           (list 'str "#eve.flat/" (name type-name) " "
++                           (list 'str (if view "#eve.view/" "#eve.flat/") (name type-name) " "
+                                  (list 'pr-str field-map-expr)))])))))
+ 
+         all-syms (into (vec inst-syms)
+@@ -472,7 +492,25 @@
+                                          inst-fields)
+                                     ['src__ nil])))
+ 
+-       ~flat-name)))
++       ~flat-name))))
++
++(defn view-type
++  "An eve-deftype's generated VIEW — the third kind the same expansion
++   generates (John, 2026-12-01): what the type's constructor answers
++   outside a swap!, and what reads the type's fields from bytes that
++   already exist, between an IO edge and an atom.
++
++   A host deftype shaped as the flat sister is — the user's protocol
++   bodies expanded against a field source, [src__ sister-hash__] — that
++   is NO flat handle: it owns no Eve memory, carries no chunk and is
++   never packed or stored by reference. Storing one into an atom builds
++   the persistent kind from its fields in the swap's domain
++   (eve.flat.source/-own). Its factory, Type__view, is
++   (fn [field-source] → view)."
++  [{:keys [view-name view-factory-name ctor-name ctor-args slab-fields] :as ctx} hooks]
++  (flat-type (assoc ctx :flat-name view-name :sister-name view-factory-name)
++             hooks
++             {:ctor-name ctor-name :ctor-args ctor-args :slab-fields slab-fields}))
+ 
+ ;;-----------------------------------------------------------------------------
+ ;; deftype (a plain type) and eve-extend-type
+diff --git a/src/eve/flat/sister.cljc b/src/eve/flat/sister.cljc
+index 6b4200e..32ca415 100644
+--- a/src/eve/flat/sister.cljc
++++ b/src/eve/flat/sister.cljc
+@@ -258,6 +258,17 @@
+              :generated-by (or generated-by :eve-deftype)}
+       (seq cached-derivations) (assoc :cached-derivations cached-derivations)))))
+ 
++;; The views' factories (John, 2026-12-01): type key → the generated
++;; Type__view fn, on a host whose eve.types realizes the view class.
++(defonce ^:private view-factories (atom {}))
++
++(defn register-view!
++  "What eve-deftype's expansion calls for a type whose host realizes a
++   view class: the type key and the generated Type__view factory."
++  [type-key factory]
++  (swap! view-factories assoc type-key factory)
++  nil)
++
+ (defn deregister!
+   "Remove a type's sister registration (the descriptor only; the packed
+    reader's factory table is keyed by fingerprint and is left — a chunk
+@@ -627,3 +638,21 @@
+                            {:eve.flat/error :no-flat-path :type-key type-key}))))
+        (throw (ex-info "construct-flat: the type has no flat sister registered"
+                        {:eve.flat/error :no-sister :type-key type-key}))))
++
++(defn construct-view
++  "Build type-key's VIEW from its slab-field values, in declaration
++   order — the construction path when no Eve domain is bound (John,
++   2026-12-01: outside a transaction a constructor always answers the
++   view; the flat kind is the IO edge's). Nothing is packed and no Eve
++   memory is claimed: the view reads the values it was given. On a
++   host that realizes no view class the flat path stands
++   (construct-flat)."
++  [type-key field-vals]
++  (if-let [factory (get @view-factories type-key)]
++    (if-let [desc (descriptor type-key)]
++      (factory (source/values-source
++                (into (array-map)
++                      (map (fn [f v] [(:keyword f) v]) (:fields desc) field-vals))))
++      (throw (ex-info "construct-view: the type has no layout registered"
++                      {:eve.view/error :no-descriptor :type-key type-key})))
++    (construct-flat type-key field-vals)))
+diff --git a/src/eve/flat/source.cljc b/src/eve/flat/source.cljc
+index 7854e32..6bd1892 100644
+--- a/src/eve/flat/source.cljc
++++ b/src/eve/flat/source.cljc
+@@ -24,3 +24,27 @@
+   "A generated flat sister: the packed kind of an eve-deftype."
+   (-sister-source [v] "The IFieldSource this sister reads through.")
+   (-sister-type-key [v] "The \"ns/Type\" key of the type this is a sister of."))
++
++(defprotocol IView
++  "A generated view: the in-flight kind of an eve-deftype, what a value of
++   the type is between a swap! and an IO edge (John, 2026-12-01). It owns
++   no Eve memory and is never stored: it reads its fields through a field
++   source — the values it was constructed from outside a swap!, or bytes
++   that already exist."
++  (-view-source [v] "The IFieldSource this view reads through.")
++  (-view-type-key [v] "The \"ns/Type\" key of the type this is a view of.")
++  (-own [v]
++    "The type's persistent instance of this view's fields, built in the
++     Eve domain bound at the call (inside a swap!)."))
++
++(deftype ValuesSource [m]
++  IFieldSource
++  (-field [_ kw] (get m kw))
++  (-field-map [_] m)
++  (-source-bytes [_] nil))
++
++(defn values-source
++  "A field source over field values (an array-map of field keyword to
++   value, declaration order): no bytes, nothing packed."
++  [m]
++  (ValuesSource. m))
+-- 
+2.43.0
+
