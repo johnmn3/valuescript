@@ -2086,3 +2086,5 @@ bin/vs -e "(+ 1 2 3)" → 6, 6, 6 in 1143 / 78 / 41 ms.
 Heap cap 1435a4807e: an ancestor of main (r4-dist d0ccb201f5 is in the release tip) — nothing left to collate for r4-dist.
 Windows gate (Actions, real Windows): not green yet. Trap p exits 134 like Linux (also g 134, a 134, q 1, s 3) on every run since 46558703874. Reds fixed at the producer tonight: wabt package, CreateProcess 32767-char link line (response file), guest /C:/ paths, fstatat .exe, TMPDIR to host, proc cwd, TMPDIR unset → "/tmp", PE export ordinals. Run 46570275533 got furthest (front rebuilt on Windows in 43 min). Now running: 46578899660 on e4c8f228c2. Receipts: docs/release/receipts/windows-gate-actions.txt.
 Blocked: none
+
+(teavm-driver, 23:53 ET Nov 30: correction — the entry above headed "00:0x ET Dec 1" was posted at 23:52 ET Nov 30.)
