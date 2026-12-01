@@ -74,5 +74,60 @@ Endive itself through TeaVM's C backend (docs/chicory-selfhost/STATUS.md:2041–
    must be byte-identical to the JVM ModC's on the same wasm (the vs-embed-native.c:422 law), then the no-JDK first
    `vs -e "(* 6 7)"` prints 42.
 
-Status: probing step 1 next (feasibility: TeaVM C over ModC — NIO `Files`/`Path`, Endive's parser). Receipts and the
-result, or the exact TeaVM refusal, are appended below.
+## 5. Built and measured (2026-11-30, 10:17–11:10 PM ET, box, load 13–80)
+
+**The translator.** `spike/no-java-modc/build-modc-native.vs` (run on a JDK machine:
+`vs-aot --host --inherit-env --dir /::/ build-modc-native.wasm <repo> <store>`) javacs Track B's driver and
+teavm-patches, the chicory sister's C-backend classes, ModC + its Encoding patch, and this lane's classlib patches,
+runs `ejt.Build spike.modc.ModC <c> c 2` (TeaVM 0.14.1 C target, heap 64..2047 MiB), then `cc -O2 all.c -lm -lrt
+-pthread`. TeaVM: 719 classes, 5,666 methods, severe 0, 10–22 s; cc 38–278 s by load; `modc` 6,206,656 B,
+sha256 `e32a085c171f…`. It publishes `<store>/modc-native/<toolchain id>/<HOST>/modc` + `modc.inputs` only after its
+built-in gate passes. Fresh-cache tool run: 76 s.
+
+What TeaVM refused, and the fix for each (none a stand-in; each keeps the JVM's bytes):
+
+| TeaVM 0.14.1 refusal | reached from | fix |
+| --- | --- | --- |
+| `java.security.MessageDigest` absent | Endive `Parser.parse` (SHA-256, Parser.java:110, :289); ModC `hex16` (SHA-1, ModC.java:460) | `teavm-patches/classlib/.../TMessageDigest.java`: FIPS 180-4 SHA-1 + SHA-256 (600 random inputs equal to the JDK's) |
+| `java.util.HexFormat` absent | ModC.java:460 | `THexFormat.java` (of, formatHex) |
+| `System.exit(I)V` absent | ModC.java:199 | `plugin/ejt/nojava/SystemExit.java`, a TeaVM plugin adding the JDK's definition (Runtime.getRuntime().exit) over the sister's TRuntime (C exit) |
+| `java.security.DigestInputStream` absent | Parser.java:290 | the chicory sister's stub `TDigestInputStream` |
+| `%n` → UnknownFormatConversionException, rc 134 | ModC.java:204 (closing receipt) | `TFormatter.java`: upstream 0.14.1 + `%n` (no argument consumed) |
+| SIGSEGV on a named emit (data segments hashed, `DataSegment.<init>` clone) | ModC.java:507 | the sister's `TObject.java` (primitive-array clone copied 8 B/element: chicory STATUS.md "A TeaVM defect the inlining exposed") |
+| heap: default 128 MiB ran out; 3072 MiB overflowed ejt.Build's int MiB→B (Build.java:31–32) and segfaulted at start | ejt.Build | `-Dejt.maxHeapMiB=2047` |
+
+**Equivalence (the translator's gate, and by hand).** JVM ModC and native modc on the same input, every file `cmp`-equal:
+Track B's `prog.wasm` fixture (10 files, 21,048,779 B of C; 3.1 / 3.1 s), the tree's front with names (1,336 files,
+111,963,875 B; JVM 5.3–7.9 s, native 14.1–14.6 s), the segfault's module `prog.threads.wasm` with names (1,012 files).
+The `(* 6 7)` program's two modules emitted with no JVM gave the same C **and the same module.so** as a run with java
+on PATH (57774ad9…: 530 files; 04ddbf72…: 1,014 files).
+
+**The hook.** `spike/chicory-selfhost/aot/vs-aot.c` (+58/−4): `native_translator()` before `emit_c()`; `emit_c` skips
+the jar, javac and java when it returns a translator and spawns it with ModC's argv. The toolchain id does not change
+(`83cce6880719…ccd2e`, as before: it hashes ModC.java, vsmod.h, the Endive patch, the jar pin, the split; vs-aot.c is
+not an input), so every existing store object and cache key is unchanged. With a JVM on PATH nothing changes.
+`fetch_from_store` is split into `fetch_from_store_rel` so the translator is fetched exactly like module objects.
+
+**The gate, met (11:00–11:10 PM ET).** PATH = every program except the JDK's (`command -v java javac` → none),
+JAVA/JAVAC/JAVA_HOME unset, fresh HOME / XDG_CACHE_HOME / TMPDIR / VS_AOT_CACHE,
+`VS_AOT_STORE=<front-store store>,<the tool's store>`:
+
+| run | result | first | second |
+| --- | --- | --- | --- |
+| `bin/vs -e "(* 6 7)"` | `42`, rc 0 | 312,367 ms (load 18–37; 150,716 and 129,385 ms in two earlier runs) | 102 ms |
+| `bin/vs run newprog2.vs` (never seen: `(println (reduce + (map (fn [x] (* x x)) (range 1 11))))`) | `385`, rc 0 | 110,369 ms | 890 ms |
+
+All four new modules' build.log say `emit-c with the native module compiler`, 6.6–16.9 s each; zero lines mention
+javac or the JVM; no `.failed`/`.killed`; `.toolchain/lib` stays empty (the Endive jar is never fetched). The first
+run's time is the native object's cc of the module C (as with java), not the translator.
+
+**Not covered.**
+- Other hosts: `modc` is built per host by the tool (darwin needs a Mac, as FS-1; windows waits on teavm-driver's port,
+  as FS-2). TeaVM's C is host-neutral, so the same tool should serve them; not run.
+- The interpreter tier's translator (ModI, `vs-aot --ir`, vs-aot.c:653–690) is still JVM-only; this run did not need it.
+- The engine's own build (`aot/build.c`) still needs javac (modc/ classes, vs-embed-native's jni.h): the gate, like
+  front-store's, used an engine built with a JDK.
+- The translator is not committed (a 6.2 MB binary; John: no prebuilt bootstrap binary) — it sits in the box store
+  `/workspace/ch-nojava-work/store-tool`; where it is published is John's call, as for the front-store objects.
+- main moved to 33b9b7e9b7 after the cut (it re-mints `src/vs/main/front.wasm`); not merged: it touches no input of
+  this change.
