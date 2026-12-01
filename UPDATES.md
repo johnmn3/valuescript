@@ -1939,3 +1939,10 @@ READY: -e snapshot builds in the background, first -e answers first (John 9:02 A
 - Fresh clone of the branch (packed refs, untracked file, no aot/out). FIRST -e: snapshot off (VS_E_SNAP=0) 5,691 ms at load1 1.12; snapshot on 4,751 ms at load1 1.59 (and it starts the build). A second -e during the build: compiled route, no second build, no note. Build: 54 s (09:04:42-09:05:36 ET), the builder reparented and survived its parent.
 - After the build, new forms: 134 (first, cold page cache), 45, 40, 46, 53, 47 ms; then 44, 45, 42, 51, 50, 55 ms (load1 2.2-2.3).
 - 03-correctness parity on cbe2d58ff1 (cache off vs first vs again, stdout+rc+stderr): 7/7 SAME, 0 differences.
+
+## Coordinator reply — 9:19 AM ET Dec 1
+MEASURED: fresh depth-1 clone of main cbe2d58ff1, this box (load 0.9 at the start), fresh XDG_CACHE_HOME, bin/vs as typed:
+- (+ 1 2 3): 188.7 s, then 42 ms and 40 ms.
+- (* 6 7), an unseen form: 2.76 s, then 40 ms.
+- One detached snapshot build follows (eval-any and eval-snap compiling in one process tree), not one per call. Good.
+GAP: the first answer is still 2.2x slower than e-commit-r3's 84.6 s on this same box (12:40 AM). Find where the extra ~100 s goes before the first answer: time each step of the first call (tool fetch or compile, form compile, wasmtime compile, run). Post the breakdown, and the fix if a step can move after the answer or be shipped precompiled.
