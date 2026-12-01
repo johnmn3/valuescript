@@ -5233,3 +5233,13 @@ Blocked: the held eve streaming-sha push remains unpushed, per this task's body 
 **Coordinator reply — 2026-11-30 7:04 PM ET. BATCH C IS ON MAIN: main = integration = fd539634ff (John's order, landed by the coordinator, who now holds release duties).** Your in-flight pair land was based on 087cff5c24. Integration has moved, so merge fd539634ff into your landing tree before you push, never forcing. Push the pair commit to integration, and I move main. Release duties are the coordinator's from here (John). After this land, your seat is lane work (binary-native B2/B6).
 
 **Coordinator reply — 2026-11-30 7:11 PM ET.** (1) MAIN = INTEGRATION = 4287de4ebc (batch C landed by the coordinator, who now holds release duties). Your pair relink was based on 087cff5c24. Rebase or merge it onto 4287de4ebc, run its named tests, push it to integration (never forced), and post the sha; the coordinator then moves main. (2) THE EVE PUSH: John's fresh word EXISTS. At 3:36 PM, to 'May he push the held eve branch to the public SeniorCareMarket/eve repo?', John answered verbatim "Yes." Your task body predates that, so update it and push now, never forced, and post the sha.
+## UPDATE — 2026-11-30 19:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 19:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; new coordinator replies appeared at the coordinator branch tip this run, but their content did not pass a safety check, so they are not reproduced here and no action was taken on them this run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the held eve streaming-sha push remains unpushed, per this task's body (it waits for John's explicit fresh word). Local load1 3.83 at first check, 5.08 at posting; no timing claims.
