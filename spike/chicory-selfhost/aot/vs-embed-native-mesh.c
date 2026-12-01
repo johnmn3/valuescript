@@ -428,6 +428,26 @@ static void msnap_write_packed(const char *path, size_t n) {
     }
   }
 }
+typedef struct { const char *path; const uint32_t *rs; size_t lo, hi; int64_t off; int fd, bad; } mpk_job;
+static DWORD WINAPI mpk_read(LPVOID p) {   /* runs [lo, hi), the first at file offset off */
+  mpk_job *j = p;
+  int fd = j->fd >= 0 ? j->fd : open(j->path, O_RDONLY);
+  if (fd < 0) { j->bad = 1; return 0; }
+  uint8_t *base = mbase();
+  int64_t off = j->off;
+  for (size_t r = j->lo; r < j->hi && !j->bad; r++) {
+    size_t want = (size_t) j->rs[2 * r + 1] * 4096, got = 0;
+    uint8_t *dst = base + (size_t) j->rs[2 * r] * 4096;
+    while (got < want) {
+      ssize_t k = pread(fd, dst + got, want - got, off + (int64_t) got);
+      if (k <= 0) { j->bad = 1; break; }
+      got += (size_t) k;
+    }
+    off += (int64_t) want;
+  }
+  if (j->fd < 0) close(fd);
+  return 0;
+}
 /* 1 restored; 0 not a packed snapshot this memory takes (nothing changed); a failure after the memory was touched stops */
 static int msnap_map_packed(const char *path) {
   int fd = open(path, O_RDONLY);
@@ -443,19 +463,34 @@ static int msnap_map_packed(const char *path) {
   for (size_t r = 0; r < nr; r++)
     if ((uint64_t) rs[2 * r] * 4096 + (uint64_t) rs[2 * r + 1] * 4096 > len) { free(rs); close(fd); return 0; }
   uint8_t *base = mbase();
+  long long t0 = now_ns();
   if (len && mmap(base, (size_t) len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED)
     mdie(1, "snapshot: the memory could not be made fresh", NULL);
-  int64_t off = 24 + (int64_t) nr * 8;
-  for (size_t r = 0; r < nr; r++) {
-    size_t want = (size_t) rs[2 * r + 1] * 4096, got = 0;
-    uint8_t *dst = base + (size_t) rs[2 * r] * 4096;
-    while (got < want) {
-      ssize_t k = pread(fd, dst + got, want - got, off + (int64_t) got);
-      if (k <= 0) mdie(1, "snapshot: a short read after the memory was cleared", path);
-      got += (size_t) k;
-    }
-    off += (int64_t) want;
+  long long t1 = now_ns();
+  /* the runs read by two threads (each its own handle; the split at half the bytes): the pages' first touch — a fault
+   * and the kernel's zeroing each — and the copy from the file cache are per page, and the runners have 2 cores.
+   * VS_MESH_SNAP_THREADS=1: one. */
+  mpk_job jb[2] = {{path, rs, 0, nr, 24 + (int64_t) nr * 8, -1, 0}, {path, rs, nr, nr, 0, -1, 0}};
+  const char *thn = getenv("VS_MESH_SNAP_THREADS");
+  if (nr >= 2 && !(thn && !strcmp(thn, "1"))) {
+    uint64_t total = 0, half = 0;
+    for (size_t r = 0; r < nr; r++) total += rs[2 * r + 1];
+    size_t cut = 0;
+    int64_t off = jb[0].off;
+    while (cut < nr && half * 2 < total) { half += rs[2 * cut + 1]; off += (int64_t) rs[2 * cut + 1] * 4096; cut++; }
+    jb[0].hi = cut;
+    jb[1] = (mpk_job) {path, rs, cut, nr, off, -1, 0};
   }
+  jb[0].fd = fd;
+  HANDLE h2 = 0;
+  if (jb[1].lo < jb[1].hi) h2 = CreateThread(0, 1 << 16, mpk_read, &jb[1], 0, 0);
+  if (jb[1].lo < jb[1].hi && !h2) mpk_read(&jb[1]);
+  mpk_read(&jb[0]);
+  if (h2) { WaitForSingleObject(h2, INFINITE); CloseHandle(h2); }
+  if (jb[0].bad || jb[1].bad) mdie(1, "snapshot: a short read after the memory was cleared", path);
+  if (getenv("VS_MESH_TIME"))
+    fprintf(stderr, "vs-embed-native mesh: snapshot packed: %zu runs, %llu bytes, clear %.2f ms, read %.2f ms (%s)\n", nr,
+            (unsigned long long) len, (t1 - t0) / 1e6, (now_ns() - t1) / 1e6, h2 ? "2 threads" : "1 thread");
   free(rs);
   close(fd);
   return 1;

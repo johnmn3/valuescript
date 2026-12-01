@@ -220,3 +220,11 @@ Next (margin, John 5:10 AM ET: shrink what is read): MEASURED on the -e module 0
             read into place (292 reads, 14.1 MB). Compression not taken: 54.7% of the bytes in non-zero pages are zero,
             but the pages must be written either way, and decompressing 14 MB costs more than reading it from the
             cache. The mapped view keeps its own snap2s (VS_MESH_SNAP_VIEW=1); the gate writes it, then selftests it.
+run 46623610039 (f9232e3675e, push; sparse snap2s read-in): FAIL, t2 86 ms, third 57 (snapshot read 15.8-25.4 ms; a
+            slow runner; five more warm 57 86 134 86 85 ms). Selftest ok (15825 pages, file unchanged).
+run 46624204730 (8e9ddd8c5f0, THE PACKED SNAPSHOT): PASS — t1 5051 ms, t2 46 ms, third 44; snapshot file 14764376 B
+            (was 64819200); but snapshot map still 12.7-13.0 ms (spawn floor 7 ms; five more warm 60 61 62 62 41 ms):
+            the bytes read were not the cost. Selftest (view, snap2s) ok: 15569 pages, file unchanged.
+            Next (measure and fix): the packed restore's clear and read timed apart (VS_MESH_TIME), and the runs read by
+            two threads (split at half the bytes, a handle each): the per-page cost is the first touch (a fault and the
+            kernel's zeroing) and the copy, and the runners have 2 cores.
