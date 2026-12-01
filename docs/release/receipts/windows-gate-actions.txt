@@ -174,3 +174,9 @@ run 46618530650 (13768f793b6, attempt 1): FAIL, t2 57 ms — the one-time cost i
             (8.1-8.7 on run 46617730772's), main_end 22.5-24.0 ms; five more warm 101 69 74 73 53 ms. traps p 134 · g 134 ·
             a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot snapshot and runs main every time
             (no answer replayed). Re-run (attempt 2) on the same commit: t2 is now bound by the runner's steady state.
+run 46618530650 attempt 2 (13768f793b6, no change): FAIL, t2 57 ms, third 54 ms — identical to attempt 1. Second run's
+            mesh: module 2.3, snapshot map 15.05 ms, memo 1, main_end 22.5 ms; vs.exe reaches the mesh at 7.9 ms
+            (created->main 6.4). Spawn floor 9 ms; five more warm 68 112 101 78 54 ms. Two identical reds: STOPPED.
+            The one-time cost is gone; what remains is this runner class's steady state (~54-57 ms best). Next lever
+            (not done): map the snapshot as a copy-on-write file view (VirtualAlloc2 placeholders + MapViewOfFile3)
+            instead of committing ~64 MB and reading it in (15-17 ms here), and the process's teardown of that memory.
