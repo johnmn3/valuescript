@@ -1,6 +1,6 @@
 (ns vs.tool.build-modc-native
-  "build-modc-native — the module compiler (ModC: Endive's wasm parser + the C emitter) as ONE NATIVE EXECUTABLE, so
-   vs-aot emits a never-seen module's C with no JVM (docs/bazel-lanes/no-java-newprog/DESIGN.md). Run on a machine
+  "build-modc-native — the module compiler (ModC: Endive's wasm parser + the C emitter) and the interpreter tier's
+   translator (ModI: wasm → IR), each as ONE NATIVE EXECUTABLE, so vs-aot emits a never-seen module's C and IR with no JVM (docs/bazel-lanes/no-java-newprog/DESIGN.md). Run on a machine
    WITH a JDK, once per toolchain id and host; the product goes into a content store the no-JDK machine reads:
 
      vs-aot --host --inherit-env --dir /::/ build-modc-native.wasm <repo-root> <store-dir>
@@ -14,8 +14,8 @@
    the tree's front (src/vs/main/front.wasm + .names), and every emitted file must be byte-identical, or nothing is
    published (exit 1, `MODC-NATIVE FAIL <why>`).
 
-   Product: <store>/modc-native/<toolchain id>/<HOST>/modc (+ modc.inputs: every input's sha256), where the toolchain
-   id and HOST are `vs-aot --law`'s — the key vs-aot.c's native_translator() looks up. Work cache:
+   Products: <store>/modc-native/<toolchain id>/<HOST>/modc and <store>/modi-native/<translator id>/<HOST>/modi (each
+   + <name>.inputs: every input's sha256), where the ids and HOST are `vs-aot --law` / `--translator-id`'s — the key vs-aot.c's native_translator() looks up. Work cache:
    $MODC_NATIVE_CACHE, default $HOME/.cache/vs/modc-native (<name>-<key> entries, built in tmp, renamed into place).
      EJT_M2            a Maven repository (read only)  default $HOME/.m2/repository
      JAVA, JAVAC, CC   default java, javac, cc on PATH
@@ -36,6 +36,7 @@
 (def java (env "JAVA" "java"))
 (def javac (env "JAVAC" "javac"))
 (def cc (env "CC" "cc"))
+(def cpsep (env "MODC_CP_SEP" ":"))   ; a Java class path's separator (";" on Windows)
 
 (defn- fail [& xs] (throw (ex-info (apply str xs) {})))
 (defn- run [argv & [opts]] (host/proc-run (vec argv) (merge {:out :capture :err :capture :in :null} opts)))
@@ -74,6 +75,7 @@
                   f))
         (filter #(and (= "jar" (:kind %)) (= nm (:name %))) pins)))
 
+(def encoding (s/join repo "spike/chicory-selfhost/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java"))
 (def sister (s/join repo "spike/chicory-selfhost/sister-patches"))
 (def sister-c (s/join sister "fork/core/src/main/java/org/teavm/backend/c"))
 (defn- sources []
@@ -88,8 +90,9 @@
                    (s/join sister "fork/classlib/src/main/java/org/teavm/classlib/java/lang/TObject.java")
                    (s/join sister "stubs/org/teavm/classlib/java/security/TDigestInputStream.java")])
    "njplug" (java-files (s/join lane "teavm-patches/plugin"))
-   "modc" [(s/join repo "spike/chicory-selfhost/emit-c/spike/modc/ModC.java")
-           (s/join repo "spike/chicory-selfhost/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java")]})
+   "modc" [(s/join repo "spike/chicory-selfhost/emit-c/spike/modc/ModC.java") encoding]
+   ;; ModI is compiled with every source of the module compiler's directory, as vs-aot.c ir_object does
+   "modall" (concat (java-files (s/join repo "spike/chicory-selfhost/emit-c/spike/modc")) [encoding])})
 (def services (s/join lane "teavm-patches/plugin/META-INF/services/org.teavm.vm.spi.TeaVMPlugin"))
 
 (defn- version-line [argv] (let [r (run argv)] (str/trim (first (s/text-lines (str (:err r) (:out r)))))))
@@ -98,33 +101,43 @@
   (let [srcs (sources)
         k (key-of (concat [(version-line [javac "-version"]) (file-sha jar) (file-sha services)] (map file-sha tcp)
                           (map (fn [p] (str (subs p (count repo)) " " (file-sha p))) (mapcat val (sort srcs)))))
-        cp (fn [& xs] (str/join ":" (flatten xs)))]
+        cp (fn [& xs] (str/join cpsep (flatten xs)))]
     (entry "classes" k
            (fn [t]
              (doseq [nm ["driver" "tpatch" "tpatch-gc" "overlay" "njcl" "njplug"]]
                (run! (str "javac " nm) (concat [javac "-nowarn" "-encoding" "UTF-8" "-d" (s/join t nm) "-cp" (cp tcp)]
                                                (get srcs nm))))
-             (run! "javac modc" (concat [javac "-nowarn" "-encoding" "UTF-8" "-d" (s/join t "modc") "-cp" jar]
-                                        (get srcs "modc")))
+             (doseq [nm ["modc" "modall"]]
+               (run! (str "javac " nm) (concat [javac "-nowarn" "-encoding" "UTF-8" "-d" (s/join t nm) "-cp" jar] (get srcs nm))))
              (s/mkdirs! (s/join t "njplug/META-INF/services"))
              (spit (s/join t "njplug/META-INF/services/org.teavm.vm.spi.TeaVMPlugin") (slurp services))))))
 
-;; TeaVM's C for ModC, then cc. The heap: 64..2047 MiB (ModC's emit of the largest module needs ~1.3 GB, vs-aot.c's
-;; EMIT_HEAP_FLOOR_MB note; ejt.Build multiplies MiB in an int, so 2047 is the most it can take)
-(def cc-flags ["-O2" "-w" "all.c" "-o" "modc" "-lm" "-lrt" "-pthread"])
-(defn- native [cls tcp jz jar]
-  (let [k (key-of (concat [cls (version-line [java "-version"]) (version-line [cc "--version"])] cc-flags))]
-    (entry "modc" k
-           (fn [t]
-             (let [c (s/join t "c")
-                   cp (str/join ":" (concat (map #(s/join cls %) ["overlay" "tpatch-gc" "tpatch" "njcl" "njplug"]) tcp jz
-                                            [(s/join cls "driver") (s/join cls "modc") jar]))
-                   r (run! "TeaVM C generation" [java "-Xmx4g" "-Dejt.minHeapMiB=64" "-Dejt.maxHeapMiB=2047" "-cp" cp
-                                                 "ejt.Build" "spike.modc.ModC" c "c" "2"])]
-               (println (str "MODC-NATIVE teavm " (last (s/text-lines (str (:out r))))))
-               (run! "cc" (concat [cc] cc-flags) {:cwd c})
-               (s/rename! (s/join c "modc") (s/join t "modc"))
-               (s/rm-tree! c))))))
+;; TeaVM's C for a main class (ModC or ModI), then cc. The heap: 64..2047 MiB (ModC's emit of the largest module needs
+;; ~1.3 GB, vs-aot.c's EMIT_HEAP_FLOOR_MB note; ejt.Build multiplies MiB in an int, so 2047 is the most it can take,
+;; and a heap past 2 GiB is no way round that: TeaVM 0.14.1 GC keeps free-chunk sizes in an int — modi built with
+;; teavm_initHeap at 3072 and 4096 MiB segfaults (rc 139) on the front. ModI fits since its per-function Out starts
+;; at 256 B, not 64 KiB, DESIGN.md §6).
+;; The libraries by host: -lrt is Linux's alone (macOS has none; mingw-w64 has none).
+(defn- cc-flags [hostname out]
+  (concat ["-O2" "-w" "all.c" "-o" out "-lm"] (when (s/starts? hostname "linux") ["-lrt"]) ["-pthread"]))
+(defn- exe [hostname nm] (if (s/starts? hostname "windows") (str nm ".exe") nm))
+(defn- native [nm main dir cls tcp jz jar hostname]
+  (let [out (exe hostname nm)
+        k (key-of (concat [nm main dir cls (version-line [java "-version"]) (version-line [cc "--version"])]
+                          (cc-flags hostname out)))]
+    (s/join (entry nm k
+                   (fn [t]
+                     (let [c (s/join t "c")
+                           cp (str/join cpsep (concat (map #(s/join cls %) ["overlay" "tpatch-gc" "tpatch" "njcl" "njplug"])
+                                                      tcp jz [(s/join cls "driver") (s/join cls dir) jar]))
+                           r (run! (str "TeaVM C generation of " main)
+                                   [java "-Xmx4g" "-Dejt.minHeapMiB=64" "-Dejt.maxHeapMiB=2047" "-cp" cp
+                                    "ejt.Build" main c "c" "2"])]
+                       (println (str "MODC-NATIVE teavm " (last (s/text-lines (str (:out r))))))
+                       (run! (str "cc " nm) (concat [cc] (cc-flags hostname out)) {:cwd c})
+                       (s/rename! (s/join c out) (s/join t out))
+                       (s/rm-tree! c))))
+            out)))
 
 (defn- emit [argv dir]
   (s/rm-tree! dir)
@@ -135,27 +148,49 @@
   "every file of a is in b with the same bytes, and b has no other file"
   [what a b]
   (let [na (sort (s/list-dir a)) nb (sort (s/list-dir b))]
-    (when-not (= na nb) (fail what ": the native modc wrote other files than the JVM's (" (count nb) " vs " (count na) ")"))
+    (when-not (= na nb) (fail what ": the native translator wrote other files than the JVM's (" (count nb) " vs " (count na) ")"))
     (doseq [n na]
       (when-not (= (file-sha (s/join a n)) (file-sha (s/join b n)))
-        (fail what ": " n " differs between the JVM ModC and the native modc")))
+        (fail what ": " n " differs between the JVM translator and the native one")))
     (count na)))
 
-(defn- gate! [modc cls jar work]
+(defn- gate!
+  "THE GATE: each translator and its JVM original on Track B's pinned prog fixture and on the tree's front: ModC's C
+   (the front with its names) and ModI's IR, every file byte-identical"
+  [modc modi cls jar work]
   (let [prog (s/join work "prog.wasm")
         gz (s/join work "prog.wasm.gz")
-        front (s/join repo "src/vs/main/front")]
+        front (s/join repo "src/vs/main/front")
+        jvm (fn [dir main] [java "-Xss64m" "-Xmx2g" "-XX:+UseSerialGC" "-cp" (str (s/join cls dir) cpsep jar) main])]
     (spit gz (slurp-bytes (s/join ejt "test/fixtures/prog.wasm.gz")))
     (run! "gzip" ["gzip" "-d" "-f" gz])
     (doseq [[nm wasm extra] [["prog" prog []] ["front" (str front ".wasm") ["--names" (str front ".names")]]]]
-      (let [jd (s/join work (str nm "-jvm")) nd (s/join work (str nm "-native"))
-            jms (emit (concat [java "-Xss64m" "-Xmx2g" "-XX:+UseSerialGC" "-cp" (str (s/join cls "modc") ":" jar)
-                               "spike.modc.ModC" wasm (s/join jd "module.c") "--split" "8"] extra) jd)
+      (let [jd (s/join work (str nm "-c-jvm")) nd (s/join work (str nm "-c-native"))
+            jms (emit (concat (jvm "modc" "spike.modc.ModC") [wasm (s/join jd "module.c") "--split" "8"] extra) jd)
             nms (emit (concat [modc wasm (s/join nd "module.c") "--split" "8"] extra) nd)
-            n (same-tree! nm jd nd)]
-        (println (str "MODC-NATIVE gate " nm ": " n " files byte-identical; JVM " jms " ms, native " nms " ms"))
+            n (same-tree! (str nm " (ModC)") jd nd)]
+        (println (str "MODC-NATIVE gate modc " nm ": " n " files byte-identical; JVM " jms " ms, native " nms " ms"))
+        (s/rm-tree! jd)
+        (s/rm-tree! nd))
+      (let [jd (s/join work (str nm "-i-jvm")) nd (s/join work (str nm "-i-native"))
+            jms (emit (concat (jvm "modall" "spike.modc.ModI") [wasm (s/join jd "module.vsi")]) jd)
+            nms (emit [modi wasm (s/join nd "module.vsi")] nd)
+            n (same-tree! (str nm " (ModI)") jd nd)]
+        (println (str "MODC-NATIVE gate modi " nm ": " n " file byte-identical (" (file-sha (s/join nd "module.vsi"))
+                      "); JVM " jms " ms, native " nms " ms"))
         (s/rm-tree! jd)
         (s/rm-tree! nd)))))
+
+(defn- publish! [what id hostname f inputs]
+  (let [dst (s/join store (str what "/" id "/" hostname))
+        tmp (str dst ".tmp-" (now-ms))
+        nm (last (str/split f #"/"))]
+    (s/mkdirs! tmp)
+    (run! "cp" ["cp" f (s/join tmp nm)])
+    (spit (s/join tmp (str nm ".inputs")) (str "id " id "\nhost " hostname "\n" nm " " (file-sha f) "\n" inputs))
+    (s/rm-tree! dst)
+    (s/rename! tmp dst)
+    (println (str "MODC-NATIVE ok " (s/join dst nm) " " (file-sha f)))))
 
 (defn main []
   (try
@@ -163,27 +198,22 @@
     (s/mkdirs! cache)
     (let [law (s/text-lines (str (:out (run! "vs-aot --law" [aot "--law"]))))
           tid (first law)
+          trid (str/trim (str (:out (run! "vs-aot --translator-id" [aot "--translator-id"]))))
           hostname (let [h (nth law 2)] (subs h 0 (str/last-index-of h ".")))
           jar (str/trim (str (:out (run! "vs-aot --jar" [aot "--jar"]))))
           tcp (jars "tcp") jz (jars "jzlib")
           cls (classes tcp jar)
-          d (native cls tcp jz jar)
-          modc (s/join d "modc")
-          work (s/join cache (str "gate-" (now-ms)))]
+          modc (native "modc" "spike.modc.ModC" "modc" cls tcp jz jar hostname)
+          modi (native "modi" "spike.modc.ModI" "modall" cls tcp jz jar hostname)
+          work (s/join cache (str "gate-" (now-ms)))
+          inputs (str "classes " cls "\n"
+                      (str/join (map (fn [p] (str (file-sha p) "  " (subs p (count repo)) "\n")) (mapcat val (sort (sources))))))]
       (s/mkdirs! work)
-      (gate! modc cls jar work)
+      (gate! modc modi cls jar work)
       (s/rm-tree! work)
-      (let [dst (s/join store (str "modc-native/" tid "/" hostname))
-            tmp (str dst ".tmp-" (now-ms))]
-        (s/mkdirs! tmp)
-        (run! "cp" ["cp" modc (s/join tmp "modc")])
-        (spit (s/join tmp "modc.inputs")
-              (str "toolchain " tid "\nhost " hostname "\nmodc " (file-sha modc) "\nclasses " cls "\n"
-                   (str/join (map (fn [p] (str (file-sha p) "  " (subs p (count repo)) "\n")) (mapcat val (sort (sources)))))))
-        (s/rm-tree! dst)
-        (s/rename! tmp dst)
-        (println (str "MODC-NATIVE ok " (s/join dst "modc")))
-        0))
+      (publish! "modc-native" tid hostname modc inputs)
+      (publish! "modi-native" trid hostname modi inputs)
+      0)
     (catch :default e
       (println (str "MODC-NATIVE FAIL " (ex-message e)))
       1)))
