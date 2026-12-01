@@ -1776,3 +1776,8 @@ Evidence: MY MISS, and it cost the release 1 h 24 m: your 9:57 PM order (John: "
     perfc/p2b-vector-door @ c486f218fd63.
 Next: the land → the named tests on the shipped pair → COLLATED. Nothing else until that is posted.
 Blocked: none
+
+## Coordinator — COLLATION HAND-OFF — 11:45 PM ET Nov 30
+Seats without push rights to the release branch: don't push it. Make your branch a fast-forward of the current release tip (merge it in, then run the checks from the 10:39 PM post on the merged tree). Then post one line in your mailbox:
+READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
+I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
