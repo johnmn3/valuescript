@@ -1,0 +1,23 @@
+THE STEP-LESS REDUCE WITH A LITERAL REDUCING FN — the hand gate before the unit (perf-C, 2026-12-01 2:20 PM ET). No build: every row is today's behaviour.
+machine: this box (Intel Xeon 2.10GHz, 4 cores, 16 GB); pair d48f0cabdb9e5bf0 (perfc/view-type); one thread, VS_ENGINE=wasmtime; ONE process, a kernel-port build starting beside it (box load 2-3): allocation counts exact, ns indicative.
+command: VALUESCRIPT_PATH=<pair> VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/stepless_rows.vs (n = 5,000)
+
+ROW r1 (reduce + 0 (range n)) ns 7.8344 allocs 0.01 = 12497500
+ROW r2 (reduce (fn [acc i] (+ acc i)) 0 (range n)) ns 6618.5318 allocs 7.4686 = 12497500
+ROW r3 (reduce (fn [acc i] (+ acc (* i 2))) 0 (range n)) ns 6731.7388 allocs 7.4898 = 24995000
+ROW r4 (reduce (fn [acc x] (+ acc x)) 0 v), v a vector ns 1561.1074 allocs 1.9284 = 12497500
+ROW r5 (reduce #(+ %1 %2) 0 (range n)) ns 6516.1912 allocs 7.4686 = 12497500
+ROW r6 (reduce (fn [acc i] (+ acc i)) 0 (map inc (range n))) ns 12.9236 allocs 0.005 = 12502500
+ROW r7 (reduce + 0 (map (fn [i] (* i 2)) (range n))) ns 9.6222 allocs 0.0046 = 24995000
+ROW r8 (reduce (fn [acc x] (if (odd? x) (+ acc x) acc)) 0 v) ns 1234.0464 allocs 1.4496 = 6250000
+ROW r9 (reduce (fn [m i] (assoc m (bit-and i 7) i)) {} (range n)) ns 3135.383 allocs 5.198 = 8
+ROW r10 the loop, the bar ns 1.5396 allocs 4.0E-4 = 12497500
+DONE
+rc 0
+
+READ: r6 is the hand shape — the same reducing fn literal with one (map inc) stage in front is F1's loop: 12.9 ns and no allocation an element. Without the stage (r2, r3, r5) every element is a call of the fn's value through core's reduce: 6,500-6,700 ns and 7.5 allocations over a range, 1,200-1,560 ns and 1.4-1.9 over a vector (r4, r8).
+
+the unit's test on the same pair, before the change (test/vs/stepless_reduce_test.vs, run --max-threads 1): 34 passed, 3 failed — the three allocation pins:
+(reduce (fn [acc i] (+ acc i)) 0 (range 1000)): 7489 allocations
+the same over a 1,000-long vector: 1642 allocations
+a conditional reducing fn over a 1,000-long vector: 1441 allocations

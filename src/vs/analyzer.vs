@@ -5909,6 +5909,47 @@
         (or (= nm "+") (= nm "*") (= nm "-") (= nm "max") (= nm "min") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor")))
       false)
     false))
+;; THE STEP-LESS REDUCE WITH A LITERAL REDUCING FN (perf-C 2026-12-01): `(reduce (fn [acc x] body…) init src)` — no
+;; stage between the reducing fn and its source — is the loop its one-stage twin already is. MEASURED before (pair
+;; d48f0cabdb9e5bf0, one thread, n = 5,000, bench/perfc/runs-2026-12-01/stepless-gate.txt): (reduce (fn [acc i] (+ acc
+;; i)) 0 (range n)) 6,619 ns and 7.47 allocations an element, the same over a vector 1,561 ns and 1.93; with one stage in
+;; front, (reduce (fn [acc i] (+ acc i)) 0 (map inc (range n))), 12.9 ns and none — every element of the step-less one
+;; is a call of the fn's value through core's reduce, its accumulator boxed across the call.
+;; The site is made by f1-walk alone (f1-stepless-site, below f1-site): the readers of f1-site — the direct fold walk,
+;; the forward-def count, the spine's test, the two-arity and sink rewrites — never see it, so nothing but this
+;; lowering changes. Its mode is "reduce0": its F is the fn literal the emitter beta-reduces at two arguments (macros.vs -f1-beta:
+;; a bare `fn` / `fn*`, a params vector of two neither of them `&`, no pre/post map, no `recur` anywhere), it has no step, no
+;; arm 1 and no F6 offer, and its third arm is NOT the seq walk: a source that is neither indexed nor a Long range is
+;; reduced by core's own reduce, as written (macros.vs auto-walk-fold) — a reducible that is no seq, a map, a set, a
+;; lazy seq and nil answer exactly as before. Only a vector and a range change: the same elements, in order, F applied
+;; to each with `reduced?` honoured (the emitter's non-nored step).
+(defn f1-sl-mentions? [f nm]
+  (cond
+    (reader-symbol? f) (if (nil? (reader-symbol-ns f)) (= (reader-symbol-name f) nm) false)
+    (or (form-list? f) (form-vector? f) (form-map? f) (form-set? f))
+      (let [n (form-count f)]
+        (loop [i 0] (if (< i n) (if (f1-sl-mentions? (form-nth f i) nm) true (recur (+ i 1))) false)))
+    :else false))
+(defn f1-stepless-lit? [F]
+  (if (form-list? F)
+    (if (> (form-count F) 2)
+      (let [h (form-nth F 0)
+            ps (form-nth F 1)]
+        (if (if (reader-symbol? h)
+              (if (nil? (reader-symbol-ns h)) (or (= (reader-symbol-name h) "fn") (= (reader-symbol-name h) "fn*")) false)
+              false)
+          (if (form-vector? ps)
+            (if (= (form-count ps) 2)
+              (if (loop [i 0] (if (< i 2) (let [e (form-nth ps i)] (if (if (reader-symbol? e) (= (reader-symbol-name e) "&") false) true (recur (+ i 1)))) false))
+                false
+                (if (if (> (form-count F) 3) (form-map? (form-nth F 2)) false)
+                  false
+                  (not (f1-sl-mentions? F "recur"))))
+              false)
+            false)
+          false))
+      false)
+    false))
 (defn f1-site0 [f locals ns]
   (let [n (form-count f)
         h (form-nth f 0)
@@ -6053,6 +6094,20 @@
               nil
               site)))
         site))))
+;; the step-less literal site of f — [mode F INIT kinds fns X] with mode "reduce0" and no step — else nil: f is
+;; clojure.core's (reduce F init src), F the fn literal f1-stepless-lit? admits, and src no stage call (a staged reduce
+;; is f1-site's, taken or refused there) and no view call
+(defn f1-stepless-site [f locals ns]
+  (if (if (= (form-count f) 4) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
+    (let [F (form-nth f 1)]
+      (if (if (f1-fn-literal? F locals ns) (f1-stepless-lit? F) false)
+        (let [c0 (form-nth f 3)
+              c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
+          (if (if (nil? (f1-step-kind-x c 3 locals ns)) (not (f1-view-call? c0 locals ns)) false)
+            (make-vector (accumulator-6 "reduce0" F (form-nth f 2) (make-vector (reader-accum-new)) (make-vector (reader-accum-new)) c0))
+            nil))
+        nil))
+    nil))
 (declare f1-walk)
 ;; the locals f's children see: every name a binding form of f binds (over-approximated — see THE SYMBOL CHECK)
 (defn f1-form-locals [f locals]
@@ -6440,7 +6495,7 @@
         _ (reset! f1-sites k)
         ;; arm 1 only where the seed can be a LineRange: a symbol or a call, not a literal (PLAN §2.C F1); and only in a
         ;; top-level def, whose name with k (numbered per top-level form) names the helper the same in every compile
-        helper (if (or two (nil? top) (f1-fns-capture? f fns locals)   ;; THE CAPTURE THAT BOXES: no arm 1
+        helper (if (or two (= mode "reduce0") (nil? top) (f1-fns-capture? f fns locals)   ;; THE CAPTURE THAT BOXES: no arm 1 (nor for the step-less literal site)
                        (let [ks (form-nth site 3)]
                          (loop [i 0] (if (< i (form-count ks))
                                        (let [k (form-nth ks i)] (if (or (= k "take") (= k "take-nth") (= k "map-indexed") (= k "take-while") (= k "mapcat")) true (recur (+ i 1))))
@@ -6461,7 +6516,7 @@
                    (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed") (= k "mapcat")) true (recur (+ i 1))))
                  false)))
         ;; no offer under c9-inner: C9's rerun is F1's own loop, step-less
-        fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper)) (not (deref c9-inner)))
+        fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper)) (not (deref c9-inner)) (not (= mode "reduce0")))
                 (let [u (f6-route-u spec locals ns orig)]
                   (if (nil? u)
                     (vs.macros/f6-produce spec
@@ -6899,7 +6954,8 @@
          (if (not (nil? r2))
           (f1-walk r2 locals ns top)
           (let [fi (f1-into-form f locals ns)
-              site0 (if (nil? fi) (f1-site f locals ns) nil)
+              ;; the step-less literal site is this walk's alone (f1-stepless-site): no other reader of f1-site sees it
+              site0 (if (nil? fi) (let [s0 (f1-site f locals ns)] (if (nil? s0) (f1-stepless-site f locals ns) s0)) nil)
               site (if (nil? site0)
                      nil
                      (if (f1-emit-names-ok? locals ns)

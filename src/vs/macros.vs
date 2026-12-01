@@ -3912,7 +3912,13 @@
                      (-list3 (-sym "let") (-vec2 rp-t (-list2 (vs.reader-host/sym "rt-range-parts" "vs.core") s-t))
                              (-list4 (-sym "if") rp-t
                                      (-f1-armc site-cx rp-t init-t)
-                                     (-f1-arm3 site-cx s-t init-t))))
+                                     ;; THE STEP-LESS REDUCE WITH A LITERAL REDUCING FN (analyzer.vs f1-stepless-site, mode "reduce0"):
+                                     ;; a source that is neither indexed nor a Long range is core's own reduce of it, as
+                                     ;; written and never walked again — not the seq walk, which a reducible that is no
+                                     ;; seq does not answer
+                                     (if (-val-eq mode "reduce0")
+                                       (-list2 (-sym "no-fuse") (-list4 (-core-sym "reduce") f init-t s-t))
+                                       (-f1-arm3 site-cx s-t init-t)))))
         has-helper (if (or two (> (vs.form-runtime/formCount sts) 0)) false (reader-symbol? helper))
         lp-t (-f1-t "lp" k)
         fold (if has-helper
@@ -3925,7 +3931,8 @@
         body (if (-val-eq mode "transduce")
                (-list3 (-sym "let") (-vec2 r-t fold) (-f1-apply (-fnth (-fnth views 0) 0) false (-vec1 r-t)))
                fold)
-        site (-list3 (-sym "let") (-f1-bindings mode (-fnth views 2) init-t init s-t (-f1-source x)) body)
+        ;; the step-less literal site has no arm 1, so its source stays as written (no line-chunk door)
+        site (-list3 (-sym "let") (-f1-bindings mode (-fnth views 2) init-t init s-t (if (-val-eq mode "reduce0") x (-f1-source x))) body)
         exps (if bodies (-f1-expansions bodies (vs.form-runtime/formCount kinds)) nil)
         hcx (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) kinds) (-fnth views 3))
                                                      (-make-vector (loop [j 0 acc (-acc0)] (if (< j n) (recur (+ j 1) (-acc-push acc false)) acc)))) k)
