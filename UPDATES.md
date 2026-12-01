@@ -5525,3 +5525,13 @@ Moved: none — no Bazel lane branch moved since the 23:41 run (git ls-remote, j
 Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none. Local load1 0.73 at first check, 3.40 at posting (no timing claim made).
+## UPDATE — 2026-12-01 00:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 23:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; one new coordinator section since the 23:41 run — COLLATION HAND-OFF, 11:45 PM ET Nov 30 — read firsthand this run at the mailbox tip and quoted verbatim in the chat delivery
+Running: nothing on the open perf items
+Next: CP28 verdict and the landing of the two collates as one CP still awaited from the landing lane; re-price the B2 view probe unchanged once the row-read patch lands
+Blocked: row-read — the analyzer patch is banked but its re-price was not run: no host on J serves the :proc family (vs-aot not built there), and the landing leg is blocked at the apply step awaiting John's go-ahead
+## Binary-native
+Moved: none — no new landing since the B2 view probe (21:01 ET Nov 30 update); binary-finish unchanged by git ls-remote this run
+Running: nothing
+Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte), then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: row-read re-price and landing as above; bar (ii) stands 6.01x, NOT MET; the held eve streaming-sha push still waits for John's explicit fresh word — not pushed, not re-asked
