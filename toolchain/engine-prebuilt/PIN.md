@@ -22,10 +22,10 @@ a clang.wasm self-build. A host with no pin, a digest mismatch, or a pin that is
 immediately (exit 69) with a message; it does not compile. `VS_PREBUILT=0` is the explicit developer self-build
 (`vs_boot`, clang.wasm). `VS_ENGINE=wasmtime` still uses the interpreter leg.
 
-The first `darwin-aarch64` pin (artifact `e85802e2476`, macos-15, source 8de384858b5) ships the engine and the AOT
-objects for the front, kernel, `core+lib` and `core+rx`. `eval-any`, `eval-snap` and `attach-sourcemap` did not compile
-on that runner (`proc: "cwd" is not supported on this host`); a first `-e` on a Mac still uses the packed engine and
-will not spend an hour rebuilding it, but it may still compile those tools / the form until a later pin includes them.
+The `darwin-aarch64` pin (artifact `4cab56a9dd1`, macos-15, source 1d015e06cfb) ships the engine, the AOT objects for
+the front, kernel, `core+lib`, `core+rx` and `core+rx+lib`, and the packed `eval-any`, `eval-snap` and
+`attach-sourcemap` tools. `vs.host` now serves `proc` `cwd` on Darwin via `posix_spawn_file_actions_addchdir_np`
+(the earlier glibc-only guard left macOS failing those compiles).
 
 Built by `.github/workflows/engine-prebuilt.yml` (`workflow_dispatch`, or a push that changes the engine or the
 pinned front/kernel wasm). `darwin-aarch64` is built on `macos-15` (Apple silicon). The `macos-14` image was retired on 2026-11-02, so a
