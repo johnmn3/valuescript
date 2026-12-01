@@ -12,10 +12,12 @@
 
 ## Why
 
-The four examples need R4 (`vs dist`) and R5 (`vs-install`), which are on `bazel-grok/jolt-clj-body-release-2-dx`
-and land with batch C, not on `release/r6-examples` yet. Their first builds are cold native-object builds (R4 records
+The four examples need R4 (`vs dist`) and R5 (`vs-install`). Those landed with batch C, which is on main and integration
+since 2026-11-30 7:04 PM ET. release/r6-examples has integration a454d2f2ae merged (4217bc6601), so the job runs on the
+branch tip with no extra merge. (Updated 2026-11-30 evening: the first filing merged into -dx 25868c2d3e, which
+integration now contains.) Their first builds are cold native-object builds (R4 records
 36 min for the first `vs dist static` at load 16–20; R5 records 409 s for a cold installer build), longer than the
-180 s cap each README step runs under. So this job merges, warms the caches with one cold build per shape, cleans the
+180 s cap each README step runs under. So this job warms the caches with one cold build per shape, cleans the
 outputs, and then runs `toolchain/check-examples.vs` on the four dirs exactly as a reader would.
 
 ## What runs (one shell, stdout+stderr to `$VA/r6-2.log`)
@@ -25,17 +27,11 @@ set -euo pipefail
 VA=${VA:-$HOME/workspace/bazel-vs-impl/lanes/venue/r6-2}
 case "$VA" in /home/john/j|/home/john/j/*) echo "VA-REFUSED $VA"; exit 3 ;; esac
 mkdir -p "$VA" && cd "$VA"
-EX=<release/r6-examples tip named in the mailbox entry that filed this>
-DX=25868c2d3e8f   # bazel-grok/jolt-clj-body-release-2-dx; resolve the full sha with rev-parse
 git clone -q https://github.com/johnmn3/valuescript.git valuescript && cd valuescript
-git checkout -q -b r6-2-merge "$(git rev-parse "$DX^{commit}")"
-git -c user.name=venue -c user.email=venue@local merge -q --no-edit "$EX" || {
-  # Known, expected: bazel/gen/gen.manifest (a generated Bazel file the examples never read) conflicts.
-  # Take -dx's side for this scratch merge; nothing is pushed. Any OTHER conflicted path: STOP and report.
-  test "$(git diff --name-only --diff-filter=U)" = bazel/gen/gen.manifest || { git diff --name-only --diff-filter=U; exit 4; }
-  git checkout --ours bazel/gen/gen.manifest && git add bazel/gen/gen.manifest
-  git -c user.name=venue -c user.email=venue@local commit -q --no-edit; }
-R=$PWD; echo "MERGED $(git rev-parse HEAD) = $DX + $EX"
+EX=$(git rev-parse origin/release/r6-examples)                  # tip at run time (contains R4/R5 via integration)
+git merge-base --is-ancestor 4217bc6601 "$EX" || { echo "EX LACKS THE a454d2f2ae MERGE"; exit 6; }
+git checkout -q -b r6-2 "$EX"
+R=$PWD; echo "TREE $(git rev-parse HEAD)"
 echo "TOOLS cc=$(cc --version | head -1) wasmtime=$(wasmtime --version) java=$(java -version 2>&1 | head -1) clj=$(clojure --version)"
 A=$R/spike/chicory-selfhost/aot
 mkdir -p $A/out && cc -o $A/out/build $A/build.c && $A/out/build          # native front: vs-aot, vs-load
@@ -61,8 +57,7 @@ sha256sum ex/app-static/hello ex/app-repl/hello-repl ex/app-jvm/hello.jar ex/ins
 
 ## Expected
 
-- `MERGED`; the only conflict is the generated `bazel/gen/gen.manifest` (checked with `git merge-tree` on the box at
-  filing), resolved to -dx's side as above.
+- `TREE` is the release/r6-examples tip, and it contains 4217bc6601.
 - Step 1 prints `hello from ex/app-static 499500`, `hello from ex/app-repl 499500` / `eval at run time: 3`,
   `hello from ex/app-jvm 499500`, with a TIME line for each cold build.
 - Step 3: check-examples reports every step of the four READMEs passing and exits 0 (each step < 180 s, warm).
@@ -70,5 +65,5 @@ sha256sum ex/app-static/hello ex/app-repl/hello-repl ex/app-jvm/hello.jar ex/ins
 
 ## Receipt (post to the ds-lanes mailbox or reply)
 
-The `MERGED` sha, the TOOLS line, every TIME line, the full check-examples output, the step-4 lines, and the log
+The `TREE` sha, the TOOLS line, every TIME line, the full check-examples output, the step-4 lines, and the log
 path. A red step is a finding, not a venue failure: report the step, its stdout and its rc as they are.

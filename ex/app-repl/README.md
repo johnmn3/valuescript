@@ -31,5 +31,5 @@ eval at run time: 3
 
 Every command in the `console` block is run as written, and its output checked, by `toolchain/check-examples.vs`
 (see `ex/README.md`), with each step under the 180 s cap. These examples are proven on a venue
-(job [JOB-R6-2](../../docs/release/r6/JOB-R6-2.md)), not on the development box: they need R4/R5, which land in batch C, and their
+(job [JOB-R6-2](../../docs/release/r6/JOB-R6-2.md)), not on the development box: their
 cold builds are the longest jobs.

@@ -38,5 +38,4 @@ hello from ex/installer 499500
 
 Every command in the `console` block is run as written, and its output checked, by `toolchain/check-examples.vs`
 (see `ex/README.md`), with each step under the 180 s cap. This example is proven on a venue
-(job [JOB-R6-2](../../docs/release/r6/JOB-R6-2.md)), not on the development box: it needs R5, which lands in batch C,
-and its cold build is one of the longest jobs.
+(job [JOB-R6-2](../../docs/release/r6/JOB-R6-2.md)), not on the development box: its cold build is one of the longest jobs.
