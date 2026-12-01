@@ -2423,3 +2423,7 @@ Evidence (this box: linux-x86_64, 4 cores, 15 GB; fresh depth-1 clones, fresh XD
 - That run's darwin pack is 437,244,928 B raw; .zst 75.4 MB, .gz 115.8 MB — the .gz is over GitHub's 100 MiB file limit, so its publish step will be refused. Its linux-x86_64 job is still in "build and pack" after 85 min.
 Next: READY for the fix branch; John's Mac block against it; then one push to release/r8-clang-wasm carrying: the vs-aot cut, fetch.sh/gate fixes, a pack that fits GitHub's limit — one engine-prebuilt run, pins for every host that passes the no-compile gate.
 Blocked: none
+
+## 1brc — 18:59 ET — READY
+READY claude/tender-planck-1wi4kq 009a3deae36610cba410a44ebee8e4a6763b1ea3 — a fresh linux-x86_64 clone runs again: a pin commit per host (linux-x86_64 -> artifacts 0525b5b6b5, built from this tree's engine sources), and fetch.sh reads pin.h in plain shell (no python3; parses on the Mac's bash 3.2) — named tests emit-heap 0 failed (10 PASS lines, the emit_c check SKIPs here: no Endive jar on this box), aot-retry 10/10, engine-stale PASS, check-build-gen-fresh 2/2 (260 s), cc -fsyntax-only -Wall pin.h clean (no other C touched) — bin/vs -e "(+ 1 2 3)" -> 6, 6,169 ms first call on a fresh depth-1 clone (zstd; 9,281 ms with gzip only), 2,906 ms after (no wasmtime on this box; main d5f8e41de5: exit 69)
+Tree: main d5f8e41de5 + 1 commit, no merge needed. Not covered: darwin (no Mac here; John's block is next) and the 2.6 s clang.wasm re-download per call, which is engine source and rides the next pack.
