@@ -81,3 +81,22 @@ So this branch commits the **manifest** (key, recipe, digests, sizes, the produc
 `module.so` objects; the objects are produced by the command in the manifest on each platform and kept in a local
 store directory (or `<aot>/prebuilt`, which vs-aot already reads and git does not ignore). Committing the objects under
 `<aot>/prebuilt` or publishing them is John's call and is asked, not done.
+
+## 6. Result (linux_x86_64) and what changed in the plan
+
+Gate GREEN on the box at 9:08 PM ET: java off PATH, fresh HOME / XDG_CACHE_HOME / TMPDIR / VS_AOT_CACHE, the store
+populated → the first `vs -e "(+ 1 2 3)"` printed 6 in 48.2 s, every object fetched, nothing built. Digests, sizes,
+the commands and two failed earlier runs: `docs/release/front-store/MANIFEST-linux-x86_64.md`.
+
+Two things the plan above did not know:
+
+- **main's seed is stale** (5 sources differ from `src/vs/main/front.sources`), so a fresh clone rebuilds the front and
+  the rebuilt front is not byte-stable across machines (its sourcemap names the entry relative to an output directory
+  under `VS_AOT_CACHE`). A store cannot pre-key it. This branch re-mints the seed (411c9e6ca6); a current seed is
+  adopted as is, so the front's key is the committed bytes' on every machine. **The seed must be re-minted whenever a
+  front source changes, or the store misses.** A follow-up for the producer (the compile's sourcemap path) is named,
+  not done here.
+- **The first run needs more than the front's object**: the builder, the `core+lib` variant, the attach-sourcemap tool,
+  and the program's own objects. The first four are content-stable and belong in the store. A program the user has not
+  written cannot be pre-keyed: `vs -e "(* 6 7)"` with no java fails at its own object (ModC under java). Removing java
+  from that path is Track B (cohost) or R7 (ModI off Java) — named for John, not this unit.
