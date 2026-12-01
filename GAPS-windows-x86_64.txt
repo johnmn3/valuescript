@@ -1,0 +1,2 @@
+GAP: core+lib derive failed
+GAP: windows-x86_64 AOT object build or pack failed; shipping binaries only if present
