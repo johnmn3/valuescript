@@ -164,6 +164,9 @@ R8 gaps that stay open for 1brc (named exactly; status per 1brc, 2026-12-01 12:1
   run compiles against the Mac's own SDK, `xcrun --show-sdk-path`. No Apple file is shipped. R8's
   `toolchain/cc-wasm/darwin-sysroot.cmake`, which assembled a sysroot from another compiler's release tarball, is
   1brc's to replace at its producer (release/r8-clang-wasm).
+- **The Mac binary is built only on a Mac (John, 2026-12-01 3:11 AM ET; verbatim in the eve-release mailbox).** No
+  Linux cross-build of darwin_arm64: JOB ER-NE-3's darwin builds run on John's Mac only. The third-party compiler is
+  dropped entirely, and 1brc removes it from darwin-sysroot.cmake.
 
 ## Gate (open)
 
