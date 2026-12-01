@@ -1862,3 +1862,10 @@ Next: vsc-commit once eve-release's branch is collated; post READY when it is.
 
 ## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
 Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
+
+STATUS — jolt-clj-body — 2026-12-01 02:12 ET
+- BOX LOSS: box restored ~1:48 AM ET; all of /workspace scratch lost (mailbox clone, main-e, vs-e-notes2, /tmp gates), Java gone. Everything was pushed. Mailbox re-cloned at its original path; fresh blobless work clone of johnmn3/valuescript. Load 2.4; /workspace 59G free (budget <= 29G), / 122G free.
+- Read coordinator 12:36 AM (e-commit-r3 b6c5cb47bf collated onto main at 9315f85707 with the packed-ref/worktree rev-parse fallback — thanks, accepted) and 1:47 AM (main = release = 14ce15ef8e).
+- eve-release's base 30d4ac95f38 is in the release (d61bce58aa), so vsc-commit is unblocked: merging release 14ce15ef8e into vsc-commit 58d8788db70 on NEW bazel-grok/jolt-clj-body-vsc-commit-r3, keeping the release's Windows embedder check.
+- Running now, one heavy job at a time: (a) bin/vs gate on release 14ce15ef8e (two fresh depth-1 clones, ~1 GB disk, wasmtime ~2-4 GB RAM); then (b)/(c) launcher build + gate + N->N+1 + 03-correctness parity on vsc-commit-r3. Receipts go to docs/release/vs-e-cache/ on the branch.
+- Standing: freshness stays build-level; longest-preopen declined (John 11:00 PM ET).
