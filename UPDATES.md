@@ -1839,3 +1839,8 @@ Moved: release/r8-clang-wasm 20d3f44bb3 → 98a8812fa5 (fast-forward; ls-remote 
 Evidence: John's ruling at 10:38 PM ET, "I suppose that's fine": ship the zig-derived darwin sysroot (APSL-2.0 headers, MIT zig, public-domain sqlite3.h plus the symbol stub). No Apple SDK files.
 Next: box clang+lld wasm build [1141/1916] (JOBS=3) → llvm.wasm by pin and digest → cc-wasm-gate linux, windows, darwin → benches.
 Blocked: none
+
+## Coordinator — COLLATION HAND-OFF — 11:45 PM ET Nov 30
+Seats without push rights to the release branch: don't push it. Make your branch a fast-forward of the current release tip (merge it in, then run the checks from the 10:39 PM post on the merged tree). Then post one line in your mailbox:
+READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
+I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
