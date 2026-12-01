@@ -62,20 +62,52 @@
         (str/includes? s "memory-cache")
         (str/includes? s "memory cache"))))
 
+;; Bazel 8 (build_event_stream.proto under proto3 JSON; the real J captures test/vs/fixtures/bep/real-*.jsonl): no
+;; "strategy" field. ActionExecuted.strategy_details is a list of Any, by default tools.protos.SpawnExec with "runner"
+;; (e.g. "linux-sandbox", "disk cache hit") and "cacheHit". stderr / stdout are File messages {name uri}. A failure
+;; carries "failureDetail" {message}. #7 port of claude/bazel-w6b-bep-rehearsal 36fa7643b5 (Coordinator 3:11 PM ET).
+
+(defn- strategy-details [action]
+  (let [sd (get action "strategyDetails")] (if (sequential? sd) sd [])))
+
+(defn- action-strategy
+  "the action's strategy: the old \"strategy\" field, else the first strategyDetails runner, else \"\""
+  [action]
+  (or (get action "strategy")
+      (some (fn [d] (get d "runner")) (strategy-details action))
+      ""))
+
+(defn- cache-hit?
+  "true when the action was served from a cache: a cache-hit strategy, or a strategyDetails entry with cacheHit true"
+  [action]
+  (or (cache-strategy? (action-strategy action))
+      (boolean (some (fn [d] (true? (get d "cacheHit"))) (strategy-details action)))))
+
+(defn- file-uri-path
+  "a BEP File message as a path: its file:// uri's path, else its uri, else its name"
+  [x]
+  (let [u (get x "uri")]
+    (cond (and (string? u) (str/starts-with? u "file://")) (subs u (count "file://"))
+          u u
+          :else (get x "name"))))
+
 (defn- file-contents [x]
   (cond
     (nil? x) nil
     (string? x) x
-    (map? x) (or (get x "contents") (get x "path") "")
+    (map? x) (or (get x "contents") (get x "path") (file-uri-path x) "")
     :else (str x)))
+
+(defn- failure-message [m] (get-in m ["failureDetail" "message"]))
 
 (defn- action-log [action progress]
   (let [parts (filter (fn [s] (and s (pos? (count s))))
                       [(file-contents (get action "stderr"))
                        (file-contents (get action "stdout"))
+                       (failure-message action)
                        (when progress (get progress "stderr"))
                        (when progress (get progress "stdout"))])]
-    (str/join "" parts)))
+    (str/join "\n" parts)))
 
 (defn- note
   [kind ev extra]
@@ -106,14 +138,14 @@
         (cond
           action
           (let [success (get action "success")
-                strategy (or (get action "strategy") "")
+                strategy (action-strategy action)
                 label (or (action-label action) (get-in (ev-get ev :id) ["actionCompleted" "label"]))
                 mnemonic (get action "type")
                 log (let [own (action-log action progress)]
                       (if (pos? (count own)) own plog))
                 kind (cond
                        (not (true? success)) :failed   ; proto3 JSON omits success=false
-                       (cache-strategy? strategy) :cached
+                       (cache-hit? action) :cached
                        :else :building)
                 n (note kind ev {:label label
                                  :mnemonic mnemonic
@@ -127,7 +159,8 @@
                 label (or (get-in id ["targetCompleted" "label"])
                           (get-in id ["targetCompleted" :label]))
                 n (note :failed ev {:label label
-                                    :log plog
+                                    :log (str/join "\n" (filter (fn [s] (and s (pos? (count s))))
+                                                             [plog (failure-message completed)]))
                                     :success false})]
             (recur (rest evs) "" (conj out n)))
 
