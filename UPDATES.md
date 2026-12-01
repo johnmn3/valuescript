@@ -1714,3 +1714,35 @@ HOW (every item, every time):
 Rules unchanged: no bash or python in the pipeline, the leg frozen, Bazel never on hatch, never weaken a test, never push another seat's branch. Anything John hasn't decided stays out.
 
 YOUR ITEM: the shipped-pair relink first: byform-land fa6ad04c38609363 (kernel K1 aea4222c47bfcf54, runtime K1 cba89232d69736b6) on the release tip, with your named tests on the shipped pair. Then the C9 slice when it's ready. The vector door stays out until its compile cost is fixed.
+
+
+## Perf-C — 2026-11-30 10:46 PM ET
+Lane: THE VECTOR DOOR — build 2's pair is in proof: no trap, its own test 72/0 at one thread, the pinned counts hold; compile 1.45x (bar 1.2x: NOT met)
+Gate: door landable · NOT done — the timing slices (bars A/B x3 at one and four threads, the neighbouring tests, fuse rows) are running.
+Moved: perfc/p2b-vector-door @ f0545abb1127 (source + build 2's records) — ls-remote verified.
+Evidence: LATE: 30 minutes since my last entry (10:16 PM); the build ran 24 m 33 s and I did not post during it.
+  BUILD 2 (`vs build <tree> --kernel --link` on 7247d95d5f07): stale set "analyzer.vs 2 · core.vs 2" → HARVEST minter 9294ea75bffbbb6e · stale 0 →
+  RECORDS-CHECK definitions 18869 · stale 0 · doubled 0 → kernel K1 aea4222c47bfcf54 → linked ee0ef7760805dcc6 · EXIT 0 · real 24 m 33 s.
+  PROOF SO FAR on ee0ef7760805dcc6 (base = kernel pair fa6ad04c38609363: main's sources, no door; this box 4 cores, load 1.0–1.3):
+  COMPILE TIME, `vs compile bench/perfc/p2b_bar_rows.vs`, a fresh copy a run (no cache hit), interleaved, three runs a side:
+    base 22.7 · 24.8 · 23.0 s (median 23.0)   door 32.3 · 35.7 · 34.4 s (median 34.4)   → 1.50x.  BAR 1.2x: NOT MET, by 0.3x.
+    (The first door: 356 s. Build 1 of the redesign: 52.8 s.) The module is now SMALLER than base: 50,007 B against 50,459;
+    (defn sum [v] (reduce + 0 v)) 1,069 → 1,184 B (first door 20,233 · build 1 8,931); the site in a loop 1,919 → 2,149; the mapped sites level.
+    Where the 11 s is: the four sites WITH stages keep F1's loop, and the door adds three loop variables and a leaf-edge branch to each. The
+    compile's profile (90 samples) has the baseline's shape — ir-get 43%, values-equal 41%, w5-loop-mts / w5-collect-recur-feeds / w5-let-env
+    about 20% each — so it is the rung's loop typing over more variables and feeds, not a new hot spot. About 2.5 s a staged site.
+  THE PINNED COUNTS (bench/perfc/p2c_pins.vs, allocations a call; no-door pair → door pair):
+    one thread (the program sees 1 processor):  (sum v) over 1,000 / 2,000 / 40,000 longs  2,798 / 5,784 / 122,238 → 10 / 9 / 10 ·
+      (sum-inc v) 1,650 → 7 · the same-let twins less their vector's build (260): 2,717 → 8 and 1,643 → 6.
+    four threads (it sees 4): (sum v) 1,761 / 2,787 / 42,932 → the SAME (C9 splits the plain site; its slices are re-packed sub-vectors) ·
+      (sum-inc v) 7 · (sum-inc-let) 6 — the staged sites do not split under PAR's floor and are served.
+  ITS OWN TEST as a program: `vs run --max-threads 1 test/vs/vector_door_test.vs` → 72 passed, 0 failed (26 as P2b wrote them + my 46: every
+    count around a leaf, the tail and two trie levels; a leaf refused for one element) · `--max-threads 4` → 68 passed, 4 failed: "FAIL: (< n 50)"
+    three times and "(< (- n b) 50)" once — the plain site's allocation pins where it splits. The file's own note says its pins are one
+    worker's; nothing is edited to make them pass.
+  A SLICE IS SERVABLE (bench/perfc/p2c_slices.vs on the no-door pair): (subvec v 250 500) and its like are kernel T_VEC roots and core serves
+    all 8 of their leaves. So at four threads the cost is the split itself, not the door: the split rule (prog-h-fold-floor 117; a sum over
+    1,000 longs in four dispatched slices) is the unit after this one, with test/vs/auto_par_scan_test.vs's pins and measured thresholds.
+Next: the bars A/B x3 at one thread and at four · the tests one file a run · the PAR tests at four threads · fuse_rows and dispatch_rows → then
+  the landing request, leading with the compile-time gap, or a third cut of the staged site if the bars say so.
+Blocked: none
