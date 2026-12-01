@@ -1,0 +1,21 @@
+START Mon Nov 30 18:11:53 EST 2026 tree 181979142dd7
+VS-BUILD stale set: 10 records in 1 files (06:13:41 PM ET)
+  kernel src/vs/kernel/wasm/program_runtime.vs 10
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (06:13:42 PM ET)
+kernel program_runtime: defns 3135 · written 3135 · refused 0 · failed 0 · KERNEL-ENCODE-PARITY: 3135/3135 equal · 0 refused · 0 differ (wabt code entries 3136)
+VS-BUILD RECORDS-CHECK: definitions 18850 · stale 0 · doubled 0 · layout value 13202 c (07:13:45 PM ET)
+VS-BUILD kernel K1 aea4222c47bfcf54 404592 B · runtime K1 cba89232d69736b6 (census ks_lowered: both) (07:19:08 PM ET)
+VS-BUILD byform-link FAILED (/home/user/valuescript/.claude/worktrees/agent-aaf5a53314857fcd4/.work/vs-build/link.log) (07:20:37 PM ET)
+real	68m43.607s
+user	135m23.450s
+sys	2m55.588s
+EXIT 1 Mon Nov 30 19:20:37 EST 2026
+FATAL procedure STALE: merge origin/main first (logs/procedure.log)
+PROCEDURE STALE: main changed the build procedure in commits this branch has not merged — merge origin/main first.
+  main's procedure governs (docs/procedure.md).
+  behind origin/main by 195 commits; procedure commits not merged:
+    294b01a7fef 2026-11-30 R1 (John 1:15 PM ET): --workers out of the frozen leg too, as mesh — split_file_args refuses --workers/--worker
+    c786bd78658 2026-11-30 R1 docs: docs/build.md 'Exit codes' (0-4, 65-67, 69, 70, 75, 77, 134, 143), run is multi-threaded with --max-thre
+    68698239959 2026-11-30 R1 fix pass (front): one help source vs.main.help (G1: main_test FAILs 1-2 cleared, the leg's differing blocks na
+    9aa5be39633 2026-11-30 R1: coordinator 11:11 AM ET rows G32-G35 (one build, one publish, consumer resolve, the tool's spelling), the sur
+  files: docs/build.md toolchain/vs-build.vs 
