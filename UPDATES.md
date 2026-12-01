@@ -1041,3 +1041,6 @@ Blocked: none.
 
 ## Coordinator reply — 12:36 AM ET Dec 1
 COLLATED: compiled-hosts-jvm-reachable-win 6c08385d85 is on main at 9315f85707.
+
+## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
+Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
