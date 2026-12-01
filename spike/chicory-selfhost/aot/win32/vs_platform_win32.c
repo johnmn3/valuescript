@@ -1,0 +1,955 @@
+/*
+ * win32/vs_platform_win32.c — the Windows side of vs_platform.h (docs/release/WINDOWS-INVENTORY.md): each POSIX call
+ * the engine's C makes, as the Win32 call(s) that do the same thing. Linked into every Windows executable of the
+ * toolchain (aot/build.c on _WIN32); never built for Linux or macOS.
+ */
+#include "vs_platform.h"
+/* this file calls the CRT's own functions under the names vs_platform.h redirects */
+#undef stat
+#undef fstat
+#undef lstat
+#undef open
+#undef close
+#undef rename
+#undef unlink
+#undef remove
+#undef rmdir
+#undef mkdir
+#undef link
+#undef chmod
+#undef pipe
+#undef signal
+#undef kill
+#undef waitpid
+#undef poll
+#undef execv
+#undef execvp
+#undef setenv
+#undef unsetenv
+#undef sysconf
+#undef fcntl
+#undef readlink
+#undef realpath
+#undef st_mtime
+#undef st_atime
+#undef st_ctime
+#undef socket
+#undef send
+#undef recv
+#undef bind
+#undef connect
+#undef listen
+#undef accept
+#undef shutdown
+#undef setsockopt
+#undef getsockopt
+#undef getsockname
+#include <stdarg.h>
+#include <bcrypt.h>
+#include <sys/stat.h>
+#include "../vsmod.h"
+
+/* ---- errno from GetLastError ---- */
+static int err_of(DWORD e) {
+  switch (e) {
+    case ERROR_FILE_NOT_FOUND: case ERROR_PATH_NOT_FOUND: case ERROR_INVALID_NAME: case ERROR_BAD_PATHNAME:
+    case ERROR_INVALID_DRIVE: case ERROR_MOD_NOT_FOUND: return ENOENT;
+    case ERROR_ALREADY_EXISTS: case ERROR_FILE_EXISTS: return EEXIST;
+    case ERROR_ACCESS_DENIED: case ERROR_SHARING_VIOLATION: case ERROR_LOCK_VIOLATION: return EACCES;
+    case ERROR_DIR_NOT_EMPTY: return ENOTEMPTY;
+    case ERROR_NOT_SAME_DEVICE: return EXDEV;
+    case ERROR_DIRECTORY: return ENOTDIR;
+    case ERROR_NOT_ENOUGH_MEMORY: case ERROR_OUTOFMEMORY: case ERROR_COMMITMENT_LIMIT: return ENOMEM;
+    case ERROR_INVALID_HANDLE: return EBADF;
+    case ERROR_BROKEN_PIPE: case ERROR_NO_DATA: return EPIPE;
+    case ERROR_DISK_FULL: return ENOSPC;
+    case ERROR_INVALID_PARAMETER: return EINVAL;
+    default: return EIO;
+  }
+}
+static int fail_last(void) { errno = err_of(GetLastError()); return -1; }
+
+/* binary stdio, as on POSIX: no \n -> \r\n on the way out, no ^Z or \r\n folding on the way in */
+__attribute__((constructor)) static void vs_platform_init(void) {
+  _fmode = _O_BINARY;
+  _setmode(0, _O_BINARY);
+  _setmode(1, _O_BINARY);
+  _setmode(2, _O_BINARY);
+}
+
+/* a path for Win32: '/' kept (Win32 takes both), a trailing separator dropped (except a root), "/dev/null" is NUL */
+static const char *wpath(const char *p, char *buf, size_t n) {
+  size_t L;
+  if (!strcmp(p, "/dev/null")) return "NUL";
+  snprintf(buf, n, "%s", p);
+  L = strlen(buf);
+  while (L > 1 && (buf[L - 1] == '/' || buf[L - 1] == '\\') && !(L == 3 && buf[1] == ':')) buf[--L] = 0;
+  return buf;
+}
+static void slashes(char *p) { for (; *p; p++) if (*p == '\\') *p = '/'; }
+static int has_ext(const char *p) {
+  const char *b = strrchr(p, '/'), *c = strrchr(p, '\\'), *d;
+  if (c && (!b || c > b)) b = c;
+  d = strrchr(b ? b : p, '.');
+  return d != 0;
+}
+
+/* ---- stat over GetFileAttributesEx: 100 ns mtimes, directories and roots; a name with no extension is also found
+ * as <name>.exe (the toolchain names its executables as POSIX does: vs-load, vs-aot) ---- */
+static void ts_of(FILETIME f, struct timespec *t) {
+  uint64_t v = ((uint64_t) f.dwHighDateTime << 32 | f.dwLowDateTime) - 116444736000000000ull; /* 1601 -> 1970 */
+  t->tv_sec = (time_t) (v / 10000000ull);
+  t->tv_nsec = (long) (v % 10000000ull) * 100;
+}
+static int stat_attr(const char *p, struct vs_stat *st) {
+  WIN32_FILE_ATTRIBUTE_DATA a;
+  char b[PATH_MAX];
+  const char *w = wpath(p, b, sizeof b);
+  if (!GetFileAttributesExA(w, GetFileExInfoStandard, &a)) return fail_last();
+  memset(st, 0, sizeof *st);
+  st->st_mode = (a.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ? (S_IFDIR | 0755) : (S_IFREG | 0644);
+  if (!(a.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) {
+    size_t L = strlen(w);
+    if (L > 4 && (!_stricmp(w + L - 4, ".exe") || !_stricmp(w + L - 4, ".cmd") || !_stricmp(w + L - 4, ".bat"))) st->st_mode |= 0111;
+  }
+  st->st_nlink = 1;
+  st->st_size = (int64_t) a.nFileSizeHigh << 32 | a.nFileSizeLow;
+  ts_of(a.ftLastAccessTime, &st->st_atim);
+  ts_of(a.ftLastWriteTime, &st->st_mtim);
+  ts_of(a.ftCreationTime, &st->st_ctim);
+  st->st_blksize = 4096;
+  st->st_blocks = (st->st_size + 511) / 512;
+  return 0;
+}
+int vs_stat(const char *p, struct vs_stat *st) {
+  if (stat_attr(p, st) == 0) return 0;
+  if (errno == ENOENT && !has_ext(p) && strlen(p) + 5 < PATH_MAX) {
+    char e[PATH_MAX];
+    int save = errno;
+    snprintf(e, sizeof e, "%s.exe", p);
+    if (stat_attr(e, st) == 0) return 0;
+    errno = save;
+  }
+  return -1;
+}
+
+/* ---- directory fds: a table of paths (the WASI preopens and path_open of a directory) ---- */
+#define DFD_BASE (1 << 20)
+#define DFD_MAX 1024
+static char *DFD[DFD_MAX];
+static SRWLOCK DFD_LK = SRWLOCK_INIT;
+static const char *dfd_path(int fd) { return fd >= DFD_BASE && fd < DFD_BASE + DFD_MAX ? DFD[fd - DFD_BASE] : 0; }
+static int dfd_new(const char *path) {
+  AcquireSRWLockExclusive(&DFD_LK);
+  for (int k = 0; k < DFD_MAX; k++)
+    if (!DFD[k]) {
+      char *p = _strdup(path);
+      slashes(p);
+      DFD[k] = p;
+      ReleaseSRWLockExclusive(&DFD_LK);
+      return DFD_BASE + k;
+    }
+  ReleaseSRWLockExclusive(&DFD_LK);
+  errno = EMFILE;
+  return -1;
+}
+int vs_fstat(int fd, struct vs_stat *st) {
+  const char *d = dfd_path(fd);
+  struct _stat64 s;
+  if (d) return vs_stat(d, st);
+  if (_fstat64(fd, &s) != 0) return -1;
+  memset(st, 0, sizeof *st);
+  st->st_mode = s.st_mode;
+  st->st_nlink = s.st_nlink;
+  st->st_size = s.st_size;
+  st->st_atim.tv_sec = s.st_atime;
+  st->st_mtim.tv_sec = s.st_mtime;
+  st->st_ctim.tv_sec = s.st_ctime;
+  st->st_blksize = 4096;
+  {
+    HANDLE h = (HANDLE) _get_osfhandle(fd);
+    FILETIME c, a, w;
+    if (h != INVALID_HANDLE_VALUE && GetFileType(h) == FILE_TYPE_DISK && GetFileTime(h, &c, &a, &w)) {
+      ts_of(a, &st->st_atim); ts_of(w, &st->st_mtim); ts_of(c, &st->st_ctim);
+    }
+  }
+  return 0;
+}
+static int is_abs(const char *p) {
+  return p[0] == '/' || p[0] == '\\' || (((p[0] | 32) >= 'a' && (p[0] | 32) <= 'z') && p[1] == ':');
+}
+static const char *at_path(int dirfd, const char *p, char *buf, size_t n) {
+  const char *d;
+  if (dirfd == AT_FDCWD || is_abs(p)) return p;
+  d = dfd_path(dirfd);
+  if (!d) { errno = EBADF; return 0; }
+  if (!*p || !strcmp(p, ".")) snprintf(buf, n, "%s", d);
+  else snprintf(buf, n, "%s%s%s", d, d[strlen(d) - 1] == '/' ? "" : "/", p);
+  return buf;
+}
+int vs_open(const char *path, int flags, ...) {
+  int mode = 0644, fd;
+  char b[PATH_MAX];
+  struct vs_stat st;
+  if (flags & O_CREAT) { va_list ap; va_start(ap, flags); mode = va_arg(ap, int); va_end(ap); }
+  if (flags & O_DIRECTORY) {
+    if (vs_stat(path, &st) != 0) return -1;
+    if (!S_ISDIR(st.st_mode)) { errno = ENOTDIR; return -1; }
+    return dfd_new(path);
+  }
+  fd = _open(wpath(path, b, sizeof b), (flags & ~(O_NONBLOCK | O_DIRECTORY)) | _O_BINARY | _O_NOINHERIT,
+             (mode & 0200) ? _S_IREAD | _S_IWRITE : _S_IREAD);
+  if (fd < 0 && (errno == EACCES || errno == ENOENT) && !(flags & (O_WRONLY | O_RDWR | O_CREAT))
+      && vs_stat(path, &st) == 0 && S_ISDIR(st.st_mode)) return dfd_new(path); /* open(dir, O_RDONLY) */
+  if (fd < 0 && errno == EACCES && vs_stat(path, &st) == 0 && S_ISDIR(st.st_mode)) errno = EISDIR;
+  return fd;
+}
+int vs_openat(int dirfd, const char *path, int flags, ...) {
+  int mode = 0644;
+  char b[PATH_MAX];
+  const char *p = at_path(dirfd, path, b, sizeof b);
+  if (flags & O_CREAT) { va_list ap; va_start(ap, flags); mode = va_arg(ap, int); va_end(ap); }
+  return p ? vs_open(p, flags, mode) : -1;
+}
+int vs_close(int fd) {
+  if (dfd_path(fd)) {
+    AcquireSRWLockExclusive(&DFD_LK);
+    free(DFD[fd - DFD_BASE]);
+    DFD[fd - DFD_BASE] = 0;
+    ReleaseSRWLockExclusive(&DFD_LK);
+    return 0;
+  }
+  return _close(fd);
+}
+int vs_fstatat(int dirfd, const char *path, struct vs_stat *st, int flags) {
+  char b[PATH_MAX];
+  const char *p = at_path(dirfd, path, b, sizeof b);
+  (void) flags;
+  return p ? stat_attr(p, st) : -1;
+}
+int vs_mkdirat(int dirfd, const char *path, int mode) {
+  char b[PATH_MAX];
+  const char *p = at_path(dirfd, path, b, sizeof b);
+  (void) mode;
+  return p ? vs_mkdir(p) : -1;
+}
+int vs_unlinkat(int dirfd, const char *path, int flags) {
+  char b[PATH_MAX];
+  const char *p = at_path(dirfd, path, b, sizeof b);
+  if (!p) return -1;
+  return (flags & AT_REMOVEDIR) ? vs_rmdir(p) : vs_unlink(p);
+}
+int vs_renameat(int fd1, const char *p1, int fd2, const char *p2) {
+  char b1[PATH_MAX], b2[PATH_MAX];
+  const char *a = at_path(fd1, p1, b1, sizeof b1), *c = at_path(fd2, p2, b2, sizeof b2);
+  return a && c ? vs_rename(a, c) : -1;
+}
+DIR *vs_fdopendir(int fd) {
+  const char *d = dfd_path(fd);
+  if (!d) { errno = EBADF; return 0; }
+  return opendir(d);   /* the fd stays in the table until closed; closedir does not close it (a few bytes) */
+}
+
+/* ---- files ---- */
+int vs_mkdir(const char *p) {
+  char b[PATH_MAX];
+  return CreateDirectoryA(wpath(p, b, sizeof b), 0) ? 0 : fail_last();
+}
+int vs_rename(const char *from, const char *to) {
+  char a[PATH_MAX], b[PATH_MAX];
+  const char *f = wpath(from, a, sizeof a), *t = wpath(to, b, sizeof b);
+  for (int tries = 0; tries < 50; tries++) {
+    if (MoveFileExA(f, t, MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED)) return 0;
+    DWORD e = GetLastError();
+    if (e == ERROR_ACCESS_DENIED || e == ERROR_ALREADY_EXISTS) {
+      DWORD fa = GetFileAttributesA(f), ta = GetFileAttributesA(t);
+      /* POSIX renames a directory over an empty one */
+      if (fa != INVALID_FILE_ATTRIBUTES && ta != INVALID_FILE_ATTRIBUTES && (fa & ta & FILE_ATTRIBUTE_DIRECTORY)) {
+        if (!RemoveDirectoryA(t)) return fail_last();
+        continue;
+      }
+    }
+    if (e != ERROR_SHARING_VIOLATION && e != ERROR_ACCESS_DENIED && e != ERROR_LOCK_VIOLATION) { errno = err_of(e); return -1; }
+    Sleep(10);   /* the target is open in another process (a reader of the old file): it closes, then we publish */
+  }
+  return fail_last();
+}
+int vs_link(const char *from, const char *to) {
+  char a[PATH_MAX], b[PATH_MAX];
+  return CreateHardLinkA(wpath(to, b, sizeof b), wpath(from, a, sizeof a), 0) ? 0 : fail_last();
+}
+int vs_symlink(const char *target, const char *path) { (void) target; (void) path; errno = ENOSYS; return -1; }
+ssize_t vs_readlink(const char *path, char *buf, size_t n) {
+  if (!strcmp(path, "/proc/self/exe")) {
+    char p[PATH_MAX];
+    DWORD k = GetModuleFileNameA(0, p, sizeof p);
+    if (k == 0 || k >= sizeof p) return fail_last();
+    slashes(p);
+    if ((size_t) k > n) k = (DWORD) n;
+    memcpy(buf, p, k);
+    return (ssize_t) k;
+  }
+  errno = EINVAL;
+  return -1;
+}
+char *vs_realpath(const char *path, char *resolved) {
+  char b[PATH_MAX], out[PATH_MAX];
+  DWORD k = GetFullPathNameA(wpath(path, b, sizeof b), sizeof out, out, 0);
+  if (k == 0 || k >= sizeof out) { fail_last(); return 0; }
+  if (GetFileAttributesA(out) == INVALID_FILE_ATTRIBUTES) {
+    char e[PATH_MAX + 8];
+    snprintf(e, sizeof e, "%s.exe", out);
+    if (has_ext(out) || GetFileAttributesA(e) == INVALID_FILE_ATTRIBUTES) { fail_last(); return 0; }
+  }
+  slashes(out);
+  if (!resolved) return _strdup(out);
+  snprintf(resolved, PATH_MAX, "%s", out);
+  return resolved;
+}
+int vs_chmod(const char *p, int m) { (void) p; (void) m; return 0; }   /* an executable is a name on Windows */
+int vs_unlink(const char *p) {
+  char b[PATH_MAX];
+  const char *w = wpath(p, b, sizeof b);
+  if (DeleteFileA(w)) return 0;
+  if (GetLastError() == ERROR_ACCESS_DENIED) { SetFileAttributesA(w, FILE_ATTRIBUTE_NORMAL); if (DeleteFileA(w)) return 0; }
+  return fail_last();
+}
+int vs_rmdir(const char *p) {
+  char b[PATH_MAX];
+  return RemoveDirectoryA(wpath(p, b, sizeof b)) ? 0 : fail_last();
+}
+int vs_remove(const char *p) {
+  char b[PATH_MAX];
+  DWORD a = GetFileAttributesA(wpath(p, b, sizeof b));
+  if (a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY)) return vs_rmdir(p);
+  return vs_unlink(p);
+}
+static void fill_x(char *t) {
+  static const char cs[] = "abcdefghijklmnopqrstuvwxyz0123456789";
+  size_t L = strlen(t);
+  unsigned char r[6];
+  vs_getentropy(r, sizeof r);
+  for (size_t k = 0; k < 6 && L >= 6; k++) t[L - 6 + k] = cs[r[k] % 36];
+}
+char *vs_mkdtemp(char *t) {
+  char save[PATH_MAX];
+  snprintf(save, sizeof save, "%s", t);
+  for (int k = 0; k < 100; k++) {
+    snprintf(t, strlen(save) + 1, "%s", save);
+    fill_x(t);
+    if (vs_mkdir(t) == 0) return t;
+    if (errno != EEXIST) return 0;
+  }
+  return 0;
+}
+int vs_mkstemp(char *t) {
+  char save[PATH_MAX];
+  snprintf(save, sizeof save, "%s", t);
+  for (int k = 0; k < 100; k++) {
+    snprintf(t, strlen(save) + 1, "%s", save);
+    fill_x(t);
+    int fd = _open(t, _O_CREAT | _O_EXCL | _O_RDWR | _O_BINARY | _O_NOINHERIT, _S_IREAD | _S_IWRITE);
+    if (fd >= 0 || errno != EEXIST) return fd;
+  }
+  return -1;
+}
+ssize_t vs_pread(int fd, void *buf, size_t n, int64_t off) {
+  HANDLE h = (HANDLE) _get_osfhandle(fd);
+  OVERLAPPED o;
+  DWORD got = 0;
+  int64_t here = _lseeki64(fd, 0, SEEK_CUR);
+  memset(&o, 0, sizeof o);
+  o.Offset = (DWORD) off;
+  o.OffsetHigh = (DWORD) (off >> 32);
+  if (h == INVALID_HANDLE_VALUE) { errno = EBADF; return -1; }
+  BOOL ok = ReadFile(h, buf, (DWORD) n, &got, &o);
+  if (here >= 0) _lseeki64(fd, here, SEEK_SET);   /* POSIX pread leaves the offset where it was */
+  if (!ok && GetLastError() != ERROR_HANDLE_EOF) return fail_last();
+  return (ssize_t) got;
+}
+ssize_t vs_pwrite(int fd, const void *buf, size_t n, int64_t off) {
+  HANDLE h = (HANDLE) _get_osfhandle(fd);
+  OVERLAPPED o;
+  DWORD put = 0;
+  int64_t here = _lseeki64(fd, 0, SEEK_CUR);
+  memset(&o, 0, sizeof o);
+  o.Offset = (DWORD) off;
+  o.OffsetHigh = (DWORD) (off >> 32);
+  if (h == INVALID_HANDLE_VALUE) { errno = EBADF; return -1; }
+  BOOL ok = WriteFile(h, buf, (DWORD) n, &put, &o);
+  if (here >= 0) _lseeki64(fd, here, SEEK_SET);
+  if (!ok) return fail_last();
+  return (ssize_t) put;
+}
+int vs_ftruncate(int fd, int64_t len) { return _chsize_s(fd, len) == 0 ? 0 : -1; }
+int vs_fcntl(int fd, int cmd, ...) {
+  va_list ap;
+  long arg = 0;
+  va_start(ap, cmd);
+  if (cmd == F_SETFD || cmd == F_SETFL) arg = va_arg(ap, long);
+  va_end(ap);
+  if (dfd_path(fd)) return 0;
+  if (_get_osfhandle(fd) == -1) { errno = EBADF; return -1; }
+  if (cmd == F_SETFL && (arg & O_NONBLOCK)) {
+    HANDLE h = (HANDLE) _get_osfhandle(fd);
+    DWORD m = PIPE_READMODE_BYTE | PIPE_NOWAIT;
+    if (GetFileType(h) == FILE_TYPE_PIPE) SetNamedPipeHandleState(h, &m, 0, 0);
+  }
+  return 0;   /* F_GETFD / F_GETFL: no flags; FD_CLOEXEC: every handle here is opened non-inheritable */
+}
+int vs_pipe(int p[2]) { return _pipe(p, 1 << 16, _O_BINARY | _O_NOINHERIT); }
+static int ftw_walk(const char *dir, int (*fn)(const char *, const struct vs_stat *, int, struct FTW *), int flags, int level) {
+  char pat[PATH_MAX], sub[PATH_MAX];
+  WIN32_FIND_DATAA f;
+  struct vs_stat st;
+  struct FTW w;
+  int r = 0;
+  HANDLE h;
+  if (stat_attr(dir, &st) != 0) { w.base = 0; w.level = level; return fn(dir, &st, FTW_NS, &w); }
+  w.level = level;
+  { const char *s = strrchr(dir, '/'); w.base = s ? (int) (s - dir + 1) : 0; }
+  if (!S_ISDIR(st.st_mode)) return fn(dir, &st, FTW_F, &w);
+  if (!(flags & FTW_DEPTH) && (r = fn(dir, &st, FTW_D, &w)) != 0) return r;
+  snprintf(pat, sizeof pat, "%s/*", dir);
+  h = FindFirstFileA(pat, &f);
+  if (h != INVALID_HANDLE_VALUE) {
+    do {
+      if (!strcmp(f.cFileName, ".") || !strcmp(f.cFileName, "..")) continue;
+      snprintf(sub, sizeof sub, "%s/%s", dir, f.cFileName);
+      if ((r = ftw_walk(sub, fn, flags, level + 1)) != 0) break;
+    } while (FindNextFileA(h, &f));
+    FindClose(h);
+  }
+  if (r) return r;
+  return (flags & FTW_DEPTH) ? fn(dir, &st, FTW_DP, &w) : 0;
+}
+int vs_nftw(const char *dir, int (*fn)(const char *, const struct vs_stat *, int, struct FTW *), int fds, int flags) {
+  (void) fds;
+  return ftw_walk(dir, fn, flags, 0);
+}
+
+/* ---- environment ---- */
+int vs_setenv(const char *k, const char *v, int overwrite) {
+  if (!overwrite && getenv(k)) return 0;
+  if (!*v) { /* _putenv_s("K", "") would unset it; POSIX keeps an empty value */
+    SetEnvironmentVariableA(k, "");
+    return 0;
+  }
+  return _putenv_s(k, v) == 0 ? 0 : -1;
+}
+int vs_unsetenv(const char *k) { return _putenv_s(k, "") == 0 ? 0 : -1; }
+long vs_sysconf(int name) {
+  SYSTEM_INFO si;
+  switch (name) {
+    case _SC_NPROCESSORS_ONLN: case _SC_NPROCESSORS_CONF: {
+      DWORD n = GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
+      return n ? (long) n : 1;
+    }
+    case _SC_PAGESIZE: GetSystemInfo(&si); return (long) si.dwPageSize;
+    default: errno = EINVAL; return -1;
+  }
+}
+
+/* ---- processes ---- */
+#define NKIDS 256
+static struct { pid_t pid; HANDLE h; int sig; } KID[NKIDS];
+static SRWLOCK KID_LK = SRWLOCK_INIT;
+static void kid_add(pid_t pid, HANDLE h) {
+  AcquireSRWLockExclusive(&KID_LK);
+  for (int k = 0; k < NKIDS; k++) if (!KID[k].pid) { KID[k].pid = pid; KID[k].h = h; KID[k].sig = 0; break; }
+  ReleaseSRWLockExclusive(&KID_LK);
+}
+static int kid_find(pid_t pid) {
+  for (int k = 0; k < NKIDS; k++) if (KID[k].pid == pid) return k;
+  return -1;
+}
+/* the MSVCRT/UCRT command-line rule: what CommandLineToArgv and every C main parse back to argv */
+static void quote_arg(const char *a, char **o, size_t *n, size_t *cap) {
+  size_t need = 2 * strlen(a) + 4;
+  if (*n + need >= *cap) { *cap = 2 * (*cap + need); *o = realloc(*o, *cap); }
+  char *p = *o + *n;
+  if (*a && !strpbrk(a, " \t\n\v\"")) { size_t L = strlen(a); memcpy(p, a, L); p += L; }
+  else {
+    *p++ = '"';
+    for (const char *s = a;; s++) {
+      size_t bs = 0;
+      while (*s == '\\') { s++; bs++; }
+      if (!*s) { while (bs--) { *p++ = '\\'; *p++ = '\\'; } break; }
+      if (*s == '"') { bs = 2 * bs + 1; while (bs--) *p++ = '\\'; *p++ = '"'; }
+      else { while (bs--) *p++ = '\\'; *p++ = *s; }
+    }
+    *p++ = '"';
+  }
+  *p++ = ' ';
+  *n = (size_t) (p - *o);
+}
+static char *cmdline(char *const argv[]) {
+  size_t n = 0, cap = 256;
+  char *o = malloc(cap);
+  for (int k = 0; argv[k]; k++) quote_arg(argv[k], &o, &n, &cap);
+  if (n) n--;
+  o[n] = 0;
+  return o;
+}
+static char *envblock(char *const envp[]) {
+  size_t n = 1;
+  for (int k = 0; envp[k]; k++) n += strlen(envp[k]) + 1;
+  char *b = malloc(n + 1), *p = b;
+  for (int k = 0; envp[k]; k++) { size_t L = strlen(envp[k]); memcpy(p, envp[k], L + 1); p += L + 1; }
+  *p++ = 0;
+  if (p == b + 1) *p = 0;   /* an empty block is two NULs */
+  return b;
+}
+/* the executable a path names: as given, else with .exe */
+static int exe_of(const char *path, char *out, size_t n) {
+  char b[PATH_MAX];
+  const char *w = wpath(path, b, sizeof b);
+  DWORD a = GetFileAttributesA(w);
+  if (a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY)) { snprintf(out, n, "%s", w); return 1; }
+  snprintf(out, n, "%s.exe", w);
+  a = GetFileAttributesA(out);
+  return a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY);
+}
+int posix_spawn_file_actions_init(posix_spawn_file_actions_t *fa) { memset(fa, 0, sizeof *fa); return 0; }
+int posix_spawn_file_actions_destroy(posix_spawn_file_actions_t *fa) {
+  for (int k = 0; k < fa->n; k++) free(fa->a[k].path);
+  free(fa->a);
+  free(fa->cwd);
+  memset(fa, 0, sizeof *fa);
+  return 0;
+}
+static int fa_push(posix_spawn_file_actions_t *fa, vs_spawn_act x) {
+  if (fa->n == fa->cap) { fa->cap = fa->cap ? 2 * fa->cap : 8; fa->a = realloc(fa->a, fa->cap * sizeof *fa->a); }
+  fa->a[fa->n++] = x;
+  return 0;
+}
+int posix_spawn_file_actions_adddup2(posix_spawn_file_actions_t *fa, int fd, int to) { return fa_push(fa, (vs_spawn_act) {1, fd, to, 0, 0, 0}); }
+int posix_spawn_file_actions_addopen(posix_spawn_file_actions_t *fa, int fd, const char *path, int oflag, int mode) {
+  return fa_push(fa, (vs_spawn_act) {2, fd, 0, oflag, mode, _strdup(path)});
+}
+int posix_spawn_file_actions_addclose(posix_spawn_file_actions_t *fa, int fd) { return fa_push(fa, (vs_spawn_act) {3, fd, 0, 0, 0, 0}); }
+int posix_spawn_file_actions_addchdir_np(posix_spawn_file_actions_t *fa, const char *dir) { free(fa->cwd); fa->cwd = _strdup(dir); return 0; }
+int posix_spawnattr_init(posix_spawnattr_t *a) { memset(a, 0, sizeof *a); return 0; }
+int posix_spawnattr_destroy(posix_spawnattr_t *a) { (void) a; return 0; }
+int posix_spawnattr_setflags(posix_spawnattr_t *a, short f) { a->flags = f; return 0; }
+int posix_spawnattr_setpgroup(posix_spawnattr_t *a, pid_t g) { a->pgroup = (int) g; return 0; }
+static HANDLE open_for_child(const char *path, int oflag) {
+  SECURITY_ATTRIBUTES sa = {sizeof sa, 0, TRUE};
+  char b[PATH_MAX];
+  DWORD acc = (oflag & O_RDWR) ? GENERIC_READ | GENERIC_WRITE : (oflag & O_WRONLY) ? GENERIC_WRITE : GENERIC_READ;
+  DWORD disp = (oflag & O_CREAT) ? ((oflag & O_TRUNC) ? CREATE_ALWAYS : (oflag & O_EXCL) ? CREATE_NEW : OPEN_ALWAYS)
+                                 : ((oflag & O_TRUNC) ? TRUNCATE_EXISTING : OPEN_EXISTING);
+  if (oflag & O_APPEND) acc = FILE_APPEND_DATA | SYNCHRONIZE;
+  return CreateFileA(wpath(path, b, sizeof b), acc, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, &sa, disp,
+                     FILE_ATTRIBUTE_NORMAL, 0);
+}
+static int spawn_exe(pid_t *pid, const char *exe, const posix_spawn_file_actions_t *fa, const posix_spawnattr_t *at,
+                     char *const argv[], char *const envp[]) {
+  HANDLE std[3], mine[3] = {0, 0, 0}, opened[16];
+  int nopened = 0;
+  STARTUPINFOA si;
+  PROCESS_INFORMATION pi;
+  char *cl, *eb = 0;
+  DWORD flags = 0;
+  BOOL ok;
+  for (int k = 0; k < 3; k++) std[k] = (HANDLE) _get_osfhandle(k);
+  for (int i = 0; fa && i < fa->n; i++) {
+    const vs_spawn_act *x = &fa->a[i];
+    if (x->op == 1 && x->fd2 >= 0 && x->fd2 < 3) std[x->fd2] = x->fd < 3 ? std[x->fd] : (HANDLE) _get_osfhandle(x->fd);
+    else if (x->op == 2 && x->fd >= 0 && x->fd < 3) {
+      HANDLE h = open_for_child(x->path, x->oflag);
+      if (h == INVALID_HANDLE_VALUE) { int e = err_of(GetLastError()); while (nopened) CloseHandle(opened[--nopened]); return e; }
+      if (nopened < 16) opened[nopened++] = h;
+      std[x->fd] = h;
+    } else if (x->op == 3 && x->fd >= 0 && x->fd < 3) std[x->fd] = INVALID_HANDLE_VALUE;
+  }
+  /* the three handles the child gets, inheritable copies (the originals stay non-inheritable) */
+  for (int k = 0; k < 3; k++)
+    if (std[k] != INVALID_HANDLE_VALUE && std[k] != 0)
+      DuplicateHandle(GetCurrentProcess(), std[k], GetCurrentProcess(), &mine[k], 0, TRUE, DUPLICATE_SAME_ACCESS);
+  memset(&si, 0, sizeof si);
+  si.cb = sizeof si;
+  si.dwFlags = STARTF_USESTDHANDLES;
+  si.hStdInput = mine[0];
+  si.hStdOutput = mine[1];
+  si.hStdError = mine[2];
+  cl = cmdline(argv);
+  if (envp && envp != _environ) eb = envblock(envp);
+  else if (envp) eb = envblock(_environ);
+  if (at && (at->flags & POSIX_SPAWN_SETPGROUP)) flags |= CREATE_NEW_PROCESS_GROUP;
+  ok = CreateProcessA(exe, cl, 0, 0, TRUE, flags, eb, fa && fa->cwd ? fa->cwd : 0, &si, &pi);
+  DWORD e = ok ? 0 : GetLastError();
+  free(cl);
+  free(eb);
+  for (int k = 0; k < 3; k++) if (mine[k]) CloseHandle(mine[k]);
+  while (nopened) CloseHandle(opened[--nopened]);
+  if (!ok) return err_of(e);
+  CloseHandle(pi.hThread);
+  kid_add((pid_t) pi.dwProcessId, pi.hProcess);
+  if (pid) *pid = (pid_t) pi.dwProcessId;
+  return 0;
+}
+int posix_spawn(pid_t *pid, const char *path, const posix_spawn_file_actions_t *fa, const posix_spawnattr_t *at,
+                char *const argv[], char *const envp[]) {
+  char exe[PATH_MAX];
+  if (!exe_of(path, exe, sizeof exe)) return ENOENT;
+  return spawn_exe(pid, exe, fa, at, argv, envp);
+}
+static int search_path(const char *file, char *out, size_t n) {
+  if (strchr(file, '/') || strchr(file, '\\')) return exe_of(file, out, n);
+  if (SearchPathA(0, file, ".exe", (DWORD) n, out, 0)) return 1;
+  return 0;
+}
+int posix_spawnp(pid_t *pid, const char *file, const posix_spawn_file_actions_t *fa, const posix_spawnattr_t *at,
+                 char *const argv[], char *const envp[]) {
+  char exe[PATH_MAX];
+  if (!search_path(file, exe, sizeof exe)) return ENOENT;
+  return spawn_exe(pid, exe, fa, at, argv, envp);
+}
+static int status_of(DWORD code, int sig) {
+  if (sig) return sig & 0x7f;
+  if (code >= 0xC0000000u) return code == 0xC000013Au ? SIGINT : SIGSEGV;   /* an NTSTATUS crash reads as a signal */
+  return (int) (code & 0xff) << 8;
+}
+pid_t vs_waitpid(pid_t pid, int *status, int options) {
+  DWORD ms = (options & WNOHANG) ? 0 : INFINITE;
+  int k;
+  if (pid == -1 || pid == 0) {
+    HANDLE hs[MAXIMUM_WAIT_OBJECTS];
+    int idx[MAXIMUM_WAIT_OBJECTS], n = 0;
+    AcquireSRWLockShared(&KID_LK);
+    for (int i = 0; i < NKIDS && n < MAXIMUM_WAIT_OBJECTS; i++) if (KID[i].pid) { hs[n] = KID[i].h; idx[n++] = i; }
+    ReleaseSRWLockShared(&KID_LK);
+    if (!n) { errno = ECHILD; return -1; }
+    DWORD r = WaitForMultipleObjects((DWORD) n, hs, FALSE, ms);
+    if (r == WAIT_TIMEOUT) return 0;
+    if (r >= WAIT_OBJECT_0 + (DWORD) n) return fail_last();
+    k = idx[r - WAIT_OBJECT_0];
+  } else {
+    AcquireSRWLockShared(&KID_LK);
+    k = kid_find(pid);
+    ReleaseSRWLockShared(&KID_LK);
+    if (k < 0) { errno = ECHILD; return -1; }
+    DWORD r = WaitForSingleObject(KID[k].h, ms);
+    if (r == WAIT_TIMEOUT) return 0;
+    if (r != WAIT_OBJECT_0) return fail_last();
+  }
+  DWORD code = 0;
+  GetExitCodeProcess(KID[k].h, &code);
+  if (status) *status = status_of(code, KID[k].sig);
+  AcquireSRWLockExclusive(&KID_LK);
+  pid_t got = KID[k].pid;
+  CloseHandle(KID[k].h);
+  KID[k].pid = 0;
+  KID[k].h = 0;
+  ReleaseSRWLockExclusive(&KID_LK);
+  return got;
+}
+int vs_kill(pid_t pid, int sig) {
+  int k;
+  HANDLE h = 0;
+  if (pid < 0) pid = -pid;   /* a process group: its leader (a job object per group is the follow-up, inventory #1) */
+  AcquireSRWLockShared(&KID_LK);
+  k = kid_find(pid);
+  if (k >= 0) h = KID[k].h;
+  ReleaseSRWLockShared(&KID_LK);
+  if (sig == 0) {
+    DWORD code = 0;
+    int ok;
+    if (h) return GetExitCodeProcess(h, &code) && code == STILL_ACTIVE ? 0 : (errno = ESRCH, -1);
+    h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, (DWORD) pid);
+    if (!h) { errno = GetLastError() == ERROR_ACCESS_DENIED ? EPERM : ESRCH; return -1; }
+    ok = GetExitCodeProcess(h, &code) && code == STILL_ACTIVE;
+    CloseHandle(h);
+    if (!ok) { errno = ESRCH; return -1; }
+    return 0;
+  }
+  if (k >= 0) KID[k].sig = sig;
+  if (!h) {
+    h = OpenProcess(PROCESS_TERMINATE, FALSE, (DWORD) pid);
+    if (!h) { errno = ESRCH; return -1; }
+    BOOL ok = TerminateProcess(h, 128 + (UINT) sig);
+    CloseHandle(h);
+    return ok ? 0 : fail_last();
+  }
+  return TerminateProcess(h, 128 + (UINT) sig) || GetLastError() == ERROR_ACCESS_DENIED ? 0 : fail_last();
+}
+/* execv: Windows replaces no process image. The child gets this console and these handles; this process waits for it,
+ * Ctrl-C going to the child (which shares the console) and not ending this one first, then exits with its code. */
+static int exec_wait(const char *exe, char *const argv[]) {
+  pid_t pid;
+  int st = 0, e;
+  fflush(0);
+  e = spawn_exe(&pid, exe, 0, 0, argv, 0);
+  if (e) { errno = e; return -1; }
+  SetConsoleCtrlHandler(0, TRUE);
+  if (vs_waitpid(pid, &st, 0) < 0) _exit(127);
+  _exit(WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st));
+}
+int vs_execv(const char *path, char *const argv[]) {
+  char exe[PATH_MAX];
+  if (!exe_of(path, exe, sizeof exe)) { errno = ENOENT; return -1; }
+  return exec_wait(exe, argv);
+}
+int vs_execvp(const char *file, char *const argv[]) {
+  char exe[PATH_MAX];
+  if (!search_path(file, exe, sizeof exe)) { errno = ENOENT; return -1; }
+  return exec_wait(exe, argv);
+}
+
+/* ---- signals: faults through a vectored exception handler, Ctrl-C / close through the console's ctrl handler ---- */
+static struct sigaction SA[NSIG];
+static PVOID VEH;
+static LONG CALLBACK on_exception(PEXCEPTION_POINTERS x) {
+  DWORD c = x->ExceptionRecord->ExceptionCode;
+  int sig;
+  siginfo_t si;
+  if (c == EXCEPTION_ACCESS_VIOLATION || c == EXCEPTION_IN_PAGE_ERROR || c == EXCEPTION_STACK_OVERFLOW
+      || c == EXCEPTION_GUARD_PAGE) sig = SIGSEGV;
+  else if (c == EXCEPTION_ILLEGAL_INSTRUCTION || c == EXCEPTION_PRIV_INSTRUCTION) sig = SIGILL;
+  else if (c == EXCEPTION_INT_DIVIDE_BY_ZERO || c == EXCEPTION_INT_OVERFLOW) sig = SIGFPE;
+  else return EXCEPTION_CONTINUE_SEARCH;
+  struct sigaction *a = &SA[sig];
+  if (!(a->sa_flags & SA_SIGINFO) ? (!a->sa_handler || a->sa_handler == SIG_DFL || a->sa_handler == SIG_IGN) : !a->sa_sigaction)
+    return EXCEPTION_CONTINUE_SEARCH;
+  memset(&si, 0, sizeof si);
+  si.si_signo = sig;
+  si.si_addr = c == EXCEPTION_STACK_OVERFLOW ? (void *) x->ContextRecord->Rsp
+             : x->ExceptionRecord->NumberParameters >= 2 ? (void *) x->ExceptionRecord->ExceptionInformation[1]
+             : x->ExceptionRecord->ExceptionAddress;
+  /* the engine's handlers report and _exit (vs-load on_segv): they run here, on the faulting thread */
+  if (a->sa_flags & SA_SIGINFO) a->sa_sigaction(sig, &si, x->ContextRecord);
+  else a->sa_handler(sig);
+  return EXCEPTION_CONTINUE_EXECUTION;
+}
+static BOOL WINAPI on_ctrl(DWORD t) {
+  int sig = (t == CTRL_C_EVENT || t == CTRL_BREAK_EVENT) ? SIGINT : SIGTERM;
+  if (sig == SIGTERM && SA[SIGHUP].sa_handler && SA[SIGHUP].sa_handler != SIG_DFL && t == CTRL_CLOSE_EVENT) sig = SIGHUP;
+  struct sigaction *a = &SA[sig];
+  if (a->sa_handler == SIG_IGN) return TRUE;
+  if (a->sa_flags & SA_SIGINFO ? !!a->sa_sigaction : (a->sa_handler && a->sa_handler != SIG_DFL)) {
+    if (a->sa_flags & SA_SIGINFO) { siginfo_t si = {0, sig, 0}; a->sa_sigaction(sig, &si, 0); }
+    else a->sa_handler(sig);
+    return TRUE;
+  }
+  return FALSE;
+}
+int vs_sigaction(int sig, const struct sigaction *sa, struct sigaction *old) {
+  static int ctrl_on;
+  if (sig <= 0 || sig >= NSIG) { errno = EINVAL; return -1; }
+  if (old) *old = SA[sig];
+  if (!sa) return 0;
+  SA[sig] = *sa;
+  if ((sig == SIGSEGV || sig == SIGBUS || sig == SIGILL || sig == SIGFPE) && !VEH) VEH = AddVectoredExceptionHandler(1, on_exception);
+  if (sig == SIGBUS) SA[SIGSEGV] = SA[SIGSEGV].sa_sigaction || SA[SIGSEGV].sa_handler ? SA[SIGSEGV] : *sa;
+  if ((sig == SIGINT || sig == SIGTERM || sig == SIGHUP) && !ctrl_on) { SetConsoleCtrlHandler(on_ctrl, TRUE); ctrl_on = 1; }
+  return 0;
+}
+void (*vs_signal(int s, void (*h)(int)))(int) {
+  struct sigaction sa, old;
+  memset(&sa, 0, sizeof sa);
+  sa.sa_handler = h;
+  if (vs_sigaction(s, &sa, &old) != 0) return SIG_ERR;
+  return old.sa_handler ? old.sa_handler : SIG_DFL;
+}
+const char *vs_strsignal(int s) {
+  switch (s) {
+    case SIGHUP: return "Hangup"; case SIGINT: return "Interrupt"; case SIGQUIT: return "Quit";
+    case SIGILL: return "Illegal instruction"; case SIGABRT: return "Aborted"; case SIGFPE: return "Floating point exception";
+    case SIGKILL: return "Killed"; case SIGSEGV: return "Segmentation fault"; case SIGPIPE: return "Broken pipe";
+    case SIGTERM: return "Terminated"; default: return "Unknown signal";
+  }
+}
+
+/* ---- dlopen: LoadLibrary; a module DLL's vs_* (vsmod.h) bound from this executable's exports ---- */
+static __thread char DLERR[512];
+static __thread int DLERR_SET;
+static void dl_fail(const char *what) {
+  char m[400] = "";
+  DWORD e = GetLastError();
+  FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, 0, e, 0, m, sizeof m, 0);
+  m[strcspn(m, "\r\n")] = 0;
+  snprintf(DLERR, sizeof DLERR, "%s: %s (error %lu)", what, m, (unsigned long) e);
+  DLERR_SET = 1;
+}
+static void *host_symbol(const char *name) { return (void *) GetProcAddress(GetModuleHandleA(0), name); }
+typedef int (*vsmod_win32_bind_fn)(void *(*lookup)(const char *));
+void *dlopen(const char *path, int flags) {
+  char b[PATH_MAX];
+  HMODULE h;
+  (void) flags;
+  if (!path) return GetModuleHandleA(0);
+  snprintf(b, sizeof b, "%s", path);
+  for (char *p = b; *p; p++) if (*p == '/') *p = '\\';
+  h = is_abs(path) || strchr(path, '/') || strchr(path, '\\') ? LoadLibraryExA(b, 0, LOAD_WITH_ALTERED_SEARCH_PATH) : LoadLibraryA(b);
+  if (!h) { dl_fail(path); return 0; }
+  vsmod_win32_bind_fn bind_fn = (vsmod_win32_bind_fn) (void *) GetProcAddress(h, "vsmod_win32_bind");
+  if (bind_fn && bind_fn(host_symbol) != 0) {
+    snprintf(DLERR, sizeof DLERR, "%s: this executable does not export the loader's vs_* (link it -Wl,--export-all-symbols)", path);
+    DLERR_SET = 1;
+    FreeLibrary(h);
+    return 0;
+  }
+  return h;
+}
+void *dlsym(void *h, const char *name) {
+  void *p = (void *) GetProcAddress(h ? (HMODULE) h : GetModuleHandleA(0), name);
+  if (!p) dl_fail(name);
+  return p;
+}
+int dlclose(void *h) { return FreeLibrary((HMODULE) h) ? 0 : -1; }
+char *dlerror(void) {
+  if (!DLERR_SET) return 0;
+  DLERR_SET = 0;
+  return DLERR;
+}
+int dladdr(const void *addr, Dl_info *info) {
+  HMODULE m;
+  static __thread char name[PATH_MAX];
+  if (!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, addr, &m)) return 0;
+  GetModuleFileNameA(m, name, sizeof name);
+  info->dli_fname = name;
+  info->dli_fbase = (void *) m;
+  info->dli_sname = 0;
+  info->dli_saddr = 0;
+  return 1;
+}
+
+/* ---- mmap ---- */
+static DWORD page_prot(int prot) {
+  if (prot & PROT_EXEC) return (prot & PROT_WRITE) ? PAGE_EXECUTE_READWRITE : PAGE_EXECUTE_READ;
+  if (prot & PROT_WRITE) return PAGE_READWRITE;
+  if (prot & PROT_READ) return PAGE_READONLY;
+  return PAGE_NOACCESS;
+}
+void *mmap(void *addr, size_t len, int prot, int flags, int fd, int64_t off) {
+  if (flags & MAP_ANONYMOUS) {
+    void *p;
+    if (flags & MAP_FIXED) {   /* inside a reservation of ours: commit (and zero) it */
+      if (prot == PROT_NONE) { VirtualFree(addr, len, MEM_DECOMMIT); return addr; }
+      VirtualFree(addr, len, MEM_DECOMMIT);
+      p = VirtualAlloc(addr, len, MEM_COMMIT, page_prot(prot));
+    } else if (prot == PROT_NONE) p = VirtualAlloc(addr, len, MEM_RESERVE, PAGE_NOACCESS);
+    else p = VirtualAlloc(addr, len, MEM_RESERVE | MEM_COMMIT, page_prot(prot));
+    if (!p) { fail_last(); return MAP_FAILED; }
+    return p;
+  }
+  if (flags & MAP_FIXED) { errno = ENOSYS; return MAP_FAILED; }   /* a file mapped over a reservation: inventory #6 */
+  HANDLE fh = (HANDLE) _get_osfhandle(fd);
+  if (fh == INVALID_HANDLE_VALUE) { errno = EBADF; return MAP_FAILED; }
+  int priv = (flags & MAP_PRIVATE) != 0, wr = (prot & PROT_WRITE) != 0;
+  HANDLE mh = CreateFileMappingA(fh, 0, wr ? (priv ? PAGE_WRITECOPY : PAGE_READWRITE) : PAGE_READONLY, 0, 0, 0);
+  if (!mh) { fail_last(); return MAP_FAILED; }
+  void *p = MapViewOfFile(mh, wr ? (priv ? FILE_MAP_COPY : FILE_MAP_WRITE) : FILE_MAP_READ, (DWORD) ((uint64_t) off >> 32),
+                          (DWORD) off, len);
+  CloseHandle(mh);
+  if (!p) { fail_last(); return MAP_FAILED; }
+  return p;
+}
+int munmap(void *addr, size_t len) {
+  MEMORY_BASIC_INFORMATION mi;
+  if (!VirtualQuery(addr, &mi, sizeof mi)) return fail_last();
+  if (mi.Type == MEM_MAPPED) return UnmapViewOfFile(mi.AllocationBase) ? 0 : fail_last();
+  if (mi.AllocationBase == addr) return VirtualFree(addr, 0, MEM_RELEASE) ? 0 : fail_last();
+  return VirtualFree(addr, len, MEM_DECOMMIT) ? 0 : fail_last();
+}
+int mprotect(void *addr, size_t len, int prot) {
+  DWORD old;
+  if (!len) return 0;
+  if (prot == PROT_NONE) return VirtualProtect(addr, len, PAGE_NOACCESS, &old) ? 0 : fail_last();
+  /* the loader's memory.grow: commit reserved pages (idempotent on committed ones) with the protection */
+  if (!VirtualAlloc(addr, len, MEM_COMMIT, page_prot(prot))) return fail_last();
+  return 0;
+}
+
+/* ---- poll: pipes by PeekNamedPipe, files always ready, the console by its input handle ---- */
+int vs_poll(struct pollfd *fds, nfds_t n, int timeout_ms) {
+  ULONGLONG end = timeout_ms < 0 ? 0 : GetTickCount64() + (ULONGLONG) timeout_ms;
+  for (;;) {
+    int ready = 0;
+    for (nfds_t k = 0; k < n; k++) {
+      fds[k].revents = 0;
+      if ((int) fds[k].fd < 0) continue;
+      HANDLE h = (HANDLE) _get_osfhandle((int) fds[k].fd);
+      if (h == INVALID_HANDLE_VALUE) { fds[k].revents = POLLNVAL; ready++; continue; }
+      DWORD t = GetFileType(h);
+      if (t == FILE_TYPE_PIPE) {
+        DWORD avail = 0;
+        if (!PeekNamedPipe(h, 0, 0, 0, &avail, 0)) {
+          DWORD e = GetLastError();
+          if (e == ERROR_BROKEN_PIPE) fds[k].revents |= POLLHUP;
+          else if (fds[k].events & POLLOUT) fds[k].revents |= POLLOUT;   /* a write end */
+          else fds[k].revents |= POLLERR;
+        } else {
+          if ((fds[k].events & POLLIN) && avail) fds[k].revents |= POLLIN;
+          if (fds[k].events & POLLOUT) fds[k].revents |= POLLOUT;
+        }
+      } else if (t == FILE_TYPE_CHAR) {
+        if ((fds[k].events & POLLIN) && WaitForSingleObject(h, 0) == WAIT_OBJECT_0) fds[k].revents |= POLLIN;
+        if (fds[k].events & POLLOUT) fds[k].revents |= POLLOUT;
+      } else fds[k].revents = fds[k].events & (POLLIN | POLLOUT);
+      if (fds[k].revents) ready++;
+    }
+    if (ready || timeout_ms == 0) return ready;
+    if (timeout_ms > 0 && GetTickCount64() >= end) return 0;
+    Sleep(1);
+  }
+}
+int vs_pselect(int n, fd_set *r, fd_set *w, fd_set *e, const struct timespec *ts, const sigset_t *mask) {
+  (void) n; (void) r; (void) w; (void) e; (void) mask;
+  Sleep(ts ? (DWORD) (ts->tv_sec * 1000 + ts->tv_nsec / 1000000) : 50);
+  errno = EINTR;
+  return -1;   /* the terminal pump is off on Windows (inventory #21) */
+}
+int vs_nosock(void) { errno = ENOSYS; return -1; }
+int vs_ioctl(int fd, unsigned long req, ...) { (void) fd; (void) req; errno = ENOTTY; return -1; }
+
+/* ---- the rest ---- */
+char *vs_strndup(const char *s, size_t n) {
+  size_t L = strnlen(s, n);
+  char *d = malloc(L + 1);
+  if (!d) return 0;
+  memcpy(d, s, L);
+  d[L] = 0;
+  return d;
+}
+void *vs_memmem(const void *h, size_t hn, const void *nd, size_t nn) {
+  const unsigned char *a = h;
+  if (!nn) return (void *) h;
+  for (size_t k = 0; k + nn <= hn; k++) if (a[k] == *(const unsigned char *) nd && !memcmp(a + k, nd, nn)) return (void *) (a + k);
+  return 0;
+}
+ssize_t vs_getentropy(void *buf, size_t n) {
+  return BCryptGenRandom(0, buf, (ULONG) n, BCRYPT_USE_SYSTEM_PREFERRED_RNG) == 0 ? (ssize_t) n : -1;
+}
+ssize_t vs_getrandom(void *buf, size_t n) { return vs_getentropy(buf, n); }
+int backtrace(void **bt, int n) { return (int) CaptureStackBackTrace(0, (DWORD) n, bt, 0); }
+
+/* ---- sqlite3, from sqlite3.dll at first use (the sql bridge; vs-bridge-sql.h) ---- */
+#include "sqlite3.h"
+static HMODULE SQ;
+static void *sq(const char *n) {
+  if (!SQ) SQ = LoadLibraryA("sqlite3.dll");
+  return SQ ? (void *) GetProcAddress(SQ, n) : 0;
+}
+#define SQF(ret, name, params, args, dflt) \
+  ret name params { static ret (*f) params; if (!f) f = (ret (*) params) sq(#name); return f ? f args : dflt; }
+SQF(int, sqlite3_open, (const char *p, sqlite3 **db), (p, db), (*db = 0, SQLITE_CANTOPEN))
+SQF(int, sqlite3_close, (sqlite3 *d), (d), 0)
+SQF(const char *, sqlite3_errmsg, (sqlite3 *d), (d), "sqlite3.dll is not on this host's PATH")
+SQF(int, sqlite3_prepare_v2, (sqlite3 *d, const char *s, int n, sqlite3_stmt **st, const char **t), (d, s, n, st, t), SQLITE_CANTOPEN)
+SQF(int, sqlite3_step, (sqlite3_stmt *s), (s), SQLITE_DONE)
+SQF(int, sqlite3_finalize, (sqlite3_stmt *s), (s), 0)
+SQF(int, sqlite3_bind_double, (sqlite3_stmt *s, int i, double v), (s, i, v), 0)
+SQF(int, sqlite3_bind_int, (sqlite3_stmt *s, int i, int v), (s, i, v), 0)
+SQF(int, sqlite3_bind_int64, (sqlite3_stmt *s, int i, sqlite3_int64 v), (s, i, v), 0)
+SQF(int, sqlite3_bind_null, (sqlite3_stmt *s, int i), (s, i), 0)
+SQF(int, sqlite3_bind_text, (sqlite3_stmt *s, int i, const char *t, int n, void (*d)(void *)), (s, i, t, n, d), 0)
+SQF(int, sqlite3_column_count, (sqlite3_stmt *s), (s), 0)
+SQF(int, sqlite3_column_type, (sqlite3_stmt *s, int i), (s, i), SQLITE_NULL)
+SQF(const char *, sqlite3_column_name, (sqlite3_stmt *s, int i), (s, i), "")
+SQF(const void *, sqlite3_column_blob, (sqlite3_stmt *s, int i), (s, i), 0)
+SQF(int, sqlite3_column_bytes, (sqlite3_stmt *s, int i), (s, i), 0)
+SQF(double, sqlite3_column_double, (sqlite3_stmt *s, int i), (s, i), 0)
+SQF(sqlite3_int64, sqlite3_column_int64, (sqlite3_stmt *s, int i), (s, i), 0)
+SQF(const unsigned char *, sqlite3_column_text, (sqlite3_stmt *s, int i), (s, i), 0)
