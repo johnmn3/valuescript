@@ -90,7 +90,8 @@
 #endif
 #define HOST VS_OS "-" VS_ARCH
 #ifndef VS_AOT_DIR
-  #define VS_AOT_DIR "."
+  #define VS_AOT_DIR ""   /* none compiled in (a Bazel-built engine, //engine:vs-aot): the sources are this executable's
+                               * directory's parent, <aot>/out/vs-aot -> <aot> (aot_dir) */
 #endif
 #define SPLIT "8"
 #define JAR_NAME "wasm-1.2.0.jar"
@@ -182,9 +183,15 @@ static void cache_dir(char *out, size_t n) {
   if (v && *v) { snprintf(out, n, "%s/.cache/vs/aot", v); return; }
   die(71, "cache", "no VS_AOT_CACHE, XDG_CACHE_HOME or HOME");
 }
+/* the sources: $VS_AOT_DIR, else the directory compiled in (aot/build.c), else — no directory compiled in, so the
+ * outputs carry no checkout path and are cached by content (the Bazel engine targets, bazel/rules_vs/engine) — this
+ * executable's directory's parent (SELF_AOT, set by main), else "." (a test that includes this file) */
+static char SELF_AOT[4096];
 static const char *aot_dir(void) {
   const char *v = getenv("VS_AOT_DIR");
-  return v && *v ? v : VS_AOT_DIR;
+  if (v && *v) return v;
+  if (*VS_AOT_DIR) return VS_AOT_DIR;
+  return *SELF_AOT ? SELF_AOT : ".";
 }
 
 /* ---- THE DIGEST KEPT: a file's sha256 kept across launches by its stat signature ----
@@ -1078,6 +1085,7 @@ int main(int argc, char **argv) {
   char selfdir[4096], loader[4200], obj[4600], tid[65];
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
+  { char *sl; snprintf(SELF_AOT, sizeof SELF_AOT, "%s", selfdir); if ((sl = strrchr(SELF_AOT, '/')) != 0) *sl = 0; else SELF_AOT[0] = 0; }
   /* THE INSTALLED APP (Release R5, docs/release/INSTALLERS.md). Provenance: John, 2026-11-30 12:48 PM ET — "That small
    * native launcher already exists. It's the 'universal C launcher' that has been built for this purpose." This
    * executable, copied into an installer as <I>/bin/<app> (any name but vs-aot), runs <I>/app/<app>.wasm with the
