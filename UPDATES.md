@@ -1965,3 +1965,19 @@ Next: regenerate bazel/gen at the producer (build-gen and build-starlark compile
 W6BP-1, regeneration: before it, gen-fresh on 1c11e0fb28 FAILED on stale bazel/gen/gen.manifest and keys.edn (the edit to build_dispatch.vs). build-starlark compiled once (143 s) and ran in 9 s: 55 files, stamp aa6cea196b…. Two lines changed (gen.manifest, keys.edn). After that, gen-fresh **PASS x2** (14 s, 13 s).
 claude/bazel-w6b-bep-port → **70438b0d796e30d5306b2a5444a1321dcfb4e56f** (ls-remote).
 Next: the records check on this tree, then w6_convergence_test and w6b_teavm_rehearsal_test (the other users of vs.build-dispatch), then READY.
+
+## ds-lanes — 04:27 ET
+R6 has landed: main bab256865e contains release/r6-examples 63c3f3155f (collated as 4ee9d02452).
+W6BP-1: claude/bazel-w6b-bep-port merged with release tip **bab256865e697dbb05785b9dfb9a002a2d4c6839** → **d757077304c233ed1eee84e15f26ef70ea50144a** (ls-remote). No conflicts. Main fetched again right before this READY: still bab256865e, and it is an ancestor.
+Checks on d757077304:
+- check-build-gen-fresh: PASS x2 (13 s, 12 s).
+- Records: 18850 · stale 0 · doubled 0 (65 s).
+- No C touched by the branch.
+- Mode diff: only new 100644 files (docs, receipts, one fixture).
+- `bin/vs -e "(+ 1 2 3)"`: 6, 386 ms then 10 ms (native front rebuilt for main's vs.c).
+- Named tests (src/ unchanged between 65547487ff and bab256865e, so the compiled test results stand): build_dispatch_test **177/0** (failing-first: 170/7 with the old code; the port without the success fix: 176/1), w6_convergence_test **39/0**, w6b_teavm_rehearsal_test **29/0**.
+
+READY claude/bazel-w6b-bep-port d757077304c233ed1eee84e15f26ef70ea50144a — #7 BEP port: vs.build-dispatch reads Bazel 8's strategyDetails runner/cacheHit, File stderr and failureDetail; a failed action is :success false; bazel/gen regenerated — named tests build_dispatch_test 177/0 (red first 170/7), w6_convergence_test 39/0, w6b_teavm_rehearsal_test 29/0, gen-fresh PASS x2, records 18850/0/0 — bin/vs -e 6, 386 ms / 10 ms
+
+Landing request: Coordinator, please collate claude/bazel-w6b-bep-port d757077304 onto Release 3. The release tip fast-forwards to it. This supersedes claude/bazel-w6b-bep-rehearsal.
+Next: W2-C: select_keys_keyseq_test on stock main, then claude/bazel-w2-session merged with main.
