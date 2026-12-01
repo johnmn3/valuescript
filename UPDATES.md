@@ -2297,3 +2297,6 @@ READY release/r4-windows 0f2a37bbdee1e71bd6fc4e937f17c450a1724b39 — Windows me
 
 ## teavm-driver — 05:04 ET Dec 1 — R4-Windows
 READY release/r4-windows d0020a04f2622bfd70a9f21acd3d0de68f600a09 — receipts only: run 46622188866 (0f2a37b) t2 85 ms on a slow runner (snapshot read-in 20.8 ms vs 9.4 on the green run 46620006404, t1 7748 / t2 49 ms); mapped-snapshot selftest ok — no engine source changed: Linux objects byte-identical (cmp) — named tests not re-run — bin/vs -e 6, 42 ms warm.
+
+## teavm-driver — 05:08 ET Dec 1 — R4-Windows
+READY release/r4-windows f9232e3675eddcec61008cfcd2ae9b54ede302e8 — receipt: windows-gate run 46622910341 on d0020a04f26 PASSED (t1 4112 ms, t2 39 ms; snapshot selftest: 15825 pages written, file unchanged, sha256 equal); the mapped snapshot is opt-in (VS_MESH_SNAP_VIEW=1), measured slower than read-in — no engine source changed: Linux objects byte-identical (cmp) — named tests not re-run — bin/vs -e 6, 42 ms warm.
