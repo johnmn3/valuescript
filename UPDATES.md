@@ -2294,3 +2294,6 @@ READY release/r4-windows 7e8325e6c0bc6f8132c5348643a5d04e0ad3dbfa — Windows me
 
 ## teavm-driver — 05:00 ET Dec 1 — R4-Windows
 READY release/r4-windows 0f2a37bbdee1e71bd6fc4e937f17c450a1724b39 — Windows mesh: the mapped snapshot made opt-in (VS_MESH_SNAP_VIEW=1) after run 46621250409 measured it slower (map 16.5 ms vs 9.4 read-in, main +11 ms of view page faults; selftest passed: 15825 pages written, file unchanged, sha256 equal); read-in is the default again; the gate selftest runs with the view on; run 46620006404 (48d9c6a) PASSED, t1 7748 ms, t2 49 ms — Linux objects byte-identical (cmp), mode changes 0, mingw: no new warnings — named tests not re-run (objects identical) — bin/vs -e 6 (see receipt), warm 3x ms.
+
+## teavm-driver — 05:04 ET Dec 1 — R4-Windows
+READY release/r4-windows d0020a04f2622bfd70a9f21acd3d0de68f600a09 — receipts only: run 46622188866 (0f2a37b) t2 85 ms on a slow runner (snapshot read-in 20.8 ms vs 9.4 on the green run 46620006404, t1 7748 / t2 49 ms); mapped-snapshot selftest ok — no engine source changed: Linux objects byte-identical (cmp) — named tests not re-run — bin/vs -e 6, 42 ms warm.
