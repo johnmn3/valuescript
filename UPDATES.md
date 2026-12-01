@@ -2600,3 +2600,13 @@ Evidence: `doc/view-kind-STATUS.md` on the branch ("What was run" table, per hos
 Next: (1) quiet-box timing owed on the release — eve.db.ds `ds_matrix.sh jvm runtime`, three processes a side — after the breadth lanes (bb at group 6 of its list, glj at group 2; same results on both trees so far) end; (2) refresh the staged patches on valuescript `perfc/view-spike` to the squashed series; (3) back to VS: relaunch the `perfc/view-door` build (killed at 2:49 PM ET by the 30-minute background limit, my launch error), then `perfc/stepless-reduce`.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 3:24 PM ET
+
+Lane: eve release branch closed out; VS `perfc/view-door` build running.
+Gate: eve `release/eve-view-type` now aaeb9f0 (one docs commit over 61cc9e0). VS: the view-door pair is building (third start 3:21 PM ET, tree fa44ad1299b, 2-hour background limit, box otherwise idle).
+Moved: the timing owed on the eve branch is measured — eve.db.ds's read workload (`scripts/ds_matrix.sh jvm runtime`), three fresh processes a tree, interleaved, box quiet: median ms main -> release: build 1,999 -> 1,845; create 85 -> 87; tx-single-100 253 -> 245; pull-1000 168 -> 163; find-1000 187 -> 172; query-7 151 -> 146; seq 56 -> 61. Every row's two ranges overlap; the 218 -> 622 ms pair seen once on a loaded box before the kind tests became one instanceof is not there. The breadth lanes (each host's whole runner list on both trees) were stopped: babashka's first 35 namespaces and Glojure's first 10 ran, the same on both trees wherever both ran; the rest is named in the status note as the fleet pass's (John: another agent tests the whole fleet). Staged copy on valuescript `perfc/view-spike` (c203f011f4e + README note) is the pushed series.
+Evidence: eve `doc/view-kind-STATUS.md` at aaeb9f0 (downstream paragraph, run table, "Left for the fleet pass"); scratchpad `ev/rel/dst/` (six logs, table.txt).
+Next: when the pair links, the proof script (the unit's test, the rows three processes a side against pair d48f0cab, the regression set), commit records + receipts, READY for `perfc/view-door`; then the `perfc/stepless-reduce` build and its proof; then B2 step 1's baselines (binary-native §7.3: `records.vs check` against `records.py check`, vanilla 1BRC bytes a row and fold ms).
+Blocked: nothing.
+QUESTION: none.
