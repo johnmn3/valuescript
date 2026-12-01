@@ -1,6 +1,7 @@
 (ns vs.host.endive-jit
   "The JVM runner (Bazel build-out IMPL-PLAN §3.7 'Runners', §5 W7-B): runs one leg of a vs_wasm_jar on endive
-   (run.endive, the Chicory successor; consumed from Maven Central at 1.2.0, never patched) through endive's JIT
+   (run.endive, the Chicory successor; runtime, wasm and wasi 1.2.0 from Maven Central, run.endive/compiler our build of
+   1.2.0 in endive-patch/, its version in the key: see runtime) through endive's JIT
    (run.endive.compiler.MachineFactoryCompiler), with the JIT's output cached in the build-cas tier-2 layout.
 
      clojure -M:endive-jit <jar> --cache <dir> [--leg <sister>] [--policy cap,cap,…] [--platform <p>] [--input <s>]
@@ -41,7 +42,27 @@
 
 (set! *warn-on-reflection* true)
 
-(def runtime {:id "endive" :version "1.2.0"})
+(defn compiler-version
+  "the version of the run.endive/compiler jar this JVM loaded: our build's manifest Implementation-Version (stamped
+   from endive-patch/VERSION by vs.host.endive-patch), else Maven's pom.properties version (a stock jar). Read from
+   the jar itself, so the key names the compiler that made the bytes — never a typed-in copy."
+  ^String []
+  (let [src (.getCodeSource (.getProtectionDomain MachineFactoryCompiler))
+        f (some-> src .getLocation .toURI File.)]
+    (when-not (and f (.isFile f)) (throw (ex-info "run.endive/compiler is not loaded from a jar" {:location (some-> src .getLocation str)})))
+    (with-open [z (ZipFile. f)]
+      (let [entry (fn [nm] (when-let [e (.getEntry z nm)] (with-open [in (.getInputStream z e)] (String. (.readAllBytes in) StandardCharsets/UTF_8))))
+            attr (fn [text k] (some (fn [l] (when (str/starts-with? l (str k ": ")) (str/trim (subs l (+ 2 (count k))))))
+                                    (some-> text str/split-lines)))]
+        (or (attr (entry "META-INF/MANIFEST.MF") "Implementation-Version")
+            (some (fn [l] (when (str/starts-with? l "version=") (str/trim (subs l 8))))
+                  (some-> (entry "META-INF/maven/run.endive/compiler/pom.properties") str/split-lines))
+            (throw (ex-info (str f " names no version (no Implementation-Version, no pom.properties)") {:jar (str f)})))))))
+
+(def runtime
+  "the runtime the §3.7 key names: endive at the loaded compiler's version (our build: 1.2.0-vs-fncache.N; its
+   function cache and parallel emission change the class layout, so its bytes must not share stock 1.2.0's key)"
+  {:id "endive" :version (compiler-version)})
 
 ;; ── canonical EDN + sha256: vs.toolchain.build-keys/canonical-edn, ported for the subset the keys use ──────────
 
@@ -168,10 +189,13 @@
 ;; endive packs the compiled machine as a jar (JarOutputStream) whose class bytes are stable, but two compiles of
 ;; the same module differ in (1) the `#<date>` comment java.util.Properties.store writes into
 ;; wasm-module.properties and (2) every entry's DOS mtime. normalize-artifact drops the comment lines (comments are
-;; ignored by Properties.load) and rewrites the container with entries in endive's order, STORED (no compressor
+;; ignored by Properties.load) and rewrites the container in a canonical entry order — wasm-module.properties first
+;; (where endive writes it), then the classes sorted by name: (3) our build emits classes in parallel and a function
+;; cache hit hands them back in another order than a fresh compile (same class bytes, e.g. FuncGroup_0 before
+;; Shaded), so endive's order is not a function of the module — STORED (no compressor
 ;; version in the bytes), mtime fixed at 1980-02-01T00:00 DOS (a month inside the DOS range, so no zone puts it before 1980 and the JDK
 ;; writes no UT extra field — 1980-01-01 did, zone-dependently), no extra fields, no zip
-;; comment. endive is not patched: it reads the normalized bytes back through Cache.get on a hit.
+;; comment. endive reads the normalized bytes back through Cache.get on a hit.
 
 (def ^:private fixed-mtime (java.time.LocalDateTime/of 1980 2 1 0 0 0))
 
@@ -188,7 +212,7 @@
                     (if-let [e (.getNextEntry in)]
                       (let [nm (.getName e) body (.readAllBytes in)]
                         (recur (conj acc [nm (if (= nm "wasm-module.properties") (strip-properties-comments body) body)])))
-                      acc)))
+                      (sort-by (fn [[nm _]] [(if (= nm "wasm-module.properties") 0 1) nm]) acc))))
         bo (java.io.ByteArrayOutputStream.)]
     (with-open [zo (java.util.zip.ZipOutputStream. bo)]
       (doseq [[^String nm ^bytes body] entries]

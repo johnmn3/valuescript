@@ -413,7 +413,7 @@
         "//src/vs/toolchain:vs.toolchain.build-gen" "642fa8ebf80a307e8a7cb75cf8b864bf01670db8759d4caae842afe41de2ade0"
         "//src/vs/toolchain:vs.toolchain.build-jank" "e2cbbdb2d871ff303d07b0772fbda5543d4d803caf313f7c594a38c0ab928fc4"
         "//src/vs/toolchain:vs.toolchain.build-jar" "d9cb3d4726f029084bff023a78f9f2b5460664be601b16c23a8a0710c245c20f"
-        "//src/vs/toolchain:vs.toolchain.build-jit" "9965b05163087050c12f0b82dff478ad2aa74cace4ccbc23bf0c0066005b0800"
+        "//src/vs/toolchain:vs.toolchain.build-jit" "80c164bfba4803b880d1aa45a672291bd6fb0a07eab45a20f003efee511068d4"
         "//src/vs/toolchain:vs.toolchain.build-keys" "16e14e3a862573e3b619f2e0d2f78a8f1affa9f071dd37756ddda64f23e22523"
         "//src/vs/toolchain:vs.toolchain.build-model" "5e5c85b5c6cfc736d8788e7e81f9930b72d18e617662086d03e0b0a6f7826ce4"
         "//src/vs/toolchain:vs.toolchain.build-proof" "e34fdd64c6b9b25ea2206a1f7a5e2347b141a43bea11d8bafe5057f4608b8a30"

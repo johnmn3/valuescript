@@ -23,8 +23,10 @@
 (def repo "https://github.com/bytecodealliance/endive.git")
 (def tag "1.2.0")
 (def tag-commit "9e7aee0e645c8e5bef3e5cee329f848e0062af07")
-(def version "1.2.0-vs-fncache.7")
 (def series-dir "endive-patch")
+;; our build's version: endive-patch/VERSION is its one source. The jar's manifest carries it (Implementation-Version),
+;; vs.host.endive-jit reads it back from the jar it loaded, vs.toolchain.build-jit from VERSION; both key on it
+(def version (str/trim (slurp (io/file series-dir "VERSION"))))
 (def default-jar (str series-dir "/compiler-" version ".jar"))
 
 (defn- sh!

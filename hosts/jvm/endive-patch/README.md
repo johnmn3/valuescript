@@ -115,5 +115,8 @@ To change the patch:
 
 1. Commit in the prepared checkout.
 2. Run `git format-patch --zero-commit --no-signature --no-stat -o endive-patch 9e7aee0e`.
-3. Bump the version in `vs.host.endive-patch`, `FUNCTION_CACHE_VERSION` and the jar name.
+3. Bump `endive-patch/VERSION`, `FUNCTION_CACHE_VERSION` and the jar name in deps.edn. VERSION is the version's one
+   source: the jar's manifest (Implementation-Version), `vs.host.endive-jit/runtime` (read back from the loaded jar)
+   and `vs.toolchain.build-jit/endive-runtime` come from it, so the JIT cache key names the build. Then regenerate
+   `test-fixtures/build/jit/endive-gate` with `clojure -M:endive-jit` (two JVMs: run1 a miss, run2 a hit).
 4. Run `build`.
