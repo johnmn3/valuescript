@@ -2167,3 +2167,6 @@ READY release/r4-windows 41757ba9a6cc3994472b80a03ea7919e16592c37 — Windows wa
 
 ## teavm-driver — 03:24 ET Dec 1 — R4-Windows
 READY release/r4-windows ad745b281acc9c43f7a0028c3ece6b13a0810276 — Windows warm -e: vs.c put_file binary (run 46605406111: text-mode "\r\n" in the run-e entry's stats failed stats_hold every launch → git-diff re-certify, 1.2 s a warm run), the mesh memoises the module object's path by module+vs-aot size/mtime (no vs-aot --build spawn a launch); receipt for 46605406111 — merged tip 39b32678951 (clean; no aot/bin/src/toolchain change in it); Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o byte-identical to the tip (cmp), mode changes 0; mingw-w64 vs.exe and vs-embed-native.exe link — named tests not re-run (objects identical) — bin/vs -e 6 in 1100 ms, then 6 in 37 ms.
+
+## teavm-driver — 03:30 ET Dec 1 — R4-Windows
+READY release/r4-windows e155d664a0ca1cdf7ebc5948927968feb3384a37 — Windows -e diagnostics only (VS_TIME names the run-e entry's commit/held/clean; the gate prints the entry, git status and git diff's time); receipt for run 46606645148 (warm 685-925 ms: the mesh 28 ms, eval_fast ~700 ms before it) — on tip 39b32678951; Linux objects byte-identical (cmp), mode changes 0 — named tests not re-run (objects identical) — bin/vs -e 6 in 37 ms warm.
