@@ -1389,9 +1389,8 @@ int main(int argc, char **argv) {
     if (engine_stale(self_aot, outd, why, sizeof why)) {
       fprintf(stderr,
               "vs: the native engine in %s is STALE: %s.\n"
-              "vs: rebuild it:  cc -o %s/build %s/build.c && %s/build\n"
-              "vs: or run on the wasmtime leg meanwhile:  VS_ENGINE=wasmtime %s/bin/vs ...\n",
-              outd, why, outd, self_aot, outd, root);
+              "vs: %s/bin/vs rebuilds it with clang.wasm (no cc); or VS_ENGINE=wasmtime %s/bin/vs ... meanwhile\n",
+              outd, why, root, root);
       return 78;
     }
   }

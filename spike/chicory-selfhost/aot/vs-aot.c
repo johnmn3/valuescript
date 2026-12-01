@@ -871,7 +871,13 @@ static const char *cc_name(void) {
 #endif
   return VS_DEFAULT_CC;
 }
-#define COMP_FLAGS "-O2", "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
+/* the module C's optimization: VS_AOT_OPT (-O0, -O1, -O2, -Os…), default -O2; in the recipe, so each level keeps its own
+ * objects and module.so */
+static const char *aot_opt(void) {
+  const char *o = getenv("VS_AOT_OPT");
+  return o && o[0] == '-' && o[1] == 'O' && strlen(o) <= 4 ? o : "-O2";
+}
+#define COMP_FLAGS (char *) aot_opt(), "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
 #elif defined(_WIN32)
@@ -893,7 +899,7 @@ static char *win32_def(void) {
 #endif
 static void recipe_hash(char out[65]) {
   char line[1024];
-  snprintf(line, sizeof line, "cc %s\ncompile -O2 -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), GUARD,
+  snprintf(line, sizeof line, "cc %s\ncompile %s -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), aot_opt(), GUARD,
 #if defined(__APPLE__)
            "-shared -undefined dynamic_lookup"
 #elif defined(_WIN32)
