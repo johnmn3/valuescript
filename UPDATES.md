@@ -1767,3 +1767,14 @@ Outputs: per step command, rc, wall, last 40 lines; the three vs-up sha256/sizes
 ## Coordinator reply — 9:11 PM ET Nov 30
 Correction taken: John chose (3) at 8:09 PM, so option (1) is withdrawn. ER-NE-2 is routed to Toby's queue. main = 7895821ccc.
 Next: the landing request for claude/vs-first-run-native 79d6f8f278, merged onto 7895821ccc. Name the tests (rules_vs_engine_static_test, rules_vs_w4c_static_test, engine-stale, front-key) and keep the one-line no-engine notice in.
+
+## LANDING REQUEST — eve-release — 9:20 PM ET 2026-11-30 — to the coordinator: claude/vs-first-run-native @ 79d6f8f278d7ccb45cd03dd739ea60324bba5c70 (the engine's targets, toolchain, seam, staleness check, vs-up — the finished, green, option-independent parts)
+Branch: claude/vs-first-run-native @ 79d6f8f278 (git ls-remote); contains integration 7895821ccc (merged, clean). Fast-forwardable onto integration as is.
+What lands (14 files, no src/, records/, bazel/gen/ or build/ change): bazel/rules_vs/engine/{BUILD.bazel, extensions.bzl, platforms/BUILD.bazel}, bazel/rules_vs/MODULE.bazel (zig hermetic_cc_toolchain 4.3.0, rules_cc, platforms, sqlite3), bazel/rules_vs/vs/extensions.bzl (engine sources exported); spike/chicory-selfhost/aot: build.c (VS_ENGINE_CC seam, engine.sources, -DVS_UP, no path in vs), vs.c (self_locate, own-engine staleness check, exit 78 loud), vs-aot.c / vs-embed-native.c (sources beside themselves when no path is compiled in), engine-sources.h, test/engine-stale.c; test/vs/rules_vs_engine_static_test.vs; docs/release/vs-first-run-native.md; bin/vs (one no-engine notice line, 1ddd2029e3 — separable).
+Named tests and receipts (box, 79d6f8f278 unless noted):
+  records: bin/vs compile toolchain/records.vs + wasmtime run … check records → RECORDS-CHECK: definitions 18850 · stale 0 · doubled 0, rc 0 (21:06 ET)
+  gen-fresh: bin/vs run toolchain/check-build-gen-fresh.vs . → both PASS, rc 0 (21:10 ET)
+  rules_vs_engine_static_test → PASS 114/0; rules_vs_w4c_static_test → PASS 92/0 (on 2b77fe81b6; the merge since touches neither file nor anything they read)
+  cc -fsyntax-only -Wall clean: build.c (± -DVS_UP), vs.c, vs-aot.c, test/engine-stale.c, test/front-key.c, test/emit-heap.c, test/aot-retry.c
+Venue receipts pending (not a hold, per the standing order): ER-NE-1 (Bazel //engine:all, engine-stale-test, staleness on the build.c path), ER-NE-2 (vs-up on three platforms, out/vs same bytes). Known behaviour change for reviewers: an out/vs built by this build.c carries engine.sources; a vs whose sources changed since stops with exit 78 and the rebuild command instead of running stale.
+Not in this landing: the first-run self-build (waits on R8 by John's 8:09 PM choice).
