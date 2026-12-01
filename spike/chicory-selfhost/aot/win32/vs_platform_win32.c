@@ -244,7 +244,9 @@ int vs_fstatat(int dirfd, const char *path, struct vs_stat *st, int flags) {
   char b[PATH_MAX];
   const char *p = at_path(dirfd, path, b, sizeof b);
   (void) flags;
-  return p ? stat_attr(p, st) : -1;
+  /* vs_stat's <name>.exe too: a guest's fs/file? of <aot>/out/vs-aot found no vs-aot.exe — MEASURED 2026-11-30 9:33 PM ET,
+   * windows-latest (Actions run 46560176075): "vs: the native engine is absent: /D:/a/…/aot/out/vs-aot", exit 4 */
+  return p ? vs_stat(p, st) : -1;
 }
 int vs_mkdirat(int dirfd, const char *path, int mode) {
   char b[PATH_MAX];
