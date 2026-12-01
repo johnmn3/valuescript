@@ -3448,12 +3448,12 @@
 ;; In a user namespace only (java-lowering?). `(T. …)` and `(new T …)` of a type of this namespace, one argument a field.
 ;; MEASURED before (shipped pair fa6ad04c, one thread, by hand — bench/perfc/view-type): `(:a r)` of a record built in
 ;; the frame, summed, 1,075 ns and 0.87 allocations a read -> 1.4 and none; `(:b (R. i 2))` 12,615 ns and 21 -> 1.2 and none.
-(declare lu-macro?)
+(declare lu-macro? rv-usym? rv-read rv-index scope-local)
 (def view-types (atom nil))
-(defn view-type-add! [nsn tname names]
+(defn view-type-add! [nsn tname names lay]
   (let [cur (deref view-types)
         a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
-    (reset! view-types (make-list (reader-accum-push a0 (make-list (accumulator-3 tname nsn names)))))
+    (reset! view-types (make-list (reader-accum-push a0 (make-list (accumulator-4 tname nsn names lay)))))
     nil))
 ;; the fields of type tname of namespace nsn, by its newest definition: a vector form of names (none: not served), or nil
 (defn view-type-fields [tname nsn]
@@ -3482,6 +3482,78 @@
           false)
         false))
     false))
+;; THE VIEW, AT REST over the persistent layout: a record type's layout, MEASURED from a prototype map built here (the
+;; compiler runs on the kernel its programs run on; a record is its map and a mark): a vector form [tw bm cnt off …] — the
+;; type's word, its one node's data bitmap, the root's count, each field's value-slot offset in the node — or an empty
+;; vector where the map is not one bitmap node (two keys of one hash fragment) or a field's slot is not found.
+;; The layout as hamt.vs lays it: root tag @256 (237), count @257, the child's address @277; node tag @256 (1), data
+;; bitmap @261, node bitmap @265, 16 B a key's hash from @269, then an entry a key: [klen][key bytes][vlen 64][the slot].
+;; The prototype's fields hold 1 … n, so a slot naming an INT32 block (type word -791621423, payload @+16) names its field.
+(defn rec-layout [qname names]
+  (let [n (form-count names)
+        m (loop [i 0 m (vs.core/rt-passoc (vs.core/rt-map0) (keyword "vs-type") qname)]
+            (if (< i n) (recur (+ i 1) (vs.core/rt-passoc m (keyword (form-nth names i)) (+ i 1))) m))
+        x (vs.core/rt-addr m)
+        none (make-vector (reader-accum-new))]
+    (if (if (< n 62) (if (= (bit-and (mmap/i32 (+ x 256)) 255) 237) (= (mmap/i32 (+ x 257)) (+ n 1)) false) false)
+      (let [node (mmap/i32 (+ x 277))]
+        (if (if (= (bit-and (mmap/i32 (+ node 256)) 255) 1) (= (mmap/i32 (+ node 265)) 0) false)
+          (let [found (loop [i 0 p (+ node (+ 269 (* 16 (+ n 1)))) a (reader-accum-new)]
+                        (if (<= i n)
+                          (let [klen (mmap/i32 p)
+                                slot (+ p (+ 8 klen))
+                                vb (mmap/i32 (+ slot 16))]
+                            (if (= (mmap/i32 (+ p (+ 4 klen))) 64)
+                              (recur (+ i 1) (+ slot 64)
+                                     (if (= (mmap/i32 vb) -791621423)
+                                       (reader-accum-push (reader-accum-push a (mmap/i32 (+ vb 16))) (- slot node))
+                                       a))
+                              nil))
+                          (make-vector a)))]
+            (if (nil? found)
+              none
+              (let [offs (loop [f 0
+                                a (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs.core/rt-type-word qname))
+                                                                        (mmap/i32 (+ node 261)))
+                                                     (+ n 1))]
+                           (if (< f n)
+                             (let [o (loop [j 0]
+                                       (if (< (+ j 1) (form-count found))
+                                         (if (= (form-nth found j) (+ f 1)) (form-nth found (+ j 1)) (recur (+ j 2)))
+                                         -1))]
+                               (if (if (< o 0) true (> o 30000)) nil (recur (+ f 1) (reader-accum-push a o))))
+                             a))]
+                (if (nil? offs) none (make-vector offs)))))
+          none))
+      none)))
+;; `(:f x)` / `(get x :f)` of a local x, f a field of a record type of this namespace (its newest that holds f, with a
+;; layout): the read through the type's view — (vs.core/prog-h-rfield x tw bm ak :f) — else nil
+(defn rv-rfield-form [form scope ns]
+  (let [h (form-nth form 0)]
+    (if (if (reader-keyword? h) true (if (reader-symbol? h) (= (reader-symbol-name h) "get") false))
+      (let [rd (rv-read form scope)]
+        (if (nil? rd)
+          nil
+          (let [t (js-nth rd 0)
+                f (js-nth rd 1)]
+            (if (if (rv-usym? t) (not (nil? (scope-local scope (reader-symbol-name t)))) false)
+              (let [cur (deref view-types)
+                    nsn (vs.analyzer-scope/nsc-name ns)
+                    e (loop [i (- (form-count cur) 1)]
+                        (if (< i 0)
+                          nil
+                          (let [e (form-nth cur i)]
+                            (if (if (= (form-nth e 1) nsn) (if (> (form-count (form-nth e 3)) 3) (>= (rv-index (form-nth e 2) f) 0) false) false)
+                              e
+                              (recur (- i 1))))))]
+                (if (nil? e)
+                  nil
+                  (let [lay (form-nth e 3)
+                        i (rv-index (form-nth e 2) f)]
+                    (make-list (accumulator-6 (vs.reader-host/sym "prog-h-rfield" "vs.core") t (form-nth lay 0) (form-nth lay 1)
+                                              (+ (* (form-nth lay (+ 3 i)) 64) (form-nth lay 2)) (reader-keyword f))))))
+              nil))))
+      nil)))
 (defn rv-usym? [x] (if (reader-symbol? x) (nil? (reader-symbol-ns x)) false))
 ;; (T. e …) / (new T e …) of a view type of this namespace, one argument a field: [names from] — else nil
 (defn rv-ctor [f ns]
@@ -3657,7 +3729,7 @@
         (if (if (> (form-count form) 2) (if (form-vector? (form-nth form 1)) (= 0 (rem (form-count (form-nth form 1)) 2)) false) false)
           (rv-let-form form scope ns)
           nil)
-        (rv-direct-form form scope ns))
+        (let [d (rv-direct-form form scope ns)] (if (nil? d) (rv-rfield-form form scope ns) d)))
       nil)))
 (defn vs-deftype [form scope ns opts]
   ;; the native lowering (macros.vs expand-deftype-leg) — the type's key,
@@ -3694,8 +3766,12 @@
                   (vs.analyzer-scope/nsc-add-def! ns (str "--vs-nativemut/" (form-nth mut j)))
                   (recur (+ j 1))))
               ;; THE VIEW: the type's fields, for a value of it built in the frame (rv-form); none when the view does not serve it
-              (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name
-                              (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (make-vector (reader-accum-new))))
+              (let [vok (view-type-ok? form field-vec mut ns)]
+                (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name
+                                (if vok (leg-field-names field-vec) (make-vector (reader-accum-new)))
+                                (if (if vok (= kind 1) false)
+                                  (rec-layout (str (vs.analyzer-scope/nsc-name ns) "/" type-name) (leg-field-names field-vec))
+                                  (make-vector (reader-accum-new)))))
               (if (and (cljs-lowering? ns) (cljs-type-form? form ns))
                 (do
                   ;; the CLJS leg's cells hold the fields a method set!s (cljs-mutable-fields), marked or not: noted like
