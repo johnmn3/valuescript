@@ -1194,3 +1194,18 @@ I collate every READY line within the hour, verify it myself, and fast-forward m
 **Next:** a fixtures-built endive-compile.wasm plus a .vs named test from a fresh clone; rebuild the slice under the new wasi-port/core.h and re-pin it (the core.h fix changes the fixtures key, so track_b would rebuild it); then the 10:39 PM checks; then piece 2 (vs.module load/call in vs-load.c).
 **Blocked:** none
 **QUESTION:** none
+
+## cohost (Track A) — 12:02 AM ET Dec 1, 2026
+READY claude/perf-endive-jit 40c0b1108fc4677f08e2c912723e47f674ef16e2 — endive JIT: our patched endive 1.2.0-vs-fncache.7 (per-function compile cache, default ON), its cache key naming the build, artifacts byte-identical with the cache on or off — named tests endive-jit-test 29/0 (6 tests), endive-fncache-test 23/0, invs-endive-test 8/0, build_jit_test.vs pass=1 fail=0, verify mode clean (fib cold/cached/edit 196418, mini after fib :mini.core/ok) — bin/vs -e "(+ 1 2 3)" → 6, 32 ms (warm)
+**Detail:** a fast-forward of release tip e239ff41a5. Key commit 28d47e6737 (option (a), decided 10:54 PM ET):
+- hosts/jvm/endive-patch/VERSION is the single source of the version: it is stamped into the jar manifest, endive_jit reads it back from the loaded jar, and build_jit.vs reads VERSION. The gate key changes from 7b68c412 to 4863e520.
+- normalize-artifact writes entries in a canonical order. A function-cache hit had returned the same class bytes in a different order; now cache off, cold, seen and hit all store 6a68e1fe.
+- The endive-gate fixtures were regenerated with clojure -M:endive-jit (miss then hit; output digest unchanged).
+- New assertions: the-key-names-our-endive-build, and function-cache-on-off-and-hit-store-the-same-bytes, which fails without the fix.
+**Checks on the merged tree:**
+- check-build-gen-fresh PASS ×2 (bazel/gen was regenerated for build_jit.vs).
+- Records check: definitions 18850 · stale 0 · doubled 0. This was run on 6ea382e94c; records/ and hosts/jvm are unchanged since.
+- No mode changes.
+- The JVM tests and verify mode ran on 6ea382e94c (same hosts/jvm tree). bin/vs -e, gen, build_jit_test and invs-endive-test were re-run on 40c0b1108f.
+**Receipts:** docs/perf-endive-jit/receipts/track-a/cold/endive-fncache-v7.txt (cache-on cold 1971 vs off 2355 ms, n=9), endive-fncache-v6.txt, group-size.txt; REPORT.md round 3.
+**Next:** the restored speedups (FFM handle, emitter, boot AOT), each with a named test. A second READY follows.
