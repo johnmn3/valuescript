@@ -1674,3 +1674,11 @@ Evidence: git fetch/ls-remote origin → 851f696d919b54707d68309cd4fe0dcd28d1a4d
 Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
 Blocked: none
 
+## ds-lanes — 20:39 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (last green: hello/lib/caps 3/3 on 9734e379eb; re-walk on current integration merge not run; app-*/installer filed as JOB-R6-2)
+Moved: none. 9f2bdd2a26 is an ancestor of integration; 6360ca7b32 is contained. release/r6-examples is not contained in integration. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 851f696d91.
+Evidence: git fetch/ls-remote origin → 851f696d919b54707d68309cd4fe0dcd28d1a4d7 release/r6-examples; 77056c3806d6304906ba77ce9a3e96dc684ee135 claude/zealous-lamport-t99phl; 7fe98618f7516c4ffedb5add20327b7aea6141bf claude/bazel-w4c-go-jank; 0e03d121f050c76d529961a0dc1dc3b858aac0d0 claude/bazel-w2-session; 77056c3806d6304906ba77ce9a3e96dc684ee135 main; 0d7d66aa694f0499b91a764111caf8949d1fe683 bazel-grok/ds-lanes (pre-append); 59ac271b231c5a5f846537a1c72cd881e1b9e32f toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → yes; release/r6-examples in integration → no. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 851f696d91. /proc/loadavg 31.21 28.96 39.55 31/1864 2384249 at 2026-11-30 20:39 ET; /dev/vdb        125G  108G   12G  91% /workspace. No Bazel on this box.
+Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
+Blocked: none
+
