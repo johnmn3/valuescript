@@ -141,3 +141,12 @@ run 46614644827 (5a8b9a922f7: the memo primed after the first run's certify; tip
             Next: the priming records what it did (<entry>/prime: spawn and status), the gate prints it and the memo
             directory after the first run, the mesh names a missed memo's path (VS_MESH_STATS); and the priming child
             reads this module's boot snapshot through once (the OS file cache; nothing run or kept).
+run 46615806336 (cece8251caa): FAIL, t2 117 ms. First run 6 in 5730 ms (took the "entry adopted" route: its
+            in-process mesh ran and wrote the object memo; vs.c's priming is not on that route: <entry>/prime absent).
+            Named: memo written at the module's mtime .773162100, the second run looked for .824849500 (same 3033819
+            bytes, mtime moved after the first run) -> "object memo miss", module 48.6 ms; snapshot 20.9 ms. Later runs
+            memo 1; this runner noisy (spawn floor 9 ms; snapshot map 15.7-147 ms; warm 207 180 74 73 88 ms).
+            traps p 134 · g 134 · a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot snapshot
+            and runs main every time (no answer replayed).
+            Next (fix): the object memo is keyed by the module's content sha (mmodule_key first, itself memoised by the
+            file's signature) and the engine's signature, not the module's mtime.
