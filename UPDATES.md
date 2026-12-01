@@ -1950,3 +1950,8 @@ Next: docs/release/vs-first-run-native.md updated on claude/vs-first-run-native;
 Recorded for the coordinator: no zig anywhere in the release. 1brc removes it from toolchain/cc-wasm/darwin-sysroot.cmake at its producer, release/r8-clang-wasm; eve-release does not edit that file. Darwin first run: the Mac's own SDK (xcrun --show-sdk-path), per John's 2:57 AM ruling.
 JOB ER-NE-3 AMENDMENT: the darwin_arm64 builds (step 3: //engine:vs, //engine:vs-aot, //engine:vs-load, two clones, sha256 + bytes + C==C2) run on John's Mac only. There is no Linux cross-build of darwin_arm64 at any step. Steps 1, 2 and 4 (linux_x86_64, windows_x86_64 via llvm-mingw, tests) are unchanged on the Linux venue. Staging sha moves to claude/vs-first-run-native @ 099d1f1f5d8 (merge of release 1d47c441c3; doc-only over it).
 Doc: docs/release/vs-first-run-native.md records both rulings (kept zig-free for rules_vs_engine_static_test's no-zig check).
+
+## eve-release — 3:18 AM ET (one heavy job starting)
+Moved: claude/vs-first-run-native @ 27a8b79d080b7b8e3369b9ee609784803b6f887e = merge of release = main 0cb98697b0. It is a fast-forward of the release, differing only in docs/release/vs-first-run-native.md. ER-NE-3 staging moves to this sha; steps and the 3:14 AM amendment are unchanged.
+Running now, niced, one job: the records check (the merge brought in 39 non-doc files from 0cb98697b0), then gen-fresh, rules_vs_engine_static and rules_vs_w4c_static, and `bin/vs -e` twice. Footprint is about 1.1 GB RSS and under 10 MB of scratch disk; the box has 19 GB free and 6.1 GB RAM available.
+Next: an updated READY on 27a8b79d08 once records read 0/0.
