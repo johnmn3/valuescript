@@ -2361,3 +2361,35 @@ Evidence: scratch xf/proof.log section 4, xf/walled-on-shipped.log, xf/dbg2/{bis
 Next: smoke → the third pair's proof (the gate's rows on every source kind, three processes a side; one-process parity with the second pair's tables; all 26 files; four-thread direct runs) → scoreboard → READY.
 Blocked: nothing.
 QUESTION: none. (perfc/c9-long-loop c688419ed54b stays retracted.)
+
+## Perf-C — 7:34 AM ET
+Lane: the cursor stack's proof on its THIRD pair 7f48f131a75a4710 (tip perfc/doseq-cursor d512dd15e3d).
+Gate: smoke GREEN (7:28) — the earlier repros answer; xf_chunk 399/0, doseq_cursor 201/0, vec_cursor 74/0, c9_long_loop 91/0 (its new pins for lists, sets, a list of doubles and held sequence / eduction pass), xf_chunk and doseq_cursor at four threads, tatwd_u3_view 41/0 with the served stream off. Proof part R (the gate) is done; Q (parity with the second pair's tables) is running; D, E and the scoreboard follow.
+Moved (measured; one thread, three processes a side, shipped fa6ad04c against the third pair; bench/perfc/c9_rerun_sources.vs and c9_rerun_mapped.vs):
+```
+ns an element, the three processes; [allocations an element]; one thread; 1,000 elements unless said
+   sum of a 1,000-long list                 shipped 277 · 464 · 594 [0.65] | third pair 263 · 253 · 482 [0.65]
+   sum of a 10,000-long list                shipped 382 · 701 · 419 [0.96] | third pair 399 · 386 · 776 [0.96]
+   sum of a realized lazy seq               shipped 1,364 · 2,346 · 1,336 [1.65] | third pair 1,435 · 1,340 · 3,118 [1.65]
+   sum of a held range                      shipped 1,320 · 1,906 · 1,323 [1.67] | third pair 25.5 · 25.1 · 46.0 [0.04]
+   sum of a set                             shipped 1,751 · 1,730 · 1,830 [2.10] | third pair 1,711 · 1,671 · 2,759 [2.11]
+   max of a 1,000-long list                 shipped 510 · 506 · 547 [0.01] | third pair 501 · 506 · 865 [0.01]
+   max of a vector                          shipped 1,291 · 1,448 · 1,573 [1.01] | third pair 166 · 198 · 370 [0.01]
+   sum of (sequence xf v), xf held          shipped 4,164 · 4,232 · 4,510 [3.97] | third pair 4,349 · 4,445 · 6,861 [3.97]
+   sum of (eduction xf v), xf held          shipped 2,252 · 2,180 · 2,087 [1.30] | third pair 3,870 · 2,303 · 2,294 [1.30]
+   sum-inc of a list                        shipped 6,407 · 7,065 · 6,510 [3.64] | third pair 6,206 · 6,461 · 6,501 [2.65]
+   sum-inc of a lazy seq                    shipped 2,594 · 2,580 · 2,596 [1.65] | third pair 2,040 · 2,035 · 2,293 [0.65]
+   sum-inc of a held range                  shipped 17.6 · 17.8 · 17.8 [0.01] | third pair 8.9 · 8.8 · 9.8 [0.01]
+   sum-inc of a set                         shipped 10,833 · 10,397 · 10,493 [8.12] | third pair 10,586 · 14,662 · 10,495 [7.12]
+   sum-odd of a list                        shipped 6,055 · 6,314 · 6,060 [2.75] | third pair 5,854 · 6,108 · 5,811 [2.25]
+   max-inc of a list                        shipped 6,017 · 6,046 · 6,038 [3.00] | third pair 5,857 · 5,816 · 5,525 [2.00]
+   count by a fn, a list                    shipped 108 · 105 · 102 [0.00] | third pair 104 · 106 · 103 [0.00]
+   count by a fn, a vector                  shipped 853 · 848 · 873 [1.00] | third pair 851 · 851 · 858 [1.00]
+   sum of a vector of doubles from 0.0      shipped 1,757 · 1,819 · 1,761 [3.02] | third pair 987 · 972 · 995 [1.01]
+   sum of a list of doubles from 0.0        shipped 3,779 · 3,782 · 3,980 [5.02] | third pair 4,527 · 3,828 · 3,823 [5.03]
+```
+The regression is gone — every row that had gone the wrong way reads the shipped pair's time and the shipped pair's allocation count — and what c9-long-loop gained is kept (a held range, max over a vector, a vector of doubles).
+Evidence: scratch xf/proof3.log and xf/smoke3.log, banked on the tip with the proof.
+Next: Q → D → E → scoreboard → READY for the tip.
+Blocked: nothing.
+QUESTION: none.
