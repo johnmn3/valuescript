@@ -9294,7 +9294,15 @@
         ;; C9'S RERUN IS F1'S LOOP (f6-c9-walk-f1): the reduce codes 0-5 of a stage-less chain; frequencies, group-by, count
         ;; and a chain with stages (F1's own walk of the top form takes those) keep REDO as written
         redo1 (if (if (< code 6) (= (form-count (form-nth ch 1)) 0) false) (f6-c9-walk-f1 redo0 cx) nil)
-        redo (if (nil? redo1) redo0 redo1)
+        ;; … BUT ONLY OVER WHAT F1 WALKS BY INDEX (perf-C 2026-12-01, core.vs prog-h-c9-loop-src?): a kernel vector or a
+        ;; Long range. Over a list, a set, a lazy seq or a held sequence / eduction F1's loop is slower than core's own
+        ;; reduce — the first pairs that made EVERY rerun F1's loop read (reduce + 0 a-list) at 10,033 ns an element
+        ;; against the shipped pair's 318 — so the rerun asks the source at run time and is the written form otherwise
+        redo (if (nil? redo1)
+               redo0
+               (make-list (accumulator-4 (reader-symbol "if")
+                                         (make-list (accumulator-2 (vs.reader-host/sym "prog-h-c9-loop-src?" "vs.core") b))
+                                         redo1 redo0)))
         ;; the chain's locals, then the rf's: code 0's slice calls a symbol rf, which may be a local of the frame
         env (make-vector (f6-c9-locals-of rf0 (form-nth cx 0) (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new))))
         sl (f6-c9-slice-form code ch env rf0 (f6-c9-ident code rf init cx))

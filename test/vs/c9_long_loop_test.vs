@@ -60,3 +60,63 @@
   (testing "a sum past Long/MAX_VALUE throws as the serial reduce; a partial past 2^62 answers the serial value"
     (is (thrown? Exception (sum (assoc (vec (repeat 100 0)) 50 9223372036854775807 51 1))))
     (is (= 9223372036854775800 (sum (assoc (vec (repeat 100 0)) 10 -10 60 9223372036854775800 90 10))))))
+
+;; ── THE RERUN'S LOOP IS FOR WHAT F1 WALKS BY INDEX (perf-C 2026-12-01; core.vs prog-h-c9-loop-src?) ────────────────────
+;; Over a kernel vector or a Long range the rerun of a stage-less reduce is F1's loop; over a list, a set, a lazy seq, a
+;; sequence or an eduction of a held transducer it is the written form — core's own reduce. The first pairs that made
+;; EVERY rerun F1's loop (44dd8d46affddcf5, e3deca97163dac57) answered the same and cost more. MEASURED there against the
+;; shipped pair fa6ad04c, one thread, 1,000 elements (bench/perfc/runs-2026-12-01/c9-rerun-sources-e3deca97163dac57.txt),
+;; ns an element / blocks a call: (reduce + 0 a-list) 318 / 647 -> 10,033 / 2,648; a set 3,418 / 2,104 -> 10,656 / 7,126;
+;; (reduce max 0 a-list) 849 / 9 -> 6,020 / 2,010; a list of doubles from 0.0 3,949 / 5,023 -> 11,564 / 8,024;
+;; (reduce + 0 (sequence xf v)) 3,971 -> 5,142 blocks; an eduction 1,302 -> 3,039. The pins below sit between the two.
+;; Every answer is JVM Clojure 1.12's (gen.clj on this box).
+(defn r-sum [c] (reduce + 0 c))
+(defn r-max [c] (reduce max 0 c))
+(defn r-sum-d [c] (reduce + 0.0 c))
+(defn r-seq [xf v] (reduce + 0 (sequence xf v)))
+(defn r-edu [xf v] (reduce + 0 (eduction xf v)))
+
+(def r-srcs
+  {"list" (apply list (range 1000)) "set" (set (range 1000)) "lazy" (map inc (range 1000)) "range" (range 1000)
+   "range-d" (range 0.5 5) "range-down" (range 5 0 -1) "range-step-d" (range 0 1 0.25) "vector" (vec (range 1000))
+   "empty-list" (list) "nil" nil "dlist" (apply list (map double (range 1000))) "entry" (first {3 4})
+   "subvec" (subvec (vec (range 100)) 10 20)})
+
+;; [source [sum max sum-from-0.0]]
+(def r-expected
+  [["list" [499500 999 499500.0]]
+   ["set" [499500 999 499500.0]]
+   ["lazy" [500500 1000 500500.0]]
+   ["range" [499500 999 499500.0]]
+   ["range-d" [12.5 4.5 12.5]]
+   ["range-down" [15 5 15.0]]
+   ["range-step-d" [1.5 0.75 1.5]]
+   ["vector" [499500 999 499500.0]]
+   ["empty-list" [0 0 0.0]]
+   ["nil" [0 0 0.0]]
+   ["dlist" [499500.0 999.0 499500.0]]
+   ["entry" [7 4 7.0]]
+   ["subvec" [145 19 145.0]]])
+
+(deftest a-stage-less-reduce-answers-clojures-over-every-source
+  (doseq [[nm want] r-expected]
+    (let [c (get r-srcs nm)]
+      (testing nm
+        (is (= want [(r-sum c) (r-max c) (r-sum-d c)])))))
+  (is (= [500500 250000 9 20]
+         [(r-seq (map inc) (vec (range 1000))) (r-edu (comp (map inc) (filter odd?)) (vec (range 1000)))
+          (r-seq (map inc) (list 1 2 3)) (r-edu (filter even?) (range 10))])))
+
+(deftest the-rerun-over-a-source-that-is-no-vector-is-cores-own-reduce
+  (let [l (get r-srcs "list") s (get r-srcs "set") dl (get r-srcs "dlist") v (get r-srcs "vector") rg (get r-srcs "range")
+        xi (map inc) xf (comp (map inc) (filter odd?))]
+    (testing "sources F1 does not walk by index: no more blocks than core's reduce makes"
+      (is (< (nth (allocs (fn [] (r-sum l))) 1) 1300))
+      (is (< (nth (allocs (fn [] (r-max l))) 1) 500))
+      (is (< (nth (allocs (fn [] (r-sum s))) 1) 4000))
+      (is (< (nth (allocs (fn [] (r-sum-d dl))) 1) 6500))
+      (is (< (nth (allocs (fn [] (r-seq xi v))) 1) 4500))
+      (is (< (nth (allocs (fn [] (r-edu xf v))) 1) 2000)))
+    (testing "sources it does: the loop's gain is kept"
+      (is (< (nth (allocs (fn [] (r-max v))) 1) 100))
+      (is (< (nth (allocs (fn [] (r-sum rg))) 1) 200)))))

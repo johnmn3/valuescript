@@ -19419,6 +19419,16 @@
 ;; nothing closes over the frame. The sum, or :vs.fold/rerun and the site runs as written.
 (defn prog-h-c9-xsum [init v ops ns]
   (if (rt-vec? v) (prog-h-xfc-run v init ops ns -1) :vs.fold/rerun))
+;; THE RERUN'S LOOP IS FOR WHAT F1 WALKS BY INDEX (perf-C 2026-12-01; analyzer.vs f6-c9-emit asks this): a kernel vector
+;; (a subvec, a map entry) or a Long range's carrier. For any other source — a list, a set, a lazy seq, a sequence or an
+;; eduction of a held transducer — C9's rerun of a stage-less reduce is the form as written, core's own reduce.
+;; MEASURED before, on the first pairs that made every rerun F1's loop (44dd8d46affddcf5 and e3deca97163dac57, one
+;; thread, 1,000 elements, bench/perfc/runs-2026-12-01/c9-rerun-sources-e3deca97163dac57.txt), against the shipped pair
+;; fa6ad04c: (reduce + 0 a-list) 318 ns and 0.65 allocations an element -> 10,033 and 2.65; a set 3,418 -> 10,656;
+;; (reduce max 0 a-list) 849 -> 6,020; (reduce + 0 (sequence xf v)) 4,203-5,971 -> 6,763-9,924; an eduction 2,084-2,206 ->
+;; 4,475-6,879 — while a vector went 2,500 -> 182 (max) and a held range 2,683 -> 27.5, which this keeps.
+(defn prog-h-c9-loop-src? [b]
+  (if (rt-kvec? b) true (= 1 (prog-h-gen-kind b))))
 ;; ONE SLICE NEEDS NO PLAN (perf-C 2026-11-30): a kernel vector whose count is at most the chunk size K is one slice, and one
 ;; slice reruns the written form — so the test is made on the count, before prog-h-fold-slices-of builds the plan (a split,
 ;; a subvec of the whole vector, the slices vector). MEASURED before (P2b, pair 243b587546a53af5, one worker): ~10 us and 15
