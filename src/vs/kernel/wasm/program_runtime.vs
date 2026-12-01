@@ -19173,6 +19173,45 @@
     (wasm/set! b (mkblk 1313623875 1))
     (wasm/i32-store (wasm/+ b 24) s)
     b))
+;; is $x the nil literal ($irlitnull: an IRLiteral of kind 1)
+(wasm/defn- dvw_isnil [x]
+  (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
+  (wasm/when (wasm/not= (wasm/i32-load x) 1313622356) (wasm/return 0))
+  (wasm/= (wasm/i32-load (wasm/+ x 28)) 1))
+;; THE RET (perf-C 2026-12-01): the analyzer's last-use wrapper — lu-after's (let* [g v] (rt-drop-own r) … g), written
+;; around the tail of a let whose binding r is only read — at slot address $a, once the view answered its drops nil
+;; ($dvw_drop: a collection never built has nothing to drop), is v itself. Left in place it held v every pass: in a
+;; summing loop a number past the boxed range was boxed and held, one allocation a pass. MEASURED (pair 0b715d18,
+;; bench/perfc/runs-2026-12-01/view-door-gate7.txt, gate9.txt): (let [r {:a i :b 2}] (+ acc (+ (:a r) (:b r)))) 2
+;; allocations for 300 passes, 642 for 1,000 (the sum passes 65,536 at about 360), and its loop calls the tally's
+;; r.cy / r.ls / r.hs where the record loop's calls none; the same read spelled clojure.core/get, which gets no drop
+;; and so no wrapper, 0.0004 a pass summing to 12,497,500 (door-gates.txt d1). An IRLet of one pair [g v] whose body is
+;; an IRDo of nil literals and then g alone: g is read nowhere else, so v takes the let's place.
+(wasm/defn- dvw_ret {:return :none} [a]
+  (wasm/let [x 0 b 0 d 0 fs 0 n 0 i 0 g 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return))
+    (wasm/when (wasm/not= (wasm/i32-load x) 1313621332) (wasm/return))   ;; IRLet
+    (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+    (wasm/when (wasm/zero? (irlist_p b)) (wasm/return))
+    (wasm/when (wasm/not= (wasm/i32-load (wasm/+ b 16)) 2) (wasm/return))
+    (wasm/set! g (dvw_slot (wasm/i32-load (wasm/+ b 24))))
+    (wasm/when (wasm/< g 0) (wasm/return))
+    (wasm/set! d (wasm/i32-load (wasm/+ x 28)))
+    (wasm/when (wasm/zero? (irnode_p d)) (wasm/return))
+    (wasm/when (wasm/not= (wasm/i32-load d) 1313099552) (wasm/return))   ;; IRDo
+    (wasm/set! fs (wasm/i32-load (wasm/+ d 24)))
+    (wasm/when (wasm/zero? (irlist_p fs)) (wasm/return))
+    (wasm/set! n (wasm/i32-load (wasm/+ fs 16)))
+    (wasm/when (wasm/< n 2) (wasm/return))
+    (wasm/when (wasm/zero? (dvw_isloc (wasm/i32-load (wasm/+ (wasm/+ fs 24) (wasm/shl (wasm/- n 1) 2))) g)) (wasm/return))
+    (wasm/block dn
+      (wasm/loop ln
+        (wasm/br-if dn (wasm/>= i (wasm/- n 1)))
+        (wasm/when (wasm/zero? (dvw_isnil (wasm/i32-load (wasm/+ (wasm/+ fs 24) (wasm/shl i 2))))) (wasm/return))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br ln)))
+    (wasm/i32-store a (wasm/i32-load (wasm/+ b 28)))))
 ;; every served read of slot $s under slot address $a rewritten to its item, default, count or nil
 (wasm/defn- dvw_rep {:return :none} [a s agg base k]
   (wasm/let [x 0 tk 0 n 0 i 0 m 0 b 0]
@@ -19206,7 +19245,8 @@
         (wasm/br-if d2 (wasm/>= i n))
         (wasm/when (dvw_refslot tk i) (dvw_rep (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) s agg base k))
         (wasm/set! i (wasm/+ i 1))
-        (wasm/br l2)))))
+        (wasm/br l2)))
+    (wasm/when (wasm/= tk 1313621332) (dvw_ret a))))
 ;; THE RENAME, rewritten ($dvw_escl proved it): among the pairs of $b from entry $from, each rename of slot $s is bound
 ;; nil and its target's served reads — in the later inits and the body at slot address $ba — rewritten like the local's
 ;; own, its own renames first
