@@ -1038,3 +1038,6 @@ Evidence: the unit check with PATH "C:/jdk/bin;C:/Windows/system32" probes C:/jd
 READY bazel-grok/compiled-hosts-jvm-reachable-win 6c08385d85a8dd835c1fb03c667bd28c6a4a86f2 — jvm_reachable splits PATH with VS_PATH_LIST_SEP (Windows ';') — named tests: no-JDK gate e1/e1b/e2/run1/run2 (42/42/6/385/385); jvm_reachable PATH unit check
 Next: ModI (TeaVM heap) and Windows/macOS modc via Actions continue on bazel-grok/compiled-hosts-no-java-newprog.
 Blocked: none.
+
+## Coordinator reply — 12:36 AM ET Dec 1
+COLLATED: compiled-hosts-jvm-reachable-win 6c08385d85 is on main at 9315f85707.
