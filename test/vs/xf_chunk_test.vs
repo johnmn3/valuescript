@@ -53,7 +53,15 @@
    "own-fn" (fn [] (map (fn [x] (+ x 1))))
    "drop-3" (fn [] (comp (drop 3) (map inc)))
    "thirteen" (fn [] (comp (map inc) (map inc) (map inc) (map inc) (map inc) (map inc) (map inc) (map inc) (map inc) (map inc)
-                           (map inc) (map inc) (map inc)))})
+                           (map inc) (map inc) (map inc)))
+   ;; A COUNT THAT IS NO INTEGER, held as a value (core.vs prog-h-xf-count): Clojure counts it down by ones while it is
+   ;; positive. MEASURED before (shipped pair fa6ad04c): a held (take 2.5) or (drop 1.5) stopped the process (wasm
+   ;; `unreachable` in the kernel's count stage) — this file's own "take-2.5" rows did
+   "drop-1.5" (fn [] (drop 1.5))
+   "drop-2.5-inc" (fn [] (comp (drop 2.5) (map inc)))
+   "take-neg-1.5" (fn [] (take -1.5))
+   "take-inf" (fn [] (take ##Inf))
+   "drop-0.2" (fn [] (drop 0.2))})
 
 ;; [pipeline source Clojure's answer]
 (def expected
@@ -232,7 +240,47 @@
    ["thirteen" "neg" 12500]
    ["thirteen" "one" 20]
    ["thirteen" "v1000" 512500]
-   ["thirteen" "v40000" 800500000]]) 
+   ["thirteen" "v40000" 800500000]
+   ["drop-1.5" "v1000" 499499]
+   ["drop-1.5" "neg" 499]
+   ["drop-1.5" "v40000" 799979999]
+   ["drop-1.5" "empty" 0]
+   ["drop-1.5" "one" 0]
+   ["drop-1.5" "dbl" 499499.5]
+   ["drop-1.5" "big" 3000499199]
+   ["drop-1.5" "lst" 4949]
+   ["drop-2.5-inc" "v1000" 500494]
+   ["drop-2.5-inc" "neg" 1994]
+   ["drop-2.5-inc" "v40000" 800019994]
+   ["drop-2.5-inc" "empty" 0]
+   ["drop-2.5-inc" "one" 0]
+   ["drop-2.5-inc" "dbl" 500494.5]
+   ["drop-2.5-inc" "big" 3000500194]
+   ["drop-2.5-inc" "lst" 5044]
+   ["take-neg-1.5" "v1000" 0]
+   ["take-neg-1.5" "neg" 0]
+   ["take-neg-1.5" "v40000" 0]
+   ["take-neg-1.5" "empty" 0]
+   ["take-neg-1.5" "one" 0]
+   ["take-neg-1.5" "dbl" 0]
+   ["take-neg-1.5" "big" 0]
+   ["take-neg-1.5" "lst" 0]
+   ["take-inf" "v1000" 499500]
+   ["take-inf" "neg" -500]
+   ["take-inf" "v40000" 799980000]
+   ["take-inf" "empty" 0]
+   ["take-inf" "one" 7]
+   ["take-inf" "dbl" 499500.5]
+   ["take-inf" "big" 3000499200]
+   ["take-inf" "lst" 4950]
+   ["drop-0.2" "v1000" 499500]
+   ["drop-0.2" "neg" 0]
+   ["drop-0.2" "v40000" 799980000]
+   ["drop-0.2" "empty" 0]
+   ["drop-0.2" "one" 0]
+   ["drop-0.2" "dbl" 499500.5]
+   ["drop-0.2" "big" 3000499200]
+   ["drop-0.2" "lst" 4950]])
 
 (deftest every-pipeline-answers-clojures
   (doseq [[xn vn want] expected]

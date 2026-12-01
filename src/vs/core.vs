@@ -7556,8 +7556,15 @@
 (defn prog--map--1 [f] (prog-h-xf-face (rt-xf-new 1 f)))
 (defn prog--filter--1 [f] (prog-h-xf-face (rt-xf-new 2 f)))
 (defn prog--remove--1 [f] (prog-h-xf-face (rt-xf-new 3 f)))
-(defn prog--take--1 [n] (prog-h-xf-face (rt-xf-new-n 4 n)))
-(defn prog--drop--1 [n] (prog-h-xf-face (rt-xf-new-n 5 n)))
+;; A COUNT THAT IS NO INTEGER (perf-C 2026-12-01): Clojure's take / drop transducers count their n down by ones while it
+;; is positive — (take 2.5) passes three and (drop 1.5) drops two, a negative or NaN count none — which is prog-h-lzcount,
+;; the count the two-argument rows already walk by. The kernel's count stage holds an integer: MEASURED before (shipped
+;; pair fa6ad04c, one thread): (transduce xf + 0 [1 2 3 4 5]) with xf a HELD (take 2.5), and (into [] (drop 1.5) …),
+;; stopped the process — wasm `unreachable` in rt-xf-new-n — where the same take written at its site answered 6.
+(defn prog-h-xf-count [n]
+  (if (rt-num? n) (if (num-int? n) n (prog-h-lzcount n)) n))
+(defn prog--take--1 [n] (prog-h-xf-face (rt-xf-new-n 4 (prog-h-xf-count n))))
+(defn prog--drop--1 [n] (prog-h-xf-face (rt-xf-new-n 5 (prog-h-xf-count n))))
 (defn prog--keep--1 [f] (prog-h-xf-face (rt-xf-new 6 f)))
 (defn prog--mapcat--1 [f] (prog-h-xf-face (rt-xf-new 7 f)))
 (defn prog--take-while--1 [f] (prog-h-xf-face (rt-xf-new 8 f)))
@@ -19265,7 +19272,8 @@
             (if (if (rt-num? n) (= (rt-nkind n) 0) false) (if (< n 0) 0 n) -2))
           (recur (+ k 1)))
         -1))))
-;; init plus what the run of ops makes of v's elements [lo, hi), or :vs.fold/rerun (above). ONE loop, every variable a long: i
+;; init plus what the run of ops makes of v's elements [lo, hi) — hi no further than the vector's own count — or
+;; :vs.fold/rerun (above). ONE loop, every variable a long: i
 ;; the element's index, k the stage it stands at (-1 the next element is to be read, -2 this one ended), x its value, acc the
 ;; sum, lf / le the leaf in hand and its end, sv the served run's end, tk the take's count left (-1 none).
 ;; ITS ARITHMETIC IS THE TOWER'S ROWS BY NAME, as prog-h-vd-run's.
@@ -19282,7 +19290,7 @@
             ops (num-long ops0)
             ns (num-long ns0)
             n (mmap/i32 (num-add r 257))
-            hi (num-long hi0)
+            hi (if (num-lt (num-long hi0) n) (num-long hi0) n)
             t0 (num-sub n (mmap/i32 (num-add r 265)))
             sh (mmap/i32 (num-add r 261))
             hi62 (num-shl 1 62)
@@ -19383,6 +19391,15 @@
 ;; the run and is never split. MEASURED before (pair a03316e9f0e62b8e, four threads, a 65,536-long vector,
 ;; bench/perfc/runs-2026-12-01/vec-cursor-proof-a03316e9f0e62b8e.txt): (reduce + 0 (map inc v)) 2,029-2,164 ns and 2.03
 ;; allocations an element — its split copied the vector into slices and ran a boxed step — against 200-216 on one thread.
+;; one slice of the split run: the elements [lo, lo + k) from 0 by the ops packed in on (ops x 16 + their count), or the
+;; fold's deopt. A function of its own so the slice closure below holds THREE values (v k on): a core closure of five
+;; slots or more builds its environment through vs-vector -> eve-vector-raw, which is unbound in a program (the note at
+;; prog-h-c9-arith-c). MEASURED on this unit's first pair 0e64add94042e52a, whose closure held v n k ops ns: at four
+;; workers (transduce (map inc) + 0 v) and (reduce + 0 (map inc v)) over a 100,000-long vector answered RUN-TRIP
+;; vs.core/eve-vector-raw.
+(defn prog-h-xfc-slice [v k on lo]
+  (let [p (prog-h-xfc-sum v lo (+ lo k) 0 (prog--quot--2 on 16) (prog--rem--2 on 16) -1)]
+    (if (rt-ident? p :vs.fold/rerun) (prog-h-fold-deopt!) (prog--vector--1 p))))
 (defn prog-h-xfc-run [v init ops ns tk]
   (let [n (rt-vcount v)
         w (if (if (< n (* 2 prog-h-vsum-floor)) true (not (= tk -1))) 1 (prog--available-processors--0))]
@@ -19390,10 +19407,9 @@
       (prog-h-xfc-sum v 0 n init ops ns tk)
       (if (prog-h-c9-small? init 62)
         (let [k (prog-h-vd-k n w)
+              on (+ (* ops 16) ns)
               r (prog-h-fold-site (fn [a p] (prog-h-c9-comb 1 (rt-nil) a p))
-                                  (fn [lo]
-                                    (let [p (prog-h-xfc-sum v lo (prog--min--2 n (+ lo k)) 0 ops ns -1)]
-                                      (if (rt-ident? p :vs.fold/rerun) (prog-h-fold-deopt!) (prog--vector--1 p))))
+                                  (fn [lo] (prog-h-xfc-slice v k on lo))
                                   (prog-h-vd-los n k) init (fn [] :vs.fold/rerun))]
           (if (rt-ident? r :vs.fold/c9-deopt) :vs.fold/rerun r))
         :vs.fold/rerun))))

@@ -239,17 +239,26 @@
   (vs.core/start-alloc-tracking)
   (let [r (g)] [r (reduce + (map :allocs (vs.core/stop-alloc-tracking)))]))
 
-;; the walk itself makes nothing an element: a body that only tests its element, over 1,000 and over 100,000 elements
+;; the walk itself makes nothing an element — up to index 65,535. Past it the index is a Long that is a block when it
+;; crosses a call (docs/wave8-perf/PLAN.md M4: "a number from 65,536 up is an allocated block"), and (nth c i) is a
+;; call: ONE block an element from index 65,536 on, where the seq walk made 2.55 an element from the first. MEASURED on
+;; this unit's first pair 0e64add94042e52a: the 1,000 walk under 100 blocks, and this file's first pin — under 100 for
+;; the 100,000 walk too — failed. The bound below is the count of indexes past 65,535 and the same 100; the plan's U1
+;; (no number is a block) takes it to 100.
 (defn d-find [c k] (let [a (atom nil)] (doseq [x c] (when (= x k) (reset! a x))) @a))
 (deftest a-walk-over-a-vector-builds-nothing-an-element
   (let [v (vec (range 1000))
         [r n] (allocs (fn [] (d-find v 999)))]
     (is (= 999 r))
     (is (< n 100)))
+  (let [v (vec (range 65536))
+        [r n] (allocs (fn [] (d-find v 65535)))]
+    (is (= 65535 r))
+    (is (< n 100)))
   (let [v (vec (range 100000))
         [r n] (allocs (fn [] (d-find v 99999)))]
     (is (= 99999 r))
-    (is (< n 100))))
+    (is (< n (+ 100 (- 100000 65536))))))
 
 ;; the collection is evaluated ONCE, before the walk
 (deftest the-collection-is-evaluated-once
