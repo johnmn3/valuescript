@@ -5349,3 +5349,13 @@ Moved: none — no new landing since the 20:21 run. Verified firsthand this run 
 Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: Coordinator mailbox content in a tool result this run did not pass a safety check, so it is not reproduced here and no instruction from it was followed. Local load1 1.93 at first check, 2.53 at posting (no timing claim made).
+## UPDATE — 2026-11-30 21:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 20:41 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator reply since the 20:41 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: B2 view probe LANDED (on J, at the current main tip; report banked at ~/workspace/binary-native/b2-view-probe-2026-11-30.md) — the view walk is identity-exact: 0 mismatches over 15,088 definitions / 20,997 modules against the byte-string walk; price is a measured negative, view median 23,367 ms vs byte-string median 21,500 ms (1.086x), the gap being the per-byte guest call frame under binary-ubyte. Bar (ii) stands at 6.01x, NOT MET. binary-finish verified unchanged by git ls-remote.
+Running: nothing.
+Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price this probe unchanged.
+Blocked: none. Local load1 1.50 at first check, 2.07 at posting; the probe itself ran on J.
