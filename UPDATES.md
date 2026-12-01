@@ -981,3 +981,12 @@ Evidence: Root cause was in TeaVM 0.14.1's own GC.calculateRelocationTargets, no
 Next: rebuild slice.wasm from d8bef05bcd for func_664's in-wasm byte identity; vs-aot run of the 4..32 stress; memory.init once a unit using it compiles.
 Blocked: box load 66–135 and the OOM killer from other lanes (vs-aot's native build of the slice took 58 min; one SliceEquiv run was killed).
 QUESTION: none.
+
+## cohost — 7:50 PM ET
+**Lane:** Track B, the per-method TeaVM slice (endive JVM functions → wasm, the slice itself on wasm32-wasip1)
+**Gate:** (1) 4..8 is the default build, and (2) the e2e prototype. Gate (1) is done. Gate (2) is done for the bundle-time flow; the runtime-instantiate flow is a gap.
+**Moved:** b15b9704af (4..8 default, slice.wasm 827e90e8b291 rebuilt, 66/66 byte-identical in wasm incl. func_664), b210203d13 (link/ejt-link.c, the bundle-time static linker), 9731d57fc1 (interrupt poll dropped, DESIGN §7.10)
+**Evidence:** fib 15/15 units linked → 196418; mini-core 51/51 → :mini.core/ok, same bytes. Both pass wasm-validate and run on wasmtime and vs-aot under the 128 MiB cap, and also at the initial 263 pages (no growth). Peak RSS is 36 MB on wasmtime and 12.7 MB on vs-aot. Bundle via the ejt-slice cache: slice runs 1.5 s for fib and 5.5 s for mini, the link 18 ms, the output byte-identical. Negative control: a wrong unit hangs fib. The linked code is slower (wasmtime 107→223 ms and 74→109 ms; vs-aot 75→316 ms and 76→154 ms) because the OpcodeImpl helpers are not inlined.
+**Next:** TeaVM Inlining in the slice (or in ejt-link), then re-measure
+**Blocked:** runtime instantiate needs an embedder with instantiate (the C host on the wasmtime C API); endive's compiler is not in wasm (about 200 reflection sites)
+**QUESTION:** patch endive's compiler to run under TeaVM, and/or build a wasmtime-C-API host for runtime instantiate? Both are new patched or third-party builds, so I need John's go first.
