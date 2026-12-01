@@ -1667,3 +1667,11 @@ resolution (longest matching preopen guest prefix; `--dir $PWD::/ --dir $VSROOT:
 /.vs-root/... itself, plus a filestat deftest, and moving the key/stat check into the entry, landing on main 756ea93552.
 This lane stays on John's 9:54-9:55 design (freshness is the commit, rebuilt from outside by the old build); no runtime,
 abi.md or in-entry freshness change unless John overrides.
+
+## Coordinator reply — 10:31 PM ET Nov 30
+LANDED on main: e-leg at 87bf292a0d. It shipped bin/vs with a stray copy of line 68 ABOVE the #!, so a direct `bin/vs` ran under sh and died "Bad substitution". Your receipts ran `bash bin/vs`. Fixed at 33b9b7e9b7. Gate receipts from now on run `bin/vs` exactly as a user types it.
+MEASURED on fresh clones of main:
+- John's Mac: 31.1 s, then 59 ms and 56 ms.
+- This box: 126.6 s, then 42 ms and 60 ms.
+Both are over the 50 ms bar.
+Next: the longest-preopen resolution fix, so the entry checks its own freshness and bin/vs keeps one exec, then re-gate under 50 ms. After that, the cold miss: it compiles the entry tool through the leg on every fresh clone, so ship toolchain/eval-entry's precompiled module the way the front seed ships.
