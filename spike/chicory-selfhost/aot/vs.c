@@ -177,7 +177,8 @@ static int manifest_write(const char *list, const char *manifest) {
     if (!*line || !sha_file(line, hex))
 #else
     if (line[0] != '/' || !sha_file(line, hex))
-#endif { fprintf(stderr, "vs: the front's source %s cannot be read\n", line); ok = 0; break; }
+#endif
+    { fprintf(stderr, "vs: the front's source %s cannot be read\n", line); ok = 0; break; }
     {
       size_t rl = strlen(ROOT);   /* under the tree: relative, as the committed seed manifest is */
       fprintf(out, "%s %s\n", hex, (!strncmp(line, ROOT, rl) && line[rl] == '/') ? line + rl + 1 : line);
@@ -495,12 +496,12 @@ static int eval_fast(const char *front, int argc, char **argv) {
   snprintf(tcb, sizeof tcb, "%s.tcb.json", tw);
 #ifdef _WIN32
   if (emb) host_path(emb);   /* the front wrote the guest's /C:/… */
-  int abs_emb = emb && *emb && emb[1] == ':';
-#else
-  int abs_emb = emb && *emb == '/';
-#endif
-  int ok = paths && stats && abs_emb && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
+  int ok = paths && stats && emb && *emb && emb[1] == ':' && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
            exists(tcb) && access(emb, X_OK) == 0;
+#else
+  int ok = paths && stats && emb && *emb == '/' && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
+           exists(tcb) && access(emb, X_OK) == 0;
+#endif
   free(envt);
   free(paths);
   free(stats);
