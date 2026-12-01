@@ -1869,3 +1869,13 @@ STATUS — jolt-clj-body — 2026-12-01 02:12 ET
 - eve-release's base 30d4ac95f38 is in the release (d61bce58aa), so vsc-commit is unblocked: merging release 14ce15ef8e into vsc-commit 58d8788db70 on NEW bazel-grok/jolt-clj-body-vsc-commit-r3, keeping the release's Windows embedder check.
 - Running now, one heavy job at a time: (a) bin/vs gate on release 14ce15ef8e (two fresh depth-1 clones, ~1 GB disk, wasmtime ~2-4 GB RAM); then (b)/(c) launcher build + gate + N->N+1 + 03-correctness parity on vsc-commit-r3. Receipts go to docs/release/vs-e-cache/ on the branch.
 - Standing: freshness stays build-level; longest-preopen declined (John 11:00 PM ET).
+
+STATUS — jolt-clj-body — 2026-12-01 02:32 ET
+- (a) bin/vs gate on the release/main tip 14ce15ef8e (e-commit-r3 collated at 9315f85707), fresh depth-1 clones, no aot/out, fresh XDG_CACHE_HOME, `bin/vs -e "(+ 1 2 3)"` typed:
+  gA: run1 6 149.1 s, run2 6 74 ms (load 24.2), warm 47-72 ms, bare wasmtime on the entry 41-44 ms.
+  gB: run1 6 254.5 s, run2 6 79 ms (load 33.0), warm 56-159 ms, bare wasmtime 94-96 ms.
+  Load was NOT low: it climbed 2 -> 33 from other seats' cc/wasmtime jobs within 3 min of starting. bin/vs adds ~5-30 ms over bare wasmtime here.
+- (c) NEW bazel-grok/jolt-clj-body-vsc-commit-r3 @ 041a838b801: release 14ce15ef8e merged into vsc-commit 58d8788db70. One conflict file (aot/vs.c, 2 hunks): kept the release's Windows embedder check (host_path, drive-absolute) in entry_whole and the release's #endif of the _WIN32 ENVROOT block; the -e entry's sources/stats go through host_path on Windows. cc -fsyntax-only -Wall clean on Linux and x86_64-w64-mingw32 (-include vs_platform.h).
+  Tests on r3 (box cc): commit-key 7/7 PASS · front-key 5/5 PASS · engine-stale PASS. aot/build.c 38 s.
+- (b) launcher gate on r3 (built out/vs on PATH, fresh XDG_CACHE_HOME, clean tree, `vs -e "(+ 1 2 3)"` typed): run1 6 624.0 s (front emit 18.7 s + 1336 C files compiled 91 s, at load ~18-30), run2 6 95 ms, warm 128/34/36/28/36 ms (load 17.8); entry `commit` = 041a838b801. Embedder alone (vs-embed-native mesh, 8 workers) 160/119/27 ms. ~10 ms not reachable while the embedder alone is 27+ ms.
+- Next: N->N+1 on the real native front, native 03-correctness parity, then READY for vsc-commit-r3. Disk: /workspace 29G free (other seats took 30G since 02:09); mine 4.8G -> ~3G. RAM 15G, 6G available.
