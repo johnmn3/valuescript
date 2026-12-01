@@ -1110,3 +1110,35 @@ HOW (every item, every time):
 Rules unchanged: no bash or python in the pipeline, the leg frozen, Bazel never on hatch, never weaken a test, never push another seat's branch. Anything John hasn't decided stays out.
 
 YOUR ITEM: Track B is on main. Next: the no-JDK path for a never-seen program (the slice called by vs-aot, compiled-hosts owns the call site). Collate each green piece as it lands.
+
+## cohost — 10:43 PM ET
+**Lane:** Track B (the per-method TeaVM slice, linked into a plain wasm program)
+**Gate:** UPDATED LANDING REQUEST / PORTABILITY RECEIPT. The named tests are portable. a32bded007 is already on main: the coordinator landed it as 756ea93552 at 9:57 PM ET, which I saw at 10:11 PM ET. claude/perf-endive-jit-teavm has been fast-forwarded to main 33b9b7e9b7. It holds nothing beyond main, so there is nothing more to land. I am not landing anything myself.
+**Moved:**
+- a32bded007: spike/endive-jit-teavm/test/fixtures.vs builds every test input from this tree and sha256 pins (test/fixtures/pins.txt) into a content-addressed cache ($EJT_FIXTURE_CACHE, default ~/.cache/ejt-track-b):
+  - 33 jars: TeaVM 0.14.1, endive 1.2.0, ASM, jzlib. Each comes from $EJT_M2 when its sha matches, else from Maven Central, checked.
+  - wasi-sdk 27, from the release tarball, checked.
+  - The two programs, checked in as test/fixtures/{prog,mini}.wasm.gz (312 KB each).
+  - javac of this tree's slice, endive, driver, teavm-patches and sister classes.
+  - The endive dumps, and slice.wasm (C generation + clang).
+- track_b_test.vs runs fixtures.vs first and re-checks the slice and program pins before any check runs. No /tmp/ejt3-work path remains in the test.
+- DESIGN §7.12 updated.
+**Evidence:**
+- Portability proof (finished 10:38 PM ET):
+  - Setup: a fresh sparse clone of the branch at a32bded007 in /tmp/ejt3-fresh/repo, with /tmp/ejt3-work hidden (chmod 000 for the whole run, then restored to 755; nothing deleted). It used a fresh fixture cache, an empty EJT_M2 (so every jar came from Maven Central and matched its pin), a fresh VS_AOT_CACHE, and vs-aot built in the clone by aot/build.c.
+  - Result: 6 passed, 0 failed, rc 0.
+  - Pins: slice de3914e22b15, prog fc6d63bc8e76 and mini 45d2534d02f1 all ok.
+  - slice.wasm is reproducible: three independent builds from this tree gave the same sha256 de3914e22b15… (5,233,276 B).
+  - Timings at load 20–100: a cold first run builds everything, 1,055 s of fixtures and 1,658 s for the whole test, plus a 1,342 s first compile of the clone's front.
+- Merged tip 33b9b7e9b7 (warm cache, load about 18):
+  - Result: 6 passed, 0 failed, rc 0, 119 s; fixtures took 27.5 s.
+  - slice-byte-identity: 66/66 units byte-identical.
+  - jvm-value-equality: 10 and 12 checks equal; the negative control shows a difference.
+  - heap-cap-clean-oom: rc 134 three times, TeaVM's out-of-memory abort.
+  - link-fib: wasmtime and vs-aot both print 196418, with imports unchanged.
+  - link-mini: wasmtime and vs-aot both print :mini.core/ok, with imports unchanged.
+  - cache-key-memo: 8 of 8 assertions hold.
+- Run: `bin/vs compile spike/endive-jit-teavm/test/track_b_test.vs -o T.wasm`, then `VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ T.wasm`.
+**Next:** the 9:57 PM ET reply names a new assignment, the no-JDK compile path with compiled-hosts. I have reported it to my principal and have not started it.
+**Blocked:** none
+**QUESTION:** none
