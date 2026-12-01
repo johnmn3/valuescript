@@ -1602,3 +1602,33 @@ Evidence: MEASURED IN THE SESSION (dev image 4b9f043e5a488b08, the door's forms 
 Next: the rung's reason → the hand shape unboxed → its ns an element decides the build. If the shape holds: core.vs helper + a small -f1-arm2,
   observed in THE SESSION, then ONE harvest and ONE link, with compile time as a named bar.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 9:40 PM ET
+Lane: THE VECTOR DOOR, redesigned by hand first and now in its ONE build on main's tip (harvest + kernel leg + link)
+Gate: door landable · NOT done — the build started 9:40 PM ET. SEEN: main = integration = 7895821ccc81 (the kernel pair is on main).
+Moved: perfc/p2b-vector-door @ bc4c0dee377d (local; pushed at the next step) = the redesigned door merged onto main 7895821ccc81, no conflict.
+Evidence: WHY THE FIRST DOOR COULD NOT LAND (measured, my 9:08 PM entry): compile 31 s → 356 s on the bar program, 20,233 B of code a stage-less site.
+  THE DESIGN NOW (core.vs prog-h-vd-run + a small -f1-arm2): the site carries none of the checks. At a leaf's edge it asks core how many leaves
+  from that one are SERVED — the walk to each leaf and every element slot checked (eve_slot_resolve's LOCAL case, an INT32 box: the first door's
+  own checks, in the same order), compiled once, up to 1,024 leaves a call. Inside a served run the site finds a leaf's base by the same walk with
+  no checks and reads an element as two loads. Three loop variables; a leaf's edge is an iteration of its own. No layout change, no kernel change.
+  GATED BY HAND before any build (bench/perfc/p2c_leaf_hand.vs on kernel pair fa6ad04c38609363, one thread, ONE process — a gate, not a claim):
+                                  ns an element (median · min)    allocations a call      compile + run of the program
+    the walk and a second loop in one helper      894 · 877          ~3,066                  48 s     (the leaf's base left the rung)
+    one leaf a call (one loop)                    33.0 · 30.5        34 (one a leaf)         22 s     (rt-addr's boxed answer, inside the helper)
+    a run of leaves a call (this design)          22.0 · 21.4        4                       14 s
+      the same over a 40,000-long vector          22.6 · 21.2        5
+    Fourteen answers right: 499500 · 500500 · 799980000 · 528 · 0 · 7 · 135000000000 · a leaf refused in the trie 3000499000 and in the tail
+    3000498501 · counts 32 / 1,024 / 1,057 / 32,801 / 70,000 (past one call's 1,024 leaves) 496 · 523776 · 558096 · 537936400 · 2449965000.
+    For scale: the inline door measured 26.3 and 34.5 ns on its pair; main's shipped pair 1,237–1,492.
+  NOT KNOWN YET: the compile time on a pair. THE SESSION cannot link a new vs.core row, so its first-call times for this design (4–10 s a one-site
+  fn, against 111 s for the first door and 0.36 s for a plain loop) include a failed link and are not a measurement of it.
+  THE BUILD (one, change list frozen before it): core.vs + prog-h-vd-run · macros.vs the door (the edge iteration, the unchecked walk, two loads an
+  element; the inline walk and checks deleted) · test/vs/vector_door_test.vs + 46 assertions (counts at every edge of a leaf, the tail and two trie
+  levels; a leaf refused for one element, in the trie and in the tail). `vs build <tree> --kernel --link <work>`: the kernel leg because main's
+  kernel sources are ahead of the shipped kernel binary until the relink (expect K1 aea4222c47bfcf54 again).
+  BARS for the proof, stated now: both bar sites <= 30 ns an element at one thread, three processes a side against kernel pair fa6ad04c38609363 ·
+  `vs compile bench/perfc/p2b_bar_rows.vs` within 1.2x of that pair's 31 s · vector_door_test green as a program at one thread · fuse_rows no row slower.
+Next: the build → the proof in banked slices → a landing request, or the gap named.
+Blocked: none
