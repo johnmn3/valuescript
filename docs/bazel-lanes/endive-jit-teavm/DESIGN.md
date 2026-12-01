@@ -435,6 +435,16 @@ each live object the second loop keeps in place (marked "Track B fix"). It is co
   `TEAVM_MEMORY_TRACE` diagnostic build then segfaults, inside TeaVM's own out-of-memory heap dump, which reads
   8 bytes per field past the heap's end; that dump is compiled only into the diagnostic build.)
 
+**Second runner, `vs-aot` (7:22–7:25 PM ET, load ~130; `VS_AOT_CACHE` in the lane scratch; its native build of
+the 4..8 slice took 58 min at this load, against 50 s quiet):**
+- 4..8 MiB, all 54 units: **54 / 54 byte-identical**; `func_199` on three output paths (including
+  `…/mc8b-func_199.wasm`): byte-identical, heap peak 8,388,180–8,388,356 B.
+- Stress past the 8 MiB cap, on both runners: `func_4382`, `func_4997`, `func_8127` each exit 134 with
+  `Application crashed due to lack of free memory` (`vs-load: trap: unreachable` / wasmtime's `abort` backtrace),
+  no out-of-bounds trap.
+- Not run: the >32 MiB stress on a `vs-aot` build of the 4..32 slice (another native build of the module; the
+  wasmtime run above covers 4..32).
+
 ### 7.8 Bulk memory: `Memory.copy` and `Memory.fill` (d8bef05bcd)
 
 `SliceLowering` now lowers `Memory.copy(dest, src, n)` to wasm `memory.copy` and `Memory.fill(value, from, to)`
