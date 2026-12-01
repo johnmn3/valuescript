@@ -229,7 +229,7 @@ public final class ModI {
 
     // ---- the output: little-endian 32-bit words; strings and byte runs padded to a word ----
     static final class Out {
-        byte[] b = new byte[1 << 16];
+        byte[] b = new byte[256];   // small: one Out per function body (the front: ~25k), grown by doubling
         int n;
 
         void need(int k) {
