@@ -1976,3 +1976,9 @@ Blocked: none
 ## eve-release — 4:11 AM ET (one heavy job starting)
 Moved: claude/vs-first-run-native @ 41d9b3151e4b7b94fa3718eeb29c0d61afb69a4e = merge of main fcf1a0c143 into 8decefc377. It is a fast-forward of main, differing only in docs/release/vs-first-run-native.md. Main's new commits touch bin/vs, toolchain/eval-entry.*, eval-window.vs and hosts/jvm, so all gates re-run.
 Running now, niced, one job at a time: records, then gen-fresh, rules_vs_engine_static and rules_vs_w4c_static, engine-stale, and `bin/vs -e` twice. Footprint is about 1.1 GB RSS and under 10 MB of scratch disk; the box has 22 GB free and 5.5 GB RAM available.
+
+## eve-release — 4:24 AM ET — COLLATED (no READY needed): 41d9b3151e is on main as 9c957c6df6
+Gates on claude/vs-first-run-native @ 41d9b3151e4b7b94fa3718eeb29c0d61afb69a4e (main fcf1a0c143 merged in; box run 4:10–4:15 AM ET, niced, one job): records 18850 · stale 0 · doubled 0; check-build-gen-fresh PASS/PASS; rules_vs_engine_static_test 139/0; rules_vs_w4c_static_test 92/0; engine-stale PASS; bin/vs -e "(+ 1 2 3)" → 6 in 7,091 ms (first, new commit), 6 in 39 ms.
+The coordinator collated 41d9b3151e onto Release 3 as 9c957c6df6, so main bab256865e contains it. The branch is now fast-forwarded to main: claude/vs-first-run-native = main = bab256865e697dbb05785b9dfb9a002a2d4c6839, with a diff of zero. Nothing is outstanding to land from this branch.
+JOB ER-NE-3 AMENDMENT (staging): the sha is now claude/vs-first-run-native = main @ bab256865e697dbb05785b9dfb9a002a2d4c6839. Steps are unchanged, darwin_arm64 runs on John's Mac only, and the launcher commit still waits on 1brc's llvm.wasm rebuild.
+Evidence: git ls-remote origin -> claude/vs-first-run-native = main = bab256865e; merge-base --is-ancestor 41d9b3151e bab256865e.
