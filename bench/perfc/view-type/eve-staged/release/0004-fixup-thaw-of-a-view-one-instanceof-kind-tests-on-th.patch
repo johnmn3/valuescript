@@ -1,0 +1,296 @@
+From ffa0a1bf363016be9d71efe01f1aa01b6b306693 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 20:03:05 +0000
+Subject: [PATCH 4/4] fixup: thaw of a view; one-instanceof kind tests on the
+ hot paths; field-source / type-key-of; the delivery test's kinds; the thaw
+ test (to be folded into the feature commit)
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ src/eve/atom.cljc                        |  2 +-
+ src/eve/flat/freeze.cljc                 |  7 +++
+ src/eve/flat/sister.cljc                 |  7 ++-
+ src/eve/flat/source.cljc                 | 41 ++++++++++++++--
+ src/eve/view.cljc                        |  2 +-
+ test/eve/flat/own_type_delivery_test.clj | 59 +++++++++++++++---------
+ test/eve/view_kind_test.cljc             | 19 ++++++++
+ 7 files changed, 109 insertions(+), 28 deletions(-)
+
+diff --git a/src/eve/atom.cljc b/src/eve/atom.cljc
+index 1550bc8..12d66b0 100644
+--- a/src/eve/atom.cljc
++++ b/src/eve/atom.cljc
+@@ -1650,7 +1650,7 @@
+ 
+      ;; a view (John, 2026-12-01) is never stored: the type's persistent
+      ;; kind, built from its fields in this domain, is the root
+-     (satisfies? eve.flat.source/IView new-val)
++     (eve.flat.source/view-kind? new-val)
+      (resolve-new-ptr sio (binding [d/*domain-sio* sio] (eve.flat.source/-own new-val)) foreign-policy)
+ 
+      :else
+diff --git a/src/eve/flat/freeze.cljc b/src/eve/flat/freeze.cljc
+index 849292d..e987316 100644
+--- a/src/eve/flat/freeze.cljc
++++ b/src/eve/flat/freeze.cljc
+@@ -291,6 +291,13 @@
+     (satisfies? source/ISister x)
+     (into {} (map (fn [[k v]] [k (plain-of v)]))
+           (source/-field-map (source/-sister-source x)))
++    ;; a view — what a deftype value is between an atom and an IO edge —
++    ;; materializes the same way: its field structure, field by field
++    ;; (thaw of a value constructed outside a swap!, or read out of an
++    ;; atom, answered the view itself until this arm)
++    (source/view-kind? x)
++    (into {} (map (fn [[k v]] [k (plain-of v)]))
++          (source/-field-map (source/-view-source x)))
+     :else x))
+ 
+ ;; The three frozen types are not built on the ClojureScript face:
+diff --git a/src/eve/flat/sister.cljc b/src/eve/flat/sister.cljc
+index 1bc1f45..e7f40e6 100644
+--- a/src/eve/flat/sister.cljc
++++ b/src/eve/flat/sister.cljc
+@@ -512,7 +512,7 @@
+ 
+        ;; a view (John, 2026-12-01): the in-flight kind reaching the
+        ;; IO edge packs as its type, its fields read through its source
+-       (satisfies? source/IView v)
++       (source/view-kind? v)
+        (let [tkey (source/-view-type-key v)]
+          (when-let [desc (descriptor tkey)]
+            (typed-rep-of tkey (:fingerprint desc)
+@@ -617,7 +617,10 @@
+       nested view is claimed the same way where the writer meets it.
+       Nil otherwise."
+      [v]
+-     (when (satisfies? source/IView v)
++     ;; view-kind?, not a raw satisfies?: a nominal converter runs for every
++     ;; value a pack converts — each scalar field of everything packed — and a
++     ;; satisfies? miss walks the class's supers each time on the JVM
++     (when (source/view-kind? v)
+        (let [tkey (source/-view-type-key v)
+              desc (descriptor tkey)]
+          (typed-rep-of tkey (:fingerprint desc)
+diff --git a/src/eve/flat/source.cljc b/src/eve/flat/source.cljc
+index 2d8a373..360b95d 100644
+--- a/src/eve/flat/source.cljc
++++ b/src/eve/flat/source.cljc
+@@ -37,23 +37,58 @@
+     "The type's persistent instance of this view's fields, built in the
+      Eve domain bound at the call (inside a swap!)."))
+ 
++(defn view-kind?
++  "x is a generated view (IView). On the JVM one instanceof of the interface
++   every inline implementation carries — eve.flat.chunk's sister test, for
++   the same reason: a satisfies? MISS walks the class's supers there, and
++   this test runs for every value a pack converts, on every store and on
++   every equality against another kind."
++  [x]
++  #?(:jank (satisfies? IView x) :bb (satisfies? IView x) :glj (satisfies? IView x)
++     :clj (instance? eve.flat.source.IView x)
++     :default (satisfies? IView x)))
++
++(defn sister-kind?
++  "x is a generated flat sister (ISister); the same test, the same way."
++  [x]
++  #?(:jank (satisfies? ISister x) :bb (satisfies? ISister x) :glj (satisfies? ISister x)
++     :clj (instance? eve.flat.source.ISister x)
++     :default (satisfies? ISister x)))
++
+ (defn twin-field-map
+   "other's fields when it is a view or a flat sister of type-key, else nil.
+    Outside a swap! a value of a type is its view, and at an IO edge its flat
+    kind: the same value in two kinds, equal field for field (a value read
+    back from the edge equals the one that was written)."
+   [type-key other]
+-  (cond (satisfies? IView other)
++  (cond (view-kind? other)
+         (when (= type-key (-view-type-key other)) (-field-map (-view-source other)))
+-        (satisfies? ISister other)
++        (sister-kind? other)
+         (when (= type-key (-sister-type-key other)) (-field-map (-sister-source other)))
+         :else nil))
+ 
++(defn field-source
++  "The field source x reads through when it is one of a type's two
++   value-only kinds — its view (between an atom and an IO edge) or its flat
++   sister (at the edge) — else nil. Code that asked a delivered value for
++   -sister-source asks this, and works for both kinds."
++  [x]
++  (cond (view-kind? x) (-view-source x)
++        (sister-kind? x) (-sister-source x)
++        :else nil))
++
++(defn type-key-of
++  "The \"ns/Type\" key of the type x is a view or a flat sister of, else nil."
++  [x]
++  (cond (view-kind? x) (-view-type-key x)
++        (sister-kind? x) (-sister-type-key x)
++        :else nil))
++
+ (defn own-field
+   "A field value on its way into the persistent kind: a view is owned
+    (its persistent kind, built in the bound domain); anything else as is."
+   [x]
+-  (if (satisfies? IView x) (-own x) x))
++  (if (view-kind? x) (-own x) x))
+ 
+ (deftype ValuesSource [kws vals]
+   IFieldSource
+diff --git a/src/eve/view.cljc b/src/eve/view.cljc
+index 346626d..2fc38a5 100644
+--- a/src/eve/view.cljc
++++ b/src/eve/view.cljc
+@@ -448,7 +448,7 @@
+   [raw ctx]
+   (let [[cell release-now] (cell-for ctx)
+         v (wrap raw cell)]
+-    (when-not (or (view? v) (satisfies? source/ISister v) (satisfies? source/IView v))
++    (when-not (or (view? v) (source/sister-kind? v) (source/view-kind? v))
+       (release-now))
+     v))
+ 
+diff --git a/test/eve/flat/own_type_delivery_test.clj b/test/eve/flat/own_type_delivery_test.clj
+index 10677b5..8ac3044 100644
+--- a/test/eve/flat/own_type_delivery_test.clj
++++ b/test/eve/flat/own_type_delivery_test.clj
+@@ -4,9 +4,10 @@
+    through the type-id registry (eve.deftype.registry). A user deftype
+    SET (set-shaped: the plain set branch of the chunk writer used to
+    drop its type) and a user deftype ELEMENT held in its field, stored
+-   in a persistent atom, deref back as their type's flat sisters (the
+-   value model: outside an atom a deftype is flat), type key and fields
+-   intact — never as a plain flat set that drops the type.
++   in a persistent atom, deref back typed — as their type's views (John,
++   2026-12-01: between an atom and an IO edge a deftype is its view; until
++   then, its flat sister) — type key and fields intact, never as a plain
++   flat set that drops the type.
+    The eve.db.ds case behind it: DB -> BTSet (an IPersistentSet with a
+    comparator field) -> Datom."
+   (:refer-clojure :exclude [swap!])
+@@ -57,31 +58,45 @@
+ (def ^:private elem-key "eve.flat.own-type-delivery-test/Elem")
+ 
+ (defn- fm
+-  "A delivered deftype's field values: it is its type's flat sister (the
+-   value model, docs/ds-in-eve/EVE-FIX-PLAN.md §0 — outside an atom a
+-   deftype is flat, value-only; the atom confers identity)."
++  "A delivered deftype's field values, read through its field source. What
++   a read out of an atom delivers is the type's VIEW (John, 2026-12-01:
++   \"Between io and atoms ... we always use the view type\"; the flat kind is
++   the IO edge's). Until then it was the type's flat sister (the value model,
++   docs/ds-in-eve/EVE-FIX-PLAN.md §0); a value read back from a packed chunk
++   still is, so both kinds are read here."
+   [x]
+-  (source/-field-map (source/-sister-source x)))
++  (source/-field-map (source/field-source x)))
+ 
+-(defn- flat-of-type? [k x]
++(defn- view-of-type?
++  "x is type k's VIEW, its type key intact: what a deftype is where it is
++   read in place out of an atom — the root, a field, a map value, a vector
++   element."
++  [k x]
++  (and (satisfies? source/IView x) (= k (source/-view-type-key x))))
++
++(defn- flat-of-type?
++  "x is type k's flat sister, its type key intact: what a deftype is inside
++   a subtree a consuming operation packed (a list has no in-place view, so
++   reading it packs it once; eve.view) and what a chunk read back holds."
++  [k x]
+   (and (satisfies? source/ISister x) (= k (source/-sister-type-key x))))
+ 
+-(deftest deftype-set-and-element-deref-as-flat-sisters
++(deftest deftype-set-and-element-deref-as-their-views
+   ;; the eve.db.ds shape: a root deftype (DB) holding a deftype set
+   ;; (BTSet) holding a deftype element (Datom). Each derefs as its type's
+-  ;; flat sister — its type key and its fields intact (was: as its own class
+-  ;; in a private heap domain, the Nov 15 design call the value model
+-  ;; replaces)
++  ;; VIEW — its type key and its fields intact (John, 2026-12-01; until then
++  ;; as its flat sister, and before the value model as its own class in a
++  ;; private heap domain)
+   (let [[d x] (fresh-atom)]
+     (try
+       (swap! x (fn [_] (->Holder (->OneSet (->Elem 7 "seven") "the-set") "h")))
+       (let [h @x
+             s (:s (fm h))
+             e (:elem (fm s))]
+-        (is (flat-of-type? holder-key h) "the deftype root did not deref as its flat sister")
+-        (is (flat-of-type? set-key s) "the deftype set did not deref as its flat sister")
++        (is (view-of-type? holder-key h) "the deftype root did not deref as its view")
++        (is (view-of-type? set-key s) "the deftype set did not deref as its view")
+         (is (= "the-set" (:label (fm s))))
+-        (is (flat-of-type? elem-key e) "the deftype element did not deref as its flat sister")
++        (is (view-of-type? elem-key e) "the deftype element did not deref as its view")
+         (is (= 7 (:k (fm e))))
+         (is (= "seven" (:tag (fm e)))))
+       (testing "the delivery owns its memory: it reads after the domain closes"
+@@ -104,9 +119,11 @@
+       (finally
+         (a/close-atom-domain! d)))))
+ 
+-(deftest nested-deftypes-in-plain-collections-deref-as-flat-sisters
+-  ;; {:db DB}: deftypes nested in a plain map / vector / list deref as
+-  ;; their flat sisters too, not only a root. (Not in a set: a set element
++(deftest nested-deftypes-in-plain-collections-deref-typed
++  ;; {:db DB}: deftypes nested in a plain map / vector / list deref typed
++  ;; too, not only a root: as their VIEWS where they are read in place (a
++  ;; map value, a vector element), as their flat sisters inside the list
++  ;; (reading a list packs it once: it has no in-place view). (Not in a set: a set element
+   ;; is keyed by its eve key bytes, and a deftype instance has none — the
+   ;; store refuses it.)
+   (let [[d x] (fresh-atom)]
+@@ -118,11 +135,11 @@
+             h (:db m)]
+         (is (map? m))
+         (is (= 1 (:n m)))
+-        (is (flat-of-type? holder-key h) "a deftype nested in a map did not deref as its flat sister")
+-        (is (flat-of-type? set-key (:s (fm h))))
++        (is (view-of-type? holder-key h) "a deftype nested in a map did not deref as its view")
++        (is (view-of-type? set-key (:s (fm h))))
+         (is (= "three" (:tag (fm (:elem (fm (:s (fm h))))))))
+         (let [[e4 {:keys [deep]}] (:more m)]
+-          (is (flat-of-type? elem-key e4) "a deftype nested in a vector did not deref as its flat sister")
++          (is (view-of-type? elem-key e4) "a deftype nested in a vector did not deref as its view")
+           (is (= 4 (:k (fm e4))))
+           (is (every? #(flat-of-type? elem-key %) deep) "a deftype nested in a list did not deref as its flat sister")
+           (is (= [5] (map #(:k (fm %)) deep)))))
+diff --git a/test/eve/view_kind_test.cljc b/test/eve/view_kind_test.cljc
+index 08df528..d385cb3 100644
+--- a/test/eve/view_kind_test.cljc
++++ b/test/eve/view_kind_test.cljc
+@@ -9,6 +9,7 @@
+             [eve.alpha :as e]
+             [eve.deftype :as edt]
+             [eve.flat.chunk :as chunk]
++            [eve.flat.sister :as sister]
+             [eve.flat.source :as src]
+             [eve.host :refer [swap! reset!]]))
+ 
+@@ -109,3 +110,21 @@
+          :jank nil
+          :default (do (is (= w h) "a view equals the flat kind read back from the edge")
+                       (is (= h w) "and the flat kind equals the view"))))))
++
++(deftest thaw-materializes-a-view-as-it-does-the-flat-kind
++  ;; eve.flat.sister/thaw is the generic materialization (eve.flat.freeze's plain-of): a value's field structure as host
++  ;; data, field by field. The same answer whichever value-only kind the value is — its view (constructed outside a
++  ;; swap!, or read out of an atom) or the flat kind read back from the edge. Not on basilisp: eve.alpha does not load
++  ;; eve.flat.freeze there.
++  #?(:lpy nil
++     :default
++     (let [w (widget)
++           h (chunk/open (chunk/chunk-bytes (chunk/pack w)))
++           plain {:n 1 :m 2 :label "one" :part {:k 10 :note "g1"}}
++           a (e/atom ::vk-thaw nil)]
++       (reset! a w)
++       (is (= plain (sister/thaw h)) "the flat kind thaws to its fields")
++       (is (= plain (sister/thaw w)) "a value constructed outside a swap! thaws to the same")
++       (is (= plain (sister/thaw @a)) "and so does a value read out of an atom")
++       (is (= "one" (:label (src/-field-map (src/field-source w)))) "one accessor reads either kind's fields")
++       (is (= (src/type-key-of w) (src/type-key-of h)) "and one names either kind's type"))))
+-- 
+2.43.0
+
