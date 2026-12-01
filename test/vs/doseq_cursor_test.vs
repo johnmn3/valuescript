@@ -6,7 +6,8 @@
 ;; :when, :while, :let, nested, a nested binding that depends on the outer, an inner :while, destructuring with &, a count,
 ;; the nil answer, a throw mid-walk, three bindings — over sixteen sources; :throws where Clojure throws.
 (ns doseq-cursor-test
-  (:require [clojure.test :refer [deftest is testing]]))
+  (:require [clojure.test :refer [deftest is testing]]
+            [vs.memstat :as m]))
 
 (defn d-plain [c] (let [a (atom [])] (doseq [x c] (swap! a conj x)) @a))
 (defn d-when [c] (let [a (atom [])] (doseq [x c :when (not (nil? x))] (swap! a conj x)) @a))
@@ -257,3 +258,20 @@
     (doseq [x (do (swap! calls inc) [1 2 3])] (swap! out conj x))
     (is (= 1 @calls))
     (is (= [1 2 3] @out))))
+
+;; A LAZY SEQ'S HEAD IS LET GO AS THE WALK ADVANCES: nothing but the loop's own local holds what is walked. Live blocks
+;; read at the LAST element of a 2,000-long and of a 20,000-long lazy seq no program names differ by far less than the
+;; 18,000 cells a held head keeps. MEASURED as programs on the shipped pair fa6ad04c
+;; (bench/perfc/runs-2026-12-01/doseq-cursor-hand-gate.txt): the walk as built -302; a draft that bound the collection in a
+;; let around the loop +18,649.
+(defn- live-blocks [] (reduce + (:live (:classes (m/snapshot)))))
+(defn lazy-of [n] (map (fn [i] (+ i 1)) (range n)))
+(defn live-at-last [n]
+  (let [out (atom 0)]
+    (doseq [x (lazy-of n)] (when (= x n) (reset! out (live-blocks))))
+    @out))
+(deftest a-lazy-seqs-head-is-let-go-as-the-walk-advances
+  (live-at-last 2000)
+  (let [a (live-at-last 2000)
+        b (live-at-last 20000)]
+    (is (< (- b a) 6000))))

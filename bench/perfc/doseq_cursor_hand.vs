@@ -1,7 +1,8 @@
 ;; hand_doseq.vs — perf-C (2026-12-01): the hand gate of doseq's cursor walk, as a program on the shipped pair before the
 ;; build. Today (doseq [x coll] body) is (loop [s (seq coll)] (when s (let [x (first s)] body (recur (next s))))): a seq
 ;; cell an element. The cursor walk keeps TWO loop locals — the collection and an index — and reads a vector's element by
-;; nth; any other collection walks its seq as before (index -1), in the same loop, the body written once.
+;; nth; any other collection walks its seq as before (index -1), in the same loop, the body written once. Nothing but
+;; the loop's own local holds what is walked (the temp lives in the first binding's init alone).
 (defn med [v] (nth (sort v) (quot (count v) 2)))
 (defn allocs [g]
   (vs.core/start-alloc-tracking)
@@ -9,39 +10,39 @@
 (defn dq-today [v] (let [a (atom [])] (doseq [x v] (swap! a conj x)) @a))
 (defn dq-cur [v]
   (let [a (atom [])
-        c0 v
-        vec? (vs.core/rt-kvec? c0)
-        n (if vec? (count c0) 0)]
-    (loop [c (if vec? (if (< 0 n) c0 nil) (seq c0)) i (if vec? 0 -1)]
+        v0 v]
+    (loop [c (let [c0 v0] (if (vs.core/rt-kvec? c0) (if (< 0 (count c0)) c0 nil) (seq c0)))
+           i (if (vs.core/rt-kvec? c) 0 -1)
+           n (if (< i 0) 0 (count c))]
       (when (not (nil? c))
         (let [x (if (< i 0) (first c) (nth c i))]
           (swap! a conj x)
-          (recur (if (< i 0) (next c) (if (< (+ i 1) n) c nil)) (if (< i 0) -1 (+ i 1))))))
+          (recur (if (< i 0) (next c) (if (< (+ i 1) n) c nil)) (if (< i 0) -1 (+ i 1)) n))))
     @a))
 ;; the walk alone: the body adds into a long array's cell (no atom write)
 (defn w-today [v] (let [a (long-array 1)] (doseq [x v] (aset a 0 (+ (aget a 0) (long x)))) (aget a 0)))
 (defn w-cur [v]
   (let [a (long-array 1)
-        c0 v
-        vec? (vs.core/rt-kvec? c0)
-        n (if vec? (count c0) 0)]
-    (loop [c (if vec? (if (< 0 n) c0 nil) (seq c0)) i (if vec? 0 -1)]
+        v0 v]
+    (loop [c (let [c0 v0] (if (vs.core/rt-kvec? c0) (if (< 0 (count c0)) c0 nil) (seq c0)))
+           i (if (vs.core/rt-kvec? c) 0 -1)
+           n (if (< i 0) 0 (count c))]
       (when (not (nil? c))
         (let [x (if (< i 0) (first c) (nth c i))]
           (aset a 0 (+ (aget a 0) (long x)))
-          (recur (if (< i 0) (next c) (if (< (+ i 1) n) c nil)) (if (< i 0) -1 (+ i 1))))))
+          (recur (if (< i 0) (next c) (if (< (+ i 1) n) c nil)) (if (< i 0) -1 (+ i 1)) n))))
     (aget a 0)))
 (defn s-today [v] (let [a (atom 0)] (doseq [x v] (swap! a + x)) @a))
 (defn s-cur [v]
   (let [a (atom 0)
-        c0 v
-        vec? (vs.core/rt-kvec? c0)
-        n (if vec? (count c0) 0)]
-    (loop [c (if vec? (if (< 0 n) c0 nil) (seq c0)) i (if vec? 0 -1)]
+        v0 v]
+    (loop [c (let [c0 v0] (if (vs.core/rt-kvec? c0) (if (< 0 (count c0)) c0 nil) (seq c0)))
+           i (if (vs.core/rt-kvec? c) 0 -1)
+           n (if (< i 0) 0 (count c))]
       (when (not (nil? c))
         (let [x (if (< i 0) (first c) (nth c i))]
           (swap! a + x)
-          (recur (if (< i 0) (next c) (if (< (+ i 1) n) c nil)) (if (< i 0) -1 (+ i 1))))))
+          (recur (if (< i 0) (next c) (if (< (+ i 1) n) c nil)) (if (< i 0) -1 (+ i 1)) n))))
     @a))
 (defn row [nm n g one]
   (loop [i 0] (if (< i 2) (do (g) (recur (inc i))) nil))

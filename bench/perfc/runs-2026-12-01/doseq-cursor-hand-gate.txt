@@ -54,3 +54,33 @@ ROW walk cursor 100,000 med 4023.905202 min 3924.103726 allocs/call 467486
 ROW swap! today 1,000 med 9582.0817 min 9433.3035 allocs/call 3825
 ROW swap! cursor 1,000 med 9261.5965 min 5253.0087 allocs/call 643
 DONE
+
+-- run 3 (THE SHAPE AS BUILT: the collection's temp in the first binding's init alone, three loop locals)
+== --max-threads 1 · 04:04:12 AM ET · load 0.97 1.46 1.61
+SAME  empty-vec 0 
+SAME  one 1 
+SAME  v33 33 
+SAME  v1000 1000 
+SAME  subvec 50 
+SAME  nil 0 
+SAME  list 50 
+SAME  range 50 
+SAME  lazy 50 
+SAME  map 3 
+SAME  set 3 
+SAME  string 5 
+SAME  nested 4 
+SAME  mixed 6 
+CHECK 499500 499500 499500 499500 4999950000 4999950000
+ROW walk today 1,000 med 7859.46 min 6958.78565 allocs/call 5103
+ROW walk cursor 1,000 med 2779.75255 min 2586.43952 allocs/call 2557
+ROW walk today 100,000 med 8956.75499 min 7658.49496 allocs/call 721692
+ROW walk cursor 100,000 med 3866.657108 min 3663.843834 allocs/call 467488
+ROW swap! today 1,000 med 10227.8429 min 9960.4137 allocs/call 3825
+ROW swap! cursor 1,000 med 5866.4623 min 5691.6424 allocs/call 643
+DONE
+
+-- head retention (bench/perfc/doseq_cursor_hold.vs, one thread, shipped pair): live blocks at the last element of a lazy seq no program names; 'today' ran first in the process (its 2,000 reading is before the process's plateau)
+HOLD today live at the last of 2,000: 14880 of 20,000: 29486 growth: 14606
+HOLD built live at the last of 2,000: 29300 of 20,000: 28998 growth: -302
+HOLD draft live at the last of 2,000: 31544 of 20,000: 50193 growth: 18649
