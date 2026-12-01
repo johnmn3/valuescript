@@ -29,6 +29,7 @@
  * $VS_MODULE_DIR (default $TMPDIR or /tmp) as vs-module-<128-bit FNV of the bytes>.wasm before the build reads them.
  */
 
+#include <limits.h>
 #include <spawn.h>
 #include <sys/wait.h>
 

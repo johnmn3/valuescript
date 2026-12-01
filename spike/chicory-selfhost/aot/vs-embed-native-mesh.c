@@ -187,6 +187,9 @@ static void mmodule_object(const char *path, char *so, size_t cap) {
 /* ── THE EVE-MMAP DOORBELL (mesh.c's, over this embedder's memory: its window is reserved up front, so a MAP_FIXED
  * mapping inside the committed size is the guest's to read) ──────────────────────────────────────────────────────── */
 static int mdb_on = 0, mdb_populate = 0;
+#ifndef MAP_POPULATE
+#define MAP_POPULATE 0 /* Linux-only; macOS mmaps lazily */
+#endif
 static struct { char path[4100]; int fd; } mdb_fds[16];
 static int mdb_nfds = 0;
 static volatile int mdb_stop = 0;

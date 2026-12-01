@@ -32,7 +32,9 @@ n="$d/../spike/chicory-selfhost/aot/out/vs"
 # wasmtime, the module fetched by digest (toolchain/cc-wasm/pin.h: gh api / $GH_TOKEN / curl; zstd, else gzip). This
 # compiles cc-wasm-boot.c with the module (one compile, `clang -###`, lld, chmod) into out/.boot/cc, then aot/build.c
 # with it, then runs the engine's build with VS_ENGINE_CC=that (build.c installs its own out/cc-wasm-boot); out/vs then runs this call. Its log: <aot>/out/boot.log. A
-# failure keeps out/boot.failed (remove it to retry) and the leg runs, as before. VS_BOOT=0 or VS_ENGINE=wasmtime skip it.
+# failure keeps out/boot.failed (remove it to retry; a new commit retries) and the leg runs, as before. VS_BOOT=0 or VS_ENGINE=wasmtime skip it.
+# boot.failed holds the commit it failed at: a pull (a new HEAD) retries the build once more.
+[ -x "$n" ] || [ ! -e "${n%/vs}/boot.failed" ] || { read -r q < "${n%/vs}/boot.failed"; [ "${q:-}" = "$(git -C "$d/.." rev-parse -q --verify HEAD 2>/dev/null)" ] || rm -f "${n%/vs}/boot.failed"; } 2>/dev/null
 if [ "${VS_ENGINE:-}" != wasmtime ] && [ "${VS_BOOT:-1}" != 0 ] && [ ! -x "$n" ] && [ ! -e "${n%/vs}/boot.failed" ]; then
   mkdir -p "${n%/vs}" 2> /dev/null; o="$(cd "${n%/vs}" && pwd)"
   while ! mkdir "$o/.boot" 2>/dev/null; do { read -r q < "$o/.boot/pid" && kill -0 "$q"; } 2>/dev/null || { rm -rf "$o/.boot"; continue; }
@@ -64,7 +66,8 @@ if [ "${VS_ENGINE:-}" != wasmtime ] && [ "${VS_BOOT:-1}" != 0 ] && [ ! -x "$n" ]
         && echo "vs: [2/3] aot/build.c" >&3 && VS_CC_WASM="$m" "$o/.boot/cc" -O2 -w -o "$o/build" "$o/../build.c" \
         && echo "vs: [3/3] the engine (vs, vs-aot, vs-load, …) — the longest step" >&3 && VS_CC_WASM="$m" VS_ENGINE_CC="$o/.boot/cc" "$o/build" \
         && echo "vs: the native engine is built ($((SECONDS - t0)) s)" >&3 ) 3>&2 > "$o/boot.log" 2>&1 \
-      || { rm -f "$n"; : > "$o/boot.failed"; echo "vs: the first-run engine build failed (log: $o/boot.log); this call runs on wasmtime" >&2; }
+      || { rm -f "$n"; git -C "$d/.." rev-parse -q --verify HEAD > "$o/boot.failed" 2>/dev/null; tail -n 12 "$o/boot.log" >&2
+        echo "vs: the first-run engine build failed (log: $o/boot.log; retried after the next git pull); this call runs on wasmtime" >&2; }
   fi
   rm -rf "$o/.boot"
 fi
