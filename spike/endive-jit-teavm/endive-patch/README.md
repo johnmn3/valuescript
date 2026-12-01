@@ -1,7 +1,9 @@
 # endive patches 0008+: endive's compiler with no reflection and no class loading (no-JDK path)
 
 Base: endive 1.2.0 (tag `1.2.0`, commit `9e7aee0e645c8e5bef3e5cee329f848e0062af07`) with our series 0001-0007
-(`hosts/jvm/endive-patch/` on `claude/perf-endive-jit`, build `1.2.0-vs-fncache.7`). These patches continue that
+(`hosts/jvm/endive-patch/` on `claude/perf-endive-jit`, build `1.2.0-vs-fncache.7`; copied here as 0001-0007 so this
+directory is the whole series: test/fixtures.vs applies 0001-0010 with `git apply -p5` to the pinned Maven
+`compiler-1.2.0-sources.jar`, which gives the same tree). These patches continue that
 series, for the compiler module only. They let `ejt.nojdk.EndiveCompile` (../nojdk) be built by TeaVM's C target into
 wasm32-wasip1, so endive's JIT compiler runs in a plain wasm host with no JDK.
 

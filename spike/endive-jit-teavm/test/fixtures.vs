@@ -184,6 +184,70 @@
             " (sources changed: rebuild, re-run the tests, then update the slice pin)"))
     w))
 
+
+;; ── the no-JDK compiler (nojdk_test.vs): endive's compiler, patched to need no reflection or class loading, built
+;; by TeaVM's C target into wasm32 (endive-compile.wasm), and ejt-link built into wasm (ejt-link.wasm) ───────────────
+
+(defn- ecp-no-compiler [_] (mapv jar (remove #(str/ends-with? (:ref %) "/compiler-1.2.0.jar") (pins-of "jar" "ecp"))))
+
+(defn- nojdk-classes
+  "endive 1.2.0's compiler sources (the pinned Maven sources jar) + endive-patch/0001..0010 (git apply), javac'd, and
+   this tree's nojdk/ classes (EndiveCompile, GenMethodTable, CBuild, NoJdkPipeline) -> <entry>/{comp,nj}"
+  [ecp]
+  (let [src (jar (pin "jar" "endive-src"))
+        pdir (s/join ejt "endive-patch")
+        patches (sort (map #(s/join pdir %) (filter #(str/ends-with? % ".patch") (s/list-dir pdir))))
+        nj-src (java-files (s/join ejt "nojdk"))
+        k (key-of (concat [(version-line [javac "-version"]) (file-sha src)] (pin-shas "ecp")
+                          (map (fn [p] (str (subs p (count repo)) " " (file-sha p))) (concat patches nj-src))))]
+    (entry "nojdk" k
+           (fn [t]
+             (let [sd (s/join t "src") cp (str/join ":" (ecp-no-compiler ecp))]
+               (s/mkdirs! sd)
+               (run! "unzip endive sources" ["unzip" "-q" "-o" src "-d" sd])
+               (doseq [p patches] (run! (str "git apply " p) ["git" "apply" "-p5" p] {:cwd sd}))
+               (run! "javac endive compiler"
+                     (concat [javac "-nowarn" "-encoding" "UTF-8" "-d" (s/join t "comp") "-cp" cp]
+                             (remove #(str/ends-with? % "/module-info.java") (java-files (s/join sd "run")))))
+               (run! "javac nojdk" (concat [javac "-nowarn" "-encoding" "UTF-8" "-d" (s/join t "nj") "-cp"
+                                            (str (s/join t "comp") ":" cp)] nj-src))
+               (s/rm-tree! sd))))))
+
+(def c-jobs (env "EJT_JOBS" "2"))
+
+(defn- endive-compile
+  "TeaVM C generation of ejt.nojdk.EndiveCompile (96 MiB heap) + CBuild: one wasi-sdk compile a file of TeaVM's
+   all.txt (Validator.c at -Os: its validateFunction is past wasmtime's function-size limit at -O2), then the link;
+   checked against the endive-compile pin"
+  [cls nj tcp jz ecp sdk]
+  (let [p (pin "nojdk" "endive-compile")
+        k (key-of (concat [cls nj (version-line [java "-version"]) (slurp (s/join sdk "VERSION"))] (pin-shas "jzlib")))
+        d (entry "endive-compile" k
+                 (fn [t]
+                   (let [c (s/join t "c") o (s/join t "obj")]
+                     (run! "C generation"
+                           [java "-Xmx3g" "-Dejt.maxHeapMiB=96" "-cp"
+                            (str/join ":" (concat [(s/join cls "overlay") (s/join cls "tpatch-gc") (s/join cls "tpatch")]
+                                                  tcp jz [(s/join cls "driver") (s/join nj "nj") (s/join nj "comp")]
+                                                  (ecp-no-compiler ecp)))
+                            "ejt.Build" "ejt.nojdk.EndiveCompile" c "c" "2"])
+                     (s/mkdirs! o)
+                     (run! "CBuild" [java "-cp" (s/join nj "nj") "ejt.nojdk.CBuild" c sdk o (s/join t "endive-compile.wasm")
+                                     c-jobs "--os" "classes/run/endive/wasm/Validator.c"])
+                     (s/rm-tree! c) (s/rm-tree! o))))
+        w (s/join d "endive-compile.wasm")
+        got (file-sha w)]
+    (when-not (= got (:sha p))
+      (fail "endive-compile.wasm built from this tree has sha " got ", the pin is " (:sha p)
+            " (sources changed: rebuild, re-run nojdk_test, then update the endive-compile pin)"))
+    w))
+
+(defn- ejt-link-wasm [sdk]
+  (let [src (s/join ejt "link/ejt-link.c")
+        d (entry "ejt-link-wasm" (key-of [(file-sha src) (slurp (s/join sdk "VERSION"))])
+                 (fn [t] (run! "clang ejt-link" [(s/join sdk "bin/clang") "--target=wasm32-wasip1" "-O2" "-o"
+                                                 (s/join t "ejt-link.wasm") src])))]
+    (s/join d "ejt-link.wasm")))
 (defn main []
   (s/mkdirs! cache)
   (let [tcp (jars "tcp") ecp (jars "ecp") jz (jars "jzlib")
@@ -194,7 +258,17 @@
              ["gen-prog" (gen "prog" prog cls tcp ecp)] ["gen-mini" (gen "mini" mini cls tcp ecp)]
              ["rt" r] ["prog" prog] ["mini" mini]
              ["slice-cp" (str/join ":" (concat [(s/join cls "slice")] tcp))]
-             ["equiv-cp" (str/join ":" (concat [(s/join cls "eq") (s/join cls "slice")] tcp ecp))]]]
+             ["equiv-cp" (str/join ":" (concat [(s/join cls "eq") (s/join cls "slice")] tcp ecp))]]
+        ;; `fixtures.wasm <repo-root> nojdk` adds nojdk_test.vs's inputs (the no-JDK compiler, ejt-link.wasm)
+        out (if (= "nojdk" (second *command-line-args*))
+              (let [nj (nojdk-classes ecp) sdk (wasi-sdk)]
+                (concat out [["endive-compile" (endive-compile cls nj tcp jz ecp sdk)]
+                             ["shaded" (s/join nj "comp/run/endive/compiler/internal/Shaded.class")]
+                             ["nojdk-cp" (str/join ":" (concat [(s/join nj "nj") (s/join nj "comp")] (ecp-no-compiler ecp)))]
+                             ["ejt-link-wasm" (ejt-link-wasm sdk)]
+                             ["runtime-jar" (jar (first (filter #(str/ends-with? (:ref %) "/runtime-1.2.0.jar") (pins-of "jar" "ecp"))))]
+                             ["wasm-jar" (jar (first (filter #(str/ends-with? (:ref %) "/wasm-1.2.0.jar") (pins-of "jar" "ecp"))))]]))
+              out)]
     (doseq [[n p] out] (println (str "FIXTURE " n " " p)))
     (println "FIXTURES ok")
     0))
