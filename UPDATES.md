@@ -2226,3 +2226,6 @@ Fast-forwarded main and claude/zealous-lamport-t99phl 39b32678951 -> 65547487ff5
 
 ## teavm-driver — 03:52 ET Dec 1 — R4-Windows
 READY release/r4-windows f701285db783931fea45d91346b8d6e74cc16509 — Windows mesh threads with reserved (not committed) 1 GB stacks; stats/VS_TIME finer (run 46610040182: mesh 20.9 ms, vs.exe to mesh 8.6 ms, wall 77-299 ms) — receipt — on tip 39b32678951; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0 — named tests not re-run (objects identical) — bin/vs -e 6 in 37 ms warm.
+
+## teavm-driver — 03:55 ET Dec 1 — R4-Windows
+READY release/r4-windows d61f57f20c56635393ca1e247662253fb37c7797 — CORRECTS the line above (it named f701285db78; that push was skipped: the tip had moved). Windows mesh threads with reserved 1 GB stacks, finer stats — merged tip 65547487ff5 (clean; bin/ and toolchain/ only, no aot change); Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0 — named tests not re-run (objects identical) — bin/vs -e 6 in 162912 ms (the tip's new eval-entry seed), then 6 in 64 ms.
