@@ -409,4 +409,8 @@ int dladdr(const void *addr, Dl_info *info);
 int vs_pselect(int n, fd_set *r, fd_set *w, fd_set *e, const struct timespec *ts, const sigset_t *mask);
 #define pselect vs_pselect
 int backtrace(void **bt, int n);
+#define localtime_r(t, tm) (localtime_s((tm), (t)) == 0 ? (tm) : 0)
+#define gmtime_r(t, tm) (gmtime_s((tm), (t)) == 0 ? (tm) : 0)
+int vs_asprintf(char **out, const char *fmt, ...);
+#define asprintf vs_asprintf
 #endif

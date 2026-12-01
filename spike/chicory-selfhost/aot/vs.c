@@ -276,10 +276,17 @@ static int sibling_adopt(const char *fronts, const char *mine, const char *dir) 
   int ok = 0;
   if (!d) return 0;
   while (!ok && (e = readdir(d))) {
+#ifdef _WIN32
+    if (!(e->d_name[0] && e->d_name[1] == '!') || !strcmp(e->d_name, mine)) continue;   /* <drive>!%… (main: C:/x is C!%x) */
+#else
     if (e->d_name[0] != '%' || !strcmp(e->d_name, mine)) continue;
+#endif
     char strip[PATH_MAX], man[PATH_MAX * 2], wasm[PATH_MAX * 2], names[PATH_MAX * 2];
     snprintf(strip, sizeof strip, "%s", e->d_name);
     for (char *c = strip; *c; c++) if (*c == '%') *c = '/';
+#ifdef _WIN32
+    for (char *c = strip; *c; c++) if (*c == '!') *c = ':';
+#endif
     snprintf(man, sizeof man, "%s/%s/front.sources", fronts, e->d_name);
     snprintf(wasm, sizeof wasm, "%s/%s/front.wasm", fronts, e->d_name);
     snprintf(names, sizeof names, "%s/%s/front.names", fronts, e->d_name);
@@ -542,6 +549,9 @@ int main(int argc, char **argv) {
     if (!realpath(ROOT, real)) die(64, "the tree", strerror(errno));
     snprintf(mine, sizeof mine, "%s", real);
     for (char *c = mine; *c; c++) if (*c == '/') *c = '%';
+#ifdef _WIN32
+    for (char *c = mine; *c; c++) if (*c == ':') *c = '!';   /* a drive's colon names an NTFS stream: C:/x is C!%x */
+#endif
     snprintf(fronts, sizeof fronts, "%s/front", cache);
     snprintf(dir, sizeof dir, "%s/%s", fronts, mine);   /* THE FRONT IS THE TREE'S */
     snprintf(cur, sizeof cur, "%s/front.wasm", dir);

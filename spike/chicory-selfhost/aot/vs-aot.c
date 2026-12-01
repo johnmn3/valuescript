@@ -196,6 +196,9 @@ static int sha_kept(const char *path, char out[65]) {
   if (stat(path, &st) != 0) return sha_file(path, out);
   for (i = 0; path[i] && j + 1 < sizeof esc; i++) esc[j++] = path[i] == '/' ? '%' : path[i];
   esc[j] = 0;
+#ifdef _WIN32
+  for (i = 0; esc[i]; i++) if (esc[i] == ':') esc[i] = '!';   /* a drive's colon names an NTFS stream */
+#endif
   cache_dir(cache, sizeof cache);
   snprintf(kf, sizeof kf, "%s/.sha/%s", cache, esc);
   snprintf(sig, sizeof sig, "%llu:%llu:%llu:%lld%09ld", (unsigned long long) st.st_dev, (unsigned long long) st.st_ino,

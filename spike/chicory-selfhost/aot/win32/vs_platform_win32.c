@@ -89,6 +89,8 @@ __attribute__((constructor)) static void vs_platform_init(void) {
 static const char *wpath(const char *p, char *buf, size_t n) {
   size_t L;
   if (!strcmp(p, "/dev/null")) return "NUL";
+  /* a guest under the "/" preopen names a drive path as "/C:/…" (or a relative "C:/…" joined to "/"): the drive path */
+  while (p[0] == '/' && ((p[1] | 32) >= 'a' && (p[1] | 32) <= 'z') && p[2] == ':') p++;
   snprintf(buf, n, "%s", p);
   L = strlen(buf);
   while (L > 1 && (buf[L - 1] == '/' || buf[L - 1] == '\\') && !(L == 3 && buf[1] == ':')) buf[--L] = 0;
@@ -188,9 +190,16 @@ static int is_abs(const char *p) {
 }
 static const char *at_path(int dirfd, const char *p, char *buf, size_t n) {
   const char *d;
-  if (dirfd == AT_FDCWD || is_abs(p)) return p;
+  if (dirfd == AT_FDCWD) return p;
   d = dfd_path(dirfd);
   if (!d) { errno = EBADF; return 0; }
+  /* a drive path (C:/…) is absolute on Windows: reachable only under the root preopen ("/", what vs.c passes); under
+   * any other directory it would leave the sandbox the loader keeps (vs-load.c refuses "/…" and "..") */
+  if (is_abs(p)) {
+    if (!strcmp(d, "/") || !strcmp(d, "\\")) return p;
+    errno = EACCES;
+    return 0;
+  }
   if (!*p || !strcmp(p, ".")) snprintf(buf, n, "%s", d);
   else snprintf(buf, n, "%s%s%s", d, d[strlen(d) - 1] == '/' ? "" : "/", p);
   return buf;
@@ -989,3 +998,16 @@ static void NTAPI vs_tls_cb(PVOID h, DWORD reason, PVOID r) {
   if (reason == DLL_THREAD_ATTACH || reason == DLL_PROCESS_ATTACH) { ULONG g = 64 << 10; SetThreadStackGuarantee(&g); }
 }
 __attribute__((section(".CRT$XLB"), used)) PIMAGE_TLS_CALLBACK vs_tls_callback = vs_tls_cb;
+
+int vs_asprintf(char **out, const char *fmt, ...) {
+  va_list ap, aq;
+  va_start(ap, fmt);
+  va_copy(aq, ap);
+  int n = vsnprintf(0, 0, fmt, ap);
+  va_end(ap);
+  *out = n >= 0 ? malloc((size_t) n + 1) : 0;
+  if (!*out) { va_end(aq); return -1; }
+  vsnprintf(*out, (size_t) n + 1, fmt, aq);
+  va_end(aq);
+  return n;
+}

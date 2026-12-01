@@ -1,0 +1,43 @@
+# DRAFT — not enabled. To enable (John's decision): copy to .github/workflows/windows-gate.yml.
+# The R4-Windows gate (docs/release/WINDOWS-GATE.md) on GitHub's windows-latest: fresh clone, build the engine with
+# MSYS2's mingw-w64 gcc (or fetch eve-release's / R8's binaries instead of the build step), then `vs -e "(+ 1 2 3)"`
+# twice: 6 both times, the second in 50 ms or less.
+name: windows-gate
+on:
+  workflow_dispatch:
+jobs:
+  gate:
+    runs-on: windows-latest
+    steps:
+      - run: git config --global core.autocrlf false
+        shell: pwsh
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
+          path-type: inherit
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: build the engine (mingw-w64; flags from WINDOWS-GATE.md)
+        shell: msys2 {0}
+        run: |
+          A=spike/chicory-selfhost/aot
+          WA=$(cygpath -m "$PWD/$A"); WR=$(cygpath -m "$PWD")
+          mkdir -p $A/out
+          C="-O2 -I$A -I$A/win32 -include vs_platform.h"
+          L="$A/win32/vs_platform_win32.c -Wl,--export-all-symbols -static -lws2_32 -lbcrypt -lm"
+          gcc $C -o $A/out/vs-load.exe $A/vs-load.c $L
+          gcc $C -DVS_AOT_DIR="\"$WA\"" -o $A/out/vs-aot.exe $A/vs-aot.c $L
+          gcc $C -DVS_AOT_DIR="\"$WA\"" -DVS_ROOT="\"$WR\"" -o $A/out/vs.exe $A/vs.c $L
+      - name: the gate
+        shell: pwsh
+        run: |
+          $o1 = & .\bin\vs.cmd -e "(+ 1 2 3)"; $c1 = $LASTEXITCODE
+          $t  = Measure-Command { $o2 = & .\spike\chicory-selfhost\aot\out\vs.exe -e "(+ 1 2 3)" }; $c2 = $LASTEXITCODE
+          "first: [$o1] exit $c1"
+          "second: [$o2] exit $c2 in $([int]$t.TotalMilliseconds) ms"
+          if ($c1 -ne 0 -or $c2 -ne 0 -or "$o1".Trim() -ne "6" -or "$o2".Trim() -ne "6") { exit 1 }
+          if ($t.TotalMilliseconds -gt 50) { exit 2 }
