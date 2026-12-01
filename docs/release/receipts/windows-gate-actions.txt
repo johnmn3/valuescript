@@ -27,3 +27,8 @@ PROGRESS LOG (one line a run: run, commit, the failing step, the fix pushed afte
             \tmp on the current drive — absent. Fix: vs, vs-aot and vs-load set TMPDIR to GetTempPath when it is unset
             (win32 vs_default_tmpdir); the guest sees it as /C:/… (vs_guest_env).
 next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
+46577514034 5bcc61c329  https://github.com/johnmn3/valuescript/actions/runs/46577514034 — FAIL in 15 min, a new and earlier red: the
+            committed seed front (main's, 1336 C files) is adopted, then its DLL link fails "ld.exe: error: export ordinal too
+            large: 65853" (--export-all-symbols; PE allows 65535). traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix: module DLLs export what a module .so exports (nm -D: vsmod_describe) plus the shim's vsmod_win32_bind —
+            win32/vsmod.def with -Wl,--exclude-all-symbols, in vs-aot's recipe and vs-embed-native's record build.
