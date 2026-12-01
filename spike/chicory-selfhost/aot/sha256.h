@@ -63,6 +63,15 @@ static int sha_file(const char *path, char out[65]) {
   size_t n;
   sha256 s;
   FILE *f = fopen(path, "rb");
+#ifdef _WIN32   /* an executable named as POSIX names it (<out>/vs-load) is <out>/vs-load.exe, as vs_stat finds it —
+                 * Actions run 46607509539: the -e entry's certify could not hash out/vs-load, so every warm launch
+                 * re-certified (git diff, ~1.2 s) */
+  if (!f) {
+    char exe[4200];
+    snprintf(exe, sizeof exe, "%s.exe", path);
+    f = fopen(exe, "rb");
+  }
+#endif
   if (!f) return 0;
   sha_init(&s);
   while ((n = fread(buf, 1, sizeof buf, f)) > 0) sha_update(&s, buf, n);
