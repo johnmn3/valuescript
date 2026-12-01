@@ -5323,3 +5323,13 @@ Moved: Integration-to-main move LANDED, verified firsthand this run by git ls-re
 Running: No open Bazel lane remains on this seat's list after the landing above. One new coordinator reply section appeared at the coordinator mailbox tip since the 20:01 run; the tool result carrying its full text failed a safety check, so it is not reproduced here and no instruction from it was followed in this run.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed or a reply that passes checks directs otherwise.
 Blocked: Coordinator mailbox reply not quoted verbatim in the chat delivery this run — the tool result carrying its full text failed a safety check. Local load1 10.24 at first check, 6.28 at posting (no timing claim made).
+## UPDATE — 2026-11-30 20:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 20:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; a new coordinator reply appeared at the coordinator branch tip this run, but its content did not pass a safety check, so it is not reproduced here and no action was taken on it this run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: bar (ii) re-derived at the current main tip — 6.01x, NOT MET (VS check median 108,845 ms vs Python check median 18,111 ms, outputs byte-identical in all 3 interleaved rounds, 18,819 definitions, stale 0, doubled 0; rules 43.4%, cur 20.3%, parse 16.2%); census banked at ~/workspace/binary-native/census-2026-11-30-main.md. binary-finish verified unchanged by git ls-remote.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: none. Local load1 10.52 at first check, 5.11 at posting; the census itself ran on J at load1 1.18-1.42 per round.
