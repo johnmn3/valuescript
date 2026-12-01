@@ -45,12 +45,34 @@
   ["HOME" "XDG_CACHE_HOME" "VALUESCRIPT_PATH" "VALUESCRIPT_CORE_PATH" "VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_CLJS_ROOTS"
    "VS_LIB_ROOTS" "VS_GIT_ROOTS" "VS_HOST_ROOTS" "VS_EVE_ROOT" "VS_EVE_STREAM_USE" "LIB_CHAIN_SKIP" "VS_REPL"])
 
+(defn- memo-read
+  "THE HASH MEMO (lane-m/fast-e, 2026-12-01): `<stat-sig> <sha256> <path>` a line, the front's law (front.sources.stat,
+   vs.main.fs stat-sig dev:ino:size:mtime-ns) — a path whose signature holds is not read again. MEASURED before: hashing
+   the builder (19.6 MB), the core and the rest cost ~0.5 s of this tool's 0.65 s on every new expression."
+  [p]
+  (reduce (fn [m l] (let [f (str/split l #" " 3)]
+                      (if (and (= 3 (count f)) (= 64 (count (nth f 1)))) (assoc m (nth f 2) [(nth f 0) (nth f 1)]) m)))
+          {} (str/split-lines (or (and p (fs/read-text p)) ""))))
+
 (defn- manifest
   "`<sha256> <path>` a line for every path (front.sources' form; the kernel's SHA-256, hexed by byte as
-   vs.main.build/sha256-hex does), or nil when one cannot be read."
-  [ps]
-  (let [ls (map (fn [p] (when-let [b (fs/read-text p)] (str (fs/hex (vs.core/rt-crypto-sha256 b) 0 32) " " p))) ps)]
-    (when (every? some? ls) (str (str/join "\n" ls) "\n"))))
+   vs.main.build/sha256-hex does), or nil when one cannot be read. With `memo` (a file), a path whose stat signature is
+   the memo's takes the memo's sha256, and the memo is rewritten (whole, renamed into place) with every signature read."
+  ([ps] (manifest ps nil))
+  ([ps memo]
+   (let [mm (memo-read memo)
+         rows (map (fn [p] (let [sig (fs/stat-sig p) [ms mh] (get mm p)]
+                             (if (and sig (= sig ms))
+                               [p sig mh]
+                               (when-let [b (fs/read-text p)] [p sig (fs/hex (vs.core/rt-crypto-sha256 b) 0 32)]))))
+                   ps)]
+     (when (every? some? rows)
+       (when (and memo (some (fn [[p sig h]] (and sig (not= [sig h] (get mm p)))) rows))
+         (let [m2 (reduce (fn [m [p sig h]] (if sig (assoc m p [sig h]) m)) mm rows)
+               tmp (str memo "." (System/currentTimeMillis))]
+           (when (fs/write-file tmp (apply str (map (fn [[p [sig h]]] (str sig " " h " " p "\n")) m2)))
+             (fs/rename tmp memo))))
+       (str (str/join "\n" (map (fn [[p _ h]] (str h " " p)) rows)) "\n")))))
 
 (defn- tool-current?
   "1. the tool's own sources against <tooldir>/eval-entry.sources (paths under the tree, as the committed seed's are);
@@ -105,7 +127,7 @@
       (let [ps (distinct (filter (fn [p] (and p (fs/file? p)))
                                  (concat [art core mods rend-path (str vsroot "/scripts/vs-wasm-leg") (str vsroot "/bin/vs")]
                                          (c/lib-chain ctx src))))
-            m (manifest ps)]
+            m (manifest ps (str (fs/dirname (fs/dirname slot)) "/sha-memo"))]
         (cond
           (nil? m) (fail "cannot read a source")
           (not (fs/write-file (str slot "/sources") m)) (fail (str "cannot write " slot "/sources"))
