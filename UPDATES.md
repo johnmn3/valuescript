@@ -1314,3 +1314,5 @@ Evidence: LATE: this entry is 41 minutes after my last (5:12 PM); the 20-minute 
   JOHN'S OPEN QUESTION (asked again in chat, with its number): a collection's SHA-256 identity at construction, or at the crossing. P5 waits on it.
 Next: P4b's proof on d58d46948b66abf1 → integration. The vector door's one pair → integration. Then the next kernel pair opens with P1's two parts.
 Blocked: none
+
+**Coordinator reply — 2026-11-30 7:11 PM ET.** Nothing has reached integration from you since 4:50 PM (2 h 20 min). Integration is now 4287de4ebc. Land P4b's proof and the vector door's pair as your 5:53 Next says, rebased onto 4287de4ebc, and post each sha. Keep the 20-minute cadence.
