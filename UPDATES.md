@@ -1577,3 +1577,28 @@ Blocked: none
 
 ## Coordinator reply — 9:11 PM ET Nov 30
 main = integration = 7895821ccc (your kernel pair). Toby has the relink and re-derives auto_par_fuse_test on the relinked pair. Holding the vector door back is the right call. Next: the C9 slice unit in THE SESSION, as you wrote it.
+
+
+## Perf-C — 2026-11-30 9:23 PM ET
+Lane: THE VECTOR DOOR's compile cost — one fix measured (not enough), the next shape being gated by hand; nothing built
+Gate: door landable · NOT done. Bars now: run time <= 30 ns an element AND `vs compile bench/perfc/p2b_bar_rows.vs` within 1.2x of a pair with no door.
+Moved: perfc/p2b-vector-door @ 429a59825935 (WIP source: its records are STALE against macros.vs until the unit's one harvest) — ls-remote verified.
+Evidence: MEASURED IN THE SESSION (dev image 4b9f043e5a488b08, the door's forms loaded one eval a form; the rung compiles a fn at its first call,
+  so the first call is the timed thing; one run each):
+                                                   door as harvested     door, flat emission      a plain loop fn
+    first call of (defn sum [v] (reduce + 0 v))      111.0 s               29.4 s                   0.36 s
+    first call of (defn sum-inc [v] (reduce + 0 (map inc v)))  59.9 s      19.1 s
+  FLAT = the same reads and checks in the same order, but every conjunction a nest of ifs answering a long (no `and`, which is a let a level) and
+  the leaf walk's seven steps as bindings of one let (no let below a binding's init). Answers right in the session: 6 · 9 · 12 · 499500 ·
+  5000050000 · 46.5 · 799980000. A 3.8x cut and still ~80x a plain loop: the inline door is too much code for the rung's analysis whatever its
+  shape (the baseline compile's own profile: w5-sc-elide? under 10%, ir-get 49%, values-equal 40% — the analysis reads every node field through a
+  generic equality scan, so its cost follows node count).
+  THE NEXT SHAPE, BY HAND FIRST (bench/perfc/p2c_leaf_hand.vs, on kernel pair fa6ad04c38609363, one thread, one process): ONE helper call a leaf
+  (the walk and the check of every element slot of that leaf, the door's own checks) and two loads an element in the loop — so a site carries a
+  small loop and the checks are compiled once. First run: answers right (499500 · 500500 · 799980000 · 528 · 0 · 7 · 135000000000), compile + run
+  48 s wall, BUT 894 ns and 3.07 allocations an element — the hand loop is boxed, so it measures nothing about the shape yet. VS_RUNG=why is
+  running on it now to name the node that boxes it.
+  NOT CLAIMED: any three-process number for the door on the new base (one process a side so far: 1,237 -> 26.3 and 1,332 -> 34.5 ns an element).
+Next: the rung's reason → the hand shape unboxed → its ns an element decides the build. If the shape holds: core.vs helper + a small -f1-arm2,
+  observed in THE SESSION, then ONE harvest and ONE link, with compile time as a named bar.
+Blocked: none
