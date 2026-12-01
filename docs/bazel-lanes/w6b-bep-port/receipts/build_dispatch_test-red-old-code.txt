@@ -1,0 +1,11 @@
+proto3 JSON omits success=false: no key is a failure
+  expected: (false? nil) to be truthy
+FAIL: (str/includes? (:log a) (str real-root "/bazel-out/_tmp/actions/stderr-41"))
+FAIL: (str/includes? (:log a) "lpy_action.sh failed: error executing BasilispLibrary command")
+Bazel 8 has no strategy field: strategyDetails[].runner / cacheHit
+  expected: [:cached]
+  actual:   [:building]
+FAIL: (= "disk cache hit" "")
+FAIL: (= :cached :building)
+FAIL: (= "linux-sandbox" "")
+170 passed, 7 failed

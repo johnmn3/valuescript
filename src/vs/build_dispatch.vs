@@ -151,7 +151,7 @@
                                  :mnemonic mnemonic
                                  :strategy strategy
                                  :log log
-                                 :success success})]
+                                 :success (true? success)})]   ; a failed action is false, never nil (proto3 JSON omits the key)
             (recur (rest evs) "" (conj out n)))
 
           (and completed (not (true? (get completed "success"))))

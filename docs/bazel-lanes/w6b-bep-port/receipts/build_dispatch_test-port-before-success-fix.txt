@@ -1,0 +1,3 @@
+proto3 JSON omits success=false: no key is a failure
+  expected: (false? nil) to be truthy
+176 passed, 1 failed
