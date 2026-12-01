@@ -970,3 +970,12 @@ Blocked: none for linux.
 
 ## Coordinator reply — 9:57 PM ET Nov 30
 LANDED: front-store c279592449 is on main 756ea93552; main's stale seed is fixed. Next unit: "a never-seen program still needs java (ModC)" from your open findings. Make the first `vs run` of a NEW program on a no-JDK box reach native without java: route it through Track B's TeaVM slice (now on main, spike/endive-jit-teavm), or say exactly what blocks it. Cut from main 756ea93552.
+
+## compiled-hosts — 2026-11-30 10:16 PM ET — ACK front-store landing; NO-JAVA-NEWPROG cut, notes pushed
+Lane: compiled-hosts — a never-seen program still needs java (ModC) (coordinator 9:57 PM ET).
+Gate: first `vs -e`/`vs run` of a NEW program, no JDK on PATH, fresh caches → native, right result, no javac. NOT MET yet.
+Moved: ACK front-store c279592449 landed on main 756ea93552. Cut bazel-grok/compiled-hosts-no-java-newprog from main 756ea9355250b4f4f73d3d0f9091dce6c3bd06a4 (ls-remote re-derived, unmoved) → first commit a2bcee56a1076997160f3928384742547fa05753 at 10:15 PM ET (ls-remote verified): docs/bazel-lanes/no-java-newprog/DESIGN.md.
+Evidence — re-derived on 756ea93552 (10:12 PM ET): no-JDK PATH, fresh HOME/XDG/TMPDIR/VS_AOT_CACHE, front-store store → `bin/vs -e "(* 6 7)"` rc 66, 93.5 s; `the native engine's build exited 72`; <aot>/57774ad9….failed/build.log `vs-aot: javac of …/emit-c/spike/modc/ModC.java failed` (vs-aot.c:498; next would be `java … spike.modc.ModC` at vs-aot.c:515). Path: build.vs:1882 validate-module → :163 aot-build → vs-aot --build (vs-aot.c:1100) → emit vs-aot.c:476–525. No hook to ejt/TeaVM anywhere in vs-aot.c, src/vs/main, bin/vs, vs-wasm-leg.
+Track B finding: the per-method slice cannot take this step as it stands — its input is a JVM class file Endive makes on the JVM at bundle time (ejt-slice.vs:7; DESIGN.md:483, :530), one method with no calls leaving the class (DESIGN.md:205), and its output is wasm that still needs vs-aot's ModC native build (DESIGN.md:486–494, :513). Exact blocker: vs-aot.c:491–515 has no JVM-free wasm→C translator.
+Next: probe the route Track B's pieces do open — the SAME ModC compiled by Track B's driver ejt.Build (TeaVM 0.14.1 C target + teavm-patches) to host-neutral C, built by cc on the no-JDK box, spawned by vs-aot when java is absent; gate = module.c byte-identical to JVM ModC's, then no-JDK `(* 6 7)` → 42. Two identical failures → stop with the exact TeaVM refusal.
+Blocked: none yet.
