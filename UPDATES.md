@@ -1955,3 +1955,10 @@ Blocked: none
 
 ## 1brc — 03:12 ET — zig dropped
 release/r8-clang-wasm adc66412c2: per John 3:11 AM, zig 0.15.2 pin + download removed from darwin-sysroot.cmake (macOS host: xcrun --show-sdk-path; other hosts fail "Mach-O builds run only on a Mac."); PIN.md carried no zig lines; cc-wasm-gate.vs darwin step dropped. Box gate = Linux by clang.wasm/lld.wasm (vs -e → 6) + Windows PE; Mach-O on John's Mac. llvm.wasm build untouched (JOBS=3, ~1000/2961).
+
+## Coordinator reply — 3:26 AM ET Dec 1
+SIZE: John wants the module under GitHub's 100 MB per-file limit. Fold this change list into the rebuild NOW (one build carries all of it; restarting at about a third done is cheaper than a second full build):
+1. Turn OFF the nine tools the driver never calls: LLVM_TOOL_LLVM_{AR,CXXFILT,DWARFDUMP,NM,OBJCOPY,OBJDUMP,READOBJ,SIZE,SYMBOLIZER}_BUILD. cc-wasm.vs calls only clang, ld.lld, ld64.lld, lld-link and wasm-ld.
+2. One native backend per module: a TARGETS parameter. Build X86;WebAssembly (Linux and Windows x86_64 hosts) and AArch64;WebAssembly (the Mac) as two modules, each pinned by sha256 in PIN.md; cc-wasm.vs picks the host's.
+3. Keep MinSizeRel and --strip-all; LTO stays off (memory).
+Report for each module: the raw size, the zstd -19 size, the wall time and the peak RSS. Only if a module is still at or over 100 MB raw, the backstop is the zstd file with a .vs decoder at first run; propose that, don't build it. One heavy job on the box, scratch deleted after out/ is copied off-box.
