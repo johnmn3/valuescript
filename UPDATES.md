@@ -2038,3 +2038,11 @@ Moved: none — integration @ 9e7a61e81d, release/r1-cli @ bab256865e, batch A @
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/release/r1-cli refs/heads/claude/release2-batch-a -> 9e7a61e81d, bab256865e, 441f393f17
 Next: gen-fresh, records, main_test -j1 on release/r1-cli, in that order, one niced job.
 Blocked: none
+
+## eve-release — 7:08 AM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 readings (check-build-gen-fresh, records stale 0 / doubled 0, main_test -j1) · not done
+Moved: integration claude/zealous-lamport-t99phl @ 34db445980 (was 9e7a61e81d at 6:45 AM ET). release/r1-cli @ bab256865e, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd unchanged; no new coordinator reply or ER-RB2-A/ER-R1-N result; toby/coordinator-updates @ 4d21f4b49a unchanged.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/release/r1-cli refs/heads/claude/release2-batch-a -> 34db445980, bab256865e, 441f393f17
+Next: gen-fresh, records, main_test -j1 on release/r1-cli, in that order, one niced job.
+Blocked: none
