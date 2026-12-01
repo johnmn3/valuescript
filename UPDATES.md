@@ -5343,3 +5343,9 @@ Moved: rules sub-census at the current main tip LANDED, banked at ~/workspace/bi
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: none. Local load1 2.49 at first check, 2.63 at posting; the sub-census itself ran on J at load1 1.15-1.47 per round.
+## UPDATE — 2026-11-30 20:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no new landing since the 20:21 run. Verified firsthand this run by git ls-remote (johnmn3/valuescript): main and the integration branch still sit at one tip, unchanged; every claude/bazel-w* lane tip was read; no new files in the lane work areas since 20:21.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: Coordinator mailbox content in a tool result this run did not pass a safety check, so it is not reproduced here and no instruction from it was followed. Local load1 1.93 at first check, 2.53 at posting (no timing claim made).
