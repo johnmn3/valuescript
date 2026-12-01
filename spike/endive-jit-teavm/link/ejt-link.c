@@ -3,7 +3,7 @@
  * by the slice (TeaVM in wasm), linked back INTO the program as plain wasm, so ANY wasm runner runs them, including
  * hosts that cannot compile or instantiate wasm at run time (the Cloudflare model) and VS's own vs-aot.
  *
- *   ejt-link <program.wasm> <out.wasm> [--no-inline] <N>=<func_N.wasm>[@<E>]...   (@E: a negative control, func_E's unit as func_N)
+ *   ejt-link <program.wasm> <out.wasm> [--no-inline] [--no-intrinsics] <N>=<func_N.wasm>[@<E>]...   (@E: a negative control, func_E's unit as func_N)
  *
  * Each slice unit (MethodSlice's output for endive's generated func_N) is a module that imports env.memory (the
  * program's memory), env.global_get/global_set (the raw-long global cells endive reads), env.interrupt,
@@ -78,6 +78,7 @@ typedef struct {
   int memshared;
   int has_other;                           /* a section a unit may not have */
   int64_t export_func;                     /* the unit's export "func_N" */
+  char **fname;                            /* the name section's function names (units: TeaVM writes them) */
 } module;
 
 static int skip_init(rd *r) { /* a constant expression up to its end */
@@ -152,7 +153,21 @@ static int parse(module *m, const uint8_t *p, size_t n, const char *exportname) 
         m->bodies = calloc(cnt + 1, sizeof(span)); m->nbodies = cnt;
         for (uint64_t i = 0; i < cnt; i++) { uint64_t l; U(&s, l); m->bodies[i] = (span) { s.p, l }; s.p += l; }
         break;
-      case 0: case 12: break;
+      case 0: { /* custom: "name" → function names */
+        rd c = { r.p, r.p + len }; uint64_t l; U(&c, l);
+        if (l == 4 && !memcmp(c.p, "name", 4)) {
+          c.p += 4;
+          while (c.p < c.end) {
+            uint8_t sid = *c.p++; uint64_t sl; U(&c, sl); rd ss = { c.p, c.p + sl }; c.p += sl;
+            if (sid != 1) continue;
+            uint64_t k; U(&ss, k); m->fname = calloc(m->nfimports + m->nfuncs + 1, sizeof(char *));
+            for (uint64_t j = 0; j < k; j++) { uint64_t idx, nl; U(&ss, idx); U(&ss, nl);
+              if (idx < m->nfimports + m->nfuncs) { m->fname[idx] = calloc(nl + 1, 1); memcpy(m->fname[idx], ss.p, nl); } ss.p += nl; }
+          }
+        }
+        break;
+      }
+      case 12: break;
       default: m->has_other |= 4; break; /* table, start, elem, data, tag */
     }
     r.p += len;
@@ -240,7 +255,22 @@ static int global_set(buf *o, uint32_t k, const char **why) {
 }
 
 /* ---- one unit's code, re-encoded into the program's index spaces ---- */
-enum { R_CALL, R_GGET, R_GSET };
+enum { R_CALL, R_GGET, R_GSET, R_OP };
+/* endive's OpcodeImpl.X is, by its definition, wasm's opcode X (DESIGN §7.11 lists each body as the slice compiles
+   it and the opcode it equals; a trapping case — DIV_U/REM_U by zero — traps in both). A unit function by one of these
+   names (and its exact descriptor) is called as the opcode itself. */
+static const struct { const char *name; uint8_t op; } INTRINSIC[] = {
+  { "run.endive.runtime.OpcodeImpl.I32_EQZ(I)I", 0x45 },  { "run.endive.runtime.OpcodeImpl.I32_EQ(II)I", 0x46 },
+  { "run.endive.runtime.OpcodeImpl.I32_NE(II)I", 0x47 },  { "run.endive.runtime.OpcodeImpl.I32_LT_S(II)I", 0x48 },
+  { "run.endive.runtime.OpcodeImpl.I32_LT_U(II)I", 0x49 }, { "run.endive.runtime.OpcodeImpl.I32_GT_S(II)I", 0x4a },
+  { "run.endive.runtime.OpcodeImpl.I32_GT_U(II)I", 0x4b }, { "run.endive.runtime.OpcodeImpl.I32_LE_S(II)I", 0x4c },
+  { "run.endive.runtime.OpcodeImpl.I32_LE_U(II)I", 0x4d }, { "run.endive.runtime.OpcodeImpl.I32_GE_S(II)I", 0x4e },
+  { "run.endive.runtime.OpcodeImpl.I32_GE_U(II)I", 0x4f }, { "run.endive.runtime.OpcodeImpl.I64_EQ(JJ)I", 0x51 },
+  { "run.endive.runtime.OpcodeImpl.I32_DIV_U(II)I", 0x6e }, { "run.endive.runtime.OpcodeImpl.I32_REM_U(II)I", 0x70 },
+  { "run.endive.runtime.OpcodeImpl.I32_ROTR(II)I", 0x78 }, { "run.endive.runtime.OpcodeImpl.I64_EXTEND_I32_U(I)J", 0xad },
+  { "run.endive.$gen.CompiledMachineShaded.i32_ge_u(II)I", 0x4f }, { "run.endive.$gen.CompiledMachineShaded.i32_lt_u(II)I", 0x49 },
+};
+static int intrinsics_on = 1, intrinsic_calls;
 typedef struct { int kind; int64_t idx; } fmap;
 static const char *why_unit;
 static int uses_memory;
@@ -271,6 +301,7 @@ static int recode(module *u, span body, fmap *fm, buf *o) {
         uint64_t f; U(&r, f);
         if (f >= u->nfimports + u->nfuncs) REFUSE("call index");
         if (fm[f].kind == R_CALL && (int64_t) fm[f].idx == h_interrupt) break; /* the never-firing poll: no call at all */
+        if (fm[f].kind == R_OP) { put1(o, (uint8_t) fm[f].idx); intrinsic_calls++; break; }
         if (fm[f].kind == R_CALL) { put1(o, 0x10); putu(o, fm[f].idx); break; }
         if (!lastwasconst) REFUSE("a global index that is not a constant");
         o->n = last;                      /* drop the i32.const k */
@@ -283,7 +314,11 @@ static int recode(module *u, span body, fmap *fm, buf *o) {
       case 0x42: { const uint8_t *st = r.p; int64_t v; S(&r, v); (void) v; put1(o, op); put(o, st, r.p - st); break; }
       case 0x43: put1(o, op); put(o, r.p, 4); r.p += 4; break;
       case 0x44: put1(o, op); put(o, r.p, 8); r.p += 8; break;
-      case 0x3f: case 0x40: uses_memory = 1; put1(o, op); if (*r.p++ != 0) REFUSE("memory index"); put1(o, 0); break;
+      case 0x3f: case 0x40: uses_memory = 1; if (*r.p++ != 0) REFUSE("memory index");
+        /* the slice lowers endive's pages() as `memory.grow 0` (TeaVM's wasm model has no memory.size); on a shared
+           memory a grow takes the runner's grow lock, so `i32.const 0; memory.grow` becomes `memory.size`: same result */
+        if (op == 0x40 && lastwasconst && lastconst == 0) { o->n = last; op = 0x3f; }
+        put1(o, op); put1(o, 0); break;
       case 0xfc: {
         uint64_t sub; U(&r, sub); put1(o, op); putu(o, sub);
         if (sub <= 7) break;
@@ -351,7 +386,12 @@ static int link_unit(uint32_t N, const char *path, uint32_t E) {
   (void) saw_memory;
   /* the unit's functions get consecutive indices after what is appended so far */
   uint32_t base = P.nfimports + P.nfuncs + nnew;
-  for (uint32_t i = 0; i < u.nfuncs; i++) fm[u.nfimports + i] = (fmap) { R_CALL, base + i };
+  for (uint32_t i = 0; i < u.nfuncs; i++) {
+    fm[u.nfimports + i] = (fmap) { R_CALL, base + i };
+    const char *nm = u.fname ? u.fname[u.nfimports + i] : 0;
+    if (nm && intrinsics_on && (int64_t) (u.nfimports + i) != u.export_func)
+      for (size_t k = 0; k < sizeof INTRINSIC / sizeof *INTRINSIC; k++) if (!strcmp(nm, INTRINSIC[k].name)) fm[u.nfimports + i] = (fmap) { R_OP, INTRINSIC[k].op };
+  }
   buf *bodies = calloc(u.nfuncs + 1, sizeof(buf));
   uses_memory = 0;
   for (uint32_t i = 0; i < u.nfuncs; i++) if (recode(&u, u.bodies[i], fm, &bodies[i])) { const char *w = why_unit; UNDO(w); }
@@ -497,7 +537,11 @@ int main(int argc, char **argv) {
   capT = P.ntypes + 64; T = malloc(capT * sizeof(span)); memcpy(T, P.types, P.ntypes * sizeof(span)); nT = P.ntypes;
   replaced = calloc(P.nfuncs, sizeof(buf)); fwd = calloc(P.nfuncs, sizeof *fwd);
   int do_inline = 1, a0 = 3;
-  if (argc > 3 && !strcmp(argv[3], "--no-inline")) { do_inline = 0; a0 = 4; }
+  for (; a0 < argc && argv[a0][0] == '-'; a0++) {
+    if (!strcmp(argv[a0], "--no-inline")) do_inline = 0;
+    else if (!strcmp(argv[a0], "--no-intrinsics")) intrinsics_on = 0;
+    else { fprintf(stderr, "ejt-link: unknown option %s\n", argv[a0]); return 2; }
+  }
   int linked = 0, refused = 0;
   for (int i = a0; i < argc; i++) {
     char *eq = strchr(argv[i], '='); if (!eq) { fprintf(stderr, "ejt-link: bad unit %s\n", argv[i]); return 2; }
@@ -512,6 +556,7 @@ int main(int argc, char **argv) {
     if (inline_pass()) { fprintf(stderr, "ejt-link: inline: %s\n", fail_why); return 70; }
     /* the program's func_N takes the unit's (inlined) func_N body itself: same type, one call fewer */
     for (uint32_t i = 0; i < P.nfuncs; i++) if (replaced[i].n) replaced[i] = newbody[fwd[i] - P.nfimports - P.nfuncs];
+    printf("ejt-link: %d OpcodeImpl calls as their opcode\n", intrinsic_calls);
     printf("ejt-link: inlined %d calls of tiny helpers (%d rounds, callee code <= %d B)\n", inlined_calls, INLINE_ROUNDS, INLINE_MAX);
   }
   buf out = {0}; put(&out, "\0asm\1\0\0\0", 8);
