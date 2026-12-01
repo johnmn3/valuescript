@@ -1,0 +1,62 @@
+From 401369a49ec208809963f9b9f1740a43e9e00ecf Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:46:22 +0000
+Subject: [PATCH 8/8] =?UTF-8?q?a=20view=20keeps=20a=20field's=20value=20on?=
+ =?UTF-8?q?ce=20read=20(work=20in=20progress=20=E2=80=94=20re-timing=20and?=
+ =?UTF-8?q?=20tests=20running):=20a=20reference=20field=20no=20longer=20re?=
+ =?UTF-8?q?builds=20its=20child=20view=20on=20every=20read?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ src/eve/view.cljc | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/src/eve/view.cljc b/src/eve/view.cljc
+index b0cbbb8..5d5789e 100644
+--- a/src/eve/view.cljc
++++ b/src/eve/view.cljc
+@@ -165,15 +165,26 @@
+ ;; a deftype's view: its sister over a field source reading the pinned block
+ ;; ---------------------------------------------------------------------------
+ 
+-(deftype SlabSource [raw desc cell fl]
++(deftype SlabSource [raw desc cell fl fc]
+   source/IFieldSource
+   ;; *slab-values* so serialized fields stay eve collections and wrap can
+   ;; answer a view / IFlatHandle (glojure's reader-of otherwise materializes
+   ;; a host set, and (field p :extra) failed satisfies? IFlatHandle).
+   ;; ONE field, read in place (John, 2026-12-01): a field read no longer
+   ;; reads every field of the block into a map to pick one.
+-  (-field [_ kw] (wrap (in cell (fn [] (binding [record-context/*slab-values* true]
+-                                         (sister/field-value desc raw kw)))) cell))
++  ;; and read ONCE a view: the version is pinned and immutable, so the field's
++  ;; value — a child view for a reference field — is kept in fc (MEASURED before,
++  ;; JVM: a reference field read built a new child view each time, 1,655-1,748 ns
++  ;; and about 3,100 bytes a read). A race fills the same value twice.
++  (-field [_ kw]
++    (let [c @fc
++          x (get c kw ::none)]
++      (if (identical? x ::none)
++        (let [x (wrap (in cell (fn [] (binding [record-context/*slab-values* true]
++                                        (sister/field-value desc raw kw)))) cell)]
++          (vswap! fc assoc kw x)
++          x)
++        x)))
+   (-field-map [_]
+     (into (array-map) (map (fn [[k x]] [k (wrap x cell)]))
+           (in cell (fn [] (binding [record-context/*slab-values* true]
+@@ -197,7 +208,7 @@
+ ;; host that does not
+ (defn- deftype-view [raw desc cell]
+   ((or (sister/view-factory (:type-key desc)) (:factory desc))
+-   (SlabSource. raw desc cell (volatile! nil))))
++   (SlabSource. raw desc cell (volatile! nil) (volatile! {}))))
+ 
+ ;; ---------------------------------------------------------------------------
+ ;; collection views
+-- 
+2.43.0
+

@@ -46,3 +46,11 @@ eve, JVM, one thread · 10:29 AM ET · load 0.92 1.47 2.20
    ROW field read of a value constructed outside a swap (nn c) ns 1.3 bytes 0.0
    ROW construct outside a swap (->Gadget i "g") ns 486.8 bytes 1008.0
 load at end 1.49 1.48 2.09
+
+== READS OF A VALUE READ OUT OF AN ATOM, by field kind — five processes a side — 10:46 AM ET (view_read_bench.clj; base 6f52953 against 7d87bf8; a jank test run beside it, load 1.1-2.3)
+  primitive field:   base 1.6 1.7 1.2 1.2 12.4 ns · view 1.3 12.0 1.2 13.9 1.7 ns — the 12-14 ns process appears on the BASE too: not the view. No change (the field is cached at construction on both).
+  serialized field:  base 2.0 0.3 0.3 1.7 1.7 · view 1.8 14.0 1.9 0.4 2.6 — the same.
+  reference field:   base 2,563 2,366 2,574 2,612 2,450 ns and 4,312-4,360 bytes a read · view 1,738 1,689 1,725 1,748 1,655 ns and 3,072-3,168 bytes. About 1.45x, no overlap — one field read in place. STILL 1.7 us and 3 KB a read: each read builds a new child view.
+  a field of the referenced value: base 2,340-2,510 · view 1,583-1,847 ns.
+  the earlier 'possible slowdown' is withdrawn: it was a two-way split of the JIT's that the base shows as well.
+  NEXT (patch 8, untested at this commit): the view keeps a field's value once read.
