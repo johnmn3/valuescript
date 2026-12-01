@@ -122,3 +122,13 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             Next (diagnostic): VS_TIME renamed VS_MESH_TIME (a VS_MESH_ name stays out of the snapshot's key), the
             second and third runs carry VS_MESH_STATS=1 VS_MESH_TIME=1 (stderr to the log), the stats name whether the
             module object came from its memo; the gate prints HOME/USERPROFILE/XDG_CACHE_HOME.
+run 46613474974 (63d7a13436c, cache restored by prefix): FAIL, t2 67 ms (needs <= 50). First run (vs.cmd) 6 in 4854 ms;
+            second 6 in 67 ms, third 33 ms; five more warm 36 32 30 29 29 ms; spawn floor 6 ms; mesh spawned 103 43 33.
+            Named: the second run's mesh "module 31.7 ms ... memo 0" (asked vs-aot --build for the object itself: the
+            first run's front reached the object another way and wrote no memo); every later run "module 0.9 ... memo 1".
+            vs.exe reaches the mesh in 5.8 ms; main_end 12.2-12.8 ms; snapshot restore 8.1-8.5 ms. HOME unset, USERPROFILE
+            C:\Users\runneradmin. git diff --quiet HEAD 512 ms (only on the first run's certify). traps p 134 · g 134 · a 134
+            · q 1 · s 3. What the warm run reuses: the compiled program's native object and the post-boot memory snapshot;
+            it runs the program's main every time (no answer is replayed).
+            Next (fix): after the first run certifies the -e entry, vs.exe asks the embedder once with
+            VS_MESH_PRECOMPILE_ONLY=1 (object answered, memo written, nothing run), so the second run hits the memo.
