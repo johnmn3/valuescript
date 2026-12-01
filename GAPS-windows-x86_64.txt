@@ -1,2 +1,7 @@
 GAP: core+lib derive failed
+GAP: core+rx derive failed
+GAP: core+rx+lib derive failed
+GAP: attach-sourcemap compile failed
+GAP: eval-any compile failed
+GAP: eval-snap compile failed
 GAP: windows-x86_64 AOT object build or pack failed; shipping binaries only if present
