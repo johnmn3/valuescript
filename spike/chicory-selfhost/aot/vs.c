@@ -42,6 +42,11 @@
 #include <time.h>
 #include <unistd.h>
 #include "sha256.h"
+#if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
+  #define st_mtim st_mtimespec
+  #define st_atim st_atimespec
+  #define st_ctim st_ctimespec
+#endif
 
 #ifndef VS_ROOT
 #define VS_ROOT ""
@@ -352,9 +357,23 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   const char *otmp = getenv("TMPDIR");
   char saved[PATH_MAX];
   snprintf(saved, sizeof saved, "%s", otmp ? otmp : "");
-  setenv("TMPDIR", tmp, 1);   /* Windows: the host's C:/…; vs-load hands the guest /C:/… (vs_guest_env) */
+  /* …but not <dir> itself: <dir> is the tree's path %-escaped, and LLVM's temporary-file model replaces each '%' of
+   * TMPDIR with a random character, so a clang under it cannot make a temporary (MEASURED 2026-11-30 8:05 PM ET, R8:
+   * CC=clang, the front's 1319-object link died "clang: error: unable to make temporary file"; gcc does not care).
+   * The scratch is <dir>'s parent (the same file system, no '%' added) /tmp.<pid>. */
+  char ttmp[PATH_MAX + 32];
+  {
+    snprintf(ttmp, sizeof ttmp, "%s", dir);
+    char *sl = strrchr(ttmp, '/');
+    if (sl && sl != ttmp) *sl = 0;
+    size_t l = strlen(ttmp);
+    snprintf(ttmp + l, sizeof ttmp - l, "/tmp.%ld", (long) getpid());
+    mkdirs(ttmp);
+  }
+  setenv("TMPDIR", ttmp, 1);   /* Windows: the host's C:/…; vs-load hands the guest /C:/… (vs_guest_env) */
   int built = rebuild_in(tmp, builder, entry, list, log, wasm);
   if (otmp) setenv("TMPDIR", saved, 1); else unsetenv("TMPDIR");
+  rm_tree(ttmp);
   if (!built) return 0;
   if (!manifest_write(list, man)) { fprintf(stderr, "vs: the front's manifest (log %s)\n", log); return 0; }
   snprintf(dst, sizeof dst, "%s/front.wasm", dir);
