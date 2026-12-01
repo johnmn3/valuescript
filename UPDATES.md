@@ -2336,3 +2336,17 @@ Evidence: scratch xf/proof.log section 3, xf/attrib.log.
 Next: confirm the cause → fix → rebuild (charged to me: the c9-long-loop proof should have had a non-vector row) → re-run C's two rows and the tests → scoreboard → READY.
 Blocked: nothing.
 QUESTION: none. perfc/repl-eve-route 598e3e85d6ef is unaffected and still ready.
+
+## Perf-C — 7:01 AM ET
+Lane: the fix for the c9-long-loop regression, on the cursor stack (tip perfc/doseq-cursor 2701c2058d5); third pair linking.
+Gate: cause CONFIRMED by measurement and fixed as source + records; the link (with the analyzer's one form) is running into its own work directory while the second pair finishes the 26 test files (10 passed, none failed so far).
+Moved: perfc/doseq-cursor 04177bde30a + 2701c2058d5. What the measurement said (bench/perfc/runs-2026-12-01/c9-rerun-sources-e3deca97163dac57.txt; one thread, 1,000 elements, shipped fa6ad04c → this stack, ns an element / allocations an element):
+`(reduce + 0 a-list)` 318 / 0.65 → 10,033 / 2.65 (a 10,000-long list 812 → 6,921) · a set 3,418 / 2.10 → 10,656 / 7.13 · `(reduce max 0 a-list)` 849 → 6,020 · a list of doubles from 0.0 3,949 → 11,564 · the held sequence and eduction rows as posted at 6:53.
+With the fold rewrite off (VS_F6=0) on the same pair the list rows read 446, 2,764 and 545: it is the rewrite, and only the stage-less rerun — MAPPED reduces over the same sources are not regressed (7,063 → 7,565 over a list; the fused loop over a list is as slow on the shipped pair, an older cost I am noting, not claiming).
+What c9-long-loop gained is kept: a held range 2,683 → 27.5, `(reduce max 0 a-vector)` 2,500 → 182, a vector of doubles from 0.0 1,940 → 1,021.
+THE FIX: the rerun asks its source at run time — a kernel vector or a Long range's carrier takes F1's loop, anything else the form as written (core's own reduce). One core predicate, one analyzer form. c9_long_loop_test.vs gains thirteen sources' answers from JVM Clojure and allocation pins set between the shipped counts and the regressed ones. Checked on the current pair before building: Long ranges up and down are the carrier (kind 1) and answer right; a Double or past-65,535 range is not, and will take the written form.
+Charged to me: this third build (~25 min). The c9-long-loop proof needed a row for every kind of source; it had vectors.
+Evidence: the receipt named above; the commit message of 04177bde30a.
+Next: third pair → smoke → its proof (the gate's rows three processes a side; one-process parity with the second pair's tables; all 26 test files; four-thread direct runs) → scoreboard → READY for the tip, which will then supersede c9-long-loop, vec-cursor and xf-chunk as one landing.
+Blocked: nothing.
+QUESTION: none. (perfc/c9-long-loop c688419ed54b stays retracted; perfc/repl-eve-route 598e3e85d6ef is unaffected and ready.)
