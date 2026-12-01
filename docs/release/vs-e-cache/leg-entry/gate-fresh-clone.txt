@@ -1,0 +1,18 @@
+=== 2026-11-30 21:13:40 ET load 6.58 13.57 30.70 · fresh depth-1 clone of bazel-grok/jolt-clj-body-e-leg @ a619523e6f (main 7895821ccc merged) · 0 files in spike/chicory-selfhost/aot/out (absent) · XDG_CACHE_HOME=/tmp/e-gate2/cache (empty) · wasmtime 45.0.1 (83166ba31 2026-06-05)
+--- run 1: bin/vs -e "(+ 1 2 3)"
+6
+
+real	1m56.936s
+user	2m21.469s
+sys	0m6.957s
+--- run 2: bin/vs -e "(+ 1 2 3)"
+6
+
+real	0m0.052s
+user	0m0.026s
+sys	0m0.007s
+=== 21:15:43 ET load 9.79 12.16 28.08 · 15 warm runs each, ms, sorted
+bin/vs -e "(+ 1 2 3)": 29 30 31 32 33 33 34 34 35 36 37 37 39 40 43 
+floor, wasmtime run --allow-precompiled on the entry's e.cwasm alone: 25 25 25 26 27 27 27 27 29 29 32 34 36 37 38 
+the leg's -e (VS_RUN_CACHE=0), 3 runs: 5728 5622 6572 
+=== (a repeat of the two-run protocol on a second empty cache, 21:16 ET, was stopped at the coordinator's 9:11 PM ET condition, before its first run ended)
