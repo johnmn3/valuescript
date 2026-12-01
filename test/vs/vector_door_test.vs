@@ -41,6 +41,8 @@
     (is (thrown? Exception (sum (vec (concat (range 5) [:a] (range 5 10))))))
     (is (thrown? Exception (sum-inc (vec (concat (range 5) [nil] (range 5 10))))))))
 
+;; The allocation pins are ONE worker's (VS_MAX_THREADS=1): with more, C9 splits a plain (reduce + 0 v) into subvec slices, which
+;; take C9's checked step, not the door (P2b's note: reading [lo, hi) of the parent across workers is the follow-up).
 ;; P2b (2026-11-30): the two bar sites as C9 and PAR emit them — v a parameter (above) and v built by a let in the defn; C9's
 ;; rerun (the code a one-worker C9 site runs: one slice plan, so prog-h-c9-site-s reruns the written form) is F1's door, and
 ;; the mapped site, re-spelled by C9 as a reduce of an eduction, reaches the door through f1-view-site. An overflow is
@@ -50,8 +52,10 @@
 (defn sum-of [v] (reduce + 0 v))
 
 (deftest the-bar-sites-let-bound-and-the-rerun-contract
-  (let [[r n] (allocs (fn [] (sum-let 1000)))] (is (= 499500 r)) (is (< n 50)))
-  (let [[r n] (allocs (fn [] (sum-inc-let 1000)))] (is (= 500500 r)) (is (< n 50)))
+  ;; the let-bound twins build their vector in the call: their reduce's allocations are the call's less the build's
+  (let [[_ b] (allocs (fn [] (count (vec (range 1000)))))]
+    (let [[r n] (allocs (fn [] (sum-let 1000)))] (is (= 499500 r)) (is (< (- n b) 50)))
+    (let [[r n] (allocs (fn [] (sum-inc-let 1000)))] (is (= 500500 r)) (is (< (- n b) 50))))
   (testing "a sum past Long/MAX_VALUE throws as the serial reduce"
     (is (thrown? Exception (sum-of (assoc (vec (repeat 1000 0)) 500 9223372036854775807 501 1)))))
   (testing "a sum whose partial passes 2^62 answers the serial value"

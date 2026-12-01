@@ -28,6 +28,32 @@
 >    (overflow throws, a 2^62-passing partial answers serially, Doubles round serially). long_loop_test unchanged.
 >
 > Dropped from P2's list: the `par-inner` half of the F6-offer gate (F6 is not inside PAR's closure).
+>
+> **RESULT (probe pair 243b587546a53af5, records of 128871375796 = branch on integration 4b7953317bd8; base = the tree's
+> shipped pair 4ce95931 — integration added records but no relink; core 6f92f3d91cf88bc6; one worker; probes through
+> `/home/user/bin/probe`; receipts `p2b-side-*.txt`, `p2b-bars-243b.txt`, `p2b-mfs-ab.txt`):**
+>
+> | bar, ns / allocations an element | base 4ce95931 (3 runs) | probe 243b5875 (6 runs, 2 sittings) | bar |
+> | --- | --- | --- | --- |
+> | `(reduce + 0 (map inc v))` | 1,518 / 1,487 / 1,517 · 1.64 | 31.4 / 33.4 / 30.7 · 30.7 / 30.8 / 30.6 · 0.006 | ≤ 30: **at it (+0.6–3)** |
+> | `(reduce + 0 v)` | 1,918 / 1,612 / 2,146 · 1.65 | 40.7 / 48.0 / 41.0 · 45.2 / 41.1 / 40.0 · 0.015 | ≤ 30: **NOT MET, +10–18** |
+>
+> The step-less site's gap is the C9 site itself: every call runs `prog-h-c9-site-e` → `prog-h-c9-site-s` →
+> `prog-h-fold-slices-of` (a `split`, a subvec of the whole vector, the slices vector) and only then the rerun — ~10 µs a
+> call, 15 allocations a call, before the door loop runs. The mapped site (PAR, whose emitted go test is `available
+> processors < 2` → its sequential arm) pays none of it and sits at the door's own cost. Closing it is C9's go test, outside
+> this unit's fence: at one available processor the site should run REDO without building a slice plan — PAR's spelling.
+> dispatch_rows (n 1000 / 4096): core-chain 1,447–1,666 → 27–33 · heavy-chain 1,450–1,937 → 27–35 · plain 1,591–2,311 →
+> 30–46 · bit-and-chain 215–229 → 27–32. fuse_rows: no row slower (map-filter-sum read 16–17 against 14–15 in the loaded
+> sitting; interleaved A/B at load 1.5–2.8: base 14.6 / 18.0 / 14.2, probe 13.6 / 14.5 / 13.7); faster: sum-map 13 → 2.2,
+> closure-local 14 → 2.3, param-read 13 → 2.4, sequence-reduce 14.5 → 2.9, reduce-max 12.9 → 1.8, take-while 176 → 167.
+>
+> Let-bound twins (each call also builds `(vec (range 1000))`): 3,405–4,433 → 1,636–2,004 and 2,733–3,057 → 1,171–1,390.
+> `let-plain` still allocates 1.34 an element against `let-map-inc`'s 0.265 (the same build): NOT explained here.
+> vector_door_test under `vs test` (default worker count): 21/5 — the five reds are its allocation pins, answers all right.
+> Printed (`vd_print`): `(sum v)` 1,772 allocations for 1,000 elements, `(sum-inc v)` 6 — with more than one available
+> processor C9 splits the plain site into subvec slices, whose `f6-c9-vec-test` refuses (not a T_VEC root) and runs C9's
+> checked step. The pins are ONE worker's; the W-slice door ([lo, hi) of the parent) is the follow-up the coordinator named.
 
 Wave 8, unit P2 (`docs/wave8-perf/PLAN.md` on `perfc/wave8-scope`, mechanism M3). Branch `perfc/p2-raw-reads`, cut from
 `3bfc095ecd414e0f658367a8ec2f037c592c676c`. Every line cite below is at that commit.
