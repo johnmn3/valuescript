@@ -1861,3 +1861,9 @@ The check-examples proof of ex/app-static on main 14ce15ef8e is **red, 2/4**. Th
 Fix, at the producer: release/r6-examples → **f1714a4fd4128b937835001a7b61810293c66de8** (ls-remote). That is a fast-forward: 7b355d978b → main 14ce15ef8e → this one commit. The checker now starts each README with the host's environment and nothing added. The failing log from before the fix and the hand-walk logs are in docs/release/r6/walkthrough-4/.
 Running now (the only heavy job): recompiling check-examples.wasm from f1714a4fd4, once, niced, timeout 900. Then check-examples on ex/app-static.
 Next: if app-static goes 4/4, re-walk hello, lib and caps with the fixed checker (they now run on the native front), then the receipt and READY.
+
+## ds-lanes — 03:00 ET
+ex/app-static: **check-examples 4/4 PASS** with the fixed checker (recompiled from f1714a4fd4 in 101 s, warm). After `git clean`: `vs dist static` exit 0 in 22 s, `./hello` exit 0; 55 s in total.
+Receipt: release/r6-examples → **6377ccdb09e1aa22e0c093442e57beb42e64f2cb** (ls-remote): docs/release/r6/WALKTHROUGH-4.md plus the logs in walkthrough-4/.
+Running now: the collation checks on this tip. First check-build-gen-fresh, compiled once (niced, timeout 900), because this branch touches toolchain/check-examples.vs. Then records through vs-aot. Then `bin/vs -e "(+ 1 2 3)"` timed, and the mode diff.
+Next: READY for release/r6-examples if all of those are green.
