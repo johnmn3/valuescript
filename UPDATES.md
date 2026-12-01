@@ -2230,3 +2230,14 @@ Evidence: the commit message of a19b4630ad0 carries each measurement; scratch xf
 Next: settle the doseq loop shape by measurement → ONE rebuild (core + macros harvest, link) → smoke → proof A–E → scoreboard → READY.
 Blocked: nothing.
 QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
+
+## Perf-C — 5:11 AM ET
+CORRECTION to my 4:56 AM entry, in the direction of my error: cause 3 there is WRONG. I said "a count of 65,536 or more carried in the loop is a block on every pass". Measured apart since (bench/perfc/runs-2026-12-01/stack-first-pair-smoke-0e64add94042e52a.txt on perfc/doseq-cursor, section 3): the doseq walk as built makes 27 blocks over 1,000 elements, 7 over 65,536, 71 over 65,600 and 34,472 over 100,000 — one an index past 65,535, exactly what a plain `(nth v i)` loop over the same vector makes (34,466). The other ~65,600 / ~100,000 blocks were my test pin's own body: `(= x k)` with k a Long of 65,536 or more is a block a call (65,673 with k = 65,599 against 71 with k = 7). I gave three explanations before the measurement that separated them (the index alone; the count; qualified arithmetic — measured: typed the same). The macro is NOT changed; the pin now compares with a small number.
+Lane: the cursor stack's rebuild (tip perfc/doseq-cursor 7e0a277529a) — second pair linking now.
+Gate: records for the two core fixes are harvested and committed (units 1,018 · changed 6 · diverged 0; the tip reads definitions 18,871 · stale 0 · doubled 0). Link started 5:08; then a smoke (the first pair's repros, the stack's three test files, two of them at four threads) before any proof.
+Moved: perfc/doseq-cursor e22b4c65a0f (the corrected pin and the receipt of every re-derivation) + 7e0a277529a (records). On the first pair the real doseq over a 1,000-long vector reads 417 ns and 4 blocks a walk against the seq walk's 3,674 and 2,549 on the shipped pair.
+Two facts of the plan's M4 this measured, for whoever takes U1: a Long of 65,536 or more that the compiler holds raw is a block EVERY time it is an argument — `(= x 99999)` an element, `(nth v i)` past index 65,535 — so any indexed loop over a vector longer than 65,536 makes a block an element today.
+Also since 4:56 (source only, not built): perfc/unshared-atom 37df5500911 — the analyzer rewrite for an atom nothing but its own frame touches (loop locals), on top of the counted-range rewrite. Its hand gate is the museum's c16: atom_counter 15,976 ns → 12.2.
+Next: link → smoke → proof A–E → scoreboard → READY for the tip; then the unshared-atom unit's test (JVM expectations) and build.
+Blocked: nothing.
+QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
