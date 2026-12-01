@@ -2,18 +2,17 @@
 # Publishes to branch r8-artifacts/engine-native of this repo — not a tag or a Release — the same shape as
 # r8-artifacts/llvm-wasm. bin/vs fetches the host's tarball by sha256 (toolchain/engine-prebuilt/pin.h).
 #
-# darwin-aarch64: macos-14 when that image still exists (John 2026-12-01: "built on a macos-14 runner"). The macos-14
-# image was scheduled to retire on 2026-11-02; if the label is refused, re-run with the macos-15 input (also Apple
-# silicon). darwin-x86_64: macos-15-intel. linux-aarch64: ubuntu-24.04-arm. Windows: as far as the port goes; a job
-# failure is recorded, not a failed workflow (fail-fast: false).
+# darwin-aarch64: macos-15 (Apple silicon). macos-14 was requested (John 2026-12-01) but that runner image was retired
+# on 2026-11-02; the dispatch input can override the label. darwin-x86_64: macos-15-intel. linux-aarch64:
+# ubuntu-24.04-arm. Windows: as far as the port goes; fail-fast is false so a gap is recorded, not a failed workflow.
 name: engine-prebuilt
 on:
   workflow_dispatch:
     inputs:
       darwin_arm_runner:
-        description: 'runner label for darwin-aarch64 (macos-14 preferred)'
+        description: 'runner label for darwin-aarch64 (macos-15; macos-14 retired 2026-11-02)'
         type: string
-        default: macos-14
+        default: macos-15
   push:
     branches: [release/r8-clang-wasm]
     paths:
@@ -41,7 +40,7 @@ jobs:
           - host: linux-aarch64
             os: ubuntu-24.04-arm
           - host: darwin-aarch64
-            os: macos-14
+            os: macos-15  # macos-14 retired 2026-11-02; Apple silicon, same as macos-14
           - host: darwin-x86_64
             os: macos-15-intel
           - host: windows-x86_64
@@ -104,10 +103,35 @@ jobs:
           echo "image=$ImageOS ${ImageVersion:-}"
           uname -a
           echo "RUNNER_OS=$RUNNER_OS RUNNER_ARCH=$RUNNER_ARCH"
+      - name: pinned clang.wasm (r8-artifacts/llvm-wasm)
+        if: runner.os != 'Windows'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eux
+          c="${XDG_CACHE_HOME:-$HOME/.cache}/vs/cc-wasm"
+          mkdir -p "$c"
+          git clone --depth 1 --branch r8-artifacts/llvm-wasm \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/llvm-art
+          case "$(uname -m)" in aarch64|arm64) mod=llvm-aarch64-o2.wasm ;; *) mod=llvm-x86_64-o2.wasm ;; esac
+          if command -v zstd >/dev/null && [ -f /tmp/llvm-art/$mod.zst ]; then
+            zstd -dqf /tmp/llvm-art/$mod.zst -o "$c/$mod"
+            zstd -dcq /tmp/llvm-art/resource.tar.zst | tar -xf - -C "$c"
+          else
+            gzip -dc /tmp/llvm-art/$mod.gz > "$c/$mod"
+            gzip -dc /tmp/llvm-art/resource.tar.gz | tar -xf - -C "$c"
+          fi
+          ls -lh "$c/$mod" "$c/resource"
+          echo "VS_CC_WASM=$c/$mod" >> "$GITHUB_ENV"
+          echo "VS_CC_WASM_RESOURCE=$c/resource" >> "$GITHUB_ENV"
+          echo "GH_TOKEN=${GITHUB_TOKEN}" >> "$GITHUB_ENV"
       - name: build and pack
         id: pack
         env:
           VS_PREBUILT: '0'
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eux
           dest="$RUNNER_TEMP/engine-prebuilt"

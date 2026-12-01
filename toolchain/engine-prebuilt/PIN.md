@@ -17,8 +17,8 @@ A host with no pin, a digest mismatch, `VS_PREBUILT=0`, or `VS_ENGINE=wasmtime` 
 build (`vs_boot`).
 
 Built by `.github/workflows/engine-prebuilt.yml` (`workflow_dispatch`, or a push that changes the engine or the
-pinned front/kernel wasm). `darwin-aarch64` is built on `macos-14` when that runner image is still available, else
-`macos-15` (both Apple silicon). `darwin-x86_64` is built on `macos-15-intel`. `linux-aarch64` is built on
+pinned front/kernel wasm). `darwin-aarch64` is built on `macos-15` (Apple silicon). The `macos-14` image was retired on 2026-11-02, so a
+macos-14 runner is no longer available; the architecture and first-run artifact are the same. `darwin-x86_64` is built on `macos-15-intel`. `linux-aarch64` is built on
 `ubuntu-24.04-arm`. Windows is taken as far as the port goes; gaps are in the receipt and in the workflow summary.
 
 The pins in `pin.h` are filled after a publish commit lands on `r8-artifacts/engine-native`. A pin-only commit does
