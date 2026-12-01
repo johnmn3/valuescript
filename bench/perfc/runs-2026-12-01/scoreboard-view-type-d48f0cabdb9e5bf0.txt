@@ -1,0 +1,157 @@
+THE SCOREBOARD (bench/perfc/scoreboard.vs over bench/perfc/prim_rows.clj; VS ns · JVM ns · ratio; three processes a side) — perf-C, 2026-12-01 12:21 PM ET
+shipped fa6ad04c38609363: GEOMEAN VS÷JVM x16.1 · the cursor stack's pair 7f48f131a75a4710 (perfc/doseq-cursor): x13.1 · this pair d48f0cabdb9e5bf0 (perfc/view-type = that stack + the in-flight view): x7.9 — 31 rows, answers 31/31 on each
+
+== shipped
+scoreboard shipped · tree c8abaf3cf9fa · pair fa6ad04c38609363 · 4 cores · 08:24:40 AM ET · load 0.56 0.95 1.13
+vs-aot: building module da11cb2dcb37 (key 862942c1ec19) ahead of time
+vs-aot: emitted the universal C in 4801 ms
+vs-aot: 762 C files for linux-x86_64: 327 from the object cache, 435 to compile, 4 at a time
+vs-aot: compiled in 34014 ms, linked in 1524 ms
+scoreboard: VS 1/3 · 31 rows
+scoreboard: VS 2/3 · 31 rows
+scoreboard: VS 3/3 · 31 rows
+scoreboard: JVM 1/3 · 31 rows
+scoreboard: JVM 2/3 · 31 rows
+scoreboard: JVM 3/3 · 31 rows
+scoreboard: JVM answers 1/1 · 31 rows
+scoreboard: prim_rows · 2026-12-01 08:25 AM ET
+  machine: Intel(R) Xeon(R) Processor @ 2.10GHz · 4 cores · 16473216 kB · load 2.23 1.33 1.25 → 1.28 1.13 1.16
+  tree: c8abaf3cf9fa · builder fa6ad04c38609363 (the tree's shipped pair) · wasmtime 45.0.1 (83166ba31 2026-06-05) · openjdk version "21.0.13.1" 20
+  VS:   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 /home/user/wt-xf/bin/vs run bench/perfc/prim_rows.clj 100000 × 3
+  JVM:  clojure -M -i bench/perfc/prim_rows.clj -e (perfc.prim-rows/-main "1000000") × 3
+row                  VS ns [lo–hi]                      JVM ns [lo–hi]               VS÷JVM     answers
+record-new           14524.6 [12660.6–14666.4]          8.0 [7.8–8.0]                ×1813.4    agree
+char-scan            1607.9 [1504.2–1641.0]             1.4 [1.2–2.5]                ×1167.1    agree
+multimethod-call     18364.2 [17905.7–20510.5]          20.4 [17.8–25.7]             ×898.4     agree
+list-walk            6750.4 [6626.1–6991.6]             7.9 [7.2–7.9]                ×853.6     agree
+vec-assoc            31653.2 [30847.6–31841.8]          70.2 [68.6–76.9]             ×450.7     agree
+protocol-mono        1743.6 [1609.1–1747.0]             4.4 [4.3–4.4]                ×397.3     agree
+vec-reduce           1663.7 [1609.3–1999.3]             5.0 [4.8–6.2]                ×332.3     agree
+atom-swap            6221.0 [5904.3–6226.8]             19.6 [18.9–20.5]             ×317.2     agree
+vec-seq-walk         5189.5 [4772.1–5398.2]             20.3 [16.3–21.1]             ×255.1     agree
+record-field         1017.1 [1009.6–1114.0]             4.0 [4.0–4.1]                ×251.9     agree
+protocol-bi          1763.2 [1653.0–2066.8]             9.3 [9.0–10.0]               ×190.3     agree
+vec-nth              910.9 [879.4–986.9]                7.2 [7.1–8.3]                ×125.8     agree
+map-get-int          3264.8 [3046.3–3430.6]             27.2 [22.5–27.3]             ×119.9     agree
+kw-eq                29.4 [27.0–30.1]                   0.4 [0.4–0.4]                ×75.6      agree
+vec-conj             1301.0 [1291.8–2014.0]             28.4 [26.8–34.7]             ×45.8      agree
+str-concat           1624.8 [1583.0–2173.7]             59.0 [53.4–67.1]             ×27.5      agree
+map-assoc            2397.1 [2224.7–2693.3]             100.0 [99.2–101.5]           ×24.0      agree
+aset-long            11.9 [11.6–13.7]                   0.9 [0.9–1.7]                ×13.6      agree
+aget-long            12.1 [11.8–13.7]                   1.3 [1.2–2.0]                ×9.0       agree
+long-add             1.1 [1.1–1.2]                      0.5 [0.4–0.7]                ×2.2       agree
+double-cmp           2.1 [2.1–2.3]                      2.1 [2.1–2.2]                ×1.0       agree
+double-mul-add       2.1 [2.1–2.3]                      2.1 [2.1–2.3]                ×1.0       agree
+double-add           0.6 [0.6–0.7]                      0.6 [0.6–0.6]                ×1.0       agree
+lazy-map-reduce      12.9 [12.6–21.6]                   21.2 [20.1–28.6]             ×0.6       agree
+defn-call-long       1.6 [1.5–1.6]                      4.5 [4.1–4.6]                ×0.4       agree
+alloc-vec2           1.2 [1.0–1.6]                      4.9 [4.7–5.2]                ×0.2       agree
+alloc-map2           1.2 [1.0–1.2]                      5.0 [4.8–5.2]                ×0.2       agree
+kw-lookup            1.2 [1.0–1.2]                      6.0 [5.9–6.2]                ×0.2       agree
+defn-call-double     2.1 [2.1–2.2]                      10.7 [10.0–10.7]             ×0.2       agree
+hof-call             1.5 [1.4–2.1]                      10.3 [10.3–10.9]             ×0.1       agree
+closure-call         1.6 [1.4–1.7]                      14.1 [14.0–20.2]             ×0.1       agree
+scoreboard: GEOMEAN VS÷JVM ×16.1 · 31 rows · 3 processes a side · answers 31/31
+rc 0 · 518 s · 08:33:18 AM ET · load 1.28 1.13 1.16
+
+== the cursor stack (tool fixed: its last row's format)
+scoreboard stack2 · tree 9af898bfec14 · pair 7f48f131a75a4710 · 4 cores · 09:09:48 AM ET · load 0.61 0.62 0.81
+vs-aot: building module d26cdd263461 (key d0654ea6c679) ahead of time
+vs-aot: emitted the universal C in 4408 ms
+vs-aot: 762 C files for linux-x86_64: 643 from the object cache, 119 to compile, 4 at a time
+vs-aot: compiled in 17905 ms, linked in 504 ms
+scoreboard: VS 1/3 · 31 rows
+scoreboard: VS 2/3 · 31 rows
+scoreboard: VS 3/3 · 31 rows
+scoreboard: JVM 1/3 · 31 rows
+scoreboard: JVM 2/3 · 31 rows
+scoreboard: JVM 3/3 · 31 rows
+scoreboard: JVM answers 1/1 · 31 rows
+scoreboard: prim_rows · 2026-12-01 09:10 AM ET
+  machine: Intel(R) Xeon(R) Processor @ 2.10GHz · 4 cores · 16473216 kB · load 1.23 0.76 0.85 → 1.08 0.98 0.93
+  tree: 9af898bfec14 · builder 7f48f131a75a4710 (probe pair) · wasmtime 45.0.1 (83166ba31 2026-06-05) · openjdk version "21.0.13.1" 2026-11-17
+  VS:   VALUESCRIPT_PATH=/tmp/claude-0/-home-user/247a7f97-8247-50b2-ae9d-560ceaf9eb14/scratchpad/xf/w3/link/byform.wasm VS_ENGINE=wasmtime VS_MAX_THR
+  JVM:  clojure -M -i bench/perfc/prim_rows.clj -e (perfc.prim-rows/-main "1000000") × 3
+row                  VS ns [lo–hi]                      JVM ns [lo–hi]               VS÷JVM     answers
+record-new           12762.3 [12624.5–14367.5]          8.0 [7.8–9.5]                ×1598.3    agree
+multimethod-call     18821.9 [18779.1–19599.8]          16.7 [15.9–17.1]             ×1124.3    agree
+char-scan            1532.0 [1520.0–1615.7]             1.4 [1.4–1.4]                ×1106.2    agree
+list-walk            6461.7 [6438.6–7199.3]             7.9 [7.5–8.6]                ×819.6     agree
+vec-assoc            30762.0 [30222.1–31129.8]          73.2 [72.8–76.6]             ×420.2     agree
+protocol-mono        1717.6 [1582.1–1734.1]             4.9 [4.2–5.3]                ×350.0     agree
+atom-swap            5854.9 [5840.8–6023.3]             18.6 [18.4–21.1]             ×314.7     agree
+vec-seq-walk         4794.6 [4575.1–5608.5]             16.1 [13.9–16.4]             ×297.8     agree
+record-field         1115.2 [1029.2–1290.1]             4.2 [4.1–5.2]                ×265.4     agree
+protocol-bi          1692.1 [1637.3–1701.3]             9.1 [9.0–9.2]                ×186.5     agree
+kw-eq                28.7 [28.3–31.6]                   0.2 [0.2–0.3]                ×134.9     agree
+map-get-int          3143.9 [3064.1–3885.2]             24.1 [23.8–25.1]             ×130.3     agree
+vec-nth              867.1 [843.0–920.6]                8.2 [7.1–12.0]               ×105.2     agree
+vec-conj             1306.2 [1246.7–1324.1]             33.7 [26.8–46.1]             ×38.7      agree
+str-concat           1650.0 [1611.6–1729.2]             59.0 [54.9–67.6]             ×28.0      agree
+map-assoc            2332.6 [2200.8–2500.9]             100.3 [100.1–102.6]          ×23.3      agree
+aget-long            13.0 [12.0–24.0]                   1.2 [1.2–1.3]                ×10.5      agree
+aset-long            12.3 [11.4–23.1]                   1.4 [0.9–1.7]                ×8.6       agree
+vec-reduce           22.6 [22.5–25.0]                   5.0 [4.9–5.9]                ×4.5       agree
+long-add             1.1 [1.1–1.1]                      0.6 [0.6–0.7]                ×1.7       agree
+double-add           0.9 [0.6–0.9]                      0.6 [0.6–0.7]                ×1.4       agree
+double-cmp           2.2 [2.1–2.3]                      2.3 [2.1–2.4]                ×0.9       agree
+double-mul-add       2.1 [2.1–2.1]                      2.3 [2.1–2.4]                ×0.9       agree
+defn-call-long       1.5 [1.5–1.6]                      4.7 [4.4–4.9]                ×0.3       agree
+alloc-map2           1.0 [1.0–1.1]                      4.2 [4.1–4.3]                ×0.3       agree
+alloc-vec2           1.0 [1.0–1.4]                      4.3 [4.1–5.1]                ×0.2       agree
+kw-lookup            1.2 [1.0–1.3]                      5.6 [5.5–5.6]                ×0.2       agree
+defn-call-double     2.1 [2.1–2.3]                      10.5 [9.9–13.9]              ×0.2       agree
+hof-call             1.3 [1.3–1.5]                      10.3 [4.0–14.1]              ×0.1       agree
+closure-call         1.5 [1.4–1.5]                      16.3 [14.6–18.7]             ×0.1       agree
+lazy-map-reduce      1.8 [1.8–1.9]                      20.4 [20.3–24.1]             ×0.1       agree
+scoreboard: GEOMEAN VS÷JVM ×13.1 · 31 rows · 3 processes a side · answers 31/31
+rc 0 · 482 s · 09:17:50 AM ET · load 1.08 0.98 0.93
+
+== this pair
+scoreboard vt · tree 70cf285f01e3 · pair d48f0cabdb9e5bf0 · 4 cores · 12:13:53 PM ET · load 1.23 1.72 2.41
+scoreboard: VS 1/3 · 31 rows
+scoreboard: VS 2/3 · 31 rows
+scoreboard: VS 3/3 · 31 rows
+scoreboard: JVM 1/3 · 31 rows
+scoreboard: JVM 2/3 · 31 rows
+scoreboard: JVM 3/3 · 31 rows
+scoreboard: JVM answers 1/1 · 31 rows
+scoreboard: prim_rows · 2026-12-01 12:13 PM ET
+  machine: Intel(R) Xeon(R) Processor @ 2.10GHz · 4 cores · 16473216 kB · load 1.23 1.72 2.41 → 2.18 2.04 2.30
+  tree: 70cf285f01e3 · builder d48f0cabdb9e5bf0 (probe pair) · wasmtime 45.0.1 (83166ba31 2026-06-05) · openjdk version "21.0.13.1" 2026-11-17
+  VS:   VALUESCRIPT_PATH=/tmp/claude-0/-home-user/247a7f97-8247-50b2-ae9d-560ceaf9eb14/scratchpad/vw/w/link/byform.wasm VS_ENGINE=wasmtime VS_MAX_THRE
+  JVM:  clojure -M -i bench/perfc/prim_rows.clj -e (perfc.prim-rows/-main "1000000") × 3
+row                  VS ns [lo–hi]                      JVM ns [lo–hi]               VS÷JVM     answers
+multimethod-call     19193.2 [19035.6–19574.4]          16.1 [16.1–16.4]             ×1189.8    agree
+char-scan            1593.5 [1560.7–2083.2]             1.4 [1.3–1.5]                ×1129.9    agree
+list-walk            6513.2 [6463.8–6731.4]             7.5 [7.3–7.7]                ×870.7     agree
+vec-assoc            31306.2 [30295.2–32459.4]          70.4 [68.4–76.6]             ×444.8     agree
+protocol-mono        1729.3 [1706.2–1770.9]             4.2 [4.1–4.3]                ×416.0     agree
+atom-swap            5885.2 [5600.7–6855.6]             18.7 [18.3–18.8]             ×314.7     agree
+vec-seq-walk         4677.8 [4674.1–5051.3]             16.2 [16.2–17.4]             ×288.6     agree
+protocol-bi          1827.4 [1594.4–1851.7]             8.8 [8.8–9.4]                ×206.8     agree
+kw-eq                29.3 [28.8–29.8]                   0.2 [0.2–0.3]                ×128.7     agree
+vec-nth              859.5 [851.9–865.2]                7.0 [7.0–7.3]                ×122.0     agree
+map-get-int          3076.4 [3066.5–3664.1]             28.9 [26.7–34.1]             ×106.6     agree
+vec-conj             1263.4 [1260.2–1548.5]             30.3 [28.3–32.6]             ×41.7      agree
+str-concat           1523.1 [1506.2–1965.9]             61.3 [58.6–61.4]             ×24.8      agree
+map-assoc            2288.9 [2274.1–2495.5]             100.5 [100.3–107.5]          ×22.8      agree
+aset-long            11.9 [11.6–13.0]                   0.9 [0.9–0.9]                ×13.5      agree
+aget-long            13.1 [12.6–14.0]                   1.2 [1.2–1.2]                ×11.1      agree
+vec-reduce           24.9 [22.5–24.9]                   4.9 [4.8–4.9]                ×5.1       agree
+long-add             1.1 [1.1–1.1]                      0.6 [0.4–0.7]                ×1.7       agree
+double-add           0.6 [0.6–0.9]                      0.6 [0.6–0.7]                ×1.1       agree
+double-cmp           2.1 [2.1–2.2]                      2.1 [2.1–2.3]                ×1.0       agree
+double-mul-add       2.1 [2.1–2.3]                      2.2 [2.1–2.3]                ×0.9       agree
+defn-call-long       1.5 [1.5–1.7]                      4.3 [4.3–4.6]                ×0.3       agree
+record-field         1.0 [1.0–1.0]                      4.0 [3.9–4.0]                ×0.3       agree
+alloc-vec2           1.1 [1.0–1.2]                      4.2 [4.1–4.2]                ×0.3       agree
+alloc-map2           1.0 [1.0–1.1]                      4.2 [4.0–4.3]                ×0.2       agree
+defn-call-double     2.2 [2.1–2.3]                      11.2 [10.5–11.7]             ×0.2       agree
+kw-lookup            1.0 [1.0–1.1]                      5.7 [5.6–5.9]                ×0.2       agree
+record-new           1.0 [1.0–1.6]                      7.9 [7.7–8.4]                ×0.1       agree
+hof-call             1.3 [1.3–1.4]                      10.3 [4.1–11.5]              ×0.1       agree
+closure-call         1.5 [1.5–1.6]                      13.6 [13.0–15.7]             ×0.1       agree
+lazy-map-reduce      1.9 [1.9–2.0]                      19.9 [18.2–22.0]             ×0.1       agree
+scoreboard: GEOMEAN VS÷JVM ×7.9 · 31 rows · 3 processes a side · answers 31/31
+rc 0 · 416 s · 12:20:49 PM ET · load 2.18 2.04 2.30
