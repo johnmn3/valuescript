@@ -351,6 +351,23 @@
       ["--dir" (str d "::/vs-source") "--env" "VS_REPL_SOURCE=/vs-source"]
       [])))
 
+(defn- repl-chain
+  "THE REPL MODE's part of a compile's chain: the engine's sources a REPL-mode compile of `file` composes after the
+   file's own libraries — vs.repl.embed's require chain, then embed.vs — or nil for a static compile. vs.http, which
+   embed.vs requires (js/fetch at the REPL, C25), only over a link that keeps a bare core name the core's
+   (link-core-first?); over an older link it and the libraries only it requires are left out. ONE definition, read by
+   the composition (compose) and by every decision made before it (served-stream-reached?, eve-stream-decide): since
+   L9 (f2f8c71fd9d, 2026-11-26) vs.http is the facade over eve.http, so the engine's chain reaches the vendored eve.
+   MEASURED before (2026-12-01, pair fa6ad04c38609363, test/vs/auto_par_fuse_test.vs and up1_ns_reflection_test.vs,
+   whose own requires name clojure.test alone): the decisions read the file's chain, found no eve, and the composition
+   then put eve's host.vs, encoding.vs and http.vs in front of the program as sources — `X 2 0 5857 macroexpand: the
+   macro eve.host/defcore is not loaded`, rc 75, every ^:vs/repl compile."
+  [ctx file]
+  (when (repl-mode? ctx file)
+    (let [embed (str (:vsroot ctx) "/src/vs/repl/embed.vs")
+          ctx2 (if (link-core-first? ctx) ctx (assoc-in ctx [:env "LIB_CHAIN_SKIP"] "vs.http"))]
+      (conj (c/lib-chain ctx2 embed) embed))))
+
 (defn program-defs
   "program_defs: THE REPL MODE's map of the program — each top-level def of the files, in order, as `\"<ns>/<name>\"
    \"<kind>\" ` (value for def / defonce / defmulti, fn for defn / defn- and a def of a (fn …)), the namespace the last
@@ -414,11 +431,12 @@
   (reduce (fn [v l] (if (some (fn [x] (= x l)) v) v (conj v l))) libs more))
 
 (defn- served-stream-reached?
-  "Does the file's chain compose a source of the vendored eve tree (eve_stream_decide's test before a mint)."
+  "Does the compile's chain — the file's, and THE REPL MODE's engine when the compile carries it (repl-chain) — compose
+   a source of the vendored eve tree (eve_stream_decide's test before a mint)."
   [ctx file]
   (let [eve (str (:vsroot ctx) "/vendor/eve/")]
     (boolean (and (not (env ctx "VS_EVE_ROOT"))
-                  (some (fn [p] (str/starts-with? p eve)) (c/lib-chain ctx file))))))
+                  (some (fn [p] (str/starts-with? p eve)) (concat (c/lib-chain ctx file) (repl-chain ctx file)))))))
 
 (defn macro-live?
   "macro_live: does the text hold a `(defmacro` form its read keeps — not in a `;` comment, a string or a regex
@@ -554,9 +572,7 @@
          ;; expands to bare report-pass! / report-fail!, which the REPL reads as user/<name> (stream 8, 2026-11-23)
          [libs rstart] (if repl?
                          (let [udefs (program-defs ctx (vec (concat (when names-test [ctest]) libs [file])))
-                               embed (str v "/src/vs/repl/embed.vs")
-                               ctx2 (if (link-core-first? ctx) ctx (assoc-in ctx [:env "LIB_CHAIN_SKIP"] "vs.http"))
-                               libs (dedupe-into libs (conj (c/lib-chain ctx2 embed) embed))
+                               libs (dedupe-into libs (repl-chain ctx file))
                                nsf (rd/ns-form-src (or (c/read-source ctx file) ""))]
                            [libs (if (seq nsf)
                                    (str "(vs.repl.embed/start! '" (str/join "\n" nsf) " [" udefs "])")
@@ -1306,7 +1322,10 @@
                   x)]
       (trace
        (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
-        (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
+        ;; the sources left in front of the program: its own chain's and THE REPL MODE's engine's (repl-chain), each
+        ;; less what the stream carries
+        (let [sctx (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d)
+              rest (dedupe-into (c/lib-chain sctx file) (repl-chain sctx file))
               re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
               macro? (or (some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))
                          (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))]
