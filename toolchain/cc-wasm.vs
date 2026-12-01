@@ -3,8 +3,9 @@
    multicall module, toolchain/cc-wasm/PIN.md), driven from ValueScript; no bash, no python.
 
    <tool>: cc | clang | clang++ (compile, and link through lld) or ld.lld | lld-link | ld64.lld | wasm-ld (the
-   linker alone). The module runs on VS's runtime: the native object of the module when vs-aot has built it
-   (`vs-aot --built`), else wasmtime (the fallback), with the host's / and the working directory preopened.
+   linker alone; give it absolute paths). The module runs on VS's runtime: the native object of the module when vs-aot has built it
+   (`vs-aot --built`), else wasmtime (the fallback), with the host's / preopened and clang's -working-directory set to
+   $PWD (a second preopen of "." breaks absolute outputs: MEASURED 2026-11-30, "unable to open output file").
 
    A compile (-c, -S, -E, -M…) is one clang run (cc1 runs inside it). A link — clang can neither spawn a linker nor
    make a temporary inside WASI — compiles each source it was given to an object beside the output, then
@@ -45,9 +46,9 @@
                          (try (= 0 (:exit (h/proc-run [aot "--built" module] {:out :null :err :null})))
                               (catch Exception _ false))))]
     (if native?
-      (vec (concat [aot "--dir" "/::/" "--dir" ".::." "--inherit-env" module tool] args))
+      (vec (concat [aot "--dir" "/::/" "--inherit-env" module tool] args))
       (vec (concat [(env "WASMTIME" "wasmtime") "run" "-C" "cache=y" "-W" "max-wasm-stack=8388608"
-                    "--dir" "/::/" "--dir" ".::." "--env" (str "PWD=" (env "PWD" "/"))
+                    "--dir" "/::/" "--env" (str "PWD=" (env "PWD" "/"))
                     "--env" (str "TMPDIR=" (env "TMPDIR" "/tmp"))
                     "--argv0" tool module]
                    args)))))
@@ -73,7 +74,8 @@
                       (str/includes? t "windows") [(str "--sysroot=" (env "VS_CC_WASM_MINGW" "/usr/x86_64-w64-mingw32"))]
                       (str/includes? t "darwin") (if-let [s (System/getenv "SDKROOT")] ["-isysroot" s] [])
                       :else [])]
-    (vec (concat (when-not (target-of args) [(str "--target=" t)])
+    (vec (concat ["-working-directory" (env "PWD" "/")]
+                 (when-not (target-of args) [(str "--target=" t)])
                  (when-not (has-prefix? args "-resource-dir") ["-resource-dir" resource])
                  sysroot
                  args))))
@@ -149,7 +151,7 @@
                  (if (= 0 e) (recur (inc i)) e))))]
     (if (not= 0 ce)
       (do (cleanup) ce)
-      (let [lines (link-lines tool (vec (concat flags objs ["-o" out])))
+      (let [lines (link-lines tool (vec (concat flags objs ["-o" base])))
             e (if (number? lines)
                 lines
                 (loop [ls lines]
