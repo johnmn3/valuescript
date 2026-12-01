@@ -129,6 +129,7 @@
 "test/vs/wasm/vectors/imports.wasm" {:proven [] :imports 1}
 "test/vs/wasm/vectors/math.wasm" {:proven [] :imports 0}
 "test/vs/wasm/vectors/wide.wasm" {:proven [] :imports 0}
+"toolchain/eval-entry.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"] :imports 22}
 "toolchain/fixtures/bug1_exact_test.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"] :imports 13}
 "toolchain/fixtures/clojure_string_test.m38.wasm" {:proven [] :imports 22}
 "toolchain/fixtures/clojure_string_test.wasm" {:proven ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"] :imports 13}
