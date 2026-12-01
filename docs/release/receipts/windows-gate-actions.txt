@@ -122,3 +122,61 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             Next (diagnostic): VS_TIME renamed VS_MESH_TIME (a VS_MESH_ name stays out of the snapshot's key), the
             second and third runs carry VS_MESH_STATS=1 VS_MESH_TIME=1 (stderr to the log), the stats name whether the
             module object came from its memo; the gate prints HOME/USERPROFILE/XDG_CACHE_HOME.
+run 46613474974 (63d7a13436c, cache restored by prefix): FAIL, t2 67 ms (needs <= 50). First run (vs.cmd) 6 in 4854 ms;
+            second 6 in 67 ms, third 33 ms; five more warm 36 32 30 29 29 ms; spawn floor 6 ms; mesh spawned 103 43 33.
+            Named: the second run's mesh "module 31.7 ms ... memo 0" (asked vs-aot --build for the object itself: the
+            first run's front reached the object another way and wrote no memo); every later run "module 0.9 ... memo 1".
+            vs.exe reaches the mesh in 5.8 ms; main_end 12.2-12.8 ms; snapshot restore 8.1-8.5 ms. HOME unset, USERPROFILE
+            C:\Users\runneradmin. git diff --quiet HEAD 512 ms (only on the first run's certify). traps p 134 · g 134 · a 134
+            · q 1 · s 3. What the warm run reuses: the compiled program's native object and the post-boot memory snapshot;
+            it runs the program's main every time (no answer is replayed).
+            Next (fix): after the first run certifies the -e entry, vs.exe asks the embedder once with
+            VS_MESH_PRECOMPILE_ONLY=1 (object answered, memo written, nothing run), so the second run hits the memo.
+run 46614644827 (5a8b9a922f7: the memo primed after the first run's certify; tip 7c1ea5b95d6 merged): FAIL, t2 2658 ms.
+            First run (vs.cmd) 6 in 5171 ms; second 6 in 2658 ms ("module 71.4 ... memo 0", snapshot map 2514.66 ms:
+            restored but read from a cold disk); third 104 ms; five more 67 69 47 45 50 ms (a slower runner: spawn floor
+            12 ms vs 6, main_end 17.6-19.6 ms, snapshot 10.9-12.8). The priming did not reach the second run's memo:
+            not yet known whether it ran. traps p 134 · g 134 · a 134 · q 1 · s 3. The warm run reuses the compiled
+            program's native object and the post-boot memory snapshot, and runs main every time (no answer replayed).
+            Next: the priming records what it did (<entry>/prime: spawn and status), the gate prints it and the memo
+            directory after the first run, the mesh names a missed memo's path (VS_MESH_STATS); and the priming child
+            reads this module's boot snapshot through once (the OS file cache; nothing run or kept).
+run 46615806336 (cece8251caa): FAIL, t2 117 ms. First run 6 in 5730 ms (took the "entry adopted" route: its
+            in-process mesh ran and wrote the object memo; vs.c's priming is not on that route: <entry>/prime absent).
+            Named: memo written at the module's mtime .773162100, the second run looked for .824849500 (same 3033819
+            bytes, mtime moved after the first run) -> "object memo miss", module 48.6 ms; snapshot 20.9 ms. Later runs
+            memo 1; this runner noisy (spawn floor 9 ms; snapshot map 15.7-147 ms; warm 207 180 74 73 88 ms).
+            traps p 134 · g 134 · a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot snapshot
+            and runs main every time (no answer replayed).
+            Next (fix): the object memo is keyed by the module's content sha (mmodule_key first, itself memoised by the
+            file's signature) and the engine's signature, not the module's mtime.
+run 46616823526 (4030fc15631): FAIL, t2 351 ms. First run 6 in 5065 ms; second 6 in 351 ms: memo 1 now (module 16.7
+            ms: the module re-hashed, its mtime moved), snapshot map 293.16 ms (a cold read); third 42 ms; three stats
+            runs main_end 14.0-14.2 ms, snapshot 8.5-8.7; five more warm 40 40 40 54 53 ms; spawn floor 8 ms.
+            <entry>/prime absent: the first run is not on the front-child route; its route is not printed yet.
+            traps p 134 · g 134 · a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot snapshot
+            and runs main every time (no answer replayed).
+            Next (diagnostic): the first run carries VS_MESH_TIME=1 VS_MESH_STATS=1 (its route and mesh on stderr).
+run 46617730772 (d44a2c796eb): FAIL, t2 275 ms. First run 6 in 5028 ms; its route: "entry commit [4030fc1…] had 1
+            held 0 … clean 1" (the front's own -e), its mesh "object memo miss … module 63.9 … snap-map -1.00 … memo 0":
+            it booted and WROTE the snapshot (63770624 -> 64819200 B). Second 6 in 275 ms: memo 1, module 15.3 ms,
+            snapshot map 221.90 ms (the file the first run had just written: its first open/read by another process);
+            third 39 ms (map 8.43). Stats runs main_end 13.2-13.8 ms; five more warm 36 53 55 54 55 ms; spawn floor 7.
+            <entry>/prime absent again. traps p 134 · g 134 · a 134 · q 1 · s 3. The warm run reuses the compiled
+            object and the post-boot snapshot and runs main every time (no answer replayed).
+            Next (fix): the mesh reads a snapshot it has just written back once (Windows), so the first run pays the new
+            file's first read; the priming no longer needs inproc_ok and records that it was reached; the first run
+            names the front route (VS_MESH_TIME). Main bab256865e6 merged (bin/vs only).
+run 46618530650 (13768f793b6, attempt 1): FAIL, t2 57 ms — the one-time cost is gone: second 57 ms, third 54 ms (the
+            second run's mesh: module 1.4, snapshot map 16.42 ms, memo 1; same as every later run). First run 6 in 5832 ms:
+            the front's own -e as a child, its mesh booted and wrote the snapshot (read back once), then the priming ran
+            (<entry>/prime: spawn 0, status 0). A slower runner throughout: spawn floor 9 ms, snapshot map 16.2-17.3 ms
+            (8.1-8.7 on run 46617730772's), main_end 22.5-24.0 ms; five more warm 101 69 74 73 53 ms. traps p 134 · g 134 ·
+            a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot snapshot and runs main every time
+            (no answer replayed). Re-run (attempt 2) on the same commit: t2 is now bound by the runner's steady state.
+run 46618530650 attempt 2 (13768f793b6, no change): FAIL, t2 57 ms, third 54 ms — identical to attempt 1. Second run's
+            mesh: module 2.3, snapshot map 15.05 ms, memo 1, main_end 22.5 ms; vs.exe reaches the mesh at 7.9 ms
+            (created->main 6.4). Spawn floor 9 ms; five more warm 68 112 101 78 54 ms. Two identical reds: STOPPED.
+            The one-time cost is gone; what remains is this runner class's steady state (~54-57 ms best). Next lever
+            (not done): map the snapshot as a copy-on-write file view (VirtualAlloc2 placeholders + MapViewOfFile3)
+            instead of committing ~64 MB and reading it in (15-17 ms here), and the process's teardown of that memory.

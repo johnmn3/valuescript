@@ -88,9 +88,11 @@ jobs:
           "trap p: exit $cp (Linux 134): [$($tp.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
           foreach ($m in 'g','a','q','s') { $x = & "$out\vs-aot.exe" traps.wasm $m 2>&1 | Out-String; "trap ${m}: exit $LASTEXITCODE [$($x.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r }
           # the first run under a watchdog: past 45 min, what is running (command lines) is recorded, then the tree killed
+          $env:VS_MESH_TIME = '1'; $env:VS_MESH_STATS = '1'   # the first run's route and mesh on its stderr (VS_MESH_ names: outside the snapshot's key)
           $sw = [Diagnostics.Stopwatch]::StartNew()
           $p1 = Start-Process -FilePath "$PWD\bin\vs.cmd" -ArgumentList '-e','"(+ 1 2 3)"' -NoNewWindow -PassThru -RedirectStandardOutput o1.txt -RedirectStandardError e1.txt
           $done = $p1.WaitForExit(45 * 60 * 1000); $sw.Stop(); $t1 = $sw.Elapsed
+          Remove-Item Env:VS_MESH_TIME, Env:VS_MESH_STATS
           if (-not $done) {
             "first run: STILL RUNNING after 45 min; the processes:" | Tee-Object -Append $r
             Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(vs|vs-aot|vs-load|vs-embed-native|gcc|cc1|ld|as|java|javac|cmd)\.exe$' } | ForEach-Object { "  pid $($_.ProcessId) ppid $($_.ParentProcessId) cpu $([int]($_.KernelModeTime/1e7 + $_.UserModeTime/1e7)) s: $($_.CommandLine)" } | Tee-Object -Append $r
@@ -101,6 +103,8 @@ jobs:
           "first stdout: [$($s1.Trim())]" | Tee-Object -Append $r
           "first stderr+stdout: [$($o1.Trim())]" | Tee-Object -Append $r
           if ($c1 -ne 0) { "GATE: FAIL (the first run; no warm runs: each would redo the self-build)" | Tee-Object -Append $r; exit 1 }
+          Get-ChildItem -Directory "$env:USERPROFILE\.cache\vs\run-e" -ErrorAction SilentlyContinue | ForEach-Object { "  run-e $($_.Name.Substring(0,12)) prime: [$((Get-Content -Raw (Join-Path $_.FullName 'prime') -ErrorAction SilentlyContinue | Out-String).Trim())]  module: $((Get-Item (Join-Path $_.FullName 'prog.threads.wasm') -ErrorAction SilentlyContinue).LastWriteTimeUtc.ToString('o'))" | Tee-Object -Append $r }
+          Get-ChildItem "$env:USERPROFILE\.cache\vs-hosts\vs-embed-native-mesh\memo" -Filter 'obj*' -ErrorAction SilentlyContinue | ForEach-Object { "  memo after the first run: $($_.Name) -> [$((Get-Content -Raw $_.FullName | Out-String).Trim())]" | Tee-Object -Append $r }
           # the second and third runs carry the diagnostics (VS_MESH_* names: outside the snapshot's key; stderr to the log)
           "second and third runs' stderr (VS_MESH_STATS=1 VS_MESH_TIME=1):" | Tee-Object -Append $r
           $env:VS_MESH_STATS = '1'; $env:VS_MESH_TIME = '1'

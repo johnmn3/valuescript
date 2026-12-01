@@ -384,6 +384,19 @@ static void msnap_write(const char *path) {
   if (ftruncate(fd, (off_t) last)) {}
   close(fd);
   rename(tmp, path);
+#ifdef _WIN32
+  /* the new snapshot read back once by its writer (the first run): Actions run 46617730772's second run mapped the
+   * snapshot the first run had just written in 221.90 ms, its third 8.43 ms — a new file's first open and read (the
+   * scanner's, the lazy writer's) paid by the next launch. Bytes read here, nothing kept. */
+  {
+    FILE *sf = fopen(path, "rb");
+    if (sf) {
+      static char sb[1 << 20];
+      while (fread(sb, 1, sizeof sb, sf) == sizeof sb) {}
+      fclose(sf);
+    }
+  }
+#endif
 }
 
 /* ── one OS thread's instance over the shared memory ─────────────────────────────────────────────────────────── */
@@ -567,16 +580,18 @@ static void *mrun_main(void *arg) {
  * its most). The answer is memoised by the module's and the engine's signatures (size and mtime-ns each: Windows' stat
  * has no inode), and used while that object is there; any change asks vs-aot again. */
 static void mobject_memo(const char *path, char *so, size_t cap) {
-  struct stat sm, se;
+  struct stat se;
   const char *home = getenv("HOME"), *cd = getenv("VS_MESH_CWASM_DIR");
   char dir[4200], memo[4600], eng[4200];
   snprintf(eng, sizeof eng, "%s.exe", engine_path);
-  if (stat(path, &sm) || (stat(eng, &se) && stat(engine_path, &se))) { mmodule_object(path, so, cap); return; }
+  if (!m_sha[0] || (stat(eng, &se) && stat(engine_path, &se))) { mmodule_object(path, so, cap); return; }
   if (cd && *cd) snprintf(dir, sizeof dir, "%s/memo", cd);
   else snprintf(dir, sizeof dir, "%s/.cache/vs-hosts/vs-embed-native-mesh/memo", home ? home : ".");
-  snprintf(memo, sizeof memo, "%s/obj-%lld-%lld.%09ld-%lld-%lld.%09ld", dir, (long long) sm.st_size,
-           (long long) sm.st_mtim.tv_sec, sm.st_mtim.tv_nsec, (long long) se.st_size, (long long) se.st_mtim.tv_sec,
-           se.st_mtim.tv_nsec);
+  /* keyed by the module's CONTENT (m_sha, mmodule_key: itself memoised by the file's signature), not its mtime: Actions
+   * run 46615806336 wrote the memo at the module's mtime .773162100 and found it at .824849500 (the same 3033819
+   * bytes, touched after the first run), and the second run asked vs-aot --build (module 48.6 ms) */
+  snprintf(memo, sizeof memo, "%s/objs-%s-%lld-%lld.%09ld", dir, m_sha, (long long) se.st_size,
+           (long long) se.st_mtim.tv_sec, se.st_mtim.tv_nsec);
   FILE *m = fopen(memo, "rb");
   if (m) {
     size_t k = fread(so, 1, cap - 1, m);
@@ -585,6 +600,7 @@ static void mobject_memo(const char *path, char *so, size_t cap) {
     so[strcspn(so, "\r\n")] = 0;
     if (*so && access(so, R_OK) == 0) { m_obj_memo = 1; return; }
   }
+  if (getenv("VS_MESH_STATS")) fprintf(stderr, "vs-embed-native mesh: object memo miss %s\n", memo);
   mmodule_object(path, so, cap);
   if (mkdirs_m(dir)) {
     char tmp[4700];
@@ -631,11 +647,28 @@ static int mesh_main(int argc, char **argv) {
   mload_sidecar(path);
   char so[4600];
 #ifdef _WIN32
+  mmodule_key(path);   /* first: the object's memo is keyed by the module's content */
   mobject_memo(path, so, sizeof so);
 #else
   mmodule_object(path, so, sizeof so);
-#endif
   mmodule_key(path);
+#endif
+#ifdef _WIN32
+  /* THE FIRST RUN'S PRIMING (vs.c eval_certify_after, Windows): this module's boot snapshot, when there is one, read
+   * through once so the next launch maps it from memory rather than a cold disk (Actions run 46614644827: the second
+   * run's snapshot map 2514.66 ms, every later one 9-16 ms). Bytes are read, nothing is run or kept. */
+  if (getenv("VS_MESH_PRECOMPILE_ONLY") && m_sha[0] && m_dir[0]) {
+    char ek[17], sp[4400];
+    mboot_env_key(ek);
+    snprintf(sp, sizeof sp, "%s/%s-snap2s-%s.snap", m_dir, m_sha, ek);
+    FILE *sf = fopen(sp, "rb");
+    if (sf) {
+      static char sb[1 << 20];
+      while (fread(sb, 1, sizeof sb, sf) == sizeof sb) {}
+      fclose(sf);
+    }
+  }
+#endif
   if (getenv("VS_MESH_PRECOMPILE_ONLY")) return 0;
   mmod = module_open(so);
   if (!mmod) mdie(1, "cannot load the module's native object", so);

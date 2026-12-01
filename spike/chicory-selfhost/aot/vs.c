@@ -1029,12 +1029,41 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
   int dd;
   long workers;
   if (eval_slot(argc, argv, dir, sizeof dir, &dd, &workers) < 0 || !entry_whole(dir, front, &emb)) return;
+#ifndef _WIN32
   free(emb);
+#endif
   snprintf(f, sizeof f, "%s/paths", dir);
   paths = slurp(f, 0);
   snprintf(f, sizeof f, "%s/stats", dir);
   stats = slurp(f, 0);
   if (paths && stats && stats_hold(paths, stats)) { if (tree_clean_now()) entry_certify(dir, head); else entry_mark_dirty(dir, head); }
+#ifdef _WIN32
+  /* THE OBJECT'S MEMO, primed (Windows): the front's own run reached the module's object by another road, so the
+   * next launch's in-process mesh asked vs-aot --build itself (Actions run 46613474974: "module 31.7 ms ... memo 0",
+   * the gate's second run 67 ms; memo 1 after it). The embedder is asked here, once, with VS_MESH_PRECOMPILE_ONLY
+   * (it answers the object and writes its memo; no program runs), so the next launch finds the memo. */
+  {   /* reached (the gate prints <entry>/prime; run 46617730772 found none) */
+    char pf[PATH_MAX + 160], pl[PATH_MAX + 200];
+    snprintf(pf, sizeof pf, "%s/prime", dir);
+    snprintf(pl, sizeof pl, "reached: paths %d stats %d inproc %d emb %s\n", paths != 0, stats != 0, emb && inproc_ok(emb), emb ? emb : "-");
+    put_file(pf, pl);
+  }
+  if (paths && stats && emb) {
+    char tw[PATH_MAX + 192];
+    snprintf(tw, sizeof tw, "%s/prog.threads.wasm", dir);
+    char *pav[] = {emb, "mesh", tw, 0};
+    pid_t pid;
+    int sr, st = -1;
+    setenv("VS_MESH_PRECOMPILE_ONLY", "1", 1);
+    if ((sr = posix_spawn(&pid, emb, 0, 0, pav, environ)) == 0) { while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+    unsetenv("VS_MESH_PRECOMPILE_ONLY");
+    char pf[PATH_MAX + 160], pl[PATH_MAX + 400];
+    snprintf(pf, sizeof pf, "%s/prime", dir);   /* what the priming did (the gate prints it) */
+    snprintf(pl, sizeof pl, "%s mesh %s: spawn %d, status %d\n", emb, tw, sr, st);
+    put_file(pf, pl);
+  }
+  free(emb);
+#endif
   free(paths);
   free(stats);
 }
@@ -1493,6 +1522,9 @@ int main(int argc, char **argv) {
     char ed[PATH_MAX + 128];
     int edd;
     long ew;
+#ifdef _WIN32
+    if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: -e: the front's own -e (head %d clean %d): %s\n", *head != 0, clean, *head && clean ? "a child, certified after" : "exec");
+#endif
     if (*head && clean && eval_slot(argc, argv, ed, sizeof ed, &edd, &ew) == 0) {
       pid_t pid;
       int r = posix_spawn(&pid, AOT, 0, 0, av, environ);
