@@ -866,7 +866,7 @@ static int entry_certify(const char *dir, const char *head) {
     char hp[PATH_MAX + 2];
     snprintf(hp, sizeof hp, "%s", p);
     host_path(hp);
-    if (*p != '/' || !sha_file(hp, hex)) { ok = 0; break; }
+    if (*p != '/' || !sha_file(hp, hex)) { if (getenv("VS_TIME")) fprintf(stderr, "vs: -e: certify: cannot hash %s\n", hp); ok = 0; break; }
     run_stat_sig(hp, sig, sizeof sig);
 #else
     if (*p != '/' || !sha_file(p, hex)) { ok = 0; break; }
@@ -976,6 +976,9 @@ static int eval_commit(const char *front, int argc, char **argv, const char *hea
   snprintf(f, sizeof f, "%s/commit", dir);
   if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
   if (!entry_whole(dir, front, &emb)) return -1;
+#ifdef _WIN32
+  if (getenv("VS_TIME") && !entry_stats_hold(dir)) fprintf(stderr, "vs: -e: commit hit's stats do not hold (%s)\n", dir);
+#endif
   if (!entry_stats_hold(dir)) { free(emb); unlink(f); return -1; }   /* f is <dir>/commit */
   return eval_exec(dir, emb, workers, dd, argc, argv);
 }
@@ -992,6 +995,9 @@ static int eval_fast(const char *front, int argc, char **argv, const char *head,
   int had = read_line(f, c, sizeof c);
   int held = entry_stats_hold(dir);
   snprintf(dm, sizeof dm, "%s dirty", head);
+#ifdef _WIN32
+  if (getenv("VS_TIME")) fprintf(stderr, "vs: -e: entry commit [%s] had %d held %d head [%s] clean %d\n", had ? c : "", had, held, head, clean);
+#endif
   if (had && *head && !strcmp(c, head)) {   /* the commit hit: this commit's entry, its files untouched since */
     if (held) return eval_exec(dir, emb, workers, dd, argc, argv);
     free(emb);

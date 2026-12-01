@@ -113,6 +113,9 @@ jobs:
           $env:VS_MESH_STATS = '1'; $sx = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; Remove-Item Env:VS_MESH_STATS
           "VS_MESH_STATS=1 run: [$($sx.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
           "cores: $([Environment]::ProcessorCount)" | Tee-Object -Append $r
+          Get-ChildItem -Directory "$env:USERPROFILE\.cache\vs\run-e" -ErrorAction SilentlyContinue | ForEach-Object { foreach ($n in 'commit','paths','stats') { "  run-e $($_.Name.Substring(0,12)) ${n}: [$((Get-Content -Raw (Join-Path $_.FullName $n) -ErrorAction SilentlyContinue) -replace "`r", '\r' -replace "`n", ' | ')]" | Tee-Object -Append $r } }
+          "git status --short (the tree's cleanliness, as vs.c's tree_clean asks it): [$((git status --short --untracked-files=no | Out-String).Trim())]" | Tee-Object -Append $r
+          $tg = Measure-Command { git diff --quiet HEAD -- }; "git diff --quiet HEAD: exit $LASTEXITCODE in $([int]$tg.TotalMilliseconds) ms" | Tee-Object -Append $r
           $env:VS_TIME = '1'; $env:VS_MESH_STATS = '1'; $sy = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; Remove-Item Env:VS_TIME, Env:VS_MESH_STATS
           "VS_TIME=1 VS_MESH_STATS=1 run: [$($sy.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
           Get-ChildItem -Recurse -Include *.snap,*.dll,prog.threads.wasm "$env:USERPROFILE\.cache\vs" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'mesh|run-e|snap' } | ForEach-Object { "  $($_.Length) B $($_.FullName)" } | Tee-Object -Append $r

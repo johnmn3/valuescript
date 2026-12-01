@@ -67,3 +67,10 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             snapshot map 11.7 (was 18.1: sparse), main_end 31.2, exit 46.0 ms. traps p 134 · g 134 · a 134 · q 1 · s 3.
             Fix (Windows only): put_file binary; the module object's path memoised by the module's and vs-aot's
             size+mtime-ns (no vs-aot spawn on a warm launch).
+46606645148 ad745b281a  https://github.com/johnmn3/valuescript/actions/runs/46606645148 — GATE FAIL on time: first run (cache
+            restored) 6 in 3816 ms; warm 925 740, then 880 692 707 717 685 ms; spawned 835 675 828; empty spawn 7 ms.
+            The mesh is fast now: module 1.0 ms (the object memo holds), snapshot map 9.3, exit 28.1 ms. VS_TIME: front
+            checked 6.0, entry held 741.5 ms — eval_fast still spends ~700 ms before running a held entry (a re-certify
+            with git each launch, it seems). traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Next (diagnostic, Windows only): VS_TIME names the entry's commit/held/clean and a certify that cannot hash;
+            the gate prints the run-e entry's commit, paths and stats, `git status --short` and git diff's time.
