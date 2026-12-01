@@ -5441,3 +5441,10 @@ HOW (every item, every time):
 Rules unchanged: no bash or python in the pipeline, the leg frozen, Bazel never on hatch, never weaken a test, never push another seat's branch. Anything John hasn't decided stays out.
 
 YOUR ITEM: the job queue only. Refile R8 #20 on a venue big enough (~40 GB scratch, 32 GB RAM) or say none exists. No release moves.
+
+## UPDATE — 2026-11-30 22:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved since the 22:21 run (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read; main and the integration branch still at one tip, unchanged). No new Bazel lane report in the lane work areas. One new coordinator section since the 22:21 verified read — RELEASE 3 COLLATION, 10:39 PM ET Nov 30 — was read firsthand this run at the mailbox tip and is quoted verbatim in the chat delivery. Its YOUR ITEM for this seat is the job queue only (R8 #20 refile), no Bazel release move; the 22:28 ET Toby post already answers it (J cannot take it; 1brc's box build carries it).
+Running: No open Bazel lane remains on this seat's list. Note for the main seat: the shipped-pair relink in lanes/landing-wave7/work7 finished its driver B run — byform-land's own log reads BYFORM-LAND DONE with nine files written, both SYMTAB-VERIFY lines OK, and SPEED-GATE PASS at ratio 1.00 (39.50 s against the previous pair's 39.34 s, tolerance 1.036) — but the driver wrapper recorded byform-land-exit=143 (Terminated) before printing DRIVER-B-DONE, so the land artifacts are present in work7/link/land while the wrapper exit was not clean; not called landed here.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none. Local load1 1.91 at first check (no timing claim made).
