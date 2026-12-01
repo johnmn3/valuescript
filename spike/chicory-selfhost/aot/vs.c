@@ -761,8 +761,23 @@ static int eval_exec(const char *dir, char *emb, long workers, int dd, int argc,
   fflush(stdout);
   return rc;
 }
-/* THE COMMIT HIT, before any front work: the entry stands for this commit (its `commit` is HEAD) and is whole. No file
- * of the entry is stat'd or hashed: the commit is its freshness. -1 when not run here. */
+/* the entry's files as last certified: a stat each, no hash (MEASURED 2026-12-01 2:41 AM ET, vsc-commit-r3 N->N+1:
+ * without it an edit not yet committed was not seen — answer.vs 42 -> 43 uncommitted still printed 42 — and only clean
+ * trees cache, John 11:00 PM ET P1). The forms measured name 6-7 files. */
+static int entry_stats_hold(const char *dir) {
+  char f[PATH_MAX + 160], *paths, *stats;
+  snprintf(f, sizeof f, "%s/paths", dir);
+  paths = slurp(f, 0);
+  snprintf(f, sizeof f, "%s/stats", dir);
+  stats = slurp(f, 0);
+  int held = paths && stats && stats_hold(paths, stats);
+  free(paths);
+  free(stats);
+  return held;
+}
+/* THE COMMIT HIT, before any front work: the entry stands for this commit (its `commit` is HEAD), is whole, and its
+ * files are as certified (entry_stats_hold: a stat each; no file is hashed). A file touched since: its certificate is
+ * dropped (the front's -e decides; an entry rebuilt from a dirty tree is never certified). -1 when not run here. */
 static int eval_commit(const char *front, int argc, char **argv, const char *head) {
   char dir[PATH_MAX + 128], f[PATH_MAX + 160], c[64], *emb = 0;
   int dd;
@@ -771,6 +786,7 @@ static int eval_commit(const char *front, int argc, char **argv, const char *hea
   snprintf(f, sizeof f, "%s/commit", dir);
   if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
   if (!entry_whole(dir, front, &emb)) return -1;
+  if (!entry_stats_hold(dir)) { free(emb); unlink(f); return -1; }   /* f is <dir>/commit */
   return eval_exec(dir, emb, workers, dd, argc, argv);
 }
 /* after the front is current: an entry certified for an EARLIER commit whose sources are byte-identical now is this
@@ -784,21 +800,19 @@ static int eval_fast(const char *front, int argc, char **argv, const char *head,
   if (!entry_whole(dir, front, &emb)) return -1;
   snprintf(f, sizeof f, "%s/commit", dir);
   int had = read_line(f, c, sizeof c);
-  if (had && *head && !strcmp(c, head)) return eval_exec(dir, emb, workers, dd, argc, argv);
+  int held = entry_stats_hold(dir);
+  if (had && *head && !strcmp(c, head)) {   /* the commit hit: this commit's entry, its files untouched since */
+    if (held) return eval_exec(dir, emb, workers, dd, argc, argv);
+    free(emb);
+    unlink(f);   /* <dir>/commit: a file of it touched since; the front's -e decides, certified only on a clean tree */
+    return -1;
+  }
   if (had && *head && clean && entry_sources_hold(dir)) {
     if (entry_certify(dir, head))
       fprintf(stderr, "vs: -e: the entry of commit %.12s adopted for %.12s (its sources unchanged)\n", c, head);
     return eval_exec(dir, emb, workers, dd, argc, argv);
   }
-  char *paths, *stats;
-  snprintf(f, sizeof f, "%s/paths", dir);
-  paths = slurp(f, 0);
-  snprintf(f, sizeof f, "%s/stats", dir);
-  stats = slurp(f, 0);
-  int ok = paths && stats && stats_hold(paths, stats);
-  free(paths);
-  free(stats);
-  if (!ok) { free(emb); return -1; }
+  if (!held) { free(emb); return -1; }
   if (*head && clean) entry_certify(dir, head);
   return eval_exec(dir, emb, workers, dd, argc, argv);
 }

@@ -6,7 +6,8 @@
  * the front's argv printed, nothing compiles), and its -e entry's embedder a stub script that prints 6. It checks:
  * the tree's commit stamp; an entry certified for the commit; a commit hit that runs before any front work (the cached
  * front's manifest removed, and nothing notices); a new commit that leaves the entry's sources byte-identical (adopted,
- * nothing compiles); one that changes them (the front's -e runs); a dirty tree (nothing certified); and a commit that
+ * nothing compiles); one that changes them (the front's -e runs); a dirty tree (nothing certified); an entry file edited
+ * after its commit hit (not served); and a commit that
  * changes the front's sources (the refresh, the cached old front as the builder).
  *
  *   cc -Wno-format-truncation -o <aot>/out/commit-key-test <aot>/test/commit-key.c && <aot>/out/commit-key-test
@@ -204,6 +205,22 @@ int main(int argc, char **argv) {
   snprintf(want, sizeof want, "%s dirty", h3);
   expect(rc == 0 && !strcmp(OUT, "6\n") && !*c && !strcmp(st, want), "dirty tree: stamp `<sha> dirty`, the entry runs uncertified");
   git("checkout -q -- README");
+
+  /* 6b. the commit hit with a file of the entry edited and not committed (MEASURED 2026-12-01 2:41 AM ET on the real
+   * front: answer.vs 42 -> 43 uncommitted still printed 42): not served, its certificate dropped, the front's -e runs */
+  git("commit -q --allow-empty -m N+3b");
+  char h3b[64];
+  head(h3b);
+  entry();
+  rc = vs_e();
+  slot_file("commit", c, sizeof c);
+  int certified = rc == 0 && !strcmp(OUT, "6\n") && !strcmp(c, h3b);
+  snprintf(p, sizeof p, "%s/lib.vs", R); put(p, "(def answer 43) ;; not committed\n");
+  rc = vs_e();
+  slot_file("commit", c, sizeof c);
+  expect(certified && rc == 0 && strstr(OUT, "--host") && !*c,
+         "commit hit, an entry file edited and not committed: not served, certificate dropped, the front's -e runs");
+  git("checkout -q -- lib.vs");
 
   /* 7. a commit that changes the front's sources: the refresh runs, the cached (old) front the builder */
   snprintf(p, sizeof p, "%s/src/vs/main/front.vs", R); put(p, "(ns vs.main.front) ;; two\n");
