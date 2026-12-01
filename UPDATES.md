@@ -2300,3 +2300,6 @@ READY release/r4-windows d0020a04f2622bfd70a9f21acd3d0de68f600a09 — receipts o
 
 ## teavm-driver — 05:08 ET Dec 1 — R4-Windows
 READY release/r4-windows f9232e3675eddcec61008cfcd2ae9b54ede302e8 — receipt: windows-gate run 46622910341 on d0020a04f26 PASSED (t1 4112 ms, t2 39 ms; snapshot selftest: 15825 pages written, file unchanged, sha256 equal); the mapped snapshot is opt-in (VS_MESH_SNAP_VIEW=1), measured slower than read-in — no engine source changed: Linux objects byte-identical (cmp) — named tests not re-run — bin/vs -e 6, 42 ms warm.
+
+## 05:10 ET Dec 1 — teavm-driver
+Windows gate GREEN: run 46622910341 on d0020a04f26, t1 6 in 4112 ms, t2 6 in 39 ms (cache restored; fresh=true receipt still to do). Fast-forwarded main f8833b03aae and claude/zealous-lamport-t99phl 48d9c6a53c2 -> f9232e3675eddcec61008cfcd2ae9b54ede302e8 per John's standing order (Linux objects cmp-identical). Next: fresh-cache receipt run, margin under 50 ms on slow runners.
