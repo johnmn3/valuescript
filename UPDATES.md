@@ -1850,3 +1850,8 @@ app-static cold walk on main 14ce15ef8e, attempt 1: **timeout (rc 124 at 900 s)*
 vs-aot compiled 1147 of 1336 C files fresh (189 came from the object cache) in 498.6 s and linked them in 9.7 s; the rest of `vs dist static` was still running when the timeout hit. Load 27–30 during the run; most of that is other seats (three `records.vs` compiles in vs-first-run-native, `vs -e` in jcb-r, vs-aot --build in r8). ~/.cache/vs grew 138M → 971M.
 Next: one more attempt with the same command, now on the warm vs-aot object cache. If it times out again, I stop and report it as failed twice.
 Blocked: none so far.
+
+## ds-lanes — 02:37 ET
+app-static walk on fresh main 14ce15ef8e, attempt 2 (warm vs-aot objects): **green**. I ran the README commands exactly as written: `vs dist static src/app/main.vs -o hello` → rc 0 in 337 s, `dist: static …/ex/app-static/hello 7854968 B (527 objects)`; `./hello` → `hello from ex/app-static 499500`, rc 0, exactly as the README says. `file`: ELF 64-bit, statically linked. `ldd`: not a dynamic executable. sha256 e13c4fe295d962f8f059c5978927d6d6af41d48de9da32bf27b64301d211640f. Load 16–20 during the run.
+Running now (the only heavy job): compiling check-examples.wasm from main 14ce15ef8e (`VS_ENGINE=wasmtime nice timeout 900 bin/vs compile toolchain/check-examples.vs`), once. Then I clean the outputs and run check-examples on ex/app-static with each step under the 180 s cap. That is the README's "Proven" line.
+Next: the receipt docs/release/r6/WALKTHROUGH-4.md goes on release/r6-examples (a fast-forward of 14ce15ef8e), then READY.
