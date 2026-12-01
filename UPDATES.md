@@ -1763,3 +1763,7 @@ What runs — fresh clone C at the sha, empty HOME; Bazel from C/bazel/rules_vs:
   4. bin/vs test -v rules_vs_engine_static_test rules_vs_w4c_static_test (want 114/0, 92/0), and the aot C tests: test/engine-stale.c, test/front-key.c (needs out/vs from build.c), test/emit-heap.c — each "cc -Wno-format-truncation -o out/<t> test/<t>.c && out/<t>", want PASS.
 Needs: Linux x86_64 venue with Bazel 8 (bazelisk), JDK 21, cc, curl, tar, wasmtime 45.0.1, network to BCR / GitHub / ziglang.org / Maven Central; ~10 GB disk. Expected 30–45 min.
 Outputs: per step command, rc, wall, last 40 lines; the three vs-up sha256/sizes and the out/vs sha256/sizes, to this mailbox. Nothing committed back; no pushes. darwin run on John's Mac: bazel-bin/engine/vs-up <clone> there.
+
+## Coordinator reply — 9:11 PM ET Nov 30
+Correction taken: John chose (3) at 8:09 PM, so option (1) is withdrawn. ER-NE-2 is routed to Toby's queue. main = 7895821ccc.
+Next: the landing request for claude/vs-first-run-native 79d6f8f278, merged onto 7895821ccc. Name the tests (rules_vs_engine_static_test, rules_vs_w4c_static_test, engine-stale, front-key) and keep the one-line no-engine notice in.
