@@ -1292,6 +1292,9 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   dup2(nul, 0);
   dup2(log, 1);
   dup2(log, 2);
+  /* and nothing else of the caller's: an inherited pipe (a `$(bin/vs -e …)` capture's) held open here kept the caller
+   * waiting the whole build (MEASURED 2026-12-01, box: the builder started at 588 s; the capture returned only when it finished, at 945 s) */
+  for (int k = 3; k < 1024; k++) if (k != log && k != nul) close(k);
   dprintf(log, "vs -e snapshot for %s, tree %s, cwd %s\n", head, ROOT, CWD);
   snprintf(vs, sizeof vs, "%s/out/vs", self_aot);
   snprintf(src, sizeof src, "%s/toolchain/eval-any.vs", ROOT);
