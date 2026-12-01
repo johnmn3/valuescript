@@ -1632,3 +1632,32 @@ Evidence: WHY THE FIRST DOOR COULD NOT LAND (measured, my 9:08 PM entry): compil
   `vs compile bench/perfc/p2b_bar_rows.vs` within 1.2x of that pair's 31 s · vector_door_test green as a program at one thread · fuse_rows no row slower.
 Next: the build → the proof in banked slices → a landing request, or the gap named.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 9:55 PM ET
+Lane: THE VECTOR DOOR's one build is running (records check → kernel leg → link); a gap in the build's stale check found on the way
+Gate: door landable · NOT done — the pair is expected about 10:20 PM ET; the proof's slices are written and start when it links.
+Moved: perfc/p2b-vector-door @ eaf1421da786 (the redesign + its harvested records, on main 7895821ccc81) — ls-remote verified.
+Evidence: FOUND IN THE BUILD TOOL (not mine to redesign; reported with its repro): `vs build`'s stale set is the records check's RECORDS-STALE
+  lines, and that check walks EXISTING records (src/vs/toolchain/records.vs: "every definition directory holding a record"). A NEW definition in
+  a file with no other change has no record to be stale, so its file is not harvested and the check still reads "stale 0". Here: the stale set
+  named only "corpus src/vs/macros.vs 7"; core.vs's new prog-h-vd-run was not in it. The link would have carried the door's call and not its
+  callee. (New definitions in a file that IS harvested are written: macros.vs's three new helpers got records.) What I did: stopped the build
+  after its harvest, ran session-start's harvest for core.vs with the argv the tool itself builds for a stale file (vs-build.vs harvest-argv) —
+  "RECORDS-WRITE: units 10 · records changed 1 · diverged 0 · RECORDS-CHANGED vs.core/prog-h-vd-run", "RECORDS-STAMPS: 48651 stamps over 18867
+  definitions" — committed the records, and relaunched the build. Lost: about 12 minutes. Any seat that adds a function to an otherwise untouched
+  corpus file meets this; the fix belongs in the stale set (a source definition with no record is stale).
+  ALSO MEASURED while the build ran (kernel pair fa6ad04c38609363, no door, one thread, one process each):
+    - the kernel landing did not change the generic vector reduce: bench/perfc/p2b_bar_rows.vs plain-reduce 1,385 ns and 1.651 allocations an
+      element there, 1,332–1,492 and 1.653 on the shipped pair 9294ea75bffbbb6e.
+    - a fresh vector is a kernel T_VEC whose every leaf core serves at its FIRST walk — (vec (range 1000)), (into [] …), (mapv inc …),
+      (vec (map inc …)), a conj loop, a literal, (vec (range 70000 71000)): bench/perfc/p2c_fresh.vs, served leaves 32 of 32 (1 of 1 for the
+      small ones) before any reduce. So the door's first-walk pins measure the door, not a warm-up.
+    - the pinned counts on a pair with no door (bench/perfc/p2c_pins.vs): (sum v) over 1,000 / 2,000 / 40,000 longs 2,798 / 5,784 / 122,238
+      allocations at one thread (the processor count the program sees: 1) and 1,761 / 2,787 / 42,932 at four (it sees 4).
+    - the last slow twin, named and NOT in this build: (let [v (vec (range n))] (reduce + 0 v)) is taken by the zero-heap pass's releasing walk
+      (analyzer.vs zh-sp-site: a reduce over a bare fresh local), not by F1 — 1,667 ns and 1.34 allocations an element on the first door's pair.
+      The same reasoning as my count / last rule of this morning applies (a bare source has nothing to release); it gets its own before/after rows.
+Next: the pair → proof slices in this order: compile time A/B x3 · the pinned counts at 1 and 4 threads · vector_door_test as a program · the bars
+  A/B x3 at 1 and at 4 threads · the tests one file a run · the PAR tests at four threads · fuse_rows and dispatch_rows A/B x3.
+Blocked: none
