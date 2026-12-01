@@ -1,7 +1,7 @@
 From 069077f478dd43f6cfbb6652086ce7048d6f77ff Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 15:27:43 +0000
-Subject: [PATCH 6/6] =?UTF-8?q?babashka=20realizes=20the=20view=20too:=20b?=
+Subject: [PATCH 6/7] =?UTF-8?q?babashka=20realizes=20the=20view=20too:=20b?=
  =?UTF-8?q?oundary-conversion=20expects=20it=20there=20as=20on=20the=20JVM?=
  =?UTF-8?q?=20(bb=20test:flat-sister=20=E2=80=94=20see=20the=20staged=20re?=
  =?UTF-8?q?ceipt)?=
