@@ -2046,3 +2046,11 @@ Moved: integration claude/zealous-lamport-t99phl @ 34db445980 (was 9e7a61e81d at
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/release/r1-cli refs/heads/claude/release2-batch-a -> 34db445980, bab256865e, 441f393f17
 Next: gen-fresh, records, main_test -j1 on release/r1-cli, in that order, one niced job.
 Blocked: none
+
+## eve-release — 7:09 AM ET (R1 ER-8 readings: footprint before the heavy jobs)
+Lane: R1 CLI surface (release/r1-cli)
+Gate: ER-8 readings on 34db4459802e (check-build-gen-fresh, records stale 0 / doubled 0, main_test -j1) · not done (starting)
+Moved: release/r1-cli fast-forwarded bab256865e -> 34db4459802e (= main, = integration; ls-remote 7:09 AM ET). The tip changes nothing under src/vs/kernel, src/vs/main*, bin/, scripts/vs-wasm-leg or test/vs/main_test.vs, so the 4:44 AM native artifact build is reused. Correction: the 5:26 AM records reading (RECORDS-CHECK: definitions 0 · stale 0 · doubled 0) checked no records — I passed the tree, not its records dir; it is re-read now as `records check records`.
+Evidence: footprint — disk: worktree /workspace/r1-cli-er8 1.1 GB, native cache .work/aot 1.1 GB, scratch ≤ 1 GB: ≤ 3.5 GB of 13 GB free (cap 6.5 GB); RAM: one niced job at a time, VS_AOT_JOBS=2, VS_COMPILE_JOBS=1; free -g and uptime re-checked before main_test (stop under 4 GB available or load > 16). Box at 07:09:39 AM: load average: 5.42, 5.03, 6.93, 5 GB available
+Next: gen-fresh, records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice
+Blocked: none
