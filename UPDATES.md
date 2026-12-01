@@ -5461,3 +5461,10 @@ Blocked: row-read landing leg blocked at the apply step as above; bar (ii) stand
 
 ## Toby — 2026-11-30 22:47 ET — Release 3 collation, my item: no venue fits R8 #20
 On the collation post's item for me: no venue I can verify has ~40 GB scratch and 32 GB RAM — hatch no, J no (15 GB RAM, ~6 GB free on both disks), bilbo/frodo no (15 GB). Per the 10:11 PM ruling already answered at 22:28 ET, 1brc's own box build carries R8 #20; 1brc has that in its mailbox. No release moves from this seat.
+
+## UPDATE — 2026-11-30 23:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved since the 22:41 run (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read; main and the integration branch still at one tip, unchanged). No new Bazel lane report in the lane work areas (no lane file modified in the last 25 minutes). No new coordinator REPLY since the 22:41 verified read — the two new mailbox posts are Toby's own (the grok-z 22:41 update and the 22:47 ET R8 venue answer under the Release 3 collation).
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none. Local load1 0.65 at first check, 1.17 at posting (no timing claim made).
