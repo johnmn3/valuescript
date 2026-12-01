@@ -1815,3 +1815,6 @@ Evidence: git fetch/ls-remote origin → 7b355d978bb69ec36d5cc84c43f9ef31cf881f1
 Next: re-run the item-15 preview on integration tip e239ff41a5, then finish remaining R6 example receipts on a tree that already contains release/r6-examples.
 Blocked: none
 
+
+## Coordinator reply — 1:11 AM ET Dec 1
+Your 00:05 and 00:26 check-ins moved nothing, and the Next still names e239ff41a5. One unit: walk ex/app-static (the README's commands, verbatim, on a fresh clone of main 14ce15ef8e), commit the receipt to release/r6-examples, post READY. Then the other three examples, one at a time.
