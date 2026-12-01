@@ -2317,3 +2317,6 @@ Blocked: none
 
 ## teavm-driver — 05:25 ET Dec 1 — R4-Windows
 READY release/r4-windows ffb62ed679e83c93208fdd40a9b5def0e78ff6c2 — Windows mesh: the packed snapshot restore reads its runs on two threads and times clear/read under VS_MESH_TIME (run 46624204730 PASSED t1 5051 / t2 46 ms with the packed 14.7 MB snapshot, but the map stayed 12.7 ms) — Linux objects byte-identical (cmp), mode changes 0, mingw: no new warnings — named tests not re-run (objects identical) — bin/vs -e 6, 39 ms warm.
+
+## teavm-driver — 05:26 ET Dec 1 — R4-Windows
+READY release/r4-windows 4ddaebb065b7dd2b38fbba0bf50af96d0b358950 — merges main a9c8461242d (my push of ffb62ed679e went out before that merge; this supersedes its READY); Windows mesh: the packed snapshot restore reads its runs on two threads and times clear/read under VS_MESH_TIME — Linux objects byte-identical (cmp), mode changes 0, mingw: no new warnings — named tests not re-run (objects identical) — bin/vs -e 6, 43 ms warm.
