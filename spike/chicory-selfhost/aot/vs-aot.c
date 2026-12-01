@@ -99,6 +99,9 @@
 #ifndef VS_CP_SEP
   #define VS_CP_SEP ":"      /* a Java classpath's separator (win32/vs_platform.h: ";") */
 #endif
+#ifndef VS_PATH_LIST_SEP
+  #define VS_PATH_LIST_SEP ':'   /* PATH's separator (win32/vs_platform.h: ';') */
+#endif
 #ifndef VS_DEFAULT_CC
   #define VS_DEFAULT_CC "cc" /* the host's C compiler when CC is unset (win32/vs_platform.h: mingw-w64's "gcc") */
 #endif
@@ -489,7 +492,7 @@ static int jvm_reachable(void) {
   const char *path = getenv("PATH");
   if (!path) return 0;
   for (const char *p = path; *p;) {
-    const char *q = strchr(p, ':');
+    const char *q = strchr(p, VS_PATH_LIST_SEP); /* win32: ';'; access is vs_access and finds java.exe */
     size_t L = q ? (size_t) (q - p) : strlen(p);
     char c[4200];
     if (L && L < 4096) {
