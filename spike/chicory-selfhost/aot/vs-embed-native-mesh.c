@@ -144,7 +144,13 @@ static void mmodule_key(const char *path) {
   }
 }
 static void mmodule_object(const char *path, char *so, size_t cap) {
+#ifdef _WIN32   /* no /tmp: TMPDIR (win32 vs_default_tmpdir) — MEASURED 2026-12-01 00:27 AM ET, Actions run 46579415346:
+                 * "vs-mesh: crash: cannot make the build's log: No such file or directory" */
+  char log[4300];
+  { const char *td = getenv("TMPDIR"); snprintf(log, sizeof log, "%s/vs-embed-native-mesh.XXXXXX", td && *td ? td : "."); }
+#else
   char log[] = "/tmp/vs-embed-native-mesh.XXXXXX";
+#endif
   int lfd = mkstemp(log);
   if (lfd < 0) mdie(1, "cannot make the build's log", strerror(errno));
   unlink(log);
