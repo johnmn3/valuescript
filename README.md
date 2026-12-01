@@ -14,3 +14,9 @@
   3d268142eb913b937a0cd378106ff62991433ac70f8dc7051f1352ebf7377b7f, 87,087,847 B. RECEIPT-aarch64.txt is its receipt.
 - `llvm-x86_64.wasm.gz`, `llvm-aarch64.wasm.gz`, `resource.tar.gz` — gzip -9 -n of the same files, for a machine with no
   zstd (a stock Mac): bin/vs's first run and the cc-wasm launcher fall back to them.
+- `llvm-x86_64-o2.wasm.zst` — zstd -19 of the speed-optimized x86_64-host module (X86;WebAssembly,
+  Release/-O2, --strip-all, LTO off, the nine unused LLVM tools off), raw sha256
+  85825d8d2e61ee0a2bee882e9ae2a3f3a763e7323b267095d23130c100fb4aee, 106,356,436 B (over GitHub's 100 MiB
+  file limit, so the raw module is not stored here). RECEIPT-x86_64-o2.txt is its receipt. The existing
+  resource.tar.zst / resource.tar.gz serve it (same clang resource headers).
+- `llvm-x86_64-o2.wasm.gz` — gzip -9 of the same module, for a machine with no zstd.
