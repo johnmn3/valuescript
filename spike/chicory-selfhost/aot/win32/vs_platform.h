@@ -364,6 +364,7 @@ int mprotect(void *addr, size_t len, int prot);
  * window lost: the caller stops). */
 int vs_window_split(void *base, size_t total, size_t first, size_t committed);
 int vs_map_snapshot(void *base, int fd, size_t flen, size_t committed);
+long vs_written_pages(void *base, size_t len, void **out, size_t cap);   /* -1: not watched (MEM_WRITE_WATCH) */
 
 /* ---- sysconf, rlimit ---- */
 #define _SC_NPROCESSORS_ONLN 84

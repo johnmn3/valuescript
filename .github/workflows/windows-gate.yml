@@ -132,6 +132,7 @@ jobs:
           "three warm runs, the mesh spawned (VS_INPROC_MESH_OFF=1): $($tf -join ' ') ms" | Tee-Object -Append $r
           # THE MAPPED SNAPSHOT'S TEST (VS_MESH_SNAP_VIEW=1: the view is opt-in): every restored page written (VS_MESH_SNAP_SELFTEST=1: a byte flipped, the file read
           # back), and the snapshot file's sha256 the same before and after: the heap's writes never reach the file
+          $env:VS_MESH_SNAP_VIEW = '1'; $null = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; Remove-Item Env:VS_MESH_SNAP_VIEW   # the view's own snapshot (snap2s), written if absent
           $sf = Get-ChildItem "$env:USERPROFILE\.cache\vs-hosts\vs-embed-native-mesh" -Filter '*-snap2s-*.snap' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
           $h0 = if ($sf) { (Get-FileHash $sf.FullName).Hash } else { 'none' }
           $env:VS_MESH_SNAP_VIEW = '1'; $env:VS_MESH_SNAP_SELFTEST = '1'; $env:VS_MESH_STATS = '1'; $sz = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; $cz = $LASTEXITCODE; Remove-Item Env:VS_MESH_SNAP_VIEW, Env:VS_MESH_SNAP_SELFTEST, Env:VS_MESH_STATS
