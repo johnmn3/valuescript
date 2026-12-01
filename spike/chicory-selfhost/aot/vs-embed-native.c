@@ -373,7 +373,9 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
 #ifdef _WIN32
   char shim[4300];   /* a PE DLL forwards vs_* to this executable (win32/vsmod_win32_shim.c; vs-aot's Windows recipe) */
   snprintf(shim, sizeof shim, "%s/win32/vsmod_win32_shim.c", aot_dir);
-  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-Wl,--export-all-symbols", "-o", j->tso, cfile, shim, "-lm", NULL};
+  char def[4300];    /* its exports: vsmod_describe and the shim's binder (win32/vsmod.def) */
+  snprintf(def, sizeof def, "%s/win32/vsmod.def", aot_dir);
+  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-Wl,--exclude-all-symbols", "-o", j->tso, cfile, shim, def, "-lm", NULL};
 #else
   char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-o", j->tso, cfile, "-lm", NULL};
 #endif
@@ -1973,6 +1975,9 @@ static void serve(void) {
 #include "vs-embed-native-mesh.c"
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process and its children (win32/vs_platform.h) */
+#endif
   if (argc > 1 && !strcmp(argv[1], "mesh")) return mesh_main(argc - 1, argv + 1);   /* its own argument shape */
   QUIET_TRAPS = 1; /* traps and refusals are this host's rows, never the loader's stderr lines */
   if (argc == 4 && !strcmp(argv[1], "--emitd")) return emitd_main(argv[2], argv[3]);

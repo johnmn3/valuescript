@@ -46,8 +46,9 @@
     (is (re-find #"imports wasi:io/streams" (ex-message e)))))
 
 (def gate-raw-artifact
-  "endive's raw (un-normalized) output for the mini.core :vs leg, stored by the 18:49 ET gate run"
-  "../../test-fixtures/build/jit/endive-gate/cache/cas/e850598fd3a3a4b2697e311deccc71612c255605f5afb60d73fd2ad25defa386")
+  "the artifact for the mini.core :vs leg stored by the gate run (two JVMs of clojure -M:endive-jit on our endive
+   build 1.2.0-vs-fncache.7, Nov 30 2026; test-fixtures/build/jit/endive-gate), from an earlier session than this one"
+  "../../test-fixtures/build/jit/endive-gate/cache/cas/6a68e1fe754808221f3ae3d6324560be2c090da63063c7ca950942f3bfbbaf0c")
 
 (deftest build-twice-digests-equal
   (testing "two fresh caches in different dirs, compiles > 2 s apart (past DOS mtime resolution): same artifact digest"
@@ -62,6 +63,50 @@
               n (ej/normalize-artifact raw)]
           (is (= (:artifact-digest r1) (ej/sha256-bytes n)))
           (is (= (ej/sha256-bytes n) (ej/sha256-bytes (ej/normalize-artifact n)))))))))
+
+(defn- delete-dir!
+  "deletes dir (the exact directory fresh-dir made) and what is in it"
+  [dir]
+  (with-open [s (Files/walk (Path/of ^String dir (into-array String [])) (make-array java.nio.file.FileVisitOption 0))]
+    (doseq [^Path p (reverse (vec (iterator-seq (.iterator s))))] (Files/deleteIfExists p))))
+
+(defn- with-fncache [v f]
+  (let [old (System/getProperty "vs.endive.fncache")]
+    (System/setProperty "vs.endive.fncache" v)
+    (try (f) (finally (if old (System/setProperty "vs.endive.fncache" old) (System/clearProperty "vs.endive.fncache"))))))
+
+(deftest the-key-names-our-endive-build
+  (testing "the runtime's version is read from the loaded compiler jar, and it is endive-patch/VERSION"
+    (is (= (clojure.string/trim (slurp "endive-patch/VERSION")) (:version ej/runtime) (ej/compiler-version)))
+    (is (not= "1.2.0" (:version ej/runtime))))
+  (testing "so stock 1.2.0's key and ours differ for the same module, platform and grant"
+    (let [r (ej/run-jar jar (fresh-dir) {:input "argv"})]
+      (is (not= (:key r) (ej/action-key (ej/jit-action (:module-digest r) {:id "endive" :version "1.2.0"} "jvm-21"
+                                                         (:grant r))))))))
+
+(deftest function-cache-on-off-and-hit-store-the-same-bytes
+  ;; our build emits classes in parallel, and a function-cache hit returns them in another order than a fresh
+  ;; compile; the stored artifact must not depend on that (nor on the cache being on), only on the key
+  (let [fn-dir (fresh-dir)
+        dirs (atom [fn-dir])
+        run (fn [fnc] (let [c (fresh-dir)] (swap! dirs conj c) (with-fncache fnc #(ej/run-jar jar c {:input "argv"}))))
+        off (run "off")
+        cold (run fn-dir)
+        seen (run fn-dir)]
+    (is (= :miss (:cache off) (:cache cold) (:cache seen)))
+    (is (= (:key off) (:key cold) (:key seen)))
+    (is (= (:artifact-digest off) (:artifact-digest cold) (:artifact-digest seen)))
+    (is (= (:output off) (:output cold) (:output seen)))
+    (testing "and a scrambled entry order normalizes to the same bytes"
+      (let [raw (Files/readAllBytes (Path/of gate-raw-artifact (into-array String [])))
+            entries (with-open [in (java.util.zip.ZipInputStream. (java.io.ByteArrayInputStream. raw))]
+                      (loop [acc []] (if-let [e (.getNextEntry in)] (recur (conj acc [(.getName e) (.readAllBytes in)])) acc)))
+            bo (java.io.ByteArrayOutputStream.)]
+        (with-open [zo (java.util.zip.ZipOutputStream. bo)]
+          (doseq [[^String nm ^bytes body] (reverse entries)] (.putNextEntry zo (java.util.zip.ZipEntry. nm)) (.write zo body) (.closeEntry zo)))
+        (is (> (count entries) 2))
+        (is (= (ej/sha256-bytes raw) (ej/sha256-bytes (ej/normalize-artifact (.toByteArray bo)))))))
+    (doseq [d @dirs] (delete-dir! d))))
 
 (defn -main [& _]
   (let [{:keys [fail error]} (run-tests 'vs.host.endive-jit-test)]

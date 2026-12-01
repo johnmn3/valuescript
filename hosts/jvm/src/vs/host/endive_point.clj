@@ -19,7 +19,7 @@
             [clojure.string :as str]
             [vs.host.endive-jit :as ej])
   (:import [java.io ByteArrayOutputStream]
-           [run.endive.compiler Cache MachineFactoryCompiler]
+           [run.endive.compiler Cache]
            [run.endive.runtime ByteArrayMemory HostFunction ImportValues Instance]
            [run.endive.wasm.types MemoryLimits]
            [run.endive.wasi WasiExitException WasiOptions WasiPreview1]
@@ -80,7 +80,7 @@
                 (putIfAbsent [_ _ekey b]
                   (swap! state assoc :artifact b)
                   (ej/record! root action b)))
-        factory (-> (MachineFactoryCompiler/builder module) (.withCache cache) (.compile))
+        factory (ej/compile-factory module cache)
         out (ByteArrayOutputStream.)
         err (ByteArrayOutputStream.)
         wasi (-> (WasiPreview1/builder)

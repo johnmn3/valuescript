@@ -99,6 +99,9 @@
 #ifndef VS_CP_SEP
   #define VS_CP_SEP ":"      /* a Java classpath's separator (win32/vs_platform.h: ";") */
 #endif
+#ifndef VS_PATH_LIST_SEP
+  #define VS_PATH_LIST_SEP ':'   /* PATH's separator (win32/vs_platform.h: ';') */
+#endif
 #ifndef VS_DEFAULT_CC
   #define VS_DEFAULT_CC "cc" /* the host's C compiler when CC is unset (win32/vs_platform.h: mingw-w64's "gcc") */
 #endif
@@ -489,7 +492,7 @@ static int jvm_reachable(void) {
   const char *path = getenv("PATH");
   if (!path) return 0;
   for (const char *p = path; *p;) {
-    const char *q = strchr(p, ':');
+    const char *q = strchr(p, VS_PATH_LIST_SEP); /* win32: ';'; access is vs_access and finds java.exe */
     size_t L = q ? (size_t) (q - p) : strlen(p);
     char c[4200];
     if (L && L < 4096) {
@@ -785,7 +788,13 @@ static char *win32_shim(void) {
   snprintf(p, sizeof p, "%s/win32/vsmod_win32_shim.c", aot_dir());
   return p;
 }
-  #define LINK_FLAGS "-shared", "-Wl,--export-all-symbols", win32_shim()
+/* its exports: vsmod_describe and the shim's binder alone (win32/vsmod.def), as a .so's on Linux */
+static char *win32_def(void) {
+  static char p[4200];
+  snprintf(p, sizeof p, "%s/win32/vsmod.def", aot_dir());
+  return p;
+}
+  #define LINK_FLAGS "-shared", "-Wl,--exclude-all-symbols", win32_shim(), win32_def()
 #else
   #define LINK_FLAGS "-shared"
 #endif
@@ -795,7 +804,7 @@ static void recipe_hash(char out[65]) {
 #if defined(__APPLE__)
            "-shared -undefined dynamic_lookup"
 #elif defined(_WIN32)
-           "-shared -Wl,--export-all-symbols win32/vsmod_win32_shim.c"
+           "-shared -Wl,--exclude-all-symbols win32/vsmod_win32_shim.c win32/vsmod.def"
 #else
            "-shared"
 #endif

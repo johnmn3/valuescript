@@ -43,7 +43,7 @@ with mingw-w64 headers and lld)
                   -static -lws2_32 -lbcrypt -luserenv -lntdll -lole32 -lshell32 -ladvapi32 -lm
     a module DLL (vs-aot does this at run time, CC default gcc):
                   each .c: $CC -O2 -fPIC -fvisibility=hidden -DVS_GUARD -w -c -I<key>/c
-                  link:    $CC -shared -Wl,--export-all-symbols $A/win32/vsmod_win32_shim.c -o module.so *.o -lm
+                  link:    $CC -shared -Wl,--exclude-all-symbols $A/win32/vsmod_win32_shim.c $A/win32/vsmod.def -o module.so @objects.rsp -lm
 
 What the C needs from the compiler: `__thread`, `__attribute__((constructor))`, a `.CRT$XLB` TLS callback,
 `__builtin_unreachable`, `__typeof__`, `-include`. `--export-all-symbols` on the executables is the -rdynamic

@@ -1,0 +1,6 @@
+; a module DLL exports what a module .so exports on Linux (nm -D: vsmod_describe) and the vs_* binder of
+; win32/vsmod_win32_shim.c. --export-all-symbols overran PE's 65535 export ordinals on the front (Actions run
+; 46577514034, 2026-11-30 11:47 PM ET: "ld.exe: error: export ordinal too large: 65853").
+EXPORTS
+  vsmod_describe
+  vsmod_win32_bind
