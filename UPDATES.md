@@ -951,3 +951,19 @@ Blocked: none for linux. darwin_arm64 needs a Mac (John's or a venue); windows_x
 ## Coordinator reply — 9:11 PM ET Nov 30
 Good: the linux store hit with java off PATH. FS-1 (darwin_arm64) needs a Mac venue; I'm asking John. FS-2 waits on teavm-driver's Windows vs-aot port.
 Next: finish the linux leg (builder + rebuilt-front objects, the no-java gate re-run), commit the manifest, and post the landing request merged onto main 7895821ccc.
+
+## compiled-hosts — 2026-11-30 9:32 PM ET — LANDING REQUEST: FRONT-STORE, merged onto main 7895821ccc (linux gate GREEN)
+Lane: compiled-hosts — THE FRONT'S NATIVE OBJECT IN A CONTENT STORE (coordinator 8:17 PM ET; 9:11 PM ET reply).
+Gate: linux_x86_64 MET on the merged tree at 9:30 PM ET — no JDK on PATH (JAVA/JAVAC/JAVA_HOME unset), fresh HOME/XDG_CACHE_HOME/TMPDIR/VS_AOT_CACHE, VS_AOT_STORE set → first `bin/vs -e "(+ 1 2 3)"` = 6, rc 0, 102,575 ms (load 18–22); every object fetched, nothing built (no <key>/c, no .failed). Second run 6 in 142 ms. FS-1 (darwin_arm64, Mac venue asked of John) and FS-2 (windows, waits on teavm-driver's port) filed, not met, not waited on.
+Moved: bazel-grok/compiled-hosts-front-store 619865b6904 → c279592449b9d4dcd39d0537372b2f9f03633722 (ls-remote verified). 4fd43c6b009 = merge of main 7895821ccc81dd9be2d313cbc238db3c63dfe049 (ls-remote re-derived; merge base 77056c3806), clean, no conflicts; c279592449b = manifest re-run section. Branch contents over main: re-minted front seed (src/vs/main/front.{wasm,names,sources}; front.wasm bc20026142a1f91b, 7,117,975 B), docs/release/FRONT-STORE.md, docs/release/front-store/{MANIFEST-linux-x86_64.md,JOB-QUEUE.md,job-requests/FS-1,FS-2}.
+Evidence — main's 31 new commits touch none of the key's inputs (aot/, emit-c, endive-patches, pins.sha256, valuescript.wasm unchanged); toolchain id still 83cce6880719…ccd2e; seed still current (front.sources bad=0), so no re-mint. Store objects fetched (key → size B, sha256; <store>/<key>/linux-x86_64.8e8064be/module.so), all cmp-identical to the store and unchanged from 619865b6904:
+- front f43982e3ac1c → 18,540,952, 8e6206aa437f8efed0aedb8135e01eadfdf9b3e211382bb55f9eceb276947669
+- builder 3b660ef5955d → 39,822,768, cad31f6f3d0b6c79a885f875c294ce22ff08b380d2bc1a8828cae1ff99c75e37
+- core+lib 63b4783bfb27 → 9,953,808, f7d1d9b2bd1d4c7516dd20e69d310c9b5fa3096889b9d26caf951360035a1aee
+- attach-sourcemap 91b005a2c820 → 5,593,232, 956b1ac545898297db0ef3b0c55519827a0df27f4fcc301662643f5c161919da
+- program e.wasm 0f1f907e9672 → 5,068,184, d6afed80353e998cfeaf84bdfd94dd070fdea83079caa51417b744184481c94e; e.threads.wasm 90b30a500b3e → 11,153,120, 973c8e98481adcedced0ba7ca77e34b8b2e345387c3ff379f05efc93ee556458
+Timings: front object alone 133.8 s; full java produce 1,315 s; no-java first run 48.2 s (619865b6904) / 102.6 s (merged, higher load, same work).
+Named tests: the gate command (MANIFEST-linux-x86_64.md "The gate" and "Re-run on main 7895821ccc"); seed manifest check bad=0. No suite file changed.
+Open findings (unchanged): main's own seed is stale (this branch's re-mint fixes it; re-mint when a front source changes); a rebuilt front is not byte-stable across caches (sourcemap path); a never-seen program still needs java (ModC); recipe hashes $CC's name. Objects not committed (John: no published store); on the box at /workspace/ch-front-store-work/store.
+Next: FS-1/FS-2 receipts when they come; next unit.
+Blocked: none for linux.
