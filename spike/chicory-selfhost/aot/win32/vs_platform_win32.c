@@ -30,6 +30,7 @@
 #undef fcntl
 #undef readlink
 #undef realpath
+#undef access
 #undef st_mtime
 #undef st_atime
 #undef st_ctime
@@ -46,6 +47,7 @@
 #undef getsockname
 #include <stdarg.h>
 #include <bcrypt.h>
+#include "sys/resource.h"
 #include <sys/stat.h>
 #include "../vsmod.h"
 
@@ -520,6 +522,10 @@ static char *envblock(char *const envp[]) {
 /* the executable a path names: as given, else with .exe */
 static int exe_of(const char *path, char *out, size_t n) {
   char b[PATH_MAX];
+  if (!strcmp(path, "/proc/self/exe")) {   /* this executable again (vs-embed-native's resident emitter) */
+    DWORD k = GetModuleFileNameA(0, out, (DWORD) n);
+    return k > 0 && k < n;
+  }
   const char *w = wpath(path, b, sizeof b);
   DWORD a = GetFileAttributesA(w);
   if (a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY)) { snprintf(out, n, "%s", w); return 1; }
@@ -861,7 +867,21 @@ void *mmap(void *addr, size_t len, int prot, int flags, int fd, int64_t off) {
     if (!p) { fail_last(); return MAP_FAILED; }
     return p;
   }
-  if (flags & MAP_FIXED) { errno = ENOSYS; return MAP_FAILED; }   /* a file mapped over a reservation: inventory #6 */
+  if (flags & MAP_FIXED) {
+    /* a private file map over our own reservation (vs-embed-native-mesh's memory images): Windows cannot map a view
+     * into a VirtualAlloc reservation, so the range is committed and the file read in — a private map's contents */
+    if (!(flags & MAP_PRIVATE)) { errno = ENOSYS; return MAP_FAILED; }
+    VirtualFree(addr, len, MEM_DECOMMIT);
+    if (!VirtualAlloc(addr, len, MEM_COMMIT, PAGE_READWRITE)) { fail_last(); return MAP_FAILED; }
+    for (size_t got = 0; got < len;) {
+      ssize_t r = vs_pread(fd, (char *) addr + got, len - got > (1u << 30) ? (1u << 30) : len - got, off + (int64_t) got);
+      if (r < 0) return MAP_FAILED;
+      if (r == 0) break;   /* past the end of the file: zeros, as mmap gives */
+      got += (size_t) r;
+    }
+    if (prot != (PROT_READ | PROT_WRITE)) { DWORD old; VirtualProtect(addr, len, page_prot(prot), &old); }
+    return addr;
+  }
   HANDLE fh = (HANDLE) _get_osfhandle(fd);
   if (fh == INVALID_HANDLE_VALUE) { errno = EBADF; return MAP_FAILED; }
   int priv = (flags & MAP_PRIVATE) != 0, wr = (prot & PROT_WRITE) != 0;
@@ -1010,4 +1030,34 @@ int vs_asprintf(char **out, const char *fmt, ...) {
   vsnprintf(*out, (size_t) n + 1, fmt, aq);
   va_end(aq);
   return n;
+}
+
+/* setpriority(PRIO_PROCESS, 0, n): a nice value as a priority class (who 0 = this process) */
+int vs_setpriority(int which, int who, int prio) {
+  (void) which;
+  HANDLE h = who == 0 ? GetCurrentProcess() : OpenProcess(PROCESS_SET_INFORMATION, FALSE, (DWORD) who);
+  DWORD c = prio >= 15 ? IDLE_PRIORITY_CLASS : prio > 0 ? BELOW_NORMAL_PRIORITY_CLASS : prio < 0 ? ABOVE_NORMAL_PRIORITY_CLASS : NORMAL_PRIORITY_CLASS;
+  BOOL ok = h && SetPriorityClass(h, c);
+  if (h && who != 0) CloseHandle(h);
+  return ok ? 0 : fail_last();
+}
+int vs_getrusage(int who, struct rusage *u) {
+  FILETIME c, e, k, us;
+  memset(u, 0, sizeof *u);
+  if (who != RUSAGE_SELF || !GetProcessTimes(GetCurrentProcess(), &c, &e, &k, &us)) return 0;
+  uint64_t kt = ((uint64_t) k.dwHighDateTime << 32 | k.dwLowDateTime) / 10, ut = ((uint64_t) us.dwHighDateTime << 32 | us.dwLowDateTime) / 10;
+  u->ru_utime.tv_sec = (long) (ut / 1000000); u->ru_utime.tv_usec = (long) (ut % 1000000);
+  u->ru_stime.tv_sec = (long) (kt / 1000000); u->ru_stime.tv_usec = (long) (kt % 1000000);
+  return 0;
+}
+int vs_access(const char *p, int mode) {
+  char b[PATH_MAX];
+  const char *w = wpath(p, b, sizeof b);
+  if (_access(w, mode & 6) == 0) return 0;
+  if (!has_ext(w)) {
+    char e[PATH_MAX + 8];
+    snprintf(e, sizeof e, "%s.exe", w);
+    if (_access(e, mode & 6) == 0) return 0;
+  }
+  return -1;
 }

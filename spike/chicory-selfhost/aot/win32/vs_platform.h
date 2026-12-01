@@ -97,6 +97,8 @@ int vs_fstat(int fd, struct vs_stat *st);
 #ifndef X_OK
 #define X_OK 0   /* Windows: executable is a name (.exe), not a bit — existence */
 #endif
+int vs_access(const char *p, int mode);   /* _access, and <name>.exe for a name with no extension */
+#define access vs_access
 
 /* ---- files and directories ---- */
 #define mkdir(p, m) vs_mkdir(p)
@@ -402,6 +404,8 @@ ssize_t vs_getrandom(void *buf, size_t n);
 #define GRND_NONBLOCK 1
 #define VS_CP_SEP ";"
 #define VS_DEFAULT_CC "gcc"
+#define VS_PATH_LIST_SEP ';'
+#define VS_LIBJVM "bin/server/jvm.dll"
 #define getentropy(b, n) (vs_getentropy(b, n) == (ssize_t) (n) ? 0 : -1)
 ssize_t vs_getentropy(void *buf, size_t n);
 typedef struct { const char *dli_fname; void *dli_fbase; const char *dli_sname; void *dli_saddr; } Dl_info;
