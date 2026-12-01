@@ -1,33 +1,33 @@
 {
  "kernelLeg": {
   "KERNEL_KEYSTREAM": 1,
-  "evidence": "CP28 (the landing lane, log /home/user/cp19-logs/r2/cp28k, 2026-11-26 1:07-1:12 PM ET): KERNEL_KEYSTREAM=1 on the kernel-rebuild invocation, a fresh KERNEL_REBUILD_DIR, window 160; kernel-rebuild 1820 function bodies, 12 windows, 243 s; assembled with wat2wasm --enable-threads --enable-exceptions --enable-multi-memory; kernel.wasm b131cc7434c28290 404545 B (byte-equal to Perf-B's probe-pair kernel)"
+  "evidence": "Release 3 (perf-C, 2026-11-30 11:21-11:52 PM ET, `vs build <tree> --kernel --land <work> 98a8812fa5c8` on perfc/land-pair-r3): toolchain/vs-build.vs sets KERNEL_KEYSTREAM=1 on its scripts/kernel-rebuild invocation, in a fresh KERNEL_REBUILD_DIR (<work>/krb), window 160; kernel.wasm aea4222c47bfcf54"
  },
  "templateLeg": {
   "KERNEL_KEYSTREAM": 1,
-  "evidence": "byform-link's own template over this kernel (KERNEL_KEYSTREAM=1, no cut step; land-cp18.sh link): kernel.wasm sha b131cc7434c28290"
+  "evidence": "byform-link's own template over this kernel (KERNEL_KEYSTREAM=1 on vs build's link, no cut step): kernel.wasm sha aea4222c47bfcf54"
  },
  "census": {
   "ks_lowered": true,
   "mode": "K1",
-  "evidence": "wasm-objdump -x -j Export kernel.wasm and runtime.wasm: ks_lowered present in both (CP28, before the link)"
+  "evidence": "vs build's census before the link — wasm-objdump -x -j Export kernel.wasm and runtime.wasm: ks_lowered present in both (its line: 'kernel K1 aea4222c47bfcf54 404592 B · runtime K1 cba89232d69736b6 (census ks_lowered: both)')"
  },
  "runtimeLeg": {
   "KERNEL_KEYSTREAM": 1,
-  "evidence": "runtime.wasm rebuilt K1 by KERNEL_KEYSTREAM=1 scripts/kernel-module-build runtime over the new kernel (CP28, 98 s): cba89232d69736b6, byte-identical to the installed one"
+  "evidence": "runtime.wasm rebuilt K1 by KERNEL_KEYSTREAM=1 scripts/kernel-module-build runtime over the new kernel (vs build's runtime leg): cba89232d69736b6, byte-identical to the installed one"
  },
  "kernel": {
   "builtFrom": {
-   "method": "scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160",
-   "sources": "CP28: tally.vs D59-ENQ (perfb/d59-enqueue 30a6d50350, TATWD item 1): tl_enqueue_d / tl_enqueue_u0 pend a refused put, not a queued one (their arms were swapped: a queued put was also pended, two entries per zero; a refused put answered 1 with no entry, a leak). Every other kernel source as at CP25's kernel 2832f96e4d543d8e."
+   "method": "scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160 (run by vs build --kernel)",
+   "sources": "the kernel sources of main 7895821ccc81 (perfc/land-kernel-next; wave 8 perf, the kernel pair's six parts): xxhash.vs + thread_word.vs — xxh3's workspace as one per-thread block (ThreadUnsafe_THW_XXH_WS); hamt.vs + thread_word.vs — hm_assoc_off's three staging blocks as one per-thread block (ThreadUnsafe_THW_HMA_SCRATCH); digest_module.vs. (program_runtime.vs — the in-frame view pass dvw_*, THE INLINER's hof and closure calls, the one-shot map literal — is a port module of the link's template, not of kernel.wasm.)"
   },
-  "bytes": 404545,
+  "bytes": 404592,
   "file": "src/vs/kernel/wasm/kernel.wasm",
-  "sha256": "b131cc7434c28290f411ff588f6002f928e80bdd6031a0b28016975ae466db9b",
+  "sha256": "aea4222c47bfcf5432cecad893f6a9060d272cf30b8311ed6ff4f0143c11616b",
   "replaces": {
-   "sha256": "2832f96e4d543d8ee672a9180a8638f094d0e358abf3fa509729ea1ac94bf9ae (the kernel every landing from CP19 to CP27 shipped; this file still named CP15's ad3b0e7f423d5238 until CP28)"
+   "sha256": "b131cc7434c28290f411ff588f6002f928e80bdd6031a0b28016975ae466db9b (CP28's kernel, shipped by every landing from 2026-11-26 to the pair relink of 20bed3a3619)"
   },
-  "verified": "the landing's own SPEED-GATE and named tests (specs/fold-fix/cohost-parfuse/LOG.md, CP28)"
+  "verified": "the landing's own SPEED-GATE (new fa6ad04c38609363 25.04 s · previous 9294ea75bffbbb6e 24.72 s · ratio 1.01, tolerance 1.036: PASS) and named tests (perfc/coordinator-updates UPDATES.md, Release 3, perf-C's COLLATED entry); the same kernel bytes were built three times today from these sources (perfc/kernel-next's two builds and this one)"
  },
  "runtime": {
   "file": "src/vs/kernel/wasm/runtime.wasm",

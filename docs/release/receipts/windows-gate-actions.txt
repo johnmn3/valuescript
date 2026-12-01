@@ -1,0 +1,39 @@
+windows-gate on GitHub Actions (johnmn3/valuescript, .github/workflows/windows-gate.yml, windows-latest)
+Route: the engine built ON the runner (MSYS2 MINGW64 gcc via msys2/setup-msys2@v2, Temurin 21), the flags of WINDOWS-GATE.md.
+Gate: fresh checkout (core.autocrlf=false); bin\vs.cmd -e "(+ 1 2 3)" then vs.exe -e "(+ 1 2 3)" timed (6; <= 50 ms).
+All times ET (UTC-5), 2026-11-30.
+
+PROGRESS LOG (one line a run: run, commit, the failing step, the fix pushed after it)
+46554626436 c40aa6df23  setup-msys2: "target not found: mingw-w64-x86_64-wabt" -> wat2wasm from wabt's Windows release (5714108c20)
+46556062814 5714108c20  gate: front sources exit 73 (link failed); trap p exit 72 (wabt 1.0.42 --enable-all emitted import kind 0x7F, Endive refused) -> log dump (ba8ef347c9)
+46557344534 ba8ef347c9  same; logs: the link's 1319 object paths overran CreateProcess's 32767 chars -> gcc response file (dd50221886); wabt pinned 1.0.39, threads+exceptions (827a63dcc3)
+46558703874 827a63dcc3  front linked; front sources exit 2 "no such program file: D:/a/…/front.vs" (guest took D:/ as relative); TRAPS NOW MATCH LINUX: p 134, g 134, a 134, q 1, s 3 -> guest paths /C:/… (f8735a8678, 3cddf1ce2c: the WASI path boundary in vs-load env / bridge argv+env)
+46559884207 f8735a8678  cancelled (superseded by 3cddf1ce2c)
+46560176075 3cddf1ce2c  front sources OK; front compile exit 4 "the native engine is absent: /D:/…/out/vs-aot" (fstatat had no .exe fallback) -> 3fc82ea8a3
+46561668692 3fc82ea8a3  front compile exit 1 "proc: a temporary file: Invalid argument" (TMPDIR handed to host in /C:/ form) -> 908686eeb7
+46563319876 908686eeb7  still in "the gate" at 22:28 (42 min, past every earlier failure point; no live log) -> watchdog: traps first, first run killed at 45 min with its process tree recorded, stdout-only check, logs on cancel
+46568791912 ac776b5a95  cancelled: 46563319876's log arrived (below) and supersedes it
+46563319876 908686eeb7  (31 min, not hung: it AOT-built the kernel valuescript.wasm, 995 C files) front compile exit 1 "proc: \"cwd\" is not supported on this host" (vs-bridge.h allowed cwd on glibc only) -> CreateProcess lpCurrentDirectory, the guest's /C:/ cwd as C:/ ; warm runs skipped when the first fails (each redid the 10-min self-build)
+46570275533 ddeb5d28d5  https://github.com/johnmn3/valuescript/actions/runs/46570275533 — FAIL, but the furthest yet (43 min first run):
+            traps p 134 · g 134 · a 134 · q 1 · s 3 (Linux, same tree: p 134 · g 134 · a 134 · q 1 · s 3)
+            the front REBUILT on Windows (front.wasm compiled, 1320 C files AOT-built), the core modules and attach-sourcemap built;
+            then the -e compile died: RUN-TRIP form 1236 "proc: a temporary file: No such file or directory" (vs-bridge.h tmpfd:
+            its TMPDIR names a directory that is gone — open item, not fixed: pushes of Windows fixes paused at 10:57 PM for the
+            RELEASE 3 collation). Warm runs not reached, so no <= 50 ms timing yet.
+            Found while collating (fixed da54b0e5e1): vs.c manifest_write's refusal block sat after an #endif on one line, so
+            on Windows the manifest was written only on failure — this run carried that bug too.
+            Root cause of run 46570275533's temp file (found 11:45 PM): TMPDIR is unset on a Windows runner, and every tool here
+            falls back to "/tmp" (vs-bridge.h tmpfd "/tmp/vs-load.XXXXXX", the front's b/tmpdir), which on Windows is
+            \tmp on the current drive — absent. Fix: vs, vs-aot and vs-load set TMPDIR to GetTempPath when it is unset
+            (win32 vs_default_tmpdir); the guest sees it as /C:/… (vs_guest_env).
+next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
+46577514034 5bcc61c329  https://github.com/johnmn3/valuescript/actions/runs/46577514034 — FAIL in 15 min, a new and earlier red: the
+            committed seed front (main's, 1336 C files) is adopted, then its DLL link fails "ld.exe: error: export ordinal too
+            large: 65853" (--export-all-symbols; PE allows 65535). traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix: module DLLs export what a module .so exports (nm -D: vsmod_describe) plus the shim's vsmod_win32_bind —
+            win32/vsmod.def with -Wl,--exclude-all-symbols, in vs-aot's recipe and vs-embed-native's record build.
+46578899660 e4c8f228c2  https://github.com/johnmn3/valuescript/actions/runs/46578899660 — FAIL in 0.5 s: vs-first-run-native's
+            staleness check (engine-sources.h) found no <out>/engine.sources — the gate builds the engine with the commands
+            of WINDOWS-GATE.md, not aot/build.c, so nothing wrote it; exit 78. traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix: win32/engine-manifest.c (build.c's last step, engine_manifest_write) run last in the gate's build; on
+            Windows ENGINE_SOURCES also lists win32/ (Linux list unchanged).
