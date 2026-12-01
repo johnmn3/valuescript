@@ -1545,9 +1545,19 @@
                             acc))
                 j       (+ (+ i 2) (* 2 (vs.form-runtime/formCount preds)))
                 rest    (build-for-loops bindings j inner (+ depth 1))
+                ;; THE CURSOR (perf-C 2026-12-01; TATWD §5.2 "every source offers a cursor", the view in flight): over a vector
+                ;; the walk is the vector and an index in the loop's own locals — no seq is made and none is carried — and
+                ;; any other source walks its seq as before. One loop, one body: the two walks share the item's binding and
+                ;; the recur. MEASURED before (shipped pair fa6ad04c, one thread, a 1,000-long vector): seq + first / next
+                ;; 3,691 ns and 2.55 allocations an element; (nth v i) in a loop 185 / 0
+                c-sym   (tmp-sym "dsc__" depth)
+                v-sym   (tmp-sym "dsv__" depth)
+                n-sym   (tmp-sym "dsn__" depth)
+                i-sym   (tmp-sym "dsi__" depth)
                 recur-f (-list3 (-sym "do") rest
-                          (-list2 (-sym "recur")
-                            (-list2 (-core-sym "next") seq-sym)))
+                          (-list3 (-sym "recur")
+                            (-list4 (-sym "if") v-sym nil (-list2 (-core-sym "next") seq-sym))
+                            (-list2 (-core-sym "inc") i-sym)))
                 gated   (if (-val-eq (vs.form-runtime/formCount preds) 0)
                           recur-f
                           (-list3 (-sym "when")
@@ -1555,12 +1565,21 @@
                               (-fnth preds 0)
                               (-make-list (-form-into (-vec1 (-sym "and")) preds)))
                             recur-f))]
-            (-list3 (-sym "loop")
-              (-vec2 seq-sym (-list2 (-core-sym "seq") coll))
-              (-list3 (-sym "when") seq-sym
-                (-list3 (-sym "let")
-                  (-vec2 item (-list2 (-core-sym "first") seq-sym))
-                  gated)))))))))
+            (-list3 (-sym "let")
+              (-make-vector
+                (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0)
+                  c-sym) coll)
+                  v-sym) (-list2 (vs.reader-host/sym "rt-indexed?" "vs.core") c-sym))
+                  n-sym) (-list4 (-sym "if") v-sym (-list2 (-core-sym "count") c-sym) 0)))
+              (-list3 (-sym "loop")
+                (-make-vector
+                  (-acc-push (-acc-push (-acc-push (-acc-push (-acc0)
+                    seq-sym) (-list4 (-sym "if") v-sym nil (-list2 (-core-sym "seq") c-sym)))
+                    i-sym) 0))
+                (-list3 (-sym "when") (-list4 (-sym "if") v-sym (-list3 (-core-sym "<") i-sym n-sym) seq-sym)
+                  (-list3 (-sym "let")
+                    (-vec2 item (-list4 (-sym "if") v-sym (-list3 (-core-sym "nth") c-sym i-sym) (-list2 (-core-sym "first") seq-sym)))
+                    gated))))))))))
 
 ;; (for [bindings] body) — Clojure's LAZY for (UP1 A4): a lazy seq of body over the bindings, nested left to right;
 ;; :let binds, :when skips an item, :while ends the binding it follows. It is Clojure's own expansion: each binding an
@@ -2058,6 +2077,83 @@
                                                                        "--vs-shape"))
                                                             tw lid 0))))
                            (-make-vector puts)))))
+;; ── THE VIEW: deftype's third construction (perf-C 2026-12-01; docs/binary-native.md §5.2, docs/wave8-perf/PLAN.md §0.1) ──
+;; A fixed-layout type whose fields are all scalars (int32 · boolean · int64) gets, beside its persistent struct, its VIEW:
+;; the same schema read in place over bytes that already exist, at a base address and an offset the caller holds. There is no
+;; instance, no owned memory and no store path — a view is two numbers in its frame — so reading a field allocates nothing and
+;; a row crosses a call as (base, offset). For type T with fields f…:
+;;   T--vs-view-size                 the row's bytes (the struct's own field offsets, less its 8-B header; 8-aligned)
+;;   (T--vs-view-<f> ba off)         field f of the row at ba + off, in its own type (a long, or a boolean)
+;;   (T--vs-view-base t)             the address of a persistent T's own row: the view reads the struct where it lies
+;;   (T--vs-view-put! ba off f…)     the fields written into bytes that exist (a builder's: destination-passing), answering
+;;                                   the offset after the row
+;;   (T--vs-view-own ba off)         the persistent T of the row — the ONE build, where a row must be stored
+;; Each is a small defn, so THE INLINER (program_runtime.vs) puts its body in the calling defn, where the rung types ba and
+;; off as longs and each read is the memory arm's one load (jit_wasm.vs THE MEMORY ARMS INLINE). put! and own take the fields
+;; as parameters, so they are written for a type of at most six fields (the inliner's eight parameters). A type with a ref
+;; or float64 field gets no view yet: a ref is a slot whose block the row would have to hold, a float64 needs a bits read
+;; the memory arms do not have.
+(defn- -leg-view-ok? [hints n]
+  (if (> n 0)
+    (loop [i 0]
+      (if (< i n)
+        (let [c (-leg-code hints i)] (if (if (= c 1) true (if (= c 3) true (= c 5))) (recur (+ i 1)) false))
+        true))
+    false))
+;; the fields' offsets in the row, then the row's size: -leg-layout's own walk, less the 8-B header
+(defn- -leg-view-offs [hints n]
+  (loop [i 0 off 8 acc (-acc0)]
+    (if (< i n)
+      (let [c (-leg-code hints i) o (-leg-align off c)]
+        (recur (+ i 1) (+ o (-leg-size c)) (-acc-push acc (- o 8))))
+      (-make-vector (-acc-push acc (- (-leg-align off 5) 8))))))
+(defn- -leg-view-addr [ba off k]
+  (-list3 (-core-sym "+") ba (-list3 (-core-sym "+") off k)))
+(defn- -leg-view-read [c a]
+  (if (= c 1)
+    (-list2 (vs.reader-host/sym "i32" "mmap") a)
+    (if (= c 5)
+      (-list2 (vs.reader-host/sym "i64" "mmap") a)
+      (-list2 (-core-sym "not") (-list3 (-core-sym "=") 0 (-list2 (vs.reader-host/sym "u8" "mmap") a))))))
+(defn- -leg-view-write [c a f]
+  (if (= c 1)
+    (-list3 (vs.reader-host/sym "i32!" "mmap") a (-list2 (-core-sym "unchecked-int") f))
+    (if (= c 5)
+      (-list3 (vs.reader-host/sym "i64!" "mmap") a (-list2 (-core-sym "long") f))
+      (-list3 (vs.reader-host/sym "u8!" "mmap") a (-list4 (-sym "if") f 1 0)))))
+;; the view's forms of type tname, pushed on acc
+(defn- -leg-view-forms [acc tname names hints n]
+  (let [offs (-leg-view-offs hints n)
+        ba (-sym "ba__vsv")
+        off (-sym "off__vsv")
+        t (-sym "t__vsv")
+        acc (-acc-push acc (-list3 (-sym "def") (-sym (str tname "--vs-view-size")) (-fnth offs n)))
+        acc (-acc-push acc (-list4 (-sym "defn") (-sym (str tname "--vs-view-base")) (-make-vector (-acc-push (-acc0) t))
+                                   (-list3 (-core-sym "+")
+                                           (-list2 (-core-sym "long") (-list2 (vs.reader-host/sym "rt-addr" "vs.core") t))
+                                           (+ (vs.core/rt-extcid-own) 8))))
+        acc (loop [i 0 acc acc]
+              (if (< i n)
+                (recur (+ i 1)
+                       (-acc-push acc (-list4 (-sym "defn") (-sym (str tname "--vs-view-" (-fnth names i)))
+                                              (-vec2 ba off)
+                                              (-leg-view-read (-leg-code hints i) (-leg-view-addr ba off (-fnth offs i))))))
+                acc))]
+    (if (< n 7)
+      (let [fs (-leg-syms names)
+            stores (loop [i 0 a (-acc-push (-acc0) (-sym "do"))]
+                     (if (< i n)
+                       (recur (+ i 1) (-acc-push a (-leg-view-write (-leg-code hints i) (-leg-view-addr ba off (-fnth offs i)) (-sym (-fnth names i)))))
+                       (-acc-push a (-list3 (-core-sym "+") off (-fnth offs n)))))
+            reads (loop [i 0 a (-acc-push (-acc0) (-sym (str tname "--vs-new")))]
+                    (if (< i n)
+                      (recur (+ i 1) (-acc-push a (-leg-view-read (-leg-code hints i) (-leg-view-addr ba off (-fnth offs i)))))
+                      a))
+            acc (-acc-push acc (-list4 (-sym "defn") (-sym (str tname "--vs-view-put!"))
+                                       (-make-vector (-acc-into (-acc-push (-acc-push (-acc0) ba) off) (-make-vector fs)))
+                                       (-make-list stores)))]
+        (-acc-push acc (-list4 (-sym "defn") (-sym (str tname "--vs-view-own")) (-vec2 ba off) (-make-list reads))))
+      acc)))
 (defn expand-deftype-leg-k* [qname tname form mut kind cellctor]
   (expand-deftype-leg-kh* qname tname form mut kind cellctor (-vec0)))
 (defn expand-deftype-leg-kh* [qname tname form mut kind cellctor hints]
@@ -2112,7 +2208,9 @@
                             (-list4 (vs.reader-host/sym "prog-h-rec-ext" "vs.core")
                                     (-make-list (-acc-into (-acc1 ctor) (-make-vector (-leg-syms names))))
                                     mm ee))))
-                forms)]
+                forms)
+        ;; THE VIEW (above): the third construction, for a fixed-layout type of scalar fields
+        forms (if (if slab (-leg-view-ok? hints n) false) (-leg-view-forms forms tname names hints n) forms)]
     (-make-list
       (if (> (vs.form-runtime/formCount impls) 0)
         (-acc-push forms (-make-list (-acc-push (-acc-into (-acc2 (-core-sym "extend-type") (-sym tname)) impls) (-kw "vs-inline"))))
