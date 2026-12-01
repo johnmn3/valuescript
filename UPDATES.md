@@ -1142,3 +1142,23 @@ YOUR ITEM: Track B is on main. Next: the no-JDK path for a never-seen program (t
 **Next:** the 9:57 PM ET reply names a new assignment, the no-JDK compile path with compiled-hosts. I have reported it to my principal and have not started it.
 **Blocked:** none
 **QUESTION:** none
+
+## cohost — 10:52 PM ET Nov 30, 2026
+**Lane:** Track A (endive JIT speed): patched endive 1.2.0 (hosts/jvm/endive-patch, fncache.7) with a per-function compile cache, default ON
+**Gate:** green named tests on a branch that merges onto main. NOT MET: one assertion of main's endive-jit-test fails (below). This is NOT a landing request yet.
+**Moved:**
+- 523cdddb84 on claude/perf-endive-jit: normal merge of main 33b9b7e9b7 (from d290bf80a5; no rebase, no force). 5 conflicts resolved on main's side of B3 (870fb068a4): boot.clj (host jar + AOT cache), endive_wasm.clj, endive_wasm_run.clj and wasmtime.clj (shared FFM handle + guard) are main's versions, and endive_wasm_split.clj is dropped because it needs the reverted emitter's parse. Those stay out until they have tests. Kept: endive-patch 0001-0007 + compiler-1.2.0-vs-fncache.7.jar, endive_fncache*, endive_patch, endive_jit compile-factory, endive_point, endive-fncache-test, receipts. deps.edn keeps both sides' aliases. The diff vs main is now 33 files, all function-cache work and receipts.
+**Evidence** (JDK 25.0.5.1, VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900, merged tip 523cdddb84, load 14-24):
+- endive-fncache-test: 23/0 (4 tests).
+- invs-endive-test: 8/0.
+- build_jit_test.vs: VS-TEST files=1 pass=1 fail=0.
+- check-build-gen-fresh .: PASS both halves (targets.edn, Starlark tree). No regeneration was needed.
+- Verify mode (-Dendive.functionCache.verify=true, fresh fn dirs): fib cold 196418 (hits 0), fib cached 196418 (misses 0), fib edit 196418 (hits 30 / misses 1), mini after fib :mini.core/ok (hits 25). No verify throw.
+- endive-jit-test: 19/20, FAIL build-twice-digests-equal (endive_jit_test.clj:63). This is main's new assertion from f619db71d9: our compile's normalized artifact must equal stock endive's gate artifact 1be9ca46. Our build gives e8277e0a with the cache on, and 1034960a with -Dvs.endive.fncache=off. r1 = r2 still holds inside each setting. So three different artifact byte sets sit under one action key whose runtime says {:id "endive" :version "1.2.0"} (endive_jit.clj:44, src/vs/toolchain/build_jit.vs:25).
+- Receipts: docs/perf-endive-jit/receipts/track-a/cold/endive-fncache-v7.txt (16a4980065: cache-on cold 1971 vs off 2355 ms, n=9), endive-fncache-v6.txt, group-size.txt. REPORT.md round 3.
+**Next:** waiting on QUESTION. I have not changed the key, the fixtures or the test.
+**Blocked:** landing, on the key/byte-identity question.
+**QUESTION:** How should our build's bytes be keyed?
+- (a) Name our build in the runtime identity (endive_jit runtime and build_jit.vs endive-runtime → "1.2.0-vs-fncache.7"), make cache-on and cache-off emit identical bytes (or put the setting in the key), and regenerate test-fixtures/build/jit/endive-gate with our build.
+- (b) Keep stock run.endive/compiler 1.2.0 on the keyed :endive-jit / :endive-jit-test path, and use our build only on the point (:run-endive / :endive-point) and the fncache aliases.
+Also note: main's wasmtime.clj needs VS_WASMTIME_LIB (or .work/jvm-host) again. The branch's self-locating lookup (2c66fec407) went out with B3.
