@@ -741,8 +741,11 @@ static int inproc_ok(const char *emb) {   /* the entry's embedder is this engine
   size_t l = strlen(AOT);
   if (l < 6 || l + 20 >= sizeof mine) return 0;
   snprintf(mine, sizeof mine, "%.*svs-embed-native.exe", (int) (l - 6), AOT);
+  /* the entry names the embedder with or without ".exe" (the front writes it without: Actions run 46622188866's
+   * <entry>/prime, ".../out/vs-embed-native"); either is this engine's own — the run was spawned when it had none */
   for (const char *a = emb, *b = mine;; a++, b++) {
     char x = *a == '\\' ? '/' : (char) tolower((unsigned char) *a), y = *b == '\\' ? '/' : (char) tolower((unsigned char) *b);
+    if (!x && !strcmp(b, ".exe")) return 1;
     if (x != y) return 0;
     if (!x) return 1;
   }
@@ -913,6 +916,7 @@ static int eval_exec(const char *dir, char *emb, long workers, int dd, int argc,
 #ifdef _WIN32
   win_mark(3);
   win_report();
+  if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: -e: the mesh %s (%s)\n", inproc_ok(emb) && !getenv("VS_INPROC_MESH_OFF") ? "in this process" : "spawned", emb);
   if (inproc_ok(emb) && !getenv("VS_INPROC_MESH_OFF")) inproc_run(n, av);   /* runs and exits; -1: spawn below */
 #endif
   int pfd[2];

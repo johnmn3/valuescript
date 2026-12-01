@@ -464,8 +464,15 @@ static int msnap_map_packed(const char *path) {
     if ((uint64_t) rs[2 * r] * 4096 + (uint64_t) rs[2 * r + 1] * 4096 > len) { free(rs); close(fd); return 0; }
   uint8_t *base = mbase();
   long long t0 = now_ns();
-  if (len && mmap(base, (size_t) len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED)
-    mdie(1, "snapshot: the memory could not be made fresh", NULL);
+  /* only the gaps between the runs made fresh zeros (decommit and commit); a run's pages are overwritten whole by its
+   * read, so the pages the instances' start touched there stay resident (run 46626661731: the whole [0, len) cleared
+   * took 5.8-6.9 ms) */
+  for (size_t r = 0, at = 0; r <= nr; r++) {
+    size_t to = r < nr ? (size_t) rs[2 * r] * 4096 : (size_t) len;
+    if (to > at && mmap(base + at, to - at, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED)
+      mdie(1, "snapshot: the memory could not be made fresh", NULL);
+    if (r < nr) at = to + (size_t) rs[2 * r + 1] * 4096;
+  }
   long long t1 = now_ns();
   /* the runs read by two threads (each its own handle; the split at half the bytes): the pages' first touch — a fault
    * and the kernel's zeroing each — and the copy from the file cache are per page, and the runners have 2 cores.

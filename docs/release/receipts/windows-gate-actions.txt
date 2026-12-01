@@ -228,3 +228,10 @@ run 46624204730 (8e9ddd8c5f0, THE PACKED SNAPSHOT): PASS — t1 5051 ms, t2 46 m
             Next (measure and fix): the packed restore's clear and read timed apart (VS_MESH_TIME), and the runs read by
             two threads (split at half the bytes, a handle each): the per-page cost is the first touch (a fault and the
             kernel's zeroing) and the copy, and the runners have 2 cores.
+runs 46626507300 (ffb62ed679e; pushed before main a9c8461242d was merged — superseded) and 46626661731 (4ddaebb065b,
+            main merged): FAIL, t2 57 and 55 ms, third 50 and 49. Packed restore measured apart: clear 5.8-6.9 ms, read
+            4.7-6.9 ms on two threads (296 runs); snapshot map 12.0-13.3. Spawn floor 9 ms. Named: the warm run was NOT
+            in-process — <entry>/prime names the embedder ".../out/vs-embed-native" (no ".exe") and vs.c's inproc_ok
+            wanted ".exe", so every warm run spawned vs-embed-native.exe. Selftests ok (15569 pages, file unchanged).
+            Next (fix): inproc_ok takes the name with or without ".exe" (VS_MESH_TIME names the route); the packed
+            restore clears only the gaps between its runs (each run's pages are overwritten whole by its read).
