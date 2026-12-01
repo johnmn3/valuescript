@@ -66,7 +66,7 @@
 #include <sys/wait.h>
 
 #ifndef VSEN_AOT_DIR
-#define VSEN_AOT_DIR "."
+#define VSEN_AOT_DIR ""   /* none compiled in (bazel/rules_vs/engine): this executable's directory's parent (toolchain_init) */
 #endif
 /* the records a session may load: a `vs.thread` program's session over the 146-source eve stream loads 13,221 (MEASURED
  * 2026-11-27, CP31's pair), so 16,384 left a quarter of headroom; the per-thread arrays are calloc'd or static (bss) */
@@ -265,7 +265,12 @@ static void toolchain_init(const char *self) {
     if (sl) *sl = 0;
   }
   if (!engine_path[0]) snprintf(engine_path, sizeof engine_path, "%s/vs-aot", self_dir);
-  snprintf(aot_dir, sizeof aot_dir, "%s", VSEN_AOT_DIR);
+  if (*VSEN_AOT_DIR) snprintf(aot_dir, sizeof aot_dir, "%s", VSEN_AOT_DIR);
+  else {   /* <aot>/out/vs-embed-native -> <aot>: the outputs carry no checkout path, so they are cached by content */
+    snprintf(aot_dir, sizeof aot_dir, "%s", self_dir);
+    char *up = strrchr(aot_dir, '/');
+    if (up) *up = 0; else snprintf(aot_dir, sizeof aot_dir, ".");
+  }
   cc_bin = getenv("CC") && *getenv("CC") ? getenv("CC") : VS_DEFAULT_CC;
   /* the cache law, vs-aot's own: so a record this embedder builds is the object vs-aot would find, and back */
   char law[8400], *a1, *a2;
@@ -368,7 +373,9 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
 #ifdef _WIN32
   char shim[4300];   /* a PE DLL forwards vs_* to this executable (win32/vsmod_win32_shim.c; vs-aot's Windows recipe) */
   snprintf(shim, sizeof shim, "%s/win32/vsmod_win32_shim.c", aot_dir);
-  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-Wl,--export-all-symbols", "-o", j->tso, cfile, shim, "-lm", NULL};
+  char def[4300];    /* its exports: vsmod_describe and the shim's binder (win32/vsmod.def) */
+  snprintf(def, sizeof def, "%s/win32/vsmod.def", aot_dir);
+  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-Wl,--exclude-all-symbols", "-o", j->tso, cfile, shim, def, "-lm", NULL};
 #else
   char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-o", j->tso, cfile, "-lm", NULL};
 #endif

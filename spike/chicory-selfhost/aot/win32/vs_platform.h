@@ -424,4 +424,9 @@ int vs_asprintf(char **out, const char *fmt, ...);
  * D:/a/… took it as relative ("no such program file: D:/a/valuescript/valuescript/src/vs/main/front.vs"). */
 const char *vs_guest_env(const char *kv);
 void vs_host_paths(char *s);
+/* TMPDIR, the POSIX scratch every tool here reads (else "/tmp", which is no directory on Windows): when unset, the
+ * user's temp directory (GetTempPath), '/'-separated. MEASURED 2026-11-30 11:23 PM ET, windows-latest (Actions run
+ * 46570275533): the front rebuilt, then the -e compile died "proc: a temporary file: No such file or directory"
+ * (vs-bridge.h tmpfd: "/tmp/vs-load.XXXXXX") */
+void vs_default_tmpdir(void);
 #endif

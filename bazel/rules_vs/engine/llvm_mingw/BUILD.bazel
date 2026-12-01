@@ -1,0 +1,4 @@
+# //engine/llvm_mingw — the Windows half of the engine's LLVM toolchain: llvm-mingw's clang + lld targeting
+# x86_64-w64-mingw32 (UCRT), no MSVC. The cc_toolchain itself is declared in the @llvm_mingw repo
+# (//engine:extensions.bzl), from config.bzl here, so its tool paths are relative to the unpacked release.
+exports_files(["config.bzl"])
