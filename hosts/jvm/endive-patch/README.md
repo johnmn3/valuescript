@@ -1,6 +1,6 @@
 # Our endive build: 1.2.0 plus a per-function compile cache
 
-`compiler-1.2.0-vs-fncache.4.jar` is endive's `compiler` module
+`compiler-1.2.0-vs-fncache.5.jar` is endive's `compiler` module
 (github.com/bytecodealliance/endive, tag `1.2.0`, commit
 `9e7aee0e645c8e5bef3e5cee329f848e0062af07`) with the patch series in this directory
 applied. Every other endive module (runtime, wasm, wasi, log) stays 1.2.0 from Maven
@@ -59,6 +59,16 @@ any other runner.
    - `-Dendive.compiler.parallel=false` turns the parallel emission off (and the 12k default
      back on). `-Dendive.compile.trace=true` prints one line of compile phase timings per compile.
 
+5. `0005`:
+   - **Lazy linking.** Generated classes are defined but not initialized at compile time, so the JVM
+     verifies each one on its first use, and a class the program never uses is never verified. On a
+     whole-module hit for fib, compile goes from 347-586 ms to 143-225 ms, with the run about the same.
+     `-Dendive.compiler.lazyLink=false` verifies everything at compile time, as stock does.
+   - **Store on one thread.** The function keys the store needs after a compile are hashed on the store
+     thread alone, not on a parallel stream, so the store takes at most one core from the running program.
+     During a compile, keys are still hashed in parallel, because a lineage edit waits for them.
+   - The cache format is unchanged (`FUNCTION_CACHE_VERSION` is still fncache.4).
+
 endive's whole-module `Cache` stays in front: a hit loads its classes and never consults the
 function cache.
 
@@ -75,14 +85,14 @@ build is javac in process over the module's sources, against the Maven Central
 runtime, wasm and asm jars.
 
 ```
-clojure -M:endive-patch prepare <dir>   # clone tag 1.2.0 (checks the commit), git apply endive-patch/*.patch in order (0001-0004)
-clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.4.jar
+clojure -M:endive-patch prepare <dir>   # clone tag 1.2.0 (checks the commit), git apply endive-patch/*.patch in order (0001-0005)
+clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.5.jar
 clojure -M:endive-patch check <dir>     # rebuild and compare byte for byte with the committed jar
 ```
 
 The jar is reproducible: sorted entries, fixed timestamps and a fixed manifest.
 `check` passes on a fresh `prepare`. Its sha256 is
-`ed0d5aa68984337b5506a7d9888f3bd8a207e94092d2d126a36a3b17a950c6d1` (1.2.0-vs-fncache.4).
+`1379d409e97aa932efe3cfe933b7fb6635d80e80f6c903e070ac8cc985e540f8` (1.2.0-vs-fncache.5).
 
 To change the patch:
 

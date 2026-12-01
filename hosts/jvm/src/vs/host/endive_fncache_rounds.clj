@@ -10,6 +10,7 @@
      cold      fib, nothing cached                       cold-off  fib on our build with the function cache off
      mini      mini-core after fib (a new program)       edit      fib_edit after fib (a one-function edit)
      seen      fib after fib, whole-module cache missing blob      a whole-module hit (each build's own blob)
+   --ab: both classpaths are our builds (an A/B of two of them): the first gets the same arguments as the second.
    <work-dir> must not exist; it is created and deleted (that exact directory) at the end."
   (:require [clojure.edn :as edn]
             [clojure.string :as str])
@@ -51,6 +52,7 @@
 (defn -main [n work stock-cp-file patched-cp-file fib edit mini & more]
   (let [o (loop [[a b & r] more o {:java "java" :opts []}]
             (cond (nil? a) o
+                  (= a "--ab") (recur (cons b r) (assoc o :ab true))
                   (= a "--java") (recur r (assoc o :java b))
                   (= a "--jvm-opt") (recur r (update o :opts conj b))
                   :else (throw (ex-info (str "unknown option " a) {}))))
@@ -78,6 +80,7 @@
             impl (if (odd? r) [:stock :patched] [:patched :stock])]
       (let [ld (load1)
             args (if (= impl :stock) stock (patched))
+            args (if (and (:ab o) (= impl :stock)) (patched) args)
             res (apply run! java opts (if (= impl :stock) scp pcp) args)]
         (when-not (#{"196418\n" ":mini.core/ok\n"} (:stdout res))
           (throw (ex-info (str "wrong output " (pr-str (:stdout res))) {:res res})))
