@@ -1,0 +1,7 @@
+llvm.wasm sha256 fafec52e88e2ba663b389966b9d3d11605abbb7e62783d67ea25c284d12e6db0 size 103521931
+llvm https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881 + YoWASP a8982d303c patch 33703deff0ea234714baa3587303a2ddd01396a95c5941ba6d6605cc3a53765a
+wasi-sdk 32 x86_64-linux 55fc523ebfbc98f69d1034fcfcb83d1ff5610cd9ab7eceef6cd097a30ba4ef93
+targets X86;AArch64;WebAssembly lto OFF jobs 3
+built 2026-12-01T04:25:55 on grok-bot-vm-524857728
+llvm.wasm.zst sha256 46196935c4526e44d4b27b2bfce259703fd6858fa80bb91d016e5dd988133e63 size 19813545
+llvm.wasm.gz sha256 481c82c86257190dc4d746dc846cac1b5638cc5c8b12b15f59fa92a27caa33d2 size 28939751
