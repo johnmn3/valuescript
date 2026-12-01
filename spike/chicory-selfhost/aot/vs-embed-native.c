@@ -48,6 +48,9 @@
 #ifndef VS_PATH_LIST_SEP
 #define VS_PATH_LIST_SEP ':'            /* PATH's separator (win32/vs_platform.h: ';') */
 #endif
+#if !defined(VS_LIBJVM) && defined(__APPLE__)
+#define VS_LIBJVM "lib/server/libjvm.dylib" /* a macOS JDK */
+#endif
 #ifndef VS_LIBJVM
 #define VS_LIBJVM "lib/server/libjvm.so" /* the JVM under its home (win32/vs_platform.h: bin/server/jvm.dll) */
 #endif
@@ -258,7 +261,7 @@ static int libjvm_path(char *out, size_t cap) {
 }
 static void toolchain_init(const char *self) {
   {
-    ssize_t k = readlink("/proc/self/exe", self_dir, sizeof self_dir - 1);
+    ssize_t k = vs_self_exe(self_dir, sizeof self_dir);
     if (k <= 0) die("cannot find this executable's directory");
     self_dir[k] = 0;
     char *sl = strrchr(self_dir, '/');
@@ -302,7 +305,9 @@ static void toolchain_init(const char *self) {
   posix_spawn_file_actions_addclose(&fa, pin[1]);
   posix_spawn_file_actions_addclose(&fa, pout[0]);
   char *av[] = {(char *) self, "--emitd", cp, jvm, NULL};
-  if (posix_spawn(&emitd_pid, "/proc/self/exe", &fa, NULL, av, environ)) die("cannot start the resident emitter");
+  char selfexe[PATH_MAX];
+  if (vs_self_exe(selfexe, sizeof selfexe) <= 0) die("cannot find this executable (the resident emitter)");
+  if (posix_spawn(&emitd_pid, selfexe, &fa, NULL, av, environ)) die("cannot start the resident emitter");
   posix_spawn_file_actions_destroy(&fa);
   close(pin[0]);
   close(pout[1]);
@@ -376,6 +381,8 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   char def[4300];    /* its exports: vsmod_describe and the shim's binder (win32/vsmod.def) */
   snprintf(def, sizeof def, "%s/win32/vsmod.def", aot_dir);
   char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-Wl,--exclude-all-symbols", "-o", j->tso, cfile, shim, def, "-lm", NULL};
+#elif defined(__APPLE__)   /* a Mach-O dylib leaves vs_* to the loader, as vs-aot's LINK_FLAGS */
+  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-undefined", "dynamic_lookup", "-o", j->tso, cfile, "-lm", NULL};
 #else
   char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-o", j->tso, cfile, "-lm", NULL};
 #endif

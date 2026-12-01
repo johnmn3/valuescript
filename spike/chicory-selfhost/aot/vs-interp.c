@@ -1315,7 +1315,7 @@ int main(int argc, char **argv) {
   static char engine_beside[4200];
   if (!engine) {   /* vs-aot, the launcher and native build, beside this executable (aot/build makes both) */
     char self[4096];
-    ssize_t k = readlink("/proc/self/exe", self, sizeof self - 1);
+    ssize_t k = vs_self_exe(self, sizeof self);
     if (k > 0) {
       self[k] = 0;
       char *slash = strrchr(self, '/');

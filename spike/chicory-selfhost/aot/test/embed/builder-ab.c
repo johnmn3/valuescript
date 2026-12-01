@@ -100,6 +100,9 @@ static void norm(const char *line, char *out, size_t cap) {
 /* --cpus "2,3" / "0-3": the child's affinity, as taskset sets it */
 static void set_cpus(void) {
   if (!CPUS || !*CPUS) return;
+#ifndef __linux__   /* no sched_setaffinity off Linux (macOS has only affinity hints): the run is unpinned */
+  fprintf(stderr, "builder-ab: --cpus is Linux-only; ignored\n");
+#else
   cpu_set_t s;
   CPU_ZERO(&s);
   for (const char *p = CPUS; *p;) {
@@ -110,6 +113,7 @@ static void set_cpus(void) {
     if (*p == ',') p++;
   }
   sched_setaffinity(0, sizeof s, &s);
+#endif
 }
 
 /* start the side's embedder: stdin and stdout pipes (stdout to *rd, stdin from *wr), stderr to err_path */
