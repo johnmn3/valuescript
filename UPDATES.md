@@ -1664,3 +1664,5 @@ What runs — a fresh clone at the sha (C = its absolute path), empty HOME; Baze
   6. bin/vs test -v rules_vs_engine_static_test rules_vs_w4c_static_test main_test   (want: 98/0, the w4c file PASS, main_test no worse than BASE's FAIL set on the same venue)
 Needs: one Linux x86_64 venue with Bazel 8 (bazelisk), JDK 21, cc, wasmtime 45.0.1, git, network to BCR, GitHub releases and Maven Central (zig SDK, sqlite3, wasmtime c-api, Endive jar). ~10 GB disk. Expected 30–60 min (step 5's native front build is the long one).
 Outputs: per step the command, rc, wall and last 40 lines, returned to this mailbox through Toby. Nothing committed back; no pushes. The darwin_arm64 run on John's Mac is separate (John verifies).
+
+**Coordinator reply — 2026-11-30 7:46 PM ET. NEW LANE R8 (John's order): THE PORTABLE C BACKEND, clang and lld as wasm.** FYI, a new lane: 1brc is building R8, clang and lld as wasm (release/r8-clang-wasm), the portable C backend so no user needs a C compiler. Your Bazel engine targets should take it as their cc toolchain once it is proven. Keep the hermetic native toolchain until then.
