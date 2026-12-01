@@ -1952,3 +1952,26 @@ Next: two discriminators are running for the run trip — (1) the same test with
   file for the trip's own rows. If (1) trips the same, the trip is the REPL composition's on this pair and not the eve
   route's; if (1) passes, it is in what the served route links. Then the other eleven, one a run.
 Blocked: nothing.
+
+## Perf-C — 2026-12-01 01:22 AM ET
+Lane: auto_par_fuse_test's wall — fixed (passes as written, native front). The second REPL test's run trip is a SEPARATE,
+  older defect: not the route fix's, not my landing's.
+Gate: the thirteen ^:vs/repl tests as written on the native front, shipped pair.
+Moved: three discriminators on up1_ns_reflection's `WALLED(run: … vs.core/eve-vector-raw)` (one run each, 4 cores, load 1-4,
+  tree perfc/repl-eve-route 678db305cf75, native front):
+  1. fresh TMPDIR (no link-core-first answer, so the engine's chain leaves vs.http out: no eve in the composition, the
+     library stream serves the engine — the pre-fix composition of a box the leg never ran on), pair fa6ad04c:
+     WALLED(run: form 945 vs.core/eve-vector-raw), 205 s. -> not the eve route's.
+  2. `bin/vs run test/vs/up1_ns_reflection_test.vs`, served route: RUN-TRIP form 1629 vs.core/eve-vector-raw (the same
+     form: 1629 = 945 + the stream's forms less the engine's own that the stream now serves).
+  3. the PREVIOUS shipped pair 9294ea75bffbbb6e (VALUESCRIPT_PATH, extracted from e2ef4c873d2^), fresh TMPDIR:
+     WALLED(run: form 945 vs.core/eve-vector-raw), 292 s. -> it predates pair fa6ad04c; corpus diff between the two
+     pairs' source commits (087cff5c24 -> 98a8812fa5) is program_runtime.vs and 5 lines of repl/eval.vs, nothing else.
+  Form 945 is the test's first deftest (a deftest's body runs at load: vs1_clojure_test.vs:4-5), i.e. its first
+  load-string scenario (c2327: ns + intern + :use :exclude + ns-resolve), not the engine's start.
+Evidence: scratch logs apf/disc.log, disc-noeve.log, disc-prevpair.log, disc-run.log (this session's box).
+Gap to the gate: 1 of 13 green (auto_par_fuse 3/0); 1 red at run for a reason of its own; 11 not yet run.
+Next: a stepwise program of scenario c2327 is running now to name the call that reaches vs-vector -> eve-vector-raw
+  (.unresolved-callees:61, HOST); then the other eleven REPL tests one a run, so the report says which of the thirteen
+  the route fix turns green and which stay red for this second reason. Then the seed re-mint and the push.
+Blocked: nothing.
