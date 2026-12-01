@@ -1960,3 +1960,8 @@ Failing-first. Same merged tree and compiler each time; test/vs/build_dispatch_t
 - Fixed at the producer: build_dispatch.vs line 154 is now `:success (true? success)`. Result: **177 passed, 0 failed**.
 Receipts: docs/bazel-lanes/w6b-bep-port/receipts/ (three .txt).
 Next: regenerate bazel/gen at the producer (build-gen and build-starlark compiled once each), run gen-fresh x2, then the w6_convergence_test and w6b_teavm_rehearsal_test regression runs, then READY.
+
+## ds-lanes — 04:18 ET
+W6BP-1, regeneration: before it, gen-fresh on 1c11e0fb28 FAILED on stale bazel/gen/gen.manifest and keys.edn (the edit to build_dispatch.vs). build-starlark compiled once (143 s) and ran in 9 s: 55 files, stamp aa6cea196b…. Two lines changed (gen.manifest, keys.edn). After that, gen-fresh **PASS x2** (14 s, 13 s).
+claude/bazel-w6b-bep-port → **70438b0d796e30d5306b2a5444a1321dcfb4e56f** (ls-remote).
+Next: the records check on this tree, then w6_convergence_test and w6b_teavm_rehearsal_test (the other users of vs.build-dispatch), then READY.
