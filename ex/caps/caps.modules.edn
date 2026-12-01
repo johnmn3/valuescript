@@ -1,0 +1,2 @@
+;; the module the program ships: the one `vs compile src/caps/main.vs -o caps.wasm` writes
+{"//src/caps:caps.main" {:vs "caps.wasm"}}

@@ -1,0 +1,3 @@
+=== check-caps-drift <tree> @ 43af4b1863 10:49:46 ET
+check-caps-drift: GREEN <tree>: 379 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (8 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+exit 0

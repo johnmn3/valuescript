@@ -1,0 +1,2 @@
+;; ex/hello — the simplest VS project: one namespace under src/.
+{:paths ["src"]}

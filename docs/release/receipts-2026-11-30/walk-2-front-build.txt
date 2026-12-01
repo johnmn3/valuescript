@@ -1,0 +1,7 @@
+WINDOWED 8 forms=1216 bytes=839584 peak=8977
+LINK-TEMPLATE valuescript.wasm (the core does not carry 2 name(s) this program names: U 2)
+vs: compile: libraries kept for the next compile: /home/box/r4-walk-cache/vs-hosts/lib-stream/5672ca085061f7597a18f796 (LIB-STREAM: /home/box/r4-walk-cache/vs-hosts/lib-stream/5672ca085061f7597a18f796.mint.2bd970 · records 4372 · forms 12)
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:ex-info)
+vs: compile: cannot write /home/box/r4-walk-cache/vs-tools/attach-sourcemap-255b07bf9052edb1.1796057701767-37.wasm
+vs: the tool /workspace/r4-walk/toolchain/attach-sourcemap.vs did not compile
+vs: compile: the source map was not attached: 

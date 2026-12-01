@@ -41,14 +41,35 @@ def _urls(rctx):
              (rctx.attr.sister, rctx.attr.sha256))
     return out
 
+# A .deb is an ar archive of debian-binary, control.tar.* and data.tar.*. download_and_extract(type = "deb") unpacks
+# ONLY the ar layer (W4C-E2 venue receipt, J 9:34 PM ET, Bazel 9.3.3 and 8.9.0 alike: the sister_jank repo held
+# debian-binary, control.tar.zst and data.tar.zst, and usr/local/bin/jank was missing). The package's file tree is
+# data.tar.*, so it is extracted in a second step, strip_prefix applying to it, and the ar members are removed.
+DEB_DATA_MEMBERS = ["data.tar.zst", "data.tar.xz", "data.tar.gz", "data.tar.bz2", "data.tar"]
+DEB_CONTROL_MEMBERS = ["debian-binary", "control.tar.zst", "control.tar.xz", "control.tar.gz", "control.tar"]
+
+def _extract_deb_data(rctx):
+    data = [m for m in DEB_DATA_MEMBERS if rctx.path(m).exists]
+    if not data:
+        fail("sister %s: deb %s has no data.tar.* member (members: ar layer only)" % (rctx.attr.sister, rctx.attr.sha256))
+    rctx.extract(archive = data[0], strip_prefix = rctx.attr.strip_prefix)
+    for m in DEB_CONTROL_MEMBERS + data:
+        if rctx.path(m).exists:
+            rctx.delete(m)
+
 def _sister_blob_repo_impl(rctx):
     if rctx.attr.archive:
+        deb = rctx.attr.type == "deb"
         rctx.download_and_extract(
             url = _urls(rctx),
             sha256 = rctx.attr.sha256,
             type = rctx.attr.type,
-            strip_prefix = rctx.attr.strip_prefix,
+            strip_prefix = "" if deb else rctx.attr.strip_prefix,
         )
+        if deb:
+            _extract_deb_data(rctx)
+        if not rctx.path(rctx.attr.entry).exists:
+            fail("sister %s: entry %s is not in the fetched tree of %s" % (rctx.attr.sister, rctx.attr.entry, rctx.attr.sha256))
     else:
         rctx.download(url = _urls(rctx), output = rctx.attr.entry, sha256 = rctx.attr.sha256, executable = True)
     rctx.file("BUILD.bazel", _BUILD.format(

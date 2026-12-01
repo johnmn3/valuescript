@@ -452,24 +452,108 @@
                         (or (:targets lock) {}) manifest)]
     (assoc lock :caps (manifest-caps manifest) :targets targets)))
 
+;; ── W7-A consumer side: a dependency jar's caps as LEAF FACTS (IMPL-PLAN §3.7; W7-A gate) ───
+;; A vs_wasm_jar carries META-INF/vs/caps.edn, whose :caps is exactly its producer's lockfile proven
+;; sets (vs.toolchain.build-jar/caps-manifest). A consumer takes those sets as leaf facts: no
+;; re-analysis, no re-proof. The jar label's sets enter the consumer's bazel.lock.edn :caps, its
+;; digest is pinned in :resolved {label {:jar-sha256 …}}, and every consumer target that depends on
+;; it records the edge in :targets {label {:jar-deps [dep …]}}; that target's :caps is its WORLD —
+;; its own proven sets ∪ its jar deps' leaf sets. So a dep update that widens its caps diffs in the
+;; consumer's lockfile (caps-diff: under the jar's label and under every consumer), and a consumer
+;; PROGRAM whose world widens past its budget fails the D2 lockfile gate naming the capability.
+
+(defn jar-leaf
+  "a dependency jar's parsed META-INF/vs/caps.edn (vs.toolchain.build-jar/jar-caps) and the jar's
+   sha256 -> {:label :caps {sister #{…}} :sha256}: the jar's proven sets as leaf facts, never
+   re-analyzed. Hard error :build-model/bad-jar-caps on a manifest that is not {:vs/manifest 1},
+   names no valid label, or carries :caps that are not {sister #{registry name …}}"
+  [manifest jar-sha256]
+  (when-not (and (map? manifest) (= 1 (:vs/manifest manifest)))
+    (fail :build-model/bad-jar-caps "jar caps.edn is not a {:vs/manifest 1} map" {:manifest manifest}))
+  (let [label (:label manifest) caps (:caps manifest)]
+    (when-not (and (string? label) (label? label))
+      (fail :build-model/bad-jar-caps (str "jar caps.edn names no valid :label: " (pr-str label))
+            {:label label}))
+    (when-not (and (map? caps) (seq caps))
+      (fail :build-model/bad-jar-caps (str "jar caps.edn of " label " carries no per-sister :caps map")
+            {:label label :caps caps}))
+    (check-caps caps (str "jar " label))
+    {:label label :caps (into {} (map (fn [[leg s]] [leg (set s)]) caps)) :sha256 jar-sha256}))
+
+(defn consumer-world
+  "a consumer target's world {sister #{…}}: its own proven sets own ∪ the leaf sets of every jar
+   label in deps, leg by leg (leaves: {label {sister #{…}}}). An unknown dep label is a hard error
+   :build-model/unresolved-dep — a world is never computed over a missing leaf."
+  [own leaves deps]
+  (reduce (fn [w dep]
+            (let [leaf (get leaves dep)]
+              (when (nil? leaf)
+                (fail :build-model/unresolved-dep (str "jar dep " dep " has no leaf caps (no jar ingested for it)")
+                      {:dep dep}))
+              (reduce (fn [w2 [leg s]] (update w2 leg (fn [x] (into (or x #{}) s)))) w leaf)))
+          (into {} (map (fn [[leg s]] [leg (set s)]) (or own {})))
+          deps))
+
+(defn lock-with-jar-deps
+  "lock with the jar leaves ingested: leaves is a seq of jar-leaf results; consumers is
+   {consumer-label [jar-dep-label …]}. Each jar label's sets enter :caps and its digest :resolved
+   {label {:jar-sha256 …}}; each consumer's :caps becomes consumer-world over its own current :caps
+   (its proven sets) and its edges are recorded in :targets {label {:jar-deps […]}}."
+  [lock leaves consumers]
+  (let [lmap (into {} (map (fn [l] [(:label l) (:caps l)]) leaves))
+        lock1 (reduce (fn [lk l]
+                        (-> lk
+                            (assoc-in [:caps (:label l)] (:caps l))
+                            (assoc-in [:resolved (:label l)] {:jar-sha256 (:sha256 l)})))
+                      lock leaves)]
+    (reduce (fn [lk [label deps]]
+              (let [ds (vec (sort (distinct deps)))]
+                (-> lk
+                    (assoc-in [:caps label] (consumer-world (get-in lock [:caps label]) lmap ds))
+                    (assoc-in [:targets label :jar-deps] ds))))
+            lock1 (sort-by key consumers))))
+
+(defn jar-leaf-labels
+  "the labels a lock carries as jar leaves (:resolved entries with :jar-sha256)"
+  [lock]
+  (set (keep (fn [[l r]] (when (and (map? r) (contains? r :jar-sha256)) l)) (:resolved lock))))
+
 (defn lock-manifest-problems
   "bazel.lock.edn's :caps against the packaging manifest it was written from: one row per label/leg whose
-   lock set differs from the manifest's proven set, or that one side lacks. Rows {:label :leg :problem
-   :caps-mismatch|:missing-in-lock|:missing-in-manifest :lock […] :proven […]}; empty is a pass."
+   lock set differs from the expected set, or that one side lacks. The expected set is the manifest's
+   proven set; for a consumer with :targets {label {:jar-deps […]}} it is that proven set ∪ its jar deps'
+   leaf sets (consumer-world), and a jar leaf (jar-leaf-labels) is expected as the lock carries it — a
+   leaf is a fact pinned by :resolved :jar-sha256, never re-proven here. Rows {:label :leg :problem
+   :caps-mismatch|:missing-in-lock|:missing-in-manifest|:missing-jar-leaf :lock […] :proven […]};
+   empty is a pass."
   [lock manifest]
   (let [lc (or (:caps lock) {})
-        mc (manifest-caps manifest)
+        leaf-labels (jar-leaf-labels lock)
+        leaves (into {} (map (fn [l] [l (get lc l {})]) leaf-labels))
+        mc0 (manifest-caps manifest)
+        missing (vec (for [[label t] (sort-by key (or (:targets lock) {}))
+                           dep (or (:jar-deps t) [])
+                           :when (not (contains? leaf-labels dep))]
+                       {:label label :leg nil :problem :missing-jar-leaf :lock [] :proven [] :dep dep}))
+        mc (merge (into {} (map (fn [[label own]]
+                                  (let [deps (filter (fn [d] (contains? leaf-labels d))
+                                                     (get-in lock [:targets label :jar-deps]))]
+                                    [label (if (seq deps) (consumer-world own leaves deps) own)]))
+                                mc0))
+                  leaves)
         labels (by-str (distinct (concat (keys lc) (keys mc))))]
-    (vec (for [label labels
-               leg (by-str (distinct (concat (keys (get lc label)) (keys (get mc label)))))
-               :let [l (get-in lc [label leg]) m (get-in mc [label leg])
-                     problem (cond (nil? l) :missing-in-lock
-                                   (nil? m) :missing-in-manifest
-                                   (not= (set l) (set m)) :caps-mismatch
-                                   :else nil)]
-               :when problem]
-           {:label label :leg leg :problem problem
-            :lock (sorted-strs (or l #{})) :proven (sorted-strs (or m #{}))}))))
+    (vec (concat
+          missing
+          (for [label labels
+                leg (by-str (distinct (concat (keys (get lc label)) (keys (get mc label)))))
+                :let [l (get-in lc [label leg]) m (get-in mc [label leg])
+                      problem (cond (nil? l) :missing-in-lock
+                                    (nil? m) :missing-in-manifest
+                                    (not= (set l) (set m)) :caps-mismatch
+                                    :else nil)]
+                :when problem]
+            {:label label :leg leg :problem problem
+             :lock (sorted-strs (or l #{})) :proven (sorted-strs (or m #{}))})))))
 
 (defn verify-lock
   "check-build-lock's verification, pure over the texts a root carries (nil when the file is absent):
@@ -500,8 +584,10 @@
                 " (" (sha/hex source-text) ")")])
         (when manifest
           (concat
-           (map (fn [p] (str "caps " (:label p) " " (:leg p) " " (name (:problem p))
-                             " — lock " (pr-str (:lock p)) " vs proven " (pr-str (:proven p))))
+           (map (fn [p] (if (= :missing-jar-leaf (:problem p))
+                          (str "caps " (:label p) " jar dep " (:dep p) " has no jar leaf in the lock (:resolved :jar-sha256) — ingest its jar (lock-with-jar-deps)")
+                          (str "caps " (:label p) " " (:leg p) " " (name (:problem p))
+                               " — lock " (pr-str (:lock p)) " vs proven " (pr-str (:proven p)))))
                 (lock-manifest-problems lock manifest))
            (for [[label legs] (sort-by key manifest)
                  [leg row] (by-str legs)

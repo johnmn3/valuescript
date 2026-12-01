@@ -1,0 +1,4 @@
+=== seed mint: XDG_CACHE_HOME=/var/tmp/batch-c/seed1 TMPDIR=/var/tmp/batch-c/tmp, tree 7d0b5dd406, 16:21:55 ET, load 7.47 4.48 2.35
+vs: the front's sources changed; rebuilding it with /workspace/bazel-vs-impl/lanes/w7-int/vs/src/vs/main/front.wasm
+6
+rc 0 1144 s, 16:40:59 ET

@@ -36,7 +36,8 @@
    treated as abandoned and broken. READ DISCIPLINE: every get re-digests the bytes it read and REFUSES an entry whose
    bytes no longer match its digest (ex-info {:cas/error :corrupt}) — in every tier, the in-memory one included."
   {:vs/lang true}
-  (:require [vs.toolchain.bytes :as b]
+  (:require [clojure.string :as cstr]
+            [vs.toolchain.bytes :as b]
             [vs.toolchain.build-keys :as bk]))
 
 (def version-line "vs-build-cas 1")
@@ -98,7 +99,7 @@
         (loop [j (inc i) st (inc i) parts []]
           (when (>= j n) (refuse :corrupt "build-cas: unterminated string" {}))
           (let [d (.charCodeAt s j)]
-            (cond (= d 34) [(apply str (conj parts (subs s st j))) (inc j)]
+            (cond (= d 34) [(if (empty? parts) (subs s st j) (cstr/join (conj parts (subs s st j)))) (inc j)]
                   (= d 92) (let [e (.charCodeAt s (inc j)) p (conj parts (subs s st j))]
                              (case e
                                34 (recur (+ j 2) (+ j 2) (conj p "\""))
@@ -295,18 +296,22 @@
       (publish! root p nm s)
       (publish! root (cat* p ".ok") (cat* nm ".ok") (marker-text (digest s) (count s))))))
 
+(defn- put-known!
+  "stores bytes s, whose digest is d, in tier t (put!'s body, the digest computed once by the caller); d"
+  [t s d]
+  (case (:tier t)
+    1 (do (swap! (:blobs t) assoc d s) d)
+    2 (let [p (blob-path t d)
+            ok (try (some? (file-get p "tier 2")) (catch Exception e false))]
+        (when-not ok (file-put! (:root t) p d s))
+        d)
+    3 (refuse :read-only "build-cas: the tier-3 stub is read only" {})))
+
 (defn put!
   "stores x's bytes in tier t under their digest; the digest. A published, verified entry is not rewritten; a
    missing or corrupt one is (re)published. Tier 3 refuses :read-only."
   [t x]
-  (let [s (bytes-of x) d (digest s)]
-    (case (:tier t)
-      1 (do (swap! (:blobs t) assoc d s) d)
-      2 (let [p (blob-path t d)
-              ok (try (some? (file-get p "tier 2")) (catch Exception e false))]
-          (when-not ok (file-put! (:root t) p d s))
-          d)
-      3 (refuse :read-only "build-cas: the tier-3 stub is read only" {}))))
+  (let [s (bytes-of x)] (put-known! t s (digest s))))
 
 (defn get-blob
   "the bytes stored under digest d in tier t, nil on a miss; an entry whose bytes no longer digest to d is REFUSED
@@ -356,11 +361,10 @@
 (defn log-line [m md]
   (cat* (bk/canonical-edn {:ms (System/currentTimeMillis) :key (:key m) :unit (:unit m) :exit (:exit m) :manifest md}) "\n"))
 
-(defn put-manifest!
-  "publishes manifest m under its action key in tier t, and appends its line to the action log (disk tiers); the
-   digest of the manifest bytes"
-  [t m]
-  (let [s (manifest-text m) k (:key m) md (digest s)]
+(defn- put-manifest-text!
+  "put-manifest!'s body with the manifest's bytes s and their digest md given (serialized once by the caller)"
+  [t m s md]
+  (let [k (:key m)]
     (need-digest k "the action key")
     (case (:tier t)
       1 (do (swap! (:acs t) assoc k [s md]) md)
@@ -370,9 +374,14 @@
             md)
       3 (refuse :read-only "build-cas: the tier-3 stub is read only" {}))))
 
-(defn get-manifest
-  "the manifest stored under action key k in tier t; nil on a miss. Refused :corrupt when its bytes do not match
-   their recorded digest, are not canonical, sit under another key, or do not re-key to k"
+(defn put-manifest!
+  "publishes manifest m under its action key in tier t, and appends its line to the action log (disk tiers); the
+   digest of the manifest bytes"
+  [t m]
+  (let [s (manifest-text m)] (put-manifest-text! t m s (digest s))))
+
+(defn- get-manifest-entry
+  "[manifest bytes] stored under action key k in tier t; nil on a miss (get-manifest's checks)"
   [t k]
   (need-digest k "the action key")
   (let [s (case (:tier t)
@@ -381,7 +390,13 @@
     (when-not (nil? s)
       (let [m (parse-manifest s)]
         (when-not (= (:key m) k) (refuse :corrupt (cat* "build-cas: manifest under " k " names key " (str (:key m))) {:key k}))
-        m))))
+        [m s]))))
+
+(defn get-manifest
+  "the manifest stored under action key k in tier t; nil on a miss. Refused :corrupt when its bytes do not match
+   their recorded digest, are not canonical, sit under another key, or do not re-key to k"
+  [t k]
+  (first (get-manifest-entry t k)))
 
 (defn- split-nl [s] (loop [n (count s) st 0 i 0 out []]
                       (cond (= i n) (if (< st i) (conj out (subs s st i)) out)
@@ -391,14 +406,30 @@
 (defn action-log "the disk tier's action log, oldest first: one map per line" [t]
   (mapv read-canonical (split-nl (or (read-file (cat* (:root t) "/log/actions.log")) ""))))
 
+(defn record-action-tiers!
+  "stores an action's result in each tier of tiers: each output's bytes and the log's bytes as blobs, then the
+   manifest, under bk/action-key of action. Every digest, the key and the manifest's bytes are computed ONCE for all
+   the tiers (W2-C overhead fix: per tier they were recomputed — the key and the canonical EDN dominate a publish).
+   outputs is {name bytes}; the manifest map"
+  [tiers action exit log-bytes outputs]
+  (let [blob (fn [x] (let [s (bytes-of x)] [s (digest s) (count s)]))
+        outs (into {} (map (fn [[nm x]] [nm (blob x)]) outputs))
+        lg (when (some? log-bytes) (blob log-bytes))
+        m (manifest action exit (when lg [(nth lg 1) (nth lg 2)])
+                    (into {} (map (fn [[nm b]] [nm [(nth b 1) (nth b 2)]]) outs)))
+        s (manifest-text m)
+        md (digest s)]
+    (doseq [t tiers]
+      (doseq [[_ b] outs] (put-known! t (nth b 0) (nth b 1)))
+      (when lg (put-known! t (nth lg 0) (nth lg 1)))
+      (put-manifest-text! t m s md))
+    m))
+
 (defn record-action!
   "stores an action's result in tier t: each output's bytes and the log's bytes as blobs, then the manifest, under
    bk/action-key of action. outputs is {name bytes}; the manifest map"
   [t action exit log-bytes outputs]
-  (let [outs (into {} (map (fn [[nm s]] [nm [(put! t s) (count (bytes-of s))]]) outputs))
-        m (manifest action exit (when (some? log-bytes) [(put! t log-bytes) (count (bytes-of log-bytes))]) outs)]
-    (put-manifest! t m)
-    m))
+  (record-action-tiers! [t] action exit log-bytes outputs))
 
 ;; ── the tier stack: 1 → 2 → 3, a hit promoted into the writable tiers before it ───────────────────────────────
 
@@ -435,12 +466,14 @@
     (if (empty? ts)
       nil
       (let [t (first ts)
-            m (try (get-manifest t k)
+            e (try (get-manifest-entry t k)
                    (catch Exception e
                      (if (= :corrupt (:cas/error (ex-data e)))
                        (do (swap! (:refused st) conj [(:tier t) k]) nil)
                        (throw e))))]
-        (if (nil? m)
+        (if (nil? e)
           (recur (rest ts) (conj seen t))
-          (do (doseq [w seen] (when-not (:read-only w) (put-manifest! w m)))
-              [(:tier t) m]))))))
+          ;; promoted with the bytes read (W2-C overhead fix: no re-serialization of the manifest)
+          (let [[m s] e md (digest s)]
+            (doseq [w seen] (when-not (:read-only w) (put-manifest-text! w m s md)))
+            [(:tier t) m]))))))

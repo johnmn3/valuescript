@@ -1,0 +1,8 @@
+Narrowed python.wasm (W4-B, not in git)
+sha256: aa68165b1d7c34553b08fd1af85f3d87ee98877ccfee23e4ad4bb763a9b8acaf
+size: 7087551
+path: /workspace/jobs/bazel-vs-impl/lanes/basilisp-runtime/narrowed-aa68165b/cross-build/wasm32-wasip1/python.wasm
+LPY_PREFIX: /workspace/jobs/bazel-vs-impl/lanes/basilisp-runtime/narrowed-aa68165b
+LPY_WASM: /workspace/jobs/bazel-vs-impl/lanes/basilisp-runtime/narrowed-aa68165b/cross-build/wasm32-wasip1/python.wasm
+moved: 2026-11-29 9:01 PM ET from lpy-prefix-narrow
+input rehearsal: 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00

@@ -1,0 +1,12 @@
+=== named suites @ 25868c2d3e 17:20:25 ET on the native front (VS_ENGINE unset; launcher spike/chicory-selfhost/aot/out, front /var/tmp/batch-c/seed1), load 25.64 48.59 39.97: VS_TEST_TIMEOUT=600 bin/vs test -v -j 2 '(main|cli|main_fs_u64|main_fs_move|main_project_paths|watcher|build_gen|build_starlark_fresh|session)_test'
+  PASS    vs/build_gen_test.vs  (26 passed, 0 failed)
+  PASS    vs/build_starlark_fresh_test.vs  (23 passed, 0 failed)
+  PASS    vs/cli_test.vs  (131 passed, 0 failed)
+  PASS    vs/main_fs_move_test.vs  (10 passed, 0 failed)
+  PASS    vs/main_fs_u64_test.vs  (9 passed, 0 failed)
+  PASS    vs/main_project_paths_test.vs  (5 passed, 0 failed)
+  WALLED(compile rc 124: timeout 600s) vs/main_test.vs
+  PASS    vs/session_test.vs  (25 passed, 0 failed)
+  PASS    vs/watcher_test.vs  (63 passed, 0 failed)
+VS-TEST: files=9 pass=8 fail=0 walled=1
+exit 1 17:39:52 ET, load 50.81 86.68 73.90

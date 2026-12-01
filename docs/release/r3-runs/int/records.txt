@@ -1,0 +1,4 @@
+=== records check records @ 43af4b1863 10:49:46 ET
+RECORDS-CHECK-KERNEL: 3731 kernel-port records · layout kernel · minter 6452f0b0b07e20c3 486 7c781f158d7e89af 82 7f54f5677572151f 3105 a1e26109de831770 36 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 18745 · stale 0 · doubled 0 · layout value 13130 collection 2077 none 1884 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 15014 (shown equivalent per file: 564b3c62b9507ea3 772121dabcafbc4d c440d10e96da6543 f7a16406d0478f27)
+exit 0
