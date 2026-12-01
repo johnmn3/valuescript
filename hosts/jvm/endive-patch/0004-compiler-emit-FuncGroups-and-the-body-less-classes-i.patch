@@ -1,0 +1,608 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "John Newman (grok AB seat)" <johnmn3@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 17:29:17 -0500
+Subject: [PATCH] compiler: emit FuncGroups and the body-less classes in
+ parallel; call_indirect targets once; fast blob deflate; compile phase trace
+
+- FuncGroup classes are emitted on up to availableProcessors threads into their own collectors and
+  put into the collector in chunk order (same classes, bytes and order as one thread); with this on
+  the default is 2048 functions per FuncGroup class instead of 12k.
+- MachineCall and the main class (with their dispatch chunks) are emitted on a second thread while
+  the FuncGroups are emitted; the result is used only when the layout did not change meanwhile.
+- call_indirect targets are computed once per type, testing each function type index once.
+- The whole-module blob is deflated at BEST_SPEED (about 4x faster, no bigger).
+- -Dendive.compile.trace=true prints compile phase timings; -Dendive.compiler.parallel=false turns
+  the parallel emission off.
+
+diff --git a/compiler/src/main/java/run/endive/compiler/MachineFactoryCompiler.java b/compiler/src/main/java/run/endive/compiler/MachineFactoryCompiler.java
+index 62e8efc..4fe38b7 100644
+--- a/compiler/src/main/java/run/endive/compiler/MachineFactoryCompiler.java
++++ b/compiler/src/main/java/run/endive/compiler/MachineFactoryCompiler.java
+@@ -171,19 +171,29 @@ public final class MachineFactoryCompiler {
+                     }
+                 }
+ 
++                long tB = run.endive.compiler.internal.Trace.t();
+                 // Compile the byte codes...
+                 var result =
+                         compilerBuilder
+                                 .withClassCollectorFactory(ClassLoadingCollector::new)
+                                 .build()
+                                 .compile();
++                run.endive.compiler.internal.Trace.add("buildAndCompile", tB);
+ 
+                 if (useCache) {
+                     // store results in the cache to speed the next time.
++                    long tJ = run.endive.compiler.internal.Trace.t();
+                     cache.putIfAbsent(module.digest(), storeCompilerResult(result));
++                    run.endive.compiler.internal.Trace.add("blobStore", tJ);
+                 }
+ 
+-                return machineFactory(result, strip);
++                long tF = run.endive.compiler.internal.Trace.t();
++                try {
++                    return machineFactory(result, strip);
++                } finally {
++                    run.endive.compiler.internal.Trace.add("factory", tF);
++                    run.endive.compiler.internal.Trace.dump();
++                }
+             } catch (IOException e) {
+                 throw new WasmEngineException(e);
+             }
+@@ -207,6 +217,9 @@ public final class MachineFactoryCompiler {
+             // Create JAR in memory
+             ByteArrayOutputStream baos = new ByteArrayOutputStream();
+             try (JarOutputStream jos = new JarOutputStream(baos)) {
++                // VS patch: the fastest deflate level; on class files it is about 4x faster than the
++                // default and the blob is no bigger (fib: 9.6 MB of classes, 1.86 MB either way)
++                jos.setLevel(java.util.zip.Deflater.BEST_SPEED);
+                 // Store the properties file
+                 var properties = new Properties();
+                 properties.put("mainClass", collector.mainClassName());
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/ClassLoadingCollector.java b/compiler/src/main/java/run/endive/compiler/internal/ClassLoadingCollector.java
+index e593d38..f7ed4dc 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/ClassLoadingCollector.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/ClassLoadingCollector.java
+@@ -109,10 +109,15 @@ public class ClassLoadingCollector implements ClassCollector {
+ 
+     private Class<?> loadClass(byte[] classBytes) {
+         try {
+-            var clazz = classLoader.loadFromBytes(classBytes);
+-            // force initialization to run JVM verifier
+-            Class.forName(clazz.getName(), true, clazz.getClassLoader());
+-            return clazz;
++            long tL = Trace.t();
++            try {
++                var clazz = classLoader.loadFromBytes(classBytes);
++                // force initialization to run JVM verifier
++                Class.forName(clazz.getName(), true, clazz.getClassLoader());
++                return clazz;
++            } finally {
++                Trace.add("define", tL);
++            }
+         } catch (ClassNotFoundException e) {
+             throw new AssertionError(e);
+         } catch (VerifyError e) {
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+index a6c3a44..ea6c50d 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+@@ -194,7 +194,7 @@ public final class Compiler {
+     private boolean useBridgeClasses;
+     private IntFunction<String> callIndirectClassResolver;
+     // VS patch (function compile cache): see compileFuncGroupCached
+-    public static final String FUNCTION_CACHE_VERSION = "endive-1.2.0+vs-fncache.3";
++    public static final String FUNCTION_CACHE_VERSION = "endive-1.2.0+vs-fncache.4";
+     private FunctionCache functionCache;
+     private int bridgeChunkSize;
+     private byte[] moduleContextDigest;
+@@ -340,7 +340,7 @@ public final class Compiler {
+ 
+             int maxFunctionsPerClass = this.maxFunctionsPerClass;
+             if (maxFunctionsPerClass <= 0) {
+-                maxFunctionsPerClass = DEFAULT_MAX_FUNCTIONS_PER_CLASS;
++                maxFunctionsPerClass = PARALLEL_GROUPS ? PARALLEL_FUNCTIONS_PER_CLASS : DEFAULT_MAX_FUNCTIONS_PER_CLASS;
+             }
+ 
+             if (this.classCollectorFactory == null) {
+@@ -375,9 +375,16 @@ public final class Compiler {
+         }
+         while (true) {
+             try {
++                long tE = Trace.t();
+                 compileExtraClasses();
+-                var bytes = compileClass();
++                Trace.add("extra", tE);
++                long tC = Trace.t();
++                var bytes = bodylessMain != null ? bodylessMain : compileClass();
++                bodylessMain = null;
++                Trace.add("mainEmit", tC);
++                long tP = Trace.t();
+                 collector.putMainClass(className, bytes);
++                Trace.add("mainDefine", tP);
+                 break;
+             } catch (ClassTooLargeException e) {
+                 if (useBridgeClasses) {
+@@ -395,7 +402,9 @@ public final class Compiler {
+     }
+ 
+     private void compileExtraClasses() {
++        long tS = Trace.t();
+         createShadedClass(className, collector);
++        Trace.add("shaded", tS);
+ 
+         // When call_indirect methods are moved to bridge classes, compile them first
+         // so the resolver is built before FuncGroup compilation
+@@ -423,18 +432,20 @@ public final class Compiler {
+         // "${className}FuncGroup_0", "${className}FuncGroup_1", and  "${className}FuncGroup_2" with
+         // each class holding up to 6k of the functions.
+         //
++        BodylessWorker bodyless = startBodyless();
+         var originalMaxFunctionsPerClass = maxFunctionsPerClass;
+         while (true) {
+             try {
+                 maxFunctionsPerClass =
+-                        loadChunkedClass(
++                        loadGroupClasses(
+                                 totalFunctions,
+                                 maxFunctionsPerClass,
+                                 (collector, start, end, chunkSize) -> {
+                                     maxFunctionsPerClass = chunkSize;
+                                     String className = classNameForFuncGroup(this.className, start);
++                                    long tG = Trace.t();
+                                     if (functionCache != null) {
+-                                        compileFuncGroupCached(collector, className, start, end);
++                                        compileFuncGroupCached(collector, className, start, end, chunkSize);
+                                     } else {
+                                         compileExtraClass(
+                                                 collector,
+@@ -444,6 +455,7 @@ public final class Compiler {
+                                                         end,
+                                                         internalClassName(this.className)));
+                                     }
++                                    Trace.add("group", tG);
+                                 });
+                 break;
+             } catch (MethodTooLargeException e) {
+@@ -483,8 +495,13 @@ public final class Compiler {
+             }
+         }
+ 
+-        if (!functionTypes.isEmpty()) {
++        long tW = Trace.t();
++        bodylessMain = finishBodyless(bodyless);
++        Trace.add("bodylessJoin", tW);
++        if (bodylessMain == null && !functionTypes.isEmpty()) {
++            long tM = Trace.t();
+             compileMachineCallClass();
++            Trace.add("machinecall", tM);
+         }
+     }
+ 
+@@ -532,6 +549,121 @@ public final class Compiler {
+                 };
+     }
+ 
++    // VS patch: FuncGroup classes are emitted in parallel, one chunk per task on up to
++    // availableProcessors threads, into their own collectors, then put into the collector in
++    // chunk order: the same classes, bytes and order as one thread emits. A failure is handled as
++    // the serial loop would meet it: the first failing chunk in order decides (ClassTooLarge
++    // halves the chunk size and retries; anything else is thrown). With parallel emission on, the
++    // default is PARALLEL_FUNCTIONS_PER_CLASS functions per FuncGroup class instead of 12k, so a
++    // module of a few thousand functions has several classes to emit at once (and the function
++    // cache keeps smaller records). -Dendive.compiler.parallel=false turns it off.
++    private static final boolean PARALLEL_GROUPS =
++            !"false".equals(System.getProperty("endive.compiler.parallel"));
++    private static final int PARALLEL_FUNCTIONS_PER_CLASS = 2048;
++
++    private static final class ChunkRun {
++        PendingClasses[] out;
++        int done; // chunks before the first failure (all, when failure is null)
++        Throwable failure;
++    }
++
++    private ChunkRun emitChunks(int size, int chunkSize, ChunkedClassEmitter emitter) {
++        int chunks = (size / chunkSize) + (size % chunkSize == 0 ? 0 : 1);
++        var run = new ChunkRun();
++        run.out = new PendingClasses[chunks];
++        Throwable[] failures = new Throwable[chunks];
++        var next = new java.util.concurrent.atomic.AtomicInteger();
++        var firstFailed = new java.util.concurrent.atomic.AtomicInteger(Integer.MAX_VALUE);
++        Runnable work =
++                () -> {
++                    int i;
++                    while ((i = next.getAndIncrement()) < chunks) {
++                        if (i > firstFailed.get()) {
++                            continue;
++                        }
++                        var out = new PendingClasses();
++                        out.produced = new ArrayList<>();
++                        int start = i * chunkSize;
++                        try {
++                            emitter.emit(out, start, min(start + chunkSize, size), chunkSize);
++                            run.out[i] = out;
++                        } catch (Throwable e) {
++                            failures[i] = e;
++                            firstFailed.accumulateAndGet(i, Math::min);
++                        }
++                    }
++                };
++        int threads = Math.min(chunks, Runtime.getRuntime().availableProcessors());
++        var helpers = new Thread[threads - 1];
++        for (int t = 0; t < helpers.length; t++) {
++            helpers[t] = new Thread(null, work, "endive-compiler-group-" + t, 0);
++            helpers[t].setDaemon(true);
++            helpers[t].start();
++        }
++        work.run();
++        for (Thread t : helpers) {
++            try {
++                t.join();
++            } catch (InterruptedException e) {
++                Thread.currentThread().interrupt();
++                throw new WasmEngineException(e);
++            }
++        }
++        run.done = chunks;
++        for (int i = 0; i < chunks; i++) {
++            if (failures[i] != null) {
++                run.done = i;
++                run.failure = failures[i];
++                break;
++            }
++        }
++        for (int i = 0; i < run.done; i++) {
++            producedGroups.addAll(run.out[i].produced);
++        }
++        return run;
++    }
++
++    private static RuntimeException rethrow(Throwable e) {
++        if (e instanceof RuntimeException) {
++            return (RuntimeException) e;
++        }
++        if (e instanceof Error) {
++            throw (Error) e;
++        }
++        return new WasmEngineException(e);
++    }
++
++    private boolean parallelGroups(int size, int chunkSize) {
++        int chunks = (size / chunkSize) + (size % chunkSize == 0 ? 0 : 1);
++        return PARALLEL_GROUPS && chunks > 1 && Runtime.getRuntime().availableProcessors() > 1;
++    }
++
++    // loadChunkedClass for the FuncGroup classes, in parallel when there are several
++    int loadGroupClasses(int size, int chunkSize, ChunkedClassEmitter emitter) {
++        if (!parallelGroups(size, chunkSize)) {
++            return loadChunkedClass(size, chunkSize, emitter);
++        }
++        while (true) {
++            var run = emitChunks(size, chunkSize, emitter);
++            if (run.failure == null) {
++                var all = new PendingClasses();
++                for (var out : run.out) {
++                    all.putAll(out);
++                }
++                target().putAll(all);
++                return chunkSize;
++            }
++            if (run.failure instanceof ClassTooLargeException) {
++                chunkSize = chunkSize >> 1;
++                if (chunkSize == 0) {
++                    throw (ClassTooLargeException) run.failure;
++                }
++                continue;
++            }
++            throw rethrow(run.failure);
++        }
++    }
++
+     interface ChunkedClassEmitter {
+         void emit(ClassCollector collector, int start, int end, int chunkSize);
+     }
+@@ -574,7 +706,7 @@ public final class Compiler {
+         }
+ 
+         // Store the final results into the global collector.
+-        this.collector.putAll(collector);
++        target().putAll(collector);
+         return chunkSize;
+     }
+ 
+@@ -803,6 +935,47 @@ public final class Compiler {
+         return expectedType.equals(functionTypes.get(funcIdx));
+     }
+ 
++    // VS patch: every function a call_indirect of typeId may reach (isFuncTypeMatch), ascending.
++    // The main class and each call_indirect apply chunk used to test every function against the
++    // type; this tests each function type index once (with a type section the answer depends only
++    // on it) and remembers the list per type.
++    private Map<Integer, int[]> callIndirectTargets;
++
++    private int[] callIndirectTargets(int typeId, FunctionType type) {
++        if (callIndirectTargets == null) {
++            callIndirectTargets = new HashMap<>();
++        }
++        int[] cached = callIndirectTargets.get(typeId);
++        if (cached != null) {
++            return cached;
++        }
++        int n = functionTypes.size();
++        boolean byTypeIndex = module.typeSection() != null;
++        byte[] seen = byTypeIndex ? new byte[16] : null; // per type index: 0 unknown, 1 yes, 2 no
++        int[] ids = new int[n];
++        int k = 0;
++        for (int i = 0; i < n; i++) {
++            boolean match;
++            int ft = byTypeIndex ? functionTypeIndex(i) : -1;
++            if (ft >= 0) {
++                if (ft >= seen.length) {
++                    seen = java.util.Arrays.copyOf(seen, Math.max(ft + 1, seen.length * 2));
++                }
++                if (seen[ft] == 0) {
++                    seen[ft] = isFuncTypeMatch(typeId, i, type) ? (byte) 1 : (byte) 2;
++                }
++                match = seen[ft] == 1;
++            } else {
++                match = isFuncTypeMatch(typeId, i, type);
++            }
++            if (match) {
++                ids[k++] = i;
++            }
++        }
++        int[] result = java.util.Arrays.copyOf(ids, k);
++        callIndirectTargets.put(typeId, result);
++        return result;
++    }
+     private RuntimeException handleMethodTooLarge(MethodTooLargeException e) {
+         String name = e.getMethodName();
+         int funcId = funcIdForMethodName(name);
+@@ -1249,7 +1422,7 @@ public final class Compiler {
+                     callWithRefsMethod);
+         }
+ 
+-        collector.put(machineCallClassName, binaryWriter.toByteArray());
++        target().put(machineCallClassName, binaryWriter.toByteArray());
+     }
+ 
+     private void compileExtraClass(
+@@ -1709,10 +1882,8 @@ public final class Compiler {
+         }
+ 
+         List<Integer> validIds = new ArrayList<>();
+-        for (int i = 0; i < functionTypes.size(); i++) {
+-            if (isFuncTypeMatch(typeId, i, type)) {
+-                validIds.add(i);
+-            }
++        for (int i : callIndirectTargets(typeId, type)) {
++            validIds.add(i);
+         }
+         Label invalid = new Label();
+ 
+@@ -1928,8 +2099,8 @@ public final class Compiler {
+         int funcId = slots + 2;
+ 
+         List<Integer> validIds = new ArrayList<>();
+-        for (int i = 0; i < functionTypes.size(); i++) {
+-            if (isFuncTypeMatch(typeId, i, type) && startFunc <= i && i < endFunc) {
++        for (int i : callIndirectTargets(typeId, type)) {
++            if (startFunc <= i && i < endFunc) {
+                 validIds.add(i);
+             }
+         }
+@@ -2343,9 +2514,95 @@ public final class Compiler {
+             }
+         }
+     }
++    // VS patch: the classes without function bodies (MachineCall and its chunks, the main class
++    // and its call_indirect chunks) are emitted on a second thread while this one emits the
++    // FuncGroup classes. They do not depend on the FuncGroups' bytes, only on the layout
++    // (functions per class, bridges, the interpreted set), so the worker's result is used only
++    // when the layout after the FuncGroups is the one it started with; otherwise, or when it
++    // failed, they are emitted here as before. Bytes and class order are the same either way.
++    // -Dendive.compiler.parallel=false turns it off.
++    private static final boolean PARALLEL_BODYLESS =
++            !"false".equals(System.getProperty("endive.compiler.parallel"));
++    private final ThreadLocal<ClassCollector> targetOverride = new ThreadLocal<>();
++    private byte[] bodylessMain;
++
++    // where emitted helper classes go: the worker's own collector on the worker thread
++    private ClassCollector target() {
++        ClassCollector t = targetOverride.get();
++        return t != null ? t : collector;
++    }
++
++    private static final class BodylessWorker {
++        final String stamp;
++        final PendingClasses classes = new PendingClasses();
++        final Thread thread;
++        byte[] main;
++        Throwable failure;
++
++        BodylessWorker(String stamp, Thread thread) {
++            this.stamp = stamp;
++            this.thread = thread;
++        }
++    }
++
++    private BodylessWorker startBodyless() {
++        if (!PARALLEL_BODYLESS || useBridgeClasses) {
++            return null;
++        }
++        if (!functionTypes.isEmpty()) {
++            functionTypeIndex(0); // lazily built; build it before two threads read it
++        }
++        var holder = new BodylessWorker[1];
++        Thread t =
++                new Thread(
++                        null,
++                        () -> {
++                            var w = holder[0];
++                            targetOverride.set(w.classes);
++                            try {
++                                if (!functionTypes.isEmpty()) {
++                                    compileMachineCallClass();
++                                }
++                                w.main = compileClass();
++                            } catch (Throwable e) {
++                                w.failure = e;
++                            } finally {
++                                targetOverride.remove();
++                            }
++                        },
++                        "endive-compiler-bodyless",
++                        0);
++        t.setDaemon(true);
++        holder[0] = new BodylessWorker(layoutStamp(), t);
++        t.start();
++        return holder[0];
++    }
++
++    // the worker's main class bytes, its other classes put into the collector in order; null:
++    // emit them here
++    private byte[] finishBodyless(BodylessWorker w) {
++        if (w == null) {
++            return null;
++        }
++        try {
++            w.thread.join();
++        } catch (InterruptedException e) {
++            Thread.currentThread().interrupt();
++            throw new WasmEngineException(e);
++        }
++        if (w.failure != null || w.main == null || !w.stamp.equals(layoutStamp())) {
++            typeMatchMemo = null;
++            callIndirectTargets = null;
++            return null;
++        }
++        collector.putAll(w.classes);
++        return w.main;
++    }
++
+     // VS patch: a collector that keeps class bytes in insertion order and defines nothing
+     private static final class PendingClasses implements ClassCollector {
+         private final LinkedHashMap<String, byte[]> classBytes = new LinkedHashMap<>();
++        List<ProducedGroup> produced; // non-null: the FuncGroup records emitted into it (parallel)
+         private String mainClass;
+ 
+         @Override
+@@ -2629,7 +2886,7 @@ public final class Compiler {
+     }
+ 
+     // every function's key for the current layout (null: an interpreted function)
+-    private byte[][] functionKeys() {
++    private synchronized byte[][] functionKeys() {
+         String stamp = layoutStamp();
+         if (functionKeys != null && stamp.equals(functionKeysStamp)) {
+             return functionKeys;
+@@ -2897,7 +3154,7 @@ public final class Compiler {
+ 
+     // the FuncGroup emitter with a function cache
+     private void compileFuncGroupCached(
+-            ClassCollector collector, String name, int start, int end) {
++            ClassCollector collector, String name, int start, int end, int chunk) {
+         String internalName = internalClassName(name);
+         byte[] counts = new byte[end - start];
+         GroupRecord old = lineage(name, start);
+@@ -2933,8 +3190,12 @@ public final class Compiler {
+             bytes = compileGroupClass(name, start, end, counts);
+         }
+         collector.put(name, bytes);
+-        producedGroups.add(
+-                new ProducedGroup(name, start, end, maxFunctionsPerClass, bytes, counts, storedKey));
++        var produced = new ProducedGroup(name, start, end, chunk, bytes, counts, storedKey);
++        if (collector instanceof PendingClasses && ((PendingClasses) collector).produced != null) {
++            ((PendingClasses) collector).produced.add(produced);
++        } else {
++            producedGroups.add(produced);
++        }
+     }
+ 
+     // The classes besides the FuncGroups (the main class, MachineCall, the dispatch and bridge
+@@ -3235,12 +3496,22 @@ public final class Compiler {
+             }
+             int total = totalFunctions();
+             int chunk = maxFunctionsPerClass;
+-            for (int start = 0; start < total; start += chunk) {
+-                compileFuncGroupCached(
+-                        collector,
+-                        classNameForFuncGroup(className, start),
+-                        start,
+-                        min(start + chunk, total));
++            ChunkedClassEmitter edit =
++                    (out, start, end, cs) ->
++                            compileFuncGroupCached(
++                                    out, classNameForFuncGroup(className, start), start, end, cs);
++            if (parallelGroups(total, chunk)) {
++                var run = emitChunks(total, chunk, edit);
++                if (run.failure != null) {
++                    throw rethrow(run.failure);
++                }
++                for (var out : run.out) {
++                    collector.putAll(out);
++                }
++            } else {
++                for (int start = 0; start < total; start += chunk) {
++                    edit.emit(collector, start, min(start + chunk, total), chunk);
++                }
+             }
+             putLayoutClasses(classes, mainName[0]);
+         } catch (ClassTooLargeException | MethodTooLargeException e) {
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/Trace.java b/compiler/src/main/java/run/endive/compiler/internal/Trace.java
+new file mode 100644
+index 0000000..6f0a728
+--- /dev/null
++++ b/compiler/src/main/java/run/endive/compiler/internal/Trace.java
+@@ -0,0 +1,51 @@
++package run.endive.compiler.internal;
++
++import java.util.Map;
++import java.util.TreeMap;
++import java.util.concurrent.ConcurrentHashMap;
++
++/**
++ * VS patch: compile phase timings. With {@code -Dendive.compile.trace=true} each compile prints one
++ * line to stderr: {@code endive-trace <phase>=<ms>/<count> ...} (wall time summed over the calls;
++ * phases on other threads overlap the caller's).
++ */
++public final class Trace {
++    public static final boolean ON = Boolean.getBoolean("endive.compile.trace");
++    private static final Map<String, long[]> TIMES = new ConcurrentHashMap<>();
++
++    private Trace() {}
++
++    public static long t() {
++        return ON ? System.nanoTime() : 0L;
++    }
++
++    public static void add(String phase, long t0) {
++        if (!ON) {
++            return;
++        }
++        long d = System.nanoTime() - t0;
++        long[] a = TIMES.computeIfAbsent(phase, k -> new long[2]);
++        synchronized (a) {
++            a[0] += d;
++            a[1]++;
++        }
++    }
++
++    public static void dump() {
++        if (!ON) {
++            return;
++        }
++        var sb = new StringBuilder("endive-trace");
++        new TreeMap<>(TIMES)
++                .forEach(
++                        (k, v) ->
++                                sb.append(' ')
++                                        .append(k)
++                                        .append('=')
++                                        .append(v[0] / 1_000_000)
++                                        .append("ms/")
++                                        .append(v[1]));
++        System.err.println(sb);
++        TIMES.clear();
++    }
++}
