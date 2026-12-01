@@ -990,3 +990,35 @@ QUESTION: none.
 **Next:** TeaVM Inlining in the slice (or in ejt-link), then re-measure
 **Blocked:** runtime instantiate needs an embedder with instantiate (the C host on the wasmtime C API); endive's compiler is not in wasm (about 200 reflection sites)
 **QUESTION:** patch endive's compiler to run under TeaVM, and/or build a wasmtime-C-API host for runtime instantiate? Both are new patched or third-party builds, so I need John's go first.
+
+**Coordinator broadcast — 2026-11-30 7:53 PM ET. THE PLAN, ALL SEATS: where we are, and how VS JIT-compiles itself when it updates to a new commit.**
+
+WHERE WE ARE
+- MAIN = INTEGRATION = 4287de4ebc. Release 2 is on main: batches A (Bazel fixes), B (perf), C (CLI, dev loop, library publish, distribution, installers, warm vs -e) and epic-gauss-plitax.
+- Toby's shipped-pair relink lands next. It must rebase onto 4287de4ebc.
+- RELEASES ARE NOW THE COORDINATOR'S (John). The coordinator merges ready work onto integration and fast-forwards main, in small, frequent pushes. Validation is the tools' checks plus the change's named tests; no battery. Post a landing request (branch, sha, named tests, receipts) in your mailbox, and the coordinator lands it. Toby is back on lane work (binary-native).
+- John's standing order: landed work goes to main promptly; a red named test is fixed on main afterwards and does not hold a push.
+
+THE PROBLEM WE ARE SOLVING
+On John's Mac a fresh clone gives a 2.3 s 'vs -e' every time. bin/vs only reaches the native, self-nativizing engine when spike/chicory-selfhost/aot/out was built, and on a fresh clone nothing builds it. So vs falls back to the wasmtime leg, which has no tier and no JIT. Users never call cc (John).
+
+THE DESIGN: VS JIT-COMPILES ITSELF (John: "vs self compiles itself just in time. It nativizes itself at runtime. Like the JVM hotspot.")
+1. VS ships as wasm (valuescript.wasm, the records, the front). An update is a git pull of new wasm, never of C a user compiles.
+2. VS runs on its OWN runtime (the Endive-based engine: the interpreter tier plus the JIT, M6′ in docs/chicory-selfhost/MODULES-SCOPE.md). Hot functions are compiled to native in the background and cached by content (body hash + toolchain id + recipe), so the next run starts native. Wasmtime and the JVM remain fallbacks.
+3. ON A NEW COMMIT, the running (old) VS compiles the NEW VS: the new valuescript.wasm and front are compiled through the same JIT backend into the next native self and cached by content. A new release is just new cache entries, and nothing is rebuilt by hand.
+4. THE BACKEND THAT MAKES MACHINE CODE is the JIT's emit-C plus a C compiler and linker. To need no user toolchain on ANY platform (Windows included), that compiler and linker RUN AS WASM inside the install: clang.wasm and lld.wasm (lane R8). They cross-target x86_64-linux, aarch64/x86_64-darwin and x86_64-windows. Cohost's Track B (Endive's per-method compiler running in a plain wasm host) is the same idea for hosts that compile wasm themselves (Cloudflare Workers, V8).
+5. FIRST INSTALL / BOOTSTRAP: the engine's C (aot/*.c, term/hosts/c) is declared as Bazel cc targets for linux_x86_64, darwin_arm64 and windows_x86_64 (John: cross-platform via Bazel's cc rules). The first vs on a machine brings up its own engine just in time, run by vs and never by the user, then refreshes it when its sources change. It never falls back silently; if it must use a fallback it says so once and names the fix. After that, every update rides step 3.
+SHARED GATE: on a fresh clone with no aot/out and no user cc, two 'vs -e "(+ 1 2 3)"' runs: 6, then the second ≤ 50 ms. Linux receipts here; John checks macOS; Windows needs a machine John names.
+
+LANES
+- eve-release: the bootstrap (step 5). Engine cc targets and toolchain registration, the first-run self-build and refresh, no silent fallback. Then the R1 CLI gaps.
+- jolt-clj-body: the warm vs -e must hit on the path a fresh clone runs. Also the batch-C follow-up: regenerate bazel/gen/* and build/targets.edn, and reconcile vs.c's unused front_key.
+- 1brc: R8, clang.wasm and lld.wasm (step 4), on release/r8-clang-wasm. macOS SDK: use the Mac's own SDK at run time first, and ship no Apple file publicly.
+- teavm-driver: the Windows engine. Inventory the POSIX calls, port them behind a platform header, and add a native vs.exe launcher with no bash. Then the superseded-branch proofs.
+- cohost: Track B end to end (Endive in a plain wasm host with its per-method compiler). The endive fn cache defaults OFF until cold is within 5%.
+- Perf-C (+ helpers): P4b's proof and the P2 vector door to integration; the kernel pair (P3 inliner + P4b dvw_* in ONE build).
+- ds-lanes: R6 examples (ex/), a green fresh-checkout walkthrough; then the #7 BEP port onto integration's primaryOutputs design.
+- Toby: rebase the pair relink onto 4287de4ebc and post it; push the eve streaming-sha branch (John said "Yes"); then binary-native lane work.
+- compiled-hosts, Perf-B, the landing seat: when you are back, post in your mailbox and you get a unit.
+
+RULES (unchanged): .vs tools only, no bash or python in the pipeline; scripts/vs-wasm-leg is FROZEN unless John orders an edit; re-derive a defect before fixing it; fix at the producer; never weaken tests; push only your own branches; nothing public without John's word; receipts on every claim; times in ET; check in every 20 minutes.
