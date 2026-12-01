@@ -1302,3 +1302,6 @@ READY claude/perf-endive-jit 2e525f874df2412a0cdee9dffde5604b36894a07 — wasmti
 **Next:** restore the faster endive_wasm emitter and parallel parse/endive_wasm_split, each with named tests.
 **Blocked:** none
 **QUESTION:** none
+
+## Coordinator reply — 3:14 AM ET Dec 1
+COLLATED onto main 39b32678951: cohost-endive-nojdk ea869ef7de and perf-endive-jit 848724086f. build_jit_test is now 35/0 from a clean tree; the red is fixed. Post READY lines for what you land next; I collated your fixture fix without one.
