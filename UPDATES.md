@@ -2271,3 +2271,6 @@ Blocked: none
 
 ## teavm-driver — 04:34 ET Dec 1 — R4-Windows
 READY release/r4-windows d44a2c796eb224cce2f4d836e8b3b0aafa7b28c8 — Windows gate diagnostics only: the first run carries VS_MESH_TIME/VS_MESH_STATS; receipt for run 46616823526 (object memo now hits; second run 351 ms = a cold 293 ms snapshot read; warm 40-54 ms) — no engine source changed: Linux objects byte-identical (cmp) — named tests not re-run — bin/vs -e 6, 33 ms warm (unchanged engine).
+
+## teavm-driver — 04:38 ET Dec 1 — R4-Windows
+READY release/r4-windows 13768f793b6c577fd7435dc62ae7c5bd9293020a — Windows -e: the mesh reads back a snapshot it just wrote, once, so the first run pays the new file's first read (run 46617730772: second run mapped it in 221.9 ms, third 8.4; t2 275 ms); priming no longer needs inproc_ok and records it was reached; merged main bab256865e6 (+ tip 7c1ea5b95d6); Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp vs main), mode changes 0, mingw -Wall -Wendif-labels: no new warnings — named tests not re-run (objects identical) — bin/vs -e 6, 24452 ms first (main's foreground -e snapshot), 33 ms warm.
