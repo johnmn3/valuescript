@@ -154,6 +154,17 @@ static int fetch_module(const char *dir) {
     const char *ls[] = {"ld.lld", "ld64.lld", "lld-link", "wasm-ld"};
     for (int i = 0; i < 4; i++) { snprintf(t, sizeof t, "%s/%s", b, ls[i]); unlink(t); if (symlink("../llvm.wasm", t) != 0) { perror(t); goto out; } }
   }
+  {
+    /* warm wasmtime's code cache once, under the lock, with the driver's flags: a cold cache makes every parallel
+     * compile JIT the ~100 MB module at once (~3 GB each; MEASURED 2026-12-01: 4 at a time ran the box out of memory) */
+    const char *wt = getenv("WASMTIME"), *eng = getenv("VS_CC_WASM_ENGINE");
+    if (!eng || strcmp(eng, "native")) {
+      char *a[] = {(char *) (wt && *wt ? wt : "wasmtime"), "run", "-C", "cache=y", "-W", "max-wasm-stack=8388608",
+                   "--argv0", "clang", part, "--version", 0};
+      fprintf(stderr, "cc-wasm: compiling the module for wasmtime's cache (once)\n");
+      if (!spawn_to(a, "/dev/null")) fprintf(stderr, "cc-wasm: wasmtime warm-up failed (each run compiles instead)\n");
+    }
+  }
   if (rename(part, mod) != 0) { perror(mod); goto out; }
   ok = 1;
   fprintf(stderr, "cc-wasm: llvm.wasm %s in %s\n", CC_WASM_PIN_SHA256, dir);
