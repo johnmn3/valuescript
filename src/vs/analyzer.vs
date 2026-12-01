@@ -3521,7 +3521,7 @@
                                        (if (< (+ j 1) (form-count found))
                                          (if (= (form-nth found j) (+ f 1)) (form-nth found (+ j 1)) (recur (+ j 2)))
                                          -1))]
-                               (if (if (< o 0) true (> o 30000)) nil (recur (+ f 1) (reader-accum-push a o))))
+                               (if (if (< o 0) true (> o 1000)) nil (recur (+ f 1) (reader-accum-push a o))))
                              a))]
                 (if (nil? offs) none (make-vector offs)))))
           none))
@@ -3550,7 +3550,9 @@
                   nil
                   (let [lay (form-nth e 3)
                         i (rv-index (form-nth e 2) f)]
-                    (make-list (accumulator-6 (vs.reader-host/sym "prog-h-rfield" "vs.core") t (form-nth lay 0) (form-nth lay 1)
+                    ;; the type's word as two 16-bit halves: every operand a small literal
+                    (make-list (accumulator-6 (vs.reader-host/sym "prog-h-rfield" "vs.core") t
+                                              (bit-and (bit-shift-right (form-nth lay 0) 16) 65535) (bit-and (form-nth lay 0) 65535)
                                               (+ (* (form-nth lay (+ 3 i)) 64) (form-nth lay 2)) (reader-keyword f))))))
               nil))))
       nil)))

@@ -6007,63 +6007,69 @@
     (w6-mt-host)))
 
 ;; ── THE RECORD'S FIELD, READ THROUGH ITS VIEW (deftype's third output, at rest over the persistent layout; PLAN §0.1 U4) ──
-;; (vs.core/prog-h-rfield x tw bm ak kw) — `(:f x)` of a field of a record type of the namespace, compiled against the type's
-;; layout as it lies today (analyzer.vs rec-layout: tw the type's word, bm its one node's data bitmap, ak the field's slot
-;; offset in the node · 64 + the root's count); x a local holding a boxed value (re-read, never re-evaluated). A map root
+;; (vs.core/prog-h-rfield x twh twl ak kw) — `(:f x)` of a field of a record type of the namespace, compiled against the type's
+;; layout as it lies today (analyzer.vs rec-layout: twh / twl the two 16-bit halves of the type's word — every operand a
+;; small literal, so the row call boxes none — and ak the field's slot offset in the node · 64 + the root's count). A map root
 ;; (in the slab, its type CID the map root's — 0x9999… at +0, hamt.vs MAP_ROOT_CID, as $k7_kncrootp tests it — tag 237) of that count whose mark is the type's (the 'rtyp' box @+332: three slots, the word
 ;; @+32) and whose child — the kernel's own resolve of the root's slot (vs.core/rt-slot-ref) — is one bitmap node of that
 ;; bitmap with no child, reads the field's slot in place: the kernel's resolve of it, `get`'s own last step
 ;; (program_runtime.vs kw_get). Any other x is the row by name over the same operands — `get`'s answer. A record carries
 ;; its mark only while every field is present (dissoc of a field drops it, MEASURED), so at that count its keys are
 ;; exactly its fields and the layout is the type's.
-(declare w5-arr-local?)
 (defn w5-rfield? [mb node env]
   (if (< (numbox-scratch mb) 0)
     false
     (if (= (uni-callee-name node) "vs.core/prog-h-rfield")
-      (and (= (ir-call-argc node) 5) (w5-arr-local? mb (call-arg node 0) env) (w5-lit-i32? (call-arg node 1))
-           (w5-lit-i32? (call-arg node 2)) (w5-lit-i32? (call-arg node 3))
-           (= (ir-type-key (call-arg node 4)) 0x4e4c4954) (>= (-wcoff node) 0)
-           (>= (wasm-intern-str "vs.core/rt-slot-ref") 0))
+      (and (= (ir-call-argc node) 5) (w5-lit-i32? (call-arg node 1)) (w5-lit-i32? (call-arg node 2))
+           (w5-lit-i32? (call-arg node 3)) (= (ir-type-key (call-arg node 4)) 0x4e4c4954) (>= (-wcoff node) 0))
       false)))
-(defn w5-rf-x [mb node env] (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host)))
-(defn w5-rf-s [mb node env] (w5-rf-x mb node env) (vs.jit.wasm-builder/i32-load mb 2 332))
 (defn w5-rf-mem [mb]
   (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb))
+;; the row by name over the same operands: x back out of the f64 scratch (i32.trunc_f64_u, 0xab), then the rest boxed
 (defn w5-rf-slow [mb node env]
-  (w5-rf-x mb node env)
+  (vs.jit.wasm-builder/local-get mb (numbox-scratch mb)) (vs.jit.wasm-builder/wasm-buffer-byte mb 0xab)
   (loop [i 1] (when (< i 5) (w5-emit-as-boxed mb (call-arg node i) env (w6-mt-host)) (recur (inc i))))
   (w5-emit-dcall mb (-wcoff node) (wu-fi-d5)))
 (defn w5-rf-else-slow [mb node env]
   (vs.jit.wasm-builder/wasm-buffer-else mb) (w5-rf-slow mb node env) (vs.jit.wasm-builder/wasm-buffer-end mb))
 (defn w5-emit-rfield [mb node env]
   (let [t (+ (numbox-scratch mb) 1)
-        tw (ir-lit-int (call-arg node 1))
-        bm (ir-lit-int (call-arg node 2))
+        tw0 (+ (* (ir-lit-int (call-arg node 1)) 65536) (ir-lit-int (call-arg node 2)))
+        tw (if (>= tw0 2147483648) (- tw0 4294967296) tw0)
         ak (ir-lit-int (call-arg node 3))
         off (bit-shift-right ak 6)
         cnt (bit-and ak 63)
         sref (wasm-intern-str "vs.core/rt-slot-ref")]
-    ;; 1. a block address with the root's bytes in memory
-    (vs.jit.wasm-builder/i32-const-int mb 65535) (w5-rf-x mb node env) (vs.jit.wasm-builder/i32-lt-u mb) (w5-rf-x mb node env) (w5-rf-mem mb) (vs.jit.wasm-builder/i32-const-int mb 400) (vs.jit.wasm-builder/i32-sub mb) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
-    ;; 2. a map root of the type's count whose metadata slot names a block in memory
-    (w5-rf-x mb node env) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const-int mb -1717986919) (vs.jit.wasm-builder/i32-eq mb) (w5-rf-x mb node env) (vs.jit.wasm-builder/i32-load mb 2 4) (vs.jit.wasm-builder/i32-const-int mb -1717986919) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb) (w5-rf-x mb node env) (vs.jit.wasm-builder/i32-load8-u mb 0 256) (vs.jit.wasm-builder/i32-const-int mb 237) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb)
-    (w5-rf-x mb node env) (vs.jit.wasm-builder/i32-load mb 0 257) (vs.jit.wasm-builder/i32-const-int mb cnt) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/i32-const-int mb 65535) (w5-rf-s mb node env) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb)
-    (w5-rf-s mb node env) (w5-rf-mem mb) (vs.jit.wasm-builder/i32-const-int mb 36) (vs.jit.wasm-builder/i32-sub mb) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
-    ;; 3. the type's mark
-    (w5-rf-s mb node env) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const-int mb 1887007858) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-const-int mb 2) (w5-rf-s mb node env) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb)
-    (w5-rf-s mb node env) (vs.jit.wasm-builder/i32-load mb 2 32) (vs.jit.wasm-builder/i32-const-int mb tw) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
-    ;; 4. the root's child, resolved by the kernel, in memory
-    (w5-rf-x mb node env) (vs.jit.wasm-builder/i32-const-int mb 261) (vs.jit.wasm-builder/i32-add mb) (w5-emit-dcall mb sref (wu-fi-d1)) (vs.jit.wasm-builder/local-set mb t)
-    (vs.jit.wasm-builder/i32-const-int mb 65535) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/local-get mb t) (w5-rf-mem mb) (vs.jit.wasm-builder/i32-const-int mb (+ off 64)) (vs.jit.wasm-builder/i32-sub mb) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
-    ;; 5. one bitmap node of the type's bitmap, no child
-    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load8-u mb 0 256) (vs.jit.wasm-builder/i32-const-int mb 1) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const-int mb -572662307) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 0 261) (vs.jit.wasm-builder/i32-const-int mb bm) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb)
-    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 0 265) (vs.jit.wasm-builder/i32-eqz mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
-    ;; the field's slot, resolved by the kernel: `get`'s own last step
-    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-const-int mb off) (vs.jit.wasm-builder/i32-add mb) (w5-emit-dcall mb sref (wu-fi-d1))
-    (w5-rf-else-slow mb node env) (w5-rf-else-slow mb node env) (w5-rf-else-slow mb node env)
-    (w5-rf-else-slow mb node env) (w5-rf-else-slow mb node env)
-    (w6-mt-host)))
+    (if (< sref 0)
+      (emit-gap)
+      (do
+        ;; x evaluated ONCE, boxed, into the i32 scratch t — and kept beside it in the frame's f64 scratch
+        ;; (f64.convert_i32_u, 0xb8: exact for 32 bits), because t is given to the node below and the row call
+        ;; still needs x
+        (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
+        (vs.jit.wasm-builder/local-set mb t)
+        (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/wasm-buffer-byte mb 0xb8) (vs.jit.wasm-builder/local-set mb (numbox-scratch mb))
+        ;; 1. a block address with the root's bytes in memory
+        (vs.jit.wasm-builder/i32-const-int mb 65535) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/local-get mb t) (w5-rf-mem mb) (vs.jit.wasm-builder/i32-const-int mb 400) (vs.jit.wasm-builder/i32-sub mb) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
+        ;; 2. a map root (its type CID 0x9999… at +0 and +4, tag 237) of the type's count whose metadata slot names
+        ;;    a block in memory
+        (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const-int mb -1717986919) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 4) (vs.jit.wasm-builder/i32-const-int mb -1717986919) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb)
+        (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load8-u mb 0 256) (vs.jit.wasm-builder/i32-const-int mb 237) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 0 257) (vs.jit.wasm-builder/i32-const-int mb cnt) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb)
+        (vs.jit.wasm-builder/i32-const-int mb 65535) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 332) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 332) (w5-rf-mem mb) (vs.jit.wasm-builder/i32-const-int mb 36) (vs.jit.wasm-builder/i32-sub mb) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
+        ;; 3. the type's mark
+        (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 332) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const-int mb 1887007858) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-const-int mb 2) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 332) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb)
+        (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 332) (vs.jit.wasm-builder/i32-load mb 2 32) (vs.jit.wasm-builder/i32-const-int mb tw) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
+        ;; 4. the root's child, resolved by the kernel, in memory: t is the NODE from here
+        (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-const-int mb 261) (vs.jit.wasm-builder/i32-add mb) (w5-emit-dcall mb sref (wu-fi-d1)) (vs.jit.wasm-builder/local-set mb t)
+        (vs.jit.wasm-builder/i32-const-int mb 65535) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/local-get mb t) (w5-rf-mem mb) (vs.jit.wasm-builder/i32-const-int mb (+ off 64)) (vs.jit.wasm-builder/i32-sub mb) (vs.jit.wasm-builder/i32-lt-u mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
+        ;; 5. one bitmap node (its CID 0xDDDD…, tag 1) with no child. At the type's count, under the type's mark,
+        ;;    its keys are exactly the type's fields, so its layout is the type's (no bitmap compared)
+        (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load8-u mb 0 256) (vs.jit.wasm-builder/i32-const-int mb 1) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const-int mb -572662307) (vs.jit.wasm-builder/i32-eq mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 0 265) (vs.jit.wasm-builder/i32-eqz mb) (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/if-result-i32 mb)
+        ;; the field's slot, resolved by the kernel: `get`'s own last step
+        (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-const-int mb off) (vs.jit.wasm-builder/i32-add mb) (w5-emit-dcall mb sref (wu-fi-d1))
+        (w5-rf-else-slow mb node env) (w5-rf-else-slow mb node env) (w5-rf-else-slow mb node env)
+        (w5-rf-else-slow mb node env) (w5-rf-else-slow mb node env)
+        (w6-mt-host)))))
 
 ;; ── THE ARRAY READ / WRITE INLINE (E15a, VS_F3j; vs.wasm.backend's d-emit-aget / d-emit-aset are the DSL twins, form for form) ──────
 ;; MEASURED before (CP16, the shipped pair 3535c2e5): an `aget` cost ~0.2-0.56 µs, nearly all of it the crossing from compiled code into

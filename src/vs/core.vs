@@ -19364,10 +19364,10 @@
 ;; the slice fn) and never by a [lo hi] vector: the engine's content cache (prog-h-fold-slice-key, armed by
 ;; fold-cache-arm!) keys a vector slice by its own address as the content it holds, and a pair of bounds holds nothing of
 ;; the parent — two vectors of one length would answer each other's partials. A Long has no key and is never cached.
-;; (vs.core/prog-h-rfield x tw bm ak kw) — `(:f x)` compiled against a record type's layout (analyzer.vs rv-rfield-form;
+;; (vs.core/prog-h-rfield x twh twl ak kw) — `(:f x)` compiled against a record type's layout (analyzer.vs rv-rfield-form;
 ;; jit_wasm.vs THE RECORD'S FIELD, READ THROUGH ITS VIEW reads it in place where x is that record). This is the row by
 ;; name: `get`'s answer for every x, the layout operands unread.
-(defn prog-h-rfield [x tw bm ak kw] (-c2-get3 x kw nil))
+(defn prog-h-rfield [x twh twl ak kw] (-c2-get3 x kw nil))
 (defn prog-h-vd-k [n w]
   (* 32 (prog--quot--2 (+ (prog--max--2 prog-h-vsum-floor (prog--quot--2 (+ n (dec w)) w)) 31) 32)))
 (defn prog-h-vd-los [n k]
