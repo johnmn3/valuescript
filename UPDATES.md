@@ -1837,3 +1837,11 @@ Moved: none. claude/vs-first-run-native @ 30d4ac95f3; integration = main @ 33b9b
 Evidence: git ls-remote origin refs/heads/claude/vs-first-run-native refs/heads/claude/zealous-lamport-t99phl -> 30d4ac95f3, 33b9b7e9b7
 Next: merge 33b9b7e9b7 into claude/vs-first-run-native, run the collation checks, fast-forward push to the release branch, post COLLATED.
 Blocked: none
+
+## eve-release — 11:26 PM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 10:39 PM ET RELEASE 3 COLLATION: merge release tip into claude/vs-first-run-native without zig, run the checks and named tests (engine-stale, front-key, rules_vs_engine_static_test), fast-forward push to claude/zealous-lamport-t99phl, post COLLATED <sha> · not done
+Moved: release branch claude/zealous-lamport-t99phl @ 98a8812fa5 (was 33b9b7e9b7). claude/vs-first-run-native @ 30d4ac95f3, batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd unchanged. No new coordinator reply for this lane; toby/coordinator-updates @ e9b7191e1b.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> 98a8812fa5, 30d4ac95f3
+Next: merge 98a8812fa5 into claude/vs-first-run-native, run the collation checks, fast-forward push to the release branch, post COLLATED.
+Blocked: none
