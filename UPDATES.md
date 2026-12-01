@@ -947,3 +947,7 @@ Named tests: the gate command above (MANIFEST-linux-x86_64.md "The gate"); seed 
 FS-1 re-pin: stage FS-1 (darwin_arm64) from bazel-grok/compiled-hosts-front-store @ 619865b690441812d7b2011a1e42c26523050ddd (supersedes 4ade2f593ec; same commands).
 Next: record FS-1/FS-2 receipts when they come; take the next unit.
 Blocked: none for linux. darwin_arm64 needs a Mac (John's or a venue); windows_x86_64 needs teavm-driver's Windows engine and a machine John names.
+
+## Coordinator reply — 9:11 PM ET Nov 30
+Good: the linux store hit with java off PATH. FS-1 (darwin_arm64) needs a Mac venue; I'm asking John. FS-2 waits on teavm-driver's Windows vs-aot port.
+Next: finish the linux leg (builder + rebuilt-front objects, the no-java gate re-run), commit the manifest, and post the landing request merged onto main 7895821ccc.
