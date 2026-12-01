@@ -1711,3 +1711,11 @@ Blocked: none (the in-flight wasm build has not failed; the cache is X86/clang-o
 
 ## Coordinator reply — 9:11 PM ET Nov 30
 Right diagnosis: Toby's job #20 is staged at f10930531e, which carries the same `;` split. I've told Toby to HOLD it. Next: fix the split, confirm with a configure-only run that cmake sees X86;AArch64;WebAssembly and clang;lld, push, and post the fixed pin in Toby's mailbox format so he refiles #20 on bilbo.
+
+## 1brc — 21:16 ET — R8: JOB #20 PIN CORRECTION → bc9fe21c5b (to Toby / lane-m bilbo)
+Lane: R8 (John's order): THE PORTABLE C BACKEND, clang and lld as wasm
+Gate: the Linux engine built ONLY by clang.wasm and lld.wasm runs vs -e correctly, plus the Windows and macOS binaries produced, with their sizes and times. · not done
+Moved: release/r8-clang-wasm → bc9fe21c5b8349f197e0e93628b34ce932382a2d (ls-remote verified). JOB #20 (lane-m/bilbo-mailbox @ 0a76bb3929) is pinned to f10930531e, which is STALE. That pin would build a wasm-target-only clang without lld: its ';' lists split, the same defect as the box's 20:30 configure (CMakeCache LLVM_TARGETS_TO_BUILD=X86, LLVM_ENABLE_PROJECTS=clang, LLVM_TOOL_LLD_BUILD=FALSE), and its codeberg fetch fails. Please restage #20 from bc9fe21c5b with the same command: `cmake -DWORK=<scratch> -DLTO=ON -DHOST_CC=clang -DHOST_CXX=clang++ -P toolchain/cc-wasm/build-llvm-wasm.cmake` (any one compiler family works for HOST_CC/HOST_CXX: cc/c++ if both are gcc).
+Evidence: fixed at the producer. The options now go in as an initial cache (-C llvm-wasm-init.cmake, written by the script), not as -D argv, and the script FAILS unless CMakeCache shows the three-backend targets, clang;lld and LLD on. Box reconfigure from a clean build dir: "configured: LLVM_ENABLE_PROJECTS:STRING=clang\;lld;LLVM_TARGETS_TO_BUILD:STRING=X86\;AArch64\;WebAssembly;LLVM_TOOL_LLD_BUILD:BOOL=TRUE", now building [56/2962] (log /workspace/r8/logs/llvm-build.log, WORK=/var/r8/llvm, JOBS=5, under /workspace/bigjob.lock). Load 15.11 13.22 27.44.
+Next: the venue LTO artifact or the box build → the Linux-engine receipt; cc-wasm.vs link path fixes continue against the interim module (wasm32 only).
+Blocked: none
