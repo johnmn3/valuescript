@@ -91,3 +91,36 @@ load at end 1.49 1.48 2.09
        ROW serialized field of the same (lbl w) ns 1.7 bytes 0.0
        ROW reference field of the same (prt w) ns 7.4 bytes 0.0
        ROW a field of the referenced value (nn (prt w)) ns 9.9 bytes 0.0
+
+== CONSTRUCTION OUTSIDE A SWAP, three trees, three processes each — 11:01 AM ET (view_construct_bench.clj, 50,000 a round, median of 9)
+  a two-field type:                 base 6f52953 about 16,100 ns and 30,400 bytes · view 401369a (a map a construction) 368-736 ns and 1,008 bytes · view 849485d (values straight through) 63.7 65.4 113.1 ns and 144 bytes
+  a four-field type holding another: base 53,447-55,976 ns and about 105,000 bytes · view 401369a 568-594 ns and 1,608 bytes · view 849485d 97.3 97.4 144.4 ns and 152 bytes
+  tests at 849485d: JVM 36 tests, 434 assertions, 0 failures, 0 errors · babashka 23 tests, 341 assertions, 0 failures, 0 errors
+  raw:
+    -- base 6f52953 · process 1
+       ROW construct a two-field type outside a swap, read one field ns 15994.0 bytes 30536.4
+       ROW construct a four-field type holding another, read one field ns 53664.1 bytes 105407.6
+    -- view 401369a (a map a construction) · process 1
+       ROW construct a two-field type outside a swap, read one field ns 368.1 bytes 1007.9
+       ROW construct a four-field type holding another, read one field ns 594.2 bytes 1607.9
+    -- view 849485d (the values passed straight through) · process 1
+       ROW construct a two-field type outside a swap, read one field ns 65.4 bytes 143.9
+       ROW construct a four-field type holding another, read one field ns 144.4 bytes 151.9
+    -- base 6f52953 · process 2
+       ROW construct a two-field type outside a swap, read one field ns 16096.2 bytes 30384.4
+       ROW construct a four-field type holding another, read one field ns 55976.0 bytes 105135.6
+    -- view 401369a (a map a construction) · process 2
+       ROW construct a two-field type outside a swap, read one field ns 735.5 bytes 1007.9
+       ROW construct a four-field type holding another, read one field ns 568.4 bytes 1607.9
+    -- view 849485d (the values passed straight through) · process 2
+       ROW construct a two-field type outside a swap, read one field ns 63.7 bytes 143.9
+       ROW construct a four-field type holding another, read one field ns 97.3 bytes 151.9
+    -- base 6f52953 · process 3
+       ROW construct a two-field type outside a swap, read one field ns 16105.8 bytes 30416.4
+       ROW construct a four-field type holding another, read one field ns 53447.0 bytes 105199.6
+    -- view 401369a (a map a construction) · process 3
+       ROW construct a two-field type outside a swap, read one field ns 568.2 bytes 1007.9
+       ROW construct a four-field type holding another, read one field ns 588.7 bytes 1607.9
+    -- view 849485d (the values passed straight through) · process 3
+       ROW construct a two-field type outside a swap, read one field ns 113.1 bytes 143.9
+       ROW construct a four-field type holding another, read one field ns 97.4 bytes 151.9
