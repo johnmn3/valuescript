@@ -45,6 +45,18 @@
 #define VSRT_NO_MAIN
 #define vs_trap vsrt_trap_base
 #include "vs-load.c"
+#ifndef VS_PATH_LIST_SEP
+#define VS_PATH_LIST_SEP ':'            /* PATH's separator (win32/vs_platform.h: ';') */
+#endif
+#ifndef VS_LIBJVM
+#define VS_LIBJVM "lib/server/libjvm.so" /* the JVM under its home (win32/vs_platform.h: bin/server/jvm.dll) */
+#endif
+#ifndef VS_CP_SEP
+#define VS_CP_SEP ":"
+#endif
+#ifndef VS_DEFAULT_CC
+#define VS_DEFAULT_CC "cc"
+#endif
 #undef vs_trap
 #include <jni.h>
 #include <poll.h>
@@ -223,7 +235,7 @@ static int find_on_path(const char *name, char *out, size_t cap) {
   if (!p) return 0;
   char dir[4096];
   while (*p) {
-    const char *e = strchr(p, ':');
+    const char *e = strchr(p, VS_PATH_LIST_SEP);
     size_t l = e ? (size_t) (e - p) : strlen(p);
     snprintf(dir, sizeof dir, "%.*s/%s", (int) l, p, name);
     if (access(dir, X_OK) == 0) { snprintf(out, cap, "%s", dir); return 1; }
@@ -234,13 +246,13 @@ static int find_on_path(const char *name, char *out, size_t cap) {
 static int libjvm_path(char *out, size_t cap) {
   char j[4096], *rp;
   const char *jh = getenv("JAVA_HOME");
-  if (jh) { snprintf(out, cap, "%s/lib/server/libjvm.so", jh); if (access(out, R_OK) == 0) return 1; }
+  if (jh) { snprintf(out, cap, "%s/" VS_LIBJVM, jh); if (access(out, R_OK) == 0) return 1; }
   if (!find_on_path("java", j, sizeof j) || !(rp = realpath(j, NULL))) return 0;
   char *s = strrchr(rp, '/');
   if (s) *s = 0;                          /* …/bin */
   s = strrchr(rp, '/');
   if (s) *s = 0;                          /* the JDK home */
-  snprintf(out, cap, "%s/lib/server/libjvm.so", rp);
+  snprintf(out, cap, "%s/" VS_LIBJVM, rp);
   free(rp);
   return access(out, R_OK) == 0;
 }
@@ -259,7 +271,7 @@ static void toolchain_init(const char *self) {
     char *up = strrchr(aot_dir, '/');
     if (up) *up = 0; else snprintf(aot_dir, sizeof aot_dir, ".");
   }
-  cc_bin = getenv("CC") && *getenv("CC") ? getenv("CC") : "cc";
+  cc_bin = getenv("CC") && *getenv("CC") ? getenv("CC") : VS_DEFAULT_CC;
   /* the cache law, vs-aot's own: so a record this embedder builds is the object vs-aot would find, and back */
   char law[8400], *a1, *a2;
   char *lav[] = {engine_path, "--law", NULL};
@@ -279,7 +291,7 @@ static void toolchain_init(const char *self) {
   if (!jf || !fgets(jar, sizeof jar, jf)) die("no jar.path beside this executable (aot/build.c writes it)");
   fclose(jf);
   jar[strcspn(jar, "\r\n")] = 0;
-  snprintf(cp, sizeof cp, "%s/modc:%s", self_dir, jar);
+  snprintf(cp, sizeof cp, "%s/modc" VS_CP_SEP "%s", self_dir, jar);
   if (!libjvm_path(jvm, sizeof jvm)) die("no libjvm.so (JAVA_HOME, or java on PATH) for the resident emitter");
   int pin[2], pout[2];
   if (pipe(pin) || pipe(pout)) die("pipe");
@@ -358,7 +370,13 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   /* cc, vs-aot's recipe (its compile flags, -shared, -lm) in one invocation: compile and link */
   char inc[4200];
   snprintf(inc, sizeof inc, "-I%s", aot_dir);
+#ifdef _WIN32
+  char shim[4300];   /* a PE DLL forwards vs_* to this executable (win32/vsmod_win32_shim.c; vs-aot's Windows recipe) */
+  snprintf(shim, sizeof shim, "%s/win32/vsmod_win32_shim.c", aot_dir);
+  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-Wl,--export-all-symbols", "-o", j->tso, cfile, shim, "-lm", NULL};
+#else
   char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-o", j->tso, cfile, "-lm", NULL};
+#endif
   if (posix_spawnp(&j->pid, cc_bin, NULL, NULL, av, environ)) { j->pid = 0; j->why = strdup("build: cannot run cc"); }
 }
 static char *rb_end(bjob_t *j) {

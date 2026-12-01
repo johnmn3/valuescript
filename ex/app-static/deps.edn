@@ -1,0 +1,2 @@
+;; ex/app-static: one namespace under src/ (an R4 example).
+{:paths ["src"]}

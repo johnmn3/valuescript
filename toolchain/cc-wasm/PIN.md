@@ -1,0 +1,39 @@
+# R8 — clang and lld as wasm32-wasi modules: obtain-or-build decision (2026-11-30 7:58 PM ET)
+
+## Decision: BUILD from LLVM source (YoWASP recipe, our target set), wasi-sdk sha256-pinned
+
+Public builds checked (2026-11-30, 7:50–7:57 PM ET, box):
+
+| Candidate | What it is | Verdict |
+|---|---|---|
+| PyPI `yowasp-clang` | does not exist (PyPI 404; YoWASP's PyPI ships yosys/nextpnr only) | n/a |
+| npm `@yowasp/clang` 22.0.0-git20695-13 (tgz sha256 `1fb5582be2ef27b0d2452ea5972b59bbc64b6cbbf99c33c4ac3510c60f3f56d6`, 26,954,747 B) | `gen/llvm.core.wasm` 74,467,624 B: plain wasm32-wasip1 core module (29 `wasi_snapshot_preview1` imports only), multicall clang/clang++/lld/ld.lld/ld64.lld/lld-link/wasm-ld; runs under wasmtime 45.0.1 (`--argv0 clang ... --version` → clang 22.1.6, YoWASP/llvm-project a8982d303c) | REJECTED as-is: `-print-targets` = wasm32, wasm64 only (built `LLVM_TARGETS_TO_BUILD=WebAssembly`). Cannot emit x86_64 / aarch64. |
+| wasmer `clang` (webassembly.sh) | old LLVM, wasm target only, unpinned registry | rejected |
+| binji wasm-clang | LLVM 8 era, wasm target only, unmaintained | rejected |
+| wasi-sdk releases | ship native-hosted clang (x86_64-linux etc.), not a wasm-hosted clang | used as the BUILD toolchain only |
+
+No reputable public wasm-hosted clang+lld carries the X86 and AArch64 backends, so we build.
+
+## Build recipe (heavy job — JOB-QUEUE.md, venue bilbo/frodo)
+
+- Source: YoWASP/clang `build.sh` @ codeberg.org/YoWASP/clang 36ccffbca647c590fe607a5221cfd8a9b0127aa4 (ISC; the recipe)
+  with llvm-src submodule codeberg.org/YoWASP/llvm-project @ a8982d303c49a9e9f0ec66fd2ab6de2180f58ccc (LLVM 22.1.6 + WASI patches).
+- ONE change from upstream recipe: `-DLLVM_TARGETS_TO_BUILD="X86;AArch64;WebAssembly"` (upstream: WebAssembly), so the module
+  emits x86_64-linux-gnu, x86_64-pc-windows-gnu (COFF), aarch64-apple-darwin (Mach-O) and wasm32.
+- Host compiler: wasi-sdk 32 (the version that recipe requires: `wasi-sdk-p1.cmake`, `-mcpu=lime1`), pinned
+  `wasi-sdk-32.0-x86_64-linux.tar.gz` sha256 `55fc523ebfbc98f69d1034fcfcb83d1ff5610cd9ab7eceef6cd097a30ba4ef93` (143,157,058 B),
+  https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-32/wasi-sdk-32.0-x86_64-linux.tar.gz.
+  (The repo's other wasi-sdk pin, 24 / clang 18.1.2 in bazel/rules_vs/MODULE.bazel, is too old for LLVM 22's wasm build; it stays for jank.)
+- Output: one multicall module `llvm.wasm` (clang, clang++, ld.lld, lld-link, ld64.lld, wasm-ld) + clang resource headers.
+  Size, sha256 and build receipt are recorded here when the job lands.
+
+## License
+
+LLVM, clang, lld: Apache-2.0 WITH LLVM-exception (llvm-project LICENSE.TXT). YoWASP recipe: ISC.
+wasi-sdk / wasi-libc: Apache-2.0 WITH LLVM-exception (wasi-libc also MIT/CC0 parts). The produced module is redistributable
+in the VS install under Apache-2.0 WITH LLVM-exception; ship LICENSE.TXT beside it.
+
+## Interim (until the job lands)
+
+`@yowasp/clang`'s llvm.core.wasm (pinned above) drives toolchain/cc-wasm.vs development and the wasm32 smoke path;
+it is NOT used for any gate artifact (it cannot produce x86_64/aarch64 code).

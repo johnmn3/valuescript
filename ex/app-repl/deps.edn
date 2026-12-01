@@ -1,0 +1,2 @@
+;; ex/app-repl: one namespace under src/ (an R4 example).
+{:paths ["src"]}
