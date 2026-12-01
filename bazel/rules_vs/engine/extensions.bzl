@@ -1,7 +1,8 @@
-"""The native engine's pinned downloads (//engine), a module extension so MODULE.bazel keeps only the sister pins.
+"""The native engine's pinned downloads (//engine), a module extension so MODULE.bazel keeps only the sister pins:
+the Endive jar, the wasmtime c-api per platform, and llvm-mingw (the Windows half of the engine's LLVM toolchain).
 
 engine = use_extension("//engine:extensions.bzl", "engine")
-use_repo(engine, "endive_wasm_jar", "wasmtime_c_api_darwin_arm64", "wasmtime_c_api_linux_x86_64", "wasmtime_c_api_windows_x86_64")
+use_repo(engine, "endive_wasm_jar", "llvm_mingw", "wasmtime_c_api_darwin_arm64", "wasmtime_c_api_linux_x86_64", "wasmtime_c_api_windows_x86_64")
 """
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive", "http_jar")
@@ -20,6 +21,46 @@ cc_library(
 )
 """
 
+# llvm-mingw 20261117 (mstorsjo/llvm-mingw), the Linux-hosted x86_64 build: LLVM clang + lld + the mingw-w64 UCRT
+# runtime, cross-compiling to x86_64-w64-mingw32 (no MSVC). sha256 = the release asset's digest (GitHub release API,
+# read 2026-11-30 10:00 PM ET). Its BUILD declares the cc_toolchain (config: //engine/llvm_mingw:config.bzl).
+_LLVM_MINGW_BUILD = """
+load("@rules_vs//engine/llvm_mingw:config.bzl", "llvm_mingw_toolchain_config")
+load("@rules_cc//cc:defs.bzl", "cc_toolchain")
+
+filegroup(
+    name = "all_files",
+    srcs = glob(["**"], exclude = ["**/*.py"]),
+)
+
+llvm_mingw_toolchain_config(
+    name = "config",
+    root = "%package(@llvm_mingw//)%",
+)
+
+cc_toolchain(
+    name = "cc_toolchain",
+    all_files = ":all_files",
+    ar_files = ":all_files",
+    as_files = ":all_files",
+    compiler_files = ":all_files",
+    dwp_files = ":all_files",
+    linker_files = ":all_files",
+    objcopy_files = ":all_files",
+    strip_files = ":all_files",
+    toolchain_config = ":config",
+)
+
+toolchain(
+    name = "toolchain",
+    exec_compatible_with = ["@platforms//os:linux", "@platforms//cpu:x86_64"],
+    target_compatible_with = ["@platforms//os:windows", "@platforms//cpu:x86_64"],
+    toolchain = ":cc_toolchain",
+    toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
+    visibility = ["//visibility:public"],
+)
+"""
+
 _WASMTIME = "https://github.com/bytecodealliance/wasmtime/releases/download/v45.0.1/wasmtime-v45.0.1-"
 
 def _engine_impl(_mctx):
@@ -31,6 +72,13 @@ def _engine_impl(_mctx):
             "https://maven-central.storage-download.googleapis.com/maven2/run/endive/wasm/1.2.0/wasm-1.2.0.jar",
             "https://repo1.maven.org/maven2/run/endive/wasm/1.2.0/wasm-1.2.0.jar",
         ],
+    )
+    http_archive(
+        name = "llvm_mingw",
+        build_file_content = _LLVM_MINGW_BUILD,
+        sha256 = "e7a15a49a2ea95e9f3d8a9d0cfabe5052a4b10fb4777cc54de5a8c27b64bb701",
+        strip_prefix = "llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64",
+        urls = ["https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64.tar.xz"],
     )
     http_archive(
         name = "wasmtime_c_api_linux_x86_64",

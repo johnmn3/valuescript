@@ -1,6 +1,7 @@
 # The native engine's target platforms (bazel/rules_vs/engine). Build for one with --platforms=//engine/platforms:<name>.
-# Each resolves to the one hermetic toolchain, zig cc (hermetic_cc_toolchain; MODULE.bazel says why), cross-compiled
-# from any exec host: x86_64-linux-gnu, aarch64-macos-none, x86_64-windows-gnu (mingw-w64, no MSVC).
+# Each resolves to the engine's LLVM toolchain, clang + lld (MODULE.bazel says why): toolchains_llvm's LLVM 23.1.5 for
+# linux_x86_64 and darwin_arm64 (darwin built on a Mac, with its SDK), llvm-mingw's x86_64-w64-mingw32 for windows_x86_64
+# (no MSVC; exec linux_x86_64).
 package(default_visibility = ["//visibility:public"])
 
 platform(

@@ -5,9 +5,9 @@
 # --platforms=//engine/platforms:<platform>` builds what bin/vs runs (vs, vs-aot, vs-load) and the rest of aot/out;
 # `//engine:all` adds the test drivers.
 #
-# TOOLCHAIN: one hermetic toolchain for every target, zig cc (hermetic_cc_toolchain, registered in MODULE.bazel, where
-# the reason is): linux_x86_64, darwin_arm64 and windows_x86_64 (mingw-w64, no MSVC), cross-compiled from any exec
-# host and fetched by digest, so a user never needs a cc to get the engine. sqlite3 is built from source (@sqlite3);
+# TOOLCHAIN (John, 9:51 PM ET): LLVM, clang + lld, digest-pinned and fetched by Bazel (MODULE.bazel says why):
+# toolchains_llvm's LLVM 23.1.5 for linux_x86_64 and darwin_arm64, llvm-mingw (x86_64-w64-mingw32, no MSVC) for
+# windows_x86_64 — the same compiler lane R8 ships as clang.wasm / lld.wasm, so a user never needs a cc of their own. sqlite3 is built from source (@sqlite3);
 # JNI headers come from Bazel's JDK. At run time the engine's M6′ tier (vs-aot, vs-embed-native) still compiles
 # modules and hot functions with the host's cc and dlopens them into vs-load's -rdynamic exports: the platform C ABI
 # is the contract between the two, not one compiler.
@@ -241,7 +241,8 @@ cc_test(
 )
 
 # vs-up: aot/build.c compiled with -DVS_UP — the bootstrap, one per platform (--platforms=//engine/platforms:<p>), built
-# by zig cc. `vs-up [<tree>]` fetches the pinned zig for its host by digest (or takes VS_ENGINE_CC, THE TOOLCHAIN SEAM)
+# by the LLVM toolchain. `vs-up [<tree>]` fetches pinned clang + lld for its host by digest (or takes VS_ENGINE_CC, THE
+# TOOLCHAIN SEAM, where R8's clang.wasm drops in)
 # and builds <tree>'s aot/out: vs-load, vs-aot, vs-term, vs and engine.sources — build.c's own recipe, so out/vs is the
 # same bytes from vs-up and from aot/build.c with the same compiler. How vs-up reaches a machine is John's choice
 # (8:09 PM ET: option (3), R8's clang.wasm/lld.wasm); this target is the option-independent slice.

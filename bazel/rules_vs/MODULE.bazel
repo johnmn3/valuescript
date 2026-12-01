@@ -11,34 +11,42 @@ module(
 bazel_dep(name = "rules_java", version = "8.6.1")
 
 # ── the native engine (//engine, bazel/rules_vs/engine): cc_binary targets for aot/build.c's outputs + vs-embed ──────
-# Versions: BCR metadata.json latest, read 2026-11-30 7:35–7:45 PM ET (not yet resolved on a venue; the engine's
-# venue job pins them).
-# TOOLCHAIN (coordinator 7:21 PM ET, John: "We need a solution for windows too"): ONE hermetic toolchain for all three
-# targets, zig cc (hermetic_cc_toolchain): linux_x86_64 (x86_64-linux-gnu.2.28), windows_x86_64 (x86_64-windows-gnu:
-# mingw-w64 headers and libs shipped in zig, no MSVC) and darwin_arm64 (aarch64-macos-none: zig's macOS libc headers and
-# libSystem stubs, no Xcode SDK). Why zig: it is the one toolchain that cross-compiles C to all three from any one
-# exec host, is a single pinned download (Bazel fetches it by digest, so no user cc), and needs no SDK for plain C.
-# Rejected: the host cc (not on Windows; Xcode SDK on macOS), llvm-mingw (Windows only, a second toolchain for the
-# other two), MSVC (excluded). Caveat, upstream's own: macOS targets are "not well tested" and a non-trivial program
-# may need a macOS sysroot (none supported yet) — John's Mac is that check. sqlite3 comes from source (BCR sqlite3),
-# since a hermetic link has no host libsqlite3.
-bazel_dep(name = "hermetic_cc_toolchain", version = "4.3.0")
+# TOOLCHAIN (John, 2026-11-30 9:51 PM ET): LLVM — clang + lld — the toolchain that best exploits the newest instruction
+# sets on current CPUs and reaches GPUs (NVPTX / AMDGPU backends), and the same compiler lane R8 ships as clang.wasm /
+# lld.wasm, so the bootstrap and the final toolchain are one compiler. Digest-pinned, fetched by Bazel:
+#   linux_x86_64, darwin_arm64: toolchains_llvm 1.13.0 (bazel-contrib; the established Bazel rule for a pinned LLVM
+#     toolchain — it fetches the official LLVM release for the exec host, checksum-verified from its own digest table,
+#     and registers clang + lld as the cc toolchain). LLVM 23.1.5: LLVM-23.1.5-Linux-X64.tar.xz f72edb0b…,
+#     LLVM-23.1.5-macOS-ARM64.tar.xz aba592b4… (toolchains_llvm v1.13.0 toolchain/distributions/github.jsonc).
+#     darwin needs the macOS SDK (Xcode / Command Line Tools on the Mac; not redistributable), so darwin_arm64 is built
+#     on a Mac. Linux uses the host's libc headers unless a sysroot is given (toolchains_llvm's `sysroot` tag; later).
+#   windows_x86_64: llvm-mingw 20261117 (mstorsjo/llvm-mingw: LLVM clang + lld + the mingw-w64 UCRT runtime, target
+#     x86_64-w64-mingw32; no MSVC), a cc_toolchain declared in //engine/llvm_mingw, exec linux_x86_64 — toolchains_llvm
+#     does not target Windows.
+# Versions read 2026-11-30 9:55–10:05 PM ET (BCR metadata.json, the LLVM digest table, the llvm-mingw release's asset
+# digests); not yet resolved on a venue (JOB ER-NE-1/2 amendments). sqlite3 comes from source (BCR sqlite3): the
+# engine's link carries no host library.
 bazel_dep(name = "rules_cc", version = "0.2.28")
 bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "sqlite3", version = "3.54.1")
+bazel_dep(name = "toolchains_llvm", version = "1.13.0")
 
-zig_toolchains = use_extension("@hermetic_cc_toolchain//toolchain:ext.bzl", "toolchains")
-use_repo(zig_toolchains, "zig_sdk")
+llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm")
+llvm.toolchain(
+    name = "llvm_toolchain",
+    llvm_version = "23.1.5",
+)
+use_repo(llvm, "llvm_toolchain")
+
+# The engine's pinned downloads (Endive jar, wasmtime c-api per platform, llvm-mingw) live in //engine:extensions.bzl,
+# so this file's 64-hex pins stay the five sister.runtime pins (test/vs/rules_vs_w4c_static_test.vs module-pins).
+engine = use_extension("//engine:extensions.bzl", "engine")
+use_repo(engine, "endive_wasm_jar", "llvm_mingw", "wasmtime_c_api_darwin_arm64", "wasmtime_c_api_linux_x86_64", "wasmtime_c_api_windows_x86_64")
 
 register_toolchains(
-    "@zig_sdk//toolchain/...",
-    "@zig_sdk//libc_aware/toolchain/...",
+    "@llvm_toolchain//:all",
+    "@llvm_mingw//:toolchain",
 )
-
-# The engine's pinned downloads (Endive jar, wasmtime c-api per platform) live in //engine:extensions.bzl, so this
-# file's 64-hex pins stay the five sister.runtime pins (test/vs/rules_vs_w4c_static_test.vs module-pins).
-engine = use_extension("//engine:extensions.bzl", "engine")
-use_repo(engine, "endive_wasm_jar", "wasmtime_c_api_darwin_arm64", "wasmtime_c_api_linux_x86_64", "wasmtime_c_api_windows_x86_64")
 
 vs = use_extension("//vs:extensions.bzl", "vs")
 use_repo(vs, "vs")

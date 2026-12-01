@@ -8,15 +8,40 @@ Option (3): the first `vs` on a machine builds its own engine with lane R8's `cl
 `release/r8-clang-wasm`) once R8 is proven. No prebuilt bootstrap binary, no edit to the frozen leg
 (`scripts/vs-wasm-leg`). Until then, the parts below that do not depend on R8 are done.
 
+## Toolchain (John, 2026-11-30 9:51 PM ET): LLVM, clang + lld
+
+"A more universal C … whatever most effectively exploits the latest instruction sets on all the latest processors and
+GPUs." The engine's C toolchain is LLVM — clang + lld — the same compiler R8 ships as `clang.wasm` / `lld.wasm`, so the
+venue build, `vs-up` and R8's bootstrap are one compiler lane. All pins are sha256 digests:
+
+| target | toolchain | pin |
+|---|---|---|
+| linux_x86_64 | toolchains_llvm 1.13.0 (BCR), LLVM 23.1.5 official release | `LLVM-23.1.5-Linux-X64.tar.xz` f72edb0b… |
+| darwin_arm64 | toolchains_llvm 1.13.0, LLVM 23.1.5; the macOS SDK from the Mac (not redistributable) | `LLVM-23.1.5-macOS-ARM64.tar.xz` aba592b4… |
+| windows_x86_64 | llvm-mingw 20261117 (clang + lld + mingw-w64 UCRT), target x86_64-w64-mingw32, no MSVC | `llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64.tar.xz` e7a15a49… (exec linux_x86_64) |
+
+Why toolchains_llvm: it is the established Bazel rule for a pinned LLVM toolchain (bazel-contrib, in BCR): it downloads
+the official LLVM release for the exec host, verifies it against its own digest table, and registers clang + lld as the
+cc toolchain. It does not target Windows, so Windows is llvm-mingw — also clang + lld — behind a small `cc_toolchain`
+(`bazel/rules_vs/engine/llvm_mingw/config.bzl`, the repo in `engine/extensions.bzl`). Not yet hermetic: Linux compiles
+against the exec host's libc headers until a sysroot is pinned (toolchains_llvm's `sysroot`), and darwin needs the Mac's
+SDK. Neither is resolved on a venue yet (JOB ER-NE-1/2 amendments).
+
+`vs-up` (`//engine:vs-up`, build.c with `-DVS_UP`) fetches the same pins for its own host — LLVM 23.1.5 on Linux x64 and
+macOS ARM64, llvm-mingw's Windows-hosted `llvm-mingw-20261117-ucrt-x86_64.zip` (4d002e33…) on Windows — by sha256 into
+`/vs/toolchains`, and builds with `VS_ENGINE_CC="<llvm>/bin/clang -fuse-ld=lld"`, unless
+`VS_ENGINE_CC` is already set.
+
 ## Done (on the branch)
 
 | piece | where |
 |---|---|
 | The engine as Bazel cc targets, one `cc_binary` per `aot/build.c` output plus `term/hosts/c` vs-embed | `bazel/rules_vs/engine/BUILD.bazel` |
 | Platforms linux_x86_64, darwin_arm64, windows_x86_64 | `bazel/rules_vs/engine/platforms/BUILD.bazel` |
-| One hermetic toolchain for all three: zig cc (hermetic_cc_toolchain 4.3.0), sqlite3 from source, wasmtime c-api pinned per platform | `bazel/rules_vs/MODULE.bazel` (the reason is written there) |
+| LLVM clang + lld for all three (toolchains_llvm 1.13.0 / LLVM 23.1.5; llvm-mingw 20261117 for Windows), sqlite3 from source, wasmtime c-api pinned per platform | `bazel/rules_vs/MODULE.bazel` (the reason is written there), `bazel/rules_vs/engine/extensions.bzl`, `bazel/rules_vs/engine/llvm_mingw/` |
+| `vs-up`: build.c with `-DVS_UP`, fetches pinned LLVM by digest, builds vs-load, vs-aot, vs-term, vs and `engine.sources` | `bazel/rules_vs/engine/BUILD.bazel` `:vs-up`, `aot/build.c` |
 | No checkout path compiled in; each tool finds `<aot>` beside itself | `aot/vs.c` self_locate, `aot/vs-aot.c` aot_dir, `aot/vs-embed-native.c` toolchain_init |
-| THE TOOLCHAIN SEAM: the engine's compiler as words in `VS_ENGINE_CC` (zig cc today, R8's clang.wasm runner later) | `aot/build.c` cc_prefix |
+| THE TOOLCHAIN SEAM: the engine's compiler as words in `VS_ENGINE_CC` (pinned LLVM clang today, R8's clang.wasm runner later) | `aot/build.c` cc_prefix |
 | Staleness: `<aot>/out/engine.sources` written by build.c; vs.c checks it every launch; stale → one message, the fix, exit 78 | `aot/engine-sources.h`, `aot/build.c`, `aot/vs.c`, `aot/test/engine-stale.c` |
 | No silent fallback: with no engine, `bin/vs` prints one stderr line naming the fix (once per process tree; `VS_ENGINE=wasmtime` chooses the leg quietly) | `bin/vs` |
 | Static checks | `test/vs/rules_vs_engine_static_test.vs` |
@@ -40,7 +65,7 @@ bootstrap still needs, and nothing on this branch yet provides:
    clang.wasm must also drive lld.wasm (or build.c gains a separate link seam).
 5. **The manifest.** The bootstrap writes `engine.sources` last (`engine_manifest_write`), as build.c does, so vs.c's
    staleness check covers an R8-built engine unchanged. The toolchain identity is not yet in the manifest: swapping
-   zig for clang.wasm does not by itself mark an engine stale.
+   the host clang for clang.wasm does not by itself mark an engine stale.
 
 ## The JDK question
 
@@ -55,6 +80,42 @@ The native engine needs a JDK on the first run, independent of R8:
 - Ways through: ship the front's universal C per release in a content store, so the first run only compiles C (R8's
   clang.wasm); generate `vs-interp-adapters.h` at release time and commit it; or cohost's Track B (Endive's per-method
   compiler in a plain wasm host) removes java from the path. John's call.
+
+## Reaching the newest instruction sets and GPUs (design; mostly unimplemented)
+
+What is true today: every engine binary and every module vs-aot / vs-embed-native compile at run time is built with
+`-O2` and **no** `-march` / `-mcpu` — the compiler's baseline (x86-64 v1 on Linux and Windows x64, armv8-a on Linux
+arm64, the Apple default on macOS). Nothing below is implemented unless it says so. LLVM is the reason it is reachable:
+one compiler, every CPU target and the GPU backends.
+
+1. **ISA tiers (-march / -mcpu).** Shipped binaries must run on every machine of a platform, so the release ships a
+   baseline plus tiers and picks at launch:
+   - x86_64: `x86-64-v2` (proposed floor), `x86-64-v3` (AVX2, FMA, BMI2 — Haswell / Zen 1 and later), `x86-64-v4`
+     (AVX-512F/BW/DQ/VL — Skylake-SP, Zen 4 and later);
+   - arm64: `armv8.2-a` baseline for Linux arm64, `-mcpu=apple-m1` on darwin_arm64 (every Apple-silicon Mac), with
+     `apple-m4` / `armv9.x-a` (SVE2, SME where present) as an opt-in tier.
+   As Bazel this is a build setting that adds `-march`/`-mcpu` to COPTS, one engine build per tier; `vs` (or its
+   loader) reads the CPU (cpuid / `sysctl hw.optional.*` / `getauxval(AT_HWCAP)`) and execs the best tier present. Not
+   built: no tier setting, no per-tier artifacts, no launcher choice.
+2. **The JIT-like path: compile for this machine.** vs-aot and vs-embed-native already compile C on the user's machine
+   at run time (front.wasm, hot functions). There the best ISA is free: `-march=native` / `-mcpu=native`, with the
+   CPU identity (and compiler version) added to the object's cache key so a cache moved to another machine is not
+   reused. This is the HotSpot-shaped win and the cheapest step. Not built: COMP_FLAGS (vs-aot.c) and vs-embed-native's
+   compile carry no `-march`, and the cache key has no CPU identity.
+3. **Function multiversioning / runtime dispatch inside one binary.** For hot kernels in the engine itself (hashing,
+   memory copy, the interpreter's inner loops), clang's `__attribute__((target_clones("default","avx2","avx512f")))`
+   (x86; resolved by an ifunc on ELF — support on Mach-O and COFF is per LLVM version and unverified here) or
+   `target_version` / `target_clones` on AArch64 (FMV, per the Arm C Language Extensions), or explicit `__builtin_cpu_supports` dispatch. LLVM's auto-vectorizer then
+   specializes each clone. Not built: no function in the engine is multiversioned yet; which ones pay is a measurement
+   question.
+4. **GPUs: LLVM's NVPTX and AMDGPU backends.** The same clang compiles C to `nvptx64-nvidia-cuda` (PTX, loaded through the
+   CUDA driver API) and `amdgcn-amd-amdhsa` (code objects, loaded through HSA / ROCm), and LLVM's offload work
+   (`libc` for GPUs, OpenMP offload) gives a C runtime there. The path for vs: a kernel form whose C the module compiler
+   emits, compiled by the pinned clang for the GPU triple, loaded by a small driver-API shim in the engine. Not built:
+   no kernel form, no GPU triple in the toolchain pins (the LLVM 23.1.5 release includes both backends; the CUDA / ROCm
+   driver libraries are the user's), no loader. Apple GPUs are Metal-only and not reachable through LLVM's backends.
+
+None of this is claimed by the receipts on this branch; the gate below is about the first-run engine, not ISA reach.
 
 ## Gate (open)
 

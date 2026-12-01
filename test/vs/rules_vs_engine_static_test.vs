@@ -7,7 +7,9 @@
      content; the C finds its sources beside itself instead (vs.c self_locate, vs-aot.c SELF_AOT);
    · the engine extension's pins (engine/extensions.bzl, used by MODULE.bazel) equal the tree's: the Endive jar = spike/chicory-selfhost/pins.sha256's wasm-1.2.0.jar, the
      linux wasmtime c-api = term/hosts/c/build's SHA; the darwin one is a 64-hex sha256;
-   · both platforms, linux_x86_64 and darwin_arm64, are declared."
+   · the three platforms, linux_x86_64, darwin_arm64 and windows_x86_64, are declared;
+   · the C toolchain is LLVM, clang + lld (John, 2026-11-30 9:51 PM ET): toolchains_llvm's pinned LLVM for linux and
+     darwin, llvm-mingw for windows (no MSVC), and vs-up fetches pinned LLVM by digest; nothing names zig."
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]))
 
@@ -110,12 +112,25 @@
         (is (str/includes? p (str "\"@platforms//os:" os "\"")))
         (is (str/includes? p (str "\"@platforms//cpu:" cpu "\"")))))))
 
-(deftest one-hermetic-toolchain-for-all-three
-  (testing "zig cc (hermetic_cc_toolchain) is the registered C toolchain; no host toolchain module, no MSVC"
-    (is (str/includes? module "bazel_dep(name = \"hermetic_cc_toolchain\""))
-    (is (str/includes? module "\"@zig_sdk//toolchain/...\""))
-    (is (not (str/includes? module "apple_support")))
-    (is (not (str/includes? (str/lower-case build-code) "msvc"))))
+(def mingw-config (slurp (str R "engine/llvm_mingw/config.bzl")))
+
+(deftest llvm-is-the-toolchain-for-all-three
+  (testing "toolchains_llvm's pinned LLVM (clang + lld) is registered for linux_x86_64 and darwin_arm64"
+    (is (str/includes? module "bazel_dep(name = \"toolchains_llvm\", version = \"1.13.0\")"))
+    (is (str/includes? module "llvm = use_extension(\"@toolchains_llvm//toolchain/extensions:llvm.bzl\", \"llvm\")"))
+    (is (str/includes? module "llvm_version = \"23.1.5\""))
+    (is (str/includes? module "\"@llvm_toolchain//:all\"")))
+  (testing "windows_x86_64 is llvm-mingw's clang + lld (x86_64-w64-mingw32), digest-pinned, no MSVC"
+    (is (str/includes? module "\"@llvm_mingw//:toolchain\""))
+    (is (= "e7a15a49a2ea95e9f3d8a9d0cfabe5052a4b10fb4777cc54de5a8c27b64bb701" (module-sha "llvm_mingw")))
+    (is (str/includes? engine-ext "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64.tar.xz"))
+    (is (str/includes? engine-ext "target_compatible_with = [\"@platforms//os:windows\", \"@platforms//cpu:x86_64\"]"))
+    (is (str/includes? mingw-config "_TRIPLE = \"x86_64-w64-mingw32\""))
+    (is (str/includes? mingw-config "(\"ld\", \"bin/ld.lld\")"))
+    (is (str/includes? mingw-config "\"-fuse-ld=lld\""))
+    (is (not (str/includes? (str/lower-case (str module engine-ext mingw-config build-code)) "msvc"))))
+  (testing "no host toolchain module"
+    (is (not (str/includes? module "apple_support"))))
   (testing "sqlite3 from source, not the host's library"
     (is (str/includes? module "bazel_dep(name = \"sqlite3\""))
     (is (not (str/includes? build-code "-lsqlite3"))))
@@ -128,8 +143,8 @@
 (deftest module-bazel-keeps-only-the-sister-pins
   (testing "the engine's downloads come through its extension, not MODULE.bazel (whose 64-hex pins are the five sisters')"
     (is (str/includes? module "engine = use_extension(\"//engine:extensions.bzl\", \"engine\")"))
-    (is (str/includes? module "use_repo(engine, \"endive_wasm_jar\", \"wasmtime_c_api_darwin_arm64\", \"wasmtime_c_api_linux_x86_64\", \"wasmtime_c_api_windows_x86_64\")"))
-    (doseq [n ["endive_wasm_jar" "wasmtime_c_api_linux_x86_64" "wasmtime_c_api_darwin_arm64" "wasmtime_c_api_windows_x86_64"]]
+    (is (str/includes? module "use_repo(engine, \"endive_wasm_jar\", \"llvm_mingw\", \"wasmtime_c_api_darwin_arm64\", \"wasmtime_c_api_linux_x86_64\", \"wasmtime_c_api_windows_x86_64\")"))
+    (doseq [n ["endive_wasm_jar" "llvm_mingw" "wasmtime_c_api_linux_x86_64" "wasmtime_c_api_darwin_arm64" "wasmtime_c_api_windows_x86_64"]]
       (testing n (is (not (str/includes? module (str "name = \"" n "\""))))))))
 
 (deftest vs-up-is-build-c-with-one-define
@@ -139,14 +154,25 @@
     (testing "build.c compiles no checkout path into vs, so out/vs is the same bytes from any checkout and from vs-up"
       (is (str/includes? b "  cc(\"vs\", 0, 0);"))
       (is (not (str/includes? b "-DVS_ROOT"))))
-    (testing "vs-up's zig pins are hermetic_cc_toolchain 4.3.0's (zig 0.15.2), one per host"
-      (doseq [h ["02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239"
-                 "3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b"
-                 "3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c"]]
-        (is (str/includes? b h))))
+    (testing "vs-up fetches pinned LLVM clang + lld by digest, one per host: LLVM 23.1.5 (toolchains_llvm 1.13.0's
+              digests) for Linux x64 and macOS ARM64, llvm-mingw 20261117 for Windows x64"
+      (doseq [h ["f72edb0b36580ece7f52e23858f00c18fad4e87395ea7ad05d7e55c39f8fc78a"
+                 "aba592b4a15e8f90c634c5367b51ec8418b8bcd2829865db331a17dc9418dcff"
+                 "4d002e330a0f703625aa5ccbc37e96f8f824413e163bfc7336774aabd2c3a412"]]
+        (is (str/includes? b h)))
+      (is (str/includes? b "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-Linux-X64.tar.xz"))
+      (is (str/includes? b "snprintf(ecc, sizeof ecc, \"%s -fuse-ld=lld\", clang);"))
+      (is (str/includes? b "setenv(\"VS_ENGINE_CC\", ecc, 1);")))
     (testing "vs-up writes the engine's source manifest, as build.c does"
       (is (str/includes? b "#ifdef VS_UP\n  /* vs-up builds what bin/vs runs and stops")))))
 
 (deftest vs-checks-its-own-engine
   (testing "vs.c checks the sources of the engine it is part of (its own path), not $VS_AOT_DIR's launcher"
     (is (str/includes? (slurp (str AOT "vs.c")) "if (engine_stale(self_aot, outd, why, sizeof why))"))))
+
+(deftest no-zig-anywhere
+  (testing "John, 2026-11-30 9:51 PM ET: no zig — no file of the engine's toolchain or its doc names it"
+    (doseq [f [(str R "MODULE.bazel") (str R "engine/BUILD.bazel") (str R "engine/extensions.bzl")
+               (str R "engine/platforms/BUILD.bazel") (str R "engine/llvm_mingw/BUILD.bazel")
+               (str R "engine/llvm_mingw/config.bzl") (str AOT "build.c") "docs/release/vs-first-run-native.md"]]
+      (testing f (is (not (str/includes? (str/lower-case (slurp f)) "zig")))))))

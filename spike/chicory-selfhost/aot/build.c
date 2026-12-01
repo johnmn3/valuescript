@@ -88,7 +88,7 @@ static void fail(const char *what, const char *log) {
   exit(1);
 }
 
-/* THE TOOLCHAIN SEAM: the C compiler, as words — $VS_ENGINE_CC (e.g. "<zig> cc -target x86_64-linux-gnu", later the
+/* THE TOOLCHAIN SEAM: the C compiler, as words — $VS_ENGINE_CC (e.g. "<llvm>/bin/clang -fuse-ld=lld", later the
  * wasm clang/lld of lane R8 behind its own runner), else $CC, else cc. One place, so swapping the engine's compiler is
  * this variable and nothing else. Splits on spaces (no quoting: a compiler path with a space is not supported); at
  * most `max` words. Returns the word count written to argv. */
@@ -137,63 +137,70 @@ static long size_of(const char *name) {
 }
 
 #ifdef VS_UP
-/* ---- vs-up: aot/build.c compiled with -DVS_UP (bazel/rules_vs //engine:vs-up, one per platform, zig cc by digest).
+/* ---- vs-up: aot/build.c compiled with -DVS_UP (bazel/rules_vs //engine:vs-up, one per platform, built by LLVM).
  *   vs-up [<tree>]     builds <tree>/spike/chicory-selfhost/aot/out (default: the out/ it sits in) — vs-load, vs-aot,
- *                      vs-term, vs and engine.sources — with THE TOOLCHAIN SEAM: $VS_ENGINE_CC when set, else the pinned
- *                      zig (hermetic_cc_toolchain 4.3.0's: 0.15.2, sha256 per host below), fetched once by digest into
- *                      $XDG_CACHE_HOME/vs/toolchains (else ~/.cache/vs/toolchains) with curl and tar, as `<zig> cc`.
- * The same recipe as aot/build.c, so with the same compiler out/vs is the same bytes either way. The JDK-built tools
- * stay aot/build.c's. */
+ *                      vs-term, vs and engine.sources — with THE TOOLCHAIN SEAM: $VS_ENGINE_CC when set (R8's
+ *                      clang.wasm runner drops in there), else pinned LLVM clang + lld for its host, fetched once by
+ *                      sha256 into $XDG_CACHE_HOME/vs/toolchains (else ~/.cache/vs/toolchains) with curl and tar, used
+ *                      as `<llvm>/bin/clang -fuse-ld=lld`.
+ * Pins (John, 2026-11-30 9:51 PM ET: the engine's toolchain is LLVM): the official LLVM 23.1.5 release for Linux x64
+ * and macOS ARM64 (the digests toolchains_llvm v1.13.0 verifies, toolchain/distributions/github.jsonc), llvm-mingw
+ * 20261117 for Windows x64 (UCRT, x86_64-w64-mingw32; no MSVC). On Linux the host's libc headers are used and on macOS
+ * the Mac's SDK (Command Line Tools); a pinned sysroot is later. The same recipe as aot/build.c, so with the same
+ * compiler out/vs is the same bytes either way. The JDK-built tools stay aot/build.c's. */
 #if defined(__APPLE__) && defined(__aarch64__)
-  #define ZIG_HOST "aarch64-macos"
-  #define ZIG_SHA "3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b"
-  #define ZIG_EXT "tar.xz"
+  #define LLVM_HOST "macOS-ARM64"
+  #define LLVM_URL "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-macOS-ARM64.tar.xz"
+  #define LLVM_SHA "aba592b4a15e8f90c634c5367b51ec8418b8bcd2829865db331a17dc9418dcff"
+  #define LLVM_CLANG "bin/clang"
 #elif defined(_WIN32) && defined(__x86_64__)
-  #define ZIG_HOST "x86_64-windows"
-  #define ZIG_SHA "3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c"
-  #define ZIG_EXT "zip"
+  #define LLVM_HOST "Windows-X64-mingw"
+  #define LLVM_URL "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/llvm-mingw-20261117-ucrt-x86_64.zip"
+  #define LLVM_SHA "4d002e330a0f703625aa5ccbc37e96f8f824413e163bfc7336774aabd2c3a412"
+  #define LLVM_CLANG "bin/clang.exe"
 #elif defined(__linux__) && defined(__x86_64__)
-  #define ZIG_HOST "x86_64-linux"
-  #define ZIG_SHA "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239"
-  #define ZIG_EXT "tar.xz"
+  #define LLVM_HOST "Linux-X64"
+  #define LLVM_URL "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-Linux-X64.tar.xz"
+  #define LLVM_SHA "f72edb0b36580ece7f52e23858f00c18fad4e87395ea7ad05d7e55c39f8fc78a"
+  #define LLVM_CLANG "bin/clang"
 #else
-  #define ZIG_HOST ""
-  #define ZIG_SHA ""
-  #define ZIG_EXT ""
+  #define LLVM_HOST ""
+  #define LLVM_URL ""
+  #define LLVM_SHA ""
+  #define LLVM_CLANG ""
 #endif
-#define ZIG_VERSION "0.15.2"
 
-static int fetch_zig(char *zig, size_t n) {
+static int fetch_llvm(char *clang, size_t n) {
   char cache[PATH_MAX], dir[PATH_MAX + 64], arc[PATH_MAX + 80], log[PATH_MAX + 80], hex[65];
   const char *x = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
-  if (!*ZIG_HOST) { fprintf(stderr, "vs-up: no pinned zig for this host; set VS_ENGINE_CC to a C compiler\n"); return 0; }
+  if (!*LLVM_HOST) { fprintf(stderr, "vs-up: no pinned LLVM for this host; set VS_ENGINE_CC to a C compiler\n"); return 0; }
   if (x && *x) snprintf(cache, sizeof cache, "%s/vs/toolchains", x);
   else if (h && *h) snprintf(cache, sizeof cache, "%s/.cache/vs/toolchains", h);
   else { fprintf(stderr, "vs-up: no XDG_CACHE_HOME or HOME for the toolchain cache\n"); return 0; }
-  snprintf(dir, sizeof dir, "%s/zig-" ZIG_HOST "-" ZIG_VERSION "-%.16s", cache, ZIG_SHA);
-  snprintf(zig, n, "%s/zig", dir);
-  if (access(zig, X_OK) == 0) return 1;
+  snprintf(dir, sizeof dir, "%s/llvm-" LLVM_HOST "-%.16s", cache, LLVM_SHA);
+  snprintf(clang, n, "%s/" LLVM_CLANG, dir);
+  if (access(clang, X_OK) == 0) return 1;
   { char p[PATH_MAX + 64]; snprintf(p, sizeof p, "%s", cache); for (char *c = p + 1; *c; c++) if (*c == '/') { *c = 0; mkdir(p, 0755); *c = '/'; } mkdir(p, 0755); }
   mkdir(dir, 0755);
-  snprintf(arc, sizeof arc, "%s.part." ZIG_EXT, dir);
+  snprintf(arc, sizeof arc, "%s.part", dir);
   snprintf(log, sizeof log, "%s.log", dir);
-  fprintf(stderr, "vs-up: fetching zig " ZIG_VERSION " for " ZIG_HOST " (sha256 %.16s…) into %s\n", ZIG_SHA, dir);
-  { char *a[] = {"curl", "-fsSL", "-o", arc, "https://ziglang.org/download/" ZIG_VERSION "/zig-" ZIG_HOST "-" ZIG_VERSION "." ZIG_EXT, 0};
-    if (!run(a, log, 0, 0)) fail("fetching zig (curl)", log); }
-  if (!sha_file(arc, hex) || strcmp(hex, ZIG_SHA)) {
-    fprintf(stderr, "vs-up: zig's archive %s has sha256 %s, not the pinned %s\n", arc, hex, ZIG_SHA);
+  fprintf(stderr, "vs-up: fetching LLVM clang + lld for " LLVM_HOST " (sha256 %.16s…) into %s\n", LLVM_SHA, dir);
+  { char *a[] = {"curl", "-fsSL", "-o", arc, LLVM_URL, 0};
+    if (!run(a, log, 0, 0)) fail("fetching LLVM (curl)", log); }
+  if (!sha_file(arc, hex) || strcmp(hex, LLVM_SHA)) {
+    fprintf(stderr, "vs-up: LLVM's archive %s has sha256 %s, not the pinned %s\n", arc, hex, LLVM_SHA);
     unlink(arc);
     return 0;
   }
   { char *a[] = {"tar", "-xf", arc, "-C", dir, "--strip-components=1", 0};
-    if (!run(a, log, 0, 0)) fail("unpacking zig (tar)", log); }
+    if (!run(a, log, 0, 0)) fail("unpacking LLVM (tar)", log); }
   unlink(arc);
-  return access(zig, X_OK) == 0;
+  return access(clang, X_OK) == 0;
 }
 
 static int vs_up_setup(int argc, char **argv) {
-  static char zcc[PATH_MAX + 8];
-  char zig[PATH_MAX];
+  static char ecc[PATH_MAX + 32];
+  char clang[PATH_MAX];
   if (argc > 1) {
     char t[PATH_MAX];
     if (!realpath(argv[1], t)) { perror(argv[1]); return 1; }
@@ -202,9 +209,9 @@ static int vs_up_setup(int argc, char **argv) {
     mkdir(OUT, 0755);
   }
   if (getenv("VS_ENGINE_CC") && *getenv("VS_ENGINE_CC")) return 0;
-  if (!fetch_zig(zig, sizeof zig)) return 1;
-  snprintf(zcc, sizeof zcc, "%s cc", zig);
-  setenv("VS_ENGINE_CC", zcc, 1);
+  if (!fetch_llvm(clang, sizeof clang)) return 1;
+  snprintf(ecc, sizeof ecc, "%s -fuse-ld=lld", clang);
+  setenv("VS_ENGINE_CC", ecc, 1);
   return 0;
 }
 #endif
