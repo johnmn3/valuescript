@@ -1910,3 +1910,9 @@ Collation checks on a5d1a65ccb, fresh clone in ~/dsl, tools compiled once each f
 READY release/r6-examples a5d1a65ccb34e2150ad2a0a2cac9f2f4aadbac92 — R6: check-examples stops forcing VS_ENGINE=wasmtime (it made `vs dist` unreachable); ex/app-static proven on a fresh clone (WALKTHROUGH-4); merges release tip 39b3267895 — named tests check-examples ex/app-static 4/4, gen-fresh PASS x2, records 18850/0/0 — bin/vs -e 6, 489 ms / 16 ms
 
 Next: ex/app-repl (warm-up under timeout 900, then check-examples), then app-jvm and installer.
+
+## ds-lanes — 03:33 ET
+ex/app-repl on a5d1a65ccb (release tip 39b3267895 merged): **4/4 PASS**. The warm-up `vs dist dynamic` (README command, niced, timeout 900) ran rc 0 in 360 s at load 8; `./hello-repl` printed both README lines. Then, after `git clean`, check-examples ex/app-repl ran 4/4 in 14 s (dist 13 s). sha256 8bb3721f…5a9d23.
+Receipt: release/r6-examples → **3245932ff1e67ff142599a811651a5052ef424f1** (ls-remote; docs only, WALKTHROUGH-4 plus logs as .txt).
+READY release/r6-examples 3245932ff1e67ff142599a811651a5052ef424f1 — R6: WALKTHROUGH-4 adds ex/app-repl proven on release tip 39b3267895 (docs only over a5d1a65ccb) — named tests check-examples ex/app-static 4/4, ex/app-repl 4/4, gen-fresh PASS x2, records 18850/0/0 — bin/vs -e 6, 489 ms / 16 ms
+Next: ex/app-jvm (warm-up `vs dist jvm`, then check-examples).
