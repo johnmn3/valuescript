@@ -18995,6 +18995,40 @@
   (wasm/when (wasm/zero? (irnode_p x)) (wasm/return -1))
   (wasm/when (wasm/not= (wasm/i32-load x) 1313623875) (wasm/return -1))
   (wasm/i32-load (wasm/+ x 24)))
+;; is $nm clojure.core/seq? (as analyzer.vs ed-map spells it), bare or qualified
+(wasm/defn- dvw_seqp [nm]
+  (wasm/let [n 0]
+    (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+    (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+    (wasm/set! n (kernel/string_length nm))
+    (wasm/when (wasm/= n 4)
+      (wasm/return (str_content_eq nm (mklit (wasm/i64-const "0x3f716573") (wasm/i64-const "0x0") 4))))
+    (wasm/when (wasm/= n 17)
+      (wasm/return (str_content_eq nm (scat (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7165732f65726f63") 16)
+                                            (mklit (wasm/i64-const "0x3f") (wasm/i64-const "0x0") 1)))))
+    0))
+;; THE RENAME (perf-C 2026-12-01): is the init $y the local of slot $s under another name? The local itself —
+;; `(let [r y] (:a r))`, what a beta-reduced fn-literal stage of a fused loop is (macros.vs -f1-apply's
+;; (let [params args] body…)) — or map destructuring's second binding, `(if (seq? m) (seq-to-map-for-destructuring m) m)`
+;; (analyzer.vs ed-map): no aggregate the view serves (a vector literal, a map literal, a record) is a seq, so that `if`
+;; answers m.
+(wasm/defn- dvw_alias [y s]
+  (wasm/let [c 0 f 0 as 0]
+    (wasm/when (dvw_isloc y s) (wasm/return 1))
+    (wasm/when (wasm/zero? (irnode_p y)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load y) 1313424928) (wasm/return 0))   ;; IRIf [test then else]
+    (wasm/when (wasm/zero? (dvw_isloc (wasm/i32-load (wasm/+ y 32)) s)) (wasm/return 0))
+    (wasm/set! c (wasm/i32-load (wasm/+ y 24)))
+    (wasm/when (wasm/zero? (irnode_p c)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load c) 1313030476) (wasm/return 0))   ;; IRCall
+    (wasm/set! f (wasm/i32-load (wasm/+ c 24)))
+    (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load f) 1314085197) (wasm/return 0))   ;; IRSymRef
+    (wasm/when (wasm/zero? (dvw_seqp (wasm/i32-load (wasm/+ f 24)))) (wasm/return 0))
+    (wasm/set! as (wasm/i32-load (wasm/+ c 28)))
+    (wasm/when (wasm/zero? (irlist_p as)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load (wasm/+ as 16)) 1) (wasm/return 0))
+    (dvw_isloc (wasm/i32-load (wasm/+ as 24)) s)))
 ;; a default arg the read may drop or answer: a literal, or a local other than slot $s
 (wasm/defn- dvw_pure [d s]
   (wasm/when (wasm/zero? (il_pure d)) (wasm/return 0))
@@ -19078,7 +19112,7 @@
 ;; any reference to local slot $s under node/list $x that is no served read of $agg -> 1 (an escape), else 0. $bx:
 ;; under a boxed slot or a nested fn, where nothing is rewritten, so every reference there escapes
 (wasm/defn- dvw_esc [x s agg bx]
-  (wasm/let [tk 0 n 0 i 0 y 0 b 0 t 0 j 0]
+  (wasm/let [tk 0 n 0 i 0 y 0 b 0]
     (wasm/when (wasm/<=u x 65535) (wasm/return 0))
     (wasm/when (irlist_p x)
       (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -19096,36 +19130,11 @@
     (wasm/when (wasm/= tk 1313623875) (wasm/return (wasm/= (wasm/i32-load (wasm/+ x 24)) s)))   ;; IRLocal
     (wasm/when (wasm/bit-and (wasm/= tk 1313030476) (wasm/zero? bx))   ;; IRCall: a served read is no escape
       (wasm/when (wasm/>= (dvw_site x s agg 0) 0) (wasm/return 0)))
-    ;; THE RENAME (perf-C 2026-12-01): a let binding whose init is the local itself — `(let [r y] (:a r))`, what a
-    ;; beta-reduced fn-literal stage of a fused loop is (macros.vs -f1-apply's (let [params args] body…)) — is no escape
-    ;; when every reference to its target, in the let's later entries and its body, is a served read ($dvw_rep rewrites
-    ;; those and binds the target nil). A target is walked too: a binding of the slot itself is an escape, as before.
+    ;; THE RENAME ($dvw_escl): a let that only renames the local is followed
     (wasm/when (wasm/bit-and (wasm/= tk 1313621332) (wasm/zero? bx))
       (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
       (wasm/when (irlist_p b)
-        (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
-        (wasm/block da
-          (wasm/loop la
-            (wasm/br-if da (wasm/>= (wasm/+ i 1) n))
-            (wasm/when (dvw_esc (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))) s agg 0) (wasm/return 1))
-            (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))))
-            (wasm/if (dvw_isloc y s)
-              (wasm/do
-                (wasm/set! t (dvw_slot (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2)))))
-                (wasm/when (wasm/< t 0) (wasm/return 1))
-                (wasm/set! j (wasm/+ i 2))
-                (wasm/block db
-                  (wasm/loop lb
-                    (wasm/br-if db (wasm/>= (wasm/+ j 1) n))
-                    (wasm/when (dvw_esc (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl j 2))) t agg 0) (wasm/return 1))
-                    (wasm/when (dvw_esc (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl j 2))) t agg 0) (wasm/return 1))
-                    (wasm/set! j (wasm/+ j 2))
-                    (wasm/br lb)))
-                (wasm/when (dvw_esc (wasm/i32-load (wasm/+ x 28)) t agg 0) (wasm/return 1)))
-              (wasm/when (dvw_esc y s agg 0) (wasm/return 1)))
-            (wasm/set! i (wasm/+ i 2))
-            (wasm/br la)))
-        (wasm/return (dvw_esc (wasm/i32-load (wasm/+ x 28)) s agg 0))))
+        (wasm/return (dvw_escl b 0 (wasm/i32-load (wasm/+ x 28)) s agg))))
     ;; a nested fn: a capture (its closedOver names L), so every reference inside escapes
     (wasm/when (wasm/= tk 1313230368) (wasm/set! bx 1))
     (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -19137,6 +19146,27 @@
         (wasm/set! i (wasm/+ i 1))
         (wasm/br l2)))
     0))
+;; the pairs of bindings list $b from entry $from, then the let's body $body: 1 when the local of slot $s escapes there.
+;; A target is walked too (a binding of the slot itself is an escape). A RENAME ($dvw_alias) is no escape when every
+;; reference to its target, in the later pairs and the body, is a served read — its own renames followed the same way.
+(wasm/defn- dvw_escl [b from body s agg]
+  (wasm/let [n 0 i 0 y 0 t 0]
+    (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+    (wasm/set! i from)
+    (wasm/block da
+      (wasm/loop la
+        (wasm/br-if da (wasm/>= (wasm/+ i 1) n))
+        (wasm/when (dvw_esc (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))) s agg 0) (wasm/return 1))
+        (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))))
+        (wasm/if (dvw_alias y s)
+          (wasm/do
+            (wasm/set! t (dvw_slot (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2)))))
+            (wasm/when (wasm/< t 0) (wasm/return 1))
+            (wasm/when (dvw_escl b (wasm/+ i 2) body t agg) (wasm/return 1)))
+          (wasm/when (dvw_esc y s agg 0) (wasm/return 1)))
+        (wasm/set! i (wasm/+ i 2))
+        (wasm/br la)))
+    (dvw_esc body s agg 0)))
 ;; an IRLocal node of slot $s (the shape table's IRLocal: slot)
 (wasm/defn- dvw_local [s]
   (wasm/let [b 0]
@@ -19145,7 +19175,7 @@
     b))
 ;; every served read of slot $s under slot address $a rewritten to its item, default, count or nil
 (wasm/defn- dvw_rep {:return :none} [a s agg base k]
-  (wasm/let [x 0 tk 0 n 0 i 0 m 0 b 0 t 0 j 0]
+  (wasm/let [x 0 tk 0 n 0 i 0 m 0 b 0]
     (wasm/set! x (wasm/i32-load a))
     (wasm/when (wasm/<=u x 65535) (wasm/return))
     (wasm/when (irlist_p x)
@@ -19164,30 +19194,12 @@
       (wasm/when (wasm/>= m 0)
         (wasm/i32-store a (dvw_res x m base k))
         (wasm/return)))
-    ;; THE RENAME ($dvw_esc proved every reference to the target a served read): the target's reads rewritten like the
-    ;; local's own, the target bound nil; the let is then walked for the local itself below
+    ;; THE RENAME ($dvw_repl): the let's renames of the local bound nil and their targets' reads rewritten; the let is then
+    ;; walked for the local itself below
     (wasm/when (wasm/= tk 1313621332)
       (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
       (wasm/when (irlist_p b)
-        (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
-        (wasm/block da
-          (wasm/loop la
-            (wasm/br-if da (wasm/>= (wasm/+ i 1) n))
-            (wasm/when (dvw_isloc (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))) s)
-              (wasm/set! t (dvw_slot (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2)))))
-              (wasm/when (wasm/>= t 0)
-                (wasm/i32-store (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) (irlitnull))
-                (wasm/set! j (wasm/+ i 2))
-                (wasm/block db
-                  (wasm/loop lb
-                    (wasm/br-if db (wasm/>= (wasm/+ j 1) n))
-                    (dvw_rep (wasm/+ (wasm/+ b 28) (wasm/shl j 2)) t agg base k)
-                    (wasm/set! j (wasm/+ j 2))
-                    (wasm/br lb)))
-                (dvw_rep (wasm/+ x 28) t agg base k)))
-            (wasm/set! i (wasm/+ i 2))
-            (wasm/br la)))
-        (wasm/set! i 0)))
+        (dvw_repl b 0 (wasm/+ x 28) s agg base k)))
     (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
     (wasm/block d2
       (wasm/loop l2
@@ -19195,6 +19207,31 @@
         (wasm/when (dvw_refslot tk i) (dvw_rep (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) s agg base k))
         (wasm/set! i (wasm/+ i 1))
         (wasm/br l2)))))
+;; THE RENAME, rewritten ($dvw_escl proved it): among the pairs of $b from entry $from, each rename of slot $s is bound
+;; nil and its target's served reads — in the later inits and the body at slot address $ba — rewritten like the local's
+;; own, its own renames first
+(wasm/defn- dvw_repl {:return :none} [b from ba s agg base k]
+  (wasm/let [n 0 i 0 t 0 j 0]
+    (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+    (wasm/set! i from)
+    (wasm/block da
+      (wasm/loop la
+        (wasm/br-if da (wasm/>= (wasm/+ i 1) n))
+        (wasm/when (dvw_alias (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))) s)
+          (wasm/set! t (dvw_slot (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2)))))
+          (wasm/when (wasm/>= t 0)
+            (wasm/i32-store (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) (irlitnull))
+            (dvw_repl b (wasm/+ i 2) ba t agg base k)
+            (wasm/set! j (wasm/+ i 2))
+            (wasm/block db
+              (wasm/loop lb
+                (wasm/br-if db (wasm/>= (wasm/+ j 1) n))
+                (dvw_rep (wasm/+ (wasm/+ b 28) (wasm/shl j 2)) t agg base k)
+                (wasm/set! j (wasm/+ j 2))
+                (wasm/br lb)))
+            (dvw_rep ba t agg base k)))
+        (wasm/set! i (wasm/+ i 2))
+        (wasm/br la)))))
 ;; the aggregate literal init $x ends in (through IRLets whose bindings are a list), else 0
 (wasm/defn- dvw_tail [x]
   (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
@@ -19236,7 +19273,7 @@
     j))
 ;; LET-BOUND: the IRLet $x's bindings served, each binding whose aggregate the view replaces
 (wasm/defn- dvw_let {:return :none} [x]
-  (wasm/let [b 0 n 0 j 0 l 0 v 0 k 0 s 0 m 0 esc 0 base 0 nn 0 nb 0 jj 0]
+  (wasm/let [b 0 n 0 j 0 l 0 v 0 k 0 s 0 m 0 esc 0 base 0 nn 0 nb 0 jj 0 j0 0]
     (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
     (wasm/when (wasm/zero? (irlist_p b)) (wasm/return))
     (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
@@ -19253,14 +19290,8 @@
           (wasm/when (wasm/bit-or (wasm/zero? k) (wasm/>u k 16)) (wasm/set! v 0)))
         (wasm/when v
           (wasm/set! s (wasm/i32-load (wasm/+ l 24)))
-          (wasm/set! esc (dvw_esc (wasm/i32-load (wasm/+ x 28)) s v 0))
-          (wasm/set! m (wasm/+ j 2))
-          (wasm/block d1
-            (wasm/loop l1
-              (wasm/br-if d1 (wasm/bit-or esc (wasm/>= m n)))
-              (wasm/set! esc (dvw_esc (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl m 2))) s v 0))
-              (wasm/set! m (wasm/+ m 1))
-              (wasm/br l1)))
+          ;; the later pairs and the body, renames followed ($dvw_escl)
+          (wasm/set! esc (dvw_escl b (wasm/+ j 2) (wasm/i32-load (wasm/+ x 28)) s v))
           (wasm/when (wasm/zero? esc)
             (wasm/set! base (il_fresh k))
             (wasm/set! nn (wasm/+ (wasm/- n 2) (dvw_flatn (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl j 2))))))
@@ -19273,6 +19304,7 @@
                 (wasm/set! m (wasm/+ m 1))
                 (wasm/br l2)))
             (wasm/set! jj (dvw_flatw (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl j 2))) nb j base))
+            (wasm/set! j0 jj)
             (wasm/set! m (wasm/+ j 2))
             (wasm/block d3
               (wasm/loop l3
@@ -19284,20 +19316,45 @@
                 (wasm/br l3)))
             (dvw_rep (wasm/+ x 28) s v base k)
             (wasm/i32-store (wasm/+ x 24) nb)
+            ;; the later pairs' renames of the local ($dvw_repl), from the first pair after the init's own
+            (dvw_repl nb j0 (wasm/+ x 28) s v base k)
             (wasm/set! b nb)
             (wasm/set! n nn)
             (wasm/br nxt)))   ;; the entry at j is now the init's first: looked at again
         (wasm/set! j (wasm/+ j 2))
         (wasm/br nxt)))))
+;; the innermost IRLet of the chain $x — IRLets whose bindings are a list — whose body is an aggregate, else 0
+(wasm/defn- dvw_inner [x]
+  (wasm/let [b 0]
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load x) 1313621332) (wasm/return 0))
+    (wasm/when (wasm/zero? (irlist_p (wasm/i32-load (wasm/+ x 24)))) (wasm/return 0))
+    (wasm/set! b (wasm/i32-load (wasm/+ x 28)))
+    (wasm/when (dvw_agg b) (wasm/return x))
+    (dvw_inner b)))
 ;; DIRECT: the call at slot address $a, a served read whose collection arg is the literal itself, becomes
 ;; (let [e0 item0 … ] <the item, default, count or nil>) — every item still evaluated, in order
 (wasm/defn- dvw_direct {:return :none} [a]
-  (wasm/let [x 0 as 0 g 0 k 0 code 0 base 0 bl 0 i 0 l 0]
+  (wasm/let [x 0 as 0 g 0 k 0 code 0 base 0 bl 0 i 0 l 0 w 0]
     (wasm/set! x (wasm/i32-load a))
     (wasm/set! as (wasm/i32-load (wasm/+ x 28)))
     (wasm/when (wasm/zero? (irlist_p as)) (wasm/return))
     (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ as 16))) (wasm/return))
     (wasm/set! g (wasm/i32-load (wasm/+ as 24)))
+    ;; THE WRAPPED ARGUMENT (perf-C 2026-12-01): `(read (let [p a …] AGG) …)` — a copied callee's literal under the
+    ;; inliner's wrappers (an argument that is no literal and no local is let-bound, $il_call) — is
+    ;; `(let [p a …] (read AGG …))`: the read's other args are a literal key or index and a pure default ($dvw_site),
+    ;; so nothing is reordered, and the wrappers' slots are fresh ($il_fresh). The read is then served where it sits.
+    (wasm/set! w (dvw_inner g))
+    (wasm/when w
+      (wasm/i32-store (wasm/+ as 24) (wasm/i32-load (wasm/+ w 28)))
+      (wasm/when (wasm/>= (dvw_site x -1 (wasm/i32-load (wasm/+ w 28)) 1) 0)
+        (wasm/i32-store (wasm/+ w 28) x)
+        (wasm/i32-store a g)
+        (dvw_direct (wasm/+ w 28))
+        (wasm/return))
+      (wasm/i32-store (wasm/+ as 24) g)
+      (wasm/return))
     (wasm/when (wasm/zero? (dvw_agg g)) (wasm/return))
     (wasm/set! k (dvw_k g))
     (wasm/when (wasm/bit-or (wasm/zero? k) (wasm/>u k 16)) (wasm/return))
