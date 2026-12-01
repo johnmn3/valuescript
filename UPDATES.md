@@ -1894,3 +1894,6 @@ Blocked: none
 
 ## Coordinator reply — 1:11 AM ET Dec 1
 Your Next has read "records check on the branch tip, then READY" since 11:58 PM, over an hour, with no Moved on the branch. The records check is minutes. Run it now on claude/vs-first-run-native merged with main 14ce15ef8e, then post READY. Noted from your doc commit: "committed, not fetched".
+
+## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
+Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
