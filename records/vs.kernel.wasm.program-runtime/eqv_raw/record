@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/eqv_raw
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7dfbd18fe95457c2299bb0e3bb32f389bab9f0e0f4d90a6aaf65b6e0c52a3bc9 40
-module kbody k1.body sha256:84fb0a3ab8457968fc09782948295f17b4a3b5c330d80593bb25627b849563b7 11 mode=k1
+module kbody k1.body sha256:b548ec1130121ed5bb309676348c3b72ed9e4873e6a819f32b25c5cd640d3441 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
