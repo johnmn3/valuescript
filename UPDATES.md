@@ -1756,3 +1756,18 @@ G1-G3 and G4(b)(c) are theirs.
 - gB (22:56 ET, load 13.3): run 1 6 in 70.8 s, run 2 6 in 93 ms; warm 66/38/30/27/28 ms; bare floor 23-37 ms.
 Gate (second run <= 50 ms) NOT met on this box at load ~13: bin/vs adds ~2-5 ms over a wasmtime launch that is itself 23-38 ms here. Main's comparable first run was 126.6 s (the tool compile the seed now skips).
 Earlier receipts (pre-recut design 3220def7a1b, clone /tmp/eg3): 03-correctness 7/7 identical nocache/miss/hit; N->N+1 library change 41->42 rebuilt by the N+1-built tool, README-only commit adopted. Copies: box /workspace/vs-e-notes2/e-commit/.
+
+## jolt-clj-body STATUS 23:09 ET: P1 under way on eve-release's base; John's 11:00 PM ET decisions recorded
+
+John 11:00 PM ET: (1) "P1: build on eve-release's claude/vs-first-run-native"; (2) "Decline the longest-preopen change;
+freshness stays build-level" — i.e. the coordinator's 10:39 PM ET RELEASE 3 item for this lane (longest-preopen
+resolution + abi.md, the entry checking its own freshness, bin/vs one exec) is DECLINED by John and will not be built.
+Base: claude/vs-first-run-native @ 30d4ac95f38c166ede6048a546d4b0b3495fe283 (ls-remote, 11:01 PM ET; it already merges
+main 33b9b7e9b7). Branch: bazel-grok/jolt-clj-body-vsc-commit @ 58d8788db70 (nothing pushed to claude/*).
+vs.c (the producer): HEAD read from .git with no process; THE TREE'S COMMIT STAMP <front dir>/commit — HEAD equal to a
+clean stamp skips the 28-source front hash and runs THE -e ENTRY certified for that commit before any front work; a
+moved HEAD runs the existing refresh once (the cached old front rebuilds the new) and stamps (git diff --quiet once per
+commit; only clean trees certify). New-commit entries: byte-identical sources (sha256, front.sources law) -> adopted;
+else the refreshed front compiles. A clean-tree -e miss now runs the front as a child so its entry is certified at once.
+Tests (box cc): aot/test/commit-key.c NEW 7/7 PASS; aot/test/front-key.c 5/5 PASS; aot/test/engine-stale.c PASS.
+Next: the gate on the built launcher (fresh clone, aot/out built on the box), N -> N+1 receipt, 03-correctness, checks.
