@@ -2054,3 +2054,11 @@ Moved: release/r1-cli fast-forwarded bab256865e -> 34db4459802e (= main, = integ
 Evidence: footprint — disk: worktree /workspace/r1-cli-er8 1.1 GB, native cache .work/aot 1.1 GB, scratch ≤ 1 GB: ≤ 3.5 GB of 13 GB free (cap 6.5 GB); RAM: one niced job at a time, VS_AOT_JOBS=2, VS_COMPILE_JOBS=1; free -g and uptime re-checked before main_test (stop under 4 GB available or load > 16). Box at 07:09:39 AM: load average: 5.42, 5.03, 6.93, 5 GB available
 Next: gen-fresh, records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice
 Blocked: none
+
+## eve-release — 7:33 AM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 readings on 34db445980 (check-build-gen-fresh, records stale 0 / doubled 0, main_test -j1) · not done
+Moved: none since the 7:09 AM ET entry — integration claude/zealous-lamport-t99phl @ 34db445980, release/r1-cli @ 34db445980 (fast-forwarded at 7:09 AM ET), batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd. toby/coordinator-updates @ 3c43f20922 (07:21 ET posts) names nothing for this lane; no ER-RB2-A or ER-R1-N result.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/release/r1-cli refs/heads/claude/release2-batch-a -> 34db445980, 34db445980, 441f393f17
+Next: gen-fresh, records check records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice (per the 7:09 AM ET entry).
+Blocked: none
