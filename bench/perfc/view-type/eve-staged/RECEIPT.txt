@@ -1,4 +1,4 @@
-eve-deftype's third kind, the VIEW — staged for eve, five patches over eve 6f52953 (local branch perfc/view-type, NOT pushed to the eve repo)
+eve-deftype's third kind, the VIEW — staged for eve, six patches over eve 6f52953 (local branch perfc/view-type, NOT pushed to the eve repo)
 perf-C, 2026-12-01 10:20 AM ET · this box, JVM (clojure 1.12.0)
 
 John's rule (2026-12-01): inside a swap! a type is persistent; at an IO / disk edge it is flat (the flat kind answers as the
@@ -25,7 +25,11 @@ view, the ruling quoted beside them; then 36 tests, 434 assertions, 0 failures, 
 the whole JVM suite on THIS box is not a gate yet: unmodified eve 6f52953 and eve with the view fail the SAME 38 tests
 (21 OutOfMemoryError lines a side, nothing failing on one side only) — it needs a larger heap here.
 
-NOT DONE: every target but the JVM is unproven (babashka's adapter is written, its run in flight; CLR's is written and
+BABASHKA (v1.13.230, this box): the view is realized there by the same one adapter function; bb test:flat-sister —
+first run 45 assertions, 43 pass, 2 fail (the two contract assertions, which I had left expecting flat on bb); with
+them expecting the view on bb as on the JVM: 6 tests, 45 assertions, 0 failures, 0 errors.
+
+NOT DONE: the wider babashka suite is not run; CLR's adapter is written and
 NOT run; Glojure, jank, Basilisp and VS's adapter take the same one function; ClojureScript and nbb have their own
 emitter). Flat is not yet removed from the paths between an atom and IO that still build it (eve.view's consuming
 operations pack a subtree once). No timing has been taken in eve.
