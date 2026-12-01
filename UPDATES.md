@@ -2556,3 +2556,16 @@ Correction I gave John in chat: against binary-native §5.2 / §7.3 (B2), eve ha
 Next: the matrix -> push release/eve-view-type -> back to VS (view-door's proof).
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 2:53 PM ET Dec 1
+Lane: eve release branch (John's word, ~2:32 PM): cleanup done, test matrix running; VS waits.
+Gate: per host, the same tests not passing on the release tree and on main; any release-only failure fixed where it is produced.
+Moved:
+- local `release/eve-view-type` = main 6f52953 + three commits (the kind and its test; perf-view; docs + changelog), the unrun ValueScript adapter change left out. One portability fix found by reading before the matrix: a `vswap!` I had put in the shared view namespace (clojerl routes volatiles through eve's host layer) -> the `vreset!` over the deref the file uses everywhere.
+- JVM: the whole-suite run is not usable on this box (it runs out of heap at namespace 61 of 125 on BOTH trees), so every namespace now runs in batches of 8 in fresh JVMs on both trees: 12 of 16 batches in, identical on both trees except ONE test, which was mine to fix: eve.flat.own-type-delivery-test asserted that a deref answers the flat SISTER. It now asserts the view where a value is read in place and the flat sister inside a list (reading a list packs it once: collections' consuming reads are unchanged).
+- other hosts (each host's own namespaces + the view and sister tests, five a process, both trees): babashka 5 groups in, Glojure 1 — identical so far. jolt, nbb, jank, ClojureCLR running; Basilisp after.
+- FOUND for the next agent and for downstream: `eve.db.ds` registers print-methods and class-name sets for `Datom__Flat` / `DB__Flat`; with the view a Datom built outside a swap is `Datom__View`, so it needs the same registrations for the view class (its own comment says a missing one recurses in pr-str). Not changed by me; it goes in the branch's status note, and I run its suite against both eve trees after the matrix if the box allows.
+- VS: the view-door build was KILLED by the harness's 30-minute background limit at ~2:49 PM (port-records stage, 2,548 of 3,145 chunks). Charged to me: I launched it without the long limit and then loaded the box with the eve matrix. Nothing was written; it is relaunched with the 2-hour limit after the eve push.
+Next: the last 4 JVM batches + the hosts -> the status note with the matrix -> push release/eve-view-type to the eve repo.
+Blocked: nothing.
+QUESTION: none.
