@@ -442,7 +442,27 @@ static vs_inst *minst_new(thr_t *th, const char *who) {
 }
 static thr_t *m_thr[MESH_MAXW + 1];
 #ifdef _WIN32
-static long long m_t_mod, m_t_threads;   /* the module loaded; every thread spawned (the stats line's "threads") */
+static long long m_t_mod, m_t_prespawn, m_t_threads;   /* the module loaded; the memory and WASI set; every thread spawned */
+/* THE MESH'S THREADS ON WINDOWS: the 1 GB guest stack (guest_stack) RESERVED, not committed — winpthreads passes a
+ * stack size to _beginthreadex as a commit, 1 GB a thread charged up front and released at exit (4 threads: workers,
+ * main, the doorbell). STACK_SIZE_PARAM_IS_A_RESERVATION gives the thread the same 1 GB to grow into, as Linux's
+ * mmap'd stack does. The mesh never joins a worker; main's handle is waited on. */
+typedef struct { void *(*fn)(void *); void *arg; } mspawn_t;
+static DWORD WINAPI mspawn_run(LPVOID p) {
+  mspawn_t t = *(mspawn_t *) p;
+  free(p);
+  t.fn(t.arg);
+  return 0;
+}
+static HANDLE mspawn_win(void *(*fn)(void *), void *arg) {
+  mspawn_t *t = malloc(sizeof *t);
+  if (!t) mdie(1, "out of memory", NULL);
+  t->fn = fn;
+  t->arg = arg;
+  HANDLE h = CreateThread(NULL, guest_stack(), mspawn_run, t, STACK_SIZE_PARAM_IS_A_RESERVATION, NULL);
+  if (!h) mdie(1, "CreateThread", NULL);
+  return h;
+}
 #endif
 static void *mworker(void *arg) {
   int w = (int) (intptr_t) arg, wid = w + 1;
@@ -528,8 +548,8 @@ static void *mrun_main(void *arg) {
                  * thread's teardown (a 1 GB stack: 12.8 ms between main_end and exit in Actions run 46609241988) */
   if (!(getenv("VS_MESH_GRACE") && !strcmp(getenv("VS_MESH_GRACE"), "1"))) {
     if (getenv("VS_MESH_STATS"))
-      fprintf(stderr, "vs-embed-native mesh: stats module %.1f threads %.1f inst+ready %.1f thread_init %.1f main_end %.1f ms workers=%d snap-map %.2f ms (exit now)\n",
-              (m_t_mod - m_t_start) / 1e6, (m_t_threads - m_t_start) / 1e6, (m_t_inst - m_t_start) / 1e6,
+      fprintf(stderr, "vs-embed-native mesh: stats module %.1f setup %.1f threads %.1f inst+ready %.1f thread_init %.1f main_end %.1f ms workers=%d snap-map %.2f ms (exit now)\n",
+              (m_t_mod - m_t_start) / 1e6, (m_t_prespawn - m_t_start) / 1e6, (m_t_threads - m_t_start) / 1e6, (m_t_inst - m_t_start) / 1e6,
               (m_t_init - m_t_start) / 1e6, (m_t_main_end - m_t_start) / 1e6, m_nworkers, m_t_snap_ms);
     fflush(stdout);
     fflush(stderr);
@@ -663,15 +683,23 @@ static int mesh_main(int argc, char **argv) {
     if (!(m_thr[t] = calloc(1, sizeof(thr_t)))) mdie(1, "out of memory", NULL);
     m_thr[t]->tid = t;
   }
+#ifdef _WIN32
+  m_t_prespawn = now_ns();
+  if (mdb_on) mspawn_win(mdb_thread, NULL);
+  pthread_barrier_init(&m_ready, NULL, (unsigned) m_nworkers + 1);
+  pthread_barrier_init(&m_go, NULL, (unsigned) m_nworkers + 1);
+  for (int w = 0; w < m_nworkers; w++) mspawn_win(mworker, (void *) (intptr_t) w);
+  HANDLE mt = mspawn_win(mrun_main, NULL);
+  m_t_threads = now_ns();
+  WaitForSingleObject(mt, INFINITE);
+#else
   if (mdb_on) spawn_big(mdb_thread, NULL);
   pthread_barrier_init(&m_ready, NULL, (unsigned) m_nworkers + 1);
   pthread_barrier_init(&m_go, NULL, (unsigned) m_nworkers + 1);
   for (int w = 0; w < m_nworkers; w++) spawn_big(mworker, (void *) (intptr_t) w);
   pthread_t mt = spawn_big(mrun_main, NULL);
-#ifdef _WIN32
-  m_t_threads = now_ns();
-#endif
   pthread_join(mt, NULL);
+#endif
 #ifdef _WIN32   /* no grace on Windows: main's answer is out and flushed, and the process ends as wasmtime's does when main
                  * returns (the workers' own exit — shutdown's wake, page release, thread teardown — was 32 ms of a 55.6 ms
                  * warm mesh: Actions run 46608320609, main_end 23.6, exit 55.6). VS_MESH_GRACE=1 waits as POSIX does. */

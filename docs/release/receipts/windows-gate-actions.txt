@@ -98,3 +98,12 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             program's main (the 6 is computed: main_end - thread_init 0.5-0.8 ms).
             Fix (Windows only): with no grace the process ends at main_end, from the main thread (stats name a
             "threads" phase too).
+46610040182 f701285db7  https://github.com/johnmn3/valuescript/actions/runs/46610040182 — GATE FAIL on time: first run (cache
+            restored) 6 in 7073 ms; warm 248 77, then 290 299 190 129 99 ms; spawned 186 194 216; empty spawn 9 ms.
+            Mesh (in-process, four runs, steady): module 1.4, threads 9.3, inst+ready 9.7, thread_init 20.4 (snapshot
+            10.1), main_end 20.9 ms, then the process ends. vs.exe reaches the mesh at 8.6 ms. So vs.exe's own work is
+            ~30 ms of a 77-299 ms wall: the rest is outside both clocks (process teardown, the runner).
+            traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix (Windows only): the mesh's threads get their 1 GB stacks RESERVED (CreateThread
+            STACK_SIZE_PARAM_IS_A_RESERVATION), not committed as winpthreads' _beginthreadex does (4 GB charged up front
+            and released at exit); stats split setup from threads; VS_TIME stamps the output's print before ExitProcess.

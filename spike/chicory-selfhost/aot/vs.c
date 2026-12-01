@@ -729,6 +729,7 @@ __attribute__((noreturn)) void vs_inproc_exit(int rc) {
     fputc('\n', stdout);
   }
   fflush(stdout);
+  if (getenv("VS_TIME")) fprintf(stderr, "vs: time output printed %.1f ms (then ExitProcess)\n", win_ms_since_created());
   fflush(stderr);
   ExitProcess((UINT) rc);
 }
