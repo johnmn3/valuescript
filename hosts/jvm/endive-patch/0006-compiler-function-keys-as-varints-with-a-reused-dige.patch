@@ -1,0 +1,192 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "John Newman (grok AB seat)" <johnmn3@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 20:25:51 -0500
+Subject: [PATCH] compiler: function keys as varints with a reused digest
+ (cache format fncache.6); FunctionCache.deferredRunsAlone lets a store that
+ runs after the program hash keys in parallel; store phase trace
+
+
+diff --git a/compiler/src/main/java/run/endive/compiler/FunctionCache.java b/compiler/src/main/java/run/endive/compiler/FunctionCache.java
+index e314cd4..6e70221 100644
+--- a/compiler/src/main/java/run/endive/compiler/FunctionCache.java
++++ b/compiler/src/main/java/run/endive/compiler/FunctionCache.java
+@@ -23,4 +23,12 @@ public interface FunctionCache {
+     default void defer(Runnable task) {
+         task.run();
+     }
++
++    /**
++     * Whether a task given to {@link #defer} runs once the program is done (so it may use every
++     * core) rather than beside it (so it should keep to one). Default: beside it.
++     */
++    default boolean deferredRunsAlone() {
++        return false;
++    }
+ }
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+index 2bdf24b..906034c 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+@@ -194,7 +194,7 @@ public final class Compiler {
+     private boolean useBridgeClasses;
+     private IntFunction<String> callIndirectClassResolver;
+     // VS patch (function compile cache): see compileFuncGroupCached
+-    public static final String FUNCTION_CACHE_VERSION = "endive-1.2.0+vs-fncache.4";
++    public static final String FUNCTION_CACHE_VERSION = "endive-1.2.0+vs-fncache.6";
+     private FunctionCache functionCache;
+     private int bridgeChunkSize;
+     private byte[] moduleContextDigest;
+@@ -2767,6 +2767,7 @@ public final class Compiler {
+     private static final class KeySink {
+         byte[] buf = new byte[1 << 14];
+         int n;
++        MessageDigest md; // this thread's, reused
+ 
+         void ensure(int k) {
+             if (n + k > buf.length) {
+@@ -2789,6 +2790,18 @@ public final class Compiler {
+             return i((int) v);
+         }
+ 
++        // VS patch (fncache.6): a zigzag LEB128 varint, so a function key hashes about a quarter of the bytes
++        KeySink v(long x) {
++            ensure(10);
++            long u = (x << 1) ^ (x >> 63);
++            while ((u & ~0x7FL) != 0) {
++                buf[n++] = (byte) ((u & 0x7F) | 0x80);
++                u >>>= 7;
++            }
++            buf[n++] = (byte) u;
++            return this;
++        }
++
+         KeySink b(byte[] a) {
+             ensure(a.length);
+             System.arraycopy(a, 0, buf, n, a.length);
+@@ -2807,9 +2820,11 @@ public final class Compiler {
+         }
+ 
+         byte[] sha() {
+-            var md = sha256();
++            if (md == null) {
++                md = sha256();
++            }
+             md.update(buf, 0, n);
+-            return md.digest();
++            return md.digest(); // and resets md
+         }
+     }
+ 
+@@ -2890,8 +2905,8 @@ public final class Compiler {
+         return functionKeys(true);
+     }
+ 
+-    // VS patch: parallel on the compile (a lineage lookup waits for the keys); one thread in the store after the
+-    // compile, which runs while the program does and should take at most one core from it
++    // VS patch: parallel on the compile (a lineage lookup waits for the keys) and in a store that runs once the
++    // program is done; one thread in a store that runs beside the program, to take at most one core from it
+     private synchronized byte[][] functionKeys(boolean parallel) {
+         String stamp = layoutStamp();
+         if (functionKeys != null && stamp.equals(functionKeysStamp)) {
+@@ -2929,50 +2944,51 @@ public final class Compiler {
+             return s.i(-1).sha();
+         }
+         var body = module.codeSection().getFunctionBody(funcId - functionImports);
+-        s.i(body.localTypes().size());
++        // VS patch (fncache.6): the same fields as before, as varints, operands read in place (operands() copies)
++        s.v(body.localTypes().size());
+         for (var t : body.localTypes()) {
+-            s.l(t.id());
++            s.v(t.id());
+         }
+         var instructions = body.instructions();
+-        s.i(instructions.size());
++        s.v(instructions.size());
+         int base = instructions.isEmpty() ? 0 : instructions.get(0).address();
+         for (AnnotatedInstruction ins : instructions) {
+-            s.i(ins.opcode().ordinal()).i(ins.address() - base);
+-            long[] ops = ins.operands();
+-            s.i(ops.length);
+-            for (long op : ops) {
+-                s.l(op);
++            s.v(ins.opcode().ordinal()).v(ins.address() - base);
++            int nops = ins.operandCount();
++            s.v(nops);
++            for (int k = 0; k < nops; k++) {
++                s.v(ins.operand(k));
+             }
+-            s.i(ins.depth()).i(ins.labelTrue()).i(ins.labelFalse());
++            s.v(ins.depth()).v(ins.labelTrue()).v(ins.labelFalse());
+             var table = ins.labelTable();
+             if (table == null) {
+-                s.i(-1);
++                s.v(-1);
+             } else {
+-                s.i(table.size());
++                s.v(table.size());
+                 for (int label : table) {
+-                    s.i(label);
++                    s.v(label);
+                 }
+             }
+             var catches = ins.catches();
+             if (catches == null) {
+-                s.i(-1);
++                s.v(-1);
+             } else {
+-                s.i(catches.size());
++                s.v(catches.size());
+                 for (CatchOpCode.Catch c : catches) {
+-                    s.s(String.valueOf(c.opcode())).i(c.tag()).i(c.label());
++                    s.s(String.valueOf(c.opcode())).v(c.tag()).v(c.label());
+                 }
+             }
+             var scope = ins.scope();
+-            s.i(scope == null ? Integer.MIN_VALUE : scope.address() - base);
++            s.v(scope == null ? Long.MIN_VALUE : scope.address() - base);
+             switch (ins.opcode()) {
+                 case CALL:
+                 case RETURN_CALL:
+                 case REF_FUNC:
+-                    s.b(functionRef((int) ops[0]));
++                    s.b(functionRef((int) ins.operand(0)));
+                     break;
+                 case GLOBAL_GET:
+                 case GLOBAL_SET:
+-                    s.l(analyzer.globalTypes().get((int) ops[0]).id());
++                    s.v(analyzer.globalTypes().get((int) ins.operand(0)).id());
+                     break;
+                 default:
+                     break;
+@@ -3299,10 +3315,14 @@ public final class Compiler {
+         var interpreted = new ArrayList<>(interpretedFunctions);
+         java.util.Collections.sort(interpreted);
+         boolean interpretedChanged = !Set.copyOf(interpreted).equals(initialInterpreted);
++        boolean alone = functionCache.deferredRunsAlone() || VERIFY_FUNCTION_CACHE;
+         Runnable store =
+                 () -> {
+                     try {
+-                        byte[][] keys = functionKeys(false);
++                        long tK = Trace.t();
++                        byte[][] keys = functionKeys(alone);
++                        Trace.add("storeKeys", tK);
++                        long tR = Trace.t();
+                         var entries = new ByteArrayOutputStream();
+                         var out = new DataOutputStream(entries);
+                         boolean complete = !interpretedChanged;
+@@ -3328,6 +3348,7 @@ public final class Compiler {
+                             out.writeUTF(g.name);
+                             out.writeUTF(gk);
+                         }
++                        Trace.add("storeRecords", tR);
+                         if (interpretedChanged) {
+                             return; // the layout and manifest keys assume the initial set
+                         }
+@@ -3363,6 +3384,7 @@ public final class Compiler {
+                             mo.flush();
+                             functionCache.put(mk, m.toByteArray());
+                         }
++                        Trace.dump();
+                     } catch (IOException e) {
+                         throw new UncheckedIOException(e);
+                     } catch (NoSuchAlgorithmException e) {
