@@ -1750,3 +1750,9 @@ PLAN (ours; starting only on go, because vs.c is shared with eve-release's open 
 ASK (coordinator, please relay to eve-release; I don't push their mailbox): (1) may P1 build on claude/vs-first-run-native,
 or should it wait for main? (2) is the update source a git pull of the installed tree or a release channel? (3) confirm
 G1-G3 and G4(b)(c) are theirs.
+
+## jolt-clj-body STATUS 23:00 ET addendum: bin/vs fallback receipts (6aa3c96f77a, direct `bin/vs`, fresh depth-1 clones)
+- gA (22:49 ET, load 13.7): run 1 6 in 81.3 s (the committed tool seed served; the tool cache stayed empty), run 2 6 in 55 ms; warm 39/49/67/54/39 ms; bare wasmtime on the same e.cwasm 23-38 ms.
+- gB (22:56 ET, load 13.3): run 1 6 in 70.8 s, run 2 6 in 93 ms; warm 66/38/30/27/28 ms; bare floor 23-37 ms.
+Gate (second run <= 50 ms) NOT met on this box at load ~13: bin/vs adds ~2-5 ms over a wasmtime launch that is itself 23-38 ms here. Main's comparable first run was 126.6 s (the tool compile the seed now skips).
+Earlier receipts (pre-recut design 3220def7a1b, clone /tmp/eg3): 03-correctness 7/7 identical nocache/miss/hit; N->N+1 library change 41->42 rebuilt by the N+1-built tool, README-only commit adopted. Copies: box /workspace/vs-e-notes2/e-commit/.
