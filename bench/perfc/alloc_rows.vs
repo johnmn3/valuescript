@@ -1,7 +1,7 @@
 ;; alloc_rows — Perf-C: the two literal rows of prim_rows that got slower between the old shipped pair f7a16406 and
 ;; the perf landing's pair 4ce95931 (agent P1's paired receipts: alloc-vec2 2,290-3,979 -> 44,836-46,220 ns,
 ;; alloc-map2 17,507-18,636 -> 110,705-116,536), alone, with allocations, so a builder or a switch can be named.
-;;   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 [VALUESCRIPT_PATH=<pair>] [VS_ZH=0 | VS_F1=0 | …] bin/vs run bench/perfc/alloc_rows.vs 20000
+;;   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 [VALUESCRIPT_PATH=<pair>] [VS_ZH=0 | VS_F1=0 | …] bin/vs run bench/perfc/alloc_rows.vs 20000
 (ns perfc.alloc-rows)
 
 (defn alloc-vec2 [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count [i i]))) acc)))

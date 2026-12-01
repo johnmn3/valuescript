@@ -71,7 +71,7 @@ static int build(const char *name, const char *const *files, int always) {
   pid_t c = fork();
   if (c == 0) {
     if (always) setenv("FAKE_CC_ALWAYS", "1", 1); else unsetenv("FAKE_CC_ALWAYS");
-    compile_native(cdir, host, obj, 0);
+    compile_native(cdir, host, obj, 0, 0);
     _exit(access(obj, F_OK) == 0 ? 0 : 99);
   }
   int st;

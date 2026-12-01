@@ -1,7 +1,7 @@
 ;; p2_vec_hand2 — wave-8 P2 / U5(a), the hand gate's second shape: p2_vec_hand.vs's reduce with nothing but raw loads in ONE loop
 ;; (no helper defn, no throw; an INT32 element assumed, as every element of (vec (range 1000)) is). If this runs near the array
 ;; floor and p2_vec_hand.vs does not, the first shape's cost was its own calls, not the leaf read.
-;;   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_vec_hand2.vs 100000
+;;   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_vec_hand2.vs 100000
 (defn med [v] (nth (sort v) (quot (count v) 2)))
 (defn row [nm n g]
   (loop [i 0] (if (< i 5) (do (g) (recur (inc i))) nil))

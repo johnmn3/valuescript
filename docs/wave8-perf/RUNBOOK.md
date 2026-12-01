@@ -47,7 +47,7 @@ Never run Bazel. Never raise a timeout to "let it finish"; a job at twice its us
 - `VS_ENGINE=wasmtime` always: the native front rebuilds itself for 16 minutes when its sources differ. The
   wasmtime leg has no `build` verb — use `vsbuild`.
 - The run cache serves the first compile of a program to every later run of it, whatever pair you name:
-  `VS_MESH_RUN_CACHE_SKIP=1` on every run. `--workers N` > 1 compiles with the BUILDER (`VALUESCRIPT_PATH`).
+  `VS_MESH_RUN_CACHE_SKIP=1` on every run. `--max-threads N` > 1 compiles with the BUILDER (`VALUESCRIPT_PATH`).
 - `vsbuild build --dev-image` overwrites tracked `src/vs/kernel/wasm/valuescript-dev.*`: copy the image out, then
   `git checkout --` those three files. Never commit them, nor the shipped pair.
 - `src/java/**` and everything in `toolchain/eve-closure.txt` is the eve family, served from RECORDS: an edit needs
@@ -61,7 +61,7 @@ Never run Bazel. Never raise a timeout to "let it finish"; a job at twice its us
   commit (ask the perf seat for `sample.sh`).
 
 ## The scoreboard every unit is graded on
-`bench/perfc/prim_rows.clj` — 31 ordinary operations. VS: `VS_ENGINE=wasmtime VS_WORKERS=1 … bin/vs run
+`bench/perfc/prim_rows.clj` — 31 ordinary operations. VS: `VS_ENGINE=wasmtime VS_MAX_THREADS=1 … bin/vs run
 bench/perfc/prim_rows.clj 100000`. JVM column (this box, Clojure 1.12 / JDK 21): `bench/perfc/runs-2026-11-30/
 w8-prim-jvm-1.txt`; re-run with `cd <empty dir with deps.edn {}> && clojure -M -i <tree>/bench/perfc/prim_rows.clj
 -e '(perfc.prim-rows/-main "1000000")'`. State the rows you expect to move, and by how much, BEFORE you build.

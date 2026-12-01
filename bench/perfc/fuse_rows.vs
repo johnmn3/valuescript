@@ -2,7 +2,7 @@
 ;; Perf-C scoreboard probe: the fuse-ab rows as Perf-B stated them (perfb/coordinator-updates UPDATES.md,
 ;; 2026-11-27 09:46 / 10:40 / 11:11 / 11:57 ET), one process, RUNS timed runs a row, n elements.
 ;; args: <n> <runs>. Prints one ROW line a row: name, answer, median ns/el, min, max, allocs/el (last run).
-;; Run:  VS_WORKERS=1 vs run bench/perfc/fuse_rows.vs 100000 5        (control arm: VS_F1=0 VS_F6=0)
+;; Run:  VS_MAX_THREADS=1 vs run bench/perfc/fuse_rows.vs 100000 5        (control arm: VS_F1=0 VS_F6=0)
 
 (defn f [x] (+ x 3))
 

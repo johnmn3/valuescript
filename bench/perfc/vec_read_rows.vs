@@ -1,7 +1,7 @@
 (ns perfc.vec-read-rows)
 ;; Perf-C probe, unit 2 step 2: the vector READ split — the index box (an index >= 65,536 is an INT32 block), core's nth
 ;; dispatch, the kernel row, the trie's depth — against a typed array's read. args: <runs>. Every row does m reads.
-;; VS_WORKERS=1 VS_PAR=0 VS_F6=0 vs run bench/perfc/vec_read_rows.vs 5
+;; VS_MAX_THREADS=1 VS_PAR=0 VS_F6=0 vs run bench/perfc/vec_read_rows.vs 5
 
 (defn nth-lo [v m] (loop [i 0 c 0] (if (< i m) (recur (inc i) (if (nil? (nth v i)) c (inc c))) c)))
 (defn nth-hi [v m] (loop [i 0 c 0] (if (< i m) (recur (inc i) (if (nil? (nth v (+ i 70000))) c (inc c))) c)))

@@ -1,0 +1,3 @@
+check-caps-drift: RED ex/lib //src/greet:greet.core :vs: cannot read module greet.wasm
+check-caps-drift: RED ex/caps //src/caps:caps.main :vs: cannot read module caps.wasm
+check-caps-drift: RED /workspace/main-e: 379 wasm artifacts · 4 caps roots, 11 legs (8 manifest-only) · 6 EXPECT-RED fixture dirs skipped (2 finding(s))

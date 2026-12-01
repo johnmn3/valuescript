@@ -1,7 +1,7 @@
 ;; p2_rows — wave-8 P2's hand gate: where an array / vector read in a typed loop spends its time. The rows of
 ;; prim_rows.clj (aget-long, aset-long, vec-nth) beside the same loop with the index in other shapes: bound by a let
 ;; (a rung local), a bit op (one i64 instruction), and the read's value fed to a long without the loop's rem.
-;;   VS:   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_rows.clj 100000
+;;   VS:   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_rows.clj 100000
 ;;   JVM:  clojure -M -i bench/perfc/p2_rows.clj -e '(perfc.p2-rows/-main "1000000")'
 (ns perfc.p2-rows)
 

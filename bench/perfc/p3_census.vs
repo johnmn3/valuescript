@@ -1,5 +1,5 @@
 ;; P3 census: allocations an operation on prim_rows.clj's number rows (its definitions copied as they are), by block size.
-;; args: <n>.   VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/p3_census.vs 100000
+;; args: <n>.   VS_ENGINE=wasmtime VS_MAX_THREADS=1 bin/vs run bench/perfc/p3_census.vs 100000
 (ns perfc.p3-census)
 
 (defn f1 [x] (+ x 3))
