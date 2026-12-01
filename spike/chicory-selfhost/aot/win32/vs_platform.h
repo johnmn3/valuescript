@@ -166,6 +166,7 @@ DIR *vs_fdopendir(int fd);
 #define renameat vs_renameat
 #define fdopendir vs_fdopendir
 ssize_t vs_pread(int fd, void *buf, size_t n, int64_t off);
+void vs_set_sparse(int fd);
 ssize_t vs_pwrite(int fd, const void *buf, size_t n, int64_t off);
 #define pread vs_pread
 #define pwrite vs_pwrite

@@ -42,3 +42,83 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             then the -e run's mesh died "vs-mesh: crash: cannot make the build's log: No such file or directory" —
             vs-embed-native-mesh.c's mkstemp template is the literal "/tmp/vs-embed-native-mesh.XXXXXX".
             Fix: on Windows that template is under TMPDIR; vs-embed-native also sets the default TMPDIR in its main.
+46583612951 1dd9e07bff  https://github.com/johnmn3/valuescript/actions/runs/46583612951 — FIRST RUN GREEN, GATE FAIL on time: the
+            first `vs -e "(+ 1 2 3)"` (bin\vs.cmd, fresh) printed 6, exit 0, in 1451221 ms (the seed front's 1336 C files
+            compiled in 280 s, linked in 1.3 s); the warm runs (vs.exe, Measure-Command) printed 6 in 297 ms and 95 ms
+            against the 50 ms bar. traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Next (diagnostic, not a gate change): the noop.exe spawn floor, five more warm runs and VS_MESH_STATS=1 (the
+            mesh's own phases) in the receipt; ~/.cache/vs kept in actions/cache by the sources' digest so an iteration
+            does not rebuild the front (workflow_dispatch fresh=true restores nothing: the receipt run).
+46599323690 e6d98e07ed  https://github.com/johnmn3/valuescript/actions/runs/46599323690 — FIRST RUN GREEN, GATE FAIL on time
+            (no cache yet: a miss, then saved): first run 6, exit 0, in 1924120 ms (1336 C files compiled in 376 s);
+            warm vs.exe, the mesh in-process: 407, 110, then 93 102 186 120 148 ms; the mesh spawned
+            (VS_INPROC_MESH_OFF=1): 296 151 95 ms; the empty spawn 12 ms; 2 cores. VS_MESH_STATS (in-process): module
+            9.4, inst+ready 17.8, thread_init 36.4 (the snapshot's map 18.1 of it), main_end 37.2, exit 49.5 ms.
+            traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Next (Windows only): the snapshot written sparse and mapped by its allocated ranges only (the 18 ms map
+            was the whole file read, zero pages too); the system timer at 1 ms in the in-process mesh (Windows'
+            15.6 ms tick under every timed wait); VS_TIME=1 phases of vs.exe itself (from the process's creation).
+46605406111 41757ba9a6  https://github.com/johnmn3/valuescript/actions/runs/46605406111 — GATE FAIL on time, a regression from the
+            merged tip's commit-keyed -e: cache restored (prefix), first run 6 in 7135 ms; warm 1578 1532, then
+            1355 1219 1157 1190 1172 ms; spawned 1411 1718 1322; empty spawn 10 ms. VS_TIME: created->main 6.4, engine
+            6.8, front 7.7, entry held 1179.0 ms — vs.c's put_file wrote `stats` in text mode ("\r\n"), stats_hold
+            compares bytes, so every launch failed the entry, re-certified (git diff, ~1.1 s) and wrote "\r\n" again.
+            Mesh (in-process, VS_MESH_STATS): module 9.3 (vs-aot --build spawned for the object's path every launch),
+            snapshot map 11.7 (was 18.1: sparse), main_end 31.2, exit 46.0 ms. traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix (Windows only): put_file binary; the module object's path memoised by the module's and vs-aot's
+            size+mtime-ns (no vs-aot spawn on a warm launch).
+46606645148 ad745b281a  https://github.com/johnmn3/valuescript/actions/runs/46606645148 — GATE FAIL on time: first run (cache
+            restored) 6 in 3816 ms; warm 925 740, then 880 692 707 717 685 ms; spawned 835 675 828; empty spawn 7 ms.
+            The mesh is fast now: module 1.0 ms (the object memo holds), snapshot map 9.3, exit 28.1 ms. VS_TIME: front
+            checked 6.0, entry held 741.5 ms — eval_fast still spends ~700 ms before running a held entry (a re-certify
+            with git each launch, it seems). traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Next (diagnostic, Windows only): VS_TIME names the entry's commit/held/clean and a certify that cannot hash;
+            the gate prints the run-e entry's commit, paths and stats, `git status --short` and git diff's time.
+46607509539 e155d664a0  https://github.com/johnmn3/valuescript/actions/runs/46607509539 — GATE FAIL on time, the cause named: first
+            run 6 in 7730 ms; warm 1579 1806, then 1444 1327 1243 1224 1228 ms; mesh 35.5 ms. VS_TIME: "vs: -e: entry
+            commit [] had 0 held 1 … clean 1" then "vs: -e: certify: cannot hash D:/…/aot/out/vs-load" — the entry's
+            paths name the loader as POSIX names it; sha256.h's sha_file opened only that name (vs_stat finds
+            vs-load.exe), so no certificate was ever written and every launch ran git diff (1230 ms, tree clean).
+            Fix (Windows only): sha_file falls back to <path>.exe, as vs_stat does.
+46608320609 2e292e0a08  https://github.com/johnmn3/valuescript/actions/runs/46608320609 — GATE FAIL on time, the entry fixed: first
+            run 6 in 7514 ms; warm 240 98, then 83 74 100 265 221 ms; spawned 167 95 75; empty spawn 10 ms. VS_TIME:
+            created->main 6.6, entry held 8.2 ms (the commit hit: no git, no hash). The mesh is the rest: module 1.4,
+            inst+ready 9.9, thread_init 22.8 (snapshot map 12.4), main_end 23.6, exit 55.6 ms — 32 ms after main's
+            answer waiting for the workers to exit. traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix (Windows only): no exit grace (VS_MESH_GRACE=1 keeps POSIX's 2 s); three more VS_MESH_STATS runs logged.
+46609241988 bbce4f7c14  https://github.com/johnmn3/valuescript/actions/runs/46609241988 — GATE FAIL on time: first run (cache
+            restored) 6 in 5936 ms; warm 287 80, then 75 78 240 214 176 ms; spawned 175 879 110; empty spawn 9 ms.
+            vs.exe reaches the mesh at 8.4 ms (VS_TIME). Mesh (three runs): module 1.3-1.4, inst+ready 10.6-14.6,
+            thread_init 22.0-28.5 (snapshot map 10.7-13.2: 63.8 MB), main_end 22.7-29.3, exit 35.5-49.0 ms — with no
+            grace, still 12.8 ms from main_end to exit: the guest's shutdown and the main thread's teardown (1 GB
+            stacks). traps p 134 · g 134 · a 134 · q 1 · s 3.
+            WHAT THE WARM RUN REUSES: compiled code, not an answer — the run-e entry (keyed by tree, cwd and the form's
+            text) holds the compiled threads module (prog.threads.wasm, 3.0 MB) whose native object vs-aot built; the
+            snapshot restored is the module's memory after vs_boot (before vs_run); each warm run executes vs_run, the
+            program's main (the 6 is computed: main_end - thread_init 0.5-0.8 ms).
+            Fix (Windows only): with no grace the process ends at main_end, from the main thread (stats name a
+            "threads" phase too).
+46610040182 f701285db7  https://github.com/johnmn3/valuescript/actions/runs/46610040182 — GATE FAIL on time: first run (cache
+            restored) 6 in 7073 ms; warm 248 77, then 290 299 190 129 99 ms; spawned 186 194 216; empty spawn 9 ms.
+            Mesh (in-process, four runs, steady): module 1.4, threads 9.3, inst+ready 9.7, thread_init 20.4 (snapshot
+            10.1), main_end 20.9 ms, then the process ends. vs.exe reaches the mesh at 8.6 ms. So vs.exe's own work is
+            ~30 ms of a 77-299 ms wall: the rest is outside both clocks (process teardown, the runner).
+            traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix (Windows only): the mesh's threads get their 1 GB stacks RESERVED (CreateThread
+            STACK_SIZE_PARAM_IS_A_RESERVATION), not committed as winpthreads' _beginthreadex does (4 GB charged up front
+            and released at exit); stats split setup from threads; VS_TIME stamps the output's print before ExitProcess.
+46611397494 d61f57f20c  https://github.com/johnmn3/valuescript/actions/runs/46611397494 — GATE FAIL on the second run only: first
+            run 6 in 156302 ms (the tip's new eval-entry seed rebuilt); second 205 ms; third 68; then 48 47 274 201
+            178 ms; spawned 143 49 85; empty spawn 11 ms. Mesh steady: module 1.4, setup 4.0, threads 4.2 (was 9.3: the
+            reserved stacks), inst+ready 5.3, thread_init 15.9 (snapshot 10.0), main_end 16.4 ms. The second run is the
+            first with vs.exe's own environment, so its mesh found no snapshot (booted and wrote one): the snapshot is
+            keyed by every VS_* variable, and bin\vs.cmd set VS_EXE for the first run. traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix: vs.cmd holds the path in "vscmd_exe" (no VS_ name), so the first run's snapshot is the second's.
+46612639463 8a6026615c  https://github.com/johnmn3/valuescript/actions/runs/46612639463 — GATE FAIL on the second run only: first
+            run (cache restored) 6 in 7391 ms; SECOND 491 ms; third 46; then 46 47 47 46 96 ms (warm steady UNDER 50);
+            spawned 163 61 73; empty spawn 9 ms. Mesh: main_end 15.6-16.6 ms, snapshot 9.4-10.0. One snapshot key now
+            (vs.cmd no longer sets a VS_ name). The second run's 491 ms is a first-time cost still unnamed.
+            traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Next (diagnostic): VS_TIME renamed VS_MESH_TIME (a VS_MESH_ name stays out of the snapshot's key), the
+            second and third runs carry VS_MESH_STATS=1 VS_MESH_TIME=1 (stderr to the log), the stats name whether the
+            module object came from its memo; the gate prints HOME/USERPROFILE/XDG_CACHE_HOME.

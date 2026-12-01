@@ -1,0 +1,17 @@
+2
+2
+2
+1021
+V 0 409 1585
+V 1 612 1617
+S 0 0 0 0
+E 708 14543 0 0
+Z 5927 2327809 4085 10012
+I 988 1575 1696 12949
+B 974 1513 65 35269
+L 1991136 19 5 18
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-c9-site-e)
+dist: static /workspace/bazel-vs-impl/lanes/go-jank-rules/main/ex/app-static/hello 7854968 B (527 objects)
+rc=0 secs=337
+hello from ex/app-static 499500
+run rc=0

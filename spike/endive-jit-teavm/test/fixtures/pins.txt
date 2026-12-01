@@ -37,4 +37,6 @@ jar jzlib 89b1360f407381bf61fde411019d8cbd009ebb10cff715f3669017a031027560 com/j
 tarball wasi-sdk b7d4d944c88503e4f21d84af07ac293e3440b1b6210bfd7fe78e0afd92c23bc2 https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-27/wasi-sdk-27.0-x86_64-linux.tar.gz
 program prog fc6d63bc8e76dab98770937fe5fc5848a7744a3b335eabef939795691645d412 prog.wasm.gz
 program mini 45d2534d02f1e49cccfacf382715f68d133a5eb192ae095e94921386ae1eee41 mini.wasm.gz
-slice slice de3914e22b150dcfbf26c3d0c8729fbfe86b95845136ba6e4bce2c6920bc33a0 -
+slice slice bc7c35b4329052dbe13dc3680db2e4cb29c68e8d85794cda204f4ef91a72041d -
+jar endive-src f876c02d04cef2715208bebd39b2a11ec2ab94c6d1533103c13ecad824ad7dad run/endive/compiler/1.2.0/compiler-1.2.0-sources.jar
+nojdk endive-compile ef51a702c2ef83c48aa2b17d6bf4d8841ebdab083784937bcf8282ade2a987fc -

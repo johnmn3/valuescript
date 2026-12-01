@@ -3,6 +3,7 @@
  * the engine's C makes, as the Win32 call(s) that do the same thing. Linked into every Windows executable of the
  * toolchain (aot/build.c on _WIN32); never built for Linux or macOS.
  */
+#include <winioctl.h>   /* FSCTL_SET_SPARSE, FSCTL_QUERY_ALLOCATED_RANGES (the snapshot map) */
 #include "vs_platform.h"
 /* this file calls the CRT's own functions under the names vs_platform.h redirects */
 #undef stat
@@ -854,6 +855,13 @@ int dladdr(const void *addr, Dl_info *info) {
   return 1;
 }
 
+/* a file whose unwritten ranges are holes (the mesh's snapshot: its zero pages are skipped, mmap reads them back) */
+void vs_set_sparse(int fd) {
+  HANDLE fh = (HANDLE) _get_osfhandle(fd);
+  DWORD nb;
+  if (fh != INVALID_HANDLE_VALUE) DeviceIoControl(fh, FSCTL_SET_SPARSE, 0, 0, 0, 0, &nb, 0);
+}
+
 /* ---- mmap ---- */
 static DWORD page_prot(int prot) {
   if (prot & PROT_EXEC) return (prot & PROT_WRITE) ? PAGE_EXECUTE_READWRITE : PAGE_EXECUTE_READ;
@@ -879,11 +887,26 @@ void *mmap(void *addr, size_t len, int prot, int flags, int fd, int64_t off) {
     if (!(flags & MAP_PRIVATE)) { errno = ENOSYS; return MAP_FAILED; }
     VirtualFree(addr, len, MEM_DECOMMIT);
     if (!VirtualAlloc(addr, len, MEM_COMMIT, PAGE_READWRITE)) { fail_last(); return MAP_FAILED; }
-    for (size_t got = 0; got < len;) {
-      ssize_t r = vs_pread(fd, (char *) addr + got, len - got > (1u << 30) ? (1u << 30) : len - got, off + (int64_t) got);
-      if (r < 0) return MAP_FAILED;
-      if (r == 0) break;   /* past the end of the file: zeros, as mmap gives */
-      got += (size_t) r;
+    /* only the file's allocated ranges are read: a sparse file's holes (vs_set_sparse: the mesh's snapshot skips its
+     * zero pages) are the fresh commit's zeros already. A file that is not sparse is one range, the whole file. */
+    FILE_ALLOCATED_RANGE_BUFFER q = {.FileOffset.QuadPart = off, .Length.QuadPart = (LONGLONG) len}, rg[64];
+    DWORD nb = 0;
+    HANDLE fh = (HANDLE) _get_osfhandle(fd);
+    int nr = -1;
+    if (fh != INVALID_HANDLE_VALUE && DeviceIoControl(fh, FSCTL_QUERY_ALLOCATED_RANGES, &q, sizeof q, rg, sizeof rg, &nb, 0))
+      nr = (int) (nb / sizeof rg[0]);
+    if (nr < 0) { nr = 1; rg[0] = q; }   /* not answered (or more than 64 ranges): the whole length */
+    for (int i = 0; i < nr; i++) {
+      int64_t a = rg[i].FileOffset.QuadPart, e = a + rg[i].Length.QuadPart;
+      if (a < off) a = off;
+      if (e > off + (int64_t) len) e = off + (int64_t) len;
+      for (int64_t at = a; at < e;) {
+        int64_t want = e - at > (1 << 30) ? (1 << 30) : e - at;
+        ssize_t r = vs_pread(fd, (char *) addr + (at - off), (size_t) want, at);
+        if (r < 0) return MAP_FAILED;
+        if (r == 0) break;   /* past the end of the file: zeros, as mmap gives */
+        at += r;
+      }
     }
     if (prot != (PROT_READ | PROT_WRITE)) { DWORD old; VirtualProtect(addr, len, page_prot(prot), &old); }
     return addr;

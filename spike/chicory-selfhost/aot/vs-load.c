@@ -879,6 +879,7 @@ static void *wasi_fn(const vsmod_import *im) {
   return 0;
 }
 
+static void *vsmodule_fn(const vsmod_import *im);   /* vs-module.h: the vs.module imports (load, call, free) */
 static int bind_import(const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx) {
   const provider *p = provider_of(im->module);
   const vsmod_export *ex = p ? export_find(p->m, im->name) : 0;
@@ -893,6 +894,7 @@ static int bind_import(const module *m, vs_inst *I, const vsmod_import *im, uint
         return 1;
       }
       void *fn = wasi_fn(im);
+      if (!fn) fn = vsmodule_fn(im);
       if (!fn) return 0;
       I->fimp[kidx] = (vs_ref) {code, fn, I};
       return 1;
@@ -1000,6 +1002,7 @@ static vs_thread MAIN_THR;
 static thost MAIN_TH;
 
 #include "vs-term.h"
+#include "vs-module.h"
 
 static double now_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; }
 static double T0, T_DL, T_INIT, T_END;
