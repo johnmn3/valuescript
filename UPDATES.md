@@ -2233,3 +2233,11 @@ Moved: none since the 1:43 PM ET entry — integration claude/zealous-lamport-t9
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/release/r1-cli refs/heads/claude/release2-batch-a -> 8e9d03d8f9, 34db445980, 441f393f17
 Next: gen-fresh, records check records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice, on the integration tip.
 Blocked: none
+
+## eve-release — 2:31 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 readings on 34db445980 (check-build-gen-fresh, records, main_test -j1) · not done
+Moved: integration claude/zealous-lamport-t99phl 8e9d03d8f9 -> 60c388d827 (78a1d98df4 pins the aarch64 o2 clang+lld module, merged via release/r8-clang-wasm). release/r1-cli @ 34db445980, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd unchanged. toby/coordinator-updates @ 3805f60aa5 (14:21 ET posts) names nothing for this lane; no ER-RB2-A or ER-R1-N result.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/release/r1-cli refs/heads/claude/release2-batch-a -> 60c388d827, 34db445980, 441f393f17
+Next: gen-fresh, records check records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice, on the new integration tip.
+Blocked: none
