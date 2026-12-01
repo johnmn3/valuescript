@@ -20,7 +20,7 @@
  *   engine.sources   what they were built from (engine-sources.h), written last; vs.c checks it every launch
  *   modc/            the module compiler's classes (every .java in emit-c/spike/modc), compiled against the pinned Endive jar
  *                    (`vs-aot --jar` fetches and checks it once)
- * CC (default cc), JAVA, JAVAC (default java, javac on PATH). A step that fails prints its log and exits 1.
+ * VS_ENGINE_CC (the compiler as words; THE TOOLCHAIN SEAM, cc_prefix), else CC (default cc); JAVA, JAVAC (default java, javac on PATH). A step that fails prints its log and exits 1.
  */
 #define _GNU_SOURCE
 #include <dirent.h>
@@ -88,6 +88,19 @@ static void fail(const char *what, const char *log) {
   exit(1);
 }
 
+/* THE TOOLCHAIN SEAM: the C compiler, as words — $VS_ENGINE_CC (e.g. "<zig> cc -target x86_64-linux-gnu", later the
+ * wasm clang/lld of lane R8 behind its own runner), else $CC, else cc. One place, so swapping the engine's compiler is
+ * this variable and nothing else. Splits on spaces (no quoting: a compiler path with a space is not supported); at
+ * most `max` words. Returns the word count written to argv. */
+static int cc_prefix(char *argv[], int max) {
+  static char words[PATH_MAX * 2];
+  int n = 0;
+  snprintf(words, sizeof words, "%s", env_or("VS_ENGINE_CC", env_or("CC", "cc")));
+  for (char *t = strtok(words, " "); t && n < max; t = strtok(0, " ")) argv[n++] = t;
+  if (n == 0) argv[n++] = "cc";
+  return n;
+}
+
 /* cc <AOT>/<srcrel>.c into <OUT>/<name> */
 static void cc_as(const char *name, const char *srcrel, char *const extra[], int nextra) {
   char outp[PATH_MAX + 32], src[PATH_MAX + 64], log[PATH_MAX + 32], inc[PATH_MAX + 8], inco[PATH_MAX + 8];
@@ -98,7 +111,7 @@ static void cc_as(const char *name, const char *srcrel, char *const extra[], int
   snprintf(log, sizeof log, "%s/cc-%s.log", OUT, name);
   snprintf(inc, sizeof inc, "-I%s", AOT);
   snprintf(inco, sizeof inco, "-I%s", OUT);
-  argv[a++] = (char *) env_or("CC", "cc");
+  a = cc_prefix(argv, 8);
   argv[a++] = "-O2";
   argv[a++] = "-Wall";
   argv[a++] = inc;
