@@ -176,3 +176,43 @@ macos-latest (arm64, clang): vs-aot with the runner's cc, Track B's pins from Ma
 javac groups, `ejt.Build` for ModC and ModI, cc; the same byte-identical gate against that runner's JVM ModC/ModI;
 then java off PATH (and JAVA/JAVA_HOME* unset), a fresh VS_AOT_CACHE holding the two translators, and `vs-aot --build`
 + `vs-aot --ir` of the prog fixture, whose C and IR must equal the JVM's. Results: §7.
+
+## 7. Windows and macOS on Actions (2026-12-01, 12:27–2:40 AM ET)
+
+Run on bazel-grok/compiled-hosts-modi and then on this branch. "ok" means byte-identical to that runner's JVM ModC/ModI.
+
+| run | sha | macOS arm64 (Apple clang 21) | Windows x64 |
+| --- | --- | --- | --- |
+| [46583047827](https://github.com/johnmn3/valuescript/actions/runs/46583047827) | d8c3606484 | cc: `'uchar.h' file not found` | `ejt.Build` not found (the env file wrote `S=;`) |
+| [46583348696](https://github.com/johnmn3/valuescript/actions/runs/46583348696) | 52b4907138 | cc: fiber.c `timer_t`/`SIGRTMIN` (no POSIX timers) | same |
+| [46584046335](https://github.com/johnmn3/valuescript/actions/runs/46584046335) | e054c1926d | **gate 4/4 ok**: modc prog 10, modi prog (`6f42952d…`), modc front 1,336, modi front (`0d556289…`); modc 4,496,168 B `449aa9d2…`, modi 4,089,112 B `7a112c28…`; no-JDK step exit 127 | MSVC cl built both (modc 3,163,136 B `0e37afe9…`, modi 2,831,872 B `4a3e0c08…`); gate: modc.exe wrote no files |
+| [46596305144](https://github.com/johnmn3/valuescript/actions/runs/46596305144) | 7f33d2c44c (main 14ce15ef merged) | **gate ok again**; no-JDK step exit 127 | — |
+
+The fixes so far:
+- **macOS, no `<uchar.h>`.** `spike/no-java-modc/darwin/uchar.h` (UTF-8 `c16rtomb`/`mbrtoc16`) goes on the include path.
+- **macOS, no POSIX timers.** `darwin/fiber.c` (TeaVM's file, with the event-queue wait on a condition variable)
+  replaces the generated fiber.c on darwin.
+- **Windows compiler.** TeaVM's C takes its `TEAVM_WINDOWS` branches only under `_MSC_VER`; mingw gcc gets
+  `TEAVM_UNIX` (mmap, timer_create). So the translators are built with MSVC `cl -O2 -std:c11`. Module objects still
+  build with mingw gcc.
+
+The two failures still open:
+- **Windows: modc.exe wrote no files.** `CVirtualFile.createFile` threw "Could not create file" for `D:/…/module.c`.
+  TeaVM 0.14.1's Windows path model (`TDefaultPath.isAbsolute`: `X:\` only) reads `D:/…` as a relative path. The
+  JVM's WindowsPathParser takes both separators. Two fixes:
+  - at the producer, `teavm-patches/classlib/…/nio/file/impl/TDefaultFileSystem.java` takes `/` as a separator on
+    Windows;
+  - in `vs-aot.c` `native_path`, the native translators get backslashed paths on win32.
+- **macOS: the no-JDK step exited 127.** The step dropped every PATH entry that holds a `java`, and `/usr/bin` holds
+  Apple's java stub, so the basic tools went with it. That stub also defeats `jvm_reachable()`, because it is there
+  whether or not a JDK is installed. `vs-aot.c` `darwin_stub_without_jdk` now counts `/usr/bin/java` only when
+  JAVA_HOME is set or /Library/Java/JavaVirtualMachines holds a JDK. The workflow keeps `/usr/bin` and moves that
+  directory away.
+
+**Blocked: the workflow edit cannot be pushed from the restored box.** The push was refused with:
+
+    refusing to allow an OAuth App to create or update workflow `.github/workflows/no-java-newprog.yml` without `workflow` scope
+
+The gh token here has the scopes 'gist', 'read:org' and 'repo'. The edited workflow is committed beside this file as
+`no-java-newprog.yml.next`. It needs `gh auth refresh -h github.com -s workflow`, which John has to approve in a
+browser, then a copy over `.github/workflows/`.
