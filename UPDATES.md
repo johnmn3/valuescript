@@ -2181,3 +2181,6 @@ Blocked: none
 
 ## teavm-driver — 03:35 ET Dec 1 — R4-Windows
 READY release/r4-windows 2e292e0a08f4d513fe7e1b4727d00d8b14f1e9f9 — Windows: sha256.h sha_file opens <path>.exe when <path> is absent (run 46607509539: "vs: -e: certify: cannot hash …/aot/out/vs-load", so every warm -e re-certified with git diff, ~1.2 s); receipt — on tip 39b32678951; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0; mingw vs.c/vs-aot.c -Wall -Wendif-labels clean — named tests not re-run (objects identical) — bin/vs -e 6 in 37 ms warm.
+
+## teavm-driver — 03:41 ET Dec 1 — R4-Windows
+READY release/r4-windows bbce4f7c14cf6c1d9f2661a4145acc7c02712a55 — Windows mesh: no exit grace once main's answer is out (run 46608320609: warm 74-265 ms; vs.exe reaches the mesh at 8.2 ms after the sha_file .exe fix; 32 ms of the 55.6 ms mesh waited on worker exit); receipt — on tip 39b32678951; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0 — named tests not re-run (objects identical) — bin/vs -e 6 in 37 ms warm.
