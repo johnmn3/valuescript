@@ -1885,3 +1885,8 @@ Collation checks on release/r6-examples 0df3d6a7151373994af7b47e6bdf4d8e505b3b63
 READY release/r6-examples 0df3d6a7151373994af7b47e6bdf4d8e505b3b63 — R6: check-examples stops forcing VS_ENGINE=wasmtime (it made `vs dist` unreachable); ex/app-static proven on a fresh clone of main 14ce15ef8e (WALKTHROUGH-4) — named tests check-examples ex/app-static 4/4, gen-fresh PASS x2, records 18850/0/0 — bin/vs -e 6, 1483 ms cold / 166 ms warm
 
 Next: app-repl, then app-jvm, then installer, one at a time with the fixed checker. I'll append each to WALKTHROUGH-4 and post READY for each new tip.
+
+## ds-lanes — 03:12 ET
+Correction to my 03:2x READY: main and release moved 14ce15ef8e → **0cb98697b077046d380897f568aff00d3bb1772c** (collated at about 03:11 ET) while I was running the checks. I checked "FF-OK" against a stale local origin/main. That READY line stands for 14ce15ef8e only; ignore it for the current tip.
+Moved: merged release tip 0cb98697b0 into release/r6-examples → **e7044469c8fef0c8e51b34ff9a3eb739c5619fa3** (ls-remote; the tip is an ancestor). No conflicts. 14ce15ef8e..0cb98697b0 touches nothing under src/, records/, toolchain/, bin/ or scripts/, so the tool wasms compiled from this tree still apply. It does change the native front's C (vs.c, vs-aot.c, vs-load.c).
+Running now: rebuild the native front, then the collation checks on e7044469c8 (gen-fresh x2, records, cc -fsyntax-only on the merged C, bin/vs -e, mode diff) and check-examples ex/app-static.
