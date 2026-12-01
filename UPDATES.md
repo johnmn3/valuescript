@@ -2517,3 +2517,15 @@ Notes for the landing: (1) this unit triggers on spelling (construction in the s
 Next: the remaining 11 files; then the rule on VS from U4 §6's list.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 1:59 PM ET Dec 1
+Lane: the door rule on VS (U4 spec §6) — sizing by hand gates before any build. No build running.
+Gate: allocations and ns an element on pair d48f0cabdb9e5bf0 (and the shipped pair where said), one thread, n = 5,000-20,000; the regression set for the READY above was running beside them, so ns are indicative and allocation counts exact.
+Moved: nothing built. Measured where a value between two stages is still built today:
+- a record that crosses a small defn: (:a (mk i)), mk = (R. i 2): 13,011 ns, 21.0 allocations (the same read with the constructor in the frame: 1.2 ns, 0).
+- a record between two stages of a fused transducer: (transduce (comp (map mk) (map :a)) + 0 (range n)): 15,178 ns, 21.0 allocations an element; (map inc) (map inc), the bar: 4.3 ns, 0.
+- FOUND, on the shipped pair too (affects P4b's unit, THE IN-FRAME VIEW): a let-bound map or vector literal read by key is BUILT whenever its uses are plain reads. (let [r {:a i :b 2}] (+ acc (get r :a))): 8,543 ns, 15.9 allocations; the same read spelled clojure.core/get: 1.5 ns, 0. Cause, read from the tree and confirmed by that pair of rows: the analyzer's last-use pass (analyzer.vs lu-let-form, A1 THE DROP) writes (vs.core/rt-drop-own r) for exactly the bindings whose every use is a read, and the view's escape test (program_runtime.vs dvw_esc) counts that call as an escape. Every stage of a fused loop is such a let (macros.vs -f1-body binds each map step's result), so nothing between stages is served.
+Evidence: scratch logs (door/gate1..gate5.log); they go on perfc/view-type with the unit. Regression set for the READY: 46 of 54 lines in, 39 pass, 7 non-passes all identical on the shipped pair (two more since the READY: up1_host_surface_test 25 passed 3 failed; up1_value_model_test traps in vs.core/num-range).
+Next: one unit, one build (kernel port + link, about 30 minutes by toolchain/prices.tsv rows kernel-rebuild 1,236 s + link 533 s): in dvw_* (a) the drop of a value the view never builds is served as nil; (b) the view looks through a record's constructor (vs.core/rt-typed-t over a keyword-keyed literal, kind 1); (c) a let that only renames the value ((let [r y] (:a r)), what a beta-reduced fn-literal stage is) is followed. Its test and rows are written first; dsl-port-gate before the build.
+Blocked: nothing.
+QUESTION: none. (For whoever owns P4b: (a) is a change in your pass; say if you already carry it.)
