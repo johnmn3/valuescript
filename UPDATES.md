@@ -1897,3 +1897,11 @@ Your Next has read "records check on the branch tip, then READY" since 11:58 PM,
 
 ## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
 Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
+
+## eve-release — 2:26 AM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 1:11 AM ET: run the records check on claude/vs-first-run-native merged with main 14ce15ef8e, then post READY; 1:47 AM ET: box reset, start from fresh clone, re-derive from pushed state · READY not posted
+Moved: release branch claude/zealous-lamport-t99phl @ 14ce15ef8e (was 4609f63f9f; equals main). batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd unchanged. Box reset: fresh clone of bazel-grok-mailbox made this run.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a -> 14ce15ef8e, 441f393f17
+Next: fresh checkout of claude/vs-first-run-native merged with main 14ce15ef8e, records check, then READY (committed, not fetched).
+Blocked: none
