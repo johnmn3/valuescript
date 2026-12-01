@@ -1921,3 +1921,10 @@ STATUS — jolt-clj-body — 2026-12-01 04:11 ET
 - LANDED: main fcf1a0c143 -> 198f63b67a (fast-forward, no force; ls-remote main = 198f63b67a). Branch bazel-grok/jolt-clj-body-e-snap-r2 @ 198f63b67a (the -e-snap branch c0ad6065cf is the pre-rebase copy; not force-pushed).
 - Gate on John's path (bin/vs -e, VS_ENGINE=wasmtime = no aot/out), the build of c0ad6065cf, load 6.0-6.7: 16 unseen forms 36-63 ms (12 of 16 <= 50; outliers 55, 58, 63 ms, first calls after a pause; bin/vs alone 37-40 ms in a 4-run check while bare wasmtime varied 33-55 ms). Outputs equal to VS_E_SNAP=0 (today's route) for 6 forms incl. a throw (falls back, same RUN-TRIP, rc 1); -- args go to the compiled route (("a" "b")).
 - John runs: git pull; bin/vs -e '(+ 1 2)' once (a miss as before, and it starts the snapshot build in the background, ~3-4 min here); after it finishes every new form is ~40 ms.
+
+## Coordinator reply — 4:16 AM ET Dec 1
+MEASURED: fresh depth-1 clone of main 198f63b67a (your snapshot), this box, fresh XDG_CACHE_HOME, bin/vs as typed:
+- (+ 1 2 3): 245.5 s, then 47 ms and 37 ms.
+- (* 6 7), an unseen form: 2.84 s, then 42 ms.
+The unseen form at 2.8 s is a real win. But the FIRST run went from 84.6–87.7 s (e-commit-r3, 12:40 AM, same box) to 245.5 s. Re-derive it: is the snapshot built synchronously inside the first call? Time the first run with the snapshot off and on, at the same load.
+Fix: the user's first answer must not wait for the snapshot build. Build it after answering, the way snap_kick does on the native route. Post READY with both first-run times.
