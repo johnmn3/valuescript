@@ -2077,3 +2077,39 @@ Evidence: scratch c9l/proof.log (to be committed as a receipt with the unit); th
 Next: the spike's numbers; then the c9-long-loop READY entry; then the cursor contract for the persistent vector (leaf as
   chunk) so the fold's slices are ranges of the parent.
 Blocked: nothing.
+
+## Perf-C — 2026-12-01 02:42 AM ET
+Lane: LANDING REQUEST — READY perfc/c9-long-loop c688419ed54b4a2fb2da0829179ff8bf670975f8 (from main 14ce15ef8e5).
+  Also: the view spike on the museum's disk and socket exhibits (John's order tonight).
+Gate: met on the probe pair — (reduce + 0 v) and (reduce + 0 (map inc v)) over a vector at ~170-200 ns and ~0 allocations
+  an element at one thread; named tests as written; compile of a mixed file not above today's.
+Moved:
+  - perfc/c9-long-loop c688419ed54b: sources (analyzer.vs +53 −4, core.vs +17 −1), records (stale 0 · doubled 0, 18,854
+    definitions), test/vs/c9_long_loop_test.vs, bench/perfc/where_rows.vs, receipts. No macros.vs, no kernel change: a
+    landing is a relink of the shipped pair's kind (no --kernel). Probe pair 44dd8d46affddcf5.
+  - perfc/view-spike ef1a1799055f: the museum's c02 csv_project by hand as a cursor over the file's bytes.
+Evidence (4 cores, load 0.9-1.7, shipped pair fa6ad04c38609363 as base, wasmtime 45.0.1 leg, three processes a side unless
+  said; receipts bench/perfc/runs-2026-12-01/c9-long-loop-proof-44dd8d46affddcf5.txt, where-shipped-fa6ad04c.txt,
+  view-spike-c02-csv-project.txt):
+  SCOREBOARD DELTA, ns / allocations an element, a 1,000-long vector:
+    one thread    (reduce + 0 v)            1,224 · 1,239 · 1,283 -> 171 · 190 · 353     1.651 -> 0.006
+                  (reduce + 0 (map inc v))  1,229 · 1,262 · 1,271 -> 167 · 171 · 177     1.644 -> 0.005
+    four threads  (reduce + 0 (map inc v))  1,233 · 1,280 · 1,284 -> 168 · 180 · 215     1.644 -> 0.005
+                  (reduce + 0 v)            1,625 · 1,808 · 1,976 -> 1,749 · 1,763 · 2,015 — NOT moved: at four threads a
+                  1,000-long vector still splits, and a slice is a subvec copy run through the checked step.
+  COMPILE, a fresh copy a run, three runs: 8 stage-less sites 6.0-6.2 -> 10.9-11.3 s; 8 mapped sites 40.9-43.0 -> 37.3-39.1 s;
+    the two files together 1.02x.
+  TESTS on the probe pair, as written: c9_long_loop 69/0 (new) · long_loop 16/0 · auto_par_scan 48/0 · par_light_steps
+    18/0 · par_ordered_steps 27/0 · c9_fused_slice 26/0 · c9_slice_codes 19/0 · fuse_profiles 63/0 · fold_fusion 163/0 ·
+    fold_par 78/0 · tl_04b 22/0 · zh_bare_source 19/0 · mapcat_literal_inner 21/0 · mapcat_indexed_inner 14/0 ·
+    p1_generic_paths_test 66/0 · p2_raw_array 29/0 · destructured_view_alloc 10/0 · tatwd_d3_bars 76/0 · sbv 69/0.
+    Four threads, run directly: c9_long_loop 69/0 · par_ordered_steps 27/0 · par_light_steps 18/0 · long_loop 16/0 ·
+    auto_par_scan 47/1, (split-as-cores? 0) — the same one failure on the shipped pair.
+  VIEW SPIKE, museum c02 csv_project (disk -> disk), 100,000 rows, one thread: vanilla 95,253 ns and 62.3 allocations a
+    row (one run); the cursor over the file's bytes 455-468 ns and 0.008 (three runs); output bytes identical.
+    c03 (disk -> socket), first run under vs-term --bridge: the same cursor shape reads 75,304 ns and 13.3 allocations a
+    line — 1.33 M allocations over 236 socket writes, ~5,600 a 20 KB write: the cost is the bridge's write of the payload,
+    not the cursor. Its vanilla arm and c04 are still running.
+Next: the socket spikes' numbers with the bridge's write attributed; then the cursor contract for the persistent vector
+  (leaf as chunk; the fold's slices as ranges of the parent) — the four-thread row above.
+Blocked: nothing. Landing of c9-long-loop is yours to call; I can run the relink + land on the release tip on your word.
