@@ -14857,12 +14857,18 @@
     (try
       (prog-h-transduce xf f (rt-seqat ic 1 0) (rt-seqat ic 1 1))
       (finally (set-defer-seal! prev)))))
+(declare prog-h-xfc-try)
 (defn prog-h-transduce [xf f init c]
   (if (rt-xf? xf)
     ;; the completion is the run's reducing fn's: f's, or the leftmost fn stage's step (prog-h-xf-run)
-    (let [r (prog-h-xf-run xf f)]
-      (rt-call1 (rt-seqat r 3 (- (rt-hof-len r) 1))
-                (prog-h-hof-xfdone r (prog--reduce--3 (fn [acc x] (prog-h-hof-xfstep r 0 acc x)) init c))))
+    (let [r (prog-h-xf-run xf f)
+          ;; THE CHUNK-LEVEL STEP (prog-h-xfc-try): a run of core's numeric ops into + over a kernel vector of longs is one
+          ;; loop; its answer needs no completion (+'s is the identity, and none of its stages holds anything back)
+          cs (prog-h-xfc-try r init c)]
+      (if (rt-ident? cs :vs.fold/rerun)
+        (rt-call1 (rt-seqat r 3 (- (rt-hof-len r) 1))
+                  (prog-h-hof-xfdone r (prog--reduce--3 (fn [acc x] (prog-h-hof-xfstep r 0 acc x)) init c)))
+        cs))
     (let [rf (rt-call1 xf f)]
       (rt-call1 rf (prog--reduce--3 rf init c)))))
 (defn prog--transduce--3 [xf f c] (prog--transduce--4 xf f (rt-call0 f) c))
@@ -19200,6 +19206,138 @@
                   acc))]
         (if (num-equals s hi62) :vs.fold/rerun s))
       :vs.fold/rerun)))
+;; ── THE CHUNK-LEVEL STEP, its first kernel (perf-C 2026-12-01; the cursor contract's second driver) ──────────────────────
+;; A transducer that arrives as a VALUE cannot be fused at its site, so its run is stepped here. Today every element walks the
+;; run's stages by a call a stage (prog-h-hof-xfstep) with the accumulator boxed through each. MEASURED before (shipped pair
+;; fa6ad04c, one thread, a 1,000-long vector, bench/perfc/runs-2026-12-01/xf-held-shipped-fa6ad04c.txt): transduce (map inc) +
+;; 2,208-2,841 ns and 1.65 allocations an element, four maps 3,204-4,809, the same with the program's own fns in the stages.
+;; The run's record is read ONCE instead (prog-h-xfc-ops: each stage's kind and its fn's own name, the reducing fn's): when
+;; every stage is one of core's numeric ops below and the reducing fn is +, the whole run is ONE loop over the vector's
+;; leaves (the cursor an index, a leaf asked of prog-h-vd-run once) whose element, stage index and accumulator are longs in
+;; its locals — no call and no box an element. MEASURED, the same loop as a program over the shipped pair
+;; (bench/perfc/runs-2026-12-01/xf-chunk-hand-gate.txt): 77-80 ns an element for (map inc), 112-114 for four maps, 69-88 for
+;; filter / map / take; eight pipelines' answers the same as transduce's.
+;; The ops, four bits a stage: 1 inc · 2 dec · keep the element when 3 odd · 4 even · 5 pos · 6 neg · 7 zero · 11 not pos ·
+;; 12 not neg · 13 not zero · 15 take (one a run, its count in the loop). Every one is pure, so ANYTHING the loop does not
+;; serve answers :vs.fold/rerun before or after any element and the run starts again on the path it took before: a source
+;; that is no kernel vector, a leaf with an element that is no INT32 box, a seed that is no small Long, a partial past
+;; ±2^62, a stage that is none of these (the program's own fn, a keyword, a stateful stage), a second take, more than twelve
+;; stages, a reducing fn that is not +. The record's own stage state is never written, so that run finds it fresh.
+(defn prog-h-xfc-op [kind a]
+  (if (= kind 4)
+    15
+    (if (if (< kind 1) true (< 3 kind))
+      0
+      (let [nm0 (rt-clo-name a)
+            nm (if (if (rt-raw? nm0) false (rt-str? nm0)) nm0 "")]
+        (if (= kind 1)
+          (if (= nm "vs.core/num-inc") 1 (if (= nm "vs.core/num-dec") 2 0))
+          (if (= kind 2)
+            (if (= nm "vs.core/num-odd?") 3 (if (= nm "vs.core/num-even?") 4 (if (= nm "vs.core/num-pos?") 5 (if (= nm "vs.core/num-neg?") 6 (if (= nm "vs.core/num-zero?") 7 0)))))
+            (if (= nm "vs.core/num-odd?") 4 (if (= nm "vs.core/num-even?") 3 (if (= nm "vs.core/num-pos?") 11 (if (= nm "vs.core/num-neg?") 12 (if (= nm "vs.core/num-zero?") 13 0)))))))))))
+;; the run r's ops, a stage in each four bits from the low end; -1 when a stage or the reducing fn is not served
+(defn prog-h-xfc-ops [r]
+  (let [m (- (rt-hof-len r) 1)
+        ns (prog--quot--2 m 5)
+        rf (rt-seqat r 3 m)
+        rn (rt-clo-name rf)]
+    (if (if (if (rt-raw? rn) false (rt-str? rn)) (= rn "vs.core/num-add") false)
+      (if (< ns 13)
+        (loop [k 0 ops 0 takes 0]
+          (if (num-lt k (num-long ns))
+            (let [op (num-long (prog-h-xfc-op (rt-seqat r 3 (num-mul 5 k)) (rt-seqat r 3 (num-add (num-mul 5 k) 1))))]
+              (if (num-equals op 0)
+                -1
+                (if (num-equals op 15)
+                  (if (num-equals takes 0) (recur (num-add k 1) (num-bor ops (num-shl op (num-mul 4 k))) 1) -1)
+                  (recur (num-add k 1) (num-bor ops (num-shl op (num-mul 4 k))) takes))))
+            ops))
+        -1)
+      -1)))
+;; the run's take count: its one take's n (a negative n is 0), -1 when it has none, -2 when n is no Long (Clojure's take
+;; counts a Double down by ones: (take 2.5) passes three — not served here)
+(defn prog-h-xfc-take [r]
+  (let [ns (prog--quot--2 (- (rt-hof-len r) 1) 5)]
+    (loop [k 0]
+      (if (< k ns)
+        (if (= (rt-seqat r 3 (* 5 k)) 4)
+          (let [n (rt-seqat r 3 (+ (* 5 k) 1))]
+            (if (if (rt-num? n) (= (rt-nkind n) 0) false) (if (< n 0) 0 n) -2))
+          (recur (+ k 1)))
+        -1))))
+;; init plus what the run of ops makes of v's elements, or :vs.fold/rerun (above). ONE loop, every variable a long: i the
+;; element's index, k the stage it stands at (-1 the next element is to be read, -2 this one ended), x its value, acc the
+;; sum, lf / le the leaf in hand and its end, sv the served run's end, tk the take's count left (-1 none).
+;; ITS ARITHMETIC IS THE TOWER'S ROWS BY NAME, as prog-h-vd-run's.
+(defn prog-h-xfc-sum [v init ops0 ns0 tk0]
+  (let [a (num-long (rt-addr v))]
+    (if (if (num-gt a 65535)
+          (if (num-equals (mmap/i32 a) 1431655765)
+            (if (num-equals (mmap/i32 (num-add a 4)) 1431655765)
+              (if (num-equals (mmap/u8 (num-add a 256)) 18) (prog-h-c9-small? init 62) false)
+              false)
+            false)
+          false)
+      (let [r a
+            ops (num-long ops0)
+            ns (num-long ns0)
+            n (mmap/i32 (num-add r 257))
+            t0 (num-sub n (mmap/i32 (num-add r 265)))
+            sh (mmap/i32 (num-add r 261))
+            hi62 (num-shl 1 62)
+            lo62 (num-sub 0 hi62)
+            s (loop [i 0 k -1 x 0 acc (num-long init) lf 0 le 0 sv 0 tk (num-long tk0)]
+                (if (num-equals k -1)
+                  (if (num-lt i n)
+                    (if (num-lt i le)
+                      (recur i 0 (mmap/i32 (num-add (mmap/i32 (num-add lf (num-add 281 (num-mul 64 (num-band i 31))))) 16)) acc lf le sv tk)
+                      (let [sv2 (if (num-lt i sv) sv (num-add (num-band i -32) (num-mul 32 (num-long (prog-h-vd-run v (num-shr i 5))))))]
+                        (if (num-lt i sv2)
+                          (if (num-ge i t0)
+                            (recur i -1 0 acc (mmap/i32 (num-add r 289)) n sv2 tk)
+                            (let [nd0 (mmap/i32 (num-add r 353))
+                                  nd1 (if (num-ge sh 30) (mmap/i32 (num-add nd0 (num-add 281 (num-mul 64 (num-band (num-shr i 30) 31))))) nd0)
+                                  nd2 (if (num-ge sh 25) (mmap/i32 (num-add nd1 (num-add 281 (num-mul 64 (num-band (num-shr i 25) 31))))) nd1)
+                                  nd3 (if (num-ge sh 20) (mmap/i32 (num-add nd2 (num-add 281 (num-mul 64 (num-band (num-shr i 20) 31))))) nd2)
+                                  nd4 (if (num-ge sh 15) (mmap/i32 (num-add nd3 (num-add 281 (num-mul 64 (num-band (num-shr i 15) 31))))) nd3)
+                                  nd5 (if (num-ge sh 10) (mmap/i32 (num-add nd4 (num-add 281 (num-mul 64 (num-band (num-shr i 10) 31))))) nd4)
+                                  nd6 (if (num-ge sh 5) (mmap/i32 (num-add nd5 (num-add 281 (num-mul 64 (num-band (num-shr i 5) 31))))) nd5)]
+                              (recur i -1 0 acc nd6 (num-add (num-band i -32) 32) sv2 tk)))
+                          hi62)))
+                    acc)
+                  (if (num-equals k -2)
+                    (if (num-equals tk 0) acc (recur (num-add i 1) -1 0 acc lf le sv tk))
+                    (if (num-equals k ns)
+                      (let [a2 (num-add acc x)]
+                        (if (num-lt a2 hi62) (if (num-lt lo62 a2) (recur i -2 0 a2 lf le sv tk) hi62) hi62))
+                      (let [op (num-band (num-shr ops (num-mul 4 k)) 15)]
+                        (if (num-equals op 1) (recur i (num-add k 1) (num-add x 1) acc lf le sv tk)
+                          (if (num-equals op 2) (recur i (num-add k 1) (num-sub x 1) acc lf le sv tk)
+                            (if (num-equals op 3) (if (num-equals 1 (num-band x 1)) (recur i (num-add k 1) x acc lf le sv tk) (recur i -2 0 acc lf le sv tk))
+                              (if (num-equals op 4) (if (num-equals 0 (num-band x 1)) (recur i (num-add k 1) x acc lf le sv tk) (recur i -2 0 acc lf le sv tk))
+                                (if (num-equals op 5) (if (num-gt x 0) (recur i (num-add k 1) x acc lf le sv tk) (recur i -2 0 acc lf le sv tk))
+                                  (if (num-equals op 6) (if (num-lt x 0) (recur i (num-add k 1) x acc lf le sv tk) (recur i -2 0 acc lf le sv tk))
+                                    (if (num-equals op 7) (if (num-equals x 0) (recur i (num-add k 1) x acc lf le sv tk) (recur i -2 0 acc lf le sv tk))
+                                      (if (num-equals op 11) (if (num-gt x 0) (recur i -2 0 acc lf le sv tk) (recur i (num-add k 1) x acc lf le sv tk))
+                                        (if (num-equals op 12) (if (num-lt x 0) (recur i -2 0 acc lf le sv tk) (recur i (num-add k 1) x acc lf le sv tk))
+                                          (if (num-equals op 13) (if (num-equals x 0) (recur i -2 0 acc lf le sv tk) (recur i (num-add k 1) x acc lf le sv tk))
+                                            ;; 15, the take: the element passes while the count lasts, and the run ends when it is spent
+                                            (if (num-gt tk 0) (recur i (num-add k 1) x acc lf le sv (num-sub tk 1)) acc))))))))))))))))]
+        (if (num-equals s hi62) :vs.fold/rerun s))
+      :vs.fold/rerun)))
+;; the run r over c from init by the chunk-level step, or :vs.fold/rerun
+(defn prog-h-xfc-try [r init c]
+  (if (rt-vec? c)
+    (let [ops (prog-h-xfc-ops r)]
+      (if (< ops 0)
+        :vs.fold/rerun
+        (let [tk (prog-h-xfc-take r)]
+          (if (= tk -2)
+            :vs.fold/rerun
+            (if (= tk 0)
+              (if (prog-h-c9-small? init 62) init :vs.fold/rerun)
+              (prog-h-xfc-sum c init ops (prog--quot--2 (- (rt-hof-len r) 1) 5) tk))))))
+    :vs.fold/rerun))
 ;; THE STAGE-LESS + SITE OVER A VECTOR (perf-C 2026-12-01; analyzer.vs f6-c9-emit asks this first): the sum, or
 ;; :vs.fold/rerun for anything prog-h-vd-sum-range does not serve — then the site runs as it did. On one processor, or
 ;; under two slices of prog-h-vsum-floor elements, it is the range kernel over the whole vector on the calling thread. More
