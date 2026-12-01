@@ -81,12 +81,15 @@ because it compiles the whole toolchain's native objects once.
 
 ## The front cache
 
-The launcher keeps the front at `<cache>/front/<16 hex>/`, keyed by the sha256 of the committed `front.sources`
-digests (`vs-front-key-v1`). Two trees with the same front sources share one front, and a tree with other sources
-gets its own (0c6f836485, on R2's per-tree fix 16880c22c3). `front.sources` is written relative to the tree. The
-test is `spike/chicory-selfhost/aot/test/front-key.c`:
+The launcher keeps each tree's front at `<cache>/front/<the tree's realpath, each / as %>/` (THE FRONT IS THE TREE'S,
+vs.c). A tree with no front adopts a sibling tree's when every front source, taken under this tree, is byte-identical
+(sibling_adopt), else the committed seed when its `front.sources` still holds, else it rebuilds; a tree with other
+sources never runs another tree's front. Batch C's content-digest `front_key()` (`vs-front-key-v1`) was left unused by
+the batch C merge and is removed (coordinator 7:04 PM ET follow-up, 2026-11-30); sibling adoption, which never fired
+before (an adopted front's manifest was absolute, a rebuilt one's relative, and each failed one check), now does.
+`front.sources` is written relative to the tree. The test is `spike/chicory-selfhost/aot/test/front-key.c`:
 `cc -Wno-format-truncation -o out/front-key-test test/front-key.c && out/front-key-test` in `spike/chicory-selfhost/aot`
-(5/5 pass).
+(5/5 pass; 4/5 before, on 20bed3a361).
 
 ## Memory: a build the kernel kills
 
