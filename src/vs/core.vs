@@ -19070,6 +19070,167 @@
 ;; arithmetic, in the rung) instead of the stage closures prog-h-c9-slice composes per element. Its deopt is the same
 ;; prog-h-fold-deopt! throw, so the site's protocol (a deopt anywhere reruns the written form) is unchanged. A file slice
 ;; keeps prog-h-c9-slice (its fold is the file reader's)
+;; THE SERVED LEAVES OF A VECTOR (perf-C 2026-11-30; read by prog-h-vd-sum-range, below). A loop over a kernel vector
+;; asks, at a leaf's edge, how many leaves from that one are SERVED; inside a served run it reads each element
+;; from its bytes (the slot's INNER_OFFSET @+16, the INT32 box's payload @+16) with no check of its own. This is the
+;; whole check, compiled once: the walk from the root to each leaf (vec.vs: count @257, shift
+;; @261, tail_len @265, tail slot @273, trie slot @337; a node's 32 slots @265, 64 B each; a slot's page-CID @0..15 and
+;; INNER_OFFSET @16 — no layout change), every slot read checked by eve_slot_resolve's LOCAL case (kernel eve.vs): page-CID
+;; nonzero, INNER_OFFSET past the header (65536) and under the memory bound, no foreign run (alloc.vs REGION_FL_OFF 176
+;; holds 0 or 1), the region base (REGION_SIZE 1 MB) carrying 'PAGE' and the slot's page-CID @+4 — and then every ELEMENT
+;; slot of the leaf the same way, its block an INT32 box (type word -791621423). A leaf is immutable and the caller holds
+;; the vector, so what is true of a leaf's slots here is true while the loop reads them. ONE loop, every variable a long
+;; (q the slot being checked, s the shift still to descend, lfb the leaf once the walk reached it, k the element being
+;; checked, i the leaf's first index, c the leaves served so far), and an answer under 65,536 (a permanent box).
+;; ITS ARITHMETIC IS THE TOWER'S ROWS BY NAME (num-add, num-lt, num-equals, …), as prog-h-line-skip's: in this file a bare
+;; + < = is the intrinsic, and one in the body takes the frame off raw i64. MEASURED (pair 536d08f9e6456ee5, the first
+;; build of this fn, written with bare operators): every site that reached it trapped — `unreachable` under
+;; program/leg:r.cy called from vs.core/prog-h-vd-run, the loop's carry scope keeping a raw number as a block.
+;; MEASURED while it was written by hand (bench/perfc/p2c_leaf_hand.vs, kernel pair fa6ad04c38609363): the walk's loop
+;; bound in an init under an `if`, then a second loop — ~96 allocations a call, the leaf's base left the rung; one leaf a
+;; call — an allocation a leaf (rt-addr's boxed answer), 1,252 for a 40,000-long vector; this shape — 4 and 5 a whole call.
+(defn prog-h-vd-run
+  "v a kernel T_VEC root (the caller tested its root CID and tag), j a leaf ordinal (index >> 5) below
+  (count + 31) >> 5 (the tail is the last leaf): how many consecutive leaves from j are served — every slot on the
+  walk to the leaf and every element slot of it local, every element an INT32 box — up to 1,024 a call."
+  [v j]
+  (let [r (num-long (rt-addr v))
+        n (mmap/i32 (num-add r 257))
+        tl (mmap/i32 (num-add r 265))
+        t0 (num-sub n tl)
+        sh (mmap/i32 (num-add r 261))
+        mb (num-mul 65536 (num-long (rt-memory-pages)))
+        i0 (num-shl (num-long j) 5)]
+    (loop [q (if (num-ge i0 t0) (num-add r 273) (num-add r 337))
+           s (if (num-ge i0 t0) 0 sh)
+           lfb 0
+           k 0
+           i i0
+           c 0]
+      (let [e (mmap/i32 (num-add q 16))
+            b (num-add 65536 (num-band (num-sub e 65536) -1048576))
+            ;; an all-zero page-CID names no local block
+            z (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 1 0) 0)]
+        (if (num-ge e 65536)
+          (if (num-le e (num-sub mb 32))
+            (if (num-le (mmap/load-i32 176) 1)
+              (if (num-equals (mmap/i32 b) 1346455365)
+                (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
+                  (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
+                    (if (num-equals z 0)
+                      (if (num-equals lfb 0)
+                        ;; walking: e is a node — one more level, or it is the leaf and its first element is next
+                        (if (num-ge s 5)
+                          (recur (num-add e (num-add 265 (num-mul 64 (num-band (num-shr i s) 31)))) (num-sub s 5) 0 0 i c)
+                          (recur (num-add e 265) 0 e 0 i c))
+                        ;; checking: e is element k's block
+                        (if (num-equals (mmap/i32 e) -791621423)
+                          (if (num-lt (num-add k 1) (if (num-ge i t0) tl 32))
+                            (recur (num-add q 64) 0 lfb (num-add k 1) i c)
+                            ;; the leaf is served: the next one, or the answer
+                            (if (num-lt (num-add i 32) n)
+                              (if (num-lt (num-add c 1) 1024)
+                                (recur (if (num-ge (num-add i 32) t0) (num-add r 273) (num-add r 337))
+                                       (if (num-ge (num-add i 32) t0) 0 sh)
+                                       0 0 (num-add i 32) (num-add c 1))
+                                (num-add c 1))
+                              (num-add c 1)))
+                          c))
+                      c)
+                    c)
+                  c)
+                c)
+              c)
+            c)
+          c)))))
+;; THE SUM OF A RANGE OF A VECTOR OF LONGS, in core (perf-C 2026-12-01; the cursor contract's first kernel: TATWD §5.2
+;; "every source reduces itself, and offers a cursor"). The source is the vector where it lies; the cursor is an index; a
+;; chunk is a leaf, asked of prog-h-vd-run once (its slots local, its elements INT32 boxes) and then read two loads an
+;; element with no check; nothing is built. It answers init plus the elements [lo, hi) of v, or :vs.fold/rerun for ANYTHING
+;; it does not serve — a value that is no kernel T_VEC root, a seed that is no small Long (prog-h-c9-small?), a leaf core
+;; refuses (an element that is no INT32 box), a partial at or past ±2^62 (C9's bound: an INT32 element cannot carry an i64
+;; add past it) — and the caller then runs what it ran before this existed. A range is what a slice of the fold is: the
+;; parent and two indices, no copy (prog-h-c9-vsum).
+;; MEASURED before (shipped pair fa6ad04c, a 1,000-long vector): (reduce + 0 v) 1,224-1,283 ns and 1.65 allocations an
+;; element at one thread; with C9's rerun through F1's long loop (perfc/c9-long-loop) 171-353 / 0.006; the hand shape of
+;; this loop 23.1-28.5 (bench/perfc/runs-2026-11-30/p2-door-hand3-checked-shipped.txt). At four threads 1,625-1,976: a
+;; slice was a subvec — a re-packed copy — run through the checked step.
+(defn prog-h-vd-sum-range
+  "init plus the elements [lo, hi) of v when v is a kernel vector whose leaves over the range are served, init a small
+  Long and every partial stays inside ±2^62; else :vs.fold/rerun."
+  [v lo hi init]
+  (let [a (num-long (rt-addr v))]
+    (if (if (num-gt a 65535)
+          (if (num-equals (mmap/i32 a) 1431655765)
+            (if (num-equals (mmap/i32 (num-add a 4)) 1431655765)
+              (if (num-equals (mmap/u8 (num-add a 256)) 18) (prog-h-c9-small? init 62) false)
+              false)
+            false)
+          false)
+      (let [r a
+            n (mmap/i32 (num-add r 257))
+            t0 (num-sub n (mmap/i32 (num-add r 265)))
+            sh (mmap/i32 (num-add r 261))
+            e (num-min n (num-long hi))
+            hi62 (num-shl 1 62)
+            lo62 (num-sub 0 hi62)
+            ;; the sum, or hi62 (no sum this loop keeps reaches it) when the range is not served to its end
+            s (loop [i (num-long lo) acc (num-long init) lf 0 le 0 sv 0]
+                (if (num-lt i e)
+                  (if (num-lt i le)
+                    (let [x (mmap/i32 (num-add (mmap/i32 (num-add lf (num-add 281 (num-mul 64 (num-band i 31))))) 16))
+                          a2 (num-add acc x)]
+                      (if (num-lt a2 hi62)
+                        (if (num-lt lo62 a2) (recur (num-add i 1) a2 lf le sv) hi62)
+                        hi62))
+                    ;; a leaf's edge: the served run's end, then the leaf's base by the walk with no checks
+                    (let [sv2 (if (num-lt i sv) sv (num-add (num-band i -32) (num-mul 32 (num-long (prog-h-vd-run v (num-shr i 5))))))]
+                      (if (num-lt i sv2)
+                        (if (num-ge i t0)
+                          (recur i acc (mmap/i32 (num-add r 289)) n sv2)
+                          (let [nd0 (mmap/i32 (num-add r 353))
+                                nd1 (if (num-ge sh 30) (mmap/i32 (num-add nd0 (num-add 281 (num-mul 64 (num-band (num-shr i 30) 31))))) nd0)
+                                nd2 (if (num-ge sh 25) (mmap/i32 (num-add nd1 (num-add 281 (num-mul 64 (num-band (num-shr i 25) 31))))) nd1)
+                                nd3 (if (num-ge sh 20) (mmap/i32 (num-add nd2 (num-add 281 (num-mul 64 (num-band (num-shr i 20) 31))))) nd2)
+                                nd4 (if (num-ge sh 15) (mmap/i32 (num-add nd3 (num-add 281 (num-mul 64 (num-band (num-shr i 15) 31))))) nd3)
+                                nd5 (if (num-ge sh 10) (mmap/i32 (num-add nd4 (num-add 281 (num-mul 64 (num-band (num-shr i 10) 31))))) nd4)
+                                nd6 (if (num-ge sh 5) (mmap/i32 (num-add nd5 (num-add 281 (num-mul 64 (num-band (num-shr i 5) 31))))) nd5)]
+                            (recur i acc nd6 (num-add (num-band i -32) 32) sv2)))
+                        hi62)))
+                  acc))]
+        (if (num-equals s hi62) :vs.fold/rerun s))
+      :vs.fold/rerun)))
+;; THE STAGE-LESS + SITE OVER A VECTOR (perf-C 2026-12-01; analyzer.vs f6-c9-emit asks this first): the sum, or
+;; :vs.fold/rerun for anything prog-h-vd-sum-range does not serve — then the site runs as it did. On one processor, or
+;; under two slices of prog-h-vsum-floor elements, it is the range kernel over the whole vector on the calling thread. More
+;; is the fold: the slices are RANGES OF THE PARENT — [lo hi], cut at leaves (K rounded up to 32) — each summed from 0 by
+;; the range kernel where it lies, the partials joined in order by C9's checked + (prog-h-c9-comb); a slice the kernel
+;; refuses throws the fold's deopt, a partial past ±2^62 answers it, and either is :vs.fold/rerun here.
+;; THE FLOOR IS THIS KERNEL'S, MEASURED (the hand shape over the shipped pair's own fold engine, 4 cores,
+;; bench/perfc/runs-2026-12-01/vec-cursor-hand-gate.txt): the kernel 24-27 ns an element (46 at 1,048,576); a fold of four
+;; slices ~0.7 ms and ~625 allocations whatever the slices hold — a 1,000-long vector 736 ns an element split against 27
+;; whole, 65,536 39 against 24, 1,048,576 17 against 46. So a slice is at least 32,768 elements, about a millisecond.
+(def prog-h-vsum-floor 32768)
+(defn prog-h-c9-vsum [init v]
+  (if (rt-vec? v)
+    (let [n (rt-vcount v)
+          w (prog--available-processors--0)]
+      (if (if (< w 2) true (< n (* 2 prog-h-vsum-floor)))
+        (prog-h-vd-sum-range v 0 n init)
+        (if (prog-h-c9-small? init 62)
+          (let [k (* 32 (prog--quot--2 (+ (prog--max--2 prog-h-vsum-floor (prog--quot--2 (+ n (dec w)) w)) 31) 32))
+                slices (loop [i 0 acc (rt-vec0)]
+                         (if (< i n)
+                           (recur (+ i k) (rt-vconj acc (prog--vector--2 i (prog--min--2 n (+ i k)))))
+                           acc))
+                r (prog-h-fold-site (fn [a p] (prog-h-c9-comb 1 (rt-nil) a p))
+                                    (fn [s]
+                                      (let [p (prog-h-vd-sum-range v (prog--nth--2 s 0) (prog--nth--2 s 1) 0)]
+                                        (if (rt-ident? p :vs.fold/rerun) (prog-h-fold-deopt!) (prog--vector--1 p))))
+                                    slices init (fn [] :vs.fold/rerun))]
+            (if (rt-ident? r :vs.fold/c9-deopt) :vs.fold/rerun r))
+          :vs.fold/rerun)))
+    :vs.fold/rerun))
 ;; ONE SLICE NEEDS NO PLAN (perf-C 2026-11-30): a kernel vector whose count is at most the chunk size K is one slice, and one
 ;; slice reruns the written form — so the test is made on the count, before prog-h-fold-slices-of builds the plan (a split,
 ;; a subvec of the whole vector, the slices vector). MEASURED before (P2b, pair 243b587546a53af5, one worker): ~10 us and 15

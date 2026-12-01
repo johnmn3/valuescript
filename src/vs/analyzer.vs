@@ -9325,11 +9325,25 @@
                                          (make-list (accumulator-4 (reader-symbol "if")
                                                                    (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rv rk))
                                                                    redo rv)))))]
-    (make-list (accumulator-3 (reader-symbol "let")
-                              (make-vector (if (nil? init)
-                                             (accumulator-2 b (f6-c9-walked (form-nth ch 0) cx))
-                                             (accumulator-4 i (f6-c9-walked init cx) b (f6-c9-walked (form-nth ch 0) cx))))
-                              call))))
+    ;; THE STAGE-LESS + SITE ASKS CORE FIRST (perf-C 2026-12-01): code 1 with no stages has nothing of the program's to
+    ;; fuse, so before anything else is built the site is one call — (vs.core/prog-h-c9-vsum INIT b): the sum of a kernel
+    ;; vector of longs read from its leaves where they lie, split across the workers as ranges of the vector when the
+    ;; fold's own rule splits it, or :vs.fold/rerun for anything else (another source, another element type, a seed that
+    ;; is no small Long, a partial past ±2^62) — and then the site below runs as it did
+    (let [body (if (if (= code 1) (= (form-count (form-nth ch 1)) 0) false)
+                 (let [rs (vs.reader-host/sym "rs--vs-c9" nil)]
+                   (make-list (accumulator-3 (reader-symbol "let")
+                                             (make-vector (accumulator-2 rs (make-list (accumulator-3 (vs.reader-host/sym "prog-h-c9-vsum" "vs.core")
+                                                                                                      (if (nil? init) 0 i) b))))
+                                             (make-list (accumulator-4 (reader-symbol "if")
+                                                                       (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rs rk))
+                                                                       call rs)))))
+                 call)]
+      (make-list (accumulator-3 (reader-symbol "let")
+                                (make-vector (if (nil? init)
+                                               (accumulator-2 b (f6-c9-walked (form-nth ch 0) cx))
+                                               (accumulator-4 i (f6-c9-walked init cx) b (f6-c9-walked (form-nth ch 0) cx))))
+                                body)))))
 ;; THE FOLD ROUTE: a reduce site this arm would claim is re-spelled (reduce RF INIT (eduction XF SRC))
 ;; instead of taking the C-9 emission — RF / INIT the site's own elements, SRC / XF the chain's, all
 ;; raw as written. WHY: the C-9 runtime step refuses any accumulator that leaves the immediate-number
