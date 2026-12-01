@@ -12,13 +12,15 @@
    `clang -### -fuse-ld=lld …` on the objects prints the linker's command line, and this driver runs that linker
    (the multicall module's ld.lld / lld-link / ld64.lld) on it.
 
-   Defaults (each only when the caller did not say): --target=x86_64-unknown-linux-gnu; -resource-dir <the module's
+   Defaults (each only when the caller did not say): --target=<the host's> (x86_64|aarch64-unknown-linux-gnu,
+   arm64|x86_64-apple-macos11, x86_64-w64-windows-gnu; VS_CC_WASM_TARGET overrides); -resource-dir <the module's
    resource/>; for a *-linux-gnu target --sysroot=/ (the module was built with DEFAULT_SYSROOT=/usr, a WASI
    choice); for *-windows-gnu --sysroot=$VS_CC_WASM_MINGW (default /usr/x86_64-w64-mingw32 — mingw-w64's headers
-   and CRT, redistributable); for *-apple-darwin -isysroot $SDKROOT (the user's own SDK: `xcrun --show-sdk-path`;
+   and CRT, redistributable); for *-apple-* -isysroot $SDKROOT, else `xcrun --show-sdk-path` (the user's own SDK;
    no Apple file is shipped).
 
-   Env: VS_CC_WASM the module (default $XDG_CACHE_HOME/vs/cc-wasm/llvm.wasm), VS_CC_WASM_RESOURCE (default
+   Env: VS_CC_WASM the module (default $XDG_CACHE_HOME/vs/cc-wasm/llvm-<x86_64|aarch64>.wasm by the host's CPU —
+   X86;WebAssembly or AArch64;WebAssembly, PIN.md — else llvm.wasm there), VS_CC_WASM_RESOURCE (default
    <module's dir>/resource), VS_CC_WASM_ENGINE wasmtime|native|auto (default auto), WASMTIME (default wasmtime),
    VS_AOT (vs-aot, for the native path), VS_CC_WASM_VERBOSE=1 prints each run's argv on stderr."
   {:vs/lang true}
@@ -28,7 +30,25 @@
 (defn- env [k d] (let [v (System/getenv k)] (if (and v (not= v "")) v d)))
 
 (def ^:private home (env "HOME" "/"))
-(def ^:private module (env "VS_CC_WASM" (str (env "XDG_CACHE_HOME" (str home "/.cache")) "/vs/cc-wasm/llvm.wasm")))
+(defn- host-arch
+  "x86_64 | aarch64 | nil: the host's CPU, which picks the module (one native backend per module, PIN.md)"
+  []
+  (let [w (System/getenv "PROCESSOR_ARCHITECTURE")
+        m (or (when (and w (not= w "")) w)
+              (try (let [r (h/proc-run ["uname" "-m"] {:out :capture :err :null})]
+                     (when (= 0 (:exit r)) (str/trim (str (:out r)))))
+                   (catch Exception _ nil)))]
+    (case (str/lower-case (str m))
+      ("x86_64" "amd64") "x86_64"
+      ("arm64" "aarch64") "aarch64"
+      nil)))
+
+(def ^:private module
+  (or (let [v (System/getenv "VS_CC_WASM")] (when (and v (not= v "")) v))
+      (let [d (str (env "XDG_CACHE_HOME" (str home "/.cache")) "/vs/cc-wasm/")
+            a (host-arch)
+            m (when a (str d "llvm-" a ".wasm"))]
+        (if (and m (not (number? (wasi/path-filestat m)))) m (str d "llvm.wasm")))))
 (def ^:private module-dir (let [i (str/last-index-of module "/")] (if i (subs module 0 i) ".")))
 (def ^:private resource (env "VS_CC_WASM_RESOURCE" (str module-dir "/resource")))
 (def ^:private verbose? (= "1" (env "VS_CC_WASM_VERBOSE" "0")))
@@ -60,19 +80,43 @@
     (when verbose? (binding [*out* *err*] (println (str "cc-wasm: " (str/join " " argv)))))
     (h/proc-run argv opts)))
 
+(defn- pos-of
+  "the index of the first x in xs, else -1 (no .indexOf on a vector: MEASURED 2026-12-01 02:50 ET, the driver's
+   `--version` trapped RUN-TRIP form 293 indexOf)"
+  [xs x]
+  (loop [i 0 s (seq xs)] (cond (nil? s) -1 (= (first s) x) i :else (recur (inc i) (next s)))))
+
 (defn- target-of [args]
   (or (some #(when (str/starts-with? % "--target=") (subs % 9)) args)
-      (let [i (.indexOf (vec args) "-target")] (when (>= i 0) (nth args (inc i) nil)))))
+      (let [i (pos-of args "-target")] (when (>= i 0) (nth args (inc i) nil)))))
+
+(defn- sh-out [argv]
+  (try (let [r (h/proc-run argv {:out :capture :err :null})] (when (= 0 (:exit r)) (str/trim (str (:out r)))))
+       (catch Exception _ nil)))
+
+(defn- host-triple
+  "the target when the caller names none: the host's own (VS_CC_WASM_TARGET overrides) — so the same build.c, run with
+   CC = the launcher, makes a Linux ELF on Linux, a Mach-O on a Mac and a PE on Windows"
+  []
+  (or (let [v (System/getenv "VS_CC_WASM_TARGET")] (when (and v (not= v "")) v))
+      (let [a (or (host-arch) "x86_64")
+            os (if (= "Windows_NT" (System/getenv "OS")) "Windows" (or (sh-out ["uname" "-s"]) "Linux"))]
+        (cond (= os "Darwin") (str (if (= a "aarch64") "arm64" a) "-apple-macos11")
+              (= os "Windows") (str a "-w64-windows-gnu")
+              :else (str a "-unknown-linux-gnu")))))
 
 (defn- defaults
   "the caller's clang args with the driver's defaults added where the caller said nothing"
   [args]
-  (let [t (or (target-of args) "x86_64-unknown-linux-gnu")
+  (let [t (or (target-of args) (host-triple))
         sys? (or (has-prefix? args "--sysroot") (has-prefix? args "-isysroot"))
         sysroot (cond sys? []
                       (str/includes? t "linux") ["--sysroot=/"]
                       (str/includes? t "windows") [(str "--sysroot=" (env "VS_CC_WASM_MINGW" "/usr/x86_64-w64-mingw32"))]
-                      (str/includes? t "darwin") (if-let [s (System/getenv "SDKROOT")] ["-isysroot" s] [])
+                      (or (str/includes? t "darwin") (str/includes? t "apple"))
+                      (if-let [s (or (let [v (System/getenv "SDKROOT")] (when (and v (not= v "")) v))
+                                     (sh-out ["xcrun" "--show-sdk-path"]))]
+                        ["-isysroot" s] [])
                       :else [])]
     (vec (concat ["-working-directory" (env "PWD" "/")]
                  (when-not (target-of args) [(str "--target=" t)])
@@ -122,9 +166,12 @@
               :else (recur (next as) srcs (conj flags a) out))))))
 
 (defn- link-lines
-  "clang -### for a link of objects only (no source, so the driver makes no temporary): its command lines"
+  "clang -### for a link of objects only (no source, so the driver makes no temporary): its command lines. -B
+   <module dir>/bin/: clang resolves -fuse-ld=lld by finding ld.lld / ld64.lld / lld-link on its program path, and
+   the module has no directory of its own and the host none on PATH (MEASURED 2026-12-01 04:31 ET: \"invalid linker
+   name in argument '-fuse-ld=lld'\"); build-llvm-wasm puts those names in out/bin/ as links to the module"
   [tool args]
-  (let [r (run-tool tool (vec (concat ["-###" "-fuse-ld=lld"] args)) {:err :capture :out :capture})]
+  (let [r (run-tool tool (vec (concat ["-###" "-fuse-ld=lld" "-B" (str module-dir "/bin/")] args)) {:err :capture :out :capture})]
     (if (not= 0 (:exit r))
       (do (binding [*out* *err*] (print (:err r))) (:exit r))
       (->> (str/split-lines (str (:err r)))
@@ -162,6 +209,8 @@
                           e (:exit (run-tool t (vec as) {}))]
                       (if (= 0 e) (recur (rest ls)) e)))))]
         (cleanup)
+        (when (= 0 e)   ;; WASI has no mode bits: lld writes 0666, so the host marks the link's output executable
+          (try (h/proc-run ["chmod" "+x" base] {:out :null :err :null}) (catch Exception _ nil)))
         e))))
 
 (defn run
