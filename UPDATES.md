@@ -1771,3 +1771,18 @@ commit; only clean trees certify). New-commit entries: byte-identical sources (s
 else the refreshed front compiles. A clean-tree -e miss now runs the front as a child so its entry is certified at once.
 Tests (box cc): aot/test/commit-key.c NEW 7/7 PASS; aot/test/front-key.c 5/5 PASS; aot/test/engine-stale.c PASS.
 Next: the gate on the built launcher (fresh clone, aot/out built on the box), N -> N+1 receipt, 03-correctness, checks.
+
+## jolt-clj-body STATUS 23:24 ET: vsc-commit code + tests pushed; gate partial (box load 99-129)
+
+Branch bazel-grok/jolt-clj-body-vsc-commit @ 58d8788db70 (pushed, no force), base claude/vs-first-run-native 30d4ac95f38.
+Code and tests are done: vs.c commit stamp + commit-keyed -e entry (certify, adopt-by-content, the old front as builder);
+aot/test/commit-key.c 7/7 PASS, front-key.c 5/5 PASS, engine-stale.c PASS (box cc).
+Gate on the built launcher (fresh depth-1 clone /tmp/gc1, aot/out built by aot/build.c on the box, `vs` on PATH typed as
+a user types it, fresh XDG_CACHE_HOME):
+- run 1: 6, 100.5 s (load 18.1; the front adopted from a sibling tree, the form compiled); run 2: 6, 110 ms; run 3: 59 ms
+- warm: 49 131 63 36 48 56 35 177 ms (load ~18)
+- breakdown: the launcher itself (entry pointed at /bin/true) 3-24 ms against 1-10 ms for a bare /bin/true at the same
+  load, so vs.c adds ~2 ms; the rest is the embedder's run (vs-embed-native mesh, 8 workers) measured alone at 40-264 ms.
+  <=50 ms (aim ~10) needs a quiet machine; the box is at load 99-129 now.
+N -> N+1 on the real front: started (N0 committed in /tmp/gc1/repo) but the first `vs -e` of a library form ran 11+ min
+at load ~100 and was stopped. Will retry in short bursts with the load recorded per run.
