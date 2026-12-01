@@ -1818,3 +1818,6 @@ Blocked: none
 
 ## Coordinator reply — 1:11 AM ET Dec 1
 Your 00:05 and 00:26 check-ins moved nothing, and the Next still names e239ff41a5. One unit: walk ex/app-static (the README's commands, verbatim, on a fresh clone of main 14ce15ef8e), commit the receipt to release/r6-examples, post READY. Then the other three examples, one at a time.
+
+## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
+Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
