@@ -1,0 +1,196 @@
+From 849485d1d11fcecba0ae3ca376b6a67cb7898c94 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:54:06 +0000
+Subject: [PATCH 9/9] =?UTF-8?q?construction=20outside=20a=20swap=20builds?=
+ =?UTF-8?q?=20no=20map=20and=20looks=20nothing=20up=20(field=20keywords=20?=
+ =?UTF-8?q?prepared=20once=20a=20type;=20work=20in=20progress=20=E2=80=94?=
+ =?UTF-8?q?=20untimed=20and=20untested=20at=20this=20commit);=20the=20view?=
+ =?UTF-8?q?'s=20workloads=20in=20the=20perf=20suite's=20form=20(test/eve/p?=
+ =?UTF-8?q?erf=5Fview.cljc,=20not=20yet=20run)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ src/eve/flat/sister.cljc | 26 ++++++++-----
+ src/eve/flat/source.cljc | 23 +++++++----
+ test/eve/perf_view.cljc  | 84 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 117 insertions(+), 16 deletions(-)
+ create mode 100644 test/eve/perf_view.cljc
+
+diff --git a/src/eve/flat/sister.cljc b/src/eve/flat/sister.cljc
+index 4ebc0b6..1bc1f45 100644
+--- a/src/eve/flat/sister.cljc
++++ b/src/eve/flat/sister.cljc
+@@ -266,13 +266,18 @@
+   "What eve-deftype's expansion calls for a type whose host realizes a
+    view class: the type key and the generated Type__view factory."
+   [type-key factory]
+-  (swap! view-factories assoc type-key factory)
++  ;; the type's field keywords, in declaration order, prepared once here
++  ;; (the layout is registered just before this call): a construction
++  ;; outside a swap! then looks nothing else up
++  (swap! view-factories assoc type-key
++         {:factory factory
++          :kws (mapv :keyword (:fields (descriptor type-key)))})
+   nil)
+ 
+ (defn view-factory
+   "The generated Type__view factory registered for type-key, or nil."
+   [type-key]
+-  (get @view-factories type-key))
++  (:factory (get @view-factories type-key)))
+ 
+ (defn deregister!
+   "Remove a type's sister registration (the descriptor only; the packed
+@@ -686,11 +691,14 @@
+    host that realizes no view class the flat path stands
+    (construct-flat)."
+   [type-key field-vals]
+-  (if-let [factory (get @view-factories type-key)]
+-    (if-let [desc (descriptor type-key)]
+-      (factory (source/values-source
+-                (into (array-map)
+-                      (map (fn [f v] [(:keyword f) v]) (:fields desc) field-vals))))
+-      (throw (ex-info "construct-view: the type has no layout registered"
+-                      {:eve.view/error :no-descriptor :type-key type-key})))
++  (if-let [e (get @view-factories type-key)]
++    (let [kws (:kws e)]
++      (if (= (count kws) (count field-vals))
++        ((:factory e) (source/values-source kws field-vals))
++        ;; the layout was registered after the view (or changed since): its
++        ;; keywords read now
++        (if-let [desc (descriptor type-key)]
++          ((:factory e) (source/values-source (mapv :keyword (:fields desc)) field-vals))
++          (throw (ex-info "construct-view: the type has no layout registered"
++                          {:eve.view/error :no-descriptor :type-key type-key})))))
+     (construct-flat type-key field-vals)))
+diff --git a/src/eve/flat/source.cljc b/src/eve/flat/source.cljc
+index 5d0f781..e0a88bb 100644
+--- a/src/eve/flat/source.cljc
++++ b/src/eve/flat/source.cljc
+@@ -43,14 +43,23 @@
+   [x]
+   (if (satisfies? IView x) (-own x) x))
+ 
+-(deftype ValuesSource [m]
++(deftype ValuesSource [kws vals]
+   IFieldSource
+-  (-field [_ kw] (get m kw))
+-  (-field-map [_] m)
++  ;; a type has a handful of fields: the keyword's place by a scan of the
++  ;; type's own keyword vector (shared by every value of the type), the
++  ;; value at that place — no map is built to construct or to read
++  (-field [_ kw]
++    (let [n (count kws)]
++      (loop [i 0]
++        (if (< i n)
++          (if (= (nth kws i) kw) (nth vals i) (recur (inc i)))
++          nil))))
++  (-field-map [_] (apply array-map (interleave kws vals)))
+   (-source-bytes [_] nil))
+ 
+ (defn values-source
+-  "A field source over field values (an array-map of field keyword to
+-   value, declaration order): no bytes, nothing packed."
+-  [m]
+-  (ValuesSource. m))
++  "A field source over field values: kws the type's field keywords in
++   declaration order (one vector a type), vals the values in that order.
++   No bytes, nothing packed, no map built."
++  [kws vals]
++  (ValuesSource. kws vals))
+diff --git a/test/eve/perf_view.cljc b/test/eve/perf_view.cljc
+new file mode 100644
+index 0000000..2bc2bde
+--- /dev/null
++++ b/test/eve/perf_view.cljc
+@@ -0,0 +1,84 @@
++(ns eve.perf-view
++  "The view's workloads (John, 2026-12-01: outside a swap! an eve-deftype is its VIEW; inside one it is persistent; at
++   an IO edge it is flat), in eve.perf-suite's form — the same doubling loop, one EDN line a workload, written once over
++   eve's public API. Kept beside the suite, not in it: a host that cannot define an eve-deftype would lose the whole
++   suite to this file's two types.
++
++   :deftype-construct-outside-swap          a two-field type constructed outside a swap!
++   :deftype-construct-nested-outside-swap   a four-field type holding another, constructed outside a swap!
++   :deftype-primitive-field-read            a primitive field of a value read out of an atom
++   :deftype-serialized-field-read           a serialized field of the same
++   :deftype-reference-field-read            a reference field (another eve type) of the same
++   :deftype-field-of-reference-read         a field of that referenced value
++   :deftype-store-and-read                  a value constructed outside a swap! stored as an atom's root, one field read back"
++  (:refer-clojure :exclude [swap! reset! run!])
++  (:require [eve.alpha :as e]
++            [eve.deftype :as edt]
++            [eve.host :refer [swap! reset!]]
++            [eve.perf-suite :as ps]
++            [eve.thread-host :as h]))
++
++(defprotocol IPerfView
++  (pv-n [this])
++  (pv-part [this])
++  (pv-label [this]))
++
++(edt/deftype PerfGadget [^:int32 k note]
++  IPerfView
++  (pv-n [_] k)
++  (pv-part [_] nil)
++  (pv-label [_] note))
++
++(edt/deftype PerfWidget [^:int32 n ^:float64 score label ^:PerfGadget part]
++  IPerfView
++  (pv-n [_] n)
++  (pv-part [_] part)
++  (pv-label [_] label))
++
++(defn- held
++  "A PerfWidget stored in an atom and read out of it, outside a swap!."
++  [id]
++  (let [a (e/atom id nil)]
++    (swap! a (fn [_] (->PerfWidget 3 1.5 "three" (->PerfGadget 10 "g1"))))
++    @a))
++
++(defn workloads []
++  (let [i (atom 0)
++        next-i (fn [] (clojure.core/swap! i inc))]
++    [[:deftype-construct-outside-swap
++      (fn [] nil)
++      (fn [_] (->PerfGadget (next-i) "g"))]
++     [:deftype-construct-nested-outside-swap
++      (fn [] (->PerfGadget 10 "g1"))
++      (fn [g] (->PerfWidget (next-i) 1.5 "one" g))]
++     [:deftype-primitive-field-read
++      (fn [] (held ::pv-prim))
++      (fn [w] (pv-n w))]
++     [:deftype-serialized-field-read
++      (fn [] (held ::pv-ser))
++      (fn [w] (pv-label w))]
++     [:deftype-reference-field-read
++      (fn [] (held ::pv-ref))
++      (fn [w] (pv-part w))]
++     [:deftype-field-of-reference-read
++      (fn [] (held ::pv-ref-field))
++      (fn [w] (pv-n (pv-part w)))]
++     [:deftype-store-and-read
++      (fn [] (e/atom ::pv-store nil))
++      (fn [a] (reset! a (->PerfGadget (next-i) "g")) (pv-n @a))]]))
++
++(defn run!
++  "Every workload (or the ones named), each line printed as it ends; the lines. opts: :budget-ms, :only (a set of
++   workload names)."
++  ([] (run! {}))
++  ([{:keys [budget-ms only]}]
++   (let [budget (or budget-ms ps/default-budget-ms)]
++     (vec
++      (for [[k setup op] (workloads)
++            :when (or (nil? only) (contains? only k))]
++        (let [[ok? v] (h/attempt (fn []
++                                   (let [state (setup)]
++                                     (merge {:perf k} (ps/measure (fn [] (op state)) budget)))))
++              line (if ok? v {:perf k :error (str (or (ex-message v) v))})]
++          (println (pr-str line))
++          line))))))
+-- 
+2.43.0
+

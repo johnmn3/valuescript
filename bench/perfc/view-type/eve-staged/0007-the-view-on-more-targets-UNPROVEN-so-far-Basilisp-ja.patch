@@ -1,7 +1,7 @@
 From 7d87bf8ba92d9580b4323b8c7326c07bd8f2f94d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 15:38:41 +0000
-Subject: [PATCH 7/8] the view on more targets, UNPROVEN so far: Basilisp, jank
+Subject: [PATCH 7/9] the view on more targets, UNPROVEN so far: Basilisp, jank
  and Glojure adapters (the shared generator), the ClojureScript emitter's
  third output (eve.types-js/view-type, the constructor's branch) and nbb's
  adapter
