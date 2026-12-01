@@ -78,6 +78,7 @@ jobs:
           "first run (vs.cmd, fresh cache: the front and the program built): exit $c1 in $([int]$t1.TotalMilliseconds) ms" | Tee-Object -Append $r
           "first stdout: [$($s1.Trim())]" | Tee-Object -Append $r
           "first stderr+stdout: [$($o1.Trim())]" | Tee-Object -Append $r
+          if ($c1 -ne 0) { "GATE: FAIL (the first run; no warm runs: each would redo the self-build)" | Tee-Object -Append $r; exit 1 }
           $t2 = Measure-Command { $o2 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c2 = $LASTEXITCODE
           $t3 = Measure-Command { $o3 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c3 = $LASTEXITCODE
           "second run (vs.exe): [$($o2.Trim())] exit $c2 in $([int]$t2.TotalMilliseconds) ms" | Tee-Object -Append $r

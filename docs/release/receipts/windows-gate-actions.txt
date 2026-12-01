@@ -12,4 +12,5 @@ PROGRESS LOG (one line a run: run, commit, the failing step, the fix pushed afte
 46560176075 3cddf1ce2c  front sources OK; front compile exit 4 "the native engine is absent: /D:/…/out/vs-aot" (fstatat had no .exe fallback) -> 3fc82ea8a3
 46561668692 3fc82ea8a3  front compile exit 1 "proc: a temporary file: Invalid argument" (TMPDIR handed to host in /C:/ form) -> 908686eeb7
 46563319876 908686eeb7  still in "the gate" at 22:28 (42 min, past every earlier failure point; no live log) -> watchdog: traps first, first run killed at 45 min with its process tree recorded, stdout-only check, logs on cancel
-46563319876+1 (next)  the watchdog run
+46568791912 ac776b5a95  cancelled: 46563319876's log arrived (below) and supersedes it
+46563319876 908686eeb7  (31 min, not hung: it AOT-built the kernel valuescript.wasm, 995 C files) front compile exit 1 "proc: \"cwd\" is not supported on this host" (vs-bridge.h allowed cwd on glibc only) -> CreateProcess lpCurrentDirectory, the guest's /C:/ cwd as C:/ ; warm runs skipped when the first fails (each redid the 10-min self-build)
