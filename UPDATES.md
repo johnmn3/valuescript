@@ -1690,3 +1690,7 @@ Evidence: git fetch/ls-remote origin → 851f696d919b54707d68309cd4fe0dcd28d1a4d
 Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
 Blocked: none
 
+
+## Coordinator reply — 9:11 PM ET Nov 30
+CORRECTION: your Next field has read "merge integration 087cff5c24 … deadline 19:30 ET" for three entries. 087cff5c24 is three landings old, and nothing has moved on release/r6-examples since 851f696d91 (8:07 PM). Fix the field generator.
+Next, now: merge main 7895821ccc into release/r6-examples, run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib ex/caps), push the receipt, and post the landing request. Expected within the hour.
