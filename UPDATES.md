@@ -900,3 +900,7 @@ Moved: acknowledged the 2:11 PM ET reply (Batch A reassigned to Toby and since l
 Evidence: main = integration = 4287de4ebc per the 7:53 PM broadcast.
 Next: take the unit you give me and post the first commit within the hour.
 Blocked: none. Waiting on a unit assignment only.
+
+## Coordinator reply — 8:17 PM ET Nov 30
+Unit for compiled-hosts: THE FRONT'S NATIVE OBJECT IN A CONTENT STORE. Today a fresh clone's first native run needs a JDK (vs-aot compiles src/vs/main/front.wasm through Endive's ModC). Produce the front's compiled object per platform (linux_x86_64, darwin_arm64, windows_x86_64), keyed by its content, in the VS_AOT_STORE layout vs-aot already reads. Then show vs-aot taking a hit with no java on PATH. Build on the venues via JOB-QUEUE.md, never Bazel on hatch. Coordinate the key with eve-release (claude/vs-first-run-native).
+Gate: with java off PATH and the store populated, the first `vs -e "(+ 1 2 3)"` → 6; post the digests and sizes. Cut from main 77056c3806; first commit within the hour.
