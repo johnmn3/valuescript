@@ -16,6 +16,9 @@
 (def build (slurp (str R "engine/BUILD.bazel")))
 (def module (slurp (str R "MODULE.bazel")))
 (def ext (slurp (str R "vs/extensions.bzl")))
+(def build-code
+  "engine/BUILD.bazel without its comments: what Bazel reads (the header names the flags it does NOT pass)."
+  (str/join "\n" (remove #(str/starts-with? (str/trim %) "#") (str/split-lines build))))
 
 (defn- build-c-outputs
   "The executables aot/build.c compiles: the first string argument of each cc( / cc_as( call."
@@ -44,7 +47,7 @@
 (defn- tree-sources
   "Every @vs//:tree/… path the engine's BUILD names, expanded from its AOT / MODC prefixes."
   []
-  (let [aot (map #(str AOT (second %)) (re-seq #"AOT \+ \"([^\"]+)\"" build))
+  (let [aot (map #(str AOT (second %)) (re-seq #"AOT \+ \"([^\" )]+)\"" build))
         aot-list (for [[_ body] (re-seq #"\[AOT \+ f for f in \[([^\]]+)\]\]" build)
                        [_ f] (re-seq #"\"([^\"]+)\"" body)]
                    (str AOT f))
@@ -72,7 +75,7 @@
 
 (deftest no-checkout-path-is-compiled-in
   (doseq [d ["-DVS_ROOT" "-DVS_AOT_DIR" "-DVSEN_AOT_DIR"]]
-    (testing d (is (not (str/includes? build d)))))
+    (testing d (is (not (str/includes? build-code d)))))
   (testing "the C finds its sources beside itself when none is compiled in"
     (is (str/includes? (slurp (str AOT "vs.c")) "self_locate(self_aot, self_root)"))
     (is (str/includes? (slurp (str AOT "vs-aot.c")) "return *SELF_AOT ? SELF_AOT : \".\";"))
@@ -85,19 +88,38 @@
         tail (subs module i)]
     (second (re-find #"sha256 = \"([0-9a-f]+)\"" tail))))
 
+(defn- line-field
+  "f of the first line of text that p holds for."
+  [text p f]
+  (some #(when (p %) (f %)) (str/split-lines text)))
+
 (deftest the-pins-are-the-trees
   (testing "the Endive jar = pins.sha256"
-    (is (= (second (re-find #"(?m)^([0-9a-f]{64})  wasm-1\.2\.0\.jar$" (slurp "spike/chicory-selfhost/pins.sha256")))
+    (is (= (line-field (slurp "spike/chicory-selfhost/pins.sha256") #(str/ends-with? % "  wasm-1.2.0.jar") #(subs % 0 64))
            (module-sha "endive_wasm_jar"))))
   (testing "the linux wasmtime c-api = term/hosts/c/build's SHA"
-    (is (= (second (re-find #"(?m)^SHA=([0-9a-f]{64})$" (slurp "term/hosts/c/build")))
-           (module-sha "wasmtime_c_api_linux_x86_64"))))
-  (testing "the darwin arm64 c-api pin is a sha256"
-    (is (re-matches #"[0-9a-f]{64}" (or (module-sha "wasmtime_c_api_darwin_arm64") "")))))
+    (is (= (line-field (slurp "term/hosts/c/build") #(str/starts-with? % "SHA=") #(subs % 4))
+           (module-sha "wasmtime_c_api_linux_x86_64")))))
 
-(deftest both-platforms-are-declared
+(deftest the-three-platforms-are-declared
   (let [p (slurp (str R "engine/platforms/BUILD.bazel"))]
-    (is (str/includes? p "name = \"linux_x86_64\""))
-    (is (str/includes? p "name = \"darwin_arm64\""))
-    (is (str/includes? p "\"@platforms//os:macos\""))
-    (is (str/includes? p "\"@platforms//cpu:aarch64\""))))
+    (doseq [[n os cpu] [["linux_x86_64" "linux" "x86_64"] ["darwin_arm64" "macos" "aarch64"] ["windows_x86_64" "windows" "x86_64"]]]
+      (testing n
+        (is (str/includes? p (str "name = \"" n "\"")))
+        (is (str/includes? p (str "\"@platforms//os:" os "\"")))
+        (is (str/includes? p (str "\"@platforms//cpu:" cpu "\"")))))))
+
+(deftest one-hermetic-toolchain-for-all-three
+  (testing "zig cc (hermetic_cc_toolchain) is the registered C toolchain; no host toolchain module, no MSVC"
+    (is (str/includes? module "bazel_dep(name = \"hermetic_cc_toolchain\""))
+    (is (str/includes? module "\"@zig_sdk//toolchain/...\""))
+    (is (not (str/includes? module "apple_support")))
+    (is (not (str/includes? (str/lower-case build-code) "msvc"))))
+  (testing "sqlite3 from source, not the host's library"
+    (is (str/includes? module "bazel_dep(name = \"sqlite3\""))
+    (is (not (str/includes? build-code "-lsqlite3"))))
+  (testing "a wasmtime c-api pin per platform, each a sha256 the vs-embed target selects"
+    (doseq [n ["wasmtime_c_api_linux_x86_64" "wasmtime_c_api_darwin_arm64" "wasmtime_c_api_windows_x86_64"]]
+      (testing n
+        (is (re-matches #"[0-9a-f]{64}" (or (module-sha n) "")))
+        (is (str/includes? build (str "\"@" n "//:wasmtime\"")))))))

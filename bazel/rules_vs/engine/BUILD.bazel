@@ -1,21 +1,24 @@
 # //engine — the native engine as Bazel cc targets (coordinator, 2026-11-30 7:12 PM ET, John's design: "We run bazel
 # in teavm in wasm. We have to the power to target/cross-compile/native-compile anything, via bazel's cc rules").
 # One cc_binary per output of spike/chicory-selfhost/aot/build.c, the same flags, plus term/hosts/c's vs-embed; the
-# sources come from the @vs tree repo (vs/extensions.bzl). `bazel build //engine:engine --repo_env=VS_TREE=<checkout>`
-# builds what bin/vs runs (vs, vs-aot, vs-load) and the rest of aot/out; `//engine:all` adds the test drivers.
+# sources come from the @vs tree repo (vs/extensions.bzl). `bazel build //engine:engine --repo_env=VS_TREE=<checkout>
+# --platforms=//engine/platforms:<platform>` builds what bin/vs runs (vs, vs-aot, vs-load) and the rest of aot/out;
+# `//engine:all` adds the test drivers.
 #
-# TOOLCHAIN: the host's C toolchain, not a hermetic one, for now. The engine is host-bound already: it links the
-# host's libsqlite3 (vs-bridge-sql.h), takes jni.h from a JDK, and at run time its M6′ tier (vs-aot, vs-embed-native)
-# runs the HOST cc to compile modules and hot functions and dlopens them into vs-load's -rdynamic exports — so the
-# engine and what it nativizes are built by one compiler with one ABI. linux_x86_64: rules_cc's auto-configured local
-# toolchain (cc on PATH). darwin_arm64: apple_support's Xcode / CLT toolchain (needs the macOS SDK from Xcode or the
-# Command Line Tools; the SDK is not redistributable, so a darwin engine is built on a Mac, not cross from Linux).
-# A hermetic toolchain (toolchains_llvm + a sysroot) is the later cross-compile step.
+# TOOLCHAIN: one hermetic toolchain for every target, zig cc (hermetic_cc_toolchain, registered in MODULE.bazel, where
+# the reason is): linux_x86_64, darwin_arm64 and windows_x86_64 (mingw-w64, no MSVC), cross-compiled from any exec
+# host and fetched by digest, so a user never needs a cc to get the engine. sqlite3 is built from source (@sqlite3);
+# JNI headers come from Bazel's JDK. At run time the engine's M6′ tier (vs-aot, vs-embed-native) still compiles
+# modules and hot functions with the host's cc and dlopens them into vs-load's -rdynamic exports: the platform C ABI
+# is the contract between the two, not one compiler.
+#
+# WINDOWS: the targets resolve for windows_x86_64, but the C is POSIX (posix_spawn, dlopen, mmap, /proc/self/exe); its
+# Windows port is teavm-driver's (coordinator 7:21 PM ET). Until it lands, a windows build fails in the C, not here.
 #
 # PATHS: no checkout path is compiled in (no -DVS_ROOT / -DVS_AOT_DIR / -DVSEN_AOT_DIR, unlike aot/build.c), so the
 # outputs are a function of their inputs and cache by content; installed as <aot>/out/<tool>, each finds its sources
 # as its own directory's parent (vs.c self_locate, vs-aot.c aot_dir, vs-embed-native.c toolchain_init).
-load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
 load("@rules_java//java:defs.bzl", "java_binary", "java_library")
 
 package(default_visibility = ["//visibility:public"])
@@ -30,12 +33,23 @@ COPTS = [
     "-Wno-format-truncation",
 ]
 
-LINKOPTS = [
-    "-ldl",
-    "-lpthread",
-    "-lm",
-    "-lsqlite3",  # the bridge's sql family (vs-bridge-sql.h)
-]
+LINKOPTS = select({
+    "@platforms//os:windows": [],
+    "//conditions:default": [
+        "-ldl",
+        "-lpthread",
+        "-lm",
+    ],
+})
+
+# -rdynamic: modules link against the executable's vs_* at dlopen (Windows has no such export table: the port's)
+RDYNAMIC = select({
+    "@platforms//os:windows": [],
+    "//conditions:default": ["-rdynamic"],
+})
+
+# the bridge's sql family (vs-bridge-sql.h), from source: a hermetic link has no host libsqlite3
+SQLITE = ["@sqlite3"]
 
 # The aot directory's headers and the .c files other sources #include whole (vs-interp.c and vs-embed-native.c
 # include vs-load.c; vs-boot.c includes vs-embed-native.c, which includes vs-interp.c and vs-embed-native-mesh.c).
@@ -43,6 +57,7 @@ cc_library(
     name = "aot_headers",
     textual_hdrs = [AOT + f for f in [
         "sha256.h",
+        "engine-sources.h",
         "vsmod.h",
         "vs-bridge.h",
         "vs-bridge-net.h",
@@ -59,8 +74,8 @@ cc_binary(
     name = "vs-load",
     srcs = [AOT + "vs-load.c"],
     copts = COPTS,
-    linkopts = ["-rdynamic"] + LINKOPTS,  # modules link against its vs_* at dlopen
-    deps = [":aot_headers"],
+    linkopts = RDYNAMIC + LINKOPTS,
+    deps = [":aot_headers"] + SQLITE,
 )
 
 cc_binary(
@@ -68,7 +83,7 @@ cc_binary(
     srcs = [AOT + "vs-aot.c"],
     copts = COPTS,
     linkopts = LINKOPTS,
-    deps = [":aot_headers"],
+    deps = [":aot_headers"] + SQLITE,
 )
 
 cc_binary(
@@ -76,7 +91,7 @@ cc_binary(
     srcs = [AOT + "vs-term.c"],
     copts = COPTS,
     linkopts = LINKOPTS,
-    deps = [":aot_headers"],
+    deps = [":aot_headers"] + SQLITE,
 )
 
 cc_binary(
@@ -84,7 +99,7 @@ cc_binary(
     srcs = [AOT + "vs.c"],
     copts = COPTS,
     linkopts = LINKOPTS,
-    deps = [":aot_headers"],
+    deps = [":aot_headers"] + SQLITE,
 )
 
 # ── the interpreter tier: its adapters are generated by the module compiler (java spike.modc.Adapters emit) ──────
@@ -130,11 +145,11 @@ cc_binary(
         "-Wno-unused-function",
         "-Wno-unused-variable",
     ],
-    linkopts = ["-rdynamic"] + LINKOPTS,  # vs-load.c's runtime, its main unused
+    linkopts = RDYNAMIC + LINKOPTS,  # vs-load.c's runtime, its main unused
     deps = [
         ":aot_headers",
         ":interp_adapters",
-    ],
+    ] + SQLITE,
 )
 
 # ── the native embedder (JNI headers from Bazel's JDK) and C2's native session ───────────────────────────────────
@@ -147,24 +162,24 @@ cc_binary(
     name = "vs-embed-native",
     srcs = [AOT + "vs-embed-native.c"],
     copts = EMBED_COPTS,
-    linkopts = ["-rdynamic"] + LINKOPTS,
+    linkopts = RDYNAMIC + LINKOPTS,
     deps = [
         ":aot_headers",
         ":interp_adapters",
         "@bazel_tools//tools/jdk:jni",
-    ],
+    ] + SQLITE,
 )
 
 cc_binary(
     name = "vs-boot",
     srcs = [AOT + "vs-boot.c"],
     copts = EMBED_COPTS,
-    linkopts = ["-rdynamic"] + LINKOPTS,
+    linkopts = RDYNAMIC + LINKOPTS,
     deps = [
         ":aot_headers",
         ":interp_adapters",
         "@bazel_tools//tools/jdk:jni",
-    ],
+    ] + SQLITE,
 )
 
 # ── the tests' drivers (aot/build.c builds them into out/ too) ───────────────────────────────────────────────────
@@ -173,7 +188,7 @@ cc_binary(
     srcs = [AOT + src],
     copts = COPTS,
     linkopts = LINKOPTS,
-    deps = [":aot_headers"],
+    deps = [":aot_headers"] + SQLITE,
 ) for name, src in [
     ("test-run", "test/run.c"),
     ("embed-ab", "test/embed/ab.c"),
@@ -194,13 +209,10 @@ cc_binary(
         "-Wextra",
         "-Wno-unused-parameter",
     ],
-    linkopts = [
-        "-lpthread",
-        "-ldl",
-        "-lm",
-    ],
+    linkopts = LINKOPTS,
     deps = select({
         "@platforms//os:macos": ["@wasmtime_c_api_darwin_arm64//:wasmtime"],
+        "@platforms//os:windows": ["@wasmtime_c_api_windows_x86_64//:wasmtime"],
         "//conditions:default": ["@wasmtime_c_api_linux_x86_64//:wasmtime"],
     }),
 )
@@ -218,4 +230,12 @@ filegroup(
         ":vs-term",
         ":vs-embed",
     ],
+)
+
+# The engine's source manifest (engine-sources.h): what vs.c checks every launch so a stale engine is said, not run.
+cc_test(
+    name = "engine-stale-test",
+    srcs = [AOT + "test/engine-stale.c"],
+    copts = COPTS,
+    deps = [":aot_headers"],
 )
