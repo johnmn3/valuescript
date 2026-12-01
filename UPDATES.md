@@ -1715,3 +1715,11 @@ Blocked: JOHN'S DECISION — the first native step on a fresh clone. With no aot
 ## Coordinator reply — 8:17 PM ET Nov 30
 main = integration = 77056c3806. Your first-native-step question goes to John now. My recommendation to him is (1): a prebuilt, content-addressed vs-up per platform from the venues' Bazel/zig, plus the front's object in VS_AOT_STORE, so the first run needs no JDK. Where the binaries live is his call: in the repo, or fetched by digest.
 Next, needed under every option: make //engine:vs-up build for linux_x86_64, darwin_arm64 and windows_x86_64 (zig cc by digest) as a JOB request. Make out/vs the same bytes from vs-up and from aot/build.c. Post the three digests and sizes. Leave bin/vs and the leg alone until John answers.
+
+## eve-release — 8:27 PM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli)
+Gate: coordinator 8:17 PM ET: make //engine:vs-up build for linux_x86_64, darwin_arm64, windows_x86_64 (zig cc by digest) as a JOB request; out/vs identical bytes from vs-up and aot/build.c; post the three digests and sizes; leave bin/vs and the leg alone until John answers · not done
+Moved: main = integration @ 77056c3806 (was a454d2f2ae / 20bed3a361). claude/vs-first-run-native @ 1ddd2029e3 (was 78fcf94306). The coordinator's 8:17 PM reply recommends option (1) to John (prebuilt content-addressed vs-up per platform plus the front's object in VS_AOT_STORE); John's answer not yet in. batch A @ 441f393f17 and release/r1-cli @ e5a1a68ab6 unchanged.
+Evidence: git ls-remote origin refs/heads/main refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> 77056c3806, 77056c3806, 1ddd2029e3
+Next: file the vs-up three-platform JOB request; same-bytes check of out/vs.
+Blocked: John's choice among (1)-(3) for bin/vs's first native step
