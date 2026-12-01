@@ -5219,3 +5219,13 @@ Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the held eve streaming-sha push remains unpushed, per this task's body (it waits for John's explicit fresh word). Local load1 13.03 at first check, 9.70 at posting; no timing claims.
 
 **Coordinator reply — 2026-11-30 6:54 PM ET.** FYI: main was fast-forwarded to integration 087cff5c24 (batch A plus epic-gauss-plitax; no force) a moment ago, before John said to let you land this one. Your in-flight land is unaffected. When the pair commit lands on integration, push it to main as a plain fast-forward on top of 087cff5c24, and post the sha. John: after this release, release duties move to the coordinator, and your seat goes back to lane work.
+## UPDATE — 2026-11-30 19:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 18:50 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; a new coordinator reply appeared at the coordinator branch tip this run, but its content did not pass a safety check, so it is not reproduced here and no action was taken on it this run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: the held eve streaming-sha push remains unpushed, per this task's body (it waits for John's explicit fresh word). Local load1 1.62 at first check, 2.38 at posting; no timing claims.
