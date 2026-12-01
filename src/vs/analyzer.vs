@@ -9283,20 +9283,23 @@
       (let [today (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
                                             (cond (= code 2) 1 (= code 0) (if (nil? ident) none (nth ident 1)) :else 0)
                                             (f6-c9-rebuild (form-nth ch 1) s)))
-            ;; THE DOOR IN THE SLICE (P2b): code 1 (+ over Longs) with no stages — a slice that is itself a kernel vector runs
-            ;; F1's door in its deopt mode (macros.vs f1-c9-deopt: the same deopt as STEP for a non-INT32 element or a sum past
-            ;; ±2^62); any other slice (a subvec the kernel answers as another kind, a view) runs STEP as today
-            door (if (if (= code 1) (if (nil? cx) false (= (form-count (form-nth ch 1)) 0)) false)
-                   (f6-c9-walk-f1 (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core")
-                                                            (vs.reader-host/sym "+" "clojure.core") 0 s))
-                                  cx true)
+            ;; THE SLICE ASKS CORE (perf-C 2026-11-30; f6-c9-emit, THE STAGE-LESS + SITE ASKS CORE): code 1 with no stages — the
+            ;; slice's sum is (vs.core/prog-h-vd-sum s 0) when the slice is a kernel vector core serves, and STEP as today for
+            ;; anything core answers :vs.fold/rerun for (a range slice, a view, an element that is no INT32 box, a partial past
+            ;; ±2^62 — where STEP's own deopt then reruns the site, as before)
+            rs (vs.reader-host/sym "rs--vs-c9s" nil)
+            door (if (if (= code 1) (= (form-count (form-nth ch 1)) 0) false)
+                   (make-list (accumulator-3 (reader-symbol "let")
+                                             (make-vector (accumulator-2 rs (make-list (accumulator-3 (vs.reader-host/sym "prog-h-vd-sum" "vs.core") s 0))))
+                                             (make-list (accumulator-4 (reader-symbol "if")
+                                                                       (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rs
+                                                                                                 (vs.reader-host/keyword "rerun" "vs.fold")))
+                                                                       today rs))))
                    nil)]
-        (vs.macros/f1-door-trace! (str "C9 slice, code " code ": " (if (nil? door) "step" "door")))
+        (vs.macros/f1-door-trace! (str "C9 slice, code " code ": " (if (nil? door) "step" "core's sum, then step")))
         (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 s ev))
                                   (make-list (accumulator-3 (reader-symbol "let") (make-vector binds)
-                                                            (if (nil? door)
-                                                              today
-                                                              (make-list (accumulator-4 (reader-symbol "if") (f6-c9-vec-test s) door today)))))))))
+                                                            (if (nil? door) today door)))))))
     nil))
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
 ;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
@@ -9320,9 +9323,25 @@
                :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
         ;; C9'S RERUN IS F1'S DOOR (f6-c9-walk-f1): the reduce codes 0-5 of a stage-less chain; frequencies, group-by, count
         ;; and a chain with stages (F1's own walk of the top form takes those) keep REDO as written
-        redo1 (if (if (< code 6) (= (form-count (form-nth ch 1)) 0) false) (f6-c9-walk-f1 redo0 cx false) nil)
+        ;; THE STAGE-LESS + SITE ASKS CORE (perf-C 2026-11-30): code 1 with no stages has nothing of the program's to fuse, so
+        ;; its rerun is one call — (vs.core/prog-h-vd-sum SRC INIT): the sum of a kernel vector of INT32 boxes read from its
+        ;; bytes, or :vs.fold/rerun for anything else (another source, another element type, a seed that is no small Long,
+        ;; a partial past ±2^62), and then REDO as written runs. F1's loop inline here (P2b's first rerun) was the same
+        ;; loop at every site: MEASURED, pair 536d08f9e6456ee5: (defn sum [v] (reduce + 0 v)) 8,931 B against 1,069 on a
+        ;; pair with no door, `vs compile bench/perfc/p2b_bar_rows.vs` 52.8 s against 24.3 s
+        sumsite (if (= code 1) (= (form-count (form-nth ch 1)) 0) false)
+        rs (vs.reader-host/sym "rs--vs-c9" nil)
+        redo1 (if sumsite
+                (make-list (accumulator-3 (reader-symbol "let")
+                                          (make-vector (accumulator-2 rs (make-list (accumulator-3 (vs.reader-host/sym "prog-h-vd-sum" "vs.core") b
+                                                                                                   (if (nil? init) 0 (if (number? init) init i))))))
+                                          (make-list (accumulator-4 (reader-symbol "if")
+                                                                    (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rs
+                                                                                              (vs.reader-host/keyword "rerun" "vs.fold")))
+                                                                    redo0 rs))))
+                (if (if (< code 6) (= (form-count (form-nth ch 1)) 0) false) (f6-c9-walk-f1 redo0 cx false) nil))
         redo (if (nil? redo1) redo0 redo1)
-        _ (vs.macros/f1-door-trace! (str "C9 site, code " code ": rerun " (if (nil? redo1) "as written" "F1")))
+        _ (vs.macros/f1-door-trace! (str "C9 site, code " code ": rerun " (if (nil? redo1) "as written" (if sumsite "core's sum" "F1"))))
         ;; the chain's locals, then the rf's: code 0's slice calls a symbol rf, which may be a local of the frame
         env (make-vector (f6-c9-locals-of rf0 (form-nth cx 0) (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new))))
         sl (f6-c9-slice-form code ch env rf0 (f6-c9-ident code rf init cx) cx)

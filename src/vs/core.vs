@@ -6793,74 +6793,6 @@
                            (rt-passoc (rt-map0) :vs.fold/deopt
                                       prog-h-fold-deopt-mark))))
 
-;; THE VECTOR DOOR'S CHECKS (perf-C 2026-11-30; macros.vs -f1-arm2, THE DOOR'S CHECKS ARE A CALL). F1's long loop over a
-;; kernel vector asks, at a leaf's edge, how many leaves from that one are SERVED; inside a served run it reads each element
-;; from its bytes (the slot's INNER_OFFSET @+16, the INT32 box's payload @+16) with no check of its own. This is the door's
-;; whole check, compiled once instead of at every site: the walk from the root to each leaf (vec.vs: count @257, shift
-;; @261, tail_len @265, tail slot @273, trie slot @337; a node's 32 slots @265, 64 B each; a slot's page-CID @0..15 and
-;; INNER_OFFSET @16 — no layout change), every slot read checked by eve_slot_resolve's LOCAL case (kernel eve.vs): page-CID
-;; nonzero, INNER_OFFSET past the header (65536) and under the memory bound, no foreign run (alloc.vs REGION_FL_OFF 176
-;; holds 0 or 1), the region base (REGION_SIZE 1 MB) carrying 'PAGE' and the slot's page-CID @+4 — and then every ELEMENT
-;; slot of the leaf the same way, its block an INT32 box (type word -791621423). A leaf is immutable and the caller holds
-;; the vector, so what is true of a leaf's slots here is true while the loop reads them. ONE loop, every variable a long
-;; (q the slot being checked, s the shift still to descend, lfb the leaf once the walk reached it, k the element being
-;; checked, i the leaf's first index, c the leaves served so far), and an answer under 65,536 (a permanent box).
-;; MEASURED while it was written by hand (bench/perfc/p2c_leaf_hand.vs, kernel pair fa6ad04c38609363): the walk's loop
-;; bound in an init under an `if`, then a second loop — ~96 allocations a call, the leaf's base left the rung; one leaf a
-;; call — an allocation a leaf (rt-addr's boxed answer), 1,252 for a 40,000-long vector; this shape — 4 and 5 a whole call.
-(defn prog-h-vd-run
-  "v a kernel T_VEC root (the caller tested its root CID and tag), j a leaf ordinal (index >> 5) below
-  (count + 31) >> 5 (the tail is the last leaf): how many consecutive leaves from j are served — every slot on the
-  walk to the leaf and every element slot of it local, every element an INT32 box — up to 1,024 a call."
-  [v j]
-  (let [r (num-long (rt-addr v))
-        n (mmap/i32 (+ r 257))
-        tl (mmap/i32 (+ r 265))
-        t0 (- n tl)
-        sh (mmap/i32 (+ r 261))
-        mb (* 65536 (num-long (rt-memory-pages)))
-        i0 (bit-shift-left (num-long j) 5)]
-    (loop [q (if (>= i0 t0) (+ r 273) (+ r 337))
-           s (if (>= i0 t0) 0 sh)
-           lfb 0
-           k 0
-           i i0
-           c 0]
-      (let [e (mmap/i32 (+ q 16))
-            b (+ 65536 (bit-and (- e 65536) -1048576))
-            ;; an all-zero page-CID names no local block
-            z (if (= 0 (mmap/i64 q)) (if (= 0 (mmap/i64 (+ q 8))) 1 0) 0)]
-        (if (>= e 65536)
-          (if (<= e (- mb 32))
-            (if (<= (mmap/load-i32 176) 1)
-              (if (= (mmap/i32 b) 1346455365)
-                (if (= (mmap/i64 (+ b 4)) (mmap/i64 q))
-                  (if (= (mmap/i64 (+ b 12)) (mmap/i64 (+ q 8)))
-                    (if (= z 0)
-                      (if (= lfb 0)
-                        ;; walking: e is a node — one more level, or it is the leaf and its first element is next
-                        (if (>= s 5)
-                          (recur (+ e (+ 265 (* 64 (bit-and (bit-shift-right i s) 31)))) (- s 5) 0 0 i c)
-                          (recur (+ e 265) 0 e 0 i c))
-                        ;; checking: e is element k's block
-                        (if (= (mmap/i32 e) -791621423)
-                          (if (< (+ k 1) (if (>= i t0) tl 32))
-                            (recur (+ q 64) 0 lfb (+ k 1) i c)
-                            ;; the leaf is served: the next one, or the answer
-                            (if (< (+ i 32) n)
-                              (if (< (+ c 1) 1024)
-                                (recur (if (>= (+ i 32) t0) (+ r 273) (+ r 337)) (if (>= (+ i 32) t0) 0 sh) 0 0 (+ i 32) (+ c 1))
-                                (+ c 1))
-                              (+ c 1)))
-                          c))
-                      c)
-                    c)
-                  c)
-                c)
-              c)
-            c)
-          c)))))
-
 (defn prog-h-fold-k
   "F6c-2: the run-time chunk size from the source's count n and the worker count w:
   (max floor (ceil-div n w)). A K that covers the source (the floor past n included)
@@ -19132,13 +19064,157 @@
     ;; the partial crosses to the combining thread boxed: [] for a slice that met no element (code 0's NONE, tested
     ;; here on the thread that made it), [r] otherwise
     (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
+;; THE VECTOR DOOR'S CHECKS (perf-C 2026-11-30; macros.vs -f1-arm2, THE DOOR'S CHECKS ARE A CALL). F1's long loop over a
+;; kernel vector asks, at a leaf's edge, how many leaves from that one are SERVED; inside a served run it reads each element
+;; from its bytes (the slot's INNER_OFFSET @+16, the INT32 box's payload @+16) with no check of its own. This is the door's
+;; whole check, compiled once instead of at every site: the walk from the root to each leaf (vec.vs: count @257, shift
+;; @261, tail_len @265, tail slot @273, trie slot @337; a node's 32 slots @265, 64 B each; a slot's page-CID @0..15 and
+;; INNER_OFFSET @16 — no layout change), every slot read checked by eve_slot_resolve's LOCAL case (kernel eve.vs): page-CID
+;; nonzero, INNER_OFFSET past the header (65536) and under the memory bound, no foreign run (alloc.vs REGION_FL_OFF 176
+;; holds 0 or 1), the region base (REGION_SIZE 1 MB) carrying 'PAGE' and the slot's page-CID @+4 — and then every ELEMENT
+;; slot of the leaf the same way, its block an INT32 box (type word -791621423). A leaf is immutable and the caller holds
+;; the vector, so what is true of a leaf's slots here is true while the loop reads them. ONE loop, every variable a long
+;; (q the slot being checked, s the shift still to descend, lfb the leaf once the walk reached it, k the element being
+;; checked, i the leaf's first index, c the leaves served so far), and an answer under 65,536 (a permanent box).
+;; ITS ARITHMETIC IS THE TOWER'S ROWS BY NAME (num-add, num-lt, num-equals, …), as prog-h-line-skip's: in this file a bare
+;; + < = is the intrinsic, and one in the body takes the frame off raw i64. MEASURED (pair 536d08f9e6456ee5, the first
+;; build of this fn, written with bare operators): every site that reached it trapped — `unreachable` under
+;; program/leg:r.cy called from vs.core/prog-h-vd-run, the loop's carry scope keeping a raw number as a block.
+;; MEASURED while it was written by hand (bench/perfc/p2c_leaf_hand.vs, kernel pair fa6ad04c38609363): the walk's loop
+;; bound in an init under an `if`, then a second loop — ~96 allocations a call, the leaf's base left the rung; one leaf a
+;; call — an allocation a leaf (rt-addr's boxed answer), 1,252 for a 40,000-long vector; this shape — 4 and 5 a whole call.
+(defn prog-h-vd-run
+  "v a kernel T_VEC root (the caller tested its root CID and tag), j a leaf ordinal (index >> 5) below
+  (count + 31) >> 5 (the tail is the last leaf): how many consecutive leaves from j are served — every slot on the
+  walk to the leaf and every element slot of it local, every element an INT32 box — up to 1,024 a call."
+  [v j]
+  (let [r (num-long (rt-addr v))
+        n (mmap/i32 (num-add r 257))
+        tl (mmap/i32 (num-add r 265))
+        t0 (num-sub n tl)
+        sh (mmap/i32 (num-add r 261))
+        mb (num-mul 65536 (num-long (rt-memory-pages)))
+        i0 (num-shl (num-long j) 5)]
+    (loop [q (if (num-ge i0 t0) (num-add r 273) (num-add r 337))
+           s (if (num-ge i0 t0) 0 sh)
+           lfb 0
+           k 0
+           i i0
+           c 0]
+      (let [e (mmap/i32 (num-add q 16))
+            b (num-add 65536 (num-band (num-sub e 65536) -1048576))
+            ;; an all-zero page-CID names no local block
+            z (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 1 0) 0)]
+        (if (num-ge e 65536)
+          (if (num-le e (num-sub mb 32))
+            (if (num-le (mmap/load-i32 176) 1)
+              (if (num-equals (mmap/i32 b) 1346455365)
+                (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
+                  (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
+                    (if (num-equals z 0)
+                      (if (num-equals lfb 0)
+                        ;; walking: e is a node — one more level, or it is the leaf and its first element is next
+                        (if (num-ge s 5)
+                          (recur (num-add e (num-add 265 (num-mul 64 (num-band (num-shr i s) 31)))) (num-sub s 5) 0 0 i c)
+                          (recur (num-add e 265) 0 e 0 i c))
+                        ;; checking: e is element k's block
+                        (if (num-equals (mmap/i32 e) -791621423)
+                          (if (num-lt (num-add k 1) (if (num-ge i t0) tl 32))
+                            (recur (num-add q 64) 0 lfb (num-add k 1) i c)
+                            ;; the leaf is served: the next one, or the answer
+                            (if (num-lt (num-add i 32) n)
+                              (if (num-lt (num-add c 1) 1024)
+                                (recur (if (num-ge (num-add i 32) t0) (num-add r 273) (num-add r 337))
+                                       (if (num-ge (num-add i 32) t0) 0 sh)
+                                       0 0 (num-add i 32) (num-add c 1))
+                                (num-add c 1))
+                              (num-add c 1)))
+                          c))
+                      c)
+                    c)
+                  c)
+                c)
+              c)
+            c)
+          c)))))
+
+;; THE SUM OF A VECTOR OF LONGS, in core (perf-C 2026-11-30): C9's stage-less + site asks this before anything else is
+;; built. The loop F1's door carries at a site with stages (macros.vs -f1-arm2), written once here for the site that has
+;; none to fuse: the served run asked of prog-h-vd-run, a served leaf's base found by the same walk with no checks, an
+;; element two loads. It answers the sum, or :vs.fold/rerun for ANYTHING it does not serve — a value that is no kernel
+;; T_VEC root, a seed that is no small Long (prog-h-c9-small?), a leaf core refuses (an element that is no INT32 box),
+;; a partial sum at or past ±2^62 (C9's bound: an INT32 element cannot carry an i64 add past it) — and the caller then
+;; runs what it ran before this existed. Why a call and not F1's loop at the site: MEASURED, pair 536d08f9e6456ee5
+;; (the door inline in C9's rerun and in its slice): (defn sum [v] (reduce + 0 v)) 8,931 B of code against 1,069 on a
+;; pair with no door, `vs compile bench/perfc/p2b_bar_rows.vs` 52.8 s against 24.3 s.
+(defn prog-h-vd-sum
+  "The sum of init and the elements of v when v is a kernel vector whose every leaf is served and init a small Long
+  and every partial stays inside ±2^62; else :vs.fold/rerun."
+  [v init]
+  (let [a (num-long (rt-addr v))]
+    (if (if (num-gt a 65535)
+          (if (num-equals (mmap/i32 a) 1431655765)
+            (if (num-equals (mmap/i32 (num-add a 4)) 1431655765)
+              (if (num-equals (mmap/u8 (num-add a 256)) 18) (prog-h-c9-small? init 62) false)
+              false)
+            false)
+          false)
+      (let [r a
+            n (mmap/i32 (num-add r 257))
+            t0 (num-sub n (mmap/i32 (num-add r 265)))
+            sh (mmap/i32 (num-add r 261))
+            hi62 (num-shl 1 62)
+            lo62 (num-sub 0 hi62)
+            ;; the sum, or hi62 (no sum this loop keeps reaches it) when the vector is not served to its end
+            s (loop [i 0 acc (num-long init) lf 0 le 0 hi 0]
+                (if (num-lt i n)
+                  (if (num-lt i le)
+                    (let [x (mmap/i32 (num-add (mmap/i32 (num-add lf (num-add 281 (num-mul 64 (num-band i 31))))) 16))
+                          a2 (num-add acc x)]
+                      (if (num-lt a2 hi62)
+                        (if (num-lt lo62 a2) (recur (num-add i 1) a2 lf le hi) hi62)
+                        hi62))
+                    ;; a leaf's edge: the served run's end, then the leaf's base by the walk with no checks
+                    (let [hi2 (if (num-lt i hi) hi (num-add i (num-mul 32 (num-long (prog-h-vd-run v (num-shr i 5))))))]
+                      (if (num-lt i hi2)
+                        (if (num-ge i t0)
+                          (recur i acc (mmap/i32 (num-add r 289)) n hi2)
+                          (let [nd0 (mmap/i32 (num-add r 353))
+                                nd1 (if (num-ge sh 30) (mmap/i32 (num-add nd0 (num-add 281 (num-mul 64 (num-band (num-shr i 30) 31))))) nd0)
+                                nd2 (if (num-ge sh 25) (mmap/i32 (num-add nd1 (num-add 281 (num-mul 64 (num-band (num-shr i 25) 31))))) nd1)
+                                nd3 (if (num-ge sh 20) (mmap/i32 (num-add nd2 (num-add 281 (num-mul 64 (num-band (num-shr i 20) 31))))) nd2)
+                                nd4 (if (num-ge sh 15) (mmap/i32 (num-add nd3 (num-add 281 (num-mul 64 (num-band (num-shr i 15) 31))))) nd3)
+                                nd5 (if (num-ge sh 10) (mmap/i32 (num-add nd4 (num-add 281 (num-mul 64 (num-band (num-shr i 10) 31))))) nd4)
+                                nd6 (if (num-ge sh 5) (mmap/i32 (num-add nd5 (num-add 281 (num-mul 64 (num-band (num-shr i 5) 31))))) nd5)]
+                            (recur i acc nd6 (num-add (num-band i -32) 32) hi2)))
+                        hi62)))
+                  acc))]
+        (if (num-equals s hi62) :vs.fold/rerun s))
+      :vs.fold/rerun)))
+
 ;; THE FUSED SLICE (perf-B 2026-11-27; Profile A and the C9 split married at the site): sl, when the analyzer wrote one
 ;; (f6-c9-slice-form: codes 1 / 2, 8 and 0 with a symbol rf), is the slice's reduction as SOURCE — (fn [s] (reduce STEP SEED <the stages over
 ;; s>)), STEP the checked + / * spelled inline — so F1 fuses it into one loop over the slice (a range slice by
 ;; arithmetic, in the rung) instead of the stage closures prog-h-c9-slice composes per element. Its deopt is the same
 ;; prog-h-fold-deopt! throw, so the site's protocol (a deopt anywhere reruns the written form) is unchanged. A file slice
 ;; keeps prog-h-c9-slice (its fold is the file reader's)
+;; ONE SLICE NEEDS NO PLAN (perf-C 2026-11-30): a kernel vector whose count is at most the chunk size K is one slice, and one
+;; slice reruns the written form — so the test is made on the count, before prog-h-fold-slices-of builds the plan (a split,
+;; a subvec of the whole vector, the slices vector). MEASURED before (P2b, pair 243b587546a53af5, one worker): ~10 us and 15
+;; allocations a call of (reduce + 0 v) over a 1,000-long vector, spent before the rerun began. The answer is the same:
+;; split answers ceil(count / K) slices for a vector (one for an empty one), and fewer than two slices is the rerun below.
+(defn prog-h-c9-one-slice? [coll]
+  (if (file-range? coll)
+    false
+    (if (line-view? coll)
+      false
+      (if (rt-vec? coll)
+        (let [cnt (rt-vcount coll)]
+          (not (< (prog-h-fold-k cnt (prog--available-processors--0)) cnt)))
+        false))))
 (defn prog-h-c9-site-s [code rf xf init coll rerun sl]
+  (if (prog-h-c9-one-slice? coll)
+    (rerun)
   (let [slices (prog-h-fold-slices-of (rt-nil) coll)
         acc0 (if (< code 6) init (prog-h-c9-seed code))]
     (if (< (rt-vcount slices) 2)
@@ -19152,7 +19228,7 @@
                                               (prog-h-c9-slice code rf xf s)
                                               (let [r (rt-call1 sl s)] (if (rt-ident? r :vs.fold/none--empty) (rt-vec0) (prog--vector--1 r))))))
                                   slices acc0 rerun)]
-          (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r))))))
+          (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r)))))))
 (defn prog-h-c9-site [code rf xf init coll rerun] (prog-h-c9-site-s code rf xf init coll rerun (rt-nil)))
 ;; THE SITE WITH NO CLOSURE OVER THE PROGRAM'S LOCALS (perf-B 2026-11-27; analyzer.vs f6-c9-emit): sl is the fused slice
 ;; taking the locals its stages read as a vector, (fn [s env] (let [k (nth env 0) …] …)), so nothing the site builds closes
